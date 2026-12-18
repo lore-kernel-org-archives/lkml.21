@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596732;
-	b=VBzaYRnUWGn5VTKaSxG+fNidQ2uT4x8DL5B+/kth3Fz0hlr0//7MLUV6qbRwlYr230Ws
-	 A0u0FTdYbnG4IhyDujlk5hu62GxYJfBNUyAtl9o8okIUiJfp/RYsLOPyTeSw3HjR7EvZM
-	 9WH6bd/jepFytvTHEmIC3jR/dNU73KI5869nNzyfR6wO08mekJtRRXx+ZC08ftYgnJoCZ
-	 r/liIjPyWl2oXeELVrzNYu5rrfIBuYOl50KrT1nHKBEX00k6h+z3KL6fGfnCkFoGNN9kZ
-	 NujcIvPxWRAnyR5j4BpW+gI4PzDZqX8i7yYkGPZdZ+y7niqGXM2Xv/eCL4VhoE68+hQ==
+	t=1797596735;
+	b=uJEExmeAoEgeqP158MD4uKwOnHhu2kmgt1zTukQOHRf3u77tLq/RVbb3n5aLm56+74H0
+	 P0IvLq/ssYZ5EVTWXw4Sq4hbG0flYXDi6ptSjiT1dTgTFC0jysjFPZXv4UakNzgq7zUDI
+	 u6iZSX2qSwbcElL78zkCSl5Xjt7RoHurRpxLRbOi9CicB15xXAJEraR38b+ic5sQvS2QY
+	 EksehR3XstZRgD24IaNvkUdxxJWKkjRgYZVQqwKaYFrSKeA5pUhOAVqXg8SU57N2gnGSk
+	 ire8muePb5mW2kfANi6U811eSqtSuxJwHfcKnVWfDogNoIG/CtwGLU0JVQmFXqx2IfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596732;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FhcGdrU3AstJqJEmX/9XU0QCCI+ft6969nIxPm1DauI=;
-	b=WRH/5MC853Gxh7vSB7VdK6MX34bOBbgfky16DiGGXy/lojk2Ygf52bY0DR7ZQX8ZftVh
-	 eH0gNz2BwV4Vr1cxcvALAWuzszQfv0SywtI/EtP+PBzK8KpR+uucIoLCi7hEtlUp25qjO
-	 UrjdpVx5Z0TOlsh+K+mmjdA1c+JCAdcmSEsvHfG4b66zSuyNHNIHuWJsY+8nipNRR7VKY
-	 H0aup3oRF3NAIqkks1cX81Cyz/icocjQm8XY9HP5BxPA2pI/ayjjly/+MVr8cAbX/6LnQ
-	 W7QMAQbD7Chqy0NvrEa9RoH1VbDJtNQQtJvMsGaFla0wW+WElpHk0wF0hqMy1gH3SKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pFN6yjJ2c1sP2LDoQQ04uNKMUN/aPzyERUfqjNVuAiw=;
+	b=uA+NuUCqEAJPNidg3XemIO7sVyxZU6vSr0Cm1GDL/ss7huFzFDTozMrG6zF5j07yAjEl
+	 5MJmEGS53Jy0vxGnSCDHoVtAnt220IaN+Wuc2W/R5xvT5mrO4TuG1peezejVBt0+bjHuu
+	 HaIrNqoRcAm3wblUZqsiO2slTrb03hg0jIxc1ulICaBtraj9p69agVppuweg57he9o9Q7
+	 l6PANVEc1J2cPWrTqIaXNZVInDLqReFh80+B/L7cbbxF0VPt/1puyXso7hs2qCKKKhnn+
+	 pABIGMQx77ondk7n9xWohCxl8MjUG33+QpNS7WJlgb6atmP4hBnCL0qhvozgfr7etNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQ2GwTgl;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fehL44XM;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GAdYY66l;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7FC606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7FC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D43606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D43606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GQ2GwTgl;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fehL44XM
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfewe471343
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FhcGdrU3AstJqJEmX/9XU0QCCI+ft6969nIxPm1DauI=; b=GQ2GwTgllR/sXdJF
-	OlP+ToTZFgziJiwSkJWCt5Lk2KRRVdSx3f9oUz5MtKOOPdiZj/HwZTKScvBGqrAt
-	j+KtIkITScTKt4SCPGphl8SARO+L6zlhOZtetbc4sPa6g3ZsIf8lL0pykzo4cgat
-	fvrK1q87dKomBNW7L2vZlLxoSdyFb9wCVX6H/duJIlg3ZqOoWFvf7+/FOgf44gcD
-	runXyuf2f1Tk1XP/QLWwpl8YY2GgYhbByQcrhf5xi6uQJ43c/bNfb25Pkc2n6rTg
-	hTqYrn4zTrewLd7aQYyqfRRaIjY+ZJHwg0PtvqwChwYzxScWjbD+q9tBa19QZHxy
-	wso7LA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjp9xef-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:31 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94ff1ac3a60so129193085a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:25:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=GAdYY66l
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so16400215e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:25:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797596730; x=1798201530; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FhcGdrU3AstJqJEmX/9XU0QCCI+ft6969nIxPm1DauI=;
-        b=fehL44XMmTny054693QrmVrF5SAjSVgKfhDfMrodc7BU/V1NjrxpsSoV4R+x6TC+0d
-         0He1jgjZMnRN6QQpEyK6Swv63WUYw0aYz9lcvkt4pChKUvS+5jjfZYu+H7T1hZxLTSMH
-         6e6Sn4aXs76FxSztKhwrABh5meeIb8zq5IurxxdmANav2vY8p/fBzemeVbHuY2BqsXvO
-         E363aUQSTQaTuZYGTxyu02lNenmaW5tOivkSe5QKBqL9lJ6dwS79wsD1QeVqMOihEFde
-         6eIgdRzMekjfGrJdWwb+x8o8m+UQhZtQCXcXSLDxid57MntqIzvhFe4omceJTVyDpkLq
-         4UeQ==
+        d=ionos.com; s=google; t=1797596733; x=1798201533; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pFN6yjJ2c1sP2LDoQQ04uNKMUN/aPzyERUfqjNVuAiw=;
+        b=GAdYY66lcGow+72ls3G9m5NDNAer+skD9rUIolua6J6oHoSk0zTENicOnKjR2q8Wf1
+         Nw2u/lIoqcfmtGhvK1Xw6i2G+yllShHRBAWq06qTnfU7kWClxwiJiv8WhCu2u2OjQOAB
+         Vd9rzwNnqmc19sRs/agcCQLzNNHAKCqf46ulRCmWQmoZ/FgLNPoLAknEm6N4L6UKSHtC
+         j1t7qqPMxrsHJ7CS5NPkeEilFC6LROOB71EBtwdPlx8Z5I1ZAIWxKXQb2zhyUVA9lRd0
+         4Zcz9Ym80pLsQaGRQKI+5nEZouvKi0ChPoIyknRcMvEQheczgndcuhEDPJKQcizsG0Mk
+         rxqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596730; x=1798201530;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797596733; x=1798201533;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FhcGdrU3AstJqJEmX/9XU0QCCI+ft6969nIxPm1DauI=;
-        b=IWoBauCZMLws64QK+6pj35QEdj9w+TWY2Ur/8ua+68LVxZP3qpwCv2yUABgI28PJAe
-         OuQRbUy/d7oAAwSU28BiiJng3stUZCQvwKyArGQ72kxj6zNmCt46YW0glHXdwXnGno2W
-         vlhR3QTHIa8saWbnhQS/0LaTGgVEVEP9KKbvUNALs+h6EkfU8096tyZFQD8/IUP99CUt
-         JnO1tSQln15zJfzqqPh3botQisrNJZI5UeHd3skBwWSAtLpdvyx3RS1hjPmn/9UiC5YH
-         WSKS0+DPHlnc2+FLZoDW2HgxCLpaJmDnFWfzKvbf5cIsUTW38f+hQd9cH9DjAu9bWl0Z
-         bzdA==
-X-Forwarded-Encrypted: i=1; AL+hErEkywEy9TxRAnN6LjNvXmZs9DZXN6EOvJAdTbE44PC6awj2ATMEJX7qTjPt+VEBYIFupkTz5LJCTUvpjsk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHS7kTuR+b81ko4967DJ6c/3vusHWxj8csQT29Cpx30LZoNvYQC
-	9tMtqcxhNCUNp5UsxKVwXFUmVxPEtREgEO6GNRQDCKp7mJPpJ/8Vy5fiRD+s9wrha4BNuObdzMc
-	jc+vD5gcHy3T7PS65oLBn5cDr/yBWxoAdgKNU+A1ztnCSWCTF1DsCuRIdhYDg/Nw75qo=
-X-Gm-Gg: AZFdTZdVLSKnwbvRi1fFMiLULZKrutjCNV/nVsSw7ceJIKcOGtKLEhSxSxlreaTQNK+
-	O7PHoF2gr9t1dMQS7OH9qHMQjFKtjwwlm1XX6Mnqkcge1nqhE5BRk90op21q25c5xz3SkDQA2Ve
-	pcv5I0yV9Nzvq2fq7IgHGsN+k2WXycxXRrlSRNFsaxhxIIjxkDReY/UzMKKK1e+g2Z4j9T4rmMU
-	7MOb0926K2j1q0y5y27LmFTMny57scZLVpwlMeIrvkX66kviLTdztqT9tlJlw4gNTMwRDf1uxsP
-	noiRM4teRjAKzeZqsvW+v0v1JuNBpAPb8HYwATeudGam/fMz7oot35+fPAPhTnZ9pVe+AZc6eoN
-	xuZ26mXieh2H/JZ2Iwp5/885CWEBHowdpIAQy9QD1p33xvwd1Od9cvSDANfxDsFz0Lgw1g4MTal
-	UlVDnEDg7ozkTTD3w=
-X-Received: by 2002:a05:620a:4001:b0:949:8fcb:5cc2 with SMTP id af79cd13be357-94e6cb8236fmr1225242785a.12.1797596730579;
-        Fri, 18 Dec 2026 04:25:30 -0800 (PST)
-X-Received: by 2002:a05:620a:4001:b0:949:8fcb:5cc2 with SMTP id af79cd13be357-94e6cb8236fmr1225238685a.12.1797596730126;
-        Fri, 18 Dec 2026 04:25:30 -0800 (PST)
-Received: from [192.168.1.73] ([92.247.57.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a2csm254910266b.36.2026.12.18.04.25.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 04:25:29 -0800 (PST)
-Message-ID: <3c2db406-2910-4c65-9e7e-e75cca4d0ce7@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:25:27 +0200
+        bh=pFN6yjJ2c1sP2LDoQQ04uNKMUN/aPzyERUfqjNVuAiw=;
+        b=EGCFdz//6u7NoMS7sxi29Cj+QHFHVc1qBl+HvEynb64Jg92lR8Alvj5VPvyXQExZGx
+         QFrcy4EoCPGLegLvagI3I+WlXtZ1opDTSs3AKyjcgHqSQd2ZePMZWMCh/FZ8uIMwdoRA
+         SZm8eKPrwxwMs/j+gUNc7jqckuWmqFe7/x062lFQ4ovPVZcqFLzK3gCY0fNbBfk/s0DB
+         nO4xglJL22MrS4XCj1YU5EM3SFFXjRkwLBI6Rzk6cW64kHoP+lGLsxuSqGSSi06hNfZY
+         vIIdsKKu7PIkP6XTNwcV4ldHZnV4HBbRB2CFUT0mH7NOGWqFt4rGzvdMhnwVEWoA8PtQ
+         H3tw==
+X-Forwarded-Encrypted: i=1; AL+hErFrMCWtbZWVTqm6zblV8XR72ACGsLIGucfl9QYwBCI5wSrwxUhbypR5yPV9Mfs4akIeAwZJhEyX/j8BrUU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVUXTma+6Hcjx1yo3uJPZZEpB7LitwbJ+4HhoqWZHjMPFeQTLd
+	EOrn2w0oL1AqJ027PUCazZmEX7jLHToCw7bULaWswBxlC0nkpAAJhBpmep1drc9Fefk=
+X-Gm-Gg: AZFdTZdtYuQJhEZ94LLwoaQM8mb6jRHZ0uvcFXqXTReHs0qcmfCu2O+1I3z9BshTMPQ
+	wxmvWquGR5sOZGEMUPMGSQz7r33SGQ1ehn4whJmea2/cxV8SyMQOU/4zgwx5LWQep13YSv27/2J
+	R/NVcjye1HxTYeo8UXCE1Y0wkUEIY7GNM/e5n8zhpBh7TOC2zNZzkd66AGMzZYHO35MbnsZ0nOj
+	YLt296oL9ANpLscYsVPgkyJ+ni09pY220GVVso6ctGDSDeVjNKWDcBsbcN215JnN/biPBIZFuV7
+	RWoAmQ5fEA1Kb5fIrPrrSe0zA4Ii/iTH5qwrGTkzsGTQACfInt3pf9t+yRSicb4NsM+kYMywKNA
+	WkMshzWk9THvmjprR4gejl4SU+htfOG7Y1bduu5QTYdc19R22rNWaM8MJYKHcafnt6F6BFb26eQ
+	S8MXeN0DWSh9rYdN8HlJ1Whw0NLhEbadMvsqU+A+6oeOV5NhyWhR4YbANhbN5SGIEAHL4mRxj9E
+	p0RqhWJ8UkRMTBF3k3YY2TZz+UopD5Vz6sIoqwKxUuHcw2G0HvXorbYChsZasAgGd/xxQMNNe1e
+	Mwvb5U+AOl5YovlTJlON3I8RUVIomiVyd3wv6oqeqQF3JnGndiIYJxO/EriChH6WY+D1Tw6i/i8
+	xg8H+ECAgrZ1FNsvwf4dmEI3rIpmIanKfOAxwW9kwP/NJCnDFkKg=
+X-Received: by 2002:a05:600c:3ba3:b0:4bd:a1d9:f159 with SMTP id 5b1f17b1804b1-4bda1d9f21bmr71751685e9.6.1797596733496;
+        Fri, 18 Dec 2026 04:25:33 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:25:33 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>
+Subject: [PATCH v5 00/51] ceph: fix a split deadlock and the handling of corrupt snap messages
+Date: Fri, 18 Dec 2026 13:24:34 +0100
+Message-ID: <20261218122526.3429257-1-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,79 +98,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/10] media: qcom: cam-icc: add the SA8775P data
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, djakov@kernel.org,
-        bod@kernel.org, linux-pm@vger.kernel.org, linux-media@vger.kernel.org
-Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
-        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
-References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
- <20261204075339.4077387-8-atanas.filipov@oss.qualcomm.com>
- <66b06433-3463-4630-af91-db5ec9cc4bd4@oss.qualcomm.com>
-Content-Language: en-US
-From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-In-Reply-To: <66b06433-3463-4630-af91-db5ec9cc4bd4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX+4lEQewkAilG
- K/PiUni2LYICst/l9nlJ7dXytVeS6U8lqo4N6DWoxn6YRx2nKGpfY5Lo9u9yupKYH7JA0amI2Qb
- /sUWb83DGykLg8cnQkWMfwehtu5hRIU=
-X-Proofpoint-GUID: e7f51cBwm6R9gpRkdn12RI7XU47KbNlp
-X-Proofpoint-ORIG-GUID: e7f51cBwm6R9gpRkdn12RI7XU47KbNlp
-X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b25263b cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ybD9qRDIDfZaXNPQ7Ca20A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=_dxAuWobT3OqyNlPcWcA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX2zA3brl6ZE12
- h8y+H22SuT0oKYoJjxm3iXfjpmhvyuenQzQq2qvPLbEYuxCXM4Mds3MPI2IoQgRkuZbWslk19Dw
- Rq8h4dy/QLMxegNjskIx8TUcKNpTGNJRl+jD07mLQn2c1Ro3sq0KksVcucP8Nt7rt3+VzNQHvs4
- XVpgbbTCrQC9rCdu6y1xlmTGnBx183gi2/UgdPwfuBspiZ+eMdD2PpEs4vKcVaFekWEYZdyGlYo
- 850/jgWkBQIpPHLeDaG1T5OpUeEr/AAPIQLhFvPQnr/ORY1EzUdli1bhKq4/dPNd658UEbjY5Rf
- MRwak6lgntmcj/DREiNXPd/9CDqTJBkaAQeIoAtpsgRftLYnADtmz8/sBv27WhStpzE9VOR7VwK
- Cds/2otQfnRJiQHwmYL+ZI+I2eXtN0cMuL0VyuQGS4HmFl3W8CsNecC1wyG+EuClt9bz7HphJQs
- eNPVIsek4Z98E72gSuA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180049
+Content-Transfer-Encoding: 8bit
 
-On 12/16/2026 1:48 PM, Konrad Dybcio wrote:
-> On 12/4/26 8:53 AM, Atanas Filipov wrote:
->> Add the SA8775P camera NoC nodes, MMCX and MXC rails, static QoS
->> settings and error interrupt sources. The port list, the rail levels
->> and the QoS values are taken from the downstream camera driver of this
->> SoC.
-> 
-> [...]
-> 
-> 
->> +#define SA8775P_RT0		0x6200
->> +#define SA8775P_RT1		0x6400
->> +#define SA8775P_RT2		0x6600
->> +#define SA8775P_NRT0		0x5c00
->> +#define SA8775P_NRT1		0x5e00
->> +#define SA8775P_NRT2		0x6000
-> 
-> I think it makes more sense to keep them sorted by address
-> 
-> Let's also match the names - 0x5e00 is NRT_1_NIU_SWID etc.
-> 
-> Konrad
+ceph_handle_snap() can deadlock against handle_reply() when a realm
+split names an inode that is still I_NEW (last patch).  The other
+patches validate snap messages more strictly, fence the client for
+every kind of corrupt snap message, and fix the problems on the way
+there: closing the sessions from the messenger worker could hang,
+tearing them down raced with replies, close replies, reconnects and
+async creates and left requests waiting, and it freed snapid maps that
+were still in use and the global snap realm.
 
-Agreed. v3 will sort them by address and use the hardware names.
-I will do the same for the other SoCs.
+The series grew from the SPLIT deadlock fix, as the code it touches
+had more problems:
 
-Thanks,
-Atanas
+- 1-23 fix the lifetime of requests, inodes and sessions: replies and
+  cap messages of sessions that were torn down, waits for I_NEW under
+  mdsc->mutex, snap_rwsem and s_mutex, recovery overriding fencing
+- 24-38 synchronize the cap teardown of sessions with async creates,
+  and fail async creates and unlinks that are lost
+- 39-44 fix the teardown of the sessions of a fenced client, reconnects
+  and the lifetime of snap resources
+- 45-51 validate snap messages and fix the SPLIT deadlock
+
+Link to v1: https://lore.kernel.org/ceph-devel/20261210134637.2780469-1-max.kellermann@ionos.com/
+Link to v2: https://lore.kernel.org/ceph-devel/20261214110600.3744103-1-max.kellermann@ionos.com/
+Link to v3: https://lore.kernel.org/ceph-devel/20261216171224.1546604-1-max.kellermann@ionos.com/
+
+v5:
+- new patch: drop the pins of a request only if it took them
+- new patch: don't take over an existing inode for an async create
+- new patch: don't wait for I_NEW inodes in readdir prepopulation
+- new patch: release the new inode if ceph_get_inode() rejects the
+  number
+- new patch: count only hashed inodes in total_inodes
+- new patch: don't replay aborted requests
+- new patch: fail async unlinks that get -EJUKEBOX after the
+  submission
+- new patch: reject delegated inode ranges that wrap around
+- don't export caps when the client is fenced: move the helper to
+  super.h
+- don't reconnect sessions when the client is fenced: also after a
+  forced unmount, and in mds_peer_reset()
+- don't wait for an async create under mdsc->mutex: reject replies
+  before the deferred resend, and cancel the resend when the request
+  is unregistered
+
+v4:
+- new patch: assert mdsc->mutex in __verify_registered_session()
+- new patch: don't take the root inode away from the mount request
+- new patch: don't look up a new r_parent with ceph_get_inode()
+- new patch: add ceph_find_inode_nowait()
+- new patch: don't wait for the reply directory inode under snap_rwsem
+- new patch: don't wait for the inode of a long snapshot name
+- drop a reply if its session was torn down: clear the target inode
+  under mdsc->mutex before releasing it, and document that nothing may
+  wait for I_NEW under mdsc->mutex
+- new patch: drop cap messages of sessions that were torn down
+- new patch: don't let session recovery override fencing
+- new patch: don't export caps when the client is fenced
+- new patch: use the target inode of a LOOKUPINO only if it succeeded
+- new patch: don't wait for I_NEW inodes when removing session caps
+- new patch: ignore stale OPEN replies
+- new patch: don't add caps to sessions whose caps were removed
+- new patch: move the auth cap of a forwarded async create in a helper
+- new patch: don't wait for an async create under mdsc->mutex
+- new patch: assert s_mutex in ceph_iterate_session_caps()
+- new patch: keep the position of a cap iteration when a cap is moved
+- new patch: don't move the cap of an async create to a torn-down
+  session
+- new patch: take a reference to the session of an async create
+- new patch: don't dereference a cleared snap realm in async creates
+- new patch: fail async creates whose session was torn down
+- new patch: complete async creates that fail before the inode is
+  published
+- new patch: fail async creates that get -EJUKEBOX after the
+  submission
+- new patch: don't kick cap flushes of a failed async create
+- new patch: don't reopen the connection of an unregistered session
+- new patch: don't reconnect sessions when the client is fenced
+- new patch: release the global snap realm pin only once
+- look up split inodes: skip reserved inode numbers again
+
+v3:
+- rebased onto ceph/testing; d43fcb0d6bac there already bounds the
+  split lists, and f812377be58c discards an unfilled target inode in
+  handle_reply()
+- validate the split lists: now only skips them up front and fences
+  the client for a SPLIT, too (new subject)
+- new patch: don't unregister a closed session twice
+- new patch: don't link the unsafe target of an unregistered request
+- new patch: wake unmount when the last request is unregistered
+- new patch: fail new inodes with iget_failed() if filling them fails
+- new patch: fail the new inode if an async create cannot be submitted
+- new patch: drop a reply if its session was torn down meanwhile
+- new patch: fail the requests of sessions that are torn down
+- new patch: don't wait for closing sessions when the client is fenced
+- new patch: don't free snapid maps that are still in use
+- new patch: fence the client if a snap message is cut short
+- new patch: check the trace length of snap messages
+- new patch: fence the client if a split realm cannot be created
+- new patch: put the split realm if the snap trace is bad
+- look up split inodes: wait for inodes that are still I_NEW and retry
+  instead of skipping them, looking up again those whose instantiation
+  failed; check the realm info before the lookups
+
+v2:
+- new patch: move the snap client fencing into a helper
+- validate the split lists: fence the client on a bad count
+- look up split inodes: look up missing inodes again under snap_rwsem;
+  allocate the inode array with __GFP_NOFAIL
+
+Max Kellermann (51):
+  ceph: assert mdsc->mutex in __verify_registered_session()
+  ceph: don't unregister a closed session twice
+  ceph: don't take the root inode away from the mount request
+  ceph: don't link the unsafe target of an unregistered request
+  ceph: wake unmount when the last request is unregistered
+  ceph: drop the pins of a request only if it took them
+  ceph: don't take over an existing inode for an async create
+  ceph: fail new inodes with iget_failed() if filling them fails
+  ceph: fail the new inode if an async create cannot be submitted
+  ceph: don't look up a new r_parent with ceph_get_inode()
+  ceph: add ceph_find_inode_nowait()
+  ceph: don't wait for the reply directory inode under snap_rwsem
+  ceph: don't wait for the inode of a long snapshot name
+  ceph: don't wait for I_NEW inodes in readdir prepopulation
+  ceph: release the new inode if ceph_get_inode() rejects the number
+  ceph: count only hashed inodes in total_inodes
+  ceph: don't replay aborted requests
+  ceph: drop a reply if its session was torn down meanwhile
+  ceph: drop cap messages of sessions that were torn down
+  ceph: don't let session recovery override fencing
+  ceph: don't export caps when the client is fenced
+  ceph: use the target inode of a LOOKUPINO only if it succeeded
+  ceph: don't wait for I_NEW inodes when removing session caps
+  ceph: ignore stale OPEN replies
+  ceph: don't add caps to sessions whose caps were removed
+  ceph: move the auth cap of a forwarded async create in a helper
+  ceph: don't wait for an async create under mdsc->mutex
+  ceph: assert s_mutex in ceph_iterate_session_caps()
+  ceph: keep the position of a cap iteration when a cap is moved
+  ceph: don't move the cap of an async create to a torn-down session
+  ceph: take a reference to the session of an async create
+  ceph: don't dereference a cleared snap realm in async creates
+  ceph: fail async creates whose session was torn down
+  ceph: complete async creates that fail before the inode is published
+  ceph: fail async creates that get -EJUKEBOX after the submission
+  ceph: fail async unlinks that get -EJUKEBOX after the submission
+  ceph: reject delegated inode ranges that wrap around
+  ceph: don't kick cap flushes of a failed async create
+  ceph: fail the requests of sessions that are torn down
+  ceph: don't wait for closing sessions when the client is fenced
+  ceph: don't reopen the connection of an unregistered session
+  ceph: don't reconnect sessions when the client is fenced
+  ceph: release the global snap realm pin only once
+  ceph: don't free snapid maps that are still in use
+  ceph: move the snap client fencing into a helper
+  ceph: fence the client if a SPLIT has bad split lists
+  ceph: fence the client if a snap message is cut short
+  ceph: check the trace length of snap messages
+  ceph: fence the client if a split realm cannot be created
+  ceph: put the split realm if the snap trace is bad
+  ceph: look up split inodes before taking snap_rwsem
+
+ fs/ceph/caps.c       |  28 +++-
+ fs/ceph/crypto.c     |  39 ++---
+ fs/ceph/dir.c        |   9 +-
+ fs/ceph/export.c     |   8 +-
+ fs/ceph/file.c       | 114 +++++++++++---
+ fs/ceph/inode.c      | 120 +++++++++++++--
+ fs/ceph/mds_client.c | 358 ++++++++++++++++++++++++++++++++++---------
+ fs/ceph/mds_client.h |  14 ++
+ fs/ceph/snap.c       | 225 +++++++++++++++++----------
+ fs/ceph/super.c      |  17 +-
+ fs/ceph/super.h      |  17 +-
+ 11 files changed, 731 insertions(+), 218 deletions(-)
+
+-- 
+2.53.0
+
