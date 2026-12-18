@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601264;
-	b=KnkBnOEsUE+ZQw9h+N9ekrq290hnMFLFY8y1wW95JrNN1Wqwz0bMmcAVwI1kpDDFNPub
-	 0oTgIFM2CaZbfuV3zDzrmdyNmy/Nbd67HpZuKIpcjVU2Df7tL4+/9+WEBsikwJcG5E9IS
-	 r0U4JHATN0iJZ6CJQdQZvwf4ex9k++mv5O6DslQ1knaOOHSh+iCgg3CM5CXNRuP1JmzB6
-	 S69CAuDerxxI/B/isoRc8/zCMLW/ZUD2gxVs0NhbE8bwk4Scuc5Lt4KXCVsDgTMTC89lT
-	 Gt6KUqic/xwq02djT7KogoYgIuFe4occrAviZs2xc3tlPXVtojYEudHJJ1Tpe61jLqg==
+	t=1797601279;
+	b=mSTMTzRYKyBMETVX2y5nz8h09H2KraMYi6K2d7lfWWA5WdmywHYTWbwjkczGKXsFc/Sv
+	 swtfIWNRmAm6d/05EXlDJpBHV/NxcaGYuQGdHjhOacfliax1E8tOmB+puI7H1cDF/BiOM
+	 OehnftR/CGZs984kPNlvoh5BjUiy64oC60hL7Bmv+qgANZp2Rg1xzE/ieM5WsKhsxb5C7
+	 bq9dvd93OtpDdWVWcr5YzUiv14TOSUOhGZLzKIHkepk9DyMbjJeZoOLlTmdOQrcv0zvHX
+	 /ksxGGTsQrZ3lTcu5vOeFwHUGToisOYmAgA+FohwSroXRfsvQEoMYDrCaZuvwoZnl9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601264;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JCp2vNrRO6Pa+5nyw8yycol1/HGQRptWYCVX3GuV4lY=;
-	b=cGdrYkJ5X5QSLCI49uvs4n4f4ihrZ4/PHYNWzr7AqQ42qxpdxIxczWqGi9T4olaGpAfc
-	 OlMmSYJ66zrhlBW+p5cYxOTpwtGvy/pKGbZQJIUdZve4DEDTaVPIjaLd3G2PEXYQUtwjY
-	 Ivzu5PUkCReDmaH2TsMV0ZTXJbWg1NkKJ42+VIQu/eWIiZ0L3+YQNX18YMeVZkNZ/aSep
-	 ZRXdGTQSZIxNouIWqYDe0Tt5DTYclhJPoJ1eutNMSklnBaNrzPyPjss6jDo/Yls07sgFB
-	 xWLwm/+28DFzV0mHJEQAzuFsTV3hb5StWRY34Boa1binr0ZosBUqtirR2hK/z6LOn6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601279;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	b=etjVO/IQHLTt8WfFavqfM+6FpL/8CuxrzSrfeKq7kVShGGkHebVDARXQiAJG7HrhCgi4
+	 G0bbyUIIgfc24NEW9U5OUyp2r4Z3ukVuYz7SbyRWMwQikYKJBexNcOuo1a8dOsuH4QdZc
+	 UPI6Dsv8PZXZ+dMPQFfDBEKN81+C+Z0zfPsglZPO6fqz4sJ1oLcKiR4/osi4WO8JBeV8y
+	 syIXnu0ng1qBu01dzvn69u4WAyVikkJPsTL0s6OfrQJMXp0iwWRXZ+buauQYavadAb2x3
+	 xf4ZihAE02RUw3feAdZIQ13fd3icwbW19Ee/CHMv/7itt27u/yoQL+tua2xCyW7p7UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjOZ9stp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8C2606A32D;
-	Fri, 18 Dec 2026 13:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCCB606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCCB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjOZ9stp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233B81F000DB;
-	Fri, 18 Dec 2026 13:40:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601264;
-	bh=JCp2vNrRO6Pa+5nyw8yycol1/HGQRptWYCVX3GuV4lY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DjOZ9stpghhXCZFwX3bUdUXenP0uH+jCq/C4hsrjOLRkcB4pm1BAqR+4MkwqYewzS
-	 iAPUdfqFZs5tp2xXGzkPpAa956vpk3KkPY2fAGXc0hmPu/0FSiTCp8KquPGBRQturm
-	 y+elz6OyIvpvXhj/Jh4Hd+MfqPDGeFuLJLaBEcN5U7ozXchTVlwxa8mtCGCVtvjZ82
-	 2+oSzcaLqG14DN56MS8yzgDMwOYBGYVHqrGfxhh39VNchTuHCLyqOqJnHR61eu4tpK
-	 e8+t6S5RvltDDYAFuxP3dHfTOrgMqLDJy2zh8pWm8APZGh7xrq2T9Oy9vbVXgTRCCh
-	 KzXQpWl5CrQqw==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexander Duyck <alexanderduyck@fb.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: Stuart Clark <stuclar@meta.com>,
-	Richard Patel <ripatel@wii.dev>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Mina Almasry <almasrymina@google.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	kernel-team@meta.com,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	David Wei <dw@davidwei.uk>,
-	Tao Cui <cuitao@kylinos.cn>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 08/15] xsk: Drop references of a run of buffers at once
-Date: Fri, 18 Dec 2026 14:38:33 +0100
-Message-ID: <20261218133846.1145413-9-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218133846.1145413-1-bjorn@kernel.org>
-References: <20261218133846.1145413-1-bjorn@kernel.org>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65
+DKIM2-Signature:  i=1; m=1; t=1797601276;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:F+iO32uJO+RhKEk9tt92bmJ5AGmu
+   rRekfVF0pXxL3QMtUiUbr8BKJS8hTwLmg3dSy0bV3KjUIzUJiu/dH5uOfgSYthwb+xraS6dPpZc
+   GwJm//I3KvtW25KMF02r6ZzzpmCbMyzcyXqT4BaIRNu7g1wYUdyQHmfTTrhNz+kFSYJ93cXQM2G
+   sjQqeEa3dZOmRLUadkj5ZbW0CeV1wUSao6y22dUNxP0ODmzPxQOqKTfYwcKdUNrTljM101RtE97
+   N4WNRErMnUez5QxH7dxOLP4Ws++bT1wlF9RXgWvY4N+8Za+tJhWoDG3OGAJNCClQKTvbvvw2Hj2
+   McIPvRImixAtTw==;
+Message-Instance:  m=1;
+ h=sha256:
+   gYSsFO2NJBi1nZYlov+dCvIDRd7/whkhDkqM/iFoSRA=:
+   aXK7jRImL13p+GF4LZrKtzoV/8r6brcQz7G8CUqqdSY=,
+  sha512:
+   3D7ySlOZsI/mNR+1mrx1Dpm1VfTKx8ytaJ0V1NWhTbpxTBJnn3ipOcPDD+iHHkHZKmPKl+Q7+NhtZf7e/RNoaA==:
+   kPTQuj3cBSQ5Fzdmcql+Ay8ESwpuWOWRm35gSL71m5zGFblGLDTyQWX3PnH0L51XFYI3VXsg5vrX4Bd3c5tQBA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797601262; x=1798206062; i=markus.elfring@web.de;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=FIN6kR65uyi7/FHSfhkkMWR73x4b1kkXPZQJh/QlDy8BFO8xVpmtrHPhWR3p0gxJ
+	 HPjotQdtbEFpg+uei/e9YZqgxbXvB2Z/fdiitwyEQ4SktRoVHDOP8aYOlWIn8Q6Lx
+	 UHm82q+1mWBNGZiJePUjGWe9KeM/ITNKhufvAn8skwvYfCePO4X47nb7ZwKsdfTlG
+	 frImdVPN9bsTvu4vWp2II5YtgeTx38EeNASs69qn9OyA02UPYAasqRYoASUpJBFca
+	 horSnRs579TE3aNLm2QK4ak5+OlL0QEvjyB5egjeezWGKEggd5yGUhM+w3/qiXK1S
+	 keuEbAigBclG7q24Ag==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mm9VU-1y53Fe122a-00qmX1; Fri, 18
+ Dec 2026 14:41:02 +0100
+Message-ID: <1d8125ba-b76f-4961-a499-d6405388dd8d@web.de>
+Date: Fri, 18 Dec 2026 14:41:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,237 +79,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: Jialin Yang <zeshimengxin71453@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Jianping Li <jianping.li@oss.qualcomm.com>
+References: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on
+ reboot
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:C/XZaQorPrjTIOLtiVa+3Sx16+uuu4pMllitKQUgfcBe7IBMq1+
+ yBngTIi8BDkdYm+5FrHtIoal0KXuE/hMT1lLgiSLWoHa9VYI4vf+9q7UKZQLsxpsZxqSIDJ
+ RencVT500kr5RwuUTAZdc33TadWuS+f3neuy1Q/vjQJnhdkkuAv8H09rJLfTGLfAJT8oJdf
+ c62COK4sXeAf9l7847nng==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:fSxhwIav3fM=;89xeTcIutM9WOUHrFBajQQ3HDvA
+ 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
+ xZy5ArDuMZB0Mm1yZtOoGDnC
 
-Currently, the AF_XDP provider drops the page pool reference of a
-buffer inside the redirect, before the driver drops its own. A driver
-that lets go of a page after its last buffer still holds the chunk
-then, so the chunk returns later, on an extra empty descriptor. A
-return in the middle of a poll also shows the RX ring and wakes the
-reader.
+=E2=80=A6
+> +++ b/drivers/misc/fastrpc.c
+=E2=80=A6
+>  @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct =
+fastrpc_channel_ctx *cctx,
+>  			       DMA_ATTR_NO_KERNEL_MAPPING);
+>  }
+> =20
+> +static int fastrpc_reboot_notify(struct notifier_block *nb,
+> +				 unsigned long action, void *data)
+> +{
+=E2=80=A6
+> +	spin_lock_irqsave(&cctx->lock, flags);
+> +	rdev =3D cctx->rpdev ? &cctx->rpdev->dev : NULL;
+> +	spin_unlock_irqrestore(&cctx->lock, flags);
+=E2=80=A6
 
-Drop the references of a run of buffers from one chunk together, when
-a buffer comes from another chunk or at the NAPI flush. A chunk that
-this frees returns on the descriptor of the last buffer of the run. A
-return while a run is pending ends the run first. Returns wait for the
-flush of a poll that delivered to the socket, and go out at once
-otherwise.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(spinlock_irqsave, &cctx->lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L642-L645
 
-Only the queue NAPI delivers, so a run needs no lock and never
-outlives its poll. A receiver that goes during the poll still gets its
-run dropped before its RX ring goes.
-
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
-Changes in v3:
-- Reserve RX room for a pending run only when one exists, so that an
-  RX ring of two entries receives (Sashiko).
-- The comments name no driver.
-
- net/xdp/xsk.c    |  2 +-
- net/xdp/xsk_mp.c | 82 +++++++++++++++++++++++++++++++++++++-----------
- net/xdp/xsk_mp.h |  2 +-
- 3 files changed, 66 insertions(+), 20 deletions(-)
-
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index ec195a73a820..6941a25d552c 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -470,7 +470,7 @@ static void xsk_flush(struct xdp_sock *xs)
- 	struct xsk_mp *mp = READ_ONCE(xs->pool->mp);
- 
- 	if (mp)
--		xsk_mp_flush(mp);
-+		xsk_mp_flush(mp, xs);
- 	xskq_prod_submit(xs->rx);
- 	/* The provider releases FILL as it takes it, see xsk_mp_take_fill() */
- 	if (!mp)
-diff --git a/net/xdp/xsk_mp.c b/net/xdp/xsk_mp.c
-index fc6c025ade6b..e33d88c7ee86 100644
---- a/net/xdp/xsk_mp.c
-+++ b/net/xdp/xsk_mp.c
-@@ -8,9 +8,11 @@
-  * span chunks. Each buffer of a packet that XDP redirects to the socket
-  * becomes one RX descriptor, at the address the device chose.
-  *
-- * The socket drops the page pool reference of each buffer it takes. A chunk
-- * goes back to userspace once nothing in the kernel uses it, if a buffer of
-- * it reached the socket: the descriptor of the buffer that freed it carries
-+ * The socket drops the page pool references of the buffers it takes, those
-+ * of a run of buffers of one chunk together, once a buffer of another chunk
-+ * comes or the NAPI poll ends. A chunk goes back to userspace once nothing
-+ * in the kernel uses it, if a buffer of it reached the socket: the last
-+ * descriptor of the run that freed it carries
-  * XDP_RX_CHUNK_RETURNED, or, when the device lets go of the chunk later, an
-  * empty descriptor at the chunk does:
-  *
-@@ -84,6 +86,13 @@ struct xsk_mp {
- 	 * file.
- 	 */
- 	struct xsk_queue *fq;
-+	/* Chunk of the last buffers the socket took in this NAPI poll, and
-+	 * their number. Their references are dropped together, see
-+	 * xsk_mp_drop_pend(). Set only from the socket taking a buffer until
-+	 * the flush of that poll, or a return in between.
-+	 */
-+	struct net_iov *pend;
-+	u32 pend_nr;
- 	/* Page pool of the chunks that went back to userspace and still count
- 	 * against it, and their number, see xsk_mp_returned()
- 	 */
-@@ -285,19 +294,24 @@ static void xsk_mp_publish(struct xsk_mp *mp, struct xdp_sock *xs)
- 	xs->sk.sk_data_ready(&xs->sk);
- }
- 
--/* Drops the reference of the buffer of @niov that the socket took at the
-- * last RX descriptor. Only the owner of the queue changes the count of a
-- * chunk that delivers to the socket, so this needs no atomic.
-+/* Drops the references of the buffers the socket took from one chunk. Only
-+ * the owner of the queue changes the count of a chunk that delivers to the
-+ * socket, so this needs no atomic.
-  */
--static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
--			    struct net_iov *niov)
-+static void xsk_mp_drop_pend(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	struct net_iov *niov = mp->pend;
- 	struct xdp_rxtx_ring *ring;
- 	atomic_long_t *count;
- 	long left;
- 
-+	if (!niov)
-+		return;
-+
-+	mp->pend = NULL;
- 	count = netmem_get_pp_ref_count_ref(net_iov_to_netmem(niov));
--	left = atomic_long_read(count) - 1;
-+	left = atomic_long_read(count) - mp->pend_nr;
-+	mp->pend_nr = 0;
- 	if (left > 0) {
- 		/* The device still uses it: its last put hands it off, onto
- 		 * a descriptor that the RX ring keeps room for
-@@ -310,8 +324,9 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		return;
- 	}
- 
--	/* Free: back to userspace with this descriptor, with the count of a
--	 * free netmem
-+	/* Free: back to userspace with the last descriptor of the run, with
-+	 * the count of a free netmem. No return comes between a run and its
-+	 * end, see xsk_mp_hand_off(), so that is the last one reserved.
- 	 */
- 	atomic_long_set(count, 1);
- 	mp->owed -= niov->mp_hand_off;
-@@ -324,6 +339,17 @@ static void xsk_mp_drop_buf(struct xsk_mp *mp, struct xdp_sock *xs,
- 		XDP_RX_CHUNK_RETURNED;
- }
- 
-+/* The socket takes a buffer of @niov at the next RX descriptor */
-+static void xsk_mp_take_buf(struct xsk_mp *mp, struct xdp_sock *xs,
-+			    struct net_iov *niov)
-+{
-+	if (mp->pend != niov) {
-+		xsk_mp_drop_pend(mp, xs);
-+		mp->pend = niov;
-+	}
-+	mp->pend_nr++;
-+}
-+
- static netmem_ref xsk_mp_alloc_netmems(struct page_pool *pp, gfp_t gfp)
- {
- 	/* The NAPI owns the need_wakeup flags */
-@@ -402,6 +428,7 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- {
- 	struct net_iov *niov = netmem_to_net_iov(netmem);
- 	struct xsk_mp *mp = pp->mp_priv;
-+	struct net_iov *pending;
- 	struct xdp_sock *xs;
- 
- 	niov->mp_hand_off = 0;
-@@ -423,8 +450,20 @@ static bool xsk_mp_hand_off(struct page_pool *pp, netmem_ref netmem)
- 		return true;
- 	}
- 
-+	/* A NAPI poll that delivered to the socket shows the descriptor with
-+	 * its flush, as when the driver cleans its rings after its packets
-+	 * or a program drops a packet. A pending run ends first, so that its
-+	 * last descriptor stays the last of the run. A NAPI after its flush,
-+	 * as when the driver reposts buffers, shows the descriptor at once,
-+	 * and so does an owner outside the NAPI, which runs only while the
-+	 * NAPI cannot. Only the NAPI of the queue puts the socket on its
-+	 * flush list.
-+	 */
-+	pending = mp->pend;
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_return(mp, xs, niov);
--	xsk_mp_publish(mp, xs);
-+	if (!pending && !xs->flush_node.prev)
-+		xsk_mp_publish(mp, xs);
- 	rcu_read_unlock();
- 	return true;
- }
-@@ -793,10 +832,11 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			goto drop;
- 
- 	/* Room for the packet, and for a return of every chunk that the
--	 * kernel owes after it, so returns never wait: those it owes, and one
--	 * per buffer, as the device may keep the chunk of each
-+	 * kernel owes after it, so returns never wait: those it owes, the
-+	 * pending one if a run is pending, and one per buffer, as each may
-+	 * start a run whose chunk the device keeps
- 	 */
--	k = 2 * n + mp->owed;
-+	k = 2 * n + !!mp->pend + mp->owed;
- 	if (xskq_prod_nb_free(xs->rx, k) < k) {
- 		xs->rx_queue_full++;
- 		return -ENOBUFS;
-@@ -815,9 +855,9 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 			       skb_frag_off(frag);
- 			len = skb_frag_size(frag);
- 		}
-+		xsk_mp_take_buf(mp, xs, niov);
- 		__xskq_prod_reserve_desc(xs->rx, addr, len,
- 					 i + 1 < n ? XDP_PKT_CONTD : 0);
--		xsk_mp_drop_buf(mp, xs, niov);
- 	}
- 
- 	if (!head_desc) {
-@@ -833,13 +873,19 @@ static int xsk_mp_rcv(struct xsk_mp *mp, struct xdp_sock *xs,
- 
- /**
-  * xsk_mp_flush - give back chunks at the end of a NAPI poll
-- * @mp: provider of a socket that received in this poll
-+ * @mp: provider of @xs
-+ * @xs: socket that received in this poll
-+ *
-+ * @xs comes from the flush list, as the provider may have dropped it as
-+ * its receiving socket during the poll, see xsk_mp_del_sock(). Its RX
-+ * ring stays until the poll ends.
-  *
-  * Context: the queue NAPI, from xdp_do_flush(), before the RX ring is
-  * submitted.
-  */
--void xsk_mp_flush(struct xsk_mp *mp)
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs)
- {
-+	xsk_mp_drop_pend(mp, xs);
- 	xsk_mp_flush_returned(mp);
- }
- 
-diff --git a/net/xdp/xsk_mp.h b/net/xdp/xsk_mp.h
-index b2e3909f282f..3a83b615396b 100644
---- a/net/xdp/xsk_mp.h
-+++ b/net/xdp/xsk_mp.h
-@@ -13,7 +13,7 @@ int xsk_mp_bind(struct xsk_buff_pool *pool, struct net_device *dev,
- 		u16 queue_id, u16 flags);
- void xsk_mp_unbind(struct xsk_buff_pool *pool);
- int xsk_mp_wakeup(struct xsk_mp *mp);
--void xsk_mp_flush(struct xsk_mp *mp);
-+void xsk_mp_flush(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_add_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- void xsk_mp_del_sock(struct xsk_mp *mp, struct xdp_sock *xs);
- bool xsk_mp_rx_taken(struct xsk_mp *mp);
--- 
-2.53.1
-
+Regards,
+Markus
