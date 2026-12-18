@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607867;
-	b=lYfpK7UU212JF0VtNyjkLickzZQfnCpSx+/XQng6da/ycnuV29JLUE+FEA6tiKadATbR
-	 6bU6qnAcEJTAGclVMQ+6NaMzktsMvWmdY9Daycfed3ICjI2UmiNF7DCK9gZQf8wK6atWk
-	 E0dzyNyvhIGRDrHisPf06FDu02EqMIYIRThrPyTZf7me+W9eKFhdiiutOksmxdVcClSLy
-	 sXe+zBDrMKQ26xMepHlPSCsKMsV4Z1q39ndYB1T6owjEL7Gao41dboaIafs9O7w86eKvy
-	 /7G9PuRf0XT89Jtbck1kaYHYJ9p0y+3Mztlq3JoRYQMCQbETuUfqrNF/vrdVMdwonuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607867;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:References:
-	 Subject:In-Reply-To:From:To:Cc:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Sender;
-	bh=H5Z3BSZIQTa4eLC0zgbcehptcETbVkeOPTWXpDHWWh8=;
-	b=ln9iiWfYzEfdViqVs9NLE1uwHOyA57empSNCGB2wa7h6OuUcD5nuFOUImjP0L04zgT1g
-	 LRjfTkJXEmt8T5dad4eP3DBh4I/xNdgsa7/KE64DrlY4UXnxKEo7APVxxv/VHq1PXF71v
-	 QiAPcu37pMcDNDU+ZMe6jEnWQC4dCog+ynOTfaD3iQvg/VEP51tXwanApH32ulpjJUWbd
-	 uRp0xQkSsz3kn8IeNsSBChFFOr3IQPUT/S0GMNkBRAXN/eNvbt5YoELFhumzWJpo7yY/O
-	 H5W8V30yE1zqvuoEcb9dehZl9LBwc1QI7TR9uLpPafdpzCpOuHjM5ohcUOklpgPngYQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codethink.co.uk;
-	spf=pass smtp.mailfrom=codethink.co.uk;
-	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=2vWSygR7;
-	arc=none smtp.remote-ip=46.37.160.117
-Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797608022;
+	b=EsNbKGdKNJjGjCFRI+Dy9bFU3lrQXDF6aydBz4fB9i2FXlyTr5OUwG5lasDePmnROGWw
+	 vQD6OtausG8gxJfLjlppvRNj3Kb3g7WVUO3LZPtBMAdNwB6eym9hfhiMZK33FjaxCAnFR
+	 N9LWPt62NmqQWnoYnpgvd7ariDnrtfZZBwD6pBpeaiVHdyuEW3eaiXzCHt/OtQ1jeTGgI
+	 LjBaD4xKLqfcgDDcGLNAxCT+00y5LrsJeuRMINTtgOXtJ+j565NO9K62n4nes/cybB+ZY
+	 GH4NTFLt6hwW/5a5uWR9dtZQ4X4Xwvp5weX3TeAFKgR6Iapfdz7nqR1ZJNtFqhb4q5A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608022;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FDatZGu3nMfqQevNfteD4ySMf+83KBV4yGFqFNWI/tI=;
+	b=E13YsBSXFch6i4AjWM3nm1EI6pb8Lxl3qFqauNa2Qsnb80T/Yu9ICkEWNM1nYYJulvuC
+	 yHj1zxXq40Tn28VavtAf5F47WrXe5vleWRDI7J0Uj//Nqs/s4gfXA09K1T42v+ECgsoYF
+	 ov/9oYeecOC1OGPy8cECptnpn32rgkYUhBx8ooZUqqvAi4DCG0o/3X9lqXpfmgKQzFN2R
+	 kNFT2tro/5nN5goEjAo3VJ4fSLorn7Kl0kp5fnmyo9nLrjU4o9xOB28Cdb70LstQgmJJJ
+	 WyDRcd+dBdnp1SF/i28GOJeqyLMHKYe8RxnoRoV3IoVpfPt36w4WQoB8vyV2Ixqc2gQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gskIyZDl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.45
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013045.outbound.protection.outlook.com [52.101.72.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6299D606A33E;
-	Fri, 18 Dec 2026 15:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6299D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8732F606A32D;
+	Fri, 18 Dec 2026 15:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8732F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=2vWSygR7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=codethink.co.uk; s=imap6-20260915; h=Sender:Content-Transfer-Encoding:
-	MIME-Version:Cc:To:From:In-Reply-To:Subject:References:Message-ID:Date:
-	Reply-To; bh=H5Z3BSZIQTa4eLC0zgbcehptcETbVkeOPTWXpDHWWh8=; b=2vWSygR7QAG6wDWn
-	5s5I1REIibPrNvkedCAcWtj5ELN7ZUhs+Hebef3yXbXq+mSAi8lmDwR/54WVyNR/Fw+BkCp9yhBqi
-	2A6wZdl/ozZYDySgyGbuv84aHHQq0GxhbWOchMXBRgpcXqV1WWynU4Uxw50cp7FNHASEbazdVWF8k
-	c6e3CJR6eZwOC1IFqfQJaN+Us6q3t8Fz9vnlxRJPfq6H8F9KRjQJj2UzK49iSkEsJFmnpcrowte/P
-	fypHSNoKxBQSVBF66eoiwejojGwPQgFgMYeSQojNgdMAa2PNUXZWkbSHA9I+DLd1CaoHJkb+DMivF
-	/hxWTwsL1QSEwXSgBQ==;
-Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
-	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
-	id 1xeZv8-009xqN-4Q; Fri, 18 Dec 2026 15:30:58 +0000
-Date: Fri, 18 Dec 2026 16:30:57 +0100
-Message-ID: <bab4e33e58f8f1a287a0320656e9c3bb@codethink.co.uk>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de> <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de> <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb> <bca333612357088af0bbb46c53cbd9af@codethink.co.uk> <20261218142754.QYrA3gCJ@linutronix.de>
-Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
-In-Reply-To: <20261218142754.QYrA3gCJ@linutronix.de>
-From: Matteo Martelli <matteo.martelli@codethink.co.uk>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, rcu@vger.kernel.org, linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, luca abeni <luca.abeni@santannapisa.it>, Yuri Andriaccio <yurand2000@gmail.com>, Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, "Paul E. McKenney" <paulmck@kernel.org>, Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal =?iso-8859-1?q?Koutn=FD?= <mkoutny@suse.com>, Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gskIyZDl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oH34SDratTqDzzaxK96W2hDZ3MSkFe40ubY10pTQp+iM0D9qcl1mm3+fqkuNo1wYfBIFjXyclyD7IfbADdNjhAUic3ImjnrvzvE/2lfLrSWNd4KpMAMAo2vsrSQEuPj8snQ2iO320gSxlMzAEJv02IGCWpkE/x4WJ29c06F8rLFFtvfU3UhAKGfXzmWJzYLOKr94CEj111Fa2X8RkLc4AT/kFzzh5Tq+0Ix9w9ykV3kcqaKI2JDHVaFQsv2MPN919zzGZ/T6u4/N20+j8AvR9VqBQN8P5M0QGVxi5k7s/smAAFhoJkc73qMpqDnJuX5fSxULw90RoIs0TpWEYuK1sg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FDatZGu3nMfqQevNfteD4ySMf+83KBV4yGFqFNWI/tI=;
+ b=x8nZyiRLy4D+j1E0BPOn9AFtNU3soYWschcFssj/qkvmGN3waS//kb0Psd1E2TNwbn6RjjDw9MYFBNFRvrt0FRET+kU3jq4FmXm4acSBunUD/isnLYeGy6N1FyjBFT9MbMwnJS0050fVxvHzJ4offNVN6bEAoeiEdtsoN3wlRoYkZ4wrsOS5pkH2kSJkFBlcBOBCU6/3JtUa/ClgrCcb4JIKBYmbGguhjAYEtnGIEOJCUHd60AI1r4Bp294yjvW1PvAjiby/iS6rnvG8zQjhTXDUR/de81CsQVHI5GTG5AWEXBXTK85aQ4reOUNkeEUsprBB3EJLaiAj/UKil2fPnQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FDatZGu3nMfqQevNfteD4ySMf+83KBV4yGFqFNWI/tI=;
+ b=gskIyZDlPxYVB3U1j9M1A1a19HEGM7+P1Jz5iT4JTPMoV0nkpG3LChbsgDgrKnVQY2LiPt/lrqZotuohxhUe+wXSAEYyw6Dq3Oa/H/qyE5Ez94JIOWLJcdbMLhlVtPCZ1MY0eUzBs1LqBim382PD2KHluT8hhqDHFmtqdGvzvhCcZeFMFhRZu/HqXnpa0tdONpTIbvxtSgq679D+e1W0x35MHlbEDZOaoPOp4dqLdoNok0Zcj/qBrTnmOm1JrtvDqw7bAy3xh2jcIYb+xNkVGYX25wmsBb7VkdNlp/z6jh1vYBsiq3xEJccgB3pqwwaS3Y9X+2Z/BOLNDxLmGWnd6Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB6976.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 15:33:34 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 15:33:32 +0000
+Date: Fri, 18 Dec 2026 09:33:22 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ioana Ciornei <ioana.ciornei@nxp.com>
+Cc: Lee Jones <lee@kernel.org>, Minghuan Lian <minghuan.Lian@nxp.com>,
+	Mingkai Hu <mingkai.hu@nxp.com>, Roy Zang <roy.zang@nxp.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?B?V2lsY3p5xIY/c2tp?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
+	Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 07/12] PCI: layerscape: Read populated phandle argument
+ instead of uninitialised stack slot
+Message-ID: <ayVSQtew8tCf8rGS@SMW015318>
+References: <20261211162734.32596-1-lee@kernel.org>
+ <20261211162734.32596-8-lee@kernel.org>
+ <axw5eu4o-nfuhqfp@SMW015318>
+ <bfmuns2vxe3k4iyv7lpvjz2grw3qhouxt2c5eh3wyakz5udeia@zvf4lji4qvmi>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bfmuns2vxe3k4iyv7lpvjz2grw3qhouxt2c5eh3wyakz5udeia@zvf4lji4qvmi>
+X-ClientProxiedBy: PH7PR17CA0013.namprd17.prod.outlook.com
+ (2603:10b6:510:324::6) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,76 +107,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-Sender: matteo.martelli@codethink.co.uk
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB6976:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 26f9fd6d-5f00-400a-9c69-0c8ed91c1f3a
+request-id: c2e10068-36f9-4be3-b1f1-08df5d1c45de
+X-MS-Office365-Filtering-Correlation-Id: c2e10068-36f9-4be3-b1f1-08df5d1c45de
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|19092799006|366016|23010399003|376014|7416014|261102123227099003|261026121527099003|261021121427099003|261009223027099003|10067099003|4143699003|11063799006|56012099006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	V/8d+Z8c/rCp4J0Ce6nIWjKl/yCmtHHqlLWPueNITIIuiEoTZSk3Ep2aQFIX/DZ9hWDyStDW2cne1ZRWN7SRi66strChKascl4xOMv1iGEe6QWuGA6+khSFaXRhTXDFms1gxCmXIo75bonirKJEnqFS3Vv4soBMaHmGza17WofXeWM/T4NwK2s2LvgmFanj1kAzSrF2dl1sMi90af5cDUcDb076POQFwzTpj4ypYx+xDkBJi/ZBgM77e8qHq6A0qJdH0CvXXhFbZEqzXfIG+DPdyXyGAGp9eHBLlydL42vhBGTUwGvp5+UwXaK4BmWXkmQuHgYdj/pNM/p+Wrxhgh5VyCSqeol3Zr7QIwcmZOw3mD51GAt+PWWwP8O6Pu3adfGJYmO5Ikbfsd5TZlSMIWN1DYH6vmIebWDVfu5whEoOtNVEpkY8nTBlfCo+kypJUn7rRP5j93wWOfzRsycx84h+dWp2CMArrmMgTgpfLR0JRg+MdlveMK+Ple7Zl/+aQh+LedGrqBBRRAama4ux4+3wAuAaCFN6Fl07CxOUEwkxLkSGG69na95kvOmiB5kU30nz8ksXSRtuwqDZGlrh0x5MxdBm306I9sZs93t7vtP6S9OX13NyQlUUUjLA6pKbq2YA1UdpoHxPOlSMwJeQeiIF1QlXfO/xfI3++R7Gj/9Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(366016)(23010399003)(376014)(7416014)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(10067099003)(4143699003)(11063799006)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?JUqgUzqDib2DCIhPat+8jD6Auvdp3VwXv8E+Gvktud4ZYT3DR5M23K72RGIR?=
+ =?us-ascii?Q?y/iS7Rryidb9laGkVsd+VXWbFwrar2Avsfqr0eQbSEIdn5tq+xrYoZ4JgLxL?=
+ =?us-ascii?Q?giL/rEx9CYumpk03dDta+eRqWdx0/OyxuJKEth/YDo4qz3Mp5peXGRRHFLhR?=
+ =?us-ascii?Q?xnkYVuqtVx3sNu5OtjFIjMoPBR5pU0uYixW3fpaDiieY6/oxheZjjvtpbSHV?=
+ =?us-ascii?Q?i5j5Ciz5n6vpGkEfqX744+SXZ3+IoSxSTf5zIS8bqhZGqzWDagJOyah1s1gX?=
+ =?us-ascii?Q?//sOd0rgFY04cODAIGAvpO4gWmoZuid7ryhnUpURNg8ZB1bPfB+6y23ZhmDA?=
+ =?us-ascii?Q?QHMeL9DHOdpYBwGY224UAS2036EoicOjH26QjXjVIx0HxY873sqrGZED27Lz?=
+ =?us-ascii?Q?/mbkU5dRWJ0M0hoh+Ejjb+oktA+KazFTU0ahDC4YamhsQ/RkGJUERq0zrUVQ?=
+ =?us-ascii?Q?umgwoD3bd6HK95rcVIYxbMcW8ic0D4RT/x+65/JrVzkh2VNnb3YkT3DEV87c?=
+ =?us-ascii?Q?pqnfpr+/WXN5nJWP9j/Vpss368IFMGNsMsML/WBHw5sEZSE2G5QVcHbwaH80?=
+ =?us-ascii?Q?CHEIxZUROhK0xSdANiVFUaZkNbBXtnTlUA8jFt4PA48lDJrHruoqKa4ii6fT?=
+ =?us-ascii?Q?U1BnT/mGuM2wMM7AperqJKBQXrLj8rZDtapRAnYEbTrAwboTxcdUEhKrZiWa?=
+ =?us-ascii?Q?+wSPz97no6vVTR/AZHK+vHmhQxKRQbX6+A8dA/wcdZB3D5SvZgslgrQ2zcmq?=
+ =?us-ascii?Q?mPbbRJVULYh+/HFCYccctHDGBMfq6JCsur6IufTpTCGuNMrlBW/CG//goGjc?=
+ =?us-ascii?Q?AKNpSKFdIwNpUnC0oVv0F8MabV2+gfPY79lWzRWl0QLokqBQale18oGRa27G?=
+ =?us-ascii?Q?xfRAZtIaHOIAlBqAuWVN6RiI+vsUumnUBRoMvUogTg5C50H2CxpP3MNAupSI?=
+ =?us-ascii?Q?kuEYxQfS8Juw9+RvjKcUa0oBwYsXt5CTHwYAFvrC8XGfHtTM6SgLbe/jNMGX?=
+ =?us-ascii?Q?5D5+f0Grp0WD7Dv7X7Ll2Yi+lP3WoQh4WZ0MdnR+wdmo0maHIE52ZNseHcE+?=
+ =?us-ascii?Q?NoDvQUu8++OGkRHXceGqu7xi/PX+bBGbN6l51zDiwOvRlTLhq2IRhIHTXWOe?=
+ =?us-ascii?Q?Rb3TypKv101+ZvAbOQNf8sjI1nQVR0nPMNPjELDwWwzDymxb8g9DCxDkZiuJ?=
+ =?us-ascii?Q?tnseDqZAdaacVJcO6fD+rrVUIoJdEiCk7cXv8mmEfAtw9nRxZxdDhJr7zutL?=
+ =?us-ascii?Q?odRDvlcwt9j1UFvBK8JJu6vCe9MC/jiAztviLE2ywjJvmzxr7AOjUeNSLvzI?=
+ =?us-ascii?Q?jpfTuwvhZrdZJhoEREigSv81YXpUS0Z7PtggYQpahKH1TsZ/hrKtl6/RqeMs?=
+ =?us-ascii?Q?rTa3IOPA6bULXx4+StLvm13PWSADTwpUGuUR3VLmRUtExSmvusKsxjWmzHHi?=
+ =?us-ascii?Q?fcFKWMvW6LXbrxEAFyuHhiPGWbCWw+LTG3YQtuWsCR7LWxCIDWP0dBit/d8b?=
+ =?us-ascii?Q?BzIdu4v/ykj7B6rgO4aYvswQrG/5d5P8MQwwO4JNo9BrT8jBl/Fib52nwC+t?=
+ =?us-ascii?Q?++V5ExvsDTzFLevMzdx1MQFZ3PzI7DRCDg8x6Q8fE3VPfoA/U7+wH0CbO2KT?=
+ =?us-ascii?Q?KuyQEnGvVcdPi8KYaKkzJmi6Bb027dlNrg2lgNkPJxKzav+odEA6Hiv4u+Tw?=
+ =?us-ascii?Q?Q98TbUX4nekZnmBigeHYrEYoPKSGNDM6Lm+CflhHEZLNLU+NEz0UPVAq9GIC?=
+ =?us-ascii?Q?NZgp+Tm/f6cr15jbqnYAElRmcZhEuhq3MHSREWF3ZCbjCTdk4ItJ?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c2e10068-36f9-4be3-b1f1-08df5d1c45de
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:33:32.4859
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4rIKskjSuBc7bFtvFuiXYNoxeI9HtujbjpstQ9FCNN3XT+XQbxZk7w0LxxrfTaPWDRZ2o9uXgqxiZMR1Qf3oY8q7M1k0a0qzUKaQmXLktmvQ99GC3rH3j2YqHXoUG+vf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6976
 
+On Fri, Dec 18, 2026 at 04:50:05PM +0200, Ioana Ciornei wrote:
+> On Fri, Dec 11, 2026 at 11:57:14AM -0600, Frank Li wrote:
+> > On Fri, Dec 11, 2026 at 04:26:16PM +0000, Lee Jones wrote:
+> > > ls_pcie_probe() passes arg_count == 1 to
+> > > syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
+> > > and then assigns pcie->index from the uninitialised stack element
+> > > index[1].
+> > >
+> > > Replace u32 index[2] with a single u32 index and assign pcie->index
+> > > from it.
+> >
+> > Add Ioana, who do
+> >
+> > commit 4c8c0ffd41d16cf08ccb0d3626beb54adfe5450a
+> > Author: Ioana Ciornei <ioana.ciornei@nxp.com>
+> > Date:   Thu Mar 27 17:19:49 2025 +0200
+> >
+> >     PCI: layerscape: Fix arg_count to syscon_regmap_lookup_by_phandle_args()
+> >
+> >
+> > Ioana:
+> > 	Do we lock use random value can work?
+> >
+>
+> Frank, the patch that you are referring to only partially fixed the
+> issue, it seems. The problem as I was seeing it was that on LS1043A the
+> driver didn't even probe successfully. Unfortunately, I didn't see the
+> index issue that this patch is fixing since I didn't run any suspend
+> scenarios (the only place it's being used).
+>
+> And I don't think that there is a way in which a random stack value
+> could work.
 
-On Fri, 18 Dec 2026 15:27:54 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
-> On 2026-12-18 15:20:54 [+0100], Matteo Martelli wrote:
-> > 
-> > On Fri, 18 Dec 2026 13:34:45 +0100, Juri Lelli <juri.lelli@redhat.com> wrote:
-> > > Hello,
-> > > 
-> > > On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
-> > > 
-> > > ...
-> > > 
-> > > >  The default values for sched_rt_period_us (1000000 or 1s) and
-> > > > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-> > > > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
-> > > >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
-> > > >  real-time tasks will not lock up the machine but leave a little time to recover
-> > > >  it.  By setting runtime to -1 you'd get the old behaviour back.
-> > > 
-> > > Read on its own, this now says SCHED_OTHER gets nothing and nothing
-> > > protects it from run-away RT tasks, which isn't the case. The fair
-> > > server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
-> > > get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
-> > > root and child groups alike. So I believe I agree with Matteo's v7
-> > > comment. can't we say something like the following?
-> > > 
-> > >   The default values for sched_rt_period_us (1000000 or 1s) and
-> > >   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
-> > >   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
-> > >   server, which reserves 5% of each CPU for them by default, see
-> > >   Documentation/scheduler/sched-deadline.rst.
-> > 
-> > +1 on this. It would also make sense with the rest of the sentence: "These
-> > defaults were chosen so that a run-away real-time tasks will not lock up the
-> > machine but leave a little time to recover it."
-> > 
-> > Otherwise that should probably be removed.
-> > 
-> > While at it, it might be better to clarify this too:
-> > "By setting runtime to -1 you'd get the old behaviour back."
-> > 
-> > It's not very clear what's the "old" behaviour at this point, maybe it'd just be
-> > better to say that -1 disables the throttling behaviour? If that's the case.
-> 
-> "old behaviour" means disabling RT throttling for all RT tasks. With the
-> addition of the fair-server it takes over the throttling of RT (as in
-> SCHED_FIFO/RR) tasks.
-> The only exception are RT tasks within a RT-GROUP (that thing I
-> mark here BROKEN) which are not touched by the fair-server.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Thanks, however I meant that it's not clear here what happens when you write -1
-to sched_rt_runtime_us. I've just read the text above and in regards to
-RT_GROUP_SCHED it's like specifying runtime == period, no limit. Also, since it
-still disables the deadline admission control I think it's worth mentioning that
-here too. So suggesting something more explicit like:
-
-"By setting runtime sched_rt_runtime_us to -1, all real-time groups will have no
-limit on their total bandwidth. Note that this will also disable the deadline
-admission control of deadline tasks."
-
-Then I've also noticed that the following point mentioned just above the default
-behaviour section is also stale and it might be better to remove it:
-
-  * sched_rt_runtime_us/sched_rt_period_us > 0.05 inorder to preserve
-    bandwidth for fair dl_server. For accurate value check average of
-    runtime/period in /sys/kernel/debug/sched/fair_server/cpuX/
-
-
-Thanks,
-Matteo Martelli
+>
+> Ioana
