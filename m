@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580046;
-	b=xQglZ2Bgg5t8sFd9th3nAi18w7lcUKjEZiCZl1zld8vSInUy1t0nhyqvI6Q6UCmAvbBM
-	 LGyktvwxaB6bKYRPrdJ6R1aJPOrwvmLYcRIXliQBqN3dm3MLo0Q3wGiB8GLtlr3yyaMhy
-	 qvtIxoXE55M2Jt+GYsebQBMxHEHOF/jHkcGNJzk02ydaZdV6w+EITsYYZiptfO4m+WJWU
-	 xuRj4zbx16+p9IBJqOhCf41XVzZdszzw2BbSMp3yiZASbSDZv45+emxuAZqilOMIAs14n
-	 phbRgmGzgDakt/oLI3fhUTJlVs8WphA4aRs69mkU7vfgSq8aA/IkUEpl4UCdrxWi+ug==
+	t=1797580158;
+	b=3Dj9jg1hvbMpA4wUziNy0Tzuxz2TNIXQAopXD23emAdOILsUJawY1m7jYPU8whEbq4O/
+	 xKAxRKcpRu+FH33zJA9aRh27XNKfCuUowNpMsLuecSsNHCzhOhdU44eunPuBOUGZt1hr8
+	 lJpqxpsRk53HopgIzkJBOMlWrRoLoGyJ/ECpyQ715mEtnEziGHCjh77Nunc8vzyNozX8e
+	 vmtiS+7xDKlo3pXv5PV//GyVOAC0RXWzBjFnxL6hW1FqRHgIFRC7ExCGJmKB8BG+jaONR
+	 Cz3/xTeBkSk2UN3r34iybdHWfJYDY3FpXZHNF8dy6wKMbSDpxlmRcJN3adHIbeVD+Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580046;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-	b=v/R7Any2yc94LqAzRWj+QuDKhA5tRSWmMBXetCZXiOrbRqXd3DrgBZ3eT/BfvPDhX2lc
-	 iKBnnfzIbYpX4lT3NZ+PyVxz5bvVRYXLjR3A6W4zd+9TSAERj9Monfzjog9pMMkFFKK2F
-	 wicxoLzHMrJK89V6UQEACWzNTwniS9KjfCCzEhklWs4PBVdykcUBFGMQNIzKf98Y05MTA
-	 iPPmbZb4l1WVdJuIYentUDmLsP9rIHV8htAA5r5Xk90dif39yHj50woIwH+Sbp9fk5OoW
-	 Ps3QFw0jzj+x8I7UU31SVvPq8nKdE93I4uLvUJWfKyiC8enl/Y5ViatPHPMMKp422NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580158;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=5vfJpt+f5ERfYY/tDe0S68g/QjnydA6gKkhoa0AzHx0=;
+	b=YXFcReXQV4f1PbY0iewsYumw0h0zD3U2ItBzTLIrdbZWHXAI4hRSKbcQnRMsS4A5/T9U
+	 /ui+sOhCTh4FZ3zZ4ZwLunTjk8TjTRnwIeYX/3/2rYP1APNJnjhObtCfJYATtGy6HrXbT
+	 7MLKqNqfgOkUbeEPo8SnGkAawYlQxakBQAIuEr4VXNbfP54jqLJMsCBLWijUGwZ23PkBI
+	 Uq6mQT7qBM3x8pB7PZUqeVHfj39mG9ymZ9hUL+7TMuEFcyqfFyTN+RyCNbUkCXO/XEAeN
+	 qiMjIILGMoKwNCYDF/FFgMSYm8JwBeoDYr3pRj7Xuy69wRBthpFPsgDKuOwzWRwVqCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ou6aqqbL;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B95E606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:47:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B95E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BDA606A32D;
+	Fri, 18 Dec 2026 07:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BDA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1033416f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=I7kOeggYonS2vaIJJol4jAuMbu/a1XXKdKpnRKpfkjerCg6gwEHKREW1QTbbRa+IzP
-         rQt2rgPN4nGnqYuoNWtXnuXCfVmLztgC1k5Mdzmxg/rQFhtWErDkiV/vAr9hKIaqx6YV
-         I5TJY+wfm5MqOQs146XPyEB4lCwxlzt3q1fv8g/bsO1l87voHqleWOuj9rdW4w4v8Rtd
-         /5eAeM/gxLvn4uvMpGwAB5kJ7FaQj4aB7bafaPkK7ECwmMbZy4cm76GwkqqhvFw6yQF9
-         OJV3UeDZmXkf+8VyMkwTyta6Zv38RLv2jgtgjno7ygmq4xWwbQQsQYL5Xc6V8iLl0rOz
-         6+pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
-        b=keghJp8fxtTII/kp/wug2Bv20BklfSVrOdHPokAUdn7VFQzqRxUCUiSXObxWeI3Lv1
-         5xaOTIB9Kkgs5JO9vbBmubf8K6VtvSCu0YYe98TNIW8KCPWSnVnXNRTnodToEGQKQy/y
-         W5zf6NCYcSnZS1j+4jZl78uKq/p6nSg1FHIvNRWMkstrq4YA+zrMWNbDnScA6QL9PhYY
-         WUAoXhD1XNlb5H1JRsPz+0A9NUoE3ccqk0etU1FvTFIJo56C3lRncjWWD+hHUWoUBJc2
-         WoVlrsHUvoAVJ345EnCm+7Vc6CwsOLB6WBoMxUR0q4Ot8emqUntr47+12t38q4Wa2EhA
-         Wf7g==
-X-Forwarded-Encrypted: i=1; AL+hErFjS2hCEDDGo86J/vwbyeOd9DJyd/Vs9GvX2ZE1rkG0zAMxmm2FsekZ6761LjrOsbE2mGSsEPMkWqA2Kws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHztzC8DexySDe8JkQmqw+VzGEJBRIpN2lVLLF4F5qWWEntgUhJ
-	nmjmHpz+9xnNG955hlMVM1pwPhUoQxDynvZGESO58lexc480On79Qy7bKcyAEw5IH3k=
-X-Gm-Gg: AZFdTZdlb24mZlX8ZkvuADtv/lM70CEcDCCvw1nXUJkHgNzZflJ8Sr0S5OIySJ1l6xR
-	Z6Ps/VULn7kxixc7stfAvFHbKDg7BDRWaDrJ181g9O58AWAXul29t+6a6bw40zlxFLEHQRp8BYt
-	qEs9Wl6eOGg3s4S/FKT3taZ50ef8ROZAULvxQY+bW7qzQqkOEgT6du1MEKW0KoXXXi+q7yonult
-	jlcJN8f1qSetx/63Vlt3qDvJF0m3unl7dtHMs5vWr/m1exRSVVkJhvVWhyOJgG/aI4VFvMCtRXO
-	dOZT51UT3zT6T8Tzr13KhEbEWpzwLibuhX9XFKDOi+kvyOqoLyygialfWtdQn2PggsgXnqtXoMq
-	nUITBELgLBdqa8yf+GWnGnQlW//+uCs89EKHN+JxE2ZlnSiYKh5fTUSJAqzlttIghmSEeksI9hO
-	yO15eqQ/zIpBMECCb25s9eWJqxgR8lvgOqFAEGQybAXiqlKL+595+5au3efeFVvgaxSHeQvqV+g
-	iGa3TvPlbbIF0/d58+LM/VQbInNHHJyF9MDF9+LwhbKnQYemgL398H7V9oukvDKTq1+ChD2hW6y
-	AnbSax8KTi9CDrt8Eh6uI0XUxio6pHWWqP0yo78HFj4irj+yMKEhVPX9zouu
-X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
-Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
-Date: Fri, 18 Dec 2026 09:47:22 +0200
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ou6aqqbL
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 99864401AA;
+	Fri, 18 Dec 2026 18:49:05 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797580145;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=5vfJpt+f5ERfYY/tDe0S68g/QjnydA6gKkhoa0AzHx0=;
+	b=ou6aqqbLo9HrWoFCeZTJ4U+Fq0ZkEWcVyflOfCMF6KMxj4l2cMOeR94s64q0WyFiVB3RRv
+	4DzhjBVAxVhFRgZX5oqTAC3gnrqBvlAC5ewsoylDfQ/499ixD6Eg5gjq5kcWpodiWqZBou
+	xChHCWcw3cDygI2up7c+JsYhczRWeVJenls5KELIepG08DcNU0+tBjRlT7vJJ1pNP29i+Z
+	qt0EzuXBnjckz5Ct8goEbV7vy1YuKP8CNUK0XeaGN/uwY+xMH9kRHof5nI1J/BsvVeiM9B
+	3y9Oafj35NWxNlBAxLX5ZdrMz4R4yFWRs7kuuFb9oC7xb33+jy/rc1ED//UBTg==
+Message-ID: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+From: Alastair D'Silva <alastair@d-silva.org>
+To: wens@kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, Andre Przywara	
+ <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Alan Stern <stern@rowland.harvard.edu>, Samuel Holland
+ <samuel@sholland.org>, Maxime Ripard	 <mripard@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Vinicius Pedrosa	
+ <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>,
+  Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
+Date: Fri, 18 Dec 2026 18:49:05 +1100
+In-Reply-To: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+References: <20261213013127.3204917-1-alastair@d-silva.org>
+	 <20261213013127.3204917-2-alastair@d-silva.org>
+	 <20261218-thundering-automatic-sheep-e2ae79@quoll>
+	 <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,64 +103,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
+> On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.=
+org> wrote:
+> >=20
+> >=20
+> > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
+> > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI ho=
+st
+> > > controllers.
+> > >=20
+> > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
+> > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MB=
+US
+> > > DMA) and two resets. The OHCI controller requires four clocks and one
+> > > reset.
+> > >=20
+> > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > > ---
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ehci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 77 +++++++++++++++++++
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ohci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 72 +++++++++++++++++
+> > > =C2=A02 files changed, 149 insertions(+)
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ehci.yaml
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ohci.yaml
+> > >=20
+> >=20
+> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>=20
+> Rob was saying that the MSI-lite clock probably should be an interconnect
+> or power domain provider. I would agree. The clock does not feed this
+> peripheral directly.
+>=20
+>=20
+> ChenYu
 
-> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
-> hysteresis, and unused slots 0 K so their falling comparators do not
-> wrap to the highest code. The thermal core has no callback for a
-> changed hysteresis, so a new hysteresis of the hot trip takes effect
-> the next time the thresholds are programmed.
+Agreed, this will affect a number of peripherals.
 
-The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
-THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
-could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
-inside the operating range. That's harmless today (INTEN bit 7 is clear,
-and pending doesn't latch for disabled sources), but parking it like
-slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
-same rule, and would matter if bit 7 is ever set for THERM_TRIP.
+I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
+blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
+reply yet. I also saw your note on the CCU thread [2].
 
-cut
+Which DT representation vould you recommend for MSI-Lite0 and
+MSI-Lite2?
 
-> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
-> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
+1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
+   block and holding its MBUS/AHB clocks.
 
-I wouldn't do the rollback:
-1/ thermal_zone_set_trips returns void, the core does it at best effort.
-There's no other driver doing a rollback.
-2/ the core has already recorded the new window when .set_trips() fails,
-so rolling back to the old one doesn't match the core either. If a
-recovery is needed then it is better suited in the thermal core.
-3/ firmware IPC failures are exceptional, I doubt retrying would fix
-anything.
-4/ it is unrelated to the storm, the threshold/inten path was already
-partial on IPC failure before this series
+2. A power-domain provider node per MSI-Lite block (managing the MBUS
+   clock via pm_clk / genpd), referenced via "power-domains" from each
+   master (ehci0/1, ohci0/1, dwc3, gmac0).
 
-I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
-threshold/hysteresis copies, and keep the v3 error handling
+3. An interconnect provider for MSI-Lite (and NSI), referenced via
+   "interconnects".
+
+Also, following your comment on the CCU thread about AHB bus gates:
+should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
+ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
+EHCI/OHCI nodes?
+
+Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
+GMAC series to match.
+[1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.org
+[2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLo=
+WHeiWg@mail.gmail.com
 
 Cheers,
-ta
+
+--=20
+Alastair D'Silva
