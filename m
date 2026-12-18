@@ -1,89 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616133;
-	b=lHwyyQB4VUgHIeElomyZPHLGMkjJQPRPGXw3S9jL9oMZHfOuWbVjB2FU1EYESxNAcF9b
-	 C2CBOhV2v7YOBjTxHSg7uY7NIkY8Bt9rfqiR08karZh+4H9xQH8MusmkJIfO5AoLKMD7H
-	 GWsn3h4276ubmP5t4HUOnzyunN54wdsiQO805uaTjqzldAqvn7E+C2WlLBQNktugPjL1c
-	 yXIl7PuZk3yaZhpiAN4EAuKMpZkZ3BIowuqYLT9XpH0nQ+xOVquIr/vK1JIHPph6K+q/c
-	 eKAjZ19udbxr//MAYDbZYWPjjul3wzIVAZmOEZqg/286bFi5ev13KLZe7NcRNbFgPRQ==
+	t=1797616146;
+	b=TbgfFkLOebmbiedb4eCWPgS5SLaeivLBsmCtUpN8cgW9yTpOjdX/HMsc/4Yh3mQwTGa+
+	 BD+k7RmNlnSPG+s6PyoP4YrrwcU1E69CkV05zIn07BKzmXRixjZjlk6h16QKF1OUXvXBw
+	 aEwHYTvcR8RCK253lZ73SzzgZRBn8cErjSuwdDfkmC94y2G1baL6lzf+3DaiEMeCM7okY
+	 H7u0WaKrlyAj6v/9zBODJi3JPqCJz0Nk50SnVZxtfLVyRSugN4SegbpFqPbU3GVZyBD/U
+	 SdG/RN/V5RHd/mLffv977EguuFvQbXhyUqwPEsyHW7706EaHPKZkgHtcR0aplc/NvVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=h9mIxCV0pokrEzcl0EaWCklkjIDEtuRiQ6PAGTnk9P8=;
-	b=DyytNYB08EQXXX3SoOfifyqBs0uiScXA8R1RWzd6sqn56E1Ss0yj/+4PBYv/9yI3Tf10
-	 qkJ61ZlQYDHVelLzQbrVKKUL6OLL892fmI8CCbCsu56bhSt4Ml9KMlfdxJT2PJxg+2HQo
-	 Ur6jWTGD8ODQAzjlGplsIqnrLU/ELOtlq6wJrZulb80T0uKhx9vsP4BaWJap9Y0eGUI2S
-	 /O7OyWt2VZzqiibYXdfRMvNe5X9l3PH6rrOm6RBm9Yb45UNMfFe+VqlTMQSgMVaK/ElN2
-	 Cl/cAvi2wdiRNTEFhyLXfDMmx96gxW1kOZWO90pEKxFyUOsON22Pw7FChSdVGzHwoPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616146;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=96BcGzzDdcsDgsxag6oVyhwdJjIHqCTieaVSwZ9hyMM=;
+	b=5RPBg1LCZLqgTkBa1HEl4cvAlBCMe9cwxDxHhftWkweF5FoskwqSXi1kQDIkF7yBsQYu
+	 A8pX7AuJHEUfxmiG0VLM2bksv1+mazXysWXKcy/yxSfI0PxxzcICL4A/v3M+qIGgSgqCQ
+	 6DD+8CtnSO3Z03THg9syKc/ZlLSSiEqgCJyjHvFobfPAwyJrzwtKhUbxGE8IR0KaAyl+t
+	 N9uQab1D7f7s/9lPbtma+t7N1+9RUP7e/a3y8oyPWjfPsyfEOqVTgR8aceOposxLawbgs
+	 H80Td+DabEFthjUTOc/sm3OyU8Sc/M4OHB05637H0LdqRxVYEyljpzlp9PD2g6saCeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kZfjxpfN;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=QsbfmkEA;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71A4606A692
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71A4606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555DE606A32E;
+	Fri, 18 Dec 2026 17:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555DE606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=kZfjxpfN
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so756016a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:48:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797616132; x=1798220932; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h9mIxCV0pokrEzcl0EaWCklkjIDEtuRiQ6PAGTnk9P8=;
-        b=kZfjxpfNCYQeHVNDIlBujQGV/jDwK7aWUDQdgDqSj6aQ9VMiFAKEfWlfuGR1o8w56q
-         HLjO4UKqf05aSGdeJ0MrXG/NfLhsgcfynwlEZc/cueaR5pIezEQe5tR302bChepDxNfS
-         Gku/0Ll/vhui/QzJNz6Dt/pDcO9vh/Vhu8Js1stt6SGCn/OFUFSR4vB2CnmTgxUdz6K/
-         wUq+1pC840jlpXU6QMsOeDx6gpzB6+vXd9ZSlupWFDpS9w+ODeT36wF30vc737C93isw
-         Eh2jc/g8DIXO/IVw1Kv6mDQDLRtr/B54E1cuNx7KxJygqyWJ/xrLIVy/puU9YrjF2CgW
-         N9SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616132; x=1798220932;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h9mIxCV0pokrEzcl0EaWCklkjIDEtuRiQ6PAGTnk9P8=;
-        b=zZXCs9OtgOSVGJFgN/iymIVV0S1j4R5MJLkdQI4o877ytiE8er2DWz2UIKnXx7wspp
-         8oplGAEbzXkNXGb1GONV9t/RayjWMlCtgVgZQU75Z2++tzvfCKDxSaaunUOfefxDF9NH
-         2GshXXEWvz/JU3BLa95q8Sylcuo0CeKqWibngegCRPvV1vJfzAy4CdEM+9aVAR9U76Rj
-         sP51KCKOnWRr5/KCsOolg3cAmCpG522re443wsFQOdqkIYtSE8rqJ/uTxT+hv6cjknV9
-         Y3ES5xa/QV8nnrPaf+s8mpb+/yI6Kwf/FB7T8X8qYJ6FZNNNVzH29SEza4rdznm8IP22
-         Q6lw==
-X-Forwarded-Encrypted: i=1; AL+hErFmET2fIzayWMRRUyU/EsZaEwlVEt9T+ZyCh9wo+1T3cfB3QNgWU+4t62sfCDksFpBqIp6aCxVA7MGVodI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+Ss4BmbSucvjsUrp8qPq6Cpk2Filc0tyEhm+3Z9xW2JKlTLFj
-	aaatk55mJhbx07ckmR+2M+a3FZJeL2O0gaqvMQ7oH9kZbUq385REffFZqGh69WczKyeGlHzPtpi
-	ICDHr
-X-Gm-Gg: AZFdTZdVCdCq/eqrIVZJYsYyh3HJvjO65mUODxq8cu6TQ+4d/wDu+gvL9mvgMMYsvZ3
-	+1P8F9ck7zWCIcml54oTjzCyajQ+3czjACsT/oAk4gdsI79gEFEjWzKresd+wRmod9eCA3Mdf0j
-	DdYKwsVu6AcJ2yAuLdq2AtZ9EXwzTfEu8zU6t9dkpSCc+FnWy1Cgljh+mHAh98qXq8iRm2Oyx90
-	BDgHLcuu5Oe+VqRLequyigtA50G7T9kssqKaBin1qVO8e1F/Ypkt6Tz0CTJcLaRtCHNR/d2mu9z
-	rLEfFVNfwyR6OLMSztyqsLxUZ2bMuJH0Hyn7oxGgouNTLZTII1DJ97DfT7AYikL76+IPSiMJ1SB
-	fjs9mKDTAvUE6Yy+JetHh0sjU54M9264wahwUvUtw1U3oTzvh4mEZ9sqRlh4u8c3noI8oEfOxOU
-	ASaoYM0Fgbh3Hq187SiPqt1f3jpfE8r1FM6tplT2WyReN/2wHmSbP7VDVdmqgJGnIQsSaXKiCHQ
-	8km4LPrHZbmHT9+2VbvJ8geHxprh9IgXZsqX1Os+95ilS/KTG/ozVu8qUFa0mrVz0uzvgJ2Ymyu
-	szIjh6hQgppd+AtLvTE/wYAxkjmpo1KjK9o/j7et/SRD6Mg=
-X-Received: by 2002:a17:90b:2e04:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b9a5521f59mr486050a91.14.1797616132171;
-        Fri, 18 Dec 2026 09:48:52 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b98db565easm2202746a91.3.2026.12.18.09.48.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:48:51 -0800 (PST)
-From: "Kevin Hilman (TI)" <khilman@baylibre.com>
-Date: Fri, 18 Dec 2026 09:48:41 -0800
-Subject: [PATCH 2/2] MAINTAINERS: add AM33xx/AM43xx PM drivers to OMAP2+
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=QsbfmkEA
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 8E811415CF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797616144; bh=96BcGzzDdcsDgsxag6oVyhwdJjIHqCTieaVSwZ9hyMM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=QsbfmkEA2OJqpUT7r/tWhvDAO0x1qE3iap6SVyE8olnfoai3rF5vsRN4UOJJjP13h
+	 jfQjmntbQg+AWTySBp5i5r2MJJdumgClQET3uOOjCEGbXvqURMYs7lz05Ujm3pKfxU
+	 XsdYsPCZFotMx79wBBLOLhjORjsLOiURc0xZDYiHU4CRsSNKmf+K5LlLoOUCyuxpPu
+	 ARMafuuhKEaprtwJIbf3GoUVOFVAOf4B/SeD30PO9cbwidJS8QknqZAM/U637Bp6TY
+	 qay+S67sENH4+EV29B2QD5JiicWkaAns7PG3F64Ic8duMoh2cxJ4lg/bu8ROSBWMX4
+	 KzlX/EqaX/SDw==
+Received: from localhost (unknown [67.162.132.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 8E811415CF;
+	Fri, 18 Dec 2026 17:49:04 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Linus Torvalds <torvalds@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [GIT PULL] Documentation for 7.5
+Date: Fri, 18 Dec 2026 10:49:03 -0700
+Message-ID: <87y09mlbsg.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,64 +63,474 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-omap-maintainers-v1-2-a422a3e440cc@baylibre.com>
-References: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
-In-Reply-To: <20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com>
-To: soc@lists.linux.dev
-Cc: Nishanth Menon <nm@ti.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Tony Lindgren <tony@atomide.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Roger Quadros <rogerq@kernel.org>, 
- linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1081; i=khilman@baylibre.com;
- h=from:subject:message-id; bh=rgjdxDY/Gv5V/wIDrA6od/oMcRS96KUXOo/6so9t3nk=;
- b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJXIA6u1Akgr3EGBM7CRVhIj1wZBQNpkOoxVso
- OPZP+fMzbaJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayVyAAAKCRBZNxia0/vG
- ZTVNEACPey36advfVtsHFChipn1jIk5kLGkIaINzLcU4gMjb9R+dWW7qA/Euyka+AFIBZ6OC6JM
- yAAm1CJ0RRhe4lOiTKf5shaO9WqFZscziP6p3iC6L9gTLRy8OKxwDM4cWJaQAC4RmXDUE/5uIzJ
- uijHshL5ONFcWbywd9RMY4/czJPIccQRt8MNaqT3x88R5IMSLht7O3AqZoV2WPcIWRIVKwkWTM4
- +ssC/7EyV3mOay0Uph/gI8kBIEyV/Bv+MUKuLFi3tmOoyvOetetUcrbKmf2xjtlOTr/toLcxpX5
- u6Z3M7tpXtLfqid97vzkPPMSriOVA1qcntgkAsFmUK8JJwBB495xZgKXOQdEcqOp5imwzcQOm9E
- h0F9myFEwqa67YNMopwZcX6kEbet50FbqulE7EPWmzJZmSO8+OINlQm0Io1xDp82cE3Q7XCOS59
- G79ErIbekZPX8Y3i1pIVKLdO8EC1muuNaNFOwEn+SfNpK44ST4lpAAeQXj7xnv18i4V7gDSqVEP
- XIhYQttl2dkrAcowFCcq9G0WdtjtvjicaQDU8C9BYcn9yTFBuZeQ7kqc9BehWacI/pfDzYDhFMq
- ARkF3VlF/whGuH1zvAUcYCYjzcE7lHpr4jjAZpXGZ1Q5IUeCanf9MgHJLCVmcLBpfOQF4xJ0/DO
- M1P5+ViuQfA3ipw==
-X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
- fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-pm33xx and wkup_m3_ipc implement suspend for AM335x and AM437x, but only
-the drivers/soc/ti/* wildcard covers them, so get_maintainer.pl lists
-neither linux-omap nor the OMAP maintainers for them.  Add them and their
-headers to OMAP2+ SUPPORT, as agreed with Nishanth.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Link: https://lore.kernel.org/r/20261217204730.iw4clkc47tqdfdox@unsent
-Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
----
- MAINTAINERS | 4 ++++
- 1 file changed, 4 insertions(+)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6e70c18357f1..70c5e46b0f9d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20570,8 +20570,12 @@ F:	drivers/regulator/tps65219-regulator.c
- F:	drivers/regulator/tps65910-regulator.c
- F:	drivers/regulator/twl-regulator.c
- F:	drivers/regulator/twl6030-regulator.c
-+F:	drivers/soc/ti/pm33xx.c
-+F:	drivers/soc/ti/wkup_m3_ipc.c
- F:	include/linux/platform_data/i2c-omap.h
-+F:	include/linux/platform_data/pm33xx.h
- F:	include/linux/platform_data/ti-sysc.h
-+F:	include/linux/wkup_m3_ipc.h
- 
- OMFS FILESYSTEM
- M:	Bob Copeland <me@bobcopeland.com>
+are available in the Git repository at:
 
--- 
-2.47.3
+  git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux.git tags/docs-7.5
 
+for you to fetch changes up to d5bf204b0904bed8e4a9f746cc9cb114d8203629:
+
+  Documentation: embargoed-hardware-issues.rst: Remove myself (2026-12-17 1=
+2:27:53 -0700)
+
+----------------------------------------------------------------
+It was another reasonably busy cycle for documentation; the most
+significant changes are:
+
+- Quite a bit of translation work, especially for the Chinese and Brazilian
+  Portuguese translations.  There also a new guide for would-be
+  translation maintainers.
+
+- Updated documentation on how security fixes reach users.
+
+- Various development-process documentation tweaks, many of which are
+  intended to direct automated tools toward doing the right thing.
+
+- A handful of docs-build fixes to keep up with our dialect of C
+
+And the usual array of typo fixes and minor updates.
+
+There is a minor conflict with the mm-nonmm tree which deletes a file
+updated here.
+----------------------------------------------------------------
+Akiyoshi Kurita (3):
+      docs/ja_JP: translate submitting-patches.rst (patch format)
+      docs: submitting-patches: fix literal block markup
+      docs/ja_JP: translate submitting-patches.rst (patch body)
+
+Antonio Borneo (1):
+      Documentation: .gitignore: exclude .renames.txt
+
+Atanas Kunchev (1):
+      binfmt_misc: fix typo in "auxiliary vector"
+
+Baran Tuna (1):
+      docs: digsig: fix siglen parameter name in digsig_verify()
+
+Carlos Bilbao (Lambda) (1):
+      MAINTAINERS: remove bouncing reviewer for Spanish documentation
+
+Chen-Yu Yeh (15):
+      docs/zh_TW: process: remove maintainer contact information
+      docs/zh_TW: admin-guide: remove maintainer contact information
+      docs/zh_TW: arch: remove maintainer contact information
+      docs/zh_TW: dev-tools: remove maintainer contact information
+      docs/zh_TW: filesystems: remove maintainer contact information
+      docs/zh_TW: cpu-freq: remove maintainer contact information
+      docs/zh_TW: remove the last maintainer contact references
+      docs/zh_TW: remove the unreachable plain-text translations
+      docs/zh_TW: move security-bugs to process/
+      docs/zh_TW: move magic-number to staging/
+      docs/zh_TW: move gdb-kernel-debugging to process/debugging/
+      docs/zh_TW: add missing :Original: fields
+      docs/zh_TW: add a notice for translations not kept in sync
+      docs/zh_TW: mark translations outside the maintained set
+      docs/zh_TW: link filesystems/ and cpu-freq/ from the index
+
+Daniel Pereira (16):
+      docs/translations/pt_BR: process: fix 1.Intro.rst and add labels
+      docs/translations/pt_BR: process: coding-assistants.rst: add bug proc=
+edure
+      docs/translations/pt_BR: process: security-bugs.rst: sync with English
+      docs/translations/pt_BR: process: maintainer-netdev.rst: sync with En=
+glish
+      docs/translations/pt_BR: process: maintainer-soc.rst: sync with Engli=
+sh
+      docs/translations/pt_BR: process: changes.rst: sync with English
+      docs/translations/pt_BR: process: license-rules.rst: fix lists and ta=
+ble
+      docs/translations/pt_BR: process: 2.Process.rst: fix translation erro=
+rs
+      docs/translations/pt_BR: process: fix cross-references and list markup
+      docs/translations/pt_BR: process: restore links, emphasis and headings
+      docs/translations/pt_BR: process: fix kernel-docs and enforcement sta=
+tement
+      docs: doc-guide: add a guide for translators
+      docs: pt_BR: translate doc-guide/translations.rst
+      docs: translations: pt_BR: fix wording in index, disclaimer and howto
+      docs: translations: pt_BR: use plain filenames in process index
+      docs: translations: pt_BR: use "branch" instead of "ramo"
+
+Dongliang Mu (7):
+      docs: improve translation update checks across locales
+      docs: Recognize Deepin for dependency hints
+      docs: Correct comments in Sphinx dependency checker
+      docs/zh_CN: translate coding-assistants.rst
+      docs/zh_CN: translate generated-content.rst
+      docs/zh_CN: translate threat-model.rst
+      docs/zh_CN: link AI guide to translated documents
+
+Gabriel Ribeiro (4):
+      docs: translations: pt_BR: translate programming-language.rst
+      docs: translations: pt_BR: add init troubleshooting guide
+      docs: translations: pt_BR: add maintainer PGP guide
+      docs: translations: pt_BR: add researcher guidelines
+
+Igor Giamoniano (2):
+      docs: pt_BR: process: translate driver development debugging guide
+      docs: pt_BR: process: debugging: point references to translated drive=
+r guide
+
+Jani Nikula (1):
+      docs: conf.py: use master_doc instead of hardcoding index
+
+Jiandong Qiu (2):
+      docs/zh_CN: add process/changes.rst translation
+      docs/zh_CN: update sphinx.rst translation
+
+Jonathan Corbet (2):
+      Merge tag 'Chinese-docs-7.5' of gitolite.kernel.org:pub/scm/linux/ker=
+nel/git/alexs/linux into tmp
+      Revert "docs: changes.rst: set the pahole minimum back to 1.22"
+
+Karl Mehltretter (1):
+      docs/zh_CN: PCI: Update the pci_device_id header reference
+
+Kees Cook (3):
+      CREDITS: Regularize email address for Kees Cook
+      docs: cve: Describe how security fixes reach users
+      Documentation: embargoed-hardware-issues.rst: Remove myself
+
+Krzysztof Kozlowski (1):
+      docs: submitting-patches: Clarify partial review tags
+
+Leon Romanovsky (1):
+      docs: submitting-patches: Remove the trimmed backtrace example
+
+Manuel Ebner (5):
+      Documentation: Add category of subsystem-apis
+      docs: UML: user_mode_linux_howto_v2: Fix bracket
+      docs: doc-guide: add command to output
+      kernel-docs: Update book info
+      docs: doc-guide: improve language
+
+Mark Severson (1):
+      docs: changes.rst: set the pahole minimum back to 1.22
+
+Mauro Codella (2):
+      docs: sysfs: Align example callback names with __ATTR_RW
+      docs: checkpatch: Fix DEVICE_ATTR_WO macro name
+
+Omokefe Emmanuel Onanaroghene (1):
+      docs: kdoc: fix struct_group_tagged() parsing regression
+
+Prateekshit Jaiswal (3):
+      docs: xforms_lists: handle __cacheline_group_{begin,end}_aligned()
+      docs: kdoc: emit warnings for symbols selected with -function/-export
+      docs: kdoc: don't print warnings of stored entries twice
+
+Randy Dunlap (18):
+      docs: kernel-parameters: alphabetize NVME entry
+      docs: ioctl-decoding: use a list for bit meanings
+      docs: power: supply: fix inline strings
+      f2fs: fix various ABI documentation issues
+      Docs: mmap_prepare: don't italicize structs
+      docs: kernel-parameters: correct a typo
+      docs: ioctl-number: update MM entries
+      docs: ioctl-number: update sound entries
+      docs: ioctl-number: update block entries
+      docs: ioctl-number: update networking entries
+      docs: ioctl-number: update video/fbdev entries
+      docs: ioctl-number: update SCSI entries
+      docs: ioctl-number: update MTD entries
+      docs: ioctl-number: update USB entries
+      docs: ioctl-number: update virtualization entries
+      docs: ioctl-number: update FS entries
+      docs: ioctl-number: update platform entries
+      docs: ioctl-number: update DRM entries
+
+Sasha Levin (2):
+      docs: stable-kernel-rules: drop rules the stable trees do not apply
+      docs: submitting-patches: say which commit a Fixes tag names
+
+Sean Lyon (1):
+      docs: conf.py: register sphinx_rtd_theme as an extension
+
+Sebastian Andrzej Siewior (1):
+      Documentation/printk-formats: Remove notes about %pK
+
+Simon Sudarushkin (1):
+      docs: kdoc_output: don't add a man page tail for filtered-out symbols
+
+TAKANO Mitsuhiro (2):
+      docs: ABI: hid-lenovo-go: Point one entry at the top-level attribute
+      docs: python: abi_parser: Detect a symbol repeated on one file
+
+Uwe Kleine-K=C3=B6nig (The Capable Hub) (1):
+      Documentation: Update after split of <linux/mod_devicetable.h>
+
+Wei Lixiang (1):
+      Documentation: fuse: fix spelling of 'successfully'
+
+Weijie Yuan (9):
+      docs/zh_TW: drop unused enforcement statement label
+      docs/zh_CN: update maintainer-pgp-guide translation
+      docs/zh_CN: clarify free Nitrokey requirements
+      docs/zh_CN: update maintainer-pgp-guide kernel.org link
+      docs/zh_CN: add kernel.org trust repository reference
+      docs/zh_CN: remove empty proofreader field from maintainer PGP guide
+      docs/zh_CN: sync maintainer/configure-git with upstream
+      docs/zh_CN: improve maintainer/pull-requests translation
+      docs: submitting-patches: use git switch to create branches
+
+Zenghui Yu (1):
+      docs: submitting-patches: use :ref: links and remove unused anchor
+
+Zongqi Liu (1):
+      Documentation: fix typo in sysfs-bus-intel_th-devices-gth
+
+ CREDITS                                            |   3 +-
+ Documentation/.gitignore                           |   1 +
+ .../ABI/testing/sysfs-bus-intel_th-devices-gth     |   2 +-
+ .../ABI/testing/sysfs-driver-hid-lenovo-go         |   2 +-
+ Documentation/ABI/testing/sysfs-fs-f2fs            | 114 +--
+ Documentation/PCI/pci.rst                          |   2 +-
+ Documentation/admin-guide/binfmt-misc.rst          |   2 +-
+ Documentation/admin-guide/kernel-parameters.txt    |   4 +-
+ Documentation/conf.py                              |  10 +-
+ Documentation/core-api/printk-formats.rst          |  20 -
+ Documentation/dev-tools/checkpatch.rst             |   2 +-
+ Documentation/doc-guide/checktransupdate.rst       |  42 +-
+ Documentation/doc-guide/contributing.rst           |   9 +-
+ Documentation/doc-guide/index.rst                  |   1 +
+ Documentation/doc-guide/translations.rst           | 652 +++++++++++++++
+ Documentation/driver-api/basics.rst                |  31 +-
+ Documentation/driver-api/mei/mei-client-bus.rst    |  12 +-
+ Documentation/filesystems/fuse/fuse-caches.rst     |   4 +-
+ Documentation/filesystems/mmap_prepare.rst         |   8 +-
+ Documentation/filesystems/sysfs.rst                |   6 +-
+ Documentation/pcmcia/driver.rst                    |   2 +-
+ Documentation/power/power_supply_class.rst         |   8 +-
+ Documentation/process/cve.rst                      |  30 +
+ .../process/embargoed-hardware-issues.rst          |   2 +-
+ Documentation/process/kernel-docs.rst              |   6 +-
+ Documentation/process/stable-kernel-rules.rst      |   6 +-
+ Documentation/process/submitting-patches.rst       |  45 +-
+ Documentation/security/digsig.rst                  |   2 +-
+ Documentation/staging/rpmsg.rst                    |   2 +-
+ Documentation/subsystem-apis.rst                   |  21 +-
+ Documentation/translations/index.rst               |   3 +
+ .../ja_JP/process/submitting-patches.rst           | 220 ++++-
+ .../translations/pt_BR/admin-guide/index.rst       |   6 +-
+ .../translations/pt_BR/admin-guide/init.rst        |  58 ++
+ .../translations/pt_BR/disclaimer-pt_BR.rst        |   2 +-
+ .../translations/pt_BR/doc-guide/index.rst         |  19 +
+ .../translations/pt_BR/doc-guide/translations.rst  | 666 +++++++++++++++
+ Documentation/translations/pt_BR/index.rst         |  19 +-
+ .../translations/pt_BR/process/1.Intro.rst         | 382 ++++-----
+ .../translations/pt_BR/process/2.Process.rst       |  48 +-
+ .../translations/pt_BR/process/3.Early-stage.rst   |   2 +
+ .../translations/pt_BR/process/4.Coding.rst        |   8 +-
+ .../translations/pt_BR/process/5.Posting.rst       |  24 +-
+ .../translations/pt_BR/process/6.Followthrough.rst |   2 +
+ .../pt_BR/process/7.AdvancedTopics.rst             |   4 +
+ .../translations/pt_BR/process/8.Conclusion.rst    |   9 +-
+ .../translations/pt_BR/process/backporting.rst     |   6 +-
+ .../translations/pt_BR/process/changes.rst         |  61 +-
+ .../pt_BR/process/coding-assistants.rst            |  45 +-
+ .../translations/pt_BR/process/coding-style.rst    |  14 +-
+ Documentation/translations/pt_BR/process/cve.rst   |   2 +-
+ .../driver_development_debugging_guide.rst         | 250 ++++++
+ .../translations/pt_BR/process/debugging/index.rst |   4 +-
+ .../debugging/userspace_debugging_guide.rst        |   4 +-
+ .../translations/pt_BR/process/email-clients.rst   |  12 +-
+ .../pt_BR/process/embargoed-hardware-issues.rst    |  10 +-
+ Documentation/translations/pt_BR/process/howto.rst |  18 +-
+ Documentation/translations/pt_BR/process/index.rst |  73 +-
+ .../translations/pt_BR/process/kernel-docs.rst     |  16 +-
+ .../pt_BR/process/kernel-enforcement-statement.rst |   1 +
+ .../translations/pt_BR/process/license-rules.rst   |  18 +-
+ .../pt_BR/process/maintainer-kvm-x86.rst           |   2 +-
+ .../pt_BR/process/maintainer-netdev.rst            |  76 +-
+ .../pt_BR/process/maintainer-pgp-guide.rst         | 898 +++++++++++++++++=
+++++
+ .../translations/pt_BR/process/maintainer-soc.rst  |  20 +-
+ .../pt_BR/process/management-style.rst             |   6 +-
+ .../pt_BR/process/programming-language.rst         |  64 ++
+ .../pt_BR/process/researcher-guidelines.rst        | 176 ++++
+ .../translations/pt_BR/process/security-bugs.rst   |  53 +-
+ .../pt_BR/process/stable-api-nonsense.rst          |   2 +
+ .../pt_BR/process/submit-checklist.rst             |   4 +-
+ .../sp_SP/process/embargoed-hardware-issues.rst    |   2 +-
+ Documentation/translations/zh_CN/PCI/pci.rst       |   2 +-
+ .../translations/zh_CN/core-api/printk-formats.rst |  15 -
+ .../zh_CN/doc-guide/checktransupdate.rst           |  38 +-
+ .../translations/zh_CN/doc-guide/sphinx.rst        | 167 +++-
+ .../zh_CN/maintainer/configure-git.rst             |  48 +-
+ .../zh_CN/maintainer/pull-requests.rst             | 127 +--
+ .../translations/zh_CN/process/changes.rst         | 528 ++++++++++++
+ .../zh_CN/process/coding-assistants.rst            |  74 ++
+ .../zh_CN/process/embargoed-hardware-issues.rst    |   2 +-
+ .../zh_CN/process/generated-content.rst            |  97 +++
+ Documentation/translations/zh_CN/process/index.rst |   2 +-
+ .../zh_CN/process/maintainer-pgp-guide.rst         | 154 ++--
+ .../translations/zh_CN/process/threat-model.rst    | 168 ++++
+ Documentation/translations/zh_TW/IRQ.txt           |  41 -
+ .../translations/zh_TW/admin-guide/README.rst      |   6 +-
+ .../translations/zh_TW/admin-guide/bootconfig.rst  |   3 +-
+ .../translations/zh_TW/admin-guide/bug-bisect.rst  |   6 +-
+ .../translations/zh_TW/admin-guide/bug-hunting.rst |   6 +-
+ .../zh_TW/admin-guide/clearing-warn-once.rst       |   3 +-
+ .../translations/zh_TW/admin-guide/cpu-load.rst    |   3 +-
+ .../translations/zh_TW/admin-guide/cputopology.rst |   5 +-
+ .../translations/zh_TW/admin-guide/index.rst       |   4 +-
+ .../translations/zh_TW/admin-guide/init.rst        |   6 +-
+ .../zh_TW/admin-guide/lockup-watchdogs.rst         |   2 +-
+ .../zh_TW/admin-guide/mm/damon/index.rst           |   7 +-
+ .../zh_TW/admin-guide/mm/damon/lru_sort.rst        |   7 +-
+ .../zh_TW/admin-guide/mm/damon/reclaim.rst         |   7 +-
+ .../zh_TW/admin-guide/mm/damon/start.rst           |   7 +-
+ .../zh_TW/admin-guide/mm/damon/usage.rst           |   7 +-
+ .../translations/zh_TW/admin-guide/mm/index.rst    |   6 +-
+ .../translations/zh_TW/admin-guide/mm/ksm.rst      |   6 +-
+ .../zh_TW/admin-guide/reporting-issues.rst         |   7 +-
+ .../zh_TW/admin-guide/reporting-regressions.rst    |   6 +-
+ .../translations/zh_TW/admin-guide/sysrq.rst       |   9 +-
+ .../zh_TW/admin-guide/tainted-kernels.rst          |   6 +-
+ .../translations/zh_TW/admin-guide/unicode.rst     |   6 +-
+ Documentation/translations/zh_TW/arch/arm/Booting  | 176 ----
+ .../zh_TW/arch/arm/kernel_user_helpers.txt         | 285 -------
+ .../translations/zh_TW/arch/arm64/amu.rst          |   4 +-
+ .../translations/zh_TW/arch/arm64/booting.txt      | 251 ------
+ .../translations/zh_TW/arch/arm64/elf_hwcaps.rst   |   4 +-
+ .../translations/zh_TW/arch/arm64/hugetlbpage.rst  |   4 +-
+ .../translations/zh_TW/arch/arm64/index.rst        |   3 +-
+ .../zh_TW/arch/arm64/legacy_instructions.txt       |  77 --
+ .../translations/zh_TW/arch/arm64/memory.txt       | 119 ---
+ .../translations/zh_TW/arch/arm64/perf.rst         |   4 +-
+ .../zh_TW/arch/arm64/silicon-errata.txt            |  79 --
+ .../zh_TW/arch/arm64/tagged-pointers.txt           |  57 --
+ Documentation/translations/zh_TW/arch/index.rst    |   4 +
+ .../translations/zh_TW/arch/loongarch/booting.rst  |   5 +-
+ .../translations/zh_TW/arch/loongarch/features.rst |   2 +-
+ .../translations/zh_TW/arch/loongarch/index.rst    |   2 +-
+ .../zh_TW/arch/loongarch/introduction.rst          |   2 +-
+ .../zh_TW/arch/loongarch/irq-chip-model.rst        |   2 +-
+ .../translations/zh_TW/arch/mips/booting.rst       |   5 +-
+ .../translations/zh_TW/arch/mips/features.rst      |   5 +-
+ .../translations/zh_TW/arch/mips/index.rst         |   5 +-
+ .../translations/zh_TW/arch/mips/ingenic-tcu.rst   |   5 +-
+ .../translations/zh_TW/arch/openrisc/index.rst     |   5 +-
+ .../zh_TW/arch/openrisc/openrisc_port.rst          |   5 +-
+ .../translations/zh_TW/arch/openrisc/todo.rst      |   5 +-
+ .../translations/zh_TW/arch/parisc/debugging.rst   |   5 +-
+ .../translations/zh_TW/arch/parisc/index.rst       |   5 +-
+ .../translations/zh_TW/arch/parisc/registers.rst   |   5 +-
+ Documentation/translations/zh_TW/cpu-freq/core.rst |   9 +-
+ .../translations/zh_TW/cpu-freq/cpu-drivers.rst    |   9 +-
+ .../translations/zh_TW/cpu-freq/cpufreq-stats.rst  |   9 +-
+ .../translations/zh_TW/cpu-freq/index.rst          |   5 +-
+ .../translations/zh_TW/dev-tools/gcov.rst          |   2 +-
+ .../translations/zh_TW/dev-tools/index.rst         |   3 +-
+ .../translations/zh_TW/dev-tools/kasan.rst         |   2 +-
+ .../translations/zh_TW/dev-tools/sparse.rst        |  11 +-
+ .../zh_TW/dev-tools/testing-overview.rst           |   2 +-
+ .../translations/zh_TW/disclaimer-zh_TW.rst        |  12 +-
+ .../translations/zh_TW/filesystems/debugfs.rst     |  11 +-
+ .../translations/zh_TW/filesystems/index.rst       |   3 +-
+ .../translations/zh_TW/filesystems/sysfs.txt       |  10 -
+ .../translations/zh_TW/filesystems/tmpfs.rst       |   1 +
+ .../translations/zh_TW/filesystems/virtiofs.rst    |   9 +-
+ Documentation/translations/zh_TW/index.rst         |  13 +-
+ Documentation/translations/zh_TW/io_ordering.txt   |  68 --
+ .../translations/zh_TW/process/1.Intro.rst         |  10 -
+ .../translations/zh_TW/process/2.Process.rst       |  10 -
+ .../translations/zh_TW/process/3.Early-stage.rst   |   9 -
+ .../translations/zh_TW/process/4.Coding.rst        |   9 -
+ .../translations/zh_TW/process/5.Posting.rst       |  10 -
+ .../translations/zh_TW/process/6.Followthrough.rst |   9 -
+ .../zh_TW/process/7.AdvancedTopics.rst             |  10 -
+ .../translations/zh_TW/process/8.Conclusion.rst    |   9 -
+ .../process/code-of-conduct-interpretation.rst     |   3 -
+ .../translations/zh_TW/process/code-of-conduct.rst |   2 -
+ .../translations/zh_TW/process/coding-style.rst    |  14 -
+ .../debugging}/gdb-kernel-debugging.rst            |   4 +-
+ .../translations/zh_TW/process/debugging/index.rst |  70 ++
+ .../zh_TW/process/development-process.rst          |   2 -
+ .../translations/zh_TW/process/email-clients.rst   |  12 -
+ .../zh_TW/process/embargoed-hardware-issues.rst    |   5 +-
+ Documentation/translations/zh_TW/process/howto.rst |  18 -
+ Documentation/translations/zh_TW/process/index.rst |  12 +-
+ .../zh_TW/process/kernel-driver-statement.rst      |   2 -
+ .../zh_TW/process/kernel-enforcement-statement.rst |   4 -
+ .../translations/zh_TW/process/license-rules.rst   |   3 -
+ .../zh_TW/process/management-style.rst             |   2 -
+ .../zh_TW/process/programming-language.rst         |   3 -
+ .../{admin-guide =3D> process}/security-bugs.rst     |   6 +-
+ .../zh_TW/process/stable-api-nonsense.rst          |  10 -
+ .../zh_TW/process/stable-kernel-rules.rst          |  12 -
+ .../zh_TW/process/submit-checklist.rst             |   4 -
+ .../zh_TW/process/submitting-patches.rst           |  12 -
+ .../zh_TW/process/volatile-considered-harmful.rst  |  12 -
+ Documentation/translations/zh_TW/staging/index.rst |  24 +
+ .../zh_TW/{process =3D> staging}/magic-number.rst    |   9 +-
+ .../translations/zh_TW/subsystem-apis.rst          |  99 +++
+ .../translations/zh_TW/unmaintained-zh_TW.rst      |   6 +
+ .../userspace-api/ioctl/ioctl-decoding.rst         |   8 +-
+ Documentation/userspace-api/ioctl/ioctl-number.rst |  97 ++-
+ .../virt/uml/user_mode_linux_howto_v2.rst          |   2 +-
+ MAINTAINERS                                        |   1 -
+ fs/pstore/blk.c                                    |   2 +-
+ fs/pstore/zone.c                                   |   2 +-
+ lib/test_firmware.c                                |   2 +-
+ lib/test_module.c                                  |   2 +-
+ tools/docs/checktransupdate.py                     |  83 +-
+ tools/docs/sphinx-pre-install                      |  53 +-
+ tools/lib/python/abi/abi_parser.py                 |  48 +-
+ tools/lib/python/kdoc/kdoc_output.py               |   6 +-
+ tools/lib/python/kdoc/kdoc_parser.py               |   8 +-
+ tools/lib/python/kdoc/xforms_lists.py              |   4 +-
+ tools/unittests/kdoc-test.yaml                     |  72 ++
+ tools/unittests/test_cmatch.py                     |   2 +-
+ tools/unittests/test_kdoc_parser.py                | 215 +++++
+ 203 files changed, 5752 insertions(+), 2538 deletions(-)
+ create mode 100644 Documentation/doc-guide/translations.rst
+ create mode 100644 Documentation/translations/pt_BR/admin-guide/init.rst
+ create mode 100644 Documentation/translations/pt_BR/doc-guide/index.rst
+ create mode 100644 Documentation/translations/pt_BR/doc-guide/translations=
+.rst
+ create mode 100644 Documentation/translations/pt_BR/process/debugging/driv=
+er_development_debugging_guide.rst
+ create mode 100644 Documentation/translations/pt_BR/process/maintainer-pgp=
+-guide.rst
+ create mode 100644 Documentation/translations/pt_BR/process/programming-la=
+nguage.rst
+ create mode 100644 Documentation/translations/pt_BR/process/researcher-gui=
+delines.rst
+ create mode 100644 Documentation/translations/zh_CN/process/changes.rst
+ create mode 100644 Documentation/translations/zh_CN/process/coding-assista=
+nts.rst
+ create mode 100644 Documentation/translations/zh_CN/process/generated-cont=
+ent.rst
+ create mode 100644 Documentation/translations/zh_CN/process/threat-model.r=
+st
+ delete mode 100644 Documentation/translations/zh_TW/IRQ.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm/Booting
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm/kernel_user_h=
+elpers.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm64/booting.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm64/legacy_inst=
+ructions.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm64/memory.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm64/silicon-err=
+ata.txt
+ delete mode 100644 Documentation/translations/zh_TW/arch/arm64/tagged-poin=
+ters.txt
+ delete mode 100644 Documentation/translations/zh_TW/io_ordering.txt
+ rename Documentation/translations/zh_TW/{dev-tools =3D> process/debugging}=
+/gdb-kernel-debugging.rst (98%)
+ create mode 100644 Documentation/translations/zh_TW/process/debugging/inde=
+x.rst
+ rename Documentation/translations/zh_TW/{admin-guide =3D> process}/securit=
+y-bugs.rst (97%)
+ create mode 100644 Documentation/translations/zh_TW/staging/index.rst
+ rename Documentation/translations/zh_TW/{process =3D> staging}/magic-numbe=
+r.rst (85%)
+ create mode 100644 Documentation/translations/zh_TW/subsystem-apis.rst
+ create mode 100644 Documentation/translations/zh_TW/unmaintained-zh_TW.rst
