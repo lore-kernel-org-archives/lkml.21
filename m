@@ -1,106 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598849;
-	b=08BB2fpsuQ/VMHeeiV/nbrmDTJXxjqZhoYctKIWVD4LU6zoBiYdgkSsVqd41kZUHpNTt
-	 LIg8rgJexugS/C0H156zMs3CKrGEOWdEfypHN1liyrTYPQhYHmB8vkuE31zQeZdFJK3++
-	 Tf2oN0M5qdsk7VUdryUultZpXnUcZkXVQ2Y1Ep8au/8Lh+aR7q6R+RJ7pePwXkGvroB49
-	 HSYleoOf+ExF6OyLZYZOPGbYfxiZDY/+GtqpBXqf1sH1eLv7ZaNHAzz6uSFsB5hqgkQAV
-	 6e42XTL89GrFsIkR/u84n+oBdbsk7R1lnHh2ukG5nCaG6RRSr6pkwlaYI4VLDvBwzjw==
+	t=1797598852;
+	b=RUhGgUTf3DObu9vpFJ8vv0VsbAexOBeFd49xqdJVFoO3r4SW0G/sdcdy0My8tEZoZXGn
+	 7ICgdVr+HK1OBgSvucXr3JFIMYGNxcq5i1XGEkPbT2UhiIECsUPvKGCsqYeic3CjyVjB/
+	 W4pz5v126IDcE37vyMADKu9/lOPBnqPHHNjpeq7uRjT+guiFDYfEUS6fn91UHu2XI1R8W
+	 +fQyWtK7ZLPkpTYTSpOHI1C3lbOcDpDFhM5jDOYEY+fq55fCd7jmrc0MTh/W0uXHFtMq3
+	 04mXEiLFG9tsG16V6UWq++iB857zaOhpvz3l2lAYnvZS1r7mJxCBMgPm15UYeOJ5MGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598849;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bNmU5EBS4vLY5z7A6DJ/pMRE6BEBURflezEJopbsUf0=;
-	b=ANud6wQv5nI4xYi2k6VBhZJ6luCFkw3IH/kK391tBcqSHl/hHkFNWiGbayiuLsvNqo0u
-	 +mw4n3A/72ixMpmt1vrXmSAtMezeke63kn3o+BvqjnlNQADA8+YLvxuhdI1FU3G+QsI0A
-	 pAyRC8l9TBwtqOhvj8FBNx6op9nWXjaoVP1vttwhsiycxtp8+yn1E/o7mN4/fnAJV4Ak4
-	 kkRBZ0qJx3hvgB5eOs926VINsCFANkawaBGaxECEN7yrm1+jsC3Qch8W9O09jYRBAhg+x
-	 4YKAqa1/2iHL+tjtk8CL8LLuEITjL6aTZGWpD7H2EjkzcbftiQHIZbfAwH1EjSYvSnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598852;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ehP/1OC1eQELa/rd4SVIR2YKymiFRwD3QACcph/1sb0=;
+	b=icvPqg+0vhO4Xu1jJZzo2ZAxoCCEK070qZ9fKpMOtmFT2VmFt4y083o6PLNtC/ekw/z7
+	 9lXUX+Z9EMDvijRlx/KVW4ywcEy1Pg23v7YNH8l4TNkz1TbCaynVhaNCrmAS33THo3nrk
+	 fZty0LIf2JFMZ8sPLCcIrqIBahmrYmHDjD53xWuvTDJfhxumY6qfPrXXMUzRqLhyEg0+c
+	 reheUnnzzhoNTC6J1A/mxvgYPzaR0fywnQLUxENLaEPFgdALzVdlfzjxj30htY5Ivjf5m
+	 KwbL9uAW4QmG5ZC7UO58aGkYG1ZtHaVBwOqvoqqO6NKVY57tWnqdM5/34Vlmu61ODpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zwTeELD2;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=obaFX6Hk;
+	arc=none smtp.remote-ip=95.215.58.83
+Received: from mta1.migadu.com (out-83.mta1.migadu.com [95.215.58.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C734606A69F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C734606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEE4606A690
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEE4606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zwTeELD2
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2082212a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:00:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797598847; x=1798203647; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bNmU5EBS4vLY5z7A6DJ/pMRE6BEBURflezEJopbsUf0=;
-        b=zwTeELD23jUD4FLVTMn3hoVL0qR+drG9qSsG28OWDHpVwGHdmPeNqjT5rf/6J6Udzk
-         xz6sA80qplOTAX7BwATIqYfW7WaZwHIpwA/k81MFv7/9UgnzU32DdIAKMQPmmwbAFJBM
-         ZQeaY/m3b/9kj00atT9gIwjSIoZJRwEgSDCVSqrhTXPck3XFfbONTX9Ax+m9jvLctUOy
-         fC1GOqXi6CIWbhLaz6Wb1Mbe2JkcizWovt+U0FNxBbRNVl4D2zBQAZ+6PwZ9elpJCtXg
-         Ur5npHXDXUtLAtGdRaP7HEEUyNaLWSVhKNzVeECxw6mcJ65oBxYlT8ipKmOvEopaiiNt
-         YacA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598847; x=1798203647;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bNmU5EBS4vLY5z7A6DJ/pMRE6BEBURflezEJopbsUf0=;
-        b=q9dTBg1VdaNaxDTEQBgZnTUuH2Hd1VR4TrqDvv02h4zwvrPnPqXpVwKz7uDvIIC1M0
-         Han7ShQBJ/XenbcCbw25mATpNQrxLudNLKLlIEaPh1IRuCnqhONhRx6yz1LOJgm0BBLc
-         MD4mKDHa/4q2IwQXoUvgtzQQXQc8sv/busEb4tjf42HMdj4CYstJopkYgYELPmfUZ64C
-         GjUNL55WMrgXG8mSfWHauQ0VKyjExKAgkR5TLfdHr8aNTD/H1+ygkp8vPvOA87fR/k+i
-         3Rsq4NpcmeRswenpakQcGmhw6RFeBhfl1laOjpOQMlwMOsizUQx1y9eYENSxuxBT3910
-         pg3w==
-X-Forwarded-Encrypted: i=1; AL+hErFBWwbFeBwRU+GhAPROcuNaGxPEX9TeSyQ49wcEd6YRH5UvjITShZXCGzc5TFqnCr7D4a6aGTILyfenqCY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgyOs+AacRbhb5J2I4oguviS/KjURCsru4mSmBaxPcl53VJZBq
-	cTjbAIQGx2xYB59iR0FPkkN/6Bk+PrCSpQDDG0SbJe50msMRbHEfoyVgjvklWkrryg==
-X-Gm-Gg: AZFdTZcumtrN3VdF69Ni63I70bFvJnJRUONl2ee5YeeAr0iUbeDXwMwVmd1c4oARkih
-	oTgD4sK+7spSkvq1onBG0MNtpkXGHBU6TpzL8ye1z7+5BRREEmoDLRbIQ3M4UQE0lux9C29KMcY
-	N9Pq5o7jhy5gjrxHxxv/SgYDcYPiK6Qdap1hcIq7F3/M04VwoX/JhazRLZuxL1XquSiPPtui0JK
-	2g+Y3VKnDNRdDJIYhfGKfmv0lMyGhgy0H2wBaYC3kqxbeScyhEtAo7h1bm5mS0//GC3D0BVpu/l
-	G+rvfdlbo4WUcBVmR5uhOkijvL6nxwHYLlaRSJaO3RZKl3LYgbXl9Nf5ROt1l/JDeEmlWKQDFfx
-	2nq6A9X4QotmL3AK/Z1CDOxwVsS5Fo8bCqtxU0bsi/rfl69FrX9V3z/QloOrtf7HXe3hnD3dIU3
-	R+bGO1VE7mTisb/TufX6D3Y+vw1ceNljzgjBFqjFJkV2Ohieo9aSG8NOj0cfJlH6CNHNtD9MbjU
-	0n5zD/5lfiFDpzsM/yEVIc/C+rAtqHgOx7wXsCcTMCQZHTqEUOI+U9qCagVe01LPLU9TdluC7gG
-	Xm83oHgmELlbaxTDedUvn10w9iAkoQNM/A7KsXNhRjX++vNuBBXSAp9FOp39YW7ufUFL6W6e4CV
-	xYIWKeg6HYP1j4pGXcsnL4kqkyrPCV9i1nGSPlo/BSZJ1plpWGNjEW26ydpPFeWGriJimbkMT1U
-	sxWfI0vDh07qi0efYCYqq+qiDyxgsKI4kfd5HqdixpmshlkaXHatyQOrMIWU5Uq9/U2wSZSMV+L
-	PPEbGsgjDgDi7qbdRowX5OWRrNjpuJzFPU2tc96souxXWipx6Gtx17gOf0ij7EGyfTt/+z33yaB
-	DNOJsYOPaQc7Tm0I4DndnLW2Y9EjtEYdaVI=
-X-Received: by 2002:a05:6402:c50a:20b0:6c2:a9a0:a69d with SMTP id 4fb4d7f45d1cf-6ccaf58f7e4mr990681a12.19.1797598846469;
-        Fri, 18 Dec 2026 05:00:46 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8d15sm3958145a12.34.2026.12.18.05.00.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:00:45 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: ernis@linux.microsoft.com
-Cc: linux-hyperv@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	kys@microsoft.com,
-	gregkh@linuxfoundation.org,
-	stephen@networkplumber.org,
-	linmq006@gmail.com,
-	juvazq@linux.microsoft.com,
-	namjain@linux.microsoft.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] Drivers: hv: vmbus: channel setup error path fixes
-Date: Fri, 18 Dec 2026 14:00:46 +0100
-Message-ID: <20261218130046.1511128-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <aySx3ZHahyp6VfDq@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <cover.1797087109.git.julius@bairaktaris.de> <aySx3ZHahyp6VfDq@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=obaFX6Hk
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5iRp3hV0xGNM8HZEds/Nj7iIPpWHX7Woaisi8M1w85w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797598849; v=1; x=1798203649;
+ b=obaFX6Hkb0qrw501j/afdUEwQ6Mj/wLAOTaa3O0yf4PVJWje3fQo25rsLkHmwy9B+cLBldlK
+ fb2m+n01+9VvyIEUuNVi0StiFHb182o7O2s4sWbTQr61UU+j+JpGmPmGrC7JxMdsUF0j5+eUg5d
+ RMg+GbzloFkXJ/aGbux2VnYo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f4fe879616ca3e22;
+	Fri, 18 Dec 2026 13:00:33 +0000
+X-Mizu-Trace-ID: f4fe879616ca3e22
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <21635ae8-4289-4d63-8c32-78e3811b852a@linux.dev>
+Date: Fri, 18 Dec 2026 21:00:18 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,16 +58,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
+To: Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>,
+ Jakub Sitnicki <jakub@cloudflare.com>, Sechang Lim <rhkrqnwk98@gmail.com>,
+ Michal Luczaj <mhal@rbox.co>, Mattia Meleleo <mattia.meleleo@coralogix.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
+ <DNHCB1ELJQSW.A9T0VTSJJKCI@gmail.com>
+ <dd5c1c7c-354b-42ce-9e71-25c76c044a75@linux.dev>
+ <DNHM77LQM2YG.39LDH8WJ0AC1@gmail.com>
+ <0a83445a-3f5f-4aaa-b9ea-10f561518071@linux.dev>
+ <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <CABFh=a5np8-9gRD2TriW=VqFo1QgR2pwOoCUyr3ZY3KEi1vNKg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:09, Erni Sri Satya Vennela wrote:
-> would it be okay with you if we fold those primary setup-error improvements
-> into the initial VMBus patches of my v2 series and credit you with
-> Co-developed-by (along with your Signed-off-by) so the maintainers can
-> review a single consolidated series?
 
-Yes, fold both patches into your v2 with Co-developed-by and my
-Signed-off-by. This series can be dropped once your v2 is on the list;
-please Cc me on it.
 
-Julius
+On 12/18/26 2:50 PM, Emil Tsalapatis wrote:
+> On Fri, Dec 11, 2026 at 3:39 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
+>>
+>>
+>>
+>> On 12/11/26 12:22 PM, Alexei Starovoitov wrote:
+>>> On Thu, Dec 10, 2026 at 08:11 PM Jiayuan Chen <jiayuan.chen@linux.dev> wrote:
+>>>> sk_skb verdict and sk_msg have real users, so I'd rather not disable
+>>>> them. How about disabling only strparser here, and fixing the bare FIN
+>>>> case with Eli's patch? The rest of the table is not strparser related,
+>>>> I can resend those fixes without the strparser parts.
+>>>
+>>> Can you disable most of the sockmap and keep sk_skb/sk_msg only?
+>>
+>>
+>> The map itself, as a container of sockets, is stable. What is not is
+>> the sk_skb/sk_msg progs on top of it. They run on several protocols,
+>> and TCP is the one I know is in use.
+>>
+>> So my idea is to disable the parser plus the corner cases below, and
+>> fix the rest:
+>>
+>> bug                                       this patch  how to solve
+>> ----------------------------------------  ----------  --------------------------
+>> 1: copied_seq passes rcv_nxt              gone        -
+>> 1: recvmsg() moves copied_seq back        stays       fix (few lines)
+>> 3: empty sk_msg blocks recvmsg()          stays       disable empty redirect
+>> 4: UAF of psock->cork with two senders    stays       fix (tx mutex)
+>> 5: old data after reconnect               stays       disable reconnect
+>> 6: redirect locks child before accept()   stays       disable redirect to child
+> 
+> Can we try to make this case work without disabling the redirect? It looks
+> possible and is needed if we want to use the sockmap to bounce data
+> between local TCP sockets.
+
+
+Yeh, same issue happend under bpf_iter_tcp_seq_show and tcp_abort.
+I'm think a thorough‌ way to cover those issues.
+> 
+>> 6: map free locks child before accept()   stays       fix (unlink without lock)
+>> 7: apply_bytes after a partial redirect   stays       later, not a memory bug
+>> EPIPE on a bare FIN                       stays       skip empty skb in backlog
+>>
+>> Disabling the parser also makes 1, 5 and 6 easier. The copied_seq
+>> accounting between read_sock and recvmsg() is gone, and so is
+>> strp_done() on a child.
+>>
+>> The parser patch stays a single patch for bpf. The rest of the table
+>> comes as one series after it.
+>>
+>> I'm fine with cutting more, but that needs more input on what is
+>> still in use. UDP and af_unix are the next ones to look at.
+
