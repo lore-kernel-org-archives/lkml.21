@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797564111;
-	b=1jS2+kwDlBNQc7UEetNIrQlYct2oDZkXJ3LajweqRiUSSTwbRbG4Gojfk/EP6C4LNHce
-	 6fS/pKjAz1MOfPVKGLaszYXtXAWXbNyfFMWIhVKMpmzBbIfM0HzBsFwVHRpnEC/c8ubKs
-	 PepZJbVraj/pGxHg5gI4aTo0+/iGd5o9FQPTPAOe4mU18YN2GQu5Q5WTZy3ssOyHWMXDV
-	 21OfrBQkjHHOTPUt59n6RQ31/y8KdxIrweKPceMQNFmgsP+5PQfQv4d7zaIShE+WxZgwe
-	 /ZehCcmYT/Ha9mE3Fc5mO5vlAqW+RRsUVjYWICCtafauozKufV7boIm+OR6YKUSsHfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-	b=20vW8HICIG7QQ5qxhmabV1mRBuRoymFjqXrRi+36eHb4XWuJZPOy0u4hW25Uh+12G/ik
-	 8m9WpvodR+6AfqfB+ZHa9prPGcMoWileWXjrDd0A8IptmPzrYh6FC1yuon3JRb+7dBQUH
-	 hI+pC6OhbWFjLOSGv/BSewVePPuohit+ViHTjzrrdewmsMsjzIXHBA2lI+4avud4/khbK
-	 oS3aCeDgIYaMt4VzuwWNTAZcA1Wyi2GUzERlCOJEhQklpm7FNdswjY5A+qVzsyJ+Nsncf
-	 LNyx/PSIThHmFY2yyHR5vIbatxqeImltW2mj2mlPCfK9J5dn3qyMVUoxUyo1BHWXrgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.228
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797564126;
+	b=A2wJFx4c0iHMG5/0soQLlkR7fa/mSD8yZmLxlvTLgHd1bJwhou7kRNlzy3lDlLJUOZPe
+	 jSlFw3ToOm0j2fQXUzxBuwHSHV+EGaLvOaWF/SJ7e0Hx5jBAaWTR01+fxQXmvCjnzuOvV
+	 8TwZFNjgLKKffblM3X0Pk7J0hUyLJ+ycrFeR5B+euDX0RaoXHLRsNestBjZM/8I2lrn5O
+	 T3NWBcVgCsjM+PBazM/cnsIoW6AppG8qcH/EPIZaB65xHgRjZ0OguUiLJjZAGFd3zCSSo
+	 rHu3s6ueeBKWjgZWSl0mgzGVRDy9fEvHoVVlzAZn6wi5VH7atLnV3RXzwjyOpsldR9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564126;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=n4Xe7QRVi/3FFJkb/ogrYSsPPgBs+VMaIxjEIgrvKWk=;
+	b=T4NSAYKul5jCV8KYjCSe+6yX13xaL+c99BxhlqxWOzSxbVWjDSlQFGDW14I+k9UtFYdv
+	 496taqy535ibIx7ThnU5+Jzk3NQ7WVztr/ovriY2GApMHLn9sd05Z8x/Ncy4vb/+mAEwx
+	 DDxsodtC2ecxmqH6ETGkBQ/1Pbs0qL1jcs9bJSwRIkn1fMjYh5ZjIDmsfz3nZnWkfpZak
+	 wkVfNzKXYNsgdxMbjcqIy0h7stjI9C4lTeUcomyKZo5bOii/2yTKdl7gu2AhX2X56ZGnS
+	 9GTNvIfVw/gxWGg5IOnvH2Za3iSrOm/RyecAP4XLEr3+27rU5erKG4HImkWP9CrwPVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="dYE/D2RF";
+	arc=none smtp.remote-ip=91.218.175.228
+Received: from mta0.migadu.com (out-228.mta0.migadu.com [91.218.175.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19118606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19118606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0EE606A68C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0EE606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387486ad5abso2538822eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:21:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797564110; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qSRDsVK/dBVtOpftFVIM5qTeH/CBstHDBj+VotVzmCi8KivHK1HNQf2kKYwiXPOdPl
-         pNmq6RLB4p5Rx5SwqasNkjVVph+dnAgu7HjB+U7WuFoU1cfWcvYiWtfdc19dwtXjANyn
-         w3wp2eXbhBF4UUMigKaREl3uiiD1lV++A9zOpnwSfUIsZsAbBM6h1PCceaAUkUmncsoo
-         GxefwP4Rq6hwoZsTDWDd7F9Oci0riD/qOcPBhNqEfIcxJl9JBuWtKvqEPuR+mWaD0pMN
-         aBD6oB1A31bVFtZNudEDibta0fVV6Smwk4yRMB5ycnVffbtc5mDfqkDSvCPqgzsb1eVq
-         TDaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        fh=hORsx7JlxuwjVpw77Z4ptK3ilEz6TcB6UNYo9w7RYUA=;
-        b=OlSQQRcOWs0NcB0wLWfqgT38+FBVHL7FEQduZ6nU/NaNaykZhsuWaQFapRgixXKCes
-         j+e/C6DCr8vOeU3LQL7cVE5+ee75HcYibjNZp27zEx+K53bRYQvrSamfKcYyS/3O+Qgl
-         3IS+uHWD1qwTBDXbr607434+uIFD6zsZv6rNr+gi8wcYqYlNWMGA8+AZ0sSq6kdT/1WZ
-         kiY2efYiJ8IN4UNWK0VvIQDWzmA02dlzOp6V9ubm7hUF6BiU8zBw30jdQ4egIp22R9ZE
-         p1kK9+KqiuvBsWcMxCEzE4naTKPIwOxDRwCNucIu0ZpcL8P8kl7oD3hOf1JHHzodZkPb
-         8KnQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564110; x=1798168910; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        b=NDNgda5RIfH9/IzWFXNjpYK+w+mRgePifaJoHysEzMxjsWPTgDgAPobVl5Uo+X6OZg
-         1gh6hTmPrU++YXC1D5nrGU4p3jW+OzuOUooJz080VnVlNDbo68GHjsk6yPtb/H8tshCY
-         7LBynqxfRQ/Vh9dUUHMhcGTyVKxQFgxh84CQeHdosoevkhfi3ZSVj5NH9i1CfBuxQTMj
-         LChdW4Q2+AzeY1LQ5ctrMFM5ShIIENalqrcaG30oM4lpJj7f6p0r/fhgHqn20ONMM6E6
-         NzOQpot7FvnkxD44Apfj5t79Tk3O/y2CnFG1qKIt/LNHloWk97CKlbO6PtGPoLTd0DX+
-         1ppw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564110; x=1798168910;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        b=X0mJddk1lhpVzQ+rN1qpHRsT0oixAJT+ftZl6gJrGzwHhkf+Tfm06TX0B6SnM0tiyW
-         og5g9XMclPOyTeNwYHHQU8XABnE2n5BCN1vTjo/r0qIVKAKFPGqstVADWTxKpUw05BXi
-         ZtVjO1Nh3DNZiOm1xLs4PnUl7L6v0waRA3GRpvahV76N90Ro8EdXrayXzOt7AyGEjCWG
-         9N0+s3cMLW1fZu61jyTlIfoNBUXJjxP+PSEAo/Xcs4BJ4kReboaOUzV8eDf6H/RtwMxc
-         WN17yEeapxKWE0Mi0zFNYhK4yN49BC/keJsdVQ4U2T1YrvpQJd4Rncmxtp2zJ6SWRF7s
-         W8KQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4nF73uf30300RUpiWU23O9CIrjG7xFSd8kCTR7/U03hrpxKdt2rWrHzGlVeK0z8hEoAafba+Y8s3N4lQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZ42LuufMb7KMwEnnmEilapfqnFtLAr3V0mBh0G0A1A4vBHIj+
-	705xsszAn/KDXb4OIKlXvZd2RBAqgL+rl69pYFq4wPNdfwvfhZycv60DEOMe9VYWPqrBg0c1+N/
-	BDgc4LPxMTgKk9puX83PqTtXChGgiIk0=
-X-Gm-Gg: AZFdTZc3j7YflWOa/O38TlFEdgepYFT+zFu8AFbviPx17P/dWrc1bdbS1gWCUr6LCwb
-	55weM6luUQ3oe593WoZvgmhjYdzhMwZhi8Z8dCXrSkvnNKMtZ0u/r7aT9MIr+ajUQieLknN1Z27
-	7ljnztz097bzI6ydHGAUJ7NUC2wVaXIO6kLgmmJchhYqd6Pe8cJBvL0GF2Bxm6iUOWV+WE8I9ie
-	2TWVbSDiusWQjuVPql2/hk/Zcl7UjSDZPj/hIyyYNlbXCO/G15OZBX4XWMoNmxlFVgFJD84uw1S
-	qLg+XORhkZfuOcucvwch/Xuv9Ry/tS7Z1AVNBYwpWXjpUjs1KDlY0JtnWKfvZdpBRElFrm/Gkxg
-	aA30y/5lIkzsSH/Jt7rHhPoGpKJzcSNagtpj+nYEFfOHoBTj6jLZT48nKlV+NdMT90kbsK96mA2
-	3a
-X-Received: by 2002:a05:7301:e22:b0:387:43db:4d6 with SMTP id
- 5a478bee46e88-38a84d4023bmr994843eec.5.1797564110060; Thu, 17 Dec 2026
- 19:21:50 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dYE/D2RF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gOIn15JGY5T9n8W3eVyNS8n78m+f9+QTyedJeDFZc48=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797564113; v=1; x=1798168913;
+ b=dYE/D2RFhH5ieibgXN7GrqKWyxoLqNIA5ZG3Lpju1R+HxdxRjxomO/4lm/b869c8ISkSxWfm
+ EeYAgHS4F7PDug0xrhgFJ3Gd3pkG8AU9dTKwG9ekMY7WdXIOmEkePynZJSlFJhEVHVqKdCg6ypP
+ e5AWVEjdW56Vrd4uswHYzl1s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id bfa908096e678c1d;
+	Fri, 18 Dec 2026 03:21:53 +0000
+X-Mizu-Trace-ID: bfa908096e678c1d
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 11:21:43 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: luob87709@gmail.com
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Lin Jiapeng <ljp1205831794@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] bonding: fix 3ad UAF and resource leaks in
+ bond_enslave() error path
+Message-ID: <aySmx-SheYHkkE6o@fedora>
+References: <20261217084052.499-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,47 +68,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208153708.130491-1-tiala@microsoft.com> <179748894334.62896.6855413115132089696.b4-reply@b4>
-In-Reply-To: <179748894334.62896.6855413115132089696.b4-reply@b4>
-From: Tianyu Lan <ltykernel@gmail.com>
-Date: Fri, 18 Dec 2026 11:21:34 +0800
-X-Gm-Features: Aa3M54rFGRTx0C7Pmq9cBAaeqEP5G5XKZRSp1NdN7WwTwIGER78E3ufFklIwEgM
-Message-ID: <CAMvTesC2mWkyf9oJCrgF8ogvDi85HVt-P0xxc095TqO1NTSgKQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/1] PCI: hv: Keep MSIX table decrypted in the CoCo VM
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: bhelgaas@google.com, haiyangz@microsoft.com, wei.liu@kernel.org, 
-	decui@microsoft.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
-	mani@kernel.org, robh@kernel.org, Tianyu Lan <tiala@microsoft.com>, 
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pci@vger.kernel.org, mhklinux@outlook.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217084052.499-1-luob87709@gmail.com>
 
-On Thu, Dec 17, 2026 at 2:29=E2=80=AFPM Manivannan Sadhasivam
-<manivannan.sadhasivam@oss.qualcomm.com> wrote:
->
-> On 2026-12-08 23:37 +0800, Tianyu Lan wrote:
-> > MSIX table should be decrypted in the CoCo and hypervisor
-> > may get guest interrupt information to emulate
-> > interrupt deliver.
-> >
-> > MSIX table locates in the PCI Bar and these MMIOs are mapped
-> > as decrypted now in the CoCo VM. PCI device with T-Disp support
-> > in CoCo VM may support decrypted MMIO and so the MSIX also may
-> > be mapped as decrypted in the MSI core code.
-> >
-> > To keep MSIX table to be mapped as decrypted in T-Disp case, remap
-> > the table in PCI Hyper-V driver and T-Disp capability check will be
-> > added in the future.
->
-> No sob? Please read Documentation/process/submitting-patches.rst
->
-> - Mani
+Hi Luo Bin,
+On Thu, Dec 17, 2026 at 04:40:52PM +0800, Bin Luo via B4 Relay wrote:
+> From: Bin Luo <luob87709@gmail.com>
+> 
+> In bond_enslave(), after bond_3ad_bind_slave() and
+> bond_master_upper_dev_link() link new_slave into the bond's lower device
+> list, bond_3ad_state_machine_handler() (running asynchronously on
+> bond->wq under bond->mode_lock and rcu_read_lock()) can observe new_slave
+> and attach its embedded port onto another slave's aggregator->lag_ports
+> list in ad_port_selection_logic().
+> 
+> If a subsequent step in bond_enslave() fails (for example, XDP validation
+> or propagation jumping to err_dec_slave_cnt, or bond_sysfs_slave_add() /
+> dev_set_promiscuity() / dev_set_allmulti() failing), the error unwind path
+> unlinks and frees new_slave without calling bond_3ad_unbind_slave().  The
+> other slave's aggregator->lag_ports retains a dangling pointer into the
+> freed struct slave, triggering a slab-use-after-free on the next 3ad state
+> machine tick:
+> 
+>   BUG: KASAN: slab-use-after-free in ad_agg_selection_logic+0x177e/0x1ca0
+>   Read of size 1 at addr ffff88800ef6806e by task kworker/u16:4/75
+>   Workqueue: tbond0 bond_3ad_state_machine_handler
+>   Call Trace:
+>    ad_agg_selection_logic+0x177e/0x1ca0
+>    bond_3ad_state_machine_handler+0x2e11/0x5700
+>   Allocated by task 98:
+>    bond_enslave+0x1850/0x5390
+>   Freed by task 98:
+>    slave_kobj_release+0xaa/0xd0
+>    kobject_put+0x1f9/0x280
+>    bond_enslave+0x1d0c/0x5390
+> 
+> In addition, when bond_enslave() jumps to err_dec_slave_cnt:
+> - promiscuity, allmulti, synced unicast/multicast addresses, and the
+>   802.3ad LACPDU multicast address added for non-primary modes are never
+>   undone, leaking IFF_PROMISC, IFF_ALLMULTI, and multicast entries on
+>   slave_dev;
+> - bond_slave_ns_maddrs_add(), bond_alb_init_slave(), slave array, master
+>   upper features, and carrier state are not cleaned up on error.
 
-Hi Manivannan:
-     Thanks for your review. Will add in the next version.
+Please use latest net-next code. Most of the issues has been fixed.
 
+Jiapeng is fixing the 3ad issue[1].
 
---=20
+[1] https://lore.kernel.org/netdev/20261202111120.99494-1-ljp1205831794@gmail.com/
+
 Thanks
-Tianyu Lan
+Hangbin
+
+> 
+> Mirror __bond_release_one() in bond_enslave()'s error path: undo
+> promiscuity, allmulti, and hardware addresses in err_dec_slave_cnt;
+> unregister rx_handler and call bond_3ad_unbind_slave() before
+> bond_upper_dev_unlink() (then refresh slave_arr and master features) in
+> err_upper_unlink; and clean up ns_maddrs, ALB state, and carrier in
+> err_detach (as well as ALB state if vlan_vids_add_by_dev() fails).
+> 
+> Fixes: 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding driver")
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> ---
+>  drivers/net/bonding/bond_main.c | 30 ++++++++++++++++++++++++++++++
+>  1 file changed, 30 insertions(+)
+> 
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 042d7c7..4f0e669 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -1892,6 +1892,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
+>  	struct slave *new_slave = NULL, *prev_slave;
+>  	struct sockaddr_storage ss;
+> +	bool ns_maddrs_added = false;
+>  	int res = 0, i;
+>  
+>  	if (slave_dev->type == ARPHRD_CAN ||
+> @@ -2111,6 +2112,8 @@ skip_mac_set:
+>  	res = vlan_vids_add_by_dev(slave_dev, bond_dev);
+>  	if (res) {
+>  		slave_err(bond_dev, slave_dev, "Couldn't add bond vlan ids\n");
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		goto err_close;
+>  	}
+>  
+> @@ -2295,6 +2298,7 @@ skip_mac_set:
+>  	 * remove the maddrs if the slave is selected as active slave.
+>  	 */
+>  	bond_slave_ns_maddrs_add(bond, new_slave);
+> +	ns_maddrs_added = true;
+>  
+>  	if (bond_uses_primary(bond)) {
+>  		block_netpoll_tx();
+> @@ -2353,12 +2357,28 @@ skip_mac_set:
+>  /* Undo stages on error */
+>  err_dec_slave_cnt:
+>  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+> +	if (!bond_uses_primary(bond)) {
+> +		if (bond_dev->flags & IFF_PROMISC)
+> +			dev_set_promiscuity(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_ALLMULTI)
+> +			dev_set_allmulti(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_UP)
+> +			bond_hw_addr_flush(bond_dev, slave_dev);
+> +	}
+>  
+>  err_sysfs_del:
+>  	bond_sysfs_slave_del(new_slave);
+>  
+>  err_upper_unlink:
+> +	netdev_rx_handler_unregister(slave_dev);
+> +	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+> +		bond_3ad_unbind_slave(new_slave);
+>  	bond_upper_dev_unlink(bond, new_slave);
+> +	if (bond_mode_can_use_xmit_hash(bond) ||
+> +	    BOND_MODE(bond) == BOND_MODE_BROADCAST)
+> +		bond_update_slave_arr(bond, NULL);
+> +	netdev_compute_master_upper_features(bond->dev, true);
+> +	goto err_detach;
+>  
+>  err_unregister:
+>  	netdev_rx_handler_unregister(slave_dev);
+> @@ -2370,9 +2390,19 @@ err_detach:
+>  	if (rcu_access_pointer(bond->curr_active_slave) == new_slave) {
+>  		block_netpoll_tx();
+>  		bond_change_active_slave(bond, NULL);
+> +		if (ns_maddrs_added)
+> +			bond_slave_ns_maddrs_del(bond, new_slave);
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  		bond_select_active_slave(bond);
+>  		unblock_netpoll_tx();
+> +	} else {
+> +		if (ns_maddrs_added)
+> +			bond_slave_ns_maddrs_del(bond, new_slave);
+> +		if (bond_is_lb(bond))
+> +			bond_alb_deinit_slave(bond, new_slave);
+>  	}
+> +	bond_set_carrier(bond);
+>  	/* either primary_slave or curr_active_slave might've changed */
+>  	synchronize_rcu();
+>  	slave_disable_netpoll(new_slave);
+> -- 
+> 2.43.0
+> 
+> 
+> 
