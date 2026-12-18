@@ -1,138 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597278;
-	b=JmK9MfBEndVlcxkNBRmGl7nO+5o48FnSbqqpgahOga6cxDkpwSCrWWAJ89x2O4N7gkFP
-	 c0qWeYjRJapMgXtouoLDjAbkdUwFBhopd2Txo3eqZqKww5OPmM2faGrK/b9gUpOqYuPIo
-	 gHl70YiikYRKH28yZ/qDgLIi11pNpVGHjBb/0BzZkN59s1uYVa/iZcGBelsz6HE7Fah4q
-	 RMOyml4WopMMeogjUGFJHOT5//xIe4eQ2ignboZY2dWZoyVSz2EeUfT6JGsy80Go2Qi9U
-	 MuWsAsylldjFG9X3dT/OqXEU8VuaSLH0dg5iXJ+aY3IjbY3yj4QDabHq5tydsGxLtSg==
+	t=1797597286;
+	b=XnBjGnHpqSmEpHe8BqisbHPr8xZTUpcpffLDu5FddcKGLhXon+k3t/7mkbcR2cJMApFl
+	 Qg0H9qkjHNYKmZBYypZPBrmtNeqFVK7tkfDdN+n1JbVQFEB84wOLcD6n1+B3/6g64lT7X
+	 FA1huCeEeOZxhELJDwI0Zt1tEyn4FH87Ob0KG8w44JCHYWF2yM0cB1jjLLJ2YF952nrWi
+	 k67tCsKUWrlWrSdvCTvT/rP7rv4SmlDHiiE9Qhn4F0ZPeILYl3diWOJqGamRooe2qrVbI
+	 vA+7sFSkzFK/NP/zE3vN9sYHXBlOa6wQ1BcMZuZi0keVDzMf2Z1SRZIGylYHc/I2O4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597278;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=JS2nEfCUTs5nmITcuhpxpo4kYrNodvfOTF73/jbhJJM=;
-	b=Ku340mJfvj77vuIkBziF+C1ez9rsy9qo5IIjBZ4CCdbeUleiPDUsqTEifh8hQ4Sq3HqG
-	 xlR0+8bS4kG2v9WiGHWG750SjMx+ajYeGI1zI7rDnBJhgmajwqoh0rmn0znr4rvVRpOj5
-	 ev45RdP0QVjUiFU38NkN+QdexBfCKegotkHnvdgfbXV2D0eUmQX2l9WtaCaZvLAh/yPgB
-	 tbVL2UMrzA1oIV5gowRIXCJ896DUc+PsEljiSzC/vIDlOFe63dfoEghG7RnN4Zwc9klgj
-	 9isZeBWdqEjDTbUuuyclv2jv531yRObDq60cn50HFoIVMt+LndOwnD3GPyNfPmkFJsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597286;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=5ngdolEnOfdLLpOdcTUtqq4LXKRrb1ib6DpMytlYRM0=;
+	b=4S2tJ/ZD9YlmV05wnZzJUE0OW5V0G/5uQh5uh0xJ5wJgo76jouNeI+Zx8GMJviHkZlF3
+	 WM9P8zt6+xCnKDwp7Ocv6YgXCKbUVnLm1tmJT64Py0id/a6Ncl5FqeyxoNzpBXduYuucV
+	 VZ/5tz2VEh/U7cDL6vS4FdhfVL1NtSi6VkefBsYgxxwaiN1dK7lhWQ9RopzMM8l0EWyF5
+	 M4x5CdUGVY00AQNe/02hnIsZtapRUIL65GPUMemw5Uliq+pWKbZLFQRQbJ1x0arlH1JV2
+	 tSKG+CUmV9zSQmZPfrBXOZJqw8vH6RgJoYwJJqOOnNieGH9mif5f9hc1BxE4AEgoDTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLn4Yt03;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GALno3+p;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jYXk4B5w;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13518606A339;
-	Fri, 18 Dec 2026 12:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D0E606A33B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D0E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLn4Yt03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCC771F000D9;
-	Fri, 18 Dec 2026 12:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597277;
-	bh=JS2nEfCUTs5nmITcuhpxpo4kYrNodvfOTF73/jbhJJM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VLn4Yt03pBOYpo/eYKNU9PUspp1SKc4X6DRpee7ejVpNFnhYZKJa6HleK7O/ZgC2Y
-	 Q4FbON15CFZwIUUX8r9qPOS88lwVB8CIUVrXSgs/ECJ34BrF22e9lFGRy6jxJU25UM
-	 p9U+upgzoW/FvRNBpD6Pr7c4QDOnj0DeKjq76/4ASM8OueOVEK2kqqZoAqNWvqb4hf
-	 O6qoyEbKHYr1cfYWyxIKB1OOm6X/BB2qxCv/6YRZKEB6oZRXLaTHRJu28hopTqt0EF
-	 9nz3gZBF2eiir1F7QqPWsiisXuyZUJI1grR/jKPJz2y4FQ+7ZmGN3FGvEYXCpxLS6b
-	 w+jBn3RzUkJPQ==
-Message-ID: <93c39216ce16e2a12b5f1931aec4320fc7d81b2e.camel@kernel.org>
-Subject: Re: [PATCH v7 00/10] filelock: share nfsd's delegation recall filter
-From: Jeff Layton <jlayton@kernel.org>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
-	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
- dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
- mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
- zhaogongyi@bytedance.com, 	hi@tychen.cc, linux-fsdevel@vger.kernel.org,
- linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 07:34:34 -0500
-In-Reply-To: <20261218104355.47010-1-dennylin0707@gmail.com>
-References: <20261218104355.47010-1-dennylin0707@gmail.com>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GALno3+p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jYXk4B5w
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfdOR471305
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:34:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	5ngdolEnOfdLLpOdcTUtqq4LXKRrb1ib6DpMytlYRM0=; b=GALno3+pjbMgGPGB
+	ARR7qy6yCHIw9iL4Lyu7rEaBZOR5JuTLd5SE2kHjHwmmCZuJcnXMxVU0WQAVN2vl
+	5xRJKCY3tCefPw8ElC6opfjQPGPMtG4HQrRU1pAuXFkDvRUMniJbH7Gzi1DnpBN2
+	hBgdlBw/XUbyzDvG0VXgghbL3mnoBSjuRX7iwWUv7l8PEndiruhRYbmSSEn1Pjj8
+	s7Khj1CdBumj/LDiL5Kv2rqwA7S32XobXUhaog6pKmIFVytaQzh8bF5oo57yd6f/
+	aBl5YyWxee+adHU/Y19dr60GQGLX2PWA++uS7DJa7m5Bx2jT+bW4VzwONVyVc0db
+	SUcGeA==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjp9ypv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:34:44 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9243e09e167so5366986d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:34:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797597283; x=1798202083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5ngdolEnOfdLLpOdcTUtqq4LXKRrb1ib6DpMytlYRM0=;
+        b=jYXk4B5wUxi5WrsSnCif2jUEBqs9Izt83rskaR2gosgEVD/E5nKJNeWVkp5grTo2FN
+         Ia+9qZV4tfvljrRFYAYiTbAfsEloAqW5AEpVFuvxjG74sSMHVNLY0mxGZlKUm/y437uQ
+         LsjGtnJ90pdQsYUVaTr+QCuXFeLxbh+tSF2dyx8ZbcjQV0erCok5oZ1VeI6/mqnbVN5p
+         5mBQ1wcrHedVNisRJwvXNpFqbwFYY8ESARPXW+ddUiEQleDDoaVeW7RWOlIvPoeSIAyc
+         IL6C6IpO9V5sAMwABWDT7Bk/zsc86p33AC50iWcHG114M+D4VIA6E1L9+nJanyB6a3sL
+         oK9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797597283; x=1798202083;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ngdolEnOfdLLpOdcTUtqq4LXKRrb1ib6DpMytlYRM0=;
+        b=HLYbOilGvmJJKP5WHG0SwM9xPXkaB8hrDVPZnv5MdiinEhbtoHD83DKMcKT8OFnr3j
+         SY+bYiI9SlhwAckIQTSSTrFt1wWoIj2zRjt7yfunw0HiHsnRnKh/7ALBLi3/QTyPjs0p
+         bQH1aXQFFjxuaohsksBY9H9JLGfngf3aqr45jFCuEzj1ofFMZE/lqvbn3eZ4fLg2nAhs
+         8L6YlXM6qU4oBGAcj9p/beJp4w3YxsU9tVkoV0dpuAgcJk4dEF88hCy0HQOlvXXgSd33
+         oEzYfQ09NDz3qNmFUdZF2NIY8bOMvlAxLGtJfN25yHCNBxPzF8lV5vuosQslRUvLThQI
+         ElSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEO4iqvYiMLtSeuItwndaVrkqx8gfl7WmDlV8Q2NJc7V1pmNd0FQhBV4cyL87D6wD4X/kJU+sSl/KZcyZA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMXQJwVXZcZ0l1Cs9wi3SZ28lthD1HvVIB97kWqIPHl3EqFU8k
+	dA2pLr8FTQYuJokgwR7KskeNzLqyVGXCE+TBb4Mz4aeRgubILbFVjN2vNDdxFk7MzPUn1G6WY+9
+	wdYOG5/flaYag9GjzoqiwBWfBobrrvtWwrSXIlkARGnjjK4RMv7Fycb5Wy2Ocdt8LWkA=
+X-Gm-Gg: AZFdTZd4dNrFmPD2yfO4xsMDRlmwETdvF+w7/jlXjazf/nsMj6t0ncJTOB3hs0DlD48
+	zaxuXjDrpuZc9QqcKOJoN7OtlYFJpK/s0j8V5rryVoj/R2+icqIBmmfy5ysl1HdnsFcqa08nE0W
+	7KBRfpxqhlL4iCQXe6f2SuKzWdreTJItD7oBJvpQ1urc7p1GvXPRTya7fnF1tX7If1hv617wJv+
+	Sj/pABtcRlsXq0E8qGqrT3kyitlrtAl+74CTJXvMm1j2gSkO7mo7IXPgP4/kCOy7DmAlxaQoitS
+	daG/RZiMPlG0xDMdmSLz7qqIFL8Q62UiC2+APJ1i77lzG1R4Vivlil0vabG0kZG09SR6gVuNf6p
+	LbgRLas+7pk/LFMs4ltPONKCO9GEckwDpkrGQVTOmpo00bZuhudxhYowAr/QgtAGFmi/RKHVM9K
+	/BKN8Fcg==
+X-Received: by 2002:a05:620a:aa06:b0:949:aa1b:1243 with SMTP id af79cd13be357-94f12f88cdfmr886127385a.5.1797597283329;
+        Fri, 18 Dec 2026 04:34:43 -0800 (PST)
+X-Received: by 2002:a05:620a:aa06:b0:949:aa1b:1243 with SMTP id af79cd13be357-94f12f88cdfmr886122185a.5.1797597282752;
+        Fri, 18 Dec 2026 04:34:42 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef6cbfsm253910766b.80.2026.12.18.04.34.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 04:34:41 -0800 (PST)
+Message-ID: <15569b91-685c-4f6e-a11a-b326890e33e0@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 13:34:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,188 +116,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc7180: Add GPI DMA
+To: Erikas Bitovtas <xerikasxx@gmail.com>, Vinod Koul <vkoul@kernel.org>,
+        Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        cros-qcom-dts-watchers@chromium.org,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Vitalii Skorkin <nikroksm@mail.ru>
+References: <20261112-sc7180-gpi-dma-v1-0-2a8eceb49563@gmail.com>
+ <20261112-sc7180-gpi-dma-v1-2-2a8eceb49563@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-sc7180-gpi-dma-v1-2-2a8eceb49563@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXzD+FU0B09RLy
+ SQTQeOyHIEQzlkaQtI4QKVQ+CvVMVHd9HEV50ILX+15EZ/+napXDW63mdV7+ZFah88mbJG2p5PP
+ +ErxW6zQ4GFU7RraQAhp36qaqYiJG2s=
+X-Proofpoint-GUID: lMVZdQUsFiMMUz0QbVdHDNrNARbsSdsd
+X-Proofpoint-ORIG-GUID: lMVZdQUsFiMMUz0QbVdHDNrNARbsSdsd
+X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b252864 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=RgBw9RmQAAAA:8 a=pGLkceISAAAA:8 a=mAKMas4A5tUi6cI__mwA:9 a=QEXdDO2ut3YA:10
+ a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX2mIaXWD8Hib2
+ qLTnznuyoL6MX0/x3Hk1Mo85ypUBEbhRQHLkuXA+tRKDjyZ4Evrg8kYYEXlamWjmlfPnypMUozE
+ BtYzf/qKu/pNkr2TskR+LGgrQv+Hm7eeTGlQqAgQQP/o3hCffanOe6W+Fp7rdHdEtwh9Y78wrbM
+ Cmp9dNgKUldQbqEsIQIcJ8oeOIjuxEK8N5Eu398F26BKk4vvRmSYnEvM+nBFRO/Pvfc3lsngBBN
+ qQ5SJS8pgOxOaTLzBTg88QDZgvQvus9ouO/S+8PXX7jser44o3lIz3VjDWzWopoSGU1C2qV8TUA
+ dG1nG8bP/nJ5etE7BeZb8bPhh9LU+XUqDHZPe9jcmw2eZLBAL1sOSGBV0jKa1cuYjWOlsB3HNex
+ 32oXUxIpv9RXFhft9Qj/2tUFQwbGXjoF4KTzKk6AY/Uhn6g4j6WueCD3qJdP3jHuQoGqa1fiNjh
+ AozTgvnmeVOHmZIftkA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180049
 
-On Fri, 2026-12-18 at 10:43 +0000, Hungyu Lin wrote:
-> With F_SETDELEG the owner of a file can make unlink(), rename(),
-> chmod() and chown() of it hang: remove the delegation when it is
-> recalled and set it again right away. The new delegation was never
-> broken, so __break_lease() keeps waiting for it. nfsd already keeps
-> recently recalled delegations in a bloom filter, but that filter is
-> private to nfsd.
->=20
-> Move nfsd's filter to fs/locks.c and use it for both nfsd and
-> F_SETDELEG, with one pair of filters per superblock. When a delegation
-> being broken is removed, record its key; refuse a new delegation while
-> its key is in the filter. Refuse changes to an existing delegation once
-> an unlock is pending. The record and lookup for the local lease path
-> are serialized by the inode's flc_lock.
->=20
-> Changes in v7:
-> - nfsd computes its key and takes its reference to the filters the
->   first time it tries to grant a delegation on a file, instead of in
->   nfsd4_file_hash_insert() for every OPEN (Jeff)
-> - zero the buffer that the filehandle is encoded into (Jeff)
-> - describe in this letter how FS_IOC_SETVERSION can fill the filters
->   (Jeff)
-> - Link to v6: https://lore.kernel.org/r/20261216150730.96063-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v6:
-> - key the filters on a hash of the filehandle that exportfs_encode_fid()
->   returns, and of the inode number and i_generation only if it returns
->   none, so files in btrfs snapshots no longer share a key (Tianyi, Jeff)
-> - compute the key only where sleeping is allowed and keep the hash in
->   nfs4_file and in a new file_lease field, fl_deleg_hash (Jeff)
-> - FILE_LOCKING selects EXPORTFS
-> - keep the filters per superblock, so that filling them on one
->   filesystem no longer refuses delegations on the others (Jeff)
-> - inode_set_generation() also gives the delegations on the inode the new
->   key, and carries a blocked key over when the inode has no lock context
-> - check the filter after leases_enable, so F_SETDELEG still fails with
->   -EINVAL when leases are disabled
-> - say in patch 3 that F_SETDELEG now fails with -EAGAIN for 30 to 60
->   seconds after a recall
-> - delegation_blocked() takes the key along with the inode
-> - Link to v5: https://lore.kernel.org/r/20261215081231.96219-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v5:
-> - move nfsd's bloom filter into fs/locks.c and share it with
->   F_SETDELEG (Jeff)
-> - drop the lease manager of its own for F_SETDELEG and check the
->   filter in generic_add_lease() for every delegation (Jeff)
-> - use an inode-based key for both callers and carry a blocked key across
->   ext2/ext4 SETVERSION changes
-> - age the filters by elapsed time
-> - refuse changes to a delegation pending unlock
-> - move the refusal trace into the shared lookup so nfsd refusals are
->   counted too
-> - make the shared filters 1024 bits; nfsd's were 256
-> - no Cc: stable any more, see below
-> - new subject, was "filelock: don't hand out a delegation that was just
->   recalled"
-> - Link to v4: https://lore.kernel.org/r/20261210234108.29596-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v4:
-> - note the inode again when a recalled delegation is given up or times
->   out, and block for two to four lease break times, as the breaker can
->   still be waiting after one to two
-> - keep the time the filters were last swapped, like nfsd, instead of
->   dividing the time by lease-break-time, so that a change of
->   lease-break-time only changes how long they are kept
-> - don't take the lock when the filters are empty, like nfsd
-> - hash s_dev instead of the super_block pointer
-> - Link to v3: https://lore.kernel.org/r/20261209122806.87651-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v3:
-> - block new delegations after a recall in a lease manager of their own
->   for F_SETDELEG, like nfsd, instead of in __break_lease() and
->   generic_add_lease() (Jeff)
-> - block for one to two lease break times (Jeff)
-> - add a tracepoint for refused delegations (Jeff)
-> - __break_lease(), try_break_deleg(), struct delegated_inode,
->   struct file_lock_context and the trace flags are not changed any more
-> - new subject, was "filelock: don't hand out a delegation that is being
->   recalled"
-> - Link to v2: https://lore.kernel.org/r/20261204024948.26010-1-dennylin07=
-07@gmail.com
->=20
-> Changes in v2:
-> - don't lift the block early, set it only once a breaker waits again
-> - break the leases that are set while __break_lease() is waiting
-> - Link to v1: https://lore.kernel.org/r/20261116061502.44674-1-dennylin07=
-07@gmail.com
->=20
-> nfsd's key changes from a hash of its knfsd_fh to a hash of the
-> filehandle that exportfs_encode_fid() returns for the inode. That one
-> depends neither on the export nor on the parent directory, so nfsd and
-> F_SETDELEG get the same key for an inode, and the knfsd filehandles of
-> one inode share it. Like the knfsd_fh, it tells files in btrfs snapshots
-> apart. Encoding may sleep, so nfsd computes the key the first time it
-> tries to grant a delegation on a file, and generic_add_lease() before
-> taking flc_lock.
->=20
-> The key is only as precise as the filesystem's filehandle. Filesystems
-> without export operations, such as cifs and exfat, and handles larger
-> than MAX_HANDLE_SZ get the inode number and i_generation, as in v5. A
-> filesystem that fails to encode a handle only some of the time, as
-> overlayfs can when an allocation fails, gives that inode two keys, and
-> a request under the other key is not refused, as before this series.
->=20
-> The owner can change i_generation with FS_IOC_SETVERSION on ext2, or
-> on ext4 without metadata_csum, and the filehandle contains it. The
-> SETVERSION paths go through inode_set_generation(), which gives the
-> delegations on the inode the new key and records the new key if the old
-> one is blocked. A real generation change starts the 30 to 60 seconds
-> again; setting the same value does not. Each change to a new value while
-> the key is blocked adds one more entry, so the owner of a file can also
-> fill the filters of its filesystem with repeated FS_IOC_SETVERSION calls
-> on that one file, more cheaply than with recalls. As with recalls, this
-> stays within the filters of that filesystem. A limit on how often the
-> key is carried over would let the owner get past the filter again by
-> changing the generation once more than the limit allows, so the series
-> does not add one.
->=20
-> A recall that nfsd starts on its own, without a VFS break, records the
-> key kept in nfs4_file, which is still the one from before a generation
-> change, so a request under the new generation can miss it. The previous
-> knfsd_fh key contained i_generation as well and had the same boundary.
-> When a delegation is removed after a VFS break, lease_modify() records
-> the key kept in its file_lease, which follows the generation.
->=20
-> Patch 9 enlarges each filter from 256 to 1024 bits to reduce false
-> positives with both callers adding entries. Patch 10 gives each
-> superblock its own filters; they are allocated the first time a
-> delegation is requested on the superblock or nfsd first tries to grant
-> one on a file there, and nfsd holds a reference to them for its recall
-> callback. The filters remain approximate, and the users of one
-> filesystem can still fill its filters with repeated recalls.
->=20
-> Nothing is marked for stable: the fix needs patch 1, which is larger
-> than the stable rules allow. A backport would need patches 1 to 4 and
-> 6 to 8.
->=20
-> The delegation tests in xfstests (src/locktest.c, generic/786 and
-> generic/787) set a delegation again on the same inode right after a
-> recall and fail with this. I will send a change for locktest that gives
-> each of those tests a new file and retries F_SETDELEG for a while when
-> it gets EAGAIN, since an unrelated inode can now hit the filter too.
->=20
-> The series is based on nfsd-testing, because "NFSD: Report
-> WND4_CONTENTION for a recently recalled file" changes the line that
-> patches 1 and 5 touch in __alloc_init_deleg(). On mainline, only that
-> line of context differs.
->=20
-> Hungyu Lin (10):
->   filelock: move nfsd's delegation bloom filters into file locking
->   filelock: age delegation bloom filters by elapsed time
->   filelock: block new delegations after a recalled one is removed
->   filelock: reject changes to delegations pending unlock
->   filelock: trace delegation grants blocked by the bloom filter
->   filelock: add inode_set_generation() helper
->   ext2: use inode_set_generation() for EXT2_IOC_SETVERSION
->   ext4: use inode_set_generation() for EXT4_IOC_SETVERSION
->   filelock: enlarge the shared delegation bloom filters
->   filelock: keep the delegation bloom filters per superblock
->=20
->  fs/Kconfig                      |   1 +
->  fs/ext2/ioctl.c                 |   3 +-
->  fs/ext4/ioctl.c                 |   3 +-
->  fs/locks.c                      | 267 ++++++++++++++++++++++++++++++++
->  fs/nfsd/nfs4state.c             | 100 ++++--------
->  fs/nfsd/state.h                 |   3 +
->  fs/super.c                      |   2 +
->  include/linux/filelock.h        |  41 +++++
->  include/linux/fs/super_types.h  |   4 +
->  include/trace/events/filelock.h |  20 +++
->  10 files changed, 370 insertions(+), 74 deletions(-)
->=20
->=20
-> base-commit: b333863075709f5f14764c4cbd580a6873f74619
+On 11/12/26 1:23 PM, Erikas Bitovtas wrote:
+> From: Vitalii Skorkin <nikroksm@mail.ru>
+> 
+> Add support for GPI DMA on SC7180. This SoC uses the same GPI DMA as
+> SM6350.
+> 
+> Signed-off-by: Vitalii Skorkin <nikroksm@mail.ru>
+> Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+> ---
 
-This all looks good to me. Probably, this needs to go in via
-Christian's tree.
+[...]
 
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
+> +		gpi_dma0: dma-controller@800000  {
+> +			compatible = "qcom,sc7180-gpi-dma", "qcom,sm6350-gpi-dma";
+> +			reg = <0 0x00800000 0 0x60000>;
+> +			interrupts = <GIC_SPI 244 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 245 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 246 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 250 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 252 IRQ_TYPE_LEVEL_HIGH>,
+> +						<GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
+
+Please align the '<'s
+
+
+> +			dma-channels = <10>;
+> +			dma-channel-mask = <0x1f>;
+> +			iommus = <&apps_smmu 0x56 0x0>;
+> +			#dma-cells = <3>;
+> +			status = "disabled";
+
+You can keep it globally enabled
+
+otherwise looks good
+
+Konrad
