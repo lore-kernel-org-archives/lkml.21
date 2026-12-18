@@ -1,124 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585013;
-	b=BdbVeX4VCluo8Pg4UFrVeqhAtHEdPcAbt5Lvmj43p6GORbKqsFZo0tW1ibpS8/owh46K
-	 8yLt1ZKQ0E0DJ/9NiOn+r+MmR47p/Ujo1pUgbhkzc6P0DjaMikpMBQjpUxiYJZEh+W3HK
-	 IKUrCsfc2xfgn+2y6ZvX6VdPf/JK20gGh0VKBl9QR6FWxK+sNE9Jc9J/iyPH+7a8JXnGs
-	 p5oczqrEbrIKh+YznipyWJJ8Z7Rh1SlZ8SO70xJmGHgGdEgdAG10ir/SY0rWG9FRDCM6R
-	 X4sUo2rxwvdpli9vAkTXm1xugC7wjqb/Mtv33P1D2tJfB0qnfR9pXGYVhfmg9rHRsqA==
+	t=1797585058;
+	b=PAefjJieWpaSetb98REDBaXDZwsqJWc3Ar3nKMfl49Ft6lhhScntxTfR++xo0Dap5nyl
+	 AzTxbwkTHPXOrwJZAhlsygbcv/PQamkda8Z8XJBSX9/qSlIDtwE6XndnKZm1GsCvE8ANZ
+	 g30j14UkW/E5ipZBVFftRhWyKrxiLJmCmtcjdEUgaZLklVjEM44FT4Y1aVLmVFUo6skrJ
+	 5wuRIqLHxYuoA9PHA+lLxcrfsd2kX3xtSGJzUk3xkyhaFmV8xWRI+qziNl2940hBjsZLW
+	 o1LvHCkOmBd43rLYN9fHowRWISchlLiPmjgErfK3WoD4iq1ceidUmsT6ctahZ/YnzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585013;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-	b=f0S3m++2K0TN+r7k/pAyfiYMbfm++0qnW5XO6m7iL2d1m1ha0llHlo5+YLRZEpKwYIQl
-	 H512xCbZeUdlodskCe6B7jGJCCbrCipeJQN6J8vMhJPx56Ff2fJNCYkEkctJjctAYj0yA
-	 9LLUuvsG/oJrT6uZtfZTeuuQCxdq+6xiEZc66AsOl9pybZGsIBeGio78V8qbEK/I0olRA
-	 tJKWOO8du55858zarPSW7SL3/n+9vyS+LA2Kg/C5XWMiDzVDVVIrV5pjaBOOiAKDoLxHU
-	 e6NR/EbengvwTgdDmiGSqwT8LwR71Ojq7QP4R6hlMZMBlVTIGCbukntdpQygAhVbXvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585058;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BN557Xd1oU9FoEV7HoZ2NMcNkdUeLK4jWY3UnpEPDb4=;
+	b=Ap943v6Wpga5hNu5hSZZWaOmbWaFVLbOwttnwaAZkbLbB6KpBEqPfUK6CAFDnYC/fDxj
+	 JWU4X4ikA+hhxQQUEbNA2v8STHmuTZkOloKSIMIWmJ1oSV6AwOczLjh8+x8NYFNHrZsbe
+	 MUkLG5UQx6iGE0Oj2EaLKPw92zQ4SsqFvyQ2qIxYVPcb0mZGUVyqkhx0niZdrI8hJ8bhm
+	 92vJPhvHbOZqraUtwLANF4f7LXHPtCZPjqtCNftq2hWWetGTvHWlgkztwRCLnpwjKEYQ2
+	 sVbNmFbihimaEQVQcOcQuxfPG+Uo5c684QV6NuN0Cu9mOeAPUO5cRdIv59VyaglhMjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9kL5L1C;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhSF539Z;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XaEbMAm1;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426A6606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 426A6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E1A606A32D;
+	Fri, 18 Dec 2026 09:10:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5E1A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9kL5L1C;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhSF539Z
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QEFI3126378
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:10:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=j83JJbB6ObSTNPoEE3JjMCiD
-	XgyXW6zrL+MLvjiTQ78=; b=J9kL5L1C+tToo2fmnsebAnX/CtUCqhOm+3z9uld5
-	OY1+sT6QMtXvol2ZKPVnan1MihyBXm3MF2C6IlZJO3PCawfMYq4v87UbBJLkJPhi
-	qMX3r66vZTqwiK1oDeFggPLTj8/U9x+1uVJfaBZeo3Y9w4vGdouFEoAmPR8MSBLv
-	dAklRgm00KBNVCOYsSA3RabSV5A0xEGNZm49B5YnPTtRE44dQGzWEpJvLcegwN7J
-	QV3fdxI/4x+22xPzd+lYUSCa3v+VvmQy69YOxdKwhyszRIhwhpaN7gB2CKT6U6Yi
-	K7hXfcQ7DdZKMmBNQRqQloU8ShIgCFYeM92dwv66UM3Lsw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8n5a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:10:12 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94cf0da7f56so408938185a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XaEbMAm1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797585012; x=1798189812; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-        b=XhSF539ZFvqDCldwlv3QtXQuaVvHAuGjOoMnGSV2MvUbB5ZgaPqpO3ybfOEgBqcsvX
-         9cftCoGv9JeIFe6oQNMbpMRGpnkXl38Mj8NfPDqHakGlbKFV5WlPGjjO2H/YDv4ZSdGE
-         H+ELUNVCTRgFbKpK/r/RPykDYkJerG/Z52cVFcqlQtTwHOAknCOTBVJRufFhEnSm+lYs
-         7lmojYmlIzco35GyItEC57+IDyfVvBvQ3M6Gi7iZWlmCJ5zdsb5bq7ag+xqtqqOAVNwM
-         QJLsHvrY472J2MUEvnQ1LdiF2O5eq8PiJ/DqqI0zS+FJ3+0Kig9dn/pzeZQN6NzfybcX
-         ogzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585012; x=1798189812;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-        b=hrMQH3+/nkjwLtpl+Cvxbp9dwiYSqOyiQ3VKXb/ftMePzkZq5uClvMGsi5Ke5R37EH
-         zQTZPR507YTKyOU34uYGOy6mCWc03pmDG4zZyJoTiNYztN3XIgTf/UJqmEfFY5y5sviz
-         wUFoFywmTsbfxQcB/D7ZPWFU77ddTLfzNpeO6OulfWYfc7W1v3ZQtwXWLbUjncenQ0jP
-         qRYP/RemNTdV8v0pSBTO73nBDfPT1g/0RM04WRw880LN5fk14CzYPXQZcjHVlEUQQY2E
-         UXqrH1CBR8ilQmSbbf4nVov8Clk2MSXQ1L8ufK2pXHT5WIv090L6TRbiIKZ/WTYNDHW9
-         BflA==
-X-Forwarded-Encrypted: i=1; AL+hErHzKq3tX/0Ce1WKgZEmqMwtYApDDj5sqA1AP/6Q/Lgr+A3J2EXBeLbI2gnWE6bJUZXa/yc1pIaGByG44r0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe4Vyx+2lAarUoO5f+Rv+jwKCZVYKtvHeylKh1iMi5edj843dL
-	1Rr6rWSilMlHshScLCy5PASlYxPY3A7y3NH1sAtSDPPv6ghN1EGZx92WC8D6eK+Nd7YfgNaVqGG
-	i506Lda9DUBGWeBekalUlQY7li2YdY8JyZfP0vuboEcPBhG0WKOt57OowxzmaFHRe27E=
-X-Gm-Gg: AZFdTZeFu4xfMeVahsbkBn3SUoBQO1D+BONtageE6qMrht0PK7Sx7mcYJIf+iBvy+5E
-	vijN1pQL5YFvVAGv4JzwI5MVPWKCS2hE8Cy49lfvX2rIXYb+mZxXnqo+Ns0ev7sHs5fua/YRJxm
-	ly3IqrWGE/foYFOC4ftNoQiFDr7xKbG6ynS5767pR3wcqDl+xirfcmyxSPFiD86gJhveeLDn9Ku
-	8ohkek3WlOcq77XaFWrkbJKCtf8VxOJlY+shaMXJI+Zy2QoJDH5dg72gvgML805N/u74YZ4A55d
-	4clhoLpoAsn84ZuOjIasBId1YIG9CL+TO5qTyG6WVnzdQ3Eu/pE1n7kdrtXubKmm55tkquK2HaS
-	2IGFpTgUs1r/dKWDvYi6TOoRXtqmJcIVcwhypDzzflbqP9fGZWShU3LghR8kDy+uiYFMqPK4uom
-	8=
-X-Received: by 2002:a05:620a:1a1b:b0:947:7857:bb73 with SMTP id af79cd13be357-9504e48e14emr314674985a.63.1797585011510;
-        Fri, 18 Dec 2026 01:10:11 -0800 (PST)
-X-Received: by 2002:a05:620a:1a1b:b0:947:7857:bb73 with SMTP id af79cd13be357-9504e48e14emr314669085a.63.1797585010807;
-        Fri, 18 Dec 2026 01:10:10 -0800 (PST)
-Received: from oss.qualcomm.com ([188.27.161.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm31476195e9.0.2026.12.18.01.10.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:10:09 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:10:07 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] clk: qcom: Add Global Clock controller (GCC)
- driver for Camano
-Message-ID: <ywr7eu4cgjsfstjijkjpcn25reuv3jf2gfgi5uezhkimyurzsb@uktylbovbuo7>
-References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
- <20261218-camano-clk-v2-2-7c392a88448d@inferno0230.in>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797585058; x=1829121058;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BN557Xd1oU9FoEV7HoZ2NMcNkdUeLK4jWY3UnpEPDb4=;
+  b=XaEbMAm1QOaZjgLogZVtICq5RXjUqm9YN/pEdSLqVPiTgM4B7kbs/BS3
+   UJW8y3qIQoSkVSwtarNJ+sj7qYUbo33uU8MhXbHVH5Q7CxDqJ73g0WJ3J
+   Glv/gSpbq0wTdFYQvrinkoBwDTWSfAKIhPImfZcVGBxQBkke5bO1Qj2ms
+   4yh8OTNL0/Tx1Dm9stjh/HwNQYrbY64/dvxwkmAdyYhoOzULnmIPB6OEl
+   Y3kLp/R4l0mvUamMa23OSD9bTe7eDZdIbBTm5OrZ4sJXAyVYjIc/+lh32
+   55B/JkdwRhvr9LCj48Wlst4VkJF2DO2ezOAU2caWy01i/25Jo6UYfoTg2
+   A==;
+X-CSE-ConnectionGUID: bEa/y4unQQyZ5UIpbr9Uxw==
+X-CSE-MsgGUID: 9TkX0KCpTpers8tdv83GLg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6806926"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6806926"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 01:10:57 -0800
+X-CSE-ConnectionGUID: KGgg6q44Q9CyGITqown6Lw==
+X-CSE-MsgGUID: rq7OzS0STMWSf/A09zInOA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18035850"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 18 Dec 2026 01:10:55 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeTzI-000000004Wf-2Oae;
+	Fri, 18 Dec 2026 09:10:52 +0000
+Date: Fri, 18 Dec 2026 10:10:17 +0100
+From: kernel test robot <lkp@intel.com>
+To: Fengnan Chang <changfengnan@bytedance.com>, Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>,
+	Christoph Hellwig <hch@lst.de>, linux-raid@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] md: add polled clone and suspend deferral
+ infrastructure
+Message-ID: <20261218100328.pSQwsgTq-lkp@intel.com>
+References: <20261217065839.3994629-3-changfengnan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,49 +88,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-camano-clk-v2-2-7c392a88448d@inferno0230.in>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX6g5AqtbOjX1O
- jQLFKlBndhi9yluTUZCB0MqtSbFRnfh5vV5Q6BCCHwshgpJulkYdJ2QBcY9rdIPl9k2v6AoIiWt
- WO0jJD38F/ZSYhfKC6npemAvKQD+LFFV+2II3W+0AykvPv74+1WryxK3fRSpcK9GwzTR3swEJhF
- D8aDFa76vjKmyKt0lD0IU5qJIoBEISGYkiIQzjpMY2QfZqw5fFMzUHIps4ZObfU1t8w/4IwAFh/
- 8V/J37QwyIfIOUASqiy2lpDuBlgdoCoe9mG6fOKhnCVRxSdFvXaYX32bc22ZlHXtZSkIMT7H+0L
- 6IPob74MooikVSrIFPeNUEgvcV0/0HVI2ZDwIwhlUHgV+7eYLXwSb+o33BtJsQwxAho2j+4eCfj
- fJAHhSW/SeMaq0Ht97yeQf3xjdkbjLkFU4Oi4LCA4fOLz2v5Q4KuIN43a+HiRFHFP0FID0u6DmY
- DUTqOt3qu51amdr22ew==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b24f874 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=ldRzbze1mITh1Iw104YA:9 a=CjuIK1q_8ugA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: 6wHJDsTtOdVQDrHzufVMBCcZaiJmCRsE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXzyyg1HM2v5Nw
- xPRGwGgZJ64vZaDAH1fqs6eAX5TRCFxPZcnsKT4+EjYIplDzqm+FHsJiWWjJKgkP0TC6CmOk8hf
- v+NI7gVX8C+sS38tp4XuHImZV/pyLak=
-X-Proofpoint-GUID: 6wHJDsTtOdVQDrHzufVMBCcZaiJmCRsE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180036
+In-Reply-To: <20261217065839.3994629-3-changfengnan@bytedance.com>
 
-On 26-12-18 08:43:46, Aditya Choudhury wrote:
-> Add support for the global clock controller found on Camano (e.g. SM7550)
-> based devices.
-> 
-> The PCIe GDSCs are not verified, as the only Camano device available for
-> testing has no PCIe.
+Hi Fengnan,
 
-Values are correct, according to internal doc. So you can drop this line
-from the commit message.
+kernel test robot noticed the following build errors:
 
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-With the above line dropped, it looks good to me, so:
+url:    https://github.com/intel-lab-lkp/linux/commits/Fengnan-Chang/block-fall-back-to-IRQ-queue-when-poll-tag-allocation-would-sleep/20261217-065837
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261217065839.3994629-3-changfengnan%40bytedance.com
+patch subject: [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
+config: sparc64-defconfig (https://download.01.org/0day-ci/archive/20261218/20261218100328.pSQwsgTq-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project e9ba9d2a90c9f7f4776575ed40d099c80fc7fed3)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218100328.pSQwsgTq-lkp@intel.com/reproduce)
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218100328.pSQwsgTq-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+>> ERROR: modpost: drivers/md/md-mod.ko: symbol '__cmpxchg_called_with_bad_pointer' undefined!
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
