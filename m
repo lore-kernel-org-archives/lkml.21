@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597126;
-	b=psVcH/7lkDsrS3PV6TbIXBtZwMHSMeKXmHng2NDAUolOeU4jklSZWV3lH+DunuE6agP5
-	 vAoKldZQ37V5SHeHJhVgLSTrAobCOCFRxMk/dHPsThfbxcT3OeO9zUZmIerm+6yRJhPsU
-	 pANadQ1VzPLrl1GvzMJ9r1rP9ncAqsH3J4tyep1QBORjnYJgrV15uXXWFfxfHD3kIhPZL
-	 bGn2PdH1tFiUbBHsYfRUKg4GAWLFvymv4eNG0lSG9R/csXyWf1ErK8UvDipinfWqh1MdG
-	 UMnKFleVeoU10YyG/BqOf1Qb+ozbmh71D9dWQv+tJrjHu3L9e5i2lMIypeqgrwa441A==
+	t=1797597158;
+	b=tqyj2Y7vaYsLHcRG1aQFakLtp+XyKBh2ppEFMb958Un+t1qss9Cz+tBdhWZfjZNnbud3
+	 U824fm97CeFPW71G7kKiK4SriNW7U0a+tQ5w0CHOWgQhU2B1v8efad8Tg/Rao1CTlstcH
+	 vL6ImwT37ndpKr/70m+VdpW9RTMyVF07JqoAlTxbx45Hpr7G7rL/6ZSh+4OFemmh64WDY
+	 GYnA/J6JDFcUff8ayj+WQEic96mkh1fQqByznss5k8CPwobPWALqmhuWPYW9ZfogsMqv3
+	 Yyf7+xyw9IzSVBbUdRThz9YDj90gPt2vwgbTOqssFGuCodjSiWMrKNE0e9t0smpdlZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597126;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S8xxva4ThpC2oCA53EXJgyB2wQoeT9mq5ot1WPwLUys=;
-	b=GL6ZVd0od+tU3XfNnB1Qz8pTjRbFab7wcNI2j0RR4+X16Uk4Btliak7nrJR0QuMSn7Eg
-	 WhUpuVuvuyqJCL5ZylmQRqvY+U07cSHFKA3zeyCPNzQBUrX7RgniLE7b8CotfJ/UN3Wo/
-	 qHX19A55W+jaOkhjXyxkX/r/wwhkUPJ5K0WtLfCMitLBWp+wwXfgeER+mxI2FPj4vUljG
-	 jOGySQRl1JriRxmjdhO1gK9/a5kFnaCQhhoajdqiXyCJotL4BlHN9AEGm7dTWYqUyMLRo
-	 L9zPUaj2aKEkin3ah+nyEO7Hy42UCkwE418JHuf3NC5ZezzM0Nl8IaOMZWFTmED6bsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597158;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=BQ6Lex9nr9z8RrYfCBb4dgo9MhnzFthBb/7r4vnH8fk=;
+	b=Fwq3Le1GKIk9zQvuvOUS4DOzHc6oS0EHDiiY9tL72G2lEGFzWpIz+T06s4g1cElB0vaK
+	 s5MTEUPugf+bD9aGIR1X5OkjAw89IIGw1oDXNzdFg6qEeDVfzF3iJdDDAHIcUY/0oGadX
+	 28Stcy1BgDNppuI3L+qflBMAw2Sqn0ZaTv1xZG7D1Di1M4cLLZaLJFe6M0iAPCtSorRX0
+	 luHKdoHDgsRxlpMitPowmP3yKttSzlBLKZoYRPZUtJqZtU6dtUkBL2FUbP5iSsGKfXXv5
+	 fqAT4FW0am8raKh3gIGrup5O9CiZQ2fyRQ8RbNtRXJf5j/9iRlC/WvUtO3iMTZFiO/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=MJC90aRe;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SZqMYl9S;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104A4606AACD;
-	Fri, 18 Dec 2026 12:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104A4606AACD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9CB606AAC9
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9CB606AAC9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=MJC90aRe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797597230;
-	bh=S8xxva4ThpC2oCA53EXJgyB2wQoeT9mq5ot1WPwLUys=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=MJC90aResyDSuwTj9NWp7I1WMBxIv/SsgDkj0c5LJoKXKaZ6JdxSKTkbfBxB+mRe7
-	 6IcBSWWAmtqc6OicfSWIf5KHmUHg0ml8hP7y4lrtDmyTKlEWcWx3RsVSPds29rtDv5
-	 HlDcXHWVUSQ3U4u4FvFWBm2arV6gbRBN1MHr81iwJWRqPtJKM12/um9PekRJMXc0kX
-	 rOJ4l9OG9xCkZfVPdDp6E7yTwnjOiW17ReD9qYIW533vxxttJ7k1wL1k/QehefYIfB
-	 fXTvfAprIJr5ZEbyYQePrrAOLrY3h6I/yXWezcTFZQI34muisxuCjfdMX/wjcUpLLL
-	 qUAbyfKRuejTg==
-Date: Fri, 18 Dec 2026 20:31:25 +0800
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: Liviu Dudau <liviu.dudau@arm.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Message-ID: <ayUnnesj7fqnn0G_@cix>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
- <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
- <ayUf6gUYQ3f6jLoq@e142607>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SZqMYl9S
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9B5031A1B21;
+	Fri, 18 Dec 2026 12:32:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6E4A16054E;
+	Fri, 18 Dec 2026 12:32:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33725103C1255;
+	Fri, 18 Dec 2026 13:32:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797597153; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=BQ6Lex9nr9z8RrYfCBb4dgo9MhnzFthBb/7r4vnH8fk=;
+	b=SZqMYl9SLTSXvvVvNuJ64lt2vxK2cyPzMquq9AOmyLWjMpGOpeHsF/UbewfwIhLWpHQPLI
+	wWSuWe/whS2IzuuK+Ln2KaGt6wvHar1od7GwpdH2kBYi6nkhuvI0EJMiIa/jKSWZsXTl1t
+	u6HtYXNWCD3j1BrHKgi1g1wcfpuNAc+OP8EUbpvq11sauwPRUiAHdtyapAm/SGRAapHhay
+	8xZ5explgtlvRtW8WrFYH3lfc/Ir8AoXnXXcX+suri9CNaJu23GMRhQ7m3UY6YPlJuiF7N
+	tyng7b6h/zhXn2gD2yTXUbyIhmuYzg8sJitPDLIDBBBQci2kzXUE9o/027SCrA==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: andrew@lunn.ch,
+	sebastian.hesselbarth@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org
+Cc: Gregory CLEMENT <gregory.clement@bootlin.com>,
+	conor+dt@kernel.org,
+	lee@kernel.org,
+	simon.guinot@sequanux.org,
+	pavel@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ARM: dts: kirkwood: fix netxbig regulators bus and net5big LEDs
+Date: Fri, 18 Dec 2026 13:32:29 +0100
+Message-ID: <20261218123229.2122981-1-gregory.clement@bootlin.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,30 +76,327 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUf6gUYQ3f6jLoq@e142607>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Liviu,
+The netxbig fixed regulators are in an invalid simple-bus with no ranges
+and a name that does not match the bus pattern. The regulator-fixed
+binding also rejects their reg property. The net5big board also puts the
+G762 clock and a second LED container in this bus. As a result, the
+lacie,netxbig-leds driver ignores the SATA LEDs.
 
-On 2026-12-18 11:58:34 +0000, Liviu Dudau wrote:
-> On Fri, Dec 18, 2026 at 07:32:45PM +0800, Cunyuan Liu wrote:
-> > Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-> > external reset and GPU power domain.
-> > 
-> > Keep the node disabled in the SoC file and enable it on Orion O6.
-> > 
-> > Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-> 
-> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> 
-> Do you want me to include the patch if I push the rest of the series
-> via drm-misc-next?
->
+Fixed regulators have no address or size and belong under the root node.
+The fix moves them and the G762 clock there, and merges the SATA LEDs
+into the netxbig LED node.
 
-Yes, please include patch 5 and push the whole series via drm-misc-next.
+Fixes: 767361fac0f7 ("ARM: Kirkwood: add LED DT entries for netxbig boards")
+Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+---
+Changes in v2:
+- Remove the fake simple-bus wrapper and the reg properties. Move the
+  fixed regulators into the root node as regulator-hddNpower without
+  unit addresses. This obeys the fixed-regulator schema and removes the
+  bogus zero-length MMIO resources.
+- Add the Fixes tag for the net5big SATA LEDs bug.
 
-Thanks a lot for reviewing the whole series.
+Link: https://lore.kernel.org/r/20261211153450.2260429-1-gregory.clement@bootlin.com
+ .../arm/boot/dts/marvell/kirkwood-nas2big.dts |  40 +++---
+ .../arm/boot/dts/marvell/kirkwood-net2big.dts |   5 +-
+ .../arm/boot/dts/marvell/kirkwood-net5big.dts | 131 +++++++++---------
+ .../boot/dts/marvell/kirkwood-netxbig.dtsi    |  29 ++--
+ 4 files changed, 89 insertions(+), 116 deletions(-)
 
-Best regards,
-Cunyuan
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
+index 0b0a15093146..18685e45d2bf 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
+@@ -49,30 +49,22 @@ fan {
+ 		alarm-gpios = <&gpio0 25 GPIO_ACTIVE_LOW>;
+ 	};
+ 
+-	regulators: regulators {
+-		status = "okay";
+-		compatible = "simple-bus";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		pinctrl-names = "default";
+-
+-		regulator@2 {
+-			compatible = "regulator-fixed";
+-			reg = <2>;
+-			regulator-name = "hdd1power";
+-			regulator-min-microvolt = <5000000>;
+-			regulator-max-microvolt = <5000000>;
+-			enable-active-high;
+-			regulator-always-on;
+-			regulator-boot-on;
+-			gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+-		};
+-		clocks {
+-			g762_clk: g762-oscillator {
+-				compatible = "fixed-clock";
+-				#clock-cells = <0>;
+-				clock-frequency = <32768>;
+-			};
++	regulator-hdd1power {
++		compatible = "regulator-fixed";
++		regulator-name = "hdd1power";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		enable-active-high;
++		regulator-always-on;
++		regulator-boot-on;
++		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
++	};
++
++	clocks {
++		g762_clk: g762-oscillator {
++			compatible = "fixed-clock";
++			#clock-cells = <0>;
++			clock-frequency = <32768>;
+ 		};
+ 	};
+ };
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
+index d5f6bb50ba11..a91214e6f696 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
+@@ -30,12 +30,9 @@ fan {
+ 		compatible = "gpio-fan";
+ 		alarm-gpios = <&gpio0 25 GPIO_ACTIVE_LOW>;
+ 	};
+-};
+ 
+-&regulators {
+-	regulator@2 {
++	regulator-hdd1power {
+ 		compatible = "regulator-fixed";
+-		reg = <2>;
+ 		regulator-name = "hdd1power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
+index 49deeb40f4e2..cffea91aace6 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
++++ b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
+@@ -26,12 +26,8 @@ memory {
+ 		reg = <0x00000000 0x20000000>;
+ 	};
+ 
+-};
+-
+-&regulators {
+-	regulator@2 {
++	regulator-hdd1power {
+ 		compatible = "regulator-fixed";
+-		reg = <2>;
+ 		regulator-name = "hdd1power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -41,9 +37,8 @@ regulator@2 {
+ 		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	regulator@3 {
++	regulator-hdd2power {
+ 		compatible = "regulator-fixed";
+-		reg = <3>;
+ 		regulator-name = "hdd2power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -53,9 +48,8 @@ regulator@3 {
+ 		gpio = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	regulator@4 {
++	regulator-hdd3power {
+ 		compatible = "regulator-fixed";
+-		reg = <4>;
+ 		regulator-name = "hdd3power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -65,9 +59,8 @@ regulator@4 {
+ 		gpio = <&gpio1 10 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	regulator@5 {
++	regulator-hdd4power {
+ 		compatible = "regulator-fixed";
+-		reg = <5>;
+ 		regulator-name = "hdd4power";
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+@@ -84,65 +77,65 @@ g762_clk: g762-oscillator {
+ 			clock-frequency = <32768>;
+ 		};
+ 	};
++};
+ 
+-	leds {
+-		led-0 {
+-			label = "netxbig:blue:sata2";
+-			mode-addr = <5>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-1 {
+-			label = "netxbig:red:sata2";
+-			mode-addr = <5>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-2 {
+-			label = "netxbig:blue:sata3";
+-			mode-addr = <6>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-3 {
+-			label = "netxbig:red:sata3";
+-			mode-addr = <6>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-4 {
+-			label = "netxbig:blue:sata4";
+-			mode-addr = <7>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 7
+-				    NETXBIG_LED_SATA 1
+-				    NETXBIG_LED_TIMER1 3>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
+-		led-5 {
+-			label = "netxbig:red:sata4";
+-			mode-addr = <7>;
+-			mode-val = <NETXBIG_LED_OFF 0
+-				    NETXBIG_LED_ON 2
+-				    NETXBIG_LED_TIMER1 4>;
+-			bright-addr = <2>;
+-			max-brightness = <7>;
+-		};
++&netxbig_leds {
++	led-6 {
++		label = "netxbig:blue:sata2";
++		mode-addr = <5>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-7 {
++		label = "netxbig:red:sata2";
++		mode-addr = <5>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-8 {
++		label = "netxbig:blue:sata3";
++		mode-addr = <6>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-9 {
++		label = "netxbig:red:sata3";
++		mode-addr = <6>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-10 {
++		label = "netxbig:blue:sata4";
++		mode-addr = <7>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 7
++			    NETXBIG_LED_SATA 1
++			    NETXBIG_LED_TIMER1 3>;
++		bright-addr = <2>;
++		max-brightness = <7>;
++	};
++	led-11 {
++		label = "netxbig:red:sata4";
++		mode-addr = <7>;
++		mode-val = <NETXBIG_LED_OFF 0
++			    NETXBIG_LED_ON 2
++			    NETXBIG_LED_TIMER1 4>;
++		bright-addr = <2>;
++		max-brightness = <7>;
+ 	};
+ };
+ 
+diff --git a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
+index 23e8e8b4597d..9312d472717d 100644
+--- a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
++++ b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
+@@ -83,24 +83,15 @@ gpio-poweroff {
+ 		gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	regulators: regulators {
+-		status = "okay";
+-		compatible = "simple-bus";
+-		#address-cells = <1>;
+-		#size-cells = <0>;
+-		pinctrl-names = "default";
+-
+-		regulator@1 {
+-			compatible = "regulator-fixed";
+-			reg = <1>;
+-			regulator-name = "hdd0power";
+-			regulator-min-microvolt = <5000000>;
+-			regulator-max-microvolt = <5000000>;
+-			enable-active-high;
+-			regulator-always-on;
+-			regulator-boot-on;
+-			gpio = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+-		};
++	regulator-hdd0power {
++		compatible = "regulator-fixed";
++		regulator-name = "hdd0power";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		enable-active-high;
++		regulator-always-on;
++		regulator-boot-on;
++		gpio = <&gpio0 16 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+ 	netxbig_gpio_ext: netxbig-gpio-ext {
+@@ -115,7 +106,7 @@ &gpio1 13 GPIO_ACTIVE_HIGH
+ 		enable-gpio = <&gpio0 29 GPIO_ACTIVE_HIGH>;
+ 	};
+ 
+-	leds {
++	netxbig_leds: leds {
+ 		compatible = "lacie,netxbig-leds";
+ 
+ 		gpio-ext = <&netxbig_gpio_ext>;
+-- 
+2.53.0
+
