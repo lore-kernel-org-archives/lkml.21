@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585956;
-	b=YhPkqr5fuRmeNZtQErmhp17EN22jUU3Ofjmzcp7foYf0S6bJdUF5yvAwt5UHMoy85fKh
-	 NpL54RRhMz7cR2nPpzCCGJmVhdcRBSQazmSDKqqr5WtmaqMhpLu6MFv9CfJmXrVDbMpKd
-	 NBp4gGkGr/UWht/6m1yeypS3cDYptuN9HI8Mnxw70fJQB8oodtI+wxCodt6A0ykwlkGYU
-	 eyI1rM6N5pk4OPJwx0UjuYTmvRtMqNhtkl6YMpPl5JsGSfL5jkecYbNC6meNkggvyBBYG
-	 vCVRfAz0ZizLQuEhUFOr079FjwVEjeyYXlhu7RuLrTMB911XbcV82Ol4ZbCmVr/JLPQ==
+	t=1797586001;
+	b=BrFPOGe8xxPiAsb7QsbbFYeqhXxVp0S7n/e8dIkhVrYw0W8UlIggMkG3SEIKdSFCQKWS
+	 1IxLH/RHUKCJl2nZTokFl3dWZt4x7GBfL5UsWAMJJkZXfk1ioynBoyKyJYBjVv7rZFTFj
+	 2ahfahccZfaR/UxWPrnqAWlC4TTwuI5FFudUjM5R1a3Z8I80stT7xP9ImwWYY8BYcPF49
+	 xwCvD17OdWI0JYPzyJ4atUJj89ECeygT8WgNLvv4MuqEUrjFn0IT4Vxckb9SizFvMpaG/
+	 QXMcguaKtDEFq/e45TDL1Y3YUTaf0JtgKg8WTy3Elb2MY51Gi3GzdJn820gdcRyoCWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585956;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pI2Ae50jRzUmjt6xIolS1PW51fVI9gLWij+uuMLw2q4=;
-	b=U8g63ytLQ3qhifPtUl6ESkCWbhS/hvNmPJX06Am/E6RUTOy2AVZPUCyWaXg1UGIJn3h4
-	 ir++/Y3oE7Czzr6Ly3NzQLWJIOKvqhOIlxA8ge2gXHm+S4Vd3saJPiD+VmGAbocuMW1cP
-	 ukuPvvOIlgwO+LRrck8/725YtVNO/cQ7Tr9nPZy5SXxYwJssWi5tpCHwLN5C+fcdSc9O8
-	 dkOYBrIPMxhCVRi0aYCN06KInc3VVa2f6knlk80SrV46e+xiYgGk9n5HHmHgeEXgIOrrq
-	 vQKes4mUbx5dOPEyUK7ESgjz9ybcnE9D/sIbYOe2SPV5J1Ug23IAMn7qdG99r0R1/1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586001;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
+	b=CUGXufx8qlulZ1cqQK7QOL2K2SrsOIPIF2p9smpgUuie1QIhq60sY3a23UD6VNxJ0k7u
+	 IP0osAE6SdBxIbkfU4i6HeZIKBF3k3kMTab7MUuCsMtRZWfa06rDDwid+q0JZiyl0tddT
+	 zKza+mjNM3QQB0T8DGAjNESxf/PyqX4qkiY+CFLDYE1ulWEVX8q9czwMDhvJNf0nowNxk
+	 UlFJY1+cmyOTNha590mV9940ImQApH2IxOu4YOvPwNLXcaCfBYR57Sms0NHhXkRkbffog
+	 wTI04oWo56rYz51SJ0ZWmRIV1LMVed3iknZRRdUYZ3Q78nlXg0sty2uKB7FZYapB6pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AVLRFVmq;
-	arc=none smtp.remote-ip=95.215.58.211
-Received: from mta1.migadu.com (out-211.mta1.migadu.com [95.215.58.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BB1606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BB1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEBF606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEBF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AVLRFVmq
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GkAQWcBimpfEIvriUnONqdmiWI/cOdcYoNSrHlL+mOU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797585952; v=1; x=1798190752;
- b=AVLRFVmq1CB+myBRO0WkFtlIN45+1zxHxz3T0n+quS5AMjlBU25GthjkZ7e5r0OxTZ0H46jn
- kgurpyb1JOBMvlFNP6X/TFTdcMmEtTa77J2+X9aYHsvO4q2POhQkMFi9Tz83UZf0nA3K8MykPG7
- PgzK2p8aW6AHSJlF1ABJfl5o=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a09ab2029b6b23cd;
-	Fri, 18 Dec 2026 09:25:52 +0000
-X-Mizu-Trace-ID: a09ab2029b6b23cd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
-Date: Fri, 18 Dec 2026 10:24:59 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 946BA4E41A14;
+	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 51B2D6054E;
+	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D761B103C11C5;
+	Fri, 18 Dec 2026 10:26:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797585995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
+	b=g35JONmmLGyVRNFG7gzcyzeNyJ3+VaCfSEXxk7YnlXM6krIUh3Fo0XvohKqS0lH05smTbM
+	GBzzLITEpQSqiKMZC7BO85w+6qt2GVlHRD4mYitJBJCEIAozjS/XWlaPxmW4PzGszB6n0X
+	mzLY/qBHzNLBbp7JRP3cAog29GnmVjNNCe8EK3xUWyGgUXC88rVvpu0Tw/o3nh4qLflYo0
+	e6u2qCfi1Fg4W1HftdKHA7Cg42t1qBfz/omxYMrUbC9ieQDVh2KUbRlkbaTCTs7XGfCk/s
+	pEheyKnckxIOjEqH/yQFqhWRvuDEWlkZ581/wBcKcyv1MfnC05AQcKxjaaviIA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:16:36 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 10:26:18 +0100
+Message-ID: <87qzffaqit.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,145 +101,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
- hwidth for skipped block offset
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
- "Liao, Bard" <bard.liao@intel.com>, "vkoul@kernel.org" <vkoul@kernel.org>,
- "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
-Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
- "Harsora, Deep" <deep.harsora@dell.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
- <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
- <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
- <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
- <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
- <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
- <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/18/26 10:07, Mukunda,Vijendar wrote:
-> 
-> 
-> On 12/18/26 08:50, Liao, Bard wrote:
+Hi Michael,
+
+On 18/12/2026 at 10:16:36 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+
+> On Fri Nov 27, 2026 at 3:22 PM CET, Miquel Raynal wrote:
+>> SPI NOR SFDP data gives dummy cycles. SPI NAND devices express the dummy
+>> phase using cycles as well. Those numbers are converted to bytes, then
+>> passed to the spi and spi-mem controller drivers. A non-negligible
+>> amount of those controller drivers convert bytes into cycles before
+>> programming the registers.
 >>
->>> -----Original Message-----
->>> From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
->>> Sent: Friday, December 18, 2026 6:53 AM
->>> To: Mukunda,Vijendar <vijendar.mukunda@amd.com>; vkoul@kernel.org;
->>> yung-chuan.liao@linux.intel.com
->>> Cc: Sunil-kumar.Dommati@amd.com; venkataprasad.potturu@amd.com;
->>> Syed.SabaKareem@amd.com; Mario.Limonciello@amd.com;
->>> Poojitha.N@amd.com; Harsora, Deep <deep.harsora@dell.com>;
->>> Richard.Gong@amd.com; linux-sound@vger.kernel.org; linux-
->>> kernel@vger.kernel.org
->>> Subject: Re: [PATCH v3 08/11] soundwire:
->>> generic_bandwidth_allocation: fix
->>> hwidth for skipped block offset
->>>
->>>
->>>>>> The hwidth computation in sdw_compute_group_params() used bare
->>>>>> payload_bw when calculating the horizontal columns required for a
->>>>>> stream group. The generic transport programming starts payload block
->>>>>> offsets from block_offset 1, so offset 0 is skipped. Without
->>>>>> accounting for that skipped offset, some frame configurations can
->>>>>> program an hstart/hstop payload window that is too narrow.
->>>>>>
->>>>>> Introduce sdw_compute_hwidth() which adds 1 to payload_bw before
->>>>>> the ceiling division to account for the skipped slot. Also skip
->>>>>> groups with zero payload_bw before calling sdw_compute_hwidth(),
->>>>>> and skip groups with a resulting hwidth of 0 to avoid emitting
->>>>>> an invalid hstart/hstop range.
->>>>>>
->>>>>> Fixes: 9026118f20e2 ("soundwire: Add generic bandwidth allocation
->>>>>> algorithm")
->>>>>> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
->>>>>> Tested-by: Deep Harsora <deep.harsora@dell.com>
->>>>>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->>>>> Why is a fix to a non-AMD generic algorithm hidden as patch 8 in this
->>>>> series? This should be pushed first as a separate fix, no?
->>>>> At the very least Intel folks should test this...
->>>> The fix was kept in this series to avoid a merge ordering risk.
->>>> If posted separately it could be delayed pending Intel review
->>>> while the AMD ACP7B/7E/7F patches land first; since the AMD
->>>> bandwidth allocation path depends on this fix for correct
->>>> hstart/hstop programming, that would leave AMD in a broken state.
->>>> Bard Liao is already Cc'd for Intel visibility and testing.
->>>>
->>>> The concern about placement is noted — we can move it to patch 1
->>>> of the series to make it more prominent for non-AMD reviewers.
->>>> If the maintainer prefers to take it as a standalone fix and can
->>>> ensure it lands before the AMD patches, we are happy to split it
->>>> out instead.
->>> Bard, can you please take a look?
->>>
->>> It'd also help if there was a more detailed description of broken
->>> configurations. Wondering if this comes from the use of 12 MHz which
->>> results in odd frame shapes?
-> The root cause is the 64-row frame geometry used by the 49.152 MHz
-> clock family. The boundary condition (sel_col x payload_bw exactly
-> divisible by full_bw) is met at standard sample rates and common
-> channel/bit-depth combinations, making the fix necessary for correct
-> operation on AMD ACP7B/7E/7F hardware.
->> My guess is that the 64-row frame shapes added in patch 10 could also
->> hit this. For example, with 24.576 MHz and a 64x8 frame, a 48 kHz
->> sample interval is 512 bits, so one column gives exactly 64 bits per
->> sample interval. A 2ch 32-bit stream has payload_bw = 64, so the
->> current code computes hwidth = 1, but since the payload starts at
->> block offset 1, it needs offsets 1..64, one bit more than the window.
-> Exactly. The failure is observed on AMD ACP7B/7E/7F with fixed
-> 64-row frame shapes across the 49.152 MHz clock family. For each
-> supported bus clock frequency the dr_freq and frame shape are:
-> 
->   12.288 MHz bus -> dr_freq 24.576 MHz, frame 64x8
->    6.144 MHz bus -> dr_freq 12.288 MHz, frame 64x4
->    3.072 MHz bus -> dr_freq  6.144 MHz, frame 64x2
-> 
-> For a 2ch 16-bit stream at 96 kHz (payload_bw = 32 bits/sample),
-> all three configurations hit the same boundary:
-> 
->   12.288 MHz bus (dr=24.576 MHz), 64x8:
->     full_bw = 24,576,000 / 96,000 = 256; bits/col = 256/8 = 32
->     old: hwidth = ceil(8x32/256) = ceil(1.0) = 1
->          1 col spans slots 0..31; payload at BO=1..32 overshoots
->          by one slot -> audio corruption
->     fix: hwidth = ceil(8x33/256) = ceil(1.03) = 2  OK
-> 
->   6.144 MHz bus (dr=12.288 MHz), 64x4:
->     full_bw = 12,288,000 / 96,000 = 128; bits/col = 128/4 = 32
->     old: hwidth = ceil(4x32/128) = ceil(1.0) = 1  -> same failure
->     fix: hwidth = ceil(4x33/128) = ceil(1.03) = 2  OK
-> 
->   3.072 MHz bus (dr=6.144 MHz), 64x2:
->     full_bw = 6,144,000 / 96,000 = 64; bits/col = 64/2 = 32
->     old: hwidth = ceil(2x32/64) = ceil(1.0) = 1  -> same failure
->     fix: hwidth = ceil(2x33/64) = ceil(1.03) = 2  OK
-> 
-> In all three cases bits_per_col = payload_bw = 32 exactly, so the
-> old formula lands on an exact integer boundary: 1 column provides
-> slots 0..31, but the payload at BO=1..32 requires slot 32, which
-> falls outside the window.
-Humm, I don't quite get why the offset would be set to 1 by default. In
-all my simulations I only used a non-zero offset to deal with specific
-channel mappings or corner cases with streams having different
-bandwidths. An offset of one was only used for PDM, never for PCM.
+>> When the conversions are lossless, it is not a big deal, just time
+>> spent. However these silent conversions sometimes hide bugs and
+>> sometimes also prevent using certain chips/configurations, as recently
+>> reported on Macronix 1-1-8 chips requiring 20 cycles. Not all
+>> controllers can do that, but the ones that can, would anyway reject
+>> those chips.
+>
+> Did you read the past discussion [1] about this? I'd like to re-ask
+> the question if we need the dummy bus width and dtr properties at
+> all. I'm still convinced you only need the number of (full!) clock
+> cycles between the address and data phase. The standard says that
+> the controller shall tristate it's outputs during these cycles. If
+> I'm understanding your last reply here correct, you're about to go
+> into that direction, right?
 
-For 50 rows 24 bit data the assumption was that we'd use one column and
-have two unused row48 and row49. If we use an offset of 1, then we'd
-have an empty row0 and an empty row49, that doesn't sound right. Bard,
-can you check what the hstart/hstop/offset are for typical uses?
+Yes that's exactly what I'm doing. Getting rid of dummy.nbytes,
+dummy.buswidth and dummy.dtr. They will all be replaced by
+dummy.ncycles. And that's why it's becoming such a big series: all
+controller drivers are impacted. But I must say, I truly like the way it
+looks, because it removes a lot of useless churns in most drivers.
 
-Wondering if it's an off-by-one error we never detected?
+> That being said, there is another angle to this: mode bits. At the
+> moment, spi-nor just conflate both phases into the dummy phase,
+> assuming they are only used for xip, which we don't support or ever
+> intent to support. *But* the jedec standard says the controller
+> shall tristate their output during dummy cycles, so they are not
+> just wait states but also a turnaround time for bidirectional signal
+> lines (so you don't have two drivers on one signal line). So if a
+> controller will tristate it's output the (conflated) mode bits might
+> sample as random values. Thus I think we must not conflate the mode
+> cycles and the dummy cycles. During mode cycles the controller has
+> to drive a known value on the bus; that is also what the standard
+> says. If you prepare such a large series, I think it makes sense to
+> then have both a ncycles for dummy and ncycles for the mode. For
+> both, buswidth and dtr should be ignored. If I read the standard
+> correct, it assumes the mode bit width follows the bit width of the
+> address phase.
 
+There are no users of those mode bits, so I didn't plan to describe use
+them. But if we ever have such a need, the conversion will be much
+easier than today. I am also not aware of any mode bits in SPI NAND at
+this stage.
 
+Cheers,
+Miqu=C3=A8l
