@@ -1,53 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614968;
-	b=0kSCk/XUiuJvNrbq2ryPzfmjtOIy+LhRqR4xP8QkuFXfKxMci7x/Nc28z9v+Q2Zvz1Ay
-	 1JyaY+kdk7dAejXBFqPDSNo0gkqlGi2va4LP/vEGxRVUg3RLA3T60iLY/waYUoXogPXft
-	 FjwjBMRcmwHu+8Cb/jLpaivzveQcKxi9I6KNvT41NIfGSlSzhEzVYSliPA9sZjObD1i3A
-	 4VbdrZIVhL30mNiTzYsinzDTcyj1yjEgzdERi+UCN3uQGBZwjqvgVZmqVuVT/RYK92L0Y
-	 Thzf467iexSA9ptAIXzS7/1Y6xCEt7fyLgae5KKXEuayRZEh8r65DzAJmLrfCBsbKzg==
+	t=1797614977;
+	b=ruzGVcHVz+Dr9RmvTDFViavg2J8RbVeyM4AK5ReP+y1xv15+cDYbnQ7s2z2WUOtXmKvQ
+	 VM4WREV5S8oS7IfGQavtshvEu7L7k/5TcqsvxoB12PHkBK0dNpX9eZeXngrfksgmM/pqh
+	 93yAF5oMXXupl0G4t4W/7HRzEHZksVriIDNVef7q2MRujs8EJ1oRv0K3px+wIwGymmi9r
+	 hfhcXF8NEyQcAaM5RxBzC710DRxYKOK/nx3tokH8TtcRMxBe0TOrMssi4WV5gJFCC/RcX
+	 joujeIxVpwCUBmZJiGYK1I9pSKyHRRJv+QpyRB4NjdKRfQdawCb7jLNoHJYBqzKfOTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614968;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-	b=tAn4WBZf0vL5pY9ovh94/T8AaSOcVPdkkK6tl3cD0AhCCPDQD3WWjShqO9AMJRSw6iR3
-	 lmuv5dh8XfO3KyP2W/N0tr0oBgr00/Cwiv3EpdRIGi3HtkCojuIy3w1XgHYSN6vBSezXi
-	 w9u2Kd+n/OUlJN9+AbpfMdLcYHtQ2ZBP/ZPaT3SSjc7h83/UPR2quCffKCcHQMDc2o+b/
-	 JnZb0xt4ucRwHM1sLsKuEpIRSajM6aZH2rYx7nSYODdOpCWr34bZLvOavsm8okBAUuQ3B
-	 a7JqrkcQaPkZ8bCdG6icxfXiadegd0w4UVkdAanVqonOxyRoPxXQ33+5t07L9dIcLTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614977;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zvu+cTPzAazov8BlrmE69n3GobNTJ4QO3NV/KK46ztk=;
+	b=rTXXvyT5yhMoAlqOZy+0RLNotwSO7QCfrlV2562/nw2Qr6xcZ79j448AKOAvZP2HKLFF
+	 83oSNnEb+wNQfy/zGboPMSQE0jCr5mpN6DYBioEYcS/Q2E30JhoX1n7G4LQ4D/BQnvFQC
+	 XXTSo0dSowW/WUPYN3X7wH4jQ0BW7ErYUx5Vt64A4lwSOgyNIPcWUeLLFxrhXtIE6L96x
+	 idLwBH5GGxvfMb9z+y8upGIGcCQkGUJyCSq6WWowLEltxRao+YPN/iRTslzkFEjuHG+OI
+	 aFQ9ESCTkK8cJqlbzO5JU+aRoZOeW++znoNIwZ+Q8VJywyk//8PsZ+FzEUNtgAGbORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbScXpwK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED03606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:29:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED03606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-847e2926d94so2653918a34.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:29:28 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797614967; x=1798219767;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-        b=MSSPjBRPr/2QfCZsbcFX3QnMBf5PFpN8f6haYj5fnbLtY9JRdqCiHsjTlbasfGn4St
-         r3qBmsROUPGyBFqKkCP2SZdlIrVSnh5i/z3oBVf0N2LCnszL/bktphh9Riz9St7dXff3
-         d/bfRklhyPC4Im2RP0HlDiwJfUn1Lw6wpmCJiXOCX/HrDRcEvgqC3FKBjKZUdUG9kZ+s
-         lkGGEwbnYgmpJYwzTug+HSbUL4XpcALGSa04FnU5LJw05iNYztR975RCTp88Dl1AHsh1
-         kVxGb0Nki1EN3g4YTX8syeV4H6MpQyYpR4URIf5Jhrhi9lgdXwG8PWt/fdCmdFrf9p04
-         Qq7A==
-X-Gm-Message-State: AB4q+uGFl7lbO1yW7KlSr/NiQw7zTR5IgN/Sske1EglJCFjFdvkQ5vJ+
-	9dbldVmU5/VYuygn9V5xFPrcTTI6YFZbLAFAZeJVuBZibvXnmy3czO+G7cZfDNtybl/a/XlVru/
-	rau+NNs2RxI6sJCkUZaGV5mVf7aJdwnfK3OXWcUnBJH2GbyyIvpXCgsAhqfQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D6F606A32D;
+	Fri, 18 Dec 2026 17:29:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbScXpwK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45191F000D9;
+	Fri, 18 Dec 2026 17:29:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797614976;
+	bh=zvu+cTPzAazov8BlrmE69n3GobNTJ4QO3NV/KK46ztk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hbScXpwKp30nMMALy0KCyT2eUntjymTqZtdwk0zYUJXZwp0/qGRYbiheGN9KHfj3S
+	 QobKyU/kh6cCc+qaVfRrOUwEFnvK78ROsUDWBvtFtMkdW7UU+NO+F6pBCrNCUSTdvh
+	 +lGgjwr4eI0j93eG+oij5peeUsX36CFTaEgHM/QGrAaLTVvUFCbIUaV7ytJeYnml3J
+	 CKmjC5H+WOticHQgcfedrvAdYrNI/5YU6i9d87vj93bLNZfXCdV09JfrUgb0YuJRqi
+	 sUMVE5MQ5dUvsZvfaWFT4cYxQr45gxZ/UGpEWbRnnYpNAXp64/KuLYnj8bWc1Al28E
+	 4B6MMuaxzINpw==
+Date: Fri, 18 Dec 2026 09:29:36 -0800
+From: Kees Cook <kees@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Julian Braha <julianbraha@gmail.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
+Message-ID: <1797540234.11034e75e51c7da3@kernel.org>
+References: <20261217071545.2135165-1-kees@kernel.org>
+ <20261217203336.GA4178260@ax162>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,21 +64,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe7:b0:56c:b022:adac with SMTP id
- 5614622812f47-583c00da5fcmr2368147b6e.26.1797614967292; Fri, 18 Dec 2026
- 09:29:27 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:29:27 -0800
-In-Reply-To: <6aa70858.f81106d8.2ab401.0038.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b256d77.32c8cf76.1cd9ff.0002.GAE@google.com>
-Subject: Re: [moderation] KCSAN: data-race in __rb_reserve_next / rb_iter_head_event
-From: syzbot <syzbot+530af6f1e5c230588975@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	mathieu.desnoyers@efficios.com, mhiramat@kernel.org, rostedt@goodmis.org, 
-	syzkaller-upstream-moderation@googlegroups.com, vdonnefort@google.com, 
-	zhujun2@cmss.chinamobile.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217203336.GA4178260@ax162>
 
-Auto-closing this bug as obsolete.
-Crashes did not happen for a while, no reproducer and no activity.
+On Thu, Dec 17, 2026 at 01:33:36PM -0700, Nathan Chancellor wrote:
+> Yeah, I think this is the right call from a long term maintenance
+> perspective.
+>
+> Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+
+Thanks! I'll take this through the hardening tree for v7.5, then (unless
+you'd rather have it in kbuild, since Kconfig.toolchain lives there now).
+It merges cleanly with what's in linux-next either way.
+
+We still have some open issues with Clang vs the union case too
+(landlock's issue), so we may need to revisit this yet again, but I'm
+going to try to get all the Clang corner cases found and fixed first,
+then we can see where things stand.
+
+-Kees
+
+-- 
+Kees Cook
