@@ -1,101 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797610596;
-	b=nhQJdJeW/Cj3KIRLfestkuhRKbplt+GspJ+z/2/qkEWgAXsU4seUCcuIY77GuO18YG95
-	 05Q3+j7h6eT8N3evQFSDJYnV3daQXpH1yNyvR60hQbCHS9J/V4fxkCb2gauOoh8l/gmkV
-	 9cTOekS+7yvABaPjuaAWXapWusfHYeWSKHv4Ol4jIRLUBT+Sq1tmxp27x6mTojM5XlEd5
-	 U3WF0UfS+TU2KLhLbcWVXGszOi7k35BGYVBwQJ5gkO/5NzmrYuwtX9vrVJ5wC6HtXLke5
-	 N/G6tps9gETYA7MXIEszQj8qRzPPktxUSLN+kDZ2raYxdtXbUtiyOG8bfeUb2l3y5sA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797610599;
+	b=TdV/EkYSQYlETMAYI9601J8GlrQEwGzbxyP1qtfZDPb0ZRIGsX7K0wy9vhVGzrEAEvWp
+	 dkNcslGBVsE8mxenRdhpOEdseMqhxr+UY/CZs2veRopuU27ac2jC5shOd9fYDAejjduY0
+	 yvJ/9gNHvGT+ZqtY4aDbqZM85C1bzD6gGtLg3mvTwFR5n09PDKE0vjmdGk41z+sHAwlu2
+	 yE//9E9+crqXgglLKtrI+m8T8tv0FYOKStaxnrhyEFHnwegwGui+i+5Swzc1h6FDzK20n
+	 0N6q8Xuni4+NWw3H9dMJbHK3/wkaLr6tvyOwMORytscZMRQIMMh4thBexgwU3gvGPJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610599;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-	b=rMXgPqXyTlXI5aTcRiGKQFj1aJlikDXWvgZ7Na2hcrIDkF2DtVmeP8dAGYq2egZXkNse
-	 k9WMldNAvpYnTkqmndEZTO8rcjr8ROSnWR/kgs+iDcoeiF53/POmvYyjFzR+p1kmYIQUk
-	 xmemnrKK1mXT9F+Z3ZzuFLJqvPPcb14jYHarTNjpvCwLZlbLtPoLoPNltP4KE4lb4Oyi+
-	 Uwfi4IioWM+3CDSxG79RZkxd+90mr/DDD9+qSI7FdDEY0tzZr3pjyAJW5I804Yik9fX2e
-	 +XMYNzbub6AyAdOMQl1inMVm7dftAdbkRj2CpLCqJRJ3ydphDj2bOPRdQraENSzLmWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+	b=rtO7BvRbajfwkSrQPa6ZDUeOUpCJd2Uhb58yiH1IUcBUX9JBcWLY5TmsOUqQDACa/5jF
+	 ohnuygsnh8BQ3pn1Z6HujStlFPgiRJz0GQmOD8LSXdnKnM3E2OfWQaa6i7ttwso2Fr+En
+	 wbEi6NmcT5PkGyTdwsm6jhsWnJPvWanEsnLpzNSiHGyBgeRxD3MGu8mUQDp0hsm1kju/D
+	 0txR9rPdm6xG4m4KoETYYLS4FW9b80D5IFyZYmxyN5hds3chC7w7zw/mm4DnOdUDqhWyk
+	 7sgER+QOTKNmEZRF6Pj4bDfsFaKCBnvAvzeUS8yMtTqfd/7ckzu84QuOqc0/QdGHxpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=djl006mO;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fbORX+4S;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFFCB606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFFCB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B35606A68D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B35606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ob0xJXKd
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9243cfe7ea3so18609266d6.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:16:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797610595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GXNtJj6eiloU5iUM/a+N8OHMc/VjCMJCxf8ULNuC8qryyRg7/A6VXy4cjDhCPNUDV9
-         L1fHVEAwqwXaBZtE0ZUmcLzvlCXxfPhNUyvcGg9AXfZh3Q7annkxiPN4Hz0G66oYgD91
-         zWQgVvyVeUAJXr7CwiFHyhSiZ4uAOMAD2ljB/wfAnKUebObC4ZO7bDEUc9CRNzRV9ORD
-         KbDL6NpnPb1QNkAYC82M0KOhx3oFIq4iV5NaoG3mca47QPpnU8YsBrBdMYplPZw9S6xV
-         dk/b0EY+dWJ4+AkMHa/+I4gFwKYLpNb1Zs8pl8TXeEzw0FFfm92XKOCJvzJDO6mZifY5
-         QfKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        fh=BtPaP4mtNIIPcNegZv1m/tjpWuIRdZELo0+/EZ+z/dM=;
-        b=S4imbQ/trsSjEGzsmu4IyRBmY8jFGae/oDANfBl0vyDWydnZiWujEibSHT2nBTwGQ8
-         MhCHrC/836Syj6N3P3Q4ExiwiR3HW4bSigtvVqLJjySZEnVlGL0J1BNSectI7/UPDHkg
-         A0SxMuSaoBH/WsFng2Sn4psAbTDlr8g9nWxt3BAaCCjF1jKHbgLAWTOcTWm0JOPVLJJ5
-         ejOXhvVEfVuj5344L6e5MMMT8wIzKq+QWzJQINJOVwHm/ejVkB/qFBwmqD7zs6p3GjSK
-         94HDh4vkAf512W9RuV8sk5NknWofLUm1wvkgGf7oKw2UQzf4ll+FlRVNhV7MphSa1Ugt
-         V6Bg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=djl006mO;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fbORX+4S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797610597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+	b=djl006mO3y/J13o6aLNW43yNcd5dtWXZwK+Imfy7RRoX3df2cthq4Z6mDMZNn+oUsND6kD
+	Uh8FsM6eHMyNCj5iLGdVUY5u5nx0PoEhhPJnxApsSB0yfVGM7EN/RmVZHOgsewQVstoOwp
+	qS5kk6zbYR5Ke5IHUMfdh6ywJ/UKRLo=
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com
+ [209.85.208.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-439-1XykWHVIOuKXpy8iai-CPQ-1; Fri, 18 Dec 2026 16:16:33 +0000
+X-MC-Unique: 1XykWHVIOuKXpy8iai-CPQ-1
+X-Mimecast-MFC-AGG-ID: 1XykWHVIOuKXpy8iai-CPQ_1797610593
+Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6c420fce723so1698590a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797610595; x=1798215395; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        b=ob0xJXKddpMMPOAF2wx17xsS0XgvVefI7a8y+PrqvkkrbXK2jsPT21GSZo69tvNaMO
-         333a48Tac7QYKnOnY0XY89KvJaYxjr8NQdCyLlxvHsuWtsHMtZmGB6ClACXm8aY9Izpr
-         8jTf6XLDShGTyFGB/Q08XtFxmeqtLriR1qUKQnE1Nnjhib+te/WXjgaV6rbb/FXwS2s5
-         2j3tbWQFPUnju5XiMQl04tgdALtmPFfpNp1uN8PCx+wiKlPqGFnweovvYeThc9rlRAm5
-         A5mVPnJHIiSgesqoopwGzYD4R25nkonfDdR2pYgQd+F/MusvOlKCc48XLEwg+q/Rl5n+
-         jjtA==
+        d=redhat.com; s=google; t=1797610592; x=1798215392; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+        b=fbORX+4S897wkk1Fkns9lup2aFGQNX/n7rBDmKF0GvdfBcEvxtDYcrZEMWtPWEH8x9
+         /dSg6Dg2Nqr6snT7UUdyAz7lYKql2y3ygzQfII9vo/beWpOIyYMqROhRzPUoH/3Hr8fs
+         LS5l1V3adU9p+ACbOYk4EMeAvfgWBbr/jFYRPqJfe9WRoxFv58mGle4bR4+OsSDJ61y0
+         QRyz+GTSiQWpf92TyzIGTHEKa/4IFaasWY8MoXTVlBhKlFS2NmWSkChJPw4eD5KVKkRi
+         EHO0WPif8LTYAWstXjkjn7FU6fKx/rsNGWnRsPg+v4Ghkg209WbJYiYIkOYobAg/Q0OV
+         BCJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797610595; x=1798215395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Fg9Ny/U8Wwge/K0/bwAo5jOBKHXDvl3vXQkEsEdF70=;
-        b=RKNGaXPTDdE48c3kfnp+6Lsh4ayPe4nUsDLzDQ+hvbnTh2b7OPiMVhd3Y8v42BElIY
-         DSIvyw+wl1hIq/GGpn12QFSNHQxxrvftyztIEn8TjziDmc7qIFrw6SRdY2zGUUn920ix
-         bpsGIcCBgXhnRl4ZCUphjGWPR8vKKrUZRUYWbux8bfs9I5MyDtZi/RHSyZzsleRJm4gH
-         sBwjY15vHEGE93D2vajLeTNT/CLCJsrGouE4n0le9Nh9qCfv+wSS8UesS2/SrS5d9fs3
-         g31zhIhoVkwLStO+UahVvmNYz43XiA9TfgVFrJv2gYutpDumwdkO0TtVjfqgBKSIDEp/
-         2PvA==
-X-Forwarded-Encrypted: i=1; AL+hErHHBBjVjPXVBeaceMZNk0g2WIBK4A/4JEhh5p82aUX2803fvOUow5ZTrWs2DWnugFwogY4jjGZvlASkR24=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMuImMNhPhnUi3jZ+y42VquSRyAumglZ2PuRonlS7HKSYPkrsa
-	mWLov9oOpfJzO14RsqrokU3oFFljR8r8J1ZKsrHNU1bB9NzaXBnWETRkfF0xGBhJn0xoiPW+iiU
-	hnvUorEE+VYP9WHXDTVy9RkQFESt4K6dgqhLTNFF5
-X-Gm-Gg: AZFdTZdOLuWtgqmpbwkNDcJPoCD4ZnR1PmaSvQXuu/U0bUfm9fOUiJJZWNCCVFNeDQ4
-	uVLtFv1zlgZmHcPZQZtFGkiJ2G7de5VKxIVcYNmN1AOvpWC/eNqhYSFe5JzDxdcOxRCS8yU+65C
-	HS1OTZL75QRUktEyh3avlVFWltj2ie77v6RITCuhN0KqdI0ZaT8oeeWcsPuwWC0YXvF2I9M5OI5
-	p5rE/enuyzEak7A1Z8oO3q7pNd0yy5YdUxfpuoj7QXWW2T0dFu5Rf4rNwo4xn5fRFxF8fPRlwpQ
-	44RlEGBXMYIQppDWmsMj+EAKcAwMaFf42jbDOHOBCXRz5PZ2l9mOg4Tmig/EBET7Yl5Q6XJmlrc
-	otkk22SwJYvrf4U2h7bcX+DzLZnK/d2fBz7px0HpulNC0OjKUpvC5brV6f3H6p4ZiMM8+LUtTYl
-	U5
-X-Received: by 2002:a05:6214:2f0d:b0:923:c6dc:a72b with SMTP id
- 6a1803df08f44-9245336d32bmr112495696d6.23.1797610594750; Fri, 18 Dec 2026
- 08:16:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797610592; x=1798215392;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+        b=OD/cICt06dKFD1fVY4fHoRkbXzkUCFcWwLfrrTtz9mA/P64H/Hv1X7pUUpUH6uMzlS
+         88iYv08fww+glVSqZc8vDVU5WpUDBUujwPadD65STfusT+X+k7CVJjRjZgR4CPCPIla0
+         LI6m1AWg6wzJdFlzgPKj0K4p4VSfMTJhATNGR6MPKlLXnLPwQd2waa3Bs7PVfXTL0+ay
+         BqqTVYWk83AM3FE7eEBNGeb+NCqJQC0as/vSG3q7QfA/nWizBD7T7ETtiDGXzv0nhSst
+         bDt4o3B2df9N+thalkKKTmUSG2qjVb4+Ga4fTOqVdK4P/ZT2+tg2tj4+HWZbjsJHFL17
+         r5aQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2nFwypPrGnW1s9c9VA+WBQZmhNaGNj+6Yr9TnIXpa+26csoE0uxDUrRRuXTNi9PA/OKi30lGDG6TqUwQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFav7oVPCGt1aqFTiSVraLt2wBCt4iZWPCZBT3rOWav9/BA5C+R
+	pzgX2xiho4N/pF5/jeVCKbR97nn2P+8sXOAXNMqBSsKOE+1wS/r6UEo55pLoV/AVUCuNSUCxZzw
+	JlI65DW3DlHxSAgilqJQ4d8w4EwFwn/SD0hb0NyZUfwYUEleiiT9D5OpvBx4xBpvADw==
+X-Gm-Gg: AZFdTZfjxeNSHIsP4z8tg1X+xcprT0ARbyIjyY7mBdyx5KzaWm7TFnux3F16/3cYVVB
+	lbRVw+wd2op9Xn73fIiOkjLnhDxgoBx5t6t48eanzMPOQrTvdTOoDvfGq+kxSP01++fCYi0q7Jp
+	LgCKjlIzQbj+plkLGu+XxxqoIMJ6hdoXC6lDR1VMGPbLB/sgZTTFkkB63v9nNfq3oa9uydOHWFX
+	1obnKm51zKA95Ttr6FzDS9scLEIHuRs7k0KBV21nMwVnfJPnUP3CfJG54wSZuITDkUmNDdJRc4F
+	Ay3grxBtg85l0lsrqbozNcIwqlZArBw93cOuyUwvdS5zN/WRInVZsKpNjtTz4snXynw5YzqywiZ
+	51EhaJOX3phSm3TSBGK9SGvFW12CfN0xr+zWPuS/qr9f6RDHsSlPAqSZM7mffMvDWBxyHbkdcvV
+	geEpOVPYPSKtf3Bnlm1sqVUIHhy7fEeN4+u+7ybUc3hcIq7MAFsrR4RjxGcJP8rQzYBDA9/p5p1
+	S1PcxqMrTIur6OEblVJXRi29q2hfQqfVXAXO2nH4ZcIoEHgBUnvjZvvlZg1FvI=
+X-Received: by 2002:a05:6402:c46:b0:6bd:37e2:d0f9 with SMTP id 4fb4d7f45d1cf-6ccac9c3339mr1692170a12.1.1797610592522;
+        Fri, 18 Dec 2026 08:16:32 -0800 (PST)
+X-Received: by 2002:a05:6402:c46:b0:6bd:37e2:d0f9 with SMTP id 4fb4d7f45d1cf-6ccac9c3339mr1692137a12.1.1797610592126;
+        Fri, 18 Dec 2026 08:16:32 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb1fc01302sm1911878a12.2.2026.12.18.08.16.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:16:31 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] ceph: fixes for session teardown and request resend
+Date: Fri, 18 Dec 2026 16:16:29 +0000
+Message-Id: <20261218161629.4034173-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,62 +121,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
-In-Reply-To: <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Fri, 18 Dec 2026 08:16:21 -0800
-X-Gm-Features: Aa3M54r8ln3rUiR5g7SGgyJDSlnIjZZeYsX7UxTPt5lhegA2MZur1qhHxQlaOJY
-Message-ID: <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 6:53=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
->
+Hi Xiubo,
 
->
-> I'll go dig through the thread, but I think we don't want a way to undo N=
-NP at all. The whole point was to make it permanent, and a lot of the secco=
-mp and LSM logic is predicated on it being irreversible. Why is this flag n=
-eeded?
+In 3/4, handle_forward() drops mdsc->mutex before logging
+req->r_session->s_mds on a session mismatch. A reset can move the
+request to a new session while the old forward is in dispatch. The
+request reference doesn't pin that new session against another reset,
+so the debug print can dereference freed memory. Please move the
+doutc() before the unlock, as handle_reply() does for a mismatch.
 
-The idea is that CLONE_NEWUSER | CLONE_CLEAR_NNP is both useful and safe.
+The closed-session case you mention in 4/4 can still leave the syscall
+waiting even after the peer responds. If CLOSE aborts a request waiting
+for a remote xlock, request_start() drops the same-rank retry while the
+old request is still active. The lock ack then lets the MDS clean up
+the aborted request without replying to either attempt.
 
-It's useful because people want to run entire host systems with nnp
-set but still run non-nnp containers on them.  That needs an escape
-hatch.
+Please pair 4/4 with an MDS fix that queues the retry until the
+detached, aborted request finishes, and document that dependency in
+the resend patch.
 
-It's safe because of the CLONE_NEWUSER.  If I'm a task (even
-unprivileged) and I make a new user namespace, then I automatically
-have full capabilities inside the userns, and I get to be root inside
-the userns, and I even get to set the id mappings to make myself be
-any uid/gid in the namespace.  So letting my children use setuid-root
-programs inside the namespace doesn't do anything I couldn't do
-directly,
-
-A task in a userns is already effectively nnp relative to the outside,
-and we already rely on this.  For example, a fully unprivileged task
-can create a userns and thus acquire CAP_SYS_ADMIN inside, and then it
-can set seccomp rules without nnp.
-
---Andy
+Thanks,
+Alex
