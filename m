@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.38.221.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562360;
-	b=NXTtSxRckNvxSNBV9IwzXyXHUcm4N2XrH/LMJw9g48zkDeX8/RXmq9BDWsTVAPkLkrS2
-	 hKnsJIVD+5YtzmomT0t6KJ5EpEFhiKiu7nf3Sj9btdTk5wnOPyUx66wp4sk1aRDVvyMV4
-	 mCnPROsZHNyNRg/WZdpQsQJGXf7mRniUOQS9hmfsaJMy49onpngPWbohXHXP73/wugFtr
-	 8ELfQy4W3WCobVy1T/fCM2XkV4WydsSxsxI9M4VeEb5fgABBtyAVk3c5eErqTSRJy9WTM
-	 HcuIX+Dja7s91d/aWY6ALIKJNd0A1S6ObqUcFtxdUWAl4onYDP+FgK83PGBkLecBpIA==
+	t=1797562435;
+	b=U58zmM/mKyBkOi6sSw+yrLHlHhZAl7angHPgnXVfkxkSG22Lj+RXL+JluosOmAuEFmm0
+	 pkJm+z395/tkFM4G6K7HzMV8S20SKj6iPmpoJWjHIlmVTdzfXymvutG1UeCQIaul4qm6m
+	 vA8llaEbHRBTZfl9hyqcwW1cf0QNfRQVNbqYd/hk/s4KzdaXvFZN4xBtMBNUwj1Lcw0W5
+	 PHboSbXrvPkdDOquFdA0vKL8SHsdntUUmptqNB5+Lafpi+eJZhf+sxaJWNG4OUrjXZx2t
+	 1KFMGjFLI5chmjDmsZZ/16T4YgFcowdH/The1pdCjsx7COfocmP7aJ59sDoNzy7PyzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562360;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HFFCp+ZugdgOQOOUb26cOKvX3xDSfnsn3CmrEycjnHI=;
-	b=IcpkeQNj2kPpgzGU2md1a8Lg65tM+eB0k3VqBa34jcDlQVLz5BDe2izNSD2HIFmPyGc1
-	 Nvc2HckBsR0ygll0e32MZwy7OyqNEXXaRsd/UkOmJCYuizXoRG4ai5PoMvGgwtH4CBUff
-	 Up8fBwqPb9aLggv8BxYT5IpMO9UpLmCsKoaAF3Ssl+tDbVHZXW9yM4wCPg2U6cnBimobr
-	 Prol2lAHAZGoC15yDt5LolOScaUB2vbpEBfm5CrwXbHddbZAYH3/+a2+QhF3dh7mYXCAD
-	 GFRpQgMj8rjLKVAEygbqsO12/wFb0KQ2KCfIBR4qtZQT+U1wbR6RhKQHF6bcBXd5vuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
+	b=X4HeaygHCb+zbxmE6cbitJxo0RLyTypeGUG/ezAmisuPIB4M17Zmdp/OIpx4KcG3jlA+
+	 5Ah09BPgNt3kK6AsQJ9wXaJg5ToC0qY6QnjmXQ7F3mjSy0l1DaS15NMUQHyAd90pZ9pmd
+	 YR0dRmQ0v6ldKCPeEZZoA+h4ahYLvIcmb/fCmqLK8NwojWPtl+jVeocBAvWrlx2unQD0Y
+	 YmkQY4KMsHYuyPk7FL9kMMcqLcGEH+Mw9ACcnTTvH++bU/ZjeR6Ah1nuXwqv9YNMBlbjd
+	 /xhRGvROx+HniTwY+zJwAI97PVoiF3xNgNcU396lT5LAOkskniqYcoUKwUOa52hSf5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=loljews.com;
-	spf=pass smtp.mailfrom=loljews.com;
-	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=rkstKPqq;
-	arc=none smtp.remote-ip=54.38.221.178
-Received: from mnc015mcc432.ss7-reroute.local (hss.epc.mnc015.mcc432.3gppnetwork.pp.ua [54.38.221.178])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD2B606A31D;
-	Fri, 18 Dec 2026 02:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD2B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=loljews.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loljews.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78005606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:53:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78005606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=rkstKPqq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=loljews.com; s=mail;
-	t=1797562348; bh=HFFCp+ZugdgOQOOUb26cOKvX3xDSfnsn3CmrEycjnHI=;
-	h=From:To:Cc:Subject:Date;
-	b=rkstKPqqMxTSxVgQGyT2SmcddxHRLIWdLp7p/ZFJ94PpnPYETH95zjj5mYH3S3M5B
-	 ffmBDlkLdEgRoEBZPZHZWHubq1jpKSQpJoQf6trFBxjeR52/OFHFAKpUzB8dpjCVlK
-	 CD37GfgfTbkFEj8SF78h8JrnxYB9XtDIYWYcmjRHjbWANbXuVC6locvM92Qqm7OPaa
-	 AUqQYGBHTi1MZROvnELeOSgLZFupqljBsndTuSe3cxwazgKAOmygcBQg2s9fOEsWoP
-	 tVBX8RHibJ3zf6ZdDWPUOJWSf0aOnzu0yU2DNQfQ44ad2wirwx4VkEr0EoUPAeU2T+
-	 0ZF94Kadu6d9A==
-Received: from loljews.com (localhost [127.0.0.1])
-	by postfix (Postfix) with ESMTP id AC89B27A0787;
-	Fri, 18 Dec 2026 04:52:28 +0200 (EET)
-From: Sandeep Haemoon <sandeeph@loljews.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>, Mason Chang <mason-cw.chang@mediatek.com>, Frank Wunderlich <frank-w@public-files.de>, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v10 0/2] net: ethernet: mtk_eth_soc: 9K jumbo frame support
-Date: Fri, 18 Dec 2026 04:52:24 +0200
-Message-Id: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86588998470so919531a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:53:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797562433; x=1798167233; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
+        b=HsgTrfqKPGZyOKQpOj3HCm5YvfS13WhOigC3NDlc9aay+whm9k+9UJ26do+EMI8E9H
+         EQ/aajrBTvT6MHNl/NWR/HsQzGIy4BcAmTODY2gI9qyJorEzhPilk5oYqLqHbe4jruJf
+         ogszX38uL57Ro50xoj+QoZ51UhINTEmObLM6kflxHgxNZzGcET5VkYjyU608eXLzN1aM
+         ygracdJkSzSNFJpJsAWVELxGDmGfIrLsiUWVSI4jBTT69y8ioqJfFnC0yxjDL1M8fwim
+         mIdYxJU2dN4sdd6G9XfbUOAUBErP72A9eYwfa9KbUssmpduC7zuOzulYInGQf2H8v2Iz
+         VZHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797562433; x=1798167233;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
+        b=PDvc+DLxSBWaQEsozK9MmmwoqkKyYlW0mr03kaVjrdpmjxEFZdo8cGFXZT8XxC6qIs
+         ZtKArpHoE51l2iGM9RqzLnjCzkKL6tHlbi84J0GqOHE6tVu9bkvEeV01jg9+SzSnKMvj
+         LqcxzM+GyIImH593r4Ck+mvz2y/B0P2D2Guw0+aiicPtOBD7BNLj/qIrq4GUIgp7W/9W
+         mXj6Qswaif0VzPo4Hy3lbBFPuhxBGEKoHh5BnEc3bmUxiPRNdDpn47vQQsoFPVO29ZCQ
+         aunii8k0K01OyfLeAsOEBSjpJLds9asBYRcR6Mu9Qh73CzaLvRxwDleIXT5HSSj0AcJT
+         joCw==
+X-Forwarded-Encrypted: i=1; AL+hErFyif7ifrd4fXAc6zOiZ2GDvbGOORVGxyJDBkE8t4LM2/a3SJXEk6b01RtQBsOImKpia5LKd64Kewgl0ME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxiWkZsBFiXLdx3pcbAOfW1vi29OU4WWU4oPxUXcMGfumPqOKp
+	9vk5nsHBjZrMfqCnGiC2nEryih4QgV8tLiL/rIlHl1Iv3It9cVUHqibWas5sBg+hwQU=
+X-Gm-Gg: AZFdTZcjKMXeSZEq339kVXXMw1D1iVnupuk57Ip1ryIgYvXq9v9stMybFxmYkniCoCf
+	in+uhG71yk1tPryNcYBsBqwUC5f6SbAOIrSZU2TT6ujvuSel1XB0grRazY18NZpUYxLkEps6p6y
+	iUOv2No+/k3HE+XxOljHY7mlkreDrEfALbX4B02b8gghdv3d/UmVqug8Oe166/xzfU3rGiF4pw/
+	5wAuilZ4v7euaXnyjtVKEIW4jENNf0T9movHW9lOFAGej7IhWJIfdtGjSkqcNx7CW6FuQ4TkgpZ
+	2zJQi35SQKU3E7qiWoG5oA/PjzfGhC4J89UBsRzD0EAb8r9hgxGH70O4kR2X+7BXtpNKTTYQBRF
+	VD3poF0EkrGX5Jb7FTrA99OAmdX0qJz7WrkyqjK10UmUC6uV40KUHlcNf4jeYlT3QDRBMc25I2t
+	yE+tWmdF7C9LmBw8BO6Cm+2FiOOm7bb4yt8B6ydDU2Jp6o+7ldpgeJBdzs1svBJyAcuDC9dne7e
+	uwdth218FC7bRXxLlmHXGOZ4RH0PlYOI5APPaTVkgrqwOQKtEVRqhFnMc9LjrCmIKDZMzUPnMtB
+	odDHUEcIK2AonLr76Ws6dzGM5GNICe57rU/tfbmab5rxgCqs4GteDg==
+X-Received: by 2002:a05:6830:4c0c:b0:864:3d56:9f4c with SMTP id 46e09a7af769-8663e9cb188mr522790a34.1.1797562433322;
+        Thu, 17 Dec 2026 18:53:53 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm10772354a34.22.2026.12.17.18.53.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 18:53:52 -0800 (PST)
+Message-ID: <d6c2a362-6a43-4936-99d0-cda284d89157@riscstar.com>
+Date: Thu, 17 Dec 2026 20:53:51 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,281 +92,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 5/5] net: stmmac: support the TC9564 SoC
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: Daniel Thompson <daniel@riscstar.com>, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ richardcochran@gmail.com, p.zabel@pengutronix.de, peppe.cavallaro@st.com,
+ joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261019030129.1470307-1-elder@riscstar.com>
+ <20261019030129.1470307-6-elder@riscstar.com>
+ <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This series makes the MediaTek SoC ethernet driver support 9K jumbo
-frames on the 10G XGMII MACs (MT7988).  The driver advertises a
-2030-byte max_mtu and programs the MAC max-rx field for at most 2048
-bytes, so an MTU above 2030 is rejected and 9K frames are not usable.
+On 10/19/26 2:52 AM, Maxime Chevallier wrote:
+> Hi Alex,
+> 
+> On 10/19/26 05:01, Alex Elder wrote:
+>> From: Daniel Thompson <daniel@riscstar.com>
+>>
+>> Add support for the Ethernet XGMAC functionality present in the
+>> Toshiba TC9564 SoC.
+>>
+>> The TC9564 is a fairly complex chip that attaches to a host via
+>> the upstream port of a PCIe switch it implements.  That switch
+>> has three downstream ports, and one of those has an embedded PCI
+>> endpoint.  The PCI endpoint implements two PCI functions, and a
+>> 10 Gbps-capable XGMAC interface is attached to each.
+>>
+>> The TC9564 implements additional peripherals, and access to them
+>> is provided by a PCI endpoint bus associated with BAR 4 of the
+>> first PCI function.  A PCI driver sets up the PCI function for
+>> use, and peripherals using the bus use platform drivers, matched
+>> by compatible string.
+>>
+>> We use the pci-ep-bus approach for the stmmac driver as well, with
+>> each PCI function exposing access to its BAR 4 via an endpoint bus.
+>> The XGMAC device is defined within a pci-ep-bus node, and is bound
+>> to the platform driver based on its compatible string.
+>>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Co-developed-by: Alex Elder <elder@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>> ---
+>>   MAINTAINERS                                   |   1 +
+>>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 +
+>>   drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+>>   .../ethernet/stmicro/stmmac/dwmac-tc9564.c    | 590 ++++++++++++++++++
+>>   4 files changed, 603 insertions(+)
+>>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
 
-The 36-bit DMA fix that was patch 1 of the previous revisions has been
-split out and sent to net on its own, with Cc: stable and a field
-Tested-by, after a report of real memory corruption on an MT7988 board
-with 8 GiB of RAM.  It is not part of this series.
+. . .
 
-Patch 1 gates the page_pool on the ring's descriptor length: the pool
-hands out order-0 pages and maps at most MTK_PP_MAX_BUF_SIZE, so a
-ring whose descriptor length is larger has to use the
-netdev_alloc_frag()/mtk_max_buf_alloc() path.
+>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
+>> new file mode 100644
+>> index 0000000000000..21098f91e3bbf
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
 
-Patch 2 adds the MTK_NETSYS_RX_9K capability, advertises a 9194-byte
-max_mtu on the XGMII MACs (from the DT phy_mode at probe, so DSA can
-raise the conduit MTU before the netdev is opened), programs
-XMAC_RX_CFG2 and the PDMA RX SDL, derives the shared RX buffer length
-from the largest MTU (802.1Q headroom included) and sizes the RX rings
-from it, keeping the never-polled QDMA ring at its 2K buffers.  The
-MAC max-rx limits stay in sync with that shared length, each MAC
-capped at its own netdev's MTU, including GMAC1's MCR jumbo field.  A
-runtime MTU change that needs larger buffers is rejected with -EBUSY
-while DMA is running; shrinking is allowed.  GMAC1, the built-in
-switch port, keeps its MCR programming (bucket plus the jumbo field in
-1024-byte units), written after the MAC_MCR_FORCE_LINK_DOWN reset so it
-survives every mac_config(); only GMAC1 is given the jumbo length, and
-whether the internal switch path decodes it is a hardware property the
-commit message documents.
+. . .
 
-This work is a forward-port of the MediaTek downstream jumbo work:
-Mason Chang's "change default rx buffer length" and "add 9k jumbo
-frame support" (MediaTek OpenWrt feed 999-eth-30/31, carried in
-frank-w/BPI-Router-Linux), plus Frank Wunderlich's "try to fix crash
-the right way".  The runtime reallocation of Mason's "dynamic rx
-buffer adjustment" (feed 999-eth-33) is not included and will be sent
-separately.  Attribution is prose plus Link: tags: Co-developed-by
-requires the original authors' own Signed-off-by lines, which we do
-not have, and the port diverges from the downstream implementation
-(2K buffer floor, per-ring pool gate, the -EBUSY rule, the XDP checks
-and the truesize fix are not in the downstream patches).
+>> +/**
+>> + * tc9564_pma_init() - Initialize PMA
+>> + * @td:	bsp_priv pointer
+>> + *
+>> + * Initialize (or re-initialize) the PMA, configure the clocks and wait for the
+>> + * eMAC to be ready.
+>> + */
+>> +static void tc9564_pma_init(struct tc9564_data *td)
+>> +{
+>> +	struct reset_control *rstc = td->resets[RESET_ID_PMA].rstc;
+>> +	struct regmap *regmap = td->config_regmap;
+>> +	void __iomem *pmatop;
+>> +	u32 val;
+>> +	int ret;
+>> +	u32 i;
+>> +
+>> +	/*
+>> +	 * When we re-initialize the PMA then the reset will already have
+>> +	 * been deasserted. We must make sure the PMA reset is asserted
+>> +	 * before we change the clock settings.
+>> +	 */
+>> +	WARN_ON(reset_control_assert(rstc));
+>> +
+>> +	pmatop = td->res.addr + DWMAC_PMATOP_OFFSET;
+>> +
+>> +	/* Power on CML buffer (0 = normal mode, 1 = power down) */
+>> +	writel(0, pmatop + PMA_CML_GL_PM_CFG0);
+>> +
+>> +	/* This value switches clock from C0_REFCK to CLK_REF_I */
+>> +	val = u32_encode_bits(WRITE_MASK_VALUE, COMM_CFG_WRITE_MASK_MASK);
+>> +	val |= COMM_CFG_ENABLE;
+>> +	val |= u32_encode_bits(WRITE_DATA_VALUE, COMM_CFG_WRITE_DATA_MASK);
+>> +
+>> +	for (i = 0; i < PMA_REG_COUNT; i++) {
+>> +		u32 offset =  i * PMA_HWT_REFCK_STRIDE;
+>> +
+>> +		/* Disable C0_REFCK and 100 ohm termination */
+>> +		writel(0, pmatop + PMA_HWT_REFCK_R_EN + offset);
+>> +		writel(0, pmatop + PMA_HWT_REFCK_TERM_EN + offset);
+>> +
+>> +		/* Switch clock from C0_REFCK to CLK_REF_I */
+>> +		offset =  i * PMA_COMM_CFG_0_1_STRIDE;
+>> +		writel(val, pmatop + PMA_COMM_CFG_0_1 + offset);
+>> +	}
+>> +
+>> +	WARN_ON(reset_control_deassert(rstc));
+>> +
+>> +	ret = regmap_read_poll_timeout(regmap, td->emac_ctl_offset,
+>> +				       val, val & EMAC_INIT_DONE, 50, 1000000);
+>> +	WARN(ret, "timeout waiting for MAC init done\n");
+> 
+> This is too many WARN_ON / WARN, there's 3 just in this function. At least use
+> WARN_ON_ONCE, or maybe better 	print a log with pr_warn / dev_warn ?
 
-The equivalent change was tested on a BPI-R4 Pro 8X (MT7988, 10G
-lan6 / MxL86252) on the 6.18.60 backport: with both ends at MTU 9000,
-8K ICMP passes and iperf3 with MSS 8900 reaches ~9.87 Gbit/s (vs
-~2.57 Gbit/s at MSS 1460); the DSA conduit (GMAC1, the internal switch
-port) is raised to 9004 at boot, so that test exercised the MCR jumbo
-path.
-This series is compile-tested with CONFIG_NET_MEDIATEK_SOC=y and
-COMPILE_TEST=y; no hardware run of this exact tree yet.
+OK.  I'll evaluate each of these again and if any seem "very
+bad" I'll use some form of WARN(), but will use dev_warn()
+otherwise.  We could actually have this function return
+an error too, but either way, I'll review and update this.
 
-With the 1 KiB rounding the RX buffer length is order-1 (8 KiB) for
-rx_buf_len 4096..7168 and order-2 (16 KiB) from rx_buf_len 8192 up;
-at the 9K ring size the 16 KiB buffers pin about 32 MiB in the polled
-ring while DMA is up (the 2K QDMA ring adds about 8 MiB) and make the
-refill a high-order GFP_ATOMIC allocation.  That cost
-is inherent to the downstream design; skb->truesize now reports the
-allocation that was actually made.
+> 
+>> +}
+>> +
+>> +static int tc9564_mac_speed_select(struct tc9564_data *td,
+>> +				   phy_interface_t interface, int speed)
+>> +{
+>> +	int i;
+>> +
+>> +	for (i = 0; i < ARRAY_SIZE(mac_speed); i++) {
+>> +		if (mac_speed[i].phy_interface != interface)
+>> +			continue;
+>> +
+>> +		if (speed == mac_speed[i].speed || speed == SPEED_UNKNOWN)
+>> +			return mac_speed[i].sp_sel;
+>> +	}
+>> +	dev_err(td->dev, "%s/%d unsupported\n", phy_modes(interface), speed);
+> 
+> Is that "mac_speed" lookup table actually needed ? maybe a simpler switch/case
+> based on the speed alone would be enough, or do we really need to validate
+> the phy_interface_t each time ?
 
-Changes in v10 (rebased on current net-next; no human reply arrived in
-the 18 days v9 sat in patchwork):
+There are only four entries in that table, and I agree that
+a switch statement would do the trick pretty cleanly, so I'll
+rework this.  When we add 10 Gbps support (soon) we can
+reconsider whether the table works better, but I suspect not.
 
-- rebased onto net-next, which now contains 62a62abea315 ("net: ethernet:
-  mtk_eth_soc: reset dma_addr for every RX descriptor") from net.  That
-  fix, patch 1 of v8, is in mainline and in net-next, so this series is
-  two patches and the over-long descriptor drop of the jumbo patch no
-  longer has to rely on the stale dma_addr path being fixed itself;
-- the MAC limits follow each netdev's MTU again: each MAC is programmed
-  with the smaller of the shared ring length and its own MTU plus the
-  Ethernet header and the 802.1Q headroom, so a MAC still rejects and
-  counts frames above its MTU as before while the netdev whose MTU
-  grows accepts longer frames.  The ring length stays the upper bound.
-  This addresses the v9 review finding that every MAC's limit had moved
-  to the shared length;
-- an MTU change now commits the new value before the limits are
-  programmed, and while DMA is up it reprograms the changed MAC's limit
-  itself rather than skipping every update, so a shrink takes effect at
-  once and another MAC's MCR is still never touched from here;
-- XMAC_RX_CFG2 is capped at its 14-bit width instead of at the 9216-byte
-  ring cap, so a bound that the ring sizing can exceed does not wrap
-  into the bits above;
-- no other content change; the rest of v9 stands (the GMAC1-only jumbo
-  length, the all-MAC pass while DMA is down, the interface argument and
-  the link-up re-application, CRC and length errors in rx_errors, and the
-  SDL wording).
+> 
+>> +
+>> +	return -EOPNOTSUPP;
+>> +}
+>> +
+>> +static void tc9564_mac_configure(struct tc9564_data *td,
+>> +				 phy_interface_t interface, int speed)
+>> +{
+>> +	struct regmap *regmap = td->config_regmap;
+>> +	u32 offset = td->emac_ctl_offset;
+>> +	int sp_sel;
+>> +	u32 val;
+>> +
+>> +	sp_sel = tc9564_mac_speed_select(td, interface, speed);
+>> +	if (sp_sel < 0)
+>> +		return;
+>> +
+>> +	/* No error checking needed for MMIO regmap */
+>> +	regmap_read(regmap, offset, &val);
+>> +	val |= EMAC_LPIHWCLKEN;
+>> +	val &= ~EMAC_INV_SGM_SIG_DET;
+>> +	val = u32_replace_bits(val, PCS_CLK_PHY, EMAC_PHY_INF_SEL_MASK);
+>> +	val = u32_replace_bits(val, sp_sel, EMAC_SP_SEL_MASK);
+>> +	regmap_write(regmap, offset, val);
+>> +}
+>> +
+>> +static void tc9564_mac_enable(struct tc9564_data *td)
+>> +{
+>> +	WARN_ON(clk_bulk_prepare_enable(td->clock_count, td->clocks));
+>> +
+>> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_MAC].rstc));
+>> +
+>> +	tc9564_mac_configure(td, td->plat->phy_interface, SPEED_UNKNOWN);
+>> +	tc9564_pma_init(td);
+>> +
+>> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_XPCS].rstc));
+> 
+> Too many warns :)
 
-Changes in v9 (the v8 AI review on the list, and the field report):
+I'll address this throughout the file.
 
-- the 36-bit DMA fix that was patch 1 of the previous revisions has
-  been split out and sent to net on its own, with Cc: stable and the
-  reporter's Tested-by, after a field report of silent memory
-  corruption on an MT7988 board with more than 4 GiB.  This series is
-  now two patches; the "1/3"/"3/3" references below describe the
-  three-patch v8;
-- the MCR jumbo field carries the jumbo length for GMAC1 only.  It is
-  the encoding the MediaTek jumbo code uses on the GDM MACs; the
-  MT7988A reference manual defines only 4'h2 for the field and marks
-  the rest reserved, and the MT7988 downstream 9K patch does not raise
-  it for GMAC1.  Only the internal switch port is given the jumbo
-  length; the other GDM MACs are now kept at the documented 2 Kbytes
-  encoding instead of inheriting another netdev's jumbo length;
-- the all-MAC limit pass runs only while DMA is down, which is the only
-  time the shared length can change; a shrink while another MAC is up
-  keeps the buffers the rings already hold, so its limits still match,
-  and skipping the pass keeps it from read-modify-writing that MAC's
-  MCR under its phylink worker;
-- mtk_set_mcr_max_rx() takes the interface as an argument and is
-  re-applied at link-up for both register types, including GMAC1,
-  which returns before the XMAC setup, so a mtk_mac_config() that
-  failed before it updated mac->interface no longer leaves the MAC on
-  the wrong register or at the reset limit;
-- rx_errors now includes the CRC and length errors, as if_link.h
-  requires, so the new over-long drops appear in the error totals; the
-  commit message explains that the check is needed because build_skb()
-  now covers the whole allocation with tailroom;
-- the PDMA SDL write is described as the LRO free-buffer size the
-  reference manual documents, a buffer size and not a DMA length, and
-  the message says why it is kept although MT7988 does not use the LRO
-  rings;
-- the jumbo patch's message no longer claims both that the downstream
-  driver programs the GMAC1 jumbo field and that it leaves GMAC1
-  unlimited: it now states which encoding is reused, that the MT7988
-  downstream patch does not raise the field, that PLEN0 protects the
-  rings either way, and it names which MT7988 MACs get which limit
-  register;
-- it credits the downstream authors by reference and says why it
-  carries no co-author tags;
-- the cover's buffer-footprint figure is 32 MiB for the polled ring
-  (plus about 8 MiB for the 2K QDMA ring), and "MTU above 2030"
-  replaces the loose "MTU > 2K";
-- the test note now says the 9.87 Gbit/s run went through the DSA
-  conduit on GMAC1, i.e. the MCR jumbo path;
-- the page_pool patch's subject already says "for RX rings whose
-  buffers do not fit"; the review quoted only the folded first line of
-  the header.
+>> +}
+>> +
+>> +static void tc9564_mac_disable(struct tc9564_data *td)
+>> +{
+>> +	WARN_ON(reset_control_bulk_assert(ARRAY_SIZE(td->resets), td->resets));
+> 
+> same
 
-Changes in v8 (the v7 review and the published reference manual):
+Thank you for the review.  I'll update these things for version 2,
+which I'll begin preparing tomorrow.
 
-- the 2K floor is now applied before the 802.1Q headroom is added, so
-  MTU 2027..2030 stays at 2K and neither the SGMII/2500base-x MACs on
-  MT7988 nor a DSA user port at 2023..2026 fails a runtime change with
-  -EBUSY.  A tagged maximum-size frame in that class is still subject
-  to the historical 2K limit;
-- MTU changes, mtk_dma_init() and mtk_hw_init() now program every MAC
-  with the shared ring length instead of only the device being changed,
-  so no MAC keeps a limit larger than the buffers after a shrink or a
-  partial reopen.  MACs whose interface mode is not known yet are
-  skipped and left to their own mac_config();
-- the XMAC max-RX limit is written again after the XMAC logic reset that
-  mtk_xgdm_mac_link_up() pulses: the published MT7988A reference manual
-  gives RX_CFG2 a reset value of 0x800 (2048 bytes), so a reset would
-  otherwise cap the MAC at 2K;
-- the PDMA SDL write is now described from the MT7988A reference
-  manual: ADMA_RX_CFG[31:16] is the "ADMA LRO free buffer SDL", a
-  buffer capacity, not the RX frame-length limit; the mask is widened
-  to the documented GENMASK(31, 16).  The write itself is unchanged and
-  matches the vendor driver;
-- the MCR jumbo field keeps the vendor encoding; the reference manual
-  defines only 4'h2 (2 Kbytes) for it and marks the rest reserved, but
-  the vendor driver programs the length and jumbo passes on its
-  reference hardware;
-- the commit messages now describe the over-long descriptor drop and the
-  exported rx_length_errors update, the all-MAC limit pass and the
-  link-up rewrite; the page_pool comment names mtk_max_buf_alloc() after
-  the rename; the new buffer-size helper is not inline;
-- 1/3 is retitled to "reset dma_addr for every RX descriptor";
-- 2/3 no longer carries Simon Horman's Reviewed-by: the predicate it was
-  given for changed in v3, before the tag was carried over.
-
-Tested on a BPI-R4 Pro 8X (MT7988, 10G port) on a 6.18.60 backport:
-8K ICMP passes and iperf3 with MSS 8900 at MTU 9000 reaches about
-9.87 Gbit/s.  This series is compile-tested with
-CONFIG_NET_MEDIATEK_SOC=y and COMPILE_TEST=y.
-
-Changes in v7:
-
-- respin reason: patchwork registered the v6 posting as superseded by the
-  v5 posting that went out ten minutes before it, so the series that
-  actually applies was hidden behind one that does not.  This repost
-  restores a sane version order; the content below also folds in the v6
-  review.
-- only the SoCs with MTK_NETSYS_RX_9K grow the shared RX rings with the
-  MTU.  Everywhere else the buffers stay at 2K, so the 2030-byte maximum
-  those SoCs advertise keeps working at runtime and the -EBUSY rule no
-  longer applies to them.
-- the XDP admission checks now test the same descriptor length the
-  page_pool gate uses, instead of the raw buffer length.
-- mtk_get_stats64() adds the software rx_length_errors counter, so the
-  new over-long descriptor drop is visible in the exported statistics.
-- 2/3 names mtk_max_lro_buf_alloc(), the allocator that exists at that
-  commit.
-- 1/3 gives the commits in the right order and states that the change
-  depends on the earlier SER fix it cites; the 3/3 message uses the
-  real 32 MiB figure for the single polled ring.
-
-Changes in v6:
-- rebase onto current net-next (a76e8bf4be) so the series applies
-  again: net-next converted mtk_rx_alloc() to kzalloc_objs(), which
-  the hunk context depended on.  No functional change.
-
-Changes in v5 (the v4 review, in full):
-
-- 802.1Q headroom (Medium): the shared RX buffer length now includes
-  VLAN_HLEN before the 1 KiB round-up, and the advertised max_mtu is
-  lowered by the same four bytes to 9194, so a tagged maximum-size
-  frame (9194 + 18 + 4) still fits in rx_buf_len 9216 and the XMAC
-  9216 cap.  XMAC_RX_CFG2 and the ring buffers therefore cover a
-  tagged frame at every MTU, including the maximum.
-- GMAC1 MCR jumbo field (Medium): the vendor driver has a second MCR
-  max-rx field we had not ported.  mtk_set_mcr_max_rx() now clears
-  and programs the jumbo field (bits 31:28, 1024-byte units,
-  MAC_MCR_MAX_RX_JUMBO) for GMAC1, so the driver can program the same
-  shared length for the switch port as for the XGMII MACs.  The new
-  field handling is limited to the MTK_NETSYS_RX_9K SoCs; every other
-  SoC keeps its previous MCR programming bit for bit.
-- QDMA ring sizing (Medium): the helpers now take the buffer length
-  instead of struct mtk_eth, and mtk_rx_alloc() sizes the
-  never-polled QDMA RX ring at the fixed 2K length instead of the
-  jumbo length, so it no longer pins ~32 MiB of high-order pages.
-  HW-LRO rings keep their 12288-byte sizing.
-- pktlen bound (Medium): mtk_poll_rx() drops descriptors whose PLEN0
-  exceeds ring->buf_size, with rx_length_errors, before the buffer
-  can be passed up, so the larger build_skb() size can no longer hand
-  stale memory to the stack if the engine over-reports the length.
-- PDMA SDL encoding (Medium): kept as in v4; the comment and commit
-  message now say explicitly that the GENMASK(30,16) encoding (frame
-  length offset by MTK_PDMA_LRO_SDL) is the vendor's and not publicly
-  documented, and that a datasheet confirmation would be welcome.
-- XDP detach (Medium): the pool-size check now runs only when a
-  program is attached, so a detach always succeeds.  The shared
-  eth->prog weakness the review also points out is pre-existing and
-  is left to a separate fix.
-- 3/3 message (Low): the buffer-size math is corrected (order-1 for
-  rx_buf_len 4096..7168, order-2 from 8192) and the message now says
-  that the build_skb()/truesize change also covers the HW-LRO rings
-  on mt2701, mt7622, mt7623 and mt7629.
-- 1/3 subject and message (Low): retitled to describe the fix ("fix
-  the RX descriptor address on the release path") and the message now
-  cites the commit that introduced the release-path check and the one
-  that later changed it, and states the fix's dependency on the latter.
-
-The pre-existing High finding of the review (a failure while filling
-an RX ring leaks the partially filled buffers and DMA mappings
-because ring->dma_size is still 0) is not part of this series: it is
-in the untouched upstream code and will be sent as a separate fix that
-sets ring->dma_size before the fill loop.
-
-Simon Horman's Reviewed-by is kept on patch 2 only: patches 1 and 3
-are new or changed materially since his review of v1.
-
-Previous versions:
-https://lore.kernel.org/all/patch-957a473dc4caca415acb95d2d6cfa1ab@loljews.com/ (v9)
-https://lore.kernel.org/all/patch-7d2c457e68de6b53b7348d1bdbeadcec@loljews.com/ (v7)
-https://lore.kernel.org/all/patch-9e765e74d06edbba3fd85a0cd49c4bb5@loljews.com/ (v6)
-https://lore.kernel.org/all/patch-f1e62a87eb0f914e1ea52a395f465998@loljews.com/ (v5)
-https://lore.kernel.org/all/patch-fc08a7ef40667bf3017366e452e6d3c0@loljews.com/ (v4)
-https://lore.kernel.org/all/patch-aad4cfa8d9522d1f7dbc9893ea12e813@loljews.com/ (v3)
-https://lore.kernel.org/all/patch-2793186c653124c4c0b3d463bde2ea3a@loljews.com/ (v2)
-https://lore.kernel.org/all/patch-4f863a941889f0bceca1c082f2d79624@loljews.com/ (v1)
-
-Sandeep Haemoon (2):
-  net: ethernet: mtk_eth_soc: skip page_pool for RX rings whose buffers
-    do not fit
-  net: ethernet: mtk_eth_soc: add 9K jumbo frame support
-
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 470 +++++++++++++++++---
- drivers/net/ethernet/mediatek/mtk_eth_soc.h |  17 +-
- 2 files changed, 428 insertions(+), 59 deletions(-)
-
-
-base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
--- 
-2.53.0
+					-Alex
+> 
+> Maxime
 
