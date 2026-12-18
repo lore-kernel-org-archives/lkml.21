@@ -1,80 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628747;
-	b=AElOEy52CJxP4Ic8PHyWiyY/NSJ0bsSYY3zbOaafKNQVkBhUYorcWHbN2CDpTB60Dn0N
-	 3FQmyF4bvg/XlTj1ee7/lM4tc4Vcl8l7+e2j5ycs6yjlebSMG7BcFuMjB86LKWFXucGMs
-	 +Wq2CpyFXclzyXkeq3UIM2D3nKKXRL2l8OsNcKhTZWHVAee1akyXP2hKgl0M9ulhW0s8f
-	 bluTdPsBWgdhxg1zDcfZmDBvvzWpLsQAMoGQMM//Rn2aIbdA8d7EeNalnu9TXbpcikZs7
-	 qgshATTvMAptHJio78aUVq7b8siSZhH3v+MWs3rE8keQnanRHY453U0HATxK51/LzXQ==
+	t=1797628840;
+	b=DODu+p9os6kZ+XSjfA7S7S/NEqYg3dW7t3cIka9qStFkS/cdjBuQMg4OHeLNDfuH81/E
+	 exuDluVBugwFQhV82F2cD/BqmIA16UlqDe0zG+4APX2yG7qFfNzbejGR+mOf17vsTleJX
+	 nEKkLgCAqzymdLhhbY53WYTeu/nJB1SBR7E4oc4Wy92E3jdfnqNCis/byATkF4McdO96j
+	 KL0EsTGwMKSVi6Y+y2UkiY1VMxYzdP/FtWMYLRck/47zb2GcHo3JT0YYxd0cWM3J1K0+x
+	 QETjB6xxTUK2RWPNgheoV8eF5F1WWWwgwYEc2VWyUf0eldTunnURfHyiHxp0l/qp10A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628747;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tvHoxPTQmZ6c/fyp1ouYX6EmlxYeJb3v3cFDqiesZ3k=;
-	b=3Qu9uh9RTcjrl/4OqkfEvcF//v33lWBoNZ7fdz3CfVeEG3M363JhJ6U/SavzYiyOy8i1
-	 CdmClM0YEgFYlVgzta8bkvDTrVM6y+PpzuKRphSp9QMd0Uwl2zdV2YDSXr4SF/5ck9gqE
-	 WEdwZZkxcZYOzLl9nGG6s43tCWbNMJgjY5mpKMM9RsPdzCHAUJrPCyMbuwVPNNohANZZa
-	 Hv2W9qfMjDFQrZznZbpI6AWwY0n/KYQ20NmalS9DaV781vBjnqIRMsL92dbKpDTbjFRIp
-	 LM8Db2nL2Vx3g207dIjh/ivLBsIfqejl5AVp+E/GXhc+yObnhHk3QP/cOnyuTQ2b8kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+	b=cfkG69A9jKzioE7mUbb59W94cBPD19uuelP6vqO40cvAfg16Hnx2Dk2/Oy9e2dMtSW2t
+	 wOHi/G9uNhEKw9RwGbNVpbY4XTWFtC8fWXVDA7Y2sGn9Kjf7LZ6hP6aTy4xxipsmVdUo6
+	 rR/AF+A9NU09C/kS8rWm8bNQKcpI+PeZvraM68BPmlCieALtVyRUzcqLlWow+klQQ3N+y
+	 eTq9QnhZ+AjWaNbYMuW2GPiymZ63XbGqsebsgHxFTGBigpuzBcgr2/whsNsg/MYjpMS5X
+	 TJNuMwg9WYNLO/u++iV8ELu8YK21UgEZxYE6TMsVoYp3qG3akWF3QBLuY3ynnvCl6Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TpgFVWCF;
-	arc=none smtp.remote-ip=95.215.58.110
-Received: from mta1.migadu.com (out-110.mta1.migadu.com [95.215.58.110])
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=CwR11HfO;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59E7606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59E7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7902606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7902606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TpgFVWCF
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7TZMMmuPogDxTHkrgFfYd+XmxnDpT4ARBJYW7DZ4Ijg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797628744; v=1; x=1798233544;
- b=TpgFVWCFrDSQ/tYh2AWX4UgRPLnF0/KVijzDhot5oANWR1sEBATP95fnqZuqhhg0QzE4c3PE
- wtBbUx5/GhYm7i+VgVPD3gGh+2PRQl8hMDac1o9k7e5z8Sl/e6sLrsJOx2i7DY6sNAs1RRHGOqD
- L/4YlmOmqsyWEEcQ1sbVZKlc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4f67bedf59af785f;
-	Fri, 18 Dec 2026 21:19:03 +0000
-X-Mizu-Trace-ID: 4f67bedf59af785f
-X-Migadu-Flow: FLOW_OUT
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	oleg@redhat.com,
-	mhiramat@kernel.org,
-	tglx@kernel.org,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org
-Cc: hpa@zytor.com,
-	jolsa@kernel.org,
-	ast@kernel.org,
-	alexei.starovoitov@gmail.com,
-	andrii@kernel.org,
-	gourry@gourry.net,
-	ljs@kernel.org,
-	martin.kelly@crowdstrike.com,
-	andrey.grodzovsky@crowdstrike.com,
-	linux-open-source@crowdstrike.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [PATCH 2/2] uprobes/x86: Don't WARN if an optimized probe can't be written
-Date: Fri, 18 Dec 2026 13:18:31 -0800
-Message-ID: <20261218211831.137350-3-jp.kobryn@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218211831.137350-1-jp.kobryn@linux.dev>
-References: <20261218211831.137350-1-jp.kobryn@linux.dev>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=CwR11HfO
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c559e9bf774so340456466b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:20:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797628838; x=1798233638; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+        b=CwR11HfOus0hgawlkSe2xfkepG1vZlVfr50iRmCGoiKFyozHpD1JGuH1BJwhOHSRle
+         yVspXexxKG3DgFiDUEHb+qrmzTMwaJMHuXiIr43v9NoGFnL0DT+7zxz6+X9rsLXil7o2
+         v9eYqydpvmvhJhGINuET44P8jOH8zmDlD85os=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797628838; x=1798233638;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+        b=OGCjMK7cHQsJ5xSfSVHSOWC8lwWetJFKeUgzalYGkQn6Rc97XxiQS2qTTsitIL5fSl
+         TGkiB9eSxXHVCsIA1MVVsXjdQe7UPo8/X71vJD0lasDy/vmAPePt1Di4z9ReQ/4wUcP7
+         sBanbfH2HhCuSzoaS+gHwjl2+bkY3rwHz9NC2B5pX//TtDKTmyyX9Tfeqfn0isj3ivHQ
+         shmNY4sB2fcguGDdaWBxXcAEeiahcGcHWOGXhhtUNVy2AF9HZOFZtlD+zEVvLwfAvMUY
+         XXiIlwDi4qmjK2qgq84QtGZPmfy7447MkCruivpacm2GSiHCfvPHK283bDQIsfLF54aL
+         MT9g==
+X-Forwarded-Encrypted: i=1; AL+hErFSQiF/4fwFYZpi8QNCXRZiFdRqftYx20XVgtTMOfxr4QSueMP3vSMktZlG/iQ6JpyyH/BvDCYNwFoPX70=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhnuiz+WzzKyBDSmPJ90jMnIpsYGHRreWpVeL20e83QSVD9iNL
+	kA3ctKSdifrRpSCqFB+0uCIprAlsvfD1C55/VhWxm5EDtbwJT9wqmpxLkfs17TBgePa47Tj7o//
+	+plVXTw4=
+X-Gm-Gg: AZFdTZcRt00f7zoadBNrNbNEVYXXu9/jAwazdS2S2d/EzhIwZk9RepW+EJEjBU8iVIb
+	Bhb0VwWFySrYfIwy/F6ybjqC0wySMW3zWilNVgchDcsuKTc79aTNMKM7diCKLA7ViW2u6/tDY0B
+	mE6XmpQKlHxVpV4FNkFbcNdaCsOxCOCp8gHozOpUPnUqd4QlWBwj+fJpeN27QUoB2EEJu6CI/0i
+	f69S5GdSxwUIzH/F8iRaaHfr9MeuzcIioB7VueRjXi2Lq87XVPOdyIKonY+HNP3/SOJxfxCyt1H
+	2wT7ltRuBemF8pxXvVcUpXjjUYBI0saMrZ2kdloR3qAxNxNl3oZhuOk1FLH1Pc1kEsIvvjMIO/k
+	WnnMb+vXd92/wEkmYHto8AObJi7ZjFnUd1co4KD0qTOs+94YDFY8IOZrbF+uiQkChMCeH4nGDqg
+	b+HgUJPNYslX+skoEOH5beX2eZTlkxU8nPZ89FEcGaRGWlVCsR2isuM7FpM3A3ox2RD5RbokZWK
+	28W0px/OAvEYAU78FQhFzWjtW5EkPQ9p7xRu49sgTZBwoDjVy5K4fb7FzqBEOcCUfpQBxJjUOTT
+	Tf0ut2/vfxptFAfJon8PhHB1tenKUnjhX+cPTIpZinK29/n+SVdtVf1ymjwKKXNc4jFscN4CN/d
+	PU+mfZR+y/pClkmiMYjg37fow0kxVzKcGo/X7mfIhWq9v6g==
+X-Received: by 2002:a17:906:794e:b0:c56:c702:9c1e with SMTP id a640c23a62f3a-c56c7035d01mr230072866b.4.1797628838064;
+        Fri, 18 Dec 2026 13:20:38 -0800 (PST)
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com. [209.85.208.49])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5889cff0d2sm60297066b.41.2026.12.18.13.20.37
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 13:20:37 -0800 (PST)
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3061956a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:20:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGjKxBapy5gWb0SAsPCWIcbe35bDGtcXonHposedLhehN83MYXVs9hES0eBOdYEqTd1j0gzCPaDpO3Lfvg=@vger.kernel.org
+X-Received: by 2002:a17:906:99d2:b0:c52:701c:eab3 with SMTP id
+ a640c23a62f3a-c56a3781140mr474633766b.43.1797628340420; Fri, 18 Dec 2026
+ 13:12:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,68 +94,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Fri, 18 Dec 2026 13:12:04 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o95HNiAYG1zexdfcRGdsuHP8w27qUlDj0SQ9b4LELZMjN_mhH_6d3haMs
+Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
+Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
+	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Alexei Starovoitov <ast@kernel.org>
+On Fri, 18 Dec 2026 at 11:22, Christian Brauner <brauner@kernel.org> wrote:
+>
+> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
+> +                                   unsigned int end)
+> +{
+> +       /*
+> +        * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
+> +        */
+> +       unsigned int head = READ_ONCE(pipe->head), tail = pipe->tail;
 
-__arch_uprobe_optimize() and set_orig_insn() do WARN_ON_ONCE() when
-uprobe_write() fails, and user space can make it fail:
-- -EINTR from get_user_pages_remote() when current is being killed.
-- -ENOMEM when COW can't be broken, since memcg is at its limit.
-- -EINVAL from __update_ref_ctr() when the process cleared the semaphore
-  of SDT probe.
+This reads really oddly to me.
 
-Kill the processes that call probed nop10. It warns in 8 of 8 runs:
+If you need to read the pipe head once, then read the pipe tail too,
+and use the
 
-  WARNING: arch/x86/kernel/uprobes.c:1186 at arch_uprobe_optimize+0x291/0x3a0
-   uprobe_notify_resume+0x1c3/0x4c0
-   exit_to_user_mode_loop+0x63/0x4e0
-   exc_int3+0x1f3/0x250
+        union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
 
-set_orig_insn() can fail for the same reasons when the probe is removed.
+pattern and get that head and tail atomically like they are designed to be.
 
-Treat the breakpoint removal as best effort. arch_uprobe_optimize() marks
-uprobe as not optimizable and byte 0 stays a breakpoint. set_orig_insn()
-returns the error. Drop both WARNs.
-
-This depends on the previous patch. Without it WARN was the only sign of
-the bytes that set_orig_insn() cannot restore. Hence no Fixes tag.
-
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-[ jp: replaced the fork() case with removal case in changelog ]
-Signed-off-by: JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev>
----
- arch/x86/kernel/uprobes.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-index b219e48734e5..5946e49b87c0 100644
---- a/arch/x86/kernel/uprobes.c
-+++ b/arch/x86/kernel/uprobes.c
-@@ -1170,11 +1170,8 @@ int set_orig_insn(struct arch_uprobe *auprobe, struct vm_area_struct *vma,
- 		int ret = is_optimized(vma->vm_mm, vaddr);
- 		if (ret < 0)
- 			return ret;
--		if (ret) {
--			ret = swbp_unoptimize(auprobe, vma, vaddr);
--			WARN_ON_ONCE(ret);
--			return ret;
--		}
-+		if (ret)
-+			return swbp_unoptimize(auprobe, vma, vaddr);
- 	}
- 	return uprobe_write_opcode(auprobe, vma, vaddr, *(uprobe_opcode_t *)&auprobe->insn,
- 				   false /* is_register */);
-@@ -1197,7 +1194,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
- 	if (IS_ERR(tramp))
- 		return PTR_ERR(tramp);
- 	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
--	if (WARN_ON_ONCE(ret) && new_mapping)
-+	if (ret && new_mapping)
- 		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
- 	return ret;
- }
--- 
-2.56.1
-
+                Linus
