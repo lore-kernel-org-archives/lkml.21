@@ -1,70 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610489;
-	b=T+KBot2uTv+MHrjfqIdVsdsea9LBt3sNqrtEmapMLTSIOwMNljvg24ccNxPdWqD7PmLG
-	 7QYoS387hIoooVra2B4+crtORfMTHdHNWTID6CQRbIpvB2stQ8SxtdvZ7ghM7g+LHBw5Q
-	 YA8swZ/FLOzFQA3eEYd1XxqqVNJPFBWpD4bmF0d1AHBaBKPgp4jW1mLqmDajh+drK5gZk
-	 BvGCuQnSxuVgyvdFUGuzMv3Ox1QERLlltT5w1O26q3fUbl+0B0wUp//JHtnT0870rJb2v
-	 apygXy98Z183s5xjp3R7xJrbWSLZSNZYF1vW08Al4rWyu6I7Xd76O8XZjZUse6Gvhfg==
+	t=1797610512;
+	b=F37lAOivtkow45IxIOMr6VqY/XmJ9O6LbcwSJ4N6XOZRnnd5Yy/qKDaBk8UY3e+uaXOm
+	 vmmvoyRjV6AiwB70frZhY/t/jRigQc8/M7y6caAsHbZCLL6FZbvCkt6hp/yhRILdG/G+d
+	 3GDuMYdzxaIR1zugTnZ9gyq9BwWe/Llzom44ljN0uhlU1zDyczW5sKZACicMdekzJuKQY
+	 u8ifn8mR0Ulpzqwz5Ks8UxkzQmxrNN5pyne6gdt7xXD30vcPsafKU5KQvfWddhBqWwQTh
+	 dV5RxsK9WCx9dVOAdS5ovBF2Dfw2qQORJw8nuseeuMuqn2jgv9hDmC5pyslguN5IY4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610489;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Content-Language:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
-	 X-PPP-Message-ID:X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-NC-CID;
-	bh=6pXUc8JKlj+m5PgWAGtDnCcFmCmKy8yoCvZMuGr/EnI=;
-	b=Cc74aWNCPPHOeJL31ByAdquoJIghUBTCAx22FOiyZ+JxBKkKtPVyozCWvh2ito8yDk9N
-	 qoCmGJXSwrHXa/gFz1s4uFOmfxrH/EM7bdimjFKj9RU0iUjBrE58ALXZjkUyRvFlQIXEO
-	 62fFy7k6nBJoSmG1SR8bgzDb/klqSXCdWglr81D6hFDGgYjY+oF22Zmyuid9DYMtrjfBj
-	 S+94fnX+VW36cNFfGP4xzeTkl23Rr9PxA9hjg6+T8Rr7L5Ev6eX3Zs+dOeUMBIA/iIAKU
-	 L3iG+uHtJQU/+AN1MKGKE754k4Pzppyin6O3XT3OjMm6GC1XJBCgy53faCcIs4yAxXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610512;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=;
+	b=ZJDYhUY0J0m25QITs/+yiAWCujCALT63fquNKiE6eoEYaxVQJoQaYdHMLNxhJyszImh8
+	 xz2f7lz1Hbc6otzaVZfiGf5ej8wusSmSqCu/7eIp6uh51hA4TvpoNy6aRu4fzpfAEdcIt
+	 +h6ZDnvh1MoiRLK9KCS37WN7b73rptu/Wm4SVXOvdycPGunkMMCrARt25mCVc4BVx/2mp
+	 xM+EUz/f3woESdsbyXZMZzsYpwk1llqesTMh38neo2HauUPy2FtjGxw0rvPPP1l1NtbL6
+	 MvQH+SJ096NWAV+baGHKtWJhSgi112wrPqhT6c1otrVeU6B3wUeFnzohiHK6XHIzxdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VzdOj6Pw;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4ED3606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4ED3606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9039E606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9039E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VzdOj6Pw
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jrXlj1G0Gz3yP8;
-	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797610449;
-	bh=6pXUc8JKlj+m5PgWAGtDnCcFmCmKy8yoCvZMuGr/EnI=;
-	h=Date:From:Subject:To:Cc:From;
-	b=VzdOj6PwhiSi4OY0SFdCX5PcED0RkJsmXziLQURwUzhwdy3pmDYfX5EQdOWtOy0Pq
-	 /pCsCn2kOHCyjD9YwGhCsG9bktCY9zPGEjxeKVprrucxRL0ab+OIGHjyer/TK/7zBd
-	 lUiVZeYT7GrXymT48Tie8iS3ppQbGFilOoFIbQUQdCcO9kHvWyGm9qCQ6yCznDgxu+
-	 CbDyV/ByRBaQXUc7Ves0L0Rc7IPRkFBFPh3Z0o9Y0zTCsrz+WgYnaVq82/2qBPHI7b
-	 +WXv03w/KH06gyAkiC3L5HHiIou0zmcuHifKFlrXKKJaGE5zEJNxh/HphAllbbzPI8
-	 yd7QCNzXo79EQ==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jrXlj0Pj9z3yJw;
-	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jrXlk6SYPz8sgw;
-	Fri, 18 Dec 2026 17:14:10 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id B12A05F9CB;
-	Fri, 18 Dec 2026 17:14:09 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <c18c2bfd-3a97-4abe-a098-c8bf105e9c7a@leemhuis.info>
-Date: Fri, 18 Dec 2026 17:14:08 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=GZLUNVbz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TeNktOv+
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8A046EC0260
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:15:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:15:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797610505;
+	 x=1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=
+	GZLUNVbzn5U15Mgu/BGWIj313EOqmR86JCbEgzt4VgwnpR7h92EZx236Wddb3ofk
+	gRxSZvJOcMi4UU23X8fSaMz84kwFL3XIAwl9TUtPsIha64EUfpM6TPJjQZZWvcp5
+	uQEDSzhimVkuzVVv+v3XQrFzGVS0fXlPGLpVAg7DvgXlXeYKTcDS56+15Gkg6wlc
+	vzfmACKOr2uiMetN8BTegYcHWeiStrTjVrRtuPUg0hWJKfsO37cO8snsYDW/sQ40
+	tXnMgAcN8ZD/C2ZffSU2uO3Cq42Hr0b/S7l4jMQP8AkVc+HTP9hSE9mWBZ6Pq4cQ
+	MyygWSqz9ABA37+HHft3mQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610505; x=
+	1797696905; bh=yfINsC056WvJY2khpWNFX65voYLBpf7IcCCb3vIidKc=; b=T
+	eNktOv+P6fNEa29r8mRpgxYrDzkn+bmlwkNPzxMr8cl0kv8GfdsrrzDRmjjuYNRj
+	y0UMzQrqM/zQQmPSOZZy8okakbyhgblUH2pqP5cxClW1FnKZmFYSII5kWRfdCT6h
+	OYCpYxCTiVerWzynUd1dqfBMauMab/8gu6iiKqabJJJpDnB+JFStyTmzjdz3jFY8
+	99eeHo2go+4VkRScq9MNmfNyIyiTLc7JvKUZ0HGFQxNURq7yCSZiej9gobs2AYyz
+	yj1KKEzeFfOCSWMX9HtofhN0xVUryYNnpBLXfYYIdK/F34dPD+Jv8qZJ2UtLNYDS
+	aj4QRwWwPo1K9vKDV8ryQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797610505; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:T67H/22WBnZ702pGwDALEUhOfOEpikahjkmNrLhfXWuSbT7
+	e2PHqXep67LRoH9v2bWITqN893LmqiAHf2O8jdJCkRTHVzYChowUDm9FsRrxsNvT
+	DFKvLLKjbsDnJVKbuJ+8U7plDnIegwsDdleaiPhuykJTUAUyemWn7xksEYbTHgX6
+	RrefQQb6fCG+grcAeY/r/wSbf/YQUgyS+mg8TqSA5AbkptnzL54xKYNHvQUKbzQn
+	DHG6ei0m/bhKw+6PkPZSDwYZ02fa9l/sr1uXFqfg1mVZPt6Dc+r/WCMoIOXuOa+F
+	k77uw39KQ66pYkM/xnBqTgvMNQxaDcnis6+Lb1w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kBc3QIM3ykmTkzKmOH9DzSMlIGbe7YKFv3cU+4I6+3I=:S59Q78XzF+JgD6op+xdjeNxCKFfkyF506gfWonNxq60=;
+X-ME-Sender: <xms:A1wla42uAli3vuPRT3PgppBYtY0_lWf_XMo5m1gLqDmS-2s-0vepiw>
+    <xme:A1wla97Tge28B7hxTojQsjrBP9dSQsn98qPCC8os20mOyUZE7gGvWdUfZ_HN40I-W
+    AlJIMhTgKA7urIoDq-eY0q2AB8GyLWFzQ_Tn0Pa3UJ4WGFz1SZhplC0>
+X-ME-Proxy-Cause: dmFkZTEiCeilTM0J26Zoo3z53Zsq7nDGUGI8org2FHFRUGxfrRi7YjjFpb1Rq40LT8WerC
+    wSj/YJ45Ddz315pTgoQqbBlvXKbmi+1ZAbWOIdnxOjEdqPdFmkyAjOK9JyYsuVgajqXTen
+    PlkZBKZPsDISBjeeappLwNh8xZH9hUleYHtuvf0P/MhsxgQfksmRHxsvjIYsqdm0SZ8o15
+    Uv6lHyy97yooKD5vT7KbG89UT6MDSLFuEV+6FMBONJTGOVbq1T4LZMIiY0MaYxGmgG156m
+    +vBkpFj25W6WrQUIkGtyaOm6bJoTMuJGAi325XhT7ATdY8jIZki3ul4/fXFoRmtFXe4SMG
+    KB7v0OvGXCWZekxmpgBIUGFn74+mlYwJ+aRkD3XE8FqYwCMgUsVP9QZJrE8kKpd0zTOQyn
+    vUYBmiRu5oZtfIcVnJwhp4FRVOQyOUrkO+WGNYKSnFf3pOCxNpnB0VFdg7TS4o4DP7X2EF
+    gD9lba9unJLkGURhzuXaloBlR7s/cQIYfSsQmm3K7ZBZAHugtoi0Jq/XrY/EfGNYwEkv6A
+    ivj95BdreKbJU0ZZDkM0lbtm59rbWRmzbTAGPpwHbgtwuIRptbQuLT0R5XMFNzaUN0qvQk
+    jp+fw9512L9FBakIr7hvEwAa4pzlGziGP5zCgxtOUzRa8vD+/mvZwiKHMW5Q
+X-ME-Proxy: <xmx:Blwla_hZR-FKMc5iBS61FkzKzr1F2iGfCbhoyK-7aeIhaWwa8i9O0A>
+    <xmx:Blwla2460nzlHxPDQFp4meb0EcblJ7ARK5nf8H3w08mJoVgNuPtbvg>
+    <xmx:Blwla5QA0Bj4mg2SeCL_OrGtm97rq_6AOwrC_L5ocCR3CB42p_n4ng>
+    <xmx:Blwla990hCHAgMk07jFal0IobmOQw1Lc0XQ7GIbcvB6lA_a2OkDJ1A>
+    <xmx:CVwla6OXvsehH87NjPr43usySZAt66HL8c8oPKBZD9pEx2UFhWJ2o-Zv>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 634BF32A00A0; Fri, 18 Dec 2026 11:14:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,127 +115,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-Subject: brief and rough regression report post 7.4-rc7
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux kernel regressions list <regressions@lists.linux.dev>,
- LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AYZaIUTNiTkk
+Date: Fri, 18 Dec 2026 17:14:39 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "David Laight" <david.laight.linux@gmail.com>
+Cc: "Helge Deller" <deller@gmx.de>, "Helge Deller" <deller@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
+ linux-mips@vger.kernel.org, "Max Filippov" <jcmvbkbc@gmail.com>,
+ linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org,
+ "Chris Zankel" <chris@zankel.net>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linuxppc-dev@lists.ozlabs.org,
+ linux-parisc@vger.kernel.org, "TAKANO Mitsuhiro" <takano32@gmail.com>,
+ =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+ "Andreas Schwab" <schwab@linux-m68k.org>
+Message-Id: <615d8080-4dd9-4daa-83ef-2a50ccb87506@app.fastmail.com>
+In-Reply-To: <20261218153656.382f5af9@pumpkin>
+References: <20261217203946.4540-1-deller@kernel.org>
+ <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
+ <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+ <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
+ <20261218153656.382f5af9@pumpkin>
+Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179761045013.2818921.4029983608219771860@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Queue-Id: B12A05F9CB
-X-Rspamd-Action: no action
-X-NC-CID: 3aa8mAy0lKVBLikZ+OBzcK2w7h03wIgrvAl3oYDYwQDvoHZbo5c=
 
-Hi Linus! Due to lack of resources and backing I these days cannot
-monitor regressions as closely as I used to and thus also often unable
-to prod where needed. But FWIW, here are a few unresolved 7.4
-regressions that have fixes available and felt worthwhile pointing out
-to you; most of the fixes are even in -next, but afaics not heading your
-way for -rc8 or final.
+On Fri, Dec 18, 2026, at 16:36, David Laight wrote:
+> On Fri, 18 Dec 2026 16:03:50 +0100 "Arnd Bergmann" <arnd@arndb.de> wrote:
+>> On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
+>> Please just leave x32 out of the change, to make it easier to remove
+>> that later along with the other __kernel_ulong_t references, and
+>> that means you don't have to pretend that these fields can ever
+>> be accessed together on 32-bit architectures.
+>
+> Doesn't that also mean that the __kernel_long are always just long?
+> (which does let you use %lu)
 
-###
-# drm/msm/dp: SoC resets
-#
-https://lore.kernel.org/lkml/20261104072048.3486286-1-burke.cates@gmail.com/
+Correct.
 
-The report from 2026-11-04 (see above) contains a fix that recently
-appeared in next:
-190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed
-enable") [next-20261207]
+>> On new compilers, we could use the
+>> builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
+>> userspace toolchains.
+>
+> Would that be wrong for x32?
+> Isn't long still 32bits.
 
-I and the reporter asked for this to be mainlined this cycle, but we did
-not even get a reply from the maintainers.
+Once x32 is gone from the uapi headers, it won't matter any more.
 
+>> >>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+>> >>> + *   sh-be, and arc-be use the low/high layout
+>> >>> + * - x32 uses the same binary layout as 64-bit x86_64
+>> >>>    *
+>> >>>    * Pad space is left for:
+>> >>>    * - 2 miscellaneous 32-bit values  
+>> >> 
+>> >> That pad is 64-bit values for 64-bit kernels
+>> >> (and you might be changing it for n32 (which matters) and x32 (which
+>> >> probably doesn't)  
+>> >
+>> > Right. I should change this in a v6...  
+>> 
+>> In practice we can only use two 32-bit values for any portable
+>> extensions. In theory we could use a 'long' or a pointer.
+>
+> What to glibc and musl have for the pad?
 
-###
-# mtd: spi-nor: writes to a MX25U51245G are lost without any error
-#
-https://lore.kernel.org/lkml/20261209014028.233661-1-chengminglin@mxic.com.tw/
+unsigned long int __unused1; __unused2;
 
-Reported 9 days ago, a fix recently made it to next:
-https://patch.msgid.link/20261210102250.53510-1-paul.cercueil@bootlin.com/
-d5cc31c0bd0109 ("mtd: spi-nor: Ignore octal PP bits on < JESD216C")
-[next-20261215]
+> The kernel shouldn't do a RMW that goes beyond the end of the user
+> structure - if you are really unlucky it might break something. 
 
+That is obviously true for all userspace access from the kernel.
 
-###
-# bpf: verifier rejects XDP programs that v7.3 accepts
-#
-https://lore.kernel.org/regressions/20261214100104.4015511-1-aurelien.deroide@exoscale.ch/
+In this case, musl does put 64-bit copies of the time_t members
+at the end:
 
-A fix is found in next since 20261105 and the maintainer stated: "We
-wait until bpf-next merged and then people who care about old kernel do
-backports themselves."
+struct msqid_ds {
+        struct ipc_perm msg_perm;
+#if _MIPSEL || __MIPSEL || __MIPSEL__
+        unsigned long __msg_stime_lo;
+        unsigned long __msg_stime_hi;
+        unsigned long __msg_rtime_lo;
+        unsigned long __msg_rtime_hi;
+        unsigned long __msg_ctime_lo;
+        unsigned long __msg_ctime_hi;
+#else
+        unsigned long __msg_stime_hi;
+        unsigned long __msg_stime_lo;
+        unsigned long __msg_rtime_hi;
+        unsigned long __msg_rtime_lo;
+        unsigned long __msg_ctime_hi;
+        unsigned long __msg_ctime_lo;
+#endif
+        unsigned long msg_cbytes;
+        msgqnum_t msg_qnum;
+        msglen_t msg_qbytes;
+        pid_t msg_lspid;
+        pid_t msg_lrpid;
+        unsigned long __unused[2];
+        time_t msg_stime;
+        time_t msg_rtime;
+        time_t msg_ctime;
+};
 
-https://patch.msgid.link/20261103234104.208239-2-alexei.starovoitov@gmail.com
-45d59681f3cc43 ("bpf: Keep the range of a packet pointer when a number
->= 0 is added")
+>> >>> @@ -25,25 +29,34 @@
+>> >>>   
+>> >>>   struct msqid64_ds {
+>> >>>   	struct ipc64_perm msg_perm;
+>> >>> -#if __BITS_PER_LONG == 64
+>> >>> -	long		 msg_stime;	/* last msgsnd time */
+>> >>> -	long		 msg_rtime;	/* last msgrcv time */
+>> >>> -	long		 msg_ctime;	/* last change time */
+>> >>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
+>> >>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+>> >>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+>> >>> +	__kernel_long_t msg_ctime;	/* last change time */  
+>> >> 
+>> >> Any idea why those are signed?  
+>> >
+>> > No idea. Seems historic.  
+>> 
+>> The reason is that time_t is signed.
+>
+> I guess it doesn't matter unless you set the system clock to 1960.
+> Splitting signed values in two is a recipe for bugs.
+> Especially since the static checkers (and clang?) don't like you
+> using shifts (in either direction) on signed values.
 
+This is mostly about code that relies on the type being compatible
+in some way, e.g. you may get a warning for incorrect signedness if
+you take a pointer of the member and build userspace with -Wextra.
 
-###
-# xhci: various problems (poweroff, webcam broken, hang); reported by
-# multiple people, affecting stable, too
-#
-https://lore.kernel.org/stable/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
-https://lore.kernel.org/stable/CALwWL8V4ttU5127i8RnjnFcP9dAgSCFrEL1462pHq_P4nf8TRw@mail.gmail.com/
-https://lore.kernel.org/all/20261218014519.33726-1-jearil@gmail.com/
-https://lore.kernel.org/all/caba4f94-7995-4e11-898a-f282c76cda21@krc.cc/
-https://bugzilla.redhat.com/show_bug.cgi?id=2596433
-
-A revert is in next, but not in pending-fixes, so apparently scheduled
-to be merged in the next merge window.
-
-https://patch.msgid.link/20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com
-ed33571be24683 ("Revert "usb: pci-quirks: always assert xHCI OS
-ownership"") [next-20261216]
-
-
-###
-# wifi: rtw89: wifi stopped working with an 5GHz AP
-#
-https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
-
-A fix is in -next since two days:
-
-https://patch.msgid.link/20261207071006.45778-1-pkshih@realtek.com
-2e57a53c00d87e ("wifi: rtw89: correct reported RX freq to prevent
-dropping by mac80211") [pending-fixes-20261216]
-
-###
-### WIP to get a fix mainlined
-###
-
-###
-# bluetooth: HSP/HFP profiles broken; various reports, affects stable,
-# too:
-#
-https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gmail.com/
-https://lore.kernel.org/all/1796755965.e9e408db17dc@martontoth.dev/
-https://bugzilla.redhat.com/show_bug.cgi?id=2596766
-
-Paolo was trying to get all fixes upstream for 7.4, but those afaics
-missed this week -net pull and I have no idea if there will be a second
-PR with them:
-https://lore.kernel.org/all/24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com/
-https://lore.kernel.org/all/CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com/
-
-a87c215af86834 ("Bluetooth: hci_conn: Introduce
-HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE") [next-20261216]
-8ea8d85924c3b4 ("Bluetooth: btusb: Fix broken HFP over HCI data path for
-Intel controllers") [next-20261216]
-+
-https://lore.kernel.org/all/20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com/
-
-###
-
-FWIW, I know about a dozen more 7.4 regressions, many of which were
-reported in the past ~10 days. But only some have fixes, and most of
-them are still under review; and most seem to be about issues that
-hopefully are rare. For details, see:
-https://linux-regtracking.leemhuis.info/regzbot/mainline/
-
-Ciao, Thorsten
+      Arnd
