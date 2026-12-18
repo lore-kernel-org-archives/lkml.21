@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635577;
-	b=438zsLsdJMg6Ic5eZya4BdUQhOmam9ULMVnSyHqlIXttVPsBJCGMNqyNEfsnsdl7MWdc
-	 /6tYiRzC5uDdiZ9DLNWxHEOfXR7Td1NRuy2VfbcWdt+mzX1ck1Dip9oM0PSHmWkmql1w0
-	 Z0xNCiT3N0K50rVzDFlBTb6xcUkkBN8ZCoyVNhWwWTRnOx9M878/Vb+c7Co/kSt0VoeHM
-	 73i/NKl7ncOeE4WpPFpRV+vA4w0iXDyhzc5L1JnNKkAYhefRXkjPhKtoNxsqSY0L2dXJa
-	 EF+Bfl99aMXb3FyO/HPmXW5gDYgUwFYqiKenVYjv4TkIrT5YnBymUZgkVEh6fge2YTg==
+	t=1797635567;
+	b=qpnns9dG3s3p/IqTidtMmzAPAqqbeY38bixFgBFQ81cRVibZ8A4kmy3lfK82vvq13tRR
+	 pZFuks9lnoDdwoVPW9LR6hdMVIBNGVMkRLxC2GN9rD6eVRye0jGmqkqRTGyq2gZjk73yH
+	 dmNrhtl0X3S6zY5uqde4gOqLdoVj53I46qQsKlZxZCrqUbpUwojGt9K9F2GP0xexKajxp
+	 iTJ0kzEFGpuNR2PgpVJcbfLDOfvg+WUKNVEt0CwDzmzBGULm7s42LTKjp8dVKbKpMZhH3
+	 41Odn/wGzOcSjUlpsvXsaG12thJoEF2d/60Qp5FteVn/G//Lhui73IK0sx6pErfJkYA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635567;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=sEXjH5rmqM637pacAT7GyPATkS3l8s5/9oXgSwgu2Io=;
-	b=mvgOjiGQO0mwdhxn0xWketd1/iLg+HGHBhSj24zXz6tfMpq7OVN/DHXDrOt5dIObM8BF
-	 nB/xVbsSrwWfhWVFDikItRZdGl0U2g5M6LU6DiqBWZD2+dLyoTPBkfaqbLyLpHLxF/972
-	 GGjd7rTLJXHNzHfKPovp2Y91gWMaoavo4gCjeoUe/4TqQj0A9anuw4+gB/K7C4NcFdswB
-	 iMOydpVuD4emQ0pA7p9RkyAFfA1orIojOxL/eob84qjEKPD4MJd4Kk6Ag2NQpzytVur4q
-	 +lIEo3nb0LQkv0DyB9/gGzxzR9Mq0awsxaCaNrGmq8bwRJ9DmSBaQql1Ie82z0HZpGg==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
+	b=IMgVkRM/iyBcgoNUHyI3s+GHkwn40rDTgLv2I0MVCA9a0A5ExPZFtvl/rxCgy3UNE+zT
+	 lLTsRKb6dxYQLQPyt9WepVzRYMviSoGKFPx1ymBFKe2IGELQI1qpOufzvoVeRRd6UzHva
+	 aDcNeTJ1SkR6wauC5rdfc7lYzDm2r7SXaTJnnPP8DBiTNtPBK+wZjs0qlUvqW8Y5XVRHG
+	 XiyEF5wfzLKEPhG7QtzYaWuq4hOn8UtzwxEEXuNPWYn6fkbEhMOOfH9BKmxNQniMxuhKJ
+	 yy4WdDL/zW8Rrg+Yy6KcnRO/zfWZO/g3LNDGPAhR3Arjk2VDAVbM6m6gPgjhJ8XXTJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFm4+jL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOOoDNnt;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A5060726E3;
-	Fri, 18 Dec 2026 23:12:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D485C60A5BE9;
+	Fri, 18 Dec 2026 23:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFm4+jL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOOoDNnt
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635577;
-	b=PUJEIau9FC0kfeVRKh0WmLY/7TcV2/b0IGpkHarEP+q0Q5rpVp7Tco+AD5PYAEX0LEV4
-	 vCR3iLCSlvvLze/fmu3ViYObFoOGZ1VTSaGjUig3aiGsvOYJEWcOp67EwTkgEm/Oh+qIY
-	 fwsS6GAOeXEba5Z/TDeJrhLeeU16yHKPFl/tSj0z6eZPoYBN0F4cJf4F2uh5NQ7uxvno8
-	 4Pyy5k2LX8uXIc7zHXN/XcUUvkOH304uIMlOdqHeaE4JypAqKLtXzTKwjE8RNfAuRQ+q/
-	 4FHbKXSwUUOM5AhBTyInvJuLqNUUUOeE8rjPH2oHVmW7aPl6X2ZalXWAwa+KhBnwWnA==
+	t=1797635567;
+	b=GAVVwTIndW6nXzx+lOQtBqxdFuBmlTbWZqDDWoNKri4UsWd1yAUxHh4iozZe0KkY6wwu
+	 u7sG3/YSjMy7yXRjM0sUOq8FGbgyhiHHhJUy+q3HhCJVeEx4b+3VGjLm2SayY/SjFv5N1
+	 +81Jqk3jS/44xyqRW/Y3kgqVKYOLaipr19DGpfrPW7vCB0Mg+1qoWQ9BJnPBgRl7OJ8VP
+	 KTYo96UAPwtS7YAwLWD+dxuw9Jr5Img1T9ftM6NgrIhOI1wU1qO4WNAbBN5plZ/2F343B
+	 s+xHkk3Izj8jlIV0QXAShyfa/WwYiyP5P/nmIdU/XhsTjvdBLOz9aaCrJJP7j7yM8zA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635577;
+	c=relaxed/relaxed; t=1797635567;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=sEXjH5rmqM637pacAT7GyPATkS3l8s5/9oXgSwgu2Io=;
-	b=BLgMlZxHnwA/Sm9MSyZwnGFq0P3dwwZxWZ6A2j5wBiPsAxHuFqX5Vs6Uu6R3sNtNv4HE
-	 Sge4f87zTtH8AUr5U0PIHhlVEYmou9+KkLB4FigtibUKnQIORChQyaXCYUs1cX0AgpJY8
-	 KtCCTyosG96tE7Q6ln3BaBqDG0VdQoFUkNKRJ9lGNBECeFgK3Jxh8ZXMrVLXF2O0Cvion
-	 9k2mWlyE4J216+7LK0K6EExgNszfTCunLsbWYNpQKMuu9sr13oS2QmmevGsG+upPewb0C
-	 fk+DtHV48t0g6L3Cfl0QEG+LQ2PbH1maLkN3xKla5qrgqXLrYmufh5WiWpLT3cYV0Ig==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
+	b=SQB421eu8vyENm/Z6b/qRr9CyEWYuQ5gWjo5j2Q0jxuiEwqSgArJhAKIeT6s4WPtK86T
+	 uCuKeh2UbzXxMGgv28XVS4MVxUPEWQnvTmI4iG3T/m1SZGdewnVW325/mQ/ViOva+g29n
+	 mbw8RMQ6118q3U10DLz/oYVbB4mExJlIkbYFkEuD8KHIfia5JUatOidaduE2T3ULt5Clu
+	 RYaeEUGvu175JI4emckr8fenCpgJKOPhfbBXYOf6ooM35995BWpLaeTrFiPl2cD6JXezO
+	 Jq48Ok742gAivAxcWpdOo/P03v1tQKzf8+l+vC1lhqX1EMJgKOXLnn0TiX4aIhvtDrQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8777C1F011D0;
-	Fri, 18 Dec 2026 23:12:26 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2240E1F00AC4;
+	Fri, 18 Dec 2026 23:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635577;
-	bh=sEXjH5rmqM637pacAT7GyPATkS3l8s5/9oXgSwgu2Io=;
+	s=k20260515; t=1797635567;
+	bh=5pmXJZ6g0oOOjU5rlphC+Qku94MSbNodo76ZjBKm4n4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JgFm4+jLwoL4wNIL/ThGNZty0KutoRJcRAGvEbnjtcxSoe7uJKtZi0cc8DGla643+
-	 L8CVoUVYsyAwPQ8VAU3UsxxxhQQCHDs8VBe1Xuo6CaA95MPbzscL9Vuu5IH9bL9Doi
-	 NHElOGEVE+9rAG+gw6f/laGfcF2o64yGa6bbYSPlPJ6WN9bfyBiWlCuSu/NCOsCdaE
-	 ySy4xqOeDJ92yiUsZctyxwtqlZA4dGTszZG4VTlQqUSL9brHNTePQCaUtN41ZiRfYG
-	 bKk9kdKcO06FQOQXoWWRYjUfc1Vaz1WpZDCB0Ph6Wjatdw6M/kV63oaro+WHd8n8W4
-	 XMExfMHJjQrtw==
+	b=BOOoDNntjgcOKMF/MLOQOBr1Ln+HLssMvv7UXI/QZo0eC1faj0HSZ9/B2Izx0IBB8
+	 WxY94XwjftLha1Ul7zAyVuv0wxPl9klrXiUsCvIWs4yuGdm6GS2JYAMtM7HQ5rdWa6
+	 9Uurev8nmv3Yu/IfTPS1JvHRTjAzgFTmT/Vb4ipNs54shurrpzLg1Y2URFD/J9xlr6
+	 eK+ByXI7DPQOYjUciT1lr9uxqFKBZi+eeCH/c+PYxj+Zz4v2bQVKgeEuGMJQNl5x6S
+	 kPeq9j/zsjIuXC3B1rVTiYVSSdKj66AR9PUa+FW6R+gCs2vQNqQd2z2at1o6vo4SNJ
+	 NjxVuUwys46EQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A49FC555AC;
-	Fri, 18 Dec 2026 23:12:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 48643555D6;
+	Fri, 18 Dec 2026 23:12:24 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:58 +0200
-Subject: [PATCH v16 32/70] pmdomain: qcom: Add a driver for CPR-Hardened
+Date: Sat, 19 Dec 2026 01:12:09 +0200
+Subject: [PATCH v16 43/70] pmdomain: qcom: cpr3-cpu: run the CPU clusters
+ from their LDOs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,8 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-32-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-43-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -115,2344 +115,600 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
+ linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=76282;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=17067;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=zTAltQL3zXLZEnOE+j14+Yhg9Y7iPb10HQjRuGckyqs=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb20TP8Ua/i01wzvAiRMdaTUkRVUTQbnC3bMB
- PcxMRa8lpyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9tAAKCRCLPIo+Aiko
- 1QA4CACqFtQulgT7eS+aykkE7Ln75iHHex2G9aqzRGztWMcFehowFLpZYXhIQaowIxaaY60h56j
- ijTGhFy1POVCZXe0Uv0JRm1ZY1cccvCFkFGXo8u0jzREwnJ4BwXf/Q7bdR3lkOAsKWg13S6tGF3
- nbv+TQX0Iykkw9m/n0jLvZ3GKFchR2P4eSAM6S8hWkvR+5jhZakwEwV/8dSnOVkMQWvf4gCZOCw
- KLrL74UNvOmadkfNYnlnqj1smJ5UuvYVh/MPuBh9y/ImQ6nhX31dTyHyiN/mfEiixcb+W7ueEzM
- qVVsHSjbM5XbD5/hcp5o5bI/eGfiLFMVa6fHlIE9uwQ1pkBo
+ bh=5HR7Dqdf/HDgvo2nfaZT8WqDdt3NXQ9J04zTbGHH9S8=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb260HBsAy8B66VCEBHCYBrJc24wpXvHJRpUE
+ v8v3M3BOP6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9ugAKCRCLPIo+Aiko
+ 1YwHB/0UWJXKsKimB21alDEyY+ALz8TRjWFpPA4rbhg/RDBK0/zrlAYxINSzp7lTG54G/ZKksru
+ NAxbfq8TNhT60h7J5VygSa9E51flrB5S4xDT9dVEfRWGeB3d/T8/rPCTLDA5cYJxYaqHhZg7PGZ
+ kMk3YyD9DssY975AnelRPVGvqUtCAvPuRcvaets3Sh7S/uITCiC2RjQtUp3jzQO6TQYtpKlmtgr
+ SeudHY/CWIYPE0pB4mlJLaldv2wx4Y0H7dvMB0oel14AekQI2HZlUZB4B4mTGzlr8oRxdMX9nsO
+ DaLj0/ytl4qR2mPr3vvQpTuStXczLPOaslr6NMVjOBOxFyqP
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Introduce a new driver (based on qcom-cpr for CPRv1 IP) for the
-CPR-Hardened controllers of the newer Qualcomm Core Power Reduction
-hardware, known downstream as CPR[34h] (h for hardened).
+VDD_APCC follows the most demanding of the two CPU clusters and the CPU
+bus fabric, so an idle cluster runs at the voltage another one needs.
 
-In these new CPR versions, support for various new features was
-introduced. That includes:
-* voltage reduction for the GPU
-* security hardening
-* a new way of controlling CPU DVFS, based on internal communication
-  between CPRh and Operating State Manager MCUs.
+Like the vendor driver, run a cluster from its LDO at the open-loop
+voltage of its corner when the rail is at least the minimum headroom
+above it, keeping the maximum headroom to the rail ceiling. Unlike the
+vendor driver, only do so with the rail at the array power mux threshold
+or above. The LDO output can then always be parked at the memory
+accelerator threshold to switch the cluster memories, which now follow
+the LDO output, while the vendor driver switches modes across that
+threshold and leaves the memories on the wrong setting.
 
-The CPR v3, v4 and CPRh are present in a broad range of SoCs, from the
-mid-range to the high end ones including, but not limited to:
-MSM8953/8996/8998 and SDM630/636/660/845.
+Go back to the rail before the last CPU of a cluster goes offline, as the
+firmware may then collapse the cluster, and across system suspend and
+shutdown. A cluster which fails to switch to its LDO stays on the rail.
+LDO retention stays disallowed, as no idle state uses it.
 
-On CPR-Hardened the closed loop runs in hardware on behalf of the OSM:
-the driver computes the corners, programs them and hands the controller
-over, so it needs no interrupt and has no performance state to set. The
-corner voltages are also written into the operating points of the
-consumer, which cannot be populated before the power domain has been
-attached: the OPP core requires every configuration of a table, the
-required device of the power domain included, to be set while the table
-is still empty. Export cprh_init_corners() instead, for the consumer to
-call once it has added its table, which also returns the APM and mem-acc
-thresholds, and only record the device at attach time. Corners which no
-operating point requires are skipped, as the consumer only holds the
-operating points of its own speed bin. The fused quotients are kept
-aside, so that every new consumer starts from them again.
-
-The corner voltages and target quotients are computed the way the vendor
-cprh-kbss driver does: the quotient range of a fuse corner runs from the
-top of the fuse corner below, when both use the same ring oscillator, to
-its own fused quotient, the corners interpolate within it and get their
-closed-loop adjustment, and each ring oscillator counts from the lowest
-target quotient of its corners. The open-loop voltages interpolate
-between the unrounded fused voltages, the APM and mem-acc restrictions
-apply, then the floor-to-ceiling range, and the floors are kept
-increasing. The ceiling, floor and floor-to-ceiling range are set per
-performance level, and the open-loop voltages and quotients interpolate
-between the fmax frequencies of the speed bin, whatever operating points
-the consumer lists. The controller timings and the per-SoC tables follow
-the vendor configuration. That includes the fuse corner of each
-performance level and the per-corner open- and closed-loop voltage
-adjustments, kept as a row per cluster plus the few corners where a
-speed bin differs: a per-OPP property in DT could only describe one
-speed bin.
-
-Parts whose force-highest-corner fuse is set are only qualified at the
-highest corner: like in the vendor driver, every corner of such a part
-runs with the parameters of the highest one. Speed bins the vendor does
-not describe are refused, and SDM630 speed bin 2 gets its own TURBO_L2
-reference voltage, as downstream. The MSM8998 tables are the
-vendor's v2 ones; v1 parts, which the vendor describes with a different
-dataset, are refused. The loop is stopped across system suspend, as the
-vendor driver does. The CPUs never stop voting on the power domains, so
-the driver cannot be unbound or unloaded.
-
-Note that to reduce the giant review and testing matrix, this driver
-only handles CPRh: the CPR3 and CPR4 controllers need a software closed
-loop, which is left to separate drivers.
-
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-[Konrad: rebase, a whole lot of cleanup/fixes]
-Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-[db: CPRh only, consumer-triggered corner setup, vendor corner math and
- tables, per-bin limits and fmax, force-highest-corner fuse, refuse
- MSM8998 v1, stop on suspend, not removable]
-Co-developed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/Kconfig      |   24 +
- drivers/pmdomain/qcom/Makefile     |    4 +-
- drivers/pmdomain/qcom/cpr-common.h |    2 +
- drivers/pmdomain/qcom/cprh.c       | 2121 ++++++++++++++++++++++++++++++++++++
- include/soc/qcom/cpr.h             |   33 +
- 5 files changed, 2183 insertions(+), 1 deletion(-)
+ drivers/pmdomain/qcom/cpr3-cpu.c | 365 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 354 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
-index 4abd43a88d08..eaf847b42bcc 100644
---- a/drivers/pmdomain/qcom/Kconfig
-+++ b/drivers/pmdomain/qcom/Kconfig
-@@ -1,11 +1,15 @@
- # SPDX-License-Identifier: GPL-2.0-only
- menu "Qualcomm PM Domains"
+diff --git a/drivers/pmdomain/qcom/cpr3-cpu.c b/drivers/pmdomain/qcom/cpr3-cpu.c
+index 2ad96e9e4b5d..af7799d58047 100644
+--- a/drivers/pmdomain/qcom/cpr3-cpu.c
++++ b/drivers/pmdomain/qcom/cpr3-cpu.c
+@@ -8,6 +8,7 @@
+ #include <linux/bitops.h>
+ #include <linux/clk.h>
+ #include <linux/cpu.h>
++#include <linux/cpuhotplug.h>
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -29,6 +30,9 @@
+ #include "cpr-common.h"
+ #include "cpr3-regs.h"
  
-+config QCOM_CPR_COMMON
-+	tristate
++#define APCC_PWR_CTL_OVERRIDE			0x38
++#define APCC_PWR_CTL_OVERRIDE_PGS(cluster)	(GENMASK(2, 0) << (3 * (cluster)))
 +
- config QCOM_CPR
- 	tristate "Qualcomm Core Power Reduction (CPR) support"
- 	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
- 	select PM_OPP
- 	select REGMAP
-+	select QCOM_CPR_COMMON
- 	help
- 	  Say Y here to enable support for the CPR hardware found on Qualcomm
- 	  SoCs like QCS404.
-@@ -17,6 +21,26 @@ config QCOM_CPR
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called qcom-cpr
- 
-+config QCOM_CPRH
-+	tristate "Qualcomm Core Power Reduction Hardened (CPRh) support"
-+	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
-+	depends on QCOM_SMEM
-+	default MSM_GCC_8998 || SDM_GCC_660
-+	select PM_GENERIC_DOMAINS
-+	select PM_GENERIC_DOMAINS_OF
-+	select PM_OPP
-+	select QCOM_CPR_COMMON
-+	help
-+	  Say Y here to enable support for the CPR-Hardened controllers of
-+	  the CPU clusters on MSM8998 and SDM630.
+ #define APCC_APM_MODE				0x98
+ #define APCC_APM_MODE_MX			0x00
+ #define APCC_APM_MODE_APCC			0x10
+@@ -111,6 +115,12 @@ struct cpr3_cpu_vadj {
+  * @num_oloop_min_diff: number of entries in @oloop_min_diff
+  * @dynamic_floor_level: level whose settled voltage stays the floor while
+  *                     the domain is collapsed, 0 for none
++ * @ldo_supply:        supply name of the LDO which can run the cluster, NULL
++ *                     for none
++ * @ldo_min_headroom_uV: smallest rail to LDO output difference
++ * @cluster:           index of the cluster in the APCC
++ * @mem_acc_mask:      accelerator selector bits of the cluster memories
++ * @mem_acc_low:       their value below the threshold
+  */
+ struct cpr3_cpu_domain_desc {
+ 	unsigned int thread;
+@@ -127,6 +137,23 @@ struct cpr3_cpu_domain_desc {
+ 	const int *oloop_min_diff;
+ 	unsigned int num_oloop_min_diff;
+ 	unsigned int dynamic_floor_level;
++	const char *ldo_supply;
++	int ldo_min_headroom_uV;
++	unsigned int cluster;
++	u32 mem_acc_mask;
++	u32 mem_acc_low;
++};
 +
-+	  This driver computes the CPU corner voltages from the fuses, writes
-+	  them into the CPU OPP tables and hands the CPRh over to the OSM. If
-+	  you want to do CPU frequency scaling on these SoCs, say Y here.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called cprh.
-+
- config QCOM_RPMHPD
- 	tristate "Qualcomm RPMh Power domain driver"
- 	depends on QCOM_RPMH && QCOM_COMMAND_DB
-diff --git a/drivers/pmdomain/qcom/Makefile b/drivers/pmdomain/qcom/Makefile
-index b28c8d9128c4..2bb1bddec0dc 100644
---- a/drivers/pmdomain/qcom/Makefile
-+++ b/drivers/pmdomain/qcom/Makefile
-@@ -1,4 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
--obj-$(CONFIG_QCOM_CPR)		+= cpr-common.o cpr.o
-+obj-$(CONFIG_QCOM_CPR_COMMON)	+= cpr-common.o
-+obj-$(CONFIG_QCOM_CPR)		+= cpr.o
-+obj-$(CONFIG_QCOM_CPRH)		+= cprh.o
- obj-$(CONFIG_QCOM_RPMPD)	+= rpmpd.o
- obj-$(CONFIG_QCOM_RPMHPD)	+= rpmhpd.o
-diff --git a/drivers/pmdomain/qcom/cpr-common.h b/drivers/pmdomain/qcom/cpr-common.h
-index 7ec82b9a099b..dd6688c63d13 100644
---- a/drivers/pmdomain/qcom/cpr-common.h
-+++ b/drivers/pmdomain/qcom/cpr-common.h
-@@ -73,6 +73,8 @@ struct corner {
- struct corner_data {
- 	unsigned int fuse_corner;
- 	u64 freq;
-+	int oloop_vadj;
-+	int cloop_vadj;
++/**
++ * struct cpr3_cpu_ldo_desc - CPU cluster LDO parameters
++ * @max_headroom_uV: largest rail ceiling to LDO output difference
++ * @min_uV:          lowest LDO output
++ * @max_uV:          highest LDO output
++ */
++struct cpr3_cpu_ldo_desc {
++	int max_headroom_uV;
++	int min_uV;
++	int max_uV;
  };
  
- struct acc_desc {
-diff --git a/drivers/pmdomain/qcom/cprh.c b/drivers/pmdomain/qcom/cprh.c
-new file mode 100644
-index 000000000000..f1ec892fa8c3
---- /dev/null
-+++ b/drivers/pmdomain/qcom/cprh.c
-@@ -0,0 +1,2121 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2013-2020, The Linux Foundation. All rights reserved.
-+ * Copyright (c) 2019 Linaro Limited
-+ * Copyright (c) 2021, AngeloGioacchino Del Regno
-+ *                     <angelogioacchino.delregno@somainline.org>
-+ */
+ /**
+@@ -157,6 +184,7 @@ struct cpr3_cpu_domain_desc {
+  * @mem_acc_low:        accelerator selector value below the threshold
+  * @tz_clk_ctrl:        the CPU clocks must be parked by the TZ across APM
+  *                      switches and recalibrated after voltage changes
++ * @ldo:                CPU cluster LDO parameters
+  */
+ struct cpr3_cpu_desc {
+ 	u32 min_soc_version;
+@@ -185,6 +213,7 @@ struct cpr3_cpu_desc {
+ 	u32 mem_acc_mask;
+ 	u32 mem_acc_low;
+ 	bool tz_clk_ctrl;
++	struct cpr3_cpu_ldo_desc ldo;
+ };
+ 
+ struct cpr3_cpu_fuses {
+@@ -219,6 +248,13 @@ struct cpr3_cpu_domain {
+ 	int *cloop_vadj;
+ 	struct cpr3_cpu_corner *corner;
+ 	bool voted;
 +
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/clk.h>
-+#include <linux/debugfs.h>
-+#include <linux/err.h>
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/nvmem-consumer.h>
-+#include <linux/of_device.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
-+#include <linux/pm_opp.h>
-+#include <linux/slab.h>
-+#include <linux/soc/qcom/smem.h>
-+#include <linux/soc/qcom/socinfo.h>
-+#include <linux/string.h>
-+#include <linux/units.h>
-+#include <soc/qcom/cpr.h>
-+
-+#include "cpr-common.h"
-+#include "cpr3-regs.h"
-+
-+#define CPRH_CPR_VERSION_4P5			0x40050000
-+#define CPRH_DELTA_QUOT_STEP_FACTOR		4
-+
-+/* CPR4 controller specific registers and bit definitions */
-+#define CPR4_REG_CPR_TIMER_CLAMP			0x10
-+#define CPR4_CPR_TIMER_CLAMP_THREAD_AGGREGATION_EN	BIT(27)
-+
-+#define CPR4_REG_MISC				0x700
-+#define CPR4_MISC_RESET_STEP_QUOT_LOOP_EN	BIT(2)
-+#define CPR4_MISC_THREAD_HAS_ALWAYS_VOTE_EN	BIT(3)
-+
-+#define CPR4_REG_SAW_ERROR_STEP_LIMIT		0x7A4
-+#define CPR4_SAW_ERROR_STEP_LIMIT_UP_MASK	GENMASK(4, 0)
-+#define CPR4_SAW_ERROR_STEP_LIMIT_UP_SHIFT	0
-+#define CPR4_SAW_ERROR_STEP_LIMIT_DN_MASK	GENMASK(9, 5)
-+#define CPR4_SAW_ERROR_STEP_LIMIT_DN_SHIFT	5
-+
-+#define CPR4_REG_MARGIN_TEMP_CORE_TIMERS			0x7A8
-+#define CPR4_MARGIN_TEMP_CORE_TIMERS_SETTLE_VOLTAGE_COUNT_MASK	GENMASK(28, 18)
-+#define CPR4_MARGIN_TEMP_CORE_TIMERS_SETTLE_VOLTAGE_COUNT_SHFT	18
-+
-+#define CPR4_REG_MARGIN_ADJ_CTL				0x7F8
-+#define CPR4_MARGIN_ADJ_HW_CLOSED_LOOP_EN		BIT(4)
-+#define CPR4_MARGIN_ADJ_PER_RO_KV_MARGIN_EN		BIT(7)
-+#define CPR4_MARGIN_ADJ_PMIC_STEP_SIZE_MASK		GENMASK(16, 12)
-+#define CPR4_MARGIN_ADJ_PMIC_STEP_SIZE_SHIFT		12
-+
-+/* CPRh controller specific registers and bit definitions */
-+#define __CPRH_REG_CORNER(rbase, tbase, tid, cnum) ((rbase) + (tbase) * (tid) + 0x4 * (cnum))
-+#define CPRH_REG_CORNER(d, t, c) __CPRH_REG_CORNER((d)->reg_corner, (d)->reg_corner_tid, t, c)
-+
-+#define CPRH_CTL_OSM_ENABLED			BIT(0)
-+#define CPRH_CTL_BASE_VOLTAGE_MASK		GENMASK(10, 1)
-+#define CPRH_CTL_BASE_VOLTAGE_SHIFT		1
-+#define CPRH_CTL_MODE_SWITCH_DELAY_MASK		GENMASK(24, 17)
-+#define CPRH_CTL_MODE_SWITCH_DELAY_SHIFT	17
-+#define CPRH_CTL_VOLTAGE_MULTIPLIER_MASK	GENMASK(28, 25)
-+#define CPRH_CTL_VOLTAGE_MULTIPLIER_SHIFT	25
-+
-+#define CPRH_CORNER_INIT_VOLTAGE_MASK		GENMASK(7, 0)
-+#define CPRH_CORNER_FLOOR_VOLTAGE_MASK		GENMASK(15, 8)
-+#define CPRH_CORNER_QUOT_DELTA_MASK		GENMASK(24, 16)
-+#define CPRH_CORNER_RO_SEL_MASK			GENMASK(28, 25)
-+#define CPRH_CORNER_CPR_CL_DISABLE		BIT(29)
-+
-+#define CPRH_CORNER_INIT_VOLTAGE_MAX_VALUE	255
-+#define CPRH_CORNER_FLOOR_VOLTAGE_MAX_VALUE	255
-+#define CPRH_CORNER_QUOT_DELTA_MAX_VALUE	511
-+
-+#define CPRH_MAX_FUSE_CORNERS			5
-+
-+/**
-+ * struct cprh_vadj - speed bin specific adjustment of a corner
-+ * @bins:  speed bins using the adjustment
-+ * @level: level of the corner
-+ * @oloop: open-loop voltage adjustment
-+ * @cloop: closed-loop voltage adjustment
-+ */
-+struct cprh_vadj {
-+	u8 bins;
-+	u8 level;
-+	int oloop;
-+	int cloop;
-+};
-+
-+/**
-+ * struct cprh_vlimit - speed bin specific voltage limits of a corner
-+ * @bins:    speed bins using the limits
-+ * @level:   level of the corner
-+ * @ceiling: highest voltage
-+ * @floor:   lowest voltage
-+ * @range:   largest floor to ceiling distance
-+ */
-+struct cprh_vlimit {
-+	u8 bins;
-+	u8 level;
-+	int ceiling;
-+	int floor;
-+	int range;
-+};
-+
-+/**
-+ * struct cprh_speed_bin - speed bin specific fuse corner parameters
-+ * @bins:      speed bins using the parameters
-+ * @fmax_khz:  frequency of the highest corner of each fuse corner
-+ * @ref_uV:    reference voltage of each fuse corner, 0 for the default one
-+ */
-+struct cprh_speed_bin {
-+	u8 bins;
-+	u32 fmax_khz[CPRH_MAX_FUSE_CORNERS];
-+	int ref_uV[CPRH_MAX_FUSE_CORNERS];
-+};
-+
-+/*
-+ * struct cpr_thread_desc - CPR Thread-specific parameters
-+ *
-+ * @controller_id:      Identifier of the CPR controller expected by the HW
-+ * @hw_tid:             Identifier of the CPR thread expected by the HW
-+ * @ro_scaling_factor:  Scaling factor for each ring oscillator entry
-+ * @ro_scaling_factor_common: Whether the ro_scaling_factor value is common for all fuses
-+ * @init_voltage_step:  Voltage in uV for number of steps read from fuse array
-+ * @init_voltage_width: Bit-width of the voltage read from the fuse array
-+ * @sensor_range_start: First sensor ID used by a thread
-+ * @sensor_range_end:   Last sensor ID used by a thread
-+ * @step_quot_init_min: Minimum achievable step quotient for this corner
-+ * @step_quot_init_max: Maximum achievable step quotient for this corner
-+ * @num_fuse_corners:   Number of valid entries in fuse_corner_data
-+ * @fuse_corner_data:   Parameters for calculation of each fuse corner
-+ * @oloop_vadj:         Per corner open-loop voltage adjustment
-+ * @cloop_vadj:         Per corner closed-loop voltage adjustment
-+ * @num_vadj:           Number of entries in @oloop_vadj and @cloop_vadj
-+ * @bin_vadj:           Speed bin specific exceptions to the adjustments
-+ * @num_bin_vadj:       Number of entries in @bin_vadj
-+ * @level_fuse_corner:  Fuse corner of each performance level, starting from 1
-+ * @num_levels:         Number of entries in @level_fuse_corner
-+ * @ceiling_uV:         Per level highest voltage
-+ * @floor_uV:           Per level lowest voltage
-+ * @range_uV:           Per level largest floor to ceiling distance
-+ * @bin_vlimit:         Speed bin specific exceptions to the voltage limits
-+ * @num_bin_vlimit:     Number of entries in @bin_vlimit
-+ * @speed_bins:         Fuse corner parameters of the supported speed bins
-+ * @num_speed_bins:     Number of entries in @speed_bins
-+ */
-+struct cpr_thread_desc {
-+	u8		controller_id;
-+	u8		hw_tid;
-+	const int	(*ro_scaling_factor)[CPR3_RO_COUNT];
-+	bool		ro_scaling_factor_common;
-+	int		init_voltage_step;
-+	int		init_voltage_width;
-+	u8		sensor_range_start;
-+	u8		sensor_range_end;
-+	u8		step_quot_init_min;
-+	u8		step_quot_init_max;
-+	unsigned int	num_fuse_corners;
-+	struct fuse_corner_data *fuse_corner_data;
-+	const int	*oloop_vadj;
-+	const int	*cloop_vadj;
-+	unsigned int	num_vadj;
-+	const struct cprh_vadj *bin_vadj;
-+	unsigned int	num_bin_vadj;
-+	const u8	*level_fuse_corner;
-+	unsigned int	num_levels;
-+	const int	*ceiling_uV;
-+	const int	*floor_uV;
-+	const int	*range_uV;
-+	const struct cprh_vlimit *bin_vlimit;
-+	unsigned int	num_bin_vlimit;
-+	const struct cprh_speed_bin *speed_bins;
-+	unsigned int	num_speed_bins;
-+};
-+
-+/*
-+ * struct cpr_desc - Driver instance-wide CPR parameters
-+ *
-+ * @min_soc_version:       Lowest SoC version the parameters apply to, 0 for any
-+ * @num_threads:           Max. number of threads supported by this controller
-+ * @timer_delay_us:        Loop delay time in uS
-+ * @timer_cons_up:         Wait between consecutive up requests in uS
-+ * @timer_cons_down:       Wait between consecutive down requests in uS
-+ * @up_threshold:          Generic corner up threshold
-+ * @down_threshold:        Generic corner down threshold
-+ * @idle_clocks:           CPR Sensor: idle timer in cpr clocks unit
-+ * @count_mode:            CPR Sensor: counting mode
-+ * @count_repeat:          CPR Sensor: number of times to repeat reading
-+ * @gcnt_us:               CPR measurement interval in uS
-+ * @vreg_step:             Regulator voltage per step
-+ * @vreg_step_up_limit:    Num. of steps up at once before re-measuring sensors
-+ * @vreg_step_down_limit:  Num. of steps dn at once before re-measuring sensors
-+ * @vdd_settle_time_us:    Settling timer to account for one VDD supply step
-+ * @corner_settle_time_us: Settle time for corner switch request
-+ * @mem_acc_threshold:     Memory Accelerator (MEM-ACC) voltage threshold
-+ * @apm_threshold:         Array Power Mux (APM) voltage threshold
-+ * @apm_crossover:         Array Power Mux (APM) corner crossover voltage
-+ * @apm_hysteresis:        Hysteresis for APM V-threshold related calculations
-+ * @cpr_base_voltage:      Base voltage (uV) of the CPRh voltage steps
-+ * @threads:               Array containing "CPR Thread" specific parameters
-+ * @reset_step_quot_loop_en: Reset the step quotient loop on every measurement
-+ */
-+struct cpr_desc {
-+	u32			min_soc_version;
-+	unsigned int		num_threads;
-+	unsigned int		timer_delay_us;
-+	u8			timer_cons_up;
-+	u8			timer_cons_down;
-+	u8			up_threshold;
-+	u8			down_threshold;
-+	u8			idle_clocks;
-+	u8			count_mode;
-+	u8			count_repeat;
-+	u8			gcnt_us;
-+	u16			vreg_step;
-+	u8			vreg_step_up_limit;
-+	u8			vreg_step_down_limit;
-+	u8			vdd_settle_time_us;
-+	u8			corner_settle_time_us;
-+	int			mem_acc_threshold;
-+	int			apm_threshold;
-+	int			apm_crossover;
-+	int			apm_hysteresis;
-+	u32			cpr_base_voltage;
-+
-+	const struct cpr_thread_desc **threads;
-+	bool reset_step_quot_loop_en;
-+};
-+
-+struct cpr_drv;
-+struct cpr_thread {
-+	int			num_corners;
-+	int			id;
-+	void __iomem		*base;
-+	struct corner		*corners;
-+	struct fuse_corner	*fuse_corners;
-+	int			*fused_quots;
-+	struct cpr_drv		*drv;
-+	struct cpr_ext_data	ext_data;
-+	struct generic_pm_domain pd;
-+	struct device		*attached_cpu_dev;
-+	struct device		*pd_dev;
-+
-+	const struct cpr_fuse	*cpr_fuses;
-+	const struct cpr_thread_desc *desc;
-+	const struct cprh_speed_bin *speed_bin;
-+};
-+
-+struct cpr_drv {
-+	unsigned int		ref_clk_khz;
-+	struct device		*dev;
-+	struct mutex		lock; /* domain attach, corner setup and loop enable */
-+	u32			gcnt;
-+	u32			speed_bin;
-+	u32			fusing_rev;
-+	u32			force_highest_corner;
-+	u32			cpr_hw_rev;
-+	u32			reg_corner;
-+	u32			reg_corner_tid;
-+	u32			reg_ctl;
-+	u32			reg_status;
-+	int			extra_corners;
-+	unsigned int		vreg_step;
-+
-+	struct cpr_thread	*threads;
-+	struct genpd_onecell_data cell_data;
-+
-+	const struct cpr_desc	*desc;
-+	struct dentry		*debugfs;
-+};
-+
-+static void cprh_corner_vadj(struct cpr_thread *thread, unsigned int level,
-+			     int *oloop, int *cloop)
-+{
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	u32 bin = thread->drv->speed_bin;
++	struct cpumask cpus;
++	struct regulator *ldo;
++	int ldo_uV;
++	bool ldo_on;
++	bool ldo_acc_low;
++	bool ldo_failed;
+ };
+ 
+ struct cpr3_cpu_thread {
+@@ -246,6 +282,10 @@ struct cpr3_cpu_drv {
+ 
+ 	bool cloop;
+ 	bool resume_loop;
++	bool ldo_blocked;
++	struct cpumask online;
++	struct hlist_node cpuhp_node;
++	int cpuhp_state;
+ 	bool apm_apcc;
+ 	bool mem_acc_low;
+ 	int boot_uV;
+@@ -338,15 +378,158 @@ static int cpr3_cpu_switch_apm(struct cpr3_cpu_drv *drv, bool apcc)
+ 	return 0;
+ }
+ 
++/* The memories of a cluster running from its LDO follow the LDO output */
+ static void cpr3_cpu_set_mem_acc(struct cpr3_cpu_drv *drv, bool low)
+ {
+ 	const struct cpr3_cpu_desc *desc = drv->desc;
++	u32 mask = desc->mem_acc_mask;
 +	unsigned int i;
+ 
+-	regmap_update_bits(drv->apcc, APCC_MEM_ACC, desc->mem_acc_mask,
++	for (i = 0; i < desc->num_domains; i++)
++		if (drv->domains[i].ldo_on)
++			mask &= ~drv->domains[i].desc->mem_acc_mask;
 +
-+	*oloop = level <= tdesc->num_vadj ? tdesc->oloop_vadj[level - 1] : 0;
-+	*cloop = level <= tdesc->num_vadj ? tdesc->cloop_vadj[level - 1] : 0;
-+
-+	for (i = 0; i < tdesc->num_bin_vadj; i++) {
-+		const struct cprh_vadj *v = &tdesc->bin_vadj[i];
-+
-+		if (v->level == level && bin < 8 && (v->bins & BIT(bin))) {
-+			*oloop = v->oloop;
-+			*cloop = v->cloop;
-+		}
-+	}
-+}
-+
-+static void cprh_corner_vlimit(struct cpr_thread *thread, unsigned int level,
-+			       int *ceiling, int *floor, int *range)
++	regmap_update_bits(drv->apcc, APCC_MEM_ACC, mask,
+ 			   low ? desc->mem_acc_low : 0);
+ 	drv->mem_acc_low = low;
+ }
+ 
++static void cpr3_cpu_ldo_write(struct cpr3_cpu_drv *drv,
++			       struct cpr3_cpu_domain *dom, int uV)
 +{
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	u32 bin = thread->drv->speed_bin;
-+	unsigned int i;
++	int ret;
 +
-+	*ceiling = tdesc->ceiling_uV[level - 1];
-+	*floor = tdesc->floor_uV[level - 1];
-+	*range = tdesc->range_uV[level - 1];
++	if (uV == dom->ldo_uV)
++		return;
 +
-+	for (i = 0; i < tdesc->num_bin_vlimit; i++) {
-+		const struct cprh_vlimit *l = &tdesc->bin_vlimit[i];
-+
-+		if (l->level == level && bin < 8 && (l->bins & BIT(bin))) {
-+			*ceiling = l->ceiling;
-+			*floor = l->floor;
-+			*range = l->range;
-+		}
-+	}
-+}
-+
-+static const struct cprh_speed_bin *cprh_find_speed_bin(struct cpr_thread *thread)
-+{
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	u32 bin = thread->drv->speed_bin;
-+	unsigned int i;
-+
-+	for (i = 0; i < tdesc->num_speed_bins; i++)
-+		if (bin < 8 && (tdesc->speed_bins[i].bins & BIT(bin)))
-+			return &tdesc->speed_bins[i];
-+
-+	return NULL;
-+}
-+
-+static void cpr_write(struct cpr_thread *thread, u32 offset, u32 value)
-+{
-+	writel(value, thread->base + offset);
-+}
-+
-+static u32 cpr_read(struct cpr_thread *thread, u32 offset)
-+{
-+	return readl(thread->base + offset);
-+}
-+
-+static void
-+cpr_masked_write(struct cpr_thread *thread, u32 offset, u32 mask, u32 value)
-+{
-+	u32 val;
-+
-+	val = readl(thread->base + offset);
-+	val &= ~mask;
-+	val |= value & mask;
-+	writel(val, thread->base + offset);
-+}
-+
-+/**
-+ * cpr_configure() - Configure main HW parameters
-+ * @thread: Structure holding CPR thread-specific parameters
-+ *
-+ * This function configures the main CPR hardware parameters, such as
-+ * internal timers (and delays), sensor ownerships, activates and/or
-+ * deactivates cpr-threads and others, as one sequence for all of the
-+ * versions supported in this driver. By design, the function may
-+ * return a success earlier if the sequence for "a previous version"
-+ * has ended.
-+ *
-+ * Context: The CPR must be clocked before calling this function!
-+ *
-+ * Return: Zero for success or negative number on errors.
-+ */
-+static int cpr_configure(struct cpr_thread *thread)
-+{
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	struct cpr_drv *drv = thread->drv;
-+	const struct cpr_desc *desc = drv->desc;
-+	u32 val;
-+	int i;
-+
-+	/* Disable CPR */
-+	cpr_write(thread, CPR3_REG_CPR_CTL, 0);
-+
-+	/* Init and save gcnt */
-+	drv->gcnt = drv->ref_clk_khz * desc->gcnt_us / 1000;
-+
-+	/* Program the delay count for the timer */
-+	val = drv->ref_clk_khz * desc->timer_delay_us / 1000;
-+
-+	cpr_write(thread, CPR3_REG_CPR_TIMER_AUTO_CONT, val);
-+
-+	dev_dbg(drv->dev, "Timer count: %#0x (for %d us)\n", val,
-+		desc->timer_delay_us);
-+
-+	/* Program the control register */
-+	val = FIELD_PREP(CPR3_CPR_CTL_IDLE_CLOCKS, desc->idle_clocks) |
-+	      FIELD_PREP(CPR3_CPR_CTL_COUNT_MODE, desc->count_mode) |
-+	      FIELD_PREP(CPR3_CPR_CTL_COUNT_REPEAT, desc->count_repeat);
-+	cpr_write(thread, CPR3_REG_CPR_CTL, val);
-+
-+	/* Configure CPR default step quotients */
-+	val = FIELD_PREP(CPR3_CPR_STEP_QUOT_MIN, tdesc->step_quot_init_min) |
-+	      FIELD_PREP(CPR3_CPR_STEP_QUOT_MAX, tdesc->step_quot_init_max);
-+
-+	cpr_write(thread, CPR3_REG_CPR_STEP_QUOT, val);
-+
-+	/* Configure the CPR sensor ownership (always on thread 0) */
-+	for (i = tdesc->sensor_range_start; i < tdesc->sensor_range_end; i++)
-+		cpr_write(thread, CPR3_REG_SENSOR_OWNER(i), 0);
-+
-+	/* Program Consecutive Up & Down */
-+	val = FIELD_PREP(CPR3_THRESH_CONS_DOWN, desc->timer_cons_down) |
-+	      FIELD_PREP(CPR3_THRESH_CONS_UP, desc->timer_cons_up) |
-+	      FIELD_PREP(CPR3_THRESH_DOWN_THRESH, desc->down_threshold) |
-+	      FIELD_PREP(CPR3_THRESH_UP_THRESH, desc->up_threshold);
-+	cpr_write(thread, CPR3_REG_THRESH(tdesc->hw_tid), val);
-+
-+	/* Mask all ring oscillators for all threads initially */
-+	cpr_write(thread, CPR3_REG_RO_MASK(tdesc->hw_tid), CPR3_RO_MASK);
-+
-+	/* HW Closed-loop control */
-+	cpr_masked_write(thread, CPR4_REG_MARGIN_ADJ_CTL,
-+			 CPR4_MARGIN_ADJ_HW_CLOSED_LOOP_EN,
-+			 CPR4_MARGIN_ADJ_HW_CLOSED_LOOP_EN);
-+
-+	if (tdesc->hw_tid > 0)
-+		cpr_masked_write(thread, CPR4_REG_MISC,
-+				 CPR4_MISC_RESET_STEP_QUOT_LOOP_EN |
-+				 CPR4_MISC_THREAD_HAS_ALWAYS_VOTE_EN,
-+				 CPR4_MISC_RESET_STEP_QUOT_LOOP_EN |
-+				 CPR4_MISC_THREAD_HAS_ALWAYS_VOTE_EN);
-+	else if (desc->reset_step_quot_loop_en)
-+		cpr_masked_write(thread, CPR4_REG_MISC,
-+				 CPR4_MISC_RESET_STEP_QUOT_LOOP_EN,
-+				 CPR4_MISC_RESET_STEP_QUOT_LOOP_EN);
-+
-+	val = drv->vreg_step / 1000;
-+	cpr_masked_write(thread, CPR4_REG_MARGIN_ADJ_CTL,
-+			 CPR4_MARGIN_ADJ_PMIC_STEP_SIZE_MASK,
-+			 val << CPR4_MARGIN_ADJ_PMIC_STEP_SIZE_SHIFT);
-+
-+	cpr_masked_write(thread, CPR4_REG_SAW_ERROR_STEP_LIMIT,
-+			 CPR4_SAW_ERROR_STEP_LIMIT_DN_MASK,
-+			 desc->vreg_step_down_limit <<
-+			 CPR4_SAW_ERROR_STEP_LIMIT_DN_SHIFT);
-+
-+	cpr_masked_write(thread, CPR4_REG_SAW_ERROR_STEP_LIMIT,
-+			 CPR4_SAW_ERROR_STEP_LIMIT_UP_MASK,
-+			 desc->vreg_step_up_limit <<
-+			 CPR4_SAW_ERROR_STEP_LIMIT_UP_SHIFT);
-+
-+	cpr_masked_write(thread, CPR4_REG_MARGIN_ADJ_CTL,
-+			 CPR4_MARGIN_ADJ_PER_RO_KV_MARGIN_EN,
-+			 CPR4_MARGIN_ADJ_PER_RO_KV_MARGIN_EN);
-+
-+	if (tdesc->hw_tid > 0)
-+		cpr_masked_write(thread, CPR4_REG_CPR_TIMER_CLAMP,
-+				 CPR4_CPR_TIMER_CLAMP_THREAD_AGGREGATION_EN,
-+				 CPR4_CPR_TIMER_CLAMP_THREAD_AGGREGATION_EN);
-+
-+	/* Settling timer to account for one VDD supply step */
-+	if (desc->vdd_settle_time_us > 0) {
-+		u32 m = CPR4_MARGIN_TEMP_CORE_TIMERS_SETTLE_VOLTAGE_COUNT_MASK;
-+		u32 s = CPR4_MARGIN_TEMP_CORE_TIMERS_SETTLE_VOLTAGE_COUNT_SHFT;
-+
-+		cpr_masked_write(thread, CPR4_REG_MARGIN_TEMP_CORE_TIMERS,
-+				 m, desc->vdd_settle_time_us << s);
++	ret = regulator_set_voltage(dom->ldo, uV, INT_MAX);
++	if (ret) {
++		dev_err_ratelimited(drv->dev, "%s: failed to set the LDO to %d uV: %d\n",
++				    dom->pd.name, uV, ret);
++		return;
 +	}
 +
-+	/* Settling timer to account for one corner-switch request */
-+	if (desc->corner_settle_time_us > 0)
-+		cpr_masked_write(thread, drv->reg_ctl,
-+				 CPRH_CTL_MODE_SWITCH_DELAY_MASK,
-+				 desc->corner_settle_time_us <<
-+				 CPRH_CTL_MODE_SWITCH_DELAY_SHIFT);
-+
-+	/* Base voltage and multiplier values for CPRh internal calculations */
-+	cpr_masked_write(thread, drv->reg_ctl,
-+			 CPRH_CTL_BASE_VOLTAGE_MASK,
-+			 (DIV_ROUND_UP(desc->cpr_base_voltage,
-+				       drv->vreg_step) <<
-+			  CPRH_CTL_BASE_VOLTAGE_SHIFT));
-+
-+	cpr_masked_write(thread, drv->reg_ctl,
-+			 CPRH_CTL_VOLTAGE_MULTIPLIER_MASK,
-+			 DIV_ROUND_UP(drv->vreg_step, 1000) <<
-+			 CPRH_CTL_VOLTAGE_MULTIPLIER_SHIFT);
-+
-+	return 0;
++	dom->ldo_uV = uV;
 +}
 +
-+static int cprh_dummy_set_performance_state(struct generic_pm_domain *domain,
-+					    unsigned int state)
++static void cpr3_cpu_ldo_move(struct cpr3_cpu_drv *drv,
++			      struct cpr3_cpu_domain *dom, int uV)
 +{
-+	return 0;
-+}
++	const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
++	int acc = drv->desc->mem_acc_threshold_uV;
 +
-+/**
-+ * cpr_fuse_corner_init() - Calculate fuse corner table
-+ * @thread: Structure holding CPR thread-specific parameters
-+ *
-+ * This function populates the fuse corners table by reading the
-+ * values from the fuses and adjusting them with a fixed per-corner
-+ * offset.
-+ *
-+ * Return: Zero for success, negative number on error
-+ */
-+static int cpr_fuse_corner_init(struct cpr_thread *thread)
-+{
-+	struct cpr_drv *drv = thread->drv;
-+	const struct cpr_thread_desc *desc = thread->desc;
-+	const struct cpr_fuse *cpr_fuse = thread->cpr_fuses;
-+	struct fuse_corner_data *fdata;
-+	struct fuse_corner *fuse, *prev_fuse, *end;
-+	int i, ret;
-+
-+	/* Populate fuse_corner members */
-+	fuse = thread->fuse_corners;
-+	prev_fuse = &fuse[0];
-+	end = &fuse[desc->num_fuse_corners - 1];
-+	fdata = desc->fuse_corner_data;
-+
-+	for (i = 0; fuse <= end; fuse++, cpr_fuse++, i++, fdata++) {
-+		struct fuse_corner_data fd = *fdata;
-+
-+		if (thread->speed_bin->ref_uV[i])
-+			fd.ref_uV = thread->speed_bin->ref_uV[i];
-+
-+		ret = cpr_populate_fuse_common(drv->dev, &fd, cpr_fuse,
-+					       fuse, drv->vreg_step,
-+					       desc->init_voltage_width,
-+					       desc->init_voltage_step);
-+		if (ret)
-+			return ret;
-+
-+		fuse->max_freq = (u64)thread->speed_bin->fmax_khz[i] * HZ_PER_KHZ;
-+
-+		if (fuse->uV < prev_fuse->uV)
-+			fuse->uV = prev_fuse->uV;
-+		if (fuse->fused_uV < prev_fuse->fused_uV)
-+			fuse->fused_uV = prev_fuse->fused_uV;
-+		thread->fused_quots[i] = fuse->quot;
-+		prev_fuse = fuse;
-+		dev_dbg(drv->dev, "fuse corner %d: [%d %d %d] RO%u quot %d\n",
-+			i, fuse->min_uV, fuse->uV, fuse->max_uV,
-+			fuse->ring_osc_idx, fuse->quot);
-+
-+		/* Check if constraints are valid */
-+		if (fuse->uV < fuse->min_uV || fuse->uV > fuse->max_uV) {
-+			dev_err(drv->dev, "fuse corner %d: Bad voltage range.\n", i);
-+			return -EINVAL;
-+		}
++	if (acc && dom->ldo_acc_low != (uV < acc)) {
++		cpr3_cpu_ldo_write(drv, dom, acc);
++		regmap_update_bits(drv->apcc, APCC_MEM_ACC, ddesc->mem_acc_mask,
++				   uV < acc ? ddesc->mem_acc_low : 0);
++		dom->ldo_acc_low = uV < acc;
 +	}
++
++	cpr3_cpu_ldo_write(drv, dom, uV);
++}
++
++static int cpr3_cpu_ldo_set_mode(struct cpr3_cpu_drv *drv,
++				 struct cpr3_cpu_domain *dom, bool ldo)
++{
++	int ret;
++
++	ret = regulator_allow_bypass(dom->ldo, !ldo);
++	if (ret) {
++		dev_err(drv->dev, "%s: failed to switch to %s: %d\n",
++			dom->pd.name, ldo ? "LDO" : "BHS", ret);
++		return ret;
++	}
++
++	dom->ldo_on = ldo;
 +
 +	return 0;
 +}
 +
 +/*
-+ * cprh_corner_adjust_opps() - Set voltage on each CPU OPP table entry
-+ *
-+ * The OSM driver programs the corner voltages into the OSM as well.
-+ *
-+ * Return: Zero for success, negative number for error.
++ * The LDO output starts from the rail minus the headroom, which is above the
++ * memory accelerator threshold, and the cluster memories keep the settings
++ * of the rail until the output moves.
 + */
-+static int cprh_corner_adjust_opps(struct cpr_thread *thread)
++static int cpr3_cpu_ldo_enter(struct cpr3_cpu_drv *drv,
++			      struct cpr3_cpu_domain *dom, int rail_uV)
 +{
-+	struct corner *corner = thread->corners;
-+	struct cpr_drv *drv = thread->drv;
-+	int i, ret;
++	const struct cpr3_cpu_ldo_desc *ldo = &drv->desc->ldo;
 +
-+	for (i = 0; i < thread->num_corners; i++) {
-+		struct dev_pm_opp *opp;
++	dom->ldo_acc_low = drv->mem_acc_low;
++	cpr3_cpu_ldo_write(drv, dom, min(rail_uV - dom->desc->ldo_min_headroom_uV,
++					 ldo->max_uV));
 +
-+		/*
-+		 * The consumer only holds the operating points of its speed
-+		 * bin, while the corners describe every bin, so a corner
-+		 * which no operating point requires is unused on this part.
-+		 */
-+		opp = dev_pm_opp_find_freq_exact(thread->attached_cpu_dev,
-+						 corner[i].freq, true);
-+		if (IS_ERR(opp)) {
-+			dev_dbg(drv->dev, "corner %d (%llu Hz) is unused\n",
-+				i, corner[i].freq);
++	return cpr3_cpu_ldo_set_mode(drv, dom, true);
++}
++
++static int cpr3_cpu_ldo_exit(struct cpr3_cpu_drv *drv,
++			     struct cpr3_cpu_domain *dom, int rail_uV)
++{
++	const struct cpr3_cpu_ldo_desc *ldo = &drv->desc->ldo;
++
++	cpr3_cpu_ldo_move(drv, dom, min(rail_uV - dom->desc->ldo_min_headroom_uV,
++					ldo->max_uV));
++
++	return cpr3_cpu_ldo_set_mode(drv, dom, false);
++}
++
++/*
++ * A cluster runs from its LDO at the open-loop voltage of its corner when
++ * the rail is high enough above it. The rail must also be at the array power
++ * mux threshold or above: the LDO can then always be parked at the memory
++ * accelerator threshold to switch the cluster memories, and its headroom
++ * only depends on the CPU rail. The transitions happen at @now_uV, the rail
++ * voltage before a decrease and after an increase to @new_uV.
++ */
++static int cpr3_cpu_ldo_update(struct cpr3_cpu_drv *drv, int new_uV,
++			       int now_uV)
++{
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	const struct cpr3_cpu_ldo_desc *ldo = &desc->ldo;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < desc->num_domains; i++) {
++		struct cpr3_cpu_domain *dom = &drv->domains[i];
++		struct cpr3_cpu_corner *c = dom->corner;
++		bool allowed;
++
++		if (!dom->ldo)
 +			continue;
-+		}
-+		dev_pm_opp_put(opp);
 +
-+		ret = dev_pm_opp_adjust_voltage(thread->attached_cpu_dev,
-+						corner[i].freq,
-+						corner[i].uV,
-+						corner[i].min_uV,
-+						corner[i].max_uV);
-+		if (ret)
-+			return ret;
-+
-+		dev_dbg(drv->dev, "OPP voltage adjusted for %llu Hz, %d uV\n",
-+			corner[i].freq, corner[i].uV);
-+	}
-+
-+	return 0;
-+}
-+
-+static int cprh_ro_factor(const struct cpr_thread_desc *tdesc,
-+			  unsigned int fnum, unsigned int ro)
-+{
-+	int sf_idx = tdesc->ro_scaling_factor_common ? 0 : fnum;
-+
-+	return tdesc->ro_scaling_factor[sf_idx][ro];
-+}
-+
-+/*
-+ * Each fuse corner above the lowest one spans a quotient range: it ends at
-+ * the fused quotient and starts at the top of the fuse corner below when both
-+ * use the same RO, or at the fused quotient minus the fused offset otherwise.
-+ * The closed-loop adjustment of each end is the one of its own fuse corner.
-+ */
-+static int cprh_fuse_corner_quots(struct cpr_thread *thread,
-+				  int *quot_low, int *quot_high)
-+{
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	struct fuse_corner *fuse = thread->fuse_corners;
-+	struct cpr_drv *drv = thread->drv;
-+	int i, ro_fac, ret;
-+	u32 offset;
-+
-+	ro_fac = cprh_ro_factor(tdesc, 0, fuse[0].ring_osc_idx);
-+	quot_low[0] = thread->fused_quots[0] +
-+		cpr_quot_adjustment(ro_fac,
-+				    tdesc->fuse_corner_data[0].volt_cloop_adjust);
-+	quot_high[0] = quot_low[0];
-+
-+	for (i = 1; i < tdesc->num_fuse_corners; i++) {
-+		const char *name = thread->cpr_fuses[i].quotient_offset;
-+
-+		quot_high[i] = thread->fused_quots[i];
-+		if (fuse[i].ring_osc_idx == fuse[i - 1].ring_osc_idx) {
-+			quot_low[i] = quot_high[i - 1];
-+		} else {
-+			if (!name)
-+				return -EINVAL;
-+
-+			ret = cpr_read_quot_offset(drv->dev, name,
-+						   &tdesc->fuse_corner_data[i],
-+						   &offset);
-+			if (ret)
-+				return ret;
-+
-+			quot_low[i] = quot_high[i] - offset;
-+		}
-+		quot_high[i] = max(quot_high[i], quot_low[i]);
-+	}
-+
-+	for (i = 1; i < tdesc->num_fuse_corners; i++) {
-+		ro_fac = cprh_ro_factor(tdesc, i, fuse[i].ring_osc_idx);
-+		quot_high[i] += cpr_quot_adjustment(ro_fac,
-+						    tdesc->fuse_corner_data[i].volt_cloop_adjust);
-+
-+		if (fuse[i].ring_osc_idx == fuse[i - 1].ring_osc_idx)
-+			quot_low[i] = quot_high[i - 1];
-+		else
-+			quot_low[i] += cpr_quot_adjustment(ro_fac,
-+				tdesc->fuse_corner_data[i - 1].volt_cloop_adjust);
-+
-+		quot_high[i] = max(quot_high[i], quot_low[i]);
-+	}
-+
-+	for (i = 0; i < tdesc->num_fuse_corners; i++) {
-+		fuse[i].quot = quot_high[i];
-+		dev_dbg(drv->dev, "fuse corner %d: RO%u quot %d..%d\n", i,
-+			fuse[i].ring_osc_idx, quot_low[i], quot_high[i]);
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * cprh_corner_init() - Calculate and set-up corners for the CPR HW
-+ * @thread: Structure holding CPR thread-specific parameters
-+ *
-+ * This function calculates all the corner parameters by comparing
-+ * and interpolating the values read from the various set-points
-+ * read from the fuses (also called "fuse corners") to generate and
-+ * program to the CPR a lookup table that describes each voltage
-+ * step, mapped to a performance level (or corner number).
-+ *
-+ * It also programs other essential parameters on the CPR and enables
-+ * the internal interface between the Operating State Manager (OSM) and
-+ * the CPRh in order to achieve CPU DVFS.
-+ *
-+ * Return: Zero for success, negative number on error
-+ */
-+static int cprh_corner_init(struct cpr_thread *thread)
-+{
-+	struct cpr_drv *drv = thread->drv;
-+	const struct cpr_desc *desc = drv->desc;
-+	const struct cpr_thread_desc *tdesc = thread->desc;
-+	int i, ret, total_corners, extra_corners, level;
-+	int prev_uV = 0, prev_quot = 0;
-+	unsigned int fnum;
-+	struct fuse_corner *fuse, *prev_fuse;
-+	struct corner *corner, *prev_corner, *end;
-+	struct corner_data *cdata;
-+	struct dev_pm_opp *opp;
-+	u32 ring_osc_mask = CPR3_RO_MASK, base_quot[CPR3_RO_COUNT];
-+	u64 freq;
-+
-+	int *quot_low __free(kfree) = kcalloc(tdesc->num_fuse_corners,
-+					      sizeof(*quot_low), GFP_KERNEL);
-+	int *quot_high __free(kfree) = kcalloc(tdesc->num_fuse_corners,
-+					       sizeof(*quot_high), GFP_KERNEL);
-+
-+	if (!quot_low || !quot_high)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < CPR3_RO_COUNT; i++)
-+		base_quot[i] = U32_MAX;
-+
-+	corner = thread->corners;
-+	prev_corner = &thread->corners[0];
-+	end = &corner[thread->num_corners - 1];
-+
-+	cdata = devm_kcalloc(drv->dev, thread->num_corners + drv->extra_corners,
-+			     sizeof(struct corner_data), GFP_KERNEL);
-+	if (!cdata)
-+		return -ENOMEM;
-+
-+	for (level = 1; level <= thread->num_corners; level++) {
-+		opp = dev_pm_opp_find_level_exact(&thread->pd.dev, level);
-+		if (IS_ERR(opp))
-+			return -EINVAL;
-+
-+		freq = cpr_get_opp_hz_for_req(opp, thread->attached_cpu_dev);
-+		if (!freq) {
-+			thread->num_corners = max(level - 1, 0);
-+			end = &thread->corners[thread->num_corners - 1];
-+			dev_pm_opp_put(opp);
-+			break;
-+		}
-+
-+		if (level > tdesc->num_levels) {
-+			dev_err(drv->dev, "no fuse corner for level %d\n", level);
-+			dev_pm_opp_put(opp);
-+			return -EINVAL;
-+		}
-+		fnum = tdesc->level_fuse_corner[level - 1];
-+
-+		cprh_corner_vadj(thread, level, &cdata[level - 1].oloop_vadj,
-+				 &cdata[level - 1].cloop_vadj);
-+
-+		cdata[level - 1].fuse_corner = fnum;
-+		cdata[level - 1].freq = freq;
-+
-+		dev_dbg(drv->dev, "freq: %llu level: %u fuse level: %u\n",
-+			freq, dev_pm_opp_get_level(opp) - 1, fnum);
-+		dev_pm_opp_put(opp);
-+
-+		/*
-+		 * Make sure that the frequencies in the table are in ascending
-+		 * order, as this is critical for the algorithm to work.
-+		 */
-+		if (level > 1 && cdata[level - 2].freq > freq) {
-+			dev_err(drv->dev, "Frequency table not in ascending order.\n");
-+			return -EINVAL;
-+		}
-+	}
-+
-+	if (thread->num_corners < 2) {
-+		dev_err(drv->dev, "need at least 2 OPPs to use CPR\n");
-+		return -EINVAL;
-+	}
-+
-+	ret = cprh_fuse_corner_quots(thread, quot_low, quot_high);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Interpolate the open-loop voltage and the target quotient of each
-+	 * corner between the fmax corners of its fuse corner and the one
-+	 * below, then apply the per-corner adjustments and limits.
-+	 */
-+	for (i = 0; corner <= end; corner++, i++) {
-+		int uV, quot, ro_fac, ceiling, floor, range;
-+		int step = drv->vreg_step;
-+
-+		fnum = cdata[i].fuse_corner;
-+		fuse = &thread->fuse_corners[fnum];
-+		ring_osc_mask &= (u16)(~BIT(fuse->ring_osc_idx));
-+
-+		corner->fuse_corner = fuse;
-+		corner->freq = cdata[i].freq;
-+
-+		if (fnum) {
-+			prev_fuse = fuse - 1;
-+			uV = cpr_interpolate_linear(prev_fuse->max_freq,
-+						    prev_fuse->fused_uV,
-+						    fuse->max_freq, fuse->fused_uV,
-+						    corner->freq);
-+			quot = cpr_interpolate_linear(prev_fuse->max_freq,
-+						      quot_low[fnum],
-+						      fuse->max_freq, quot_high[fnum],
-+						      corner->freq);
-+		} else {
-+			uV = fuse->fused_uV;
-+			quot = quot_high[0];
-+		}
-+
-+		ro_fac = cprh_ro_factor(tdesc, fnum, fuse->ring_osc_idx);
-+		quot += cpr_quot_adjustment(ro_fac, cdata[i].cloop_vadj);
-+		if (i && prev_corner->fuse_corner->ring_osc_idx ==
-+			 fuse->ring_osc_idx)
-+			quot = max(quot, prev_quot);
-+		if (quot <= 0)
-+			return -EINVAL;
-+
-+		corner->quot_adjust = fuse->quot - quot;
-+		base_quot[fuse->ring_osc_idx] =
-+			min_t(u32, base_quot[fuse->ring_osc_idx], quot);
-+
-+		uV += cdata[i].oloop_vadj;
-+		if (i)
-+			uV = max(uV, prev_uV);
-+		prev_uV = uV;
-+		prev_quot = quot;
-+
-+		cprh_corner_vlimit(thread, i + 1, &ceiling, &floor, &range);
-+		corner->max_uV = roundup(ceiling, step);
-+		corner->min_uV = roundup(floor, step);
-+		corner->uV = clamp(roundup(uV, step), corner->min_uV,
-+				   corner->max_uV);
-+
-+		/*
-+		 * Adjust per-corner floor and ceiling voltages so that
-+		 * they do not overlap the memory Array Power Mux (APM)
-+		 * nor the Memory Accelerator (MEM-ACC) threshold voltages.
-+		 */
-+		if (desc->apm_threshold)
-+			cpr_restrict_corner(corner, desc->apm_threshold,
-+					    desc->apm_hysteresis,
-+					    drv->vreg_step);
-+		if (desc->mem_acc_threshold)
-+			cpr_restrict_corner(corner, desc->mem_acc_threshold,
-+					    0, drv->vreg_step);
-+
-+		/* The open-loop voltage is the ceiling */
-+		corner->max_uV = corner->uV;
-+
-+		corner->min_uV = max(corner->min_uV,
-+				     roundup(corner->max_uV - range, step));
-+		if (i)
-+			corner->min_uV = max(corner->min_uV,
-+					     prev_corner->min_uV);
-+		corner->uV = max(corner->uV, corner->min_uV);
-+		corner->max_uV = max(corner->max_uV, corner->min_uV);
-+
-+		prev_corner = corner;
-+		dev_dbg(drv->dev, "corner %d: [%d %d %d] RO%u quot %d\n", i,
-+			corner->min_uV, corner->uV, corner->max_uV,
-+			fuse->ring_osc_idx, quot);
-+	}
-+
-+	/*
-+	 * Partially binned parts are only qualified at the highest corner:
-+	 * every corner keeps its frequency but runs with its parameters.
-+	 */
-+	if (drv->force_highest_corner) {
-+		struct corner *top = &thread->corners[thread->num_corners - 1];
-+
-+		for (corner = thread->corners; corner < top; corner++) {
-+			u64 freq = corner->freq;
-+
-+			*corner = *top;
-+			corner->freq = freq;
-+		}
-+	}
-+
-+	/* If the OPPs can't be adjusted, programming the CPRh is useless */
-+	ret = cprh_corner_adjust_opps(thread);
-+	if (ret) {
-+		dev_err(drv->dev, "Cannot adjust CPU OPP voltages: %d\n", ret);
-+		return ret;
-+	}
-+
-+	total_corners = thread->num_corners;
-+	extra_corners = drv->extra_corners;
-+
-+	/* If the APM extra corner exists, add it now. */
-+	if (desc->apm_crossover && desc->apm_threshold && extra_corners) {
-+		/* Program the APM crossover corner on the CPR-Hardened */
-+		thread->corners[total_corners].uV = desc->apm_crossover;
-+		thread->corners[total_corners].min_uV = desc->apm_crossover;
-+		thread->corners[total_corners].max_uV = desc->apm_crossover;
-+		thread->corners[total_corners].is_open_loop = true;
-+
-+		/* Only the threshold is exported, the crossover stays here */
-+		thread->ext_data.apm_threshold_uV = desc->apm_threshold;
-+
-+		dev_dbg(drv->dev, "corner %d (APM): [%d %d %d] Open-Loop\n",
-+			total_corners, desc->apm_crossover,
-+			desc->apm_crossover, desc->apm_crossover);
-+
-+		total_corners++;
-+		extra_corners--;
-+	}
-+
-+	if (desc->mem_acc_threshold && extra_corners) {
-+		/* Program the Memory Accelerator threshold corner to CPRh */
-+		thread->corners[total_corners].uV = desc->mem_acc_threshold;
-+		thread->corners[total_corners].min_uV = desc->mem_acc_threshold;
-+		thread->corners[total_corners].max_uV = desc->mem_acc_threshold;
-+		thread->corners[total_corners].is_open_loop = true;
-+
-+		thread->ext_data.mem_acc_threshold_uV = desc->mem_acc_threshold;
-+
-+		dev_dbg(drv->dev, "corner %d (MEMACC): [%d %d %d] Open-Loop\n",
-+			total_corners, desc->mem_acc_threshold,
-+			desc->mem_acc_threshold, desc->mem_acc_threshold);
-+
-+		total_corners++;
-+		extra_corners--;
-+	}
-+
-+	/* A table with an unfilled crossover corner hangs the CPUs */
-+	if (unlikely(extra_corners)) {
-+		dev_err(drv->dev, "APM/MEM-ACC corners: bad parameters.\n");
-+		return -EINVAL;
-+	}
-+	/* Reassign extra_corners, as we have to exclude delta_quot for them */
-+	extra_corners = drv->extra_corners;
-+
-+	/* Disable the interface between OSM and CPRh */
-+	cpr_masked_write(thread, drv->reg_ctl,
-+			 CPRH_CTL_OSM_ENABLED, 0);
-+
-+	/* Program the GCNT before unmasking ring oscillator(s) */
-+	for (i = 0; i < CPR3_RO_COUNT; i++) {
-+		if (!(ring_osc_mask & BIT(i))) {
-+			cpr_write(thread, CPR3_REG_GCNT(i), drv->gcnt);
-+			dev_vdbg(drv->dev, "RO%d gcnt=%d\n", i, drv->gcnt);
-+		}
-+	}
-+
-+	/* The ROs must be unmasked before the rest of the configuration */
-+	dev_dbg(drv->dev, "Unmasking ring oscillators with mask 0x%x\n", ring_osc_mask);
-+	cpr_write(thread, CPR3_REG_RO_MASK(tdesc->hw_tid), ring_osc_mask);
-+
-+	/* Each RO counts from the lowest target quotient of its corners */
-+	for (i = 0; i < CPR3_RO_COUNT; i++) {
-+		u32 tgt_quot_reg = CPR3_REG_TARGET_QUOT(tdesc->hw_tid, i);
-+		u32 tgt_quot_val = 0;
-+
-+		if (!(ring_osc_mask & BIT(i)))
-+			tgt_quot_val = base_quot[i];
-+
-+		cpr_write(thread, tgt_quot_reg, tgt_quot_val);
-+		dev_vdbg(drv->dev, "Programmed min quotient %u for Ring Oscillator %d\n",
-+			 tgt_quot_val, tgt_quot_reg);
-+	}
-+
-+	for (i = 0; i < total_corners; i++) {
-+		int volt_oloop_steps, volt_floor_steps, delta_quot_steps;
-+		int ring_osc;
-+		u32 val;
-+
-+		val = thread->corners[i].uV - desc->cpr_base_voltage;
-+		volt_oloop_steps = DIV_ROUND_UP(val, drv->vreg_step);
-+
-+		val = thread->corners[i].min_uV - desc->cpr_base_voltage;
-+		volt_floor_steps = DIV_ROUND_UP(val, drv->vreg_step);
-+
-+		/*
-+		 * If we are accessing corners that are not used as
-+		 * an active DCVS set-point, then always select RO 0
-+		 * and zero out the delta quotient.
-+		 */
-+		if (i >= thread->num_corners) {
-+			ring_osc = 0;
-+			delta_quot_steps = 0;
-+		} else {
-+			fuse = thread->corners[i].fuse_corner;
-+			ring_osc = fuse->ring_osc_idx;
-+			val = fuse->quot - thread->corners[i].quot_adjust;
-+			val -= base_quot[ring_osc];
-+			delta_quot_steps = DIV_ROUND_UP(val,
-+							CPRH_DELTA_QUOT_STEP_FACTOR);
-+		}
-+
-+		if (volt_oloop_steps > CPRH_CORNER_INIT_VOLTAGE_MAX_VALUE  ||
-+		    volt_floor_steps > CPRH_CORNER_FLOOR_VOLTAGE_MAX_VALUE ||
-+		    delta_quot_steps > CPRH_CORNER_QUOT_DELTA_MAX_VALUE) {
-+			dev_err(drv->dev, "Invalid cfg: oloop=%d, floor=%d, delta=%d\n",
-+				volt_oloop_steps, volt_floor_steps,
-+				delta_quot_steps);
-+			return -EINVAL;
-+		}
-+
-+		/* Set number of open-loop steps */
-+		val = FIELD_PREP(CPRH_CORNER_INIT_VOLTAGE_MASK, volt_oloop_steps);
-+
-+		/* Set number of floor voltage steps */
-+		val |= FIELD_PREP(CPRH_CORNER_FLOOR_VOLTAGE_MASK, volt_floor_steps);
-+
-+		/* Set number of target quotient delta steps */
-+		val |= FIELD_PREP(CPRH_CORNER_QUOT_DELTA_MASK, delta_quot_steps);
-+
-+		/* Select ring oscillator for this corner */
-+		val |= FIELD_PREP(CPRH_CORNER_RO_SEL_MASK, ring_osc);
-+
-+		/* Open loop corner is usually APM/ACC crossover */
-+		if (thread->corners[i].is_open_loop) {
-+			dev_dbg(drv->dev, "Disabling Closed-Loop on corner %d\n", i);
-+			val |= CPRH_CORNER_CPR_CL_DISABLE;
-+		}
-+		cpr_write(thread, CPRH_REG_CORNER(drv, tdesc->hw_tid, i), val);
-+
-+		dev_dbg(drv->dev, "steps [%d]: open-loop %d, floor %d, delta_quot %d\n",
-+			i, volt_oloop_steps, volt_floor_steps,
-+			delta_quot_steps);
-+	}
-+
-+	/* Start the loop */
-+	cpr_masked_write(thread, CPR3_REG_CPR_CTL,
-+			 CPR3_CPR_CTL_LOOP_EN,
-+			 CPR3_CPR_CTL_LOOP_EN);
-+
-+	/* Hand the controller over to the OSM */
-+	cpr_masked_write(thread, drv->reg_ctl,
-+			 CPRH_CTL_OSM_ENABLED,
-+			 CPRH_CTL_OSM_ENABLED);
-+
-+	/* On success, free cdata manually */
-+	devm_kfree(drv->dev, cdata);
-+
-+	return 0;
-+}
-+
-+/**
-+ * cprh_init_parameters() - Initialize CPR global parameters
-+ * @drv: Main driver structure
-+ *
-+ * Initial "integrity" checks and setup for the thread-independent parameters.
-+ *
-+ * Return: Zero for success, negative number on error
-+ */
-+static int cprh_init_parameters(struct cpr_drv *drv)
-+{
-+	const struct cpr_desc *desc = drv->desc;
-+	struct clk *clk;
-+
-+	clk = devm_clk_get_enabled(drv->dev, NULL);
-+	if (IS_ERR(clk)) {
-+		dev_err(drv->dev, "Couldn't get the reference clock: %ld\n", PTR_ERR(clk));
-+		return PTR_ERR(clk);
-+	}
-+
-+	drv->ref_clk_khz = clk_get_rate(clk) / 1000;
-+
-+	/* All the controllers of a domain have the same version */
-+	drv->cpr_hw_rev = cpr_read(&drv->threads[0], CPR3_REG_CPR_VERSION);
-+	dev_dbg(drv->dev, "CPR hardware revision: 0x%x\n", drv->cpr_hw_rev);
-+
-+	if (drv->cpr_hw_rev >= CPRH_CPR_VERSION_4P5) {
-+		drv->reg_corner = 0x3500;
-+		drv->reg_corner_tid = 0xa0;
-+		drv->reg_ctl = 0x3a80;
-+		drv->reg_status = 0x3a84;
-+	} else {
-+		drv->reg_corner = 0x3a00;
-+		drv->reg_corner_tid = 0;
-+		drv->reg_ctl = 0x3aa0;
-+		drv->reg_status = 0x3aa4;
-+	}
-+
-+	dev_dbg(drv->dev, "up threshold = %u, down threshold = %u\n",
-+		desc->up_threshold, desc->down_threshold);
-+
-+	return 0;
-+}
-+
-+static const int msm8998_gold_scaling_factor[][CPR3_RO_COUNT] = {
-+	[0] = {
-+		2857, 3057, 2828, 2952, 2699, 2798, 2446, 2631,
-+		2629, 2578, 2244, 3344, 3289, 3137, 3164, 2655
-+	},
-+	[1] = {
-+		2857, 3057, 2828, 2952, 2699, 2798, 2446, 2631,
-+		2629, 2578, 2244, 3344, 3289, 3137, 3164, 2655
-+	},
-+	[2] = {
-+		2603, 2755, 2676, 2777, 2573, 2685, 2465, 2610,
-+		2312, 2423, 2243, 3104, 3022, 3036, 2740, 2303
-+	},
-+	[3] = {
-+		1901, 2016, 2096, 2228, 2034, 2161, 2077, 2188,
-+		1565, 1870, 1925, 2235, 2205, 2413, 1762, 1478
-+	}
-+};
-+
-+static const int msm8998_silver_scaling_factor[][CPR3_RO_COUNT] = {
-+	[0] = {
-+		2595, 2794, 2577, 2762, 2471, 2674, 2199, 2553,
-+		3189, 3255, 3192, 2962, 3054, 2982, 2042, 2945
-+	},
-+	[1] = {
-+		2595, 2794, 2577, 2762, 2471, 2674, 2199, 2553,
-+		3189, 3255, 3192, 2962, 3054, 2982, 2042, 2945
-+	},
-+	[2] = {
-+		2391, 2550, 2483, 2638, 2382, 2564, 2259, 2555,
-+		2766, 3041, 2988, 2935, 2873, 2688, 2013, 2784
-+	},
-+	[3] = {
-+		2066, 2153, 2300, 2434, 2220, 2386, 2288, 2465,
-+		2028, 2511, 2487, 2734, 2554, 2117, 1892, 2377
-+	}
-+};
-+
-+static const int msm8998_gold_oloop_vadj[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0,
-+	0, 0, 0, -8000, -12000, -12000, -12000, -12000,
-+	-12000, -12000, -16000, -16000, -20000, -16000, -16000, -16000,
-+	-12000, -28000, -28000, -28000, -28000, -28000, -28000, -28000,
-+};
-+
-+static const int msm8998_gold_cloop_vadj[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0,
-+	0, 0, 0, -10000, -10000, -11000, -12000, -12000,
-+	-13000, -14000, -14000, -15000, -16000, -16000, -17000, -15000,
-+	-13000, -26000, -26000, -27000, -27000, -28000, -28000, -28000,
-+};
-+
-+static const struct cprh_vadj msm8998_gold_bin_vadj[] = {
-+	{ .bins = BIT(1), .level = 24, .oloop = -16000, .cloop = -16000 },
-+	{ .bins = BIT(1), .level = 25, .oloop = -16000, .cloop = -15000 },
-+	{ .bins = BIT(2) | BIT(3), .level = 25, .oloop = -12000, .cloop = -14000 },
-+	{ .bins = BIT(1), .level = 26, .oloop = -28000, .cloop = -28000 },
-+	{ .bins = BIT(2), .level = 26, .oloop = -28000, .cloop = -27000 },
-+	{ .bins = BIT(2) | BIT(3), .level = 27, .oloop = -28000, .cloop = -27000 },
-+	{ .bins = BIT(2), .level = 28, .oloop = -28000, .cloop = -28000 },
-+	{ .bins = BIT(2) | BIT(3), .level = 29, .oloop = -28000, .cloop = -28000 },
-+};
-+
-+static const int msm8998_silver_oloop_vadj[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0,
-+	0, 0, 0, -12000, -12000, -12000, -12000, -12000,
-+	-16000, -16000, -20000, -24000, -28000, -28000,
-+};
-+
-+static const int msm8998_silver_cloop_vadj[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0,
-+	0, 0, 0, -10000, -11000, -12000, -13000, -14000,
-+	-14000, -15000, -21000, -24000, -26000, -28000,
-+};
-+
-+static const u8 msm8998_gold_level_fuse_corner[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2,
-+	2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-+};
-+
-+static const int msm8998_gold_ceiling_uV[] = {
-+	828000, 828000, 828000, 828000, 828000, 828000, 828000, 828000,
-+	828000, 828000, 828000, 828000, 900000, 900000, 900000, 900000,
-+	900000, 900000, 900000, 900000, 952000, 952000, 952000, 1136000,
-+	1136000, 1136000, 1136000, 1136000, 1136000, 1136000, 1136000, 1136000,
-+};
-+
-+static const int msm8998_gold_floor_uV[] = {
-+	568000, 568000, 568000, 568000, 568000, 568000, 568000, 568000,
-+	568000, 568000, 568000, 568000, 632000, 632000, 632000, 632000,
-+	632000, 632000, 632000, 632000, 712000, 712000, 712000, 772000,
-+	772000, 772000, 772000, 772000, 772000, 772000, 772000, 772000,
-+};
-+
-+static const int msm8998_gold_range_uV[] = {
-+	32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
-+	32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
-+	32000, 32000, 32000, 32000, 40000, 40000, 40000, 40000,
-+	40000, 40000, 40000, 40000, 40000, 40000, 40000, 40000,
-+};
-+
-+static const struct cprh_speed_bin msm8998_gold_speed_bins[] = {
-+	{ .bins = BIT(0), .fmax_khz = { 806400, 1132800, 1728000, 2496000 } },
-+	{ .bins = BIT(1), .fmax_khz = { 806400, 1132800, 1728000, 2208000 } },
-+	{ .bins = BIT(2), .fmax_khz = { 806400, 1132800, 1728000, 2361600 } },
-+	{ .bins = BIT(3), .fmax_khz = { 806400, 1132800, 1728000, 2457600 } },
-+};
-+
-+static const struct cpr_thread_desc msm8998_thread_gold = {
-+	.level_fuse_corner = msm8998_gold_level_fuse_corner,
-+	.num_levels = ARRAY_SIZE(msm8998_gold_level_fuse_corner),
-+	.ceiling_uV = msm8998_gold_ceiling_uV,
-+	.floor_uV = msm8998_gold_floor_uV,
-+	.range_uV = msm8998_gold_range_uV,
-+	.speed_bins = msm8998_gold_speed_bins,
-+	.num_speed_bins = ARRAY_SIZE(msm8998_gold_speed_bins),
-+	.controller_id = 1,
-+	.oloop_vadj = msm8998_gold_oloop_vadj,
-+	.cloop_vadj = msm8998_gold_cloop_vadj,
-+	.num_vadj = ARRAY_SIZE(msm8998_gold_oloop_vadj),
-+	.bin_vadj = msm8998_gold_bin_vadj,
-+	.num_bin_vadj = ARRAY_SIZE(msm8998_gold_bin_vadj),
-+	.hw_tid = 0,
-+	.ro_scaling_factor = msm8998_gold_scaling_factor,
-+	.sensor_range_start = 0,
-+	.sensor_range_end = 9,
-+	.init_voltage_step = 10000,
-+	.init_voltage_width = 6,
-+	.step_quot_init_min = 9,
-+	.step_quot_init_max = 14,
-+	.num_fuse_corners = 4,
-+	.fuse_corner_data = (struct fuse_corner_data[]){
-+		[0] = {
-+			.ref_uV = 756000,
-+			.max_uV = 828000,
-+			.min_uV = 568000,
-+			.volt_cloop_adjust = 0,
-+			.volt_oloop_adjust = 8000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[1] = {
-+			.ref_uV = 756000,
-+			.max_uV = 828000,
-+			.min_uV = 568000,
-+			.volt_cloop_adjust = 0,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+			.quot_offset_lsb_bits = 3,
-+		},
-+		[2] = {
-+			.ref_uV = 828000,
-+			.max_uV = 900000,
-+			.min_uV = 632000,
-+			.volt_cloop_adjust = 12000,
-+			.volt_oloop_adjust = 12000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[3] = {
-+			.ref_uV = 1056000,
-+			.max_uV = 1136000,
-+			.min_uV = 772000,
-+			.volt_cloop_adjust = 50000,
-+			.volt_oloop_adjust = 52000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+	},
-+};
-+
-+static const u8 msm8998_silver_level_fuse_corner[] = {
-+	0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2,
-+	2, 2, 3, 3, 3, 3,
-+};
-+
-+static const int msm8998_silver_ceiling_uV[] = {
-+	828000, 828000, 828000, 828000, 828000, 828000, 828000, 828000,
-+	828000, 828000, 828000, 900000, 900000, 900000, 900000, 900000,
-+	900000, 900000, 952000, 952000, 1056000, 1056000,
-+};
-+
-+static const int msm8998_silver_floor_uV[] = {
-+	568000, 568000, 568000, 568000, 568000, 568000, 568000, 568000,
-+	568000, 568000, 568000, 632000, 632000, 632000, 632000, 632000,
-+	632000, 632000, 712000, 712000, 772000, 772000,
-+};
-+
-+static const int msm8998_silver_range_uV[] = {
-+	32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
-+	32000, 32000, 32000, 32000, 32000, 32000, 32000, 32000,
-+	32000, 32000, 40000, 40000, 40000, 40000,
-+};
-+
-+static const struct cprh_speed_bin msm8998_silver_speed_bins[] = {
-+	{ .bins = GENMASK(3, 0), .fmax_khz = { 825600, 1036800, 1555200, 1900800 } },
-+};
-+
-+static const struct cpr_thread_desc msm8998_thread_silver = {
-+	.level_fuse_corner = msm8998_silver_level_fuse_corner,
-+	.num_levels = ARRAY_SIZE(msm8998_silver_level_fuse_corner),
-+	.ceiling_uV = msm8998_silver_ceiling_uV,
-+	.floor_uV = msm8998_silver_floor_uV,
-+	.range_uV = msm8998_silver_range_uV,
-+	.speed_bins = msm8998_silver_speed_bins,
-+	.num_speed_bins = ARRAY_SIZE(msm8998_silver_speed_bins),
-+	.controller_id = 0,
-+	.oloop_vadj = msm8998_silver_oloop_vadj,
-+	.cloop_vadj = msm8998_silver_cloop_vadj,
-+	.num_vadj = ARRAY_SIZE(msm8998_silver_oloop_vadj),
-+	.hw_tid = 0,
-+	.ro_scaling_factor = msm8998_silver_scaling_factor,
-+	.sensor_range_start = 0,
-+	.sensor_range_end = 6,
-+	.init_voltage_step = 10000,
-+	.init_voltage_width = 6,
-+	.step_quot_init_min = 11,
-+	.step_quot_init_max = 12,
-+	.num_fuse_corners = 4,
-+	.fuse_corner_data = (struct fuse_corner_data[]){
-+		[0] = {
-+			.ref_uV = 688000,
-+			.max_uV = 828000,
-+			.min_uV = 568000,
-+			.volt_cloop_adjust = 20000,
-+			.volt_oloop_adjust = 40000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[1] = {
-+			.ref_uV = 756000,
-+			.max_uV = 828000,
-+			.min_uV = 568000,
-+			.volt_cloop_adjust = 26000,
-+			.volt_oloop_adjust = 24000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[2] = {
-+			.ref_uV = 828000,
-+			.max_uV = 900000,
-+			.min_uV = 632000,
-+			.volt_cloop_adjust = 12000,
-+			.volt_oloop_adjust = 12000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[3] = {
-+			.ref_uV = 1056000,
-+			.max_uV = 1056000,
-+			.min_uV = 772000,
-+			.volt_cloop_adjust = 30000,
-+			.volt_oloop_adjust = 30000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+	},
-+};
-+
-+static const struct cpr_desc msm8998_cpr_desc = {
-+	.min_soc_version = SOCINFO_VERSION(2, 0),
-+	.num_threads = 2,
-+	.mem_acc_threshold = 852000,
-+	.apm_threshold = 800000,
-+	.apm_crossover = 880000,
-+	.apm_hysteresis = 0,
-+	.cpr_base_voltage = 352000,
-+	.timer_delay_us = 5000,
-+	.timer_cons_up = 0,
-+	.timer_cons_down = 2,
-+	.up_threshold = 2,
-+	.down_threshold = 2,
-+	.idle_clocks = 15,
-+	.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
-+	.count_repeat = 1,
-+	.gcnt_us = 1,
-+	.vreg_step = 4000,
-+	.vreg_step_up_limit = 1,
-+	.vreg_step_down_limit = 1,
-+	.vdd_settle_time_us = 33,
-+	.corner_settle_time_us = 5,
-+	.threads = (const struct cpr_thread_desc *[]) {
-+		&msm8998_thread_silver,
-+		&msm8998_thread_gold,
-+	},
-+};
-+
-+static const int sdm630_gold_scaling_factor[][CPR3_RO_COUNT] = {
-+	/* Same RO factors for all fuse corners */
-+	{
-+		4040, 4230,    0, 2210, 2560, 2450, 2230, 2220,
-+		2410, 2300, 2560, 2470, 1600, 3120, 2620, 2280
-+	}
-+};
-+
-+static const int sdm630_silver_scaling_factor[][CPR3_RO_COUNT] = {
-+	/* Same RO factors for all fuse corners */
-+	{
-+		3600, 3600, 3830, 2430, 2520, 2700, 1790, 1760,
-+		1970, 1880, 2110, 2010, 2510, 4900, 4370, 4780,
-+	}
-+};
-+
-+static const u8 sdm630_gold_level_fuse_corner[] = {
-+	0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4,
-+};
-+
-+static const int sdm630_gold_ceiling_uV[] = {
-+	724000, 724000, 724000, 788000, 868000, 868000, 988000, 988000,
-+	988000, 1068000, 1140000,
-+};
-+
-+static const int sdm630_gold_floor_uV[] = {
-+	588000, 588000, 596000, 652000, 712000, 712000, 744000, 784000,
-+	784000, 844000, 900000,
-+};
-+
-+static const int sdm630_gold_range_uV[] = {
-+	40000, 40000, 40000, 40000, 40000, 40000, 40000, 66000,
-+	66000, 40000, 40000,
-+};
-+
-+static const struct cprh_vlimit sdm630_gold_bin_vlimit[] = {
-+	{ .bins = BIT(2), .level = 10, .ceiling = 1140000, .floor = 844000, .range = 40000 },
-+};
-+
-+static const struct cprh_speed_bin sdm630_gold_speed_bins[] = {
-+	{
-+		.bins = BIT(0),
-+		.fmax_khz = { 787200, 1344000, 1670400, 2150400, 2380800 },
-+	}, {
-+		.bins = BIT(1) | BIT(3),
-+		.fmax_khz = { 787200, 1344000, 1670400, 2150400, 2208000 },
-+	}, {
-+		.bins = BIT(2),
-+		.fmax_khz = { 787200, 1344000, 1670400, 2150400, 2515200 },
-+		.ref_uV = { [4] = 1140000 },
-+	},
-+};
-+
-+static const struct cpr_thread_desc sdm630_thread_gold = {
-+	.level_fuse_corner = sdm630_gold_level_fuse_corner,
-+	.num_levels = ARRAY_SIZE(sdm630_gold_level_fuse_corner),
-+	.ceiling_uV = sdm630_gold_ceiling_uV,
-+	.floor_uV = sdm630_gold_floor_uV,
-+	.range_uV = sdm630_gold_range_uV,
-+	.bin_vlimit = sdm630_gold_bin_vlimit,
-+	.num_bin_vlimit = ARRAY_SIZE(sdm630_gold_bin_vlimit),
-+	.speed_bins = sdm630_gold_speed_bins,
-+	.num_speed_bins = ARRAY_SIZE(sdm630_gold_speed_bins),
-+	.controller_id = 0,
-+	.hw_tid = 0,
-+	.ro_scaling_factor = sdm630_gold_scaling_factor,
-+	.ro_scaling_factor_common = true,
-+	.sensor_range_start = 0,
-+	.sensor_range_end = 6,
-+	.init_voltage_step = 10000,
-+	.init_voltage_width = 6,
-+	.step_quot_init_min = 12,
-+	.step_quot_init_max = 14,
-+	.num_fuse_corners = 5,
-+	.fuse_corner_data = (struct fuse_corner_data[]){
-+		[0] = {
-+			.ref_uV = 644000,
-+			.max_uV = 724000,
-+			.min_uV = 588000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 15000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[1] = {
-+			.ref_uV = 788000,
-+			.max_uV = 788000,
-+			.min_uV = 652000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 5000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[2] = {
-+			.ref_uV = 868000,
-+			.max_uV = 868000,
-+			.min_uV = 712000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 5000,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[3] = {
-+			.ref_uV = 988000,
-+			.max_uV = 988000,
-+			.min_uV = 784000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[4] = {
-+			.ref_uV = 1068000,
-+			.max_uV = 1068000,
-+			.min_uV = 844000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+	},
-+};
-+
-+static const u8 sdm630_silver_level_fuse_corner[] = {
-+	0, 0, 1, 1, 2, 2, 2, 2,
-+};
-+
-+static const int sdm630_silver_ceiling_uV[] = {
-+	724000, 724000, 788000, 788000, 1068000, 1068000, 1068000, 1068000,
-+};
-+
-+static const int sdm630_silver_floor_uV[] = {
-+	588000, 588000, 596000, 652000, 712000, 744000, 784000, 844000,
-+};
-+
-+static const int sdm630_silver_range_uV[] = {
-+	32000, 32000, 32000, 40000, 44000, 40000, 40000, 40000,
-+};
-+
-+static const struct cprh_speed_bin sdm630_silver_speed_bins[] = {
-+	{ .bins = GENMASK(3, 0), .fmax_khz = { 614400, 1094400, 1843200 } },
-+};
-+
-+static const struct cpr_thread_desc sdm630_thread_silver = {
-+	.level_fuse_corner = sdm630_silver_level_fuse_corner,
-+	.num_levels = ARRAY_SIZE(sdm630_silver_level_fuse_corner),
-+	.ceiling_uV = sdm630_silver_ceiling_uV,
-+	.floor_uV = sdm630_silver_floor_uV,
-+	.range_uV = sdm630_silver_range_uV,
-+	.speed_bins = sdm630_silver_speed_bins,
-+	.num_speed_bins = ARRAY_SIZE(sdm630_silver_speed_bins),
-+	.controller_id = 1,
-+	.hw_tid = 0,
-+	.ro_scaling_factor = sdm630_silver_scaling_factor,
-+	.ro_scaling_factor_common = true,
-+	.sensor_range_start = 0,
-+	.sensor_range_end = 6,
-+	.init_voltage_step = 10000,
-+	.init_voltage_width = 6,
-+	.step_quot_init_min = 12,
-+	.step_quot_init_max = 14,
-+	.num_fuse_corners = 3,
-+	.fuse_corner_data = (struct fuse_corner_data[]){
-+		[0] = {
-+			.ref_uV = 644000,
-+			.max_uV = 724000,
-+			.min_uV = 588000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[1] = {
-+			.ref_uV = 788000,
-+			.max_uV = 788000,
-+			.min_uV = 652000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+		[2] = {
-+			.ref_uV = 1068000,
-+			.max_uV = 1068000,
-+			.min_uV = 844000,
-+			.volt_cloop_adjust = -30000,
-+			.volt_oloop_adjust = 0,
-+			.quot_offset = 0,
-+			.quot_scale = 1,
-+			.quot_adjust = 0,
-+			.quot_offset_scale = 5,
-+			.quot_offset_adjust = 0,
-+		},
-+	},
-+};
-+
-+static const struct cpr_desc sdm630_cpr_desc = {
-+	.num_threads = 2,
-+	.apm_threshold = 872000,
-+	.apm_crossover = 872000,
-+	.apm_hysteresis = 20000,
-+	.cpr_base_voltage = 400000,
-+	.timer_delay_us = 5000,
-+	.timer_cons_up = 0,
-+	.timer_cons_down = 2,
-+	.up_threshold = 2,
-+	.down_threshold = 2,
-+	.idle_clocks = 15,
-+	.count_mode = CPR3_CPR_CTL_COUNT_MODE_ALL_AT_ONCE_MIN,
-+	.count_repeat = 14,
-+	.gcnt_us = 1,
-+	.vreg_step = 4000,
-+	.vreg_step_up_limit = 1,
-+	.vreg_step_down_limit = 1,
-+	.vdd_settle_time_us = 33,
-+	.corner_settle_time_us = 5,
-+	.reset_step_quot_loop_en = true,
-+	.threads = (const struct cpr_thread_desc *[]) {
-+		&sdm630_thread_gold,
-+		&sdm630_thread_silver,
-+	},
-+};
-+
-+static void cpr_pd_detach_dev(struct generic_pm_domain *domain,
-+			      struct device *dev)
-+{
-+	struct cpr_thread *thread = container_of(domain, struct cpr_thread, pd);
-+	struct cpr_drv *drv = thread->drv;
-+
-+	guard(mutex)(&drv->lock);
-+
-+	dev_dbg(drv->dev, "detach callback for: %s\n", dev_name(dev));
-+	thread->attached_cpu_dev = NULL;
-+	thread->pd_dev = NULL;
-+}
-+
-+static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
-+			     struct device *dev,
-+			     const struct of_phandle_args *genpdspec);
-+
-+/**
-+ * cprh_init_corners() - Initialise the corners of an attached CPRh thread
-+ * @pd_dev:   Device the power domain was attached to
-+ * @cpu_dev:  Device owning the operating points to adjust
-+ * @ext_data: Filled in with the thresholds of the thread
-+ *
-+ * The corner voltages are computed from the fuses and written into the
-+ * operating points of @cpu_dev, so this can only run once that table has
-+ * been populated.
-+ *
-+ * Returns: Zero for success, otherwise negative value on errors.
-+ */
-+int cprh_init_corners(struct device *pd_dev, struct device *cpu_dev,
-+		      struct cpr_ext_data *ext_data)
-+{
-+	struct generic_pm_domain *genpd;
-+	struct cpr_thread *thread;
-+	struct cpr_drv *drv;
-+	int ret;
-+
-+	if (!pd_dev->pm_domain)
-+		return -ENODEV;
-+
-+	genpd = container_of(pd_dev->pm_domain, struct generic_pm_domain,
-+			     domain);
-+	if (genpd->attach_dev != cpr_pd_attach_dev)
-+		return -ENODEV;
-+
-+	thread = container_of(genpd, struct cpr_thread, pd);
-+	drv = thread->drv;
-+
-+	guard(mutex)(&drv->lock);
-+
-+	if (thread->attached_cpu_dev) {
-+		*ext_data = thread->ext_data;
-+		return 0;
-+	}
-+
-+	thread->attached_cpu_dev = cpu_dev;
-+
-+	ret = cprh_corner_init(thread);
-+	if (ret) {
-+		thread->attached_cpu_dev = NULL;
-+		return dev_err_probe(drv->dev, ret,
-+				     "Couldn't initialize corners\n");
-+	}
-+
-+	dev_info(drv->dev, "thread %d initialized with %u OPPs\n",
-+		 thread->id, thread->num_corners);
-+
-+	*ext_data = thread->ext_data;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cprh_init_corners);
-+
-+static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
-+			     struct device *dev,
-+			     const struct of_phandle_args *genpdspec)
-+{
-+	struct cpr_thread *thread = container_of(domain, struct cpr_thread, pd);
-+	struct cpr_drv *drv = thread->drv;
-+	int ret;
-+
-+	guard(mutex)(&drv->lock);
-+
-+	dev_dbg(drv->dev, "attach callback for: %s\n", dev_name(dev));
-+
-+	/* All the CPUs of the cluster share the thread */
-+	if (thread->pd_dev)
-+		return 0;
-+
-+	thread->pd_dev = dev;
-+
-+	/* Not every SoC has an APM or MEM-ACC threshold */
-+	thread->ext_data.apm_threshold_uV = -1;
-+	thread->ext_data.mem_acc_threshold_uV = -1;
-+
-+	dev_dbg(drv->dev, "attached to: %s\n", dev_name(dev));
-+
-+	ret = dev_pm_opp_get_opp_count(&thread->pd.dev);
-+	if (ret < 0) {
-+		dev_err(drv->dev, "could not get OPP count\n");
-+		thread->pd_dev = NULL;
-+		return ret;
-+	}
-+	thread->num_corners = ret;
-+
-+	if (!thread->corners)
-+		thread->corners = devm_kcalloc(drv->dev,
-+					       thread->num_corners +
-+					       drv->extra_corners,
-+					       sizeof(*thread->corners),
-+					       GFP_KERNEL);
-+	if (!thread->corners) {
-+		thread->pd_dev = NULL;
-+		return -ENOMEM;
-+	}
-+
-+	/*
-+	 * The corners are initialized from the operating points of the
-+	 * consumer, which cannot be populated before the power domain has
-+	 * been attached. The consumer calls cprh_init_corners()
-+	 * once it has added them.
-+	 */
-+	return 0;
-+}
-+
-+static int cprh_debug_info_show(struct seq_file *s, void *unused)
-+{
-+	struct cpr_thread *thread = s->private;
-+	struct fuse_corner *fuse = thread->fuse_corners;
-+	struct corner *corner = thread->corners;
-+	u32 tid = thread->desc->hw_tid;
-+	u32 ctl, reg;
-+	unsigned int i;
-+
-+	guard(mutex)(&thread->drv->lock);
-+
-+	ctl = cpr_read(thread, CPR3_REG_CPR_CTL);
-+	seq_printf(s, "cpr_ctl = 0x%x\n", ctl);
-+
-+	seq_printf(s, "thread %d - hw tid: %u:\n",
-+		   thread->id, thread->desc->hw_tid);
-+	seq_printf(s, "%d corners, derived from %d fuse corners\n",
-+		   thread->num_corners, thread->desc->num_fuse_corners);
-+
-+	if (!thread->attached_cpu_dev)
-+		return 0;
-+
-+	for (i = 0; i < thread->num_corners; i++, corner++)
-+		seq_printf(s, "corner %d - uV=[%d %d %d] quot=%d freq=%llu\n",
-+			   i, corner->min_uV, corner->uV, corner->max_uV,
-+			   corner->fuse_corner->quot - corner->quot_adjust,
-+			   corner->freq);
-+
-+	for (i = 0; i < thread->desc->num_fuse_corners; i++, fuse++)
-+		seq_printf(s, "fuse %d - uV=[%d %d %d] quot=%d freq=%llu\n",
-+			   i, fuse->min_uV, fuse->uV, fuse->max_uV,
-+			   fuse->quot, fuse->max_freq);
-+
-+	reg = cpr_read(thread, CPR3_REG_RESULT0(tid));
-+	seq_printf(s, "cpr_result_0 = 0x%x\n  [", reg);
-+	seq_printf(s, "busy = %lu, ", FIELD_GET(CPR3_RESULT0_BUSY, reg));
-+	seq_printf(s, "step_dn = %lu, ", FIELD_GET(CPR3_RESULT0_STEP_DN, reg));
-+	seq_printf(s, "step_up = %lu, ", FIELD_GET(CPR3_RESULT0_STEP_UP, reg));
-+	seq_printf(s, "error_steps = %lu, ", FIELD_GET(CPR3_RESULT0_ERROR_STEPS, reg));
-+	seq_printf(s, "error = %lu, ", FIELD_GET(CPR3_RESULT0_ERROR, reg));
-+	seq_printf(s, "negative = %lu", FIELD_GET(CPR3_RESULT0_NEG, reg));
-+	seq_puts(s, "]\n");
-+
-+	reg = cpr_read(thread, CPR3_REG_RESULT1(tid));
-+	seq_printf(s, "cpr_result_1 = 0x%x\n  [", reg);
-+	seq_printf(s, "quot_min = %lu, ", FIELD_GET(CPR3_RESULT1_QUOT_MIN, reg));
-+	seq_printf(s, "quot_max = %lu, ", FIELD_GET(CPR3_RESULT1_QUOT_MAX, reg));
-+	seq_printf(s, "ro_min = %lu, ", FIELD_GET(CPR3_RESULT1_RO_MIN, reg));
-+	seq_printf(s, "ro_max = %lu", FIELD_GET(CPR3_RESULT1_RO_MAX, reg));
-+	seq_puts(s, "]\n");
-+
-+	reg = cpr_read(thread, CPR3_REG_RESULT2(tid));
-+	seq_printf(s, "cpr_result_2 = 0x%x\n  [", reg);
-+	seq_printf(s, "qout_step_min = %lu, ", FIELD_GET(CPR3_RESULT2_STEP_QUOT_MIN, reg));
-+	seq_printf(s, "qout_step_max = %lu, ", FIELD_GET(CPR3_RESULT2_STEP_QUOT_MAX, reg));
-+	seq_printf(s, "sensor_min = %lu, ", FIELD_GET(CPR3_RESULT2_SENSOR_MIN, reg));
-+	seq_printf(s, "sensor_max = %lu", FIELD_GET(CPR3_RESULT2_SENSOR_MAX, reg));
-+	seq_puts(s, "]\n");
-+
-+	return 0;
-+}
-+DEFINE_SHOW_ATTRIBUTE(cprh_debug_info);
-+
-+static void cprh_debugfs_init(struct cpr_drv *drv)
-+{
-+	int i;
-+
-+	drv->debugfs = debugfs_create_dir("qcom_cprh", NULL);
-+
-+	for (i = 0; i < drv->desc->num_threads; i++) {
-+		char buf[50];
-+
-+		snprintf(buf, sizeof(buf), "thread%d", i);
-+
-+		debugfs_create_file(buf, 0444, drv->debugfs, &drv->threads[i],
-+				    &cprh_debug_info_fops);
-+	}
-+}
-+
-+/**
-+ * cpr_thread_init() - Initialize CPR thread related parameters
-+ * @drv: Main driver structure
-+ * @tid: Thread ID
-+ *
-+ * Return: Zero for success, negative number on error
-+ */
-+static int cpr_thread_init(struct cpr_drv *drv, int tid)
-+{
-+	const struct cpr_desc *desc = drv->desc;
-+	const struct cpr_thread_desc *tdesc = desc->threads[tid];
-+	struct cpr_thread *thread = &drv->threads[tid];
-+	int ret;
-+
-+	thread->id = tid;
-+	thread->drv = drv;
-+	thread->desc = tdesc;
-+
-+	thread->speed_bin = cprh_find_speed_bin(thread);
-+	if (!thread->speed_bin) {
-+		dev_err(drv->dev, "unsupported speed bin %u\n", drv->speed_bin);
-+		return -ENODEV;
-+	}
-+
-+	thread->fuse_corners = devm_kcalloc(drv->dev,
-+					    tdesc->num_fuse_corners +
-+					    drv->extra_corners,
-+					    sizeof(*thread->fuse_corners),
-+					    GFP_KERNEL);
-+	if (!thread->fuse_corners)
-+		return -ENOMEM;
-+
-+	thread->fused_quots = devm_kcalloc(drv->dev, tdesc->num_fuse_corners,
-+					   sizeof(*thread->fused_quots),
-+					   GFP_KERNEL);
-+	if (!thread->fused_quots)
-+		return -ENOMEM;
-+
-+	thread->cpr_fuses = cpr_get_fuses(drv->dev, tid,
-+					  tdesc->num_fuse_corners);
-+	if (IS_ERR(thread->cpr_fuses))
-+		return PTR_ERR(thread->cpr_fuses);
-+
-+	ret = cpr_populate_ring_osc_idx(thread->drv->dev, thread->fuse_corners,
-+					thread->cpr_fuses,
-+					tdesc->num_fuse_corners);
-+	if (ret)
-+		return ret;
-+
-+	ret = cpr_fuse_corner_init(thread);
-+	if (ret)
-+		return ret;
-+
-+	thread->pd.name = devm_kasprintf(drv->dev, GFP_KERNEL,
-+					 "%s_thread%d",
-+					 drv->dev->of_node->full_name,
-+					 thread->id);
-+	if (!thread->pd.name)
-+		return -EINVAL;
-+
-+	thread->pd.attach_dev = cpr_pd_attach_dev;
-+	thread->pd.detach_dev = cpr_pd_detach_dev;
-+	/* The performance states are applied by the OSM */
-+	thread->pd.set_performance_state = cprh_dummy_set_performance_state;
-+	thread->pd.flags = GENPD_FLAG_ALWAYS_ON;
-+
-+	drv->cell_data.domains[tid] = &thread->pd;
-+
-+	return pm_genpd_init(&thread->pd, NULL, false);
-+}
-+
-+/**
-+ * cprh_resources_init() - Initialize resources used by this driver
-+ * @pdev: Platform device
-+ * @drv:  Main driver structure
-+ *
-+ * Return: Zero for success, negative number on error
-+ */
-+static int cprh_resources_init(struct platform_device *pdev,
-+			       struct cpr_drv *drv)
-+{
-+	const struct cpr_desc *desc = drv->desc;
-+	struct cpr_thread *threads = drv->threads;
-+	unsigned int i;
-+	u8 cid_mask = 0;
-+
-+	/*
-+	 * Each controller has its own register space, shared by its threads,
-+	 * which are listed together: C0-T0..C0-Tn, C1-T0..C1-Tn.
-+	 */
-+	for (i = 0; i < desc->num_threads; i++) {
-+		u8 cid = desc->threads[i]->controller_id;
-+
-+		if (cid_mask & BIT(cid)) {
-+			if (desc->threads[i - 1]->controller_id != cid) {
-+				dev_err(drv->dev, "Bad threads order. Please fix!\n");
-+				return -EINVAL;
++		allowed = c && !drv->ldo_blocked && !dom->ldo_failed &&
++			  cpumask_intersects(&dom->cpus, &drv->online) &&
++			  new_uV >= desc->apm_threshold_uV &&
++			  new_uV >= c->open_uV + dom->desc->ldo_min_headroom_uV &&
++			  c->open_uV >= ldo->min_uV && c->open_uV <= ldo->max_uV;
++
++		if (!allowed) {
++			if (dom->ldo_on) {
++				ret = cpr3_cpu_ldo_exit(drv, dom, now_uV);
++				if (ret)
++					return ret;
 +			}
-+			threads[i].base = threads[i - 1].base;
 +			continue;
 +		}
-+		threads[i].base = devm_platform_ioremap_resource(pdev, cid);
-+		if (IS_ERR(threads[i].base))
-+			return PTR_ERR(threads[i].base);
-+		cid_mask |= BIT(cid);
++
++		if (!dom->ldo_on) {
++			ret = cpr3_cpu_ldo_enter(drv, dom, now_uV);
++			if (ret) {
++				dom->ldo_failed = true;
++				return cpr3_cpu_ldo_exit(drv, dom, now_uV);
++			}
++		}
++
++		cpr3_cpu_ldo_move(drv, dom,
++				  min(max(c->open_uV,
++					  max(drv->ceiling_uV, now_uV) -
++					  ldo->max_headroom_uV),
++				      ldo->max_uV));
 +	}
-+	return 0;
-+}
-+
-+static int cprh_check_soc_version(struct device *dev, u32 min_version)
-+{
-+	u32 version;
-+	int ret;
-+
-+	if (!min_version)
-+		return 0;
-+
-+	ret = qcom_smem_get_soc_version(&version);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read the SoC version\n");
-+
-+	if (version < min_version)
-+		return dev_err_probe(dev, -ENODEV, "unsupported SoC version %u.%u\n",
-+				     SOCINFO_MAJOR(version), SOCINFO_MINOR(version));
 +
 +	return 0;
 +}
 +
-+static int cpr_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cpr_drv *drv;
-+	const struct cpr_desc *desc;
-+	unsigned int i, t;
-+	int ret;
+ /*
+  * The memory accelerator and the array power mux are switched with the rail
+  * at their threshold, so that they match the voltage on both sides of the
+@@ -362,8 +545,14 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *drv, int new_uV)
+ 	unsigned int i;
+ 	int ret;
+ 
++	if (new_uV < drv->last_uV) {
++		ret = cpr3_cpu_ldo_update(drv, new_uV, drv->last_uV);
++		if (ret)
++			return ret;
++	}
 +
-+	desc = of_device_get_match_data(dev);
-+	if (!desc)
-+		return dev_err_probe(dev, -EINVAL, "Couldn't get match data\n");
-+
-+	ret = cprh_check_soc_version(dev, desc->min_soc_version);
+ 	if (new_uV == drv->last_uV)
+-		return 0;
++		return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+ 
+ 	for (i = 0; i < 2; i++) {
+ 		bool acc_first = up == (acc <= apm);
+@@ -389,7 +578,11 @@ static int cpr3_cpu_scale_vdd(struct cpr3_cpu_drv *drv, int new_uV)
+ 		}
+ 	}
+ 
+-	return cpr3_cpu_set_vdd(drv, new_uV);
++	ret = cpr3_cpu_set_vdd(drv, new_uV);
 +	if (ret)
 +		return ret;
 +
-+	drv = devm_kzalloc(dev, sizeof(*drv), GFP_KERNEL);
-+	if (!drv)
-+		return -ENOMEM;
++	return cpr3_cpu_ldo_update(drv, new_uV, new_uV);
+ }
+ 
+ static bool cpr3_cpu_all_voted(struct cpr3_cpu_drv *drv)
+@@ -462,13 +655,13 @@ static int cpr3_cpu_update(struct cpr3_cpu_drv *drv)
+ 	ceiling = max(ceiling, floor);
+ 	last = clamp(last, floor, ceiling);
+ 
++	drv->floor_uV = floor;
++	drv->ceiling_uV = ceiling;
 +
-+	drv->dev = dev;
-+	drv->desc = desc;
-+	drv->threads = devm_kcalloc(dev, desc->num_threads,
-+				    sizeof(*drv->threads), GFP_KERNEL);
-+	if (!drv->threads)
-+		return -ENOMEM;
+ 	ret = cpr3_cpu_scale_vdd(drv, last);
+ 	if (ret)
+ 		return ret;
+ 
+-	drv->floor_uV = floor;
+-	drv->ceiling_uV = ceiling;
+-
+ 	if (!drv->cloop)
+ 		return 0;
+ 
+@@ -876,10 +1069,13 @@ static int cpr3_cpu_attach_dev(struct generic_pm_domain *pd,
+ 
+ 	guard(mutex)(&drv->lock);
+ 
++	cpu = of_cpu_node_to_id(dev->of_node);
++	if (cpu >= 0)
++		cpumask_set_cpu(cpu, &dom->cpus);
 +
-+	drv->cell_data.num_domains = desc->num_threads;
-+	drv->cell_data.domains = devm_kcalloc(drv->dev,
-+					      drv->cell_data.num_domains,
-+					      sizeof(*drv->cell_data.domains),
-+					      GFP_KERNEL);
-+	if (!drv->cell_data.domains)
-+		return -ENOMEM;
+ 	if (dom->consumer)
+ 		return 0;
+ 
+-	cpu = of_cpu_node_to_id(dev->of_node);
+ 	dom->consumer = cpu >= 0 ? get_cpu_device(cpu) : dev;
+ 	if (!dom->consumer)
+ 		return -ENODEV;
+@@ -997,6 +1193,118 @@ static irqreturn_t cpr3_cpu_irq_handler(int irq, void *data)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void cpr3_cpu_ldo_block(struct cpr3_cpu_drv *drv, bool block)
++{
++	guard(mutex)(&drv->lock);
 +
-+	mutex_init(&drv->lock);
++	drv->ldo_blocked = block;
++	cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
++}
 +
-+	ret = cprh_resources_init(pdev, drv);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Couldn't initialize CPR resources\n");
++/*
++ * The firmware may collapse a cluster once its last CPU is off, which the
++ * LDO must not be used across.
++ */
++static int cpr3_cpu_cpu_online(unsigned int cpu, struct hlist_node *node)
++{
++	struct cpr3_cpu_drv *drv = hlist_entry(node, struct cpr3_cpu_drv,
++					       cpuhp_node);
 +
-+	drv->vreg_step = desc->vreg_step;
++	guard(mutex)(&drv->lock);
 +
-+	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_fuse_revision", &drv->fusing_rev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Couldn't get revision fuse\n");
++	cpumask_set_cpu(cpu, &drv->online);
++	cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
 +
-+	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_force_highest_corner",
-+					      &drv->force_highest_corner);
-+	if (ret && ret != -ENOENT)
-+		return dev_err_probe(dev, ret, "Couldn't get force highest corner fuse\n");
++	return 0;
++}
 +
-+	ret = nvmem_cell_read_variable_le_u32(dev, "cpr_speed_bin", &drv->speed_bin);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Couldn't get speedbin fuse\n");
++static int cpr3_cpu_cpu_offline(unsigned int cpu, struct hlist_node *node)
++{
++	struct cpr3_cpu_drv *drv = hlist_entry(node, struct cpr3_cpu_drv,
++					       cpuhp_node);
 +
-+	/* The APM and MEM-ACC switches each need a crossover corner */
-+	if (desc->apm_crossover && desc->apm_hysteresis >= 0)
-+		drv->extra_corners++;
++	guard(mutex)(&drv->lock);
 +
-+	if (desc->mem_acc_threshold)
-+		drv->extra_corners++;
++	cpumask_clear_cpu(cpu, &drv->online);
 +
-+	/* Initialize all threads */
-+	for (i = 0; i < desc->num_threads; i++) {
-+		ret = cpr_thread_init(drv, i);
++	return cpr3_cpu_ldo_update(drv, drv->last_uV, drv->last_uV);
++}
++
++/*
++ * The clusters start from the rail, with LDO retention disallowed like the
++ * vendor driver does.
++ */
++static int cpr3_cpu_ldo_init(struct cpr3_cpu_drv *drv)
++{
++	const struct cpr3_cpu_desc *desc = drv->desc;
++	bool found = false;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < desc->num_domains; i++) {
++		struct cpr3_cpu_domain *dom = &drv->domains[i];
++		const struct cpr3_cpu_domain_desc *ddesc = dom->desc;
++		struct regulator *ldo;
++
++		if (!ddesc->ldo_supply)
++			continue;
++
++		ldo = devm_regulator_get_optional(drv->dev, ddesc->ldo_supply);
++		if (IS_ERR(ldo)) {
++			if (PTR_ERR(ldo) == -ENODEV)
++				continue;
++			return dev_err_probe(drv->dev, PTR_ERR(ldo),
++					     "failed to get the %s supply\n",
++					     ddesc->ldo_supply);
++		}
++
++		ret = regulator_allow_bypass(ldo, true);
 +		if (ret)
-+			goto unreg_genpd;
++			return dev_err_probe(drv->dev, ret,
++					     "failed to bypass the %s supply\n",
++					     ddesc->ldo_supply);
++
++		ret = regulator_get_voltage(ldo);
++		if (ret < 0)
++			return ret;
++
++		dom->ldo = ldo;
++		dom->ldo_uV = ret;
++		regmap_update_bits(drv->apcc, APCC_PWR_CTL_OVERRIDE,
++				   APCC_PWR_CTL_OVERRIDE_PGS(ddesc->cluster),
++				   APCC_PWR_CTL_OVERRIDE_PGS(ddesc->cluster));
++		found = true;
 +	}
 +
-+	/* Initialize global parameters */
-+	ret = cprh_init_parameters(drv);
-+	if (ret)
-+		goto unreg_genpd;
++	if (!found)
++		return 0;
 +
-+	/* Write initial configuration on all threads */
-+	for (t = 0; t < desc->num_threads; t++) {
-+		ret = cpr_configure(&drv->threads[t]);
-+		if (ret)
-+			goto unreg_genpd;
++	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
++				      "pmdomain/qcom/cpr3-cpu:online",
++				      cpr3_cpu_cpu_online, cpr3_cpu_cpu_offline);
++	if (ret < 0)
++		return ret;
++	drv->cpuhp_state = ret;
++
++	ret = cpuhp_state_add_instance(drv->cpuhp_state, &drv->cpuhp_node);
++	if (ret) {
++		cpuhp_remove_multi_state(drv->cpuhp_state);
++		drv->cpuhp_state = 0;
 +	}
 +
++	return ret;
++}
++
++static void cpr3_cpu_ldo_remove(struct cpr3_cpu_drv *drv)
++{
++	if (!drv->cpuhp_state)
++		return;
++
++	cpuhp_state_remove_instance_nocalls(drv->cpuhp_state, &drv->cpuhp_node);
++	cpuhp_remove_multi_state(drv->cpuhp_state);
++	cpr3_cpu_ldo_block(drv, true);
++}
++
+ static int cpr3_cpu_cl_init(struct platform_device *pdev,
+ 			    struct cpr3_cpu_drv *drv, void __iomem *base)
+ {
+@@ -1126,6 +1434,11 @@ static int cpr3_cpu_debug_domain_show(struct seq_file *s, void *unused)
+ 	guard(mutex)(&drv->lock);
+ 
+ 	seq_printf(s, "corner %d\n", dom->corner ? (int)(dom->corner - dom->corners) : -1);
++	if (dom->ldo)
++		seq_printf(s, "%s, LDO %d uV, mem-acc %s%s\n",
++			   dom->ldo_on ? "LDO" : "BHS", dom->ldo_uV,
++			   (dom->ldo_on ? dom->ldo_acc_low : drv->mem_acc_low) ?
++			   "low" : "high", dom->ldo_failed ? ", failed" : "");
+ 	for (i = 0; i < dom->num_corners; i++) {
+ 		struct cpr3_cpu_corner *c = &dom->corners[i];
+ 
+@@ -1372,24 +1685,37 @@ static int cpr3_cpu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_remove;
+ 
+-	ret = of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
++	ret = cpr3_cpu_ldo_init(drv);
+ 	if (ret)
+ 		goto err_remove;
+ 
 +	ret = of_genpd_add_provider_onecell(dev->of_node, &drv->cell_data);
 +	if (ret)
-+		goto unreg_genpd;
++		goto err_ldo;
 +
-+	platform_set_drvdata(pdev, drv);
-+	cprh_debugfs_init(drv);
-+
-+	return 0;
-+
-+unreg_genpd:
-+	while (i--)
-+		pm_genpd_remove(&drv->threads[i].pd);
-+
-+	return dev_err_probe(dev, ret, "Error initializing CPR\n");
-+}
-+
-+static void cprh_set_loop(struct cpr_drv *drv, bool enable)
+ 	platform_set_drvdata(pdev, drv);
+ 	cpr3_cpu_debugfs_init(drv);
+ 
+ 	return 0;
+ 
++err_ldo:
++	cpr3_cpu_ldo_remove(drv);
+ err_remove:
+ 	cpr3_cpu_domains_remove(drv);
+ 	return ret;
+ }
+ 
++static void cpr3_cpu_shutdown(struct platform_device *pdev)
 +{
-+	int i;
-+
-+	mutex_lock(&drv->lock);
-+	for (i = 0; i < drv->desc->num_threads; i++) {
-+		struct cpr_thread *thread = &drv->threads[i];
-+
-+		if (thread->attached_cpu_dev)
-+			cpr_masked_write(thread, CPR3_REG_CPR_CTL,
-+					 CPR3_CPR_CTL_LOOP_EN,
-+					 enable ? CPR3_CPR_CTL_LOOP_EN : 0);
-+	}
-+	mutex_unlock(&drv->lock);
++	cpr3_cpu_ldo_block(platform_get_drvdata(pdev), true);
 +}
 +
-+static int cpr_suspend(struct device *dev)
-+{
-+	cprh_set_loop(dev_get_drvdata(dev), false);
+ static int cpr3_cpu_suspend(struct device *dev)
+ {
+ 	struct cpr3_cpu_drv *drv = dev_get_drvdata(dev);
+ 
++	cpr3_cpu_ldo_block(drv, true);
 +
-+	return 0;
-+}
-+
-+static int cpr_resume(struct device *dev)
-+{
-+	cprh_set_loop(dev_get_drvdata(dev), true);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(cprh_pm_ops, cpr_suspend, cpr_resume);
-+
-+static const struct of_device_id cprh_match_table[] = {
-+	{ .compatible = "qcom,msm8998-cprh", .data = &msm8998_cpr_desc },
-+	{ .compatible = "qcom,sdm630-cprh", .data = &sdm630_cpr_desc },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cprh_match_table);
-+
-+static struct platform_driver cprh_driver = {
-+	.probe		= cpr_probe,
-+	.driver		= {
-+		.name	= "qcom-cprh",
-+		.of_match_table = cprh_match_table,
-+		.pm	= pm_sleep_ptr(&cprh_pm_ops),
-+		.suppress_bind_attrs = true,
+ 	guard(mutex)(&drv->lock);
+ 
+ 	drv->resume_loop = drv->loop.on;
+@@ -1403,10 +1729,11 @@ static int cpr3_cpu_resume(struct device *dev)
+ {
+ 	struct cpr3_cpu_drv *drv = dev_get_drvdata(dev);
+ 
+-	guard(mutex)(&drv->lock);
++	scoped_guard(mutex, &drv->lock)
++		if (drv->resume_loop)
++			cpr3_loop_enable(&drv->loop, true);
+ 
+-	if (drv->resume_loop)
+-		cpr3_loop_enable(&drv->loop, true);
++	cpr3_cpu_ldo_block(drv, false);
+ 
+ 	return 0;
+ }
+@@ -1557,6 +1884,11 @@ static const struct cpr3_cpu_domain_desc msm8996_cpu_domains[] = {
+ 		.cloop_fuse_adjust = msm8996_pwrcl_cloop_fuse_adjust,
+ 		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
+ 		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
++		.ldo_supply = "pwrcl-ldo",
++		.ldo_min_headroom_uV = 150000,
++		.cluster = 0,
++		.mem_acc_mask = GENMASK(1, 0),
++		.mem_acc_low = 2,
+ 	},
+ 	/* Performance cluster */
+ 	{
+@@ -1572,6 +1904,11 @@ static const struct cpr3_cpu_domain_desc msm8996_cpu_domains[] = {
+ 		.oloop_min_diff = msm8996_cpu_oloop_min_diff,
+ 		.num_oloop_min_diff = ARRAY_SIZE(msm8996_cpu_oloop_min_diff),
+ 		.dynamic_floor_level = 1,
++		.ldo_supply = "perfcl-ldo",
++		.ldo_min_headroom_uV = 150000,
++		.cluster = 1,
++		.mem_acc_mask = GENMASK(3, 2),
++		.mem_acc_low = 2 << 2,
+ 	},
+ 	/* CPU bus fabric */
+ 	{
+@@ -1635,6 +1972,11 @@ static const struct cpr3_cpu_desc msm8996_cpu_desc = {
+ 	.mem_acc_mask = GENMASK(4, 0),
+ 	.mem_acc_low = BIT(4) | (2 << 2) | 2,
+ 	.tz_clk_ctrl = true,
++	.ldo = {
++		.max_headroom_uV = 470000,
++		.min_uV = 545000,
++		.max_uV = 890000,
 +	},
-+};
-+
-+static int __init cprh_init(void)
-+{
-+	return platform_driver_register(&cprh_driver);
-+}
-+module_init(cprh_init);
-+
-+MODULE_DESCRIPTION("Core Power Reduction Hardened (CPRh) driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/soc/qcom/cpr.h b/include/soc/qcom/cpr.h
-new file mode 100644
-index 000000000000..ee449cbe2fc8
---- /dev/null
-+++ b/include/soc/qcom/cpr.h
-@@ -0,0 +1,33 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) 2013-2020, The Linux Foundation. All rights reserved.
-+ * Copyright (c) 2019 Linaro Limited
-+ * Copyright (c) 2021, AngeloGioacchino Del Regno
-+ *                     <angelogioacchino.delregno@somainline.org>
-+ */
-+
-+#ifndef __CPR_H__
-+#define __CPR_H__
-+
-+#include <linux/device.h>
-+
-+/**
-+ * struct cpr_ext_data - CPR data exported to the performance state consumer
-+ * @mem_acc_threshold_uV: MEM-ACC threshold voltage, negative when unused
-+ * @apm_threshold_uV:     Array Power Mux threshold voltage, negative when unused
-+ *
-+ * On CPR-Hardened the driver adjusts the voltages of the consumer's operating
-+ * points, which it can only do once that table has been populated. The OPP
-+ * core requires the table to be populated after the power domain has been
-+ * attached, so the consumer calls cprh_init_corners() once it has added its
-+ * table.
-+ */
-+struct cpr_ext_data {
-+	int mem_acc_threshold_uV;
-+	int apm_threshold_uV;
-+};
-+
-+int cprh_init_corners(struct device *pd_dev, struct device *cpu_dev,
-+		      struct cpr_ext_data *ext_data);
-+
-+#endif /* __CPR_H__ */
+ };
+ 
+ static const struct of_device_id cpr3_cpu_match_table[] = {
+@@ -1645,6 +1987,7 @@ MODULE_DEVICE_TABLE(of, cpr3_cpu_match_table);
+ 
+ static struct platform_driver cpr3_cpu_driver = {
+ 	.probe = cpr3_cpu_probe,
++	.shutdown = cpr3_cpu_shutdown,
+ 	.driver = {
+ 		.name = "qcom-cpr3-cpu",
+ 		.of_match_table = cpr3_cpu_match_table,
 
 -- 
 2.47.3
