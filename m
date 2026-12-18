@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797616405;
-	b=r9MFwkqUivQ1CQzdzMI5oQyHADgRVbeWaxnH8rvh4iuQHA9p43Sm5Q7JT//jn/yfG0sj
-	 8/3jIR65gwESCgz+Qp1+vnFUlJN7y9RXlJfetignU8/9iYNoVxuosvTOM9a9/HHHnRP3s
-	 WBXfALKLQG5xiMu7LVApJjIGdp0ckv6jnjvSMXazv30MgZczkyGheFFpiwFUT3LeuwjRe
-	 SqHLkIy9LZWBs77wmpR8HgVXsT0P92kdeMmwuRuxTxCeOHaX+rYWfUHAbp+ekrIL1dMdI
-	 4JQ5iC5qExnJ1bMX3tQW5mskGzFaDu8XCvkurgCJXoSaNRSV5ri0MRSBmwZqLxlE/OQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616405;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6OYwowDEA6IFsvxI1SM0RizwhkGT+7g8OEwgMoNbAD8=;
-	b=u8doSNIdJOZNrHF4CEi0UvSo4oLcTbfsqU7fpq1Wwq+TC5Jm9ttSvXZlks9o+KM9NK7+
-	 04R4EbL9py8g6w5LSytoDrlLUynFUaKBklLHmw6tP5k92htrBZaH3fXr+5kYEn6Ag7Bo2
-	 OmANafhHRtWDYWrXfybWWwxBV5QQZUIuz0Y6O6GoVYFMF92mz6io18mW4Iy9jyULHHmlv
-	 381spD514FepZ/SCmptoF0v50VHoMUNRVGaVkfGc/Bc1CO9uw5tUFmeOBVsGgL8L+m9xg
-	 NLgweT1alapXXsEH5Hr2vJnPfrqKD4xHj71JfyWCi0vBQTB1ru6Ub27jV/J03aOJc5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZqHBrKrV;
-	arc=fail smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797616456;
+	b=noi17o9xIjkOgKdC0aG5fF+jIz2WNFJdExHcMq7Z0Njtuf9ZgY3IWr605zVIOlABIcT9
+	 Kp+r5x0HhE3RsPdrU7G7Ycx5C8eFtLlQ5IbGTsl4skjnBcdv9MkmQ5d3TBZF4OiX0B1Pq
+	 FxWPYdHE73pvNm1QjAQsA+hGDJCX2IAuAOo4zfV/CIHXovxcUr/O6sXmUITqNQ8zxomCv
+	 DxWWGJmX8q+P0mU2ozwXQLLFKfJDR/7bV7AGpFmwS8fmNsQCCLrucxW1NKYKY05wr5kXd
+	 IZ2Ch662sWvfcys9Cjz5LAeDSgiuKK1XxepYn6rQioC77SUaEx80ptdesLXxPv/fwIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616456;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nBiPN0Uuro4f3APbklTL9ewoqKeOHd3L87oxbeclRQw=;
+	b=okBCszYWb78nPJ1APmIF9id+S2QW+X1BjX7akKoxwxOLfHSfonRN6AFT/yupZL6mRs8I
+	 4P8N/fAeeLtOzdZkMYMPtN+L261dWRAxuFdPY2sww9O7Rkt+Ey6xfq2ZYtiESVFYr0MQ4
+	 mAnS91TIFT22DzKmvHlZ0hRM0c+rxhi+p/5LVoG5oEkU4cBnwbD+94/csjYc/nJkQdcuo
+	 LlgrWREU0KRlPtpiGRfqwbBArvZA2JzL2vkMWm2ZzzFtP58zx37zbvl2MXUKcTDL3IP2D
+	 XFAeTLgZxHBNLyII+zCK87oY6wcJy4x3cGeulfsCacGvV5LIgI7gZ4p/5guJzogxRaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dqLRFsqa;
+	arc=none smtp.remote-ip=91.218.175.5
+Received: from mta0.migadu.com (out-5.mta0.migadu.com [91.218.175.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8CD606A33C;
-	Fri, 18 Dec 2026 17:53:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB8CD606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB26B606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB26B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZqHBrKrV
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 330BF205BC5;
-	Fri, 18 Dec 2026 18:53:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797616397;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6OYwowDEA6IFsvxI1SM0RizwhkGT+7g8OEwgMoNbAD8=;
-	b=ZqHBrKrVsK6aTYi1iqG5eY6QtUFcXoEnwdP6bzphkGEPgsmSJjpOaXqqehLSXLjn7vgKrd
-	poIqwYeuVAkHnGKokCbXw+GHdocVBDg8qDoq5Z8VccokLUTh1M5XW8HYCcYvN63iQ+rcjR
-	JYIRU/GbBMgpsbyiUmUk1ce5t6z5LExw2y0iK8llloiZJ1G033KfbeU9mc+hxEz++rR3ww
-	rHEi7N72qxXa3Ldh2F0w/UWuoLYVIvCJtrtu7i7e2rXm864c22X/GSTyC14XNxQoUsfTop
-	4h9Kv0KdN+3JOjyW7OTcwc9vZmcV5EZ4rupNJEke/h49LzxBRCS7XS/z7TwJzA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797616397; a=rsa-sha256;
-	cv=none;
-	b=UFZFK2bpzHbGn7J3T16Qqph38bjJO8XU00bADkbA1nY3DVRA4W88aRI+qve/BnOiGNt/2a
-	6da8uec9REou1PS/4NAqVy2fw7ZsUGMhiHX56ab6zVf1LTPW2AesLZbctoFaxbdlTx9VdB
-	13Gny9g/MI4/VNvVRk09Uv8FAiJt2ijAWJqqtTgH5o9C3cLFYsa0/FBpP3Z+MFwDUQCXxL
-	Utrv1SGC04SyjYqkP9PeT3wK0OHrX8h9t0sznrztpiaYeY5dFo4VXpIirDEmVeOcZdjyHf
-	7xR2NeR0llJ5CJMljNbVxOTiaOkGXfyw9e2vw1lLveIBg6koXjw/htyguLQjDg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797616397;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6OYwowDEA6IFsvxI1SM0RizwhkGT+7g8OEwgMoNbAD8=;
-	b=d9ddE6jlI34QASMROOxlAtrgoKKcPPTDfnIrXVEimKWsR0HXprbjnTjZSzr3JisOaSL0CD
-	TgcI9/7fMNZjrEZ4A8jhzyS9xSLDqMZ7w4iUM/pQi0raKM4Uzf3O1Gw4B89LKPhfyQuI7D
-	QIsDfzOUXOQyuvnWdqp4cjT2cPOzDdw4RsJIk4dbOyRRdcgkBb2qza+MNJ8U/h3Zro2lxM
-	1oNpNMb1D6Tvjz/FiYkXFWrFv9rBDzviDri08Eq+j9tmdDg2qP4aC2p2qfnfY/d//iIuBQ
-	xNAkw39uBc8SeiRZJfS3dnBMRAMdHvqiezNpGXF75rjrK4eJdNqk6+ROGYBQdw==
-Date: Fri, 18 Dec 2026 18:53:16 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
-	Peng Shun <pengshun2007@gmail.com>
-Subject: Re: [PATCH 0/2] Add CAN support for SpacemiT K3
-Message-ID: <20261218-admirable-loutish-coucal-7df181-mkl@pengutronix.de>
-References: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dqLRFsqa
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4GONGmC8lmQkmXfY0mA5PdRnODbf5pz0gMQ0BUf2gxU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797616452; v=1; x=1798221252;
+ b=dqLRFsqa2MkpVQOxdTJ5LWfvLobKRvCmP2nzwTeJSfzRw/X5v9ovwNtijqbyEGKBIvEdlo5U
+ 03ER0l9EhnZvX82HFBLPhyUji9WSj+CwgIGWfnVMk/IARqt+3sRoaRvgwXbThu/LFj3vbVaJhBk
+ qDO3cPNPQCIXqC3XV7piFl5Q=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 75f585b77447cb05;
+	Fri, 18 Dec 2026 17:54:12 +0000
+X-Mizu-Trace-ID: 75f585b77447cb05
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <1e514b3b-1661-4913-9cb9-d8d32ff5b534@linux.dev>
+Date: Fri, 18 Dec 2026 09:54:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,74 +58,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="3upvby7mboh7o5u4"
-Content-Disposition: inline
-In-Reply-To: <20261219-k3-flexcan-v1-0-420f5025a676@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 0/4] uprobes: Don't stall fork() when
+ mmap_lock is busy
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
+ peterz@infradead.org, jannh@google.com, eddyz87@gmail.com, memxor@gmail.com,
+ mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
+ liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
+ hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
+ x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
+ andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
+ linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261216034126.786115-1-jp.kobryn@linux.dev>
+ <DNMI008AK7YW.1EILB8ME2WB5D@gmail.com>
+ <af0c8f42-5a02-4c19-9e78-ff5acd6b10af@linux.dev> <ayVQdeotgdsx7ZI9@gremlin>
+Content-Language: en-US
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+In-Reply-To: <ayVQdeotgdsx7ZI9@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/18/26 7:26 AM, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 16, 2026 at 05:25:05PM -0800, JP Kobryn (CrowdStrike) wrote:
+>> On 12/16/26 2:08 PM, Alexei Starovoitov wrote:
+>>> On Tue, Dec 15, 2026 at 07:41 PM JP Kobryn (CrowdStrike) <jp.kobryn@linux.dev> wrote:
+>>>> Just as v1, this series targets bpf-next so that BPF CI runs the selftest.
+>>>> I can rebase onto another tree if preferred.
+>>>
+>>> Once you respin the patches 1-3 should probably go via tip tree.
+>>> Later selftest/bpf can be applied via bpf-next.
+>>
+>> Ack. Will do.
+> 
+> Is this targeting 7.5 or 7.6? I'd like to have a glance over before it goes
+> forwards.
 
---3upvby7mboh7o5u4
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 0/2] Add CAN support for SpacemiT K3
-MIME-Version: 1.0
+I would say 7.5 as long as timing permits. Also, once we agree on a solution
+and it eventually lands I think it could be a backport candidate. Thoughts?
+I realize I should've probably added a fixes tag.
 
-On 19.12.2026 01:38:46, Peng Shun via B4 Relay wrote:
-> Add the five FlexCAN controllers in the application processor domain
-> of the SpacemiT K3. The separate RCPU controllers are out of scope.
->
-> The binding builds on Liu Changjie's K1 series [1] in Marc's
-> flexcan-spacemit branch (3e4f6134a287). The DTS change is against
-> SpacemiT for-next (88a521f887ab). Please take the binding through
-> the CAN tree and the DTS through the SpacemiT tree once the binding
-> dependency is in place.
->
-> I booted a K3 BS01DCMA with a 7.4-rc1 based kernel combining the
-> SpacemiT tree, the FlexCAN driver and binding from [1], and these
-> changes. I enabled all five controllers in a test copy of the RV2768
-> DTB and ran internal loopback on each in turn. With SocketCAN local
-> echo disabled, each port passed 100 Classical CAN frames, 100 CAN FD
-> frames without BRS and 100 with BRS (500 kbit/s nominal, 2 Mbit/s
-> data). No RX/TX errors or drops were reported. I had no external bus.
->
-> The K3 interrupt table [2] lists INT0 and INT1 per port. The vendor
-> DTS uses INT0, and all five INT0 lines delivered interrupts in the
-> test. I couldn't find the event mapping for INT1. Does anyone have
-> documentation on that line?
-
-> Checks: dt_binding_check for fsl,flexcan.yaml and riscv dtbs_check.
->
-> I used OpenAI Codex to compare the BSP with the K1 series, draft the
-> binding, DTS and commit messages, and build and run the tests over
-> SSH and serial.
-
-Please document SpacemiT K3 hardware features like in:
-
-| https://lore.kernel.org/all/CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5P=
-R19MB997156.namprd19.prod.outlook.com/
-
-Hopefully you figure out what INT1 means, so that you can add it to the
-table as well.
-
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---3upvby7mboh7o5u4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayVzCgAKCRDMOmT6rpmt
-0hiGAP9wc6fSJWahhj6Nda6ckaaPjkdu/Y2ruw/mO061A6IhSgEA27yEtVst9wBJ
-3r2knbwbuAicgwjv2xytLfV1JUcUAws=
-=+c/2
------END PGP SIGNATURE-----
-
---3upvby7mboh7o5u4--
+Take a look at the overall approach though and let me know if it's going
+in the right direction. Aside from fixing the bot comments, the main change
+is that fork() will no longer allocate fixups. I'm going to try and use
+SRCU to keep unregistered uprobes needing fixup around until they get
+resolved.
