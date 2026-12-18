@@ -1,54 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585068;
-	b=02FSIQEgRPQPEHqhv2DENUa+KV0hp0NZ876I5Qu9tj04PmPbNokd3nMwl2FndQEgeWsf
-	 LgC9CSSxpq6QatefI7CNVtDxRPsWI3w8p6jmNM09dXJdCYe3H8zDDQXDLIIQPa8qxVi8T
-	 nslfdLNebLvzg/jO2BB9uX0OKyB6jyt0hOH7w90C9j4gUgHtDpZU7dQgN9nufv7aiUXt2
-	 rZf7JMHvNwhzsd9iSNBy5PSIMI9ZfcfRzBdrWHEVkhhDWTqtJhlzi5Yn+DzbYIS3fQJ1k
-	 TpzqTEU5HebqaUNorooZiJhTKpjF/DceApXDvOgqfyC/KDeOKcVZPet9YZCQJBMzSvw==
+	t=1797585089;
+	b=zFswc/BuLkCKUxzmRCoWMQjMVXuJjL3Qr6J6Z46ZO4LNgLtM0G/Ru+RLdgdDLLvekzpw
+	 F8XXZV2STWyPKl0jJ6JI7lgp6IwcoOJxyvREta3O7UTVTLwfHkkRKkrI7L9ePufrMnJFS
+	 w1bOggARDvlryYtiJ87X/03P+nS6qTxXkjyvr6bfHa/GjQoL98mGoXUsHMpvLebHrpUWQ
+	 5Sv6qt6As6s8V7RiB5/535NaY3jXlT1lapwT8Hqds27hcti6RiC5EShwGSMIsviN+m0eY
+	 rf/Dgwe9qcpxcedr4SmLgTL0ZVaQHBJ93MXFnW/4geg9vgyqvtElUx47ZnBzXKouJQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585068;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nhlrfr9HFxoB75N9m0LQatPu61HRlVbPv41XOKSDITY=;
-	b=xx8EVl+sxYbU/LQtufOM3eM+aC/ChJsJXrZgVrez9/0a6T7KIt95tr0KfstvGp43oNJb
-	 4X73Vn1XZbbG7Jr7zPojdItuXkMnKOEkCGOxz9X8yURL7NmDQYpPkgD0/gmvwnLdMtuFZ
-	 Z6J35MjvWila3Va6ZrXraDkrBhVL0Df9yS/7+NitpGFeVNDky8gy3ZSp0K8eQN3CwMewE
-	 0MJgbb+fdCbtkv8uhfhe4bOMT2/zHwZobWxZofw13FGJLFPqWjkW9v5F7r3gARMeOnU2g
-	 grgChzvlONUr5euQCsO+C05N2+mrQIhYymkT59IiBmoHOIlRGeoJZzUeNZRVoAfVfCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585089;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=;
+	b=a/LGzuaDl69O+TGtbJvBN/esWv4Al5IN78J+Um1KrrcqIyoSxxTDFPof7OP2F4SQMjaQ
+	 LhwMGK0Xx6LziQpGQC1aYCwt4mNNrHGo3dXYJHlhV60hN79nRjb1vbiJNaU6Gsh54OYZ6
+	 gMu8f7Yi9YP1F31FqxcKCm9nDmoAf3sXL4GNVLq0DcGqq/HcCqvdoa+SDkTa8iMjsG4d6
+	 tSBf8CmVMGPhb9AD92f7q9+UrPilP5m/Ahz4kiAbdSzf5j2zKScd1lORrH/yTP7RgAul0
+	 qmRgwxMpWHaWSgvpxfSI1yesPqKyBCrq0JlNlERFfwCL3HkBfxGS/mLVHR8bMyJgDog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNZlKcGp;
-	arc=none smtp.remote-ip=91.218.175.179
-Received: from mta0.migadu.com (out-179.mta0.migadu.com [91.218.175.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRWP5Zb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F7B606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43F7B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54724606A32D;
+	Fri, 18 Dec 2026 09:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FNZlKcGp
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6cvthWx48pZMMbH13qL5MhNHdaA+mSbmYTpdTaghpkU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797585065; v=1; x=1798189865;
- b=FNZlKcGplBKYWG5tvRIrUIsrKCzaL7Ajaqcl7j2pkn1bA31N1Wtv9ejyPdPND6zCBqCCfaA3
- 95pUpCIX8eng7j9OWJz5/reaR9v2Bjv/vLFmB3iy6CgQvSJ2tAesAUGnSpZPOCJ2RkHixgZpNRl
- gamaHSKkiJ4r+y2g01kNg3hs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f9b353ac8b64c3be;
-	Fri, 18 Dec 2026 09:11:04 +0000
-X-Mizu-Trace-ID: f9b353ac8b64c3be
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6243a59b-6c51-4706-9583-551e3c33e1e8@linux.dev>
-Date: Fri, 18 Dec 2026 17:10:54 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRWP5Zb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A310A1F000DA;
+	Fri, 18 Dec 2026 09:11:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585089;
+	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aRRWP5ZbR3rqXWDD73BrotIA3cK76ko0QPzBlPEf6uSSZf1BPsUNCKWM7L/WuerW6
+	 HjxUgW3X/55uKpdwy29tmRKFKOmG/mtB8hBC8FuJzZwDVwJZC8n08YN+Nn3492a3xE
+	 SYgdI99xoo2oCA1nzZOsLMX+r5STdaLKpzouQGZsLlid7f8RmsFriWZ6cwX+1wV2mu
+	 dVZxXp78PNZXKGa4SjUUXhWzfL03mofqeQFd4jcfJMEtcJ4MZEtvxKH2hmw0hNL/Z4
+	 L1zQPNbV1qmMkGT6pVW4sD5p73DsOWO2uUdGtkYLz65r/s/dQyS8Dbvrw/8ATcJS5m
+	 aGFmHhpfhbfGQ==
+Date: Fri, 18 Dec 2026 09:11:22 +0000
+From: Lee Jones <lee@kernel.org>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>, Ran Bi <ran.bi@mediatek.com>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>,
+	Nicolas Boichat <drinkcat@chromium.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device
+ matching in probe
+Message-ID: <20261218091122.GA13269@kernel.org>
+References: <20261217202727.3810229-1-lee@kernel.org>
+ <20261217202727.3810229-3-lee@kernel.org>
+ <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,59 +70,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, Justin Suess <utilityemal77@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Josh Don <joshdon@google.com>,
- Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>,
- sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/sched_ext: scx_flatcg: Clear SCX_WAKE_SYNC in
- fcg_select_cpu()
-To: Mahdi Alizadeh <alizademhdi@gmail.com>, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>
-References: <20261216200145.99303-1-alizademhdi@gmail.com>
- <20261216200145.99303-2-alizademhdi@gmail.com>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261216200145.99303-2-alizademhdi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
 
+On Thu, 17 Dec 2026, Roman Vivchar wrote:
 
-
-在 2026/12/17 04:01, Mahdi Alizadeh 写道:
-> fcg_select_cpu() inserts the waking task into SCX_DSQ_LOCAL whenever
-> scx_bpf_select_cpu_dfl() sets @is_idle. On an SCX_WAKE_SYNC wakeup,
-> scx_select_cpu_dfl() can return the waker's CPU while the waker is still
-> running there, as long as that CPU's local DSQ is empty and some other
-> CPU is idle, and scx_bpf_select_cpu_dfl() sets @is_idle for it as for
-> any CPU it returns.
+> Hi,
 > 
-> Two tasks that wake each other through a pipe can then keep one CPU
-> busy through its local DSQ, and dispatch_one() doesn't call
-> ops.dispatch() while the local DSQ has a task. Tasks waiting in
-> FALLBACK_DSQ or in a cgroup's DSQ that this CPU would otherwise pick up
-> wait meanwhile, and a task that may only run on this CPU has nowhere
-> else to go.
+> On Thursday, December 17th, 2026 at 10:28 PM, Lee Jones <lee@kernel.org> wrote:
 > 
-> Clear SCX_WAKE_SYNC from the flags passed to scx_bpf_select_cpu_dfl().
-> A CPU it then returns with @is_idle set was idle and has been claimed
-> for the task, so the local insert can't land behind a running waker.
-> What is given up is placing the wakee on the busy waker's CPU.
+> > The parent MediaTek PMIC MFD driver instantiates RTC platform
+> > subdevices even when the optional RTC child Device Tree node is omitted,
+> > and devices can also be bound via sysfs driver_override.  In those
+> > cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+> > succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+> > subsequently crashes when dereferencing rtc->data->wrtgr.
+> > 
+> > Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+> > and fall back to platform_get_device_id() when no OF match data is
+> > present, returning -ENODEV if neither match path provides driver data.
+> > 
+> > Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+> > Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
 > 
-> Found by model checking the BPF program against a model of sched_ext's
-> dispatch rules, then reproduced and tested on Linux 7.3.
+> I'm not really sure if this bug can be observed during normal usage,
+> since all mt6323, 6357, 6358, 6359 and 6397 have RTC nodes in their DTs,
+> but I have reproduced the issue by removing DT node and triggering RTC
+> alarm. The driver doesn't dereference NULL pointer anymore and alarm
+> works as expected.
+> 
+> Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6358
 
+Thanks for taking the time to test it.
 
-Hello, Mahdi,
-
-I tested this on sched_ext/for-next (8c5152f540fb) in a 4-vCPU
-QEMU VM. With two tasks ping-ponging through pipes, a 1 ms sleeper
-pinned to the waker's CPU was up to 28.5 ms late on stock flatcg
-and 5.8 ms with both patches applied.
-
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-
-Thanks,
-Tao
+-- 
+Lee Jones
