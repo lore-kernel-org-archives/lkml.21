@@ -1,49 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625813;
-	b=w3UHdHRbXQmoJ9dJ/aGWSKQ3sIjftgGpG2owy2pIDov7L1LA8bS9y5m2yrqTxPxHNp9n
-	 ELekIyOWtzZc1pw/7rGQNWg1pJvwUjxnlLCJx8zyg8RrrEsE2dABm5rYEj79nXxV6u4TG
-	 nM1we5B+ZgzL9B9z2KEvKb1eydoPgev1qwOM3y9RxBz0kKB3UBaHGH7lyQmdjRlD+8z5w
-	 a2BfDP0q2L660mCYHZuM4jwmN1qQLEi2efRbKQSBfeS2EocTyXYjCZTKG5OPqaXBPADJi
-	 GLzcnbx2dwBO1usNe4xMMnMbK0LcOTHuKsjfkHOwrV1lWFAY9vl/IJ+zpOa55J/jOhQ==
+	t=1797626006;
+	b=Z5WcTEQiTEtHL9doWb/+NQdhULlG2PFjHuf/rPfxnms/iESjuJDh4CPRgxaPvIjhA9/z
+	 6r1t0sTdp/OniVW32KKY9Np2mEyTGuR+othpj6Vd+x7FycfEXtaQm6blflt0mrLhh2kfh
+	 bZbxAXJUudOABoAcks6isjsy60ILeahZNLoUulqEyH95ZgFeqqAnI4lON0ieNIAooG2te
+	 wJukgSiEEa9EgpmwXOHUmhJmXlrXqCzPTF5rSs4KMUq83ij9dWlNDRmbjl2SiVnunslvu
+	 fFUaK/X+90iULCDdxoMWdHEt2TATrjliZiFTY6oH8bh0jvPeqC58avOBVobXCKcb88w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625813;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=u7qsB/fawGkTzgTGxBzQ+hw+h57b6uSvmJ1Iv01ESu8=;
-	b=TrgszjSTn5RsiGaogGt2jabb85r8+Eacjijpuo3Rz2HY5UUkYyU7bqEVU3YG6526z6++
-	 H8lNlm6M1dbH2Ozapf3daUcGRZ7ecyi3w3EPM6xM17Jv7yuSTPU56RFnMDpavrHwTu3LK
-	 Z8nhhJ8fEu/vGVU1gNba5XsagDu2I9lhxtYzK5opQGS8IXZCqHXTHUQvwSh6LaUWV7uBC
-	 cNbkFKkjgxv9i6z4yyrTHjwYhUsmG9TuN2PAe2Qji307mtWG+kSyNW0nPAyr1PgukPrBF
-	 vrI8M2tPh+xzvOe5BvjdagAHEkBv7ucJ2RKmDSJnQXf1Ao7a6/J3WuE5AkVb5dwK0SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626006;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=KkxN2cV7CUR980oyPpISmbAdAoZC/UEc6igSR0rDLxA=;
+	b=ebqLT5oNjVt50EOGbf8xaR844kR/MEFR/TZywWl/dwkFM0HWYaHDKeyiHJGFVy3cf70e
+	 DR1l650G3+7q8YXgIX5wQ0lOht/kWZurfxgihw2BVlr4xmgp6a7MA893GFUzcm8jA1VKT
+	 3cSQRloXLBomoW74RjkrUeemjawZ67MYVRjr+zmqi4iEk9oz/vw1yllViCYC6ozXxIwYd
+	 I6+MbC1vkjTrAShLXzXx9g9dUzvZfXhx1M29IPes/UpAn3m+rZV7caXX4a03CidaZv1H3
+	 h4k01MqX0jKHD+Hf2Ow4VcoSg3EVq/jQlLq+OOblV5osUg1rWvvXNmw4t+o7svzAgVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFkl7x37;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/NWy0dx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5204F606A331;
-	Fri, 18 Dec 2026 20:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC00606A32D;
+	Fri, 18 Dec 2026 20:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFkl7x37
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3EF71F02836;
-	Fri, 18 Dec 2026 20:30:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/NWy0dx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5331F000D9;
+	Fri, 18 Dec 2026 20:33:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625813;
-	bh=u7qsB/fawGkTzgTGxBzQ+hw+h57b6uSvmJ1Iv01ESu8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NFkl7x37I8i+943sw/ubnZEROR+mQzillxT616JEpe7gJMo0/HqJ1IcCP8g8Exdkf
-	 kG9HwW8BLi62R8QDJ7xqiWtg5gvEo+HNSrkLC9uI2YQYYhApXyLQjxP5YBio2cEMmH
-	 pmlFAXRH7GWKl+u7WtduFeNd3NwUBmhSIzywEs5VLHscV3ep05+RhtcZy83I6sF2YH
-	 3bSUTUMmKVfnHvgBgeCUztuo4JrrdrKUFbtXqtlJMIkiDeLNIKUDTioqbFvliLnWun
-	 boq2QwKiVmjbU43i2M+YiEY69vC6IBU/jZeRJGwHQROcyaKrnMbkz6mnpvhKaBh+de
-	 vFu95MkWd3ROQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D35392ED58;
-	Fri, 18 Dec 2026 20:30:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797626005;
+	bh=KkxN2cV7CUR980oyPpISmbAdAoZC/UEc6igSR0rDLxA=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=d/NWy0dxY5015EWXGhTCDfXqZbJcjBf+CClOvZ3RlLSIVVNBcxKqb2mWg1jzJFx7g
+	 InRLWBleWeJDzxcYpfczqamMUlbcBZAC9YJpB9zb6EJmTxn6KCvBNWFH++tjlmZwv2
+	 2QGaiDGmCoOhjzfqrXhaxwhg7QzjsLP1uQQzG8jgTXD1b4oduySTxyc9YzY6hO0Vt3
+	 8DVbqSK04KZ7z4pt0dMwhDB8xv6UnYTEgp6FqaDMvC2Nwq0MKd4sCPf1Ms1rs+NATB
+	 etEHrg10QEzfrzljelbvYUbWjotfZ1dRhkqmfQbpqU895t+tc0vFVBwOeyK1+rfS0G
+	 tGLGpkGJehqiw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,51 +48,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: hns3: shut down timer and work in
- hclge_state_uninit
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179762581149.1942103.16804015435017817828.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 20:30:11 +0000
-References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: shenjian15@huawei.com, shaojijie@huawei.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- yangshuaisong@h-partners.com, kees+treewide@kernel.org,
- chenhao418@huawei.com, tanhuazhong@huawei.com, linyunsheng@huawei.com,
- lipeng321@huawei.com
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 21:33:22 +0100
+Message-Id: <DNO58GWOMVVD.3Q9DWS59YQEDR@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Cc: "Andrew Lunn" <andrew@lunn.ch>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Johan Hovold" <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@suse.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <dmitry.torokhov@gmail.com>
+To: "Leon Romanovsky" <leon@kernel.org>
+References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+ <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
+ <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
+ <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+ <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
+ <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
+ <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+ <20261218190248.GI32164@unreal>
+In-Reply-To: <20261218190248.GI32164@unreal>
 
-Hello:
+On Fri Dec 18, 2026 at 8:02 PM CET, Leon Romanovsky wrote:
+> On Fri, Dec 18, 2026 at 07:37:36PM +0100, Andrew Lunn wrote:
+>> > What does it take for your tooling to properly work? Is it enough if a=
+ patch
+>> > series applies to your tree?
+>>=20
+>> Base the series on net-next, and use the correct tag in the Subject:
+>>=20
+>> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
+>>=20
+>> It will then get picked up and run.
+>
+> It is a little bit awkward to send driver-core series which is supposed
+> to be applied by Greg and/or Danilo with net-next tags.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The series would contain a networking patch and if we use an immutable bran=
+ch it
+would land in both trees, so that seems fine.
 
-On Thu, 10 Dec 2026 16:02:26 +0800 you wrote:
-> hclge_uninit_ae_dev() calls hclge_state_uninit(), which sets
-> HCLGE_STATE_REMOVING and then drains hdev->reset_timer and
-> hdev->service_task with timer_delete_sync() and
-> cancel_delayed_work_sync().  The misc vector interrupt is only disabled
-> later in hclge_uninit_ae_dev(), so an in-flight hclge_misc_irq_handle()
-> can still run while this is going on.  On the HCLGE_VECTOR0_EVENT_RST
-> path it calls hclge_reset_task_schedule(), which passes its unlocked
-> !test_bit(HCLGE_STATE_REMOVING) check and then re-queues the work with
-> mod_delayed_work(hclge_wq, &hdev->service_task, 0).  Nothing stops that
-> rearm once cancel_delayed_work_sync() has already returned, so the
-> cancelled work is queued again.
-> 
-> [...]
+>> > If so, I think we could split out a prerequisite series that has only =
+the
+>> > relevant driver-core and phy changes and subsequently merge it with an=
+ immutable
+>> > branch?
+>>=20
+>> That could work, but it would be more normal to merge the core now,
+>> and then all the other parts in the next cycle.
+>
+> Agreed, given that the merge window is almost here and we are discussing
+> just one function call, needed only in driver core.
 
-Here is the summary with links:
-  - [net] net: hns3: shut down timer and work in hclge_state_uninit
-    https://git.kernel.org/netdev/net-next/c/9cadffe375dc
+Sorry, but I don't see how this patch could make it into v7.4 even if I wou=
+ld
+not have objections.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+We are discussing adding a new lock into the the absolute core code paths o=
+f the
+driver-core and v7.4 is expected to be tagged in two days, so this patch
+wouldn't even make it into linux-next before the merge window opens.
 
+Something like this would need significant soak time in linux-next.
 
+> I am also unclear about which part of driver core we are discussing.
+> Andrew and I are talking about providing a "legacy" API with minimal
+> changes to PHY for now, while Danilo is proposing a full PHY conversion.
+> Is that right?
+
+No, although eventually that would be great. :)
+
+For now I'm proposing to *not* add a new driver_lock, but do something clos=
+er to
+your approach from v1 (or rather use device_trylock() together with a
+device_driver_attach_locked() helper).
