@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609377;
-	b=5TSeFT352R0k7ksNHGSHbaI+/4ps+Ri7nk5QOKke11Vm7DHfUe59bj0l4jddmwZrZ7h6
-	 NaIlSE11sou0eBlHbAFpQQxL2TSb127XKi3mRq4mBRsrqSjhP9bbZ9HG0Mygk2GV/ZglU
-	 i5RHdauYpKeqMWACYto/4EM31Sc5vphFrMkq77xGpoR13ctnIUCs5UPBioUOIvsi/2Qne
-	 Bz+/jeYqZue8i4cpD/4zSeSTv3+YP3qi/mK0pdIPms8n5CEqHI1ioTEi30QbYDpeKrA+4
-	 E29vP7Rj21kf2stV1GxYL6luksclXIk/LDgp7jhAqu7kJ8ZlHKyO484OOcy6VSm/lBw==
+	t=1797609389;
+	b=HoissqmRvlOIvZFPugrYRfLjCuQxRD6ObxZcr0gV72tMjKdVNhrz9thRFFAnMlaTNcwY
+	 uld1VFxmDJTYjNFHXwJbNVCLTyRwi/iu/ONmuROZ8/uhDuKWIm1nswc13v0pO0+FMebWr
+	 1YGXgu7rnEs6iHBGTynL11T/KZV1QtAJaLotgSRof7XEd9W2z1T0aGbCN3SnAhU5eARiU
+	 1p2PLjIrCpiG4CwNXWa5NQ40NOUvzD69jIqG3tMjp1V13df0iatXB4Pc3X+xdVs95vabU
+	 QD7Um8v4lATN6SZ+gO29zc8lRXS+vUdLQRT1DknXUz1uEcbc9sk+ZMFzQXmEOqA0ogg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609377;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=k+/gNTzB3SAbqNxZVVQtNxxDMymPHFwQk60k30uugQU=;
-	b=2VJo/34Ekt2vDqVY5sJhNX0DpmZ0NGlL6c8hALd0gj9ynYU921p18eE6uIbuGOKebK0W
-	 U//UQjwbBXuqG91tGtpQ9Sj52TraoSs77KgAcdYbawKLgayWvHOvIPOdmYz1BiqLmUZ6Y
-	 N+RL6iRn/QAJtkdhjzAEUpInC/HCl9HdmIqgAwVJ1KOg5aM283G46BI7jlk22OywfGcZ9
-	 azkBt1NPAcnYdEEZuCAjt67zMoEyYXlZ5OmWImEZmXxumsTJVJ3z7KsD2eH4POJez7CeA
-	 C1fsIlMf76+J1TLGbVghdWa64zmoaf8rvElJoCUuUrOVFuel+V0t2Ae7TFyAazO8yJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609389;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
+	b=dMXnluI9uFRgxm7Q1LHCRVUk/wPcs95dkEyLHGyZ3BZM3DOvYHPcxWVxt271myfO/sOL
+	 m7o8YGKpkSEKM8pjClMmt76hAzatyYRrHVelAq7Qf9N4nXVx+QpIpjmTUj7scBIGfvAY1
+	 t7vkm+VE2ZvWeMFq2BPjrCsLnL0JL8WY0NkV0XFXp9o67MhSKb4AfX1JyeVnVrJbkC0O4
+	 a1JKC9PZJZPrvj6rq6F4OB9i7MgHZey92R48GY0AcGrzMvKlUq1r4wPqahJStw8EiVbSi
+	 pLXHczyUtlg9P08UsUk+pIZr7bOZPqTHLUgQED62O2RILK6nvkuCeVhH7CF+TeDgjwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2768F606A32F;
-	Fri, 18 Dec 2026 15:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2768F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F78606A32D;
+	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C8071476;
-	Fri, 18 Dec 2026 07:56:13 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABF543F86F;
-	Fri, 18 Dec 2026 07:56:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797609376; bh=T9WnwrGlwTSoqEaRW29Gej4/Jhu4hLEhxj+L3hIF1QI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VCgd8HzFH6g+aTEdg6LKue2onyZSo1pq4YhXR+7Eujpy/037O1ZKNJBJX3iuNjdao
-	 v8QpR2TChPbGNcdZ3zq+buudbZKTunbS+vwb8jykjBP9yDw7N11Z6rVAWpEcXIfThm
-	 SNLTdPH4ernWua3vSYAsn9Nq+dbcy7vrbnfdc4Js=
-Message-ID: <7f45c1b0-d7f4-456c-b177-a29c59f858fc@arm.com>
-Date: Fri, 18 Dec 2026 15:56:13 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcbgQ7ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7A1F000DB;
+	Fri, 18 Dec 2026 15:56:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609389;
+	bh=JBtakhQqRHfwDGdxPzek/MciKW7mmNeBQxTpAlGyNuM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EcbgQ7maCMUytyjOk2R1GeOvq+lAcQ0A1Q1cawesUHQPCdY/QMGhTVuQz3OLmb4aJ
+	 pZbRKggTJdqq6vGeA3qhNdhZnYsEAYtfZQWsWrL0AflKbzzPaL9LijAiOg086yP5zE
+	 BiIOnbvm+Z2QMD4po7whtaY9Q+QYPL68BKzKKWd3XJz+j7FO7d9XCgPCCN7Y1yjs2S
+	 VQJRjG/74a8aMtGSjxni9XgQrK10OA9BQjT622795nMvOyrHb12VQ8Lf3QDmV58UZv
+	 tPuyk5OddgnOwp0GhHasyXGFn20afH0D68yKkLyvEYJjCfg6d6gczIVLHeNR7FXiJL
+	 7trhdGqR0VEpg==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xeaJm-0000000D3XR-38wA;
+	Fri, 18 Dec 2026 16:56:26 +0100
+Date: Fri, 18 Dec 2026 16:56:26 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ayVXqi8FBOhq6OvB@hovoldconsulting.com>
+References: <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
+ <ayKqpChUiPuq5_1e@tzungbi-laptop>
+ <DNM9S9NYFSBN.2ALO7TK2649QK@kernel.org>
+ <ayK4mBvTmt5VJJNs@hovoldconsulting.com>
+ <DNMBHA09SS7T.1X578I917BUGP@kernel.org>
+ <ayOc2m3w74jJvnFE@hovoldconsulting.com>
+ <DNN07AYM4ISL.2ME3GHN3LGTOC@kernel.org>
+ <ayVBwFveJMcD--Ws@hovoldconsulting.com>
+ <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,116 +79,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
- without an MSI cookie
-To: Jia He <justin.he@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, iommu@lists.linux.dev
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
- Nicolin Chen <nicolinc@nvidia.com>, Alex Williamson <alex@shazbot.org>,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261218150624.2231800-1-justin.he@arm.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNNYGXWNF2Z9.37L3UHLZ3NIUC@kernel.org>
 
-On 18/12/2026 3:06 pm, Jia He wrote:
-> When VFIO type1 creates an unmanaged domain for a group with an
-> IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
-> that region bypass the IOMMU. On arm64, virtio-iommu can report the
-> ITS doorbell as IOMMU_RESV_MSI.
+On Fri, Dec 18, 2026 at 04:15:18PM +0100, Danilo Krummrich wrote:
+> On Fri Dec 18, 2026 at 3:22 PM CET, Johan Hovold wrote:
+> > On Thu, Dec 17, 2026 at 01:24:05PM +0100, Danilo Krummrich wrote:
+> >> On Thu Dec 17, 2026 at 9:27 AM CET, Johan Hovold wrote:
+> >> > And it's not just about the implementation, it's also the implications
+> >> > for the driver model where random resources can now go away from
+> >> > underneath a driver that is still in use
+> >> 
+> >> There are no (new) implications for the driver model. The driver model's
+> >> lifetime contract is that device resources must not outlive driver unbind.
+> >> 
+> >> Class device implementations have to synchronize unregister() with the file
+> >> operations of the underlying cdev, such that drivers calling unregister() from
+> >> remove() (or via devres) can safely release their device resources once
+> >> unregister() returns.
+> >> 
+> >> IOW, we have to revoke the association of the underlying cdev and any open files
+> >> with the driver and drain in-flight callbacks to complete before releasing the
+> >> device resources.
+> >> 
+> >> Subsystems use different approaches for this. The most common ones are srcu or
+> >> rwsem and some flag; the revocable implementation makes this more convinient as
+> >> patch 3 demonstrates.
+> >
+> > No one is arguing about any of that.
 > 
-> Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
-> iommu_dma_prepare_msi() returned success if the domain had no sw_msi
-> callback. It now returns -EOPNOTSUPP for this domain because it has
-> no cookie. This causes its_irq_domain_alloc() to fail. For the first
-> MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
-> which VFIO_DEVICE_SET_IRQS returns to userspace.
-> 
-> Installing a fault handler changes the cookie type from
-> IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
-> an MSI mapping. For either cookie type, allow the device to use the
-> doorbell address directly only if the domain is unmanaged and the
-> address falls within one of the device's IOMMU_RESV_MSI regions.
-> 
-> Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
-> I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
-> in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
-> VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
-> 
-> I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
-> with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
-> 
->   drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
->   1 file changed, 25 insertions(+)
-> 
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index b486b8bbd1fc..767e8fbd3c77 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
->   EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
->   
->   #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
-> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
-> +{
-> +	struct iommu_resv_region *region;
-> +	LIST_HEAD(resv_regions);
-> +	bool found = false;
-> +
-> +	iommu_get_resv_regions(dev, &resv_regions);
-> +	list_for_each_entry(region, &resv_regions, list) {
-> +		if (region->type == IOMMU_RESV_MSI &&
-> +		    msi_addr >= region->start &&
-> +		    msi_addr - region->start < region->length) {
-> +			found = true;
-> +			break;
-> +		}
-> +	}
-> +	iommu_put_resv_regions(dev, &resv_regions);
-> +	return found;
-> +}
-> +
->   /**
->    * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
->    * @desc: MSI descriptor, will store the MSI page
-> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
->   		case IOMMU_COOKIE_IOMMUFD:
->   			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
->   			break;
-> +		case IOMMU_COOKIE_NONE:
-> +		case IOMMU_COOKIE_FAULT_HANDLER:
-> +			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
-> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
-> +				ret = -EOPNOTSUPP;
-> +			break;
->   		default:
->   			ret = -EOPNOTSUPP;
+> Great! But then I don't see a reason we can't go ahead with this.
 
-Just remove this line. I'm not sure why it was ever added - if there's 
-no MSI cookie, that just means there's clearly nothing for us to do 
-here. That shouldn't be an error. Sure it might sometimes be the case 
-that someone forgot to set up a cookie that they do need, and now their 
-MSI will go wrong (which they should probably notice fairly quickly...), 
-but it could equally be that for whatever reason they don't need one.
-
-On Arm at least we're liable to start seeing more things with GIC stream 
-interfaces where they can just send an EventID payload directly to an 
-ITS without it ever being an actual memory transaction, so they don't 
-need an SMMU mapping or address swizzling but they also don't need a 
-HW_MSI IOVA reservation either since normal memory accesses don't go 
-anywhere near that path (since it's right at the source where the device 
-itself knows when it's signalling an interrupt.)
-
-Thanks,
-Robin.
-
->   			break;
+Because it may not be the right tool for the job.
+ 
+> >> In general the goal is to synchronize an asynchronous scope with driver unbind,
+> >> and not to revoke individual resources.
+> >> 
+> >> (However, there may also be a few cases where this can make sense on a subsystem
+> >> level. Patch 3 also provides an example for this with struct gpio_chip. AFAIK
+> >> there are (legitimate) cases where a gpio consumer has no lifetime relationship
+> >> with the gpio producer through the driver model.)
+> >
+> > That's the concern, that this particular abstraction promotes the kind
+> > of thinking that this is about individual resources that should be
+> > allowed to go away at any point in time and leaving a crippled device
+> > behind.
 > 
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> I don't see a reason why anyone would need to do this if the subsystems already
+> provide the corresponding synchronization as discussed above.
+> 
+> If this would be a huge intrinsic motivation for drivers to do this kind of
+> stuff, then it would be an indicator that the synchronization of the
+> corresponding subsystem is insufficient.
+> 
+> Otherwise, this is nothing that drivers couldn't do today with e.g. SRCU+flag.
 
+Perhaps they should not be doing that.
+ 
+> Maybe picking a different name narrows the scope enough to make it clear that it
+> is a helper for class device implementations?
+
+Yeah, that may be a way forward.
+
+> > GPIO and reset providers generally don't just go away unless root is
+> > unbinding the driver.
+> 
+> AFAIK there are hot-pluggable GPIO drivers (e.g. USB ones) and there are dynamic
+> GPIO aggregators, etc.
+> 
+> So, a GPIO provider can go away without root having to do anything.
+> 
+> Now, I don't know if it is possible or whether it makes sense to always enforce
+> that GPIO consumers are unbound before the corresponding producer completes
+> unbinding. If so, that'd of course be the better solution.
+
+We have device links that can be used to unbind consumers when their
+providers go away, regardless of how they are unbound.
+
+And that already happens for most cases on OF platforms today with
+fw_devlink.
+
+> > We can deal with that by telling people to go away when they complain
+> > that hitting themselves in the head hurt. And we can enforce that
+> > message by tainting the kernel when they do so anyway.
+> >
+> > We could even consider suppressing unbind attributes.
+> >
+> > And if we really want to spend time on this (when we at the moment are
+> > drowning in real issues that need fixing), then we should look into
+> > unbinding consumers when their resource providers go away.
+> >
+> >> > (just because someone is hell-bent on causing mayhem by unbinding random
+> >> > drivers through sysfs).
+> >> 
+> >> I'm not sure why you are framing this as if we only need this to protect sysfs
+> >> unbind; class device implementations don't know about the underlying bus of
+> >> their associated parent device. So, they have to be capable to deal with device
+> >> unbind e.g. caused by hot-unplug.
+> >
+> > Because this is largely driven by that. Module references used to be
+> > enough to prevent root from unbinding something that's in use. The sysfs
+> > unbind attribute added a backdoor without any safe net, and 15-20 years
+> > later this becomes something that's suddenly a big issue for a couple of
+> > developers.
+> 
+> It is not driven by this at all; remove sysfs unbind entirely and class device
+> implementations still need the exact same synchronization because the underlying
+> bus device might be hot-pluggable.
+
+It sure seems to have been driven by that (gpio, reset) even if
+revocable started out as a way to solve the chardev issue (for misc
+devices because of an implementation detail with those).
+
+We generally don't have any consumers except chardev that stick around
+after hotpluggable resource providers go away. But any such consumer
+would be better to have unbound so that user space is notified, rather
+than keeping it around indefinitely in a broken state.
+
+> > Fixing this at the chardev level for the valid hotplug case may
+> > therefore be desirable
+> 
+> Did you see my reply in [1]?
+
+I only skimmed it. Will take a look again after the break.
+
+Johan
