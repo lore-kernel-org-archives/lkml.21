@@ -1,126 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797582833;
-	b=lIiq0+u/0FtjU6PTqORTiX/z/gYWmSTSjDK/kT7eFpqoOYZ2rqRpnI4rVtqYIKP2culr
-	 Qqn8+TwXXgb1r/aZLJXT5q9fang6trfUt3WzDhub0YKT9V57G3k/UcrRtYWfQr+x554Wh
-	 Z+0k0bAphkX6J6g9Lfxh/KWCryhfAMbr6O5ItiDPOVHnmQId+djkqwvPPG/LsZwgtCIXl
-	 LKF8MvoizXdTBFYCBF3oCRR82Q9txuwX+N5/R7SaE0BntkO1ngfaTtvG0v3FazhblZyN2
-	 TJPOWNxXvJvdDNfAC9jBEAOHHWOnx64AxIyknDWqcYAV8UKfMzx6X7845Hpr/Sbf12A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582833;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID;
-	bh=yrRMkSlsTZbjFSMbq/tAYtIwbeLEq10kBsXtD1419KA=;
-	b=LqcKPoObkYaEkBcUc8hhhgxuYj3dgWTsWBoC6bzCsv56rVaC19XnDlz5f6k6l4c01Vmo
-	 Smt8WtrQ9Jf2bAY3RyHJyf0F7FGE+kxdNwPq3/9NR5pw9pdADs8HTBK3B0L2iphCKDpCO
-	 kNkJKHPvsrnJ0zgfMHLekXm+i/p2eqclTzg32YDjCHAxVb21hzhCcgHc2oGmrZ2QLYtV9
-	 2FnmtBIyJ4J6eSfjWEDLPJ+Rjm6P5b8Gokvxww839BwXJwVJuxXdfdRYRTBqNV0y5UnXa
-	 xDnwPaDxwDbbFBXfXSnCVHlHC6ogVa3enryx1l0y9nO6OUkEdhHPTUPKUYU3eEL7CqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=Oyvte2In;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=xdhlfEFj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797582837;
+	b=MXgv656x3KNx1CDlZpTPCXFlRlKi1mGUiJaD5pwsu9BOTAOz6Aw0Rz6TzCvsYyUPLTE1
+	 s82E2UaHN5Y7ceuF6L0s1BkUt87MghxROgBTtgC+xAy9hljZ3FqOqqJuYUAzgFw+b0uUm
+	 zLCxMQ7vQ0ut3OFERkJQiE2fbrAvKgoQZ2/fsPtig6ykmSYHggVWxeLYj4Rhy6nWnE9Mi
+	 QfI1TOIu8EqNwQVkCAZylsA3HVwBpYj2yypgM+1LNx9aQtZFFGX3lNjv8AHAlMPERUC2y
+	 lRbc9x2tBIsEXhhVDjVHj8sa91HXti1sGIhIkbcKVRkcaQc0q+ofPSYydtTUlPVA1eQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mzByG5F1nAAsUmsxOcNyRBYkJpZQPUIOKU6iszL+lvg=;
+	b=Lcag5L7IkMxX4DUrTz16m6xb7TYuFIBr/ULCo9F/Ciu+nXA6L5cLKG3dTvHX0newIm1o
+	 mYVNAC0BQOdpYW2V+7m3AYPuM6b4ugGo7wd9cioObZf7DkYQH6lgApPdXowlTqqfPJm6/
+	 EJXtpEEySmbIBD9Qxa4iFWrleCy/IDHeA3SNmNdrA9UZZi9cnuaNZDQFxotLbLYMFH6L0
+	 0zhuwdXHbz1tNepXAdATtxMGTChmf9oBpP6EFOm8wHX1iGn6LE/w60FhE+BVAoviUatZ3
+	 PDcW7RzW1gHF46ERJQvbk/x59A/HrHHRSANMUI7UPLGDy46fW//R9MY8xInSTf4JZHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR;
+	arc=none smtp.remote-ip=91.218.175.135
+Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D099606A33A
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D099606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECC7606A33D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CECC7606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=Oyvte2In;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=xdhlfEFj
-Received: from pps.filterd (m0246617.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI5q3mU272254;
-	Fri, 18 Dec 2026 08:33:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=yrRMkSlsTZbjFSMbq/tAYtIwbeLEq10kBsXtD1419KA=; b=
-	Oyvte2InAkDNS03aKLaIi+2sjg2l7Wy7wJZ4EbGujWjVZMG/uxx2cK/BVnCrIMXO
-	ymV9PfciGfuYVQtV6XCyxIA68ix1cLJ+OeA+tIGoEhT/p46byUGpEm/WSPUD+v+Z
-	U+dTpZh26CBFvUn8V73hE2IX8Xe1dPWXa3fAB8crZ8jOkTdctsQc6gN3m1lNf/y+
-	4EMsE+EHCPAXvh4NHKASFMCg0TWaw2dZMLzYLnJ+TtF4h4b8Q1NwLVT+TtShebap
-	ckxlpUkpCDWeWtxuYER6vNAURw2KLi83wjxbxgd46mHqhk75xv0k52XPJv8BAkFs
-	VLUxKueziYW4rOx6xNo+Qg==
-Received: from phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta02.appoci.oracle.com [147.154.114.232])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyhbsxwq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 08:33:42 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7O9Hj613239;
-	Fri, 18 Dec 2026 08:33:42 GMT
-Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11011038.outbound.protection.outlook.com [40.107.208.38])
-	by phxpaimrmta02.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jn011ajsd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 08:33:42 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fHRTluzT+8+JrNAV4guijxVWRbW8DneL5oU6tSWTygIFl9qLPc6OF2vZjvFQyOgkZc+Zp2/+hZGODWKD4ywVadqvNTTHlsn4CHAdPbnTOJyPRoBSywv6UsenSLTdMzAnRVBbJxpPDlrME8ZPaKQlkyRn5ccAyLJaja7n251QZOOTwPyevll6hnX+K4YmftDn/S4QqLXhIRawwOFVAH325i2NIbMK5TwB3O3r8oao39J+E4GAzckGWp3ng+TFe5FhXZzL4gns4r6HI44i53/Z553EoLGURsBadujsPV5jC5WtwEW75rfaFfMzBYIv1HeF+TwavCm42zyTy2KO3k0DxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yrRMkSlsTZbjFSMbq/tAYtIwbeLEq10kBsXtD1419KA=;
- b=CofZHv9Of290oZGjNJGltJSfvTeKdvvO7BbS7xYZ4KVBTHT1kQs+/Fdm4N7DpEtLtOxl9e4A587Zxydsx+eu1utk83N7YSLz3BbFHh5Nwcal4CwqXNQs90E21F5X1TUoZgcz3HvJbvcK/ZombWMjMVX/MkhGgIgcOFlP81h4mbTptWE35fQnelPzT9w9ByHPUxDtKiDlqctVg9ghcQ2YMYZ/3v9z1EnLscoFC1DJFfyQRTq/d3TYkAltKFE2YLxkV2W+uxO8A4Qyffjq0zBQYI7S3V37xlQaj8iIajTaBeMWiRAN3dToy2UmRHWsqG+cuPUG2JQAxWFasUFh1cHd9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yrRMkSlsTZbjFSMbq/tAYtIwbeLEq10kBsXtD1419KA=;
- b=xdhlfEFj+ukg1kC5123aqDRXuXHBfqN0TglF2/A3T11I5ZN6xYXCrji8gJ3/0kz4ioq4OnUrlSw57x76nlAg0UqoKmnhNtPGHhTzab9BEduzzemnot9XACI2fn3HLWQ1+HhftVMtZjj2igx1/AhkPTLUAhvzJE1e68slfrVyZpI=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from DM4PR10MB7505.namprd10.prod.outlook.com (2603:10b6:8:18a::7) by
- SA1PR10MB7595.namprd10.prod.outlook.com (2603:10b6:806:388::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 18 Dec
- 2026 08:33:40 +0000
-Received: from DM4PR10MB7505.namprd10.prod.outlook.com
- ([fe80::f14:5389:d117:967c]) by DM4PR10MB7505.namprd10.prod.outlook.com
- ([fe80::f14:5389:d117:967c%6]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 08:33:40 +0000
-From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-To: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-        Joseph Qi <joseph.qi@linux.alibaba.com>,
-        Heming Zhao <heming.zhao@suse.com>
-Cc: ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: [PATCH v8 11/12] ocfs2: exclude holes from the xattr bucket's name/value length
-Date: Fri, 18 Dec 2026 14:02:39 +0530
-Message-ID: <49a7db58969bed684895968da0e97027e7d5c446.1797582668.git.siddh.raman.pant@oracle.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797582668.git.siddh.raman.pant@oracle.com>
-References: <cover.1797582668.git.siddh.raman.pant@oracle.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PN2PR01CA0064.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:23::9) To DM4PR10MB7505.namprd10.prod.outlook.com
- (2603:10b6:8:18a::7)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N6QHkDNR
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NhUfVbR51swnttzmq4uBEeOfpuo1jyUihia98FmWzIo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797582833; v=1; x=1798187633;
+ b=N6QHkDNRDIUDvcJkoBNlr9dylTVo/3T8eAndIL/3D81zvBlqRRb8djsp79Ga9LrG3tj1OxfU
+ jPx+tSjs3IJd7jJ9zT9fHyltc+nDzMk2mbtrSUBTNMGmauREZ6ivkf18YKj7TuQEOfya6022+Du
+ 30dcRac54RxbvxTFWsp2LJPQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a76f3d825728ad3d;
+	Fri, 18 Dec 2026 08:33:53 +0000
+X-Mizu-Trace-ID: a76f3d825728ad3d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <33b0492b-e53e-4ed5-a586-dc3ec525b1de@linux.dev>
+Date: Fri, 18 Dec 2026 16:33:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,159 +58,459 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR10MB7505:EE_|SA1PR10MB7595:EE_
-X-MS-Office365-Filtering-Correlation-Id: cccfed52-541d-4a54-b251-08df5ce19e0c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|10070799003|1800799024|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026140227099003|261026130827099003|261026135527099003|261026121527099003|261102123227099003|261022105027099003|261021123027099003|261022075727099003|261021130227099003|261022115727099003|261022113327099003|261009223027099003|261021135927099003|261021121427099003|261021133027099003;
-X-Microsoft-Antispam-Message-Info:
-	IJHOMqoqldquX8vNW9FCbM7Tzi19fODzPcAWaXdhwbqYc+ZJ2/wPDd2X9m43d7zpj7VHJMUo90Ax4YIoeVd6ut4bKf479NnknCNI2yp/3LrBV2fOJeHRngDz39lTDZtu2tie333hcSCetWJGN1lmtSmfiNJDjngwT3jKADwbg29L0QP5zbI1+Oboq5R8+Fs/EieDwyK/xBzDc2c0Jj01HbEW8UlfGhRAxvgOh3IxM8nRegkUmOOqS0meetMBNZTHV6aGS2aCRKe3gxm20n2vNNGTYIMx1A4G4Xo4ELECe63VoUDY5VmOKC6JmJ8JBPPOniQInV9i53UBmcBVhsGt/M4CrSaEdyyDD3koo+U+Y4B1xjiURtU6nCc4DrDkbJf9e4gYERybjvoSenlcwucPvJo9FpzPGuKkX+ga05e650LUCnrmtMVrq1/RpxHLZf670zxYLjTVT0gDrHnszmNIFu7idv/IA8J9aqX7yqRAEpBGQJi7SjooPd0wp6AgYmETzIbP3ddAfrkWiEuedYjzYaPVsRVd4V1I53x2EiMVeS9dYNzNvoB7Vxt1ECRG1SVJ4hNF9fMuPGY0+3nwAb5WzGnhHXfCRSxJZQ8yESn1TBS5cdTaF70aNCrT5KPINq1++5Ct9jKBQ9lf5zK94gctbnCo09C2a0Xua+kid1uGNR0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR10MB7505.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(10070799003)(1800799024)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261026130827099003)(261026135527099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021130227099003)(261022115727099003)(261022113327099003)(261009223027099003)(261021135927099003)(261021121427099003)(261021133027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?SEcp+s4HgppYi8aJkxtQIWjahs8XxIZ5Oa2kGR/IjuVaTuTcupPZxPczzsCG?=
- =?us-ascii?Q?L5WC+MOlo4V8kUsaf5fZpuOuLfbuaV1enZYjHVUp6/US2XDtp4TRcc+49DqD?=
- =?us-ascii?Q?0wOYWyJU+QHaIR03ImwsyDg+2UhjOokzeWJCUrUCUl3h6r3p9rp7QRx7St3R?=
- =?us-ascii?Q?uQFN5IrfFGIJxoptXVBKzS+s3AjGrjasdklStg70mhda7mP6+gsvPxFwyo4Z?=
- =?us-ascii?Q?0y2sEPrfHbn5k8lPyzlkgXpNbL/wuJAfTX2RZ5wZrfxLGKXQKQYcGivnFWe/?=
- =?us-ascii?Q?hVx5jsXp0JrWw2FKNAjmde3bPpQKIr24Top/3uK6lQ2jDcC1Q/y8t0/GV5bE?=
- =?us-ascii?Q?94h/AlbIZLik9hZ3avKBDqthy2QlSVb8LruX308c+HFe2b1/CYH9MAJdAPaA?=
- =?us-ascii?Q?H04JHESu6yY65iNIQ48Wkj9T0YywVUfEveHuZ+vUsyiSSeaOcqIJbFsK1V8t?=
- =?us-ascii?Q?cJ76KBgJCzjC1A0zqgxisYpmWmQixNZJPwMPkcxweZ/0rLWB1LmWjjGi0d9d?=
- =?us-ascii?Q?EeNXZj5XlxvyTVTnq6QGoQPvcCbhpF32lIpBkaTOrAAL4Pi0JYiS6A44DgbR?=
- =?us-ascii?Q?RoxYalzILdR8vqQdo4E0DubWkRHJOXTLvyQf9SZ7VL28QzQMMnT9GvxJk8Rk?=
- =?us-ascii?Q?V6btXeIc+w6sqFsBVH8fRrv+QZSQ0AmIYM/M+D+w29eRkJ4lanJsanOCrkB+?=
- =?us-ascii?Q?yLCqkUdJy2ionk8Kv6ICzYpt1JLvCqybg9gD3xLSnGRO2Vxas7+1TzE+C+E9?=
- =?us-ascii?Q?M+C0PAI3KkmRvq8dRfAXX9LHDlHzQjs7Q1rJeZPss02jP6UMlc/Hq7vJtWYb?=
- =?us-ascii?Q?dykitm6Wpm6wZ7P5CkJtbGHK/gzfOw4t7u4Hd6CHc+75serE/sdIPkWUazDa?=
- =?us-ascii?Q?Gw67cb5xtOONuVH/yGx99Uctu6JFirSjPdrY3L9JojtigbXcvfM2V3bA/PPs?=
- =?us-ascii?Q?tfs752XIPlVGdx5txUZuHlWfkzdp6DqAs54aV4Wqlrqq892aTg14EyboVg1Q?=
- =?us-ascii?Q?BQOpS6etD+DtK+5hIpC/DZ4WjCen68bFM+ntr7dAz92dVag1CmfklipCSly3?=
- =?us-ascii?Q?wrwVhH13cmZW4ua75wpvY3KEkxCvRzNig+YodQqd2u+KJvDfdXi0THQiK9hu?=
- =?us-ascii?Q?PfEGbHWo8koNukamlzwCRB1UqqNyHJrQ8z9u5kT8GOqFibFSsj0RYD18zm52?=
- =?us-ascii?Q?8qqVTOyjNBLQPY+4hMMGKo75bgA6oXzElbsv1X5rHVDNe/TY1Cu2nvRyayGf?=
- =?us-ascii?Q?0d6vUsQ4FU+dSSx1OWCbii07cNR++BvaIrlrVFTtfNnYUjp1+meMfCJ8dwRm?=
- =?us-ascii?Q?49QdNvMEvjOhVDAcy8fgF6q9CXTT0pm0SIL4miwwFFQmTScmxHDL6599iB2U?=
- =?us-ascii?Q?Z+g9DGJv38xjxKbQaDqtMdXiIX8m48ZpAXvFJfGXx7dSv8it9uIuWm7ioVtM?=
- =?us-ascii?Q?AYq4HgMe24cTmxWXY/JrggbuMA4MlrSbz+o/jnthpabU2n9QI7HR85wimfu0?=
- =?us-ascii?Q?1WPkHUjRkApavQKf7AUWUZXV8gobf8+WYasPxQR+55qhVRm0QXgi2Z9pz/NT?=
- =?us-ascii?Q?Y162UZY/XJknH6ZnV5BUE3+yaxnrICmg5BKi+pwrMn98E83Y54c8g02yZQIp?=
- =?us-ascii?Q?hxpKpY9m92aNjbDB9/cuO096KMFUwOb1M3ze686Kto9GHSvij7TfJ3bt590H?=
- =?us-ascii?Q?/ZPBCtS4LKx7vllNnscKUqznDge8xRkpJxDuUeAnyjsNAZIPmgYlztRFzEpA?=
- =?us-ascii?Q?g2Ag6xq+Wb1JEkYs34d4/3ct/10K5SNqPaOiZMEV8upZJxioKHjC3mG/cMRa?=
-X-MS-Exchange-AntiSpam-MessageData-1: SFTufjtVuqolTxCeQh4H5bJNrxVIuyndLCE=
-X-Exchange-RoutingPolicyChecked:
-	Lv5PNBH5xJAf1VU5YA5ZZLsnHq6cKqZfUX0kTFwiluuSwfnOgmtMFcjCFYGeS/1DNCM9cpzGCv/uCPAIQviOxb5Cc5ArIkZR33NYgsyRzrw8y0JothQh9EYTHP8tEvNBnMEk0M7D6jFRgMDCZIOXbZ98RXRJomVS1XlmWwo/z2bT28H9ADxkPcuIBe20GC4CmsLU+Df/sp8Du6XsgYgfiVTugiSW33C2jrExOLC7FRNtU0k/IpY4sgoAid4pz02I617q9d+lyfUbKAn1vkKT0jQ9tXBlLb8CLSuddWkaN4hBvYpme2WPQf/HWg4rFIvBXeyajOKJdmDU2Il1oSZYcA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	BEjkJ7OAaas+4M8O52xchXTZtH/QPIMnqnEH8ytTwo3Ov5y4zH8r1GFsyDCv+3dS9PFhPGS5rUnMhjOEm8Vs49QguJa0vm77Lt2iVHlKzhQeFPSHAfODXwVW3m4u3h5gq0z1eewbp9moSkSUXuBQ7y5687nJPxiu9fRFdD/zhDDKNiinBWVjToTNs91w23hfCPncHKDvT+yii0adklXEqb2c99EcOE6KHiPttJbzCW3N57JUZshoe7yRTTxvCw3tnInkmsnpmxsRWNRwXlFm0UlriP390m9/QGYAlE2lusSM3vE6fg7G2ObDcK5eEvswpcEnpj2FtKu8nHsdQBEd0oS7htRU9MUf5KJzI1nP0hgM8TTqWHaAWpwqwoL28pHA0xuNuBIPsdNLsGRybOb9olLjgF1QIbRJraoX3avPnCbe09h2M8JWGkvqZ1zdSftkLNBzd98PrAj1QaJOl3sDUERspagLaH5DQEeL4VNs1tOP+7frhvN2GXH44ZHyudVc13d7hVB2RLPpqEt+tKi/bYmUYgXUXN0YcMsgtlXZT738a0fMhAcsxSirSGhuj/wDS9RQpTV1LWuKT2RQSuWYfG3uh/gigeChTd3GEWjgYdY=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cccfed52-541d-4a54-b251-08df5ce19e0c
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR10MB7505.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:33:40.2184
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8z8JsOgH8ycLG/PNjMXjBOVgkiOKhJ+m2juzBStTWKWJJGNShU1lhJAg6PE2YI+E/hUsz/k41VB8NVp5R3stLNhP+SyTbaiqVPdzHQBhn3c=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR10MB7595
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- spamscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0 phishscore=0
- mlxscore=0 malwarescore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612180033
-X-Proofpoint-ORIG-GUID: 7lfeC5OR6lIscfaEdCZkClK5FTfdMxcD
-X-Authority-Analysis: v=2.4 cv=I7Lw19gg c=1 sm=1 tr=0 ts=6b24efe6 cx=c_pps
- a=OOZaFjgC48PWsiFpTAqLcw==:117 a=OOZaFjgC48PWsiFpTAqLcw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=7Gl3-_t3PgB9XO-mQDs3:22 a=yPCof4ZbAAAA:8 a=PVQuu1JMX3QSB-OXObEA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX+MbB9SUncnVA
- 7w0Wu2AKigLc/tPL4LzbGzQBr3z4g9R9MrOnEqyj4Aem8IQceKLiPouAP7hroM+o6uNZajytjnk
- vEsMWKFvTMwWsL/OvWA3O6cc7uw2bArLdoHZ+UiaAD6cjJQQzFoR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfXzpK8oPiO+LdD
- N3ddHB0qZnce3R2WDyO558pcf0zheP4cF1fh63TLMfMzVdQEv6KA1yRblAFUxlgtxvwWwWAmjHo
- 7982ngtn2uohnL01I6JbpwT7HVMg8c6wN/QyUVsDcqebb27jmNouA7xHR2XVKD5uUrm4XSh0jMv
- jxbGDOGzv6n9Gj0UvmhMadZCGJj/tDJttOY+e7nUSaGwqxCfxM8G1MDZXfjZYECc+LS7sz27Ghf
- +MKmqsAsW1QKf+b+j8aK84kCsGjspEJ4fVYNpxEKjzvI9sIlBUImQZ+CbCv3+7+5joPtuFRZ2/9
- lM/kWfidTwf+wIjOguumuOqzr8kVvnSGf00GDex72xnmrj9TVTIDzHDrVS3z8ppbSLSHd5nsxcL
- vVrOTyGnT5yNbBgH3h0UgHkO2IrwSVg2RQeDcFBdt7hwYnvL8denxhf5m8JPselVMgEz5MMtGj+
- 46/FtPUUJvlhQgyUMoQ==
-X-Proofpoint-GUID: 7lfeC5OR6lIscfaEdCZkClK5FTfdMxcD
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/13] cgroup: Add css_proc_iter and list cgroup.procs
+ through it
+To: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, bpf@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Oleg Nesterov <oleg@redhat.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Michal Hocko <mhocko@suse.com>
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-9-tj@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261215205342.1042564-9-tj@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-A reflink made without preserving security attributes copies the flat
-xattr block and drops the entries for ACLs and security xattrs. Their
-payloads can leave holes between a surviving name/value pair and the
-end of the block.
 
-On conversion to an indexed bucket, the span copied from the lowest
-name offset includes those holes. Using that span for xh_name_value_len
-causes fsck.ocfs2 to report XATTR_VALUE_LEN_INVALID on an otherwise
-readable bucket. On a 512-byte block filesystem, dropping a five-entry
-ACL and converting the clone produced a length of 536 instead of 496.
 
-Keep the span for the copy and xh_free_start. Sum each entry's occupied
-space while rebasing its offset and store that sum in xh_name_value_len.
+On 12/16/2026 4:53 AM, Tejun Heo wrote:
+> cgroup.procs is produced by walking tasks and picking the leaders, so it
+> lists a process where its leader is. When a process is migrated while its
+> leader is exiting, the leader stays in the old cgroup, and cgroup.procs
+> lists the process there and not where its threads are.
+> 
+> Add css_proc_iter, which walks the processes that belong to a css, and
+> switch cgroup.procs to it. The iterator yields the signal_struct of each
+> process, pinned until the next step. A process is now listed in the cgroup
+> its css_set is in, which is where its threads were migrated to.
+> 
+> A walk shows live processes by default, as before. CSS_PROC_ITER_WITH_DEAD
+> also shows a process all of whose tasks are exiting, for as long as any of
+> them is on a css_set task list.
+> 
+> css_proc_iter is built on css_set_iter like css_task_iter is. A process's
+> entry can move or go away between two steps of a walk, and
+> css_set_skip_iters() moves the iterators which are about to visit it to the
+> next entry first. It is called from cgroup_signal_free(), which is inline in
+> cgroup.h, so make it available there. A process which stays in the css
+> throughout a walk is visited at least once.
+> 
+> There is one exception, which walks of tasks already have. A walk of a
+> thread root can miss a process if one of its tasks is moved on a cgroup1
+> hierarchy meanwhile, as the process can then move to a css_set which the
+> walk has passed. See find_existing_css_set().
+> 
+> cgroup_file_ctx gets ->procs.proc_iter for cgroup.procs. The task iterator
+> next to it is only used by cgroup.threads now and becomes ->procs.task_iter.
+> cgroup_threads_start() is the only caller of __cgroup_threads_start() left
+> and absorbs it.
+> 
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Michal Hocko <mhocko@suse.com>
 
-Fixes: 0fe9b66c65f3 ("ocfs2: Add preserve to reflink.")
-Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
----
- fs/ocfs2/xattr.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Walking the processes directly makes the logic much clearer than
+picking the leaders out of a task walk. I don't see any functional
+issue in this patch.
 
-diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-index ece161d0549b..780ec2a5fecf 100644
---- a/fs/ocfs2/xattr.c
-+++ b/fs/ocfs2/xattr.c
-@@ -4807,7 +4807,7 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- {
- 	int i, blocksize = inode->i_sb->s_blocksize;
- 	int blks = ocfs2_blocks_per_xattr_bucket(inode->i_sb);
--	u16 offset, size, off_change;
-+	u16 offset, size, off_change, name_value_len = 0;
- 	struct ocfs2_xattr_block *xb =
- 				(struct ocfs2_xattr_block *)xb_bh->b_data;
- 	struct ocfs2_xattr_header *xb_xh = &xb->xb_attrs.xb_header;
-@@ -4850,7 +4850,6 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- 	/* Init new header now. */
- 	xh->xh_count = xb_xh->xh_count;
- 	xh->xh_num_buckets = cpu_to_le16(1);
--	xh->xh_name_value_len = cpu_to_le16(size);
- 	xh->xh_free_start = cpu_to_le16(OCFS2_XATTR_BUCKET_SIZE - size);
- 
- 	/* copy all the entries. */
-@@ -4859,11 +4858,21 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
- 	size = count * sizeof(struct ocfs2_xattr_entry);
- 	memcpy(target + offset, (char *)xb_xh + offset, size);
- 
--	/* Change the xe offset for all the xe because of the move. */
-+	/*
-+	 * Rebase the offsets and count each pair. Dropping ACLs or security
-+	 * xattrs during a reflink can leave holes in the copied region.
-+	 */
- 	off_change = OCFS2_XATTR_BUCKET_SIZE - blocksize +
- 		 offsetof(struct ocfs2_xattr_block, xb_attrs.xb_header);
--	for (i = 0; i < count; i++)
--		le16_add_cpu(&xh->xh_entries[i].xe_name_offset, off_change);
-+
-+	for (i = 0; i < count; i++) {
-+		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
-+
-+		le16_add_cpu(&xe->xe_name_offset, off_change);
-+		name_value_len += namevalue_size_xe(xe);
-+	}
-+
-+	xh->xh_name_value_len = cpu_to_le16(name_value_len);
- 
- 	trace_ocfs2_cp_xattr_block_to_bucket_end(offset, size, off_change);
- 
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Thanks.
+
+> ---
+>   include/linux/cgroup.h          |  19 +++
+>   kernel/cgroup/cgroup-internal.h |   3 +-
+>   kernel/cgroup/cgroup.c          | 223 +++++++++++++++++++++++++++-----
+>   3 files changed, 213 insertions(+), 32 deletions(-)
+> 
+> diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+> index 098f63ebe547..4592d78c21de 100644
+> --- a/include/linux/cgroup.h
+> +++ b/include/linux/cgroup.h
+> @@ -95,6 +95,18 @@ struct css_task_iter {
+>   	struct task_struct		*cur_task;
+>   };
+>   
+> +enum css_proc_iter_flags {
+> +	CSS_PROC_ITER_WITH_DEAD = (1U << 0), /* include processes with no live task */
+> +};
+> +
+> +/* a css_proc_iter should be treated as an opaque object */
+> +struct css_proc_iter {
+> +	struct css_set_iter		csi;
+> +	unsigned int			flags;
+> +
+> +	struct signal_struct		*cur_sig;
+> +};
+> +
+>   enum cgroup_lifetime_events {
+>   	CGROUP_LIFETIME_ONLINE,
+>   	CGROUP_LIFETIME_OFFLINE,
+> @@ -202,6 +214,7 @@ void cgroup_task_release(struct task_struct *p);
+>   void cgroup_task_free(struct task_struct *p);
+>   
+>   void put_css_set_locked(struct css_set *cset);
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node);
+>   
+>   int cgroup_init_early(void);
+>   int cgroup_init(void);
+> @@ -230,6 +243,11 @@ void css_task_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+>   struct task_struct *css_task_iter_next(struct css_task_iter *it);
+>   void css_task_iter_end(struct css_task_iter *it);
+>   
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it);
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it);
+> +void css_proc_iter_end(struct css_proc_iter *it);
+> +
+>   /**
+>    * css_for_each_child - iterate through children of a css
+>    * @pos: the css * to use as the loop cursor
+> @@ -677,6 +695,7 @@ static inline void cgroup_signal_free(struct signal_struct *sig)
+>   	WARN_ON_ONCE(sig->cset_nr_tasks);
+>   
+>   	guard(spinlock_irqsave)(&css_set_lock);
+> +	css_set_skip_iters(signal_css_set(sig), &sig->cset_node);
+>   	list_del(&sig->cset_node);
+>   	put_css_set_locked(signal_css_set(sig));
+>   }
+
+cgroup_signal_free() being inline makes put_css_set_locked() and
+css_set_skip_iters() part of include/linux/cgroup.h. Its only caller is
+free_signal_struct(), which is not a hot path. Would it be better to
+move it to cgroup.c, so that both can stay internal to cgroup?
+
+> diff --git a/kernel/cgroup/cgroup-internal.h b/kernel/cgroup/cgroup-internal.h
+> index 1b86bba4e18a..c4d230482d84 100644
+> --- a/kernel/cgroup/cgroup-internal.h
+> +++ b/kernel/cgroup/cgroup-internal.h
+> @@ -75,7 +75,8 @@ struct cgroup_file_ctx {
+>   
+>   	struct {
+>   		bool			started;
+> -		struct css_task_iter	iter;
+> +		struct css_task_iter	task_iter;	/* cgroup.threads */
+> +		struct css_proc_iter	proc_iter;	/* cgroup.procs */
+>   	} procs;
+>   
+
+cgroup.procs only uses proc_iter and cgroup.threads only uses
+task_iter, and each open file has its own cgroup_file_ctx. Can they
+be put in a union?
+
+struct {
+	bool                    started;
+	union {
+		struct css_task_iter    task_iter;      /* cgroup.threads */
+		struct css_proc_iter    proc_iter;      /* cgroup.procs */
+		};
+	} procs;
+
+>   	struct {
+> diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+> index a6816c01550c..5e9bbde6c093 100644
+> --- a/kernel/cgroup/cgroup.c
+> +++ b/kernel/cgroup/cgroup.c
+> @@ -864,7 +864,7 @@ static void css_set_update_populated(struct css_set *cset, bool populated)
+>    * The entry at @node is leaving a list of @cset. Advance the iterators which
+>    * are pointing to it so that they can resume at the next position.
+>    */
+> -static void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+> +void css_set_skip_iters(struct css_set *cset, struct list_head *node)
+>   {
+>   	struct css_set_iter *csi;
+>   
+> @@ -979,6 +979,7 @@ static void css_set_move_proc(struct signal_struct *sig, struct css_set *to_cset
+>   	if (from_cset == to_cset)
+>   		return;
+>   
+> +	css_set_skip_iters(from_cset, &sig->cset_node);
+>   	get_css_set(to_cset);
+>   	rcu_assign_pointer(sig->css_set, to_cset);
+>   	list_move_tail(&sig->cset_node, &to_cset->procs);
+> @@ -5635,15 +5636,132 @@ void css_task_iter_end(struct css_task_iter *it)
+>   		put_task_struct(it->cur_task);
+>   }
+>   
+> -static void cgroup_threads_release(struct kernfs_open_file *of)
+> +/**
+> + * css_proc_iter_advance - Advance a process iterator by one process
+> + * @it: the iterator to advance
+> + *
+> + * Return the next process which @it should visit and move @it past it, or %NULL
+> + * if the walk is over. See css_task_iter_advance() for how ->csi.pos is used.
+> + */
+> +static struct signal_struct *css_proc_iter_advance(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	lockdep_assert_held(&css_set_lock);
+> +repeat:
+> +	if (!it->csi.pos)
+> +		return NULL;
+> +
+> +	/* walk ->procs of the css_set, then move on to the next css_set */
+> +	if (it->csi.pos == &it->csi.cur_cset->procs) {
+> +		css_set_iter_next(&it->csi);
+> +		goto repeat;
+> +	}
+> +
+> +	sig = list_entry(it->csi.pos, struct signal_struct, cset_node);
+> +	it->csi.pos = it->csi.pos->next;
+> +
+> +	/*
+> +	 * Hide processes with no live task by default. CSS_PROC_ITER_WITH_DEAD
+> +	 * shows them for as long as any of their tasks is on a css_set task
+> +	 * list.
+> +	 */
+> +	if (it->flags & CSS_PROC_ITER_WITH_DEAD) {
+> +		if (!sig->cset_nr_tasks)
+> +			goto repeat;
+> +	} else if (!atomic_read(&sig->live)) {
+> +		goto repeat;
+> +	}
+> +
+> +	return sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_start - Initiate process iteration
+> + * @css: the css to walk processes of
+> + * @flags: CSS_PROC_ITER_* flags
+> + * @it: the process iterator to use
+> + *
+> + * Initiate iteration through the processes which belong to @css, see
+> + * signal_css_set(). A process which stays in @css throughout the iteration is
+> + * visited at least once. One which is migrated may be visited more than once or
+> + * not at all.
+> + *
+> + * As with tasks, a process in a thread root can be missed if one of its tasks
+> + * is moved on a cgroup1 hierarchy during the iteration. See
+> + * find_existing_css_set().
+> + *
+> + * The caller can call css_proc_iter_next() to walk through the processes until
+> + * the function returns NULL. On completion of iteration, css_proc_iter_end()
+> + * must be called.
+> + */
+> +void css_proc_iter_start(struct cgroup_subsys_state *css, unsigned int flags,
+> +			 struct css_proc_iter *it)
+> +{
+> +	memset(it, 0, sizeof(*it));
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	it->flags = flags;
+> +	/* processes are on domain css_sets, there's nothing on threaded ones */
+> +	css_set_iter_start(&it->csi, css, false, offsetof(struct css_set, procs));
+> +	css_set_iter_next(&it->csi);
+> +}
+> +
+> +/**
+> + * css_proc_iter_next - Return the next process for the iterator
+> + * @it: the process iterator being iterated
+> + *
+> + * Return the signal_struct of the next process, or %NULL when the iteration
+> + * reaches the end. The signal_struct stays pinned until the next call or
+> + * css_proc_iter_end().
+> + */
+> +struct signal_struct *css_proc_iter_next(struct css_proc_iter *it)
+> +{
+> +	struct signal_struct *sig;
+> +
+> +	if (it->cur_sig) {
+> +		put_signal_struct(it->cur_sig);
+> +		it->cur_sig = NULL;
+> +	}
+> +
+> +	guard(spinlock_irqsave)(&css_set_lock);
+> +
+> +	/*
+> +	 * @sig passed the filters, so one of its tasks is on a css_set task
+> +	 * list and can't be freed while css_set_lock is held. The task holds a
+> +	 * reference on @sig.
+> +	 */
+> +	sig = css_proc_iter_advance(it);
+> +	if (sig)
+> +		it->cur_sig = get_signal_struct(sig);
+> +
+> +	return it->cur_sig;
+> +}
+> +
+> +/**
+> + * css_proc_iter_end - Finish process iteration
+> + * @it: the process iterator to finish
+> + *
+> + * Finish process iteration started by css_proc_iter_start().
+> + */
+> +void css_proc_iter_end(struct css_proc_iter *it)
+> +{
+> +	css_set_iter_end(&it->csi);
+> +
+> +	if (it->cur_sig)
+> +		put_signal_struct(it->cur_sig);
+> +}
+> +
+> +static void cgroup_procs_release(struct kernfs_open_file *of)
+>   {
+>   	struct cgroup_file_ctx *ctx = of->priv;
+>   
+>   	if (ctx->procs.started)
+> -		css_task_iter_end(&ctx->procs.iter);
+> +		css_proc_iter_end(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+> +static void *cgroup_procs_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> @@ -5651,48 +5769,96 @@ static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   	if (pos)
+>   		(*pos)++;
+>   
+> -	return css_task_iter_next(&ctx->procs.iter);
+> +	return css_proc_iter_next(&ctx->procs.proc_iter);
+>   }
+>   
+> -static void *__cgroup_threads_start(struct seq_file *s, loff_t *pos, unsigned int iter_flags)
+> +static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+>   {
+>   	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+>   	struct cgroup_file_ctx *ctx = of->priv;
+> -	struct css_task_iter *it = &ctx->procs.iter;
+> +	struct css_proc_iter *it = &ctx->procs.proc_iter;
+>   
+>   	/*
+> -	 * When a seq_file is seeked, it's always traversed sequentially
+> -	 * from position 0, so we can simply keep iterating on !0 *pos.
+> +	 * All processes of a threaded subtree belong to the domain cgroup of
+> +	 * the subtree. Only threads can be distributed across the subtree.
+> +	 * Reject reads on cgroup.procs in the subtree proper. They're always
+> +	 * empty anyway.
+>   	 */
+> +	if (cgroup_is_threaded(cgrp))
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +
+> +	/* see cgroup_threads_start() for the handling of *pos */
+>   	if (!ctx->procs.started) {
+>   		if (WARN_ON_ONCE((*pos)))
+>   			return ERR_PTR(-EINVAL);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+>   		ctx->procs.started = true;
+>   	} else if (!(*pos)) {
+> -		css_task_iter_end(it);
+> -		css_task_iter_start(&cgrp->self, iter_flags, it);
+> -	} else
+> -		return it->cur_task;
+> +		css_proc_iter_end(it);
+> +		css_proc_iter_start(&cgrp->self, 0, it);
+> +	} else {
+> +		return it->cur_sig;
+> +	}
+>   
+> -	return cgroup_threads_next(s, NULL, NULL);
+> +	return cgroup_procs_next(s, NULL, NULL);
+>   }
+>   
+> -static void *cgroup_procs_start(struct seq_file *s, loff_t *pos)
+> +static int cgroup_procs_show(struct seq_file *s, void *v)
+> +{
+> +	struct signal_struct *sig = v;
+> +	struct pid *tgid;
+> +
+> +	/* the tgid is detached when the process is reaped, skip it then */
+> +	guard(rcu)();
+> +	tgid = sig->pids[PIDTYPE_TGID];
+> +	if (tgid)
+> +		seq_printf(s, "%d\n", pid_vnr(tgid));
+> +	return 0;
+> +}
+> +
+> +static void cgroup_threads_release(struct kernfs_open_file *of)
+> +{
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (ctx->procs.started)
+> +		css_task_iter_end(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_next(struct seq_file *s, void *v, loff_t *pos)
+>   {
+> +	struct kernfs_open_file *of = s->private;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +
+> +	if (pos)
+> +		(*pos)++;
+> +
+> +	return css_task_iter_next(&ctx->procs.task_iter);
+> +}
+> +
+> +static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> +{
+> +	struct kernfs_open_file *of = s->private;
+>   	struct cgroup *cgrp = seq_css(s)->cgroup;
+> +	struct cgroup_file_ctx *ctx = of->priv;
+> +	struct css_task_iter *it = &ctx->procs.task_iter;
+>   
+>   	/*
+> -	 * All processes of a threaded subtree belong to the domain cgroup
+> -	 * of the subtree.  Only threads can be distributed across the
+> -	 * subtree.  Reject reads on cgroup.procs in the subtree proper.
+> -	 * They're always empty anyway.
+> +	 * When a seq_file is seeked, it's always traversed sequentially from
+> +	 * position 0, so we can simply keep iterating on !0 *pos.
+>   	 */
+> -	if (cgroup_is_threaded(cgrp))
+> -		return ERR_PTR(-EOPNOTSUPP);
+> +	if (!ctx->procs.started) {
+> +		if (WARN_ON_ONCE((*pos)))
+> +			return ERR_PTR(-EINVAL);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +		ctx->procs.started = true;
+> +	} else if (!(*pos)) {
+> +		css_task_iter_end(it);
+> +		css_task_iter_start(&cgrp->self, 0, it);
+> +	} else
+> +		return it->cur_task;
+>   
+> -	return __cgroup_threads_start(s, pos, CSS_TASK_ITER_PROCS | CSS_TASK_ITER_THREADED);
+> +	return cgroup_threads_next(s, NULL, NULL);
+>   }
+>   
+>   static int cgroup_threads_show(struct seq_file *s, void *v)
+> @@ -5820,11 +5986,6 @@ static ssize_t cgroup_procs_write(struct kernfs_open_file *of,
+>   	return __cgroup_procs_write(of, buf, true) ?: nbytes;
+>   }
+>   
+> -static void *cgroup_threads_start(struct seq_file *s, loff_t *pos)
+> -{
+> -	return __cgroup_threads_start(s, pos, 0);
+> -}
+> -
+>   static ssize_t cgroup_threads_write(struct kernfs_open_file *of,
+>   				    char *buf, size_t nbytes, loff_t off)
+>   {
+> @@ -5843,10 +6004,10 @@ static struct cftype cgroup_base_files[] = {
+>   		.name = "cgroup.procs",
+>   		.flags = CFTYPE_NS_DELEGATABLE,
+>   		.file_offset = offsetof(struct cgroup, procs_file),
+> -		.release = cgroup_threads_release,
+> +		.release = cgroup_procs_release,
+>   		.seq_start = cgroup_procs_start,
+> -		.seq_next = cgroup_threads_next,
+> -		.seq_show = cgroup_threads_show,
+> +		.seq_next = cgroup_procs_next,
+> +		.seq_show = cgroup_procs_show,
+>   		.write = cgroup_procs_write,
+>   	},
+>   	{
+
 -- 
-2.53.0
+Best regards
+Ridong
 
