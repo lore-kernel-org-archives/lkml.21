@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624824;
-	b=ZJ2MEvvRzmZoHfvNSR5web30THKvWrLJEn5EFkB7HTeZZqmjtTbfS1e1L2L3v0N49PgB
-	 Qla8oWw4DTD2JiDLglJgH2WWer5WmyDyeRQecYqyvEWh9kZWWvjjP0zZA5n+bIu+YSVED
-	 CsJw988+SCoizxQkH6Eh0O6QNbk2FTXKRIDqQLCzMfuQi7CZ3FPME6GeQcF/mTJpXh5HD
-	 ov8rwWwwJsYQPGMIndVN/eRKX/pQV+r3xptbG5fZB60tEzLULjOUxqd7MijHtCj3w9z88
-	 EUtQH/sWvgLFqGC7KyH6NjAAoXPtBKluZNMUztStW8WCe8FH5ker84wWszCvZxjWnTg==
+	t=1797624841;
+	b=Q+wIDGhCdny2l4TvOslTElhGKKfj0/M51jROIFF1RFwl4ilbPAJpkhfuHqhQLyBPKZLd
+	 O4V0w5H6vvURzCySTOne/lZKs2lPD1SFMBofmRYGznoF0G0FOY4JAwkMpuie567mHNs1C
+	 VqwsOS17qN93uvLdatK52ZDz2B5YSE1I/ArB19Pq6IYso9CC7jhVLuC6o1pC5OwL6wvKK
+	 caVLFnm/ciBaErnDmpNENyAsd6Wf65yWOS246lmCJxl00DXNkgXdkY5LJBh8Zx5Ude4F8
+	 YfnMXlBsdlr9P3R6pC4b67gfXj9aIeXCuJXOJ0CbRbeUxAwKKQjwCJXLjJRUL8h+Z1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Message-ID:Date:MIME-Version:User-Agent:Content-Language:
-	 To:Cc:From:Subject;
-	bh=qNtkQj9j4nwv7b5smNC+XyEd3fzXRZbs/hdGH3XEJvQ=;
-	b=5tzwzndRkpAnNEdceik4j142jCrMmEWEu6pbictf5ZYMXXmMM6uL1EWuY3cTRJZYDzjR
-	 QxjWUmJ2i55UVhYDlRoXfYPDTgtqZk/prlXkgXJO5SqheCes2+io/UzFl61wp8n3X3ZIE
-	 WkPUoVG1zWkmKUWVyk7ayZ6ok7mhcWCRiA4LvdCfA4BWmgOr3HPrEIOI+4VOzSeq0UMOi
-	 lav+2hyFqEOZ3+BtCkNj/dkSP+3NVVB77lhWP1r0SxnnNBkGsDeCZUvuchD1za4BpWwqV
-	 k/ly1lHABdQWmzxaAzevgW0p74Y9LR9yFPDHLZlRbs9qq7fbqKvrGjwCXg8tAfFlNrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624841;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
+	b=h16QxEx767oPlA99aQ7QRZlQH7LCIKMKoVaS6wqZm3NnrApO6ZrHWOg2m7TEzscolwgC
+	 fjV6B/f0I4WkiCMYxHyWRGQ5F4zliDSmlPguhI/wdTtxKyUudPqfYatJ0M4oXt7TdtCrQ
+	 g/vks/uty/0gVnNyBPJEFh+DtZMaBQcxlTU5Ii9VNEwZpk3Y/kjQfuDV42HUN2eo++bIf
+	 K1S1sdRNRVZ7rJgtx0ala0aSlLOqPpuXANHOXi2QrBhtYFlpMzHG1FvbUGzJ48TCuzACv
+	 HFNscoNYFKp/Z7pajiVMdbyyQe8uKI6EarMAUiIlpsT+cjtJvFivI4y19Xyvv3MCsPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=GbSQflcH;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9836606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9836606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DB4606A32D;
+	Fri, 18 Dec 2026 20:14:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=GbSQflcH
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4adf4431ca0so641043fac.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:13:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797624823; x=1798229623; darn=vger.kernel.org;
-        h=subject:from:cc:to:content-language:user-agent:mime-version:date
-         :message-id:content-type:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qNtkQj9j4nwv7b5smNC+XyEd3fzXRZbs/hdGH3XEJvQ=;
-        b=GbSQflcHFh6vk5E8WAxXl1gJQq7UyjQy/oaz7+Tu+WzEgZeXfp2E0M7ZVhnpGdGNFX
-         zpcrhq43wYFwZtVaijsgTu+1AHC6o7OH0drYMTek/AYXJ6DJQXaBDuX07Hyi5NryrZ8x
-         U/LhaGc9skvgk7rGDbViqz+TFsdcQdWExAB6I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624823; x=1798229623;
-        h=subject:from:cc:to:content-language:user-agent:mime-version:date
-         :message-id:content-type:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qNtkQj9j4nwv7b5smNC+XyEd3fzXRZbs/hdGH3XEJvQ=;
-        b=lnUuSHzMWEZ3pt2M/NM9YLmun1xzXEZ6KePL+nCMwxF6wZ9aA0v4iVDZ3iqfS+X5w4
-         87Nwj6breVjq9/tD+fNZXFsqZBEQUHU7BTP3qna3HmGlyu4r54SVo0fb/sltHG2zeZyr
-         43DFvtzByZFRgPBgYnLYQp3YtQpEX37/3qljtxrGeOSotNKC3spW8uqAcWBbLwgToPMq
-         l+HIEd6Oy4x5KnBxIWzz7uooJamL2G+wk/28joH/z07k1ujezao1gtUcl/Axeh1r5oec
-         s0ZghOReWg/1ptqP2pb8JyIEZpuRDsSpbFezWXHY4+weKeQpqU86XMvC0Q9K4oIWPFfv
-         WSTA==
-X-Forwarded-Encrypted: i=1; AL+hErHLcPfNFFOae6XcrRD7LZfQi/6+ueYeQPAGAGSlIbZMXspF7mFUkKh1b3qh1n6WTyilKyuUtaGG8yUp6Io=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI55GwFcFrOOdtiXbn1M8hpTKtaKPNAuJPVq9ZltoWF141YZz3
-	lAiRRLu0nTFbCXJjO1Wqcc5QMBfeX3C7tC2bt+3M4eXJQmN0pKdubLqOjt8EgEo5D8U=
-X-Gm-Gg: AZFdTZcFssJLBS10VAzqID8SrohVEuePsSzi8TKV8M2sYtVW4N7XbvHINvIUGfclx6p
-	q3QNCVTgfXqTkyZQIpP8alWYxioXGRUISwwkaCNU89JdvhGRjbdFFmHQZSgZ4jtsxo38eHecUjO
-	jJQlGiazq7hZulJoWQeR5lt4/LpO8LE1jUU76xmZ1G7hcccjWkdvp+u7SQDU0o7NB3vfmhF25KD
-	waE9rcJWqxzF+iBicu/Ctz20qkiYTiOshmRXVk7EnzxFN2ToCBmvDlWVsEw3BoOCx04FlZpTAuT
-	2FkNdE+m0POcYlBEeCGqp+MOywVgfv+CbRlvp7i73poYU53BStglfApqg02Wp/lgkHwwwDcspt2
-	lrwqWwy0swnQO/d0Y5BCx2HA74Y3Yj0zEnP509ibyTE44ZKbHB6MpgzwdvzRdRXdN/9+bF0lpof
-	0FvoM38evPP8rCyB/gvmVccYjTRlx8oscOd38zucs7B4zzXCjp1DhjEkARX6kj/DI9QFlb/uqK6
-	EVsIxiPYg5xuwhFd/5bBAb4OkRrPnzwJp2ppKkdE3akz0Pxd41y+fRH4FTpHOEJS7nAjCT3eh3D
-	0sDdR2V1BSoi9ZIcCKBW93MT6Iuc45/5jOp1KD0ML1JZP7dtBEOv1666idCwxepdNUO9pQ3O6CE
-	pubr4zg==
-X-Received: by 2002:a05:6870:82ac:b0:50a:314c:7d74 with SMTP id 586e51a60fabf-50c819d3ff8mr4957935fac.0.1797624817899;
-        Fri, 18 Dec 2026 12:13:37 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-51172e146f3sm397280fac.2.2026.12.18.12.13.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 12:13:36 -0800 (PST)
-Content-Type: multipart/mixed; boundary="------------dQe5g0705SdMlC5Rpa08GPj3"
-Message-ID: <9f46079d-7c06-4583-b01b-116dfb017bc3@linuxfoundation.org>
-Date: Fri, 18 Dec 2026 13:13:35 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9A21F000D9;
+	Fri, 18 Dec 2026 20:13:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797624840;
+	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=MhLh5XS5uLC4quAQW4xBqnwjmg9wMSptEiQ8xmR0nUSqQWxar0UWZlg36/zTX2BtE
+	 fGBGzPQ8L3zON8qbGwLknm4xEE6VTJO2/WblPXPk7OoDZiGMmOTl6ncqj3nwRTkrUZ
+	 z2quv1bZwtN2gVRbtjewUmeCSkh6zci6YYeDAE1rr6TZro2BRY1YeZSiKTkI4pgTnU
+	 7qkHASjVNDbFpmkYHwHoNLttIOWY3F59vs3WUv+JdE8hsv7y7gKYNlHbknh5bPvq+r
+	 0FuCrdxCJAeqlVnlruUBb06+TySttLnCJM2kMUkKHMQEfTIkOaW8rjO+NouaczA+Jp
+	 p8WTDPd33C1vQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,228 +48,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, shuah <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-From: Shuah Khan <skhan@linuxfoundation.org>
-Subject: [GIT PULL] kselftest next update for Linux 7.5-rc1
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 21:13:56 +0100
+Message-Id: <DNO4TLHQQ4GW.E7ESG0VVLQAV@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Cc: "Leon Romanovsky" <leon@kernel.org>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ "Johan Hovold" <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@suse.de>,
+ <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+ <dmitry.torokhov@gmail.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
+ <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
+ <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
+ <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+ <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
+ <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
+ <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+In-Reply-To: <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
 
-This is a multi-part message in MIME format.
---------------dQe5g0705SdMlC5Rpa08GPj3
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+On Fri Dec 18, 2026 at 7:37 PM CET, Andrew Lunn wrote:
+>> What does it take for your tooling to properly work? Is it enough if a p=
+atch
+>> series applies to your tree?
+>
+> Base the series on net-next, and use the correct tag in the Subject:
+>
+> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
+>
+> It will then get picked up and run.
+> =20
+>> If so, I think we could split out a prerequisite series that has only th=
+e
+>> relevant driver-core and phy changes and subsequently merge it with an i=
+mmutable
+>> branch?
+>
+> That could work, but it would be more normal to merge the core now,
+> and then all the other parts in the next cycle.
+>
+>> I'd drop device_driver_attach_unrestricted() and probably go with someth=
+ing
+>> along the lines of Leon's original patch in [1]. I could also imagine a
+>> device_driver_attach_locked() helper, which would allow phylib to use
+>> device_trylock() before checking whether a driver is already bound and h=
+old the
+>> device lock throughout the fallback attachment.
+>>=20
+>> [1] https://lore.kernel.org/driver-core/20261105-device-trust-core-v1-3-=
+1e536825b4eb@nvidia.com/
+>
+> The first version was broken in that it returned EPROBE_DEFER, when we
+> are not in probe context. So that part will need some reworking.
 
-Hi Linus,
+Yes, that should be fixed.
 
-Please pull the following kselftest next update for Linux 7.5-rc1.
+> It can block on a lock, but it cannot fail, there is no recovery path.
 
-linux_kselftest-next-7.5-rc1
+Both [1] and device_driver_attach_unrestricted() in this patch can fail on =
+lock
+contention.  The same applies to my suggestion of using device_trylock()
+together with a device_driver_attach_locked() helper.
 
-Fixes ftrace and resctrl tests:
+However, neither [1] nor my suggestion requires introducing an additional m=
+utex
+in the driver-core.
 
-- selftests/ftrace: Check for dynamic_events before clearing
-- selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM from config
-- selftests/ftrace: Skip the sample module BTF probes without module BTF
-- selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT
-
-diff is attached.
-
-thanks,
--- Shuah
-
-----------------------------------------------------------------
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-   git://git.kernel.org/pub/scm/linux/kernel/git/shuah/linux-kselftest tags/linux_kselftest-next-7.5-rc1
-
-for you to fetch changes up to 1d31c4e963b8e341d86f218b26c75bcd1107b79a:
-
-   selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT (2026-12-10 09:16:10 -0700)
-
-----------------------------------------------------------------
-linux_kselftest-next-7.5-rc1
-
-Fixes ftrace and resctrl tests:
-
-- selftests/ftrace: Check for dynamic_events before clearing
-- selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM from config
-- selftests/ftrace: Skip the sample module BTF probes without module BTF
-- selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT
-
-----------------------------------------------------------------
-Jaewon Jung (1):
-       selftests/ftrace: Check for dynamic_events before clearing
-
-Masami Hiramatsu (1):
-       selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM from config
-
-Richard Cheng (1):
-       selftests/resctrl: Recognise aarch64 as a vendor for L3_NONCONT_CAT
-
-Sasha Levin (1):
-       selftests/ftrace: Skip the sample module BTF probes without module BTF
-
-  tools/testing/selftests/ftrace/boottime/README     |  1 -
-  tools/testing/selftests/ftrace/config              |  1 -
-  .../ftrace/test.d/dynevent/btf_probe_event.tc      |  3 +++
-  .../test.d/dynevent/btf_typecast_accepted.tc       | 22 ++++++++++++++++------
-  tools/testing/selftests/ftrace/test.d/functions    |  2 ++
-  tools/testing/selftests/resctrl/cat_test.c         |  9 +++++++--
-  tools/testing/selftests/resctrl/resctrl.h          |  1 +
-  tools/testing/selftests/resctrl/resctrl_tests.c    | 21 +++++++++++++++++++++
-  8 files changed, 50 insertions(+), 10 deletions(-)
-----------------------------------------------------------------
---------------dQe5g0705SdMlC5Rpa08GPj3
-Content-Type: text/x-patch; charset=UTF-8;
- name="linux_kselftest-next-7.5-rc1.diff"
-Content-Disposition: attachment; filename="linux_kselftest-next-7.5-rc1.diff"
-Content-Transfer-Encoding: base64
-
-ZGlmZiAtLWdpdCBhL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS9ib290dGltZS9S
-RUFETUUgYi90b29scy90ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2UvYm9vdHRpbWUvUkVBRE1F
-CmluZGV4IDFlYjAxOTFkNzVkNC4uNTM3MTkwN2M3ZjBkIDEwMDY0NAotLS0gYS90b29scy90
-ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2UvYm9vdHRpbWUvUkVBRE1FCisrKyBiL3Rvb2xzL3Rl
-c3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS9ib290dGltZS9SRUFETUUKQEAgLTQ1LDcgKzQ1LDYg
-QEAgQWRkaXRpb25hbCBmZWF0dXJlLXNwZWNpZmljIGNvbmZpZyBvcHRpb25zIGVuYWJsZSBy
-ZXNwZWN0aXZlIHRlc3RjYXNlczoKIC0gYENPTkZJR19FUFJPQkVfRVZFTlRTPXlgIChmb3Ig
-ZXByb2JlIHRlc3RzKQogLSBgQ09ORklHX0ZQUk9CRV9FVkVOVFM9eWAgKGZvciBmcHJvYmUg
-YW5kIHRyYWNlcG9pbnQgcHJvYmUgdGVzdHMpCiAtIGBDT05GSUdfRlVOQ1RJT05fVFJBQ0VS
-PXlgIChmb3IgdHJhY2VyIG9wdGlvbnMpCi0tIGBDT05GSUdfUkVTRVJWRV9NRU09eWAgKGZv
-ciBwZXJzaXN0ZW50IHJpbmcgYnVmZmVyIHRlc3RzKQogCiBVc2FnZQogLS0tLS0KZGlmZiAt
-LWdpdCBhL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS9jb25maWcgYi90b29scy90
-ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2UvY29uZmlnCmluZGV4IDI5ZjA1ZjdjNmUyYy4uYzQz
-ZjI0NzU1YzY0IDEwMDY0NAotLS0gYS90b29scy90ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2Uv
-Y29uZmlnCisrKyBiL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS9jb25maWcKQEAg
-LTIyLDcgKzIyLDYgQEAgQ09ORklHX01PRFVMRV9VTkxPQUQ9eQogQ09ORklHX1BSRUVNUFRJ
-UlFfREVMQVlfVEVTVD1tCiBDT05GSUdfUFJFRU1QVF9UUkFDRVI9eQogQ09ORklHX1BST0JF
-X0VWRU5UU19CVEZfQVJHUz15Ci1DT05GSUdfUkVTRVJWRV9NRU09eQogQ09ORklHX1NBTVBM
-RVM9eQogQ09ORklHX1NBTVBMRV9GVFJBQ0VfRElSRUNUPW0KIENPTkZJR19TQU1QTEVfVFJB
-Q0VfRVZFTlRTPW0KZGlmZiAtLWdpdCBhL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFj
-ZS90ZXN0LmQvZHluZXZlbnQvYnRmX3Byb2JlX2V2ZW50LnRjIGIvdG9vbHMvdGVzdGluZy9z
-ZWxmdGVzdHMvZnRyYWNlL3Rlc3QuZC9keW5ldmVudC9idGZfcHJvYmVfZXZlbnQudGMKaW5k
-ZXggYmY3MTM2OGMzMWE0Li5kODMyZWNhMDU4ZGUgMTAwNjQ0Ci0tLSBhL3Rvb2xzL3Rlc3Rp
-bmcvc2VsZnRlc3RzL2Z0cmFjZS90ZXN0LmQvZHluZXZlbnQvYnRmX3Byb2JlX2V2ZW50LnRj
-CisrKyBiL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS90ZXN0LmQvZHluZXZlbnQv
-YnRmX3Byb2JlX2V2ZW50LnRjCkBAIC04LDYgKzgsOSBAQCBpZiAhIGxzbW9kIHwgZ3JlcCAt
-cSB0cmFjZV9ldmVudHNfc2FtcGxlOyB0aGVuCiAgIG1vZHByb2JlIHRyYWNlLWV2ZW50cy1z
-YW1wbGUgfHwgZXhpdF91bnJlc29sdmVkCiBmaQogCisjIFRoZSB0eXBlY2FzdCBiZWxvdyBu
-ZWVkcyB0aGUgQlRGIG9mIHRoZSBtb2R1bGUKK1sgLWUgL3N5cy9rZXJuZWwvYnRmL3RyYWNl
-X2V2ZW50c19zYW1wbGUgXSB8fCBleGl0X3Vuc3VwcG9ydGVkCisKIGVjaG8gMCA+IGV2ZW50
-cy9lbmFibGUKIGVjaG8gPiBkeW5hbWljX2V2ZW50cwogCmRpZmYgLS1naXQgYS90b29scy90
-ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2UvdGVzdC5kL2R5bmV2ZW50L2J0Zl90eXBlY2FzdF9h
-Y2NlcHRlZC50YyBiL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL2Z0cmFjZS90ZXN0LmQvZHlu
-ZXZlbnQvYnRmX3R5cGVjYXN0X2FjY2VwdGVkLnRjCmluZGV4IGRkNTU1MjcyNzA1NC4uNTBk
-MzAzZjdhY2M5IDEwMDY0NAotLS0gYS90b29scy90ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2Uv
-dGVzdC5kL2R5bmV2ZW50L2J0Zl90eXBlY2FzdF9hY2NlcHRlZC50YworKysgYi90b29scy90
-ZXN0aW5nL3NlbGZ0ZXN0cy9mdHJhY2UvdGVzdC5kL2R5bmV2ZW50L2J0Zl90eXBlY2FzdF9h
-Y2NlcHRlZC50YwpAQCAtMjUsNiArMjUsMTIgQEAgaWYgISBsc21vZCB8IGdyZXAgLXEgdHJh
-Y2VfZXZlbnRzX3NhbXBsZTsgdGhlbgogICBtb2Rwcm9iZSB0cmFjZS1ldmVudHMtc2FtcGxl
-IHx8IGV4aXRfdW5yZXNvbHZlZAogZmkKIAorIyBUaGUgc2FtcGxlX3RpbWVyX2NiKCkgcHJv
-YmVzIG5lZWQgdGhlIEJURiBvZiB0aGUgbW9kdWxlCitTQU1QTEVfQlRGPQoraWYgWyAtZSAv
-c3lzL2tlcm5lbC9idGYvdHJhY2VfZXZlbnRzX3NhbXBsZSBdIDsgdGhlbgorICBTQU1QTEVf
-QlRGPXllcworZmkKKwogaWYgWyAiJEZQUk9CRVMiIF0gOyB0aGVuCiAgICMgMS4gVGVzdCBi
-YXNpYyB0eXBlY2FzdCBvbiBmcHJvYmUKICAgZWNobyAnZjpmcGV2ZW50MSB2ZnNfcmVhZCBu
-YW1lPShmaWxlKWZpbGUtPmZfcGF0aC5kZW50cnktPmRfbmFtZS5uYW1lOnN0cmluZycgPj4g
-ZHluYW1pY19ldmVudHMKQEAgLTQyLDggKzQ4LDEwIEBAIGlmIFsgIiRGUFJPQkVTIiBdIDsg
-dGhlbgogICBlY2hvICdmOmZwZXZlbnQ4IHZmc19yZWFkIHBpZD0odGFza19zdHJ1Y3QsZ3Jv
-dXBfbGVhZGVyKSRjdXJyZW50LT5waWQnID4+IGR5bmFtaWNfZXZlbnRzCiAKICAgIyBUZXN0
-IHRoaXNfY3B1X3JlYWQgYW5kIHRoaXNfY3B1X3B0ciBvbiBmcHJvYmUKLSAgZWNobyAnZjpm
-cGV2ZW50OSBzYW1wbGVfdGltZXJfY2IgbmFtZT0oZm9vX3RpbWVyX2RhdGEsdGltZXIpdC0+
-bmFtZTpzdHJpbmcgY291bnQ9dGhpc19jcHVfcmVhZCgoZm9vX3RpbWVyX2RhdGEsdGltZXIp
-dC0+Y291bnRlciknID4+IGR5bmFtaWNfZXZlbnRzCi0gIGVjaG8gJ2Y6ZnBldmVudDEwIHNh
-bXBsZV90aW1lcl9jYiBwdHI9dGhpc19jcHVfcHRyKChmb29fdGltZXJfZGF0YSx0aW1lcil0
-LT5jb3VudGVyKScgPj4gZHluYW1pY19ldmVudHMKKyAgaWYgWyAiJFNBTVBMRV9CVEYiIF0g
-OyB0aGVuCisgICAgZWNobyAnZjpmcGV2ZW50OSBzYW1wbGVfdGltZXJfY2IgbmFtZT0oZm9v
-X3RpbWVyX2RhdGEsdGltZXIpdC0+bmFtZTpzdHJpbmcgY291bnQ9dGhpc19jcHVfcmVhZCgo
-Zm9vX3RpbWVyX2RhdGEsdGltZXIpdC0+Y291bnRlciknID4+IGR5bmFtaWNfZXZlbnRzCisg
-ICAgZWNobyAnZjpmcGV2ZW50MTAgc2FtcGxlX3RpbWVyX2NiIHB0cj10aGlzX2NwdV9wdHIo
-KGZvb190aW1lcl9kYXRhLHRpbWVyKXQtPmNvdW50ZXIpJyA+PiBkeW5hbWljX2V2ZW50cwor
-ICBmaQogZmkKIAogaWYgWyAiJEtQUk9CRVMiIF0gOyB0aGVuCkBAIC02Myw4ICs3MSwxMCBA
-QCBpZiBbICIkS1BST0JFUyIgXSA7IHRoZW4KICAgZWNobyAncDprcGV2ZW50OCB2ZnNfcmVh
-ZCBwaWQ9KHRhc2tfc3RydWN0LGdyb3VwX2xlYWRlcikkY3VycmVudC0+cGlkJyA+PiBkeW5h
-bWljX2V2ZW50cwogCiAgICMgVGVzdCB0aGlzX2NwdV9yZWFkIGFuZCB0aGlzX2NwdV9wdHIg
-b24ga3Byb2JlCi0gIGVjaG8gJ3A6a3BldmVudDkgc2FtcGxlX3RpbWVyX2NiIG5hbWU9KGZv
-b190aW1lcl9kYXRhLHRpbWVyKXQtPm5hbWU6c3RyaW5nIGNvdW50PXRoaXNfY3B1X3JlYWQo
-KGZvb190aW1lcl9kYXRhLHRpbWVyKXQtPmNvdW50ZXIpJyA+PiBkeW5hbWljX2V2ZW50cwot
-ICBlY2hvICdwOmtwZXZlbnQxMCBzYW1wbGVfdGltZXJfY2IgcHRyPXRoaXNfY3B1X3B0cigo
-Zm9vX3RpbWVyX2RhdGEsdGltZXIpdC0+Y291bnRlciknID4+IGR5bmFtaWNfZXZlbnRzCisg
-IGlmIFsgIiRTQU1QTEVfQlRGIiBdIDsgdGhlbgorICAgIGVjaG8gJ3A6a3BldmVudDkgc2Ft
-cGxlX3RpbWVyX2NiIG5hbWU9KGZvb190aW1lcl9kYXRhLHRpbWVyKXQtPm5hbWU6c3RyaW5n
-IGNvdW50PXRoaXNfY3B1X3JlYWQoKGZvb190aW1lcl9kYXRhLHRpbWVyKXQtPmNvdW50ZXIp
-JyA+PiBkeW5hbWljX2V2ZW50cworICAgIGVjaG8gJ3A6a3BldmVudDEwIHNhbXBsZV90aW1l
-cl9jYiBwdHI9dGhpc19jcHVfcHRyKChmb29fdGltZXJfZGF0YSx0aW1lcil0LT5jb3VudGVy
-KScgPj4gZHluYW1pY19ldmVudHMKKyAgZmkKIGZpCiAKICMgVmVyaWZ5IHRoZSBldmVudHMg
-ZXhpc3QgaW4gZHluYW1pY19ldmVudHMKQEAgLTc3LDcgKzg3LDcgQEAgaWYgWyAiJEZQUk9C
-RVMiIF0gOyB0aGVuCiAgIGdyZXAgLXEgImZwZXZlbnQ2ICIgZHluYW1pY19ldmVudHMKICAg
-Z3JlcCAtcSAiZnBldmVudDcgIiBkeW5hbWljX2V2ZW50cwogICBncmVwIC1xICJmcGV2ZW50
-OCAiIGR5bmFtaWNfZXZlbnRzCi0gIGlmIGxzbW9kIHwgZ3JlcCAtcSB0cmFjZV9ldmVudHNf
-c2FtcGxlOyB0aGVuCisgIGlmIFsgIiRTQU1QTEVfQlRGIiBdIDsgdGhlbgogICAgIGdyZXAg
-LXEgImZwZXZlbnQ5ICIgZHluYW1pY19ldmVudHMKICAgICBncmVwIC1xICJmcGV2ZW50MTAg
-IiBkeW5hbWljX2V2ZW50cwogICBmaQpAQCAtOTIsNyArMTAyLDcgQEAgaWYgWyAiJEtQUk9C
-RVMiIF0gOyB0aGVuCiAgIGdyZXAgLXEgImtwZXZlbnQ2ICIgZHluYW1pY19ldmVudHMKICAg
-Z3JlcCAtcSAia3BldmVudDcgIiBkeW5hbWljX2V2ZW50cwogICBncmVwIC1xICJrcGV2ZW50
-OCAiIGR5bmFtaWNfZXZlbnRzCi0gIGlmIGxzbW9kIHwgZ3JlcCAtcSB0cmFjZV9ldmVudHNf
-c2FtcGxlOyB0aGVuCisgIGlmIFsgIiRTQU1QTEVfQlRGIiBdIDsgdGhlbgogICAgIGdyZXAg
-LXEgImtwZXZlbnQ5ICIgZHluYW1pY19ldmVudHMKICAgICBncmVwIC1xICJrcGV2ZW50MTAg
-IiBkeW5hbWljX2V2ZW50cwogICBmaQpkaWZmIC0tZ2l0IGEvdG9vbHMvdGVzdGluZy9zZWxm
-dGVzdHMvZnRyYWNlL3Rlc3QuZC9mdW5jdGlvbnMgYi90b29scy90ZXN0aW5nL3NlbGZ0ZXN0
-cy9mdHJhY2UvdGVzdC5kL2Z1bmN0aW9ucwppbmRleCA4MjYxNDFlMjk5ZTUuLjRmMmFiYjA1
-ZTM2NSAxMDA2NDQKLS0tIGEvdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvZnRyYWNlL3Rlc3Qu
-ZC9mdW5jdGlvbnMKKysrIGIvdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvZnRyYWNlL3Rlc3Qu
-ZC9mdW5jdGlvbnMKQEAgLTg0LDYgKzg0LDggQEAgY2xlYXJfc3ludGhldGljX2V2ZW50cygp
-IHsgIyByZXNldCBhbGwgY3VycmVudCBzeW50aGV0aWMgZXZlbnRzCiB9CiAKIGNsZWFyX2R5
-bmFtaWNfZXZlbnRzKCkgeyAjIHJlc2V0IGFsbCBjdXJyZW50IGR5bmFtaWMgZXZlbnRzCisg
-ICAgWyAtZiBkeW5hbWljX2V2ZW50cyBdIHx8IHJldHVybiAwCisKICAgICBhZ2Fpbj0xCiAg
-ICAgc3RvcD0xCiAgICAgIyBsb29wIG11bGl0cGxlIHRpbWVzIGFzIHNvbWUgZXZlbnRzIHJl
-cXVpcmUgb3RoZXIgdG8gYmUgcmVtb3ZlZCBmaXJzdApkaWZmIC0tZ2l0IGEvdG9vbHMvdGVz
-dGluZy9zZWxmdGVzdHMvcmVzY3RybC9jYXRfdGVzdC5jIGIvdG9vbHMvdGVzdGluZy9zZWxm
-dGVzdHMvcmVzY3RybC9jYXRfdGVzdC5jCmluZGV4IDBhNDE3MjY3ZGQ3NC4uNzUwMWVjZWY1
-MmY5IDEwMDY0NAotLS0gYS90b29scy90ZXN0aW5nL3NlbGZ0ZXN0cy9yZXNjdHJsL2NhdF90
-ZXN0LmMKKysrIGIvdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9jYXRfdGVzdC5j
-CkBAIC0yNzEsOCArMjcxLDEzIEBAIHN0YXRpYyBib29sIGFyY2hfc3VwcG9ydHNfbm9uY29u
-dF9jYXQoY29uc3Qgc3RydWN0IHJlc2N0cmxfdGVzdCAqdGVzdCkKIHsKIAl1bnNpZ25lZCBp
-bnQgdmVuZG9yX2lkID0gZ2V0X3ZlbmRvcigpOwogCi0JLyogQU1EIGFuZCBIeWdvbiBhbHdh
-eXMgc3VwcG9ydCBub24tY29udGlndW91cyBDQk0uICovCi0JaWYgKHZlbmRvcl9pZCA9PSBB
-UkNIX0FNRCB8fCB2ZW5kb3JfaWQgPT0gQVJDSF9IWUdPTikKKwkvKgorCSAqIEFNRCBhbmQg
-SHlnb24gYWx3YXlzIHN1cHBvcnQgbm9uLWNvbnRpZ3VvdXMgQ0JNLiBBUk0vTVBBTSBkZWZp
-bmVzCisJICogTVBBTUNGR19DUEJNIGFzIGEgYml0bWFwIHdpdGggbm8gY29udGlndWl0eSBj
-b25zdHJhaW50IHBlciBBUk0KKwkgKiBJSEkwMDk5LgorCSAqLworCWlmICh2ZW5kb3JfaWQg
-PT0gQVJDSF9BTUQgfHwgdmVuZG9yX2lkID09IEFSQ0hfSFlHT04gfHwKKwkgICAgdmVuZG9y
-X2lkID09IEFSQ0hfQVJNKQogCQlyZXR1cm4gdHJ1ZTsKIAogI2lmIGRlZmluZWQoX19pMzg2
-X18pIHx8IGRlZmluZWQoX194ODZfNjRfXykgLyogYXJjaCAqLwpkaWZmIC0tZ2l0IGEvdG9v
-bHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9yZXNjdHJsLmggYi90b29scy90ZXN0aW5n
-L3NlbGZ0ZXN0cy9yZXNjdHJsL3Jlc2N0cmwuaAppbmRleCBhNzU1NmNkYWUwZGUuLjAzYjQ1
-MDBjMWY3ZiAxMDA2NDQKLS0tIGEvdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9y
-ZXNjdHJsLmgKKysrIGIvdG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9yZXNjdHJs
-LmgKQEAgLTQxLDYgKzQxLDcgQEAKICNkZWZpbmUgQVJDSF9JTlRFTAlCSVQoMCkKICNkZWZp
-bmUgQVJDSF9BTUQJQklUKDEpCiAjZGVmaW5lIEFSQ0hfSFlHT04JQklUKDIpCisjZGVmaW5l
-IEFSQ0hfQVJNCUJJVCgzKQogCiAjZGVmaW5lIEVORF9PRl9URVNUUwkxCiAKZGlmZiAtLWdp
-dCBhL3Rvb2xzL3Rlc3Rpbmcvc2VsZnRlc3RzL3Jlc2N0cmwvcmVzY3RybF90ZXN0cy5jIGIv
-dG9vbHMvdGVzdGluZy9zZWxmdGVzdHMvcmVzY3RybC9yZXNjdHJsX3Rlc3RzLmMKaW5kZXgg
-ZGJjZDVlZWE5ZmJjLi4wMjg5NGVhNzliYmEgMTAwNjQ0Ci0tLSBhL3Rvb2xzL3Rlc3Rpbmcv
-c2VsZnRlc3RzL3Jlc2N0cmwvcmVzY3RybF90ZXN0cy5jCisrKyBiL3Rvb2xzL3Rlc3Rpbmcv
-c2VsZnRlc3RzL3Jlc2N0cmwvcmVzY3RybF90ZXN0cy5jCkBAIC0yMyw2ICsyMywxNSBAQCBz
-dGF0aWMgc3RydWN0IHJlc2N0cmxfdGVzdCAqcmVzY3RybF90ZXN0c1tdID0gewogCSZsMl9u
-b25jb250X2NhdF90ZXN0LAogfTsKIAorc3RhdGljIGJvb2wgZGV0ZWN0X2FhcmNoNjQodm9p
-ZCkKK3sKKyNpZiBkZWZpbmVkKF9fYWFyY2g2NF9fKQorCXJldHVybiB0cnVlOworI2Vsc2UK
-KwlyZXR1cm4gZmFsc2U7CisjZW5kaWYKK30KKwogc3RhdGljIHVuc2lnbmVkIGludCBkZXRl
-Y3RfdmVuZG9yKHZvaWQpCiB7CiAJc3RhdGljIHVuc2lnbmVkIGludCB2ZW5kb3JfaWQ7CkBA
-IC0zNCw2ICs0MywxOCBAQCBzdGF0aWMgdW5zaWduZWQgaW50IGRldGVjdF92ZW5kb3Iodm9p
-ZCkKIAlpZiAoaW5pdGlhbGl6ZWQpCiAJCXJldHVybiB2ZW5kb3JfaWQ7CiAKKwlpZiAoZGV0
-ZWN0X2FhcmNoNjQoKSkgeworCQkvKgorCQkgKiBhYXJjaDY0IGhhcyBubyB1c2Vyc3BhY2Ug
-dmVuZG9yX2lkIGluIC9wcm9jL2NwdWluZm8uCisJCSAqIE1QQU0tY2FwYWJsZSBBUk0gaW1w
-bGVtZW50YXRpb25zIGZvbGxvdyBBUk0gSUhJMDA5OTsKKwkJICogdHJlYXQgYWxsIGFhcmNo
-NjQgYnVpbGRzIGFzIGEgc2luZ2xlIHZlbmRvciBmb3IgdGhlCisJCSAqIHB1cnBvc2VzIG9m
-IHJlc2N0cmwgc2VsZnRlc3RzLgorCQkgKi8KKwkJdmVuZG9yX2lkID0gQVJDSF9BUk07CisJ
-CWluaXRpYWxpemVkID0gdHJ1ZTsKKwkJcmV0dXJuIHZlbmRvcl9pZDsKKwl9CisKIAlpbmYg
-PSBmb3BlbigiL3Byb2MvY3B1aW5mbyIsICJyIik7CiAJaWYgKCFpbmYpIHsKIAkJdmVuZG9y
-X2lkID0gMDsK
-
---------------dQe5g0705SdMlC5Rpa08GPj3--
+If we want to allow blocking acquisition of the device lock, we'd first hav=
+e to
+resolve the lock inversion with RTNL in the PHY probe path. I suspect this =
+would
+require a broader rework.
