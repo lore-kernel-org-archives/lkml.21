@@ -1,110 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589376;
-	b=bIjAAd/ShX4Ab/oG9UuM8aD+63a49eAHZKoLTTnUuUuyYuSe8VGVyKV3J9fTHzpf/EHF
-	 rPKr7HkagkleeocmKW/d0Bf2pJ+QAoFgJG7qrUye/MczAK4oIjMPL490UZBk9OKHTbayn
-	 LHol/lNwZZ2fy9laUaq1lcDY1b0omGXcU4ybT22VkIql0ktVjpJv0dfFA2DH9qkeVtxJW
-	 xozO4npZ+ltkExoCzRrRaxgX1WC6OYgT9wu+WY5ytEzy1oMjcYVweFJ6hEXEDNrt8Mdt1
-	 OR45P0uxfsrjfi7N4ZIjoISSpTP0xSOSWhca86s7xL95FrF/EX9NBZl/6S6JQokoeLg==
+	t=1797589378;
+	b=Z+FO0rtCWlFe/UIEvCnZZiID3zd0PXQgERnxina2qR+Rf1eSsb2buOM/Gvmjh7DCeAgj
+	 jlqwuL4jUUNFloejXa6JJtioou5sfFMYwIpjm8Kz0UPpvRoj0suZzUF3+fYCKVRtXqf1l
+	 3ukAf4igoEl1db/OVbwYjFLgxyXwdXHT0ZGh5o4YTBcoThdO4iIJjg3DmWkWHIgyWUHBK
+	 p6IXF6MEbEKgXdF2jo8n1ulnhe6fpSFeNybPgCSiT/O8xvPjVM8ZX/pdgFhWPJe09w0g6
+	 g2G/43fJ/UHomT+mLc27YAl0opHAAVJWy6rUnrvDjWhk0FXT9z/UhrlyyDtxNLm5S3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589378;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-	b=bs9ptPI37hSJKjQzvKqaj7FYp/bmGsBBsAPWikl0DlJLgM5tpueW/fBgomLDupacM5sA
-	 5a8FG0HhaBSgwUAlEeVYdtm6kQPcAhwXeHGzUg28zPVmpVIWdW+trmrnwoE7DCCqDolwx
-	 56QyVUEGQqZyxpcokU3lSvAKdFaA1jt7ywkMM+BH+FXGnt8lumtoJq+U7bx0L/QEUXS1g
-	 4u36KKluseP9aWuuMqD2IcOJD4u7l5vlQ3dx53OLR6EFB5EsDjNeAW1JnX93d77N7WPj2
-	 uSe3f5pdMxFeow4EwGax8Zyu2jNxLyvhUKQjvp5hvYRQR4X69YPXs9UNfN2TLx4s29w==
+	bh=l7BN4+VvZLD/DnWvMtkwfarebnk4VbVxtIXg0Dr/yVU=;
+	b=ows5t4egipYFds0Qhi4HWuBZVmdPP1a/lQ/lfAZ3tDkCWEhqQF50oc54yhJwv20nF8rS
+	 KAyGy1V37BI+dRrTjW4CAcMtxJRIqnTTe53qrgXTmyuyZdNLWncJv+FT+yfNa0WQ36mNQ
+	 uMTIvJznzzJSL1XysekHus5N3fuobqlEG16QKPQ9ySwtDOtAXi4dt+vpYMkTAH8GlogbN
+	 aRN/5ZNJfTFhb72QAu6SPQE6GOsjrSJ5WMUEgo/Lil3WzjT/FWtbxh+EeuztHD0t8e5WC
+	 3eGynESQ5vAYbv7JspAY599bfcjOvlIqsSiLPVV+n+Kqpc3lLATxMDWUvQ9iG3ZY1Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B9460A261A
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B9460A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RzCtUxvW
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so2426881a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:22:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797589374; x=1798194174; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-        b=RzCtUxvWRoJIrGaM1ZIdpZCcCqtoxkQgVytCzcz0U+LbCsUXl5eqlLTdkjoF82WQG/
-         Htibikpret2HgVPrrTH7oZcyEOlF6iUiMSPcY9nMe3bLshI4XBqqEAgVpZRx1/tIINq3
-         YrYCQHST5X8c6IaFixWcvdF8ZPnGLpbzrGf1QYeVh6CnbuSY11/V05dxE7eZC+1fhtwt
-         BO1wgIXYIC/XtKbcHqq11ii9ZPsgYuhSYB3X/MDWULdF6M14XCrUWvZiPpmzlWTY8fiO
-         63KVlOXMFkfdWHiaQtXTLfklqCwUtPlVR1R8tJBP+7B7lzRVGhAElk86ASW0bqo7KTMz
-         HBBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589374; x=1798194174;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H5hp0ajXeblIsqwQdYKVLxvNAX0J3tkevHU984uCa+0=;
-        b=cItV+q1ZcIbPVUu3LQKONVQXwPY1tT+l78iannE+S2PcrXsywPmvJwMJd6l51qohy9
-         4xHhq8e1M5/AE2xIZ033DvERFYoPfQp8H9MAarlZCa95kksVP1DxrAhCLueWrXQ1ZF/g
-         pd5C1kBbLBff7C1p1UZ/TuvhCMv4FBdqWRb4XUuweQaYSJmFQTQH/7WsY0HtAjZHjfyT
-         DwyFLtRRnp80Q6v1AkL7DRN0fMXm+7FamDcYiRmfx5UuS2qUlQtUo0g+cHd6yG7NL+WW
-         AEidxsL/exCixDb3lpw8yy6x++T42AA9SPATvXJNxb3dWYoifatfF8KYWsVLovf6pw0y
-         Dn3w==
-X-Forwarded-Encrypted: i=1; AL+hErGBk8JPtyZdeo5Dn9VU2o2g7/tT7TuhMvSilYfYmfNsQhGwtP21NhEL3FnZpH4uFmdMw2it0kW71BL21lE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9iszZezQWjL7p5yBn6Gm5fLGuEqyyQsxXbElWCdtp8Ih1o0QZ
-	e5Xo19+i/nqYnosbxw558EEfxzJOLY3EBy0N4iGdsc1SQAHu+jws96u8uR6P23gVxg==
-X-Gm-Gg: AZFdTZepZfiMtK+R5TvZSd9Zy+KRXO0GJzQw6y6oxmgf8QBfchE3VpEGgMJdovcbXoN
-	K1iU2FhGtdxKZb3r0J9xHMTQLrd8IKcwM5rt/tz0bIK2RpwfxekoNn/ShqtIUNnTSm4h9Xpxbqc
-	hhiVz1T+gblcle22eNOJUQiXDK1CF4j/e1mX7eBNxh3iRENvZnowLnTmD4Y2rPhggvU1MVeaUMI
-	Lx+uA1T8c4vhb63ERYqYfaWcvDrfn6itJlLnF41PP46xNYxjuwUqmt4jUeU0vZkIXPCK1MlJcHc
-	nXzAAwDvHhjTf6lhEhavONwNnsQCELT0dB/lt+XzyDmttwUyzyYXM5/4pnGWu0FCvwmp2IfbSFy
-	RhigH+HNNp+aYb1rlXN0fGTRHGAg4QIbG1XKkYM6pH3lE4zUoKHujiSD+qN6mrR8natOMk0e8jk
-	RUb4GmIYB4Uj+gYHevhGI5nBqPKfmR01gDN65KzFcC+HsoIEUBG2vc6YR55opnlu8otopnQj/KA
-	T6pqqqtUh3vXQWEHukKtDNRs9DT7fVN/kzBgrNv9KWVECuXhk0JF+z1wUnvBlH9QMoZuG7955fb
-	1W1jBdE8NBDkeFY699ZDn77ycQNN78Hz6IAXfZ802cGvEo86ZZXLzSF695BwsNO5LUr/ZzoMaOp
-	i10NeyWmyCZJ5hkKkBy97YSDU9aCZcK7PcdCZxwGEmNtqsu7cuEoKDPf27dpTxnd6j6ENIsUsx8
-	PJFT3qxWgsBp434/EIt6jELo3OTveRRPW0H9Ze1Xt042xiceY6M2kRZVzKu44IGbT71WGfEHgU0
-	7/H/t6LQCSL5EYMx39U31gMakDwBoaJTFhZIiEz4R6yPdoGCOMZ42nHIw2h3G3B9MvHnF3fR7lY
-	7PySnBVPb1Th8pUkHPgZs6RSvnSxVkZXGAgxSu8BC/KrTDhwe9QJf4og
-X-Received: by 2002:a05:6402:1e92:b0:6c8:4b60:c848 with SMTP id 4fb4d7f45d1cf-6cb348bdfaamr2611748a12.9.1797589374004;
-        Fri, 18 Dec 2026 02:22:54 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3891592a12.21.2026.12.18.02.22.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:22:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Ilan Tayari <ilant@mellanox.com>,
-	Antony Antony <antony@phenome.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec-next v3 1/2] xfrm: set the inner transport header in BEET mode
-Date: Fri, 18 Dec 2026 11:22:51 +0100
-Message-ID: <b0cc9172db1d419494c8d6e0577af085ef3aa6c8.1797588978.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797588978.git.julius@bairaktaris.de>
-References: <cover.1797588978.git.julius@bairaktaris.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3604606A6AE;
+	Fri, 18 Dec 2026 10:22:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3604606A6AE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from cdev-nkg (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 25197896F3B1;
+	Fri, 18 Dec 2026 05:20:40 -0500 (EST)
+From: Lin Liu <lin.liu01@citrix.com>
+To: xen-devel@lists.xenproject.org
+Cc: linux-kernel@vger.kernel.org,
+	Lin Liu <lin.liu01@citrix.com>,
+	stable@vger.kernel.org,
+	Juergen Gross <jgross@suse.com>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Subject: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Fri, 18 Dec 2026 10:22:20 +0000
+Message-ID: <a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,67 +56,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_output() marks a GSO skb as encapsulated whenever
-xfrm_dev_offload_ok() accepts the state. That covers a state bound to
-an offload device and also every ESP state without one once the ESP
-offload type for its family is registered (esp4_offload/esp6_offload
-built in or loaded): xfrm_set_type_offload() sets x->type_offload for
-every new state, and xfrm_dev_offload_ok() returns true when no device
-is set, so the packet takes the ESP GSO path in software.
+xs_reboot_notify() wakes all threads waiting for a xenstore reply so
+that they can give up when a local xenstored is no longer able to
+answer. However, the reboot notifiers run before system_state is
+updated, so a woken waiter still sees SYSTEM_RUNNING in xenbus_ok() and
+goes back to sleep. Nothing wakes it again.
 
-Transport and tunnel mode save the inner transport header for it since
-commit f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB
-is not encrypted"). The BEET encap functions do not, so
-inner_transport_header keeps whatever the skb had. For a forwarded TCP
-packet that was never encapsulated it is unset, and
-qdisc_pkt_len_segs_init() gets a negative inner transport offset. Since
-commit 7fb4c1967011 ("net: pull headers in qdisc_pkt_len_segs_init()")
-that drops every such GSO packet as SKB_DROP_REASON_SKB_BAD_GSO, with or
-without crypto offload; before, the header lookup failed and only
-qdisc_pkt_len() was wrong.
+If that waiter holds a device lock, reboot deadlocks in
+device_shutdown(). This was seen in dom0 when xenstored had already
+been stopped while xenwatch was removing a netback device:
 
-Save the inner transport header in xfrm4_beet_encap_add() and
-xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
-already saved it.
+  INFO: task xenwatch:57 blocked for more than 120 seconds.
+   xs_talkv+0x248/0x330
+   xs_single+0x4d/0x70
+   xenbus_gather+0xd8/0x1a0
+   xenbus_read_driver_state+0x39/0x70
+   xenbus_dev_remove+0x9e/0xf0
+   device_release_driver_internal+0x19b/0x200
+   bus_remove_device+0xc2/0x130
+   device_del+0x158/0x3e0
+   device_unregister+0x13/0x60
+   xenwatch_thread+0x99/0x170
+  INFO: task systemd-shutdow:1 blocked for more than 120 seconds.
+   __mutex_lock.constprop.0+0x371/0x680
+   device_shutdown+0xee/0x200
+   kernel_restart+0x36/0x90
+   __do_sys_reboot+0x10d/0x200
 
-Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Record that shutdown has started in the notifier before waking the
+waiters, and fail XS_LOCAL requests once it is set, as the comment
+above xs_reboot_notify() already intends.
+
+Fixes: fd8aa9095a95 ("xen: optimize xenbus driver for multiple concurrent xenstore accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Liu <lin.liu01@citrix.com>
 ---
-v3: Fixes: f1bd7d659ef0 back: forwarded BEET TCP GSO worked until
-7fb4c1967011 (Sashiko).
-v2: ipsec-next instead of ipsec, Fixes: tag dropped; name 7fb4c1967011
-as the commit since which the packets are dropped (Sashiko).
-v2: https://lore.kernel.org/all/7408c42aa63ab4a777222cc3126034ef815b3a45.1797092914.git.julius@bairaktaris.de/
-
- net/xfrm/xfrm_output.c | 8 ++++++++
+ drivers/xen/xenbus/xenbus_xs.c | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-index f1f612cd7b438..b77c2dbf30e02 100644
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -230,6 +230,10 @@ static int xfrm4_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct iphdr *top_iph;
- 	int hdrlen, optlen;
+diff --git a/drivers/xen/xenbus/xenbus_xs.c b/drivers/xen/xenbus/xenbus_xs.c
+index 62274d377b3a..0c8600a04b84 100644
+--- a/drivers/xen/xenbus/xenbus_xs.c
++++ b/drivers/xen/xenbus/xenbus_xs.c
+@@ -72,6 +72,9 @@ static int xs_suspend_active;
+ /* Unique Xenstore request id (protected by xs_state_lock). */
+ static uint32_t xs_request_id;
  
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
++/* Set by the reboot notifier: a local xenstored may never reply again. */
++static bool xs_shutting_down;
 +
- 	hdrlen = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
-@@ -364,6 +368,10 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- 	struct ip_beet_phdr *ph;
- 	int optlen, hdr_len;
+ /* Wait queue for all callers waiting for critical region to become usable. */
+ static DECLARE_WAIT_QUEUE_HEAD(xs_state_enter_wq);
+ /* Wait queue for suspend handling waiting for critical region being empty. */
+@@ -178,6 +181,8 @@ static bool xenbus_ok(void)
+ {
+ 	switch (xen_store_domain_type) {
+ 	case XS_LOCAL:
++		if (READ_ONCE(xs_shutting_down))
++			return false;
+ 		switch (system_state) {
+ 		case SYSTEM_POWER_OFF:
+ 		case SYSTEM_RESTART:
+@@ -897,6 +902,9 @@ static int xs_reboot_notify(struct notifier_block *nb,
+ {
+ 	struct xb_req_data *req;
  
-+	if (!skb->inner_protocol)
-+		skb_set_inner_transport_header(skb,
-+					       skb_transport_offset(skb));
++	/* system_state is only updated after the notifiers have run. */
++	WRITE_ONCE(xs_shutting_down, true);
 +
- 	hdr_len = 0;
- 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
- 	if (unlikely(optlen))
+ 	mutex_lock(&xb_write_mutex);
+ 	list_for_each_entry(req, &xs_reply_list, list)
+ 		wake_up(&req->wq);
 -- 
-2.53.0
+2.52.0
 
