@@ -1,71 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612594;
-	b=hHuiQ6CQsBeEDsdvHXA1B4UTkvBY1+u3U0JS2aIhG82aOSQCRFGHHAYAbjw5ZHm0v7WE
-	 kyyN/mYAwYCoKwfBQxTbtvvu4x0QuGq7uf8gLknuzcGlK6fjfvqejtoG3EsO35R5Fv189
-	 GUhNbtSFwbmLVL6k6kmf3SLLfYXLz/PK1DPPDRp0Mr7kbwrJiOZqBzFJfLxsks4fUnEot
-	 jP3qoz3rneKDp2o/YS2NK/EqBitZS8kC5Z7l6BM7rPZX6N9InIW0gRqmA2k6g671915bJ
-	 71UAQT8MXERhk+2dNzYNp4tTp+DJiQfmEF84xAeu0TMY+5cWtCm2Y0ANampJ+eGyZVQ==
+	t=1797612689;
+	b=VuQrfGrAztpoTXRDkYyQq7h+BIbhG278+bOKxgDz+4lwAI+fA7AcAYwty6twMHqimDqN
+	 e0K92snbSSxW5m8RG7rFMm9XSR+ddG7G7LyImjq+VNtsDoZu7Oz0MLcsOln6DSQVMNCEI
+	 mTINzqMPYtbF/OrxK1houP2SlXqwAKu29Gp9C5ksoBhsXHvfFlk366571Oo24iZQM4EWN
+	 Wdcz1ol9Hf7S91jW9RVe2J6DShIiow95JtO8vaELAPjIm3LNTk1o0KlYZbsDBnaS+iG5C
+	 Q0usx2QkBm3j1IJAshKIguqmKNSYZLSXw5/++awp88eeOIqDARP6d4YWji3OVZ8INgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612594;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=;
-	b=ZNKKy+AqfNB1cAurEd2zL8havW7J2JXFJFX6N7PP27rfZG56uJFRGG0TaSz0RRwTc8A1
-	 /YFGeA3eN+wgeKo/jGY97RRLwxVuozHhTjl5q14IvMX1o6ML3VEY5RMoP7kbq1zUF3JaB
-	 f7SBlt0VLkU9ncycZpfUfkUpPLNtp7J6GV3gnknrOLph8jlqqTe21yhN2bBvlSmpHBj7/
-	 mFcAH+5w44EIRxKcnB+x1hBkdNApBxpA5mNLnN5KdKxkM28KYQrxpTgdLojv66j0eivVN
-	 NjOOAxuF+zXlKtd4TF0U40J/ExX6uXA6wUqrRAWVRR40Nin0LogzUMzseu4YwgBRALQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612689;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ROkQVsWNCJDigAScBXB71t/McNOA82GRR5JnLySxWZQ=;
+	b=a2uwYfiXEkSu5ODMyV+dVPoeJn0V4iuZIOsLnPw3Ze1DOvsSpgVUV/bRxmAIj95zag7N
+	 pcdwFHVvlQSesLQqlAfMolNmOYCofkCvSMrVLHEEO2jQP8QeBnpJ5Ishvor+slx+WqGE9
+	 xe/73Kt6mvM4s56bGd7s9JskQfXWAuslTUN+dsC2TF+UlbkCQAOwqeyHR6wncogctwlz5
+	 ii4JR8O+zUl1Du/hgFZAPUu0C0rnflVIvWWkzf+5/XrEeXs5mN6bOg1ebw6q7WWbiqLBL
+	 WN3ifTL9cweRaLMysK4zjURkELM8Z5lmNXOIE+sPP2luM9jV6L8C428Dvd8gyTe76Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="IrvNc/xg";
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKmEd7uT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD73606A69F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD73606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C854B606A32F;
+	Fri, 18 Dec 2026 16:51:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IrvNc/xg
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id eYV9x9oE1V16Ieb9VxLrq8; Fri, 18 Dec 2026 16:49:53 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eb9UxYJYCdTimeb9VxwJu7; Fri, 18 Dec 2026 16:49:53 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b256431
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=z4Ol0WpqZPffjaY-HsUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=PF2wsw8kfE2Jh0fTSuZMn9rslOIU5N3yMxYs/Au0V4g=; b=IrvNc/xgR/cX
-	R5Ok2wNr0b8MReuQixQ7zfhmPB8lhphjpTcq/opbwc16LLc3/Oo7wnI1E3i7zeUsMxivsPJ5gPBJX
-	emEelwgfzFuw1iaYNmigp5epJ+8Ohf2+4Wzc3/EwRvqZlVxFz9fxA70QZNTco320fzSLgA7S8qC7W
-	jvBzvamO2lRRfgqyYibJ/MklmC7Fak8ffe2rsF9fiROJYqg4JFVGqULGR9ZE5TKBJrTaRc2dN5ut1
-	+txiT28chq+S3PBBcx1/XRjQS2n35/6hFNMeI2Nj7hO4rpUngSjpBjRSd4rDWrV2PMC8NpBK5UzLv
-	L8yrtYeP6khtFPmFFBDzSw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33924)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeb9U-00000000ifD-21fJ;
-	Fri, 18 Dec 2026 22:19:52 +0530
-Message-ID: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
-Date: Fri, 18 Dec 2026 08:49:50 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKmEd7uT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB20E1F000DB;
+	Fri, 18 Dec 2026 16:51:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612689;
+	bh=ROkQVsWNCJDigAScBXB71t/McNOA82GRR5JnLySxWZQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JKmEd7uTNi5/C53pC8purKoZQ+lOsKXpAl7/ohb0YIR1EvGypJqPBrroH7S3xkSj4
+	 jNuBNjcsS5UjbAoYbLgm452T8uwTpeb0mPBwsWfuBuLTD86RgvJifrR7S7q4uMs8ZZ
+	 57tRgqiKeYTn9Lh7Gj6XC4z3ecOeBhIRK3P24SfolvG30thGLo+IW63TqqAhGzRBr9
+	 mgN52FPtAnH0PjxjGAFk3NdckBtuYCKEv3QpE1PwBXd51/Nk981C1z/xGvCwdB55Xo
+	 P3dQClHBmT8R9KSwyZfwR3BTMJR1t7Uw8LVJxi9xf8RSabFMCkPzMBkrnLqvhje/M+
+	 4cLpFEgFE/ntQ==
+Date: Fri, 18 Dec 2026 17:51:18 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
+	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
+	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com, 
+	kees@kernel.org, peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
+	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
+	hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org, 
+	tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <20261218-advent-sondieren-pastinaken-c924c296d8e3@brauner>
+References: <20261209214808.21440-1-mason@kernel.org>
+ <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
+ <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
+ <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
+ <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,114 +70,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] hwmon: consumer interface
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Michiel van Beers <michielvanbeers@gmail.com>,
- Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
- Jonathan Cameron <jic23@kernel.org>
-References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeb9U-00000000ifD-21fJ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33924
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 8
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOHLr6Umh0Sy/BhT4YtJLgUF5qjgp8vLszrCpMkZZe3wt6WuBJmY568Extz1nmjoyCQ6m5USMMG2NdWCLsegx+2krgHMnUlKyPmUFoODGfJojAr2PJ3f
- Md9Xg8MkINraOtZUhFVvnb2KpFQlWY15nXsXYmJVviFDCh4QEUEwLiTF7E7VS2RtBpwHtWhNgmOTzXR8Jj6LbZCZ0YCiBR/BuezqsOpclOStF74xdB9MRZRm
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
 
-Hi Andreas,
+On Thu, Dec 17, 2026 at 07:08:53PM +0100, Christian Brauner wrote:
+> > > and if someone is permitted to open that
+> > > many files then they can blow up 32-bit counters in vfs (dget(),
+> > > mnt_get()).
+> > 
+> > The dentry's are per file and multiple ones can target the same MM. But yeah,
+> > maybe they need similar care? @Christian?
+> 
+> For dentries we have know about this for a very long time and it was
+> never as straightforward as just widening the count because the spinlock
+> and the int share one cmpxchg'd u64 and struct dentry is exactly 192 B.
+> 
+> And you will all notice very very quickly if we just widen that. The
+> problem is that our unbounded source used to be trivial due to negative
+> dentries. I have patches from Neil in vfs-7.5.lookup which changes the
+> rules so the number of children no longer touches the parent's count at
+> all - something we've done for mounts years ago.
+> 
+> Other sources are references per struct file and references due to mount
+> copies. Mount copies cost twice as struct file in terms of memory.
+> Practically it's limited by RLIMIT_NOFILE, file-max, and nr-open. Even
+> with that completely lifted you'd be looking at 1 TB of files to wrap
+> it twice that for mounts. So I'm assuming worst case: every unprivileged
+> user has no limits whatsoever.
+> 
+> TL;DR for dentries it's not a convenient "just widen" it but the problem
+> is a little less pronounced and we're fixing the one direct source.
+> 
+> Then:
+> 
+> (1) mnt->mnt_count (per-cpu, 32-bit sum)
+>    Cheapest unprivileged avenue: files open on a mount you own in a
+>    userns ~1 TiB and only if all limits are completely lifted
+> 
+> (2) pipe->files (unsigned int)
+>     Cheapest unprivileged way, cost: FIFO opens ~1 TiB and only if all
+>     limits are completely lifted 
+> 
+> (3) inode->i_count (atomic_t)
+>     Cheapest unprivileged way, cost: tmpfs hard links in a userns tmpfs
+>     ~1 TiB the shared anon inode ~2 TiB
+> 
+> (4) sb->s_active
+>     Cheapest unprivileged way cost: 2–15 TiB
+> 
+> (5) inode->i_readcount
+>     Cheapest unprivileged way, cost: 2^31+1 read-only opens with similar
+>     costs as above.
+> 
+> (6) struct file, cred, pid, namespaces, ucounts, fs_struct, files_struct
+>     unaffected
+> 
+> Easy fixes - even though it's unlikely to be a problem - for the
+> non-dentry case: s_active, i_count, pipe->files and the mount counts can
+> just widen without incurring cost (at least on 64-bit).
+> 
+> Now please all go away for Christmas Holidays and leave the LLM
+> spectacle alone for a couple of weeks.
 
-On 12/18/26 07:04, Andreas Kemnade wrote:
-> A bunch of patches pops up these days regarding EPD PMICs. These chips
-> usually also provide temperature information to tune the refresh of
-> EPDs.
-> Provide an interface to hwmon now, so everyone can build upon that.
-> That prevents people from creating iio duplicates or thermal zone wraps
-> like described in Documentation/devicetree/bindings/display/repaper.txt
-> To be useful this needs of course #hwmon-sensor-cells added at several
-> places.
-
-I keep thinking about this. I suspect it won't solve the problem that some
-people just prefer IIO. Those people will come up with other reasons to
-implement IIO drivers. I tried myself with a random driver, just asking an
-AI agent to give me reasons for implementing an IIO driver instead or in
-addition to a hwmon driver, and it gave me lots of compelling sounding
-arguments.
-
-I wonder it a better approach might be to finally implement a hwmon->iio bridge,
-similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
-register the driver with the IIO subsystem). I never found the time to do that,
-but now it should be quite straightforward to implement (or, rather, ask some
-AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
-access the data provided by the driver through the existing IIO in-kernel API.
-
-Would that work for your use case ?
-
-Copying the IIO subsystem mailing list and maintainer for thoughts/input.
-
-Thanks,
-Guenter
-
+I have two different ways of redoing the dentry count that I'm
+performance testing. Thanks for the nerd snipe, @David. :P
