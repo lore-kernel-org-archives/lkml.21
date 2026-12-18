@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635198;
-	b=vPVU34vUno58+d9Nl//EKxBjOlDRhWlsvSgPH5X2E8FzprEf7ZTtO1WE7rveUeglfm3T
-	 P1MmLmG3SQIhWxg2l0NdvP3HIVUMfDJFILyFcEg2UiofF5IVDqTs87yORoDJW1PID9Ph3
-	 +g5v9HcacKCb4y37e/cofn9D6g66sGyMJ6mob7C8uzaTkNrgvNuoMehpVI4v+mdq1ClDi
-	 DSCi6fdn7Z6kb9tuZB/pzywA9Ish2kkxdPXiRKY/xa9cqinAgHtTuzAwEvWfqqDsR3846
-	 t4HV8RDSMhJi9Fgmd+rGb7et6nhjpBIkyJ0d4ak35SpVh0V2zK6irGpmQcy07SllInQ==
+	t=1797635210;
+	b=UwV+Z8jr2jBYFJRYqzOtFggVW7VhuXWiZBYM2tZJPd+7WtdEFYr28mrSlLegRbcKLrms
+	 YeOLO/6mdLezskrDcfggDJ2VtokEKiZ8Zf0IHGc0agVSor0FocbHdZWPgoz+z0vdFVfDN
+	 wjxKwKfTSXL4gBx7BxQ0NZkk1N++HBwG8bjUG42oy077nnoI1IVsUvYGhFzoQVGMruMDE
+	 /7k2IbgQfsRnZFoYjzLd+wbKtwUn6ITnWx6EOnF9L6N+7zNHMmmvVZrNsVE6NYUFY9EMj
+	 EwxtfgYj271GscN26wCXG5NtZd+KuQ3/fD2IBnkgldPGy+KSmfAzQm+IZDY0yQKDEXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635210;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=2ixvlPuddkfa9EUYF10YTA3wC2kpRQTUSWC8u5vSwI8=;
-	b=ycugvdPD3bzJU9Jl3f/wBR0IR4ZXN5kIFH+JTOmjwsgHjZvNtIj79Phe0UFkLx3X8Pw8
-	 fI9w7VtHOTrA3+csB9fBGSjKUeyZ5tTl/ykoMrBKS769xgRpIJ+skbeIFk4UwtT55TXnJ
-	 notsWY5IjHiVluIfuGOZ07S7Nzx+c86aOjZDveMMLbe37zacKQGo24Nh82Lh1qsvKgc9f
-	 fW7DzggxBXy56xmwAnTrXx1erM3mu3nyaDrZzsE2f851EKIx+XItAGgiLAMSz0mXbTPXX
-	 ElU6z9KgVRgmt8opmobWip421OdXFg77O/GwCKaLNuAKWL+BRqFv9UXMxIjavq2DIxg==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nnVaxJyIXd1MjEaiBR1Kt52rPK6ghDNp9O/00NuZk4Y=;
+	b=3dOk5dMpH3JzMLyyRgZKcXSRC1M7CrP4nHlSGKsStQHamp5gC5+5o1kFIWKWxJuogF37
+	 c/CmMxFEWTv24M8Zp7EgRkSgCLuzqGesWMFLiEYWeRnIvWIOFyocOufg9LCgPb+sRJane
+	 Z81s/qoWZlP/MINbueYkYiC9mHDf44IoBSk8/VAV5Xx+b5F37j0s724TGXauqRoGEqHvf
+	 PojmUuNj6KtkFpUJMzNOKNxWpLK9RZhhMTEVOl+/vkggiUirMlMn3kTUz8p63Ec+SVXM1
+	 Mr6wXQraaMN+h646Q8CzPo3zA3cSxdzTlalWlwlE/WLpwvJgG30dXcxLL22AyeEhjng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HaCtU6Iy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fFPTjtOX;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V7Zuemiu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kNU9S5Xf;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09ED3606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09ED3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4B4606A33D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4B4606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HaCtU6Iy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fFPTjtOX
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQVN93678708
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V7Zuemiu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kNU9S5Xf
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQfBI665666
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2ixvlPuddkfa9EUYF10YTA3wC2kpRQTUSWC8u5vSwI8=; b=HaCtU6IyAWtYHCbM
-	dVomdRGCdjh+mM+uvfmgU7n2zQIk9RiWB9wvvXQc9gxOFGG22nmpwLVmwTnymsZi
-	yNk8kkgRXIxLE5dMRPYRhqxYQtkcDvWhse/wnoUBPho4ZxlQWUD+STfALKHM7ZCz
-	qlWxro5dwzcGO5JlVIh5l+mEfHakHzrDUS4dRjZP7HjE6MklBnZJNpqDN4uMmulo
-	HxZRWEe7XX3XBAysYtLgsv4Zc3W/Ui7hGSTpyssLDyQ2uZqK69v3SFkq8Wpzq46w
-	Jcf4+KXDxYgqNp0VhCC21YKocxOn96g+C1s8rt3dujJ2BpWJSFJO5vgmy7doQ7ir
-	4EX6rg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn8hf181k-1
+	nnVaxJyIXd1MjEaiBR1Kt52rPK6ghDNp9O/00NuZk4Y=; b=V7ZuemiurZUeRmhh
+	c2VRHzMKxX5GIbR41Gj+FxjOtAsqbJdXvc2ZxI9JNGhLRZi4JZK99/ZsrNJxWia/
+	x3YpYFFwRCL3UaNd+RBlUD4hNCMAW0MHrTJqEmOTVCMx367ZwtHFowmYGbeFKPPa
+	AFPjChhNbQCC74u8EwqQLm1XhlZjSLq0nrqdGDGVPKbcs7+fmRAVwY0b3V6zMD2k
+	oP7lpU8IfX0Rlwg9BXr6xMCy/xHbcV+nhNSBKl3q5z8PBNgJz/UPQr8fdhaN+wvC
+	Wf95Q3Prk9DRUJdyqYpieV/AfFtyx6ym7RiJfxTm3/JsvarhhCyQI6cSmvD7+3L9
+	V6ghoQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5anj6rn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:35 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-947a607ec40so255059185a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:06:35 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:06:49 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b075c37d7so584181385a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:06:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635195; x=1798239995; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797635208; x=1798240008; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2ixvlPuddkfa9EUYF10YTA3wC2kpRQTUSWC8u5vSwI8=;
-        b=fFPTjtOXI4YYfQNizfVUA3etJOaUM9/SSaGxYqHpllfUEJmiRE7X5xsAa2kBFO0X1l
-         aa6eh7gfbBrw6LC39PbDKhNejL6IWmq0D0Phsnct/AsOSpg8zrFUT0kbKigVtvnr5BHy
-         lNNb3kfUUV4dsIA20ZENz1YFfPxoXxgApDtLm6nvQUK8Nvrae3rnkPwbpGd8XAkBG9zx
-         FOyj3kUETOnNwhUc32POiWFl1fplGpLoNI2/g+9Zw35MU/s9L3KiK7r5/Iy+7TP4GqY/
-         CmdEF2HF8nQgsPU54y5XbY3cDO0DFrz4jV9GeBuYToKHxvramUuax9oZQUPH+IW8XsCj
-         zqCQ==
+        bh=nnVaxJyIXd1MjEaiBR1Kt52rPK6ghDNp9O/00NuZk4Y=;
+        b=kNU9S5XfYxeX15VU4BrvlRXHLyK/nQYTMIgWdxatbTss1ybQf0LizaQD4CtZJT9bXM
+         SgpEmYQVfi3GggFs5Vt1ShJjq/O9Sjx5zDcvHlzdnwkTkKTj6YEdBN5IaM0H5cdAdeCk
+         DKb+6oj4wS/YjPaY1ImxMmHfTTRIWBBGGS4wqb9FsFS2mZWef1p+eQqD8Oe4ADYVh9am
+         MV9dtjp12apvPnUghh7XqQvlx87ibsOLWcluYhTqOoMLsD+SaQmWPVlQmFRHzeMIQsl8
+         coFU1cFX/Id5CYc4sMG+1fh2C86bmnv9BMm+FoI9XWTcEdXjyByZ0XFp83lJxtxAzoQK
+         ZuPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635195; x=1798239995;
+        d=1e100.net; s=20260707; t=1797635208; x=1798240008;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2ixvlPuddkfa9EUYF10YTA3wC2kpRQTUSWC8u5vSwI8=;
-        b=ZiGp83C80osNWHxCkFUN50Fh8wmPp6gc1oeNVfA+50z2IKmbPxSMxBQQQOBUPr2/LU
-         +OJRcSXcPjc1oSBd70b8L8zjriMKGVx/DKLO05zFfQuXZcZ1H1M/UrQDcpYq5w5Zdloq
-         wXIZQH4nD40Voz5FzkdGLmqM7dRbqdGu+evztO8nQPspFE4BYTGX+DbccwP0MQgjgu2N
-         TuL9Oz706BjsnIVwX6WbIOWrwPrAiXIajt7mxAcAnOIB26GyKZHzQWe48brUoeucaurU
-         O6pChMAu7/3VmjfwKoto70VkA/PgW6coWKDCaZWBMccB1+2SH2saVtEpNT/5bxM3lcxC
-         bj+g==
-X-Forwarded-Encrypted: i=1; AL+hErHfu6VOn5808TouVj5JpbTal/yXdqGqVIoXWbeOJscsnIHt+HpGM+nbeGcBqqgpcLJT7FKqMQZ83Im8WN4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqwKBc5K+XmDYK0cIfHBPtBGsLBPrLHrzl/mtx0CLG/55l+4yv
-	RH/8cT6vUA3E/f2N6nYuPojoYfePJUpexPUQDJZX/GvSQgyot3FORj1V8Bj6C+wGZBXHLux31ga
-	P9JuuknsaB6St9bQkVloaJs8/mfUBelDMA5pXmA2zQyQYdhxVJ/0cVSAtNCuHJcNSl40=
-X-Gm-Gg: AZFdTZfNNWCtHaZQVc2HUGSARujDZUfmNUKFkd1YEa0ToFV39tEVkpW52QPM/CO983l
-	ffR/Aw4DEMkfXzc5S5dLs2tP9cdJ74o3BUvJADPrYSOyp2pYIcPw0HsGgWyjw+MEvBcliIuN148
-	aWlXWMLuBgmLK29spu7CJ/Ys317RiR9H1IHuhYXx0fKdf8ZRLKh2EMhYP11dM4yxbRHtMsxvOLE
-	JnYhCy6fjBGNGMevbRbWbA2Btwy+U3fO5/UIuJaV39mlJrYfHom5+JfSeLv/5zFr9iVjmosNmUd
-	EjxDovdSvo+kNM3dwL4VS2EVroYW3SrgqnSJ2uqIz7igc1ZkOzYEdhpzGdQ2B0BbNzMb9cpTxeh
-	ICbjdpt+bA0ejJoaOWFVEToIqeszLUcegwqpNGEC85brlK2cYbPjPHaoKqOBtj0JSQbBiyqer8I
-	x3xzHqkqytRhtVVjitiOauIXIaO8t/Y9B73efmGJEWzaiCO/19qYFDLNge3sP7PgrNrfh6gT+m
-X-Received: by 2002:a05:620a:a992:20b0:94a:ea8e:5379 with SMTP id af79cd13be357-951de3721bcmr6197385a.81.1797635194950;
-        Fri, 18 Dec 2026 15:06:34 -0800 (PST)
-X-Received: by 2002:a05:620a:a992:20b0:94a:ea8e:5379 with SMTP id af79cd13be357-951de3721bcmr6188085a.81.1797635194268;
-        Fri, 18 Dec 2026 15:06:34 -0800 (PST)
+        bh=nnVaxJyIXd1MjEaiBR1Kt52rPK6ghDNp9O/00NuZk4Y=;
+        b=EsCKE5/J9KqsGHEu6OxTvtb9veKCyxw8uXKrF6urU40+FaRqY17SKp3RBMRXl8Ay9Y
+         D1bHuNRNgSw5/LGcPW0kcw9ozsmE4lhC9F8TZL6D9YslqANJBu9yNt8BQhD+olbJ/QVJ
+         Stg4rjflWCtYvLKsm4SoZZv5HJZkxD5l9m7/NohZyaiQJo+J+eQcAuICDqPLMdCXfawD
+         NkCIKJm1odagxsGh3SCsc4hifTd+lkuKwDdCeR0buKiC2ib/iOlmol9uodcfEFYp3rU4
+         Kk9XRIXwMwNPPppZFm1S65PgBQBFIRoPHIuCAJbhBi+oSVSfyeRfv8GyrLsh4gxth+sm
+         Mu9A==
+X-Forwarded-Encrypted: i=1; AL+hErEJ21i+CODjznNbpgr7qRoTRPpSTYPRwVH5PxcB6cuVSHf2Zf35sw6Y0eVYiWZ212OmCc/7/rUpJCYkm8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPTR/lNHYZkKDf8JRm5/eXfxu34+C0G1ChXnG20MsXcU4Jb5kT
+	y0sfBNwKk2SpML12emLtCpK1rYxn8ZlWGbJ6Alt6g7hDoXw7Zvj0q6XK4QQGwiBu0QfLXepsPUs
+	P22dpP7IyoTFhFhCRa1tfN+ezaxVV3ryVcLKt6Btb2gcPNAheCrRUZA0Wj1/yKVjaevQ=
+X-Gm-Gg: AZFdTZdglFPzmjh7syvX03FdShwHLDlFRt43/TWSD0C+OK+nJsB0kr9zqmbX2EHEP42
+	Spp/ZbWv9EfznDvhVc3TkOybsU7uY1dYyPAitlQZkK32jsMoPNcJOO38TZgYxWztMcVT7CzRc7R
+	8Je4Rpa3PPDSfz9MC05Ek46oOpZJmobfIgSCdnZGVtEybwQlsXX3CRMFRulIn9NGs//MEjTeJdl
+	Ii+CcnADu0QRA488aGkPm8pk4h4gTrLaVK7wur7ehzH9UkKPoFiCMVzkU01B2l+nQbOU4aL03ls
+	Nwgot9S+xyMryONuc5/isGhL+0Bdz5wy5yJHSxtA4+DGhtkD/tXXBvHIQeT0WdHgSd9o+49/WeW
+	70HdAXTKWlsloWWFtfurPafwbAT8ScQ1/K4sHC1ZMUXb92wpXJ5FdgEg+9wYUzAKa2UivYaRcxw
+	AF8WhFGk0eee1slpDKbih2Y5epZBdrLxgLs/P5fgB2eHtauFoYSy0ZVtJkh51NMErRl7MvZUEJ
+X-Received: by 2002:a05:620a:c44:b0:94d:81c9:82c4 with SMTP id af79cd13be357-951dc91a320mr10240285a.26.1797635208555;
+        Fri, 18 Dec 2026 15:06:48 -0800 (PST)
+X-Received: by 2002:a05:620a:c44:b0:94d:81c9:82c4 with SMTP id af79cd13be357-951dc91a320mr10235485a.26.1797635208040;
+        Fri, 18 Dec 2026 15:06:48 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.06.31
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.06.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:06:31 -0800 (PST)
+        Fri, 18 Dec 2026 15:06:39 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:04:57 +0200
-Subject: [PATCH v16 13/70] clk: qcom: clk-cbf-8996: vote the CPU rail level
- of the fabric rate
+Date: Sat, 19 Dec 2026 01:05:00 +0200
+Subject: [PATCH v16 16/70] dt-bindings: soc: qcom: cpr3: add the GFX CPR
+ controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-13-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-16-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -157,217 +157,282 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         mfd@lists.linux.dev, linux-clk@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4804;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7586;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ajRsRfmnqDX9mPgUV8veKpSZ4q9gtQQt1qsyfaiTCWA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwkRwlBtxJ6Xt3Xd0wB37xjDCwDN/nkmbv2Z
- NgE2y7I4NSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8JAAKCRCLPIo+Aiko
- 1SuCB/4xxgyYXV92ybUWUDGi+EfhWN17vnMqhLjLD2A5yt6h9U5TLpngelpGIaDa8MivI2TXRRQ
- sircYVSFOxce4kgjfP4gQlTR07fDrurnkCoFyjC4DAQ4n5BHMOKQeHAHKxiPF6FmZvsH5cmTQyS
- OKApX9CUK2vK7ExojjzzqHQlSjOPWMqyHboSOAzy4lLE8DpWtpDxwYmcUB0vKLdvKNCeAILgbLA
- we7VBee4TUEipK14PnUicfHkseh6gnfzJEhIs9X+G/dA/XS+7bxaqc3Ypw8MohgG3dkFuDl+iSF
- 4YANNXwddFjdy3VuWGNRlb3IxOwz/z4Bpol/Zp3jUePOMriy
+ bh=wnzGcBrEIk5sqR0fJSIIjL5+Sk2/N5q9sY2ZTCZ7RXg=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbwmKikmvDQc2S7Zv/lAdBsfWh8E4Yd2ugEzq
+ tG/SgYqCVKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8JgAKCRCLPIo+Aiko
+ 1Wc0CACF1DG+Q7kpvOw7b3Il1yuwfjIeGYwmPNxG9nm9MExeTN5aA+zILtdYMFxXY3TkjAv9A3e
+ fzF0SQ+3Wx4/oaBXGVg1fEny0IxWx3+rFmTs2DzmFZlfLYxDY0tUc8N4r/pSh5QEXWffmtgZ3Cw
+ 641sfXZD/nxA3sahVyXlSPl8KIz+/zu7fnjDF8w3iwD6Svg28Y/Ige5mACVBAl8/pj0X6DOj4IE
+ 83/x782sl/bzpYosELE3ia1osyd0kCKcKlFpYJ8TNvfhc+26vXpOoic03Og7W32F2u7bF5CBPIC
+ YDn7JctkZp+dXzHHjbHCH4GwNqby2ZDu+Q8EZRiQjZMICCrp
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=J7Q/fwnS c=1 sm=1 tr=0 ts=6b25bc7b cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=YXTNFESgstmks8s8:21 a=xqWC_Br6kY4A:10
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=upCFvEzc0AvS-2L3x8kA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX5MyIuBF1zfwI
- V5qwhkzlJWI3a2XkiCQhFCxCjYEtcJNFGQm0/mAohxolwtvAxFKCnzzpUu3arcYF7QrYn/7TWcq
- m8DCkiLsk66qU9K/HzSq20rXF4Y/4XI=
-X-Proofpoint-ORIG-GUID: ZdvLgaSpF_qnfDSLx5ugpfZgM8331p12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX8CPSBQ/8wSUa
- LgedMNg03YIwwvcjwBRLiIC/WM7mPjm9yUjq8rqac5UoBEhVIL1EyPw0iwPAa8vzQUKf3/0Jx08
- V9vyPbMOtnz1SJZpu4lnBz3ea2SGiWW6in6TjxQJ1hYOursyLSyWVwqTkOs+7ESY2R8JYznG8lG
- +VFsqwtBTL89HntK1tomoAk9F99QIpmmtNLmJyX1N8yMOU3KBYK4qPgWe8SgK6pnfmTU6sMytB3
- UxPgTzm8Iql4CfVtOnhzCLvCkhiA8ZYJyiJrDVWqyrQDuOwNGDtd7CHVMR3UT7YEQto2FsimpR2
- 0WsC1qSQ2MZS/lpj/j+GXXe50uhIE7fmPQRUZDKiMRr3jn7+Jo7urW0EKAXDGxr998tpGwhcAlM
- QDEHBce1F1cNMbu2+aKBPn+5f/L7zuo6kliuG7ddFkabnIcn5FQmSwxfEm08KvqjRS9SkfXDl4m
- fV1Y5R8ewqmFhJxUXEQ==
-X-Proofpoint-GUID: ZdvLgaSpF_qnfDSLx5ugpfZgM8331p12
+X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b25bc89 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=ejYalVLd6710kaiIS14A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfXyVl7KGcRfYlq
+ 7Ol3mFbxAWoF4rETcVFRSYvge6sABLtcfAzvEVAZg0pdLxwsQzshdWgHGUabPfttexG48HNCT1p
+ UjOvQJ0sMoTaYPGHJCBxaSknWd9bbfEjf/4CA+krX5asrBogaYj2khRkAKhVbXeZIaT89UQARi5
+ iCtI/N+yQoqI7DI+aIvQTS6yHFjy6jo4C6/w9aOcwCjaKiJm+29mcZTe5oURndjmMfo+EidwnBc
+ EfYq9l2rOwWl85kT4nPVyJENzvQzrVjNePYY7HEAMz/ORjEWPLco4qJucvggzDA1G8yuctWHBTx
+ Njvjnq6XRjVpngg3xM0ZdCRc/T0j0KR9NZw7hmt82rVO5XXzuofD7mPChHPO1FxyIDWNrf3j6e+
+ /MgcXBZGbHFyz654zjgj64+oizyaKRKJUzm3n2+9aUzmAY31NbKdjEj13LP0XT21IATGld0HVbQ
+ 58D87bFHFqpEFRGfRkg==
+X-Proofpoint-ORIG-GUID: 0-GAf5qluPlHmB0EFBkRIh3AJkT44FQY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX3vqjFN/JKIiC
+ +cJBiCrnPaAlZe1j1wxavxKc9OqV05TG38+JeJWTkNF/+FapAkTLFTWlDaGrx0Opo1JJPo1bBA5
+ QLqIR67CuLKJ+JxoHQmCvo1JcyZQSKI=
+X-Proofpoint-GUID: 0-GAf5qluPlHmB0EFBkRIh3AJkT44FQY
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
+ priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 
-The CPU bus fabric runs from the CPU rail, but nothing tells the CPU CPR
-which level the fabric rate needs, so the rail can drop below what the
-fabric runs at.
+Besides the CPU CPRh, MSM8996, MSM8996Pro, MSM8998, SDM630 and SDM660
+have a CPR controller for the GPU, which the binding cannot describe:
+it has a single register region and its own clocks and fuse layout.
 
-When the CBF has a power domain, vote the level of the OPP of its rate at
-probe and around every rate change: before going faster and after going
-slower.
+- MSM8996 and MSM8996Pro use a CPR3 controller with core, iface and
+  bus clocks. They fuse the speed bin, the fusing revision, four
+  initial voltages, the initial aging sensor difference and closed-loop
+  offsets for the SVS and Turbo fuse corners.
+- MSM8998 uses a CPR4 controller with a single clock. It has no speed
+  bin, but fuses a limitation, a force-highest-corner flag and
+  closed-loop offsets for every fuse corner.
+- On SDM630 and SDM660 the GPU has no rail of its own and runs from
+  VDD_CX through a head switch. The controller is described with CX as
+  its power domain and no vdd supply, plus the TCSR holding the GFX
+  memory accelerator selector. It fuses six fuse corners, offsets for
+  the top three, and per-corner LDO enable and LDO closed-loop enable
+  bits, since the vendor kernel closes the loop only while the GPU runs
+  from its LDO. The SDM660 controller is the SDM630 one.
 
-Not every part runs the fabric at the same rates: speed bins 1 and 2 of
-MSM8996 stop at 1305.6 MHz, below the rate the PLL is started at. Filter
-the OPP table with the speed bin fuse and cap the clock at its highest
-rate. All MSM8996Pro speed bins share one table, which is not filtered.
+The MSM8996, MSM8996Pro and MSM8998 controllers set the GFX rail
+voltage and run the closed loop, so they require the vdd supply and
+the interrupt, as well as the memory accelerator selector.
+
+Each GFX controller provides a single power domain, so it takes no
+power domain specifier.
+
+The TCSR holding the GFX memory accelerator selector is referenced
+as acc-syscon, as in qcom,cpr.yaml.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/clk/qcom/clk-cbf-8996.c | 127 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 127 insertions(+)
+ .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 171 ++++++++++++++++++++-
+ 1 file changed, 164 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/clk/qcom/clk-cbf-8996.c b/drivers/clk/qcom/clk-cbf-8996.c
-index 1bedd14aa3b0..3a4de1d8efdc 100644
---- a/drivers/clk/qcom/clk-cbf-8996.c
-+++ b/drivers/clk/qcom/clk-cbf-8996.c
-@@ -9,7 +9,10 @@
- #include <linux/interconnect-provider.h>
- #include <linux/of.h>
- #include <linux/module.h>
-+#include <linux/nvmem-consumer.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
-+#include <linux/pm_opp.h>
- #include <linux/regmap.h>
+diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
+index cc26bddd0b01..0c5462898a12 100644
+--- a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
++++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
+@@ -19,12 +19,21 @@ maintainers:
  
- #include <dt-bindings/interconnect/qcom,msm8996-cbf.h>
-@@ -207,6 +210,126 @@ static struct clk_regmap *cbf_msm8996_clks[] = {
- 	&cbf_mux.clkr,
- };
+ properties:
+   compatible:
+-    enum:
+-      - qcom,msm8998-cprh
+-      - qcom,sdm630-cprh
+-      - qcom,sdm660-cprh
++    oneOf:
++      - enum:
++          - qcom,msm8996-cpr3-gfx
++          - qcom,msm8996pro-cpr3-gfx
++          - qcom,msm8998-cpr4-gfx
++          - qcom,sdm630-cpr4-gfx
++          - qcom,msm8998-cprh
++          - qcom,sdm630-cprh
++          - qcom,sdm660-cprh
++      - items:
++          - const: qcom,sdm660-cpr4-gfx
++          - const: qcom,sdm630-cpr4-gfx
  
-+struct cbf_msm8996_vote {
-+	struct device *dev;
-+	struct notifier_block nb;
-+};
-+
-+/* A rate above the table keeps the highest level */
-+static int cbf_msm8996_vote_rate(struct device *dev, unsigned long rate)
-+{
-+	struct dev_pm_opp *opp;
-+	unsigned int pstate;
-+
-+	opp = dev_pm_opp_find_freq_ceil(dev, &rate);
-+	if (IS_ERR(opp)) {
-+		rate = ULONG_MAX;
-+		opp = dev_pm_opp_find_freq_floor(dev, &rate);
-+	}
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+
-+	pstate = dev_pm_opp_get_required_pstate(opp, 0);
-+	dev_pm_opp_put(opp);
-+
-+	return dev_pm_genpd_set_performance_state(dev, pstate);
-+}
-+
-+/* Raise the rail before going faster, lower it once slower */
-+static int cbf_vote_notifier_cb(struct notifier_block *nb, unsigned long event,
-+				void *data)
-+{
-+	struct cbf_msm8996_vote *vote = container_of(nb, struct cbf_msm8996_vote, nb);
-+	struct clk_notifier_data *cnd = data;
-+	unsigned long rate;
-+
-+	switch (event) {
-+	case PRE_RATE_CHANGE:
-+		if (cnd->new_rate <= cnd->old_rate)
-+			return NOTIFY_DONE;
-+		rate = cnd->new_rate;
-+		break;
-+	case POST_RATE_CHANGE:
-+		if (cnd->new_rate >= cnd->old_rate)
-+			return NOTIFY_DONE;
-+		rate = cnd->new_rate;
-+		break;
-+	case ABORT_RATE_CHANGE:
-+		if (cnd->new_rate <= cnd->old_rate)
-+			return NOTIFY_DONE;
-+		rate = cnd->old_rate;
-+		break;
-+	default:
-+		return NOTIFY_DONE;
-+	}
-+
-+	return notifier_from_errno(cbf_msm8996_vote_rate(vote->dev, rate));
-+}
-+
-+static int cbf_msm8996_set_speed_bin(struct device *dev)
-+{
-+	u32 supported_hw, speedbin;
-+	int ret;
-+
-+	/* All MSM8996Pro speed bins run the fabric at the same rates */
-+	if (of_device_is_compatible(dev->of_node, "qcom,msm8996pro-cbf"))
-+		return 0;
-+
-+	ret = nvmem_cell_read_variable_le_u32(dev, NULL, &speedbin);
-+	if (ret == -ENOENT)
-+		return 0;
-+	if (ret)
-+		return ret;
-+
-+	if (speedbin >= BITS_PER_TYPE(supported_hw))
-+		return -EINVAL;
-+
-+	supported_hw = BIT(speedbin);
-+
-+	return devm_pm_opp_set_supported_hw(dev, &supported_hw, 1);
-+}
-+
-+static int cbf_msm8996_vote_init(struct device *dev, struct clk *clk)
-+{
-+	struct cbf_msm8996_vote *vote;
-+	struct dev_pm_opp *opp;
-+	unsigned long max_rate = ULONG_MAX;
-+	int ret;
-+
-+	if (!dev->pm_domain)
-+		return 0;
-+
-+	ret = cbf_msm8996_set_speed_bin(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_pm_opp_of_add_table(dev);
-+	if (ret)
-+		return ret;
-+
-+	opp = dev_pm_opp_find_freq_floor(dev, &max_rate);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+	dev_pm_opp_put(opp);
-+
-+	ret = clk_set_max_rate(clk, max_rate);
-+	if (ret)
-+		return ret;
-+
-+	ret = cbf_msm8996_vote_rate(dev, clk_get_rate(clk));
-+	if (ret)
-+		return ret;
-+
-+	vote = devm_kzalloc(dev, sizeof(*vote), GFP_KERNEL);
-+	if (!vote)
-+		return -ENOMEM;
-+
-+	vote->dev = dev;
-+	vote->nb.notifier_call = cbf_vote_notifier_cb;
-+
-+	return devm_clk_notifier_register(dev, clk, &vote->nb);
-+}
-+
- static const struct regmap_config cbf_msm8996_regmap_config = {
- 	.reg_bits		= 32,
- 	.reg_stride		= 4,
-@@ -324,6 +447,10 @@ static int qcom_msm8996_cbf_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
+   reg:
++    minItems: 1
+     items:
+       - description: Register space of the CPR controller0
+       - description: Register space of the CPR controller1
+@@ -33,14 +42,22 @@ properties:
+     maxItems: 1
  
-+	ret = cbf_msm8996_vote_init(dev, cbf_mux.clkr.hw.clk);
-+	if (ret)
-+		return ret;
+   clocks:
+-    items:
+-      - description: CPR reference clock
++    minItems: 1
++    maxItems: 3
 +
- 	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &cbf_mux.clkr.hw);
- 	if (ret)
- 		return ret;
++  clock-names:
++    minItems: 1
++    maxItems: 3
+ 
+   vdd-supply:
+     description: Autonomous Phase Control (APC) or other power supply
+ 
+   '#power-domain-cells':
+-    const: 1
++    enum: [0, 1]
++
++  acc-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: phandle to syscon for writing ACC settings
+ 
+   nvmem-cells:
+     description: Cells containing the fuse corners and revision data
+@@ -72,6 +89,146 @@ required:
+ additionalProperties: false
+ 
+ allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,msm8996-cpr3-gfx
++              - qcom,msm8996pro-cpr3-gfx
++              - qcom,msm8998-cpr4-gfx
++              - qcom,sdm630-cpr4-gfx
++    then:
++      properties:
++        '#power-domain-cells':
++          const: 0
++    else:
++      properties:
++        '#power-domain-cells':
++          const: 1
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,msm8996-cpr3-gfx
++              - qcom,msm8996pro-cpr3-gfx
++              - qcom,msm8998-cpr4-gfx
++              - qcom,sdm630-cpr4-gfx
++    then:
++      properties:
++        reg:
++          maxItems: 1
++    else:
++      properties:
++        reg:
++          minItems: 2
++        clocks:
++          maxItems: 1
++        clock-names: false
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,msm8996-cpr3-gfx
++              - qcom,msm8996pro-cpr3-gfx
++    then:
++      properties:
++        clocks:
++          items:
++            - description: CPR core reference clock
++            - description: interface clock
++            - description: bus clock
++        clock-names:
++          items:
++            - const: core
++            - const: iface
++            - const: bus
++        nvmem-cell-names:
++          items:
++            - const: cpr_speed_bin
++            - const: cpr_fuse_revision
++            - const: cpr_limitation
++            - const: cpr_init_voltage1
++            - const: cpr_init_voltage2
++            - const: cpr_init_voltage3
++            - const: cpr_init_voltage4
++            - const: cpr_aging_quot_diff
++            - const: cpr_offset_voltage2
++            - const: cpr_offset_voltage4
++      required:
++        - interrupts
++        - vdd-supply
++        - acc-syscon
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,msm8998-cpr4-gfx
++    then:
++      properties:
++        clocks:
++          items:
++            - description: CPR core reference clock
++        clock-names:
++          items:
++            - const: core
++        nvmem-cell-names:
++          items:
++            - const: cpr_fuse_revision
++            - const: cpr_limitation
++            - const: cpr_force_highest_corner
++            - const: cpr_init_voltage1
++            - const: cpr_init_voltage2
++            - const: cpr_init_voltage3
++            - const: cpr_init_voltage4
++            - const: cpr_offset_voltage1
++            - const: cpr_offset_voltage2
++            - const: cpr_offset_voltage3
++            - const: cpr_offset_voltage4
++      required:
++        - interrupts
++        - vdd-supply
++        - acc-syscon
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,sdm630-cpr4-gfx
++    then:
++      properties:
++        clocks:
++          items:
++            - description: CPR core reference clock
++        clock-names:
++          items:
++            - const: core
++        vdd-supply: false
++        power-domains:
++          description: VDD_CX, which supplies the GPU through a head switch
++        nvmem-cell-names:
++          items:
++            - const: cpr_fuse_revision
++            - const: cpr_ldo_closed_loop_enable
++            - const: cpr_init_voltage1
++            - const: cpr_init_voltage2
++            - const: cpr_init_voltage3
++            - const: cpr_init_voltage4
++            - const: cpr_init_voltage5
++            - const: cpr_init_voltage6
++            - const: cpr_offset_voltage4
++            - const: cpr_offset_voltage5
++            - const: cpr_offset_voltage6
++            - const: cpr_ldo_enable1
++            - const: cpr_ldo_enable2
++            - const: cpr_ldo_enable3
++            - const: cpr_ldo_enable4
++            - const: cpr_ldo_enable5
++            - const: cpr_ldo_enable6
++      required:
++        - acc-syscon
++        - power-domains
+   - if:
+       properties:
+         compatible:
 
 -- 
 2.47.3
