@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797573992;
-	b=NcECTqtUAyurONsSMYY8bgmtbcf/hIfEF8EGEcY0M1bSF+14sTvuv/5dPuma/3j47ch0
-	 UxZncShq/sU3y8ffP+kXryFCqdsJGqiJcTrkI3IAKQT6VUiSUGVBNCMBjtMd/FoJ6Eqli
-	 X92M584leWBZvMOtqEj4dbSZLbtMI6pSpIe+9CwkuRqBXRUQM4OSP0y1dtiTftwdBG2m8
-	 J8L+AMVSuDnXCxYPkyME+1BZZvTAfj30fhd8lxGHUbwuMJflB8tYD8KcA9P6BEA2wlSeR
-	 9QD0HE6h85zrrzMSl/J1aYJ0MgGG3wro9m/Un+8/njF5gZFfwkmt8eGhfHGRotE4Sqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573992;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sxqApVhnY5aw2z4MHFgURW5lFf6luT/iOjrURpVjVpE=;
-	b=YalhsMYv+6qGtCSXhMu3p6q20xBUG5V4Bx7USyHxd1/xQ9xFnygZBCnbgkAObNmmGGoM
-	 Fxgu27Qfr0+uP4OvTvKF0+neNNE8YTW7oe63v1NBLdyA6Ypr2HhcBdPx83wLRiEieBwd6
-	 BdORXCIfbuS0OOyZB+MixIZem9xh//TtvOZeiTx44Kczb2BFEkodMR1nchRoOfQ6HtWTB
-	 ZHMbkzZ1LJscrLayd0y1d2zX8Nc2HDao/jJoZ99gMko3e5a/0ll0jg/QrPlHYZtXFc9H8
-	 iB4vYlLp3S1z7687qz7TfYz16TZAkoHrK1fHM8a+0wtp0fza4ei3al9k4xBhOf/RTpA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2OMYULB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797574001;
+	b=FeNPiN5JMaaCppmRmfFllniXisRgzy5Wwj3Uzg0pCqRJ3+soFnv5DbAFgxjHjfT4lqgW
+	 GHXIL7jFMx2cdqGV1KaqZ5UghhUS3LX5Kyre27moyRLLw6GPIRI0B77fu6z6kQnfT1bph
+	 OzSSzULa5zAKfjZM26GsYc58kHkpFyUD/71IC4osAAtKYw6YyA5faVnlhEKvmpeCP94/o
+	 EMCy6G6prGPrgYcG1ur+gaTselRtEAOxbEcV1U9j5xRKV1tp/kkKzMcb/7qp5J97m1F30
+	 07cRd1ViPeQU7WQXxNk6ktbtMNsxFU3LFklFk4/qIe3nCHchR/WlSVr/6PAV2pc8Axw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574001;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fbqvsPLNf1+XO1HRxqFc6crlEZRRGFNRZsI13gitAys=;
+	b=lBq/1x7KyWN0F7CLc5LKVB468GzU43eIZWJfvtA8n5xqrh8KoQidbXZ8c3fhIsalEFh2
+	 w+frV76R+YFwtrGGuTBK6xfeMOu5oqCh1m6Obz/AeaC3QmxZ4kuLfoAB5RviYUU8mhw2R
+	 qJkCNAPCgKvbhh4pbLmLkCq2lbRhoc3BuoN3qv6mgNuHn/rhlFYdYCa0db+KAtoFGAezW
+	 4XqwAiMSNJVFfFnZJMQfk8sYErOzpDD37S13HK8KK6iKRcMs6U8nHDE9XQ6kOrXP4pE9B
+	 wpGyYJkJUEIoslBb7Z12OsyD31Vp5oUJb1O1FRt/6cme7l6TLbOlIn4bRFlOtifdwxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr54Zh6Y;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BB8606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E35606A31D;
+	Fri, 18 Dec 2026 06:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2OMYULB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797573992;
-	b=F3xXbeoOW3L4V9CsayGy/p6HnSDW/LHgcrO3CyazyT2rvJpr6GVrMHKb8B/wbyplWWAb
-	 Y5KdbFv6GxtG/pMnc1M9a/yzNndiK+S5H0XPfCf/IFRiBPXP4/WsF+S6bLNMicPrTr+IK
-	 KGPpSFBSCfZwPOQ2h9jUKg5DnfDRGU2GEkrh53HdJwndRlxwZLPflsiNhVBv1N61ab0dt
-	 CPHwb6UwthbKTjdtLhcYEIIXFyswJTVIJLbNTMAYl9tbXJrjdVVQhf7pg51Zje5H80rOq
-	 2Jez6idTWgsREpsKQYGzEL++VyHLqbreb0viAdQLTKEq6/7iu58OStvq0MiTgW8gX7g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797573992;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sxqApVhnY5aw2z4MHFgURW5lFf6luT/iOjrURpVjVpE=;
-	b=04mtEteevXvfFSZen7mcwkckNEJipTXJ6FOm0CMVRcYEU9w+x3tZfsXaqSGaHZqymSa2
-	 LItJUTi+5DrOajrDki6IHYz6H4lNggRorQA2tgoagJS49LAQorqaEGaEGdDE0OrrR5deh
-	 cVCNhIPFdcW4zcrYnPPElneLxXOMOKLJHCZHhbVVye17CfsK9dVwYH6B4L4GFIYrgMKdB
-	 Ah28Q7i8E3RbYuJlMsC5VwUIp0l9uLEn6VGQv/cfaWsirF+MsQgSM5ubdERJ3XNX0wAQG
-	 uwuU6nttj1ucTeXQgeBZCNvoNELHU4oh01odYlJJQ5mrm6pnznZwRttvEGYUFYaDaQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F09971F000D9;
-	Fri, 18 Dec 2026 06:06:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lr54Zh6Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326AB1F000DB;
+	Fri, 18 Dec 2026 06:06:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797573992;
-	bh=sxqApVhnY5aw2z4MHFgURW5lFf6luT/iOjrURpVjVpE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Y2OMYULBN3Cq4k4We4j1z9Yw0Qg/EjJrldQRmrkxpv1Tz851dNrtyB9ULsLMg/WRF
-	 aCghdG8FO0RgUeOJQ8lEzXQwRXGqhQuhQy95bjiRlpNnoCSgF2IknmzV4xTTVif/Pb
-	 DawK6wK8XC0CnGH+inDyBTeG0FKfk6uXkYsryP4TeocKGccT8SuPpaFO70+HOT1Trl
-	 u2+x0O+/NnjMmjnwYeIr64M9iOvINmrt4csdaJGiIV+wLSpXPDfkJs7Nsjn9vWQ/Fv
-	 1GNGo2bYSBtPqAnAx/Ua764cWRM5UY3ac3TSmsTizMPQS8x242Qbz9r0cKlYJxaTvq
-	 lXFTzUuAioLFA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E41C49615;
-	Fri, 18 Dec 2026 06:06:31 +0000 (UTC)
-From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
-Date: Thu, 17 Dec 2026 22:06:11 -0800
-Subject: [PATCH] pstore: Avoid self-deadlock on nested dump
+	s=k20260515; t=1797574001;
+	bh=fbqvsPLNf1+XO1HRxqFc6crlEZRRGFNRZsI13gitAys=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lr54Zh6YKXBCc/pGdpoXF9MNkNeQ2KRUoNUUh0JLRPmRiAMSxQPM7FOrwPpqG1ZQB
+	 xgs2MnbjIISgq1e+GvxzTR386H4wUfBJzaBT/ZuS6UIAbqd3p1+r1l/tJwabllbDM2
+	 R7ITXJxKTJ4wHzHDBYzvA0gynGa/IL49ISjahtddSke+HwXqAynUm9gSU0GYEPiW+k
+	 E0O7mQcOXVMPUgRAzWPTd1oyHzKVWv3YGzJGG3eMySBSJeVz7m//3xVEIfiyO06Yb9
+	 hEl6u4Tm6inQxjL2WwfC1K5vuP5Yknb6IZCo4sQ9pBVWTkYV/aH/UXq7g4oBms/94t
+	 4HjMh5mqtWUmQ==
+Message-ID: <bb7185b6-30b1-4aff-b7ed-9811a6b05a13@kernel.org>
+Date: Fri, 18 Dec 2026 07:06:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,132 +51,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-pstore_lock-v1-1-856c4cf926f1@tesla.com>
-X-B4-Tracking: v=1; b=H4sIAFLNJGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3YLikvyi1Pic/ORsXeNUk+SUVIuUJAMDMyWgjoKi1LTMCrBp0bE
- QfnFpUlZqcgnICKXaWgA9uqJzbwAAAA==
-X-Change-ID: 20261217-pstore_lock-3e4cde8db006
-To: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
- Catalin Marinas <catalin.marinas@arm.com>
-Cc: linux-kernel@vger.kernel.org, Charlie Jenkins <charjenkins@tesla.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797573991; l=3035;
- i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
- bh=hvRBWo/2aPiA8pNkTcUDbPADJyHGjCc1dIKMQneayNA=;
- b=OffoxfB/QJGVH1VSxFOfOiJte44k74XSdyb8Wf5UQhOHdWQCF7yN8Qf+QlEfTt2BIO73VDGI7
- mGRzWe3r/h8CFZNLiSuCbDZ70vHVHZBPQm8Ac9+9UISRbN3S2/zwGEO
-X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
- pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
-X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
- auth_id=1484
-X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
-Reply-To: charjenkins@tesla.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] arm64: dts: qcom: nord-rrd: Add lite variant for "AD"
+ SKUs
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211074334.988348-1-shengchao.guo@oss.qualcomm.com>
+ <94a186ba-748e-4956-b60d-fc0c552148f5@kernel.org>
+ <ayJj2uBsgEmGMKYB@QCOM-aGQu4IUr3Y>
+ <6cd551a6-080f-42f8-950f-19076a405585@kernel.org>
+ <ayKA_1-zCMHNL8PP@QCOM-aGQu4IUr3Y> <ayP3NfYn3FkaBLPr@zenbook>
+ <ayTFucM9KrJfHydr@QCOM-aGQu4IUr3Y>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ayTFucM9KrJfHydr@QCOM-aGQu4IUr3Y>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Charlie Jenkins <charjenkins@tesla.com>
+On 18/12/2026 06:33, Shawn Guo wrote:
+> Add Dmitry.
+> 
+> On Thu, Dec 17, 2026 at 08:53:36AM -0600, Bjorn Andersson wrote:
+>>>
+>>> Because the existing overlay has fragments that target device nodes
+>>> which have been deleted by SKU-AD DTSI, e.g. cdsp2/3.
+>>
+>> Is there any particular reason for deleting the nodes, rather than just
+>> disabling them?
+> 
+> Not a technical one. I deleted them because I agreed with Dmitry that
+> the DT should describe only the blocks that exist on the SoC. But it
 
-pstore_dump() serializes access to the shared dump buffer with
-psinfo->buf_lock.
+These blocks do exist in that SoC, I believe.
 
-If the dump itself faults, die() is re-entered on the same CPU which in
-turn lands at the pstore_dump() buf_lock with irqs disabled. Abort the
-pstore dump if the same CPU is already holding buf_lock to avoid this
-nested psotre_dump() deadlock.
-
-Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
----
-I had pstore_dump() fail during deflate. To have a rough reproducer, a
-patch like the following can be used:
-
-diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 0f832421e0ecc..18416725609d3 100644
---- a/fs/pstore/platform.c
-+++ b/fs/pstore/platform.c
-@@ -184,6 +184,8 @@ static int pstore_compress(const void *in, void *out,
- 	};
- 	int ret;
- 
-+	printk("Failing to compress");
-+	*(volatile int *)NULL = 0;
- 	if (!IS_ENABLED(CONFIG_PSTORE_COMPRESS))
- 		return -EINVAL;
-
-Then trigger an oops:
-
-echo 1 > /proc/sys/kernel/panic_on_oops
-mount -t debugfs none /sys/kernel/debug
-echo EXCEPTION > /sys/kernel/debug/provoke-crash/DIRECT
-
-You should see it succesfully dump and then do the reboot after this patch.
-Before this patch it should deadlock. On an arm64 system requires [1].
-
-[1] https://lore.kernel.org/all/179742541274.3074278.5556568025399535305.b4-ty@kernel.org/
----
- fs/pstore/platform.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 1ad6e40f49529..0f832421e0ecc 100644
---- a/fs/pstore/platform.c
-+++ b/fs/pstore/platform.c
-@@ -53,6 +53,8 @@ static const char * const pstore_type_names[] = {
- 	"powerpc-opal",
- };
- 
-+static int pstore_dump_cpu = -1;
-+
- static int pstore_new_entry;
- 
- static void pstore_timefunc(struct timer_list *);
-@@ -290,18 +292,29 @@ static void pstore_dump(struct kmsg_dumper *dumper,
- 	unsigned long	flags = 0;
- 	int		saved_ret = 0;
- 	int		ret;
-+	int		cpu;
- 
- 	why = kmsg_dump_reason_str(detail->reason);
- 
-+	local_irq_save(flags);
-+	cpu = smp_processor_id();
-+
-+	if (READ_ONCE(pstore_dump_cpu) == cpu) {
-+		local_irq_restore(flags);
-+		return;
-+	}
-+
- 	if (pstore_cannot_block_path(detail->reason)) {
--		if (!raw_spin_trylock_irqsave(&psinfo->buf_lock, flags)) {
-+		if (!raw_spin_trylock(&psinfo->buf_lock)) {
- 			pr_err("dump skipped in %s path because of concurrent dump\n",
- 					in_nmi() ? "NMI" : why);
-+			local_irq_restore(flags);
- 			return;
- 		}
- 	} else {
--		raw_spin_lock_irqsave(&psinfo->buf_lock, flags);
-+		raw_spin_lock(&psinfo->buf_lock);
- 	}
-+	WRITE_ONCE(pstore_dump_cpu, cpu);
- 
- 	kmsg_dump_rewind(&iter);
- 
-@@ -371,6 +384,7 @@ static void pstore_dump(struct kmsg_dumper *dumper,
- 		total += record.size;
- 		part++;
- 	}
-+	WRITE_ONCE(pstore_dump_cpu, -1);
- 	raw_spin_unlock_irqrestore(&psinfo->buf_lock, flags);
- 
- 	if (saved_ret) {
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261217-pstore_lock-3e4cde8db006
 
 Best regards,
---  
-Charlie Jenkins <charjenkins@tesla.com>
-
-
+Krzysztof
