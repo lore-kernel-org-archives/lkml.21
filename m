@@ -1,90 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619754;
-	b=AT4s7IRKE+bnpcD2wIlBEwi+8frUKDItGUTleOeluTjDQMHVCgUYKh1EzCSrg4Wzs4gm
-	 RF5S/wMC44PLAnvumwNDR4DaUEp21N2yZk5akJONCcrsEL0E48gs58wMsoIa56Mfn5vlm
-	 HoSu6cyQ7VXWWB7mw4J6ekbEGnCvP1+AH3LPqcSji4yjz9yd1vrROdWFRWXxATokkcb83
-	 qkDjadJg5g6s2M5K14CeJZdSegqbxjW6ZE0ahq9k6ofquuBytazj49yTMmQVfKOsTKhjJ
-	 vIuxbF9yr4SvGjOFkWgBagSWZNOYEAVvAoNx/INbz2BSLZh/9IARo9bf72KPKTeUREQ==
+	t=1797619788;
+	b=gD55U+eELBRca3+8be/S70+iQuK9OuZfuOnG+2alFyjmubYQBc1yL+xxWeQnVLnyx14x
+	 N9qttupAgVRcN5ruaMHXtXRla7uiFwiImyohtcxBJAh6JZfQXbV5l0Bhh0B/M3qpc9x+I
+	 E9oFK2OQDmBHqxtiWptqQ5oxkvmgzTRqmw4w6lGYSWhWHblASCfHBLy3xK34R158BaZLS
+	 fx94iWftVKL9qDo5MCVHzU1h+hT65shMwtgKykLYBjzp1nh8OuhC21NVJHp55yPLy+blo
+	 v4cv9okFdxrJhBJ/JcaKS2H1YW3mmYe9CR+UUxgm1MFrThOmAxrgCVS2Z+X9TDpdknQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-	b=cg/zXWGUHaH4+AiPELIyWVI2FB2V6DrowzfO4b9hvFTsZgGH1sMOXiB/UkwBXJb+NF9X
-	 mDFgGpHY5xQ4Xj4m0AZCfDN4ZejeoMoHNcH0ES2YTcCJ48yuvrYS4jO0ZnoLLkO08lH51
-	 NoZDA2l1ZPdK1FB1Es+6ng/T/GRMSAUcKcPIFFcc2wSnF39BeXTnhUvxtDAACA2d8BDJ0
-	 XCYcH3SQSrZqzoJ1IceQnCQe80f8H98ujdH9BKF4R6ClMqNXcTxYQ/dJk1yGB20KmgoQ8
-	 QwvLZQe5yac5tRLNFEJ4Xe5OAF/0PvHUImGNEROAg9ywHjQqffHlZizNPQM6p2dGwfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619788;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=Ci2ersA9Y0gwz9kjILYwPVGN0zmXl7b9xYzzPEq57hEk1zzrCattOwj7j05ChyLi2rvo
+	 Z/i/51e8OpXIOqPedbwhWDfdK83FmbXl7o4bv3kg8wqA4Itz4nVasDzCHEZNzISCoJLsH
+	 Q+s2BkyAr/j8SOUG5zmkMzHovbPLnouBoieZBBZIs6DRH6Edc4rC7d8xVYYdcWVLg/cDq
+	 hk/Si2sHeKatP/d2YYPM3iB3pXY/YRPugHIlpJikcbr8S939xoZVhAyAPBOAMvpEIeM5e
+	 Z9GUlaQUbXFWe77OBS5WhOGqlBf2VlUJzMffPtzjW6FVdOQnpDS+ztTJypIJ6cpPRxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F;
-	arc=none smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941FE606A689
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 941FE606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2200606A32D;
+	Fri, 18 Dec 2026 18:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2200606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UgDdKL0F
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8633b750a12so1340776a34.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:49:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797619752; x=1798224552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=UgDdKL0FFn3duJPKryNteIKBfvTS6e+zMIrm1uj3jmSmwywhT5MN0coMqlDl9IXOlQ
-         LOXuhO4G/QAI29WQwFuHZwHx6aEBw46FuxnKp8u5mUC9rcsoO+CQRMXNSLCq7HJ1qFXh
-         sa9dnCwFbG9NewR9pjuatlLT7Ho2X3jeHTXBvwvQDSDM2x701YgQuy3alPYkPOvdpbLT
-         gu8MY7FS7KeUFTvyGwRD6EiO9MA0SqCWisvsqMDTem/Re9s0jcZybJQGjBgVTrlobm9s
-         NUKf5zESJDXOWgApD1c88VsC05egOQ6B2Z2mpC6sJvHO/zn7qmHJSsk0891XZ6Mr0A1W
-         lI/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619752; x=1798224552;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nqssLI3/q3wWCBHNd6CMW+gLk7W79BRjtsPp099MLHk=;
-        b=bLuaMV+CoQ8mo+RN62fqLvOtNqU5Vu4NVtJxlQ4ivi+1WShp5xzijWarfLKCK80kvR
-         o8yp+OPFuEisvlZw80YYJUhs2l3eW0tmvOfDVzbWg56lugF1e2A246x3BWynTJxCAtIH
-         gshf1pcqJK7TL1fzFoE19KxRpRyDvQ7aU/V090plFcZwKXZRTkSa2m4OriPzeHGAS/iN
-         hw2EYsc0rG0ts1/eXDO8OtOZIZNeJ1t5ENs9VHSNrvfkX9qeD65TzLUykWPehFrs0cB/
-         c4jE2LdR6k2fg3xFteTbeRu1Jos4O7QG/uxXi4FdZrhG1hLHfE8caIk1ekUwf/4h+706
-         Fd8w==
-X-Forwarded-Encrypted: i=1; AL+hErFN5TRjlcDrX3WG7/EYkQosd+V4e9KB79bp31FTzkBW404QGF8X8HKiddOrPxoAzIoG6oFU7f7Qwf9APp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnUQutWRE/vhowFVzzgAgyBOCC4SwFCE+TtvCc/k/ICURIlN93
-	tv9G7K+G3jZzuSjCPURDDCNgcvIeBH/KJToRk0PW+EvlxoIyIJDhYTrpC160ica+hN3SRv8MLAH
-	n9WR7RoA=
-X-Gm-Gg: AZFdTZekzIAALgEBvbb8sNNx6kN3TfC8lEgV4Y0yCJCn/u9nDHjSDD2hjklA/C4p0qP
-	late2colLJuOaJTt0iMLiOYqYp/iKSm5zQ2ymf1VfGOzc+wD+zaXHdzPVP38+2dNDTDKxNZRZdS
-	LDDexppeb3BkHj1Li5P9DTlNnnngj0fOdB3YJ0FQo2lxQb6oE401wOFfDqsh7/YJibRxDnEZU75
-	AOc5kz6dbi4faN1cB+un7u2BvfJrhw8785Sjq18cj8yVMdNaexw7MDNtXOwN9ndVhm2PmiE8ilX
-	kM9RQ5sw7cbc0FF6ED+I+58ECB4yW869fzNycVpb8WdOz2oH7tJelfS8UpBdCki4Bc5u5xeEmyX
-	IlYRWIYLfI5GosevFbfF0OQa3L9utfvM8PpGQAci0yoAWA8szy67UPNBreDRhUX/qz36rLm2QCv
-	iz3CtW7zBVau6iIPqVBJ/RU7BtyVr0Vn8UHWW5bXmrDaeOwEM5vYWZsi86KF7Lh3xWojaBCcUK2
-	j6nszsN7EtVMR+utQvnOrv35MF4PKAgA77Vl6dSQqAicG1l3eWXYRLCX0JP9y4bgLRLlj18zMUl
-	fZhmmBmfpxXNYuTUGS5I3pgkGcL2A0WW/Cm0BnESuZy/pswM4u9K7uFjs1GC5z/Uzo0dauHd375
-	izsPSGEpDz+aOyXVl5xiQV62js+4w4wPIQ7rTwNNgdO0rRa8xEtJTrgF0kSue1lphMPSz
-X-Received: by 2002:a05:6830:a1cc:10b0:862:af88:e9bc with SMTP id 46e09a7af769-8663ebd422fmr1620300a34.7.1797619752537;
-        Fri, 18 Dec 2026 10:49:12 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a3932sm12013481a34.15.2026.12.18.10.49.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:49:11 -0800 (PST)
-Message-ID: <2a3d026e-6c64-4195-a746-119306107040@kernel.dk>
-Date: Fri, 18 Dec 2026 11:49:11 -0700
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 56C9E1F7CA;
+	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
+	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
+	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619778;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
+	Pdjj+7R+e/rrexCw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
+	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
+	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619778;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
+	Pdjj+7R+e/rrexCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42EF6134F4;
+	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id qt7lDUKAJWsLewAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:49:38 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id CE9B3192470; Fri, 18 Dec 2026 19:49:37 +0100 (CET)
+Date: Fri, 18 Dec 2026 19:49:37 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
+	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
+Message-ID: <epdb3vfjp2tuxvyjcu75fwkomf67lkmpex2fi4mw6qgpkkplv4@af4qhwvwa5ar>
+References: <20261218180946.77-1-ndokutovich@gmail.com>
+ <20261218180946.77-7-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,101 +115,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx
- and pbuf ids
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261218181023.118-1-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218180946.77-7-ndokutovich@gmail.com>
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 56C9E1F7CA
+X-Spam-Flag: NO
 
-On 12/18/26 11:10 AM, Nikolai Dokutovich wrote:
-> The two patches fix mmap offset encoding and decoding for large zcrx ifq
-> IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
-> overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
-> offset returned by the kernel fails with -EINVAL (and some larger IDs
-> decode as another region type), while for pbuf some bgids fail mmap()
-> and others alias a lower ring.
+On Fri 18-12-26 21:09:46, Nikolai Dokutovich wrote:
+> dir_pages() computes the number of pages in a directory as:
 > 
-> Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
-> the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
-> kernel-allocated refill regions on native 32-bit kernels, IDs are capped
-> to the legacy range because the mmap_offset handoff is unsigned long on
-> 32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
-> largest ID whose encoded byte offset fits a 32-bit page offset in
-> mmap2(); user regions and imports keep the full ID range.  Patch 2
-> depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
-> bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
+>     return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+>                            PAGE_SHIFT;
 > 
-> Compatibility:
-> - zcrx IDs 0..2047 keep their existing mmap offsets.
-> - pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
->   ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
->   -EINVAL instead of aliasing, while userspace-backed rings are not
->   restricted.
-> - On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
->   at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
->   Registration beyond those limits fails cleanly instead of handing out
->   a truncated offset.  User regions and imports keep the full ID range.
+> The cast to unsigned long is applied before the shift.  On 32-bit
+> kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
+> directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
+> count.  On filesystems supporting large directories this can cause readdir
+> and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
+> directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
+> the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
+> ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
+> qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
+> its 32-bit on-disk size, so that those paths are correct end to end when
+> dir_pages() starts returning the real page count.  Keep the patches
+> together for stable backports so that this patch never exposes those
+> shifts.
 > 
-> Tested on x86-64 under KASAN on the final series build with raw io_uring
-> probes; native 32-bit and compat ID caps were not runtime-tested and
-> follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
-> page-offset bound:
-> - zcrx IDs 2048/2049 failed mmap() before the fix and map at
->   0x130000000/0x130010000 after it.
-> - pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
->   before the fix; after it 2048/32767 map and bgid 32768 registration is
->   rejected.
+> At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
+> in unsigned long.
 > 
-> The series applies cleanly on the stated base and checkpatch --strict is
-> clean on both patches.
+> Perform the arithmetic and shift in 64 bits before converting the result
+> to unsigned long.
+> 
+> Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  include/linux/pagemap.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+> index 73af18a37367..76e826cfcbe4 100644
+> --- a/include/linux/pagemap.h
+> +++ b/include/linux/pagemap.h
+> @@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
+>  
+>  static inline unsigned long dir_pages(const struct inode *inode)
+>  {
+> -	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+> -			       PAGE_SHIFT;
+> +	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
+> +			       PAGE_SHIFT);
 
-This to me seems like some LLM finding, because who on earth has > 2048
-queues? IOW, why not just do something ala the below rather than try and
-"architect" around it?
+Let's use DIV_ROUND_UP_POW2 here and that fixes the overflow as well.
 
-
-diff --git a/io_uring/memmap.h b/io_uring/memmap.h
-index 0714bb5a9616..afa3dd8f8e68 100644
---- a/io_uring/memmap.h
-+++ b/io_uring/memmap.h
-@@ -6,6 +6,9 @@
- #define IORING_MAP_OFF_ZCRX_REGION		0x30000000ULL
- 
- #define IORING_OFF_ZCRX_SHIFT		16
-+/* the id sits between IORING_OFF_ZCRX_SHIFT and IORING_OFF_MMAP_MASK */
-+#define IORING_ZCRX_MMAP_MAX_ID		\
-+	((~IORING_OFF_MMAP_MASK & U32_MAX) >> IORING_OFF_ZCRX_SHIFT)
- 
- struct page **io_pin_pages(unsigned long uaddr, unsigned long len, int *npages);
- 
-diff --git a/io_uring/zcrx.c b/io_uring/zcrx.c
-index 6b83a0c5e1a8..f539a0d1af70 100644
---- a/io_uring/zcrx.c
-+++ b/io_uring/zcrx.c
-@@ -1041,8 +1041,14 @@ int io_register_zcrx(struct io_ring_ctx *ctx,
- 	ifq->rq.nr_entries = reg.rq_entries;
- 
- 	scoped_guard(mutex, &ctx->mmap_lock) {
-+		struct xa_limit limit = xa_limit_31b;
-+
-+		/* the id of a kernel allocated region must fit the mmap offset */
-+		if (!(rd.flags & IORING_MEM_REGION_TYPE_USER))
-+			limit.max = IORING_ZCRX_MMAP_MAX_ID;
-+
- 		/* preallocate id */
--		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, xa_limit_31b, GFP_KERNEL);
-+		ret = xa_alloc(&ctx->zcrx_ctxs, &id, NULL, limit, GFP_KERNEL);
- 		if (ret)
- 			goto ifq_free;
- 	}
-
+								Honza
 -- 
-Jens Axboe
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
