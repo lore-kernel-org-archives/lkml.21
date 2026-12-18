@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618781;
-	b=tZXzKooizErpVCeNJRIiJYwzi3+eHQh+4fEyzDeRs0WEte/F3FTTXZGJ7gllRZ4rC7CM
-	 9zNeCIFoc34AsWhDUBDPN0+w38LZWIAdUDTfKMAYdfaNGZw8ijL5XJmpbeyPyhPBwscgr
-	 4yn4T8Kgit2C7lIsx/yAjwEtUnxr3vIGsSZb1MisMtn50a5b4uBaXktz64RHhPlmw+SGZ
-	 NRSykuW9vAo2aVCKFD+G1BwkOTA839/3Rzo0Vo02zcqzJ/kXYnNGqn0hPEAKZ/4+ztu0d
-	 67bwBLAwiASHk1fKi2RmveK6dh1xK3Xe0uYZwXS8HpwWnNv7FpHLZnSwqiK7oLyR2gA==
+	t=1797618786;
+	b=wahrTT/iryrSnxR4PXQ3hk+LJ6ABYt0aZA3QD1gJaA6FBvbBh+otBC6yoPdlaLKrK//S
+	 UN7T4p9bl7geRxY3bJ260v5K7onpUGg3HqWBh4L31FiljHmhKvP4J5OtC56SgtEOc4IvJ
+	 yMLtsIW5iuPk4b4lqbfALCR7DL+KCkdCCPgLrHGuTuhl2K9JSXMA5e6KWpY/P7IiJ5nDU
+	 seweN3IcPqFPhw5uvkjJG7rAn5ZnFkBCgEjJ8+4n6qZlAUiEKg8Drd6SdJkgKZIBGJIkF
+	 BaI1kY8e/tYiW+24LfDYmtk/pOf9QzDBXgVI+IgeOiIwfAW+5PVNujgWfJnwRVyWhNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618781;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5W2xYtpIHJSqWgfI5MH9D/CHPxgaemnvpHHux9uvDs8=;
-	b=XUIhbWQ/YPkAWVaR+7gS1Hvz9fstdlshJa9pPFSRUCf9D4sqImUuqMuD23qCfu+0ZH7f
-	 1LbhupOW22U7IbMg/X+ZuXkjsO+MCnu01vT0xLXXWRIxOOUrKIARwKqETKu1DKdo1iGCb
-	 YCZzlKGMkXahVF4IW2tnjB8d22DwrMyKX2CLUUrg2Ex49KapRGeKRIhJG5JVS5VjoF0Ua
-	 WZIX0q+IUU7I0/QjxF8xoqP06G7WSh4acHXjQ2QzuULo3rikdFa16C6T3LyAhnrZyG3wl
-	 FtXb+IHvvCWRuKskTeaMyvRs7zSMQ3Zfm0DMwCspMw5lPjWy+Gbf6j/FJeuM7wtizWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618786;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gJcIphPMDHotM7lqaoxVwW4zTPUYUd191kK2lPVu5V8=;
+	b=Qz2lzPD/h7veF3j/jAcD8ecvaNF8U3bddq0lUnh9tK5BCY4UF8u5hcQvHqDN1wgmxxAV
+	 M8OcJohtlDPd7hcPd/a0Q2pQMtUoLGIwmw1cJAvw9u0IEESzB3nw/yAdOV1fpyT+A9PXK
+	 tEFWa3JaBWB434/x+Jvi0lT+sCZuLAFvSW6AaIfHHKQUTgzzd+PMhJKeYy2tZLnSMA1zu
+	 pX0rPNI79YWu2eJu7T81coaB94v1WUG6HbrUgz4+7P6hLAwBIH2f7otGsJ8GzuiUOiiKk
+	 mwxhFNZRbkVIg13CzavVSfeo0vCi3WWFVtEcd84sY0N38YCatSiIPPfieRTiRHHKboQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTtzNgh1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxfdO3Lt;
+	arc=none smtp.remote-ip=91.218.175.151
+Received: from mta0.migadu.com (out-151.mta0.migadu.com [91.218.175.151])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76737606A336;
-	Fri, 18 Dec 2026 18:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F46606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3F46606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTtzNgh1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8905A1F000DA;
-	Fri, 18 Dec 2026 18:32:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618781;
-	bh=5W2xYtpIHJSqWgfI5MH9D/CHPxgaemnvpHHux9uvDs8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FTtzNgh1lsJYC20HWL1ikL3dbSnExqY5AHohwsmjk+Ovxd5AT+hboClW6OgidLK/r
-	 SKzu2hStEuylaI/OAbkVLCzJFhBr37/c0AtXf/VwvbhDhD45WAwX2rnz38eUYlVml/
-	 fPIODsmzAC4WtAr8yZUHszuzo2/Khm4dJ7kfX+i5PJ+RLu2bCR2Ofae3oeZdGcbC5+
-	 HpXdHvtBqYvlVndskzMlngWxx76QUvcsjbOR5QJ0IJp+xaTDjk5LnCq2soXJoZMhel
-	 3IEyrjkqdPpBEhH5MIsje+b2DYsYZcA4uP1fdlxJk7ZDn2zK/e3DsePiuz+I2lmpj1
-	 XIvESO7vreoFg==
-Date: Fri, 18 Dec 2026 18:32:56 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Kordian Chmielewski <kudzo51@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: arm64: bcmbca: Add TP-Link Archer
- AX11000 v1 based on BCM4908
-Message-ID: <20261218-deceit-charter-950cdc8161f0@spud>
-References: <20261218154217.559880-1-kudzo51@gmail.com>
- <20261218154217.559880-2-kudzo51@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxfdO3Lt
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SmDgeKWFC+DwkTDPi8hweD+wMK2vWgDzeBNyNyglNfk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797618784; v=1; x=1798223584;
+ b=IxfdO3LtTQcL0vPnPe5PH9sWGpsc/YnRO9LoExF5RmFsW3lPpklqVyPN9/EM7QS34ly4TZJ/
+ Lso0Ds9P3weXjSPBonL//10gA1Q5uZEZxvMUxrGcjPVKhgS5aRN5XSFeEAnJbl5lTQoSXc9diGd
+ MZL5cHGN+C/XThSH+fh5j190=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 72ffff926dcc2be0;
+	Fri, 18 Dec 2026 18:33:04 +0000
+X-Mizu-Trace-ID: 72ffff926dcc2be0
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <5cdc08aa-fd1f-428a-b0b9-161209969c7f@linux.dev>
+Date: Fri, 18 Dec 2026 13:08:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,27 +58,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ZymxZoLrBlstM99f"
-Content-Disposition: inline
-In-Reply-To: <20261218154217.559880-2-kudzo51@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+ hwidth for skipped block offset
+To: "Liao, Bard" <bard.liao@intel.com>,
+ "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ "vkoul@kernel.org" <vkoul@kernel.org>,
+ "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>
+Cc: "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
+ "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
+ "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
+ "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>,
+ "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-9-Vijendar.Mukunda@amd.com>
+ <92ca95cb-443b-474d-8e33-af6304edb092@linux.dev>
+ <c3af39ca-3f35-41da-a5fd-953ca0900f6a@amd.com>
+ <4d735202-e3a2-4363-a354-2bf756bf3f77@linux.dev>
+ <SJ2PR11MB8424BF1EB20D51DA9AD64EFAFF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <466c3d87-e049-4696-ad5a-acb5b42e782b@amd.com>
+ <ff3ebf80-0e58-4aba-96d2-c8fbd3705808@linux.dev>
+ <SJ2PR11MB842455D98D50E59DC7693E64FF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <SJ2PR11MB842455D98D50E59DC7693E64FF5C2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---ZymxZoLrBlstM99f
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On 12/18/26 12:00, Liao, Bard wrote:
+> 
+> 
+>> -----Original Message-----
+>> From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+>> Sent: Friday, December 18, 2026 5:25 PM
+>> To: Mukunda,Vijendar <vijendar.mukunda@amd.com>; Liao, Bard
+>> <bard.liao@intel.com>; vkoul@kernel.org; yung-chuan.liao@linux.intel.com
+>> Cc: Sunil-kumar.Dommati@amd.com; venkataprasad.potturu@amd.com;
+>> Syed.SabaKareem@amd.com; Mario.Limonciello@amd.com;
+>> Poojitha.N@amd.com; Harsora, Deep <deep.harsora@dell.com>;
+>> Richard.Gong@amd.com; linux-sound@vger.kernel.org; linux-
+>> kernel@vger.kernel.org
+>> Subject: Re: [PATCH v3 08/11] soundwire: generic_bandwidth_allocation: fix
+>> hwidth for skipped block offset
+>>
+>>> Exactly. The failure is observed on AMD ACP7B/7E/7F with fixed
+>>> 64-row frame shapes across the 49.152 MHz clock family. For each
+>>> supported bus clock frequency the dr_freq and frame shape are:
+>>>
+>>>   12.288 MHz bus -> dr_freq 24.576 MHz, frame 64x8
+>>>    6.144 MHz bus -> dr_freq 12.288 MHz, frame 64x4
+>>>    3.072 MHz bus -> dr_freq  6.144 MHz, frame 64x2
+>>>
+>>> For a 2ch 16-bit stream at 96 kHz (payload_bw = 32 bits/sample),
+>>> all three configurations hit the same boundary:
+>>>
+>>>   12.288 MHz bus (dr=24.576 MHz), 64x8:
+>>>     full_bw = 24,576,000 / 96,000 = 256; bits/col = 256/8 = 32
+>>>     old: hwidth = ceil(8x32/256) = ceil(1.0) = 1
+>>>          1 col spans slots 0..31; payload at BO=1..32 overshoots
+>>>          by one slot -> audio corruption
+>>>     fix: hwidth = ceil(8x33/256) = ceil(1.03) = 2  OK
+>>>
+>>>   6.144 MHz bus (dr=12.288 MHz), 64x4:
+>>>     full_bw = 12,288,000 / 96,000 = 128; bits/col = 128/4 = 32
+>>>     old: hwidth = ceil(4x32/128) = ceil(1.0) = 1  -> same failure
+>>>     fix: hwidth = ceil(4x33/128) = ceil(1.03) = 2  OK
+>>>
+>>>   3.072 MHz bus (dr=6.144 MHz), 64x2:
+>>>     full_bw = 6,144,000 / 96,000 = 64; bits/col = 64/2 = 32
+>>>     old: hwidth = ceil(2x32/64) = ceil(1.0) = 1  -> same failure
+>>>     fix: hwidth = ceil(2x33/64) = ceil(1.03) = 2  OK
+>>>
+>>> In all three cases bits_per_col = payload_bw = 32 exactly, so the
+>>> old formula lands on an exact integer boundary: 1 column provides
+>>> slots 0..31, but the payload at BO=1..32 requires slot 32, which
+>>> falls outside the window.
+>> Humm, I don't quite get why the offset would be set to 1 by default. In
+>> all my simulations I only used a non-zero offset to deal with specific
+>> channel mappings or corner cases with streams having different
+>> bandwidths. An offset of one was only used for PDM, never for PCM.
+>>
+>> For 50 rows 24 bit data the assumption was that we'd use one column and
+>> have two unused row48 and row49. If we use an offset of 1, then we'd
+>> have an empty row0 and an empty row49, that doesn't sound right. Bard,
+>> can you check what the hstart/hstop/offset are for typical uses?
+> 
+> I checked it on an Intel device with single stream and  got below data.
+> 4.8 MHz, 50x4 frame:
+>   payload_bw 48, hwidth 1, hstart 3, hstop 3, offset1 1, offset2 0
+> 
+> 9.6 MHz, 50x8 frame:
+>   payload_bw 48, hwidth 1, hstart 7, hstop 7, offset1 1, offset2 0
+> 
+> So yes, the generic allocation starts at block offset 1 also for PCM,
+> and with 24-bit 2ch we have an empty row 0 and an empty row 49 as you
+> described.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Well I don't see any reason why this offset was selected. it 'works' for
+50 rows but not as planned. D'oh.
 
---ZymxZoLrBlstM99f
-Content-Type: application/pgp-signature; name=signature.asc
+I vaguely remember the selection of the last available column is
+intentional, but the offset value makes zero sense.
 
------BEGIN PGP SIGNATURE-----
+Can you try changing the initialization port_bo = 1; to port_bo = 0; in
+_sdw_compute_port_params?
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV8WAAKCRB4tDGHoIJi
-0vMCAP0X89vuCW22twEFcnOaslNNN/8s/16pEKCwLXgtAcA5RQD+OqzcxbPKBsj9
-9G2rq6lK/3L3MX4NA3H06mu9yeFhogc=
-=YahA
------END PGP SIGNATURE-----
+IIRC there was a python script this implementation was derived from, I'm
+not sure if the problem was in the initial script or a python-to-C port
+problem.
 
---ZymxZoLrBlstM99f--
