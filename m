@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556302;
-	b=lPpC7IQ/X5wCd51YwKs7tX0qylavIYKWL1xPv/rjbLIO4qfIPvDEiNhPOKKuHfNQkn1P
-	 uPvSxY8MVGboIL/KLLpscBFTLTtyyL89ObCgNvjMNPM5Jpg7wxrzNQ4aI0MkB6Ko2a7cl
-	 FEpL3Q03PVt8NaZFAy3fTsb47LScXAyathTgB36AaCh3YG5AkEb2+1Y2anAXhuUsAc9ls
-	 I+/bfp6MXCXjdXv3KiX94HN2zs2UzFYE4e082cVYAu/LtvaYvtajLNhWCt3csSSBNif3P
-	 /8wG4kHZurJZv4UoiZOuogm9q7rFFyT7WEFj4cUvfdNu9Ivn/Pr3d/syERaoJQtfFvQ==
+	t=1797556526;
+	b=vKsG/atGEPH8LPH229TsZU43APidycDu72vvlYhrqxuay4N1eBTCuMcjNPLh25LRfOYr
+	 aju/1MWsgc3R/0H9IeTwy3o5Qm2t6YTiSpHMJ0ZDZjEiyBEjwyDkwoFay9XbWLiOR+lAS
+	 mLHEeq/t2HDG0yRMxweUegJjGYCfjht023ki/BpTHS/yqbUYngxzGN53L7Ah3o1iREqTC
+	 mySCA/0/W6GT4HuOQ6sfTgCN319wt8B51iCaXuRYtOQKavZw93xjnsRip+2vfb3Im+Iwn
+	 7Km2op2UGiXuqhWNWB0N7/Q7gzAmxCXqNVX2C/Fii6/vBk1yjri6hIhRG5VIpHDBWuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556302;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=3cS0x+zV0Pv32aLfMsWWbYU0VJkZ7CPie6FueJbf7+k=;
-	b=KAk/3+Oqz9du1z0aCA1N1Fl2IekKlg0+rf50s5C4FSISr3Joww+0EGbkv0Qd5eSedpDu
-	 G1KjoPDvSQRsMKAQqGBLnrcMsRLOb5Jc5E+dJ6c5MdLJ6iyS5eNvhOPQLiWwqRm4hhARB
-	 gyH+yr2ua6XsPNRYJD5shs25AOYx9dqpBf0tup5RNCeCnZj7CNuKCZJcH8CDQsKLCcsbH
-	 gsSWt5JquBlol2Zsh1Io04fBb25r5kxLn/y/rKTqzh3pYQahkR9A2KhWDZpG0TXqsgs+h
-	 A+KGF3WBgjKYtCknzGRr20gkXkafdgzPyshQUHGDJWU2s0pQcak9Cp0UnsXgprDtxwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b+TbHmIJQQvfFCAzExvu54ZGd/A5fiBIk2rzWYyDcqU=;
+	b=X7BLCVZb+RHmfsbMozD4xUqSM7IhV/kQaiSBcn2efkHGk3EHyaQckW6QuM29mzVjCZ0F
+	 NRvhwPBhGN/ZfmPgn/Btu2PoJusZfRLDpN00hPefxGzqUjOL4Dvrak7dyAfHfF32eiM68
+	 dtMLkVOPkStxQWjE+918Zpjk4Tulb6GNhELQGgICKJk3OMMWYYNUkgDiweN3zopt4L5vU
+	 5/5yH5UNBFMWwvk7XPHMhq85B6VUQVBYy0c8DizJ3V4871+lDeLpFnfdCu534fAcswqf2
+	 WhHoBtUjZp6l9r93EAmT72uNr4cdtVm0zjx6OoVcdaegGDq9cH9pg7Db/H8LtsmPftQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Jw6BS9gP;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSIbifTt;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F9A606A68F;
-	Fri, 18 Dec 2026 01:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F9A606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6E4606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:15:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6E4606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Jw6BS9gP
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=3cS0x+zV0Pv32aLfMsWWbYU0VJkZ7CPie6FueJbf7+k=;
-	b=Jw6BS9gPvUvaiRf/KPH2cHi+4bFCW+Q7FwyvWjBcUkud3vzcW92E/MmFVwZ5jK9zZhPoR78iu
-	PTR9YGTdkZPUfkiC5ca0q+pInxzozyflTrORmCz0mDPtBcJgZQmrSdHtkptLoAcaA5oScrC8U1u
-	hOvFNp2C1JNEcjRfiMnd+ys=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jr8hK5gM6zpTMF;
-	Fri, 18 Dec 2026 09:09:53 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 7AE644056E;
-	Fri, 18 Dec 2026 09:11:36 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 09:11:34 +0800
-Message-ID: <c99fa4fc-c85a-4086-90b0-08a82c15d520@huawei.com>
-Date: Fri, 18 Dec 2026 09:11:33 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qSIbifTt
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso2036168eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:15:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797556524; x=1798161324; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b+TbHmIJQQvfFCAzExvu54ZGd/A5fiBIk2rzWYyDcqU=;
+        b=qSIbifTt0k+5VsUmNqVwybwuHDsUHMTXfMP+aV2QrEfC/jRaBc5xBTvKKHs3juTnkb
+         d5tdZjmN52P5ENQD/VTWFdMj2qbUSPjVIX3zNkjT5WpE95wbG5nAYKg3rQU/8YUhvjvC
+         pT+dSSY4NjtxVZDn+Ayp3ra0YluYR65gRE5+3BxshHSmMLb8M3aLMC+vM5VugBnz2HTo
+         DA0/iyQWJW5F7csxsqeW6++K/wL4RiJzzN5PT0A7ingpABVMyURNLd3XOgZ4D65KdCft
+         hqUyhFmqSCwJ0JYyLd3HPV1HqcX6FmWVIDC8hJy2xMBSPKYFfuFOcsP4/HWsH8QYrvtg
+         LPhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797556524; x=1798161324;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b+TbHmIJQQvfFCAzExvu54ZGd/A5fiBIk2rzWYyDcqU=;
+        b=cJe3Qv2cxar/cdw7QHm8Cns2uxX5S6JtscTZ9PZZmIaRZ0ikdhr9YVpTsnvlSQLLi4
+         N87jbfiV1vmK42WAReoQcoYOp4ywUphznGVGgzJQig5G7VVnjK73TyigYPhAGXQskOAk
+         WS+s4Ao7CPKcn6Rvx69RRro55RYoyP+Ari1LHpMuQKa7XuiMibhven8Fq0b3hKK46+7G
+         CptVHecVYayFd1uaLE/uiNi1y7GhS9XkVAdQbzMUfgmmsury0xVqWTjpIgxv3ze5a1i/
+         XQ2G6Z+8qt2RGb9HX5rK4PiZfb1p+P7CHMlGdKP3Xu7ravaS3yJYpcIZtqWwB/VM3M0i
+         ovIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFOaMAmBZExW0R4nxhAkuNzs7rWh85wnjogiS4XYX4pc7UJC3GcC9hNPiK32ObvpNn+gyrznaquxV0LTSQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJehoFZgOeJzZIglThTxtLVlH3+cV2NQsTi0z4A144WbPCEGUW
+	48vJIhXGJol19WN2DT1lbSthczqQeCrdXv7090vESH/7dtW5EAigtRfz
+X-Gm-Gg: AZFdTZdjpR5UzWI7ECoL+aNMgVqWU2MLLY2uLzuvs7eqtqzcgGreA6U/1Pl5UuGd4Jr
+	UBEFhhq5w+QMOFbyJ9eC1zr8q1kCD9n3YpuWxpm8MuMKBV2kSAjV4UExVXtGLF5E/k9/EywuVxH
+	vLNUnChuJsPwAEYQxpz4AqRMvGiMzKIRjfq9tHDFbhI1bPHdv8r3rBLmf4UEpVNP65s/t04AyyP
+	s/YABOyvD1bJzdLjupWj2IsIvTF3qQleVfa2dt28+JwU1nd+4IZrAZU+vhFK5QdyEVWa3LN+Ti4
+	HxS2sBl9egpdqWfvcKHg+W+8CL+S6A/6YaVAuFB9tIDrX4qe5zJXQHqQa4N0sdDzxYXdtzvsXRI
+	IT12pCbs1QS4MvNFSKiX7ekh1cuEuC31vDRhi63Tv5e5VO8kGgs+3pMIDPr9W2bSqXwHmv+GPHm
+	o18DtHV60AqrvtgExbY1WD5Koa6Q/xLpl0FWbjFgu1LTIq5tauNlfbudxyFpph475FXuqEHrSey
+	fTS6UdZNIibRDp1R7oFTT763K2FWYT5whqN9O1CT0D6CMVXxbWM1SZhtcaJ+M0sGguzy5OguAf5
+	Snz3iu8S/vkb41hFicauwJqWvTAhdHjnYyJwTV2CD/8vJ5zBUgWEtHicFquOVUW9qKApXvQSRLO
+	S4OCGj2y4CYfQOP7nCbKhfXDyyECbFnJYbU5IZM2VHG4GyRgMXxerSnnVQCG1wg==
+X-Received: by 2002:a05:7300:f60b:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38a725a0f93mr4505139eec.6.1797556523847;
+        Thu, 17 Dec 2026 17:15:23 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm25979987eec.22.2026.12.17.17.15.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 17:15:23 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: tiwai@suse.com
+Cc: ivan.orlov0322@gmail.com,
+	perex@perex.cz,
+	broonie@kernel.org,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	vincent@cloutier.co,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH 0/2] ALSA: pcmtest: Test HW_REFINE on a mapped buffer
+Date: Fri, 18 Dec 2026 10:15:13 +0900
+Message-ID: <20261218011515.3088155-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,84 +105,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
- retries
-To: Catalin Marinas <catalin.marinas@arm.com>
-CC: <will@kernel.org>, <mark.rutland@arm.com>, <chenhuacai@kernel.org>,
-	<kernel@xen0n.name>, <maddy@linux.ibm.com>, <mpe@ellerman.id.au>,
-	<npiggin@gmail.com>, <chleroy@kernel.org>, <ritesh.list@gmail.com>,
-	<sshegde@linux.ibm.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
-	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<hpa@zytor.com>, <robh@kernel.org>, <saravanak@kernel.org>,
-	<akpm@linux-foundation.org>, <baoquan.he@linux.dev>, <rppt@kernel.org>,
-	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
-	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
-	<coiby.xu@gmail.com>, <Yeking@red54.com>, <prudo@redhat.com>,
-	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
-	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
-	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
-	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
-	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
-	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
-	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
-	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
-	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
-	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
-	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<kexec@lists.infradead.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-11-ruanjinjie@huawei.com> <ayP7xut2AUUv3AJg@arm.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <ayP7xut2AUUv3AJg@arm.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-Hi Catalin,
+Commit ad28d2f607d1 ("ALSA: pcm: Serialize and check HW_REFINE ioctls")
+made HW_REFINE fail while the buffer is mapped, and PulseAudio broke in
+v7.4-rc1. Commit f14f5be3c9e1 fixed it in -rc2. No test covers this
+path, because pcmtest doesn't offer mmap access.
 
-在 2026/12/17 23:12, Catalin Marinas 写道:
-> On Fri, Nov 27, 2026 at 06:09:24PM +0800, Jinjie Ruan wrote:
->> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
->> index a2a7c283b331..1cbb3c73c6e9 100644
->> --- a/arch/arm64/kernel/kexec_image.c
->> +++ b/arch/arm64/kernel/kexec_image.c
->> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
->>  			break;
->>  
->>  		/*
->> -		 * We couldn't find space for the other segments; erase the
->> -		 * kernel segment and try the next available hole.
->> +		 * kexec_alloc_contig() ignores buf_min and always returns
->> +		 * CMA memory, so disable it and keep buf_min.
->>  		 */
-> 
-> As per Mike's point, maybe something like:
-> 
-> 		/*
-> 		 * kexec_alloc_contig() ignores buf_min, so a retry could get
-> 		 * the same CMA block again. Disable CMA for the rest of this
-> 		 * load and search from the current buf_min.
-> 		 */
+Patch 1 enables mmap access in pcmtest. Patch 2 adds a selftest that
+sets up an mmap stream and then queries the parameters.
 
-Thanks for the review, the comment looks more clear.
+Tested in QEMU on x86_64 with alsa-lib 1.2.14. All 11 pcmtest tests
+pass. With f14f5be3c9e1 reverted, only the new test fails, with
+-EBADFD. Without patch 1, the new test skips.
 
-> 
->> -		image->nr_segments -= 1;
->> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
->> +		if (image->segment_cma[kernel_segment_number])
->> +			image->no_cma = true;
->> +		else
->> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
->> +
->> +		kexec_rollback_segments(image, kernel_segment_number);
->>  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
-> 
-> I don't have a better idea, so:
-> 
-> Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+Prepared with Claude Code (Claude Opus 5.5).
+
+HyeongJun An (2):
+  ALSA: pcmtest: Support mmap access
+  selftests: ALSA: pcmtest: Test HW_REFINE on a mapped buffer
+
+ Documentation/sound/cards/pcmtest.rst         |  2 +-
+ sound/drivers/pcmtest.c                       |  3 ++-
+ .../selftests/alsa/test-pcmtest-driver.c      | 25 +++++++++++++++++++
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
 
