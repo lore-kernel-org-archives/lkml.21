@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574977;
-	b=x5EvEcCiGfDVoBEhEzQC8QaUstYk14C6BId1DTFlvy+eqz95nP0bxT6DAm3rDbRZVP2l
-	 EziJKap4TKdh7qr0dhrsJ4IsNZRm2PSgYLp8z1syTzyaPGKei1zlX9jGjFoBi/yDalYiW
-	 lYzIMot8g2u5onjlCb36LOjhff6tuu7WELTNwJ2W4hTWSVepn2SOGUB1g6LPccWazlerR
-	 iNoVoj4ynnm30EzpzaW+gR3sXTpm6xK8abjiJhz4kmMQWu6KIXwrYHt2yDFii7ncn2bME
-	 CAevMmhOivGEc20+LGKz1NJ5S1Zps1S/B8zjRlRGLPhbCI74cNDpMMRWITQ8gXQj2yA==
+	t=1797574975;
+	b=QJeELC55GJcEaspagr1Y7ECTP6ImBuj5ndBx6a8drO3eYJXF8NNOW0CfZ9D1rd06FyJ3
+	 CGe7RN7uN8a4ziU+IwW02WHbvRM3oBLqJXVy0Xi04P+upaJ2m9o8hdsSjt0ymyH3k+U6b
+	 P1pu4VXk07eazSauW19439SiC9KggxwaEQARZlnsUwrIDuGUBsHQ3XJ4SwiI9sSq44nR+
+	 i8+DMuc3r+wt12MG6g7CBNCjiI2vpyE7DPFXcbhDI/E5GE6AQUdib/CEnUmNXPXZo8Ee/
+	 YmxUg05e9zfwz9kXUBSo7xPfw6QaHljm+ZzKLuChV2KLTU1W24PZnFB5FgCOv3id2OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574977;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
-	b=uc/l55+tatXFaXI6/LXKY39QdCRmAn/ZBkfczZCWdIzxLRxgn3skEE2QAg5PDH0sOqf+
-	 KBqgBT7NuMkkR+3cQ93cimjVjx0CqTXQCdhKMRjGPI0faX+VV1rvp7FLKJcRIi/yCSAun
-	 C4zuMxLqBl6XwjYEjeyLwbMjLc3b9lY9KOTMEj4KQ2mjnLUoRy0WEwyQZykJkux5z0BYp
-	 +oLUO0ub92tDZachQBU2soTcMmpcJRN8UbhsheJsp1XRv2/1U9oMzQIddj2vQ7f62OH+p
-	 IVOh5PkA7c+Q97lRtC7v7bloMaqkc+j6rpssUpr3kxS0XiXxGh3LOTDc/UdBRZdE54Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574975;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=52lqrl/q8U7FhZCSnGQ9ckrmb7WU5xEP1pOfE8r6Z8k=;
+	b=gCq1PNwUdDZxTJLvojpQRGWVI+SoNwdUZU7HkVqusRVQEDmZKy6XhzQeFC359JVmNJtw
+	 NTl11Et0jTO8pqN0KIb1gkwE3oYDw3eB33RQUKIvjFuBySFTK+eS3q8LjJAFQfEg+W46q
+	 69L/2E1mAWqeK0EIWFPcRPMcL6nFarXuo4mMH8G5OKiaeU3moGq6etYti7Zt+B4AR1xtQ
+	 7BKIYAzABl0N0URZeeKMErleK0WhcjFgsxI6t+j0uPL5KhraqeL76iUp6o6nhN+y7GND2
+	 6DWHPAeEkgXRSOkzxrOwbJFpTGbmGrVaoaz7eqN/w8cvvTWuUjoOGor0Jd/o93qW/iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtrRw7bb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60E4606A33C;
-	Fri, 18 Dec 2026 06:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60E4606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A335C606A331;
+	Fri, 18 Dec 2026 06:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797574978; x=1829110978;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
-  b=F5gV4PYxQPh64XS1TqWZ3WU7FYacXIsCRCPFUHXu7QEm/aTNIHHj8rmr
-   NvI1F7zKhMuKfJedwK5SM00NLxlex28ziHZJ5/fjuWkRBb/iu7t14rTTx
-   ggTiQmWKzTX9AG6R8YmWVwW9ljBNlZNs4EMAu3gcyCcU0wJYWQMrkvXAI
-   3XaEoqSDJYnRbJBgrQB2DLDZ1PZfG4kSqf6crRIZq0Lygs5nUlotJRY7l
-   2/APaZnbBVEc9ax+rQQpja0OX9PUAoLbG16QaONP8c3sQuuTJs4Lpk7iG
-   afpDbf1fQhcrQC6vSjJE+QETXXQC8Ciu2D1oPqxfwJ80RJHTE9GxaZNQ8
-   g==;
-X-CSE-ConnectionGUID: iTM9m39tSbaSAPbUpAXvYw==
-X-CSE-MsgGUID: 6WguM3BMQ1CwBf9cqK5l4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629307"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6629307"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:57 -0800
-X-CSE-ConnectionGUID: qDPL25v8RESkSjOoDGw6Aw==
-X-CSE-MsgGUID: bi7oUfWdQ0icLhVydqrsYw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18066577"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:52 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	matthew.brost@intel.com,
-	thomas.hellstrom@linux.intel.com,
-	matthew.auld@intel.com,
-	rodrigo.vivi@intel.com,
-	himal.prasad.ghimiray@intel.com,
-	honghuan@amd.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	baoli.zhang@linux.intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/5] drm/xe: Reject binding a VM-private BO into another VM
-Date: Fri, 18 Dec 2026 14:22:39 +0800
-Message-ID: <20261218062243.106482-2-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
-References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtrRw7bb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569C81F000DA;
+	Fri, 18 Dec 2026 06:22:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797574975;
+	bh=52lqrl/q8U7FhZCSnGQ9ckrmb7WU5xEP1pOfE8r6Z8k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZtrRw7bbOCDvyY8qxjiQrmCY9XaKwTboNcP8g0Oo45857ngjsK/Y9kN4f5ddDops6
+	 rxN+Hxp14wZ0PwGSPA92nQUKTwPosJ0mSYd8HCoAtV8sK5z4aN+pawWE7ndwkdOKGK
+	 /wpWYj1Cry1j0NK7Q+6qp2ms6w4HpY66+Bn+k8eKPr/SegcYdMo4a6GB/2wAHWU/Ly
+	 UYoZkVwosRX3m0ZYLVfbwaNDWR/ccFM2xezVb12dBID38rqaqffGR4Fg2SeQtnHo+l
+	 wO6IuiDgjfujvRXf20KAr63X/N23QGyZI91ew531hSsgf3Pb3x4+SDfUu2b4N1rYSC
+	 /Fk9Y3vyFQ1Sw==
+Date: Fri, 18 Dec 2026 07:22:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Daniel Golle <daniel@makrotopia.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
+Message-ID: <20261218-thundering-automatic-sheep-e2ae79@quoll>
+References: <20261213013127.3204917-1-alastair@d-silva.org>
+ <20261213013127.3204917-2-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,57 +64,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213013127.3204917-2-alastair@d-silva.org>
 
-Syzkaller hit a series of warnings when closing a DRM file:
 
-  WARNING: drivers/gpu/drm/xe/xe_bo.h:210 at xe_vma_destroy+0x727/0xd10 drivers/gpu/drm/xe/xe_vm.c:1271 [xe], CPU#4: syz.0.9641/58278
-  ...
-   xe_vm_close_and_put+0x821/0x1640 drivers/gpu/drm/xe/xe_vm.c:1967 [xe]
-   xe_file_close+0x249/0x350 [xe]
-  ...
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:2143 at drm_gpuva_unlink+0x29b/0x390 drivers/gpu/drm/drm_gpuvm.c:2143 [drm_gpuvm], CPU#4: syz.0.9641/58278
-  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_destroy+0x241/0x4d0 drivers/gpu/drm/drm_gpuvm.c:1661 [drm_gpuvm], CPU#4: syz.0.9641/58278
+On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
+> Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> controllers.
+> 
+> The A733 EHCI controller requires five clocks (USB subsystem AHB,
+> companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MBUS
+> DMA) and two resets. The OHCI controller requires four clocks and one
+> reset.
+> 
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++++++
+>  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++++
+>  2 files changed, 149 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> 
 
-A BO created with a vm_id shares the dma-resv of that VM, and the uAPI
-says such a BO must only ever be bound to that VM. But xe_vm_bind_ioctl()
-does not check this, so the BO can be bound into any other VM of the
-same file. The driver treats a BO with bo->vm set as private to the VM
-it is mapped in, and assumes the VM lock also covers the BO. For
-example, xe_vm_close_and_put() destroys such VMAs holding only the lock
-of the VM being closed. It then unlinks the VMA from the BO and updates
-the BO's VMA counts without holding the BO's dma-resv, which belongs to
-the other VM. Those updates can race with operations on the BO done
-under its own dma-resv, such as binds in the BO's VM or eviction.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fix this by rejecting the bind with -EINVAL when the BO is private to
-another VM.
+Best regards,
+Krzysztof
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
----
- drivers/gpu/drm/xe/xe_vm.c | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index c774804ca5567..d23874a403e7c 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -4180,6 +4180,12 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
- 		}
- 		bos[i] = gem_to_xe_bo(gem_obj);
- 
-+		/* A BO created with a vm_id shares that VM's dma-resv */
-+		if (XE_IOCTL_DBG(xe, bos[i]->vm && bos[i]->vm != vm)) {
-+			err = -EINVAL;
-+			goto put_obj;
-+		}
-+
- 		err = xe_vm_bind_ioctl_validate_bo(xe, bos[i], addr, range,
- 						   obj_offset, pat_index, op,
- 						   bind_flags);
--- 
-2.43.0
+
 
