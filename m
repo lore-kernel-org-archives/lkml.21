@@ -1,74 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612464;
-	b=giGQF/TyCsweyXP2sVVH1MwiNKXit9F5uqGud+7DCtNM/pQtuQwRldtavZ3lLq0f3O9F
-	 MduEfJP6+aKItQcY8zGxTWFSbQAgWKXWfI6REdUcgc3LqJinBmGm7YtDQKvSSCjHDlT1m
-	 /l930P1LcQlnpPeGO92hzS9KwoBKMSucyf/G44+Bhwbm51uETgNfrQ/n8GGZ4sM0pwoqL
-	 0ocV1XDwGBpPxxbHd/R8ej5cYPECAcLDCmDUzhdmcq6KfhZviiXN+TtlMPJvzycl1UT4h
-	 N/WS47s01uhQ4XtsqWNBvtCgEsjmmbKorVNfWnmyy6Js4hQ5zScszncw4QCHS0GDtsw==
+	t=1797612485;
+	b=dTvpydAEvqnq1GnILZKjEIgMYCBF2lmYIoGOiFl1KOfziZDkNIEyO73L0KLR7gQsAnfO
+	 6xln8AuCceyY513AlbEtwv7MQ1KcPgQjBXCv6lKzBEiBegHCmCalLTJdmRaZFvAKtsq93
+	 j94fqRcIWNON93P+RGWisIZEIqOdNaRhJKM07BHfjf2oaZT7rUaerKz0V3OmNE0zmw3R7
+	 9kIcVxp2GPZZNFxQGROVBop6DUyJ4EvVjDRNfM/hfbp3WU4rymF95HD7wVoe/0KnPuCx0
+	 iGxJfQekjAU3vbW5cQKwEFk3ES/1jBCcEG2pU7S8ReeQiosVlQc1NN/Stmq9KwxmQqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612464;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2i81HT7MIzK0SFxTlcVN1/gu9xGbnYKPccga/nbGYQw=;
-	b=hhMTvGWDSyWbNH8909IE+6bVF76OIFDOkXlWufk/jlIHNx8VgOO0JxaINQtGw/CNcRFO
-	 0qdhdH7OfjsZCxfzBeZCyoeAKQTp2ajaJgE52GnfC49gFPNMr9Wepx95T4ePOFMyGRp21
-	 8PkSuJ17hvvtKMF0EEk/xHSMlw7XmQedur8EqDDWKi6dInz1REM4IiA/Kum+UlNwZNS9x
-	 NjOExEVl4OLzRQn/066cPOmYRwwQBRK2YUiERCTiMCX6MwUn0/HvvHosM1uGAlG2jVCkQ
-	 KkzJCIgQn9Biwajv4eV9XAviYdYU2QV6dqdABxEn3ad2Fc+bACkguXNtXVcjWwfBg6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612485;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dVQAtXujW0SqTYtYi/FdIdfItTs1OySInjuwY2gnIw0=;
+	b=qb9PG6qnhs069MCwiSvD9wKM2C5uByuDPIOtfVvv2vx0W9i6/xSFZJeAMBrC8T7Tp1Q8
+	 JfRQbkqBYLHtJbUHYrN/eQqSehNf0bo5pBxu6echNo7Zg3iZRbd5ohnACEVKF5JjdQt6U
+	 J65uRC/P1qFXBdit/HmQYBLwVSbwkyUwEIRPI4azX+pfvSz/GA3wr/7QhjzqXKouqaF5F
+	 Lu2ck4U/aBuHSEy5qFGviGb2OKBCXqG+/mJ8HkCaRLB+Twx1o9uaZJzV8LpMZeRy+jTf0
+	 U4tAuqs4YVR8RaWpJm/av+6ri9jco9j78iYCZXNjG4wmnbt54GMaP5sik3/m+AeEOEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7g7JEhm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0XXekwg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A187606A697;
-	Fri, 18 Dec 2026 16:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74C7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7g7JEhm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 46E9C1F00AE7;
-	Fri, 18 Dec 2026 16:47:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0XXekwg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CB51F000DD;
+	Fri, 18 Dec 2026 16:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612463;
-	bh=2i81HT7MIzK0SFxTlcVN1/gu9xGbnYKPccga/nbGYQw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f7g7JEhml9zbHAxbzU/BsTIrQJplo4dX8MgHd3gk7KGuI2M/+lzTfTySdqw49G/Kw
-	 TZ4Lsp4S1Z9g2tNcrAVfG0frSY6EzCOC18nKhbKzU7jkixItneM/PqY5//Mepvazcj
-	 pJrHmhdnmG+ahKmDkL/AE5NlUdBrx39eNquy+HFU+pi3j8nO9iYVt8GsmxMt1YZiAF
-	 DWePzUNhTREpwN/UT/mW3Sl3B0kWi4JodWpxSYs0U7+SH13nX97LIr86otqWLXzKFS
-	 V7UgVqFPEZQP96FUl//c+EK2AosMOsrsu7ztZSSdXE42BWK+0ZzixUG1JAUOldrtnJ
-	 CdKI6sUj0Nn2w==
-Date: Fri, 18 Dec 2026 18:47:40 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayVjrI4vl73ewgq8@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
+	s=k20260515; t=1797612485;
+	bh=dVQAtXujW0SqTYtYi/FdIdfItTs1OySInjuwY2gnIw0=;
+	h=From:To:Cc:Subject:Date;
+	b=G0XXekwgKFePp9aA2uhiILiJ5pF8y2fhYBqvx1PDGUZOrsRumzLTjYvko052kRANT
+	 KuyPA/ApoMB+O8wGT1Ycf3AQz3w8dh/56iCiVkDL63JgZTSqlNS+tAWsMrbM6UlFUx
+	 BpUKCaP3Rww8c5soO4ZbJdyD3VXe1kL86PlH86sxnCV2Q1xG4m4m69xZi18O4aJf9P
+	 rOiSCVvMAvEccU7FzjDrAee/cfH3ZaGiQN6C7sJDJRJhvBtqsYT/gbhsYJvEKGqxdA
+	 GQERfhxMgT17/yVIMjWDh3FMTcaAbCYEbRQUfnBUXWa/si0lRLbq6fysykauHAQddg
+	 laFumBecHpKzA==
+From: Sasha Levin <sashal@kernel.org>
+To: Matt Porter <mporter@kernel.crashing.org>,
+	Alexandre Bounine <alex.bou9@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] rapidio/tsi721_dma: call terminate_all callbacks without the channel lock
+Date: Fri, 18 Dec 2026 11:48:02 -0500
+Message-ID: <20261218164803.3544305-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,39 +57,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> ...
+tsi721_terminate_all() calls the callback of each aborted descriptor
+with bdma_chan->lock held. The rio_mport_cdev callback,
+dma_xfer_callback(), calls dma_async_is_tx_complete(), which ends up in
+tsi721_tx_status() and takes the same lock again, so unbinding the
+device while a transfer is outstanding deadlocks.
 
-All the Sashiko issues have been fixed and overall things are more
-polished but nothing really outstanding that would shift the big
-picture.
+Collect the descriptors under the lock, run their callbacks after
+dropping it, then put them back on the free list. Also clear active_tx
+so a later call doesn't pick up the same descriptor again.
 
-The very latest version is available at:
+Found with slockdep.
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=tpm2-policy
+Fixes: e680b672a2b4 ("rapidio/tsi721_dma: fix synchronization issues")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/rapidio/devices/tsi721_dma.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Have not found any actual bug after sending this so this can be
-considered as stable review target.
+diff --git a/drivers/rapidio/devices/tsi721_dma.c b/drivers/rapidio/devices/tsi721_dma.c
+index 52749f1d2a11a..4bd14fd660eaf 100644
+--- a/drivers/rapidio/devices/tsi721_dma.c
++++ b/drivers/rapidio/devices/tsi721_dma.c
+@@ -894,7 +894,7 @@ struct dma_async_tx_descriptor *tsi721_prep_rio_sg(struct dma_chan *dchan,
+ static int tsi721_terminate_all(struct dma_chan *dchan)
+ {
+ 	struct tsi721_bdma_chan *bdma_chan = to_tsi721_chan(dchan);
+-	struct tsi721_tx_desc *desc, *_d;
++	struct tsi721_tx_desc *desc;
+ 	LIST_HEAD(list);
+ 
+ 	tsi_debug(DMA, &dchan->dev->device, "DMAC%d", bdma_chan->id);
+@@ -921,10 +921,17 @@ static int tsi721_terminate_all(struct dma_chan *dchan)
+ 	if (bdma_chan->active_tx)
+ 		list_add(&bdma_chan->active_tx->desc_node, &list);
+ 	list_splice_init(&bdma_chan->queue, &list);
++	bdma_chan->active_tx = NULL;
+ 
+-	list_for_each_entry_safe(desc, _d, &list, desc_node)
+-		tsi721_dma_tx_err(bdma_chan, desc);
++	spin_unlock_bh(&bdma_chan->lock);
+ 
++	list_for_each_entry(desc, &list, desc_node) {
++		if (desc->txd.callback)
++			desc->txd.callback(desc->txd.callback_param);
++	}
++
++	spin_lock_bh(&bdma_chan->lock);
++	list_splice(&list, &bdma_chan->free_list);
+ 	spin_unlock_bh(&bdma_chan->lock);
+ 
+ 	return 0;
+-- 
+2.53.0
 
-The latest tpm2sh binaries can be download for Linux and Windows at:
-
-	https://github.com/puavo-org/tpm2-library/releases/tag/1.6.1
-
-tpm2sh:
-
-	mkdir -p /tmp/vtpm
-	tpm2sh --vtpm /tmp/vtpm serve --socket /tmp/vtpm/control
-
-QEMU:
-
-	-chardev socket,id=chrtpm,path=/tmp/vtpm/control \
-	-tpmdev emulator,id=tpm0,chardev=chrtpm \
-	-device tpm-tis,tpmdev=tpm0
-
-Br, Jarkko
