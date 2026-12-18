@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608716;
-	b=UM5wNqZ8KAAQ/M+FIcCqt4b+UB2FFYX+qfNo7xKF07iJUI5cYRiBKgL945wPMV24xC+j
-	 xkjpVV34sUvitAaUSL64ZnMdXkmcM1JCJQdnAIN2gPPciR7vfC2zpywFDleWxVq+IUpva
-	 LQK8SmSRXkNJH+h49L2wQpAt29Mt0/vbiDBBqH0/BS1oiAVROehKDnBB5fYooTmykQ+hf
-	 +oj/KAUrl9DcsHf9AesBfWkht/88f9HJf0XInGrIuylSVQbUflqVw8vJf4cxuDGJHBNBn
-	 42hy9GLvSQUkn81RxO2XKoJ/+9RokB14BPWNog5wnTnLC9WstrA0BNz13W1BQQvhg/A==
+	t=1797608722;
+	b=emyLYsO4W39hkema0FPhQXtW+WyIzIWNw20G+EsyUrMyt5YqfT+fUnPXlGuf3VCqpDQw
+	 1zjKdAuyTHb6rnzqqe2gXmIQnvqNLC9pk3z6AGmScQPtggYy/U/knHknWY99YbJ2CEtyn
+	 0yrDga6CzVKP5I/NufWoFd3eYuS/cXaXm8Wjy2VqRnvHu8zbxiiB5JOqVXW9ryoXgZDES
+	 tzaJ5VOy7EYuV7r2YWTJX3kJhd1UvsenwsVOZIEgWD/IT6nx1v3/TnEqNqR1JnxZy/hlc
+	 XUvy7hmqvnlnrmWDsvIoypVG3APKWY31O+4x+VWtnZw2pnUxfu1Jv5G9R1fHkiZrN5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608722;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=F/lxsybBQTOQvagg9P34wC/tCfXCLZFkxWWGmQBSMGo=;
-	b=W2D6s9oy8zjLjvRVR4kbYBpEt0CnVWqKTMgh5Zym/6I9yL3/gQqTuXSjFlLfGW4KxTmT
-	 PIBaGpCf8fwXlb8rXC/JU55MEONHvYm6OyhhU2pBKAhWj/Y/CAX9nvmtnQb6wFZ0wmJ/B
-	 5JURWha9l8v7kY4EVExxI4LoXJ+j0DEWZ5GJ7a9E0uZ/iPR7IFipyGowTSqSmuBdKSIP8
-	 Ph0RcSm+frFOLNdWkqF1TDhw8ahz44TN/9D0B5fIWFIkFAYTlovYscDfoJdEO4QGAH+jC
-	 8aEsFsWAERs+cef1CcaX+FPgT1L6S893mqeVLo/hHybTcGvxf780AX0t4LJXCO03yRw==
+	bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
+	b=itkM/VewCaQR7LNJk2SMmPjwqICZXeuusgPTcXADEvZxCXEWYR5XkJtzFiyYsumbMXr4
+	 HmFvWfjdLcoQma9hqMPlkzgqo+li1d7vb2uF7zCo6x4cDtVjNIdMS436IXpzpwT7FrCOV
+	 9AHzpd2C/2jVbw4LHrIRgB5VzWKe4B509Vuz0sIdCIWt4QwNOkzYx2ebDLAqg/umzYxOQ
+	 1xJMrxJtmDS+roPcDCKleYC0hIppbnwNZhpHU0I9nL+YMMXI0lmaFLQyPPSMXUrPxRoWD
+	 VCusB99kAMGRcpyXJb7wQfYNFhALA3Ohz8/8DK47jS+gJyM4yrvUlug/biyFpW5IYyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmFjvze6;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMsxMPq5;
 	arc=none smtp.remote-ip=209.85.218.45
 Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA76E606A337
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:45:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA76E606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C32606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C32606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmFjvze6
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c599178442fso11952466b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:45:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DMsxMPq5
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598d65ffddso47282666b.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:45:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608714; x=1798213514; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797608720; x=1798213520; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=F/lxsybBQTOQvagg9P34wC/tCfXCLZFkxWWGmQBSMGo=;
-        b=ZmFjvze6cOqgP+eZq1qPMqo/Rdz3aktAE4WTRIDYnTM9vxYAdmSZpYyBSfj8IIlQsc
-         hDJx4wh+9Cc3e17kQbnXnRrgINHO2qvGWASa0IobRP2V9s1mdyPTNO99qVdRoIc0P/3N
-         0ujWO3CXlJfxm5n+5K7XbCfZmaaIZcC9SHT1XhmDiDEQXNP0GiDZRHGPgDbq8TQ6mO2b
-         mMdq227Sa1hn25ZQ+nW+7cZMaCmt27T2g4I6mqBF8vrWOGtxO6MQHleLVvux+mIHvU7/
-         uHeGRhV8oQP8xmxGgSHu6sFHkUHAUna2oAInQFpZM69h0hbQPDGkoUha1l62w4cU0kOv
-         DmHA==
+        bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
+        b=DMsxMPq5diJMgG0ro91JYY8g3ij0ZVHVWcfRB7r+1GW0wLS/UvE8emjvf839pzTj7I
+         xiU4H6YbRtMlozTQZo04O4SytnEod6yS0jboAKV07OC3hltEp9fEKm2M+MjJNnHPlpLD
+         01Nz/rXK6rQOhHARIA5BdPRBEu6axNWNlj0oCfwQZZQNCUVTkB04MWP6235tFkOLB9+X
+         Tv663SJMF5S/dc4yvvdsIkdEep4/cxI0qWkbO+DDFitzWgEd3XfC157D2RI+woOtTg+F
+         aWebCObSFsbLKZKgZZF3MdLuVNf5UNU7d7F9DCyy/sC4UzU8Voli1eoKQtlKyYmfc+Y3
+         N5Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608714; x=1798213514;
+        d=1e100.net; s=20260707; t=1797608720; x=1798213520;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=F/lxsybBQTOQvagg9P34wC/tCfXCLZFkxWWGmQBSMGo=;
-        b=GyDLE4Vwgphz7mOS/vAw5sid2h6mAQK2wHdoIqOqJEblzlSH8Zn26XBLcpAU3++k36
-         TED+FH05HXLaUe/kK8c43bOERQ8mej+f29zAA6MJ8CI1/LfMSFYJayVG602smk/DwuQO
-         IzW1XsnwEb6zc+cJrNXj94znZ3yMf+N5F6T6sZGvWOyhfe1ayZUZMGne7u6rRm+i3//g
-         aNqMnwBRxgVxlzxmmZdftwaEgOnLYL0r0iReUJfAMd4H2kPrCynf4NkwlFioCgVzBlqE
-         Mx9qk4531FJFM8wia3sTmZPREMczroBaJ3HRxeO+1Y2RPeKszJR7IO+LrCVL/4Pa9mOZ
-         9bXA==
-X-Forwarded-Encrypted: i=1; AL+hErGakYKWlUyvW8/5pplyDA1uKeiy11Sszcv7/NPtGdwgE+0Ga+uGLrDY2zk8MhUgYOqkZFOrTWfmYB1EAzs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWOEOhSv1KBlQx0Rd1YKobpKf9I4mCWyppymsGSBFlrSAKTCJc
-	rrImJYOg7aNwxbjxsJos9bO/7zHVyjY1cYmO5ZwrAgQkHCxDQwYFG0eI
-X-Gm-Gg: AZFdTZdRQtK8TX7vswzzPWX/TSZEWm95F6LV6vP/k1qk+dL++cbHqhYZ7Yv4Qi/S/Dj
-	VBmAiqydkhecXX0ylcK/N1jpBQCK0a7D+njsC1bT7CnOFd7eOtOk9CpCc7knM0nZFEFqtCb4QA3
-	jjEZknoyqwG3mxNonl3FZILe/tKZn/oEas7GLQaQx3d3aBbOHikHZldRM+gmo9h/EZhFh5rZJax
-	lm1ZKpFuTRCNH6Wy/LcSPufNVxRpyeDfRGeZwHJ6qxGZ/QYNG3vtZ/rQ9cp7CTJ2vrEdGobaZ4x
-	Z0Mk/d9TZHx1N1RvIO82cGGNZ/KOpaJSj1CI450EHwLoUfehIf6XdCT3gZzJpKfJ0Wlna+Zvuh8
-	vZW1VVsseCdJ/0ziUmQRQ8SvmKi/zxs6296eZGZJcTTBk6lv8Us5+BmjNFks/wY6L57isxUbJ3k
-	ZHfGsJPhNxw26OWHPk6MqBiXOR9X0zesL4fxv//76Dx+qBbrAnI6HAoWFOgl23BF4FKNIVyjWGH
-	QVNgkG53M+RQYQWAv14mA6/qVkDB51QvIeCZTiYK8bKFkjXD3jhIa2GaF2cUgjMDFaSQGGKRmeU
-	SOE+1SvuqWQGp5oL+O2/zjkH3voesCXkytBYIszfARZnjamjJrH3uC5f8DskLs/aCr6wC8BrU6G
+        bh=Lt4DUWgtvLZUp0VedWKAAoFf6rZvDUoxEmOESKorp80=;
+        b=TCv/eAZeT8Q/rAKb1RxnNROc9ad8ytQ854zYUuQx45Vpnw6oeQAHpzGFYu/YPHcFXh
+         Ih4mXj/+X90NIN1vPQTQUOEgM7RZFc3Rgai71MWXJmJjr1dUFa819SaelSpVM8fYWqaK
+         xoz6sTq0EOnld8fiOnko2kHR2O2yfSmAA9z5mmKG5touPqJTW9MLnE9/IB3BnbgMZYoT
+         Uz8R7E20JSrioJLs9St5aD2CsYD7088vBwIRadRy7HtnQbTgxAS50TL+ZPQK7KwuVrbB
+         QMFRU50YzbY1+o+5ok4wAQkJ/if/n007C80atUz2kKOzJBkYkHIBKgG+zU+7s6MkmJ7h
+         TVUw==
+X-Forwarded-Encrypted: i=1; AL+hErEhHs2hwJkypFmUNgqkHxtPg4U6RWi2JyQ8C3AFhncW47/XK2GsQAXP7Tsgl52SWQrg6noRJEZSWgeA7Z8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHj59FzI65SvFKqR5rJXKlpOAnf31U7rq3upFmukkcTTM8ve7UA
+	FwjMiXjZyRZ+FHIbdxlwgAktTriL7KExhAPWAtc26PTQ3MJGuXQeG5SC
+X-Gm-Gg: AZFdTZfxRCBFwWiKaKh1y1A7wwXUviaeuFseCPz1kadAiyK88y/QK2keXi2eSTHXbm1
+	NNJYy8r3WNK1hwmWRSOhVr0ajUcnx6BTNb6Zy6K3pBnsoQl9TieSJB0Sl/5Xo1DUueP2hG6e/rR
+	D/Zmi0CoTI5w5mfqQGkRwXxbqtC/fr0STIAndH9YKK6g4X/vyK3l3W+Q3BzZqOQlc0BKH9DcTlY
+	BUO1kcWGdsheVbN5c0VDfUDIlOoA6au5z5KplP2t94S2rvJibnsaPpJDl4z3fN++LWWeGSiyHWR
+	amN9hZWOsa4uCZLB1+B2ul0Y2Ezska5x2sq+RwU4UAnd7VIcwnCiczTSxBzWANKHa0KBqrzDGnh
+	6OQvm2JSmvUVfxixDHLR/zYORHU9H6YgGeC6l43mhuYdl3x8PVI3eKmcRnEvY/jD6f0pf0JBMzC
+	6j5IM/br7q5smjEP5dFlknovBx5sacNw3L/xMKUAZ4mgaBIdVQWwKH4BH2rLd9dYL2m9pkV9rzE
+	0IcXptTDLyC3z6swVQAi+72RlQWUjDOkm7zbNFBq2nD1demiSoubwbiqAAJv12iZNPyvGinKy1C
+	x/PjvpC6edKpZYNb5CYU4zAf6eHDXj1qGi1AKU1njG6NSketJp4a0cKWDwWPvO0NY6v8UBXA7NB
 	+
-X-Received: by 2002:a17:907:e153:b0:c56:b13f:3d83 with SMTP id a640c23a62f3a-c56b13f3f23mr281940566b.38.1797608714036;
-        Fri, 18 Dec 2026 07:45:14 -0800 (PST)
+X-Received: by 2002:a17:907:8908:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c56bfbc6ac1mr225244566b.14.1797608720390;
+        Fri, 18 Dec 2026 07:45:20 -0800 (PST)
 Received: from lfs508-Zenbook (iitdrt.iitd.pan.wroc.pl. [156.17.90.253])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c1cf8386sm62549066b.60.2026.12.18.07.45.13
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c1cf8386sm62549066b.60.2026.12.18.07.45.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:45:13 -0800 (PST)
+        Fri, 18 Dec 2026 07:45:19 -0800 (PST)
 From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
 To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Hans de Goede <hansg@kernel.org>
@@ -90,9 +90,9 @@ Cc: Ahmed Yaseen <yaseen@ghoul.dev>,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-Subject: [PATCH 1/2] platform/asus: asus-wmi: Report the GPU fan as automatic after probe
-Date: Fri, 18 Dec 2026 16:44:55 +0100
-Message-ID: <20261218154456.1745097-2-lsobala1@gmail.com>
+Subject: [PATCH 2/2] platform/asus: asus-nb-wmi: Map hibernate request event 0x6D to KEY_SLEEP
+Date: Fri, 18 Dec 2026 16:44:56 +0100
+Message-ID: <20261218154456.1745097-3-lsobala1@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218154456.1745097-1-lsobala1@gmail.com>
 References: <20261218154456.1745097-1-lsobala1@gmail.com>
@@ -108,44 +108,49 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asus_wmi_fan_init() asks the firmware for automatic fan control with
-asus_fan_set_auto(), which writes ASUS_WMI_DEVID_GPU_FAN_CTRL as well
-as the CPU fan device, and then records ASUS_FAN_CTRL_AUTO for the CPU
-fan only. gpu_fan_pwm_mode stays at zero, which is
-ASUS_FAN_CTRL_FULLSPEED, so pwm2_enable reports full speed until
-something writes it, although the fan is under automatic control.
+On the ASUS Zenbook S 14 (UX5406SA), the embedded controller switches
+the laptop off when the lid is closed and the CPU stays at or above
+75 C (70 C in the silent profile) for about five minutes. Two minutes
+in, the firmware sends ATK event 0x6D as a warning. The DSDT sends the
+same event on battery over-temperature and on a temperature sensor
+alert. ASUS's Windows service handles 0x6D as "Request Hibernate".
 
-Record automatic mode for the GPU fan too.
+asus-nb-wmi has no entry for 0x6D, so Linux only logs "Unknown key
+code 0x6d" and keeps running. If the desktop does nothing on lid
+close, as is common on AC power, the power is cut three minutes later.
+That happened to me. The event was logged about 2 min after the lid was
+closed, and afterwards the EC reported its lid-closed overheat code
+(0xB3) as the reason for the shutdown.
 
-Found on an ASUS Zenbook S 14 (UX5406SA), where pwm2_enable read 0
-after boot while both fans followed the firmware's automatic curve.
-That laptop has only an integrated GPU; its firmware still provides
-ASUS_WMI_DEVID_GPU_FAN_CTRL, so the driver registers the second fan
-as the GPU fan.
+Map 0x6D to KEY_SLEEP, as asus-laptop already does, so that userspace
+suspends the laptop. Suspend is enough to stop the heat and, unlike
+hibernation, does not depend on swap being set up.
 
-An AI coding assistant (Claude Code, Claude Opus 5.5) found the issue
-while comparing the driver with the firmware and wrote the change. I
-reviewed it and tested it on that laptop: pwm2_enable read 0 with the
-unpatched module and 2 with this patch.
+An AI coding assistant (Claude Code, Claude Opus 5.5) did most of the
+firmware analysis (EC firmware, DSDT, and a decompile of the ASUS
+service) and wrote the change. I reviewed it and tested it on the
+UX5406SA (BIOS 309): injecting the event through the ACPI debugger
+logged "Unknown key code 0x6d" without the patch. With it,
+systemd-logind reports "Suspend key pressed short." and the laptop
+suspends.
 
-Fixes: 12ff4c803d23 ("platform/x86: asus-wmi: Support the GPU fan on TUF laptops")
 Signed-off-by: Łukasz Sobala <lsobala1@gmail.com>
 ---
- drivers/platform/asus/asus-wmi.c | 1 +
+ drivers/platform/asus/asus-nb-wmi.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index eccfe23f12a1..15d2c5b7e5be 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -3519,6 +3519,7 @@ static int asus_wmi_fan_init(struct asus_wmi *asus)
- 
- 	asus_fan_set_auto(asus);
- 	asus->fan_pwm_mode = ASUS_FAN_CTRL_AUTO;
-+	asus->gpu_fan_pwm_mode = ASUS_FAN_CTRL_AUTO;
- 	return 0;
- }
- 
+diff --git a/drivers/platform/asus/asus-nb-wmi.c b/drivers/platform/asus/asus-nb-wmi.c
+index 756e3ab23d3a..cdbb4c0fbd17 100644
+--- a/drivers/platform/asus/asus-nb-wmi.c
++++ b/drivers/platform/asus/asus-nb-wmi.c
+@@ -685,6 +685,7 @@ static const struct key_entry asus_nb_wmi_keymap[] = {
+ 	{ KE_KEY, 0x66, { KEY_SWITCHVIDEOMODE } }, /* SDSP CRT + TV */
+ 	{ KE_KEY, 0x67, { KEY_SWITCHVIDEOMODE } }, /* SDSP LCD + CRT + TV */
+ 	{ KE_KEY, 0x6B, { KEY_TOUCHPAD_TOGGLE } },
++	{ KE_KEY, 0x6D, { KEY_SLEEP } }, /* Hibernate request, e.g. hot with lid closed */
+ 	{ KE_IGNORE, 0x6E, },  /* Low Battery notification */
+ 	{ KE_KEY, 0x71, { KEY_F13 } }, /* General-purpose button */
+ 	{ KE_IGNORE, 0x79, },  /* Charger type dectection notification */
 -- 
 2.53.0
 
