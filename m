@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552116;
-	b=EhNh2ArTr6cMKUyTJqVMuQ2qio/mQXZns8osj1Lecs9j4El4zhuk+x3LznemfWh9rulQ
-	 gMrSZiiqGrTK27Mpy66jMVmrEPpR3IOBAQrEemo1D4vwe3Vj28Axbp96g0p0Dq3tlS1L3
-	 2ZI2KHYV1m4LZgFlPUvvMeU6fqUuNsI2U61nPy0VZePSmOsG1dJ0/eqDjaS4Ehjsyct+/
-	 KQwXUW3AQur2fs2guhOogj5c5VB3pB0BgrnguWQE8fH/CSAuo3+oluF5h5VkXm3k8/drc
-	 uViwphWW0ILCzDfDv67Gd4CNyaGOs98M4Ln32wTq8N6UPqn3fUgbgYxLsctIAkXp4kA==
+	t=1797552161;
+	b=b9PqJywQLQi/gdhffuOqfVIhdJcT6KmtHvNUMU7H0qjakAVQrOhMk0byyfaVIDWEaEwC
+	 Ul+nbZvck//5sCGunBOgc7Z134UwHhjExaW6EtrQIQfbs74KS0Tzg0aH58kSkY4U/iMf1
+	 vU1X6Csv9K4Pz1iODyVtKy263IgKOXbduRnPlI4UJIyuD6gKJKqWmpcgnKSZff1XkRbhY
+	 0lA6cpc3b/lgQESHBBJyTKNqeb5Uh6ELj3GP0voWlUpkkNo0CgmKD/qmKQpV6l/o3cJ3o
+	 taHKkjFaNH8WNvNkNkr/5vxuun9vDVqSW0ikkTjCt+zjBopFNx6LPIX2pW2yzLI+nGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552116;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RvjrJ5pEGB5P+KMHGmHNw+7xYJmRgvwKIGGdwRyc9ZQ=;
-	b=l5APNDXMFPsZiBbMB3uDc5M//LRi7QrLEqkbsTcUzIfx0LEocR00IBAoGqsjqUDWmfRg
-	 mXbNYXepcNyXj1MSzWM/0wMO11IIB1lCXbXag43yjzjihUBUj8G49+DbIZjoJEFxDYaxa
-	 XmrYxoRUyOPjwv+lM8MOfImhfUzf9TLVWgC3x8JnGYVhmcZwx//X5UGsdQGYBeGCEKejT
-	 T2MG4uOLAnj2cnlMd3iUqZluXI9bIwdJ0p1XMAywbnpDEOIMBDgvGUDstWCbBIoIw+E4U
-	 wabXeAH13SxVRX6VZzosS3s+h2WR3FGp+CTisYIACWRlkwpMNm9XVu/J+zJk1d6kH4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1YKISQtOEnmk3ex48qiC9W6qLSgs14+Keqq3GCAcflY=;
+	b=KNRN00I0uZ06S2K/DrBuapeneZe/z3ALrgQHQz+6DJwn2Zu8hukpnk35sD4R6Jr9G3C/
+	 6y10Uc4YcT+xpfPzWKZigoxKer2giOPNjk53ZWFLgg3Ieb+yH1CSzVmcpXlCJ+dN8YFpw
+	 riceLXAgZmSmqejNVnPqHp4LDyDfhQGFZBxw1NfeyCqTzYwWPxW8Yz4UnOGhdvKY8Gte+
+	 QoPicB+l5iUr+v2CiyoREmv19pDCLEBUEFdtly2dUwSzSq7Ji+tQrY5+ywk82os3w0ZNT
+	 8Z+gfTfD0Qj0vLPkOBzzkfdQS2+oMnzfTP225ERTwdfX7p6C6ILgTcLQ+J0FVmPIbug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7IiPquh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EN+L7hO4;
+	arc=none smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9440F606A6AA;
-	Fri, 18 Dec 2026 00:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F3C606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F3C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7IiPquh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B241F000D9;
-	Fri, 18 Dec 2026 00:01:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552116;
-	bh=RvjrJ5pEGB5P+KMHGmHNw+7xYJmRgvwKIGGdwRyc9ZQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=n7IiPquhu5f6nP+z0Qal6LuwnDtsrmwW/g8dM7O2jSA3eWy/8LfaohVv6DAruzNb5
-	 9zz8P6G1spbwxGOJgLxUfB25ZNPgz2SrV4XA6xndmJTjNU1ZTPpKkLjJGPm/x3SrtS
-	 clnaQ5NuH5F4+t9u/JsYIfnP9tMOQV7dTHssiMFleu1/2Zs2fpobHEQP7wngy4kh4y
-	 v8icc+X3K1zhQqc07dFNanpwlpRRNSSuiobf5m1Wm4cExC82NhlsArr3eWwwH68/7N
-	 MORlW1gVvShXHpwx8vnphL+RRY21NTADcBidM6f85EqxYuSjLxRffdGL3JFY1tYbDy
-	 TFQYWvB88OmlA==
-Subject: Re: [PATCH net-next 5/6] netxen_nic: fuse TX DMA mapping and
- descriptor fill into a single pass
-From: netdev-bot+sashiko@kernel.org
-To: germanaizek0@gmail.com
-Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
- GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Fri, 18 Dec 2026 00:01:55 +0000
-Message-ID: <179755211524.3147.7307753763545896724@kernel.org>
-In-Reply-To: <20261215085913.21936-6-GermanAizek@yandex.ru>
-References: <20261215085913.21936-6-GermanAizek@yandex.ru>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EN+L7hO4
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c565c047fcso566036e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:02:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797552158; x=1798156958; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1YKISQtOEnmk3ex48qiC9W6qLSgs14+Keqq3GCAcflY=;
+        b=EN+L7hO4zZp2q3FseTb7h0xvpwF2wmTlRNUAv3pA+8YOwoQr76g4N3MidI1CUuF97L
+         YtK5RtESa1S0/acByYE4xtrK4A2p00vEOWw5DeOOLAazS9lpdHhAizYxigTTPJzNf5Lh
+         mKBwdEig0AOWEao0FcBohQV/+mLpxZLYjd52hq+Q0co+T3EsTzat8BOs6F1zOT4OOq66
+         v56f6l1HP3dSVTrBLB9G2s5xq2pl1b2/3cyziRiJr7xr6ugyY0V0CtpDXafzUUaqzfa+
+         IlyprXhfjgMvw07dVLvjy5hfs+tdAbJcPnYQT1Y1L1+y0u2ir34VFUbPTHsOsbxtD+5d
+         7RwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797552158; x=1798156958;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1YKISQtOEnmk3ex48qiC9W6qLSgs14+Keqq3GCAcflY=;
+        b=BUIXFJGIBp2iwLhlYTeTTnWC/GWyVV5stbfLkHayPSUTsPJp5NqAXf0Bw+iDQfyj8Y
+         70xJOJpzJnN/aS6yz4weG9o/3lT3jWKYueNxiH8K28bm7Lm9tdMFjKggH33HxxDx+qtF
+         StZ6bR02Zn1hXp2dD+39EGRuB8BaM4Hd0TYinvii1+kFmJP6liyVJtBM4EbNr1OmvVKT
+         5kRV+DpRM4B0YKHoIQ/DWnesbVVkJXANY5Tpj80DyhZ7Ef9FakiZr5G+8wea9vqz7EiY
+         IKXdYB3ygTkEW5h5j0UNb1apdAbq2eT/1qJbsIFd6366fLR/epQ0wV+5u7meV20igp0T
+         syDA==
+X-Forwarded-Encrypted: i=1; AL+hErE5tqyMRW7ipwn6wfNRti/wl3XPo4+yUqRr5ej5JPERsu7PrdJNLut7Ynf+XHBUo9AJ8YPb6LhIyMUJEjU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENbcaxS9TDa7UclhCDdT3H5I7XfQSFLAz48I6fd7cDlFmJHFEJ
+	Yfhl0TZpt7y1lV/dK0U7jT7GPZkXe4Lck8MPqy1DF1GDDUrz6Dra3/lk
+X-Gm-Gg: AZFdTZdHZkQfGix5teu/i/RqSJMdY97ngVxeSvtHA5lmuhcwLkcKiUzhpHsscgpbmGt
+	Je5CaFRN1ExhqvlkCTmmeQ2wyuX6a/1T+FXDuZVgyR9srIdks6m6SDQc+lWPHNnMoeXAFeaME3I
+	6WIXxv2BbhrsNn7i4hfDVBdwcWJ8qDFN5VH9uoKusXgWhCdeKK29B53iAiU8/o4bhhv/jPUNYp3
+	O8BPahv+2uMgMl4BuVJFKYIMZrPLeVjXTV5WF1eby/dM8ZSQR/Ir0g691hj6IgdEmq1mVjs9ZlE
+	QjCTiwbF2+NiHIIgnux/KJ3+dnI9Jz1VOpTDekyOvUvHr8L1aB5TTC98XKZZUcVcrx/moHpDV7q
+	gwpjU/BaB2rz97yPSMGg8olxkRoXO70vila0GMvk84Jc4ImZ7DNyyYUJB5qhaItmLrSg7G2UY4K
+	6lsrEV/2OM1Bknx9t0qlWBmD2lQIg+G0blzrZM41DeBmp5GT5Sn95jr0q1MdUi6k3jvNGZKEWi5
+	Ocn1uZJKva5UPf+45WcOfZmXtF87puomeMkV5MLMTOwVo/YdupDD2pyCcPRgmwlG7pYAThFNqmJ
+	h4LqZOSsOql35zQpDA/eNRCfbHxlGOc+nqpiKtT7k3n5NskmQWJe7egvrkQf6KXoQEJw17vNRXh
+	/cGFbc+4C+pydFDJmYJAvLV488Xl2AAOFQoAjAs84XN+E
+X-Received: by 2002:a05:6512:6ce:b0:5c1:53b5:92c9 with SMTP id 2adb3069b0e04-5c55af0a4d2mr1072896e87.12.1797552158129;
+        Thu, 17 Dec 2026 16:02:38 -0800 (PST)
+Received: from winde.lan (212-149-227-219.bb.dnainternet.fi. [212.149.227.219])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c5c9sm2055936e87.51.2026.12.17.16.02.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:02:37 -0800 (PST)
+From: Elias Kunnas <elias.kunnas@gmail.com>
+To: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org
+Cc: linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Elias Kunnas <elias@kunnas.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tty: n_tty: Prevent input loss and stale reads with EXTPROC
+Date: Fri, 18 Dec 2026 02:02:13 +0200
+Message-ID: <20261218000214.3642672-1-elias.kunnas@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,155 +98,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+From: Elias Kunnas <elias@kunnas.com>
 
-Low priority / nit picks for your consideration:
+With ICANON and EXTPROC set, input longer than the read buffer can
+be truncated to 4096 bytes.  After the reader drains the buffer,
+switching back to canonical processing can also cause subsequent
+reads to return stale buffer contents repeatedly.
 
-- [Low] The benchmark table in the commit message credits this TX-only
-  patch with throughput and latency gains that are within the run-to-run…
-- [Low] The commit message describes 'cmd_buf->skb alone tracks live TX
-  buffers' as if it were already true.
-- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
-  but the only Signed-off-by is 'Herman Semenoff…
-- [Low] The commit message states its baseline and results only in terms
-  of unnamed series positions ('back-to-back A/B vs P1-P4', 'Before…
+Canonical overflow handling allows input to continue when there is
+no complete line to read.  Once the buffer is full, it backs up
+read_head to replace the last uncommitted character.
 
---
+With EXTPROC set, __receive_buf() publishes read_head to commit_head
+without waiting for a line delimiter.  Backing up read_head can
+therefore overwrite published input and leave read_head behind
+read_tail.  The resulting wrapped count makes n_tty_set_termios()
+publish a bogus canonical record.
 
-netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass
+Restrict canonical overflow handling to locally processed canonical
+input.  Use commit_head to count readable input under EXTPROC and
+allow normal throttling, since the reader can make progress without
+a line delimiter.
 
-This commit folds netxen_map_tx_skb() into netxen_nic_xmit_frame(). The
-linear head and paged fragments are now DMA mapped and written into the TX
-descriptors in one loop. It also gates netxen_release_tx_buffers() on
-cmd_buf->skb and drops the frag->dma zeroing from netxen_process_cmd_ring().
+Fixes: fb5ef9e7da39 ("n_tty: Fix read buffer overwrite when no newline")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elias Kunnas <elias@kunnas.com>
+---
+Affected: v6.18 and v7.4-rc7; the relevant n_tty.c is unchanged in
+current master as of 2026-12-17.
 
-> Previously netxen_nic_xmit_frame() mapped all SKB fragments into
-> pbuf->frag_array[] via netxen_map_tx_skb(), then performed a second loop
-> over pbuf->frag_array[] with i % 4 and a switch(k) to populate TX
-> hardware descriptors. Meanwhile netxen_process_cmd_ring() zeroed every
-> frag->dma field on TX completion even though cmd_buf->skb alone tracks
-> live TX buffers.
+Tested on v7.4-rc7 with the three-site change.  The overflow test
+reached its 64 MiB limit in 8/8 affected cases before the change and
+0/8 afterwards.  Under EXTPROC with a draining reader, writes of 4094,
+4095, 4096, 4097, 5000, 12000 and 1048576 bytes arrived exactly and in
+order; stock corrupted or lost bytes from 4097 upward.
 
-[Severity: Low]
+Delayed readers, nonblocking writers and repeated stop/resume cycles
+completed byte-for-byte, and a 64 KiB transfer over a QEMU 8250 serial
+port completed after throttle and unthrottle.  All 48 mode-transition
+cases matched stock, re-entering local canonical mode delivered pending
+input once in 6/6 cases, and the 57 waiter/poll cases matched stock.
+Ordinary canonical overflow, erase, line termination and noncanonical
+controls were byte-identical to stock.
 
-Was "cmd_buf->skb alone tracks live TX buffers" true before this patch?
+Compatibility: under EXTPROC a full buffer now applies normal
+backpressure, so a writer that previously completed by losing input
+may wait for the reader.  inetutils telnetd's nonblocking master loop
+appears to handle partial writes and EAGAIN; that is from reading its
+source, not from running it.
 
-In drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c, the old
-netxen_release_tx_buffers() decided whether to unmap by checking the dma
-field, not the skb:
+Found while evaluating EXTPROC as a way to pass pasted text to line
+readers unchanged.  AI assistance was used to identify the problem and
+prepare the fix.
+A reproducer is available privately for the maintainers.
 
-		buffrag = cmd_buf->frag_array;
-		if (buffrag->dma) {
-			dma_unmap_single(&adapter->pdev->dev, buffrag->dma,
-					 buffrag->length, DMA_TO_DEVICE);
-			buffrag->dma = 0ULL;
-		}
+ drivers/tty/n_tty.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-The rule that a non-NULL cmd_buf->skb means frag_array[0..frag_count-1]
-holds live mappings seems to come from this patch. It rests on three
-changes that depend on each other:
-
-  - netxen_nic_xmit_frame() now assigns pbuf->skb and pbuf->frag_count
-    only after the fused mapping loop succeeds:
-
-	pbuf->skb = skb;
-	pbuf->frag_count = frag_count;
-	tx_ring->producer = get_next_index(producer, num_txd);
-
-    This means the new unwind -> drop_packet path never leaves a stale
-    skb that netxen_release_tx_buffers() would unmap and free again.
-
-  - netxen_release_tx_buffers() no longer checks dma != 0.
-
-  - netxen_process_cmd_ring() no longer does the frag->dma = 0ULL stores.
-
-The message covers the second change. It does not mention moving the
-pbuf->skb assignment, or that these hunks have to go together. A backport
-that takes only the netxen_process_cmd_ring() hunk would cause double
-unmaps on teardown.
-
-The code itself looks correct. The other writers of cmd_buf_arr[].skb all
-set it to NULL: the continuation descriptors in netxen_nic_xmit_frame(),
-the header descriptors in netxen_tso_check(), and netxen_send_cmd_descs().
-
-Could the commit message, or a short comment near the pbuf->skb
-assignment, describe this rule?
-
-[ ... ]
-
-> Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-> 192.168.5.1 (8s iperf3 + 40-packet ping, back-to-back A/B vs P1-P4):
->
->   Test (eth2 -> 192.168.5.1)    Before (P1-P4)       After (P1-P5)
->   ------------------------------ -------------------- --------------------
->   ping -c 40 -i 0.1 min/avg      0.334/0.553 ms       0.277/0.396 ms
->   iperf3 TX 1 stream (8s recv)   628 Mbps             722 Mbps (+15.0%)
->   iperf3 RX 1 stream (8s -R)     389 Mbps             615 Mbps
->   iperf3 TX 4 streams (8s recv)  896 Mbps             906 Mbps
->   iperf3 RX 4 streams (8s -R)    639 Mbps             647 Mbps
-
-[Severity: Low]
-
-Are these gains within the run-to-run noise of this setup?
-
-This patch only touches netxen_nic_xmit_frame(),
-netxen_release_tx_buffers() and two frag->dma stores in
-netxen_process_cmd_ring(). Yet the table shows RX 1 stream going from 389
-to 615 Mbps, about +58%.
-
-With iperf3 -R the ACKs do go through netxen_nic_xmit_frame(). For linear
-ACK skbs, though, the only change is skipping an empty fragment loop and
-one store.
-
-Other messages in the same series show large swings on the same code:
-
-  - "netxen_nic: batch RX free-list removal under rds_ring lock" measures
-    the same P1-P5 code twice. RX1 is 607 vs 423 Mbps, and TX1 is 661 vs
-    725 Mbps.
-
-  - "netxen_nic: coalesce RDS ring locking and skip idle ring cleanups"
-    reports that patch 4 dropped TX1 from 714 to 642 and RX1 from 621
-    to 393.
-
-The 722/615 "After" numbers here are close to the patch 1 numbers. That
-looks more like the patch 4 swing reversing than an effect of this change.
-The stock RX1 baseline also differs between messages (464 vs 389).
-
-Could this be presented as a cleanup or micro-optimization? Repeated
-per-patch runs with variance would also work.
-
->
-> Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
-> (2 retr), RX4 655 (P1-P4) -> 673 Mbps.
-
-[Severity: Low]
-
-This isn't a bug, but the labels in this message ("back-to-back A/B vs
-P1-P4", "Before (P1-P4)", "After (P1-P5)", "P1-P6") are positions in the
-posted series. Once this commit is merged they won't point to anything.
-The full-series line also describes the whole series, not this commit.
-
-Could these labels and the full-series summary move to the cover letter,
-or be replaced with references to specific commits?
-
->
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
-
-[Severity: Low]
-
-The author is recorded as Herman Semenoff <germanaizek0@gmail.com>, but
-the only Signed-off-by uses GermanAizek@yandex.ru. There is no in-body
-From: line to reconcile them, and checkpatch.pl reports this as
-FROM_SIGN_OFF_MISMATCH.
-
-Could the author and Signed-off-by addresses be made to match? Other
-patches in the series have the same mismatch, for example "netxen_nic: use
-RX-only NAPI poll for secondary MSI-X rings" and "netxen_nic: batch RX
-free-list removal under rds_ring lock".
-
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b40d0a..854c5a90f9c4 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -213,7 +213,8 @@ static void n_tty_kick_worker(const struct tty_struct *tty)
+ static ssize_t chars_in_buffer(const struct tty_struct *tty)
+ {
+ 	const struct n_tty_data *ldata = tty->disc_data;
+-	size_t head = ldata->icanon ? ldata->canon_head : ldata->commit_head;
++	bool canon = ldata->icanon && !L_EXTPROC(tty);
++	size_t head = canon ? ldata->canon_head : ldata->commit_head;
+ 
+ 	return head - ldata->read_tail;
+ }
+@@ -240,7 +241,8 @@ static void n_tty_check_throttle(struct tty_struct *tty)
+ 	 * mode.  We don't want to throttle the driver if we're in
+ 	 * canonical mode and don't have a newline yet!
+ 	 */
+-	if (ldata->icanon && ldata->canon_head == ldata->read_tail)
++	if (ldata->icanon && !L_EXTPROC(tty) &&
++	    ldata->canon_head == ldata->read_tail)
+ 		return;
+ 
+ 	do {
+@@ -1698,7 +1700,8 @@ n_tty_receive_buf_common(struct tty_struct *tty, const u8 *cp, const u8 *fp,
+ 			room = DIV_ROUND_UP(room, 3);
+ 		room--;
+ 		if (room <= 0) {
+-			overflow = ldata->icanon && ldata->canon_head == tail;
++			overflow = ldata->icanon && !L_EXTPROC(tty) &&
++				   ldata->canon_head == tail;
+ 			if (overflow && room < 0)
+ 				ldata->read_head--;
+ 			room = overflow;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215085913.21936-1-GermanAizek%40yandex.ru
+2.53.0
+
