@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609766;
-	b=EQzgirARC/67Ax6D4lxRfF1m8Lx53jh6pmAk09S8aqSD2x5o4IOn29p20geMzQHOuRrm
-	 /jwPW4Trt4iDZLBZDEEbzGPaiF1K2SFjgOnwjV2kZWVEkGjESYXb6L03dxz3w/NRoA4V1
-	 f86FnEycBZ/wjawo06u5BaaFcuZqoBuRyFazQPlLK1M5u/UM6d74x59UaUjfvPFoGue9h
-	 Z64a2e6zqCvFBMpAk+6BdtJEuHyUanG2YiYTuajl/TCov7Tbk6PXhlrAb+7BwLvqxqemH
-	 1Ejfew4Ty2EtLJg5haClXSe5L2oV6pFC7zAILHLZ3jRAhilQQT7ijdzv6Ald1SG/JtQ==
+	t=1797609793;
+	b=Oi2MwCOxrAeEsJKFZiBjR+3Ui2MZfCUnvHyeg2ESB06944i3E+VMG1eT/B8V7ufkk204
+	 d8CV/ncKslz5G08Em/b4kVewyk16jJpbYsg3KyJpWZmK8p2qlvE42RkABSznt2IpgTlOm
+	 jcQAtRkEWYQtk4qgLtZDQKGb1ZSYgch3Ox2ae8FNMMREimPF48ArAnUEqPZ+ozr3Vjfkw
+	 bwdanlXQcPnhJrq9UE46Lk31cv9PbvLf0gu9nNEb1TWt9+v03cqqC4py7oKjcpqwHoc0p
+	 hpfh/FeYPIuIp/XksOD1+QjjLVh26sRZcX+ii0py7bvqwOsdcc3HKOIzUeZlZTSUf+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609766;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	b=iJWBbtAniFmO5SoNUgqiqDgbTtCVIwEw4vlw9ywrJx+23zodKdPpOJPlBjrlIlvL4PKs
-	 MZTCvaYx6uTJ5CMeXh5o1ZENnzDTzh02ZF1nfZOtz7YuFvEH73I0KAKXh0+zohy5EBcVQ
-	 9yE8IbRvf1h0BgLi3clTx7IyqTf1YFznZpWT4Hh/YQHK2mToup58um2PoFLAeejPHccGV
-	 ATTj6MTyvYr99AYKjkHDU2Wu9F7P0rpqdB5XCOtyDazKy0TfFJmFg5LNxQW989SvN6eBr
-	 KBRtYDPjJRX28317s039Q1fKffna3IDrUvft5Semrvgv05+yLbf5wqErORY4MYTVuug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609793;
+	h=Received:DKIM-Signature:Date:From:To:CC:Subject:User-Agent:
+	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PBSbCVuA4nbmSU6uj1yZ/ZvnBn34dnMTEvkNAgEJR1U=;
+	b=qp9WAzsC1F047dnv+v8F8ITvoivEqPAZR8jY9fOINgsbAj3e3FzZ3/RgSuNysli2x85h
+	 JF7xI/V/kCcrlrgXFrg1oIfrxuUsAwn6OCDJ9QjIfOLzqIITrR+TX2/6k4xtcSE0zZJIx
+	 zYJlUjucDoqpcLCVEyBurUFKlDhUbI/GsNLgNuSGLUspwx8pS3q4RmvjcZMKGgyDq0DRO
+	 i5V7stjjZrvFXJudTbx0XsgHWme6xSiBPxKLsCOj6uu+Dh/qV5om5jZIRlXIorFzoUf+D
+	 FKYIMR1ZmLToGDULIGobcw7Mi0vmIBJEqztotKno1XEbAPvzy2SjaEsjKXIjGRJe5RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6vGGqct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E745F606A68E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30FB606A688;
+	Fri, 18 Dec 2026 16:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FE11F000DD
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6vGGqct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFFC1F000DB;
+	Fri, 18 Dec 2026 16:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609765;
-	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BYiqEhujqBiKPKCe3Y8nuLPMcoE+sAbxx2nTZcgNWx5VotB7+9Gw0KGvZV11aYRaD
-	 x7uK8lAJUynyNSBRgubpwUmkYePaniAnPdOhnHCzin4Jzca8hURUBbcYcyeq99/A+V
-	 DNyHy6bLPiGGQpsaw+BtStCP/FR1M4JcsLQMkQGCfXsgUbwKyakVajIvSVpfWgQvhN
-	 VC6qx63JBlr6DxHR4LpepiGisBBOxhleFuHBjhtEUZajh0lcTEhg+hZLI9BQge6n40
-	 9QXHX76z7ey3OkyT0JsKz7qmfwSTWl5SsMXp1m9fG+iSFK+96aWdHlwkmsE0bPn4c2
-	 V7WsFTm+3yfDg==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39d5028deso1469013e87.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:02:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHZ9jATGVPvzoQfWRdUzf9Y/Yuhh1BMl92aWYf8sfqhdChl7p3ytPzlVZzmBWHHZjPLEQEGgyo9GXQPaSs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAccDtZzB69SJqQ4aNE7csPxbILWuA4WFUM6HXJ2VkxebiwkBe
-	e+y3CvOxPaV1SQqZpZK88630Hr2lg5bIm0XUCcmTIPZ2aRBLRVJO6eO1X+CvNoX2hHB0mwgPc6X
-	AeQvgt/UMxYpZC5olTj2oeBvXgyow6f4izQD0eySD
-X-Received: by 2002:a05:6512:a8e:b0:5c5:6811:a1f6 with SMTP id
- 2adb3069b0e04-5c56811a6b6mr1008015e87.65.1797609763804; Fri, 18 Dec 2026
- 08:02:43 -0800 (PST)
+	s=k20260515; t=1797609793;
+	bh=PBSbCVuA4nbmSU6uj1yZ/ZvnBn34dnMTEvkNAgEJR1U=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References;
+	b=P6vGGqctbPlyswviGNOJpKQJsj3laqJEoYgKk/sZNvzYYwqT8rVq4uxkpit9nY+Nu
+	 m44qNcrsFz/MvWl5k6eVgeIG1zuy/XEmiTrfctFb0uQYgQMW+eR+FzVKP4FBh7gC0E
+	 xpI0Bmotx/A+G2hGjulUHWG9TKxjGUlsEjwZfDfCzp0PVa2ap0eOE7CGyJBEcwAMTY
+	 qkv8tiOJFE0xV0EtaNSZQaQYIcPLdlQDd7wjyxS5pCvIX1PjMylADk0d9mMYB5ozkW
+	 8HWlLnS/Ui+BnVdPaoAy3SlFXSE3GoGPwKneCNeuf/q6SlfXlD7hN9SmybEZ6Z9/R/
+	 jXjMo1Y7qdhBg==
+Date: Fri, 18 Dec 2026 08:03:13 -0800
+From: Kees Cook <kees@kernel.org>
+To: James Bottomley <James.Bottomley@HansenPartnership.com>
+CC: Willy Tarreau <w@1wt.eu>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_docs=3A_security-bugs=3A_ask?=
+ =?US-ASCII?Q?_for_a_fix_up_front_for_AI-found_bugs?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
+References: <20261217050604.i.756-kees@kernel.org> <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
+Message-ID: <7E2565B4-7F58-454D-8A6A-A23D2AD05E9D@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,97 +64,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io> <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Fri, 18 Dec 2026 08:02:31 -0800
-X-Gmail-Original-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-X-Gm-Features: Aa3M54rW2m-GM60baJ9ZjOCP6U_UbPelvRgKeDzdq1zcK1RnGaJ7DuEECk-WvU4
-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
-Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
-	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 7:13=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote:
->
-> A task that passes a file to another one can't say what it's for.  The
-> other task can open the file again with a different mode, change its
-> flags, do any ioctl, change the inode or connect a socket to something
-> else.
->
-> Add seals for this.  They're in struct file, so they apply to everybody
-> who has the file, and nothing removes them.  fcntl(fd, F_OFD_ADD_SEALS,
-> seals) adds seals to an open file, and F_OFD_GET_SEALS returns them.
->
-> The next patch lets openat2() open a file that has its seals from the
-> start.  That's the better way, because nobody else can be using the file
-> yet.  But some files have to be set up before you can seal them.  You hav=
-e
-> to bind a listening socket, and do TUNSETIFF on /dev/net/tun, and the
-> seals forbid both.  After that it's too late for openat2(), because you
-> can't open a socket again, and if you open /dev/net/tun again you get a
-> different one.
+On Thu, Dec 17, 2026 at 08:12:40AM -0500, James Bottomley wrote:
+> I'd suggest it be updated to
+>=20
+> If you did not use AI to find the issue and are unsure whether it
+> qualifies, err on the side of reporting privately=2E  The security team
+> would rather triage a borderline report than miss a real vulnerability=
+=2E
+> Reporting ordinary or AI discovered bugs to the security list however
+> =2E=2E=2E=2E
 
-I like this a lot better.
+Yeah, I was struggling with how to make changes there and decided to
+leave it as-is in v1 since it was kind of a separate issue=2E My main
+goal was to get the "send a fix" part well specified=2E
 
->
-> So fcntl() is only for those: sockets, character devices, and anonymous
-> files like an eventfd, which you can't open at all.  For all others it
-> fails with EOPNOTSUPP.
+But, yes, I'll update this for v2=2E
 
-Why are chardevs on this list?
+Thanks!
 
->
-> Only the program that opened the file can add seals, or somebody who has
-> CAP_SYS_ADMIN in the user namespace that it was opened in.  Otherwise a
-> task could use them against the one that it got the file from.  And once
-> the program has dropped privileges it can't anymore, because a child that
-> still has them could be using the same file.  That's if it has another
-> euid or egid, or fewer capabilities than when it opened the file, much
-> like commit_creds() decides if a process stays dumpable.
+-Kees
 
-I still find this to be rather strange set of rules.
-
-How close to something fully workable can we achieve by instead
-requiring FILE_REF_ONEREF?  That excludes io_uring using the file, and
-it excludes a task that does not share the file table using the file,
-but it does not exclude:
-
-- another task sharing the file table getting file after we check
-- another task using pidfd_getfd
-
-But maybe those two don't matter -- conceptually, they approximately
-either observe the file seals before the operation or after, and in
-the latter case they could just as easily have observed an entirely
-new OFD.
-
-So I propose one of these three alternatives:
-
-1. Instead of the capability / cred check, require that there be only
-one reference to the file.
-
-2. Instead of sealing in place, remove the file from the file table,
-then confirm that there is only one reference, then seal it, then add
-it back (and return the new fd, since it might change).
-
-3. Reword the file ref mechanism to allow genuinely acquiring
-exclusive access.  Probably not worth the complication.
-
---Andy
+--=20
+Kees Cook
