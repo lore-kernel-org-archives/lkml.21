@@ -1,111 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602528;
-	b=Rya/YMyAGsmsIo4vPzlXJ2E9cgkqy3hz1R94yxGCorsgFQvJvTcJ8EbnJ9BFVOk6w/1o
-	 xRUa+zpdy4DdjkcJePebS9PGfMv5xvFS4N4h2meJYgdNg0iKvXoMJk4pxRzXXK44+h7Br
-	 VRZn2BFmShiKbNxS0yS7DRwOJCgi2N5swKrDiutELBvmFwMkip8Rsw+8z2nI7nKXHeV16
-	 xkAQCZM6mJQQ3oY+qbdB1mlVkw5/XEkRTv7wlvgMb8WHnS83Sinx9dmbiwLkSgbqw+EH/
-	 +fHJKbBIWhg2/GMxJnbJm9mTF91oNm4eWzsbw00S2zgBibqoGq7Az95okdxkGCOn85Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602528;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=;
-	b=4lLPyOf0EnJEL53GT0Y58OXDmHaTge20lnehE/wJwRSHFFlnWL2Y4pHyfA8E2BnogRg9
-	 TB+dSQ2gKAe5pBo+K1YhRHJZMD7VkWmK+3zNbHVEymcvleC1VllRM8KlH76JlnhZBc8eu
-	 0X7S+aJjtmqetIT8HfaPBy0F5hyZpzF6K6Fynxh8l24fVvELX3QyId7aaU/DIJPkaJnT4
-	 qJtzmJHDgPGCuegpFkxEQnkbOX5s2pBX4Pe0USJH4hVzs78dU+728tiAkUePwuKKhX3GO
-	 T6WlwGP1OvgKeGwrgyvp0RhI3XcNlIoXgyU5dOc7aFlIGNhSqW9i5eqPoOTFLM78blw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797602653;
+	b=Pu5Ip2mmA04vDAw1nLKW20Ar+w1NOAFKqvViZZxpdjbgrO+qAttl6Gwsj1jAtO+cA0Vt
+	 8e5ibCgOCG5/v25IQ5qPqg08TC14rZeRXPPWkNz/ICf2tCc8PuFxXcdYXD9v9F8e951Fe
+	 JgTLficUS7v65rQ+DjtJmp3xAisAzZ+OAC4oeOdBUwFyGDOQywMq+Ir4Q6GgaLCwz2S4s
+	 LECZaad5TfWVqE2rbHTn/4oXsQB862lZ3hQBXsp4YJDoz4JL7vw938GHNGI7vdO+IV2t8
+	 1XXwCPRI1i6eMQNQ0f2Uq6EDW2RIyzCoUjIhxvUa4GoFcoiCaZDVkeUOJFkONMVTncg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602653;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KYqByjsv5ZTE26laebnT8tpRmMao1Kpx2tTf+YweP7Y=;
+	b=BSX4mHCEG+TVu79nC2nsypRV0gc7/qwpiSPPtMjxIqmZBTIqzlg5FwsUro0Rl1jS9Pcs
+	 r+wiDGssH+wQ7oDtR/2SECg7xa7/V8jov//CNJndyFpOv0PvssPED1MZxMZhNHGFdnVS2
+	 WghjTL+mWAd8FxrHyBaAjqq3PJ7za0aQ5Rc0llOCZdCUjt690OzBuT18HbFY+QKxOOPdc
+	 Gv4nlUHBvpIQ/4v/oc0SNX+NIBpeRgz9t96qmpvmBY9+eeqrKOfjQeetHBiFj+E+EgyTu
+	 A196FA5hv6npkzFnGf/C8g/eW4dtS6hUqmtyL1q1Jx/aDSET3q9flv5TrWJXGYATBqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=X+QvnZnq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.31
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011031.outbound.protection.outlook.com [40.107.208.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8B6606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:02:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8B6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBA5606A32D;
+	Fri, 18 Dec 2026 14:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBA5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id D37331380114
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:02:05 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:02:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797602516;
-	 x=1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=
-	jQzLNXF4PRgjzHosvN9h3XdE//8NrBvIDCTMOOSKCIP5YBJ0+EcrxPqqMRKB6KKP
-	TUH6TCFVgGbET9sU7Kzxh9coN0gBrz3IbiweFYyaDecVZ6oR3fn0JLkK1PXzwYQP
-	o+fPEtQOP/FCq2SpKeI2uPK505GENATd7Nf0wAeQfL5oNQXePynYpLToP3D3asBJ
-	fPe6XjvGQaZs2MToNJyG/ktUhVkg58phlV+af6USbPgsQcu8cQnmAmF/YNdcWJwW
-	GTgU//Lwl+ocx2PRd6koJhv+XCgIqjGwIDY/EGEImwuigyqeSXH5DjwoD1TuKc9i
-	p7HDLpNZ0D6GhiMm01lg9w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797602516; x=
-	1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=m
-	w9wgfGmtdrOHB75A8UrY/oUkx49x+qgNpK0BRkyGXyY6Z8mUs6xlFUW0OGt25BTq
-	aRBR9MTQQZS72VGREY9SqCRAfLFgw1Pta26eEOmFx+gZaWhcobkQQXMyDd0bHFa6
-	rhzbgBEZ3IWRSKIIztHrfztdZfWcmpSFxT937FsyonkUUnmwqFdbq4JfXMt/91N4
-	VyzapMb1mfzPKaY+UjXZP3k02dI7IRerJyu6HUyS1oVCguwjp14LeLQUdpOc9afF
-	6hT/h50qqDSVwjuoln0JCobLzRrOT+8GH1vpEYM49O0wrhZdje5Bx35S+62ribAK
-	ZWepReB1z7lwPtZw4FBkw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797602516; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:YIwCblbc67Q93IJvMIjPhyC3SB0m3pQB3vIRtjivVW9q2mr
-	U88/D7CpiSjnWQXA6mKzS4/ijVUPp968RTw2mXff0EEewB5t4uG0a6vWSLqrpU0z
-	qTplcTVeYIas9ACMHUktIonKuts84cpIRqktUzVefapK+XFOEMSb1K2blWQUjPEY
-	rdOT2n97ikxEunEIb4xXf2ZhCWYNZED4Sxxcf9l+mnHsJxa4murI65yy6ldb/bz7
-	Zm2LxEhIYXUKgySaQ/HDIwcMyobd9Dam76NjAk7OfVv6NORRAzD6xJ2XIv6iw/kL
-	x6/CY3hdN2XjdVUKdcq+aXpUYeRFvN9gWRyfmRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iPD6ZSek1GDK7D+Lm+7p5e/z+wSfzBz8e4O0pDEVgX4=:V06k8kCrceWeW0w7EO87I+sPh+lXNPR1h9m1eZc8M5E=;
-X-ME-Sender: <xms:zjwla964AKYZXgdqM7qLHio5DiV95tUMNma4CNQZSDhvbbIQRs8XsA>
-    <xme:zjwla1v-nCBzCqIznkM1uhzfDsOiRAsV5VwVNJoq0I8Jvadyc1XCGDIbYpStpBlkS
-    ZWjD7dtIuBNIk3a0eAzW3AszkA0qhBm_gbQHL4syLl1LHFL3ZdL>
-X-ME-Proxy-Cause: dmFkZTEmWucOoLXmn7LkGrMbLF/6cDCmoMWP6MarH+ktT87rH7zS/uJgjwnyys9TawbsX0
-    lnL3g/zoEEfBpOHwO02pDQtgou1XlCjD2oXBLfdPycrLWSDk6Kh1ATSHqd4hPZ6fmfHrhQ
-    9tiunZ9HAoXQ4rHgFoaQga69HSuiCfLNVGjTVQFH26vs43e05gNuJh6ECDdCY/6d6tYQVI
-    vsk8nsBiWFeT2qjar4l+T4fJlrIyZFdkzo7mcw5jSqgy60HeTo+xjhek5HBHUhDjyMeXev
-    pOouQ6ktvJRYqE0S1T4PQGf3xNntBvcSaG9cWFfGnBEyiylD4LnOb2c1xwW8eI2asdsphG
-    kzhUCbay2cMlKfNtBWfwQjItyXhSHDPzP7CjMwWEuoiEOnoKBAOLSG/o6fRaJXVQE6iM6+
-    rLNYACHAPqOKVKRiPQHG+bzD/FSA+iHgJz415LeWK8Lb/tQ+sQtTMqCUWs9CeZzxgRNcR2
-    KQfcXPQ4hyz6Rno2bFIEj8/4Zx++Al6lTrC9cCOEsLT/aDYi7I8QdsqV2k4uy9mdOEO9xc
-    KM3tNoxh1mBOcrQKGFYabRENyCO1VdHoIa4DZkf6x53RZyGsRzZQQXJpj5EYuoYKxebFff
-    hTy3qUKTUaUXDQvDCOZU5G7qj1Xc24nrwr2XxVhD7XFmSjDDroV0GTG5EITg
-X-ME-Proxy: <xmx:0Twla_p70rtfK8dlkAGGIKLdozVieNNyThXW1Ik6Nj7VYxtUE1Fq9w>
-    <xmx:0Twla6Es5kXcH9Vzbi61--9Qq2a60ShXEaIk9DmBP-0t0fl0HittlA>
-    <xmx:0TwlaxrqQyZXWceq2YLIHn0kIA2IFl7BSbFb9axaW0UWihbFI6wq5w>
-    <xmx:0Twlaw1gbsG2hsJdIHShaQYgNZRKpT4jCAW5YUc1ee1Op1iLbmSBOw>
-    <xmx:1DwlaxFSJVbsDxETmhypZmL8y_1TgNFa7v-vJKBXUSVNksbtI0nRE7IL>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 66616F8009C; Fri, 18 Dec 2026 09:01:50 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=X+QvnZnq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=obpVh4LuBOR3vH/FJjYVPUSVb0IHu4xdSYSUmRunalqKmld2+3EHDQjJxHQh3E1n5LEMXrnXwsIbjV9pDilExxoZRMDvL2Ssd1s9BrnvkdQ4WJdIRNIGugwfuk1PxAvEOlssuhFGVLY3jaIzqMifPc6GhPWESgIY14lSmE+HWF0pJKFpTqefEd6W21wVWAcV1oZiosZRjeLo7oDy3jv/wN2pUPq3Z0j/nZr+25mCXOYR0SSsHRS1lFBR9ZWkrMMmb7vLK58CV9k63gEFw0VkI40yL++CdgExm51VmVSxcSpOqld9AxSY1K5oKfTlWQNQ4IwTDsk/g33PrhkP6quaTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KYqByjsv5ZTE26laebnT8tpRmMao1Kpx2tTf+YweP7Y=;
+ b=p6TVuMMeyWippWanpipLijm5g9+GFk6s23e9q3f4qtqx/G2P+SyR3JzMGV8u2PORO2IbfUP1xaOE8+gHpofFcRmuxKbtjT9OV1aiKYyMzOyF86M9YQGkS//00yQKKDkekidJ4qjPgdubWahJzpV+8aw7wcTsb+dm7zW+BZ1M0iDiLFJIanAFnmQAdupF/8aVgwLAfGUYMfA8OJo8xaTYNraH/Yr0/PcrNstR62LB7KbcLowBSu4QWxACZDtOeGcmwEPUTdZYrlFj0o2UEubBqHMldtRBmA84pFV9et0Hi5kOahmSN6OS1phttNLvOfpGTm4jvZEVT5+qr7zOSe+BFA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KYqByjsv5ZTE26laebnT8tpRmMao1Kpx2tTf+YweP7Y=;
+ b=X+QvnZnq8Ztlq6SCGLHDTSwB9x+OJR7Hp6J0hnTrF4L14xchff2RrPcyMYlO6sr1C4m1qCF01gCmKohnCnCNQ5Z52Qrk4IYd288W1m2Vkk1cJDx0Ywb866+eXI+KhntDVrdStN9KMZtmU0R651EDK53eaM2duK25+DqPGumoDK8=
+Received: from DM6PR04CA0027.namprd04.prod.outlook.com (2603:10b6:5:334::32)
+ by CH1PR12MB9600.namprd12.prod.outlook.com (2603:10b6:610:2ae::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
+ 2026 14:04:06 +0000
+Received: from DS2PEPF00006E21.namprd05.prod.outlook.com
+ (2603:10b6:5:334:cafe::2a) by DM6PR04CA0027.outlook.office365.com
+ (2603:10b6:5:334::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 14:04:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ DS2PEPF00006E21.mail.protection.outlook.com (10.167.23.214) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 14:04:05 +0000
+Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 08:04:04 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
+ (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
+ 2026 06:04:04 -0800
+Received: from sof-build.amd.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 08:04:00 -0600
+From: <sravisar@amd.com>
+To: <broonie@kernel.org>
+CC: <alsa-devel@alsa-project.org>, <lgirdwood@gmail.com>, <perex@perex.cz>,
+	<tiwai@suse.com>, <yung-chuan.liao@linux.intel.com>,
+	<Basavaraj.Hiregoudar@amd.com>, <Sunil-kumar.Dommati@amd.com>,
+	<venkataprasad.potturu@amd.com>, <Syed.SabaKareem@amd.com>,
+	<Mario.Limonciello@amd.com>, <Richard.Gong@amd.com>,
+	<Vijendar.Mukunda@amd.com>, <linux-sound@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <sound-open-firmware@alsa-project.org>, "Siva
+ Subramanian Ravi Saravanan" <sravisar@amd.com>
+Subject: [PATCH v3 0/2] ASoC: amd: add RT721 SoundWire support
+Date: Fri, 18 Dec 2026 19:33:45 +0530
+Message-ID: <20261218140359.828020-1-sravisar@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,77 +117,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AFdIBjG3OH4F
-Date: Fri, 18 Dec 2026 15:01:30 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
-Cc: "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Conor Dooley" <conor+dt@kernel.org>, "Hai Pham" <hai.pham.ud@renesas.com>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Magnus Damm" <magnus.damm@gmail.com>,
- "Manivannan Sadhasivam" <mani@kernel.org>,
- "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Phong Hoang" <phong.hoang.wz@renesas.com>, "Rob Herring" <robh@kernel.org>,
- "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
- "Thanh Quan" <thanh.quan.xn@renesas.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
- "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-Message-Id: <a45c6f8b-ca23-468b-9053-9c6a9ae8138c@app.fastmail.com>
-In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
-References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
- <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
-Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY
- driver for R-Car X5H
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E21:EE_|CH1PR12MB9600:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3dc8d464-449e-4bd9-26c6-08df5d0fc6dd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|11063799006|18002099003|261009223027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	DBMJQXjm4s64e2poNVdtOlGvk2cvKs93L65UUI7VbdeUdQCV4ZvMLw7YNoapuQ6edYqgdi00U+Zf3twPBgJLZ++UDvQkMGcihdaM75ZlUW4Di5ZmPD28wm4r59FlS2BL+RgVMxpgotnlTnEJYo7Y4qVhTB6PDa3aPpzbZodph7RyjLzHXI8D+JjOLBCOFOYx9tz9ir1u7XyaXjaOSmi9Xan9WY2FqtzZwzAp/lDAyVdjflRkQS0ZaQnSAuodR/d7QP0ji8vApLsaPwTJCSkYvH6U7AH6KjRQB2+A6gIQxpH5iaX7c2WAOA+EbRvs1nZvmIx4vLcsMC4+JVX4UJmsbC8bdp/vHX0LTDaewNOwSEOYP4I8UR1LNlhd4fDK83SNE+ra8u3Zk2kIw43IJ/earEWVDIhXi6wNBhYuDFLiU1RdcCDzOAh43pC17NWC2oav133B01fZlsBGGhppT7TplcKpqunph8aQl+t2Gs4RIuSd7Bf3hNNKJ7Odpolq8ieuKZpOr78FAEh3HnNYAqt8lfUCsoxEw/t2YEPsHQe8jrb8IU/3qOKdoT8YhRfhSO9GIcVpV2YEv9j91PU4jE65cSpUXfJbieC5/lseGiQNEUt4kuv7Ggx4dltmd6+pJhZZr2sbH+cUB+Yuk36RI6MAjtsm9uI60h2PooEXEc27cZM+fgUo9TmirI+lcQjOjmbI7GGe8xKmBXjnzufLzXQ8mg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(18002099003)(261009223027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	nHNHqZzHoxF9c5MOgme2QcdBinXlvsRVIzHJrxY3ecMvdlODtk5KTypZC0g+lkTQIlQFW0ptX7zs2Ahw3u40yspDMIDsrvSNgEEWKv9blNWjAmOSbBduOtVutrbI6NCbgvaIlBhcD+KNtxT4AQZDaH2Jk6wDoKbZYtuXVRTyIkPxpMZZvNPDMRyXqo/ufUA82zmPx6vNC/ENEVvfvOV0AXVzxOL/fCwM2CgySE+Q8u493L3zBwUeHr/EdGSu2xzCV7oc3mn8FbZ/0DFUsdAX8B7dRYm/RZViX3z2Ysw8clI5F8yo0SW0SUED7haDVP5GHANiyu0096xLQaVIo1x7oT5mVQn1KslDP9/3bL2RVbUgPOh1zulJP2Sy4Q8BCXAhJi/NTzjIrQOoy+H2aVDbLye2vT8oiR3eua/YxXJILWzALsuXLIVsM0+kRdLff4cm
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:04:05.1425
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3dc8d464-449e-4bd9-26c6-08df5d0fc6dd
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS2PEPF00006E21.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9600
 
-Hi Marek,
+From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
 
-On Tue, Dec 15, 2026, at 19:46, Marek Vasut wrote:
-> Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
-> This is a multiplexing PHY block with inputs from five IPs, and outputs
-> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
-> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+This series adds RT721 SDCA codec support for AMD ACP SoundWire
+machine drivers.
 
-Ethernet
+Patch 1 adds an ACP6.3 machine entry for platforms with a single RT721
+codec on SoundWire link 0.
+Patch 2 selects the RT721 codec driver for the SOF SoundWire machine.
 
-> The inputs can be multiplexed to the four IO blocks as needed.
->
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Changes since v2:
+- Keep the codec select list sorted by part number.
 
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+Changes since v1:
+- Patch 1: select the RT721 codec driver for the legacy SoundWire
+  machine driver so it is built.
+- Add patch 2 to select the RT721 codec driver for the SOF SoundWire
+  machine driver.
 
-> +  renesas,phy-type:
-> +    description: PHY multiplexing configuration for each PHY within 
-> the MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      items:
-> +        - description: PHY mode (PCIe, USB, Ethernet)
+Siva Subramanian Ravi Saravanan (2):
+  ASoC: amd: acp63: add RT721 SoundWire machine
+  ASoC: amd: acp: select RT721 SDCA codec for SOF SoundWire machine
 
-s/USB/USB3/, ... from <dt-bindings/phy/phy.h>.
+ sound/soc/amd/acp/Kconfig                |  2 ++
+ sound/soc/amd/acp/amd-acp63-acpi-match.c | 44 ++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
-> +          enum: [2, 4, 7]
-> +        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet 0..3)
+-- 
+2.43.0
 
-s/USB/USB3/
-
-> +          minimum: 0
-> +          maximum: 3
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
