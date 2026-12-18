@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596910;
-	b=RIK/eRxL87/vRXmQsYwMLqsnj7Ej2xFOhcOI9/VxsjLHlb7K5uqC3z9zsB6rcEBi6EwY
-	 jZ5xdfKzYmmksfXws2FcuMjJQiXIgk5bEVHViVAJylGYPYDz8f6gI6UK0AupsG5qCUNlG
-	 NxZDUV5iHk6xvaXWptt9MndzRWeyWIMpVWVqHesjgJTvI8Q+WeZcJutDDTvx1S+S++dNl
-	 otlh1TIuTSvErNDq2sjIg5k88qm08aY3VG5u7NafwGDwJdS/NhAIjCsJ9A2E1FTvL9CAj
-	 XoW8FdnLU4osiz1hapLFMqq1AAN0jDgRf0cUDh8dDHp1n/HIiXEcWXbn3EJTLMb57Eg==
+	t=1797597126;
+	b=psVcH/7lkDsrS3PV6TbIXBtZwMHSMeKXmHng2NDAUolOeU4jklSZWV3lH+DunuE6agP5
+	 vAoKldZQ37V5SHeHJhVgLSTrAobCOCFRxMk/dHPsThfbxcT3OeO9zUZmIerm+6yRJhPsU
+	 pANadQ1VzPLrl1GvzMJ9r1rP9ncAqsH3J4tyep1QBORjnYJgrV15uXXWFfxfHD3kIhPZL
+	 bGn2PdH1tFiUbBHsYfRUKg4GAWLFvymv4eNG0lSG9R/csXyWf1ErK8UvDipinfWqh1MdG
+	 UMnKFleVeoU10YyG/BqOf1Qb+ozbmh71D9dWQv+tJrjHu3L9e5i2lMIypeqgrwa441A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596910;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=1StikpZJ3KGIZ70dduBrsMSgAtd96I6ni+e+zAXBvdk=;
-	b=oFOqk9cgVYL4VgeV+V81euATpM/p8J39fAmUKP1sC8gWlt16h6BcvAkD+W1FyrTYQ/0G
-	 gOQeX/C4ibwDPijouuEUtgSbWFNlngoh3jLqk3vTlY+y7eGCvU0FwiG1wneFghVxIlv8e
-	 D6lL9+2Dozi80f00MV8wJhIKCeExUb6AJqvRCcnwE3GpCf/t6ZtQnc+EFVEHft03/1qJF
-	 fG7tR+ES+z81rk5lHAOnxS9tfBT00a+V3EXCWw2gD1b4eBx49MvsdkVr/1CMX6ahOAYXl
-	 QvoxpXmXA5J9Rvtzh0ZBbpGUEfmdkzyBLhqWMvfiteZcpxtAQcI1fJjwZS74OzZ80dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597126;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=S8xxva4ThpC2oCA53EXJgyB2wQoeT9mq5ot1WPwLUys=;
+	b=GL6ZVd0od+tU3XfNnB1Qz8pTjRbFab7wcNI2j0RR4+X16Uk4Btliak7nrJR0QuMSn7Eg
+	 WhUpuVuvuyqJCL5ZylmQRqvY+U07cSHFKA3zeyCPNzQBUrX7RgniLE7b8CotfJ/UN3Wo/
+	 qHX19A55W+jaOkhjXyxkX/r/wwhkUPJ5K0WtLfCMitLBWp+wwXfgeER+mxI2FPj4vUljG
+	 jOGySQRl1JriRxmjdhO1gK9/a5kFnaCQhhoajdqiXyCJotL4BlHN9AEGm7dTWYqUyMLRo
+	 L9zPUaj2aKEkin3ah+nyEO7Hy42UCkwE418JHuf3NC5ZezzM0Nl8IaOMZWFTmED6bsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZuL8LY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=MJC90aRe;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569CE606AF68;
-	Fri, 18 Dec 2026 12:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104A4606AACD;
+	Fri, 18 Dec 2026 12:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 104A4606AACD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZuL8LY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD9C1F000DD;
-	Fri, 18 Dec 2026 12:28:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596910;
-	bh=1StikpZJ3KGIZ70dduBrsMSgAtd96I6ni+e+zAXBvdk=;
-	h=From:Date:Subject:To:Cc;
-	b=DkZuL8LYskMrtF9j0EO4+SpMJ9OnGF1voFGE2UpIiUK+5pVkb4HpYb5XpXI9IJ4Q7
-	 T1hbRUhzteC5sRmIG2MIGMbua3BLdIRTOz7K+GMsFNhOkyTldRv3/0N3LQXUZX4N1c
-	 9iudMfBQ/VqkQZakq4+X+PrHoplZa3R8yEaLKO8G/vgGkIAXiAFAU0cKuNq4KF1iSC
-	 lTEsjfYs7WmPkJbV+Zr1lFZoR2XmzH02bxq7klPoVGw+bhBYif4R6ZKMOFenJiw0l4
-	 5MKBzwXrG7jhw88XEBseEPoQ+Irce7oWjaNk9YvqUy13RIgBCxvkPzjbYFlx2FhwzH
-	 SZ/FL3Jzs2NVQ==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Fri, 18 Dec 2026 13:28:24 +0100
-Subject: [PATCH v3] usb: musb: shut down USB PHY before platform exit in
- musb_remove()
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=MJC90aRe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797597230;
+	bh=S8xxva4ThpC2oCA53EXJgyB2wQoeT9mq5ot1WPwLUys=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=MJC90aResyDSuwTj9NWp7I1WMBxIv/SsgDkj0c5LJoKXKaZ6JdxSKTkbfBxB+mRe7
+	 6IcBSWWAmtqc6OicfSWIf5KHmUHg0ml8hP7y4lrtDmyTKlEWcWx3RsVSPds29rtDv5
+	 HlDcXHWVUSQ3U4u4FvFWBm2arV6gbRBN1MHr81iwJWRqPtJKM12/um9PekRJMXc0kX
+	 rOJ4l9OG9xCkZfVPdDp6E7yTwnjOiW17ReD9qYIW533vxxttJ7k1wL1k/QehefYIfB
+	 fXTvfAprIJr5ZEbyYQePrrAOLrY3h6I/yXWezcTFZQI34muisxuCjfdMX/wjcUpLLL
+	 qUAbyfKRuejTg==
+Date: Fri, 18 Dec 2026 20:31:25 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+Message-ID: <ayUnnesj7fqnn0G_@cix>
+References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+ <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
+ <ayUf6gUYQ3f6jLoq@e142607>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,81 +68,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-usb-uaf-fix-v3-1-020a7993d4a8@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAOcmJWsC/23Oyw6CMBAF0F8hXVvTByC68j8Mi7ZMoT6omUKjI
- fy7BTeYuLyTmTN3IgHQQSCnbCII0QXn+xTkLiOmU30L1DUpE8FEyblgdAyajspS617U2txoKE3
- OWUHSxRMhjVftUn9zGPUVzLAQy4ZF/6BDh6A2Kjv8qJFTTrWSsqyODTNKnm+APdz3HtvF6FwYP
- L7XylEsv/63iyI5xkijhZKVaoqtU8/z/AFZnuok/QAAAA==
-X-Change-ID: 20261120-usb-uaf-fix-ff4cbe6c4105
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>, 
- Felipe Balbi <balbi@ti.com>, Johan Hovold <johan@kernel.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797596908; l=2129;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=7AG7ysoH0Pv0uxwB8DtZEp9UNIPByNj6oUSnuNlQpiI=;
- b=HONi7w1sJVstjo7WB28brz8Crh/6/TxPfOgQ9Cppu00S1YLdGjhNZWHIM1wqdT22NmgijTrgL
- Bbo3naKxAXXDSik/ni+lLc53qT4fj7jljTPX+NQB0MWpQLTi5UmBjS5
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayUf6gUYQ3f6jLoq@e142607>
 
-Currently in musb_remove(), musb_platform_exit() can drop the PHY refcount
-before usb_phy_shutdown() is called. While this could lead to a
-use-after-free if the PHY driver is concurrently unbound while removing
-the controller, it is unlikely to be a real issue in practice.
+Hi Liviu,
 
-Still, reorder the function so that usb_phy_shutdown() is called before
-musb_platform_exit(), the same way as musb_init_controller() does in the
-error path.
+On 2026-12-18 11:58:34 +0000, Liviu Dudau wrote:
+> On Fri, Dec 18, 2026 at 07:32:45PM +0800, Cunyuan Liu wrote:
+> > Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
+> > external reset and GPU power domain.
+> > 
+> > Keep the node disabled in the SoC file and enable it on Orion O6.
+> > 
+> > Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+> 
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+> 
+> Do you want me to include the patch if I push the rest of the series
+> via drm-misc-next?
+>
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d180c2b9-0006-4638-a22b-13df8c201235
-Fixes: 39cee200c23e ("usb: musb: core: call init and shutdown for the usb phy")
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
----
-Changes in v3:
-- Change commit title
-- Reword commit as it is unlikely this could be an issue in practice
-  (still, good hardening, thanks Johan)
-- Link to v2: https://patch.msgid.link/20261120-usb-uaf-fix-v2-1-cc3cb2a38ad5@kernel.org
+Yes, please include patch 5 and push the whole series via drm-misc-next.
 
-Changes in v2:
-- Rebased on usb-linus branch
-- Link to v1: https://lore.kernel.org/linux-usb/20261107-usb-uaf-fix-v1-1-ba33689d0ca3@kernel.org
----
- drivers/usb/musb/musb_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/usb/musb/musb_core.c b/drivers/usb/musb/musb_core.c
-index eb29ae47697c..1715ff1dd424 100644
---- a/drivers/usb/musb/musb_core.c
-+++ b/drivers/usb/musb/musb_core.c
-@@ -2651,6 +2651,7 @@ static void musb_remove(struct platform_device *pdev)
- 	cancel_delayed_work_sync(&musb->finish_resume_work);
- 	cancel_delayed_work_sync(&musb->deassert_reset_work);
- 
-+	usb_phy_shutdown(musb->xceiv);
- 	musb_platform_exit(musb);
- 
- 	pm_runtime_dont_use_autosuspend(musb->controller);
-@@ -2659,7 +2660,6 @@ static void musb_remove(struct platform_device *pdev)
- 	musb_phy_callback = NULL;
- 	if (musb->dma_controller)
- 		musb_dma_controller_destroy(musb->dma_controller);
--	usb_phy_shutdown(musb->xceiv);
- 	musb_free(musb);
- 	device_init_wakeup(dev, 0);
- }
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261120-usb-uaf-fix-ff4cbe6c4105
+Thanks a lot for reviewing the whole series.
 
 Best regards,
---  
-Joshua Crofts <crofts@kernel.org>
-
+Cunyuan
