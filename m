@@ -1,124 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595111;
-	b=SEw5R3xXPQvOSpSFtkQvliojzA9chU/gRTlSAyoyd422ry7m8sBEW2xVsspX6V4SU1b4
-	 u9BE3h7yWeqfprbgJTv4zJ4WsWWNnokwIVDlnHa7qfoiijG4oQ6aER8u4/J9PFtpB00Pa
-	 Z8+xoFyAKFDY8j8Xya7VTc1ZM+/Un5DvtGzdIslD85WFdfH48MtR7TKZWrCdODPrQcCX/
-	 4c4sTsbQcOtFn0g0OBFDBziR4i2tIHG8X/UoOU2gS/eOsw7rgEW2MERJk4RF5sdpBuMvy
-	 +Rfd38hhoA67IYx+IeeLQ++zuE1wHj9uGZq35aBv4gY/CsuOKBDjEUvfpXmJIRkQ5xg==
+	t=1797595136;
+	b=CqRUSwi6ovVSh0DuNBbO2mtGOtafkzJapVf7U/2vcO/bWuAgQO/hyETjCY3k75xtyCgF
+	 QqMGv9Pi2SuuLIwY94S29ivI6WuGFxIS69b6W/Ym2+f7YYUiqYjC7cxmAAiA4yy2LtK1g
+	 H3jML+WrFBra3817CFHf0O4HpG8Vp4PsMspzab/EGqQFytFNm4yKzdRUQEHbB/lDQWOyT
+	 dVnXPO624cdo2l/hJgW6WupwUXE9z6CEKucXJM8ci1ItUpFAnVLF+pJNV7BhsS9ltlCWw
+	 6+BcXnEMd73zhKUcmGG4uoaWt1fho2ac06nadjjYqd9FCuHiap9PJFHa+BRtLjr1dZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595111;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LC8XQOjbC3HUw2y/Sw5R1F6lDoUVcy+OQ0qiQe/SKC0=;
-	b=D8+UzEyD6ahDZcDlF17faxihH4qj1IQeo62/XICM10VJBhdz4EwQWAyUpNApPKJMAptx
-	 sraxNKqc5rd0GgmM/HS/WF+1yUv0yLs4QOMbtZtHwb+wkdlvLGAJNt6Vq3hV009hW8wUq
-	 1wutiI2f4CX7eN38LNwnBLcwRlfdORPd/Ocgb4m+GRSu4E8k3hGfwWGlOiWitkaLPk4Q/
-	 g2lcJ7vjMsV4vnNjHKsqnz9rr/qC8ecr1SU/izswBWk4ozu3VRs5UGYaPATWOOil8RPCA
-	 e+/d4kldPIrzQMzj936tq1WjZ4bkvcD0IyVK0Kd4/IZSfxUUEqoDhB8vkWa2Ii1vVZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595136;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=UCAyYn6Ia22vN+mqwwevqm88xuZs6AkPCNa7YOEAgnE=;
+	b=YMSzv09ITQC4vstdZijIuQHTMBqPGDAbkOc2KRY+QgJR7lRVkqDh8m5X4mP2R8dmTfGj
+	 NMK8lNSKAB7j3QNEBTs0mjTVDB0xMp/sGRw+EFE3Y91h6dqN03gcywq93w93VtCDmVIv3
+	 fQsR241SrPQPrSHfHG0WYTCAlAB5eyoe/Hc9/4LvKXslbRSIIEdWbYz/S0kXA+zY7d25u
+	 kNS6dzI9m4InBguQLTknXBHnYeYBVCDFTUV6GwNMUsEF8+Ja3XVtLRg/wsoBdU/bh6vuR
+	 cHyT6rqsqjGt4ekBgVaRAAuKrLZiCQOqQj13+vtGITIemY0euLIj9Llkjn+GkEmOXNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DNi07IoE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DlEGswar;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925EB606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 925EB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jJVimPP4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE110606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE110606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DNi07IoE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DlEGswar
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfs772436753
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=LC8XQOjbC3HUw2y/Sw5R1F6l
-	DoUVcy+OQ0qiQe/SKC0=; b=DNi07IoEhi7L7r+G2/rMQxb7ZWMMn0tu5gD6BMPx
-	KFJtuWLXjvdA4uknsRPfPiQFYA22X93yIX7t2bjJdPAjwHaCoSTjLDC3S9IAMy9P
-	MjXZkEC7KXQe0FAn7uxh6tqNcyHdxC0V0ho6KTzaUqgUfCk0aiTkMpeLYB041O0A
-	yzWm3EuGIlV/XF3Re3SiNGh7Zc2l0puodwBQN7ViI8/3zAxRtlOwO9YQXALJTEr0
-	9hDKntSP9UYhJrHY2arJSyNAuFW3RPg0g8ducrwfl3WJ93MpiZnL3RKSwKGWN0Uv
-	NZjjgYsbnf3EMaI1FzJrybd1FjFRGZVVmTvIcfNh51bTcg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmt4a2fuj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:29 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-946038e22f5so455347585a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797595109; x=1798199909; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LC8XQOjbC3HUw2y/Sw5R1F6lDoUVcy+OQ0qiQe/SKC0=;
-        b=DlEGswarupTD573T0WQRUzB2sRvxkXWBtn8tV0pd/TD+AH2m7LPkWB7Ckl84jaigK1
-         EdDrhN+YbOzwNLI4MwAZk6JricgmdW5cdtORuamCwh93LEAm50miE8TZwwnuvTdzOo35
-         4rMxOwBryld4dXzd+36z6CzOD09BL/BlYRN8Ifr74Eofmmvck4FRSIO6q+0DyPHSbQez
-         /ynKvZ79HQzdKYJj3zmvwwVXf/Bk4TjtgcSFPOmHrqtx/QEauozYvKb9hSLEiZbjSW0N
-         xiRj316pQhrBnlL6hDLj/w/EeZX1SvrAq0iRUjInlx6cOxUuChKtL5sLKr3UUChHsRb/
-         bSxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595109; x=1798199909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LC8XQOjbC3HUw2y/Sw5R1F6lDoUVcy+OQ0qiQe/SKC0=;
-        b=WFVl5av/l51DThfCatUrs41JVYqsGUQ62Pz4Q/W7K0pMGxcCejboeOWSM57bbo+LeL
-         lLhCyrgqZ+aVa0W33ST8fDcBtKWW11NvmTq/tITTzfZ2PgupcIf+rKElZAENaKx17Bey
-         PjLNXVGoeKHV9j3eKCxJXkCFu6+/ZUExDNLrVwMAHVXkkJKfxdzeJrV7c4fDMEMMnRIN
-         mZVp9ZzKt5kDcYO3nMXqN8K2WwFyHUPxeCj5rCHrOYtwrFLyuVekDrXT+l+AjofyUXI8
-         OX16tgHvY94VYdl+oFvC2FmMcOkH9/MKlHtRoPOSxis8uUdEQtwavbH1BI61VduvPryW
-         OG/A==
-X-Forwarded-Encrypted: i=1; AL+hErHtWfGiCtEFwrjzYoGB9cJUTGon2fKynC1lyLumUq1oJkFZxmXomsyab/lhzB68hJctWAPpxpXRuya1yv0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3eKJFj41eni5CFeDKStkh/5GUTVXYyQo0Zf8TCwOVM5vIGG3q
-	AalCt0jRGJd14Iccc+hNgryextdbJlrhsBtE5vgYx+7y8fxAn/aTXnmQgaFVHhL3NObKT8ghPf8
-	VG5eN+mtl80tcSs4UKpyn6KJfD/mDP17/CPsZo3jhwY8kt+rm5nCxsJ6CorYhupkdOhU=
-X-Gm-Gg: AZFdTZe20/N4gJz8zIiMvVftO0gQrWUUdiZpU8lGkbI6pwagC3frxoaKs5pe5n4peFK
-	TFEYdLrcOFkbHutiZDCpf1nwQKhVwSTAqSCFyG630WiPh+3Bqk0KpiIrcmGXvoPiOcVN2yFAOBT
-	Dt1omtXxsAHWuq7IGNa+knffZnfqX8djdy2RHgRLJq+mXL/qR8ufPhFRod5D6Np/cw6oit8WDBc
-	JTX6AT6+JRBWvg2SscDnZqta+YD4svpvMwccx6raZyXUdhg894lzi6UHTmUfs6YMUUzCsdFY9xM
-	7nBod+MR7kOCgzfnPlC4M+oC/9S/rx9FTbNGCuUaj9f1G233vlrsbclnVpRFI/zoYoOJwfJFwuz
-	aTjOtspaq7scKEDEunsF8WmC8lbmsfeMtjbLSWw5z5vombAu6Lt7ND4uMOy6I9MWY2eHKnRS6EF
-	nnRAKddAeFKEtQJSHvgbqCuvsHCxeY9vGRWNXPw0+GxbPEsxnLklgsDfSsaoM8etddaVmsOC/K
-X-Received: by 2002:a05:620a:c42:b0:944:2e2e:69cc with SMTP id af79cd13be357-94f12b9fbb8mr932609885a.49.1797595108929;
-        Fri, 18 Dec 2026 03:58:28 -0800 (PST)
-X-Received: by 2002:a05:620a:c42:b0:944:2e2e:69cc with SMTP id af79cd13be357-94f12b9fbb8mr932607385a.49.1797595108529;
-        Fri, 18 Dec 2026 03:58:28 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb95f581e7sm10464501fa.9.2026.12.18.03.58.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:58:27 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:58:25 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>,
-        Robert Ijtsma <robertijtsma@gmail.com>, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 08/11] media: iris: boot the firmware without TrustZone
-Message-ID: <7w7bsfi7hkghrnfjksjk5rx6eas2l2xjzt3dehdlagrxpqacfu@niarv5bbdxrh>
-References: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
- <20261218-iris-sc7180-v1-8-2600d5dd35b2@oss.qualcomm.com>
- <b1a6ab31-2cbd-4edf-828e-648c63741e92@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jJVimPP4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 900F316F3
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:58:52 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 09BC63F632
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:58:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797595135; bh=7eTtgnUnnvb/VdYzYyR/3epzB1OGgmBaBKXPvLzChnU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=jJVimPP4kugSFMQs40cEcdjZ+F7MlMLnSy6cV0En2PkdV36x+IltIR7wilth86qoN
+	 8myGPzHQ2qeCZopooHPDPmK01GGFstFMv050gJOBxzNq2bnEah8eK8G055CiEnSmUw
+	 j762AOyXiAkBeCs8FjSE4j25hCuaMPTSxvgVn1J4=
+Date: Fri, 18 Dec 2026 11:58:34 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+Message-ID: <ayUf6gUYQ3f6jLoq@e142607>
+References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+ <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,54 +67,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <b1a6ab31-2cbd-4edf-828e-648c63741e92@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=Kf9HIgYD c=1 sm=1 tr=0 ts=6b251fe5 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=7xvfk6xIyVwDMuB2cygA:9
- a=CjuIK1q_8ugA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfXzR5TYfUVsPWx
- U9VcMSWjh7P7e8+2xD8IbO749sfkhiPYaJXsHBtJEau8LP9yaN8bPI2if6CGFvcDXqICsaZnood
- 0yJbP9Jeg0wkF13a0hn4DCBZTslJQC16971CcT2NDnMLjhmQg3rYf9jrHEl94yVWooMy2U4qCnd
- BgFvf0zlim4riOqMuB63mngUIdIFKLDao+HrOHF2fAYA7RJ6Ln7Q1gl7vYcfaPGj8VS+xe8vwDI
- +MgYWEiMRwCzNkEEwiUTTjCc06RgDcxJQZZInHPbtQpJ+8EAOFM//kDcPGlS5GvV/Q0TjedEgDY
- 6hHK02m0nupxllKFzpbAVzeOADLB1FJXv0axqfbBDRdOQq6y8fbCbBHEChwGMz7orMRAzB86sJi
- +TAZMYt0PSkABBLqBDg2X4zDHuD93fa1/hDjS1rFU7eLr+0YY0j4/+UiL2q8PUAGagRhyLjJQqO
- yYwPMludkKH8KtBW8Kw==
-X-Proofpoint-ORIG-GUID: 5JiBMefKMZ3G4-fkr22xZW1n79mqOQc4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NyBTYWx0ZWRfXx6QpAqJ259P2
- vtgg3j/D62BrG6irqZ2mP9hGrXoiabYmLVC1i9J1/pR/S12UD3M0E6ApkIpJeumODbCpd8CJBW5
- hRJjaaNBVkZthRxIddX5w29Vc08RHkQ=
-X-Proofpoint-GUID: 5JiBMefKMZ3G4-fkr22xZW1n79mqOQc4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180047
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 
-On Fri, Dec 18, 2026 at 12:35:11PM +0100, Konrad Dybcio wrote:
-> On 12/18/26 12:26 PM, Dmitry Baryshkov wrote:
-> > On Chromebooks (the SC7180 trogdor boards among them) TrustZone does not
-> > authenticate and start the video firmware: there is no PAS service for
-> > it, and the DT describes the firmware's own IOMMU stream in a
-> > "video-firmware" child node instead. Iris always loads the firmware
-> > through PAS, so on these boards the firmware never starts. The Venus
-> > driver handles them by loading the image itself, mapping it into an
-> > IOMMU domain of its own and releasing the firmware CPU from reset.
+On Fri, Dec 18, 2026 at 07:32:45PM +0800, Cunyuan Liu wrote:
+> Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
+> external reset and GPU power domain.
 > 
-> subject: without trustzone involvement, perhaps.. or without PAS
-> more generically speaking
+> Keep the node disabled in the SoC file and enable it on Orion O6.
 > 
-> Also, this one should be placed before p7 which changes the default
-> driver
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
 
-Indeed. I'll reorder the patches for the next revision.
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+
+Do you want me to include the patch if I push the rest of the series
+via drm-misc-next?
+
+
+Best regards,
+Liviu
+
+> ---
+>  arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
+>  arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
+>  2 files changed, 20 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> index e39c87774c12..853c9c6f202c 100644
+> --- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> +++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> @@ -52,6 +52,10 @@ &fch_gpio3 {
+>  	status = "okay";
+>  };
+>  
+> +&gpu {
+> +	status = "okay";
+> +};
+> +
+>  &iomuxc {
+>  	pinctrl-names = "default";
+>  	pinctrl-0 = <&pinctrl_hog>;
+> diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
+> index 0a820f45feb9..d5d347964ad7 100644
+> --- a/arch/arm64/boot/dts/cix/sky1.dtsi
+> +++ b/arch/arm64/boot/dts/cix/sky1.dtsi
+> @@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
+>  			};
+>  		};
+>  
+> +		gpu: gpu@15010000 {
+> +			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
+> +			reg = <0x0 0x15010000 0x0 0x480000>;
+> +			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
+> +			interrupt-names = "job", "mmu", "gpu";
+> +			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
+> +				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
+> +			clock-names = "core", "stacks";
+> +			resets = <&s5_syscon SKY1_GPU_RESET_N>;
+> +			power-domains = <&smc_devpd SKY1_PD_GPU>;
+> +
+> +			status = "disabled";
+> +		};
+> +
+>  		s5_syscon: syscon@16000000 {
+>  			compatible = "cix,sky1-s5-system-control", "syscon";
+>  			reg = <0x0 0x16000000 0x0 0x1000>;
+> -- 
+> 2.53.0
+> 
 
 -- 
-With best wishes
-Dmitry
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
