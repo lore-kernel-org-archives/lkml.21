@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573180;
-	b=d6oKB4bU+0AVARSuFVaCX6nVKulHnctfJjmavfGZy+0mgPyrjXpPCWNsQrdxEvIwfYFD
-	 dNWU8DmMPmIZh2rpLlzcdDk0VLqtwqW5uys7L3ZDR1bVY+xygO3fcj7ya70BHkn0Y4aYE
-	 Qm+w40nlo4MIq60bte4IVOJoDbCGq9Nw0ogy1c+nK/+Y29jjrhELtw4gftZAUaSooubLj
-	 ncRqv94IyG0TRUiLlZPqbUVK+v/swTaJqe1DUWZgklWKLYPQiAO2pIIhRUWyr24vkGKzx
-	 Z9eGeO1kgrc6a45XX6GJxoyxDILI3/xDbGq3EkHGg85kUq7hm7tsco0sE8XqEZywE4A==
+	t=1797573186;
+	b=soHeDyDgDWrLvZpLq6p541XMZEFz3f4uG9phiN6ITi5i8FfInJhzav7D0GxPFDFMxHt9
+	 bgtq5q95N+dgYMJUJmg8Z0+F+st6xAlfYgllqieBui3lfNVEg6y/WmoKcWnUhBBWhcSqZ
+	 PWCEypPI5RQa1O4mcnTPvjON25gIy8dHx5WeQ+D9kxsMAknbGl0II1Z5wgEz9wjhwAlY3
+	 lTXZCaigzTQUr6f88fll4Dw0O49NuDl47hsaNKlC/utSdk+dXYCf29syn3PKyRq3HlPWS
+	 madsjTHWKpodAaVk0U9Mgxc1rc7xJLtWVsAntDn7yIJVIAD7WTgeGGpsnkz7hTkgPjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573186;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=mz+f1ci8I+vzRr9U+cSG1LRwu1CKOlBGOWw5VFAHsJM=;
-	b=QemMPz+DgWCXf2BMLGH1Qi7AFpp+s2aL4JLKDaYFbaEwnItAtyd4pqK8o4kiLJQ/bKAB
-	 yzEfNzFJD2vBK6npQPaDtkeHZb3wBZS7TMWRbjPS+WyggTuDKm2U4+v5Uc7WoPZHGZg2N
-	 R52P75I1jJaB44GyGbyUIIJ13jhgf2AUx2UHeswp4/vhl0joKHHQqYZRcmuEJ2FDk+VTQ
-	 yFBizVcNldXB6tZHHJiiBL+VJ601IWklVCRgCT3uQ4LCk6OICrYnJwXDxMznEEbkZH1Ml
-	 8zwlTyT6zVLviQSH8onJ9BFZ7UjR+cwj3MqYOtTmqjW9EIjlBeAGemrRQmokAzOIfjw==
+	bh=J8kYDHiX1ER3tUwTkoTktYa61xDT4KVDjtRanGm+xQk=;
+	b=d78HxevcHaQnQk+dDk8CzQjDrySUf724f49M8VxDBB34mufO5mkUrKODFMPyfwJaIO7W
+	 3sJKHDWuCrd2NDfRHCm+EUe26tQToMvu+CNCg0MwVcNKwpusC3/SOAZPiIxg0ZKmtLWa4
+	 Gfrt2kiugeb9huKtv1Zavp+sadzwy2qjwRogRcLC5tkGavFE4CtG0wvUj95qLsQYMT2md
+	 KPa90IT+P7Lp26CmeA6qL+E5Rkp1fCzHBoWh84DLz1agsbsF6O+sinZEw7NcLJyVzmREG
+	 W7gwM9Et9Jd1fzZlzDkKUMnppovAoMRTKcmtbkk4HhDXqL0eE+1iXsUGncO4MMkGCuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Blc5iYUZ;
-	arc=none smtp.remote-ip=209.85.215.225
-Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Meb5ZzHG;
+	arc=none smtp.remote-ip=209.85.210.225
+Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF76606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:52:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF76606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF34D606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:53:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF34D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Blc5iYUZ
-Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so683611a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:52:59 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Meb5ZzHG
+Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1111155b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:53:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573179; x=1798177979;
+        d=1e100.net; s=20260707; t=1797573184; x=1798177984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mz+f1ci8I+vzRr9U+cSG1LRwu1CKOlBGOWw5VFAHsJM=;
-        b=j59SZYZA7rv1HwgRfMbbXGw0LIWhWpgSO2S00qsG+ejv5IEECeI47oEE0Z9gkMscg6
-         kUP8PJNYiv2NBfKQp27wzfwcU7ekTFxguNE1tTp3zB7/8H+Lkou6PxYm/p3ScQ9kfaDN
-         uluHMSt1/vDQ/NNuovUWnS7wX+oHPa76qGrgKnoF792BlKnakP8cGoO/zMmUpgjyBzEt
-         KMJX3NGW5+pXvyKXj4K4um5ruam/m4AxgrYSyyN7FosABP0m0Pd63jtZ1wJbzBXucCyf
-         nk5YhxCV/wwi4/1aCvodkRpJHZxKbATUpKCOxgbVcFnn95Vm3ZiUAr78P3BDq7GmFtvk
-         Z+yQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGnTE5UZ03Y9sqrK1SLpgmHERQks63C0sDALnKpDWUaJFjfCKr2Cy8iXHj40rwAe7x7q3E2BqjbqXmQ+Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHb7Xe0Dd5fPofrb7Ic24pSp9J+749SVQTehxgbQevZuBHvQ5vJ
-	Ox9kBuCb8pa4zs4j/Bo4p/hSuEnrcf3OKKur0xcJDawBfOdrCGnsdg6iAlviQGNB0o8DwVM1THY
-	a4+Hz1zHgmiwlGKybJDpeEpLuG1rKrHosBgqZUXasMxvgep7fquyPulGlMeSsZeA3N9h+NgoWYz
-	Nx8X8mu+ODxzknrmfd3XoLTahdUk3ArO3zcgiEuIX39QaHlrWYQenWGTmClH3/yMwUrQ2+/CJY/
-	08bf3cmZ0WjeffobA==
-X-Gm-Gg: AZFdTZeNO61JvAZyIMwFdZ0P3oTrT01JcJgBKvJwms+LkSFYQNosgw1RxP2/alxORWb
-	Xvblzo0oaIa4OhpyPsX0+fu3rj3pzqJEBDEcoPBB//0+iTY32UoEqfQIdw1dJgHt+ZVZJUf648G
-	+EYmqOK74TpWgwTjY6pBYzdMuSXx9MAS2XJ1Fc9n3BFP2sqRw3nCfvUPunz/F3BdLBes9F7cdw+
-	Buws18ZQU0D8iHdvv6EtYVO30ydrwsOeuPlNUx+jzOWTjbKmcXZvcaCcknd/EplyQswfES2XfyA
-	0ngYLOmE2SQKmz0cBiShBHgUrHBLn9VwtKupuyruA4XD7n/9cSfPCa8lfrZsrtJbz6hfIbaGMHE
-	2lI2YnlcsuXe5deU5XsKpwXfZIJYNu+k7/IPsM22gyvkJGra622ZK5K2js0MMWZYOF0EJ6NGHhC
-	cG2Mjl8Sp4oWv2KmOTjTZvuPYFchdcftMoGc/K/uZ+Tix8
-X-Received: by 2002:a05:6a20:734a:b0:402:13e6:58b with SMTP id adf61e73a8af0-42b448d6855mr973450637.37.1797573179275;
-        Thu, 17 Dec 2026 21:52:59 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8ef7a2b14a9sm320579b3a.3.2026.12.17.21.52.58
+        bh=J8kYDHiX1ER3tUwTkoTktYa61xDT4KVDjtRanGm+xQk=;
+        b=KFZGRadl2xRune8yrvs6JFvbc9rdRzhEn+qFotUPnz33G7KOBzONXHaPDIbBdJf69O
+         kWoGnMWGcbmu0p5LsLgK4f4xt503LD5IcAoSReiY7MTOWr+Umfapli0K6vvljrOI/4dz
+         ZXanDbIAnfo3rvpyEP3pbORXfgZHJqb99dZCbiLf9DrV+iYZG6z6ISU3s0lSI+92dfwV
+         FnS3MONCZtXbHUPzGnJ09di39tZ5nh7B3rtx2ON8qa8yr6SZDkX20Ic2CeabnadOB+jB
+         TUe2taE8b0Sb6zs/cixiDAHyhXRiCh0CCSATNUjCK4QAlq2FCnvbD4k9t7X0p3Uur+Zr
+         rH9w==
+X-Forwarded-Encrypted: i=1; AL+hErH5LM6SRpBGwgnoIDh2KTGskNLZ+hXNtIZFPY4/jyay7oo8n1jSq406O2fiu9BmfUUqgnsEBjBA/aZ7+lw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH22bHYt/4w5/JH8wdPE5F1o1PV4AChHsNPRtF5/2ZRkzvX7CMz
+	JqtwgY8Tw15pL75d584bc6zeHQClwUw31lzu64v3+xpDGOwhnZ0SCzK7FyidI/FMb7ssfsfmFgI
+	dSRb7IJDfGnQynJAtF9W+ZsNLQpBEj6JtHs96peBSGgSlWBDyXCxvscCDlMbDgkHC1QNXH+x2rF
+	tXwQAge09ymL3iCOjt+FmJQIHATDgnA/MmpEuRMDy4aQ0VYrd0nLbnNm8goP3eJAQBT4SW1ysn6
+	E50v4gg1qlALhZLGA==
+X-Gm-Gg: AZFdTZcJGuQMlZL/qsbDuSm5/KsqwjcYUEvNyWlKpSUuE6TkRC3EhWJNk9fco0d5Aq8
+	QBpUlQzn/7yXV+K5dpl3QPcMXr/2SsJqpdNTe8oWwR3Mp9r3y+R34tNuLIO5HxkU7/hpyPE4K8D
+	Da6/LXdOH1LUoZVYVpEkJM0+XA0AjxZJeYUV4jxgxXF+mbYWiQXsQ/ZSD/j8uThevRfPHB4hv2e
+	+AGuxOpPL/iTqwQxdzwQXv4RvYjqTnAE4hWQG6LvYqixaTo+Apq3a/2Nk3/cR9rkm2GPKbwR6b0
+	nUUEZwb7G9p1grm0ewZa4USpDO6dvbO/KRGudxL9/V/8iryIIHHmf2/TRR7UMcliRNuTRZ64id4
+	qld2A0PlMjeOx0qa86wyer7TnWqGNJAnxLoICVlAUne/n1dbDYbDr2Z4JR+o5IL6+Y5c9iANlG1
+	jLXFR0VRuq1qC05T8hFc4hm/od49lV7W2ITR5FbwWTcw==
+X-Received: by 2002:a17:90b:540d:b0:3b9:3017:2b58 with SMTP id 98e67ed59e1d1-3b9702571femr3171470a91.44.1797573184222;
+        Thu, 17 Dec 2026 21:53:04 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b95d843d56sm2418581a91.4.2026.12.17.21.53.03
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 17 Dec 2026 21:52:59 -0800 (PST)
+        Thu, 17 Dec 2026 21:53:04 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0a5868265so15935485ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:52:58 -0800 (PST)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f53b32627eso23848145ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:53:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797573177; x=1798177977; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797573182; x=1798177982; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mz+f1ci8I+vzRr9U+cSG1LRwu1CKOlBGOWw5VFAHsJM=;
-        b=Blc5iYUZSxRYbtlk1eTvBHd3y038OF4tbyT7yml13fAKjD6zyqXci/uui6ApAcIF8e
-         P2qcmgsud2iojLZs70HnV28VrtA6AVzrXbHvhGmHVfGWaBeRTsJwGWNwIilgJlal8d72
-         x+Ui8RtgyxG8ZI9Z64a1XiJoci4WDvMPMBd2I=
-X-Forwarded-Encrypted: i=1; AL+hErEWDtAByj18AAcGEmCzYYxUJoRGjj+880C9ZzRX7lGglnwjF4M3zi01C3CnTEnKk5CuhB0xwhAT8FAGMcc=@vger.kernel.org
-X-Received: by 2002:a17:902:d505:b0:2ed:83f9:bba7 with SMTP id d9443c01a7336-2f56b6db8ebmr10208285ad.68.1797573177240;
-        Thu, 17 Dec 2026 21:52:57 -0800 (PST)
-X-Received: by 2002:a17:902:d505:b0:2ed:83f9:bba7 with SMTP id d9443c01a7336-2f56b6db8ebmr10208195ad.68.1797573176672;
-        Thu, 17 Dec 2026 21:52:56 -0800 (PST)
+        bh=J8kYDHiX1ER3tUwTkoTktYa61xDT4KVDjtRanGm+xQk=;
+        b=Meb5ZzHGXRUscHcLL6a6rLGOQK9J7Dn8iFGhz5oXBjAwWHcHGcmZkT0hhECjeR1wb4
+         Q/DptuCfjUkknoWeTca5RiArWyWY83dBu7KsPiEzyt9Ng2NSlgGS1nKnFOSGxv9HDZrA
+         1n8I63n6aZ4/a++/eN0uzI/xy2PaCnp9DgB08=
+X-Forwarded-Encrypted: i=1; AL+hErET3WvggNUOarpfRoSPvC5hjWpml6NdKKMFD9rOk615aNNkXrG5sdLQEwPl8uDYYwvK+6HGYfoZVCbT8RM=@vger.kernel.org
+X-Received: by 2002:a17:902:d4c4:b0:2f5:3278:9d2 with SMTP id d9443c01a7336-2f548c78365mr43525735ad.25.1797573182240;
+        Thu, 17 Dec 2026 21:53:02 -0800 (PST)
+X-Received: by 2002:a17:902:d4c4:b0:2f5:3278:9d2 with SMTP id d9443c01a7336-2f548c78365mr43525435ad.25.1797573181652;
+        Thu, 17 Dec 2026 21:53:01 -0800 (PST)
 Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc439bsm90780925ad.57.2026.12.17.21.52.52
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cc439bsm90780925ad.57.2026.12.17.21.52.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:52:56 -0800 (PST)
+        Thu, 17 Dec 2026 21:53:01 -0800 (PST)
 From: Vikas Gupta <vikas.gupta@broadcom.com>
 To: davem@davemloft.net,
 	edumazet@google.com,
@@ -109,9 +109,9 @@ Cc: netdev@vger.kernel.org,
 	dharmender.garg@broadcom.com,
 	ajit.khaparde@broadcom.com,
 	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next v2 4/8] bnge: rework NQ IRQ handler and naming
-Date: Fri, 18 Dec 2026 11:22:21 +0530
-Message-ID: <20261218055227.1230321-5-vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v2 5/8] bnge: keep NQs across open and close
+Date: Fri, 18 Dec 2026 11:22:22 +0530
+Message-ID: <20261218055227.1230321-6-vikas.gupta@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261218055227.1230321-1-vikas.gupta@broadcom.com>
 References: <20261218055227.1230321-1-vikas.gupta@broadcom.com>
@@ -127,283 +127,548 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Select the NQ handler (bnge_nq0_msix or bnge_msix) and set the IRQ name
-inside bnge_nq_request_irq() via bnge_irq_set_nq_name(), instead of
-stamping the handler and name into irq_tbl up front with
-bnge_setup_msix(). Fold the rest of bnge_setup_interrupts()
-(netif_set_real_num_queues() and the aRFS rmap alloc) into
-bnge_request_irq() and drop the two now-empty helpers; the per-IRQ
-'handler' and 'requested' fields of struct bnge_irq go away with them.
+Open creates the NQ structures and close frees them, so a handler can
+meet a freed context and every channel-count change has to re-create
+them. Allocate the NQ structs once at probe in bnge_build_nq_array() and
+free them at remove in bnge_destroy_nq_array(); NQ0 was a separate
+allocation before and is now bnq_array[0] in the same block. Size the
+array to bnge_max_nqs() -- the ceiling L2 can reach -- so a channel-count
+change never has to re-create it; only the SR-IOV path, which changes the
+vector pool, does.
 
-The IRQ names in /proc/interrupts change. bnge_setup_msix() named the
-data IRQs <ifname>-<TxRx|rx|tx>-<n> and NQ0 <pci>-nq0. It is removed:
-bnge_irq_set_nq_name() names every IRQ, NQ0 and the data NQs alike,
-bnge_<pci>_nq<n>, from the PCI function and the NQ number. The name does
-not depend on the netdev, so it is the same at probe and at open, it
-does not change when the interface is renamed, and two functions never
-share a name. The interface name and the role tag are no longer part of
-the IRQ names. Scripts that match the old names must be updated.
+With NQ0 being bnq_array[0], the separate bn->nq0 pointer is redundant;
+drop it and use bn->bnq_array[0] (and bnq->index == 0 to identify NQ0).
+
+Only the descriptor memory of the data NQs stays per open. Because the
+structs now persist, open restarts each data NQ from a clean state -- in
+particular the NQ consumer index is zeroed, so completions from the new
+firmware ring are not hidden by a value left from the last run. The stats
+paths test the open state instead of the NQ array, which is now always
+present.
 
 Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
 Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 128 +++++++-----------
- .../net/ethernet/broadcom/bnge/bnge_resc.c    |  11 ++
- .../net/ethernet/broadcom/bnge/bnge_resc.h    |  12 +-
- 3 files changed, 64 insertions(+), 87 deletions(-)
+ .../net/ethernet/broadcom/bnge/bnge_ethtool.c |   2 +-
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 202 ++++++++++--------
+ .../net/ethernet/broadcom/bnge/bnge_netdev.h  |   3 +-
+ .../net/ethernet/broadcom/bnge/bnge_resc.c    |  10 +
+ .../net/ethernet/broadcom/bnge/bnge_resc.h    |   1 +
+ .../net/ethernet/broadcom/bnge/bnge_txrx.c    |  12 +-
+ 6 files changed, 129 insertions(+), 101 deletions(-)
 
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+index 64853c651e74..a3067488b878 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+@@ -352,7 +352,7 @@ static void bnge_get_ethtool_stats(struct net_device *dev,
+ 	u32 tpa_stats;
+ 	u32 i, j = 0;
+ 
+-	if (!bn->bnq_array) {
++	if (!test_bit(BNGE_STATE_OPEN, &bd->state)) {
+ 		j += bnge_get_num_ring_stats(bd);
+ 		goto skip_ring_stats;
+ 	}
 diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index 55908c10b5d0..c70716d540a5 100644
+index c70716d540a5..56f5ed28bba3 100644
 --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
 +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -2513,58 +2513,6 @@ static void bnge_hwrm_ring_free(struct bnge_net *bn, bool close_path)
- 	}
- }
- 
--static void bnge_setup_msix(struct bnge_net *bn)
--{
--	struct net_device *dev = bn->netdev;
--	struct bnge_dev *bd = bn->bd;
--	int len, i;
--
--	len = sizeof(bd->irq_tbl[0].name);
--	bnge_for_each_open_nq(i, bd) {
--		int map_idx = bnge_cp_num_to_irq_num(bn, i);
--		char *attr;
--
--		if (bd->flags & BNGE_EN_SHARED_CHNL)
--			attr = "TxRx";
--		else if (i < bd->rx_nr_rings)
--			attr = "rx";
--		else
--			attr = "tx";
--
--		snprintf(bd->irq_tbl[map_idx].name, len, "%s-%s-%d", dev->name,
--			 attr, i);
--		bd->irq_tbl[map_idx].handler = bnge_msix;
--	}
--}
--
--static int bnge_setup_interrupts(struct bnge_net *bn)
--{
--	struct net_device *dev = bn->netdev;
--	struct bnge_dev *bd = bn->bd;
--	int rc;
--
--	bnge_setup_msix(bn);
--
--	rc = netif_set_real_num_queues(dev, bd->tx_nr_rings, bd->rx_nr_rings);
--	if (rc)
--		return rc;
--
--#ifdef CONFIG_RFS_ACCEL
--	if (bn->priv_flags & BNGE_NET_EN_NTUPLE) {
--		struct cpu_rmap *rmap = alloc_irq_cpu_rmap(bd->rx_nr_rings);
--
--		if (!rmap)
--			netdev_warn(dev, "Unable to allocate the CPU rmap, aRFS disabled\n");
--		/* Publish under rmap_lock: the NQ0 notifier reads it. */
--		mutex_lock(&bn->rmap_lock);
--		dev->rx_cpu_rmap = rmap;
--		mutex_unlock(&bn->rmap_lock);
--	}
--#endif
--
--	return rc;
--}
--
- static void bnge_hwrm_resource_free(struct bnge_net *bn, bool close_path)
- {
- 	bnge_clear_vnic(bn);
-@@ -2740,47 +2688,51 @@ static void bnge_irq_set_affinity(struct bnge_dev *bd, struct bnge_irq *irq,
- 		bnge_warn(bd, "Set affinity failed, IRQ = %d\n", irq->vector);
- }
- 
-+/* Release a successfully requested NQ IRQ and drop its affinity hint.
-+ * Called during close, remove, and error unwind. free_irq() waits for
-+ * any running handler.
-+ */
- static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
- 	struct bnge_irq *irq;
--	int map_idx;
--
--	map_idx = bnq->nq_ring.ring_struct.map_idx;
--	irq = &bn->bd->irq_tbl[map_idx];
- 
--	if (irq->requested) {
--		/* Drop the affinity notifier before freeing the IRQ and the
--		 * rmap.
--		 */
--		bnge_release_irq_notifier(irq);
--		bnge_irq_clear_affinity(irq);
--		free_irq(irq->vector, bnq);
--	}
-+	irq = &bn->bd->irq_tbl[bnq->nq_ring.ring_struct.map_idx];
- 
--	irq->requested = 0;
-+	/* Drop the affinity notifier before freeing the IRQ and the rmap. */
-+	bnge_release_irq_notifier(irq);
-+	bnge_irq_clear_affinity(irq);
-+	free_irq(irq->vector, bnq);
- }
- 
-+/* Register the handler of @bnq on the IRQ reserved for it. The NQ is its own
-+ * dev_id and its structure exists before this runs. The NAPI context of a data
-+ * NQ is added before this runs too. NQ0 is the exception: it is requested at
-+ * probe and has no NAPI context while the interface is down, so
-+ * BNGE_STATE_NQ0_NAPI tells bnge_nq0_msix() whether it may use NAPI.
-+ */
- static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
- {
- 	int map_idx = bnq->nq_ring.ring_struct.map_idx;
- 	struct bnge_dev *bd = bn->bd;
-+	irq_handler_t handler;
- 	struct bnge_irq *irq;
- 	int rc;
- 
- 	irq = &bd->irq_tbl[map_idx];
--
--	rc = request_irq(irq->vector, irq->handler, 0, irq->name, bnq);
--	if (rc)
-+	handler = bnq == bn->nq0 ? bnge_nq0_msix : bnge_msix;
-+	bnge_irq_set_nq_name(bd, irq, bnq->index);
-+	rc = request_irq(irq->vector, handler, 0, irq->name, bnq);
-+	if (rc) {
-+		bnge_err(bd, "request_irq failed for NQ %d: %d\n", bnq->index,
-+			 rc);
- 		return rc;
-+	}
- 
--	irq->requested = 1;
- 	irq->ring_nr = bnq->index;
- 
--	/* The affinity notifier keeps the aRFS rmap entry of this ring
--	 * current. It does not use cpu_mask, so install it independent of
--	 * the allocation of the hint mask below. NQ0 is requested at probe,
--	 * when it has no rx_ring yet, and its notifier must exist from then
--	 * on.
-+	/* The affinity notifier keeps the aRFS rmap entry of this ring current.
-+	 * NQ0 is requested at probe, when it has no rx_ring yet, and its
-+	 * notifier must exist from then on.
- 	 */
- 	if (bnq->rx_ring || bnq == bn->nq0)
- 		bnge_register_irq_notifier(bn, irq);
-@@ -2809,12 +2761,27 @@ static int bnge_request_irq(struct bnge_net *bn)
- 	struct bnge_dev *bd = bn->bd;
- 	int i, rc;
- 
--	rc = bnge_setup_interrupts(bn);
-+	rc = netif_set_real_num_queues(bn->netdev, bd->tx_nr_rings,
-+				       bd->rx_nr_rings);
- 	if (rc) {
--		netdev_err(bn->netdev, "bnge_setup_interrupts err: %d\n", rc);
-+		netdev_err(bn->netdev, "set real num queues err: %d\n", rc);
- 		return rc;
- 	}
- 
-+#ifdef CONFIG_RFS_ACCEL
-+	if (bn->priv_flags & BNGE_NET_EN_NTUPLE) {
-+		struct cpu_rmap *rmap = alloc_irq_cpu_rmap(bd->rx_nr_rings);
-+
-+		if (!rmap)
-+			netdev_warn(bn->netdev,
-+				    "Unable to allocate the CPU rmap, aRFS disabled\n");
-+		/* Publish under rmap_lock: the NQ0 notifier reads it. */
-+		mutex_lock(&bn->rmap_lock);
-+		bn->netdev->rx_cpu_rmap = rmap;
-+		mutex_unlock(&bn->rmap_lock);
-+	}
-+#endif
-+
- 	/* NQ0 is persistent (requested at probe) and is not one of the open NQs
- 	 * below, so it is not re-requested here and its affinity is left
- 	 * untouched. Seed the freshly allocated rmap entry of RX ring 0 from
-@@ -2830,7 +2797,9 @@ static int bnge_request_irq(struct bnge_net *bn)
- 	return 0;
- 
- err_free_irq:
--	bnge_free_irq(bn);
-+	while (--i >= BNGE_FIRST_OPEN_NQ)
-+		bnge_nq_free_irq(bn, bn->bnq_array[i]);
-+	bnge_free_cpu_rmap(bn);
+@@ -589,6 +589,47 @@ static int bnge_alloc_nqs(struct bnge_net *bn)
  	return rc;
  }
  
-@@ -2982,7 +2951,6 @@ static int bnge_nq0_init(struct bnge_net *bn)
- 	struct bnge_nq_ring_info *nqr;
++/* Allocate the NQ pointer array and the NQ structs, NQ0 (bnq_array[0])
++ * included. They live from probe to remove; their descriptor memory is
++ * allocated per open. Keeping them means a handler never meets a freed context.
++ */
++static int bnge_build_nq_array(struct bnge_net *bn)
++{
++	int i, size, arr_size, nq_max;
++	struct bnge_dev *bd = bn->bd;
++	void *bnq;
++
++	/* Keep an NQ for every vector L2 may ever use, so that a channel
++	 * change never has to create one. bnge_max_nqs() is the ceiling L2 can
++	 * reach, so only the SR-IOV path, which changes the vector pool, ever
++	 * re-creates these. Only the first bd->nq_nr_rings are in use.
++	 */
++	nq_max = bnge_max_nqs(bd);
++	arr_size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info *) * nq_max);
++	size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info));
++	bnq = kvzalloc(arr_size + size * nq_max, GFP_KERNEL);
++	if (!bnq)
++		return -ENOMEM;
++
++	bn->bnq_array = bnq;
++	bnq += arr_size;
++	for (i = 0; i < nq_max; i++) {
++		bn->bnq_array[i] = bnq;
++		bn->bnq_array[i]->index = i;
++		bn->bnq_array[i]->bn = bn;
++		bn->bnq_array[i]->nq_ring.ring_struct.fw_ring_id =
++			INVALID_HW_RING_ID_32BIT;
++		bnq += size;
++	}
++	return 0;
++}
++
++static void bnge_destroy_nq_array(struct bnge_net *bn)
++{
++	kvfree(bn->bnq_array);
++	bn->bnq_array = NULL;
++}
++
+ static void bnge_free_cp_rings(struct bnge_net *bn)
+ {
  	struct bnge_dev *bd = bn->bd;
- 	struct bnge_nq_info *bnq;
--	struct bnge_irq *irq;
- 	int rc;
+@@ -1215,16 +1256,16 @@ static int bnge_init_ring_grps(struct bnge_net *bn)
+ 	}
+ 	/* NQ0 stays allocated in FW across open/close */
+ 	bn->grp_info[0].nq_fw_ring_id =
+-		(u16)bn->nq0->nq_ring.ring_struct.fw_ring_id;
++		(u16)bn->bnq_array[0]->nq_ring.ring_struct.fw_ring_id;
  
- 	/* NQ0 helpers hard-code NQ index 0 */
-@@ -3005,10 +2973,6 @@ static int bnge_nq0_init(struct bnge_net *bn)
- 	if (rc)
- 		goto err_free_bnq;
- 
--	irq = &bd->irq_tbl[nqr->ring_struct.map_idx];
--	irq->handler = bnge_nq0_msix;
--	snprintf(irq->name, sizeof(irq->name), "%s-nq0", pci_name(bd->pdev));
--
- 	rc = bnge_nq_request_irq(bn, bnq);
- 	if (rc)
- 		goto err_free_nq;
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-index f92a15d6c2f5..d13af85147a9 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-@@ -375,6 +375,17 @@ int bnge_alloc_irqs(struct bnge_dev *bd)
  	return 0;
  }
  
-+/* Name shown in /proc/interrupts for NQ @nq_id: bnge_<pci>_nq<nq_id>. It only
-+ * depends on the PCI function and the NQ number, so NQ0, requested at probe
-+ * before the netdev has a name, and the data NQs, requested at open, are named
-+ * alike, and the name stays when the interface is renamed.
-+ */
-+void bnge_irq_set_nq_name(struct bnge_dev *bd, struct bnge_irq *irq, int nq_id)
+ static void bnge_nq0_clear_rings(struct bnge_net *bn)
+ {
+-	bn->nq0->rx_ring = NULL;
+-	memset(bn->nq0->tx_ring, 0, sizeof(bn->nq0->tx_ring));
+-	bn->nq0->events = 0;
++	bn->bnq_array[0]->rx_ring = NULL;
++	memset(bn->bnq_array[0]->tx_ring, 0, sizeof(bn->bnq_array[0]->tx_ring));
++	bn->bnq_array[0]->events = 0;
+ }
+ 
+ static void bnge_free_core(struct bnge_net *bn)
+@@ -1248,34 +1289,28 @@ static void bnge_free_core(struct bnge_net *bn)
+ 	kfree(bn->rx_ring);
+ 	bn->rx_ring = NULL;
+ 	bnge_nq0_clear_rings(bn);
+-	kfree(bn->bnq_array);
+-	bn->bnq_array = NULL;
+ }
+ 
+ static int bnge_alloc_core(struct bnge_net *bn)
+ {
+ 	struct bnge_dev *bd = bn->bd;
+-	int i, j, size, arr_size;
++	int i, j;
+ 	int rc = -ENOMEM;
+-	void *bnq;
+ 
+-	arr_size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info *) *
+-			bd->nq_nr_rings);
+-	size = L1_CACHE_ALIGN(sizeof(struct bnge_nq_info));
+-	bnq = kzalloc(arr_size +
+-		      size * (bd->nq_nr_rings - BNGE_FIRST_OPEN_NQ),
+-		      GFP_KERNEL);
+-	if (!bnq)
+-		return rc;
+-
+-	bn->bnq_array = bnq;
+-	bnq += arr_size;
+-	bn->bnq_array[0] = bn->nq0;
++	/* The NQ structs persist across open and close (bnge_build_nq_array()).
++	 * Start each data NQ from a clean state so a value left from the last
++	 * open -- above all the NQ consumer index -- cannot carry over.
++	 */
+ 	bnge_for_each_open_nq(i, bd) {
+-		bn->bnq_array[i] = bnq;
+-		bn->bnq_array[i]->index = i;
+-		bn->bnq_array[i]->bn = bn;
+-		bnq += size;
++		struct bnge_nq_info *bnq = bn->bnq_array[i];
++
++		memset(&bnq->nq_ring, 0, sizeof(bnq->nq_ring));
++		bnq->nq_ring.ring_struct.fw_ring_id = INVALID_HW_RING_ID_32BIT;
++		bnq->rx_ring = NULL;
++		memset(bnq->tx_ring, 0, sizeof(bnq->tx_ring));
++		bnq->events = 0;
++		bnq->in_reset = false;
++		bnq->tx_fault = false;
+ 	}
+ 
+ 	bn->rx_ring = kzalloc_objs(struct bnge_rx_ring_info, bd->rx_nr_rings);
+@@ -1390,8 +1425,6 @@ static int bnge_alloc_core(struct bnge_net *bn)
+ 	bn->rx_ring = NULL;
+ err_free_bnq:
+ 	bnge_nq0_clear_rings(bn);
+-	kfree(bn->bnq_array);
+-	bn->bnq_array = NULL;
+ 	return rc;
+ }
+ 
+@@ -1424,14 +1457,11 @@ static void bnge_db_cq(struct bnge_net *bn, struct bnge_db_info *db, u32 idx)
+ 		    DB_RING_IDX(db, idx), db->doorbell);
+ }
+ 
+-static int bnge_cp_num_to_irq_num(struct bnge_net *bn, int n)
++/* IRQ vector of NQ @bnq. */
++static unsigned int bnge_nq_vector(struct bnge_net *bn,
++				   struct bnge_nq_info *bnq)
+ {
+-	struct bnge_nq_info *bnq = bn->bnq_array[n];
+-	struct bnge_nq_ring_info *nqr;
+-
+-	nqr = &bnq->nq_ring;
+-
+-	return nqr->ring_struct.map_idx;
++	return bn->bd->irq_tbl[bnq->nq_ring.ring_struct.map_idx].vector;
+ }
+ 
+ static void bnge_init_cp_rings(struct bnge_net *bn)
+@@ -2259,9 +2289,9 @@ static void bnge_disable_int(struct bnge_net *bn)
+ 	struct bnge_dev *bd = bn->bd;
+ 	int i;
+ 
+-	if (!bn->bnq_array)
+-		return;
+-
++	/* The NQ structs persist; the per-ring fw_ring_id check below skips
++	 * any NQ that has no firmware ring, so no bnq_array guard is needed.
++	 */
+ 	for (i = 0; i < bd->nq_nr_rings; i++) {
+ 		struct bnge_nq_info *bnq = bn->bnq_array[i];
+ 		struct bnge_nq_ring_info *nqr;
+@@ -2281,11 +2311,8 @@ static void bnge_disable_int_sync(struct bnge_net *bn)
+ 	int i;
+ 
+ 	bnge_disable_int(bn);
+-	for (i = 0; i < bd->nq_nr_rings; i++) {
+-		int map_idx = bnge_cp_num_to_irq_num(bn, i);
+-
+-		synchronize_irq(bd->irq_tbl[map_idx].vector);
+-	}
++	for (i = 0; i < bd->nq_nr_rings; i++)
++		synchronize_irq(bnge_nq_vector(bn, bn->bnq_array[i]));
+ }
+ 
+ static void bnge_enable_int(struct bnge_net *bn)
+@@ -2611,16 +2638,18 @@ static void bnge_free_cpu_rmap(struct bnge_net *bn)
+ 	free_irq_cpu_rmap(rmap);
+ }
+ 
++/* IRQ vector of NQ0. NQ0 always owns the same slot, so this never changes. */
++static unsigned int bnge_nq0_vector(struct bnge_net *bn)
 +{
-+	snprintf(irq->name, sizeof(irq->name), "bnge_%s_nq%d",
-+		 pci_name(bd->pdev), nq_id);
++	return bnge_nq_vector(bn, bn->bnq_array[0]);
 +}
 +
- void bnge_free_irqs(struct bnge_dev *bd)
+ static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
  {
- 	pci_free_irq_vectors(bd->pdev);
++	unsigned int vector = bnge_nq0_vector(bn);
+ 	const struct cpumask *mask;
+-	unsigned int vector;
+-	u16 map_idx;
+ 	int rc;
+ 
+-	map_idx = bn->nq0->nq_ring.ring_struct.map_idx;
+-	vector = bn->bd->irq_tbl[map_idx].vector;
+-
+ 	mutex_lock(&bn->rmap_lock);
+ 	/* Prefer the mask reported by the notifier. The IRQ core may still
+ 	 * hold a newer affinity of NQ0 as a pending move that the applied
+@@ -2719,7 +2748,7 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
+ 	int rc;
+ 
+ 	irq = &bd->irq_tbl[map_idx];
+-	handler = bnq == bn->nq0 ? bnge_nq0_msix : bnge_msix;
++	handler = !bnq->index ? bnge_nq0_msix : bnge_msix;
+ 	bnge_irq_set_nq_name(bd, irq, bnq->index);
+ 	rc = request_irq(irq->vector, handler, 0, irq->name, bnq);
+ 	if (rc) {
+@@ -2734,7 +2763,7 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_nq_info *bnq)
+ 	 * NQ0 is requested at probe, when it has no rx_ring yet, and its
+ 	 * notifier must exist from then on.
+ 	 */
+-	if (bnq->rx_ring || bnq == bn->nq0)
++	if (bnq->rx_ring || !bnq->index)
+ 		bnge_register_irq_notifier(bn, irq);
+ 
+ 	bnge_irq_set_affinity(bd, irq, bnq->index);
+@@ -2915,14 +2944,10 @@ static void bnge_init_napi(struct bnge_net *bn)
+ 	int i;
+ 
+ 	for (i = 0; i < bd->nq_nr_rings; i++) {
+-		int map_idx;
+-
+ 		bnq = bn->bnq_array[i];
+-		map_idx = bnq->nq_ring.ring_struct.map_idx;
+ 		netif_napi_add_config_locked(bn->netdev, &bnq->napi,
+ 					     bnge_napi_poll, bnq->index);
+-		netif_napi_set_irq_locked(&bnq->napi,
+-					  bd->irq_tbl[map_idx].vector);
++		netif_napi_set_irq_locked(&bnq->napi, bnge_nq_vector(bn, bnq));
+ 	}
+ }
+ 
+@@ -2948,40 +2973,35 @@ static void bnge_del_napi(struct bnge_net *bn)
+ 
+ static int bnge_nq0_init(struct bnge_net *bn)
+ {
+-	struct bnge_nq_ring_info *nqr;
++	struct bnge_nq_ring_info *nqr0;
+ 	struct bnge_dev *bd = bn->bd;
+-	struct bnge_nq_info *bnq;
++	struct bnge_nq_info *bnq0;
+ 	int rc;
+ 
+ 	/* NQ0 helpers hard-code NQ index 0 */
+ 	BUILD_BUG_ON(BNGE_FIRST_OPEN_NQ != 1);
+ 
+-	bnq = kzalloc_obj(*bnq);
+-	if (!bnq)
+-		return -ENOMEM;
+-
+-	bnq->bn = bn;
+-	bnq->index = 0;
+-	bn->nq0 = bnq;
+-	nqr = &bnq->nq_ring;
++	/* The struct comes from bnge_build_nq_array() and lives from probe. */
++	bnq0 = bn->bnq_array[0];
++	nqr0 = &bnq0->nq_ring;
+ 
+ 	/* NQ0 always sits at irq_tbl[0], independent of the aux vector count.
+ 	 * Its ring size is fixed here; a later change to bn->cp_* must
+ 	 * re-create NQ0.
+ 	 */
+-	rc = bnge_alloc_nq(bn, bnq);
++	rc = bnge_alloc_nq(bn, bnq0);
+ 	if (rc)
+-		goto err_free_bnq;
++		return rc;
+ 
+-	rc = bnge_nq_request_irq(bn, bnq);
++	rc = bnge_nq_request_irq(bn, bnq0);
+ 	if (rc)
+ 		goto err_free_nq;
+ 
+-	rc = bnge_hwrm_nq_alloc(bn, bnq);
++	rc = bnge_hwrm_nq_alloc(bn, bnq0);
+ 	if (rc)
+ 		goto err_free_irq;
+ 
+-	rc = bnge_hwrm_set_async_event_cr(bd, nqr->ring_struct.fw_ring_id);
++	rc = bnge_hwrm_set_async_event_cr(bd, nqr0->ring_struct.fw_ring_id);
+ 	if (rc) {
+ 		bnge_err(bd, "Failed to set async event completion ring: %d\n",
+ 			 rc);
+@@ -2993,37 +3013,32 @@ static int bnge_nq0_init(struct bnge_net *bn)
+ 	 * This is the first arm, so keep it last: the unwind above does not
+ 	 * cancel nq0_work.
+ 	 */
+-	BNGE_DB_NQ_ARM(bd, &nqr->nq_db, nqr->nq_raw_cons);
++	BNGE_DB_NQ_ARM(bd, &nqr0->nq_db, nqr0->nq_raw_cons);
+ 	return 0;
+ 
+ err_free_hwrm:
+-	bnge_hwrm_nq_free(bn, bnq);
++	bnge_hwrm_nq_free(bn, bnq0);
+ err_free_irq:
+-	bnge_nq_free_irq(bn, bnq);
++	bnge_nq_free_irq(bn, bnq0);
+ err_free_nq:
+-	bnge_free_nq(bn, bnq);
+-err_free_bnq:
+-	kfree(bnq);
+-	bn->nq0 = NULL;
++	bnge_free_nq(bn, bnq0);
+ 	return rc;
+ }
+ 
+ static void bnge_nq0_quiesce(struct bnge_net *bn)
+ {
+-	bnge_nq_free_irq(bn, bn->nq0);
++	bnge_nq_free_irq(bn, bn->bnq_array[0]);
+ 	cancel_work_sync(&bn->nq0_work);
+ }
+ 
+ static void bnge_nq0_uninit(struct bnge_net *bn)
+ {
+-	struct bnge_nq_info *bnq = bn->nq0;
++	struct bnge_nq_info *bnq = bn->bnq_array[0];
+ 
+ 	bnge_nq0_quiesce(bn);
+ 
+ 	bnge_hwrm_nq_free(bn, bnq);
+ 	bnge_free_nq(bn, bnq);
+-	kfree(bnq);
+-	bn->nq0 = NULL;
+ }
+ 
+ static int bnge_init_nic(struct bnge_net *bn)
+@@ -3119,16 +3134,13 @@ static int bnge_hwrm_if_change(struct bnge_dev *bd, bool up)
+  */
+ static void bnge_nq0_wq_to_napi(struct bnge_net *bn)
+ {
+-	struct bnge_nq_ring_info *nqr = &bn->nq0->nq_ring;
+-	struct bnge_dev *bd = bn->bd;
+-
+ 	set_bit(BNGE_STATE_NQ0_NAPI, &bn->state);
+-	enable_irq(bd->irq_tbl[nqr->ring_struct.map_idx].vector);
++	enable_irq(bnge_nq0_vector(bn));
+ }
+ 
+ static int bnge_open_core(struct bnge_net *bn)
+ {
+-	struct bnge_nq_ring_info *nqr0 = &bn->nq0->nq_ring;
++	struct bnge_nq_ring_info *nqr0 = &bn->bnq_array[0]->nq_ring;
+ 	struct bnge_dev *bd = bn->bd;
+ 	unsigned int vector0;
+ 	int rc;
+@@ -3417,11 +3429,7 @@ static void bnge_save_ring_stats(struct bnge_net *bn)
+  */
+ static void bnge_nq0_napi_to_wq(struct bnge_net *bn)
+ {
+-	struct bnge_nq_ring_info *nqr = &bn->nq0->nq_ring;
+-	struct bnge_dev *bd = bn->bd;
+-	unsigned int vector;
+-
+-	vector = bd->irq_tbl[nqr->ring_struct.map_idx].vector;
++	unsigned int vector = bnge_nq0_vector(bn);
+ 
+ 	disable_irq(vector);
+ 	/* Nothing should be pending; cancel so bnge_nq0_poll() below cannot
+@@ -3500,7 +3508,8 @@ static void bnge_get_queue_stats_rx(struct net_device *dev, int i,
+ 	struct bnge_nq_ring_info *nqr;
+ 	u64 *sw;
+ 
+-	if (!bn->bnq_array)
++	/* The NQ structs persist across close; read stats only while open. */
++	if (!test_bit(BNGE_STATE_OPEN, &bn->bd->state))
+ 		return;
+ 
+ 	nqr = &bn->bnq_array[i]->nq_ring;
+@@ -3528,7 +3537,7 @@ static void bnge_get_queue_stats_tx(struct net_device *dev, int i,
+ 	struct bnge_nq_info *bnq;
+ 	u64 *sw;
+ 
+-	if (!bn->tx_ring)
++	if (!test_bit(BNGE_STATE_OPEN, &bn->bd->state))
+ 		return;
+ 
+ 	bnq = bn->tx_ring[bn->tx_ring_map[i]].bnq;
+@@ -4030,10 +4039,16 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
+ 
+ 	netdev->request_ops_lock = true;
+ 
++	rc = bnge_build_nq_array(bn);
++	if (rc) {
++		bnge_err(bd, "NQ setup failed rc: %d\n", rc);
++		goto err_free_port_stats;
++	}
++
+ 	rc = bnge_nq0_init(bn);
+ 	if (rc) {
+ 		bnge_err(bd, "NQ0 init failed rc: %d\n", rc);
+-		goto err_free_port_stats;
++		goto err_destroy_nq_array;
+ 	}
+ 
+ 	rc = register_netdev(netdev);
+@@ -4046,6 +4061,8 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
+ 
+ err_uninit_nq0:
+ 	bnge_nq0_uninit(bn);
++err_destroy_nq_array:
++	bnge_destroy_nq_array(bn);
+ err_free_port_stats:
+ 	bnge_free_port_stats(bn);
+ err_free_nq0_wq:
+@@ -4070,6 +4087,7 @@ void bnge_netdev_free(struct bnge_dev *bd)
+ 
+ 	/* NQ0 can queue sp_task; destroy it before the timer and workqueue */
+ 	bnge_nq0_uninit(bn);
++	bnge_destroy_nq_array(bn);
+ 	destroy_workqueue(bn->nq0_wq);
+ 
+ 	bnge_free_ntp_fltrs(bn, false);
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
+index 13be4ea57555..ce61e3091d83 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
+@@ -323,8 +323,7 @@ struct bnge_net {
+ 	u32			hash_seed;
+ 	u64			toeplitz_prefix;
+ 
+-	/* Lives from probe to remove. bnq_array[0] points to it. */
+-	struct bnge_nq_info		*nq0;
++	/* Live from probe to remove. bnq_array[0] is NQ0. */
+ 	struct bnge_nq_info		**bnq_array;
+ 
+ 	struct bnge_rx_ring_info	*rx_ring;
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+index d13af85147a9..be8e37ee7f23 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+@@ -50,6 +50,16 @@ static u16 bnge_l2_nq_limit(struct bnge_dev *bd)
+ 	return vectors > hold ? vectors - hold : 0;
+ }
+ 
++/* Number of NQ structures to keep: the most NQs L2 can ever use. RoCE holds
++ * some vectors now, but gives them back when it unloads or is disabled, so
++ * the structures are sized for all of them. An NQ that is not in use has no
++ * IRQ, no memory and no ring map.
++ */
++u16 bnge_max_nqs(struct bnge_dev *bd)
++{
++	return bnge_avail_vectors(bd);
++}
++
+ /* NQ0 owns slot 0. The data NQs are anchored at the top of the usable
+  * vectors, so RoCE grows up from slot 1 and L2 grows down without either
+  * having to move an IRQ the other already holds.
 diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-index 440be416059c..476cb7b699d0 100644
+index 476cb7b699d0..d845eb974949 100644
 --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
 +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
-@@ -50,14 +50,15 @@ struct bnge_hw_rings {
- 	u16 rss_ctx;
- };
- 
--/* "TXRX", 2 hypens, plus maximum integer */
--#define BNGE_IRQ_NAME_EXTRA	17
-+/* "bnge_<pci>_nq<n>", for example "bnge_0000:81:00.1_nq63". The longest name
-+ * is "bnge_", 16 characters of pci_name(), "_nq", 5 digits and the
-+ * terminating NUL: 30 bytes.
-+ */
-+#define BNGE_IRQ_NAME_LEN	32
- struct bnge_irq {
--	irq_handler_t	handler;
- 	unsigned int	vector;
--	u8		requested:1;
- 	u8		have_cpumask:1;
--	char		name[IFNAMSIZ + BNGE_IRQ_NAME_EXTRA];
-+	char		name[BNGE_IRQ_NAME_LEN];
- 	cpumask_var_t	cpu_mask;
- 	/* aRFS IRQ affinity notifier state. @cpu_mask above only holds the
- 	 * affinity hint of the IRQ. @bn and @ring_nr are used by the notifier:
-@@ -81,6 +82,7 @@ bool bnge_rss_ctx_capable(struct bnge_dev *bd);
+@@ -82,6 +82,7 @@ bool bnge_rss_ctx_capable(struct bnge_dev *bd);
  int bnge_reserve_nq(struct bnge_dev *bd);
  int bnge_reserve_resources(struct bnge_dev *bd);
  void bnge_disable_roce(struct bnge_dev *bd);
-+void bnge_irq_set_nq_name(struct bnge_dev *bd, struct bnge_irq *irq, int nq_id);
++u16 bnge_max_nqs(struct bnge_dev *bd);
+ void bnge_irq_set_nq_name(struct bnge_dev *bd, struct bnge_irq *irq, int nq_id);
  int bnge_aux_alloc_msix(struct bnge_dev *bd);
  
- static inline u32
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
+index ca4b488a27f7..93581845831b 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_txrx.c
+@@ -1419,15 +1419,15 @@ int bnge_napi_poll(struct napi_struct *napi, int budget)
+  */
+ void bnge_nq0_poll(struct bnge_net *bn)
+ {
+-	struct bnge_nq_ring_info *nqr = &bn->nq0->nq_ring;
+-	u32 raw_cons = nqr->nq_raw_cons;
++	struct bnge_nq_ring_info *nqr0 = &bn->bnq_array[0]->nq_ring;
++	u32 raw_cons = nqr0->nq_raw_cons;
+ 
+ 	while (1) {
+ 		u32 cons = RING_CMP(bn, raw_cons);
+ 		struct nqe_cn *nqcmp;
+ 		u16 type;
+ 
+-		nqcmp = &nqr->desc_ring[CP_RING(cons)][CP_IDX(cons)];
++		nqcmp = &nqr0->desc_ring[CP_RING(cons)][CP_IDX(cons)];
+ 		if (!NQ_CMP_VALID(bn, nqcmp, raw_cons))
+ 			break;
+ 
+@@ -1442,9 +1442,9 @@ void bnge_nq0_poll(struct bnge_net *bn)
+ 		raw_cons = NEXT_RAW_CMP(raw_cons);
+ 	}
+ 
+-	nqr->has_more_work = 0;
+-	nqr->nq_raw_cons = raw_cons;
+-	BNGE_DB_NQ_ARM(bn->bd, &nqr->nq_db, raw_cons);
++	nqr0->has_more_work = 0;
++	nqr0->nq_raw_cons = raw_cons;
++	BNGE_DB_NQ_ARM(bn->bd, &nqr0->nq_db, raw_cons);
+ }
+ 
+ void bnge_nq0_work(struct work_struct *work)
 -- 
 2.52.0
 
