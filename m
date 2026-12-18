@@ -1,62 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.37.160.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605994;
-	b=TOTCaQV+mxOuUh5N2RN06ZEoc+12S7xHZ6/OJFP3sNHrFOrdDX6AtNPzlAtg+2onD0wE
-	 b0VFRJyRbDvEjX2mOvXkdjt99gEbvqBYjOi81vRXZi58Zr0b878fFtKKGi3+YMTTqEX3+
-	 arZ+UKV60HAmxr5CidobsRUlQDCxfiq+LaLgC6mjccQ/1C52NUd0/1ZhhDi00z4c3FQvf
-	 hYhMQ7oBkEShRtAn5MWxCoOGHgW3jYtehLzr5L7ExbCoPW7T8VxMZ8cqA+R18IvT1p2im
-	 RWNH2TXnzPhBtU2MrE7HXTitcFCznqOi6V5EQKMA/HeerKtb36Q+j5yxy02KQ+8SDnQ==
+	t=1797606019;
+	b=lCjT34biDs5hqIxvgpBRub06soiLcmilYXFnTeb3B7XGbrI32yMwHxnRBwGtqUn+SQvh
+	 B72POZL4oOxb8erWE8nUaVLz3AVSf22325XZ9llOlplSjst3iW4aEWCGE27yYc0Rdq53t
+	 EIU/v2AjMZdiKi2HJpIyKF90UdmksnYaPuIl4i4sTS5b6KraPQYFhbIL5ikdUfBQwtHt0
+	 c1EAGnkx8B6mtvmLqUAVf19BpJj0OPWZiYXrlO1kcfDWhNzA3Tp26GqYBSzpfFYQyT+az
+	 gyY+OEgtXMGTA+M5WrxeSkUSuBuQ6G+W8X7ddz05jvhl0B6dj+zRd9Lb7bZXsI8tVxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605994;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=haQUFZp6HcW4MNdhXy1hhZXHI+9zYXyBOOs2eq3ZYBQ=;
-	b=Lx/8bCzlegeI045+Q2e/pHBzX+CUAnsmXlaVj/GJyn0krEzbWqdiIbZ9w8fHYbyy4LB+
-	 yobZ8zILvHfOsvGZsVVslEg6Hp5hZBrpdqx7ZN1mo/7eEa7l9E8+3GPub+jOv2ZsuTp2+
-	 TCsW+snoscn/ShsSuJSCtk6L7PuQqtmqe/n89CLjPAoPSJKUIiAMHC9WDFqvABbbwtIWB
-	 vM7MnxMFBe1xdbINqcJvMBLb2P9J8TDLwpJxpcmqRsVcnmTQcv/NAHt2h9H532eBr3GpZ
-	 /m6XDd2n/C9Zs4XEMG1esqxND1+McGNt9ldTNzn5fIJ00wuJzdaBpN7p6I/TD0LhEcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606019;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 Sender;
+	bh=oREtqmHB3NNj8mA/SIdQfKNL9B/nBX4eTwJ+BUUz4sU=;
+	b=ECqHfYWsj8TyKZ2HAlQrkM8Hr5cLYnWOkN/vI1uTXaFTDCj5rAQ7nrsYMzBaK5/3V/eh
+	 lNLv6smivR41xLQxiOHyUEYBPnnfTqz4O5RKPKNH7jABmupjdDu2l8rnJ3caQ8XijCzVD
+	 YDY/+I7MhtLpsXdtwk2sWDb/0n3nCPsS6g77eQgIRLhcjqdYhYi7IOgMLNht9krVvaiHF
+	 XEMGwqPtgj0mXG/a0LXriV2Z0QNGW32rk4N86+Ue5IVHQKS//6DNbsKxxMn4Co3AN8Si1
+	 c9z50H428bMFZemXuZK0Jxs8ezN/lAJIXyWzf3kwUaaOr3TISfKW2d71y4cd07NQ3Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rGJfQfFY;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dmarc=pass header.from=codethink.co.uk;
+	spf=pass smtp.mailfrom=codethink.co.uk;
+	dkim=pass header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=ry9u5PoX;
+	arc=none smtp.remote-ip=46.37.160.117
+Received: from imap6.mcr3.codethink.co.uk (imap6.mcr3.codethink.co.uk [46.37.160.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4D1606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A4D1606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9860E606A332;
+	Fri, 18 Dec 2026 15:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9860E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=codethink.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codethink.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rGJfQfFY
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797605984; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=haQUFZp6HcW4MNdhXy1hhZXHI+9zYXyBOOs2eq3ZYBQ=;
-	b=rGJfQfFY7Dd3vo2AkNRhdv18Ecp9WNIRPDX1sMpu/UgcyTp1RQEJc0seeczl99xKDgj5YllHGkyvOnSYGaYvxHzeXcJKzMvD5+1iHT1BoRnrZAOgPvUFZknNtjS3nuwtqzTOm4IOkE+sGHacTRth6aQuBsDyDqpFD9POT93z1gk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeoAVS_1797605976;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeoAVS_1797605976 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 22:59:43 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: joro@8bytes.org,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	will@kernel.org,
-	robin.murphy@arm.com
-Cc: iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Subject: [PATCH 2/2] iommu/amd: Clear stale GA log status when enabling the GA log
-Date: Fri, 18 Dec 2026 22:58:34 +0800
-Message-ID: <20261218145834.1269554-3-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
-References: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=codethink.co.uk header.i=@codethink.co.uk header.a=rsa-sha256 header.s=imap6-20260915 header.b=ry9u5PoX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=codethink.co.uk; s=imap6-20260915; h=Sender:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Reply-To; bh=oREtqmHB3NNj8mA/SIdQfKNL9B/nBX4eTwJ+BUUz4sU=; b=ry9u5PoXIwXXw0in
+	jXRzjnpsRPRV/XSKkxODMNI8K0w99OVAunTffonVjdq/7Wivng5G8W51bYoRxjAO5CWNN6sq2W17J
+	dFZmJOMngN5SZ4hETio2dPhsLP8gdPrFvSDJ0ACJCuwoqT6LdmJgjkpbd1rV5SjddJ3PWBT8h6TV2
+	GE9wLQZIF7eV6wR3XrmwK9NTsi0loBUD4w0/QWWcafnoVJeTMG0LsuZJdrjyPjmblBVfy8uTV65eD
+	athKl+ZI8PMXEgM76YG0zGAYTb5JMp9+JX4Qsi00rO5OXRYOpoew5GuHH9DBh2k4zcmIi32HIdOM0
+	cqh1zwcAgKFf2cjCQQ==;
+Received: from host-82-48-39-119.retail.telecomitalia.it ([82.48.39.119] helo=localhost)
+	by imap6.mcr3.codethink.co.uk with esmtpsa  (Exim 4.94.2 #2 (Debian))
+	id 1xeZRG-009suL-Vu; Fri, 18 Dec 2026 15:00:07 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,78 +55,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v8 3/6] Documentation/sched: Drop the section
+ enumeration in sched-deadline
+From: Matteo Martelli <matteo.martelli@codethink.co.uk>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+ rcu@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, 
+ luca abeni <luca.abeni@santannapisa.it>, 
+ Yuri Andriaccio <yurand2000@gmail.com>, 
+ Yuri Andriaccio <yuri.andriaccio@santannapisa.it>, 
+ "Paul E. McKenney" <paulmck@kernel.org>, 
+ Frederic Weisbecker <frederic@kernel.org>, 
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>, 
+ Joel Fernandes <joelagnelf@nvidia.com>, 
+ Josh Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, 
+ Uladzislau Rezki <urezki@gmail.com>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Lai Jiangshan <jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Tejun Heo <tj@kernel.org>, 
+ Johannes Weiner <hannes@cmpxchg.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Qais Yousef <qyousef@layalina.io>, John Ogness <john.ogness@linutronix.de>, 
+ Matteo Martelli <matteo.martelli@codethink.co.uk>
+In-Reply-To: <20261218-sched_dl-v8-3-f0eef46f2941@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-3-f0eef46f2941@linutronix.de>
+Date: Fri, 18 Dec 2026 15:59:51 +0100
+Message-Id: <179760599190.301634.12957342905119783489.b4-review@b4>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=567;
+ i=matteo.martelli@codethink.co.uk; h=from:subject:message-id;
+ bh=bcJsz+y9Uj52htVN0xyoWQhLns7r2CKlMyWtsGg4BjM=;
+ b=owGbwMvMwCU2KXVls3N4QCzjabUkhmxVr9Ktl3Ubpu5qLUqvWNjyzjTMw+P09hvnVmteemZyd
+ qrr7YAFHaUsDGJcDLJiiiy6tSsb6+ydJt33d/CFmcPKBDKEgYtTACZy6jIjQ5NEQ4r7s83FExzN
+ 0t0dxPWndhY8V3HLmb9PacFaPdM5lxl+Mqb4P96/zVbpW9elStlz/pUTrtywe1pStNMw8bmqrdI
+ FXgA=
+X-Developer-Key: i=matteo.martelli@codethink.co.uk; a=openpgp;
+ fpr=2D7DA9817E3F4292DF4F404D9265A9834357505D
+Sender: matteo.martelli@codethink.co.uk
 
-GAInt and GALOverflow (MMIO status bits 10 and 9) are only cleared by
-a system reset or an explicit W1C, not by toggling GALogEn, and
-neither iommu_ga_log_enable() nor the kdump disable path in
-enable_iommus_vapic() clears them. A stale GAInt suppresses the 0->1
-edge for the first entry of the new GA log. A sticky GALOverflow
-stops log writes, and its own 0->1 transition does not raise an MSI;
-with no interrupt in flight at enable time, the overflow restart
-path can never run, leaving the GA log permanently silent. With
-AVIC, interrupts targeting non-running vCPUs are then not delivered.
+On Fri, 18 Dec 2026 11:13:28 +0100, Sebastian Andrzej Siewior <bigeasy@linutronix.de> wrote:
+> Each headline within the document has a manual numbering. If a new
+> section is added in the middle of the document then one has to renumber
+> the sections that follow plus update the maunal TOC at the top of the
+> document.
+> 
+> Remove the manual created TOC and the numbers before the section. The
+> rendered HTML has a TOC.
+> 
+> [...]
 
-W1C both bits in iommu_ga_log_enable() after programming the ring
-and resetting the head/tail pointers, before GAInt/GALog are
-enabled, and in the kdump disable path once GALogRun has been
-observed clear. The log is disabled or not running at both points,
-so this matches the clear-before-enable step of the overflow restart
-flow. Runtime overflow recovery still goes through the restart path.
+Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
 
-This restores the first notification edge and log writing after
-takeover or kdump. Wake notifications lost while the log was silent
-are not replayed. The spec does not say whether GALogEn itself
-clears GALOverflow; the explicit W1C is correct either way.
-
-Fixes: 8bda0cfbdc1a ("iommu/amd: Detect and initialize guest vAPIC log")
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
- drivers/iommu/amd/init.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 69f38ca8ff87..5f4991a49253 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -987,6 +987,18 @@ static bool iommu_ga_log_enable(struct amd_iommu *iommu)
- 	writel(0x00, iommu->mmio_base + MMIO_GA_HEAD_OFFSET);
- 	writel(0x00, iommu->mmio_base + MMIO_GA_TAIL_OFFSET);
- 
-+	/*
-+	 * Toggling GALogEn clears neither GAInt nor GALOverflow. A stale
-+	 * GAInt suppresses the 0->1 edge for the first log entry; a stale
-+	 * GALOverflow stops log writes and its own 0->1 transition does
-+	 * not raise an MSI. No interrupt is in flight at enable time, so
-+	 * the restart path would never run and the log would stay silent.
-+	 * The log is disabled here, so W1C both bits, matching the
-+	 * clear-before-enable step of the restart flow. Runtime overflow
-+	 * recovery still goes through the restart path.
-+	 */
-+	writel(MMIO_STATUS_GALOG_INT_MASK | MMIO_STATUS_GALOG_OVERFLOW_MASK,
-+	       iommu->mmio_base + MMIO_STATUS_OFFSET);
- 
- 	iommu_feature_enable(iommu, CONTROL_GAINT_EN);
- 	iommu_feature_enable(iommu, CONTROL_GALOG_EN);
-@@ -3120,6 +3132,18 @@ static void enable_iommus_vapic(void)
- 
- 		if (WARN_ON(i >= MMIO_STATUS_TIMEOUT))
- 			return;
-+
-+		/*
-+		 * Clear stale GAInt and GALOverflow left by the previous
-+		 * kernel: GALogEn transitions clear neither. A stale GAInt
-+		 * masks the first 0->1 edge; a sticky GALOverflow stops log
-+		 * writes without an MSI, and with the log halted no restart
-+		 * can ever run. This W1C matches the clear-before-enable
-+		 * step of the restart flow.
-+		 */
-+		writel(MMIO_STATUS_GALOG_INT_MASK |
-+		       MMIO_STATUS_GALOG_OVERFLOW_MASK,
-+		       iommu->mmio_base + MMIO_STATUS_OFFSET);
- 	}
- 
- 	if (!AMD_IOMMU_GUEST_IR_VAPIC(amd_iommu_guest_ir))
 -- 
-2.43.7
-
+Matteo Martelli <matteo.martelli@codethink.co.uk>
