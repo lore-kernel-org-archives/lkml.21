@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615656;
-	b=PTOvZx4vRp0krTnbRZNjMJyB6wqWQPFsTkIDRkN+L/Iph3P+TdGpVc2ly14rjW1JNQt6
-	 Z5mNTY+Rz9+Dk2xKZXUk6n4jCiV9wSZZkvPmVeHy+IjeJ+9jh6McDTT6kU50tJGjUEsWj
-	 F/NvsHJnmSWyrOc4+ej2cDeiXnp6KzXHD0mAWqSM9en4Js+TOEeIiKiCLMoEPsuVNp1Ip
-	 2SDqJfVX3nZVxvB9csEFEQsKJpYHToV4MsVFWBWJ4HPB/ZPL+OiamLbfQ/pogl6cO6Jhx
-	 71yEvQWe17mKvk5CQtsP3QDabn1AP9DWpG8DSrpXoQaQ+Up0av5BhmYUPfXhouRsPDg==
+	t=1797615702;
+	b=1c2JD+zBlPxTbPTBIZ3Qn1z7FRZU1kRCfIci+SE8xegh6hVxrW5JMmcZ8HV9AwZNh7fL
+	 1+jJVIPwha9vMtaf1UYFTDs9/rBekNwrntpo7j0hYoRrJYP2ZC19Odv1Dckx7iM5MTySs
+	 J1IfrvOQw6Axy0f0nHX7HwVvYVxp65QAcipZIG7jEHA2GWQHZO+Rvt+AI8Tg5aWaQy2JS
+	 3CCBa9I8E/TFYPghFMgOBf5pEYPePhDCIsYahIEz5tkgoGdFexWTE173l8StSlKNNWHQH
+	 SwC61r6QIfiqaQQ7Jk2VdcChM0wVs0W4/zjCpzykjFqy2WAgX22tfzhjKdMJjDWrEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615656;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MFB6s5umM9v3saWICdYzmd5axH4wBQy7jZZYHopptp8=;
-	b=mOTqOD0Ep1x3PYFes4XZbEknkhozEHp7z8tB28VCH13uGL82nf45lR9uB9ShdnftiBLS
-	 Qu//q/EOFJvkvE45eLYZE+8GhqI+4+4j09GNgxkqN1cCWys17tE2o7ifPfJRUxd1vPESw
-	 +IK/6fU0/i1RBT4Rbql3HLi1bFLILxQhX2rjUVaij+/SMmTR70nLBrxd587otZ9T6yvDD
-	 eyvoWXl8+1rYdydbowe/t92W2bprh8E518945bqd0LBBoQnfo0WNyV0+mV+jyV9g0m7gN
-	 iBYVDka9L7OtUtPFZnhfuk32uhoa5LKPOPTUVBeO4ukc3Hw9h0GsysCdHpeiKvOvC4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615702;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	b=ke4TENDAKTgMRDgmUjBIBjRfJpvey3mXrhOz/JKl+83FpyhCepu0AeEoV1egb5GwBH0j
+	 13zuiHByRyoxZQ6s8oQg0oIVgc0+22mnLTssiNSvXR/He/+zcOXe3/W6Eaok+XWHZgeXh
+	 7wgGwlO/+KWOnB/mFCWOahJ2UucBD1XzBmOIrFelu4GE6q/XnNwH3FNIiUQ0TDgTzjNqQ
+	 zfDKyURmSUMeCqMtcKOslmxXapYsH+62L7CgF3KKhwcym/ka7fuk64b3qJkCxSNehqsk7
+	 g3NlKE4YjS+4ErgYVLlkkPKJcN/OygvfpfixaoLwpoJRE0boAWwhmPb3PioMVsmJbvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVooaAgq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43366606A32D;
-	Fri, 18 Dec 2026 17:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8A7606A32D;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVooaAgq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E769A1F000D9;
-	Fri, 18 Dec 2026 17:40:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CCE1F000D9;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615656;
-	bh=MFB6s5umM9v3saWICdYzmd5axH4wBQy7jZZYHopptp8=;
-	h=From:To:Cc:Subject:Date;
-	b=kVooaAgqU8AfyL6lI71phKv9B2Rfv6iYFUtkwLNbBJr8EB3Q+hDK2r79XpO3KXnQX
-	 XLl/adxx75pepLxQ32BZ9mdOqSWP/3JgcPycpNG0e/66KGSV+HuFp5FnHqkpFxrbUE
-	 IMdUvAuGl7418Zv0tp9CxuQutmCBqxfBc21V99TWEDixn8RFYZc+zHCGRoeCUiT7Az
-	 MffJN0NH28t6FspVLPW7cKhY0HDcDFOJB15oSgXa5m3bH+1de0UbnU6MjZXUY3BHSP
-	 tkwRNzkBPXB2WDQ+paph1Q4nKTAM4CkkC+c5NPCBQC8O5qYTKmsNresxKHqoZHi3pD
-	 8Npl6avosR5Vw==
-From: Tejun Heo <tj@kernel.org>
-To: David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Kuba Piecuch <jpiecuch@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	David Dai <david.dai@linux.dev>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND sched_ext/for-7.5] sched_ext: Expose WF_CURRENT_CPU as SCX_WAKE_CURRENT_CPU
-Date: Fri, 18 Dec 2026 07:40:55 -1000
-Message-ID: <20261218174055.1964442-1-tj@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1797615702;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	h=Date:From:To:Cc:Subject;
+	b=OphrfgCzo/DzH9N0FsDSW7jePkXunQ+HUfhSynORRrBY+tHHYcWF3oVW0JBn0xDVO
+	 Tn49za22smJw7fqtkt7oxKCU3PxcjFJKxsmHRsJ64Lx6Ex57m6zTaGWqcT3D0ce3ev
+	 YBNEFts1I/4O8DB/NLt8Um7fXXdKRyDIbrariRLpU8caBJx6yHxNnPQmWFkcfgV1XL
+	 kGCQhWYxKAYQwTAzK8cDNXUxW3EeFUssGIeKpA04QaKyKcX5tocj3O+oHeEN44CUY1
+	 dPsHElZB58ljmUAmk/2ZYOyppNj8phfySCFUKGeeN7xve2kX7+Cva9Q9g4qMfvq+oD
+	 eDkigl5cyctfA==
+Date: Fri, 18 Dec 2026 09:41:42 -0800
+From: Kees Cook <kees@kernel.org>
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Shuah Khan <shuah@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: [PATCH] selftests/seccomp: Test a traced syscall(-1) on arm32
+Message-ID: <20261217224244.1431528-1-kees@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,36 +59,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-BPF schedulers that want to keep the wakee on the waking CPU for
-WF_CURRENT_CPU wakeups test the raw bit in the wake flags that
-ops.select_cpu() and ops.select_cid() receive, because enum scx_wake_flags
-doesn't expose it. 5d3b64b97096 ("sched/core: Renumber WF_MIGRATED and
-WF_RQ_SELECTED consecutively") moved the bit from 0x40 to 0x20, which
-silently turns those tests off.
+negative_ENOSYS skips 32-bit ARM, also under a tracer or a seccomp filter,
+so nothing notices that a traced syscall(-1) returns its first argument
+there, and not -ENOSYS.
 
-Add SCX_WAKE_CURRENT_CPU to enum scx_wake_flags so that schedulers can read
-the value from BTF. On a kernel without the enumerator, the bit is 0x40.
+Run that part on ARM too. What remains skipped still raises SIGILL: any
+negative syscall that is not traced, and negative ones other than -1. Give
+the latter a test of its own, and have both say why they get skipped.
 
-Cc: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Tested on 32-bit ARM in QEMU, where both variants of the traced test fail
+now, and pass if syscall_trace_enter() sets -ENOSYS first.
+
+Written with an LLM's help.
+
+Signed-off-by: Kees Cook <kees@kernel.org>
 ---
- kernel/sched/ext/internal.h | 1 +
- 1 file changed, 1 insertion(+)
+Both variants of TRACE_syscall.negative_ENOSYS fail on arm32 until
+Wei-chung Hsu's fix[1] is in, so this should follow it landing.
 
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index 9dde434e4365..01967c0edebd 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -1875,6 +1875,7 @@ enum scx_wake_flags {
- 	SCX_WAKE_FORK		= WF_FORK,
- 	SCX_WAKE_TTWU		= WF_TTWU,
- 	SCX_WAKE_SYNC		= WF_SYNC,
-+	SCX_WAKE_CURRENT_CPU	= WF_CURRENT_CPU,
- };
+[1] https://lore.kernel.org/all/20261209223459.3959288-1-weihsu@google.com/
+
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
+index 66bb53bad93bc..32f17197f0222 100644
+--- a/tools/testing/selftests/seccomp/seccomp_bpf.c
++++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
+@@ -2234,27 +2234,38 @@ FIXTURE_TEARDOWN(TRACE_syscall)
+ 	teardown_trace_fixture(_metadata, self->tracer);
+ }
  
- enum scx_enq_flags {
--- 
-2.56.1
++static void expect_ENOSYS(struct __test_metadata *_metadata, long nr)
++{
++	errno = 0;
++	EXPECT_EQ(-1, syscall(nr));
++	EXPECT_EQ(errno, ENOSYS);
++}
++
+ TEST(negative_ENOSYS)
+ {
+ #if defined(__arm__)
+-	SKIP(return, "arm32 does not support calling syscall -1");
++	SKIP(return, "arm32 raises SIGILL for untraced negative syscalls");
+ #endif
+ 	/*
+ 	 * There should be no difference between an "internal" skip
+ 	 * and userspace asking for syscall "-1".
+ 	 */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-1));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -1);
+ 	/* And no difference for "still not valid but not -1". */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-101));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, negative_ENOSYS)
+ {
+-	negative_ENOSYS(_metadata);
++	expect_ENOSYS(_metadata, -1);
++}
++
++TEST_F(TRACE_syscall, other_negative_ENOSYS)
++{
++#if defined(__arm__)
++	SKIP(return, "arm32 raises SIGILL for negative syscalls other than -1");
++#endif
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, syscall_allowed)
 
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
