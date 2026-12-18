@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583577;
-	b=gnSiGAkKYG+NpZ0/UzUSnvmDKTWgHpGPXnBHEK2Lo+VNRLxz0zaWlAVCdA1s49rOHFvt
-	 /5zUcwfB5F9liF5aacwYHwAQ7sVub8tivMve9ixkH22GYGRxAam+8HGJEWPvv7iQWO5ux
-	 iN1U16kuM65bM9l14F5dt+Fdn1YZkx1+PXipFxSxWIGFzK7d8F6FgAZoSJuhGhioPCOgq
-	 eCZ1OEAY51dnBfJY2NVnik/cPtMx9UKrC02jFFxfQ62D6fhvPn2YwL9+wSOwu8F9a7Fnh
-	 rv7/+btxk0Ei3Um45a+cWeUHioWNDDVTjnMt13Csm6wM/ZUZ1UgKrcj3D5GCi1r/aRg==
+	t=1797583578;
+	b=UbrkyVa5JTKj9/8t4tnkxviLuNuTSD89fJ5PKMkylv796eIiW0cKceRBl/nTXDTlTe+e
+	 t7IMtkZxUwUlMNYv2PlIyuDHbIJm4Mc8Ol+JYhVA9nRnoJueotkC66/BduzvS3RGcsWXW
+	 9+NC//5ZD11x8F2O8BEVIKE+Xn/2DUjvmqvfTF+ch6TNkp9zoQ4DOTFGdsyqkMExK5yhh
+	 ygbUTu90KqKpzfi28JxHnmwv9r8PvhIgKd19WM3BMEnFgVmCUjNkSrfo28c0aUSpDt6X9
+	 3HiOsRWoHqaaqgv1Tgi+JnQkagFO1HodhHWAGb56E8ESfRyOVEgpVjAqy8O1ZD9RI0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583578;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Dq4uKkyPn6UKQICIBQLNvEnlWh9UfjdHG/dYMXMVAAA=;
-	b=f06KvOZboaI7jzQDoVgbVPiQ6uUlU8kkBzdCZPapRewn0pWI3EgXa26hdbScnNCLTPIe
-	 8sm/oHn//nMSTxfVZtRu6RShXjuaKOuf/jpKALZAQ9uzKI5T0zeAUYddvCEmADwdPopeC
-	 4DvU0/9AU18ofnYHzYUxmVoITzjgjouqJm46Cpt80C3fGIiQeQeM4T7v9afuX6S2GCRje
-	 eG61gN5vFHf64Pe2ze3B8pEJ4x6rjpQDvUuIhgD+sLccNSD9vumBcenrhLYm5d/4bRr05
-	 /Nv68pvdXBvmWf1Ll1L75MflQT8oU2rhUuU6LLWMwS3LOJc+Vy4TXcmwxPb5HQSrcFA==
+	bh=QqnD8IJ9oV9/6fLt2QI9JSIgYGgkd1n4iVO0iqkvRe0=;
+	b=hJeH3ygn4osbHKGSq220xWvZ3bBmbGdCxGvtGnUMpW8HztKR6NAKEGkmaR8niuocx2Cc
+	 Rt4zVXPPdaaIiv6jq5x7bKDxYU/ev7dzQ+u/Fqz8zLUwTlDlv2zCexGlThVh+/WHiPg0B
+	 yip3Vzp/hzu6oVwoe3I3mw5qial7+Pu3sgNPBPfcOP3YdiceWwB0I+ZicWNSaVB6s4bBB
+	 janrSsdpVGaFB0vN9itswxPbYJY6Ar6owIL54mhsvaRQV6RJLfoy2hUxDoqxHkNFPqd+w
+	 /b2nSJu+/DiHPXhK/CTX+9L0ksU24Whuh7Nrstm9EhSOvG2H2ntd/x9ooTxipNU7m0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="biY/dUlf";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kkQcyf3k;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A740606A333;
-	Fri, 18 Dec 2026 08:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A740606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45309606A6A5;
+	Fri, 18 Dec 2026 08:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45309606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biY/dUlf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kkQcyf3k
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797583576; x=1829119576;
+  t=1797583578; x=1829119578;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Dq4uKkyPn6UKQICIBQLNvEnlWh9UfjdHG/dYMXMVAAA=;
-  b=biY/dUlfwnvrwRHXcOwkEp2hCcMYSH4cIEu0BnsBp0Q3Jxyu6u/LFarv
-   3jJicOO+UJPru9fUN05caUSASRRZniW//kR1K/hAuGhadZmbAKaVDKpLQ
-   r6tJi0c8aBrmpmagbIhfmuC6pC1a15oxSGxPRab/dYm1PK+o+9FNfKuZc
-   1pQe6cQTOy9VRpHSditNfl7HoOUevntsmYWNEvdQ9zQfl5QfyxySH+xbO
-   AdiRfPdpNF1rVN/SLF75Cpv+KZ17yyDEXhRNeN5fVMftCiNUMXQe8x6L7
-   Y57B/zPSoeC+bylAESr+vD/b52Rmda+qKYU2yv83frHj0cbDkoQhAXKwK
-   A==;
-X-CSE-ConnectionGUID: bv94OHLQTHCOkWsvBt53yQ==
-X-CSE-MsgGUID: NRfCKi/3TYOGOPRi4tY7+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654445"
+  bh=QqnD8IJ9oV9/6fLt2QI9JSIgYGgkd1n4iVO0iqkvRe0=;
+  b=kkQcyf3kGiLixNq5QpgLI4hIPy2jzqciY+UuBv6ldM0ziC+cDQ+GXSuW
+   GOq8TL7Maw1Plufgrxtt6s9eaLD/Xhh+wscg0dQDTWJCXroUaHMmhsNOq
+   PxqL/xCfhJD8cq+g4TtVs67RsGo7GhLMm4i60YU2gXUkASDuK/OCpSJYY
+   M11jh9fUlnhgVa2N64m3ahx+m11Q8uHEOcbBw8u0B/vlCcUutkUL4DD+b
+   RntdsPvDWjfvNS7+ATrcbOqWjTKuUYMTjnz6kcgW0reCW3EJW6xaeoQZ3
+   C5dHgkaYR9JG4wT1uo9zmDOHmHi/nU5A83lIqCMaAHaIjOfuJF14bMMbP
+   g==;
+X-CSE-ConnectionGUID: 8IzsiEE6Qt2ZVx0bGBgYVQ==
+X-CSE-MsgGUID: uaxcYEvLQEW/eeX92eoC5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654478"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654445"
+   d="scan'208";a="6654478"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:15 -0800
-X-CSE-ConnectionGUID: RN45x2rmTjOFDro6ckt6Pg==
-X-CSE-MsgGUID: ha4KGB4UQdy5971xXQh7bQ==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:18 -0800
+X-CSE-ConnectionGUID: pce0zbPBQcWXz5QsxnsM8Q==
+X-CSE-MsgGUID: RYavR/ltSreXn07ps4XVLA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18103363"
+   d="scan'208";a="18103379"
 Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:15 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:18 -0800
 From: Chao Gao <chao.gao@intel.com>
 To: linux-kernel@vger.kernel.org,
 	linux-coco@lists.linux.dev,
@@ -78,9 +78,9 @@ Cc: yilun.xu@linux.intel.com,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	x86@kernel.org,
 	"H. Peter Anvin" <hpa@zytor.com>
-Subject: [PATCH v5 01/11] x86/virt/tdx: Add a helper to read a table of metadata fields
-Date: Fri, 18 Dec 2026 00:43:05 -0800
-Message-ID: <20261218084334.21974-2-chao.gao@intel.com>
+Subject: [PATCH v5 05/11] x86/virt/tdx: Convert the td_ctrl metadata reader
+Date: Fri, 18 Dec 2026 00:43:09 -0800
+Message-ID: <20261218084334.21974-6-chao.gao@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
 References: <20261218084334.21974-1-chao.gao@intel.com>
@@ -95,102 +95,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The metadata field readers get_tdx_sys_info_<class>() in
-tdx_global_metadata.c were generated by an out-of-tree script. That has
-not worked out: the JSON file they were generated from is neither stable
-nor authoritative enough [1]. The goal now is to maintain the readers by
-hand and to establish one standard way of adding a metadata field.
+Continue converting the metadata readers to the table-driven helper.
 
-Take get_tdx_sys_info_version() as an example:
+Add a mapping table for the 'struct tdx_sys_info_td_ctrl' and walk
+the table to read all its fields.
 
-      if (!ret && !(ret = read_sys_metadata_field(0x0800000100000003, &val)))
-              sysinfo_version->minor_version = val;
-      if (!ret && !(ret = read_sys_metadata_field(0x0800000100000004, &val)))
-              sysinfo_version->major_version = val;
-      if (!ret && !(ret = read_sys_metadata_field(0x0800000100000005, &val)))
-              sysinfo_version->update_version = val;
-
-The read-check-store sequence repeats once per field, and an error does
-not return. Instead, each read first checks ret for an earlier failure.
-
-Both can be avoided because each reader fills the members of a single
-structure. A field can thus be described by its ID plus the offset and
-size of the member that receives its value, and one loop can read a
-whole table of such entries, returning on the first error.
-
-Prepare to convert the metadata readers to the table-driven approach.
-Add 'struct field_mapping' for the table entries, FIELD_MAP() to build
-one, and a helper to walk a table. Annotate the helper __maybe_unused
-as there is no caller right now.
+Annotate the table as __initconst as it is referenced only during init.
 
 Signed-off-by: Chao Gao <chao.gao@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
 Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
 Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
 Reviewed-by: Xu Yilun <yilun.xu@linux.intel.com>
-Link: https://lore.kernel.org/kvm/1e7bcbad-eb26-44b7-97ca-88ab53467212@intel.com/ # [1]
 ---
 v5:
- - Rename _type to _class in FIELD_MAP() [Binbin]
- - Collect Reviewed-by tags [Binbin, Yilun]
- - Rework the changelog
+- Collect Reviewed-by tags [Binbin, Yilun]
+- Shorten the changelog
 ---
- arch/x86/virt/vmx/tdx/tdx.c | 42 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+ arch/x86/virt/vmx/tdx/tdx.c                 |  6 ++++++
+ arch/x86/virt/vmx/tdx/tdx.h                 |  5 +++++
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 17 +----------------
+ 3 files changed, 12 insertions(+), 16 deletions(-)
 
 diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 96ced0494b68..fff3ba578fa7 100644
+index fbfbc9906481..8dac851699e7 100644
 --- a/arch/x86/virt/vmx/tdx/tdx.c
 +++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -395,6 +395,48 @@ static int read_sys_metadata_field(u64 field_id, u64 *data)
- 	return 0;
- }
+@@ -461,6 +461,12 @@ static const struct field_mapping tdmr_dpamt_mappings[] __initconst = {
+ 		  tdmr, pamt_page_bitmap_entry_bits),
+ };
  
-+/*
-+ * Map a TDX global metadata field to a structure member.
-+ * @field_id: The TDX global metadata field ID.
-+ * @size: The size of the structure member.
-+ * @offset: The member's offset within its containing structure.
-+ */
-+struct field_mapping {
-+	u64 field_id;
-+	size_t size;
-+	size_t offset;
++static const struct field_mapping td_ctrl_mappings[] __initconst = {
++	FIELD_MAP(TDX_FIELD_TDR_BASE_SIZE,	td_ctrl, tdr_base_size),
++	FIELD_MAP(TDX_FIELD_TDCS_BASE_SIZE,	td_ctrl, tdcs_base_size),
++	FIELD_MAP(TDX_FIELD_TDVPS_BASE_SIZE,	td_ctrl, tdvps_base_size),
 +};
-+
-+/* Read each field in @mappings[] into the structure at @data. */
-+static int __maybe_unused __read_sys_metadata_table(const struct field_mapping *mappings,
-+						    int num_mappings, void *data)
-+{
-+	int i, ret;
-+	u64 val;
-+
-+	for (i = 0; i < num_mappings; i++) {
-+		ret = read_sys_metadata_field(mappings[i].field_id, &val);
-+		if (ret)
-+			return ret;
-+		memcpy((char *)data + mappings[i].offset, &val, mappings[i].size);
-+	}
-+
-+	return 0;
-+}
-+
-+#define read_sys_metadata_table(_mappings, _data)	\
-+	__read_sys_metadata_table(_mappings, ARRAY_SIZE(_mappings), _data)
-+
-+#define __FIELD_MAP(_field, _type, _member)			\
-+{								\
-+	.field_id	= _field,				\
-+	.offset		= offsetof(_type, _member),		\
-+	.size		= sizeof_field(_type, _member),		\
-+}
-+
-+#define FIELD_MAP(_field, _class, _member)	\
-+	__FIELD_MAP(_field, struct tdx_sys_info_##_class, _member)
 +
  #include "tdx_global_metadata.c"
  
  static __init int check_features(struct tdx_sys_info *sysinfo)
+diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
+index 4faf07925dc0..8bd8928c1802 100644
+--- a/arch/x86/virt/vmx/tdx/tdx.h
++++ b/arch/x86/virt/vmx/tdx/tdx.h
+@@ -73,6 +73,11 @@
+ #define TDX_FIELD_PAMT_1G_ENTRY_SIZE		0x9100000100000012ULL
+ #define TDX_FIELD_PAMT_PAGE_BITMAP_ENTRY_BITS	0x9100000000000013ULL
+ 
++/* Class "TD Control Structures" */
++#define TDX_FIELD_TDR_BASE_SIZE			0x9800000100000000ULL
++#define TDX_FIELD_TDCS_BASE_SIZE		0x9800000100000100ULL
++#define TDX_FIELD_TDVPS_BASE_SIZE		0x9800000100000200ULL
++
+ /* TDX page types */
+ #define	PT_NDA		0x0
+ #define	PT_RSVD		0x1
+diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+index 2401b3f4d271..cdf0c648e5b6 100644
+--- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
++++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+@@ -7,21 +7,6 @@
+  * Include this file to other C file instead.
+  */
+ 
+-static __init int get_tdx_sys_info_td_ctrl(struct tdx_sys_info_td_ctrl *sysinfo_td_ctrl)
+-{
+-	int ret = 0;
+-	u64 val;
+-
+-	if (!ret && !(ret = read_sys_metadata_field(0x9800000100000000, &val)))
+-		sysinfo_td_ctrl->tdr_base_size = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x9800000100000100, &val)))
+-		sysinfo_td_ctrl->tdcs_base_size = val;
+-	if (!ret && !(ret = read_sys_metadata_field(0x9800000100000200, &val)))
+-		sysinfo_td_ctrl->tdvps_base_size = val;
+-
+-	return ret;
+-}
+-
+ static __init int get_tdx_sys_info_td_conf(struct tdx_sys_info_td_conf *sysinfo_td_conf)
+ {
+ 	int ret = 0;
+@@ -81,7 +66,7 @@ static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+ 
+ 	ret = ret ?: read_sys_metadata_table(features_mappings, &sysinfo->features);
+ 	ret = ret ?: read_sys_metadata_table(tdmr_mappings, &sysinfo->tdmr);
+-	ret = ret ?: get_tdx_sys_info_td_ctrl(&sysinfo->td_ctrl);
++	ret = ret ?: read_sys_metadata_table(td_ctrl_mappings, &sysinfo->td_ctrl);
+ 	ret = ret ?: get_tdx_sys_info_td_conf(&sysinfo->td_conf);
+ 
+ 	/*
 -- 
 2.52.0
 
