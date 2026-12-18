@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594578;
-	b=zRCVTXbnTDDPYmIkLc0Kusqdvinsqm29yPP6PsTGsb8XuS1RcezfNiRD9/r0GOpNOR4g
-	 YgYU2I5zh9vsmn6ScmQlUCcvTEVnAo7lhjkDWWg53nloT49l/HX91EdFzI9AMNWSUMHE0
-	 dCl7K8Z/UNgmYkbUONid8dschl++R3rDTL09F9j5NB8lpz/Zf94GiBUaGP3TavM1JodNA
-	 0GzE45H2qGyk5pGYW7nLmG4DsxaDjuocJGfUBHHeWVeiEAblUwXailQv7ExY6+OnkkaTw
-	 FIKBuR7Gk9b66QBMuY2UqQgFQggiEcAM4MrOIdxViNqjJZXQDTcX4M9Lr3zJ0FcFGSA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-	b=KdQ+P32RGeP0Deu/FChp1LmA6Ytq9xNTdLmLL49/4xApJlrI5ekZNWMNPVZ9AIYgb3qW
-	 5aogUCeB79D+vg+TZJ01Yn3i2cfgb2KUIDTbecT/fJrt7M/nFqNyypFAg1rKJi5di6g+K
-	 KoHhf3LidHwPjz0+Yd+OPRqMsY+Bh4zEj2bXh2Xm4NbgirMfcNLbYc+FKmC63rEhXwdre
-	 HH3M48NW0adA9LXNuVdPoXWyuJDGoRnhRYxNwMnNttK106U0119V3jYk9MhGZvUfh1xtK
-	 bdWTZMq9Teptjf451OdIIqncmbNmmUFJFSQzRbTYN7+n9g3srAgd7jLoie98PH6WMxA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JrV1ekJM;
-	arc=none smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797594573;
+	b=hGKpjQwwQRK4wK24cWOah1kyUGwmj5+1WdIn1fKP/iHlc/PJ5Z+KYOAVNwYpqH8iI7nb
+	 f/agHh6Zj1C4gg6XHMHSgKp8Sj+2y/aXAiHxfPqS4lWkEmKdljsu38vF9r0TC4Os7aM/Q
+	 9ugZvrYTRwb26PlxkdK14crbOfrDKotdLHxWCj3NcL2KuQpeD98reKt1du5rFrlFXFaVM
+	 HcttuL/a/O1lCobyXHV2u2f1aEOF9cLJSDwaJLiHVbi2i6zDRrhekOs+g7z+sIlfSHmsd
+	 tYZEX6abFAwC506z/PKW8qSbVErGr5nzgzsT8rO9SsX1fSs4FFc22HRnFNk3vmCvqzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594573;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ca2sOA8Ir5x9Y27aTDI1+tgY0ygoa+O/0jUUJZdEUDU=;
+	b=rUZ8r6QR0kO5ibyxATCA+H4Jr9h9WMLtZPM1qBxv0DFhYS7OeFfFX7yFUSYmX6CZ+xLu
+	 mMPvD2Um29NIUJNRAtkr0bAxBXf2dEB+bqKiYyb8brNOms3ZbOg3bb74TYAi7M4i3OQ6z
+	 yeZShmg5fO+eTFUKmgIoPWX2LP1vGXY5+pN1HJVGTZ9kxKQbAiif+3oak7wA15HxI6xWC
+	 Vg5PfqFOWceH9CW/Lgr9gSteoJeB4wRUSCRt8deokzDg1JX5aU9hXJbklwXINSZGYZKli
+	 wIDZQ0mj77OIDh32bB/RpeqauWSUyh8LG2M4KU0TTJE5tuXwEI9KsjhXjNhUiq4tEhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nZdejVJJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.43
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012043.outbound.protection.outlook.com [52.101.53.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FD3606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FD3606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD654606A32D;
+	Fri, 18 Dec 2026 11:49:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD654606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JrV1ekJM
-Received: by mail-yx2-f5.google.com with SMTP id 00721157ae682-8b7d067fa27so3055427b3.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:49:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797594576; x=1798199376; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-        b=JrV1ekJMHaX/zJTZmna7PRqSWlUfF7+EdiAvOyAMnHHl54TNt+jD4nrJF1qOR5YXtF
-         UetdB2nyIsCX+YdgKFgzcrrMscKLiSVaf1LeoXaQqvDz+Pp23rLLZFDeGWlh61TO8vvL
-         zM1+iXDJR+/FkmkhGzUC31dKeJhC3bu780+PTPhODE/JHmtnxg039cBX19M7eW0Sk6Pr
-         NiTu2Y9Jgt9NR25saZwWLnwpL3ZydXjScFVokF/BWP1Ob0qqQFvuk2z8TwqrH5SSEet0
-         3d0YpBLQy4aDHO25M0jHGyid3Ih6aOe/mJsRcFQCafrPunVSS8nNyWYnQo9qN7CPNIvJ
-         avRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594576; x=1798199376;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-        b=KamMigC7IJfPodeAWH+bTFJEhMvWLHBVRp9ti1BTXWvar6PI9lXoWgTaiwNpgJgBd/
-         /lf4rxn/NpoqqZHj+cuVvqcI3k37E5rF7vfzsyXCF90l/n6FWhtq7/Cug2TeSVcxIR5u
-         wb8i/QeKlc/DDFoVaeSMRvijrEhyEsCLFa+xYZIWBASDBUCfbFM6O+hMXGOjZj8kXluX
-         Wa4FppO7A692GBbdCBI/ShLfccixomgB+iPHi5h37axCdDpkuVPT2raVFzZi7nHbg7do
-         Uchh9n2z+2c1er+qGy1wDjB0yLXqBntnqcJESKbB2MJ74hBHUtJfqblw6w67oGlDRnfn
-         RXLw==
-X-Forwarded-Encrypted: i=1; AL+hErHN7Pw8qmmq9R5DnDUR+S2tvPQxoj74ViygynW27m2D2jCipooYKwMHOST3yUShXcY9kn4waSA+pGEqb3Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmA8XhyPqeB9NwJW/SUa3m6RbvJ1vGwFv9oxpXeUnQlhcHeH9Z
-	/p8cdN5hFgyzZ0JDwvlJA19OdU9kIu1RH4cExsMQwsepOd7R8IAX8GEG
-X-Gm-Gg: AZFdTZefPlUCCr0cWQRwdXMD4NPEeaD9MA7wwgAhJTlb7xN65LaeGBmHZTLs03Dsx9G
-	imUyrBMEsSf3KbgAsw5QycByb6GCecboygOj/cs9NzyI4GSWhxOOD1rgcb6SQxxix+VxaVK3x2f
-	T/UlZ7uqqqg7IBzzNPciGTDCKu7+X1XCGFYD8FCO/wWBpbzNSy42bxf4iSyJ+bsk+wIlEz/RFtu
-	b/cbLVH64SphTz8Aw9L+jsmIo5hai97NmBhxoWFM8I2dHgaolkOi4GHxmgEss3TXkwRJiols95Y
-	kRPSMIGoFBVr5wiZLQVVJuVV98xrwpZMOjD2gtuKGwWTzjo6BC+39PXTM4yW0YAr9aePsCTK7cs
-	lQEZhkVbcMoqjahJsIlqssmG9iSOfNOAH2cxCcUQx8T+5Vy23BmY9Tf1DPqfI6uJiTZw+4dISWT
-	/LWid9Wc2yuhxG/QrLz8gXQ0wx5JZIBg1bcIEXMD/wzoAWYVJ0azFhyG5Gpvi3LpOoUAwD8ywo6
-	8SsuhT8+GOJcQoNTwGqBlNBIUc/+kBUPMJSJGI9WROl1DXCX3rSdkUfA4Xa0dgmHy3S1AJ+XsQK
-	TEgmSKmNn4FAfskA7Q9Jh02JZBO7GrJZkTWgP2pid29mV5tO+wjx47ps8g==
-X-Received: by 2002:a05:690c:a845:10b0:8b7:f07b:784e with SMTP id 00721157ae682-8b7f07b78e6mr7933487b3.42.1797594575620;
-        Fri, 18 Dec 2026 03:49:35 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8462fe3sm52356017b3.28.2026.12.18.03.49.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:49:34 -0800 (PST)
-Message-ID: <2d4c2df3-3502-4fd5-825a-5c4ab9b3f90f@gmail.com>
-Date: Fri, 18 Dec 2026 06:49:33 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nZdejVJJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RNjp5JuAxOy6B60oExavM0SCnVHCYBj72hSUvyh1KFMhBh3i5I0/kKpP3sVBihK1LjN6AcIBN8eP+JJxd3F6OxEtS6Zxp0ufC9vykCJNIzwhNbVcirzc68QgflmpBDazEKcqsxWsohktXTn9WuKgAixBvWvrM6uaCO4cnMohdfDMrKug/xbWKi1+p03U0OHS/SqVo9aqIZFoShfc9cHqTpvh8xMZxf/Z0/4JI7iT352+Uk7/biNWN809NWb9JXQXLZ+w2+0BLx3GW81fI0wdovFcH42UlTploKZNcqZ4LZG1QU2giFjgmb00OKyVaCsuKx2UcrQDV01ZVO6iw8FrIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ca2sOA8Ir5x9Y27aTDI1+tgY0ygoa+O/0jUUJZdEUDU=;
+ b=M4OPwIIuCrV8UymDRLgLg7jtWrcF5IS4TvKYdRKCChZ3BId5HIMUh3440e0MT1/UUv2mb0IBagyomyotld3R6oc0S7xGZv30QW+ygdZijYLqKFsDc1cDQ87Vpe1v2HmR397lTfm8xPkQq+V6xBZF1D++LMHkDaOIlcBHgujDV5WaQ6Ye+39hxIWErKGYTlLJ5ROS9erkcvX/YqZrBqdNSFNs14DapVUSpouOuWDTr3CXPxU3XWNWm1IOuzrUHXAHCavEgoDVtF2pT8Zf0WW5R2rZpdnsVczMmZg9MpOIrkCEm2qdwUrfO7GX0Cxx5C5sWZUfw9o4cLyyx9SX39eP5g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ca2sOA8Ir5x9Y27aTDI1+tgY0ygoa+O/0jUUJZdEUDU=;
+ b=nZdejVJJ0CStRh4mDYnEt9AECXLocAs7cuhM4eA+QscXVwzsuE7UuabgUdTqXU77F+RL4ce3wNFWKje6/VDxRslo0TtT/U2MRp2PIPfP73eNOK/2wPgt2BtnwnFWgG6CS3aLnHKSX+AvDi0FzlViJ67Dg2f8ZCseJKDkhe4AdrU=
+Received: from CH0PR03CA0111.namprd03.prod.outlook.com (2603:10b6:610:cd::26)
+ by BL1PR12MB5969.namprd12.prod.outlook.com (2603:10b6:208:398::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 11:49:28 +0000
+Received: from DM3PEPF000265BF.namprd03.prod.outlook.com
+ (2603:10b6:610:cd:cafe::4c) by CH0PR03CA0111.outlook.office365.com
+ (2603:10b6:610:cd::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 11:49:28 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DM3PEPF000265BF.mail.protection.outlook.com (10.167.23.180) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 11:49:28 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 05:49:28 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
+ 2026 03:49:27 -0800
+Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 05:49:25 -0600
+From: Abhijit Gangurde <abhijit.gangurde@amd.com>
+To: <jgg@ziepe.ca>, <leon@kernel.org>
+CC: <allen.hubbe@amd.com>, <nikhil.agarwal@amd.com>,
+	<linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Abhijit
+ Gangurde" <abhijit.gangurde@amd.com>
+Subject: [PATCH for-next v1 1/4] RDMA/ionic: Destroy admin CQ before freeing its adminq
+Date: Fri, 18 Dec 2026 17:18:57 +0530
+Message-ID: <20261218114900.3835251-1-abhijit.gangurde@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,838 +112,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265BF:EE_|BL1PR12MB5969:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b838deb-e902-4006-6e47-08df5cfcf8c6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|56012099006|18002099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	F22iTVFK8D/O/rCm6nzN4RPjJlHHv7Jr3zc7XIxGIOHWTCn2lJAtyPZeP5uKTdqBrDeN4emWhFu3jwEuUm4VvRB7CTeCzvDkXwnviyiLBK/3Oi1+8awxJ12Ba+ieFiWRwdEYtdekq3omJM1o4OwVwbYxSbkGvYP75Odw4J0BDIJ+mRjxuxab0bAlN+xCsYHkKBr84Mji3upqX69zzyG/1oEaICo7sUXgai5D0PKiny5CfpJxxtVDLj+l8n/paDwOBFlrve7HGTcKAai4mxUpr5PPSdm3Vs1fr2E5GBAAcFg6HyBhVSiwBd09UiXZhHgqXv2lcbKTWmHnG8JX2IytyQ2avSOQioPRuT6dJcUWmO+Bwno/JDSNVqzOTs11/ZEJhSEMAe+auQ79sXa/IiDHDS5lxO7epllYJFPjtiyJuS3ClKU4fzF5iXWMrxUiuwVo1kU+gqFcSf/6mF7xwPyBNjVPdOuyGrlXkPlxD8lc58nBudPgbnzAhLzfpRLWP92pDiVTRyAjp2fg+zFO9h4j0lAKPrsF9y614MTE5K8ypLgakQRasWZwB/oC0vNH+5p70pgJFIpfaI6RzOLyIcqOpVZygXxrPF0zVK9YdLRjuN2s4GelD5lo98tAbm/WJAo3T3xWH/M61Y1Or2U38zJ0+dFeukDmuMhn422d/579JRU+tQ4Lse23IoEq6XwbExOxdgjNG+t++vKmgTY9N3ETEA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VsEKP81ViC9pqtlIEpta66Io4zw+yPIQ55R0yuYJL5VjYQcPOS151iYwJSgW2DiZqGEEPf6HbhelvYwQd98aI9ukRJ2kAzT2OJB/Fye9X67G1jFPuTL+R3XKrGihuPJGKu4RmLWmDJxqvCASNxfkF/qSPOkt2F4w6xk/r1aZ+9E5IuSMDnkkF6nZm4c5Z4S07TnCHOMlovPgDO+M8grTmr0GjsBll0+/yOeIeKvDLSALKyI2YlU1dDIHMbLqLRsslCXIxBJGFsXr9uofMyBB6fjw/OnhfIHtJ+kDz1ShMneQp27mM92Z8sn0PkLIzFyS5lerpXMYgRAaPX9kEAXf3UWqhfGekQbl4ywvck6ap2yygZudJ2znK0kSIIUMXUwgVjL5+eRhHcjge5ORA0/qierwQVe/V6gB6g1tdiMcIjALLJQl3oCW5XqQ8WbkNF/a
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:49:28.4370
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b838deb-e902-4006-6e47-08df5cfcf8c6
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DM3PEPF000265BF.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5969
 
+ionic_destroy_rdma_admin() frees each adminq and only then destroys its
+completion queue. The admin CQ uses the adminq as its handler context,
+and it stays in cq_tbl until ionic_pre_destroy_cq_cmd() erases it. The
+EQs and their interrupts are torn down after all the adminqs, so they
+are still live in between.
 
+An EQ event for the admin CQ in that window reaches ionic_cq_event(),
+which finds the CQ and calls ionic_rdma_admincq_comp() or
+ionic_rdma_admincq_event() with the freed adminq. The reference taken
+on the CQ keeps only the CQ alive, not the adminq.
 
-On 12/18/26 04:30, Hannes Reinecke wrote:
-> To handle pre-provisioned keys add a flag 'generated' to distinguish
-> whether the keys have been auto-generated (which should be invalidated
-> after use) or pre-provisioned (which should not be invalidated).
-> Pre-provisioned keys can only be changed by updating the key contents
-> (ie calling 'keyctl update') independent on the nvme connections;
-> once that is done a re-authentication can be triggered by writing the
-> key serial of the key into 'kxchap_host_key' or 'kxchap_ctrl_key';
-> this will pick up the modified keys and start re-authentication.
-> Generated and pre-provisioned keys are mutually exclusive for the host
-> side. If a connection starts with pre-provisioned keys any updates via
-> the 'dhchap_secret' and 'dhchap_ctrl_secret' sysfs attributes are
-> disallowed, and writes to 'kxchap_host_key' and 'kxchap_ctrl_key' sysfs
-> attributes are allowed. If a connection starts with generated keys any
-> writes to the 'dhchap_secret' and 'dhchap_ctrl' sysfs attributes are
-> allowed, and writes to the 'kxchap_host_key' and 'kxchap_ctrl_key' sysfs
-> attributes are disallowed.
-> For the target side one can change between pre-provisioned and generated
-> keys, but be aware that generated keys are invalidated once a new key has
-> been generated. That doesn't affect any currently running authentication,
-> but any authentication starting after the change will be using the new
-> keys.
-> 
-> Suggested-by: Martin Belanger <martin.nvme.dev@gmail.com>
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+The RDMA LIF is reset before the adminqs are destroyed, so this needs
+the reset to fail on a device that still raises an event for the admin
+CQ.
 
-Tested-by: Martin Belanger <martin.belanger@dell.com>
+Destroy the admin CQ first. That removes it from cq_tbl and waits for
+any event handler still using it, so no handler can run by the time the
+adminq is freed.
 
-> ---
->  Documentation/ABI/stable/sysfs-nvme  |  21 +++--
->  drivers/nvme/common/keytype-dhchap.c |  33 ++++++++
->  drivers/nvme/host/auth.c             |  22 ++++++
->  drivers/nvme/host/fabrics.c          |  92 ++++++++++++++++++++--
->  drivers/nvme/host/fabrics.h          |   6 ++
->  drivers/nvme/host/nvme.h             |   2 +
->  drivers/nvme/host/sysfs.c            | 144 +++++++++++++++++++++++++++++++----
->  drivers/nvme/target/auth.c           |  47 +++++++++---
->  drivers/nvme/target/configfs.c       |  28 ++++---
->  drivers/nvme/target/nvmet.h          |   2 +
->  include/linux/nvme-keyring.h         |   5 ++
->  11 files changed, 356 insertions(+), 46 deletions(-)
-> 
-> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
-> index eb1cf2acf72f92ec65ada40ecea0fad0bc8b76a5..19a82866ce4a96b1fbd7a672de41933beb31ae86 100644
-> --- a/Documentation/ABI/stable/sysfs-nvme
-> +++ b/Documentation/ABI/stable/sysfs-nvme
-> @@ -174,8 +174,12 @@ Description:
->  		dhchap_secret: Shows or sets the host DH-HMAC-CHAP secret
->  		for this controller. Reading returns "none" if not set
->  		or an error if the key holding the secret is invalid.
-> +		For pre-populated keys (ie keys which are specified via
-> +		kxchap_host_key) reading returns the key serial in
-> +		hexadecimal.
->  		Writing must use the "DHHC-1:" key format and triggers
-> -		re-authentication.
-> +		re-authentication, and returns an error for pre-populated
-> +		keys.
->  
->  		dhchap_ctrl_secret: Shows or sets the controller
->  		DH-HMAC-CHAP secret for bidirectional authentication.
-> @@ -192,13 +196,18 @@ Contact:	Hannes Reinecke <hare@suse.de>
->  Description:
->  		kxchap_host_key: Shows the key serial (in hexadecimal format)
->  		of the key containing the DH-HMAC-CHAP secret for this controller.
-> -		Reading returns an empty string if not set or an error code
-> -		if the key is invalid.
-> +		Reading returns an empty string if not set or an error
-> +		if the key is invalid. Writing the key serial of
-> +		a pre-provisioned key triggers re-authentication with
-> +		the current key contents; this allows to rotate a
-> +		pre-provisioned key by updating the key contents.
-> +		Writing any other value (including the key serial of keys
-> +		set via dhchap_secret) returns an error.
->  
->  		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
-> -		of the key containing
-> -		the DH-HMAC-CHAP controller secret for bidirectional authentication.
-> -		Same format as dhchap_key.
-> +		of the key containing the DH-HMAC-CHAP controller secret for
-> +		bidirectional authentication.
-> +		Same format as kxchap_host_key.
->  
->  		Only available when CONFIG_NVME_HOST_AUTH is enabled and
->  		for fabrics controllers.
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
-> index 04162c913d34119764e9d8baa7b84e6272b02de5..1df9bc5d07376215feb00e44eaa9f92825dfb163 100644
-> --- a/drivers/nvme/common/keytype-dhchap.c
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -293,6 +293,39 @@ struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
->  }
->  EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
->  
-> +/**
-> + * nvme_dhchap_lookup_key - lookup a pre-provisioned DH-HMAC-CHAP key
-> + * @key_id: key serial of the key
-> + *
-> + * Looks up the key with serial @key_id and checks whether it is
-> + * a valid DH-HMAC-CHAP key.
-> + *
-> + * Returns the key with a reference held or an error pointer on failure.
-> + */
-> +struct key *nvme_dhchap_lookup_key(key_serial_t key_id)
-> +{
-> +	key_ref_t keyref;
-> +	struct key *key;
-> +	int ret;
-> +
-> +	keyref = lookup_user_key(key_id, 0, KEY_NEED_SEARCH);
-> +	if (IS_ERR(keyref)) {
-> +		pr_debug("dhchap key %08x not found\n", key_id);
-> +		return ERR_CAST(keyref);
-> +	}
-> +	key = key_ref_to_ptr(keyref);
-> +	down_read(&key->sem);
-> +	ret = nvme_dhchap_validate_key(key);
-> +	up_read(&key->sem);
-> +	if (ret) {
-> +		pr_debug("dhchap key %08x invalid\n", key_id);
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	return key;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_dhchap_lookup_key);
-> +
->  /**
->   * nvme_dhchap_psk_hash - return the hmac number
->   * @key: key to use
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index ba1408d951a13a38d5262009de7864c2d36c426e..9dda5efd8a31dcd1c54381f90b7216b8bc13da33 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -1027,15 +1027,32 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
->  static void nvme_auth_clear_key(struct nvme_ctrl *ctrl, bool is_ctrl)
->  {
->  	struct key *key;
-> +	key_serial_t key_id;
-> +	bool generated;
->  
-> +	if (!ctrl->opts)
-> +		return;
->  	if (is_ctrl) {
-> +		key_id = key_serial(ctrl->opts->dhchap_ctrl_key);
->  		key = ctrl->ctrl_key;
->  		ctrl->ctrl_key = NULL;
-> +		generated = ctrl->ctrl_key_generated;
-> +		ctrl->ctrl_key_generated = false;
->  	} else {
-> +		key_id = key_serial(ctrl->opts->dhchap_key);
->  		key = ctrl->host_key;
->  		ctrl->host_key = NULL;
-> +		generated = ctrl->host_key_generated;
-> +		ctrl->host_key_generated = false;
->  	}
->  	if (key) {
-> +		if (generated && key_serial(key) != key_id) {
-> +			dev_dbg(ctrl->device,
-> +				"%s: invalidate dhchap%s key %08x\n",
-> +				__func__, is_ctrl ? " ctrl" : " host",
-> +				key_serial(key));
-> +			key_invalidate(key);
-> +		}
->  		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
->  			__func__, is_ctrl ? " ctrl" : " host",
->  			key_serial(key));
-> @@ -1050,6 +1067,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  {
->  	struct nvme_dhchap_queue_context *chap;
->  	struct key *host_key, *ctrl_key = NULL;
-> +	bool host_key_generated, ctrl_key_generated = false;
->  	int i, ret;
->  
->  	mutex_init(&ctrl->dhchap_auth_mutex);
-> @@ -1072,6 +1090,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  			key_serial(ctrl->opts->dhchap_key));
->  		return ret;
->  	}
-> +	host_key_generated = ctrl->opts->dhchap_key_generated;
->  
->  	if (ctrl->opts->dhchap_ctrl_key) {
->  		ctrl_key = key_get(ctrl->opts->dhchap_ctrl_key);
-> @@ -1085,6 +1104,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  				key_serial(ctrl->opts->dhchap_ctrl_key));
->  			return ret;
->  		}
-> +		ctrl_key_generated = ctrl->opts->dhchap_ctrl_key_generated;
->  	}
->  
->  	pr_debug("%s: using dhchap host key %08x\n",
-> @@ -1092,6 +1112,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  	if (ctrl->host_key)
->  		nvme_auth_clear_host_key(ctrl);
->  	ctrl->host_key = host_key;
-> +	ctrl->host_key_generated = host_key_generated;
->  
->  	if (ctrl->ctrl_key)
->  		nvme_auth_clear_ctrl_key(ctrl);
-> @@ -1099,6 +1120,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  		pr_debug("%s: using dhchap ctrl key %08x\n",
->  			 __func__, key_serial(ctrl_key));
->  		ctrl->ctrl_key = ctrl_key;
-> +		ctrl->ctrl_key_generated = ctrl_key_generated;
->  	}
->  
->  	ctrl->dhchap_ctxs = kvzalloc_objs(*chap, ctrl_max_dhchaps(ctrl));
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index e14c6b828fac316dc7342a3738a961ae3aa1b725..3b06b38f58c0988a91baad7a422ae28b6456abd0 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-> @@ -741,6 +741,8 @@ static const match_table_t opt_tokens = {
->  #ifdef CONFIG_NVME_HOST_AUTH
->  	{ NVMF_OPT_DHCHAP_SECRET,	"dhchap_secret=%s"	},
->  	{ NVMF_OPT_DHCHAP_CTRL_SECRET,	"dhchap_ctrl_secret=%s"	},
-> +	{ NVMF_OPT_KXCHAP_HOST_KEY,	"kxchap_host_key=%d"	},
-> +	{ NVMF_OPT_KXCHAP_CTRL_KEY,	"kxchap_ctrl_key=%d"	},
->  #endif
->  #ifdef CONFIG_NVME_TCP_TLS
->  	{ NVMF_OPT_TLS,			"tls"			},
-> @@ -755,6 +757,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  	substring_t args[MAX_OPT_ARGS];
->  	char *options, *o, *p;
->  	char *host_secret = NULL, *ctrl_secret = NULL;
-> +	key_serial_t kxchap_host_key_id = 0, kxchap_ctrl_key_id = 0;
->  	int token, ret = 0;
->  	size_t nqnlen  = 0;
->  	int ctrl_loss_tmo = NVMF_DEF_CTRL_LOSS_TMO, key_id;
-> @@ -777,7 +780,9 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  	opts->keyring = NULL;
->  	opts->concat = false;
->  	opts->dhchap_key = NULL;
-> +	opts->dhchap_key_generated = false;
->  	opts->dhchap_ctrl_key = NULL;
-> +	opts->dhchap_ctrl_key_generated = false;
->  
->  	options = o = kstrdup(buf, GFP_KERNEL);
->  	if (!options)
-> @@ -1072,6 +1077,20 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  			kfree_sensitive(ctrl_secret);
->  			ctrl_secret = p;
->  			break;
-> +		case NVMF_OPT_KXCHAP_HOST_KEY:
-> +			if (match_int(args, &kxchap_host_key_id) ||
-> +			    kxchap_host_key_id <= 0) {
-> +				ret = -EINVAL;
-> +				goto out;
-> +			}
-> +			break;
-> +		case NVMF_OPT_KXCHAP_CTRL_KEY:
-> +			if (match_int(args, &kxchap_ctrl_key_id) ||
-> +			    kxchap_ctrl_key_id <= 0) {
-> +				ret = -EINVAL;
-> +				goto out;
-> +			}
-> +			break;
->  		case NVMF_OPT_TLS:
->  			if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
->  				pr_err("TLS is not supported\n");
-> @@ -1122,19 +1141,58 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  		goto out;
->  	}
->  
-> -	if (host_secret) {
-> +	if (kxchap_host_key_id > 0) {
-> +		if (host_secret) {
-> +			pr_warn("cannot specify both 'dhchap_secret' and 'kxchap_host_key'\n");
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
->  #ifdef CONFIG_NVME_HOST_AUTH
-> +		key = nvme_dhchap_lookup_key(kxchap_host_key_id);
-> +		if (IS_ERR(key)) {
-> +			pr_err("invalid dhchap host key %08x\n",
-> +			       kxchap_host_key_id);
-> +			ret = PTR_ERR(key);
-> +			goto out;
-> +		}
-> +		pr_debug("using pre-populated host key %08x\n",
-> +			 key_serial(key));
-> +		opts->dhchap_key = key;
-> +		opts->dhchap_key_generated = false;
-> +	} else if (host_secret) {
->  		key = nvme_dhchap_psk_create(host_secret, strlen(host_secret));
->  		if (IS_ERR(key)) {
->  			ret = PTR_ERR(key);
->  			goto out;
->  		}
-> -		pr_debug("using dhchap host key %08x\n", key_serial(key));
-> +		pr_debug("using generated host key %08x\n", key_serial(key));
->  		opts->dhchap_key = key;
-> +		opts->dhchap_key_generated = true;
->  #endif
->  	}
-> -	if (ctrl_secret) {
-> +	if (kxchap_ctrl_key_id > 0) {
-> +		if (!opts->dhchap_key) {
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
-> +		if (ctrl_secret) {
-> +			pr_warn("cannot specify both 'dhchap_ctrl_secret' and 'kxchap_ctrl_key'\n");
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
->  #ifdef CONFIG_NVME_HOST_AUTH
-> +		key = nvme_dhchap_lookup_key(kxchap_ctrl_key_id);
-> +		if (IS_ERR(key)) {
-> +			pr_err("invalid dhchap ctrl key %08x\n",
-> +			       kxchap_ctrl_key_id);
-> +			ret = PTR_ERR(key);
-> +			goto out;
-> +		}
-> +		pr_debug("using pre-populated ctrl key %08x\n",
-> +			 key_serial(key));
-> +		opts->dhchap_ctrl_key = key;
-> +		opts->dhchap_ctrl_key_generated = false;
-> +	} else if (ctrl_secret) {
->  		if (!opts->dhchap_key) {
->  			ret = -EINVAL;
->  			goto out;
-> @@ -1144,8 +1202,9 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  			ret = PTR_ERR(key);
->  			goto out;
->  		}
-> -		pr_debug("using dhchap ctrl key %08x\n", key_serial(key));
-> +		pr_debug("using generated ctrl key %08x\n", key_serial(key));
->  		opts->dhchap_ctrl_key = key;
-> +		opts->dhchap_ctrl_key_generated = true;
->  #endif
->  	}
->  
-> @@ -1353,9 +1412,27 @@ static int nvmf_check_allowed_opts(struct nvmf_ctrl_options *opts,
->  
->  void nvmf_free_options(struct nvmf_ctrl_options *opts)
->  {
-> +	struct key *key;
-> +
->  	nvmf_host_put(opts->host);
-> -	key_put(opts->dhchap_key);
-> -	key_put(opts->dhchap_ctrl_key);
-> +	if (opts->dhchap_key) {
-> +		key = opts->dhchap_key;
-> +		if (opts->dhchap_key_generated) {
-> +			pr_debug("invalidate dhchap host key %08x\n",
-> +				 key_serial(key));
-> +			key_invalidate(key);
-> +		}
-> +		key_put(key);
-> +	}
-> +	if (opts->dhchap_ctrl_key) {
-> +		key = opts->dhchap_ctrl_key;
-> +		if (opts->dhchap_ctrl_key_generated) {
-> +			pr_debug("invalidate dhchap ctrl key %08x\n",
-> +				 key_serial(key));
-> +			key_invalidate(key);
-> +		}
-> +		key_put(key);
-> +	}
->  	key_put(opts->keyring);
->  	key_put(opts->tls_key);
->  	kfree(opts->transport);
-> @@ -1374,7 +1451,8 @@ EXPORT_SYMBOL_GPL(nvmf_free_options);
->  				 NVMF_OPT_HOST_ID | NVMF_OPT_DUP_CONNECT |\
->  				 NVMF_OPT_DISABLE_SQFLOW | NVMF_OPT_DISCOVERY |\
->  				 NVMF_OPT_FAIL_FAST_TMO | NVMF_OPT_DHCHAP_SECRET |\
-> -				 NVMF_OPT_DHCHAP_CTRL_SECRET)
-> +				 NVMF_OPT_DHCHAP_CTRL_SECRET |\
-> +				 NVMF_OPT_KXCHAP_HOST_KEY | NVMF_OPT_KXCHAP_CTRL_KEY)
->  
->  static struct nvme_ctrl *
->  nvmf_create_ctrl(struct device *dev, const char *buf)
-> diff --git a/drivers/nvme/host/fabrics.h b/drivers/nvme/host/fabrics.h
-> index 786f1b4819f076ac1f133070523be1780ec4d8b7..e3bd4176136480387ac59f215aa925bf52af16f7 100644
-> --- a/drivers/nvme/host/fabrics.h
-> +++ b/drivers/nvme/host/fabrics.h
-> @@ -67,6 +67,8 @@ enum {
->  	NVMF_OPT_KEYRING	= 1 << 26,
->  	NVMF_OPT_TLS_KEY	= 1 << 27,
->  	NVMF_OPT_CONCAT		= 1 << 28,
-> +	NVMF_OPT_KXCHAP_HOST_KEY = 1 << 29,
-> +	NVMF_OPT_KXCHAP_CTRL_KEY = 1 << 30,
->  };
->  
->  /**
-> @@ -99,6 +101,8 @@ enum {
->   * @dhchap_key: DH-HMAC-CHAP pre-shared key
->   * @dhchap_ctrl_key: DH-HMAC-CHAP controller pre-shared key for bi-directional
->   *              authentication
-> + * @dhchap_key_generated: True if the @dhchap_key has been auto-generated
-> + * @dhchap_ctrl_key_generated: True if @dhchap_ctrl_key has been auto-generated
->   * @keyring:    Keyring to use for key lookups
->   * @tls_key:    TLS key for encrypted connections (TCP)
->   * @tls:        Start TLS encrypted connections (TCP)
-> @@ -129,6 +133,8 @@ struct nvmf_ctrl_options {
->  	struct nvmf_host	*host;
->  	struct key		*dhchap_key;
->  	struct key		*dhchap_ctrl_key;
-> +	bool			dhchap_key_generated;
-> +	bool			dhchap_ctrl_key_generated;
->  	struct key		*keyring;
->  	struct key		*tls_key;
->  	bool			tls;
-> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-> index 434e3612c996a969075aa5844c51906c605e6f56..1161f94cca19b1e223ebc4e2894c6e3ae7d6779a 100644
-> --- a/drivers/nvme/host/nvme.h
-> +++ b/drivers/nvme/host/nvme.h
-> @@ -464,6 +464,8 @@ struct nvme_ctrl {
->  	struct key *host_key;
->  	struct key *ctrl_key;
->  	u16 transaction;
-> +	bool host_key_generated;
-> +	bool ctrl_key_generated;
->  #endif
->  	key_serial_t tls_pskid;
->  
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index dcc7b657af4e6efda917b18d9eccd0149860da69..eb279bd83247c372d8d20adc5fbdf76abf020261 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -833,11 +833,15 @@ static ssize_t dhchap_secret_show(struct device *dev,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		count = key->type->read(key, buf, PAGE_SIZE);
-> -		if (count > 0) {
-> -			buf[count] = '\n';
-> -			count++;
-> -		}
-> +		if (ctrl->host_key_generated) {
-> +			count = key->type->read(key, buf, PAGE_SIZE);
-> +			if (count > 0) {
-> +				buf[count] = '\n';
-> +				count++;
-> +			}
-> +		} else
-> +			count = sysfs_emit(buf, "0x%08x\n",
-> +					   key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> @@ -855,7 +859,12 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  
->  	if (!ctrl->opts->dhchap_key || !count)
->  		return -EINVAL;
-> -
-> +	/* Pre-populated keys have to be changed via 'kxchap_host_key' */
-> +	if (!ctrl->opts->dhchap_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change pre-populated host key\n");
-> +		return -EPERM;
-> +	}
->  	len = strcspn(buf, "\n");
->  	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
->  	if (!dhchap_secret)
-> @@ -878,6 +887,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  		}
->  	}
->  	ctrl->host_key = key;
-> +	ctrl->host_key_generated = true;
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	kfree_sensitive(dhchap_secret);
->  	/* Start re-authentication */
-> @@ -911,11 +921,14 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		count = key->type->read(key, buf, PAGE_SIZE);
-> -		if (count > 0) {
-> -			buf[count] = '\n';
-> -			count++;
-> -		}
-> +		if (ctrl->ctrl_key_generated) {
-> +			count = key->type->read(key, buf, PAGE_SIZE);
-> +			if (count > 0) {
-> +				buf[count] = '\n';
-> +				count++;
-> +			}
-> +		} else
-> +			count = sysfs_emit(buf, "0x%08x\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> @@ -933,6 +946,12 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  
->  	if (!ctrl->opts->dhchap_ctrl_key || !count)
->  		return -EINVAL;
-> +	/* Pre-populated keys have to be changed via 'kxchap_ctrl_key' */
-> +	if (!ctrl->opts->dhchap_ctrl_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change pre-populated ctrl key\n");
-> +		return -EPERM;
-> +	}
->  
->  	len = strcspn(buf, "\n");
->  	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
-> @@ -956,6 +975,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  		}
->  	}
->  	ctrl->ctrl_key = key;
-> +	ctrl->ctrl_key_generated = true;
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	kfree_sensitive(dhchap_secret);
->  	/* Start re-authentication */
-> @@ -994,7 +1014,56 @@ static ssize_t kxchap_host_key_show(struct device *dev,
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	return ret < 0 ? ret : count;
->  }
-> -static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
-> +
-> +static ssize_t kxchap_host_key_store(struct device *dev,
-> +		struct device_attribute *attr, const char *buf, size_t count)
-> +{
-> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
-> +	struct key *old_key;
-> +	key_serial_t key_id;
-> +	int ret;
-> +
-> +	if (!ctrl->opts->dhchap_key || !count)
-> +		return -EINVAL;
-> +
-> +	/* Generated keys have to be changed via 'dhchap_secret' */
-> +	if (ctrl->opts->dhchap_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change generated host key\n");
-> +		return -EPERM;
-> +	}
-> +	ret = kstrtos32(buf, 0, &key_id);
-> +	if (ret)
-> +		return ret;
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	old_key = ctrl->host_key;
-> +	if (!old_key) {
-> +		ret = -ENOKEY;
-> +		goto out_unlock;
-> +	}
-> +	down_read(&old_key->sem);
-> +	if (key_serial(old_key) != key_id) {
-> +		dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
-> +			 key_id);
-> +		ret = -EBUSY;
-> +	} else {
-> +		ret = nvme_dhchap_validate_key(old_key);
-> +		if (ret)
-> +			dev_warn(ctrl->device, "host key %08x invalid\n",
-> +				 key_serial(old_key));
-> +	}
-> +	up_read(&old_key->sem);
-> +out_unlock:
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	if (!ret) {
-> +		/* Start re-authentication */
-> +		dev_info(ctrl->device, "re-authenticating controller\n");
-> +		queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +		flush_work(&ctrl->dhchap_auth_work);
-> +	}
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_ADMIN_RW(kxchap_host_key);
->  
->  static ssize_t kxchap_ctrl_key_show(struct device *dev,
->  		struct device_attribute *attr, char *buf)
-> @@ -1018,7 +1087,56 @@ static ssize_t kxchap_ctrl_key_show(struct device *dev,
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	return ret < 0 ? ret : count;
->  }
-> -static DEVICE_ATTR_ADMIN_RO(kxchap_ctrl_key);
-> +
-> +static ssize_t kxchap_ctrl_key_store(struct device *dev,
-> +		struct device_attribute *attr, const char *buf, size_t count)
-> +{
-> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
-> +	struct key *old_key;
-> +	key_serial_t key_id;
-> +	int ret;
-> +
-> +	if (!ctrl->opts->dhchap_ctrl_key || !count)
-> +		return -EINVAL;
-> +	/* Generated keys have to be changed via 'dhchap_ctrl_secret' */
-> +	if (ctrl->opts->dhchap_ctrl_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change generated ctrl key\n");
-> +		return -EPERM;
-> +	}
-> +
-> +	ret = kstrtos32(buf, 0, &key_id);
-> +	if (ret)
-> +		return ret;
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	old_key = ctrl->ctrl_key;
-> +	if (!old_key) {
-> +		ret = -ENOKEY;
-> +		goto out_unlock;
-> +	}
-> +	down_read(&old_key->sem);
-> +	if (key_serial(old_key) != key_id) {
-> +		dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
-> +			 key_id);
-> +		ret = -EBUSY;
-> +	} else {
-> +		ret = nvme_dhchap_validate_key(old_key);
-> +		if (ret)
-> +			dev_warn(ctrl->device, "ctrl key %08x invalid\n",
-> +				 key_serial(old_key));
-> +	}
-> +	up_read(&old_key->sem);
-> +out_unlock:
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	if (!ret) {
-> +		/* Start re-authentication */
-> +		dev_info(ctrl->device, "re-authenticating controller\n");
-> +		queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +		flush_work(&ctrl->dhchap_auth_work);
-> +	}
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_ADMIN_RW(kxchap_ctrl_key);
->  #endif
->  
->  static struct attribute *nvme_dev_attrs[] = {
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 6339ac3731cede2acd6efd13787cddce5f301e08..64f65b951cc18ca82dd0edebeaeac109c09afae8 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-> @@ -20,59 +20,82 @@
->  #include "nvmet.h"
->  
->  static void nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
-> -				 struct key *new_key)
-> +				  struct key *new_key, bool new_generated)
->  {
->  	struct key *old_key = NULL;
-> +	bool old_generated = false;
->  
->  	if (set_ctrl) {
->  		if (host->dhchap_ctrl_key) {
->  			old_key = host->dhchap_ctrl_key;
-> +			old_generated = host->dhchap_ctrl_key_generated;
->  			if (key_serial(old_key) == key_serial(new_key))
->  				return;
->  		}
->  		host->dhchap_ctrl_key = key_get(new_key);
-> +		host->dhchap_ctrl_key_generated = new_generated;
->  	} else {
->  		if (host->dhchap_key) {
->  			old_key = host->dhchap_key;
-> +			old_generated = host->dhchap_key_generated;
->  			if (key_serial(old_key) == key_serial(new_key))
->  				return;
->  		}
->  		host->dhchap_key = key_get(new_key);
-> +		host->dhchap_key_generated = new_generated;
->  	}
->  	if (old_key) {
-> -		pr_debug("%s: invalidated %s key %08x\n", __func__,
-> -			 set_ctrl ? "ctrl" : "host", key_serial(old_key));
-> -		key_invalidate(old_key);
-> +		/*
-> +		 * Generated keys are private to this host and can be
-> +		 * invalidated; pre-provisioned keys must not be modified,
-> +		 * we just drop our reference.
-> +		 */
-> +		if (old_generated) {
-> +			pr_debug("%s: invalidate %s key %08x\n", __func__,
-> +				 set_ctrl ? "ctrl" : "host",
-> +				 key_serial(old_key));
-> +			key_invalidate(old_key);
-> +		}
->  		key_put(old_key);
->  	}
->  }
->  
->  void nvmet_auth_clear_key(struct nvmet_host *host)
->  {
-> -	nvmet_auth_update_key(host, false, NULL);
-> -	nvmet_auth_update_key(host, true, NULL);
-> +	nvmet_auth_update_key(host, false, NULL, false);
-> +	nvmet_auth_update_key(host, true, NULL, false);
->  }
->  
->  int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->  		       bool set_ctrl)
->  {
-> +	key_serial_t key_id;
-> +	bool generated;
->  	struct key *key;
->  	size_t len;
->  
->  	if (!secret || !strlen(secret)) {
->  		down_write(&nvmet_config_sem);
-> -		nvmet_auth_update_key(host, set_ctrl, NULL);
-> +		nvmet_auth_update_key(host, set_ctrl, NULL,
-> +				      false);
->  		up_write(&nvmet_config_sem);
->  		return 0;
->  	}
-> -	len = strcspn(secret, "\n");
-> -	key = nvme_dhchap_psk_create(secret, len);
-> +	if (!kstrtos32(secret, 0, &key_id) && key_id > 0) {
-> +		/* Pre-provisioned key */
-> +		key = nvme_dhchap_lookup_key(key_id);
-> +		generated = false;
-> +	} else {
-> +		len = strcspn(secret, "\n");
-> +		key = nvme_dhchap_psk_create(secret, len);
-> +		generated = true;
-> +	}
->  	if (IS_ERR(key)) {
->  		pr_debug("%s: invalid key specification\n", __func__);
->  		return PTR_ERR(key);
->  	}
->  	down_write(&nvmet_config_sem);
-> -	nvmet_auth_update_key(host, set_ctrl, key);
-> +	nvmet_auth_update_key(host, set_ctrl, key, generated);
->  	up_write(&nvmet_config_sem);
->  	key_put(key);
->  	return 0;
-> @@ -194,6 +217,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
->  
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key = NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key = NULL;
->  		goto out_unlock;
->  	}
->  	host_key = key_get(host->dhchap_key);
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-> index dc99478f8c0d154dbef3b28e698dccd00c5f2b70..3137d701420eafa7a8a189244be730991e7fcda7 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret = key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] = '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret = key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] = '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret = scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-> @@ -2294,11 +2298,15 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret = key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] = '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_ctrl_key_generated) {
-> +			ret = key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] = '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret = scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index 9ed125858cd574778c334f9c38f78c2819b4b9de..68f569a63940697e2896fa928d6f620ac1e7881a 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
-> @@ -400,7 +400,9 @@ static inline struct nvmet_subsys *namespaces_to_subsys(
->  struct nvmet_host {
->  	struct config_group	group;
->  	struct key		*dhchap_key;
-> +	bool			dhchap_key_generated;
->  	struct key		*dhchap_ctrl_key;
-> +	bool			dhchap_ctrl_key_generated;
->  	u8			dhchap_hash_id;
->  	u8			dhchap_dhgroup_id;
->  };
-> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-> index 3f6a89cf56ea14f1f281694de4888f3009ebd980..457c63614fd5f2371d01470942ea7a3d8a442a31 100644
-> --- a/include/linux/nvme-keyring.h
-> +++ b/include/linux/nvme-keyring.h
-> @@ -29,6 +29,7 @@ static inline int nvme_tls_psk_validate_key(struct key *key)
->  u8 nvme_dhchap_psk_hash(struct key *key);
->  int nvme_dhchap_validate_key(struct key *key);
->  struct key *nvme_dhchap_psk_create(const char *data, size_t data_len);
-> +struct key *nvme_dhchap_lookup_key(key_serial_t key_id);
->  #else
->  static inline u8 nvme_dhchap_psk_hash(struct key *key)
->  {
-> @@ -43,6 +44,10 @@ static inline struct key *nvme_dhchap_psk_create(const char *data,
->  {
->  	return ERR_PTR(-EOPNOTSUPP);
->  }
-> +static inline struct key *nvme_dhchap_lookup_key(key_serial_t key_id)
-> +{
-> +	return ERR_PTR(-ENOKEY);
-> +}
->  #endif
->  #if IS_ENABLED(CONFIG_NVME_KEYRING)
->  
-> 
+Fixes: f3bdbd42702c ("RDMA/ionic: Create device queues to support admin operations")
+Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+---
+ drivers/infiniband/hw/ionic/ionic_admin.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/ionic/ionic_admin.c b/drivers/infiniband/hw/ionic/ionic_admin.c
+index 0ccd869ad8e6..667a83cca0a6 100644
+--- a/drivers/infiniband/hw/ionic/ionic_admin.c
++++ b/drivers/infiniband/hw/ionic/ionic_admin.c
+@@ -1307,9 +1307,9 @@ void ionic_destroy_rdma_admin(struct ionic_ibdev *dev)
+ 
+ 			cancel_work_sync(&aq->work);
+ 
+-			__ionic_destroy_rdma_adminq(dev, aq);
+ 			if (vcq)
+ 				ionic_destroy_rdma_admincq(dev, vcq);
++			__ionic_destroy_rdma_adminq(dev, aq);
+ 		}
+ 
+ 		kfree(dev->aq_vec);
+-- 
+2.43.0
 
