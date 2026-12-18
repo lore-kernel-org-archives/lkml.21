@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606404;
-	b=b8PEbAy5Kz075xgFy+Xu16Vr6X7vpxCx23QZMO2OtK4opMq7lX6eKsRRk67X2Gp+MIKC
-	 3v5otyexwSwho9E3JjslWdrfL/8AD3dkBpri3bu0k76OBTkI4mKwmz/6fny9ThPcxlcuY
-	 MmoTD6TPXYm9hsl8+ySeu68tI6XcjFar0/xBsejcZE9Cp+zEZNPy6sw6gDZKIL6xnuvQY
-	 1YXBWyopgKPjQCr609IeBuKP4xW/UDT/8WuY9Gtvc5YqzAmAAOlSIUUzNeZyHiS/AsKku
-	 +djF7/a0mIa/KlJEC7tutXJXHzHi95v1CIQWxdgCIG64isd/OJ+FszYrAcc0zPFU0FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606404;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JsxjYd6y95ox8fZ9E1NgJvtBipSMHoHtPAsOPIJE4Fs=;
-	b=YH/x6kdGOMpQ11ot+9dBF9ksXpTOXF0LeNU1J/R4mW0qX9xB24o4BQcamKZ7TxZvgcJX
-	 eotSDntkLilo+T9+CrhdgO94ExL5zHWYvODeP1/ZOoKLsC1qFy4owny4LPdkHxDlaIJKe
-	 earaR44bzAGAp0PytcHCznFYTL5H9x0brgbe2xOiZSunct7FvKNWxjcpDR/sNBt9WSkxk
-	 bqUe+uVR+Ccg9bNeP+BKAXqB8P8oYozofuWQ+brjQYbrqVsbjSXmOkn/cf+26NHn9tgg1
-	 91x2X0DWuuQFXd8rVb7rCF7meI84nFknPx3vm2my2sKkiN9KrPtNJRYEO/qtdRppowA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3B0A606A331;
-	Fri, 18 Dec 2026 15:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B0A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797606407;
+	b=C1RaLo/E1eUmtp6UlGm+RetotG0dRu0UqLejdC7UhCWvNVcLFSjtD1zcuv+LbUt72Zv9
+	 SROyFGf0g4Fo4CSAhyx2iczG+04JTfnwrVmIVdOfcQbXv5HboZMVFlj6eki79ztPmbi5/
+	 HYM0R0J2se0UVQfvzEdPC+c2G0rrB3tZxlJZYJFQuhRZTo8YnIHSyXdnNVcgMv1Re2mYx
+	 p1xC9LSohY5ivLLwOUT9+Oxpf/QX/QP1zklOgzBbelGzXsJAJ23iCsmnZIsYZ+thlDeh2
+	 MWJ7hTHUPR7KhL8lBBNTywAfmflw6n9qvMnISd2LTd58h7sa8iD2Z42w1v4KzHq+lpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606407;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MrF2dE1oAW16Ip+uZjkxSwqOFgZN5hqd//c0ni78aAI=;
+	b=obK2Ih1/YvR4I20msZP3tTHOhi4NIh/mRF1t/w+fK5q1VPYEFN6Ek8XLjCqIhVfp549z
+	 OFJ5T7kEwZWU6QGCWHdoWdE84StUoLPmDdqAmc24pqvKgBdCe9gpNGBAtOGdfMa2pcvTG
+	 XwmOpivNa5OBvBQ4Ljdi9LR/lyPZYetad5XtNFB+jbqvVCH2KL1WS+cOwUMStXhgsokDz
+	 mqO73Ok743p3Hnr+V5rdm5tW3UTxPf/IBdI0mw5K9giIYaa+IXVdoyJKZePA1sDNwWnbB
+	 OLNjVAA4C0/W9V2zYe8W8S0qH5724iE5O2kg6mWh8bGXgIEbqH+vgoUWu8upPmAQXpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwZ8KDmQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA96606A334;
+	Fri, 18 Dec 2026 15:06:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A0541476;
-	Fri, 18 Dec 2026 07:06:40 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id EDC793F86F;
-	Fri, 18 Dec 2026 07:06:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797606403; bh=YnbPXicoGurZzyZOlC07YqR14rri+5BKU3mPuB8z5tM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=uX2wWBngBZFvH+MGmSpoK78mSNl7ySQ/l+3f2wN9HxAmlVzR2aXyZheKkzqdNz3MZ
-	 ADpF0fzT3oX8JcjV+W4fdYfAtAObdhQUdbG2rctwdq89NcHHiCateYnww6jDFQRhnH
-	 23wazTrC56slOy0z7ng1Vz9pOy1Piy/X24ugUvLI=
-From: Jia He <justin.he@arm.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	iommu@lists.linux.dev
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Alex Williamson <alex@shazbot.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains without an MSI cookie
-Date: Fri, 18 Dec 2026 15:06:24 +0000
-Message-Id: <20261218150624.2231800-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwZ8KDmQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797606407;
+	b=I5w9RoSorakfkyqKNxI3X92k3XxxU8mzLe40BWbv52++czSYXI96qkxfGVxhDlOkoyYB
+	 mStXb2eMm9EDqd9ZWhfl5wyUTs4sDJbfrjFjMBvxcwqDlo1p/PmJGAlOTk8Bo8EZhK3i9
+	 dhTqOgPf8FVnGhVyx2khVfqQkcqV/eb56JCV6QvS9+6/cTnVUPJNBkWuWewt+ksoikO7V
+	 Xk0XiiQ3UygbpNE11H+iHHGn6yKQz5PChH9sTZFZyJvq/A/shDCaZDfsHKDRLL1B0kCdm
+	 uBJIebz6cdYWsIlRxLtvqEBbPqtsNOfzZk/Uh/fXE9mIrsnMvMU34kFQ8G5YQMCV+lw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797606407;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MrF2dE1oAW16Ip+uZjkxSwqOFgZN5hqd//c0ni78aAI=;
+	b=tHUraRVQupTWlqG2ZDjZWxAFxF8sjG4MZEeQQCnC3bZI8UE5Ky7vk3CNVZ8u7ifKPHRV
+	 swrgv+BJhegBCmwKlUHQv/u+k3rfdIh8r8hZmvuxXixAGzuDpkil5MegDVXWa/6ICv8X9
+	 FP8gjbKQhNmiQcojUAdYH454VcwwMzWvEmtFd9FicAxx6Xyi93xjYk/zroRcaaeDpFU1U
+	 N/BnfAaF55EScHLx99tkTe9ugIt9datQ5aWj0HeB3+/kYg4FKQIMoOOvbwe+A++8bYxaX
+	 3GSlAc1Bl7RQg2T/05Qqow0dZVCmdLWTuZ5PdPmp7hL08vm/cw5w57wLXaCZEi5fAlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D84EF1F00AE9;
+	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606407;
+	bh=MrF2dE1oAW16Ip+uZjkxSwqOFgZN5hqd//c0ni78aAI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FwZ8KDmQqRv1GqpYFyWwMUvxDr8/KNmAr//69eEzi2+6zAaAGWTYIvJCIku8X76W9
+	 zDI7G44q1BfRRzrhMJzY7DBTobTt4CzF13mveqnj4NBxFrnbO1n+nqtbNgLOCFl598
+	 DgfKcSkkEIP+YSwtq6JWkTXtWW7GspNywsriN8sQmwhMz3EMOqpdpZR37OMT28snSZ
+	 +M7ytY8F6uTsBsVHC62TkL/wF4RYXedWc8d0iHBFp9NqFuvGWsFSr/5YIWzoLy5lWP
+	 qGejFgQRGVif8wOUhHWraniwHaqadjty3XS51wjK8dJ1XmPgV8iOsPgqW2MzOKXYEy
+	 7psxwCMxVPUgQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 64F075537B;
+	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
+From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
+Date: Fri, 18 Dec 2026 20:36:31 +0530
+Subject: [PATCH v3 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,85 +82,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-dispcc-sm7250-v3-1-c0012a85e5d7@brar.si>
+References: <20261218-dispcc-sm7250-v3-0-c0012a85e5d7@brar.si>
+In-Reply-To: <20261218-dispcc-sm7250-v3-0-c0012a85e5d7@brar.si>
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Wronek <david@mainlining.org>, Jens Reidel <adrian@travitia.xyz>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>, Ishu Brar <patches@brar.si>, 
+ Danila Tikhonov <danila@mainlining.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606404; l=1845;
+ i=patches@brar.si; h=from:subject:message-id;
+ bh=n4rqzxtxcWsmWXDWCwIHjEQrRYnwrI6GTYOO6uzAK/A=;
+ b=oZ1dhxHUd+5cx+qD92ruZvafk68l20/xOkcPFLRJI9hpveXtYkI1iDf3U611ky4wA0dhCfw2G
+ 3+SQfgDX3fVAdxuuE70i5qg0htPdU2PkxEKJiYaWshVYY93Dp+cFaom
+X-Developer-Key: i=patches@brar.si; a=ed25519;
+ pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
+X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
+ auth_id=1189
+X-Original-From: Ishu Brar <patches@brar.si>
+Reply-To: patches@brar.si
+Content-Transfer-Encoding: 7bit
 
-When VFIO type1 creates an unmanaged domain for a group with an
-IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
-that region bypass the IOMMU. On arm64, virtio-iommu can report the
-ITS doorbell as IOMMU_RESV_MSI.
+From: Ishu Brar <patches@brar.si>
 
-Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
-iommu_dma_prepare_msi() returned success if the domain had no sw_msi
-callback. It now returns -EOPNOTSUPP for this domain because it has
-no cookie. This causes its_irq_domain_alloc() to fail. For the first
-MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
-which VFIO_DEVICE_SET_IRQS returns to userspace.
+Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
+(Snapdragon 765/765G/768G) to the SM7150 schema. It has the same input
+clocks, power domain and clock, reset and GDSC indices as SM7150, so
+the existing header is reused.
 
-Installing a fault handler changes the cookie type from
-IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
-an MSI mapping. For either cookie type, allow the device to use the
-doorbell address directly only if the domain is unmanaged and the
-address falls within one of the device's IOMMU_RESV_MSI regions.
+The two are not compatible: SM7250 has a Lucid PLL where SM7150 has a
+Fabia PLL, with a different register layout and rate, so it gets its
+own compatible.
 
-Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Ishu Brar <patches@brar.si>
 ---
-I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
-in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
-VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
+ Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
-with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
-
- drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..767e8fbd3c77 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+diff --git a/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
+index 13ab3359b592..d9dff857cb79 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,sm7150-dispcc.yaml
+@@ -4,22 +4,25 @@
+ $id: http://devicetree.org/schemas/clock/qcom,sm7150-dispcc.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
- #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
-+static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
-+{
-+	struct iommu_resv_region *region;
-+	LIST_HEAD(resv_regions);
-+	bool found = false;
-+
-+	iommu_get_resv_regions(dev, &resv_regions);
-+	list_for_each_entry(region, &resv_regions, list) {
-+		if (region->type == IOMMU_RESV_MSI &&
-+		    msi_addr >= region->start &&
-+		    msi_addr - region->start < region->length) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	iommu_put_resv_regions(dev, &resv_regions);
-+	return found;
-+}
-+
- /**
-  * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
-  * @desc: MSI descriptor, will store the MSI page
-@@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
- 		case IOMMU_COOKIE_IOMMUFD:
- 			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
- 			break;
-+		case IOMMU_COOKIE_NONE:
-+		case IOMMU_COOKIE_FAULT_HANDLER:
-+			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
-+			    !iommu_is_hw_msi_addr(dev, msi_addr))
-+				ret = -EOPNOTSUPP;
-+			break;
- 		default:
- 			ret = -EOPNOTSUPP;
- 			break;
+-title: Qualcomm Display Clock & Reset Controller for SM7150
++title: Qualcomm Display Clock & Reset Controller for SM7150 and SM7250
+ 
+ maintainers:
+   - Danila Tikhonov <danila@jiaxyga.com>
+   - David Wronek <david@mainlining.org>
+   - Jens Reidel <adrian@travitia.xyz>
++  - Ishu Brar <patches@brar.si>
+ 
+ description: |
+   Qualcomm display clock control module provides the clocks, resets and power
+-  domains on SM7150.
++  domains on SM7150 and SM7250.
+ 
+   See also: include/dt-bindings/clock/qcom,sm7150-dispcc.h
+ 
+ properties:
+   compatible:
+-    const: qcom,sm7150-dispcc
++    enum:
++      - qcom,sm7150-dispcc
++      - qcom,sm7250-dispcc
+ 
+   clocks:
+     items:
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.34.1
+2.56.1
+
 
