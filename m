@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626188;
-	b=UZWeKnbkn9HgENceX6/ng2xX7lzHNJbifV0hYvgSQHguYyzhWTNcj0JDnYNQlXrctF40
-	 HcEPMX+QjvgyehqRcTKlw2UedlgGH5pvbLGOAPP0rlKGw8GY1+tvHwvWs8OWRktoZzk5S
-	 ecO+EpXPZz1coIAEhxD9KiVAeCNtp4HfqoJGOi9IHOobtT1HNMHRSZ0LpdGyBhmH02+b7
-	 drIDAc+GaqSTFTZADAGy/opAD0bRusJFHI9n4AeYzv5F4viamiaaIzAwj95ICxa0ZeASf
-	 O6PnEQ/khXvDCkQPFJRdeh9K5cmSEVyafliJVpE7hGA5+DV407BahPqrcIM9lcKLaDw==
+	t=1797626241;
+	b=FUMPU3zbriBn12aKadNQfEsgZpSeXhutModGJtcBfYQrTv8nSDDR6rpi93wnHRSn8+kn
+	 0NIrf43JV7Pgy/zbf2hYuZ7vWOCUXnUHJ5dErJW+OiB+TzLmvv9qiBnpnqP8NNwOTWXTL
+	 6ytFXpl9DEZOOhbmhXaPPhD83FSw4PSsqUhCW5nbJTUP8l7tESxaRPd8TU6t9tb/7sN/m
+	 dOQhq/Uik7wOVDBlOD+uezJjyjKChAw61cr1kr7jBrYlhQXY7BeErItCTg6kxnIurTx3z
+	 VQK7Nlu+oTukejmvkV5qQqVgV6LL9pZjOLDPN0HjGYXmRfr/WYJ9QOcJmTCsC37swOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
-	b=4wgmmRlSrNeZu6ulggQD8EhIEMgQaGMn3LRAMMRUI+yET8OtNRcMV7zkt222dhvm2Jfe
-	 HsKscVhCTPiv9VAaMGecO0OfyP6Fynni31DHv2AU3wry8y3vj6abpXoWf4lLY232nhK4p
-	 FK0piWR01qN2Nu10iBvqKsLvz+Mc8xNB15IQnxerTOUmAwixU0Gvjt2CYH2UWJDZ8Y01E
-	 wPO45q5ptOYdI8oGdo20bWkAqJdFZRd/DFtTowWsvWAvo2pLmagWe5yoC/dp/8nm354wi
-	 87wBeBJ4GL1CkfTb9NgdfrUITJMiAVNWNT5Pm3YDPdLMH02Eq9dGZDiGe16d2jppgVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626241;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=;
+	b=quoIXz107/EoOaSCp8Y4ip7NzTk5srkHJ3QPN4V8IEhX9kNt50HqFnCfQIyQMxomD0tl
+	 sb/7a7wMhnI9/ioRJuw5jOcrRiE/TkII96kUiSJP6JWcGIV/9m7U+TkPNQgPY2egBIcL+
+	 4QQH5QodExGviax72H5NULQeDAUmy77IJgSW+y/13vrttbMuKU3UklJmRRbZf506aZ/FU
+	 /gIITj9nqvVnQkC39I+6tO42u/P1as60mbvUhCFfNAm9C2pTJANaj4iGeJ4uaeuRQqLpK
+	 nznGLqZlyGLH3xoQxzbVRdfWUecjdvwxxomNtIo36as0gLP0+2nQjGizci1QSfUxtMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wkennington.com;
-	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jVBXIZYE;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA748606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA748606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5CD606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5CD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jVBXIZYE
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1451617a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:36:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797626187; x=1798230987; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
-        b=jVBXIZYEWyGO3iqWokL3Rsyh0s7Cn0s6j0S6e/F3gl3u0p90sThO2fS/J6Yb9u6iKr
-         Jhhj1j4VOiDeF5cY3pqXzo7+piFBQcEI//78juxyR7UEaIFiM7NfK9spowGFEYJOwRnP
-         wW2aql7YE01V1HvK8Gc4dHsd6PV2sLrLC71+kWi2AkceWJhV6Ue7dsjU4ueL2c11jR3m
-         LDNYlMF4Rs6f7lVOTv1AfsApz8syWJJzguF6TMutKvcRcGjPiYnfyTKheEBhafffaBQC
-         HqJ5oBIkpEnZmyvxEXlrQEkujC4bdlfnwqJnP5QHtO91WycnPhi8m2lYueUx/3uLc7AN
-         lf2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797626187; x=1798230987;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kFtIoAgXoW92tn1BpnZmmzr/jYeAtzDPM/H50O2zXYI=;
-        b=KnRK8KfbTvUAIIGy2uzLTR5J/bacOoNs9UXuuBbKQWHEQbrdCVfIKC49vKe/tmRrsF
-         1ugsOMf/k0J4dKB+THWbef8VXxpwb9of7eR6OSuABJX6uAYO3qV0IeOEM2q40Vzv2C30
-         GSNNI4ZnPLsx2Fa6XqyD02+G28ru/MAuHndc3kgugL+7xUTIFmcyuA+D5FGOxVViYBxs
-         ++5G5qsZJhMt+FhSPgfyVSxdCZh1JzxOX0U/HNgYDvJn4eWok9lX8MDD6mEMRtNvyoBl
-         XgpYUU1JxFv/jvBi5vg2IEu1itEeebu2ewfGH6MjE5moH5UX98JuDMpYVqICjWDYRGQD
-         jm4g==
-X-Forwarded-Encrypted: i=1; AL+hErF2EyUVrcGtfXQ/5cxsNcFVONRM+YbJKQtRtOB3S711zjkiX01Zplp/8B2Xdh9DZFZ7b3sXhvSlTJBRVkM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgPT58dI5XUbDNKxZeoXQSnMRiydIk8/DcXK/upY1rvjMYsZ5B
-	r0sH7DAG4JI7UG+uq0UqDNp78twa6CQkUC/ZmSQDC65nUvuLRb5nR7OdVp2Fdor3mwlfZfVzzwo
-	wwhK2BSc=
-X-Gm-Gg: AZFdTZeheCIKKPGAnh76oHcb5jdssX6pKoGEtXszgWyO3bTJdV3H3gIaf4GV82/MahR
-	/cZ5e9za9F70woJ7NYTv7XR19j5OHg0UN/Unm2WF/kNDvzH5KO/hwgMykobOm4vljc2PyiAXvbD
-	T7jlwZQfQrLX7Pzdve0bBk7MRqxPkLj/LhwBuy1pY321/PjTLfRSWWqFCxqvuv5ZtfgaxH52Z+W
-	E8DsCOcWa0nVUPKCqqrjU+J9olwskZDrxDp/+gB7g9RtMctdNar2ltF89mxLxCg/AYkE5XXKtDG
-	1E4MB7DzP6pqf7vFVm8grf8WqRafCmzzWTV/GqsMOE5lf7F8jQhLzNglQET1Bjo4RLNSwYHzhqD
-	05QoCrJWZiFuF3rRzxbKDgJtv4ANBV2GW2Frsbg+Tp5SXQ2FGyWqUzNo2vyPG03KN7Zq2jidhVv
-	Q8LlKVSruB78rnzakebpZvCno0FmY5AfsD13E8PTS3VnoToLzfrRWsUM9VSB0bsjNzhyvhZC+tX
-	TCL42Wyr/9YL9HrNIEM7e3vD/HcUvaPBiCmrBIdWnDOJQACLPuMahiQY3zXKaNOPdAXkApZqbgU
-	IY5oqpLINz4p/ZDNAmajVehmTMEc2VlDH4gtUqIFWoNFZptl2VTTAcrEz+DC91LGUq2fqxmYu4L
-	Usipxr1xQNfpwtDAPVoTKFPN5Byqmt5bqYiE=
-X-Received: by 2002:a17:90b:388d:b0:3b3:c04e:4b61 with SMTP id 98e67ed59e1d1-3b96ffa96c4mr5513896a91.47.1797626187137;
-        Fri, 18 Dec 2026 12:36:27 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm911383a91.7.2026.12.18.12.36.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:36:26 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mtd: spi-nor: release read lock and yield between read chunks
-Date: Fri, 18 Dec 2026 20:36:25 +0000
-Message-ID: <20261218203625.3992029-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <87fqvuc2we.fsf@bootlin.com>
-References: <20261218095406.4156626-1-william@wkennington.com> <87fqvuc2we.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id eZRExNrviX1kweehcxJbuR; Fri, 18 Dec 2026 20:37:20 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eehbxCLARDPUgeehcxOytb; Fri, 18 Dec 2026 20:37:20 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b259980
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=IJFN6i_dTbGR7nkIyxAA:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=; b=0bDtRfEMu+2O
+	S5/rEfz7n4BA7QyPhouPfN3kJ163AuI7ZnQPNAy+XamBdKCZLquIeAfRnjsWBnb060PB7yci6hnRB
+	FVopNY6dv/h5tjK8zAvacl+DiANCSeXOegFXQwBcraxwPcCOsg/XsehDfIpwGvoT6cbRg1eBuuv6o
+	01khhjn0jWsZXDPFPsHwItdgq15dIdzQyve6gGoiDvynuBwCn6t9yXN2XnWoWeu3bwT5+YNNSXIna
+	GUP4R3K0jyK8ahd3AKnRjB2QjiVbuzvXCR1vvmrjuIhYvq3NG0tgyQUULrvDwciFDICDHkwUPti+X
+	rCNQ1VtvBEqOs4hxyBpU7g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53496)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeehb-00000002Nex-2W3C;
+	Sat, 19 Dec 2026 02:07:19 +0530
+Message-ID: <aaf5eafc-3ff8-44fe-a161-94891c4388e7@roeck-us.net>
+Date: Fri, 18 Dec 2026 12:37:18 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,50 +76,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Michiel van Beers <michielvanbeers@gmail.com>,
+ Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+ Jonathan Cameron <jic23@kernel.org>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+ <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+ <20261218201525.2c627f7e@kemnade.info>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218201525.2c627f7e@kemnade.info>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeehb-00000002Nex-2W3C
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53496
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfFgLwK9sRynOTc+7E1tJjon/wthOnSnhkcoeGekYSBZoOl+EE6PWViWnXyEsyarG2KifxWy5KcDqGBenRybzmMmgOQ20tbFmDtB2QgKOEfwDxfaIPBm5
+ wpA6Mf4QKDWvjfJBwn5kDpQHrbRWkstZkPVbARpXSJAhILREJVFiVXKtehM3oSYFZAMYOZuAp1w0+uQjfb6shP5uu/MTdt1SbSC0VYc4Echi2dWYfxxRjYyI
 
-Hi Miquel,
+On 12/18/26 11:15, Andreas Kemnade wrote:
+> On Fri, 18 Dec 2026 08:49:50 -0800
+> Guenter Roeck <linux@roeck-us.net> wrote:
+> 
+>> Hi Andreas,
+>>
+>> On 12/18/26 07:04, Andreas Kemnade wrote:
+>>> A bunch of patches pops up these days regarding EPD PMICs. These chips
+>>> usually also provide temperature information to tune the refresh of
+>>> EPDs.
+>>> Provide an interface to hwmon now, so everyone can build upon that.
+>>> That prevents people from creating iio duplicates or thermal zone wraps
+>>> like described in Documentation/devicetree/bindings/display/repaper.txt
+>>> To be useful this needs of course #hwmon-sensor-cells added at several
+>>> places.
+>>
+>> I keep thinking about this. I suspect it won't solve the problem that some
+>> people just prefer IIO. Those people will come up with other reasons to
+>> implement IIO drivers. I tried myself with a random driver, just asking an
+>> AI agent to give me reasons for implementing an IIO driver instead or in
+>> addition to a hwmon driver, and it gave me lots of compelling sounding
+>> arguments.
+>>
+>> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+>> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+>> register the driver with the IIO subsystem). I never found the time to do that,
+>> but now it should be quite straightforward to implement (or, rather, ask some
+>> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+>> access the data provided by the driver through the existing IIO in-kernel API.
+>>
+>> Would that work for your use case ?
+>>
+> Hmm, it should work. But what should the decision ta add
+> HWMON_C_REGISTER_IIO based on?
 
-On Fri, 18 Dec 2026 11:13:37 +0100, Miquel Raynal wrote:
-> Fine, the idea and the implementation is okay. It might invalidate my
-> recent change in the Nuvoton driver since there would be no longer the
-> need for individual controllers to call cond_resched() in those cases.
+My prototype code just bases it on HWMON_C_REGISTER_IIO and a new
+configuration flag, but I am absolutely open to suggestions.
+Making it dependent on the existence of a devicetree node makes sense
+to me.
 
-Thank you. We carry a similar downstream workaround in spi-npcm-fiu that
-calls cond_resched() after every 16-byte UMA chunk in npcm_fiu_read().
-That runs much too often and yields while still holding nor->lock,
-ctlr->bus_lock_mutex, and ctlr->io_mutex.
+> Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
+> But in the Repaper case it is an ordinary LM75 clone.
+> 
+> Or should that bridge just be created because of the presence of the
+> #io-channel-cells property or if such a wireup is found.
+> 
 
-In an isolated A/B test on an ARMv7 NPCM7xx board running Linux 5.15
-(HZ=250, addressed UMA reads capped at 4 KiB, ~2.3 MiB/s or ~1.65 ms per
-4 KiB chunk), comparing without vs with the 16-byte cond_resched():
+That might be an option (or whatever else would be a mandatory iio
+property).
 
-- Uncontended raw reads (nice -15) stayed flat (2.22-2.34 vs
-  2.28-2.37 MiB/s), and same-CPU wakeup latency against a 64 KiB reader
-  dropped from p50 862-956 us to 72-73 us.
-- Even for 512-byte reads (which already drop nor->lock per read) with
-  two CPU spinners on the reader's core, a concurrent 64-byte read on
-  another CPU rose from p50 58 us (p95 242 us) to 1.89 ms (p95 2.21 ms)
-  because the reader could be scheduled out mid-transfer while holding
-  the locks.
-- For 64 KiB reads, our downstream test also paired this with an earlier
-  need_resched()-gated spi_nor_read() unlock; the 16-byte cond_resched()
-  cleared TIF_NEED_RESCHED inside the transfer and prevented the outer
-  unlock, pushing concurrent 64-byte reads from p50 0.59 ms to 16.46 ms
-  with no spinners (0.41 ms to 72.60 ms with two). Boot read_ticks on
-  the rootfs mtdblock device also rose from 24.3-29.7 s to 40.6-48.8 s
-  across two reboots each (~77k-79k sectors read).
+> Somehow I would expect to be able to throw in a devicetree against a system,
+> and if the drivers are there, I expect to have it working and do not want
+> to patch drivers to accept my wireup and not adding flags at random places.
 
-Unconditionally unlocking around cond_resched() in spi_nor_read() avoids
-holding those locks across a yield, and we sent the companion
-spi-npcm-fiu RFC to speed up UMA reads and cap addressed reads to 4 KiB
-via adjust_op_size():
+Yes, sure, that is the idea. Maybe we can even drop HWMON_C_REGISTER_IIO
+and fully use some means to identify iio support via devicetree. I actually
+like the idea a lot (though I'd want to keep the configuration option).
+Jonathan, any thoughts ?
 
-  https://lore.kernel.org/r/20261218095403.4156599-1-william@wkennington.com
+> 
+> I am also wondering if we can somehow see it as two systems having a
+> common base and have an API to just access the common base (polling
+> of values).
+> 
 
-Specifically patch 2/2 adds the 4 KiB cap:
-
-  https://lore.kernel.org/r/20261218095403.4156599-3-william@wkennington.com
+That would add a lot of cross-dependencies (as with mfd). Personally I'd
+prefer to avoid that.
 
 Thanks,
-William
+Guenter
+
+
