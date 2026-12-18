@@ -1,102 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577042;
-	b=v0oBCyj96zO+kt7q7eubSLJz2+7nAhP0rKXrLGTuXTxFrzVC56Gi4Aojh7GSDNGoq7R6
-	 OpcSQm3JhOYVSgIVvTbxhuxfNcmRJLiMv0J3pzCsap5FUkqyD7e3Gy98eOUBMsLcAShUe
-	 5TaLC/xw1wg2HrOm2ot9cM7Gr/hT+kPURAK5L52xawIa4cnfe5JFPajY5TC+3+mTetDRH
-	 Rotmcwwcmdve3uSAt8mpEdKhGP5cvFayjFn0Tbf3JkKnvcEfNZsMYh6n0TLpj0dmteI5p
-	 P1BmZ5Q/eHYY0l0CJEeoWdqLBv0meg6bOzPRwmeiIK56kRqH/28Ads/PGexRqIf5/uA==
+	t=1797577075;
+	b=To65l/ZRckbMsj2Ku/Ls/iU2wgpMFqblAur4yzhos8XBbIJa3kazBB0KpXP4oUR3CNvy
+	 oqVriwQdto+5+A3YWaGAVZngAdHt6tj5t6J+5wpjwIH5nESb67Yv5wzg3cibdHn7QXGhn
+	 QqzWKHwSwcj1zAKHMCrZ3pwEq/0TEYjPIM+FjUaCriYogG0Q7m2TNTgm/t57L83EF/fTD
+	 K7LM254RRbF6RAWe5BdTVSjSDTAbTnf3aGe01QN1o7iIFY5wSGxUb+Ed6C4wxC8zuMtyl
+	 C0F47wFIKxVTol0tpYKa6oGKtVuFKgDacVWuI9HTGDebgBwLC8FjtZktnwL3MC4PbrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-	b=2xcKHgznDGYH931d2sM9+6pGvdRClBjwI0BuZtLPVr29K8NlsiKhaqAr+29AGD6qU/0g
-	 rkWDN4sNHwmzltkScAt2cHJ50kGAtSc5cxz5q/kmEdEtm33l4Nzkwz3HZu+me4/liV/yM
-	 9c3JjHsU0NCTZQS2AmUi6vhoX2DxJHNjAl4dbcWEZHQzSN6gcXoRKvzYXASO4osIL+2My
-	 VZe4v0DDpPMIsuoa3YwZdeBnnsC/M/UEus5wwcImMMkINxnYJSGGZlTA1tDYhZuiyZqnA
-	 Grp07LlL//wqehJLPg0WqiLpunN0+vVuvf7GQjS9w9f5VkqlKCLqbf0zzo97iiG4hZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577075;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
+	b=fcGCldkNDaLsvT9ecRakV13dPDIpZx7402KkD3koPq2JkIvvnzfwy5JDDHtS2jcCdVRY
+	 u4V1HTrz6E3W0it0aBRdv6lMLmSPDvZmhsNWyGOauQKyA63tpAnQWHrLHKxBqqEMimB8s
+	 JMhXjToi++YNir0QzEermWB1iMackT/VrZHYycCiIXW2z9f8OFZP18BIp//G5GocqsmPq
+	 VjDJJ1X/Tf/MKsG1zrTWiRdJ7ugcWln31wQqZBZ2gipd9r39XG17ZVjohvOYpdgNmOD31
+	 hUaQZ3+gMXbQuwYpDiAy2k8A60cQeo4+KNIEgh5VrKd/nIJBKX9vfpVZeKENVzlT7OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=sQF6kPHn;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Xd/h9woz";
+	arc=none smtp.remote-ip=117.135.210.9
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6A3606A6B6
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6A3606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285AE606A337
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285AE606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=sQF6kPHn
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so2464571c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:57:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797577040; x=1798181840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-        b=sQF6kPHnhxUld2qBtovFdo6+S0vAEdk3LCZjhWSIqRMH7bOsT12N63kJuCWD04p1IN
-         FdPIOY4iTLHZFkX8F239hqUsU2tXVRenBAN6R4yb8ywaNBJ5E2UhPNAvZgL01nt0Osh+
-         f4xhZv9+yAHBoOrttR7lwbm0dJDtfduq/qi+bByzDmFHFVeU3qrTulnvKyXc2gzgqjnY
-         IqXaNrNkrAVio4Nr1hvMqOTUwKy4NDUg10/aHrLbPGkmW/ci0VA46SG9/p8Fbvlop9/h
-         jLOi/WdgGvcNANVKc/J1RMqvExvvx6vcxqYlgTos8nI67jH0Ir/tqUC+ipI+MBjmWmd7
-         xmUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577040; x=1798181840;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-        b=tXGIvj0wrSKzAkMpbtjz/nYC+VMR2y5aO5QNeITQ3QWd7IGGj/m0YIC+g63SYrtzd+
-         nqPyaSdU4lnlPRHERoKYXI6S6yOAwp8onr7mp3B6dw93nEFKEBVLVkKyfaXTMCcBQ1PQ
-         EcKTIGgyBl+QmqCc99x2cfSLpy/Rev7COdydBeYHaMYwh52AdnaNOS1/Waxmx5BfHlVd
-         TL513KEj5YazWD+tfzNEZ1yjIm+0/W1NhghUBDM76GOpbw99pTaaWqkpJ45ZInOk/CPa
-         A6vODWoENWwfWx+NErjP9C55vYe0X03VJVFvjlVl7dUgRg38DR3pi8TFAxA6MgFeiuQv
-         MQag==
-X-Forwarded-Encrypted: i=1; AL+hErFmImbUSkKQH37Aa4GjD6BloY194DUaHhSbPnXDhfJiaSHOwA+9x8/8V1jMWkJUi5Yi+BewU2rpUnOD4A4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5kbHQqgPVS3rKhnOjO9nguCZS3duEuwCtIVeqtRS21pnhG9nn
-	EGg09PceET6A7W1wcqopJ08JOfKCapWiNpxriO2gVcp/Q7/T3SVJC/q98PDeTWDTNQ==
-X-Gm-Gg: AZFdTZdBXPxgS91cFFXmCHFIjPzpggQx64j7sm0IrVf4vJSrmo7PWEoME5i1PpueUFp
-	yK7KFQrop4IOmXt9qwuGrDMcVmGCJoaw9LL14qdbNgQ5C4scc0UZheJHjADfV1/G0RdqSABsBWS
-	alE7UbqvUDDXdUL5fNWkgDlCAWGPAvMtaLNSWZzdURNb0FTZvwbIVQRyFwjcH2EqJ71otXuDP6e
-	HltvtHKxUdbcpSYtbRufwKBlnC4sll3jczKtlVRNPuxpEWgzZk09PO2mQDytJRMAXGCVcHH0Bsa
-	nVCzd4sugf93XqZ5GOwGxSxgHqB4Cft/8js+aHXENxaR7WPpcLHhNEmMAQ2MNA+EmI/xPxh/1a2
-	G8ClJzUel25s4g8WpU/fwdtsmpZTkEp9y9/mq8EyH6W0IPCShc93nbC5Th3Iir3L7X06u8L0cM4
-	tTNeRbyKmlGoIi4XELH1OIl/9hlg9g6lBa+ojJEqOJu8KGmZICsmDZHYsAnTMICvf7YKUbpOuEX
-	O6FJv9Q1A9hcMNmzw8PTJbvDSxPJG2nvEMchdZjgDIcRtbKrOI0Y5HbKbXqF46w/LGLkNj9qFAb
-	aVuO0h8rWjQ+BITMHfgtXaOA6UYY73JPtj1JqR0pp0QymhE9FczyUMkIkI+PxqO8xrMH/ZXk2+3
-	I8C2KNa8+hidKr6x/xEMYVy6bwkASqBQl
-X-Received: by 2002:a05:701a:cc0f:10b0:1b8:fd6c:9cf1 with SMTP id a92af1059eb24-1be985ba153mr1063264c88.6.1797577040457;
-        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm24220548c88.4.2026.12.17.22.57.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	co+ea8c0b8f07b41260@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: interface: cap the headroom inherited from the lower device
-Date: Thu, 17 Dec 2026 23:57:11 -0700
-Message-ID: <20261218065711.483203-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Xd/h9woz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
+	b=Xd/h9woz3PqJ2LuN8KfGAkQD6Ed5JZxQ/BQ6zgcEessQBdD8LETgSJFx7KmY16
+	dvtFa183jcosgUY0MnEVCkSKeZuWPwHtMHUj9pKZKpJ0pr3WKD7rEEsQyE75iMFl
+	Jf6GZF0v8sAwUiZdGzwezEdNJ+tqyjoPgN3YcHdUT7gVg=
+From: Bilal Hashim <AeeSec@126.com>
+To: Dongsheng Yang <dongsheng.yang@linux.dev>, Zheng Gu <cengku@gmail.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] dm-pcache: drain inflight writeback requests before freeing cache
+Date: Fri, 18 Dec 2026 14:57:27 +0800
+Message-ID: <179757704782.21560.11911078243335420161@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,75 +57,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSkvCgB3P+pP2SRrHZ7GEg--.23105S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1rZw1rAw1UGr4fJFy3XFb_yoWrZF1kp3
+	y3A34rJ3y8Zr1xJF98JFyxGF4rt3yDJa47Gay8ta1S9r1fuFyjgFyxKF1jvr1UJrZ3C3y3
+	ur4qyry8ur1Igr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jw-BNUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrRlwC2sk2VkrCwAA3g
 
-An xfrm interface copies the lower device's needed_headroom verbatim in
-xfrmi_dev_init().  The field is an unsigned short and xfrmi_dev_setup()
-leaves hard_header_len at 0, so LL_RESERVED_SPACE() can reach 65536 - more
-than the u16 skb->network_header can hold.  skb_reset_network_header() then
-truncates it to 0, skb_network_offset() goes negative, and the unsigned int
-__skb_pull() in neigh_connected_output() turns that into a ~4 GiB forward
-pull.  __skb_flow_dissect() dereferences the result.
+During teardown, dm_pcache_dtr() waits for upper DM requests
+(pcache->inflight_reqs) to finish and then calls pcache_cache_stop()
+before backing_dev_stop(). However, background writeback bios submitted
+by cache_writeback_fn() are tracked only by backing_dev->inflight_reqs,
+not pcache->inflight_reqs.
 
-The lower device is attacker-supplied: netkit takes IFLA_NETKIT_HEADROOM as
-a bare nla_get_u16(), so CAP_NET_ADMIN in an owned user namespace is enough
-to create it and the xfrm interface on top of it.  A VLAN on the netkit
-device launders the same value through a device that does not set
-IFF_PHONY_HEADROOM, so honouring that flag would not be sufficient.
+In pcache_cache_stop(), cache_writeback_exit() calls
+cancel_delayed_work_sync(&cache->writeback_work) without waiting for
+already-submitted writeback bios to complete, and cache_exit() then
+frees cache->segments via kvfree(). When backing_dev_stop() subsequently
+waits for backing_dev->inflight_reqs to drain, the completing writeback
+bio invokes req_complete_fn() -> backing_dev_req_end() ->
+writeback_end_req() -> writeback_ctx_end(), which dereferences the freed
+cache->segments in cache_pos_advance() and cache_pos_encode() and
+re-queues cache->writeback_work after it was cancelled.
 
-Cap only needed_headroom, with ip_tunnel_limit_headroom(), which already
-guards the same computation in ip_tunnel_bind_dev(),
-ipip6_tunnel_bind_dev() and ip6_tnl_link_config().  The adjacent
-needed_tailroom copy needs no cap: it only sizes the allocation, and
-skb->tail and skb->end are unsigned int, so a large value wastes memory
-rather than truncating an offset.  Transmit still expands the skb when a
-packet needs more headroom.
+Extract backing_dev_drain_reqs() from backing_dev_stop() and call it in
+cache_writeback_exit() right after cancelling writeback_work, so all
+in-flight writeback requests and their completion callbacks finish
+before cache_exit() frees cache->segments. Also avoid re-queueing
+cache->writeback_work in writeback_ctx_end() once pcache is stopping.
 
-  BUG: unable to handle page fault for address: ffffed1024448000
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  CPU: 0 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+
-  RIP: 0010:__skb_flow_dissect (net/core/flow_dissector.c:1215)
-  Call Trace:
-   <TASK>
-   __xfrm_decode_session (net/xfrm/xfrm_policy.c:3525)
-   xfrmi_xmit (net/xfrm/xfrm_interface_core.c:570)
-   dev_hard_start_xmit (net/core/dev.c:4088)
-   __dev_queue_xmit (net/core/dev.c:5104)
-   neigh_connected_output (net/core/neighbour.c:1665)
-   ip_finish_output2 (net/ipv4/ip_output.c:236)
-   __ip_finish_output (net/ipv4/ip_output.c:296)
-   ip_output (net/ipv4/ip_output.c:437)
-   udp_send_skb (net/ipv4/udp.c:1200)
-   udp_sendmsg (net/ipv4/udp.c:1481)
-   __sock_sendmsg (net/socket.c:798)
-   __sys_sendto (net/socket.c:2281)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
-  Kernel panic - not syncing: Fatal exception in interrupt
+Tested in QEMU (x86_64, KASAN) using a 512 MiB pmem cache device and a
+dm-delay backing device: removing the pcache target while a writeback
+bio is in flight reproduces KASAN use-after-free reports in
+cache_pos_advance() and cache_pos_encode() before this patch, and drains
+cleanly with no KASAN or lockdep warnings after applying it.
 
-Cc: stable@vger.kernel.org
-Fixes: f203b76d7809 ("xfrm: Add virtual xfrm interfaces")
-Reported-by: co+ea8c0b8f07b41260@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
- net/xfrm/xfrm_interface_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/md/dm-pcache/backing_dev.c     | 10 +++++++---
+ drivers/md/dm-pcache/backing_dev.h     |  1 +
+ drivers/md/dm-pcache/cache_writeback.c |  4 +++-
+ 3 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-index 52c0dc28ea74..9c06d420e336 100644
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -791,7 +791,8 @@ static int xfrmi_dev_init(struct net_device *dev)
- 	dev->hw_features |= XFRMI_FEATURES;
+diff --git a/drivers/md/dm-pcache/backing_dev.c b/drivers/md/dm-pcache/backing_dev.c
+index 84b4e76..5c8421b 100644
+--- a/drivers/md/dm-pcache/backing_dev.c
++++ b/drivers/md/dm-pcache/backing_dev.c
+@@ -63,10 +63,8 @@ int backing_dev_start(struct dm_pcache *pcache)
+ 	return 0;
+ }
  
- 	if (phydev) {
--		dev->needed_headroom = phydev->needed_headroom;
-+		dev->needed_headroom =
-+			ip_tunnel_limit_headroom(phydev->needed_headroom);
- 		dev->needed_tailroom = phydev->needed_tailroom;
+-void backing_dev_stop(struct dm_pcache *pcache)
++void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev)
+ {
+-	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
+-
+ 	/*
+ 	 * There should not be any new request coming, just wait
+ 	 * inflight requests done.
+@@ -76,7 +74,13 @@ void backing_dev_stop(struct dm_pcache *pcache)
  
- 		if (is_zero_ether_addr(dev->dev_addr))
+ 	flush_work(&backing_dev->req_submit_work);
+ 	flush_work(&backing_dev->req_complete_work);
++}
++
++void backing_dev_stop(struct dm_pcache *pcache)
++{
++	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
+ 
++	backing_dev_drain_reqs(backing_dev);
+ 	backing_dev_exit(backing_dev);
+ }
+ 
+diff --git a/drivers/md/dm-pcache/backing_dev.h b/drivers/md/dm-pcache/backing_dev.h
+index 8422e5e..7e054d7 100644
+--- a/drivers/md/dm-pcache/backing_dev.h
++++ b/drivers/md/dm-pcache/backing_dev.h
+@@ -62,6 +62,7 @@ struct pcache_backing_dev {
+ 
+ struct dm_pcache;
+ int backing_dev_start(struct dm_pcache *pcache);
++void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev);
+ void backing_dev_stop(struct dm_pcache *pcache);
+ 
+ struct pcache_backing_dev_req_opts {
+diff --git a/drivers/md/dm-pcache/cache_writeback.c b/drivers/md/dm-pcache/cache_writeback.c
+index e09560f..47ebc33 100644
+--- a/drivers/md/dm-pcache/cache_writeback.c
++++ b/drivers/md/dm-pcache/cache_writeback.c
+@@ -31,7 +31,8 @@ static void writeback_ctx_end(struct pcache_cache *cache, int ret)
+ 			mutex_unlock(&cache->dirty_tail_lock);
+ 		}
+ 	}
+-	queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
++	if (!pcache_is_stopping(CACHE_TO_PCACHE(cache)))
++		queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
+ }
+ 
+ static void writeback_end_req(struct pcache_backing_dev_req *backing_req, int ret)
+@@ -85,6 +86,7 @@ void cache_writeback_exit(struct pcache_cache *cache)
+ 	int ret;
+ 
+ 	cancel_delayed_work_sync(&cache->writeback_work);
++	backing_dev_drain_reqs(cache->backing_dev);
+ 
+ 	ret = backing_dev_flush(cache->backing_dev);
+ 	if (ret)
 -- 
-2.43.0
+2.47.0
 
