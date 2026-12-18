@@ -1,111 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619457;
-	b=4WwTYKqOTq26/UtUYoPHOwMkdqQT/NuppCZUxPLU123KWRvM/wvyzsI6oQ0CuydFBxT8
-	 6Wck7/Kz6LKNb7iXjfOGPB1jN4iJ613gU2S2A7XvbDQ0lFtsbTkMuXcO0wnNBTdtMOw2A
-	 U43gFgZ24KO6fKn7g972L9q6yX8j9BBcfnNix/KEL6lF0jAuREyu6AY7aXygas55paKKv
-	 bMqxjbYDuIwILefn/00eyON1ThgKTVGq5VSBfoqoQEuFLMPLT2zbChMeolbp/34JJYZLX
-	 TRiU9Zdl2hVS2XFkGoxL07YrY1vVvBFhyp/ATZMvj1jebpRhcKxE+Fk63kebGNCK9VA==
+	t=1797619593;
+	b=VgqXiPEW2OHP0hQ42q/IZd+9EbzX67kbOv4yTi+D6JhixMboTEqlBLlUTS6tgjHM61hk
+	 /EPBVD5Hdbw6j/MGcTvglYNRRO5hJ4HaVvxdRFKUEk8YYLv1dKMkySkhiRxz8sMoKg/lx
+	 zbWGcp/BfrrnGGH5vB5Nr+q3NvhvRuklmHMqT0aiHnvs5n2X3bO/U+zfaAXeo5NKipxhF
+	 RjMwUkjbIdG83RRHm54cJIQiPm3KOD2tvOgcpnGGUDvm2mztoBhRJxGWx2IR7cyqnAODu
+	 wPJ7yqYJbYgu+LqFfYhBp2Suz4no/6JFoHJ4/qXsMha1RvaIzJAV0dAzr33tgPWRtkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619457;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=fA+aUFAyJYJVi4Q84muBA1oLNSEyXgBIgzuwWJtHdpOdmISXr6cVdTRUtzp+j0BZsyGp
-	 SR8jQB/Zpu5DMyrL2oGRe9VITOpyArRNTuUJWRCGJwq+ZNCKD+W5RPF6PhqY8EnZBjM+V
-	 kO0H25hlf89mvvhp/W5HNF1rnoZQhYWZzJ4AhakWEXjg0TjTsRUcDrIzbvrgr8kpOnump
-	 C/iZzrvGXZDaE6XrsxPa83QC2g7G8NzjSa0BfIBLM+F6V/8gKnTE2sF+yuyGTcyJCHS5X
-	 lcMX9uaYQmZo9iu49/05y3Osy/XirONTjVHkjak2Hmmi1Y+Z5FXrI1cpCXcUoSlZLfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619593;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=73jIZtTOQhc111lMdXfIyEHUTWcec+4fARNy8i9zgLU=;
+	b=pTGRR4XHyQOdos62g9dfqfOmoa+2ZJ1db9f+2++huuJuvTP3bPhrWof5soFEqhbF+KA4
+	 Cg77XlrdTY2iIxIMcFpBGe1brFTRpTkmGNKrf3a4Uo+6tkUce2/W0Ti43t/lXkRsIO0Zi
+	 sbqkn3T+pgohpU+ZEoprA8rTaRcHEHzve4fyG1H4SplCMv8BIpuvMM0MShBbuojZCsZBX
+	 G06FnhihYwBT2Q3NIrH7IBcllI/mAx+zbQU+um80naExkDcDFSz49YVcpzIyJUv0S5Z4N
+	 KVOddYCLrPd7/lWYw3nE745KoobZHZwKKSrFTx4FdMAKNAzCv+QgcKWURRugdaNP5Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="3/8P5RGx";
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED45606A32D;
-	Fri, 18 Dec 2026 18:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED45606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A94606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A94606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 203B41F390;
-	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
-	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
-	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619442;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
-	ERZ6f3H0ieNbDZAg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
-	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
-	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619442;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
-	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
-	ERZ6f3H0ieNbDZAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0191C134F4;
-	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id NM2LN/F+JWsPdgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:44:02 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 84B5019246B; Fri, 18 Dec 2026 19:43:57 +0100 (CET)
-Date: Fri, 18 Dec 2026 19:43:57 +0100
-From: Jan Kara <jack@suse.cz>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
-	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
-	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
-Message-ID: <qv3n7jgpfl7h2ezehku6jgcnorydcnxbep5rh6xc3dbifgrhit@wv24euy6fo5a>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-4-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=3/8P5RGx
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id eZV5xMepPAR1iecyOx62Bb; Fri, 18 Dec 2026 18:46:32 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ecyNxLBzKkya2ecyNxSgAQ; Fri, 18 Dec 2026 18:46:31 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b257f88
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=SOZUibo-Ad0WloDZajsA:9
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=73jIZtTOQhc111lMdXfIyEHUTWcec+4fARNy8i9zgLU=; b=3/8P5RGxHc2NQZqg577rWXS+Bc
+	Cye/454WVIanXZ1vfp/4xL/bSu0FJtMwntZ3mwHghiWtuLMMi6Nj9heAsgXPZURTw85f9YZsqyLX+
+	ZYvKCJWchPyyn8lIkGAv5ubLaM3RKQ0QA3teP593ehKzsPqh1Am8n7wrbnkh4VBcKyG4M3hiBwtQE
+	F5khDfQMkcG3eSLSkD6yFzOhDd6ajnBsN7uLWx1E0pTPK8qyGZ7uVnN4Ngq7dIl0IXES8t64NhRh6
+	W5B3PQjDFNj+tumrCs6sCdFcX198SytKjwnJN96qc8nzkoOxmN8P8uIWcKeXoVQqAamOGAbnAK6Ie
+	s9f5BeOA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56538 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xecyN-00000001aF5-0o3e;
+	Sat, 19 Dec 2026 00:16:31 +0530
+From: Guenter Roeck <linux@roeck-us.net>
+To: linux-hwmon@vger.kernel.org
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC/RFT PATCH 0/3] hwmon: (core) Add IIO subsystem registration support (HWMON_C_REGISTER_IIO)
+Date: Fri, 18 Dec 2026 10:46:27 -0800
+Message-ID: <20261218184630.3957362-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,96 +82,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218180946.77-4-ndokutovich@gmail.com>
-X-Rspamd-Queue-Id: 203B41F390
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-11.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
-X-Spam-Level: 
-X-Spam-Score: -11.51
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xecyN-00000001aF5-0o3e
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56538
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 25
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKCjLoBzO05g6+WPyx9Ukxj7glNCFXyRKKUEEQMtcql9F5rmIkufEeT6ALyufBEcnbiLv5figZp5DpIP1yjKf0bksR4JMR85T7rZPUI96cYK8oGXSmFt
+ P6/VG7ilP8Zfh1hYFzO8u2C4FOWUnmPGmHY/WGIUsE8plVMYmR8Quc/gd7fY3UxzDPZ+ktZA+TnEh4+GjqlYwoDpvSJHwQj5iBqw+QbCuzSrpyAd2iZAXcnU
 
-On Fri 18-12-26 21:09:43, Nikolai Dokutovich wrote:
-> ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
-> page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
-> at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
-> (n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
-> page indices at or above 2^(32 - PAGE_SHIFT).
-> 
-> Use loff_t for the last-byte calculation with a 64-bit page offset and
-> use folio_pos(folio) + offset for the readdir position.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
->  fs/ext2/dir.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-> index 5de32c221a83..7bb97035a895 100644
-> --- a/fs/ext2/dir.c
-> +++ b/fs/ext2/dir.c
-> @@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
->  static unsigned
->  ext2_last_byte(struct inode *inode, unsigned long page_nr)
->  {
-> -	unsigned last_byte = inode->i_size;
-> +	loff_t last_byte = inode->i_size;
->  
-> -	last_byte -= page_nr << PAGE_SHIFT;
-> +	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
-> +	if (last_byte <= 0)
-> +		return 0;
+The hardware monitoring core supports HWMON_C_REGISTER_TZ to allow drivers
+using the with-info API to automatically register temperature sensors with
+the thermal subsystem. This series adds the analogous HWMON_C_REGISTER_IIO
+flag so hardware monitoring drivers can automatically register supported
+sensors with the Industrial I/O (IIO) subsystem.
 
-How could last_byte be < 0 here?
+When CONFIG_HWMON_IIO is enabled (selecting IIO_BUFFER and
+IIO_TRIGGERED_BUFFER) and a driver sets HWMON_C_REGISTER_IIO in its
+hwmon_chip configuration, the hwmon core registers a corresponding IIO
+device attached to the parent device and cleans it up via devm when the
+hwmon device is unregistered.
 
->  	if (last_byte > PAGE_SIZE)
->  		last_byte = PAGE_SIZE;
->  	return last_byte;
-> @@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
->  		if (unlikely(need_revalidate)) {
->  			if (offset) {
->  				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
-> -				ctx->pos = (n<<PAGE_SHIFT) + offset;
-> +				ctx->pos = folio_pos(folio) + offset;
+Functionality mapped between hwmon and IIO:
+- Sensor channels and units:
+  * hwmon_temp -> IIO_TEMP (processed, milli-degrees C)
+  * hwmon_in -> IIO_VOLTAGE (processed, mV)
+  * hwmon_curr -> IIO_CURRENT (processed, mA)
+  * hwmon_humidity -> IIO_HUMIDITYRELATIVE (processed, milli-%RH)
+  * hwmon_power -> IIO_POWER (raw in uW with shared-by-type scale 1/1000)
+  * hwmon_energy / hwmon_energy64 -> IIO_ENERGY (raw in uJ with
+    shared-by-type scale 1/1000000, merging split energy/energy64
+    descriptors onto a single IIO channel)
+  Non-IIO types (fan, pwm, intrusion) and channels hidden by ops->is_visible
+  are skipped; if no IIO-mappable channels remain, no IIO device is created.
+- Channel attributes: input, average (mean_raw), highest/lowest
+  (peak_raw/trough_raw, with power falling back from input_* to average_*),
+  enable (en), temp*_offset (calibbias), power*_average_interval
+  (integration_time in seconds), *_label (read_label), and datasheet_name
+  for in-kernel iio_map consumers.
+- Chip attributes: update_interval_us / update_interval
+  (sampling_frequency in Hz) and samples / per-type *_samples
+  (oversampling_ratio).
+- Thresholds, hysteresis, and events: rising (max/crit/emergency/cap/
+  average_max) and falling (min/lcrit/lemergency/average_min) thresholds
+  with hysteresis converted between absolute hwmon values and relative IIO
+  deltas (except power*_cap_hyst, which is already relative), plus alarm and
+  fault notifications forwarded from hwmon_notify_event() via
+  iio_push_event().
+- Triggered buffers: automatically registered with an IIO_CHAN_SOFT_TIMESTAMP
+  channel whenever at least one channel provides input or average readings.
 
-folio_pos() looks really awkward here. Please just use ((loff_t)n <<
-PAGE_SHIFT.
+Patch breakdown:
+1. Introduce hwmon_has_chip_config() to scan all hwmon_chip entries instead
+   of assuming flags are only in chip->info[0]->config[0], use it for
+   HWMON_C_REGISTER_TZ and HWMON_C_PEC, start scanning thermal sensors from
+   index 0, and drop the unnecessary hdev->of_node and chip->ops->read
+   checks from HWMON_C_PEC.
+2. Rename drivers/hwmon/hwmon.c to drivers/hwmon/hwmon_core.c and switch
+   hwmon.o to a composite build target (no functional change) to keep the
+   subsequent functional diff easy to review and avoid circular module
+   dependencies.
+3. Add HWMON_C_REGISTER_IIO, CONFIG_HWMON_IIO, internal drivers/hwmon/hwmon.h,
+   the IIO bridge in drivers/hwmon/hwmon_iio.c, the hooks in hwmon_core.c,
+   and kernel API documentation.
 
-								Honza
+Testing and tooling notes:
+- Compile-tested with "make W=1" across an 8-case Kconfig matrix on x86_64
+  (built-in and modular combinations of HWMON, IIO, and HWMON_IIO, verifying
+  HWMON_IIO is blocked when HWMON=y and IIO=m) and on 32-bit i386 (verifying
+  no warnings and no 64-bit soft-division helpers).
+- Runtime-tested in UML via a temporary KUnit test suite (6 subtests) with
+  CONFIG_DEBUG_SPINLOCK=y, CONFIG_PROVE_LOCKING=y, CONFIG_KASAN=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, and CONFIG_DEBUG_LIST=y, exercising
+  registration/unregistration, all 6 sensor types, unit conversions, 64-bit
+  values, energy/energy64 merging, thresholds and hysteresis conversions,
+  hwmon_notify_event() (including on non-IIO devices), in-kernel consumer
+  APIs, and triggered buffer capture via iio_channel_get_all_cb() +
+  iio_trigger_poll_nested().
+- Verified with "scripts/checkpatch.pl --strict".
+- Not tested against userspace /dev/iio:deviceX event chardev reads or on
+  physical hardware; sparse was not run.
+- The implementation, tests, and this cover letter were drafted with the
+  assistance of an AI coding assistant (Gemini) and reviewed prior to
+  submission.
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Patch overview:
+
+  hwmon: (core) Add hwmon_has_chip_config() and decouple HWMON_C_PEC from OF/read
+  hwmon: (core) Rename hwmon.c to hwmon_core.c
+  hwmon: (core) Add IIO subsystem registration support (HWMON_C_REGISTER_IIO)
+
+ Documentation/hwmon/hwmon-kernel-api.rst |   65 +-
+ drivers/hwmon/Kconfig                    |   12 +
+ drivers/hwmon/Makefile                   |    2 +
+ drivers/hwmon/hwmon.h                    |   54 +
+ drivers/hwmon/{hwmon.c => hwmon_core.c}  |   65 +-
+ drivers/hwmon/hwmon_iio.c                | 1641 ++++++++++++++++++++++++++++++
+ include/linux/hwmon.h                    |    2 +
+ 7 files changed, 1803 insertions(+), 38 deletions(-)
