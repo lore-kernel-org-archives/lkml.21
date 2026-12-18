@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593740;
-	b=edF/5OmljNHGoTEvysl09xUXKBi6SoXEWyPCQQMtdRA7jNChEDr+YkGiLS/VErq8vQv8
-	 vM09SpJfWLPKUTAi1SzIqn1C6q9AU3OU3gJ1tuMaoIJjpkK12GqBFt92dPoBBfds4cDra
-	 3eh6GROd1ZiHTKYORsVkDtX2vqRwoM/iYgqxE0A90o/hFiqBNnIEN1143MANzIItaaf/1
-	 1HdQWWnYcJGBAlCIkPVhpxYkNHuC9w5jPZOs+DQaFuziPCV6Bvk95a0vgM0ZvQQcyMsbM
-	 enOYshBwNFucLSuQxODqETHnXtBPUaKEekfhEEFlpHw6wDPEEjqIM+BET7539M97dzQ==
+	t=1797593741;
+	b=R6WYPwFWpMxRtk6BseX67J98nR+Qn4lpqMM+yGTWyRq978Ufv95AYqyrAVUK7yb++VJi
+	 oH+BHaFtePevkYi3f6irwh01nWOZeFogOL/0acz+KETOqasnSOJjYgHRaUYAQ6Ee03fFv
+	 clxQSoBP/BP3pK0FwjHZV6/cf3nzQH5vdkpVFBjHh3g7Rcjyf5BEt+lnB/oguAFKpZKbQ
+	 vR+E2RgKJ5AP0c5Ojq5lkNiAEID232x+gY2ZnH9LN7wz53g0blXe9TFWXki4sMP7TP0Y7
+	 bGTgQxlBAIQHTseQXzFzfwk9TaRyHTFKFeprRP2ALFU0HsmlXpEKgUTaClgb6L38DBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593741;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,96 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=f2oels+eUULaM1DS+rVpDcknr1kzJuEI+h6dc8fil9U=;
-	b=fwIeJ1WXaEuT1KjBMbr/KUhteFf4CqQo2RxXIfz5uOlHyFwwQlGK+wRa3z47Yfz3F3dS
-	 lABvueMz2UM/dRwVcd+PwAxFu5O8UKgMo3r/Ffxl2GcoUDaU3bXoKRill0TuLc2hhQVy0
-	 WO+7D8zK93AcrlQroZ5Yv70rGwyfkc5divSBFaPM1sIDT1xKr/zSqQ9vX7OAFlgnEkf5M
-	 qIih+rDbTwHUz3JSkPzB/3uOIUReBezjPKKe8BA4pJexm9QQ7OjTeQOM6loZL35iXo6v0
-	 VCS/8EFjVqDoEUysy88y/BKayi/tGoWKrAcXKyPR4oZqZS2dhTT6jyq+76h3q4pIx9w==
+	bh=wyqtdPdlkaZ7G2VJn/lOl6OrsYezHZilx+jqG1dieqI=;
+	b=s0K5q++xRWHx40JwKlFm8uCjMrUqsl34BwX6TGUrfwOvzV3ZHb544qhTYJchDoWKySVh
+	 Hpe0hp+Ja2nrI3H413yCvHyTCPCYRGoKmO7cI4vJAEySnqae2pcuiAQGRLGaVnPwMazIe
+	 miFALjB6OAU+oJ6b4sPaLU/KWdazRMsd9YU9IEUy7fE/WOxfRXre7WA81ix8QKe1hBZrq
+	 CdAqrXGH/BUJsvJJo8ehJoXyxG25oQyHKh2cW8Gm+dO24+fLQPX1sOiLQLQzQCAEDuMpx
+	 V24GYTyYrhJHG+O9TB1aNiyJOe8C9k45yTqNWZPZaCuVSXTgx0pC8D371qBBnaJojEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dHaEAGk9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N3eqX36A;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TESiaZyS;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UgR390y+;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76660606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76660606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3133F606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3133F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dHaEAGk9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N3eqX36A
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TESiaZyS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UgR390y+
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q7wx479595
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:38 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QCsQ480264
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	f2oels+eUULaM1DS+rVpDcknr1kzJuEI+h6dc8fil9U=; b=dHaEAGk9I7KU6x7v
-	Rt7COB05QQ9y12Sxnct4ZAlyePONtYaFhYjqZTY0DaE1TBnxSMx0eqOrP2MIYQYQ
-	bgx4vzyWdcGwYC1UijceUXGqXqjCQEWN7WdSB3BP0C6WPEBK+EIHSVRPWcoOeqrI
-	c5oAlPEcGWuFsfmUye5TmwRVU2CQS14dSCE5KEUdTtbFaBB4wAZ1FchYRuJeCe9D
-	NiWR+X0ZzBCKiINPTGejQi5Aid8lvmLns90Cg13rfX4r5Vk8FNuDzjlPUvgsch/P
-	RUH+EOE3hiEXLCKScCaG7yIyNIuh8HZ7CEMKnywa7pinWQs79VZ3iQMIPiJ82eWi
-	XBYiIw==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbet0-1
+	wyqtdPdlkaZ7G2VJn/lOl6OrsYezHZilx+jqG1dieqI=; b=TESiaZySlyNVYVe9
+	FvIMuVmIb5Z4NzYoL/zz3WocSelRB8CiedWdvmjSKt2olGuHVP74hV66bdO+EOe4
+	IwVzljxijhOA1z2m3K8Z1OMUE1CrJYidm9sNJM43p97rWoQ7nJXG7OQ3YLvq8G05
+	JmPVrsgOPHIexKN3GVJEsngQBIRx5PntnWD0XMaJS7286zRybChi3ubxgT3DMWGZ
+	fEszRzF0cmle1h0gfpI/YB2JQrBRbKXXK5nLT3EZZJpDmp1F9MzBHqiKvy3T1oC9
+	eccTI1kWvkz8sU0DWQ7POnFHEUt/BmFGwzhFo53Ay27MND2YGm8ovmgB2Uzg/DjW
+	K5CRkQ==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbetq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:38 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so2200781eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:35:38 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:35:40 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso4516089eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:35:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593737; x=1798198537; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797593739; x=1798198539; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f2oels+eUULaM1DS+rVpDcknr1kzJuEI+h6dc8fil9U=;
-        b=N3eqX36Anp1WlyE6oaJlX3bgjOsb6xLLBpBoMzcdKFeBIDxKfyyJPXJqCqenE2QL2V
-         u6wOQ8fQzAqbp/pJyFsyQq0NgLoO7OTL8VtsLU1vksbbCUuGah8rpLxJtfdp1h/Qu290
-         rfviEOSrMhOoavDSpDJDjOK3CrrnXdIYM1StEH6pzac7eBW1MjH/5xCD1apV+IZg+mSg
-         w/fL0lR7lHowK1VuJrHCiMqqXt0LdXArX3Qom+XN5+2xTAtRmjtmr20bF4WKjHmvLDDE
-         P+9UlULiCu11S+cEjKIVkIX9MZfHAVqvRLlRyMFn7aaMJC4DhnfEYKwNquT2oE1hGblv
-         uzOg==
+        bh=wyqtdPdlkaZ7G2VJn/lOl6OrsYezHZilx+jqG1dieqI=;
+        b=UgR390y+Cc16+HZlvuCCzmyPHNKw0T/hG3DF0nMz1z9/tB/LHNQLd0nkdlsY1V35yX
+         Yhf9Vt3X3ddv+JemoAPlBPs0n6q4BIALysCnIlnQIUap8YugGp4xuqeQAo0VbUurEYM8
+         Kz6YEyo/p9RMCg2Xb5/Qv2MB6Q7sjrxlyag3X9r3kskt+iorx4dJKexzMwmW/uoaoH5q
+         /Fk0PrQ/mwx4qltmOYfsJ4RWEZ64hhm8EafTh9y2P8MsVwyS6aGNWY1buko1ITM7AMzk
+         ffAljZicCswq6kk8dRGQIbeLsWFzr6WOPsHTeVgxGrFPgll1fjmiF8NOrBu9ljFR0otM
+         ImCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593737; x=1798198537;
+        d=1e100.net; s=20260707; t=1797593739; x=1798198539;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f2oels+eUULaM1DS+rVpDcknr1kzJuEI+h6dc8fil9U=;
-        b=kQNAuzunSwlRA9MRxTL8t6sUpHCVeXk5+EjzEdsj3OI9tfon6YQr7wovv1nn7R3VpL
-         B5oQeyQzcTVbPpd3hCMZRWgE3BZSs1gaXNgGTf/H1ClMMA0wofJlhH+/yzIEUmt/dpVF
-         qhn9q237lYeZxNgfL60jEg/wgGG0O0Bpr7Nm9HjKBWC4RyLlkx4X726aUYtohI4ZQ+l4
-         BTXlXTQ9kFe1nJo8C3/KgsHZEzxpxdr+o7oz095U0KclQWPk++fTpfitpWkEAczcrj5z
-         fpy89gO6MuSTCF0sJjScKhIWG+y3efptfch4Onn4H+3BcOtOArpP58jenjG3kj9CkUOu
-         3kRw==
-X-Forwarded-Encrypted: i=1; AL+hErHgn+2dGBVNnjBMaK3oRE0/xsOrj+7B2HQcGmauUdpsn4Qg/OblBCJZe2FQn9mHzYESGdRwbH6vLgOY+Fk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgMa2KmngCZVyNEApNZaKCuSxy9QNzMX1M0CzNnVyGjjWTG1sr
-	Sr0wnQSVLeW+8sAbTszzIHcBEcXhpbxSTv3BW0kvvBvEoz5Ouw28nm9sSkOOx3pZcCot4w43gFH
-	4xi8q8gO4I43r8bmteW6POVOnz8X9csaQPPYD7De3sOxx/QRvfhfR6ivB5gq8uxNr/p8=
-X-Gm-Gg: AZFdTZddKyabMUDuHkYr5k3q8FDgtOpEQWSgJcXICZPSDWrK4hSG3mUjX+Mm6GrUdE7
-	b/YlGsNVOoBuV9bwhzgUN06YB1b744wMx6X7QhzY1TeR1SBliMmdxwglPnDLcANRBhxygy8lOgA
-	Y8ZXB5Y0frjWpKyPxSy3j6dY9lfTKXftCv1zCGfWY/nGO1qjW97eNCd7kbpsOSpN6OOgjpWtbzT
-	GVIO2K9F04bycxjWUhQrxgTySTRUNdVoxZkktV2vZwtYkBlDXrlGqJX3K2OgN4cnlMKN8edXOKx
-	EX+507tn/O1FwSwAFDF5k1pOPh0hFsBKHVuB7PEhyqn3UkyLQiYynD54Q6wJY6AP7RoxJMLU3nq
-	1yitvB3OXDNdG6DbfJZ/MRCf6+72j3j994RRL5sf5XDeBZ8Tf3u9fyPliqA8GXdntgCMGvcQpLS
-	4Kdf8+RF2Pb5FuPTM3tU+rZbn6xqAwqyGNrMk=
-X-Received: by 2002:a05:7300:3241:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38a84d4f95amr2441484eec.6.1797593737007;
-        Fri, 18 Dec 2026 03:35:37 -0800 (PST)
-X-Received: by 2002:a05:7300:3241:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38a84d4f95amr2441434eec.6.1797593736213;
-        Fri, 18 Dec 2026 03:35:36 -0800 (PST)
+        bh=wyqtdPdlkaZ7G2VJn/lOl6OrsYezHZilx+jqG1dieqI=;
+        b=H5FOQTCOkNeKIQ/AsNtkFjvsotUDCOFTYxYinfyLJsN2FM3q8KlmwTGMTpXOmmuzTQ
+         idlFKXE2eTlnWld4x5iWSGqzury6FUfA7Ffo++UM2EGSA3aJ7Ha1zTonIA3mcF/LpKvi
+         VEkzMFMGVsMK2zPzW2owHY7B4FwOSfKPK+IUzSVvFC5WqZDyhpCIAnqyIyGM4QtFz6j6
+         KWDBqGtxSVtK+XpTWFl5zry5FnRPIfFJvwhLLt7B10jZkLpga0DZIFAsiPq0dRmk/dJm
+         fvTJ81hIlKg73ubyniAUxxEHiqisZYJ9gVNFcW3d6Ubr5195kPQasbWtl3mcHzcWc3Sy
+         xSaw==
+X-Forwarded-Encrypted: i=1; AL+hErF74RiokWtwdqQT4dcXQbvqGRz13csgvQaqzcFti5F7iPwdgOBVfhPrRiOqKPHVYgqudcpT0dSOl9+L+38=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqX/7PDg+chQsTvdxipkfI//MkBz0ikwrr/kjf8qf2XZ1cQNL5
+	ciMDkJBbYksM3FT2td2X+EU4hZ4VbIMZJJuIK9UGBc8g+jQi5+7CoNF/f4NlHk3esByMMJVAOnT
+	wvIJgzUVdklNp15cjtoSmHT5Iw6or0xA0KxkYQu1mAUOiiDvLtEsR1ybvP3q8iL23Kg0=
+X-Gm-Gg: AZFdTZcZ2theJnwGy6Qm3vRhW7YvcXx+9Q0c9KfwJBzw8Q09TwtgQP5hmxTMhxtQQ/H
+	Q+HckePkujbjGwqT78H+ephTJNagJ/Ebs0cggG0r68GPOkwTxNan+MolBA/AQikf5r84k64L1Er
+	UfSO/6+c4XWBx7QmqQrXW8yfNcRooX35nAeWSTDZZ2gf7hVJ+ooSCpnbCIxXKGlHFpbaElCpyk0
+	/saX+BcIXVTu4VDNOwB5MZzSwvsz9+Bmku7QgMSAAMeG5iGr2ieTAwDZ+Cqz6fjnzHyUHfiTojW
+	Pq8MzzcR86bKZGfdBHRXsCOMwyN2xsXG1A/CsneTlSe9wO4yASp5Nvrvdpf8fVj7LxbbeTm2xXN
+	tMGxFKxT5q5fEV/p1KxpJ9Ezk+/2Ds/Ew73U0va7x3aYyo+ksXhjNw6YVklvrABrrgnewJfYR0M
+	4vMLRYBnvL7RcvefPaPXhmvHubPr2HrG4qe6w=
+X-Received: by 2002:a05:7300:545:b0:387:6059:8c31 with SMTP id 5a478bee46e88-38a725f65f8mr6463961eec.21.1797593739085;
+        Fri, 18 Dec 2026 03:35:39 -0800 (PST)
+X-Received: by 2002:a05:7300:545:b0:387:6059:8c31 with SMTP id 5a478bee46e88-38a725f65f8mr6463933eec.21.1797593738549;
+        Fri, 18 Dec 2026 03:35:38 -0800 (PST)
 Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a7cb3c919sm8231556eec.6.2026.12.18.03.35.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a7cb3c919sm8231556eec.6.2026.12.18.03.35.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:35:35 -0800 (PST)
+        Fri, 18 Dec 2026 03:35:38 -0800 (PST)
 From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 03:35:29 -0800
-Subject: [PATCH v6 2/4] soc: qcom: pmic_glink: Add GIO pmic_glink instance
+Date: Fri, 18 Dec 2026 03:35:31 -0800
+Subject: [PATCH v6 4/4] soc: qcom: pmic_glink_gio: Create RTC consumer once
+ the service is up
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-gio-framework-rtc-driver-2026-10-12-v6-2-b1cb790c2d66@oss.qualcomm.com>
+Message-Id: <20261218-gio-framework-rtc-driver-2026-10-12-v6-4-b1cb790c2d66@oss.qualcomm.com>
 References: <20261218-gio-framework-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com>
 In-Reply-To: <20261218-gio-framework-rtc-driver-2026-10-12-v6-0-b1cb790c2d66@oss.qualcomm.com>
 To: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
@@ -129,35 +130,34 @@ Cc: David Collins <david.collins@oss.qualcomm.com>,
         Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
         Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
         linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-        Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-        Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
+        Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 X-Mailer: b4 0.16-dev-17187
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593732; l=22254;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593732; l=5967;
  i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=L5avIBHG25zUS+N2/SGMSXrOwI9ZHsQamV11/q7Nvjc=;
- b=bNjpibmFTCHkIiJsW+i9UfCjUiciQlByWlGyEpy4Y4vHon+RgQq8+xZ2jXy8ndF1w/V9VmISN
- MIxTPSsNnB6A7WmtVkAxjGH8eIN8YUwUCiJD2kEXKgKn2GWXX3dLDKG
+ bh=h8tYVA6RPJW0A6v+BpvB32o4K0q/hKPp6QVpvSDeqYU=;
+ b=ulM4I9Iq9do741IFIn55oAGBXOcOaFeT/oozFRy5DU/7KmvwShD7mUzyuyX98V1Q+LzKq9ANo
+ 83bSbOUDBtVApps8/m8/hdeeNp91WDjSWq4HlPYbX2rQNeD7irK7Udb
 X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
  pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXxzBlRIuFD9vn
- cdBOrOil1cpLq5V+47N2+Ugn1RKBF/GRgLGaSQ5jiVkPGIYpM/NHhPnUEL9IJP5G6Qfh1C23Cbh
- UEFMqP6jQ2Pkyvhmprx/w4mevFkdLUKyrVgQmvqdS2b2Ggcta9iCXrhciYtjJKbiAQ7DM3GX5FF
- T8TKB1U0HfNge8Ht/EDqNP+NYi6gGg8DwZgywb6R+0PS6bVdYB54nYXV6h3qnqFwhYl2gLHsWQQ
- 2OBN1IBKJky5OiOJQQIoO+GE4lQThHVCA85JbrAgsMJOlJRe/dNeLe5V8HvpzUE0/X/o8c564lD
- 0S4PrA1nPjHOQ/uohSDGwF1RwMMGf+go8GEkqbXphwSGGIjEAH1IFBQxlSIP4swevAjCm0S5ILe
- qz2pNLnKapjAqsgpGAygG+EnsoB2GpO3Eid5l5+5bnrDGSgz4VDf8dfiaHS3A5ZZ1GcfIrACuGE
- NyPvNVUbzXEpFc0+P6A==
-X-Proofpoint-ORIG-GUID: z7AJuvKlOp_aQXWXgHnc32dybrrjORfG
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b251a8a cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX3h4w8W4ZTdLY
+ HWkmRztm727imq8thsz3GV0a2A1SsUV76AJJij8WPvnL5SWHmc+TzhnYxJfxJxjZMCBR9IkaSWq
+ t0tnSg8MkzbZ2AIosOa9A0KiVZEPCaa7NZ1ChWT5ufIUEUyLO/ia6ymRjnk/gfsE3dr6UuRDsti
+ Wf7lffziW6v0qafsG978uZuHukp5tm6JtWYK/fGT/5EWMw3ce6QzLqONh1SYWBUT4aFpI/jWoWB
+ Lx43NOTN6ORlMT4knUHiHcUA/gv1DQBVq233wM4M7+q5dk8o+ScrOxC2eurPgqlrP+WV+iin6bz
+ hkfrarxPhjb+W873+0dFTTuUOMOGHep0KoGmci6I/jMNEMbkpmDA+TtFYgr2PVZGtQImbLNaedz
+ CkRX5SqaqImAM42IpEMoPR/qR/F0Ktdacu4gT9s800V/MTh+9aHHJHJGHqXd3MHqmzW1lJV/DEP
+ xpCEZcfDQTE5fFJSuRQ==
+X-Proofpoint-ORIG-GUID: 1LhNcMsofnNtw0L51sT4RUEr3Ygqpdlo
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b251a8c cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=QP6LW5aEOAGeuXUeU9AA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX/HaInS7XLIMd
- 9jwBYovbZQ665fLYoF1tBSEgPaD8zc2BKds8WT/mgROsItEgEm4l4vVSV6DZyjY8F5GkK9nNLwT
- URpU+XtZYJ1VoqjfV8ING5+c2E2SHlM=
-X-Proofpoint-GUID: z7AJuvKlOp_aQXWXgHnc32dybrrjORfG
+ a=EUspDBNiAAAA:8 a=sslTmYhAndsoWj1fHIYA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX/+RPYndhXRgD
+ LCjYz59jI5iK/JXMBojMC3u26p4K3KQpCMZ7yakNWz8StdGCv8Q5t8JHNDnbIMbk2OCaWd3hiua
+ en9DLAl15fZQCO6GY06VS/71x45zLN8=
+X-Proofpoint-GUID: 1LhNcMsofnNtw0L51sT4RUEr3Ygqpdlo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
@@ -167,703 +167,149 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180045
 
-Add a PMIC GLINK transport instance for GIO (General I/O) which is a
-new communication model used by the SoCCP battery-management firmware
-on some of the Qualcomm platforms (e.g. Glymur): it turns the
-GIO_OPCODE_BLOCK_READ/_WRITE requests and the GIO_OPCODE_ALERT_IND
-notification exchanged over the pmic-glink rpmsg channel into a regmap
-and per-alert IRQ delivery. It registers as a "pmic_glink.gio"
-auxiliary driver and bound to a new "gio" auxiliary device that's created
-on GIO-capable platforms.
+The GIO RTC is exposed as the "pmic_gio.rtc" auxiliary consumer device
+of the GIO framework device. Create it from the init work after the
+PDR service comes up, so the transport is ready before the consumer
+driver probes and accesses the GIO regmap.
 
-Also, update the client_mask to additionally request the GIO client on
-Glymur, which is the 1st platform to support GIO. Even through the legacy
-clients (battmgr, ucsi, altmode) can also be supported using the new GIO
-interface, their per-client bits are still kept with the functionalities
-continue to be provided by the existing pmic_glink.* auxiliary devices
-using the pmic_glink interfaces, to minimize the risks associated with
-transitioning all of them to use the new GIO interface.
+Since the consumer creation may sleep and runs outside pgio->lock,
+serialize it against pmic_glink_gio_remove() with a mutex that remove()
+holds while setting @removing, and re-check @removing under it.
+Otherwise the init work could pass its first check, let remove() bring
+the GIO state down, and then still create and probe the consumer while
+the parent is being removed and the transport is already down.
 
-Co-developed-by: Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
-Signed-off-by: Tingguo Cheng <tingguo.cheng@oss.qualcomm.com>
 Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
 ---
- drivers/soc/qcom/Kconfig            |  13 +
- drivers/soc/qcom/Makefile           |   1 +
- drivers/soc/qcom/pmic_glink.c       |  25 +-
- drivers/soc/qcom/pmic_glink_gio.c   | 532 ++++++++++++++++++++++++++++++++++++
- include/linux/soc/qcom/pmic_glink.h |   1 +
- 5 files changed, 570 insertions(+), 2 deletions(-)
+ drivers/soc/qcom/pmic_glink_gio.c | 76 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 66 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
-index 266a1babc108..64f21fe6911e 100644
---- a/drivers/soc/qcom/Kconfig
-+++ b/drivers/soc/qcom/Kconfig
-@@ -137,6 +137,19 @@ config QCOM_PMIC_GIO
- 	  Say yes here to enable the GIO interface on a SoCCP based battery
- 	  management firmware platform.
- 
-+config QCOM_PMIC_GLINK_GIO
-+	tristate "Qualcomm PMIC GLINK GIO driver"
-+	depends on QCOM_PMIC_GLINK && QCOM_PMIC_GIO
-+	default QCOM_PMIC_GLINK && QCOM_PMIC_GIO
-+	help
-+	  The Qualcomm PMIC GLINK GIO driver provides access, over GLINK, to
-+	  the General I/O (GIO) register space and alerts exposed by the
-+	  SoCCP coprocessor on some modern Qualcomm platforms.
-+
-+	  Say yes here to support USB-C and battery functions through GIO
-+	  interface with the PMIC Glink transport exposed by SoCCP coprocessor
-+	  on a Qualcomm platform.
-+
- config QCOM_RAMP_CTRL
- 	tristate "Qualcomm Ramp Controller driver"
- 	help
-diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
-index c3170757b012..5a0167e8fa55 100644
---- a/drivers/soc/qcom/Makefile
-+++ b/drivers/soc/qcom/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_QCOM_PDR_MSG)	+= qcom_pdr_msg.o
- obj-$(CONFIG_QCOM_PMIC_GIO)	+= pmic_gio.o
- obj-$(CONFIG_QCOM_PMIC_GLINK)	+= pmic_glink.o
- obj-$(CONFIG_QCOM_PMIC_GLINK)	+= pmic_glink_altmode.o
-+obj-$(CONFIG_QCOM_PMIC_GLINK_GIO)	+= pmic_glink_gio.o
- obj-$(CONFIG_QCOM_PMIC_PDCHARGER_ULOG)	+= pmic_pdcharger_ulog.o
- CFLAGS_pmic_pdcharger_ulog.o	:=  -I$(src)
- obj-$(CONFIG_QCOM_QMI_TMD) += qmi_tmd.o
-diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
-index 84fd0c82c0c4..059f4fd7a5d7 100644
---- a/drivers/soc/qcom/pmic_glink.c
-+++ b/drivers/soc/qcom/pmic_glink.c
-@@ -2,7 +2,9 @@
- /*
-  * Copyright (c) 2019-2020, The Linux Foundation. All rights reserved.
-  * Copyright (c) 2022, Linaro Ltd
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
-+
- #include <linux/auxiliary_bus.h>
- #include <linux/cleanup.h>
- #include <linux/delay.h>
-@@ -21,6 +23,7 @@ enum {
- 	PMIC_GLINK_CLIENT_BATT = 0,
- 	PMIC_GLINK_CLIENT_ALTMODE,
- 	PMIC_GLINK_CLIENT_UCSI,
-+	PMIC_GLINK_CLIENT_GIO,
- };
- 
- struct pmic_glink_data {
-@@ -40,6 +43,7 @@ struct pmic_glink {
- 	struct auxiliary_device altmode_aux;
- 	struct auxiliary_device ps_aux;
- 	struct auxiliary_device ucsi_aux;
-+	struct auxiliary_device gio_aux;
- 
- 	/* serializing client_state and pdr_state updates */
- 	struct mutex state_lock;
-@@ -326,10 +330,15 @@ static int pmic_glink_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_GIO)) {
-+		ret = pmic_glink_add_aux_device(pg, &pg->gio_aux, "gio");
-+		if (ret)
-+			goto out_release_pdr_handle;
-+	}
- 	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_UCSI)) {
- 		ret = pmic_glink_add_aux_device(pg, &pg->ucsi_aux, "ucsi");
- 		if (ret)
--			goto out_release_pdr_handle;
-+			goto out_release_gio_aux;
- 	}
- 	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_ALTMODE)) {
- 		ret = pmic_glink_add_aux_device(pg, &pg->altmode_aux, "altmode");
-@@ -367,6 +376,9 @@ static int pmic_glink_probe(struct platform_device *pdev)
- out_release_ucsi_aux:
- 	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_UCSI))
- 		pmic_glink_del_aux_device(pg, &pg->ucsi_aux);
-+out_release_gio_aux:
-+	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_GIO))
-+		pmic_glink_del_aux_device(pg, &pg->gio_aux);
- out_release_pdr_handle:
- 	pdr_handle_release(pg->pdr);
- 
-@@ -385,6 +397,8 @@ static void pmic_glink_remove(struct platform_device *pdev)
- 		pmic_glink_del_aux_device(pg, &pg->altmode_aux);
- 	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_UCSI))
- 		pmic_glink_del_aux_device(pg, &pg->ucsi_aux);
-+	if (pg->data->client_mask & BIT(PMIC_GLINK_CLIENT_GIO))
-+		pmic_glink_del_aux_device(pg, &pg->gio_aux);
- 
- 	guard(mutex)(&__pmic_glink_lock);
- 	__pmic_glink = NULL;
-@@ -404,8 +418,15 @@ static const struct pmic_glink_data pmic_glink_soccp_data = {
- 		       BIT(PMIC_GLINK_CLIENT_UCSI),
- };
- 
-+static const struct pmic_glink_data pmic_glink_glymur_data = {
-+	.client_mask = BIT(PMIC_GLINK_CLIENT_GIO) |
-+		       BIT(PMIC_GLINK_CLIENT_BATT) |
-+		       BIT(PMIC_GLINK_CLIENT_ALTMODE) |
-+		       BIT(PMIC_GLINK_CLIENT_UCSI),
-+};
-+
- static const struct of_device_id pmic_glink_of_match[] = {
--	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_soccp_data },
-+	{ .compatible = "qcom,glymur-pmic-glink", .data = &pmic_glink_glymur_data },
- 	{ .compatible = "qcom,kaanapali-pmic-glink", .data = &pmic_glink_soccp_data },
- 	{ .compatible = "qcom,pmic-glink", .data = &pmic_glink_adsp_data },
- 	{}
 diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_glink_gio.c
-new file mode 100644
-index 000000000000..7cbdc1f5c8c4
---- /dev/null
+index 7cbdc1f5c8c4..312f2242538a 100644
+--- a/drivers/soc/qcom/pmic_glink_gio.c
 +++ b/drivers/soc/qcom/pmic_glink_gio.c
-@@ -0,0 +1,532 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
+@@ -11,6 +11,7 @@
+ #include <linux/completion.h>
+ #include <linux/device.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/regmap.h>
+ #include <linux/slab.h>
+ #include <linux/soc/qcom/pdr.h>
+@@ -103,6 +104,7 @@ struct pmic_glink_gio {
+ 	struct completion ack;
+ 	atomic_t alert_pending;
+ 
++	struct mutex consumer_lock;	/* serializes consumer creation against removal */
+ 	spinlock_t lock;	/* protects the transaction state and flags */
+ 	bool pending;
+ 	u16 pending_opcode;
+@@ -113,6 +115,8 @@ struct pmic_glink_gio {
+ 	bool service_up;
+ 
+ 	struct gio_write_req write_req;
 +
-+#include <linux/atomic.h>
-+#include <linux/auxiliary_bus.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/completion.h>
-+#include <linux/device.h>
-+#include <linux/module.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
-+#include <linux/soc/qcom/pdr.h>
-+#include <linux/soc/qcom/pmic_glink.h>
-+#include <linux/soc/qcom/pmic_gio.h>
-+#include <linux/soc/qcom/pmic_gio_regs.h>
-+#include <linux/spinlock.h>
-+#include <linux/stddef.h>
-+#include <linux/string.h>
-+#include <linux/workqueue.h>
-+
-+#define PMIC_GLINK_SEND_TIMEOUT		(5 * HZ)
-+
-+/* GIO (Generic I/O) pmic_glink transaction opcode and mask */
-+#define GIO_OPCODE_BLOCK_READ		0x90
-+#define GIO_OPCODE_BLOCK_WRITE		0x91
-+#define GIO_OPCODE_ALERT_IND		0x92
-+#define GIO_OPCODE_MASK			GENMASK(15, 0)
-+
-+#define GIO_RW_BUFFER_SIZE		1024
-+#define GIO_ALERT_MAX_PENDING		32
-+
-+struct gio_alert_hdr {
-+	u8	revision;
-+	u8	reserved_1;
-+	__le16	serial_no;
-+} __packed;
-+
-+struct gio_alert_info {
-+	u8	peripheral_id;
-+	u8	reserved_1;
-+	u8	alert_id;
-+	u8	reserved_2;
-+} __packed;
-+
-+struct gio_alert_data {
-+	struct gio_alert_hdr	hdr;
-+	struct gio_alert_info	info;
-+	u8			payload[PMIC_GIO_ALERT_PAYLOAD_SIZE];
-+} __packed;
-+
-+struct gio_alert_msg {
-+	struct pmic_glink_hdr	hdr;
-+	__le32			reserved;
-+	struct gio_alert_data	alt_data;
-+} __packed;
-+
-+struct gio_read_req {
-+	struct pmic_glink_hdr	hdr;
-+	__le32			reserved;
-+	__le32			offset;
-+	__le32			length;
-+} __packed;
-+
-+struct gio_read_resp {
-+	struct pmic_glink_hdr	hdr;
-+	u8			data[GIO_RW_BUFFER_SIZE];
-+	__le32			ret_code;
-+} __packed;
-+
-+struct gio_write_req {
-+	struct pmic_glink_hdr	hdr;
-+	__le32			reserved;
-+	__le32			offset;
-+	__le32			length;
-+	u8			data[GIO_RW_BUFFER_SIZE];
-+} __packed;
-+
-+struct gio_write_resp {
-+	struct pmic_glink_hdr	hdr;
-+	__le32			ret_code;
-+} __packed;
-+
-+struct gio_alert_work {
-+	struct work_struct	work;
-+	struct pmic_glink_gio	*pgio;
-+	u8			peripheral_id;
-+	u8			alert_id;
-+	u8			payload[PMIC_GIO_ALERT_PAYLOAD_SIZE];
-+};
-+
-+struct pmic_glink_gio {
-+	struct device *dev;
-+
-+	struct pmic_glink_client *client;
-+	struct pmic_gio_device *gio;
-+
-+	struct workqueue_struct *wq;
-+	struct work_struct init_work;
-+	struct completion ack;
-+	atomic_t alert_pending;
-+
-+	spinlock_t lock;	/* protects the transaction state and flags */
-+	bool pending;
-+	u16 pending_opcode;
-+	int ack_error;
-+	unsigned int buf_size;
-+	u8 *buf;
-+	bool removing;
-+	bool service_up;
-+
-+	struct gio_write_req write_req;
-+};
-+
-+/* Must be called with pgio->lock held. */
-+static void pmic_glink_gio_reset_transaction(struct pmic_glink_gio *pgio)
-+{
-+	pgio->pending = false;
-+	pgio->pending_opcode = 0;
-+	pgio->ack_error = 0;
-+	pgio->buf = NULL;
-+	pgio->buf_size = 0;
-+}
-+
-+/* Must be called with pgio->lock held. */
-+static void pmic_glink_gio_complete_transaction(struct pmic_glink_gio *pgio)
-+{
-+	pgio->pending = false;
-+	pgio->pending_opcode = 0;
-+	pgio->buf = NULL;
-+	pgio->buf_size = 0;
-+	complete(&pgio->ack);
-+}
-+
-+static int pmic_glink_gio_prepare_transaction(struct pmic_glink_gio *pgio, u16 opcode,
-+					      void *buf, size_t buf_size)
-+{
-+	guard(spinlock_irqsave)(&pgio->lock);
-+
-+	if (pgio->removing)
-+		return -ENODEV;
-+
-+	if (!pgio->service_up)
-+		return -ENETRESET;
-+
-+	reinit_completion(&pgio->ack);
-+	pgio->pending = true;
-+	pgio->pending_opcode = opcode;
-+	pgio->ack_error = 0;
-+	pgio->buf = buf;
-+	pgio->buf_size = buf_size;
-+
-+	return 0;
-+}
-+
-+static int pmic_glink_gio_wait_ack(struct pmic_glink_gio *pgio)
-+{
-+	bool timed_out;
-+	int ret;
-+
-+	timed_out = !wait_for_completion_timeout(&pgio->ack, PMIC_GLINK_SEND_TIMEOUT);
-+
++	struct auxiliary_device *rtc_aux;
+ };
+ 
+ /* Must be called with pgio->lock held. */
+@@ -329,12 +333,61 @@ static void pmic_glink_gio_init_work(struct work_struct *work)
+ {
+ 	struct pmic_glink_gio *pgio = container_of(work, struct pmic_glink_gio, init_work);
+ 
+-	guard(spinlock_irqsave)(&pgio->lock);
 +	scoped_guard(spinlock_irqsave, &pgio->lock) {
-+		/*
-+		 * The response may have been handled after the wait timed out
-+		 * but before the lock was taken; in that case the transaction
-+		 * is already complete and its result is valid.
-+		 */
-+		timed_out = timed_out && pgio->pending;
-+		ret = pgio->ack_error;
-+		pmic_glink_gio_reset_transaction(pgio);
++		if (pgio->removing || !pgio->service_up)
++			return;
++
++		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
 +	}
 +
 +	/*
-+	 * If a BLOCK_READ/BLOCK_WRITE request times out, its response may still
-+	 * arrive later and be mistaken for a newer request with the same opcode:
-+	 * neither gio_read_resp nor gio_write_resp carries any offset/length/
-+	 * sequence identifier, so a late response cannot be distinguished from
-+	 * the response to whichever transaction is pending when it arrives.
-+	 * Fixing this would need a per-transaction generation counter/sequence
-+	 * number threaded through the request and checked against the response
-+	 * before trusting it. However, this has not been implemented at the
-+	 * firmware side, so just print an error message and abort the current
-+	 * request instead.
++	 * Create GIO consumers after PDR to ensure the transport
++	 * is up before consumers use the GIO regmap device. Hold
++	 * consumer_lock and re-check @removing, which remove() sets
++	 * under the same lock, so no consumer is created once the
++	 * transport has been torn down.
 +	 *
-+	 * The same limitation applies when remove() or a PDR down notification
-+	 * aborts a transaction: the request is sent after the transaction is
-+	 * prepared and the lock is dropped, so an abort landing in between
-+	 * fails the caller but cannot stop the request from being sent, and
-+	 * the send cannot be made atomic with the abort as it may sleep.
-+	 * - On remove(), nothing consumes the stale response afterwards.
-+	 * - On PDR down, the request normally goes nowhere as the remote
-+	 *   service is going away. Only if the service is back up before the
-+	 *   send does firmware execute the aborted request, and its response,
-+	 *   which carries no identifier, may then be mistaken for the response
-+	 *   to the next pending transaction with the same opcode. This is
-+	 *   considered unlikely and cannot be fixed without firmware support.
++	 * Known limitations:
++	 *
++	 * - remove() takes consumer_lock before it sets @removing and aborts
++	 *   the pending transaction, so it waits for a consumer probe already
++	 *   in progress, and that probe cannot be aborted in the meantime. If
++	 *   the transport is removed without a PDR down notification while
++	 *   the probe has a GIO access outstanding, the firmware never
++	 *   answers and the access only fails after PMIC_GLINK_SEND_TIMEOUT,
++	 *   which delays remove() by the same amount (more if the probe makes
++	 *   several accesses). Nothing else is affected, the removal just
++	 *   stalls.
++	 *
++	 *   This could be avoided by setting @removing and aborting the
++	 *   transaction under pgio->lock before taking consumer_lock. That
++	 *   would, however, allow a consumer probe that already passed the
++	 *   @removing check to run while remove() marks the transport DOWN,
++	 *   so the consumer could be created with the transport down. The
++	 *   stall is accepted instead, as it needs remove() to race with the
++	 *   consumer creation, which is rare, and it is harmless, whereas
++	 *   creating a consumer after teardown has started is not.
++	 *
++	 * - A PDR down is not serialized against the consumer creation, as
++	 *   pdr_notify() runs in atomic context and cannot wait for a probe.
++	 *   This only matters when the service goes UP, which queues this
++	 *   work, and goes DOWN again before the consumer probe is done, for
++	 *   example when the remote processor crashes right after it came up.
++	 *   The consumer is then probed with the transport down and its
++	 *   initial GIO accesses fail with -ENETRESET (the pending one) or
++	 *   -ENOTCONN. The consumer is kept, as @rtc_aux is already set, and
++	 *   works once the service is back up. The race is considered rare
++	 *   enough to accept. Consumers must handle the transport going down
++	 *   at any time anyway, through the GIO state notifier.
 +	 */
-+	if (timed_out) {
-+		dev_err(pgio->dev,
-+			"GIO transaction timed out, response may still be in flight\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	return ret;
-+}
-+
-+static int pmic_glink_gio_read(struct pmic_gio_device *gio, unsigned int reg,
-+			       void *val, size_t val_size)
-+{
-+	struct pmic_glink_gio *pgio = gio->drvdata;
-+	struct gio_read_req req = {};
-+	int ret;
-+
-+	if (!val || !val_size)
-+		return -EINVAL;
-+
-+	if (val_size > GIO_RW_BUFFER_SIZE) {
-+		dev_err(pgio->dev, "Read length %zu exceeds maximum buffer size %d\n",
-+			val_size, GIO_RW_BUFFER_SIZE);
-+		return -EINVAL;
-+	}
-+
-+	req.hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_GIO);
-+	req.hdr.type = cpu_to_le32(PMIC_GLINK_REQ_RESP);
-+	req.hdr.opcode = cpu_to_le32(GIO_OPCODE_BLOCK_READ);
-+	req.offset = cpu_to_le32(reg);
-+	req.length = cpu_to_le32(val_size);
-+
-+	ret = pmic_glink_gio_prepare_transaction(pgio, GIO_OPCODE_BLOCK_READ, val, val_size);
-+	if (ret)
-+		return ret;
-+
-+	ret = pmic_glink_send(pgio->client, &req, sizeof(req));
-+	if (ret) {
-+		dev_err(pgio->dev, "Failed to send GIO read request to 0x%05x: %d\n", reg, ret);
-+
-+		scoped_guard(spinlock_irqsave, &pgio->lock) {
-+			pmic_glink_gio_reset_transaction(pgio);
-+		}
-+
-+		return ret;
-+	}
-+
-+	ret = pmic_glink_gio_wait_ack(pgio);
-+	if (ret)
-+		dev_err(pgio->dev, "GIO read from 0x%05x failed: %d\n", reg, ret);
-+
-+	return ret;
-+}
-+
-+static int pmic_glink_gio_write(struct pmic_gio_device *gio, unsigned int reg,
-+				const void *val, size_t val_size)
-+{
-+	struct pmic_glink_gio *pgio = gio->drvdata;
-+	struct gio_write_req *req = &pgio->write_req;
-+	int ret;
-+
-+	if (!val || !val_size)
-+		return -EINVAL;
-+
-+	if (val_size > GIO_RW_BUFFER_SIZE) {
-+		dev_err(pgio->dev, "Write length %zu exceeds maximum buffer size %d\n",
-+			val_size, GIO_RW_BUFFER_SIZE);
-+		return -EINVAL;
-+	}
-+
-+	req->hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_GIO);
-+	req->hdr.type = cpu_to_le32(PMIC_GLINK_REQ_RESP);
-+	req->hdr.opcode = cpu_to_le32(GIO_OPCODE_BLOCK_WRITE);
-+	req->offset = cpu_to_le32(reg);
-+	req->length = cpu_to_le32(val_size);
-+	memcpy(req->data, val, val_size);
-+
-+	ret = pmic_glink_gio_prepare_transaction(pgio, GIO_OPCODE_BLOCK_WRITE, NULL, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = pmic_glink_send(pgio->client, req, offsetof(struct gio_write_req, data) + val_size);
-+	if (ret) {
-+		dev_err(pgio->dev, "Failed to send GIO write request to 0x%05x: %d\n", reg, ret);
-+
-+		scoped_guard(spinlock_irqsave, &pgio->lock)
-+			pmic_glink_gio_reset_transaction(pgio);
-+
-+		return ret;
-+	}
-+
-+	ret = pmic_glink_gio_wait_ack(pgio);
-+	if (ret)
-+		dev_err(pgio->dev, "GIO write to 0x%05x failed: %d\n", reg, ret);
-+
-+	return ret;
-+}
-+
-+static const struct pmic_gio_device_ops pmic_glink_gio_ops = {
-+	.read = pmic_glink_gio_read,
-+	.write = pmic_glink_gio_write,
-+};
-+
-+static void pmic_glink_gio_pdr_notify(void *priv, int state)
-+{
-+	struct pmic_glink_gio *pgio = priv;
-+	bool service_up;
-+
-+	guard(spinlock_irqsave)(&pgio->lock);
-+
-+	service_up = state == SERVREG_SERVICE_STATE_UP;
-+
-+	if (pgio->removing)
-+		return;
-+
-+	pgio->service_up = service_up;
-+	if (!service_up && pgio->pending) {
-+		pgio->ack_error = -ENETRESET;
-+		pmic_glink_gio_complete_transaction(pgio);
-+	}
-+
-+	if (!service_up)
-+		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
-+	else
-+		queue_work(pgio->wq, &pgio->init_work);
-+}
-+
-+static void pmic_glink_gio_init_work(struct work_struct *work)
-+{
-+	struct pmic_glink_gio *pgio = container_of(work, struct pmic_glink_gio, init_work);
-+
-+	guard(spinlock_irqsave)(&pgio->lock);
-+
-+	if (pgio->removing || !pgio->service_up)
-+		return;
-+
-+	pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
-+}
-+
-+static void pmic_glink_gio_alert_work(struct work_struct *work)
-+{
-+	struct gio_alert_work *alert_work = container_of(work, struct gio_alert_work, work);
-+
-+	pmic_gio_handle_alert(alert_work->pgio->gio, alert_work->peripheral_id,
-+			      alert_work->alert_id, alert_work->payload);
-+	atomic_dec(&alert_work->pgio->alert_pending);
-+	kfree(alert_work);
-+}
-+
-+static void pmic_glink_gio_callback(const void *data, size_t len, void *priv)
-+{
-+	const struct pmic_glink_hdr *hdr = data;
-+	const struct gio_alert_msg *alert_msg;
-+	const struct gio_write_resp *tx_resp;
-+	const struct gio_read_resp *rx_resp;
-+	struct pmic_glink_gio *pgio = priv;
-+	size_t copy_size;
-+	u16 opcode;
-+
-+	if (!data || len < sizeof(*hdr)) {
-+		dev_warn(pgio->dev, "Invalid packet received (len: %zu)\n", len);
-+		return;
-+	}
-+
-+	opcode = FIELD_GET(GIO_OPCODE_MASK, le32_to_cpu(hdr->opcode));
-+
-+	switch (opcode) {
-+	case GIO_OPCODE_BLOCK_READ:
-+		if (len != sizeof(struct gio_read_resp)) {
-+			dev_warn(pgio->dev, "Invalid read response message, length: %zu\n", len);
-+			return;
-+		}
-+
-+		rx_resp = data;
-+
-+		scoped_guard(spinlock_irqsave, &pgio->lock) {
-+			if (!pgio->pending || pgio->pending_opcode != GIO_OPCODE_BLOCK_READ) {
-+				dev_warn(pgio->dev, "Unexpected GIO read response, dropping\n");
-+				return;
-+			}
-+
-+			if (le32_to_cpu(rx_resp->ret_code) != 0) {
-+				pgio->ack_error = -EREMOTEIO;
-+				dev_warn(pgio->dev, "GIO read response failed (%u)\n",
-+					 le32_to_cpu(rx_resp->ret_code));
-+			} else if (pgio->buf) {
-+				copy_size = min_t(size_t, pgio->buf_size, GIO_RW_BUFFER_SIZE);
-+				memcpy(pgio->buf, rx_resp->data, copy_size);
-+			}
-+			pmic_glink_gio_complete_transaction(pgio);
-+		}
-+		break;
-+
-+	case GIO_OPCODE_BLOCK_WRITE:
-+		if (len != sizeof(struct gio_write_resp)) {
-+			dev_warn(pgio->dev, "Invalid write response message, length: %zu\n", len);
-+			return;
-+		}
-+
-+		tx_resp = data;
-+
-+		scoped_guard(spinlock_irqsave, &pgio->lock) {
-+			if (!pgio->pending || pgio->pending_opcode != GIO_OPCODE_BLOCK_WRITE) {
-+				dev_warn(pgio->dev, "Unexpected GIO write response, dropping\n");
-+				return;
-+			}
-+
-+			if (le32_to_cpu(tx_resp->ret_code) != 0) {
-+				pgio->ack_error = -EREMOTEIO;
-+				dev_warn(pgio->dev, "GIO write response failed (%u)\n",
-+					 le32_to_cpu(tx_resp->ret_code));
-+			}
-+			pmic_glink_gio_complete_transaction(pgio);
-+		}
-+		break;
-+
-+	case GIO_OPCODE_ALERT_IND: {
-+		if (len != sizeof(struct gio_alert_msg)) {
-+			dev_warn(pgio->dev, "Invalid alert message, length: %zu\n", len);
-+			return;
-+		}
-+
-+		if (atomic_read(&pgio->alert_pending) >= GIO_ALERT_MAX_PENDING) {
-+			dev_warn_ratelimited(pgio->dev,
-+					     "Too many pending GIO alerts, dropping\n");
-+			return;
-+		}
-+
-+		struct gio_alert_work *alert_work __free(kfree) =
-+				kmalloc_obj(*alert_work, GFP_ATOMIC);
-+		if (!alert_work)
-+			return;
-+
-+		alert_msg = data;
-+
-+		INIT_WORK(&alert_work->work, pmic_glink_gio_alert_work);
-+		alert_work->pgio = pgio;
-+		alert_work->peripheral_id = alert_msg->alt_data.info.peripheral_id;
-+		alert_work->alert_id = alert_msg->alt_data.info.alert_id;
-+		memcpy(alert_work->payload,
-+		       alert_msg->alt_data.payload,
-+		       PMIC_GIO_ALERT_PAYLOAD_SIZE);
-+
-+		scoped_guard(spinlock_irqsave, &pgio->lock) {
-+			if (pgio->removing || !pgio->service_up)
-+				return;
-+
-+			atomic_inc(&pgio->alert_pending);
-+			if (queue_work(pgio->wq, &alert_work->work))
-+				retain_and_null_ptr(alert_work);
-+			else
-+				atomic_dec(&pgio->alert_pending);
-+		}
-+		break;
-+	}
-+	default:
-+		break;
-+	}
-+}
-+
-+static int pmic_glink_gio_probe(struct auxiliary_device *adev,
-+				const struct auxiliary_device_id *id)
-+{
-+	struct pmic_glink_gio *pgio;
-+	struct device *dev = &adev->dev;
-+	int ret;
-+
-+	pgio = devm_kzalloc(dev, sizeof(*pgio), GFP_KERNEL);
-+	if (!pgio)
-+		return -ENOMEM;
-+
-+	pgio->dev = dev;
-+	spin_lock_init(&pgio->lock);
-+	init_completion(&pgio->ack);
-+	INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
-+	dev_set_drvdata(dev, pgio);
-+
-+	pgio->client = devm_pmic_glink_client_alloc(dev, PMIC_GLINK_OWNER_GIO,
-+						    pmic_glink_gio_callback,
-+						    pmic_glink_gio_pdr_notify,
-+						    pgio);
-+	if (IS_ERR(pgio->client))
-+		return PTR_ERR(pgio->client);
-+
-+	pgio->gio = devm_pmic_gio_register(dev, &pmic_glink_gio_ops, pgio);
-+	if (IS_ERR(pgio->gio))
-+		return dev_err_probe(dev, PTR_ERR(pgio->gio), "failed to register GIO device\n");
-+
-+	pgio->wq = devm_alloc_ordered_workqueue(dev, "pmic_glink_gio", 0);
-+	if (!pgio->wq)
-+		return -ENOMEM;
-+
-+	pmic_glink_client_register(pgio->client);
-+
-+	return 0;
-+}
-+
-+static void pmic_glink_gio_remove(struct auxiliary_device *adev)
-+{
-+	struct pmic_glink_gio *pgio = dev_get_drvdata(&adev->dev);
-+
-+	scoped_guard(spinlock_irqsave, &pgio->lock) {
-+		pgio->removing = true;
-+		pgio->service_up = false;
-+		if (pgio->pending) {
-+			pgio->ack_error = -ENODEV;
-+			pmic_glink_gio_complete_transaction(pgio);
-+		}
-+		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
-+	}
-+
-+	cancel_work_sync(&pgio->init_work);
-+	flush_workqueue(pgio->wq);
-+}
-+
-+static const struct auxiliary_device_id pmic_glink_gio_id_table[] = {
-+	{ .name = "pmic_glink.gio", },
-+	{},
-+};
-+MODULE_DEVICE_TABLE(auxiliary, pmic_glink_gio_id_table);
-+
-+static struct auxiliary_driver pmic_glink_gio_driver = {
-+	.name = "pmic_glink_gio",
-+	.probe = pmic_glink_gio_probe,
-+	.remove = pmic_glink_gio_remove,
-+	.id_table = pmic_glink_gio_id_table,
-+};
-+
-+module_auxiliary_driver(pmic_glink_gio_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm PMIC GLINK GIO driver");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/soc/qcom/pmic_glink.h b/include/linux/soc/qcom/pmic_glink.h
-index 7cddf1027752..6283495a2396 100644
---- a/include/linux/soc/qcom/pmic_glink.h
-+++ b/include/linux/soc/qcom/pmic_glink.h
-@@ -11,6 +11,7 @@ struct pmic_glink_client;
- #define PMIC_GLINK_OWNER_BATTMGR	32778
- #define PMIC_GLINK_OWNER_USBC		32779
- #define PMIC_GLINK_OWNER_USBC_PAN	32780
-+#define PMIC_GLINK_OWNER_GIO		32785
++	guard(mutex)(&pgio->consumer_lock);
  
- #define PMIC_GLINK_REQ_RESP		1
- #define PMIC_GLINK_NOTIFY		2
+-	if (pgio->removing || !pgio->service_up)
++	if (pgio->removing || pgio->rtc_aux)
+ 		return;
+ 
+-	pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
++	pgio->rtc_aux = devm_pmic_gio_add_consumer(pgio->gio, "rtc");
++	if (!pgio->rtc_aux)
++		dev_err(pgio->dev, "failed to add RTC consumer\n");
+ }
+ 
+ static void pmic_glink_gio_alert_work(struct work_struct *work)
+@@ -470,6 +523,7 @@ static int pmic_glink_gio_probe(struct auxiliary_device *adev,
+ 		return -ENOMEM;
+ 
+ 	pgio->dev = dev;
++	mutex_init(&pgio->consumer_lock);
+ 	spin_lock_init(&pgio->lock);
+ 	init_completion(&pgio->ack);
+ 	INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
+@@ -499,14 +553,16 @@ static void pmic_glink_gio_remove(struct auxiliary_device *adev)
+ {
+ 	struct pmic_glink_gio *pgio = dev_get_drvdata(&adev->dev);
+ 
+-	scoped_guard(spinlock_irqsave, &pgio->lock) {
+-		pgio->removing = true;
+-		pgio->service_up = false;
+-		if (pgio->pending) {
+-			pgio->ack_error = -ENODEV;
+-			pmic_glink_gio_complete_transaction(pgio);
++	scoped_guard(mutex, &pgio->consumer_lock) {
++		scoped_guard(spinlock_irqsave, &pgio->lock) {
++			pgio->removing = true;
++			pgio->service_up = false;
++			if (pgio->pending) {
++				pgio->ack_error = -ENODEV;
++				pmic_glink_gio_complete_transaction(pgio);
++			}
++			pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
+ 		}
+-		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
+ 	}
+ 
+ 	cancel_work_sync(&pgio->init_work);
 
 -- 
 2.43.0
