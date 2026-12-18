@@ -1,68 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598894;
-	b=305j7p3HQAF0/3YQOU30CKg5HeDVktCsbaaZov06Gk89V41RfOEwar3morQZ3gqvNwB2
-	 UYnUnaUvdwcJh28I6isNC1Vni1qDNbZqkgMsjKP2CrS+imAdEd734bJiMmGJdM6V5YOZt
-	 W6cyocZeffuKk1MIqey9AD4EhkGG+qWjY5JS5RXv0ZG5Bys/jTEgmlJo+0PwChDVGBmxC
-	 5gJ3MqtIK0/1rRXIcpdOzTB+f0BqQCDJcaieN7iGfFc3sGomhZPcJOTNQJ2ruO49aGzcM
-	 ejh9FAV1OFhql32MUmw4Wyat0EGcNLBkDnOWwQvbYoceyHylcQ1edaIQ9ROu69XOLGA==
+	t=1797598984;
+	b=3G0xN9C/GUC4TOTAEHbaQf4CiYBtfkO18qRzXT4eFTwq0zxEkFaSK5F+7be2hcddOt3B
+	 CdfRXZJ2T4J/dY4d9ZGZvajC2hWWMyuxseLEEGSmPF48Rfr/ryjr+u26FcKfL942uCSff
+	 CLCLEfO3Ej4P5x+MbcmS0N6eytmhzpNjYeOlrM5HG+7kCmY5o7m2t9VGnsihxS13PtNRl
+	 yojeDkVaZzdH1WaGJu2nAwPI5u5a3xhu5VNrDNSUuYJX6mchSiutEuJ2tp5JxtULPLR36
+	 pk7tdzsTudtHaoss2y9qO3/0VptH3TilGzrt4x9vp7nP0iKRKF2ePeEO5x66+KVM4rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598894;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=mkNrA4kX8UfSassEp/jB/qGBupsWTY5InoHsvjXgl3k=;
-	b=Gp7a0nHo4RnSZzDfjWV+ARkWYwpHyxdl3VNNawqbqE6gc7mgUB2JQeEHVx9bExOKfPF9
-	 VGbR4mDIh6jtzhvkinSINDRQn7tLBpcc5EF9N2sfQVqya9n5gLUhj1VE3ndbhYU/jAU7B
-	 FYi2YZFamPaJ8L1ECfun9DF7ax8Avqh5Uj6VNZQHd40n4XFtgcBy7taqyh0lg6IMAaP0d
-	 HSqkOSG2JSXthBPLMUvG2AA0UXFYj0vm8KxRh6s9czjVDoPos/jvZiMNv/2/vHM9j5oWl
-	 PkAlEkcjPtBfreSlqnoEOzvWzB7ThRD2MmRUYHK9Ijq4kfwTpUPFxAPXqBOq1n2Wpjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598984;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=et+50DGAV8T4Q6VDVwmdxF6wz1fiNtOk4TS/pOGfLsU=;
+	b=ZaxxOaCgMqlBfzwJu4FDJh6ImIp0EclswDeJECcKD6E2Jqx7zSb0u+cd/ZI3kBMRzAYL
+	 b83x4eyiL/1TbQjSSnDzR5OFQeoIDecfqDaMQOmNnlF8EAW3drLh3UbTQMmLmZVtR75/i
+	 An87V90hgZHqqHg+nne5Rw2HQu9LoiDL4M7bHzPuVltWgaOKDTS8oZFAJApuHTtRjjsyK
+	 GeutuNQ0r5RU35ZhQ1MTvAQNkcpS1yQgrLkLWCJN22r2M3OoqPa/y178XylKqlGj2ocgR
+	 JHidP6zGCYkd64TK1dBgVOhP6KJ0UkZ9E/lQ2ojizFeXLNl1QaZe/55Yzk/TAZrcb+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ykVW9W4V;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=AkJU0q1v;
+	arc=none smtp.remote-ip=106.10.244.209
+Received: from sonic312-19.consmr.mail.sg3.yahoo.com (sonic312-19.consmr.mail.sg3.yahoo.com [106.10.244.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6A060A2602;
-	Fri, 18 Dec 2026 13:01:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E6A060A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C88F606A6AD
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C88F606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ykVW9W4V
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=mkNrA4kX8UfSassEp/jB/qGBupsWTY5InoHsvjXgl3k=; b=ykVW9W4V+Iwd2G9Kxo9G1BpvtL
-	K4v3LbvEXEgZ7YNo2R84dlUGOP2l1Tgh/z52hwffmMUbJh/gRpJ5QM4KHAZSUHU4mqOS4S3P8+Mdq
-	92MVdQh5jcptWLWMzdnHbmBh0xmQ4rTSFJ2cJE+N8sSZ6GKTyj8ApP5XaoKIC8t5+D/M=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeXZz-005tQD-Rt; Fri, 18 Dec 2026 14:00:59 +0100
-Date: Fri, 18 Dec 2026 14:00:59 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Jacky Chou <jacky_chou@aspeedtech.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 10/13] net: ftgmac100: Fix rtnl_lock deadlock and
- serialize reset paths
-Message-ID: <09351ac9-6c31-43bd-9ff1-17791dc6d130@lunn.ch>
-References: <20261218085656.3904602-1-william@wkennington.com>
- <20261218085656.3904602-11-william@wkennington.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=AkJU0q1v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598982; bh=et+50DGAV8T4Q6VDVwmdxF6wz1fiNtOk4TS/pOGfLsU=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=AkJU0q1vAjOCK+EOZDTvTd1tcaF47GHUMHCzlqXxxdCf/O1vTGwLnDLvbjjuTAJdZ79cHSgGvs/
+ VdpGzcYjB+MrI2mUUKmh7oIQ007d7QRtJ6IB4p+fG9WPb70usiaFFkI/XNXObTEFc/FcBXGyPogU8
+ 3LjbfRQp45J5PtuCO5b7BEM6P5znEqGD9mxQBunKoPx34iO85/r1GNmzBzZBp2OwHDIu2rTm5hcF2
+ FzxjZl7VxkFjH3KQE3Y4EfLVPDKFI1Lu5wf8jZzsitoBG0ObCMWCfOqQZzW4WPaFvkVSuReyAc7vA
+ MwbvuBmX7yvMRjgFbST4ReQVDRHRBKeYk+TA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598982; bh=n+DRJp5fQjHEJIU6HamJRWJq0AhX9rCFTvZnLf4J/vr=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CYrnz8P0twkYOjv+V1OEpecbFuG
+ ROKPZNseUzsLGLk3gFE19MsXlOkpXe9nzChGz4EAoVrf4IT4v2DsJLLa6zHdL8ZJy6jYaMGvADoPg
+ Ewjeg8wTCN18uKyQc07BXnnKKF445Tj1AwIpMJ26GDstqvqBnnXpXkQhYWh2I9/r0rOBT2V/PqRfe
+ eR7KOnQZyCYqpLZzAKiqHLnEAYfVnF4qMpeBTkFlXjsXa7giB5Or66zpExfiK5CRVOlNN/DQDGY9w
+ I+3gjRTuqVGMVFSJ6gPrefnM0HkSk+HnO+6iFkbOZ5lF4XqeQcD/zZ121r+mUgbiNk2izvadLvh9R
+ 9HAPxPA==
+X-YMail-OSG: x9vXvGgVM1lAMki0qCfJtPW.aTU6vvGPVCSasZJZ.eFG1F57GmtsqAO7l4kT9Ww
+ mqM99jeYQiUbDpM_DvjwSB6xarCp3GRAq6HNGSXVBiM_hZyMiTXMI8N3bNYAkXoQTE9h_SHtUq3h
+ i68BCS6s5h62pT6Fp_7M4AmNz0XQFj7DVsMR.lSjl8Vw6tQV2kTp1MtdEWeEKwqwhajK5kZPryE8
+ PzPMWuwuzW.AjMk60t3tEXtT0brZuy8bVKXBJ3QCf06AAFeRDU.ymU5d8phAxWLuu4laLrxzqgPV
+ ihAV9tDCaZeWJIkcAFiQTjVkqO_IH71h24KxXhF_ACKrsWWsbEF5SQy5O58mKCKG6fm5Svy61moP
+ 0jkQjfQWSRrSKZ8uYEOSBisLrvBTSxFMXo6qCEy81pXHmcE1rWdziyU6tbD.y1MAkaQrlcCVSMWI
+ L3kvIjJ35zpO9__QXhize6W_9L7NI7Dly4bNoip4OIUYOmtrChbKdPoIrFuuLeNDKA77NmqNnxUi
+ LK5o1PH15XY_kLTObKB.jCQsMlbThAb_cSKtUkNhMCohMAwD6084yFPvYbuLId8.pLbpLo0mm1cQ
+ 2k0ejHOUwTEv37jOYR.OivQ8HiWGd9YDv78OqyhCKIaHs_.XKN7lPiF2EHksQC2evLp4kM1ZsMwd
+ _5InDafpRvGGw3CxKf5XqmuJS8bETDO7Kt2tz621xLM5v2c0Uw3XUGv7YIwuttzLBPBD8hJK3ME9
+ g_GX29QX9PFXVH6qbkOfueE2cb0vHrk_bOJSO_t9YCnOBQFrptKLQlbCQmSHy4KkMPHRAzEUdw9f
+ blhi6pHIv5ITXaTLCze5gfqDj7q4S1XhvXW2rTR6ZC976ZOkMzKV.Axpvm5r1ZlPEcqUaePuNEXn
+ eztma47lXLTMOtR32yXf_8do.fkrE_pHlWMivqZEtIrtnVjI8fgvqGrYHLnHFMH8R3So8fLURzxZ
+ P.f7B0uRc1_HGdqzmNgTWD7cvMXliDcMUGzZpgd9BejcQ280qehzWKY59upOKRte.5IGpKL2h0V3
+ shC8KzalFbyakQq41L_r.L7nef_KMD2sWn6DIaG1dlSuBaubot55ltbao9MrCAjPQ4MlIcw_DZNp
+ vhcDO9TKegJFrKqbqNlb08g2oaiH7XGS_n7JZOJ81ff1Nwz6xf9_Z3SJGRFa1mKJ.ww6xcCH4U0O
+ Sl9U6kv65MVTUZX6EVschFzbStsC70M_DtfedkvL3LdjhzlRIE1Pz36PtXLJzGzfPlmCZTlXvdtg
+ Linju0QThVGud0xNxK1DNVbhk2hdDAL1sP3pnSlKI9aKvhwulcI3HjJDro_moL34ouBv8qXR6D7h
+ LGvysVprgDRxW8epbWbw_djm0zBQO5ygHhYlzO0KEbqNQHFSYiKr0Pm1OIsjGR6npPHK5MVHiRZx
+ HmLQbMytWsLR2JhMV3MO3RLl9uLGs67.drhnYf8jMs1xwIEXTdQRqRqqR1kfBH1BHEOmrk6WDxJ.
+ SMSFWOlEq0JIxR4TZs5rAdQXgCeFyo1Cvrx6tPZWYTfjJK6kxmnuKC3aWlIZHCLbU63f7KCBs6Gu
+ fOkvWw5SHxX.Oz56Aj3S8MUa0l5b1T7ZpNdhfLOJ_T6OSq6oIiCFhwYQpm1pB3Aa5VblU4gKbXAI
+ 32ubF8MGloKQ3ThXpg4CZB7bdpEOo3TFhom8RfKgxUkUMmmd1EifVURMsBJ57gjcwp9hW8iDmxb9
+ QVTR7IhhL4kUJy3wMyXALb8oyL84oeP.fHNQkQGlsnTYq35BQX2.dUFdzXpk9FYzQnHE6eHBV5tI
+ fEz7UN0tj_UQZuj99C0e5SqeH1lcMpzQrTDXU46oe.cB48qDATrotd.Yo4LqEkc7smtxKO4zic2g
+ yKwuMGlEwf7wzGMQWLjMI8wQLirQ4TLeTGlZ4k2qM4vW7JjBcHdn3eHK0FWEn4R4RXl5axUOLxvl
+ ZiX9kXuHmVbRw8N.bOAksbOeoW2S9RfpvB_kk4YZaK7sKDsLsZpngqsJhe9wWo1zXJBZfkwUSwzu
+ etVl73AkUmvndpNfw342TSooOEtvRkO7BcTJWVH.nJz46ORcVHyjdc5IK8rQ.xGBa7MrHpTO29Jy
+ Vivfp5pp8UgVPIEkDgoiViLc_4KoQfA4bHRXAUcWOzB_Ed7lmF2IPoYdYE4x3u_3ERMEFW74YGAJ
+ L7iPFx8L_w5yr1fW29Vt1RZrWff1zfe7pTnVVGetbTYaD7fFr.Ds8iReGpBVlXuFmd6mA8eAPL0Z
+ icTJ3mQC7F_8S2vWyY8DOQuA-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 8b2bbaa1-3168-49c8-a343-30e4365fa683
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:03:02 +0000
+Received: by hermes--production-sg3-5ff9d6888d-hm969 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 0f3d508318d859a3507c7653bb6d2608;
+          Fri, 18 Dec 2026 13:02:57 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Bui Duc Phuc <phucduc.bui@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v3 01/16] ASoC: mediatek: mt8192: Skip audio pin states a board doesn't define
+Date: Fri, 18 Dec 2026 18:31:26 +0530
+Message-ID: <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAABR9nEAuzR=4fW8y_Z9PGHgq_JuEyFecj6B4YVT0dDLg9vCQg@mail.gmail.com>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com> <20261217-aries-audio-v3-1-d756b6ec56c3@yahoo.com> <CAABR9nEAuzR=4fW8y_Z9PGHgq_JuEyFecj6B4YVT0dDLg9vCQg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,27 +124,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218085656.3904602-11-william@wkennington.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 08:56:53AM +0000, William A. Kennington III wrote:
-> Commit 1baf2e50e48f ("drivers/net/ftgmac100: fix DHCP potential failure
-> with systemd") changed ftgmac100_adjust_link() to unlock caller-owned
-> netdev->phydev->lock and call ftgmac100_reset() synchronously. Because
-> ftgmac100_reset() acquires rtnl_lock(), this causes AB-BA deadlocks
-> between ftgmac100_stop()/phy_stop() and ftgmac100_adjust_link() as well
-> as recursive rtnl_lock() self-deadlocks, while unlocking phydev->lock
-> violates phylib locking invariants. In addition, ftgmac100_set_rx_mode()
-> runs under netif_addr_lock_bh() without rtnl_lock() and could write
-> MAHT0/MAHT1 and call ftgmac100_start_hw() during reset or teardown,
-> while ftgmac100_set_features() performed an unsynchronized MACCR RMW
-> reading stale pre-commit netdev->features and racing with RX NAPI.
+Hi Phuc,
 
-I don't know this driver too well.
+On Fri, Dec 18, 2026 at 06:05:39PM +0700, Bui Duc Phuc wrote:
+> One small question: gpio_prepare is also false when a pin state is
+> misspelled in the DT, since the lookup failure is only logged with
+> dev_dbg(). I wonder if returning 0 here could hide such a mistake?
 
-Why are we in this mess in the first place? Is the driver structured
-wrongly? Rather than adding more locks, would it be better to fix the
-structure of the driver?
+Good point, it can. A missing state on its own isn't a mistake, though:
+boards define only the states they use (the binding example has just
+aud_clk_mosi_off/on), so warning about it would be noisy.
 
-	  Andrew
+For v4 I can catch a typo where it actually is, in pinctrl-names: at
+init, dev_warn() for every entry that is neither a known audio state nor
+"default". Would that work for you?
+
+Thanks,
+Venkat
