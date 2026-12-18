@@ -1,130 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563136;
-	b=WRz1kfqcKkMT6WHeQV1SCV2MRcanHqc39xNK2VBVYhCXuNKaVvTovgie2HmdfoBGH4wE
-	 uvnheWd2/ivuGIKv0UTEiBGsKI/1D3GCb1aduOCHgLW+uSTVA+hhNHlq5K6y5+sRUe3HN
-	 sIN+SiUVuVIh8+N1ohRS9wwRr9/QoYQobJW3Ekp4e0a2bv0EFNLTWCz2+0H/0svb5syRf
-	 8gP872Pd6hNsqxvRgIBtFjL9mETR6BzZS+N7KZhAv5cJliO08F6LKgR32MRJRA1lEAZXw
-	 8lrqAkeFM5RIxGjO5hlEAxFjkNxkjsqi/Q+eScsaFUXwdZprQBNTaDThNVMOnIxIGJQ==
+	t=1797563225;
+	b=ic8g4xHLk2PDa8u+/y7kFGP6n+m1bjnlvA3WxfX7NHx+f7n6BRtipwBbpLHWPmd70XLy
+	 oCTHJ39Sx24MDe7IPRDwoc2gpWAT1gSwIX8yODbjGeVN0peKKfBHj98pYD7wVQTTiSGNg
+	 EUA8PVYk0+PWXuZ9eN/K8ybKP+I4eq1Yy+7fyomC5bzhRaOHhW+IM7fUvXEPnlBWeHfUE
+	 vjDF72IVue5jsxtFwr7CvmlSzVAWPc05VPXIIEggWvXnnWFVOuYGW1SsNqOm4YD9UPKrM
+	 De8y67WDbL5oYtvS0Rp1DDRgAnI/In/T8XaPJZF16p6mp9BP95Q29RTOZ0/S9qYmmxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563136;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4ZIVyzu7vZKXVl9Qo6E8GPEJfAazA7ZFzLQDg8iL03w=;
-	b=Cogp8Z9T6RYzo/gN5Fr/zYL9HFVlI8a4/Q/d0NO50eM2DVr6wGXgQRviVccQBhKW88NH
-	 zE8fAyRS6rFbeos+7MeeD5IazbhsmS/blaIOSQnC8knCHzQg2YqD33g6cqdOze1tw7gU9
-	 tes36JjWKHeI4QQzYYgvo/ZrLc3Dont53f7vBnvpORDmBlRGkHabYPgomTXTFeS+6mQBr
-	 zKYcV7R+dWqFJuvW+CR5pVmZK0DShQAxl7a2VWjdibg2Q6RHA0ui4BUCz5B0mdoxtdkOR
-	 47f9NXoRTq1JgPGPCKb8Qa3IoooLTE/E97uj8obdVHSg8CFCcjcGynlAum73iF28MQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563225;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
+	b=pnw4yBUDJUm3G0uRw/BJIQzjK+5A6o+dcNF9nM4rCWqfP7JcI3ShYP+7Zgbd+fshxHcJ
+	 A7xmvCs/CXzq9uWG6XToXZQRdHVIISOpGbr/KJFgJG+CCEAfSAv81r6e+y+y1IvSqbluW
+	 zAbBc0uILRCe1VqmSPvZ5/2XDNtX9/h+f7MMcyTzc4971OblSmbfjlRBFS2Pr6PKtGMbD
+	 5ufDUP5TmYhxiXqYKjf01Jq4fpqS/ikg7x8/5Es99dcWK4UnGSP04OGYE+dKkniy0RW5T
+	 DN8iuCo4Qscxk0zEDboXpJxuqa19BgcnfmFhyTVmqdF+tJl5CxrnRUXARH8pgCkQpsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DU7YBUFL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YL6FNnOg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396F6606A684
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 396F6606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B3606A681;
+	Fri, 18 Dec 2026 03:07:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DU7YBUFL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YL6FNnOg
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHNtsvM3032552
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:05:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=4ZIVyzu7vZKXVl9Qo6E8GPEJ
-	fAazA7ZFzLQDg8iL03w=; b=DU7YBUFLB19c0slZ2UrkEDP3W33KFFU++BisJe3g
-	g4jfG8WThmgX7/ZT43sFwi88nzP0wA/NAsvHu3OY3kESDFh/q4jGGZrWrdSZBNhz
-	ljylUN6AYjDH0kvtPWKOpHsG8h16kCCupcKFJqqfHUt7/fW5mL7GCanTAtkNM82h
-	Lbc/ByUFVuweWPujpLOqeCOZRSOm9hO3p9Ggl0Ibx6g5uAc6t0chZ4DzxlR7JpHa
-	rVYvsl6GA4darKFh6O+A0Vc/nDRlsF1NvE2psBFyPDwUPJDTpcxanNlRhPl8gSKi
-	y9sOU4eBH6bQVArHGe/d0JuVIT6PkydY12kYtKoPVCEvxQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvem3e9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:05:35 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso223428185a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:05:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797563134; x=1798167934; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4ZIVyzu7vZKXVl9Qo6E8GPEJfAazA7ZFzLQDg8iL03w=;
-        b=YL6FNnOgtobZK+NPkV47yWswcQu6jA/fIb+g1ttdNNS+okAnBHHW0TVJBRjx8vuejg
-         JrB3PWxAMOcyKdGSajGyP0vCUHNOzxox4JFznA/ZFr7UFMSeKcxMJ+8Du4c/l4bqKFkq
-         VvKbIZyNvJQiesaKebb9R+bkTA2wqlYfNydH3OVzbp8PlDBH+evpf47A+4+hr6WkHLQH
-         SmmmOpQ1EZR5AS8UbacpFs2tf/MMmnn8zFq1UvjyVe25oqkiJTOHPcTv7a9u5WsT+psB
-         5Tj5pq00XiZftjXktYC+rBcAxggDKflwMRTnxO51kT/sSzcIMDFD8BPIeoNQF5a+mqni
-         SxDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563134; x=1798167934;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4ZIVyzu7vZKXVl9Qo6E8GPEJfAazA7ZFzLQDg8iL03w=;
-        b=pZoYlWWX0PeVM/AEcN0ypXMje+kUNegZK3Z0zkrScntj857CuH0vbouVNq9optP+DR
-         YxyP39wS2DlqOm62eauTZG43sOgAnil67hvW17R9jmNW6O2TdTtjiCcm9+OQHeiDAms6
-         jZoGVlAu/sQ5devt6ZrqAQ5dsKip5R4djQWfAHkkQHFWY3HkxPKiOEwrFbqz3DsahICL
-         DQuZDewd8auODMduP0/Wj+WN/XK3rm3faoboykjSHEcIVYtBwBOhXD3k+XqO40YSyR86
-         JD3GZuUZiGxPsVF/X7zG9BuFKlgrz3l0QSBEZtpi7uFbxSM1PgNEoICuwBo/a3cjski9
-         9iDg==
-X-Forwarded-Encrypted: i=1; AL+hErEMzlT4CxZaxFqziSBRNxbgj1e/uuag3L1fJJRLyILSHcbb1o5qBNt+yaXDbeYiosTm37pxF1R8qX9Sloc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8vkZ+zYaQcDvIXaznnAzvFZ6XIG5oNNsQOogXIeEOZIlftE2C
-	lwhU5+878WAuK9ocPxzSXecto52qabp+/oCeIjwI0TXMrzDjN1MWAPlU3CBa0G4JMh4GJgCY1Xc
-	Iq/R58Lit4XU/4wRtMmpGP1tItonCS4fezLPcQBp1EC5ZcTm03qHUDo4C79Jdj01vEDY=
-X-Gm-Gg: AZFdTZe1O1z5lHEmkim5dndufkjX+sGdz788NRiyOrrkCi20aBeex8hbi8NB02cp131
-	8nscEOYGQQUk5c6MKR/vv9PmTtzWV65IKjzJVByN9J5pNWdpa+0c++qwgM3X5xDojZcI2PdMZz5
-	DnEZYclhUK9VuHw4YVzXmjauOsWrthmrgJhObb8pk+hrbU+wj95XqErmBSaZ4GDwOjG/viHCfme
-	Rfvv263xsdJqdeN0K3qobqbCPz8u5OUq7Cd3AX3NsK+XjVF0Dz745S96joDpieq8nFooYkkbI8E
-	HaoJ9ELPKm9oBqyN5hglWHDqWWCaxI8fuHjLwttWcPNDeGA9K8Brmha0afx2S64vr0r8dmneidA
-	Iq4sEygCQd7ftmXJfeN2yL1kXDkcYtE1DpBFFmKVg0QnLD1RFR5FNnGn8eDtvYl/AnYUa5xXMOc
-	dgddQY9ebHh2CURJrDREEmti/0GRpoF7GpcMX/43c0krCN0lTj6JBWHYPgRJLee3P8VI0yhXJ+
-X-Received: by 2002:a05:620a:a18b:10b0:949:3066:5551 with SMTP id af79cd13be357-94f12f83ee3mr578813385a.79.1797563134251;
-        Thu, 17 Dec 2026 19:05:34 -0800 (PST)
-X-Received: by 2002:a05:620a:a18b:10b0:949:3066:5551 with SMTP id af79cd13be357-94f12f83ee3mr578809385a.79.1797563133701;
-        Thu, 17 Dec 2026 19:05:33 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bc43bd1281sm4910761fa.31.2026.12.17.19.05.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:05:31 -0800 (PST)
-Date: Fri, 18 Dec 2026 05:05:28 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-        Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-        Kiran Gunda <quic_kgunda@quicinc.com>,
-        Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <aySi-B5VE4TuSU1M@umbar.lan>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
- <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
- <4hfjpprl4k632op5y3lr2qoykkqdyialfcg5qq4dqh26xdz4is@u5wllvvcqw2v>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203FB1F000D9;
+	Fri, 18 Dec 2026 03:07:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797563225;
+	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Uw2SqQFB0dfE6FJrdKlLsbq4Z7UHHsUKLORiY9lcUt8tt64h75WT2EF/Nvf42Tqri
+	 9dbDZeSm2O6T8VN3DbrsKQRkQy2e85r54CogoaDzh3pLmi8wHYywXJAoQ2XEplDCp4
+	 AW4eDc+y8JgxqCdDzza9I4OwVkQlNVbkmP68dRAG9e6DLlwOexUdQsvutlZcHPHVSf
+	 0cNCKIoKiN8YyXco62uLdSvBSZYMGsyMfDvV3qqsyDHBOZrs1Rqve1IoRh1oNUYywy
+	 nl7g6pe856m7IVkb4ZDna1UZOvb2WH9q1mtzTKSixhAqs0Z86Huw/BNI3ZyCkpssDm
+	 8QY9O3JeXO9Zw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Jinwoo Park <jinwoopark2202@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracing/syscalls: Zero the padding of perf syscall event records
+Date: Fri, 18 Dec 2026 12:07:02 +0900
+Message-ID: <undine-1797563222458515422-9a64cbcf4973c2a7@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216033348.1971-1-jinwoopark2202@gmail.com>
+References: <20261216033348.1971-1-jinwoopark2202@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,62 +58,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4hfjpprl4k632op5y3lr2qoykkqdyialfcg5qq4dqh26xdz4is@u5wllvvcqw2v>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMSBTYWx0ZWRfX2eZXPyb2tyjJ
- XYZi4Eo/SsVDVel6eq7sGEUjh1P4hKIXqmTqQjxIB5KbMx89gzjgbjWPbD7wfGkF/w/P8sOZuNV
- BDW9chEm+2bWGVW5SPQ2TnJMYxF0U0M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMSBTYWx0ZWRfX55AKuWb4aGIt
- VR6uMk4NfBsj9gt7tqDI50Wm9pEHkKD9YaSj7DWqBxpUNBy7Ydf9565LNJHRawWWFP/EVEIUQd6
- RHJU9YHsFuvWyoX6M45kq76KtkBLlZT3Y394DV+gpDKQ9gNDaGZY2w/1ITwZsVsoClzE0Xj4gw2
- +OHX0wYsF/0r0MYCoQvhf5QY84BLoNCRsattqut/a1BG/eaRbd9daAxyfoJDg6U9F81LPDw9eye
- ceH6sink20Dn1RaFwow6qm8c/INOPTTsy7lYePvHBJMRzRmWrOmWfppqHMhq5VYcNLZ2Xi/xlie
- W3EN2l6vWO5qcrpQyQXIiWGvQjcg/4TFqXeMkknfuYRw7n9hprg6LqAKXM1iRG6t9y1JpLwcs9U
- 3HLoIFCnpkis+JkKj46AG/q1jiYstMVFUSHieYQMy8dnKfSYFOY94iBPmrcv2H6Dl764nfSxzRE
- K+VEQt62eX65XaPNg1A==
-X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b24a2ff cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VlkEdRcKNTlNkFRgawkA:9
- a=CjuIK1q_8ugA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: vG9X85rqLk48WNBnKD45bcdFCEumOKVM
-X-Proofpoint-ORIG-GUID: vG9X85rqLk48WNBnKD45bcdFCEumOKVM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180011
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 05:03:53AM +0200, Dmitry Baryshkov wrote:
-> On Thu, Dec 17, 2026 at 12:51:39PM +0000, Mark Brown wrote:
-> > On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
-> > > The short-circuit handler is meant to restart the module up to ten
-> > > times within a second and keep the outputs off after that. However the
-> > > window start is moved to the time of every fault, so the handler only
-> > > looks at the gap since the previous fault: occasional faults coming
-> > > less than a second apart, e.g. one every 0.8s, never reset the counter
-> > > and eventually turn the outputs off for good. On top of that the limit
-> > > is checked with a '>' before the counter is incremented, allowing
-> > > eleven restarts.
-> > > 
-> > > Start the window at the first fault only and stop at ten restarts.
-> > 
-> > This looks like a random fix that's mixed in with this series for some
-> > reason, is there a dependency I'm missing?
+On Wed, 16 Dec 2026 12:33:48 +0900, Jinwoo Park <jinwoopark2202@gmail.com> wrote:
+> perf_syscall_enter() and perf_syscall_exit() build their record in the
+> per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
+> by the perf handlers of all tracepoints and is not cleared between uses:
+> perf_trace_buf_alloc() only zeroes the trailing u64.
 > 
-> Sorry for the confusion. The LCDB is used by this panel and it was a
-> part of the series. You merged the version from v2, but later I checked
-> the Sashiko comment and implemented the fix. I have been testing it with
-> this panel, so for me it was easier to post it as a part of the series.
-> If you prefer, I can send it separately.
+> On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
+> a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
+> writes it, so the record keeps whatever an earlier tracepoint record left
+> at that offset, for example the upper half of a kernel pointer.
+> 
+> Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
+> task bound event use PERF_SAMPLE_RAW on them, and the raw record is
+> copied to the ring buffer as is. The stale bytes therefore reach user
+> space.
 
-And FWIW note that Sashiko has flagged an issue in the fixup, so I'd
-need to send another iteration.
+Thanks for reporting! I confirmed this can be reproduced on the latest
+x86 kernel.
+
+> 
+> Clear the fixed part of the record before filling it in.
+
+OK, this can introduce a bit overhead but more robust and safer.
+
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+( from the performance optimization view, we can introduce an explicit
+padding field in the struct syscall_trace_enter/exit only for 64bit but
+that is not good for stable backporting nor robust for future compiler
+behavior.)
+
+> 
+> The problem was found with the help of an AI coding assistant during a
+> review of the perf tracepoint code and confirmed with a reproducer.
+> 
+> Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
+> Cc: stable@vger.kernel.org
+> Assisted-by: ClaudeCode:claude-mythos-5-2
+
+nit: Assisted-by tag is obsoleted.
+
+Thanks,
+
+> Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
+> ---
+> Notes (not part of the commit message):
+> 
+> Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
+> without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
+> taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
+> at offset 12..15 of the record; with the patch they stay zero. The build
+> is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
+> 741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
+> (e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
+> 
+> A reproducer exists. It is not posted here; I will send it to the
+> maintainers separately.
+> 
+> An alternative would be to clear the whole record in
+> perf_trace_buf_alloc(). I kept the change local to the two events whose
+> raw data an unprivileged user can read.
+> 
+>  kernel/trace/trace_syscalls.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
+> index d9190fdc030d92..f1adcde8235bc8 100644
+> --- a/kernel/trace/trace_syscalls.c
+> +++ b/kernel/trace/trace_syscalls.c
+> @@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
+>  	if (!rec)
+>  		return;
+>  
+> +	/*
+> +	 * The per-CPU buffer is shared with every other perf tracepoint
+> +	 * handler and is not cleared between uses. Clear the fixed part of
+> +	 * the record so that the padding between ->nr and ->args does not
+> +	 * hand stale data from an unrelated event to user space.
+> +	 */
+> +	memset(rec, 0, sizeof(*rec));
+>  	rec->nr = syscall_nr;
+>  	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
+>  
+> @@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
+>  	if (!rec)
+>  		return;
+>  
+> +	/* See perf_syscall_enter(): do not leak the padding after ->nr */
+> +	memset(rec, 0, sizeof(*rec));
+>  	rec->nr = syscall_nr;
+>  	rec->ret = syscall_get_return_value(current, regs);
+>  
+>
 
 -- 
-With best wishes
-Dmitry
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
