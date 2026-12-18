@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618366;
-	b=hVD5J93kltuZymRChuSI8HTAoYKPnmbepm+uEfUdCLPRb7e+g0hw3jmo2lhw+BTlz0tW
-	 TeYcTP36S+FOkrdN8hZyAVs1GhuN9m3lxkjFgMjmJQQvI4ySTzTUA0X5FDnD35k6vAibS
-	 qNxu2BFdd6XFXmRPCzjKeSZ1uo3bcnzxY/XAhunZ9rMX4mnOvSq+49ojRTF9EdCCUml0J
-	 WYRCC3mbWDhcnfqbisHUc+q5VOQyWGyZMokidBstu+mUU+Kw1JAGSfWff+aC+aZ1Ka/rG
-	 Yp1LG/RP/S4X9XovlwZXJvZYQ4OfEvmkPOahnAAGefnW8AjnEZ8B/ltc0Nl96fO9aww==
+	t=1797618444;
+	b=CRt4hH4/3RcHIeOquGQ3zHf3kBGR43hvRrU5pdm3aFs/f0rrv3GZl1NUisI0dUISFodO
+	 dJNApSS0A3gcTmY+dFrMbAVGRdstIqF1Lm7P2psJ4bj/hs3wQvRMccdom2f5j9u7ZxZQR
+	 S2LKnFQ9k0sMyQ8oV/kNRXkK3eDqtm1V7ezznn2vKvjcVTyuFQvmA4FZz1n6r2021DubT
+	 q03krBr8gpAo9MzIfX7QIObpRfK/EG8Umq8f4jx2kheZg5rpFaao2jp7wR29PYOMIIMxO
+	 lx7QLz5phfgmEkoZb5ISjTXH8irqu7U7rrcxrR3/V+WeDRh4i2zA9aaPxa1ineyBLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618444;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
-	b=vQpu59rSRQtO8LMMatuUKX58yRKB5PDkaPMsXS/ePytYsaHDUc7nzBc85dbX6Vm/xrqm
-	 KBKA49k0FXPaOQhbhmo6qE7GB+fazVgY95/mNslLYRHk100WO+Qv1nMSkbmYvZ300XvO8
-	 S1BbU1nbW1BMAEtVE5xjDL6fZHfV9okjpUqznag8IYsc6fC9LB53PQcjU+vphc4YdFeS1
-	 5j67Yx3ZFL1enHFedM2qUVG5PUYYtjfqZEa6SNtTqNZtE3QUVQe7yYLxR1v82VjguGW58
-	 gmrVj5T2mfE904FsZ5tFym19Im7L4eo6jQfVOkNKHCXHPIA0PbcRco1tr9FgWa+Hohg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
+	b=L0MeeOeauwYieJcyKVyNjXatmJ4zv8oaTy7ykbB/Jg0zybRGxciP5l7LkEliRjD8PUNf
+	 cjgy42NY7JwJFT94yLUlU6WogfuGFWXDgTV0jmTv3FCmCn02g1IoUZZ7Cn7GYFgtChmsO
+	 rR9KfHnZnpCg1UiEYkAhWx89mZhSLIBliEOYxmUUTfZioLtU4Gs+cGk6BP6TCmMBx6rtw
+	 YcpLNeC42cV/Do0ml0uEx+9N6VUTD2KUOffymeiUCInFnX9yyLYQwFtQzVnxjRiD3Q0X5
+	 dhoEI8o/PQqhDtNYfTob8ciQCiVFuPMY+JFYPrKqb6S21grDbhbH5mBjC0YA+uC8smg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE91606A32D;
-	Fri, 18 Dec 2026 18:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3F0606A32D;
+	Fri, 18 Dec 2026 18:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282331F000D9;
-	Fri, 18 Dec 2026 18:26:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1B1F000DA;
+	Fri, 18 Dec 2026 18:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618366;
-	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ezCbYb6cnP3YqKHQ03TLEISH4cTwbBYxq1FHAhdrGQzy8mo/jX4a2/Kk4L0vbPNN2
-	 CFmLuwxUIny1V/4FTXn9M7zpvC1sh63ASiesJWXzanjjTpYu68KY/iyiCsSE4ma7cS
-	 /1QhjJwiF1qtroKwrmc6Ls+WNtbPtr0cRaglSpjOtdxJ/On7jlY5LXvd6b005UjMCb
-	 zT5tdWuF4eC+JX78fDZaG78mF6fFytZbUaXI460Puw7DQYwVBECe3iI9/QjTqBBZHA
-	 EtVd3wx7YNbdiiGym0sk5JupcCxqxDwDFLy1ZHK1ILz6DhmW9zpGP/w4vJ8KH00BnT
-	 seYLh7oB4Zlaw==
-Date: Fri, 18 Dec 2026 18:25:58 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, Daniel Lezcano
- <daniel.lezcano@kernel.org>
-Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
- enable
-Message-ID: <20261218182558.5dc9200c@jic23-hlaptop>
-In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
-References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797618444;
+	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gCslQqgkdUMCjE69YFj/rhKs4YvEGER6TSx0QxNDSEdhOrnZbg+Z3D6JvzDObRV7w
+	 9G/HFYYcViXIoMbprZ/9cY4mUuGJatxex+yohe/VHdPF2I7HZffCLkmJs3OVNvFdjN
+	 jmXiyCviOMEsm9LlBWCtj3/uDj/P+xVtzXa5GxPptRT6A6mu9zeSr9IaftBm62J93D
+	 lOT5j2zcRpwj8xpII81d8GKj5VrE7roCvVexs1QNC9vWSKgqyK9perjj1sWOt7ZsZL
+	 9Jw1gX3Ar7oWb5oR70vczxmzyYDIXSnZKvOyiz6bMjnCV2luohpiUDTKau1JaMY56b
+	 GZ1cyyga/nHaA==
+Date: Fri, 18 Dec 2026 18:27:20 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <20261218-elephant-scribing-a7eee8b9452a@spud>
+References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+ <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,77 +59,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xuNOvYrHD9SW7Gds"
+Content-Disposition: inline
+In-Reply-To: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
 
-On Sun, 13 Dec 2026 16:21:34 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+--xuNOvYrHD9SW7Gds
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> The IRQ is requested before the clock is enabled and before the
-> completion is initialized, so the handler can read the ISR register
-> with the clock off and complete an uninitialized completion.  Move the
-> IRQ request after devm_clk_get_enabled() and init_completion() next to
-> spin_lock_init().
-> 
-> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+On Thu, Dec 17, 2026 at 12:52:59PM +0000, Arthur Saylor wrote:
+> On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
+> > I _think_ this could also be one of these cases, where just an existing
+> > thing was copied.
+>=20
+> Hi Heiko,
+>=20
+> Thanks, that's a fair point.
+>=20
+> I looked a bit further into the history of the board. XiGuaPi appears
+> to be a community-driven DIY hardware project in China, originally
+> offered through small group buys [1]. There may not be a conventional
+> company or commercial brand behind it.
+>=20
+> One possible explanation for the name is that the organizer's online
+> handle contains "=E5=8A=AA=E5=8A=9B" (Nu Li in Mandarin), whose initials =
+are "NL".
+> The same name also appears in the project's official QQ group (a
+> Chinese messaging platform), where the firmware repository [2] was
+> shared as the official source.
+>=20
+> This is only a possible explanation, though, and I haven't been able
+> to confirm the origin of the name directly.
+>=20
+> The NLnet name dates back to the original board support in April 2023
+> [3]. I'd prefer to retain the existing compatible for consistency with
+> downstream users, provided the prefix is appropriate.
+>=20
+> Given the community-driven nature of this project, how would you
+> suggest we handle the vendor prefix in this case?
 
-Without a path confirmed to the spurious interrupt, given we aren't even
-talking external wires here, I'd treat this as a nice to have bit of hardening
-rather than a fix suitable for backporting.
+To be quite honest, I don't know. Geert suggested using the Mandarin
+characters when I mentioned this on the dt irc channel but I dunno
+about that precedent. Maybe just use "nuli"?
 
-It seems likely the only way we'd get an interrupt in this driver is from
-userspace interaction that can't happen until usespace interfaces are exposed
-long after these various calls.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
-> ---
->  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
-> index 2f716a2f97b8..399b0cb3af4d 100644
-> --- a/drivers/iio/adc/nxp-sar-adc.c
-> +++ b/drivers/iio/adc/nxp-sar-adc.c
-> @@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
->  	info = iio_priv(indio_dev);
->  	info->vref_mV = data->vref_mV;
->  	spin_lock_init(&info->lock);
-> +	init_completion(&info->completion);
->  	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
->  	if (IS_ERR(info->regs))
->  		return dev_err_probe(dev, PTR_ERR(info->regs),
-> @@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
->  	if (irq < 0)
->  		return irq;
->  
-> -	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
-> -			       indio_dev);
-> -	if (ret < 0)
-> -		return ret;
-> -
->  	info->clk = devm_clk_get_enabled(dev, NULL);
->  	if (IS_ERR(info->clk))
->  		return dev_err_probe(dev, PTR_ERR(info->clk),
->  				     "Failed to get the clock\n");
->  
-> -	platform_set_drvdata(pdev, indio_dev);
-> +	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
-> +			       indio_dev);
-> +	if (ret < 0)
-> +		return ret;
->  
-> -	init_completion(&info->completion);
-> +	platform_set_drvdata(pdev, indio_dev);
->  
->  	indio_dev->name = data->model;
->  	indio_dev->info = &nxp_sar_adc_iio_info;
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261213-b187-v2-227ec1bad51c
-> 
-> Best regards,
+>=20
+> Thanks,
+> Arthur
+>=20
+> [1] https://www.right.com.cn/forum/thread-8302811-1-1.html
+> [2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
+> [3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
+9aabd02922
 
+--xuNOvYrHD9SW7Gds
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7CAAKCRB4tDGHoIJi
+0kftAQDcsvTknYQrk24sVbhNdEzKi3GmWDYPpA3M4IVXdtcXFwEA9U4oBlRwEyeL
+ANQ0B7tzg3mOcsO7PzbMWGM2YgBJjAI=
+=maMn
+-----END PGP SIGNATURE-----
+
+--xuNOvYrHD9SW7Gds--
