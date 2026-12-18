@@ -1,82 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602026;
-	b=fe4LBbXORehX8ayGktf/+rYbcwCKKRxCicefzTlwOCsiUejrg6HkhFyP22ykEjYw6/s6
-	 gFzrXq4e1b+/b+x0DxDMTEh7JXrUd56tp75YA2zNCaPeY6nc20qSOJ3dmWqCQvt/tJHo9
-	 U2U+4OjZ5AUpuLGW9qTbQpI99g0OiDPv5SeMZRGcVnod4fDYenFOrltyIDBdz6FPBHfTt
-	 96IT5vKIEFbSlT8MPVio5XRCDUCAHp7s0jWOWADLWSC40dF7msnr4rFtfYrtbzrwTl+61
-	 rmuVx8aDZjqn5qEAPEDBU54nQTAfJImgl7kAfGP0iC//zfBRUv3sfif2Ngz5gsq/i3g==
+	t=1797602192;
+	b=hjjDBOhP5hjHjcvkRTCt9J9mfGHDGMqlO0Pc7xjn2GgILoYiPQanjVSH4LZYtgtm1PMW
+	 ziRFKvcnlsFqf8rMHZpUVTwhRsC3sM0X9NTvJiJkfxGDc9YvL1D0GoRU1KQtmrkbMp+5X
+	 XMbV/S/OXFiKzhdt2nyNdSB8wk7mUFmKfLMWgXrk/MbAkdzTEIC4a2W1OIVcsOO1wU4nm
+	 QJoS9rhrO6DOKfJbc4/sZMoCLGc2U1t7YbVtKVZojLKjsPDw6Dbp+FLFsNdP2hjMaDl56
+	 4MH9qVMYU7ya+sC7Ro2bVfjGYFS5pM1qXWU/jsI3VcRzpHGBTCLtfFPGz5lRXP4IjGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602026;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J6nTdKVhf1dy/jsvYYVhzWx/A+G+AJ1/9dWPC6gDhDM=;
-	b=o/lboHjmY/e1jAnEvjmzAMxVZFW3P2pHhIWooVL5qw9wJtVRAVSZLQNoNa+zgbwWIDRY
-	 uCKo/QTuwgKQAdFGIhTUvAL4XtHFej4It3wsz4xJAxebQyV7WN4yMVaJRg4N/+KeQhRT9
-	 9GMoYRf9b9jXklgRsLa4kggZNCH7EVvh5PtrDDN+hWdy5LFtXZdD906yjRxxLln5FWjkd
-	 vgEIIZnzOGYMupNxTcf7opwS65j31tXvBlvr094w5osfDXrzP5sIzGs5UPJsHMGO8d/n2
-	 BrlVAN2JIIsqpYXVh2Aj6rm5thMwrEWxCoapkmjLRZnmWzngnuQMqGE8rgdy4wpmO5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602192;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
+	b=S7ThZ83T0d7qW0qCFLPwSFMA0cUhuBvZDIqm/sp2RwFrp+jlrhi3Twx8NqJOfAG+GZo/
+	 nF7Zi+KZW6R2+Jz24mHjzAVAcc3Kf+O25pmdrMU95q0Gg3uvHulrjLpJXbUNOEzs2eo0s
+	 yiANEKrMKR+VpFs8jADZg0GiR1nNczPOScbwSX6EWIfFjbB7sk1v6Ehiaz26N52X7Xn4y
+	 NFvcF9Ic+WIIeD7sW4BWR4dR8Yy+kCU3jfgTJUAJCsVQBrnFW+c/TQDX9bgwnjlZbcDo0
+	 45FKxzKf76UrHJ6z3Fn5J03mcTqGczc1pGZtBWWJ2YI1kQQnXMVTKTcbeXEJwzBpQxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UBiQxgLW;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NDgI+iWh;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4765A606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:53:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4765A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148EF606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148EF606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UBiQxgLW
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIC0I331222611;
-	Fri, 18 Dec 2026 13:53:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=J6nTdK
-	Vhf1dy/jsvYYVhzWx/A+G+AJ1/9dWPC6gDhDM=; b=UBiQxgLW/jiTe9sDuNbayi
-	XABwnTfb/lEUUj1byuNAVT76VE01p2VYJu/IJCz85FJg/pNUShmjw5Xvu67OQ86J
-	cnfahvkrMMthY4BVFWBJwMUkVwsgcJUfOmkXdk6DO1Avqf1oykL9U9+6hK8h9uA8
-	E1QennNw9Ken9d2g/79OQpoCpEtIXQfPkoaC2nHhAmHSOtm37PdtCuxYO6hMDqvk
-	NmGOU3ah8CR1lsR4yG2ZeyS2w7jze6k5tb8JA5jeThVHgEpbNtAuOlQjLl7IaBGy
-	Jfz+WglxeP1LCBRLVHGqg4HY9vGVSAHcENx1ohjR8ZdIOkYtR59plMVSNE9Xxtxw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjc04ec-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 13:53:26 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBnP7j2275244;
-	Fri, 18 Dec 2026 13:53:25 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvfjadn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 13:53:25 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIDrL9539649718
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 13:53:21 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 56FC120043;
-	Fri, 18 Dec 2026 13:53:21 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DB6CE20040;
-	Fri, 18 Dec 2026 13:53:18 +0000 (GMT)
-Received: from [9.124.209.246] (unknown [9.124.209.246])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 13:53:18 +0000 (GMT)
-Message-ID: <16a0cc8d-3322-4f35-af24-0cb5ebb0808f@linux.ibm.com>
-Date: Fri, 18 Dec 2026 19:23:17 +0530
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NDgI+iWh
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so12073785e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:56:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797602190; x=1798206990; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
+        b=NDgI+iWhlIVcf9fu/vfFiDHN2v00UxvKD5TvDUKctqBuDOoL1hZKdKa5GJR4mrtvFf
+         nxvvBI5JUlpsVsaDJ4EMSjQE8lXX5wW06RsFqJyR0Gr1Qx1M7I1r4GVhhX2h8KGWNr3X
+         hhpsBJR0B8hUQr+4C9Di7WgsFKp10iTWAOKnXlSzlfCKfqC9LEZQ82+M45zYEy84TqZO
+         fker3gk0t5554WtjF7mYiIbqzTmpBgnOpxsw7XhvyiekJGDDBftNouVSPpm11pijP8hv
+         uOUEoyCsPmu+4lkSzFvGrjGQMLq17ZWvfVqMeg8gFyn0MtjHeYH7/GG9rH7AFGEIKSDw
+         KYjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602190; x=1798206990;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
+        b=lhYD872jG9+7QoyYMYI4St6ysEaA+iesS4kcnmT3vgNhOK+CD23/EE7s3mUj1PV1ED
+         h5ICSgX3cDGdgHgcLbGrkiKBoEAvseL0sAFFUK3qg5N7As/wVZ/g0Gl6KK0OI0X1FJCC
+         xXupxn4LDzALmuAKFCAiDBYN+0l9kkH91jhgO9qd6yM5FLnMaOaQ/aRfmrS5e/BT2AS5
+         nUdialnZdf6MA/HL4Atir0sAbPkSEqusut1K5qVejtvSXL+p3IsA2KJPVmpqmoP0/PYb
+         q1Ot6sDlobS4qyZ49DgGwAITrKgvtxfbvxPNcJsfm9E4P5vBHJwPwVCNc2IqBgmkWpQc
+         Cz4Q==
+X-Forwarded-Encrypted: i=1; AL+hErH7IoCQiRHtVUGrYbxJwvNmdGDnJ15Ci1OlEbbNkXAnI0t2xCjJUUXKWKc/SQhY9cpnV2EhynEMlStYOnM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjc4sY9jEcILa6GjV/KoqcwdoLxzV9btUOoaF7fqxuxDx/J6Kp
+	USJsihhX1F3Wi4tdYK8xF3VtuP9BsanL2tJq0Ce6n3kAKAYbG8148elxkRKSy9IF12w=
+X-Gm-Gg: AZFdTZcyuzdLEHewIymqbynS9bUx+OalhpSYm+rByXYaCWxb6dOJhTKcH3jZgYXrNT7
+	BJBWfTXIE5Znv31ah/P97Nvuo3rrFnKSGl0VuVQuxzOY0VUTzGVoTpQa81Nmd+f7QM/TVy0AVgn
+	obBWaL4+r8SKN9I9h/sUYb+sk/+14Vf6rCv2o3TueDAaveg4fosDlvoceZSSlRPXZaPxUQihr2B
+	gFjfAy3id8vN2kboSHVqLFhHlgFmg0SdbT1ix5f7LDSTe8zdoA1X9N819ofJIMfv6x65AAHj6hr
+	FZ0MhQZI+saxdbWuZ7zBpVBwwVcyktW15msTIMsaSl4s49xm9/hbj/7eQ969ajI0vKBAnkdbS5X
+	rvh2oBvWwJDsgczC+NfAQTgXoi1i+UKGamvJIgiB44IF8MMDLPYGCPdhIsi6fNlLGJc6JjDkahC
+	eOVxdpv1opp38eGlQQbkSGelwnErO6bAh8HKS/0oDnPoWSfpshCzTRp2GImuSsdHUk2WHe+QbnR
+	pUy0o4VbBZxHAoG1Eb5Bru4HCDJC+pOEXqSHJjk08nRs+Ao8oBg9YhmjibFqjuh5biguLh0rB7W
+	pKOpVPU2bzb/800nyVndjnHnbzZP6JzG0EF5iURfjUFeDTZZ3SgFXLXMAebuKDXiFVKkyDPpWnM
+	j
+X-Received: by 2002:a05:600c:3e19:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bd9e0f7d1dmr85957255e9.33.1797602190416;
+        Fri, 18 Dec 2026 05:56:30 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm252567785e9.5.2026.12.18.05.56.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 05:56:30 -0800 (PST)
+Message-ID: <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
+Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
+ <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
+ <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
+	 <jyescas@google.com>, kernel-team@android.com, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
+Date: Fri, 18 Dec 2026 13:57:09 +0000
+In-Reply-To: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+	 <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+	 <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,163 +113,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>
-Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Nysal Jan <nysal@linux.ibm.com>, Samir Mulani <samir@linux.ibm.com>,
-        linux-kernel@vger.kernel.org
-References: <20261218054322.698886-2-srikar@linux.ibm.com>
- <eacc7d19-e3cd-4596-99de-1ff8d628491c@linux.ibm.com>
- <0dc7518a-0003-406e-beff-19c2afed4145@linux.ibm.com>
- <ayUHAfaVA_AAXbcw@linux.ibm.com>
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Language: en-US
-In-Reply-To: <ayUHAfaVA_AAXbcw@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: qrpLCD92qDf0j-CR0bg86rpHCiLGk-go
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b253ad6 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=Qxlrn7JR5XFRtRixTJ0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX/+jhwEjV+pLV
- X/ZUhCM4CdxTIm4//u5w6M3iKbqivTwuXInvqZCBfa9565rcM49d2uhpyt54ZW0FPx5T5KbcgSA
- EDtNFn5zncS7rGZZO/oz2vrk59Qp4olQ8ULMvZm91J3rpfpDU2g16+LfbXbA4gtVmBBTa3/zDCQ
- gD+KXk0YAJZSU8SQVT+bzHSE4XKwHVNKgNKFaIxt+k/eMDnGYXMXVg5DPQ1909U6fLhxp4rVwgW
- o0DEvAr78gp/srSW26sOm7uy2vfHWOyRmAZbeT6OWprlV7/8j6Czpae9rpOBg25V/vJU3HWND8N
- I/jvWq9RgvU0/uofZhz0PSMY8HgbGud0RTHz87qGqs4btU7ZWcIc9+8I8uxGY4KgujrR2pMw0iU
- qMpmWikA3pOHMs0LyI9vy3V+iCmE9p5hfe+WqVkwK9noJ8/bf8HOI4fWNo/7WBoxzYad90MLqaW
- cStfNBAs/qd/t8eVXsA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX24omznLKujWz
- +4Ps2K5FbMUysGcQvN/Kx6G9lmbyBf0CCnNFtVjkis/zjNujIgv9ar0gDSGUHviI2qiwjpf4vxH
- 1OxuvfB5I2kmU3MTRNEmAmNsG6SaZBc=
-X-Proofpoint-GUID: yKigv8WciKTpdCIlg_i1hwZ6gRIVp7rB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180053
 
-Hi Srikar,
+Hi Tudor,
 
-On 12/18/26 3:42 PM, Srikar Dronamraju wrote:
-> * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-18 12:48:45]:
-> 
->> [Completely untested and not seen in detail]
->>
->> ---
->>
->> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
->> index 1ade9a811157..9be20789a483 100644
->> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
->> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
->> @@ -202,6 +202,19 @@ static int find_cpu_id_range(unsigned int nthreads, int assigned_node,
->>          return rc;
->>   }
->> +static unsigned int dlpar_first_cpu(const __be32 *intserv)
->> +{
->> +       unsigned int cpu;
->> +       u32 thread = be32_to_cpu(intserv[0]);
->> +
->> +       for_each_present_cpu(cpu) {
->> +               if (get_hard_smp_processor_id(cpu) == thread)
->> +                       return cpu;
->> +       }
->> +
->> +       return nr_cpu_ids;
->> +}
->> +
->>   /*
->>    * Update cpu_present_mask and paca(s) for a new cpu node.  The wrinkle
->>    * here is that a cpu device node may represent multiple logical cpus
->> @@ -293,10 +306,9 @@ static int pseries_add_processor(struct device_node *np)
->>    */
->>   static void pseries_remove_processor(struct device_node *np)
->>   {
->> -       unsigned int cpu;
->> +       unsigned int cpu, first_cpu;
->>          int len, nthreads, i;
->>          const __be32 *intserv;
->> -       u32 thread;
->>          intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->>          if (!intserv)
->> @@ -305,21 +317,23 @@ static void pseries_remove_processor(struct device_node *np)
->>          nthreads = len / sizeof(u32);
->>          cpu_maps_update_begin();
->> +
->> +       first_cpu = dlpar_first_cpu(intserv);
->> +       if (first_cpu == nr_cpu_ids) {
->> +               pr_warn("Could not find cpu to remove with physical id 0x%x\n",
->> +                       be32_to_cpu(intserv[0]));
->> +               goto unlock;
->> +       }
->> +
->>          for (i = 0; i < nthreads; i++) {
->> -               thread = be32_to_cpu(intserv[i]);
->> -               for_each_present_cpu(cpu) {
->> -                       if (get_hard_smp_processor_id(cpu) != thread)
->> -                               continue;
->> -                       BUG_ON(cpu_online(cpu));
->> -                       set_cpu_present(cpu, false);
->> -                       set_hard_smp_processor_id(cpu, -1);
->> -                       update_numa_cpu_lookup_table(cpu, -1);
->> -                       break;
->> -               }
->> -               if (cpu >= nr_cpu_ids)
->> -                       printk(KERN_WARNING "Could not find cpu to remove "
->> -                              "with physical id 0x%x\n", thread);
->> +               cpu = first_cpu + i;
->> +               BUG_ON(cpu_online(cpu));
->> +               set_cpu_present(cpu, false);
->> +               set_hard_smp_processor_id(cpu, -1);
->> +               update_numa_cpu_lookup_table(cpu, -1);
->>          }
->> +
->> +unlock:
->>          cpu_maps_update_done();
->>   }
-> 
-> 
-> okay, the code gives clarity on what you were thinking.
-> Yes, this should work.
-> 
-> However efficiency wise, I think our both implementations look similar.
-> 
+On Fri, 2026-12-18 at 11:38 +0200, Tudor Ambarus wrote:
+> > Arm FALL[0] only if low >=3D 0 and the zone is not polled
+> > (next.unpolled =3D !thermal_zone_is_polled(tz)). Store fall_low inside
+> > struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path i=
+n
+> > acpm_tmu_update_thresholds() keeps it synchronized with the programmed
+> > hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
+> > load unchanged.
+>
+> With the rollback gone (see my reply to the previous patch), I'd
+> update sensor->hw from next even when an IPC fails. The core has
+> already recorded the new window by then, and the IRQ filter should
+> compare against it: otherwise a failed set_interrupt_enable() after
+> FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
+> cooling that FALL[0] then reports gets dropped.
 
-I did wrote the remaining bits and after the comparison, i am leaning
-towards what you have in this patch. Let's go with your patch.
+Good point.
 
-Summary.
+I'll update rise_high, fall_low, and unpolled unconditionally under
+sensor->lock in acpm_tmu_update_thresholds() for v5.
 
-Aspect					my patch		srikar's approach
-Initial lookup				Find intserv[0]		Search for intserv[0]
-Subsequent lookup			Use first_cpu + i	Search from the previous match
-Assumes contiguous logical IDs		Yes			No
-Worst-case complexity			O(P + T)		O(P × T)
-Typical performance			O(P + T)		Approximately O(P + T) for ordered IDs
-Change in lookup semantics		Yes			No
+> > - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
+> >   restored the window 1 K below FALL[0], and user-space thresholds gave
+> >   12-16 TMU interrupts/s while the zone stayed at 44-46 =C2=B0C (1079 o=
+f
+> >   1090 were dropped FALL[0]), each costing one READ_TEMP.
+>
+> Correctness beats silence :). It's probably acceptable. An alternative
+> is to have a driver "soft poll". While unpolled with low >=3D 0, a delaye=
+d
+> worker calls thermal_zone_device_update() every P ms instead of arming
+> FALL[0]. Do you think it is worth it?
 
+I think keeping FALL[0] armed in this series is the better default:
 
-while there i noticed a few minor nits. Could you take care of those?
+- with a fixed soft poll, the TMU wakes every P ms for the entire time an
+  unpolled zone has low >=3D 0 even when temperatures are far from low
+  (on oriole, 250 ms polling keeps the TMU runtime-active ~25-40% of the
+   time due to the 100 ms autosuspend delay and cost ~24 mA in earlier
+   tests, while FALL[0] stays completely silent, resulting in 1 IRQ / 10 s,
+   99% suspended, when no cooler probe is hovering right at low).
 
-1. !intserv could probably consistent and return -EINVAL in pseries_add_processor.
-2. it can check for !nthreads too. Good to do. but not mandatory. like below?
-	if (!intserv || !nthreads)
-		return -EINVAL
+If hovering on user-space thresholds turns out to matter in practice, a
+follow-up patch could temporarily back off FALL[0] to slow polling only
+while a burst of dropped FALL[0] interrupts is actually happening,
+leaving the quiet case interrupt-driven.
 
-3. Please replace  printk(KERN_WARNING with pr_warn.
-4. Replace num_possible_cpus with nr_cpu_ids in dlpar_offline/online_cpu
-    (to be consistent) and both are same.
+I'd like to keep patch 7 simple with FALL[0] armed for v5.
+
+Cheers,
+Andre'
+
