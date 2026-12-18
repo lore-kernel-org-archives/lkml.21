@@ -1,77 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580030;
-	b=qGmYs6jAJJZSKjzOpWRCh2F+EJqpGY8+KzS1R4yfb4rUKQt02VM3q5wqetfXDoQoyyRJ
-	 8l9Ffs4dCRZxocBrxVcwRh40Z3iyEgHtEMn0OOMskdwPgDFtU1ggjt0NnUGnuawtuRM7X
-	 lt75xLw9mlEASvRbhlzSEtFtnu00845w5/koqNWrih323Rdm0M79UnnpV2jHTJ58pPgzN
-	 Kq0wJdL6JRKg2WBMVA9SvzAY5eCFXPwpPZUDBcEYsy0YTiG9GzFG7j8hd8LesrUlWY6uC
-	 A+8vkMJrF3vfSAxZDI06+jHQbe286H6LLHGQ+1Kzs7waiCBu8v2PJ7auXCaseyV7PrA==
+	t=1797580046;
+	b=xQglZ2Bgg5t8sFd9th3nAi18w7lcUKjEZiCZl1zld8vSInUy1t0nhyqvI6Q6UCmAvbBM
+	 LGyktvwxaB6bKYRPrdJ6R1aJPOrwvmLYcRIXliQBqN3dm3MLo0Q3wGiB8GLtlr3yyaMhy
+	 qvtIxoXE55M2Jt+GYsebQBMxHEHOF/jHkcGNJzk02ydaZdV6w+EITsYYZiptfO4m+WJWU
+	 xuRj4zbx16+p9IBJqOhCf41XVzZdszzw2BbSMp3yiZASbSDZv45+emxuAZqilOMIAs14n
+	 phbRgmGzgDakt/oLI3fhUTJlVs8WphA4aRs69mkU7vfgSq8aA/IkUEpl4UCdrxWi+ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580030;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
-	b=jez4EUY3FcdAUHNrEhZxjAXZFTZopx4d/L71RkRJ8skd3HEjyIlLCE1a8Uhvys4+y6KK
-	 wB3KepMzDrUqVb/mIMWEIJ3VYIyD/52364SxiBfaac/WU228Cs7BgQVEr3FjruDcXWo8F
-	 0SfTGl6KRqvwpoDaWV3pIyZ3ft6oLoU3SGl6vFpCCjZfWslzox81k766/Llj3xb37mDDU
-	 PyfFmXdi/dDcK0ZfgR+tDV/hKqYk43pUntINDZzz+5aVOuyl+PhQguL5Zz6RPV1ORxCqF
-	 RgB3n762xNAy8l/19FeZMj84lp/Ndg/y8TCkW5w99ryWBXMUBEmsK9Xw2jZTvULqmvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+	b=v/R7Any2yc94LqAzRWj+QuDKhA5tRSWmMBXetCZXiOrbRqXd3DrgBZ3eT/BfvPDhX2lc
+	 iKBnnfzIbYpX4lT3NZ+PyVxz5bvVRYXLjR3A6W4zd+9TSAERj9Monfzjog9pMMkFFKK2F
+	 wicxoLzHMrJK89V6UQEACWzNTwniS9KjfCCzEhklWs4PBVdykcUBFGMQNIzKf98Y05MTA
+	 iPPmbZb4l1WVdJuIYentUDmLsP9rIHV8htAA5r5Xk90dif39yHj50woIwH+Sbp9fk5OoW
+	 Ps3QFw0jzj+x8I7UU31SVvPq8nKdE93I4uLvUJWfKyiC8enl/Y5ViatPHPMMKp422NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="jmZX7/ol";
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b="jmZX7/ol";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E38E606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E38E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B95E606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B95E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 4D4EC21F88;
-	Fri, 18 Dec 2026 07:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
-	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
-	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
-	FCaT0HNOk22wAn710CTacy4tDAByZRw=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
-	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
-	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
-	FCaT0HNOk22wAn710CTacy4tDAByZRw=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC0241348F;
-	Fri, 18 Dec 2026 07:47:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id CGD0KfvkJGv3bwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Fri, 18 Dec 2026 07:47:07 +0000
-Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
-Date: Fri, 18 Dec 2026 08:47:07 +0100
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I7kOeggY
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1033416f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=I7kOeggYonS2vaIJJol4jAuMbu/a1XXKdKpnRKpfkjerCg6gwEHKREW1QTbbRa+IzP
+         rQt2rgPN4nGnqYuoNWtXnuXCfVmLztgC1k5Mdzmxg/rQFhtWErDkiV/vAr9hKIaqx6YV
+         I5TJY+wfm5MqOQs146XPyEB4lCwxlzt3q1fv8g/bsO1l87voHqleWOuj9rdW4w4v8Rtd
+         /5eAeM/gxLvn4uvMpGwAB5kJ7FaQj4aB7bafaPkK7ECwmMbZy4cm76GwkqqhvFw6yQF9
+         OJV3UeDZmXkf+8VyMkwTyta6Zv38RLv2jgtgjno7ygmq4xWwbQQsQYL5Xc6V8iLl0rOz
+         6+pg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=keghJp8fxtTII/kp/wug2Bv20BklfSVrOdHPokAUdn7VFQzqRxUCUiSXObxWeI3Lv1
+         5xaOTIB9Kkgs5JO9vbBmubf8K6VtvSCu0YYe98TNIW8KCPWSnVnXNRTnodToEGQKQy/y
+         W5zf6NCYcSnZS1j+4jZl78uKq/p6nSg1FHIvNRWMkstrq4YA+zrMWNbDnScA6QL9PhYY
+         WUAoXhD1XNlb5H1JRsPz+0A9NUoE3ccqk0etU1FvTFIJo56C3lRncjWWD+hHUWoUBJc2
+         WoVlrsHUvoAVJ345EnCm+7Vc6CwsOLB6WBoMxUR0q4Ot8emqUntr47+12t38q4Wa2EhA
+         Wf7g==
+X-Forwarded-Encrypted: i=1; AL+hErFjS2hCEDDGo86J/vwbyeOd9DJyd/Vs9GvX2ZE1rkG0zAMxmm2FsekZ6761LjrOsbE2mGSsEPMkWqA2Kws=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHztzC8DexySDe8JkQmqw+VzGEJBRIpN2lVLLF4F5qWWEntgUhJ
+	nmjmHpz+9xnNG955hlMVM1pwPhUoQxDynvZGESO58lexc480On79Qy7bKcyAEw5IH3k=
+X-Gm-Gg: AZFdTZdlb24mZlX8ZkvuADtv/lM70CEcDCCvw1nXUJkHgNzZflJ8Sr0S5OIySJ1l6xR
+	Z6Ps/VULn7kxixc7stfAvFHbKDg7BDRWaDrJ181g9O58AWAXul29t+6a6bw40zlxFLEHQRp8BYt
+	qEs9Wl6eOGg3s4S/FKT3taZ50ef8ROZAULvxQY+bW7qzQqkOEgT6du1MEKW0KoXXXi+q7yonult
+	jlcJN8f1qSetx/63Vlt3qDvJF0m3unl7dtHMs5vWr/m1exRSVVkJhvVWhyOJgG/aI4VFvMCtRXO
+	dOZT51UT3zT6T8Tzr13KhEbEWpzwLibuhX9XFKDOi+kvyOqoLyygialfWtdQn2PggsgXnqtXoMq
+	nUITBELgLBdqa8yf+GWnGnQlW//+uCs89EKHN+JxE2ZlnSiYKh5fTUSJAqzlttIghmSEeksI9hO
+	yO15eqQ/zIpBMECCb25s9eWJqxgR8lvgOqFAEGQybAXiqlKL+595+5au3efeFVvgaxSHeQvqV+g
+	iGa3TvPlbbIF0/d58+LM/VQbInNHHJyF9MDF9+LwhbKnQYemgL398H7V9oukvDKTq1+ChD2hW6y
+	AnbSax8KTi9CDrt8Eh6uI0XUxio6pHWWqP0yo78HFj4irj+yMKEhVPX9zouu
+X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+Date: Fri, 18 Dec 2026 09:47:22 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,149 +93,63 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
- linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, oleksandr_tyshchenko@epam.com
-Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
+Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
 Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------PjOFq9CgGqKUKEyxLLEIUI0y"
-X-Spamd-Result: default: False [-9.86 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	NEURAL_SPAM_LONG(3.43)[0.979];
-	BAYES_HAM(-3.00)[100.00%];
-	SIGNED_PGP(-2.00)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	NEURAL_HAM_SHORT(-0.20)[-0.998];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	FREEMAIL_TO(0.00)[163.com,kernel.org,armlinux.org.uk,oracle.com,redhat.com,alien8.de,linux.intel.com,zytor.com,epam.com];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	RCVD_TLS_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	HAS_ATTACHMENT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
-X-Spam-Score: -9.86
-X-Spam-Flag: NO
-X-Spam-Level: 
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------PjOFq9CgGqKUKEyxLLEIUI0y
-Content-Type: multipart/mixed; boundary="------------czCct6Q8ugltWh45qwwJNAO4";
- protected-headers="v1"; hp="clear"
-Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
-Date: Fri, 18 Dec 2026 08:47:07 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
- linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, oleksandr_tyshchenko@epam.com
-Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
 
---------------czCct6Q8ugltWh45qwwJNAO4
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
+> hysteresis, and unused slots 0 K so their falling comparators do not
+> wrap to the highest code. The thermal core has no callback for a
+> changed hysteresis, so a new hysteresis of the hot trip takes effect
+> the next time the thresholds are programmed.
 
-T24gMTcuMTEuMjYgMDk6NDMsIEhhb3hpYW5nIExpIHdyb3RlOg0KPiBGb3IgeDg2IFBWIGd1
-ZXN0cywgYXJjaF9nbnR0YWJfaW5pdCgpIGFsbG9jYXRlcyB2aXJ0dWFsIGFkZHJlc3MgYXJl
-YXMNCj4gYW5kIFBURSBwb2ludGVyIGFycmF5cyBmb3IgdGhlIHNoYXJlZCBhbmQgc3RhdHVz
-IGZyYW1lcy4gVGhlc2UNCj4gcmVzb3VyY2VzIGFyZSBub3QgcmVsZWFzZWQgaWYgdGhlIHN1
-YnNlcXVlbnQgZ250dGFiX3NldHVwKCkgY2FsbCBmYWlscy4NCj4gDQo+IEFkZCBhcmNoX2du
-dHRhYl9mcmVlKCkgYW5kIGNhbGwgaXQgb24gdGhpcyBmYWlsdXJlIHBhdGggYmVmb3JlIHRo
-ZQ0KPiBleGlzdGluZyBjbGVhbnVwLiBQcm92aWRlIGFuIGVtcHR5IGltcGxlbWVudGF0aW9u
-IGZvciBBUk0sIHdoaWNoDQo+IGlzIGFsc28gdXNlZCBieSBBUk02NC4NCj4gDQo+IEZpeGVz
-OiAxNjJlMzcxNzEyNzYgKCJ4ODYveGVuOiBzYWZlbHkgbWFwIGFuZCB1bm1hcCBncmFudCBm
-cmFtZXMgd2hlbiBpbiBhdG9taWMgY29udGV4dCIpDQo+IFNpZ25lZC1vZmYtYnk6IEhhb3hp
-YW5nIExpIDxoYW94aWFuZ19saTIwMjRAMTYzLmNvbT4NClJldmlld2VkLWJ5OiBKdWVyZ2Vu
-IEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
+The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
+THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
+could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
+inside the operating range. That's harmless today (INTEN bit 7 is clear,
+and pending doesn't latch for disabled sources), but parking it like
+slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
+same rule, and would matter if bit 7 is ever set for THERM_TRIP.
 
---------------czCct6Q8ugltWh45qwwJNAO4--
+cut
 
---------------PjOFq9CgGqKUKEyxLLEIUI0y
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
+> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
 
------BEGIN PGP SIGNATURE-----
+I wouldn't do the rollback:
+1/ thermal_zone_set_trips returns void, the core does it at best effort.
+There's no other driver doing a rollback.
+2/ the core has already recorded the new window when .set_trips() fails,
+so rolling back to the old one doesn't match the core either. If a
+recovery is needed then it is better suited in the thermal core.
+3/ firmware IPC failures are exceptional, I doubt retrying would fix
+anything.
+4/ it is unrelated to the storm, the threshold/inten path was already
+partial on IPC failure before this series
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsk5PsFAwAAAAAACgkQsN6d1ii/Ey+U
-Fgf/d1XZgN8xiqBdwF3R2b2s1nY4PfMDv3/T9excIxczJH6h/soCE7J1lAG6PzPEodTCfxqewaXY
-qU07tQaBIkGJCG7Ku9FDpKSRyh7NXRohkdyks4FdJfXk/Hl3P0BC+liWWlbrMxxMH2R+Nk1MSicp
-T0ey4acPz+8oncFAGeIGZyzVgUQkPsuUk3rr5sLHAMNdzxYsPw9TMzT6Zu+V0/Kd06yhUkTKWFoS
-nKipUIh4h17mYzgRXabwA7MVJzfbsA0E0KOX5/Z/KQFfl/+8Iyx+ie6Dhx91KnrpZ62GEZEsqM06
-ZGBKESRBHGXFxKSb0HeSuEyhB8QE1gFK15bqN0zOLg==
-=j7IF
------END PGP SIGNATURE-----
+I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
+threshold/hysteresis copies, and keep the v3 error handling
 
---------------PjOFq9CgGqKUKEyxLLEIUI0y--
+Cheers,
+ta
