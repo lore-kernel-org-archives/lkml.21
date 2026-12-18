@@ -1,51 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797617694;
-	b=CaFX1Nav5SgU2YEj0DcQwpGvoQIjrjkYtIfTDjgqg/AqPHe3Cue4zyJkjyGLh5ZVuaLW
-	 3myd84retTt1SCcsuelvlV+0OAhc3/I6SzDBF0x5zoqWEZlAKxexZacHy/rIwgNwilt9H
-	 RGIs3PV6HrcYNwNlmjJsqhazYz+QKlu1Gt7QsrZZRn22CafSgK63oFMQoPUXXoXSGvb3A
-	 57dWRKxamWfijSUxladdXL/2NN02HL/DLCLMOQHeUlnjD6v4N7+i/5s5pewjFcana7iLj
-	 5wQu6ytdhiyU1cZCXVmmQuMoOS1114nDdioEZDVWC3EjXWhRfYOL3rhJrjM6hIYHM2A==
+	b=zzxjdaL0nuzTbfHF8l3QIfwmwsx2bKjYrV9/s04FPqluXvs4/Hc7hdT9BFWjS0bKuQkc
+	 9kft0sIFIIUOiDblVFoHCx422CxxCwMxDNPOZww8Sgdi0uC2fwpeizjirO9odJN38QOe/
+	 5orkjErFz4vBrqEuKMox9NtlrCQuTeFKgSJP3nx+yvTJj4AlT9eMEVa98A8QlBpWmAjGv
+	 ArCuD1UyYXlJPld1stUmMeZZ+1TIVgRL02KjFhz2iY8Tn7wCY1hh1TymzZZjCDq5pCswt
+	 ogHiKQKaxTcmKYhlM/uIUvFcSSrZjtvk5kxz5XPQmRm/qsfYsfT8qoULgejDd+UDU5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797617694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=sqnor/r/XpRsTHgHPWtlop0igk3JiIOZNYpr+gA4B/c=;
-	b=fB1EDyBqyC/aoKQ4Uds0zdDylJ/cLWVpA4kcQ7e3zzKOkjXcl3VjaEI756Lur0D5yYID
-	 RtwukdYK26U5gItxRG90ZK1D+iOOstChBAjy2Yh38NTLAr4SFABhxIR7sNyiy8+oka79X
-	 vCocJWq7cJOZVIwVsQpTXXKNGqJRBpCT4ojeJOWLVUPFu0hNAkUn4S7CzsINyPnMEPiMU
-	 Mqyv5xGe6mAioxs6dWjg4jsFP2ldAYWh9VeNNSTkW5MAWUDpaJYXXFnjeh694Ywaz1ZsD
-	 7UYT8DmOfhNCuNg1bJczepCVUAsXPd9izlai8DiJL/FjM8XW1T2hbDwx9Tae9f6yvcQ==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dpLDq0qaACdWmTMD6yXLfTmO5mU8h1WpMGD+bDo/b2c=;
+	b=yOzz2onUNn3Oo2OFBTrXU1WV5k35xQC5SaZUbR0dWEf7fwEmR57pcQkf9L56wCx5sCcv
+	 loRGeDWVuj8r3K6AUwSFDKgW4EUKixnKe7sEjD33sUVXjz+0ar03amTzCV+1huX/TMI1v
+	 sxpEx3Plr1Mshmh8D/Srt9gVSlLlNJkKwKsGS6Xi81AjwTqD3M2PJexyz9FBXP14I61Qe
+	 6s31CVGpWSJ8rAzVNchg3txJQ9++Nz2YgeCCOdyFf/2ita7ljcX+wzORVuohjOAqG+HQt
+	 aVfdp8gyr16H6uczfGRUveoyUSgFMiaOkdvFeHehMPigQo4HBhF+5JtU6/CdqQr97pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsPIzHX0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A839606A32E;
-	Fri, 18 Dec 2026 18:14:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsPIzHX0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D511F000DB;
-	Fri, 18 Dec 2026 18:14:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617693;
-	bh=sqnor/r/XpRsTHgHPWtlop0igk3JiIOZNYpr+gA4B/c=;
-	h=Date:From:To:Cc:Subject;
-	b=nsPIzHX0SC2J3Q4CFlRRae709YPhLoeyTMbakW8sdBMjFAamE4HtklhFZMGL8p0kK
-	 VixtPiwqm8JraNRh/lmssYcaXfHtDG0nfuyd8MMcZJDJRbV4sklaBpohgKAhrxYIwP
-	 O+tkyQuLGxGYYzN2F++stfzluScZkIa0+MgLY0hpNAToKDpd6gtDKcSJkzdlmYFt5Q
-	 uMgMnsFuDiXVIYgVZksD5A+Y+y4fCYYd/trSTgrGNHvPdtwQHLduAa28nmAZ8pFcCx
-	 6vYYAnUnF7KesPJT0y6VbeSwObkEw28cXtoTxz3fPVKOZs6IArmwaEsYB9n5PcyL+3
-	 xOFWQBs7twj3A==
-Date: Fri, 18 Dec 2026 10:14:53 -0800
-From: Kees Cook <kees@kernel.org>
-To: Erhard Furtner <erhard_f@mailbox.org>
-Cc: Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org,
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] kunit/fortify: Fix the known sizes test on big-endian
-Message-ID: <20261217103148.2607681-1-kees@kernel.org>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90A5C606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A5C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EC33A1476;
+	Fri, 18 Dec 2026 10:14:39 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8755C3F628;
+	Fri, 18 Dec 2026 10:14:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797617682; bh=MyVD6wWbAVblpOmMCVJPUPSSzwDXi10S6Tl+LeQbAJ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Dff5z/AqloCwNAoM7tkBJKCoskWJRp1b19gnz2KXHyWVckIaA2t3ueoiUa9fsRA3f
+	 umz99GIHxjrJRmX3QRPDhg9S0LEFb04F8OXTJKcsxmXxCPkQHZcTzdTE47h2ZiDg4i
+	 zi0nIXKZNDg2S9UYprt1/7DrOx6Susf2iyrHqzus=
+Date: Fri, 18 Dec 2026 18:14:37 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
+	linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
+	Steven Price <steven.price@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <ayV4DSrCOVzC3G-n@arm.com>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <sashiko-outbox-248492@kernel.org>
+ <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,57 +68,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
 
-fortify_test_known_sizes() always fails on big-endian with GCC 10 and
-later, because __compiletime_strlen(stack) is SIZE_MAX instead of 5.
-There, GCC finds a byte of an initialized array at compile time only if
-fewer than 64 bytes follow it, so __builtin_constant_p() is false for
-the first byte of this 80-byte array. Fortify still checks strings in
-such arrays at run time.
+(replying to sashiko is annoying because it drops linux-arm-kernel and
+other recipients, then my filters move this into different mailboxes; we
+might as well get sashiko subscribed to linux-arm-kernel since these
+messages are cross-posted to other lists anyway)
 
-Reduce the array to 64 bytes, the largest size that works.
+On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
+> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
+> >> +/*
+> >> + * rmm_activate - Activate the RMM if it is usable.
+> >> + *
+> >> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> >> + * ACTIVE).
+> >> + */
+> >> +int rmm_activate(void)
+> >> +{
+> >> +	int ret;
+> >> +
+> >> +	guard(mutex)(&rmm_mutex);
+> >> +
+> >> +	if (!READ_ONCE(rmm_ready_for_activation))
+> >> +		return -ENXIO;
+> >> +	if (READ_ONCE(arm64_rmi_is_available))
+> >> +		return 0;
+> >> +	if (READ_ONCE(arm64_rmm_active))
+> >> +		return -ENXIO;
+> >> +	ret = rmm_do_activate();
+> >> +	if (ret)
+> >> +		rmm_ready_for_activation = false;
+> >> +	return ret;
+> >> +}
+> >> +EXPORT_SYMBOL_GPL(rmm_activate);
+> >
+> > [Severity: High]
+> > Can rmm_activate() bypass the kexec and kdump guard when an image is
+> > preloaded before RMM activation?
+> 
+>  We expect the users, KVM to activate at boot. On arm64,
+> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
+> be built as a module and can be used without KVM. Anyways, I can
+> make this safe by using something like a refcount on RMM activation
+> "blockers"
 
-Tested under QEMU on 32-bit PowerPC with GCC 14.2 and on s390 with
-GCC 13.3: the test fails without this change, and passes with it.
+Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
+similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
+combine it with the boot-time probe so that we don't block kexec on a
+host without an RMM and save it to a ro-after-init flag. kexec,
+hibernation and rmm_activate() would all check this flag. It is fixed
+before user space starts. Interestingly, TDX goes the other way, it
+requires "nohibernate" on the command line before activating it.
 
-Diagnosed and fixed with an LLM's help.
+For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
+actually needed without kvm-arm.mode=rmm, we can make sure proper
+tear-down of delegated pages and RMM deactivation is possible. At that
+point we can also reduce the restrictions on kexec.
 
-Reported-by: Erhard Furtner <erhard_f@mailbox.org>
-Closes: https://lore.kernel.org/all/f45fd960-335c-4761-9590-ff8eccb62e9a@mailbox.org/
-Fixes: 416cf1f4d91bf ("kunit/fortify: Expand testing of __compiletime_strlen()")
-Signed-off-by: Kees Cook <kees@kernel.org>
----
-For whoever wants to look at GCC's side, this is enough:
+My proposal was deferred activation thinking it's the easiest but the
+actual problem to address was blocking kexec and hibernate simply
+because the firmware advertises the RMM even if no-one was using it.
 
-  void g(int, unsigned long);
-  void f(void)
-  {
-	char s[65] = "Test!";
-	g(__builtin_constant_p(s[0]), __builtin_strlen(s));
-  }
-
-At -O2, the first argument is 0 on big-endian, and 1 on little-endian or
-with s[64]. vn_reference_lookup_3() only encodes 64 bytes of the string.
-
- lib/tests/fortify_kunit.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/lib/tests/fortify_kunit.c b/lib/tests/fortify_kunit.c
-index 413cdbf3dc0da..c9a9a08f79844 100644
---- a/lib/tests/fortify_kunit.c
-+++ b/lib/tests/fortify_kunit.c
-@@ -84,7 +84,11 @@ void fortify_add_kunit_error(int write)
- 
- static void fortify_test_known_sizes(struct kunit *test)
- {
--	char stack[80] = "Test!";
-+	/*
-+	 * On big-endian, GCC 10 and later can't find the string's length
-+	 * at compile time if the array is larger than 64 bytes.
-+	 */
-+	char stack[64] = "Test!";
- 
- 	KUNIT_EXPECT_FALSE(test, __is_constexpr(__builtin_strlen(stack)));
- 	KUNIT_EXPECT_EQ(test, __compiletime_strlen(stack), 5);
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+Catalin
