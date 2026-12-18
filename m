@@ -1,58 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583436;
-	b=mE/1mffDpfMOBLpxwm46JckywJywwn1UnJHqSYs9bZH8ks09MRDeSt/jvyr0YAMZANlK
-	 moq2zDwGsYsRFBkri5lCul6tjT/AtlieDT3Yx7lODDlQIz095E7+G66FdVAv8R/CKPDca
-	 OmOq3wGSOvRt178IQ/dqxKj1Z7MUHd//YfJcHGOnFKZM1YO7G7SPkocCs/K8zEH2RiOsR
-	 +Keh3eI5e3NyOY1S496HY+Z9PwJ8B9mythmdUKl29Gkq2jUxzUHOI1uF8BdYBskZ8jS1g
-	 wdApJO2R3IWDuUxk3RwbaOFeStnY4xBhtwdDa37zmdl4LFc5PLXp7YUykPfMlFIPGjg==
+	b=fwmGWigG3Qf7O+XcRmEQ5eKKS9ta3+EKLncUqeGFjHhA4kE3twGjPTnl2jIkdNYZ+W/S
+	 HwQInWhVLt0he/sagv0Hcyfi8ugVl8JOLV0LyfOR0zxSutNq+F7XH+9LcpUYEU+zyp/uR
+	 1skwYc8KnEWbUFDy+0VcldLSCEI8dg4363Fm1htpanciRfA61+JnTeiELQM5VGReb/Hif
+	 pgua1cQme4H1FNyaRfp4Oam/V0GJiAqp0WrLVAjVC1aY11QXJrwFqa/rGNazJXbBtrduL
+	 vruSDn6AmetH9k1mSdf7yMtCIIB8shf6i1e+57of/3MOGzkXgrN8/iM3XHHjbMzg2fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OdXt+Ez0uFNxKvS/DOXfGQecrtAeELmZElJyMpNjZyM=;
-	b=XjfcI5em9rRWCzK52vhZ3vmrAUBraOBOE7SzNQGqfk8j0CNqunsPk2F6sd3F+8c4tfCO
-	 pi2n2+pikdQhonEHQN3AbfdhVuYXKCyrG03dm4lNCRfiL4dS+tXhmsstz1jdKxqHzq6GH
-	 f8ZZ1iah3YX3c/USA/AzAXpHZ/gIeIu1vFYh06mVW9wVaDKQ7H0m25syzk2Us8SPbRmPR
-	 9/5yz8kJfPJ8LH/w77uGPCzIQzWXa8d4yRyxYgzWhVoj1f3GLTbCQm4xhXayafluYgxRP
-	 kLjFReSFncYJR39suBVYPDn7mo9arBC+/fvbQW2RyJQhLvxgBoHQd3yYtEwZXSrSkeQ==
+	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
+	b=XKqh1MJ/gF3ATTjddMmKG/3WnOhukW9BIX4c6FoKX+IjHKUq3lR6LfqN9cpoChwVJceV
+	 dS3X2lsdvfwMUQMKmMC6X3xb0CTyl7mBkj0KjAe9Z3EDr5zhS7UZJM77IS2xaQ+7OweDx
+	 5WHKpA/DK6Ov88ozfyXr8rj2XPfyqjASPLSqpDi2gUGE+hlLO8HO3UAt0SEugOtBbgeSZ
+	 6Arz9jqKtlfWIshFSCT4bhdW/Sit0syYAK3MIEwAMMjAt6LjIIGt6g48ViBkZlSgICU1j
+	 yPPi7P5cgkTHPAZrYKINMZCfJMaYlbClKh4sqpYzx5kq+VOzd7INfq3KNVYKgrTngdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EPgyr/Kh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2310C606A331;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53387606A33D;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPgyr/Kh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9F01F000DD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFB61F000DC;
 	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797583436;
-	bh=OdXt+Ez0uFNxKvS/DOXfGQecrtAeELmZElJyMpNjZyM=;
+	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EPgyr/Kh8OxXimDLyQaAaG0aQfTvIJaPGIKCBGFTUYbchIkVHQnuMIyyGBi9NBoQ3
-	 ZwJDRcmAvlK4UGHRVyZPs1GoQFqIECFavHsYe5sw0piP2Z8eVgT3hCZWN5l30HV/jQ
-	 +hffRFnborGNE/TpbC3rlKyTyTcODEaxHNL2sXxTgSxgYAEhQvLvuK71B/l0mI5/YR
-	 ysoAgrkaACRzH+eF1BiDSN7kZ33UFSLuRfYs5l8WztgnYtGl+s8nAdRnk5D0EtK6yS
-	 wl5QERC04yPQ+7YQ9fk2pqwQcuDEs3OAnfgvRzMRlZOIBcUfWmdgh40vpB/ykTxZpt
-	 T0Z+EaapmQPZA==
+	b=BY0wbFZvcKnjyho2nuQEf1PI0wBwkLGKbjFQJcGKF199lGWrYZtBZu8vmn/XtcXcD
+	 5It2ddNxukTG4VFdS4vLtib0brGavI99MerIDQvIfIfw+eY/UqD0Zq6n8sd5FJJbsQ
+	 zd9D78u2DTOFl9dbHZ6o41V96AHWyaHtooW9nbTd83BeYPdvioF6v0NvCIenQa8p5W
+	 dP82YBw5mxCmuDVpcd6dNEPvT/fqSXAvZsyvuSmfbrYzlrzgHTEGZxCJfFrB4BPlI4
+	 wEFBWcX75zDmGULLJLonGDmY3Mdjnn8irnQSzK9E8hw4pNzQA6WKSnoiuzC0vzgoVq
+	 fRrQN8W/ywlCA==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	Rob Herring <robh@kernel.org>, linux-kernel@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	phone-devel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Add
- MT6983
-Message-ID: <20261218-interesting-woodlouse-of-sunshine-bfdc7f@quoll>
-References: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
- <20261213-aries-wdt-v2-1-8c7bb9d40275@yahoo.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Radu Rendec <radu@rendec.net>, Georgi Djakov <djakov@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Zhang Rui <rui.zhang@intel.com>, linux-crypto@vger.kernel.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Rob Herring <robh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Will Deacon <will@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Robert Marko <robimarko@gmail.com>, Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lukasz Luba <lukasz.luba@arm.com>, linux-usb@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-mmc@vger.kernel.org, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amit Kucheria <amitk@kernel.org>, linux-phy@lists.infradead.org, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Manivannan Sadhasivam <mani@kernel.org>, Frank Li <Frank.Li@kernel.org>, iommu@lists.linux.dev
+Subject: Re: [PATCH v2 11/22] dt-bindings: soc: qcom,aoss-qmp: document the
+ Camano Always-On Subsystem side channel
+Message-ID: <20261218-noisy-invincible-pelican-cedcbb@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,21 +76,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-wdt-v2-1-8c7bb9d40275@yahoo.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
 
 
-On Sun, 13 Dec 2026 22:20:27 +0530, Venkat Yadlapati wrote:
-> Add a compatible for the watchdog of the MT6983 (Dimensity 9000). Like
-> the one of the MT6895, it is not declared compatible with the MT6589
-> one, whose TOPRGU reset layout it is not known to share.
+On Mon, 14 Dec 2026 11:06:29 +0000, Aditya Choudhury wrote:
+> Document the Always-On Subsystem side channel on the Camano SoC.
 > 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
+>  Documentation/devicetree/bindings/soc/qcom/qcom,aoss-qmp.yaml | 1 +
 >  1 file changed, 1 insertion(+)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
