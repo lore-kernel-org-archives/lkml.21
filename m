@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797601683;
-	b=mrDQqoW7JGWe1ipKG0al0oF7mTnlw0PSmDGMOV2XLFb9i/azs+ywaNWsrMFn4D+shPXc
-	 M+Kx1krqv8S5WRXxODSV6IdH2lNvnrNzntFkF9m+UvEyqKmVz/51keNSICjLgqp2HK/m9
-	 eIu1gxS/OCT9zRcsTTBwUXAINxmgItJYry6iFoASf7taaNUhhg21qMxWyKpdUWD2ymz+b
-	 tnv4SsZ+i0f7zDEAFB93b/kTUS12R6QiGYQZTD2XHnrUhsfVqhpX2OzRNA1b0oDpbIzce
-	 dnm5tP3QYTwGHMv5qnl0dqYukBuj82tRHKWjgrW76QqvCHms/sBdCC15z/0uMCbsJqw==
+	t=1797601680;
+	b=3TJJDRWBaZb9lEqruymtx34AWA5FqLHZuiuVAkhvHRyK3eB+3lGMNZMa8BakTJGEpygZ
+	 azNZbgcuq3yVAwXYmtXOAydRZoN8jPyl703xe/DbGjZqCp4anK3RRw/iU7J4kFYzt1V7H
+	 40ASNE3GnZoRYtKdgMnZb7ns98YhMAS2L6OXC1x3yvpvAc0DeihO255LhyCB/cf8yC28b
+	 6i921u77HwUGodYzdSF6FAJuGrMXWjdFUURKxrLaJRgCLbwpCM8J4XxeGDxuX3AMRY2ns
+	 UR7wx3c3OZMl2xGhyWSJ2IBDaoK+bMsAoi3rlnTSYQ14afIlkNd5t+J64ZUVmnHpi8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601680;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
-	b=qcDSdi/ozuQTO4aPOWDR6jvujLs/1uD6C6kap2B51Nzxw6dJ8amT/vGltZOw1AALinWb
-	 eFK5goeg/ptt9kD8LRjw6B7yoiQnsclL6U5LkAtzUsIdOkPCmbqwKJ8KyxElnagdT4S41
-	 V/A631AZt6UMkloiC8ol0kSttfg5QZR6megLdxX6gYZHUOi6xFjP8FWgxrE7c0hQ3anpD
-	 HIf5onbJOmNZ9BazXug44sVCDp0xtjFEDbrckQj9uo/YXbA0VQ3GHFgkTbZ2GrldQBB+c
-	 /fcqh2P/oxTl+KDV69KtYstmxJw9TwORlDjzw1mKVx/xqFw/L/87bypdpK4Yg+dIWkw==
+	bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
+	b=y3t7utWQu1Y7zeGvG9Qt3FiMQBHrZg5YE+iHdOIjVKZUkDXS90GpRX/bhcC239o5OF4Z
+	 ajmwIIV1LQ0scwYYlXF4K5lrPwecyH84nxybXHSTsFLsTfHTulTDStYqfLebfthy7aX3a
+	 EHDUSPYGzuwn+UnGOYEBbd826uzT4luyR9KLfbEBasDVWlcVLLxzdHiQxO7K6HwwUS6rc
+	 xaQnTF/rWJ5GTBfYQh3utiu6akcapFI+Z9R05AUolPy7p9Nu/q6f+JPD2sE1lpYYSa/wx
+	 v9X0e6rc+ofZiImB6SXPO7WknoIEEo+k8EoGOSNW31hfeST/L1iq9rACDv39uyL/1QA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCXl5FCP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9HdJwu8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F7B60A2620;
-	Fri, 18 Dec 2026 13:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0B6606A337;
+	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCXl5FCP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9HdJwu8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601683;
-	b=3jZoGb7Rt8wEurUZoqXnbLGA2JiN4vLGDNxlr1r5hMgj4s81YZTAhh8icNyIDw7hQf6Y
-	 5qcQ09V05atowYFV7KIcysQwsgG3yKws2WzMzfKu3xbv9N8neo53Xe0h+HK6ZLnWpEWby
-	 O2RE1V2dGqqHV/rbr7KcG8ZDLGXcRX6qnaNPb+z9vEUxGmoaM+zB0AkplsQE7c7+bFTje
-	 57cPo7GJNEOeUfUhuqw5693g5a6C+K1elZmh3ZOM2GhjDb075/lQYlN/QWUmMiFqTIrab
-	 pnp8YKkRxkY0M7t4o2sNKkBdFLTwFPYE0NHaHx8FSvK9oBsGRfK1OB8htXoPTm7Roag==
+	t=1797601680;
+	b=JjBfbJalLBnRyqc5yX6+Sc/JfWJtiF4YNLxHr9KafBSw37X4WGs7UxKTAom6FgmNRAL2
+	 xUGOYC/j/mNeIFLa6/ndO4Wqhzn4NV9hixrwHO2C7NjkOZuEWfQDAyTe9JeIJKZnH+x27
+	 8rOsem48lncgH5rp0i3lsoJyJ+Lkb8Y8YGaD0py3TqH4+TanZJT0Joyyxid8dZLx04WZT
+	 4VRCqdjEgINYFZDap6/jLtQMfTO70PHzckiWe598g44HloGhG380awi1Dkr/DFNYX6zsz
+	 EcH9tJ+X0TWZYPjS1FxklxDHPTlPOYqYHzJfFbrmRsH/4Ejf51M49eJeBRlE4WfETrA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601683;
+	c=relaxed/relaxed; t=1797601680;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
-	b=ni+D0gtHMDA4KOwVFrcZQ0aPCAdknzSCbD3LdIac94rx5IeDUTw8/nVa+68MgvLpVbEY
-	 yaGfNa9EjmnDC8AKnjbZhnNhvNAzfnDrXK5LVS7+W3EBqkgdoMYuIV8jilCxwab2qN8/o
-	 dPffcJ0R/kGOgFAaIdvNcasvkcdvvzNk0MA+LLtB1NGbQjDAQ+6rNKZMVAVDlcIjYG2NH
-	 jQNdl3e7YndHOSIHDx9nB5c2kc9v+0WbPGSr/D8Dh4/m3kie9W1Fcb1wagy2RSpeUs+ma
-	 Dv3v6qcsFtktlifYT22E4UfZoJ4HBRaZzGqWQh2LzxqmqgJsEgqsjryvJ79hlQFsLRg==
+	bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
+	b=cHstI31xoUN3vXBqcSgjNWrS0wn95Z1h6RhSjPcr7FjKokS+SSQxHNIZKtpTFaBhZMUN
+	 gYwE7FV4EMqtnFX4QMkeQnX4Sd789/Uyp2mglZjNIyJGYemd+Rxl4E5+SjLuq849gzMi0
+	 eRYe88tentJrNFpkjWWCEX+F0FuTLqdFpgiNBdHROdXkHFO0UiiKnXjv3sbaRrME8vxr+
+	 8DBtua0F/QeTV7PjaPxBw2FZajMdS3uMgomwCK7rnp4WZjI0NFbCN9WzaE9vrBujMTRDb
+	 0RmKfSJHmiItFSmMMFmK7NU6x9Rf1x/0jgqcU6wTRnLkIbykLqHQVFjya9qcAfm6M9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0C5F11F00AFB;
-	Fri, 18 Dec 2026 13:48:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBC341F000E8;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601683;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
+	s=k20260515; t=1797601680;
+	bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dCXl5FCPSQQmvgpfS20EI/jYDKvy5PyMa/ipgbc5Sn2rZbHUGy28thUnSzm+3k8ii
-	 Gpz9Ob35AMizsm6AHi9tqxz3aF1rIweHpUrz+08UY3NBI1szl28XhZPHX68qzpWmrQ
-	 xis14708eLqRB7parSIVS3+MP0VEqaSo2Pt75Fg2pv5sJw41qLGzjPckdfz81ejCEp
-	 BuvPk6hnFoY95esMXGAPfs8a2smqIvn786eKg1o2NkDAtxOfG1fzk4Uj86OjOCQ6bK
-	 aXDR4eoKX272eyQhwx6lKnvV4+xAqzWMcwXd55mjd6+/DONrpwwaKK1nl0XSBZlOyl
-	 z53u7zlqRA6xA==
+	b=U9HdJwu8MtKD4+LbJuMGRK66mr9YsBUiH7LI4on2itsIzYJYadZQhX7lG8KdIBH3s
+	 KGTIT2qgSxPZc4QTBWKMk1SZapPaK9nQt+FbzuzGsSgoNC6zi9VI/mNKWqvWNkIN1U
+	 +hVu7xTTUrnw2zlOcy3UHF1A/CnZva5+UpEduqiRjlrvNMQCFilDcxDmUxjNsN6IKx
+	 gfxF/wdcdieUzVHOt2YvP9I7EvvxXHOCXNhFKjD3Mr8n2lgbbppdEp9QFpBzG+MuuY
+	 yt+DglZGc9XZ14M5qmxnU3i6CobAIpAX//kaeRFLBYZO9hKgJ6KWSBtUFo2sxmd1SO
+	 7PgY0v7dNQMUg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C1D95533A;
-	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4B4CD55317;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:48:06 +0000
-Subject: [PATCH 15/20] drm/meson: add video AFBC block
+Date: Fri, 18 Dec 2026 13:47:56 +0000
+Subject: [PATCH 05/20] arm64: dts: amlogic: add RDMA interrupt to VPU nodes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-15-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -98,11 +98,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=6366;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=2005;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=II0emWBLyT8siZXEShAjtyx+xC1wFPe9YbGGpt8+fW0=;
- b=69u7slsIqFiJV+bxrOaK36gTp1EZzaASuObfMMdrQoV5BvlXuXKpwabxIiCEjlUzC74jgZyeJ
- ENBqdnR4kOmC+Yos+VtddNuGXLzEC0WfUcDpwuFYZrz9FXFdFpjXq3h
+ bh=hIOBSOnOHs8ehMI1+3cqoU0ObDAPosobUKHOUHr+KTE=;
+ b=3yZX5WkoQ0hvo2HsKj5YilkiBO+8NqJyVrzzrbISAmsyFV8UORL+azn3h4KiDsPAZa+mo3IR2
+ ENO5OcKxl3YDLELW0xlvagHATLCgVNPCkGG2ajNm5s5PJ+xS71F+d65
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -113,202 +113,50 @@ Content-Transfer-Encoding: 7bit
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-Introduce the video AFBC decoder block.
+The Amlogic VPU has a Register DMA (RDMA) that can automatically replay
+register writes on VSYNC events. The RDMA completion interrupt is routed
+to GIC SPI 89, separate from the VENC VSYNC interrupt on SPI 3.
 
-Move video AFBC initialization, enable, disable and configuration
-operations into a dedicated block implementation.
-
-Separate video AFBC handling from the video memory interface and
-scaler implementations.
+Add the RDMA interrupt to the VPU nodes for G12 and GX SoC families and
+name both interrupts, so the DRM driver can request the RDMA interrupt
+by name when RDMA support is enabled.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/blocks/meson_video_afbc.c | 177 ++++++++++++++++++++++++
- 1 file changed, 177 insertions(+)
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 4 +++-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi         | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/blocks/meson_video_afbc.c b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
-new file mode 100644
-index 000000000000..41a8d57c16a2
---- /dev/null
-+++ b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
-@@ -0,0 +1,177 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+#include <linux/array_size.h>
-+#include <linux/soc/amlogic/meson-canvas.h>
-+
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_fb_dma_helper.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_print.h>
-+
-+#include "meson_block_common.h"
-+
-+static int meson_vd_afbc_init(struct meson_vpu_block *block,
-+			       struct meson_vpu_pipeline *pipe)
-+{
-+	/* No software resources need to be allocated for this decoder. */
-+	return 0;
-+}
-+
-+static void meson_vd_afbc_enable(struct meson_vpu_block *block,
-+				 struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	/* setup_block programs the decoder enable and frame configuration. */
-+}
-+
-+static void meson_vd_afbc_disable(struct meson_vpu_block *block,
-+				  struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
-+
-+	meson_rdma_write_register(channel, AFBC_ENABLE, 0);
-+}
-+
-+static void meson_vd_afbc_setup(struct meson_vpu_block *block,
-+				struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *rdma_channel;
-+	struct drm_framebuffer *fb;
-+	struct drm_gem_dma_object *gem;
-+	bool vd_afbc = false;
-+	u32 vd_afbc_mode, vd_afbc_en, vd_afbc_conv_ctrl, vd_afbc_dec_def_color;
-+	u32 vd_afbc_vd_cfmt_ctrl;
-+	u32 vd_afbc_head_addr, vd_afbc_body_addr;
-+	u32 vd_addr, vd_stride, vd_height;
-+	struct meson_vpu_plane_info *info = &pipe_st->plane_info[1];
-+
-+	rdma_channel = pipe_st->pipeline->rdma_handle;
-+
-+	fb = info->fb;
-+
-+	if ((fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) ==
-+			    DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) {
-+		vd_afbc = true;
-+
-+		vd_afbc_mode = AFBC_MIF_URGENT(3) |
-+					  AFBC_HOLD_LINE_NUM(8) |
-+					  AFBC_BURST_LEN(2);
-+
-+		if (fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0,
-+						AMLOGIC_FBC_OPTION_MEM_SAVING))
-+			vd_afbc_mode |= AFBC_BLK_MEM_MODE;
-+
-+		if ((fb->modifier & __fourcc_mod_amlogic_layout_mask) ==
-+				AMLOGIC_FBC_LAYOUT_SCATTER)
-+			vd_afbc_mode |= AFBC_SCATTER_MODE;
-+
-+		vd_afbc_en = 0x1600 | AFBC_DEC_ENABLE;
-+
-+		vd_afbc_conv_ctrl = AFBC_CONV_LBUF_LEN(256);
-+
-+		vd_afbc_dec_def_color = AFBC_DEF_COLOR_Y(1023);
-+
-+		/* 420: horizontal / 2, vertical / 4 */
-+		vd_afbc_vd_cfmt_ctrl = AFBC_HORZ_RPT_PIXEL0 |
-+						  AFBC_HORZ_Y_C_RATIO(1) |
-+						  AFBC_HORZ_FMT_EN |
-+						  AFBC_VERT_RPT_LINE0 |
-+						  AFBC_VERT_INITIAL_PHASE(12) |
-+						  AFBC_VERT_PHASE_STEP(8) |
-+						  AFBC_VERT_FMT_EN;
-+
-+		switch (fb->format->format) {
-+		/* AFBC Only formats */
-+		case DRM_FORMAT_YUV420_10BIT:
-+			vd_afbc_mode |=
-+				AFBC_COMPBITS_YUV(AFBC_COMPBITS_10BIT);
-+			vd_afbc_dec_def_color |=
-+					AFBC_DEF_COLOR_U(512) |
-+					AFBC_DEF_COLOR_V(512);
-+			break;
-+		case DRM_FORMAT_YUV420_8BIT:
-+			vd_afbc_dec_def_color |=
-+					AFBC_DEF_COLOR_U(128) |
-+					AFBC_DEF_COLOR_V(128);
-+			break;
-+		}
-+	}
-+
-+	if (vd_afbc) {
-+		gem = drm_fb_dma_get_gem_obj(fb, 0);
-+		vd_addr = gem->dma_addr + fb->offsets[0];
-+		vd_stride = fb->pitches[0];
-+		vd_height =
-+			drm_format_info_plane_height(fb->format,
-+						     fb->height, 0);
-+		if (vd_afbc_mode & AFBC_SCATTER_MODE) {
-+			/*
-+			 * In Scatter mode, the header contains the physical
-+			 * body content layout, thus the body content
-+			 * size isn't needed.
-+			 */
-+			vd_afbc_head_addr = vd_addr >> 4;
-+			vd_afbc_body_addr = 0;
-+		} else {
-+			/* Default mode is 4k per superblock */
-+			unsigned long block_size = 4096;
-+			unsigned long body_size;
-+
-+			/* 8bit mem saving mode is 3072bytes per superblock */
-+			if (vd_afbc_mode & AFBC_BLK_MEM_MODE)
-+				block_size = 3072;
-+
-+			body_size = (ALIGN(vd_stride, 64) / 64) *
-+				    (ALIGN(vd_height, 32) / 32) *
-+				    block_size;
-+
-+			vd_afbc_body_addr = vd_addr >> 4;
-+			/* Header is after body content */
-+			vd_afbc_head_addr = (vd_addr + body_size) >> 4;
-+		}
-+	}
-+
-+	if (vd_afbc) {
-+		meson_rdma_write_register(rdma_channel, AFBC_ENABLE,
-+					  vd_afbc_en);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
-+			meson_rdma_write_register(rdma_channel,
-+						  VD1_AFBCD0_MISC_CTRL,
-+						  VD1_AXI_SEL_AFBC |
-+						  AFBC_VD1_SEL);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
-+			meson_rdma_write_register_bits(rdma_channel,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       VIU_MISC_CTRL0);
-+	} else {
-+		meson_rdma_write_register(rdma_channel, AFBC_ENABLE, 0);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
-+			meson_rdma_write_register(rdma_channel,
-+						  VD1_AFBCD0_MISC_CTRL, 0);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
-+			meson_rdma_write_register_bits(rdma_channel,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       0, VIU_MISC_CTRL0);
-+		return;
-+	}
-+
-+	meson_rdma_write_register(rdma_channel, AFBC_HEAD_BADDR,
-+				  vd_afbc_head_addr);
-+	meson_rdma_write_register(rdma_channel, AFBC_BODY_BADDR,
-+				  vd_afbc_body_addr);
-+	meson_rdma_write_register(rdma_channel, AFBC_MODE, vd_afbc_mode);
-+	meson_rdma_write_register(rdma_channel, AFBC_DEC_DEF_COLOR,
-+				  vd_afbc_dec_def_color);
-+	meson_rdma_write_register(rdma_channel, AFBC_CONV_CTRL,
-+				  vd_afbc_conv_ctrl);
-+	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_CTRL,
-+				  vd_afbc_vd_cfmt_ctrl);
-+}
-+
-+/* vd scaler operation for g12a/g12b/sm1 */
-+const struct meson_vpu_block_ops meson_vd_afbc_ops = {
-+	.init_block = meson_vd_afbc_init,
-+	.enable_block = meson_vd_afbc_enable,
-+	.disable_block = meson_vd_afbc_disable,
-+	.setup_block = meson_vd_afbc_setup,
-+};
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+index 434df25f6247..7c852a0df90f 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+@@ -2172,7 +2172,9 @@ vpu: vpu@ff900000 {
+ 			reg = <0x0 0xff900000 0x0 0x100000>,
+ 			      <0x0 0xff63c000 0x0 0x1000>;
+ 			reg-names = "vpu", "hhi";
+-			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
++			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "vsync", "rdma";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			amlogic,canvas = <&canvas>;
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+index c1d8e81d95cb..b8f87b3a19c7 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+@@ -655,7 +655,9 @@ vpu: vpu@d0100000 {
+ 			reg = <0x0 0xd0100000 0x0 0x100000>,
+ 			      <0x0 0xc883c000 0x0 0x1000>;
+ 			reg-names = "vpu", "hhi";
+-			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
++			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "vsync", "rdma";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			amlogic,canvas = <&canvas>;
 
 -- 
 2.53.0
