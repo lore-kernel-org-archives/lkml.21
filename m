@@ -1,127 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585670;
-	b=FoewqTDUO+b0yJB1EHlFziyvVLqHucPMjZ8/SGZOZYAlDNow4z6sPdIR1gQuRCvm59Gs
-	 Uhp8RSubkUVflqth4BvM9RYelRJO4fbiim3cf+88dfIjGrrDqC31WPO7u3mxENnvLjoJZ
-	 6iP+Eu7S9B3WpnWMBpZ6rRiT1F3DnmG/wLiDbDmcwpzLl3w+GPwJylC5+BnCBA5GLF7iH
-	 9vdJ09azxswircdzYmyzkr10NlyVj1Xtxp3wfrC2nNBD9zIqziHn2b2f7L6dohKKEPp6B
-	 y4s2Eft5kDaa0KULSrNczwda3A2MYPApmVRRJlc0FUs2caCB0AWaVhvJogygxGXWGIg==
+	t=1797585710;
+	b=oBLi3WgATLc9eh/drMUp6byL7I9FUYRqGE8GfN7QM3zRfwGaYQdPaWdFnhz1t/lSZew/
+	 HtaPIhxgVd11vTh1Ff9WChRR8sydzthK6iimaK+4578EkQ+/mRwRT1HQuUUQFfoY/lzu4
+	 zGBMPpnkVRcVIfta4SR3HvqSrIQYB72BUt3jgmt3qW71JaNfQUpVF3T3JLM2FL9zToDlH
+	 lgj/urVRNkvvZIU4fsXymoRBRoKRlOohs7P5eLNE1Sw2uvgp8csH6GEU04I80gI3JY3BL
+	 8gMZPrrD3zmN4k3HrfngwiFYGUWu5UJD4mMZhUA/bCiunsfNLPm6oammvlORvIv7OQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585670;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SSxuOL6oWmQxYA3fG7tQHvSrD+jAx6QsRzzeYF0u2/s=;
-	b=IZ5pQzTAZreOKTH0YXGvH2dLcbnVugoCbEw79/04gRChmq9Ca+EYe6Ja/iWY7EGN3nHP
-	 AkrIVBkHbUf89bs+xMzfOYFSSovFRdU31XMI1BkXKm6u9wV35uxwIdVowyU+NsWMwofJI
-	 E5DDa2BLvvYzTror8sSPRzqVYPBK2sA3KqtHrRYtQQ8kK/EntEMWCUlUigF17mfmXQ3al
-	 RFXLEOeQiGLJZwQo+5i7rY8rwCdSsQ1XGubfBBXTV/OG7EzW84YLvXZqCYPFoF5puAKq/
-	 tDMtikCOiFkA/OJm88WI17piObCOaeokNRQYjdpf9LHArJpiPMYsJMjHLsl6SQiG5Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585710;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-ID:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+	b=Syi10I5/7xPG5Z5S1Yotcn1O+orkn/4eNBUJyENjrJTZbwkly11m6dKUxf4WORX7P+zd
+	 aZLzmmfPatj5Wxh/w91yzBuxHt4NsRqJ0Kfa6ocqOCnYiqVO+H9y8hveWnl/zkA0OvYlt
+	 0S864KSgL9mGfV3hPnUmu4VPfaz+0qzn/1qrJKotqGt1D0rWfHWUrRTX8gp9OQoY3bvQ9
+	 8Z3iPbs22DMfi8KkoThpT71FHSyVkiGaEkYItkqD+NsqgD8FXSfqK5PdOcxu3EscC5tpf
+	 yXzsMeW9h2w/Bn825CzM/c38owauQfYa1AyfFAZSqDAEWpj1+6Y5GA5A0DujJk109kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JdfeiJRe;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iY50033b;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YhuSAZ6m;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E3F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:21:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E3F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D527D606A683
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D527D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JdfeiJRe;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iY50033b
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q0Is923013
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:21:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=SSxuOL6oWmQxYA3fG7tQHvSr
-	D+jAx6QsRzzeYF0u2/s=; b=JdfeiJRewWrcR8FbVjVtU93XEll0LU322YHgO+UM
-	6PlX2LwLjKSYZPs2dqzUTtw9F5pBrFKQeaOKKn3DQ+yLGa4iriCgm1cgfq5Tavee
-	tzECz9spqQhmyisnUJLdGnzSYSDVJ1Jm6Xp/tdGXgqCc+LG+Udhd3z2UUuTJb86E
-	ZIokpnZKbsp6flt3YCg4zr2PZGFfiZdbl4oT/A3GRy06shcitfmpgNUHykhdlhBj
-	3mG+vs/uQjl5EMDlkNItqakVx4N5qUI3fprIPoiJIIPLfgxS+fvg7cnRDTNMcBmv
-	CnRiu1FTxIq+bGaBit1x5L3Z4HfPmQF8PFf7OPmcfTJWWw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5htvjq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:21:09 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17334f36fso16733985ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:21:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YhuSAZ6m
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso2967303eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:21:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797585669; x=1798190469; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SSxuOL6oWmQxYA3fG7tQHvSrD+jAx6QsRzzeYF0u2/s=;
-        b=iY50033boibYrq+QrP0gZjXEoy+RLnkqt78uE3R+zJBBD57Wckmxu+pawgUbX0KXHl
-         2pTWvWnwpjZ2GqBj8gpMYWbVAME3GLrCrbPF8mklEvQ7EJOljBxfzQpIjNSACGMNj6lE
-         hj9YxIVrDHgHxO+Nc6uZxyH9MwZ4m6oemDVFnnp+khkzobOvBbenAG1CgonwpXAEK2si
-         pM6hLmsCYGH0sqUiwqdnmf2aMSXp8icvwYvP0crHoWguiOoDCJ+amZ0qTF1zKw8BLsPU
-         WmOMgEQ1YnB9tUTxqDqlHhwN+vAPYaSc222Uka5J6xmxukOg49KmKKQ+oJ2JCnyCnmWK
-         XdVQ==
+        d=gmail.com; s=20260707; t=1797585709; x=1798190509; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+        b=YhuSAZ6mhtPCTGOE2cyUyvS6/knZrolKXTR6IGch2Ipi764uib/cqP+hzq3X6vbaJE
+         zZVLFLr4RykbhIL/8Pp2BdV6t7ehFByttGEG0cHTBEbkKVFowfV6il/NdyrF8R4fmUh9
+         /0MzGQwf5o1fjn9Fl6DUZJjd5RPakOhSe9YUUfl1gmwGk12SG3H2nTG8+zkiG+KHNAHo
+         k2PZCVwqSl6IaPwUBtnVuxWIbpyCnBaYcmhXt5vbsK7J+y+G0kTUURHtM7dQjp6IKHco
+         CTUXWlI7Ur54IJwCVHIqdyNg21a/TXHWnVnUai5n1wRWKYyNWVxZyc+dDiM41muDssAr
+         cVhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585669; x=1798190469;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SSxuOL6oWmQxYA3fG7tQHvSrD+jAx6QsRzzeYF0u2/s=;
-        b=K4dd7OPBm/Gd+0m1TmKEJzlrLHtN2IgPw2Nabo/jwE/yPasz+HD/nVTM3ZbbaYxnSB
-         tq+806MU2wfr6sfeqAj7wge9raMg7PREIG++3wFnZvveOkFYpRnYMvBHIXrR1E/B3w5o
-         9oU74hez0mzwfLnsawall+dVjm8wYq7po1wheirAv645aHLJPOgqERQPM8xBiFlFHnTf
-         5JlbAs0T7cdJLZGyRfccIUf5xg1/hA8PVmIpF26K43arut4se8jtErfjCmLcuIFcX2bW
-         ygHubizfxRkWI5yFGVahfnHqInn+QYs6wCV6LcGaZVYoGOn1xJAifDtPmz6VHOLWSElc
-         VwxQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpJqZKIjpTZP5f467+xL9J/Pe8aEVeQ4/dmKeOWzuipGHR0nbAs8mEUvor4qX1XHg79pWxbtdEdyV8T2o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAdp5y1csTKaxcDhOWSOosii07bYhWZzFrcSsln/3qkEEguG9U
-	M4Abwzpj/lSsgh3DbvSswvanEcqrjkiNM3oMxkZGVIwMaXW+LI4IoCPFCgXsVDvxa37YoIrIdIW
-	A3R1rdHxBQHIXzJKuuvJHiwCZ4SOpT+8nTUQZQfnOtfHE+cp9iCjX6Jk2ynbOT0WqnX0=
-X-Gm-Gg: AZFdTZfo5DgjXhy1eem/6uLdKv58/PjUZsTsrCaKM0hPt+kAwSJLchaeB93+uv4SUut
-	RVdTtwt+KfayEN31GqxhHgAcDi6SmkOOTihwsmKK5Luw+B7B77z7I+tTy1SoKFRyXUtUqZOhR+R
-	886MU7KR4dTFr+7dnYxLVGqzAwZHei2ZvP+p7nj1XtsdZfSh6dS2E/8LyMq/F4h+jzkTcIE1mYm
-	seDIwMDs/gKi/UwcKqh1ykI4krdgMvkeQsGBM3SHHAbVRyaOGO/9deej4ZvLcJCbV/qKP+goQKf
-	zHR6XIAxc5OwvlFE7a5dfvl3XYPjhn0koZorH9CMgzWxDezYHuoJJlt8td0u+roDgZ1p5fEBlHU
-	X1dVwZYtG/dfPQ1EIOpMpyS+W4GSRKNPnoMYzlTSNZ5krsRvkmYOOIUzIza4ncXEiQh43wGwmlQ
-	==
-X-Received: by 2002:a17:902:ce10:b0:2f5:23f6:4282 with SMTP id d9443c01a7336-2f56b6adf64mr14080585ad.56.1797585668505;
-        Fri, 18 Dec 2026 01:21:08 -0800 (PST)
-X-Received: by 2002:a17:902:ce10:b0:2f5:23f6:4282 with SMTP id d9443c01a7336-2f56b6adf64mr14080025ad.56.1797585667812;
-        Fri, 18 Dec 2026 01:21:07 -0800 (PST)
-Received: from oss.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f52bf8788esm60865475ad.11.2026.12.18.01.20.58
+        d=1e100.net; s=20260707; t=1797585709; x=1798190509;
+        h=mime-version:content-transfer-encoding:content-type:cc:to
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oVUiQ6hvRlKn9pNEHTqfMpQ9SSQuELSCh3CZD/T2HII=;
+        b=MspI+wzn/1CRWreWJS4EAZNRe/zlnmHzVHI7zYsit6hr17mjcub4+a7G0Zge1lx9/P
+         Ek654dZsoHWWbk/USlBrNrovGQNMo4VwVEyT7mt3hWnW5d/4cTYw3qok2p+GlciJ5Cx6
+         LQrHUERoNbS/+ubjs2cXh8Q+zPugnMZJ0epI+W5H4+WrO4vFvl+SqWV5URn39YTIpa+8
+         +fHYc1e6eggNgKrOTahs75W6UwOFrYeQV8o+C4u9pjI7cGvfgvkesqAdMqWQUYwSq1Jw
+         qXoQFli400aEAlbhsTCQ2nnn51gbzia/V119Rpz65pS2FY3+bitrEWIvd/4Fe3l9WZW8
+         tZtg==
+X-Forwarded-Encrypted: i=1; AL+hErEWwr55QSZPeifkN3BNvn06cO7rHz3DiM0R1ed4s9Td52LPI+YbWL7qQqR5u5dbU9yMC5V4NQ/NJhJQoLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3tmF9YuT7MrwaYPi5fXh/4iI4XvJkdMozT9677RW6eX/H3nZj
+	4ZmkxwpT+CUIL1m99JykK1yuLCgfHXFAgOWWK75uJNYHqBIqbOdPwRmQra0LKkybD/I=
+X-Gm-Gg: AZFdTZczPUd/58WGk1VKlS7rt4Ki3oQhm9JncfAs+P1lTRPCX9GF910dDQAPL2zuvPb
+	uPlqfXxoQxxVYc5f31lfWmPDEC3QQxZG1olyFkUsTb9iJMJB9i2r/IP0PWnYMLeNw4XcsNae1Jo
+	4heymk6wXf3SSL45PiAP/2myG0uiaYVB51HwYYc81ETywsTQ+tCzMDCmc9zXK+XBFiLgFScrnG+
+	JthedtqXsX9E0f1nlXH6GVoCoxGUN6ZSk5zGHsy2jaSMCfZZprPfl95etUDQUMAvWuGUf6PidFF
+	LxY/8Y6qACPJ7G5aN7Z+ThutIjefFj+seba822V4tc97BYwT4OLluf+M4WnLla060mCaYiqS6QR
+	osMxxmD7hX+FOURdpZ/xZIjJaKY2XWb/rhjpjgVeHHmVwCKqYckxudiZmQgovh9N/JC7/odnFsi
+	y8Pwa+z5sne4Y3SKmKgHzI1zVVZ8eA4oJEJ8lY7mVbiIcBfg35o4JUnsVqI2o2rlZriYTG65yHc
+	er+qblNkOF0AsqrZ97A/qX5oPzEGFZWKU5qg4zuJujjyQo2rrI6T4+IMo4O9uTGCKcC6m0I8bqG
+	I6SzPMbBIwjVPcw0eOEWu/8ECkuj7JUN6rb1re/UbX1bXsYpas3zYelSDqdtNiRhiOV5FwQ9+VD
+	0EkJtGPMpJ/r2+92VYASXszoWICHW2fJuWzNB31If8H7DrEE4St8aKRiFA57951+UHEiCyxfvDD
+	nF9y2nkFQhUjjprcJ26DAnHiugWbWuUFvTsV5oaEo+a3NS++cNTPd/B3QrfNBI82AzThIadhu0b
+	nHxrQQLjMwLJVsd6dpW7H4l6DLLmmEm8BZXmDf4spui4rU6
+X-Received: by 2002:a05:7300:80c7:b0:36f:551:2bd5 with SMTP id 5a478bee46e88-38a84dd8ce3mr1912375eec.32.1797585708677;
+        Fri, 18 Dec 2026 01:21:48 -0800 (PST)
+Received: from runnervmee2he.bq5y5o1wsmce3f1q0ufmkssz3d.dx.internal.cloudapp.net ([52.225.35.117])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm29838912eec.27.2026.12.18.01.21.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:21:06 -0800 (PST)
-Date: Fri, 18 Dec 2026 14:50:55 +0530
-From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch,
-        hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
-        andersson@kernel.org, konradybcio@kernel.org,
-        alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
-        joabreu@synopsys.com, maxime.chevallier@bootlin.com,
-        mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v5 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
-Message-ID: <ayT69+S3yuANx14Q@oss.qualcomm.com>
-References: <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
- <179753000205.3147.3982694006368345416@kernel.org>
+        Fri, 18 Dec 2026 01:21:48 -0800 (PST)
+From: Yang Luohan <ylh440104@gmail.com>
+Subject:
+ [PATCH net] net/ncsi: fix use-after-free in generic netlink query path
+Date: Fri, 18 Dec 2026 09:21:47 +0000
+Message-ID: <20261218092124.1001-1-ylh440104@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
+ Paul Fertser <fercerpav@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,169 +100,334 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179753000205.3147.3982694006368345416@kernel.org>
-X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b24fb05 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=4AaRwo7DHhY4PtaQh5wA:9 a=CjuIK1q_8ugA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-ORIG-GUID: 2vARqndDGViouMOLXThQIJEgIQwosj_X
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX4V7MoED3DF91
- mAPYbk14sioMPKwLbk5YhSqFKuv11gw0MaF8p5fNBn42g4G7xDeV/obuYJqZXRT7d8UQS9dlQq4
- EP1vPiTv8zNBTyi0ZsVWPJd5an/Zfa3tfk2FNrck+6fIWe5kcCUekJo7RxIpXafUCAA6JdsmukU
- VQ/u/6t1//OL4qcUUWIvlY+sKelI+gJVi9EpI64YpD7k+0tyc5u2B2O/jb6Ci4rWS7DD0s9+PWh
- Za1NCr9JbbMJ7R8RScwbFoq+zE8BZnJ5e5zrmuEls1GnWCPnTSQmGIvmyXyKyU6xvzxtf4+8u6i
- wx1tErvlkKorEnd3Vq0zCxM/oKOHZQUYYxnlU70DI7yTuJdJF5/ksg2XIMxIzzJ1fy4sUBkw7YY
- 9RIM7JV7oHhsSdwObU3NX0MN/cEazJzvTnp+CjHBGw6Hx40OF6gbY1DAQV+lODldgpmgYe6hvd/
- vy08feAZj5X5uFrjTmA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX3hRcYxZaD0Ie
- KcdX5UGRrhMaSADRu8LunzS63z6SZC/F1kJzugnX+++cJTdDnZSMIHzEcosa5V/JFdBk93P+am/
- yzGVJdJNpgibY7sT9RCxGqLyX8K70yY=
-X-Proofpoint-GUID: 2vARqndDGViouMOLXThQIJEgIQwosj_X
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180037
 
-On Thu, Dec 17, 2026 at 05:53:22PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> > +static void ethqos_rgmii_id_macro_init(struct qcom_ethqos *ethqos, int speed)
-> > +{
-> 
-> [ ... ]
-> 
-> > +	rgmii_clrmask(ethqos, RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN,
-> > +		      RGMII_IO_MACRO_CONFIG2);
-> > +
-> > +	if (speed == SPEED_1000)
-> > +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-> > +	else
-> > +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-> 
-> [Severity: Low]
-> 
-> RGMII_CONFIG2_RSVD_CONFIG15 is GENMASK(31, 17). At 10/100M this line
-> therefore sets all 15 bits of a field the driver names as reserved.
-> Does bypass mode really need the whole field set to ones?
-> 
-> Everywhere else the driver clears this field. ethqos_rgmii_macro_init()
-> always calls rgmii_clrmask() on RGMII_CONFIG2_RSVD_CONFIG15. The POR
-> tables also use CONFIG2=0x00002060, where bits 31:17 are zero.
-> 
-> If the programming guide only needs some bits in this range, could they
-> get their own names? Another option is to write a documented value with
-> FIELD_PREP().
-> 
-> > +
-> > +	if (ethqos->data->rgmii_config_loopback_en)
-> > +		rgmii_setmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> > +	else
-> > +		rgmii_clrmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> > +
-> > +	rgmii_setmask(ethqos, RGMII_CONFIG2_RX_PROG_SWAP, RGMII_IO_MACRO_CONFIG2);
-> > +}
-> > +
-> > +static void ethqos_configure_rgmii_id(struct qcom_ethqos *ethqos, int speed)
-> > +{
-> > +	ethqos_set_func_clk_en(ethqos);
-> > +
-> > +	/* For rgmii-id mode, the PHY should add the required delays.
-> > +	 * Therefore, power down the DLL and program it in bypass mode.
-> > +	 * Program the IO_MACRO as per the settings recommended by the
-> > +	 * programming guide for bypass mode. This will ensure that the
-> > +	 * MAC core doesn't add any additional delays.
-> > +	 */
-> > +	rgmii_setmask(ethqos, SDCC_DLL_CONFIG_PDN, SDCC_HC_REG_DLL_CONFIG);
-> > +	rgmii_setmask(ethqos, SDCC_USR_CTL_DDR_BYPASS, SDCC_USR_CTL);
-> > +
-> > +	ethqos_rgmii_id_macro_init(ethqos, speed);
-> > +}
-> > +
-> >  static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
-> >  				       phy_interface_t interface, int speed,
-> >  				       unsigned int mode)
-> > @@ -524,6 +589,12 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
-> >  	unsigned int i;
-> >  	u32 val;
-> >  
-> > +	if (ethqos->data->phy_managed_delays &&
-> > +	    ethqos->phy_mode == PHY_INTERFACE_MODE_RGMII_ID) {
-> > +		ethqos_configure_rgmii_id(ethqos, speed);
-> > +		return;
-> > +	}
-> > +
-> >  	dev = &ethqos->pdev->dev;
-> >  
-> >  	/* Reset to POR values and enable clk */
-> 
-> [Severity: Medium]
-> 
-> This early return skips the "Reset to POR values" loop.
-> ethqos_configure_rgmii_id() only sets three bits:
-> 
->   RGMII_CONFIG_FUNC_CLK_EN
->   SDCC_DLL_CONFIG_PDN
->   SDCC_USR_CTL_DDR_BYPASS
-> 
-> ethqos_rgmii_id_macro_init() then changes a fixed set of IO_MACRO
-> bits. Is it safe to assume the other registers are already in a usable
-> state here?
-> 
-> These fields are never written on this path, so they keep whatever the
-> bootloader or a previous kernel (for example via kexec) left:
-> 
->   SDCC_HC_REG_DDR_CONFIG: PRG_DLY_EN, PRG_RCLK_DLY, EXT_PRG_RCLK_DLY_EN,
->                           EXT_PRG_RCLK_DLY_CODE
->   SDCC_HC_REG_DLL_CONFIG: DLL_EN, CDR_EN, CDR_EXT_EN, CK_OUT_EN
->   SDCC_HC_REG_DLL_CONFIG2 and SDCC_TEST_CTL
->   RGMII_IO_MACRO_CONFIG: INTF_SEL, MAX_SPD_PRG_2, MAX_SPD_PRG_9, GPIO_CFG
->   RGMII_IO_MACRO_CONFIG2: RGMII_CLK_SEL_CFG, CLK_DIVIDE_SEL
-> 
-> The commit message says:
-> 
->   The retained DLL and DDR delay fields are outside the active timing
->   path while the DLL is powered down and DDR bypass is selected.
-> 
-> The existing has_emac_ge_3 10/100M sequence suggests otherwise. In
-> ethqos_fix_mac_speed_rgmii() it sets BIT(30) in SDCC_USR_CTL, which is
-> the same DDR_BYPASS bit:
-> 
->     rgmii_writel(ethqos, 0x40010800, SDCC_USR_CTL);
-> 
-> ethqos_rgmii_macro_init() then still programs the external RCLK delay:
-> 
->     rgmii_setmask(ethqos, SDCC_DDR_CONFIG_EXT_PRG_RCLK_DLY_EN,
->                   SDCC_HC_REG_DDR_CONFIG);
-> 
-> If the EXT RCLK delay stays active under DDR bypass, a leftover
-> EXT_PRG_RCLK_DLY_EN would add a MAC RX delay on top of the PHY's
-> rgmii-id delay. Is that possible here?
-> 
-> The has_emac_ge_3 POR tables also use DDR_CONFIG=0x80040800. That means
-> PRG_DLY_EN (bit 31) is set at reset, and this path never clears it.
-> 
-> Later in the series, shikra_data (has_emac_ge_3=true) and qcs615_data
-> set phy_managed_delays=true and have no rgmii_por table. So no baseline
-> is ever written before this sequence runs.
-> 
-> Should this path explicitly clear the DDR_CONFIG delay enables, the DLL
-> enables and the INTF_SEL and MAX_SPD_PRG fields?
-> 
+The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
+from ndp_from_ifindex(), which drops the net_device reference and returns
+the pointer without taking a reference of its own:
 
-The DLL-bypass programming sequence explicitly programs every register
-field required for bypass operation. With the DLL powered down and DDR
-bypass selected, the retained DLL/DDR delay state is outside the
-active timing path. The remaining untouched fields are not inputs to
-the documented bypass sequence, so neither a POR table nor additional
-clearing is required.
+	dev = dev_get_by_index(net, ifindex);
+	...
+	nd = ncsi_find_dev(dev);
+	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
+	dev_put(dev);
+	return ndp;
 
-The RSVD_CONFIG15 value is also part of the prescribed speed-dependent
-programming sequence, rather than an arbitrary write to reserved bits.
+The handlers then use ndp (and the packages/channels behind it) while a
+concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
+and free it with kfree(), which leads to a use-after-free read.
 
-	Ayaan
+NCSI_CMD_PKG_INFO has .flags = 0, so the query can be issued by any local
+user. The teardown comes from a driver removal path (for example
+ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
+that unregisters the NCSI device concurrently, the following is observed:
+
+  BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
+  Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
+  CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
+  Kernel panic - not syncing: Fatal exception
+
+Fix this by giving struct ncsi_dev_priv a reference count and freeing it
+with kfree_rcu() once the last user is gone:
+
+ - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
+   uses kref_get_unless_zero(), bailing out if unregistration already
+   removed the object;
+ - all netlink handlers release the reference on every exit path;
+ - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED before list_del_rcu()
+   so a handler that still holds a reference cannot re-arm the work or
+   the reset path after unregistration has started;
+ - the release path cancels pending request timers, disables the work,
+   removes the packages and finally kfree_rcu()s the object.
+
+Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
+Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+---
+Tested with KASAN=y on commit 09a36f381 (v7.4-rc6 based mainline) in
+QEMU/KVM:
+ - unpatched: KASAN use-after-free in ncsi_write_package_info from a
+   UID 65534 query thread concurrent with device unregistration, then
+   panic;
+ - patched: the same script completes with no KASAN report.
+
+ net/ncsi/internal.h     |  7 +++++++
+ net/ncsi/ncsi-manage.c  | 37 +++++++++++++++++++++++-------
+ net/ncsi/ncsi-netlink.c | 29 +++++++++++++++++++-----
+ 3 files changed, 73 insertions(+), 15 deletions(-)
+
+--- a/net/ncsi/internal.h
++++ b/net/ncsi/internal.h
+@@ -6,6 +6,9 @@
+ #ifndef __NCSI_INTERNAL_H__
+ #define __NCSI_INTERNAL_H__
+ 
++#include <linux/kref.h>
++#include <linux/rcupdate.h>
++
+ enum {
+ 	NCSI_CAP_BASE		= 0,
+ 	NCSI_CAP_GENERIC	= 0,
+@@ -202,6 +205,7 @@
+ };
+ 
+ struct ncsi_dev_priv;
++void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp);
+ struct ncsi_package;
+ 
+ #define NCSI_PACKAGE_SHIFT	5
+@@ -317,11 +321,14 @@
+ 
+ struct ncsi_dev_priv {
+ 	struct ncsi_dev     ndev;            /* Associated NCSI device     */
++	struct kref         ref;             /* Reference count            */
++	struct rcu_head     rcu;             /* Deferred free              */
+ 	unsigned int        flags;           /* NCSI device flags          */
+ #define NCSI_DEV_PROBED		1            /* Finalized NCSI topology    */
+ #define NCSI_DEV_HWA		2            /* Enabled HW arbitration     */
+ #define NCSI_DEV_RESHUFFLE	4
+ #define NCSI_DEV_RESET		8            /* Reset state of NC          */
++#define NCSI_DEV_UNREGISTERED	16           /* Device is being unregistered */
+ 	unsigned int        gma_flag;        /* OEM GMA flag               */
+ 	struct sockaddr_storage pending_mac; /* MAC address received from GMA */
+ 	spinlock_t          lock;            /* Protect the NCSI device    */
+--- a/net/ncsi/ncsi-manage.c
++++ b/net/ncsi/ncsi-manage.c
+@@ -1537,6 +1537,9 @@
+ 			struct ncsi_dev_priv, work);
+ 	struct ncsi_dev *nd = &ndp->ndev;
+ 
++	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
++		return;
++
+ 	switch (nd->state & ncsi_dev_state_major) {
+ 	case ncsi_dev_state_probe:
+ 		ncsi_probe_channel(ndp);
+@@ -1772,6 +1775,7 @@
+ 		return NULL;
+ 
+ 	nd = &ndp->ndev;
++	kref_init(&ndp->ref);
+ 	nd->state = ncsi_dev_state_registered;
+ 	nd->dev = dev;
+ 	nd->handler = handler;
+@@ -1875,6 +1879,10 @@
+ 
+ 	spin_lock_irqsave(&ndp->lock, flags);
+ 
++	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
++		spin_unlock_irqrestore(&ndp->lock, flags);
++		return -ENODEV;
++	}
+ 	if (!(ndp->flags & NCSI_DEV_RESET)) {
+ 		/* Haven't been called yet, check states */
+ 		switch (nd->state & ncsi_dev_state_major) {
+@@ -1952,23 +1960,44 @@
+ 	return 0;
+ }
+ 
+-void ncsi_unregister_dev(struct ncsi_dev *nd)
++static void ncsi_dev_priv_release(struct kref *ref)
+ {
+-	struct ncsi_dev_priv *ndp = TO_NCSI_DEV_PRIV(nd);
++	struct ncsi_dev_priv *ndp = container_of(ref, struct ncsi_dev_priv, ref);
+ 	struct ncsi_package *np, *tmp;
+-	unsigned long flags;
+-
+-	dev_remove_pack(&ndp->ptype);
++	struct ncsi_request *nr;
++	int i;
+ 
++	for (i = 0; i < ARRAY_SIZE(ndp->requests); i++) {
++		nr = &ndp->requests[i];
++		if (nr->enabled) {
++			nr->enabled = false;
++			timer_delete_sync(&nr->timer);
++		}
++	}
++	disable_work_sync(&ndp->work);
+ 	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
+ 		ncsi_remove_package(np);
++	kfree_rcu(ndp, rcu);
++}
+ 
++void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp)
++{
++	kref_put(&ndp->ref, ncsi_dev_priv_release);
++}
++
++void ncsi_unregister_dev(struct ncsi_dev *nd)
++{
++	struct ncsi_dev_priv *ndp = TO_NCSI_DEV_PRIV(nd);
++	unsigned long flags;
++
++	dev_remove_pack(&ndp->ptype);
++	spin_lock_irqsave(&ndp->lock, flags);
++	ndp->flags |= NCSI_DEV_UNREGISTERED;
++	spin_unlock_irqrestore(&ndp->lock, flags);
+ 	spin_lock_irqsave(&ncsi_dev_lock, flags);
+ 	list_del_rcu(&ndp->node);
+ 	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
+-
+ 	disable_work_sync(&ndp->work);
+-
+-	kfree(ndp);
++	ncsi_dev_priv_put(ndp);
+ }
+ EXPORT_SYMBOL_GPL(ncsi_unregister_dev);
+--- a/net/ncsi/ncsi-netlink.c
++++ b/net/ncsi/ncsi-netlink.c
+@@ -47,8 +47,12 @@
+ 		return NULL;
+ 	}
+ 
++	rcu_read_lock();
+ 	nd = ncsi_find_dev(dev);
+ 	ndp = nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
++	if (ndp && !kref_get_unless_zero(&ndp->ref))
++		ndp = NULL;
++	rcu_read_unlock();
+ 
+ 	dev_put(dev);
+ 	return ndp;
+@@ -175,13 +179,15 @@
+ 		return -ENODEV;
+ 
+ 	skb = genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+-	if (!skb)
++	if (!skb) {
++		ncsi_dev_priv_put(ndp);
+ 		return -ENOMEM;
+-
++	}
+ 	hdr = genlmsg_put(skb, info->snd_portid, info->snd_seq,
+ 			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
+ 	if (!hdr) {
+ 		kfree_skb(skb);
++		ncsi_dev_priv_put(ndp);
+ 		return -EMSGSIZE;
+ 	}
+ 
+@@ -190,6 +196,7 @@
+ 	attr = nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
+ 	if (!attr) {
+ 		kfree_skb(skb);
++		ncsi_dev_priv_put(ndp);
+ 		return -EMSGSIZE;
+ 	}
+ 	rc = ncsi_write_package_info(skb, ndp, package_id);
+@@ -202,10 +209,13 @@
+ 	nla_nest_end(skb, attr);
+ 
+ 	genlmsg_end(skb, hdr);
+-	return genlmsg_reply(skb, info);
++	rc = genlmsg_reply(skb, info);
++	ncsi_dev_priv_put(ndp);
++	return rc;
+ 
+ err:
+ 	kfree_skb(skb);
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -240,9 +250,10 @@
+ 		if (np->id == package_id)
+ 			package = np;
+ 
+-	if (!package)
++	if (!package) {
++		ncsi_dev_priv_put(ndp);
+ 		return 0; /* done */
+-
++	}
+ 	hdr = genlmsg_put(skb, NETLINK_CB(cb->skb).portid, cb->nlh->nlmsg_seq,
+ 			  &ncsi_genl_family, NLM_F_MULTI,  NCSI_CMD_PKG_INFO);
+ 	if (!hdr) {
+@@ -266,9 +277,11 @@
+ 
+ 	cb->args[0] = package_id + 1;
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return skb->len;
+ err:
+ 	genlmsg_cancel(skb, hdr);
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -302,6 +315,7 @@
+ 			package = np;
+ 	if (!package) {
+ 		/* The user has set a package that does not exist */
++		ncsi_dev_priv_put(ndp);
+ 		return -ERANGE;
+ 	}
+ 
+@@ -317,6 +331,7 @@
+ 			netdev_info(ndp->ndev.dev,
+ 				    "NCSI: Channel %u does not exist!\n",
+ 				    channel_id);
++			ncsi_dev_priv_put(ndp);
+ 			return -ERANGE;
+ 		}
+ 	}
+@@ -350,6 +365,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
+@@ -389,6 +405,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
+@@ -479,6 +496,7 @@
+ 				      info->nlhdr,
+ 				      ret);
+ 	}
++	ncsi_dev_priv_put(ndp);
+ out:
+ 	return ret;
+ }
+@@ -639,6 +657,7 @@
+ 			ncsi_reset_dev(&ndp->ndev);
+ 	}
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return rc;
+ }
+ 
+@@ -675,9 +694,10 @@
+ 			package = np;
+ 			break;
+ 		}
+-	if (!package)
++	if (!package) {
++		ncsi_dev_priv_put(ndp);
+ 		return -ERANGE;
+-
++	}
+ 	spin_lock_irqsave(&package->lock, flags);
+ 
+ 	channel = NULL;
+@@ -690,6 +710,7 @@
+ 			}
+ 		if (!channel) {
+ 			spin_unlock_irqrestore(&package->lock, flags);
++			ncsi_dev_priv_put(ndp);
+ 			return -ERANGE;
+ 		}
+ 		netdev_dbg(ndp->ndev.dev,
+@@ -721,6 +742,7 @@
+ 	if (!(ndp->flags & NCSI_DEV_RESET))
+ 		ncsi_reset_dev(&ndp->ndev);
+ 
++	ncsi_dev_priv_put(ndp);
+ 	return 0;
+ }
+ 
