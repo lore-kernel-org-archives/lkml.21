@@ -1,122 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612583;
-	b=ier0ZEFB74p05R+GAo+QQG2dEBeCiQb2ymLb8S8nxCXGrBQa9JNxH2kOlTmODrlClJbj
-	 bqSyys6UQDk1U0QzdkF0JyCXVU9e8cAK0r4R2a8rkXYMNdI31xeus9UoeCv97HoM5fzbZ
-	 F2+BLrkNGZ79kRGAotiwtpHcRci1T0bkyHUTD6PZ/S6ozND87tDC7nKkh9dqgGiGCzU/a
-	 JWI4DmDxo80TATKhHGUUUacMq4HrLD3jMsatMhQVhSChzTXwVEpQcfqoijJ7qkdHAuAPd
-	 60f6YPim1YFakDWOqfkpFPmdYo+Nk+NcUtFEYlipJqcURznS6Hjn5SzFf94CJPDKQbw==
+	t=1797612584;
+	b=mb6HZJydMH3pmHAm0y92sR/5hw0vEfxSyqY7ZjtF/ocAZGrmKTfocUJ/3VOlFZgbyIBM
+	 MNqL5qfH2xga61R1AhBX2U0jvQtxw+7W/ahtpyjyzjKUHz8JxhRGi/LZ1DB4WEMf19Oji
+	 eXQKpAayrGxG6RtRNAf4x8qiLPwaL8FOfohAo28FBwjvH19GkAu/5h2n0xMf/RSMgBfpF
+	 PCcpQgoxrxpCP4vtN18MfhI8B2LdL/DifTwmqKxAWemU1pb0JfsdlcH01tu9TBh+PrC8M
+	 URPIch9KesLGyVUrXgi/fSmfCxTraMhUcUIDXhYRkczk/Yz6iPNXQ79+s8OEw7RFllA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612583;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-	b=xQnwYfTjBSvueGp75xKLug+l7L4VzGGqcamXMEQ7rAoE9v+R2SqbzLtwlGgZfVMWZRyn
-	 3oCpZh8s6EAXNqvEL/3CVfXRysp36Emiu33GN2umqO4VF2OhD0HO7n7qeq5zBNYRcj6fu
-	 tjF39SWOIUxSyUdzZfv51UMtHTJF7CX5P98/4I0aH4IbT3PV+PXAwgBsv6uyF0MHUz2fc
-	 4BN0ex4LZ3Uo+idEUZiyjPmaMFY5udeW6lK3izyYSbuDSmpa+x+2DkKhzRJ8DP9G0r3mv
-	 hhm1U2UV5fn/Y/Pd+oN5dAbbKGauBz7fHUOhjBQMSDYfS/TWlLZdiFcYU5RFERbMC0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612584;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
+	b=F3LviZG1d9ZOHqfiv1T/CXaEO0J1iyjnJF8EEjVK3uxm5fVZb95M91oaJl3tqYnBMSAy
+	 hW4P2PoddY9vSQZHIirvJDz9NwQzWVpjv3YfW9zlVYt315zROSF7tNHYWiDm3Y7ADLSPz
+	 abVXdZ3j9n3aacArDjQ+jCyYO2m5C6FtEPX9nldJwcIZLE72j9ShlzHFvSMovGCHxtNTV
+	 bDs9JINHda5mYBrxycWR5uIfvzUbyjgHHfI8/aHXOzOIZLTsA+D8hWnD2+0Jx8te9WV20
+	 r1L/q9zy+nht+rGYWkbhQ7jbU4bDn1jM2bKBV5rt2bGfWnLzx8LVIBN2q0gS38q4a6g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mr4+hk6h;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sss63fbl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=O0g5MoFY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.43
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013043.outbound.protection.outlook.com [40.107.162.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BCF606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BCF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD20606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD20606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mr4+hk6h;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sss63fbl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797612581;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-	b=Mr4+hk6hldvLg6mxax1N8837iwblJKOu+3DHTwOkgiK3X0u6LgqlWNRR0Z7PpfcwfNwIip
-	XutenrzJFGw4r2smyhHOwlQGbb9MEJ2SwUokx2ZGnVngVRC3xhWCc8+h/0fh7NVDybrnmE
-	O0vkj312aoJKGIwNPkI5xP/mKpqtx+A=
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
- [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-167-JBy0RZRLNxOAUKFYNoAoZQ-1; Fri, 18 Dec 2026 16:49:38 +0000
-X-MC-Unique: JBy0RZRLNxOAUKFYNoAoZQ-1
-X-Mimecast-MFC-AGG-ID: JBy0RZRLNxOAUKFYNoAoZQ_1797612578
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53a47041bso17780595ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:49:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612578; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jnI55XvSc12m/9yNRVOQBJK4crFDpkzs23Vt6U9QmMZrKUkwAxedoBbeTeS41t3H1t
-         gf6Rg+6ulQMDV1JQ3HNNQEYqkCrnZnT6crGof/U4O5TiGPUFfYyTV2yeoIy6cbboGCVX
-         kJ531WbOJhz0XXXGbjLrYwSgZde2iSYx//75JXR+8H6fdbIX2g3LZ170xrTKRt9Qp6p8
-         Mdq0BfnmsS9mz3jHD5tYzMGCSMy5YdONhnL7h+4+S7x5QKfhz7odhEe8Thfx66r9jrAG
-         VNFpjeXkO27By6OCqkutOoMUS5vvSojphqABpNmpIACH6IfTopY7uXC1WuYIOOohMP/L
-         FexQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        fh=ly/SuXSS7cL63UfLPc/szDxj+6LDgnbHw2bV7xKgsy4=;
-        b=HJQAYqdu1Kj5EhSTxBBIOLG/8wjxV91/Tb/sLOGNN2krm6vs3gF+yg6mKxqMGLLBfg
-         21BiVuUtTf13faWQM6wK1qtZpK2MiYpmSJLwwGmdWruJIPB2dyvzJWEBoyLdMGSnbKsu
-         XMWvwdptObXrCVbamW9dDHBtcsvabqdMwF3KhQo65hGrYrD92rIjHUsl6IQuF13symcL
-         7hRtsAKo5PrU4NZsEcCUMGf0+UDImez0qnG8zNU6W4MFbVZ9SaTe8rM4Sox8xuPtj5gc
-         kbhsHxjnT66iWk2vRqwteY6/88MsD8WsA+TJ1ISgDDrjycra7PtQZOhknigkhKK7a99k
-         oB8Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797612578; x=1798217378; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        b=sss63fblXOhFXmc+UX46Q45QoV+7rf1NY+PJjASZclf3H0fH/8Osv61dk8gCKdhuQ3
-         d3LEI9xCuNb/F2iBT+e5BRI1rk9KNnk/HHelj6IRGWcVsd1aDimOpcD9Y8k/QYlU+Yxc
-         6ptQCBiSaLgWKhyk2O8YKZhwmp1QY7cwdzTByaEhFyX4uykowVwbVAk+wQsQKFS2ag3e
-         xfPTf6B3V9qE+1Abn8OY3C1tlPrFsqFxQdMicKPKdpSbYHgx3kdu+2AF+MI4h/ftPPz2
-         P7sbNo9CahLGVF4+JgSlJVrvuNctbctKe65Gd8KnvB9w48ZLwXZN3eBeEhljZLvvvwP6
-         MgoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612578; x=1798217378;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        b=pxMsasDHFA2QJFGExfhNMNf3pqYUke5AsdG6hN4HEnETT9EBf7nuh8W2A6sDDnDy98
-         Vyf9d9/2mac7LV8Cg6QZnJBkVKUVp8tm8m59uSvmPXg54NnDQ36QmvkogUqtQ56S/M3f
-         jycndkonSytHcOnLqdQXA4oHsuBUMD+4/XmN83x2S911u70EYKeWiMUi+3/drk49vwM8
-         fik6bYpYKYJDmH4CoFx1qH5oVZR1EEDaPs+9dLegjm+nvz6huZW5wQjUUMxfzWgKPh0Z
-         /UlvhocSTtH59/dZzI15o9b5aIxCXyfpFAczZI5qzgmB/7+/iCd5wohUB42YAJ9cX4hp
-         7MnQ==
-X-Forwarded-Encrypted: i=1; AL+hErF88yhiIkgsC6v/WwpuMvABXyMSp1ZPUtp210kdYYu2DIHKiZcxUp6Fj70KDyniDAOaCJaflri8s7aONTo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpDAlKZYjr/WKNq2bjvcwYnDSXBWBMIu6YPCqKt+qQeP6oK1mA
-	dZRL/hsyF3LuUQ6K0g8WKreREAT+RpxeRrWjd8ZLPbOFOMao68ZwtKJEecno6vZN4oGZcI4AffA
-	TdRpKYcuwxg74qDTfDtwOAC0hmOcPSlLwAUtKKfdJiqgsSvdHkniQJRyvcUyPK7xFV6G6RgySJn
-	X2+34usJJoL68Aatm3VBz5kCWbi+i1A6IRGpFWBIct
-X-Gm-Gg: AZFdTZezc8a4KqOgeGL0H+E2ZLWSjzcCdAylqYRpjfDZTi2CAIN11lbe1ReH0DDUPR8
-	+v1/PFF2i5+ySmFBAaLdCCy2Ov0pP9dFYxoWjD9Z76hzExTTzUdwusBzxS3pHI/8SN09OMEHDk8
-	tBWXMzooxSaDk4WXAgd87TyMckA7Ldghpl18aVw7ucSVgjthd0yZXOZnF80p7E05i5TBuPqZmRX
-	DpLdDwq8XpfPslxb+RpCxN0FO4FbYBquoVQ+CvJyYzx2n/wIwP5/SO30P5a+hc+WWKLQsxNCya/
-	fC7jj+XEBMuOdX80a6AbYs3VxTCOrtU=
-X-Received: by 2002:a17:903:3245:b0:2e9:9a19:c5b with SMTP id d9443c01a7336-2f548ca1c3bmr53282225ad.47.1797612577616;
-        Fri, 18 Dec 2026 08:49:37 -0800 (PST)
-X-Received: by 2002:a17:903:3245:b0:2e9:9a19:c5b with SMTP id
- d9443c01a7336-2f548ca1c3bmr53282095ad.47.1797612577142; Fri, 18 Dec 2026
- 08:49:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=O0g5MoFY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MTevvs9t2QyHNNLNsmHNs8zxD1dSbsK5tihf2rMo5Jy4vQ0cwItC0JTKM8dpJs3RMB4Yg8sXRrTRv6CQtcee1M0iSgl5PO8i6CNUT7RcwTNoahGKWTniCBCRVnZfaWFnDbiUmoLb1YMzXK6NuXprK56xH453zSyYwyfJICmMmZ4+XQlLHKStsYcvOekY5uA9pk9J7BrioesIG1RxEfXPhBQ0lpY5Cm3aWjKaMevt5MHAuis7tuE4JIliYl5r9bFMj0h8Tv9RRAFaZZxtC2Xr3Zmgmve1vY9S6DKxv+wyyZ2u4qFESZuiwxpNiD1Lcf5O6kjiihzCRHHj0l3CoV8mDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
+ b=PNfZgZUpzaaehc0ggOlkV1rYuMYzeUPFPZLWwDAEHi6XCNHumj01HH5AndGcGZoKtTn97aQd637aCWKEdXCcWTJ62hyv52zEQNludF82Qp4uQZCUrGDjl1CqR2ELpAfAjFYo45+3cbsZ57THje7O45KZcYSoqDYFh1KWI5nE6vH/pbxvRUxo16hLzCbS2nzFRQL53RIHTBKmkA6/tous7kME4RlkRnvNf9no06yKVObWdWLBLgkAUbx6kA69XWszcxalF5Ax5TnjT6gL+fkbFm0Z/R5yr/MdTrqr2jsFJs5O6NuY8DikbiXbIYwykuzkHnKCnuh+e6GnQTGIfnNy0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BX6aIj7QnHrM/scdC8ZmsOR+XjGXQRA6OgJMQJEMcnc=;
+ b=O0g5MoFY4+HQBiawfVJUH2WxsWvmzGCgEQM7aLf5l7y+LP/mAt3M/kG1R/w+t9GwYdBCufBwVgXATvnCnn8YIzGB6F9WRDtJUi8d9Gst6UKzeS7HySGP2tJKfypnaOznCXoIOtzvoFm5v0GGVHAZRdUVH5YbDrZxUFAMMJdxi6IUnrP6LA3GGyWoIilwZNercSVqL0Z8hNHkzD35O+xSdlv5Qa8A+Gu+ckK6XDgdvdftqF6J5A/HuqgmXn9MpzcRJql1zqtDOc5+fq5U1IKh3YSP0J4rt3GnrMUNQVn8ezIhHlAlSYc3Tt5rnXv6UVpqGxFbXbNICXK4hFWQmNIX7A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM8PR04MB7809.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 16:49:41 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 16:49:41 +0000
+Date: Fri, 18 Dec 2026 11:49:33 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lakshay Piplani <lakshay.piplani@nxp.com>
+Cc: linux-kernel@vger.kernel.org, linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com, broonie@kernel.org,
+	mfd@lists.linux.dev, lee@kernel.org, Frank.Li@nxp.com,
+	lgirdwood@gmail.com, vikash.bansal@nxp.com, priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com
+Subject: Re: [PATCH v24 07/11] i3c: hub: Describe downstream ENTDAA devices
+ to the parent
+Message-ID: <ayVkHefpOu3PTeiv@lizhi-Precision-Tower-5810>
+References: <20261218065004.3915317-1-lakshay.piplani@nxp.com>
+ <20261218065004.3915317-8-lakshay.piplani@nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218065004.3915317-8-lakshay.piplani@nxp.com>
+X-ClientProxiedBy: PH7P221CA0037.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:33c::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,87 +98,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-6-seanjc@google.com>
-In-Reply-To: <20261216042525.65520-6-seanjc@google.com>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Date: Fri, 18 Dec 2026 17:49:25 +0100
-X-Gm-Features: Aa3M54opZTKt3UQ5zwfYNc5eAnsbVwtJoWD45m3iWcmTKbKS92yPTjsIVwA0dAE
-Message-ID: <CABgObfbbdPhRpOS7AGR4aZwrbG1wiAGd_4=pJD3JV55OAdjsqw@mail.gmail.com>
-Subject: Re: [GIT PULL] KVM: x86: SVM changes for 7.5
-To: Sean Christopherson <seanjc@google.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7809:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a718fa3b-0c3d-4d52-822e-8a64c1211394
+request-id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
+X-MS-Office365-Filtering-Correlation-Id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|19092799006|1800799024|376014|11063799006|56012099006|5023799004|4143699003|261009223027099003|22082099003|18002099003|261028144727099003|261021123027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Lq58Q3VXkqnTNuMYjR0eZpvmy0wwFuZSJhGkcswLvqQoQTzt+9u2doOBxeZ0F0P4P1LaLDQUV2diUve700tht+mxRrsSoN8NVt/eNG1mWcOG2f312wz3xtDvo0KmAGt1IWWLii30tX/bqii6lt0kN1r4eZJpDFxxtT/GFlZ5ctyr0ciVBmvh3mtTVcpdnpYF66EnahQTqFoNA71egkgSR77nI31jRAIM+zwJuvUeQnoOiEG7egtoHzPqM86PUW4Ner45KSMo1Oi7qvK6Pti/B0/g65obmAn/JxiQO84oq2cR/mJg2giKFzszYKcMoR/rgb5mU+NcIZjZp4y//gaBEMAviVUXlS0oWmj2ojV+T8h2XS1EdxTGBu9UdOxo1/agVnhJrwDi4+hbc732FzPKlNLp+kElBJE/iyHd4RHxBERhw1Yvxjo/kEQj3CyHy+mn7cLx4hb2HHCvIn7NXUqU3asuNqGcq6Ffao4rcAiRp+Fm6nK6sbkwBeoX5WVVXHbNmFkxO37+bkiR5018ycwkzE1UdNykBQWAoE2SE6vIq8lcCCoX3pCtmzAFDKbqmqEIRZcm2xfb1zN9+wuj+sfeffQ/GwRQJ9R3xCOQ+dMVN0mNHNDlnfn+n26suX4oex6gNdPXQozm1s4Ics9DBCnU4FpuXY2oCmAoT1lZ+x0inpg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(19092799006)(1800799024)(376014)(11063799006)(56012099006)(5023799004)(4143699003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261021123027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?xXBDx/rEfF+ZZ+hoJIGjbz+VO1Q78yYvWeOc7dmxoOsFLvZMe/ExsoI0P5Zu?=
+ =?us-ascii?Q?gBVPTyyNjE07eZfnYe3KuJdvrMuI1Y25M6HTlbSpEY2+V8naPc2AHOe38ccA?=
+ =?us-ascii?Q?orfBzY5LhckkiPAsfyOmVBjv6IWS1KNvMpsTrIV7qVJWBPsH3BefD8qIhT4F?=
+ =?us-ascii?Q?jMTQ60FfSHfRrCDg/rLbavZ9DSTttjdnXQNHkizW7JoV+zvJQoY1KpxtJUXy?=
+ =?us-ascii?Q?mFfkUZFN219xDfdgfp1hB8aKpBM7YHHKNXas490W1oe3SgFll7MVwwFSM5bq?=
+ =?us-ascii?Q?Gdoai3i0WnRczMuQczJTGIZBq7Vs9P5SGZ2D23OZ0aU6s+yztYmSXqW0284q?=
+ =?us-ascii?Q?8yhACldTWe1KZerQCi09WwbrL0ExF9qGKv2uQEhZodTBVdYrCmcR+J96X8ez?=
+ =?us-ascii?Q?udNWfIQ0TKblDdX0q27P/Ts2NzrbSZ5oTauRKSXwirhVO1P+80tCVAY+9FpA?=
+ =?us-ascii?Q?HhoxMfiYmjQC5x+UdmokiRaspu/7lkS0rM4lFHvjtU+KpeSZL15AdX24wkG6?=
+ =?us-ascii?Q?Eezbfoe+y87NRX5YPwS0cNKN8C6iaDvAg/MFIvkQJZJsi0EbVZ+/BdciIhVY?=
+ =?us-ascii?Q?1+hvdllT9DgCp3hH2kBLmxgshZXzgPpwfn1vxWPrYzE/R6zKdXsmomxhalOb?=
+ =?us-ascii?Q?sdBucQFvWSUfYUUWIKELPZSNJW3KJ+VLBUBoBhEyKVkEODkSmM+RpGPVk4J5?=
+ =?us-ascii?Q?sbVFy04VxngjW6tIjiOnVjzb+Yib0aoYpW3eoWZnTGak71o7z9iNtQcIJLoZ?=
+ =?us-ascii?Q?QF0fqeakxPgDWafoZIr2kZNSSr9fzjIdlj3FdvDkV41S3kvOHJ8/EGtTRTIR?=
+ =?us-ascii?Q?A7rcKiuNSlhrGQaocbxjxdn7MMwfLiR/60Ga7SMlOr2i3cKz5UGpzQS87D8j?=
+ =?us-ascii?Q?c+MBOG/k4PMYq9y9xr9z69w8RusgIJbIXLkm6vJr2ftnj2Tts6vUmseGDIrU?=
+ =?us-ascii?Q?gHzhgQ07XYiTY0tzqMuxZbxEVVEnisxUMvSQgZIbeGgDmFYaIHy9698wIkcv?=
+ =?us-ascii?Q?j/+5OzW1sGHvcGMr2Apib0hK02uHb8cHaNA8r/R/Wy7PEvKSnWZdaH9n/b+I?=
+ =?us-ascii?Q?nDQMPKvGIvEq4hrWiTGopGmktxcc8F7nWuks5Bt4bVaTyPlLN2kTdl8W/Wro?=
+ =?us-ascii?Q?nQLjr04bsICDHc3YyoC5oeIl+wHszlaJ7N2EinlUqCv5BU+PLWQBM+QbRNjR?=
+ =?us-ascii?Q?OEnrLLtCG/ZWIBpODiN46/CBLktgSBMthC1B+PUumsk1xAYY28uMbao+dXKh?=
+ =?us-ascii?Q?gnueMuQVVP23N8407/73P6xFiRF+sXgxLWzS9j/liyMciMTSm/AuTxHgkRDB?=
+ =?us-ascii?Q?AOUN4DM5/aPTo4KAica8euTqOzXmNF5/Ucia5Ias9IlFwUg4BGG/nBC3UyWS?=
+ =?us-ascii?Q?pfCylmxI9SggbSrSxuobXSsei1q4yxKZrQNAbI96uf/dflteFJs3OGjPWxJR?=
+ =?us-ascii?Q?LkDSxEsKI02N0fyj90QP+oih6HYDzcjsfPDZLuqIh4lX3ANGrPN1rESOPAyk?=
+ =?us-ascii?Q?rT9a+wH1nnK7NcEccdhqQ0vEI6ZpgjV2UEZOYKccElqgsgnZUKsjtiVlHuBK?=
+ =?us-ascii?Q?FT3RZZe9Tof8Mtk5N50kq+4LqYyfceCGifoy5yV7IW3yQFpBTe9yWhh3wC21?=
+ =?us-ascii?Q?yrNy2WNby0AW36Qe3ErW3MZayN1tk0yUWUdYqCGDETEPNs3FB+D7ihEiKcBz?=
+ =?us-ascii?Q?Z8/IUqrwiRQENmoNDYDsQOUVvUXvdsojPEOE8W65gpprXVDDNtb2KsGTiznh?=
+ =?us-ascii?Q?/CNsxgG/6SfB4Rvl+c7y5KnWFFgtz6ZwEpRnrRf4RCN0nf2ajXnN?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce8c0235-bf69-4d4e-f893-08df5d26e95f
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:49:41.6390
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kyvvSapKcD1crWYxLQgzUYqvaPPDrOhIhulqLbkxBFzt+Ko0l46wv8f4C9VAVUH604MJ/UV+Y1o+vbflMza3E1OfVKctt5PQb7pQ1KVN3pet0LKEZlneRrZ/IcTPOKjX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7809
 
-On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
+On Fri, Dec 18, 2026 at 12:20:00PM +0530, Lakshay Piplani wrote:
+> An ENTDAA device behind a hub is discovered and registered by the physical
+> parent controller, because i3c_hub_do_daa() forwards discovery there. Its
+> firmware node, however, is a child of a target-port bus, not of the parent
+> controller, so the parent never parses it. The parent therefore cannot
+> match the PID it reads during discovery, cannot apply the requested
+> "assigned-address" with SETNEWDA when that address is available, and
+> cannot associate the firmware node with the device it creates.
 >
-> Jim found himself a good AI model (and a few fix from others as well).
+> Describe those devices to the parent with
+> i3c_master_add_entdaa_boardinfo_locked(), from the same Device Tree scan
+> that reserves the other downstream addresses, so the parent recognizes the
+> device it is about to discover.
 >
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
-fb:
+> The description belongs to the parent and is kept for its whole lifetime.
+> It survives a later node in the scan failing and the hub being unbound, and
+> a subsequent probe of the same topology finds it by firmware node and
+> reuses it, which makes a partially failed scan and a rebind safe to retry.
 >
->   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+> A device the parent discovered before the hub was probed is already
+> registered without this description. Rediscovering it restores PID matching
+> and the preferred address, but not the firmware node, since only
+> i3c_master_register_new_i3c_devs() associates one, when it creates the
+> device. Probing the hub before the downstream buses are reachable, the
+> normal case, avoids this.
 >
-> are available in the Git repository at:
->
->   https://github.com/kvm-x86/linux.git tags/kvm-x86-svm-7.5
->
-> for you to fetch changes up to 985f2fff3ee540d9faec6ddf1385eaed11620533:
->
->   KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for an IRQ window (=
-2026-12-03 08:41:08 -0800)
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> ---
 
-Pulled, thanks.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Paolo
-
-> ----------------------------------------------------------------
-> KVM SVM changes for 7.5
+>  drivers/i3c/hub.c | 34 ++++++++++++++++++++++++++++++++--
+>  1 file changed, 32 insertions(+), 2 deletions(-)
 >
->  - Drop KVM's completely broken emulation of MSR_VM_CR and simply treat i=
-t as
->    locked at all times.
+> diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
+> index d7b88ef8b654..dbed88456624 100644
+> --- a/drivers/i3c/hub.c
+> +++ b/drivers/i3c/hub.c
+> @@ -1350,6 +1350,23 @@ static int i3c_hub_reserve_dt_addr(struct i3c_hub *hub,
+>   * controller is registered, so a node accepted here can still be rejected
+>   * later, after earlier ports have been registered.
+>   *
+> + * ENTDAA devices are also described to the parent controller so it can
+> + * recognize the PID, associate the firmware node, and apply any requested
+> + * "assigned-address" with SETNEWDA once the device has shown up, when that
+> + * address is still available and the command succeeds
+> + * (see i3c_master_add_entdaa_boardinfo_locked()).
+> + * That description belongs to the parent and is kept for its whole lifetime:
+> + * it survives a later node in this scan failing and the hub being unbound, and
+> + * a subsequent probe of the same topology finds it by firmware node and reuses
+> + * it, which makes a partially failed scan and a rebind safe to retry.
+> + *
+> + * Limitation: a device the parent discovered before the hub was probed is
+> + * already registered without this description. Rediscovering it restores PID
+> + * matching and the preferred address, but not the firmware node, since only
+> + * i3c_master_register_new_i3c_devs() associates one, when it creates the
+> + * device. Probing the hub before the downstream buses are reachable, the
+> + * normal case, avoids this.
+> + *
+>   * Only the addresses firmware describes are protected.
+>   *
+>   * Return: 0 on success, or a negative error code.
+> @@ -1401,10 +1418,23 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
 >
->  - Sync CR8 from the VMCB to the local APIC after marking the VMCB clean =
-so
->    that KVM doesn't clobber the dirty bit if the sync itself updates the =
-VMCB.
+>  		/*
+>  		 * ENTDAA: the address is a preference, not a commitment, so
+> -		 * the slot stays free and nothing is reserved here.
+> +		 * the slot stays free. Hand the parent the description it
+> +		 * needs to recognize the device it will discover.
+>  		 */
+> -		if (dt_dev.mode == I3C_HUB_DT_ENTDAA)
+> +		if (dt_dev.mode == I3C_HUB_DT_ENTDAA) {
+> +			struct fwnode_handle *fwnode = of_fwnode_handle(child);
+> +
+> +			ret = i3c_master_add_entdaa_boardinfo_locked(parent,
+> +								     fwnode);
+> +			if (ret) {
+> +				dev_err(&parent->dev,
+> +					"%pOF: cannot describe downstream ENTDAA device (%d)\n",
+> +					child, ret);
+> +				break;
+> +			}
+> +
+>  			continue;
+> +		}
 >
->  - Add missing VMRUN consistency checks for CET, and actually disable
->    interception of CET shadow stack MSRs for L2 (when appropriate/safe).
->
->  - Fix a number of minor bugs.
->
-> ----------------------------------------------------------------
-> Chris Oo (1):
->       KVM: SVM: Sync CR8 to the local APIC after marking the VMCB clean
->
-> Jim Mattson (9):
->       KVM: SVM: Stub out MSR_VM_CR to return VM_CR.LOCK and ignore writes
->       KVM: nSVM: Mark all of vmcb01 dirty when restoring nested state
->       KVM: nSVM: Set NMI_VECTOR in synthesized NMI exit_int_info
->       KVM: SVM: Set NMI_VECTOR in event_inj in svm_inject_nmi()
->       KVM: nSVM: Gate CET state copy in svm_copy_vmrun_state() on guest S=
-HSTK
->       KVM: nSVM: Mark VMCB_CET dirty on active VMCB in svm_set_msr()
->       KVM: nSVM: Add CET shadow stack MSRs to merge_msrs[]
->       KVM: nSVM: Add missing CET VMRUN consistency checks
->       KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for an IRQ wind=
-ow
->
-> Priyanka Mani (1):
->       KVM: nSVM: Check full nested state size before writing to user buff=
-er
->
-> Sean Christopherson (1):
->       KVM: SEV: Ratelimit all #VMGEXIT-induced info and error messages
->
->  Documentation/virt/kvm/x86/errata.rst |  9 ++++++-
->  arch/x86/kvm/svm/nested.c             | 35 ++++++++++++++++++++-----
->  arch/x86/kvm/svm/sev.c                | 28 ++++++++++----------
->  arch/x86/kvm/svm/svm.c                | 49 ++++++++++-------------------=
-------
->  arch/x86/kvm/svm/svm.h                |  1 -
->  5 files changed, 64 insertions(+), 58 deletions(-)
+>  		ret = i3c_hub_reserve_dt_addr(hub, parent, child,
+>  					      dt_dev.init_dyn_addr);
+> --
+> 2.25.1
 >
