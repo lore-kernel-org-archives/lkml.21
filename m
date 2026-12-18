@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797590813;
-	b=s6w/dTs8FO/mCTz6cWOQ0BZCKzP42WLrf/MS5e+YEpLingMcFkwtyYzpqmwVDJBE3Xjs
-	 QCDSqhod6n/ymxonGnZ2JsR3sJFtwS3bLH6DszVNVjAjRh6fPbHXOklyZi6y3vb0VVf62
-	 pd0ZOBVphrCJPumyidpZsx5XfwfaTqmVbCkZS8NUXyHepXnTu73fbnRxjSSQsHOOjz5Fo
-	 HZxOVAb5QCx9VoAZkusPor3Ojj92XCseIEPwJW/bPOopjq5P0DYLfi16Jf0Em14QAE+q9
-	 1G22DOj5bh85bJSH16Qpkalyq4ATOYjsQvOSY2SlyUxTwXs32xvZO61JOEyVG19/m+A==
+	b=2maWmrCJ1iqZRxka7xl8pooi2UCYoLoSh5jVRzsDfiM2SDPv7j49QxjIsZ9TyF5OzMpf
+	 8iNvYJ9KcKau+whPaAQQFvnf9eLkN1Q2Bz38sAxFgxw+xCC96lnyL3C6cp3GvBKZLD2EJ
+	 HQe1TzLRjvwvQmUpnzNzIfhqeeT+jXLH12iGG2Fz7TOVCOXqFR4za0cC4mCEPEg1Tk28l
+	 7bspJKw13XSvx/1qmxt6iuqXAucT8u9kNjwBfzIRFsFRNxudWhLLQHQnmLScK4ZczKwcw
+	 FyblxUgAMdbxRB1IN963YHsz1Bp5tn9dd8JQvL53IF+GVwVP4/UuyPWME1mTiMHBxJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797590813;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LECfFv8me8cYzEbZPe1gN3oNDFX0Yb1ILzS6DWNX3wc=;
-	b=J7NfjK2fw151YnBTwGMeNhL9+PWYC8NMYyJADhWhawBoYdOGCXmq5jowVyvK9i6GrBLL
-	 U5RRHcDc5XE8QlQKJ18AgQAN+9VDJh+3Ee74Dv6PDOsJAnONbjQm/l27TYjbnnREC2RzG
-	 679pFFiazz7tcUw93BM3EAGMnW5GxwunjscE3QPLRsJ4vsqMZSkSPah19tteehEQGTrz7
-	 f7G2xQ0c51AL6xRKOqKw2DXo9bXesQ5TgjzyX6uHygB6X3D3OBY3pjLL9Lg9txCVDhvYT
-	 nzvIbUxAQDlfPtTfiLxnRm6SLIlw1Cs0AS7pfPSp0+X7LtOKFF50ayGKoxmJg7HrROg==
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=MBd+az+H8HRQy5LvcoGHuWDbBWsHM7c0SK7hFFYI+Bw=;
+	b=eYgm2//eXdXZvYgay04ciE4CvhEK1UJ54GK6Y1ClhRey0/o/4HVhivDKpT2lnsxLdoOM
+	 idE428zbFcHBp4ndq+4aWvAi19bfhOY5RFsD7D1VzjRlAHStA64PJ49rM4eyGWtxt+Q3L
+	 PFMRjgA+B1RphtR0KwQQCG+y8qWIWPIVw+CMENrUWKqQEwfGeCigZbjoqocr861rnEuZx
+	 tDouv1KwUEmyEqjZrLFVA/yMR/IzPMJlF4HzB3IsCNpUZ7JBIhJpOUMc5r3MFXCLHPAa0
+	 1e46BHpIZBtz83y2DdSKUoxUz9Peik+o9Sv1Of0mAexFNW+QXWAFy8tYP5aVW+ajdmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12CC0606A32E;
-	Fri, 18 Dec 2026 10:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CC0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVG8HVST;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53218606A331;
+	Fri, 18 Dec 2026 10:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3767C143D;
-	Fri, 18 Dec 2026 02:46:48 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 79D673F86F;
-	Fri, 18 Dec 2026 02:46:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797590810; bh=igKKGoNeOMcC7MbcjB2ytSyyA+6yPgj4/sOxhj4HUgw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=b5INbmwiyr5r3LOZsqx7tht9vuFAd7bxx8HDBUAIiXhJOBhjykE6z6Wd+jLAgUlqI
-	 Bc2ntsI6D37ajrB4RIP4xGyiYfb5RPQDDtetjYutIl7C8y9/LSEkGX092oAuAf1iQV
-	 auFzXjsGl6J6IAGPo9/qG8hF+WtfLBxxZIcL4QQc=
-Date: Fri, 18 Dec 2026 10:46:48 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: James Clark <james.clark@linaro.org>
-Cc: Puranjay Mohan <puranjay12@gmail.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	Kunal Pathak <kupathak@meta.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
- branches are recorded
-Message-ID: <20261218104648.GM7232@e132581.arm.com>
-References: <20261214143216.238361-1-puranjay@kernel.org>
- <20261215160228.GI7232@e132581.arm.com>
- <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
- <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
- <20261215184917.GJ7232@e132581.arm.com>
- <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVG8HVST
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DB71F000D9;
+	Fri, 18 Dec 2026 10:46:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590812;
+	bh=MBd+az+H8HRQy5LvcoGHuWDbBWsHM7c0SK7hFFYI+Bw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=UVG8HVST354E23xaLBptgQIYBUWjZ/Hg5fUWO7weUzEg2o+l/fWfp4HbL52kqrPq5
+	 MB4M2NTqKEtuEjwv2cFaAAgBH2zJOQvDA36IQwDYW247adl+/KMMHy9IC8r97Gv6Ep
+	 ytXHXUzptfTu4N5w+oz1nQF7hC5mUozQcqjqw9Jm21/rhnNntOr8Opfk8TCrUH8v+V
+	 FFbubvRrO086tqVOMNZXVbXczMGq5ZbYO22vmZnhLBZ8Ucd1y3yXE/VPxUeffGvLxF
+	 UH1kGdjO8m3Jgr/7FOx2Me+fyeEPw6+nfPIAfQ6N7ByX3pHBoAVIUug7Kf7aQmAd0I
+	 K3DaEjxsVNYXw==
+From: Christian Brauner <brauner@kernel.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Josef Bacik <josef@bacik.io>
+Cc: Jan Kara <jack@suse.cz>, Seth Forshee <sforshee@kernel.org>, 
+ Alexander Mikhalitsyn <alex@amutable.com>, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+References: <20261215-b4-rename-whiteout-v1-1-5e646a093c03@bacik.io>
+Subject: Re: [PATCH] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
+Message-Id: <20261218-fernreise-seitdem-musizieren-3f140e53809d@brauner>
+Date: Fri, 18 Dec 2026 11:46:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,48 +59,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
-
-[...]
-
-> > > For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
-> > > it together with kernel branches would fail at event init, since the
-> > > handler's own branches would then be recorded. An event with the bit
-> > > would not be scheduled together with branch events without it, the same
-> > > way as differing LBR filters on Intel, and a group mixing the two
-> > > would be rejected at open. Without the bit nothing changes. Does that
-> > > sound right?
-> > 
-> > My take is this patch effectively reduces the rejected samples for user
+On Wed, 16 Dec 2026 15:17:34 -0500, Josef Bacik wrote:
+> may_create_dentry() makes sure that the caller's fsuid and fsgid are
+> mapped in the filesystem, but vfs_rename() only calls it if there's no
+> target.  RENAME_WHITEOUT always creates an inode though.  For example, on
+> an idmapped mount, a user who isn't mapped can rename a file over another
+> one and leave a whiteout without a valid owner.  Then nobody can unlink it
+> until root changes the owner, they just get -EOVERFLOW.
 > 
-> Only for this specific use case though.
-> 
-> > only recording. When both user and kernel branches are recorded on the
-> > same CPU, this patch keeps FZP set as it is today. Would it be a
-> > reasonable trade-off to avoid adding a new ABI?
-> > 
-> > Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPUs
-> > that support it, potentially reducing the mismatch cases.
-> > 
-> 
-> It's hard to tell. I'm 50/50 whether it makes sense to make this change or
-> add a new flag.
+> [...]
 
-The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
-after overflow. When BRBE records only userspace branches on a CPU,
-the kernel is a prohibited region for BRBE. With both FZO and FZP
-clear, user-only counting and branch recording can continue up to
-IRQ entry from EL0, consistent with the sampled IP and FP callchain.
+Applied to the vfs-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the vfs-7.5.misc branch should appear in linux-next soon.
 
-I'd also consider whether llvm-profgen could safely recover rejected
-samples by checking callers. We'd need similar support for kernel
-profiling anyway, and it might help us avoid adding a new ABI.
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-I lean to this patch, but I'll leave the call to the maintainers.
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
 
-Thanks,
-Leo
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs-7.5.misc
+
+[1/1] fs: refuse RENAME_WHITEOUT if the caller isn't mapped
+      https://git.kernel.org/vfs/vfs/c/d3552fed23cb
+
