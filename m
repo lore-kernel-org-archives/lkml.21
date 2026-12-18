@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579296;
-	b=oLqDvaVeBi6hxZ6HX/IqlBIJ8lWxO2GtbtkrGlhzwcrd0Udsf08TEnvTypbfvJ5AxPvR
-	 JH9uY0oMRnjbMAcwIt/fW+awbo/dka49m+Qc+oJ2en1/ntkVPnJvB1q83/4wNpKGQgqMN
-	 u7uYA7eiRqz+4HXr5Nbc+VDOUz0iqnys5zB77py5mlTAChM4P/Uoy4u9WgT5SbO0qxdCX
-	 dvm0iS1hrFEEJM0bFiXSBQPR4tpyyirP65Ewd2l+c7RsmT1NqZSWjJu8LC9sJaWmRDeSC
-	 lj2vPAymSZTBnp7MwbLD0lNYyiUhOOVSBoc+KlRtHrfaqKlHa7qEe5VtCklQbvi68tw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579296;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=wAO7pfuqaF3eBmSeSXJMW/LgbKT9A5t0kr13DFXyO+s=;
-	b=nIkMMBYpCgZdGrL3YPbBi6lNFlunWRPrYgbANYiTjler6n3n+2BIRFrOmZsNpzZxtjxE
-	 1C1tRqW3HjXeQzqaEzOJHR103IjHxmGqXJczxLRyPaQyoQPbxTNGuT/UvVy20IYvWrIWe
-	 f4lfo5DD84AHZId98EyNh05COw3ddFJO1RbOYrT3yDugI5vWkpCHjrbaT98snvGZn0GS9
-	 Gxo0Ja5TbyF9Ww/tfeIKOqp0+IOMA4fW5zsASVmJfdBiQzHvW/nVrCeYM8KzSH9AqCEIY
-	 FPTBDztgaAU4Ub2t2KYYw4OwlRz8b82dLS+s5/mue4+nRTHV0YZSgGfqT84O45O/Jxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KXoPuSfN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958DF606A32E;
-	Fri, 18 Dec 2026 07:34:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KXoPuSfN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797579296;
-	b=j3G/U8A1bnu9WfSVwFp+mowqq//NZP4Wx+mpnSqJKoOcKssqjWRGZ31hxG8kvR/zi/Dg
-	 ND0cReeeIblvKe+RpTzdT3HuC9jRX9Ur0CV6itzj4KwhesVJXZ34caRsiHr8RofRvJUJu
-	 OzvkiR8ygAMFKeWORG1Q56/aqP30PyDbl0PPSKxIiDPwbLWRJ6vpf/jGpn0ncGK51xfla
-	 BmNtDlccI8SvJxY7G1PnQBWNNSrCj+wgEMD2SfGpreKorH1ti69f1TbzIeGCczniIShod
-	 vxlvalAC7OUxPgYajDkKgv5EKXJhUyJWruJdqOGlHKPVRtz+RvscQjCTKsgFyHNce7Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797579296;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=wAO7pfuqaF3eBmSeSXJMW/LgbKT9A5t0kr13DFXyO+s=;
-	b=VGNZuDudbEBthyOyJWA/cIT6jKpZluW5Q1vt779W5YGceBcWVtSwlC2SAtE2NYrpH+iu
-	 hgBLmjB1z+AK+4100ZYS8nQKz/KaZPmC+Ts/WLNxYl+bj1X8SYMR3zm1/3RaLLYevw2v2
-	 dq2W1VzgfoVtUJAHKesyFDe5bvBCjmaXLa6OS2Xx3ojjz69S1mCRzmuWVJuB6xjw+y5aN
-	 /S3JZD1m0SeiLeMPqkq940dCzPj+fzQRdkmmn1EHGpAmcC9k7pPWKdeZbwUMmn9doUQMs
-	 ZDjl+HitzWaYWsCF1v86yF2PY8ioliji2IHS6BaPar5OI4RQ6yiXNneM5i+Q5GCwYAg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797579330;
+	b=iun3QCalChFgOhrmgsN3W+TEO5Cha90duuuziNlp04KL+yzX+fUF0OcI8YS37Mz94mHt
+	 vt22/xlPiqqZ28ifN88LmpoaP4jh8l76+G18+P4r3dvoh9nLThnGH1LJ8dCCDJh8SWRPm
+	 ft/Rn3NEO7x+yNKs1TeweQOBjGH1asV8hoOs5mn20nUFpYtBr5cfividlcfH2h8oby6wO
+	 tA07nlJc8uTjhroX0EloD6A31twwpwF/UkKc8qeLXZOflhkSCnX2o10wAo+NjZquH/md4
+	 KDvTThKrs5zQjrQ/ieTa/kogdYrxRmKYtAmaCw6w9DH2I5vZ1n5NTRKVZRTaolbMBKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579330;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
+	b=4gJKeVjxbkhhbV0dmv9MuN1tlWRMzO/wsf+3Rvh1HPFpUlGYbNXNyOY72gyl90LsAaeG
+	 vOVIkrYoF0cFK/dfLbom/9h0BpSs5J7rMYT45pcB+2xSlbr9BhASfR7/PbCFuonvXQRGM
+	 fxfXOXLVcGBgprqxLkvgb1KItpTxYVUBkZBWLoqa//cm81s+l8DeHkhjOwR2d/ldMgEO2
+	 2w1hvptCnY4fvEaQ8oNE04A0a5n1gzO8L4CaD2rtatirCiKRSgf0q1gEhZHV+dhJT9S5I
+	 NB6i4qDfyoO2IOodJYwXTGYlu4qr5GFypuLbyfGL3ghyhj0fdRCWY4z6rYsNvcx7hgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="iFk/qyhb";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 96DE01F000D9;
-	Fri, 18 Dec 2026 07:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579296;
-	bh=wAO7pfuqaF3eBmSeSXJMW/LgbKT9A5t0kr13DFXyO+s=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=KXoPuSfNRyuwwzib7YUvVbHnTzV0UOlmNiPGSP2iGCl/8RwYCi98YLAJ5RaooEHlv
-	 yyCmZgJYzlL52zvy90esiXRwwaasw7vfY5y3V8aGb45J8IgILwoBI44DbaCfU90ZhI
-	 dfnISf4NmqDY80VQ7nJ7UxJ50x/xLN8e8PKESDeVFgntdDqfYSKOyKyKZD2/BEMg/z
-	 OckY/iv9woTA5oJwOmzd3GQBrK/ExdLMoQWXWtGhy6pLqKAC6MEZct323FlMX2UxE1
-	 y3G8xFp3hZuJ8Kgqh68D7ipiApuRLcutBjwE2igxjhkXdYVpBJrWzrHc+vxbWuBpr+
-	 4kjWHii5XO69A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 28A854966E;
-	Fri, 18 Dec 2026 07:34:55 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Subject: [PATCH mt76 0/2] wifi: mt76: do not fail a scheduled scan stop
-Date: Fri, 18 Dec 2026 02:34:54 -0500
-Message-Id: <20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBE4606A33A
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBE4606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iFk/qyhb
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Ps7E2852072
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=nDQQFiuFNr28Ox/vNuNNDpLa
+	Hne0gAr+nCNsD4baoXQ=; b=DH3JrUUbkswqTnhgONJnXdVDEyqiv2ndvDXjbhf/
+	ZilhFtW7VTXk3Ie1ATQfeaRgaF67v6dRjCGjjxslnS+4f0b6DZKzMahogQ8Cp6QJ
+	/e7wQl8SK6u0wbIlicafTSHUhrY0UrJP5bkjkX84YfwZlKAJIabNF95lZxPtmdXy
+	RnCaZ9Z8qd3zuO5NU4tXBBQ+RetsUvfN28rFy8Ufdy5CFszpi1PZ5UHAcTb9Iw19
+	0gaj+cwvNWieXkMe9lY4t16wOoIHsCpS/pGnKFgIivUPoNyhlAo4uWZGeyq9PNHc
+	0b+m6zaUhyKv4DeKAAJ/5x46BfzGyaKDZ+EJmTWX+rBbPA==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb88sw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso1024545a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:35:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797579328; x=1798184128; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
+        b=iFk/qyhb7I3OpRhWGefrYTrm24gzmKYDJdD6xJQ5KG/FxeNgBb9CoqlUqJvLmLdCw0
+         6dBSX8iGqMGmsoI4Hbqf8JJeJAAdSmsxleVdqPElvgOyCfoLmY1FL+R+9vlhTqpw0gY7
+         wBMre4XaEL9YwKri0/VmsDfRSlG9HrMJijJJkxFOJA5g439/L2++B/FIeDFDZL68bd7v
+         T/kAB/nflmb6un2G7Ymy8fSy8mK0k1YQfSinbdYTjAFu/lhLr04X8Z3Rkct1qhd824uK
+         VycfWn9S4A4+vv83bYpsgYAj1LdoU1K2RuWlquNjP/hqtJUcWxay1fBrSt7MO/AnO/6D
+         Ls4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797579328; x=1798184128;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
+        b=DtAnjonOQusGJnabWsAYqJh677T9PrQVHvn57MsBfPzB4tslVe/ZCzA22Ehvx1TMee
+         BwmdIYFo/RlihWcY754XOCGqvew9X8GiM2MQMTr/nqRDnbThh/JmgL37p8KwDiePFZb3
+         H3d5vSwwRTD8Hyji586+L0xPBmI/1cQ6/Qnv3SJlrAkTZ9cScFcss3OZoOxcBvV088rx
+         6elhMboTvtemza/NUn512R15ZsDkJVjQ5SWBvM7KKFet+kAdEWs6AaUwxrbLou1J1tRN
+         wHf0MPwH+HFMvMiOFTdDP2w/I1c4+KUfVZLToUyUY7FKzs/EvWIlguns01QSSPwy3Y4B
+         sILw==
+X-Forwarded-Encrypted: i=1; AL+hErFQwKVtwBO2vls9QjnNkvBQTtQdF5cAUItTqmTMcF12uAtdxAFg1tlk2c2hjlFUY5sWf2Exgu6RZb8lUII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPoebKHCqPwI7cKraMRD834mHgZKr/sHM2jZ+T1RQ7vAx2KYi6
+	wtRcMiL3s6BqOqaPEiv5k7ecTAa8I8p/S8380ffY7GeIq4odFVz3dXsN3Xh64Odj97rfXnLg9g7
+	oLn4D6p29QTWIAAzHvovCcQGlbyHsNny10CCcHIUdz3mDTGQGMx48OA+E6gi66G6nyxsWxcxu7S
+	c=
+X-Gm-Gg: AZFdTZd0z27wnGSk2ic0KefWU6ryJnwV7LyRlg9p/hbtFFGh7YYUlaZMEihwDImtowM
+	wvtfBy4ytp72EGdxjCG4Feuissbb+TlBe8rxrGyLy66rs9Jbq3KoJ+KrtQSanvO4GHTDt/yHk/+
+	V37Udfge4p4VldaHd2e5L4dSYxPf+SS7ESZvuTb+5su1znj79AP+olx8SOpXvjWLyAfdPoS4Efm
+	SJkPbMw5QON837lY+2A6Gvd0tLhSEZKztMUy3Y1x0ixC1i/zWD4Kb/kaQKiWwg3ofJwyp77repf
+	xD0flm93b8LGB9s2orTxmbXth6DN/nIFnFpfDEnq2o+AqLHu0L4QudkdHHoXRZIVYqhsL9uwJc9
+	dXammg6pDk1xfN4zNOVOXmieDYK0sKMzjiaZAedk3qZFpYkW5PgXRecVLWsWh+zdTQ7ex3XUrcg
+	F8feO9Dlfkhq89F0zHZg==
+X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172406a91.16.1797579327957;
+        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
+X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172377a91.16.1797579327253;
+        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
+Received: from hu-vkatoch-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm1411794a91.2.2026.12.17.23.35.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:35:26 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:05:19 +0530
+From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Bharath Kumar <bkumar@qti.qualcomm.com>,
+        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: misc: qcom,fastrpc: add iommu-ranges
+ support for context bank
+Message-ID: <ayTiN7fVtTz/tgYt@hu-vkatoch-hyd.qualcomm.com>
+References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
+ <20261007-extended-mapping-v2-1-5dca3aa2c2d3@oss.qualcomm.com>
+ <rhxwm4kgyel3avii2przixvayml2klaeapc42jbxc7a4eivgdc@cggaeh7pdcve>
+ <ayPA3FHymeT3nvnt@hu-vkatoch-hyd.qualcomm.com>
+ <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,114 +133,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvMDaSaP+ytiDNqnLYCqNGwPx3
- 9fNxzu428Akqxh01QZZ3mo6TwXcqYJ476dRULkw+LMPzrsGhxpZbcE6cQxMEYmS40tLvml7KNm
- SJennv7zCc6UAt8Paa3hIXH832PcvKXCZzHoAAAA=
-X-Change-ID: 20261218-b4-disp-4fdc6d7c-77f1d397289a
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Leon Yen <leon.yen@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>, 
- Soul Huang <Soul.Huang@mediatek.com>, linux-mediatek@lists.infradead.org, 
- Nelson Yu <nelson.yu@mediatek.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Matthias Brugger <matthias.bgg@gmail.com>, Rong Yan <rong.yan@mediatek.com>, 
- linux-wireless@vger.kernel.org, Deren Wu <deren.wu@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, Hao Zhang <hao.zhang@mediatek.com>, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579294; l=3702;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=ULbk1vyaPlt7lZeyX6zkLw6ExmjbNtyHGcGYcoTPDdk=;
- b=SohDlylhx5FxjoCknrTR0fDtBd03TlCOVMYQEgK0dSPxCkAcbBGEJRzHJdLQ+vj05pYKRorNH
- wNGpaQx5xpLCHeAQsySkTO2V3xC1kSITtvm3QO1wPd4E4WZ0+69SB3i
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
+X-Proofpoint-GUID: ZJqQODQmviKekRhisJ9O7DJdQO-FMq10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfX6jUATk1kPfm5
+ JGRgqHTPeTUfTaoBuYrQUcP0/jJJASHem4P2a5kCRTDfFKJKQe7l6aOIe2hJS3Douy8JdQkUKFO
+ Ny3n860NlHI4mYFfRmQZzTZ80EK2eL4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfX/nlJNIMDKDjU
+ Y6OO6v4JbvhZaE0SPCYcQeXhR/a8wQV+hvOq/iP1nSHo6DKmvMZ/etoUPhABruKh9CtyIRAAUec
+ zTjQiGfdYVNt3UXX7v754aA1bnQqtS3J+dvq/5eKALKG7cBLFTCrmQiqKRVOyg9h3FueCxLOgZe
+ 3543KpghZJ7n2zNX4LMAc1r1Ygz9X5nybc3kN3cwk+b+/nyMNKVtL1NNznkSsCYRr2z/y5lfTb1
+ DDq/uj3sv+x6+lC3R0rGfZD2Ux0SuuMzooFA+iKcfN3HwjRvgpDJCQBf4AWO9UdNsE6wFhVi3hV
+ vSP1AGN8WRIc5eL8mn1aB7RnCYJpp+ZlML47qYwifU0wSZMh4l47E3Q1A5NBJpsMvyivvYOTXRL
+ cXWji33fo3Nc0OzqgW/Ld+ImYuvlUyfxGPrqYNLNatjvaq6U4w4iFa9yvycp5Juqn6dsvLlcuRM
+ gCD3n78UHax0o3FDn3w==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b24e241 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=0F2k2dSXWzj-clFhrPYA:9 a=CjuIK1q_8ugA:10
+ a=3WC7DwWrALyhR5TkjVHa:22
+X-Proofpoint-ORIG-GUID: ZJqQODQmviKekRhisJ9O7DJdQO-FMq10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180029
 
-The scheduled scan stop ops of mt7921, mt7925 and mt7615 return the
-error from their MCU command. After an error, cfg80211 sends no stopped
-event and keeps the scheduled scan request, and mac80211 keeps its
-pointer to the interface. 37e3308cb2b6 let the op return an error "to
-solve races with sched_scan_stop", so that cfg80211 does not send the
-event. cfg80211 and mac80211 keep their state until the stop is
-reported or a later stop works. mt76 never reports a stop.
+On Fri, Dec 18, 2026 at 05:42:04AM +0200, Dmitry Baryshkov wrote:
+> On Thu, Dec 17, 2026 at 04:30:44PM +0530, Vinayak Katoch wrote:
+> > On Wed, Dec 16, 2026 at 02:29:24PM +0200, Dmitry Baryshkov wrote:
+> > > On Wed, Oct 07, 2026 at 05:07:48PM +0530, Vinayak Katoch wrote:
+> > > > The driver uses the presence of iommu-ranges on a context bank node to
+> > > > identify it as dedicated for extended IOVA mapping. iommu-ranges lists
+> > > > the IOVA ranges the IOMMU allocator may use for that device; any range
+> > > > not listed is left unused.
+> > > > 
+> > > > Add iommu-ranges to the compute-cb subnode properties so the DT
+> > > > validator accepts it on context bank nodes.
+> > > > 
+> > > > Relax #address-cells to enum: [1, 2] and #size-cells to enum: [0, 2] to
+> > > > allow platforms that require 64-bit values in iommu-ranges to pass
+> > > > binding validation.
+> > > > 
+> > > > Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+> > > > ---
+> > > >  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 6 ++++--
+> > > >  1 file changed, 4 insertions(+), 2 deletions(-)
+> > > > 
+> > > > diff --git a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > > index e945c8ba75e3..f4ca9a767255 100644
+> > > > --- a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > > +++ b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
+> > > > @@ -73,10 +73,10 @@ properties:
+> > > >      $ref: /schemas/types.yaml#/definitions/uint32-array
+> > > >  
+> > > >    "#address-cells":
+> > > > -    const: 1
+> > > > +    enum: [1, 2]
+> > > 
+> > > What do the '2' address cells mean here? The context bank nodes are not
+> > > directly addressable, so having a <0x0 0x1 0x0 0x0> doesn't really
+> > > matter anything here.
+> > > 
+> > You're right, they don't mean anything for the context banks; reg is
+> > only the context bank ID.
+> > 
+> > I bumped the cells only because iommu-ranges is currently defined in
+> > dt-schema as being encoded with the parent's #address-cells 
+> > and #size-cells. The extended window starts at 16 GiB, so it needs two
+> > address cells, and a 1/0 parent has no size cell at all.
+> > 
+> > Would it be acceptable to fix the core instead: change the iommu-ranges
+> > definition in dt-schema so that its encoding does not depend on the 
+> > parent's cells (fixed <start-hi start-lo size-hi size-lo> entries)? 
+> > If so, I'll post that to devicetree-spec and link it from the
+> > next revision of this series.
+> 
+> I think that's a better approach rather than writing zeroes just because
+> the tool or the code wants them.
+> 
 
-On the mt76 tree at 5b05cc15b1f4, the runs in 1/2 show:
+I've posted the dt-schema change for iommu-ranges [1]. Could you please 
+review it?
 
-  - when the interface is closed, the WARN_ON at
-    net/wireless/core.c:1905 (cfg80211_netdev_notifier_call). Seen
-    with the device unplugged, with its bus hung, with -EPROTO on the
-    command endpoint, and on mt7925u with a stop command that gets no
-    answer
-  - no new scheduled scan: the next sched_start fails with
-    -EINPROGRESS
-  - a read of freed memory. The interface is deleted while mac80211
-    still points to it. A stop requested on another interface of the
-    same wiphy then reads it:
-    "BUG: KASAN: use-after-free in ieee80211_request_sched_scan_stop"
+[1]https://github.com/devicetree-org/dt-schema/pull/219
 
-Setting up the read needs CAP_NET_ADMIN and a stop that fails while
-the device stays bound. After an unplug or a USB reset the wiphy is
-gone, and the read cannot follow. By inspection, not run: once the
-request and the pointer are stale, other code reads through them too.
-ieee80211_scan_rx() reads through the pointer for a received probe
-response, and nl80211_prep_sched_scan_msg() reads through the request
-for a results event.
-
-  1/2  mt7921 and mt7925: send the stop command and return 0
-       whatever it returns. Its notes have the before and after
-       results
-  2/2  the same change for mt7615, whose stop op runs only on the
-       MT7663 with its offload firmware. By inspection: I have no
-       software model of that device. Built, not run
-
-Other drivers already do this. brcmfmac, wil6210, mwifiex, wlcore and
-ath6kl never return an error from their stop command. iwlmvm returns 0
-for a device that is off. That return came in with 90ea15c1148b, for
-RFKILL; that commit's message describes a warning and the same refusal
-of a new scan.
-
-The kernel-doc of sched_scan_stop in include/net/cfg80211.h says that
-the op "must stop the scheduled scan" before it returns. With the
-series, the op also returns 0 when a device that still works did not
-get the command. 1/2's notes say what happens then.
-
-The series changes only mt76. cfg80211 and mac80211 still keep the
-request and the pointer after any driver's stop op returns an error.
-
-Tested with software models of the MT7921U and the MT7925U (raw_gadget
-on dummy_hcd), under KASAN and lockdep. I built the mt76 directory of
-the mt76 tree (github.com/nbd168/wireless, branch mt76) at
-5b05cc15b1f4 as modules, with and without the patches, for a 7.4-rc5
-kernel made from wireless-next at cf8d283d5db6. cfg80211 and mac80211
-are from wireless-next. W=1 and sparse on the mt76 directory print no
-warning with or without the patches.
-
-Not tested: a real adapter, PCIe, SDIO, mt7615 and mt7663.
-
----
-Bryam Vargas (2):
-      wifi: mt76: mt7921, mt7925: do not fail a scheduled scan stop
-      wifi: mt76: mt7615: do not fail a scheduled scan stop
-
- drivers/net/wireless/mediatek/mt76/mt7615/main.c | 8 +++++---
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 8 +++++---
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 8 +++++---
- 3 files changed, 15 insertions(+), 9 deletions(-)
----
-base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
-change-id: 20261218-b4-disp-4fdc6d7c-77f1d397289a
-
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
-
-
+> > > >  
+> > > >    "#size-cells":
+> > > > -    const: 0
+> > > > +    enum: [0, 2]
+> > > >  
+> > > >  patternProperties:
+> > > >    "(compute-)?cb@[0-9]*$":
+> > > > @@ -98,6 +98,8 @@ patternProperties:
+> > > >          minItems: 1
+> > > >          maxItems: 10
+> > > >  
+> > > > +      iommu-ranges: true
+> > > > +
+> > > >        qcom,nsessions:
+> > > >          $ref: /schemas/types.yaml#/definitions/uint32
+> > > >          default: 1
+> > > > 
+> > > > -- 
+> > > > 2.34.1
+> > > > 
+> > > 
+> > > -- 
+> > > With best wishes
+> > > Dmitry
+> 
+> -- 
+> With best wishes
+> Dmitry
