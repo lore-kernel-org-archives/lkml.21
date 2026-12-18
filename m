@@ -1,81 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631251;
-	b=cFzlYVFCNMdBNRn4BLcj8nyWKC/tBpzc+cSeLBGdLq5uXaDnYoHM+YTRPmgRBCC2+/Nt
-	 mNQz/r8l1ejN1576YVSAjkbIWkFYeR9BWM0pvZJas0xIKXWge++JnLvooDeXiGjgHvXNp
-	 J66cVPt0Yh1zKSjvRGn/ebjSeIrTSf+yFZBFHaVDbVsAk9QmTAwmfjvuISvMODJrx5bLP
-	 pHPe1eAddpt/wvn4rs6zCxihJHKufIkYqvMlmCgrgSe6Vc3Yrd0URWYMX0FLVcw2Tsdnv
-	 Hl+WZLG9dObxsh0Cgc9jZ3lPZwVm+M5gjKaU6TxNz/V7/CIrDnWBEPGIqmRj2d58b0A==
+	t=1797631373;
+	b=U4V+SdItbSGyuSlWW55PKXwUjYmfme1AG0ZXJuR7Re3xFfCKvtdpsL7BkxEnZldsVLle
+	 5N1XhHRCG52NCQZx0IMAZsZJbWhrU1AIx2/oXhGXp2KVgdWUB58VjxFRbnmaL9p6Zs3gI
+	 PDBVbd31KM98HpLzLspFXlIeyoCm7zA0KqgbB3ofZZeHZsOgKGeoWKX1xoqmquLUbFi2X
+	 YH9Vz4cAJm3QhPhUI5+HBXlT3u2FbHCXmL8aFJitS7Czs1YybAqIuiVwjo7es5L7Sni+4
+	 OQa6zmKu1XXrLdml8MXhZKx3pKbJ2Ms5HsQ5sRQ/2fQ/r+TU3a2MF0sGt/9hSX9qhVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631251;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=HjlE28VG39U4rBBGosK5sa+UPfg6tK1HoNbNeuq/OsA=;
-	b=LuBVluOfv2am2TX1xSxdrL/E7waqOY3j6/1gOjLyhfh7c5lXJJJCv1gzSNZV0zo+t5H6
-	 rlKXkCJ+qNQNzvvmBmXtF8ybXwCLc9fx51s+tH95xwxTlgYnLT6M6GBKxGAoUl5NuufAk
-	 ZK4LS9G/HPwu6Jqwr1FFn+xv7BKCwF+F5DVr64+L1T6YcDgBXmduAGoo4FD/12NfqkfvY
-	 V2zALVnXtrxeV+7Pwk7jb50GKfLFV7I4LS5C2v8xjZ9Dp1vXZqSWuU1+rC2o0co6KfpjQ
-	 HJ6cWAE8/MyXb/QdVzj01sZk2FslPALxEKkHb7Pg0kkLCKEnaEHZ1WoA206rI7/XZBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631373;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=c30E7F+O3WhRx03Whzbfaf451LlSRCAw0vb/iAp4jqg=;
+	b=Sd9CSZN31/TSQaIpG2gn/hCA85ozjpdbarp/sMXRiFESMlmslD2Xlkr05zObZr6Jac0Y
+	 tgYs5MsfOWjHsUccFUDXN5hCDpSJKT776r/z5I67MSLRxbeMBqIbpd1fmOZh4JKiPQAOw
+	 0vcvAQhPc1sx+1MkDX8jPku3PG0sMkIFVtywgzh3vBdrhX7fCYO+5G6V30yJR74Lzut6w
+	 PsiYav7AEMBpNMZhrwpfwwBkt0fEgBzffZr4oC6c4zBBQJ7Pl38iqhu0qS284FFsMc8TG
+	 4oRhC3dYwEX/lmsEhTKiF/6LJl7wOOnUEKoUEVkSJIgWMGKw+3SSFMiszB85mEDWTFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfZjaWLX;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=E5H2xs9J;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDAE606A32D;
-	Fri, 18 Dec 2026 22:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDAE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6D3606A32D;
+	Fri, 18 Dec 2026 22:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6D3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfZjaWLX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797631251; x=1829167251;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HjlE28VG39U4rBBGosK5sa+UPfg6tK1HoNbNeuq/OsA=;
-  b=PfZjaWLXlaEscRKjDPqrdnOsKs48YMMzB1VxO71eCM0P7FvnLrx3wwsS
-   tVNOxTO9EfWa8O80Iw5/QF/zz2H7ZH1hsWoH06FxQ+g0iP7j9oquK7sYc
-   ZOdO3lDjyx0rmCVP/otYeIRcj0k3uHJcWDHcH9595VzMndNEdlgJDcDaP
-   uv5xjLqa3btzqIUqYJefF8kYFqIcmI6GzFPAK6jMbavBXkZ12KBcyWwOj
-   p3QUaVfR2nXD3OaG4XenZgVRl8BRHSCqe1Fvo7lbaYnd4MotNVSfoMHYv
-   wSUTCsNGjy0oNpxhc2fHyM3jV5hwDZT2l1TEHTpYkCSRWp97fp95adaTy
-   A==;
-X-CSE-ConnectionGUID: opbWCtThSwSDgrShUQVtbQ==
-X-CSE-MsgGUID: AoB5z71rT9qb9Uh8XFir7Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6671338"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6671338"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:00:50 -0800
-X-CSE-ConnectionGUID: DxMgGOTzQyabJ1wSaFxYGA==
-X-CSE-MsgGUID: 8tFQDB++RgivhhP4G7WHDA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="17843724"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:00:46 -0800
-Date: Sat, 19 Dec 2026 00:00:44 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Aniket Limaye <a-limaye@ti.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	gehariprasath@ti.com, u-kumar1@ti.com, broonie@kernel.org,
-	s-jain1@ti.com, lianfeng.ouyang@starfivetech.com
-Subject: Re: [PATCH v6 5/5] i2c: dwc-adv: Support the controller on Arm AGI
- CPUs
-Message-ID: <ayWtDAXddKT5lJRx@ashevche-desk.local>
-References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
- <20261218-tda54-upstream-i2c-v6-5-3d9453e0ba9c@ti.com>
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=E5H2xs9J
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net E1EFF415CF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797631366; bh=c30E7F+O3WhRx03Whzbfaf451LlSRCAw0vb/iAp4jqg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=E5H2xs9Ja7elYi2Y2c6HGbA9McjY7lG21XAA/zBskEignbQh/ddYfKnWkE+pG6SBL
+	 vIGzDdOeBjlcX21fFUnxjBs/0/mmvwlbD6yowZymJqURM5bmEeXw+TAKSifO0Gw1EI
+	 8IVtWWs09G/h2VSF26C9JklL7w1v88ihvLHZedJePSqBPSEcmsqk0C9ipcPUI63GG0
+	 AI/OSS6eCyHI/8J0N3dFhZhpjVsUt1T4c3++mPcT/MnSt2+XiJEVJTMidbwkIQdaz/
+	 x+uzmDo+cnt5Wx572+vq64fCCIXNpyOy0KlZlTUCaVnsyg4MMM3hHmw/gMsv3iZi88
+	 LZwgCoI0jjlCw==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id E1EFF415CF;
+	Fri, 18 Dec 2026 22:02:45 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Alejandro Colomar <alx+linux-hardening@kernel.org>, Kees Cook
+ <kees@kernel.org>
+Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>, James
+ Bottomley <James.Bottomley@hansenpartnership.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
+ AI-found bugs
+In-Reply-To: <ayWQ7XCQel9z5NpH@devuan>
+References: <20261217135322.3660927-1-kees@kernel.org>
+ <ayWQ7XCQel9z5NpH@devuan>
+Date: Fri, 18 Dec 2026 15:02:45 -0700
+Message-ID: <87pkuyxn5m.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,46 +73,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-tda54-upstream-i2c-v6-5-3d9453e0ba9c@ti.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain
 
-On Fri, Dec 18, 2026 at 06:22:48PM +0530, Aniket Limaye wrote:
-> 
-> Arm AGI CPUs include this I2C controller, enumerated via ACPI. Add an ACPI
-> match table and driver data to allow the device to be instantiated on these
-> systems.
+Alejandro Colomar <alx+linux-hardening@kernel.org> writes:
 
-...
+>> I found the line-wrapping hard to read the diff, so here's a trimmed
+>> version of "git diff --word-diff":
+>
+> You may want to try semantic newlines.  They are great at improving
+> diffs in documentation.  Jon, have you ever considered using them?  We
+> use them in the man-pages, and they're just great.  It makes the source
+> code a bit funny to read at first, but when after some time, it reads
+> just fine (IMO).
 
-> +static const struct dwc_adv_i2c_match_data arm_agi_i2c_match_data = {
-> +	.tx_fifo_depth = 256,
-> +	.rx_fifo_depth = 256,
-> +	.clk_khz       = 250000,
+I'm aware of the practice.  The kernel docs, though, are intended to be
+entirely readable and usable in their "source" form, so that idea is not
+going to go far here.  Even if I could get everybody to maintain their
+docs that way, there would be a rebellion on the reader side.
 
-HZ_PER_KHZ ?
+Thanks,
 
-> +};
-
-...
-
-> +static const struct acpi_device_id dwc_adv_i2c_acpi_match[] = {
-> +	{ "ARMH6990", .driver_data = (kernel_ulong_t)&arm_agi_i2c_match_data },
-
-Uwe established a common standard style for ID tables
-
-- it should use C99 initialisers
-
-> +	{ },
-
-- it should have no trailing comma in the terminator
-
-> +};
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+jon
