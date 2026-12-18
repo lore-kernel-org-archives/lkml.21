@@ -1,79 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797588681;
-	b=b3qXm0ws5FdFsrhMQJguBRAb8QAxP75MfLKz0/6S8TlfZYLc7aUr/t2aYDEFg8fr8kLx
-	 dIH0AtDNsM3836VqSmHx69TLcqFw7pjsg+IIx4XE5hKViCh2hETa62T1kVXzLzsGsBuIS
-	 3uzHPvYEzy8spicYTaP2uNTLdgae7PnoiCBzIULtODe98Opn0+fVUWACarKrQVgTCrB4w
-	 6aC6bYJi6FejM/OVz0fxxo6hFKzEW34VGjEmmfVNIvoZit5hzhO2d+vNXN97EUQSvNA9I
-	 hIBIR7+rZmM9Vwg2IcM95or13T5Ml8/v2vNMzHLFlSU5uumhJqTmqq0uYz5KnF2EH1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588681;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OOckocaUcYkrOxZOdZbyvTfKxwLUr7WtMY6I1+1Kbjo=;
-	b=cZj/JrGPSvXR7DxK+Y5FIpynwynbmCeBVQFKrhMeuL8S8MW94WS40wJ1hjwMs6a5TXe/
-	 7WvEhodwYkDaU/b1vwZRoZKbB9JJx1auEnpiAljLKpc/GpItstIzyp9hQqqreorFF1MGS
-	 z6bYl9a+qx8M2m26+A4tiahgKJt6A5EK6kFc857HCI4ZOFTOMp5/gK4nv+M+gWzOCfQjB
-	 CI5HblrUZ+wb8jFbsumu2rzThgeFct5OptGHwTu14iSeaE1rDCiWbGSM+COSZyKAdGgYR
-	 WFaW5IEWtoYFPAchk0b7aoLP+ps/QTbdzHyulqgHD/snSPNihTwaPhaYLUKrCOcUkCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/p+cSpa";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEB560A3802
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/p+cSpa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797588681;
-	b=hit7HbLCtGtzeGGrkdn0Rflw6YXlRFimnSHPT2B+Dn8ZLTG6shd/dA3RjQHh1vfF2SIw
-	 SepkEw+EOqqM5HCv95aFz1hDk46Dzv5j7y8zqM0uneRq8n19zh/Qtjr+CIRJcFmd+Far7
-	 fCd5Ve5aXktLHu8WwNORdD8m/EgdwMl9k8LKsfutMggWu0Sh5oCsgg998QUw2pGMW5lml
-	 FoGjsIiHY0E1fdkUS1qr/y9Amfi4F64kGS7S4Eo/5AKUa/8QKTFOUjdufu4miQ1zKL9kp
-	 UyjT1RjwYoNS0mBDK4BRk4lplMIoww+2iqXWR/adac6QACIhAm4LCZ9fKwzes2STBaQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797588681;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797588676;
+	b=lBFjdZQmaAdup6zCp84Y6STtsSIyqm7zFBPHXRvj6w0xyJL9HxVMxyT5eTOg2Tm6UR9k
+	 suWL2lg1MGYN1ZWrZpwwiQ9OHdPLcn46lfG3M6BKI78YpN5UZUDfRPAy1cpkOGzWzvKbt
+	 6ytUB3k/uCKSbyc1YLxfA/BQaTvLdaiwJKIzBt99sp9aUYAliWAY+7QYW8FptbpZW6rK1
+	 zWhhthYm1UKE0s31DaaPbgbrIL5h8583t0zFHluLTaMpqhwJqdJuWR/T7/97QsHx53l78
+	 azdHcdtsNNbT9bscXL1+noUsfr7ABJFTiYqf1lkQM7D9oTEibxxK96byIJ3Q9ODV3PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588676;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OOckocaUcYkrOxZOdZbyvTfKxwLUr7WtMY6I1+1Kbjo=;
-	b=Ha7Rrzy/Q6pOsftLn8ihqHSMkyLV5Ssm0kPUxsUh9qfJ5js55zCNbPjulVSE6b5SaxIK
-	 9LjTXIxiJYX7T+BbAd1ZuACd3q09m2KKxbOwYn89I/O5gpIIsBbS1omXlFH0EYvp7f9jP
-	 /tJOeYlbqm1eYW3lBIvYIrvTqqk8VvAFoubYNz73QdEIte0wMIiYShIpEKtPOX6jmJ6+d
-	 omnUF7NPW6LHW0btQOeOSdCglpP6c3m+YPgrYDVG/KAw4V99eDcXDlziG+gLqFDEKMwSu
-	 WZwfdYZuvU/9bnE9d3hHHhgqL9Qo6HlIMEBOc0gIlLys3g6o4HF40MDbiwkFnkyirug==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=8xJqu4UphgaMUg08hzSsXUzArboZeSP3Xf/BmLV2Lzk=;
+	b=4wAj9PBSgQSZiVV1f5wWnBe9ciN2pBAX4hh5orWRSxwJ8ZFftWqbfA29t+29TK8fD/LF
+	 Lmm70N0WBHET5RNgCifNCI0BjM/uc2tyvdEmoHwcLJ/8lxKE2WyoHZFHZZlJ/KRx6s3JT
+	 Njj3bHobsz4SeSOZ+0UZtOzlTyubnHEcyiN8mV67tMezpO3/9A9mn/rmy8+JgbhYgvLfF
+	 mXLRFs6/VAvUQKbtR2AHc2exQLu0kN3x9ZXfkyY8t49X0zb775IJxqyyjJq0mJ/m4c5BN
+	 nSgfT1e+boIPTuBrTsDHS6WmEaKbcAfzAnH66aG9bxtGPXqKhVQPiBzbVNN+olRwItw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=okOMtJ1+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDN7U0ca;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 744AE1F000E7;
-	Fri, 18 Dec 2026 10:11:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588681;
-	bh=OOckocaUcYkrOxZOdZbyvTfKxwLUr7WtMY6I1+1Kbjo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M/p+cSpadVwg9GdvxYb1DVKnCx8IHg56bFpe+dkyTlhlXGRDbX24/boKd7WSlyna2
-	 Zz8AfsYjIgSlwSwuxGLwt75kK95tEAZs1PblHHKpB/qq4T/z5iEKttTvJFa545r8vE
-	 4Bvs5aWhlmkcbr5y9Peqjlo6xCqZBCsekbmWFiw69QfAmwDtlzfAoMOz16VlOFRW5a
-	 LonI5jOP0O2pgdyKNFQSm6jKuWk28lfnlHFX1XLst7vdiig1fKxuk2RJZKQFZ72goU
-	 tRFCsTeiANmIKooLnkFF/WShPCDN3laCck/jUimbPUjtIgUwaGVwrRuARxgva+fw2q
-	 w1VMNX31t+tRA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 031F955208;
-	Fri, 18 Dec 2026 10:11:12 +0000 (UTC)
-From: Eric Yun Lin Chiang via B4 Relay <devnull+ericyunlinchiang.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 18:10:26 +0800
-Subject: [PATCH v3 2/2] mtd: spi-nor: erase by die only when the dice split
- the flash evenly
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B636606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B636606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=okOMtJ1+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FDN7U0ca
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QDAP480482
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8xJqu4UphgaMUg08hzSsXUzArboZeSP3Xf/BmLV2Lzk=; b=okOMtJ1+a/yXLxzA
+	4vemu9v/Mw93Zo4q/+g3pdwhwvsTCZ/iVCsmAVl0e9CLweY99reZJFhl8l9BlaoC
+	5NnnpjBYx1O+atIqVSQZvOmXOvBdXzBKz7jNHD/98dMtQpxYN7/5HoY5y1wZZIsg
+	lRDNFB1cJtvo7u6LoAz1Z1JU6oEdAa7XZnXXcfkJ4UW9N7VHx4MI5vjDgOmHBcsl
+	yynOv6GYflZbNWRMKUeFJlfmqUQq+R9PEoFp/1yNmCk/ObPP7uTUX3gWFRZ0Pz2e
+	qb6CJ2BC2kqJ7LbsNHRf2oiFD0W88OrMajZd489r7dxJ/V88YBUsBt/Kvb8Bh6Xa
+	0Oc4qw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hb4yy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:14 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9308eafb465so482493085a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:11:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797588674; x=1798193474; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8xJqu4UphgaMUg08hzSsXUzArboZeSP3Xf/BmLV2Lzk=;
+        b=FDN7U0caS9mdgupT2haON7YKb0rWkpVtovkZwEYnBWSdtJGu7lbnaXLuxROQjGw3ci
+         RRaeZyv2vZg/MRdfRytsekjRWsnUhRu+PfpBMK7AQd7Kb1yaZYDvtMuD8sT5NRfXPyH6
+         scXVUUNKnV4wqyravN35uhlimSEm0b35LM/OkdHNxW1d9XfVMl7y4mv9xiYufxU9jLtz
+         zYTOfZ6ha3JQrR4k5P0Sg5pexwXmsF8/RAER+670VuqYF3zxZ4QdW0YLt8PThjYNLU/4
+         VWUhC1XMYHx4yW986dSDICjd2KG2FgzOC+HrrtOX1A88iNpx7PVdDddk0kAcsBHFcFgl
+         9CPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588674; x=1798193474;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8xJqu4UphgaMUg08hzSsXUzArboZeSP3Xf/BmLV2Lzk=;
+        b=YnYNkpElbHBxOaVOUkbSTSq9SKp3EUy4cJTCbJv/IayK6Be4qlZfHmziXCm9iqWDwP
+         x/p7TbTkKZDEWwsm1+SmVXspbf2mnPO6Vp85h3cvwXQlGCnGjdVb0ZnM7dDj1RVOLPyR
+         XJCtNddlWxFVOVs8cAKAuv2TsFlzRfIr1HHyb2HJjXjff3L6Bv0BdSvEEzrItvxASMVs
+         fRgIHm8znKqytR5cSIoH0A0XT6W+1ntqxfmg/twXBK8aEml9g6sqVJYWsIhmje79jyTM
+         DCaeYzxP9V0VKydkNw8AeTvE2v8h6YvPhJSW5ngDrZ0+kPn8zlYfpCpmP0F3ICfSjKDC
+         aNbw==
+X-Forwarded-Encrypted: i=1; AL+hErECZU4s/WiyfG0wLxdgVg82go1NfABJ1SJfeRFnge57D6pZLtvTNU03p6lUp/HAZdBdzq2js2oi7rbX/EI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKPN+JKqq2TwWHt6Pu7aTYlSVp/+AXNlbtKpcWGWizXAEZhchL
+	qGoipuwL/ojCe9XNXV4FYXIzji6ySckxLdPRePEcqD0b5V3dPNmGzu/C66LsojvjIanrgVfeNg7
+	qAH4zUyV0v/ee/6UmTxB1j1uz9bcHtRedjXfUQN3t9i4HzgHA/iKC+IG8KLk+Yv3nvreG67smD7
+	KqAb7n
+X-Gm-Gg: AZFdTZcjWhhuMixVcrFK5SahvJa5s0GF4vqT6iFWsYLLo0iTUI6VBxw66lyYdhPzs94
+	y3o1KQaZKde21K4nwnhtyWonRY8rKVIVI1/JFF1pmovb4t8KVT2A2UYtC/kdo+3msp+DrrQO/Yc
+	GsL6gM3g8UV1jf5RIXBV1NehJA27ulve3heRPJk4qNabOyxrP/i3cW+B4j+VGLA/nCiEJhOCbth
+	LehC6exdoWReAlB5mQJ9ot9BtpGU62i/jQNlKKYXfY00ak3THtquU3Q4WC9vobzguH0mp+1TsMR
+	N7UcSTz77W0DyKosQ1BrYo3eUhkpvKFvios1Y3YFgmZlgaZ7t45G5O3D0iRTBl/XjCaFK/uK4Et
+	XAemqgpsK9lZlMUK+R/e+XMXFVulex5vcUP71mZapwP3/X2RjcsccL94rOFdyph/DtGuMGKcQVt
+	4WnmNnE0rnYUzNWdS5vPu0pGynNjATpr3zCUMF3M3aRbuL1LIPfpIIXFodz9UIQR3MM6Bqw5Cu6
+	XGUfzUMiaY9R/th8Rm+5VNWpty0cc2xkMQ4/vc=
+X-Received: by 2002:a05:620a:2419:10b0:94e:49e3:acda with SMTP id af79cd13be357-94f125cddbfmr657430585a.32.1797588673853;
+        Fri, 18 Dec 2026 02:11:13 -0800 (PST)
+X-Received: by 2002:a05:620a:2419:10b0:94e:49e3:acda with SMTP id af79cd13be357-94f125cddbfmr657426585a.32.1797588673333;
+        Fri, 18 Dec 2026 02:11:13 -0800 (PST)
+Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:1de7:174e:8f08:d5c7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm240636425e9.5.2026.12.18.02.11.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:11:12 -0800 (PST)
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:11:08 +0100
+Subject: [PATCH v10 5/9] i2c: qcom-cci: Handle and report queue
+ overflow/underflow interrupts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,162 +119,123 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-spinor-dice-v3-v3-2-4d2893a62235@gmail.com>
-References: <20261218-b4-spinor-dice-v3-v3-0-4d2893a62235@gmail.com>
-In-Reply-To: <20261218-b4-spinor-dice-v3-v3-0-4d2893a62235@gmail.com>
-To: pratyush@kernel.org, mwalle@kernel.org
-Cc: richard@nod.at, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, miquel.raynal@bootlin.com, vigneshr@ti.com, 
- tudor.ambarus@linaro.org, Takahiro.Kuwano@infineon.com, 
- Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797588639; l=5696;
- i=ericyunlinchiang@gmail.com; s=buildserver; h=from:subject:message-id;
- bh=3aUU/C5cBEn9dgLxoeko+lfe1UJmVoxtvfzi1g/0em4=;
- b=AxMIgd708aSAoHhwZxEh0Xzn8oPSLoHp5o9mbnJx2YVyRzTrhEuy5quo17KCbKDCb280bgCkY
- KQOFbVmQ2lYA2f+JFhScRh4s6fy92BFcFIDsKqrArrrYF9/wEOP+R3+
-X-Developer-Key: i=ericyunlinchiang@gmail.com; a=ed25519;
- pk=SLmxL70hUNjRfGszN4A3xVdFdXkbmwKTu3X58JWsH2I=
-X-Endpoint-Received: by B4 Relay for ericyunlinchiang@gmail.com/buildserver
- with auth_id=1832
-X-Original-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-Reply-To: ericyunlinchiang@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-cci-imp-v10-5-a84394fc76ee@oss.qualcomm.com>
+References: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
+In-Reply-To: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
+To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Wolfram Sang <wsa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Todor Tomov <todor.too@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Guangshuo Li <lgs201920130244@gmail.com>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXxvd4poR5AWG8
+ 1i2UqDnRnc02w1l+OO0qAerjCMfjPBZY4SEGHODn+xazy+KsjeDcSfjRLplyaD/bZ1cxFFgV/w6
+ YzGmt14k0R9ivQg6XkxYd98trRvzyYYTSapdb4q1v6McJMK8xhqVpe+vgCMzZ21Zs2aJSZP4b4a
+ Ow1yxHj/Bru1o1OwkPMR+twK5GsaAp6bE5jfAP9ihJgqktPogbm9MTjO36n1bR1BXCPa5Tu4Cw0
+ 1+hKDXLOxw5zP8hNQZMoPduyNnxRIYQCX/qffiKC/ldPL4MvCXT7atxYpp6UHYnsxXxuSMgemsX
+ 7EOUHWH2yj42tbzfaICe/kzbJQPnS/0p/kSf8QsEGOwfebEQRHRd9IOzMYh/YwFzBf6jNxzsOqT
+ G5rRqhgSgLxNVP/AQk1/Leo3vsLaWhBik+GS7CiI8TPj6ksHu2f8v6YuIzuUsMMuqBikWCjFMWG
+ kZbz3Q34aXbiFZbLQTA==
+X-Proofpoint-ORIG-GUID: dDQlFZH0D2tWCyjvXtDMppH-V_Jcmh9S
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b2506c2 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=KKAkSRfTAAAA:8
+ a=EUspDBNiAAAA:8 a=evMMxQzpuMoYWPS4nqgA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX+TTT7utW+Qui
+ rpWeyG71TeBLzQStZ9fittBwK+0TtLpkzKa5sHSfYgcxVx3s4/vj3nv5XB53pYoXa0jsfkQ5GDT
+ q+P9095hPtBtWnnW1y5a6KbSF98PfWQ=
+X-Proofpoint-GUID: dDQlFZH0D2tWCyjvXtDMppH-V_Jcmh9S
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180040
 
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+CCI_IRQ_STATUS_0_I2C_Mx_ERROR aggregates the per-queue overflow and
+underflow bits together with NACK_ERR. Only NACK_ERR was decoded, the
+remaining bits were reported as a generic -EIO and halted the queue,
+with no way to tell a FIFO overflow from an underflow in the logs.
 
-spi_nor_erase() uses die erase when the request covers the whole flash,
-or when addr and len are multiples of die_size, tested with the mask
-die_size - 1. die_size is mtd->size / n_dice. The size comes from the
-BFPT density and the die count from the SCCR multi-chip map or a vendor
-fixup, and nothing checks that they give equal, power-of-two dice. When
-they do not:
+Decode the individual overflow/underflow bits for each queue and
+report them with dev_warn_ratelimited() as such errors are not
+expected in normal operation.
 
-- the mask test accepts requests that are not die aligned. With three
-  dice on a 128 MiB flash (die_size 0x2aaaaaa), a 64 KiB erase at 0
-  passes and becomes an erase of the whole first die;
-- spi_nor_erase_dice() subtracts die_size until len is zero, which does
-  not happen when len is not a multiple of it, so it keeps issuing die
-  erases past the end of the flash (in the test it stopped only because
-  the fake controller refused further commands). spi_nor_erase_dice()
-  takes len as size_t; on 32-bit builds the subtraction wraps and can
-  reach zero: with one die and a 96 MiB density, a 32 MiB erase at 0
-  issued 43 whole-chip erases and returned success on ARM32.
-
-Check the geometry once, in spi_nor_late_init_params(), after the SFDP
-tables and all fixups (including the late_init ones that set n_dice)
-have run. When n_dice does not divide the size into power-of-two dice,
-warn and set SNOR_F_NO_DIE_ERASE; spi_nor_erase() then uses sector
-erase for every request. This includes a whole-chip erase: on such a
-table it is no longer one chip erase command but one erase per sector
-(24576 with 4 KiB sectors on the 96 MiB single-die table), which is
-slower but stays inside the flash. n_dice itself is kept: the Spansion
-and Winbond ready and register helpers loop over it, and with n_dice 0
-they would report the flash ready without polling any die. Without die
-information (n_dice is 0) nothing changes. All in-tree flash_info sizes
-are powers of two and the in-tree vendor die counts divide them, so no
-supported part changes behaviour.
-
-Found, fixed and tested with an AI coding assistant (Claude); reviewed
-and submitted by the author.
-
-Fixes: 9641423174d0 ("mtd: spi-nor: add erase die (chip) capability")
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
-v2 -> v3:
-- The geometry check moved from spi_nor_erase(), where it ran on every
-  erase, to spi_nor_late_init_params(), after SFDP parsing and all
-  fixups (Takahiro asked for the check after SFDP parsing). It sets the
-  new SNOR_F_NO_DIE_ERASE flag (shown in debugfs) instead of being
-  tested per request.
-- New behaviour: when the size divides evenly but not into power-of-two
-  dice (the 96 MiB single-die table), a whole-chip erase now uses sector
-  erase too; v2 still sent one chip erase there.
----
- drivers/mtd/spi-nor/core.c    | 21 +++++++++++++++++++--
- drivers/mtd/spi-nor/core.h    |  1 +
- drivers/mtd/spi-nor/debugfs.c |  1 +
- 3 files changed, 21 insertions(+), 2 deletions(-)
+ drivers/i2c/busses/i2c-qcom-cci.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index 91e140f47..d11f1fa30 100644
---- a/drivers/mtd/spi-nor/core.c
-+++ b/drivers/mtd/spi-nor/core.c
-@@ -1778,6 +1778,7 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
- {
- 	struct spi_nor *nor = mtd_to_spi_nor(mtd);
- 	u8 n_dice = nor->params->n_dice;
-+	bool die_erase = !(nor->params->flags & SNOR_F_NO_DIE_ERASE);
- 	bool multi_die_erase = false;
- 	u32 addr, len, rem;
- 	size_t die_size;
-@@ -1795,7 +1796,7 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
- 	addr = instr->addr;
- 	len = instr->len;
+diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+index 3e6f191f8eaca1c205cd9e9e4ff60cad3e379a66..95143175fe56eb6f6ad464ae88af06736ab80912 100644
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -55,10 +55,18 @@
+ #define CCI_IRQ_STATUS_0			0xc0c
+ #define CCI_IRQ_STATUS_0_I2C_M0_RD_DONE		BIT(0)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q0_REPORT	BIT(4)
++#define CCI_IRQ_STATUS_0_I2C_M0_Q0_UNDERFLOW	BIT(5)
++#define CCI_IRQ_STATUS_0_I2C_M0_Q0_OVERFLOW	BIT(6)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q1_REPORT	BIT(8)
++#define CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW	BIT(9)
++#define CCI_IRQ_STATUS_0_I2C_M0_Q1_OVERFLOW	BIT(10)
+ #define CCI_IRQ_STATUS_0_I2C_M1_RD_DONE		BIT(12)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q0_REPORT	BIT(16)
++#define CCI_IRQ_STATUS_0_I2C_M1_Q0_UNDERFLOW	BIT(17)
++#define CCI_IRQ_STATUS_0_I2C_M1_Q0_OVERFLOW	BIT(18)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q1_REPORT	BIT(20)
++#define CCI_IRQ_STATUS_0_I2C_M1_Q1_UNDERFLOW	BIT(21)
++#define CCI_IRQ_STATUS_0_I2C_M1_Q1_OVERFLOW	BIT(22)
+ #define CCI_IRQ_STATUS_0_RST_DONE_ACK		BIT(24)
+ #define CCI_IRQ_STATUS_0_I2C_M0_Q0Q1_HALT_ACK	BIT(25)
+ #define CCI_IRQ_STATUS_0_I2C_M1_Q0Q1_HALT_ACK	BIT(26)
+@@ -196,6 +204,15 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 		else
+ 			cci->master[0].status = -EIO;
  
--	if (n_dice) {
-+	if (n_dice && die_erase) {
- 		die_size = div_u64(mtd->size, n_dice);
- 		if (!(len & (die_size - 1)) && !(addr & (die_size - 1)))
- 			multi_die_erase = true;
-@@ -1808,7 +1809,7 @@ static int spi_nor_erase(struct mtd_info *mtd, struct erase_info *instr)
- 		return ret;
- 
- 	/* chip (die) erase? */
--	if (len == mtd->size || multi_die_erase) {
-+	if ((len == mtd->size && die_erase) || multi_die_erase) {
- 		ret = spi_nor_erase_dice(nor, addr, len, die_size);
- 		if (ret)
- 			goto erase_err;
-@@ -2929,6 +2930,22 @@ static int spi_nor_late_init_params(struct spi_nor *nor)
- 	if (params->n_banks > 1)
- 		params->bank_size = div_u64(params->size, params->n_banks);
- 
-+	/*
-+	 * Erasing by die needs the flash to split into n_dice equal parts of a
-+	 * power-of-two size. The density and the die count may come from SFDP,
-+	 * so check them once all fixups have run.
-+	 */
-+	if (params->n_dice) {
-+		u32 rem;
-+		u64 die_size = div_u64_rem(params->size, params->n_dice, &rem);
++		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q0_OVERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 0 queue 0 overflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q0_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 0 queue 0 underflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q1_OVERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 0 queue 1 overflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 0 queue 1 underflow\n");
 +
-+		if (rem || !die_size || die_size & (die_size - 1)) {
-+			dev_warn(nor->dev, "%u dice do not split %llu bytes into equal power-of-two parts, die erase disabled\n",
-+				 params->n_dice, params->size);
-+			params->flags |= SNOR_F_NO_DIE_ERASE;
-+		}
-+	}
-+
- 	return 0;
- }
+ 		writel(CCI_HALT_REQ_I2C_M0_Q0Q1, cci->base + CCI_HALT_REQ);
+ 		ret = IRQ_HANDLED;
+ 	}
+@@ -207,6 +224,15 @@ static irqreturn_t cci_isr(int irq, void *dev)
+ 		else
+ 			cci->master[1].status = -EIO;
  
-diff --git a/drivers/mtd/spi-nor/core.h b/drivers/mtd/spi-nor/core.h
-index 670182b3c..f52399ed0 100644
---- a/drivers/mtd/spi-nor/core.h
-+++ b/drivers/mtd/spi-nor/core.h
-@@ -109,6 +109,7 @@
-  */
- enum spi_nor_option_flags {
- 	SNOR_F_HAS_SR_TB	= BIT(0),
-+	SNOR_F_NO_DIE_ERASE	= BIT(1),
- 	SNOR_F_BROKEN_RESET	= BIT(2),
- 	SNOR_F_4B_OPCODES	= BIT(3),
- 	SNOR_F_HAS_4BAIT	= BIT(4),
-diff --git a/drivers/mtd/spi-nor/debugfs.c b/drivers/mtd/spi-nor/debugfs.c
-index f9ec5697a..25bd15881 100644
---- a/drivers/mtd/spi-nor/debugfs.c
-+++ b/drivers/mtd/spi-nor/debugfs.c
-@@ -14,6 +14,7 @@
- #define SNOR_F_NAME(name) [ilog2(SNOR_F_##name)] = #name
- static const char *const snor_f_names[] = {
- 	SNOR_F_NAME(HAS_SR_TB),
-+	SNOR_F_NAME(NO_DIE_ERASE),
- 	SNOR_F_NAME(BROKEN_RESET),
- 	SNOR_F_NAME(4B_OPCODES),
- 	SNOR_F_NAME(HAS_4BAIT),
++		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q0_OVERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 1 queue 0 overflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q0_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 1 queue 0 underflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q1_OVERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 1 queue 1 overflow\n");
++		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q1_UNDERFLOW)
++			dev_warn_ratelimited(cci->dev, "master 1 queue 1 underflow\n");
++
+ 		writel(CCI_HALT_REQ_I2C_M1_Q0Q1, cci->base + CCI_HALT_REQ);
+ 		ret = IRQ_HANDLED;
+ 	}
 
 -- 
-2.53.0
-
+2.34.1
 
