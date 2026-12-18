@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621497;
-	b=GmqeVJ5zgY0QGPDgBtLipVcJChXLSVrkNXe5eURuxaI4Kp7qn3CQvaxHpAsxDJjs0SEH
-	 VtRi04DNjb3Zyi75J1EdoT6f6MOSPACzoFSrwpcnVlFPEcZMl7ZoazVa8kp3Ov4Uokw+T
-	 8jvrcUzhHcs2K+mDLsZTzrXkyXUNjZUA1Tek37FDaInfCOP5nl8CqcX+E+OoJh/OxVXRB
-	 tbWTjc4Xf22fuuVpA3QLSmbLx1QLUSNqCfK5T00qAnjSB0lP5fCXhFeS1H+LnMVOjPhcR
-	 4HTcrgrCFdz8C+EIzIbwwUcnakp1IBaFf4ygjHUf64ZobaETkv6ogCtk4MX6NIwRFRw==
+	t=1797621503;
+	b=WJ5Sejq4CYbfWXsKGqy88h3HEKnP+jT5grorLc1vcXfnzld/mS53Ak0ldoE3gyZi7my1
+	 ucm8Rg/7KCPZWkmLFlf0+uri36XKF5NncCD4FQwFRN4mXbv4aJOhN4p39tkEO5clapzKp
+	 uU3UBLXCvPQhFwws+eAKyDxJIsZILfH9582Wr8gKPL/6f7mID78FrmSvvYXWZv2c+5H5m
+	 Z+O9THtmHTLrgmISg+i27gz60xrpTtj9I6azcR9MMOEflGHIURycPQuYaUVzSE7uvubdd
+	 KWuOwdchRRRidzQ6CcbzS+xXB1Ixgqb+Dbib9UXK+cixhNZKMu6H/KeHLA6yMrTansg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621503;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=seYCU2WkfJFiKLk/yT3NwnJuMj8G7EHMpKtfVl5qAa8=;
-	b=RxTsFuJ4zfid+C76QiiFqZVBawURYgzz7pb7GTXYHxy+eA0WsbEnkD9tcH095dBX54/5
-	 Y3aY8MZt2/rt556bYv3zoDjBygAgNnP7ru0OepEAXPvOwSrPG6CURZnQezOIOplnnDFOV
-	 PmxdVLQZw/a+My9ky6oTMrwBLWcGysY5Q7YX2hLuCkoHxMwLMvlkK63X4ap09oNOnE6Jb
-	 ZA6JzOsX7Z6NdEpZNkNmmPB+y0i2+aJKQaQRi6drimxVgF2HtSDbWTOw6z6RGR0kV4NTB
-	 ANGrhuqCAg053ausmUrkdSOX7fsWnbza/fset4XEB2t4rDTku2OrLVx4zyPDClJwjrA==
+	bh=jKRhA2gYE14GTaurypkFG6uTmEGIrY5FAMPHkG8kCXA=;
+	b=3dttnnhZU+JVnJQwQgIoFrt/rn+QN6udKrpnABKMIPFLZqov7LtYcdmxyeYKfjy5eUKb
+	 6ij5IC/Qw6AB1LrHUMUl+zcfvdUZIeoRpvbekLkWTzU0od4FGFSsIzyR/ZX7SAlQr7xqe
+	 eIa+uR0ZpwlaYyKyaJt3y/1I1wVyMjOlKuxDGUNunHl79elVIcspeaKSCVHCMkgf9f2yq
+	 FqQrtG+hyG7ZU/ntuPHdJOST/tWI3t+oV3ME90ZYVlol5Sf3BCvYIpX5n7WgXk/R9VNmU
+	 zMvAswoNYojSHg9kd+PpceN/EYhQSu+BHuK1p3nTuskJ3GsksomQYxL/GVNBkc8+kaw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=idvlQ6UB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cg5fz5Gk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78174606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78174606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71393606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71393606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=idvlQ6UB
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56026665960so29603381cf.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:18:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621496; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cg5fz5Gk
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5604077255bso25643051cf.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:18:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621502; cv=none;
         d=google.com; s=arc-20260327;
-        b=B35J7KTkHiS7FrvLt+NAm+Q4FtcWCenTpR2PBFXYrj8QMEKvAbSHI9iXw9MWVRvJTT
-         l5Fi7PcVFhZCocT5cJ0DDQfxETniEIhoPLD50h18QWkV+FSN3gF0YrqoRwvi/dUywjSH
-         lcZzWVLlmroEhM45iCp+nb+cN5IhOvp+9zOqCmUcxGW0eKG0QDG+JXfFD1Q8QS52b9kE
-         UW7Dt0nMD0gUT5TzbPuJw3r7Y0vQ9E43epH7hQgX6BV814YMNOI02YDhsanqf4debylx
-         Oq4EgPjQMqpFVr232DLHB/HfrBpkE+g35omSyfsdIcHDm94QzZKKCe2ba5c5PAguOjul
-         lDCg==
+        b=Vq6r+rY7I92UN1bMTJ97ncvmkSjSADqV1AKxDp7wep+UmHgnbNBm4BtwHibBYKUuXj
+         3pRFmDbezdyj5TGj5bF+BFN8yc0wHWX22718SqACmm+N/5JaqfKRaFJ0oQAfyaiZYNl3
+         f4Xs2x/qxwSp5SK3lJj6SF1CRgiejhiKianiLEowaZ9aaSDI4y4lZczMUPULK4UvbwDx
+         yvDa7aeqNjUlp5xXrEgzvRh/MXj/grKqEibvZTHa7d3GNRGHcerYsHzHbkHLji5f4/xI
+         mEdbx1l75CpqfT+lYQAZslHSXz3uslcV5nMnWMnYP0QZpuZMLrJZdNkGaC9dqxZzh6cD
+         qD0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:references
          :in-reply-to:dkim-signature;
-        bh=seYCU2WkfJFiKLk/yT3NwnJuMj8G7EHMpKtfVl5qAa8=;
-        fh=CpuiIIHG5Uw1Ne/1OYl7NDIS9xF+XXR1FRIOoK6vTzI=;
-        b=mf0gx4dnFRWju00anl3+fqPvjOoBkqP6Sefoi+3qAsEawjuOrTTcdMinIGf/12hTzF
-         ESliCAcHDaqaNo7uathdogXSaYcZwf1ya7emYwIoJh+PgiT1PXXYjkubun4QOFAkly1v
-         kff3JeHWO3HEBnfSGwnSPq23jRY1DLvp8acopgYoQyGd1uH9FWTJpFxFsZOwg7mzPnEm
-         SIwhkjQ/y0sowmVmSzVfccAaKmGZ3c3mrzuYQOz59Qfx5mSkPabnUyAxB+Dg7geCq2xa
-         +6gE89L72WcqZwo9uHr6vLTQEp8cJJLQJIQm8EN6HD+vmF4FG1bu+ohrHnkpEhWY1A72
-         VL6Q==;
+        bh=jKRhA2gYE14GTaurypkFG6uTmEGIrY5FAMPHkG8kCXA=;
+        fh=WWZmT3uUWNk4v0XVPWDu2kOhFxTA9O7vzi1XTk5PfVA=;
+        b=dgXdp9fxBGiq9LwyFxYfaVxXtq5uKiIjjVjqemN7RyBrtMUdhzk3p/LuSrbCbg6zSy
+         bUOpzWQOhRKpv6MZ4scaGeQnvC8/lwlwmX06f0e+PwJGk9gC5BL65K6aWJH434/BeVx/
+         b6+GAX3NwbVcG1hR1VO8KwJjDh3vquIg/Rs6YaGtjKPlRZ6U5E83YNmqZ4TJKU1/IQ35
+         WswN9bWW/7HIIBirvVNXwI9ufRiqpD6oqFtWAI3fdTNK/ZLtfiGra4nOUPuppQeIrHVl
+         v1KCuIcq4LZp2XFcDxFCOJ2li3iy4Od+67n4OHDcp/X73/i2zVdZKdyuH4pCoL6ap/YM
+         lZ3w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797621496; x=1798226296; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797621502; x=1798226302; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=seYCU2WkfJFiKLk/yT3NwnJuMj8G7EHMpKtfVl5qAa8=;
-        b=idvlQ6UB7mrtMlxgoyzYQZ6XqX+1VrJ0hI69MGJ0IzixzYOoge6ybaEv18IyyCVS4I
-         2/u9rEkLVQmHt/jAQjIDf5MNrpAqoqMTi3Lmf8haIUkLkpSzwgQenshRWAyH7P88c52m
-         kB/tTHec//8t3VOAvejmnAZyvM87prlgjx1+ahUqpSu1s52lDLDY2Od+R+WOuvX69ASG
-         YR6xNCKZNX/DUARAQngLcP5qPCVr+ItQlZSIPXlVGFOij64R5QfzWiUrUaxiKDzSf9nj
-         3ekHqUn0qJ/y0xpuCSKz6qy3K0nw+Izu8b9EN83Fl70HeaIQsTjDcGM7RUgd5Vks9fy7
-         Wjbw==
+        bh=jKRhA2gYE14GTaurypkFG6uTmEGIrY5FAMPHkG8kCXA=;
+        b=Cg5fz5GkUx/ybBGV66eJ5VReIMRuEojPWHu2uiSAT2/7MQhClF/wuSs9Te/TARG1td
+         8IiEayonSu7lRmBrXE5jQOzM1+b1/74jV06CZZ5BXwkV+CrsL1RmRFolA00eVCQlq7vv
+         bA6iPBdcg0Bn5KnKJqYOpe1/V9GHUJt76/e51Is1LMecLTq/ut9cpmWdAHfyPl5Bp67C
+         2MP0wGEaGHxyN41pe/Uo0oH/VBtMDeJLkMR+jetNu9cWpbpeKxJri9x6dGqh6wvfOred
+         S1ib7iAQgH6PuSrb13NCdNgqazCjSzGWMmSmeJQwhZssStgTaDSkDd7rysV9ShWgxL9r
+         O3gA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797621496; x=1798226296;
+        d=1e100.net; s=20260707; t=1797621502; x=1798226302;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=seYCU2WkfJFiKLk/yT3NwnJuMj8G7EHMpKtfVl5qAa8=;
-        b=zW+on/nTclEc/KSO7683h2/anjZKiKeaAzyvBMqod5Q/q15+ZTzYWXN8dq/4jfq6fd
-         sFy1gYpalmQjxEET/+98e1ioSkYcC9y6rZgIryCdLXBxsqKyv3YVI7g+Xf4J6fKV5l1K
-         VapMkYLJF5ijWmnqbTJ7CaQFgzfbAuz1Vww4bVl4Vj+2cqKANd/EgSoD2XbKOplNxLCX
-         1BbSyIdIVjxV1ktHQWiqqaHqR2nEt6iz7G01Lb5iacLFaGUj8Guu44vYQUCF7KhTEcUx
-         hmfFnhhz7dlNSNeFriQnszwOaS9DcIjEJpXu2mTAgQyzE6QKCyfRb1C4Eu+AlQJmZ2Qt
-         5a6w==
-X-Forwarded-Encrypted: i=1; AL+hErE9fkHhbawDXY9wzcISjUPu9DyWivY+Ebo0QYCqPw4+Mwhfe3zmlzSmZoXRc8JkiVAdvNz3u6t0u8qghx0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsvoE203mepaHE8mTX38K/ZPjCWL2QWVzZCu4DICrPVNO4vdyF
-	DJC87XVOptrqqzP1zU6Ce/jP8fp+QH0neleG0ofYy6ATrqSXzPA3Oj0wlBdKlKkeMsKbam+XHb2
-	XkX9gQh5wIEGhM31D3Xm1pjBnXY3FFtgVjTfXzHDF
-X-Gm-Gg: AZFdTZdZGIAXuPTXV9hfkY+Dk0iLKS3lZxfjlGesQ658p4qgzbWbn9oMbhOep209OiR
-	goIgVIkESDGBvVhxjIw/kVpdktXUp26FaNC4Uo3ahO1As18T9/p2GaNUZFIHXEhupD9bOVK9FhC
-	uoVNPkl++mByAZ/QcwPGKnBV84xynI1yYKk/mliXZTWhd1yf/PJDcvs+PnB4RIKijJV7Gvh3us/
-	jrlIIrEg5kOdZWnoR+zMqoBIuCe+f2WW4OYefQ2f091UT+3eh4iJBahvHPu3ijsGJv4+6kWJ1/q
-	aTkEcolcOvrAWA/rC3/ELBDYkivYlWMUKYgttOqBCmPwOXCbEtsyv1l8idBEPfOOtSF9t1nRT9F
-	9enSoJI7l5ObcyaA3NBiWqgmFnpP3gNkVKhuiz6U+7oG6keerYNzIcFKGksy7O5LI1TWn89eQOO
-	ZAwVY+FEuFQQ==
-X-Received: by 2002:ac8:5745:0:b0:55c:9b4f:f362 with SMTP id
- d75a77b69052e-56050afbfc2mr112122311cf.34.1797621494909; Fri, 18 Dec 2026
- 11:18:14 -0800 (PST)
+        bh=jKRhA2gYE14GTaurypkFG6uTmEGIrY5FAMPHkG8kCXA=;
+        b=r0NxnRk7oWO1IWvlbYoQjXDtIdzbFTpfuV1+JCEnSQpKLCGQAdVjGP4/Y4ztH2pJ1Q
+         tJbhW9sXTbct3gyyQRV+cIYb8KcLatdrYbRjeCBMmakpnFDKdFd7MHbaRutalmUzPQ0L
+         nzhHdeQ6NIRdN+KdWKRCERlkRKSoRYhYTFREsAIokcSHFFgeH9Z12Wmzr/5hQBqIX8jb
+         31GaB/vpR+/vp/JJbiHl/sw/9sTe5YjQ8gvnu7yHYe7e2TC/H7EDH2CZ8gQuIPtwJUNP
+         wwEaL18NHZ7MtYkzX4TqLWv/jsdSqkWf83RzLafe07Jtncx5RXiSmqdawoUXsdS2UHYD
+         nKSQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1vMb0Iq9nzIxeSEpCiOdCuSdKU4UTHLzo0KVez4Kml6y9ik4JiZZeUK29d82EeoBi2uSbtfMgnf24aeg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7EioZCE9s1AnU8Uwiob7ZoiKRzcYRFsVKDMXOq5uYaTScvrlB
+	ZLsQUouRDa1tgSD+ROIa1Njxwzdlkn/pnYblZMkUFs1hcFEWfHGwIsndytBA5PGjpSWtJ2n26d5
+	8K6XPI/tR2xyZo0o9u2kE0QLFM3cTTSQuuKC1SsRR
+X-Gm-Gg: AZFdTZcbYnpNpDr7PyzXDHr/6+CqDl7/1SNBTMdWXlSoylPv5QYqtlAd6LvLVB7rgF7
+	GXVemZhLG0KQ8mVi/DPtTNq8oPQOnDOtHj0U2Iqys4NtfA9TrdpbBVU7r8W+MWlyXJ64HKC6L1j
+	RNDk/4f8i19DxiJi/OvC1jVJaM1DrJvnpTMLMKMmdp7qL/1xmW8Xem5OjCCw/XxgopWTnMnhWKN
+	pCE0k4pCqUwhY6rJK3uZUFjs1+38I4llxS5f5HkgiUbHyI5SByoxy8eUbrY6kQd3D8uXZleaPbJ
+	xkPyV7rYsZrVO5MddW1EVVvnmjJHbMGDHCIqBd5d4m/H4Ud2zWMZdChW9t+P6fLpwQjMCyTADc8
+	PX/dpyB+pytUUPfrlYr8qVFDRCmTLS75a29jKDj04fiJ6uVEC+JtpuEiQgyHSnG4DaemjemZCXF
+	sZznjvggHsHneeBX5lzlSQR75M/HX1vLY=
+X-Received: by 2002:a05:622b:3c3:b0:55c:d707:5994 with SMTP id
+ d75a77b69052e-56050ac9dbbmr94202481cf.32.1797621501821; Fri, 18 Dec 2026
+ 11:18:21 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 11:18:14 -0800
-In-Reply-To: <20261218-vkms-all-config-v8-30-009c1c59b71a@bootlin.com>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com> <20261218-vkms-all-config-v8-30-009c1c59b71a@bootlin.com>
+ HTTPREST; Fri, 18 Dec 2026 11:18:21 -0800
+In-Reply-To: <20261218-vkms-all-config-v8-32-009c1c59b71a@bootlin.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com> <20261218-vkms-all-config-v8-32-009c1c59b71a@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,10 +109,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Mark Yacoub <markyacoub@google.com>
-Date: Fri, 18 Dec 2026 11:18:14 -0800
-X-Gm-Features: Aa3M54oD_MEF_KypbZcDuRHmnews3ebuJc6cIQ62IbaRLQL_U-AKsxtxETshKUw
-Message-ID: <CAC0gqY7L7gdig6O6kkDFXjRk1aV6Do4TwJd+Kvm4=YArxmHSJQ@mail.gmail.com>
-Subject: Re: [PATCH v8 30/42] drm/vkms: Introduce configfs for connector type
+Date: Fri, 18 Dec 2026 11:18:21 -0800
+X-Gm-Features: Aa3M54qcBf09-pK5BWugPOVrMcEm7Im0kmrdW8VXL9x_4Y2i7B3bfa_a4tRtTZQ
+Message-ID: <CAC0gqY57wkTsLpJSBY1s0oEq-5xJnw_3dmbKR=mjZgStTvKjpQ@mail.gmail.com>
+Subject: Re: [PATCH v8 32/42] drm/connector: Expose DRM_MODE_*_COLORSPACES
 To: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
 	Melissa Wen <melissa.srw@gmail.com>, 
@@ -134,18 +134,15 @@ Content-Type: text/plain; charset="UTF-8"
 
 Hi Louis,
 
-On Fri, Dec 18, 2026 at 19:28:19 +0100 Louis Chauvet
+On Fri, Dec 18, 2026 at 19:28:21 +0100 Louis Chauvet
 <louis.chauvet@bootlin.com> wrote:
-> +	int val, ret;
-> +
-> +	connector = connector_item_to_vkms_configfs_connector(item);
-> +
-> +	ret = kstrtouint(page, 10, &val);
+> To validate vkms configuration without duplication, expose list of supported colorspace for HDMI and DP.
 
-`val` should be `unsigned int` here to match `kstrtouint()` and avoid
-`-Wpointer-sign` warnings. Also, reusing the shared type-validation
-helper suggested on patch 29 avoids duplicating the connector type switch
-list here.
+The code change itself looks clean and matches the sets already in
+drm_connector.c.
+
+Nit: the commit message line is over 75 characters (checkpatch warning).
+Once wrapped, feel free to add my Reviewed-by.
 
 Thanks,
 Mark
