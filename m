@@ -1,64 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593891;
-	b=vLni1/6UjeW5RW7bwp2FXrNqusfiIZY3vx42cMm/oUhSlxabK0hmZ+CGulFR8c+oA2ka
-	 bJeFILdvpTVD0OlTojBSPVlb5jHRHObuTald4GpG7lYXC6T4IAp9n4f4SxyOw12z0CTUl
-	 b5/wIGxHtx5EAnYLMVDbP7Ui76w4pqmQSV/OPs/Bs2OMe7R4Ix5e3JTQRAcpajH7hDDj+
-	 +AFTVybxBCoe3K/3WVfHwmm7Y0RPAXMFdqA8hSR44xPsSh1sffnvRdKCdcTNY4QAlJsby
-	 HEKPPk4CgNbsK2GMEeWBNJImNVvKIl4g5Rf4I6Cd5L2eGzrP6HkUobQR3AJ+Fu00Eyw==
+	t=1797593932;
+	b=GBFUJ639BxsuSsF1TtrPYJbmltQW8Qzd+971UjirvnvbaHUwi12wY7S4N3LhH8DOkVkZ
+	 D0Cchor9bE2H50B+leJg9P1asFYcTm/SVZLmzhNqtcIuKW4lpZsL5Xrl4iIlu9NJGdBoQ
+	 ubTTTPv8BwHDNInl3K0i+2PQUuSlxeuUpaOSNnOJvxEFg6zGrUj8rrX9yrxZ4+e3HWSYQ
+	 ac2RKqpx1FlC17ulB7Yl3reiNfjA+OyXejHk59OkUnKX0TUlHtjPoZkwEED1wMX5w1Smr
+	 lAaWyxWCcxXXhmPASV5AbtX80Q/5Nm/CjAi3KZSxiXpkyJVMfEt9bu8016PrS3/xMsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593891;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=gxTll/nHcEcQKFSBdbV42jp9YS1lV+iLtYPeBrI6nDo7M5MjxHY8Q3VRMe2E7VZIUcsq
-	 Tc5YtJTtWtHKT4nNXmDZ7f49Bm6HUmt5bcOWu26A1Nbz8yvPM5MWyJdxJAnAl72jhkOd1
-	 oF9r9V0KQC5WE2BKvIt1YLwtbtgfi4ZeNrmlxcpB/1XyGw+ybYU3kVGrwRDK0a06bDnhS
-	 1GYP004dynycHITrJZZN0KxZLTllVhqsFpJjP+rb0LuEWCOV/yeuCalCBoKinwQwi7x81
-	 RMovmOBKZ3xfTt8dM7u5GotjhaTz1nU2Slq3gNXVv9eD6PVKlg52cK+pRT9S8pGYBzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593932;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	b=2nKiHbBtVyZIKyJL09a/WjS5XoSzdGbfyow9EuTHYZsJ54tOT8FwUFY8/vq0NJyBmj0o
+	 PrFv5yjE4mxkX+ynHzZ/TkGo4EgbkX5QZfWMbNrsgpp+HQQgwpXP0fzekYi9d+Zeg2uQ3
+	 Mfr8wG70IoB3O+q/FazQxcZ0LRNffeIsusswAHdcC/d5jEqq0XLqmdP30iBpl3K+ZKLBG
+	 6ApH+bagWYpLgDhKEfOCEjzF7wPFYFb65jYP8twe++Mf76vvu3qt2k/7T6XiDCiupVNAT
+	 7nKJ56bJvw+o1gec0CYcMpbYqfdBD2hIk5iov4KUDhVoEcCmsEBjbagim0Egth6bGSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D52A606A32D;
-	Fri, 18 Dec 2026 11:38:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D52A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E9D606A32D;
+	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797593882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=dYyAbgj7Zo4pUVatj57ApBrHN54SMBmYUDBPItrcDfc64WeewAKpi94cRbmO2kWQ4O72Dg
-	PGqGnecC4+fajmq4LG/ARKOFCoWOozDPZzkjjITJjVYgzTPI3D6d/3VYaSeKPipvGalE1U
-	1fvVjYqoBWZ0IijAxIDIcrZmIcOtLGPsIEYJ5zsjYDvGAzXhQcqjIIfkzfbxI0ImOdyygh
-	FM+4QagA4ESjrVxz6RXAFjS1Aj7KVgQUK3Ey6SeQHZoKPZe0VcZ/6rAp/h/gzwiM7xLjEa
-	qnrhw2m/Ypkf7tKN4e22brb3Bdz97d+UfC8VhWjthmnqYkAajFLM9LfUCSU5NQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797593882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=yqZkIZoOsysyK/XwAa23ohBPxlQVMxmBv1g612FUpCkFucfgNmJ1cM3tPp1JAHyRLAnJMX
-	N0gcKfDkXm+oo7Aw==
-Date: Fri, 18 Dec 2026 12:37:56 +0100
-Subject: [PATCH] timekeeping: Validate the offset for auxiliary clocks as
- timespec64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8101F000D9;
+	Fri, 18 Dec 2026 11:38:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593932;
+	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kAKfgPfenrpW5+NPKPItuNffqCsgXefTaup92+ikjkRmRWFLaDvYkbhM7QYLbITr9
+	 1GJH8LEdZ3x68W5JMl0RfnX8oVQICdSU5601+Z/eK7QzQfW5sMHVhxD6q6oPpiCmkI
+	 RqucMkjMYpANt14i1CL/l7dWnAGWmv35UDPIn2u9WfdVGSRDZndHyOSTAn/411QrbP
+	 1v8ivvGVaikFajnqhwYHgIPdXpRVqe/f0gBZlFMskCwDLAw/dH1KAFkIBQyBQTTTVI
+	 rX7htyqCgY/rkzlshLGgblW3j0apNOqoCEE2unMvrrNdAyZntaiSbKCbFyNSGhgxwE
+	 Qe1zvQX+F+5sw==
+Subject: Re: [PATCH net-next v14 02/15] Documentation: networking: Add
+ timestamp related APIs to OA TC6 framework
+From: netdev-bot+sashiko@kernel.org
+To: Selvamani.Rajagopal@onsemi.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ jerry.ray@microchip.com, ciprian.regus@analog.com
+Date: Fri, 18 Dec 2026 11:38:49 +0000
+Message-ID: <179759392999.3147.17284785564974662200@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,90 +69,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTtgZiHFq4iLNPlTRzEtmVQKp
- Xc31eW3eG8jQ1EYXbuNCj5qOuUGd+ooPHwewRqbSc5yceJ6rvrGC5g1j+yXlTU/ESpPKRkqeyd
- BYnS9DIHaYy5Iuv7+t/vftgxHcUxp37+RF6rOgQAAAA==
-X-Change-ID: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: Hungyu Lin <dennylin0707@gmail.com>, Avi Weiss <thnkslprpt@gmail.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593880; l=2696;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=ScG1/abrSXIXxFBNsuDY+Xnr7Lu/X6yOfcG3zwbyNzE=;
- b=0+OUXf8gXnDV5UpdCXOcAUAkk9Y6/il+ROxX4TJscaC/SA3tQYbS1/JtjjU4oC1Y3Gqm0NUyg
- 6vfmTlshFJGBQEg6yKrDIUnA4zjzoY828XaVi+Jw6PTr7KLLt6yVJ1r
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The injected offset comes from userspace as 'struct timespec64'.
-ktime_t can not represent all values that 'struct timespec64' can,
-so timespec64_to_ktime() may produce bogus values for corner cases.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Instead of validating the argument as ktime_t, do the full validation
-on the 'struct timespec64' directly and convert to ktime_t afterwards.
-Use the same logic as the non-auxiliary path.
+Low priority / nit picks for your consideration:
 
-Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
-With this the commit c1b96ba87e3c ("timekeeping: Refresh auxiliary base before
-offset validation") could be dropped from tip/timers/urgent.
+- [Low] At this commit, Documentation/networking/oa-tc6-framework.rst
+  documents six OA TC6 exports that do not yet exist:…
 
-Also supersedes https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
----
- kernel/time/timekeeping.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+--
 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index ad8bae9f1dfb..c41b0530c644 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -1775,21 +1775,22 @@ static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespe
- 		tk_xtime_add(tks, ts);
- 		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, *ts));
- 	} else {
--		struct tk_read_base *tkr_mono = &tks->tkr_mono;
--		ktime_t now, offs;
-+		struct timespec64 aux_to_monotonic;
- 
--		tk_update_ktime_data(tks);
--		/* Get the current time */
--		now = ktime_add_ns(tkr_mono->base, timekeeping_get_ns(tkr_mono));
--		/* Add the relative offset change */
--		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
-+		/* Make sure the proposed value is valid */
-+		aux_to_monotonic = tks->monotonic_to_aux;
-+		aux_to_monotonic.tv_sec *= -1;
-+		tmp = timespec64_add(tk_xtime(tks), tks->monotonic_to_aux);
-+		tmp = timespec64_add(tmp, *ts);
- 
--		/* Prevent that the resulting time becomes negative */
--		if (ktime_add(now, offs) < 0) {
-+		if (timespec64_compare(&aux_to_monotonic, ts) > 0 ||
-+		    !timespec64_valid_settod(&tmp)) {
- 			timekeeping_restore_shadow(tkd);
- 			return -EINVAL;
- 		}
--		tk_update_aux_offs(tks, offs);
-+
-+		/* Add the relative offset change */
-+		tk_update_aux_offs(tks, ktime_add(tks->offs_aux, timespec64_to_ktime(*ts)));
- 	}
- 
- 	timekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
+Documentation: networking: Add timestamp related APIs to OA TC6 framework
 
----
-base-commit: c1b96ba87e3caaa701d6dba254e58db7cc3c99be
-change-id: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
+This commit documents new OA TC6 framework APIs for the hardware
+timestamp feature from the OPEN Alliance 10BASE-T1x MAC-PHY serial
+interface specification. It also documents the existing
+oa_tc6_read_register_mms() and oa_tc6_write_register_mms() helpers.
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+> diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
+> index 2545ef694016f..12d87cfc285bd 100644
+> --- a/Documentation/networking/oa-tc6-framework.rst
+> +++ b/Documentation/networking/oa-tc6-framework.rst
+> @@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
+>  - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
+>    subsystem.
+>  
+> +- If supported and enabled, timestamps are stored in the skb. Transmit
+> +  timestamps are requested via the TSC header field and read from
+> +  timestamp capture register A, B or C. If the next capture register is busy,
+> +  the frame is transmitted without requesting a timestamp and the TX
+> +  timestamp error counter is incremented. Receive timestamps are
+> +  prepended to the frame when the RTSA footer bit is set.
+> +
 
+[ ... ]
+
+> @@ -496,3 +503,74 @@ the MAC-PHY.
+>  Zero align receive frame feature can be enabled to align all receive ethernet
+>  frames data to start at the beginning of any receive data chunk payload with a
+>  start word offset (SWO) of zero.
+> +
+> +.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
+> +                                        struct ptp_clock_info *info)
+
+[Severity: Low]
+This isn't a bug, but should this patch come after the implementation in
+the series rather than before it?
+
+At this commit, none of these documented functions exist yet:
+
+  oa_tc6_ptp_register()
+  oa_tc6_ptp_unregister()
+  oa_tc6_get_ts_info()
+  oa_tc6_hwtstamp_get()
+  oa_tc6_get_ts_stats()
+  oa_tc6_hwtstamp_set()
+
+include/linux/oa_tc6.h has no prototypes for them, and oa_tc6.c has no
+TX/RX timestamp path. That path would be the TSC header request, capture
+registers A/B/C, RTSA footer handling and the TX timestamp error counter
+described in the hunk above.
+
+They are added later in the series by "net: ethernet: oa_tc6: Support
+for hardware timestamp", and the final code matches what is documented
+here. For example, oa_tc6_hwtstamp_set() returns -EOPNOTSUPP when there
+is no PTP clock and -EIO when the interface is down.
+
+The documentation build doesn't need the symbols to exist, so nothing
+breaks. The docs and the code are only out of sync between this patch
+and the one that adds the implementation.
+
+Would it make sense to move this patch after the implementation patch,
+or to fold it into that patch?
+
+> +
+> +Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
+> +when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-s2500-mac-phy-support-v14-0-75475944266b%40onsemi.com
