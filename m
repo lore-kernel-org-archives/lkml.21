@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581142;
-	b=piz0f6aoEi3AuXnF0SrBJdX3yXAyPMOc7aX2GXLBp9fQ1WcSCMue+53j7ajpbhPp4UOV
-	 qsXexySkVtljttM1A9xan3IdKFsaTJQWB6dwGAft3eX4qiXMkPy40kBuQA/UZZhr2bphY
-	 kSAfHLZE40y0DYHPzHbyJRwYo5bDtKYY019sLIbub1dVRD2iw7KzrBqOdOJKGG5VReHt8
-	 olqSe5mhZMJuRLsqZiB8pbIhb3uJksEIi1g9Wgj7UFHS5ob62xxjQbDlRAKt1ZulGc47Q
-	 9KaGryg5+5x/UvwhKUTSCzs6HrIMnFTu44k6EURe2A7v06LVaegIvM97UGYc5cAFmiA==
+	t=1797581167;
+	b=GIBsiPvzqbGiCfT/gC/bCqa8YPJ/1ZsUS4kJac9zCp3m/LuVUEUE/WOAHjwQ+mznyA00
+	 o80Q2NpWVrqgHisOgG790yCx0kOBk80HwsYENWoCyOh5BvOOlHFzNl+boGDC8+Jo4fwpo
+	 dM50UEM4rrKVCcZV8MtaWQdck7fa3Z8vN7XMxC3LjjT8v920+qFXkriVpJLOtlk/79WQa
+	 WRkP3Oq744XuhVWIZBgDvZf6JVA/MgXSxyvcLnnJZjn9V6VttA67EamZ8Imee2Cp6mgQp
+	 7DROfEjZKooHCl+snsJLkOP1ZfFGjZtbzpn50KaPS5z/dTr0u2W7dra0SnuND20VAIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581167;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gUYKpbF0WM+5t3mFir39Yn9ClNshyyAQjQkz45b/ruk=;
-	b=YQg1QaDMsAj6acUPlWFZ5laKegNoKMDW9hZMMjyXeyM5thj+EYFU+laUOhWiTYXhbS++
-	 vxIpnpg8esD9347H0bdlpk7GFSaz39/wbR5qbJ2/y4ShHclfDd81BeZu2G+D0AuKbYRMq
-	 a/9Ty5oEl8RkYJyKNvzQxseUn30wiuOtobXdZCsdBBm1CC7UhJJBb7Qb/N/Gw7mcpLzwE
-	 cYv7TKDQwQ51B7qFu4d1A2doLQWE9ZfHARlk2h2cctLSm6nIXXZ5Sp8MW/yP/+bEE7E44
-	 cfBN5OV2nrmfKhuEmB3aKowHXg9IDNkW2Tul16tJz75D8iJhp6lankMUUSzsDuG/XFg==
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
+	b=ZQJakeEzYLt3VCPAPO9R0/xGgmlPbI01CGloSBg3XAZ95JGK0D1thQ7DeVuzjt9TRlr9
+	 4NQvnZjD5bGjbfAmKsshEJpuotpt7U0e33wi1dFg1uWAN8citkp2X0+78FXa+NC/dng35
+	 AT5caeUWQNtbT6rK0Ke0kNx6SwRqTj1WrFTiIBtzXBwGmIWVOmbO74llCOvKODHGGw0x6
+	 zpQKdYUxrmQppxgZgU5G3/3zkhJXUgq/xyF/Bf9rAuZs/j7QzcnEWsMOKYnTUmteklinM
+	 mtJt6tahwL588CWsQQbUPPxF6kuxEWkhBQWV6D7INFCIqO/cv7h3S47N+7AdoSrr0Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfeyCc1t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DgUMbo8/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7EA606A683
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:05:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC80606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfeyCc1t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3F91F000DD
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:05:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgUMbo8/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575651F00AE7
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581141;
-	bh=gUYKpbF0WM+5t3mFir39Yn9ClNshyyAQjQkz45b/ruk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=JfeyCc1tfb1b4k4R/2+PrUDYLilTnP3Vi8rwvs2Tp5oMzW6QMq4DQO0L+rbjqxA+M
-	 AxOxbz8PT/wVR6RfpXP4e4rTlSGhqag4zluQSpXX69jQV+bA9AmRAIp3P7fDSXmYNq
-	 Z7+B84XmYWn2d70HVmQ7GSngMW1kU0j7JNzUhNwmWcVE1IrMtXraJAcpqUBXkclXtC
-	 qJc+tP6bu4F8fbnQTOUQ+lf6B1quEoADfClGsKdnQ5tIfC6HirRteMI+VCfwr9Bzh5
-	 B/d0mSheZ0FQ0D0WUxBhpf3AOzE/v6VyjMbymkkOBPyO/AqQvmCRHfrTVHQpcuPt3L
-	 4wQVHShToQoFA==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so2473973a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:05:41 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDoaCjUqEkp0/acUSOX1WEqKJ2c24ug3FGQidcuxGxo0BXegfgMaN5BZomoyvOVOwREOruogn97HfmbzY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9by6JUUyaaZq+l3FprJYoV0II18Y+CQ9K9MSxQECNZR61Mw7j
-	EuA5XR1tsHWj2vAOTnzi56jM5qVLUTAK8/Id8l4ekstyOzfhn8fXcCwjMJZxcZjVWQ+UGNEg0kI
-	i1QoktI5ikKpZkrtcqgEClbSWIOJHqTY=
-X-Received: by 2002:a05:6402:e88:b0:6ba:201b:ca31 with SMTP id
- 4fb4d7f45d1cf-6ccacabdf10mr719963a12.6.1797581140459; Fri, 18 Dec 2026
- 00:05:40 -0800 (PST)
+	s=k20260515; t=1797581167;
+	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=DgUMbo8/WDsoyn6RXvTCFGe7AYS8qnNwGbIXerypXtLrTV+Skzbfv5pZE+1Zl6ocx
+	 o7rtVpm88qTGH3ug19bkpdx4juNWp8WafF6945gOpZOw3CWx0/FrnK98xTVF96tvMT
+	 cNFTOjCd1KQzgEEgXAatMbnmlqWzJ+AgmqrM+XvEhJmZny+PXEJEPp2iRQD02f4WKQ
+	 Le1/D3ppVGWD0iZzrOKBJOZUlBeD4IRIUyzx4nBtcTkYMyh2RARSaFoJSMjigTliLz
+	 JRAOoOnphOpPACcCPtjPD/IyQaQbrgHufH0jwK/nl9RE5j0TPW2hQvTVuP0z9/tNe4
+	 bLyw7Z13vQuDw==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso15707481fa.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:06:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFqb6RfkbdkUwcBHBrvWJXW2UahfFydG+PQeefaJ1ONiQ5D+OiA3IkInxyRG7oArbNyoV2GsJV/fPuT8HM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoK82JGjt8UIMr7T72BxhCptBspZ4mgo9TrAqjxF2UbjeRU75j
+	9IBqe2IK+ccC6FSi6JjIiLkdN/Tm/IGhnUTvocGDzmYgb+GELvYIP476RxL/kznMuvgEdBgUwvQ
+	To1e9/rW/cw4hhvYMAOfmmmJXoVukIYU=
+X-Received: by 2002:a05:6512:1195:b0:5c3:7f98:6dc3 with SMTP id
+ 2adb3069b0e04-5c55ac86c52mr1069258e87.36.1797581165699; Fri, 18 Dec 2026
+ 00:06:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,38 +59,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-ksmbd-conn-state-rsp-v6-1-1d233072e8d1@aclaesson.com> <179758094824.530085.17765057395424667545@aclaesson.com>
-In-Reply-To: <179758094824.530085.17765057395424667545@aclaesson.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 18 Dec 2026 17:05:27 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_eLvvY_rr--k2LQ9hko39hvKjU050YoAe=XfpBdDWnrQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qwm1TKqzHcf7M62t2HYqDkQk1mPq6x5qY4lGtEIPgH94bnTFKrj_IPyc8
-Message-ID: <CAKYAXd_eLvvY_rr--k2LQ9hko39hvKjU050YoAe=XfpBdDWnrQ@mail.gmail.com>
-Subject: Re: [PATCH v6] ksmbd: build a response when the connection state
- stops a request
-To: Andreas Claesson <andreas@aclaesson.com>
-Cc: linux-cifs@vger.kernel.org, Tom Talpey <tom@talpey.com>, 
-	linux-kernel@vger.kernel.org, Ian Bridges <icb@fastmail.org>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+References: <20261213013127.3204917-1-alastair@d-silva.org>
+ <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
+ <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com> <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
+In-Reply-To: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 18 Dec 2026 16:05:51 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
+X-Gm-Features: Aa3M54r0PVzqBHIaEMu_A4jGZhetp9ngx0HV3mSywULhLROmW_-ztpBFheNifrY
+Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 5:02=E2=80=AFPM Andreas Claesson <andreas@aclaesson=
-.com> wrote:
+On Fri, Dec 18, 2026 at 3:49=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
+org> wrote:
 >
-> Hi Namjae,
+> On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
+> > On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kerne=
+l.org> wrote:
+> > >
+> > >
+> > > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
+> > > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI =
+host
+> > > > controllers.
+> > > >
+> > > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
+> > > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 =
+MBUS
+> > > > DMA) and two resets. The OHCI controller requires four clocks and o=
+ne
+> > > > reset.
+> > > >
+> > > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > > > ---
+> > > >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++=
+++++
+> > > >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++=
+++
+> > > >  2 files changed, 149 insertions(+)
+> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
+,sun60i-a733-ehci.yaml
+> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
+,sun60i-a733-ohci.yaml
+> > > >
+> > >
+> > > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.co=
+m>
+> >
+> > Rob was saying that the MSI-lite clock probably should be an interconne=
+ct
+> > or power domain provider. I would agree. The clock does not feed this
+> > peripheral directly.
+> >
+> >
+> > ChenYu
 >
-> A gentle ping on this one.
+> Agreed, this will affect a number of peripherals.
 >
-> The Sashiko review of v6 is right: the no-response condition checks
-> only sess->sign, so a session that requires signing but negotiated
-> encryption gets an unsigned reply. I have a v7 that uses
-> smb2_sess_needs_protection() there instead and passes the same tests.
-> I can send it now, or wait if you are already looking at v6. Whatever
-> suits you better.
-You can send v7 patch to the list. I will check v7 patch if Sashiko
-doesn't find any issues.
-Thanks!
+> I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
+> blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
+> reply yet. I also saw your note on the CCU thread [2].
 >
-> Thanks,
-> Andreas
+> Which DT representation vould you recommend for MSI-Lite0 and
+> MSI-Lite2?
+>
+> 1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
+>    block and holding its MBUS/AHB clocks.
+
+simple-pm-bus is probably not the right one, since the bus view is only
+for the AHB side. Plus we also have peripherals like the GMAC that sit
+behind the MSI-Lite but have a dedicated MBUS (NSI) gate.
+
+And then we have peripherals not behind the MSI-Lite, but whose address
+is in between two peripherals that are. The whole design is just weird.
+
+> 2. A power-domain provider node per MSI-Lite block (managing the MBUS
+>    clock via pm_clk / genpd), referenced via "power-domains" from each
+>    master (ehci0/1, ohci0/1, dwc3, gmac0).
+>
+> 3. An interconnect provider for MSI-Lite (and NSI), referenced via
+>    "interconnects".
+
+The NSI is definitely the interconnect provider. The MSI-Lite is a bit
+iffy, partially because it covers both the AHB side and the MBUS side.
+Also we don't have any information about the actual MSI-Lite bridge.
+
+So a power-domain provider covering the MBUS side (with the AHB side
+covered by proper clock parents) is probably the better compromise.
+We'd have a small stub driver that enables the clock (since there's
+no information about any other registers to poke).
+
+> Also, following your comment on the CCU thread about AHB bus gates:
+> should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
+> ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
+> EHCI/OHCI nodes?
+
+Yes.
+
+I had my coding agent try to come up with a system bus diagram and fixes
+for the clock parents, but I haven't reviewed it yet. You can send your
+patches and I'll check them against the diagrams in the user manual and
+my agent's output.
+
+
+Thanks
+ChenYu
+
+> Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
+> GMAC series to match.
+> [1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.o=
+rg
+> [2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukP=
+LoWHeiWg@mail.gmail.com
+>
+> Cheers,
+>
+> --
+> Alastair D'Silva
+>
