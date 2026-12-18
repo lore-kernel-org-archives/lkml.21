@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578180;
-	b=aeeNTr0h7sgcVwhmVBXt+4bfaaNXxcoxwAp2qPrOA7O7qC4Gfpu1MpUFbXeYb0XxwHfH
-	 5LU7L7Bsa9hw1cnbTS9Cdie0Y9GZ3jGSnKXJhwrhpb8cCKi/URZl4CTB5DHyEQwAZUlV/
-	 k+Mz4uHEj6J8StiBKFJPcXFXjiaB1LRUDBT4sDBwI0LNkiaEVsLp7vXGzhbo3xoeWNFLF
-	 U6X+B1uBsWwl7AzeG1PeXs4UMuWm/VzOem7mvhPRKG/d0OL8Ei1Jj9xL1nP1SyGUOieK1
-	 OuKZH4QjA8TOTYU7MeAYBVX3QGq/saJKV377e6JtGDENknh/HFhzjYpoHraJx9Oct4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578180;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
-	b=JCih+lmy79Z5vzLpeCzG6hQyh795QZmAgS7A/Ec9qYXU8WmZP9q+xvOrDO9oWWmFfl0U
-	 mIMAwHPF7qgyC7TniG3pv5rVymqYF99goVgLHiqGVemR5alka9tGCoAQy5w+ZzkfFlnKg
-	 pChSGpNj8oNe4naPzwqzYUou+42w/5RfGTHFdsT+3/KTHXxgZSXI8dDQpwbwEa2PsK4HP
-	 Riu2sqOlwFWyrSbiEeWhW69wtn6H0tW+b54RrLSCeD3R762I6GgQJBVLSFU/i8+3Ca+k1
-	 5krNFrvyYm3QF2TTp6bD9VxaRPpnSco+jVzy48QnsZoBBzwOuA5aNwVIKDYgfbC1i5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=L5QFdC9H;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797578190;
+	b=gyG2Q8J6y5TD4OMjtf482SUTb5G8Axv7gsjfeYM+g25N1kz/NdeC29XGX4ZevOymfRWE
+	 8BkrWZnx5OgCea/lWGtYtyXFE9AoZuaS7jvzC7pR0uhxaNLdjKktUqjLF81Tg4gP2b6ND
+	 ihA+7NjtDZxnes8g40LhfX0vj/Flh88zAmIIY/EyEW+HizZTjVB7oeT3E5ythExF5iIZL
+	 qvMr17Cwr5DtJs5dVOokqWp+hY2x70Sk0CC0A+dH6eANI49iy3mSdgLGBfNRlwDstbN5I
+	 zyfSERI5RwVB+EQGqkW5ClXNI6z7P6kDNW6YNZ6oNJh2IC6ALz3jYOI2WliQgw9l+uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578190;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AqnnewZCk+Y5ugs+Q+CtBvRRTGgH4WdxC4kCm084kfg=;
+	b=0NkW+dnmAhqdRmY9ODkPDwAhXtx0hf+Ea5zrzbjprFyEu6OdzFhK1iNDpaRJT3jUxD1u
+	 SicFLr35P5usj1gBQewN3Uy30l8dTZKTQ0lGR9bh+r5ipsbx5SFzVHQ3bzuwqjsO4Ohhy
+	 h+/gzvtj2UmQNHC53P+SDw2m+ciwsjX+WJrMKnZoiGwZttfTa7MDTy2ixuTYlNXVh9boO
+	 dAknyiOa7QugGykkYhA/dXQmXtP6Vk+VsQ3x1XRv3kLeueaNvErnSzevALU8jsn8jdWjl
+	 4KKkpo6x6Gy5UmUelHpgNGls7lh+aBiaAcYtdxqd4Xhp5z6aJOr9oyX/gq3o5RL2rjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XjEUJ64F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.69
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012069.outbound.protection.outlook.com [52.101.43.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3427606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3427606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9118606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9118606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=L5QFdC9H
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-389abda70cbso2310727eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:16:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797578179; x=1798182979; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
-        b=L5QFdC9HeQ2dkaPmQlEEIGdZFRehy69Mw+ywEEpfzODb0SyFogs+DD+o8Ldi4l4UzP
-         NnLC542mOtQmvoKYPfZNdXZt0kY2emP+Y4IdohrmCUE53nhzcQo/NYNCEk1nSQYgvIjB
-         VufxKPHjsaSQRDq6Tj7ji9YP2qkTZX+H9QI/7ou9mM/Sbiq9/cnUv4e+6bo4rA+afJx8
-         zH2ZZmpN/zscabtkl899dHZXhhPXK1RTiF7bTmqwuwgMJBHGZRbgEiXEcBTVQYgz4cQm
-         k5R65qlXynVSk1hjpSG/4zTL5feFTy5nK+A14jn416bccPifzysckbkSkoPpOK1Q4J+i
-         KJDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578179; x=1798182979;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
-        b=GlV7+UXQmj1gjgNJ8fke7Pdo98HjiweeJ2h1FEuDYArmfxIH2hstJXRciEKzn0Gz8e
-         7iQJ80OV3apzDKgbhWAVswSGIbJCwTxCPVDHbSHoIgCfDYIvbFqoxAC+EcavT0c/3DgP
-         VNA9tf9lhhtEgC6UJC9c4rAyBJC/MVUVW4KYUmAchEjkxOm94QZ5UPeSWC6r0j9LxzX4
-         +h2rH0fTNWD8Tz33DdH8lCl0kd9cuvAyNfHmElgUP9eE567RnFh5x0s+nRhg/QiQ28uG
-         /7yFk143akZQi4pdp4is2y9owaOMA5ph4sEiKJw5RMcbAsKa7QZTnyBFzwGi+ugZU3jS
-         OAug==
-X-Forwarded-Encrypted: i=1; AL+hErG3Yq6TYkk6KKH8qcPgz6Vj0NrhP0vWAX5K9Pt7SegEWpwJQz8wB4TM7EpRzSEWb1ajt1IMNRX15nxKRGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGju0uUgnZRamENsSuosdj2zM1rU3WwrdJHdrpatz3TAJXJdpoh
-	0PILAY762BvmwalvwdcBLabeZun3gZga1yIWOv9CXPuIF5pve2Ew44pZLBrmzL4LHw==
-X-Gm-Gg: AZFdTZdRkZMhBcHPa0IQ2lqSY4Y4T8BuV2BEQXsYAN3DiZwU/L4ioE79/0ZxBHslZpr
-	I60j+WAkvT1mIKcR091C8XyKFk59ry0CB8w9m1lRhxfoXCsFgiAI04e7R+Gj9+eERbijq7Ac65L
-	CXdlQs8pU42LdPHrd8IAq+gg7/hHtecr2RxzrsGXrNiBYUpgjTTH4226MlDBVG67nsdAYBW2AYj
-	pQ45g4FZHCES8MJc/189BeKqEdn7XirRrr4kwBj/pUEZXoag5W8zkaGrM5p2LB388AfE9y7e1iv
-	7ONqars8KX1qv3qFu9XQ4b6DIfJVDiiRLE+OWHN84DwpK/CPI+nfumuP4g3EuhWhXF51C1kWa3L
-	V+sXmWWU+OkLnQZqb0Ga2CQ3HQ8iyitFKNmCv1FbOu89Vae2BeLbEZXIEFPYcusX3UtBV3jY5ua
-	PRtBgn/2Rj9xSC9fHF3GTFZY4SrRvOMWxAw94AgigI4ZzAYqrYUT1+qKDWLKNR3MPL/QxV2tnWQ
-	xNj9OQLeV+3ZAnuwV57U2A3KUXgXNZPlgDbtMp3l5GTQTc2euuDirORQMx2bSqNAIEdLRSaqcO2
-	gfjXrGEFV2RcbNHdg/etcI1sYLwwwR+YywEm1WNCPBy/Rod2E9RYI6hQ7wZgO1Xgu5Zliwyb6W/
-	YQQCBc3UwYho=
-X-Received: by 2002:a05:7300:50e:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38a84d79479mr1489474eec.17.1797578178998;
-        Thu, 17 Dec 2026 23:16:18 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm13391143eec.25.2026.12.17.23.16.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:16:18 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: Thangaraj Samynathan <Thangaraj.S@microchip.com>,
-	UNGLinuxDriver@microchip.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+aeef9ea503bbb0ee@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an ethernet header
-Date: Fri, 18 Dec 2026 00:16:13 -0700
-Message-ID: <20261218071613.496639-1-xmei5@asu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XjEUJ64F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=htopOr1o+Mnb54QKPKoZj1X4wej6l6hkMgUcdkcTGeOKaCEq8pEvE4K0XID/YAeFGNjyaec/YABsBYu7D5lgYFEImwx6V1uvZy8bcsj+fOFbsoZL3pocF5AlM/0jGTaEzm20TBNpNyBfPsGRWUtRJ0ZJyFTGxlh1ocQZAq4nK+dzTS/dvZm9LOPBfAwOl/u7Gbyr06+8oyAaLphF1mtEEEk+lO0/9XU2zKrol2kvnUVfHIPh+YJKSV63H66j4YZeY/zvCiXTXf4Puaucy0gJkw6ISmp3BhrZjMCWM3JZGiP146t7MHWTVR4o7kwA3VFx9c6qz+3gvjY8bz4yI4xehg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AqnnewZCk+Y5ugs+Q+CtBvRRTGgH4WdxC4kCm084kfg=;
+ b=YwdJyJHtJ0PPOZxTHSesNxIDP+O2p5uVKEgZ3Tb3emoq5PhhxZycBtDldSiBQsR4YehpYtsH0xc7oOgHD85IQW/SlShtOvW3g5WaGyAnAseKYWVtfRz1QZAUHLIDCi96T16v7mh4N90oeJw666F0EqyQ7/HtyZgfFvX0K4aW2DMIrg0IP6pR2hAJQYxzDRpTQEkPrV7h2eLE8Jn/ygJm/uSRFZFERsBtPawy1rf0uqvZn7gjCPBDwqk4PucqC/veWW6B4l4SEmqAns4sM91ZmVhBr/OV7OsjjQKL2OhDQbEpiS5Oz9555y+mTaO7PwzssA5zzpmChu1Dixd9czA88Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AqnnewZCk+Y5ugs+Q+CtBvRRTGgH4WdxC4kCm084kfg=;
+ b=XjEUJ64F0jJj+aao30ewQs42FP8l3Yyl51Lf3JNwRsrblZ6s/hl4FPf7fiYt6GY6Z1j4xmZBpy0Pg7GPGBqXq7yLiDzoW6ipVb8bX6XNiNRXbjLU6ilAJ/4l3yRtMNMGiXG41BseMcKIpUcqUKrTUj31D5GVAlqAd7tFf1huUmnYJowJ/M9xbQps8LFUDbzGii4oYYE0kr8ADKsm9ncUyL/E78L+d3NrIjR5OD42/NcDgv64zl40xaaNfRliHsmaZ/v4U8bsKGpjrCPXdTfqiCMiSol3WJTLvjM/imTeOhAE6QE9Bjoh/k+2rbcjgzlc/Yx9i8B8+ZNQK7k8DYJfKw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by IA1PR12MB8518.namprd12.prod.outlook.com (2603:10b6:208:447::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 07:16:24 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
+ 07:16:24 +0000
+Date: Fri, 18 Dec 2026 08:16:10 +0100
+From: Andrea Righi <arighi@nvidia.com>
+To: John Stultz <jstultz@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
+ retained proxy donor
+Message-ID: <ayTduu5ftLA6KXVt@gpd4>
+References: <20261217165341.2976299-1-arighi@nvidia.com>
+ <20261217165341.2976299-2-arighi@nvidia.com>
+ <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
+X-ClientProxiedBy: MI0P293CA0008.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:290:44::13) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,54 +109,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|IA1PR12MB8518:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d6149aa-45bd-4568-abca-08df5cd6d2cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	4AHNY4HdGeLgt/xN6inP82eAMg4kbjIZN4Y5yZU2mn+EvHL+W6gSAE0HWHA0ja0B3DHCqniX4/iipTfDnPeZ1gVHnhs7TkoiTL44m7zz1USMbO6u4OX2uzsnX+aEa3+aF4rgDGzJKnK8st3a5yN/vU3Cz6p5J2cmC0+6hRQE3ZZa6Y90wKikY6dVtOhRRMc7/PrZmBltqu4OZqaw9bS91q5dlYK7zCPiFA8Q8AYd2U2z4qbDHQUJiFPd3iYONhoN+HNF2Nd0Zs0+h2Wd3NRuaDBbYRhZMBOeIFvuS+hzHKnn3FTDgdjyxEPDaDbxHIGB1yDuo0+qoOnnw9JKYpCs0zmn5IVoEQSCEBzFSjU5dByIhSRA0eSmiAUVYicdFgL9pSmsXoPQPJzMEF1OyQn4d6ZOxISQU0nrCwzHEm1XjydZ6FlV3piQPkF9tzVoIM2xEB3K3pWlEtJnyPcCO7kTbPoBKedTTsGS2AzxQ21djPkv6nzkOmZk49OsIOGowW/g5H8FgfGzTyLzI7gOIhZDShsfZw2CiC8TIceDDub/5A0Sxyf8qKccgk/Gq2ogzIoU4fcjzO3GRUcU0Y11EW1HyeYNqHvK18IGGjsDVXHFPverCr+ICOw8BBkZVnetwUutQGaw7XSBfyPSCZcwvmK7LeO6PgCrEg/RGB0a5iG1Vhc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eHRPQ1RWWTJqM0VXdVZLL2NsakYrKytBODQ5OFM5UUdoYjZITVhIWDRzU0VO?=
+ =?utf-8?B?V0RacnRnL1hNMFJRVFptOEFBZmkyclc3WmVEdU1iVE83OFFRcWprTGZpc2Rk?=
+ =?utf-8?B?dE9DWjFENk1TbXN6OVJGb0JTYXg4Y2JwZkVGaFQwRkFGSTBBbUFsS1dMZlpa?=
+ =?utf-8?B?RGllWFFQTXFJMjNlQWxETVg5bE9ZYkp3K1lJS3ZlV2ZldDNXKzF6SWc4eTd5?=
+ =?utf-8?B?ek8zQXNEcFFhdkJoajNJSStxK1F3b09abWpsMFp6Y3lmY0JQQ1ZUeWozZThM?=
+ =?utf-8?B?VHBLYUE5TlRVUXE0OCt4ZWxuelBuYzU2RG1RTU9yZjJzVkxUS0lxUGxOb2FL?=
+ =?utf-8?B?cHZEWDR0NVBNTWZmeE4vT0l5U0xSczN3RlB6ZGtaNW05MndFS1NhL3EzUVNW?=
+ =?utf-8?B?aUZzNjkwL25veUVXckswYVRYdEtvQ0pFWjNtMHhqbjFRSFcxUXBFQ1ZsM0dH?=
+ =?utf-8?B?cUZuMGMwMDBwdXZXU0YwMzg3cHlEMDdZdTBLTFF5NFZFbkFYSnRKOXhFckJL?=
+ =?utf-8?B?MUNUOFl3SnlLdzFIbEF6RHlOMzY3MUh1QS93YkVFNnNsUEVPUVZuWGZudm9s?=
+ =?utf-8?B?REJmMVB2ZE56NTVNZllIWHpTcXhobnhZSytweEEzZG9jRTVsdm81QldjcEdH?=
+ =?utf-8?B?WGcrZnFOOVJJMnFjbnkzbllvaXc4Y2NzRnAzakhnemFMOVNURnNKNXlEQlNn?=
+ =?utf-8?B?QjJNMWxRMzl4Rm1IbVVzRTRqSmpWazhuWWE3YnlyRDJ4dlhpYnRUWk4rMXpp?=
+ =?utf-8?B?eFhONE9oMEJjdE5sUEVUQUlMdldCMVpxOUJFQUZwUHpYY0p4K040cGh4QzV4?=
+ =?utf-8?B?T1R3WnRzNmgxc1VLRGtEWmVZdXFNM3NGR2prVnMwaDVkMklZR29OeFltNFJj?=
+ =?utf-8?B?U2pmNEdXamJ6endFY2Y3VW9XbUp3Q2dqU3NVZG1odkJ3bXlnTVF0MkZOd3hT?=
+ =?utf-8?B?Ukx4YXg2WDc5MHBOUzBDVXE0bVhqekFwaHlPYzJoa2FjUmg5dGZBam5VK0tR?=
+ =?utf-8?B?ZEV5MFdMTmdNcVN2VFpsd3BDb0VqaEhMZjN6aVlXb003UnMyWjZXWGI5NVJS?=
+ =?utf-8?B?amFKT2t0OXVyZ2lqS2N6N1BxSmF2bXlSL0RsS3JWWElHVVZxaDhLNVJQMmpQ?=
+ =?utf-8?B?SytMZklNRitiRjlFUWJaRHUwUXcvbEdDb1B3Skt6UHluZ3g4dTJ1LzFkdE43?=
+ =?utf-8?B?ZnEvZHZQcFZJeWdWWXNIZUxKUEcxM2dIMnhOcnZOOE1Bb1JYWEV1T3BEcXF5?=
+ =?utf-8?B?SjJ0SmZsL2FHcHJ0aEMvZVdDNmFUR054b2dGSGFiRzNEYWNDRi9BaUFZdThY?=
+ =?utf-8?B?YlBzZVZNN1BWOG1wVGFqSmQ1YUFWeTd5RWJ1endEaFczbHByZHlLWUtCS1U3?=
+ =?utf-8?B?TWNMRWN4blYrU1RtbUl3YWJreHVDdDB3VjdDZ0thMHdDTWxEV1AvTGJHQ0hE?=
+ =?utf-8?B?S2ZMa1c2MGdvSllHMTBqMXB1MHF5RW9DL1NIYkVuNnovSXNZUksvei9rRHBK?=
+ =?utf-8?B?enRDcDZwZGFqTk8xZi9sLzZMTVRUdC9BQklQK0ZzdkI0L0tNRXlSYW5rYkRm?=
+ =?utf-8?B?YzBKbXIzOFRHUGlJdlB4NmQ3QzByM2RrSEdJRkxCU0RCbjRWSC9UTkVwTTY5?=
+ =?utf-8?B?WVdhTkZGWlgxbU1WWnVWS1R1WGg4N2YrYkgza1J6OVluL2JWVGh0clY5Y0Fx?=
+ =?utf-8?B?bXU1UHozdmFlT0dLWmN1RTdhNFl0UWhwUG1IbFBxWk1IOGpFRTJlL09xQUxG?=
+ =?utf-8?B?dXJYWmRHcWFKVklPNWxmK21PU3VacFJzRUg3NE1sU3ZyVG8yKzRReDh5eDQ3?=
+ =?utf-8?B?bzUvdXJ3K1NrNVlrNC9iNlZEZUZIMHFpaVRCS2JiajVqa1dHQWowSk9GcmdT?=
+ =?utf-8?B?bFFUL0RDNlM4WWo0b2JZRy9lQjJ6R3pVVTlQVHlPS3FTN3R3OFhVYisrcm1C?=
+ =?utf-8?B?NUJGYnNNOWZkWkpoK0l2SzFweUFFVkJDR2xsNjM4ckJ6Z0JBalVwL0owWWVh?=
+ =?utf-8?B?VFg3bXBIRVlTSnJMdERSN2Y5SFBOMnZGRW9rT0dua0laSFJvQVZac3U1dVIv?=
+ =?utf-8?B?K2xrNXFYbDJJamNWSFBwb2xHSjllTTZ0ajRaakt4bDRzMmZIMUluc1FhVGgw?=
+ =?utf-8?B?NnJsQ1ZyUTBPa0VwOUdMNzJ5WTZJZ2xQZktvQUNHbDBJRG9xeFM3cklUb2VJ?=
+ =?utf-8?B?WW1lWG9LNkV4Z3U4MENpdy9DUjMwZmhCT0pqSm9VY1VNd1E0dmhKenJzekp5?=
+ =?utf-8?B?ZkZQTTUxK0pBVXdML3hvY0UzMkthbGhkb1pWampndm1ZcW9xTm1uU2R4cTJX?=
+ =?utf-8?B?MktuMHJFZDYySllyTTJVU1pQNUVYQ1dORlg3R09kN0orQjNzZUdTQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d6149aa-45bd-4568-abca-08df5cd6d2cd
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:16:24.1486
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gKJUxzZkrSwJtLvEBaAIMOAFSD6JbPvI+0+6X76uTa3eaEFDB2Jyc/PwRBz2LIZxZNobGM5MCm7VxjpUhaR0MQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8518
 
-lan78xx_rx() splits one URB into frames and rejects a frame shorter than
-the FCS, but never checks that it can also hold an ethernet header.  A
-device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
-frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
-out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
-pull, which skb_pull_inline() refuses.  The head comes from
-net_hotdata.skb_small_head_cache, so the bytes past the frame are
-uninitialised slab memory inside the object - an in-bounds read KASAN
-cannot see.  They reach userspace as sockaddr_ll.sll_addr and
-sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
-core probes VID 0x0424/PID 0x7801 with no capability check.
+Hi John,
 
-Reject the frame, as usbnet's own rx_process() does for the drivers that
-use it; no conforming device emits one this short.
+On Thu, Dec 17, 2026 at 01:56:30PM -0800, John Stultz wrote:
+> On Thu, Dec 17, 2026 at 8:54 AM Andrea Righi <arighi@nvidia.com> wrote:
 
-A 420 s run with a crafted gadget leaked 66266 distinct kernel addresses,
-including kallsyms-resolvable pointers:
+...
 
-  [!] KERNEL ADDRESS LEAKED to userspace: 0xffffffff8bf0c340
-  [!] KERNEL ADDRESS LEAKED to userspace: 0xffff888020b63200
-        kallsyms: shmem_file_operations+0
-        kallsyms: ext4_file_vm_ops+0
+> > +#ifdef CONFIG_SCHED_PROXY_EXEC
+> > +static void zap_balance_callbacks(struct rq *rq);
+> > +
+> > +static inline void proxy_reset_donor(struct rq *rq)
+> > +{
+> > +       WARN_ON_ONCE(rq->donor == rq->curr);
+> > +
+> > +       put_prev_set_next_task(rq, rq->donor, rq->curr);
+> > +       proxy_set_curr_donor(rq);
+> > +       zap_balance_callbacks(rq);
+> > +}
+> 
+> So something here I'm trying to work out in my own fixes series that
+> has been driven by AI reports, which collides a bit with your change:
+> I'm thinking of going back (basically) to proxy_resched_idle() instead
+> of proxy_reset_donor().  I've gotten a lot of different issue reports
+> that all come back to proxy_reset_donor() being called when a
+> rq->donor is woken.  Switching rq->donor suddenly from what
+> pick_next_task() gave us, to the owner (rq->curr), means we can end up
+> running a task that just blocked, or a throttled task (which can cause
+> list corruption), or with a sched_ext task where we skip
+> dispatch_one().  The older method of breifly switching the donor to
+> idle before rescheduling seems like the safest approach (though I'm
+> trying to recall if K Prateek's original suggestion for
+> proxy_reset_donor() this was driven by a corrrectness issue or
+> efficiency).
+> 
+> I don't know if that might reduce the need for some of the logical
+> changes here, or not, but I wanted to raise it, as this seems to be
+> the source of a lot of trouble in edge cases.
 
-With the patch the same reproducer leaks nothing.
+Thanks for taking a look and raising this.
 
-Cc: stable@vger.kernel.org
-Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000 Ethernet device driver")
-Reported-by: co+aeef9ea503bbb0ee@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
----
- drivers/net/usb/lan78xx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The same issue affects this series: sched_change_block_task() hands the
+donor role back to rq->curr the same way proxy_reset_donor() does, so it
+inherits the same problems. Sashiko flagged one of them in this v2: if
+rq->curr has just blocked in __schedule() and the pick dropped the rq
+lock, a concurrent class switch of the donor ends up calling
+set_next_task() on a delayed (or already dequeued) task. The balance
+callback zapping and the rq->dl_server handling in v2 are also there
+only because of the hand-back to rq->curr.
 
-diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
-index f7126d802b4b..18284d487006 100644
---- a/drivers/net/usb/lan78xx.c
-+++ b/drivers/net/usb/lan78xx.c
-@@ -3962,7 +3962,7 @@ static int lan78xx_rx(struct lan78xx_net *dev, struct sk_buff *skb,
- 			u32 frame_len;
- 			struct sk_buff *skb2;
- 
--			if (unlikely(size < ETH_FCS_LEN)) {
-+			if (unlikely(size < ETH_HLEN + ETH_FCS_LEN)) {
- 				netif_dbg(dev, rx_err, dev->net,
- 					  "size err rx_cmd_a=0x%08x\n",
- 					  rx_cmd_a);
--- 
-2.43.0
+The rest of the series doesn't depend on how the donor is replaced, so
+for v3 I'm planning to:
 
+ - leave proxy_reset_donor() untouched, so the series doesn't collide
+   with yours;
+
+ - make sched_change_block_task() switch the donor to rq->idle instead
+   of rq->curr and resched, letting the next pick choose a task through
+   the classes as usual. This also gets rid of the balance callback
+   zapping, the rq->dl_server copy and the "is rq->curr still runnable"
+   check.
+
+Two details that differ from proxy_resched_idle(), since this runs from
+sched_change_end() and not from __schedule():
+
+ - it needs resched_curr(rq), not set_tsk_need_resched(rq->idle), since
+   rq->curr is still the owner and may be running on another CPU;
+
+ - it shouldn't lower rq->next_class to idle: this can run while
+   __schedule() has dropped the rq lock in the middle of a pick, and
+   that would hide a higher class wakeup from rq_modified_above(), so
+   the pick wouldn't restart. Leaving it alone is fine, since
+   resched_curr() forces a new pick anyway, which resets it.
+
+Switching the donor to idle also makes set_next_task_idle() report the
+CPU as idle until the resched, while the owner keeps running. I don't
+think it's a problem from a sched_ext perspective: a BPF scheduler gets
+ops.update_idle(cpu, true) followed by ops.update_idle(cpu, false), and
+at most places a wakeup on a CPU that is about to reschedule anyway.
+It's also consistent with what the fair class sees through
+update_idle_core(), and with what already happens in proxy_deactivate()
+and proxy_migrate_task().
+
+If your series ends up adding a helper to switch the donor to idle, I'm
+happy to rebase on top of it and use it in sched_change_block_task().
+
+Thanks,
+-Andrea
