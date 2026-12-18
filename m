@@ -1,44 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606284;
-	b=N09/1voOZGg70tgWAOy8KpSYukZPIbOQsmPyJ72YPiE42dAZCJwOSh7lEFu4nAikQP4W
-	 4HR+2UUqkOvN86Ho3xXeWceaCW3/ABA2DknZtVSVf2ehVNwXBVxGqaWvLPuQ15H6IGUdu
-	 v7elQNOBD621KZQBeld5zrvnx0Aw1ye6mifFM0QB3ee/ttIAmhEUg0ytzYzcOENHwvWHY
-	 SyovihN14VpHbrFTTZwnJrD0uK4p19SFXrpDBzGo+sMotY1XvB+2p8zK/gdjB0eRYSHQH
-	 xxdd1A8ecr8Guo45IzUd4DkO8d5Jt2Hd+DsKMkqBDwOwLBKRMjnzbsX0tnHUvwZSnEA==
+	t=1797606325;
+	b=PncnqNRJIJ46F+R6MDNEEcOXNHlpey/VxSryy1bhHO9qURpGJLHC2awFRpsV8Wi5IPOT
+	 ZqHzEJ24Z61SxTvl4dXVN1a0PBrqwa08GN0qX1R+d3MwcmVYGx08Z95hAR0/wkqAZpoW5
+	 EQJsmOBTR6jBUs7d8fgUsz0K/n47FtxeqU+gYr2Hv+2qxu5iWOB5V8zBv00qqanJn4SlJ
+	 klD/QmIvFqHTCXxMnyD4XWFjfkO4fD3xfpjIOpUJA6qx6TwzCMENLowc02acTBLVpW+2h
+	 j8+zcPFgiAbD71J8iKrnaLIT25wq+rsEL0LCOAoWU9LIXmK13nCCspqGzazSQbhkrKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606284;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
-	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
-	b=jJbtkIUyvGA23GwLmQuS8/35CmXmzjqFwoA3HHPYqyJdjxsMZKJ3XDDF2ztaDE8bB+Dx
-	 bo+pvP21IVeW3fN3dflAaT+7WLqf9ncIPVmqmU9VXcMjm9GmzUd7ATCfWGWpf3PSG5jnu
-	 QfmuVJOtJAOcbCOYzpO/cVu8iZPcnUeXn6Xh7SM6M+7ojW9QldO3/VI53swJgEjArJFrz
-	 qE5aPP6MvqCN29EO3hJLsnz9ceRwsd9Ly9Cxchfl7V3hp42NIl56HzebGSdQLApkEMwtF
-	 SujdW6QajyggMgQ18twjchk2WTuQhElFUt9C9Q9L3NkgD9t1mSw2UN7qPA0HSSIwamQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606325;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=aNiVZP/Vd6JNeUXLbSjgE83bm4gcm6ECHAhXcR04BEQ=;
+	b=ieKueLcLH5YbOybJcEQ5IA7/ZfiFfj80IHj/fw2PZ5UOTEOz1d6yqAhIx4lmkW6lxtEK
+	 PdiXK6sRHwNS+3tLJMPm1t8l6QlLEjUdtXYzMkz6o53jwG0FbVLabTNKXkh6hu407hezn
+	 e4XhaFFeafj2NhvOF9U0S85Qc8RKleiHUuMyVoMoLANQOOHsUKpHoSl6s2Ar+cCpooVLB
+	 fucjGMwBszLa38vF+FMMejBVBCEX2jqyRWcrJnhpq/25ElcrXU4Kkt+xNWcbRkFCwYiKD
+	 SrXf4eFWeRwjVKUzeDzuw5pUxXAKiAiivx1s0Sw1murI3LaKYxurmQ8hQ47UIbhgz9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=OYtrBoYJ;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DD7A9606A32E;
-	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538F6606A32E;
+	Fri, 18 Dec 2026 15:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538F6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
-	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606284;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
-	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
-	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
-	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
-	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
-	 C0uIs0Ul1V3GA==
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=OYtrBoYJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=aNiVZP/Vd6JNeUXLbSjgE83bm4gcm6ECHAhXcR04BEQ=; t=1797606325; x=1798815925; 
+	b=OYtrBoYJ9x4TCC4Ema98SWwVODT4RkT8nn5AAwzOhRi6dQTGKeDIuFUyCuHnyexD40xW/lgo8C6
+	4wvjEHS6NzagzPNgKPj2tsS6fkv2EAKIb+1BwA4FslbfoHTsJiZOoObDvCGEBgIBmSY/MGueU7tvp
+	Lc7oTZptOt/GW5BPX2oeNjRaeIYBHh3kq99Et7Wig71N9T/NQ6PlcugH+50FRC2zi5IZKz6g7E7rc
+	Sh96NYdL/SglY4/j2Q6k41FaF7usui/uTb36HvFtA3BeZHrf5n4AIJY230t/08bDUiCA4zBF8J8a2
+	3Be8rYGb4ERpunKpNv1Jm00j0G+56GODNjzA==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Fri, 18 Dec 2026 16:04:26 +0100
+Subject: [PATCH 1/2] hwmon: Add consumer interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,120 +53,289 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 16:04:40 +0100
-Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-In-Reply-To: <87ld5mc329.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+In-Reply-To: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Michiel van Beers <michielvanbeers@gmail.com>, 
+ Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net, 
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7555; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=inIelV8ml8tzMwwC40rMyYTFbk7MBNB8Sce9ONseGlY=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrJUuRa4OyeiJRyxw9jaYKluRRrA5W1U2vuVsy3
+ 4QXHzYmJLqJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCayVLkQAKCRCEYUX6QCjc
+ 8U4rD/9Gw9QtpxVKzPJBp47ZSnhndVoAbiDxWKKJi6/h2TMNNYMFcEMeb00X0/gElPaE7YjmN6k
+ cUNAzSTnADYypEqCKtck23h4bPC8PPgBZDlygaZACLg8JAUyBxXmibbFi2x1PJLx2yYRQjOcthO
+ qkEZhbQthWzkSGjooZy820Qgv1xlYVqqbx9QPLy1vKrllPww5zh/29wcIj3B8XEXPRYSTBeHzZd
+ 8LjyvpOHCUwqtuNVn5YaWWXEz6dH3bsyXS+FzTlVoXSgtfFcq7T95ChiRYfEX06S0aZu/O+xsEx
+ 6Ts7dpexx1EWaZC591qp3K/yuqoptqqVL+KkKAEwaDCsRG/KD5c9srWlogq3UBTlHKjiDnN2gjy
+ lRR+s5FDtcf3w/HuRWn+3QawBuHW8sTnPDlgNTQqp1aNGTsi166C81RvA5n+hp24piUfHYr8wFW
+ zbHR+KzIOzOLrqUih4IFNgcCvA/T+BHnC1dBcl3fOqEwETAI0FSndY4eswfIw0OxHEoBa1AaeBL
+ vCaw6L9mLSjtIfRrgUGf5nSYW3R6dWb0tRjQADay6QmvntvQH/c6SqJYmgecExYOBt4fORUL27q
+ zH9JqRDxq+GkDO4Oj3s8yEMPt2k1Vy+sQTaEvX8IpG08BEqgWUcIC14R0IGRK62WxDNXJtHksk0
+ 868CXCba0i93ywg==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+There is a need for in kernel use of hwmon values. An usecase is to tune
+refresh of EPDs to the temperature. How is it dealt with now:
+Some use external IIO drivers instead of hwmon (Pinebook).
 
-On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
-> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
->
->> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->>>> That being said, there is another angle to this: mode bits. At the
->>>> moment, spi-nor just conflate both phases into the dummy phase,
->>>> assuming they are only used for xip, which we don't support or ever
->>>> intent to support. *But* the jedec standard says the controller
->>>> shall tristate their output during dummy cycles, so they are not
->>>> just wait states but also a turnaround time for bidirectional signal
->>>> lines (so you don't have two drivers on one signal line). So if a
->>>> controller will tristate it's output the (conflated) mode bits might
->>>> sample as random values. Thus I think we must not conflate the mode
->>>> cycles and the dummy cycles. During mode cycles the controller has
->>>> to drive a known value on the bus; that is also what the standard
->>>> says. If you prepare such a large series, I think it makes sense to
->>>> then have both a ncycles for dummy and ncycles for the mode. For
->>>> both, buswidth and dtr should be ignored. If I read the standard
->>>> correct, it assumes the mode bit width follows the bit width of the
->>>> address phase.
->>>
->>> There are no users of those mode bits, so I didn't plan to describe use
->>> them. But if we ever have such a need, the conversion will be much
->>> easier than today. I am also not aware of any mode bits in SPI NAND at
->>> this stage.
->>
->> Even if there are no users of the mode bits, they actively has to be
->> driven as either 0 or 1. While during the dummy cycles the IO lines
->> has to be tristate. Yes, we probably don't do this today either -
->> maybe some controllers do some magic - but that doesn't mean it is
->> correct. Thus we need do distinguish between the dummy cycles and
->> the mode cycles.
->
-> Yes, but maybe not now? I honestly don't think controllers today make
-> any use of it, because it is too easy to just turn the lines tristate
-> sometimes during the dummy phase. If we ever need this, we can add a
-> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
-> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
-> SFDP data.
->
-> But at this stage I would like to spare myself the need to think about
-> those other possible use cases. It's already quite complex to stop using
-> bytes, bus width and DTR information everywhere without breaking all
-> those controller drivers. Let's not extend this 70-patch series with a
-> feature nobody uses today?
+The other way to work around the restriction is to wrap it into a thermal
+zone to as in:
+Documentation/devicetree/bindings/display/repaper.txt
+It seems insane to add some more hardware description to work around an
+API limitation. In the end, device tree is there to describe hardware and
+not the idiosyncratics of kernel APIs.
 
-If I look at the NXP fspi driver (just because I know that driver),
-I see that it's actually wrong and it uses the dummy bits for
-everything. Honestly, not surprising as there are no mode cycles
-available. I don't expect you to fix all the drivers, but at least
-lay the ground work so that drivers can be fixed. I.e. split the
-dummy cycles into dummy cycles and mode cycles. The spi-nor already
-reads that from SFDP.
+Typically the measurement function of EPD PMICs like the TPS65185,
+SY7636 or FP9931/JD9930 are used, but in the repaper case it is a quite
+ordinary temperature sensor.
 
--michael
+To simplify and streamline all of this, add an interface to access hwmon
+sensors from other kernel drivers.
+With this, at the node of hwmon sensors, one need to add
+the consumer side.
+In case of #hwmon-sensor-cells = <1>, hwmon-sensors can select the nth
+sensor of the requested type.
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Type: application/pgp-signature; name="signature.asc"
+For simplicity only handle devices with chip_info, since they are better
+structurized.
 
------BEGIN PGP SIGNATURE-----
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ drivers/hwmon/hwmon.c | 144 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ include/linux/hwmon.h |  28 ++++++++++
+ 2 files changed, 172 insertions(+)
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
-zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
-fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
-=qysw
------END PGP SIGNATURE-----
+diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
+index 6cfcdb9f60b77..a687e778b313e 100644
+--- a/drivers/hwmon/hwmon.c
++++ b/drivers/hwmon/hwmon.c
+@@ -62,6 +62,11 @@ struct hwmon_device_attribute {
+ 	container_of_const(d, struct hwmon_device_attribute, dev_attr)
+ #define to_dev_attr(a) container_of_const(a, struct device_attribute, attr)
+ 
++/* for in-kernel usage */
++struct hwmon_device_attribute_ext {
++	struct hwmon_device *hwdev;
++	const struct hwmon_device_attribute *hattr;
++};
+ /*
+  * Thermal zone information
+  */
+@@ -837,6 +842,136 @@ void hwmon_unlock(struct device *dev)
+ }
+ EXPORT_SYMBOL_GPL(hwmon_unlock);
+ 
++struct hwmon_device_attribute_ext *hwmon_get_attribute(struct device *dev, int index,
++						       enum hwmon_sensor_types type,
++						       u32 attr)
++{
++	struct fwnode_reference_args hwmonspec;
++	struct fwnode_handle *fwnode;
++	struct device *hdev;
++	struct hwmon_device *hwmon_dev;
++	const struct attribute *const *attrs;
++	int err;
++
++	if (is_string_attr(type, attr))
++		return ERR_PTR(-EINVAL);
++
++	/* we do not mess with 64bit for now */
++	if (type == hwmon_energy64)
++		return ERR_PTR(-EINVAL);
++
++	if (!dev)
++		return ERR_PTR(-ENOENT);
++
++	fwnode = dev_fwnode(dev);
++	if (!fwnode)
++		return ERR_PTR(-ENOENT);
++
++	err = fwnode_property_get_reference_args(fwnode, "hwmon-sensors",
++						 "#hwmon-sensor-cells", 0,
++						 index, &hwmonspec);
++	if (err)
++		return ERR_PTR(err);
++
++	hdev = class_find_device_by_fwnode(&hwmon_class, hwmonspec.fwnode);
++	if (!hdev) {
++		fwnode_handle_put(hwmonspec.fwnode);
++		return ERR_PTR(-EPROBE_DEFER);
++	}
++
++	hwmon_dev = to_hwmon_device(hdev);
++	if (!hwmon_dev->chip) {
++		err = -EINVAL;
++		goto err_put;
++	}
++
++	index = 0;
++
++	if (hwmonspec.nargs)
++		index = hwmonspec.args[0];
++
++	for (attrs = hwmon_dev->group.attrs_const; *attrs; attrs++) {
++		const struct device_attribute *dattr = to_dev_attr(*attrs);
++		const struct hwmon_device_attribute *hattr = to_hwmon_attr(dattr);
++		struct hwmon_device_attribute_ext *ext;
++
++		if (hattr->type != type)
++			continue;
++
++		if (hattr->index != index)
++			continue;
++
++		if (hattr->attr != attr)
++			continue;
++
++		if (!hattr->ops)
++			continue;
++
++		if (!hattr->ops->read)
++			continue;
++
++		ext = kzalloc_obj(*ext);
++		if (!ext) {
++			err = -ENOMEM;
++			goto err_put;
++		}
++
++		ext->hwdev = hwmon_dev;
++		ext->hattr = hattr;
++		return ext;
++	}
++
++	err = -ENOENT;
++err_put:
++	put_device(hdev);
++	return ERR_PTR(err);
++}
++EXPORT_SYMBOL_NS_GPL(hwmon_get_attribute, "HMWON_CONSUMER");
++
++void hwmon_release_attribute(struct hwmon_device_attribute_ext *ext)
++{
++	put_device(&ext->hwdev->dev);
++	kfree(ext);
++}
++EXPORT_SYMBOL_NS_GPL(hwmon_release_attribute, "HWMON_CONSUMER");
++
++static void devm_hwmon_release_attribute(void *ext)
++{
++	hwmon_release_attribute(ext);
++}
++
++struct hwmon_device_attribute_ext *devm_hwmon_get_attribute(struct device *dev,
++							    int index, enum hwmon_sensor_types type,
++							    u32 attr)
++{
++	struct hwmon_device_attribute_ext *ext = hwmon_get_attribute(dev, index, type, attr);
++	int err;
++
++	if (IS_ERR(ext))
++		return ext;
++
++	err = devm_add_action_or_reset(dev, devm_hwmon_release_attribute, ext);
++	if (err)
++		return ERR_PTR(err);
++
++	return ext;
++}
++EXPORT_SYMBOL_NS_GPL(devm_hwmon_get_attribute, "HWMON_CONSUMER");
++
++int hwmon_read_attribute(struct hwmon_device_attribute_ext *ext, long *val)
++{
++	struct hwmon_device *hwdev = ext->hwdev;
++	const struct hwmon_device_attribute *hattr = ext->hattr;
++
++	guard(mutex)(&hwdev->lock);
++	if (!hwdev->chip)
++		return -ENODEV;
++
++	return hwdev->chip->ops->read(&ext->hwdev->dev, hattr->type,
++				      hattr->attr, hattr->index, val);
++}
++EXPORT_SYMBOL_NS_GPL(hwmon_read_attribute, "HWMON_CONSUMER");
++
+ static int hwmon_num_channel_attrs(const struct hwmon_channel_info *info)
+ {
+ 	int i, n;
+@@ -1147,6 +1282,7 @@ EXPORT_SYMBOL_GPL(hwmon_device_register);
+ void hwmon_device_unregister(struct device *dev)
+ {
+ 	int id;
++	struct hwmon_device *hwdev = to_hwmon_device(dev);
+ 
+ 	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) == 1)) {
+ 		device_unregister(dev);
+@@ -1154,6 +1290,14 @@ void hwmon_device_unregister(struct device *dev)
+ 	} else
+ 		dev_dbg(dev->parent,
+ 			"hwmon_device_unregister() failed: bad class ID!\n");
++
++	/*
++	 * Avoid any device attribute read via hwmon-sensors fwnode
++	 * after removal of parent device. Thermal sensor can be expected
++	 * to be teared down here, so no trouble there.
++	 */
++	guard(mutex)(&hwdev->lock);
++	hwdev->chip = NULL;
+ }
+ EXPORT_SYMBOL_GPL(hwmon_device_unregister);
+ 
+diff --git a/include/linux/hwmon.h b/include/linux/hwmon.h
+index a3a7d27f3b5ff..e8aef5341de58 100644
+--- a/include/linux/hwmon.h
++++ b/include/linux/hwmon.h
+@@ -17,6 +17,7 @@
+ 
+ struct device;
+ struct attribute_group;
++struct hwmon_device_attribute_ext;
+ 
+ enum hwmon_sensor_types {
+ 	hwmon_chip,
+@@ -507,6 +508,33 @@ int hwmon_notify_event(struct device *dev, enum hwmon_sensor_types type,
+ char *hwmon_sanitize_name(const char *name);
+ char *devm_hwmon_sanitize_name(struct device *dev, const char *name);
+ 
++/**
++ * hwmon_get_attribute() - get an attribute for in kernel usage
++ * @dev: Pointer to consumer device
++ * @index: index in hwmon-sensors fwnode array
++ * @type: sensor type requested
++ * @attr: attribute to be read out, no string or u64 attributes supported
++ *
++ * Returns a handle to the requested attribute or error
++ */
++struct hwmon_device_attribute_ext *
++hwmon_get_attribute(struct device *dev, int index,
++		    enum hwmon_sensor_types type,
++		    u32 attr);
++
++/**
++ * devm_hwmon_get_attribute() - Resource managed version of
++ *				hwmon_get_attribute()
++ */
++struct hwmon_device_attribute_ext *
++devm_hwmon_get_attribute(struct device *dev, int index,
++			 enum hwmon_sensor_types type,
++			 u32 attr);
++
++void hwmon_release_attribute(struct hwmon_device_attribute_ext *ext);
++
++int hwmon_read_attribute(struct hwmon_device_attribute_ext *ext, long *val);
++
+ void hwmon_lock(struct device *dev);
+ void hwmon_unlock(struct device *dev);
+ 
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
+-- 
+2.47.3
+
