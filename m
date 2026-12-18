@@ -1,95 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566809;
-	b=n9xgWwbVfl5F/ffZ34KN5QK2YA/eAqLfiOFiZZc/hqxmvYkk1ElAw1zkb8ch3LF/g6eB
-	 EjcPlNo0A7bsMiYcx3LvaW1ObfyqPN2bj9lqXJIGnamyD/7Dzs0fYjnRQTG92mrmn36HU
-	 n+pyOV/OByRdqSr2uX6I84e2R20k/MBJDa5LFucLwhlV00ww9JPSb5yaMOST2htVsYa5z
-	 zNrCwi3dXbYKYs35xRvkFi92uzmtVIHKEHVxfQQ9g9F00oz5HKDaJ3H3IeSLEifvlLHDb
-	 bxLtEc3vpq1jsqvRogsDhlsPvyf2C7XgTtvTko53GRphqCi7d1KY1SlaHQi443dWBKw==
+	t=1797566842;
+	b=0sV4lL6lIAGOCyHfkJewlefxewJfLpsbT1hx0MP1FIburJ2GMyW/7sSXcgWPT11jfdss
+	 gylubGqEpi3pcG/dciS1qrsZj77xXPbzGMgsMjuueA4bjwxpbW6Gport0q5j+QXvRY+vj
+	 K/i18sF2FhQKgw7+ZcC7O8kj5As3/POEmVGY9Z4GEfj/IpDgdcrELydSoWTAPcrDTnIyS
+	 frFRYYQ1g7vt86KmcO7AI+6kwnJfKVw3L2w+uGd0ay5NFJu2WEqfHslIKXTHqH1C3GTMK
+	 11fWki940CTDlHKV16nEUw1HKyGZ6ea1+FQT1di8BhnC9Af6/C/VAzxLKWcspvMLu+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-	b=K4951P57XIe6RbfwBZeuIUeZgUvA7N7JE0ypyxCm/B2reKNUo21GKGBfJbohMj40+x24
-	 ShgwKgAblfv9rCeGHH7Yx0wfqeYvResO3cPI7ITYuBpzbbiBRtay8Eu6izWo37n1XZKwJ
-	 MRV15TQJRATR2rMkiv/klxz2ntdEp99KZ2stt8aNuA2MgenT+4ndNqR1DaMK7sC6SKn9q
-	 lO76jUHTsyVDlD9Ka3vv7Q1Mvrz2D6C3o01a81fKvln8QtcbB6R8yjGum5bt4O7NGFhto
-	 fj8I4IcuKbjBnavKY5IZeUql4+ifXJndr9IdJRZScAI+5wcHmua64hw+Hb+0+y4sLhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566842;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=sMfGNtjPl33Pg4KUSXK2RhB2F/hzyrwjtnCbv5jB9xyVDNTsPYtcIx+rTXSG9aXVDAR0
+	 4vJD9VDGuYfoLKO1GsSwECXoNqMAV9RrjowrqLhIkOeL9EvdmHmpAarzUJu/gCIjn9v9z
+	 //T2IHUooqbhzHUDRXiLdfZ9SlQNcxXNfBCnzokRf5873qWLXhi/LqcXNKVQwjlLahc1z
+	 NFoYC1fkfve97oH7R1vop/He9vDADYJKrtmHkxkLrwSRs/W9cfquzshWtqyB6lk5sCi6N
+	 BsYQ9LGZhjmAGdDNNNMfqB3+9xTPO6x6faFSr7xgH64+4jqzeyjpxwRO4SWW3c6ccdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdRuEGwL;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Kj89U0c/";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896E6606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA048606A31D;
+	Fri, 18 Dec 2026 04:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA048606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdRuEGwL
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2505661eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797566808; x=1798171608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-        b=qdRuEGwLvfrgZ3Z4QpEczRxSCWooFjQkxCakGwdCVY0FX45e5TYsbEGzv2oWi/3LbZ
-         1dMBQQoVJC6DNdmdYwPnIOBWDgirjKEBH7+MWkJwuHaJ4OYHHFCqKqz3QEUb5ZVPqlX4
-         WD9qex3lpTQPD/UOOgLF+GVDI6eMRvuOvA0y3EzmXIJx75RHg5yv1qC8Ec8poSE9+xqj
-         FickwbCs2xSKFLPxA5VUU6vF8a3jSnZAdWAj/LhJp2udU5ITn2PRrLaOfikdsEfYR9zD
-         xJitOZUA4GmldfiAxTCqDRlyAR6MJANjEYb+Jxbmog49dppkpoN72lbaoZypOvdarL85
-         yMtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797566808; x=1798171608;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-        b=dwq/pjwYfHPgl5ljKfohG14oijzg6UIbq7I6GFwN0YrZUgshqg7/19xJWntE/NHbkf
-         K+F82J+mRBxAK41fUavgVfPAOo3F9JW651xRav6Ft69vKvnBQ3aThIEFjpaXwNJCl2Nm
-         RWQfddisl6js6nkxaQ94TBDDbjpx2VGB3a/eX6W8HG8lanMdE+y4gDatXwzLnKm+ACBQ
-         OXUpKmM/z5ToAI66WRPXO3iuQNZ8b0llxgKhpfGYDceqYyfrTlxwxKMl5Sjx9rjM/fSg
-         s6Bek0W0/AGS2dyU5g8+uqFtB9MBpfI5FC7iU3Mi6Tbq0LVx8I2lKf3XsUawGiWJMkJX
-         ti7Q==
-X-Forwarded-Encrypted: i=1; AL+hErFLXNMcPa0r32/9d6EZsjeYt+pGfQuuEkzSde2YumD2XXqSTGlf1fZw5AcnTsAwpYjMIWc0cDv4/VcaKL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdH38NbHKLHSUbt9KRxrmf6i1Q79pNES9iGKS4lnpua0PHuQud
-	6CPaHxktK6QZKiJC6k+K0+8kTQkR3AMtYEM+Mti2W1Hou2P5cDG5hrGI
-X-Gm-Gg: AZFdTZch5FgQTTsNC7wtnUPkhymtPLSzORBZqhAv4ILiKvQsH2ImMzapRrLiXkY20EI
-	WkjDCI+LKI1RzDzyruMW0PvBzjPyExULy78E8bm49SXuNeZexurhVBnZS+/ywOJ+52f2E4CUF0p
-	2qOxGlMt+yjibV81qend7QbME0AHD2ECGu1ngv5iOZd/0yq9/ocXH3RBwJy3pvEvbDCTwbUu0Vg
-	mvJ9Epq/f0cCAW1+Cpu8pK7SdwRLIgh9v9bIyBYUQvtju+r0sc2Oz8rt6VMjg0U/PCN1GZ73D2S
-	gCZTXld8wVlQFi3MR1eI5cIPPuyjLfZGdWfAGoMtQa/itigOccb7Dw4Y5RsQc3hIMwdLX0wyh1h
-	W6mzMncAPstM+gh/QnnftvvmK0dzL9Dc13a0OHNfIQ07IeyljvGOyPcxz2ruJZgNlmmcz9XrJjD
-	oPXqYbebAZfFJdziYzv4Onp5o+oW4oEd2JmwLBziLCLQXpqky+7bW8l4kfKWJnG4RrW37dzSNcd
-	9F6yabY7wcHX1xpx37Thk1Wu/mkDR4F0OcY6QNkDNC9ma6lbKGRxrU0+Vi/Ap6ton/nJCUpZTqt
-	JTq+4yzHGP2QFg4fB7bFTK45wNIzWa+wXMCdxBmZgkDCPCQe3FE2bkfHYIv7b2lFFozaCLrlKoC
-	cXVEF
-X-Received: by 2002:a05:7022:b043:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1bc09c58837mr4224153c88.27.1797566807064;
-        Thu, 17 Dec 2026 20:06:47 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm22422942c88.5.2026.12.17.20.06.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:06:46 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jon Mason <jdmason@kudzu.us>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>
-Cc: ntb@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] ntb: avoid deadlock canceling link_work under link_event_lock
-Date: Fri, 18 Dec 2026 12:06:40 +0800
-Message-Id: <20261218040640.7029-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Kj89U0c/;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZyezaKyY
+Date: Fri, 18 Dec 2026 05:07:17 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797566839;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=Kj89U0c/Ohn5yDQULHiRFEfNsnxK4Zs8x8WyAL5m4SQG/jkPw/Run7JZewHZDH8Go4FnQW
+	aqnUY76NUxVKlL28sYLQ/FAcWU+tc9v5Eul8lAPKVKAhb2cTvnxJkdkt7wC96e3aPJ70m8
+	MwB9TUCt+4sz9r/NGOiZlnj+jyTLR/f1ZWevWzPv7xwUyw3ihksuzivOGeVmqS7sya670l
+	f3HETseDljAOGkGxa7/nx+dvl3Bhuej9cb2VsTSkEclfgksA5dYlG0qVdPIbifxEk8Yzxb
+	PsWey/SjoZKn2Pa3C3MfcDJllnCFrSJ1yVSQdecOT74noBbiA5q9srNwSE3fnA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797566839;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qdK/QCGJ1P3PmZtktN7ecMxkkDoIH7l3P9z+nLrwOY8=;
+	b=ZyezaKyYlth9AiHSgLSS7B40TXPYZfIPYlIjbAco7/uNNGc5WEXXBSLDcees1ae1vpKq1P
+	x6I77PGCI5KvxbDA==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 08/11] Documentation: kconfig-audit: Describe policy
+ overlays
+Message-ID: <aySxdQIKeBdqxg1m@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-9-darwi@linutronix.de>
+ <sashiko-outbox-250780@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,51 +87,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250780@kernel.org>
 
-ntb_transport_link_cleanup_work() acquires nt->link_event_lock and calls
-ntb_transport_link_cleanup(), which invokes
-cancel_delayed_work_sync(&nt->link_work) when !nt->link_is_up. Because
-ntb_transport_link_work() also acquires nt->link_event_lock, waiting
-synchronously for link_work while holding link_event_lock triggers a
-lockdep circular dependency and can deadlock:
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] kconfig-audit: pattern_prio documented for overlays but
+>   ignored in audit.py
 
-  WARNING: possible circular locking dependency detected
-  kworker/0:2/32 is trying to acquire lock:
-  ((work_completion)(&(&nt->link_work)->work)){+.+.}-{0:0}, at: __flush_work+0x21d/0x560
-  but task is already holding lock:
-  (&nt->link_event_lock){+.+.}-{4:4}, at: ntb_transport_link_cleanup_work+0x1b/0x30 [ntb_transport]
-   -> #1 (&nt->link_event_lock){+.+.}-{4:4}:
-          ntb_transport_link_work+0x46/0xa20 [ntb_transport]
-   -> #0 ((work_completion)(&(&nt->link_work)->work)){+.+.}-{0:0}:
-          cancel_delayed_work_sync+0x69/0x80
-          ntb_transport_link_cleanup+0xf3/0x100 [ntb_transport]
-          ntb_transport_link_cleanup_work+0x23/0x30 [ntb_transport]
+auidt.py in v3 does not ignore overlays pattern_prio, so current docs are
+valid.
 
-Use non-blocking cancel_delayed_work() in ntb_transport_link_cleanup().
-Teardown in ntb_transport_free() already calls cancel_delayed_work_sync()
-outside nt->link_event_lock.
+> - [Low] Documentation: kconfig-audit: Rule fields intro contradicts
+>   overlay rules
 
-Fixes: 3db835dd8f9a ("ntb: Add mutex to make link_event_callback executed linearly.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/ntb/ntb_transport.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Slightly reworded in v3.
 
-diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index 111111111111..222222222222 100644
---- a/drivers/ntb/ntb_transport.c
-+++ b/drivers/ntb/ntb_transport.c
-@@ -973,7 +973,7 @@ static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt)
- 		}
- 
- 	if (!nt->link_is_up)
--		cancel_delayed_work_sync(&nt->link_work);
-+		cancel_delayed_work(&nt->link_work);
- 
- 	for (i = 0; i < nt->mw_count; i++)
- 		ntb_free_mw(nt, i);
--- 
-2.34.1
+> - [Low] Documentation: kconfig-audit: docs_url global overlay override
+>   undocumented
 
+Now mentioned in the docs.
