@@ -1,97 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605047;
-	b=yeyyxi+iaHjfm5yO+zGb+KM6eVXseW2szZS5S4fTKqLK+sC+Gqm7ORmbm42Ev5BGNZxv
-	 CLMb+2FdYPDr4M0dRhyKpiVX9rGn8b2ouXG20toHjUq7Kxle5cNkz3XaF8u4ZYBxfoJTn
-	 CCmOjQKzJaG1lmo8fQA6tG6iwL2xP/+K+XBXVViGhGvRH46OfINsA3j8OkfqVpSWfccu6
-	 LvWD4L64EJKpJkS3ipCLIgL6fVCVfOdF1guPBEUg0URXZWPXie0UIQoXpG9a3MUcRBZNK
-	 ajwwec6/R7m23RcMYXTEGrHNElVdk4C9ILn0lEyRRHYB2LH0SsS6A5wB80q/VVx75ZQ==
+	t=1797605106;
+	b=dWcSpuH/5M7B5WxXWtwM1goqslEjmqu15NtA9Z+O2lyIgfmD/DjwlzKCyRKGiW5RNASm
+	 ECvtG/kd36VwqQMjhDKJ3BKvDnYJNZUpSwFZ4ecqopuev/KEd+m1yyGB+i30vEd5aA9gp
+	 w5qMFYafaW9cAVy0oHpCEUDygSlgNFzk51bmQMVkGEgyVq89ci9kuuLmeuIr3nhxLCs98
+	 UPLJgrBEhn5qyw8J5+yXnd3Lo6WHVUwIdVoNIVfLLcHfS7StxD4Uo5BhCoZautvClTtnB
+	 FvEoeq3c0No7NZ+a7gFjvLdc6T/Qmqxf1nMFUBpM1Y7ePbeR9509H0q28M4TKI0TS7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AYkA1uVJ/RzjbuZTHeW9gPBncJqyhm6wvFM6cfS4Hi4=;
-	b=NykC34S8/tuV3Osal+nbCPttpj0ODtHBpsrZWAySksFOn+2Fn9lbMh5r3Ck8r+jUtchR
-	 0GPIkKISLA6UgWTU8bDkTQJvSaO3HT+Pi28Lnsw3fThMisrl1TXAW1EX5hft3pbNc/zRR
-	 UPekv9izIVTLedBfC3bzrRp4xYqIUfuu5x/ScSesiRy2IZvoq3ocWrFMpl5OefViEK2lq
-	 5b3IsJAoMXKISOAkpKBckntWoQYZt1mn97S4RFgBNjZTyKsFNoT+M7F1nxbYDXVjYbnQM
-	 9sfM5nTG9B8j0f+Hg8ZjFHYBb1l6j02OFwHVCqNquW+Mwdvn0AJlyVBfpwd95LRlefw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605106;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=n/zCn/Mvm1KznJFAeMb40JU+EMi7ehUptFlZo0NE+Oo=;
+	b=qNZTjjESXsMaI85eDCiyfjKmDdjahcjyZu9vtrBVgP5yq+/opESNTY773eIclKHzBH3+
+	 GLsLkSpdZJjY0L6ufZvaxHjRBqoA4N1YQPiG2cBQyUnSeUmJu60CdP2T91Ibg6UQtVG2/
+	 +sBpFt0bBiIQQGE1T0/0yj4EzwaqoButoBqQ7+UL4EulqdI3HjocGVkUAuL3D7Gc6SJ3C
+	 8V7UgWoC7bqXDf7l+KtmN/0c7cYL0RxkdOtEPO3hydsX8T4Ry+E3ar+n8I2xkFAFShb4x
+	 4iIA7dzvArri1VoiJLob953zxJaDJdexxIK/iI6W8KM4nxf7hZrvaAFyA2dW4Q+KZhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8Gey22b;
-	arc=none smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NLLbxYRr;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD6A606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD6A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA34606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FA34606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r8Gey22b
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so19879041fa.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:44:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NLLbxYRr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797605045; x=1798209845; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AYkA1uVJ/RzjbuZTHeW9gPBncJqyhm6wvFM6cfS4Hi4=;
-        b=r8Gey22bTmk2CImGHPEDmUOQAJt+DdbDhCTPqK8Q4KNPO7IUmD8NADJ9THOQexfc9O
-         4dxxPc8rgVf4wq+X3Sp/XCY24UV8Vsb6RiUR6+UZmIQCeBAMx8gKJFgbL+JuChBcu+Ji
-         y9o1R2MPu+0OHdV97DemhxPLx/AhH/KDuM2aqoQBxKnUDhpc4ZoWJbhNRcA/CLt1K38d
-         k36uUHWFizFvAm3sJDCEmYGcWyCD7LHgV0c2EvlQhZzwOziAJznL2RsbZfJ6f8N4cSH6
-         unY0l4Qut5/rlDqsGz2wiydeQBAxHO48DSj14b6Uc7Ub9LvknAPIwrM2CXl1RgcY11dP
-         q1rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797605045; x=1798209845;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYkA1uVJ/RzjbuZTHeW9gPBncJqyhm6wvFM6cfS4Hi4=;
-        b=xK3mxgKnj/YPhd9gWMlxfzoVnSm854Ss23c7Ac0vY3X8j7IQIDeqUcvQdvp51rON++
-         +xr3VZMrWqwf7x+iNO+6+WX2jmewLpva1wNuaDDZX3GJ0J34EyYpIL1L5HYuGZX8avGR
-         DdTHuVuZ8mJ0+6Osd0phq0LmXNZI/4Nj3/jBNVDzKC2Ew13Lfd+fYtiwxtyCZJq8ScJ2
-         9SH2QO017fyPtAPdqRzZEwVGsgc+bmvUkJZbV9i3rGLf6kagTy8Vp0eoUYPbiVhZoIGf
-         ngwyeMBF5FMhcYlwfHVxwcsNpgk1ytMX7PB6ASqpBaO5V/YtcWpfABexB1BJvIk2KRyA
-         5anw==
-X-Forwarded-Encrypted: i=1; AL+hErFeJhZfi5O6n8hTWBdBy7sDtyPfUqZ2uRGiauTsH1i4BOa4FvRiyNcUUFU0Hh7fKU84cZPRfZTQ7DrnCFY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRgkuMsg2mdn1huPVkbeHmW9AVudceB4bTNLbaYpNui5t1trQN
-	PAnCZoH1LdnB+uPK9uDmUMAklc58x0yegQZzV8hEM2MZdw2+Jmmm5oHA
-X-Gm-Gg: AZFdTZd/v9BRLEhA//ODx4NnnAshIn1AvnubDIut6M/DE6L9f0GFmj1DsXRBLL8g+tK
-	i3fYuNfeuktuLoqMa6+TF2GVfRC/T6jjtKehXnDrE92rRx3AFh8LhM+z1z0ql8OBFaqpZuiIOFg
-	2csaUpQxmP05BwoaBXj7r1E13MNJEarCm7LtNYoLUyHFxLdOrAgto3egbLxMFpgaj9xlRKsqQsm
-	6w+VLwDMo6v0+9rcVg/3IhGcJsYRODimODaNGqIg9wgWFe0c+VYtVdG/HYfyR2G3xdK5iwlcn+8
-	zBIlvQteihihK4x3Z8bvtYio13AEw+qdlj7pZUXLyxkpCQGbwtG06PnIiBz6Dzjj9q790AaypZ0
-	uAsKkm7K22BGTI+25qhh+ShGdoNFChRs5Ip9ge7BnYIAmghg2CYXrs3qY1Cw+J+VHCm/P0ZXuB5
-	rnDaQY7QhvEImhxEJ4cxEZ7m4RT04fxYCFkmPD0Cx01GVwajv1NNfhhKcKUwyAsdDJZwwigMMzO
-	5ejoFphEIZeKWVyyB5pZDPj5AHggg0zEaNDwGtK+Fcz09JFisRWMfz5S33anNPymS0hb8n1jOAL
-	XgIVmsfACv6IATfrjP2n3TRZ8i+jpFZbSCgom+zDlg==
-X-Received: by 2002:a05:651c:1443:b0:3b0:2810:8c63 with SMTP id 38308e7fff4ca-3bcde8d883dmr6234931fa.13.1797605044647;
-        Fri, 18 Dec 2026 06:44:04 -0800 (PST)
-Received: from thinkpad ([92.36.46.55])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20612081fa.20.2026.12.18.06.44.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:44:04 -0800 (PST)
-From: Andrey Zakharov <dedemorow@gmail.com>
-To: NicoleBarnes6102@outlook.com
-Cc: brendan.higgins@linux.dev,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kunit: string-stream: use "%s" format in string_stream_append()
-Date: Fri, 18 Dec 2026 17:43:45 +0300
-Message-ID: <20261218144345.33159-1-dedemorow@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <DM5PR20MB213432FE4DEDF83C0E02F805D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB213432FE4DEDF83C0E02F805D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797605105; x=1829141105;
+  h=date:from:to:cc:subject:message-id;
+  bh=n/zCn/Mvm1KznJFAeMb40JU+EMi7ehUptFlZo0NE+Oo=;
+  b=NLLbxYRrQNqBtZ5TvdCetLmV/W//19i8rvNQAY9uyNjrKGINITPiO+rc
+   7c2V9fFSDkWAeGHsjLeHRi2gj/TvpdmFL+EnmjEXXd2TThbYm7m0f49nV
+   /O0Ry3VW4XbTRQCCd5LwLVeyygKgu5XFnY8k8W4YPqw0mZ6m0gxOG0q7W
+   iud6XRfGuXprGhPROkdQaLRM00Jr3w0mM3tyIBQzJR5PBmMgIPi4xP62C
+   1+JJS8O76wyQsMYkGo34ItQUfC/dN1gLb3HLX6ljP9uFz2ijjw9sCdJBj
+   tP+w2PIVnkphhQy2WPgSq2LwtIfMDm9mjEBoFyFwwlh4FZbK4o4/Cf1ua
+   g==;
+X-CSE-ConnectionGUID: bMnTgMbZRMKB9lPs7N9R6A==
+X-CSE-MsgGUID: m38wlAf6RcyPkSQY4D3SZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6644991"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6644991"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 06:45:04 -0800
+X-CSE-ConnectionGUID: jo3/OFJvTHKh0tfBhfp34Q==
+X-CSE-MsgGUID: TfuqnREwSoyKtXZVgTl6lA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17943717"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 06:45:02 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeZCd-000000004dL-26pG;
+	Fri, 18 Dec 2026 14:44:59 +0000
+Date: Fri, 18 Dec 2026 15:43:59 +0100
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>
+Subject: drivers/dma/fsl_raid.c:116:17: sparse: sparse: incorrect
+ type in argument 1 (different base types)
+Message-ID: <20261218154007.85K5ANBe-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,41 +80,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   93204efc930bd7e1d6c4ac323e77b7d1bd856023
+commit: 68b7fbc235290937e4e2daa097896b6b94618f15 dma: fsl_raid: keep MMIO bases as void __iomem and cast at access
+date:   5 months ago
+config: powerpc-randconfig-r2301-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218154007.85K5ANBe-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 8.5.0
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218154007.85K5ANBe-lkp@intel.com/reproduce)
 
-> --- a/lib/kunit/string-stream.c
-> +++ b/lib/kunit/string-stream.c
-> @@ -148,7 +148,7 @@ int string_stream_append(struct string_stream *stream,
->  	if (!other_content)
->  		return -ENOMEM;
->  
-> -	ret = string_stream_add(stream, other_content);
-> +	ret = string_stream_add(stream, "%s", other_content);
->  	kfree(other_content);
->  
->  	return ret;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 68b7fbc23529 ("dma: fsl_raid: keep MMIO bases as void __iomem and cast at access")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218154007.85K5ANBe-lkp@intel.com/
 
-I tried this on top of next-20261204 with KUnit (kunit.py with the
-lib/kunit kunitconfig and its default arch, running the
-string-stream-test suite).
+sparse warnings: (new ones prefixed by >>)
+>> drivers/dma/fsl_raid.c:116:17: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:116:17: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:116:17: sparse:     got restricted __be32 [noderef] __iomem *
+>> drivers/dma/fsl_raid.c:130:34: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:130:34: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:130:34: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:170:17: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:170:17: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:170:17: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:195:34: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:195:34: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:195:34: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:209:36: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:209:36: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:209:36: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:219:42: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:219:42: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:219:42: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:225:26: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:225:26: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:225:26: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:338:18: sparse: sparse: incompatible types for operation (<=):
+   drivers/dma/fsl_raid.c:338:18: sparse:    struct fsl_re_desc *[assigned] desc
+   drivers/dma/fsl_raid.c:338:18: sparse:    int
+   drivers/dma/fsl_raid.c:462:18: sparse: sparse: incompatible types for operation (<=):
+   drivers/dma/fsl_raid.c:462:18: sparse:    struct fsl_re_desc *[assigned] desc
+   drivers/dma/fsl_raid.c:462:18: sparse:    int
+   drivers/dma/fsl_raid.c:546:18: sparse: sparse: incompatible types for operation (<=):
+   drivers/dma/fsl_raid.c:546:18: sparse:    struct fsl_re_desc *[assigned] desc
+   drivers/dma/fsl_raid.c:546:18: sparse:    int
+   drivers/dma/fsl_raid.c:711:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:711:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:711:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:713:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:713:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:713:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:715:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:715:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:715:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:717:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:717:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:717:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:719:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:719:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:719:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:721:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:721:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:721:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:725:31: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:725:31: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:725:31: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:728:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:728:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:728:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:734:23: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:734:23: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:734:23: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:773:19: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:773:19: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:773:19: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:776:19: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:776:19: sparse:     expected unsigned int volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:776:19: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:778:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:778:9: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:778:9: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:778:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:778:9: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:778:9: sparse:     got restricted __be32 [noderef] __iomem *
+   drivers/dma/fsl_raid.c:778:9: sparse: sparse: incorrect type in argument 1 (different base types) @@     expected unsigned int const volatile [noderef] [usertype] __iomem *addr @@     got restricted __be32 [noderef] __iomem * @@
+   drivers/dma/fsl_raid.c:778:9: sparse:     expected unsigned int const volatile [noderef] [usertype] __iomem *addr
+   drivers/dma/fsl_raid.c:778:9: sparse:     got restricted __be32 [noderef] __iomem *
 
-With the patch applied, all 13 tests in the suite pass, including the new
-string_stream_append_format_specifier_test.
+vim +116 drivers/dma/fsl_raid.c
 
-With only the string-stream.c hunk reverted (the new test kept), the same
-run hits "Kernel panic - not syncing: Segfault with no mm", and the call
-trace includes string_stream_append_format_specifier_test(), so the test
-does catch the problem.
+ad80da658bbcaaa Xuelin Shi 2015-03-03  104  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  105  /* Copy descriptor from per chan software queue into hardware job ring */
+ad80da658bbcaaa Xuelin Shi 2015-03-03  106  static void fsl_re_issue_pending(struct dma_chan *chan)
+ad80da658bbcaaa Xuelin Shi 2015-03-03  107  {
+ad80da658bbcaaa Xuelin Shi 2015-03-03  108  	struct fsl_re_chan *re_chan;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  109  	int avail;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  110  	struct fsl_re_desc *desc, *_desc;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  111  	unsigned long flags;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  112  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  113  	re_chan = container_of(chan, struct fsl_re_chan, chan);
+ad80da658bbcaaa Xuelin Shi 2015-03-03  114  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  115  	spin_lock_irqsave(&re_chan->desc_lock, flags);
+ad80da658bbcaaa Xuelin Shi 2015-03-03 @116  	avail = FSL_RE_SLOT_AVAIL(
+ad80da658bbcaaa Xuelin Shi 2015-03-03  117  		in_be32(&re_chan->jrregs->inbring_slot_avail));
+ad80da658bbcaaa Xuelin Shi 2015-03-03  118  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  119  	list_for_each_entry_safe(desc, _desc, &re_chan->submit_q, node) {
+ad80da658bbcaaa Xuelin Shi 2015-03-03  120  		if (!avail)
+ad80da658bbcaaa Xuelin Shi 2015-03-03  121  			break;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  122  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  123  		list_move_tail(&desc->node, &re_chan->active_q);
+ad80da658bbcaaa Xuelin Shi 2015-03-03  124  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  125  		memcpy(&re_chan->inb_ring_virt_addr[re_chan->inb_count],
+ad80da658bbcaaa Xuelin Shi 2015-03-03  126  		       &desc->hwdesc, sizeof(struct fsl_re_hw_desc));
+ad80da658bbcaaa Xuelin Shi 2015-03-03  127  
+ad80da658bbcaaa Xuelin Shi 2015-03-03  128  		re_chan->inb_count = (re_chan->inb_count + 1) &
+ad80da658bbcaaa Xuelin Shi 2015-03-03  129  						FSL_RE_RING_SIZE_MASK;
+ad80da658bbcaaa Xuelin Shi 2015-03-03 @130  		out_be32(&re_chan->jrregs->inbring_add_job, FSL_RE_ADD_JOB(1));
+ad80da658bbcaaa Xuelin Shi 2015-03-03  131  		avail--;
+ad80da658bbcaaa Xuelin Shi 2015-03-03  132  	}
+ad80da658bbcaaa Xuelin Shi 2015-03-03  133  	spin_unlock_irqrestore(&re_chan->desc_lock, flags);
+ad80da658bbcaaa Xuelin Shi 2015-03-03  134  }
+ad80da658bbcaaa Xuelin Shi 2015-03-03  135  
 
-What I did not check: other architectures or QEMU, and other callers of
-string_stream_add().
+:::::: The code at line 116 was first introduced by commit
+:::::: ad80da658bbcaaac1d3617ea6cb0f4d5e16da422 dmaengine: Driver support for FSL RaidEngine device.
 
-One small question, in case I'm missing something: the From: line has
-"lite luna" while the Signed-off-by line has "luna lite". Is that order
-intended?
+:::::: TO: Xuelin Shi <xuelin.shi@freescale.com>
+:::::: CC: Vinod Koul <vinod.koul@intel.com>
 
-Thanks,
-Andrey
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
