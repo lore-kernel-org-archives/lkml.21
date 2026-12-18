@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797569077;
-	b=LRS2iY58sb9mp8p/g7ddTbkALFyIsBvmlwB35iWks06BEq1XjKnxctzATL3DkleWHTVY
-	 qAArBnHcN9uCN5Yn5i7aSAi4NSCfXOZV7/W9m1lUKnHyp3/GuRHlK7pmi+0ucynQ6CEvO
-	 Scm7uRR2n4JyzCnuJhYy8b95sNBHERwwmQ7i1lChAwkfSoykKFoNy7oIy2S4fi0v5/uCl
-	 l206owXL5ZRXFIMJtsD+9bvqWuD8gi7SvZerfC/MXrqcexgInqEmQnoxsH9pry2+Iaeij
-	 Opi16WE+AC76aO3QPvdJo/Ih4W6QY9fLYriTPiuRsC+vUNsqa3flCADvAVQY7NDj2ow==
+	t=1797569079;
+	b=bsd9aL26FIKTh+b9+ka9hr0hk0Fjh5ZYrysxfbgMZwwRF6bbX/JECx1lkTOOVBvmnp6f
+	 IN+q1ok2daWQdDREOntHyktg8hS17hJgJUKVHxT8MS+x19CeDPm0BvWZ9sWBsH2Y2F5Cy
+	 bNgoNWGOYMNwGKYrtsFRJXq9Ay4pVc3NTHpisNM8C8KS6AK3gPK0V5JJOzx1RC9Cml30x
+	 Opm3NSasTyN/9zOL4Zx+Y7pUmMSk34T5+63NgjdsuYD2u76dVfWZbnSFm9NcLEYT0Db0N
+	 ZJgo3TGwVk6eTB8H0r90IaipvRi1EW+tRlV1E12AXIxtJkyw1v4r3DETpD9MMtHGqOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569077;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LhNATzXT96Rq6OrMjvs5+qy815/cV1aJ0D6+kkEB4CQ=;
-	b=eN5B9vnMccMSIxPsiJsHyFl9oMtV1qC8JnfFy7G/dxDEJKGM5ftBSSsX0hM6u9gPYWgA
-	 lQfN4UYd+JimcJDQqHHJgf+aZvbSD+xSdLffW+V3agRd9aYtgX23SokaXkQBalUDwg4BB
-	 qSTVqqwvdA3DD/IsZZKv+XMhKgmmAH0NOFjewMaEpSrVR0t/9T9DsCmD0j2gAg0XdBFpa
-	 hjvjh/82etzSFuTxh1l3nUWec++Kpgi1/PwVnCbOzKdm01gisHlfZa7nRGpn9d5qnEizQ
-	 TtDULxcyLskpkXTxLPQ2A0wKdRmtjHdyxV0EhykLk3he8WmHltmvjl3Gjpwi1/S2xtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569079;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
+	b=3KZDPTA1ZlhI/T2oe4/L5RcK79VL+G+sttiSPj2LtmTHXs4ObTJuQLk4OTmAYSjYJPrL
+	 GiFae+Z0gtVUCSVqkkpKCg6gc0zdfjOVhBwwQDX6DRmUvRszMMs6OZRZlRcEXSRwiGc9E
+	 QKLxAoWlQUUMjUep+Z2Ch27VLrm/nPs8DOp3DkTW1r4873JQaBRlcPrqqCdqkKtAEO4IB
+	 BTT0hodnCMWvKzlIiTBjwYJUMrCb3N2TdVSskM0keV8GXGPMDZegw78sglQXZJWB1Azt7
+	 2GDbnm+B7fp+j9k63TTmI3pd4K6nN3ioFCDusESmcd6/7BXJYBNEPPTWCgtPl90qOnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IcYL+xCA;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Z5I2SEWQ;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743F7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F32606A331
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F32606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IcYL+xCA
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40MAe392313;
-	Fri, 18 Dec 2026 04:44:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=LhNATzXT96Rq6OrMj
-	vs5+qy815/cV1aJ0D6+kkEB4CQ=; b=IcYL+xCAf++DKImRtXlQ36Te4sB0Z9jBO
-	ZgwyRo/L0gZNUQjW1NZvrjo5OOPhQrSkjYrhvFSAbiEK+NWf/cKZKjC42ZoERH89
-	+EJRfhcLDrH9amPLD12ws/1HE5KpQ3b4s2gZDHMmIuZcgIIvO5rxg8KRW61I/3qr
-	PEo0OnK5XmsKrKcRyhjGCWyMm6nw+KIGBUgZ1A/mvppH6rurWxIzJyNOZxtln+gU
-	3aeWq1J0ovtvWNhulujuhLxBKCv/oqTY9IwpH5lvTWUA3tMHESAt97I6XjUHdA62
-	k21QyOFm+iHrwy0OYrwD2veBjKAyPnr4WgeWRLru+DmBLmKqF/diA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjq308k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 04:44:11 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nIUp2356970;
-	Fri, 18 Dec 2026 04:44:11 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqukd6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 04:44:11 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI4i97l32768742
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 04:44:09 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 013E258059;
-	Fri, 18 Dec 2026 04:44:09 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3985858058;
-	Fri, 18 Dec 2026 04:43:52 +0000 (GMT)
-Received: from sapthagiri.in.ibm.com (unknown [9.111.0.180])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 04:43:50 +0000 (GMT)
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>, chleroy@kernel.org,
-        Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>,
-        Srikar Dronamraju <srikar@linux.ibm.com>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Hari Bathini <hbathini@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-Subject: [PATCH v4 1/5] crash: Add crash_update_hotplug() helper for arch specific image updates
-Date: Fri, 18 Dec 2026 10:12:03 +0530
-Message-ID: <20261218044203.685330-8-srikar@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218044203.685330-7-srikar@linux.ibm.com>
-References: <20261218044203.685330-7-srikar@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Z5I2SEWQ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so14992715e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:44:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797569076; x=1798173876; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
+        b=Z5I2SEWQA7UowCx4W7YMKhqa7N/C2h/W1Dpp/eGEbozqjb29ZmNf5sg6JJJBXFm/pF
+         v9bfw5yXPBUR3JFry8lCjB/W1sLslGg3wTJAHjXHNNMGGba0gqFMlAnPWKQAui8OIvhd
+         u2995N2YvkrZs7NcKPHkBoF+wpEAmdVTyK52yxeK1UqGg/V0lcqrRs33sbM0eiS2wlzR
+         /BevD2/YEqKJr1Owt4o+C7bDTxbTDoev864g5g89jnxiMJARc95n1JiMM2tUHu9FMc0W
+         oWrDtR2USOXVfTXnGZAFmFAH1MAyN1mnv1hHqNL95Yy76BYw9Uu299dJmZPVBONIZOFQ
+         wx1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797569076; x=1798173876;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
+        b=nG2uYYeZMT17FIC347renpvhE3FAooszoKNIS24KXlvUSRFxyFcUELDVlT0B1x+oyI
+         j93mAAFbF7gaj6YdBLIg5xtBBJ1Ev4iRFsAJjZ8XWfzZLDA8bSZQVOwH12T7ucdk5Nqs
+         bieyXgh9gKXNOguVUZybxgRFVE9HxeUJW5PKX/xYxkAeOlRvk7JKNi00t0crUhsWrH/e
+         wNgqtXviFoVUr/1TD1GtpYdwaGFYWEj/6tQhBKhVS6NeE50kd/aDm0q6kElZ8qwdeQVv
+         99KStuMoLiN2A790bIwh6AxuyYBqOl5v/Fwmj8VkmqIt6bmbbuJw4n2eqM3ZjzDnnoaj
+         W9zg==
+X-Forwarded-Encrypted: i=1; AL+hErF+h5jvmNPu39D+KnTIGl8/TK6gj+57ovry4tpWf2qGGRp7U53diUOLuwlne96AVESj0Txxyi4h4O9CUaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH12mIl5NaBKiGL+yGBFvG8nP15eBfLt2p9wm4WdXAeuFVxD9rn
+	N7JwaM0B8LEpF8PR32hEaIPnB4Ypd0xTrSZL+NtUPjVhnWCeMDYOtACiYI8s7LrJ/dY=
+X-Gm-Gg: AZFdTZecVfwhYv787SJ6JzW1KfWCCZZSP01H2qcLeVM6juTJWNsmQ+FUamW5k5Uic9J
+	WScehUGMkkeOfnvje8kTuU4ezpyNU7tAKY/RjjDyc8jrRseUYZF8cldfe3GQK5OOQu7PQXMt6Km
+	R44Z0fVFb+ZItK1CR0xApKwziurNM4Hb/MtGQSG0Q859q+mJ2NxpXSHSQqHtUxBhWPe9aVLIiYf
+	b/BaT3cu3ySwjWVgx2sF4a6hNvPlRkQCaE6Db0Bv1wwFTgTSTwRXdNdO/LY3J9R7qlrsRCWLI/L
+	0IhmgMJKzr0PDQeomJ6OuJltWaCAheFxhtd62Bd2FBf+go0VxXKGvKPV7C09X6rUPu/dXhDZZPq
+	l+Lm0BC+Krg5wmkLNbGuhmluCiS4ZYftCty99GttBvmxKJfRAe/59aA27lhkOaNemkSTOF+PFzx
+	i9GSwwMp9ASld2yIdsZjo9KjZxv2NIyzzXOQ4rxV/HKwHEqDqw2J1H1J4VFlTM9UjfqsCvzydCO
+	jCjhMLQ7bVyWVOfbwLlemMpbY3qtL6OB8z3351RjPXCMNHP9NVkHdfE4BakadacJr0g01DYeUn7
+	2B6cLxDbjqjXCvb4XqQqpwiok6qcQ+WT0HmZvSymx6882Hplgz4JgR8LXnnRfaY1LQRRt+XZzBS
+	Dyc2lWvc3bAm2/OBahkyITUZr/Smk/QUVyAVVHbD8J9x5qpJ7lDjNYQgROzStLpcTHaUurju0Zs
+	Bs9UVy1LaI
+X-Received: by 2002:a05:600c:4687:b0:4bd:7f96:5eff with SMTP id 5b1f17b1804b1-4bd9e0a6428mr68544975e9.10.1797569076562;
+        Thu, 17 Dec 2026 20:44:36 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9cad1sm87675415ad.48.2026.12.17.20.44.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 20:44:34 -0800 (PST)
+Message-ID: <aeda22c6-94f6-4cfe-b544-c0c60b43711a@clyso.com>
+Date: Fri, 18 Dec 2026 05:44:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,143 +93,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: Aqf_qeL4RlxCIbq4QCDkvrLB_QoooPIB
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b24ba1c cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=LMgr_awxq32foWfth9gA:9
- a=O8hF6Hzn-FEA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfX3gl2bqSsHBBo
- 2+6/xkPLNqIvUpUpSRgLh+KeWPEQTCUVqQQI2w4QvCCK3PuvvNXp1T+zys+EVlnn3CFPydXTepQ
- C7NdjrGMqaGpisQ4rPbZA+NeQcolb+s=
-X-Proofpoint-ORIG-GUID: W447KVnWbTeTGjcUQQFiCak5RbLcW6Bv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNyBTYWx0ZWRfXywTpTA9tXKh1
- 3/+WSh+3uclLOQT0m9f9qC6eDdY5RfgSdjrgLdzHOHrmuLdf4o3OG5+UUJqrJ1kh8SOkR+/qfwX
- ugutBqvQlbrd8NezRc6yBxLlLPJlUFbw/ID9NV+pHiyFwhPgX9RuHeZYv/EG7QyL9rm4/LZUUiY
- Yx3mKBf0gMGXumfkGLZZHLZALGYsuTFGzCupPBndGWmImF45SpvzIf1/fuCG4THRZeVYzZ1aauY
- P/6yr706DKIvTihqXbFZs5g+CY7Rc2Dwj2ioyCT+Bim+3AakWzwx+gKnQnb+zsjKi3gosyzvg6Z
- LR0s88DQdt755R5bX6cvw9ZEzwV2i1VoncPmDURDSiiVo+ibCi8Qy7NPl3iRKYBxdNIfqIftYXi
- 5YZbKFN332Xr1Kkav6irfL3AG6FKx2qFIZCsobyWEhc7/mZByk1toNNPwmb44XXrMTDsrw/18IC
- V+X8cvJygqbOx8LdK4w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180017
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/43] ceph: fix a split deadlock and the handling of
+ corrupt snap messages
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261217165956.2732454-1-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Some architectures (such as powerpc pseries) modify device-tree CPU nodes
-during dynamic partition reconfiguration (DLPAR) rather than on generic
-logical CPU online/offline transitions.
+Hi Max,
 
-Introduce crash_update_hotplug() crash image update hook which will call
-an architecture specific callback that can do the arch specific
-functionality safely under crash_hotplug_lock() and kexec_trylock()
-without racing with kexec_load, kexec_file_load, unload, or panic.
+Thanks for the series.
 
-For example, crash_update_hotplug() can be used by PowerPC to modify FDT
-entries in the crash kernel image.
+On Thu, Dec 17, 2026 at 05:59:12PM +0100, Max Kellermann wrote:
+ > Every patch builds with W=1 and lockdep, but the races have not been
+ > exercised at runtime.
 
-Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
----
- include/linux/crash_core.h |  6 +++++
- include/linux/kexec.h      |  1 +
- kernel/crash_core.c        | 48 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 55 insertions(+)
+I ran the series on ceph-client testing 52117d176e39 with KASAN and
+lockdep, against a vstart cluster with 3 active MDS ranks and 2
+standbys, injecting delays, corrupt snap messages and failures with
+test-only hooks.  It applies cleanly and builds with W=1 without
+warnings.
 
-diff --git a/include/linux/crash_core.h b/include/linux/crash_core.h
-index bc087124cd78..506736ad8673 100644
---- a/include/linux/crash_core.h
-+++ b/include/linux/crash_core.h
-@@ -98,6 +98,12 @@ static inline void crash_save_cpu(struct pt_regs *regs, int cpu) {};
- static inline int kimage_crash_copy_vmcoreinfo(struct kimage *image) { return 0; };
- #endif /* CONFIG_CRASH_DUMP*/
- 
-+#ifdef CONFIG_CRASH_HOTPLUG
-+void crash_update_hotplug(void (*fn)(struct kimage *image, void *arg), void *arg);
-+#else
-+static inline void crash_update_hotplug(void (*fn)(struct kimage *image, void *arg), void *arg) {};
-+#endif
-+
- #ifdef CONFIG_CRASH_DM_CRYPT
- int crash_load_dm_crypt_keys(struct kimage *image);
- ssize_t dm_crypt_keys_read(char *buf, size_t count, u64 *ppos);
-diff --git a/include/linux/kexec.h b/include/linux/kexec.h
-index bac11e940e74..43a139d8e7ce 100644
---- a/include/linux/kexec.h
-+++ b/include/linux/kexec.h
-@@ -526,6 +526,7 @@ static inline void __crash_kexec(struct pt_regs *regs) { }
- static inline void crash_kexec(struct pt_regs *regs) { }
- static inline int kexec_should_crash(struct task_struct *p) { return 0; }
- static inline int kexec_crash_loaded(void) { return 0; }
-+static inline void crash_update_hotplug(void (*fn)(struct kimage *image, void *arg), void *arg) {};
- static inline void *kimage_map_segment(struct kimage *image, int idx)
- { return NULL; }
- static inline void kimage_unmap_segment(void *buffer) { }
-diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-index d0bd2d0cf899..a1117676dfe2 100644
---- a/kernel/crash_core.c
-+++ b/kernel/crash_core.c
-@@ -731,6 +731,54 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
- 	crash_hotplug_unlock();
- }
- 
-+/**
-+ * crash_update_hotplug - Synchronize and invoke a crash image update callback.
-+ * @fn:  Callback invoked with kexec_crash_image and @arg if a hotplug-capable
-+ *       crash image is loaded.
-+ * @arg: Opaque context forwarded to @fn.
-+ *
-+ * Acquires crash_hotplug_lock() and kexec_trylock() (dropping
-+ * crash_hotplug_lock() between bounded retries to avoid lock-order inversions
-+ * with CPU hotplug), unprotects crashkernel memory, invokes @fn, and
-+ * re-protects crashkernel memory before releasing the locks.
-+ */
-+void crash_update_hotplug(void (*fn)(struct kimage *image, void *arg), void *arg)
-+{
-+	struct kimage *image;
-+	int retries = 100;
-+
-+	for (;;) {
-+		crash_hotplug_lock();
-+		if (kexec_trylock())
-+			break;
-+		crash_hotplug_unlock();
-+
-+		if (READ_ONCE(kexec_in_progress) || !--retries) {
-+			if (!READ_ONCE(kexec_in_progress))
-+				pr_info("kexec_trylock() failed, unable to update crash image\n");
-+			return;
-+		}
-+		fsleep(1000);
-+	}
-+
-+	image = kexec_crash_image;
-+	if (!image || !image->hotplug_support)
-+		goto unlock;
-+
-+	/* Needed in order for the segments to be updated */
-+	arch_kexec_unprotect_crashkres();
-+
-+	/* Invoke caller-provided update handler */
-+	fn(image, arg);
-+
-+	/* Change back to read-only */
-+	arch_kexec_protect_crashkres();
-+
-+unlock:
-+	kexec_unlock();
-+	crash_hotplug_unlock();
-+}
-+
- static int crash_memhp_notifier(struct notifier_block *nb, unsigned long val, void *arg)
- {
- 	switch (val) {
--- 
-2.52.0
+All the v3 tests pass on v4 unchanged: regular snapshots, the SPLIT vs
+I_NEW deadlock and its retry paths, late replies, and every corrupt snap
+message case.  The new parts work as well: a cap IMPORT that arrives
+after the teardown is now dropped (the KASAN use-after-free I hit on v3
+is gone); an async create whose session is torn down fails with EIO and
+adds no cap, where the base adds the cap to the dead session;
+recover_session=clean and an MDS failover still work, and lockdep
+reports nothing.
 
+No problems found.
+
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks
+Xiubo
