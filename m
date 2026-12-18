@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600107;
-	b=yihJLNPJOXAmlH91Wj/I4PtsCZ/Pz0yTLDH/WIbT5SugV1gD5CgxZG0WWhxhfNwS4pwI
-	 5Bbo1+BY6bdQi9oh3uGJOsD3NjSEEguCZxf4IFY99VPufzZtGmIWmmLOBueLTGq/RUr4y
-	 jI+utJF/tJfmV+7/9W0Wu0YXzuDapzuqctmganeu2uGx81g0ahFK2Rv5uLmQziyvZzhEY
-	 Lx5TjaUZAo0quwv1SEHio8tWm8ebb3uRnKWY7Ude//J8m8uixn2nOWYPSPlDY2OaBNu8B
-	 l1ku0twJKL52HTDX/f4F1lsXoIdIb3ypvQkqizh+ZLSK6tHOpnlk4gjhQ/CWc2q9gTA==
+	t=1797600111;
+	b=ux7FxoXPTaiL50hCVTdcNB+Mv4/zaBTp9VRbORZS7qWDNZ/hjvTwhFpiKi+fl98BoXf+
+	 A/M0kJ8PBlaklyonccIiDD1pwMEZkAOfVh9HNMdMAc+3k0G1ixhxf824xrfhrulHAusId
+	 r5uNHSF0IdvdUhQS56LrZ+AmFReo56naeYfHB5iml02mJ1IAyBT9BbD1zOAK9s/F+l9/D
+	 F9HdQBE1+oIrQy3Nj40s2rV8E5KlU0KnpkL2AHr9uPxq3jHlRYCuXURaQiZGmJXVUMiad
+	 xSbYMi6qku3VuFvFQ/fU3hStvSLtZ+KZMu2WtltJy+dKGBhnBSwBO1uQMkdjvgPVWWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600107;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VL2EH9U0L6eZ7Um4hyzAb9pdLUjee3lOtyicEYtdgJw=;
-	b=RTSHvSg5CRYPoKYnR7L5zIiooFa/k3KzxP3ROq9f/6igvzIfRfPwqZ4myE6ZvbT2peHI
-	 lvtg7oU/neoS6MbWzLwzjKO4yd4ODtvForD1uENPpMaN0bAEewyxWQ1w+nNScRQlBlCAn
-	 U+yp+woWFphUDNK/tSPohgpaLuXV00q6nnHYRoOmiEEivMZ+rFrj9GD2kkAgAHo4O6V2F
-	 pqTZ0gFLfeUxU8ys02eU4zD/IqR5hwlQyPgICoQ9R0G4uzV/HEDHlmV7clMO4caiYaSFP
-	 NsHfwb6OcLkrjTV/PLdyq8CBTqkUg0Uuvk9SZgIe29H/v3sfvZCpUCvMxFx4c4X9fOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600111;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zkl/V7CGuMNiczRASKKrJGJJRjj6pnFa4MNhuNakXS4=;
+	b=X8H4RGx/eSehvL9lR07EgK35Q7ZAlVRGlBKcT7wrGCvI0mPX5JSB/GGDaeFqfzd/mBFD
+	 T6NAY4PO4NBpJ5aUcKlEXPokKa1dmMx7ohpAi76zamgezFp6xRZIR/jDbIxEofHZWUO0y
+	 vGBiztizmdTTMPC4HuAwyUUYX/QycJzzH4KuibldD3FZrM2E8bL0urc8hII71ewI5rFDt
+	 rKzQ19aJn28Z5iM7aHHpT0CoMH98RB9a47KSJHEBv0cc3J6Rhb48lbFnAAn9QdEzfiX+j
+	 oYbZ+Sgic4MS+FCLe/sMH9oAkVr4yyGUhbKtJWPaNf8yqwzMxvJexnCy+JnFwcAyjPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adb3PpLs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=draBSIWF;
+	arc=none smtp.remote-ip=91.218.175.80
+Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0E238606A333;
-	Fri, 18 Dec 2026 13:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BFE606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BFE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Adb3PpLs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1CD041F008B5;
-	Fri, 18 Dec 2026 13:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600106;
-	bh=VL2EH9U0L6eZ7Um4hyzAb9pdLUjee3lOtyicEYtdgJw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Adb3PpLstR4yCMu1qQfVnWFhU3JlCD+JIwXyPMWiSOVOpnA05h51Dh8BSwxBQOZ8W
-	 csRT7yPynmVMGj06+//mplSVQfAeYJH8Y3qmul0ExfyNmDpGx4uAfDgNe1dknUjTca
-	 +FLhGs0QPaxyhl9Ik/aDdI6QNk90RPFZdUJW8U7T7qumtHBnRK3Nsc8yLFTfaPixCy
-	 dL5b0nXLMNEuyJGSGgScvoWsb0XwVmKY4IsFo6WAtLk7xA33c9dsNnCWhfa4cXQqKb
-	 T0rD6OXQS0ZEaOLNyUbat2ItZwVQvXhDocby5t9/nfiprsjdKsWKUeuG1TF2kA8UjT
-	 KFwCCEgvUg8eA==
-Date: Fri, 18 Dec 2026 15:21:43 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, Ben Boeckel <mathstuf@gmail.com>,
-	Martin Belanger <martin.belanger@dell.com>
-Subject: Re: [PATCH v11 04/11] Documentation/security/keys: fixup function
- name
-Message-ID: <ayUzZ5f6s4ATa1jG@kernel.org>
-References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-4-4f55c49de35a@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=draBSIWF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hH8qNicGlr6zvOsyjg3BNu+RrlMC6kyuO5q4n+WMfNo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797600108; v=1; x=1798204908;
+ b=draBSIWFxwd35/ZsKb17WpopKwvKgxXbypw/v/L9zOqSfyG8EifSjW86d+AdJ6iNq2KHKkdy
+ emoKyNtKfBtd23t+3Jg0513Ec+TFB7vIeLtt0P6ZBx9ZWoMdifsX7gyzgL26KUM+TqMp4Hg1+Pc
+ EUhJukkdTyt5pnwbdkcicj4Q=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 6abbd22042e81ee2;
+	Fri, 18 Dec 2026 13:21:48 +0000
+X-Mizu-Trace-ID: 6abbd22042e81ee2
+X-Migadu-Flow: FLOW_OUT
+From: xiongwei.song@linux.dev
+To: alexs@kernel.org,
+	si.yanteng@linux.dev,
+	dzm91@hust.edu.cn,
+	wy@wyuan.org,
+	boqun@kernel.org
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	paulmck@kernel.org,
+	linux-doc@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xiongwei Song <xiongwei.song@linux.dev>
+Subject: [PATCH v5 1/2] docs/zh_CN: Add RCU/index.rst translation
+Date: Fri, 18 Dec 2026 21:21:03 +0800
+Message-ID: <20261218132107.5357-2-xiongwei.song@linux.dev>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <20261218132107.5357-1-xiongwei.song@linux.dev>
+References: <20261218132107.5357-1-xiongwei.song@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,38 +76,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-4-4f55c49de35a@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 01:58:33PM +0100, Hannes Reinecke wrote:
-> The function is called 'key_validate()', not 'validate_key()'.
-> 
-> Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
-> Reviewed-by: Martin Belanger <martin.belanger@dell.com>
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
->  Documentation/security/keys/core.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -1306,7 +1306,7 @@ payload contents" for more information.
->  
->   *  To check the validity of a key, this function can be called::
->  
-> -	int validate_key(struct key *key);
-> +	int key_validate(struct key *key);
->  
->      This checks that the key in question hasn't expired or and hasn't been
->      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
-> 
-> -- 
-> 2.51.0
-> 
+From: Xiongwei Song <xiongwei.song@linux.dev>
 
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Translate .../RCU/index.rst into Chinese and update subsystem-apis.rst
 
-Br, Jarkko
+Update the translation through commit a592a36e4937
+("Documentation: use a source-read extension for the index link boilerplate")
+
+Signed-off-by: Xiongwei Song <xiongwei.song@linux.dev>
+---
+ .../translations/zh_CN/RCU/index.rst          | 43 +++++++++++++++++++
+ .../translations/zh_CN/subsystem-apis.rst     |  1 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 Documentation/translations/zh_CN/RCU/index.rst
+
+diff --git a/Documentation/translations/zh_CN/RCU/index.rst b/Documentation/translations/zh_CN/RCU/index.rst
+new file mode 100644
+index 000000000000..6e4fc7919b82
+--- /dev/null
++++ b/Documentation/translations/zh_CN/RCU/index.rst
+@@ -0,0 +1,43 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++.. _zh_cn_rcu_handbook:
++
++.. include:: ../disclaimer-zh_CN.rst
++
++:Original: Documentation/RCU/index.rst
++
++============
++RCU Handbook
++============
++
++.. toctree::
++   :maxdepth: 2
++
++TODOLIST:
++
++* checklist
++* lockdep
++* lockdep-splat
++* rcubarrier
++* rcu_dereference
++* whatisRCU
++* rcu
++* rculist_nulls
++* rcuref
++* torture
++* stallwarn
++* listRCU
++* NMI-RCU
++* UP
++
++* Design/Memory-Ordering/Tree-RCU-Memory-Ordering
++* Design/Expedited-Grace-Periods/Expedited-Grace-Periods
++* Design/Requirements/Requirements
++* Design/Data-Structures/Data-Structures
++
++.. only::  subproject and html
++
++   Indices
++   =======
++
++   * :ref:`genindex`
+diff --git a/Documentation/translations/zh_CN/subsystem-apis.rst b/Documentation/translations/zh_CN/subsystem-apis.rst
+index 62680243e799..515a2708cff1 100644
+--- a/Documentation/translations/zh_CN/subsystem-apis.rst
++++ b/Documentation/translations/zh_CN/subsystem-apis.rst
+@@ -25,6 +25,7 @@
+    power/index
+    scheduler/index
+    locking/index
++   RCU/index
+ 
+ TODOList:
+ 
+-- 
+2.52.0
+
