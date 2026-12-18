@@ -1,45 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577691;
-	b=WEvpH2gY8jLw7P55UTl0Fxgpw0SiAujUFl3Eu69OI9TwBl4xxaA87JfxInL8o8dBl08P
-	 hmZlgAJjgRuHqIGrBOdvP6CDWGsFeo5UB7xea+TVkZeHHgOBHxkRiOMQwlxRfAxzd7zHW
-	 SLwV0CNt/G9dmmp3Fy+JX1mlHZS4bzp3br2MzUrHRYBWw3kw9z3ZOMXo1qRxZpVIxOcTE
-	 rGAq5UEjpGG8c+M4w1i+8wTlgOdwYgVpfnJAMtfd+BJGZ1njwc044IDodRbPFZBWvLpqh
-	 jJBKpxBs2PT02YcweAVPbBc6QKe9V5gIMv8bSO0Ics0RMSINOvprVMJfg4NUVU5W5/g==
+	t=1797577744;
+	b=O+USWZ23Ye9ImJkVCu2p0vXnFPiHlndAnq8OQuq8jPbV0rtb7mW1Ae/C+5rbDNkOXcD5
+	 Iecj9UY5uyIzR4YoJTlrBbbfIBzrGHIVLNyAA1FSZdVVLsjcpeeKtrrbABNYYbXXfQ7qn
+	 xn3IH7IOb8OD07BuR6GgaPNGIz2v8bw8wsvgVBINRPglRzvY753i0NIJEdf5aCI/ZZIM6
+	 tP+a9WxKb4wPIHATc2u7cJt7u5wJOu9jXpCPIrW1G5wD01Mae/ww1RWTR5PZ4AHvN6jNF
+	 N4DCpp3p+GqBd1uj+F53XvsFIjlDqFqHFxyt/HC2xiut781jKe6OVwsEuSiAQiGpeww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577691;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
-	b=cQRGqYWel/oNYr4N4ENLXxLakprEeglMONa4OyhbfoZomYjLKuzhe3muc1O48dkow5xp
-	 dRA0Cn73DaxEExZYnRav+7WIZ0SrNbA35I2hJXG9Jm498MS36rcv+ze5RuvKZB/fqJrqd
-	 bdwjwvYLMngA5AOpOz5lQqxvWeh+Q9uq987Yco3x4ls7gpFm6xeaWxqVKYObxqCOq1QlI
-	 LpWJQiyXSDNBz6BuMYDGYpDO/ePbzzezUk+WnpjwBurDqTzjxlzWCDIJxtAgNsHXSgkwk
-	 HsyYVMJUf8shDmd2UK2QS52jVMy9a+3nE97iSgetuQWSw7dc+TSfzvw/q37Ux2ZZ8eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=XFQwa7E07zCT3dXWo/2N4RNgomjCjimcnDluEroAaUE=;
+	b=SJO71/Tf9hOdO5C8NAe0hkWcjFP7VrGoPEOyZgKfu1JCnw6KGhDaIwBmx1TGZsy9XOfG
+	 4tCwIor98lfEK2g9KJNfmuiu1D6QpYTcJUr6dB9LGQH7WycJCmiFLf2slShO9sMTbOFhD
+	 gSLTsxCPqNap44IwGn9J1gDp6sP5vpIxvfalduH6+nYC9symSEQiaj44xk4DDjgfvQotq
+	 X2cH/N4kJbS1TVmrnHhZlYWIww92rshy2QJWxSnjULFbAZJcWr2iMlJqOuH9j4Gzst1Ea
+	 s6Hw7yWOcbOU61Yx8Khuz899TNu2EnkauW+dTaraxe2PwAJsx5fR8YAyRHSuMiwIrrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZNAqHbOH;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C4606A32D;
-	Fri, 18 Dec 2026 07:08:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B18C606A32E;
+	Fri, 18 Dec 2026 07:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B18C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsWNU2d3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639151F000D9;
-	Fri, 18 Dec 2026 07:07:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577691;
-	bh=I6TKy5OQm5KJX3EV4BLBR6eC7Ocj7exfzmq8Nws1Tp4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UsWNU2d3avG0Y8OG1HepkNAUUXro8It1u//t4xlNIr/5BkDu7F8Og+jnoKQh5NAyx
-	 UIj260rPYnVUtQqcXjgf3+BgLXyO2GiQFf34I8wY6Irw+rNf7MZVjZjxdHbvs2EoTa
-	 0T95F6GC8MjqMGR86CYyYuRSvZtnbrHx2qAHHxjqbjq+DvwNo9c6dnqXDK+OSgYuD8
-	 7HmRPTQE+mYAUCRiLte5junWhvDL75hft9N9xs5zx9/ftLpF8nJR0oNbhEevSGaFTz
-	 tpV3kolHA75XT4TJG99nv1EsAgPDatG4X7orxzKXki4QZ0z9HBx4np4/oM4cC1I+mT
-	 0oVsbbe9HNvyg==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZNAqHbOH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797577744; x=1829113744;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=XFQwa7E07zCT3dXWo/2N4RNgomjCjimcnDluEroAaUE=;
+  b=ZNAqHbOHcXQ5hdyqG6TZZlMjPRPVelejUuXUEaVI/pI+HUTivFhZECbY
+   AKf4uPo3NozevocA0uXAWQ5Ej274jR7iihQDoLFk1ryim8JUKvK6SR7pJ
+   3Qw4Sxx5Au1HH5uWvloJeqacwvNcHEObyGemn5cKKHNRGyg3N8D2wvcQy
+   dxQtyqQE8rnIQX3Fk6wl1uaS8n0w0CjZWyvTw1n+zoJycFTroFBS9VPMG
+   Ks3Kie97wDW5ftE0kAgvTqn3+CbmcbejovhZP1MPQYwbNExajSM0rRV3V
+   R05kilWE0YGy2oCP5kX3obZGRxeiCrWM5AlP/jWH0LMxDbNzTnmvz+gui
+   A==;
+X-CSE-ConnectionGUID: BlZGre0oQK6Cvda6gg2gVw==
+X-CSE-MsgGUID: GmPYS/+vRG6p7s8YeuWb0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6796368"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6796368"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:09:03 -0800
+X-CSE-ConnectionGUID: TDMhwiY0TlCX/jzb4w6H3A==
+X-CSE-MsgGUID: BoMxYFiVSYSS6APqGwjTOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19618065"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 23:08:59 -0800
+Message-ID: <2c5e73a3-a37d-49d2-9e59-1691c80d9d0b@linux.intel.com>
+Date: Fri, 18 Dec 2026 15:08:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,316 +72,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] perf/core: Don't report a kernel IP for
+ exclude_kernel events
+To: JunYoung Lee <ljyoung04@gmail.com>, Peter Zijlstra
+ <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261216040332.7195-1-ljyoung04@gmail.com>
+ <20261216040332.7195-2-ljyoung04@gmail.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261216040332.7195-2-ljyoung04@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 2/7] dma-heap: charge dma-buf memory via explicit
- memcg
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Albert Esteve <aesteve@redhat.com>
-Cc: Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Brian Starkey <Brian.Starkey@arm.com>, John Stultz <jstultz@google.com>, 
- "T.J. Mercier" <tjmercier@google.com>, 
- Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>, 
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
- Stephen Smalley <stephen.smalley.work@gmail.com>, 
- Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
- Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Philipp Stanner <phasta@kernel.org>, airlied@gmail.com, 
- cgroups@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, 
- linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, echanude@redhat.com, mripard@kernel.org
-In-Reply-To: <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
-References: <20261124-v2_20230123_tjmercier_google_com-v6-0-dce12fa03ad6@redhat.com>
- <20261124-v2_20230123_tjmercier_google_com-v6-2-dce12fa03ad6@redhat.com>
-Date: Fri, 18 Dec 2026 12:37:51 +0530
-Message-Id: <179757767120.126338.6845410529077089945.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10307;
- i=sumit.garg@kernel.org; h=from:subject:message-id;
- bh=FVf2oPIMh01hnMstY8raWHzP5LIsGo5o6weYPoSl5LA=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVbp96mDQ1evd0nvj3QVtVOI488mMNTPtx1ufdv3ca2
- 7we39ia01HKwiDGxSArpsiS+vXbtG1C/2pDrU7wwMxhZQIZwsDFKQATMZZlZLjrkn5Fe9ptH65r
- XYc0GK42xrt+i+dyWJS0XG3hyuyaKU2MDA/39TK84vyg4MUWF3/p7TSlInbpDXfYtq35vb7/dKv
- kNWYA
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-> On embedded platforms a central process often allocates dma-buf
-> memory on behalf of client applications. Without a way to
-> attribute the charge to the requesting client's cgroup, the
-> cost lands on the allocator, making per-cgroup memory limits
-> ineffective for the actual consumers.
-> 
-> Add charge_fd to struct dma_heap_allocation_data. When set to
-> a valid pidfd or cgroupfd, DMA_HEAP_IOCTL_ALLOC resolves the target
-> task's or cgroup's memcg and charges the buffer there via
-> obj_cgroup_reserve_dmabuf() inside heap's allocate() callback.
-> In the system heap, the object cgroup is passed through
-> dma_buf_export_info so that dma_buf_export() stores it and updates
-> the MEMCG_DMABUF stat. Without charge_fd, and with the mem_accounting
-> module parameter enabled, the buffer is charged to the allocator's own
-> cgroup. The __GFP_ACCOUNT flag is removed from system heap allocations
-> to avoid double counting. CMA and TEE heaps accept the objcg in the
-> callback but ignore it.
-> 
-> Resolving a charge target outside the caller's own memcg subtree
-> requires CAP_SYS_RESOURCE. Without it, any process could charge the
-> root cgroup to escape its own limits, or push reclaim and OOM onto
-> unrelated cgroups. Charging within the caller's subtree cannot escape
-> limits, since descendant usage counts toward the ancestor, and needs
-> no privilege.
-> 
-> Usage examples:
-> 
->   1. Central allocator charging to a client at allocation time.
->      The allocator knows the client's PID (e.g., from binder's
->      sender_pid) and uses pidfd to attribute the charge:
-> 
->        pid_t client_pid = txn->sender_pid;
->        int pidfd = pidfd_open(client_pid, 0);
-> 
->        struct dma_heap_allocation_data alloc = {
->            .len         = buffer_size,
->            .fd_flags    = O_RDWR | O_CLOEXEC,
->            .charge_fd   = pidfd,
->        };
->        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
->        close(pidfd);
->        /* alloc.fd is now charged to client's cgroup */
-> 
->   2. Default allocation (no pidfd, mem_accounting=1).
->      When charge_fd is not set and the mem_accounting module
->      parameter is enabled, the buffer is charged to the allocator's
->      own cgroup:
-> 
->        struct dma_heap_allocation_data alloc = {
->            .len      = buffer_size,
->            .fd_flags = O_RDWR | O_CLOEXEC,
->        };
->        ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &alloc);
->        /* charged to current process's cgroup */
-> 
-> Current limitations:
-> 
->  - Single-owner model: a dma-buf carries one memcg charge regardless of
->    how many processes share it. Means only the first owner (and exporter)
->    of the shared buffer bears the charge.
->  - Only memcg accounting supported. While this makes sense for system
->    heap buffers, other heaps (e.g., CMA heaps) will require selectively
->    charging also for the dmem controller.
-> 
-> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+LGTM. Thanks.
+
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+
+On 12/16/2026 12:03 PM, JunYoung Lee wrote:
+> perf_instruction_pointer() hides the IP of an exclude_kernel event only
+> when the sample was not taken in user mode. A user mode IP can still be
+> a kernel address. On x86, a data breakpoint on the memory operand of an
+> indirect "jmp *mem" traps after the jump, so the user mode trap frame
+> holds the kernel jump target.
 >
-> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-> index f1f6808c5600..c6bf2e435d74 100644
-> --- a/Documentation/admin-guide/cgroup-v2.rst
-> +++ b/Documentation/admin-guide/cgroup-v2.rst
-> @@ -1667,8 +1667,10 @@ The following nested keys are defined.
->  		structures.
->  
->  	  dmabuf (npn)
-> -		Amount of memory used for exported DMA buffers allocated by the cgroup.
-> -		Stays with the allocating cgroup regardless of how the buffer is shared.
-> +		Amount of memory used for exported DMA buffers allocated by or on
-> +		behalf of the cgroup, this currently includes system heap
-> +		allocations. Stays with the cgroup regardless of how the buffer
-> +		is shared.
->  
->  	  workingset_refault_anon
->  		Number of refaults of previously evicted anonymous pages.
-> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-> index 945438b88fab..3184e31d9e4c 100644
-> --- a/drivers/dma-buf/dma-buf.c
-> +++ b/drivers/dma-buf/dma-buf.c
-> @@ -750,6 +750,7 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
->  	dmabuf->size = exp_info->size;
->  	dmabuf->exp_name = exp_info->exp_name;
->  	dmabuf->owner = exp_info->owner;
-> +	dmabuf->objcg = exp_info->objcg;
->  	spin_lock_init(&dmabuf->name_lock);
->  	init_waitqueue_head(&dmabuf->poll);
->  	dmabuf->cb_in.poll = dmabuf->cb_out.poll = &dmabuf->poll;
-> @@ -771,6 +772,8 @@ struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
->  
->  	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
->  
-> +	mem_cgroup_commit_dmabuf(dmabuf);
-> +
->  	return dmabuf;
->  
->  err_file:
-> diff --git a/drivers/dma-buf/dma-heap.c b/drivers/dma-buf/dma-heap.c
-> index 8a6c2b6e0cc6..2f53bc95a45a 100644
-> --- a/drivers/dma-buf/dma-heap.c
-> +++ b/drivers/dma-buf/dma-heap.c
-> @@ -10,6 +10,7 @@
->  #include <linux/device.h>
->  #include <linux/dma-buf.h>
->  #include <linux/dma-heap.h>
-> +#include <linux/memcontrol.h>
->  #include <linux/err.h>
->  #include <linux/export.h>
->  #include <linux/list.h>
-> @@ -78,6 +79,7 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
->  	struct dma_heap_allocation_data *heap_allocation = data;
->  	struct dma_heap *heap = file->private_data;
->  	struct dma_buf *dmabuf;
-> +	struct obj_cgroup *objcg = NULL;
->  	int fd;
->  	size_t len;
->  
-> @@ -90,15 +92,34 @@ static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
->  	if (heap_allocation->heap_flags & ~DMA_HEAP_VALID_HEAP_FLAGS)
->  		return ERR_PTR(-EINVAL);
->  
-> +	if (heap_allocation->__padding != 0)
-> +		return ERR_PTR(-EINVAL);
-> +
-> +	if (heap_allocation->charge_fd) {
-> +		objcg = get_obj_cgroup_from_fd(heap_allocation->charge_fd);
-> +		if (IS_ERR(objcg))
-> +			return ERR_CAST(objcg);
-> +	}
-> +
-> +	if (!objcg && mem_accounting && !mem_cgroup_disabled())
-> +		objcg = get_obj_cgroup_from_current();
-> +
->  	len = PAGE_ALIGN(heap_allocation->len);
-> -	if (!len)
-> +	if (!len) {
-> +		obj_cgroup_put(objcg);
->  		return ERR_PTR(-EINVAL);
-> +	}
->  
->  	dmabuf = heap->ops->allocate(heap, len, heap_allocation->fd_flags,
-> -				     heap_allocation->heap_flags);
-> +				     heap_allocation->heap_flags, objcg);
->  
-> -	if (IS_ERR(dmabuf))
-> +	if (IS_ERR(dmabuf)) {
-> +		obj_cgroup_put(objcg);
->  		return dmabuf;
-> +	}
-> +
-> +	if (!dmabuf->objcg)
-> +		obj_cgroup_put(objcg);
->  
->  	fd = get_unused_fd_flags(heap_allocation->fd_flags);
->  	if (fd < 0) {
-> diff --git a/drivers/dma-buf/heaps/cma_heap.c b/drivers/dma-buf/heaps/cma_heap.c
-> index 3fb4b946c91a..6c08dc25b177 100644
-> --- a/drivers/dma-buf/heaps/cma_heap.c
-> +++ b/drivers/dma-buf/heaps/cma_heap.c
-> @@ -281,7 +281,8 @@ static const struct dma_buf_ops cma_heap_buf_ops = {
->  static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
->  					 unsigned long len,
->  					 u32 fd_flags,
-> -					 u64 heap_flags)
-> +					 u64 heap_flags,
-> +					 struct obj_cgroup *objcg)
+> PERF_SAMPLE_CODE_PAGE_SIZE then reports the page size at that kernel
+> address. Where the page tables of a process also map the kernel, as on
+> x86, this lets an unprivileged user find the kernel image and the direct
+> map despite KASLR.
+>
+> For exclude_kernel events, also return 0 for a user mode IP at or above
+> TASK_SIZE_MAX. IPs in the gate area (the x86-64 vsyscall page, the ARM
+> kuser helpers page) are kept: they are above TASK_SIZE_MAX, but they are
+> valid user IPs.
+>
+> Samples taken through the guest callbacks are not changed here. The next
+> patch deals with them.
+>
+> The problem was found with the help of an AI coding assistant (Claude).
+>
+> Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
+> Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+> Changes in v4 (all from the Sashiko AI review of v3):
+> - Leave guest samples alone. v3 compared guest IPs with the host
+>   TASK_SIZE_MAX; their page size is now handled in the new patch 2/3.
+> - Read the IP only after the exclude_kernel and user mode checks, as
+>   before this patch.
+> - Keep IPs in the gate area.
+>
+> Changes in v3:
+> - Apply the check to guest IPs too (dropped again in v4).
+>
+> Changes in v2:
+> - Filter the kernel IP in perf_instruction_pointer() instead of in
+>   perf_get_page_size() (Peter).
+> - Move the bad pmd fix to its own patch (Peter).
+> - Shorten the changelog.
+>
+> Tested on v7.4-rc7 (0c2bc7e77f8a), x86-64, KASLR on, in a KVM guest on
+> an AMD host, perf_event_paranoid=2:
+> - uid 65534: kernel addresses give ip=0 and code_page_size=0, and a scan
+>   of the kernel image and direct map windows finds nothing. User
+>   addresses and cpu-clock samples (all user IPs, 4K) are unchanged.
+>   The vsyscall page (vsyscall=xonly) keeps its IP, with
+>   code_page_size=0.
+> - root with exclude_kernel=0: _stext still reports its IP and 2M.
+>
+> kernel/events/core.o builds without new warnings (W=1) for x86_64
+> (gcc 13.3) and, with clang 19, for i386, arm64, arm (multi_v7 with and
+> without LPAE, and a nommu config), powerpc (32 and 64 bit), riscv (64
+> bit and nommu), s390, loongarch, mips (32 and 64 bit) and hexagon.
+>
+> Not tested at run time: anything but x86-64. The ARM kuser helpers case
+> was checked by reading the code only.
+>
+> An exclude_kernel event pays one more compare for each user mode
+> sample. Other events are not affected.
+>
+> The jump target still shows up in PERF_SAMPLE_REGS_USER and in user
+> callchains. User space chose that value, and nothing looks it up in the
+> page tables.
+>
+> Stable trees before v6.13 do not have the generic
+> perf_instruction_pointer() and need the same check where
+> perf_prepare_sample() sets data->ip.
+>
+> A reproducer is available on request.
+>
+>  kernel/events/core.c | 21 +++++++++++++++++++--
+>  1 file changed, 19 insertions(+), 2 deletions(-)
+>
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 0b015a868..6212f9b88 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -7893,6 +7893,8 @@ unsigned long perf_misc_flags(struct perf_event *event,
+>  unsigned long perf_instruction_pointer(struct perf_event *event,
+>  				       struct pt_regs *regs)
 >  {
->  	struct cma_heap *cma_heap = dma_heap_get_drvdata(heap);
->  	struct cma_heap_buffer *buffer;
-> diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
-> index c8959eadc71d..ad94bb5be736 100644
-> --- a/drivers/dma-buf/heaps/system_heap.c
-> +++ b/drivers/dma-buf/heaps/system_heap.c
-> @@ -17,6 +17,7 @@
->  #include <linux/err.h>
->  #include <linux/highmem.h>
->  #include <linux/mem_encrypt.h>
-> +#include <linux/memcontrol.h>
->  #include <linux/mm.h>
->  #include <linux/set_memory.h>
->  #include <linux/module.h>
-> @@ -388,8 +389,6 @@ static struct page *alloc_largest_available(unsigned long size,
->  		if (max_order < orders[i])
->  			continue;
->  		flags = order_flags[i];
-> -		if (mem_accounting)
-> -			flags |= __GFP_ACCOUNT;
->  		page = alloc_pages(flags, orders[i]);
->  		if (!page)
->  			continue;
-> @@ -401,11 +400,13 @@ static struct page *alloc_largest_available(unsigned long size,
->  static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  					    unsigned long len,
->  					    u32 fd_flags,
-> -					    u64 heap_flags)
-> +					    u64 heap_flags,
-> +					    struct obj_cgroup *objcg)
->  {
->  	struct system_heap_buffer *buffer;
->  	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
->  	unsigned long size_remaining = len;
-> +	unsigned long nr_pages = PAGE_ALIGN(len) >> PAGE_SHIFT;
->  	unsigned int max_order = orders[0];
->  	struct system_heap_priv *priv = dma_heap_get_drvdata(heap);
->  	bool cc_shared = priv->cc_shared;
-> @@ -416,10 +417,15 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	struct page *page, *tmp_page;
->  	int i, ret = -ENOMEM;
->  
-> -	buffer = kzalloc_obj(*buffer);
-> -	if (!buffer)
-> +	if (!obj_cgroup_reserve_dmabuf(objcg, GFP_KERNEL, nr_pages))
->  		return ERR_PTR(-ENOMEM);
->  
-> +	buffer = kzalloc_obj(*buffer);
-> +	if (!buffer) {
-> +		ret = -ENOMEM;
-> +		goto cancel_charge;
-> +	}
+> +	unsigned long ip;
 > +
->  	INIT_LIST_HEAD(&buffer->attachments);
->  	mutex_init(&buffer->lock);
->  	buffer->heap = heap;
-> @@ -473,6 +479,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	exp_info.size = buffer->len;
->  	exp_info.flags = fd_flags;
->  	exp_info.priv = buffer;
-> +	exp_info.objcg = objcg;
->  	dmabuf = dma_buf_export(&exp_info);
->  	if (IS_ERR(dmabuf)) {
->  		ret = PTR_ERR(dmabuf);
-> @@ -498,6 +505,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
->  	list_for_each_entry_safe(page, tmp_page, &pages, lru)
->  		__free_pages(page, compound_order(page));
->  	kfree(buffer);
-> +cancel_charge:
-> +	obj_cgroup_cancel_dmabuf(objcg, nr_pages);
+>  	/*
+>  	 * Hardware skid can lead to a scenario where a PMI is
+>  	 * delivered after the CPU has already entered kernel mode.
+> @@ -7905,8 +7907,23 @@ unsigned long perf_instruction_pointer(struct perf_event *event,
+>  			0 : perf_guest_get_ip();
+>  	}
 >  
->  	return ERR_PTR(ret);
+> -	return event->attr.exclude_kernel && !user_mode(regs) ?
+> -		0 : perf_arch_instruction_pointer(regs);
+> +	if (!event->attr.exclude_kernel)
+> +		return perf_arch_instruction_pointer(regs);
+> +
+> +	if (!user_mode(regs))
+> +		return 0;
+> +
+> +	/*
+> +	 * A user mode IP can still be a kernel address, for example
+> +	 * when a debug trap is taken right after a jump to a kernel
+> +	 * address.  Hide that as well.  Only the gate area has valid
+> +	 * user IPs at or above TASK_SIZE_MAX.
+> +	 */
+> +	ip = perf_arch_instruction_pointer(regs);
+> +	if (ip >= TASK_SIZE_MAX && !in_gate_area_no_mm(ip))
+> +		return 0;
+> +
+> +	return ip;
 >  }
-> diff --git a/drivers/tee/tee_heap.c b/drivers/tee/tee_heap.c
-> index 007c00156520..83fd14a0aaec 100644
-> --- a/drivers/tee/tee_heap.c
-> +++ b/drivers/tee/tee_heap.c
-> @@ -167,7 +167,8 @@ static const struct dma_buf_ops tee_heap_buf_ops = {
 >  
->  static struct dma_buf *tee_dma_heap_alloc(struct dma_heap *heap,
->  					  unsigned long len, u32 fd_flags,
-> -					  u64 heap_flags)
-> +					  u64 heap_flags,
-> +					  struct obj_cgroup *objcg)
-
-FWIW, for the TEE heap change:
-
-Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
+>  u64 __weak perf_reg_value(struct pt_regs *regs, int idx)
+>
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
