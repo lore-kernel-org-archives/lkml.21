@@ -1,78 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623908;
-	b=jvnj++QWDLqaLLQhnQwNNKgVC8wXuQ9PzLEAsQkhhd1fEH9LjoHoT+KkJqE4buh7QGbJ
-	 BYlLGeL4tpuuJ1mi8etMyVAZkWNsB3wrjtjw/exUXKFX/yDf4TSpHK6JL5j6Z8h6dGAOA
-	 1tgIQJa72zcMpp4eR+c/MUTJx503Z5nCHad9AhPtc4DfCKEU3vwt4m0w23qDobCrolS5v
-	 TUm876d/mM+hgNwxKV2B6NM1IlReOnFpbWv6o0mhBIkWvwcDeovWU/bghIfT9VnQbN0eU
-	 jjEGmUeom0pCGiDP1TSQ/aaxn6Yxn5/Qf/CUR/XZrLsb+4hSAh7h6m/mygYb8lYUDZA==
+	t=1797623913;
+	b=YsVwunX24TDn+YbI677wGBJ1UASru51md++DPJ+zXT8iRa5DCRqPmXLJnkL9E/f0Uhit
+	 uiLsa1/XESuWhDfnseThq5LHuyX+bDUYnhAO/MFn096KBuyCbEl3s67Hlni5AMSvW3QXU
+	 O0OIAvjg0krmzIxL5G1KM9Wg4DaB0a5OcDHm46Pegw79U1wOqLuAx+nA9UZ3ucv+jMekH
+	 fTkBmSj0gPthn2OXcGutwSY4JogiNEqjYND6kxL5Fj93cT2G81BHN9w4jxE1QCSp5/lX9
+	 o/cRVzLxLgGYttIoDsMzWwZWam2RALF9uwSJW52C3AkoI9uou7nwHTGS+YV+ynwN23Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623908;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	b=a9wIvoYm2nAOw6dhoGAeD1D4L2cZ4gKc1n5xp8dYpKed1Oy+aQt9z3tpFst6Pd2eY9X/
-	 5K5V9jJhZpw5bDaDuXw9SURT79IgHjFjkcceXQX9P6wQyOM5R7wc10I+B1G6u0WALMOr7
-	 Snqn/jNV01n+pNXvmx/vnaX2204uMLgBYg4RDSbvbsR9xQ0HokydhJoRd77O896fiX+Ho
-	 uNMThKvRLmY5IYiNw6q9vN0oTjR6hTvt6MsmU7K5Ds4fTKBapdGJ+R08An3d7NP5x/UCj
-	 deRTloYKI+a3PG7OTp/irSuzi5sRK2HWHqbaWvXyg5FlTgkK3URD87huPun/n9uKsGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623913;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=g4fqr/i7LLxpN7sNTrujJf4C9ZC7xaGtk2bm+PFC/ZM=;
+	b=STsjhwZpEXQtMtsZ7Dsb+5f0EMh+ghx9pbvlxItoWIWrHyTaiIGBr3mhH8JBiwH8azcO
+	 GPbFyPxfN3fyVCiVO8yOIfLPuwVC4RWzoI7HfmMsnbtQ6TctDwlEjsrYAoPbKLhGXVspN
+	 Z2A2KWVPobCBAaLIDVibaS/Hs7WgxKFUWEatJRilTCpnTHPFzwta5MD2fQxA7p1HGu5vF
+	 WDAFsUo77LzWn2savXN5l8RwvP5+zaEgaV6NbiWQuwBq1a0vXn1xF74Ar33yGvY4QTcDA
+	 2xiUZr5vth6UY5KrMrCBwYy/pRb0YGzUCVNBWWxJ8t9mQHoS5Zrl492CJrWJd0fS+lQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dgKw0Do/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F80F606A334;
-	Fri, 18 Dec 2026 19:58:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgKw0Do/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797623907;
-	b=Z1kwYQXGg/TJALSYkqz4SJasxE8aDBfyPFxcyV1529mhVA7fYEQ1Rvk1diP1bsvz/aPv
-	 Pt63NZPwVzSgI/S2QH8d2PFA5otPTxf9+YEIBieHXvknxJ23S7XYmYGvB3RpWgaapBX16
-	 1YbZOI5t3cMwPaK7rgKgkcNWeiQWzY3qYay6nA1Fb4iWzoEslabw9PfLPmoAPEZqCz2MD
-	 HZ5PZK+quL2I32aycrqC1VvF65aVtd7VC/2+PZqI5IJKE4g/XMYhkC0QDBK8a5l8Pu3q9
-	 J6YpXyr3eUBlG1s/KSma38kd9aXC4aHwcoqaaakoqgDUC+La8lbosGGRaB8HuCo5kJg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797623907;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	b=XWXYABt9Q8cveIPVDSLBl3HYI6RSm2o6cUmHHRO26mBWcYWDXRckOukY2970fhYkMvbK
-	 V4PlOfgJnNJVS7XulWYx2of6L4QNK5hrE4dAajCATdr9/biBdBpvyJGhCUlqlmqSPbeM6
-	 mCIY4q6Xri3ow+egf2avga5xjXy7w9MLuTHHL5ktfri3kiyXrkum05U+B2U0DCfq9ABCN
-	 sFN6YU4KwYIGzu8Gpmo5KsAiCPDH5vcrGIAIUY+b92oZ0hbRImbNT1AYplRitdIE9fyUa
-	 mQk1T4nNSXO9CVKJPw7RHRnP2UX+tcp5gzgykSbx8hs9CEi13g7F7n0LayZhPmLhm0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M+Uu7X1j;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qzW0q7Lm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B0D61F000D9;
-	Fri, 18 Dec 2026 19:58:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623907;
-	bh=1Z+vTq3AcreP5e0DP0tBMg5Yk/he17N3sTVHTyiIKN4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dgKw0Do/qJ7d57VLFqAAv0wlHmV9Xg6LSJ+EAKG8/Lh3s66d1H7yoFDw83gefWeRA
-	 WqY0ePpSDJ/cNn3aZ3AjhoHKO42fRX+YFARgA2vesrDzTrCNWDRoMI+7pysD0CcB5V
-	 HaMEp84A0uUvDN1z48RkfWUCdR/FI4J4YETNeATj4ujB+eVanYjthTbDCaR0h3fWZK
-	 vOzA7LrClq74grrjF/JV6nIFiwChlNMnIHq2OHrx6bsMjiFRKg13Doj8sIrPZAZVqf
-	 Iiiulzc0EL2IGGshtrsrGftLkO4ysK/QjpLsSFmIIcbsUedc0+zqnRltTOriTb2pA5
-	 wzAG5e2KKlgdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B03C8554B6;
-	Fri, 18 Dec 2026 19:58:26 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 20:58:22 +0100
-Subject: [PATCH] gpu: nova-core: mm: prepare one path per leaf page table
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE62606A331
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE62606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M+Uu7X1j;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qzW0q7Lm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797623912;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g4fqr/i7LLxpN7sNTrujJf4C9ZC7xaGtk2bm+PFC/ZM=;
+	b=M+Uu7X1juL//eD9xDlU2zrBQ/sty5OqF1y8ffCeW8DBQW51GUmrCYMCB8rL9D/fNK8qQbc
+	lpL3PwmYvMWn11SKeaJ/WW6XMX9Q+fnlcpa5WegM/SM6Gxq5lsfFZfIdyuZUCd37J59j/b
+	vXIYNhC+5rW/5LzPpslsmT3eAlfGJmk=
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com
+ [209.85.214.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-496-UgxW6tkZPQ-fQ4j0uP9U-w-1; Fri, 18 Dec 2026 19:58:29 +0000
+X-MC-Unique: UgxW6tkZPQ-fQ4j0uP9U-w-1
+X-Mimecast-MFC-AGG-ID: UgxW6tkZPQ-fQ4j0uP9U-w_1797623902
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f040056fd0so7049285ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:58:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797623902; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fWWmAWL9HINN1+j59bspMmKW6FK9pxnVWsO2U7YV+n8nYLjdEKVPxET03hmy2ACHkn
+         Ke0prBPzcnufPnA1Yr5blknD0T4AXkXKNxkWYS0LcsZLT8vwpkxgrQBlx/Se4HomYnwb
+         Dy975MATo6DP8K4GTVz8y7kB0zxgWySqTOM24zU85V78D9a8izJDdXkJndwdD2du0p5X
+         tWROOVBURXRJkMdqUaQAtVeLrIhr60MJxEUA0dE1HN6vXzIO6e8ISzQxQ3onJ9TY2llf
+         DHuX8cnWm6m1lrMu+QBSi4IQSBR3ZcNwHnzhxIJQFDUrNy3ZV0LLxoUGn5LOMWeDu2WU
+         hyug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=g4fqr/i7LLxpN7sNTrujJf4C9ZC7xaGtk2bm+PFC/ZM=;
+        fh=dIuNl6qHi4MJzVis7Nx79MPSCuxCQAJfDBjkQBeXudA=;
+        b=QbMPK1Lh60S2kUaSGFFOo9LgtSeKsz0acl43VRGpvw9uGtDR4tmqYIli90/7sIQewl
+         HGHaQwRQ2uZnHorDse4psMIFC5HIiRU/XiW6YgqNKToD+r1zTJWlt60JR46BXjBRTTBl
+         KuRJrntgNRXKrap/uR97XOy8so8kHQL5FIYLtKyszHMm3WY26RC6KYoG4in3gCvCYVUC
+         KfSW8nPbgDFsc8IvMiuK3z/KQLi/07lVvIWCPZ4hbRxelFKFQG/Kins9vOfEBKJoXv0S
+         1/+/C2eimtpuu7fsoydLMPIV3oOnZymGvyHI83SgML9d5APDuvr83XTj3kXT8+20CxPd
+         Xl6Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797623902; x=1798228702; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g4fqr/i7LLxpN7sNTrujJf4C9ZC7xaGtk2bm+PFC/ZM=;
+        b=qzW0q7LmG15G0497cwWm8Pe63pLHzncDsaNoxDuHtpN1KkCA1+F5vnU5rJuOw6UN+B
+         8q3xqe9SAx/waKMIDanNfW5KRVFMM621eKj8pmoZ8HceIhWRJRxDovaJHicpvxr8m4Eh
+         qh8p1o/JofTB9E6WXQD9PRfx2JQqX2n19QsJx+Kp4CXhtL25+QVQJ8kSHMpvZdJcvc2o
+         QPWRw2oaeS3gsm8/SjMAlJ2FeV1VR8mH1sUB15Z7G2QjrDfl/+nYflxCTQgjrvqjC1Bz
+         rv0R7wGJw6vNH4ZYod7Ioc0Z4rb36Lt2p0Z18NXZlgcYfVFy4lh83IdGfHX3zzY9i34R
+         w66g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623902; x=1798228702;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g4fqr/i7LLxpN7sNTrujJf4C9ZC7xaGtk2bm+PFC/ZM=;
+        b=vYQNj65gIE/Akx2poJfRtkU1NsqnTq8XHhg6fTB4AxLQ+OPV7hhxL6/cFWwIx8ZdgS
+         44Ct18x1BLVh14PKANstk7OlcadnzurLiaDWdoo9BL21iocTDQvzfunGBspXny/9zmMN
+         nkS/pwAM3QaF0T9Vl14k672kGQNEy/p13uTnn30YPID3rmjDgCqEJ7GiKhVnoeeUQ5mS
+         ERY8BjaATAj7hnQZzxlNov+Dbo3jxQe/O0qBnkwqiqxlkf9XiZyWxjdFeUhTu7SV3xCt
+         ehk7yx8cZpHTka+KzNBIxnzDl6DfUQBeC38/BBmXB7WOdtjIMUwqR01QHgAdxVLHZS9H
+         DSGg==
+X-Forwarded-Encrypted: i=1; AL+hErFZRX2xUVVnL2e4ZYwV6v4d3uT3kXtoFF4AOc0mh8XMVSj9jPH5jrtw5XE1dGfYrpXD5dt5VofJbYwXt1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwPCTNe0IvkcZjZO0bZxliQRELh+uzAX4jxVduscYpWkehaKOy
+	zDaXrtz7rBnsI0fAYgFX1eLk+/c2HDBi8jnZkAxKynRyJ+CWL6aQib3A3q+GcwHWhOs2m5MN+1O
+	q8MWv3+pE/AWHAlWaGliF0taCpanWJzA/FDcRUIf4jwTMZPND4dKA1nN1l611KPgIgzLUMRk9ru
+	gYMqDmLUaSAzteoJMmP4DUYZN94hWRn2AdH7dBMABy
+X-Gm-Gg: AZFdTZebn/oR9GpWD93o2BKelgx2lF76I8rIHGFAiaR22NgzGu+qVYj+VaMCFV7KxS6
+	z8yrkMFGtjeJvV75Rsw/x40WvT8Dx/oQ84rfNpuO9vJwZZbhK58529lGDBarXGT6AKkN1b0lmjt
+	6054TSPUq5lG2zveIFVP8p5NTOVOQx6++BimcQo9yiQpbmsbjzebm/ghHKkWiK0ssSPLfQh6zWf
+	64LTuGDtrv4WGTbBLwEYRGfbr6RZfzT4rTfvFGy1GLORYnY0+t2CbDA2G9Hh7JkbjgnKc45ApjI
+	THHrbnThQaNee2QH/UU+udxv3Tz6zGU=
+X-Received: by 2002:a17:902:e74c:b0:2e5:457d:6c20 with SMTP id d9443c01a7336-2f5808ac169mr6234685ad.23.1797623902187;
+        Fri, 18 Dec 2026 11:58:22 -0800 (PST)
+X-Received: by 2002:a17:902:e74c:b0:2e5:457d:6c20 with SMTP id
+ d9443c01a7336-2f5808ac169mr6234555ad.23.1797623901710; Fri, 18 Dec 2026
+ 11:58:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,119 +126,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-perf-nova-pt-prepare-v1-1-9802a38b1cc1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAF2QJWsC/zWMwQqDMBBEf0X23KUmB6v9ldLDJllrCo1hE0UQ/
- 92kpbd5w8zbIbF4TnBvdhBeffJzKKAuDdiJwovRu8KgW90prXqMLCOGeSWMGaNwJGG8GTU4arn
- r3QDlWvrRb1/t4/njtJg321xddWEoMRqhYKdaOfmgLClf/wEDbxmO4wRFdA6/oQAAAA==
-X-Change-ID: 20261218-perf-nova-pt-prepare-7b19da0e68d9
-To: Danilo Krummrich <dakr@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Gary Guo <gary@garyguo.net>, 
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797623906; l=3956;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=gOtwaqyi1BvbyyoKi0ykiVOR7z/++vJkX/1TOaNJoBA=;
- b=F7J2AOv9ueu7TI09Wa/arobnwKS5tnnN3ss3tyCyvNx7+PvuwoZXktOQeSTemzU5XF6kBC3eT
- gVVrKClJnpODW8yUTZ+9Q0doNBrKvSHFcUbAaST0Pp0bNOB1zD/l0GX
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261216042525.65520-1-seanjc@google.com>
+In-Reply-To: <20261216042525.65520-1-seanjc@google.com>
+From: Paolo Bonzini <pbonzini@redhat.com>
+Date: Fri, 18 Dec 2026 20:58:10 +0100
+X-Gm-Features: Aa3M54psHhTI_Ze4R2Jdgmx2YAE04e8hOajgVLPngBIifg5Q3rbd9u4Sx7WzsFI
+Message-ID: <CABgObfbOgd3=MtbBFsXv4uhnr-Nv6SU2+nOGzDDEOPp3BOjzzQ@mail.gmail.com>
+Subject: Re: [GIT PULL] KVM: x86: Pull requests for 7.5
+To: Sean Christopherson <seanjc@google.com>, Maxim Levitsky <mlevitsk@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@google.=
+com> wrote:
+> Nothing too notable this cycle, just lots and lots of fixes.  There are a=
+ few
+> conflicts, but nothing major.  Details in each pull request.
 
-Preparing a mapping walks the page directory hierarchy for each
-virtual page. Each walk takes the PRAMIN lock and reads the directory
-entries, even when the previous page used the same path.
+Pulled all now, thanks.
 
-All PTEs in a leaf table share the same directory entries. Prepare
-the path for the first page in the range and advance to the next
-leaf boundary after each call. This also covers ranges that start
-partway through a table.
+The only thing that I'd like to have on top is the async page fault
+fix; Sashiko reported an ominous-sounding issue on AMD, which is
+certainly worth seeing if it can be fixed, but VMX has always done the
+same thing. It requires an asynchronous page fault vmexit, tracing
+enabled, and a page fault while perf gathers the userspace stack; and
+considering it's not 100% a regression, I'd rather do it in the new
+year.
 
-For the 16 KiB block in the BAR1 self-test, mapping within one leaf
-reduces calls to ensure_single_pte_path() from four to one (75%).
-For a 2 MiB mapping aligned to a leaf boundary, the count drops from
-512 to one (99.8%). Missing directories still trigger retries within
-each call.
+There is also Maxim's APICv fix which is -rc material. Again, Sashiko
+could not keep its mouth shut about something that sounded bad, but it
+can only cause a killable spin in vcpu_block() for
+KVM_MP_STATE_INIT_RECEIVED; the VM works correctly, it just doesn't go
+to sleep, and the same spin can already happen anyway in other ways.
+I'll rebase the series, fix a couple minimal bisection issues, and
+send it out; l don't know if next week or when - I'll be out until Jan
+6.
 
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-I built nova-core with and without CONFIG_NOVA_CORE_SELFTESTS and
-compared the old and new traversal loops in a standalone Rust test.
-I haven't tested this on hardware.
-
-OpenAI Codex assisted with coding and testing.
----
- drivers/gpu/nova-core/mm/pagetable/map.rs | 17 ++++++++++-------
- drivers/gpu/nova-core/mm/vmm.rs           |  4 ++--
- 2 files changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/gpu/nova-core/mm/pagetable/map.rs b/drivers/gpu/nova-core/mm/pagetable/map.rs
-index 3a2a96ab40b8cb..b3a1ad2f310b7a 100644
---- a/drivers/gpu/nova-core/mm/pagetable/map.rs
-+++ b/drivers/gpu/nova-core/mm/pagetable/map.rs
-@@ -160,8 +160,7 @@ fn ensure_single_pte_path(
- 
-     /// Prepare page table resources for mapping `num_pages` pages starting at `vfn_start`.
-     ///
--    /// Reserves capacity in `page_table_allocs`, then walks the hierarchy
--    /// per-VFN to prepare pages for all missing PDEs.
-+    /// Reserves capacity in `page_table_allocs`, then prepares pages for missing PDEs.
-     pub(super) fn prepare_map(
-         &self,
-         mm: &GpuMm<'_>,
-@@ -175,11 +174,15 @@ pub(super) fn prepare_map(
-         let pt_upper_bound = M::pt_pages_upper_bound(num_pages);
-         page_table_allocs.reserve(pt_upper_bound, GFP_KERNEL)?;
- 
--        // Walk the hierarchy per-VFN to prepare pages for all missing PDEs.
--        for i in 0..num_pages {
--            let i_u64: u64 = i.into_safe_cast();
--            let vfn = Vfn::new(vfn_start.raw() + i_u64);
--            self.ensure_single_pte_path(mm, vfn, pt_pages)?;
-+        // All PTEs in a leaf table share the same PDEs. Walk once per table,
-+        // accounting for a range that starts partway through the first one.
-+        let entries: u64 = M::entries_per_page(M::PTE_LEVEL).into_safe_cast();
-+        let num_pages: u64 = num_pages.into_safe_cast();
-+        let mut vfn = vfn_start.raw();
-+        let end = vfn + num_pages;
-+        while vfn < end {
-+            self.ensure_single_pte_path(mm, Vfn::new(vfn), pt_pages)?;
-+            vfn += entries - vfn % entries;
-         }
-         Ok(())
-     }
-diff --git a/drivers/gpu/nova-core/mm/vmm.rs b/drivers/gpu/nova-core/mm/vmm.rs
-index 16f4ee54f3a357..2bedc7173ad8fd 100644
---- a/drivers/gpu/nova-core/mm/vmm.rs
-+++ b/drivers/gpu/nova-core/mm/vmm.rs
-@@ -214,8 +214,8 @@ pub(super) fn read_mapping(&self, mm: &GpuMm<'_>, vfn: Vfn) -> Result<Option<Pfn
- 
-     /// Prepare resources for mapping `num_pages` pages.
-     ///
--    /// Allocates a contiguous VA range, then walks the hierarchy per-VFN to prepare pages
--    /// for all missing PDEs. Returns a [`PreparedMapping`] with the VA allocation.
-+    /// Allocates a contiguous VA range, then prepares the page tables covering it.
-+    /// Returns a [`PreparedMapping`] with the VA allocation.
-     ///
-     /// If `va_range` is not `None`, the VA range is constrained to the given range. Safe
-     /// to call outside the fence signalling critical path.
-
----
-base-commit: 4c6c8016103647fb3e65f99e79c089ada317940a
-change-id: 20261218-perf-nova-pt-prepare-7b19da0e68d9
-
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
-
-
+Paolo
