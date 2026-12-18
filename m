@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587233;
-	b=CvbIRfu/MWnn594XHgWjLAScPIboYMcbFHFYDStxAW+KVsWxXaMt5H8Wu88cOWXA8QuR
-	 OU9xDz4L2DL8BPi0xFWlzaeOe6Jt880n5NmVe43OgSMylOJua47LgtA62K3QO0RBmSo2d
-	 h645KSUXPOg0Od9B5/6yivBruWLzQgSVS5TynqG7Jlzr03wt86NPZtOb6LNBG208aBIeh
-	 ogSO7TE0JgnKkcklJ2Izg0eqjSyYTjor2JKe+bqf8MQBAe22X0avvvm7RqotxMlqdIahr
-	 4mVgjnYsgRY/oXKZiKprAPtOheCjw1fTdXipiHdNQq5X8BHvLm1HPXQ0x6rmPoFqYcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587233;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=eYnmlXnA5kKEFeIFmVoH47ygO6zDS2Tkazizem0DxGw=;
-	b=QtXufMtH2COSSjVBlAEwibVbY9wFguRKBuEGA8GUbe+vdeRChbIQYcAGVYjoOaaYP0g7
-	 lolq9QkF3A2d5ngHIoDLFNRJcg0Mk22cXJJhf+MbQoSsqflQ2GvTo3lI5pK+KvtL8lU8U
-	 HzvvYZTfK5HbyAZ1M9KwuAkoY6OXt7JQ6XlJbdZHuv3xXsWxiiVlVbng2Dbtk4vyiiMSc
-	 MX/BGyQ9XWaSVVOyHsw+IFuEWOw2nY5mY7ttqb+PokYhLX4WpkYGV411mq+Uj8Wltc6A8
-	 FBJRf+dlNl389gNifUrRVC8vjChAfhAVFiZqRnXFPvq/DeiXGxh9g2pxU9erU68ndgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FOJA5raI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797587239;
+	b=HFOEroD4Z3rEmVe02Ip0fZx6DslrtnoNKpRjHpLXhj3Oon09yJioaxdWEz4Ipg6JtxVj
+	 TJQT+XcpV1GD9hUhz3LkoSmtF3QFdLnZI9K2g7yylch2ZVtDYswpnVvBSFz9ucvmfwlaj
+	 k9SVfg6VIfCRfSKdqeugAKOV+Ai7FbEB/sB43WcKpnngZ+/EEJSYLX9H9/cF1JMD5GmfM
+	 dx+IL7PuJFIyEl5f8mOq6r+y5AAxsxMq2T7OE0WC+Zq7cRJLX1JCzFm/A7si4NUdLMz0a
+	 eG0B/vIIILAKPLeUaWJrCPnQXLEGsdqxmDwQ5FsVZDwGhEgc9NcqFsSG63E02dnWPmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587239;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
+	b=wiB6/dP4X0histEC2g9xxfwNJS5OJaqqwLZPo6HEFSc9kir4BSclrIxh5E+xyKpThyUl
+	 JmYhI738bEnxpjXVsALhbN1Q3LkilAwkFatfRexALUSV/2MQn5owZ4rnh5ciuOSPLt4cN
+	 Mgn+OWmwCkZu3ikAFX+T5dY8/UYV3AthF+H/51pDNk+KxawMrKc5K5QhkPx0f9eBtAWbU
+	 qW/aAUTESJzpIqJA2JO+4EbLveZoP+s9vjzbk2O5Hgh4Z1sIYIkyB2Qi+uRy6P/G5Bpdd
+	 RtvF3omphyFll07bIm0vmwUQtzG6OGxkq3OhdVq/WSfdvX8/9xECxSSPlh1Vm6BN4Ig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmf8sqsF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9821A606A32D;
+	Fri, 18 Dec 2026 09:47:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xmf8sqsF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797587239;
+	b=qzx6G+y8wYTqZJdeBaqPSD4/0JyZCcmiM/+CvR7RHS6PpbyePHA/LJicRVtFKbSs1KQi
+	 9K6Ez9PL2NO5aoFk/b229HPe5tbOfTIBk0HYZmAvX6JWS654dNGHxArgQzKblIFLgfZMS
+	 mkOoAy+x0a9zcYsuen/y40B5Lm1mlbt/TLVRdQ6fRRbn9jem1KnYA8G+oBD6a71ol7YPh
+	 feJp0LGdFpcynnjcv2ruI1ngXqRngeA321N2V2odJNYd7B+mieglKWvmX6siUzt1bdlNe
+	 u8CRaieqRWRlQu9GsGyi0gRB2mRw/L0MZEDGQzCQQQ+w9CKhoNGIrVcE1tWaZa/x3mQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797587239;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
+	b=FLqr6fzarP4YZJCf8czEI1fsE0DsBOhokZ743MqBIpZXqvGC7dQTbms8XPyZzn9UlHrd
+	 awL3SGdqBnoSW2lEa0jr7fils67Py+owFVYMFSM30mPJpeYCCgNlIJFgFXAe2un4eS3zo
+	 nxHhDxSDJ52CcTPie+MbLKqAaTRACJf9r+YEMKnQkHqDtvKv4HR1axP5fKdwO6dciHdgb
+	 bmsq5dIfPQXke+eHJG4DtPg3ixFQnpRWOrGes99PHoZgEdR3N9iK9hKkghWs1jfL/RNJn
+	 sdU4Jl5pZDl6nymMe1K0FtAVTi4Ihzpp3B7M7dndHhAq9U1aEcG4vNX7XH8bk04ps0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D4F606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D4F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FOJA5raI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797587231;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=eYnmlXnA5kKEFeIFmVoH47ygO6zDS2Tkazizem0DxGw=;
-	b=FOJA5raIR0mvVQO65UF9JFldWfIBh2JrZsgTU83D8jZoKMc+onRcxQdNymk93D5hs0RaA9
-	rXmPCwftm5vS0pEWyjZlSvosliOgy0jlIhY8jE3LWUEWR5CMvvXh58jQLP+lMzX9iKIKsq
-	eOG5tZXJnnKr5p1+Nm8jsab2RiHCk/w=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-16-DM4uv2THNEGbHXqXMXQi0w-1; Fri,
- 18 Dec 2026 09:47:07 +0000
-X-MC-Unique: DM4uv2THNEGbHXqXMXQi0w-1
-X-Mimecast-MFC-AGG-ID: DM4uv2THNEGbHXqXMXQi0w_1797587225
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 31A3019560A6;
-	Fri, 18 Dec 2026 09:47:04 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 0C2951800286;
-	Fri, 18 Dec 2026 09:47:01 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Fri, 18 Dec 2026 10:47:03 +0100 (CET)
-Date: Fri, 18 Dec 2026 10:47:00 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Wei-chung Hsu <weihsu@google.com>
-Cc: Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kees@kernel.org, arnd@kernel.org
-Subject: Re: [PATCH] ARM: ptrace: return -ENOSYS for user-issued syscall(-1)
- when traced
-Message-ID: <ayUA7nQZov12PfXn@redhat.com>
-References: <20261209223459.3959288-1-weihsu@google.com>
- <CAAaw+0XPrRagpm0uHx=Lo5hL9VK6kYpnyt=-3_BDeXvLe5jJDQ@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 88CB71F000D9;
+	Fri, 18 Dec 2026 09:47:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587239;
+	bh=H2bcygSgI978j/S/+J7CPRqIWgXndGiqE1ZRfLjIycs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Xmf8sqsFRdaCGAn2DiXPdgZoWDBfXFOKP9P87IEeAlWNTBtftm7PjdOjtrPHfpoqC
+	 UZoTXRhG4XFjyyKnnW14YCdbwh8F7m9nlIziCXlDbqpt7LRNCJwIIg+R2nkK5dy8oo
+	 Gakk7NvFG4QgBWQ3SgcBBHz1jxLP6eV1emBYglpoD9gmggvP4ZAZqI5naGfrRqvKS5
+	 MNCsin85sYNU9bULdynn/TzpTeRjzd13aZdgUiEniXKtdX0Samp6l7IEkVkniaDr7M
+	 S3NZY4VpVPjzpCXPx43+R+8z77sAIsow/UedamrxJRlNkeKhV44t9AbGIzkWsFREu1
+	 J85X4JgT1cSYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05145537D1;
+	Fri, 18 Dec 2026 09:47:18 +0000 (UTC)
+From: Kristian via B4 Relay <devnull+kristianism.pm.me@kernel.org>
+Date: Fri, 18 Dec 2026 17:47:17 +0800
+Subject: [PATCH] platform/x86: lenovo-wmi-hotkey-utilities: Add quirk for
+ 83AY mic-mute LED
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,24 +83,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAaw+0XPrRagpm0uHx=Lo5hL9VK6kYpnyt=-3_BDeXvLe5jJDQ@mail.gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-yoga-13irp8-micmute-led-v1-1-e1994feb72f2@pm.me>
+X-B4-Tracking: v=1; b=H4sIACUBJWsC/yXMTQqDMBBA4avIrDvQiShTryJdpMlop9QfEi2Ke
+ HejXX6L9zaIElQiVNkGQX4adegT6JaBe9u+FVSfDOZuSjLEuA6tRco1jIydum6eBL/ikRz7gos
+ HebaQ6jFIo8t1rp9/x/n1ETedO9j3A77lqIF7AAAA
+X-Change-ID: 20261218-yoga-13irp8-micmute-led-1c8d58591d8a
+To: Jackie Dong <xy-jackie@139.com>
+Cc: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797587237; l=4799;
+ i=kristianism@pm.me; s=default; h=from:subject:message-id;
+ bh=xh1mJgfmeX1YnldoO+8BqtzKHAsqtkk5tWL9Wz+rJHU=;
+ b=1SxPPKIXJTQAAvLihhN95/3ybZPaSgiEyB804nOEt2jHxgQQV4QQYjNUkM41kFl9nqc+JLQT1
+ yUb8XeAxckCCVbjk/dYga0Raw+yhn7Z5Sd9f33YqJzquREJC69quPtS
+X-Developer-Key: i=kristianism@pm.me; a=ed25519;
+ pk=oREU8V9BgqmHD83SZ3Lr1E/NVgJpglUX5IWjxIkgBjo=
+X-Endpoint-Received: by B4 Relay for kristianism@pm.me/default with
+ auth_id=1922
+X-Original-From: Kristian <kristianism@pm.me>
+Reply-To: kristianism@pm.me
+Content-Transfer-Encoding: 7bit
 
-On 12/17, Wei-chung Hsu wrote:
->
-> Hi Russell, Oleg, Kees, Arnd,
->
-> Gentle ping on this patch (+Cc Kees and Arnd since they were missed on
-> the original send):
+From: Kristian <kristianism@pm.me>
 
-Hi Wei-chung,
+The Lenovo Yoga Slim 7 Carbon 13IRP8 (DMI product name 83AY) has a
+microphone mute LED controlled through the Lenovo Utility Data WMI
+SET_FEATURE command. The ACPI WMSK method implements SET_FEATURE ids
+1 and 2 as SGOV(0x09070015, 0) and SGOV(0x09070015, 1), which drive
+PCH GPIO line 661 (pin IMGCLKOUT_2, active low).
 
-Sorry, but I can't review this patch (although it look good to me)
+However, the firmware's GET_SUPPORT response for the mic-mute LED
+version query (20) is 0, so the driver treats the LED as unsupported
+and does not register platform::micmute. Toggling the GPIO directly
+confirms that it drives the mic-mute LED.
 
-This low-level change is arm-specific, and unfortunately I know absolutely
-nothing about arm. I leave this to arm maintainers.
+Add a DMI quirk for 83AY to register the mic-mute LED despite the
+zero version response. The existing SET_FEATURE path then lets the
+audio-micmute LED trigger control the hardware.
 
-Oleg.
+Signed-off-by: Kristian <kristianism@pm.me>
+---
+Add a DMI quirk for the Lenovo Yoga Slim 7 Carbon 13IRP8 (83AY) so the
+mic-mute LED is registered even though the firmware returns 0 from the
+mic-mute LED version GET_SUPPORT query.
+
+Testing notes:
+- Verified on Lenovo Yoga Slim 7 Carbon 13IRP8, BIOS LDCN22WW,
+  Linux 7.0.0-44-generic.
+- The LED is on PCH GPIO 661 (pin IMGCLKOUT_2). Exporting gpio661 and
+  writing 0 lit the LED; writing 1 turned it off. The pin was restored
+  to value 1.
+- PipeWire source mute toggles ALSA numid 42 (Dmic0 Capture Switch),
+  which /sys/class/sound/ctl-led/mic/card0/list binds to the
+  audio-micmute trigger.
+- The patched module path was not executed in-kernel because Secure
+  Boot lockdown rejects unsigned modules on this machine. The change
+  was compile-tested against the running 7.0 headers and passes
+  checkpatch.
+---
+ drivers/platform/x86/lenovo/wmi-hotkey-utilities.c | 36 ++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
+index b3a2549..2967eb0 100644
+--- a/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
++++ b/drivers/platform/x86/lenovo/wmi-hotkey-utilities.c
+@@ -8,6 +8,7 @@
+ #include <linux/cleanup.h>
+ #include <linux/dev_printk.h>
+ #include <linux/device.h>
++#include <linux/dmi.h>
+ #include <linux/leds.h>
+ #include <linux/module.h>
+ #include <linux/wmi.h>
+@@ -42,9 +43,29 @@ enum hotkey_set_feature {
+ 
+ #define LSH_ACPI_LED_MAX 2
+ 
++/*
++ * Firmware on some Ideapad models implements the mic-mute LED through the
++ * WMI SET_FEATURE command, but returns 0 from GET_SUPPORT for the mic-mute
++ * LED version query.
++ */
++#define LSH_QUIRK_MICMUTE_LED	BIT(0)
++
++static const struct dmi_system_id lsh_wmi_dmi_quirks[] = {
++	{
++		/* Lenovo Yoga Slim 7 Carbon 13IRP8 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83AY"),
++		},
++		.driver_data = (void *)LSH_QUIRK_MICMUTE_LED,
++	},
++	{}
++};
++
+ struct lenovo_super_hotkey_wmi_private {
+ 	struct led_classdev cdev[LSH_ACPI_LED_MAX];
+ 	struct wmi_device *led_wdev;
++	unsigned long quirks;
+ };
+ 
+ enum mute_led_type {
+@@ -102,6 +123,7 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
+ 	struct acpi_buffer input;
+ 	int led_version, err = 0;
+ 	unsigned int wmiarg;
++	bool force_micmute_led;
+ 	acpi_status status;
+ 
+ 	switch (led_type) {
+@@ -131,13 +153,16 @@ static int lenovo_super_hotkey_wmi_led_init(enum mute_led_type led_type, struct
+ 	 * Output parameters define: 0 means mute LED is not supported, Non-zero means
+ 	 * mute LED can be supported.
+ 	 */
+-	if (led_version == 0)
+-		return 0;
++	force_micmute_led = led_type == MIC_MUTE && led_version == 0 &&
++			    (wpriv->quirks & LSH_QUIRK_MICMUTE_LED);
+ 
++	if (led_version == 0 && !force_micmute_led)
++		return 0;
+ 
+ 	switch (led_type) {
+ 	case MIC_MUTE:
+-		if (led_version != WMI_LUD_SUPPORT_MICMUTE_LED_VER) {
++		if (led_version != WMI_LUD_SUPPORT_MICMUTE_LED_VER &&
++		    !force_micmute_led) {
+ 			pr_warn("The MIC_MUTE LED of this device isn't supported.\n");
+ 			return 0;
+ 		}
+@@ -190,11 +215,16 @@ static int lenovo_super_hotkey_wmi_leds_setup(struct device *dev)
+ static int lenovo_super_hotkey_wmi_probe(struct wmi_device *wdev, const void *context)
+ {
+ 	struct lenovo_super_hotkey_wmi_private *wpriv;
++	const struct dmi_system_id *dmi_id;
+ 
+ 	wpriv = devm_kzalloc_obj(&wdev->dev, *wpriv);
+ 	if (!wpriv)
+ 		return -ENOMEM;
+ 
++	dmi_id = dmi_first_match(lsh_wmi_dmi_quirks);
++	if (dmi_id)
++		wpriv->quirks = (unsigned long)dmi_id->driver_data;
++
+ 	dev_set_drvdata(&wdev->dev, wpriv);
+ 	wpriv->led_wdev = wdev;
+ 	return lenovo_super_hotkey_wmi_leds_setup(&wdev->dev);
+
+---
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-yoga-13irp8-micmute-led-1c8d58591d8a
+
+Best regards,
+--  
+Kristian <kristianism@pm.me>
+
 
