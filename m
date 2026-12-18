@@ -1,94 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797589026;
-	b=2vZG9iLgsZVgxGH24PLwGO+qXukEsFvasw7LPAOInshCJWsym7kpN+IoE+8lUsvY6Qw1
-	 LZjTKJdg+K2W9FpAeP8pZEV8fWTjnnJzjnAFBOPV+xepDXQ5jJEAwQRT2bxHZDGwMsndA
-	 St2W/DbLwyNjWfSe4RCtdKqRxzxkLJ+p3Xgd+jGbkgZExDnvEhhEwotjRRuUDX1QWLq2p
-	 PSi1k2kzK0p7KUWzn+v/86LS8ClE0zRx7dUoOcxtLqHYvo23DChjFjhC5djBaKIrOGrCK
-	 tea/N66/a9VBX3ZJ+FRerd1hEJRvTjCi32ycG6is3KRhF7BXayXQ28yuebeFjSmdlig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=Yj0JGdJdNbSf/iOV6DjNflV9E1BJd5ty3E1HCl6OciF1G7qZQh63Sgnyl60Cd28UMkWe
+	 nvemA2iJQHdZSC8mHjUv2kignn4Shb9GCm820Lgu+P9583zJ7SH5QfRKPo0GRtGORIENx
+	 xf74GaniCfOAWnR9AOEXMk1HCMNSvGfqwih7wcZhNmvkkvyytZZUm/5T41uGae8/Ji1Jl
+	 XRKh8nKwm9Vfq6srBcCEfkTvuczJ+9xiFiDWS8Nv7DQZQS9xXF5sQkvvCSfScMYtnxMlE
+	 vpAeMyibW1I1w+xdlVsHzStgxvK4lxxiXdBS0mv6R5ONjxvdaxUTj3OxC9LUlGMNHxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589026;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=G9sfEY14W8hFq6MpkYQwiN0LHoLMIyBOMmkkTtf3CjA=;
-	b=PpIu08ns3L5yjzEp4VzABILVVfi0GubJmc0oM5M40PdgdfIVHlV+kK0vubO1sm6acKZ4
-	 kWn8/t3Hr4sb1XvNPIuKDM54bp8GdvjVqAT1nvQZRI1Zpnc5/gRGAcx5xJ+gUGREfX/uq
-	 GgwQqV9KHadWZNhBpWbMydtCzdy9UBXtlGLdW9HwVOSUbwft4RD4bKxHH6wInouyz5DgF
-	 b2Mq1N6TmjECXNmO3qnUBik7i4Knk14vXr3PvkcEgi7L66SmpeMh8W6RZJnebmLYgh72a
-	 JEnbHm6k6WhCIQlC2kI/GNenWWzvIYvSFI7sdUkTSFNuYMs2CPSt6xZ3EtCaKqAEIfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hKXHrVAf;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	b=P1Mq7BBWv41lWHTKr7CwZnzvV0DlbEPa67oKtNCfPYqO2+yHLXDAtva57J0cCE4S7l3/
+	 ujYW1OcUs7cwUuVt5zv4uFMqIQEVV1wzYlW//yxpube8qRkBspMyjWxmwN8Z8S/P3pcNs
+	 IggHXEMLmL/FVwFxOgJeGwAzQ0IkbCHhldyDuDEN6DjPn/fqp/8HS2HTMsm8ouDMNhYFS
+	 hgvt9R8qdhCI1nMNtmQ6lSqxY7QidX4sBV5bjWQE1K/0ScW0pWfsqXfjgBtDg+DzN0z+O
+	 LghrE4hqdFf1RVaJHNaPrOh2hJ2Okz9Oepb8R6DziZWdEGaLq6hNH+9b9CvyCyZlgAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF04A606A32F;
+	Fri, 18 Dec 2026 10:17:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3sDo1XA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797589026;
+	b=cnkck5b5L2aPPLRqC+S9547THAim0bj1YS6CuZKw1zy6H0z+gXSL1ci70qDHSYikhkcP
+	 teEo5BV+I3rDziIpjM9pL3/Vwmka8kyA66Gooaju0z79IeVMevUg+j5wTUR+Xh5rXbqQU
+	 8CVR7TvxKyYqSxgKVfc3q+Lc7RxavhNWfnSywFZteMJ1zky16Fp/g49Fx7IVVhnkVWTMG
+	 qEcX+JpcqnGxA53vu0MmSvvB7H5eqZS6+/RgH+RSOdiS9c70eLXjECTSHkHwULqMHUhxo
+	 NCYF9EOn18MF+oRF1NQUNem5x4v7RN3DpMvM0eRoH+DkqmDmtTzgrpkPIpusQ9vbvgw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797589026;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	b=EIsGXvqTQMwRACvCexWJYC0/JNwHE7phKo8KDShrhR+bwKYqnw6sM4C5AI8Chnh5bKGs
+	 OOhbmVLsYYr9utO+Y6epqRK7XzIDslhu1cjXNxLnxoaOM2vOBVWFwzkK6TvmvJJQFi5C7
+	 Zh0KWKYKCzlPbzbOEuPKjt4wSUpovwXJExghzet9Oxk5Dt7um7KcJ7T7NR9tjsW2ra0KR
+	 GS7f3WxLpem5DxS8nh/QLOCkgyrymD6oIWtPXCHhuu5fQ76Rdlpcp4QXnWwYKJqtEYLB9
+	 QaxMSKw0mCjmeJOTu83l6b4UOmOKxsr0dTEXv7Sz9Cq1bFZEJgtyYQrSAfgdgw5wgHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E08A606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E08A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=hKXHrVAf
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-389abda70cbso2527409eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:17:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797589025; x=1798193825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G9sfEY14W8hFq6MpkYQwiN0LHoLMIyBOMmkkTtf3CjA=;
-        b=hKXHrVAfxh9Rwb3Jm1jlE5mHTDc613KXfxcqdDZFJLUVTD3N0x38HgBKfLa5FJ+7Cp
-         qE6GW+OzalQZACqFMeMJzpi2Cq6tWGLTp67Wd/pHToxeAU5/VRHAj6N9/tf3h271JKaY
-         fFdRkSfOSzY97GCe+kZf87kEOrKhx+JNmsYIg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589025; x=1798193825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G9sfEY14W8hFq6MpkYQwiN0LHoLMIyBOMmkkTtf3CjA=;
-        b=QlylVLeAr7aJJ7twMcFjrBlFISU8CTxBGmdhkEtivgsBRkq6z8FNpxs6zwcnymgMsK
-         9EvmB9PCI7YicvCY/lvGA20eavuHyeKTzZwNFxq1l6XZCQDcD1htb0+1ImxH+NFfeW/2
-         JC16oE7NrmJcuKMAONx2MtMMB6mvJhPnVJ2iQ+hgBSt2M3uU26d1UmjlxbZxCsxKOSqr
-         ZVPXV8Vuzit1koqoXj9ZsTgV5Zw/z2t7VPbCIsVFNOjiQshM0H7Rt5cdvVEiHUE2RFoj
-         tq8YzQ9TPGHlxnA5BzKfZuD6K83Fva0z4IRSERX430t3wsTycfiMgFAkD31QNeGwRlnz
-         5xXw==
-X-Forwarded-Encrypted: i=1; AL+hErFgvQYDawxbmTBFFm9IHgOsK1SZnXQB334Wrybci70l3e5K52LNwFUS89ERxidh/6DDd4ULhTrJlzSsVBA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqUClZv3SHz+F2ptcxILfseCZ+RmUzFbyzUImNkoovORlAKDJJ
-	CC/lwWAyZqm3Pt0jvc0cYd779Oes+mgtcwdgKEW5JB+Nj7oiiXHHxLTzN7nvjHAdUvwMx9h5sM5
-	zpq0BrQ==
-X-Gm-Gg: AZFdTZeI9OllSgDKfslQPW+q0QO8PaI8wUQvVC+0/vbkhxsyriPCgnT50pa9jT9IZZC
-	gAjF14OgZ3vC7toqAAwdGS4uylE7a8LN9AcivUDAiRfT+5jVjg507qJCK/MdRVc7eSvQsECTn1L
-	2QkfAcokoFuZKtS+8WlGAc+bOGN9WjOIfaEt0MOKlwgOYGgD5slajoCzWs6JuDJULxDO7iZvek+
-	URHUdyt0Z+SzeCxuxpPz1uH4eCKu0asjamDvXlEAUli1SKY8Nsms4cs1U1/oz3NBw/3W1hPjnzq
-	OSJXvH1qZmiOAfNWZj6ReT8Vn7q0rt452QN+gwK3szGPyfV8z+/k2D3SWHUrs4rdnah9UfROnja
-	S9G67xTtCgcezqA46qLMYjW1JQV1mxqbTtFDGyPR07tkkRz0CruE3k61ELATWeIkCKbNLqO5Imd
-	zcWnkqdOl7WtWlNQ925XJz9+/eFbamsb4h7r2AaBvMIkVfKEZF4E2bCPoq8hsL5bzGmj/Ffa23P
-	dbObv5bodE8LjyfEeqghddelG8FZ1DYoMHo1XAmv294dSfN6N5rNEXzmMbDNR7dnm/1KSUmbhas
-	rNTFMXWIJD+yh/WUBg5PA1HZ8p86g9dbb03Lh7Rmnh3yROB45iVPdAKvJfAU+luuiJWnywqiHTn
-	943wfq3a0xQzlxjIVGrZ/3w==
-X-Received: by 2002:a05:7300:748e:b0:389:d450:8e4d with SMTP id 5a478bee46e88-38a84d4fec7mr2033489eec.7.1797589024819;
-        Fri, 18 Dec 2026 02:17:04 -0800 (PST)
-Received: from localhost (224.57.158.34.bc.googleusercontent.com. [34.158.57.224])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a419cb30dsm27120165eec.5.2026.12.18.02.17.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:17:04 -0800 (PST)
-From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	shivakumarmar@chromium.org,
-	shivakumarmar@google.com,
-	stable@vger.kernel.org
-Subject: [PATCH v1 1/1] usb: core: sysfs: reject root hub removal before unconfiguring
-Date: Fri, 18 Dec 2026 10:16:41 +0000
-Message-ID: <20261218101641.3284611-1-shivakumarmar@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	by smtp.kernel.org (Postfix) with ESMTPS id CF4D51F000DC;
+	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589026;
+	bh=SWiNfZPE3XL9iqsSc6ZGEuB1QLLFxYP7TrHF+EDSZfA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Y3sDo1XAMuYvYE9Rw2569QSwDJ7QDuFD5OOx3MhSYMu00e8vYsltpqMl6lIJKhaJQ
+	 YbA/F0HVTkVnqi/B34Y6WTC66+VmMRg+Te+DFZNGAXwLL4P7RdUoSzFHviSfmv4Eql
+	 o2NXkfPwbUe0bHSGG7n+QMraGUFSnLitPEORXNNpiMNZLSSTGJmprBEq9kYJ+PmKBW
+	 GkGDrmLt86oXwrwkBRcByxK2eHz7UL6YKX09XcUliMhmFnKkM6HeRbTNVX2Hs63XLh
+	 zVLF+6+ZTfSrwwkhDpiXYm+XvM2Ea66UAq4q4K7lifP9ppkTZMJjKyqYvx6bsbGxgP
+	 lRMseBkBkKzGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 58A3355210;
+	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
+From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:18:09 +0100
+Subject: [PATCH 1/2] platform: Move platform_profile out of drivers/acpi
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,50 +82,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-platform-profile-generic-v1-1-5740bee32e4c@yahoo.com>
+References: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
+In-Reply-To: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Len Brown <lenb@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
+ Mario Limonciello <superm1@kernel.org>, Janne Grunau <j@jannau.net>, 
+ linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589088; l=4732;
+ i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
+ bh=fdHsxSrLysgohf6STFQC3sFRjlo6MVz6klNjqhtI0fI=;
+ b=axp8CdYnzYRb5N3bktafjJg9Vuy82mWLncWxi4qhJ4DnGZURZnjWKOJKXnQhpD1MAiWNuYxRb
+ kw16V9AZ7MiBW/vOL/r+U4jj29vMXaXXE79xu/nYcq2y6TLkWJx8zCo
+X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
+ pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
+X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
+ auth_id=147
+X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Reply-To: serdeliuk@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-Writing to the "remove" sysfs attribute on a root hub is supposed to be
-rejected by usb_remove_device() with -EINVAL because root hubs cannot be
-removed. However, remove_store() calls usb_set_configuration(udev, -1)
-before calling usb_remove_device(udev).
+From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-As a result, writing to a root hub's "remove" attribute (for example,
-when userspace such as usbguard rejects a root hub after an -EINTR read
-error during suspend/resume) unconfigures the root hub, unbinds the hub
-driver, sets maxchild to 0, and disconnects all downstream devices on
-that bus before usb_remove_device() finally returns -EINVAL. Because the
-root hub remains authorized, subsequent re-authorization attempts are
-no-ops and the bus stays unusable until reboot.
+platform_profile is used by laptop drivers on every architecture, and
+apart from the legacy /sys/firmware/acpi/platform_profile file it does
+not use ACPI. Laptops that boot with a devicetree, like the Snapdragon
+based ones, cannot use it while it lives in drivers/acpi.
 
-Check is_root_hub(udev) before calling usb_set_configuration(udev, -1)
-so root-hub removal fails immediately with -EINVAL without altering its
-configuration.
+Move it to drivers/platform/, next to the platform drivers that use it,
+under the new symbol PLATFORM_PROFILE. ACPI_PLATFORM_PROFILE stays and
+selects it, so the drivers that select ACPI_PLATFORM_PROFILE need no
+change. PLATFORM_PROFILE still depends on ACPI, the next patch removes
+that. The file stays with the ACPI maintainers.
 
-Fixes: 253e05724f92 ("USB: add a "remove hardware" sysfs attribute")
-Cc: stable@vger.kernel.org
+drivers/platform/ links after drivers/cpufreq/, and amd-pstate registers
+a profile from a device_initcall when built in. Register the class from
+a subsys_initcall, so it is there before any user. acpi_init() is a
+subsys_initcall too and links first, so acpi_kobj is still set up in
+time.
 
-Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 ---
- drivers/usb/core/sysfs.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ MAINTAINERS                                   | 2 ++
+ drivers/acpi/Kconfig                          | 2 ++
+ drivers/acpi/Makefile                         | 1 -
+ drivers/platform/Kconfig                      | 4 ++++
+ drivers/platform/Makefile                     | 1 +
+ drivers/{acpi => platform}/platform_profile.c | 2 +-
+ 6 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-index d22dc78457d79..ebd9521794b78 100644
---- a/drivers/usb/core/sysfs.c
-+++ b/drivers/usb/core/sysfs.c
-@@ -763,8 +763,10 @@ static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
- 	int rc = 0;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c68108289c910b8ba1d336a1d8237a..84f9a49c74b6ee39f300444ace580b77b5779515 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -291,11 +291,13 @@ F:	arch/x86/pci/acpi.c
+ F:	drivers/acpi/
+ F:	drivers/pci/*/*acpi*
+ F:	drivers/pci/*acpi*
++F:	drivers/platform/platform_profile.c
+ F:	drivers/pnp/pnpacpi/
+ F:	include/acpi/
+ F:	include/linux/acpi.h
+ F:	include/linux/fwnode.h
+ F:	include/linux/fw_table.h
++F:	include/linux/platform_profile.h
+ F:	lib/fw_table.c
+ F:	rust/kernel/acpi.rs
+ F:	tools/power/acpi/
+diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+index fa3eb52b22cd84045ceb1e305d99b7e600d2ab2e..8423165b9cca1969c4765111c4576f8e0bc7e006 100644
+--- a/drivers/acpi/Kconfig
++++ b/drivers/acpi/Kconfig
+@@ -351,8 +351,10 @@ config ACPI_THERMAL
+ 	  To compile this driver as a module, choose M here:
+ 	  the module will be called thermal.
  
- 	usb_lock_device(udev);
--	if (udev->state != USB_STATE_NOTATTACHED) {
--
-+	if (is_root_hub(udev)) {
-+		/* Can't remove a root hub */
-+		rc = -EINVAL;
-+	} else if (udev->state != USB_STATE_NOTATTACHED) {
- 		/* To avoid races, first unconfigure and then remove */
- 		usb_set_configuration(udev, -1);
- 		rc = usb_remove_device(udev);
++# The platform_profile drivers select this, it pulls in the generic code
+ config ACPI_PLATFORM_PROFILE
+ 	tristate
++	select PLATFORM_PROFILE
+ 
+ config ACPI_CUSTOM_DSDT_FILE
+ 	string "Custom DSDT Table file to include"
+diff --git a/drivers/acpi/Makefile b/drivers/acpi/Makefile
+index 91584a3c1e0169483b24e8b3682cdb6fb6e791b5..4cf9500830b2f162f7f073a6a34e5d4ff55c6fc5 100644
+--- a/drivers/acpi/Makefile
++++ b/drivers/acpi/Makefile
+@@ -91,7 +91,6 @@ obj-$(CONFIG_ACPI_PROCESSOR)	+= processor.o
+ obj-$(CONFIG_ACPI)		+= container.o
+ obj-$(CONFIG_ACPI_THERMAL_LIB)	+= thermal_lib.o
+ obj-$(CONFIG_ACPI_THERMAL)	+= thermal.o
+-obj-$(CONFIG_ACPI_PLATFORM_PROFILE) 	+= platform_profile.o
+ obj-$(CONFIG_ACPI_NFIT)		+= nfit/
+ obj-$(CONFIG_ACPI_NHLT)		+= nhlt.o
+ obj-$(CONFIG_ACPI_NUMA)		+= numa/
+diff --git a/drivers/platform/Kconfig b/drivers/platform/Kconfig
+index 312788f249c950c1284b1d6beb3f1ac7a4c4bd54..b3c2ee948d24eec633a5847fdab9dab3bc0b6811 100644
+--- a/drivers/platform/Kconfig
++++ b/drivers/platform/Kconfig
+@@ -1,4 +1,8 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++config PLATFORM_PROFILE
++	tristate
++	depends on ACPI
++
+ source "drivers/platform/mips/Kconfig"
+ 
+ source "drivers/platform/loongarch/Kconfig"
+diff --git a/drivers/platform/Makefile b/drivers/platform/Makefile
+index fa322e7f8716561493aefcdbc344c9ab4a949e22..9327217400b74a7c3be334b4e637e878a427e8f3 100644
+--- a/drivers/platform/Makefile
++++ b/drivers/platform/Makefile
+@@ -3,6 +3,7 @@
+ # Makefile for linux/drivers/platform
+ #
+ 
++obj-$(CONFIG_PLATFORM_PROFILE)	+= platform_profile.o
+ obj-$(CONFIG_X86)		+= x86/
+ obj-$(CONFIG_LOONGARCH)		+= loongarch/
+ obj-$(CONFIG_MELLANOX_PLATFORM)	+= mellanox/
+diff --git a/drivers/acpi/platform_profile.c b/drivers/platform/platform_profile.c
+similarity index 99%
+rename from drivers/acpi/platform_profile.c
+rename to drivers/platform/platform_profile.c
+index b4c91d57f3d486508010293779c06ff6f153c0e7..5212a5dea1433f629c73618c046f3d99cdb59a90 100644
+--- a/drivers/acpi/platform_profile.c
++++ b/drivers/platform/platform_profile.c
+@@ -725,7 +725,7 @@ static void __exit platform_profile_exit(void)
+ 	sysfs_remove_group(acpi_kobj, &platform_profile_group);
+ 	class_unregister(&platform_profile_class);
+ }
+-module_init(platform_profile_init);
++subsys_initcall(platform_profile_init);
+ module_exit(platform_profile_exit);
+ 
+ MODULE_AUTHOR("Mark Pearson <markpearson@lenovo.com>");
+
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+2.51.0
+
 
