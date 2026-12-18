@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594991;
-	b=1EOeTkFQdUriaZkgzRUmASdB0uT0wFDQfiBNsSba1I+aeCaKusVFuyqTjxdjaESv+9RJ
-	 PLRkNtdSWbLCfG/NDTusJARAbxgw87tvsrozb89tFl+74f4nSh9925SLJTPocmdNzeQVJ
-	 c8jr3XLdkivKilQtV5jJ4U2mPSbICrXvGiy6vk19pja4h1gVzqBzT0uxaPO/RhH2oaZGS
-	 Fdit+witp7QkI7sazqKFQrfwBBgmmwWsQ4KLhcT0E9HlM6zz1hxqI8gWgxgOgw+KVuaKE
-	 QavqcgldGbQ+or827cRVSlkn59xUCRutJC5yGH2SooQTaQe3+0OP/qgsXuncFTbynYw==
+	t=1797595051;
+	b=mdJQ+xDBmNrPPg4W6HaIDDdhdRJyWeBNAj/OJ4HfhNH4dK5ni7Ea9en/O032f0f2caqW
+	 eW4VKmfOJrZwrT0/WQ4ZgwhJixhIKkhTEHA/2ucRCCIFjU3f//oX5F3SwSq/op+Kr6Fob
+	 Y1mdiYvoK55ICJL994UrNXuAPoxQvS2FK8MOPOirNvthcGsnRiYfECorjioMpfljNoWvP
+	 CfCJGhK+itZXT001+fW64ViHGxBuzAmNV3lTy9/tX+HMIk6KgOY4LRDx5lbG2ez2328fC
+	 vaLbZ7eF7p/luLpzMpqRBe8/ss7X1B69XzySOh6XaO1x0pAy2wFTlvaMZWPHMj00UMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594991;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9EUhOKvM/w5Pn6wViWJYyZc9FgR/M4XiNI2ig7bPc+o=;
-	b=hqkz5+JSP/5E9n0q69JZ5YnsSr4EEPfCvehqEjgReScWXFsla25kTt3bmL8L0KTEaqOf
-	 yS7OUXFAw7mNaV8bBg0wiOgZSfc6GDTYNffhG5DnJCyQxSHXG+8S5dRiXu5NGmQGxsq1s
-	 iPKDQzc5tstRbHxtapD4DOWcBipxBTNKi0FHy2OR8bQpOHlLRGjWPFDvi/wWqlxCyQZgP
-	 +qTjvsPqlw9Ib91rAxXx62IjOvKFRtFw2J3nEN5viPJk55R0x9uy7baTcPaN7aYfrFKkP
-	 p/n9uyd5ALVdnCqW70TweXb/WZLAu3/Ydo8duhxGFK38i9NRqjVjuA59bhz1fguqHSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595051;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=;
+	b=FEfi0h9E2hYk6CK7HmHsaQBiRvmjWQ5wYb+qF2BK3xZxtDJzxKRCia6kk9fJI3qn6aif
+	 J3S9AUJgqRVX7PuYDeLi4c1c4Gc6XW3qOVYv5ugZXecBg4eDbelT4HnWapT3ftH4qXwJw
+	 sarn9GCH1foqVX7Ovs7KB+uS3/3MNp+Z2znXNaL6gq6FAc6SJRipA+lRjmleHot/wmL36
+	 I0+DsibJ1Q0l8nJq2KS38vRV2qqUFBznIvfk5j6jJbV0Za9RdQQkUitk6rjTpWn4wl1M1
+	 05CaZ7wJgjsAZSPCyiIVldUDhqha4rXHQTEb14cQas9G/twxht76UOj3Nof/Yil6jAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=isslab.korea.ac.kr;
-	spf=none smtp.mailfrom=isslab.korea.ac.kr;
-	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UuX4cdyI;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=earth.li;
+	spf=pass smtp.mailfrom=earth.li;
+	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX;
+	arc=none smtp.remote-ip=93.93.131.124
+Received: from the.earth.li (the.earth.li [93.93.131.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61AD60A260F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E61AD60A260F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C996606A32D;
+	Fri, 18 Dec 2026 11:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C996606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UuX4cdyI
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f02f04a426so13719285ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:56:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1797594989; x=1798199789; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9EUhOKvM/w5Pn6wViWJYyZc9FgR/M4XiNI2ig7bPc+o=;
-        b=UuX4cdyIsBfXHD89MYoB0E0NvR1U4mYcPelQZHdGocsszG/bv0Uq8qmR8Hja3aRjnR
-         y/VQUNLo5B5y+ZScY22nQibQmT79R8ZWk473dSScb6sXxsXQipu0PwZ0PwRyMRxOY94e
-         KawFVTQy3bOaBCunFCYkEw8zcbnzqerQZJH2w/3OIABPwzrnojSHIy7DBSRCHu/38c4m
-         QjCudDf+dAJID0WRpcXJq3ntLe2FfUJbWkes1tAznZ+OdM+f0iRJccTp4wVU5iyVu8oD
-         1SZvzgrCE06aXDolYUNZXP9EOLF6j18ycVIBp9Kd4dmEsHrSoNRTHM0ulnM9djD/cSPD
-         UE0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594989; x=1798199789;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9EUhOKvM/w5Pn6wViWJYyZc9FgR/M4XiNI2ig7bPc+o=;
-        b=kqiQWWMRvbpsuSfncIqBAGpLkAS67xt7RmyLbRVypLbjgH/X8PQp78B4B0Maae4rkd
-         21YndY5Ltag1a0MdP/GnKSsUPmecFr0c5kxcbamSxDW3jwGADiC2vs3lu0OtPKwTSFbG
-         muZ0u05XROBMa4oHdx2jmtv9m9RgRnK+kVrhoYn1ggI1ryEaiyLVdv2x7v4YFp/ddnlH
-         7m9SgfOlzAXyr2kRMrRoDN4dMqnaG735xo2+dC+h8tMw8j0elXq/ptSwRDc82+4r/n4a
-         ttsyJtMlhiPS96bYq+d53uDhW42QLhkPRkILKiafgtbhuMpag7WCFMR+pi5wo8QMA0LP
-         +ijw==
-X-Forwarded-Encrypted: i=1; AL+hErG9Lebs6qCDJNNDrqwGP1sJA+u5AJqZlwfyNwwW/nQTwX/FJHcjkI1zHDpv9cZ+MqZYfyY4jGejdF9Acls=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHp2DTiNM9sr9iM/7LRbEMOomyUZAip7XgzkimhKt4Yh5XayFQI
-	mnvmf18nH9c5Uji14Z5O79OzNkrGyfHzjg4hRjlMkioVQDF6tetU4NRbp5c/VuTQ2lI=
-X-Gm-Gg: AZFdTZcPSAQ1CFqzWl8plTuiP+h9TIskw/ee+IH2FYSywBrSAfMGeuE+DdDcV/SQuMN
-	riDc5tybL2OTnCjZ1/vl13mZ/7upcSQdFAqMQjfKpfWyVx4dNKjfSGEyTaLbceddbr+LMEFZAYU
-	yOViJcwdA2yRAl6XAN9BS4bWQSYMayh0Gd9smY3tBAsJnaFy8wKRYEX3StO2OclKQjpdjGQZw0F
-	5WwyvLNnGyQmTvi4lFJ+7RrTMmsH6K/AkD4BTZH2LTs5m20bih3TBrfQi7VMn9tszjp9nAaBvpH
-	vtt8vrdX55bhXLFEJjcnD9cb53Z7M7BZMOjbg2fjFCyapdWPZh6C6CTsxYy8NhXEpYeIRmKp9+g
-	qqtN4oVkzCCxn07FNEj+AW/+1ukoKAvz4OWQZBXxvnjfk7CZbeU/udgnG10HpHzW1SSmvO5qdn9
-	Hd10RhhI1FWDXQYSh9MtY+RSwcMBj7zS/Vk7e/7ShKzBTyAX8a4RTACMBr9JD3F64sMNFOzrPQj
-	ijgflVwHELr3VqbYeeImEMUsZYAphGvKm4LmK8wv5FQ6vZbRdmp6jcpLoelatxQrK3eDpozsAGw
-	WXZ0TQYAYEKAcEJzsYaYsb5chrHEWqN8IeHEEdgu/ZVafXGQxn9W/ifHihtOs0Amzp/ndtS7HTW
-	HJ4x1cQUWZpjxTh1AhBt0qiEOO+JzMC9W/WHkcL2H5F5G0e+EpeeXkbxzQFTi4XTZ6m77IhQeHe
-	BO03pK
-X-Received: by 2002:a17:902:e74d:b0:2f5:64dc:6a88 with SMTP id d9443c01a7336-2f56b546fcdmr17766335ad.23.1797594988630;
-        Fri, 18 Dec 2026 03:56:28 -0800 (PST)
-Received: from yhlee-960QFG.Davolink ([2406:5900:1044:110c:1cfb:def1:920c:6c9e])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm96243415ad.39.2026.12.18.03.56.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:56:28 -0800 (PST)
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-To: kbusch@kernel.org,
-	hch@lst.de,
-	sagi@grimberg.me
-Cc: linux-nvme@lists.infradead.org,
-	axboe@kernel.dk,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v14] nvme-tcp: stop a queue that never went live
-Date: Fri, 18 Dec 2026 20:56:19 +0900
-Message-ID: <20261218115619.1417516-1-yhlee@isslab.korea.ac.kr>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
+	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
+	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=; b=QQzglBAXY1faj8rgGMJcXKXEQj
+	QP8NO6YODpm7sNCZBnCJBNDF/pv4E3ZYbxDqHVFyVE6VXSJl8SeseztH2dc9FwW0Um/rm6rGfzXzj
+	RgUvTZilc0f2+6fbv+cdfLcwhpU7FcV1v6b2W46HrSf8i2cc46BJNwcXXV1OUHcoMwZYiAxNXp3He
+	qUz+QkWGIyImS0BTpY3310UWEbAs9pzdxcK31h145W9sAi0N+DRls4IgcXxj0TRx2yR8GQk6ZFr/W
+	KNFEGZraDMiL3uBkGkkGBSApai2ORd1YFlMmddjKimLOOTDhHlBxZFZLRfq1xuacZkbAgNUT6nnNi
+	UqODC1Rg==;
+Received: from noodles by the.earth.li with local (Exim 4.98.2)
+	(envelope-from <noodles@earth.li>)
+	id 1xeWaU-0000000CQ5Q-3YxF;
+	Fri, 18 Dec 2026 11:57:26 +0000
+Date: Fri, 18 Dec 2026 11:57:26 +0000
+From: Jonathan McDowell <noodles@earth.li>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
+Message-ID: <ayUfpiqQm16wyVbC@earth.li>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-18-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,341 +91,412 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-18-jarkko@kernel.org>
 
-nvme_tcp_complete_timed_out() stops the queue before it completes a
-timed out request, but nvme_tcp_stop_queue_nowait() only stops a queue
-that is LIVE.  When the connect or authentication command of a queue
-that never went live times out, the socket callbacks and io_work stay
-active while completing the request frees the bio holding its payload,
-and io_work can then send from the freed bio:
+On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TCG Algorithm Registry assigns identifiers used by both TPM commands
+> and measured boot. Users of these identifiers should not have to include
+> the TPM command definitions.
+> 
+> Move the assigned values to a standalone header and use the TCG_ALG_
+> prefix from Table 2 of the registry. Keep the TPM-specific error value
+> and PCR bank limit in <linux/tpm_command.h>.
+> 
+> Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
+> Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-  BUG: KASAN: slab-use-after-free in nvme_tcp_try_send_data+0xc0a/0xf80
-  Workqueue: nvme_tcp_wq nvme_tcp_io_work
-   nvme_tcp_try_send_data+0xc0a/0xf80
-   nvme_tcp_try_send+0x955/0x1060
-   nvme_tcp_io_work+0x2e2/0xa30
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
 
-Track whether a queue was started separately from NVME_TCP_Q_LIVE and
-stop it based on that, so that a queue that never went live is shut
-down as well.  io_work, the inline send and ->queue_rq() check the new
-bit, and the teardown paths sync connect_q and fabrics_q so that no
-timeout handler outlives the queue.
+> ---
+>  MAINTAINERS                               |  1 +
+>  drivers/char/tpm/tpm-sysfs.c              | 24 ++++++++---------
+>  drivers/char/tpm/tpm1-cmd.c               |  2 +-
+>  drivers/char/tpm/tpm2-cmd.c               | 18 ++++++-------
+>  drivers/char/tpm/tpm2-sessions.c          | 32 +++++++++++------------
+>  include/linux/tcg.h                       | 21 +++++++++++++++
+>  include/linux/tpm_command.h               | 22 +++-------------
+>  security/integrity/ima/ima_crypto.c       |  4 +--
+>  security/keys/trusted-keys/trusted_tpm2.c |  4 +--
+>  9 files changed, 67 insertions(+), 61 deletions(-)
+>  create mode 100644 include/linux/tcg.h
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 8eaabe2747c5..acd228dcfb60 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28941,6 +28941,7 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
+>  F:	Documentation/devicetree/bindings/tpm/
+>  F:	drivers/char/tpm/
+> +F:	include/linux/tcg.h
+>  F:	include/linux/tpm*.h
+>  F:	include/uapi/linux/vtpm_proxy.h
+>  F:	tools/testing/selftests/tpm2/
+> diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
+> index 533b0ae63541..4917b3390869 100644
+> --- a/drivers/char/tpm/tpm-sysfs.c
+> +++ b/drivers/char/tpm/tpm-sysfs.c
+> @@ -476,11 +476,11 @@ static ssize_t pcr_value_show(struct device *dev,
+>   * pcr-<hash>, so it must not clash with any other names already
+>   * in the sysfs directory.
+>   */
+> -PCR_ATTR_BUILD(TPM_ALG_SHA1, sha1);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA256, sha256);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA384, sha384);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA512, sha512);
+> -PCR_ATTR_BUILD(TPM_ALG_SM3_256, sm3);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA1, sha1);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA256, sha256);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA384, sha384);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA512, sha512);
+> +PCR_ATTR_BUILD(TCG_ALG_SM3_256, sm3);
+>  
+>  
+>  void tpm_sysfs_add_device(struct tpm_chip *chip)
+> @@ -500,19 +500,19 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
+>  	/* add one group for each bank hash */
+>  	for (i = 0; i < chip->nr_allocated_banks; i++) {
+>  		switch (chip->allocated_banks[i].alg_id) {
+> -		case TPM_ALG_SHA1:
+> +		case TCG_ALG_SHA1:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha1;
+>  			break;
+> -		case TPM_ALG_SHA256:
+> +		case TCG_ALG_SHA256:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha256;
+>  			break;
+> -		case TPM_ALG_SHA384:
+> +		case TCG_ALG_SHA384:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha384;
+>  			break;
+> -		case TPM_ALG_SHA512:
+> +		case TCG_ALG_SHA512:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha512;
+>  			break;
+> -		case TPM_ALG_SM3_256:
+> +		case TCG_ALG_SM3_256:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sm3;
+>  			break;
+>  		default:
+> @@ -530,9 +530,7 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
+>  	}
+>  
+>  	/*
+> -	 * This will only trigger if someone has added an additional
+> -	 * hash to the tpm_algorithms enum without incrementing
+> -	 * TPM_MAX_HASHES.
+> +	 * Adding a new PCR hash algorithm here requires updating TPM_MAX_HASHES.
+>  	 */
+>  	WARN_ON(chip->groups_cnt > TPM_MAX_HASHES + 1);
+>  }
+> diff --git a/drivers/char/tpm/tpm1-cmd.c b/drivers/char/tpm/tpm1-cmd.c
+> index 1f4e42db0cfa..7633c13e4933 100644
+> --- a/drivers/char/tpm/tpm1-cmd.c
+> +++ b/drivers/char/tpm/tpm1-cmd.c
+> @@ -740,7 +740,7 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
+>   */
+>  int tpm1_get_pcr_allocation(struct tpm_chip *chip)
+>  {
+> -	chip->allocated_banks[0].alg_id = TPM_ALG_SHA1;
+> +	chip->allocated_banks[0].alg_id = TCG_ALG_SHA1;
+>  	chip->allocated_banks[0].digest_size = hash_digest_size[HASH_ALGO_SHA1];
+>  	chip->allocated_banks[0].crypto_id = HASH_ALGO_SHA1;
+>  	chip->nr_allocated_banks = 1;
+> diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+> index 0a5830b26177..f044a8115559 100644
+> --- a/drivers/char/tpm/tpm2-cmd.c
+> +++ b/drivers/char/tpm/tpm2-cmd.c
+> @@ -25,11 +25,11 @@ module_param(disable_pcr_integrity, bool, 0444);
+>  MODULE_PARM_DESC(disable_pcr_integrity, "Disable integrity protection of TPM2_PCR_Extend");
+>  
+>  static const struct tpm2_hash tpm2_hash_map[] = {
+> -	{HASH_ALGO_SHA1, TPM_ALG_SHA1},
+> -	{HASH_ALGO_SHA256, TPM_ALG_SHA256},
+> -	{HASH_ALGO_SHA384, TPM_ALG_SHA384},
+> -	{HASH_ALGO_SHA512, TPM_ALG_SHA512},
+> -	{HASH_ALGO_SM3_256, TPM_ALG_SM3_256},
+> +	{HASH_ALGO_SHA1, TCG_ALG_SHA1},
+> +	{HASH_ALGO_SHA256, TCG_ALG_SHA256},
+> +	{HASH_ALGO_SHA384, TCG_ALG_SHA384},
+> +	{HASH_ALGO_SHA512, TCG_ALG_SHA512},
+> +	{HASH_ALGO_SM3_256, TCG_ALG_SM3_256},
+>  };
+>  
+>  int tpm2_find_hash_alg(unsigned int crypto_id)
+> @@ -679,13 +679,13 @@ static int name_size(const u8 *name)
+>  	u16 hash_alg = get_unaligned_be16(name);
+>  
+>  	switch (hash_alg) {
+> -	case TPM_ALG_SHA1:
+> +	case TCG_ALG_SHA1:
+>  		return SHA1_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA256:
+> +	case TCG_ALG_SHA256:
+>  		return SHA256_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA384:
+> +	case TCG_ALG_SHA384:
+>  		return SHA384_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA512:
+> +	case TCG_ALG_SHA512:
+>  		return SHA512_DIGEST_SIZE + 2;
+>  	default:
+>  		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
+> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+> index dd2d2c89612f..06cc6d1bba25 100644
+> --- a/drivers/char/tpm/tpm2-sessions.c
+> +++ b/drivers/char/tpm/tpm2-sessions.c
+> @@ -878,13 +878,13 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
+>  
+>  	/* symmetric encryption parameters */
+>  	/* symmetric algorithm */
+> -	tpm_buf_append_u16(buf, TPM_ALG_AES);
+> +	tpm_buf_append_u16(buf, TCG_ALG_AES);
+>  	/* bits for symmetric algorithm */
+>  	tpm_buf_append_u16(buf, AES_KEY_BITS);
+>  	/* symmetric algorithm mode (must be CFB) */
+> -	tpm_buf_append_u16(buf, TPM_ALG_CFB);
+> +	tpm_buf_append_u16(buf, TCG_ALG_CFB);
+>  	/* hash algorithm for session */
+> -	tpm_buf_append_u16(buf, TPM_ALG_SHA256);
+> +	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
+>  
+>  	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, 0, "TPM2_StartAuthSession"));
+>  	if (!rc)
+> @@ -967,7 +967,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/*
+>  	 * Now we have the public area, compute the name of the object.
+>  	 */
+> -	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
+> +	put_unaligned_be16(TCG_ALG_SHA256, resp_name);
+>  	sha256(&buf->data[offset_t], len, resp_name + 2);
+>  
+>  	/* validate the public key */
+> @@ -975,14 +975,14 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  		goto err;
+>  
+>  	/* key type (must be what we asked for) */
+> -	if (val != TPM_ALG_ECC)
+> +	if (val != TCG_ALG_ECC)
+>  		goto err_inval;
+>  
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+>  
+>  	/* name algorithm */
+> -	if (val != TPM_ALG_SHA256)
+> +	if (val != TCG_ALG_SHA256)
+>  		goto err_inval;
+>  
+>  	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
+> @@ -1001,7 +1001,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* symmetric key parameters */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_AES)
+> +	if (val != TCG_ALG_AES)
+>  		goto err_inval;
+>  
+>  	/* symmetric key length */
+> @@ -1013,13 +1013,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* symmetric encryption scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_CFB)
+> +	if (val != TCG_ALG_CFB)
+>  		goto err_inval;
+>  
+>  	/* signing scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_NULL)
+> +	if (val != TCG_ALG_NULL)
+>  		goto err_inval;
+>  
+>  	/* ECC Curve */
+> @@ -1031,7 +1031,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* KDF Scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_NULL)
+> +	if (val != TCG_ALG_NULL)
+>  		goto err_inval;
+>  
+>  	/* extract public key (x and y points) */
+> @@ -1172,10 +1172,10 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+>  	 */
+>  
+>  	/* key type */
+> -	tpm_buf_append_u16(template, TPM_ALG_ECC);
+> +	tpm_buf_append_u16(template, TCG_ALG_ECC);
+>  
+>  	/* name algorithm */
+> -	tpm_buf_append_u16(template, TPM_ALG_SHA256);
+> +	tpm_buf_append_u16(template, TCG_ALG_SHA256);
+>  
+>  	/* object properties */
+>  	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
+> @@ -1186,22 +1186,22 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+>  	/* BEGIN parameters: key specific; for ECC*/
+>  
+>  	/* symmetric algorithm */
+> -	tpm_buf_append_u16(template, TPM_ALG_AES);
+> +	tpm_buf_append_u16(template, TCG_ALG_AES);
+>  
+>  	/* bits for symmetric algorithm */
+>  	tpm_buf_append_u16(template, AES_KEY_BITS);
+>  
+>  	/* algorithm mode (must be CFB) */
+> -	tpm_buf_append_u16(template, TPM_ALG_CFB);
+> +	tpm_buf_append_u16(template, TCG_ALG_CFB);
+>  
+>  	/* scheme (NULL means any scheme) */
+> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
+>  
+>  	/* ECC Curve ID */
+>  	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
+>  
+>  	/* KDF Scheme */
+> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
+>  
+>  	/* unique: key specific; for ECC it is two zero size points */
+>  	tpm_buf_append_u16(template, 0);
+> diff --git a/include/linux/tcg.h b/include/linux/tcg.h
+> new file mode 100644
+> index 000000000000..e85ec46d9aa3
+> --- /dev/null
+> +++ b/include/linux/tcg.h
+> @@ -0,0 +1,21 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/* Copyright (C) 2026 Opinsys Oy */
+> +
+> +#ifndef _LINUX_TCG_H
+> +#define _LINUX_TCG_H
+> +
+> +/* TCG Algorithm Registry, version 2.0, Table 2: TCG_ALG_ID */
 
-Fixes: 236187c4ed19 ("nvme-tcp: fix timeout handler")
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
----
-Changes since v13:
-- Shortened the commit log, as Christoph asked.
-- Rebased onto nvme-7.5: NVME_TCP_Q_STARTED is bit 6 there, and the
-  cancel_work_sync() in nvme_tcp_free_queue() follows the io_cpu
-  accounting added by 524994430562.  No functional change.
+Nit: Is it perhaps worth expanding TCG to "Trusted Computing Group 
+(TCG)" here, to help those who aren't as familiar with it?
 
-Link: https://lore.kernel.org/linux-nvme/20261129031537.1993449-1-yhlee@isslab.korea.ac.kr/ # v1
-Link: https://lore.kernel.org/linux-nvme/20261130104426.2140231-1-yhlee@isslab.korea.ac.kr/ # v2
-Link: https://lore.kernel.org/linux-nvme/20261201113916.2322397-1-yhlee@isslab.korea.ac.kr/ # v3
-Link: https://lore.kernel.org/linux-nvme/20261202131909.2556796-1-yhlee@isslab.korea.ac.kr/ # v4 (cover letter)
-Link: https://lore.kernel.org/linux-nvme/20261204135345.2994739-1-yhlee@isslab.korea.ac.kr/ # v5 (cover letter)
-Link: https://lore.kernel.org/linux-nvme/20261205114759.3239590-1-yhlee@isslab.korea.ac.kr/ # v6
-Link: https://lore.kernel.org/linux-nvme/20261205230458.3354447-1-yhlee@isslab.korea.ac.kr/ # v7
-Link: https://lore.kernel.org/linux-nvme/20261207135741.3649557-1-yhlee@isslab.korea.ac.kr/ # v8
-Link: https://lore.kernel.org/linux-nvme/20261209113902.3999512-1-yhlee@isslab.korea.ac.kr/ # v9
-Link: https://lore.kernel.org/linux-nvme/20261211115455.152292-1-yhlee@isslab.korea.ac.kr/ # v10
-Link: https://lore.kernel.org/linux-nvme/20261212124110.355936-1-yhlee@isslab.korea.ac.kr/ # v12
-Link: https://lore.kernel.org/linux-nvme/20261212145611.420840-1-yhlee@isslab.korea.ac.kr/ # v13
+> +enum tcg_algorithm {
+> +	TCG_ALG_SHA1		= 0x0004,
+> +	TCG_ALG_AES		= 0x0006,
+> +	TCG_ALG_KEYEDHASH	= 0x0008,
+> +	TCG_ALG_SHA256		= 0x000B,
+> +	TCG_ALG_SHA384		= 0x000C,
+> +	TCG_ALG_SHA512		= 0x000D,
+> +	TCG_ALG_NULL		= 0x0010,
+> +	TCG_ALG_SM3_256		= 0x0012,
+> +	TCG_ALG_ECC		= 0x0023,
+> +	TCG_ALG_CFB		= 0x0043,
+> +};
+> +
+> +#endif /* _LINUX_TCG_H */
+> diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+> index ccdea1ef43bc..ba6fc24d16df 100644
+> --- a/include/linux/tpm_command.h
+> +++ b/include/linux/tpm_command.h
+> @@ -1,8 +1,10 @@
+>  /* SPDX-License-Identifier: GPL-2.0 */
+> +
+>  #ifndef __LINUX_TPM_COMMAND_H__
+>  #define __LINUX_TPM_COMMAND_H__
+>  
+>  #include <crypto/sha2.h>
+> +#include <linux/tcg.h>
+>  
+>  /*
+>   * == TPM 1 Family Chips ==
+> @@ -454,20 +456,7 @@ struct tpm2_context {
+>   */
+>  #define TPM2_MAX_PCR_BANKS	8
+>  
+> -/* If you add a new hash to this, increment TPM_MAX_HASHES below */
+> -enum tpm_algorithms {
+> -	TPM_ALG_ERROR		= 0x0000,
+> -	TPM_ALG_SHA1		= 0x0004,
+> -	TPM_ALG_AES		= 0x0006,
+> -	TPM_ALG_KEYEDHASH	= 0x0008,
+> -	TPM_ALG_SHA256		= 0x000B,
+> -	TPM_ALG_SHA384		= 0x000C,
+> -	TPM_ALG_SHA512		= 0x000D,
+> -	TPM_ALG_NULL		= 0x0010,
+> -	TPM_ALG_SM3_256		= 0x0012,
+> -	TPM_ALG_ECC		= 0x0023,
+> -	TPM_ALG_CFB		= 0x0043,
+> -};
+> +#define TPM_ALG_ERROR		0x0000
+>  
+>  /*
+>   * The locality (0 - 4) for a TPM, as defined in section 3.2 of the
+> @@ -492,10 +481,7 @@ struct tpm_bank_info {
+>  	u16 crypto_id;
+>  };
+>  
+> -/*
+> - * Maximum number of hashing algorithms a TPM can have.  This is
+> - * basically a count of every hash in tpm_algorithms above
+> - */
+> +/* Number of hash algorithms supported by the TPM PCR bank code. */
+>  #define TPM_MAX_HASHES		5
+>  
+>  struct tpm_digest {
+> diff --git a/security/integrity/ima/ima_crypto.c b/security/integrity/ima/ima_crypto.c
+> index 0d72b48249ee..bd8d40a9d711 100644
+> --- a/security/integrity/ima/ima_crypto.c
+> +++ b/security/integrity/ima/ima_crypto.c
+> @@ -342,7 +342,7 @@ int ima_calc_field_array_hash(struct ima_field_data *field_data,
+>  	if (rc)
+>  		return rc;
+>  
+> -	entry->digests[ima_sha1_idx].alg_id = TPM_ALG_SHA1;
+> +	entry->digests[ima_sha1_idx].alg_id = TCG_ALG_SHA1;
+>  
+>  	for (i = 0; i < NR_BANKS(ima_tpm_chip) + ima_extra_slots; i++) {
+>  		if (i == ima_sha1_idx)
+> @@ -466,7 +466,7 @@ static int ima_calc_boot_aggregate_tfm(char *digest, u16 alg_id,
+>  	 * in a typical PCR allocation. Registers 8-9 are only included in
+>  	 * non-SHA1 boot_aggregate digests to avoid ambiguity.
+>  	 */
+> -	if (alg_id != TPM_ALG_SHA1) {
+> +	if (alg_id != TCG_ALG_SHA1) {
+>  		for (i = TPM_PCR8; i < TPM_PCR10; i++) {
+>  			ima_pcrread(i, &d);
+>  			rc = crypto_shash_update(shash, d.digest,
+> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+> index 3d7a23a7584e..7974b99f9cf2 100644
+> --- a/security/keys/trusted-keys/trusted_tpm2.c
+> +++ b/security/keys/trusted-keys/trusted_tpm2.c
+> @@ -263,7 +263,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+>  
+>  	/* public */
+>  	tpm_buf_append_u16(buf, 5 * sizeof(u16) + sizeof(u32) + private->policydigest_len);
+> -	tpm_buf_append_u16(buf, TPM_ALG_KEYEDHASH);
+> +	tpm_buf_append_u16(buf, TCG_ALG_KEYEDHASH);
+>  	tpm_buf_append_u16(buf, hash);
+>  
+>  	/* key properties */
+> @@ -277,7 +277,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+>  	tpm_buf_append(buf, private->policydigest, private->policydigest_len);
+>  
+>  	/* public parameters */
+> -	tpm_buf_append_u16(buf, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(buf, TCG_ALG_NULL);
+>  	tpm_buf_append_u16(buf, 0);
+>  
+>  	/* outside info */
+> -- 
+> 2.47.3
+> 
+> 
 
-The full report:
+J.
 
-  ==================================================================
-  BUG: KASAN: slab-use-after-free in nvme_tcp_try_send_data+0xbfc/0xfe0
-  Read of size 8 at addr ffff888008abbe78 by task kworker/0:1H/118
-
-  Workqueue: nvme_tcp_wq nvme_tcp_io_work
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x66/0xa0
-   print_report+0xd0/0x630
-   ? nvme_tcp_try_send_data+0xbfc/0xfe0
-   ? __virt_addr_valid+0x209/0x3f0
-   ? nvme_tcp_try_send_data+0xbfc/0xfe0
-   kasan_report+0xe4/0x120
-   ? nvme_tcp_try_send_data+0xbfc/0xfe0
-   nvme_tcp_try_send_data+0xbfc/0xfe0
-   ? lock_release+0xc6/0x280
-   ? __pfx_nvme_tcp_try_send_data+0x10/0x10
-   ? _mutex_trylock_nest_lock+0x172/0x310
-   nvme_tcp_try_send+0x8c0/0x14b0
-   nvme_tcp_io_work+0x2e2/0xa30
-   ? __pfx_nvme_tcp_io_work+0x10/0x10
-   ? lock_release+0xc6/0x280
-   process_one_work+0x917/0x1c40
-   ? __pfx_process_one_work+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? lock_is_held_type+0x8f/0x100
-   ? __pfx_nvme_tcp_io_work+0x10/0x10
-   worker_thread+0x528/0xeb0
-   ? trace_hardirqs_on+0x18/0x160
-   ? __kthread_parkme+0xac/0x1f0
-   ? __pfx_worker_thread+0x10/0x10
-   kthread+0x300/0x400
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork+0x52e/0x780
-   ? __pfx_ret_from_fork+0x10/0x10
-   ? __switch_to+0x572/0xdd0
-   ? __pfx_kthread+0x10/0x10
-   ret_from_fork_asm+0x1a/0x30
-   </TASK>
-
-  Allocated by task 36:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x30
-   __kasan_slab_alloc+0x6e/0x70
-   kmem_cache_alloc_noprof+0x1ca/0x530
-   bio_alloc_bioset+0x85e/0x1140
-   blk_rq_map_kern+0x3e1/0x700
-   __nvme_submit_sync_cmd+0xf1/0x320
-   nvmf_connect_io_queue+0x1c7/0x410
-   nvme_tcp_start_queue+0x8aa/0x1120
-   nvme_tcp_setup_queue_async+0x10f/0x180
-   async_run_entry_fn+0x8d/0x370
-   process_one_work+0x917/0x1c40
-   worker_thread+0x528/0xeb0
-   kthread+0x300/0x400
-   ret_from_fork+0x52e/0x780
-   ret_from_fork_asm+0x1a/0x30
-
-  Freed by task 33:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x30
-   kasan_save_free_info+0x3b/0x60
-   __kasan_slab_free+0x43/0x70
-   slab_free_after_rcu_debug+0xd1/0x210
-   rcu_core+0x6b1/0x1e00
-   handle_softirqs+0x1ff/0x8e0
-   __irq_exit_rcu+0x153/0x1e0
-   irq_exit_rcu+0x9/0x20
-   sysvec_apic_timer_interrupt+0x6b/0x80
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20
-
-  Last potentially related work creation:
-   kasan_save_stack+0x33/0x60
-   kasan_record_aux_stack+0x8c/0xa0
-   kmem_cache_free+0x109/0x520
-   mempool_free+0xbd/0x110
-   blk_update_request+0x25c/0x1100
-   blk_mq_end_request+0x54/0x4c0
-   blk_complete_reqs+0xa4/0xe0
-   handle_softirqs+0x1ff/0x8e0
-   __irq_exit_rcu+0x153/0x1e0
-   irq_exit_rcu+0x9/0x20
-   sysvec_apic_timer_interrupt+0x6b/0x80
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20
-
-  The buggy address belongs to the object at ffff888008abbe00
-   which belongs to the cache bio-184 of size 184
-  The buggy address is located 120 bytes inside of
-   freed 184-byte region [ffff888008abbe00, ffff888008abbeb8)
-
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x8abb
-  flags: 0x100000000000000(node=0|zone=1)
-  page_type: f5(slab)
-  raw: 0100000000000000 ffff8880088e5b40 dead000000000122 0000000000000000
-  raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-  page dumped because: kasan: bad access detected
-
-  Memory state around the buggy address:
-   ffff888008abbd00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-   ffff888008abbd80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-  >ffff888008abbe00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                                                  ^
-   ffff888008abbe80: fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc fc
-   ffff888008abbf00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  ==================================================================
-
- drivers/nvme/host/tcp.c | 62 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 56 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 66adac88081727..7a6db35e873561 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -119,6 +119,7 @@ enum nvme_tcp_queue_flags {
- 	NVME_TCP_Q_IO_CPU_SET	= 3,
- 	NVME_TCP_Q_IO_CPU_USER	= 4,
- 	NVME_TCP_Q_POLLED	= 5,
-+	NVME_TCP_Q_STARTED	= 6,
- };
- 
- #define NVME_TCP_OPT_NR_QUEUES(opts) ((opts)->nr_io_queues + \
-@@ -476,7 +477,8 @@ static inline void nvme_tcp_queue_request(struct nvme_tcp_request *req,
- 	    nvme_tcp_queue_io_cpu(queue) == raw_smp_processor_id() &&
- 	    !nvme_tcp_queue_tls(queue) &&
- 	    empty && mutex_trylock(&queue->send_mutex)) {
--		nvme_tcp_send_all(queue);
-+		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
-+			nvme_tcp_send_all(queue);
- 		mutex_unlock(&queue->send_mutex);
- 	}
- 
-@@ -1531,6 +1533,9 @@ static void nvme_tcp_io_work(struct work_struct *w)
- 		container_of(w, struct nvme_tcp_queue, io_work);
- 	unsigned long deadline = jiffies + msecs_to_jiffies(1);
- 
-+	if (!test_bit(NVME_TCP_Q_STARTED, &queue->flags))
-+		return;
-+
- 	do {
- 		bool pending = false;
- 		bool got_send_mutex = false;
-@@ -1618,6 +1623,9 @@ static void nvme_tcp_free_queue(struct nvme_ctrl *nctrl, int qid)
- 		nvme_tcp_cpu_queues[nvme_tcp_queue_io_cpu(queue)]--;
- 	spin_unlock(&nvme_tcp_cpu_queues_lock);
- 
-+	/* the last possible io_work: the tag set is already cancelled here */
-+	cancel_work_sync(&queue->io_work);
-+
- 	page_frag_cache_drain(&queue->pf_cache);
- 
- 	/**
-@@ -2416,9 +2424,18 @@ static void nvme_tcp_restore_sock_ops(struct nvme_tcp_queue *queue)
- 
- static void __nvme_tcp_stop_queue(struct nvme_tcp_queue *queue)
- {
-+	struct sock *sk = queue->sock->sk;
-+
- 	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
- 	nvme_tcp_restore_sock_ops(queue);
-+	/* a receive already inside the socket lock sees this on its way out */
-+	lock_sock(sk);
-+	queue->rd_enabled = false;
-+	release_sock(sk);
- 	cancel_work_sync(&queue->io_work);
-+	/* a send that started before the started bit was cleared ends here */
-+	mutex_lock(&queue->send_mutex);
-+	mutex_unlock(&queue->send_mutex);
- }
- 
- static void nvme_tcp_stop_queue_nowait(struct nvme_ctrl *nctrl, int qid)
-@@ -2435,7 +2452,9 @@ static void nvme_tcp_stop_queue_nowait(struct nvme_ctrl *nctrl, int qid)
- 	spin_unlock(&nvme_tcp_cpu_queues_lock);
- 
- 	mutex_lock(&queue->queue_lock);
--	if (test_and_clear_bit(NVME_TCP_Q_LIVE, &queue->flags))
-+	clear_bit(NVME_TCP_Q_LIVE, &queue->flags);
-+	if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags) &&
-+	    test_and_clear_bit(NVME_TCP_Q_STARTED, &queue->flags))
- 		__nvme_tcp_stop_queue(queue);
- 	/* Stopping the queue will disable TLS */
- 	queue->tls_enabled = false;
-@@ -2493,6 +2512,7 @@ static int nvme_tcp_start_queue(struct nvme_ctrl *nctrl, int idx)
- 	WRITE_ONCE(queue->wr_enabled, true);
- 	nvme_tcp_init_recv_ctx(queue);
- 	nvme_tcp_setup_sock_ops(queue);
-+	set_bit(NVME_TCP_Q_STARTED, &queue->flags);
- 
- 	if (idx) {
- 		nvme_tcp_set_queue_io_cpu(queue);
-@@ -2503,10 +2523,19 @@ static int nvme_tcp_start_queue(struct nvme_ctrl *nctrl, int idx)
- 		ret = nvmf_connect_admin_queue(nctrl);
- 
- 	if (!ret) {
--		set_bit(NVME_TCP_Q_LIVE, &queue->flags);
--	} else {
--		if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
-+		mutex_lock(&queue->queue_lock);
-+		/* a timeout may have stopped the queue while it connected */
-+		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
-+			set_bit(NVME_TCP_Q_LIVE, &queue->flags);
-+		else
-+			ret = -ECONNRESET;
-+		mutex_unlock(&queue->queue_lock);
-+	}
-+	if (ret) {
-+		mutex_lock(&queue->queue_lock);
-+		if (test_and_clear_bit(NVME_TCP_Q_STARTED, &queue->flags))
- 			__nvme_tcp_stop_queue(queue);
-+		mutex_unlock(&queue->queue_lock);
- 		dev_err(nctrl->device,
- 			"failed to connect queue: %d ret=%d\n", idx, ret);
- 	}
-@@ -2655,10 +2684,12 @@ static int nvme_tcp_setup_io_queues(struct nvme_ctrl *ctrl, unsigned int first,
- 	return 0;
- 
- out_free_queues:
-+	if (ctrl->connect_q)
-+		blk_sync_queue(ctrl->connect_q);
- 	for (i = first; i < last; i++) {
- 		struct nvme_tcp_queue *queue = &to_tcp_ctrl(ctrl)->queues[i];
- 
--		if (test_bit(NVME_TCP_Q_LIVE, &queue->flags))
-+		if (test_bit(NVME_TCP_Q_STARTED, &queue->flags))
- 			nvme_tcp_stop_queue(ctrl, i);
- 		if (test_bit(NVME_TCP_Q_ALLOCATED, &queue->flags))
- 			nvme_tcp_free_queue(ctrl, i);
-@@ -2758,6 +2789,8 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
- 	nvme_tcp_stop_io_queues(ctrl);
- out_cleanup_connect_q:
- 	nvme_cancel_tagset(ctrl);
-+	if (ctrl->connect_q)
-+		blk_sync_queue(ctrl->connect_q);
- 	if (new)
- 		nvme_remove_io_tag_set(ctrl);
- out_free_io_queues:
-@@ -2808,6 +2841,9 @@ static int nvme_tcp_configure_admin_queue(struct nvme_ctrl *ctrl, bool new)
- 	nvme_tcp_stop_queue(ctrl, 0);
- 	nvme_cancel_admin_tagset(ctrl);
- out_cleanup_tagset:
-+	/* no timeout handler is left for the queue the connect ran on */
-+	if (ctrl->fabrics_q)
-+		blk_sync_queue(ctrl->fabrics_q);
- 	if (new)
- 		nvme_remove_admin_tag_set(ctrl);
- out_free_queue:
-@@ -2822,6 +2858,9 @@ static void nvme_tcp_teardown_admin_queue(struct nvme_ctrl *ctrl,
- 	blk_sync_queue(ctrl->admin_q);
- 	nvme_tcp_stop_queue(ctrl, 0);
- 	nvme_cancel_admin_tagset(ctrl);
-+	/* no timeout handler is left for the queue the connect ran on */
-+	if (ctrl->fabrics_q)
-+		blk_sync_queue(ctrl->fabrics_q);
- 	if (remove) {
- 		nvme_unquiesce_admin_queue(ctrl);
- 		nvme_remove_admin_tag_set(ctrl);
-@@ -2843,6 +2882,9 @@ static void nvme_tcp_teardown_io_queues(struct nvme_ctrl *ctrl,
- 	nvme_sync_io_queues(ctrl);
- 	nvme_tcp_stop_io_queues(ctrl);
- 	nvme_cancel_tagset(ctrl);
-+	/* no timeout handler is left for the queues the connects ran on */
-+	if (ctrl->connect_q)
-+		blk_sync_queue(ctrl->connect_q);
- 	if (remove) {
- 		nvme_unquiesce_io_queues(ctrl);
- 		nvme_remove_io_tag_set(ctrl);
-@@ -2967,6 +3009,8 @@ static int nvme_tcp_setup_ctrl(struct nvme_ctrl *ctrl, bool new)
- 		nvme_sync_io_queues(ctrl);
- 		nvme_tcp_stop_io_queues(ctrl);
- 		nvme_cancel_tagset(ctrl);
-+		if (ctrl->connect_q)
-+			blk_sync_queue(ctrl->connect_q);
- 		if (new)
- 			nvme_remove_io_tag_set(ctrl);
- 		nvme_tcp_free_io_queues(ctrl);
-@@ -3324,6 +3368,12 @@ static blk_status_t nvme_tcp_queue_rq(struct blk_mq_hw_ctx *hctx,
- 	if (unlikely(ret))
- 		return ret;
- 
-+	/* the setup cleared the request; nothing else will revive the queue */
-+	if (unlikely(!test_bit(NVME_TCP_Q_STARTED, &queue->flags))) {
-+		nvme_tcp_error_recovery(&queue->ctrl->ctrl);
-+		return nvme_host_path_error(rq);
-+	}
-+
- 	nvme_start_request(rq);
- 
- 	nvme_tcp_queue_request(req, bd->last);
 -- 
-2.43.0
-
+May you live in interesting times.
