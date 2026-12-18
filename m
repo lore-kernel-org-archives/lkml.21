@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797602661;
-	b=WAAO1A789RgH+1pfNWme1jo0CCeMV4JP2x2Q5dRXT0Cnp5uyBxUF7mYNbetdRIY2m8r6
-	 9LLsnZ13p4s2s/TkSIeS7byr74ZVRiyMHUjt/Q69xjhuPXjWDwCN57AI6KGJg/1X/ajc4
-	 WugQbkq8hAyLJRvwvK8EJtEIGehWW1f9VFXTVfK1I5mOLO7M33VcxPyseNuUGdKVCk0f4
-	 PzPosrkRtpWLQpSPL4EL4QgencZmwswgDlAdy0ml9v3ZnW2hvqLaIiW/61CduI39HVL6t
-	 chdRKtSl15VD4iBPOSnUVap+d3mFhyJXYsO8BVBvH+mhkgncU19pHiShDOhsEF0Y7zg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602661;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=i7JkKcYWedTKcgEhTgtmdF3Pa76Z+bzIEs4rzYhMnvw=;
-	b=aK3EO83BEYYXJ3gyFhKmx/CpNoMg8ygBTH9qoaUclxeWmZZCQ1+gKvRJ0DXyCi3lq61G
-	 5ccg6MP/4pmly2zRhdE8/fU90CS60KD5gMANv5lQn39yNk0eLXJNYnEVNveQELKe30RUi
-	 hvHYlK6X34Idy96h3jPXVLOVk7orpHg8eBsMHUSuBYC/O95umfaUpchgbYtVfxSEuvQUi
-	 x8gFtadNIrjMqSgDWDSB6p+GTaaZauXT2NTeNzsgqNM+b33GMuhEh9QBbvKJFwYGO54vy
-	 Ow0XnvQtTNLjWots8BQnZEZ4UKvVb7dPv+hJBBzumrMNiBZ5lHaEKpP5atD25uBOisA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BtLJzVap;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.10
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012010.outbound.protection.outlook.com [40.107.200.10])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E1E606A32E;
-	Fri, 18 Dec 2026 14:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2E1E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797602705;
+	b=AKhoS2Q/lIq+1PeSA8jclLsYx0hDt8kYEIsUAR4IGQ9CqDJ6hlJfAXy5yMZYHJN7LtdW
+	 9fLbzqu1TUz62UBjU6GFBuj9NFRuVDsRzKxY2xJ7QoD23ZRbUbbmlAZB2DIdPHBDwkIO2
+	 43kokHoh8hXwFF7oa2IOfcRn/RVwSmcTa9OEvxvM8dYxRgo8ShDEUDuL5uJFOTSD2yuCc
+	 VzipCvVfE0dF6jJlZ6mlzDoe4KHF5ycNgr/cCldeNxw6mgfRzI0cCmmS41NnDjvIqw0LJ
+	 RoaZ4uMbDabZwwmo1wpFvbzJH4qg5/OlStDkYQhiCUTsepJUI4bOqAkor5et3ocJfFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602705;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/Ad126rKwAQzyuJw+Y1lGwJkJySMSjBSvEEdFG1fU1Y=;
+	b=xhgp6AE2bzijBPiwlXThtMgwxisx0nP04MNdi3ttPLjwglPPDy+ukeDt8DiEtQvF0jlt
+	 mbfeM2eTXa3+qvdrFdVSYsj/Vs//9AQoylBrg4SDbqtcYP5yFlYwY5schaAGQWTO2+uI2
+	 sYo8WqSoEM2MlZcRxz+cARI6dBy9Ze49LkXizetpdeQs2EJqbRdNgnX+TCgDIp6OCeFN/
+	 Tko/+DNAttXF1+nSuQBHNz6MI+sXh7mPZUkFzxKMdjpVpCZeohVfyW4X2bDpvt9jIyqTN
+	 fijpL3TALzMsTrP0MHYSxtIoG0gOkwPLiKIl7VL3ll0OJ4tnGyRH/zLp47Q9jmJWMVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="tW/ZsLNK";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76A5F606A688;
+	Fri, 18 Dec 2026 14:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A5F606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BtLJzVap
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fgfl4bSBiOK0LjwoZCbX2S22rvWYMQ7eiI7eL5X0ks4SNCynp0mTDqjh02dXo/ik4elIfAQWwTyQOnvEOm1kS3pqtDy0xoogIjx5sSLX0SQ21IKDgRXN5SG3FYyUcMse0qGYa1Mxwq3xGQ9+sc+vkRjl+cRd5JdiRYGWMPchEPRdzKcgdnL9HxS7a04SG0pdMZFNkj7JxZxV6RIYctFQ/UySAvAUv97ldhj1VSN5SfCiNPxX3JtWbfoI/kx99DD/l/HrK26/T665EXWTajXPbIS/ZPuXcRAAEDlsl+XQLmMQ/0s+UwBY4ddpiayTYy1yW3ioy0j1vMH5KBQpBjfHtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=i7JkKcYWedTKcgEhTgtmdF3Pa76Z+bzIEs4rzYhMnvw=;
- b=sc88S9Ohf9HUmjIxoCXa+XIUDOmOBG8sP5RFEqHFITacNl2uT07irsd0ASxWj8rEE8BTb+bzHBs/738D6ak27wn289VCwnyH4LJre/PL7woixlJXFbFL+y2KHand+sh4pp66ZBtLcVdUKgNMIGlVqbFtu/5CXWt05yLpAzwBv1OK2ShLW/bHiQFa8i681HJLWSfYaAwM9dS/Lbam4RVIIam3hVIDNOPjMS97kI6gYAbma53VKmVn10RRx2mLWxQt+dpbFbd8PsitrTkNWCyD9FYnz1aYmVr8/ymc6SvkMZztWq66YejTzqF8hKERiacnUJ+2/P26QtQXhadbfxQMug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=i7JkKcYWedTKcgEhTgtmdF3Pa76Z+bzIEs4rzYhMnvw=;
- b=BtLJzVapVPealjMJ0ondKGo2LzbJoCV0a29nwKW4WkjeZYvlT0VKKyYFpDjx8IUq+/sPd1lRoN8UqAqsFLEXWR7kWkuITDwIzKIkq3OaGoA/bgplUotw3W9PomBbfJuvQqIYpf2fzkjxRv+TkQXK7IKiRI+a1sVedv6FIzZgU8s=
-Received: from CH01EPF000C6BDB.namprd02.prod.outlook.com
- (2603:10b6:61f:fc00::b1a) by PH5PR12MB989986.namprd12.prod.outlook.com
- (2603:10b6:510:501::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 18 Dec
- 2026 14:04:16 +0000
-Received: from DS2PEPF00006E1F.namprd05.prod.outlook.com
- (2603:10b6:f:fc00::2e4) by CH01EPF000C6BDB.outlook.office365.com
- (2603:10b6:61f:fc00::b1a) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 14:04:16 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- DS2PEPF00006E1F.mail.protection.outlook.com (10.167.23.212) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 14:04:16 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
- 2026 08:04:14 -0600
-Received: from sof-build.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 18 Dec 2026 08:04:09 -0600
-From: <sravisar@amd.com>
-To: <broonie@kernel.org>
-CC: <alsa-devel@alsa-project.org>, <lgirdwood@gmail.com>, <perex@perex.cz>,
-	<tiwai@suse.com>, <yung-chuan.liao@linux.intel.com>,
-	<Basavaraj.Hiregoudar@amd.com>, <Sunil-kumar.Dommati@amd.com>,
-	<venkataprasad.potturu@amd.com>, <Syed.SabaKareem@amd.com>,
-	<Mario.Limonciello@amd.com>, <Richard.Gong@amd.com>,
-	<Vijendar.Mukunda@amd.com>, <linux-sound@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <sound-open-firmware@alsa-project.org>, "Siva
- Subramanian Ravi Saravanan" <sravisar@amd.com>
-Subject: [PATCH v3 2/2] ASoC: amd: acp: select RT721 SDCA codec for SOF SoundWire machine
-Date: Fri, 18 Dec 2026 19:33:47 +0530
-Message-ID: <20261218140359.828020-3-sravisar@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218140359.828020-1-sravisar@amd.com>
-References: <20261218140359.828020-1-sravisar@amd.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tW/ZsLNK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 823A51476;
+	Fri, 18 Dec 2026 06:04:59 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4DF953F632;
+	Fri, 18 Dec 2026 06:04:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797602702; bh=FYUOtxE57CruB1KGuB2DAhVroXrf9dITqsk68B208IU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=tW/ZsLNKX3M8s3IsaJcSEqqMTYwB09ps9HlRIUlqgj1g+fm9g8EUr6+mNFkICAnN4
+	 JRitC0nn2PlCbD9L3SGbQ+Oj4OiFL17T7otuFqOQAD1VZarELCXLAxqWy85+Edl/wx
+	 pXN3VyiOOaAbzmn5x5XfmBdWYzXF6qIf1+sGXMB0=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run
+Date: Fri, 18 Dec 2026 14:04:34 +0000
+Message-Id: <20261218140434.2101122-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,61 +73,267 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E1F:EE_|PH5PR12MB989986:EE_
-X-MS-Office365-Filtering-Correlation-Id: 76d9f646-327d-4af9-9890-08df5d0fcd5f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|56012099006|261026121527099003|261102123227099003|6133799003|261009223027099003|11063799006|261021121427099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	PdFEwvHGeK2Gm33w9cRxiHURPWZqBKRvRfZvFGTaiq4nj8or0rpYoJw2x7gQnj7odlKVFToK1OXu3oK0HvBmASv5nOj0MiUE5TZU5MVy/LKfNrDYdpr4QnwZK0wCysUI8CCUEo0VfjneGWmJrlDXAb3mCSVRhvl5k+FZuetHave5FpDX2goERyRzidf+T87GcKmHmm+JdKocB/wJutvAJu57fre61GdOrpWImNzngnYi8NdBGdR+k0xsmLOvLvlMb0cB5W3DnK3rHr0PvgWdXTh8Qne/DCnO/0vQ0umXw20v6wWJ1zCEg9/rJlTRfaPkPtaggP4X/3VV/abr9YksLIyPMaYxDWZjbxY3dydgBUA/x4opaWa5AIvVOcCUCP6erma/hI95tB/BNBzXf4Xxn1xJu611tJphRPKTjpmM85iUYlcVZ8XBda/0//5sx+/HKp+8Xs0vDgTJZy74cJZDLB1cDSTkFiLtUFNOfz1y8kXWjj2YC+PbhmZOnsWz7apBGAMDWZgZuhSsiqxUEC+kLHMu/RE+YpcVfAD2kZLd/26f/jeOp/Ejj+7HeQ8sSQR7uNKfCQBNqK54gwKQFNr33VHhdu29t30V9DzjADo4VA70I2MXthY+eBiK0mSlINJJiATGh462YoYPVUsWrEKaCKVDPQVfhbZpasrwq3PV/H1vxPCEo+y08/w51t9bqkjGmflHkOVZIS4H63dhsRfbRQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(6133799003)(261009223027099003)(11063799006)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	9AVgPRcg4+qy3ZdW6b1Iv8N67R4eBhjrIvB56owQfxSmiqF6AUc5nH2iVmUJrflBVBos17B4dBEh94htDDLXUCbaAdT+9LboZYYiQVrironoeIJ1WWvn/ClP3jV4tE8+j7YSn+zmmoJiSZag3OW+Dt5aANljEgQodmX0wVqoGxU1oqYX87dQossrP7TIswf/0di0kAPpOt0VOOqTxBxkzzFj3tnmtHEnoxZnFwUYZLdsv/bXFEC87HL6dD3NsIliQoalHCw7Ov5L9AgBY4wrIbciweAVMm9D5Zh19gI4V4GbzINQ28tVOGbnsAoGNCRdN0gVUgZ4r4fMYdCd45PeFrm9tKkFe1tmtaTvAbHpCqlN+oX1BSOvrh8T62tyvu3qNRFIqfI/qq51YNGGZwuQ5f3hSM9afpwc8vsuCFdP8pDjwAuDQhTiQb5yEXe+o4IR
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:04:16.0588
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76d9f646-327d-4af9-9890-08df5d0fcd5f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E1F.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH5PR12MB989986
 
-From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+Extend nv_pre_fault_memory_test with two cases before the first KVM_RUN:
 
-The SOF SoundWire machine driver supports platforms with an RT721 SDCA
-codec, but the codec driver is not selected and has to be enabled
-separately in the kernel configuration.
+- KVM_PRE_FAULT_MEMORY with a pending SIGALRM (including before SVE
+  finalisation), checking that -EINTR leaves range.gpa and range.size
+  unchanged and the vCPU usable afterwards.
+- KVM_SET_VCPU_EVENTS injecting an SEA on a 32-bit EL1 vCPU, checking
+  that the AArch32 data abort is committed instead of dropped under VHE
+  or nVHE, and that all-zero events remain a no-op on a separate vCPU.
 
-Select the RT721 SDCA codec driver so that it is always built along
-with the SOF SoundWire machine driver, as is done for the other
-codecs it supports.
-
-Signed-off-by: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+Suggested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Signed-off-by: Jia He <justin.he@arm.com>
 ---
- sound/soc/amd/acp/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+Tested on:
+- Neoverse-N2 (VHE, SVE): EL1 -EINTR hit; pre-finalisation SVE -EINTR
+  window missed (skipped).
+- QEMU TCG (VHE and nVHE, AArch32 EL1, SVE): EL1 -EINTR, pre-finalisation
+  SVE -EINTR, and 32-bit SEA all hit and pass.
+Based on kvmarm-fixes-7.4-4.
 
-diff --git a/sound/soc/amd/acp/Kconfig b/sound/soc/amd/acp/Kconfig
-index 71d727db2bdb3..3809842c23032 100644
---- a/sound/soc/amd/acp/Kconfig
-+++ b/sound/soc/amd/acp/Kconfig
-@@ -157,6 +157,7 @@ config SND_SOC_AMD_SOF_SDW_MACH
- 	select SND_SOC_RT1316_SDW
- 	select SND_SOC_RT715_SDW
- 	select SND_SOC_RT715_SDCA_SDW
-+	select SND_SOC_RT721_SDCA_SDW if SND_SOC_SDCA
- 	select SND_SOC_RT722_SDCA_SDW
- 	select SND_SOC_RT766_SDCA_SDW if SND_SOC_SDCA_CLASS
- 	help
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 198 +++++++++++++++++-
+ 1 file changed, 197 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
+index 00a669897df7..b8aa625dab8e 100644
+--- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
++++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
+@@ -6,6 +6,8 @@
+  */
+ #include <pthread.h>
+ #include <sched.h>
++#include <signal.h>
++#include <sys/time.h>
+ 
+ #include "kvm_syscalls.h"
+ #include "kvm_util.h"
+@@ -20,6 +22,14 @@
+ #define TEST_MEM_SIZE		SZ_2M
+ #define TEST_MEM_GPA		SZ_1G
+ 
++#define PSR_AA32_MODE_MASK	0x0000001f
++#define PSR_AA32_MODE_SVC	0x00000013
++#define PSR_AA32_MODE_ABT	0x00000017
++#define COMPAT_LR_ABT		20
++#define AA32_DABT_VECT_OFFSET	0x10
++#define AA32_DABT_RET_OFFSET	8
++#define DFSR_FSC_EXTABT_NLPAE	0x08
++
+ static void guest_el1_touch_and_done(void)
+ {
+ 	u64 offset;
+@@ -464,20 +474,206 @@ static void test_pre_first_run_set_events(void)
+ 	kvm_vm_free(vm);
+ }
+ 
++static void sigalrm_handler(int sig)
++{
++}
++
++static int pre_fault_with_sigalrm(struct kvm_vcpu *vcpu,
++				  struct kvm_pre_fault_memory *range,
++				  unsigned long delay_us, int *err_out)
++{
++	struct itimerval it = { .it_value = { .tv_usec = delay_us } };
++	struct itimerval zero = { };
++	int ret;
++
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &it, NULL), "setitimer failed");
++	ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, range);
++	*err_out = errno;
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &zero, NULL), "setitimer failed");
++	return ret;
++}
++
++static void test_pre_first_run_prefault_eintr(void)
++{
++	struct sigaction sa = { .sa_handler = sigalrm_handler };
++	struct sigaction old_sa;
++	size_t page_size = getpagesize();
++	sigset_t sigset, old_mask;
++	bool got_eintr = false;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	int i, ret, err;
++
++	pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY with pending signal\n");
++	sigemptyset(&sa.sa_mask);
++	TEST_ASSERT(!sigaction(SIGALRM, &sa, &old_sa), "sigaction failed");
++
++	sigemptyset(&sigset);
++	sigaddset(&sigset, SIGALRM);
++	TEST_ASSERT(!pthread_sigmask(SIG_UNBLOCK, &sigset, &old_mask),
++		    "pthread_sigmask failed");
++
++	for (i = 0; i < 64; i++) {
++		struct kvm_pre_fault_memory range = {
++			.gpa = TEST_MEM_GPA,
++			.size = TEST_MEM_SIZE,
++		};
++
++		vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
++		ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
++
++		if (ret == -1) {
++			if (err == EAGAIN) {
++				kvm_vm_free(vm);
++				continue;
++			}
++
++			TEST_ASSERT(err == EINTR,
++				    "Expected -EINTR, got ret=%d errno=%d", ret, err);
++			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
++			TEST_ASSERT_EQ(range.size, TEST_MEM_SIZE);
++			got_eintr = true;
++
++			pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
++			vcpu_run(vcpu);
++			expect_ucall_done(vcpu);
++			kvm_vm_free(vm);
++			break;
++		}
++
++		TEST_ASSERT(!ret, "Expected 0 from KVM_PRE_FAULT_MEMORY, got ret=%d", ret);
++		TEST_ASSERT(range.size < TEST_MEM_SIZE, "Expected pre-fault progress");
++		kvm_vm_free(vm);
++	}
++
++	if (!got_eintr)
++		pr_info("Did not hit EL1 -EINTR window, skipping check\n");
++
++	if (kvm_check_cap(KVM_CAP_ARM_SVE)) {
++		int feature = KVM_ARM_VCPU_SVE;
++		bool got_sve_eintr = false;
++
++		pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY -EINTR before SVE finalisation\n");
++		vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
++
++		/* Unfinalised SVE returns -EPERM, so -EINTR proves early signal check. */
++		for (i = 0; i < 512; i++) {
++			struct kvm_pre_fault_memory range = {
++				.gpa = TEST_MEM_GPA,
++				.size = page_size,
++			};
++
++			ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
++			TEST_ASSERT(ret == -1 && (err == EINTR || err == EPERM),
++				    "Expected -EINTR or -EPERM, got ret=%d errno=%d",
++				    ret, err);
++			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
++			TEST_ASSERT_EQ(range.size, page_size);
++			if (err == EINTR) {
++				got_sve_eintr = true;
++				break;
++			}
++		}
++
++		if (!got_sve_eintr)
++			pr_info("Did not hit SVE -EINTR window, skipping check\n");
++
++		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
++		pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
++		vcpu_run(vcpu);
++		expect_ucall_done(vcpu);
++		kvm_vm_free(vm);
++	}
++
++	TEST_ASSERT(!pthread_sigmask(SIG_SETMASK, &old_mask, NULL), "pthread_sigmask failed");
++	TEST_ASSERT(!sigaction(SIGALRM, &old_sa, NULL), "sigaction failed");
++}
++
++static struct kvm_vm *setup_32bit_vcpu(struct kvm_vcpu **vcpu_out)
++{
++	struct kvm_vcpu_init init;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++
++	vm = vm_create_barebones();
++	vm_ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
++	init.features[0] |= BIT(KVM_ARM_VCPU_EL1_32BIT);
++
++	vcpu = __vm_vcpu_add(vm, 0);
++	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
++
++	*vcpu_out = vcpu;
++	return vm;
++}
++
++static void test_pre_first_run_set_events_32bit(void)
++{
++	const u64 orig_pc = 0x1000;
++	const u64 vbar = 0x2000;
++	struct kvm_vcpu_events events = { };
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++
++	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on 32-bit EL1 vCPU\n");
++
++	vm = setup_32bit_vcpu(&vcpu);
++	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
++	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1), vbar);
++
++	events.exception.ext_dabt_pending = 1;
++	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
++
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_ABT);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)),
++		       vbar + AA32_DABT_VECT_OFFSET);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[COMPAT_LR_ABT])),
++		       orig_pc + AA32_DABT_RET_OFFSET);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_ABT])) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_SVC);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1)),
++		       DFSR_FSC_EXTABT_NLPAE);
++
++	kvm_vm_free(vm);
++
++	/* Separate vCPU: all-zero events leave state intact and STD_BMAP writable. */
++	vm = setup_32bit_vcpu(&vcpu);
++	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
++
++	memset(&events, 0, sizeof(events));
++	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
++
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_SVC);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), orig_pc);
++	TEST_ASSERT(vcpu_get_reg(vcpu, KVM_REG_ARM_STD_BMAP) != 0,
++		    "Expected non-zero KVM_REG_ARM_STD_BMAP");
++	vcpu_set_reg(vcpu, KVM_REG_ARM_STD_BMAP, 0);
++
++	kvm_vm_free(vm);
++}
++
+ int main(void)
+ {
+ 	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
++	bool has_el1_32bit = kvm_check_cap(KVM_CAP_ARM_EL1_32BIT);
+ 	bool has_el2 = test_supports_el2();
+ 
+-	TEST_REQUIRE(has_prefault || has_el2);
++	TEST_REQUIRE(has_prefault || has_el1_32bit || has_el2);
+ 
+ 	if (has_prefault) {
+ 		test_pre_first_run_el1();
++		test_pre_first_run_prefault_eintr();
+ 		test_thread_handoff(false);
+ 	} else {
+ 		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
+ 	}
+ 
++	if (has_el1_32bit)
++		test_pre_first_run_set_events_32bit();
++	else
++		pr_info("AArch32 EL1 not supported, skipping 32-bit SEA test\n");
++
+ 	if (!has_el2) {
+ 		pr_info("EL2 not supported, skipping nested tests\n");
+ 		return 0;
+
+base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
 -- 
-2.43.0
+2.34.1
 
