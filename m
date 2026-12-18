@@ -1,97 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797565161;
-	b=T71/m6TdSECzh+2G3NEmSxTurylEBfvfMuZQIDUpk4tDEZF1kHBFl3s72vfJptOYFIlh
-	 T6/+39OwcYgyqiBLJzyty0rtFlUA9o4FStmnUisvaZWo+9DcUclJdmeGJwY39G1DGbv43
-	 X/wcK7mG180MhpNlqJ/zQnuHa5ZD9Znaxf3hQl+D4FgM1DSN9A5apZfTqUtNcQs+TPMa8
-	 3mUFgbg58j3Lg3P/h7Yb/kRS/yl42xrbiYAeZZD2aFVAmH3BB2cdRCVphv4dh8DXAJwYw
-	 ettKR9aHS7ErhemiwLCEQ8A4CK+G1CGZQePP1m3UwQqzv0j8sb9zirypIzH0LmA7pYg==
+	t=1797565184;
+	b=VA175xW5eODoGCLvmXyYFBgLmJcI3VA8FiIx0nlNRgQU5rCbohHOnJV1ugA7dCLhy2yi
+	 Jv4uhjVXU/TTCdv28s7S2WOso/Q2OASMuoI4c8clx8uXNqkpy54RXL9dvhReYIbM8wIwL
+	 arllWEHimdC/qTuhxakANV3YMtT/vAG1794clR6XQqQfzXl2A/g8wg1FIUlJHUpAPkpsF
+	 2JbAvRomnARRZHzSnOAQUTyFU+ABto1SSyOyzQRKod7uF7JtBFyJdjzO4wkQH5H9NSOmM
+	 6D7VFe4ErhingIWWiizlrpPIYyRcSyz0+bSUikwnhGyinEEGZdU75Put2lUxtwrzwNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jIT3C1R7MM3NBaTdxTxN7YrpBMXryQBgmzdcbrHOuwI=;
-	b=HOwl2bWPiFD6CZ7bVdwCnDQbcduHa/b9B2K68isC1fjnflHdrhZaj9P8FULk50mES0zy
-	 hMo42/4FaJRXsrexC2ymFuWfkS0KbPeYQfORlbFA0Mu+tm1po7R6BfQVr8O+LQJ+vyc2w
-	 ZU9NtHQuC4omikUyW2/Uq3jlNwKscZY5LybkITATs6O/1xBRVuG1qRqgqCHzKZ1TAW3Ul
-	 pjHQfCafZlNsCc53oU3IB1o8c8YMkr5yMwnR/0hmxFiCkQb7L1SfZNXl7WPO7hgcJK4q8
-	 oMgfFTkW57NAEP+lmAtAvHbgFs1UJX8kDcIQQfGGwToA5wXfCJr1p2oAiXOxraDjlCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797565184;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=ogS4UQVYAVJwt6c2b7DZqJtJkk0Qtzu7KcagVfDViCE=;
+	b=YYhcxwcSiNO73eqXWn/pIrD6hcHy2VEH8WG7yVJaV/9x6kdVXi7Lk74bzuiKu6762MsY
+	 iahPx7C0F3yMJJ1rd08qJSSyl4rV7F4EStMs2dS0BxkDXp8LH1tDi70RvioGqE14Ff8hj
+	 HqEQJS1LOCoN6m+QsWQm1bQXThRsAtYO2YvK7ZyDjcyRbUe1V/PApn8yyaBFLoolHPah4
+	 IUmkezvF7fER5IwBCNZLgE3oFtcIxNHB7dJDVxFVb5k5J3y9qr0BQdxdfdEJgfoNWIB/E
+	 p3A82w0H+Mx9VQIywWy8d9SA/A3UFILosFtARX2+Dgbi5rL2gClabsdwnwKh/acM0kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RL89pwwQ;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=l9GPXvAY;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3CE606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:39:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB3CE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92A0606A32C;
+	Fri, 18 Dec 2026 03:39:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C92A0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RL89pwwQ
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so1754005e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:39:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797565159; x=1798169959; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jIT3C1R7MM3NBaTdxTxN7YrpBMXryQBgmzdcbrHOuwI=;
-        b=RL89pwwQ/HmvSMCrkPbmqHlTrrJxhpfCzQyQjjr8M0dYrMhJfwcLGulEXewtqmPSFc
-         pCecHCMUGxEar5IOVI4bwDVB6fVZsEcx47nhdZrUT50czHtpryHAwZCt+C/qcwyRSm+/
-         rNkR015ddbL20/h4UB9Hbdvqlj6Gpw3rkIJur4335DefctBWHOEfrXbQ+Y9CZaIWSpxR
-         uJ6E7bYJQMe9Q+6Ne69SMGHQDx/5GPrgzAqzneKxzzvVW1TVtSQCAx0la3KHoAjseebA
-         rNNEJcD355l5Zqrrsyx7TyvAqKuI8saUTNFDxqXgpmoW8gHMW/4wNUcwMMmaOqaH0ILq
-         xePQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797565159; x=1798169959;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jIT3C1R7MM3NBaTdxTxN7YrpBMXryQBgmzdcbrHOuwI=;
-        b=2ObCLVO2tajp6wNCT5o+3wH2LhuqwGvK3v0m/slR6wfF31KeeoTagJV+5sZxlGyJnU
-         YFB4B95yz3K7eWFQ+qIpeO1OcAT07GqvwoyOqQs3NonzB4PzBoaRQrJDzXWNX8ekNdbM
-         XkBVhlTVC4DalZmA3KTVc06nydOAGntubi6vAzH2wnr4G7aLN0evQPyBW0TDlG+WjVta
-         jn+bwcZ7aRIEeDQvssoJemb1nRYBX3dwnd12cZYDXR2pZvS6qHauayvLNkiTPJTs68ir
-         7bMq77QeliLxo/l+dt7aYSUt7lkOtRJs27rdwz1eczLCZFY8LHnow3PMCqZAJZyGuG5k
-         WZxQ==
-X-Forwarded-Encrypted: i=1; AL+hErENiIaV+kOWTTaerzN+DZ7DBpL9cQVxQREjmgHgTqBxkuirDLAHhifQkvMuG1ckW52InRuSjbhfbVucJak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+khfEY9ZhIu70/GPxWTXT/68o2Zd4DWgIjlNcFHxneYncFF9h
-	/VMOAYTJ6FQmYJhcypAQFed3Zrslsn+yN5OW16BsrlYiB268I394oQiIk4zrvRgWmsA=
-X-Gm-Gg: AZFdTZfJ/xOuf3GOhybgCfoFI7Tzochol4qiHnxh/N6Aw9j0VC2ZWzUEQeppRYAs7la
-	y6GLljxqdRLp6M/zsHShTM9kdbElcISCNouQuZnRLl4wA1ZlENoWrstZI6b4xQaF2ccPf94+PNe
-	5/F5xtXAWwkD4KNs5aOt1YFGdB8Fsx9EDZxXieMoLW7kKiQxHxvP2cEMAkyvkdUUoEg5TUgE37R
-	rCKFL4Szryf87BZUaBgCwCajV+whXU91nX6qlvO5/i3JLs6ShPi6dcbwSk/5A5a8peMslb0D/0E
-	WyU8jkV+vJdmlAbD4GSZz5BtZhxO0YR/1uRGsDwkeckZDtvkyDRF+8d/877W1jf2e09iCO0nN/R
-	jcdt22oQy8byNko82Rk71fhU2jRpg76S3efvW5IJuPfUq5SsReok+RUn2K662YX9++jto6kAtcM
-	oZU3pQlTsAynxR4mqCAuETCmCaoH8OaO/iItbesCO79U6kyLYgUJw7bZk+Vrx48uOvnQWZPGVxa
-	hHAxg3LHmaJEv0iEiuYpJdni1A/YQ202Ib1vQ/JJ8GoslzQkrlX4h5juEzWtaCqpXCY6jcX/+ZQ
-	ETZ3ri6VQsegTf/uu7zH0wmenrhWW7pEI1th9x1v338L9gTeKEaS3D/8tL1MBgGzpZIO2uqs4O6
-	OQlXpL+S2hs5JPhHzSPE0qqjN7kVHh+ay3/Z1svkTbVM8V6SYLnFahBD70npn
-X-Received: by 2002:a05:600c:4c17:b0:4bd:8d60:42e0 with SMTP id 5b1f17b1804b1-4bd9900e904mr72252625e9.11.1797565159242;
-        Thu, 17 Dec 2026 19:39:19 -0800 (PST)
-Received: from u94a (114-140-112-199.adsl.fetnet.net. [114.140.112.199])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm19417689a91.2.2026.12.17.19.39.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:39:18 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:39:10 +0800
-From: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, akpm@linux-foundation.org, 
-	linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org, 
-	lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com, 
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, 
-	broonie@kernel.org, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Message-ID: <aySqbkxkb_VejTLT@u94a>
-References: <20261216145245.998752809@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=l9GPXvAY
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI3dHmrD2189798, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1797565158;
+	bh=ogS4UQVYAVJwt6c2b7DZqJtJkk0Qtzu7KcagVfDViCE=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=l9GPXvAYGY0na7rfZmaZbTeKv/Ku4G6Ry3m671LRz7JFCQUTx0QrMqYZS6qGpHEPw
+	 ZSM1iMCK7AI6C718+maLmVIXi01zAzq0JST2EvXnbPd/3eadHOiHR+dcVyjN30Id/H
+	 KSLtHi/g66Hjk5qgzJdwTubBJKi4yNfZoh33QZNkdoxRQo/31SRzRYZBMk/OCWtUJU
+	 Ne6QDjOMhB7g2NYfzXmYMzhbpDbgXlRUv844cqn1UVV0GrFFMC2lbTok5ZzSpnDlm0
+	 eF5maAYHuGiM4bvZxIurFtBiquZ0yLn6OR3078BOXToUyXkUXhW+S8f/ch0TbVAc9o
+	 aHY/BkFo+sSOA==
+Received: from RS-EX-MBS2.realsil.com.cn ([172.29.17.102])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI3dHmrD2189798
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 18 Dec 2026 11:39:18 +0800
+Received: from RS-EX-MBS1.realsil.com.cn (172.29.17.101) by
+ RS-EX-MBS2.realsil.com.cn (172.29.17.102) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 11:39:17 +0800
+Received: from 172.29.37.154 (172.29.37.152) by RS-EX-MBS1.realsil.com.cn
+ (172.29.17.101) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Fri, 18 Dec 2026 11:39:17 +0800
+From: javen <javen_xu@realsil.com.cn>
+To: <hkallweit1@gmail.com>, <nic_swsd@realtek.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@google.com>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <horms@kernel.org>
+CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Javen Xu
+	<javen_xu@realsil.com.cn>
+Subject: [PATCH net v3] r8169: use new Tx descriptor format for TSO on RTL8127A
+Date: Fri, 18 Dec 2026 11:39:16 +0800
+Message-ID: <20261218033916.588-1-javen_xu@realsil.com.cn>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,22 +75,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Wed, Dec 16, 2026 at 03:44:17PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
-> Anything received after that time might be too late.
+From: Javen Xu <javen_xu@realsil.com.cn>
 
-test_progs, test_progs-no_alu32, test_progs-cpuv4, test_maps, test_verifier
-in BPF selftests all passes[1] on both x86_64 and aarch64.
+Running iperf3 with the legacy TX desc format caused heavy TCP
+retransmissions and abrupt system hangs/shutdowns under 10G load with
+ASPM enabled. Switching RTL8127 to the new TX desc format resolved
+the issue by setting MAC OCP register 0xeb58[1:0] to 0x02.=0D
+=0D
+Also disable TSO in rtl8169_features_check() when gso_size exceeds=0D
+TD_MSS_MAX so the 11-bit MSS field cannot overflow into the opts2 TSO=0D
+flags.
 
-Tested-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+Fixes: f24f7b2f3af9 ("r8169: add support for RTL8127A")
+Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
+---
+Changes in v2:
+ - add fixes tag and target the net tree
+ - Document that TD2_GESENV4 clear selects IPv6 in rtl8169_tso_csum_v3()
 
-1: https://github.com/kernel-patches/linux-stable/actions/runs/49864576032/
+Changes in v3:
+ - Disable TSO in rtl8169_features_check() and reject in
+   rtl8169_tso_csum_v3() when gso_size > TD_MSS_MAX
+ - 0xeb58[1:0] is Tx desc format bit
+ - return false on unknown gso_type in rtl8169_tso_csum_v3()
+---
+ drivers/net/ethernet/realtek/r8169_main.c | 54 ++++++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethern=
+et/realtek/r8169_main.c
+index b9068957ffa4..59d3905d8e17 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -687,6 +687,14 @@ enum rtl_tx_desc_bit_1 {
+ 	TD1_UDP_CS	=3D (1 << 31),		/* Calculate UDP/IP checksum */
+ };
+=20
++/* 8127a with new Tx descriptor layout, checksum offload bits as above. */
++enum rtl_tx_desc_bit_2 {
++	/* Second doubleword. */
++	TD2_LSO		=3D (1 << 16),		/* Large Send Offload */
++	TD2_GTSENV4	=3D (1 << 29),		/* Giant Send for IPv4 */
++	TD2_GTSTCP	=3D (1 << 30),		/* Giant Send for TCP */
++};
++
+ enum rtl_rx_desc_bit {
+ 	/* Rx private */
+ 	PID1		=3D (1 << 18), /* Protocol ID bit 1/2 */
+@@ -4370,6 +4378,9 @@ static void rtl_hw_start_8127a(struct rtl8169_private=
+ *tp)
+ {
+ 	rtl_set_def_aspm_entry_latency(tp);
+ 	rtl_hw_start_8125_common(tp);
++
++	/* select RTL8127a new TX desc format */
++	r8168_mac_ocp_modify(tp, 0xeb58, 0x0003, 0x0002);
+ }
+=20
+ static void rtl_hw_config(struct rtl8169_private *tp)
+@@ -5054,6 +5065,38 @@ static bool rtl8169_tso_csum_v2(struct rtl8169_priva=
+te *tp,
+ 	return true;
+ }
+=20
++static bool rtl8169_tso_csum_v3(struct rtl8169_private *tp,
++				struct sk_buff *skb, u32 *opts)
++{
++	struct skb_shared_info *shinfo =3D skb_shinfo(skb);
++	u32 mss =3D shinfo->gso_size;
++
++	/* Only the TSO bits differ from v2 */
++	if (!mss)
++		return rtl8169_tso_csum_v2(tp, skb, opts);
++
++	if (unlikely(mss > TD_MSS_MAX))
++		return false;
++
++	if (shinfo->gso_type & SKB_GSO_TCPV4) {
++		opts[1] |=3D TD2_GTSENV4;
++	} else if (shinfo->gso_type & SKB_GSO_TCPV6) {
++		/* Hardware treats TD2_GTSENV4 =3D=3D 0 as IPv6 */
++		if (skb_cow_head(skb, 0))
++			return false;
++
++		tcp_v6_gso_csum_prep(skb);
++	} else {
++		WARN_ON_ONCE(1);
++		return false;
++	}
++
++	opts[0] |=3D skb_transport_offset(skb) << GTTCPHO_SHIFT;
++	opts[1] |=3D TD2_LSO | TD2_GTSTCP | mss << TD1_MSS_SHIFT;
++
++	return true;
++}
++
+ static unsigned int rtl_tx_slots_avail(struct rtl8169_private *tp)
+ {
+ 	return READ_ONCE(tp->dirty_tx) + NUM_TX_DESC - READ_ONCE(tp->cur_tx);
+@@ -5099,10 +5142,14 @@ static netdev_tx_t rtl8169_start_xmit(struct sk_buf=
+f *skb,
+ 	opts[1] =3D rtl8169_tx_vlan_tag(skb);
+ 	opts[0] =3D 0;
+=20
+-	if (!rtl_chip_supports_csum_v2(tp))
++	if (!rtl_chip_supports_csum_v2(tp)) {
+ 		rtl8169_tso_csum_v1(skb, opts);
+-	else if (!rtl8169_tso_csum_v2(tp, skb, opts))
++	} else if (tp->mac_version =3D=3D RTL_GIGA_MAC_VER_80) {
++		if (!rtl8169_tso_csum_v3(tp, skb, opts))
++			goto err_dma_0;
++	} else if (!rtl8169_tso_csum_v2(tp, skb, opts)) {
+ 		goto err_dma_0;
++	}
+=20
+ 	if (unlikely(rtl8169_tx_map(tp, opts, skb_headlen(skb), skb->data,
+ 				    entry, false)))
+@@ -5192,6 +5239,9 @@ static netdev_features_t rtl8169_features_check(struc=
+t sk_buff *skb,
+ 		if (tp->mac_version =3D=3D RTL_GIGA_MAC_VER_34)
+ 			features =3D rtl8168evl_fix_tso(skb, features);
+=20
++		if (skb_shinfo(skb)->gso_size > TD_MSS_MAX)
++			features &=3D ~NETIF_F_ALL_TSO;
++
+ 		if (skb_transport_offset(skb) > GTTCPHO_MAX &&
+ 		    rtl_chip_supports_csum_v2(tp))
+ 			features &=3D ~NETIF_F_ALL_TSO;
+--=20
+2.43.0
+
