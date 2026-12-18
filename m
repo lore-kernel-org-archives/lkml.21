@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555462;
-	b=dMG3Q5y4O5bel1wnz3D4wxMZmZiDE649DbKCgA6ReIACEy7z9SsEqtwbZL/lH6NS/0D6
-	 84r042sFbCpFFgdiB/wEUYImx0kG+O4S0RwP6s0C3pxMM3ss36vTJLny9nTNA78YfyID8
-	 iODQVOEQx7ptYpCeLTzN/zBUTID7VSmEAt74dC8qbBjBJF0FQQOMDO/wvWrcXUg52e5/n
-	 DqxYimv3Ad5FzZqlstyR5B1l5TbZHVRo6WywJYXCY6ekZRToYloro83YrN7gvL3p3TfNZ
-	 kVtHz12BwBGoY037orWFkoQkHU3ZbJ10sjfpqtXcVd/Azb/IG4eUdZXi8f3ytLjUukA==
+	t=1797555579;
+	b=ieyafBivh0kjJ/7heWzOCQg3EAshi5kweJ5gfsLpPmSeVuRKfNEhbfW7o5LG8ueO77E5
+	 r31Cv/bbMhLSIWHBvuAlgryU0OAYV1nEYHiIsgK0bS5ftu2dcO4e6qiPkq/voPULMBJ6i
+	 C7sl01VPhg+H/a+DsDJ5A+pcm+ddsBPlG4W5JfHo4MZu0XHNHa3t96a3E5vQCmIt0w/7a
+	 4jhdVQvtybdb3k62f842P3SHZSHhkRBfwVkr2wDsvioeKs9V7BVIZlXCSy6CzoBBW15/Z
+	 XzTgM/kdTbfEkEWS/3DM4QT/jHejzjxzArtC3m0zB4pbF25ZxVlzNEhbGMk6esHJQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555462;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
-	b=GJsv0MrCQjOLC0H5xmrOioMysTGyVrDLDdJKU/Yx7hxumXYwbVoxFl0fMrAK/jmDKuFb
-	 jWfi3TK30U/l3sEwjhRIBIPyrsk1QN9QlqhNWC1EU2wXOzqN+bGfcwcvcV37uV2CTTSnB
-	 VLuG0nRH1UUoCQnGs/c4zyPShqUeu92vgbh3aLjjDAWOcCvBXyXwbgWjkPRwFkAll4t/0
-	 Aze4OMxPaMbZiZl08UHoxgMfi/eEr3iZtrZV0Qmmsxc+dbL1iseY95rPoMs+x8gbsxZ8D
-	 rFj1xcElgmlNAyi8t0Xm/cd16DuEzvPwVVCz96jL0LsBu3nz+Mjr0cle558yLiebqkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555579;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=EN60aI9w905ivZbmMyY8/rGEA2PciSKJTRpzDADAJUs=;
+	b=Ej9w2hwEPaIwql+RNg0uCmuOr10e+CQNIHUcQk6yI9/7U4eqlRlCS320CHGvl+gfvQTT
+	 OjFui/0Ms9XTDBDWt76jF0CrhVkcfEjfO+sPr/28J6BRHuVvlTjIS331Mkmr+CrAs3oH4
+	 uRbyHhcjFjyfK5f24f+d1ElJjETAtdi7s4xW16/amCc0byrX3F6uFkJO8IUIMUC1vkkhs
+	 3kabqGTXJSTTS+UokTF/lWy2EjLVy+UkVLCT5FGUTXBdkDcL6+LHDC7xirjyzvzC0JtEG
+	 IwsWGIGb6aI3H/WmppWkvlqJgAF7QUWYRu8vh4cU7E2THjuQodh2cl/ik2VY9mQCmbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eqgkLe0j;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7BB7B606A31D;
-	Fri, 18 Dec 2026 00:57:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9165606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9165606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMj8Of1y
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 83BA01F000D9;
-	Fri, 18 Dec 2026 00:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555462;
-	bh=RBg/jD5MZCW6odOAz+fxM1mkHgfdqxsWpwtNjIGto50=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PMj8Of1yxrcWmDM6MEncXw0MkAf9xLyuEl2TonhCjp/styQXfPNJbF/lPNDBaU6BR
-	 WdggFpovrYThtkYDkRirMflDCTMV/C0DgdTMPfr2/pTtPYlhxmje7LwqdJy/asVKys
-	 w5NN02ZVyju01lPrUYEGJGRE9jK45YKYx+NBdtIIC7xVbs3LS+qhYf6HU6B49i55et
-	 VD5APTzNeh7aaLbfDch7Aw0E1PKDUjdjSlhl/hMvfziK2Tl4TIWffMctA0gSv6Zsa9
-	 lau9n/TgYxe1v2VErF66zWCxilvxRmO4CAJ+5oI0Uy0Qz24AMeR8jYD5e8rAE3OJ6+
-	 E0yh/aBjMyX3g==
-Date: Fri, 18 Dec 2026 02:57:38 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <aySFAiD6byH5-1Zs@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eqgkLe0j
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797555569; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=EN60aI9w905ivZbmMyY8/rGEA2PciSKJTRpzDADAJUs=;
+	b=eqgkLe0jSLah0hXnPns3gb1UmPxCRTYWH1crtTWdbDe2jb0xhnbdMyvrxdE8Omvhh+BSZXfwvPR4Z16KZZHX3xOhoDxCYaLVoCNs3tikEkQHtUQgBcZuKoereLFaegL0QkJ75S9H3csJF+6OL6hDUKUR8ZBcpmApYPxNv0AFanc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R611e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHchmPY_1797555568;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHchmPY_1797555568 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 08:59:28 +0800
+Date: Fri, 18 Dec 2026 08:59:27 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Lance Yang <lance.yang@linux.dev>
+Cc: leon.hwang@linux.dev, akpm@linux-foundation.org, pmladek@suse.com,
+	zhujia.zj@bytedance.com, mhiramat@kernel.org, paulmck@kernel.org,
+	rostedt@goodmis.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
+Message-ID: <aySFbxj-5ECyBsZI@U-2FWC9VHC-2323.local>
+References: <6d0d73fe-c201-4d8b-94a3-8b57b1372385@linux.dev>
+ <20261217032133.37751-1-lance.yang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,16 +61,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
+In-Reply-To: <20261217032133.37751-1-lance.yang@linux.dev>
 
-On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
-> ...
+On Thu, Dec 17, 2026 at 11:21:33AM +0800, Lance Yang wrote:
+> 
+> How about a single sys_info_adjust(mask, extra, exclude) helper?
+> 
+> void sys_info_adjust(unsigned long mask, unsigned long extra,
+> 		     unsigned long exclude)
+> {
+> 	mask = mask ?: READ_ONCE(kernel_si_mask);
+> 	__sys_info((mask | extra) & ~exclude);
+> }
 
-Mind the few minor Sashiko issues, I think this is the first version I
-can fully stand behind.
+This looks great to me, thanks
 
-And it also pushes forward lockdown-hibernate progress.
+The funciton needs detailed description about the semantics, and
+maybe the parameter 'mask' could be 'user_si_mask' to emphasize
+that its a user-input value? 
 
-Br, Jarkko
+- Feng
+
+> 
+> void sys_info(unsigned long mask)
+> {
+> 	sys_info_adjust(mask, 0, 0);
+> }
+> 
+> That way hung_task could use sys_info_adjust(mask, extra, 0) and watchdog
+> could use sys_info_adjust(mask, 0, exclude).
+> 
+> We could keep the existing semantics of sys_info() and leave __sys_info()
+> static as well. wdyt?
+> 
+> Cheers, Lance
