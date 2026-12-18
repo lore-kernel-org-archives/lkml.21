@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638027;
-	b=yxP4jQ4Z9Zayj7gMftRyL78rNCZ+eWFCZl7kKwZOTTRtT5rjpLzmF8q3riIQUVL3HxZN
-	 fXme/yOKO3xxDZbcYHLqijWKFVkvTlJK9pgqMQDLBMBBX315Wl98z2lv0vxPsVjuJJFc0
-	 UhR3XjARbwQQdj15TX+LkLa5lCA5JRryAURBqpGdvIUvhQgA5hlt8KaWXKwNmZ5F7Q8zx
-	 aWzD1h5tLFBNYVs6vNWZQWamSfGEU25cq0WnSic+98RtlGOipsJXs1DRzQDrEah5+knye
-	 EPT50ljyYm9KlLkTVYCkacVcjbJon6+B2W7FmUKaWoUD10h01DK75JXBPSAWLmcv6WQ==
+	t=1797638028;
+	b=iCdP9O2fwC5MwB/WUdZT33KOpmjGSaMzqTSrj+xiU5jaLCkehmpq5juL0x1V9nYJ1c4W
+	 RL/2ml4RdXc+Jb//BkQV0o/eVWQEetfYuS7HG162nSgQQ6Hyo4ICoZJ4IPMvxgxbxcVsy
+	 HYAJ4KeKTG/krd4Oj6qTOjjwXTvssCDIh35+kZOin1GR66NlIxijxT87JnPzxglWefyKR
+	 lGfwBhtgaRGNTmzyP+WWQ6Fw04R322YfbKgARdt0CshuHkgJMpmIG1OWcjRcQiG53PRA6
+	 872oDimXI/eT0FJKdVpai7eAJvanUT6sBie/QmyFbBEOelr2xZ/ufkYGaMyyV4cH0qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638027;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	b=BgxIvObaq+txlOwVpd1Zqf015WsBh6NTje3bm1f2WHVgPlAIn8T2BkR6+MpuJpuMxLwC
-	 vaeqwPR06d6O4y9W6rss8P7U85OsR8U0IQS9R7/Ke4dbja8mZeM1IjEKUhT+7XZjyspDz
-	 pei/QXucAXyXM/RMQKLL/y/i6Z3jxpO3jj2RaXHs4BODEt4VVvw/IwXcItNdpC4BS88tD
-	 KsCjW2Xqy7RyJfRWLIvtlLFam87QNwyt/E/TV38rmctOWO0GvbbjNC5vztFHLIYQ6NrHZ
-	 qOXT6NQOoVjbkikXxa3bC1+ayTS6fhv1LbpyVg8VgFMdNJYnwMhiYKjY/dy6/qdsW3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638028;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MvSzKA92fxVdVrSb0prUwf0akojZCVaLdjOGdBEYA2k=;
+	b=vzTeFur0FonzCBfgcS6XnqAtBrFFiHBY5KSlbzYmL78ezTwy0hK1HFoavWzVKM8QMyjM
+	 1w4Wz2Fzw03/5fQFiRTTsmIWW7DDF/jDotqm3dfcrE09FdhnOpL/NYZjw+fThlI0clsKq
+	 RTAecUoZuypgzhgVvNqsnqMNfuz9E/WnANx7Vd/JZAxMO/XC+Cjb4Ardt7/oeGfFlad+D
+	 XYN6i1HIKZ/OJbBxnE/xmJHqPmVkKwirx0zHzh43RBJNxKb4VgX+QoXf3lB33Q9QYPRmZ
+	 yJLELABhmaqUAplTYafityXfR4o3vpeAeuqYk1GkXU24Uv6V7TzQ4T74jsbS4zZhvBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IhsDNvIc;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2093A606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF882606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:53:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF882606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9D6E1F000DB
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638026;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	h=From:Date:Subject:To:Cc;
-	b=MbhgLvwEyc7aL3Tl+qlsRSdoUikPb8l1ahuzdhI2lqLQLG0iYTiiCqdjNYM1Rde+I
-	 WLlEwSEcMDs5TSKeZAZ3cm7F1sKQGEmm2G8ywx6s3sqWqmW5vPBzu6cxVdBy846PqS
-	 6jrsTjFJu0jOZ7MIGUR+LjRMz7UbwLcrGHXpzYF23rkm/urjNoML+J9uJ40pBqHrHT
-	 xMI2lUVK7InZmm10wqRTZvKQ6tCNXKHRa9rwcrEVU9REvqOoLWlPq56uLQ4TSx9sph
-	 WqXH8n++fHM9gGnxImAj5zAXyatsj0kGq39Nr0hQA123C+nvOn/xIs2Wn50h0Je3nU
-	 ESBPHCtLv9VfQ==
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7db1bb9523aso946240137.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:53:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFivOLNI+KGhzY9rKfpqoVuuhQt+045K9AlAA0D+lCoWvhHScBTsVqmJTrAspFcxXNxCHLcqrDenP/J/D8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbOWKu22AMeAjKEexuz+AiwAt7o/QRWY238gxzAh9tO8PGNDJC
-	8OW+4gvRJCkmQvOF3OVhhFIZhwJ1o8VI2c1SJpTOUgG8vQQHm3bJuZeUmhmWIqrK6fNAra6q/nx
-	isEiFe6WampZ2C8ZAq6yGW8LyP2yzZT8=
-X-Received: by 2002:a05:6102:8097:b0:7db:1742:e21b with SMTP id
- ada2fe7eead31-7dd8adea1c8mr500157137.4.1797638025954; Fri, 18 Dec 2026
- 15:53:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IhsDNvIc
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so3629880a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:53:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797638027; x=1798242827; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MvSzKA92fxVdVrSb0prUwf0akojZCVaLdjOGdBEYA2k=;
+        b=IhsDNvIcJj0YJ3guTCoEboxLQrXCw0rQuOhNET6XimrEfliJN6+RGrJQ75MoSrrcWi
+         +IozleQ8xakt/BmtzSlWoA+JrCKBnxvO/rR0/cLfSVkIRzF1eZtZN80GhNaWKxWG7sXR
+         /npsg43t5TNgrmuoxggaemMxNRNFCI6f722BGMgbOp4hgvrqR6FGeopOxfABCyACBOs+
+         vT08V1T8UsL3dQoiDZxzq3VmCkPb3GcZ0w3XGfS+4DL0sVPwcBD3kWxIZZXg9tv6mSkM
+         Y9UFexMw/7Z6lNJP3T6vNw8Kr7CMSUeL5S9p70+HUTZt1GN9Eugw1HCMXMieWT/GKYJm
+         4IeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797638027; x=1798242827;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MvSzKA92fxVdVrSb0prUwf0akojZCVaLdjOGdBEYA2k=;
+        b=z/PdjDl+hqQVwM9xe5X0jvLtgBkO9hOeA06ztxELJQI6nSn5maSqt2lfBs9PMDZ7ln
+         4wEZ+SnLAsKAbPrci/rsQFu/agtpq2B9tqbjOHGnhYsLVWbg9Vv9vQ5/jGXknbKrMcnr
+         rwYldaaS+TCancK3wq5yph3mnpg0HZyUiytOIVmOZujy03HdOreN706KF+q7+ZHTX+Xv
+         RtD7E7Raei0dgSPNCwqbFamq3bR7yw0v07ltbeuqUoBWrNe91DqmjRJepCI5wswP+Ndf
+         wdpW7NbZWRo1E2/DMtRwRM559W9aIzDTfUHNzvHItMtRjzMDozrksLIci0NtYzyMBYrH
+         W6yA==
+X-Forwarded-Encrypted: i=1; AL+hErF5yyhCYvZl/jxo7wF47sfXIzM2Z4hB9G+15NgtEhQoF6V67+uoOmi46YMdjDgLHEQz4Z/sX+oD0pYGXtU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtZKfGk9ECZUCqEjISCy6CZJNNMyKhIJXyabJ4Bn4miZYc1wjE
+	tNQg9U/98q1PsAoWFJb/249rGgEbok7fLq/lYVv6E2s5jtfmHy5k676+ow1j+DCAuyvBaMfpDpf
+	chOhWHw==
+X-Received: from pjhu60.prod.google.com ([2002:a17:90a:51c2:b0:3b8:cf9:88fd])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1d46:b0:3b5:35eb:5e86
+ with SMTP id 98e67ed59e1d1-3b9b3d4c021mr118951a91.59.1797638026739; Fri, 18
+ Dec 2026 15:53:46 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:53:45 -0800
+In-Reply-To: <CABgObfbOgd3=MtbBFsXv4uhnr-Nv6SU2+nOGzDDEOPp3BOjzzQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,103 +79,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Sat, 19 Dec 2026 00:53:31 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-X-Gm-Features: Aa3M54rmkvt7OfZ_D_OKjxt6g4GTD-m-MlqvK9rUKgUKo7SjHWZIGdo49H5n5ls
-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-Subject: [GIT PULL] Platform profile support update for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ACPI Devel Maling List <linux-acpi@vger.kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Mario Limonciello <superm1@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <20261216042525.65520-1-seanjc@google.com> <CABgObfbOgd3=MtbBFsXv4uhnr-Nv6SU2+nOGzDDEOPp3BOjzzQ@mail.gmail.com>
+Message-ID: <ayXHiTV9nchEJ9ZS@seanjc-mac.roam.internal>
+Subject: Re: [GIT PULL] KVM: x86: Pull requests for 7.5
+From: Sean Christopherson <seanjc@google.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Maxim Levitsky <mlevitsk@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+On Fri, Dec 18, 2026, Paolo Bonzini wrote:
+> On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@googl=
+e.com> wrote:
+> > Nothing too notable this cycle, just lots and lots of fixes.  There are=
+ a few
+> > conflicts, but nothing major.  Details in each pull request.
+>=20
+> Pulled all now, thanks.
 
-This is sent early because I will be mostly offline for the next two
-weeks.
+Woot, thanks!
+=20
+> The only thing that I'd like to have on top is the async page fault
+> fix; Sashiko reported an ominous-sounding issue on AMD, which is
+> certainly worth seeing if it can be fixed, but VMX has always done the
+> same thing. It requires an asynchronous page fault vmexit, tracing
+> enabled, and a page fault while perf gathers the userspace stack; and
+> considering it's not 100% a regression, I'd rather do it in the new
+> year.
+>=20
+> There is also Maxim's APICv fix which is -rc material. Again, Sashiko
+> could not keep its mouth shut about something that sounded bad, but it
+> can only cause a killable spin in vcpu_block() for
+> KVM_MP_STATE_INIT_RECEIVED; the VM works correctly, it just doesn't go
+> to sleep, and the same spin can already happen anyway in other ways.
+> I'll rebase the series, fix a couple minimal bisection issues, and
+> send it out; l don't know if next week or when - I'll be out until Jan 6.
 
-Please pull from the tag
+No rush, I'm more or less going to be out until Jan 4th.  I'm going to chec=
+k
+email M-W next week, but unless something is almost literally on fire, I'm
+not going to do any real work.
 
- git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
- platform-profile-7.5-rc1
-
-with top-most commit 1be80f776a832fd2ae441b81bf0b2724a4587eb2
-
- platform profile: Restrict the core prompt to COMPILE_TEST
-
-on top of commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-
- Linux 7.4-rc2
-
-to receive a platform profile interface update for 7.5-rc1.
-
-The platform profile interface allows user space to pass its preferences
-regarding the general platform behavior to the platform firmware.
-Multiple providers of platform profile choices may be present at the
-same time and each of them is expected to register a platform profile
-class device allowing user space to choose a specific platform profile
-in the given category (for example, "powersave" vs "balanced" vs
-"performance" or "silent" vs "loud" etc.).
-
-To begin with, there was a single platform profile interface under
-/sys/firmware/acpi/, but it turned out to be insufficient because it
-only allowed one set of choices to be provided and that was not
-flexible enough for different use cases.  That interface is still
-present and it attempts to aggregate the choices coming from different
-providers, but in some cases the aggregation is tricky and some
-providers needed to add special "compatibility" values to their
-platform profile choices to make it work at least roughly.
-
-Moreover, there is a plan to use platform profile providers on
-platforms without ACPI where the legacy aggregate interface under
-/sys/firmware/acpi/ won't make sense.
-
-Accordingly, this update from Daniel Lezcano moves the common platform
-profile support code out of the ACPI subsystem and makes the legacy
-ACPI aggregate platform profile interface optional.  It also updates
-the documentation to reflect the interface changes.
-
-This material had a merge conflict in linux-next with the drivers-x86
-tree:
-
-https://lore.kernel.org/lkml/avtYzidDS9_4b9QU@sirena.org.uk/
-
-Thanks!
-
-
----------------
-
-Daniel Lezcano (5):
-      platform profile: Extract the core from ACPI
-      platform profile: Complete class notifications and registration cleanup
-      platform profile: Document firmware-independent profile selection
-      platform profile: Make legacy ACPI aggregate interface optional
-      platform profile: Restrict the core prompt to COMPILE_TEST
-
----------------
-
- .../{testing => obsolete}/sysfs-platform_profile   |  12 ++
- .../ABI/testing/sysfs-class-platform-profile       |   2 +-
- .../userspace-api/sysfs-platform_profile.rst       |  55 ++++++++--
- MAINTAINERS                                        |   5 +
- drivers/acpi/Kconfig                               |   3 -
- drivers/acpi/Makefile                              |   1 -
- drivers/cpufreq/Kconfig.x86                        |   2 +-
- drivers/platform/Kconfig                           |  35 ++++++
- drivers/platform/Makefile                          |   2 +
- drivers/platform/profile/Makefile                  |   5 +
- drivers/platform/profile/acpi.c                    |  15 +++
- .../platform_profile.c => platform/profile/core.c} | 122 +++++++++++++++++----
- drivers/platform/profile/profile.h                 |  17 +++
- drivers/platform/surface/Kconfig                   |   6 +-
- drivers/platform/x86/Kconfig                       |  10 +-
- drivers/platform/x86/amd/pmf/Kconfig               |   2 +-
- drivers/platform/x86/dell/Kconfig                  |   4 +-
- drivers/platform/x86/hp/Kconfig                    |   2 +-
- drivers/platform/x86/lenovo/Kconfig                |   6 +-
- drivers/thermal/intel/int340x_thermal/Kconfig      |   2 +-
- include/linux/platform_profile.h                   |   3 +
- 21 files changed, 255 insertions(+), 56 deletions(-)
+Enjoy the break!
