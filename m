@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586267;
-	b=xmUSnfSEFtKcOEVWCSKwx532UB+TpMButsWlIfZUZu/Jwqdk2Xjxr3qtJpRB4pPiN/C8
-	 K7PZ67IT7RhjKhRi1aX9SpwCWQ9pE0O9sRoCq1/ekYOSc8tFkiG73fyvZDmWFfEhEi/X6
-	 SHcxdO4Ydb3JfttFknthgmmTTFMOC1pvrLZdOwEaxp1sXxSxJAKFzoT1CLw2W7Ztgm9/+
-	 whktOaC5Db/cMZEgzA5DwywzZpyopHRPCbmDtCW8PD1xGijqGcu57cr+OTzA2j+9fG4tP
-	 TEa3LZIgy5zv+S9jn5pmJCmqEy+L5uOS8Dkb2rpKgp6tg5I6DkxVoid5l8HMExbLGUA==
+	t=1797586276;
+	b=Nyf/lOB86YjTVwtZLgrQnuMVo+XG1sYt/RAzwTwWByscq91OpcF2m77FJYismcIPmR2+
+	 n4XxLr2bBMU84GWjWyObSJB6yAgEAxUXbPIrH7A7pDsydtvDeQt6VztzwAxg0A/00sVTp
+	 McX6k+aZHwad6UumK342JnIjsExdlyDPcFhB2iBg36qTlKt7mcaIXoXUgwWF/6vgWS3d6
+	 MCa8h9igIiQcPdon+zV2wAbn2yACV7k0ZoQ6TxZGeAhbqpB6aQzBkyUqt/lUFTYEOANuu
+	 cn7qDPd7fd67xdLr2zbkicj088KkjPaPh3SawTlnbmQhFzCPGrsJWUMHCFfxGF5uaXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586267;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mR/6DFIxhnyR8jjcAzVec0TyeDd2tQ64k2ZgPblDGuY=;
-	b=Ms2ldLZw+cOU5xF7sj89S2DXLtac9BW/dflCVGz4W32oixZ25Nq9TwEDDLMTH6bMFAC5
-	 rW04kAr358FRD+YwQ6pIarkFGDvq5QrkbfQX+9+M752FjrfKJR1J9syNyNB2fMvvSN4H1
-	 gzqibFHzalcLfBxIi7HqPf2KWGn6bZa1ggA0zaJa3QSXDQVX4r5lLDkjUg3tuGYPmMSaK
-	 kiVXOhobl6UI3ZWwHydI2ghW+M6ePqE9kjEdJAOPxR/WnOOYudhmF0QpbBUPAnpX9bbgG
-	 l6AD6PvHPVmebimvcLVEhnN0Nfu+rEheE+A9hG2eSzm1w9q15QijidRanx9Xbf9rNsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586276;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=g4eRW9cPJYrw2utd/wK6A+4zEl+TpJm3Ct6tEUpM6ow=;
+	b=TvAe2mAy5dzMzQqrqajO2QoOXPO1ChsNr6mEKiEpzFMrCUQICy8dfWNz4+zwQuPhO2i9
+	 QDPFtv+rLglAN6lQcEB6qlPwb8QxwO+pGmS3D9HzEDzQVqZXUUSszIxMcMo2z3Ke4lKo0
+	 OpRgq+rQbHFpkbrY57FQV9Z7hK+Og/i2QfGgKryir3rS8HQUeRviHFzynQkbT76d8f5yX
+	 /NUUo1sQPFeEbck9Z3Nx9VGclzOERCnP6xuE9Q5XcFQKFk8DPytTwGStpcTbXeN5YhSe1
+	 qpfZiHQDD03tSn1NFLAMgjvz9pcGtkDiRPAN1Q7Z9ARUXOHmQzILYldTRFMjgeeHa8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2geqtyv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmDGN56e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D4E606A32D;
-	Fri, 18 Dec 2026 09:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12F0606A32F;
+	Fri, 18 Dec 2026 09:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2geqtyv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72D51F000D9;
-	Fri, 18 Dec 2026 09:31:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PmDGN56e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73B1B1F000E4;
+	Fri, 18 Dec 2026 09:31:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586267;
-	bh=mR/6DFIxhnyR8jjcAzVec0TyeDd2tQ64k2ZgPblDGuY=;
-	h=From:Subject:Date:To:Cc;
-	b=O2geqtyv/9li7+nbVICC2Khz2VF3UUiVGlLfeqA6HWmA0lQ0rWCrPM4g2fxNAvtnE
-	 6l4TIrWeYnUBRFTK8S4qeqvuSItaataPu1gHupmmEpm/PCYU7pug4rRL9qFWQTNlQj
-	 v3KPLmH9dhzwRlkL8dOeDmR/o/ozWTiScyL4bH978kwNfvOK3+Zk5ab07JUxB18BHe
-	 ZuiCU6fLlYOzWmRSfpy5eGmGVnxjERZY3Hcf4aIKzNk4I+EzzhSMCasP15xtVZUghX
-	 e0UUPW+5ol8NiCelQaB4c4UB+AgQoUSbFmXdXynHKtWgwSMew7fLHkiWYB+LFU+A1X
-	 DDemee3OekpNQ==
+	s=k20260515; t=1797586276;
+	bh=g4eRW9cPJYrw2utd/wK6A+4zEl+TpJm3Ct6tEUpM6ow=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=PmDGN56ea6Y4KP9hDtCgLoyalNCb/Pr1nmOE9fxDd6B/X8BgxPAdYZ58136vADzSh
+	 vQqhSpcXJentsnYlAkwSt3glaojrhWW7yvZbGPEOBuF7TkGH+LWkji/vJL2y2pGLb0
+	 643LhvmAngEWgxOSBCjChXkdQon8tYg9nYlhoF6iFMB4vDMxnG+lG4WKgp0F/rWcKN
+	 eTt8WUrTqE0CmM/VH66Xvh0WnCNSwerfwc99FR8poogFl6fnQkjJwj61vT4Hp9Pj7K
+	 vbjtmWYp1dsRiUVqF/R/3wdl2q6rsoEdLsEr3jCxWN3jCfrSYI0f9aB92a5tbqv148
+	 S+31oXgUv1r8g==
 From: Hannes Reinecke <hare@kernel.org>
-Subject: [PATCH v10 00/11] nvme-auth: switch to use the kernel keyring
-Date: Fri, 18 Dec 2026 10:30:35 +0100
-Message-Id: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
+Date: Fri, 18 Dec 2026 10:30:37 +0100
+Subject: [PATCH v10 02/11] nvme-keyring: use user_describe()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,12 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADz9JGsC/4XOTWrDMBAF4KsErasykjX66ar3KFnI0sgWKXaQi
- 0kIvnvlbOpi0y7fg/nmPdhEJdPE3k4PVmjOUx6HGgS8nFjo/dARz7EWTILUQkjgsa/9lV/oXvL
- Q8VlxcAlaH0S0AVm9uxZK+fZEP84193n6Gsv9+WNWa/uXtoIckw0mOic10fuFykCfr2Pp2MrNu
- CWaIwIrYQVRalUAI9WO0P8Sel0BVnrljEDf7gizJfQRYSpBpBqbEnmUZkfYH0KCPSJsJYxtEZ0
- EE9WecBtCHK5wldDJK4sIojHxF7EsyzfRL0jaAwIAAA==
-X-Change-ID: 20261120-dhchap-keyring-v4-09f0bac1d8c5
+Message-Id: <20261218-dhchap-keyring-v4-v10-2-12bb3090bc9a@kernel.org>
+References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
 To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
  Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
  Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
@@ -71,133 +67,59 @@ To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
- Martin Belanger <martin.belanger@dell.com>, 
- Ben Boeckel <mathstuf@gmail.com>, 
- Martin Belanger <martin.nvme.dev@gmail.com>
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586261; l=5409;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586261; l=1378;
  i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=DzED+u7SBHpTNOtwV1ptSjKhnKRWnSYHjBofmOxYm8I=;
- b=lnvIMitR7aQzyI3YXb/Je0E3TbwvP5US7lw8GbTHB6oNmbkZ+DsjhNlzt8Cz5J7lABWqiY8H2
- UcCd8EfLlszABZe7g/XRh30v4h/8Kee6MRhlxy9ish2jBPOPflHk5Jr
+ bh=T32buuyk1ZKerXW1QRGbo9rl1l9/fX15rgMa6YWCKrA=;
+ b=c7C+QXuZFxsRv1NBln9XEt3Y2jL5AYdTT9a5CXWsGss3Nu7+JrM3xk2y7nCaUUWb0xXcQfixW
+ dSYaLkhNrMlBjc+/1TGAY2wjY/sTPvd4MAQ/EiQ/HD/79D+JCyddZVN
 X-Developer-Key: i=hare@kernel.org; a=ed25519;
  pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-Hey all,
-
-the current NVMe authentication code is using a hand-crafted key
-structure; idea was to have the initial implementation with a minimal
-set of dependencies.
-(And me not having a good grasp on how to use the kernel keyring :-)
-That had the drawback that keys always had to be specified on the
-nvme-cli commandline, so the use of pre-populated keys (eg from an
-external key store) is not possible.
-
-So this patchset switches the authentication code over to use
-'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
-(namely argument to 'nvme connect') remain the same, but the key data
-is converted into keys which are stored as a new key type 'dhchap' with
-a random UUID as description. These 'generated' keys are ephemeral and
-not linked to any keyring to avoid interactions from userspace.
-Pre-populated keys on the host side can be specified by using the new
-settings 'kxchap_host_key' and 'kxchap_ctrl_key', which accepts a key
-serial as argument. The keys have to be reachable from the session
-keyring; other keyrings can be linked into that to make them available
-for authentication. Once pre-populated keys are used the keys themselves
-cannot be exchanged; if a key rotation is requested the keys themselves
-need to be updated via 'keyctl update', and the key serial needs to
-be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
-to start re-authentication.
-For the target side the configuration interface stays the same, only the
-'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
-key serial, too. Once a new key is written into the configfs attribute
-the old key gets invalidated so that any currently running authentication
-is not interrupted.
-
-The entire patchset can be found at
-git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
-branch dhchap-keyring.v11
-
-As usual, comments and reviews are welcome.
+The .describe callbacks are indentical to user_describe(), so use
+the generic function.
 
 Signed-off-by: Hannes Reinecke <hare@kernel.org>
 ---
-Changes in v10:
-- Another round of fixes from sashiko
-- Switch to ephemeral keys for generated dhchap keys
-- Link to v9: https://lore.kernel.org/r/20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org
+ drivers/nvme/common/keyring.c | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-Changes in v9:
-- Rework to drop the key description argument.
-- Use 'lookup_user_key' as suggested by Eric Biggers
-- Use 'struct key' to pass key references
-- Reshuffle patches
-- Link to v8: https://lore.kernel.org/r/20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org
+diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+index 87cb51e1f5a7f330af4705f4058f661d15f5984a..04dc2f6007f2576519d6c7eec112fc37137cbbd0 100644
+--- a/drivers/nvme/common/keyring.c
++++ b/drivers/nvme/common/keyring.c
+@@ -4,7 +4,6 @@
+  */
+ 
+ #include <linux/module.h>
+-#include <linux/seq_file.h>
+ #include <linux/key-type.h>
+ #include <keys/user-type.h>
+ #include <linux/nvme.h>
+@@ -42,12 +41,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
+ }
+ EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
+ 
+-static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
+-{
+-	seq_puts(m, key->description);
+-	seq_printf(m, ": %u", key->datalen);
+-}
+-
+ static bool nvme_tls_psk_match(const struct key *key,
+ 			       const struct key_match_data *match_data)
+ {
+@@ -85,7 +78,7 @@ static struct key_type nvme_tls_psk_key_type = {
+ 	.instantiate    = generic_key_instantiate,
+ 	.revoke         = user_revoke,
+ 	.destroy        = user_destroy,
+-	.describe       = nvme_tls_psk_describe,
++	.describe       = user_describe,
+ 	.read           = user_read,
+ };
+ 
 
-Changes in v8:
-- Included fixes from sashiko
-- Separated out 'psk' and 'dhchap' keytype in separate files
-- Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
-
-Changes in v7:
-- Fixup next round of issues from sashiko
-- Modify to use key_serial_t instead of 'struct key' to pass key references
-- Include suggestions from Martin Belanger
-- Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
-
-Changes in v6:
-- Fixup next round of issues from sashiko
-- Fixup kbuild robot issues
-- Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
-
-Changes in v5:
-- Fixup issues found by sashiko
-- Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
-
----
-Hannes Reinecke (11):
-      nvme-auth: modify nvme_auth_transform_key() to return status
-      nvme-keyring: use user_describe()
-      nvme-keyring: drop nvme_tls_psk_revoked()
-      Documentation/security/keys: fixup function name
-      nvme-auth: wait for authentication to finish when changing keys
-      nvme-common: Separate out keytype 'psk'
-      nvme-keyring: add 'dhchap' key type
-      nvme-auth: switch to use 'struct key'
-      nvme: parse dhchap keys during option parsing
-      nvmet-auth: parse dhchap key from configfs attribute
-      nvme-auth: distinguish between generated and pre-provisioned keys
-
- Documentation/ABI/stable/sysfs-nvme  |  33 +++-
- Documentation/security/keys/core.rst |   2 +-
- MAINTAINERS                          |   2 +
- drivers/nvme/common/Kconfig          |  12 ++
- drivers/nvme/common/Makefile         |   4 +
- drivers/nvme/common/auth.c           | 220 +++++++++------------
- drivers/nvme/common/keyring.c        | 155 ++++-----------
- drivers/nvme/common/keytype-dhchap.c | 365 +++++++++++++++++++++++++++++++++++
- drivers/nvme/common/keytype-psk.c    | 126 ++++++++++++
- drivers/nvme/host/Kconfig            |   1 -
- drivers/nvme/host/auth.c             | 166 +++++++++++-----
- drivers/nvme/host/fabrics.c          | 196 ++++++++++++++++---
- drivers/nvme/host/fabrics.h          |  14 +-
- drivers/nvme/host/nvme.h             |   6 +-
- drivers/nvme/host/sysfs.c            | 332 +++++++++++++++++++++++++------
- drivers/nvme/host/tcp.c              |  23 ++-
- drivers/nvme/target/Kconfig          |   1 -
- drivers/nvme/target/auth.c           | 208 ++++++++++++--------
- drivers/nvme/target/configfs.c       |  62 ++++--
- drivers/nvme/target/nvmet.h          |  15 +-
- drivers/nvme/target/tcp.c            |  13 +-
- include/linux/nvme-auth.h            |  15 +-
- include/linux/nvme-keyring.h         |  48 ++++-
- 23 files changed, 1493 insertions(+), 526 deletions(-)
----
-base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
-change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
-
-Best regards,
 -- 
-Hannes Reinecke <hare@kernel.org>
+2.51.0
 
