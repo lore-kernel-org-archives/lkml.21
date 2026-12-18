@@ -1,122 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604176;
-	b=hJy5Mup4BXgA0i3bWxg5pFaA5ic9//KSmVzVcFeFurtTikADwA9TIuDsGOdLrrGgFIAL
-	 QBN3JWFEHYVE+RpyS2UxVPPcVAA2zJULxl4WyNHeBdYg5GPGM3w1xlE1cTLZb/Y2x6rgl
-	 ZGqC+Y0fjWlgfZvxmqh/0+J8ZVZEJ2euCge3vf56wuo0mTICbr5Yz/kA6p8HPNHkSECa/
-	 7A1T6+rrEcGKYg3xZpAeo/oCqlB8P98/y1G8L54QaQ1nTcM+EifU8PGmPpx+NvzH92BWF
-	 oIuPNPA6+pZdIstndqsHyu6ctO3W6E8NwlKpvpmEs5Ud4mIjUrMrP4B2V5866nm9H+A==
+	t=1797604225;
+	b=yHbjaMinHid/YwDoUsIG/WQkPDpMSb4YYCSUuSj6Il37v4Tl+nmrexR4PjJ9axVB60j3
+	 eVx12zx1kAyhgoHChqolxi05gWkw7MMsARcu7toMeckOWggL1+w8QVjS3evCk2jQwfFMq
+	 APP8I4rFovaBC03DNmNHm5cD0vUC3647fArxZqOXQE5TqGTSkgvwIqo9RjKxx1GrHIvjF
+	 SAn+2HK36m8Pp+eiu53XkFRbVPBSyddwTnW2f0289zFUbMoQdcsnTu7Nt5a8vuNhPu3ek
+	 jG+qBdPZ7jwy4CwTaaC2IhazpRfleDXjpgZB49ZaO7A1vWIUkEX1RQxjcQ9f4IArvhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604176;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/05B+7ZPWNCdGfg0DlkhHMHhk+nIo1rL78Ta/uPr9R4=;
-	b=KukwAKgQvCoz0K//iwgHQhvAdDJ5c8YaT68hiUnntF2hlZVW4KhF9y3nJ0O+J08/axv/
-	 CqxPTUGzN+A/7+Tn27tNUUF2usyWvAex4PZlGPllYOrP7vz5ENmNqjBpdb2BXMSJ3dKpd
-	 VauTBZYE9nsTgwc2BabVokABicyr9XTtNoqotqgxbIRa+ZPJuYprk+KZE4Pp9d4YpiyYs
-	 L50oJ1a2slbNOylPoKNSpgNwz/oR2yMtCbM0I5ul4DchrX5PsR8fE5m3UwvVVI8sOyhM4
-	 2k63Ivzd/HAh+zzr67+wtwWeWgnYhjy7DnVrG+Qn7M7Y5cOKOVoWjfuJH41ynqsxHpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604225;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:User-Agent:
+	 MIME-Version:Content-Type:X-CMS-MailID:X-Msg-Generator:X-RootMTR:
+	 X-EPHeader:X-CMS-RootMailID:References;
+	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
+	b=Dax7JqWUndQJGuQLhoQ6kGBMfGbwpdvzbul2unj1ieTDOporplXbsWqYsrNZ9vtB0fiJ
+	 U69UEWZ9W8oYVfOxW1ogrpjEe/yc/AnM/PuT/r384eVJoGbADTzP0oQNoxmjIHc9JyqnL
+	 a1iwi+GYHt3XbRqjDOXKZhUOF6klh3e9Cg+CqaWabi0MnHYbQ8OokJH+44ygO5kX2iquv
+	 Nz+N74N5uNeP4fw9flOQaR+FcpC8EbAIHQqrwGFwSGgnfpl+hurqVL6Q2D/YghBXyTS+c
+	 qKGz4ag6UgyYBR+kfiRCUenh8ybO4hecjIiV9XJPORuIP7w3S2EmmfjQEz3QX/m6n9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=OziPsB7p;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oWDhaQp+;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB17E606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB17E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B00606A333;
+	Fri, 18 Dec 2026 14:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B00606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=OziPsB7p;
-	dkim=temperror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=oWDhaQp+
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 785B813008AD
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:29:30 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:29:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797604168; x=1797607768; bh=/05B+7ZPWN
-	CdGfg0DlkhHMHhk+nIo1rL78Ta/uPr9R4=; b=OziPsB7p43bG/bk4gf1+ISgMSG
-	rgm3V2u7xo8x6ealAJT4KSiDJYeh8+FeoSAnTlFlW5iNqS1TT4yK01BY0NpR9tgp
-	4/63UH5sS+wCbvSXRhaZr1Fb+OvM03Cq5Kl+wYAV5qwLY+L+JeRR+c9fomCgjBcd
-	OJtIm5WS1CEHxNjs7vGDKpwg1lJTeXhZsMBgysqftOxccxGrl3C/8r1nC3iERNB9
-	FBd+qXjBtomLbMeY0tql26nYRNUrh9SBy5AoRW+n/+iEit9Hv6ogE/KHei8IpNJJ
-	1CtwUuvsjwYwC9J+mMJg04r62fV/xJgun3Bwc3YS1WXA7+faG22UJRnVsHzQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797604168; x=1797607768; bh=/05B+7ZPWNCdGfg0DlkhHMHhk+nIo1rL78T
-	a/uPr9R4=; b=oWDhaQp+vAs5QFawujF/3DH/tdPO1MBoz11w95/AXE3KKIhlm1f
-	NuCIa/mwnLCwT/oxBKOgpykPwVXHVd2B4mAn2lU3p7Swv5oo9Ku+VBWs5kS+X3ny
-	6LDTvzRH6179u5AKx8KXNL3qm3j6vYiZO40JkgvCaxSj5iLTdXTaNzjvbjRDz+N3
-	DxmgT+b59fVe+z+AgwQqs7Q8xFwnl/hvlmruTEv8IWlfJkoI+9ZWWKdCps10lTf3
-	ZOF4Dh3B1qiIKV6ezra7v5AsC4RSBEb/4HDVy0BzJGEj9l4Fo3eWGYjHOdBCiLnO
-	wythsuMqizLQFlNfX86eLoGIOvd5lEEbjIQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797604168; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dd0xjcPSTBG4eSdEuKr0dNIDs5juuwcHP02OcvemlJAqIYb
-	rgspNiTlbbziu7E17M/PI/XZreXScwLa3AdLdN4ouBJysmvE048ckuIEFshDGEmD
-	2OMDOKu6KavMQg4+Qw/Ni7vxTR86cnopRi34m0JnB6wQSn/ROBRLjpJsUu1G+D3w
-	ghTTyK/Srzc+0uW/Yg2TivmyAiHi/04SPVN7+HFZJEHqvW0RxcOZVJWUn8RWG0Im
-	gAvO8fqNzv9R4gAOOHNAwzBu34D1JgYN2PhTyW91NmUC3zB31Vz8qpgrB9WAviu5
-	YLX2iBikdZIT5Gn0HBjUeJTbE2+KjkCBKUFRYDg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:r3yTpo4ZBy9/TKdIf30BCPaUpw7RK/jBJSJQ8DV2Erk=:/05B+7ZPWNCdGfg0DlkhHMHhk+nIo1rL78Ta/uPr9R4=;
-X-ME-Sender: <xms:RkMla-HdSbbrp2B5D3LVeg188jHpyXNrDLVvKEAiogSTLqiBeXA7sw>
-    <xme:RkMlazCS_UFaxN1HUzWjS3lRfP6zU8Qb9tH-zeWwY-YIOJWrxiP5lwieStKZi_xbg
-    FRi8l3jmdUSeBcTAx2xg808anEhCVWKvpcusysh3JPe99Zw-HgOg-fr>
-X-ME-Received: <xmr:RkMlawysBRYUlwKxXvkR29tPUOyqQq7-kiH73KTPsUDN5tm-cjhil_7bZLQhzpEmYtNtV7tW>
-X-ME-Proxy-Cause: dmFkZTERq1765x4Rvqz0SFznIPOtBVwl4z8hrL0PG39PnPRsQs1Rh1Qa1q3luWnxGlcg0Q
-    XEMFP6cykhGubk1GSkeCNd8cYr+CBK1iWcsokuhth22uT3xv69B0/NMD8BlQmVZQcuc2Ky
-    3UTF1/oGNuprlTza4nuiAqG+pUwq0VoXrcWHCjfFZO1l+p+ZHlTIF8Gv88IAjLCZY4XtyT
-    dIE/g/IBklkSaY8DI7dCkSA8uXnB15ifvylZJa6tp/7FaEUVOc9OC9J3r3YywP0ioE6YAX
-    AGOhGYlUYCIXQH70iE859LopWnKivvZI4oiPYkTJPCdIR5uW3UF8zEvI4vvEnSj6AjA8io
-    R90lyarzvOFEPwu6AuSBUuh3A65Z6KUt9POe2W4DYxtbGaMZPOXKWHfwRSgjdHAfOBFOQE
-    gXLDwicBSFUGnbUpxVDla6A7Lz/9PFS8uQcK0T0qmxckvvq1nnngbaANDImeXbyR6jlz1M
-    TFjYqQVuTm81er7o1l51zOgqpkM8Vgr0uEbge2Ii8dQTcY3UvL5WETf8niEKyts/wcr0T2
-    UcKj3EisphFt9h0xWr5zYj1IgHXF/07fx1mHaKFY/3zGSb+cfMuBj69woGot9zfeYa85xh
-    eD04gaXYU+WG/bc2V4Bw1r6Ol5GIjbjEgMsvlo+BYOgRY+cDbOO+CSW2We1A
-X-ME-Proxy: <xmx:RkMla5dQjawzdWcOoxSUoto4OY2kYjwjIv3-ydqOQLu2pVckbRWNWg>
-    <xmx:RkMla1uCMcvVISh8Eao6M-u7HPMrFuQVMVs6shQkPHlfkCV_FWo-_g>
-    <xmx:RkMla-CBNLMN3ljbSAtTayoU28qA-9GtoZ1PjBddORwPhPjRUDk_YA>
-    <xmx:RkMla9EfBldq5loQ2CT46K2Fk7dOzq1a7cbzXWh2DEDrZhgQfKc6aw>
-    <xmx:SEMlaz-ZmhgyBDSfVQBJoyrBzUbPaLdxO-A47SnS9_oTEuK1bVQDr_Lg>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 09:29:25 -0500 (EST)
-Date: Fri, 18 Dec 2026 09:29:25 -0500
-From: Josef Bacik <josef@bacik.io>
-To: Christoph Hellwig <hch@infradead.org>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, 
-	Amir Goldstein <amir73il@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 4/9] fs: add sync_fs_and_bdev()
-Message-ID: <1797587813.06cf7a727f504fec@bacik.io>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-4-38df60ef4bec@bacik.io>
- <ayTpkLeUIG_TBoZb@infradead.org>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X;
+	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797604222;
+	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
+	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
+	b=rALe1ir0BALy2gcpF+oPw/mOSgLo3V4KIxlmyDLMeo8IbFZZUeq/CpbKV8SfoV8YI
+	 +YEpc6smvEs+/zGeYFVZIv5nXnqs4FEP69/GONitqnlPaolRLtle3c2WhF+OwesKK0
+	 rJwARMA2qXODuMZOUqAPGePVqE4n0TB3RBS01Y34=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b~yX4QjRUs32640726407eucas1p1T;
+	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
+Received: from localhost (unknown [106.120.51.111]) by eusmtip1.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261218143022eusmtip171bf060b5f13e5fb7f57ec1b16c8864d~yX4QfVM372891828918eusmtip14;
+	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
+From: Lukasz Stelmach <l.stelmach@samsung.com>
+To: Guo Zihao <guozh23@xiaopeng.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,  "David S. Miller"
+	<davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,  Jakub Kicinski
+	<kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: ax88796c: validate the packet length from the
+ RX header
+In-Reply-To: <oypijd1p7e8za2.fsf%l.stelmach@samsung.com> (Lukasz Stelmach's
+	message of "Fri, 18 Dec 2026 15:00:05 +0100")
+Date: Fri, 18 Dec 2026 15:30:18 +0100
+Message-ID: <oypijdwlp67jb9.fsf%l.stelmach@samsung.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,21 +74,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayTpkLeUIG_TBoZb@infradead.org>
+Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
+	protocol="application/pgp-signature"
+X-CMS-MailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
+X-Msg-Generator: CA
+X-RootMTR: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
+X-EPHeader: CA
+X-CMS-RootMailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
+References: <20261218022406.136649-1-guozh23@xiaopeng.com>
+	<oypijd1p7e8za2.fsf%l.stelmach@samsung.com>
+	<CGME20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b@eucas1p1.samsung.com>
 
-On Fri, Dec 18, 2026 at 12:06:40AM -0800, Christoph Hellwig wrote:
-> I know it's a lot more work, but this would be so much cleaner if we'd
-> push the sync_blockdev into ->sync_fs..
+--=-=-=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Agreed, I'll spin up a series for that.
+It was 2026-12-18 pi=C4=85 15:00, when Lukasz Stelmach wrote:
+> It was 2026-12-18 pi=C4=85 10:24, when Guo Zihao wrote:
+>> ax88796c_rx_fixup() takes the packet length from the RX header and trusts
+>> it: the only check is that it is the complement of the value in the next
+>> header word, so a frame whose two fields agree with each other passes no
+>> matter how large the length is.  The buffer, on the other hand, is sized
+>> from the word count the bridge reported in P0_RCPHR, and may be much
+>> shorter than RX_HDR1_PKT_LEN allows.
+>>
+>> With netif_msg_pktdata() enabled, the length is then passed straight to
+>> print_hex_dump(), which reads that many bytes out of the skb -- past the
+>> end of the allocation when the two lengths disagree.  A malformed frame
+>> is enough to read roughly 2 KiB of adjacent heap into the kernel log.
+>>
+>> Reject the frame when the header length does not fit into what was
+>> received.  Such a frame is corrupt in any case, and this also keeps the
+>> length used by skb_pull() and pskb_trim() inside the buffer.
+>>
+>> A userspace copy of ax88796c_rx_fixup(), given a 64-byte buffer from
+>> P0_RCPHR and a header whose length and complement say 2047 bytes, is
+>> reported by AddressSanitizer:
+>>
+>>   ERROR: AddressSanitizer: heap-buffer-overflow
+>>   READ of size 1
+>>   0 bytes to the right of 64-byte region
+>>
+>> Fixes: a97c69ba4f30 ("net: ax88796c: ASIX AX88796C SPI Ethernet Adapter =
+Driver")
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+>> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+>> ---
+>>  drivers/net/ethernet/asix/ax88796c_main.c | 8 ++++++++
+>>  1 file changed, 8 insertions(+)
+>>
+>> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/eth=
+ernet/asix/ax88796c_main.c
+>> index 11e8996b33d7..5f7c1902152a 100644
+>> --- a/drivers/net/ethernet/asix/ax88796c_main.c
+>> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
+>> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local,=
+ struct sk_buff *rx_skb)
+>>  	}
+>>=20=20
+>>  	len =3D rxhdr->flags_len & RX_HDR1_PKT_LEN;
+>> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
+>
+> This is never going to happen because the rx_skb->len as calculated on
+> line 514[1] is large enough to accomodate struct rx_header.
+>
+> 512        pkt_len =3D AX_READ(&ax_local->ax_spi, P0_RCPHR) & 0x7FF;
+> 513=20
+> 514        w_count =3D round_up(pkt_len + 6, 4) >> 1; // <--- 6 is the si=
+ze of struct rx_header
+> 515=20
+> 516        skb =3D netdev_alloc_skb(ndev, w_count * 2);
 
-> While we're at it, shouldn't this also get a write count to the
-> sb vs just doing the racy readonly check if we'd want to get it
-> 100% right?
+The values in struct rx_header are generated by the hardweare (not by
+a remote station) and are assumed to be equal to those accessible via
+P0_RCPHR.
 
-The caller holds s_umount, so this can't race with a remount, only with
-an error, which seems fine? Or do you mean something else? Thanks,
+>
+>> +		netif_err(ax_local, rx_err, ndev,
+>> +			  "Invalid packet length %d\n", len);
+>> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
+>> +		kfree_skb(rx_skb);
+>> +		return;
+>> +	}
+>> +
+>>  	if (netif_msg_pktdata(ax_local)) {
+>>  		char pfx[IFNAMSIZ + 7];
+>
+> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tr=
+ee/drivers/net/ethernet/asix/ax88796c_main.c?h=3Dv7.3#n512
 
-Josef
+=2D-=20
+=C5=81ukasz Stelmach
+Samsung R&D Institute Poland
+Samsung Electronics
+
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmslQ3oACgkQsK4enJil
+gBDHpAf+MnmMPeftvv3bzXPOrJKU1EbcSJEe+lUwdohphfToBKTLTkycoFMsKdtJ
+onOE5Jmv2qYzGxjjHxKZXJ3GLn70c/+T9yAi8tYMPT1fBRa+QQKqSYm/hVKRDTfc
+sUqJUWC/dMVj89V8aLTf40jt+EJ51DdKCxQY7W1Q5k0K3r8e0bfnsk+f+JEqABjR
+bYXApvUM/C4GKGudJkVMZZyaxVApK+1nbcMooTUPBZ0Td5GcFLbTbIvUBJrwb0TU
+aEz+ADE/fNJRBfjXeicXiEa0U+akDG/HQwIO4gju8WmQMt0NFMZilzdUKC5xacHD
+0cm4/ShA5CF07+FbhuAqG8sNlNpYxg==
+=0LuY
+-----END PGP SIGNATURE-----
+--=-=-=--
