@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606672;
-	b=T24ad2Bw3I43SDMDMtEaNAjNOQ8CrKOSKRCzQtv7pdqwzt05UkHZqBZfSoq71RfdX8DK
-	 L0pjjX7hRCYCm6HfZNNde7fd/MZqdAe5Hocc9QZvDGzhRydUmDIBJ74xEQxhUT+eysl+I
-	 Co/4Ps4egZEMzcnRbvboGFDtFre7lnpzKPq/DTqO8okD5WmDfOFdeINjWDzo6vG5MP2pE
-	 Qpw6LqMjponf06r61zvRJ4cLSx3JdVwWSwMj+8NSITQl1PUjWxhNHEQEkcwh5QFhpTheW
-	 LiEVC2AzddDU90Pjfmy+zVp4mX6IS6k5CJU5iK27WZ5SHfEBmVG5uJD68FHMnvcmV1g==
+	t=1797606678;
+	b=cxMmQ/Om4NGIIgFFCIS+YeVY4IoSaKkBqgljLsRGO0XSh+5ciDzUqqZ1eOcXBIaNavFQ
+	 VDn2U5JiUOMdr9MQSLHzuwDiqPjloKMGF7s5geM65XNPwUdaH7dlk2L7SBBOdC9t7C3Yv
+	 SxBd2St75ISYtQFl4VbXg16zR09Y8Cj2Rj6Tz7sCJf+4KuLLwl4bdWnzVcuLOMiDWwZgd
+	 udYnIvSH9taHMmUNwm40Dp6SAIOq4tfNh5pwduYoR5pgkcKF71+4eNnasTkyL/3waH05g
+	 eTUoVlABmfQoO+UY34Fv9tS46m1zsz4Egl3JNhBCmYIR/DH3VXB06996Q3B5kPsecWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606672;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XtkU8pR6qT6N/vlQf9WzSVG/w5qfuv//jlx2krEpJt0=;
-	b=q6WKonR2QnGwcZPri1G2t1N1v7443BjCnahELKC8tWSgJSyq0nuSoauOCChWWy2jy5VR
-	 ZREqauHkOB3LkGg4Dg1QMy2VjFmVwPO5SjQyXiZ51y2tIZMjLx1obrjMdp591OPxb9ClD
-	 2h7qPaEOYQJPatO6afLdhEFELVUu4dxbV3S4hbLYSHdN3wROvoA4eJFLPzFZSgSdOdiLp
-	 WVePLZCTJ01j9wkVHfrRQjB4vCZhuxa2cLjWD2zQA0bjNgVUDsu+L7Rti1Vj/wpeI1WrH
-	 rILEe3TJLID8Ezsd0D18Icc3Cb2/z8W0iLKmgzr/cw8uZlh4lEk9L9v3QaSFJWw0yPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606678;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wV8e5z/Kch4MIK8GVFHT9ZXEaG46A0bLbRYc3ds2pM8=;
+	b=kDPqruuPGyLtDGEZNvG2M20ittY35yjtqbcNusOBSXFEacrzaqI4XpfZMoBS9MAkdUG2
+	 5AX0v0DukEI3eUk9iRiYy47nKk42CBtsqUsn6M+G263B4N507YNyFgnvkrSbVoqVK8h1q
+	 QMZaxgdCHdIT7txFWMUE+AV7suypzIeFLX7Rz0gFP+qAawZVH0zi0efT1+Z66rqSf4gIV
+	 GaYNIRlK/qA7KGp0QDiNLiISRxYvlwHk6aU6/Vl4x78RD007EPgs9pD130v255zzlsNHi
+	 Kl0qal1A47XQIhx8E6dxw3kcZiNGOLGld2HXsaXj0lKjOfHxz22pWTYloFnR3FK+r/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chelsio.com;
-	spf=pass smtp.mailfrom=chelsio.com;
-	arc=none smtp.remote-ip=12.32.117.8
-Received: from stargate.chelsio.com (unknown [12.32.117.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b="hyn/6M1p";
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=ggDuXGPH;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CEC606A33C;
-	Fri, 18 Dec 2026 15:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85CEC606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
-Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqK010982;
-	Fri, 18 Dec 2026 07:10:33 -0800
-From: Potnuri Bharat Teja <bharat@chelsio.com>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
-        pabeni@redhat.com, andrew+netdev@lunn.ch, richardcochran@gmail.com,
-        ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
-        horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
-        harshitha.vr@chelsio.com
-Subject: [PATCH net-next v7 10/15] cxgb4: extend ethtool support for T7 adapters
-Date: Fri, 18 Dec 2026 19:40:37 -0500
-Message-Id: <20261219004042.1464496-11-bharat@chelsio.com>
-X-Mailer: git-send-email 2.39.1
-In-Reply-To: <20261219004042.1464496-1-bharat@chelsio.com>
-References: <20261219004042.1464496-1-bharat@chelsio.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8424B606A6AF;
+	Fri, 18 Dec 2026 15:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8424B606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=hyn/6M1p;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=ggDuXGPH
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfcxd3322535;
+	Fri, 18 Dec 2026 10:10:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=wV8e5z/Kch4MIK8G
+	VFHT9ZXEaG46A0bLbRYc3ds2pM8=; b=hyn/6M1p/EVN7jF5/BR27MZQeEJ6XQm9
+	oRALxpQ7wmDcXdiwwqK/TrmzUXQwF2AHucE8lyFYa5PDZfqSt75SZL+Vf/qExPJt
+	S0NfLPjnSgBAfPKx2X/D7d2NjMbYH0zVlSC3TcRrJ+SCttmjM+Q6k3OlXzE7SGmp
+	u8w0kQ0BUjkdQbKj+Z05/knzbOeNOLZJjfVSlmtcX2Spv5BmZiuQhaxpTahIkzUE
+	0X/cX7v9bt7hfR6IntLV7+7DhuyBuUlNQaxptKb1zJ4bgNHqfVLSIQqDvs7/ZXvH
+	4FfHBfcwPyFDBNBOFC8gH1MiV0Ri5GpqEMpp5IBH/iZBHPUNycKxIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=wV8e5z/Kch4MIK8GVFHT9ZXEaG4
+	6A0bLbRYc3ds2pM8=; b=ggDuXGPHJTuUGTIrc+0+ewU6gz+6IdS92bvZn+TXDdh
+	KEY5AB2iZnmuh4fS4dm38OxzYe18PHN6ZNQXn6m4KYJH0c7+q2Ipkj5VqAy2ONFs
+	HjDogI37St+COpAbwNa4xrXE8yPrjYaUljUBBx7rIzOc0H60MpcVjpIyvtD1ZN9U
+	8VDxrsiB0rLlxwJ33BIvdLR1MmtzawDVZlBRZ2j8YWajrrVtWyxhbXBa8ZgZapKy
+	w4++wIYCaEomGBGdNK+qa3LXW+zshyuCa7SZH0lcpwOnWNnP8XLPH1rjyj8vQjxg
+	vjuNFp1AcX43wyvvA19Ew5akg9YLTgMcG8ofJOQNiVQ==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jm5pp2g3v-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 10:10:43 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFAgKA032656
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 18 Dec 2026 10:10:42 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 10:10:42 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Fri, 18 Dec 2026 10:10:42 -0500
+Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFASUa011050;
+	Fri, 18 Dec 2026 10:10:30 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Subject: [PATCH v3 00/21] iio: adc: ad4170-4: Fixes and
+ AD4171-8/AD4190-8/AD4195-8 support
+Date: Fri, 18 Dec 2026 16:10:20 +0100
+Message-ID: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,868 +93,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANxMJWsC/3XMQQ6CMBCF4auQrq3ptB2krryHcVFggCZITWsaD
+ OHuFlYa4/K95PsXFik4iuxcLCxQctH5KQ91KFgz2Kkn7tq8mRSyBCkUt60GM/NAI9lI3ChEXZe
+ iM1KzjB6BOjfvwest78HFpw+vvZ9ge/+mEnDBocJTZWsUKPXFTnb0/bHxd7a1kvzwIH68zL5DE
+ BpQGarpy6/r+gZBErYd7QAAAA==
+X-Change-ID: 20261203-ad419x-release-93554b60f924
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof
+ Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Ana-Maria
+ Cusco <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=6675;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=Da0P2NFKe+baYII11S8uB8I9R2XYYm/Z+D/wYhXox/g=;
+ b=NdY2zeL6TJztAvEFirrNsYSVeElWOhc/uJNZad0THrQnjW2ZzD2+9Gl+6jZ1eZl3zb5tLtAWD
+ kodJAmnrUqUA6jGMKkOZSlo3egkjdYxbJqdz0YOzqVho8K2KZ5sTWLk
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX6nUS1bh16RYi
+ K/cz+pkHYQuAUR8IE3tl0rr8H9R+/Q8mP41J28pVN7KmV1jYIhY/lKQBtIfG6t0c0vhEfp4gXaV
+ 5LfXx7uYzkgV3+0nbv9Doloj7OW6MPSccd9zzBwJNnso+M2O2oLp
+X-Authority-Analysis: v=2.4 cv=BsYIUoX5 c=1 sm=1 tr=0 ts=6b254cf3 cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
+ a=bC-a23v3AAAA:8 a=VwQbUJbxAAAA:8 a=J4P_ULNsGwzh8v7ikFgA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: Tav3rNtS79HcIOqD5EqCMHoHY8xKVz-V
+X-Proofpoint-ORIG-GUID: Tav3rNtS79HcIOqD5EqCMHoHY8xKVz-V
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX2KPL9sKRltJz
+ JxIJ/giukM/GgerfwGLSvTu3qWs9zjXLDIlTeAhtnWkiED6d6tNH/oTCJJipD4wOROyNwN9S2dO
+ 3Ozwkw06Q4+gOaJc+eQDvVh4cy/vOTqP6aQUpqvf5ZA1zICzdVHzT+LHT27h49kQE/ymAdHIk2X
+ Xw6quyw1Y2cA9F0has327C81rPo0fEs92bpskuz2F+YJrjVDvxUjbjZUR5aO5RrM7emJT7XC85z
+ 3GfvYVaxojKt+/QIRyMeC2SKB+l1D64lOg4xTWL1mOwB0qq/BSEirupauO5fD9jEWY+n8QwM1tv
+ QlcN0cUMkoY/F9YxPM5M2VtMVGL9vGNPCSnl6q3/+Bmvp6gWdw24fnhHN4Aho5KUkIpT/k9g2yj
+ lnAFgcDPr5L93Wx4bkyfKWCRZ+QWAbXSNKl14aUa8BvpxZ2DghGeIupGdwFnYVNzu6uRUSWWtMU
+ dEwSJyive5PjOUNqgPA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 priorityscore=1501 phishscore=0
+ suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-Extend the ethtool implementation for the T7 port types, link modes
-and module types, and add RSS hash key and paged module EEPROM
-support.
+This series fixes several issues in the existing AD4170-4 driver and
+binding. The series also adds support for the eight differential input
+AD4171-8, AD4190-8 and AD4195-8.
 
-Port and module types:
+Datasheets:
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4171-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4190-8.pdf
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad4195-8.pdf
 
-  - Handle the T7 port types (SFP56, QSFP56, QSFP56 4x50G/2x50G/2x100G,
-    QSFP-DD, QSFP-DD 2x200G/4x100G, OSFP, OSFP 2x200G, and the
-    50G/100G/200G/400G backplane types) when reporting the port type
-    and reading module information.
-  - Report the DR and LR_SIMPLEX module types as fibre.
+**Device Overview:**
+The AD4171-8, AD4190-8 and AD4195-8 are 24-bit, low noise, multichannel
+precision sigma-delta ADCs with an integrated PGA, sinc3/sinc5/sinc5+avg
+digital filters, internal 16MHz oscillator, on-chip temperature sensor,
+bias voltage generator, low-side power switches and four GPIOs.
 
-Link modes:
+Compared to the 4 differential input parts, they double the analog front
+end with 16 analog inputs, AIN0 to AIN15, plus a dedicated AINCOM pin,
+configurable as 8 differential or 16 single-ended/pseudo-differential
+inputs.
 
-  - fw_caps_to_lmm() now derives the reported link modes from the
-    port type and the module type (backplane, BASE-T, DA copper, SR,
-    LR/ER, DR, LRM) instead of from the port type alone, and covers
-    speeds up to 400G.  This also changes the modes reported on
-    earlier adapters: for example an SFP port with an SR module now
-    reports 10000baseSR rather than 10000baseT, and no medium
-    specific modes are reported while no module is present.  All
-    link modes of a speed and medium are reported, whatever the lane
-    count of the port, as firmware capabilities are per speed.
-    ethtool has no 25G LR/ER mode, so 25G on LR/ER modules is reported
-    as 25000baseSR.
-  - lmm_to_fw_caps() accepts all of these modes when setting the
-    advertised link modes.  When autonegotiation is requested without
-    any link mode the driver maps while no module is present or the
-    module is not recognised, every speed the port supports is
-    advertised.  Otherwise link modes the driver does not map are
-    rejected as before.
-  - eth_to_cc_fec() turns FEC off only when ETHTOOL_FEC_OFF is the
-    only requested mode.
+**Patch Summary:**
+Patches 1-15 are fixes and are placed first so they can be applied
+independently of the new device support:
+1. Restrict DAC, crystal, extra excitation current and GPIO AC
+   excitation properties to AD4170-4 in the binding.
+2. Restrict single-channel, common-mode-channel and excitation pin
+   inputs to valid codes in the binding.
+3. Allow running from the internal oscillator only in the binding.
+4. Fix the voltage bias description in the binding.
+5. Fix out-of-bounds accesses to pins_fn[].
+6. Fix voltage bias programming and the split-supply offset.
+7. Fix the output data rate on AD4190-4 and AD4195-4 (CLOCKDIV).
+8. Fix filter_fs adjustment on filter type change.
+9. Fix a lock order inversion between st->lock and IIO direct mode.
+10. Fix the sinc5 FILTER_FS range on AD4190-4 and AD4195-4.
+11. Fix an overflow in the sample rate fractional part.
+12. Do not drive XTAL2 (CLK on AD419x) when using the internal clock.
+13. Restrict current sources and GPIO AC excitation to the parts that
+    have them.
+14. Require equal chopped excitation currents.
+15. Fix the channel count with 15 external channels.
 
-Firmware port commands, port statistics and module I2C accesses use
-the logical port number (pi->lport) rather than pi->tx_chan, which
-differs from it on T7.
+Patches 16-21 add the new devices and include the nine-pin voltage
+bias fix and preparatory changes.
 
-RSS: add get_rxfh_key_size() and support reading and writing the RSS
-hash key through get_rxfh()/set_rxfh().  The key is the adapter wide
-TP RSS secret key, so setting it on one port changes it for every
-port and function of the adapter.  A request to change the
-indirection table before the interface has been brought up is
-rejected before the key is written.
+16. Replace ad4170_iout_pin_tbl with range checks.
+17. Add the AD4171-8, AD4190-8 and AD4195-8 binding, including the
+    AD4190-8 fallback for AD4195-8.
+18. Allow voltage bias on all nine analog inputs of the four-input parts.
+19. List the existing ADCs in Kconfig.
+20. Prepare the driver for per-device pin counts and AINCOM.
+21. Add driver support for AD4171-8, AD4190-8 and AD4195-8.
 
-Module EEPROM:
+Testing
 
-  - get_module_info() returns -EOPNOTSUPP for CMIS modules (QSFP-DD,
-    OSFP, QSFP+ CMIS), identified by their SFF-8024 identifier, since
-    they have no legacy ethtool module type.
-  - Add get_module_eeprom_by_page().  SFF-8636 and CMIS modules select
-    the requested upper page through the page select byte and restore
-    page 0 afterwards; SFF-8472 modules are not paged.  Only the
-    module EEPROM I2C addresses are accepted (A0h, and A2h on SFP
-    modules), and banks are not supported.  A bank or a page that
-    cannot be selected is rejected with -EINVAL, so that the ethtool
-    core does not fall back to the flat get_module_eeprom() and return
-    data from the wrong page.
+Hardware testing reported in v2 used a Raspberry Pi 4 and an
+EVAL-AD4171-8ARDZ board, with the driver and series backported to v6.12.y.
+For v3, the driver object built with W=1 on x86-64 and 32-bit ARM. The
+binding passed dt_binding_check, and all 21 patches passed strict
+checkpatch.
 
-Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 536 ++++++++++++++----
- 1 file changed, 417 insertions(+), 119 deletions(-)
+Changes in v3:
+- Move the AI-use notes in patches 6 and 7 below the patch separator.
+- Drop the proposed AD4190-4 fallback and deprecation for AD4195-4.
+  Keep the AD4190-8 fallback for AD4195-8.
+- Split the nine-pin voltage bias fix, the Kconfig help update and the
+  per-device pin refactor from the driver patch for the new devices.
+- Link to v2: https://patch.msgid.link/20261210-ad419x-release-v2-0-f51041539ebe@analog.com
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index c72c0bcd45c8..8582d50b0008 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/firmware.h>
- #include <linux/mdio.h>
-+#include <linux/unaligned.h>
- 
- #include "cxgb4.h"
- #include "t4_regs.h"
-@@ -14,6 +15,8 @@
- #include "cxgb4_tc_flower.h"
- 
- #define EEPROM_MAGIC 0x38E2F10C
-+#define RSS_HASH_KEY_SIZE 40
-+#define CMIS_PAGE_SELECT_REG 127
- 
- static u32 get_msglevel(struct net_device *dev)
- {
-@@ -358,7 +361,7 @@ static void get_stats(struct net_device *dev, struct ethtool_stats *stats,
- 	int i;
- 	u64 *p0;
- 
--	t4_get_port_stats_offset(adapter, pi->tx_chan,
-+	t4_get_port_stats_offset(adapter, pi->lport,
- 				 (struct port_stats *)data,
- 				 &pi->stats_base);
- 
-@@ -396,7 +399,7 @@ static int restart_autoneg(struct net_device *dev)
- 		return -EAGAIN;
- 	if (p->link_cfg.autoneg != AUTONEG_ENABLE)
- 		return -EINVAL;
--	t4_restart_aneg(p->adapter, p->adapter->pf, p->tx_chan);
-+	t4_restart_aneg(p->adapter, p->adapter->pf, p->lport);
- 	return 0;
- }
- 
-@@ -440,11 +443,23 @@ static int from_fw_port_mod_type(enum fw_port_type port_type,
- 		   port_type == FW_PORT_TYPE_CR4_QSFP ||
- 		   port_type == FW_PORT_TYPE_CR_QSFP ||
- 		   port_type == FW_PORT_TYPE_CR2_QSFP ||
--		   port_type == FW_PORT_TYPE_SFP28) {
-+		   port_type == FW_PORT_TYPE_SFP28 ||
-+		   port_type == FW_PORT_TYPE_SFP56 ||
-+		   port_type == FW_PORT_TYPE_QSFP56 ||
-+		   port_type == FW_PORT_TYPE_QSFP56_4_50G ||
-+		   port_type == FW_PORT_TYPE_QSFP56_2_50G ||
-+		   port_type == FW_PORT_TYPE_QSFP56_2_100G ||
-+		   port_type == FW_PORT_TYPE_QSFPDD ||
-+		   port_type == FW_PORT_TYPE_QSFPDD_2_200G ||
-+		   port_type == FW_PORT_TYPE_QSFPDD_4_100G ||
-+		   port_type == FW_PORT_TYPE_OSFP ||
-+		   port_type == FW_PORT_TYPE_OSFP_2_200G) {
- 		if (mod_type == FW_PORT_MOD_TYPE_LR ||
- 		    mod_type == FW_PORT_MOD_TYPE_SR ||
- 		    mod_type == FW_PORT_MOD_TYPE_ER ||
--		    mod_type == FW_PORT_MOD_TYPE_LRM)
-+		    mod_type == FW_PORT_MOD_TYPE_DR ||
-+		    mod_type == FW_PORT_MOD_TYPE_LRM ||
-+		    mod_type == FW_PORT_MOD_TYPE_LR_SIMPLEX)
- 			return PORT_FIBRE;
- 		else if (mod_type == FW_PORT_MOD_TYPE_TWINAX_PASSIVE ||
- 			 mod_type == FW_PORT_MOD_TYPE_TWINAX_ACTIVE)
-@@ -453,7 +468,12 @@ static int from_fw_port_mod_type(enum fw_port_type port_type,
- 			return PORT_OTHER;
- 	} else if (port_type == FW_PORT_TYPE_KR4_100G ||
- 		   port_type == FW_PORT_TYPE_KR_SFP28 ||
--		   port_type == FW_PORT_TYPE_KR_XLAUI) {
-+		   port_type == FW_PORT_TYPE_KR_XLAUI ||
-+		   port_type == FW_PORT_TYPE_KR_50G ||
-+		   port_type == FW_PORT_TYPE_KR2_100G ||
-+		   port_type == FW_PORT_TYPE_KR4_200G ||
-+		   port_type == FW_PORT_TYPE_KR8_400G ||
-+		   port_type == FW_PORT_TYPE_KR2_50G) {
- 		return PORT_NONE;
- 	}
- 
-@@ -490,9 +510,103 @@ static unsigned int speed_to_fw_caps(int speed)
- 	return 0;
- }
- 
-+enum link_medium {
-+	LINK_MEDIUM_NONE,
-+	LINK_MEDIUM_TP,		/* plain copper baseT               */
-+	LINK_MEDIUM_KR,		/* electrical backplane             */
-+	LINK_MEDIUM_CR,		/* copper direct-attach (TwinAx)    */
-+	LINK_MEDIUM_SR,
-+	LINK_MEDIUM_LR,		/* also covers ER FR                */
-+	LINK_MEDIUM_DR,
-+	LINK_MEDIUM_LRM,
-+};
-+
-+static bool fw_port_is_backplane(enum fw_port_type port_type)
-+{
-+	switch (port_type) {
-+	case FW_PORT_TYPE_KX:
-+	case FW_PORT_TYPE_KX4:
-+	case FW_PORT_TYPE_BP_AP:
-+	case FW_PORT_TYPE_BP4_AP:
-+	case FW_PORT_TYPE_BP40_BA:
-+	case FW_PORT_TYPE_KR:
-+	case FW_PORT_TYPE_KR_50G:
-+	case FW_PORT_TYPE_KR_SFP28:
-+	case FW_PORT_TYPE_KR_XLAUI:
-+	case FW_PORT_TYPE_KR2_100G:
-+	case FW_PORT_TYPE_KR4_100G:
-+	case FW_PORT_TYPE_KR4_200G:
-+	case FW_PORT_TYPE_KR8_400G:
-+	case FW_PORT_TYPE_KR2_50G:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool fw_port_is_electrical_tp(enum fw_port_type port_type)
-+{
-+	switch (port_type) {
-+	case FW_PORT_TYPE_BT_SGMII:
-+	case FW_PORT_TYPE_BT_XFI:
-+	case FW_PORT_TYPE_BT_XAUI:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool fw_port_is_fixed_baset(enum fw_port_type port_type)
-+{
-+	switch (port_type) {
-+	case FW_PORT_TYPE_FIBER_XFI:
-+	case FW_PORT_TYPE_FIBER_XAUI:
-+		return true;
-+	default:
-+		return fw_port_is_electrical_tp(port_type);
-+	}
-+}
-+
-+static int fw_port_class_bit(enum fw_port_type port_type)
-+{
-+	if (fw_port_is_backplane(port_type))
-+		return ETHTOOL_LINK_MODE_Backplane_BIT;
-+	if (fw_port_is_electrical_tp(port_type))
-+		return ETHTOOL_LINK_MODE_TP_BIT;
-+	return ETHTOOL_LINK_MODE_FIBRE_BIT;
-+}
-+
-+static enum link_medium fw_port_medium(enum fw_port_type port_type,
-+				       enum fw_port_module_type mod_type)
-+{
-+	if (fw_port_is_backplane(port_type))
-+		return LINK_MEDIUM_KR;
-+	if (fw_port_is_fixed_baset(port_type))
-+		return LINK_MEDIUM_TP;
-+
-+	switch (mod_type) {
-+	case FW_PORT_MOD_TYPE_TWINAX_PASSIVE:
-+	case FW_PORT_MOD_TYPE_TWINAX_ACTIVE:
-+		return LINK_MEDIUM_CR;
-+	case FW_PORT_MOD_TYPE_SR:
-+		return LINK_MEDIUM_SR;
-+	case FW_PORT_MOD_TYPE_LR:
-+	case FW_PORT_MOD_TYPE_ER:
-+	case FW_PORT_MOD_TYPE_LR_SIMPLEX:
-+		return LINK_MEDIUM_LR;
-+	case FW_PORT_MOD_TYPE_DR:
-+		return LINK_MEDIUM_DR;
-+	case FW_PORT_MOD_TYPE_LRM:
-+		return LINK_MEDIUM_LRM;
-+	default:
-+		return LINK_MEDIUM_NONE;	/* no module / unreadable */
-+	}
-+}
-+
- /**
-  *	fw_caps_to_lmm - translate Firmware to ethtool Link Mode Mask
-  *	@port_type: Firmware Port Type
-+ *	@mod_type: Firmware Module Type
-  *	@fw_caps: Firmware Port Capabilities
-  *	@link_mode_mask: ethtool Link Mode Mask
-  *
-@@ -500,114 +614,98 @@ static unsigned int speed_to_fw_caps(int speed)
-  *	Link Mode Mask.
-  */
- static void fw_caps_to_lmm(enum fw_port_type port_type,
-+			   enum fw_port_module_type mod_type,
- 			   fw_port_cap32_t fw_caps,
- 			   unsigned long *link_mode_mask)
- {
--	#define SET_LMM(__lmm_name) \
--		do { \
--			__set_bit(ETHTOOL_LINK_MODE_ ## __lmm_name ## _BIT, \
--				  link_mode_mask); \
--		} while (0)
-+	enum link_medium medium = fw_port_medium(port_type, mod_type);
- 
- 	#define FW_CAPS_TO_LMM(__fw_name, __lmm_name) \
- 		do { \
- 			if (fw_caps & FW_PORT_CAP32_ ## __fw_name) \
--				SET_LMM(__lmm_name); \
-+				__set_bit(ETHTOOL_LINK_MODE_ ## __lmm_name ## _BIT, \
-+					  link_mode_mask); \
- 		} while (0)
- 
--	switch (port_type) {
--	case FW_PORT_TYPE_BT_SGMII:
--	case FW_PORT_TYPE_BT_XFI:
--	case FW_PORT_TYPE_BT_XAUI:
--		SET_LMM(TP);
--		FW_CAPS_TO_LMM(SPEED_100M, 100baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
--		break;
--
--	case FW_PORT_TYPE_KX4:
--	case FW_PORT_TYPE_KX:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKX4_Full);
--		break;
--
--	case FW_PORT_TYPE_KR:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		break;
--
--	case FW_PORT_TYPE_BP_AP:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseR_FEC);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		break;
-+	if (medium != LINK_MEDIUM_NONE)
-+		__set_bit(fw_port_class_bit(port_type), link_mode_mask);
- 
--	case FW_PORT_TYPE_BP4_AP:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseR_FEC);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKX4_Full);
--		break;
--
--	case FW_PORT_TYPE_FIBER_XFI:
--	case FW_PORT_TYPE_FIBER_XAUI:
--	case FW_PORT_TYPE_SFP:
--	case FW_PORT_TYPE_QSFP_10G:
--	case FW_PORT_TYPE_QSA:
--		SET_LMM(FIBRE);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
-+	switch (medium) {
-+	case LINK_MEDIUM_TP:
-+		FW_CAPS_TO_LMM(SPEED_100M, 100baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseT_Full);
- 		break;
- 
--	case FW_PORT_TYPE_BP40_BA:
--	case FW_PORT_TYPE_QSFP:
--		SET_LMM(FIBRE);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_40G, 40000baseSR4_Full);
-+	case LINK_MEDIUM_KR:
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseKX_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseKX4_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseR_FEC);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseKR_Full);
-+		FW_CAPS_TO_LMM(SPEED_25G,  25000baseKR_Full);
-+		FW_CAPS_TO_LMM(SPEED_40G,  40000baseKR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseKR_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseKR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseKR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseKR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_200G, 200000baseKR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_400G, 400000baseKR8_Full);
- 		break;
- 
--	case FW_PORT_TYPE_CR_QSFP:
--	case FW_PORT_TYPE_SFP28:
--		SET_LMM(FIBRE);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_25G, 25000baseCR_Full);
-+	case LINK_MEDIUM_CR:
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseCR_Full);
-+		FW_CAPS_TO_LMM(SPEED_25G,  25000baseCR_Full);
-+		FW_CAPS_TO_LMM(SPEED_40G,  40000baseCR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseCR_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseCR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_200G, 200000baseCR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_400G, 400000baseCR8_Full);
- 		break;
- 
--	case FW_PORT_TYPE_KR_SFP28:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		FW_CAPS_TO_LMM(SPEED_25G, 25000baseKR_Full);
-+	case LINK_MEDIUM_SR:
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseSR_Full);
-+		FW_CAPS_TO_LMM(SPEED_25G,  25000baseSR_Full);
-+		FW_CAPS_TO_LMM(SPEED_40G,  40000baseSR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseSR_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseSR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseSR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseSR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_200G, 200000baseSR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_400G, 400000baseSR8_Full);
- 		break;
- 
--	case FW_PORT_TYPE_KR_XLAUI:
--		SET_LMM(Backplane);
--		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		FW_CAPS_TO_LMM(SPEED_40G, 40000baseKR4_Full);
-+	case LINK_MEDIUM_LR:
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseLR_Full);
-+		/* ethtool has no 25G LR/ER link mode; report 25000baseSR so
-+		 * the speed stays visible and can be advertised.
-+		 */
-+		FW_CAPS_TO_LMM(SPEED_25G,  25000baseSR_Full);
-+		FW_CAPS_TO_LMM(SPEED_40G,  40000baseLR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseLR_ER_FR_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseLR2_ER2_FR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseLR4_ER4_Full);
-+		FW_CAPS_TO_LMM(SPEED_200G, 200000baseLR4_ER4_FR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_400G, 400000baseLR8_ER8_FR8_Full);
- 		break;
- 
--	case FW_PORT_TYPE_CR2_QSFP:
--		SET_LMM(FIBRE);
--		FW_CAPS_TO_LMM(SPEED_50G, 50000baseSR2_Full);
-+	case LINK_MEDIUM_DR:
-+		FW_CAPS_TO_LMM(SPEED_50G,  50000baseDR_Full);
-+		FW_CAPS_TO_LMM(SPEED_100G, 100000baseDR2_Full);
-+		FW_CAPS_TO_LMM(SPEED_200G, 200000baseDR4_Full);
-+		FW_CAPS_TO_LMM(SPEED_400G, 400000baseDR8_Full);
- 		break;
- 
--	case FW_PORT_TYPE_KR4_100G:
--	case FW_PORT_TYPE_CR4_QSFP:
--		SET_LMM(FIBRE);
--		FW_CAPS_TO_LMM(SPEED_1G,  1000baseT_Full);
--		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
--		FW_CAPS_TO_LMM(SPEED_40G, 40000baseSR4_Full);
--		FW_CAPS_TO_LMM(SPEED_25G, 25000baseCR_Full);
--		FW_CAPS_TO_LMM(SPEED_50G, 50000baseCR2_Full);
--		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR4_Full);
-+	case LINK_MEDIUM_LRM:
-+		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
-+		FW_CAPS_TO_LMM(SPEED_10G,  10000baseLRM_Full);
- 		break;
- 
-+	case LINK_MEDIUM_NONE:
- 	default:
- 		break;
- 	}
-@@ -616,7 +714,7 @@ static void fw_caps_to_lmm(enum fw_port_type port_type,
- 		FW_CAPS_TO_LMM(FEC_RS, FEC_RS);
- 		FW_CAPS_TO_LMM(FEC_BASER_RS, FEC_BASER);
- 	} else {
--		SET_LMM(FEC_NONE);
-+		__set_bit(ETHTOOL_LINK_MODE_FEC_NONE_BIT, link_mode_mask);
- 	}
- 
- 	FW_CAPS_TO_LMM(ANEG, Autoneg);
-@@ -624,7 +722,6 @@ static void fw_caps_to_lmm(enum fw_port_type port_type,
- 	FW_CAPS_TO_LMM(802_3_ASM_DIR, Asym_Pause);
- 
- 	#undef FW_CAPS_TO_LMM
--	#undef SET_LMM
- }
- 
- /**
-@@ -648,11 +745,49 @@ static unsigned int lmm_to_fw_caps(const unsigned long *link_mode_mask)
- 
- 	LMM_TO_FW_CAPS(100baseT_Full, SPEED_100M);
- 	LMM_TO_FW_CAPS(1000baseT_Full, SPEED_1G);
-+	LMM_TO_FW_CAPS(1000baseKX_Full, SPEED_1G);
- 	LMM_TO_FW_CAPS(10000baseT_Full, SPEED_10G);
--	LMM_TO_FW_CAPS(40000baseSR4_Full, SPEED_40G);
-+	LMM_TO_FW_CAPS(10000baseKX4_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseR_FEC, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseKR_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseCR_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseSR_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseLR_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(10000baseLRM_Full, SPEED_10G);
-+	LMM_TO_FW_CAPS(25000baseKR_Full, SPEED_25G);
- 	LMM_TO_FW_CAPS(25000baseCR_Full, SPEED_25G);
-+	LMM_TO_FW_CAPS(25000baseSR_Full, SPEED_25G);
-+	LMM_TO_FW_CAPS(40000baseKR4_Full, SPEED_40G);
-+	LMM_TO_FW_CAPS(40000baseCR4_Full, SPEED_40G);
-+	LMM_TO_FW_CAPS(40000baseSR4_Full, SPEED_40G);
-+	LMM_TO_FW_CAPS(40000baseLR4_Full, SPEED_40G);
-+	LMM_TO_FW_CAPS(50000baseKR_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseKR2_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseCR_Full, SPEED_50G);
- 	LMM_TO_FW_CAPS(50000baseCR2_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseSR_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseSR2_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseLR_ER_FR_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(50000baseDR_Full, SPEED_50G);
-+	LMM_TO_FW_CAPS(100000baseKR2_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseKR4_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseCR2_Full, SPEED_100G);
- 	LMM_TO_FW_CAPS(100000baseCR4_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseSR2_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseSR4_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseLR2_ER2_FR2_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseLR4_ER4_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(100000baseDR2_Full, SPEED_100G);
-+	LMM_TO_FW_CAPS(200000baseKR4_Full, SPEED_200G);
-+	LMM_TO_FW_CAPS(200000baseCR4_Full, SPEED_200G);
-+	LMM_TO_FW_CAPS(200000baseSR4_Full, SPEED_200G);
-+	LMM_TO_FW_CAPS(200000baseLR4_ER4_FR4_Full, SPEED_200G);
-+	LMM_TO_FW_CAPS(200000baseDR4_Full, SPEED_200G);
-+	LMM_TO_FW_CAPS(400000baseKR8_Full, SPEED_400G);
-+	LMM_TO_FW_CAPS(400000baseCR8_Full, SPEED_400G);
-+	LMM_TO_FW_CAPS(400000baseSR8_Full, SPEED_400G);
-+	LMM_TO_FW_CAPS(400000baseLR8_ER8_FR8_Full, SPEED_400G);
-+	LMM_TO_FW_CAPS(400000baseDR8_Full, SPEED_400G);
- 
- 	#undef LMM_TO_FW_CAPS
- 
-@@ -688,14 +823,14 @@ static int get_link_ksettings(struct net_device *dev,
- 		base->mdio_support = 0;
- 	}
- 
--	fw_caps_to_lmm(pi->port_type, pi->link_cfg.pcaps,
-+	fw_caps_to_lmm(pi->port_type, pi->mod_type, pi->link_cfg.pcaps,
- 		       link_ksettings->link_modes.supported);
--	fw_caps_to_lmm(pi->port_type,
-+	fw_caps_to_lmm(pi->port_type, pi->mod_type,
- 		       t4_link_acaps(pi->adapter,
- 				     pi->lport,
- 				     &pi->link_cfg),
- 		       link_ksettings->link_modes.advertising);
--	fw_caps_to_lmm(pi->port_type, pi->link_cfg.lpacaps,
-+	fw_caps_to_lmm(pi->port_type, pi->mod_type, pi->link_cfg.lpacaps,
- 		       link_ksettings->link_modes.lp_advertising);
- 
- 	base->speed = (netif_carrier_ok(dev)
-@@ -742,6 +877,15 @@ static int set_link_ksettings(struct net_device *dev,
- 	} else {
- 		fw_caps =
- 			lmm_to_fw_caps(link_ksettings->link_modes.advertising);
-+		/* No speed modes are reported while the cage is empty or
-+		 * the module is unknown, so "autoneg on" passes none:
-+		 * advertise every speed the port supports.  Speed modes we
-+		 * do not map are still rejected below.
-+		 */
-+		if (!fw_caps &&
-+		    fw_port_medium(pi->port_type, pi->mod_type) == LINK_MEDIUM_NONE)
-+			fw_caps = lc->pcaps &
-+				  FW_PORT_CAP32_SPEED_V(FW_PORT_CAP32_SPEED_M);
- 		if (!(lc->pcaps & fw_caps))
- 			return -EINVAL;
- 		lc->speed_caps = 0;
-@@ -752,7 +896,7 @@ static int set_link_ksettings(struct net_device *dev,
- 	/* If the firmware rejects the Link Configuration request, back out
- 	 * the changes and report the error.
- 	 */
--	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->tx_chan, lc);
-+	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->lport, lc);
- 	if (ret)
- 		*lc = old_lc;
- 
-@@ -800,7 +944,7 @@ static inline unsigned int eth_to_cc_fec(unsigned int eth_fec)
- {
- 	unsigned int cc_fec = 0;
- 
--	if (eth_fec & ETHTOOL_FEC_OFF)
-+	if (eth_fec == ETHTOOL_FEC_OFF)
- 		return cc_fec;
- 
- 	if (eth_fec & ETHTOOL_FEC_AUTO)
-@@ -850,8 +994,7 @@ static int set_fecparam(struct net_device *dev, struct ethtool_fecparam *fec)
- 	 * effort.  If it fails, revert the attempted change.
- 	 */
- 	lc->requested_fec = eth_to_cc_fec(fec->fec);
--	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox,
--			    pi->tx_chan, lc);
-+	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->lport, lc);
- 	if (ret)
- 		*lc = old_lc;
- 	return ret;
-@@ -885,8 +1028,7 @@ static int set_pauseparam(struct net_device *dev,
- 	if (epause->tx_pause)
- 		lc->requested_fc |= PAUSE_TX;
- 	if (netif_running(dev))
--		return t4_link_l1cfg(p->adapter, p->adapter->mbox, p->tx_chan,
--				     lc);
-+		return t4_link_l1cfg(p->adapter, p->adapter->mbox, p->lport, lc);
- 	return 0;
- }
- 
-@@ -1576,6 +1718,11 @@ static int get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *ts
- 	return 0;
- }
- 
-+static u32 get_rss_key_size(struct net_device *dev)
-+{
-+	return RSS_HASH_KEY_SIZE;
-+}
-+
- static u32 get_rss_table_size(struct net_device *dev)
- {
- 	const struct port_info *pi = netdev_priv(dev);
-@@ -1590,8 +1737,21 @@ static int get_rss_table(struct net_device *dev,
- 	unsigned int n = pi->rss_size;
- 
- 	rxfh->hfunc = ETH_RSS_HASH_TOP;
-+
-+	if (rxfh->key) {
-+		u32 key[10];
-+
-+		t4_read_rss_key(pi->adapter, key, true);
-+		/* key[] holds TP_RSS_SECRET_KEY0..9.  The ethtool key is a
-+		 * byte stream that starts with the MSB of TP_RSS_SECRET_KEY9.
-+		 */
-+		for (int i = 0; i < 10; i++)
-+			put_unaligned_be32(key[9 - i], rxfh->key + i * 4);
-+	}
-+
- 	if (!rxfh->indir)
- 		return 0;
-+
- 	while (n--)
- 		rxfh->indir[n] = pi->rss[n];
- 	return 0;
-@@ -1607,22 +1767,33 @@ static int set_rss_table(struct net_device *dev,
- 	/* We require at least one supported parameter to be changed and no
- 	 * change in any of the unsupported parameters
- 	 */
--	if (rxfh->key ||
--	    (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
--	     rxfh->hfunc != ETH_RSS_HASH_TOP))
-+	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
-+	    rxfh->hfunc != ETH_RSS_HASH_TOP)
- 		return -EOPNOTSUPP;
--	if (!rxfh->indir)
--		return 0;
- 
--	/* Interface must be brought up atleast once */
--	if (pi->adapter->flags & CXGB4_FULL_INIT_DONE) {
--		for (i = 0; i < pi->rss_size; i++)
--			pi->rss[i] = rxfh->indir[i];
-+	/* The indirection table can only be programmed once the interface
-+	 * has been brought up at least once.  Check this before touching
-+	 * the key so that a rejected request leaves the hardware unchanged.
-+	 */
-+	if (rxfh->indir && !(pi->adapter->flags & CXGB4_FULL_INIT_DONE))
-+		return -EPERM;
- 
--		return cxgb4_write_rss(pi, pi->rss);
-+	if (rxfh->key) {
-+		u32 key[10];
-+
-+		/* Same byte order as get_rss_table() */
-+		for (i = 0; i < 10; i++)
-+			key[i] = get_unaligned_be32(rxfh->key + (9 - i) * 4);
-+		t4_write_rss_key(pi->adapter, key, -1, true);
- 	}
- 
--	return -EPERM;
-+	if (!rxfh->indir)
-+		return 0;
-+
-+	for (i = 0; i < pi->rss_size; i++)
-+		pi->rss[i] = rxfh->indir[i];
-+
-+	return cxgb4_write_rss(pi, pi->rss);
- }
- 
- static struct filter_entry *cxgb4_get_filter_entry(struct adapter *adap,
-@@ -2007,11 +2178,18 @@ static bool cxgb4_fw_mod_type_info_available(unsigned int fw_mod_type)
- 		fw_mod_type != FW_PORT_MOD_TYPE_ERROR);
- }
- 
-+/* SFF-8024 Identifier, byte 0 of the module EEPROM */
-+#define SFF_ID_ADDR			0x0
-+#define SFF_ID_LEN			1
-+#define SFF_ID_QSFP_DD			0x18
-+#define SFF_ID_OSFP			0x19
-+#define SFF_ID_QSFP_PLUS_CMIS		0x1e
-+
- static int cxgb4_get_module_info(struct net_device *dev,
- 				 struct ethtool_modinfo *modinfo)
- {
- 	struct port_info *pi = netdev_priv(dev);
--	u8 sff8472_comp, sff_diag_type, sff_rev;
-+	u8 sff8472_comp, sff_diag_type, sff_rev, sff_id;
- 	struct adapter *adapter = pi->adapter;
- 	int ret;
- 
-@@ -2022,12 +2200,13 @@ static int cxgb4_get_module_info(struct net_device *dev,
- 	case FW_PORT_TYPE_SFP:
- 	case FW_PORT_TYPE_QSA:
- 	case FW_PORT_TYPE_SFP28:
--		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
-+	case FW_PORT_TYPE_SFP56:
-+		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
- 				I2C_DEV_ADDR_A0, SFF_8472_COMP_ADDR,
- 				SFF_8472_COMP_LEN, &sff8472_comp);
- 		if (ret)
- 			return ret;
--		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
-+		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
- 				I2C_DEV_ADDR_A0, SFP_DIAG_TYPE_ADDR,
- 				SFP_DIAG_TYPE_LEN, &sff_diag_type);
- 		if (ret)
-@@ -2046,11 +2225,34 @@ static int cxgb4_get_module_info(struct net_device *dev,
- 		break;
- 
- 	case FW_PORT_TYPE_QSFP:
-+	case FW_PORT_TYPE_QSFP56:
-+	case FW_PORT_TYPE_QSFP56_4_50G:
-+	case FW_PORT_TYPE_QSFP56_2_50G:
-+	case FW_PORT_TYPE_QSFP56_2_100G:
-+	case FW_PORT_TYPE_QSFPDD:
-+	case FW_PORT_TYPE_QSFPDD_2_200G:
-+	case FW_PORT_TYPE_QSFPDD_4_100G:
-+	case FW_PORT_TYPE_OSFP:
-+	case FW_PORT_TYPE_OSFP_2_200G:
- 	case FW_PORT_TYPE_QSFP_10G:
- 	case FW_PORT_TYPE_CR_QSFP:
- 	case FW_PORT_TYPE_CR2_QSFP:
- 	case FW_PORT_TYPE_CR4_QSFP:
--		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
-+		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
-+				I2C_DEV_ADDR_A0, SFF_ID_ADDR,
-+				SFF_ID_LEN, &sff_id);
-+		if (ret)
-+			return ret;
-+		/* CMIS modules have no legacy ethtool module type, their
-+		 * EEPROM is read with get_module_eeprom_by_page(). The
-+		 * Identifier is checked rather than the port type, as a
-+		 * QSFP-DD cage also accepts SFF-8636 QSFP modules.
-+		 */
-+		if (sff_id == SFF_ID_QSFP_DD || sff_id == SFF_ID_OSFP ||
-+		    sff_id == SFF_ID_QSFP_PLUS_CMIS)
-+			return -EOPNOTSUPP;
-+
-+		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
- 				I2C_DEV_ADDR_A0, SFF_REV_ADDR,
- 				SFF_REV_LEN, &sff_rev);
- 		/* For QSFP type ports, revision value >= 3
-@@ -2083,14 +2285,14 @@ static int cxgb4_get_module_eeprom(struct net_device *dev,
- 
- 	memset(data, 0, eprom->len);
- 	if (offset + len <= I2C_PAGE_SIZE)
--		return t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
-+		return t4_i2c_rd(adapter, adapter->mbox, pi->lport,
- 				 I2C_DEV_ADDR_A0, offset, len, data);
- 
- 	/* offset + len spans 0xa0 and 0xa1 pages */
- 	if (offset <= I2C_PAGE_SIZE) {
- 		/* read 0xa0 page */
- 		len = I2C_PAGE_SIZE - offset;
--		ret =  t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
-+		ret =  t4_i2c_rd(adapter, adapter->mbox, pi->lport,
- 				 I2C_DEV_ADDR_A0, offset, len, data);
- 		if (ret)
- 			return ret;
-@@ -2101,10 +2303,104 @@ static int cxgb4_get_module_eeprom(struct net_device *dev,
- 		len = eprom->len - len;
- 	}
- 	/* Read additional optical diagnostics from page 0xa2 if supported */
--	return t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan, I2C_DEV_ADDR_A2,
-+	return t4_i2c_rd(adapter, adapter->mbox, pi->lport, I2C_DEV_ADDR_A2,
- 			 offset, len, &data[eprom->len - len]);
- }
- 
-+static int
-+cxgb4_get_module_eeprom_by_page(struct net_device *dev,
-+				const struct ethtool_module_eeprom *page_data,
-+				struct netlink_ext_ack *extack)
-+{
-+	unsigned int devid = page_data->i2c_address << 1;
-+	struct port_info *pi = netdev_priv(dev);
-+	struct adapter *adapter = pi->adapter;
-+	bool select_page;
-+	int ret, ret2;
-+	bool paged;
-+	u8 page;
-+
-+	if (!cxgb4_fw_mod_type_info_available(pi->mod_type)) {
-+		NL_SET_ERR_MSG_MOD(extack, "No module present");
-+		return -ENODEV;
-+	}
-+
-+	switch (pi->port_type) {
-+	case FW_PORT_TYPE_SFP:
-+	case FW_PORT_TYPE_QSA:
-+	case FW_PORT_TYPE_SFP28:
-+	case FW_PORT_TYPE_SFP56:
-+		/* SFF-8472: flat memory at A0h and A2h, byte 127 of A0h
-+		 * is vendor data, not a page select register.
-+		 */
-+		paged = false;
-+		break;
-+	case FW_PORT_TYPE_QSFP:
-+	case FW_PORT_TYPE_QSFP56:
-+	case FW_PORT_TYPE_QSFP56_4_50G:
-+	case FW_PORT_TYPE_QSFP56_2_50G:
-+	case FW_PORT_TYPE_QSFP56_2_100G:
-+	case FW_PORT_TYPE_QSFPDD:
-+	case FW_PORT_TYPE_QSFPDD_2_200G:
-+	case FW_PORT_TYPE_QSFPDD_4_100G:
-+	case FW_PORT_TYPE_OSFP:
-+	case FW_PORT_TYPE_OSFP_2_200G:
-+	case FW_PORT_TYPE_QSFP_10G:
-+	case FW_PORT_TYPE_CR_QSFP:
-+	case FW_PORT_TYPE_CR2_QSFP:
-+	case FW_PORT_TYPE_CR4_QSFP:
-+		/* SFF-8636 and CMIS: upper page selected by byte 127 */
-+		paged = true;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* Only the module's own EEPROM: A0h, and A2h on SFP modules */
-+	if (page_data->i2c_address != 0x50 &&
-+	    (paged || page_data->i2c_address != 0x51)) {
-+		NL_SET_ERR_MSG_MOD(extack, "Unsupported module I2C address");
-+		return -EINVAL;
-+	}
-+
-+	if (page_data->bank) {
-+		NL_SET_ERR_MSG_MOD(extack, "Module EEPROM banks are not supported");
-+		return -EINVAL;
-+	}
-+
-+	if (page_data->page && !paged) {
-+		NL_SET_ERR_MSG_MOD(extack, "Module EEPROM is not paged");
-+		return -EINVAL;
-+	}
-+
-+	/* Bytes 0-127 always map to page 0. For the upper half, select the
-+	 * page even when it is 0, as firmware may have left another page
-+	 * selected.
-+	 */
-+	select_page = paged && page_data->offset >= 128;
-+	if (select_page) {
-+		page = page_data->page;
-+		ret = t4_i2c_wr(adapter, adapter->mbox, pi->lport, devid,
-+				CMIS_PAGE_SELECT_REG, 1, &page);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport, devid,
-+			page_data->offset, page_data->length, page_data->data);
-+
-+	/* Restore page 0 for cxgb4_get_module_eeprom() */
-+	if (select_page && page_data->page) {
-+		page = 0;
-+		ret2 = t4_i2c_wr(adapter, adapter->mbox, pi->lport, devid,
-+				 CMIS_PAGE_SELECT_REG, 1, &page);
-+		if (!ret)
-+			ret = ret2;
-+	}
-+
-+	return ret ? ret : page_data->length;
-+}
-+
- static u32 cxgb4_get_priv_flags(struct net_device *netdev)
- {
- 	struct port_info *pi = netdev_priv(netdev);
-@@ -2205,6 +2501,7 @@ static const struct ethtool_ops cxgb_ethtool_ops = {
- 	.get_rxnfc         = get_rxnfc,
- 	.set_rxnfc         = set_rxnfc,
- 	.get_rx_ring_count = get_rx_ring_count,
-+	.get_rxfh_key_size = get_rss_key_size,
- 	.get_rxfh_indir_size = get_rss_table_size,
- 	.get_rxfh	   = get_rss_table,
- 	.set_rxfh	   = set_rss_table,
-@@ -2217,6 +2514,7 @@ static const struct ethtool_ops cxgb_ethtool_ops = {
- 	.get_dump_data     = get_dump_data,
- 	.get_module_info   = cxgb4_get_module_info,
- 	.get_module_eeprom = cxgb4_get_module_eeprom,
-+	.get_module_eeprom_by_page  = cxgb4_get_module_eeprom_by_page,
- 	.get_priv_flags    = cxgb4_get_priv_flags,
- 	.set_priv_flags    = cxgb4_set_priv_flags,
- };
--- 
-2.39.1
+Changes in v2:
+- Clarify the clock names discussed on patch 1. AD4190-4 and AD4195-4
+  accept "ext-clk". The "xtal" option is available on AD4170-4 and,
+  with patch 17, AD4171-8.
+- Keep the input validation fix separate for backports and retain its
+  limits for four-input devices in patch 17.
+- Explain the binding-valid REFOUT case and give a voltage-bias example
+  for a floating voltage source. Order local declarations longest first
+  in the affected functions.
+- Calculate VBIAS from the signed supply midpoint for the IIO offset.
+- Use IIO_DEV_ACQUIRE_DIRECT_MODE() and mutex guards in the lock order
+  fix.
+- Move the sinc5 FILTER_FS fix before the sample-rate overflow fix.
+  Clarify the original sinc5 minimum and the 32-bit overflow, and format
+  both div_u64() calls on single lines.
+- Use explicit GPIO range checks and return invalid-pin errors within
+  the branch. Use local device pointers in the affected helpers.
+- Add AD4190 fallbacks for both AD4195 variants. Deprecate the standalone
+  AD4195-4 compatible while preserving support for existing DTs.
+- List the supported ADCs one per line in Kconfig.
+- Link to v1: https://lore.kernel.org/r/20261203-ad419x-release-v1-0-18578ab50524@analog.com
+
+---
+Janani Sunil (21):
+      dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4 only properties
+      dt-bindings: iio: adc: ad4170-4: Restrict channel inputs to valid codes
+      dt-bindings: iio: adc: ad4170-4: Allow running from the internal oscillator only
+      dt-bindings: iio: adc: ad4170-4: Fix the voltage bias description
+      iio: adc: ad4170-4: Fix out-of-bounds accesses to pins_fn[]
+      iio: adc: ad4170-4: Fix voltage bias programming and offset
+      iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Fix filter_fs adjustment on filter type change
+      iio: adc: ad4170-4: Fix lock order inversion with IIO direct mode
+      iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS range on AD4190-4 and AD4195-4
+      iio: adc: ad4170-4: Fix overflow in sample rate fractional part
+      iio: adc: ad4170-4: Do not drive XTAL2 when using the internal clock
+      iio: adc: ad4170-4: Restrict current sources and AC excitation to supported parts
+      iio: adc: ad4170-4: Require equal chopped excitation currents
+      iio: adc: ad4170-4: Fix channel count with 15 external channels
+      iio: adc: ad4170-4: Drop ad4170_iout_pin_tbl
+      dt-bindings: iio: adc: ad4170-4: Add AD4171-8, AD4190-8 and AD4195-8
+      iio: adc: ad4170-4: Allow voltage bias on all nine analog inputs
+      iio: adc: ad4170-4: List supported devices in Kconfig
+      iio: adc: ad4170-4: Prepare for per-device analog input layouts
+      iio: adc: ad4170-4: Add support for AD4171-8, AD4190-8 and AD4195-8
+
+ .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 204 +++++++++++--
+ drivers/iio/adc/Kconfig                            |  10 +-
+ drivers/iio/adc/ad4170-4.c                         | 318 +++++++++++++--------
+ 3 files changed, 383 insertions(+), 149 deletions(-)
+---
+base-commit: fba506008a5b548ad2708bc2765a039cb00a47ab
+change-id: 20261203-ad419x-release-93554b60f924
+
+Best regards,
+--  
+Janani Sunil <janani.sunil@analog.com>
 
