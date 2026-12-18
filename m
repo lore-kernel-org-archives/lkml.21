@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617422;
-	b=AdPz9z11k5jjf+bA/1KXqvDavOxglbnG74iLV7J7wt61QesEUW2zSK+ZATGfw6nDsWb4
-	 M88wb8cHM7k/slhKgZQPW3v5B7WIyRJikCKLP0D0BLAtk02VphkMLzcFJYDjRsmdOP44D
-	 TDiX20qkU0jfEbwzRUiXr571QzdwmdVdRdjrhD8BT9aVJm0SWuVSPrnd1T1qnhNG2dAwR
-	 oDCs6f/yDkGjh00cwwtufeGbPM+cBxV4C+BVcXphf1WCVyY8VXrRd4fSlMW0yvBYSUy3j
-	 wIEFq6EDuqR2xgGkzHu/pChnHZDu8Qc7HZsTMfbm2T1fgt99QmrYico/0zAl0mqHBBQ==
+	t=1797617427;
+	b=n6Hp3ZdYgBAtogs9XGrqlQe6GXKWz0K2YB9J6dHGsW3H/7i0rS5LSnBVqk+jGC9u2OsE
+	 No1v9XvX5at7Yd/ngIsi/DJSjoeoq7fDEaDLVzYb3OSa6VyXeCtymlAp+u9/UhP64S/z7
+	 NE5KfRa8XBetn88K2JNA8hE5Eg+GWqS7Jdw3RvIoGgNDiJeoNUxIPLeEeccBMY6VPDTFS
+	 ipIB2RC9qwWfX7WU11jlJwczeAr0VPcUkYi+iTGXl52hlVZ6E8baxL8aO0cOsHcsyFuEm
+	 9I+Etu/75vss0gvUD+s8mz3KhvpbrOiMJYNU8tT8HgOiaqXOSVK3a+Jt6xUnm4vn81A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-	b=PVBHtZlW6I6eoJlp0anQNF7MKGt93zShf1UTotzl4XW6umu+OdcAlpzEdx5thWMq8Zs3
-	 dlbBYGBfx49pV+XbKqFDZnfdhCihAePNY41xL3xZpGq5PhhcLLUJt70ZNXoh4F+iawmx9
-	 CjwGla43SBXN0HWaThSRs3QTz/eO9IGENADSb14IhgYV/evfyIvodsYuThrHFpvrWaiLx
-	 eYlNErFA8ZXbktoJ/tHqenpvH1efAuCUW68wJ2wMfIGFwhoJp0SeKZ8S5LxM7PrvN73Zb
-	 a/9CJ6xqJ2LPVrm6NC850e4V1Q4LHeKco+2ZYq7MZrbD/3COpXkugwEd+Iq5nkRcexA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+	b=Ci+oG1U/arrH44aM+ycKywyBsBkAn+EACdCjZq4apuo6i5Q2Sybn4MgbxtL4RXePnGIF
+	 /pnEIshAirSEiStzVtyFPY7R9jVyW9Rbiz0wuraUmmEh77+GsXvMOrSvS+w3B4u39s7oz
+	 b3zT2m/0RfqyIbmy+mtePWPcxwcNp6lp4kxDeJpvtvdR4ia+JqxLFNy1x7Gz9lPBn/bHf
+	 rvV9iPZU5Qf0p7UhEXmoQUDJg4lkq5VN2e/j0+yo9l2GxnkcsGiQoeFY+giiXUjFgQedZ
+	 msj9bKlFuGib0bgdpNI74M/w/LyDoPOda6N1WmBe7eOvAx3pndHQpHphWtMNhG+Dvrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IzQ2cLk8;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F077606A32D;
-	Fri, 18 Dec 2026 18:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F077606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72133606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72133606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IzQ2cLk8
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92134c4592dso21257806d6.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:10:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797617422; x=1829153422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
-  b=dhSmPpULJcEALRfJ+Iz82vTjwTPr0zrvJIAP253eSTayiTwOrvIhD/sP
-   doIFoNT/b2SrVnp+WIGBwBRRzOwlOcu/wxBesSM70EGeMGoNGLL+7BFe5
-   sb2ml29FfCTh+j6oLe0poQeJiipOw1N91wkuDrZl7VeD6WTGPxMvdAkbo
-   3TOoPijhmUHfos9j/u/MXGXdIZXVNQLx3VSPju/AlIdF6zGcdAZqHDd9E
-   7eI/KnDHvpJ16CquU+JNCHpYcXtAVlT+nJJ6twjbABV718i/ZK5VT8KR3
-   kwAOaalW16IdwmJxvb2J8KuGJkbK7SMZDhbns+U7zrLhrBWwgp5DzVakJ
-   Q==;
-X-CSE-ConnectionGUID: 2RzPaTkSRKK4Q0t5QRXUOg==
-X-CSE-MsgGUID: QZRUxqrQQ32A/QLQiYZ7uw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676578"
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6676578"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:10:21 -0800
-X-CSE-ConnectionGUID: kMxY6hPgQAyrQjietM1kng==
-X-CSE-MsgGUID: 9dVtJhu/TI6A0+NCv9hCCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="18003176"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 10:10:14 -0800
-Date: Sat, 19 Dec 2026 01:57:02 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"will@kernel.org" <will@kernel.org>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-Message-ID: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
- <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
- <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
- <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
- <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
+        d=gmail.com; s=20260707; t=1797617426; x=1798222226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+        b=IzQ2cLk8rhwuSNy9aimMxEKpF+2VTIqfz3s5zNvjrcRzJCSrCJrroA5yJeEjlEQGtB
+         ET2DvSz4VIBFmSu0iqfUEKtfyNLF7JbeI7hyYLgCT3jRCo0fdVPoOKmEeSq3dHz5a19S
+         Au8WHudBN0mtAwhS9EwnrbVZPjVYHYDneh0yOOCNH94rR7Laf1OUGKi8LTCpdE3Narqt
+         FVUW9+2CZEdEfPgraDYDUFao0pFFU/gVnZSkkVyd1I+RdRNPgwHg6dbqFtkpsBKGS/lR
+         wBQx53VZQ5qwq9tokHkgkbutbW2iJ1FxG/GJAVlaAcmJUTksKpVsJBu8BuMjMEyWzp2U
+         KRTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617426; x=1798222226;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jzrBBojmxcV8uTvhKMI8CXDyUJLe9t+cWiN154CrGxk=;
+        b=E8VwlSW+eq34Zwxx8l60leP8uegDUzheW0LzdSRA4w+7g3S5rXPCJP1H/FTL/0hFIF
+         XdIGdeF8/Qt5qu2UMoiOOc3OfvcMNpU18tsTUQfQmntrMtk2Guj9QobCUBh+7V6pbuwi
+         fzhLlNrdQAfGzJFlVp2K8lTWUqgX6omx24BbA1pnoRE+/9BuNpafISTWK9Il4nhO3RKk
+         Q3XwTibjEU73OtV2AJmcueRP1SgnwrYAoePrm8OszKtPCyiDHkZDfji/CWIArFNSsFF0
+         TZcFwz+3SRLAZPrWiaQuHtos7RLWK+fdAinnOwuBa3p/uMu8D6zvkXQ7DGSigWTMZSih
+         CoOg==
+X-Forwarded-Encrypted: i=1; AL+hErEb6xtVFwhomRAGwntBsvTwFB6A9reg2vbg/z+TtbxpzU7v44z0rVPSxkktrvJNhZIFtySfpCfQuISMMjA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR8G5okn++jaDLXAx8FtFtsQkGrdnTxey5+vZHF27+7fvMoDPW
+	VRi68ssWR6ydXwvBjagCLrN57idxK6uJ3yEbNqkLOq7/J1lvsA6U1zki
+X-Gm-Gg: AZFdTZdf5Hv56Fp0wZniaeexeXAQ4OsVWagpLSSD/BLN2focQ73GyZRh1WLeMhKQ2sT
+	4soRsVXl6Ec2S6w2fekcW0Cv5lVKNbjzBpZu6r0eK3jHeV4TaBL908DEjUpJKdHnCJO9VBvga36
+	Uiv4JlkE1gF2+BoczSK6unn5O9GO33B/Xxqd2Z+pIGkphEuelhqSIal4FZSyLiqK4V4kyX9Umbi
+	w+H/uwBYzn/U+0ysuM/sf2nmNRUNhZRUYjb2YxZ35KyL9h3G/BRZ9d6kPFZRg0NBoDeeWWY2kjU
+	2z8zFy0ESH/Fx+J0colFEzRyFIrmC4r63rwtgmBM2pWvuHj8iUIXMeeWUc8T3mHlE0q3EO16Cip
+	fNF5OWBGwpqKXUkmp2n1k58u1gjAfwN3JvpJKJonv5rmyiTIZ4qmh5L7tnvKSFuWGrrDIDomayS
+	ui9zQ2JxL6qCCZKhVV9D+Xy5vDVM2lZkT9NoridHGyXUaOD3l/SzM6HCNxR+nnfgw9Kui2opnks
+	ZbGOJDltRzUK5nV7CkiN8jCSTQKOma/C79HubloERnDuZnc7x1BESnT2Ql9cERAON3L8lP/5ZOA
+	jw6+psHYYGVJFTYTWtBjkVRhD4LOtx+XPIxflAA61wmxqdivQbTXgEvhEeesGT1pRkBe6QVDz+2
+	iKvAHMIOJstErI1efcmrZ4+humm4=
+X-Received: by 2002:a05:6214:5683:b0:924:5b4e:7124 with SMTP id 6a1803df08f44-9245b4e74cbmr85512356d6.39.1797617426289;
+        Fri, 18 Dec 2026 10:10:26 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fd3c9sm74762716d6.22.2026.12.18.10.10.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:10:25 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Pavel Begunkov <asml.silence@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	io-uring@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] io_uring: fix mmap offset collisions for large zcrx and pbuf ids
+Date: Fri, 18 Dec 2026 21:10:21 +0300
+Message-ID: <20261218181023.118-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,51 +97,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
 
-On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
-> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
-> > > 
-> > > So struct tdx_iommu_mt_param can be broken up into two registers that point
-> > > at
-> > > different page array lists.
-> > 
-> > Compared to "x pages of 4K", does "x pages of order y" have much use
-> > cases?
-> 
-> It was intended to address this tdx_iommu_mt_param, where the length is encoded
-> the page list elements. Basically it can cover the case of passing larger
-> physically contiguous chunks of variable length.
-> 
-> >  At least the kernel doesn't have helpers of this kind. So I doubt
-> > if we really need to define an ABI like that.
-> > 
-> > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
-> > the starter, can we just use 2 registers, instead of one register pointing
-> > to one container page?  something like:
-> > 
-> > 	rdx:	invalidation queue,		a page of order y
-> > 	r8:	invalidation queue metadata,	a page of order y
-> > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
-> 
-> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
-> might be worth making it flexible. Or at least mark some bits reserved so we
-> could make it flexible in the future.
+The two patches fix mmap offset encoding and decoding for large zcrx ifq
+IDs and provided-buffer bgids.  Both ID fields start at bit 16 and
+overlap the region-type bits in IORING_OFF_MMAP_MASK: mmap() of the zcrx
+offset returned by the kernel fails with -EINVAL (and some larger IDs
+decode as another region type), while for pbuf some bgids fail mmap()
+and others alias a lower ring.
 
-OK. I think we can extend the HPA_LIST_ENTRY. Define some
-now-reserved0-bits to indicate the page order, so that it is a superset
-of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
+Patch 1 preserves the existing zcrx offsets for IDs 0..2047 and moves
+the upper bits above bit 31, leaving bit 31 free for PBUF_RING.  For
+kernel-allocated refill regions on native 32-bit kernels, IDs are capped
+to the legacy range because the mmap_offset handoff is unsigned long on
+32-bit; compat rings on 64-bit kernels are capped at 0x7fffff, the
+largest ID whose encoded byte offset fits a 32-bit page offset in
+mmap2(); user regions and imports keep the full ID range.  Patch 2
+depends on patch 1 and decodes PBUF_RING directly from bit 31 plus 15
+bgid bits, rejecting IOU_PBUF_RING_MMAP bgids that cannot be represented.
 
-The IOMMU_MT is already heading this way, but it defines the bits as
-"number pages", not page-order:
+Compatibility:
+- zcrx IDs 0..2047 keep their existing mmap offsets.
+- pbuf bgids 2048..32767 now map instead of failing or aliasing a lower
+  ring; IOU_PBUF_RING_MMAP registrations with bgid > 32767 now fail with
+  -EINVAL instead of aliasing, while userspace-backed rings are not
+  restricted.
+- On native 32-bit kernels, kernel-allocated zcrx refill-region IDs stop
+  at 2047; on compat rings on 64-bit kernels they stop at 0x7fffff.
+  Registration beyond those limits fails cleanly instead of handing out
+  a truncated offset.  User regions and imports keep the full ID range.
 
-	HPA and size of the 1st contiguous buffer page:
-	Bits 0-11: NUM_PAGES
-	Bits 12-N: HPA
+Tested on x86-64 under KASAN on the final series build with raw io_uring
+probes; native 32-bit and compat ID caps were not runtime-tested and
+follow from the unsigned long mmap_offset handoff and the 32-bit mmap2
+page-offset bound:
+- zcrx IDs 2048/2049 failed mmap() before the fix and map at
+  0x130000000/0x130010000 after it.
+- pbuf bgid 2048/32767 failed mmap() and bgid 32768 aliased bgid 0
+  before the fix; after it 2048/32767 map and bgid 32768 registration is
+  rejected.
 
-Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
-make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
-could use HPA_LIST_INFO as the argument too.
+The series applies cleanly on the stated base and checkpatch --strict is
+clean on both patches.
+
+Nikolai Dokutovich (2):
+  io_uring/zcrx: fix mmap offset collision for large ifq ids
+  io_uring/kbuf: fix mmap offset decoding for large pbuf bgids
+
+ include/uapi/linux/io_uring.h |  3 ++-
+ io_uring/kbuf.c               |  3 +++
+ io_uring/memmap.c             | 31 +++++++++++++++++++++++++------
+ io_uring/memmap.h             | 10 ++++++++++
+ io_uring/zcrx.c               | 22 ++++++++++++++++++++--
+ 5 files changed, 60 insertions(+), 9 deletions(-)
+
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+--
+2.43.0
+
