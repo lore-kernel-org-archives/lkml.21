@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600092;
-	b=aB3cPlE23F9KAJX8LmzsQs01TDFWVnShV9ZASHnm054+4UWIDyLxcpB2f6yw3YPTCUO7
-	 e4Zztz6gGvqBOJbw9TX/lATPfpkpO7neZwHgC/3ITIG0la2HHRikVC39xS2qoFKWmczSb
-	 bhHdfLnCzXDKhFDUGQSBBCueyx8IJ+6Yzobs8X0OPPlDtxw3334t/2TTvEAO/HRIPFxWu
-	 0DWDtoDM7LK/y8oIWVLY8OK16p4uFds6tX7ol8xRaWCmiI4Tpe0+01hEWT1oNosfTzxiU
-	 KewW5vePSYlKO7hNu+JqO/vHz9J1/jwju8dN0PtC4o1N7KYXamGHNloxBvli++M6tXg==
+	t=1797600094;
+	b=QP07QdPv1JrSYCDBRCfe+aNPqMVEKuMG5nCEJxEVl++eqW+rlgnlNfd/TVduGUWs9hn0
+	 zyd6OKo73YtZCKvfGfrK4KvxBUfBkftCrpApaOq24GhCUGHvexNdQ+s3+JdjWcrBdAbeU
+	 5ldOPZW5O2KnLBRs3zyM8CBHgiPZGxGAeg25Pa6PuieRMAKJIWB/wtv+HFq/IIWR68xtj
+	 5ZegK32RFtiQM9JETTLif0De632FVXQlQEkUVcZ5TSUpemjr0b0COOq2xs9RCCoqlZAPh
+	 j9DPeP03M32u2k2CXXFL8ggl6EHofrOHib43tmvEQKhbLyDupTNgDxv4vhz8Q2+ZH5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600094;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s7VE7OpcGuVSF4cOX56sDGt5HEzgq55LfF+3s4g7r88=;
-	b=kiZn/n7dBYk5PCRku574DUw+WqOAjA/9FsoQB6SYAjjwJe7imYc6FpaHITh/v3yaKngt
-	 AXjGwiUVV2hDAmQM/T4ELIRuWX7MtKbWvkRIymM0tFUzpUJ+lo+rap6VsFHypSqqa8X7Q
-	 EKQK0bQO1nqY8Mn8ciLeYqRd1RkWW9S2bfnY9oX5A4DNbuJbn89wUvkIQIhhb++vKQHt5
-	 TPlRLSDPnhTDZfNjx+VzJm1Fhr86k8qfwR9vzJAAxT1xvQSMPv+D1DQ/XLkGtD2rUkLtb
-	 VaEomJ8srZnZToJcetTsNW8MdrblQTKweqQsTM+YqIS+6A3tRCqWd8o1vI5h4Uzy5pQ==
+	bh=Hh/Gi0i+sr+dQPebFbSMO5M0PmH2f2hRHhDy0a/Ca94=;
+	b=SOaK7KYxY2HBzzx5PsHm9BMLi6ALTsMTmcOc87UEcZov3FtnNM5TURUZ19KSgQ0/xoww
+	 kjytImOc18S4swwC3hbJP0yu80hC/fKNyreSqIK7Pd1K7zhjnzJvCpEVhfwoRCx+99d9h
+	 68iB5A46VMkvWwbpXfyDdPnBd6Q3QajvHzhHWKTAX6+9wHffXqr2+6eJWo7BkiHrdUyNX
+	 l4AM8F04eLmP8j4pCNLGhT7b2aEK7wVqRIKUqfXlZSqoCONYNFCTPIl2+/LkEoIV51vwX
+	 H7givYq8ndm+zQU0y1id0Co4qBrKHGVaPIYmnexiz7v/lZnXptA1wHO7JenY9h7+zdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mN8SkoiX;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=CPtsYeEB;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A89606A33F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A89606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EBA606A68B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:21:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EBA606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mN8SkoiX
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5678b92ac1so285026466b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:21:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=CPtsYeEB
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so338440366b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:21:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797600091; x=1798204891; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797600092; x=1798204892; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s7VE7OpcGuVSF4cOX56sDGt5HEzgq55LfF+3s4g7r88=;
-        b=mN8SkoiXXiTzLrBmSPpKb1Xf0e4XkR3jmKRLoug8xxrTCqwsXVO7N1yl/A1DOx18gp
-         DHS9F5VEXCQFE3zO44Kshx5YDKgLw5+nJ02lPpSvA7koXf9gCSxm54EgJWc28K2uJo7g
-         h95nvDw8F7fL83ZEMTKRaRKrq06/orKibZVH5SlsaDoQO4WOwpDXDve5gVyhwyeoGVuz
-         E12jnQv2oEv/HG2rxwRZiDsXbTfgdoCSZKC3M/W0cExSfeXVAzX+THYsajVuh/g8d/Jz
-         dZmoTDOvlXsc+pRr2nY0iq5A2dT4FEihNUbUa+AJLZMptxd2wJdHeCBXVyDpONmvqR8+
-         exDw==
+        bh=Hh/Gi0i+sr+dQPebFbSMO5M0PmH2f2hRHhDy0a/Ca94=;
+        b=CPtsYeEBaTKFvowH9RUGHxA4mo3JIdA48bMTHuZISGOfAfC+ItcyMSfDIOdkHSiSvf
+         88MAKDMPPRG0YsHkYinFn1TM0MX0i40iBG50gzzswFtbHU8+1bZPehB2iAJ8U27fDfpW
+         LMBCaty4Ecdcsdd0id/28oR2zjysbC1wNZVf4PEUwIrIl4jQx7duJjI4M3NAjvOfkrBy
+         FwyRCkrYP4i1DI85UjuDJan8PQ3ghvI0LW0aJCyG/FrkCIcfJbbQJz39cQuG7M1hOe9Y
+         A3gUuds+pyXLtXgnMPGvmb849vA98rTN4szs07f6pflXOiGJ8G6gLhj6qNHHXL4IspZl
+         kDyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600091; x=1798204891;
+        d=1e100.net; s=20260707; t=1797600092; x=1798204892;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s7VE7OpcGuVSF4cOX56sDGt5HEzgq55LfF+3s4g7r88=;
-        b=vtHzokvkRMxqA8eur2/ad3CgL2gKKdkwRuKPoybTjr4tki6AnSr+nYYYifYa+0N9L9
-         WgZ+oKODSTnXHaDurIeAxM/sRLZsZUq4UyAHYuddczasM0rmTGfafCg+yQJ4BvtKFutI
-         ZyukMSbI4i/s5P7DY411ePoVC2SasP8oWE3BFdg6t/XvlwfiBAZSo3UN0ihwbI3tK9qr
-         cjpjXxYfU/Ez5Elo5sw3I7aEvbdplmwJbrPtXyERg4qvRjq+bkKa9a5jIcHK3bQf1Du/
-         JxKonsThQYy9u+Oca5q1Alp/8fIP8jmMyAL7wPGFLGMcAp2xpfc46tXCvI33sTXRaCoW
-         JqpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCPcpNz58Y9VP/EAL+IN96bm9mUWboUuqyGL2vvRLvG3sqDMBGTIhqGlWSeueR/lgB8d8v6mWBZtFpR4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/b7OJDuL9r8Zuma6JKr5hwMVAILxGhJVrrWh8YZ5bGaGthZwg
-	4dZQqxoeIyxNzPYEyIZJIOH2tO6SOaTZDVCOqnCILK773TYlit8pRXTSLFdLZKns9g==
-X-Gm-Gg: AZFdTZdrf9lgPPOV+S2T70mRm8czs7OiLHwGo/JqEBMAxWHMhrq6Zqp5hNbU+Btdy7k
-	9K6KQwcZbmLKELzyXueyS1gNaJsRxTgpwofzXwKljTb/VauKkPNkrFSM7kH8MTfCrCuXUveFY1s
-	aeckwrCEysv5/7l60bzAbUNHO6dxzlc7XaMTHDSg8zUwgMsJpQLGeQWUFcgGmdme2GauUYhEaKH
-	nZozleocOBh5vetEGUBH4ATWTRRprqswCbtbTfMcVmzsx1zjhqOgz5tGLbZWp14i6ufEdQjr2h8
-	Sj1/5VYaLBBhBXFU8YHad8rBUrnrA6Sc5H58vRg0sSnIAsWHErpDQn/hEV0fzsl43z7+7Ef9m+h
-	U4AI5gaO0H0Y+7D2qAJ9toW3Q5C/hH3bWW1wKC7qIf8qEvddtlYGYOPmOZLG0ipTzujflUY9pz4
-	BltYYKMSOC/5P8fpYtesMgk/xNeEs7JlstuwiA4gvz53bYaWTT53QSoBFk/1v43vKs4LI0xS9Iz
-	01BJ5OcN4FE7NoBr4rwp+BavF/67CPFq9VXAlbnUlkYsW0JUwn6+Dwvzyns3MPAi+9CfhUsE1eU
-	5moDbANDQ5+XMdSe6EX0I+NWBYcUhg6s5ObGD9KLBxVMpuwQwiXz2XeLECjRaX9w7+ug6mDgqnQ
-	1+3RuyGqlrjkg3th3cIaMr1BcSh1z3RsrO0mAQoErg2cuAs1skKacEU/uoPsVM5LMtMRpJpWoV6
-	Nt8OxoaSWl7/VdbBMSr7vPTecZnyxO73xicCFqO+MlONuHM0PLIaACvo0dDHWj6mC/tOJ1sPLAq
-	KBZY6DE0DtaU5BFIc4C88u1WeMod2pe4Hm/ZjNCGn+FoNjzUwqnTy14HmoOSQLfNAXIa6/ABKKT
-	w3M17Fw0RhW03r7l0sXU2m9Ua+8S747BMbmLQ7tpGR30582J9LCHEdmaLD3z1TA=
-X-Received: by 2002:a05:6938:e051:10b0:c56:bff3:774b with SMTP id a640c23a62f3a-c56bff37cc7mr122996266b.28.1797600090653;
-        Fri, 18 Dec 2026 05:21:30 -0800 (PST)
+        bh=Hh/Gi0i+sr+dQPebFbSMO5M0PmH2f2hRHhDy0a/Ca94=;
+        b=I45Tt9h9dyDc8eGaxO7dRvWyiHIzwfo0aWjlgxKnmBQ2QmHFWpQ5VoyDd/qvlqmyen
+         xQoxaSegGNO+v2Eb9mjeQDo92teGgP/U1OxdqmmurQYcM4Ep2A6czeOwKBdF2CDc3BBN
+         DysFlXkKlq4ZmrFJx6QRN4FDxOBudIYzStLYY2zByTKH7q/6ldOE42qYZBoy7/7riX3U
+         xVYnei1bdji2LSqiQn3uACLVj77w1pRl0md0IwviWf/vrOalBdFYzFqwt4MGgNdKF+ji
+         A8jw/O9yzZyVs8cg4rAJc333c/TV0fXkfIQdX0TCcjAx5lJ1OFt8yU+WhMA0cuh39het
+         zdSg==
+X-Forwarded-Encrypted: i=1; AL+hErGjFIbTNDuMRc1cOcmrj/uH+fssyKJ3ruYzj/0d8ZKIjVz9glsuPOGTHsm+Hhd3Y5sJEMkDWzvNhLkSaoc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFugHECv2FktxAVwgsJWwDphIRtDDQc44tpafcKNz49iXevAtR9
+	arW9yyjGorxZO0twr7gkvP/Ks7sgcVu/MxLur1Tk1wKIX6fLO0tCf/d+Y6JJZMzlMg==
+X-Gm-Gg: AZFdTZcM8U18qakbLSdmfrIJ7OHEFG+uCBaAEveFMx0wn3cNEZw6HTdk5czJ5s/FyQZ
+	DbIVsjNHDdvxcSRYSZID+5ChIbasjZwqvFPmApYRsWefdfQzFMGic06iJ0CPYwAQ/Kbb8NYbQhx
+	Q2QHTS9daS5w6C1TgDvJQ/99zS++xNyWFWpytQzF/jlhx3AuhVt7wZ8Xb8ecwIcTF6pZktu67ZL
+	widyzxQcxiRfHwYsrVOiWM5IoKLNy0i5FL1kAq0PYCBglHZqtQ+kd/slg5Xm57bmamvwe75TioO
+	l/cmiLAdAnNiiNjBuYUj3p24+xs9QjB0hIx8vmGSRf9bVVf5y3Ua6Jbk95OmvkyoCW7S2TMtoys
+	KK/74GevDmRYniHfkjpQWzA3/UgEWoTgjNdZ0CFp+er4dmMH7EDbCAyZybuacujlEOu7rCK+xz9
+	StCihEM0buSpjtYjkxFda4w6+hfF/dLqszbcpkedMJWPZcr0QoS/ZAiw4jkCvKSxTjuZ4pCv/uv
+	xqNUzK60Ivw2lGk9pxZvpHLClG4IBXHr9MnE/GjHa8xbBgCbIELIcYqver/fgG7fcgKqCkc+C8j
+	2flcNR+ymkWqUGU0Dn86M0EZdMv08XZk9PHUsA7Savr6bizc8AIka6yKByisAitbHzJN7sebvRA
+	Ki7im/Pyh/5TAq2XrOsStROYOASh2wjRsYLS0vvqvuZCQU4rOtSoVEcuCEI0L6pGpXhjJiBxqGb
+	xy2j4iCtD9Kr+lcdnwFC21sQEyebUhkD1XTG6Uj5Voq5Zkz1DUwY+WnY/vYTfW1lpW+gReUzDRB
+	JEVgP4KyfxKoV9miLIQyz8HTAYojt8WbnfgaX8LNHZvEEVHUtr5FPxM9fvb4JELZq5LWk0ho1MX
+	8i+zQGL6q8vDjRupamcoOWnRqrfOTEDCYsdEPM4RNzA15YiNxbtrBCJ2F2rpIkk=
+X-Received: by 2002:a17:907:660a:b0:c55:455d:18d1 with SMTP id a640c23a62f3a-c56bfc7b2cbmr182363466b.35.1797600092242;
+        Fri, 18 Dec 2026 05:21:32 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513d69.dip0.t-ipconnect.de. [217.81.61.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c569682a870sm160713766b.23.2026.12.18.05.21.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c569682a870sm160713766b.23.2026.12.18.05.21.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:21:30 -0800 (PST)
+        Fri, 18 Dec 2026 05:21:31 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -99,9 +99,9 @@ Cc: davem@davemloft.net,
 	nbd@nbd.name,
 	kuniyu@google.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 1/2] net: gso: give every fraglist segment the TTL of the forwarded packet
-Date: Fri, 18 Dec 2026 14:21:24 +0100
-Message-ID: <8ec915f93f8e41423054391dd002a300b983e933.1797599766.git.julius@bairaktaris.de>
+Subject: [PATCH net 2/2] selftests: forwarding: add a fraglist GRO forwarding test
+Date: Fri, 18 Dec 2026 14:21:25 +0100
+Message-ID: <c538ba8ee13bd17404fa735a66f109bf7c5f3f40.1797599766.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797599766.git.julius@bairaktaris.de>
 References: <cover.1797599766.git.julius@bairaktaris.de>
@@ -116,123 +116,377 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GRO with rx-gro-list chains the packets of a flow into one
-SKB_GSO_FRAGLIST packet whose members keep their own headers. Forwarding
-updates only the header of the head: ip_forward() and ipmr decrement its
-TTL, ip6_forward() and ip6mr its hop limit, and the DSCP target or a
-qdisc that marks CE change only its TOS or traffic class.
-skb_segment_list() copies just the MAC header from the head to the other
-segments, and the TCP and UDP handlers copy only addresses and ports, so
-every segment but the first leaves with the TTL, hop limit and TOS it
-arrived with. An IPQ8074 router that routes a UDP stream with rx-gro-list
-on its LAN port sends part of the datagrams on with the TTL the sender
-set.
+Forward UDP and TCP over IPv4 and IPv6, unicast and through a multicast
+route, with rx-gro-list on the ingress port and software segmentation on
+the egress port, and check the TTL or hop limit of every segment that
+reaches the receiver. The test also checks that the router forwarded
+fraglist GRO packets, by comparing its forwarded datagram counter with
+the packets received.
 
-GRO chains only packets whose TTL, TOS and DF, or hop limit, traffic
-class and flow label, are equal (inet_gro_flush(), ipv6_gro_flush(),
-ipv6_gro_receive()), so copying them from the head gives every segment
-what forwarding set. Do it in inet_gso_segment() and ipv6_gso_segment(),
-which already rewrite the network header of every segment: this covers
-TCP and UDP, and inet_gso_segment() recomputes the IPv4 header checksum
-afterwards.
+A gro_flush_timeout on the ingress port lets GRO chain packets that
+mausezahn sends one at a time. IPv6 UDP packets are built with their
+checksum, since GRO does not chain IPv6 UDP packets whose checksum is
+0, which is what mausezahn sends.
 
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
-Reported-by: Eric Dumazet <edumazet@kernel.org>
-Closes: https://lore.kernel.org/netdev/CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com/
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/ipv4/af_inet.c     | 18 +++++++++++++++++-
- net/ipv6/ip6_offload.c | 18 +++++++++++++++++-
- 2 files changed, 34 insertions(+), 2 deletions(-)
+ .../testing/selftests/net/forwarding/Makefile |   1 +
+ .../net/forwarding/router_fraglist_gro.sh     | 334 ++++++++++++++++++
+ 2 files changed, 335 insertions(+)
+ create mode 100755 tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
 
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index 5d03a9149b40f..d8920b2831424 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -1364,8 +1364,9 @@ void inet_sk_state_store(struct sock *sk, int newstate)
- struct sk_buff *inet_gso_segment(struct sk_buff *skb,
- 				 netdev_features_t features)
- {
--	bool udpfrag = false, fixedid = false, gso_partial, encap;
-+	bool udpfrag = false, fixedid = false, gso_partial, encap, fraglist;
- 	struct sk_buff *segs = ERR_PTR(-EINVAL);
-+	const struct iphdr *iph0 = NULL;
- 	const struct net_offload *ops;
- 	unsigned int offset = 0;
- 	struct iphdr *iph;
-@@ -1409,6 +1410,8 @@ struct sk_buff *inet_gso_segment(struct sk_buff *skb,
- 	if (!skb->encapsulation || encap)
- 		udpfrag = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
- 
-+	fraglist = !!(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST);
+diff --git a/tools/testing/selftests/net/forwarding/Makefile b/tools/testing/selftests/net/forwarding/Makefile
+index 1bdfd141c0fb3..ae2fb1531d54b 100644
+--- a/tools/testing/selftests/net/forwarding/Makefile
++++ b/tools/testing/selftests/net/forwarding/Makefile
+@@ -75,6 +75,7 @@ TEST_PROGS := \
+ 	router_bridge_vlan_upper.sh \
+ 	router_bridge_vlan_upper_pvid.sh \
+ 	router_broadcast.sh \
++	router_fraglist_gro.sh \
+ 	router_mpath_nh.sh \
+ 	router_mpath_nh_res.sh \
+ 	router_mpath_seed.sh \
+diff --git a/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
+new file mode 100755
+index 0000000000000..5b9173f4d932c
+--- /dev/null
++++ b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
+@@ -0,0 +1,334 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
 +
- 	ops = rcu_dereference(inet_offloads[proto]);
- 	if (likely(ops && ops->callbacks.gso_segment)) {
- 		segs = ops->callbacks.gso_segment(skb, features);
-@@ -1424,6 +1427,19 @@ struct sk_buff *inet_gso_segment(struct sk_buff *skb,
- 	skb = segs;
- 	do {
- 		iph = (struct iphdr *)(skb_mac_header(skb) + nhoff);
-+		/* The members of a fraglist GRO packet keep the header they
-+		 * arrived with, and forwarding only updated the head's: give
-+		 * them its TTL, TOS and DF, which GRO required to be equal.
-+		 */
-+		if (fraglist) {
-+			if (iph0) {
-+				iph->tos = iph0->tos;
-+				iph->ttl = iph0->ttl;
-+				iph->frag_off = iph0->frag_off;
-+			} else {
-+				iph0 = iph;
-+			}
-+		}
- 		if (udpfrag) {
- 			iph->frag_off = htons(offset >> 3);
- 			if (skb->next)
-diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 01642900c0fa3..74767f15e201a 100644
---- a/net/ipv6/ip6_offload.c
-+++ b/net/ipv6/ip6_offload.c
-@@ -108,7 +108,8 @@ static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
- 	unsigned int payload_len;
- 	u8 *prevhdr;
- 	int offset = 0;
--	bool encap, udpfrag;
-+	const struct ipv6hdr *ipv6h0 = NULL;
-+	bool encap, udpfrag, fraglist;
- 	int nhoff;
- 	bool gso_partial;
- 
-@@ -139,6 +140,8 @@ static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
- 		udpfrag = proto == IPPROTO_UDP && !skb->encapsulation &&
- 			  (skb_shinfo(skb)->gso_type & SKB_GSO_UDP);
- 
-+	fraglist = !!(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST);
++# Forward fraglist GRO packets and check the TTL or hop limit of every
++# segment that leaves the router.
++#
++# With rx-gro-list on $rp1, GRO chains the packets of a flow into one
++# SKB_GSO_FRAGLIST packet, and $rp2, without tx-gso-list, segments it again
++# when the packet leaves. Every segment must leave with the TTL or hop limit
++# that forwarding gave the packet.
++#
++# +--------------------+                     +----------------------+
++# | H1                 |                     |                   H2 |
++# |                    |                     |                      |
++# |              $h1 + |                     | + $h2                |
++# |     192.0.2.2/28 | |                     | | 198.51.100.2/28    |
++# | 2001:db8:1::2/64 | |                     | | 2001:db8:2::2/64   |
++# +------------------|-+                     +-|--------------------+
++#                    |                         |
++# +------------------|-------------------------|--------------------+
++# | ROUTER           |                         |                    |
++# |             $rp1 +                         + $rp2               |
++# |     192.0.2.1/28                             198.51.100.1/28    |
++# | 2001:db8:1::1/64                             2001:db8:2::1/64   |
++# +-----------------------------------------------------------------+
 +
- 	ops = rcu_dereference(inet6_offloads[proto]);
- 	if (likely(ops && ops->callbacks.gso_segment)) {
- 		if (!skb_reset_transport_header_careful(skb))
-@@ -156,6 +159,19 @@ static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
- 
- 	for (skb = segs; skb; skb = skb->next) {
- 		ipv6h = (struct ipv6hdr *)(skb_mac_header(skb) + nhoff);
-+		/* The members of a fraglist GRO packet keep the header they
-+		 * arrived with, and forwarding only updated the head's: give
-+		 * them its hop limit, traffic class and flow label, which GRO
-+		 * required to be equal.
-+		 */
-+		if (fraglist) {
-+			if (ipv6h0) {
-+				*(__be32 *)ipv6h = *(const __be32 *)ipv6h0;
-+				ipv6h->hop_limit = ipv6h0->hop_limit;
-+			} else {
-+				ipv6h0 = ipv6h;
-+			}
-+		}
- 		if (gso_partial && skb_is_gso(skb))
- 			payload_len = skb_shinfo(skb)->gso_size +
- 				      SKB_GSO_CB(skb)->data_offset +
++ALL_TESTS="
++	udp4_unicast
++	udp6_unicast
++	udp4_mcast
++	udp6_mcast
++	tcp4_unicast
++	tcp6_unicast
++"
++NUM_NETIFS=4
++source lib.sh
++source tc_common.sh
++
++require_command "$MCD"
++require_command "$MC_CLI"
++require_command socat
++require_command dc
++
++TTL=64
++PORT=5000
++PKTS=1000
++
++h1_create()
++{
++	simple_if_init "$h1" 192.0.2.2/28 2001:db8:1::2/64
++	defer simple_if_fini "$h1" 192.0.2.2/28 2001:db8:1::2/64
++
++	ip -4 route add vrf "v$h1" 198.51.100.0/28 via 192.0.2.1
++	ip -6 route add vrf "v$h1" 2001:db8:2::/64 via 2001:db8:1::1
++
++	tc qdisc add dev "$h1" clsact
++	defer tc qdisc del dev "$h1" clsact
++}
++
++h2_create()
++{
++	simple_if_init "$h2" 198.51.100.2/28 2001:db8:2::2/64
++	defer simple_if_fini "$h2" 198.51.100.2/28 2001:db8:2::2/64
++
++	ip -4 route add vrf "v$h2" 192.0.2.0/28 via 198.51.100.1
++	ip -6 route add vrf "v$h2" 2001:db8:1::/64 via 2001:db8:2::1
++
++	tc qdisc add dev "$h2" clsact
++	defer tc qdisc del dev "$h2" clsact
++}
++
++router_create()
++{
++	ip link set dev "$rp1" up
++	defer ip link set dev "$rp1" down
++	ip link set dev "$rp2" up
++	defer ip link set dev "$rp2" down
++
++	ip address add 192.0.2.1/28 dev "$rp1"
++	defer ip address del 192.0.2.1/28 dev "$rp1"
++	ip address add 2001:db8:1::1/64 dev "$rp1" nodad
++	defer ip address del 2001:db8:1::1/64 dev "$rp1"
++	ip address add 198.51.100.1/28 dev "$rp2"
++	defer ip address del 198.51.100.1/28 dev "$rp2"
++	ip address add 2001:db8:2::1/64 dev "$rp2" nodad
++	defer ip address del 2001:db8:2::1/64 dev "$rp2"
++
++	# Chain the packets of a flow into one fraglist GRO packet. The flush
++	# timeout keeps GRO from flushing after each NAPI poll, so packets
++	# sent one at a time are chained as well.
++	feature_set "$rp1" generic-receive-offload on
++	feature_set "$rp1" rx-gro-list on
++	flush_timeout_set "$rp1" 1000000
++
++	# Segment the fraglist GRO packet in software on the way out.
++	feature_set "$rp2" tx-gso-list off
++}
++
++# feature_set <dev> <feature> <on|off>: set it until the defer scope ends
++feature_set()
++{
++	local dev=$1; shift
++	local feature=$1; shift
++	local val=$1; shift
++	local orig
++
++	orig=$(ethtool -k "$dev" | awk -v f="$feature:" '$1 == f { print $2 }')
++	ethtool -K "$dev" "$feature" "$val"
++	defer ethtool -K "$dev" "$feature" "$orig"
++}
++
++flush_timeout_set()
++{
++	local dev=$1; shift
++	local val=$1; shift
++	local orig
++
++	orig=$(cat "/sys/class/net/$dev/gro_flush_timeout")
++	echo "$val" > "/sys/class/net/$dev/gro_flush_timeout"
++	defer eval "echo $orig > /sys/class/net/$dev/gro_flush_timeout"
++}
++
++setup_prepare()
++{
++	h1=${NETIFS[p1]}
++	rp1=${NETIFS[p2]}
++
++	rp2=${NETIFS[p3]}
++	h2=${NETIFS[p4]}
++
++	adf_mcd_start || exit "$EXIT_STATUS"
++
++	vrf_prepare
++	defer vrf_cleanup
++
++	h1_create
++	h2_create
++	router_create
++
++	forwarding_enable
++	defer forwarding_restore
++}
++
++cleanup()
++{
++	pre_cleanup
++	defer_scopes_cleanup
++}
++
++fwd_datagrams()
++{
++	local family=$1
++
++	if [[ $family == 4 ]]; then
++		awk '/^Ip: [0-9]/ { print $7 }' /proc/net/snmp
++	else
++		awk '$1 == "Ip6OutForwDatagrams" { print $2 }' /proc/net/snmp6
++	fi
++}
++
++# fraglist_ttl_check <4|6> <udp|tcp> <destination> <description> <sender...>
++fraglist_ttl_check()
++{
++	local family=$1; shift
++	local l4=$1; shift
++	local dip=$1; shift
++	local desc=$1; shift
++	local proto=ip
++	local fwd good bad rev
++
++	[[ $family == 6 ]] && proto=ipv6
++
++	RET=0
++
++	# Count the packets that reach H2 with the forwarded TTL (101) and
++	# with any other TTL (102), and the packets of the reverse direction
++	# that the router forwards to H1 (103).
++	tc filter add dev "$h2" ingress protocol "$proto" pref 1 handle 101 \
++		flower dst_ip "$dip" ip_proto "$l4" dst_port "$PORT" \
++		ip_ttl $((TTL - 1)) action pass
++	tc filter add dev "$h2" ingress protocol "$proto" pref 2 handle 102 \
++		flower dst_ip "$dip" ip_proto "$l4" dst_port "$PORT" \
++		action pass
++	tc filter add dev "$h1" ingress protocol "$proto" pref 1 handle 103 \
++		flower ip_proto "$l4" src_port "$PORT" action pass
++
++	fwd=$(fwd_datagrams "$family")
++	"$@"
++	sleep 1
++	fwd=$(($(fwd_datagrams "$family") - fwd))
++
++	good=$(tc_rule_handle_stats_get "dev $h2 ingress" 101)
++	bad=$(tc_rule_handle_stats_get "dev $h2 ingress" 102)
++	rev=$(tc_rule_handle_stats_get "dev $h1 ingress" 103)
++
++	((good + bad > 0))
++	check_err $? "No packet was forwarded"
++	((fwd - rev < good + bad))
++	check_err $? "No fraglist GRO packet was forwarded"
++	((bad == 0))
++	check_err $? "$bad of $((good + bad)) segments kept their TTL"
++
++	tc filter del dev "$h1" ingress protocol "$proto" pref 1 \
++		handle 103 flower
++	tc filter del dev "$h2" ingress protocol "$proto" pref 2 \
++		handle 102 flower
++	tc filter del dev "$h2" ingress protocol "$proto" pref 1 \
++		handle 101 flower
++
++	log_test "fraglist GRO forwarding: $desc"
++}
++
++# UDP header and 1000 bytes of payload, with the checksum over the IPv6
++# pseudo header: GRO does not take an IPv6 UDP packet whose checksum is 0.
++udp6_payload_get()
++{
++	local sip=$1; shift
++	local dip=$1; shift
++	local data udp len sudohdr checksum
++
++	data=$(printf '00:%.0s' {1..1000})
++	# Source port, destination port, length, checksum, data.
++	udp="$(u16_to_bytes 4000):$(u16_to_bytes "$PORT"):$(u16_to_bytes 1008)"
++	udp="$udp:CHECKSUM:$data"
++	len=$(u16_to_bytes "$(payload_template_nbytes "$udp")")
++	# Source, destination, upper-layer length, zero and next header.
++	sudohdr="$(ipv6_to_bytes "$sip"):$(ipv6_to_bytes "$dip"):$len:00:11:"
++	checksum=$(payload_template_calc_checksum "$sudohdr$udp")
++
++	payload_template_expand_checksum "${udp%:}" "$checksum"
++}
++
++mz_udp()
++{
++	local family=$1; shift
++	local dmac=$1; shift
++	local sip=$1; shift
++	local dip=$1; shift
++	local payload
++
++	if [[ $family == 4 ]]; then
++		$MZ "$h1" -c "$PKTS" -d 0 -p 1000 -a own -b "$dmac" \
++			-A "$sip" -B "$dip" \
++			-t udp "ttl=$TTL,sp=4000,dp=$PORT" -q
++	else
++		payload=$(udp6_payload_get "$sip" "$dip")
++		$MZ -6 "$h1" -c "$PKTS" -d 0 -a own -b "$dmac" \
++			-A "$sip" -B "$dip" \
++			-t ip "hop=$TTL,next=17,p=$payload" -q
++	fi
++}
++
++udp4_unicast()
++{
++	fraglist_ttl_check 4 udp 198.51.100.2 "UDP IPv4 unicast" \
++		mz_udp 4 "$(mac_get "$rp1")" 192.0.2.2 198.51.100.2
++}
++
++udp6_unicast()
++{
++	fraglist_ttl_check 6 udp 2001:db8:2::2 "UDP IPv6 unicast" \
++		mz_udp 6 "$(mac_get "$rp1")" 2001:db8:1::2 2001:db8:2::2
++}
++
++udp4_mcast()
++{
++	mc_cli add "$rp1" 192.0.2.2 225.1.2.3 "$rp2"
++	fraglist_ttl_check 4 udp 225.1.2.3 "UDP IPv4 multicast" \
++		mz_udp 4 01:00:5e:01:02:03 192.0.2.2 225.1.2.3
++	mc_cli remove "$rp1" 192.0.2.2 225.1.2.3 "$rp2"
++}
++
++udp6_mcast()
++{
++	mc_cli add "$rp1" 2001:db8:1::2 ff0e::3 "$rp2"
++	fraglist_ttl_check 6 udp ff0e::3 "UDP IPv6 multicast" \
++		mz_udp 6 33:33:00:00:00:03 2001:db8:1::2 ff0e::3
++	mc_cli remove "$rp1" 2001:db8:1::2 ff0e::3 "$rp2"
++}
++
++tcp_listening()
++{
++	ss -Hltn "sport = :$PORT" | grep -q LISTEN
++}
++
++tcp_stream()
++{
++	local family=$1; shift
++	local dip=$1; shift
++	local listen=TCP4-LISTEN connect="TCP4:$dip:$PORT"
++	local pid
++
++	if [[ $family == 6 ]]; then
++		listen=TCP6-LISTEN
++		connect="TCP6:[$dip]:$PORT"
++	fi
++
++	ip vrf exec "v$h2" socat -u "$listen:$PORT,reuseaddr" OPEN:/dev/null &
++	pid=$!
++	if ! busywait "$BUSYWAIT_TIMEOUT" tcp_listening; then
++		kill_process "$pid"
++		return 1
++	fi
++	# The segments of H1's GSO packets reach the router back to back.
++	if ! head -c 4000000 /dev/zero | \
++	     ip vrf exec "v$h1" socat -u STDIN "$connect"; then
++		kill_process "$pid"
++		return 1
++	fi
++	wait "$pid"
++}
++
++tcp4_unicast()
++{
++	feature_set "$h1" tcp-segmentation-offload off
++	fraglist_ttl_check 4 tcp 198.51.100.2 "TCP IPv4 unicast" \
++		tcp_stream 4 198.51.100.2
++}
++
++tcp6_unicast()
++{
++	feature_set "$h1" tcp-segmentation-offload off
++	fraglist_ttl_check 6 tcp 2001:db8:2::2 "TCP IPv6 unicast" \
++		tcp_stream 6 2001:db8:2::2
++}
++
++trap cleanup EXIT
++
++setup_prepare
++setup_wait
++
++tests_run
++
++exit "$EXIT_STATUS"
 -- 
 2.53.0
 
