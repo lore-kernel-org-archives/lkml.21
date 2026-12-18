@@ -1,57 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563728;
-	b=Pauv4slt6opRp/X5aO9auNVsZuwsj54/7AFY8EdXu+1pt4rTS2IkawrLWLodelQ4bYoj
-	 q9Y/3BJZT7wOQ3jZPcAQwJye5PbpC8xodZ+wf87mX9Tja2+xakUBOIsiWA/n7jyerKz8N
-	 NzbgeXMincKzWILFyJBAEQOs6lWOgPm/Ue6TXwdUr0aP16nZUHjKoCPggzfwNvJdZpKwt
-	 dvVhROJ8KDfrzEcQCJG5QpGDIj6nFOgwtYv7N7YyprCETluLmkWmk85gm1AwLdDcRbnwn
-	 L/I8Q9B3p8pDBHp3FyHJ7TSNYiAqVk1Fvl0vzWr38ZuoM4AkUK7N/cCrAOBRirKFk8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563728;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:Message-Id:In-Reply-To:To:
-	 Mime-Version:X-Mailer:References:X-Lms-Return-Path:Content-Type:From:
-	 Subject:Content-Transfer-Encoding:X-Original-From;
-	bh=GHPCXvml5QvY+GWxZr/FenPKgQn9+fzs8emN9MA0ka0=;
-	b=sDmuVUfZhj3fR8V9/wXiKxBgTfQ+Z66biXzUxXdE2B7W2cnMugeWfjXaDKKwQu1h3JBl
-	 MUKDXxUc42FwkZizEEKKlE2Hlov/UucmdWvSERLUiPBsE9A+h2Cyt1onK3EMpS4FXG4oP
-	 mYF8i15idjbCUJIbqDeFwfA9+pLMztNbYI8sMRfEo8FG4xbNiZrYfzzdi2f4FI+29MNJq
-	 E5SqyMUtQ5wO1ZqSLLgyhQj2XW6u5gC+8yne4fCmpMmO7UAtfl543qTB/y9iM9fABdQ8r
-	 jWiPKfZi1f/W0A5opRuuBNFQXarhaWLH3swqGTMmrtQXs/Pei/A+6qIu4UTGMZuJ+sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="ET6Z/xA+";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797563762;
+	b=UxZx0D9W7xlGUamkUmQBe2y/irPH7FbbMTnkDXxtLN73H40y6rsO9tKOECnIoCswcKRL
+	 IEs50u/LOygg485LA/JxUBXoYyhybAGAT4gba344G0HjnCgIDbOZwNR73xlBY56BghMDI
+	 0S9gOlwm0jkHlqIaGOfrTkpEK+D86JUQDenbiTWzC1DDePB8gXJWeHSiNSmwMiW0homif
+	 LGKioEOqkbuCwnV78/jw3KwcLYwmIaYRHZMESOtTEK7orKqcDvorP2utaJfgAzm1ra5C7
+	 Jo2sEhG3rXTYugtSK/jP9hul2KxfGosLQiUXc8OtF8jtdwPwGQvJi4DaaeVXqT4YKgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563762;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
+	b=PTo9i1Ml7R3moTkGwoS5HG7YBrmkehVLufmRf8lCTsImGq4YaTbC/g/1hRMFr/PFdjOt
+	 cs9DadYYP5nQbUFHW49TqUhq4xAI87c0HnwvgVXIOi6vcgC1/5NhM19jNrvplUvcaw4x1
+	 9f5SR9ibNimq21avn/WWpWbDTIc0BPjpSdE5XvBLz2kpawve2IebOxWVvZx2hTUbYSApc
+	 zu5mwy1IOBKyWoGp2K2nVlHM1xeQX/d69fZfBidAFh5rBaLyHUfJYi9ChkD4obn6O5G7k
+	 2BUqidktpLEl2cmVNwbeYu4OdJ76wAvizRpS3l+B4GYNdQrUfDYWf77rdcECPEKuDFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kS+ZMUSq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F35A606A33C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F35A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA20606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA20606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ET6Z/xA+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797563716; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=GHPCXvml5QvY+GWxZr/FenPKgQn9+fzs8emN9MA0ka0=;
- b=ET6Z/xA+ni8Mo2qxTbIbRmw1F4Sk7lW/eMoJvhtRx6wb0yhEE2b5QvksrUXPl3OKYZXZrL
- 3f/40ikCVKZl9M69XmcWLiF7xlS+N9hqpLeMdsO2dyHohd/a+cC8BuDslIP3ZHi5bN4NWA
- 1LaX69bcdxoBUyo93eD1uhMX+KX3YciWDZeTJHPuMsXfu+89Y7PF0lf8RSVZdSQzpCl3ui
- 1nBjuKcP9zWXco3VdypoQ98f2ndmYt508ylzDmKw0sgnw9jDf4Zd+HAoGFwsYHmCYpJTGY
- nSD/xsUCOdWtxLonsTTBkGeEJYafJPKGEIyJERcYlgae4olJjy2fbyHZF+zYHQ==
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Date: Fri, 18 Dec 2026 03:14:59 +0000
-Message-Id: <20261218031459.1132752-1-changfengnan@bytedance.com>
-In-Reply-To: <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop>
-To: "Paul E. McKenney" <paulmck@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbal+QqH;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=kS+ZMUSq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797563760;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
+	b=Tbal+QqHaOnOPZvf0RMLE1rNVgZYc0lpVHH/R+yIDTzAa8apENRaskyUynFHXQElIzZN3I
+	ucGHG9AfX3e/IVDGjt50ZcBbtcmbcS6Isv+hR2js6PpmexiKt8f3B2Wyd2YUsorb5tBGDD
+	57a+v8HqLIVp5/P0o8HA786GGFgoRKU=
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com
+ [209.85.221.200]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-3-QDY2TaukNribJtQ3BHRcIg-1; Fri, 18 Dec 2026 03:15:58 +0000
+X-MC-Unique: QDY2TaukNribJtQ3BHRcIg-1
+X-Mimecast-MFC-AGG-ID: QDY2TaukNribJtQ3BHRcIg_1797563757
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f17d4b7486so430221e0c.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 19:15:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797563757; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qSZaid3Dq3a+CTF29jkDBzn5aI+95SNrRawCAB31h2spTWOP/nR+GGonxJlQ0/cdDL
+         H8EhO/vcFjq25QbQs0fXv+Ov/FAYJjzXZ9KdnmcBoVpIoR9761IwAK+KbscpA+IFxDJp
+         YFl8oCiRiF+Ve1bYZ1COkYqMntF73DBjeIjYeQoQchEDxurbz6qA01q7DyRltDUcDB+k
+         5LLIMQScL4Dl8ePK7/t7RcVyFL1RKWIAaB6n3Y8EGPoUHZq8fc7CR2kC8mGn1pYqPjbv
+         cX/LCV2wIN4eAf9W7Uv3N4unC+TVdUmAxNvvwpa+ljKq8MaSHtdxc0Qgx+/koOBmUK6k
+         beOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
+        fh=B4gEpC5HsbhfD2ENlFltM6GQ4Ah2XrYxE2HNd9liXh8=;
+        b=ox1PDQaYNquzbApMFNZJVzhtvUBEX3ODEkQi1zklKxVVF0dqYI/oiRSqBapZi6p7N8
+         yiGCH95sEYLCPif9j+2x2Xy1+QAzRqvfMr1PyOF5lQln/hrv2fKlRkOURmcdKW0hIAWf
+         R1kKsZ/rsrgz0QbpNLPQjuWfsefUT270W0Ub0QLJ1FltxISA1W33z5KICyClYHdpzTPT
+         mHIIwJI9SDJ3ApkQJ5TCkVdMxB6ZDIxql5gt2uEb0akTrbfi4oF/uIpsjEgrclG1W1i2
+         c+Ckt1hIRVD6BeA0FBcTqrV/ecGQ3PnNOIXYbEv9I2i9GZ38hGEX1hQH1SNFgoGWpIUP
+         kCXA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797563757; x=1798168557; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
+        b=kS+ZMUSqz+NbrSV7vIocMOmipwdXMoLGjGjQvQcwiuvuyaoivMRaVQbkbbYPZiji7H
+         rYDUpwg1AFWc65gU89HBBvbH5nVMmfLvbA1j1RbXqZ8SIgLBNYLkjqDIN/dYbmwaGOvs
+         eEdbv+uY4AS2Evcnol/FV9h6f+mB+V4gwi4Wk2voDsEe41+g0sM44ArV8FwM6KkQSuiC
+         a7pJZsOGdwMYuWtbIodYBJp+qfBuoNwLphoHL+uVxiwauyQM45pbsYnXpyfueuAzcBxc
+         ml+vuxFp2RIDF40vUdWS5QWdH1J9fEomjy+xy5P4X0hP/KTFRGT1GZmI0LnEuaftuVEh
+         1R+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797563757; x=1798168557;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lfKXi24SZ45oJnEa6pccdLHr/lH8rWaj4xHsIkDK6eQ=;
+        b=Bjm2XcWZIReQgAAKGzX+1uczhYIA5VzvptoozGL8Q9enm+k2+cEn+5r6riTVqWsCQn
+         6GMdnpl8tCcFavmW22VuLwjN06hUfaiKmGARYtR45JV8bJA+U43SVRyqyLDmMqP2+bGp
+         WnQbYIjb0T6OYtroECYK5/qBTcgYb8kZ4GvXuOUguiXpCKsAT0U79ZlB37PTWHgdF9Cl
+         5sSI5EL0+RQD3iIWgWswwhctkG/l9bxJJt+bicQGCPiX+VIURn6fo5LOAlKBEORDBFce
+         CPX58Z+d1x3E/WvpY4r+Hm5E8uuEEPu2zp2Qf1h5WCwTfKVYYsmJe4Jni0Tt2nU6zImu
+         UgUw==
+X-Forwarded-Encrypted: i=1; AL+hErEqx8j9AsTzHvpFvEG3XNQK9tZUYnfQPnSzrzxlQclJODinHGN4QMOmc5hM9OLnSBMAPU3IOg/co8DvE3E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+2MAYI+kKFW0I+PfNkI97LmEAaSnWzdqLoIbMG0SECdsci2Ki
+	E7ajO0JHGEwFfPRPwM3fyqSjqVf0w7OM2nXMkOTpWrAiGlvBZa9jyqesvNPVX5H5ROl+6ETpE7I
+	FL0zxtjKLEUX14J4RteB7wz9GhNPc8abh5FjUuzOPHkXffLQj1i2gdoX4Wjnz6iF9mIgt01ulAf
+	IUyQP/no+ANsYnWhrMeQzbAmXN332D8bMCsI5I26h9
+X-Gm-Gg: AZFdTZcJLSHDb/DUAmPjMaiFS395sM4rPollyQMc9Yoi2foSTAnEX84kENSV79feBF3
+	1I5JSBHa5pZfpFL+MmX0p15VmB0aU7SfBFUe4CGx6vnY/gJ4DWy6+CKOEKcN4FRVbiRWdLGZeH2
+	HUFCZX17IXMkbV9XI5HnHOy7jqdxee+ZLL9GSjRi+maEuhBxVuJ2gf6tdg+gYd7dGRV04=
+X-Received: by 2002:a05:6122:616b:b0:5f0:4596:8a1e with SMTP id 71dfb90a1353d-5f1bfb641cbmr2017585e0c.8.1797563757381;
+        Thu, 17 Dec 2026 19:15:57 -0800 (PST)
+X-Received: by 2002:a05:6122:616b:b0:5f0:4596:8a1e with SMTP id
+ 71dfb90a1353d-5f1bfb641cbmr2017567e0c.8.1797563756838; Thu, 17 Dec 2026
+ 19:15:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,238 +123,330 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop> <20261216072454.2659889-1-changfengnan@bytedance.com> <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop> <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop>
-X-Lms-Return-Path: <lba+26b24a542+c7ec15+vger.kernel.org+changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-Content-Transfer-Encoding: 7bit
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+MIME-Version: 1.0
+References: <20261214104354.200832-1-sshegde@linux.ibm.com>
+In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Fri, 18 Dec 2026 04:15:44 +0100
+X-Gm-Features: Aa3M54oc_sduykoHz8oklvo1rYrETs3A85O-M_5mRZaXiF5hEu3tE-sYl39WLYE
+Message-ID: <CAE4VaGD_J1Dqkg-Z4B7mko1yB9GsPmSN+GemKxvOHPwmNBqfmA@mail.gmail.com>
+Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+To: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org, rafael@kernel.org, 
+	dakr@kernel.org, johan@kernel.org, driver-core@lists.linux.dev, 
+	mingo@kernel.org, peterz@infradead.org, tglx@kernel.org, 
+	sudeep.holla@kernel.org, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, 
+	srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com, 
+	ritesh.list@gmail.com, blum@kernel.org, mattst88@gmail.com, 
+	venkat88@linux.ibm.com, samir@linux.ibm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Paul,
+Hi Shrikanth,
 
-Thanks for putting this patch together so quickly!  I tried it out on
-v7.4-rc5 (just needed a one-line context tweak on
-rcu_read_unlock_special(), since v7.4-rc5 doesn't have notrace there
-yet) with both gcc 8.3 (same compiler as my earlier v7.4-rc4 email) and
-gcc 12.2.
+On Mon, Dec 14, 2026 at 11:44=E2=80=AFAM Shrikanth Hegde <sshegde@linux.ibm=
+.com> wrote:
+>
+> tl;dr
+>
+> llc_bytes is used by cache aware scheduling for llc aggregation
+> decision. It derives that using cacheinfo framework. Since powerpc
+> had custom sysfs implementation, it was filling llc_bytes as 0.
+> This effort is moving powerpc towards the generic cacheinfo.
+>
+> Sudeep, drivers/base/* maintainers,
+> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
+> should I split it up? (which may be confusing without context)
+>
+> Thomas, Peter,
+> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
+> setup the of_node referrence at the correct place. i.e part of PATCH 7
+> It is for powerpc only. can it go via powerpc tree?
+>
+> Peter, Ingo,
+> There is removal of powerpc comment in sched/topology.c.
+> i.e PATCH 9. Can that change go via powerpc tree? or should I send it
+> out later separately?
+>
+>
+> I have identified three independent patches around during review or
+> while going through sashiko's finding. I will send out those patches
+> separately.
+> 1. sched_ext's deriving llc mask is wrong. It should use llc_mask
+>    instead as it is more accurate information.
+> 2. __store_smt_control file doesn't check cpu_hotplug_disabled. Based on
+>    what is expected from cpu_hotplug_disabled, it ideally should.
+> 3. powerpc method of finding present CPUs for DLPAR Add/Remove is ineffic=
+ient.
+>    It has cost of O(num_present_cpus * nr_smt_threads), instead it could
+>    be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
+>    After finding the first cpu, it is always going to range of
+>    [first_cpu, first_cpu+nr_smt_threads-1]
+>
+>
+> Detailed cover-letter:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> Context:
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> This is another attempt to move PowerPC to the generic cacheinfo
+> framework and is a spiritual successor to the earlier work from Sudeep
+> Holla [1].
+>
+> The current motivation comes from enabling Cache Aware Scheduling on
+> PowerPC with the llc_override kernel parameter [2]. The scheduler obtains
+> the effective LLC capacity through get_effective_llc_bytes(), which uses
+> generic cacheinfo. Since PowerPC maintains a separate cacheinfo
+> implementation and does not populate struct cpu_cacheinfo, llc_bytes is
+> zero and the byte-capacity check effectively disables cache-aware
+> placement once a process has a visible memory footprint.
+>
+> Rather than adding an architecture-specific fallback for the physical
+> LLC size and sharing information, this series moves PowerPC to generic
+> cacheinfo. This also removes the separate PowerPC implementation of the
+> cache sysfs interface.
+>
+> The series has been tested on dedicated and shared Power11 LPARs and
+> PowerNV (Power9). The existing cache sysfs hierarchy and values are
+> preserved on the tested systems.
+>
+> Challenges:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> 1. A PowerPC firmware cache node does not always identify one physical
+>    cache instance. On Power11, one firmware CPU node can represent eight
+>    threads, while ibm,thread-groups divides those threads into two SMT4
+>    cache-sharing groups.
+>
+> 2. PowerPC device trees commonly describe unified caches using d-cache-*
+>    properties instead of the generic cache-* properties. Some older
+>    PowerPC device trees also describe unified caches using cache-size
+>    without an explicit cache-unified property.
+>
+> 3. Generic OF cacheinfo currently has limitations with split caches at
+>    L2 or higher levels.
+>
+> 4. Generic cacheinfo normally retains per-CPU cache leaves across CPU
+>    offline and online operations. This is suitable for ordinary hotplug,
+>    but not when pSeries LPM replaces the firmware cache topology or DLPAR
+>    detaches CPU and cache nodes.
+>
+> 5. Generic cacheinfo runs at CPUHP_AP_BASE_CACHEINFO_ONLINE, before the
+>    existing PowerPC dynamic CPUHP callback associates cpu_dev->of_node.
+>    For DLPAR-added CPUs, this causes generic cache discovery to fail
+>    because the CPU device's of_node is not yet populated.
+>
+> Solutions:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> 1. Allow architectures to provide cache IDs derived from physical
+>    cache-sharing topology. PowerPC uses the thread-group masks to
+>    distinguish hardware cache instances represented by the same
+>    firmware cache node.
+>
+> 2. Extend generic cacheinfo to read d-cache-* properties for unified
+>    caches while retaining CACHE_TYPE_UNIFIED. Also recognize the older
+>    cache-size convention when identifying unified cache leaves.
+>
+> 3. Add helpers to invalidate retained per-CPU cacheinfo and to tear
+>    down and rebuild the complete cacheinfo hierarchy when firmware
+>    topology changes.
+>
+>    During LPM, the existing CPU hotplug read lock is retained across
+>    cacheinfo teardown, device-tree update and rebuild. This prevents
+>    CPU online/offline operations which accesses the cacheinfo leaves.
+>
+>    During DLPAR removal, retained cacheinfo is invalidated after CPU
+>    hotplug teardown and before the corresponding firmware nodes are
+>    detached.
+>
+> 4. Add an explicit PowerPC CPUHP state immediately before
+>    CPUHP_AP_BASE_CACHEINFO_ONLINE. The resulting ordering is:
+>
+>        PowerPC associates cpu_dev->of_node
+>        Generic cacheinfo initializes the cache hierarchy
+>        PowerPC creates the remaining CPU sysfs attributes
+>
+>    CPU offline runs these callbacks in reverse order, ensuring that
+>    generic cacheinfo is removed before PowerPC releases the OF-node
+>    reference.
+>
+>
+> Testing:
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> The series was tested on dedicated and shared Power11 LPARs and
+> PowerNV (Power9). The existing cache sysfs hierarchy and values are
+> preserved. Generic cacheinfo additionally exposes id and uevent.
+>
+>   - Normal boot on dedicated LPARs                 - Success
+>   - Normal boot on shared LPARs                    - Success
+>   - Normal boot with lockdep on dedicated LPAR     - Success
+>   - CPU hotplug (dedicated and shared LPARs)       - Success
+>   - CPU hotplug with lockdep                       - Success
+>   - LPM cacheinfo teardown and rebuild             - Success *
+>   - DLPAR CPU remove and add                       - Success
+>   - DLPAR CPU remove and add with lockdep          - Success
+>   - DLPAR add of CPUs not present at boot          - Success
+>   - DLPAR reuse of CPU IDs from another NUMA node  - Success **
+>   - Normal boot on PowerNV                         - Success **
+>   - CPU hotplug on PowerNV                         - Success **
+>
+> ** verified in v2.
+> *  verified in v3.
+> (Given the code changes, I expect v4 to hold good in above cases)
+>
+> Validation script:
+> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ib=
+m.com/
+>
+> The script compares:
+>   - Cache hierarchy and attribute values
+>   - Online, offline, possible and present CPU masks
+>   - lscpu topology, excluding the newly exposed cache ID
+>
+>
+> Limitations:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> 1. sched_ext enablement is the only user which could access info_list of
+>    cacheleaves outside of hotplug handlers. It is unlikely that any
+>    admin will do that during LPM window, but it is very rare race.
+>    sched_ext should instead use existing llc_mask. patch will be sent
+>    out separately for it.
+>
+> 2. Generic cacheinfo can fail CPU online when cache hierarchy discovery
+>    fails. The previous PowerPC implementation did not propagate such
+>    failures, so this is a change in behavior.
+>
+> 3. Full cacheinfo teardown and rebuild reuse the per-CPU hotplug callback=
+s,
+>    which repeatedly update PCP state and scheduler LLC capacity.
+>    These intermediate updates are redundant and may increase LPM time
+>    on large systems. Batching them can be considered if needed.
+>
+> 4. PowerPC releases CPU device OF-node references during CPU
+>    hotplug without synchronizing against lockless dev->of_node readers.
+>    This is a pre-existing issue. The DLPAR cleanup added here follows
+>    the existing lifecycle. The broader reference-lifetime issue is
+>    left for a separate fix.
+>
+> Future scope:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> 1. Moving PowerPC to generic cacheinfo provides the physical LLC size
+>    and sharing information required by get_effective_llc_bytes().
+>
+>    The llc_override series [2] will use this information to scale the
+>    physical cache capacity to MC or package scope. The information is
+>    also used by the page allocator.
+>
+> 2. Investigate remaining cacheinfo failure-recovery cases if they are
+>    observed in practice.
+>
+>
+> If the generic cacheinfo conversion is considered too intrusive due to
+> the required extensions, an architecture-specific LLC information hook
+> remains an alternative.
+>
+> Please test this series on other PowerPC platforms, particularly those
+> with different device-tree cache descriptions.
+>
+> Patches and changelogs were initially written by LLM under my guidance
+> and I have gone through all the changes and ensured it is correct as
+> per my understanding. I take the ownership for the patches.
+> I have kept the tag still. I know it isn't mandated anymore.
+>
+> References:
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> [1] https://lore.kernel.org/all/1424715500-21725-1-git-send-email-sudeep.=
+holla@arm.com/#t
+> [2] https://lore.kernel.org/all/20261123124730.1466978-1-sshegde@linux.ib=
+m.com/#t
+>
+>
+> v3->v4:
+> - fallback to using cpus_read_lock across LPM. This simplifies
+>   the locking order and race cases there.
+> - Query the index once to avoid repeating device tree qeury (PATCH 3)
+>   (new)
+> - Add support for higher level split cache. (PATCH 4) (new) (Given the
+>   severity of the report, I added it before any users of powermac could
+>   report and also change seemed straighforward)
+> - Keep rebuild best effort instead of any rollback.
+> - Remove any stale of_node reference of an offline CPU (PATCH 6) (new)
+> - Simplify register_cpu_of_node logic now that stale reference concern
+>   is addressed already.
+>
+> v2->v3:
+> - Don't take the write lock across device tree update since it
+>   can run potentially for a long time.
+> - Also use cache-size for calculating unified leaves (sashiko)
+> - stale dev->of_node for CPU never onlined and potentially DLPAR
+>   removed/added with different FW node.
+>   Check and update the of_node reference on before online (sashiko)
+> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
+>   new hotplug state always sets it before cache_info hotplug handler.
+>
+> v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm=
+.com/
+> v3: https://lore.kernel.org/all/20261209141544.388107-1-sshegde@linux.ibm=
+.com/
+>
+>
+> Shrikanth Hegde (9):
+>   cacheinfo: Allow architectures to provide custom cache IDs
+>   cacheinfo: Support unified caches described by d-cache properties
+>   cacheinfo: Get index once while setting the cache properties
+>   cacheinfo: Support higher level split caches
+>   cacheinfo: Add firmware topology replacement helpers
+>   powerpc/dlpar: Clear any firmware node info of an offline CPU
+>   powerpc: Set CPU device OF node before generic cacheinfo setup
+>   powerpc/cacheinfo: Move to generic cacheinfo
+>   sched/topology: Remove stale comment around llc_bytes on powerpc
+>
+>  arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
+>  arch/powerpc/kernel/cacheinfo.h              |  13 -
+>  arch/powerpc/kernel/sysfs.c                  |  46 +-
+>  arch/powerpc/platforms/pseries/hotplug-cpu.c |  50 +
+>  arch/powerpc/platforms/pseries/mobility.c    |  10 +-
+>  drivers/base/cacheinfo.c                     | 189 +++-
+>  include/linux/cacheinfo.h                    |   4 +
+>  include/linux/cpuhotplug.h                   |   1 +
+>  kernel/sched/topology.c                      |  11 +-
+>  9 files changed, 353 insertions(+), 964 deletions(-)
+>  delete mode 100644 arch/powerpc/kernel/cacheinfo.h
+>
+> --
+> 2.52.0
+>
 
-Just to be clear up front: this is only one NVMe I/O-heavy benchmark on
-a single x86_64 box, so we'll definitely need more testing across other
-workloads, configs, and architectures before drawing broad conclusions.
+Tested on an IC922 (2x POWER9, PowerNV, SMT4, 160 CPUs), backported
+onto a RHEL 9 kernel together with Chen Yu's footprint series.
+Patch 1 needed adapting there because that kernel has no
+cache_of_set_id(), so the id path was not exercised.
 
-=== Test setup and numbers ===
+Cache sizes and sharing in sysfs match the stock kernel (L1 32K per
+core, L2 512K and L3 10 MiB per core pair), there are no cacheinfo
+warnings in dmesg, and llc_bytes is now 10 MiB. Cache-aware
+scheduling then behaves as designed: memory-heavy NAS MG is kept out
+of aggregation, and small multi-threaded processes are aggregated.
+The stress-ng sem side effect is discussed in the footprint thread
+and predates this series.
 
-For both gcc 8.3.0 and gcc 12.2.0 (x86_64, CONFIG_DEBUG_INFO_NONE=y,
-CONFIG_FRAME_POINTER=y, CONFIG_PREEMPT_LAZY=y,
-CONFIG_PREEMPT_DYNAMIC=y), I compared three kernels:
+On your patch 4 question: L2 and L3 are both unified here, so no
+split caches on POWER9 PowerNV either.
 
-- c0: stock v7.4-rc5 (CONFIG_PREEMPT_RCU=y)
-- rcuinline: c0 + your inline patch (exact same .config)
-- rcunp: stock v7.4-rc5 with CONFIG_PREEMPT_DYNAMIC=n while keeping
-  CONFIG_PREEMPT_LAZY=y (only difference vs c0 is -PREEMPT_DYNAMIC and
-  -PREEMPT_RCU)
+One small sysfs difference: besides the new uevent files, L2 and L3
+now show ways_of_associativity =3D 0, where the old code did not create
+the file. The generic code treats 0 as fully associative, which these
+caches are not.
 
-Machine & workload: 2x Xeon Platinum 8457C, cgroup v2 (+io on),
-t/io_uring 4K random reads (fixed files/buffers) on NUMA node 0 NVMe
-drives:
-- ssd1: raw polled/IRQ and XFS polled/IRQ (CPU 30)
-- ssd2: same Solidigm SSD as in my earlier email, raw IRQ (CPU 30)
-- raw-2c2d-irq: 2 pinned cores x 2 drives running together (ssd1 on
-  CPU 30 + ssd3 on CPU 31, matching our 1-thread-per-drive setup)
-
-I booted each kernel twice via kexec in forward and reverse order (6
-boots per compiler, 3 x 5s runs + a 5s perf stat window per case per
-boot, plus perf record on the first pass; 0 dmesg errors).  I computed
-IOPS directly from /sys/block/<dev>/stat so we don't lose precision to
-t/io_uring's 0.01M rounding (all single-drive numbers stayed within
-0.005M of t/io_uring's output).
-
--- GCC 8.3.0 (same compiler as my earlier v7.4-rc4 email) --
-
-IOPS (2-boot average, vs c0; boot-to-boot variation 0.00-0.96% on 8/9
-cases, 1.76% on xfs-irq rcunp):
-
-Case                           c0 (MIOPS)   rcuinline         rcunp
-ssd1-raw-1c-poll-qd512 root      2.667      2.874 ( +7.77%)   2.828 (+6.06%)
-ssd1-raw-1c-poll-qd512 nonroot   2.503      2.773 (+10.80%)   2.681 (+7.12%)
-ssd1-raw-1c-irq-qd256 root       1.624      1.661 ( +2.25%)   1.651 (+1.60%)
-ssd1-raw-1c-irq-qd256 nonroot    1.563      1.629 ( +4.21%)   1.608 (+2.87%)
-ssd2-raw-1c-irq-qd256 root       1.321      1.345 ( +1.81%)   1.342 (+1.59%)
-ssd2-raw-1c-irq-qd256 nonroot    1.277      1.321 ( +3.45%)   1.317 (+3.15%)
-raw-2c2d-irq-qd256 nonroot*      3.237      3.333 ( +2.98%)   3.311 (+2.29%)
-xfs-1c-poll-qd512 nonroot        1.828      1.933 ( +5.70%)   1.934 (+5.79%)
-xfs-1c-irq-qd256 nonroot         1.127      1.185 ( +5.07%)   1.175 (+4.23%)
-
-*Per-drive numbers on raw-2c2d-irq-qd256 (nonroot, gcc 8.3):
-  ssd1 (CPU 30, CPU-bound):  1.519 -> 1.594 (+4.88%) -> 1.572 (+3.48%)
-  ssd3 (CPU 31, near cap):   1.717 -> 1.740 (+1.29%) -> 1.739 (+1.24%)
-
-perf stat per-I/O counters (gcc 8.3, 2-boot average; ic-miss =
-L1-icache-load-misses):
-
-Case                           kernel     cyc/IO (d)      insn/IO (d)     IPC   br/IO (d)     ic-miss (d)
-ssd1-raw-1c-poll-qd512 root    c0         1151.3          4371.7          3.80   857.8         7.86
-                               rcuinline  1079.4 ( -71.9) 4185.4 (-186.3) 3.88   822.7 (-35.1) 5.72 ( -2.14)
-                               rcunp      1097.4 ( -53.9) 4227.8 (-143.9) 3.85   834.4 (-23.4) 4.84 ( -3.02)
-
-ssd1-raw-1c-poll-qd512 nonroot c0         1237.5          4606.1          3.72   905.2        13.45
-                               rcuinline  1119.6 (-117.9) 4417.2 (-188.9) 3.95   871.7 (-33.5) 6.21 ( -7.24)
-                               rcunp      1160.1 ( -77.4) 4377.6 (-228.5) 3.77   868.7 (-36.5) 10.18 ( -3.27)
-
-ssd1-raw-1c-irq-qd256 root     c0         1906.8          4598.0          2.41   893.5        26.71
-                               rcuinline  1862.1 ( -44.7) 4468.9 (-129.1) 2.40   869.9 (-23.6) 28.65 ( +1.94)
-                               rcunp      1874.2 ( -32.6) 4419.2 (-178.8) 2.36   865.3 (-28.2) 32.93 ( +6.22)
-
-ssd1-raw-1c-irq-qd256 nonroot  c0         1981.4          4803.1          2.42   935.8        34.07
-                               rcuinline  1899.3 ( -82.1) 4610.1 (-193.0) 2.43   902.0 (-33.8) 30.89 ( -3.18)
-                               rcunp      1923.9 ( -57.5) 4549.9 (-253.2) 2.36   896.2 (-39.6) 41.39 ( +7.32)
-
-ssd2-raw-1c-irq-qd256 root     c0         2341.6          4617.0          1.97   903.7        19.30
-                               rcuinline  2302.0 ( -39.6) 4484.4 (-132.6) 1.95   879.4 (-24.3) 22.96 ( +3.66)
-                               rcunp      2303.4 ( -38.2) 4432.3 (-184.7) 1.92   874.3 (-29.4) 22.69 ( +3.39)
-
-ssd2-raw-1c-irq-qd256 nonroot  c0         2423.4          4833.1          1.99   948.0        21.70
-                               rcuinline  2345.4 ( -78.0) 4629.6 (-203.5) 1.97   912.1 (-35.9) 24.48 ( +2.78)
-                               rcunp      2351.3 ( -72.1) 4569.2 (-263.9) 1.94   906.4 (-41.6) 25.80 ( +4.10)
-
-raw-2c2d-irq-qd256 nonroot     c0         1915.7          4143.9          2.16   803.5        32.37
-                               rcuinline  1851.4 ( -64.3) 4026.2 (-117.7) 2.17   783.7 (-19.8) 30.52 ( -1.85)
-                               rcunp      1863.7 ( -52.0) 3981.4 (-162.5) 2.14   779.4 (-24.1) 37.75 ( +5.38)
-
-xfs-1c-poll-qd512 nonroot      c0         1693.2          5694.2          3.36  1102.6        37.56
-                               rcuinline  1601.8 ( -91.4) 5507.7 (-186.5) 3.44  1069.4 (-33.2) 12.75 (-24.81)
-                               rcunp      1601.7 ( -91.5) 5456.2 (-238.0) 3.41  1064.3 (-38.3) 23.97 (-13.59)
-
-xfs-1c-irq-qd256 nonroot       c0         2746.3          6030.3          2.20  1160.2       100.97
-                               rcuinline  2615.6 (-130.7) 5818.0 (-212.3) 2.22  1122.7 (-37.5) 89.92 (-11.05)
-                               rcunp      2637.1 (-109.2) 5758.3 (-272.0) 2.18  1117.1 (-43.1) 95.52 ( -5.45)
-
--- GCC 12.2.0 comparison (same box, same 6-boot test) --
-
-GCC 12.2 generates tighter code for out-of-line __rcu_read_unlock()
-(shrink-wrapping the frame pointer and folding the decrement into one
-subl/jne), so baseline PREEMPT_RCU costs less to begin with (~2.4-2.8%
-in perf report vs ~3.4-5.0% on gcc 8.3).  Boot-to-boot variation was
-0.01-0.97% across all 9 cases (one caveat on the gcc 12.2 run: perf stat
-counters had a uniform ~2.1% offset from ~105 ms of perf startup/exit
-time, which I fixed in the gcc 8.3 run above using perf's time_running):
-
-Case                           c0 (MIOPS)   rcuinline        rcunp           insn/IO (in/np)   ic-miss (in/np)
-ssd1-raw-1c-poll-qd512 root      2.719      +1.62%           +3.71%          -44.7 /  -91.8    +3.99 / -0.86
-ssd1-raw-1c-poll-qd512 nonroot   2.582      +4.18%           +6.60%          -85.4 / -152.3    +4.03 / -0.65
-ssd1-raw-1c-irq-qd256 root       1.614      +1.82%           +2.64%          -59.8 / -112.8    +2.24 / -9.83
-ssd1-raw-1c-irq-qd256 nonroot    1.563      +3.03%           +4.06%          -90.4 / -159.5    +2.27 / -9.15
-ssd2-raw-1c-irq-qd256 root       1.333      +0.43%           +1.55%          -59.6 / -113.4    +6.82 / -5.30
-ssd2-raw-1c-irq-qd256 nonroot    1.288      +1.80%           +3.42%          -99.5 / -171.2    +7.51 / -4.75
-raw-2c2d-irq-qd256 nonroot*      3.247      +1.85%           +2.20%          -51.5 /  -97.4    +7.13 / -2.85
-xfs-1c-poll-qd512 nonroot        1.849      +6.44%           +5.94%          -97.9 / -155.1    -5.06 / -4.97
-xfs-1c-irq-qd256 nonroot         1.141      +4.27%           +4.09%         -101.8 / -170.5    -5.76 / -3.62
-
-(*gcc 12.2 2c2d per-drive: ssd1 1.517 -> 1.564 [+3.14%] -> 1.573 [+3.75%];
- ssd3 1.731 -> 1.743 [+0.72%] -> 1.745 [+0.83%].)
-
-In perf report (nonroot), __rcu_read_lock() and __rcu_read_unlock()
-dropped to 0% in every case on both compilers.
-
-What stood out from these runs:
-
-- Both compilers show steady wins: rcuinline sped up all 9 cases on
-  both gcc 8.3 and gcc 12.2 (including the 2-core/2-drive run).  On the
-  non-polled IRQ cases, it gets back ~72-78% of !PREEMPT_RCU's
-  instruction savings on gcc 8.3 (118-212 vs 163-272 insn/IO) and
-  ~53-60% on gcc 12.2 (52-102 vs 97-171 insn/IO).
-
-- End-to-end IOPS vs !PREEMPT_RCU moves around quite a bit with code
-  layout and L1 icache misses:
-  - On gcc 8.3, rcuinline actually matched or beat rcunp on 8/9 cases,
-    mostly because its L1 icache misses were lower than rcunp on most
-    cases (even hitting +10.8% on ssd1-poll nonroot where icache misses
-    dropped -7.2/IO, well above the ~3.8% direct RCU share in perf).
-  - On gcc 12.2, the opposite happened on raw/SMP: rcuinline bumped up
-    L1 icache misses (+2.2 to +7.5/IO) while rcunp lowered them (-0.7
-    to -9.8/IO), so rcunp stayed ahead on raw/SMP while rcuinline
-    matched or edged past rcunp on XFS (where icache misses went down).
-  - So the solid, compiler-independent part is the instruction drop
-    (~50-78% of !PREEMPT_RCU depending on compiler), and keeping the
-    inlined code small really helps avoid L1i/layout swings.
-
-
-=== Code size and a few things I noticed in the patch ===
-
-vmlinux ELF sizes (size -A; x86_64, 0 warnings on both compilers):
-
-  gcc 8.3.0                 .text (bytes)      delta vs base        __bug_table      vmlinux Total
-  c0                        17,370,120         -                    160,080          32,110,061
-  rcuinline                 17,529,992         +159,872 (+0.92%)    160,000          32,254,329 (+140.9 KiB vs c0)
-  rcuinline (no nocsr)      17,529,992         +159,872 (0 B vs in) 160,000          32,254,337 (+8 B vs in)
-  rcunp                     17,398,856          +28,736 (+0.17%)    159,568          32,117,986 (+7.7 KiB vs c0)
-  c0 (PROVE_LOCKING=y)      19,160,616         -                    255,072          46,143,048
-  rcuinline (PROVE_LOCKING) 19,398,248         +237,632 (+1.24%)    341,920 (+34.0%) 46,442,207 (+292.1 KiB vs c0)
-
-  gcc 12.2.0                .text (bytes)      delta vs base        __bug_table      vmlinux Total
-  c0                        17,521,544         -                    170,528          32,144,589
-  rcuinline                 17,685,512         +163,968 (+0.94%)    170,512          32,291,943 (+143.9 KiB vs c0)
-  rcuinline (no nocsr)      17,685,512         +163,968 (0 B vs in) 170,512          32,291,951 (+8 B vs in)
-  rcunp                     17,550,280          +28,736 (+0.16%)    169,936          32,158,342 (+13.4 KiB vs c0)
-  c0 (PROVE_LOCKING=y)      19,193,512         -                    268,896          46,025,907
-  rcuinline (PROVE_LOCKING) 19,447,464         +253,952 (+1.32%)    349,328 (+29.9%) 46,346,814 (+313.4 KiB vs c0)
-
-A few things that jumped out when looking at the generated code (same
-on both gcc 8.3 and gcc 12.2):
-
-1) __no_caller_saved_registers vs barrier():
-   barrier() only tells the compiler about memory, not registers, so
-   barrier() isn't what's getting in the way.  The real catch is that
-   gcc (both 8.3 and 12.2) only uses __no_caller_saved_registers on the
-   callee side (rcu_read_unlock_special); callers still follow the
-   normal C ABI and spill registers just like a regular call.
-
-   When I rebuilt without __no_caller_saved_registers, vmlinux .text
-   didn't change by a single byte on either compiler: 2,720 of 2,721 .o
-   files on gcc 8.3 (and 2,661 of 2,662 on gcc 12.2) had bit-identical
-   .text, and only kernel/rcu/tree.o changed (rcu_read_unlock_special
-   418 B vs 457 B on gcc 8.3, 407 B vs 417 B on gcc 12.2, plus +8 B in
-   .return_sites).  To actually avoid caller spills and shrink the
-   inlined unlock path on x86 under gcc, we'd probably need an inline
-   asm call to a callee-saved thunk (taking void and reading current
-   inside the slow path), like preempt_schedule_thunk in
-   arch/x86/include/asm/preempt.h or
-   scripts/gcc-plugins/stackleak_plugin.c.
-
-   One more small thing: on gcc 12.2 x86_64, rcu_preempt_read_enter()
-   (WRITE_ONCE(..., READ_ONCE(...) + 1)) turns into 3 instructions /
-   17 bytes (mov; add; mov), while rcu_preempt_read_exit() folds into
-   one 8-byte "subl $1, 0x4fc(%reg)".  Tightening that up might also
-   shave off part of the ~160 KiB .text growth.
-
-2) CONFIG_PROVE_LOCKING=y bloat:
-   Inlining the two WARN_ON_ONCE() checks adds +232 to +248 KiB to
-   .text and +78.5 to +84.8 KiB (+30-34%) to __bug_table (+292 to
-   +313 KiB total).  It's probably better to keep __rcu_read_lock() and
-   __rcu_read_unlock() out of line when CONFIG_PROVE_LOCKING (or
-   CONFIG_RCU_STRICT_GRACE_PERIOD) is turned on.
-
-3) static inline vs static __always_inline on __rcu_read_unlock():
-   With plain static inline, gcc didn't always inline
-   __rcu_read_unlock(): it emitted duplicate 47-48 B out-of-line
-   static copies in 15 built-in .o files on gcc 8.3 (including hot ones
-   like kernel/sched/fair.o, kernel/bpf/hashtab.o, mm/memory.o,
-   mm/huge_memory.o, net/ipv6/route.o, lib/iov_iter.o) and 8 built-in
-   .o files on gcc 12.2, plus modules (btrfs.ko with 7-8 copies,
-   bnxt_en, nf_tables).  Switching it to static __always_inline (when
-   not out of line for PROVE_LOCKING) would match rcu_read_lock().
-
-4) Your updated Kconfig patch in the follow-up email
-   (<6c6ddd3a-e3f5-4127-9b34-01e39a4bd052@paulmck-laptop>):
-   "if RCU_EXPERT && !PREEMPT_RT && PREEMPT_LAZY" with the original
-   "default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)" fixes the
-   default-off issue and looks clean to me.  Looking at both gcc 8.3
-   and gcc 12.2, polishing the inline path feels cleaner than adding
-   another Kconfig knob, though again this is just one NVMe test and
-   we'll need more testing on other workloads too.
+Tested-by: Jirka Hladky <jhladky@redhat.com>
 
 Thanks,
-Fengnan
+Jirka Hladky
+Red Hat
