@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606255;
-	b=qRwPNcxcYQQSoY+L74yZ6ii+M+jPDEQ8SQrT/IbmSh2uG6mktowSCghE1Rg/jus75BUo
-	 EdNXrG2YP+jndyhf8F4WClK99vY7PxLIe1XdFp19Z5K4+NYfMUhr95L3CjipFbq560erv
-	 UAemUZmn1rDgi3w/A8YQLjgO4LVl0dr8h2LduFvyyUsB4+ORMVx9k69k6gBJ3Q0wMQZ8W
-	 Sx7CEjR0kqgFFkD7M9e5F3B+5pBfvoR/FFORGsimNPQmJKa4R6hROZCTkpy3Qjtuqkl7E
-	 sndO7HNVO1LjAsFGSKnTNUlRoazPwslQEDy4jdNSGa4f/Mgn83rSE8ghl/zigyGmFwg==
+	t=1797606263;
+	b=Um4+3UpiSttwfyVbMI0Gmb2JpmhmrM+Z7Aa7UzdWkfihDVhqf7hjxMJwqrfZKb1QWTDJ
+	 VbA0llJRCS8j0c4MLtReASDIoXjKXcM5G7D4IatVVJ9FFvgQmhA4zuh1vduXQl72O0urN
+	 tX7rhcug7Vl44ePs9TCRt3GOLIhBm2SW+Bqc2Wf5ipioSMZV1OnQOrABNrcslzTFO63eT
+	 BGCqhm44PMXRJQrl4mWB+wD8pg+deo1Megug8vwwlV5DDswiXhT+f66YZ1kcJBMPZVjvo
+	 rf+iJkh4jWfUL+V6Uwrb8GgSAyCdvKzS/E4fprw2QCJLqpNo1qeY0yZQGGRtNuwPCxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
-	b=vDRIiVukJ868cAB2x+Wq71yFXSWQbIa00Rdk5vfmbQxEBOx9YAQ3IYeCjwDo9eN5E/+f
-	 WbFz/h+DuNW298dBRoTv05AyQdQ2oFZjwPoKXtf9pcS3KwQ9X3qhbAL2mpZAkEsl5hqX2
-	 4VYpZpuaI9f/yuCFpDAmhQZu9D/6WikX2RyVp9eA0f0z3LZ4FHKBaV/hBq5b7Pd/2eS2H
-	 SF8Ji8i5B6QQmI/DsVxjLGhFlQzF16J/PGK2Us96lKJ/RXj70nmvP1Bo8cI88dXeS7R8L
-	 MxIguv2uLJ99AclEEIjovWZB9fj3JLBDcRTclOVfas23cBfHqhE+8lUWcQpHM+p24Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606263;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=;
+	b=zCSa4ezM3w0BozT/wXeiTvWVRpAOifPi5ROz4icGCoI/AO9hJxvrRTNkyOODX+yAd/OY
+	 dR9hYnYkFsAmpUF62awny5B/8k1Z4G3Yt6tsz1L9kscCs+z3aUohq8koc7mDLEwyTSl1c
+	 WU5DvVbwRBzyoh9Gl9R0YfGpk0Dxxs5OQ6SFH0suSoW1L/LvcMQrAr+MlWWKZ/meW6lQ7
+	 eOnKeErw3Gztyjh51ddpTOK1AC2e9+4caPWXsAuYgTl/y8qSy6xwUdtPaQpnUfVrLJCny
+	 KmUXszpKz8k852d2JjNsR48LSKpYEEzJrCMHxdv8ijWYoW7HhkCW4c10d0tNjJHlOXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3JuAggo;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E94606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E94606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39833606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39833606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W3JuAggo
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so556834f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:04:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797606253; x=1798211053; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
-        b=W3JuAggoQ7ig7vHrIQKwDcCGePN2s05JmM2p4W3bxDXYZRmGtpLFVOJfeshl9NrqJS
-         9BBtzLy6yF8S6IUBK+1rPVByGpuABWqF3I+b/ac4ZmwJIzB3JgPtoOJ9a3B7K5J+snV+
-         bGAEmM7xx3Ki+pTI/WCUQea01XIsJ+PM+lDHqMlFgcoaOA7TgTQq5kRbPuSy/KYj7zpC
-         dXTKL7CQJqqn2lsRHfsrOp9GTjrTTTl/z8l4ld2aLpqMDIdyAYOPqFYeUPrjyX+mZ3up
-         MESXqCfhQ8lnzOrjdUaS4Ys+J31SyHEkNgQHhlTfeThIgxwP+u0fXEbMT8LFpA27I9wg
-         oWkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606253; x=1798211053;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
-        b=eUaKIkV4qU3wT3aLilp8B/XZ6zS7HCvBrtNBTyMT7zVZQM7aC7dZ/UMBG4zLGnFqKn
-         5t6l6NXBE7eUIA9zimx20XlDWi/sYDA+fphfnH/MANZLIAPHmz2DT5Y7G92r5eGYRban
-         cO8lD9qOhy1JJ/erMDyxuas6o8pvfSsbsfmCBqfOcPiyp3em1S/A5bEGJW/RetcSoR+s
-         AdHf1yQgvJXvUwbJREW5qArBPJrgvsoOK7CUEaVb6dEJbXTX9NUb35O48cq5LL//FP1P
-         u6THdqhCL9SYVRbdO307wHtuoeBCQhTMVJiVib7qVGJns5ZUJPlC+7QUiiSBMLkw4vWc
-         5BTw==
-X-Forwarded-Encrypted: i=1; AL+hErEnTNKRi+d2GbKkEwqgU0vkPs9xah2HrALJyGA9LhHue+rKqHhNS0Gq4LJT4JxPlnhZOmCWgd0grqmDm/Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+M7pAyzwI5yJSSPKHjCv6vTV7lVZ2C1Xf2u4EOM+WSAkdnpFm
-	9Ye1jZtYQ3q1qCNVBYCk8JhstQZkXOeLXUZrXXcleLJ7haQLZKOOT7E2
-X-Gm-Gg: AZFdTZdETUzwiLT/adznyK4HM2wyKaKZcb1ls6WsnJpzRkorDTelFDOzk0uDUBjL4c8
-	Anl4rtUGENYOHPTT/ZRMjbwQtYbk71X742TwgyYQ50IsvHiNE94da4ksU1Q4xRZHw+dvRUzp5pv
-	72gSkSrUrxZRLHsAZAVWfeAFEl5o+9UL5fZM/7LLcsDDFsOzqNpM+ZHxyukrmAXSkbndhrwSv2a
-	zV/fZ1aWVQ2D5+pIyGMktYFbfGWNzzFPcUm5HubG3mcIIBJbDUjr5wOYf5+kwTGOnTxagr4YCCS
-	Nts0pHybP1XJXhM0AojAjEPsBl+1+j2mk3ObVFDZ3JrTISAQ5V9cY2vTJg567Z87JHBLcHcl27A
-	5ZOGvgdp8UvtQGCMaMy8JOsChVB58c97E7nvGjoDUvcJlpnEDj25+2Zyhb0cfzWBNIGfGU1IPuF
-	sXBzjklE5VYRx0otiGNj7xOwnW14dvY/TexnVumeH6wMgs9L/pmioT866+NXYBssTARb3BAcfXe
-	J1xLooGvs3EW27uAELt9EdTdA0ZFvh+jL7ukYzzL+uI20B4rdP6poc1XxrFbHUF4nZlE6D7DT08
-	qPwxYmXNOoe8yraOGat4komj9C01BVJFOWxXITVaPEFQPLKOiCD33n7rfmq5Q4oDO63YTPscMhe
-	+yIkgFDczQG8PK7PJ5Iv+
-X-Received: by 2002:a05:6000:18a6:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4ee5041daeemr379477f8f.2.1797606252805;
-        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm18806074f8f.42.2026.12.18.07.04.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Ondrej Jirman <megi@xff.cz>,
-	Jimmy Hon <honyuenkwun@gmail.com>,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH] arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus
-Date: Fri, 18 Dec 2026 18:04:10 +0300
-Message-ID: <20261218150410.104673-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=p14bbBqm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vc0lUcmn
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id C720DEC01E8
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:04:20 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:04:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797606255;
+	 x=1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=
+	p14bbBqmvcRwlbO1w+7ngdKh0r9s0QbmGGEnwxPjhTeXcNExM+pkTga7rmMxWwn6
+	AImywfk2MWhG5AwUcqb7w//gaFTZLDxFTCiEVeZDR/gm6v08S4IaA4fZ7COabEPD
+	DiVrfypS6hzgLd8oURh279Ys8jv1hiKlMtcFlLAa0myp730ZqpJ5wVdItPL4JmdB
+	XxVDckcSfs2fipVegM0XEHK1Fx7WhsTK83SI0MNjQ7K4CFWIN7uiQlH2BgvBQO1q
+	KX6jRg+7MUbgDsIB8hjnDaKajGubJTlY63wUZVNc/2y5deNTQpIPNdQ+5JB9tYC0
+	W5PgGSvNX7ojEt/KNnfH+w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606255; x=
+	1797692655; bh=dgKfPjDqX8hmunquN7m1bVczz0MW4d8+fA6Lyr4uf7M=; b=v
+	c0lUcmnZc3frwAFfnLvVjnHy7tM/jShuQVl1O7NGL23nAogKbtNMoxV5R+bXZbQH
+	/3Hqv9+Vb5Vxqm0FkcezIJKk5pHfdobohK5zXSSlywIbTmKikrkN7lsiSt1P2Ugp
+	FyTEpoTcmqZkJMDvpXPKhSUXtX+meedjfJlKNUOgJNAvNo3lzsTJzr5a6MFgcVdg
+	K3iEIH3AwuazUCTFANzVJhQ3Fdd5V0wJ+1B3xb+rFC7FvcNYIgHKOckN/9MPGp0E
+	k+auddSfhNJHK4sQJvcxztMB2YfWPvk8QvOcj6Y7P/FC1s2wDCPQ0op7e4C0L7KI
+	MEr0Pq4FSwEvr+jB204tg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797606255; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Ro786iMdtCd0Z0Xyv0qF6ehILPHR+Kt99R7y32vDBgxHuFD
+	+AAzmwZpDLTL1m5WhHpkLYQ5AjL1kOnTJGNL6jejU/mhoix9pnCA+Z4ao6yZKv3C
+	GPH5yixoGjrsWnOegCOJ2C+QrWDIRHhbXB4a8Xf0svWwxkid60TG+YsE18RrARTD
+	IsCWZR6xyJFmdIc18aMn0Qztgz5RvgBsdr1BlBXkEdTHID8uGVq5KPkULatMDUXi
+	udfEDOjxkqrrBif9CWANzbiPyv61cD5+X53GkKhm6hqZnXDlDGBgnpqQ+LZDy09Q
+	ARWqq8ACpWFh7j5UgiplBmOabc3hOp+BxFG7PGA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:PhjbxtgzDfscByoih8HJr5gxT44+pHNrQQ5LJnSB1uE=:HnAOA78WTR7KvbCMQSj6FTusEU6jSEJxNeKFMZ5Xw/4=;
+X-ME-Sender: <xms:aksla_ay0WNulQelTSHVKnqqwFK39HNwbZ4Ui7VQ5NMQRJt2eCZAfw>
+    <xme:aksla5MKaREI0d2A4wXooON3QoOgWIoYQQoaBfztQsfB3Kt-wtNZWxUQAvBdfiMIu
+    zluUJ8ajSXz7AfOhmyeRv01SShA9irdVCPjwJmHkAM6b0Er6UvUMQ>
+X-ME-Proxy-Cause: dmFkZTFe6+6aMgqEOs1jv6Lhk8aH8HoAGNypgejONzS974I1keG82ZDeJNj1FaHZFkq6Ed
+    Lsi7UM7lPiQaZYk/XlgwpQL+qUQnnYijJ1DvL8uAXxRN5TaUqTnvVLg1KNFP+E7BOzH/wz
+    WAB+3xfnW3Jfic64a7DkvUxgLaockOpsvdJ8LGJaUleCHv9PSb+F2hWQvfyOTo8PprCqdh
+    ymiN/CACc4OBflOQhiHsxJ1gSx4ntEw7VsLo2gvgH7DzeE4D1kNaLemXIlGTyiQ/p73DCs
+    VEDefwL3RAQsBwtqLehcq58r8wOAj4XGvughlmPduBN/DxTuaFnIhYkDnlWYaedAd222OO
+    X6CNmfbhxnqzfB0P9KNXPQ4Ar/6Y6ry+Onz8+dC3g1/dWJOx4SeeOyilXz1xuzgwpDHVgk
+    qMvdkz1Zfz4v2d4dhkfwT6rNyw7f2zf5ZFF8u7ZU/U/LSDn3katZ+656tkf6uoawTUvLZ8
+    jxtqHoPfONQfS81at2X2yBwiHjMgQserIiDxnUqN4YO+2q0Jyu6m0uGF3UOv4GucAnP7Pl
+    B92iQL3nbPQ9InBoIUEXqfBwGwnBpxQ6R8R4PCoHsQZZDj5aSZRHHYHMFBOFJtIv8FmJaL
+    YfR9gVt3T6qhxrXgNdLmF9Tn+xDsV2Z0qEkcAiM11uqpGVj/g3cJauxET+ew
+X-ME-Proxy: <xmx:bUsla5Gs0iZm7fEMXPTboEJKrJA12tyTnTFb9zxhbn5FjTsgwvGMrg>
+    <xmx:bUsla83974ElCID9UGhGs-ZDbOl_L1SN91G0m0_odRAu72_gPUjdlA>
+    <xmx:bUslax9aLSY4uGxE4uHiVJS_edixsY3ri9LMMPIGBI4taVu9O70jCA>
+    <xmx:bUsla_GEQci1Bxrmi7zGpNJL2Oe_JZ473EYL8PvR9OYNV0_Qxp5XIg>
+    <xmx:b0slaxiMS7ixnr1zmKDRSF1C2FEAPQA9voxNrJgijtR1ieNInYLpvUwz>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8386B32A009C; Fri, 18 Dec 2026 10:04:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,59 +115,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AYZaIUTNiTkk
+Date: Fri, 18 Dec 2026 16:03:50 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Helge Deller" <deller@gmx.de>,
+ "David Laight" <david.laight.linux@gmail.com>,
+ "Helge Deller" <deller@kernel.org>,
+ "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, linux-mips@vger.kernel.org
+Cc: "Max Filippov" <jcmvbkbc@gmail.com>, linux-kernel@vger.kernel.org,
+ sparclinux@vger.kernel.org, "Chris Zankel" <chris@zankel.net>,
+ "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
+ "TAKANO Mitsuhiro" <takano32@gmail.com>,
+ =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+ "Andreas Schwab" <schwab@linux-m68k.org>
+Message-Id: <9c2487be-dc87-400b-b629-e680a608c221@app.fastmail.com>
+In-Reply-To: <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+References: <20261217203946.4540-1-deller@kernel.org>
+ <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
+ <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
+Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On the Orange Pi 5 Plus (verified against official Xunlong schematics
-V1.1 and V1.3.1, sheets 08.RTC/FAN and 11.RK3588_OSC/PLL/PMUIO), the
-HYM8563 RTC interrupt signal RTC_INT_L is routed to GPIO0_C6_u (RK_PC6,
-ball T29, 3.3V PMUIO2 domain) with an external 10K pull-up (R229) to
-VCC_3V3_S3.
+On Fri, Dec 18, 2026, at 14:38, Helge Deller wrote:
+> On 12/18/26 14:28, David Laight wrote:
+>> On Thu, 17 Dec 2026 21:39:40 +0100
+>> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
+>> for the msg_time fields.
+>
+> It might be "clearer", but that would be very wrong.
+> __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-bit
+> platform. x32 and MIPS n32 seem to be such platforms.
 
-GPIO0_B0_z (RK_PB0, ball L30, 1.8V PMUIO1 domain) is actually connected
-to WIFI_WAKE_HOST_H_1.8V on the M.2 E-Key slot, not to the RTC.  Using
-RK_PB0 with &pcfg_pull_none was copied from the Orange Pi 5
-(rk3588s-orangepi-5.dtsi).
+It's only x32, and that is probably going away in the next merge window.
+MIPS n32 has the normal 32-bit __kernel_{u,}long_t.
 
-When GPIO0_B0 rests low, binding the level-low HYM8563 interrupt to it
-causes a continuous interrupt storm (~4,700 RTC IRQ/s and ~28,500 I2C
-IRQ/s on fec80000.i2c), keeping the threaded IRQ handler in D state and
-raising the idle load average by ~1.0.
+Please just leave x32 out of the change, to make it easier to remove
+that later along with the other __kernel_ulong_t references, and
+that means you don't have to pretend that these fields can ever
+be accessed together on 32-bit architectures.
 
-Fix the hym8563 interrupt and pinctrl nodes to use RK_PC6 with
-&pcfg_pull_up (matching usbc0_int on the same PMUIO2 domain and the
-hardware schematic), which also frees GPIO0_B0 for Wi-Fi wake.
+Note that things are more complicated for shmbuf.h which only has 48-bit
+timestamps on mips32 and sembuf.h, which has 64-bit timestamps but
+has the upper bits out of sequence there.
 
-Tested on an Orange Pi 5 Plus running Linux 6.18.67: idle HYM8563
-interrupts drop from ~4,700/s to 0, GPIO0_B0 becomes unclaimed, and
-scheduling an RTC wakealarm fires exactly 1 interrupt on GPIO0_C6
-before returning to idle.
+>> And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.
+>
+> Not 100% sure. I kept the __BITS_PER_LONG because it was there before.
 
-Fixes: 236d225e1ee7 ("arm64: dts: rockchip: Add board device tree for rk3588-orangepi-5-plus")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You cannot use sizeof() checks in preprocessor conditionals, so __BITS_PER_LONG
+is the correct thing to check for. On new compilers, we could use the
+builtin __SIZEOF_LONG__ constant, but that is not portable to all supported
+userspace toolchains.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-index 1459866..572b892 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-@@ -189,7 +189,7 @@
- 
- &hym8563 {
- 	interrupt-parent = <&gpio0>;
--	interrupts = <RK_PB0 IRQ_TYPE_LEVEL_LOW>;
-+	interrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&hym8563_int>;
- };
-@@ -298,7 +298,7 @@
- 
- 	hym8563 {
- 		hym8563_int: hym8563-int {
--			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
-+			rockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
- 		};
- 	};
- 
+>>> + * Note that
+>>> + * - powerpc uses the high/low layout for both big-endian and little-endian
+>>> + *   userland
+>>> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
+>>> + *   __BITS_PER_LONG == 32
+
+It looks like this was the case until 2019, but I broke the uapi header
+with commit caf5e32d4ea7 ("y2038: ipc: remove __kernel_time_t reference
+from headers"), failing to realize that __mips64 was defined on n32.
+
+I checked glibc and musl, both of which have their own definition for
+msqid64_ds that matches the compat_msqid64_ds layout that is actually
+being used for n32, so neither kernel nor userspace actually used the
+broken definition.
+
+>>> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+>>> + *   sh-be, and arc-be use the low/high layout
+>>> + * - x32 uses the same binary layout as 64-bit x86_64
+>>>    *
+>>>    * Pad space is left for:
+>>>    * - 2 miscellaneous 32-bit values
+>> 
+>> That pad is 64-bit values for 64-bit kernels
+>> (and you might be changing it for n32 (which matters) and x32 (which
+>> probably doesn't)
+>
+> Right. I should change this in a v6...
+
+In practice we can only use two 32-bit values for any portable
+extensions. In theory we could use a 'long' or a pointer.
+
+>>> @@ -25,25 +29,34 @@
+>>>   
+>>>   struct msqid64_ds {
+>>>   	struct ipc64_perm msg_perm;
+>>> -#if __BITS_PER_LONG == 64
+>>> -	long		 msg_stime;	/* last msgsnd time */
+>>> -	long		 msg_rtime;	/* last msgrcv time */
+>>> -	long		 msg_ctime;	/* last change time */
+>>> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
+>>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+>>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+>>> +	__kernel_long_t msg_ctime;	/* last change time */
+>> 
+>> Any idea why those are signed?
+>
+> No idea. Seems historic.
+
+The reason is that time_t is signed.
+
+    Arnd
