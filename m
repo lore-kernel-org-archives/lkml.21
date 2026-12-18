@@ -1,76 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616583;
-	b=Rh1sjqNtuOSX0gFufmcOm4RIKxOoDPkOTwx8PYiQ2kYAo8JH8yuh4+CmhVKUFmaGsMvc
-	 qv5QzBMpHHJNQVFWvkOZYG4zSUx37EMShv9WDM+FCMh13Mrtt2bdkxkqUTUeDHv/+lXGJ
-	 zZiXEPvavwx2whZpyyAGa0zXHXNIvkdx8aEsvOwT7FtTaj8XlpXzUZXr29hXfwG7hz47U
-	 P8lSodw/JHfWDvrhlisL+amdD+P0oDSw9c/ITFjZrKOaFKkWnMb5wjRnOiRs//ZyKnAPz
-	 xoX6Vuneuzgymr3UBCAHDJSvZrTtHEyeDGX5ZG2MiIiTnk8o5RSmHnuKuXAHXXlgXMw==
+	t=1797616639;
+	b=Hc8wk85zNC8RpL+jrBnPiGfHKD+JYDjVmYcXydoI+CFlhMk0kMp42W6BG4GbRMrnF9sn
+	 fU2wSy1JZnxCLFW7Ql4XX2mP8l1bI/GTm5++Os6jaMwMspvvZC0pAoE03xbllpdZVMbUC
+	 gGREsNhS1GgpT3AFeHlzC38HH5PHJiohcvybMLdlfyNXsiHRWu4PjBmIg6HBGbhUs9vRQ
+	 FU0PIXzf3FJ2v+HdwAtBZTV/UeXpSNEoMybCMgCDFi0CBUl2i+76mJGmJqnN9SNlokxuZ
+	 ieo6EQPUwKZU5uDOmTeWYHEg//9OCMmZE0xE1LlKDnyb8POOZOasNzwynl+Lp5iFZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gLydU4UdbpGctIAKxNsanRj3iSquqfPeHa1/lV5jI88=;
-	b=t4yEJFn6cNlrCZ9AlQB/+bJpk5WQic4OrVgD1db7M7vre39ZDcmRaskP4ERrKTGrP5lK
-	 MSJbv1blWo9FNZeQCKItp/WPaitPyeKamA3IZ2x1JN/911QloIySI6NoyJR2yELof+0sh
-	 5Q3VDkBSL1pg8DEgjNfvKguQ77GbyMqXD1Xy+pnmWFFCh96VZM5pQbCG5k30KkNrvVnzq
-	 APaARTy/7hxtFGGx3BSj+98Gv0XQCSOa64ZYxdObeOz5FGbChSZwmGMvfN2DyUmgoEwU6
-	 MNs9IW7bVaBkrvY/Ph64z5D/5ybb6OzczRH82gVNx9ZzFR5fflZ/3zqsDvWAX+7Yd7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616639;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mBExYq8nTPl3Sw6sO5BERrsxBTxJj1dP2LlXRt8uezo=;
+	b=lp82UFzKg78pVWcoaiU2Wxp2hijD9BEfFKtkFEXOIs9ah17oPkIsCjRp6DrLsScNXah4
+	 /1IzSyj8yYnOyWM22ugSeEpLf7aQeLn+NBRziVDgtnL/E9QoMuMiiFXYMLPRPaG6HT3cC
+	 2gsd23khUCEDaPijcQ5kusvKr3Wn5GDCBrCbixd5NyAKkY55qpAIlKYt61hZfx9b/xc9k
+	 vJSeXam8/NXWCdp1C1+JwT/EmJPPLhhg+sVJvWbG8EvY62VDk48ze6+5QmgdrySQPyT6u
+	 nQo2MWTSazOIK3OlHPgU4NGunx1TOvn2NP1P3yf3JVhEzOvsdJpn06SJzyU4sfQxARQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=af334h2e;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUSdZ4H7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E059606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E059606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232ED606A32D;
+	Fri, 18 Dec 2026 17:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=af334h2e
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce138f05715so2359495a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:56:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797616583; x=1798221383; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gLydU4UdbpGctIAKxNsanRj3iSquqfPeHa1/lV5jI88=;
-        b=af334h2elul9da9xWSfa8vcSZTrxcmJozR5odZfM6hY21Qk81n4lcIoYquN219rIBI
-         JDqDfcsY3tSdojtS4GGne2C+VS/wwXeftnM46I2+FlVrmKaLPhkcEibQq1xRuOkLvIE8
-         TiYe7kSRpPPM+sMxXm9Qk61Pw/WzXDA/kTt9Zt751HK0d9b5Ow55l+AEtUnzfpqwKaYc
-         Ff+asAv9ZcjIX2Ivl+k8ZNsPXbmAPQIpkGKwHrNVw7lt7Y9xZ4b3gmdCFCBOTizjlUwZ
-         kKFClJu4IaJ1Sw6CkLyJ+bHU9x4JjsiedNZlhl4YdtDLtZ0TKZ2AxgGfykYPCxIUpieY
-         aewg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616583; x=1798221383;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gLydU4UdbpGctIAKxNsanRj3iSquqfPeHa1/lV5jI88=;
-        b=Kn/mXGAlZIxl1hQBX4gP65S0HFBMNqwN3U+pCm20NW6HkOw17//2bOP/5rXT8d3wJ5
-         1BFgeuBFoXC2NBJQsoTGeVtOVOYIOGwbi1sbWIFbLQdkQBS2T7xmfeuEmacZDwtMm7bB
-         c8Kq9TdRCEwG2RDIA55SQp5VOxW2i3FxuKDdv2qQU/ivKsuungBp/dAG5iItFG35/bwZ
-         Z570Jyh+FCsajhwC+mhCPxn6R4eckuwq8l+en3kdyjMkV3zU4VOmIWeuohUUwNe8XD/+
-         pQY3H++F1IawrrzNG0ueA5Q6K4Obwt/3g//4iDOSTLOkyFCiE0abE76vgOzeGAw3kyuC
-         bx4g==
-X-Forwarded-Encrypted: i=1; AL+hErF8Utm8FHtuYTnpFLQErGvrrVmz3zEDhyK+eE+hPGccjomUNw25RdJxB5FVcPVBqp+vNDbzZmXxVECmGYY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFmR344OoLh6+pxKY9B7H7u6IBJ9KUbiliyjAej8BLJDVjET4q
-	w9fGVFsaIzq/tURIvlbylgIFg0DAnaXud3FFqDoDGzXQqw9uzxtOwYZGGCqHkRlwlOozESNV4/O
-	1BfrLzdJ7I1ylyYjvflzuFFHku8AARECtlA==
-X-Received: from pgckw10-n1.prod.google.com ([2002:a05:6a02:8d0a:10b0:ce1:66cc:4350])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:7d9c:b0:3e2:b561:2b23 with SMTP id adf61e73a8af0-42b44ee3c9emr3348054637.18.1797616582883;
- Fri, 18 Dec 2026 09:56:22 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:56:22 +0000
-In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-1-4a120cfcc83f@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUSdZ4H7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97FF1F000D9;
+	Fri, 18 Dec 2026 17:57:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797616638;
+	bh=mBExYq8nTPl3Sw6sO5BERrsxBTxJj1dP2LlXRt8uezo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eUSdZ4H7R4V0GxsGbLxdgocmnQC5rEuR0nepP/SXSsIhyvIqpWcrzARPPN7Dzdpxt
+	 1Fk2qJvm5OWWJiFDxvx5N065n6iVzTT4gZrPGMi25SIvPYQv7tETCa8rbZzpkECxfp
+	 SvzhFX/lN7VXbMU4CvOEcdNg46oNcyPe7pHcidwvaOifx0byJnH0F0HwoUamwuZ1Fk
+	 1CIA5vmGv+ojEIpKx9J99KtCSFy0o/b80U1ta9ZCfsQpt1OmKsa6M3fLOcaGT5wN0G
+	 iqR0EGBBd7X4ITd0eUvc/2n7Kh8RrINQOAQ98Q35ooXeF6WhcJ8p1Zym9WpfpIovC9
+	 VW2i92EcGaFOg==
+Date: Fri, 18 Dec 2026 09:57:18 -0800
+From: Kees Cook <kees@kernel.org>
+To: Kyle Zeng <kylebot@openai.com>
+Cc: linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, outbounddisclosures@openai.com
+Subject: Re: [PATCH] exec: serialize argument stack bounds checks with
+ relocation
+Message-ID: <1797489672.f4a2a7ab5e466e2a@kernel.org>
+References: <20261006221444.35641-1-kylebot@openai.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,31 +56,22 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com> <20261217-b4-pci-link-up-timeout-v2-1-4a120cfcc83f@amd.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218175622.1886383-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2 1/3] PCI: Add PCI_VENDOR_ID_PENSANDO
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Brett Creeley <brett.creeley@amd.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum <skolothumtho@nvidia.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
-	"=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, 
-	"Nikhil P. Rao" <nikhil.rao@amd.com>, netdev@vger.kernel.org, kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261006221444.35641-1-kylebot@openai.com>
 
-Hey Brett,
+On Tue, Oct 06, 2026 at 03:14:44PM -0700, Kyle Zeng wrote:
+> Acquire the mmap write lock before inspecting the VMA bounds in either
+> stack-growth direction.
 
-Patch 1/3 looks good to me =E2=80=94 PCI_VENDOR_ID_PENSANDO (0x1dd8) is in
-numerical order and the existing pds users already include
-<linux/pci.h>.
+Sorry for the slow reply! This is a good find, and the fix looks right to
+me. I'm going to take it, with these added:
 
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+Fixes: 9f834ec18def ("binfmt_elf: switch to new creds when switching to new mm")
+Cc: stable@vger.kernel.org
 
-Thanks,
-Priyank
+-Kees
+
+-- 
+Kees Cook
