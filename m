@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619597;
-	b=v8GzpG9XminhHLRujST0rSoK9x78VLsCAqPpcroQ5zcPQsKzFVvZPug5UFdnWi6aerqR
-	 KevMSC1nnjlVGXmUIYEXa8PRX1TYcx+duztnG6wliIm6UN6huL7aK1XNJfbJpARDlL3Mo
-	 aXNHcg1oXfqubs/KL/34QqUj+Xp8tRTnzmHqL4AC3m+eIDBB6PqxGBeUKTYE6wFyy5iTL
-	 t63xTakuaJ2yrEoQgmftJnWS2WPdfP8Bs3yUbDKlUAwhIp1Awqfpn14+4JI37/yx0mgW+
-	 fd23MoHaKODrgPYiAUAeb0i+6UCqx/2odo0FlTDUXqeJ3cEJvaaswTyv6BCSu9lt11A==
+	t=1797619600;
+	b=MIj/cuNjXi1B/DzOx1yUBOKtMZY2mKHtYlVYJRORCclaXtFcM2IirSuzmHmWYhLs+oeJ
+	 8NTOR6JHW7IMN2tzj8zH1OSgxSjFIgpYWmo/cpQlEXHzxDQet7c8ECKwT3iklvov2oBnx
+	 MCF7LAIfFACU2z41BOhf/MWNVBN53sartPVSutbPv/LPQMnFDz4xQPYijwYzK4WUq+np0
+	 5ys8w1cg2H11dOyvj/cQ8aZwu7yuFatC4aHUy8y0g6cuIsBug5bJi74ZIFUmSVUN4prsv
+	 8+w7zLjLyxSHolwUWn6qaOhB/fng1897EO/rgXYJjLFdFtY/fsCglhWsiCGOStiJF1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619600;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:X-AntiAbuse:
@@ -15,36 +15,36 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-IP:X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=way5kKqL7mnvhEDYeVC0bR0V9GpGtqDFASj/P3xkAAY=;
-	b=WBhcm4VxtU/7G6C5I6AcdR8coaZKPclu7CDZGQXH9+2LNy9d3jiTbbh78bNwuulzwAEI
-	 NsQKAABVDIYNdfWjOjDHBhbBjyxKWgyhr9Q2KSTbAAh3BIFuzDyZQMStgSQfAxtXx12Kk
-	 pr75ZQ9XVQb9Aq9uaDoBC9Y2JjDMt19FMWlfyn4JM1UXiSSs1v+APNapW8yQE0StEiH/3
-	 pdvlKq2VzvsThOkuPYvTC0K/ktYyqOu3MZUlCnOCzySRiL/Zzl3mlJ+jO4HZDWIV80SBr
-	 C02c1Mndz9br5rrWYsdDjXYE/3njT5xEaIBL5yXjE80TO5ITn1y5e/fcD5AnQbItaKA==
+	bh=QRjqH5xSR+IyFVGF5MG+xQxfy4Me79B4aKaD6IFlr2g=;
+	b=5tQytz6b87G+3FMtOLdXf/H3tF129c2XF7WWQ/myv/5kffLrWL6RttVWdTwibVwV3SFN
+	 R6DhoivLpbuIHWTJ337XaJt7N0Wcxi7OlbSY9CkXWhcZfbZBFeAb/XdWM1/XvoQGqF7ta
+	 6vYh+phgRrnDl6xfElnP/DGUou03SwCkY0JNmYTPkoW145eMBHYp6ALWpfBcblzO5/OeF
+	 7p4Hzoguzi1VYX/VRvlntdwk3baDKkpMObDPWe3LBsJiAgEMY//sUffvbDvcIisBQt3Ut
+	 +iBu+pabArEoRgLkRaUy87mVygK+wRgMWMEDxWfW/8I3KNdJ059/ro9beKPd4Rp8Z1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Acbo5hw+;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WjKNv52n;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4A5606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4A5606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22195606A33E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22195606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Acbo5hw+
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WjKNv52n
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
 	by cmsmtp with ESMTPS
-	id eTosx8WY5V16IecySxMsdL; Fri, 18 Dec 2026 18:46:36 +0000
+	id eRwixghQ3OOJnecyVxczum; Fri, 18 Dec 2026 18:46:39 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ecySxbni5dTimecySxzSSI; Fri, 18 Dec 2026 18:46:36 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b257f8c
+	id ecySx88VIPGlCecyTx0biV; Fri, 18 Dec 2026 18:46:37 +0000
+X-Authority-Analysis: v=2.4 cv=Re2QC0tv c=1 sm=1 tr=0 ts=6b257f8e
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8 a=wHdoTijUt9t7wvcR8TcA:9
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8 a=XetowuiUrZ1UoAC2ahgA:9
  a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
@@ -52,18 +52,18 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=way5kKqL7mnvhEDYeVC0bR0V9GpGtqDFASj/P3xkAAY=; b=Acbo5hw+FA42
-	w1yLHtGkaozxbrzW+jISZAYeitQ6ece1ou1+4i2pzokpHAkvieSJjUNO0EfAHMoz4XUippnyTTJug
-	wj+YgzW9sq8LcZtkCQx18+H+m3AX8Lqy7yBbHsBOz62GA58D9lhnJUhDhhzF254pekW3IL8hK6HOR
-	kP2QPE38j0qo2QVpBTaBouLB0xAVjVM7ykasafTSY+i6K1Zq26jSf+XPp7r6UjoJbQi7JSY6DPAJ3
-	i4Gp1In66HkZm//THRZpXHpVP1EYwevdBZbcJrMleLxgLw6HoQiAHqpqDqw2RZ4ODuyCwtFdvmoV/
-	CMmcX7HJySLFC89X2Q3CpQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56546 helo=server.roeck-us.net)
+	List-Archive; bh=QRjqH5xSR+IyFVGF5MG+xQxfy4Me79B4aKaD6IFlr2g=; b=WjKNv52nE3uV
+	RF0IdWwt1Sh3zTLWazBDCBduvBEpcrYC4ohYkodVHIdyH9PK0NdQDH0iQSh4wRBYoUP5O2Yffddjs
+	4fb1azkYoOCYKPPHqIYwRQ7KED+pWOO8vZo7B/gXMdlOPOA7qONBeNAcMiAEmcGdOQJoiLqIk4VVT
+	QAtI9cX38Q7w1PWgiD0UeUQWdDSNbKO9lE0Qpj2HhP/GOHYVa0D1TDep9Quymkvvt2KrUYIdUsp6K
+	5Su0yFUks5rIGhOtA10J7Iexi2AsRI8Izh6RHRlxaPziYP2yxR5mQWCSrc9WhQoXHKdkdwh3O/dXX
+	naYeHmbmv03b5PxozyrXIw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56562 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xecyR-00000001aI6-2xwB;
-	Sat, 19 Dec 2026 00:16:35 +0530
+	id 1xecyS-00000001aKN-1x8Q;
+	Sat, 19 Dec 2026 00:16:36 +0530
 From: Guenter Roeck <linux@roeck-us.net>
 To: linux-hwmon@vger.kernel.org
 Cc: Jonathan Cameron <jic23@kernel.org>,
@@ -71,9 +71,9 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	linux-iio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [RFC/RFT PATCH 1/3] hwmon: (core) Add hwmon_has_chip_config() and decouple HWMON_C_PEC from OF/read
-Date: Fri, 18 Dec 2026 10:46:28 -0800
-Message-ID: <20261218184630.3957362-2-linux@roeck-us.net>
+Subject: [RFC/RFT PATCH 2/3] hwmon: (core) Rename hwmon.c to hwmon_core.c
+Date: Fri, 18 Dec 2026 10:46:29 -0800
+Message-ID: <20261218184630.3957362-3-linux@roeck-us.net>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261218184630.3957362-1-linux@roeck-us.net>
 References: <20261218184630.3957362-1-linux@roeck-us.net>
@@ -95,95 +95,59 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xecyR-00000001aI6-2xwB
+X-Exim-ID: 1xecyS-00000001aKN-1x8Q
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56546
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56562
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 30
+X-Email-Count: 35
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfE5ioyJDKXYoTbsY/7EctiFBZIWGVwLBG0H8kn0OUJEZ3w8K18dQx2arMcqc6p+e2BqIB380TXrq9jpOnvV7+FRtv+lS5onEl80RNFIWj+QOywj5tf/L
- rDzB0wco2xqdCYYzN0rts9OGE41bM+e2FUsbGucO4dbev7eTenyEhNVdjJnTLzfK7fNI6bmkqkjkRdu+AqCN+USWXC1UNFQKc3vkoGq01Tu9PmCjOKluXlty
+X-CMAE-Envelope: MS4xfNUZ1MiDzbVOzKGBjN8aS/nUXFE+5z5518O0oipmkhtrR3H3QgTgMMzfYtALJEOIOZkmsh00phYHeyTNi0MaS3pmbovzBTpdb1HpyuIgQbbdvNZVIYd2
+ vCLuunKG0PV/9hRKaolLJnG4ZjB5n1tH48pKBvZ0+oKMw8n3pKFP12adBWdmXyfaEwgjWbTVRM7jleHE46CHOlOjUIXah5U6MFJQ/zH0aLve6GTs6N1NI59t
 
-Introduce hwmon_has_chip_config() to check for a flag across all
-hwmon_chip entries in struct hwmon_chip_info rather than assuming the
-flag is always present in chip->info[0]->config[0]. Use it for both
-HWMON_C_REGISTER_TZ and HWMON_C_PEC, and start scanning from index 0
-in hwmon_thermal_register_sensors() so hwmon_chip need not be first.
+Rename drivers/hwmon/hwmon.c to drivers/hwmon/hwmon_core.c and build
+hwmon.o as a composite target so additional optional source files can be
+linked into the hwmon module.
 
-Also drop the hdev->of_node and chip->ops->read checks for HWMON_C_PEC,
-since SMBus PEC support does not depend on devicetree or on a driver
-read callback.
+No functional change.
 
-Fixes: 4ce6e8a859f0 ("hwmon: Add PEC attribute support to hardware monitoring core")
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 ---
- drivers/hwmon/hwmon.c | 28 +++++++++++++++++++++-------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ drivers/hwmon/Makefile                  | 1 +
+ drivers/hwmon/{hwmon.c => hwmon_core.c} | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ rename drivers/hwmon/{hwmon.c => hwmon_core.c} (99%)
 
-diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
-index 8ada16c61c46..7131b96b4b7c 100644
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index eb63a0a3fe20..94ebd59a92fd 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -4,6 +4,7 @@
+ #
+ 
+ obj-$(CONFIG_HWMON)		+= hwmon.o
++hwmon-y				:= hwmon_core.o
+ obj-$(CONFIG_HWMON_VID)		+= hwmon-vid.o
+ 
+ # ACPI drivers
+diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon_core.c
+similarity index 99%
+rename from drivers/hwmon/hwmon.c
+rename to drivers/hwmon/hwmon_core.c
+index 7131b96b4b7c..39b3f64f8dfc 100644
 --- a/drivers/hwmon/hwmon.c
-+++ b/drivers/hwmon/hwmon.c
-@@ -276,7 +276,7 @@ static int hwmon_thermal_register_sensors(struct device *dev)
- 	if (!IS_ENABLED(CONFIG_THERMAL_OF))
- 		return 0;
- 
--	for (i = 1; info[i]; i++) {
-+	for (i = 0; info[i]; i++) {
- 		int j;
- 
- 		if (info[i]->type != hwmon_temp)
-@@ -315,6 +315,22 @@ static void hwmon_thermal_notify(struct device *dev, int index)
- 	}
- }
- 
-+static bool hwmon_has_chip_config(const struct hwmon_chip_info *chip, u32 flag)
-+{
-+	int i, j;
-+
-+	for (i = 0; chip->info[i]; i++) {
-+		if (chip->info[i]->type != hwmon_chip)
-+			continue;
-+		for (j = 0; chip->info[i]->config[j]; j++) {
-+			if (chip->info[i]->config[j] & flag)
-+				return true;
-+		}
-+	}
-+
-+	return false;
-+}
-+
- static int hwmon_attr_base(enum hwmon_sensor_types type)
- {
- 	if (type == hwmon_in || type == hwmon_intrusion)
-@@ -1011,11 +1027,9 @@ __hwmon_device_register(struct device *dev, const char *name, void *drvdata,
- 
- 	INIT_LIST_HEAD(&hwdev->tzdata);
- 
--	if (hdev->of_node && chip && chip->ops->read &&
--	    chip->info[0]->type == hwmon_chip) {
--		u32 config = chip->info[0]->config[0];
--
--		if (config & HWMON_C_REGISTER_TZ) {
-+	if (chip) {
-+		if (hdev->of_node && chip->ops->read &&
-+		    hwmon_has_chip_config(chip, HWMON_C_REGISTER_TZ)) {
- 			err = hwmon_thermal_register_sensors(hdev);
- 			if (err) {
- 				device_unregister(hdev);
-@@ -1026,7 +1040,7 @@ __hwmon_device_register(struct device *dev, const char *name, void *drvdata,
- 				goto ida_remove;
- 			}
- 		}
--		if (config & HWMON_C_PEC) {
-+		if (hwmon_has_chip_config(chip, HWMON_C_PEC)) {
- 			err = hwmon_pec_register(hdev);
- 			if (err) {
- 				device_unregister(hdev);
++++ b/drivers/hwmon/hwmon_core.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * hwmon.c - part of lm_sensors, Linux kernel modules for hardware monitoring
++ * hwmon_core.c - part of lm_sensors, Linux kernel modules for hardware monitoring
+  *
+  * This file defines the sysfs class "hwmon", for use by sensors drivers.
+  *
 -- 
 2.45.2
 
