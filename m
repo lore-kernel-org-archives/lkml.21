@@ -1,72 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.27.2.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626241;
-	b=FUMPU3zbriBn12aKadNQfEsgZpSeXhutModGJtcBfYQrTv8nSDDR6rpi93wnHRSn8+kn
-	 0NIrf43JV7Pgy/zbf2hYuZ7vWOCUXnUHJ5dErJW+OiB+TzLmvv9qiBnpnqP8NNwOTWXTL
-	 6ytFXpl9DEZOOhbmhXaPPhD83FSw4PSsqUhCW5nbJTUP8l7tESxaRPd8TU6t9tb/7sN/m
-	 dOQhq/Uik7wOVDBlOD+uezJjyjKChAw61cr1kr7jBrYlhQXY7BeErItCTg6kxnIurTx3z
-	 VQK7Nlu+oTukejmvkV5qQqVgV6LL9pZjOLDPN0HjGYXmRfr/WYJ9QOcJmTCsC37swOg==
+	t=1797626302;
+	b=1xMxpbZEuumuJq48vGwl0kX/VDRIjhqJWGMqR/SPYF4QHdHlvfirCvliSr1IFc0WOyBd
+	 dZCWSrrWfVeeePcgZs5HCs3mo37moh0UfISEygopWu7dCpCDu+eOZYc8f5BU27Wg9AM/o
+	 JUdSTT2nZHvxX/i6BNcambvp8xGEbzpihRw/colI2jux18q62ehcK6XssnklJgJYwA0qL
+	 CPWbinPo26GSA9oP4x8TF+Aj9lO8Tc3rlQOXudneL247S0CxU74dHd00tdF99mhpiIgjz
+	 QQov0nBHwCw5rYUD1TuNHbL+SXw57CpPv8No7kugoPN3NZc6K3GlELPKy7LQB2DxH0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626241;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=;
-	b=quoIXz107/EoOaSCp8Y4ip7NzTk5srkHJ3QPN4V8IEhX9kNt50HqFnCfQIyQMxomD0tl
-	 sb/7a7wMhnI9/ioRJuw5jOcrRiE/TkII96kUiSJP6JWcGIV/9m7U+TkPNQgPY2egBIcL+
-	 4QQH5QodExGviax72H5NULQeDAUmy77IJgSW+y/13vrttbMuKU3UklJmRRbZf506aZ/FU
-	 /gIITj9nqvVnQkC39I+6tO42u/P1as60mbvUhCFfNAm9C2pTJANaj4iGeJ4uaeuRQqLpK
-	 nznGLqZlyGLH3xoQxzbVRdfWUecjdvwxxomNtIo36as0gLP0+2nQjGizci1QSfUxtMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626302;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-TUG-Backscatter-control:X-Spam-Scanner:
+	 X-Spam-Score-relay:X-Scanned-By;
+	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
+	b=15n8pWgAMv2H2YiE0xNggk6OIzlI+e2y1yh/5u7RkC4zjL6gQlJJjuNb5W7qBQLFyB4A
+	 HamXUDSu3itWeD6qu2gJLtjhkqcduY355px86rbUGJPNsuYSqVTq3e1EiPvA7K4BbMlyH
+	 4qLcC5A1+t+9TIr7b0IjFfbaGhPPBOU4+oFaovAIAIaYeOvnTGRy9KNhQ7XFXgmzRHOiU
+	 6pq5PwrnF1EZjszM0v9hy36NCCPVvnCYasX2WcBHxPe4NTNvG81plokY8B3y8oYQ1sfTc
+	 +/yQHYTeY03t+esgS9w0Hw1BMLREKJ/7D160sqMMWYwQcUH+Tj8O5z4L5DXDb0c5nOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=tugraz.at;
+	spf=pass smtp.mailfrom=tugraz.at;
+	dkim=pass header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF;
+	arc=none smtp.remote-ip=129.27.2.202
+Received: from mailrelay.tugraz.at (mailrelay.tugraz.at [129.27.2.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5CD606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB5CD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32394606A32E;
+	Fri, 18 Dec 2026 20:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32394606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tugraz.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tugraz.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id eZRExNrviX1kweehcxJbuR; Fri, 18 Dec 2026 20:37:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eehbxCLARDPUgeehcxOytb; Fri, 18 Dec 2026 20:37:20 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b259980
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=IJFN6i_dTbGR7nkIyxAA:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=; b=0bDtRfEMu+2O
-	S5/rEfz7n4BA7QyPhouPfN3kJ163AuI7ZnQPNAy+XamBdKCZLquIeAfRnjsWBnb060PB7yci6hnRB
-	FVopNY6dv/h5tjK8zAvacl+DiANCSeXOegFXQwBcraxwPcCOsg/XsehDfIpwGvoT6cbRg1eBuuv6o
-	01khhjn0jWsZXDPFPsHwItdgq15dIdzQyve6gGoiDvynuBwCn6t9yXN2XnWoWeu3bwT5+YNNSXIna
-	GUP4R3K0jyK8ahd3AKnRjB2QjiVbuzvXCR1vvmrjuIhYvq3NG0tgyQUULrvDwciFDICDHkwUPti+X
-	rCNQ1VtvBEqOs4hxyBpU7g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53496)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeehb-00000002Nex-2W3C;
-	Sat, 19 Dec 2026 02:07:19 +0530
-Message-ID: <aaf5eafc-3ff8-44fe-a161-94891c4388e7@roeck-us.net>
-Date: Fri, 18 Dec 2026 12:37:18 -0800
+	dkim=pass (1024-bit key) header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tugraz.at;
+	s=mailrelay; t=1797626284;
+	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To;
+	b=rAjoaaEFmUCn4f4LbeYBlWLDh1VjiQGh1kXLJ7oSgkhkbN1B59SaLEbo6FIFOI1MB
+	 DTs730nm/9Zy8cpthEA6oztpXSSVUudeNxOZHRKNeJkDLOBRfHTz0kMBkRE24ZIILP
+	 K2YV6u6N4Gm1752FCEaCH1kKYDZ86sZOrYTv013E=
+Received: from vra-169-79.tugraz.at (vra-169-79.tugraz.at [129.27.169.79])
+	by mailrelay.tugraz.at (Postfix) with ESMTPSA id 4jrfc96qxTz9s0w;
+	Fri, 18 Dec 2026 21:38:01 +0100 (CET)
+Message-ID: <a7b0cb335148166be02ca2624f758817d8ed08b2.camel@tugraz.at>
+Subject: Re: [PATCH v3] sched/topology: Avoid unsequenced accesses to
+ jiffies in sd_init()
+From: Martin Uecker <uecker@tugraz.at>
+To: peterz@infradead.org
+Cc: bsegall@google.com, dietmar.eggemann@arm.com, juri.lelli@redhat.com, 
+	justinstitt@google.com, kprateek.nayak@amd.com,
+ linux-kernel@vger.kernel.org, 	llvm@lists.linux.dev, mgorman@suse.de,
+ mingo@redhat.com, morbo@google.com, 	nathan@kernel.org,
+ ndesaulniers@google.com, rostedt@goodmis.org, 	stable@vger.kernel.org,
+ vincent.guittot@linaro.org, vschneid@redhat.com
+Date: Fri, 18 Dec 2026 21:38:01 +0100
+In-Reply-To: <20261126115032.GE49833@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,155 +69,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] hwmon: consumer interface
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Michiel van Beers <michielvanbeers@gmail.com>,
- Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
- Jonathan Cameron <jic23@kernel.org>
-References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
- <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
- <20261218201525.2c627f7e@kemnade.info>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218201525.2c627f7e@kemnade.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeehb-00000002Nex-2W3C
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53496
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFgLwK9sRynOTc+7E1tJjon/wthOnSnhkcoeGekYSBZoOl+EE6PWViWnXyEsyarG2KifxWy5KcDqGBenRybzmMmgOQ20tbFmDtB2QgKOEfwDxfaIPBm5
- wpA6Mf4QKDWvjfJBwn5kDpQHrbRWkstZkPVbARpXSJAhILREJVFiVXKtehM3oSYFZAMYOZuAp1w0+uQjfb6shP5uu/MTdt1SbSC0VYc4Echi2dWYfxxRjYyI
+X-TUG-Backscatter-control: G/VXY7/6zeyuAY/PU2/0qw
+X-Spam-Scanner: SpamAssassin 3.003001 
+X-Spam-Score-relay: 0.0
+X-Scanned-By: MIMEDefang 2.74 on 129.27.10.116
 
-On 12/18/26 11:15, Andreas Kemnade wrote:
-> On Fri, 18 Dec 2026 08:49:50 -0800
-> Guenter Roeck <linux@roeck-us.net> wrote:
-> 
->> Hi Andreas,
->>
->> On 12/18/26 07:04, Andreas Kemnade wrote:
->>> A bunch of patches pops up these days regarding EPD PMICs. These chips
->>> usually also provide temperature information to tune the refresh of
->>> EPDs.
->>> Provide an interface to hwmon now, so everyone can build upon that.
->>> That prevents people from creating iio duplicates or thermal zone wraps
->>> like described in Documentation/devicetree/bindings/display/repaper.txt
->>> To be useful this needs of course #hwmon-sensor-cells added at several
->>> places.
->>
->> I keep thinking about this. I suspect it won't solve the problem that some
->> people just prefer IIO. Those people will come up with other reasons to
->> implement IIO drivers. I tried myself with a random driver, just asking an
->> AI agent to give me reasons for implementing an IIO driver instead or in
->> addition to a hwmon driver, and it gave me lots of compelling sounding
->> arguments.
->>
->> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
->> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
->> register the driver with the IIO subsystem). I never found the time to do that,
->> but now it should be quite straightforward to implement (or, rather, ask some
->> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
->> access the data provided by the driver through the existing IIO in-kernel API.
->>
->> Would that work for your use case ?
->>
-> Hmm, it should work. But what should the decision ta add
-> HWMON_C_REGISTER_IIO based on?
 
-My prototype code just bases it on HWMON_C_REGISTER_IIO and a new
-configuration flag, but I am absolutely open to suggestions.
-Making it dependent on the existence of a devicetree node makes sense
-to me.
+Hi Peter,
 
-> Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
-> But in the Repaper case it is an ordinary LM75 clone.
-> 
-> Or should that bridge just be created because of the presence of the
-> #io-channel-cells property or if such a wireup is found.
-> 
+because I happened to see this mentioned somewhere else, some clarification=
+s
+about the C standard.
 
-That might be an option (or whatever else would be a mandatory iio
-property).
+>=20
+> On Wed, Nov 25, 2026 at 01:03:11PM -0700, Nathan Chancellor wrote:
+> > On Wed, Nov 25, 2026 at 11:32:31AM -0800, Nick Desaulniers wrote:
+> > > On Wed, Nov 25, 2026 at 1:46=E2=80=AFAM Peter Zijlstra <peterz@infrad=
+ead.org> wrote:
+> > > >
+> > > > On Wed, Nov 25, 2026 at 12:23:35AM -0700, Nathan Chancellor wrote:
+> > > > > Clang's warning is ultimately pointing out that jiffies may have =
+two
+> > > > > separate values in this initializer because it is volatile and ac=
+cessed
+> > > > > twice and the order of these accesses is not specified. This coul=
+d
+> > > > > result in unexpected or inconsistent behavior depending on the co=
+de
+> > > > > author's intent and whether they realized the variable was volati=
+le or
+> > > > > not.
+> > > > >
+> > > > > As two separate accesses is not necessary here, add a local varia=
+ble to
+> > > > > hold the value of jiffies before the designated initializer so th=
+at a
+> > > > > consistent value is used for initializing both members, clearing =
+up the
+> > > > > warning.
+> > > >
+> > > > None of this tells me why we should not just disable that warning a=
+nd
+> > > > get on with life.
+> >=20
+> > See below, I believe this warning has general value (but maybe not
+> > here).
+>=20
+> Yeah, not here.
 
-> Somehow I would expect to be able to throw in a devicetree against a system,
-> and if the drivers are there, I expect to have it working and do not want
-> to patch drivers to accept my wireup and not adding flags at random places.
+The Clang warning has a misleading name: It implies the behavior
+is UB because the access is unsequenced while this is not the case
+for initializers.  For initializers, they are indeterminately sequenced
+which means one is sequenced after the other but the order is not specified
+(also bad not as bad as UB).=20
 
-Yes, sure, that is the idea. Maybe we can even drop HWMON_C_REGISTER_IIO
-and fully use some means to identify iio support via devicetree. I actually
-like the idea a lot (though I'd want to keep the configuration option).
-Jonathan, any thoughts ?
+>=20
+> > > I think the warning has value generally across the tree, even if this
+> > > particular single instance "isn't a bug, per se."
+> >=20
+> > Hard agree. Just because this particular instance is not a bug does not
+> > mean future instances won't be. We pay a small cost to silence the
+> > initial instances then we get to see what it flags in the future. If it
+> > turns out there are never bugs, we can just turn the warning off
+> > globally (we've done it before) but I'd rather have hard evidence of
+> > that first; to me, these initial instances don't count. No maintainer
+> > has objected to the other patches I have sent for the other instances o=
+f
+> > this warning and there were not all that many for how much code the
+> > kernel has.
+>=20
+> I just don't understand any of this. Perhaps I'm being super dense, but
+> calling this UB is utterly stupid IMO. It is trivial to define what
+> should happen here and make the compiler do it, although perhaps it is
+> not what people expect -- but at that point you can have a warning about
+> performance, rather than it being UB.
 
-> 
-> I am also wondering if we can somehow see it as two systems having a
-> common base and have an API to just access the common base (polling
-> of values).
-> 
+I agree. Also I would say most in the C committee nowadays agree
+with this. There is quite some effort to remove UB from the standard
+and in particular some effort to remove the UB related to sequencing.
 
-That would add a lot of cross-dependencies (as with mfd). Personally I'd
-prefer to avoid that.
+Compilers could help by just ordering these accesses left-to-right
+and documenting that they do this.  (Function arguments are evaluated
+right-to-left on some compilers though, so this will probably remain
+implementation-defined)
 
-Thanks,
-Guenter
+> Most all of this is me being distrustful towards the C committee about
+> volatile; they hate it while we live by it.
+
+The importance of volatile is well understood in the C committee.
+(It is the C++ committee that seemed to hate volatile.)
+
+> But I really don't see the difference between two jiffie reads in an
+> initializer vs two jiffie reads in random code. Its just two reads that
+> cannot be fused, big deal.
+>=20
+> So they're making a big deal out of the unsequenced thing; but at the
+> same time they're eroding actual sequence points; I mean WTF ?!
+>=20
+> So function calls used to be a sequence point; but then they allowed
+> auto inlining (without the use of the inline keyword), and guess what?
+> An inlined function is explicitly not a sequence point.
+
+From the C standard's point of view, inlining=C2=A0has no impact on
+sequence points. There is still a sequence point before the call.
+
+>=20
+> So they cannot be both concerned about sequence *and* erode sequence.
+>=20
+> All of this just sounds like a whole pile of wankery without actual
+> merit.
+
+> Also; the purported justification of UB has always been room for
+> optimization, but volatile is the anti-thesis of that, it explicitly
+> does not allow optimization. Marking something with volatile as UB is
+> just batshit.
+
+I agree, there is nothing specific about volatile that would make
+this UB=C2=A0though.  And all this sequence-point related UB will hopefully
+be removed in C29. =C2=A0
+
+(BTW: Removing UB from the C standard is rather painful work done by
+volunteers,=C2=A0 and any help would be much appreciated.)
+
+>=20
+> I mean, I suppose I can apply the patch, but I'm not buying any of it.
+> This is not an improvement, it actively makes clang worse!
+
+
+Martin
 
 
