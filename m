@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560659;
-	b=g2qq7Cn2vpCPrqz4HJF83CyXlH3ION7dUlQ2m352UxvNXgMc2ZC0998Rs2t+68BJXwdA
-	 x/Mno18LI9UdpFF+1rLaiUmIE/z/beKcZtfclucavyThPq97pVhou2615cLzVlIzs29Yc
-	 a96pKCfjGz1104Q9PeMCQEKtxRuZpUNlbMdJVTqotjV+gfx4R3nXWBfHRfj4oLF3tV4pd
-	 Ce64JKzDuzBDq6NWCSiyxFmfWPi5onAO5Eo//hNjbml0+/IEuf1w7onA9AT4EhnlIFDMu
-	 fPZDyhE/i9cxLv2Jl0wXhqZxsa6T+Oi7oEYFzTdR19ZgSvggvDQdEZI84VfdST5yLhw==
+	t=1797560666;
+	b=gfUrspESjHCAi7kmMTrRBEEuU9xg93eZfaBynIvenw+YUn2+qs5PZbbKj5HvIZ5yH4al
+	 vhA8JtqXfbfpu956D18FnSx4HHQT4U1vxg4g+YHZRY9ZTW4IXOGxea80Zr8BoNcl4QBs/
+	 EdbUFYTuY0FIA5mHs1W7g1ohxotWIq38i4ql7AG+t1eu2uQBPSjVzyYj465UnHO8NqtuZ
+	 DpBb7slC3VE1CQCE4PQDCjQjxCH5UEjGDuq/erO9GbxIAp9JIrmyubvZxBFz4/8+8Vqft
+	 tnmsNOPPQV+t180IqqLfcXMAr1g06RIstCR2UTRvBNom5+OdcUFq2x5nHe7c4HOHpLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560659;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
-	b=qJrOMgG5vxy+VZeimamfDTvHhsiZ5bOmfso4EoQec2GJZQcVlTttmp2aWF//sEAzuTWb
-	 mA07yQec91koL2osfmNadpEAn2xpjSLU9ouXO6Xi+vY+ghJcx82LPd/DOL0YiuwCBzvFi
-	 HW2xN7R52KMQAEji14aNgRFuITEDH9H5T0QNaIPegdDacfFcgMqmLiqrNIUDkJKRumEqh
-	 WZDqmRQkVMIAEMIz/ESIk5UsaUtxh5snH3P4+gDp8KoUZ1mhF/owYZBOrXHZ90f7KBntF
-	 NzPgrZZGQjMNggrxZs37zxbGPHzX0iD0yJPaLWDpEREZ59MINGWPyl8Jukj7xzT6geA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560666;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=zkF1VVNJ3BmRh/ujU/tisLu36a3r2HFrQu2wMATjlow=;
+	b=mxMV7eKXZkR9TCav9E/GdEm7Q4IfIuCGX1Xues1WnG70npsxQIUfWkMvy/VW80y+v/vf
+	 8d6KOZtJHSipTuy2e68jviwMELdfpeshm7JsuY8GUOZoi53RL+pFLNzam7e2ZlndgIKJq
+	 Nf93o7ma1XVUfz0g24+jwI68F5O7L3W2jSUH5YMb9mITzFfQd8jdKC8y9Ua6N4nC5p8iG
+	 35q4kGth1sczLcjRTr67QWsVXEgoZEDDd6Cr8xI7VMcRKmBHGlCF+n0vhD1r5OUhnKe5P
+	 /UpSBdoXSWzJM4ZhB0r8E46sApsoBv2EahpHgXWU8HBS6+bCYTIXjajaMgOOK4xeE1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW;
-	arc=none smtp.remote-ip=115.124.28.50
-Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5AtjvSf;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3EE60A2617;
-	Fri, 18 Dec 2026 02:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3EE60A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F51606A680;
+	Fri, 18 Dec 2026 02:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F51606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797560650; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
-	b=PFcCvhXWSB1eSIZ7PET16j43RSo10vYAYeC3kkXp7LyiaQXnt8pnCSn5o7jUHbhYpo4QXcHoNUx/fJmutfi4VDYW8kQMr7fmfywZw7TcZV1ZxMunNMb0mXkYqx8gOqEgK0u/SlzzLTAzuREEZ2kmQp3+NH8FXk943labwlCC9Bc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07948492|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0242083-0.00816166-0.96763;FP=2547335715006406278|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kQZqvPF_1797560649;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZqvPF_1797560649 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 10:24:09 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5AtjvSf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zk
+	F1VVNJ3BmRh/ujU/tisLu36a3r2HFrQu2wMATjlow=; b=p5AtjvSfbh9bbnAuJY
+	v4QzAs/YO/zsWJTrGx/DYJngh/zfsZVg7knRJ3f+ZsGdAql0zVDC4geUI7KPAZ+E
+	UaBWBHiUMS8iQNr7j36T5ZYibZ5UjIvm1ftjxH+NVo+KG/ZPTar/90RB50u4RBCs
+	/iOIZunNc84HHGk3tn235+180=
+Received: from atx2 (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgB3ppsJmSRrLTm8MQ--.61708S2;
+	Fri, 18 Dec 2026 10:23:25 +0800 (CST)
+From: Xionggui Chen <evers_chen@163.com>
+To: jason.wessel@windriver.com,
+	danielt@kernel.org,
+	corbet@lwn.net
+Cc: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	dianders@chromium.org,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	linux-serial@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	workflows@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: qcom-spmi-gpio: bound the bias lookup of the debug output
-Date: Fri, 18 Dec 2026 10:24:08 +0800
-Message-ID: <20261218022408.137034-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	evers_chen@163.com,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>
+Subject: [PATCH v2] kgdb: Warn against sharing the console UART with nokgdbroundup
+Date: Fri, 18 Dec 2026 10:23:01 +0800
+Message-ID: <20261218022301.31414-1-evers_chen@163.com>
+In-Reply-To: <20261217073956.16265-1-evers_chen@163.com>
+References: <20261217073956.16265-1-evers_chen@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,50 +74,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgB3ppsJmSRrLTm8MQ--.61708S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kXr1fAw43WryDGw17Wrg_yoW8WFyUp3
+	9rKry0vFZxZFn8Xwn7JF17WryUJ398GF42gFyDA34xJFZ0qw1Fgw1Sq34Yqr1jqrWxta4a
+	qr15Ar4F9FyqyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pieMNUUUUUU=
+X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC6x5RW2skmR5bYwAA3P
 
-pmic_gpio_config_dbg_show() prints the bias of a pad from a table:
+From: Xionggui Chen <chenxionggui@lanxincomputing.com>
 
-    pad->pullup = val >> PMIC_GPIO_REG_PULL_SHIFT;
-    ...
-    seq_printf(s, " %-27s", biases[pad->pullup]);
+When debugging CPU roundup problems with nokgdbroundup, other CPUs
+continue to run while kgdboc polls the UART. If kgdboc shares the
+port with the system console, a UART interrupt handler on another
+CPU can consume incoming GDB packets before kgdboc reads them.
 
-The pull field of the register is three bits wide, so the value read back
-from the PMIC can describe a bias the driver does not program, while the
-table only covers the values it can program. The value is used as an index
-without a check.
+On a four-CPU RISC-V QEMU guest with roundup disabled, GDB failed
+to connect in seven of eight boots when the UART interrupt and KGDB
+ran on different CPUs. With roundup enabled, all eight attempts
+succeeded.
 
-Print a placeholder for a value that has no name.
+Expand the existing warning next to kgdb_do_roundup to mention
+this failure mode.
 
-A userspace copy of the debug output with a pullup value of 7, the largest
-the three bit field can hold, indexes past the six entry table and is
-reported by UBSan:
-
-  runtime error: index 7 out of bounds for type 'char *[6]'
-
-Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Link: https://lore.kernel.org/r/20261216120825.1396323-1-evers_chen@163.com
+Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Changes in v2:
+- Move the warning from the kgdboc documentation to the existing
+  nokgdbroundup comment, as suggested by Doug Anderson.
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-index 922c27177b5a..fc520d5f542a 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -708,7 +708,10 @@ static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
- 		seq_printf(s, " %-4s", str_high_low(pad->out_value));
- 		seq_printf(s, " %-7s", pmic_gpio_functions[function]);
- 		seq_printf(s, " vin-%d", pad->power_source);
--		seq_printf(s, " %-27s", biases[pad->pullup]);
-+		if (pad->pullup < ARRAY_SIZE(biases))
-+			seq_printf(s, " %-27s", biases[pad->pullup]);
-+		else
-+			seq_printf(s, " %-27s", "unknown");
- 		seq_printf(s, " %-10s", buffer_types[pad->buffer_type]);
- 		seq_printf(s, " %-7s", strengths[pad->strength]);
- 		seq_printf(s, " atest-%d", pad->atest);
--- 
-2.50.1
+ kernel/debug/debug_core.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/debug/debug_core.c b/kernel/debug/debug_core.c
+--- a/kernel/debug/debug_core.c
++++ b/kernel/debug/debug_core.c
+@@ -132,7 +132,11 @@
+  * all other CPUs) is a problem [this should be extremely rare],
+  * then use the nokgdbroundup option to avoid roundup. In that case
+  * the other CPUs might interfere with your debugging context, so
+- * use this with care:
++ * use this with care.
++ *
++ * With nokgdbroundup, avoid sharing a serial port between kgdboc
++ * and the system console. Another CPU may handle receive interrupts
++ * and consume characters intended for kgdboc.
+  */
+ static int kgdb_do_roundup = 1;
+ 
 
