@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589963;
-	b=X1L/k7bDcQX66NXRrYpnY6f2ClH/jdhaCe5dhzF0BCuQ/iG2qtElTsDYjvN1gSoJf2o1
-	 zd8kWtMZHZMw6v2S69aGqL28q+3acyH2ew2KPNWbOgFYhlXQOkUrEI9IF1rG7r/b58VJf
-	 SSzKL8CjMtVIfurlJrUPuLcVdu2sSG6wPSrJjrSqrf4kNIbzKnoZQPR6LGnKy/QwR8fMz
-	 TQuVZcr1poOzy6jnmSrG3pls/Kcx0LN+Gb2XO3MXC2LSNSHubAJlkxWglNIagmFBLe7Ot
-	 HGYH/KYGEF6TUsqNEqAlrH0Mf2aQHggf7g/MsN3NeFIv7AXzF1mUfYQpHqdntD6IbPQ==
+	t=1797590061;
+	b=EjinTZUtbyHsDD5nlyMEsnW14LO9EsOWzftgPI0a2U/Ey2wi9d0L6QkJ54CblKpPB+p3
+	 gNnYP0F8m7okTAGqi8olfyqj3TLAEqORnmzesBLbxzbFFbq10eoDGnzRuOYYNR07rLpTN
+	 BNicXJ0g5dfJVY6xdeuWmwDPYfzCwvY9oTdZ73kVkPU2DrZ5xoQToL5b4b4r++twT69NL
+	 7t5wCv+uxHuXBOTaL10CWrJanYep4B2kcmBwffl8JyqOc10rs0wsOslEscM3sUwYVyNHe
+	 P7PHuWwvaXqpkeLniX4pJLwZ1P6QQw9IzVYfh1jTD+nSsu3+BuwwZgg4Oj/kHZI7zFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589963;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=M+iuT/84FbldFGfNHW2IfcfS0QZu0wjKrgV4zb6lqtM=;
-	b=zMnqKrBFk+Co7dH/pwKj9AyPKvJFaWiMdL1anhXI9mcA8ZVpSZR5IBiqRcGcJGAPS+gR
-	 iDi400+JDF6ptwiJYyRIs7iak8pGJwrmnXCZbPEGs2UMjvlVUc3galGBL60hC/2vaI+BC
-	 AkXGjny9jm/vMklKfzsKbzDvUJCQlrPg4HJRAe6TH+/go5/Kpla1jVeF/ObxcpB7oPBXa
-	 eo4AIUE3zvh3Zdch4ZoHf6UDapLhbmJRMG52b0jzoO5SAknCgnusTEBrAmq1FNcsXNmgN
-	 /6ot99VsZHymssXpWXR8tfyA8OQbjCyejK4S58ytn6e5qtdr7MLYegP9b+jZ9Fkv4ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590061;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WGBf2lNZgKG3gZTQTUQtRf6jOK0xRoASo+WPeNY2lgQ=;
+	b=nooAI1cugfUZFdcJb041puCib8BHcy6Iqq/vV8DdPygM8+3ZrrkMO763GqvllZI6RH97
+	 hN3ykn3gxT6fdZMM1XBY5WjlfFxdsbudmV9fjSQ5/p0rpKKaCLN/as+U0dwZjkaLahQ42
+	 Hxh0tYPXtrZ/X8gBANOoPUSDgjOTbaILh4zjvTID/2F+lNiCEV29bcZ+r1Wut4Zd1okNU
+	 BDM/dUyMgTb6XXOHIvJ3TUWAYiX19ufzF/IQCSPK7xjjNujVSvsv4T83JyT3gCo5UdVsn
+	 XTR5wqchn1G6jMW3AoCIPHG44n9kMKtcUdYHJHfVxasCNLyaimi06bM4pCFSObOYG4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT0of5XV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpCgeS2o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76721606A32D;
-	Fri, 18 Dec 2026 10:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CC6606A32D;
+	Fri, 18 Dec 2026 10:34:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT0of5XV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A371F000D9;
-	Fri, 18 Dec 2026 10:32:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpCgeS2o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB93C1F000D9;
+	Fri, 18 Dec 2026 10:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589963;
-	bh=M+iuT/84FbldFGfNHW2IfcfS0QZu0wjKrgV4zb6lqtM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HT0of5XVZuE5Tjw6zXAJ7NnL8mVhcitHYF4PQtApguf8q/Uj+scNzy/BzOvYiL0sx
-	 d18f8/NrHn3cJFhKclMmUcoHFtV/gQ4NIUs/K+QPkoPyB8Au0UPeku4IXYGaEsrLt3
-	 sSyAiPCUiP4e8hrUTmrIixH7nw2e9M0b9ujurjBAbZwWU9pT4xttn4W1cjia/QE4rc
-	 vy9RDTuBiStOl3dHkHbg8Qlhu+MU+aVLD/HGnpvVVdJ9ifxLUt5BKk+G0+Q8J+APer
-	 xjsvxpdj9HZXeU2qoXr6pVQcI3TKrbc69m37TyRWXxnjteuu+eqFxIpqrRZlpzJpRr
-	 ab5K+i+sxhGig==
-Date: Fri, 18 Dec 2026 11:32:39 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ze Huang <huang.ze@linux.dev>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Ze Huang <18771902331@163.com>, Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Xukai Wang <kingxukai@zohomail.com>, 
-	Troy Mitchell <TroyMitchell988@gmail.com>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
- APB clock
-Message-ID: <20261218-pastoral-finch-of-correction-722d2e@quoll>
-References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
- <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
+	s=k20260515; t=1797590061;
+	bh=WGBf2lNZgKG3gZTQTUQtRf6jOK0xRoASo+WPeNY2lgQ=;
+	h=From:To:Cc:Subject:Date;
+	b=bpCgeS2oqvsiCOrThwDvEUCxOnQ7kEJ9gSQGyqN58RlkFATNOAC8ES0aF1tP74x3V
+	 rq8uRTU1eCdnn/HbEXTomk1dyZk8Zvst4bgtoWxVaLCSgPDXbpTRoQi1M+ewYGcKY7
+	 q6o4f+WrAIfagjevFvkyXVJBRY5Ry1M7G+z3rNUtDWdF+tLFFuGnDEMIGzt4NhK0sX
+	 7eIwhjrB2NnyO5uFkozZGVAn1zb8ArGGOGf9Kjv0eePenkCf3Eu+7l/DIr7imWxjQQ
+	 3NuBjbrNLccHC4wkiNRI+pii+HZbkmA7lMUTTSB+Mnl0XQ6vG1T8M9JcOp9iRmvNMq
+	 gAsdRCRf5NlUw==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND] math-emu: fix wrong word index in _FP_FRAC_CLZ_4
+Date: Fri, 18 Dec 2026 11:34:16 +0100
+Message-ID: <20261218103416.32068-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,22 +59,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 12:59:48AM +0800, Ze Huang wrote:
-> The K230 IOMUX registers cannot be accessed with the APB clock gated.
-> Require the clock in the binding so DTs describe the hardware
-> dependency.
+_FP_FRAC_CLZ_4 picks a word by testing X##_f[3], X##_f[2] and X##_f[1]
+in turn and counts the leading zeros of the first non-zero one. The
+X##_f[1] branch passes X##_f[2] to __FP_CLZ, a word already known to be
+zero, so the result is 3 * _FP_W_TYPE_SIZE - 1 whatever X##_f[1] holds.
 
-So how did it ever work if it cannot be accessed?
+Normalizing a quad then shifts by up to a word too much whenever the
+leading set bit falls in word 1. sparc traps every quad operation to
+do_mathemu(), so hex floats parsed by strtod() and scanf() in ordinary
+user code come back wrong.
 
-> 
-> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 SoC")
+With this, the affected float-parse tests pass on a SPARCstation 20.
+The wrong index has been there since 2.1.97.
 
-Describe observable bug - device was never working?
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+RESEND: no reply to the original posting [1] on 2026-09-27 or to a
+ping on 2026-11-02. include/math-emu has no MAINTAINERS entry, so
+this goes To: Arnd this time.
 
-Best regards,
-Krzysztof
+[1] https://lore.kernel.org/all/20260927005630.8202-1-kaloz@kernel.org/
+
+- _FP_FRAC_CLZ_4 is the generic 4-word helper in include/math-emu/op-4.h,
+  which is why LKML is on Cc.
+- The checkpatch error "space required after that ','" is the
+  surrounding soft-fp idiom: every neighboring line in op-4.h is
+  written __FP_CLZ(R,X##_f[N]).
+- No Fixes: tag: this has been broken since 2.1.97, before the git
+  history. checkpatch asks for one to go with the stable@ Cc, but
+  there is no commit to name.
+
+ include/math-emu/op-4.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/math-emu/op-4.h b/include/math-emu/op-4.h
+index ba226f8237a6..429c8f5cbf8a 100644
+--- a/include/math-emu/op-4.h
++++ b/include/math-emu/op-4.h
+@@ -170,7 +170,7 @@
+     }					\
+     else if (X##_f[1])			\
+     {					\
+-	__FP_CLZ(R,X##_f[2]);		\
++	__FP_CLZ(R,X##_f[1]);		\
+ 	R += _FP_W_TYPE_SIZE*2;		\
+     }					\
+     else				\
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+-- 
+2.47.3
 
