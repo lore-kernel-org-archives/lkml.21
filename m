@@ -1,136 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797598759;
-	b=LSSsm4WZBBBJ6kkSUPKw1l38tpHn52aqhxTLwjRD1pA7Z8Zp4yr3fX0GthLJ6vmyydMB
-	 ePPHzPlZVEJ+aJymiH5+2IPfAhL46AodQCbf2x4uFrlXeE7A2p0vVPUHMZmaKMoE78N05
-	 ELv5YQh+6I6INMcBK9YEOyXJLDio3xY8RNVIEcCDMXdBPjsvvVH0Oc7XBJT9Ag9yOWSnr
-	 80yJVsPD7FeM9BoIS48Cz9grDNyryrcUdxXshaB9g+MjANzhOPG+WAgLknpo/IyPpVqXk
-	 RNUsvbtQACwVyWhI2RhrgSeXrpnI0gf48R52QmPg6P+swUzi6oEUAvTYRgtfTCAi0CA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598759;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=F5wGk54DGrMn4mzxrKYmiYjlL86ZWw1Rki7H6jbwBmg=;
-	b=3D3FSpmeNg6LKuIf0GSdJJDBlv6mXqA3JHJLSOa+SoQ0W4EOL7Nmjgc2DoiCYiGnHGtW
-	 p3zpZaFcM0LMu15WST1qOyfe8a9nYJctNPgXE6QueeVDwMCai76zkimIpg2QtxM5kEhDO
-	 XAQm4yaVvsv3sstl+p/c4JD7pRTO4V1mY3UMqMQFf+prriqPszuIYburbd3XCSOYAFPCn
-	 7/ciNEA2IripYu0NWIJVZfvol6tcXBdEXx7fZ6ncYXFg769PwOLXfKMV2zhuQYAE2DFTM
-	 RisAdcCq3X9NAhZpbuEr+a5llXN1hrm6mZGs81w9ZQ4UygDsWUlGfMn21ykWIMbfQGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EKIKmuNZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797598762;
+	b=Ul6tJII1NF7SYWN2URGFLTxUbS/Q5VxyyRdlr9LbCEhJ6Tffszjbe88aeL8Ef058oLzp
+	 fvvtgj9v02oDpWuICYAw2L5hWZSEyGazajg2QkoYnrNchcj3oEgO2mihLwU+o8V0USCyO
+	 ExKWx1MRAic3qf6uvtibdMAG0hsL8e8VzcxFsCccQ8u0lxFm0dMEF0b7ybdS4PU8JLDWP
+	 tzBqeHLOSzPuUv+VNA7NQi+gwaMLLxWfW4PyOx/wc/v0SGdKW76hPPQZw7zIWk3XLtlRA
+	 0ALWP42PuxrxxzCtR3MufFTs4dVJoEPAj4tehCfjpsLQj8zPo2VEYZyHr6LPSg8fn3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598762;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yXGmVMRihYo4gmdvMg6J61+EC+m8PJ59Mn8hDEcg64I=;
+	b=cWJB+///aFeqZqHZR0Ibzm107wxxckvJ1v56ajbe5rijxuCEd/j+mnbxpMBoNZ3fpTRj
+	 yTiEiWiKFRkLZNNHUcLnwz2yhlYt3sA4KclV236y7jrKSCz+yJqYRV02BBo3FRg9IaQn0
+	 2jgnlVChng7PTbyY+xQBZwlaKLfSF8vZCZvBsUgkyepg3fmAe/vuAJzIkNHftLJNV4KaM
+	 mAkkjUydznyogBFAU/ms58rhaHE1eAYTm9vmwN3ix/4rA0kTBsFBI7K59QLu60W+dlB0+
+	 XGNvrV7X/feFPl1CJY7SRTFTBuWK6mLuZcfGTeOdi8OgDJm0pRzVbwblhWoFwAkxScQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAHedl0X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EB0606A6B1
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EB0606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5773B606A6B1;
+	Fri, 18 Dec 2026 12:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EKIKmuNZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797598757; x=1829134757;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=F5wGk54DGrMn4mzxrKYmiYjlL86ZWw1Rki7H6jbwBmg=;
-  b=EKIKmuNZnQeE7Cq6lzHnkUZakiITdazE4lPI3ZqpHIEb9emHCosHTMtX
-   w2Wr9vumBF7FHZS4c4rcIBca7rihX1gGaK1eBanyZHbjNK1Sk8YKPwJ1p
-   GwyTirDGMXhoNy8YYdbr1RmoZAked5Y3lbMZrJJQd60jQgrsvnA9XFWcS
-   Tn7svVEasfTGLO6yZXU+XjW70R3+TJrF+l1UyiFs0Umz8z3HuAoVgjo2E
-   e30Wh0VvvDUSTzWjda1w5wIDUjS4usmZ4lrFkrAwrLM4GFwCb9IWvL1cz
-   ijdxU4lw4Olq2pK/yVzTsOq6nOnju+GRiDE+eHnE+suZzRb8ALqjYURK8
-   Q==;
-X-CSE-ConnectionGUID: 4+FT62S5QMm4IDmoI+uHig==
-X-CSE-MsgGUID: RK28sJjxT1aJqKFG/80Tnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6765899"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6765899"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:59:16 -0800
-X-CSE-ConnectionGUID: Mt5DVRz5Q8i0gsp0igWQRw==
-X-CSE-MsgGUID: 8pKbefAUQY+9fkY5ZQJkSQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18277292"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:59:12 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 04:59:11 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 04:59:11 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.4) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 04:59:10 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qn3CjVfMnQngxE4cWnXlihQstgoX0z7lJZ391ck90pWtLU4ZCw1l080kYAnYTPg8oKpbBPNSAWur2jQxymT8bEuWMdkYVyvXX7EiLU7y0cFg/sehaXG/RlI7x8Ds49CDoLTMSqk2X8FNIA/IVL2of8y/6TASmf1sR7H9lPTRDs+i8+03k0jcuZpzL1QTYFOaPKBr+Og+T3/BJO6XWSf8hmIeJoaKFxnvkae7G2Xpa0PX+7MxzpXBNEXIK01wULym2oqTRo/8zPtc2MnwvC3cGieKaA9Wm8ZguefaGrpbWhf4szId1oKL9GwdbwIwJnThrG1sml86gH7jgTJ4w2e0pw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F5wGk54DGrMn4mzxrKYmiYjlL86ZWw1Rki7H6jbwBmg=;
- b=Baaw478G6ZYFpwrCbiP/v8p9RDYe5aTZt0qpHowOgYW+2r3vzhXPo8sMuEQUsCz7I6y2m1jzVbfYpoBgL4dGyMTazNKN4aQvfguzpdZcfvQxD4xacF5AscFnulJQXn17UtOoW65p+UMe9b48LCJUSOUJwv6wW/GLX960zxPGT1r1EtBL7RFf8rS29rWR7R5txIFktZqjWKwV3Njcyg2vmBt4UczGbtx4s/dLzdN8mBf49HFgPYet2nvYD7GCXM9ycF1SCnBiGXsDxEInxEBdh7R65vSEpYDNxNfP/HAav9iesW1NJJ60FXoCIxYYX4v1laOh5PaVGFhsf7WYA1Ki/Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- DM4PR11MB5245.namprd11.prod.outlook.com (2603:10b6:5:388::20) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.11; Fri, 18 Dec 2026 12:59:07 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 12:59:06 +0000
-Date: Fri, 18 Dec 2026 20:48:11 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Jirka Hladky <jhladky@redhat.com>
-CC: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak
-	<kprateek.nayak@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>, Juri Lelli
-	<juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	<linux-kernel@vger.kernel.org>, Hang Zhengyang
-	<hang.zhengyang1010@gmail.com>, Jemmy Wong <jemmywong512@gmail.com>, "Phil
- Auld" <pauld@redhat.com>
-Subject: Re: [PATCH 0/6] sched/cache: Fixes for Cache-Aware Scheduling scan
- and footprint
-Message-ID: <ayUri49AwRVRLdca@chenyu-dev>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
- <CAE4VaGCDoY8fU74NnPT=Wf-BkA7FiSUA=YRAgS1g_ssweWWLuA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAE4VaGCDoY8fU74NnPT=Wf-BkA7FiSUA=YRAgS1g_ssweWWLuA@mail.gmail.com>
-X-ClientProxiedBy: SI6PR03CA0011.apcprd03.prod.outlook.com
- (2603:1096:4:285::7) To DM4PR11MB6020.namprd11.prod.outlook.com
- (2603:10b6:8:61::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAHedl0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2001F000D9;
+	Fri, 18 Dec 2026 12:59:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598762;
+	bh=yXGmVMRihYo4gmdvMg6J61+EC+m8PJ59Mn8hDEcg64I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=RAHedl0XyKyRk8BmnC14gClZUvuMtkQLNTtuwom9o3XMJoAhFDl6cAhhDstUUyIM5
+	 kMvQv1rAVLrLpH1CMOgdZIKBJ71yVTFzIvBxHWzZCZlS6qgqg/1XPjuhwecl8G5ncl
+	 /H65cKOC7uNwBCaQijj9iQtRVPrCVrvG4nm2SjC1WgVcHN4SF8I5L0y1VNfFHoLOA+
+	 PdhUfO8xHOzzSc/MaRbxnrBHKp69zG6YtaTwpOkErkseKRhK8OmA/o1K6j/ihnN/wm
+	 r71Lr0VUqeeMlHrF0NoZ9WTz05S7vLX7NkoiGalE8i4F0yY7/yUUBJ547WVS9NaTd4
+	 hemGbJf3lpl2A==
+From: Hannes Reinecke <hare@kernel.org>
+Date: Fri, 18 Dec 2026 13:58:38 +0100
+Subject: [PATCH v11 09/11] nvme: parse dhchap keys during option parsing
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,148 +52,699 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|DM4PR11MB5245:EE_
-X-MS-Office365-Filtering-Correlation-Id: 32fbf157-cc5b-41e3-d688-08df5d06b2f5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|261022105027099003|261028144727099003|261026140227099003|261102123227099003|7136999003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: PvzAVXZHJuxMz9r1prgFaAg6OU4XA5tAmb/EIbOYtN3AWqcoiz+5XzNi3Oo2DIgJ+A58zfvhe/b/qiX7yG1E86lPPbYx/hvCPwE7WAjf2aWpOCpxgM2xjXwWJHqFIZW5F/lAFuYw/0sh50TghTTWxGaOzIVMKCrjRyld1zEdlHH8/rgy/FvAzUPo97OnNDAxEGDJ5OsCdm6JCkmTl4nUgyglEjae5RZ31gDmWT+1y1YFdTGUpV9ZOn1/W38QsnGhDoBf3dSQ6QDIwujpTq734FWzBLWxW6IVMs4ehthrN/bx7d7+azIRp4TaicDZg4WRV955JF+cA1BtONxlTIhTNzce//mjCaB+RCnmQu666SkmuQLxnqdiUkPSczmnpV/ymOxPRGnGqwtRV+QvkdBVfUaT/zkN74LJgD21Q4it+8Qf8xju7viEFrdeVGAztepK9HB73ej8C9T/MKPf67Ke3ruTpADnS6aLRxKvz5+ewzUCXJrXr7UYuCSXAQD2rG6biDY4sd90ygLdcRNhJN/JVaQqCCoTsrcQPvLiWH9suNU4JEsEuE794IVzOl2B/dzssPnIlQZ5qrZpdq8SBqxhtnwNc+Yx0DjKemr3mxP/TgWidEBMZyqF9GoVMFzJliqVpnTNt6Y1oAnfV5wnLgLtSCNnP4tLRCEFmlIl8hVMJKE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261102123227099003)(7136999003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q3hxM1RQd001aklYNktpNDhCS0J3MEYyRDVtUDNaMWlaQkoxdjA0RG9IK29p?=
- =?utf-8?B?T0JJR3dzRjh4UHgrV1dSTTV2RnFFaG1iSlE2cEhmMWM1NG5VMzdncW9ramdz?=
- =?utf-8?B?QXNib1c3WUFIczlLejA2VVltVVlSTE93bWZvK05uVWU4RUtkV1Y1ZHRXL2xV?=
- =?utf-8?B?WXYrVEMxcnpab2tZRW9HRGJTMnNoVFlIeWI2ZUFpMUZ3OFd6ejQ1SlRmT3Zi?=
- =?utf-8?B?UzRPOFRyMmlrLytBUHpaVkpWYkQ4am1oUmx4aDhxZEZOTXk4cXBJcTNURmtG?=
- =?utf-8?B?VlRIb0RuWmlkdEdhZlZla0MzN0tNN2tVQlRibmZ3UXJ6V1Vhek1rdEZrRlBM?=
- =?utf-8?B?MTk4ZUZURk5WeUJXSU5pNXdDM3VsRG1VWVB3Nlo1ekFxRmdxVTBJWFV3d29D?=
- =?utf-8?B?TUFNZUJDNXpGZmJqSyszaU5TTmpiK1M2V2NBK0FDVUlJMEpWdC8wZzEyZnNP?=
- =?utf-8?B?QWFydHdGaFhENVBFQVVBbkpCditWNWZJSFRWMGxyL21jU1kzeUxwYkk5cWVK?=
- =?utf-8?B?TGRlRzZZRzZ3T09sZ1dFcHh0K1QzdE5uZ0dnRVVMSDBaZVJyWUkyOHRsSlhD?=
- =?utf-8?B?STJ4R21LUmhKMHVoY2pMeVNEckJ0eTJxTkRhZ1NzRSthbks0WXdlSHBWSUpO?=
- =?utf-8?B?ekxReThvdzRpUjJCQVg0TlF2aUhSYmk1dVNORUZ0Y1d6MGZHdDVSWG15bWdC?=
- =?utf-8?B?dWNnMnBqc0k5Y2ZxZFFFUXc1SXh1ZlRWYUx0eFlYdEpIa2x6VUdyaXc1bGE2?=
- =?utf-8?B?NFJIbGQyTmtobmY3ZWptQTdPeHlwQkFTbkx6bjcvVWJrZktXY2NaUS9jS0tQ?=
- =?utf-8?B?RHJ6aFowUlZ5dWQ5bzNtWGtmVFN0VU1IWlByT0luN2J3VnVNeDBSV1dlenFT?=
- =?utf-8?B?OUwzRG1oZXlRbVZ3L0lWZTgyV1ZZVUJGZ3RlTFp3ZTd5UThmRzVTWk9wTWo2?=
- =?utf-8?B?RitCZUlUWm9TTzRiR1dvcTJQQzlDL1hReEd5S1k2L09IOTJKZnk2cko5ZFlt?=
- =?utf-8?B?K2RBRDduYUQ2NVZCUnpPMVF1eFlVRlk1ZmdZVE9PS1htcFdVVHdCRlNXdU85?=
- =?utf-8?B?RjQzL04xZG1mRmlzRDV5RXJsNC9IcXJKUWNWZ0QyNHA4aEZxK1dndU1nNFRY?=
- =?utf-8?B?UmJqR3pMMVZodmxjcFFFTFd5M3QwcDN1N08vN0FJVHE4bHoxM2dQRW1ieTdP?=
- =?utf-8?B?d2JQcUoveFBGQ0ZFbDJjRllmL1I0U1V3dXk0cWJNeEQybjJaU3J6SjVOY1c3?=
- =?utf-8?B?ajdLS3luOFRIdTFlNDd4NzdVM3dXNTlKanhqbEdwMkhTWUp6VlJ0REMwRTlm?=
- =?utf-8?B?MUNvWE12b1pXUmwwMlcwa0VtZXVEajhsbWZJMUZtM3NDK1BTZDh4c0hBdU4y?=
- =?utf-8?B?LzRkYzlyNGs5K1E4K1YzdG4ydkNWb2ZYNHlqSHZrYnVzYmdvUXdqcVNzUVpy?=
- =?utf-8?B?d0pDdEtvT0pUUm5HLzB4V2R0S04vNGlNMTJzSnN2blhSVHRIdEgyZXNxQjNo?=
- =?utf-8?B?OGIyMFVvRjY3RktCOFNZMmVqTUVsV0p2NkRxSHV0QWdsK1l2Y2dyY0xSbEFm?=
- =?utf-8?B?UVhoaXZxYnNzdXo1UUdXQ1ZMOG52TVNMK3kvdHdJNW9HQlo3OW1NMWNXQnM5?=
- =?utf-8?B?UHYzcll3ZDNzcXFBUnR2bERaMlNZU1ptc1gzWXEwSmNpZkdwd0VGNXg3NTVi?=
- =?utf-8?B?Qk11dEozbGxIK3JFWWlYS0tGNXZuOG8wTnpaVTVTblZiSzVWK3Z5VnhRTlg4?=
- =?utf-8?B?b3ZIWjh2dXAxUWYzeUppc2Z6VWpTUHBpVjlMOWtzTE1vZmViQWtuL29aMlBo?=
- =?utf-8?B?bE5PckdGWmE0V1dxUTNLbVJGdkFMZStaVTRjc1MxOUVBd0tmY2xEVDJ4TGY2?=
- =?utf-8?B?R1dVZlVQTEtqRmFsemhXbVUvTHlCU09iaWlvTGU2aWY5cktzaUh5Z1NBMklL?=
- =?utf-8?B?SE9kVGtuSHdZUTIzd0wvZ20zOUFmb21nTjB3M3k4cXl1N1hQRFZIUkxPZ0hF?=
- =?utf-8?B?WmttaDdCbEkyc21OczVFRWpzZWlVc0hqN1hlTzd3aUlBMUFXSnl4REtFNnlG?=
- =?utf-8?B?a0ZSZ1BpZjZHZk1TN3E0T2ZCRjQrd2xaZUFCUHpCRGJRVFVNdGZteDVtTzRm?=
- =?utf-8?B?eGs3eXNwQTIwYkhZendBaDBQejEvVkIxbnRocjZZakYxMU9wU2Jpdi92bGh5?=
- =?utf-8?B?UjNicU8wd0dQTktpdE9iZm1FcS9qV3VhVlhlaFhWZ2JCOWVoS1IyQVZiOWR0?=
- =?utf-8?B?MktWTWRwRUhwRmNhS0dlamc4L2dodkgydDRDZXFCL3ZIdGYxb2dlU0kzR0xh?=
- =?utf-8?B?RGVQY3k1QzFyYndxL1Y2Mmpna3o3YjRCeHJ1ZEV6Mmx4RkVNV0JjUT09?=
-X-Exchange-RoutingPolicyChecked: dXqDXXjJMwfRslI2Yz061eqWvK1CEW0pmi0yc0cQEfsgMDwGY3f0AcRfr9uomeR4to17vJsGzkKLcndBtQ2D4xRqxQhYpXlOtBDGAPQwo0jGEvYcvQujn0CBc0I/Zrllnqh2YWEmWh+YesbJLIVELAdGDZrcsPkY96Igys0Y+Ukd9B7O1zVFEmEIrXiHrT7wN3r1CwuhwYcDoJqLjR/5dcOWjhfuFJVp4Az/pMXdzKtUxDEf8YeuV3RuU5rjjnKHpn/d7PqVlZfC69u6tphSJ1/IHcRRo1qH5boK6MsEPIwLKYGkfimbvVtFQN9O5Jtam69zAlF4yIjNGjFbmWTjcA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32fbf157-cc5b-41e3-d688-08df5d06b2f5
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:59:06.7832
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NeSlXralkHu4BhQh6xoyo5NatTyIag0syfVSvZ/3RNgBMYhZWLOo87E7sucvgXbYn9QlMIZ9xmaxZzcfEmKeDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB5245
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-dhchap-keyring-v4-v11-9-4f55c49de35a@kernel.org>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
+ Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797598718; l=20708;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=J2XkCFA+UnqaDwfDp4HCPE5NoAZAfAIOoKMvVwK9E20=;
+ b=NebOUSMSOYaQoJSaCXSu3+smwLWE4I5xzJfQH0bbdkwmpYVC1Tps+UzZEDK2T3ZtLEqlRNDau
+ mzq3ueN5yrqDDqYHnW+i9heyouCt3kqKQqfijg+ihrfq8RbH3i46Tre
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-On Fri, Dec 18, 2026 at 04:03:16AM +0100, Jirka Hladky wrote:
-> Hi Chen Yu,
-> 
-> On Fri, Dec 11, 2026 at 6:18 PM Chen Yu <yu.c.chen@intel.com> wrote:
-> >
-> > This patch set is a series of fixes for the recently reported issue
-> > with Cache-Aware Scheduling. It includes one active-thread calculation
-> > fix and two memory-footprint fixes.
-> >
-> > 1. Fix the scan of active threads in task_cache_work() (patch 1).
-> >
-> >    This fix greatly reduces the run-to-run variance when the number of
-> >    threads equals the number of CPUs in a LLC. Tested on an Intel server
-> >    with multiple LLCs, hackbench -g 1 --threads --pipe -s 100 -f 20, run
-> >    time normalized to the mean of the patched runs(the CoV has been
-> >    reduced a lot):
-> >
-> >                   before                    after
-> >      long run     0.96x - 9.35x (CoV 70%)   0.98x - 1.03x (CoV 3%)
-> >      short run    1.00x - 1.54x (CoV 16%)   0.95x - 1.03x (CoV 3%)
-> >
-> > 2. Fix the footprint missing on exec reported by Jemmy Wong (patch 4).
-> >
-> > 3. Fix the footprint calculation issue reported by Jirka Hladky when
-> >    running the NAS workload (patch 5 and patch 6).
-> >
-> > Patch 2 and patch 3 prepare the footprint for these fixes and for the
-> > prctl-based Cache-Aware Scheduling: the footprint shared by all threads
-> > of the process is made atomic, and it is written once per NUMA
-> > placement to keep the contention low. Although the footprint becomes atomic,
-> > it is not written often. A task updates it from task_numa_placement() only
-> > after the NUMA scanner has finished a full sweep of the VMAs, so the write
-> > rate is bounded by both the NUMA balancing scan interval and the sweep time.
-> > Hackbench/redis tests on Intel servers with 4 LLCs per NUMA node show no
-> > noticeable difference with/without atomic patch applied.
-> >
-> > The patch series is applied on top of sched/core, based on commit
-> > 5be296f11133 ("sched/numa: Only pick a fair task as a swap partner").
-> >
-> > Thanks in advance for any comments, reviews, and testing of these patches.
-> >
-> > Chen Yu (2):
-> >   sched/cache: Make the cache group footprint atomic
-> >   sched/cache: Update the cache group footprint once per NUMA placement
-> >
-> > Hang Zhengyang (1):
-> >   sched/cache: Update nr_running_avg before testing it in
-> >     task_cache_work()
-> >
-> > Jemmy Wong (1):
-> >   sched/cache: Remove the task's footprint from the old group on exec
-> >
-> > Tim Chen (2):
-> >   sched/cache: Account hint faults to the footprint as they arrive
-> >   sched/cache: Use the RSS as the footprint floor until the second NUMA
-> >     sweep
-> >
-> >  include/linux/sched.h |  16 ++-
-> >  kernel/sched/fair.c   | 252 ++++++++++++++++++++++++++++++++----------
-> >  2 files changed, 210 insertions(+), 58 deletions(-)
-> >
-> >
-> > base-commit: 5be296f11133622dccca142e3261bffe19db1603
-> > --
-> > 2.25.1
-> >
-> >
-> 
-> Tested on four x86 hosts (Xeon 8558 2S, Xeon 6740P 2S, Xeon 6960E+ 2S
-> with Clearwater Forest E-cores, EPYC 9754 1S), comparing 7.4-rc6
-> based kernels with and without the series, CAS on vs off on the same
-> boot, 8 runs each. The NAS MG class C regressions with CAS on (up to
-> 67% slower without the series) are gone on all four hosts. MG class D
-> with 16 threads improves clearly; whether a small residual remains is
-> not settled yet. Also tested on a POWER9 IC922 as a RHEL 9 backport
-> together with Shrikanth's cacheinfo series. Details are in the 6/6
-> thread.
-> 
-> Tested-by: Jirka Hladky <jhladky@redhat.com>
->
+We really should parse the dhchap keys during option parsing to avoid
+having to pass around the plain dhchap secret. During options parsing
+we will create a 'dhchap' key with a random UUID as description, and
+store a reference to the key in the 'opts' structure.
+This simplifies key handling as we don't need to pass around the
+secret itself, but rather validate the key before accessing the
+key data.
+This patch also creates two new sysfs attributes 'kxchap_host_key' and
+'kxchap_ctrl_key' (to reflect the name change with NVMe Base spec 2.4),
+which will display the key serial of the respective keys.
 
-Thanks very much for the test.
+Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+Tested-by: Martin Belanger <martin.belanger@dell.com>
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+---
+ Documentation/ABI/stable/sysfs-nvme |  22 ++++-
+ drivers/nvme/host/auth.c            | 112 +++++++++++++---------
+ drivers/nvme/host/fabrics.c         |  75 ++++++++++-----
+ drivers/nvme/host/fabrics.h         |   8 +-
+ drivers/nvme/host/sysfs.c           | 184 +++++++++++++++++++++++++-----------
+ 5 files changed, 269 insertions(+), 132 deletions(-)
 
-Chenyu 
+diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
+index 1826df9161d24db41287811df30c65ee6ed550ce..eb1cf2acf72f92ec65ada40ecea0fad0bc8b76a5 100644
+--- a/Documentation/ABI/stable/sysfs-nvme
++++ b/Documentation/ABI/stable/sysfs-nvme
+@@ -172,7 +172,8 @@ KernelVersion:	6.0
+ Contact:	Hannes Reinecke <hare@suse.de>
+ Description:
+ 		dhchap_secret: Shows or sets the host DH-HMAC-CHAP secret
+-		for this controller. Reading returns "none" if not set.
++		for this controller. Reading returns "none" if not set
++		or an error if the key holding the secret is invalid.
+ 		Writing must use the "DHHC-1:" key format and triggers
+ 		re-authentication.
+ 
+@@ -183,6 +184,25 @@ Description:
+ 		Only available when CONFIG_NVME_HOST_AUTH is enabled and
+ 		for fabrics controllers.
+ 
++What:		/sys/class/nvme/nvmeX/kxchap_host_key
++What:		/sys/class/nvme/nvmeX/kxchap_ctrl_key
++Date:		December 2026
++KernelVersion:	7.4
++Contact:	Hannes Reinecke <hare@suse.de>
++Description:
++		kxchap_host_key: Shows the key serial (in hexadecimal format)
++		of the key containing the DH-HMAC-CHAP secret for this controller.
++		Reading returns an empty string if not set or an error code
++		if the key is invalid.
++
++		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
++		of the key containing
++		the DH-HMAC-CHAP controller secret for bidirectional authentication.
++		Same format as dhchap_key.
++
++		Only available when CONFIG_NVME_HOST_AUTH is enabled and
++		for fabrics controllers.
++
+ What:		/sys/class/nvme/nvmeX/tls_key
+ Date:		August 2023
+ KernelVersion:	6.7
+diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+index a5e4c08dd1a2c02ff26f2ffef2da8c7b344e6572..ba1408d951a13a38d5262009de7864c2d36c426e 100644
+--- a/drivers/nvme/host/auth.c
++++ b/drivers/nvme/host/auth.c
+@@ -940,11 +940,6 @@ int nvme_auth_negotiate(struct nvme_ctrl *ctrl, int qid)
+ 		return -ENOKEY;
+ 	}
+ 
+-	if (ctrl->opts->dhchap_ctrl_secret && !ctrl->ctrl_key) {
+-		dev_warn(ctrl->device, "qid %d: invalid ctrl key\n", qid);
+-		return -ENOKEY;
+-	}
+-
+ 	chap = &ctrl->dhchap_ctxs[qid];
+ 	cancel_work_sync(&chap->auth_work);
+ 	queue_work(nvme_auth_wq, &chap->auth_work);
+@@ -1029,42 +1024,88 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
+ 	}
+ }
+ 
++static void nvme_auth_clear_key(struct nvme_ctrl *ctrl, bool is_ctrl)
++{
++	struct key *key;
++
++	if (is_ctrl) {
++		key = ctrl->ctrl_key;
++		ctrl->ctrl_key = NULL;
++	} else {
++		key = ctrl->host_key;
++		ctrl->host_key = NULL;
++	}
++	if (key) {
++		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
++			__func__, is_ctrl ? " ctrl" : " host",
++			key_serial(key));
++		key_put(key);
++	}
++}
++
++#define nvme_auth_clear_host_key(c) nvme_auth_clear_key(c, false)
++#define nvme_auth_clear_ctrl_key(c) nvme_auth_clear_key(c, true)
++
+ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+ {
+ 	struct nvme_dhchap_queue_context *chap;
+-	const char *secret;
+-	size_t secret_len;
++	struct key *host_key, *ctrl_key = NULL;
+ 	int i, ret;
+ 
+ 	mutex_init(&ctrl->dhchap_auth_mutex);
+ 	INIT_WORK(&ctrl->dhchap_auth_work, nvme_ctrl_auth_work);
+ 	if (!ctrl->opts)
+ 		return 0;
+-	secret = ctrl->opts->dhchap_secret;
+-	secret_len = secret ? strlen(secret) : 0;
+-	if (secret_len) {
+-		ctrl->host_key = nvme_auth_extract_key(secret, secret_len);
+-		if (IS_ERR(ctrl->host_key)) {
+-			ret = PTR_ERR(ctrl->host_key);
+-			ctrl->host_key = NULL;
++	if (!ctrl->opts->dhchap_key) {
++		nvme_auth_clear_host_key(ctrl);
++		nvme_auth_clear_ctrl_key(ctrl);
++		return 0;
++	}
++
++	host_key = key_get(ctrl->opts->dhchap_key);
++	down_read(&host_key->sem);
++	ret = nvme_dhchap_validate_key(host_key);
++	up_read(&host_key->sem);
++	if (ret) {
++		key_put(host_key);
++		pr_warn("dhchap host key %08x invalid\n",
++			key_serial(ctrl->opts->dhchap_key));
++		return ret;
++	}
++
++	if (ctrl->opts->dhchap_ctrl_key) {
++		ctrl_key = key_get(ctrl->opts->dhchap_ctrl_key);
++		down_read(&ctrl_key->sem);
++		ret = nvme_dhchap_validate_key(ctrl_key);
++		up_read(&ctrl_key->sem);
++		if (ret) {
++			key_put(ctrl_key);
++			key_put(host_key);
++			pr_warn("dhchap ctrl key %08x invalid\n",
++				key_serial(ctrl->opts->dhchap_ctrl_key));
+ 			return ret;
+ 		}
+ 	}
+-	secret = ctrl->opts->dhchap_ctrl_secret;
+-	secret_len = secret ? strlen(secret) : 0;
+-	if (ctrl->host_key && secret_len) {
+-		ctrl->ctrl_key = nvme_auth_extract_key(secret, secret_len);
+-		if (IS_ERR(ctrl->ctrl_key)) {
+-			ret = PTR_ERR(ctrl->ctrl_key);
+-			ctrl->ctrl_key = NULL;
+-			goto err_free_dhchap_secret;
+-		}
++
++	pr_debug("%s: using dhchap host key %08x\n",
++	       __func__, key_serial(host_key));
++	if (ctrl->host_key)
++		nvme_auth_clear_host_key(ctrl);
++	ctrl->host_key = host_key;
++
++	if (ctrl->ctrl_key)
++		nvme_auth_clear_ctrl_key(ctrl);
++	if (ctrl_key) {
++		pr_debug("%s: using dhchap ctrl key %08x\n",
++			 __func__, key_serial(ctrl_key));
++		ctrl->ctrl_key = ctrl_key;
+ 	}
+ 
+ 	ctrl->dhchap_ctxs = kvzalloc_objs(*chap, ctrl_max_dhchaps(ctrl));
+ 	if (!ctrl->dhchap_ctxs) {
+-		ret = -ENOMEM;
+-		goto err_free_dhchap_ctrl_secret;
++		nvme_auth_clear_ctrl_key(ctrl);
++		nvme_auth_clear_host_key(ctrl);
++		return -ENOMEM;
+ 	}
+ 
+ 	for (i = 0; i < ctrl_max_dhchaps(ctrl); i++) {
+@@ -1076,17 +1117,6 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
+ 	}
+ 
+ 	return 0;
+-err_free_dhchap_ctrl_secret:
+-	if (ctrl->ctrl_key) {
+-		key_put(ctrl->ctrl_key);
+-		ctrl->ctrl_key = NULL;
+-	}
+-err_free_dhchap_secret:
+-	if (ctrl->host_key) {
+-		key_put(ctrl->host_key);
+-		ctrl->host_key = NULL;
+-	}
+-	return ret;
+ }
+ EXPORT_SYMBOL_GPL(nvme_auth_init_ctrl);
+ 
+@@ -1105,14 +1135,8 @@ void nvme_auth_free(struct nvme_ctrl *ctrl)
+ 			nvme_auth_free_dhchap(&ctrl->dhchap_ctxs[i]);
+ 		kvfree(ctrl->dhchap_ctxs);
+ 	}
+-	if (ctrl->host_key) {
+-		key_put(ctrl->host_key);
+-		ctrl->host_key = NULL;
+-	}
+-	if (ctrl->ctrl_key) {
+-		key_put(ctrl->ctrl_key);
+-		ctrl->ctrl_key = NULL;
+-	}
++	nvme_auth_clear_host_key(ctrl);
++	nvme_auth_clear_ctrl_key(ctrl);
+ }
+ EXPORT_SYMBOL_GPL(nvme_auth_free);
+ 
+diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+index 54c52043663d346e112c582f329dd7d221f86fe2..e14c6b828fac316dc7342a3738a961ae3aa1b725 100644
+--- a/drivers/nvme/host/fabrics.c
++++ b/drivers/nvme/host/fabrics.c
+@@ -12,7 +12,9 @@
+ #include <linux/seq_file.h>
+ #include "nvme.h"
+ #include "fabrics.h"
++#include <linux/nvme-auth.h>
+ #include <linux/nvme-keyring.h>
++#include <linux/key-type.h>
+ 
+ static DECLARE_RWSEM(nvmf_transports_rwsem);
+ static LIST_HEAD_GUARDED(nvmf_transports, nvmf_transports_rwsem);
+@@ -752,6 +754,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ {
+ 	substring_t args[MAX_OPT_ARGS];
+ 	char *options, *o, *p;
++	char *host_secret = NULL, *ctrl_secret = NULL;
+ 	int token, ret = 0;
+ 	size_t nqnlen  = 0;
+ 	int ctrl_loss_tmo = NVMF_DEF_CTRL_LOSS_TMO, key_id;
+@@ -773,6 +776,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 	opts->tls_key = NULL;
+ 	opts->keyring = NULL;
+ 	opts->concat = false;
++	opts->dhchap_key = NULL;
++	opts->dhchap_ctrl_key = NULL;
+ 
+ 	options = o = kstrdup(buf, GFP_KERNEL);
+ 	if (!options)
+@@ -1055,14 +1060,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 				ret = -ENOMEM;
+ 				goto out;
+ 			}
+-			if (strlen(p) < 11 || strncmp(p, "DHHC-1:", 7)) {
+-				pr_err("Invalid DH-CHAP secret %s\n", p);
+-				kfree_sensitive(p);
+-				ret = -EINVAL;
+-				goto out;
+-			}
+-			kfree_sensitive(opts->dhchap_secret);
+-			opts->dhchap_secret = p;
++			kfree_sensitive(host_secret);
++			host_secret = p;
+ 			break;
+ 		case NVMF_OPT_DHCHAP_CTRL_SECRET:
+ 			p = match_strdup(args);
+@@ -1070,14 +1069,8 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 				ret = -ENOMEM;
+ 				goto out;
+ 			}
+-			if (strlen(p) < 11 || strncmp(p, "DHHC-1:", 7)) {
+-				pr_err("Invalid DH-CHAP secret %s\n", p);
+-				kfree_sensitive(p);
+-				ret = -EINVAL;
+-				goto out;
+-			}
+-			kfree_sensitive(opts->dhchap_ctrl_secret);
+-			opts->dhchap_ctrl_secret = p;
++			kfree_sensitive(ctrl_secret);
++			ctrl_secret = p;
+ 			break;
+ 		case NVMF_OPT_TLS:
+ 			if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
+@@ -1121,6 +1114,41 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 			pr_warn("failfast tmo (%d) larger than controller loss tmo (%d)\n",
+ 				opts->fast_io_fail_tmo, ctrl_loss_tmo);
+ 	}
++
++	opts->host = nvmf_host_add(hostnqn, &hostid);
++	if (IS_ERR(opts->host)) {
++		ret = PTR_ERR(opts->host);
++		opts->host = NULL;
++		goto out;
++	}
++
++	if (host_secret) {
++#ifdef CONFIG_NVME_HOST_AUTH
++		key = nvme_dhchap_psk_create(host_secret, strlen(host_secret));
++		if (IS_ERR(key)) {
++			ret = PTR_ERR(key);
++			goto out;
++		}
++		pr_debug("using dhchap host key %08x\n", key_serial(key));
++		opts->dhchap_key = key;
++#endif
++	}
++	if (ctrl_secret) {
++#ifdef CONFIG_NVME_HOST_AUTH
++		if (!opts->dhchap_key) {
++			ret = -EINVAL;
++			goto out;
++		}
++		key = nvme_dhchap_psk_create(ctrl_secret, strlen(ctrl_secret));
++		if (IS_ERR(key)) {
++			ret = PTR_ERR(key);
++			goto out;
++		}
++		pr_debug("using dhchap ctrl key %08x\n", key_serial(key));
++		opts->dhchap_ctrl_key = key;
++#endif
++	}
++
+ 	if (opts->concat) {
+ 		if (opts->tls) {
+ 			pr_err("Secure concatenation over TLS is not supported\n");
+@@ -1132,21 +1160,16 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+ 			ret = -EINVAL;
+ 			goto out;
+ 		}
+-		if (!opts->dhchap_secret) {
++		if (!opts->dhchap_key) {
+ 			pr_err("Need to enable DH-CHAP for secure concatenation\n");
+ 			ret = -EINVAL;
+ 			goto out;
+ 		}
+ 	}
+ 
+-	opts->host = nvmf_host_add(hostnqn, &hostid);
+-	if (IS_ERR(opts->host)) {
+-		ret = PTR_ERR(opts->host);
+-		opts->host = NULL;
+-		goto out;
+-	}
+-
+ out:
++	kfree_sensitive(ctrl_secret);
++	kfree_sensitive(host_secret);
+ 	kfree(options);
+ 	return ret;
+ }
+@@ -1331,6 +1354,8 @@ static int nvmf_check_allowed_opts(struct nvmf_ctrl_options *opts,
+ void nvmf_free_options(struct nvmf_ctrl_options *opts)
+ {
+ 	nvmf_host_put(opts->host);
++	key_put(opts->dhchap_key);
++	key_put(opts->dhchap_ctrl_key);
+ 	key_put(opts->keyring);
+ 	key_put(opts->tls_key);
+ 	kfree(opts->transport);
+@@ -1339,8 +1364,6 @@ void nvmf_free_options(struct nvmf_ctrl_options *opts)
+ 	kfree(opts->subsysnqn);
+ 	kfree(opts->host_traddr);
+ 	kfree(opts->host_iface);
+-	kfree_sensitive(opts->dhchap_secret);
+-	kfree_sensitive(opts->dhchap_ctrl_secret);
+ 	kfree(opts);
+ }
+ EXPORT_SYMBOL_GPL(nvmf_free_options);
+diff --git a/drivers/nvme/host/fabrics.h b/drivers/nvme/host/fabrics.h
+index caf5503d0833296aa03c028c0199cf92cc409edc..786f1b4819f076ac1f133070523be1780ec4d8b7 100644
+--- a/drivers/nvme/host/fabrics.h
++++ b/drivers/nvme/host/fabrics.h
+@@ -96,8 +96,8 @@ enum {
+  * @discovery_nqn: indicates if the subsysnqn is the well-known discovery NQN.
+  * @kato:	Keep-alive timeout.
+  * @host:	Virtual NVMe host, contains the NQN and Host ID.
+- * @dhchap_secret: DH-HMAC-CHAP secret
+- * @dhchap_ctrl_secret: DH-HMAC-CHAP controller secret for bi-directional
++ * @dhchap_key: DH-HMAC-CHAP pre-shared key
++ * @dhchap_ctrl_key: DH-HMAC-CHAP controller pre-shared key for bi-directional
+  *              authentication
+  * @keyring:    Keyring to use for key lookups
+  * @tls_key:    TLS key for encrypted connections (TCP)
+@@ -127,8 +127,8 @@ struct nvmf_ctrl_options {
+ 	bool			duplicate_connect;
+ 	unsigned int		kato;
+ 	struct nvmf_host	*host;
+-	char			*dhchap_secret;
+-	char			*dhchap_ctrl_secret;
++	struct key		*dhchap_key;
++	struct key		*dhchap_ctrl_key;
+ 	struct key		*keyring;
+ 	struct key		*tls_key;
+ 	bool			tls;
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 3239d402a443f30b129633a31ae9dc100a3c0f58..313ddce5531545c0b9053a7816f66faf6a7f9a75 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -6,6 +6,8 @@
+  */
+ 
+ #include <linux/nvme-auth.h>
++#include <linux/nvme-keyring.h>
++#include <linux/key-type.h>
+ #include <linux/blkdev.h>
+ 
+ #include "nvme.h"
+@@ -818,54 +820,63 @@ static ssize_t dhchap_secret_show(struct device *dev,
+ 		struct device_attribute *attr, char *buf)
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+-	struct nvmf_ctrl_options *opts = ctrl->opts;
++	struct key *key;
++	ssize_t count, ret;
+ 
+-	if (!opts->dhchap_secret)
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	key = ctrl->host_key;
++	if (!key) {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
++	}
++
++	down_read(&key->sem);
++	ret = nvme_dhchap_validate_key(key);
++	if (!ret) {
++		count = key->type->read(key, buf, PAGE_SIZE);
++		if (count > 0) {
++			buf[count] = '\n';
++			count++;
++		}
++	}
++	up_read(&key->sem);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	return ret < 0 ? ret : count;
+ }
+ 
+ static ssize_t dhchap_secret_store(struct device *dev,
+ 		struct device_attribute *attr, const char *buf, size_t count)
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+-	struct nvmf_ctrl_options *opts = ctrl->opts;
+-	struct key *host_key = NULL;
++	struct key *key, *old_key;
+ 	char *dhchap_secret;
++	size_t len;
+ 
+-	if (!ctrl->opts->dhchap_secret)
+-		return -EINVAL;
+-	if (count < 7)
++	if (!ctrl->opts->dhchap_key || !count)
+ 		return -EINVAL;
+ 
+-	dhchap_secret = kzalloc(count + 1, GFP_KERNEL);
++	len = strcspn(buf, "\n");
++	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
+ 	if (!dhchap_secret)
+ 		return -ENOMEM;
+-	memcpy(dhchap_secret, buf, count);
+-	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
+-		struct key *key;
+-
+-		key = nvme_auth_extract_key(dhchap_secret, count);
+-		if (IS_ERR(key)) {
+-			kfree_sensitive(dhchap_secret);
+-			return PTR_ERR(key);
+-		}
+-		kfree_sensitive(dhchap_secret);
+-		nvme_auth_stop(ctrl);
+-		host_key = ctrl->host_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+-		ctrl->host_key = key;
+-		mutex_unlock(&ctrl->dhchap_auth_mutex);
+-	} else {
++	memcpy(dhchap_secret, buf, len);
++	key = nvme_dhchap_psk_create(dhchap_secret, len);
++	if (IS_ERR(key)) {
+ 		kfree_sensitive(dhchap_secret);
+-		nvme_auth_stop(ctrl);
++		return PTR_ERR(key);
+ 	}
++	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	old_key = ctrl->host_key;
++	ctrl->host_key = key;
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	kfree_sensitive(dhchap_secret);
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+ 	flush_work(&ctrl->dhchap_auth_work);
+ 
+-	key_put(host_key);
++	key_put(old_key);
+ 	return count;
+ }
+ 
+@@ -875,60 +886,113 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
+ 		struct device_attribute *attr, char *buf)
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+-	struct nvmf_ctrl_options *opts = ctrl->opts;
++	struct key *key;
++	ssize_t count, ret;
+ 
+-	if (!opts->dhchap_ctrl_secret)
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	key = ctrl->ctrl_key;
++	if (!key) {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
+ 		return sysfs_emit(buf, "none\n");
+-	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
++	}
++	down_read(&key->sem);
++	ret = nvme_dhchap_validate_key(key);
++	if (!ret) {
++		count = key->type->read(key, buf, PAGE_SIZE);
++		if (count > 0) {
++			buf[count] = '\n';
++			count++;
++		}
++	}
++	up_read(&key->sem);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	return ret < 0 ? ret : count;
+ }
+ 
+ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+ 		struct device_attribute *attr, const char *buf, size_t count)
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
+-	struct nvmf_ctrl_options *opts = ctrl->opts;
+-	struct key *ctrl_key = NULL;
++	struct key *key, *old_key;
+ 	char *dhchap_secret;
++	size_t len;
+ 
+-	if (!ctrl->opts->dhchap_ctrl_secret)
+-		return -EINVAL;
+-	if (count < 7)
+-		return -EINVAL;
+-	if (memcmp(buf, "DHHC-1:", 7))
++	if (!ctrl->opts->dhchap_ctrl_key || !count)
+ 		return -EINVAL;
+ 
+-	dhchap_secret = kzalloc(count + 1, GFP_KERNEL);
++	len = strcspn(buf, "\n");
++	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
+ 	if (!dhchap_secret)
+ 		return -ENOMEM;
+-	memcpy(dhchap_secret, buf, count);
+-	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
+-		struct key *key;
+-
+-		key = nvme_auth_extract_key(dhchap_secret, count);
+-		if (IS_ERR(key)) {
+-			kfree_sensitive(dhchap_secret);
+-			return PTR_ERR(key);
+-		}
++	memcpy(dhchap_secret, buf, len);
++	key = nvme_dhchap_psk_create(dhchap_secret, len);
++	if (IS_ERR(key)) {
+ 		kfree_sensitive(dhchap_secret);
+-		nvme_auth_stop(ctrl);
+-		ctrl_key = ctrl->ctrl_key;
+-		mutex_lock(&ctrl->dhchap_auth_mutex);
+-		ctrl->ctrl_key = key;
+-		mutex_unlock(&ctrl->dhchap_auth_mutex);
+-	} else {
+-		kfree_sensitive(dhchap_secret);
+-		nvme_auth_stop(ctrl);
++		return PTR_ERR(key);
+ 	}
++	nvme_auth_stop(ctrl);
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	old_key = ctrl->ctrl_key;
++	ctrl->ctrl_key = key;
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	kfree_sensitive(dhchap_secret);
+ 	/* Start re-authentication */
+ 	dev_info(ctrl->device, "re-authenticating controller\n");
+ 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+ 	flush_work(&ctrl->dhchap_auth_work);
+ 
+-	key_put(ctrl_key);
++	key_put(old_key);
+ 	return count;
+ }
+-
+ static DEVICE_ATTR_ADMIN_RW(dhchap_ctrl_secret);
++
++static ssize_t kxchap_host_key_show(struct device *dev,
++		struct device_attribute *attr, char *buf)
++{
++	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
++	struct key *key;
++	ssize_t count = 0, ret;
++
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	key = ctrl->host_key;
++	if (!key) {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
++		return 0;
++	}
++	down_read(&key->sem);
++	ret = nvme_dhchap_validate_key(key);
++	if (!ret)
++		count = sysfs_emit(buf, "0x%08x\n",
++				   key_serial(key));
++	up_read(&key->sem);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	return ret < 0 ? ret : count;
++}
++static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
++
++static ssize_t kxchap_ctrl_key_show(struct device *dev,
++		struct device_attribute *attr, char *buf)
++{
++	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
++	struct key *key;
++	ssize_t count = 0, ret;
++
++	mutex_lock(&ctrl->dhchap_auth_mutex);
++	key = ctrl->ctrl_key;
++	if (!key) {
++		mutex_unlock(&ctrl->dhchap_auth_mutex);
++		return 0;
++	}
++	down_read(&key->sem);
++	ret = nvme_dhchap_validate_key(key);
++	if (!ret)
++		count = sysfs_emit(buf, "0x%08x\n",
++				   key_serial(key));
++	up_read(&key->sem);
++	mutex_unlock(&ctrl->dhchap_auth_mutex);
++	return ret < 0 ? ret : count;
++}
++static DEVICE_ATTR_ADMIN_RO(kxchap_ctrl_key);
+ #endif
+ 
+ static struct attribute *nvme_dev_attrs[] = {
+@@ -960,6 +1024,8 @@ static struct attribute *nvme_dev_attrs[] = {
+ #ifdef CONFIG_NVME_HOST_AUTH
+ 	&dev_attr_dhchap_secret.attr,
+ 	&dev_attr_dhchap_ctrl_secret.attr,
++	&dev_attr_kxchap_host_key.attr,
++	&dev_attr_kxchap_ctrl_key.attr,
+ #endif
+ 	&dev_attr_adm_passthru_err_log_enabled.attr,
+ 	NULL
+@@ -990,6 +1056,10 @@ static umode_t nvme_dev_attrs_are_visible(struct kobject *kobj,
+ 		return 0;
+ 	if (a == &dev_attr_dhchap_ctrl_secret.attr && !ctrl->opts)
+ 		return 0;
++	if (a == &dev_attr_kxchap_host_key.attr && !ctrl->opts)
++		return 0;
++	if (a == &dev_attr_kxchap_ctrl_key.attr && !ctrl->opts)
++		return 0;
+ #endif
+ 
+ 	return a->mode;
+
+-- 
+2.51.0
+
