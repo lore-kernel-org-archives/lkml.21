@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.38.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562302;
-	b=ulbq5CLWCu9zJhReXvVAeH0w9MuUEzNVl1T5VBwTo2X4szo5MF92s5bWnqXpvN4Gr4oH
-	 U5max/r9ZnkVv7KLVrvQRt1Dwr6ZM3zZRLELOi5VJ3X4ReTMHszKqXO7EJwDaOZOqypDt
-	 wXZOD+n7yNBVVsLLbj65sWlXjTFkbp0w+wRoQHWbApG+bwP8SAickwB234BtcatkY2N4u
-	 r5Ti0dpiUvm/mS6pgh5t38fyXqfRzAksCZb/5xnMhv1Dx4KgiyED6sCdtPgANEwljn2BG
-	 Mj1hoGlCzUknrtZ25k+OnShDHoaGUlOIYGOQLNpPSoKpljEEq+icdmZV+m/+sIAt1lw==
+	t=1797562360;
+	b=nT9N+OtCC3Ugy4Yk/Le1yAyPgdCFT3icSdkscVzxmB/JCSR+aVAazn+HDA74yASknriP
+	 FZzJ3Od/0GJ26Np/CVDvGJJK+B8no/Loq+ApnZuj53KFCCgFLFg2u5Zk4xN0Z8AXjYMqH
+	 WS+qEgfOYH2QSOEEgvsQWItGyo5IgUdr0xVZoQ9IACZ1qzbZduo+XMhwmLAKQGcbnVeOY
+	 7tQXIKUwtIyHw2EH0+OcF8ROgfHqqmg6M1JBGl6bSIniFjfnoMO3Cg+D9Fz/R5kSXxZR8
+	 cf5NUn4NjJrhm4SA7VjaMfWj4Ll61295RuUoSVh4DoHmfayTAG6Ouaq19Qe3HUK3YZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562302;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cxcPRWtKviUkXANsUjQuj944nS1SUB/ulkxMXLO+s/A=;
-	b=xT2dzmKrKq9qdMUGKKIjj4r6b+fQNZhwfLg0PCJGblO03ek9SHZHZc39KQz9IuDpL3ni
-	 +Y62WVWTso7uLwl3trpEyHFwuDanY9rDPF5AWvyVNvKZbfDUX/sxWK/azmTVZAX9uBfIW
-	 Vad/DugUxR5D/PEX913PUJRAfj5WxhVBPD4wmp7wnSqs7UA7iYdK7EgPOcnrOQs8l/WfG
-	 LPbNlQRp/jjmCTm/LhmNqhrUbgLS5TrI+H1DYDMbM/mqsNHkDaBjJn10hqQZB9HXk8pDi
-	 zU1w8v9CUjs5sAf0waC1lOaNPvqKabAhIxP97wL0GoPP/s1EVquyOCj8+et42ibdQHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562360;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OJchDeTjKsy1KF9+3pOeplIYVZaoJn+HKAoQwYzGieI=;
+	b=cR2wn3U9eVAwTOCQIa317RfNh3JM5UkU2RdyEEAVz89QDSFbn0I1xD9TrksE3i0pSyrM
+	 2awlnHquuDG06ZIcnGxMiYnLxFzCLXfe20huScqSjQGnAoiEajJEwnpPJ4HBtn39Jathz
+	 iGRvz6LFQmv0j3G7YEVXOe9tdfWBdQIjfe3zVst3F7r10WBLo58ghmCR8kc23pvHgrXbB
+	 xPFHvKqcmcvoG+bjbIBDFMLQeHLyhHuHGrpGBpeyCvbVF5n1MZJM4iiXNDF7NMYxRPwSs
+	 c0i/RPl+KO1VJkauZtwWrH7RGTp11VpCIN6yh2CSuxjwQmbtrpQg8IpviVK8xwlih+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omvQXTLQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=loljews.com;
+	spf=pass smtp.mailfrom=loljews.com;
+	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=m8QFQq0a;
+	arc=none smtp.remote-ip=54.38.221.178
+Received: from mnc015mcc432.ss7-reroute.local (hss.epc.mnc015.mcc432.3gppnetwork.pp.ua [54.38.221.178])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741A4606A31D;
-	Fri, 18 Dec 2026 02:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE25606A32C;
+	Fri, 18 Dec 2026 02:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE25606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=loljews.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loljews.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omvQXTLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 300A41F000D9;
-	Fri, 18 Dec 2026 02:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562302;
-	bh=cxcPRWtKviUkXANsUjQuj944nS1SUB/ulkxMXLO+s/A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=omvQXTLQicARxtFBiKQrc+JckuFNah4T8UIrXxylt622dx+0bFoR0d/GX3owEg/aX
-	 5OXY0M+C/gc0XLOntDo1amL3zSjGT8x7HwgANyquucyJoobIuvxm7WqDKZNmVldopW
-	 FureCQeeuxAFEo8dVYb9gzWaveH1gaVgsyY/ZJLs5YITNiT2C3MTNgBot22jAFjqiW
-	 FQkCHtCe0j2mFKw/lBOoyMr6TUew1mXY1L1oCW+WiXCxbQSl1lHZpvlP6+QCIJBY/d
-	 V/URV0e5x1C+vxBLOgzV2AFIC2nbp34LpAo3AjoLb8GD9RSKUbYBsZzoVikouL3WYC
-	 NnRmDi1qtk35g==
-Message-ID: <sashiko-outbox-276593@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwspinlock: Convert the per-hwlock spinlock to
- raw_spinlock_t
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ping Li" <leeonion.muyu@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261218023846.2013939-1-leeonion.muyu@gmail.com>
-References: <20261218023846.2013939-1-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=m8QFQq0a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=loljews.com; s=mail;
+	t=1797562348; bh=OJchDeTjKsy1KF9+3pOeplIYVZaoJn+HKAoQwYzGieI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=m8QFQq0aIQsgkKeYpIm9DmmooRjVTvTOAehWNDziTwGm39BMJxJR+0JttPOqu/tqV
+	 nWqNxUpB301Vi9AQWy/BTICAFjmRIHndcj32F9E2mInbqjDhX1yviO5h95Vst0mKJ+
+	 T2t97W0f1syJQ1JOCsEpgpBtauoGhg0J5FXYu8CkO5FRhJ9A1G6hv06YxwE7cXMUkl
+	 UvdLQe+42Q2qcrfhwHo9XuYUWKYWbAJIr9tDoeyNbGUMOWRYnvgqXX/Qh9DBzs5OkK
+	 Si0AVlDKIvzAjaLhV7P874r2JuLRBbkVrkSJWASeqgsV0JXddX0BZ1SMWZ8SblVnhG
+	 1W6cu9Xg9ya1A==
+Received: from loljews.com (localhost [127.0.0.1])
+	by postfix (Postfix) with ESMTP id D67B327A6C38;
+	Fri, 18 Dec 2026 04:52:28 +0200 (EET)
+From: Sandeep Haemoon <sandeeph@loljews.com>
+To: netdev@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>, Mason Chang <mason-cw.chang@mediatek.com>, Frank Wunderlich <frank-w@public-files.de>, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v10 1/2] net: ethernet: mtk_eth_soc: skip page_pool
+Date: Fri, 18 Dec 2026 04:52:24 +0200
+Message-Id: <patch-9b7210778ac5499368ba933c257d0f9d@loljews.com>
+In-Reply-To: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
+References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,159 +62,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 02:51:40 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] hwspinlock: qcom_hwspinlock nests regmap spinlock_t under
-  raw_spinlock_t
-- [Medium] hwspinlock: regmap use_hwlock nests clk enable_lock under
-  raw_spinlock_t
-- [Medium] hwspinlock: raw_spinlock_t adds hard-IRQ-off busy-waits on
-  PREEMPT_RT
-- [Low] hwspinlock: commit message misstates raw_spinlock_t hold scope
---
+The page_pool is created with order-0 pages and MTK_PP_MAX_BUF_SIZE as
+the maximum DMA length, so it can only back a ring whose descriptor
+length fits in that.
 
-commit cf720b24ac89e5e0ae3ba663bb827e71f690e4e0
-Author: Ping Li <leeonion.muyu@gmail.com>
+Gate the pool on ring->buf_size <= MTK_PP_MAX_BUF_SIZE and let larger
+rings use the netdev_alloc_frag()/mtk_max_lro_buf_alloc() path that already
+exists.  ring->frag_size cannot serve as the limit: it follows the
+netdev_alloc_frag() layout, whose headroom and skb_shared_info footprint
+differ from the pool's, so a ring can have frag_size <= PAGE_SIZE while
+its descriptor length is already larger than the pool can map.
 
-hwspinlock: Convert the per-hwlock spinlock to raw_spinlock_t
+With the current MTU limits every ring fits and the gate always passes;
+it becomes active with the 9K jumbo support that follows, when the
+shared rings grow past the limit.
 
-This commit converts the per-hwspinlock lock field in struct hwspinlock
-from spinlock_t to raw_spinlock_t and updates __hwspin_trylock(),
-__hwspin_unlock(), and hwspin_lock_register() to use the raw_spin_*
-locking primitives.
+Link: https://github.com/mediatek/mtk-openwrt-feeds
+Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-> Convert hwlock->lock to raw_spinlock_t to restore the documented
-> behaviour on PREEMPT_RT.  The raw lock is only held across the single
-> hardware trylock attempt, never across the retry loop, and the
-> HWLOCK_RAW and HWLOCK_IN_ATOMIC modes never take it, so no
-> busy-wait critical section is introduced.  On non-PREEMPT_RT kernels
-> spinlock_t maps to raw_spinlock_t and nothing changes.
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 2acadebb036e..878e08742028 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2843,7 +2843,13 @@ static int mtk_rx_alloc(struct mtk_eth *eth, int ring_no, int rx_flag)
+ 	if (!ring->data)
+ 		return -ENOMEM;
+ 
+-	if (mtk_page_pool_enabled(eth)) {
++	/* A page_pool hands out order-0 pages and is created with
++	 * MTK_PP_MAX_BUF_SIZE, so it can only back a ring whose descriptor
++	 * length fits.  Larger rings use the netdev_alloc_frag()/
++	 * mtk_max_lro_buf_alloc() path below instead.
++	 */
++	if (mtk_page_pool_enabled(eth) &&
++	    ring->buf_size <= MTK_PP_MAX_BUF_SIZE) {
+ 		struct page_pool *pp;
+ 
+ 		pp = mtk_create_page_pool(eth, &ring->xdp_q, ring_no,
+-- 
+2.53.0
 
-[Severity: Low]
-Is this description of the lock scope and non-PREEMPT_RT impact accurate?
-
-When ops->trylock() succeeds, __hwspin_trylock() returns with hwlock->lock
-still held until __hwspin_unlock(), so the raw_spinlock_t covers the entire
-caller critical section, including busy-wait loops such as sprd_adi_read()
-in drivers/spi/spi-sprd-adi.c.
-
-On non-PREEMPT_RT kernels with CONFIG_PROVE_RAW_LOCK_NESTING enabled,
-lockdep still enforces wait-context nesting between raw_spinlock_t and
-spinlock_t, so this change is not a no-op there either.
-
-> diff --git a/drivers/hwspinlock/hwspinlock_core.c b/drivers/hwspinlock/hw=
-spinlock_core.c
-> index a509b73da190d..39fe82ae535dc 100644
-> --- a/drivers/hwspinlock/hwspinlock_core.c
-> +++ b/drivers/hwspinlock/hwspinlock_core.c
-
-[ ... ]
-
-> @@ -111,17 +111,17 @@ int __hwspin_trylock(struct hwspinlock *hwlock, int=
- mode, unsigned long *flags)
->  	 */
->  	switch (mode) {
->  	case HWLOCK_IRQSTATE:
-> -		ret =3D spin_trylock_irqsave(&hwlock->lock, *flags);
-> +		ret =3D raw_spin_trylock_irqsave(&hwlock->lock, *flags);
->  		break;
->  	case HWLOCK_IRQ:
-> -		ret =3D spin_trylock_irq(&hwlock->lock);
-> +		ret =3D raw_spin_trylock_irq(&hwlock->lock);
->  		break;
->  	case HWLOCK_RAW:
->  	case HWLOCK_IN_ATOMIC:
->  		ret =3D 1;
->  		break;
->  	default:
-> -		ret =3D spin_trylock(&hwlock->lock);
-> +		ret =3D raw_spin_trylock(&hwlock->lock);
->  		break;
->  	}
-
-[Severity: High]
-Does holding raw_spinlock_t hwlock->lock across ops->trylock() and
-ops->unlock() nest a regular spinlock_t inside it for qcom_hwspinlock?
-
-qcom_hwspinlock_trylock() and qcom_hwspinlock_unlock() use regmap_field_*(),
-which acquire map->spinlock in regmap_lock_spinlock().  Neither the MMIO
-regmap_config structs in qcom_hwspinlock.c nor the syscon path in
-qcom_hwspinlock_probe_syscon() enable use_raw_spinlock.
-
-qcom_smem_probe() triggers this on boot via hwspin_lock_timeout_irqsave().
-On CONFIG_PREEMPT_RT this sleeps in atomic context and can deadlock, and
-under CONFIG_PROVE_RAW_LOCK_NESTING lockdep reports an invalid wait context.
-
-[ ... ]
-
-> @@ -289,17 +289,17 @@ void __hwspin_unlock(struct hwspinlock *hwlock, int=
- mode, unsigned long *flags)
->  	/* Undo the spin_trylock{_irq, _irqsave} called while locking */
->  	switch (mode) {
->  	case HWLOCK_IRQSTATE:
-> -		spin_unlock_irqrestore(&hwlock->lock, *flags);
-> +		raw_spin_unlock_irqrestore(&hwlock->lock, *flags);
->  		break;
->  	case HWLOCK_IRQ:
-> -		spin_unlock_irq(&hwlock->lock);
-> +		raw_spin_unlock_irq(&hwlock->lock);
->  		break;
->  	case HWLOCK_RAW:
->  	case HWLOCK_IN_ATOMIC:
->  		/* Nothing to do */
->  		break;
->  	default:
-> -		spin_unlock(&hwlock->lock);
-> +		raw_spin_unlock(&hwlock->lock);
->  		break;
->  	}
->  }
-
-[Severity: Medium]
-Can keeping raw_spinlock_t hwlock->lock held until __hwspin_unlock()
-introduce long hard-IRQ-off latency spikes on CONFIG_PREEMPT_RT?
-
-In drivers/spi/spi-sprd-adi.c, sprd_adi_read() and sprd_adi_write() hold
-hwspin_lock_timeout_irqsave() across 2000-iteration MMIO polling loops on
-every PMIC transfer.  Other paths such as _regmap_multi_reg_write()
-(udelay()) and sprd_hwspinlock_trylock() (dev_warn()) also run under it.
-
-With hwlock->lock converted to raw_spinlock_t, those busy-waits and printk
-calls execute with local hard interrupts and preemption disabled on
-PREEMPT_RT, regressing worst-case interrupt and scheduling latency.
-
-[ ... ]
-
-> diff --git a/drivers/hwspinlock/hwspinlock_internal.h b/drivers/hwspinloc=
-k/hwspinlock_internal.h
-> index f298fc0ee5adb..9fbd66e8a82f2 100644
-> --- a/drivers/hwspinlock/hwspinlock_internal.h
-> +++ b/drivers/hwspinlock/hwspinlock_internal.h
-> @@ -42,7 +42,7 @@ struct hwspinlock_ops {
->   */
->  struct hwspinlock {
->  	struct hwspinlock_device *bank;
-> -	spinlock_t lock;
-> +	raw_spinlock_t lock;
->  	void *priv;
->  };
-
-[Severity: Medium]
-Does converting hwlock->lock to raw_spinlock_t break regmaps configured
-with use_hwlock when a clock is attached?
-
-In drivers/mfd/syscon.c, of_syscon_register() enables use_hwlock with
-HWLOCK_IRQSTATE for syscon DT nodes that specify hwlocks while also
-attaching optional clocks via regmap_mmio_attach_clk().  regmap then holds
-hwlock->lock in regmap_lock_hwlock_irqsave() across each MMIO access.
-
-regmap_mmio_write() and regmap_mmio_read() call clk_enable() under that
-lock, taking the non-raw spinlock_t enable_lock in clk_enable_lock().  This
-triggers sleeping-in-atomic on CONFIG_PREEMPT_RT and invalid wait-context
-warnings under lockdep; use_hwlock also allows regcache and async writes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218023846.2013=
-939-1-leeonion.muyu@gmail.com?part=3D1
