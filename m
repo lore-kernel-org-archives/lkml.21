@@ -1,101 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797632629;
-	b=uae1l3VK04U1e2Ou0droHCFCVUhIWlWO0qjTKQ0Ylbe+DpMOJtul1kdg/WubEP3P8CNp
-	 7o00Lm/HeK5t7Gxl0673wHU5N92I0fB4+PlJMS8Hm5n0XwaXFxQemoR8faCbhtPaZkxkW
-	 vDbyYctmOWr/TAc4K7nv40tCdu2yLqRYt3VwnGfejubf9ZM3b5mfafNSJYSVq/0UE927D
-	 W3h9zI28NkmFA2i5OPbK5SWPFi+9KbYooU99fdxxHyI0gxudP4QzsmUq21Jb5r4QCs/dd
-	 tWug6PZJP4OnkAZ669hC0rbDq7KzcR2upxIqNcOaUKUMLDk1nSsovfIS7BVJUVbfDmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632629;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797632649;
+	b=PC/aYsZeAFoA172I3XeViOyiO1xy0n2do3wVDwTWiY6ApNTVNhhMx/zs6yeM4GX0a3mo
+	 sfR8TstF2hBdINQNrPoZnHF0jTINL9CwmGw8Lt8LDFaXxjXZm1L6bin9bBtNj3nvFqULS
+	 K6z4BH0nfK9ZmzmtT7ryg0Tlq8QcAZXZZVI/0vcLJr/JtE8fILW3Pbf2/L1VX21kVNxi6
+	 1L/YdDOTFRLhfwdH3TDFR4uTYnQEGJ4DgQbv1LSXR4PcOPbMf2IhJNHqFwTXhHPLyVxvg
+	 FAc9KWdfd82WcdgGZsMoFS5mTienvuHOzPYi5jD5HyU/NfVTdxCBXYlgj5XrNVtTrkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632649;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=93sXD/9UexTN/3UAfkNz8AS27IBuqV47gl4Ra0VCahY=;
-	b=A2rBotsxA6S4Z1aaSIWI0FkAbEOKQjxJTkJXUAGpsKkRgUueKMOGy//k+O5P+Bwc2Iqy
-	 iza9cpoXBzI+CFnr8Zxq5TkTZvA0F8z/ZXHp5D+PNGocnHh6ukQBUzcqFTICE63nhKsC4
-	 C8LCrIfrrDsPOkCHisVCMx/QW604wjRwLWzJgnUSQmD11RlL0vyXA4Ip9GCMo5BTkzsQj
-	 X7nuiuG02GLnQasnFJjUxrFqPbHI8Ik139B45c5vS0veTDahO/CwLOfoD1QRhWRfq8LJx
-	 KSJWIlopvt4QRkqsYymqNjiEGJPAcBNzQfilQHfCh6Pf3n1SaYaRC5IIj9GsJ1cxQVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIancjhG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=nF6CH7cuu6mMCoGWB2mhNt64wpZ80x1DRhIwu/ynKeM=;
+	b=298pXsUPpEtstMVPVRPt3FZkgj/7v2AH56g+WAE7VSYCmNNpMs+RM5yW/6ilu+OdjjLE
+	 7NGQW17pA4XyUjM7F7C2+0b7iW25mJWPu2/a48JHmPCIEn82cQHYLxwn/aLnX/IIql0da
+	 WWcZgWI1Kbrn/DTZkIC3nsU73mYleoa+YaZm+jvjUJ6mwVLSYu5Tu3tu0Ek0G1VhKvGdA
+	 22eo7L7Hp8WdJLywcpJAmkeYC3YRrft2kb5BZih7dSVAbgJNdzz/twyoELH03tFfUw5CK
+	 EOnOd+6vYZLMSiC0sBUZm92WEa8OqPVSXI95/pSeuJKeALvJmypiqCedmRE2qZG8Vog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HoxSpmhq;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65467606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:23:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65467606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BD4606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BD4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIancjhG
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-5844739439dso73564b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:23:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797632628; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nbKQPcHts//jEOVOHmxPWvCOfTlp7TYw465/QDVNTQdeBLytj88+BmCVCTaqMjpW+R
-         KTCf66C7fSqJtx6wfP8e90ZtJ6x3GfWfmDPCYUJA1XbbVDvCrEcitX0kMbxO3Wnaan/G
-         cSga3EstO2JoxkmrehjOr3kP/h6XNr2IhjXfYM7awdPoQBJDwToNDEFyA9COBDXJYB2y
-         bjF73M9n36zkgL/53D0Y+qqRrZovrV/IzgHcgigoZ7knf8BWANr8+HabENCKj7rY8L4F
-         pP1BWVdt9wPqMJHccGBDlZO76532YTnRskk6fFv+XOHzHoViZDCfyDWq0XRe482ZWt02
-         yRhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=93sXD/9UexTN/3UAfkNz8AS27IBuqV47gl4Ra0VCahY=;
-        fh=8f28Dvll60ypi5GxMjgQpJ3LRAnOUUTpCYStTaUh3LY=;
-        b=roR3QjebXqXOKtQEvRMCLd1/B7jcFHDTRC8VbehLPhmRqSiJkfNP7+YgtOyuKun335
-         bFsNLIF/0RDM0uqObA2FiKF3oi22ymCJFNnrt8hbyiKYkO0zoXVtt9JSjB2qn2yiE7wj
-         /Hk5u9zoWcH0bAXi/n5PmnbEohDWZjcvjK9qM21PkGvtvDiZiFVfb0jWOV24HU3XqK9a
-         xIjc2ecbJ8VA91bF7NFDhrxvhtz+Y1sqplIL0HnyTZ4iUcE/hf4AEmx6voEbDPHprJB0
-         OYbpXYTywc7K/CVkvQrWYlfGuM7bLh/j7CvNd9nGG2/v6J9hfDoMhC+yI7uKPhdbPOef
-         w+NQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HoxSpmhq
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7bf894fecso11050217b3.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:24:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797632628; x=1798237428; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=93sXD/9UexTN/3UAfkNz8AS27IBuqV47gl4Ra0VCahY=;
-        b=EIancjhGuMknDa1AtPwtpNJs6IIHPvN+TyIqIqc6X1ab3PGajPj8au5ZBEPmA6Y//p
-         U7rY1iIDxMIaGQooxEeWePAYtR4R6B35b2nbpC5OG7txk6uRWHvl9yyEgfxub0TNiI4q
-         Yds06f0zcuO6W4JYoYe6da4FUvn4DWP52w9eOc4G+B/cTtqOH9YkgCpjBi9Ka45//NF+
-         lUHO3ELjwsZQtYpT2LQ0fm+xgmqxCGL5Cj3VAS7mbpfDgZALt0mB5gYnFrfkeBF5C9FC
-         0CY2nm7NsnDZ4PoNK/l0U6I77/3O2oDCi0iofgBuhwjE5JSSVlHlyKsTM5Nwrqq39Nml
-         an7Q==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797632647; x=1798237447; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nF6CH7cuu6mMCoGWB2mhNt64wpZ80x1DRhIwu/ynKeM=;
+        b=HoxSpmhqi16pll/cTD3w7cDNelkJfwDIGXaqxCvSW+db71YKs02t5xJ2DPinXiZ7jM
+         V6AXHXli8a4P6kQ2+oiiZUAwQBbUOKk6q9EUH0DI7O7XjKOTZAWO+NS/lf/jFsvRw/kx
+         lgppEeCyif/ZQEEALxR+Ji5bZDNLVAzmkYGM/yOyZhbq+WmC2CRx8Ur24sM8IbzMwtCu
+         u7h0WKGmEhHQUpJmQ1e/naiThPxbFYqkK9Crf2gQ9DpsD+vcLUs8ZtG7cUT2Rb7hDu1d
+         TP4LL72g7Po234q71K1KYWRNQ3rnpT7TrHVPFlYCgPohsdL8ci+65zeIlVdJ9msBtyAE
+         SXpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797632628; x=1798237428;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=93sXD/9UexTN/3UAfkNz8AS27IBuqV47gl4Ra0VCahY=;
-        b=JQJbQz2NY0BEQoe9hjKPp8lY35U9G2fxhQyygJ/P4YAe4nRZcphaDPFXqxcoFfjQ3y
-         0POm6tj3FrwjLSmQviu2bwexPAqCfippV3MLWZV2bd+bPty6GdPglI6fY0oCZ3xQQpiF
-         rCVJyBfI2k3jzG+D7Z5VYy9DkAQ09O9bvZNbq9d8ZkFTKgX5gIq0owsdzBdVygXxZva8
-         nHrbrPm+BQz7e/yTcsD13fuiKTZlXeccLgRSKE1/+RyDfePvupyNUbIcWbctotDfn1+T
-         ChPZT/b2iMgt0rb7swnA9RRSujOys7U4tDHlLj3zp9OYqqZNmsk8jIkXYjn04l2SyWB2
-         DFMw==
-X-Forwarded-Encrypted: i=1; AL+hErFTMaJjV5ofmeb9JegzHAvxmSXGckmiugfhsEvuOR0pb9foPpwm4Fk2+uvx4WPV65OuzFpvldgXhuJTYfM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuyi5v0x4pfHKnjSjhXKkpsxC7mj1via4vnd71MczHYRxjY+FM
-	GpJvVGLJ6OYpCaiz8JHPMXtCeOu4+1Zl1fsiBhCjZ36Ejg6auNWEllKcQaoTqh3+yEdrCBCWQsT
-	s6DHEDII4MudvzruksrBKMqC4t09pPr8=
-X-Gm-Gg: AZFdTZfOiS969Byakb3cUgc3G19d3QWfvb7F/LmAn4SUNeJ6QtwJ1+ZY+wvTtZqqN1k
-	Q4PWm+bbQ6RcTwpJXm9P8t4KVfOUF/8t1ylZIEjk8yR/VyNtuG5+vkGgwKzMFqQg2lK2d44TmS9
-	VkUy7xDVu9uPfqZj1mR/OcR2wy+KN7vCq7igRoSPSWyTrllXWKf44dLwbtORp3bEkyPpVC+Sq8z
-	mdz8tGBq9BLuH0F+ldztzEYv5fRdeFyofvBb3KYwZVwPQPT2ECot4iANLD4PwWOMzdZ4YLoJlNG
-	Pw9H78r6bzutV15wsgioeCIorR+hRfmRO5Rrt7x0oOZnugt8l7fVXEAGWDhJM806I0fRB5DZ7+T
-	pDNkVpsA3aZ4Pgan45ffLVZJ1TBfkTN/CuBDwg9olRe5TKcHMjWPmry0XjRbT43i1ZGp3uhv+rg
-	==
-X-Received: by 2002:a05:6808:150f:b0:572:f9ab:c2c5 with SMTP id
- 5614622812f47-585420ac9cemr160806b6e.4.1797632628266; Fri, 18 Dec 2026
- 14:23:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797632647; x=1798237447;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nF6CH7cuu6mMCoGWB2mhNt64wpZ80x1DRhIwu/ynKeM=;
+        b=Z4SrT66icPGn9iXG1LQh8vI+QOxmpd6Ei5iy1EP0JUzWjkNK92y+FdV5N8jrkpDmud
+         ak7rVo9D3ekDMen4Nz98gj8Lv2UzXYr1nx0Cnn37a1lJs2k7/78xAOMiNRwRR/KbP6ho
+         c7di0vqCpkIYWPAzDoolCENrLEbbcR3sUE3VF+sYAYElzoQndyTvvTlKMMyMZ790jc9J
+         Nturm6Q1TSxs1tzQBKU/FrAJ2GLLJO0PLFjYnsstMlU08q68jQoFHO0nf4+v51cB84/G
+         ls1vovPbW11bSQ4xxMKOtVtxvxuVb7511L2qvpRNOBuEJCAwtnRgNZH8qf+vd4RJVh8s
+         eTIg==
+X-Forwarded-Encrypted: i=1; AL+hErGiW0l9ygq/lfcEUQ/T7Z5pR74g8N5fnG8LSPwFZxcfdVFL1XxSlj2ya8ERJzqn5QM3dGXLCibchEz7bgc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExIqUAaWoph9bKTwXBDMQfbli21CsVirNuVQXfwpnUNuyGtzIo
+	aV7zNkcg9GAPU/6++d1dY2yn5KW9DC+5E+E4ogT+2WXc+/FXvz8MAO41tk0aC2r+gtw=
+X-Gm-Gg: AZFdTZcbfFm056DuUdjwq0iz6e0uakmTVpqoDHfSHaqAwfMx/MdbaKrSpVPNas9wgB1
+	jSCleKMVWZEyFQpT5EtR2LHhVBjwA/18bm3Z1iO8xxIuZE83yxAGYjKgEQo57YMhol+voUxpddy
+	ywAaFeWVMTYKGaDhwuiGu9KMZydUTk0le7SJCVd6qDhY6xqNN/7TReVXDBgyc5UEQQnoTMUy4AX
+	c5SzM4zsdbDZpko4kktbA0jHcIjySuAp3/OVdkGkkpFt1s0eKtZxhLR7mQNQZ5lXMN4EPmWiSt7
+	W506M8O9LUACDTy6oOWA/Sn6ND7Fa2ifiXYV3ckmLCkTH9nnjvtJygOXrr+bdINBXV2S0j5ckq+
+	vb65g8POnuDX8e12/7jndMbffhc2csxJN1IxEwDspdi6EE/g0EUhGiwNfWy4aDORZf3jjY0+ekh
+	pkMH2fxWwgWoNLPgk7fzzhhf4VMlYBexlVcaJFHnHx6jg04vHWfjyWGVun10/Qb3+WhO2V7ncFF
+	k6zxzrfnpRL7/N+y18R/l2XDquElaFQUs0+jF0epKy0jqy7IOSnFiAVjCsxZZT+SFyr44lwulII
+	gbJRJfm7PP5fv+MmvHC+TEiCQElrIRpWBaAH4Pxof/Z/Xv14i4/RcexSzv9W3JoCvbj9SchsjDC
+	jWtUpQQp25+OqNUzTnlpz1jRpKJwrzjKy28oEiJ0RxgkjQaj924swvF+F+JAdimURZfYWGBlBt9
+	exwzPZfcPi+WUJQkOEy98845FxRv3ji4sL5JE=
+X-Received: by 2002:a05:690c:60c6:b0:8b4:cc06:286b with SMTP id 00721157ae682-8b8dcddeae6mr5171997b3.21.1797632647114;
+        Fri, 18 Dec 2026 14:24:07 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:4b80:f3c:6853:59f? ([2600:1700:6476:1430:4b80:f3c:6853:59f])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fdcesm786287b3.4.2026.12.18.14.24.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 14:24:06 -0800 (PST)
+Message-ID: <e19d8f34582cb5f411867ede94c69d117f9a1093.camel@dubeyko.com>
+Subject: Re: [PATCH 2/6] nilfs2: fix 32-bit truncation of directory page
+ offset
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>, Jan Kara <jack@suse.cz>, 
+ Ryusuke Konishi <konishi.ryusuke@gmail.com>, Christian Brauner
+ <brauner@kernel.org>, Al Viro	 <viro@zeniv.linux.org.uk>, Matthew Wilcox
+ <willy@infradead.org>
+Cc: linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, 	stable@vger.kernel.org
+Date: Fri, 18 Dec 2026 14:24:04 -0800
+In-Reply-To: <20261218180946.77-3-ndokutovich@gmail.com>
+References: <20261218180946.77-1-ndokutovich@gmail.com>
+	 <20261218180946.77-3-ndokutovich@gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,48 +141,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797363782.git.chris@chrisdown.name> <3efb2871a376d60ec63c32be052480a9e7d32b2c.1797363782.git.chris@chrisdown.name>
-In-Reply-To: <3efb2871a376d60ec63c32be052480a9e7d32b2c.1797363782.git.chris@chrisdown.name>
-From: Gustavo Luiz Duarte <gustavold@gmail.com>
-Date: Fri, 18 Dec 2026 19:23:36 -0300
-X-Gm-Features: Aa3M54romznDVAcA7ckhk6EzVvoM86uPJimPuYBOLCfn4CkNI9n1JCY1xiezc4k
-Message-ID: <CAGSyskUPcTCFvw4KbCNC75pgopoR1X2FfmgjMvsON0Wzm=WXPQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v3 2/4] netconsole: show the console of a target
- in configfs
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Simon Horman <horms@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-kselftest@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de, 
-	printk@lists.linux.dev, kernel-team@meta.com, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 4:44=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
-rote:
->
-> The console of a target is called netcons_<index>. One needs to know the
-> index to find the target in /proc/consoles, or to set the loglevel of
-> its console once the per-console loglevel series [0] gives each console
-> a directory in /sys/class/console.
->
-> Let's a read-only console_name attribute to each target, which shows the
-> name as /proc/consoles does:
->
->     # cat /sys/kernel/config/netconsole/target_beta/console_name
->     netcons_1
->
-> The name is chosen when the target is created and stays the same for
-> as long as the target exists, so it can be read before the target is
-> enabled.
->
-> Link: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.=
-1764272407.git.chris@chrisdown.name [0]
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+On Fri, 2026-12-18 at 21:09 +0300, Nikolai Dokutovich wrote:
+> nilfs_last_byte() computes the valid byte count in a directory page
+> as:
+>=20
+> =C2=A0=C2=A0=C2=A0 u64 last_byte =3D inode->i_size;
+>=20
+> =C2=A0=C2=A0=C2=A0 last_byte -=3D page_nr << PAGE_SHIFT;
+>=20
+> On 32-bit kernels the shift is evaluated in 32-bit unsigned long and
+> truncates modulo 4 GiB before subtracting from 64-bit last_byte.=C2=A0
+> This
+> becomes reachable for directories of 4 GiB or larger when dir_pages()
+> is
+> fixed; fix the helper first so bisection never exposes the
+> truncation.
+>=20
+> Cast page_nr to u64 before shifting.
+>=20
+> nilfs_check_folio() also formats (folio->index << PAGE_SHIFT) + offs
+> in
+> its error messages, which wraps for pages at or above 4 GiB on 32-bit
+> kernels.=C2=A0 Print folio_pos(folio) + offs instead.
+>=20
+> Fixes: 985ebec4ab0a ("nilfs2: fix potential out-of-bounds memory
+> access in nilfs_find_entry()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+> =C2=A0fs/nilfs2/dir.c | 10 +++++-----
+> =C2=A01 file changed, 5 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
+> index 7686ca9228fc..ccbea092be23 100644
+> --- a/fs/nilfs2/dir.c
+> +++ b/fs/nilfs2/dir.c
+> @@ -73,7 +73,7 @@ static unsigned int nilfs_last_byte(struct inode
+> *inode, unsigned long page_nr)
+> =C2=A0{
+> =C2=A0	u64 last_byte =3D inode->i_size;
+> =C2=A0
+> -	last_byte -=3D page_nr << PAGE_SHIFT;
+> +	last_byte -=3D (u64)page_nr << PAGE_SHIFT;
 
-Reviewed-by: Gustavo Luiz Duarte <gustavold@gmail.com>
+This looks good to me.
+
+> =C2=A0	if (last_byte > PAGE_SIZE)
+> =C2=A0		last_byte =3D PAGE_SIZE;
+> =C2=A0	return last_byte;
+> @@ -169,15 +169,15 @@ static bool nilfs_check_folio(struct folio
+> *folio, char *kaddr)
+> =C2=A0	error =3D "disallowed inode number";
+> =C2=A0bad_entry:
+> =C2=A0	nilfs_error(sb,
+> -		=C2=A0=C2=A0=C2=A0 "bad entry in directory #%llu: %s - offset=3D%lu,
+> inode=3D%llu, rec_len=3D%zd, name_len=3D%d",
+> -		=C2=A0=C2=A0=C2=A0 dir->i_ino, error, (folio->index << PAGE_SHIFT)
+> + offs,
+> +		=C2=A0=C2=A0=C2=A0 "bad entry in directory #%llu: %s - offset=3D%llu,
+> inode=3D%llu, rec_len=3D%zd, name_len=3D%d",
+> +		=C2=A0=C2=A0=C2=A0 dir->i_ino, error, folio_pos(folio) + offs,
+> =C2=A0		=C2=A0=C2=A0=C2=A0 le64_to_cpu(p->inode), rec_len, p->name_len);
+
+folio_pos() returns loff_t, which is a signed long long. Could you use
+%lld for it? The value is never negative and W=3D1 doesn't warn, but
+%lld matches the type.
+
+> =C2=A0	goto fail;
+> =C2=A0Eend:
+> =C2=A0	p =3D (struct nilfs_dir_entry *)(kaddr + offs);
+> =C2=A0	nilfs_error(sb,
+> -		=C2=A0=C2=A0=C2=A0 "entry in directory #%llu spans the page
+> boundary offset=3D%lu, inode=3D%llu",
+> -		=C2=A0=C2=A0=C2=A0 dir->i_ino, (folio->index << PAGE_SHIFT) + offs,
+> +		=C2=A0=C2=A0=C2=A0 "entry in directory #%llu spans the page
+> boundary offset=3D%llu, inode=3D%llu",
+> +		=C2=A0=C2=A0=C2=A0 dir->i_ino, folio_pos(folio) + offs,
+> =C2=A0		=C2=A0=C2=A0=C2=A0 le64_to_cpu(p->inode));
+
+Ditto.
+
+Thanks,
+Slava.
+
+>=20
+> =C2=A0fail:
+> =C2=A0	return false;
