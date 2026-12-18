@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599453;
-	b=wQC50DWtLwHZ+qglDfO8yeVwZSEIVFTWHehsnrGv860ClvisdOGTY1cndRigwJVnHhHN
-	 x/f7fzw/iS936otn9xl3G4AILtaWAZOPGXjGLh0wnBXQ+d+tseBYRRZInDVU+4xgtoiV7
-	 gwMs5CQVKmeAHbkxeRgfgnPNXN5dQ4HmOzPQ5sbDiNySU+ZHztX6gtbXh2nUBOCh14YXM
-	 rcoPSqrK4E0UkxoTEScjVbq83GGGmH9Wpb49KKHvqZ33VherNnkXJ2IZIjNSkmI0LkGzm
-	 BaYd9xnmqFgqm7866WNp/LO3F3llkADACsbfQqeLvN1FwcOcx9mCyblu3ksgGoVxYlw==
+	t=1797599475;
+	b=zvKStZN7Bn5dzpEnEmS0qdA+vUQtR7wiwMHTZY3+lSOqkINIhm5E72BrXyzDHzKkleYd
+	 9DDC1kbHE+t0sqnQlNcBcvrs8OfKbIgRLfGh1joI9wFqtSQ7c3vFAN7yBA4bXKtu6pF1L
+	 Pt5NJpGkN1cTDjXxT2VrE5qt3pDeTeQY2ijtfWdrvgsbEE7CGZgf2KpHhtCMT6dbuFZwu
+	 MTVq4H+7fCHo95FR9N0Smc6NKcEkLLWK+2xFEmMuVVdGj5POHrt7trdub26w68WcFpC0O
+	 qPJlKao72d+FmvqwANf32M+BKDc33yaAXO7FRLqlZCG37Bh3dGzWTII6wMPU5/8bG3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
-	b=bl8fSzbcuLqcADZwasXyRoih5+prVxz+EwJpGqdO4CVdHG5JUgm8c4eeHt09F+WazSx4
-	 jr03JHREf2ue/e0RQ5pw/aiNnFFH8pAtAEc0/6sukoX3ATxR3WiMB0juk6s8lhbaQTe54
-	 PQPO/0b7hJgHoGvzbgOMHIqrC5rwx1JOPNQlVp3XW4Tk+9qIJQNUmsgDMY7SlwLoUxg18
-	 /AqIs38CRQ4zCIP1pn7bYC3xzYvdvgMsTinbRC/yZ3FQDKDYQDNzd+7ysmDUbcsESY1U8
-	 SZpShQtZxQMHWJ964xWWEv5Q4FWXauM3sKE5klCgmriOY8n3Rq38k9263vaYpqQHIhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599475;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9IvMfQZpvvuFwwpkp1sLQ5KnAWnb9w9oajo6wI7Pn3M=;
+	b=w6N8rzEj7FHMtt2/N/GltdETodu/eDnhZwqQTyuO3ijVbKjukbRGTCLVWQqw3qlpdtu2
+	 LvLmVoJjIO3H/IZSp4zQzoWeHlgFeaDZwP4CZBOYpn7EXpmoA8IKaenNS6pTxI2+ZViYM
+	 GklSzjZXob9JMvrZUHiA/1WPCjPz6gJns6jNBcHauEtCxu4GJgl1olCOOUFk1ctixhSsA
+	 ebiSZZT1B4dJSAl1/vbTfQowJ6D5N8NiS+LuudWzPgMWP98Qy0AyWD7DkjPVdOhDGhBt3
+	 4EmPWPI5EVFOs4pA7iRScUfzBUs9T4pDVr2TdMwYc5rEqZLJ2zjpFL0eF9ATokF/OLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe37I5ih;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GiwWWFHr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XY3BJ6oU;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041E4606A68E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041E4606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BAA606A68B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:11:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7BAA606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pe37I5ih
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso18417645e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:10:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GiwWWFHr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XY3BJ6oU
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmf23460788
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:11:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9IvMfQZpvvuFwwpkp1sLQ5KnAWnb9w9oajo6wI7Pn3M=; b=GiwWWFHr343/W5ab
+	4B7X00RKtLOBPTyaQ4Bm+c7K0fsoGns2YyDs1E3q4uq+YeCWUq1Grr4PIJ2RW+88
+	S7AsXJNxGzy1ar+2a3Ueg3aRq8u/AptAdCAiuhfjrRKZi3agwdBIV9hQlL4Of+zI
+	qZNidstEIqtt2bJaa677wvUJTzIEp8mTrWuVnAtexqlRBKIpY6rhkWyIIQa/37fJ
+	Ps1mnWVE68EDWMGge/NtfVRbhEFK7nePiSD63j/CkEeNjTDzPhaK4wQ+dUB5sMMd
+	bNw8fOmQbqM5x5TZMRn4312e59No7s851/oMG9dazB2DpaYxVuGahHruBSwCKptG
+	wuxe4Q==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb9mgh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:11:13 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7dd835c9fc4so10870137.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:11:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797599451; x=1798204251; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
-        b=pe37I5ihAElEPJWG+PFJwkk4YFuu3EGdVTKAMQg24CXNoTp3L1eV4A+9oLLpNQKKG+
-         gmX+Ys/+zbeDGSfx9WC+jfHYRuW0onkLMViv45YgEXtB1bfdR2q7CQ9vVekE48ljxgsa
-         K3IicrQD158/iI1jMA5yfqdOa4foqrgdHDbZLDUM0ptSQO7XElKGD9ufutCR4QrSZXRd
-         hvWzCDmr5cmrpqiLZgTzi7u9xOcBa/ze+eC1fyppltP0VTBJ0WurMZpUUqhDtsSSNrW3
-         RzbzzBW+iOAg8HCp6eTI2tXy5287h1VSUBXZetAoPXKg9SPc0U1duAZitokV1B+Os8Yu
-         4NCw==
+        d=oss.qualcomm.com; s=google; t=1797599473; x=1798204273; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9IvMfQZpvvuFwwpkp1sLQ5KnAWnb9w9oajo6wI7Pn3M=;
+        b=XY3BJ6oUNqQkN46lTQaB1TvWKHHdw8dLopLI739/pyQrtzNh7nRl63WWr9POsO7RoO
+         wzVOZjbGpMLSzSR48YF6djV8zs/0lUZaZ3RTP7TNZ84a05LYpCZIywrjy5tc8rMwGWQE
+         QVQPPQHURPawIMZJdOBV1cmZS5tyAamnMTouz4w2RTTSxt5vLtw9TtxTS+K9goy6pPFk
+         00Ekr502+wUQLlTHgOTSzqDL3MfJ64SxuXBXE5+/lSaLlKwo/zkYbEOZOFWuTyV/Vzcl
+         NWQ6/2Xtly/IZRpfTfC2y+izA/hXIh9EEgmse/G18bL7CondimRpOiO9BwLxI3Pn7l0Y
+         Z8iA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599451; x=1798204251;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=DYXMC43Pkko8TZbGzlRJsDG4/tDWx8moxrpCAwDYRFE=;
-        b=vT5iP5cxCKYunrAka3iLOq3W/oVvpx4ekguIUZ9+wHoqOj5iB90e+EdtVAN9exvi4a
-         bZFfcggAix28U7IDJ1Swv4ISN34NubRHMprz5aHOvXB/E6gBAmZpw5Jx4wQQ34vga5C8
-         rb9WTJ8S+fxhIsjaKdyKPSAoarnOQFgqB4FNdOGp+7Pw0EDv0A3yqiAeO9Sy9e9z3DAR
-         UEj2iOeWLSBDciXkqOMYX72C5r9XxJQF5E7d/HI9DvH9Dr0vDnk2jCzagYbNYVHMRKE9
-         Bz329nvTHkAG69VXSiVl27DiMPlByt02Bn9H0rzVHx8m+mE/MNSki4ZV1gPxBHJm74ef
-         Rbbw==
-X-Forwarded-Encrypted: i=1; AL+hErFDqUJdR7/ynBH7zo+S177LG1SSJfgjAH4wtcd6T/ha/+ZtGL4Su3caqYvxDMiVPJLjs+LsAgu9ZCOqeSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEgi0Ss212aAorSIqYhDH+p0yrdWLtkKLDTdQbfg/8S+m6iC1w
-	rYy33UlN9C6GIz524v0egMm1v5yoAmEP3+3pWMejn2F/wSeAvU/1YA2N
-X-Gm-Gg: AZFdTZcQfhH38gnvW1KBqT//USKKSgFK/ZLaqmUrgcWkleba/7M2svIeM+gweB/nzWs
-	94UexGx6aW9juAN/JJbizUWvUdZpChv4RwgEwyDq6er6oHp64v9vh0RqJ4ZS81uSZiEZg7mT3Oa
-	Uu5VDSXsfQivQog9yjd834nnkGSunBLKvsnraNqfGuzA4u+2QD1sHAZ+sHYligPc6AIVkI/I6My
-	6IDJycXDySP43OZ2R8StAgPUk2RDCadz8//WjxadDjUuXtTTfrEZevDJ140klnWOE33s2FCgACi
-	+x4mtADV/UvSvvtcmHRwBfZdeqldF0x8MU1vmuQnGOAXtckiY3Xx7yXqPUbsbr6+wfacPRLXBXS
-	SAejNN+Rkbwa2EW3dJclnUslNMzte1oaNpplenhwNgrnDDpdN9aj757+HQwUFcViVaVy7hAzNSy
-	+Mg/MyQs1H3b1xHNeK6Ljm9aSnkjbcf/4krEaeKD3jK//T2usvv+E1ryw5FVw5dexLDCNlIoZ5K
-	ojuXLUpl19X3vGhlBhiTEVSk94edyKpEUYKxkKhpXzRvjEaiMlerenZiDlpb16sawmMgUWrPN1/
-	OG4dUuOmVVPOEBWLBkZGZ8KN6JQ0ArAph6lDMPEAkz5+Bx3jBK22bZzowfZOHBpuk+PkpTdd8ew
-	Tv9gQvkp017dQdUUoe27HOvDQF7HzOa/qCe/fVqxG2WmXSA==
-X-Received: by 2002:a05:600c:4e54:b0:4bd:8a16:c794 with SMTP id 5b1f17b1804b1-4bda5f3fe98mr33466535e9.11.1797599451103;
-        Fri, 18 Dec 2026 05:10:51 -0800 (PST)
-Received: from dev.local ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm202439005e9.6.2026.12.18.05.10.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:10:50 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Date: Fri, 18 Dec 2026 14:10:50 +0100
-Subject: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed
- via pwm1_enable
+        d=1e100.net; s=20260707; t=1797599473; x=1798204273;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9IvMfQZpvvuFwwpkp1sLQ5KnAWnb9w9oajo6wI7Pn3M=;
+        b=CqjRfSuvsQA8zXyN/U3/jww2XWHN1bykgn58OJCBCxO/QbfrA4V63WHBNTz96NRURX
+         5580gXcjoyZ/62M5B1m/KploJnskuJfRr+xVMJ9MAtLSXS3w6JR2cxmVVPAAT1D9hnxW
+         /j3S9kY8r0oU0LFjkxFVzy/glb0bvg9HtvysJyT/dYsIJ7ZAw5zQ4oLXUsaDZOZQrk2M
+         dgsUYIlgtHGFyd/veDQR2rLlLu/X/iay575xRSRPta+NsER9Y7vSHTX4a0ZFbsQH7uVG
+         sTnqWLWwK6qZxouSW9vHogzghYJLD8vtT3K5Q/olMNwzbFfMEVzmf3tR3/p5v8/KiC/V
+         5wSg==
+X-Forwarded-Encrypted: i=1; AL+hErF1hvFEkXXXY86lqJsH5+nC5NZVS3CqyIAAeQZFkdL8cw5vt5gukAW5kO42KdMv0bPYF7TWLJmA+I6aRPg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+FIau9/WXTF8+Q5fSHnolsDLZgTrxdJky8wle+TADWO3LSlBT
+	wD7iDaFydNGKxPJKPLctAFN5aAQMTfvWB1KEGvD6Wn/l/3a7hIUbN1WUyAPXrP35senhdBKTHLL
+	iRDcPSNM05ygXZAJ2f5HvHPZjPVWWzTznRSuZibmUi+rMJg3OtmnHejuBuAdUpL/Yv3M=
+X-Gm-Gg: AZFdTZfG2SprzPtbGdwYPcF8qFtHV+8B/O7qmc51byVfxGzsle8qD8KCXRP54xZfqgE
+	7lS0kGnKJqZb3rhHge1N8MsYyZQ6ZfZ6yWgMl0C4Sxji84w+vMp0jAVrbTlyv6Cd+KR5aDa5WCH
+	wHmlBTbzWKLLcsHXN56KNY0zVYuc0W957jM4BWd7q5WWYZxGHBi5fTY2R554YfiZAgIVQMJlZee
+	LSI9j2BrpMjRWpgJHMIumpm8IPQX0ZtXu/EkfLCEh95xzTiRZcgZD/AaVFJQr1Bet+2AxgwgFgu
+	pvPvA4iL1uH3gCp0scDvgOHAER2NL7XvQAZRRjekd2xj8GXYKn8unIQ8jk0BllcW/z1bYt3VCJH
+	NocJSP3nelRSAaZNQ3vb9+n0P6OHZCekPxVLu9r2PTrWWDvfKAmy+qmhQavI5MztxzUY/SN2oAG
+	8TBW16zA==
+X-Received: by 2002:a05:6123:420f:10b0:5f0:2e48:e418 with SMTP id 71dfb90a1353d-5f1bf8f6b7dmr2724159e0c.0.1797599473305;
+        Fri, 18 Dec 2026 05:11:13 -0800 (PST)
+X-Received: by 2002:a05:6123:420f:10b0:5f0:2e48:e418 with SMTP id 71dfb90a1353d-5f1bf8f6b7dmr2724121e0c.0.1797599472838;
+        Fri, 18 Dec 2026 05:11:12 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c569682a870sm160134366b.23.2026.12.18.05.11.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:11:12 -0800 (PST)
+Message-ID: <f1d45e77-cdd0-4136-b77c-b7e7e8fc31a6@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 14:11:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,354 +116,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: qcom: Add PMIC thermal support for Agatti
+ QRB2210-RB1 platform
+To: Raj Aryan <raj.aryan@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261029-pm4125-adc-thermal-v2-1-8f405d9dac96@oss.qualcomm.com>
+ <8ddb1fcb-5d16-4a58-8279-a8f574021626@oss.qualcomm.com>
+ <au2aS7m7DrpA6B9R@hu-raryan-hyd.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <au2aS7m7DrpA6B9R@hu-raryan-hyd.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42QS26EMBBEr4K8TkduAyZmlXtEs2jj9uCI32DDJ
- Bpx9wATKdssn1SqV90PEXkOHEWdPcTMa4hhHHZQL5loWhquDMHtLJRUGhVq8EwJOh7GdYR7H2B
- MLc/gl66LE7MD71BVZF1VKRZ7yzSzD1+n4ePy5LjYT27SUfubmPm27Or0jP2Z64w8a12yhe6Qe
- Rpguvdg3ywW0hgrtapXdbRYigzN2Pch1RnnpEnmVjExFliRlkTemJJRo8GmqHIjqSnFsagNMY3
- z9/mCFc8B/752RUDYLb5gZxuH+v3aU+he9yHism3bD0+alxJgAQAA
-X-Change-ID: 20261216-feat-lenovo-wmi-other-fullspeed-fd127abd772e
-To: Punnay Sharma <punnaysharma805@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
- Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Antheas Kapenekakis <lkml@antheas.dev>, 
- Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
- platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599450; l=12197;
- i=karpenkovladyslav227@gmail.com; h=from:subject:message-id;
- bh=p7RR28atkKdn177wM/PAk0BSnI9BSeQaL3pyw27tbgc=;
- b=manVza+2xFX1fkZcP2DO4gG7stqI2wkffmz+HqLgbH8y3dj8YNFb3jTKu0Fk+vEs6LZaZta2z
- oduJYRBfLDtD8JoagOqsFSMroN0pr2ebTGJHUe0tAzf/wj3KCcs4Vea
-X-Developer-Key: i=karpenkovladyslav227@gmail.com; a=ed25519;
- pk=w7IGqmD9QlFJxWxRLOSj23do9QEIuVMCQHSHtzenNJI=
+X-Proofpoint-GUID: _OHNMfE2E0nONON7qkmOVC5zroP0Enur
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX/DaF4S4c9KJM
+ NCG5Tt9rasKqKXAA12MtnQ8neexMOEOSesM70qHi7OzTOIYFoBKzATLXzXdiObKJF0eqJQxBm3g
+ nEBqqtFprOZre6vUnaaTxW9B6gPbRpk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX+Hcn44bwEYvp
+ WDT7R0/buwqt6/acaEPPRGxTNHhiA9zEDy5JexOtw1vpJ5wiAw2tf2KjpJ/vbSbmpehFm+4KCGd
+ W/3tzMoF59b4yaMKkCrmf6tDl6Ve/gQQxmcoeNqctg8+U0jTI/uRoT/5b5jKsWSYPKvbFmQPcBC
+ qOY0o0Ax3wIV8ElVvSXh46t1mQk9U3kSdZAQNtdC64tMTNcj0cP6yPHr/yQfOO5/kggwRAVPKQZ
+ wP+m+shzEz7kCxIz6vOSjEYXODkOyYlPZYaHeZ3ksUlNR0SQP9Cm6Dv0FCg1evE2mCTBWmWDHG4
+ h8mEFT19vWgJI1xnLNWaAORNqEIbej3uyjzmACkykm+SDJ9Ba8ST6CotPbQUnmGelDOhMfrDbhX
+ YpFFxg1++6MuwIBD1m0sCrAizr75/GdJKfyFFzYr86wMNXawuW2pl5vLu4F/c7LyI4hkMZRd9Tp
+ ua6MaLlIxiKmb740VhQ==
+X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b2530f1 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=fnr9FNEcw7MFidiveuQA:9 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-ORIG-GUID: _OHNMfE2E0nONON7qkmOVC5zroP0Enur
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180052
 
-The Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) has no LENOVO_FAN_TEST_DATA
-and its per-fan RPM setters are no-ops, so its fans are exposed
-read-only. Its LENOVO_CAPABILITY_DATA_00 still advertises the global Fan
-Full Speed switch, which toggles all fans between automatic control and
-full speed.
+On 11/6/26 10:13 AM, Raj Aryan wrote:
+> On Mon, Nov 02, 2026 at 02:06:27PM +0100, Konrad Dybcio wrote:
+>> On 10/29/26 2:47 PM, Raj Aryan wrote:
+>>> Add ADC channels for msm, quiet and xo thermistors along with
+>>> their ADC thermal bridge nodes and thermal zones for PMIC
+>>> thermal mitigation.
+>>>
+>>> Signed-off-by: Raj Aryan <raj.aryan@oss.qualcomm.com>
+>>> ---
+>>> Changes in v2:
+>>> - Moved XO channel into pmic DTSI file. 
+>>
+>> You only moved the channel, not the associated nodes, please
+>> complete that.
+>>
+>> Konrad
+> 
+> This change is specific to agatti QRB2210-RBI board, if we move the
+> associated nodes in pmic DTSI file, then it might get included by 
+> other board files which might not be exposing them.
 
-When no fan channel is tunable and the switch is advertised with GET and
-SET support and an initial read succeeds, expose pwm1_enable without
-pwm1. Accept 0 (full speed) and 2 (auto) and return -EINVAL otherwise.
-Per-channel control already owns pwmX_enable with 0 simulated through
-the RPM setter, so prefer per-channel control whenever it is exposed.
+But that's the point, the XO channel will always be there, no?
 
-SetFeatureValue() gives no reliable confirmation that a write took
-effect (the no-op RPM setters on this laptop return 0), so read the
-switch back after each write and return -EIO on a mismatch.
-
-On the tested laptop, the EC retains the switch across platform profile
-changes but acts on it only on AC power in the custom profile, where
-both fans ramp to 5200 RPM. In other profiles or on battery, pwm1_enable
-still reads 0 while the switch is set, even though the fans follow the
-automatic curve. Do not gate writes on the GameZone thermal mode: the
-HWMON interface does not depend on lenovo-wmi-gamezone, and GameZone
-still reports custom on battery.
-
-Signed-off-by: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
----
-Rebased on v2 of Rong Zhang's "Improve fan reporting and add simulated
-PWM control" series [1] for Punnay Sharma to carry in the Fan Method
-series.
-
-AI coding assistants (Gemini, Claude, and Codex) helped with code
-drafting, review, and changelog editing; all changes were verified and
-hardware-tested on the target laptop by the author.
-
-[1] https://lore.kernel.org/platform-driver-x86/20261218-lwmi-fan-pwm-v2-0-f2546bdfa010@rong.moe/
-
-Changes in v2:
-- Rebase on v2 of Rong Zhang's fan reporting / simulated PWM series and
-  drop the documentation hunk picked up there.
-- Merge fullspeed_supported and fullspeed_exposed into a single
-  expose_fullspeed flag.
-- Move Full Speed handling into the hwmon_pwm switch blocks and call
-  lwmi_om_fan_fullspeed_set() directly in lwmi_om_hwmon_write().
-- Document the valid == 0 guard with an inline comment.
-- Replace the specific laptop model in lenovo-wmi-other.rst with
-  "on some devices".
-- Link to v1: https://patch.msgid.link/20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com
----
- Documentation/wmi/devices/lenovo-wmi-other.rst |   8 ++
- drivers/platform/x86/lenovo/wmi-other.c        | 127 +++++++++++++++++++++++++
- 2 files changed, 135 insertions(+)
-
-diff --git a/Documentation/wmi/devices/lenovo-wmi-other.rst b/Documentation/wmi/devices/lenovo-wmi-other.rst
-index 78475ce49..a2616dbca 100644
---- a/Documentation/wmi/devices/lenovo-wmi-other.rst
-+++ b/Documentation/wmi/devices/lenovo-wmi-other.rst
-@@ -70,6 +70,14 @@ Writing 0 (no fan speed control) to pwmX_enable sets the fan to the maximum
- mapped RPM, but reading back in this case will return 1 (manual) because the
- full speed behavior is simulated using manual control.
- 
-+If no fan channel is tunable and the firmware advertises a readable and
-+writable global Fan Full Speed switch that can be read at registration,
-+pwm1_enable is exposed without pwm1 and controls all fans at once. Writing 0
-+requests full speed and writing 2 restores automatic control; other values
-+return -EINVAL. Reading returns the switch state (0 or 2), which may differ
-+from actual fan behavior: on some devices the EC retains the switch across
-+platform profile changes and honors it only on AC power in the custom profile.
-+
- LENOVO_CAPABILITY_DATA_01
- -------------------------
- 
-diff --git a/drivers/platform/x86/lenovo/wmi-other.c b/drivers/platform/x86/lenovo/wmi-other.c
-index c25cd969a..4b55e8580 100644
---- a/drivers/platform/x86/lenovo/wmi-other.c
-+++ b/drivers/platform/x86/lenovo/wmi-other.c
-@@ -86,6 +86,7 @@ enum lwmi_feature_id_psu {
- 	LWMI_FEATURE_ID_PSU_CHARGE_BEHAVIOUR =	0x02,
- };
- 
-+#define LWMI_FEATURE_ID_FAN_FULLSPEED 0x02
- #define LWMI_FEATURE_ID_FAN_RPM 0x03
- 
- #define LWMI_TYPE_ID_CROSSLOAD	0x01
-@@ -114,6 +115,10 @@ enum lwmi_feature_id_psu {
- #define LWMI_CHARGE_TYPE_STANDARD	0x00
- #define LWMI_CHARGE_TYPE_LONGLIFE	0x01
- 
-+#define LWMI_ATTR_ID_FAN_FULLSPEED                                      \
-+	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_FULLSPEED, \
-+		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_TYPE_ID_NONE)
-+
- #define LWMI_ATTR_ID_FAN_RPM(x)                                   \
- 	lwmi_attr_id(LWMI_DEVICE_ID_FAN, LWMI_FEATURE_ID_FAN_RPM, \
- 		     LWMI_GZ_THERMAL_MODE_NONE, LWMI_FAN_ID(x))
-@@ -215,6 +220,7 @@ struct lwmi_om_priv {
- 		bool capdata00_collected : 1;
- 		bool capdata_fan_collected : 1;
- 		bool has_fan_test_data : 1;
-+		bool expose_fullspeed : 1;
- 	} fan_flags;
- 
- 	enum power_supply_charge_behaviour charge_behaviour;
-@@ -245,6 +251,10 @@ struct lwmi_om_priv {
-  * 4. expose_all_fans skips the probe and keeps channels without a usable constraint;
-  *    relax_fan_constraint makes fanX_target tunable, but only for channels kept by
-  *    expose_all_fans.
-+ * 5. When no fan channel is tunable and capdata00 advertises LWMI_ATTR_ID_FAN_FULLSPEED,
-+ *    a single pwm1_enable (0=full speed, 2=auto) is exposed as a device-wide fallback.
-+ *    Per-channel tuning (including via expose_all_fans + relax_fan_constraint) takes
-+ *    precedence.
-  */
- static bool expose_all_fans;
- module_param(expose_all_fans, bool, 0444);
-@@ -314,6 +324,64 @@ static int lwmi_om_fan_get_set(struct lwmi_om_priv *priv, int channel, u32 *val,
- 	return (retval == 0 || retval == 1) ? 0 : -EIO;
- }
- 
-+/**
-+ * lwmi_om_fan_fullspeed_get() - Get global fan Full Speed switch state
-+ * @priv: Driver private data structure
-+ * @enable: Output pointer for the current switch state
-+ *
-+ * Return: 0 on success, or an error code.
-+ */
-+static int lwmi_om_fan_fullspeed_get(struct lwmi_om_priv *priv, bool *enable)
-+{
-+	struct wmi_method_args_32 args = {
-+		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-+	};
-+	u32 retval;
-+	int err;
-+
-+	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_GET,
-+				    (unsigned char *)&args, sizeof(args), &retval);
-+	if (err)
-+		return err;
-+
-+	if (retval > 1)
-+		return -EIO;
-+
-+	*enable = retval;
-+	return 0;
-+}
-+
-+/**
-+ * lwmi_om_fan_fullspeed_set() - Set global fan Full Speed switch state
-+ * @priv: Driver private data structure
-+ * @enable: True to enable Full Speed, false to restore automatic control
-+ *
-+ * Updates the firmware's global fan Full Speed switch and reads it back to
-+ * verify that the firmware latched the switch.
-+ *
-+ * Return: 0 on success, or an error code.
-+ */
-+static int lwmi_om_fan_fullspeed_set(struct lwmi_om_priv *priv, bool enable)
-+{
-+	struct wmi_method_args_32 args = {
-+		.arg0 = LWMI_ATTR_ID_FAN_FULLSPEED,
-+		.arg1 = enable,
-+	};
-+	bool readback;
-+	int err;
-+
-+	err = lwmi_dev_evaluate_int(priv->wdev, 0x0, LWMI_FEATURE_VALUE_SET,
-+				    (unsigned char *)&args, sizeof(args), NULL);
-+	if (err)
-+		return err;
-+
-+	err = lwmi_om_fan_fullspeed_get(priv, &readback);
-+	if (err)
-+		return err;
-+
-+	return readback == enable ? 0 : -EIO;
-+}
-+
- /**
-  * lwmi_om_hwmon_is_visible() - Determine visibility of HWMON attributes
-  * @drvdata: Driver private data
-@@ -335,7 +403,14 @@ static umode_t lwmi_om_hwmon_is_visible(const void *drvdata, enum hwmon_sensor_t
- 	if (type == hwmon_pwm) {
- 		switch (attr) {
- 		case hwmon_pwm_input:
-+			if (priv->fan_flags.expose_fullspeed)
-+				return 0;
-+
-+			fallthrough;
- 		case hwmon_pwm_enable:
-+			if (priv->fan_flags.expose_fullspeed)
-+				return channel == 0 ? 0644 : 0;
-+
- 			type = hwmon_fan;
- 			attr = hwmon_fan_target;
- 			break;
-@@ -467,6 +542,18 @@ static int lwmi_om_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
- 						       clamp_val(retval, min_rpm, max_rpm));
- 			return 0;
- 		case hwmon_pwm_enable:
-+			if (priv->fan_flags.expose_fullspeed) {
-+				bool fullspeed;
-+
-+				err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-+				if (err)
-+					return err;
-+
-+				*val = fullspeed ? LWMI_FAN_PWM_ENABLE_FULL
-+						 : LWMI_FAN_PWM_ENABLE_AUTO;
-+				return 0;
-+			}
-+
- 			*val = priv->fan_info[channel].last_target == LWMI_FAN_RPM_AUTO
- 				? LWMI_FAN_PWM_ENABLE_AUTO : LWMI_FAN_PWM_ENABLE_MANUAL;
- 			return 0;
-@@ -508,6 +595,17 @@ static int lwmi_om_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
- 						      val);
- 			break;
- 		case hwmon_pwm_enable:
-+			if (priv->fan_flags.expose_fullspeed) {
-+				switch (val) {
-+				case LWMI_FAN_PWM_ENABLE_FULL:
-+					return lwmi_om_fan_fullspeed_set(priv, true);
-+				case LWMI_FAN_PWM_ENABLE_AUTO:
-+					return lwmi_om_fan_fullspeed_set(priv, false);
-+				default:
-+					return -EINVAL;
-+				}
-+			}
-+
- 			switch (val) {
- 			case LWMI_FAN_PWM_ENABLE_FULL:
- 				val = max_rpm;
-@@ -632,6 +730,7 @@ static bool lwmi_om_fan_probe_ro(struct lwmi_om_priv *priv, int channel)
-  */
- static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
- {
-+	bool has_tunable = false;
- 	int i, valid;
- 
- 	if (WARN_ON(priv->hwmon_dev))
-@@ -658,11 +757,15 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
- 			continue;
- 
- 		if (priv->fan_info[i].min_rpm >= 0 && priv->fan_info[i].max_rpm >= 0) {
-+			if (priv->fan_info[i].supported & LWMI_SUPP_SET)
-+				has_tunable = true;
- 			valid++;
- 			continue;
- 		}
- 
- 		if (expose_all_fans) {
-+			if (relax_fan_constraint && (priv->fan_info[i].supported & LWMI_SUPP_SET))
-+				has_tunable = true;
- 			warn_disabled = (!relax_fan_constraint &&
- 					 (priv->fan_info[i].supported & LWMI_SUPP_SET));
- 		} else if (!priv->fan_flags.has_fan_test_data && lwmi_om_fan_probe_ro(priv, i)) {
-@@ -684,12 +787,29 @@ static void lwmi_om_hwmon_add(struct lwmi_om_priv *priv)
- 		}
- 	}
- 
-+	/* Do not expose global Full Speed when fan reporting is unavailable. */
- 	if (valid == 0) {
- 		dev_warn(&priv->wdev->dev,
- 			 "fan reporting/tuning is unsupported on this device\n");
- 		return;
- 	}
- 
-+	if (priv->fan_flags.expose_fullspeed) {
-+		if (has_tunable) {
-+			priv->fan_flags.expose_fullspeed = false;
-+		} else {
-+			bool fullspeed;
-+			int err;
-+
-+			err = lwmi_om_fan_fullspeed_get(priv, &fullspeed);
-+			if (err) {
-+				dev_dbg(&priv->wdev->dev,
-+					"failed to probe fan full speed: %d\n", err);
-+				priv->fan_flags.expose_fullspeed = false;
-+			}
-+		}
-+	}
-+
- 	priv->hwmon_dev = hwmon_device_register_with_info(&priv->wdev->dev,
- 							  LWMI_OM_HWMON_NAME, priv,
- 							  &lwmi_om_hwmon_chip_info,
-@@ -749,6 +869,7 @@ static void lwmi_om_fan_info_init(struct lwmi_om_priv *priv)
- 	priv->fan_flags.capdata00_collected = false;
- 	priv->fan_flags.capdata_fan_collected = false;
- 	priv->fan_flags.has_fan_test_data = false;
-+	priv->fan_flags.expose_fullspeed = false;
- }
- 
- /**
-@@ -767,6 +888,12 @@ static void lwmi_om_fan_info_collect_cd00(struct lwmi_om_priv *priv)
- 		priv->fan_info[i].supported = err ? 0 : capdata00.supported;
- 	}
- 
-+	err = lwmi_cd00_get_data(priv->cd00_list, LWMI_ATTR_ID_FAN_FULLSPEED, &capdata00);
-+	if (!err &&
-+	    (capdata00.supported & (LWMI_SUPP_VALID | LWMI_SUPP_GET | LWMI_SUPP_SET)) ==
-+	    (LWMI_SUPP_VALID | LWMI_SUPP_GET | LWMI_SUPP_SET))
-+		priv->fan_flags.expose_fullspeed = true;
-+
- 	priv->fan_flags.capdata00_collected = true;
- 	lwmi_om_hwmon_add(priv);
- }
-
----
-base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
-change-id: 20261216-feat-lenovo-wmi-other-fullspeed-fd127abd772e
-prerequisite-change-id: afe665eb-lwmi-fan-pwm-b8b14099b062:v2
-prerequisite-patch-id: b951b3f5c2af854d2084e512abd935b10ed3d42e
-prerequisite-patch-id: c5e39018bf02afb3762cffa3e05d05c444b4fbdd
-prerequisite-patch-id: 8c670d08a1ebfb2820c02a47f0a202f612886335
-prerequisite-patch-id: 4d5cbc42ace1acbce84067cf27adb83bf4bd3fa9
-prerequisite-patch-id: 76efe569dc9a5d6f53154c1f9ae9e7fa26efc617
-prerequisite-patch-id: b0839fd08c0ddf10e065264f268ae09a36a1881d
-
-Best regards,
---  
-Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-
+Konrad
