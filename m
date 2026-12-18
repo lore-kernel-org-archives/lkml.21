@@ -1,77 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608154;
-	b=a4Rm4QuRxBxN5T7L1FeKsRYmzlOrBgz4XwhFh4GjjuBaE5ZcNsTBbZZVNBd2B2OajVSs
-	 mGJ79OntqQcntKHM6R1qrPx0ZILXrHGoGlgx4PW5K/i/bwmsMk3QdGzBZetyLa3D8loGm
-	 d+eqK3LnKKItQUOfo9kGzTiieU+o1fqeOuDQteZjeZ2+ZOh39S83VO4jCDFbIYZKeP75D
-	 5YzO30fYn7WGoIEBHQSUGP6aNj6GNj1BTuGfA4Y4HEXo+L8yJFT5Asdv+a2XvzvYxIenX
-	 d4WCiSIt6m10Vu27Y8LuqxrNgTRX290D0hYOI1pfJFvj2FK5NidVGUGwelwpK3uV65w==
+	t=1797608185;
+	b=xWjhRmiRn3+JCgvTTyugawlc8lb1+LOkm8dAYvl/c5d3JSo7fG5467VO3gHLPho7BcQV
+	 VnGGspj0np293gsJzkAmYx4s8uRrB8L8hRSOTH4AJvpoJJEHZuo6t9uQvjGsu4BAcVDOd
+	 cmCF0m7LlGNKxMLEy3IjBmew0Sk+pcx0vFo1NGpPshEOR8toxW58yW3Hspbcbj2k8Jumu
+	 BOtiapiwp99EHGdhWmepxdMZWBVdRkYnixNbVrLB5eW6WbHUwUesdhla0s9s6V2csIa2m
+	 kDDKponhFMu8Z+mVFb3m0CpQAZNaxIuHFS4hK5nOLGxWnodzZjYcDUrmuWX0QhJftvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608154;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=4jHmXDG2Pn+Ie8Ac+UNSCRYS5GseBfZlwmLJ3mcnEww=;
-	b=IvLVB3EOwuZAAFO+4K/YskGa4kPJUz2z8mZQ4Aiecy5uYlFRxQ8nBPetauuxmON2asw/
-	 HIsUgwrXwj+kWlWTUPx5KoWT4zYMXRqhj42uZGDRk5XKCiS6PAf/3lhrptBmL9yAI83dV
-	 YmpZCHApwNcoG7asIS4koxoXuwihs4nc04YHLdSLhZdKWiqcuwt333ZJT07R80tJSmfzv
-	 NKHLG5A/nvcSQhFBwDY7zAxxB4Dx+wkzfy+Mzz40wnR8Hk/Q3fwjTxMTu3glhrgHNLBIO
-	 An6Iz4L795c++1DqSpV3vcw+mNUAEectdzKuy0G/YcyMFiPTvuP3qCGxT0Mvf6qY2jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608185;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Reply-To:To:Cc:Subject:Date:
+	 X-OQ-MSGID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HKCU/0ciZbxUeUITXNZNwEME7d2PcBhaT4VBPOwA/40=;
+	b=hQOniX+y6UhnNZ+L3bHAwDAkiURxLtvNDouc+VqxaolSo+ZLJy+cUwsiJGRtE8j3LVnu
+	 ZD15oj29AXmi5cjkfQGdPZW/0MINVGVMo6r1BPjWVHccjzgfzT9RFQJvGjV1UCfMzzGU3
+	 j7kZWm70jKNLDv5XtIiuRZJq3gvQwM80dTsGTqTvS9xTraP4dyeAXGZq6p8e+c4Y5IpMa
+	 qJc5RorivG81IK6xYjbb/J83XBgpcu/rBmhQ7H+znqqFUtWViXZogEmGZgU1UK9IA+Eoz
+	 9SWMpst/L9Z/gxEOBpEx6azC3C9Lg5FfrzIuhuvq06mX/diuMapnFOWa/7UBa2iq3aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=V91FZOVV;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hO0ztA+u;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A43F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A43F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D0A606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:36:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D0A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=V91FZOVV
-DKIM2-Signature:  i=1; m=1; t=1797608150;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:GnxannUK2aR8l5PiI00Wy4Pk++/o
-   mrqs/VXBmARIUBDxwO0GD2hLIar71C+vxKuIWBCr9H8jKConuKIElnNcsLRC2xYBdH4zsQ1HN+W
-   jKx+6m1edhMQMAWs5j5LLJ3Q0mE/K6JDW6ypRFY1WJf9xkFxA5oZfmvRqEpa/ZN9XmG+KLLd02d
-   n4+D40JfNgquBFb4pYByEONMWnAPWdimNi9LDFQJ9qbN3LWBJBBS7o2DrqXCxm+Z5aJ4jnRjz+u
-   cajuSnLgfWCaYo6YoIED1449ui/5Symi2ZxQcXcq32oragKGGU73/fK5AmIgCJYVb/BoWi7f5fc
-   TKnoat++5I9LGg==;
-Message-Instance:  m=1;
- h=sha256:
-   1+j0kgH+Q2DLkzuUQ5a+TtZJl7TbwADprjUSBYxu+Eg=:
-   7YfqZOLmvzrksln/dFwWAJmZDzrfbLG9rAaLPDjUq1o=,
-  sha512:
-   uTLPV7wwZ4sccTo3Ps3BEw5I6NoSergjEF3cmEF4vL5bZKMRrI2VdDSyJgxiK5np1zHzDudOGGUsDxh+UtPwHg==:
-   7vCoj5CD7Ew49xDMCHV8iG7/fnste1DNGXsKFgajyAKVI2BFDJiVjRKqqOHuWPf7Khow0aS2FOOW+lm2GSTZ2Q==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1797608150; x=1798212950; i=deller@gmx.de;
-	bh=4jHmXDG2Pn+Ie8Ac+UNSCRYS5GseBfZlwmLJ3mcnEww=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=V91FZOVVPK6v9iKg1aLEQHYd8l29FcAFmPl8zlyk+yffBUfVs5WasHc+pFgPfVAV
-	 chTXJOVX0SzZrk0a8dk9Hu40h8U49CiTRr2gYPC++ro3MZMM2L5MziDRZMWtgYLMd
-	 wkBz1JDkSFSjbDJjDlp2PqS5jszUjrFsZsEge37I4RT8FdNeUiBkxD/JhufUAW0HX
-	 flmtA51jT0dh5qYBM08mmNJrsNqrAuzVFMBmqj/AOj7yLHzk4QwU6WbsxldwEObsy
-	 ybO4KOmWUreSf+3FhgP63+hfe63OYKObvQ7VeAuL94sCyIDG9Yofx1LWNzVqXAVjM
-	 FhQ4UYdyu1QoIJALMA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mxm3K-1ybUGu0q0E-00vrvs; Fri, 18
- Dec 2026 16:35:50 +0100
-Message-ID: <4ebd2788-9f28-464e-a94e-269f1d126a7a@gmx.de>
-Date: Fri, 18 Dec 2026 16:35:46 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=hO0ztA+u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797608179; bh=HKCU/0ciZbxUeUITXNZNwEME7d2PcBhaT4VBPOwA/40=;
+	h=From:Reply-To:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hO0ztA+ufgIIQM89rsjeoQDmylluFe9rnL2SCoFEwTbV9LC0qwyf/TQJaNjStZEMn
+	 gt9flsJIuj12/IxWGLpQxxvKHTjlpPQ2aRBYMda/XkMst4avg25KLzr+2ulZZgUuim
+	 5i16yQydUZe3nCZDEoJVz1JZyvjsHdicXqzT86UA=
+Received: from [127.0.1.1] ([2409:8a7c:2450:7891:dd0e:cd09:6aa2:2dcb])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 9102BCA9; Fri, 18 Dec 2026 23:36:16 +0800
+X-QQ-mid: xmsmtpt1797608176tbfpos34f
+Message-ID: <tencent_515DAEB8ADD55DC97B68F39F77D06824E106@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5EvF8Jms1MI9LSUXKjpW08g44RJR1wLL0n/HeXtwNCRXbhilxLV
+	 GlZrjgkON91O3hIBSA869gsLPHPlM9ChAx7SzAK9zSXWa/PiOsTcXL22ujH7wx1we0CLzrqlNi8T
+	 /4KP4tjld4TEnynZIY4Q/nLEgSXDrgvZNK9TXEckj5k8cdBhOTkPajHBHqKog79nDmBVrf8gZNPB
+	 xd5h/a8r2Vt+hGxRwnqUizJMJW1yDT+x1k3+Ec8yo9TgNMhnwG8oM/HA0+PGQj8gL/EKEvwtavsQ
+	 kG1W9AZZtBPbiNgemCzLMCygq/lbXWfHBYBEJJsjrIwUSFZGWQ/SEnja9vxKzqQ6WnE68qnVPR+J
+	 vTlNBDm865gCPQq71Zez3oILIsqT3D9M66mYmppdt1DVPcWgWI+1r70WMenZyElRx9PqR0U+XbQL
+	 7EnQo98bHnE4myzEVb9KDUYKV73gR8keVk6jv//6meG+qC6gi2YKRDMOTRfG5hESQUmikoYDWmFU
+	 UTuSx9p8X0VMcxx6HhXQjN10EZ0CFVeI+U166EaXDenXxOXkPGhfm/uHZIfI0SI7eWnxWx4w2+iB
+	 1jTLdJjdIS1BUKFFV5J+6eG2Z9kjtrdN9NOi25n2QAxciPsH2Bq0XlOvDyBAICnNwylm24kzKTHL
+	 ZE45WVjHYfDiiPHG6sGAbWRyCCJ0DOCn7J44XvmRdnI1BxdXf68X9ShUCLM/IQGHu9tqRm3Ax6Re
+	 7BWjYCt362umFLGuYtruulheYKhcGlB8ewcobBVUTfhbfnK22WO8TdpajyUVnmXm8leS01RWUAt1
+	 NrUotIsSyhDhNtcXY+XdSFLr6uDP3Tk2qQC2JXwcJn40gQsIJOqxAihZKUE92vymETvR1MhCRbLT
+	 4jXCFVE/qf1ECkY2HRQFcIO/mgMsukV0EdGpTNjHcNHMQgvlvE2iuo0MUWgxgQLziKJ1da8dWwgz
+	 YzqHAM4scsG1jgnYl95gBMnDlkT0q4ueToGVK4V0zFvJzFcksztzuGU4X16OC/9G8uw6iaHjw98z
+	 BNxC00Fbv3bRbIk/w//koeXFj/0U7S2pZAvml2ky+DOPndfeZdCZspC9aMBU2A9IuT3bgRigI7wz
+	 kBi8KJ
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Jiang Tianyou <jiangtianyou189@qq.com>
+Reply-To: Jiang Tianyou <jiangtianyou189@gmail.com>
+To: krishna.chundru@oss.qualcomm.com, jingoohan1@gmail.com,
+ lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com,
+ mani@kernel.org
+Cc: jiangtianyou189@gmail.com, robh@kernel.org, rathodpriyank@google.com,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] PCI: dwc: Do not treat all-ones read as enabled iATU
+Date: Fri, 18 Dec 2026 15:36:15 -0000
+X-OQ-MSGID: <179760817584.183253.3543096344907715787@qq.com>
+In-Reply-To: <84a7c06c-843b-4912-9ca7-71d1b47553c2@oss.qualcomm.com>
+References: <20261218-pci-dwc-iatu-all-ones-v3-1-25fb839144da@gmail.com>
+ <84a7c06c-843b-4912-9ca7-71d1b47553c2@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,266 +85,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
- architectures
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Helge Deller <deller@kernel.org>, Max Filippov <jcmvbkbc@gmail.com>,
- linux-kernel@vger.kernel.org, sparclinux@vger.kernel.org,
- Chris Zankel <chris@zankel.net>, Arnd Bergmann <arnd@arndb.de>,
- Geert Uytterhoeven <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-parisc@vger.kernel.org,
- TAKANO Mitsuhiro <takano32@gmail.com>,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- Andreas Schwab <schwab@linux-m68k.org>
-References: <20261217203946.4540-1-deller@kernel.org>
- <20261217203946.4540-2-deller@kernel.org> <20261218132811.70a09a6a@pumpkin>
- <94c1a905-17ee-4ec6-be5e-5934d2cdf530@gmx.de>
- <20261218143305.7b8d3d8e@pumpkin>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <20261218143305.7b8d3d8e@pumpkin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:rP63bP1w3z9LolCYitUfYHHobAZ5XGCgdmG0UMx6ifBRrBuG7ja
- DdsBs47eV2TZ5kvRjKkkpXQVWS3POO2lNqjl8579UdIgWG2cKlvFcoKd+8HhFm+KEMB9YBj
- LakJy74WCrhAalNnC6UL7b1OAQHdhLhf3aL83KgIAcnReLSn2TfM0vFQ//2eu1ld/vbGubO
- 1J+kePlDOqCs4SfNDW3qg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:3wK+AXBxzZM=;XpIqVk7pw4dwkeFFmG06/p3Ukeu
- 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
- 78wexiTI9SFGhw/DHsFFUpCn
 
-On 12/18/26 15:33, David Laight wrote:
-> On Fri, 18 Dec 2026 14:38:24 +0100
-> Helge Deller <deller@gmx.de> wrote:
->=20
->> On 12/18/26 14:28, David Laight wrote:
->>> On Thu, 17 Dec 2026 21:39:40 +0100
->>> Helge Deller <deller@kernel.org> wrote:
->>>   =20
->>>> From: Helge Deller <deller@gmx.de>
->>>>
->>>> The comment for the msqid64_ds states that:
->>>> "On big-endian systems, the lower half [of the 64-bit time entries] i=
-s
->>>> in the wrong place."
->>>>
->>>> This is wrong for some big-endian architectures which have an own cop=
-y of this
->>>> struct and store the 64-bit value at the correct place in high/low la=
-yout.
->>>>
->>>> Drop this statement and add an implementation for 32-bit big-endian t=
-argets,
->>>> so that upcoming patches can drop the architecture-specific headers a=
-nd switch
->>>> to this generic header instead.
->>>
->>> Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
->>> for the msg_time fields.
->>
->> It might be "clearer", but that would be very wrong.
->> __kernel_ulong_t resolves sometimes to "long long" (u64) even on a 32-b=
-it
->> platform. x32 and MIPS n32 seem to be such platforms.
->=20
-> Right, but you have a test that checks for that condition.
-> So after:
->>>> +#if (__BITS_PER_LONG =3D=3D 64) || defined(__mips64) || defined(__x8=
-6_64__)
->=20
-> The following are always 64bit
->=20
->>>> +	__kernel_long_t msg_stime;	/* last msgsnd time */
->>>> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
->>>> +	__kernel_long_t msg_ctime;	/* last change time */
->>>> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
->>>> +      defined(__PPC__)      || defined(__powerpc__)	|| \
->>>> +      defined(__sparc__)    || defined(__hppa__)
->=20
-> These are always 32bit
->=20
->>>> +	__kernel_ulong_t msg_stime_high; /* last msgsnd time */
->>>> +	__kernel_ulong_t msg_stime;
->>>> +	__kernel_ulong_t msg_rtime_high; /* last msgrcv time */
->>>> +	__kernel_ulong_t msg_rtime;
->>>> +	__kernel_ulong_t msg_ctime_high; /* last change time */
->>>> +	__kernel_ulong_t msg_ctime;
->>>>    #else
->=20
-> As are these
->=20
->>>> -	unsigned long	msg_stime;	/* last msgsnd time */
->>>> -	unsigned long	msg_stime_high;
->>>> -	unsigned long	msg_rtime;	/* last msgrcv time */
->>>> -	unsigned long	msg_rtime_high;
->>>> -	unsigned long	msg_ctime;	/* last change time */
->>>> -	unsigned long	msg_ctime_high;
->>>> +	__kernel_ulong_t msg_stime;	/* last msgsnd time */
->>>> +	__kernel_ulong_t msg_stime_high;
->>>> +	__kernel_ulong_t msg_rtime;	/* last msgrcv time */
->>>> +	__kernel_ulong_t msg_rtime_high;
->>>> +	__kernel_ulong_t msg_ctime;	/* last change time */
->>>> +	__kernel_ulong_t msg_ctime_high;
->>>>    #endif
->=20
-> The fields lower down to have to be __kernel_long.
->=20
->>> And/or test sizeof(__kernel_ulong_t) =3D=3D 8 instead of __BITS_PER_LO=
-NG =3D=3D 64.
->>
->> Not 100% sure. I kept the __BITS_PER_LONG because it was there before.
->=20
-> If you check sizeof(__kernel_ulong_t) you don't need the architecture ch=
-ecks.
-> It is also what you actually want to know.
-> (Since no 64bit arch seems to have a word-swapped time!)
+On 12/18/2026 7:03 PM, Krishna Chaitanya Chundru wrote:
+> Still there is no explanation why you will log floods, you might see atmost
+> one or two logs only, lets for current config access you will see all F's, =
+but
+> for next transaction you will see link not up and atu setup itself will not=
+ be
+> called.
+>
+> dw_pcie_link_up() is indeed racy that is why we are having this patch to
+> address it, but I don't see why we will see flood of logs.
+>
+> Let me know if I miss something here.
 
-Please see the v5 patch... That one should have everything correct.
+Hi Krishna,
 
-Helge
+What I observed on Exynos 7420 is not just a one-off race during link
+down: after a sudden link-down/retrain, the ELBI LTSSM register returns
+to L0 so dw_pcie_link_up() continues to return true on all subsequent
+transactions, while the DWC DBI/iATU slave interface remains stuck
+returning 0xffffffff until the controller is hard-reset.
+
+In that state, every subsequent downstream config access (for example
+during driver error handling or config space reads) passes the link-up
+check and hits dw_pcie_prog_outbound_atu() repeatedly, which floods the
+kernel log without ratelimiting.
+
+On platforms where it only happens once or twice, dev_err_ratelimited()
+behaves identically to dev_err().
+
+Best regards,
+Jiang Tianyou
 
