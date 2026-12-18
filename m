@@ -1,49 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579097;
-	b=Bj7B6JJwj4KVFpO2L0x3bVnaT1i1yZQhszHcru746nxwWvvv72dRJ76h+pMAaDIpp/Gt
-	 DLzF4U7l2IHSZnsT4MyCZaP/+Lg2jqBkR3SR5a+IgZJ+JPygtPBuwsEJt8VJokSEng+q5
-	 pMb62NzmuGCfyC3fYyNXn0NWqJL1VA1z/R6qnujE4t/h+oHBpaRtZ6V0sF2y8bY67C2Ne
-	 N5mx6Nd5MRoInJWXoowTBVWiakXoSIW+4FULthn+/NLZsSWH1pudc0vjivt17MPvBYmb+
-	 LwNkTkqHQjjiAOrjkuA2boFLT9TL6aVVwBfhEOvW0vo9TK7+h/AELnVIs3PmoD57bpA==
+	t=1797579141;
+	b=zyT6FwRvqgv0EGUiHXOlF3FmM5RGsrsFu4kY9gV3q1jxvtiJefz89w5YhUWsOwPwOAQx
+	 qc0Jl204sG8WVPBUhjvxq6giiR+MlKB/DfLpFQEeLgUcOC9ginJzn3KSWHikw3Tl8wrOU
+	 p4XG97Xp1BaCsHkG+7ZrQ5BHkY+eEIWl/Jg0ithUSq0+P60+7ozCv7lpcDpyOYMDD8yCe
+	 zCIho5clhyWOYQaFuoVGK90sLjhxi5U5KHb/+K5fLxDG0JkdAi7kJ1C5tZiusNTJs1bZ0
+	 iSmHZpwYvmKAFdu5nOLK3WAlnBQLo2E14JEgwshMyFytnRThbY7MS9a4QZUdT9Dr3kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579097;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=dKzoN91bB4CrDTjU2MimQ5kp2PpeJvP3tlKrmfjoVM0=;
-	b=cuN7sWt2rl/i4UB0liz/wtkQonDmZL7aMoUMhmBIpv2XSjzBoBG8VHeBG4X6SaiV4ivv
-	 rzEYHj3HqbpeEAhi1b+K5dsEY2nTaY8dWKETYBxxHgL1/fj8oVUi1zogHlVvqAyXsBoIa
-	 qwiCD4yO2jvl1G+iqG2kifu8T56kTZAczedCQz3qgTt3WRfdg5BoD1P5rBTDXDZ2Ic/Mu
-	 epJj+MoKnjTqK/fPBp7ZfwCssDXqCIDXJBWqf/uM7LgBpIkn2qOGkgCCYcO5J9yynaXCN
-	 zjTeZeOB7mQhGDYZ0JTu3wLPnDumcCt0aNsql6obDLDbcY02CwDA1KfS/e1t1H+X0Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579141;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=o7wYg31xYwpenbGone7InJcokM4LIDsDYgEOnrqxc5A=;
+	b=gIie/eEgMU7y28sg7Rz2Y9D6yninsOFCqNOnWWP7nIG4k8j1dquYAqt9lVF+N6jNIMqA
+	 ZU83yCVtdBP6KC6yCt2Uuk0i9LUAJ3Se4Iplre3ctm/QMntAsw1YLZ0jL699XEdm8J4ku
+	 T1RXYzyzNgBox6vUUNFTIUcnCDuKoqhsLy2wtJYpcfr/fLNFkPqjlaGxHbts8ZkGHE2Az
+	 uImGnIt9jcQY+ERq8tdKg2ovC7R7UxZZJTf+7yFdY3sk1LvimGV+Oag7Ou4EKYIBQ3eGb
+	 7x07MxcyJcd/UTZ3ExSvEKDbmkG3JHocRjKn3XSyG31II99LoafM/6Jlpuyue84Ljcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gHmSRUhE;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B898B606A32E;
-	Fri, 18 Dec 2026 07:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B898B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9Nte0R3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A93606A32D;
+	Fri, 18 Dec 2026 07:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=gHmSRUhE
-Received: from [192.168.166.159] (unknown [4.194.122.162])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 7A6F920B716D;
-	Thu, 17 Dec 2026 23:31:25 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7A6F920B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797579095;
-	bh=dKzoN91bB4CrDTjU2MimQ5kp2PpeJvP3tlKrmfjoVM0=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To:From;
-	b=gHmSRUhEwPlzN300PVh2QV6ZIQWJiHw8XzZKXk+lTFSlOKM8QHsRaDDLjHdkBHu41
-	 ajfrN8fZq+VBFdKFnnc2ZBSKLsmDuTt1l5QaD8AQSQQu//HvIh0c40XSDT14arisjP
-	 QCP/KLUj9I6vZxpG9PL+fBnbyPxHsGbMmok5aJuk=
-Message-ID: <79b70687-54c5-43e9-bbea-1e801aaeaa07@linux.microsoft.com>
-Date: Thu, 17 Dec 2026 23:31:22 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9Nte0R3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C679D1F000DA;
+	Fri, 18 Dec 2026 07:32:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579140;
+	bh=o7wYg31xYwpenbGone7InJcokM4LIDsDYgEOnrqxc5A=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=g9Nte0R3ZrHHgvnizLcQIONBm5QAW7oPXSy8zu2rQQXtA19YhmLCCck147aWhznsU
+	 GtkWsUx17e7CuEsZnA83+tiC5ALTox7Hq0oYCZ4qVUevOrHaP1w8ioRzIbAp05a4N2
+	 /HJ9lcfJGAz+d6ThxCoDtMUtSGQXDkL5EUTF/kCXcsqJPC4dM04yS6d1g9VGmf8hfq
+	 oGaPfOv3iL28xVJMUsXTy8GnoGlSKQcTLfjrqLzafWpaNyNky8ztTbUDinDTsM+5J6
+	 ELvAFHMWVEg84+71JZSOcccyeD9oPCZjARwD3wFOeBiMHNOO2HzAX1FvvmtjKgKSBp
+	 5XtNMxN+eh2VA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,71 +49,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- easwar.hariharan@linux.microsoft.com, tgopinath@linux.microsoft.com,
- mhklinux@outlook.com, wei.huang2@amd.com, nathan.lynch@amd.com,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- iommu@lists.linux.dev, Haiyang Zhang <haiyangz@microsoft.com>
-Subject: Re: [PATCH RFC 0/3] Hyper-V: Add SVA support for Linux guests
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, jacob.pan@linux.microsoft.com,
- zhangyu1@linux.microsoft.com
-References: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
-From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Content-Language: en-US
-In-Reply-To: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] tee: optee: check for the supplicant under supp->mutex
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+ op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261120-optee-supp-toctou-v1-1-d9a2bdea1c90@gmail.com>
+References: <20261120-optee-supp-toctou-v1-1-d9a2bdea1c90@gmail.com>
+Date: Fri, 18 Dec 2026 13:02:10 +0530
+Message-Id: <179757913076.13118.9940199540943840895.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=647; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=gH19FmeVxngmwoIoHzHoWKGd/ClgOyESzKC9JfF8cvA=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVHtY+1p5YpDPtocbzrXpX7Y/3q1dvtwi9aJhQf2TW4
+ ZjjMw9UdZSyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBEOFUZ/sfE7gt+OOEw60T5
+ nL7D/nfOhOobXq64M/WF2NOnIVH5JwIY/rseeF3zesnNeZ7v/q/7526iXH6xvifPPJRr8pY0H92
+ L+1kA
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-On 12/17/2026 23:20, Easwar Hariharan wrote:
-> Linux guests on Hyper-V can use assigned PCI devices for DMA, but the
-> guest IOMMU driver cannot bind those devices to a userspace address
-> space. As a result, a device cannot use the same virtual addresses as
-> the process that submits its work.
+> optee_supp_thrd_req() checks supp->ctx without supp->mutex. If the
+> supplicant is released between the check and queueing, a supp_nowait
+> request is queued after optee_supp_release() aborted the queue and
+> waits until a new supplicant opens. For in-kernel clients that can
+> be forever.
 > 
-> This patch series adds Shared Virtual Addressing (SVA) support for
-> PASID-capable PCI devices assigned to a Hyper-V guest. Using the guest
-> process's CPU page tables for stage-1 I/O translation, the device can
-> DMA directly to and from userspace buffers using the process's virtual
-> addresses.
+> Do the check under supp->mutex, together with queueing the request.
 > 
-> Patch series structure:
-> * Patch 1 defines the Hyper-V PASID hypercall interface.
-> 
-> * Patch 2 share the x86 Hyper-V guest virtual address list helper with
-> the IOMMU driver.
-> 
-> * Patch 3 is the meat of this series and uses the hypercalls to manage
-> PASID bindings and forwards range-selective and PASID-selective
-> IOTLB invalidations from the guest's MMU notifiers to Hyper-V, which
-> owns the hardware IOMMU.
-> 
-> Testing:
-> * This series has been validated with the following devices:
->   - Intel DSA devices assigned to the child partition
->   - SDXI VF devices assigned to the child partition on AMD platforms. This
->     was based on v2 of the SDXI kernel driver[1] combined with an
->     LLM-assisted implementation of userspace character device access.
-> 
-> [1]
-> https://lore.kernel.org/all/20260511-sdxi-base-v2-0-889cfed17e3f@amd.com/
-> 
-> Future work:
-> - Page Request Interface (PRI) is not supported, so workloads must not
->   rely on device page requests to fault in missing mappings. This will
->   be addressed in subsequent updates.
-> 
-> - Only userspace SVA is supported. Both kernel-mode SVA as used by Intel
->   DSA and gIOVA with Pasid is not currently supported. Work on this is
->   in progress.
+> Fixes: 42bf4152d8a7 ("tee: add supp_nowait flag in tee_context struct")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-- Also work in progress is hitless replacement/attach-on-attach binding
-of page tables to Pasids without transitioning through a DMA blocked
-state.
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
-Thanks,
-Easwar (he/him)
+-Sumit
+
+-- 
+Sumit Garg <sumit.garg@kernel.org>
