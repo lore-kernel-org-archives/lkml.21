@@ -1,64 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612018;
-	b=lrttebdandULJDzLoWiMPh+4MWHnKJDrQ/GMt0fkXFV6NJGFCrv+PF7j43mRQY5P8fnA
-	 tqnXEB5geL9BeWwpK9FDpoA8COrkRhxExXHrANrRJ4rj36ELdu7+ocnksVc50vwLZMDJ0
-	 J/w4QZ3y/Uj+7jCtwstaOXh6Gs51dRYvLYpG5Wj/+1/VUYfDBnsd9/nBEf8ICKD3YSWWu
-	 vELHWpF+zLpJI696aGrN8DclfmJJZ9X1fQcE/MEvV0rEcbMaYMqSqwnuChy+fRle523Ry
-	 ICcSj14qptGHP1GKQm5+nwVEuw/WVHmA/+tQbbQYh7SqKnXI9XE58jC5FgQTX7+abgw==
+	t=1797612027;
+	b=vp3w4zAkV0efPJZkx6QRWioFdZcR8I7KhVg3ybaUsFufhnwjWUYz9E0fC7hyGlpwvlJE
+	 4A028hn8fsShjYzKX/rVFoFg/QE24JNsmntldEZmbbFYe5vg6j5QD8Rrh14M9LcHwvD3Y
+	 suWBseNs4dJ5q+eFTqTs34UshPP7cMZTrMmmr55WTKwR1PKanKUrFkDHTBPSk0PYqXFNn
+	 E1DW9BoagI2UYjhE4p8CfvfSNUWWvrVanrakl47H4KcRCFTMGdut+n/35Ta9bHVDKBOvX
+	 QGWCxf7Ik05j2pVH8mz1S/K83Lo0uXf50k5IUHaXYfQlu9otD6tNFzVFzvka5LmfWgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612018;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=XglvyKGSS3QIynygaBV0MUSwTyAgdb+f1pdnHEiOFAM=;
-	b=yhV0Z6kAHedBQat1jgekmOsjilav9eBCbz6XhtbzSX+JGszjHZEYU7V8fZE2SEDp/gi3
-	 zJfJs47MYiQpLphqU0NV/M7qosz9Y8Ja298S6MoW0PV9ROpyAcGOb47VMGMWe4CW77d+7
-	 zHJd5mOcF/AiB2JtmWUpMWBMwCTkcel2logMR4TEkpuQBXd5ChEGra0YxoaQXpPvc/QI0
-	 sll24ApEBj0qkYFJAiViUzxPFeNBqJb6VuusS1dGhpoPZEIyxt8GC/vGJcO2niSCYPsWL
-	 hReec+TIj+gNBe7Jdala3B6oHTAt/t30aFJ9AiiTS+eNwbpOS+fGHBtPnhs3CEjV3KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612027;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=khYokMiuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=;
+	b=p2TxXwGdYqhJKd/2Pleqi+U76KvH6Vif9RFWdvIQ+RPLrDrc3fNgibab3feszX/BGl4z
+	 ApRJ/BZID1WY3ieBVmZqwB1rQ5TQ0xz24HnciZTeXi40q9+/iP7VZFPZ6Oz7hiGeMOBFC
+	 kfF12tlsF66GIlKHysMn7OJZUpQawnO/jAjHLcfSL3Rk4iu3ze9J4qvQeoyGJMhCHqShJ
+	 IXI/jdBsuFB+NpcLu4j4MTDtiFaBHzEWSQ9H5q6IJku5ZAMT3QnyErXC3grmwjoPKvaF2
+	 d8+NYevt68PwaeqK8F8Z8EN+cTn85s+h35LY+SnGghFtcCgjxUwc4XxzLa7aOfXjFIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLRNO3fA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3893A606A33A;
-	Fri, 18 Dec 2026 16:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ABA606A332;
+	Fri, 18 Dec 2026 16:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34ABA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLRNO3fA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058DD1F000E4;
-	Fri, 18 Dec 2026 16:40:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612018;
-	bh=XglvyKGSS3QIynygaBV0MUSwTyAgdb+f1pdnHEiOFAM=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=PLRNO3fAUntYTNroYfXzEc/mgbzNjKR6UbxzUk4F/NSk4LbybzigMc+lXQ+AwT2vr
-	 22jsMKbfufP0vckrXWFN/bh7QbbcrCir/TkBJSoMGIBQ3krNpx/h1yBicePIPbkFAX
-	 bkg7lAp6n+Hk2TPph5vWqeeen4uyMEBRoutyfG2hpkU4WHCStuwzMAsRae2DGWpuss
-	 8087Yuqq8qVVfOs7MUECpk46f7FwDCpfeY1KtdcsJAAfEOAy2QF2F23jXUc5sIyCoe
-	 TtUD0eOzojqCySa7EI9N1x2g6SWnQ84WzYgdVFoEJe4pF1j/sJDSxUimQoe10gP+ca
-	 Fn0wwYhhyy4Uw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DFE392ECDF;
-	Fri, 18 Dec 2026 16:40:17 +0000 (UTC)
-Subject: Re: [GIT PULL] gpio fixes for v7.4
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261218083440.51792-1-bartosz.golaszewski@oss.qualcomm.com>
-References: <20261218083440.51792-1-bartosz.golaszewski@oss.qualcomm.com>
-X-PR-Tracked-List-Id: <linux-gpio.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261218083440.51792-1-bartosz.golaszewski@oss.qualcomm.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git gpio-fixes-for-v7.4
-X-PR-Tracked-Commit-Id: 27791b886049fc664dc2cb1cd517807f0895450b
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 6320ee84a35854bb5d2af67975857ffad33b4b23
-Message-Id: <179761201657.1326612.704310317090240456.pr-tracker-bot@kernel.org>
-Date: Fri, 18 Dec 2026 16:40:16 +0000
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, brgl@kernel.org, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mAm4F+Iy
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0Nal1871030;
+	Fri, 18 Dec 2026 16:39:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=khYokM
+	iuvfHGtYqrMNQy+nMUFKZ8kJs37E+/rfXpfao=; b=mAm4F+IyBvAY0FxTXkAM8O
+	L9U87g36TWq3uNmAsbnSR/J+MHlx839hhh8TPWmHxgn1ePUocPtMC/0IBQRbWP9s
+	9jEZU3y9enL7gM2VspPvdQqfdqANCKjdLsl0BIOfClsntUWiFg9Pkx3esQ9lrLpV
+	ja3sHu5zJN+M7r30vLVW17nQszXk3woyuqJqA432AnSHwcf1BvxaKYPJ0xpTa7lX
+	yD+BIlCzbRvKx5BPA0T1jx51dJKPjPp18FD4nXOfYHzxJjJGQcsl6Btz7muKsBxP
+	hpJBH8N9AtIG6dRziact4Pm5PQYGtCXYbb2gTtU78BufyrO0uIM7Uq3iLbmyexAw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jmy6uaapy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:57 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4K2W3163874;
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqwqhn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIGduqe32244066
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 16:39:56 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7DA5D58057;
+	Fri, 18 Dec 2026 16:39:56 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9D7A358061;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.21.75])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 16:39:55 +0000 (GMT)
+Message-ID: <e352df6abfc0ef76efbde483ce9812e24ee45884.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn"	 <serge@hallyn.com>,
+        Eric Biggers <ebiggers@kernel.org>, Dan Williams	 <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 11:39:55 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +99,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfX6WJ3bZ8hk1r8
+ 9yYCLOgqurn07QlQJRFOrhcMJeIgO54y1gB94VxOnEq6fEpDwd48nxibfyVjeENcg3+skIfocxg
+ hiz7YCDvgm8paPpCYp1MJX/szHvuoqjfNzhGrCyzzAeWCMgf/TnKOrXy6hAeI2ulWF72sSGFOds
+ m/nIFKvF+G4S+nQky/eveD62st4F1PdA2w5jAFbuu2t1NVd9Mg2Sy1toqdx6Nbf0LyGiw1PKTyj
+ 4ugfnUjqqS3WKuk+187WHkzgaRykDpowappPX7TOEjmaaudwqIb3phFWOb9+LJtw62xUPkGB4s6
+ oTSd41Zo/bSVxaGnxjaIempB3Yevf7sj/6BglYDRU3y58vwY4mzSeX5f+7y3sEJS3CNtuROCWdC
+ 9GMKlCvIxeB57J5TsVLSVm1t+SpcCDg+DbkvuIJgAKn/n/wGpVJERyXJS4+oGoP9pJSAFyixd8e
+ gEA+4SysFDCxS1+Ml1w==
+X-Proofpoint-ORIG-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Authority-Analysis: v=2.4 cv=WsG+otfv c=1 sm=1 tr=0 ts=6b2561dd cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=1HLmHlC_-Ogz-hKzbSAA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: XMwBg-IOj8JZaAaccIxQxsD1sd2DRNiS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NSBTYWx0ZWRfXxUmQYv3foZC7
+ c8hJ0omBjzs+UgjyGDMYFevQXObeQTV3Q6zRCep+SAc8u83GwEqGHp0iIzeF16pebc9eUjBNP21
+ jabCnES0mSkz71VV2XwrhUuQFPmrQ88=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 spamscore=0 priorityscore=1501 suspectscore=0
+ bulkscore=0 impostorscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180065
 
-The pull request you sent on Fri, 18 Dec 2026 09:34:40 +0100:
+On Tue, 2026-12-15 at 20:41 +0100, Volker Diels-Grabsch wrote:
+[ ... ]
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git gpio-fixes-for-v7.4
+> @@ -80,22 +82,6 @@ module_param(user_decrypted_data, bool, 0);
+>  MODULE_PARM_DESC(user_decrypted_data,
+>  =09"Allow instantiation of encrypted keys using provided decrypted data"=
+);
+> =20
+> -static int aes_get_sizes(void)
+> -{
+> -=09struct crypto_skcipher *tfm;
+> -
+> -=09tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+> -=09if (IS_ERR(tfm)) {
+> -=09=09pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+> -=09=09       PTR_ERR(tfm));
+> -=09=09return PTR_ERR(tfm);
+> -=09}
+> -=09ivsize =3D crypto_skcipher_ivsize(tfm);
+> -=09blksize =3D crypto_skcipher_blocksize(tfm);
+> -=09crypto_free_skcipher(tfm);
+> -=09return 0;
+> -}
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/6320ee84a35854bb5d2af67975857ffad33b4b23
+Based on the discussion with Eric, although breakage is unlikely, we can ge=
+t the
+same result by setting ivsize and blksize on failure without breaking exist=
+ing
+systems that rely on loading the module early. Going forward, we can switch=
+ to
+the AES-CBC library once it's ready.
 
-Thank you!
+Something like (untested):
+        tfm =3D crypto_alloc_skcipher(blkcipher_alg, 0, CRYPTO_ALG_ASYNC);
+        if (IS_ERR(tfm)) {
+-               pr_err("encrypted_key: failed to alloc_cipher (%ld)\n",
+-                      PTR_ERR(tfm));
+-               return PTR_ERR(tfm);
++               ivsize =3D AES_BLOCK_SIZE;
++               blksize =3D AES_BLOCK_SIZE;
++               return 0;
+        }
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+thanks,
+
+Mimi
