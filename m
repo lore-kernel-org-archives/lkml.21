@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797601911;
-	b=mDolcZTJk2SmEz9bfm81sWFbz48LQrpo17YBhhitHS+e6ibp/kftmTCuSC2YHFQyJxsm
-	 6oJnPMUN9/FtEUecAcE4eGIZQJK7MNzABGjdXUIMEfswvMrxvrBXzvR67eLVHvitpaPgO
-	 7pFFH9ayjBIdUwGb+xvRvm1lfs7lHS3UMeTylZifxM08ILfNJuxqrR1Xyf1E+kFFAWtuh
-	 ef8RUoDoAQqG/CNfcwBMOTJ4xeRm6/Ndof4TrLKZrQw7lD7NwysyXS2oXGd4lboovRSCB
-	 psVckPkSiqlNrhu9cmCWorGE7zJEgp35IkfDmndtAzJvkD5b5ZahNw1tohA/NKz6Fxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601911;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797602020;
+	b=Pe+xMwKtYW7mzcW7dyCaQeddwuZ9nQleC3MoSDIhbfJXqRYCx+w9LNQG/Ht0cD4kGViq
+	 Wad435SzBy2jUdaTL0q2/HtNe0SZJjMwFxAd1zfujwb0zRXWfLYMofKJKfajCViiC+Xld
+	 iFphuuhlf2WuKqCZo4GvmDFRIoQqyUGtUibF2YPXrl3oqZy3hw0WHq6gSbhaBZG9l8LqG
+	 Gspbf6WiekOTCpOOkmWNkIo59xBM73nukChxJspTbsXXcSH4d7j5u0n+hvHaXFyD4kqoZ
+	 TvoFDnWMR+kb+y10nIaQBtLlpeomfVsZ8DSJKp9Aq3vX2Kldl6oGmb25st9ClJohT3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Hf6XWZRTaWrIzo+pq5BsQRf2iHWv462CEpv8iH6q37Y=;
-	b=llev3AamDT9pbBzNLll20ZhHuDWrboYJMMg2TUzrH0iMrMKLuoXe8/pzyeimVUNJfcpB
-	 XND7m9rU8w9mUqyjXmFEq/YF0Eisn/eFo5MBk5qReBoBa28SppZyrqjtctxx22O+zUSiP
-	 AkYIKp/2WzIMbNNxrH63xj63agQv8YJD77G7i0YWZrj7VaRMFxV3r5Ttfe6/hU3Q+KU7g
-	 IiAOcpxQPz+SIYlFO7VAmI4HarwShzmJB8FlABT4z/T5zc1EhhTMra5VPFkdhuELUzwLp
-	 sqWIoWggh8OfT5autnwQfLxLn7fm20JiHCdytz1II4ffM14j4D0yQritIiWOPPF3CYQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NptHDxVO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+	b=De0C/G5uRGI/HtiivoJ9LZbWV7K1NXWElkWJwfNmJ0NZ7kuATyQE6pDovUBliHxBTDpA
+	 ap9MjH6gmQOvQnfVhTkH2bK0fGPojBuUvLhHhP4FdBWMtxr0pJpge2Fw5ZRaGWWnDcMP2
+	 tTBTKDWkMBc8usXn2BZAeSTi6aapJo65uuD3Hap8QUyfAD7u43XiIiF5weCFT1aYZ6kxs
+	 +GtbS36jo7cXn38uejfGquyeSqH7XpUQbtZ3PxK+cYXJ8iMCYOxZub3YbCiE9sBc4UXiU
+	 a0Tzr0ySKZhUDM8+Tepv4N8bLqelR8Z/3Vo963vDiadVe8NCzXqUDNjpcHfxrMC5wuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qh6lWN+U;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4EF606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E4EF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4427B606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4427B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NptHDxVO
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d60183f9so1782893c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:51:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797601910; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B+YrLplots3E/U7ApqrQwJVodOerldsO75oaFYFl9DjYumeIqyIXuZslWMQcM+9ezI
-         QHm7fhM1KklZzacSvzJIRQQN/x9Fyric5j8PhZ96xfVQW94S//cGGEbnx3ULuPYgcd0Y
-         iviG0uqhEg7CE5YCnlfB6a+blZ5EWYII+dikv4RwmPx2HeTtiPhcEJ2cqxQIGCnm/nLj
-         sp+ZTssv5r+IkwcYPpwoJkoqv+cUiXFRejwhMMFFJCx+IkWxVcbnkMAi75Q0ABpYSzzj
-         8dp5rMJnUr+mX/0jWIzNcrqKI8ttnEFpKage2BVoDJOez2LOeMV1Z1OUl+mm8CmwV1vk
-         QzIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Hf6XWZRTaWrIzo+pq5BsQRf2iHWv462CEpv8iH6q37Y=;
-        fh=+xvKHyrQenu1sN8TDS8uWCUWP/yKy38mdRyVovVDgGY=;
-        b=mrqIqQNoURI4NZDqYpToBBv3GreSrW1HYInqQM18qEdVbmmn0v1+ctSMYxBPyKmsKV
-         qdR1ExfSinX5+XX7Rm1EgxccMsrWGiypdXVu0ljj6YwClmtp3MG5flooWttNj6mKJEpd
-         Hpre2ezaqg9GsAgwObMk3mQMCYWk10t/J5fI+s9lONuYLBXetzksfOsVuhIHk9p8nqXO
-         n2rv7pqcnjRH8GVFyASEvaoGqHRllROBlesTtIl9yWULUtru09XqiQe/ulTsHsbANcpH
-         9eQbrG68pfgbR75PVDkHvykfNIEfSSIAmVXPC590giOMmZ5kPhY4UIiCnzwKO0otZYIO
-         oZ6Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Qh6lWN+U
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so14406235e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:53:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797601910; x=1798206710; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=linaro.org; s=google; t=1797602018; x=1798206818; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hf6XWZRTaWrIzo+pq5BsQRf2iHWv462CEpv8iH6q37Y=;
-        b=NptHDxVOvso+dWGMLVF56GMTusS174bHS5OIqqKCID3GO/wM/x6Gn0SqBD8QEMKUHk
-         c9o9vuOK3+r8hn60hLWiaK8cua2ZmTSbZRn+87eTG3z+EtpffzZj4YSu222A4kZxKpKg
-         bJWb0WAWAsD+rhNPmoThvzNeDP//OfGyGLqVIJVfDYeqKpDHcO/N/HK3fd25WXlZZu9h
-         ZRaEKKKAuL+iSOBZCbm+v34bO9/0QZBlbkuBiwx3gkj3DCW67FVE8LtCTnibJbMl7wAc
-         TdXu8r3ssPKKY460IkiE1e1B31oIwrqc943TZ9+k2QMOHe66XYRDKz8i2pwXbiRsjczn
-         +2/g==
+        bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+        b=Qh6lWN+UH6a1401I5yx4XERZJxur4OiuKZmbDxwygdbNEqyOmlnMBYf7kaGcOVrGUk
+         vVOG3siEtGr1jGpRU1siYWCp+bWFJrDhT08AQmlHgSpOW0vAheMLrBQr7JaRjYtreJsO
+         F7nULS3uB+Aki6xtm8lsTdvrhYZGvvu8eXdJnTBmA8uLNq1TqVqoTTzGDfIX2aUFQZ+r
+         6TtVSmWs8YxsU8L6ggZdl/GMprVAlICHsdM2ucAKz1YnaFwR/X+HYvKavAe0vyAIGu0a
+         JEDC6ujjVIWsIaGeKPtfoXW8JO75M+JRny4oMGqpK3NlFUvxCuNDDVDUKPBI5w+kmkBs
+         oq3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601910; x=1798206710;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Hf6XWZRTaWrIzo+pq5BsQRf2iHWv462CEpv8iH6q37Y=;
-        b=vG0bzFrIHN104QITPOb0/aXGNpyuOY93MHct0GuI95Gy5mIQSUObO1mmGfjmmWdRnW
-         L31+EkKdRU2rgTt1Ivf4v8Tb2UX43ZHCNHyfH3SnfZ/oBCHN1WRP1MTYrxnp2vjZ9Ar7
-         T5EGOz8vKW+7TY1XeSmTGZg7J/Zrsyil5NpcXV3VAtKWltnZexMvstSBywFQ+nbyG3Dg
-         vTdJAsXINNgK4C1OTAAArA3XD1n7K9iBdJXiphmt2Xz6RSZIgUIvBh+wla9PQB4tG+Zo
-         sS+4yxR8DnCBPhJwItKxiIfpDOIJfy2Y+FFalSdICuTmkIDMWSQ3Lwn+YQ+RSNgX7WC3
-         Q1Hw==
-X-Forwarded-Encrypted: i=1; AL+hErHH9fWT468SatN1WYqE8Ft6LTo1Sow0UzYgrZz2Uiv9sfitYLqEhWELEuWvaG8xWKtO7bG0DD8CpdjTHxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDwLZsnxJyeFFlBFgCH/W2Ze4H4qES9A93NBU8DgGu8oWfVvge
-	ephtG+DG8W7gsPqtNDe8AUIWvTJW3TTy87ugyZckr+7Bz2r7kApz8nwZkRZdgFoR31kf/JTTg1n
-	0UnOUdMTg8ffgUb00hi31DBK4zBlNqaNjjuuLEpzr
-X-Gm-Gg: AZFdTZd0TSWZs9JiLyGvoFbi6igPuJiumqjp5r+iH1MWQ6tLcui4XaWTHrFmkvvpjYA
-	y9GTvphE5FbKIAnmTN8bet5axW0QeLHEsWzO75RC1h5+RXrDC4hy9FkKT0iTPKdZ+K6Th0W7Rnl
-	umOFWtoUHieMWAlVnCndBxips7oawVi2pybLjg9mT9N/76wRyHXud56x3Iph+3OFnGJ6YJh2c0U
-	304ZyJNZ9dJHFtWJk9DnAyeUdFxbUCQ3tXPBuV1rGsauvs/+m1J+0Xy9uMgos6+KDlTlUXw0ayG
-	QiniN7CRfik5lC4QEr0eMaXYUqtHQNmrM5/rBAeDpuPugadFBiv/8iHtetes5FJ9NNaMXpCbH9l
-	VpOzW3Ik91zMu2TleM0EhZ195bGw0llM5xfcP1WmIZvCPmHD7KP9bnnXioPYo44X1yA2dWOjh7O
-	KG6xFY+qjdD4z+wHN248stxsiUk6F8O+0S5Q==
-X-Received: by 2002:a05:701a:6948:20b0:1b5:25e:958d with SMTP id
- a92af1059eb24-1bc07b705eamr4812994c88.5.1797601909587; Fri, 18 Dec 2026
- 05:51:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797602018; x=1798206818;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YmeIExV5RCvDSjUZEON9jLBPfLTXlmzHE52AjXBZaGM=;
+        b=Iz5DzR3gJbYSjU2+D2mcPjXp9BxcgbLENZbHyzyDIS1F3YteXhRS6+YuQyropat19g
+         Q9AUq6OnsCwXw8aKKCsEXpXeFOLag8FBtxGfe0WQWGbd1vbWLugc77kagSxQcWI3j2vM
+         btAHbOYw5oFWlLLM6W6JXQsqMr5g7toT5+fPuU3s0+v8owZwo1LkHDn/qW8D17cs3VCG
+         9oIxIjNxa4tO+7ImyQkd7jetR+zzVH4AYHGbFLGN2yGuBqmcfKRoL2SLaRTQa9YT4UPT
+         fQzN8uISbjCpOFDtR0nAqRXzvk6nfCeHA4r2PYxeT4LHahF0kAyy0p0YRMByIKorazgT
+         DNeA==
+X-Forwarded-Encrypted: i=1; AL+hErHwfi5SP4sfOKSw/bY6D2qSAQbYNLfR4UI99fr6sf1gxAKgemMRWLDexHtdPIUFWJGXVwHhnLPZlhELDd8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEK2movJvFohAwh+XEq07JndAJeBhWlCN5ykFkwsI/lFcJIi1/H
+	uLkxlBruV5y147VGiouqK3tItUImm+lb3xPO/MsrazApGedKHj2zWzUpyVqBT05G4p4=
+X-Gm-Gg: AZFdTZdUHON0lJu6HAEEmLPeiOFvgpsG5fErP1kVBp8vLE6JjpdK96//1burR5645lP
+	VZvOUVu6WJHhqpNcOUMhESnhDgUcu++RsVVm9FaJqP+y6zZ18Sa5YbjXXIOa1wwPUwgjiK+umFJ
+	SAiL8fItw8MlheuOqPWbpNyMqiZWrGNp4miGTyjqRS3Wdy+ZSkpiRQl5IHIHDMfyPVsi7D+Upyz
+	PIzNuLwnp4rD1SK27ZI/3xVjKH4MI4VGuevyOyNyTKUK3oiRO4xQZn5gzWhkj0EsI667/kvju+t
+	RO29HluL5YNLa7DI2dXQyKg3B6GRvIKECEOvBUTF3lgH4qZk7ClALb3AaxpBmQh+7Oy2Vul/rv6
+	zSrhSm1ZnQVCgXA1wcE7cK+RTzHNEeV++SUgsqUFeONdbUYHueVuj7OKCKR2qKSHtXqhoUIoXao
+	PJT93nJePT+zlxH0sDdC38rFtLpF0ipUBdkRz+KB2IK2pHm+q6wmcPZjw0ZsaVzTAPv7aa/bzHI
+	6cnCXG7v10JzD0lhE3Gpx4CFl/eL5LbIMKjlKpCW8hDLCRP8fijC6WlYUck61zhA//vLKpjO2YW
+	adnUUnUqKvHFj6nATT0sH8+O6+AJwu+xmsPfpqjcvA1QTFPHzoOBSFk=
+X-Received: by 2002:a05:600c:474a:b0:4bd:8c55:bca6 with SMTP id 5b1f17b1804b1-4bd9df4b05fmr96205005e9.3.1797602018559;
+        Fri, 18 Dec 2026 05:53:38 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd92e49c51sm204713105e9.6.2026.12.18.05.53.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 05:53:38 -0800 (PST)
+Message-ID: <0d194756-8d9c-4e1c-9f3c-34c505431ec5@linaro.org>
+Date: Fri, 18 Dec 2026 13:53:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,33 +92,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261107131710.89264-1-kmehltretter@gmail.com>
- <20261107131710.89264-6-kmehltretter@gmail.com> <CAG_fn=XViAi0zWayELdXeYCSCMZmGC3KwPUsPxArxN5QZ0bP-g@mail.gmail.com>
- <20261218134425.YxiU2oua@linutronix.de>
-In-Reply-To: <20261218134425.YxiU2oua@linutronix.de>
-From: Alexander Potapenko <glider@google.com>
-Date: Fri, 18 Dec 2026 14:51:12 +0100
-X-Gm-Features: Aa3M54oPBmi4fnf-sIlFzYxpFl0o5sqcnb58eXJ9pyr5LuXMkPCLzY3MFo282RQ
-Message-ID: <CAG_fn=VkGk0w+PkvMPP6tVrMAeaG6CD1LDgQEotvnTfHpASjeQ@mail.gmail.com>
-Subject: Re: [PATCH v5 5/6] sched/core: Pause KCOV in try_to_wake_up()
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Marco Elver <elver@google.com>, Bradley Morgan <brads@mainlining.org>, 
-	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
-	kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: Leo Yan <leo.yan@arm.com>
+Cc: Puranjay Mohan <puranjay12@gmail.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Kunal Pathak <kupathak@meta.com>, Andrii Nakryiko <andrii@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+ <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+ <20261215184917.GJ7232@e132581.arm.com>
+ <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
+ <20261218104648.GM7232@e132581.arm.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261218104648.GM7232@e132581.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> > Nit: I couldn't find references to ktimersd in the code, was it renamed?
->
-> kernel/softirq.c:       .thread_comm            = "ktimers/%u",
->
-Ah, thanks, I overlooked that.
 
-> Sebastian
+
+On 18/12/2026 10:46, Leo Yan wrote:
+> On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
+> 
+> [...]
+> 
+>>>> For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+>>>> it together with kernel branches would fail at event init, since the
+>>>> handler's own branches would then be recorded. An event with the bit
+>>>> would not be scheduled together with branch events without it, the same
+>>>> way as differing LBR filters on Intel, and a group mixing the two
+>>>> would be rejected at open. Without the bit nothing changes. Does that
+>>>> sound right?
+>>>
+>>> My take is this patch effectively reduces the rejected samples for user
+>>
+>> Only for this specific use case though.
+>>
+>>> only recording. When both user and kernel branches are recorded on the
+>>> same CPU, this patch keeps FZP set as it is today. Would it be a
+>>> reasonable trade-off to avoid adding a new ABI?
+>>>
+>>> Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPUs
+>>> that support it, potentially reducing the mismatch cases.
+>>>
+>>
+>> It's hard to tell. I'm 50/50 whether it makes sense to make this change or
+>> add a new flag.
+> 
+> The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
+
+Yep clearing FZP makes BRBE consistent with the PMU counters, so I'm 
+also leaning towards V1 of the patch now.
+
+> after overflow. When BRBE records only userspace branches on a CPU,
+> the kernel is a prohibited region for BRBE. With both FZO and FZP
+> clear, user-only counting and branch recording can continue up to
+> IRQ entry from EL0, consistent with the sampled IP and FP callchain.
+> 
+> I'd also consider whether llvm-profgen could safely recover rejected
+> samples by checking callers. We'd need similar support for kernel
+> profiling anyway, and it might help us avoid adding a new ABI.
+> 
+> I lean to this patch, but I'll leave the call to the maintainers.
+> 
+> Thanks,
+> Leo
+
