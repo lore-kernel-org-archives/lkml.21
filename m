@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582000;
-	b=GxoyBHEuSiH6U04G1GUWqjIfs/X3rlUP48f5jlwf9zkVrygsP3KLl632BKHVWlcOt2Za
-	 fwB+qJJ9WD6g8hchaHIQFPcRLoYJUqOTUrrPDcAFyxhAczgmVKXnvR7cO/rmJgNSn7+Ah
-	 TsuMrNv3TUbkVnsGxlBBKkuHRt13KB324i7ZLV603/HbLDyiWCMWV6gePiQTh2057JGGx
-	 9me4eX7uATW59EzeN8Wji30nt2xwfsQhauMqe/Dn6OPufn2/f58rPdSakMH4Fd8H9nzAc
-	 xbdmsGMe0JMZxiWhTROYIKZTM0I98UsQEVQaYGVKL/9r28HwypYEuyGqPiHTVb2bFBQ==
+	t=1797582010;
+	b=Va0UgkAM+7oKgj92HyBBgEbcmb9v6/34dC6iQEV2CQBxQNTP81PLtIlO/U8H7qmtzbjQ
+	 j9pr6GBM99vBQ/pTpalZM66fCxbvWwAogZ76sqGiIafqwZLm46tSNxoL3l7ac7yPOAo41
+	 EpvvO8Y0kVpnSadCWrjL3SKP+zf5io2wQGdMSAx9ebcbVG5YLb7OG00QUYsezDSPdtLVk
+	 CVsEI48l77J007huLX4Cb+LQbJZhN+c6bBM8X8j3PmgKA+SOLvygcdVpPiLnxFG4SJ1ov
+	 rF6+FyP27VUf/qjymAOvz2KLZ5Ewtq3ME01GQHG6CLWJHCTcpH5aanOhsOXnTiL4rcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582000;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
-	b=H6KYgTtyzzU3FEWlcpW6zlNrF9EqRxU0KHlByMF5FRS+MM4zLUbTLJT4wTE4dPZZ8l+q
-	 uT9+dqq5+UnSGFpv2IxLU6PwMnFls4k6wjA+noSYDD03pdJk8O68iUG8mFCKLvvCvnXu3
-	 /I/9nhDjCA8ZZ2SjApHQy/Fhxvm/dEy55D/jtPVmtkVxqUwSReYhJandDhG+ZelE7M0o6
-	 ofII9wiOtwA8r8pr42WWxI/DMGV6QtABrJyJTrU9wu/Ee0/ia9sfYV97tRNVA+s658Yoq
-	 YFnkxRvM+7A5W3m2UehR5w/R468+vRYOvs1JkRbIU1WfFJdkSj5cJAHDHnnTFHv0qVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582010;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=SqBfzchp6wzv0xaxuwCQPsbYUs4oUuEaPplSYM+njb0=;
+	b=XldDp7IZQc+rdT+8KZ3ZoLewkDYUohFKjYc9x/sRgzAmbi5zbRNZbcKaP7lWpbsw7iJF
+	 9ewAa1qLCkgdlK6RtVMrvI/pIiAfBsutln3Cw3aEhuc6owhSWkhYDy+tX90S3EtvTcDuq
+	 1uUck8gu0qdIDy1+pd47MyJt5WY0ljxCUgCi8WETtcxEuXjuHrUsBgZDHRrtXY/SYB4X1
+	 Z+TAIoFethOex3cdDGouTajSWkz68t6AVsISZHgQv7E52pmjgjYeh1QCgYEaq45b3qpSd
+	 4G7yHMevR6xu6Rz//Pk28QQcJgJ+dBAJhxNKASnmn3U582/q71K54x9CY+KApLa+L/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu;
-	arc=none smtp.remote-ip=79.135.106.118
-Received: from mail-106118.protonmail.ch (mail-106118.protonmail.ch [79.135.106.118])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai2Zpelb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD38606A687
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:19:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD38606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E844606A336;
+	Fri, 18 Dec 2026 08:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q0dWH5Vu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797581997; x=1797841197;
-	bh=4avm5vT8/b9LqKluWdmkODjvQEeL53wrk/k/9cMCSPk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Q0dWH5VuUDx1BqVFaMAzCKQ7LA+n4Jmh1pfxid0VG5rNbJMYeB1TnwwGKFVOu+2j3
-	 QekjlHbi6J7hf+uqn7/bKW8+P09XT0Y/nkXosbH9h24H6uZEayunZB93cyWPy//Q3Z
-	 hfRXnrLfxNaJQ+kdxkUJ9+nwqt2zdBb27AcFkLW2uf1Tqv5Lv5CXE9sOq3uq4LW5x1
-	 rHs4qIJBzoV2KLyPmuTA/T+yymPVN8b8N1CbfDT44F5+lRsnWl5VVWqxhNZb4Iw0FA
-	 n/GtR6cpOJQqdPOeKRH43PzZtmx53NWL1cQmSZCHMpNk4YW+PeBzTl/JQBpRdRwyV0
-	 3yAWxIGqd46mQ==
-Date: Fri, 18 Dec 2026 08:19:52 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
-Message-ID: <16euj0M1XzkXdYNR4t6ozjX0xtlSXQLDYELFZj3JOQKjkNddw2SOk_KIL6Fd8j_kv4X_obPuDderOLUXFsmsQJS5Cle03Raaq60CdSpr4j0=@protonmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ff44c113c9b045b83529da5f3c0f8fe73bd28c54
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ai2Zpelb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF521F000DA;
+	Fri, 18 Dec 2026 08:20:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797582010;
+	bh=SqBfzchp6wzv0xaxuwCQPsbYUs4oUuEaPplSYM+njb0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Ai2ZpelbkTG4H55csIbGMxLNQXD8J74qx3OxC6gTgkKxLvB94TrOTjZAk0tTnd14W
+	 o0pWTXhl1RDtiUdChejsjrCMXW7UA5dpYmAD09TgODBVYj4a29D0aFBc9xMRh1njg7
+	 7yEghWR7SeaTl694CbFkE19BgabB3cDxmAndkdD8MkN7zTNEKqbbYrIFq8gRzQtUTS
+	 zrYyTdWBoOuDYKZC5gRv3cURnStfeyKRCP4wBFzSSvadZJac7CSv2LBEStFgdvPLLj
+	 VxIxA044Ue2sN5Jjy6sSTh9WRj5U8pk6fLvFYey8xjb+q1Cy34uUm4wKGFaXABvDxb
+	 5QKvsVKMPMD/g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32C33380823D;
+	Fri, 18 Dec 2026 08:20:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,119 +53,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH ipsec v2] xfrm: policy: avoid an undefined shift when
+ testing
+ the auth algorithm
+From: patchwork-bot+ipsec@kernel.org
+Message-Id: 
+ <179758200875.993820.2946436553213134598.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 08:20:08 +0000
+References: <d1012b09-c24e-4cbe-ae1f-754185cca905@mid.andrii.net>
+In-Reply-To: <d1012b09-c24e-4cbe-ae1f-754185cca905@mid.andrii.net>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
+ syzkaller@googlegroups.com
 
-On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
-l+jimmie.lin.gmail.com@kernel.org> wrote:
+Hello:
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->=20
-> Add the initial devicetree for the MediaTek MT6835 (Dimensity 6300, also
-> sold as MT8755), an octa-core SoC with six Cortex-A55 and two Cortex-A76
-> cores in a single DynamIQ cluster.
->=20
+This patch was applied to klassert/ipsec.git (master)
+by Steffen Klassert <steffen.klassert@secunet.com>:
 
-...
+On Mon,  7 Dec 2026 15:12:55 -0700 you wrote:
+> xfrm_state_ok() tests the template's 32-bit aalgos mask with
+> 1 << x->props.aalgo, but digest_null's ID, SADB_X_AALG_NULL, is 251.
+> A digest_null SA checked against a template that does not allow all
+> algorithms then triggers a UBSAN shift-out-of-bounds report.
+> 
+> Fix this by treating an ID that does not fit in the mask as not set,
+> as aalg_tmpl_set() in af_key.c does.
+> 
+> [...]
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/d=
-ts/mediatek/mt6835.dtsi
-> new file mode 100644
-> index 000000000000..a3e57f5e4df7
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-> @@ -0,0 +1,426 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * MediaTek MT6835 (Dimensity 6300, also sold as MT8755) SoC.
+Here is the summary with links:
+  - [v2] xfrm: policy: avoid an undefined shift when testing the auth algorithm
+    https://git.kernel.org/klassert/ipsec/c/ee8e332fa9ab
 
-Including every rebranding would make this comment grow over time.
-Drop.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-> + *
-> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-> + */
-> +
-> +#include <dt-bindings/interrupt-controller/arm-gic.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +/ {
-> +=09compatible =3D "mediatek,mt6835";
-> +=09interrupt-parent =3D <&gic>;
-> +=09#address-cells =3D <2>;
-> +=09#size-cells =3D <2>;
-> +
-> +=09cpus {
-> +=09=09#address-cells =3D <1>;
-> +=09=09#size-cells =3D <0>;
-> +
-> +=09=09cpu0: cpu@0 {
-> +=09=09=09device_type =3D "cpu";
-> +=09=09=09compatible =3D "arm,cortex-a55";
-> +=09=09=09reg =3D <0x000>;
-> +=09=09=09enable-method =3D "psci";
-> +=09=09=09capacity-dmips-mhz =3D <383>;
 
-No dynamic-power-coefficient?
-
-> +=09=09=09cpu-idle-states =3D <&cpu_off_l &cluster_off_l>;
-> +=09=09=09i-cache-size =3D <32768>;
-> +=09=09=09i-cache-line-size =3D <64>;
-> +=09=09=09i-cache-sets =3D <128>;
-> +=09=09=09d-cache-size =3D <32768>;
-> +=09=09=09d-cache-line-size =3D <64>;
-> +=09=09=09d-cache-sets =3D <128>;
-> +=09=09=09next-level-cache =3D <&l2_0>;
-> +=09=09=09performance-domains =3D <&performance 0>;
-> +=09=09=09#cooling-cells =3D <2>;
-> +
-> +=09=09=09l2_0: l2-cache {
-> +=09=09=09=09compatible =3D "cache";
-> +=09=09=09=09cache-level =3D <2>;
-> +=09=09=09=09cache-size =3D <131072>;
-> +=09=09=09=09cache-line-size =3D <64>;
-> +=09=09=09=09cache-sets =3D <512>;
-> +=09=09=09=09cache-unified;
-> +=09=09=09=09next-level-cache =3D <&l3_0>;
-> +=09=09=09};
-> +=09=09};
-
-...
-
-> +=09soc {
-> +=09=09compatible =3D "simple-bus";
-> +=09=09#address-cells =3D <2>;
-> +=09=09#size-cells =3D <2>;
-> +=09=09ranges;
-> +
-> +=09=09/*
-> +=09=09 * CPU DVFS is managed by the MCUPM firmware started by the
-> +=09=09 * bootloader; its frequency tables live in this SRAM.
-> +=09=09 */
-
-Isn't this obvious?
-
-> +=09=09performance: performance-controller@11bc10 {
-> +=09=09=09compatible =3D "mediatek,cpufreq-hw";
-> +=09=09=09reg =3D <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
-> +=09=09=09#performance-domain-cells =3D <1>;
-> +=09=09};
-
-...
-
-> +=09=09/* Broadcast timer when CPUs enter idle states with local-timer-st=
-op. */
-
-Isn't this obvious?
-
-> +=09=09systimer: timer@1c011000 {
-> +=09=09=09compatible =3D "mediatek,mt6835-timer", "mediatek,mt6765-timer"=
-;
-> +=09=09=09reg =3D <0 0x1c011000 0 0x1000>;
-> +=09=09=09interrupts =3D <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
-> +=09=09=09clocks =3D <&clk13m>;
-> +=09=09};
-> +=09};
-
-Best regards,
-Roman
