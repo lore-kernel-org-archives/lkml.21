@@ -1,89 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797589281;
-	b=ys6gyRjhJys+5qgGvE8iL0f8+jQ41dvc3YNvq8aSN9y3mM6Qx3sZAGmOSr3dldXpw2At
-	 wPYSQ/BXidO8JffWSiBUC3fPIx+5ENcCMmcbh44lIZwQVeI9DupAeuxDWiTrxwxD/ldiZ
-	 tmxj2qhjG8wYSXrI6AX7ip/996hItKmufaW4bv8hVVWOiFX9c9QZSqRKVkQ6xKIuazmOr
-	 cPfPOnJumI28KQDUS04Av//8z74tFYsfSsiENnUue/pncrlQAoMXyGjQjwlc3hsk/wvEE
-	 /LJcHaG4YpUilFJHz1hmzfwR9cm9KTXeTcGkRM6iIwcyke8eLGex3zl2hYCufDioOQw==
+	b=o8rrbml3BAAhWItmPYXEPmAqisXEMQLyZZXEeDiqBfVbMP+f+KghB32rn4TUv3rEvB9O
+	 nxrOHoQ2q0htZy8a733vU6watxtdWJxSs3o4XpDuNLEXXBWgW5YuAw9byVYX924BUktsU
+	 hV6ierAaHONTFwR+ynYQ/hkJMqd8iZDXlRv8waJ5whYq9zIo81atUJV37vvR2FmnJQ58L
+	 H8et+WxO/cSEvOmfeV+9qIElCljJdBEUikel6bxMANjtgZQHUaJBnSd8Oezjx0aW3JrTz
+	 zdqH5qdvcL6XQmpGuPgXvIR+jjENSsKfY5pNc9NIQTh/u06g7HJu7inE28M88P4rgoA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589281;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	b=XcwIJhA0U9e52/ASG9soC51ByeMkdBZCItLKelzmdLq/9Qr+kbeeN/Ovd4nY2mCPl3Ll
-	 oOraaBaalbEfUs23oZqRB3hr9GoRxlQ0SSt6+oMzfjrkbxHpCjXHHtH9RXK8LoqbCWhax
-	 JqGwLaIcWxBUShjaoRhZshBKfo00k4gLwrwCkaqXX2q5H07qc9ljh9Vr9tFHg9PbtdXcK
-	 Vh3BkutWyvmXh20wVqyLopPoC2gBHMHNOX0qeN3dQ8r4SoYkp9sgp+dOn/jy57cNYmySH
-	 /HuoPwbhM3EJQq1aisDAAdxlz1RTGQ2HlxyA8FMTrqWsC6iNUyPDf3eAGkvi5xrt0cw==
+	 X-Mailer:Content-Type:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
+	b=Uksr1CxIdI7wpPHv4IEIT5bNt3CT5netc4MSkeKeALbU0Y+JpcwI/AUohw3vCuP6Cyki
+	 7lSF2MWZ+8tk5TSHKO+uVaSY3R3oelhyY2UXtqJRNnr+qF3/kQGNddzWusg46HVU/yTBm
+	 EdEe8bFjl6Bs+1+y6m/hIQDWS+AZF6/2VX4MU77JG9lL+sIyuS+nBiUKQHAwq6N+O0zXH
+	 pwe8kOlhbTxqQFs0c3pA6385xFC4uPWRySc/ouJw0K36gydIgcibpmew/jJcNjjslP+tk
+	 NpvmYZB+tON1z/3i16Q6zSesD/Thre2Px/u+8u29V9UHvIcECLQuUSCtzWxTkUXi2rQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7gjyWMr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij+8LKL0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53246606A332;
-	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A102D606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7gjyWMr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij+8LKL0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797589281;
-	b=sSArgtm+Mfc21MEWUilntB1MZOlFXsHi2PKuN6V49WnR4+5u3BcFOiY3x6N4UXKeH4r0
-	 97mSBUYuT5n+znqedW3DfRLYG2z1PFy+PU3AXRZMe/5HHuhBUxG6JP0Os6pdpPyeAvbgQ
-	 dY1yJLy6wkGBkGMq/T46xMJsuSLwnUI/dIskUyvNqOM5Jbar7tR3v5vkSr3KDXFpbz0f4
-	 mv6KhKJmakWNUjUNucXoSw30UE7RT53ZzTCYdEhuaEmERgLAmu/q73ryBwpqwbn1y3rSX
-	 dK/z1GJumPEf83WV3eOaLSoxH/k73ev/dFBGfI+mhhQ2ncJxnKiPerWF6r7vLpHsG2g==
+	b=2zwdflDB3OVFj6xt8iuUgTjkMw106Uwr4hqOTKHe7FfzQOv561DzwgL3GL1G+pV16Iea
+	 76i0cJfFhNVIPCupeXy0/tij+CPpuLy3z4a9p6KK+FFSCDcR/Y+AgZpOqt+74ktkyw3LG
+	 8Us2QLLx65t8dX+9GrcJFe97EgJFMDov+c/Y3Qjf6NvgB1Muh1GmxavuCq6NyyhU1DXD/
+	 UT+kbLSWflRK5Z7SRfOIolLP6ahsVjfR/UR3N7x24uiBWCUEtKujfISjGjxMgcfXTNfhC
+	 ThU1Qd7y8iZ4GhRK02S2x4BBq7IPQ6d3GCSpn3q3Vh3kmnpE8bxwEmkeFA1esLrGYRA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797589281;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	b=GGosC2bwn24Irw6ecNUkZNuF36aj2x2d9e4zF5jbPExLu70z3AvrlOJnJYK+825HptU9
-	 NWlVr7ecZnLnX6vqwpfiFtj65TC6LaG6oaGlgRbgDgBaqbpe/lNeoUn8DPLgqw3EsOorP
-	 ga7WfQzBpwLy8z8DFNkU9ySFVQaqdkH26fkkq14JT0UOaQpT9Yojny89YxBMYui0CBp+e
-	 6aW6/jOFg6k+CWjwmDOqZ94PvQd3XkpXyZLqJjjjTXAG/Tska3/t8vMnL62je0Ls9XjxF
-	 AUKn2sfjufXQp0Vj3ObX1+mTiTfneP1x4gNcMRG1qj6ohXR259Pp0H3BvTICXoL4dVQ==
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
+	b=DuYI+cNSeR5RXUVAGVlgDrqAIo5glBSJvbThH1p7jg4klaG8VmFI2TC53aCg0wlh+4Lt
+	 5pFg1pgy+SfZGz+Yc71MlysgIUqkofZYb32rAKUBsxRU0wHN5+Np1CYcravNW0QcX0Fql
+	 4uCShtN3ROBqNvL0vx8X+h27VwHpps61ZE4c5hULxFdGTSPDliauaSRZ7paU6ERAHCWNw
+	 U8dI3q8q7HA8B2vo2MePM13jynqHEgL0LCqAVRN8cahgUBY91PLZC0MMi0PP674uDPECx
+	 gTUroGvoDJB6Hgx+GymIdhZM9AtnuIyo6trkU6IHddmHmlgjulhbHqt/tPoTGFgZdwg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 37B2F1F000DB;
-	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 00FF91F000DC;
+	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797589281;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=k7gjyWMrsXK66uKYty+wmhIase+JqpYECaIxnwy9Y73+lV7PvM3nAMN1IEy/cB3r7
-	 t3hunfd+1cJjA2hbvpcjxt8jFXMR7Q1iwuVcZfLRbXt6+WKrhYtigb9y7Vk02Ea4tS
-	 Vn5JY+8qRWHp40Pw6k0GkStwTs9Yf+/WITh2iNXeLLvMyVid5a6d5hmlnYAXgWlRl4
-	 r89MGw8Y2u7i820An/pPXvC2Rmk/+Wi1p/0CC/zclbfvZpdtFDyvKtvlXgcgFTIvz7
-	 8ygykbK24vrKyPc6xQDqY51bOqjbDQUUualN81gaSca06KXcd11+kLjwJ34+fScMJb
-	 xG7CEbLrr+oOg==
+	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=ij+8LKL0uyEnW8SqO6l6tBOmwa3ViOeYV71o3d7Mxc/55swUmzbkb/i3RrhTQUNd6
+	 GhX37lcz3FHMISYDafIWyrVsh12vN/1/jv2GKgYsiaZ3xgTW+lWRj9fKRPFGRFxZLj
+	 V7wflSXSoe5PovHX9syqTE1fajTBJLBNORvLU8GKr7mopChmOJ1cNCHgDxECjZ/RwI
+	 kVt9bauB8rKyJAGB6yPMSUX4Bxrn1hBZmK9ryreU9cq2OHoHd/QS2iUGGOZIV/WKZQ
+	 8aZjYhbnVeMr6mKPV/ta6UqXFSo+jN0ksw5wCLdr+tW5eYex5w8Z95YAigycpAD+Jm
+	 iQiOZGBInt+rg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8F235521F;
-	Fri, 18 Dec 2026 10:21:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 80E62551FE;
+	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+To: Jianhua Lu <lujianhua000@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
- Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v2 1/2] misc: fastrpc: allocate reserved DMA pool before
- SCM assign
-Date: Fri, 18 Dec 2026 18:21:19 +0800
-Message-Id: <20261218-fastrpc-reusable-cma-v2-1-e7a1a8d46eef@gmail.com>
-In-Reply-To: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
-References: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v2] drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120 Hz
+ pixel clock
+Date: Fri, 18 Dec 2026 18:21:20 +0800
+Message-Id: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -95,11 +94,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589278; l=10126;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589280; l=2673;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=Eh6rR5tD/Z9jhBfEWMzi42fxVGe9/75Pr1CE+zxba+8=;
- b=k4Uqvk6G4XzVTRf+gnqv7RMBGuCJG3RgBhq8OpaopFe2cypwvqnRs+q/bNZQ/DUctmWumVVH9
- d0+P81KPfjPCttCAco/FQTQwi8Qlb2NsruH1+rARFBFuGbR/VDyHrjr
+ bh=n7nz+MITQhOoCYYdd3ODLx4ZxmlDUTN9WXe+d/PpAsU=;
+ b=s7eLoVYViWSpxwX6LEqTehV6vo8g53r3EJzMPiGbKgEOAt1NME4JcpWU+j7yltDoWLuEBO4jv
+ jX4GVVd+ZBxDFJ/Z4Dv0qfUY5naJ80pUO14A428EVue+nEou1BgsofA
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
@@ -110,299 +109,66 @@ Content-Transfer-Encoding: 7bit
 
 From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), fastrpc assigns the reserved-memory
-region to the DSP at probe time without allocating it from the device's
-DMA pool.  For a reusable shared-dma-pool region, the pages remain free
-in the buddy allocator as MIGRATE_CMA while ownership has already been
-transferred to the DSP.  The HLOS can then allocate, migrate or map
-those pages through CMA, dma-heap or page migration and touch
-XPU-protected memory, which hangs the CPU.
+The 120 Hz modes for the Xiaomi Mi Pad 5 Pro (xiaomi,elish) BOE and CSOT
+panels compute the pixel clock with integer division:
 
-If the region is backed by a DMA pool, allocate the entire region with
-dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) before calling
-qcom_scm_assign_mem(), and verify that the returned DMA address matches
-the reserved-memory range.  Cache the region and its DMA cookie only
-after the SCM assignment succeeds, and free them on probe errors and on
-remove after returning the region to the HLOS.
+  (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000
+  (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000
 
-The probe derives whether the region is backed by a DMA pool from the
-return value of devm_of_reserved_mem_device_init(), avoiding #ifdefs on
-conditionally compiled struct device fields: plain no-map regions or
-kernels without the DMA pool allocators fail initialization and keep the
-previous handling.  Set the DMA mask and initialize the channel lock
-before the reserved-memory init so a coherent pool is validated against
-the real mask and the release path can use the lock.  Keep the
-devres-managed reserved-memory lifetime instead of calling
-of_reserved_mem_device_release() manually.
+Truncation drops the fractional pixel clock and yields ~119.9999 Hz.
+Mutter then reports 119999 mHz over wl_output and Waydroid's
+hwcomposer truncates that further to 119 Hz (8403361 ns), causing
+periodic frame drops against the real 120 Hz panel.
 
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Cc: stable@vger.kernel.org
+Use DIV_ROUND_UP() so both modes report 120000 mHz (120.000 Hz).  The
+rounding adds less than 1 kHz to the pixel clock, which is within the
+panel timing tolerances and keeps both modes at 120.000 Hz.
+
+Fixes: de8ac5696ebc ("drm/panel: nt36523: Set 120Hz fps for xiaomi,elish panels")
 Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
 Changes in v2:
-- Removed the new bool and all #ifdef guards; added only
-  remote_heap_cookie after remote_heap_size.
-- Derive has_dma_pool from devm_of_reserved_mem_device_init(), cache the
-  region only after qcom_scm_assign_mem() succeeds, and free the cookie
-  if SCM assignment fails.
-- Kept the Fixes tag on a single unbroken line; v1:
-  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+- Rebased onto drm-misc-next at <9d3951739d71e676a1be144df83b6e3fcb6ef78a>;
+  the panel driver file is identical to the previous torvalds/linux base.
+- Resent as a clean plain-text patch without mail-client line wrapping;
+  no functional changes from v1.
+- v1: https://lore.kernel.org/r/CAJ5MVFLG8qNmLMHoRfc3bpmnDLK8cpmhgOwSoOxNSQcKYUTrWQ@mail.gmail.com/
 
- drivers/misc/fastrpc.c | 164 +++++++++++++++++++++++++++++++----------
- 1 file changed, 126 insertions(+), 38 deletions(-)
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64..65ab9b8 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -324,6 +324,7 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	void *remote_heap_cookie;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -2625,11 +2626,63 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 34b9123..6937a2a 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -8,6 +8,7 @@
+ #include <linux/backlight.h>
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+@@ -889,7 +890,7 @@ static int j606f_boe_init_sequence(struct panel_info *pinfo)
  
-+static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
-+					 struct device *rdev)
-+{
-+	unsigned long flags;
-+	void *cookie;
-+	phys_addr_t addr;
-+	u64 size;
-+
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	addr = cctx->remote_heap_addr;
-+	size = cctx->remote_heap_size;
-+	cookie = cctx->remote_heap_cookie;
-+	cctx->remote_heap_addr = 0;
-+	cctx->remote_heap_size = 0;
-+	cctx->remote_heap_cookie = NULL;
-+	spin_unlock_irqrestore(&cctx->lock, flags);
-+
-+	if (!size)
-+		return;
-+
-+	if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		struct qcom_scm_vmperm dst_perms;
-+		int err, i;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(addr, size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err) {
-+			/*
-+			 * Leave the allocation unreleased: returning pages the
-+			 * DSP still owns to the buddy allocator can hang the CPU.
-+			 */
-+			dev_err(rdev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&addr, size, err);
-+			return;
-+		}
-+	}
-+
-+	if (cookie)
-+		dma_free_attrs(rdev, size, cookie, addr,
-+			       DMA_ATTR_NO_KERNEL_MAPPING);
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
--				     struct device *rdev, u32 domain_id)
-+				     struct device *rdev, u32 domain_id,
-+				     bool has_dma_pool)
- {
- 	struct resource res;
- 	u64 src_perms;
-+	void *cookie = NULL;
- 	int err;
+ static const struct drm_display_mode elish_boe_modes[] = {
+ 	{
+-		.clock = (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000,
++		.clock = DIV_ROUND_UP((1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120, 1000),
+ 		.hdisplay = 1600,
+ 		.hsync_start = 1600 + 60,
+ 		.hsync_end = 1600 + 60 + 8,
+@@ -903,7 +904,7 @@ static const struct drm_display_mode elish_boe_modes[] = {
  
- 	/* Only SDSP and ADSP domains use a reserved remote heap region */
-@@ -2647,21 +2700,58 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 	}
- 
- 	/*
--	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
--	 * is tied to the rpmsg channel instead of being controlled by
--	 * userspace.
-+	 * If the region is backed by a DMA pool, allocate it before assigning
-+	 * it to remote processors. Reusable CMA pages are still in the buddy
-+	 * allocator as MIGRATE_CMA until allocated, so assigning them to
-+	 * another VMID while they remain allocatable lets the HLOS touch
-+	 * memory owned by the DSP and hangs the CPU.
- 	 */
--	if (domain_id == ADSP_DOMAIN_ID) {
--		cctx->remote_heap_addr = res.start;
--		cctx->remote_heap_size = resource_size(&res);
-+	if (has_dma_pool) {
-+		dma_addr_t dma_addr;
-+
-+		cookie = dma_alloc_attrs(rdev, resource_size(&res), &dma_addr,
-+					 GFP_KERNEL,
-+					 DMA_ATTR_NO_KERNEL_MAPPING);
-+		if (!cookie) {
-+			dev_err(rdev, "failed to allocate reserved heap %pR\n",
-+				&res);
-+			return -ENOMEM;
-+		}
-+
-+		if (dma_addr != res.start) {
-+			dev_err(rdev,
-+				"reserved heap allocated at %pad, expected %pa\n",
-+				&dma_addr, &res.start);
-+			dma_free_attrs(rdev, resource_size(&res), cookie,
-+				       dma_addr, DMA_ATTR_NO_KERNEL_MAPPING);
-+			return -ENOMEM;
-+		}
- 	}
- 
--	if (!cctx->vmcount)
--		return 0;
-+	if (cctx->vmcount) {
-+		src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+		err = qcom_scm_assign_mem(res.start, resource_size(&res),
-+					  &src_perms, cctx->vmperms,
-+					  cctx->vmcount);
-+		if (err) {
-+			if (cookie)
-+				dma_free_attrs(rdev, resource_size(&res),
-+					       cookie, res.start,
-+					       DMA_ATTR_NO_KERNEL_MAPPING);
-+			return err;
-+		}
-+	}
-+
-+	/*
-+	 * Cache the region so its lifetime is tied to the rpmsg channel
-+	 * instead of being controlled by userspace. Both ADSP and SDSP
-+	 * regions are cached for teardown.
-+	 */
-+	cctx->remote_heap_addr = res.start;
-+	cctx->remote_heap_size = resource_size(&res);
-+	cctx->remote_heap_cookie = cookie;
- 
--	src_perms = BIT(QCOM_SCM_VMID_HLOS);
--	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
--				  cctx->vmperms, cctx->vmcount);
-+	return 0;
- }
- 
- static void fastrpc_notify_users(struct fastrpc_user *user)
-@@ -2693,6 +2783,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	int i, err, domain_id = -1, vmcount;
- 	const char *domain;
- 	bool secure_dsp;
-+	bool has_dma_pool;
- 	unsigned int vmids[FASTRPC_MAX_VMIDS];
- 	const struct fastrpc_soc_data *soc_data;
- 	struct fastrpc_user *user;
-@@ -2713,9 +2804,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return -EINVAL;
- 	}
- 
--	if (devm_of_reserved_mem_device_init(rdev))
--		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
--
- 	vmcount = of_property_read_variable_u32_array(rdev->of_node,
- 				"qcom,vmids", &vmids[0], 0, FASTRPC_MAX_VMIDS);
- 	if (vmcount < 0)
-@@ -2727,6 +2815,22 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!data)
- 		return -ENOMEM;
- 
-+	rdev->dma_mask = &data->dma_mask;
-+	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-+	spin_lock_init(&data->lock);
-+
-+	err = devm_of_reserved_mem_device_init(rdev);
-+	if (err)
-+		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-+
-+	/*
-+	 * A successful init means the region has usable reserved-memory
-+	 * DMA pool ops; no-map or unsupported regions fail with an error.
-+	 * A disabled memory-region is rejected later when looking up the
-+	 * resource.
-+	 */
-+	has_dma_pool = !err;
-+
- 	if (vmcount) {
- 		data->vmcount = vmcount;
- 		for (i = 0; i < data->vmcount; i++) {
-@@ -2735,7 +2839,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		}
- 	}
- 
--	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
-+	err = fastrpc_init_reserved_mem(data, rdev, domain_id, has_dma_pool);
- 	if (err)
- 		goto err_free_data;
- 
-@@ -2748,10 +2852,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	kref_init(&data->refcount);
- 	atomic_set(&data->ctx_seq, 0);
- 
--	rdev->dma_mask = &data->dma_mask;
--	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2809,10 +2910,15 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
-+	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
- 	return err;
- }
-@@ -2836,25 +2942,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
+ static const struct drm_display_mode elish_csot_modes[] = {
+ 	{
+-		.clock = (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000,
++		.clock = DIV_ROUND_UP((1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120, 1000),
+ 		.hdisplay = 1600,
+ 		.hsync_start = 1600 + 200,
+ 		.hsync_end = 1600 + 200 + 40,
+
+base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
 -- 
 2.56.1
 
