@@ -1,113 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599347;
-	b=O+C9fbcufnXhA8OxfYZ6t21KUj7QZ3Fwxavdku4S+QSCRGYtOB56gpd5I+IeebOlDQQL
-	 uWzGyfikCmox+hgFaJPCPjD5KJbpMXQj1kHHng5JD7Z6b6DrOqTtENaP5v7ElFF+NxdiX
-	 A/kSljQr2YCUOGIheKTUxM+sRWuxMmCTzlaEGGcU8QWuw3G81x2PbDlW1welYrUnf/RkA
-	 +wgxr0Oqknq6dlktAFtyvrPM9ZOqYy+hRw9Ng95lg7UGSXAMSp7UllXPSUqZUUBg/zj6q
-	 NByu4S/MuufRue7TXT8/BS8sMz52Uz+kitTuEEoKutDyugpKD9wDAM6H7ujJ44BOsIQ==
+	t=1797599351;
+	b=f+wEQeisZRQ0TqKeQ4bPozzEPz/+Z+S+7VdDfbU4ux9/jtpuRLzIKLdQMLHfIYTR8uhX
+	 CzWC6Znj6uzdQBoukeb/MIMT/lGh+5JnWCEuwnaal3AjlayS5e6LC+Or9hj4jb6705hNw
+	 +Of7ZqlerZSnogiBnjQadpqpnq44r9MJ/R9xQIwCXkRwfbQvmCXwlybcH7NsKuReABOox
+	 9WTssyk9pA/6+njpXIQidKnnlCWNLjgK8SIepdduJB71+jYK+W/+9O68kvqEMU9ipDo1S
+	 or2eOwd7ks3/NzvepfKjbhBfdLW5oAxDL3Epjz56BR4jBb1WXQdp2H3+i6EIhnHeg5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599347;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=r5Gv881U+YgACX34YsviI/LXy8KgKR4yYm81zliKZ2M=;
-	b=kR/HJkz2r/pD7Jcrwd/y+1sikui4+viyIo5IHUTrmkP36r2I1zx8clQcKACJsRWZpjcB
-	 p/uLuI+5IYMT3GngwKgQ8TQs3af84DwgUKsGUdM7+OhgEH4GlrTXHW+qIlGhQ4qS+VPn6
-	 Pe08U4pHMwOZKi7R3LgdOYUBDupal5UC+ULaL07zSvfQi+T6RYuX5MF79vZrFgOcbUfUi
-	 5OPtJG7G5tnd1mAP3ZIja1W6UcpajICnHiL/BH2qmUe87fLLSVtMEilvsQa68IZu4Eowe
-	 QlK5Q5/G6ZBI5Tpt9/XiF6ITLgQrgBnSjj6L2W/aaA0IUI/v9R/Xd16spua4LqyGsgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599351;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3qtKxb+YpkW/Z+xr+L7c1YI/WIkLlcRS/DuVbCQ1efc=;
+	b=xjqq3OC7TcMzYs8O5ae/TCNc9bHCfE3kdKTBpCGvqfSDPmBopnqf+DrOfCEjJPKW0H3o
+	 eTf5ZPsNUeKX5+MiaPkd+j+slYo8RNrP9GpUKmq28qvd66Qvm9tr5Bglpz7FVyACGtTol
+	 hzvncqqKFkFK+zRcmKQlk6yaKz9crekMjw4xzWQF0lzGyLiUvrf1i0FpxrUHpN7/WWddj
+	 oCybfaacC24ltbeIxjw3oLTd33FDO+gJ0dTRvNdK7GiUhtSWd5llOpl3rkCG6R6MMisrj
+	 p2uM9m+9Sy+nGnJC402XTLyRMRH2cZT8vxfD9cVCJtAlvCGOo/T9yKQVzvndLxxs10g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TTv3PGcA;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MEYdxBIl;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E979B606A6AC
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:09:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E979B606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kqvQYrZK;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CB6E606A689;
+	Fri, 18 Dec 2026 13:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CB6E606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TTv3PGcA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MEYdxBIl
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBftSo3727653
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:09:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	r5Gv881U+YgACX34YsviI/LXy8KgKR4yYm81zliKZ2M=; b=TTv3PGcAIcxPgFM6
-	hJtb5AQIWiquDK0+VnpKhYmUbOsgaosrKkUYD78qxFIEKKNRWtMaG5j2rcMr5cVO
-	pmLAgvf9zqnUsTQjXIEutVWYiQEE2eE6ywpZvzT1Ag6Qv7JkDVtZ7kqSCryp/EIl
-	veKouwVUbKbGBprso5HDd2OHfXELUciEswBVTXMmfi5HwPLB3JsF74+AdYEpENsI
-	dMfLCLziJKai4zUDkbNxvHkUySfzq2zZ+WJLRza6Q2m94shAdsdJ8P5tqbwEZ8/a
-	RFR3Xe8nC7cmJYe6iOQfXqoNRqufmq6W4WHCU68Dnp64zAQ6f9xXgUJGycVgOnSv
-	jAJ1gg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea9keq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:09:03 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8f2276936b2so572860b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:09:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=kqvQYrZK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797599343; x=1798204143; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r5Gv881U+YgACX34YsviI/LXy8KgKR4yYm81zliKZ2M=;
-        b=MEYdxBIln9JiTA+Cu6F/uzSMMwV3vzYsKi9bROVCYzqFPhpBce/j7CbNB2rc9Y77FV
-         mTQ7/KolU6Ly/D/0/GIMORejjjgfaRwKR/gpDV8qR74RpSWDLBteMG1761ujvyKbS4kL
-         smWVAfvhZFHflhLDc2YFESSnVLOWXNTiwHXN2bfbhDYv/NryMA7lJYAIIFzRJ0DH+L+Y
-         K0Q9EESJpJZMhYaaV+nPLKsXKVlSRolc/s+8nY91lZ3cVQf7R4/ArCgJeYoev/DmiqOh
-         sOko4E6pi6R/4eOyjUkBChcj0wqa5JUyPbhUuK0ZEUcPB7KfIn83ByjqLWI/fSQttZdw
-         6nMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599343; x=1798204143;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r5Gv881U+YgACX34YsviI/LXy8KgKR4yYm81zliKZ2M=;
-        b=YArIW7hFI3Jo+jOGlDSwfqLNAcrtaHUA83zS+vxBVVKsXb6Ew/MkjGuaCfbnVuKrBK
-         23GmzbkgICipc/s7emsiQf8xtiFlQGWLhhpRPjgiZS1j+v/kh79QYSj1ryYyLJAvwHrn
-         Q29iRGizWUZYFZQEw0BaeEvWsA2R0k0i9NjW6nfQGrgJHJ76uwHArlrD6+DTPVI/H//H
-         VmLdKHsy9LfCz2g+dt5Ou340tHUk2W3c4vGZ/dtJYLh0S4zwyD+i7UuNPP5lL6Se+Pfb
-         Qlu+SDvzr9PJIt5EI2Jw2vhcGwVxRPOUmnw6t7xUFGZIYfZwuA0TxnTzAfjh6tUL1tce
-         UbHw==
-X-Forwarded-Encrypted: i=1; AL+hErF6G6imVLDrrAwXt/PStFXnpe/7SaSiORnf8Yax+WBJsmddrkAzJuuGqscgdBvwGo0fzygulZdiQ6u34HY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkouPa4safGuz/74aGB4zne3aPLUkhKr7hLouxTGjvRn5QetJV
-	cS8fJcmZ6yfVyOKs0ZYnSTDdDYGXM7VA5wyz7sWl/guXQw2mdaangXuaQ+NKonpk59MmC376BNX
-	2e7rkpG0Xm6MBj+sGWsB1PBj/9+fa36FlS2Msi2BPntEj7BjLxC8kukd3OuL89xTmw7g=
-X-Gm-Gg: AZFdTZcRl8wX5MwHMVvAOEBm2rs6QkRHURgxYKgmSAXUKsM3e8nrZmYvf3JivvfMNR0
-	CZvz3o800KO3JZCtgRBwzCF/Ws5YXk8MMnE6YXybpIEo8RqWUGZCqg/zaOR+CmW+i9Q6k2kLkz2
-	Z0zI4ZMe1znGSu45ra3APZIm/Z0Aq7k1e5oDDacS27qD/c+mXQhZHtJ+N4vjyQghmVvD4PN7oUN
-	8mJJrOP4ZK72AG7xMGuyDrYOWT6oC28yj+voHMi0dapqZH1yRp2cyWbgQcKbKp1J8Ab2pAZocja
-	dKoEuG5EmGDjKNPgFz82ztRvByRL/ZPsmpcVor3YpqFNG/MRoFFxOgEXvjAJSWPFe+u7WZ9sFkI
-	KRkL1JPJqTngcVbzUL0dRqADzqpOscFaHQsVDLRYKEEWFsfYdaw3p7YH8UV6mv60HI8TMyVdN8h
-	zclvOpkkKV2Qo=
-X-Received: by 2002:a05:6a00:428c:b0:857:72f8:dc91 with SMTP id d2e1a72fcca58-8f21062fabemr4690495b3a.18.1797599343237;
-        Fri, 18 Dec 2026 05:09:03 -0800 (PST)
-X-Received: by 2002:a05:6a00:428c:b0:857:72f8:dc91 with SMTP id d2e1a72fcca58-8f21062fabemr4690446b3a.18.1797599342712;
-        Fri, 18 Dec 2026 05:09:02 -0800 (PST)
-Received: from hu-naala-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm11031645b3a.10.2026.12.18.05.08.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:09:02 -0800 (PST)
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 18:38:33 +0530
-Subject: [PATCH v7 02/10] dt-bindings: display: msm: dp-controller:
- Document Nord DisplayPort Controller
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=3qtKx
+	b+YpkW/Z+xr+L7c1YI/WIkLlcRS/DuVbCQ1efc=; b=kqvQYrZKHnScrAaLK65wD
+	MB1Xlsd34c1y1bj8+TFiSFuY4fPJqN3i78buZcx2pvUi+is+D8h5/xTrMnvAe076
+	iK5CRaUtMXFFC5HbvZ1cWCbUva5XNZz/oU/njFJXZXyxJwYq0nsN7PLbvsaiOGW6
+	EPutGF6P8k0MTRTg04g3b4=
+Received: from jbt.. (unknown [59.66.217.140])
+	by web2 (Coremail) with SMTP id yQQGZQAHN2tcMCVrzje_AQ--.60428S2;
+	Fri, 18 Dec 2026 21:08:50 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Po Liu <Po.Liu@nxp.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH net] net/sched: act_gate: check octet limit before updating counter
+Date: Fri, 18 Dec 2026 21:08:44 +0800
+Message-ID: <20261218130844.619751-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,96 +66,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nord-drv-dt-v7-2-4c8863a69d98@oss.qualcomm.com>
-References: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
-In-Reply-To: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Nabige Aala <nabige.aala@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-d5d98
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797599316; l=966;
- i=nabige.aala@oss.qualcomm.com; s=20260520; h=from:subject:message-id;
- bh=p4iAYVe7hv0KJJ/wEFjbBj3b17PpFfeA1PMXLtaW6qk=;
- b=ktYvlONEOnHJekbw6eL2Dv+2Xr7L3NK4AhFLqU800fYxCCmJZCheKst5E/jMPXJ87FSm27prY
- GqurG3GcY1tDwPxVx5cbYhAy9HlGuJi2vDrISAB23Lax4N4qn7ID1LQ
-X-Developer-Key: i=nabige.aala@oss.qualcomm.com; a=ed25519;
- pk=PYHJom8sPos1IGkrbCCsWiE7XTBQrQZd9jzAo051tgw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfXxDg6I0bPzZZz
- GVkm6VH4C/o6g9vuzDEkfCo85UwpZCtD3DXCqAvWlutAhP74JP5+f5C+5ynEABZKoxseoy01Q5t
- bbfiYeAtj6ouzFsq9S8bw5vAqFp2SXo5LAAVRtgewsnlvNlm0Pp5fesrLgMPhQGmY59LQud4Vf8
- OmoUtTxWTzsBN9uYoTK3u4I0EdtzJdPPC2cAzLeMFPAbwz+c3gkW//kWvBUxTpK9G4b+PByLVPA
- lt11Jvv42bkEz99HTpmlX7PRKLqf/ROzPPPAvlef5Nl3qQ/5JxOTSjdxZIUBvyuLpys94+dDP9o
- qJT/vUSxax9gq9Gwv2AeO709FTkt2P48+U/8UjWxv2Z5KOEHyGulJeK2OvGaOQ+sGwBP/rAhyHr
- AA3kZO9CGQcQjCIYp3tArpTIWcuAJb1g86baXue87e9RFZJJBMGq6VrmMMjOdrY067bQsXuRPb8
- Y6aC+9KrwiulTDRCFUQ==
-X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b253070 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=lCWEfuFUYIIHy-HYLagA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-ORIG-GUID: h3tS6dOGWMAicj-84bSYHpHTE8Z0fh1x
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MiBTYWx0ZWRfX2eCoXzReOr9h
- 8Cmq6URvTTiwjc5bZh/xgvRRjyZJFqQDhZALsg9iFhBQltDw+wciPhlZJ0svakzRXZQeKVU/xKr
- uH1TjJbQCWyy4jQgABQB7tdP7pwsXho=
-X-Proofpoint-GUID: h3tS6dOGWMAicj-84bSYHpHTE8Z0fh1x
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180052
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQAHN2tcMCVrzje_AQ--.60428S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCF1kKF4rAr4fZFyDWFy7trb_yoWrXw4fpF
+	W2ga4Dtw48Xr4xZw4I9ay8ZryF9393Wa15W3s8Aw4Ivws8KFyfXa40gw1YkFy7Cr4rZayj
+	qr90ga4qkFyUJaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAaw2AFwI0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAa
+	Y2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4
+	A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F
+	5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw
+	0_GFylc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4U
+	MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67
+	AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0
+	cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z2
+	80aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI
+	43ZEXa7VUjQtxDUUUUU==
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgAFDGsk+x42cgACsn
 
-From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+When s32 current_max_octets >= 0, tcf_gate_act() adds qdisc_pkt_len(skb)
+(unsigned int) to u32 current_entry_octets before checking the limit
+without rolling it back on overlimit drops, allowing current_entry_octets
+to overflow u32. Within a single open interval, continued overlimit drops
+can wrap it modulo 2^32 back into [0, current_max_octets], allowing the
+wrapping packet (and, when current_max_octets > 0, subsequent packets) to
+bypass the limit.
 
-Nord's DP controller is compatible with SA8775P in terms of register
-layout and clocks. Add qcom,nord-dp to the sa8775p-dp fallback group.
+In addition, leaving the increment in place after an overlimit drop
+consumes the octet budget for the open interval, so subsequent smaller
+packets that still fit within the remaining allowance are also dropped.
+tc-gate(8) defines maxoctets as how many octets can pass in the time slot,
+and IEEE 802.1Q-2022 section 8.6.10.8 (IntervalOctetsLeft, without
+GateClosedDueToOctetsExceeded enabled) only deducts passing frames.
 
-Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
+Compute the candidate total in a local u64 so the addition cannot wrap
+regardless of qdisc_pkt_len(skb), compare it against current_max_octets
+before mutating current_entry_octets, and only commit the counter when
+the packet is within the limit. Since current_max_octets <= S32_MAX,
+storing the checked value back into u32 current_entry_octets cannot
+truncate, and dropped overlimit packets no longer consume the remaining
+allowance.
+
+The u32 wraparound was found by a formal verification tool under
+development, and the overlimit-drop budget issue was identified by an AI
+assistant during review. Both were reproduced in a QEMU/KVM guest without
+kernel changes or error injection. For the u32 wraparound:
+
+  ip netns add t
+  ip -n t link add d0 type dummy
+  ip -n t link set d0 up
+  ip -n t addr add 10.10.10.10/24 dev d0
+  tc -n t qdisc add dev d0 clsact
+  tc -n t filter add dev d0 egress protocol ip matchall action gate \
+    clockid CLOCK_REALTIME base-time $(($(date +%s%N) + 500000000))ns \
+    sched-entry open 4000000000ns -1 1b
+  sleep 0.6
+  ip netns exec t python3 -c 'if 1:
+    import errno, socket, struct
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.bind(("10.10.10.10", 0))
+    c = [(socket.IPPROTO_UDP, 103, struct.pack("=H", 982))]
+    for _ in range(65536):
+        try: s.sendmsg([b"a" * (64 * 982)], c, 0, ("10.10.10.1", 9000))
+        except OSError as e:
+            if e.errno != errno.ENOBUFS: raise'
+  tc -n t -s action ls action gate
+
+With 42-byte Eth/IPv4/UDP headers per segment, each 64-segment
+UDP_SEGMENT datagram has qdisc_pkt_len() = 64 * (982 + 42) = 65,536
+bytes. Before the fix, the 65,536th datagram wraps current_entry_octets
+to 0 and passes (dropped 65535, overlimits 65535); with the fix, all
+65,536 are dropped. Replacing 1b with 1000b and sending two UDP payloads
+of 1400 and 200 bytes (ignoring ENOBUFS) reproduces the overlimit-drop
+budget issue (dropped 2 before the fix vs dropped 1 after it). Both cases
+were also verified with local tdc tests along with the existing tdc gate
+selftests.
+
+Fixes: a51c328df310 ("net: qos: introduce a gate control flow action")
+Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
 ---
- Documentation/devicetree/bindings/display/msm/dp-controller.yaml | 1 +
- 1 file changed, 1 insertion(+)
+AI tools also assisted with drafting the local tdc test and refining the
+English changelog; I reviewed the fix and verified the reproducers above.
 
-diff --git a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-index 51956b1691cb..8fc4f34dd310 100644
---- a/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/dp-controller.yaml
-@@ -34,6 +34,7 @@ properties:
- 
-       - items:
-           - enum:
-+              - qcom,nord-dp
-               - qcom,qcs8300-dp
-           - const: qcom,sa8775p-dp
- 
+ net/sched/act_gate.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/net/sched/act_gate.c b/net/sched/act_gate.c
+index 4835f65439..e0289d41ae 100644
+--- a/net/sched/act_gate.c
++++ b/net/sched/act_gate.c
+@@ -145,11 +145,14 @@ TC_INDIRECT_SCOPE int tcf_gate_act(struct sk_buff *skb,
+ 	}
+ 
+ 	if (gact->current_max_octets >= 0) {
+-		gact->current_entry_octets += qdisc_pkt_len(skb);
+-		if (gact->current_entry_octets > gact->current_max_octets) {
++		u64 octets = gact->current_entry_octets;
++
++		octets += qdisc_pkt_len(skb);
++		if (octets > gact->current_max_octets) {
+ 			spin_unlock(&gact->tcf_lock);
+ 			goto overlimit;
+ 		}
++		gact->current_entry_octets = octets;
+ 	}
+ 	spin_unlock(&gact->tcf_lock);
+ 
 -- 
-2.34.1
+2.43.0
 
