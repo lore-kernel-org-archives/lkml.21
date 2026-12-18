@@ -1,98 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797605414;
-	b=X0a9y9rYnPu3TxWlEwRmu9k5IFc/nxuenROoeoO6LHKQoOv55fw12d4sX5Ya+7lVAGt8
-	 r0Dsmag99Y2NzQJRw2YbQGj1cWUYpcbK+pVV28HK94Ux5J9ONbMQ7MCYyKHT/0Kp7LPb5
-	 XXio52W1Ud8KHxq7yQBZ3UOkBAwK3IueywXBn+kihoKKZY1hsWAg3nKCO7M1bjeewuPZM
-	 jD3E7lg6VXgmh/FQkg34Dp6N+C0wSSxUjsmFiEWMEWd7ySfLiVVXkhlK9qy7Wxr5fF+4W
-	 xV6Liefi6OigRx7zZ7H1aJxG3SNbadsKYRq72uk3kLTchzrwWM/+z7ACs9fQkunpabA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605414;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
-	b=wzOQ2WYP9wXBYuI8TknWwwlX1Za41n9Y8at/ZlYR17JQunRGOftLAYAQ8cPONBLRrZYK
-	 fZgRqVrB8071/lSK9aPjds3K0VaEybkP70JnozbIeDxzIJB+N5xJGXiQHDQDRmshyshDz
-	 bk62uLLKKoF/tHzDtvQx+enrj/65BVtagrA5QHKuhv3VgAm8FpBIJMFflznIVwYH38oKB
-	 YIE18bs/Si2EYQKAz8RBpI9Y6maGf6C8Eqpc0YvPY6ntU//4wG+jOcALpwSJFH9GiE2/J
-	 kA362TP2EoNWdzRUK2ZeW1W51vv9oxnQ0m0ls17G5uLi028PhTLFoi+XQhhZVAGGS0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WkjZgK36;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.50
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012050.outbound.protection.outlook.com [52.101.66.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.129
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797605514;
+	b=xVidaTIHDRv85LePlnTUvLBbjzX8Rks6himPPsKaxMKRQ3shlsr89KipdwSi2f/MZkwX
+	 EFO/P0TZIHjolJAD5N4aNeRHlCeicg8zbb6r2LSpi3izMf++tJWxdE6bWDZUSwUynXF+7
+	 pzwx49Y5snlb8M2pQBWX4YULmo550IYmz41Dv3p0YV21+md/0CKZt3DCT4j7o9yVR0duX
+	 YbjX0wTMEljnwdpTmPMGAsqfqqGfJju4jXOYK2okO7CgB5XQ7fj2knDPppG4VgOQKMGRe
+	 3mbNC5ABgydvLMa4lhrslC/E+DnfeMsQz9h93uENoP61+DUUkaLOhH7o4sEdnH5HsOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605514;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
+	b=Dr69helgkIbN7dLu8IRvqqZzm6RWgMt+96tlSBZYxnuHBSedAcKKn8CONaqYhkz8Euv/
+	 do5nT003g/i0B7yHq6X6RzMwNQJ4LEyrQXwEJXmIuukpdprvH3DyAwYaImNFMxbUTQyL4
+	 E8NBlGGt/rmgyhlXyMV3RCTG0/zk5b9mg3YSDQCAlNLQdZpff+igiSuZTCvXTSMTMvwLH
+	 /WUZkb2PeEFgReeRWZJy4lQ3Ka5j7QUhASYVJzijfeV6r9YPUH3rQwG8j5AHRL/0hiHVT
+	 PYD1SIljTOBZRC+VaJ0FkHPYuNQ4Ky76ejX5cIx86r+U1uYAYPKn+cJL2NCTZWmPwfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=siemens-energy.com;
+	spf=pass smtp.mailfrom=errorhandling.siemens-energy.com;
+	dkim=pass header.d=flowmailer.net header.i=@flowmailer.net header.a=rsa-sha256 header.s=s1 header.b="ClXPYJ/H";
+	dkim=pass header.d=siemens-energy.com header.i=schuster.simon@siemens-energy.com header.a=rsa-sha256 header.s=fm4 header.b=gWQfuvyP;
+	arc=none smtp.remote-ip=185.136.65.129
+Received: from mta-65-129.flowmailer.net (mta-65-129.flowmailer.net [185.136.65.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88C8606A32D;
-	Fri, 18 Dec 2026 14:50:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88C8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28101606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28101606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens-energy.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=errorhandling.siemens-energy.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=WkjZgK36
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ywiYLO42dfBzjKHfHhhuieZasrA8/lJY9ih7K/s5HnkjAZ/KVxFD0mr9sKGbkgmacY1xjPxBMGpT8UOEpkluoe4WDDxaFLr74VtKsZ8WaQl9E29WudpHkQTVqer6iiMchNmdPUNkPmfKi3eMsXy2tKEGz3P/aQTvAam0WJZtmjFdWxkYj6nxjiEuB7nb4Avuhyj2qfqD2O2L7p45VQUZMxXHz+BSkapjwy6sij5GDSwDgWf0IfblalFTYTcgiKJvC8oZ611sfsk5V4KBzo/T+RIrF/HpAFuwGmz4dvnedunimg1td4oUjJfLOHRz1yOhw62ELKk06xXSQUmmSjX/aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
- b=YEP/U8jYgMW+Zn4DDg/CYbr9yYo7XtGEOvczIEXBQS7fnQufz9fMj4fAU7qiwedwIhUC5CByt70Ev0qJsptVTbbezUoxn/ihNw+dq+QUjN1P9k/IvYzu1zuD67WfmEX79wAw2bBxrLdMaOtHKh4Dr408+sOZ3Z3ePC135y2jr+k4f+SwS2nmb8CCYO6AGBRrwLuV7vuG8sizPMoCmVjD44sma2sEg5jS8twkbTmSLZFxjdwgdRDEQtP3adMjgcbJ+BTcKSwxTLgD9ZZebLdFZIcPIdRHCS08QeqDIuC/J9I+TQl+lIct3dH8FPTbeyG7ZLMMpZFn+cSvCdKIPGERHA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OJySb7XtOlf6h9vfH9kDRAlARIH620d47PPG856/hVI=;
- b=WkjZgK36eDh8XLM3019YnE7ICjv14SiPBXkO/shCDBV0YI0oKa4FTnZFp4EhckQ4tFCUyiFtz1MwouvGvlNIbdFkPvePgNvwHyY7zE1epb6i4KNpEyH/DlW2GRDHpekXVdyqyqeJYs9BK8IR1ZjvfuZdjuAFetbHiwjdpz9Hj8E6a1jDFig8CvRLJuINRg3EvhxW0Vkjp2VSBtVnUZ4kJVZX65XcW679UKHlCdyj0zLmrQPHGuBbZPBBDRjL2PEbDoymYdWsGLgDXV4G+UvKjaH6IQjh/ifzD5wbX3RAS92JfwltcOHOOp6NLZ4tC5N3m+wdLciTJlH7Eu2AZt7b7A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17) by OSKPR04MB11365.eurprd04.prod.outlook.com with HTTP
- via P2P; Fri, 18 Dec 2026 14:50:10 +0000
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8]) by MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 14:50:10 +0000
-Date: Fri, 18 Dec 2026 16:50:05 +0200
-From: Ioana Ciornei <ioana.ciornei@nxp.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Lee Jones <lee@kernel.org>, Minghuan Lian <minghuan.Lian@nxp.com>, 
-	Mingkai Hu <mingkai.hu@nxp.com>, Roy Zang <roy.zang@nxp.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?B?V2lsY3p5xIbChHNraQ==?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
-	Frank Li <Frank.Li@nxp.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 07/12] PCI: layerscape: Read populated phandle argument
- instead of uninitialised stack slot
-Message-ID: <bfmuns2vxe3k4iyv7lpvjz2grw3qhouxt2c5eh3wyakz5udeia@zvf4lji4qvmi>
-References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-8-lee@kernel.org>
- <axw5eu4o-nfuhqfp@SMW015318>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axw5eu4o-nfuhqfp@SMW015318>
-X-ClientProxiedBy: FR2P281CA0106.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9c::18) To MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17)
+	dkim=pass (1024-bit key, unprotected) header.d=flowmailer.net header.i=@flowmailer.net header.a=rsa-sha256 header.s=s1 header.b=ClXPYJ/H;
+	dkim=pass (2048-bit key, unprotected) header.d=siemens-energy.com header.i=schuster.simon@siemens-energy.com header.a=rsa-sha256 header.s=fm4 header.b=gWQfuvyP
+Received: by mta-65-129.flowmailer.net with ESMTPSA id 2026121814514403e8034a300019fdd5
+        for <linux-kernel@vger.kernel.org>;
+        Fri, 18 Dec 2026 15:51:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=s1;
+ d=flowmailer.net;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
+ b=ClXPYJ/Hm6/z6vZuX81o5+TJbfamgzNTepNxMLhHy+SJ54Zx9e2dD5UxpA5Peumtizu8Ct
+ y6ZU0dek8y5EwwX/U24gHEhnkNDoWGu+uMhbDMpdIk/cT/+KYAzCHLU45CZmjF8yqi2BC6WC
+ vMNdtJgR6faXD5MZWPW/XwI/8A4kw=;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm4;
+ d=siemens-energy.com; i=schuster.simon@siemens-energy.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
+ b=gWQfuvyPRIS/m9AZgKOZHC/yvnfL4vwFX8j6fPekGo+M3nK7vzw7W5bEsjZi35Vqb/aZYH
+ d89q1AdDs09aYZRSYWJzuIVvyYJGT4X1xc29wZt9VkA0pmOulKrKBl19uFV+3wgfR3TJohvP
+ VCEIsLPnualWPDIGifaKsUB1yiZwBY0R1Qw7+nX8h3P2ueEgXfMBWdIAgwroCbYIK6OHafAo
+ /h4TqA/DVWcYQVXOTmXqgrpxgywYhk1NiUeT/q6DdqoOgh0Q4CmkJKWsXMqbuEO3BJ7ibFWx
+ cKR0rzxWfiGa3FSaa7FE+3cQBKYQYbBysePNEyKPImbqep2whLSYzvIw==;
+Date: Fri, 18 Dec 2026 15:51:43 +0100
+From: Simon Schuster <schuster.simon@siemens-energy.com>
+To: Tobias Klauser <tklauser@distanz.ch>
+Cc: Dinh Nguyen <dinguyen@kernel.org>, Ley Foon Tan <lftan@altera.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] nios2: fix stack bounds check in __get_wchan()
+Message-ID: <20261218145143.jb5lb3mz7ow3mx4x@dev-vm-schuster>
+References: <20261217110542.17406-1-tklauser@distanz.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,93 +70,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB019273:EE_|OSKPR04MB11365:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b9eae040-0651-4c5d-adfc-5310d4ec7abd
-request-id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Office365-Filtering-Correlation-Id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|19092799006|18002099003|22082099003|10067099003|261026121527099003|261009223027099003|261021121427099003|261102123227099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	iuqdqYBGJ48+760pNVidd9AJgT5Tg0dxv7xIdCIv5OaW6BdAWQxMFtdstMTtIU3DhqiDfwOiFXUSI3bgSWaCOGgrAeotcbE6uYf4U6yjRwq66L7hnb+GSncnYC4jKCSbinQVULsNiBSoN8R6G4Tb2V5lYHE0n8ufLFbCKvkdrOwjxzBlMrGCESEzLpX0hAvzLHWuyCEVsnmJKwmgu/b3I6ghTvHnAEesBWOixVu8ucQJa4d/5xkRJ5rO7eXJ2UF7gj6rfBcsg4yExrMCZ7gGT9gzFUpSN28joxVKeqFLDz5/rh/x3FuiJmR1eqc8UpNqm5TFpPv7BP88RpAvPtRnuWBN6xKkjF3lU5UzjTguOrAP9T5SxIxBtquLbmcCipyabINjfJjAsGs8Jg0pbMMTB1Zzo7VLq8JXLDdg+z1/FbgjXyQv1Sq2kJkXM53owzIYNYF8vbw7hpsVEw6Y93Hl9YNSiWzrj4DA0nV5OJXoLcoeb8ObWLKQdsVDQh04NDIDadAybgidaH8l9TJ0k9RaQVisUamd51Vz1azobDY97q74B/5Lxm8TRIRYMxOWd/2/O4O+J78JrPQX80i/KXRB3kQ13GBhuvUON4sXMLo3X4sfrd4oD0/eoND9j51dLX6w1y4uCGK00zsyRXE3ExokBThtwYTdtheQyehK/q04F5U=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261026121527099003)(261009223027099003)(261021121427099003)(261102123227099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rRt2MiiiXGamyMW33zp7vD50YRtlnfsJKT1BbhubZCtqzFHGi+LdzDLTGW74?=
- =?us-ascii?Q?kXIBJ+o+/DBJLDMool0OVcl0HR0hLrMLOelKoFYf+2UIt2114l1rh37qyXTv?=
- =?us-ascii?Q?tH9pAioibBsLYBx/N40TJLnnbZsoPFyJgyCMJAWd5ldnhpOksgcPVTRM7OK2?=
- =?us-ascii?Q?KGhULszqhMPCnhCu4EFqW3/g1fKBKWTRZMtqqP5Ml0JI3gJWcnEc9MjfIKrr?=
- =?us-ascii?Q?AKjUENXqjx5p+sNqTo2dhYdoTJfXZKQmWWvprwtky72B9JO3DAJOgMJwhF5u?=
- =?us-ascii?Q?IFO3MzB2kYfkJjObKMSzejpE6Gyr8s8AwKqd54WtMEm5l/W2Wt+a7ACEFkYr?=
- =?us-ascii?Q?Z3FNaMxa8zpxNUtidhqsNoh709kd4XDqlEnH9cNSmrY80qLZkKOpwyqvkhCc?=
- =?us-ascii?Q?3FF02HxovRc107l94eEx+fzOEXtOwCRbckrd1VfKL3yUt16POnQUpkDbQaXb?=
- =?us-ascii?Q?5qp8pj06xuYzIw4DxP7IHbcz2vNg96JlNKy1Ux3unqATt7hhH7g2CBZKbuza?=
- =?us-ascii?Q?fd6vItU5Lsah0U5Z5Z/9uZHoOCEv8FE8GpnqFYm/2cHMvmhlI8AVRWXuieRW?=
- =?us-ascii?Q?QThis+98xZCdxugGJp4Sk2dE9Zs0Y/RQE2GL6PtyuEdMA7LySSe5fwgpX6KJ?=
- =?us-ascii?Q?ZLLXGmHdnajJRpru1OLj2WiLlVc4VTeug6urrHXFavyHDpgyfocDYmCp//IF?=
- =?us-ascii?Q?UvzDSWcNd+StyAiqMgq1gMfbckFG2DWo/v2WAzhGn2FREShmS1pVuiCmGCzc?=
- =?us-ascii?Q?hkipenFGURx5K13aJZgP3p9hrBRqctTgP98P9akD0LXD/i54DoMaDZuqDdNI?=
- =?us-ascii?Q?75Vtn6gyiH78DbVMOGr+McppWcTdNP1jx57OKkynMD8NtjN6pandHGi37URc?=
- =?us-ascii?Q?DUKMcQN17eDkPtEFU5z0vQIltGpV34Fv5p2rIOMVm2hNkDyGirT/h6PUS4Yr?=
- =?us-ascii?Q?O18cSwS5TOk/2qSmKr71I/IfkXWykDHs63rIGm2rs+GU5s0Sb/6ns4or3Gel?=
- =?us-ascii?Q?/VwmffUjIJNLj5m+R65JhCe0QaBGUHxzyjc5q/eK9bfiZxZ4HzmeUK0dLMdN?=
- =?us-ascii?Q?sdT0/47WcrAOa4ljDbFKlWO+h/4X6z328821rPADawMu+V1zC5o+rQFL3m4R?=
- =?us-ascii?Q?CUTFfoYXvp9EqkL9PEqbvMgMiBKpwBfbu4KrkV3530h1Ox3zpMN5Ny6Ymav/?=
- =?us-ascii?Q?w5W8dXCEV5dMNYhOrqaho1xkc/w6KK2do8dg1CyrK0kLgbOFe5Z/pL3HUvTG?=
- =?us-ascii?Q?1VSnfxdWGU6Jd5ILtr4wEWNQHJNVVW3qYCje/AeYb6UnrtjjrTWoHguILv/z?=
- =?us-ascii?Q?EZJ1ywfLHARmOL6PbfiN2cyITNKT3GZAm6752Elj5HE9W1x0sFmxjA2mcEeD?=
- =?us-ascii?Q?sjkh/ZTdQ0dbhjVhBDvTEqgMJT7w8SbzYinU45sp3wHk5MXvlWtnNPAlS9Ug?=
- =?us-ascii?Q?feaq1AaJSOEm4myvhZd5m0iLNkur13J9bMAKkR4SpuF7VdRBmHAj3QPyrCjQ?=
- =?us-ascii?Q?a/TtgItIS4koZIgktZvtBgO1fKiUyk8wGZl5wONmeK/4OZuN7IAs38J1ZWQq?=
- =?us-ascii?Q?1zDFXlJPDBkh5f8DGu11x6LEqpIr9eK/ENXPc+j17B5Mx520odRf5xGQWwI1?=
- =?us-ascii?Q?vO//R3XnSUuYDhr+bzZEzcEEOb9j5s/2WNo2FMimIIK7xaT3FIxWi8SsS464?=
- =?us-ascii?Q?ZjhEXW4ynPpBw5pGlF+OLkxhwWlIi3TwMJYnVl8pC0JM2HEmmlKcpyOzgUD1?=
- =?us-ascii?Q?aCmpektEtg=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb6249bd-21f0-4935-2ef8-08df5d1636e8
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB019273.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:50:10.2486
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WQJdJt+xXhMbPKnvXvDftcuuk/aiMpmwKVZnRFG2cBx1tON2261GYaEgTdhOfS5f3PDMFlvf7OMJIkvkeEopYA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSKPR04MB11365
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217110542.17406-1-tklauser@distanz.ch>
 
-On Fri, Dec 11, 2026 at 11:57:14AM -0600, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 04:26:16PM +0000, Lee Jones wrote:
-> > ls_pcie_probe() passes arg_count == 1 to
-> > syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-> > and then assigns pcie->index from the uninitialised stack element
-> > index[1].
-> >
-> > Replace u32 index[2] with a single u32 index and assign pcie->index
-> > from it.
-> 
-> Add Ioana, who do
-> 
-> commit 4c8c0ffd41d16cf08ccb0d3626beb54adfe5450a
-> Author: Ioana Ciornei <ioana.ciornei@nxp.com>
-> Date:   Thu Mar 27 17:19:49 2025 +0200
-> 
->     PCI: layerscape: Fix arg_count to syscon_regmap_lookup_by_phandle_args()
-> 
-> 
-> Ioana:
-> 	Do we lock use random value can work?
-> 
+Hello Tobias,
 
-Frank, the patch that you are referring to only partially fixed the
-issue, it seems. The problem as I was seeing it was that on LS1043A the
-driver didn't even probe successfully. Unfortunately, I didn't see the
-index issue that this patch is fixing since I didn't run any suspend
-scenarios (the only place it's being used).
+thank you for the patch, nice to see some further activity on nios2!
 
-And I don't think that there is a way in which a random stack value
-could work.
+The patch looks good to me and makes perfect sense for now (as we
+currently depend on CONFIG_THREAD_INFO_IN_TASK=n), so your analysis of
+the split stack layout seems sound.
 
-Ioana
+However, I was wondering a bit: did it work reliably for you?
+The way stack-unwinding is implemented indicates that it expects a fixed
+stack layout including framepointers; and indeed, some cursory testing
+indicates that its not reliable:
+
+# sleep 1000 &
+# PID=$!
+# cat /proc/$PID/wchan
+0
+
+So I guess, we require FRAME_POINTERS for this to work (and indeed it
+works if I add them, i.e. I get the expected hrtimer_nanosleep as
+output)? I see no real problem in doing so, but maybe we should make
+this explicit?
+
+diff --git i/arch/nios2/Kconfig w/arch/nios2/Kconfig
+index 9c0e6eaeb005c..b4d14cf1799f7 100644
+--- i/arch/nios2/Kconfig
++++ w/arch/nios2/Kconfig
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ config NIOS2
+        def_bool y
++       select ARCH_WANT_FRAME_POINTERS
+        select ARCH_32BIT_OFF_T
+        select ARCH_HAS_CPU_CACHE_ALIASING
+        select ARCH_HAS_DMA_PREP_COHERENT
+
+
+Otherwise:
+
+Reviewed-by: Simon Schuster <schuster.simon@siemens-energy.com>
+
+@Dinh: What do you think? If you have no objections either, would you be
+ok with maybe taking the patch via your tree? I've (yet) to complete
+keysigning...
+
+Thanks and best regards,
+Simon
+
+On Thu, Dec 17, 2026 at 12:05:42PM +0100, Tobias Klauser wrote:
+> __get_wchan() walks frame pointers on the task's kernel stack, but derives
+> the bounds from p. Since task_struct and the kernel stack are separately
+> allocated on nios2, the check typically rejects valid frame pointers and
+> /proc/<pid>/wchan reports no wait channel.
+> 
+> Use task_stack_page(p) as the stack base and thread_info size as the
+> lower bound.
+> 
+> Fixes: 71995e4d004f ("nios2: Process management")
+> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
+> ---
+>  arch/nios2/kernel/process.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/nios2/kernel/process.c b/arch/nios2/kernel/process.c
+> index 151404139085..c2a48a7f8d4f 100644
+> --- a/arch/nios2/kernel/process.c
+> +++ b/arch/nios2/kernel/process.c
+> @@ -224,10 +224,10 @@ unsigned long __get_wchan(struct task_struct *p)
+>  	unsigned long stack_page;
+>  	int count = 0;
+>  
+> -	stack_page = (unsigned long)p;
+> +	stack_page = (unsigned long)task_stack_page(p);
+>  	fp = ((struct switch_stack *)p->thread.ksp)->fp;	/* ;dgt2 */
+>  	do {
+> -		if (fp < stack_page+sizeof(struct task_struct) ||
+> +		if (fp < stack_page+sizeof(struct thread_info) ||
+>  			fp >= 8184+stack_page)	/* ;dgt2;tmp */
+>  			return 0;
+>  		pc = ((unsigned long *)fp)[1];
+> -- 
+> 2.56.1
+> 
