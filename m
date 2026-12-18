@@ -1,73 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625090;
-	b=vLoyZ5Plm1zumyac1ZuGKnINpjG5OdocJ+Wps+naJIBsfyIp+EkOTzOqu+0kBtAuDuZR
-	 9PapXy6y+kln5Q+jdup4sIXq9jQQh78LpXSkL8LvCdT7vNH0paWvkQc1ySTYln2IxHi0B
-	 /3rOTCIu3UYyT7n5BxouB5pDsabCHN2/IzYo7Rabhpe3OJypXD7hoO7OojO2cTqo059B0
-	 eeJ/0ZW8XYa+qjbb4/DAijKXQ2JWyLjSMoOh5uWijkkengzbk48+E6EF9CywiF3a/D+4X
-	 wUSGc29Tzh1hvSA1xrtT2uKC/IRzJPrrDJiRoiY5tIJFYh8NEVoZUJHYc6pQ+O/BJIw==
+	t=1797625254;
+	b=iPgIUYl9DNsed+ZDq8Tya4b1ljWs9JwYYC7WkKs+xRjEI8wBCHXxZmXPi1rewUUYm8yR
+	 +xIVcE213bvUgozMuMoP8mEvSj1zH9N6pmtIZa6coihPhZsLaqgJKEuV5RVJV1yQSYcJq
+	 X+oFt2sLtEYqGk9BJYweUiZZgFtQbqU24vsT2B+X54xbeya55T7j4R5fNRVPrGxJh3Snv
+	 ZxFOmpxVDcqoXhtg0+T041ew6x2/i1XSQYhOsB6jkpp/hEszhe0fmTXPwYv5nCQh0vYEZ
+	 hGMonGf38bckBPKuTCHRjah/TLMpsYe4DT4ZpLCCbqGkY6kWrLc/ZcdppCYPIGEFAHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625090;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	b=K36tFamiaGvZiJHyDmWwNfOxExsLYe2ZufFBzGq4IXKDpz2Pl6HUUuq4T0FylIIVo22Q
-	 H3C7ukf+HqaUiQf1o6gzoJAsX+/zgmMHhJmXHt1lF29LKWihd+XJEVuyvq733jbS34urS
-	 OO6+c/+1bIV7tFvAyMP0d++DfVrfGONfZEiPoX7QSrr4H3MXvi/wW/QqgAcfN0dzHB8lB
-	 mze/lWaDp73DrjMdv8kmJAI36y6W0oYSdFiwbWj2JMtY+3wSxziR0DXLFE/1eQNX24JPc
-	 5OwXX2X6sUJAxJlDrV3kGLTVbpG0Y0ir6MOX1XFRWgQC4w9K9eSuFDAsZgfr2Oq+BCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625254;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=w6tk6RE4bIGE9XgeaOvBSrxaWjP8pVmePIAFncMMOK8=;
+	b=yTojIK4jRlacC/2xvoYsRQKrbfcZ67NvKX36xd94ilpQb9FnEwiTtWtRS+xfqErWAfCG
+	 pImNGnVilMl75WVGD15nh5MTebedVbA0hf11Eenl42e72LLSUlzUOqBkhD8e6F+Ihofd+
+	 ScJsl/ecBcxYVfYGIUCNms8mYdJvNTaeBF3+P5T/i+L0HId+mU2r9XZlb5dCISQtKvT4f
+	 QkCm5NMll942k3Dmi+zJ3vynH3OYDa1t4pdbJStLWvdbBkcCUkkZHI8bssHe7fjzWwAJM
+	 b1ENM44iO56WWjgWYX0fg0g1O+0c67dxqVHUPoKX2/NP7bEBxgbQUpdKt9AlfvJwLGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gd7CzkD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2813B606A32D;
-	Fri, 18 Dec 2026 20:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D48606A32D;
+	Fri, 18 Dec 2026 20:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doq6RUle
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEFC81F000D9;
-	Fri, 18 Dec 2026 20:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gd7CzkD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69C41F000D9;
+	Fri, 18 Dec 2026 20:20:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625090;
-	bh=+yJ3d1es+ZHlk4OiBGWtz6AJixKCy56RSZJWzyBYF9s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=doq6RUleBnjW/IO8/Bh8G35OCOgaUtNY0CN92iQSL9FYBH0FI0yusShIuryIVH6uL
-	 4L/uCk3ZI7ajLYVkCuTxl8OUR/vgNNIIfAMrnYngeZdD61Wj+rMVW/yQ9thC0YibHA
-	 EUGMYx7YuzT3YVtVZoqRk6ST4YFuLm/nkF5NLSb6P/mlsz8drQ5vnU3EE9AZhcIqAK
-	 M7FyDagLhd/DrwRLJ2Anpye8BEXAOVfQBcy7AUdADz/wI0B7j/UCoeAJtRpwJKXYfI
-	 Nze+fNXjmFFe5tnBsDFW1HpIo6ISbGBz2FFjZC0iT2UqtYAwJP47okkQXPcua1z2fT
-	 U7/TZkJikmu0w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 133F0F40068;
-	Fri, 18 Dec 2026 15:18:09 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 15:18:09 -0500
-X-ME-Sender: <xms:AZUla8L6Y6wcKaDzMSxbKxn1JTumDFUrisbPznxnsPUBQxiiO45hkQ>
-    <xme:AZUla2_kQnwNRghe9Rp10h_8hs8u45lGjHgTYeFxyY4XkyZYm35NDzTjZN4Bbjh34
-    ZmoH0ML9vZLTISgL3Yi0Ph-sL57IaioMrnDKpM_IH8ZpxseucdORd89Bg>
-X-ME-Proxy-Cause: dmFkZTEi5ZuZHXafZe5lfW9+WIRAiXw60XHWg+mnPx7MMRaCakMRIfQ0Ph3REIcTk/whDg
-    nLBMkS2JbUGEhPGJMmraWR2WVgldEj8hd07jyfUW9XbCfRR/s+2QhOpvuz2BH9fauV+B6K
-    vjY5OqGX0611BVsk0THSySgQHbnjcPw4Ee5S5InWriTyeXdfD76YbV3XDtmmWYrdqPUoum
-    iKa/CwSigxAh2Rr6TN52KI258dE5ApigNQVAFnbVHG7dxNFw2GDIA/I979enDPFetpyDjH
-    1ybbOxmhKTizksM0CGmtzHZdEKSyNG7Wtbyl+QuD0DizER3V/+ngqNwr4WxSqnAaPPinIk
-    xuRirPsxb/cSi8Js/aA15Flw6diQpVzQdOkeuNld4waWr7FlEVEv6cz9X2Nq2JIUrfuUZp
-    qJHEHDgYDXLhn6kKSQUeboTiE7Wv2QDJ5VJ50y8u5UaALFQQYWHQF3z9t/tiEdUWxVxEe2
-    Q9qg2qC4lZqQxtUP4bLkS8imeOBJX2o6D+9zffWqKBtON0sfzeeEZJXcZkFd65n1IlcuH0
-    hTbepQVKbzGsGRnxxxGCHXECF0/jszTnd+1ngNBt2AgbOT25Z5YFzqOpevAVHESxQAd936
-    Vwgr5e1i1SX7wyyFwYpHbA9YvaBO4gJMESecloBeUle6nv1KeZYJDCkJrbBA
-X-ME-Proxy: <xmx:AZUla-oxeEE6SuZ5aFZxNBsPomHmCEeVv5J7BJ_gyUAehUXZLVSS2g>
-    <xmx:AZUla5NjiUSb1tLhwHsOyT62B-AjFFqZeLXoHY8E_BEOAhwwb2hT0g>
-    <xmx:AZUla3qwH1eEBr72pKpyTi_h2rfWWPrnBkOG9B6dDmzEzgvnQKdy8g>
-    <xmx:AZUla0vB-D3hUcTUkwTKtbTQjuczusNM3PCuPy_GTc8QaOpyAVFqAg>
-    <xmx:AZUla-2G1XcK6sf9k144oXd4zeOx5bt1Z-zx3y9jujJFjUFExOE47X64>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id EC28B780070; Fri, 18 Dec 2026 15:18:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797625254;
+	bh=w6tk6RE4bIGE9XgeaOvBSrxaWjP8pVmePIAFncMMOK8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gd7CzkD3a7W0+nhTHm3wPcz+vqYULq0frB/x/xEbVTZb7KzTb+CfirjVEzrSwgsDh
+	 gRQ3AzEq8OE5VTzlXcNIMJFeGYPw9U1zum6xPP7FCf7eVcXbOUHjru0c09Fy+5ZGgQ
+	 gYdTWlM1Am+DIcFCixWVE8rhxD5QuWsawKHIk+v3ZGcnbRMmZdolNZlQVkt3Yl8Vba
+	 B7suAVVEemMYulT9opDcWfKy1rwrpukUO2S6GQ+mzd0pc7jnjAm8kDvVrDUl4HnHLd
+	 Z3bvsksa2C2LzSMSFYR4KadpFULrZ9Z95N8pLerrEo5I0RAv2L7UpSAiskVUsuHbsR
+	 3UGKr23P9wRww==
+Date: Fri, 18 Dec 2026 21:20:50 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
+	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
+ multiplies check
+Message-ID: <ayWU1aq4Bd9K5I50@devuan>
+References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
+ <atXD1bP8NqDfnaoE@debian>
+ <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+ <1797502807.108f731726a44d81@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,54 +61,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AV6qjDbwlYzB
-Date: Fri, 18 Dec 2026 15:17:48 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jeff Layton" <jlayton@kernel.org>
-Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Message-Id: <c1fe4e01-a635-4d0e-9400-bb0229666121@slotpi15m67>
-In-Reply-To: <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
- <20261218-delegts-wt-v4-13-850eb03f1667@kernel.org>
-Subject: Re: [PATCH v4 13/13] selftests/nfsd: test timestamp delegations as a local
- process sees them
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-On Fri, Dec 18, 2026, Jeff Layton wrote:
-> +open_with_deleg() {
-> +	for _ in $(seq 1 60); do
-> +		exec 3<>"$WORK/mnt/$1"
-
-The NFS client waits for this OPEN in TASK_KILLABLE and bash catches
-SIGTERM to run the EXIT trap, so the runner's timeout cannot end the
-test if NFSD stops replying. Maybe a child process could hold the file
-open instead, so that SIGTERM kills the child and cleanup() still
-restores LOCALIO?
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yqd42vvw6femdotm"
+Content-Disposition: inline
+In-Reply-To: <1797502807.108f731726a44d81@kernel.org>
 
 
-> +	# Private copies of the state nfs-utils keeps in files
-> +	mount -t tmpfs tmpfs /run || return 1
+--yqd42vvw6femdotm
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
+	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
+ multiplies check
+Message-ID: <ayWU1aq4Bd9K5I50@devuan>
+References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
+ <atXD1bP8NqDfnaoE@debian>
+ <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+ <1797502807.108f731726a44d81@kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <1797502807.108f731726a44d81@kernel.org>
 
-NFSD calls svc_bind() even when only NFSv4 is enabled, so on a host
-where /var/run is a real directory the kernel can reach the host's
-rpcbind through /var/run/rpcbind.sock and remove the host's NFS
-registrations. nfsd_netlink_listener.c mounts a tmpfs on /var/run in
-that case, and this script needs the same mount.
+Hi Kees,
+
+> Date: 2026-12-18 10:35:43-0800
+> From: Kees Cook <kees@kernel.org>
+>
+> On Mon, Oct 19, 2026 at 02:30:08AM -0700, Iurii Trukhin wrote:
+> > Kees, would you prefer the typeof() change here or as a follow-up?
+>=20
+> Neither, I think: kmalloc_objs() and friends take a variable or a type,
+> and use typeof() themselves. So "*p" and "typeof(*p)" are the same there,
+> and your v2 doesn't need to wait for that.
+
+Yes, the current kmalloc_objs() uses typeof() internally, but is that
+something we really want?
+
+=46rom what we talked some months ago, I think none of us would do it this
+way if starting from scratch, and the reason it does typeof() internally
+was just to minimize the churn and/or simplify the transition.
+
+kmalloc_objs(*p, ...) feels weird as we're not passing the value '*p',
+and could be dangerous in some cases.  If new code uses typeof()
+explicitly, as in kmalloc_objs(typeof(*p), ...), it will be more
+explicit and readable, and we could eventually remove the internal
+typeof().
+
+What do you think?
 
 
-> +	for conf in /etc/nfs.conf /etc/nfsmount.conf; do
-> +		if [ -e "$conf" ]; then
-> +			mount --bind /run/empty.conf "$conf" || return 1
+Have a lovely night!
+Alex
 
-nfs-utils loads /usr/etc/nfs.conf and /usr/etc/nfs.conf.d before the
-/etc files, and an empty /etc/nfs.conf does not unset a
-state-directory-path, port, or lease-time found there. Should this
-loop mask the /usr/etc paths as well?
+>=20
+> -Kees
+>=20
+> --=20
+> Kees Cook
 
+--=20
+<https://www.alejandro-colomar.es>
 
--- 
-Chuck Lever
+--yqd42vvw6femdotm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsllZsACgkQ64mZXMKQ
+wqlfZA/+IwWt3sNIPDNZMIIcO87EhMvJt6J8q7DM7e0/FWJ0sQdhE4CUTmNLnNKe
+elI6K0XKPN42Uw4Bir6CRoRbsflBYDnXhP7io9S51SkOtyyUxLUEzldbanph833G
+JvZOCunGsD+yUCy+NClsJwYM1Eq/WumXZLGUlzdyCruqI3FS0JMRMY/g/KwJoqLs
+Aq8/C+m06a0sbS+be63FPiW3AgIIRFgnBh4k8MAYqA6P2cwl17Ot888VQYLdQgeo
+JFaO//hBLm1/ymXhGHtKoc8xJxmCvvWK0EjWt49GA/vFT4K/3c++GdzmPrqhlC95
+Hvfe0htRsANNi2aAyY3cJXVAGpGWFMa/YIRl/GH7VgnHU7P0/mxWD/jLLxpA1noU
+rP+Q7nff9k7BkOIkHh3Bb3dL3ILH6xbjKTnhEol7hwUVzOxomNp1oEHH3BgwXzb9
+4FRrCASjOMIn7nMsXxlN/WtOOsZLvBeFiYrtua5HxfjxJAIzGEDyy+Y6P5O3drGM
+n+4A983O0Y+DFjooAgGjryfjAS+zk4sYLJ29O+ixZz2AI+BWlRlZf7N620TanpmK
+/uJOTvat09G0lt7ZBBvltSh+y/JxENf/VWdRJdX7YZudMxjsHNr6RwiBKVfjcR4m
+rwky8O7ocxZUZeJi2S4n7e082LpeHz6MeTNyvXwzybCO5i0d18w=
+=D8gA
+-----END PGP SIGNATURE-----
+
+--yqd42vvw6femdotm--
