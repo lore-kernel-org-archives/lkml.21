@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797583192;
-	b=mFfbNGVofsy3VUOjlkJKarolbST/kjaxwZ162mksNqwgoHXhOG5piEcVlUCDwQ2lXsqT
-	 ouCejGNZbOBC/KKs9KL25/zeMRCsILY7owPzdZEff2vLN1jh+FaXM8piDnEzB5v363FVD
-	 4HLWqVRZMym2kNoPbRIAoGHQ1lq8QRyqcBTnrsdoR9wp1z8XHt1q0jLtrrZYVkBg+IigD
-	 vO6Xj1IghjHtGpt1KX0X8sSEraI7PfGfq7kbKuHLz8qgyBzTc5IfEZ1X23j29SZu4Sjgh
-	 aqIPaFQgcgFZ8W+weGdNHoDq5yDgw4qBy6MTe/jXP5qQYD1eBIR7eMaeHMSm4ORl/zA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583192;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5CsB2mJf+4PzNpuArJIuhIhGempi2WlXTbD3wWdE8fA=;
-	b=dC9ujR1L4decBqA2VZzEG7/ie7PwXe+PhXw8VZ/1CUKVdf+eBE1Oxym3OGWYyNIiN7h/
-	 W6DiCzgbiJ8AXT5pMHORSDwOptRn6C0ASO9AaX126d3JaudOgVfT9MliUjDPrq/YWhnsT
-	 6RF6ABBCVSfA60gEcEHBQljz/rpoHFfXc9BNUFkOuI1gLD17MyOzv0CdVBli/SQPbxAPP
-	 jcYJzmkdzWcpDNMm0MfoLjabFdPe+AziKSZHfYma7m58LV/ZN2x6af5TaNW62k8hJbpnp
-	 KIDSlxsCEmOzcC0F22RJnXunVRcTV5pchhx+OMdQrXkWBwGpvJH+AXryehhiXebODxQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PjdmX5hh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.43
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012043.outbound.protection.outlook.com [52.101.53.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3842606A68E;
-	Fri, 18 Dec 2026 08:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3842606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PjdmX5hh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tufi5VzCWq4Yyj1QkJ9ocbiAzl1iUO13RYg9TTz85coRBxE3A/6Jild8NNYKyoufC0mjfLMhNbJilPJQE3uHc9oNhwrgcCznuL9ow3KESMlT8DUORi81WQO7DHRcumiI5E3SRJdq/qsg272fvxrFOsCA/hpMljqIx6c/YaZPp1ip0o5gqk9mm3jufcbWu4Iq8XnyC/rTHkrFFUZkgFCnFx3h1ipKH+8K1nE8yY9IaIW+wpRCFtDxMA7m7p9wzQ9UJog5fnhFFYsZBAc2+NrZfEqqCfhBp79QL2U9fqxeuCs2Jv52C+6WBfffAmG1Z7FxkPaz69eUdz0ipTfJw5ztRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5CsB2mJf+4PzNpuArJIuhIhGempi2WlXTbD3wWdE8fA=;
- b=enCPng8PiFLGQc+K68N2mC7zRzmAO40oedChK6CRkzesvokGDWjWfrHAcQTO1f2ObLKwWAe4ZG520j4uUqD1ajBXlQg3FVb80gZw0GvOB+dLRX5+FOBNi9a5tSXoJc+fA8GQ0IVTCJafSR+dm7cfSvPOKpcODsXTgS224neC5rRY9KzWzKbp0Fb3lULUoyAyIeEIRkFdcqCn2FVPFSVdywaCiL+j2lSVZsm+ipncpE1yl+dPPHmLy1cWphpYmYgl9T7UkgwbRpLVcstcDnOhztEpKurA5OdsDyrNj5Vr5bMkd98CN9umErq2Q8Sibfgr1ZSW82aMd+rKzJezh6glUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5CsB2mJf+4PzNpuArJIuhIhGempi2WlXTbD3wWdE8fA=;
- b=PjdmX5hhjCpRCEiriqGpOMvkN25WIs6EHoRBDn+IWsPbPaaMsfhtEAa0iVM/+8cjkF4cdfsSUbbDDhWjvXdyaDdCFM+rEYQuSat5a3N1tGa6Yyhv6XogOpcF74ELY0ppXS8mv85x6JKpu1XhbyUyMIehiSjNYL1Hgn7lVmZzbbk=
-Received: from SJ0PR03CA0004.namprd03.prod.outlook.com (2603:10b6:a03:33a::9)
- by MW4PR12MB6802.namprd12.prod.outlook.com (2603:10b6:303:20f::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
- 2026 08:39:45 +0000
-Received: from MW1PEPF00018890.namprd03.prod.outlook.com
- (2603:10b6:a03:33a:cafe::ad) by SJ0PR03CA0004.outlook.office365.com
- (2603:10b6:a03:33a::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 08:39:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- MW1PEPF00018890.mail.protection.outlook.com (10.167.249.167) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 08:39:44 +0000
-Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
- 2026 02:39:18 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
- (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
- 2026 00:39:18 -0800
-Received: from sof-build.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 18 Dec 2026 02:39:14 -0600
-From: <sravisar@amd.com>
-To: <broonie@kernel.org>
-CC: <alsa-devel@alsa-project.org>, <lgirdwood@gmail.com>, <perex@perex.cz>,
-	<tiwai@suse.com>, <yung-chuan.liao@linux.intel.com>,
-	<Basavaraj.Hiregoudar@amd.com>, <Sunil-kumar.Dommati@amd.com>,
-	<venkataprasad.potturu@amd.com>, <Syed.SabaKareem@amd.com>,
-	<Mario.Limonciello@amd.com>, <Richard.Gong@amd.com>,
-	<Vijendar.Mukunda@amd.com>, <linux-sound@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <sound-open-firmware@alsa-project.org>, "Siva
- Subramanian Ravi Saravanan" <sravisar@amd.com>
-Subject: [PATCH v2 1/2] ASoC: amd: acp63: add RT721 SoundWire machine
-Date: Fri, 18 Dec 2026 14:08:52 +0530
-Message-ID: <20261218083903.776845-2-sravisar@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218083903.776845-1-sravisar@amd.com>
-References: <20261218083903.776845-1-sravisar@amd.com>
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797583204;
+	b=doo2Vk9ySgc8dpBIncvUUzPWY6jAUZhMUGKeW77WJg3zYpvAlWM3k/im1L3Lno5eYWTF
+	 QZcz4RU0LIi6SOoObzS9jXjtVL1erpI5QI+hVxmJz9t4mtZHpE2ZGObUi3sDLULeyEcW+
+	 mKQSzHv/4/pzLFFVWNthhhX7BBrD5bYfHzNymEWz69AAL8wSOwSdg7hxD+44wVxwMHGo2
+	 uxw2hxEWt29pSStCUtjDqe/8+Lup5gg5lOj8e7lM1ThoG1jmxLOQVSPIivp8Z+FHnikMb
+	 yRDukf35ay2eAAmjjNi+jnPPm3ssKhtLlhJtSp530vNCXeJuQNwRv/62lhF5prgnElQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583204;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uX1fiFCaaycdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=;
+	b=Wdj+NhzkZXMHfsrBoYch3yT2jZJTXMiFTeOefX3v1+9Myh0HYbt8aXINDUzoyHzqEhHs
+	 ata+Ls0XY7AOgYH6Ov9Cyky7b38uNhu9r7gLD7uYUvRE+3yxLke2D7PwmaXOw3BsJOZzb
+	 ehyZR+Qx752QeVo7XkmM6jnrW91NBmNzx6cMDv97nHhueoTrDuEw5D0tDbk6/ULOXJRh9
+	 Oj/9OJz2OsP+8B3Co0+8BR+j/ulGspQoK12OKRDefRQIvYtfgJMCeeJROnZHf99jIdmEK
+	 +NTEZjRak3e8yWysF0pF3Hxz6ADF+mVMsL5PnURBFikg4cSgjzT9uDebWRsbcLP2Idg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82E7C606A683;
+	Fri, 18 Dec 2026 08:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E7C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=uX1fiFCaay
+	cdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=; b=BnJG8ysPAn//ivaY0zL0IKqCYX
+	RmJuRJvgRgLDVgxiOQuEef9C3wXQosPhEnJow85y555MKqci7jtELhpn8EpRWc1L
+	y7BUnn0yPyWi1/Xj3Ag7ZBCOk0TX63rCIbOEQ0dilL8kPDnxWgmkhgIRFSa2HYwu
+	qdORQSDaone21x9tQ=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2409:8970:1073:2d9f:ada3:73bc:bdef:7644])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkA2OS5F8SRrElkJAA--.7246S2;
+	Fri, 18 Dec 2026 16:39:39 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: yukuai@fygo.io,
+	axboe@kernel.dk
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bvanassche@acm.org,
+	lucmiccio@gmail.com,
+	paolo.valente@linaro.org,
+	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn
+Subject: [PATCH v3] block, bfq: serialize debug stats with scheduler lock
+Date: Fri, 18 Dec 2026 16:39:10 +0800
+Message-Id: <20261218083910.590780-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,122 +62,188 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW1PEPF00018890:EE_|MW4PR12MB6802:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c84092d-9e1b-4891-0bad-08df5ce27783
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|376014|23010399003|22082099003|18002099003|261022105027099003|10067099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|56012099006|11063799006|6133799003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	PsYujs6F5G0ZKvRQnnuR8v25FzCQx1pN1SKbWDK9QN6YeyB83v3z88BmpG+EPk3mMy+IkAD+GmiaEKRl7XhExscUZKH74AGpvGAE+A7K2l+UuASTqgcn3mcfkHY7XdVhJ/ZzSQqYxtBJS9iTT8Q0KfhEQlwWvbb1gUcXgaIu9Tq6muknKq1AETqpOSpBdEzJxXSoFs2wyX8NzJd4S4YF3AN4N8Y0smFgHfD89B7dthg44Wc+JAgWxeATTDEpaUZdSpNboSY/2b5Zyr8z7fx+KyN1hVyiRj/lUTJtqgq561LnVAMyO2jzY83LjFw3SGLueJ6JOexiZtArmDhObRyLx4zTBmvVj/Kdaj1jbdSrZczakEgyTSAvSpGrJDl6Lb2qmicX5YypV6NGD7WYDdxX0HqBD35oNgLX2LIiNBTjgBkWfvMRqYmor7vbOIMTl6d6dHit91DCNlN7z5y09uo57HDCSn5fJfSzrr5krjR+4ttHFXG/u8Vu8opR9kF4lp+V+hrH3Len3TUQ3m7yVgl6qRtQBGCSTDYFb8O0eJPA19WtuQEllltC4Y/p2a0PrP7D6SVLSxMDQM9Myk08WvDvSm2eF6aDOVtSdtXHQ/krz30MZ1G727WaFgNfe4U3ViD5i31q7uNvoO0MAhHQ200jHIST7d+oAW01VL+SJQ4LnJQTfu8YugrD+erS6R7Ncq2qe6X0HKatynfUgn6sLfr7EA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(376014)(23010399003)(22082099003)(18002099003)(261022105027099003)(10067099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006)(6133799003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	yp5WbbeeNRn59MMGbRCoClsX2LmXyYtQXGyfLotfanlbVZms0wAc/i+qMxixrA3+RDWBtUMeW1nJ/YXWF81G7BjKUa2aPK1LezaEs7BpJWDBD3txE7Yfb0qPYvLORZxIy/+nfhj+pfXfGc9pBcZKcN7K/QC3o6hC9tdDHnGEiZl8j7I6BM+RlSMgniwmYiY4uq7ADSiKtjOyA992dpCABwJ/6NYlQo0dDZmzx33rzhYtMgmgbmZDCNG81T89YY2LxTsNw2KRmW09ZTYV/uIFlsIMD9bSu6BVcn/iDKCS5PGDdhyVpfMmlkL0Tb6QUmeTUC2kbqwSyR7CcapFkKfZjTjDDqoEtDs4XTr5cybayreUbpDIVczZl98+pftXO807raEF/hTRjvdQEfiEpiJe+0ttO/FCjXA3hU6CUQUOxmRmYWk4VdMVEkQENrKWnfC7
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:39:44.5987
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c84092d-9e1b-4891-0bad-08df5ce27783
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MW1PEPF00018890.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6802
+X-CM-TRANSID:BLQMCkA2OS5F8SRrElkJAA--.7246S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3XF4rtr1rZr15CFWrWF1xXwb_yoWxJw1Upa
+	y3Ka1Iya10qr1YqF18Jw4UX3y3Kr4fC3srtrZ7K3y8JFs7trn3XF1vyr18ZFWfZr95urnr
+	XF1qq3ykuF4jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4
+	kS14v26r1q6r43MxkIecxEwVAC3wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
+	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
+	kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
+	6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
+	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
+	vjDU0xZFpf9x07jfcTdUUUUU=
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgULEWsj9+GJzAAAsG
 
-From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+bfq_insert_request() updates debug statistics after dropping bfqd->lock.
+The request may be dispatched and completed, and bfqq may be freed or moved
+before bfq_update_insert_stats() dereferences it. q->queue_lock does not
+serialize all BFQ state read by the helper: bfqq->entity.parent,
+bfqd->in_service_queue, and the group's state flags are protected by
+bfqd->lock.
 
-Add a machine entry for ACP6.3 platforms that have a single RT721 SDCA
-codec on SoundWire link 0.
+Move both bfq_update_insert_stats() and bfq_update_dispatch_stats() back
+under bfqd->lock, and remove q->queue_lock from the helpers. Moving both
+together serializes their updates to the shared group flags and start-time
+fields. The helpers also read queue-to-group associations protected by
+bfqd->lock.
 
-RT721 exposes three endpoints: jack playback/capture, the internal
-speaker amplifier and DMIC capture.
+The helpers are only active with CONFIG_BFQ_CGROUP_DEBUG, so the longer
+critical sections affect debug-stat configurations only.
 
-Signed-off-by: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
+Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
+Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 ---
- sound/soc/amd/acp/Kconfig                |  1 +
- sound/soc/amd/acp/amd-acp63-acpi-match.c | 44 ++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
+v3:
+ - Move both debug-stat updates under bfqd->lock and remove q->queue_lock.
+ - Drop v2's temporary reference-counting approach.
 
-diff --git a/sound/soc/amd/acp/Kconfig b/sound/soc/amd/acp/Kconfig
-index 23ce610eabce3..08577dfaae9f2 100644
---- a/sound/soc/amd/acp/Kconfig
-+++ b/sound/soc/amd/acp/Kconfig
-@@ -182,6 +182,7 @@ config SND_SOC_AMD_LEGACY_SDW_MACH
- 	select SND_SOC_RT715_SDW
- 	select SND_SOC_RT715_SDCA_SDW
- 	select SND_SOC_RT722_SDCA_SDW
-+	select SND_SOC_RT721_SDCA_SDW if SND_SOC_SDCA
- 	select SND_SOC_ES9356 if SND_SOC_SDCA
- 	select SND_SOC_TAS2783_SDW if SND_SOC_SDCA && EFI
- 	help
-diff --git a/sound/soc/amd/acp/amd-acp63-acpi-match.c b/sound/soc/amd/acp/amd-acp63-acpi-match.c
-index 4f448c711c2cb..5dd257fbe54d3 100644
---- a/sound/soc/amd/acp/amd-acp63-acpi-match.c
-+++ b/sound/soc/amd/acp/amd-acp63-acpi-match.c
-@@ -510,6 +510,45 @@ static const struct snd_soc_acpi_link_adr acp63_es9356_only[] = {
- 	{}
- };
+block/bfq-iosched.c | 59 ++++++++++++++---------------------------------------
+ 1 file changed, 15 insertions(+), 44 deletions(-)
+
+diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
+index b21ddba..1e5516f 100644
+--- a/block/bfq-iosched.c
++++ b/block/bfq-iosched.c
+@@ -5244,30 +5244,19 @@ exit:
+ }
  
-+static const struct snd_soc_acpi_endpoint rt721_endpoints[] = {
-+	{ /* Jack Playback/Capture Endpoint (AIF1) */
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{ /* Speaker Amplifier Endpoint (AIF2, internal amp) */
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{ /* DMIC Capture Endpoint (AIF3) */
-+		.num = 2,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
+ #ifdef CONFIG_BFQ_CGROUP_DEBUG
+-static void bfq_update_dispatch_stats(struct request_queue *q,
++static void bfq_update_dispatch_stats(struct bfq_data *bfqd,
+ 				      struct request *rq,
+ 				      struct bfq_queue *in_serv_queue,
+ 				      bool idle_timer_disabled)
+ {
+ 	struct bfq_queue *bfqq = rq ? RQ_BFQQ(rq) : NULL;
+ 
++	lockdep_assert_held(&bfqd->lock);
 +
-+static const struct snd_soc_acpi_adr_device rt721_0_single_adr[] = {
-+	{
-+		.adr = 0x000030025D072101ull,
-+		.num_endpoints = ARRAY_SIZE(rt721_endpoints),
-+		.endpoints = rt721_endpoints,
-+		.name_prefix = "rt721"
-+	}
-+};
+ 	if (!idle_timer_disabled && !bfqq)
+ 		return;
+ 
+-	/*
+-	 * rq and bfqq are guaranteed to exist until this function
+-	 * ends, for the following reasons. First, rq can be
+-	 * dispatched to the device, and then can be completed and
+-	 * freed, only after this function ends. Second, rq cannot be
+-	 * merged (and thus freed because of a merge) any longer,
+-	 * because it has already started. Thus rq cannot be freed
+-	 * before this function ends, and, since rq has a reference to
+-	 * bfqq, the same guarantee holds for bfqq too.
+-	 *
+-	 * In addition, the following queue lock guarantees that
+-	 * bfqq_group(bfqq) exists as well.
+-	 */
+-	spin_lock_irq(&q->queue_lock);
++	/* bfqd->lock protects the group association and timing state used here. */
+ 	if (idle_timer_disabled)
+ 		/*
+ 		 * Since the idle timer has been disabled,
+@@ -5286,10 +5275,9 @@ static void bfq_update_dispatch_stats(struct request_queue *q,
+ 		bfqg_stats_set_start_empty_time(bfqg);
+ 		bfqg_stats_update_io_remove(bfqg, rq->cmd_flags);
+ 	}
+-	spin_unlock_irq(&q->queue_lock);
+ }
+ #else
+-static inline void bfq_update_dispatch_stats(struct request_queue *q,
++static inline void bfq_update_dispatch_stats(struct bfq_data *bfqd,
+ 					     struct request *rq,
+ 					     struct bfq_queue *in_serv_queue,
+ 					     bool idle_timer_disabled) {}
+@@ -5313,10 +5301,10 @@ static struct request *bfq_dispatch_request(struct blk_mq_hw_ctx *hctx)
+ 			waiting_rq && !bfq_bfqq_wait_request(in_serv_queue);
+ 	}
+ 
++	bfq_update_dispatch_stats(bfqd, rq,
++				  idle_timer_disabled ? in_serv_queue : NULL,
++				  idle_timer_disabled);
+ 	spin_unlock_irq(&bfqd->lock);
+-	bfq_update_dispatch_stats(hctx->queue, rq,
+-			idle_timer_disabled ? in_serv_queue : NULL,
+-				idle_timer_disabled);
+ 
+ 	return rq;
+ }
+@@ -6201,32 +6189,23 @@ static bool __bfq_insert_request(struct bfq_data *bfqd, struct request *rq)
+ }
+ 
+ #ifdef CONFIG_BFQ_CGROUP_DEBUG
+-static void bfq_update_insert_stats(struct request_queue *q,
++static void bfq_update_insert_stats(struct bfq_data *bfqd,
+ 				    struct bfq_queue *bfqq,
+ 				    bool idle_timer_disabled,
+ 				    blk_opf_t cmd_flags)
+ {
++	lockdep_assert_held(&bfqd->lock);
 +
-+static const struct snd_soc_acpi_link_adr acp63_rt721_only[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt721_0_single_adr),
-+		.adr_d = rt721_0_single_adr,
-+	},
-+	{}
-+};
-+
- struct snd_soc_acpi_mach snd_soc_acpi_amd_acp63_sof_sdw_machines[] = {
- 	{
- 		.link_mask = BIT(0) | BIT(1),
-@@ -533,6 +572,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp63_sdw_machines[] = {
- 		.links = acp63_rt722_only,
- 		.drv_name = "amd_sdw",
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = acp63_rt721_only,
-+		.drv_name = "amd_sdw",
-+	},
- 	{
- 		.link_mask = BIT(0) | BIT(1),
- 		.links = acp63_4_in_1_sdca,
+ 	if (!bfqq)
+ 		return;
+ 
+-	/*
+-	 * bfqq still exists, because it can disappear only after
+-	 * either it is merged with another queue, or the process it
+-	 * is associated with exits. But both actions must be taken by
+-	 * the same process currently executing this flow of
+-	 * instructions.
+-	 *
+-	 * In addition, the following queue lock guarantees that
+-	 * bfqq_group(bfqq) exists as well.
+-	 */
+-	spin_lock_irq(&q->queue_lock);
++	/* bfqd->lock protects the group association and timing state used here. */
+ 	bfqg_stats_update_io_add(bfqq_group(bfqq), bfqq, cmd_flags);
+ 	if (idle_timer_disabled)
+ 		bfqg_stats_update_idle_time(bfqq_group(bfqq));
+-	spin_unlock_irq(&q->queue_lock);
+ }
+ #else
+-static inline void bfq_update_insert_stats(struct request_queue *q,
++static inline void bfq_update_insert_stats(struct bfq_data *bfqd,
+ 					   struct bfq_queue *bfqq,
+ 					   bool idle_timer_disabled,
+ 					   blk_opf_t cmd_flags) {}
+@@ -6241,7 +6220,6 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
+ 	struct bfq_data *bfqd = q->elevator->elevator_data;
+ 	struct bfq_queue *bfqq;
+ 	bool idle_timer_disabled = false;
+-	blk_opf_t cmd_flags;
+ 	LIST_HEAD(free);
+ 
+ #ifdef CONFIG_BFQ_GROUP_IOSCHED
+@@ -6278,16 +6256,9 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
+ 		}
+ 	}
+ 
+-	/*
+-	 * Cache cmd_flags before releasing scheduler lock, because rq
+-	 * may disappear afterwards (for example, because of a request
+-	 * merge).
+-	 */
+-	cmd_flags = rq->cmd_flags;
++	bfq_update_insert_stats(bfqd, bfqq, idle_timer_disabled,
++				rq->cmd_flags);
+ 	spin_unlock_irq(&bfqd->lock);
+-
+-	bfq_update_insert_stats(q, bfqq, idle_timer_disabled,
+-				cmd_flags);
+ }
+ 
+ static void bfq_insert_requests(struct blk_mq_hw_ctx *hctx,
 -- 
-2.43.0
+2.34.1
 
