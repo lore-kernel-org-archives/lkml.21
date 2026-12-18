@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797562002;
-	b=l8S3vTXMdhrtvXLBS0MdEgEEDsDBSMKlxWAIJ0OHYwJYFbYWHXTepdGD3RFvr4zrD9Ju
-	 Ddy/71yb6ykncRfEvSbU+VPB+EAFPtKuuwXgYZq/Ala2s2cmDwgg7oBASepdT8Ywfaj40
-	 liSAeM3dNOFxEckT0gP2KplKohVatTBGBkQu7n5wqag3IFIlMbKkGUGLMkS95Vq04Uzr1
-	 3m73Z5QNfjjYeCLN5c2dlyI2B0zmocgk7Qtp94NhHYRc4HLaL+I0Cj5OCfL794R7cqqJg
-	 3o9Za3TW5hsn7SDcUcpc4pHfQ8K4xLzXxVkIbjqH8MotdmubFfU4IvtnQj4CphOkLTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562002;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	b=bKG7ruoSI6h3DC+PomvYe6yB+4AdGejV13yvZVNKQrlaZEhawdDjnNoW/wHgOPSFHP+s
-	 f1YxHZcMxAVu265dM93vUS4aBez8hEboFSX1ncUpCFwlcAJH1S3YoLVlA/DUECGylzyxL
-	 euN1UT9axsgKWdaoX92oTmoNvULJWSY0v9bCM4kmP4UexXhVjQnLNUntlbkOADqP57MYA
-	 HHQltl0J9K67WHqWsoIF4axS7jWQcAijBhlp/Na89elvoL7sY7dXBel2cVRy37Esup87C
-	 Ela2UpY2Xs8gWj7fK76lu+9O5eQiqyyQNmvubPzeNcZ/wGuF8v/lxgaX2VEBkWxUArQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH9EC03L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203EE606A31D;
-	Fri, 18 Dec 2026 02:46:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH9EC03L
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797562001;
-	b=B+0scSCbgfJKjiXFTg0WGX907882nRBhPSgEJI4L419kTFZ3KDKRYNYJJXA+5GX5M/oz
-	 Jf8ygtN6FTXRhbIEYPFj/RWcZ2SxrKMvlx45NQ8lTWX1CjTAgxhV47Zi+2ccXsWBG77cx
-	 /7sMUItRLRlmHjBvAtBN4/XO6Ovvc3Sm9ZpjrGyeXLDsIWsjDmlB2gQJ5+tjrWZ0Xf+rV
-	 IjJ/zFmMQevMbDuiBFsaFFY0v4hNuaa0t8TJqfhtXmoUYBksk+q9KQgNglLKYFYoEJIgk
-	 9nPHYSe+AJscMQTxmZLxrBX/OU/b9MwKJERe8FYCP9kOKkvVzLXizGCn84YK99jQO4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797562001;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	b=xwcrhK61XnhqVOJ+WGkbTMMxgMNyfAZdaQ7R5NJ8I+fyxl8Sor4PoK8HM7+D3CSl3fTa
-	 VLKfTDEEVDxe46c5gR/kE5ylqTYbZtcT+VCMDyvdDp1RMepBXOu3CoDM4KmnO/iqgmHGG
-	 7O+RDH015FBGvHNT3QpkMcTLGC75b3Ppp9GKkEJ2rS+puNQHRZzDTDDBKpxO/zHoumKTd
-	 rDUv9Myb7A5mOLa8yNMThDkvjofdoyeCrW3vyT7tQMcbv+bwb7M0+9toNAwf+7ly75EFl
-	 4oftzodfAjCVwUSpfmPL8mfQP1TvEguWAriFJEK1kvh+tI4Mrba5YreL9aKFKPaJK5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797562015;
+	b=z5MsR8AQQoy72tp3aPFG0Uva8hVl1khkpArIqXAiipIrNo6SHLhkSjWJbw1H9/dhyfQd
+	 /KVGjHS1GgxIJt5f8fZWGx+5rMcdWisI2ars77gl9ol7I+nd2ArV+kVm8t9c7oAz7NlWS
+	 b/lOdlKjyDg++JkkhAKAYFsFtsBEqdow6Lw/0gZvd63CG4ab5YoPTgb2vpvc65bp8ZlrA
+	 4EAYVeqQIryPSTeVUZABcV2D/Yp4ybe3eAd1E3LxQpu8ghOGrIOovvEHDZH2ZpUZPZSRW
+	 NxtdSJhqkEG7JtumdZbTyapfSzNgmYWay02jd2u6uVPTY1q87sGSSSxeNdubMqi2drA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562015;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j0mossPuRTjAcW+PVXE+CeX+GpI3TYKEbs/bx4IzTzM=;
+	b=RBdcgIK2ATsJ78r54EhRKEh5Us/syCOvvmFzDNiIEa/b7hmYxaqPynr3UaTIMA0LzqAW
+	 8qW5z08Ur8RGD2KhTNsfcQEmT0l5bopkjHRpJu7g9/GR8Qyc82Em/LAEIshx4QIKdp/Ah
+	 rFS5Z0pQzcQKBixD0O9fJrSr32kKCFYtDaLOEm6JXiA9e15JOH+E8zjD7ZFh6rzSd7Qf6
+	 0Z3iWJ+GqqMglcd2wsc3f4AvYipp+YT33OlnKuiNEr2KnrnhzyrNrbzapPIQPd3mzb1Rv
+	 T5qAwpksTlESB7ApZfkenQtbAF85JVvNtc+wCWazuKhjwbo5ZFppTnnmBdsFOThYjxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KN5eeohw;
+	arc=none smtp.remote-ip=95.215.58.98
+Received: from mta1.migadu.com (out-98.mta1.migadu.com [95.215.58.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2047D1F000D9;
-	Fri, 18 Dec 2026 02:46:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562001;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IH9EC03Lw1ARzZYp8yiYsb1fVky8LXuXH3w9L/VqHlU+Nc1bVYNCZuPlDUGxmHAJD
-	 RXlwfokPy4nlI9jBCrq+7DFHnkd/7D849KY2lQcN7PDW2Pu9prWpo2+vkLcY5sb+KU
-	 lmaXFrY/8JmJ8xGd9bOca4MfMV6fOzX29IT2U/jeXZ81/ZqE/xolZs4Xn5tWGZ9+8z
-	 G8nkdoqUGgQ8tNPhFlMBriWvq3IcxRh3+bksqHI86qBbH0Ya7oOltHeyLcBQL6Mb5c
-	 PYOXvjFVIShLf8rjqTvqFupxPCJ3L0Bu42Ck0TRHdBxeps2ZQoBsPQLNPAhpRKNV2T
-	 Lzt246TauZLRw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E78C422AC;
-	Fri, 18 Dec 2026 02:46:40 +0000 (UTC)
-From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Thu, 17 Dec 2026 18:46:34 -0800
-Subject: [PATCH v2] soc/tegra: pmc: count the Tegra30 LP1 CPU power-good
- time in CLK_M cycles
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DAC606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62DAC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KN5eeohw
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PENS6TdEs/MhhAjL00G5L+oAhTYZrS+unqvfQC4R2Vk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797562012; v=1; x=1798166812;
+ b=KN5eeohw+MwTOvp0B7JYGvGuDLUKTEpnJA5ZhP2fTOrQFGHCI8onCasrf3071/45sTz4t00z
+ DcoPjQYZlVnzwhguorK6bp+1Em1HG9JPGnPhzihJfz321OPMNl//R1kbLm1gQB+0nKGrdAzAvdL
+ yRmHoAM5fdCRslXpNZeMo/D8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 376527d5490aa28e;
+	Fri, 18 Dec 2026 02:46:52 +0000
+X-Mizu-Trace-ID: 376527d5490aa28e
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 10:46:21 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, willemb@google.com,
+	pabeni@redhat.com, jon.toppins+linux@gmail.com, shuah@kernel.org,
+	jay.vosburgh@canonical.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 3/3] selftests: bonding: add tests to verify
+ updelay is honored
+Message-ID: <aySefbiVikuzbo-E@fedora>
+References: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
+ <179749844869.3147.9591639504927569448@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,219 +69,279 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-tegra-pmc-lp1-cpu-good-time-v2-1-c654a2177d71@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0Jm7RhaAxhX3sOwaMsAY4Q2bSEaw
- t1t8QLmr17y8v4GgTxTgFuxgaeVA9s5gTwVYEY1D4TcJQZZyloIKTHS4BW6yeDLCTRuwcHaDiN
- PhFo09bXUparqHlLBeer5fdQf7Y/Dop9kYk5mY+QQrf8c96vI3n9Pq8C0SppGdcm+qLvzNtr5P
- BG0+75/AQs/4mPYAAAA
-X-Change-ID: 20261122-tegra-pmc-lp1-cpu-good-time-b17680b0a56f
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Joseph Lo <josephl@nvidia.com>, 
- Stephen Warren <swarren@nvidia.com>
-Cc: linux-tegra@vger.kernel.org, Svyatoslav Ryhel <clamor95@gmail.com>, 
- linux-kernel@vger.kernel.org, Jerome Berclaz <jerome.berclaz@proton.me>, 
- Thierry Reding <treding@nvidia.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7130;
- i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=U9sBNo8h6H1DaqSL3zbpzTfKst4Jy4T27Ijpc4nPD68=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNkq8/qXVDZ/y94g1caVMeP8jf+dF1amvzZbPlPiTEuV8
- wTDDc6yHaUsDGJcDLJiiiysDYap80+wBRTqzzsEM4eVCWQIAxenAEyEvYPhn+7nlW9XNK+dIfHd
- VmljzscLZg9fqboYcXUY8jbYT4oSP8Twz1zywsTlbJ3frkx+/+5t86++prDQJWt7z68K2b60t5v
- 3ICsA
-X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
- fpr=058031659FC80650712F9EC233BE6DB1ED151072
-X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
- auth_id=1658
-X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
-Reply-To: jerome.berclaz@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179749844869.3147.9591639504927569448@kernel.org>
 
-From: Jerome Berclaz <jerome.berclaz@proton.me>
+On Thu, Dec 17, 2026 at 09:07:28AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 4
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] selftests: bonding: test_honored_updelay() races with
+>   linkwatch in TLB/ALB
+> - [Low] The author identity and the DCO sign-off do not match.
+> - [Low] recovery-updelay.sh now sources net/lib.sh instead of
+>   net/forwarding/lib.sh, and this drops the root-privilege skip check…
+> - [Low] The patch widens what recovery-updelay.sh tests but leaves its
+>   header comment unchanged, and it renames every test case without…
+> - [Low] test_honored_updelay() in lag_lib.sh only checks half of 'updelay
+>   is honored'.
+> 
+> --
+> 
+> selftests: bonding: add tests to verify updelay is honored
+> 
+> This adds test_honored_updelay() to lag_lib.sh. When updelay is greater
+> than 2000ms, it checks that a slave stays in GOING_BACK while another
+> link is active. It also switches recovery-updelay.sh from
+> net/forwarding/lib.sh to net/lib.sh and adds a jq requirement.
+> 
+> > Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> [Severity: Low]
+> This isn't a bug, but the author is Hangbin Liu <hangbin.liu@linux.dev>,
+> while the only Signed-off-by is for liuhangbin@kylinos.cn.
+> checkpatch.pl reports this as FROM_SIGN_OFF_MISMATCH.
+> 
+> The other two patches in the series have the same mismatch:
+> "bonding: use curr_active_slave for ignore updelay if available" and
+> "selftests: bonding: test recovery updelay for all bonding modes".
+> 
+> When the series is resent, could the author address be changed to match,
+> or a Signed-off-by for hangbin.liu@linux.dev be added?
+> 
+> > diff --git a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
+> > index f2e43b6c4c811..71852d5a79166 100644
+> > --- a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
+> > +++ b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
+> 
+> [ ... ]
+> 
+> > +test_honored_updelay()
+> > +{
+> > +	local rc
+> > +
+> > +	# Test A: 2 ports enslaved at the same time. After a while,
+> > +	# one port down (eth1 already down in previous testing), then up,
+> > +	# the updelay should be honored
+> > +	ip netns exec ${SWITCH} ip link set eth1 up
+> > +	sleep 1
+> > +	# The link state from DOWN to GOING_BACK
+> > +	test_going_back ${CLIENT} eth1
+> > +	rc=$?
+> > +	check_err $rc "honored updelay A: link eth1 should be GOING_BACK"
+> > +
+> > +	# Test B: one port enslaved, after 2s, second port enslaved (we set
+> > +	# eth1 nomaster and then enslave), updelay should be honored.
+> > +	ip netns exec ${CLIENT} ip link set eth1 nomaster
+> > +	sleep 2
+> > +	ip netns exec ${CLIENT} ip link set eth1 master bond0
+> > +	sleep 0.5
+> > +	test_going_back ${CLIENT} eth1
+> > +	rc=$?
+> > +	check_err $rc "honored updelay B.1: link eth1 should be GOING_BACK"
+> > +
+> > +	ip netns exec ${SWITCH} ip link set eth1 down
+> > +	sleep 0.5
+> > +	ip netns exec ${SWITCH} ip link set eth1 up
+> > +	sleep 1
+> > +	test_going_back ${CLIENT} eth1
+> > +	rc=$?
+> > +	check_err $rc "honored updelay B.2: link eth1 should be GOING_BACK"
+> > +}
+> 
+> [Severity: Medium]
+> Can Test A race with linkwatch in balance-tlb and balance-alb?
+> 
+> For modes 5 and 6, bond_miimon_inspect() does not look at
+> curr_active_slave when it decides ignore_updelay. It takes the else
+> branch and uses bond->usable_slaves instead:
+> 
+> drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
+>     ...
+> 	} else {
+> 		struct bond_up_slave *usable_slaves;
+> 
+> 		usable_slaves = rcu_dereference(bond->usable_slaves);
+> 
+> 		if (usable_slaves && usable_slaves->count == 0)
+> 			ignore_updelay = true;
+> 	}
+>     ...
+> }
+> 
+> Earlier in test_bond_recovery(), the SWITCH side takes eth1 down
+> while eth0 is not yet BOND_LINK_UP. The NETDEV_CHANGE from linkwatch
+> goes through bond_slave_netdev_event() and bond_update_slave_arr(),
+> which leaves usable_slaves->count at 0. When eth0 is later committed
+> to BOND_LINK_UP, bond_alb_handle_link_change() only rebuilds the
+> array if bond_is_nondyn_tlb() is true.
+> 
+> tlb_dynamic_lb=1 is the default for balance-tlb and is always set
+> for balance-alb. In both modes the count stays at 0, even though
+> eth0 is up and the ping succeeds.
+> 
+> Test A then sets SWITCH eth1 up. veth_open() turns the CLIENT eth1
+> carrier on synchronously. The NETDEV_CHANGE that would refresh
+> usable_slaves only arrives later, from linkwatch_work.
+> 
+> bond_mii_monitor() runs bond_miimon_inspect() under rcu_read_lock()
+> without RTNL. A miimon tick that lands in that window sees the
+> carrier up with a stale count of 0. It sets ignore_updelay, zeroes
+> slave->delay and proposes BOND_LINK_UP rather than BOND_LINK_BACK.
+> test_going_back() then fails.
+> 
+> With updelay 5000 and 10000 in modes 5 and 6, Test A can therefore
+> fail intermittently. The result depends on whether the miimon tick
+> or linkwatch_work runs first.
+> 
+> When linkwatch wins, Test A passes, but it doesn't cover the case its
+> comment describes (two ports enslaved at the same time). Checking
+> eth1 right after create_bond() would seem to hit the stale count on
+> the second miimon tick every time in these modes.
+> 
+> Should the first patch in the series ("bonding: use
+> curr_active_slave for ignore updelay if available") also handle the
+> stale usable_slaves count? For example, it could use
+> curr_active_slave for balance-tlb and balance-alb, or refresh the
+> array on link-up when tlb_dynamic_lb is set. Or should Test A be
+> restructured so its result doesn't depend on this ordering?
 
-On Tegra30, LP1 entry turns the CPU rail off through CPU_PWR_REQ and
-switches the system clock to the 32 kHz clock, with an SCLK burst policy
-that moves SCLK to CLK_M on the wake-up interrupt (see
-tegra30_switch_cpu_to_clk32k()). The PMC counts its timers on its bus
-clock, so by the time it counts the CPU power-good delay on LP1 exit it
-runs from CLK_M, not from 32 kHz.
+I will handle balance-tlb/alb in patch 01.
 
-tegra_pmc_enter_suspend_mode() converts nvidia,cpu-pwr-good-time with a
-32768 Hz rate for LP1. On the Microsoft Surface RT (Tegra 30, CPU rail on
-the TPS65911 VDDCTRL, assigned to EN1 = CPU_PWR_REQ with a 0 V sleep
-voltage) 2000 us becomes 66 ticks, i.e. a few microseconds at CLK_M
-(12 MHz). CPU0 is released long before the rail has ramped up and never
-runs. A snapshot of the wake path taken while the system was stuck showed
-the RTC interrupt pending and enabled in the LIC, SCLK in the IRQ burst
-state and the flow controller out of the halt state, but the CPU0
-partition still off and the CPU reset handler never reached.
+Thanks
+Hangbin
 
-Add a PMC SoC flag for this and set it for Tegra30, where the PMC then
-uses the CLK_M rate for the power-good timer in LP1. The power-off timer
-keeps the 32 kHz rate, since it runs before the wake-up. On boards whose
-CPU rail stays on in LP1 this only lengthens the power-good wait to the
-intended time.
-
-Tegra20 is not affected: tegra20_switch_cpu_to_clk32k() leaves SCLK at
-32 kHz until CPU0 runs again, so 32768 Hz stays right there. Tegra114 and
-Tegra124 share the Tegra30 LP1 code and probably need the same flag, but
-this was not tested on them, so they are left unchanged.
-
-Tested on a Surface RT with a 7.3.1-based kernel (libre-tegra tree) and
-nvidia,suspend-mode = <1>: CPUPWRGOOD_TIMER now reads 24000 instead of
-66, and LP1 suspend/resume works (20 of 20 cycles in one boot, woken by
-the RTC, the power button and the Windows button; resume takes about
-0.3 s). Mainline does not have a Surface RT device tree yet.
-
-The problem was investigated, and this change and its description written,
-with the help of an AI coding assistant; I reviewed the change and
-tested it on my device as described above.
-
-Fixes: 9c65b8463f41 ("ARM: tegra: Use clk_m CPU on Tegra124 LP1 resume")
-Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
----
-Found while getting LP1 suspend to work on a Microsoft Surface RT
-(libre-tegra kernel tree, https://codeberg.org/libre-tegra/linux/pulls/10).
-The Surface RT device tree is not in mainline yet; the maintainer of that
-tree suggested sending this fix here.
----
-Changes in v2:
-- Limit the change to Tegra30 with a PMC SoC flag: Tegra20 keeps SCLK
-  at 32 kHz until CPU0 runs, so v1 would have stretched its LP1
-  power-good wait to seconds (Sashiko review).
-- Fixes: 9c65b8463f41, which added the SCLK burst to CLK_M, instead of
-  95872f427eca (Sashiko review).
-- Look up CLK_M only on ARM, the only user (Sashiko review).
-- Split a multiple assignment (checkpatch --strict).
-- Link to v1: https://patch.msgid.link/20261122-tegra-pmc-lp1-cpu-good-time-v1-1-152c7ad6113a@proton.me
-
-To: Thierry Reding <thierry.reding@kernel.org>
-To: Jonathan Hunter <jonathanh@nvidia.com>
-To: Stephen Warren <swarren@nvidia.com>
-Cc: Thierry Reding <treding@nvidia.com>
-Cc: linux-tegra@vger.kernel.org
----
- drivers/soc/tegra/pmc.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
-index 721e9596b07d..fa2ee129fbba 100644
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -419,6 +419,12 @@ struct tegra_pmc_soc {
- 	bool has_usb_sleepwalk;
- 	bool supports_core_domain;
- 	bool has_single_mmio_aperture;
-+
-+	/*
-+	 * The wake-up interrupt bursts SCLK, and with it the PMC clock, from
-+	 * 32 kHz to CLK_M before the PMC counts the LP1 CPU power-good time.
-+	 */
-+	bool lp1_wakes_on_clk_m;
- };
- 
- /**
-@@ -432,6 +438,7 @@ struct tegra_pmc_soc {
-  * @soc: pointer to SoC data structure
-  * @tz_only: flag specifying if the PMC can only be accessed via TrustZone
-  * @rate: currently configured rate of pclk
-+ * @clk_m_rate: rate of CLK_M, if it clocks the PMC on LP1 exit
-  * @suspend_mode: lowest suspend mode available
-  * @cpu_good_time: CPU power good time (in microseconds)
-  * @cpu_off_time: CPU power off time (in microsecends)
-@@ -474,6 +481,7 @@ struct tegra_pmc {
- 	bool tz_only;
- 
- 	unsigned long rate;
-+	unsigned long clk_m_rate;
- 
- 	enum tegra_suspend_mode suspend_mode;
- 	u32 cpu_good_time;
-@@ -3139,6 +3147,16 @@ static int tegra_pmc_probe(struct platform_device *pdev)
- 		pmc->rate = clk_get_rate(pmc->clk);
- 	}
- 
-+	if (IS_ENABLED(CONFIG_ARM) && IS_ENABLED(CONFIG_PM_SLEEP) &&
-+	    pmc->soc->lp1_wakes_on_clk_m) {
-+		struct clk *clk_m = clk_get_sys(NULL, "clk_m");
-+
-+		if (!IS_ERR(clk_m)) {
-+			pmc->clk_m_rate = clk_get_rate(clk_m);
-+			clk_put(clk_m);
-+		}
-+	}
-+
- 	err = tegra_pmc_init(pmc);
- 	if (err < 0) {
- 		dev_err(&pdev->dev, "failed to initialize PMC: %d\n", err);
-@@ -3168,6 +3186,7 @@ static int tegra_pmc_probe(struct platform_device *pdev)
- #if defined(CONFIG_ARM)
- 	mutex_lock(&early_pmc->powergates_lock);
- 	early_pmc->rate = pmc->rate;
-+	early_pmc->clk_m_rate = pmc->clk_m_rate;
- 	iounmap(early_pmc->base);
- 	early_pmc->base = pmc->base;
- 	mutex_unlock(&early_pmc->powergates_lock);
-@@ -3525,6 +3544,7 @@ static const struct tegra_pmc_soc tegra30_pmc_soc = {
- 	.has_blink_output = true,
- 	.has_usb_sleepwalk = true,
- 	.has_single_mmio_aperture = true,
-+	.lp1_wakes_on_clk_m = true,
- };
- 
- static const char * const tegra114_powergates[] = {
-@@ -5141,27 +5161,40 @@ void tegra_pmc_set_suspend_mode(enum tegra_suspend_mode mode)
- 
- void tegra_pmc_enter_suspend_mode(enum tegra_suspend_mode mode)
- {
--	unsigned long long rate = 0;
-+	unsigned long long rate = 0, good_rate = 0;
- 	u64 ticks;
- 	u32 value;
- 
- 	switch (mode) {
- 	case TEGRA_SUSPEND_LP1:
-+		/*
-+		 * The CPU rail is switched off at 32 kHz. On Tegra30 the
-+		 * wake-up interrupt bursts SCLK (and with it the PMC clock)
-+		 * to CLK_M before the PMC counts the CPU power-good time, see
-+		 * the SCLK burst policy set up by
-+		 * tegra30_switch_cpu_to_clk32k(). Count that time in CLK_M
-+		 * cycles there, so that the CPU rail has ramped up before
-+		 * CPU0 is released. clk_m_rate is 0 on other SoCs.
-+		 */
- 		rate = 32768;
-+		good_rate = early_pmc->clk_m_rate ?: rate;
- 		break;
- 
- 	case TEGRA_SUSPEND_LP2:
- 		rate = early_pmc->rate;
-+		good_rate = rate;
- 		break;
- 
- 	default:
- 		break;
- 	}
- 
--	if (WARN_ON_ONCE(rate == 0))
-+	if (WARN_ON_ONCE(rate == 0)) {
- 		rate = 100000000;
-+		good_rate = rate;
-+	}
- 
--	ticks = early_pmc->cpu_good_time * rate + USEC_PER_SEC - 1;
-+	ticks = early_pmc->cpu_good_time * good_rate + USEC_PER_SEC - 1;
- 	do_div(ticks, USEC_PER_SEC);
- 	tegra_pmc_writel(early_pmc, ticks, PMC_CPUPWRGOOD_TIMER);
- 
-
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261122-tegra-pmc-lp1-cpu-good-time-b17680b0a56f
-
-Best regards,
---  
-Jerome Berclaz <jerome.berclaz@proton.me>
-
-
+> 
+> [Severity: Low]
+> Does test_honored_updelay() check that updelay is honored, or only that
+> eth1 is still in GOING_BACK at one sample point?
+> 
+> Each sub-test reads mii_status once and never waits for eth1 to reach UP.
+> In bond_miimon_inspect(), a BOND_LINK_BACK slave counts down slave->delay
+> once per miimon tick before it is promoted:
+> 
+> drivers/net/bonding/bond_main.c:bond_miimon_inspect() {
+>     ...
+> 			if (slave->delay <= 0) {
+> 				bond_propose_link_state(slave, BOND_LINK_UP);
+> 				commit++;
+> 				ignore_updelay = false;
+> 				continue;
+> 			}
+> 
+> 			slave->delay--;
+>     ...
+> }
+> 
+> The commit message's narrower claim holds: a slave that skips updelay
+> entirely would fail these checks.
+> 
+> With updelay 5000 or 10000, though, all three checks still pass in two
+> cases:
+> 
+> - a slave that stays in BACK forever;
+> - a slave promoted after about 1.5s instead of 5s.
+> 
+> Nothing checks the move to UP before lag_reset_network deletes bond0.
+> 
+> In B.2, eth1 is still in BACK from B.1, with roughly 4.5s of updelay
+> left. If the bond never noticed the down/up flap, wouldn't the B.2 check
+> still read GOING_BACK and pass?
+> 
+> Could a slowwait/busywait for mii_status == UP within updelay plus a
+> margin be added? A check that it is not UP before updelay minus a margin
+> would also help.
+> 
+> >  test_bond_recovery()
+> >  {
+> > +	local delay="$6"
+> >  	RET=0
+> 
+> [ ... ]
+> 
+> > @@ -161,6 +203,11 @@ test_bond_recovery()
+> >  
+> >  	local rc=$?
+> >  	check_err $rc "Bond failed to recover"
+> > -	log_test "$1 ($2) bond recovery"
+> > +
+> > +	if [ "$delay" -gt 2000 ]; then
+> > +		test_honored_updelay
+> > +	fi
+> > +
+> > +	log_test "$1 ($2) bond recovery updelay $delay"
+> 
+> [Severity: Low]
+> This isn't a bug, but this rename changes the name of every test case
+> reported for all modes and delays. CI tracking keyed on case names will
+> see all the old cases disappear. The new names are an improvement, but
+> could the commit message mention the rename?
+> 
+> Also, the header of recovery-updelay.sh still describes only the
+> ignore-updelay half of bonding.rst 13.1:
+> 
+> # Regression Test:
+> #  When the bond is configured with down/updelay and the link state of
+> #  slave members flaps if there are no remaining members up the bond
+> #  should immediately select a member to bring up. (from bonding.txt
+> #  section 13.1 paragraph 4)
+> 
+> For updelay 5000 and 10000, the script now also runs
+> test_honored_updelay(). The header doesn't describe what the
+> "honored updelay A/B.1/B.2" failures mean. Could it be updated as well?
+> 
+> > diff --git a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> > index 6b2e2f2ed8896..1858270966c69 100755
+> > --- a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> > +++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+> > @@ -18,14 +18,12 @@
+> >  #  +-------------+       +-----------+
+> >  #     172.20.2.1           172.20.2.2
+> >  
+> > -
+> > -REQUIRE_MZ=no
+> > -REQUIRE_JQ=no
+> > -NUM_NETIFS=0
+> >  lib_dir=$(dirname "$0")
+> > -source "$lib_dir"/../../../net/forwarding/lib.sh
+> > +source "$lib_dir"/../../../net/lib.sh
+> >  source "$lib_dir"/lag_lib.sh
+> >  
+> > +require_command jq
+> > +
+> 
+> [Severity: Low]
+> Does this switch drop the root-privilege skip? net/forwarding/lib.sh runs
+> this check when it is sourced:
+> 
+> tools/testing/selftests/net/forwarding/lib.sh:
+> if [[ "$(id -u)" -ne 0 ]]; then
+> 	echo "SKIP: need root privileges"
+> 	exit $ksft_skip
+> fi
+> 
+> net/lib.sh has no equivalent, and the patch only adds require_command jq.
+> 
+> A non-root run used to end with a clean ksft SKIP. Now the ip netns add
+> and ip link add calls in lag_setup_network fail, and the script reports
+> test failures instead.
+> 
+> The commit message says "net/lib.sh is enough for lag_lib.sh's recovery
+> path". Should a root check be added here, or the change be mentioned?
+> 
+> >  cleanup()
+> >  {
+> >  	lag_cleanup
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-bond_balance_rr-v1-0-9a19f8aedac3%40kylinos.cn
