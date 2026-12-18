@@ -1,50 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588632;
-	b=pSz+O/tGB2TK+s3JrOpZ03FlKZ5aCzNMxPNeyA6J5+2Hil5kiO6RFOutiBdHL09FkKpj
-	 LVFNXGqlFjKlusNu81peZadM1m1OjNapshu5DDftxkvC8grNEwWJEJc0SLCYt+IjEwXLl
-	 IDFIf//F44ph+lEF9Hb4Jpth+s2+SBh6jofWkLr3cjs9bmQKbjb02PU2gYSjwvPc6h0Tt
-	 oBPSrKaDuex5Q/P5UdoElcRROgRPDHJxsPZF1z6a1bmxfY7q20v87Z3qWvJ2Lt7tJE/Dg
-	 HUtlSLx5OIrsOZweGyR5LPlZl0Nri74pQECXdjms2/PkDUERqEKtiEQo8ilPIJac+Jg==
+	t=1797588655;
+	b=Ci7uYYTTxyZA6NFhDkOgHdg5LFEt/YOB3ap2sr2nkpTtBqGurnl4CUYcbQhW1pRgSBTl
+	 vBDJjsTOZ6tb1ds4iE7plpfnwktywW8m/vn/H16sgpmpwhyZyEH1YZdyeeNhZDAtxpLEb
+	 Igj7/sVZnLrq1Dz3Du04ncv/spHWeThUPEPDTQprIl5Ba6e472Cq6NyFRk2Wg5ThBatkT
+	 uu/B86F6C7VVV0xHYrtkCjipmRuGYL/mrysJjT0PKSyfg/6N41j/gkHFDL/vZ/kfDKQZJ
+	 CQ8BMkYRMvWTmCDGY4nbhfwwWKUm2q34hTqKQd+r/9uwt+6UzUW3a/VDthorFdsQKdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588632;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ro/0hWdOT4srNdEgMOJ1rD6vqho4SNHtpY8rd4rHbAU=;
-	b=WEsBjz4tDZT+PXbRUIP6J8eYhthFLu79CUIzp1zk6iH3EkPz81QIP0xzRtAIGpuTqRgE
-	 VDN0fMstHds+rcHijS3vJjPjqHpdqQEkgGHRlQHV6P71w96p9rC3UOMBFH05QP96+SFB/
-	 4Wso6Vss86Fh1jI9YwZoF7TcWwhGTImq9lHxm1a9qhqaapW8Wtq8iGlnZ2np5S9zoq8H7
-	 h5EyfFe7AxnDP4WI8+CXE6kgqlLkVD0BPu5IWgBIU0du9HbUPgRpps2QIBkdV96zDPz/T
-	 XdljTe4zSm0HwbKeXJDk1dhi4UAimVynhcglPqfvg+oWpgy61Yoo2NZbghYs4Te5zFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588655;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=;
+	b=LocW7TMogsYhpPrKYF3rlrU/+fzzhaN+uOCyWPAjeOjLBUBNMqrlBx5ubqlrHBq7XZdU
+	 8Q0jRlR6hIUNMPlKhdDV6lTThKYP2xmUxtVHO7sQOmC3FiRPnwzx6S84odmSnZ5Y4k5sF
+	 KgUBSLyWxqy8oLxk8NAaQb1A/jb2WcJ1s1HVEfZkrFOPdYvIrNn7DPBdnJtOKpsNaw8NJ
+	 Vsb+a4axkInazvkSYt9kOvpS7mgJjixhIihvtYVXCzkFAyn94QHMdhyIlPuDzsZuMqqJn
+	 Fk+ZuFJmyg/eHDn8R5HIXGYHB7uZRFEXiYZc3bOMpUj9Jb73s3uANSkxf8plt0KFFfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (na1pdmzitismtp02.tibco.com [160.101.131.9])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=UaFnCW6H;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ohqe2Ycl;
+	arc=none smtp.remote-ip=202.12.124.143
+Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C267A606A32E;
-	Fri, 18 Dec 2026 10:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C267A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from cdev-nkg (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id F2591896ED83;
-	Fri, 18 Dec 2026 05:08:09 -0500 (EST)
-From: Lin Liu <lin.liu01@citrix.com>
-To: xen-devel@lists.xenproject.org
-Cc: linux-kernel@vger.kernel.org,
-	Lin Liu <lin.liu01@citrix.com>,
-	stable@vger.kernel.org,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Subject: [PATCH] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
-Date: Fri, 18 Dec 2026 10:10:04 +0000
-Message-ID: <7e7d9e58ef7404cdf6e582bd3ca2091a394e9bd7.1797588454.git.lin.liu01@citrix.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982FB606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 982FB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=UaFnCW6H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ohqe2Ycl
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id E1B6E13008E3
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:10:53 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 05:10:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797588645;
+	 x=1797592245; bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=; b=
+	UaFnCW6HwdXXHTOEhgeWiaNfGABCk/XLRLz/fEq7B9rtSPVY4d2el3eFQjP/e/3C
+	LYK+ijXrTvhm3HDIQavpY40+4tUezsa1ONTcXzS5ft54xG5NZ2SUr3xXqgvSpZSx
+	dB4L9O2dWREN/k8b5U1ibCd+O6ZSqUYrq4gQGoxqBMkRN7jA2hPKrOUs58gbSeeg
+	/MUlPr0Ydpmy9SpqYDwoxHqpH1WTjq+Pot+lXFHvLn7VTERRlIlHpUIibM7rq5VF
+	2ybQlbfTJl7JIigynqNWbKdKPTEA7gifaIdtuKqGzSpx6nh5ox20tNxP1cLzTpvE
+	qReY/X5FkYaViDoU8faaKw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797588645; x=
+	1797592245; bh=b23+7FaDejSCl+yMonq+6zTUNU+d0M2Fj9y0HMrWpJM=; b=o
+	hqe2YclH4rq2bMeRd4b4KAkwq/TsGQ8KraJvRETckrwpep6QxC2tTfYIYxfGqvVF
+	KPsx941PwbwheaY2cgbm92YHgLiAn8PTUqnYnP/02DWkwlweuWGSaXavShG8X8R5
+	AgAmYCkHko7Gr55fvOIW+dWZ1+SjeK6A6p6cndCYARZO7Sv4+TodcxsKK36pMK3O
+	31O/Xrlz6+buA5aLeKL760RLX4+wDkbeZ5d9H9PcmWMsJTB/H6snzEiQd+Voi7Gf
+	MHJp7lJkjsMcxM1MGUnFzFX4O0oq+BpyuCy66PQZjtb40k7axoZ1w/tR5UWef48t
+	d4oqRxzHBdzoQU+pqOU7w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797588645; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:W46umWU4XM7vLLAvtnng7VGM1OZSrZRaQrRIREUlxKKUIR9
+	aUyd3qD19LgqmJclHB0vU5iuZsx+dlImIIwQ0qUhg5exv16DZoRAqW9uFPOvrk8w
+	NGZgqVDxACy4NDDxW4DRrd4rYgmJw2HxjSK+s3r5hrjxrDpAE9TATI6nsPMdBG1q
+	epZfagWm+SnEbM8/wtSAUrnKk++DI5CFcB377hB8xZzCSavhW0HhOx5OC1/VGO43
+	1fV3J9RZlAJWB4qY0RqOAEzmeHQNCpbfgs/YyZut1koWHhcn4O4vVyrWJhSTF6kM
+	tUa1Rivqhd/sN7QhgQluMtAz722udYT72xX94Gw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:oyxcLGQgjjcJ3cW4L3KkRdUxYMc47GpsnsXQdQvwevw=:K2YYBXshR8ItkgWyTlMTnGFKPt0dPw3nXNq+6t4kOGE=;
+X-ME-Sender: <xms:oAYla5JunBYEkU0wlzobtLD0GAcp2xrleI7i87kv9al2KYX5BJKtcQ>
+    <xme:oAYla_8TGZIosgUqmD4TRWGYgAuQOccX4mXFsIUqMm_MO5zxzCrWfFRqfnooeBtAK
+    WkcNbxW12ftJDDaQ3yQS46dso3Oo782LHSAGk951XHo8Nfx9dFcozpn>
+X-ME-Proxy-Cause: dmFkZTGOFTTqNwS6WF9etHlt011MZtKZY+ifOk9FoEvcsCHcGrwdcMJZL9FvVRHdi2JVid
+    S9etNe0SslrS3DPrI001YJ+uNvjrwV6c6R/FAXFoXbvG2km7Th+Fren5XmuRnbYMu7Mo4O
+    hoWhFm7ha4A+kjFBwxZwVzSLr5Lpo/cKrktc6FLuKk+MIeCR6TWEKIvP5ghfxPMIzEiZtO
+    moiHRQEU4C0rHmpqnFa+zYPuJ/gOch4CsaC3kSDUe1AcZzUuJKvesishSysCcMPmz65xG+
+    cIek9okh7ZH3yMjeG2yUxyZtJrmm80OIJPWvYcwAeHB10RgDp28w2fahk8ZH4Sa6emsWQm
+    P5gOkKyZNdo1zy76ZTeqKkpia/spEXxD6lpy3gQWhWOiSKVA35gaXf/7xzJ88XvuUfE7kp
+    1uf59fIrrkJw0UChSSLTyRK+H1hmZO3l+jJ+08AlokLLR02RlWeYIwoY8ayQm2ROCvZwq5
+    dpfgV0ZAW5a2iv66VPwCELHlILmQLiEURokq1XpLrl8oO3vUOPXdy5X+fSQjxb0YVTaA+u
+    r/OVAKSqkjoV3uwaMni5jttU/ruFlc2fryJUBdu5R2ss5zOT3pTjf99Gg9ok7YQexqn3fY
+    V6QQlBKu2ermkNwgAZlKIRP/YfGYiBdf3mIaknGKrYni8arjLi+BAMk5K/sw
+X-ME-Proxy: <xmx:owYla7LgvAw-JSCcjAsNDyWQ7hvQXauMajlonUOizMNFIcXqLsCJcQ>
+    <xmx:owYla7dh5Uv3S4kuWeqIiCM21cMozmUugWZgpjkgnbj0zbc5kFNaBA>
+    <xmx:owYla1WnHudjoBtR2mhvczhhVP4hzOxv27XYi6HyHOW9nXMKf2qZfA>
+    <xmx:owYlaxhcBDQhNssSrii0IGNnYiKW-mUKlD6LhQExdGQhtfI9fQWv2A>
+    <xmx:pAYlaxi1M2biCZkuO3dZKLAzpi8t2PmecuK9SqN4GZ9e4UqpAZrB6igx>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 9E169F8009E; Fri, 18 Dec 2026 05:10:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,78 +115,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AINSJC1TdyeR
+Date: Fri, 18 Dec 2026 11:10:20 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Message-Id: <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
+In-Reply-To: <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
+Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-xs_reboot_notify() wakes all threads waiting for a xenstore reply so
-that they can give up when a local xenstored is no longer able to
-answer. However, the reboot notifiers run before system_state is
-updated, so a woken waiter still sees SYSTEM_RUNNING in xenbus_ok() and
-goes back to sleep. Nothing wakes it again.
+Hi Biju,
 
-If that waiter holds a device lock, reboot deadlocks in
-device_shutdown(). This was seen in dom0 when xenstored had already
-been stopped while xenwatch was removing a netback device:
+On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Add clock and reset support for the Renesas RZ/T2N (R9A07G076) SoC,
+> which uses the RZ/T2H-style block with its own register map.
+>
+> Add the r9a07g076-cgc-clma driver, with PLL0/1/3/4 and LOCO sources,
+> PLL select muxes, the CA55 core dividers, the PCLK fixed-factor
+> clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
+> the board doesn't provide it, a 0 Hz fixed clock is registered so the
+> mux still has all its parents.
+>
+> Only the SCI1 module clock is described for now. More can be added
+> as the corresponding drivers are enabled.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-  INFO: task xenwatch:57 blocked for more than 120 seconds.
-   xs_talkv+0x248/0x330
-   xs_single+0x4d/0x70
-   xenbus_gather+0xd8/0x1a0
-   xenbus_read_driver_state+0x39/0x70
-   xenbus_dev_remove+0x9e/0xf0
-   device_release_driver_internal+0x19b/0x200
-   bus_remove_device+0xc2/0x130
-   device_del+0x158/0x3e0
-   device_unregister+0x13/0x60
-   xenwatch_thread+0x99/0x170
-  INFO: task systemd-shutdow:1 blocked for more than 120 seconds.
-   __mutex_lock.constprop.0+0x371/0x680
-   device_shutdown+0xee/0x200
-   kernel_restart+0x36/0x90
-   __do_sys_reboot+0x10d/0x200
+Thanks for your patch!
 
-Record that shutdown has started in the notifier before waking the
-waiters, and fail XS_LOCAL requests once it is set, as the comment
-above xs_reboot_notify() already intends.
+> --- /dev/null
+> +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
 
-Fixes: fd8aa9095a95 ("xen: optimize xenbus driver for multiple concurrent xenstore accesses")
-Cc: stable@vger.kernel.org
----
- drivers/xen/xenbus/xenbus_xs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> +enum clk_ids {
+> +	/* Core Clock Outputs exported to DT */
+> +	LAST_DT_CORE_CLK = R9A07G076_CLK_PCLKM,
+> +
+> +	/* External Input Clocks */
+> +	CLK_EXTAL,
+> +	CLK_SCIEXTCLK,
+> +
+> +	/* Internal Core Clocks */
+> +	CLK_LOCO,
+> +	CLK_PLL0,
+> +	CLK_PLL1,
+> +	CLK_PLL1D20,
 
-diff --git a/drivers/xen/xenbus/xenbus_xs.c b/drivers/xen/xenbus/xenbus_xs.c
-index 62274d377b3a..0c8600a04b84 100644
---- a/drivers/xen/xenbus/xenbus_xs.c
-+++ b/drivers/xen/xenbus/xenbus_xs.c
-@@ -72,6 +72,9 @@ static int xs_suspend_active;
- /* Unique Xenstore request id (protected by xs_state_lock). */
- static uint32_t xs_request_id;
- 
-+/* Set by the reboot notifier: a local xenstored may never reply again. */
-+static bool xs_shutting_down;
-+
- /* Wait queue for all callers waiting for critical region to become usable. */
- static DECLARE_WAIT_QUEUE_HEAD(xs_state_enter_wq);
- /* Wait queue for suspend handling waiting for critical region being empty. */
-@@ -178,6 +181,8 @@ static bool xenbus_ok(void)
- {
- 	switch (xen_store_domain_type) {
- 	case XS_LOCAL:
-+		if (READ_ONCE(xs_shutting_down))
-+			return false;
- 		switch (system_state) {
- 		case SYSTEM_POWER_OFF:
- 		case SYSTEM_RESTART:
-@@ -897,6 +902,9 @@ static int xs_reboot_notify(struct notifier_block *nb,
- {
- 	struct xb_req_data *req;
- 
-+	/* system_state is only updated after the notifiers have run. */
-+	WRITE_ONCE(xs_shutting_down, true);
-+
- 	mutex_lock(&xb_write_mutex);
- 	list_for_each_entry(req, &xs_reply_list, list)
- 		wake_up(&req->wq);
--- 
-2.52.0
+Please move below CLK_SEL_CLK_PLL4.
 
+> +	CLK_PLL3,
+> +	CLK_PLL4,
+> +	CLK_SEL_CLK_PLL0,
+> +	CLK_SEL_CLK_PLL1,
+> +	CLK_SEL_CLK_PLL3,
+> +	CLK_SEL_CLK_PLL4,
+> +	CLK_PLL4D32,
+> +	CLK_PLL4D25,
+
+Please sort these two entries by divider.
+
+> +	CLK_SCI1ASYNC,
+> +
+> +	/* Module Clocks */
+> +	MOD_CLK_BASE,
+> +};
+> +
+> +static const struct clk_div_table dtable_1_2[] = {
+> +	{0, 2},
+> +	{1, 1},
+> +	{0, 0},
+> +};
+> +
+> +/* Mux clock tables */
+> +static const char * const sel_clk_pll0[] = { ".loco", ".pll0" };
+> +static const char * const sel_clk_pll1[] = { ".loco", ".pll1" };
+> +static const char * const sel_clk_pll3[] = { ".loco", ".pll3" };
+> +static const char * const sel_clk_pll4[] = { ".loco", ".pll4" };
+> +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
+> +static const char * const sel_sciasync[] = {
+> +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
+> +};
+> +
+> +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst = {
+> +	/* External Clock Inputs */
+> +	DEF_INPUT("extal", CLK_EXTAL),
+> +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
+> +
+> +	/* Internal Core Clocks */
+> +	DEF_RATE(".loco", CLK_LOCO, 240 * 1000),
+> +	DEF_FIXED(".pll0", CLK_PLL0, CLK_EXTAL, 1, 48),
+> +	DEF_FIXED(".pll1", CLK_PLL1, CLK_EXTAL, 1, 64),
+> +	DEF_FIXED(".pll3", CLK_PLL3, CLK_EXTAL, 1, 40),
+> +	DEF_FIXED(".pll4", CLK_PLL4, CLK_EXTAL, 1, 96),
+> +
+> +	DEF_MUX(".sel_clk_pll0", CLK_SEL_CLK_PLL0, SEL_PLL,
+> +		sel_clk_pll0, ARRAY_SIZE(sel_clk_pll0), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll1", CLK_SEL_CLK_PLL1, SEL_PLL,
+> +		sel_clk_pll1, ARRAY_SIZE(sel_clk_pll1), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll3", CLK_SEL_CLK_PLL3, SEL_PLL,
+> +		sel_clk_pll3, ARRAY_SIZE(sel_clk_pll3), CLK_MUX_READ_ONLY),
+> +	DEF_MUX(".sel_clk_pll4", CLK_SEL_CLK_PLL4, SEL_PLL,
+> +		sel_clk_pll4, ARRAY_SIZE(sel_clk_pll4), CLK_MUX_READ_ONLY),
+> +
+> +	DEF_FIXED(".pll4d32", CLK_PLL4D32, CLK_SEL_CLK_PLL4, 32, 1),
+
+Please move below .pll4d25.
+
+> +	DEF_FIXED(".pll1d20", CLK_PLL1D20, CLK_SEL_CLK_PLL1, 20, 1),
+> +	DEF_FIXED(".pll4d25", CLK_PLL4D25, CLK_SEL_CLK_PLL4, 25, 1),
+> +
+> +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
+> +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
+> +
+> +	/* Core output clk */
+> +	DEF_DIV("CA55C0", R9A07G076_CLK_CA55C0, CLK_SEL_CLK_PLL0, DIVCA55C0,
+> +		dtable_1_2),
+> +	DEF_DIV("CA55C1", R9A07G076_CLK_CA55C1, CLK_SEL_CLK_PLL0, DIVCA55C1,
+> +		dtable_1_2),
+> +	DEF_DIV("CA55S", R9A07G076_CLK_CA55S, CLK_SEL_CLK_PLL3, DIVCA55S,
+> +		dtable_1_2),
+> +	DEF_FIXED("PCLKAH", R9A07G076_CLK_PCLKAH, CLK_SEL_CLK_PLL1, 4, 1),
+> +	DEF_FIXED("PCLKAM", R9A07G076_CLK_PCLKAM, CLK_SEL_CLK_PLL1, 8, 1),
+> +	DEF_FIXED("PCLKAL", R9A07G076_CLK_PCLKAL, CLK_SEL_CLK_PLL1, 16, 1),
+> +	DEF_FIXED("PCLKH", R9A07G076_CLK_PCLKH, CLK_SEL_CLK_PLL1, 8, 1),
+> +	DEF_FIXED("PCLKM", R9A07G076_CLK_PCLKM, CLK_SEL_CLK_PLL1, 16, 1),
+> +};
+> +
+> +static const struct mssr_mod_clk r9a07g076_mod_clks[] __initconst = {
+> +	DEF_MOD("sci1fck", 9, CLK_SCI1ASYNC),
+
+"pclksci1"
+
+> +};
+
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+> @@ -112,6 +112,25 @@ static const u16 mstpcr_for_rzt2h[] = {
+>  	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
+>  };
+> 
+> +static const u16 mstpcr_for_rzt2n[] = {
+> +	RZT2H_MSTPCR(0, 0x300), /* MSTPCRA */
+> +	RZT2H_MSTPCR(0, 0x304), /* MSTPCRB */
+> +	RZT2H_MSTPCR(0, 0x308), /* MSTPCRC */
+> +	RZT2H_MSTPCR(0, 0x30c), /* MSTPCRD */
+> +	RZT2H_MSTPCR(0, 0x310), /* MSTPCRE */
+> +	0,
+> +	RZT2H_MSTPCR(1, 0x318), /* MSTPCRG */
+> +	RZT2H_MSTPCR(0, 0x31c), /* MSTPCRH */
+> +	RZT2H_MSTPCR(1, 0x320), /* MSTPCRI */
+> +	RZT2H_MSTPCR(0, 0x324), /* MSTPCRJ */
+> +	0,
+> +	RZT2H_MSTPCR(0, 0x32c), /* MSTPCRL */
+> +	RZT2H_MSTPCR(0, 0x330), /* MSTPCRM */
+> +	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
+> +	RZT2H_MSTPCR(0, 0x338), /* MSTPCRO */
+> +	RZT2H_MSTPCR(1, 0x33c), /* MSTPCRP */
+
+MSTPCRP is part of the first bank?
+
+I think this can just be merged with the existing mstpcr_for_rzt2h[].
+
+> +};
+> +
+>  /*
+>   * Standby Control Register offsets (RZ/A)
+>   * Base address is FRQCR register
+> @@ -146,7 +165,7 @@ static const u16 mrcr_for_rzt2h[] = {
+>  	0x250,	/* MRCTLE */
+>  	0x254,	/* Reserved */
+>  	0x258,	/* Reserved */
+> -	0x25C,	/* Reserved */
+> +	0x25C,	/* MRCTLH: RZ/T2N only */
+>  	0x260,	/* MRCTLI */
+
+Oops, (existing) MRCTLI is part of the second register bank.
+So RZT2H_MSTPCR() must be extended for reset registers, and
+cpg_mrcr_set_reset_state() needs to gain register bank handling.
+
+>  	0x264,	/* Reserved */
+>  	0x268,	/* Reserved */
+
+> @@ -1113,7 +1138,7 @@ static int cpg_mssr_suspend_noirq(struct device 
+> *dev)
+> 
+>  		if (priv->reg_layout == CLK_REG_LAYOUT_RZ_A)
+>  			val = readb(priv->pub.base0 + priv->control_regs[reg]);
+> -		else if (priv->reg_layout == CLK_REG_LAYOUT_RZ_T2H)
+> +		else if (cpg_is_rzt_layout(priv->reg_layout))
+
+You missed one (IMO unneeded) conversion in an earlier patch?
+
+>  			val = cpg_rzt2h_mstp_read(priv, priv->control_regs[reg]);
+>  		else
+>  			val = readl(priv->pub.base0 + priv->control_regs[reg]);
+
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.h
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.h
+> @@ -117,6 +117,7 @@ enum clk_reg_layout {
+>  	CLK_REG_LAYOUT_RZ_A,
+>  	CLK_REG_LAYOUT_RCAR_GEN4,
+>  	CLK_REG_LAYOUT_RZ_T2H,
+> +	CLK_REG_LAYOUT_RZ_T2N,
+
+I don't think you need a new layout type.
+
+>  };
+> 
+>      /**
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
