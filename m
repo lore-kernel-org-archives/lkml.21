@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624309;
-	b=vtlA4SNwS0vfYVkMgdNDoZaqbd7VbGgxdFxherM4IqSoc/rJQsK2N058GSgrNq93drtA
-	 1u7+/MVGj3T7Yw7r19s2EsPBFFS3r9Z1ZrazoHZ4GSD7MaDyqofleH7ga+th2f8hoCNNK
-	 RcaGAeIj2o/VPUZJzxaBqBWhU1bcj23HOLyjbEmvi8YVhBkRjUFGkzfP7KCQP3Cyz4hAG
-	 PFLvv9Q66V0Kjed6m93iF0XyPzUxZzmG5/QnFCTFJrEI/PHUBqTjn7cvmI2hVrKvH9TbW
-	 LxuiMoSb5J0CnTw+jC46RsprUtuPzwDj1qWEiARyFfjTU4XT+1dc5Z/UuTWkVL12+zw==
+	t=1797624329;
+	b=qOWQreISDshTqsBmGyFMte6Le9rUYzZrwDXDeqz/9u58G8Ml9De+5qLHhBAJOrideHVR
+	 AC6bSZRk3t+j85G45niL5DxP4S3ZOy1JST2z9Nd61K71IXumNJs0ilmC0sIPWWHawYiy8
+	 ZoN5VdRfoujGsS6I+mvxk/raQSMrm+TdiBGVCiuCGrxS897NXzQ5SM8d3Dtu4GgjdBz29
+	 vaep0nijgRmte6Bn38ItaHsIBJPz5j8WPWCTPkc+mPe3pH+J54225QqJy7sQuW1fXGxCd
+	 PjIF4F9btwSva2b+EY+WwR+XTFXrYOy0t/V+Aed+mNSJvYBamyW1B0k2jQRy8CwpwgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-	b=GTPYK6IcMVWFI33+gYehsMzcJJjYT6jU4HxPeSBKaHZgKCSuW1ddqDUYGvNPmZpCLGgx
-	 L4OdQ9CN+bE2qRYBWnKPkAtVy0gdEbwRpH63mHqfLpTLDzDPnQNHn+OUl5t2qWTrKlyD3
-	 +apScicJyTtIAXJQo/1rTtA0qnsSRDQthz+4dDbLjUOwNtT3Yp8TW3VnytdNsCHKOa+93
-	 BSoeqsTHfugbls2qpbd2MwT9+NJtzK9XBwtgze0lhqbAQlA2kgsszFQHQPVAgxJpUGpT9
-	 ceL1suY91Mn6fJk4qjiyWtG/1ueSfdwprWKPbTFILSyausRu/NljN5q8UK8Pdc4piBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624329;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=THONqnlXLhLzXne9HvATSZ8ALRlyfPhIPJn5b4MaR0o=;
+	b=wclnyrVqfdvcpOzpB+/1jhBqnsYgjJX8PWo1lYZeZVEDltktQboN7CtmU7Ze44SriCjR
+	 ydF3Y9qgSrrDCGSaIQAYTMgdfJ+0FMTQydRLW/1Bcxh9ZW8oMMMUfJkRPsN6R2rWfA5K3
+	 dVHIYAHsdRf3DrweCho2onLgVMa4P0bCjwN8A2LfplV+84O1LYAReukZ772HruySPumA4
+	 R1OzR7Mn86TOE7YJDmp9HdLv1gD/CK3LASUs0iz/YYqZ2Q+18/0qNya7zxoGMfKLTmFnP
+	 w/rcUT/dgLRgXukNKFkPHpma61zNXxiITCXZQKmhdXgJmDvdEsPnXhTex4IsXYssWdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE9NK6at;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0D6606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B0D6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAF606A32D;
+	Fri, 18 Dec 2026 20:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso6765e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:05:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797624307; x=1798229107; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=Lu0FlxIdn2WYOSAe3lxghsDScRYpI0IX9UqadcfcC5aQd03DvI4Pup8wrUuPERJ3q1
-         AVaQi7IrIZV/+ZnsjssPD41Giwyi3ulqcZTU2aiCxOARmMd6u67mMeqNgZENsSF9Gdla
-         9sOK3ALBS9+4xhwxYWO9U1TN/P7eCzirIZ/pg2eFY2/HaL6XmwTp/K6KdQ4JwWc2jHHV
-         o0yLoqfvGWfJHVoMnVqxsRsVQjJq4WKOxd8yRug9YNvzuqu6ODpV+0vbEJRjseQtQ4s3
-         N1JwGuDwKaEEWofcMlidhaBmVpEHXWEAE1V7xTerIzm3JeFZK2jXVFEbiZNlboIH6LBs
-         /pWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624307; x=1798229107;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=2awR8LQBWQR+c8+x9JrTItTwnTBYJJJ5Zv3//8DFOCfnPiDzJoOPovGJ7xXzXSdLnJ
-         7dvoxqGt1Q2oEbfog1pGLCWpowW/2cuBrimMnzgC66mXSadNPIVWla4iN5PXvOR0+rJS
-         DVDMrwh7s9loqQhlzdbYs394RKzl00wMqJ8SY9QUYrJarGIekcvMPdSda9rVNG3kAB9T
-         8cpYO5b0GCdfE44kyI/7Kz3mNu2VrGtYZYk6t9k5AKpatHMhA62wJ25a51eODTzvtMgW
-         HLS+l5J8PwEDR3P5pjUs81wGK6CA2clvJIHa4wBGRxA1l7OfIO/MxfCVtjGxwxf+Isau
-         wj1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFkXRf4YZL43JeDxhrInGmn6LRIsXrbH2bxdPn3olXhSP3/Xgkq7yeSDHbETd8siykVM9GdXH/GVHQ5lV8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnb5kL7Cfb0IApOkJVp6p94/4xfPLDGItc5EwIyrWZKtbb3VGH
-	uUD/XhqTo0RM3e/GX6MmW074ThjqBPYwhmnMKs9VmLt5y33EpAv9vKez4Hoslo7iCA==
-X-Gm-Gg: AZFdTZc68vIuBPjMD0xCKL1uMZZPIwWKYjIvo9AWc/7iNBF6yC3oA5vthUXKinfOLtn
-	3PdlE65GK6wLcD43aZ022uVrmXUiqwUYiBVzCIb1b+ANQ86Ih/iuuoWiGAgX4Rzfr2TjGoRQs6a
-	4zL/S5jqgI1LPHOIW94i4YaNIVnh3ZC8lB4QwZ0o60aCdWhrv01H5y5DC1SPG7ES/xZDdD/+8CZ
-	TJ9IUj9syMay5oB1NIX0Uu8SfOw8bG4HUH542ZJylnI002vpvwq1Q1e5zoI+Ftdb7ggM05f17LI
-	3Uk7EeeF+tz4k4VxFRghkh1PRsjWjdxYtu3It3flcVC1grB8phZ33Q1rstfzJArzHZd33fJDiqF
-	3FqOMxBS1cJCjJOdD3InUIdh0WDx5/cloqBSLEsy5Q1Xl4SNWEFMHSk3EtEHbkmDIZ7s/VacZqd
-	5UcPS8+PXh9rt0JiiEXArwatYyH19xAuwXVtnegQAj6Yt3CnjwMUArG+sPuRp7Q188Q1ysF9bXr
-	+5sa0B0CWqdmLk/WQek8ZGZ4Ze9YNL8Pw3dF9awBNbDm/tRWsEY6SRcKU0ZZGCgZWajEQwAskVm
-	iMnAij6NBA0YzoHBAr0GY4y/z+Vu4jWxx705S+ZWsdgobSp5ff2lYeoqBFLOH2uuqhgQQ+ZS2VR
-	HYw85U1OjpXSIIgr8
-X-Received: by 2002:a05:600c:2e4c:b0:4bd:9327:b06b with SMTP id 5b1f17b1804b1-4bdb01b2f0bmr27095e9.31.1797624306978;
-        Fri, 18 Dec 2026 12:05:06 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm23127891f8f.51.2026.12.18.12.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:05:03 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:04:59 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: jens.glathe@oldschoolsolutions.biz
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/7] arm64: dts: qcom: IdeaCentre Mini 01Q8X10 Hamoa +
- Purwa
-Message-ID: <ayWR681o4p5pCQz3@google.com>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QE9NK6at
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43ED21F000D9;
+	Fri, 18 Dec 2026 20:05:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797624328;
+	bh=THONqnlXLhLzXne9HvATSZ8ALRlyfPhIPJn5b4MaR0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QE9NK6atM8PHuhj2MFd1V74FnrndVN92iOYPVTLzPHk8lZpt1M7VZ6q3CD66h5kO9
+	 +p+4tpGjatswC62P6u4q9k3THbImwyVw8Edcp/9d5opI3R0Gd/WcNbEpGw03iiISpC
+	 xPoe8TPz4kgitGZIYgLz4jV4aJ2mfd+bZF9BCF0pe656Ygo+hhnTZCj9Ko2/rQ28V8
+	 82vkaAyaHjeCaekAtDyK/MDZnE/jBO0bhmzzXySSaWyFbXIt+CFa4A74hPJXDK41Io
+	 lmOxtB9KfwtjkZH5CSLXapk7BPETOIqkmJ9I0gFW5ujixOOFK8r2bqDESV48d8W35j
+	 JjcI8S/pd4f9g==
+Date: Fri, 18 Dec 2026 21:05:22 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
+ AI-found bugs
+Message-ID: <ayWQ7XCQel9z5NpH@devuan>
+References: <20261217135322.3660927-1-kees@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,130 +60,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tqmjqyktdvgzohr6"
 Content-Disposition: inline
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
 
-Hi Jens,
 
-On Wed, Dec 16, 2026 at 12:23:45PM +0100, Jens Glathe via B4 Relay wrote:
-> The IdeaCentre Mini 01Q8X10 (board 91B6) comes with Hamoa (X1E80100) or
-> Purwa (X1P42100 / X1-26-100). Same chassis, different silicon, so Stubble
-> and the DTB loader need distinct compatibles. Split the board into
-> x1-lenovo-ideacentre-mini-01q8x10.dtsi plus thin leaves; both keep
-> lenovo,ideacentre-mini-01q8x10 as fallback (already on the qcom_scm
-> allowlist, no change there):
-> 
->   lenovo,hamoa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1e80100
-> 
->   lenovo,purwa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1p42100
-> 
-> The rest fixes the common DTSI for both boxes:
-> - Hamoa EL2 DTB, like the other Hamoa boards.
-> - One 3.3 V rail (TLMM 18) powers both M.2 slots, so one regulator
->   for pcie6a and pcie3.
-> - DMIC sample rate on lpass_vamacro (no mics, but it provides fsgen).
-> - Drop the unpopulated PTN3222 repeater for usb_mp port 1.
-> 
-> UCM [1] and AudioReach topology [2] are online, too.
-> 
-> Tested on:
-> - IdeaCentre Mini 01Q8X10, Purwa (X1-26-100), 91B6
-> - Hamoa: compile-tested only
-> 
-> [1]: https://github.com/alsa-project/alsa-ucm-conf/pull/843
-> [2]: https://github.com/linux-msm/audioreach-topology/pull/74
-> 
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+--tqmjqyktdvgzohr6
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Willy Tarreau <w@1wt.eu>, Security Officers <security@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] docs: security-bugs: ask for a fix up front for
+ AI-found bugs
+Message-ID: <ayWQ7XCQel9z5NpH@devuan>
+References: <20261217135322.3660927-1-kees@kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <20261217135322.3660927-1-kees@kernel.org>
 
-I booted with EL1 and EL2 dtbs on IdeaCentre Mini 01Q8X10 (Purwa).
-USB, NVME and Ethernet works.
+Hi Kees, Jon,
 
-Tested-by: Mostafa Saleh <smostafa@google.com>
+> Date: 2026-12-18 09:33:07-0800
+> From: Kees Cook <kees@kernel.org>
+>
+[...]
+> I found the line-wrapping hard to read the diff, so here's a trimmed
+> version of "git diff --word-diff":
 
-There is one caveat, I had to add the serial console as I am not using
-a display, just curious how do you connect to uart14, it seems to be
-wired to a bluetooth chip but why is it aliased to serial0?
+You may want to try semantic newlines.  They are great at improving
+diffs in documentation.  Jon, have you ever considered using them?  We
+use them in the man-pages, and they're just great.  It makes the source
+code a bit funny to read at first, but when after some time, it reads
+just fine (IMO).
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index fd21fe72f8dd..17ee74ab71b4 100644
---- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -12,7 +12,7 @@ / {
-        chassis-type = "desktop";
- 
-        aliases {
--               serial0 = &uart14;
-+               serial0 = &uart21;
-        };
- 
-        wcd938x: audio-codec {
-@@ -1061,6 +1061,11 @@ bluetooth {
-        };
- };
- 
-+&uart21 {
-+       compatible = "qcom,geni-debug-uart";
-+       status = "okay";
-+};
-+
- &usb_1_ss0 {
-        dr_mode = "host";
- 
+	$ MANWIDTH=3D64 man man-pages | awk '/Use semantic newlines/,/^$/'
+	   Use semantic newlines
+	     In  the  source  of a manual page, new sentences should be
+	     started on new lines, long sentences should be split  into
+	     lines at clause breaks (commas, semicolons, colons, and so
+	     on),  and  long  clauses  should be split at phrase bound=E2=80=90
+	     aries.  This convention, sometimes known as "semantic new=E2=80=90
+	     lines", makes it easier to  see  the  effect  of  patches,
+	     which  often operate at the level of individual sentences,
+	     clauses, or phrases.
 
-Thanks,
-Mostafa
 
+Have a lovely night!
+Alex
+
+>   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
+>   must treat it as public{+, and send a tested fix for it+}. While you
+>   may have valid reasons to believe it is not{+ public+}, [...]
+>   needless embargo. {+A tool able to find a bug is almost always able
+>   to fix it (see "Send a Fix" below), and the fix is posted publicly
+>   like any other fix (see "Sending a fix").+} This applies [...]
+>=20
+>   If you {+did not use AI to find the issue and+} are unsure whether
+>   [-an issue-]{+it+} qualifies, err on the side of reporting privately:
+>   [...] Reporting ordinary {+or AI-discovered+} bugs to the security
+>   list, however, [...]
+>=20
+>   Responsible use of AI to find {+and fix+} bugs
+>=20
+>   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
+>   [-propose-]{+write+} a fix and test it before reporting the
+>   problem{+: a fix is required, as the procedure in
+>   Documentation/process/coding-assistants.rst describes+}. [...] the
+>   issue is likely not a security bug{+, but still worth fixing+}.
+>   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
+>   [...]
+>=20
+> Built with "make SPHINXDIRS=3Dprocess htmldocs" (Sphinx 9.1.0); the
+> changed text adds no warnings.
+>=20
+> Reviewed-by: Willy Tarreau <w@1wt.eu>
+> Signed-off-by: Kees Cook <kees@kernel.org>
 > ---
-> Changes in v2:
-> - Rebased onto next-20261211
-> - 3: Makefile fix, v1 clobbered the purwa-iot-evk-el2 rule. Delete
->   pmc8380_6_die_temp too. Konrad's R-b dropped (patch changed).
->   Reported by Sashiko [3] and Mostafa [4].
-> - 4: Makefile layout adapted, R-b kept.
-> - 5: rewritten. v1's PMC8380_3 GPIO5 + 2 s delay + always-on was wrong.
->   TLMM 18 gates both slots, same as on the IdeaPad Slim 3 15Q8X10 [5].
->   One regulator, no delay or always-on needed (Konrad [6], Sashiko [7]).
-> - 6: sound-name-prefix hunks dropped, hamoa.dtsi has them now (Konrad
->   [8]). Retitled. Tested-on tag is plain text now (Konrad [6]).
-> - 7: rewritten. The port 1 repeater is not missing, it sits at 0x4b,
->   not 0x4f (Konrad [9], Sashiko [10]).
-> - Acked-by Krzysztof (1), Reviewed-by Konrad (2, 4).
-> - Link to v1: https://lore.kernel.org/r/20260905-x1-ideacentre-mini-prettify-v1-0-9a87882973bb@oldschoolsolutions.biz
-> 
-> [3]: https://patch.msgid.link/20260905094245.0320B1F00A3D@smtp.kernel.org
-> [4]: https://patch.msgid.link/ap_qwdz-3WibXRjq@google.com
-> [5]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
-> [6]: https://patch.msgid.link/6f14d260-b8c2-438f-957c-8a169e19bce7@oss.qualcomm.com
-> [7]: https://patch.msgid.link/20260905093608.2DBF51F00A3D@smtp.kernel.org
-> [8]: https://patch.msgid.link/1db9a798-4935-4fe7-a2a7-a66791e75a6a@oss.qualcomm.com
-> [9]: https://patch.msgid.link/60638819-77e0-4d7e-84d0-00afa430b398@oss.qualcomm.com
-> [10]: https://patch.msgid.link/20260905093945.555901F00A3D@smtp.kernel.org
-> 
-> ---
-> Jens Glathe (7):
->       dt-bindings: arm: qcom: Distinguish IdeaCentre Mini 01Q8X10 SKUs
->       arm64: dts: qcom: Split IdeaCentre Mini into a common DTSI
->       arm64: dts: qcom: Add Purwa IdeaCentre Mini 01Q8X10
->       arm64: dts: qcom: ideacentre-mini: Build the Hamoa EL2 DTB
->       arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail for both M.2 slots
->       arm64: dts: qcom: ideacentre-mini: Set the VA macro DMIC sample rate
->       arm64: dts: qcom: ideacentre-mini: Fix the usb_mp port 1 repeater address
-> 
->  Documentation/devicetree/bindings/arm/qcom.yaml    |   11 +-
->  arch/arm64/boot/dts/qcom/Makefile                  |   10 +
->  .../qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts  | 1190 +-------------------
->  .../qcom/purwa-lenovo-ideacentre-mini-01q8x10.dts  |   45 +
->  .../qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi    | 1180 +++++++++++++++++++
->  5 files changed, 1250 insertions(+), 1186 deletions(-)
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20260905-x1-ideacentre-mini-prettify-a5d349d8954f
-> 
-> Best regards,
-> -- 
-> Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> 
-> 
+> v2:
+> - Only ask those who didn't use AI to report privately when unsure (James
+>   Bottomley)
+> v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
+>=20
+>  Documentation/process/security-bugs.rst | 59 +++++++++++++------------
+>  1 file changed, 31 insertions(+), 28 deletions(-)
+>=20
+> diff --git a/Documentation/process/security-bugs.rst b/Documentation/proc=
+ess/security-bugs.rst
+> index b37d9ed94f6e7..af1951379b2e5 100644
+> --- a/Documentation/process/security-bugs.rst
+> +++ b/Documentation/process/security-bugs.rst
+> @@ -39,25 +39,27 @@ can be easily exploited, representing an imminent thr=
+eat to many users.  Before
+>  reporting, consider whether the issue actually crosses a trust boundary =
+on such
+>  a system.
+> =20
+> -**If you resorted to AI assistance to identify a bug, you must treat it =
+as
+> -public**. While you may have valid reasons to believe it is not, the sec=
+urity
+> -team's experience shows that bugs discovered this way systematically sur=
+face
+> -simultaneously across multiple researchers, often on the same day. Other=
+s are
+> -then likely to be already working on exploiting the same bug, so keeping=
+ it
+> -private would protect nobody, while handling it publicly lets everyone f=
+ix it
+> -quickly without wasting time in a needless embargo. This applies even wh=
+en the
+> -bug falls within the threat model: only the fix and its description are =
+made
+> -public, and reporters following this procedure will never be blamed for =
+it. In
+> -any case, do not publicly share a reproducer, as this could cause uninte=
+nded
+> -harm; just mention that one is available and maintainers might ask for it
+> -privately if they need it, or better, send it upfront in a separate mess=
+age to
+> -maintainers only.
+> -
+> -If you are unsure whether an issue qualifies, err on the side of reporti=
+ng
+> -privately: the security team would rather triage a borderline report tha=
+n miss
+> -a real vulnerability.  Reporting ordinary bugs to the security list, how=
+ever,
+> -does not make them move faster and consumes triage capacity that other r=
+eports
+> -need.
+> +**If you used AI assistance to identify a bug, you must treat it as publ=
+ic,
+> +and send a tested fix for it**. While you may have valid reasons to beli=
+eve it
+> +is not public, the security team's experience shows that bugs discovered=
+ this
+> +way systematically surface simultaneously across multiple researchers, o=
+ften
+> +on the same day. Others are then likely to be already working on exploit=
+ing
+> +the same bug, so keeping it private would protect nobody, while handling=
+ it
+> +publicly lets everyone fix it quickly without wasting time in a needless
+> +embargo. A tool able to find a bug is almost always able to fix it (see =
+"Send
+> +a Fix" below), and the fix is posted publicly like any other fix (see "S=
+ending
+> +a fix"). This applies even when the bug falls within the threat model: o=
+nly
+> +the fix and its description are made public, and reporters following this
+> +procedure will never be blamed for it. In any case, do not publicly shar=
+e a
+> +reproducer, as this could cause unintended harm; just mention that one is
+> +available and maintainers might ask for it privately if they need it, or
+> +better, send it upfront in a separate message to maintainers only.
+> +
+> +If you did not use AI to find the issue and are unsure whether it qualif=
+ies,
+> +err on the side of reporting privately: the security team would rather t=
+riage a
+> +borderline report than miss a real vulnerability.  Reporting ordinary or
+> +AI-discovered bugs to the security list, however, does not make them move
+> +faster and consumes triage capacity that other reports need.
+> =20
+>  Preparing your report
+>  ---------------------
+> @@ -122,8 +124,8 @@ In addition, the following information are highly des=
+irable:
+>      the issue appear. It is useful to share them, as they can be helpful=
+ to
+>      keep end users protected during the time it takes them to apply the =
+fix.
+> =20
+> -Responsible use of AI to find bugs
+> -----------------------------------
+> +Responsible use of AI to find and fix bugs
+> +------------------------------------------
+> =20
+>  A significant fraction of bug reports submitted to the security team are
+>  actually the result of code reviews assisted by AI tools. While this can=
+ be an
+> @@ -161,13 +163,14 @@ handle:
+>      report will be posted to a public list, the reproducer must only be
+>      shared privately with the maintainers.
+> =20
+> -  * **Propose a Fix**: Many AI tools are actually better at writing code=
+ than
+> -    evaluating it. Please ask your tool to propose a fix and **test it**=
+ before
+> -    reporting the problem. If the fix cannot be tested because it relies=
+ on
+> -    rare hardware or almost extinct network protocols, the issue is like=
+ly not
+> -    a security bug. In any case, if a fix is proposed, it must adhere to
+> -    Documentation/process/submitting-patches.rst and include a 'Fixes:' =
+tag
+> -    designating the commit that introduced the bug.
+> +  * **Send a Fix**: Many AI tools are actually better at writing code th=
+an
+> +    evaluating it. Ask your tool to write a fix and **test it** before
+> +    reporting the problem: a fix is required, as the procedure in
+> +    Documentation/process/coding-assistants.rst describes. If the fix ca=
+nnot be
+> +    tested because it relies on rare hardware or almost extinct network
+> +    protocols, the issue is likely not a security bug, but still worth f=
+ixing.
+> +    The fix must adhere to Documentation/process/submitting-patches.rst =
+and
+> +    include a 'Fixes:' tag designating the commit that introduced the bu=
+g.
+> =20
+>  Failure to consider these points exposes your report to the risk of being
+>  ignored.
+>=20
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--tqmjqyktdvgzohr6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmslkfwACgkQ64mZXMKQ
+wqms4A/+NHhUVlUEGlgQ6j7j2m6UH1Od8zPbyp2nnnlRaop/LS8MWPRUd9TBLKTR
+S/kbuKMq8KZJH5B2ptV7LK1FDi4ha5zhHeFD9R1WeEllmv/smUEX9rK7yXhBKS8N
+hihnvQoS/uFH2gDN9xj3U5y3vjuNzFJon8lhbSARJIUMGktlpcIuPGdEBLVky8l/
+Mb1hFbEQqHXf1grLQH3MfgMKdBIXlBUZhRvk87iBdZM1SNu9x8+qLIa6uQ7SMSnX
+MiMxkjeq3RilGcb5WimQ+XNkoKrCiLwTWgHMGb1TCPiVepAwr9N1vv9d27/ZDthZ
+ISyxZXuwoYAE+u/xp3tia27nwl6HtkTtRDrFrBZV5ZOTtp/lxb0y+94Ev0GCf8m0
+phs2w057d1fjBh8/yu47vwlQS81KwOodFYg8vodmcaPhHzI7cuk4c3NwhefGr3gT
+6bT9te6PqOCdARgKVbrfp4rFWlJpc/DxE7zcuzQJq6QBiJngnrTucMmW7RVfxHcY
+9W6zrwGWycwup/g3TC8UcqT+lP3ckf3S8SbpK8m173pNNu7JU/vbu9WgU+gPIzfu
+qxDQY23vD2lsEzxi/hAX2SmJf2BjyYsvHXQybmAFVk2larHYtdNwMpCWpmui+WoM
+k4bJIlu1mvSJUClbgmlEtp5XnAbiGTt58TEiyPDrIobOMv87+Rc=
+=4lJH
+-----END PGP SIGNATURE-----
+
+--tqmjqyktdvgzohr6--
