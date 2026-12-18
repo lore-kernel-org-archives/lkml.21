@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576744;
-	b=F09GuHwsn9J7QWIpdWm8JzKW9wQDH+VELrBzBhOJ/rqsKGVb60Zh/kFu5903oE8IckJI
-	 ab4GctH5FNWXUVFrG9fw3fOYRJpNN8thP8X3WP25M4TXdmUkMjVhIcsTgwJG678ZJaDFq
-	 cG42xKHgASA8APztm3Wdk+Gg4FBrkUGWi7rUW32JIKCIPHDRtBqezOHwpzHJ8mOucVmGO
-	 bV1sMArVFDJkptS0/dNh+6y5aokMhbcVpZObLdnjlwoZXMpmAQ7+2+MfQ0F5TQdwKaOKY
-	 bxNBJm3m4WHFpa8opXXJrM0/xzWgSRXV6APvTmKTqajEYmSd7HJQvdPlQ+cgIVQOIYg==
+	t=1797576746;
+	b=Jei6PpYUsElTfVldN0E6yMf3ARqCmwByi+5a7+Yp43j5HBQzDLm+50c5nwqbjwvU1iIZ
+	 IaPjFBQae1Z9k87hStsI9P/6TpX9Wj/r77lKvdrH9WcKMokJ7Sx1x8A/w2xFjh+SJRjZu
+	 G2+rRNtko2I0KhRj3qvN+bcEkW8va7iX6jqMAxI0efv/rwvB03+ZhC1Rm74gagyJTDCDG
+	 LQKcqGLXjttWS4huJ0Cr9YryetNAMSAqNcXsUs2q8/O4zv6ZArVlLeSfC47TSUSFbmcyU
+	 7+LitZXNo6JIEl98JU77h0YU8Dju4g6KjhGxzKNRTgvTxMoixQxSriotf5/NI0rID7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
-	b=L9jBsrzT3V2RJAdtWAavjH1ETTvYoYoQilD3+/gIo16MBI2wr4Y1r1Zx9WJE8NilgQ8t
-	 w7Qs7JuJ+o6fQaGQQIKePFYXJbIJCk88STjfi1xG3xg65KJlEYXK/hgK0S0Oh5cq2ohEV
-	 pBnyQoI30JQC+Qa0dgcJ7QPzeJxGjUoOxmpqcOQAkojoEbgdfQ2d1mtLzeD5aGWSJxX7P
-	 AHUxNtiX3qxQlW2I9UGp747TYFg+IlQbDOEHR2SKD1ulEWX00P5zh0hrIvB9rpOhS9oT3
-	 EN87MQ6lM3iF7YAZX5eIlgHFZEODsYNBStEURd2CsG5jXuEchQi2BhRl4rsUk6/d1xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576746;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Fqr51GGCpHBRzT856YwdOvKyRKBjVp08F0YtMaSNdnM=;
+	b=rdnYodt2WAqp8zO2k0L9XBsI2Hk/boC7Y1skQ8nS7GjsucfW2QIZnSSZC5DXToOlb2fM
+	 kVuol9qVWpnMapjw0HCwfpgsFwqmv3mTtW4JyVl2ApzY6BG/uDNqmIBWhRJ3xt/evgYY4
+	 5p0yMHbHr7UYM/iX/m610/YOg9EmN9mhaTOZCc6SvFLjtOLI6NILb1CHMt/bK337t8RHF
+	 VFEhJiCoDI8ZXe7AeLMPTHM4GNFvGJunWbPL4y/ufN1Dav4uxHl/8gfAGOmAL8D+J3Fr2
+	 1lcHHhao3VHEA92oSFg16T2trsQ1UJzeVFNytOB7JBSpIYGrXngBqBjhLPO9JFYSGsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxmOC8LU;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFaZT4rE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF4A606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBF4A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2266606A33A
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MxmOC8LU
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8f0bb67c65eso1289286b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:52:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576743; x=1798181543; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
-        b=MxmOC8LUMy7ILWHS/TMzDK+TzV7YpTjHAKC4gIj4LtcZJkClysz9rWu3k6aXUIToMh
-         /keDLMeZZRAoxIDKpb5t4xeKGK2OLQxGz/s6hq5B0bbmLtPm5UmOYCKKKLsE2xaQm4Ez
-         QOA+6E5hnuJlcDNBNbABMzYG4D1V27/rEv/uW79HkU7NX6yqwCziW+dDex77yh4cWgQ+
-         NLLMlg/iLYZwpd/3kBcqPjhqX7zvPBGMxDKZd1ronHgqTv43jaUHhYK0+8F6eXOzebTM
-         jovX9DOX0dc4kyI2Rbzy/v/wr3JmfCQSEXaxu1677xx/mgNBpE+mimXhfsHM8K7Vn2Fg
-         NXCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576743; x=1798181543;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3kCtyNDnBrNg0HSADfcXpSmaJ/u5ZOzs/hooWwHLbqg=;
-        b=DRkJAQaX+F/M20yM6M+EFzxe6vWNsQMNRRscM6zO5mFcb3USc3KDMeCd9xuSNCsr+v
-         yz6Z+58IT7Ff+Gwg4FgDu30WkJL5JNkb9yeV0l1r1vKgtrC3HB0zn0k5m9UGXu4GAlCw
-         RznLibu1gXr05mKsWYIbqi9VkyLvF1OqXuE0TDhCDKARwFdNBEOMBOcM8q0VQzCj2OE+
-         cEx/SGRdCfAOsBdY4k9PsJFT0gfSrhvAeX2nMG2r/Luj7p3ihoX81CQA/gikJNZp6EmT
-         wDKQKn3QqPx7K88nb70ZJFQZNoDDoE3JF4aNuRbAujtjVPXD+y0/chKKq8a2cQj5uOz7
-         fGEw==
-X-Forwarded-Encrypted: i=1; AL+hErFyBnQfK8T4tzuxTn2pW5TGWTR4P6ZB3j+V97iR83eod6S8lwegoMnSYMo1hTcymPEqOzBEKJkJCz8hetc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkA2zDRvEd1pXVvRsm7sBMbYUwX3OBb5VdUswS54NbTJLRSzW9
-	A+orvmDfuTQzFyvEEeqF72Egd7wjcnb4C4uV02+YogM6ypBW9raITdPS
-X-Gm-Gg: AZFdTZcI7GxqWDa27L7YHUuOmLhFftwYn3bhui7VkBe2726waJJq8PHpkhZlDNI/ZX1
-	Y92jvQDctKrtrFiYOEKyQKTIvWvE0wizIwbMblLa2/HIbppYdeBhHinNM3Qob5KHdBKLgpQWyu8
-	UjnWrkERkXIFumSbyQCygn5bzRUFGFPKo76zZLWnMbzlTnViK6XULvy4DtF1oeS2dDZBydY8bV3
-	GHKj2qteyMU2tRrd6oPDFw6IzqBkTb7rHDzduZcUAr5Oih4PWkrqwtKzNza8TnrHjKrUT8SZzhO
-	fdtdOxtaeqDHRLV6Uj/qlNAh22KRDi8oG8b45NJeQ02FsbH9Q0lF9l4efiZsPOnw+SacKkFRRfs
-	B7Bs/eOdaPYT3csFhIkS+hFxhn0F++AA/ymvJWlCodvnrFoDWLBAvJXEmzk228v2eYGiaZaZoE8
-	dr6GnD1Ai0biVcMd5dzYCWmlRlGGfYIs+5lGB3hcMmAsvtbjrqcrzHPYugSdeCxJzVquEw+Cu0a
-	V+SD+STU0FbabI7+mnHdD0uzM03iaK0QkvvjxU46W8j51nryTY9Pr1SNEdfnMPOjfuIV95RSXi4
-	1DVm2fRpsY130WsfBuEEyT1poxaaHa96rVC5zwLQyKsz6EoCVVazfJcPtyCOy/A+pp0Ew9N04a6
-	NjrZFvoR3Jr79JzleoZbOlnoAHYk2Sl5iqGuScRbo+v1JiJ2j/HM=
-X-Received: by 2002:a17:90b:4a49:b0:3b8:90a5:9005 with SMTP id 98e67ed59e1d1-3b9701cd626mr3793998a91.15.1797576743026;
-        Thu, 17 Dec 2026 22:52:23 -0800 (PST)
-Received: from localhost.localdomain ([2409:40f0:102e:8543:af9b:e65e:5f52:824c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c514764sm1275137a91.3.2026.12.17.22.52.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:52:22 -0800 (PST)
-From: Torra Sowmya <sowmyatorra@gmail.com>
-To: kuba@kernel.org,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: kvalo@kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mt7601u: remove unused trace events
-Date: Fri, 18 Dec 2026 12:21:56 +0530
-Message-ID: <20261218065156.5637-1-sowmyatorra@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFaZT4rE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87DCF1F000E7
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:52:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797576745;
+	bh=Fqr51GGCpHBRzT856YwdOvKyRKBjVp08F0YtMaSNdnM=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=ZFaZT4rEGHCM2eo/FC1oTf31LxCUfG6vEW4ZD+0lpzgPenUXNso3CgUV9H5kF94I5
+	 N+aKBGGIh7Jr9eqfn8NfwFxsdnxfQc+zmdZE7tquJJGcoMMRHESSfLz4ERylcTIGu3
+	 X+K9fUB63zCdYqhFrOSroCeGvI7zaW6HY99X//qfIrdz016fWjjLps5942zqiBHRtq
+	 D0dyVJjgzGk3vzn5+HHuJ7XcmMMd5+bL0ULwGHn87h+zqWXLyt9gH9Ay2WQr2omxGh
+	 CpYHPYPmF2EUax3xCETFpK5z/SWZq4cIoJLfFCVpvo731aGQVfx3zg8cHA6Qi2wKZQ
+	 kTsfqyx6z/h7w==
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3bc7a073c26so8437901fa.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:52:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEpgoV1DPzRBkC/W13ls7gSnuuLe63qZW9awHKNjV7YALd9xzm8MmojZ1prki6aUA3bg+g1Vk5x6e5qoEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMJBkg6VM06/svk0vm7ayaQQiKbWBWscqcXMbCmPP5b/XARNx/
+	KEDDZYoZ+4n3o+OnuuCysqar4V0XqFz8Zt6eTlIDEdnzf7gWzlWAafVUO727tugnIjBbLqO6tFw
+	V8/u6G9BwYTxeCBsp/D0cfQbFPulZoP8=
+X-Received: by 2002:a05:651c:1581:b0:3b0:4272:9201 with SMTP id
+ 38308e7fff4ca-3bba5500b77mr10222041fa.7.1797576743938; Thu, 17 Dec 2026
+ 22:52:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,69 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213013127.3204917-1-alastair@d-silva.org>
+ <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
+In-Reply-To: <20261218-thundering-automatic-sheep-e2ae79@quoll>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 18 Dec 2026 14:52:11 +0800
+X-Gmail-Original-Message-ID: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+X-Gm-Features: Aa3M54o12KSmKOz5xawVQYhlf2C9ikptt7TNNHWMNzuKa7EjJqmSpy8nRmixYBM
+Message-ID: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: "Alastair D'Silva" <alastair@d-silva.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit c869f77d6abb ("add mt7601u driver") introduced the ee_read
-and mt_tx_status trace events, but no callers were added for them.
-Remove both events.
+On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+>
+>
+> On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
+> > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> > controllers.
+> >
+> > The A733 EHCI controller requires five clocks (USB subsystem AHB,
+> > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MBUS
+> > DMA) and two resets. The OHCI controller requires four clocks and one
+> > reset.
+> >
+> > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > ---
+> >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++++++
+> >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++++
+> >  2 files changed, 149 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun=
+60i-a733-ehci.yaml
+> >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun=
+60i-a733-ohci.yaml
+> >
+>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-With the tested x86-64 configuration and CONFIG_MT7601U=m, size
-reports a reduction of 3588 bytes in trace.o: 2228 bytes in text
-and 1360 bytes in data.
+Rob was saying that the MSI-lite clock probably should be an interconnect
+or power domain provider. I would agree. The clock does not feed this
+peripheral directly.
 
-Fixes: c869f77d6abb ("add mt7601u driver")
-Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
----
- drivers/net/wireless/mediatek/mt7601u/trace.h | 29 -------------------
- 1 file changed, 29 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt7601u/trace.h b/drivers/net/wireless/mediatek/mt7601u/trace.h
-index 07696b672161..615f300efc1f 100644
---- a/drivers/net/wireless/mediatek/mt7601u/trace.h
-+++ b/drivers/net/wireless/mediatek/mt7601u/trace.h
-@@ -123,20 +123,6 @@ TRACE_EVENT(mt_vend_req,
- 		  !!__entry->buf, __entry->buflen)
- );
- 
--TRACE_EVENT(ee_read,
--	TP_PROTO(struct mt7601u_dev *dev, int offset, u16 val),
--	TP_ARGS(dev, offset, val),
--	TP_STRUCT__entry(
--		DEV_ENTRY
--		__field(int, o) __field(u16, v)
--	),
--	TP_fast_assign(
--		DEV_ASSIGN;
--		__entry->o = offset;
--		__entry->v = val;
--	),
--	TP_printk(DEV_PR_FMT "%04x=%04x", DEV_PR_ARG, __entry->o, __entry->v)
--);
- 
- DECLARE_EVENT_CLASS(dev_rf_reg_evt,
- 	TP_PROTO(struct mt7601u_dev *dev, u8 bank, u8 reg, u8 val),
-@@ -327,21 +313,6 @@ TRACE_EVENT(mt_tx_status_cleaned,
- 	TP_printk(DEV_PR_FMT "%d", DEV_PR_ARG, __entry->cleaned)
- );
- 
--TRACE_EVENT(mt_tx_status,
--	TP_PROTO(struct mt7601u_dev *dev, u32 stat1, u32 stat2),
--	TP_ARGS(dev, stat1, stat2),
--	TP_STRUCT__entry(
--		DEV_ENTRY
--		__field(u32, stat1)	__field(u32, stat2)
--	),
--	TP_fast_assign(
--		DEV_ASSIGN;
--		__entry->stat1 = stat1;
--		__entry->stat2 = stat2;
--	),
--	TP_printk(DEV_PR_FMT "%08x %08x",
--		  DEV_PR_ARG, __entry->stat1, __entry->stat2)
--);
- 
- TRACE_EVENT(mt_rx_dma_aggr,
- 	TP_PROTO(struct mt7601u_dev *dev, int cnt, bool paged),
--- 
-2.47.3
-
+ChenYu
