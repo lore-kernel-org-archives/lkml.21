@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614882;
-	b=v8NlLv1TGYa0/kb12g/Si/yfZeM2TrwaQ85982bM1zpKPWEet3gN+xW+Max1XnAHEpXv
-	 XcNYApBgtJcHf/9fzEqYA8IJiXnh3/MEYvUoELHYeyF+8XoZLANxpldSJP7VG8tTZFiDw
-	 r+Iqy5hewO7p+m+y1xMLWrJ7K+/fUsE784JsfdGJXWx3nTbaG8a/hajfpOgN+u3dh+JNT
-	 P1Ijew7tI4/YD+b6dtDyTQvA/jV8KJoTFxWBmfWRPtq39o1cAacQHW/X4tB6aJkk304V1
-	 uWt8ekJabTZASA09yQY9NA1Yj4msnCmML/ApPuq3ZFV50r1V7UCKNFB0aWfGQgc0Jcw==
+	t=1797614898;
+	b=wlkOVA/Sbm1V0YxGSCieXZqTFRLJ/ApnowEH5oTY1XerMV+hR1KfoH3ncKB7vbuEuCia
+	 6/QgNwCATT2yLZJORxlX3UqRcnJMzRgt569pycCgy76yCiIV7775F6MGrXSEGU1mJLE5g
+	 zbbzDxiEpTaeR+l8J57TLUibRHQuR+ZQ6EoKfdwXXkEvIgZbWSoNzGuCjcy47aJZXd7Ac
+	 9d6jyuch2OsaWQG06NrgBe9JLSorOyS5LfcK0z7N4JwS4o4if1oOiO3ZlpZb8Kr0znn+g
+	 YXN3K4g47lqMaRfMAWu3Ij/0jyAJ0wG43WzHABNOrQRBNqypIxGIGGhKeg3E8FQIk8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614882;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=3p9+uIpsH7TXY5Lh+wWhkzOCCNDq2TAZJV949ZQS+0s=;
-	b=nxQcHiurNNhtApEjeNDZMBcLlauqVjFVgHSq6pCY55WTnM2p8jzDhx8G6U9Ncizi0Gi9
-	 yShg3J+CLbNqv2rovPY9umJDBF1AGyBrMMB8JNIEDnHt5mRLoMuiikhQXz8HJPfQrlqLC
-	 Jnw2UqfYaVC/mKfgBWwWcqNqNBjBihyNDXrizEmpZ2CltxeinSDMc3Cfv+68Oj8s1m5/B
-	 hm0FTjQalu6G1m6CjUeBH5929cwG9zh+UCsQRKo7Gcz4yu5BWJHwb2nB1GHRjiw3LEu2C
-	 +0sx6r9y9y/wHP2W0kw8WyZyLQq97XEBVlpZf+5PHHbUC6hmgr8MZfIWlvw6LvH9SuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614898;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=fmjsgYmG1kxVt1OhdXW6cfJLDIJyeeV1CBrAckIunzA=;
+	b=rl6pTLAGPc5LyfjS/Jpvip2oNGK8BkzUeuWSt9YR86tF10JwDQXPr6llmXMYb5jAWKjL
+	 6e2vC7O7SFjzf5z/phm48bSuVVC83D88bNaiD+Kq+GS9Yd2roIkCLnM7vYzSzOM4p5mfs
+	 jb4qSSx576lvGqpkelRk01sJ1TYaBwVGh2NSXnoDpPIKqc8EXk6vGzWStqIxyA9Wdt5e9
+	 XbV+2GJfc5CkiHyzpuXDKGdkMCgI9m93tWxK8xj3cysCAzUR8mC4nw/62Q6Whi7QebD1+
+	 NMDX151LYcBBIDnNAXHOINGyclDkLp+kzAj344T4+Ip97pz/OPa5ZOJPjacky6WYsBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b="XK3/1p+f";
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yf+6+rrp;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4F4606A32D;
-	Fri, 18 Dec 2026 17:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4F4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6C7606A32D;
+	Fri, 18 Dec 2026 17:28:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6C7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=XK3/1p+f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797614858;
-	bh=3p9+uIpsH7TXY5Lh+wWhkzOCCNDq2TAZJV949ZQS+0s=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=XK3/1p+fTY3j8IenoIZau/BXh+zKn1pjISxQjJghEhZVnUzbGIVR9kKsKqSzPsYWz
-	 9R39OJRy3rsv3nUrmySX/nXJxdl1Y9f9Gy7Rtj+7dNxyxQMh5Rh+8W07/cR+t5Mfuh
-	 KFBCc9knERyY0Wd6YC7mZZOSY+Q2xTgi1jC5kTgk=
-X-QQ-mid: zesmtpgz6t1797614856t7eb637fc
-X-QQ-Originating-IP: dsp81w+wTgw5FcRWxeSzJbWQa390r5MX2tHEm25ocRA=
-Received: from smtpclient.apple ( [202.120.234.212])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 01:27:35 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14817824589947836703
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yf+6+rrp
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D27A74E41A2F;
+	Fri, 18 Dec 2026 17:28:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EEEE6044E;
+	Fri, 18 Dec 2026 17:28:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 72626103C1006;
+	Fri, 18 Dec 2026 18:27:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797614884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=fmjsgYmG1kxVt1OhdXW6cfJLDIJyeeV1CBrAckIunzA=;
+	b=yf+6+rrpJGvmcww1ZWTcGh4//Ex5YttLNZ4be3aaWklcjsEndoHLsye3IgWhCuRD004TLQ
+	0AA2Odi4bkXx6ulGmGjMRuZ6Ta1km/sKwFPWQWyiK3ZJ5O5lj0QzuxbZFJx3zsBlKZ6tTd
+	3XhaGM1EVzu5pLZAD++WuzTItu3riRFkR6upTiyXeAJSwFol22v+exjQ8qTH+rT/i77ppS
+	PvS3RJ0WWOZ6saQ8bRSSrgIulz5y09iRhXANDTNmyPT9RLDP21i0G+bzA5qD8+2mAXyUDX
+	/aZ0eeGdbOz33US9yWWogeBTnRsOaY4/gTz+nV2MD8xCGzVbJt7VbIsIdSAweg==
+Message-ID: <5ef0c3d0-fdef-4923-b6d3-1a099ff432c4@bootlin.com>
+Date: Fri, 18 Dec 2026 18:27:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,142 +61,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] nilfs2: slab-use-after-free of nilfs_root in nilfs_permission()
-Message-Id: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 01:27:24 +0800
-Cc: linux-nilfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: ObFHHlrAm440RaWcN0bgG3lUSnXzxWvgU0RvhjEAm0KUEM5OUV5fHUyM
-	2bnIX+/PDYmj8VX7wTr/QmN2ZKcQBS9MjlDJfp8JvOdoxoOPFpT6kcCVg+XyAXSLWnmrbzF
-	EhUwaZGUAQNcC3SIaAp206zRKOBRATirVHLfyJtSWyHb7tcjY7yxGFH2bA/lqDptC/SmddR
-	ApCIcGdjt2X2UJrmnc9ESf6yojki00r7UE8F4ch+EPdPjpTm1KE7e/8wOsfDTYGrXkFLrQd
-	Izz1RTJBZLA2CXDEcZkzjsQ2EgAwX5tL7uXlyQMliyRPk95/Pt9GnZk5BqDDExHtZqwShUN
-	vSNjkVG4m3sGKfq1aedZK2vLvNlLeVvzhbyz0eBQzeFc+czoxIxks7WGgt6awFocjATEDBJ
-	j32G1abWAGoUbjYcN/8SyAzzLAZQ10WbH0SQdmh0GRa8Lv6GCS7Cy1aV4k1n5qDOB3U7dSp
-	WXP4evTk0EyEd/+FePiSUKTfUY+BVffRCUtcG/h0kufZGHWtlogSRneuj/kjWFCGjqEDsHR
-	2YI3jRK0aAX+UUNCPHwWO4/WLvg+xToa6aXC+ow3mOaOfnG0I1rw9iM2Zd1Wbv8teG2T/Bh
-	FmM8+DjOpjfuxq7wBrDLLM1+99OvcNAyum//jmMWGKFq5nrQrTHHmKmXvBUO98UlIZg+VDC
-	GFhu5XEZn8WAQ6TaI6zwi5hnbHq09fCiSmpvdkBkHsBrHajt6YmQgH1pdGu+Eg0qUKWqhHu
-	E8ujCHtzMJ9qtE3fy5cxeTBbAM24DDofgYJ/8V7FHSoMfehiPpuzSzONlGaAY6qvofJA0TT
-	ZhnjgTxuXtkcG//JGZYLklaBkhKLGZnyf0kAlJymFf/4lTMma7l+ooytuKCmUyR1VW5Iu9H
-	L/TqYPrWbYCRyNnLgXjfncj/+w4wzUM2nIifFxC1Uce7kJNTxokJEwxetj+EYq4pCmqfurS
-	hOWxLPn6d06rdVxQb59R+TrvhHEgHOlRlgeOJunHZk6ViWg38Qvoa8mzvjzyIt+nAvlwJXk
-	nDIOxOO9AJg34fy7i/DmehmLOUPj8=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two CRTCs
+To: Oarora Etimis <oaroraetimis@gmail.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
+ Harry Wentland <harry.wentland@amd.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>
+References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Ryusuke and Viacheslav,
 
-I hit a slab-use-after-free of struct nilfs_root in nilfs_permission()
-on next-20261217 (4ec6bc80cce1).
 
-In the reproducer, a nilfs_root allocated via =
-nilfs_find_or_create_root()
-on mount gets freed when drop_caches triggers inode eviction
-(nilfs_evict_inode -> nilfs_clear_inode -> nilfs_put_root at
-fs/nilfs2/the_nilfs.c:951). A subsequent linkat() call still reaches
-nilfs_permission() (fs/nilfs2/inode.c:926) on an inode holding that
-dangling i_root pointer and performs an 8-byte read of root->cno from
-the freed 192-byte object.
+Le 18/12/2026 à 14:26, Oarora Etimis a écrit :
+> Hold vkms_output->lock across event handling and the composer_state
+> update in vkms_crtc_atomic_flush(), drop the now empty
+> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
+> lock.  With two CRTCs in one commit this avoids the old begin/flush
+> split re-enabling interrupts while the second output lock was held and
+> deadlocking the vblank hrtimer.
+> 
+> Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
+> Cc: stable@vger.kernel.org # v6.19+
+> Reported-by: Joel Winarske <joel.winarske@gmail.com>
+> Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
+> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_permission/=
-repro.c
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
+> ---
+> Joel's configfs two-CRTC reproducer triggers lockdep on
+> vkms_output->lock, or a CPU stall in the vblank hrtimer without lockdep.
+> 
+> Stable backport note: v6.19 uses struct drm_atomic_state * in
+> atomic_flush(), so context adaptation is needed there.
+> ---
+> Changes in v2:
+> - Also hold vkms_output->lock across event handling in atomic_flush(),
+>    keeping event_lock under it.
+> - Link to v1: https://patch.msgid.link/20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com
+> ---
+>   drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++--------------
+>   1 file changed, 2 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+> index ab8ef23d93c4..42c278760f4b 100644
+> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
+> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+> @@ -159,23 +159,13 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+>   	return 0;
+>   }
+>   
+> -static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
+> +static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+>   				   struct drm_atomic_commit *state)
+> -	__acquires(&vkms_output->lock)
+>   {
+>   	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+>   
+> -	/* This lock is held across the atomic commit to block vblank timer
+> -	 * from scheduling vkms_composer_worker until the composer is updated
+> -	 */
+> +	/* Keep event handling and composer_state update atomic for vblank. */
+>   	spin_lock_irq(&vkms_output->lock);
+> -}
+> -
+> -static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+> -				   struct drm_atomic_commit *state)
+> -	__releases(&vkms_output->lock)
+> -{
+> -	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+>   
+>   	if (crtc->state->event) {
+>   		spin_lock(&crtc->dev->event_lock);
+> @@ -191,13 +181,11 @@ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+>   	}
+>   
+>   	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
+> -
+>   	spin_unlock_irq(&vkms_output->lock);
+>   }
+>   
+>   static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
+>   	.atomic_check	= vkms_crtc_atomic_check,
+> -	.atomic_begin	= vkms_crtc_atomic_begin,
+>   	.atomic_flush	= vkms_crtc_atomic_flush,
+>   	.atomic_enable	= drm_crtc_vblank_atomic_enable,
+>   	.atomic_disable	= drm_crtc_vblank_atomic_disable,
+> 
+> ---
+> base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+> change-id: 20261218-vkms-lock-scope-77f74f231121
+> 
+> Best regards,
+> --
+> Oarora Etimis <oaroraetimis@gmail.com>
+> 
 
-KASAN report:
-
-BUG: KASAN: slab-use-after-free in nilfs_permission =
-(fs/nilfs2/inode.c:926)
-Read of size 8 at addr ffff88800ffa3100 by task poc/247
-
-CPU: 0 UID: 0 PID: 247 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_address_description.constprop.0 (mm/kasan/report.c:378)
-print_report (mm/kasan/report.c:482)
-kasan_report (mm/kasan/report.c:595)
-__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
-nilfs_permission (fs/nilfs2/inode.c:926)
-inode_permission (fs/namei.c:583 fs/namei.c:654)
-may_linkat (fs/namei.c:1347 fs/namei.c:1387)
-filename_linkat (fs/namei.c:6107)
-__x64_sys_linkat (fs/namei.c:6139 fs/namei.c:6134 fs/namei.c:6134)
-</TASK>
-
-Allocated by task 247:
- __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
- __kmalloc_cache_noprof (include/linux/kasan.h:268 mm/slub.c:5750)
- nilfs_find_or_create_root (include/linux/slab.h:984 (discriminator 2) =
-include/linux/slab.h:1305 (discriminator 2) fs/nilfs2/the_nilfs.c:886 =
-(discriminator 2))
- nilfs_attach_checkpoint (fs/nilfs2/super.c:560)
- nilfs_get_tree (fs/nilfs2/super.c:975 fs/nilfs2/super.c:1269)
- vfs_get_tree (fs/super.c:2171)
- fc_mount (fs/namespace.c:1295)
- do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
- path_mount (fs/namespace.c:4508)
- __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
-fs/namespace.c:4725 fs/namespace.c:4725)
-
-Freed by task 247:
- __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
- kfree (include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704 =
-mm/slub.c:7014)
- nilfs_put_root (fs/nilfs2/the_nilfs.c:951)
- nilfs_clear_inode (fs/nilfs2/inode.c:829)
- nilfs_evict_inode (fs/nilfs2/inode.c:843)
- evict (fs/inode.c:832)
- prune_icache_sb (fs/inode.c:874 fs/inode.c:1035)
- super_cache_scan (fs/super.c:312)
- do_shrink_slab (mm/shrinker.c:452 (discriminator 12))
- shrink_slab_memcg (mm/shrinker.c:569)
- shrink_slab (mm/shrinker.c:647)
- drop_slab (mm/vmscan.c:374 mm/vmscan.c:392)
- drop_caches_sysctl_handler (fs/drop_caches.c:68 fs/drop_caches.c:51)
- proc_sys_call_handler (fs/proc/proc_sysctl.c:717)
- proc_sys_write (fs/proc/proc_sysctl.c:743)
- vfs_write (fs/read_write.c:580 fs/read_write.c:672)
- ksys_write (fs/read_write.c:724)
- __x64_sys_write (fs/read_write.c:735 fs/read_write.c:732 =
-fs/read_write.c:732)
-
-The buggy address belongs to the object at ffff88800ffa3100
-which belongs to the cache kmalloc-part-01-192 of size 192
-The buggy address is located 0 bytes inside of
-freed 192-byte region [ffff88800ffa3100, ffff88800ffa31c0)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 =
-pfn:0xffa3
-
-Memory state around the buggy address:
- ffff88800ffa3000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
- ffff88800ffa3080: 00 00 00 00 00 fc fc fc fc fc fc fc fc fc fc fc
->ffff88800ffa3100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff88800ffa3180: fb fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
- ffff88800ffa3200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-
-Note: this was found using automated testing with LLM assistance=20
-and manually verified on next-20261217.
-
-Regards,
-Kun Hu=
