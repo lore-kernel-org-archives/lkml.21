@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615187;
-	b=wiOYu6Nfkl7WdFCGxSJqEnaBxbD21TtjMkoaKQww8rruF1YvGMV8vVxfCAYgpEvFMCFp
-	 E5MUa3GMwtH6lYBhu7Ain2nWoEP/LtWFNJ0XoxNJL6g8JBgq5LzlELSFUn7Wc2dY+wppp
-	 pIR1iPoU2r0nkn66ecuey28Pr0qtm8tkcm30Y7niZ2vXiJpEVqPRKLoo+OI5hjuX8b0A8
-	 N0Q3GtqjpTxYyiZGxdEC2uRSJ+L0qbyCcsd/GtAoWNwyeysMi1KzCV5fyBfNWpGORExju
-	 1h9kVVRM7acoc9tNcAskLlBVQcSlA7B6i0uhLjHb3et3hKnbbutOXO28vTy0YuOSiag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
-	b=eAEhMl4Rg1HLVu8HszZGCuMsMN4cd0WmbemakIeKnVkE0JY0dQFAKxRBJ0DDk0bHcAbx
-	 7G6tdtX4EFZufO1duRjcY3c3PU/oGjeN87IPFzY601Klw2ZWI24VzGDcNnDpAR9+UU/4r
-	 JdhxCUCv5ujDA/o986Wj9EuPr1aEc8FBSRmzqhWRdm+JrxZ7Y29Apo8/ObD1YFmDmRS6g
-	 C9yWH4ygufyL3N08wu1bLsjWzDPw7cZs0YaSmy2KgFLVXXMYXDJfqhOvc6fwC1XdOVxr+
-	 YaDgANQt99Vo+XVjULNhPl8YBCdUcXGuzhImyXIk3jwBwZIAWL4WG73oL+lo9bG1/UQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797615227;
+	b=vhsUMkfB8WgdKQhqKAKSg4pDdutiTJqjRp50+08oUqBxMjV4MsbQdrKmcC+9fMtlPd7T
+	 CmAFnrJO4ZNKa41UcNxfjnahniZCxo1eJy3+dn9WivH/h+smPuX6bt/VlmsD/1vsx9EAB
+	 CaI60p1OBdbef2bV5lXPzDFfTMcKiAfVQSwpyVXsVCToDiAJv91RUUZH/0DF5QeyFS5Rh
+	 fFzt7BWGVbAyOlbA5BJ1rLzlW6XHxCDisKoB73b2aVrBX4s/mwXXzK23VBP62gPuUgsOv
+	 XrmHwacbt3PEaxNE/uoWSbWlpLH1DicvbvfnQ32PzA29Efu9PeY/2D1p8Ro7BGcXUGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=GLF6Y9RlT79x4XCHBTLDXPuGS5M2cgNNX/qQ0NE3F3A=;
+	b=G7jGShpg/zd3Ipb6Tu2bRoGL0tHWwFdcK0KvyzPeKMJrGnyDvT/6MKH2nCnPRt5042aS
+	 QPyOvjr3yLGzraXm5+ZD2ddi1iGfjcMvcDuhEYbxntedCWRI8uDEA6vBMFgu0ZZOWFDxj
+	 HB8kpCZxkSKbTNjor1BL+jy93LkoyVeLEFY03YndImC3+8SZLZvj7ViOh2K28XaxZAOMF
+	 FRQnoTJ0CCIGYOY71BZsas5OMEJ3gStdA6bogK22R4FRIYW3Aa7G/xDdSVBpuOYm2IgBj
+	 bJwN42rUry86PBM9vhFJRKOVfBCWf6h+4bPyefHHa1+XnXfW9rxxXc1BXobKDnuGlzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pfUFtYOo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD4B606A32D;
-	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3AA606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3AA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BB51F000DA;
-	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615187;
-	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
-	h=Date:From:To:Cc:Subject;
-	b=SSugPrRT1MGZVs7eD43DslCFlC+zazDNhXctXvUFi/HXAVfYUq0Al6NNKarIYMDkY
-	 yoguzT3xkgxF6vsFloqMJQG1StkUhThMcvJ1CM7cnsnAX8QlOrIR5oW3/H5UVM3jol
-	 r6mf8BC3u84lgn1RZxd1jt4l5TP1zrONmL4gFrKurFdX3Y8Tgci4AdOamx26OXbSaZ
-	 BLzdw9RWM2S/mCEDrUG23n8yyPHMBoSyYOPmVQR0gAcb7ZWlQYkDUF/cekEWplnTal
-	 PyoOjCriOtyM4qz7si3yAVWamFhlNEWTyWV0kueGlrp8SULS6hrUv82b4QIogIsRWp
-	 La19Hv1nH1jBw==
-Date: Fri, 18 Dec 2026 09:33:07 -0800
-From: Kees Cook <kees@kernel.org>
-To: Willy Tarreau <w@1wt.eu>
-Cc: Security Officers <security@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] docs: security-bugs: ask for a fix up front for AI-found
- bugs
-Message-ID: <20261217135322.3660927-1-kees@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pfUFtYOo
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c56c646b924so121172666b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:33:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797615225; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MpPcZoYiTrkeCkVPnfCZprxqGyPW/Ir4dLIBencAqEnh991ONpozFmDuJyC8SfuGbs
+         K2vNZPZeU2aD677Pwfe09oWrCeWGAseM3XbWeCpfVzbJC95jEwb4J9nLuEW9GPTecQzO
+         C/V7zTzm+fWtYfR2CFc+4uEtW7azNQybjYfVWxJ53NPstmPMfNeJ2PlPXEbrRRg7R62J
+         n3soSW00QcXYC8v0gye8D1MC3QAwLIdUfAHanb5dJHGwWL8NqHB8WSIWl2AoEAEJBAL+
+         w8Kc4iGPSxNg7qN9Du8eAzp25waMGAtxysYlH+O8OGPyEJPMqZgJGf47AAdYzIAx+aHz
+         H28g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=GLF6Y9RlT79x4XCHBTLDXPuGS5M2cgNNX/qQ0NE3F3A=;
+        fh=3Sm/ObyIQ4mU/af2OYNnbMQSV2eHqn+YYMCf6j4Iw/E=;
+        b=P3eQTMxN0ExCimxWarTkUOk7h9GwR88+Kj/Ambg/TSV5Pbw7gbLE2DmhfOJMZITDss
+         QGvy23CIiRWTyL0UIgklR62oFymfNpKyAMk6wPO/otlkYpIhRO/7fe8I6kDWEhGKRNIX
+         m0Q4vVKsJe5ydiB10bHV8HWAerr7UiC7HP/K3gLrWzxFUcdWC2Bvlz7+L/gGxmCyV6/b
+         Cd1c0wHOJz0Q+Z6q/98I4/pdLEN/gzUDxY1H6lKlTz/B9yCUAH6yAaAyu2F2Jc5rnu0v
+         FF2xvF8kzWae/705ZnWS3lCpVu3btVBX9k7ujwTIv0zGM/u6e1msg42FLIw8c2vqyH5Q
+         ipFg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797615225; x=1798220025; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GLF6Y9RlT79x4XCHBTLDXPuGS5M2cgNNX/qQ0NE3F3A=;
+        b=pfUFtYOoTJFxPe3jjBTCoaIQ1tKit7SX83MiicBnDGRJzm707P1dk7Tik6gZwtnFce
+         ybTZ9/25/541oTaycolrlffAjKOvoDPTQMvoXUku/D4pZcKWeAU4Q0D/4F3wuYeNM/2Y
+         SY8rjT5+aTJyMNmT35k13EnK9F1bn/WMoC0XBYN2hpR/ufgjPdrQzgXr4uDhO+8DHv0V
+         tZxyppBfC27gqDcLv0uUOAmc4DQcxlLvHLnYQv3INrmu5XwzDAFjEHG8QK620Who6xCL
+         Rg3cb7rZa3Bm7ATGgsG3ikn+lJg9BFhdBXHZLSKWDxSZXTZEgX2hDiSoS55ustMcm3OA
+         3boA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797615225; x=1798220025;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GLF6Y9RlT79x4XCHBTLDXPuGS5M2cgNNX/qQ0NE3F3A=;
+        b=ZnLAc9P8Ue63Z+O2ZylWf+FpBK9jLTbDX3pxZYLUdIlQ6LZ4G6aXgjKm2aM8apx5gK
+         DRXcOcHyrob+YXqg++nvbU+IXyOMF9dFJmLmCaN89hL/GLWmXNSEZRfkcUw7GW+uoweK
+         COPmoK7wcnCo6GrqK1cm9OPq7zqWqxo65s8TM6N0bVlQBOM+qAFn9+GTjWFgLCR2tKTY
+         pr3FDmQp+4kLbID6Q0YdS0oNq7D/wsOMrePZ9kbWgPClmMxno1wickUg8PVzAk+GI9PS
+         P41F/yNOmYTh05wbxVv+AKi/w9T97hEN+ewwkhbvhow4KWEKEC55zHAJUlPuaQd7KI1+
+         JBZg==
+X-Forwarded-Encrypted: i=1; AL+hErE2nqIedJYE1TPcKiAsuuO7HSyEDDdpSW+R2tkTTyWC5Z93XJ8IQsT62l78UCztu++9RbPkBx4P66MGLag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDx+mdE+RpI1/eAwSPqVDKQxEQYC1VOkE25xCDKse2h/BfXWh9
+	fuMx1cyCVTLKdpn9sDo0S/RVz7nFR6pQavO4l9WVgAJXpmthTKas3bX1/3MndgE0c9Baq1MRNQ3
+	w80M24AB4mwoYDI0PwYpsCfxwuHTBQeKh46CfJQ4=
+X-Gm-Gg: AZFdTZd7JP/JKz9s9YcvzFdCSx5FOaqJzvdhACkIB8Zgpsf5gfa7MZvmB96pdAkDvBA
+	BKz4tMwJW5zVs/F7KQa26Bj7xtFvjjFRhDBqZO779K/R4HXngvldhsXd+ywS/002JeCGN3XhEi2
+	ugenFZzwBDZImpU6/s8JqHJ7g8AgrywGR+BZox8d6qqYuVGkfBQT0xhtl2DOjvgbGl0i4MOZ8uY
+	Hbw1UF6hTa9mHFrzOj40WkWBp+Ba+lAHbKVyn51bPQOBuDZ1PBJDe/Rsu9YXaNxrLnuZheqxsqE
+	k/KZr0VNHKOkMg3ym06Wvdahu6qxHWAAp97lhOdIJ7RYYQBhJirKXiKsa4kNsIObpbSfrCwtWXm
+	C6BiRLzf67Im1mUvKytEr4ixSTDK4NfcwJ5egzM759z0h1ueZJxfvJ6VPqyZMHeF8uqcGg33LgR
+	pXcY2sLlCyJu8j
+X-Received: by 2002:a17:907:1611:b0:c55:9ab9:970a with SMTP id
+ a640c23a62f3a-c56a36e00f7mr490712966b.16.1797615225167; Fri, 18 Dec 2026
+ 09:33:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,145 +102,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+From: Serhii Pylypchuk <sergiydjan@gmail.com>
+Date: Fri, 18 Dec 2026 18:33:32 +0100
+X-Gm-Features: Aa3M54rQzaiwO2-k-8Ssv5QBfck073uITRTr-y2FRf945uYHBKrm_HpAXNmc65A
+Message-ID: <CAM6ZSYxGdWmjOnibMf6UyMrPq8oaiERO_zFPd0-L3YMA0k+Agg@mail.gmail.com>
+Subject: [PATCH] drivers/usb/gadget/udc/fsl_qe_udc.c
+To: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The paragraph on AI-found bugs, which is the first thing an AI reporter
-reads, says to treat the bug as public but doesn't ask for a fix. That
-only comes much later, under "Propose a Fix", which also reads as
-optional ("if a fix is proposed"), while coding-assistants.rst says that
-writing the fix is not optional.
+I hope this one is not a duplicate for you, the first one was rejected
+(?) by being a non text only email.
 
-Ask for a tested fix in that first paragraph, rename the later point to
-"Send a Fix" and say there that a fix is required, and rename its
-section to include "and fix". And "resorted to" is weird; just say
-"used".
+ch9getstatus() allocates a USB request with GFP_KERNEL, which
+qe_alloc_request() passes directly to kzalloc_obj().
 
-The next paragraph still asks everybody who is unsure to report
-privately. Ask that only of those who didn't use AI.
+However, ch9getstatus() runs in hard IRQ context with udc->lock held via
+spin_lock_irqsave():
 
-I found the line-wrapping hard to read the diff, so here's a trimmed
-version of "git diff --word-diff":
+  qe_udc_irq()                     [registered via request_irq()]
+    spin_lock_irqsave(&udc->lock, flags)
+    -> rx_irq()
+      -> qe_ep0_rx()
+        -> ep0_setup_handle()
+          -> setup_received_handle()
+            -> ch9getstatus()
+              -> qe_alloc_request(&ep->ep, GFP_KERNEL)
 
-  If you [-resorted to-]{+used+} AI assistance to identify a bug, you
-  must treat it as public{+, and send a tested fix for it+}. While you
-  may have valid reasons to believe it is not{+ public+}, [...]
-  needless embargo. {+A tool able to find a bug is almost always able
-  to fix it (see "Send a Fix" below), and the fix is posted publicly
-  like any other fix (see "Sending a fix").+} This applies [...]
+Allocating with GFP_KERNEL in hard IRQ context while holding a spinlock
+can sleep and trigger a "sleeping function called from invalid context"
+bug under memory pressure. The other IRQ-path allocations in this driver
+already use GFP_ATOMIC.
 
-  If you {+did not use AI to find the issue and+} are unsure whether
-  [-an issue-]{+it+} qualifies, err on the side of reporting privately:
-  [...] Reporting ordinary {+or AI-discovered+} bugs to the security
-  list, however, [...]
+Use GFP_ATOMIC instead of GFP_KERNEL.
 
-  Responsible use of AI to find {+and fix+} bugs
-
-  [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
-  [-propose-]{+write+} a fix and test it before reporting the
-  problem{+: a fix is required, as the procedure in
-  Documentation/process/coding-assistants.rst describes+}. [...] the
-  issue is likely not a security bug{+, but still worth fixing+}.
-  [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
-  [...]
-
-Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.1.0); the
-changed text adds no warnings.
-
-Reviewed-by: Willy Tarreau <w@1wt.eu>
-Signed-off-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Serhii Pylypchuk sergiydjan@gmail.com
 ---
-v2:
-- Only ask those who didn't use AI to report privately when unsure (James
-  Bottomley)
-v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
-
- Documentation/process/security-bugs.rst | 59 +++++++++++++------------
- 1 file changed, 31 insertions(+), 28 deletions(-)
-
-diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
-index b37d9ed94f6e7..af1951379b2e5 100644
---- a/Documentation/process/security-bugs.rst
-+++ b/Documentation/process/security-bugs.rst
-@@ -39,25 +39,27 @@ can be easily exploited, representing an imminent threat to many users.  Before
- reporting, consider whether the issue actually crosses a trust boundary on such
- a system.
- 
--**If you resorted to AI assistance to identify a bug, you must treat it as
--public**. While you may have valid reasons to believe it is not, the security
--team's experience shows that bugs discovered this way systematically surface
--simultaneously across multiple researchers, often on the same day. Others are
--then likely to be already working on exploiting the same bug, so keeping it
--private would protect nobody, while handling it publicly lets everyone fix it
--quickly without wasting time in a needless embargo. This applies even when the
--bug falls within the threat model: only the fix and its description are made
--public, and reporters following this procedure will never be blamed for it. In
--any case, do not publicly share a reproducer, as this could cause unintended
--harm; just mention that one is available and maintainers might ask for it
--privately if they need it, or better, send it upfront in a separate message to
--maintainers only.
--
--If you are unsure whether an issue qualifies, err on the side of reporting
--privately: the security team would rather triage a borderline report than miss
--a real vulnerability.  Reporting ordinary bugs to the security list, however,
--does not make them move faster and consumes triage capacity that other reports
--need.
-+**If you used AI assistance to identify a bug, you must treat it as public,
-+and send a tested fix for it**. While you may have valid reasons to believe it
-+is not public, the security team's experience shows that bugs discovered this
-+way systematically surface simultaneously across multiple researchers, often
-+on the same day. Others are then likely to be already working on exploiting
-+the same bug, so keeping it private would protect nobody, while handling it
-+publicly lets everyone fix it quickly without wasting time in a needless
-+embargo. A tool able to find a bug is almost always able to fix it (see "Send
-+a Fix" below), and the fix is posted publicly like any other fix (see "Sending
-+a fix"). This applies even when the bug falls within the threat model: only
-+the fix and its description are made public, and reporters following this
-+procedure will never be blamed for it. In any case, do not publicly share a
-+reproducer, as this could cause unintended harm; just mention that one is
-+available and maintainers might ask for it privately if they need it, or
-+better, send it upfront in a separate message to maintainers only.
-+
-+If you did not use AI to find the issue and are unsure whether it qualifies,
-+err on the side of reporting privately: the security team would rather triage a
-+borderline report than miss a real vulnerability.  Reporting ordinary or
-+AI-discovered bugs to the security list, however, does not make them move
-+faster and consumes triage capacity that other reports need.
- 
- Preparing your report
- ---------------------
-@@ -122,8 +124,8 @@ In addition, the following information are highly desirable:
-     the issue appear. It is useful to share them, as they can be helpful to
-     keep end users protected during the time it takes them to apply the fix.
- 
--Responsible use of AI to find bugs
------------------------------------
-+Responsible use of AI to find and fix bugs
-+------------------------------------------
- 
- A significant fraction of bug reports submitted to the security team are
- actually the result of code reviews assisted by AI tools. While this can be an
-@@ -161,13 +163,14 @@ handle:
-     report will be posted to a public list, the reproducer must only be
-     shared privately with the maintainers.
- 
--  * **Propose a Fix**: Many AI tools are actually better at writing code than
--    evaluating it. Please ask your tool to propose a fix and **test it** before
--    reporting the problem. If the fix cannot be tested because it relies on
--    rare hardware or almost extinct network protocols, the issue is likely not
--    a security bug. In any case, if a fix is proposed, it must adhere to
--    Documentation/process/submitting-patches.rst and include a 'Fixes:' tag
--    designating the commit that introduced the bug.
-+  * **Send a Fix**: Many AI tools are actually better at writing code than
-+    evaluating it. Ask your tool to write a fix and **test it** before
-+    reporting the problem: a fix is required, as the procedure in
-+    Documentation/process/coding-assistants.rst describes. If the fix cannot be
-+    tested because it relies on rare hardware or almost extinct network
-+    protocols, the issue is likely not a security bug, but still worth fixing.
-+    The fix must adhere to Documentation/process/submitting-patches.rst and
-+    include a 'Fixes:' tag designating the commit that introduced the bug.
- 
- Failure to consider these points exposes your report to the risk of being
- ignored.
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+Found via static analysis on mainline 93204efc9; not tested on hardware.
