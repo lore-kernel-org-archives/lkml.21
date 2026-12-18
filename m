@@ -1,113 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797590095;
-	b=1uPLnUOZs+sepsFvffA9r3qFvQrMTE6LuCcneScwDrL6R4BwKtoOS33BgsK55XQOXRyx
-	 TOeTQJfwZLwRkM45jXqxdtOoHBOUtNcEQvXStN7pkWEDbZ/mlCboGDX6q0XqgkTYHj2Gs
-	 CMtk9ravCdxeBL92gTPCGDQG4PFy+HzCmANnzrQu18PDfo9XfrszAYN+3dTljFsJqJFDy
-	 8iug+vaDjsZIoEjf/olhGRgiTx2SXxKe+btJ1rEtg8oXFk4snrTstzecvcQpA/H6dgmnC
-	 H9AJ6iZ7wFAmwxpQJDXmVbAhq0CLgAH/jPKbF+07P6iIRe/xU0FysFm85OZkWC7IrCA==
+	b=nHMUILD2NUptsodV/jClhhE6vLlsnuFjo1t1UF/NqMaHiZt8otqpi5zRZHA7IdXI8dSN
+	 pXP6xHkIyvsvOdhQZreadpCnhR17+ani7BRciV8gyZxpmSKZXcJsZL+jPu83aXw/rLgZz
+	 wVkRysfRfymsbwpvY3YUwObdeNdp0yJGS83VonR9xB24Wyo474kDUN2AkQnQrzRsBF64N
+	 9au0Fdp/B2zDTe/gLyZTW/JhZGAHRmT3Exd5fQHaOM0HymmCiZthPl6bvxTs+1oEUM3nm
+	 ZaNoN6bqtJL2AU8Z2+o8La/UjXZKbdbnAF+3U4AXsNonIUqIQe1D8fC5hmQrwbfJXiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797590095;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9f6V1AgXkoW167/UdSV6dmbqPvhSTz6YKqpllkbNHvg=;
-	b=UBFO72l/dOczseFPe4BLNlRSjBLZEAcwkf8QJbeQiNvm4ldxXYq367BLTfhci5YIzaAC
-	 zHsHy+Az2GESf5s4a5jbHDz3iJMbPYgkJh63fZJTdvc/Q+EnMZAob1UvjfhwqVeK5S7fO
-	 EIakZbTqnjzRGNnhhSsDWaCcD543+w5M+VWzYjP0AlbdpXUj1EBRU/RfBM5QU+yn3MlIq
-	 xVqbYdqf2imISZUD0ubHBGwQaPAst9ke28lvZYVrM9tUU75lk651/N+abBedDVFBEqEef
-	 uhfZkfem5MugmIECH+ONKUarm3P5u1akO6+Z9rXHDERwQ/OFdI0iCVQoMM8BaV6w9lQ==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+	b=p96Xh9Gw0djHVGqKhM5TJUMUUDeAUhM2aPBAdKvIY0o2MwpVzvJJuXMaA2Yw3ijaSRgd
+	 dNJ66d9ylUNPbg4AUed5W7paBDYBXn9iFGISxwH2cJOD/nyLNKmIjJcp4dWPoRaiIcRcD
+	 4KzP9+eWrJzd+fUJPQocGiGOuO2yFJ7ATHakFw7+fw/w46pUT1JonNzQJOM9BBCMdWAMR
+	 Pu20hMCQ7DJO550KM/aXln4xx+nMQ5A23IyD/RdHyuDFBW/DVkClTCX8z+Wg/vxpourbW
+	 83cTyKt2+YOd9o/c9DEbA6aFy0UGjcCJQh7o6Nirei3Wo0cg5ufgThRn1ie4cZtE2fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QjkGWwn+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZZqahhXN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz;
+	arc=none smtp.remote-ip=74.125.82.68
+Received: from mail-dl1-f68.google.com (mail-dl1-f68.google.com [74.125.82.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE44606A696
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE44606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F949606A6A1
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F949606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QjkGWwn+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZZqahhXN
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIA4mjS3006457
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9f6V1AgXkoW167/UdSV6dmbqPvhSTz6YKqpllkbNHvg=; b=QjkGWwn+Lo4d0Wa2
-	pfpTz29kPVFgD0YB0P42VBx3LaPajj3TmYpwApSoEQ/JTJIx/orYxjmilmdkW6ez
-	f+41beEW6XxMhysQhuVwtOmeLaCPCH9j1z/DML13x2YHrqGAIsnERV9CgWzFiSeN
-	Mi6v18utqHoiJtZeUksenzz4Xh82a42UgbT0Sl6YAyILljBiZu5tVQqpzK0Gfwpc
-	6pXlm/xe1rjitNwHeYMdXyHdvMV4pniuLdUmxGQ/jVJRZKyfOQtXgCI69VbcUUCV
-	nQ4c48cX+vpe7vAkBI2jz8PC7fggv0PDjX8ms2wiLvbG8qy5EUCoFCOJgWk97jwO
-	/Bmxog==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryg3sv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:34:53 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a7d1cfb4eso399139eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:34:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uKUkSYEz
+Received: by mail-dl1-f68.google.com with SMTP id a92af1059eb24-1aefd1bf74aso322591c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:34:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797590093; x=1798194893; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9f6V1AgXkoW167/UdSV6dmbqPvhSTz6YKqpllkbNHvg=;
-        b=ZZqahhXNK6a3pC6bvtC0LlP0XUTMlrLLx+z37TRUmDhpTSkHqWnT4hbmV3gsy0PiOY
-         fbw6Xgl2cym61pf69nUm2/0P8MUnRAFqEQQijwlrl5QE2ULuBI6torVeNhjh+wUrPtxD
-         yTvg5jz+pzCjErupOQTrPwAnEMMaXoJTClk39VDoCJBeF9hF0ztCo5nvYveX4gXVhCae
-         y3vet5FgvUh/Pa1snfKG47ChekBMdX47z5d2pcnxYX9+yf5lJJBx5npccWrUHbU7pi2n
-         bYQXHBaVTSH3RRBSupvNrxthQjKK8UdAF6jQtjeK7I/ID01Os+1Sfae7Fk0yhYM1JotL
-         IesA==
+        d=gmail.com; s=20260707; t=1797590094; x=1798194894; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+        b=uKUkSYEzNkJWkohgSmSXssBuK9aOHVTtmXLbF8Zl3YJ9luU13JIHRbMGQbDydwZop+
+         BU3Yc3vwZeW5ymMVe57q5ewii3WS8iCRhjgbw4bm+EpyS22KOnp463J8h9366IYEmM1O
+         bRVn4cH9FBtnoQdqxs7h5Jcv5E9gxW9BRZSuEBAZf0dhpgIYiJcWp6A5k2/bC7FFwKAV
+         sHtjaQwRyGNXhjW0IlPC6PBUlXk6lp9tNbMzTDmjoS2yjYZmBhVuwVWr3xwYPwZClnTH
+         Z7CXGpfdBAkwKmvFuoFljSaoj7L/Sn1ocVMPMlLZv2as08rJBfBiKI6L4a+qZzAke5c3
+         1FDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590093; x=1798194893;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9f6V1AgXkoW167/UdSV6dmbqPvhSTz6YKqpllkbNHvg=;
-        b=oTF2klIVtEwVAZrp7NeI9OAFrz/835hBleMe+yvPodBChTzHtF+splUw0+oIl/ZAzc
-         i4f6BHCbhThwwp6j0B5gw9wuSmjbf2ejzj0BGP12vUhBhxjo+j76L46gZa0c2M5gvU1G
-         ZzjhmWIPjVfPMDvWu7FFyvTNhmQ5wiB8z7Hq6ZaoapP1VUiRfh1+W423uM8Rl+MBrXTw
-         uWr+ck4srUtPagpJOPP0FP741lEwQmvCKBG8f+dBgfn1F168Jv/RUfkXr8Cx5dSR7mdy
-         5pr5boTsFeb5A2uqxXkXAfpLCsUWLUc3DHS5iXjbgepJEbOyoKk+eok9GVhs+lMl1PPQ
-         oMSA==
-X-Forwarded-Encrypted: i=1; AL+hErGHJF5WZ/IpdFCc5fP2XJtdj4bvFapubmFpcran5Ejha7kGuxTMgtvV/3kZ8MCnYMxmSoyCjKSukNOCvxc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHnaEVqF2YoY2/tuZaKKOHGqcCAdVY75Dn/+TCiecctZeB4HmXQ
-	FQ8mhB89OkhUDNyqgtf/utSifMx486d/6emg4hNMAQNLMJhR2Yjt/3iietdJO07d+FgmQqStvAg
-	+f2M2QX+PxIxtcRJ6zTspLhhrP63euqCQAAQNoCgpM7eQ/qmZLrS6lP29Cqo9WCAUvjQ=
-X-Gm-Gg: AZFdTZcg8wW9BmxsT/GkaG9hhNkI7bGk6R7FFQkpOYxg8cMouTS0ObU71C9VwHQTRjr
-	xHNbG/32p7AcYPC7CPW4gXHJ0THUvlqMesjWlDtP90IvCVheliHBwBpYdzy9tab8MV1fNwbH9hd
-	KFx8tvVvKFVYOpKv+tcsGTD8JVRyyT0p0yYxKtPebL1AlOWxEWJuBpzRoCwugCOBz+kyhbeutQJ
-	9nd+Ad0BdwlP+HkDoESGGg9MVjcVRa/anIRYHMEn20b+2a04yXy5x42X4z7ev6GUigIGZZfsJph
-	u5gnvo1lybnMH+Zqe6UaLkaDxH0iejNAJ86lVeKK3qNPLHdmr+F7aU+grYDFVDZgyfIAYhy7Txt
-	pa7cgLZWHIP2tKSonMF8oL57nhGKfvxkdTSJSvxv2AWDv/X2ylBKhstve/VOw8mO2Rloskg8u8o
-	i2pGMzJucTyBswc/t0gstHLALg+oN8CnVSo57D
-X-Received: by 2002:a05:701b:450c:20b0:1b5:d170:6393 with SMTP id a92af1059eb24-1bc0948efbbmr4401451c88.6.1797590092836;
-        Fri, 18 Dec 2026 02:34:52 -0800 (PST)
-X-Received: by 2002:a05:701b:450c:20b0:1b5:d170:6393 with SMTP id a92af1059eb24-1bc0948efbbmr4401409c88.6.1797590092070;
-        Fri, 18 Dec 2026 02:34:52 -0800 (PST)
-Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bee8bfe156sm3687407c88.10.2026.12.18.02.34.51
+        d=1e100.net; s=20260707; t=1797590094; x=1798194894;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n80gvYjTwELrFD9KTglMXYUjSfb4gFt70C6HD5OWvMo=;
+        b=ptLXgDrr74slRrzVh0/MgR7EmP926qSMvEFaYB0mBEWS4lLn/kXTtuyGAOD+yqBEWY
+         MdbFmQ9TLZ+upr7CV/UEoBBmZu67Qo8cclcVEYW9Zxc7TNUuajgRFsHbmWzv+mATMCYm
+         P13krHemPwvFAlWFanwY3OMX/tz/KT/jkX1GKqKwTeCtSB18EhYDupOQiRm6ynqPhC24
+         gVw3qvwjkdHxh1SeRRaG11SAkhymZquPa8LBGNlc+R5G3KjsX9I2+ULAmT5gGY8ZwGdK
+         ZeUhxzijHEuFiR/GSOm6ni2N6aJ9abfe+w5oEoGoO4PKqAKls7fpEu+NkefBVEwX97pW
+         3nDg==
+X-Forwarded-Encrypted: i=1; AL+hErEQyUfi32lAIw5iQ8gxUUlWz2OAEB2JY7EcKlOSzSb4JzjA9uJHuKnIE2u/BM09833TvSMLeWd5yNXAonE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgo+AQfOb5W3LFCPzjA5jtpP5Xaw1IKqdNuXeSQ5tBoH1jukAF
+	RsRSPt99kBEqCW8SPhOGGKZaPFSER+ewj7gWtWKfYfRjGYCbHjkv8d4B
+X-Gm-Gg: AZFdTZcvH/B6IxPrBCjIxjVUifYvvh8jpNTNEHUBXFpn3yNIFN2cY592JjU3KQ7Vg/C
+	CgsAa3/E0k33l/jE6W4snz1a8ggdaASm7/kRNnpQTJ6JtHZPbam8+eKevlDvxQBypIlGlGDu7vQ
+	278WwnrZGDsQnoWo6lemvP2DB24axTlRk3SSIRgdlgeIRtq6iX0Mq5uwuaNFu4kh+CQG9NSnL+g
+	PEZbnZ14+1JySJW5n1WhIny1VpwTM5WzHWhaFRVVcRvUxEgwcRqb7Odwr2zcTWBsQK8K78rpV7+
+	KT5N01Hc6ZjY3GxdvDKzk2FLVoOV8XahVOAszHWX40cqgnhMU8tBMkKCxREVN360W5m9wcmnPdb
+	ONI+JvcrmJAZh7mCnhEqs12uWkCleRpErlhF9XCJrZyQ4gPgoWEzm+tdQFl3EYEv7vpl8vFgTAm
+	X63jZ02gzBjfIkhN3PDpSwt2tsJYDsnsSdwWSV//teAVINut5LpRcFvtOulv8CQmhabLTtb1oGa
+	xQd3pyIcG/DzegstiS23xTFjq6AbIwbuDtnhvxQz9xlHhxHdNCw6EWpeoIUJtvl+XPOMxzhuCEV
+	W4HBggp4nH3FRfharylO0tzf25K00581NNTMpiFXWnf3bc5DyPslmcQIV8Zm4opQBItSlZ3+zdt
+	DO2P0sGNPMyH2/bBoB+dWso6I0EKiR7Mb6q0UbxHzct6/9fQs3LmvZjPIClA=
+X-Received: by 2002:a05:7022:b18d:20b0:1b6:161f:b010 with SMTP id a92af1059eb24-1bad169a10emr6212307c88.12.1797590094209;
+        Fri, 18 Dec 2026 02:34:54 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm25928830c88.11.2026.12.18.02.34.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:34:51 -0800 (PST)
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 02:34:47 -0800
-Subject: [PATCH v5 2/3] leds: rgb: leds-qcom-lpg: Add mutex lock in
- lpg_pwm_get_state()
+        Fri, 18 Dec 2026 02:34:53 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH v2] fcntl: store the thread group's pid as the file owner
+Date: Fri, 18 Dec 2026 10:33:44 +0000
+Message-ID: <20261218103344.46366-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,89 +115,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v5-2-ece4e9005d76@oss.qualcomm.com>
-References: <20261218-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v5-0-ece4e9005d76@oss.qualcomm.com>
-In-Reply-To: <20261218-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v5-0-ece4e9005d76@oss.qualcomm.com>
-To: linux-arm-msm@vger.kernel.org, Lee Jones <lee@kernel.org>,
-        Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Anjelique Melendez <quic_amelende@quicinc.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Pavel Machek <pavel@ucw.cz>, linux-leds@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org,
-        linux-doc@vger.kernel.org, Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-17187
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797590088; l=873;
- i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=O+nMddb/NhOCBBbKQFUZVuMXNSY6SJLOeOy4bnhXYZk=;
- b=MaogjsHGgyzDACGwsU1Isin7Qyt/U3vIgQ4CpJl/XWIlWzy1q1I21HsWLFkunQ7bA0MXutqLR
- RSct6FE8QYoCx1y9eT+cY2lEtDEz79u+J1ove0+xpZVNII7D0y2f1wt
-X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
- pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
-X-Proofpoint-GUID: MmMAer0ASo4yJxZ-fsiPsBzzS7ol_p4q
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfXySvqazwpMPM5
- 2WkN4cSFj7HHZVNEW8FteHte8ECKBBUh0yI90GOy+nQCJwsIxYu+ly2k7mAnIE1KTZ/Mko2AS7W
- 8qVw3LTRaZtXTtlhixCqFa6Zi3CVVwoLYsxRYKqmTl1yunSp06JJ8pvfubb1IN85YaA0i+ZIYjM
- BJJO4KeaBYDX1fCngvoLBDakYueV9RJoIUslIutrbXKwRL1YPy9QD/sJh/h76Pta/a2P9mDnOTL
- 3SPsFh7dmRAOHRbVYLwCpwXL21epzMNHYWPiNn6rHCcGZ+MSi5IhIzfeJSBkoYLiOl4H/Pw81ZG
- dIgAgERwaBGz2wHDePzMagqEHPjPp/yqxTWDkoHZGvRUUgCQ6nMqhup32aDmY326c8ls1UFFcjj
- RzV8tWQjvxa+FPpobfvq2I23Xv3CzMm6mf2kVRw3/AXI3lJp8H1TLOrlQicQEf5DTjARVN/fm1V
- jt75Q6JDsvHqxFbNkRA==
-X-Proofpoint-ORIG-GUID: MmMAer0ASo4yJxZ-fsiPsBzzS7ol_p4q
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfX+zfp6mYirYKt
- qcTgFoYhVHuBtj9fF4s+3ou+dy6KqieQQK+S/gQ4YT5MtYyQHef+yez2NZ/8LLHVGihOafuwrOv
- rNrysfoVEFgsdnrxxlIWm8u0DSk0ck0=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b250c4d cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=_SGh9dyU8YcHfL2lJxYA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180041
+Content-Transfer-Encoding: 8bit
 
-Guard mutex lock at the top of lpg_pwm_get_state(), to make the
-register read atomic against the register write in LED callbacks.
+F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
+and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
+Signals then go to the whole process, but the owner is still that
+thread:
 
-Fixes: 24e2d05d1b68 ("leds: Add driver for Qualcomm LPG")
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+  thread 2 (not the leader)          thread 1 (the leader)
+  fcntl(fd, F_SETLEASE, F_RDLCK)
+                                     fcntl(fd, F_GETOWN)
+                                       returns 0
+  pthread_exit()
+                                     another process opens the file
+                                     for writing: the lease is broken,
+                                     no SIGIO
+
+Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
+owner task"), f_getown() and f_getown_ex() report the owner only if
+pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
+task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
+and SIOCGPGRP return 0 for such an owner, which says that no signal
+will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
+owner up with PIDTYPE_PID and keep sending signals to the process.
+Once that thread exits, send_sigio() finds no task, and the process
+gets no more signals from the file although the lease or the dnotify
+watch is still in place.
+
+Store the thread group's pid instead. f_setown() replaces the pid of a
+thread with the pid of its thread group, and F_NOTIFY, F_SETLEASE, tty
+and tun use task_tgid(current). F_SETOWN_EX has F_OWNER_TID for a
+thread, so it refuses F_OWNER_PID with the ID of a thread that is not a
+thread group leader. Commit 019191342fec ("signal: Use PIDTYPE_TGID to
+clearly store where file signals will be sent") already noted that
+task_tgid would be appropriate here.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
+Cc: stable@vger.kernel.org
+Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- drivers/leds/rgb/leds-qcom-lpg.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Store the thread group's pid when the owner is set, instead of changing
+  the lookup in F_GETOWN(EX) (Alexander)
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
+  group leader now fails with -EINVAL
+- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
 
-diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-index 653391c6f893..9cfac8c1a120 100644
---- a/drivers/leds/rgb/leds-qcom-lpg.c
-+++ b/drivers/leds/rgb/leds-qcom-lpg.c
-@@ -1273,6 +1273,8 @@ static int lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
- 	u16 pwm_value;
- 	int ret;
+ drivers/net/tun.c           |  2 +-
+ drivers/tty/tty_io.c        |  2 +-
+ fs/fcntl.c                  | 22 ++++++++++++++++++++++
+ fs/locks.c                  |  2 +-
+ fs/notify/dnotify/dnotify.c |  2 +-
+ 5 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b381e5c194f9..94709e42b400 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
+ 		goto out;
  
-+	guard(mutex)(&lpg->lock);
+ 	if (on) {
+-		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
++		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
+ 		tfile->flags |= TUN_FASYNC;
+ 	} else
+ 		tfile->flags &= ~TUN_FASYNC;
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 71db0a15b298..3db4f5d8b19e 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
+ 			pid = tty->ctrl.pgrp;
+ 			type = PIDTYPE_PGID;
+ 		} else {
+-			pid = task_pid(current);
++			pid = task_tgid(current);
+ 			type = PIDTYPE_TGID;
+ 		}
+ 		get_pid(pid);
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index d83c3f929bc6..a8be0cae9cd0 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
+ }
+ EXPORT_SYMBOL(__f_setown);
+ 
++/*
++ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
++ * any of its threads. Use the thread group's pid instead, so that the owner
++ * stays valid for as long as the process lives, and F_GETOWN reports the
++ * process ID.
++ *
++ * Must be called under rcu_read_lock().
++ */
++static struct pid *f_owner_tgid(struct pid *pid)
++{
++	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
 +
- 	ret = regmap_read(lpg->map, chan->base + LPG_SIZE_CLK_REG, &val);
- 	if (ret)
- 		return ret;
-
++	return task ? task_tgid(task) : pid;
++}
++
+ int f_setown(struct file *filp, int who, int force)
+ {
+ 	enum pid_type type;
+@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
+ 		pid = find_vpid(who);
+ 		if (!pid)
+ 			ret = -ESRCH;
++		else if (type == PIDTYPE_TGID)
++			pid = f_owner_tgid(pid);
+ 	}
+ 
+ 	if (!ret)
+@@ -250,6 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
+ 	pid = find_vpid(owner.pid);
+ 	if (owner.pid && !pid)
+ 		ret = -ESRCH;
++	else if (pid && type == PIDTYPE_TGID &&
++		 pid_has_task(pid, PIDTYPE_PID) &&
++		 !pid_has_task(pid, PIDTYPE_TGID))
++		/* F_OWNER_PID takes a process ID, F_OWNER_TID is for threads */
++		ret = -EINVAL;
+ 	else
+ 		 __f_setown(filp, pid, type, 1);
+ 	rcu_read_unlock();
+diff --git a/fs/locks.c b/fs/locks.c
+index 9968ad600756..b00e4d81a5b6 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
+ 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
+ 		*priv = NULL;
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ }
+ 
+ /**
+diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
+index 9fb73bafd41d..862960cd0cec 100644
+--- a/fs/notify/dnotify/dnotify.c
++++ b/fs/notify/dnotify/dnotify.c
+@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
+ 		goto out;
+ 	}
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ 
+ 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
+ 	/* !error means that we attached the dn to the dn_mark, so don't free it */
 -- 
 2.43.0
 
