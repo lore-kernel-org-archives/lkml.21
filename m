@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594774;
-	b=zbFaRlkBObg468FJWQFe9JiNcqfyq47DcfNgLXPdwI93jJQow4lKS6mDphe55ITQSXRY
-	 nO8ccx9QrYAV7cnVQT4jeq4gleTT5Vq6IUkeS/6E+3iCkj++YLQq4akmZF5HyAGZdztnp
-	 86xJINQHZ2jfk9ZzCtCKyVqHk9Yb+6RZ0kbAZN1hYWjbdauRSNQErQ+5VPiFlkz2iL1Wb
-	 DFhxMJf2rBmpXzqYCcFgs4/cuEaizrQMbSt0m/Ijj9/CcZcHREzyK/AHhOI+ouiYpRH5P
-	 dHtWqpI5clP/sYYNSA08TkotGAgN9AHgY3cjXA7EBhtXf8Q8UhWGsPX/A+ZOUAft5iQ==
+	t=1797594775;
+	b=c/YPtUWg73gvMGO2XEb4JPpiFbiC7hv2luWuKIVsapPhsazZd3fQYyz6trkv8STz6+xl
+	 wSqa3duCQqj2bGxHrRQcfIp4tpC8JrsexJYrnrr6YxJlHnvUV0kttbCiClkw23U8Lac1R
+	 XSGHG/V6gZOTjxkajYRmVUGOIXdtCkF5ZwJ7Tfjlv7Ub9lpNl6P058Xj5JM+AIy+DbtB3
+	 6KAJI3a5ligJEYuD6M/mtiZqPbOliHCC8dGU98byjVJLwDQkGk1zhtp4jqDKjF3hPCzxr
+	 +JPyy0uXf7Rgp6Mq8q0k13hBiiUWdiRus+KzweTvKgW/jv12gCOG4G1NRPyV2uVeUpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K0b/Hp+267lZUqwY0btpuZVBIz71pA7go4ZgIDwM7kw=;
-	b=o4xOKf4c1dMPUpT8tFx5tEyCb4WklbFYYLIRnOgXa3WUQ9ZLAOaWymiFgmNYeJIxJyhK
-	 ksC3m9aj2aejs0H4MAJvZRrKx5IVH4nNtgl2Jxpe3d7nxJ4LQ6pReRfnnLv3lNR5qe07d
-	 t2l7HPLR9TSR9PEepRK/slo6q6xVYBbR8rMRcL2rJTGInHqxN/I3jw1ANaJeoQv+o0TFe
-	 qUIiFFn+MY2d0Webw/tZ/8A2iEMU5zmlh0q0FKh8QoE7MIgCOwlSGg+k49eEwsC/QVa5W
-	 j59neRN6Y5R5BOQcOer5TJlWSx+7KhZYojjZrRPLKzHNwpWmF32q3CT3FVRqrtY/kWw==
+	bh=65eUjb8gLPMx68UrjN9hN9J9XsIqSKU3U56zQA+7r1w=;
+	b=NXDgsuDyNWBJfLi5saz+6m2P/31WbJfW4960agwiwJVGdUWcEmFfZuuT9OpGe1wLibpz
+	 PkUfLhjKDXFzv6cwMJfKMqmdetDe2kpQSEytAXljBdeORAuvYaCgd5th2Ojt2agk85cg7
+	 O9U8l8qgHFKjEFCNJBSwd4KdPnwT6S0T48k4IGJRCJ60o4SFYeq0J/vLpfKg2aOQSpoms
+	 pmWuwZAbQND/5UvnuUaH77u1z0941VhlFMx8n+fiC7c5TvCuIeiZvFXhVzde0fTRmzWTQ
+	 Drs2j36w50Jg2kHuhXoRK/0FIqwz/RXCzPrdF1ooy2jUoOrwDgQ0sPDFrg26r3NHNhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ELHAe2FB;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=i+pRm4JG;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44343606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44343606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A71606A686
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A71606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ELHAe2FB
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c530a7692bcso269005866b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:52:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=i+pRm4JG
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso325924366b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797594773; x=1798199573; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797594774; x=1798199574; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K0b/Hp+267lZUqwY0btpuZVBIz71pA7go4ZgIDwM7kw=;
-        b=ELHAe2FBnHWVtIh7km7JXSno0fTUmrT/qoZuEo7LLvd97jnZaAKaI1jAaNDmqzKwk2
-         LKdCLYfXifZunEl9ovBAa4yuB+E+T/rZLD5jiH/qwH7IoGk+oXl1oxDz1Oy9H1J2EkDM
-         XQjkdpfW7dKHuSLoSOfBN7uwgwJAJv9AYNu/sfFJmw46E7PZ+xn1VB3V87VHVjErBAY+
-         Z1atQIDIgmdZscgHSPpWu9i29O9avlOytdmN4irs2FZfU4umt/aobp3oRk90RV+LW3uM
-         YIPhbXAhKCGZXA20PCF/+zyJQ7yanw+pizn72F6hWz+gyarthJzl44i+grxQ1nFeasul
-         fI5A==
+        bh=65eUjb8gLPMx68UrjN9hN9J9XsIqSKU3U56zQA+7r1w=;
+        b=i+pRm4JGTRVocg5IAVhJpXNArTP/e8N80O75DS7FOLvNNUGqZioXheqn+cl17abPBq
+         6yh/Xh/mfrGOzxkjfc2p6Mpe93U5yMOZS4avhD2dzDpm3vY+53UWDC2u5sjyjHcm7VSY
+         KEaz2VLRNB206+tPHDuX44gZQ5RFfbvpmTgAZ996KAZM+vD1zahbzvMKzJvr6TE+9zt5
+         7ts259726NNVAa8pRnxHXxsuAWRawbRm9WOZKY/eb8OX54b99QYKNqHNdqT4mJtFTOj4
+         ltqhUfFLoXa+NaA95nER8T++woC0NQY0mUDZXOwlsFHkj5hzcNY/GNS1OeCmB6HZttr8
+         +SpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594773; x=1798199573;
+        d=1e100.net; s=20260707; t=1797594774; x=1798199574;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=K0b/Hp+267lZUqwY0btpuZVBIz71pA7go4ZgIDwM7kw=;
-        b=nTHDJ5BdECkoncKCTXUuJG/zZLDkZjYVHPqiLoGTbne++y05Yp0qpLAgmoHbkeA4gS
-         7V0GhRgXwrjHy3EQ9UUW5pOCgs+bJRsJzOFBxyruKelaM4EfDyDpbQLKv8dsIp/bcckI
-         PobAovZSOcYtwTt7pcwPxRfGG7dVo5814CKd/le4QoDBLphUGpBhrJ5IEp7e3wTfnZxS
-         Fxotcw2Nb/c4jdm1ZsKQ7jLFmBQPDJdn2w8wIcgVEOvEJq1xKRmGxuazr2VhAYvhkgCe
-         VRU+aQKVfMVoCeCU6dU3HuFvEFrCmTxMGIi1Atjro4XjOe5fRrF3pfHjLQdi23Rlxdbh
-         K+1w==
-X-Forwarded-Encrypted: i=1; AL+hErHL/SiVLOUuqW7nveVCx013ca3WqYx/hzkmuNnhtNhDh7kq7v/J4MRTLhMNhL9QWrj1HR0nVdGvHVWA5YQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/2qztMl3/t1Q56L+M7czR9MAZHmCAU4PQvv3acGdjcIGgydnh
-	k1UkchOBuZp5nF0iOW+nYPNuYNK8lqtgIpcvlUqsvTvBetrFYYUuuTezNejYhZI3tw==
-X-Gm-Gg: AZFdTZfy/2+7lQgFBBnBrOvNBHW1xthy0wT/S9V0KlLaqHKDVaMrBJbooFWSGQ0eK9r
-	2zgvagC9EBxriqaDrE5P04rv4gS07XZmLdiKMsJdv3Bq0oEmKtY7xU3IR/whGNB5AAte1IsLOKv
-	qIfpnAv5aVyLlGlZnOcLlyHwYyZ0TcR6DSxgSZ08NcIblv1nvUe4f7H4yEaM0dxKXnLZ8q+Ng5s
-	+m36M+QFevU4wQNFAoxr0Zi7Mt9rT/0bAzOIxWX/WW2vUwC5njiRwVDUucQFyMuDo+R7ydfyAMg
-	L7NlxCEtccUwQXCQ8UiuhCNkcmTStrCxozSvoJkffina6InlJ/6WroVHhc/x6Y8LXuC71Yo4n8C
-	VtvPzRvRk33C615D0NbFRBlYftJLG7rPZtePVarDpbCyenIYd1c67UP8W4H2RP8fPuTFHM8IiH5
-	MqZbt4LUOHkXA188pRAFwgrbGPXNABIXbXMseE9O4nEpJ89SphvY3fDjIggybz84JtxMuccYlRb
-	1KQ3HYlzLFbZ5NKrgPoT9g/jD7RKVc8yXnXUTOKo0vTJh4OeVbmjCw+1bjJuVll7G0BCCu2o3d9
-	OIyb0421mxVNXFopQDvIJw6W4K+xXArKse56ZArDVKfrvv64HnqGIciMONE1Pm+ylAZ5OvQxjmL
-	4lMvoVMNTLMT2Gz35iVUMUGUwI7zuYLMOKGo+IXL7SytFfiquhhBLvVnP11Ei+YZ5z07dmCcg5w
-	u2uMrUdexu0TfQMbHrOAmgIxSMl1VqvY3HDDGnHEg3gMbUF7fUDWFu7BCzD8TCCOvFOWWTw+HmM
-	kpqDTltU4O95JaHpZ7pF+GEUr5l63LCGmllJOOLiPp14Wg8uvWWC8//P/0gohJt9fWxgV14PGc4
-	b5erTIVqw0BH73hWJbVxFM6MbEhQjPWHXBD6V5xFW+am6W62eHplzjq3
-X-Received: by 2002:a17:907:60d0:b0:c55:678c:5cf0 with SMTP id a640c23a62f3a-c56a36dec65mr345147766b.13.1797594772638;
-        Fri, 18 Dec 2026 03:52:52 -0800 (PST)
+        bh=65eUjb8gLPMx68UrjN9hN9J9XsIqSKU3U56zQA+7r1w=;
+        b=j3DKe8IKaXBaF2v/xQYEn/eoXQfYLmzT9qbhQpzFYpitZrnqrxmDYnM5NRKM9sbVRd
+         ObJttNzkvIFoHAnDw/dc1FzxPIDbCkDMapln7l3p3MC3dL4d/WjbqmDv6TGyMSbE3D2b
+         +ajx5S2X/vOBY+o4RVCUX7W9iN9Y4dlBALnv/rJYRdL88R8lr0XPPjVqgEtVlEDNZnso
+         T2vuvF0CRlPcEFyi0z4HeKVU5GaSMIPG3r5cZpaP7sxS9WUYpmC6/ujKXF+VPJBGx4qr
+         EIYG5MjczXli8ozYfcTMZGCrTGU+LUbIPRROvtA46ITFX8eMAan4GsCWkFLWMapYQwiY
+         g2gw==
+X-Forwarded-Encrypted: i=1; AL+hErHBl7RnH+cMLAYKHnZe1H0j5G6o5w3WlDkRGp4sfluuH0kC22yiHuHjQA0imbrLthrXNAWQN/rPQiI5hzc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJij5QRG18luK0gS7MX/b1KkdyU/6AybH20HNAFLVH4eFK41Tj
+	lXHQziaYGNT9qSxEXhGKYmG4wI76+G7tFaMff9aUfl+9T8v+YFrRYXo+CH0N63SNbQ==
+X-Gm-Gg: AZFdTZfA87n2XKsyz7vMuzol0hZqR9Q/DusBQH4uH1MyutB36JR53+N+7GvXQN4NpSm
+	exTgZ4KXvLwjJEdEgFDrKFnRmnwJ7GpV/agDvnbQiNr0vB5T2cWHqeboeXwBB93ClfNnm37roEK
+	h0MjXvtVTmKFwl/t4xjmjKvZrcpZm2wNBO90/P/1uyFa3OSS4FzI95XjX7dSv/LB7fJKAE1Wn6y
+	TpVxjb4KbED0oW0qW7PU0PRwIzswoM7jsQ8UD/2bYH92iTaIRTVG/Relo/9LtNWJPXhkr7u6xRW
+	Zd2HvF8kQ/w1aGkF3Bj0cOr/4yQBU2UmkodSJK2pydAYI3Ct7qI6j8HXG8R3A4S+RBEzcgTwPbl
+	pBQSm4DDw176an3EZNzXKvJjaawtU/A5qrGp9t/H07tGs1EE6M6bDkW9tH0JKW/Fyz+ht41vDqh
+	OeE7lzsvGzFItA22qYkyQNq/JPApOh0fuFbimNWTzLXm0tNOAQg2jEXGKGMzQMI3mzgiq2ySFF3
+	R6tMYvtFuKEzAR9rAZwXYKm+uRGIeoFjtXUsO2BRy0MFat9zjDDF/h15Rc7YNFsj1CTPMwcIJXt
+	jaZLeY+JtuBq4fpLI7F5crX8Paey3M1/G0xIaTJsyRAEzPHc5AMsgtnT8HdsPo1l6I54n9JEXRj
+	M34XdXJGZ/VLK0azaz2aXAuFXCM/Qs93goVev4qoC2xkzcMK0hEMCMDfLkxR+1+N/6MTAUMBnWA
+	AuKJ8YharqiovLQsHHik2X8hYzoY2GAbtnMKAUlurHYl1qUsuaOO6xxJN4s89GrMl5xAvxgYbKJ
+	W/enL2msNKAeBVe1bj6TSxRWc1G0i3cg+GqcDqh2mRmy1FCZcahk4hZsV2qWG/u04N+TFMZ0Qjs
+	COrArhOTU47eRCgqUmBn3Lybh0RTAto+e5g=
+X-Received: by 2002:a17:907:7291:b0:c51:5589:355f with SMTP id a640c23a62f3a-c56a32730c1mr336480166b.5.1797594773714;
+        Fri, 18 Dec 2026 03:52:53 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c598ad56247sm9857366b.37.2026.12.18.03.52.51
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c598ad56247sm9857366b.37.2026.12.18.03.52.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:52:52 -0800 (PST)
+        Fri, 18 Dec 2026 03:52:53 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -112,9 +112,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
 	Vitor Soares <vitor.soares@toradex.com>,
 	Aishwarya R <aishwarya.r@oss.qualcomm.com>
-Subject: [PATCH ath-next 1/8] wifi: ath11k: take the radio of a TX completion from the frame
-Date: Fri, 18 Dec 2026 12:52:44 +0100
-Message-ID: <20261218115251.1475297-2-julius@bairaktaris.de>
+Subject: [PATCH ath-next 2/8] wifi: ath11k: skip a TX completion entry the TQM or firmware did not release
+Date: Fri, 18 Dec 2026 12:52:45 +0100
+Message-ID: <20261218115251.1475297-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218115251.1475297-1-julius@bairaktaris.de>
 References: <20261218115251.1475297-1-julius@bairaktaris.de>
@@ -129,108 +129,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The software cookie of a TX descriptor carries the pdev index of its
-radio in DP_TX_DESC_ID_MAC_ID, a 2-bit field.
-ath11k_dp_tx_completion_handler() reads it back from the WBM release
-entry the device writes and uses it unchecked as an index into
-ab->pdevs[], which has MAX_RADIOS (3) entries: for a release by the TQM
-directly, and for a release by the firmware through
-ath11k_dp_tx_free_txbuf(). A MAC id of 3 reads past ab->pdevs[] and
-takes what follows as the radio; a MAC id for which no radio exists
-gives a NULL radio. Either is dereferenced.
+ath11k_dp_tx_completion_handler() takes the software cookie of every
+entry on a TX completion ring and removes the frame it names from the
+TX IDR. Only the TQM and the firmware release TX frames, and
+ath11k_dp_tx_status_parse() fills the status for these two only; for an
+entry from any other module ath11k_dp_tx_complete_msdu() warns and
+returns.
 
-The frame names its radio itself: ath11k_dp_tx() stores it in the
-frame's control block before it queues the frame, and
-ath11k_dp_tx_htt_tx_complete_buf() already takes it from there. Take it
-from there on the other two paths too, and stop reading the MAC id on
-the completion path.
+Such an entry is not the completion of a TX frame, and its cookie was
+not written by ath11k_dp_tx(). Qualcomm's open source host driver for
+this hardware generation (the WLAN host common tree on CodeLinaro,
+dp_tx_comp_handler()) skips it before it looks up a descriptor: the WBM
+reports internal errors, such as a NULL buffer address on one of its
+input rings, on a fixed WBM2SW ring that is also used as a TX
+completion ring. When the cookie of such an entry matches a frame that
+is still queued to the hardware, ath11k takes that frame out of the
+IDR, leaves it mapped and never frees it, and the real completion of
+the frame then finds no frame.
+
+Skip such an entry before its cookie is used.
+
+No firmware is known to put such an entry on an ath11k TX completion
+ring.
 
 Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_tx.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index cac970c92806a..5b357a7f1d1f5 100644
+index 5b357a7f1d1f5..75330b6c5725f 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_tx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -284,8 +284,7 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 	return ret;
- }
+@@ -728,6 +728,13 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
+ 		tx_status = &tx_ring->tx_status[tx_ring->tx_status_tail];
+ 		ath11k_dp_tx_status_parse(ab, tx_status, &ts);
  
--static void ath11k_dp_tx_free_txbuf(struct ath11k_base *ab, u8 mac_id,
--				    int msdu_id,
-+static void ath11k_dp_tx_free_txbuf(struct ath11k_base *ab, int msdu_id,
- 				    struct dp_tx_ring *tx_ring)
- {
- 	struct ath11k *ar;
-@@ -303,11 +302,11 @@ static void ath11k_dp_tx_free_txbuf(struct ath11k_base *ab, u8 mac_id,
- 	}
- 
- 	skb_cb = ATH11K_SKB_CB(msdu);
-+	ar = skb_cb->ar;
- 
- 	dma_unmap_single(ab->dev, skb_cb->paddr, msdu->len, DMA_TO_DEVICE);
- 	dev_kfree_skb_any(msdu);
- 
--	ar = ab->pdevs[mac_id].ar;
- 	if (atomic_dec_and_test(&ar->dp.num_tx_pending))
- 		wake_up(&ar->dp.tx_empty_waitq);
- }
-@@ -388,8 +387,8 @@ ath11k_dp_tx_htt_tx_complete_buf(struct ath11k_base *ab,
- 
- static void
- ath11k_dp_tx_process_htt_tx_complete(struct ath11k_base *ab,
--				     void *desc, u8 mac_id,
--				     u32 msdu_id, struct dp_tx_ring *tx_ring)
-+				     void *desc, u32 msdu_id,
-+				     struct dp_tx_ring *tx_ring)
- {
- 	struct htt_tx_wbm_completion *status_desc;
- 	struct ath11k_dp_htt_wbm_tx_status ts = {};
-@@ -419,7 +418,7 @@ ath11k_dp_tx_process_htt_tx_complete(struct ath11k_base *ab,
- 		break;
- 	case HAL_WBM_REL_HTT_TX_COMP_STATUS_REINJ:
- 	case HAL_WBM_REL_HTT_TX_COMP_STATUS_INSPECT:
--		ath11k_dp_tx_free_txbuf(ab, mac_id, msdu_id, tx_ring);
-+		ath11k_dp_tx_free_txbuf(ab, msdu_id, tx_ring);
- 		break;
- 	case HAL_WBM_REL_HTT_TX_COMP_STATUS_MEC_NOTIFY:
- 		/* This event is to be handled only when the driver decides to
-@@ -695,7 +694,6 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
- 	struct dp_tx_ring *tx_ring = &dp->tx_ring[ring_id];
- 	u32 *desc;
- 	u32 msdu_id;
--	u8 mac_id;
- 
- 	spin_lock_bh(&status_ring->lock);
- 
-@@ -732,14 +730,12 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
- 
++		if (unlikely(ts.buf_rel_source != HAL_WBM_REL_SRC_MODULE_FW &&
++			     ts.buf_rel_source != HAL_WBM_REL_SRC_MODULE_TQM)) {
++			ath11k_warn(ab, "tx completion from unexpected release source %u\n",
++				    ts.buf_rel_source);
++			continue;
++		}
++
  		desc_id = FIELD_GET(BUFFER_ADDR_INFO1_SW_COOKIE,
  				    tx_status->buf_addr_info.info1);
--		mac_id = FIELD_GET(DP_TX_DESC_ID_MAC_ID, desc_id);
  		msdu_id = FIELD_GET(DP_TX_DESC_ID_MSDU_ID, desc_id);
- 
- 		if (unlikely(ts.buf_rel_source == HAL_WBM_REL_SRC_MODULE_FW)) {
- 			ath11k_dp_tx_process_htt_tx_complete(ab,
- 							     (void *)tx_status,
--							     mac_id, msdu_id,
--							     tx_ring);
-+							     msdu_id, tx_ring);
- 			continue;
- 		}
- 
-@@ -754,7 +750,7 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
- 
- 		spin_unlock(&tx_ring->tx_idr_lock);
- 
--		ar = ab->pdevs[mac_id].ar;
-+		ar = ATH11K_SKB_CB(msdu)->ar;
- 
- 		if (atomic_dec_and_test(&ar->dp.num_tx_pending))
- 			wake_up(&ar->dp.tx_empty_waitq);
 -- 
 2.53.0
 
