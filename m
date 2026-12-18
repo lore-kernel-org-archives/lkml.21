@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630219;
-	b=1WkSdqPMhOeQakweJNMWnTM5W13LZL337e/1Dfvyt0vn0+p+p1Czy748Bn8wCCArvIMH
-	 EpqwMinlhbqGrfhLkJK9auJXrvkYKh7q61IzlnocQlDy8IkMqoUQuDaeeTbZQDSRmzV6z
-	 MbeJWI/oyi6KIu9ByZP2gEKWDIcAk7qvdcEOrf/Lt6Gt4Z9SZQ8NHl5m6uKS/sIWf+AnJ
-	 RNoBzV91AlicV4t+eheVWN5UsjFdoNdWIxAH5s6vA0hNyCMyMYDM8KNEk4UwOlsSH9KQF
-	 wRxB1NKo4+++jioyYC9hsfybQ0SdXNuQ0hUwMIUg5npbQ0ARfVjtEqhLIBjB+PJJOXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630219;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
-	b=rl7AWdll6mfr0oAp2GYNOOHdHEANowQdyc/KBZtz6KatHafU8pbCaJvzVS56HWvXuHdw
-	 zcXV8ccErposBNBGAqBlm5hFyGYTUa80UU/i57KO3bUk4C6zp80AW3N72dIiA72OPJjgb
-	 0cV7gky51GZc87n6W/AajpovgGHk0aLftxD0fCrAdGZN80W8VLNH9JmGxqLHRb46N0kuu
-	 D4kF0A7etcYpvfOn3WZwFsq2WTWza3vhgKd5YQwOEa+JPovHn2/SLpPKOBv6c66wJP6qm
-	 HM1iow1vN51P5GYXvgAQ0lpGPxPLjg3uJmihg6gCVmioTsSK0wEvSdUISFwB7p4tPKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.100
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797630233;
+	b=4jzCGFHImGbSofDGtpT4k0ucDvkMQLU2j9lj0YdMBcIzdMudD/s256jJKWr2QiMq4CrH
+	 JE09v6BIoGLSR4xt2e7STQD0Er3jxIiIeliwZ8l2J67H8NFZonmYEo7sL7wHIxngRcBPA
+	 Nd9KOMpgXtucM1cKz3EuKgFQdjC8eZ+eD3WpH1dHV5eViu669qYiqFb0HDfK82oQ4CSpm
+	 E+/GzATiaLNp3DYi9z2ECSuFshVYaklyvhBCaCQjIzWEgMQXO+EE8wbqmcCuh6V2Ptqaz
+	 2TEjdA/r+H7sLERzLB+Nn28Q+F+/ly3wzQ2F3EJIDTkx5WoeekMspJyedgyuMan4gTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630233;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+	b=YYWLyQmHeXXCmVqiXX5e17dw9JdgV2x3xcSnzXmWt/XRzupHdRPU+xI7ak+IVKkMVQ88
+	 IKzaYrz5pFKZPXPXMka+ewhKXvRwrQQgjpIodLB72RgUlzE07BALVCe5vK61cfDaZv/ok
+	 34rPuAHizg9CnJHWIpCPDFa7ccaIKGzdYNQVk8kK1YJC47DzDLo2eQQqWIpA0znE9le6F
+	 T1B/04gCwZb4KpzKV8eg+yKsE4z6GvG0HZp0e6X92uBUPFSMraejfGeFgc3vEFOePTbT/
+	 LSflEIPL7CB1iVFwo5q2TlclLFPupQakQNfdUrCgKcV54M7Rcp4nypHLAhbgnnrIIJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=RtLV4ov5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.192.100
+Received: from YT5PR01CU002.outbound.protection.outlook.com (mail-canadacentralazon11021100.outbound.protection.outlook.com [40.107.192.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4225C606A32D;
-	Fri, 18 Dec 2026 21:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6151E606A32D;
+	Fri, 18 Dec 2026 21:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6151E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0v6qJZ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261D1F000D9;
-	Fri, 18 Dec 2026 21:43:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797630218;
-	bh=FiHOi2ReQZrGUcPZ6LoGPF2At/OCrC5HEuTjWrrWZLo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=V0v6qJZ2EB0fECiMkTH2eFA0Hk9gayewEfe2t/6zwjecIVec3wQmXlz6ENTjpdlE1
-	 s8QYOnWfCziUEpYilIvxutS88SMaYSaqIAZzL45mPu0AGTzkZ/8OUY0HK1ZuNKfro9
-	 00M59jovcM4WnlS388no5Mj1zXfUxhEHoXFCcnR2SRYTnnUrHUlsyWqf53fc8PZpCV
-	 bn3jCAHvrBd7ATqF1vLMIcFF6Zu7bL074pHYPoIFebqqOlLBGsEOP0ytwM7HRglUp4
-	 Sn2xAejlEbgtAweHZLe2oaMwIQ3hot13VmLy4T0j/5+6QbUfABGZiPWXKcZB7C4sfl
-	 /Lbi6vP95m+wA==
-Date: Fri, 18 Dec 2026 15:43:37 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Oliver O'Halloran <oohall@gmail.com>, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] PCI/AER: Expose AER configuration registers
- through sysfs
-Message-ID: <20261218214337.GA3072684@bhelgaas>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=RtLV4ov5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mfquMHw0cfzIkdUa1+8rUraW+p/gtohHNd1+3ajxfNX2kBYompE8waiJ9k6+guk4yN0AjNYOI7T8nVARng/0YrdSIwj50pvskcdnoSY8SIv1fTG5O1AzkKdoApj9yuS/KujwwGXoEX5v9seP8pHjJx0g3Kh4YNnZl4RuPWoYHSlcGoAoHseDSzAYgmu/b5XruGBF61yyBpjo3965fuUNWIaBqngBiHnmyTZ/1c8UtGWyz+4gNEKAt3jKLxbmjbockR0n9Kc0BQZWoR403iROZDLhEKh3MAiBuCgIGOysMSUWkwPotHP1S3+bG7xKeoJnN9dG8cDGcFZuYpmCkpZSvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+ b=DnKq+N4zQrgauIj6FVHLLUZv3hPbrnhajbR6rO5yt15u652H8BXuyMPtQisXL8skf1Hoe7VHbFXpqZHcllOT+FWd8ZSkBkLzsRCPIeaNrW+d+tsE83D8DyhZF4KLIJYl7PZasIZ0QEQvA4/htsVGDmGf2K1vJeKYiIDvTjMTBsJ1kPZTnVQ34+ES+MWbe27UAtMSQm7WIPz5vIU4M1oowpviBtiJluvXhcaBbMYQi65tRoVOqNzkFQe4JUle/lTX7E3OKtHJllGw8aggKtj+RKFyoCtWVfxwiFU6bBE/FmYpsHjlCGEmr6t3jN/ssomjK6pPhRhtMGONMIZFKKk5VA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hCP0I35ZIp2e73mn8k/WBaLfIWowJnZE0EWkt78jUok=;
+ b=RtLV4ov5QaJf7bOxjMnllOllKKN3qfCaBaRER0ZFlZMptolxdClW/q+S4dXWfj1n4qi0//ZweiaEmcPzYZIoViSdKv8WU4AdXcImhCcFpJjZFZ6dgfXr9EWD/xtucLMWn8ORXu8x30x9K9zRdwoC1UYPPBQKwr/VUUjZ9P0rOHFyHMl90GwhjGMzNG8ZMfKo9+CjKPKA7ojoj9oDUboB8fjXxbrCi5nFKyxlCG243aGkfSqCtIulqW5udUvE8c6jOrYcEaH6ndsNrPPtjTRSvVbBVQven4OdOcL6rn6CDOvGrNh/W43rKTiE8IT/4sHmvlyKPfYtxVoNiJXWZB/yUw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by YT2PR01MB8150.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:b1::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 21:43:47 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 21:43:47 +0000
+Message-ID: <d0743337-1839-49d3-a536-9cfeb271a91a@efficios.com>
+Date: Fri, 18 Dec 2026 16:43:46 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/8] locking/rtmutex: Stop spinning on the owner when
+ the waiter is woken
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, will@kernel.org,
+ boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
+ clrkwllms@kernel.org, dvhart@infradead.org, dave@stgolabs.net,
+ andrealmeid@igalia.com, shuah@kernel.org, juri.lelli@redhat.com,
+ linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
+ <20261217184253.949709-2-mathieu.desnoyers@efficios.com>
+ <20261218150249.jBh7NvQt@linutronix.de>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261218150249.jBh7NvQt@linutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0391.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:108::9) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,106 +104,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218204840.2828292-2-rathodpriyank@google.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT2PR01MB8150:EE_
+X-MS-Office365-Filtering-Correlation-Id: 167d5d8a-c9a9-4aba-672e-08df5d4ffeeb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|10067099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|4143699003|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	uhq7Ey20DY/oF4XyQauzgAYmUG8c4qIsQwkg4hIajlACDFrA5ehHRtHcHzQ2AdVNDaZPfMkJtXdFOGunq9VSvoU91paPx9j4JpLq6lYpDU1YXhRkJyraR7HFDZkwotbqznjY9hGcwyR6TLNfN6y7LcRxMTayXvy/HvdadvQhnaIqxWtFXcwQZYjCzrRirecJ0q/H8NWx4ZffiziWSFxe9A4pAQdtiTyTwL9agLbmLGvRjqTo7LNF+D3utLWXQiMaYuMbt1wNewSC7l+fmmfKFdLx2SmdgERO7ZTfjfn6xFuBCjmX/XU4llj56w0byAZBAbedp2Gf+sZdpUTUQCKT355I8f58TqeSrzqpJ+iG8umPKLydH1j1p0zsnH82+YN8JGm93MkP3gZngkXmZIFaq0spzrJa7enTVQ6i5faA++UjiiBSJQvvdY2hucCE1mF9Mk88JXPV5T78UW+sosy5Ur96NAEds/i9KyXmh9cDto/KdWw/qe3u233NZwu79xtoNtZORACaYu3J00wVhlUXxlZfZWgubeXhjYxjxiImZPHsHr8b2gd6xncNBrCVDmd0dPwhFyo8czgKBXp9IP1LFwhxG9T83/pkyFgoKn5eq28=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(4143699003)(56012099006)(5023799004);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?L0hxVTMzaDFIbE1IZEhkZERYT1JneGduNzA1UW05amZLRXRZTkNvS05qT2l1?=
+ =?utf-8?B?WWRTaFFmNThMRklXRGJubTBtNEx0OW5PaU9SdVdSYUd6NGx4Vm1DUHV6SjYx?=
+ =?utf-8?B?Sy92QU9hekRvQjNTWEdVVFdYTEg1YUtRSEZEbjBIaTdNbUFkaVZCbXNqVkxi?=
+ =?utf-8?B?UzloM1cxcG42SzVCYUZNaHRyMmZFS2Y4emdDdXl2bGxuSVBhT1ZIblhSeklS?=
+ =?utf-8?B?VkJUVEsva2JMVjhYSGhBQUVkZXNxd1llaE45U3B2OUQxMzBUUkVWdGJwcUxG?=
+ =?utf-8?B?VzYzbXZVZGtaQzUvQzkreW5VNG5aa1VSNDFwNjk0NjU1OEtqMVFtOW1jeEFv?=
+ =?utf-8?B?SnJ5SjJPOGFXYi9IY0w0NlRta1g3Q0ZtQXk0MFZpRDdtMitNSng0bjdxV1ZJ?=
+ =?utf-8?B?ekRqaURmWWZzcG1kZ2JUOEFtZTNJMW85aEVUb3ZvR2lIY3hIVVZqVWhibThI?=
+ =?utf-8?B?TkNPMUxzQ1VZZGtyTUV1aDZKYmQrNzdmUzJ6NitJTWw5MVhIU2FaRnRFaDdk?=
+ =?utf-8?B?ZldFdEFJTVd3dUVQNURsRUovMUZUQ21UTEhDSmh6QmdQZzR4SjFDcFN6YzBH?=
+ =?utf-8?B?T0xlK0xIa2Q4Y3JNbEprZGp0NWFHSThDVGxHUnM2dzFzS1pYQ1F2V0RWNEhH?=
+ =?utf-8?B?RXI0ODZhMFE4aDBrd2k4RHVTbHF1NkRaWmZEdHQ2NGsxem11RDVxc0hOQXZ2?=
+ =?utf-8?B?MFA4REhMcDhqVlRxeHNIN3BlNW1zWGp3MkFHWm8zYTdlUEpTSnZSamMvZlY2?=
+ =?utf-8?B?TEVhVnZZSEhpczR3aTZaNFhzeTVZMSsyZEtlaHBpL29jV050THBtbVJad3pY?=
+ =?utf-8?B?YXhyQjBLbldNNjlrbmwrZGpJYzRPYWUydHFhR2ptOVU4REhrSFU5bzExcnlO?=
+ =?utf-8?B?a25IcWdpVUh3bUdFc21ueVBGT3RIRlFJV0dsTkFFRlJtRVVlWkFTSGRybmlR?=
+ =?utf-8?B?TFVyMTNJbnE1cUNseXlwM2Vad3dUT0EyUnBSZ1hoMWdEK3l6TnBiUGxVSGdP?=
+ =?utf-8?B?eWJ3eHFuM0ZtWFkyeU82d2F4VGZReWxsNys5QnFJMFRjcVpBUFNabFRLRWY0?=
+ =?utf-8?B?bjFJalQ1QWFiUFVqaVFUZ2ZFNGRCVmpxRDR1R29CNkJIYUVJTjBpVTZVeGkr?=
+ =?utf-8?B?a290MUFwV3pPNHVyZjNtK1lPckpVcUdSY21iY09SWXduQkNTYjM1b3cveVZZ?=
+ =?utf-8?B?TEJMNFNHSlJ0VTJscHBrUXkvbThGNDNlV3g5TlF6QlNPeGljU29TN2svd1hX?=
+ =?utf-8?B?L3JrKzkwUmxHK3d1U05KVm1DUUlGc0dtYmxuVGlpZ3ZNanI4WGhEYTZqUm1n?=
+ =?utf-8?B?Y2dRaU9Gbm1aMEc4TzVBSlZBWEd6ZEdVY09DQXJ1NVdnQjZnUGJrOXhtNlBH?=
+ =?utf-8?B?c0t4Y2x1a1ArUmZQNjR6Y2dIcXlUQzVkaGZyQnNaQlhQWC9qZ3VmbjJNTGxF?=
+ =?utf-8?B?ZXlCbm9OWWFwYW85QWdISkFPWDQvN1FUZGZUMnJFUjJqeittckVKNzFWRGN3?=
+ =?utf-8?B?NGpUZGVaS3hodEs3SUxvTFVMTGh1ZmRJNG9sS3hkQjdEN2NXWXNlMUZsRTVY?=
+ =?utf-8?B?QnR5dUZtQ3R1VmN4UmFSWUpBdmt4L0grRlJiZWVZcGo0NCtFNmhwZ2pTVkNT?=
+ =?utf-8?B?Yk9uSEtkbGF4Z2R6dDIvYkV3VnRmNThFQzNwRnlleG5LUUltcVlkWkE0T0x2?=
+ =?utf-8?B?YWQ3U1Z3WDNBSlpuM25waDVOZ1d6WVAvenFyTWlzL3lCRlNRbXVvRmRyRFVJ?=
+ =?utf-8?B?ZHQ0NlNiSUs0M21yVmxaRFFxaHRvRnphdFZwcmVXUk1hZmhPNVdtNmRJUjVa?=
+ =?utf-8?B?ZFhUL2hGVEtNZkh3K2tPOVo4aDN4WWhQNFEvRHpGWld0N2hzOGN0dnMrclE2?=
+ =?utf-8?B?QWY4T0tESXZNUHFZbytGdVA2UkRodVJnNWpYOGllUWFLSDh3blRFL2RQb254?=
+ =?utf-8?B?MVQwZHREZTJ0TW1tRzdRZURPeTh6UWZkY2VCNHRUbHp5R1AzdU9VaFM3YndG?=
+ =?utf-8?B?ekNwcmdLMmk2cEpaWThxNVdIZDZBeC8xZThhNzZONVVHWXdBSm1DN0k0MU1m?=
+ =?utf-8?B?WVl3aWFnQ3NETHRZMWFKSHJtd200dldueUpsN2ZpdGJjSEVSV3Y2RjBJVkQ0?=
+ =?utf-8?B?Y1Z1dkYvSkgvRitoK3ZWNjM2WWkvUXlJWThIUlJHV2d5eFZMTEVNQkZBY09E?=
+ =?utf-8?B?Vi9nVXNTeDJUeUtpVCtzQ1EzUGtHVHVHRDhzajRUejR2dFc2OStJYlIrRnF5?=
+ =?utf-8?B?UnRkZWlBU2ZVU1pXRXlUMlFpOUREL1haR0N2ZThiQ0MxYmV2czM2NnRYckgx?=
+ =?utf-8?B?R3V6Ti9RWnBNSHczN1lscThyTmNCOStFSEoyQzNPa2lEcC9WOXN4MERJZzNL?=
+ =?utf-8?Q?DDNirbYcakvjTKqs=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 167d5d8a-c9a9-4aba-672e-08df5d4ffeeb
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:43:47.1292
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +QWS5T4yD+xe+h1bKKEaNdM1MWhcHoAPlrAG7J9hbAsjRGn6i0K/Z3qh5+SIGXUNFiF1BVjW0I3DMw31oaPc6NetIPvWU9VkB7o2AarD5/k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT2PR01MB8150
 
-On Fri, Dec 18, 2026 at 08:48:39PM +0000, Priyank Rathod wrote:
-> Expose per-device AER configuration attributes under
-> /sys/bus/pci/devices/<dev>/aer/ for AER-capable PCIe devices:
-> 
-> - uncorrectable_mask, uncorrectable_severity, and correctable_mask
->   (base-16 hex, preserving existing RsvdP bits, rejecting new RsvdP
->   bits, and forcing Undefined bit 0 to 1b in Uncorrectable Error Mask
->   per PCIe r7.0 Table 7-149)
-> - ecrc_gen_enable and ecrc_check_enable (non-VF, gated on capability
->   bits)
-> - root_error_command bits [2:0] (Root Ports and RCECs only, requiring
->   an active AER port driver binding, deferring writes while IRQ is
->   disabled, reading PCI_ERR_ROOT_STATUS first and W1C-clearing only
->   currently set stale latches for newly enabled classes per PCIe r7.0
->   sec 6.2.4.1.2 & sec 7.8.4.10 Table 7-156 when enabling a class whose
->   shared status bits are not already live so already-enabled classes,
->   still-disabled sibling classes, and SFW bits [10:9] are preserved and
->   aer_inject XOR emulation cannot toggle unset bits, preserving bits
->   [31:3] including r7.0 RC ECS SFW bits, filtering aer_irq() status
->   consumption and W1C acknowledgment against the enabled classes in
->   [2:0] without disturbing disabled classes or SFW bits [10:9],
->   invalidating stale (UNCOR_RCV == 0) or half-enabled wrong-class
->   (FIRST_FATAL mismatch) ERR_SRC IDs and setting MULTI_UNCOR_RCV when
->   both classes or lingering latches are active, filtering
->   PCI_ERR_UNCOR_SEVER in is_error_source() /
->   aer_get_device_error_info() while preserving masked bits in
->   info->status when only one uncorrectable class is enabled or when
->   draining a lingering single-class latch with UNCOR_RCV == 0, and
->   preserving disabled error-class and SFW status bits in
->   pci_aer_raw_clear_status(), aer_enable_rootport(),
->   aer_disable_rootport(), aer_root_reset(), and pcie_do_recovery())
-> 
-> Restrict access to CAP_SYS_ADMIN (0600, or 0400 read-only when AER is
-> disabled, non-native, or on VFs), enforce kernel lockdown, and bail out
-> early on disconnected devices before runtime PM.  Use
-> pci_config_pm_runtime_get() for read-only sysfs attributes so D3hot
-> devices are not woken on reads, and a shared aer_pm_runtime_get_active()
-> helper for sysfs writes and pci_aer_mask_cor_error() so D3hot/D3cold
-> devices are resumed to D0 and pinned active when runtime PM is enabled,
-> writes still succeed during the enumeration window between
-> pci_device_add() (sysfs published, KOBJ_ADD emitted) and
-> pci_bus_add_device() (pm_runtime_enable()) where pci_pm_init() has
-> already powered the device to D0 and marked it RPM_ACTIVE while
-> last_status == RPM_INVALID (via RPM_TRANSPARENT fallback), and
-> runtime-suspended disabled devices or D3cold devices are rejected with
-> -EACCES after settling any in-flight transition via pm_runtime_barrier().
-> 
-> Split serialization into two regular spinlock_t locks (avoiding
-> raw_spinlock_t across PCI config ops that may take non-raw spinlocks on
-> CONFIG_PCI_LOCKLESS_CONFIG architectures): aer_info->lock (acquired with
-> spin_lock_irqsave() because pci_restore_state() ->
-> pci_restore_aer_state() can be invoked from timer softirqs) for AER
-> config RMWs and saved capability state updates (including
-> pci_save_aer_state(), pci_restore_aer_state(),
-> pci_store_saved_state(), pci_load_saved_state(),
-> pci_aer_unmask_internal_errors(), and pci_mask_replay_timer_timeout()
-> via pci_aer_mask_cor_error()), and cacheline-aligned aer_info->irq_lock
-> grouped with root_err_cmd, fast_cmd, aer_irq_bound, and aer_irq_enabled
-> for Root Port / RCEC aer_irq() status consumption,
-> pci_aer_raw_clear_status() Root Error Status clears,
-> __pci_restore_aer_state() Root Error Command restores,
-> root_error_command updates, and AER IRQ enable/disable/bind transitions.
-> Keep fast_cmd as a superset of hardware-enabled classes across enable,
-> restore, and update transitions, flush posted ECAM writes to
-> PCI_ERR_ROOT_COMMAND with a config readback and mb() before narrowing
-> fast_cmd, and re-read PCI_ERR_ROOT_STATUS under irq_lock in __aer_irq()
-> so aer_irq() returns IRQ_NONE locklessly without config reads when
-> disabled, skips irq_lock even when disabled-class status bits remain
-> latched, and never acknowledges stale pre-clear status.  In
-> aer_root_reset() and aer_enable_rootport(), clear enabled Root Error
-> Status bits and re-enable Root Error Command under a single
-> pci_cfg_access_lock, aer_info->lock, and aer_info->irq_lock critical
-> section (and atomically disable interrupts and clear enabled Root Error
-> Status in aer_disable_rootport()) so concurrent root_error_command
-> updates cannot leave stale latches for newly enabled classes.  Disable
-> firmware- or kexec-enabled Root Error Command bits via aer_disable_irq()
-> before devm_request_threaded_irq() in aer_probe() so pending
-> level-triggered INTx lines cannot storm before aer_enable_rootport(),
-> keep root_err_cmd and IRQ binding/enabled state authoritative for
-> PCI_ERR_ROOT_COMMAND[2:0] on native AER restores, and guard
-> __aer_enable_irq() against re-enabling interrupts after aer_remove().
-> 
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
-> ---
->  .../ABI/testing/sysfs-bus-pci-devices-aer     |   95 +
->  drivers/pci/pci.c                             |   12 +-
->  drivers/pci/pci.h                             |   33 +-
->  drivers/pci/pcie/aer.c                        | 1572 ++++++++++++++++-
+On 2026-12-18 10:02, Sebastian Andrzej Siewior wrote:
+> On 2026-12-17 13:42:44 [-0500], Mathieu Desnoyers wrote:
+>> +            /* If became running, trylock again or abort (signal/
+>> +             * timeout)
+>> +             */
+>
+> If you are going to repost it, you could think about making it a single
+> line or a proper multi line comment.
 
-This is a very large patch for something that merely claims to "Expose
-AER configuration registers through sysfs".  Break it up into
-digestible pieces if you can.  And you can slow down the cadence,
-especially with the merge window coming up.  Once a week or so is
-plenty for now.  Gemini/claude/etc does a really decent job of
-distilling concise commit logs.
+The next version will put your comment on a single line:
 
->  drivers/pci/pcie/err.c                        |   56 +-
->  drivers/pci/quirks.c                          |    5 +-
->  6 files changed, 1663 insertions(+), 110 deletions(-)
+--- a/kernel/locking/rtmutex.c
++++ b/kernel/locking/rtmutex.c
+@@ -1511,9 +1511,7 @@
+                 * the rcu_read_lock() ensures the memory stays valid.
+                 */
+                barrier();
+-               /* If became running, trylock again or abort (signal/
+-                * timeout)
+-                */
++               /* If became running, trylock again or abort (signal/timeout) */
+                if (check_wakeup && task_is_running(current))
+                        break;
+                /*
+
+Thanks,
+
+Mathieu
+
+
+-- 
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
