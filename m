@@ -1,45 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624841;
-	b=Q+wIDGhCdny2l4TvOslTElhGKKfj0/M51jROIFF1RFwl4ilbPAJpkhfuHqhQLyBPKZLd
-	 O4V0w5H6vvURzCySTOne/lZKs2lPD1SFMBofmRYGznoF0G0FOY4JAwkMpuie567mHNs1C
-	 VqwsOS17qN93uvLdatK52ZDz2B5YSE1I/ArB19Pq6IYso9CC7jhVLuC6o1pC5OwL6wvKK
-	 caVLFnm/ciBaErnDmpNENyAsd6Wf65yWOS246lmCJxl00DXNkgXdkY5LJBh8Zx5Ude4F8
-	 YfnMXlBsdlr9P3R6pC4b67gfXj9aIeXCuJXOJ0CbRbeUxAwKKQjwCJXLjJRUL8h+Z1w==
+	t=1797624885;
+	b=HeJwvSGXvrZtCOM5pQJec1v9KwadnNwyZrx/PGJfAykkO54ptP/aJbDH/7BhRe7n5tY2
+	 W2CDTpGsxRaImQI9vdzvWy3sgYg5gisAiTK6dbwXycBvwFe6uSoRO9X1oXfFEGXBS2sZa
+	 K7F7nHPzVG8TcJnls7ArSt0ZFCR82B41q3ACM7gUUU5+EZhMrk4GycRfa5evjPup6nkR4
+	 EUdqzl7OiEs58jJ5ig30P9Io8BLg2aBc18C0vGOA6DT+7Sqvd2k7gmWuPUkL3bE5cgiRb
+	 p8AY2YZnAVlhzF6vU5GZpHrNU5l61iaxDrPKprG6U6IZLn5KOtc3421ejemaMhymliA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624841;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
-	b=h16QxEx767oPlA99aQ7QRZlQH7LCIKMKoVaS6wqZm3NnrApO6ZrHWOg2m7TEzscolwgC
-	 fjV6B/f0I4WkiCMYxHyWRGQ5F4zliDSmlPguhI/wdTtxKyUudPqfYatJ0M4oXt7TdtCrQ
-	 g/vks/uty/0gVnNyBPJEFh+DtZMaBQcxlTU5Ii9VNEwZpk3Y/kjQfuDV42HUN2eo++bIf
-	 K1S1sdRNRVZ7rJgtx0ala0aSlLOqPpuXANHOXi2QrBhtYFlpMzHG1FvbUGzJ48TCuzACv
-	 HFNscoNYFKp/Z7pajiVMdbyyQe8uKI6EarMAUiIlpsT+cjtJvFivI4y19Xyvv3MCsPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624885;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AuxoW8Q6KEKjQpLsEQNaVouW4PQmPxhTtsxZaQcZNpU=;
+	b=W7ffr2/jqRhAHXsItPLaS8rpm+rfoZR8IXL8+zzj23TSlY0cIUzr0XAFpg74/PxSfWRG
+	 YAVeQ7BKZzajD4N/+9U/pbpAbnnyDoR8PnHG/d8aZml0frDCUJltXPOmJsFgPCDQbjAlg
+	 psCiLReHWS/cREUB1H4FBo0W3JRqqnqHuw3TQ8EUwcP8nxbiZpUpAxC7hVX8OQUKUjUXe
+	 4Ys6I1bm8trGvTn56JTUsK6YUR1HaOygQWhAlI2dDOsZJ1KBMRqI4bMefIXxOnTb6xCFL
+	 xjP6M/FhIlML/mSv9VCDFL+ZdMWkY9H828h6rSG04fo7Apy7IGu5rM+cOR8ZEcPA6Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAzcHkg7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7DB4606A32D;
-	Fri, 18 Dec 2026 20:14:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4A0606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MhLh5XS5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9A21F000D9;
-	Fri, 18 Dec 2026 20:13:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAzcHkg7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F58D1F000D9;
+	Fri, 18 Dec 2026 20:14:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624840;
-	bh=zzuVyuhq2/DJShWABU/ikqpyUTf0FY5SmeOE02A69eM=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=MhLh5XS5uLC4quAQW4xBqnwjmg9wMSptEiQ8xmR0nUSqQWxar0UWZlg36/zTX2BtE
-	 fGBGzPQ8L3zON8qbGwLknm4xEE6VTJO2/WblPXPk7OoDZiGMmOTl6ncqj3nwRTkrUZ
-	 z2quv1bZwtN2gVRbtjewUmeCSkh6zci6YYeDAE1rr6TZro2BRY1YeZSiKTkI4pgTnU
-	 7qkHASjVNDbFpmkYHwHoNLttIOWY3F59vs3WUv+JdE8hsv7y7gKYNlHbknh5bPvq+r
-	 0FuCrdxCJAeqlVnlruUBb06+TySttLnCJM2kMUkKHMQEfTIkOaW8rjO+NouaczA+Jp
-	 p8WTDPd33C1vQ==
+	s=k20260515; t=1797624885;
+	bh=AuxoW8Q6KEKjQpLsEQNaVouW4PQmPxhTtsxZaQcZNpU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SAzcHkg7TMAmACEdxDUzhXmSdvp4QR1iIKy/9iGE9DEAG+GRN7GwPBxCUy6mnXu3t
+	 b0LW19oIe3xfmiYputRQwmvSqHm+1bwL7elUF8yQ/IkvG73jaVXFfgLNXauzJIWN52
+	 GkriGjSLDDmIwwG9tM+Y7p7VebYK3XO1RdWiyOCsMpwPdxHHI38lsfiL6aRHqEJLsm
+	 c/OheRB0OXKeYHQYcK5gnNwFVqgbp7uNWgGj+0E+3MTqHDQzRifNYiBj9SLwqrqzVn
+	 tQJSkPpJdyzdJDTbKmYDx7yAdLUG5JbXy5lyzi0wqkjBtbClTgwcct4FTIMSLScSJq
+	 Rk/rJEW/3fu3A==
+Date: Fri, 18 Dec 2026 12:14:45 -0800
+From: Kees Cook <kees@kernel.org>
+To: Coiby Xu <coiby.xu@gmail.com>
+Cc: kexec@lists.infradead.org, Andrew Morton <akpm@linux-foundation.org>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Dave Young <ruirui.yang@linux.dev>,
+	Pratyush Yadav <pratyush@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Jinjie Ruan <ruanjinjie@huawei.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 7/9] crash_dump: Check the function return codes in
+ restore_dm_crypt_keys_to_thread_keyring
+Message-ID: <1797519300.0839daca024acf68@kernel.org>
+References: <20260909003657.1570544-1-coiby.xu@gmail.com>
+ <20260909003657.1570544-8-coiby.xu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,79 +65,41 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 21:13:56 +0100
-Message-Id: <DNO4TLHQQ4GW.E7ESG0VVLQAV@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
- driver attachment
-Cc: "Leon Romanovsky" <leon@kernel.org>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- "Johan Hovold" <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@suse.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <dmitry.torokhov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
- <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
- <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
- <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
- <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
- <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
- <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
- <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
-In-Reply-To: <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260909003657.1570544-8-coiby.xu@gmail.com>
 
-On Fri Dec 18, 2026 at 7:37 PM CET, Andrew Lunn wrote:
->> What does it take for your tooling to properly work? Is it enough if a p=
-atch
->> series applies to your tree?
->
-> Base the series on net-next, and use the correct tag in the Subject:
->
-> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
->
-> It will then get picked up and run.
-> =20
->> If so, I think we could split out a prerequisite series that has only th=
-e
->> relevant driver-core and phy changes and subsequently merge it with an i=
-mmutable
->> branch?
->
-> That could work, but it would be more normal to merge the core now,
-> and then all the other parts in the next cycle.
->
->> I'd drop device_driver_attach_unrestricted() and probably go with someth=
-ing
->> along the lines of Leon's original patch in [1]. I could also imagine a
->> device_driver_attach_locked() helper, which would allow phylib to use
->> device_trylock() before checking whether a driver is already bound and h=
-old the
->> device lock throughout the fallback attachment.
->>=20
->> [1] https://lore.kernel.org/driver-core/20261105-device-trust-core-v1-3-=
-1e536825b4eb@nvidia.com/
->
-> The first version was broken in that it returned EPROBE_DEFER, when we
-> are not in probe context. So that part will need some reworking.
+On Wed, Sep 09, 2026 at 08:36:49AM +0800, Coiby Xu wrote:
+>  	for (int i = 0; i < keys_header->total_keys; i++) {
+>  		key = &keys_header->keys[i];
+>  		pr_debug("Get key (size=%u)\n", key->key_size);
+> -		add_key_to_keyring(key, keyring_ref);
+> +		ret = add_key_to_keyring(key, keyring_ref);
+> +		if (ret)
+> +			break;
+>  	}
 
-Yes, that should be fixed.
+What Sashiko wrote about key_size here is right: if the saved size is
+damaged, user_preparse() reads past the end of the buffer. Under QEMU,
+with a size of 30000:
 
-> It can block on a lock, but it cannot fail, there is no recovery path.
+  BUG: KASAN: slab-out-of-bounds in user_preparse+0x120/0x1a0
+  Read of size 30000
 
-Both [1] and device_driver_attach_unrestricted() in this patch can fail on =
-lock
-contention.  The same applies to my suggestion of using device_trylock()
-together with a device_driver_attach_locked() helper.
+It's the same for a key_desc without a NUL, in strlen(). Could v6 skip
+such keys? With this in front of the pr_debug(), KASAN reports nothing
+any more, and the other keys are still restored:
 
-However, neither [1] nor my suggestion requires introducing an additional m=
-utex
-in the driver-core.
+		if (key->key_size > KEY_SIZE_MAX ||
+		    !memchr(key->key_desc, '\0', KEY_DESC_MAX_LEN)) {
+			pr_err("Skipping corrupt dm-crypt key %d\n", i);
+			continue;
+		}
 
-If we want to allow blocking acquisition of the device lock, we'd first hav=
-e to
-resolve the lock inversion with RTNL in the PHY probe path. I suspect this =
-would
-require a broader rework.
+(Found and tested with an LLM's help.)
+
+-Kees
+
+-- 
+Kees Cook
