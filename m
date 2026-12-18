@@ -1,140 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606778;
-	b=shnYcoEMMOC/x2z5TBwCqrF52xFn5olS2n3yzfNf//uWN47c4bhuTPVSGv7qfUdyzKnb
-	 V+L4bKVegNKS+qozw72EvZnJhDFAlPDgfGHi2VE8v69IJW0e8yuE/7a+DUCU5p8iu9ijK
-	 RaAm5l7VDbZ/If2/g+0egbuinDHFPS0ACX0u5+KEW5gZgS4xwv/YJ3FhtbHyxzFek7owc
-	 fDBUpynBdyiBtB66tuvIwu2hqD5IMChlHmuK1RCYyrJNHBsGVUuAYuLioqffIchFswyqQ
-	 nm+d7OhnAvHC4+ju6XF0OMKg4tKat9m3kJANux/J/1tirCOSvq8hcRDa28gNfCjCezA==
+	t=1797606779;
+	b=lrgabyjvsFFeiAwICiNVv4HP53FPm0K9aQhHlRs0yxrQWplw7eBFZykJiDGq4lyFPrOu
+	 2w/x8SIztvFV/jdSAvT+rZcDejz2t+KIiNOH0PdbuBCbtNBF8LdL9nnNOhNRBunpXw2jd
+	 +ZKRUB8hg7qWTNIB+Dspfd8q7M9mcU5QznEIbC3m5XOAwUBi6sfeA7M007JSLHA6q8hxc
+	 zTkqe2Y3O57uAeOE1/NGR++Ylktr596K0WTFTK9nQ8xXWzoKKSdpxfOXbOWDkOQ/pOrsY
+	 6WnDLPPbl4T0sTcyxX1sgTqhjvHPhbBrKZpwVDTi8bicOvVFHBDtRgbXqM7XxJvJoAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606778;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=EbWyVfqJIYcF5ebRbA9Huqb98KOE893pXdmpoIbgvLI=;
-	b=gioSOQGgBtn+zDk2V6ZLBEICahSbYOPszL9vdMv7gj6pkE3Qhty5u1RZxF8eEd/+69NF
-	 hChnwvG7j4sICk6OybdBXgGKi1ZM3PDGU5ZvtJAoD8dWNYjYhCGTl0elOJ4g+ryutDdvd
-	 0i6u6STrqk52bo61RNQMgyN04t1JMwA1BsSJiATnVWfUG4ZQkhHS2OmVdhP9IK9btqhSI
-	 4KuEDyqk7I633hK6L97OSTNeeCSTfPJob4Ek7qEumJNuTbq+gxKfxeeciYPHFz4gzYfHu
-	 LjDlfEGIn1NsWRxa+1+BbLNKkjuTgIcczDKaZK9u1PotWX0qesniMQEGUXb1QOK6zhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606779;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=p7qP0Q9OHSF/yIAsuqZAzRPdB0EB1ec5oec671QzzEc=;
+	b=gqQR0VxhiFO3j3bgDszgK+vtJXlSi9HANa34pBg5UahTEmXFfdfhQBdbv7EXZOkKB2pQ
+	 ecNaMN2AnpxqOvbEcHRawrtOhRtFFpyc89+Q/E10gHPAr0QwOfcG9YcaLYRfz1n0r0JuY
+	 pcSCwWfpW6kBpOYMbp6C9tzq1phGg9/I+p8g/G5P2nd+MI/T8JOSNMXgXUvVUo2fk+5U6
+	 ySrlxBJGsxpdyFfYiLbUdVtoEjSMNSeFHR/u8p50QFBHjilj074xSgIvQPaEXmAY0PE2T
+	 uEyDUeOdHGa4ogtdreH6nadWOvV62oPVEXDdeaEDQD6Kms2FBNWkRQnI660VI9Ug3qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=p0MYoyfc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w+EIKiWe;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=sAAaS7wG;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7867160A3819
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7867160A3819
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A4560A3822
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A4560A3822
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=p0MYoyfc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w+EIKiWe
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 1E5C71300918
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:40 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:12:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606755;
-	 x=1797610355; bh=EbWyVfqJIYcF5ebRbA9Huqb98KOE893pXdmpoIbgvLI=; b=
-	p0MYoyfcc46p4f74VOasKI4lxHpXh96BH8dc42bzQbzuW5MSavdp9xa6wqnJkd+u
-	NyJmqdeNgK0zazh9CsKWSBqqpX13Hweu+iUqFmVOdOS7eTbVBnz+vU5TznrQCI+f
-	4XfcRCaXSl28dp8QGnjKZz4Iv/k6Ykdq/k9RZp0PxFKo82jzSspdaECZnND4p9xj
-	s/WAhs/K8YcWjNB609v7ebr+3tZfZ/qN1Vv1ZFv4ldVSG4SgcCi4JWbWDoIzYofB
-	YWQ8gpMWbDQW4PVnkTFecKmyOEqMXw5TzeMtXdydhGuWIeG49a5o/DyWFGJzrEAW
-	CML3+/G5HTg28sB+VeHDHg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606755; x=
-	1797610355; bh=EbWyVfqJIYcF5ebRbA9Huqb98KOE893pXdmpoIbgvLI=; b=w
-	+EIKiWefDURE0ahp8w0ValLipl2I4tPnjYKZIeQGwnua8Tib3BE8pZfZvVq6ZXbO
-	b8YwCx7zPLpL0+lEMYrECBjFO+gizbJEn23fzh+xNnluwFIZeZN5Xs2RSqgEz8K0
-	gbh28TvFT5g66eh5KoX1823IM8nkrPaKOFObVmYn/+bQtcHHv+TKC/A36eDSou+C
-	QbuCjNrEoQsUVUhC4wEUlr8XlheZEWKIYWY/8x2NOQJTHF8eIoBtgiGuhC4JSc0s
-	NAJGdk7rKW2fz/rTP2gtobGJwg4+ejTB9pXfe6cwPNFt1hrmnfob3db7xffTKLA7
-	nXNjUIwhTy9AQK8t1lCgQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606755; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:iH+J+ihuJ6GrhiBn8zCjVcZvyEzn91YSDjxmSIOJXPpxyvV
-	3Z5MSQeZRV1hQCZtUvZU3hSwsL2+mmnoRZu4Yem00NrOtExKJL5iM8CXbFrjfbgm
-	5g7k3pSG3OcGSNquk8/qNnh5ckCN8pzsbFOPOxhCoeUPcvYbT3wjOHnnsnlJm6vG
-	IrLh+2vCxE1JjVLSxo7QnspXSNljD4iV4fCh1ITrWgiXfxqQ7wOanLtrE+q7MIjE
-	ADJH8MsxpC8voo5qzUZKbn7pm0upWbgDVWPfq81OIfSVL7HrCwL/RzRw723a8j75
-	b8y5zAxMg4i93J+7saBzxljpztY0NXnYAYygZuA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:OuGydAUjGG7pzuk6npT8re28MZdPL8iD0S8d6nTj6i0=:xpWU6BQnczaWSHjNFW5iFvePwypfUbKrqwQw3vhZzio=;
-X-ME-Sender: <xms:Yk0la1tLgc1VqOjLIbCbt4Dixn1nhh6E9R9gru2K5m7mKgWvIoBtcw>
-    <xme:Yk0la5SrM-fPlEBU5Umc7bCknMFWr160tnABFYZ3yeQCFOIrYil-Rhe0_qDobTyhP
-    97DkttSa0IT86-EmY5XX8JINteU6Vki2_SA0lRhfx48CkHOg7Eynb0wXA>
-X-ME-Proxy-Cause: dmFkZTEs4nT7uEFoz4Iq+VbI06kQIq0XhHVmPtWKKEHadXz/QSCwUrNWX8yEJE3E10RMgf
-    BMQZhsdvRRLLZeHWtBoTEKEOWr4f7HgY12pMG5qFeW6hWYo6Y94Igu9M73AYCeHNZmq0u0
-    HyLVvyQPd2uZXJ5RdlunvBODtRx/0Pl0t28muP9qO9YUciZdWn72aDSw8jsfDrZ6+QydXj
-    uvflOB8IKoDt2BS9EnpOuvC8QxSFdUJyHGblPy9lxGvL93xA+PeDz/bsvmkd2eie44lUSJ
-    gy++jBwENJ3ufj3mLaFAegBQKeK+NIry9LVDWHtHYCtAwvbygIghYSUIWDClL9iqDxFhoR
-    JGb/WdXBNXPrljYY6G7+sMNDIhysgFFqYoTLSsXrhqzVD7F5Pu2BHAO0JyDu5VduMvmWUe
-    TR7AcRShXHo0J8XdGNbyHG8D/q+y6RZDkaVS2r2yBN4I5d+Pwl/12Mq7UwUIPB+F0NcPZx
-    qdxJSfOkILH1i7ai0WHRdn+xH6bKoSGPaHlwPaAx9VETpW79dBDJip3yDdMAlD0Vz+ijjJ
-    8uVQfH2MQntVS/l8A9CP1fL0oUS/TMJwvsmLcjVnGqRlloQ3G+5anbZJabiFqSHj3xvArW
-    tauhLHHcMAI3rSMbBDuyCrzXRmzChydWpKidWlgL5SifOaed0n07DN2cBR4g
-X-ME-Proxy: <xmx:Yk0la-lyL3f1tOmCtXxy2RgU-RWwy7zwjBcFyjpvgxDfcmcei9rwrA>
-    <xmx:Yk0la8KLpvAEKsTg5nlD1Kbi3qb6c4JKv1gdZsJl2IIxd00AKArPmA>
-    <xmx:Yk0laypD3hwTwiiD_qcq7OG4f_LeUl2Cr1O4z3Y9126Iqa4IZ8qbLA>
-    <xmx:Yk0la_71rrB8iCveQzTB6Yd4lMEMVcjdIPaITJTUERcIIWfEUeKbgA>
-    <xmx:Y00la5QwnM_0U-O1uhxBLONsQ6nOHE3VABe_l3jYZ_NoRaOYoW0EId4Z>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 3E4C3B6006F; Fri, 18 Dec 2026 10:12:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
- Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
- Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-Date: Fri, 18 Dec 2026 15:09:37 +0000
-Message-ID: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=sAAaS7wG
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BIDPdSL482089;
+	Fri, 18 Dec 2026 15:12:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=p
+	7qP0Q9OHSF/yIAsuqZAzRPdB0EB1ec5oec671QzzEc=; b=sAAaS7wGkKWgmFpYS
+	XVS/DkBwpca8WdYUbkNop+BVhKSeFLyUQb/n7M28PjwJsoTQl4xaON3IR+5p5d4Y
+	M47tl75xNRrLuDN1Ooq1x8JywBuQhzPACCYx7re+/s6qy3aHV1qvVo8GAj/ZzKoe
+	h7/qjUFnIYkgOlN06HTJ1UTeEfaG291jPqSW4H/9K3MVEUIizCXbDggXcsjDYAKn
+	ussEui3FSrY1yoziWqGbkqS4s/sf42e1dHkAaMDz3eMoLOh+y5qa1TWbpEI2Yzdw
+	Xi1boge00mb0IXt1/QJD7kGNF5RNEuUAGWiizwxitFJEXREKpOiPVwUv280fdDZ2
+	5arQA==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80dpdw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Fri, 18 Dec 2026 15:12:20 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
+ 2026 15:12:17 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Fri, 18 Dec 2026 17:11:58 +0200
+Subject: [PATCH v8 4/4] drm/imagination: Simplify MIPS PTE definitions
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,309 +69,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261218-b4-simplify-mips-pte-defs-v8-4-bd5a1860a5f1@imgtec.com>
+References: <20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com>
+In-Reply-To: <20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>
+CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
+        <dri-devel@lists.freedesktop.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Brajesh Gupta <brajesh.gupta@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606728; l=8168;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=zngQIeIe1IXSon8fWuj2tLuuGmLIaK2IqH1EvO+rVLY=;
+ b=LZvK43kgY9gPKd1P1OY0Op/vY1EgKV+h7ZbCCtjSk7O1qMw2AdCBoynvWfgrReEdhyK75ECIe
+ 9czb1pHpYEeCsjbBh5fAhyuP0iOOB5KL9B1G5RlV3rIWtf7C4y+1EJw
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b254d54 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=jqVPYuGm85qzEfUxl6EA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: bVRBQAmjP_UVmnYJV5VXptHR-A7bZ37X
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX+ljoY+OuWQb0
+ su7OSa2h1Bi9AovgMG04XUONhR+HAc4Xss6sB7PXmlrH2qc25eroOqLUfq1s8MZNdjNEBCV1Z/O
+ bEYOdkBHol3URTdrKEn0w3fNK59SUoeEd4tR3KoUxJa/FmDt/dg8++KkCRC1DppflJmGFfbsOdr
+ OXSQX7QZ6nxVL/vrwDElHqdxMMytkgQPgyLIDGbWkZYM8Rc+88mLg8SDbfVdR0L6ddgFiQczzYz
+ 6aAP+261cKCnGi++ocoAbwmoFhO7M5QvdJJ3DwNFbMDKJVxitbksbra9oDKrv8CV/OqUSdAkRtL
+ 2dL9Oy41+9b6MTIfz7pWvFr+Q9iBquSjf2jV91VldG9RkuU1Ass7yxB5GjQ4WUr3+66GFUjiQpB
+ eyoOzTCZycQeKwNjkRgr4pciBgnBE+D0JwpK2iGArKsHxSrr4wraJMtSM4x8axu598TYASkic8T
+ 6IjHxL8tszEOl0CShdg==
+X-Proofpoint-ORIG-GUID: bVRBQAmjP_UVmnYJV5VXptHR-A7bZ37X
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX98eHJQMOFc5U
+ wZXMsnOahA48uTy+z3hZhqeN15UlGmVQO1/P9hpRBmq+FpoqgnzoO7wF4Balrb8d6ciInjZXC1Y
+ ImglnXA1VUkwnqr1vhLNz5ALVM8GGu0=
 
-A task that passes a file to another one can't say what it's for.  The
-other task can open the file again with a different mode, change its
-flags, do any ioctl, change the inode or connect a socket to something
-else.
+From: Matt Coster <matt.coster@imgtec.com>
 
-Add seals for this.  They're in struct file, so they apply to everybody
-who has the file, and nothing removes them.  fcntl(fd, F_OFD_ADD_SEALS,
-seals) adds seals to an open file, and F_OFD_GET_SEALS returns them.
+Use BIT() and GENMASK() in the definitions of the MIPS PTE format, and
+remove some unused definitions that add no value.
 
-The next patch lets openat2() open a file that has its seals from the
-start.  That's the better way, because nobody else can be using the file
-yet.  But some files have to be set up before you can seal them.  You have
-to bind a listening socket, and do TUNSETIFF on /dev/net/tun, and the
-seals forbid both.  After that it's too late for openat2(), because you
-can't open a socket again, and if you open /dev/net/tun again you get a
-different one.
-
-So fcntl() is only for those: sockets, character devices, and anonymous
-files like an eventfd, which you can't open at all.  For all others it
-fails with EOPNOTSUPP.
-
-Only the program that opened the file can add seals, or somebody who has
-CAP_SYS_ADMIN in the user namespace that it was opened in.  Otherwise a
-task could use them against the one that it got the file from.  And once
-the program has dropped privileges it can't anymore, because a child that
-still has them could be using the same file.  That's if it has another
-euid or egid, or fewer capabilities than when it opened the file, much
-like commit_creds() decides if a process stays dumpable.
-
-The seals themselves come after that.
-
-struct file grows from 176 to 184 bytes, so it still fits into three cache
-lines.  The seals are in the first one, which everybody reads anyway.
-f_owner has to move to the third one for that, but it's only used for
-signals, leases and the like.
-
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Reviewed-by: Alessio Belle <alessio.belle@imgtec.com>
+Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- fs/Makefile                |  2 +-
- fs/fcntl.c                 |  7 +++
- fs/file_table.c            |  1 +
- fs/ofd_seals.c             | 99 ++++++++++++++++++++++++++++++++++++++
- include/linux/fs.h         |  8 +--
- include/linux/ofd_seals.h  | 29 +++++++++++
- include/uapi/linux/fcntl.h |  7 +++
- 7 files changed, 149 insertions(+), 4 deletions(-)
- create mode 100644 fs/ofd_seals.c
- create mode 100644 include/linux/ofd_seals.h
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  1 +
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 74 +++++++---------------
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          | 25 ++++----
+ 3 files changed, 36 insertions(+), 64 deletions(-)
 
-diff --git a/fs/Makefile b/fs/Makefile
-index 84543545e1833..274592155298c 100644
---- a/fs/Makefile
-+++ b/fs/Makefile
-@@ -8,7 +8,7 @@
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+index 1d79163b716f..c5a6ae0266e4 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+@@ -9,6 +9,7 @@
  
+ #include <drm/drm_managed.h>
  
- obj-y :=	open.o read_write.o file_table.o super.o \
--		char_dev.o stat.o exec.o pipe.o namei.o fcntl.o \
-+		char_dev.o stat.o exec.o pipe.o namei.o fcntl.o ofd_seals.o \
- 		ioctl.o readdir.o select.o dcache.o inode.o \
- 		attr.o bad_inode.o file.o filesystems.o namespace.o \
- 		seq_file.o xattr.o libfs.o fs-writeback.o \
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index d83c3f929bc61..35f4808993cbe 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -24,6 +24,7 @@
- #include <linux/pid_namespace.h>
- #include <linux/user_namespace.h>
- #include <linux/memfd.h>
-+#include <linux/ofd_seals.h>
- #include <linux/compat.h>
- #include <linux/mount.h>
- #include <linux/rw_hint.h>
-@@ -558,6 +559,10 @@ static long do_fcntl(int fd, unsigned int cmd, unsigned long arg,
- 	case F_GET_SEALS:
- 		err = memfd_fcntl(filp, cmd, argi);
- 		break;
-+	case F_OFD_ADD_SEALS:
-+	case F_OFD_GET_SEALS:
-+		err = ofd_seals_fcntl(filp, cmd, argi);
-+		break;
- 	case F_GET_RW_HINT:
- 		err = fcntl_get_rw_hint(filp, arg);
- 		break;
-@@ -592,6 +597,8 @@ static int check_fcntl_cmd(unsigned cmd)
- 	case F_GETFD:
- 	case F_SETFD:
- 	case F_GETFL:
-+	case F_OFD_ADD_SEALS:
-+	case F_OFD_GET_SEALS:
- 		return 1;
++#include <linux/bitfield.h>
+ #include <linux/err.h>
+ #include <linux/types.h>
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h b/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h
+index fe03c280428f..75fdc81df7a3 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h
+@@ -35,63 +35,33 @@
+ #define PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES (4)
+ /* Total number of TLB entries. */
+ #define PVR_MIPSFW_NUMBER_OF_TLB_ENTRIES (16)
+-/* "Uncached" caching policy. */
+-#define PVR_MIPSFW_UNCACHED_CACHE_POLICY (2)
+-/* "Write-back write-allocate" caching policy. */
+-#define PVR_MIPSFW_WRITEBACK_CACHE_POLICY (3)
+-/* "Write-through no write-allocate" caching policy. */
+-#define PVR_MIPSFW_WRITETHROUGH_CACHE_POLICY (1)
++
++enum pvr_fw_mips_cache_policy {
++	/* "Write-through no write-allocate" caching policy. */
++	PVR_MIPSFW_CACHE_POLICY_WRITETHROUGH = 1,
++	/* "Uncached" caching policy. */
++	PVR_MIPSFW_CACHE_POLICY_UNCACHED = 2,
++	/* "Write-back write-allocate" caching policy. */
++	PVR_MIPSFW_CACHE_POLICY_WRITEBACK = 3,
++};
++
+ /* Cached policy used by MIPS in case of physical bus on 32 bit. */
+-#define PVR_MIPSFW_CACHED_POLICY (PVR_MIPSFW_WRITEBACK_CACHE_POLICY)
++#define PVR_MIPSFW_CACHE_POLICY_CACHED (PVR_MIPSFW_CACHE_POLICY_WRITEBACK)
+ /* Cached policy used by MIPS in case of physical bus on more than 32 bit. */
+-#define PVR_MIPSFW_CACHED_POLICY_ABOVE_32BIT (PVR_MIPSFW_WRITETHROUGH_CACHE_POLICY)
++#define PVR_MIPSFW_CACHE_POLICY_CACHED_ABOVE_32BIT (PVR_MIPSFW_CACHE_POLICY_WRITETHROUGH)
++
+ /* Total number of Remap entries. */
+ #define PVR_MIPSFW_NUMBER_OF_REMAP_ENTRIES (2 * PVR_MIPSFW_NUMBER_OF_TLB_ENTRIES)
+ 
+ /* MIPS EntryLo/PTE format. */
+-
+-#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_SHIFT (31U)
+-#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_CLRMSK (0X7FFFFFFF)
+-#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_EN (0X80000000)
+-
+-#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_SHIFT (30U)
+-#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_CLRMSK (0XBFFFFFFF)
+-#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_EN (0X40000000)
+-
+-/* Page Frame Number */
+-#define PVR_MIPSFW_ENTRYLO_PFN_SHIFT (6)
+-#define PVR_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT (12)
+-/* Mask used for the MIPS Page Table in case of physical bus on 32 bit. */
+-#define PVR_MIPSFW_ENTRYLO_PFN_MASK (0x03FFFFC0)
+-#define PVR_MIPSFW_ENTRYLO_PFN_SIZE (20)
+-/* Mask used for the MIPS Page Table in case of physical bus on more than 32 bit. */
+-#define PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT (0x3FFFFFC0)
+-#define PVR_MIPSFW_ENTRYLO_PFN_SIZE_ABOVE_32BIT (24)
+-#define PVR_MIPSFW_ADDR_TO_ENTRYLO_PFN_RSHIFT (PVR_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT - \
+-					       PVR_MIPSFW_ENTRYLO_PFN_SHIFT)
+-
+-#define PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT (3U)
+-#define PVR_MIPSFW_ENTRYLO_CACHE_POLICY_CLRMSK (0XFFFFFFC7)
+-
+-#define PVR_MIPSFW_ENTRYLO_DIRTY_SHIFT (2U)
+-#define PVR_MIPSFW_ENTRYLO_DIRTY_CLRMSK (0XFFFFFFFB)
+-#define PVR_MIPSFW_ENTRYLO_DIRTY_EN (0X00000004)
+-
+-#define PVR_MIPSFW_ENTRYLO_VALID_SHIFT (1U)
+-#define PVR_MIPSFW_ENTRYLO_VALID_CLRMSK (0XFFFFFFFD)
+-#define PVR_MIPSFW_ENTRYLO_VALID_EN (0X00000002)
+-
+-#define PVR_MIPSFW_ENTRYLO_GLOBAL_SHIFT (0U)
+-#define PVR_MIPSFW_ENTRYLO_GLOBAL_CLRMSK (0XFFFFFFFE)
+-#define PVR_MIPSFW_ENTRYLO_GLOBAL_EN (0X00000001)
+-
+-#define PVR_MIPSFW_ENTRYLO_DVG (PVR_MIPSFW_ENTRYLO_DIRTY_EN | \
+-				PVR_MIPSFW_ENTRYLO_VALID_EN | \
+-				PVR_MIPSFW_ENTRYLO_GLOBAL_EN)
+-#define PVR_MIPSFW_ENTRYLO_UNCACHED (PVR_MIPSFW_UNCACHED_CACHE_POLICY << \
+-				     PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT)
+-#define PVR_MIPSFW_ENTRYLO_DVG_UNCACHED (PVR_MIPSFW_ENTRYLO_DVG | \
+-					 PVR_MIPSFW_ENTRYLO_UNCACHED)
++#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT BIT_U32(31)
++#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT BIT_U32(30)
++#define PVR_MIPSFW_ENTRYLO_PFN GENMASK_U32(25, 6)
++#define PVR_MIPSFW_ENTRYLO_PFN_ABOVE_32BIT GENMASK_U32(29, 6)
++#define PVR_MIPSFW_ENTRYLO_CACHE_POLICY GENMASK_U32(5, 3)
++#define PVR_MIPSFW_ENTRYLO_DIRTY BIT_U32(2)
++#define PVR_MIPSFW_ENTRYLO_VALID BIT_U32(1)
++#define PVR_MIPSFW_ENTRYLO_GLOBAL BIT_U32(0)
+ 
+ /* Remap Range Config Addr Out. */
+ /* These defines refer to the upper half of the Remap Range Config register. */
+@@ -289,7 +259,7 @@ struct pvr_mipsfw_boot_data {
+ #define PVR_MIPSFW_TLB_GET_PFN(entry_lo) (((entry_lo) >> 6) & 0XFFFFFU)
+ /* GET_PA uses a non-standard PFN mask for 36 bit addresses. */
+ #define PVR_MIPSFW_TLB_GET_PA(entry_lo) (((u64)(entry_lo) & \
+-					  PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT) << 6)
++					  PVR_MIPSFW_ENTRYLO_PFN_ABOVE_32BIT) << 6)
+ #define PVR_MIPSFW_TLB_GET_INHIBIT(entry_lo) (((entry_lo) >> 30) & 0x3U)
+ #define PVR_MIPSFW_TLB_GET_DGV(entry_lo) ((entry_lo) & 0x7U)
+ #define PVR_MIPSFW_TLB_GLOBAL BIT(0)
+diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/imagination/pvr_vm_mips.c
+index f1d1d01f3ce4..0ab1e32430db 100644
+--- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
+@@ -95,11 +95,13 @@ pvr_vm_mips_init(struct pvr_device *pvr_dev)
+ 		goto err_free_pages;
  	}
- 	return 0;
-diff --git a/fs/file_table.c b/fs/file_table.c
-index 666104f6ef4c6..7d982ff34147a 100644
---- a/fs/file_table.c
-+++ b/fs/file_table.c
-@@ -220,6 +220,7 @@ static int init_file(struct file *f, int flags, const struct cred *cred)
- 	f->f_pos	= 0;
- 	f->f_wb_err	= 0;
- 	f->f_sb_err	= 0;
-+	f->f_seals	= 0;
  
- 	/*
- 	 * We're SLAB_TYPESAFE_BY_RCU so initialize f_ref last. While
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-new file mode 100644
-index 0000000000000..66ab0e3a02f84
---- /dev/null
-+++ b/fs/ofd_seals.c
-@@ -0,0 +1,99 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Seals on an open file description.
-+ *
-+ * A seal takes one kind of control over an open file away from everybody who
-+ * holds it, and still lets them use the file.  Seals are in struct file, so
-+ * they bind every descriptor that refers to it, and they are never removed.
-+ *
-+ * Documentation/userspace-api/ofd-seals.rst describes the interface.
-+ */
-+
-+#include <linux/capability.h>
-+#include <linux/cred.h>
-+#include <linux/dcache.h>
-+#include <linux/fs.h>
-+#include <linux/ofd_seals.h>
-+#include <linux/spinlock.h>
-+#include <linux/user_namespace.h>
-+
-+static unsigned int ofd_seals_known(const struct dentry *dentry)
-+{
-+	if (d_is_dir(dentry))
-+		return OFD_SEALS_DIR;
-+	if (S_ISSOCK(d_inode(dentry)->i_mode))
-+		return OFD_SEALS_SOCK;
-+	return OFD_SEALS_FILE;
-+}
-+
-+/**
-+ * file_add_seals - add seals to an open file
-+ * @file: the open file
-+ * @seals: F_OFD_SEAL_* values
-+ *
-+ * This does not check if the current task may seal @file.
-+ *
-+ * Return: 0 on success, or -EINVAL if @file does not take one of @seals.
-+ */
-+int file_add_seals(struct file *file, unsigned int seals)
-+{
-+	unsigned int known = ofd_seals_known(file->f_path.dentry);
-+
-+	if (seals & ~known)
-+		return -EINVAL;
-+
-+	guard(spinlock)(&file->f_lock);
-+	WRITE_ONCE(file->f_seals, file->f_seals | seals);
-+	return 0;
-+}
-+
-+/*
-+ * A file that can be opened again gets its seals from openat2(), which gives the
-+ * caller an open file that nobody else uses yet.  Only the others are sealed in
-+ * place: sockets, devices, which may be another one the next time, and anonymous
-+ * inodes, such as an eventfd.
-+ */
-+static bool ofd_seals_in_place(const struct inode *inode)
-+{
-+	return IS_ANON_FILE(inode) || S_ISSOCK(inode->i_mode) ||
-+	       S_ISCHR(inode->i_mode);
-+}
-+
-+/*
-+ * A seal binds everybody who holds the file.  So a task that was only handed the
-+ * file must not be able to add one, and neither must the program that opened it
-+ * once it has dropped privileges, because others may use the file with them.
-+ */
-+static bool ofd_seals_may_add(const struct file *file)
-+{
-+	const struct cred *opener = file->f_cred, *cred = current_cred();
-+
-+	if (cred->process_cookie == opener->process_cookie &&
-+	    cred->user_ns == opener->user_ns &&
-+	    uid_eq(cred->euid, opener->euid) &&
-+	    gid_eq(cred->egid, opener->egid) &&
-+	    cap_issubset(opener->cap_permitted, cred->cap_permitted))
-+		return true;
-+	return ns_capable(opener->user_ns, CAP_SYS_ADMIN);
-+}
-+
-+/**
-+ * ofd_seals_fcntl - F_OFD_ADD_SEALS and F_OFD_GET_SEALS
-+ * @file: the open file
-+ * @cmd: the command
-+ * @seals: the seals that F_OFD_ADD_SEALS adds
-+ *
-+ * Return: the seals of @file for F_OFD_GET_SEALS, or 0 for F_OFD_ADD_SEALS, or
-+ * a negative errno.
-+ */
-+long ofd_seals_fcntl(struct file *file, unsigned int cmd, unsigned int seals)
-+{
-+	if (cmd == F_OFD_GET_SEALS)
-+		return READ_ONCE(file->f_seals);
-+
-+	if (!ofd_seals_in_place(file_inode(file)))
-+		return -EOPNOTSUPP;
-+	if (!ofd_seals_may_add(file))
-+		return -EPERM;
-+	return file_add_seals(file, seals);
-+}
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 07a260bf9293b..30b4d65b2ea8d 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -1242,7 +1242,7 @@ static inline int ra_has_index(struct file_ra_state *ra, pgoff_t index)
-  * @f_flags: file flags
-  * @f_iocb_flags: iocb flags
-  * @f_cred: stashed credentials of creator/opener
-- * @f_owner: file owner
-+ * @f_seals: F_OFD_SEAL_* seals, protected by @f_lock for writes
-  * @f_path: path of the file
-  * @__f_path: writable alias for @f_path; *ONLY* for core VFS and only before
-  *   the file gets open
-@@ -1258,6 +1258,7 @@ static inline int ra_has_index(struct file_ra_state *ra, pgoff_t index)
-  * @f_ra: file's readahead state
-  * @f_freeptr: Pointer used by SLAB_TYPESAFE_BY_RCU file cache (don't touch.)
-  * @f_ref: reference count
-+ * @f_owner: file owner
-  */
- struct file {
- 	spinlock_t			f_lock;
-@@ -1269,7 +1270,7 @@ struct file {
- 	unsigned int			f_flags;
- 	unsigned int			f_iocb_flags;
- 	const struct cred		*f_cred;
--	struct fown_struct		*f_owner;
-+	unsigned int			f_seals;
- 	/* --- cacheline 1 boundary (64 bytes) --- */
- 	union {
- 		const struct path	f_path;
-@@ -1298,7 +1299,8 @@ struct file {
- 		freeptr_t		f_freeptr;
- 	};
- 	file_ref_t			f_ref;
--	/* --- 176 bytes, 16 bytes left before cacheline 3 (192 bytes) --- */
-+	struct fown_struct		*f_owner;
-+	/* --- 184 bytes, 8 bytes left before cacheline 3 (192 bytes) --- */
- } __randomize_layout
-   __attribute__((aligned(4)));	/* lest something weird decides that 2 is OK */
+-	vm_data->pfn_mask = (phys_bus_width > 32) ? PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT :
+-						    PVR_MIPSFW_ENTRYLO_PFN_MASK;
+-
+-	vm_data->cache_policy = (phys_bus_width > 32) ? PVR_MIPSFW_CACHED_POLICY_ABOVE_32BIT :
+-							PVR_MIPSFW_CACHED_POLICY;
++	if (phys_bus_width > 32) {
++		vm_data->pfn_mask = PVR_MIPSFW_ENTRYLO_PFN_ABOVE_32BIT;
++		vm_data->cache_policy = PVR_MIPSFW_CACHE_POLICY_CACHED_ABOVE_32BIT;
++	} else {
++		vm_data->pfn_mask = PVR_MIPSFW_ENTRYLO_PFN;
++		vm_data->cache_policy = PVR_MIPSFW_CACHE_POLICY_CACHED;
++	}
  
-diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
-new file mode 100644
-index 0000000000000..416e63dd425c5
---- /dev/null
-+++ b/include/linux/ofd_seals.h
-@@ -0,0 +1,29 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_OFD_SEALS_H
-+#define _LINUX_OFD_SEALS_H
-+
-+#include <linux/compiler.h>
-+#include <linux/fcntl.h>
-+#include <linux/fs.h>
-+
-+/* The seals that each kind of file takes. */
-+#define OFD_SEALS_FILE		0
-+#define OFD_SEALS_DIR		0
-+#define OFD_SEALS_SOCK		OFD_SEALS_FILE
-+
-+/**
-+ * file_sealed - check if an open file has a seal
-+ * @file: the open file
-+ * @seals: F_OFD_SEAL_* values
-+ *
-+ * Return: true if @file has any of @seals.
-+ */
-+static inline bool file_sealed(const struct file *file, unsigned int seals)
-+{
-+	return unlikely(READ_ONCE(file->f_seals) & seals);
-+}
-+
-+int file_add_seals(struct file *file, unsigned int seals);
-+long ofd_seals_fcntl(struct file *file, unsigned int cmd, unsigned int seals);
-+
-+#endif /* _LINUX_OFD_SEALS_H */
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index faa63d0b60d24..42f5e3540ee59 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -91,6 +91,13 @@ struct delegation {
- 	__u16	__pad;		/* Must be 0 */
- };
+ 	pvr_dev->fw_dev.processor_data.mips_data.vm_data = vm_data;
  
-+/*
-+ * Add/Get the seals of an open file, see
-+ * Documentation/userspace-api/ofd-seals.rst.
-+ */
-+#define F_OFD_ADD_SEALS		(F_LINUX_SPECIFIC_BASE + 17)
-+#define F_OFD_GET_SEALS		(F_LINUX_SPECIFIC_BASE + 18)
-+
- /*
-  * Types of directory notifications that may be requested.
-  */
+@@ -143,15 +145,15 @@ get_mips_pte_flags(bool read, bool write, u32 cache_policy)
+ 	u32 flags = 0;
+ 
+ 	if (read && write) /* Read/write. */
+-		flags |= PVR_MIPSFW_ENTRYLO_DIRTY_EN;
++		flags |= PVR_MIPSFW_ENTRYLO_DIRTY;
+ 	else if (write)    /* Write only. */
+-		flags |= PVR_MIPSFW_ENTRYLO_READ_INHIBIT_EN;
++		flags |= PVR_MIPSFW_ENTRYLO_READ_INHIBIT;
+ 	else
+ 		WARN_ON(!read);
+ 
+-	flags |= cache_policy << PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT;
++	flags |= FIELD_PREP(PVR_MIPSFW_ENTRYLO_CACHE_POLICY, cache_policy);
+ 
+-	flags |= PVR_MIPSFW_ENTRYLO_VALID_EN | PVR_MIPSFW_ENTRYLO_GLOBAL_EN;
++	flags |= PVR_MIPSFW_ENTRYLO_VALID | PVR_MIPSFW_ENTRYLO_GLOBAL;
+ 
+ 	return flags;
+ }
+@@ -197,7 +199,7 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
+ 	end_pfn = (end & fw_dev->fw_heap_info.offset_mask) >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
+ 
+ 	if (pvr_obj->flags & PVR_BO_FW_FLAGS_DEVICE_UNCACHED)
+-		cache_policy = PVR_MIPSFW_UNCACHED_CACHE_POLICY;
++		cache_policy = PVR_MIPSFW_CACHE_POLICY_UNCACHED;
+ 	else
+ 		cache_policy = vm_data->cache_policy;
+ 
+@@ -214,8 +216,7 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
+ 		if (err)
+ 			goto err_unmap_pages;
+ 
+-		pte = ((dma_addr >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K)
+-		       << PVR_MIPSFW_ENTRYLO_PFN_SHIFT) & vm_data->pfn_mask;
++		pte = field_prep(vm_data->pfn_mask, dma_addr >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K);
+ 		pte |= pte_flags;
+ 
+ 		WRITE_ONCE(vm_data->pt[pfn], pte);
+
+-- 
+2.43.0
 
