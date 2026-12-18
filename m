@@ -1,71 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553596;
-	b=Q5BiNgOahEf3k+rtz7KPTa7q4ZHWNSyGqoJc4f+FeKRzz4sOgqYBiAZzt+cVy513G7c8
-	 B+qea7DfjlXJp7szYebMV3roYVyBX2yfL3MnPO1bagwRccxmP+v7JJClygQ636m87qLRe
-	 i3QvgJAupBzm5hv0ptY1+4vQ4YJujTF9ntppNfbMgdAglvCmJRUpf942TFm6C8cfZw1a8
-	 lRuyO7UG8Hz+E2OMlNr+pxMbVGFdV4qb1wLH9XgUTwgb59DsITvFH3w0oaLCbmBxvTi4K
-	 U+BySwxgepiutObFA8vzMP5EBwtS90Cz/68bPBqlddaGEubyD+/EkKcRaeIT4UlER9Q==
+	t=1797553607;
+	b=Laqgr3lVhvOi3zdaydnyAHsVw56ahH84RyxZc7q7GfGxtGH2OFsrTcX8rS3Vk4DH7gnx
+	 UdL4psP3FiURybyjp62b+oN09nCc7vCewRBciEA519GFk/V0GKk19FsotX7EAsqrJdjSa
+	 TuNbca3bhNL0EMehlKjnzEuKZOeMsw56V2U09Gtz7zRvF2bSaYRLZ52POvakEvoTAisw6
+	 IHHptFaOsTQbixGOcWzxoF2KPqMzEeSkjpIetvcq3pgax9ukpHiY9uCH1rrQErJ5iSpEE
+	 IyXbjPM/b86xGvHJnsHP/PpUW7DwzIWMv4GZRJc8w+rtumoVGdhNqXs702XMgWrYdvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553596;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3fU0iMt6bjVMBCfVWdrXr5tTD77SdCAUY5ODXBx8M1M=;
-	b=kYe3t/B1nG4ozl336WZWFqqdr+tz4Q/4RKWjV6jZ9wvkZ3R6Hk5OaCOugQJrl+oyFNP3
-	 t6iDraxB41QP4MB+DT6XuO8M5ZgFl07iwt5Uuk0ldF6Jc+NJeB01EKEP1F6hrrJefl/hO
-	 tHzDGogglxS1rJenVZyBBaNgRWTqS78O5HfPBjRfC8+0iblJ7q9bclk2kg83StjBI7qxV
-	 h57V+VWKAEry5Pr7y+nUVOLza0TtMlxABSCKZHJiwh+uU7Qlz0HVbnY/4O2+jrpoll9BZ
-	 DVmC/q82T5nI9rrzNGy1Z/w5AqJaCAkYanUaPbuwxUrxopONZcsX9kFJ78xzAh0Ge/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553607;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=ZBqpANK00TjvJu9VGQSK9rxj9d3LWIyubGyUVO0ajyU=;
+	b=EFRKW/qkUcHGVmdlQDTHH+Lt2IhnPkEDC8umDA5z0LsInAuXvteMKJLCK39p3C94zgMo
+	 9snKQxPIFFogj+9BglnA0hsBRKH7OUR4qFqQlXrGMXlZWXxOEydVLjMMeGGs6XiPETLfY
+	 NzRo7b0QfN09x2x2mR0mQYAR3H4uEIMx9V/6IoslArB2T4Xf5Je+h7/UGZoZ8aYkFqHaz
+	 PPDM74SjX1L24N4pQK7MkdSB0vcz6IdrHFEJf+S8TKH/zf3cW+qRj+aDOO5vN4j1d2OBB
+	 yL8/tTu62BO1dLDlbvBuiipepOj5yYRgzFDhpxH4IOsIHDUcylGZ/0jT5O8rwBdTYww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EhkBr9xp;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aWaIF/gm";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A6C606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A6C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9280606A31D;
+	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EhkBr9xp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=3fU0iMt6bjVMBCfVWdrXr5tTD77SdCAUY5ODXBx8M1M=;
-  b=EhkBr9xp1ROWkWXA3AoYpZJ0Q4BTF6EgluU774KKrHJxQAIvmQbO/oQj
-   JqWxm68S8XcASThhltn9Fxq889oM1MRg+R/beRy/ZJfPJXHhIpLkBTkpe
-   +aKrKtPptwnYZW2Zp9anBZGLowLd3R6m9iqCDFBwtH88qwKAK1YwSwKEm
-   A=;
-X-CSE-ConnectionGUID: mR42zwPnQZGJVnDeS1tsdw==
-X-CSE-MsgGUID: bjyjWE9mRoerUmgRCuMF0w==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,107,1794870000"; 
-   d="scan'208";a="166011002"
-Received: from nr-lil-536.grid5000.fr (HELO gros-100.nancy.grid5000.fr) ([194.254.60.35])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 01:26:33 +0100
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: [PATCH v2] sched/deadline: Use active CPUs of root domain for DL affinity checks
-Date: Fri, 18 Dec 2026 01:26:31 +0100
-Message-Id: <20261218002631.799257-1-keisuke.nishimura@inria.fr>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWaIF/gm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61B71F000D9;
+	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797553607;
+	bh=ZBqpANK00TjvJu9VGQSK9rxj9d3LWIyubGyUVO0ajyU=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=aWaIF/gmw2zso+AOolr477ufzNHTRANMHeZ4Zr/WcIzZlRwlUO4VW7jgdVQBfZmlb
+	 EEWDcNlt177cX0ZDvNZnYv5Ys9DQSh0aoYYTuDgNigSb5qvSj2BmoFSLnTz7BKNTlF
+	 QxG8QQzswWEC0W/46vpTlyJJ56fY4Q8Ks0LH/2XRPBS04EnwDtkEo32NOoZmUaCWE1
+	 QZ/lUbVXjtYGLdyXTGOuZcQf8YzkvMJJgUF2CfiuXZfomBIGkQf4Pw5WLXOzg665J1
+	 ZUtXiBZ+IJEdAa3Z5/qkIQ3ektU3vphaej8bVMWF+viZf2+ry4iPemX+JNlCZ9fXMx
+	 Eei8wRxY3jhcw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACE2A380823D;
+	Fri, 18 Dec 2026 00:26:47 +0000 (UTC)
+Subject: Re: [GIT PULL for v7.4] vfs fixes
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
+References: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
+X-PR-Tracked-List-Id: <linux-fsdevel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261217-vfs-7.4-rc8.fixes-759602a3272b@brauner>
+X-PR-Tracked-Remote: git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc8.fixes
+X-PR-Tracked-Commit-Id: 24f91aae050e10d3744a75bb3c93d357dd54f44e
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d0d767939b4e8d581e6f4947b8b223282b99b8b1
+Message-Id: <179755360620.804637.18217204425574077333.pr-tracker-bot@kernel.org>
+Date: Fri, 18 Dec 2026 00:26:46 +0000
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,99 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When creating a new DL task, its affinity needs to cover all the CPUs
-in the root_domain. A task on an isolated CPU (i.e., isolated by a
-cpuset partition or the isolcpus= kernel parameter) belongs to
-def_root_domain. If another CPU goes offline and the CPU is moved to
-def_root_domain, the task cannot become a DL task; the span of
-def_root_domain includes the offline CPU, which cannot be in the
-affinity of the task.
+The pull request you sent on Thu, 17 Dec 2026 23:06:40 +0100:
 
-Check the active CPUs of a root domain, over which its DL bandwidth is
-accounted, instead of its span. The same applies to the affinity check
-of an existing DL task. Fail the check if there are no such CPUs, e.g.,
-for a DL task asleep on an offline CPU.
+> git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.4-rc8.fixes
 
-This does not fix the case of two isolated partitions, whose CPUs all
-share def_root_domain.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d0d767939b4e8d581e6f4947b8b223282b99b8b1
 
-This issue was found through random testing. I used coding agents to
-help write this patch.
+Thank you!
 
-Fixes: e4099a5e9294 ("sched/deadline: Fix up the smp-affinity mask tests")
-Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
----
-v2:
-- Test rd->span & cpu_active_mask instead of rd->online, and fail
-  when it is empty (Juri, Sashiko)
-- Update comments and changelog
-v1: https://lore.kernel.org/all/20261207144504.294612-1-keisuke.nishimura@inria.fr/
----
- kernel/sched/syscalls.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
-
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index d12d3ef9cd1c..7f81bf88f8ca 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -510,6 +510,25 @@ static bool fair_params_changed(struct task_struct *p,
- 	return false;
- }
- 
-+/*
-+ * Return true if @mask covers the active CPUs of @rd, and false if
-+ * there are none.
-+ */
-+static bool dl_rd_active_subset(struct root_domain *rd,
-+				const struct cpumask *mask)
-+{
-+	bool any = false;
-+	int cpu;
-+
-+	for_each_cpu_and(cpu, rd->span, cpu_active_mask) {
-+		if (!cpumask_test_cpu(cpu, mask))
-+			return false;
-+		any = true;
-+	}
-+
-+	return any;
-+}
-+
- int __sched_setscheduler(struct task_struct *p,
- 			 const struct sched_attr *attr,
- 			 bool user, bool pi)
-@@ -643,10 +662,11 @@ int __sched_setscheduler(struct task_struct *p,
- 
- 			/*
- 			 * Don't allow tasks with an affinity mask smaller than
--			 * the entire root_domain to become SCHED_DEADLINE. We
--			 * will also fail if there's no bandwidth available.
-+			 * the active CPUs of the root_domain to become
-+			 * SCHED_DEADLINE. We will also fail if there's no
-+			 * bandwidth available.
- 			 */
--			if (!cpumask_subset(rd->span, &p->cpus_mask) ||
-+			if (!dl_rd_active_subset(rd, &p->cpus_mask) ||
- 			    rq->rd->dl_bw.bw == 0) {
- 				retval = -EPERM;
- 				goto unlock;
-@@ -1145,11 +1165,11 @@ int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
- 	/*
- 	 * Since bandwidth control happens on root_domain basis,
- 	 * if admission test is enabled, we only admit -deadline
--	 * tasks allowed to run on all the CPUs in the task's
-+	 * tasks allowed to run on all the active CPUs in the task's
- 	 * root_domain.
- 	 */
- 	guard(rcu)();
--	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)->rd)->span, mask))
-+	if (!dl_rd_active_subset(rcu_dereference_root_domain(task_rq(p)->rd), mask))
- 		return -EBUSY;
- 
- 	return 0;
 -- 
-2.34.1
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
