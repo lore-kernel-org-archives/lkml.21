@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621639;
-	b=SPg1QBkdgF0L/OYLuUjDH8x3p75tIWJu8ng4798HSYwbMCS/PO/vn8kTcw4W3fKjdHCs
-	 /jdJupKLLK+XZTmTThT6qq/eX2fnwBJYpiuG90C5AgfpncJL3t4ka0VglUFcrW9jvWuq6
-	 k4BHELGrdjxvr/sVsVvvhd71oNnaVZpu0ri2+u5z913KvA2F29Wwj8h3m+duBgcxX8dDN
-	 jsrEkg0eN5CD48TksK0ExxJ1IxMYbsuBRqxxYZSiuGqENHTmCCaY/amiHKFHRdhDSde51
-	 gCNed55h4xXktijqSZmcNYeDz2es++WKEPQqngzsm4LkSGrV+ZWs3S/vuviaoY1UvYw==
+	t=1797621653;
+	b=G+0bOjrMwEoZMXwrPGhMov00kjwtU0p4D9xv6uuwtzxrDNYdb4vegRERFXbU4z7RkMLu
+	 OM72+tiS93a7QNxv13fvdLkL7z1KkhnkOygs+tgPcpK3CYKrwCtXrDVPwWvcjjg94N+TW
+	 SiK5RXL85BmC60MtNnAYENU7NVBkEhyXKrVM5E8rFg2X2CnbiKotmPA7CmCbYnAISKh0S
+	 dAJnNX9KL3yoZapiul+O2lv1ur6UTSih7UvALs+b80RuyFZJEubSQKEprMFFCh9h8jGUo
+	 hqgUmTLkSboZrJm4yzD3CwUh2iOf0I6Z+0Zj0gSQHticct2dKAZLsDzL0XZK3b3VOBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621653;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=H1a9n2P5mO+0v8Tztk7oKzHwMSL4hLS4YK8tiAq2ISo=;
-	b=KJFNMAKCSxCCzVGAVRaO5+Q7d3oxD3Fo5Ljv4Xx2FLqL1LFhgNAue1OYvwAPBUzeKwWB
-	 6X5+5fhsVeNTSqbofhhBN73HGT1Z9aRvRNeMuM7n/6HBn/DQRKWl3ViXSbguQIT6M3W1J
-	 hWDXJrwXijiuuk9+r1AHC+zwAVcMrvb7Bec3tuXijfgvNGKuwYxBekV1yVC8r5o6x+YXa
-	 07DWJz+gutDNDEPhgw7R5iPT+tPmQn3m9E2xEQzSSosh5by7Mme6xPPvba3Jq5Iqf36Oj
-	 1QbMBy1jJZIaJfLp1+1KMSodsDV9yBAqhSvHnJvI9IdUum24J6pK9obZuib1tf1cLpA==
+	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
+	b=LrdvIdZvCiEX73uSn4b7L5vib33oAZlbXza2BkiotGjkYGmEh3IFLa75OtZ64Oowv+g0
+	 7lN2damXun93Uv3P3fiO104NarhidkbJ+Np09kf5+rztm8UzLULpQ3vQPNl8yn85GqMRs
+	 Ecok0XdpNxnoXMjICQaAh5Styn8U4aFd3I//lZkjGxd2fBHxhDBKNJRlznFQfPJ2mPnll
+	 eP3quBCYoZaZdS+llsFlIsYTqalgJhIGs7xTJwM2owyKumLAqDEDWXiqbWLDxJYzaED9g
+	 eH6J5QTPpye2wds8uTPi4TOU9PdMF7gCnHuOBDxLqM5U1XFVznAVHh7YzYvZSLQQd/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrPGvDlI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489A3606A69D;
-	Fri, 18 Dec 2026 19:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C534606A684;
+	Fri, 18 Dec 2026 19:20:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrPGvDlI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3BDE1F000DA;
-	Fri, 18 Dec 2026 19:20:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls5hgjo8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06A91F000DA;
+	Fri, 18 Dec 2026 19:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621638;
-	bh=H1a9n2P5mO+0v8Tztk7oKzHwMSL4hLS4YK8tiAq2ISo=;
+	s=k20260515; t=1797621653;
+	bh=wg2akphdBU+dFyVjzBpCs7FNLTa9NR8squ3yhpg8AGo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=WrPGvDlIQWuvv+IB2A/t7A6gY3OdRqTEvhzfcn581YIZKl1Tu8BQCbX/F+tsslapB
-	 mn2SqK1IUo6fKZx3Pp9XFkOt4i59ympEAam4KJ1u2gxvUxBfCLURTgmBxQ2lGF2LSh
-	 r/BPwU+zkrOnFgNHonJTCRxY45UvQbsd/0rEjcjq7G8sMM7yoJSoNjWqW0eExZH/T1
-	 xeTSGJSVofoPuEJZWE/5WxF1/x2XmZIxQ6D7/TDlDF3k2QcK5xSc6K832fFO31K5Do
-	 PVlAS613nXqX47lOINXnj85vKrA2SzRyEeRovQEQeey8iPUwZy2z9zKJH8R7x3DVb7
-	 NRZ3lpBkWTpjQ==
+	b=ls5hgjo85OsnFi+GhHbDmYL/JgLuJyQ2GZMDudBPOev0rht4UBuBthJsd/sK96/Yc
+	 YTke/Ahkl9vKYxN7Z28Jl9xDVaP7UUnzUUCo/4tdQ3N7+cA86V2ql+NA3Ehln4ZaZL
+	 mvZu0Ixiwwi8002IkeNc9BdzHApvCTs5MCnIS8BsxJJK0NeNrjhSGaH6JmfeTgOp1q
+	 Y8ekm2T9pYHge9M5ktPNnDyjKQ55aHmRTcExs0GFjeIFEw85JXhCGagKcGBLo3azR8
+	 0usuFov3+bkofaGAz2R+kND5LW9GFok2eqNBSaNYgbdx9C4e6By7sYxHr/VnLRYay9
+	 u5BnvZZnQ9WyQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:16 +0100
-Subject: [PATCH RFC 18/83] splice: add helpers for the private pipe of a
- task
+Date: Fri, 18 Dec 2026 20:16:19 +0100
+Subject: [PATCH RFC 21/83] splice: add splice_lock_pipes()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-18-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-21-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,132 +70,156 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3243; i=brauner@kernel.org;
- h=from:subject:message-id; bh=tv1KZRW7d66XhGwoJA+lNCvFW+u4LwU2GJLreUc9az8=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa6Us9SXmMzv3U3VQ+thFR9E9NqPRF3wc4s2
- /CMU0vFgd6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGugAKCRCOsFbVPuyx
- LZ7xD/9JzRFcs8JrNKpYMu0OWhPjMUkkAs2+Kjk7hFy6fxFlGluky9q1zj5Ev450CkEoNzjPXbM
- 8SdkNad9VLuaTn1jaV98Yb/8ZgnIERp+xf9JojAxAHxdpVAqBH7txZK1RJwfodcgnnl99njSnLD
- 4ulhGxN1YKaw4bGN/SsvT9BvARL/DrUnK/+Lqdla0cB2vCWIIHDO3IshjGz9MQCrqJ6swwAJvXJ
- 0ozKq7nqdtYUOjooAFR8qMSDvKdaNAlIpRPh9UYYki4bv/UNFFqfJHjFlSDm6uVUixqWEfq7DJf
- vVAyeLUesDjSiZzl3af+eYbxVJIX0RttycULSPZ6557V2Fti5Z2DH0aK8G95TQajeRckeAAs2au
- ZaKiIEGuzyqFhhbvWbrsbLa61uT24q1bxmnlL4P1AWWospPwUAaG0GbhmR8hd4nlfg5wr67VApC
- U61RJhpKQkQXxp1AjrUly+1i7yfcGDFaTv3c2+VY2LQj9AD+S/2xn8xXJcetEgljUmsmgPbYt9s
- ChxdgP7u77gh9dqxtC/JHy+XsNiy+7p0jaNJuAw3mhhvv/NKUlo4NwotwSfNrc2DyVixNp4Smzo
- v+rs/Iasglhc/7HpFYHjoICm/M/YqOdk/OxYwQ9H/8aS12CVONGUfgpgzJ3TlPX2yTf2CYMjgxv
- GRg3AEoRS4oUyEw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4054; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=Z9ObedTd/1eqqtYZx0iBDUiRC+no9L7ohUKuz/ZrJWg=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa/TVsmIXnlikI8LipbzZqvJHwjrf4NqH8UA
+ gODZN/F6ZmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGvwAKCRCOsFbVPuyx
+ LQLKEACDpLgp+1frsofcdbyFr0utPmxuuyqGJUhUao/IXr2w6ah+mhL1ZUMpZKqxmh7UAH6ByBf
+ dL7SD9adp3+y1A8s5ZmtTzpXQdkiQ3v0IzW0c5wGS5edhpOINgcqy8Hzt357tTd3EvmctU3y4gg
+ K/0UY2U7CHqHKysIGwgcgbap7GXGYHf5SU0NKgnTPGx9Nfzpy7CMGatlF0EbIfmQyydCv1fcofu
+ 9A1m9AF5FOxhbhP9JbKP8oRMBDmF7H0mxoHOYGC7mkUWNbKGh5FKDLIjTrzLptyWgCVg6YgT5hl
+ sC85lB9esEROI36GLa2t9SVlgJBBHfl6J0WqQaTbHIX8E7ewXsXSWbTY6fB6M7mny0Fyi7SwkAE
+ enKLH5bOtjgVhPeA3ztwf8U0n9CIUL/kGzkYYeQLJXZ4NpRwRT1ZXeYJIUM2UBG2wQ4nufqLBId
+ 1vbmyRz2muKY8erEP5nbnQfHdrBFz1VrZr3jvqa+m6h5vl9kbonluPsU8HCWuzhNoDK65TywqX5
+ KeDtxrUMBHnv5llpKU5efAEIGJXh/UTvqTiSItq1VPAvHb8X6hJ4I4c8mI+oDg8cdMWq/TLfhnL
+ 0G04bapSNhXX5A78wX/lSPVPk6MhPmWTsWoFtVF6QDBF+wPNH/wOMM4FFIZSboPF4PQx1RNctd9
+ oM75h6FCucj4l7w==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Split out getting the private pipe of a task and dropping what an
-incomplete transfer left in it from splice_direct_to_actor() so we can
-use both for splice() into a pipe in later patches.
+tee() and splice() between two pipes call ipipe_prep() and opipe_prep()
+to wait for data in the input pipe and for space in the output pipe and
+then take the locks of both pipes. Turn opipe_prep() into
+splice_lock_pipes() which does all of that for them. It looks at both
+pipes without their locks first so that check moves out of ipipe_prep().
+
+In a later patch a task that had to sleep for space counts as waiting
+for it until it holds both locks. This way that stays in one function.
 
 No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 66 ++++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 44 insertions(+), 22 deletions(-)
+ fs/splice.c | 69 ++++++++++++++++++++++++-------------------------------------
+ 1 file changed, 27 insertions(+), 42 deletions(-)
 
 diff --git a/fs/splice.c b/fs/splice.c
-index 104573339537..4acca4516b95 100644
+index 42008b0cb9f1..475d98ba8805 100644
 --- a/fs/splice.c
 +++ b/fs/splice.c
-@@ -910,6 +910,45 @@ ssize_t vfs_splice_read(struct file *in, loff_t *ppos,
- }
- EXPORT_SYMBOL_GPL(vfs_splice_read);
+@@ -1586,16 +1586,8 @@ SYSCALL_DEFINE6(splice, int, fd_in, loff_t __user *, off_in,
+  */
+ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ {
+-	int ret;
+-
+-	/*
+-	 * Check the pipe occupancy without the inode lock first. This function
+-	 * is speculative anyways, so missing one is ok.
+-	 */
+-	if (!pipe_is_empty_lockless(pipe))
+-		return 0;
++	int ret = 0;
  
-+/*
-+ * The pipe that is cached in the process for splicing without an explicit
-+ * pipe. It is allocated on first use and lives as long as the process.
-+ */
-+static struct pipe_inode_info *splice_private_pipe(void)
-+{
-+	struct pipe_inode_info *pipe = current->splice_pipe;
-+
-+	if (likely(pipe))
-+		return pipe;
-+
-+	pipe = alloc_pipe_info();
-+	if (!pipe)
-+		return NULL;
+-	ret = 0;
+ 	pipe_lock(pipe);
+ 
+ 	while (pipe_is_empty(pipe)) {
+@@ -1617,10 +1609,11 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ }
+ 
+ /*
+- * Make sure there's writeable room. Wait for room if we can, otherwise
+- * return an appropriate error.
++ * Wait for data in @ipipe and for space in @opipe if we can and lock both
++ * pipes. Returns 0 with both pipes locked or an appropriate error with neither.
+  */
+-static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
++static int splice_lock_pipes(struct pipe_inode_info *ipipe,
++			     struct pipe_inode_info *opipe, unsigned int flags)
+ {
+ 	int ret;
+ 
+@@ -1628,13 +1621,27 @@ static int opipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
+ 	 * Check pipe occupancy without the inode lock first. This function
+ 	 * is speculative anyways, so missing one is ok.
+ 	 */
+-	if (!pipe_is_full_lockless(pipe))
+-		return 0;
++	if (pipe_is_empty_lockless(ipipe)) {
++		ret = ipipe_prep(ipipe, flags);
++		if (ret)
++			return ret;
++	}
+ 
+-	pipe_lock(pipe);
+-	ret = wait_for_space(pipe, flags);
+-	pipe_unlock(pipe);
+-	return ret;
++	if (pipe_is_full_lockless(opipe)) {
++		pipe_lock(opipe);
++		ret = wait_for_space(opipe, flags);
++		pipe_unlock(opipe);
++		if (ret)
++			return ret;
++	}
 +
 +	/*
-+	 * We don't have an immediate reader, but we'll read the stuff
-+	 * out of the pipe right after the splice_to_pipe(). So set
-+	 * PIPE_READERS appropriately.
++	 * Potential ABBA deadlock, work around it by ordering lock
++	 * grabbing by pipe info address. Otherwise two different processes
++	 * could deadlock (one doing tee from A -> B, the other from B -> A).
 +	 */
-+	pipe->readers = 1;
-+
-+	current->splice_pipe = pipe;
-+	return pipe;
-+}
-+
-+/* Release whatever an incomplete transfer left in the private pipe. */
-+static void splice_private_pipe_reset(struct pipe_inode_info *pipe)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < pipe->ring_size; i++) {
-+		struct pipe_buffer *buf = &pipe->bufs[i];
-+
-+		if (buf->ops)
-+			pipe_buf_release(pipe, buf);
-+	}
-+}
-+
++	pipe_double_lock(ipipe, opipe);
++	return 0;
+ }
+ 
  /*
-  * This is a special case helper to splice directly between two
-  * points, without requiring an explicit pipe. Internally an allocated
-@@ -922,7 +961,7 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	struct pipe_inode_info *pipe;
- 	ssize_t ret, bytes;
- 	size_t len;
--	int i, flags, more;
-+	int flags, more;
+@@ -1652,21 +1659,10 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
  
- 	/*
- 	 * We require the input to be seekable, as we don't want to randomly
-@@ -936,21 +975,9 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	 * neither in nor out is a pipe, setup an internal pipe attached to
- 	 * 'out' and transfer the wanted data from 'in' to 'out' through that
- 	 */
--	pipe = current->splice_pipe;
--	if (unlikely(!pipe)) {
--		pipe = alloc_pipe_info();
--		if (!pipe)
--			return -ENOMEM;
--
--		/*
--		 * We don't have an immediate reader, but we'll read the stuff
--		 * out of the pipe right after the splice_to_pipe(). So set
--		 * PIPE_READERS appropriately.
--		 */
--		pipe->readers = 1;
--
--		current->splice_pipe = pipe;
--	}
-+	pipe = splice_private_pipe();
-+	if (unlikely(!pipe))
-+		return -ENOMEM;
  
- 	/*
- 	 * Do the splice.
-@@ -1029,12 +1056,7 @@ static ssize_t splice_direct_to_actor(struct file *in, struct splice_desc *sd,
- 	 * If we did an incomplete transfer we must release
- 	 * the pipe buffers in question:
- 	 */
--	for (i = 0; i < pipe->ring_size; i++) {
--		struct pipe_buffer *buf = &pipe->bufs[i];
+ retry:
+-	ret = ipipe_prep(ipipe, flags);
+-	if (ret)
+-		return ret;
 -
--		if (buf->ops)
--			pipe_buf_release(pipe, buf);
--	}
-+	splice_private_pipe_reset(pipe);
+-	ret = opipe_prep(opipe, flags);
++	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
+ 		return ret;
  
- 	if (!bytes)
- 		bytes = ret;
+-	/*
+-	 * Potential ABBA deadlock, work around it by ordering lock
+-	 * grabbing by pipe info address. Otherwise two different processes
+-	 * could deadlock (one doing tee from A -> B, the other from B -> A).
+-	 */
+-	pipe_double_lock(ipipe, opipe);
+-
+ 	i_tail = ipipe->tail;
+ 	o_head = opipe->head;
+ 
+@@ -1778,21 +1774,10 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
+ 	ssize_t ret = 0;
+ 
+ retry:
+-	ret = ipipe_prep(ipipe, flags);
+-	if (ret)
+-		return ret;
+-
+-	ret = opipe_prep(opipe, flags);
++	ret = splice_lock_pipes(ipipe, opipe, flags);
+ 	if (ret)
+ 		return ret;
+ 
+-	/*
+-	 * Potential ABBA deadlock, work around it by ordering lock
+-	 * grabbing by pipe info address. Otherwise two different processes
+-	 * could deadlock (one doing tee from A -> B, the other from B -> A).
+-	 */
+-	pipe_double_lock(ipipe, opipe);
+-
+ 	i_tail = ipipe->tail;
+ 	o_head = opipe->head;
+ 
 
 -- 
 2.53.0
