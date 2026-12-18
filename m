@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584372;
-	b=PBXkeVheqreGjTgV2rFmrYUEe2kzQyvvCpk7jSL5c1vEipB86SUMA0NV+zQPHKs4vwLd
-	 wIaGoLOxVhqmXiL3Hm7Dli3X9ED+SjUUv7dYJP2r2KWIZ6mhf49NAudpQhUR61P9VSYGB
-	 fFwFzHKCOZN8ddyQdVUK4FPMKBaiTl92xYJojGQA9X5GsXMNgRhwn2xyoO8IEIKRIhz+4
-	 cqB9b93qoB1qZn9TjmfsTps6/ycEoQmYJKlixdzRvCpKp24USTw5A0SE08MGr9os0tEC/
-	 6QDOJH33lgHXd/EjaEo1LdcXWs83gt8Whnhc4IEKK0eicI1GImPGC53z1MK8slb3dxg==
+	t=1797584430;
+	b=n7sLIKEy8ordu+2uwqJiqgS74gK64M1Aa/h2pVjSYOj5OiSoRo5HRV52Xu09eU+DwElJ
+	 MayjR8C2UFn0RMh1OIoN9p1eEvMgUjwSNW6W13Cx5216zlZisDgZ1N8QAkrRzWRBYb1S0
+	 vDy6Tpu5B3TVtvJyAN2a21QHt762OWYsmTu+p2C2ZNDMh+v6V3FrhdLk/P+l71iLYwweI
+	 uj4/Swrbq5n5cNYBd40l2PXKcxDeK9NIuss7vf8q7WTYxrZGA7MuFGKaRvAH1S3Bdb/LH
+	 PGSb79Z7tyi00ZQOJ82DkuxGOcN3e6UrLvzy7M6w/Z23y33LrC5gEviHBOHFoElWG3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584430;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ONYf6Dk/P9dMQFy8LdwEbAP1Ov6HOfGot7plwyzK4NU=;
-	b=cEQ6mTdJuWoI2MNHwrpiMZqCgJHQa2GiCt8Uw1Xd3Cbb3c0Y8Y7VbSkrvJ34lSdMofV8
-	 dYz/lap9i3TBFEzHRa7uSSBMyg0Aw8n4sqZ1i4GVitjMUQwm3RPtP09unUQ/c2xki/Xpc
-	 87+tdyB2NjuqtmWsXVy+UUTwV7xicJWZJc30J8ajUhi8lsH3zabOLWp+XV63yTvFSdGya
-	 jU8r721YjnjiRR9h2cTefe6OQB0iPRgJ5jqZEJ/+BW7eGowDY0p7zWLg6njCfgwC9GN/3
-	 fASA/ozzGkYG7BI/NcgjuzQjQMqZP4dC/tABTOvzmH7urL+RlVZyOUYvKAQmsfZTveQ==
+	bh=fvjnjm48GnTOjh0KtSf61Gof+/q7oSuKjtappVqmHXw=;
+	b=f1tyAUma1jhAX5GPDr9h1I7EyXWjGKsWn3xlBHCMV2HImrJgkmvML1BQ8YdEFfrBwcMT
+	 +iXDkH1WswoJGiQznXT1bQcEp9fWyqcryczu644PHvG4RJYdxZVOUO/UV/WysQPUQgmyr
+	 McltBT+VODeXWn7E2B1tOYRT+q82jctzisANB0bJQywZ7KpspWKEGd/HqrVEStRERBrxI
+	 c4RnpbnhuTP9oASNihL5n8F9ODvywuAqt8+3+sIZd2eFy5n5CORRY/ZrbjdUbGis45KxZ
+	 0U2vwZIF5ypgPpL9sPrc5Jzhc7ORGWVjUxu2D0WX81xAJGcDsaeRQU0IbhZP3x++lDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLtHU30f;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3wJh4HH;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E52606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:59:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E52606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C420606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C420606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XLtHU30f
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ed0a2d5196so103654f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:59:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3wJh4HH
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso1153263e87.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:00:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797584371; x=1798189171; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797584429; x=1798189229; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ONYf6Dk/P9dMQFy8LdwEbAP1Ov6HOfGot7plwyzK4NU=;
-        b=XLtHU30fcIB46vGNz70gl5MBVqh3cQJRdZ0UEX8BPyxveOPpPB9mikDOoZIXXTkvrv
-         oWTfZFJWZkDn+aQi5VjqL2S+j4nvBvyJ9Q7LohsTy2AguALHy4ApQHB7TSk7qeiYDjY5
-         hh5+blBU8qF8e4sTYPg63KdGo3K/a3UJCk4LCXLJ8m+6QPnE4/DnzcIGA0EGV6AcylSz
-         HsECxAf9hPNmGNntpG1EiXZY4EPZ6/0n2vNdHPU0IQJfQwEMnLE5T3zI/gVufc9IrOyX
-         SXEhh7Mki9W/V9BtZ0VCb48ssDlrX7qYDnonmEsqCPCt2qFvel55wQblGsz1wIAPEwp4
-         T/7w==
+        bh=fvjnjm48GnTOjh0KtSf61Gof+/q7oSuKjtappVqmHXw=;
+        b=R3wJh4HHX3KZzDW6ZM34WTz+oIgWQE1bY4wQDieObpudskDJoAb3XMVfvl+fjsuqD6
+         NbZlejNrYmBDLFnXlaTtUg26SNRtjTx/oFuH1oiFL9/aNIkBLRPtmQMbeXxV2KM3VcOb
+         FZpM4zMmTqzvYC8ysdaa4OZuMZX4QcEz82hk1QlnwIe/6jSJKCBw5im0AdV/1XT2bqvI
+         etw/WT58Ece79VcDZAbfznhxNhPllI6vgUDMkijyOp8BeGBHj0Hx0foEMF+aWuhothqk
+         RkYY+I1mXBDJbdk/RBcjDrqWLYDOJI+dd5Li2m5DEhBaZJFn3h/Z+k7n+zQxoRIWVCiq
+         aldQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797584371; x=1798189171;
+        d=1e100.net; s=20260707; t=1797584429; x=1798189229;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ONYf6Dk/P9dMQFy8LdwEbAP1Ov6HOfGot7plwyzK4NU=;
-        b=JFmKH9W1sv1YE0WzXPePiZ0+HxYFHMozXxzIwL7W0qlGVzqUFaZcwuD9kCVKsPNuPB
-         tt05dndwuEu7Xt5jT9LGA9Oux4U1OM8flJ4GddLm0KEca71f5mWzF4XZIDrYbzyOAvmQ
-         KsOpQMaS9JI6etYbCLUBnjqLl2OBt6LBXld3I6up/O2+bZ3GzJk+D7e2QwOyUGQYbL4m
-         WfHtRwl3NAXr5bEyEUVCmCucwFjt3udHFLghjmPRAAOdY/Ck19QhRndPNUhyKbiXXRls
-         XRbc8GrYJns/H2PYEzsOQcqRfJjn6n0cCz/keW/bkcXlyQErref9b5ebwN90yYcPggnZ
-         bn4g==
-X-Forwarded-Encrypted: i=1; AL+hErGIhnIHCHVIa1WxTlc1TIo740M36INWwmEjJX0gVU3MYK9zEOm2nVwOqPKe3dSkqNGOddlX7r2iAC1eK4Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHysil5SuYeGSiqf1CaMIUIUHc2mktQk8GKT08MKuztyKH7yvqO
-	qQqeydUfGuyJU0QPuMTMOe2FSMqK/jtqad6EG8Bp4vYd166pjX5+FMNh
-X-Gm-Gg: AZFdTZdxJ3NKrTSW+/2ZWqeUcuuiDxZZ75bIbL5/wY94Gk6G6Iw77YwVolDD1BBfzAW
-	xgiKPiailnOy4Kd6VzLPGM84bjP4SvYngiKQeOw8CednkugRV48Yb90aX7dIzX7oOwtC+8Tyoe/
-	tAB1qbCB16bKrVPXxMpm4ucldy6KthqPxLT3v/aP/cU0+THnp2xVOVhdYbh1bnG39dcjn/VBGTZ
-	ueZWiifkIK/2eDDiTHBh+wKe9TJh++nTiBjihRp+Z7VR19Dwj4EfP/jhC1hdbBI0QLx2l1CrSpj
-	xD57lMvNkUGDTNtcLf7DYqa259zSS+icZwzFomxfPWaVcTyypWLWTMBrGNmfYQ9adNWHvUJKqb2
-	mSzQFPQUxn+gD6eEWpidVfxL4mwevahWuTSscC1rzltPMTM/5VqQWNlujHVGsuJ6z9QN0Gd1IUa
-	5vZqTzOIkCRxf2z+LeBCNO0/3leO6rrDr45mHcOoR6HlV8qTlmaO2Djvr+JhRn813Ae6XBLyNd1
-	q8k0LLan76LTEr+whwWWTjRTntK6NJEXR4agrPKRuOPFNEHgvtD6SqRa9tNxhPjamS1mFufEUuQ
-	mfkjnK1E553oRWKVVwhy9oDhFNkvjA6s/4jDPtR9TWqQt1AJb9WOcxmIsq7FGKCN
-X-Received: by 2002:a05:6000:310a:b0:4eb:6b22:7a05 with SMTP id ffacd0b85a97d-4ec17b5f881mr7867786f8f.0.1797584370543;
-        Fri, 18 Dec 2026 00:59:30 -0800 (PST)
-Received: from skbuf ([2a02:2f04:d204:2901:99f9:151f:9cb4:2a0e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm9128050f8f.56.2026.12.18.00.59.28
+        bh=fvjnjm48GnTOjh0KtSf61Gof+/q7oSuKjtappVqmHXw=;
+        b=McGFzofNdmryokI8MCgbD77zIHvrZPt+h/XxFcQOZUzrTiIV8v3f+RJ9AmEWRjGg1l
+         BfAIrjy50pCLjrOns72vpGAHTKVTT6BHfyEiY+kt1eddJFudIp7evedL0G9o3fNnn/HB
+         KOlrvI5y5kAWtlhcyJ3q7v21j+HtWjYJGe3FfIN8l0l8ZacOWBRmyrNpgZlS0n+x1aYN
+         akUWgeW+siusgL9nO/3HVxecifGBK8UTbWrIt81qTrovEQc/L55Qf0C4vVbYbPh3MsyL
+         u2aRy+Hc0WmWrAmdRvPRvxlQceu0uVmRuH5eljefQt52kLDAOMYla7vLLfzQXRLeht1b
+         /9OA==
+X-Forwarded-Encrypted: i=1; AL+hErFkIVY/FaBAOIIkkiI4e9ES+AT1/97X//Dsk3uoXVniTSSCyhPw9PmFAo24LQnRSutK6rFMYFZfj8KcLyA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrwWjjBOJSzyBxLu91RWqmsmPHkS00MEgQKoELwz9s+ecnaurR
+	mXp7tfAu8a/3w2m5U/Z0paFgeQf/um4yKjr1iG3h5Aj/LFT/XBla1vHm
+X-Gm-Gg: AZFdTZet6wQdqbTZ58sRKQasE1VT0RDoPAVb+hkQl7K6/eUtlaB8zJcn90hHQl1SgLy
+	AQ7+aF+65qEmLJIfx+/+ab5TuieMBLkTy99POQPzIKWPmV8t/H7emUOQyjjsNjOJI5oDOPg2X9W
+	Vn8k3iL1k47+2I6CUWb5HbFFXPZ5YOcQdox74F2kD+lWs06falGAB53D9CO9NBaOnwf1YSnJn9/
+	CVoxGA9hu5OYselj/FTQYZZH6HKVF1ZWXjmlonCF3wG97HFiNMaArAwDbUFmrIBK1mmHUKCQGDl
+	OKTBHm4geawSR4XV9Cvivk0Cop0GIX4na7zKngJ31d/yHFRVRapdcyORGja8VksQZnbR/RZvuqr
+	3f/aFKViQkax8vNfcR5oTX4jq/Oiuk5wrXJ+aEGc+l4nVXFOfykhPYVM9rIHPyKDeAZdIhkzm6I
+	FbXnUU1YLxicSjMfyxl9dljv2bb3q14U5aVXEvnQsT+nRr064UJXDTheasDAWPWiM6vsj7y5Kat
+	JNMFeY7cVstS1hVfpzyHwaFFX1benix0WFH47Ye8QTKbH4L7rH6oufqKdVJ7Hq2vbe+lGE227Hf
+	ui9xTBv6NlYq5mjJNg9XkWFobfGdN8cyTn33V8xiWnN0XL/Z9TgBqPokHDQIinOKoTMJ7C/vV9R
+	gp+JjmuU0Y3Mav0krAKM=
+X-Received: by 2002:a05:6512:86c9:10b0:5c3:9d33:248c with SMTP id 2adb3069b0e04-5c55aec2a21mr824346e87.58.1797584428621;
+        Fri, 18 Dec 2026 01:00:28 -0800 (PST)
+Received: from gmail.com (78-71-189-157-no2450.tbcn.telia.com. [78.71.189.157])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f25b3sm2275402e87.24.2026.12.18.01.00.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:59:29 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:59:27 +0200
-From: Vladimir Oltean <olteanv@gmail.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: theo.lebrun@bootlin.com, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Conor Dooley <conor.dooley@microchip.com>, davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Madalin Bucur <madalin.bucur@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
-	Alexander Duyck <alexanderduyck@fb.com>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>, kernel-team@meta.com, 
-	Stanislav Fomichev <sdf.kernel@gmail.com>, Bobby Eshleman <bobbyeshleman@meta.com>, bjorn@kernel.org, 
-	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
-	thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 3/5] net: dpaa: Let phylink manage the carrier
- state
-Message-ID: <ayT1oOO8QHCRytk1@skbuf>
-References: <20261216105015.599270-1-maxime.chevallier@bootlin.com>
- <20261216105015.599270-4-maxime.chevallier@bootlin.com>
+        Fri, 18 Dec 2026 01:00:27 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:00:26 +0100
+From: Marcus Folkesson <marcus.folkesson@gmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 7/8] docs: i2c: i2c-topology: add section about bus
+ speed
+Message-ID: <ayT2Knoi_g-toZdv@gmail.com>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
+ <20261015-i2c-mux-v13-7-778a12cfe93b@gmail.com>
+ <ayTySL3sl_u8J5Cj@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,21 +105,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rW0dazBtfr30Kvk1"
+Content-Disposition: inline
+In-Reply-To: <ayTySL3sl_u8J5Cj@shikoro>
+
+
+--rW0dazBtfr30Kvk1
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216105015.599270-4-maxime.chevallier@bootlin.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 11:50:12AM +0100, Maxime Chevallier wrote:
-> DPAA uses phylink, which sets the carrier off in phylink_create().
-> 
-> There's no need to set it off again afterwards. The comment is also
-> outdated, as it still mentions phylib for the link management.
-> 
-> Let's remove the call to netif_carrier_off(), this should have no
-> visible effect.
-> 
-> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> ---
+On Fri, Dec 18, 2026 at 09:43:52AM +0100, Wolfram Sang wrote:
+>=20
+> > +This is probably a bad topology ::
+>=20
+> Can't we remove 'probably'?
 
-Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-Tested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Sure
+>=20
+> > +
+> > +                     .----------. 400kHz .----------. 100kHz .--------.
+> > +    .--------.400kHz |   mux-   |--------|   mux-   |--------| dev D1 |
+> > +    |  root  |--+----|  locked  | 400kHz |  locked  |        '--------'
+> > +    '--------'  |    |  mux M1  |--.     |  mux M2  |
+> > +                |    '----------'  |     '----------'
+> > +                |  .--------.      |  .--------.
+> > +                '--| dev D3 |      '--| dev D2 |
+> > +                   '--------'         '--------'
+> > +
+>=20
+> ...
+>=20
+> > +Supported controllers
+> > +---------------------
+> > +
+> > +Not all I2C controllers support setting the bus speed dynamically.
+> > +At the time of writing, the following controllers have support:
+> > +
+> > +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
+> > +i2c-davinci                    Supports dynamic bus speed
+> > +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D   =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
+>=20
+> This list will be outdated soon. I'd rather add I2C_FUNC_DYNAMIC_SPEED
+> so it can be even checked at runtime.
+>=20
+
+I will remove the list and look into I2C_FUNC_DYNAMIC_SPEED instead.
+
+Thanks!
+/Marcus
+
+--rW0dazBtfr30Kvk1
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEBVGi6LZstU1kwSxliIBOb1ldUjIFAmsk9iUACgkQiIBOb1ld
+UjKzzg//VMCuIMqbkcK0WtJ5iEDllMPjMJ+k4KAsTSy5emdvw024gsBJb/1RZUGS
+88nJvLVGkckL84BVGA9iCEi1m13SJSCg87m1ujFRev8RLk6+b+SkaYr4pxl+ngx3
+LVMufSACSvlu24d699iwQSQJ7D7fCHxj8oOH6G3ccyPRj1+3179MKCLBcLb6NZSc
+s1EGmu0ciFGSQJI3iPDrAQ5o+MX3kYvGV68M4W0eRchdiwnZdestqaMIEHSTSiWK
+HxT7beboMNf306yKGNBM5qRx6E36gsYjOeJPuczJilU65ONwxNMZ5Ghr0YeEKjzA
+n4dtFHI+msvYdVYZkPeg09CTlYJ46r5LpV6ChlwRc5K33uDJVcZL/34ad2zu09zR
+bCILz5RlAc24vtJeJB6QwvINmV/uxDdevIO2hyMDWLj04i3ZHO5oRgUEfwhSd3Ka
+i0OYDlsONXMEa5vjFnF2mXthyQ/+draLp5jHSDl+95UKsk/SdavOlsLyYyq1O7Ly
+MVdBgAvI0LbXBYnxVj2hs0mLHVhjThTHYWl+DWsT3T/6oT8zBzGwYRDNJiOiSisW
+iHJ5zhZWoyv9v1FpAxCIk+oZDZxVKbujKUVHdPggGxqOIMn+sgQ0mz0PTnso0d5Q
+S8xoCkaOJ+MwUodWC7gcWoOrTyupG0g+AKthjKmlR4NtUmO6Zvw=
+=GeZF
+-----END PGP SIGNATURE-----
+
+--rW0dazBtfr30Kvk1--
