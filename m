@@ -1,51 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577075;
-	b=To65l/ZRckbMsj2Ku/Ls/iU2wgpMFqblAur4yzhos8XBbIJa3kazBB0KpXP4oUR3CNvy
-	 oqVriwQdto+5+A3YWaGAVZngAdHt6tj5t6J+5wpjwIH5nESb67Yv5wzg3cibdHn7QXGhn
-	 QqzWKHwSwcj1zAKHMCrZ3pwEq/0TEYjPIM+FjUaCriYogG0Q7m2TNTgm/t57L83EF/fTD
-	 K7LM254RRbF6RAWe5BdTVSjSDTAbTnf3aGe01QN1o7iIFY5wSGxUb+Ed6C4wxC8zuMtyl
-	 C0F47wFIKxVTol0tpYKa6oGKtVuFKgDacVWuI9HTGDebgBwLC8FjtZktnwL3MC4PbrA==
+	t=1797577083;
+	b=A0QIhXHPRSWp3BM7fA8CU2W2yDn2kWQ6/mGJ+bXbvHJ6rR2USkNncoJloDsfQO+QviCC
+	 ngwzQOSY2bTClR9z58vJnZls/bR1pWz4c6Ou7fhpP229SJJ4RtEby8fF3bSu/N4ysNEIR
+	 DvLebjwPIv+8tloCDM4kTh4q42rRpNFq0qvx4gdEAjSSb/B0L7rMyAan3c0SN9WvN44hO
+	 DGgVJzSL7yRdrWEedyblMKqIuym9QCz2BHx6tEd7LjfIgFs+FHomwTk7mgIJpt2sJO25W
+	 UJckXsLE1tLlExWz1FCxZ9eJPnjsqY1coyNI2A54Z5I6IWHk9uBH8zHHAh5uJDKhWUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577083;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
-	b=fcGCldkNDaLsvT9ecRakV13dPDIpZx7402KkD3koPq2JkIvvnzfwy5JDDHtS2jcCdVRY
-	 u4V1HTrz6E3W0it0aBRdv6lMLmSPDvZmhsNWyGOauQKyA63tpAnQWHrLHKxBqqEMimB8s
-	 JMhXjToi++YNir0QzEermWB1iMackT/VrZHYycCiIXW2z9f8OFZP18BIp//G5GocqsmPq
-	 VjDJJ1X/Tf/MKsG1zrTWiRdJ7ugcWln31wQqZBZ2gipd9r39XG17ZVjohvOYpdgNmOD31
-	 hUaQZ3+gMXbQuwYpDiAy2k8A60cQeo4+KNIEgh5VrKd/nIJBKX9vfpVZeKENVzlT7OA==
+	bh=otgjK0qpZvmpb+DCNHTBpL++l93dW15B2uR4ipn7AY4=;
+	b=Nf1s1dIYtbF/aDoU/MLoRRzEM69nNa++0tBLF9PbZBGGWEfdf/o57wpcR3l5muUc8zkd
+	 +33FoVhffIUpiqnxXyA5UbLg3ZAumrf4S6locYvfTr9l48ZIDCZil2M7lyeq4pXxRVGko
+	 6QsR7MBMcbbLx38guc9Dha6JFeqgosVYKNwLcdJpB23OMxmgtuHa0aLjHON9CgMDeocNH
+	 RZ+f/R17t1dfhvprFaY/1NUOuAu6LFJdqXjy2oCSw3hf7cpQX3o5LcGqffaG42orDxnNK
+	 Yd/rp+dT0MPZZTJBtJD4L81FdAZqT2XbG4MNgrwb2aSQ4Ga34zy9shIc6ZOAer4bVAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b="Xd/h9woz";
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=AGYTgFOL;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285AE606A337
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285AE606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E87C606A68B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:57:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E87C606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=Xd/h9woz
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=AGYTgFOL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=s58aykPA7u0GiVJTZ3vLYtnSOTSr/FCKkUTq7AfqhLI=;
-	b=Xd/h9woz3PqJ2LuN8KfGAkQD6Ed5JZxQ/BQ6zgcEessQBdD8LETgSJFx7KmY16
-	dvtFa183jcosgUY0MnEVCkSKeZuWPwHtMHUj9pKZKpJ0pr3WKD7rEEsQyE75iMFl
-	Jf6GZF0v8sAwUiZdGzwezEdNJ+tqyjoPgN3YcHdUT7gVg=
+	MIME-Version; bh=otgjK0qpZvmpb+DCNHTBpL++l93dW15B2uR4ipn7AY4=;
+	b=AGYTgFOLYoHOcLUfWyucDtM8l+WXdACu3dkxpJ/C4ZJpOkE1/4b/ip0LMr41N6
+	5w5croms37AI3KLo/bHbICNVvw+GtYqd7zSveGPXh/uUTzFSlldWELNs/rm3e1US
+	27QwQOvPjsf3LGZT4EK/R8Xw4Bwpz/bW/uFo8RY2O11zs=
 From: Bilal Hashim <AeeSec@126.com>
 To: Dongsheng Yang <dongsheng.yang@linux.dev>, Zheng Gu <cengku@gmail.com>
 Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] dm-pcache: drain inflight writeback requests before freeing cache
-Date: Fri, 18 Dec 2026 14:57:27 +0800
-Message-ID: <179757704782.21560.11911078243335420161@126.com>
+Subject: [PATCH] dm-pcache: validate target length and subtree count
+Date: Fri, 18 Dec 2026 14:57:24 +0800
+Message-ID: <179757704480.21560.2185390706608628749@126.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -57,112 +56,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PSkvCgB3P+pP2SRrHZ7GEg--.23105S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr1rZw1rAw1UGr4fJFy3XFb_yoWrZF1kp3
-	y3A34rJ3y8Zr1xJF98JFyxGF4rt3yDJa47Gay8ta1S9r1fuFyjgFyxKF1jvr1UJrZ3C3y3
-	ur4qyry8ur1Igr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jw-BNUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrRlwC2sk2VkrCwAA3g
+X-CM-TRANSID:PSkvCgB3P+pP2SRrHZ7GEg--.23105S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGr1rXF1DuFyUtr47Zr45Awb_yoW5urW8pr
+	ZxAa4rt34xXF18Xry5JF1UWw1rZ3yktay7Ja4Yy3yxuwn3CFySqry0yF4jvrWDXF95CFW3
+	A3Wjvr4Uur48ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZ2-5UUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBZvCmsk2VYuNAAA3F
 
-During teardown, dm_pcache_dtr() waits for upper DM requests
-(pcache->inflight_reqs) to finish and then calls pcache_cache_stop()
-before backing_dev_stop(). However, background writeback bios submitted
-by cache_writeback_fn() are tracked only by backing_dev->inflight_reqs,
-not pcache->inflight_reqs.
+In dm_pcache_ctr(), the DM target length ti->len is never validated
+against the backing device size backing_dev->dev_size, while
+cache->req_key_tree.subtrees[] is sized from backing_dev->dev_size in
+cache_init_req_keys(). If a DM table is loaded with ti->len larger than
+backing_dev->dev_size (and n_subtrees > 1), any bio targeting sectors
+beyond backing_dev->dev_size indexes past the end of subtrees[] in
+get_subtree(), causing a slab-out-of-bounds read/write when acquiring
+cache_subtree->tree_lock and modifying the RB-tree.
 
-In pcache_cache_stop(), cache_writeback_exit() calls
-cancel_delayed_work_sync(&cache->writeback_work) without waiting for
-already-submitted writeback bios to complete, and cache_exit() then
-frees cache->segments via kvfree(). When backing_dev_stop() subsequently
-waits for backing_dev->inflight_reqs to drain, the completing writeback
-bio invokes req_complete_fn() -> backing_dev_req_end() ->
-writeback_end_req() -> writeback_ctx_end(), which dereferences the freed
-cache->segments in cache_pos_advance() and cache_pos_encode() and
-re-queues cache->writeback_work after it was cancelled.
+In addition, cache_init_req_keys() computes n_subtrees via
+DIV_ROUND_UP(cache->dev_size << SECTOR_SHIFT, PCACHE_CACHE_SUBTREE_SIZE)
+and stores the result in a u32, which can overflow the shift or truncate
+n_subtrees to a small value (or zero) for very large backing devices.
 
-Extract backing_dev_drain_reqs() from backing_dev_stop() and call it in
-cache_writeback_exit() right after cancelling writeback_work, so all
-in-flight writeback requests and their completion callbacks finish
-before cache_exit() frees cache->segments. Also avoid re-queueing
-cache->writeback_work in writeback_ctx_end() once pcache is stopping.
+Fix both issues by:
+1. Rejecting empty backing devices or tables with ti->len >
+   backing_dev->dev_size in backing_dev_start() before allocating
+   backing device mempools.
+2. Computing n_subtrees in sectors using DIV_ROUND_UP_ULL() in a u64
+   and returning -EINVAL if it is zero or exceeds U32_MAX.
 
-Tested in QEMU (x86_64, KASAN) using a 512 MiB pmem cache device and a
-dm-delay backing device: removing the pcache target while a writeback
-bio is in flight reproduces KASAN use-after-free reports in
-cache_pos_advance() and cache_pos_encode() before this patch, and drains
-cleanly with no KASAN or lockdep warnings after applying it.
+Tested in QEMU (x86_64, KASAN) with a 512 MiB pmem cache device and an
+8 MiB ramdisk backing device: loading a 16 MiB pcache target and writing
+at 12 MiB reproduces a KASAN slab-out-of-bounds write in
+pcache_cache_handle_req() -> do_raw_spin_unlock() before this patch, and
+DM_TABLE_LOAD is cleanly rejected with -EINVAL after applying it.
 
 Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
- drivers/md/dm-pcache/backing_dev.c     | 10 +++++++---
- drivers/md/dm-pcache/backing_dev.h     |  1 +
- drivers/md/dm-pcache/cache_writeback.c |  4 +++-
- 3 files changed, 11 insertions(+), 4 deletions(-)
+ drivers/md/dm-pcache/backing_dev.c | 6 ++++--
+ drivers/md/dm-pcache/cache.c       | 7 +++++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/md/dm-pcache/backing_dev.c b/drivers/md/dm-pcache/backing_dev.c
-index 84b4e76..5c8421b 100644
+index 84b4e76..809835c 100644
 --- a/drivers/md/dm-pcache/backing_dev.c
 +++ b/drivers/md/dm-pcache/backing_dev.c
-@@ -63,10 +63,8 @@ int backing_dev_start(struct dm_pcache *pcache)
+@@ -54,12 +54,14 @@ int backing_dev_start(struct dm_pcache *pcache)
+ 	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
+ 	int ret;
+ 
++	backing_dev->dev_size = bdev_nr_sectors(backing_dev->dm_dev->bdev);
++	if (!backing_dev->dev_size || pcache->ti->len > backing_dev->dev_size)
++		return -EINVAL;
++
+ 	ret = backing_dev_init(pcache);
+ 	if (ret)
+ 		return ret;
+ 
+-	backing_dev->dev_size = bdev_nr_sectors(backing_dev->dm_dev->bdev);
+-
  	return 0;
  }
  
--void backing_dev_stop(struct dm_pcache *pcache)
-+void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev)
+diff --git a/drivers/md/dm-pcache/cache.c b/drivers/md/dm-pcache/cache.c
+index f83f4e5..cfcc4cc 100644
+--- a/drivers/md/dm-pcache/cache.c
++++ b/drivers/md/dm-pcache/cache.c
+@@ -311,12 +311,15 @@ static int cache_segs_init(struct pcache_cache *cache)
+ static int cache_init_req_keys(struct pcache_cache *cache, u32 n_paral)
  {
--	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
--
- 	/*
- 	 * There should not be any new request coming, just wait
- 	 * inflight requests done.
-@@ -76,7 +74,13 @@ void backing_dev_stop(struct dm_pcache *pcache)
- 
- 	flush_work(&backing_dev->req_submit_work);
- 	flush_work(&backing_dev->req_complete_work);
-+}
-+
-+void backing_dev_stop(struct dm_pcache *pcache)
-+{
-+	struct pcache_backing_dev *backing_dev = &pcache->backing_dev;
- 
-+	backing_dev_drain_reqs(backing_dev);
- 	backing_dev_exit(backing_dev);
- }
- 
-diff --git a/drivers/md/dm-pcache/backing_dev.h b/drivers/md/dm-pcache/backing_dev.h
-index 8422e5e..7e054d7 100644
---- a/drivers/md/dm-pcache/backing_dev.h
-+++ b/drivers/md/dm-pcache/backing_dev.h
-@@ -62,6 +62,7 @@ struct pcache_backing_dev {
- 
- struct dm_pcache;
- int backing_dev_start(struct dm_pcache *pcache);
-+void backing_dev_drain_reqs(struct pcache_backing_dev *backing_dev);
- void backing_dev_stop(struct dm_pcache *pcache);
- 
- struct pcache_backing_dev_req_opts {
-diff --git a/drivers/md/dm-pcache/cache_writeback.c b/drivers/md/dm-pcache/cache_writeback.c
-index e09560f..47ebc33 100644
---- a/drivers/md/dm-pcache/cache_writeback.c
-+++ b/drivers/md/dm-pcache/cache_writeback.c
-@@ -31,7 +31,8 @@ static void writeback_ctx_end(struct pcache_cache *cache, int ret)
- 			mutex_unlock(&cache->dirty_tail_lock);
- 		}
- 	}
--	queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
-+	if (!pcache_is_stopping(CACHE_TO_PCACHE(cache)))
-+		queue_delayed_work(cache_get_wq(cache), &cache->writeback_work, 0);
- }
- 
- static void writeback_end_req(struct pcache_backing_dev_req *backing_req, int ret)
-@@ -85,6 +86,7 @@ void cache_writeback_exit(struct pcache_cache *cache)
+ 	struct dm_pcache *pcache = CACHE_TO_PCACHE(cache);
+-	u32 n_subtrees;
++	u64 n_subtrees;
  	int ret;
+ 	u32 i, cpu;
  
- 	cancel_delayed_work_sync(&cache->writeback_work);
-+	backing_dev_drain_reqs(cache->backing_dev);
- 
- 	ret = backing_dev_flush(cache->backing_dev);
+ 	/* Calculate number of cache trees based on the device size */
+-	n_subtrees = DIV_ROUND_UP(cache->dev_size << SECTOR_SHIFT, PCACHE_CACHE_SUBTREE_SIZE);
++	n_subtrees = DIV_ROUND_UP_ULL(cache->dev_size,
++				      PCACHE_CACHE_SUBTREE_SIZE >> SECTOR_SHIFT);
++	if (!n_subtrees || n_subtrees > U32_MAX)
++		return -EINVAL;
+ 	ret = cache_tree_init(cache, &cache->req_key_tree, n_subtrees);
  	if (ret)
+ 		goto err;
 -- 
 2.47.0
 
