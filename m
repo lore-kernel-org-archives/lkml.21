@@ -1,54 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559164;
-	b=jmZ5l4CYgNRIYXEKSjDaUjR/Qv3eEDyqdXBjfWHp7B2OOkq/9NRJ4uqjgrAaEsAoq1IY
-	 nGvUzqbjEB6Z8s5MuImO9HY2glCug29Cl6VTZ5xTVty8xhRHdtTfAsqd4IREhydhvSUzY
-	 PmtRqdNHQ7UJyq3xI99jHjfGcOXn11KdDnEGuD9doIowef8PYVWoPGEzwdJdYyiyuhdtt
-	 2lsDEr/AAV/Ik1en0w+jHA3THhF/oGNmJDOTSGQiL7GA9HsSNLaDMvOhUApYOpqU/5JjH
-	 5bf3cLs0p1ndrIZOVf/MmUBIUClsjv9+NkhntO+rhHJHzxoZf6eolz0MCDmgbzrxKBA==
+	t=1797559190;
+	b=CvvR00PZJMnLiNvEoNKRBT0NiVLmsvna3eMZ55HdRXRTnTVdytwTs6NduC4ZSNWAizT8
+	 ohvj5OFBflEtaPAQymZFsSBA7wPQrLhn6mFK1Hzmsid7NKeVv1JAIhF+dT3oL4pywwAPu
+	 JAc0QAaRJRCARIZd8LbEiRPciBLiDHx/4suHL2nMJnb+czWmCdl7KIZkJ6enJrrSBREqx
+	 zsN5cVY8HxInCzjJMakhTwq/u7X4zq10SaHvSm3deJ1W0WR5b4i521gdmKkyvV6cuxjo8
+	 k2LiGab+UmPLNuCnj5qULEw7O62Kr/YNtwup0wxjfTxWtU9OfpnFm+u8g9i9qW+1kFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559164;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OipCyECBZt0+T40P8kq3Bnmsbmsh4eGK2acedVmOnGQ=;
-	b=DdidMgZagQy7zZcPe2vZAqD0WPre8Y/RO/LKFyvJYKss4Y+hcJ8QNCJlD1JKxmWkkDja
-	 mQPzmg601jgvuh+nA8wjEPkHalEQ7Ln5wVt1m4ZBRcd7FAzbYa9dzYdGWCkRAC0VM6Y6q
-	 KPaqlu7W5OespwM1fryd0ls2tfKNE2dYtgy0CQpDHgEs2an5YGl/1vJfh0XNa6wPONxoo
-	 6Ex1A2Bd2x1BeAORznT3a/uEVc2qj8PsnnaVx9+q6d6z3TuXMDzAxMx7ipu0h+lW/Ugb1
-	 cV1An//T4vIYZyTsEuF79LIcgzaPWHYYz36wfXorCE0qrlP29a4DjdSivQX7GZc6Qhw==
+	bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+	b=H9cuknpSEKcNto3rodKhuOe2FHvGzn1YHuEKWT6d6jKy/+UgY6O1KGhvhCZiuD0SFJ0p
+	 JZHNooPLn+Q1qtibjlcEa6FcPTbMPV8Ygs5Ytu5KdCHpclblZ6juZyp2CAr0W8nVsfT0/
+	 KP1WDFi9ixFzWI7h4a8mWtkf+pwc3016+1GmsYcLgTYLIjKQK5aeHIZQn+/WalnlAO4cx
+	 Ip9vtL7TyryL4gRoObJUlT8OOF0BRe9pBT1z4dMzL43zmSCSYVgNSltP3cSmbbf6wU6nU
+	 udoO0HzdT3VsGD0XgfTmb4mlgDx6fXnTvhBAdDnG8kmVOqSiNEYhUi2xytS9AM09+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MwpV8XaX;
-	arc=none smtp.remote-ip=91.218.175.124
-Received: from mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OFbCumci;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08491606A6AF
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08491606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0A1606A6B5
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A0A1606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MwpV8XaX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cNXopRzovQOw4QoG9sDMMy7lOmZONCy8k8ORbe7cNVU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797559160; v=1; x=1798163960;
- b=MwpV8XaXU40qnlYCKN1I7DNAvn2o8yoaT2ZXo5/URd9lXFlcylV/hkUL/+tjdb/49BpBlJP1
- 6HIGEgheGCcKJWqfaZMg0mPMZbxoKoNhS8RVLN0tqG5S+vY69dEB8aE73dN+7nPlSp/zP4n6N18
- Bye/JcbSleTtCszoUsB4Rch0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0f1b6376a08627e4;
-	Fri, 18 Dec 2026 01:59:20 +0000
-X-Mizu-Trace-ID: 0f1b6376a08627e4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f48cbcc0-da3f-4a9d-9695-96a20acc667d@linux.dev>
-Date: Fri, 18 Dec 2026 09:59:15 +0800
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OFbCumci
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so12154215e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 17:59:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797559186; x=1798163986; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+        b=OFbCumciafo7lGZfLm7L6UCgXxFX5HGDfaMJyqnKQsRNkRRNMqXe5y+UmZH885j41p
+         wh2wFGYYmJvQuRNa1iQi/ucAmcLk2XKuUTc+hBnSGn+kkJIcFUJXNIXH9Bl/VPdkPMZj
+         eMs1p1M8wtGPh9KFeB+d4rdLIFykUMFMhX2rY3itYGX/p/AS/k8ogKv8USs7cZNQ6MHS
+         /DGhbevk/jVOYf6eFEGFWfstXNr2PHLUuexSx9gUXibWL/lYwsK3MiGTBos4tDZ5JOJq
+         pl3QFCOjndDK8VpwL64imdqoBcruIVS+5RNV2adMtg4+AuAzsvWSh23Dz2uUTsHn6VvK
+         kITg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797559186; x=1798163986;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+        b=daHoBPBrv1I5T591U2pBYNtD9QXZR3WeplrOkIRZ5zXmxy1HtHBbvyoCm+3KimDMrP
+         47ndX2mo5Xu5ImOqWgph3q9+q/nhLYGRG8r4Avd4bK3cISe50dwJmJJRUKhBNVbD6suX
+         UzGtjYe2ndJRTMR/95gWcO8Cs+fafCqIJCf4mEHSPXOJkMBHVdtWnEg03TgwrzBCoYUS
+         YheRRKOayC5eKLVL2IcEmdISFoocqKDwp59D9IneVJ2ehWAMZxXx68PP89VrnpR1kLIj
+         mCOlf0yZCOhIVAVM1dsGDWAIqo4FBTtZHmY6ykASkQn1oNSRSsQui7IPJy/YhBitdhGS
+         GYfw==
+X-Forwarded-Encrypted: i=1; AL+hErF0BEVJe9kXokLu6xPqSC1LOSh/jqa4H3d6SVc0f/JwnD4dzhJX1jUVivesg7qYfb1E4nGhAqi3gvzn3xE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFskFi9iY/YbmiYOl62boKPKCJpXeuLS/3u9GXrBimQjec7eCei
+	tbnTTa49lH/vOscj5VCIdULOEaZtQelxGR1pYCKA5ImxrR12BOaHrdQSjk5CSiNCRkw=
+X-Gm-Gg: AZFdTZdjC/9Du87AobjDWHl5YXZ0MCqC4FVFiSVUrGvL7Uj4wVbtH8SvlGWkeOWiYC7
+	RfZ5HuV8KBDe54z0p1loAUqb5+ehH12VcRTWxIUgfGbsSBJCTR5ZT+2V2jYILXMXZhmzJJe5DJT
+	x5LFSi/E5r4gGnGCKR1J9bBo4akFmqJkPHhRK+zaAc+Eg/Klpu1nN9uLpeWXVcmrdPpLy6XkyBl
+	GX8WwRsbbjw7UXuKj9gBZA8PF2HwJ3Ed2RjwbA9UTbh17vbbLZOKYgkf2lUklH/5GhkN90R85jm
+	CQQD3opt79CbNXgAWtE3nDfITGy2kGtHVC/WIiNSPh07PJ3xmlO5UBg9QEdHpdZ1HoT7RbNoMJG
+	se2c8fwHIuZHC738zOzEKAjHZj5qr4EBQA+SCnBRnX8HI5JM1C9JpU8t2pydhCIFfeVmyLtUBYv
+	OINbgckIyUVUHJJz/t0olXLJRoWYAzg7OZGFHrMaowCsbKMtZ93VJlIWCgVGkJOye4J2iLesxVw
+	9C4dEHx9JLEqhj7FUWBEK8PvcV+fjKFANHzw7vaYvS2dcNm1dvX3s6HOHBC+ktYgkwRCL1AAbXU
+	PNgY58kN1CaQ102zLkY/MxO4gwhfUpFRKXj4nR4bGxP15eiU3F1+mkS/1KClUQs903qIKvO9OCE
+	q2GwC0CjEv0zxvvnB+YHYpjjPdJOyWkykXEYaBsyIccsdxEa7xRRzmyK4FvvgCvWYFlodiVcI6n
+	6JkCLDLvM=
+X-Received: by 2002:a05:600c:4e12:b0:4bc:549a:d53 with SMTP id 5b1f17b1804b1-4bd9e0aedd3mr64930635e9.5.1797559186343;
+        Thu, 17 Dec 2026 17:59:46 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm18900617a91.13.2026.12.17.17.59.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 17:59:45 -0800 (PST)
+Message-ID: <f85c30c4-db73-4f30-83fa-ee8548035f57@clyso.com>
+Date: Fri, 18 Dec 2026 02:59:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,157 +95,79 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/14] cpuset: rework local partition logic
-To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
- <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
-References: <20261212102341.44275-1-ridong.chen@linux.dev>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <20261212102341.44275-1-ridong.chen@linux.dev>
+Subject: Re: [PATCH 21/25] libceph: split EC direct reads across shards
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+ <20261209-libceph-ec-direct-reads-pool-migration-v1-21-855629aab191@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-21-855629aab191@uk.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+On Wed, Dec 09, 2026 at 01:41:04PM +0000, Alex Ainscow wrote:
+ > +		/*
+ > +		 * The shard says where it has data, in the object's
+ > +		 * offsets, and sends just that data.  The buffer holds
+ > +		 * the shard's part of the range and no more, so the data
+ > +		 * is taken back to back as it comes.  Room for an extent
+ > +		 * per chunk, so that the reply seldom has to make more.
+ > +		 */
+ > +		cnt = max_t(u64, div_u64(sub->len, sub->split->chunk) + 2,
+ > +			    CEPH_SPARSE_EXT_ARRAY_INITIAL);
+ > +		sop->extent.sparse_ext =
+ > +			kzalloc_objs(*sop->extent.sparse_ext, cnt, EC_SPLIT_GFP);
+ > +		if (!sop->extent.sparse_ext)
+ > +			return -ENOMEM;
+ > +		sop->extent.sparse_ext_cnt = cnt;
+ > +		sop->extent.sparse_packed = true;
 
+Hi Alex,
 
-On 12/12/2026 6:23 PM, Ridong Chen wrote:
-> From: Ridong Chen <chenridong@xiaomi.com>
-> 
-> This is v10 of the cpuset local partition rework [1], which I started
-> while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
-> preparatory changes at the start of the series have been posted
-> separately, last as [2], and merged into cgroup. This version is based
-> on cgroup/for-7.5 and only has the part that consolidates the partition
-> state changes into common helpers, the remaining parts will follow.
-> 
-> The partition state of a cpuset is currently changed in many places, and
-> local and remote partitions are handled by different code.
-> update_parent_effective_cpumask() alone handles five partcmd_* commands
-> for local partitions, while the remote partition helpers open code the
-> same updates of partition_root_state, prs_err, effective_xcpus,
-> subpartitions_cpus and isolated_cpus.
-> 
-> The idea is to have one set of common helpers to enable, disable and
-> update a partition. Local and remote partitions only do their own
-> validation and then call these helpers, and all partition related
-> state is set or changed only inside them. After this series:
-> 
->       update_prstate()        update_cpumask()
->       update_cpumasks_hier()  cpuset_hotplug_update_tasks()
->                            |
->            +---------------+---------------+
->            |                               |
->            v                               v
->    +-------------------+         +--------------------+
->    |  local partition  |         |  remote partition  |
->    |                   |         |                    |
->    | validate_local_   |         | remote_partition_  |
->    |     partition()   |         |     enable()       |
->    | local_partition_  |         | remote_cpus_       |
->    |     enable()      |         |     update()       |
->    |     update()      |         |                    |
->    +-------------------+         +--------------------+
->            |                               |
->            +---------------+---------------+
->                            |
->                            v
->    +------------------------------------------------+
->    |  partition_enable()                            |
->    |  partition_disable()                           |
->    |  partition_update()                            |
->    +------------------------------------------------+
->                            |
->                            |  partition state, only changed here
->                            v
->    +------------------------------------------------+
->    |  cpuset:  partition_root_state, prs_err,       |
->    |           remote_partition, effective_xcpus,   |
->    |           exclusive_cpus                       |
->    |  global:  subpartitions_cpus, isolated_cpus    |
->    +------------------------------------------------+
-> 
->    partition_enable()  - make a cpuset a valid partition root, or switch
->                          a valid partition between root and isolated
->    partition_disable() - make a partition a member or invalid, give its
->                          CPUs back to the parent and propagate the change
->    partition_update()  - update the exclusive CPUs of a valid partition
-> 
-> A partition is disabled with partition_disable() directly, for both
-> local and remote partitions, as giving the CPUs back to the parent needs
-> no partition specific handling.
-> 
-> With this, every caller follows the same pattern (validate, then
-> enable/disable/update), and it is much easier to see where and why a
-> partition state changes.
-> 
-> Patches 1-3 introduce the common helpers and patches 4-6 use them for
-> remote partitions. Patches 7-13 add validate_local_partition(),
-> local_partition_enable() and local_partition_update() and convert the
-> local partition paths, including the hotplug path, to them. Patch 11
-> tracks the clearing of subpartitions_cpus in hotplug with a flag, so
-> that no partition is revived in the walk after it. Patch 14 removes
-> update_parent_effective_cpumask(), the partition_cmd enum and the
-> PERR_NOTEXCL error code.
-> 
-> The series is meant to be functionally equivalent, except that a local
-> partition is handled with the same rules on all paths:
-> 
->   - A valid local partition updated by its parent or by hotplug is
->     validated with the same checks as on the other paths.
->   - A local partition invalidated by hotplug clears its effective_xcpus
->     like any other invalid partition, and the effective_xcpus of its
->     children follow it.
->   - An invalid local partition is revived with the same rule as a new
->     one. It no longer needs its cpuset.cpus not to overlap with any
->     sibling, and takes the CPUs not used exclusively by its siblings.
->   - The failure reason of an invalid partition is kept more accurately.
->     For example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus
->     and cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS
->     when its parent changes.
-> 
-> The remaining parts of the rework, e.g. validate_remote_partition(),
-> removing the partition field updates left outside the helpers and
-> simplifying update_prstate(), will be posted as a follow-up series.
-> 
-> test_cpuset_prs.sh passes with this series applied, with no boot option,
-> with isolcpus=10-11 and with nohz_full=8-11.
-> 
+On the current ceph-client testing branch every split sparse read
+fails here.  testing now has d9a0be48209e ("libceph: fail a sparse
+read whose receive buffer is too small"), which is newer than this
+series.  Its sparse_read_overflows() compares extent.length of each
+SPARSE_READ op with the size of the op's data buffer.  A packed
+sub-read keeps the whole range in extent.length but, as the comment
+above says, gets a buffer for the shard's part only, so every one of
+them is rejected before it is sent:
 
-[...]
+   sparse_read_overflows: 10000000001.00000000 op 0 sparse read 
+0~4194304 > buffer 2097152
+   WARNING: net/ceph/osd_client.c:2872 at __submit_request
+    __submit_request <- submit_ec_split_read <- ceph_osdc_start_request
+    <- ceph_netfs_issue_read
 
+The sub-read fails with -EIO and the read falls back to the primary,
+so the data is still correct, but no split read ever completes.  CephFS
+reads (buffered, O_DIRECT, 4K) on EC 2+1 and 4+2 pools with
+ec_optimizations and split_reads, against ceph main 0689d850668: 416
+split reads, 416 fallbacks to the primary and the WARN.
 
-Hi all,
+Skipping packed ops in that check:
 
-Sashiko has reviewed v10, and a few minor changes are needed:
+	for (i = 0; i < req->r_num_ops; i++) {
+		struct ceph_osd_req_op *op = &req->r_ops[i];
+		u64 data_len;
 
-- Patch 13: fix the comment in cpuset_hotplug_update_tasks() on why
-   no partition is revived after subpartitions_cpus is cleared.
-- Patch 14: remove is_local_partition(), which has no user after
-   patch 13.
+-		if (op->op != CEPH_OSD_OP_SPARSE_READ)
++		/*
++		 * A packed sub-read of an EC split read takes the
++		 * extents' data back to back: its buffer holds the
++		 * shard's part of the range only.
++		 */
++		if (op->op != CEPH_OSD_OP_SPARSE_READ ||
++		    op->extent.sparse_packed)
+			continue;
 
-The other comments do not point to bugs that need to be fixed:
+gives 416 split reads, 0 fallbacks, no WARN, and the same data checks
+pass.  Please fold it (or an equivalent) into this patch when you
+rebase onto testing.
 
-- cpuset_partition_show() reads partition_root_state and prs_err
-   without a lock, so a reader may briefly see a stale error reason
-   while a partition changes state. This already exists in the base,
-   and the final state is always correct. It does not seem worth a
-   separate fix, and it will go away with the follow-up series.
-- An allocation failure in prstate_housekeeping_conflict() is
-   reported as PERR_HKEEPING. This is how the check works in the base,
-   and the series only reuses it on hotplug. The allocation is a small
-   GFP_KERNEL one, which is very unlikely to fail.
-- A partition may be validated twice, or notified twice, on some
-   paths. Both give the same result as doing it once. They will be
-   cleaned up in the follow-up series, to keep this one from growing
-   too large.
-
-The details are in the replies to each patch. As there is no blocking
-issue so far, I'd appreciate it if you could take a look at this
-version. I'll fold the changes above and any other comments into the
-next version.
-
--- 
-Best regards
-Ridong
-
+Thanks,
+Xiubo
