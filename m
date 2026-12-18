@@ -1,52 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590743;
-	b=36m/y8iP2C6eHerkyX/Fh4XJRW5IMQnl8U3qOux2Ry21g6pGN7dt9hpYbyWvhQT1oERF
-	 uKWyOxhvdOpY1fKAsQemLXLBOovh4ZnY0VYEW5UbZhCqPm1YRgBn+x88bmrCt/cpx8/E8
-	 dqzNiF6m86bFkzdcE2whmB2qfASA5Plept/gUP7IYhZooSZEdNb9I8gynSjwTlg6qrVGa
-	 uBqUqTBHOA+WiXbML0UkVB8ZKNAYPv3b7NN7iIf/K5KSgRUc+v+avzPTfD5xfIwuO3vlh
-	 KawWqWDPUvL5seM33vmwcmLw0XJNRHisH24Nc8F+R2XUn6VfFt5gG1L3tBlmzbMyCag==
+	t=1797590774;
+	b=177zARRiIQf+aYgGfdYns2dZ/xLgeC1jMwcfXf2WvBi98I8s3NPUE3Uv87/lkFfedlLG
+	 w98QdLCEkSg8SwD5MLqKPADgUCkOzYeq5bIEEw+QNA5NLcKkKc4LWaeYiqw3OCEb1AA5i
+	 o2PhGfgCU9twirMiLfxis8ZRVK0eYfCMO90OfZ1uhPMqvqKWj1UyuyS291O1q7uirMg/D
+	 dtIqyJb0BNhjCDmGCUgoUQd7e9/3afavU1xfwZfM2Ou2enzQD3OhO2bJQtry/L/rlJEfj
+	 BLbdxvb4exi8uCHlFCYKufJ36u9a0pdY43o7J8zfLq+ehMHsRQOSSGd0iCKOGRZ5Z3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590774;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cP8J3ZibYJd6Abfaj8vwKaFnYjxZ6pkn8dL2E6Py5Q0=;
-	b=gCKQ3Y9q9TWPNjOg+jSWHskOlF/YcQqXgvVz+YP5cheW1m+OcH05hBZdoF8UHxe9LU4G
-	 5wFvqfpeS4Y6IGVvPf/cCMwkV8XPg4jMLQJ86wy9FTl5uftW0B4zxzr9JBGZZjKcViPO2
-	 eXfEaMtKrRo1GApHWfmRZeBRXA/s+ayrXuFbUIbb+8bmGXQ6lWlTFWXSARCITp0S9xFKh
-	 /vGGlAMUvoEHhE2UTLW0tt1X6UNlXhon04sPqoEgkwgyIJMZwyzOk5vhVELtZhoV8gi4M
-	 oWDBsUsN8WtfeBG9QCad0+53pJBnMuU9l+19nEJ9Sb/rN8hgo23rijTYF0m4fKUMAkw==
+	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
+	b=nAzQ49QQU3qsVJQCRUGsPrY+rMCpbdYTNgE1rzi1SVJJspsNjAv64cCDNiObyvSXXUTz
+	 7/oLzJUwwf+2w81f7zr4Io2HMAtoT25L/0PmejdarBD0Q5bYltDYryTS54A1RHnG8FtM0
+	 6zsqTjOMKUbaCeNoBSaXxwR2L2FvIOK98Pia0zOmrNEWbSmZ8N7DjO+AG6ubaydurpBj4
+	 X5G5sitRTabs5SggJ15f+ttb6ve4+vyZFA/P4kGxhOXEaiIyfc3ZRYtJYB88qGFkGhQIf
+	 qVJPRK84S2ETuiY66+Jv6spSZoevfHG89lCCSWv7ukA0uaKrwbPdCJX5pGv22CJJzLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCmR7FFG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 001C4606A32D;
-	Fri, 18 Dec 2026 10:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78C606A32D;
+	Fri, 18 Dec 2026 10:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCmR7FFG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D3FD41F000DA;
-	Fri, 18 Dec 2026 10:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C301F000D9;
+	Fri, 18 Dec 2026 10:46:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590742;
-	bh=cP8J3ZibYJd6Abfaj8vwKaFnYjxZ6pkn8dL2E6Py5Q0=;
+	s=k20260515; t=1797590774;
+	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NCmR7FFGqL8bMAQkqvUfrGVvpHJ5kDSNToBcig7mKnSXMc1m7YogYRKM+xPtiOLVI
-	 cAtbNaDcoiPy4ppre61p0hJgqqp1/ok0XqbMHIsawQ5wnnNZuJyylWjmEOjYmsN0g5
-	 rfiZ1XBbvoMZXwwgspKJpugIjhRj1+DuIJlrp7FRc42bBauFLZ3DTw1l5OrN+f9y6z
-	 EY0GZpYWOG85VgVqKzGxfGrMnTPzCCaM0oczo4+Xn1Xq03+jNNbklioaTLgo8dM9g+
-	 fvRKN63ZGbgHl+5ip1YXLjLHl0Ui3mSDx8VNsGYv+GxjGJmS2/0Eo4Zbgzk+muI/0o
-	 YBhmBPilwqj2A==
-Date: Fri, 18 Dec 2026 11:45:38 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Ze Huang <ze.huang@oss.qualcomm.com>
-Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: pinmux: fix GPIO ownership checks in strict mode
-Message-ID: <l4utfvxb33p7wb7y5rr37tsuadu4bu4r45ggskhlbb2jq6qqye@lucybvmfg6qq>
-References: <20261216-zehuang-pinctrl-strict-gpio-ownership-v1-1-e14a4dfb3643@oss.qualcomm.com>
+	b=R5kbR+c36GE7seBQaLMQW5sg322gK/9hzauxEBzGsvXOvmLi1iTVMU4ki2B9lQDFD
+	 KutLk2Gp1Tn3BtIkrE4ABnxyggs+PUXyzZ+XehPc1ErLy9z8ZtdKvYeVA366DHn16/
+	 PEoBm7aCMFqRVW6Ry4GEJ4KcLf325MC3PMLHxwprXPP/RAmkdax6PNHH2hsFdxGWIE
+	 o5qDRDgnYC3C+wbQcamuCzSL1HFk3akhLUYm4HanR0O09hc9/gw+w7oRSK/N0gcgGK
+	 7okODoABfggcXeBCHcmeYDWX3Ag6IpGw7Q4wgv8lOj3G1JIu1u4f5C5uhV7ronAPnh
+	 lU9yqWWbsUcxw==
+Date: Fri, 18 Dec 2026 11:46:11 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
+	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
+	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+Message-ID: <ayUMyhqLgQRsNnEu@houat>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
+ <ayJZZTkXJJR-2kD1@houat>
+ <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,28 +68,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="hlxwaesiqnugskwx"
 Content-Disposition: inline
-In-Reply-To: <20261216-zehuang-pinctrl-strict-gpio-ownership-v1-1-e14a4dfb3643@oss.qualcomm.com>
+In-Reply-To: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
 
-On Wed, Dec 16, 2026 at 12:19:45AM +0800, Ze Huang wrote:
-> A GPIO request sets gpio_owner without installing a mux setting.
-> If mux_setting is NULL, a subsequent mux request causes pin_request()
-> to set gpio_ok and skip the GPIO ownership check. Even in strict
-> mode, a UART driver can then mux the pin to TX while gpioset still
-> holds the line.
-> 
-> In strict mode, allow GPIO and mux consumers to share a pin only
-> when the mux function is a GPIO function. For GPIO requests, check
-> the existing mux setting under mux_lock. For mux requests, pass the
-> requested mux setting to pin_request() and check it instead.
-> 
-> Always reject duplicate GPIO requests and conflicting mux owners,
-> regardless of the mux function.
-> 
-> Fixes: 11aa02d6a9c2 ("pinctrl: allow to mark pin functions as requestable GPIOs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ze Huang <ze.huang@oss.qualcomm.com>
-> ---
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+--hlxwaesiqnugskwx
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+MIME-Version: 1.0
+
+On Wed, Dec 16, 2026 at 03:59:59PM +0100, Danilo Krummrich wrote:
+> On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
+> >>  impl Bridge {
+> >> +    /// Allocates and initialises a new bridge, together with its dri=
+ver
+> >> +    /// data.
+> >> +    ///
+> >> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semant=
+ics: the
+> >> +    /// initial reference count is dropped when `dev` is unbound, and=
+ `T` is
+> >> +    /// dropped at that point too. Use [`Registration::register`] to =
+add the
+> >> +    /// bridge to the global bridge registry.
+> >> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: Connecto=
+rType) -> Result<ARef<Self>> {
+> >> +        // SAFETY: `dev` is valid by its type invariants;
+> >> +        // `BridgeFuncsVTable::build()` returns a valid, static
+> >> +        // `drm_bridge_funcs` pointer.
+> >> +        let container =3D from_err_ptr(unsafe {
+> >> +            bindings::__devm_drm_bridge_alloc(
+> >> +                dev.as_raw(),
+> >> +                core::mem::size_of::<BridgeContainer<T>>(),
+> >> +                offset_of!(BridgeContainer<T>, bridge),
+> >> +                BridgeFuncsVTable::<T>::build(),
+> >> +            )
+> >> +        })? as *mut BridgeContainer<T>;
+> >> +
+> >> +        // SAFETY: `container` is a valid pointer to the block alloca=
+ted by
+> >> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
+> >> +        // initialised yet.
+> >> +        unsafe {
+> >> +            core::ptr::write(
+> >> +                core::ptr::addr_of_mut!((*container).data),
+> >> +                ManuallyDrop::new(data),
+> >> +            );
+> >> +        };
+> >> +
+> >> +        // SAFETY:
+> >> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
+> >> +        // - `container.cast()` is a valid pointer to the initialised
+> >> +        //   `BridgeContainer<T>`.
+> >> +        to_result(unsafe {
+> >> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on=
+ failure,
+> >> +            // so `data` is dropped even if this registration fails.
+> >> +            // Registering after `__devm_drm_bridge_alloc` ensures de=
+vres LIFO
+> >> +            // order: `drop_bridge_data` runs before the initial brid=
+ge
+> >> +            // reference is dropped, and thus before the container is=
+ freed.
+> >> +            bindings::devm_add_action_or_reset(
+> >> +                dev.as_raw(),
+> >> +                Some(drop_bridge_data::<T>),
+> >> +                container.cast(),
+> >> +            )
+> >> +        })?;
+> >
+> > I don't think that's correct. In their data, bridges might have two
+> > different types of data: the ones used related to their underlying
+> > device (clock, interrupts, etc.), and the ones to make the DRM driver
+> > work (things like mutexes, workqueues, timers, connectors possibly,
+> > etc.)
+> >
+> > The two kinds have different lifetimes. The device ones indeed need to
+> > be dropped when the device goes away and their access gated by
+> > drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
+> > there and be dropped only when the last refcount to the bridge is
+> > dropped.
+>=20
+> Yes, there's two lifetimes that need to be decoupled. The lifetime of the=
+ core
+> data structure and the lifetime of the associated private data of the dri=
+ver.
+>=20
+> The core code should take care of this by synchronizing core callbacks th=
+at
+> provide access to the associated driver's private data, such that they ca=
+n't
+> reach the driver anymore after the bridge is removed.
+
+I know we discussed it a couple of times already, but still not really
+sure how it could work in practice. Let's assume the worst (I think?)
+case where the bridge is removed while a commit is happening.
+
+You're after the ioctl has been made, so gating any driver access there
+wouldn't prevent it. And yet, since the commit is in flight we might
+still do some things at the driver level that are important, like
+sending the vblank event.
+
+drm_bridge_enter is pretty new, so I don't think its usage reflects what
+drivers need for now, but if we consider drm_dev_enter/_exit instead we
+have things like:
+https://elixir.bootlin.com/linux/v7.3.6/source/drivers/gpu/drm/amd/amdgpu/a=
+mdgpu_gem.c#L130
+
+However, that's true that the vast majority of drivers just don't bother
+and abort everything when drm_dev_enter() fails, so maybe it will be
+good enough for now.
+
+Maxime
+
+--hlxwaesiqnugskwx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayUO7gAKCRAnX84Zoj2+
+dj0BAYCT9QgNB4v21YsK9astcftCLhuPDQuRbm5bJbI6xYzZXXVQHaMt0gkvVVxK
+8Pnenh8BgPxrAUL4vuoHve+3gYAbozwfdNOcBap8tYTMjziItgf11L5Ei1fzZq4a
+Hnd+3HZ2sQ==
+=CUjn
+-----END PGP SIGNATURE-----
+
+--hlxwaesiqnugskwx--
