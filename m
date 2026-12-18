@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585228;
-	b=OG+oBB2JTj9g6IiHUqryEcYiHsQRyEFjuOrKPfs5/n1NvvkHm+Ii9clyBV0VzER1k8/S
-	 O4P6vxcm7yndIxDElJ2lA0aBfZQtbiHMsrjOHZcANf3Fp37CSN43y+fCbAqgFu8PUYua9
-	 GSF8quZyMmK2XoMJAkOTizT8poM5mDfrP740Jra9m7dag0taF3R3VsaTHWgS70uWgMkrP
-	 04lrRO/nWRZRN5fRH4vhVM18rjvWxNL+QVtaHFFbglOwsUwli9xC5WBURk6+ZeoK42Ngo
-	 Ag+4KZtMNBtjAVgGyO4sROYJw9QLxt3r4JxVTutdnuHeXqrMIQs7V4jLv+wJ11YCqAA==
+	t=1797585234;
+	b=yVAdiOtjhqLETmpcLmpXvMZL6lACuXzI+Tx11rS6hrRL2EKyiZJLXzgWuEKI1nv70cTg
+	 1N4Ng82JI4kihwc+DtjjV0HOkp4cabFtRpc5qjj26SBu09okq3efyPa+VA1bp7I9Q5BqV
+	 onuRrIqVyii5tlU+bWjZFtymYM4oNOIcPA7HEta6/zx6YWSpGWCEE5HrMYUfxus3pjoh9
+	 E78BzmCgRE3T+DYGEBy3DauasSjLrtF7h0jlM0Wf1mgSqRfANe4TdeHbAGrAvMCEFlDdj
+	 4AwBvXBHleVwxu1eaBzCjBeMifQ5k3DL70u7/ERt7J/WpBWqIbsRlxjLNCB+Ru+aflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585228;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
-	b=TuP5oCB0bsHpvgkW4B/CSlY91xs7DGubAYfBosJAN+YJwqDTj6RU+HDFEDqjsQ3sfSok
-	 Jy8v6SfGoJGACFMTI78A+JRwFtpk8pjrzWQJrmJbAp01da/9i5Auus/cPoBx4y6/JqvWt
-	 7nd/8kSoQ3N/rYOBPpQVy96O8Ggb8o383bh54elb1SWpRJbScwMMlV+H80k8M+ErDnuc/
-	 uu6axZBR5fpHh0v8Rs7XrEipKz8BuNMeBEzlWWQ5cLyKvXFfY6bmnOx2m7IZElE3Ij1yO
-	 TrAZN3YcbHvLbXkkZS6uTkamxfi0I3ctiyTLQ8zWcUNdNaC5g/DlApeVd4iJG8+B0yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
+	b=E7tIPJdoFR/hazZsG+xuUzYp9Jb9Ed3XGkC7NFvm8ZEC87Moyxh1PNNNZg3svzoieEi6
+	 2AGQuVs3Kx3zJz8nCGhApu/rnwpRlkYFFRuIE5xcR45Fd6EeRIO+8mjnlLuc6H+UY8soT
+	 F5i1dl8qZZMQOzHzZyWe0PLtE99/Dtta82duFDcRnYMb+K6ejI2tvQ63hl89WJ8bcETeP
+	 X23TLwfSrRfdNx7tZ9ZpmaqBPIRbyPKPk7Vgn35jKZ8Y1xbosB0sluX3XK+5Aevf2NDgH
+	 Fq2liuD4C9dlrgvGaZQ+z/ag3F9U5T6qaWj05mW5857y4u+UkeKVr/WhDQ65gKYe+sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA;
-	arc=none smtp.remote-ip=95.215.58.166
-Received: from mta1.migadu.com (out-166.mta1.migadu.com [95.215.58.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4325606A686
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4325606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6A3606A684;
+	Fri, 18 Dec 2026 09:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797585226; v=1; x=1798190026;
- b=NlVW01xA69d+MKrTfUOQvXz4c/z8+g8F2OBBju4OHdRlem4EJ8TxVzNI9/n+TQqCjf2qBMRG
- JfchuiviUtS63YJ9vs8Ps99EdlO14+BkX1xFTg/7YOJC3jCr/FhvPVneqTi79Prq/JYH8VAfqcu
- hiIBrUVecpBPEBoZXlfnNhQs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1a947ab31507cc76;
-	Fri, 18 Dec 2026 09:13:45 +0000
-X-Mizu-Trace-ID: 1a947ab31507cc76
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6385bf21-cc24-413a-86d5-217580ec8144@linux.dev>
-Date: Fri, 18 Dec 2026 17:13:40 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989D21F000DA;
+	Fri, 18 Dec 2026 09:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585234;
+	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RKy6zAFkESypmIndAImVRwgGfx//OY2Vvq5vaq2iyNNBrTnbQ4i2Vkfn+4SI9bPTS
+	 g/3mOiIkKb28hAZMqR0q5TD5Ed/T/0pc1chM4wWvbIwc6IjyL3t6EvqaQw57vzMUHi
+	 gcDQD31UbpMOctrVPNngY0ntOiYe5ycAqPXmqGk3cLpxOzCi8z3r2hCkxQDvAovQhU
+	 8Pr7hhDza+x4bISCaj/A2ATPniENN67ySYZlml/Kge/+Lx1MObWacONGUXaMglOF0D
+	 ev+f7J7f6XyYGOJjI8lGt1laLTX7sQ2Vp+Qy5R+s5YASlSRKG7CHEq9e+ica2ku211
+	 jTMsfg6axyCHg==
+Date: Fri, 18 Dec 2026 09:13:48 +0000
+From: Lee Jones <lee@kernel.org>
+To: Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/5] thermal/drivers/rcar: Disable delayed work and
+ free IRQs on remove
+Message-ID: <20261218091348.GB13269@kernel.org>
+References: <20261217162622.3203486-1-lee@kernel.org>
+ <20261217162622.3203486-5-lee@kernel.org>
+ <20261217171447.GC1104229@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,51 +66,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, Justin Suess <utilityemal77@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Josh Don <joshdon@google.com>,
- Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>,
- sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] tools/sched_ext: scx_flatcg: Free the stashed
- cgv_node on cgroup exit
-To: Mahdi Alizadeh <alizademhdi@gmail.com>, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>
-References: <20261216200145.99303-1-alizademhdi@gmail.com>
- <20261216200145.99303-3-alizademhdi@gmail.com>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261216200145.99303-3-alizademhdi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217171447.GC1104229@ragnatech.se>
 
-Hello, Mahdi,
+On Thu, 17 Dec 2026, Niklas Söderlund wrote:
 
-åœ¨ 2026/12/17 04:01, Mahdi Alizadeh å†™é“:
-> Take the node out of the stash and free it in fcg_cgroup_exit() before
-> deleting the element. Also drop a node found in a fresh element in
-> fcg_cgroup_init() instead of failing: try_pick_next_cgroup() can still
-> put a node back into the element right after fcg_cgroup_exit() deleted
-> it, which the commit above mentions as parallel users recreating freed
-> fields.
+> Hi Lee,
+> 
+> Thanks for your work.
 
-What prevents try_pick_next_cgroup() from putting the old node back
-after fcg_cgroup_init() has installed the new one?
+Welcome.
 
-If the stash element has already been reused by another cgroup, the
-xchg would replace the new node with the old one and still hit the
-"unexpected !NULL cgv_node stash" error.
+> On 2026-12-17 16:25:33 +0000, Lee Jones wrote:
+> > rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
+> > allocating per-sensor driver data, so devres frees those IRQs only after
+> > rcar_thermal_remove() has already torn down thermal zones, runtime PM,
+> > and per-sensor state.  Furthermore, calling cancel_delayed_work_sync()
+> > while the IRQ handler is still registered allows a racing interrupt to
+> > re-queue priv->work, and an in-flight rcar_thermal_work() can re-enable
+> > hardware interrupts after an earlier rcar_thermal_irq_disable().
+> > 
+> > Record the requested IRQ numbers in struct rcar_thermal_common.  In
+> > rcar_thermal_remove(), first call disable_delayed_work_sync() on every
+> > sensor's delayed work (draining any running worker and preventing the
+> > IRQ handler from re-queueing it), then permanently disable each
+> > sensor's hardware interrupts with rcar_thermal_irq_disable(), and then
+> > free the shared IRQs via devm_free_irq() before unregistering the
+> > thermal zones and tearing down runtime PM.
+> > 
+> > Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+> > Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
+> > Cc: stable@vger.kernel.org
+> > Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > 
+> > v2 => v3:
+> >  - Call disable_delayed_work_sync() first, then disable hardware
+> >    interrupts and free shared IRQs via devm_free_irq() per Niklas
+> >    Soderlund; add Suggested-by
+> >  - Rebase onto latest linux-next
+> > 
+> > v1 => v2:
+> >  - Rebase onto thermal/linux-next (no functional change)
+> > 
+> >  drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
+> >  1 file changed, 17 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> > index af6d09a75bb6..f4e93052d81a 100644
+> > --- a/drivers/thermal/renesas/rcar_thermal.c
+> > +++ b/drivers/thermal/renesas/rcar_thermal.c
+> > @@ -39,11 +39,15 @@
+> >  /* THSSR */
+> >  #define CTEMP	0x3f
+> >  
+> > +#define RCAR_THERMAL_MAX_IRQS	2
+> > +
+> >  struct rcar_thermal_common {
+> >  	void __iomem *base;
+> >  	struct device *dev;
+> >  	struct list_head head;
+> >  	spinlock_t lock;
+> > +	int irqs[RCAR_THERMAL_MAX_IRQS];
+> > +	unsigned int nirqs;
+> >  };
+> >  
+> >  struct rcar_thermal_chip {
+> > @@ -378,8 +382,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+> >  	struct rcar_thermal_priv *priv;
+> >  
+> >  	rcar_thermal_for_each_priv(priv, common) {
+> > +		disable_delayed_work_sync(&priv->work);
+> >  		rcar_thermal_irq_disable(priv);
+> > -		cancel_delayed_work_sync(&priv->work);
+> > +	}
+> > +
+> > +	for (unsigned int i = 0; i < common->nirqs; i++)
+> > +		devm_free_irq(dev, common->irqs[i], common);
+> 
+> Since the interrupts can not re-arm itself with the delayed work being 
+> drained and disabled, do we really need to free the interrupts managed 
+> by devm here? If so shall we not just remove all devm from managing the 
+> interrupts altogether?
+> 
+> > +
+> > +	rcar_thermal_for_each_priv(priv, common) {
+> >  		if (priv->chip->use_of_thermal)
+> >  			thermal_remove_hwmon_sysfs(priv->zone);
+> >  		else
+> > @@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+> >  			idle = 0; /* polling delay is not needed */
+> >  		}
+> >  
+> > +		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
+> > +			ret = -EINVAL;
+> > +			goto error_unregister;
+> > +		}
+> 
+> This feels like it was added to satisfy the tool. The for loop this is 
+> part of
+> 
+>     for (i = 0; i < chip->nirqs; i++)
+> 
+> Takes the bound chip->nirqs from const per-platform data. If you really 
+> really want to add a guard here can't we do
+> 
+>     for (i = 0; i < min(chip->nirqs, RCAR_THERMAL_MAX_IRQS); i++)
+> 
+> ?
 
-I checked that disabling the CPU controller succeeds while flatcg is
-running, so the cgroup itself can still be around when
-fcg_cgroup_exit() runs.
+Let me have a think about it and get back to you.
 
-I haven't reproduced this race, though, and it appears to predate
-the patch. Am I missing some synchronization that rules it out?
-
-I also tested the mkdir/rmdir reproducer with empty cgroups. Stock
-flatcg exited within seconds. With the series applied, it was still
-running after 1200 cycles.
-
-Thanks,
-Tao
+-- 
+Lee Jones
