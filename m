@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797608909;
-	b=qAUJN9h0tFZDoXv+VFw2kHIy96JGJGsiKdx/Urb2HxlHy1PYTdfRLadcAuJzmAu44crT
-	 T+HQ/R9pHCIoV2maI8TJlMmRJjWcIgYXDsPM7VWXBdQEa4e+sLEjKL78fv/4KNioaOPQC
-	 xpp2NxvaE43ku6xy7L9jY8hW2s4nF+t02QmVFphlP7Stsfz9BjR25eyHn1DpJt4CiVJTt
-	 l7b12bzaO3jofhDzdruw5nrHl55zuIf+d0FZ0YF5SGs11KF0Ie5JlqaAFZkDeOC0LCRcR
-	 5d1eCEVXydIQnPLAg/Woq1I3lhFcDwhfldTtngHhLXxCpTdu65bQtpt0uH8o+Ugkq8A==
+	b=2lnnqIb4rnQQ92PTTNQ1SgY3a8zo+snkNV5qkKTwJkns1NYb9nXxleY3HQHCfg4dydAY
+	 cWLKlYg5dwn6pJnNgGSuXS9q/GHRp+TvkWk/xI55qu2uZBzH8omOsF1AhhnzKXI+OfM9l
+	 jMu7CbUPGUuE5OjwdcHtcHUS/xc+H03Z9dcqRlEPB+cy7sci6np8JQ4fi6l5c3OvDycMG
+	 Ixu488hL/aIOx5FlvmtAoo1ad5LmMrflNLCyaxdoxvD6yXAy1No/J8eJiX/C50WFPc1T9
+	 GoPiyWb00AwD15KtcOwYR76Hr+R46IUuVO2+A+HEFF/mdgn6AFjnLIfdhZCMZKHraMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
-	b=aC7hfCkAt4tAYtiZ4ZzlRGsUuyg+O0IGywr9nZbmD3tRPDs5U/WO3DNgmZPFfHlZfGb+
-	 spKYjw+91punsRPPLo2wBJ5b0gDsYK3TM6np1nnNzqYlPgROpd/QPsJaubYLVW9qDXHW3
-	 EeEALYN2H7z9XFDNNKRaTnNZExvYeS4F2RCs3fqv4Jb75r/jHgeozde1l1n/ZOB4rXymg
-	 wBcbVzZdTd24/DqG8cWYhllTMEi7VaYakP2heryh6iQ3ECctGqU8XqOxlyeksWP3Sx8zg
-	 x3qbqk7s44ovsStmcnR6z/lvseuYw3KkZiNoFFBEICeMK7gRzJFvT6WTHiWRIzFj92Q==
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
+	b=1ZLUg2It841B/ELiLIWc8coud/V/+i7Q578V/okTH/7pCO7J1pJpjyFtbJyCS6NAZ8iS
+	 aa057ohEZ4CZCfFbdm7DTHiPrKILkd4t/x3geEDWNWxWtMLlX5JS1qQFcbUGuQDWHuplv
+	 7/HANq0WUgr0KaukaTRPXoAOidsYZgTMvGwmT2xaEtxNGvD+vaRsCVVpV2sxIdJzbAFA2
+	 sHZjPzrYhwq428RC1CxxHAqCRg2CbmOCApNyUIMR2qOo3ISBqFQr8cWCvN9hnSLvkS3y6
+	 VAxB/9v/i9MvImOWK9YjwVAhJGJulfq+b4AyZk9ecszPm6N1vAErQeuDaRiCCiPgmzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD92C606A69D;
-	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD92C606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF09E606A699;
+	Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF09E606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=phqbSZt2
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=kl0fAjIy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797608902;
-	bh=nfnmMScs52uZ02n/8lcVpO/kSkoY+QTjdjkIC9suS9U=;
+	bh=2SlD7BYv5z8QQqoc5iiCINYALWg7LppeQxiJYwGqpco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=phqbSZt2ohDjeUofMuJRn8GKOfwtvokBTp76K5TA/a1AziJ0bD837yuALWcir+O9M
-	 HZr8OW4aOvA/8/8/7wKKBGvwJEWPzmsgZbXcpmjDikrgx9+QU7ZdkD007WUAYFFpzY
-	 0YFV8CiSQQ03N8OSoinHypYQPHcbtior6L9sLxFCA50ziWrPTo5KFV/hOma+g90vxf
-	 3j4J1KP9lVNBjpibisAIPL4vCEVrQdWgucnZuw06LL9uKDLHT47XHFqnQcESht2Qgf
-	 rvLeDp1ubSk4DBvVaHNJYtr1BLSTXCMesHnmyy7+s44CufPXAzaNH1+UfDtgw5XYZa
-	 XHMeFglasvqyA==
+	b=kl0fAjIyEpY1G6MBvPCDPJbyrfk1wOt3kthc9uTMgqL+hblredEUNynEiDbWVHK8t
+	 Sx7aO1WLM3bMB87xFUJEMklva1hgtLlOYNNquzM8xJnGUWTFJpYCwq0MS6zt5oNaVg
+	 X2RG0hjmPVaXnbUuzXi6VyV5L0uC/EUtx81c1DjNkSAlimIqkhm1Y2JuZd0Z0ciUFs
+	 6cpltaWnpzhBqQziHY+H/VeRhnH9hHkDzC8wUQqogftHzRrkq2v9HHBxvzRi/Uq0oP
+	 p136/HATfnEwou/NHxarGTMDkTpByGftudyVlIoj9CKQmXEONrbG6AdIQdxQDm4akT
+	 Mp59APC5KQxSg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y0yKLzjBV;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y3WJ1zjBW;
 	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>,
 	tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
@@ -83,10 +83,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kselftest@vger.kernel.org,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 14/17] sched/deadline: Check the runtime of a task that comes back runnable
-Date: Fri, 18 Dec 2026 10:48:15 -0500
-Message-ID: <a096ad68b36d5c4863535432167329c458fcc474.1797608828.git.mathieu.desnoyers@efficios.com>
+	brauner@kernel.org,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 16/17] sched/deadline: Do not register offline runqueues in cpupri/cpudl
+Date: Fri, 18 Dec 2026 10:48:17 -0500
+Message-ID: <6c79345f1125e24ba52219bf62cefabf39b61b58.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
@@ -101,68 +102,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-keeps the runtime and the deadline of a task that leaves
-SCHED_DEADLINE. A task that comes back before its deadline goes on with
-them. So leaving the class and coming back gives no new runtime.
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-But the task can come back with new parameters. If it is asleep, its
-wakeup checks the runtime left against them, with dl_entity_overflow().
-If it is runnable, enqueue_dl_entity() starts a new period only if the
-deadline has passed. The runtime left is not checked.
+When a DL task is enqueued, cpupri of the CPU in the root domain is
+set to CPUPRI_HIGHER. When it is dequeued, cpupri is set to the highest
+priority among the remaining tasks.
 
-So a task can come back with a smaller runtime, and still run on the
-old one. Admission control counts only the new one. Juri Lelli found
-this case. On v7.4-rc2, a task of 50ms every 100ms came back through
-SCHED_OTHER with 10ms every 100ms. It ran 39ms of the next 100ms.
+When a CPU goes offline, set_rq_offline() sets its cpupri to
+CPUPRI_INVALID. However, DL tasks (e.g., the fair server) can still
+be enqueued and dequeued on the rq afterwards; inc_dl_deadline()
+and dec_dl_deadline() may overwrite CPUPRI_INVALID without checking
+rq->online. rq->online is cleared in sched_cpu_deactivate() while
+cpu_online() is still true. cpuhp/N, ksoftirqd and per-CPU kworkers
+keep running and may start the fair server. sched_cpu_dying() then
+stops it with the rq already offline.
 
-Fix this by applying the wakeup rule to a task that enters the class
-runnable, with update_dl_entity(). It starts a new period, or reduces
-the runtime of a constrained task, if the runtime left does not fit the
-new parameters. The task gets no more than a wakeup would give it.
+The stale value stays in the root domain after the rq moves to another
+one, because rq_attach_root() cleans up the old root domain only if the
+CPU was online there. Tasks in the old root domain may then be placed
+on the CPU. Consider the situation (isolcpus=1), where CPU 2 goes
+offline, a DL entity is enqueued and dequeued on it, and CPU 2 goes
+online ("def" is def_root_domain):
 
-The return_running_new_params case, added to deadline_bw_test at the
-end of this series, tests this. It fails on v7.4-rc2 and passes with this
-patch. The return_asleep_new_params case tests the wakeup, and passes on
-both.
+                     initially       CPU 2 offline     CPU 2 online
+                     def  other      def    other      def    other
+  CPUs               1    0,2,3      1,2    0,3        1      0,2,3
+  valid in cpupri    1    0,2,3      1,2    0,3        1,2    0,2,3
 
-Before v6.19, trees do not have commit 637b0682821b ("sched: Fold
-sched_class::switch{ing,ed}_{to,from}() into the change pattern"). They
-have no ENQUEUE_CLASS. There, enqueue_dl_entity() cannot tell a task
-that enters the class runnable from a change within the class. A
-backport needs the check in switched_to_dl() instead. switched_to_dl()
-runs after the enqueue. So the task must be dequeued and enqueued
-again around update_dl_entity(), as its deadline can change.
+After CPU 2 goes online, cpupri of def_root_domain still has CPU 2. An
+RT task woken on CPU 1, with CPU 2 in its affinity, is then placed on
+CPU 2. A similar update runs on cpudl: if a DL entity is enqueued
+before sched_cpu_activate(), the CPU stays in cpudl, and find_later_rq()
+may place a DL task there.
 
-Fixes: a649f237db18 ("sched,dl: Fix sched class hopping CBS hole")
-Reported-by: Juri Lelli <juri.lelli@redhat.com>
-Closes: https://lore.kernel.org/all/avHvPjz4dL0zNyGb@jlelli-thinkpadt14gen4.remote.csb/
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To keep cpupri and cpudl consistent, update them only if rq->online, as
+inc_rt_prio_smp() and dec_rt_prio_smp() do on the RT side.
+
+This issue was found through random testing on QEMU. I used coding
+agents to help write this patch.
+
+Fixes: 6bfd6d72f51c ("sched/deadline: speed up SCHED_DEADLINE pushes with a push-heap")
+Fixes: b13772f81356 ("sched/cpupri: Add CPUPRI_HIGHER")
 Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+[ Mathieu: Add Cc: stable. ]
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/sched/deadline.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 673d62daf727..77a5e2eaa60b 100644
+index 77a5e2eaa60b..efd377f1b6fb 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -2621,6 +2621,14 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 		update_dl_entity(dl_se);
- 	} else if (flags & ENQUEUE_REPLENISH) {
- 		replenish_dl_entity(dl_se);
-+	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
-+		/*
-+		 * Check the runtime left against the new parameters, as a
-+		 * wakeup does. The task enters the class runnable. It may come
-+		 * back before its deadline, with the runtime left from older
-+		 * parameters.
-+		 */
-+		update_dl_entity(dl_se);
- 	} else if ((flags & ENQUEUE_MOVE) &&
- 		   !is_dl_boosted(dl_se) &&
- 		   dl_time_before(dl_se->deadline, rq_clock(rq_of_dl_se(dl_se)))) {
+@@ -2409,11 +2409,12 @@ static void inc_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
+ 
+ 	if (dl_rq->earliest_dl.curr == 0 ||
+ 	    dl_time_before(deadline, dl_rq->earliest_dl.curr)) {
+-		if (dl_rq->earliest_dl.curr == 0)
++		if (rq->online && dl_rq->earliest_dl.curr == 0)
+ 			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+ 				   CPUPRI_HIGHER);
+ 		dl_rq->earliest_dl.curr = deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, deadline);
+ 	}
+ }
+ 
+@@ -2429,14 +2430,17 @@ static void dec_dl_deadline(struct dl_rq *dl_rq, u64 deadline)
+ 		dl_rq->earliest_dl.curr = 0;
+ 		dl_rq->earliest_dl.next = 0;
+ 		cpudl_clear(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, rq->online);
+-		cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
+-			   rq->rt.highest_prio.curr);
++		if (rq->online)
++			cpupri_set(&rcu_dereference_root_domain(rq->rd)->cpupri, rq->cpu,
++				   rq->rt.highest_prio.curr);
+ 	} else {
+ 		struct rb_node *leftmost = rb_first_cached(&dl_rq->root);
+ 		struct sched_dl_entity *entry = __node_2_dle(leftmost);
+ 
+ 		dl_rq->earliest_dl.curr = entry->deadline;
+-		cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu, entry->deadline);
++		if (rq->online)
++			cpudl_set(&rcu_dereference_root_domain(rq->rd)->cpudl, rq->cpu,
++				  entry->deadline);
+ 	}
+ }
+ 
 -- 
 2.47.3
 
