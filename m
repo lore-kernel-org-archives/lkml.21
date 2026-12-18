@@ -1,55 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616945;
-	b=Qd9+v0GRO6wMZL7Lmp3Mwr/3wmEh/u7AsF0+knHRyg/AnPqek0CB6kML+w8NyNWK+nPi
-	 tA8As+1xXpaMhEKu/nqY7b6iBYG+hB+FO+g3OdJq+iFafHwNajWOS3m/7JShvaTgbUOJJ
-	 TSNFUlTuyQWtuP9ITOqUn0ki4snnPUIu1PRXcuuukWvTK+79Idj9GXUDEzBmlALeXCCY9
-	 rohJ7BWqR5Yb1If1HY8S+uvWUT/39tTTDdkOkRaoz5Wypw+wJggyYrZFUJGt50FMB6Kt3
-	 P4gzxDS/9RSU3KiSEfvSnJLup3WET2iAdNsfpfbwq4hNY9aagLROaoXzL1tzjICUv3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616945;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=4rI93aZDu+QiZVh/Ebu+k+VFHdW6hbzBIe7+liNt6vI=;
-	b=ldj7QWtii6MvvGLg/roGlNyPK73mKkBaRYZMD7YM5O0bd/ANdCj3S5WUwCzlRwCxbqtc
-	 Wfr+P4XvguxHN9a0flUydCbc92Sa3iWRu5NtFNySlQGYXOCv4FsD1a7Ncp90zQ3K3UoLS
-	 8cIBrZIU4xoLG8rNK1KC1+zdd5JDJDYsGfZdsXbLNC5FBWSBRDv6PLBPpQb20nD9fU7O6
-	 3w5cOQOImUjBUP+2wN8jV9xNW9MdQx1G7A3P5TSxzE3VViCxRyixnC/+TR3SlgvUBgMAE
-	 oTDZ5X+4pWOzQ4FrC58rRXbcLkKTbKNx5tpKrI3H4A/88YnwmimiyWJAuYy/3YSeq4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=slHXksga;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797616954;
+	b=eY0zsF7Io4LtgBM3zh/iXFZPJUTb3woqoDiOlBbrhPMoT/F7HDzolr4KrEuI3IUgTaFb
+	 cwSXLY5zCnPu2YXe5w20rAnvfvLq0tv06vkOsueGjWWWI7ODoPy+iD+FqvViKHS/N5w0U
+	 FdPC2u8VchUbTQhXn3I8HHiDgHGrr4LiEPQcTvxFj3m50cRX/okITE+So0F0jMcstMhvH
+	 PKtZkAnKvdSRWEGhuBDbzRMs2/Y4HvkA1U0l2cuGN+zi+7gzxnUaFCO2FGtO8XVbCLnRL
+	 vK9d/fXcpMhcMtBiYaPYEqohlslflROtTCxpYpgj4i8SY3xHaz9QaMV5GhKdxpdvLgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616954;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
+	b=D6IB88o8nNLRElhEDV1mb+DAB+UJSiFT7srTtaSJJItBAchj2kTNUSOTPdkuwTFVL81+
+	 NQw70Us2iq4tLDiu7EUKmHBkMyNbPQpm3QLM72UGTc+efsZrqu6/3Fk8yYWC0uxdmXctd
+	 X3Mvm4w+s9QJrzHUTnZo2722+NVFZ9red7pcLaSzXs6cbcdwER2LtW5sGF4z00KmJdImS
+	 s+L5K46iK1ZxBIUVCOecs8KWi4eedjKSDMUZQe5+HRQkePoB+UoYIzfaK4J81QfsdmmoQ
+	 ++QhbE/MRBuFxD923lYGyXJ7rhbahNUOnQEb9cYyy93OpJYB62LOH9rJMQxYPAaL4Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AzADIdKQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.65
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010065.outbound.protection.outlook.com [40.93.198.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F2E606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20F2E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBE8606A32D;
+	Fri, 18 Dec 2026 18:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBE8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=slHXksga
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 52A0F4E41A24;
-	Fri, 18 Dec 2026 18:02:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 22BD36044E;
-	Fri, 18 Dec 2026 18:02:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F7DF103C1B92;
-	Fri, 18 Dec 2026 19:02:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797616941; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=4rI93aZDu+QiZVh/Ebu+k+VFHdW6hbzBIe7+liNt6vI=;
-	b=slHXksgadO9iYWi7aqfo1khRkkHywwKeQV7aXbx0mgws/5OkjSFfdA00vZ/j+wsxgt9yap
-	T1opcuV6tf61WeDzKRVQX7wQnemi6PiUYQgKfcupesM9yrgqscBApZ7a8Q7ESlxAZQnBEc
-	FXRDxttA5QEtmlbLTiy+RJPUkvHgofyTRucHZhL4BxyOEBrk9Hubwt8zgNSiCmDjD01zmJ
-	j1/8veK+nGhmWTablVwExk8iNqGyb+fZtNuTOEEsqPjJhNTns8cflOJTD4uN5jQ+haz44T
-	pOtcvlViUz4AJtzLmqbs+6DjjmUGE6OKcgbmQ4LhPQWlz+NH5OaYmDeNYNKmWA==
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AzADIdKQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sdamlljiYG9svoOaJ2dB8PM6FPvxYC1WFiL9g9iPR3wKS2C4J01rVoy5/Uk1FPn15xATXz17pp7ASp0mDyfNW5DBmiFF7yDaRtIExxfj5ay20x49zlyuFqVG+s+2Pv1au+8aqfPYT2Th1dsDf4f5Cm3Yxs2ONsaFXnqXTKGr5kYjFSrm3SKl9lvE6qoY40QMkQ2vU18ghOH2975bS2H/xQhmPZR6CNZae8C4jrR4dL4J370cMCfnEYUNLNnSk9T8d6W7o6qC3ASs+k/rR8oun8CgNMg/XaJNTHSmiII6bLp4pLxseN1teriYqEeMVdJmBA/YlCpfTPck9uawT88Oqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
+ b=ljoX+eICpictM+3RkbAqY2n9r7lcNhX+ROfCf+orcaWBI7aqWEMmUQnoE/VgzupW/EFF7htvNqpWyBa+/D8YogQSJXkZ6ZZBAxVVvbCK6AiiA+RPDgsaCSKU2kVkQSIfN2mz4TOvFE0HrwoXQ7NcDUCsYrTNiYAUJc3h/r8g9Ql2Lfk4x57Vcui3VgSUcZaUX4exfebsaVDfpXCC6t//UThXA3yjIeIQif7sGVHhISOyTf4oovh9oUrwAXut669gNFN5N4yVQHFErjQJShrGHL91tC/FMXt6bSruHdsgJjQc2cphpLWF3tYZb61PKkzScgC9CT8Tab/9Z/2e7Ma5PA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R4nnezGBFNbiokhZkRVmE9CBTQ5fy2SprqT/szB9jl8=;
+ b=AzADIdKQrqdmgG7C7mtLRR6FLACwRU9ER6IylFAHYQ0fEzB47NTxQkxdEgGK785wOT/72azegMGRNMuUHHgZ7yOPi460j0OGxvPOCCo5cwr8hd0n3tJrfaEPvRekLmGcB9XATF6go/7S2DXRdwoGUyfFn693h0P28oDRGnbR7BUUhVb2tJ+dAoKG9JfUpEpLSK7uym0h2riSauXyHrpl7YsT7fAjBFflqFc3K1ktnSUB8BRZ6VZodAAmTcKLe2hWOhkxvw+DwOqQxdSW2bwL+2Uh4JRNgKudYNidvYQxWbPwsxCwHp67Dh8BwUCb9e/uUhQJNWuV5ox/Y8U/HgMyww==
+Received: from DS3P221CA0001.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:45e::6) by
+ SA1PR12MB8143.namprd12.prod.outlook.com (2603:10b6:806:333::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 18:02:27 +0000
+Received: from DS2PEPF00006E25.namprd05.prod.outlook.com
+ (2603:10b6:8:45e:cafe::ad) by DS3P221CA0001.outlook.office365.com
+ (2603:10b6:8:45e::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 18:02:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DS2PEPF00006E25.mail.protection.outlook.com (10.167.23.218) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 18:02:27 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
+ 2026 10:01:58 -0800
+Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 10:01:55 -0800
+From: Simon Song <xinmengs@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: Simon Song <xinmengs@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+	<yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+	<airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+	<ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+	<kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+	<linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
+Subject: [PATCH v6 1/4] rust: pci: add StandardBarIndex
+Date: Fri, 18 Dec 2026 10:01:32 -0800
+Message-ID: <20261218180138.3970518-2-xinmengs@nvidia.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261218180138.3970518-1-xinmengs@nvidia.com>
+References: <20261218180138.3970518-1-xinmengs@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,143 +125,104 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 19:02:09 +0100
-Message-Id: <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
-Cc: "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Vinod Koul" <vkoul@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <venkata.valluru@oss.qualcomm.com>,
- "Jessica Zhang" <jesszhan0024@gmail.com>, "Sunyun Yang"
- <syyang@lontium.com>
-To: "Mohit Dsor" <mohit.dsor@oss.qualcomm.com>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
- DSI to HDMI driver
-X-Mailer: aerc 0.22.0
-References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
- <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
- <179312387051.631593.2688359681409940856.b4-review@b4>
- <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
- <179727073298.265576.18304638759878635869.b4-reply@b4>
- <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-In-Reply-To: <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E25:EE_|SA1PR12MB8143:EE_
+X-MS-Office365-Filtering-Correlation-Id: befc8600-7c0d-4709-5597-08df5d3113bf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|376014|7416014|23010399003|11063799006|56012099006|22082099003|18002099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	7ZH4Kmd606wyyB/qCUiymFgkKYbblxkjDT3N47OHtzV6469RDVuDN6tfMijEAsO/ZP+LtSdriSkYFmSPpYCyflKhDVx3/V+weqiuyOELZ+DYvmRoCV0ieHbP90uEQESKLBw5HV30+MF2P/C2O+lqC5xdeOe2grflx41QWUidPgiW9W4fX4agC0tZsiyx6pv2ksM8rb+jyIuweN7zGae2dMBKjiXM1MTQHI0gG6C+gDxSof8tmpsDwS+IHaVBZt0CY2R9mXlPyXGFsD8MPlLwzHLVyORDf+jsDAdxsPvF9e+oZsLrFV9Mvatw0P6egr1EQ7rzzq3YeGs5dblOCNkX9xafhRQn5+GXVBjvOCuRrgM1Qc0FAXyhOxeXbWdTC27e8wJNMORPavTkxRA38Jn7quq538z95D741k3tuW5PnW0ne4NC07iSd/YkX4CuHaZ27DhngxbOCfZzQ/ILqVXNYgH0aEcf/U4M+W1s7jthQysPLXNajE7IlRnn50aqOR458bnQVGqU6Pbr5N1e+Pe5R3JUNRIjz47GpEZ9uo4qHegvayRgbHsMV3J4kOFQdVJZbDPDqDhNtDXsjiHgzghfh+PTSo5jokyTdlgqUD4G95a1r/Vnv4HzRjaBIFkOpCTwkm0NvXIyJGTP1uvAL0yDKLqWh1k6/9Utvb9jtVTNQS83rP0ftE1qtgyDDEBmlc/bHSpfwxKAS3WWE8z7olXxAQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(376014)(7416014)(23010399003)(11063799006)(56012099006)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VKbqtB+9KHbGzC/lf8WYpLPhQ6HbNQVmUygx6dIf0vI5YPB1NIqjF0MfFMPx+0+xcM3FKb7GdQ6o1HPI22qAnKootMUxgHunZYvoOfjUpVIeis3eo9+v7cD5e3/V2iW5/tYFVdRid0oB1C8DPW5yCEVpRLrPHZes4LYnjNFNk1E20qyNl8nJBKyUFvpbt4DLgoJgDLQReyl+gbBhhEZlH0kHGVkmSh2cOa9VZS/k6Ax8LkmwKZ/sELYc8G9YHLvAM3vMa7hXI215dvv7lfqEkea70Pq4lXq4n/60w3yvfw/wz3BfYWfKT3t5xqd+ooeAeaoA2FLVPm5JnwTtdKhm4C2yPQhyXdNYKYlDp/KyEEZmEwRt3GsPXW6X6tWnOj0IryYKB7kZj8S0s1ffx2do3tpOoXKpAcA250Ns2z+DJXO43cv5f3GCpLC+vmMHKi8Y
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:02:27.5006
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: befc8600-7c0d-4709-5597-08df5d3113bf
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS2PEPF00006E25.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8143
 
-On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
-> On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
->> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
->> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
->> > > Hello,
->> > >
->> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or =
-dual
->> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
->> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
->> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
->> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
->> > > >
->> > > > The driver supports:
->> > > > - EDID read and mode filtering via custom MCU command protocol
->> > > > - HPD detection and interrupt handling
->> > > > - HDMI audio output via I2S
->> > > > - Firmware upgrade via sysfs
->> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
->> > > >
->> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
->> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > >
->> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Do=
-cumentation/ABI/testing/sysfs-lontium-firmware
->> > > > new file mode 100644
->> > > > index 000000000000..8700933ba0f0
->> > > > --- /dev/null
->> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
->> > > > @@ -0,0 +1,10 @@
->> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
->> > > > +Date:		July 2026
->> > > > +KernelVersion:	7.3
->> > >
->> > > This should be 7.5 now.
->> > Will be fixed in v19
->> > >
->> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > +Description:
->> > > > +		Read: Returns the current firmware version loaded on the
->> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
->> > > > +
->> > > > +		Write: Triggers a firmware upgrade of the chip using the
->> > > > +		firmware file loaded via the firmware loader.
->> > >
->> > > Other then debugging, what is the use case for triggering a firmware
->> > > upgrade? It seems to creates lots of complications in the code and e=
-xposes
->> > > and race conditions (see sashiko-reported issues). Maybe starting wi=
-th a
->> > > simpler driver which loads only at probe time would help reviewing.
->> > >
->> > > In case that was discussed previously: sorry, I didn't find the disc=
-ussion
->> > > after a quick look at the (many!) previous iterations, can you point=
- me to
->> > > the exact thread?
->> > The LT9611UXD ships with factory-flashed firmware that may contain bug=
-s fixed in later Lontium releases. The sysfs trigger allows platform integr=
-ators to upgrade
->> > firmware post-deployment (e.g. via a distro package shipping a new .bi=
-n file).
->>
->> Sorry about the delay, but I'm still not sure about the use case.
->>
->> Can't the probe function just get the firmware from /lib/firmware as usu=
-al
->> and send it to the device, at probe time, before the device starts being
->> used?
->>
->> The distros do take care of upgrading the linux-firmware packages.
->>
->> What am I missing here?
-> The LT9611C MCU has internal flash memory =E2=80=94 the firmware is writt=
-en permanently into the chip's onboard flash, not loaded to
-> RAM at each boot. So request_firmware() here is not the typical "load fir=
-mware before device is used" pattern =E2=80=94 it's a
-> flash-write operation.
->
-> At probe, the driver checks the version stored in the chip's flash:
-> - If version =3D=3D 0 (factory-blank flash), it provisions the chip from =
-the file in /lib/firmware.
-> - If version !=3D 0, the chip is already running firmware and there's no =
-need to reflash =E2=80=94 doing so unconditionally would add
->   significant probe latency and risk disrupting an already-functional chi=
-p.
->
-> The sysfs firmware attribute exists for the upgrade-after-provision case:=
- when a distro ships a newer linux-firmware package
-> with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash=
- via the sysfs attribute. The driver intentionally
-> does not auto-upgrade at probe because comparing file version vs chip ver=
-sion would add I2C reads and complicate error
-> handling, with the upgrade being a disruptive flash-erase/write cycle.
+The Rust VFIO PCI abstraction needs a checked type for standard BAR
+indices in its BAR length callback.
 
-I see, thanks for the clarification. I'm not sure I have read it in the
-commit message, ,so maybe it's worth a mention.
+Add StandardBarIndex for indices below PCI_STD_NUM_BARS.
 
-I took note of your v20 to review it.
+Suggested-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Simon Song <xinmengs@nvidia.com>
+---
+ rust/kernel/pci.rs    |  3 ++-
+ rust/kernel/pci/io.rs | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
 
-Luca
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 0938f03146b5..b086f1254c2b 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -59,7 +59,8 @@
+     ConfigSpaceSize,
+     DevresBar,
+     Extended,
+-    Normal, //
++    Normal,
++    StandardBarIndex, //
+ };
+ pub use self::iov::{
+     SriovDisable,
+diff --git a/rust/kernel/pci/io.rs b/rust/kernel/pci/io.rs
+index 953e16735c6e..3acac112ae52 100644
+--- a/rust/kernel/pci/io.rs
++++ b/rust/kernel/pci/io.rs
+@@ -158,6 +158,35 @@ fn as_view(self) -> ConfigSpace<'a, T> {
+     }
+ }
+ 
++/// The index of one of the standard BARs of a PCI device.
++///
++/// # Invariants
++///
++/// The index is less than `PCI_STD_NUM_BARS`.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct StandardBarIndex(u32);
++
++impl StandardBarIndex {
++    /// Creates a standard BAR index.
++    ///
++    /// Returns [`EINVAL`] if `index` is at least `PCI_STD_NUM_BARS`.
++    #[inline]
++    pub const fn new(index: u32) -> Result<Self> {
++        if index >= bindings::PCI_STD_NUM_BARS {
++            return Err(EINVAL);
++        }
++
++        // INVARIANT: `index` was checked above.
++        Ok(Self(index))
++    }
++
++    /// Returns the index as an integer.
++    #[inline]
++    pub const fn into_u32(self) -> u32 {
++        self.0
++    }
++}
++
+ /// A PCI BAR to perform I/O-Operations on.
+ ///
+ /// I/O backend assumes that the device is little-endian and will automatically
+-- 
+2.43.7
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
