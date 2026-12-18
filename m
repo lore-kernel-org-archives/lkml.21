@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598403;
-	b=mHvHNJuT7xnYyZ47KCKE7r5GLoZgbZblGnIZ9TS7ZhyVjLUSQfbiJWq8BzAwue9AnSM9
-	 filAANNAzVPH0aDqLax6og+KkVg0691trxVoBBAkcNpRSUS27o7YeFn0mX7LdKcoCeFHY
-	 /cWvM5DlGInUXe6yT9N9pCt1hkvMt6aOGqShuJkKjnVTaxuAcKOlBPZd8XbAKL1tuUOk4
-	 UCGg07F/bpkrgkqDvGudh5Ucw78mri5X1gNPi++M6zhKaCLMWGfk1q/JMWegYiN7mX71w
-	 FoNXH79P5q4p2eo7FT9CI2NtKolVmFZnFMFeDr7kJOKAzAFnSywq9c/UU8rBmqKGvYA==
+	t=1797598409;
+	b=cp6/M6+JCTIy+Tsm0hOSPvPOCa68LrYcCixqdnDqUIvBhXYV5htdz6D87XRm3LOj5oIz
+	 LtY7TBwgZWBgK/TPnf5GLzPQeUXA8dUnHf8aOqYPKbKCbDWt7grh4Hx+0v8jnUP28eAfW
+	 uhYkBLSBWT/G90A/51Gz62lCKIkWbVUbuBus1GoYCK8Uv4rJtx4MMfAkt0kC6SDpez7N+
+	 JRZ/NqkXmUG10//i20JiZOP0bJNW/N+iiXnCG/ETki2QTbO86yXwh5LUGLvo73hBA14mc
+	 0PxlmhmRwCuwdBs+oI5hYJGrt6ysoO7dVaACVG1oasRqnJ1Fy9VzzkgwXFV5S8N1wnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598409;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
-	b=PatnNiroh+mQxXEba9x8GoNRMNd0T3oppBS+6eZUVgACt6gdYudjDPtYwZIWART/fT6y
-	 QOSx8nfNC/XpscIaQZCkBkFIDh6fEGEY/IpdDWBRoYGlBJRDda4fof03dLo6epu0DOmrs
-	 ozSBNh4+dazwhec8NA+ocm4xczVs3nV0gFpmjlduwDMuhe7BxPUgfLWHWVomIbjoNyL/O
-	 zXOlgX7h1a0SYxMnqo8OMv18HvBCvgIethEPA5KvbVGsRTV4OdIUMCdZgHgTtTO5NxLmd
-	 9HmLR9tZkc8nZpyut47uGOg0y+oJiqUgt43qvxq7yt2nARl2hejUIPGDcnsBscBeQSw==
+	bh=mGAyirH0U3PVl9LMgiBj+6y8Jav67moHO7sO8CNC04s=;
+	b=pI9T3+e+8dry3IH+oi8djceNnWxly0uzFNXGCCifyvQT2H2ZLf1/X/t2NXEmZlCCu83A
+	 OsNOd8Riovo+myU1yrwW3AZQEYlwlUu0CtjF/0ZvHJ4MRFjbV2DHcP3/F8Ps9y/XLw7vc
+	 xygRR942nFGY8SWl/ApYf1qw5mNMBqgP41w6zx/unwoCBTbx7pXS8FiFpxEDxLt+mfrXh
+	 gSGNQMtwurkX0//JrhqaaBluTfQr8p9CtsPJEIDklCCoY8GjRriQez98jtOUOWlUCgLcP
+	 RYAaqqzfl3BfaNtDMyCgXO3fHfSmpESimGDyct8PY0fT81T/Xu1vEfO1UFWzKEtN5nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyTPQ9N3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0DE606A6BE;
-	Fri, 18 Dec 2026 12:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FF0606A6A7;
+	Fri, 18 Dec 2026 12:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5283E1F000DA;
-	Fri, 18 Dec 2026 12:53:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyTPQ9N3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99401F000DA;
+	Fri, 18 Dec 2026 12:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598403;
-	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
+	s=k20260515; t=1797598408;
+	bh=mGAyirH0U3PVl9LMgiBj+6y8Jav67moHO7sO8CNC04s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GcHY44soT2N710iLoC0+93I6BMmrv9ZlXr6SnEUSc26Ab/ycCH6y7dPGQALCcEqfO
-	 XIUMN8uxnQ3lXqeutbtY+A2tCp79k5m49f9cO4MVjMHT94VWhyLte0qbt7OJvNLprf
-	 Itrd3Jmnd4BeR04ZJpzGAyfXFuwzBGcPlR94iGahzfGwe1Lb2a/Inra5xrStw7DxwW
-	 BwFOK3XKKTxA3E8qPCjAXiv3xco73O4G4v2acYhFRLvPVv4ypeFyGWtlyZFGbdyh9r
-	 qXggjkev4SNgG8VN6rnI9gpbRFruwOKe5DH4grLlK3kALJ74IEWF4znVcZGGGSfQsa
-	 g11X09wVR6Tkg==
+	b=VyTPQ9N3AIv6+K9eLSF3LVF2Faa9FfAVzxbLJIEx4pZ60YYpQIN3KUhsbBg3RO43P
+	 os3tS2hMPohTCDXj1zRQ8/qvUBtDpHmjZWHZHyiUl/DsjFWSIhplutnP6miOLY+Ptd
+	 elKiuY89F4dHsqpXBUZUX44k9P2+esSiRY9d7fLlguBFvZcpH520Mzr34GzTuYupOA
+	 h2+M+Mlx+WOeY96fzuHZjmWNTDJAcEh+af2RZAtICeEbi61BxI1KWHImc6wqfSaX9B
+	 /DDQH8t5vlMxDZ5FJ1qNf87PTaNokXW34PrTIX8s7ihENiGc8F0AcjEGpnfpoKqSNC
+	 E6f3crUH6NsZA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Fri, 18 Dec 2026 07:52:38 -0500
-Message-ID: <2026-12-17-1-daily-reply-0020@kernel.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18.y v2] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+Date: Fri, 18 Dec 2026 07:52:43 -0500
+Message-ID: <2026-12-17-1-daily-reply-0025@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216150457.96628-1-sj@kernel.org>
-References: <20261216150457.96628-1-sj@kernel.org>
+In-Reply-To: <20261217164208.3710940-1-jpiecuch@google.com>
+References: <20261217164208.3710940-1-jpiecuch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,10 +67,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
+> [PATCH 6.18.y v2] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
 
-Queued for 6.18, thanks. I added the upstream commit line; the mail only
-carries the cherry-pick line.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
