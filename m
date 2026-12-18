@@ -1,71 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580810;
-	b=V9DD15X4dous/hvRD4m/UJFH0pc3OpQE/gE/0YgnEp1Xv2YhcOyvsQDdRQpKiIEs87UA
-	 1j3w5wGVrAZA1Xf7mUjRkEPaGD6qaviy8oZvsa8/wyZ7LGvafunHc7s10NfGoq3K0iz3k
-	 L9UIwnP2ssC9yBQ9E/E7Igmh6SGj1zzObt1dHEhl6uXVxFwBFuLsKhL7d/QvFwNdIuDtx
-	 o2Xi4tZqjhDm+rSnRpSTZdNuxiPziV1qIndbO5w+LyRGODCPF+POi7Hq0YB9hz0yzSeX4
-	 k6EY1Ahg0Gcj4KpRdGtyxrsXnZL4i3s5S3/BGvnSSEPqJ0a51F7NC36SPsdG9HqtDpQ==
+	t=1797580820;
+	b=LRDRK4MSz+tazJs9nwohtFctqwf8ET0LMOtLU98VuFfg6IKbceEdKC2kW9Iq4pMcSZsv
+	 Q9/uz+pIz08QrtGVUo7XSVd3L40+yWR3jArH3hJBLGE6lIVeN750RIkGT2NhH+F2IqhE6
+	 1JoyHLmAvbOyxubtOqOR9L59M6LPBVwZvNH4gf8w3hQK9tLIslNx783+Y9zBQRy+ZPnrl
+	 44JkKEyTfzmbd+LHRjL5SVDdBlF06DjE3UbVtFhMDmXx0XoxjP7HYFKfUjKZ5yb7PkEE0
+	 T/ABjzlxUT7WhzUD7IJtmC/EvxseWrFuWHyslJU63MO1buNoVaaniE/2JJO5/58d9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580820;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
 	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Puxva/qGPNTzv3dXVsTlQKkw13W5F7Dtu8UanlhaPQ4=;
-	b=ydV/xDQNPgCwcnJq/WXJ4LXHV0igcAwwBwKZtQNH6VzyV4L/mPqw9d5HLzxCny0kST/w
-	 EEQYT+chg+aHfBMcaxfvTd+ODDHleiG7sr9m6M9xB+1MfbSek0V3Vlkrpc1C/lZk4q5g1
-	 C8bUk47SmLjOs81JIKRfK/ge/xzG5LSt3bqjybhCspBwzAWOJHaiAYmyu9SXBG7Nk9UPd
-	 MtuSaCBtyAvgErZNgG7EiuZg08xW3RG6FcvhaMb+D0vF7aPA7qbSrr7nGIkCIrMEeirpK
-	 ZzX1gRIcabVKYWvMmFcvQJMUx7WBkB6JZy3s2mSeRPscQ1O88ye0nSwutM83TVuANmg==
+	bh=ShEJtiFcls3O5U10nEd7h/Iyb2+ezVa99H6md+jleVk=;
+	b=ZQOd/UNJxd6/js0Qh9XWGUrTaREDipeL4xkLJaxmmpPtoh0M7rLV7++x7vyG/VUcCDCu
+	 9oS9XixyUmk/4RGPnRBH+gSB/zntUmcCZqA3JJjR80mqkpkB91/ITJUD6dncXa/bTfbKU
+	 9nNoVojgKfapYJgmLAwmJKcxGnRpAG5t3TIouA1pBco4VR2Sl79MYpjqSrurfdjh5cN+O
+	 Sz5RUhM4Pljqmf5fFEAbJyL/rl9xIy1PEiLjpmJ0XN734hhtYs/ORoNiBMKObqf6dOVmd
+	 SCPnNqCN1ijj52JRgdTzrbPbQGB2bUlIste05KdD2FVwQfTS/J2/ZenSaX/8YMDicCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=162.243.164.118
 Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6C0D606A32D;
-	Fri, 18 Dec 2026 08:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C0D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4A51606A33F;
+	Fri, 18 Dec 2026 08:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A51606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=Puxva/qGPNTzv3dXVsTlQKkw13W5F7Dtu8UanlhaPQ4=;
-	b=Lc5Ik33WgHmRJfPDS9g5PQXq/ahxLv8HmN6ln5eniNNkRS1g77Ups7RenWSgPs
-	nOyasjUfvcdZh7jqapNuolKHGJ5D1+vAT6otiSqxtcdvcsxmS7x+JN8fo7ZZZxpO
-	yC9kxO8JK0m6OTednhPjvS0SqlSgbLqmYOCoRINMX43CM=
+	Message-ID:Date; bh=ShEJtiFcls3O5U10nEd7h/Iyb2+ezVa99H6md+jleVk=;
+	b=nEl/CesmscMJYFFv6zVwibV8Q6OVq4ybImCzmQP4rBSRe/Wo7MFfoifvJWpJXR
+	rZ5SpjYj702SHTy5GpcMrvrB+UREeWujuZPwjjtQBuEhTPFkczexOq4PGBS1YN0U
+	MJpPVhJ40AsSTkd1D/q6kMdxw6pe5QsJoAabAn30NpiU4=
 Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAmKzD+5yRrRxwJAA--.7021S2;
-	Fri, 18 Dec 2026 15:59:59 +0800 (CST)
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBGTTIJ6CRrmBwJAA--.16901S2;
+	Fri, 18 Dec 2026 16:00:09 +0800 (CST)
 From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Jaya Kumar <jayakumar.alsa@gmail.com>,
-    Jaroslav Kysela <perex@perex.cz>,
-    Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org,
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+    "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
     stable@vger.kernel.org,
     linux-kernel@vger.kernel.org,
     Bin Yu <byu@xidian.edu.cn>,
     XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] ALSA: cs5535audio: Skip freeing an unallocated descriptor
- buffer
-Message-ID: <179758078376.15012.4745210109319055611@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: arcmsr: Bound virtual target INQUIRY response copies
+Message-ID: <179758078377.15012.16508396554904449643@stu.xidian.edu.cn>
 Date: Fri, 18 Dec 2026 15:59:43 +0800
-X-CM-TRANSID:BLQMCkAmKzD+5yRrRxwJAA--.7021S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ArWUXr4fuFW5AFWfXr1fJFb_yoW8Xr18pr
-	n3uFWYgF9xtw48Aa1DA3WY9r1UAFZ5Gay3Gr4UZ3WI9rnxt3Z0q34fJF17Cr95Ar4qyry7
-	GFWDJayrJw45trUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:BLQMCkBGTTIJ6CRrmBwJAA--.16901S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZFW8Xr45WrW3Zw4xCw1UGFg_yoW8uryrpF
+	Zaq39akr4qya1jkw47uFWSgFy5Aas2gFy29a17t34kury5JrZ5WryUtr47XFy5t3s3X3W0
+	qr4UtF1UWF1Dt3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
 	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
 	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
 	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Gr
 	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
 	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
 	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
-	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
-	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
-	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
-	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU18n5DUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQULCWsj9gGAegAAsD
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU1GYLDUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQULCWsj9gGAgQAAs4
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,39 +73,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The PCM core can call hw_free after hardware parameter setup fails,
-including before the descriptor buffer has been allocated. Freeing that
-buffer unconditionally triggers the DMA allocator type warning.
+The virtual target INQUIRY path directly maps the first scatterlist
+entry and copies the complete response without respecting the command
+buffer size. It also assumes that an entry is present.
 
-Only release an allocated descriptor buffer, while retaining the existing
-buffer and substream state reset.
+Use the SCSI scatterlist copy helper to honor the available buffer and
+set the residual from the number of bytes copied. Initialize the response
+so all bytes passed to the helper are defined.
 
-The unchecked descriptor release has been present since the driver was
-added.
+The data-buffer accessor conversion made the virtual INQUIRY path
+unconditionally map the first scatterlist entry.
 
-Fixes: 9b4ffa48ae85 ("[ALSA] Add support for the CS5535 Audio device")
+Fixes: deff2627cda9 ("[SCSI] arcmsr: convert to use the data buffer accessors")
 Cc: stable@vger.kernel.org
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- sound/pci/cs5535audio/cs5535audio_pcm.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/scsi/arcmsr/arcmsr_hba.c | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/sound/pci/cs5535audio/cs5535audio_pcm.c b/sound/pci/cs5535audio/cs5535audio_pcm.c
-index 48b99a07e3bc18ee9c16b2824b27885b6cea67c5..9a92f417187f528d0ff48be3e188081e83824226 100644
---- a/sound/pci/cs5535audio/cs5535audio_pcm.c
-+++ b/sound/pci/cs5535audio/cs5535audio_pcm.c
-@@ -222,7 +222,8 @@ static void cs5535audio_clear_dma_packets(struct cs5535audio *cs5535au,
- 					  struct cs5535audio_dma *dma,
- 					  struct snd_pcm_substream *substream)
+diff --git a/drivers/scsi/arcmsr/arcmsr_hba.c b/drivers/scsi/arcmsr/arcmsr_hba.c
+index 8aa948f06cacf124c390866501facea5d5b33d83..3f75e28b64d131608c3f067f8d8510a0cea7659b 100644
+--- a/drivers/scsi/arcmsr/arcmsr_hba.c
++++ b/drivers/scsi/arcmsr/arcmsr_hba.c
+@@ -3268,9 +3268,8 @@ static void arcmsr_handle_virtual_command(struct AdapterControlBlock *acb,
  {
--	snd_dma_free_pages(&dma->desc_buf);
-+	if (dma->desc_buf.area)
-+		snd_dma_free_pages(&dma->desc_buf);
- 	dma->desc_buf.area = NULL;
- 	dma->substream = NULL;
- }
+ 	switch (cmd->cmnd[0]) {
+ 	case INQUIRY: {
+-		unsigned char inqdata[36];
+-		char *buffer;
+-		struct scatterlist *sg;
++		unsigned char inqdata[36] = { 0 };
++		unsigned int copied;
+ 
+ 		if (cmd->device->lun) {
+ 			cmd->result = (DID_TIME_OUT << 16);
+@@ -3291,12 +3290,9 @@ static void arcmsr_handle_virtual_command(struct AdapterControlBlock *acb,
+ 		/* Product Identification */
+ 		memcpy(&inqdata[32], "R001", 4); /* Product Revision */
+ 
+-		sg = scsi_sglist(cmd);
+-		buffer = kmap_atomic(sg_page(sg)) + sg->offset;
+-
+-		memcpy(buffer, inqdata, sizeof(inqdata));
+-		sg = scsi_sglist(cmd);
+-		kunmap_atomic(buffer - sg->offset);
++		copied = scsi_sg_copy_from_buffer(cmd, inqdata,
++						  sizeof(inqdata));
++		scsi_set_resid(cmd, scsi_bufflen(cmd) - copied);
+ 
+ 		scsi_done(cmd);
+ 	}
 -- 
 2.34.1
 
