@@ -1,90 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634074;
-	b=OmEfXp3SDl/vWpaBu0wcD/V5zn0CjdPL1olrEymKbQHnH6Lt/7f4Y2Z2vKySzrsI4S/1
-	 9d+Qzhyk+DpYyQIzjJXYhXAwzaOyXLvJgUCDuZq8AwG6jy2htAuNL0ODB8sEheUxKwCB7
-	 V7NMWbXrGFcBgh5vrygRhFrpT6PCq+BO50oBt4klAcT0lqXnNEX2ovX93tLwfZjL5V2vc
-	 Xc9aFrMnyVLTbCzBfqy6LfTXWNvsj+TTzNBK+AQRMtItfKhxhYYkz+Ob/uIofZDt5ZJgM
-	 z3i7pN63653P1BrtBvz9xhjl/IPOOloMO5fIKnR+oADiIAb7rz+fiJlWBDqJOMXUVbA==
+	t=1797634113;
+	b=VuTlKFS8u7HyeBnCvI9sSrKg6lcZNsVuxEvrZiSFGgE70AhTPLdio/N6Rv4Y79twcKDE
+	 Mr6p/BGv2Eu3K7YFcMku5fdGmSykOg9qel3aAdZuTnMc0A8LrAWqyoUnYa/9n+/LJrwEX
+	 GvKd0qBMdf33gqKkgfzTH177bhAna8WCEivKnqZkgc3rEBlKFr7MQqMno6DUAsuLuQ/NI
+	 SFwFHbGUPFCyNBBBKhYB40IfdjzC1kGYw9nESCtyYmeQt00bkH7lAG/r80ANSYmafuShI
+	 6hVpD+Ze9ckInZnWFurUd41buHK7GpTw0x4Tmp0u/ra2xNKw5/KIiFOwljG6JG1XAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
-	b=XpDDwZG1fnHuIzJbVFCi5TAUqVGSzNjWRncON6nOHj2NqxmAtnApE2zIjqypEFFObpTU
-	 Pkv1R5q79yotSR+Rj9dIr+8bn//I2GVyqKGkHQdOcq2YEwWA0vt1c0gM6bhfdIFKL66fT
-	 WgVAn2CkLJpSqTEDSUkOJuxzow21KER0UykHXqjZ+WzWoE6D1pKq7HZ4OpU1cj371V+PW
-	 c5p68FdraTKQ9Kd5IOGirguGfKb9tsk2nLjEwo7gYypEpm+36spKgvRdNIgd3jSrO+vsm
-	 3/fLGPCjAdKVmVlr3JkqOm2pEaVST7GdmjwM4+fx6o4D2aV3Kwcg7q5amp7RcMLz0lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634113;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
+	b=g8sawiQXcCoyjP3VZ71v1P4pUOwmL+kvqvM3xTPxgwW397HCbH+ujMuN6Kk3zcynbj8t
+	 IUYSW2Bx2koM40ORVsIZOY2AFX4sMN20LHTn4bow+UoZH3tL/8YdQOROjJPxXpwoGS9oh
+	 ursV9AhVtqtQKp2oqhD3TTcdQUKa49ONPaayYmzx5S3i7uc81GkVGq1GxnSs+6bgd16SO
+	 qbv55QN1ZFj+fdBPcM+PpN7A1/PJN158m9RtWyUEBeh8mMXSZcgsLgwtW7LMN089FGOWg
+	 G40iFQfqzKDlGLXDPD7a8SXGp6fVVEKEITZUYW1EzePKB2Lha5MZiSAVPYwTwEJKLmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FA1606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FA1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E278B606A32D;
+	Fri, 18 Dec 2026 22:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E278B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec2361c706so1494431f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:47:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797634072; x=1798238872; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
-        b=pPTTZRXDtWGXq+QJ6jJmmh5N+cgxqICo4vwCJj1JYzQkUwc43g8CrBQEpEvv589l9D
-         7oJKDkEn6wXyUFk3ME/K6b6xc3qWtYrimCCr5PJzZDX+OxvrvnIq7twlBU6pR2svAvAN
-         +eJlKM4N0cOVOg3uJCipVhCX78/rozcctiAZ799tFmI6OnTM3FtiUNkljWz7A/dmnz6r
-         6Y+vJfFCKIjZIBoxXrZYjb9cvscSVdix1m7YgnFpwo5nHUdrvxB3zAha2htM1gFW8rQA
-         ChCXZF36DFq2QQyEBXaiwFTxrjRaq2/b7fUZNik5GjRdg4kUeoWexqsHTS2aeLKvRVLP
-         KpOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797634072; x=1798238872;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:sender:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
-        b=o+MmRjtWQYBH9EWTwyOfIvlP2EFeXAQA7cwXJ1R04MFtSsOzKnzjdLCX8u2DqqP9CQ
-         jd/88dMAJwH/YWf1eGgO2oZkFHZTqHWjlb5ZIzMMCpBtLU7zrj0yVO6dZaV7GMgP83Cs
-         Mdplr8sZmaPnLu/M443hzbAiIKvvSn/q2YbtQBgRvDmbJv2lHRdFnBTEbipr+LBKqsek
-         qU7cnD3tPPChLn/z8zHwTIGUeH3SwEBkt+fd1gH7mGGMeiAjDHCZTDIH8gCGToZMnAae
-         4jhHjIYYOiIhOA+lykxL2aw5SDvrh5XbR26T06DWxuh1hub1qQYZChyHpwQwyBbDzrls
-         PccQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgYlAvaWBCKoibg6SzQrzYhQl+5FzhFIHM7TGMPyfCWjnGeGXcQ4UzNZkDt0YYS0gKz2LNtmv6PgHsv7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBZ5ipDTbQqgVPj/RS2lfcZ8EaNa0kw354pWjJPHRUV/rgIAQ1
-	BRZlYepzEho/Hy0OfeEA0KMpVqQ7GTSU5+IXYeFj0exzNKESPFQvT9ZQ
-X-Gm-Gg: AZFdTZd/27/bRsH69LnQSiI+tx9POzgb7CHovpFf8zgXrEDrb/gBZNeL3plcjdWZfmj
-	BV09mt8E4gOzcz2itr/oIjuBcGKq4Kn1v29lK7uXOncWPSn0IfK3g31yVOohmUGcgxJrE7DvDMV
-	2ZBFgBpwzt+ugihP82e60GR7FO8XCZG+3ww/96w3vd07CqZa16KJWYXzsAu6WGY9WP/R849XpD/
-	jrWd4XxMSh4M/cvtVBxuwk/9MeOsd089RuNbqzHUzo+r0PaTABHRnCcVdWYIXq5rP7EwL82SHi7
-	OApQm92/2eaQX1ntKXRaJEmOloXOV2Y3m63jYLD+IgMAyYc+lZKDD+SuWqhz5ZEXLGWdmsHYTou
-	Y8tyBDPyhx2LLHKUfPZPQ1d+0PWpezs2HzRnW3Q63ITDd+tjNxr0mUApkOzCOcZ9SVt2VLjC/R9
-	T4Y0q+j96lKS9ckA+PM3YOtAqgGfCjMCIuh3piyvlUPbS4FOE8Coa+/SaiZQVkQvvTIK9osQyPe
-	ikExjuDtpL5sMQHVr/xVK20kxLOa2nDYxLjKOpiWvjUGj+ABiejrxw/HhGw79G8f3IYfOHACCWG
-	PIhzzjFbuj3pVNAkv3/sgXL2YsWvrz1uOKxe7szaR8sLbBpS+jpBubupMR5uuqGbCTiQp7OYROW
-	dul3IOxik0KhbXVGSrUnUzwb5g+uE92wcy9sgyw==
-X-Received: by 2002:a05:6000:25c3:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4ec1a8836c8mr11888648f8f.2.1797634071701;
-        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
-Received: from [127.0.0.2] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm12879158f8f.56.2026.12.18.14.47.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-From: Julian Braha <julianbraha@gmail.com>
-Date: Fri, 18 Dec 2026 22:46:34 +0000
-Subject: [PATCH] kconfig: allow but ignore dependencies for transitional
- options
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797634113; x=1829170113;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
+  b=UNYFfVhzRX3hQyJZUOgv35h/05Sg/XmlFX4kYqh8i2qLlkKo0Bv3HcIg
+   vobJlRRfDeoQb6YGX/LQPIPZQ/rQ5XBZFoZ2NcpVLm5fqSjYG2CKxx5Vq
+   Rusfb38GNX0HRgpOjOO9nKso8J4AB7E5+/02+1XTBEzZxU5glt0uL22z8
+   HxGbFnp18WBu5WJELX+dh6I51JNP/QM1yMYqwp+/1w/Nb+uVniFjob4eV
+   00/fn58m7wcdvAWj1XEqlAUyUzNJxZimWqsHeZa6Bvq+uv7wl3EHBEet5
+   g46zckTQu84tWkQqyUpK4uMJ03+Ss2A0U6ZDD+6QDn81T2R7gp+GlB4As
+   A==;
+X-CSE-ConnectionGUID: gT5ccYgASjeuYT3ySOkd1Q==
+X-CSE-MsgGUID: uPm+C+5lRUG7eQNPhFdXrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6935604"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6935604"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:33 -0800
+X-CSE-ConnectionGUID: srL8fjycQCeOw5fo4jUOOQ==
+X-CSE-MsgGUID: C055C369RnuQCMs3PbweEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18176119"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:29 -0800
+Date: Sat, 19 Dec 2026 00:48:26 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: nanami@yosoro.hk
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Siratul Islam <siratul.islam@linux.dev>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
+Message-ID: <ayW4OmfHo2NAMdKc@ashevche-desk.local>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,309 +87,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-transitional_ignore_deps-v1-1-ff0056697757@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQqDMBBEryL73VATWtFepRRJdNRtJUo2FkG8e
- 2P9Gt4w8zYSBIbQI9so4MvCk0+gLxk1g/U9FLeJyeSm0EaXKgbrhWOa2bHm3k8BdYtZlLmjqNC
- VVX7TlO5zQMfrX/18nSyLe6OJh+9YOCtQLvma4ag+buGxvZ6hPNaoFi/RuhG07z/2cRw8qgAAA
- A==
-X-Change-ID: 20261218-transitional_ignore_deps-25e69ef89041
-To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, jani.nikula@intel.com, 
- kees@kernel.org, vegard.nossum@oracle.com, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10364;
- i=julianbraha@gmail.com; h=from:subject:message-id;
- bh=hPFwyFk5s9fXuMmEoQ4BG/J6pYI6DKG8xWZWnY2cJkg=;
- b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNmqO0SZHuk0z2/quvBI9eGk29rHPnQrbGAVnPIvf8Kcx
- dohlcKnOkpZGMS4GGTFFFl+rbJM/f3aQ1ywxtcZZg4rE8gQBi5OAZhI9HaGf5p6744Y/57Zp861
- a3GX50mHeTvnfu299O7S7OuPbpWcuX+N4a/QSidRR0PBWjPm+5XXjjpzLPgQlMPlf0lC+M9dYd9
- CHUYA
-X-Developer-Key: i=julianbraha@gmail.com; a=openpgp;
- fpr=DEF5E89D3A6C6B7C39450AA90664101D2FC252D1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-'transitional' options are intended not to be used with other properties,
-but rather to act as simple passthrough options. However, as reported by
-Jani, this has led 'transitional' to be unusable within if..endif block
-dependencies, thus making it entirely unusable in some subsystems, like
-DRM.
+On Fri, Dec 18, 2026 at 01:14:23PM +0800, NanamiKite via B4 Relay wrote:
+> 
+> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
+> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
+> with scale, shared 6DOF ODR configuration, and mount-matrix.
+> 
+> This initial submission covers I2C direct-mode reads and keeps both
+> sensors enabled while bound; hardware FIFO buffering and runtime PM are
+> left for follow-up patches.
 
-Allow 'transitional' options to have dependencies, but ignore them for
-everything other than submenu rendering, ensuring that subsequent options
-with the same dependency continue to render properly.
+...
 
-Warn for 'transitional' options with an explicit 'depends on', as this is
-most likely a mistake on the user's part.
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bitops.h>
 
-Update tests and docs, accordingly.
+> +#include <linux/bits.h>
 
-Reported-by: Jani Nikula <jani.nikula@intel.com>
-Closes: https://lore.kernel.org/linux-kbuild/782a2b14339bf1c3406375d8750d27af38175f5d@intel.com/
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
-Kconfig is complicated, so here's how this works:
+No need, it's guaranteed by bitops.h.
 
-To allow transitional options to have dependencies, we remove the existing
-dependency check in transitional_check_sanity(). Then, to ensure they are
-ignored i.e. to prevent recursive dependency false alarms, we clear the
-dependencies in conf_parse(), after submenu rendering used them in
-menu_finalize().
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/dev_printk.h>
+> +#include <linux/device/devres.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/i2c.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/time.h>
+> +#include <linux/types.h>
+> +#include <linux/units.h>
 
-To warn on an explicit 'depends on' used with 'transitional', we move the
-call to transitional_check_sanity() earlier (right before menu_finalize()),
-where dependencies get inherited from elsewhere (like 'menu' and
-'if..endif').
----
- Documentation/kbuild/kconfig-language.rst          |  1 +
- scripts/kconfig/parser.y                           | 32 ++++++++++++++--------
- scripts/kconfig/tests/auto_submenu/Kconfig         | 12 +++++++-
- scripts/kconfig/tests/err_transitional/Kconfig     |  2 +-
- scripts/kconfig/tests/err_transitional/__init__.py |  5 ++--
- .../kconfig/tests/err_transitional/expected_stderr |  4 +--
- scripts/kconfig/tests/transitional/Kconfig         | 30 +++++++++++++++++---
- scripts/kconfig/tests/transitional/__init__.py     |  2 ++
- scripts/kconfig/tests/transitional/expected_config |  1 +
- scripts/kconfig/tests/transitional/initial_config  |  1 +
- 10 files changed, 69 insertions(+), 21 deletions(-)
+...
 
-diff --git a/Documentation/kbuild/kconfig-language.rst b/Documentation/kbuild/kconfig-language.rst
-index 00402d43e0dc..dc84a613c183 100644
---- a/Documentation/kbuild/kconfig-language.rst
-+++ b/Documentation/kbuild/kconfig-language.rst
-@@ -265,6 +265,7 @@ applicable everywhere (see syntax).
-   - Is processed normally during configuration (values are read and used)
-   - Can be referenced in default expressions of other symbols
-   - Is not written to new .config files
-+  - Dependencies are possible for submenu rendering, but otherwise ignored
-   - Cannot have any other properties (it is a pass-through option)
- 
-   Example migration from OLD_NAME to NEW_NAME::
-diff --git a/scripts/kconfig/parser.y b/scripts/kconfig/parser.y
-index ecb18c213d83..074c7656a99d 100644
---- a/scripts/kconfig/parser.y
-+++ b/scripts/kconfig/parser.y
-@@ -504,14 +504,9 @@ static int transitional_check_sanity(const struct menu *menu)
- 	if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
- 		return 0;
- 
--	/* Check for depends and visible conditions. */
--	if ((menu->dep && !expr_is_yes(menu->dep)) ||
--	    (menu->visibility && !expr_is_yes(menu->visibility))) {
--		fprintf(stderr, "%s:%d: error: %s",
--			menu->filename, menu->lineno,
--			"transitional symbols can only have help sections\n");
--		return -1;
--	}
-+	if (menu->dep)
-+		menu_warn(menu, "dependencies will not affect transitional '%s'",
-+			  menu->sym->name);
- 
- 	/* Check for any property other than "help". */
- 	for (prop = menu->sym->prop; prop; prop = prop->next) {
-@@ -593,17 +588,32 @@ void conf_parse(const char *name)
- 		menu_add_prompt(P_MENU, "Main menu", NULL);
- 	}
- 
-+	menu_for_each_entry(menu) {
-+		if (transitional_check_sanity(menu))
-+			yynerrs++;
-+	}
-+
- 	yynerrs += menu_finalize();
- 
-+	/*
-+	 * The dependencies of transitional options have been necessary for
-+	 * proper submenu rendering of subsequent entries. Now clear them,
-+	 * because dependencies have no effect on transitional options.
-+	 */
-+	menu_for_each_entry(menu) {
-+		if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
-+			continue;
-+
-+		menu->dep = NULL;
-+		menu->sym->dir_dep.expr = NULL;
-+	}
-+
- 	menu_for_each_entry(menu) {
- 		struct menu *child;
- 
- 		if (menu->sym && sym_check_deps(menu->sym))
- 			yynerrs++;
- 
--		if (transitional_check_sanity(menu))
--			yynerrs++;
--
- 		if (menu->sym && sym_is_choice(menu->sym)) {
- 			menu_for_each_sub_entry(child, menu)
- 				if (child->sym && choice_check_sanity(child))
-diff --git a/scripts/kconfig/tests/auto_submenu/Kconfig b/scripts/kconfig/tests/auto_submenu/Kconfig
-index b20761edc2f4..f60af1ae18dd 100644
---- a/scripts/kconfig/tests/auto_submenu/Kconfig
-+++ b/scripts/kconfig/tests/auto_submenu/Kconfig
-@@ -18,9 +18,17 @@ config A0_0
- 	  Submenus are created recursively.
- 	  This should be a submenu of A0.
- 
-+if A
-+
-+config OLD_A
-+	bool
-+	transitional
-+	help
-+	  OLD_A should not be rendered in the submenu of A, but later entry A1
-+	  should be.
-+
- config A1
- 	bool "A1"
--	depends on A
- 	default y
- 	help
- 	  This should line up with A0.
-@@ -39,6 +47,8 @@ config A1_1
- 
- endchoice
- 
-+endif # A
-+
- config B
- 	bool "B"
- 	help
-diff --git a/scripts/kconfig/tests/err_transitional/Kconfig b/scripts/kconfig/tests/err_transitional/Kconfig
-index a75ed3b2fe5e..682828e37e0e 100644
---- a/scripts/kconfig/tests/err_transitional/Kconfig
-+++ b/scripts/kconfig/tests/err_transitional/Kconfig
-@@ -34,7 +34,7 @@ config BAD_DEPENDS
- 	transitional
- 	depends on OTHER_SYMBOL
- 	help
--	  This transitional symbol illegally has a depends.
-+	  Dependencies do nothing on transitional symbols.
- 
- config BAD_RANGE
- 	int
-diff --git a/scripts/kconfig/tests/err_transitional/__init__.py b/scripts/kconfig/tests/err_transitional/__init__.py
-index 7dffb5b0833f..3d7aae019870 100644
---- a/scripts/kconfig/tests/err_transitional/__init__.py
-+++ b/scripts/kconfig/tests/err_transitional/__init__.py
-@@ -2,8 +2,9 @@
- """
- Test that transitional symbols with invalid properties are rejected.
- 
--Transitional symbols can only have help sections. Any other properties
--(default, select, depends, etc.) should cause a parser error.
-+Transitional symbols should only have help sections. 'depends on' should
-+cause a warning. Any other properties (default, select, etc.) should cause
-+a parser error.
- """
- 
- def test(conf):
-diff --git a/scripts/kconfig/tests/err_transitional/expected_stderr b/scripts/kconfig/tests/err_transitional/expected_stderr
-index ba317850c043..dac29a1b3527 100644
---- a/scripts/kconfig/tests/err_transitional/expected_stderr
-+++ b/scripts/kconfig/tests/err_transitional/expected_stderr
-@@ -1,7 +1,7 @@
--Kconfig:46: warning: config symbol defined without type
- Kconfig:7: error: transitional symbols can only have help sections
- Kconfig:14: error: transitional symbols can only have help sections
- Kconfig:21: error: transitional symbols can only have help sections
- Kconfig:28: error: transitional symbols can only have help sections
--Kconfig:32: error: transitional symbols can only have help sections
-+Kconfig:32: warning: dependencies will not affect transitional 'BAD_DEPENDS'
- Kconfig:42: error: transitional symbols can only have help sections
-+Kconfig:46: warning: config symbol defined without type
-diff --git a/scripts/kconfig/tests/transitional/Kconfig b/scripts/kconfig/tests/transitional/Kconfig
-index faa4d396f828..ffd00d19bf6c 100644
---- a/scripts/kconfig/tests/transitional/Kconfig
-+++ b/scripts/kconfig/tests/transitional/Kconfig
-@@ -12,10 +12,6 @@ config NEW_BOOL
- 	bool "New bool option"
- 	default OLD_BOOL
- 
--config OLD_BOOL
--	bool
--	transitional
--
- config NEW_TRISTATE
- 	tristate "New tristate option"
- 	default OLD_TRISTATE
-@@ -130,3 +126,29 @@ config OLD_CONDITIONAL_DEFAULT
- 
- config REGULAR_OPTION
- 	bool "Regular option"
-+
-+# Test that transitional ignores dependencies
-+
-+config DISABLED
-+	bool
-+	default n
-+
-+if DISABLED
-+
-+config OLD_BOOL
-+	bool
-+	transitional
-+
-+endif
-+
-+config NEW_NOT_RECURSIVE
-+	bool "New option"
-+	default OLD_NOT_RECURSIVE
-+
-+if NEW_NOT_RECURSIVE
-+
-+config OLD_NOT_RECURSIVE
-+	bool
-+	transitional
-+
-+endif
-diff --git a/scripts/kconfig/tests/transitional/__init__.py b/scripts/kconfig/tests/transitional/__init__.py
-index b50ba2397548..26c0ccdb24f3 100644
---- a/scripts/kconfig/tests/transitional/__init__.py
-+++ b/scripts/kconfig/tests/transitional/__init__.py
-@@ -9,11 +9,13 @@ This tests that:
- - NEW_* options with defaults from transitional symbols are not prompted
- - All Kconfig types work correctly: bool, tristate, string, hex, int
- - User-set NEW values take precedence over conflicting OLD transitional values
-+- Dependencies are ignored
- """
- 
- def test(conf):
-     # Run olddefconfig to process the migration with the initial config
-     assert conf.olddefconfig(dot_config='initial_config') == 0
-+    assert not conf.stderr
- 
-     # Check that the configuration matches expected output
-     assert conf.config_contains('expected_config')
-diff --git a/scripts/kconfig/tests/transitional/expected_config b/scripts/kconfig/tests/transitional/expected_config
-index e01f5f070a26..a8676fbcb02b 100644
---- a/scripts/kconfig/tests/transitional/expected_config
-+++ b/scripts/kconfig/tests/transitional/expected_config
-@@ -13,3 +13,4 @@ CONFIG_NEW_INT_PRECEDENCE=100
- # CONFIG_DEPENDENCY_TEST is not set
- # CONFIG_NEW_CONDITIONAL_DEFAULT is not set
- # CONFIG_REGULAR_OPTION is not set
-+CONFIG_NEW_NOT_RECURSIVE=y
-diff --git a/scripts/kconfig/tests/transitional/initial_config b/scripts/kconfig/tests/transitional/initial_config
-index 68b7da672426..f9ffb6b7d543 100644
---- a/scripts/kconfig/tests/transitional/initial_config
-+++ b/scripts/kconfig/tests/transitional/initial_config
-@@ -18,3 +18,4 @@ CONFIG_OLD_INT_PRECEDENCE=200
- # CONFIG_OLD_DISABLED_UNSAVED is not set
- # CONFIG_DEPENDENCY_TEST is not set
- CONFIG_OLD_CONDITIONAL_DEFAULT=y
-+CONFIG_OLD_NOT_RECURSIVE=y
+> +#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
+> +					 QMI8658C_STATUS0_GDA)
 
----
-base-commit: fc3c7379797c51771f3a6f02cd4d275ea7c78bfc
-change-id: 20261218-transitional_ignore_deps-25e69ef89041
+Better to read and maintain when written as
 
-Best regards,
---  
-Julian Braha
+#define   QMI8658C_STATUS0_DATA_READY			\
+	  (QMI8658C_STATUS0_ADA | QMI8658C_STATUS0_GDA)
+
+Also you have a specific indentation, is it deliberate?
+
+...
+
+> +struct qmi8658c_data {
+> +	struct regmap *regmap;
+> +	struct iio_mount_matrix orientation;
+
+I hope we will have a series that adds this to IIO core be applied for the next
+cycle before any other driver.
+
+> +	/* Serialize CTRL2/CTRL3 updates, raw reads, and mutable state below */
+> +	struct mutex lock;
+> +	unsigned int accel_fs_idx;
+> +	unsigned int gyro_fs_idx;
+> +	unsigned int odr_idx;
+> +	bool ready;
+> +};
+
+...
+
+> +static const struct regmap_config qmi8658c_regmap_config = {
+> +	.reg_bits = 8,
+> +	.val_bits = 8,
+> +	.max_register = QMI8658C_REG_RESET,
+> +	.rd_table = &qmi8658c_rd_table,
+> +	.wr_table = &qmi8658c_wr_table,
+> +	.precious_table = &qmi8658c_precious_table,
+
+No cache? Why?
+
+> +};
+
+...
+
+> +static int qmi8658c_read_raw_val(struct qmi8658c_data *data,
+> +				 const struct iio_chan_spec *chan, int *val)
+> +{
+> +	struct regmap *map = data->regmap;
+> +	__le16 raw;
+> +	int ret;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	if (!data->ready) {
+> +		unsigned int seen = 0, status;
+> +
+> +		/*
+> +		 * Wait once for both sensors to produce their first sample
+> +		 * after probe. Accumulate observed bits across polls because
+> +		 * reading STATUS0 was observed on tested silicon to clear
+> +		 * asserted bits (unspecified in Table 24).
+> +		 */
+> +		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
+> +					       status,
+
+> +					       ((seen |= status) &
+> +						QMI8658C_STATUS0_DATA_READY) ==
+> +					       QMI8658C_STATUS0_DATA_READY,
+
+This is hard to read. Better
+
+> +					       QMI8658C_READY_POLL_US,
+> +					       QMI8658C_READY_TIMEOUT_US);
+
+	unsigned int mask = QMI8658C_STATUS0_DATA_READY;
+	...
+		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
+				status, ((seen |= status) & mask) == mask,
+				QMI8658C_READY_POLL_US, QMI8658C_READY_TIMEOUT_US);
+
+> +		if (ret)
+> +			return ret;
+> +
+> +		data->ready = true;
+> +	}
+> +
+> +	ret = regmap_bulk_read(map, chan->address, &raw, sizeof(raw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	*val = sign_extend32(le16_to_cpu(raw), 15);
+> +
+> +	return IIO_VAL_INT;
+> +}
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
