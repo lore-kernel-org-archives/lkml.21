@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573395;
-	b=4EBHQYVImUHn2wEyF33OW8zQeqRMc5RLbmsyPl9yEfmNv7ORC2rtQJdSEL562pkE7BAG
-	 Dhg5CfMNlSa4Je1rNaUGbZEmAqXYrVALQKQtVLEWnV9aQU/weVwP8O/+RZmqVXu5ZEA3f
-	 OuUbA+Ark2KKpOtl9Mem+xLv5nqWTPv6/qAVb8f4AiTLi9aNa5Cg7971f/O71V9bLtKpe
-	 eeXvw31+yywST8ryER0+neaIvPzRycUxx5opOXnKWXbCtFtjN8+UX9djoqhVZ6KL2bm9D
-	 PBcDdFVYYM2SbKNDb33ozK2LC95/7LeKLpjiWWwpKF8HeB08NNJj+XzYllo+hGrY04g==
+	t=1797573452;
+	b=anAcH2XqLxLn+wv2b9MFiiVwgyH3pX/xwQnyM5Cyjvmi/l9dn7AMBglqutC4iVklFutG
+	 6OuCAnTK2VkxQnuAbUdgQ0riHtlNuLQodqMkKfbfM/9iwrca2JRvV5u/YTXdkNVo+MVuL
+	 DS5tjnZ7ZIAJ+YMWLlUQ/zMfe7lPVlUm/n1OMdDHVtLGFWIW7O1aR9KdjkJhfh8IN5T7Q
+	 RCV0EcyoHUytqe2PVTJ29Pbul2vRfH2t/d85Geh6HggG2XxHv7iWEbWhPsMiy158UdDrR
+	 +zBq7Qq7RdLhkUy9wj7aFW5zr+n+qYIeDEfB8tPLZY6e6B3WVVT8+vzZwct60mlRVzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573395;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=9cxGlgkU/KIFKiRsF4No5f43bUHoN1VqCAvSe7R64R4=;
-	b=ops0TPaUcV/enJNVUul2qfvLmcT55Rlg+R7io1M6bnwVhcuUm2u7/9pT3HlyC9VqtEDY
-	 v27NHs5HXG91fFHkXfm5DWlU4Q6c9OOWc4/EajwMooGZr1wKqp3Rp46OhQZH2Wvu1BocO
-	 qOcMARU5+/DDMPEiO2HBCcyL9QL/gs7vTQFvm5nqFmdWXxI9WeQy8UqO12xpUFSZPnRa9
-	 Nr3LBveI61bH36dRos35IylvaPMvxzHG56t+mJC+Dj6V3MQLeqe/3V/XqTBj83C7nAWTL
-	 CFTBNS0+HrCScXMmQ+FjvKD4CUydIQ91wuOlS8o16NVe4PjcU1O6dhK0Z9uohpvC/AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+	b=nR4vcUpTgUhDkOyMegEzOS8G9EwWpDEIfWOy25HLOYjYvlx6V8XQcVS5e8JTsC+H0+I+
+	 5ITxdQoKLonQDV8yQu8vUYCxp5+yjhILDxfyXvlcqDzG31e0flh0J3wrvKKCM+IGSVWOF
+	 VpA3+pdruvcyaHzx2+08i9cBoLiZGLtqGD1WKMWDttKLbbQBZ4qdpr0VYvv/vZ7l19t8C
+	 cAkbDvSCVMtXEinIQyWQ7bl+mETfJAnHV3gmk4hXlkOT74tRFDniH7UKRZlEzfY1Qbwxm
+	 0WN47DJbQzPzywg+Bi1QrBjDi2bGEvorCbmZhlTLN9KSetguVTnfgb2OzKhs1Trh1/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="Kd/D2Gzx";
-	arc=none smtp.remote-ip=203.205.221.173
-Received: from out203-205-221-173.mail.qq.com (unknown [203.205.221.173])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq21gOQR;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83043606A31D;
-	Fri, 18 Dec 2026 05:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83043606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4E4606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4E4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Kd/D2Gzx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797573385; bh=9cxGlgkU/KIFKiRsF4No5f43bUHoN1VqCAvSe7R64R4=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=Kd/D2GzxrFQEt1on54tx9ki9aG/F3iOJ5FeSvx6SvG/nrfZq2/L6HT6RVl28iydnr
-	 3K2Prad7IiJDPhAUqUhG84hVaeeudKVQWZMskQL2SQ/Cc43rEskN45JVYbaxsSQ8bn
-	 cIJBYw7IIQZT2uA7b3G6rKN8w02SObP1Ym0ZjX5g=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-XMAILINFO: N8i9SvusUD3bORQ/9LYpqLT9pTfJQOLZ6m62CIOXvI3G+Pj+Qch1jNulEglnW7
-	 6uaSbhoDW1KbknJR42lZFGaW0y/XdCdx5u3B0J/72GqBlZ+uX5iCfr3b9//FTbvBkmSvNpnEaHAJz
-	 ThIWU9fNKYGsjq8iZTTtu5VgmfJIVJkiZh3JjjHIBCsHV+oH6jBYFsLmY4HfRro9qSdc1yGpFYcIP
-	 AYyIEmhpSDfktsPoTB61S20cGp9gX8UKThOmJ4ZHATU+Dr0lJN3gXEDEYwO2w+GWeG389nAq2YdU+
-	 0y9jbkoWIBsfr4BMcvaKhLTRM9heTdp04sKX+PawV5b4K7Q1uB7bSCpa1VW8Xsc8gJBNXej9ERaUV
-	 mRwXJm8Guv2bLJ8PmMqDjCZg/TJKKplU07Mx4qmEloF3y+Ckas71PH/JKbsl6lpNZzGby1ZPbAx5U
-	 mytbPXp8EqQGkjsf+FeG2fNuJsHmoiJM+bs9FtOqNnRMdXb8Bro+Zxf3OR1/fpXVC8/mQW3OUi2V0
-	 oaMavPIS5lhQBPD87I3UROP55QU8afvm2YMKtvwb4rm84r4at8u4XuIbHtc0gLuingZy1hjIVZQzh
-	 XSpJHV8X46DhyID0ptwBYwVOlSFni0GS3oi+evQ03boL6pvNvl27GHepMhKFNO7Pyysx4Dq8DX6yS
-	 87/tUBVOnM5Z+YacZLGbzX96Y87LHeKMxH/TBE4nOlFF/8xOdoz0GrrfR1pD7aWruXfU/ezubIArn
-	 a1xauUZ3dquomjKzciQvuz9yMKbNkhr+0PaKbw4g6mIE7MeF30Fct4bZmKhNkAjnpRDqU7w2/jUYi
-	 oajsBFzRG8aEzQVSeGT0H4vtu4oHC/ajsy6fYz+iJXR39fIQlWtVpE3CFC7Q9zySwapz0jdpUy3Nk
-	 qfhM/bMtaD3kHW99r5TuLg7O98w0/+YrmtnFfG5yp/W0dFTPJnxKMAIoHnr2z7l3vrLlNwF7gl4ta
-	 8HtyDRcoe86g6vOJxkukziUevJ34mcJFphsB5Wuy/v6oghiqKS/yyiQEVEvGlX3jlL+iZqEb9RHvP
-	 jnzLqErcRbQMYWe7QysTJ/YSteFUO2P8aJJD13dmmPmeEWhhKRBdxXgBTQ9jiPwONntzzHGMX3v/J
-	 RR1H6oKw9Ls0bw==
-From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
-To: "=?utf-8?B?bmV0ZGV2LWJvdCtzYXNoaWtv?=" <netdev-bot+sashiko@kernel.org>
-Cc: "=?utf-8?B?bWts?=" <mkl@pengutronix.de>, "=?utf-8?B?a2VybmVs?=" <kernel@pengutronix.de>, "=?utf-8?B?bWFpbGhvbA==?=" <mailhol@kernel.org>, "=?utf-8?B?aGVpa28=?=" <heiko@sntech.de>, "=?utf-8?B?c29ja2V0Y2Fu?=" <socketcan@hartkopp.net>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?aG9ybXM=?=" <horms@kernel.org>, "=?utf-8?B?Y29yYmV0?=" <corbet@lwn.net>, "=?utf-8?B?c2toYW4=?=" <skhan@linuxfoundation.org>, "=?utf-8?B?cmR1bmxhcA==?=" <rdunlap@infradead.org>, "=?utf-8?B?d2c=?=" <wg@grandegger.com>, "=?utf-8?B?bGludXgtY2Fu?=" <linux-can@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
-	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bGludXgtZG9j?=" <linux-doc@vger.kernel.org>
-Subject: Re: [PATCH RESEND net v10 08/10] can: rockchip_canfd: retry the outstanding TX buffer
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq21gOQR
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1671764c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797573451; x=1798178251; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+        b=eq21gOQRDr5hELBPGYTbMTgKauJ9O7jpAML7J+wsXPfcyLfP73cxuW7kA/valrkdCt
+         BAkTR4uScbZu+pjGKHYpGcrhkXzRUixqku9XVzczXx2OZcbrzfxN8SjKSfvLRl59ABa/
+         V/iOM+jEWusLam9b8jrJ1DC/FixGPsfg2FDpo/b8Nrl1YSfPEk8p+cYbYEcHbCLVkPYW
+         DWfVjn/FNCfW9fJKU2KqipWhuD6axNI9N5Rx21u4LYxq/uUU0sUfXsnldxu+7FnsasxX
+         QTwzmQCyo+8AMQPWhZxTdEtxVeeqRfcIkIETu2CL2bjDyXG0XxCdpdO/mNDWre+ZlUiz
+         ZD8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797573451; x=1798178251;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+        b=o/L9FEfKMsWIkrd5LCHOIgwWjTnsoMxzmVkcMlw9rSbIuCKDLHxy76xYEVljoOOxPu
+         OQTiolZQ8nx/9iHtnldK9WM3rMMl9PbDi8F5JICLTdz7faf/HqfddvLFnkOZhApl05N6
+         vYDFIIJkgeEKUHeHNQ3dGntt1NS1oDp+e/cHGj+Vn9yM5X5DhwUw/XbZ0XXK2u10pXeQ
+         TzlD8w/hhY9KbaeJF0uFu8aXSnPFcrjmqbku1L3DgcjSJ4HAkqzpRpvn8mPFOveHr+vv
+         Cv8cN6BJ/4IpOm6KQ1H1M5R9Y/hMvGzjr7Abg2eCXqjyl/+obC9AE0AN0NZYd+nL6fXq
+         Htzw==
+X-Forwarded-Encrypted: i=1; AL+hErE/dZp8IdlCNdVY0dEGML3PimZixiVFMrtH0Nm0dubMnS7+NWgbRmsqgAAFlIcX8nAS2XCKRTGq+zH0W3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7ABGNONohUhgk3K+WHwFMZST6nkVdQs11+IAZKLnBMAjZqFOP
+	24OdGazG0mWz2jnq+0imuMWWxpY5exbIrLrXd3rm7ThX0Bo6tGdZh9LU
+X-Gm-Gg: AZFdTZdgTSAXoGITZpKtjanesiLE2Ac+eA9WpW3BYQk74l9jNQgdJefJr5J9Z7jkhJX
+	BFgI6gF3P1kwl03yLsYOIMRsBB/10zPwIcZVRcbCk/TkTI+prOD1n/v+fx1nxSkxZlE7S5yWPhO
+	d8cfBr17xT60bJmfKee3loqWDAQNKCOp54ILOGBSfijqVMT5DZ0Gr2Y30W2uwXMAcCh6fydlkLU
+	TxRkHNO8bk1yvUNWR2H2mWq1wxbWZN7reGWgGq7GLIZwpNp0jAfgzWEMcdT8VO5eKfehhOEZ752
+	+jIBOjFPi37KhypxvR2uQkZxCt+Wx5Ym2hvqqBxcrdjquxnXELf0edMWJ3///rznpwkRc63jl9a
+	jC6fMWdKkzcZqdNZgcdb6VQWagcLbZmdUegpdpFQfy9ahvNZNIBbnlZvVsebcEUQ9q6wiidLy/2
+	Wc6bdGoxYPWHaQ2JvLwcb/+VtBpVR/DA7GaKklrKmL77GoNZ7oRDDx0yv6Apx6NEk+DBFMJi/ny
+	JBlLkp4OHFetmfaBYGMvUDn612m47ZGk9afSpmtxRD4fJMiBTfE9zP1mTpFFVGVoQiKPAkJsu0W
+	aPPY5+caughznLLvNVgmnuxD+pn+IcJXfn3xwbex8uf3g3uHTJViJhMs8vk=
+X-Received: by 2002:a05:7300:d4c3:b0:389:a992:beeb with SMTP id 5a478bee46e88-38a725c2023mr5560746eec.14.1797573450956;
+        Thu, 17 Dec 2026 21:57:30 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm16516745eec.3.2026.12.17.21.57.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 21:57:30 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] wifi: cw1200: avoid sleeping cancel_work_sync() under bss_loss_lock
+Date: Fri, 18 Dec 2026 13:57:23 +0800
+Message-Id: <20261218055723.49611-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,53 +96,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Fri, 18 Dec 2026 13:56:23 +0800
-X-Priority: 3
-Message-ID: <tencent_042D3423327C098423DC014E881B7E004D08@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
-	<179753141219.3144.5327008314506793874@kernel.org>
-In-Reply-To: <179753141219.3144.5327008314506793874@kernel.org>
-X-QQ-mid: xmsezb41-0t1797573383tneig37e1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-SGksCgo+IFtTZXZlcml0eTogTWVkaXVtXQo+IENhbiBhIG1hbnVhbCByZXN0YXJ0IHJhY2Ug
-d2l0aCBya2NhbmZkX2NoaXBfc3RvcCgpIGFuZCBjYW5fYnVzX29mZigpIGhlcmU/CgpZZXMu
-IFRoZSBvcmlnaW5hbCBkcml2ZXIgYWxzbyBwdWJsaXNoZWQgQ0FOX1NUQVRFX0JVU19PRkYg
-YmVmb3JlCnJlc2V0dGluZyB0aGUgY29udHJvbGxlciBhbmQgZHJvcHBpbmcgY2Fycmllci4g
-QSBjb25jdXJyZW50IG1hbnVhbApyZXN0YXJ0IGNvdWxkIGlzc3VlIGEgc2Vjb25kIHJlc2V0
-IHdoaWxlIHRoZSBmaXJzdCB3YXMgaW4gcHJvZ3Jlc3MuCgo+IE9uIHJrMzU2OCBhbmQgcmsz
-NTg4LCBwcml2LT5yZXNldCBhc3NlcnRzIGJvdGggdGhlIGNvcmUgYW5kIEFQQiByZXNldHMK
-PiAoU1JTVF9DQU54IGFuZCBTUlNUX1BfQ0FOeCkgZm9yIDIgbWljcm9zZWNvbmRzLiBCZWNh
-dXNlIHJrY2FuZmRfc2V0X21vZGUoKQo+IGFjY2Vzc2VzIFJLQ0FORkRfUkVHX0lOVF9NQVNL
-IGJlZm9yZSBzeW5jaHJvbml6ZV9pcnEoKSwgTU1JTyBjYW4gaGl0IHRoZQo+IGNvbnRyb2xs
-ZXIgaW4gQVBCIHJlc2V0LCByaXNraW5nIGJ1cyBzdGFsbHMgb3IgU0Vycm9yL1NMVkVSUiBh
-Ym9ydHMuCgpUaGUgbmV3IElOVF9NQVNLIHdyaXRlIGFuZCByZWFkYmFjayBjYW4gb3Zlcmxh
-cCBBUEIgcmVzZXQuIEZvcgphbiBpZGVhIG9mIHRoZSB0aW1pbmcsIHRoZSBSSzM1ODggdHJh
-Y2VzIGZyb20gdjkgc2hvdyAxNC0xNiB1cwpvbiBub24tUlQgYW5kIDIxLTI0IHVzIG9uIFBS
-RUVNUFRfUlQgb3ZlciB0ZW4gbWFudWFsIHJlY292ZXJ5CnJ1bnMgZWFjaC4gSSBtZWFzdXJl
-ZCBmcm9tIGVudHJ5IHRvIHJrY2FuZmRfdGltZXN0YW1wX3N0b3AoKSwKanVzdCBhZnRlciBC
-VVNfT0ZGIHdhcyBwdWJsaXNoZWQsIHRvIHRoZSB0cmFjZXBvaW50IGFmdGVyIHRoZQptYXNr
-IHJlYWRiYWNrLiBUaGlzIGluY2x1ZGVzIHRyYWNpbmcgb3ZlcmhlYWQuIFRoZSB3aW5kb3cg
-Zm9yCk1NSU8gZHVyaW5nIEFQQiByZXNldCBpcyBzaG9ydGVyLgoKVGhlIGRyaXZlciBxdWV1
-ZXMgQ0FOX0VSUl9CVVNPRkYgYWZ0ZXIgcmVzZXQsIHNvIGEgbWFudWFsIHJlc3RhcnQKaW4g
-cmVzcG9uc2UgdG8gdGhhdCBmcmFtZSBjYW5ub3QgaGl0IHRoaXMgd2luZG93LiBBdXRvbWF0
-aWMgcmVzdGFydAppcyBhbHNvIHNjaGVkdWxlZCBhZnRlciByZXNldC4gSXQgd291bGQgdGFr
-ZSBhbiBpbmRlcGVuZGVudCBtYW51YWwKcmVxdWVzdCB3aXRoIHJlc3RhcnRfbXMgc2V0IHRv
-IHplcm8gdG8gcmFjZSB0aGUgaGFuZGxlci4gSSBleHBlY3QKdGhhdCB0byBiZSB2ZXJ5IHVu
-bGlrZWx5IGluIG5vcm1hbCB1c2UuCgo+IENhbGxpbmcgcmtjYW5mZF9jaGlwX3N0b3AoKSBh
-bmQgY2FuX2J1c19vZmYoKSBiZWZvcmUgcHVibGlzaGluZwo+IENBTl9TVEFURV9CVVNfT0ZG
-IHZpYSBjYW5fY2hhbmdlX3N0YXRlKCkgd291bGQgYXZvaWQgYm90aCB0aGUgcmVzZXQgcmFj
-ZQo+IGFuZCB0aGUgY2Fycmllci1PSyB3YXJuaW5nLgoKcmtjYW5mZF9jaGlwX3N0b3AoKSBp
-dHNlbGYgc2V0cyB0aGUgc3RhdGUgYmVmb3JlIHJlc2V0LiBNb3ZpbmcgaXQKZWFybGllciB3
-b3VsZCBzdGlsbCBleHBvc2UgQlVTX09GRiBhbmQgd291bGQgY2F1c2UgY2FuX2NoYW5nZV9z
-dGF0ZSgpCnRvIHNraXAgdGhlIHN0YXRpc3RpY3MgdXBkYXRlIGFuZCB0aGUgQ0FOX0VSUl9C
-VVNPRkYgZmxhZy4KCkdpdmVuIHRoZSB0aW1pbmcgcmVxdWlyZWQgYW5kIHRoZSBwcmUtZXhp
-c3RpbmcgcmFjZSwgSSBkb24ndCBwbGFuCnRvIGNoYW5nZSB0aGUgYnVzLW9mZiBzZXF1ZW5j
-ZSBpbiB0aGlzIHNlcmllcy4KCkJlc3QgcmVnYXJkcywKQ3VuaGFvIEx1
+__cw1200_cqm_bssloss_sm() is always called under
+spin_lock(&priv->bss_loss_lock) (via cw1200_cqm_bssloss_sm() and
+cw1200_tx_confirm_cb()). Calling cancel_work_sync(&priv->bss_params_work)
+and cancel_delayed_work_sync(&priv->bss_loss_work) while holding a
+spinlock sleeps in atomic context:
+
+  BUG: sleeping function called from invalid context at kernel/workqueue.c:4766
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 104, name: busybox
+  preempt_count: 1, expected: 0
+  ...
+   #2: (&priv->bss_loss_lock){+.+.}-{3:3}, at: cw1200_stop+0xa8/0x260 [cw1200_core]
+  Call Trace:
+   <TASK>
+   __might_resched+0x13f/0x250
+   cancel_work_sync+0x53/0x80
+   __cw1200_cqm_bssloss_sm+0x30/0x150 [cw1200_core]
+   cw1200_stop+0xb6/0x260 [cw1200_core]
+   drv_stop+0x6c/0x1f0 [mac80211]
+
+In addition, callers such as cw1200_do_unjoin() and
+cw1200_bss_info_changed() hold priv->conf_mutex while calling
+cw1200_cqm_bssloss_sm(), whereas cw1200_bss_params_work() acquires
+priv->conf_mutex, creating an AB-BA workqueue deadlock when
+bss_params_work is active.
+
+Use the non-blocking cancel_work() and cancel_delayed_work() helpers
+inside __cw1200_cqm_bssloss_sm(). Interface stop already drains
+priv->workqueue via flush_workqueue() in cw1200_stop(), and device
+teardown drains it via destroy_workqueue() in cw1200_unregister_common().
+
+Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ drivers/net/wireless/st/cw1200/sta.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/st/cw1200/sta.c b/drivers/net/wireless/st/cw1200/sta.c
+index 111111111111..222222222222 100644
+--- a/drivers/net/wireless/st/cw1200/sta.c
++++ b/drivers/net/wireless/st/cw1200/sta.c
+@@ -151,7 +151,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 	int tx = 0;
+ 
+ 	priv->delayed_link_loss = 0;
+-	cancel_work_sync(&priv->bss_params_work);
++	cancel_work(&priv->bss_params_work);
+ 
+ 	pr_debug("[STA] CQM BSSLOSS_SM: state: %d init %d good %d bad: %d txlock: %d uj: %d\n",
+ 		 priv->bss_loss_state,
+@@ -173,7 +173,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 		if (!priv->vif->p2p && !atomic_read(&priv->tx_lock))
+ 			tx = 1;
+ 	} else if (good) {
+-		cancel_delayed_work_sync(&priv->bss_loss_work);
++		cancel_delayed_work(&priv->bss_loss_work);
+ 		priv->bss_loss_state = 0;
+ 		queue_work(priv->workqueue, &priv->bss_params_work);
+ 	} else if (bad) {
+@@ -181,7 +181,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 		if (priv->bss_loss_state < 3)
+ 			tx = 1;
+ 	} else {
+-		cancel_delayed_work_sync(&priv->bss_loss_work);
++		cancel_delayed_work(&priv->bss_loss_work);
+ 		priv->bss_loss_state = 0;
+ 	}
+ 
+-- 
+2.34.1
 
