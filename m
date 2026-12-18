@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797617466;
-	b=maS9MVzJMNPN8k7jrkF2OAu6Sc7zhowPSpF/d3wJNrOcIUyFckRtIUDAOD5HNU2QGyBx
-	 ZPneodgXbAne4hY7cTvTdSQvuE8yXFeO+DGv2tKVnYNHNDhOj9MO96thkcLWdO0Z094YD
-	 WQ7/txZlVRJ7R1YeQqPe9kMtZhkwNEQdO/MzmSL85sWqGIdN7Zg3+GZt2ZxxWOI/T8VPL
-	 iz3e7e25sXyE4M//i1Fsw7wPTHYE8u0Tzb+txFDG17T4yaGjLHpW5WHnaBJ1lzCgojG47
-	 hR2yzcJ7Z/FuyIaa0t8qnTVVqplLnvTfb1z/5iIx6rytQcnAiE7QA9of9SQ2tWOH9CQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797617507;
+	b=FnE9leuk9dkOK1Z6dpWvM7d13lrm6pDDE/O5iM+I+lKxFjy+h5vbUTtlGmHPoC4DwMy6
+	 kI72ZX41KEwOAcef9DEwSrV2lfVQWztgvFMMygQ7TUF/9sZE62Es8eRRJN1qUAA5XNyRL
+	 +BneJ/6MCw7buyVZh7HjBJSUdJJoIgBEJNCSZJ3g10bALfZBbsNkP26nWrnEVmVWRQ9yr
+	 Pvny6r47t39m95ToqL036xfzbBqatR/PTf2WFrqJJqV6ky4oJXi15jzWmFU1u1qJjFEfS
+	 Njc1FK77v3f+tRRBCFKMgMx6N0RDmnH0ISj/SHZ9wPDUnLOQvoQ9QxB1n/DnfsrLVcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-	b=DUHnR2wztkxc3xrLux0UbeIPl7XbHXqryRdIrxeU1942qlH+5uQN2V3k7g7y9NO3PFRB
-	 VQA0I93nXWeRFoUdfMZF2peXcUMj0zM8yir854/4/5FPexNHTfE3V0g9kHK6/DT4AcuVZ
-	 WfKylzUQIYyIUK7VGAx5kbBdH4COzGPsMMvee2K95c9hYXE+APpex/ISe5nA4vryLJK04
-	 J5sn5tW3Ee7eno8APju/0uqDRp3j3GsQrlwWVSkJb/iDwWYnfdTMjaKHPuFEK8fAK0inL
-	 x2TRIFx0Q+UD4s8/5qzmC7o60BgZcXbXppoowl+dVBhzB74tnvc9f2Pmtl6KC9H+1aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617507;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+	b=1te2Ma6TySSBS6wnHg9nyNxNkrdLTPisrf3TbA7BsCfALBfgR1vUJyYSt841d94o4kSh
+	 NiSFb7RYx/MTWl1gxivLQVJsZyJVUXEfJP+RTcn+vwYMJLgC/VfjAOggaATWKXXYY/FWR
+	 c5JLDVAiwfL1BPQJcgArE9yIABYYg3/bPxig4eGeUVpfyDPAGnS9HM25Rz0nL/K8RDTTS
+	 AihOAHjqNFy/b9cqVevSTEBx5rqeEvrqv7Tg7a/XI4TcnuAWCda86TFQx/Ew8snI6xJON
+	 vGITwEybPbOmJWbhzKYd60ELJQxeYQTnFGpTzgv0+vuvD0MUiWIGAO0N0Xx/n0Oz1SQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a54mOCL4;
-	arc=fail smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OppRS0H4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.60
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011060.outbound.protection.outlook.com [52.101.57.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A23F6606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A23F6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50072606A32D;
+	Fri, 18 Dec 2026 18:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50072606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a54mOCL4
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so1946081e87.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797617464; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Wbx4v6s4j4P9XyHVGKbhMaeOTmnIqAFOynhojmahWCKEijI3nixr9dlnPjAg62CLuJ
-         sD01ti97ZMp2Ddl9poemjukESWuAUSARvwbdD1+wSFpQJ5aZtHK0ls35LpB0qXcRMtW4
-         RXOHvBzU61XT+wyvb5uIfKo+c4AMvKPfMM1qtxUo4E3aBR3TEe+w/C0d2DgJb6ahkavW
-         neOvdrownm9xbcBlyt40blFEv7XBaNmgTN53u8IKXd1JlJ7z5vrRP3v0HB84ZTHDBSVR
-         XfM88RpbfQRh1cmYLAJAmCEdMF0dcxgpEGa3W9FLEmVOs+IaxTPsMPdmZMvUCscsAG0C
-         H84w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        fh=7QJVcipaxw85s05FyKkQlr2+p+PZ+WRbYib3bmI+B6s=;
-        b=D0rGpxcU1TC4cUPheVYqf3sszVygO8R/q49qOY0JYxKaIM1LbYAmtUOrYwtNsYvBcm
-         P4zBvHnxUuWrOVuv01BKbZQVUH2c9ukAQOlSGCAeHyQHDqqWrnVyf0CuIn6LAGSikpnR
-         uqne2Rf75BENJtMOcA8dfLc/G3vfnRchMSA9wDHGBjUQfpoR8qvDdoaiTG3mxRGFYMSh
-         4xRSKsEbPS0iwkjjvhQ4GqRxK7YLra+1Afg+2KXnMrXb8fcQOflRT5tNGqfkgQ3aUz+U
-         mdMCi26tKwP+O89LVcxvDv0Mzu5o4A/BNgwApIBYUAl5D4qmwuSm2IquY4hhGBh/M07W
-         JZDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797617464; x=1798222264; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=a54mOCL40CMb7juMpuxsH0jbf+p7rnuE0D/bqJIfo/WfCHmAoH9SHyqopPaTtJVfrJ
-         /MoVS+R25O4ZKX0tRF01Q84Xd5Lr486mQB260MOjsybZ/k2SBAyAc2DoOzyFxLSaVdTw
-         QWYFpSMF/K9tAJOIp+GvYoI5P2TZmmrqAmRsCnUPyg7BGwFyVQOH3+tjMBvNoeed0eg8
-         +kyj1vrt7wZuaPw6yRTH6kR9lM9C+j+Jqdk9Hsdpactloi8ZxtNRsLUl4QphgoSUzgJK
-         BmYXnRT+LxYPuXr2/WmI+ShYvlXqjaqoOmdOgJIlg3Rug8QoVe3vDucyNaOZves5R2oB
-         UnNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617464; x=1798222264;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UTDnO3gv8rv28Dk9/ONpNla58RErFl7SArji756p8eA=;
-        b=kNN78LK1ecbvNm3zuu3CWiGxYlgwsju1e/JDGdRXzCM3hRrYdKJicSDQ5GaBaZNA5Q
-         Kh8c08CvrrUz0dO9ikqdr0i21OtZq6aEjxrmjEkyfedkJWoWLSA8wZFLIYT6ELgkmkWw
-         2bq3j8sotMt1CtbCOZ5UWQNB0BAyHQRkOPY9n0xw/jO2/hCwVOEWxhmvqtHAsyqgL+Ft
-         9oDMJ9Rh4sOwTtVLjB1iTaxEt0LlPKwLt+Shx0qsmAHUoL76HMUSS7L1W9jojH5HE1bT
-         RY2m1FDGQR9i0A4aXmkVw7OuCHkJf7wdlyxOqI5HIJQmoWjcVSaQf4lCE9AxBGhqxY6M
-         zo9w==
-X-Forwarded-Encrypted: i=1; AL+hErHtgAuJgBi2c9d44i5txigPwa5cEkuMJ9prNOWNj4BqOyaSTU3p96aCK7mEgYiA2agNekR6fe6EWvhoDDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjsuU6XkiB5tEFHJNUvK2IF9WUT55mcUD73mmhwEh/vJSyvlpj
-	QRm4+UHf7GZ30v210kWxfz2qC5ntn17J/c/W5g7616JjZRkc3dBK3h+hJNrPt0ep4CCsA3Ndp7T
-	XNmZtqN3YgKkeb1UHTQdSJWmnb54ujbO0Vsvc5Yxp
-X-Gm-Gg: AZFdTZdexWPFh9okiP6IfNsYJu4wQsmORe92VtIQz3OnfpLf5oYh2fpJCgf3VzgTZy/
-	ckqfbUQWbASWhm7g35Q7UCVq39X7638lvF4nVD4cfCAsJeeBKRvkdDF8Z7P5ahVyX8dweAaGLan
-	j42xL9bwgj1Ej0DoJk6LQ857fxeLHpIatfvarEesgQaJCqxZc+MdooWOCDbBOqK7ndgkPuEwztd
-	mEZZusDQ4joXtY5denUIz/Fi0OfspuWqHKH8YfRDl9yHVMo+bszz4MOJ/kVjvvEWG9afIjujZBN
-	bxz7Y/RojEg9A3GHWeflfNocZlSJudJRVFS6Jcx1UOduSlC7R9/ogegfMC6lLH83mFp8JQLk9Wc
-	6PlK90yzcCvuRxuhAhYGmpIwErjlytOiN2cKGKo85osfRxaE1VDtiTyAY
-X-Received: by 2002:a05:6512:65dc:20b0:5c3:b41c:dbdc with SMTP id
- 2adb3069b0e04-5c55aef5cd6mr1405640e87.17.1797617463787; Fri, 18 Dec 2026
- 10:11:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OppRS0H4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mIFWDFGM1jDL+v0GLB4h5QOOucUX0NSm2lTpZD3SAmB4lf1V4HUuQffM/qZrU9I0iLcgCEkRHkXR3ZSqJsn9HbQvt6ij09WddCdX62ar4UPQkxgq+e/fhH8lxkKcDQWIN0SwQXKc2fDnaLQGFn7gx/NcmR3qqSQGD3Fxq2gWC+HcINVTLNcWG7PVkOfRqVg3VH/TmmbfsIdpPbjo1QTMNDxmgRIECRyBsioGeAVxc2x/DdhLflx2VSmjfl3rjyKW6xLZu3wuYfrQkhboiRLnEFrSE7HHB4hzaEpZytJxEMTwVfgs9VhLE6RW4cHPtkPqWmx8ZB2nCKZHlRy4p7CYvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+ b=I7ilG4rSv2T7yPrXX5OypWP299syCPkB9Tu5c7dkuU1JJ4fSG/DJglrC/vHULq3MqkqqxFHGLlf6SMBWhQoNMH4555GgjeXTA/exMwzAdh4E0NYo67L2cYmGmLS3fB1A7r3h0nu6mu1ZU7B2OqX7Eidawpjp2J/FIIQyKaL/zqxdSEDsCBgvKQSmk2xyigNIIbNCPDqPXLBO4ePUpatZyFTj38qbfawSoTJW9Dwmzjs3J0pw2MsaWaNH+7YuYg3g/k/IyRc6ifuolLociq+0VcQwyw7aRkP514DCykB+jCJlkCYd1MtuuaLy+/07Xo/06hE2bguBNELesc/u9kupHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+ b=OppRS0H4wY9/FFnmaASYza9lgTvW8y7UXYYXa9sidG6FmK8C5h0JY/RrnpBVsyN61UBz0mSTRywgly2NV6EP7Q0WAEoXfNjlQYo4pE7CT0idt1wqXqnqC1c4pP6LNvgOTBHm/ebpxp3+zVXsWQf4stb1ZpJKOfd61rDAhDlPTbU=
+Received: from BN9PR03CA0569.namprd03.prod.outlook.com (2603:10b6:408:138::34)
+ by PH7PR12MB9103.namprd12.prod.outlook.com (2603:10b6:510:2f5::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 18:11:39 +0000
+Received: from BN3PEPF00022BD0.namprd03.prod.outlook.com
+ (2603:10b6:408:138:cafe::71) by BN9PR03CA0569.outlook.office365.com
+ (2603:10b6:408:138::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 18:11:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN3PEPF00022BD0.mail.protection.outlook.com (10.167.248.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 18:11:39 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 12:11:39 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
+ 2026 10:11:39 -0800
+Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 12:11:35 -0600
+Message-ID: <0d2b8f8d-2260-d14b-1913-5928d71c48e8@amd.com>
+Date: Fri, 18 Dec 2026 10:11:35 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,114 +105,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org>
-In-Reply-To: <1797613639.94342a57146408d7@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Fri, 18 Dec 2026 10:10:51 -0800
-X-Gm-Features: Aa3M54phYbgC_XV8kvwHnpgMdhO1iN39LHQ1Wjmxa7nRzzptm7g2pBqcb4QKuaE
-Message-ID: <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH v3 11/14] accel/amdxdna: report the device type
+Content-Language: en-US
+To: Mario Limonciello <superm1@kernel.org>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?Q?Christian_K=c3=b6nig?= <christian.koenig@amd.com>, Jani Nikula
+	<jani.nikula@linux.intel.com>, Joonas Lahtinen
+	<joonas.lahtinen@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>, Matthew Brost
+	<matthew.brost@intel.com>, =?UTF-8?Q?Thomas_Hellstr=c3=b6m?=
+	<thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>, Zack Rusin <zack.rusin@broadcom.com>, "Broadcom
+ internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>, "David
+ Airlie" <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, "Dmitry
+ Osipenko" <dmitry.osipenko@collabora.com>, Gurchetan Singh
+	<gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet
+	<louis.chauvet@bootlin.com>, Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>,
+	Min Ma <mamin506@gmail.com>, Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda
+	<ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+	<gary@garyguo.net>, =?UTF-8?Q?Bj=c3=b6rn_Roy_Baron?=
+	<bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+	<acourbot@nvidia.com>, =?UTF-8?Q?Onur_=c3=96zkan?= <work@onurozkan.dev>
+CC: Lijo Lazar <lijo.lazar@amd.com>, Ian Forbes <ian.forbes@broadcom.com>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<amd-gfx@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+	<intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>,
+	<virtualization@lists.linux.dev>, <spice-devel@lists.freedesktop.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+ <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD0:EE_|PH7PR12MB9103:EE_
+X-MS-Office365-Filtering-Correlation-Id: 00e0413c-56d9-434e-a358-08df5d325cd9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|4143699003|11063799006|56012099006|921020|18002099003|22082099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	+tiXIMCBrOBYyE2+F9JxqLQ2+Z3yoM6CuRejkkqvs4azDzC6l92pF3Tb4qNFReAUD2hMrpotDSFUpbcu4Sm68jTVOy1d324nxf9R3WgOXTCIRWPDN0d2ZzwlRr8sVZ4V+K9VZQTZUDF3cwY8LTO6C6sinC7mmmPYS8w+god2K8qnbz7yT0wEFsh+BNYaNnjSLaPFxbexYRzyxxemwXOYPX1MeE3VZyDVjznJUGTSebEGtp6pYKJHPDbKlO7HbqE7/QWrLbenH9lqPQm0XKaDHTX0To7vR1J3mLgEP7MUyzWf0v4BKTGKcU97fRpJJWSgk7AOjqc/Nu2nY5CYc74JDzFaOV1SUAce5O7hlRiS59BuTJZsp8k/jERUk/N9km57X7UcUNjuy9DlqetqkwOQ2E0oRCjnkcJySPY4/k/Gnsdqjn18ZzYgMrvqOvphM7qsJDFNpPa5ZLZH83IaRqY1Fliz0cH0AADldYhbvYDCsk8jbR44kH3P05xsDzM8OeYUTJNofBRqGxIJYjLFSUPWUrfltT2//zPepBaPl/Vkj2/bRRcPm3JOsi5IjXFTeJqLMpEyr5IRnfydSkXSu2/YRjhuMg6RUjuh1AfJgTsW1KhCLFqInxDTCKBo9HLhgcquK0ka1Cx4Coskw8Rqz0gDjBpFYirXcA69Ahj53GwDzt2iQkfqkgjomX8YFgOf0i56GAvETh4jhvPhlDC/wEZrXcwWpbHCKMrNpDxv/vJld+krzStDfHWW2qo/Ur1cuS3X
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(4143699003)(11063799006)(56012099006)(921020)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	yYyIuPcbrVnndm/GqPuVeVlafgxvVEoem8lHikCBA+cXOJiMAlNMvPMpK9eDTT0zAtppx3ELj9+JN8oL0bn+npWa78VvexeTc2VQyxPxcE8O2yo/jGbVB3DXjqTDtyUsc8k5lKinAjNQxn53x1flvj7o/uZnEqRzA6kJixvoR3ZrxXrXDQ1CwPhX9zNQaL/XCxkGPkwHqZehSgjRqxJUm5N49WPrQ1r5tt+aovp/JOj/U7ffPuICKLihZxekzR78r9B2ld+KgJU+9yKLpK+46TPFq5xrVEavwTCjNO0+XYpCbmZ2o5k4X1TezPV0JYArx1bW8pBzxQjY2d2sC0Tw/ly6BYqyWdboB7pMHQ1hZ3P8bEI8ENHdkjHCXMYkX8Nk/0wv+xFN//qTYD84LQCZmWXuISHHQ9/qUiYJ5CqAwr49q5ysKbNw9ZC4ZYO0n8Xy
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:11:39.6918
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00e0413c-56d9-434e-a358-08df5d325cd9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BD0.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9103
 
-On Fri, Dec 18, 2026 at 9:26=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
+
+On 12/16/26 21:52, Mario Limonciello wrote:
+> Set the DRM device type via drm_dev_set_type() so that the generic
+> dev_type sysfs attribute on the accel node reports the NPU as
+> integrated.
 >
-> On Fri, Dec 18, 2026 at 08:16:21AM -0800, Andy Lutomirski wrote:
-> > It's useful because people want to run entire host systems with nnp
-> > set but still run non-nnp containers on them.  That needs an escape
-> > hatch.
+> Signed-off-by: Mario Limonciello <superm1@kernel.org>
+> ---
+>   drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
+>   1 file changed, 2 insertions(+)
 >
-> I'd really like to do this without an escape hatch. What I like most
-> about NNP is that it's easy to reason about for mere mortals: once it's
-> set, neither the task nor anything it ever starts can gain privileges by
-> exec. Nobody has to know about user namespaces or LSMs to understand
-> that. It's also what we've documented since v3.5 ("cannot be unset"), and
-> others build on it. systemd.exec(5) calls it "the simplest and most
-> effective way to ensure that a process and its children can never elevate
-> privileges again". With CLONE_CLEAR_NNP, all of that gets an "unless",
-> and I really don't like it.
+> diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> index e4688d7c77e10..fed6e883ffa7a 100644
+> --- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> +++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> @@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>   		goto failed_dev_fini;
+>   	}
+>   
+> +	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
+> +
+Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>   	ret = drm_dev_register(ddev, 0);
+>   	if (ret) {
+>   		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
 >
-
-I do have mixed feelings about it.  OTOH, loosening the rule a bit
-might help with adoption, which is a good thing.
-
-> So CLONE_CLEAR_NNP isn't even enough here. Docker and Kubernetes don't
-> use user namespaces unless they're asked to, and "docker exec" would need
-> a way to clear NNP in setns(), too.
-
-True.
-
-But giving Docker and Kubernetes an escape hatch where the whole host
-*except the container manager* has NNP set seems even worse than my
-patches...
-
-Would it really kill Docker and Kubernetes to get with the program and
-start using userns?  Could we find a different solution?
-
->
-> What's left is rootless containers, since the user's session has NNP. But
-> setuid programs only matter there if more than one UID is mapped, and
-> newuidmap can't do that with NNP, because it gains its own privileges by
-> exec. So the session has to ask a service for the UIDs anyway, such as
-> systemd-nsresourced,
-
-True.
-
-> and a service can start the container, too. In the
-> test, a small socket-activated one did that: it takes the UID from
-> SO_PEERCRED, creates the user namespace, and starts the container in it.
-
-But that requires a sort of outrageous refactoring of the whole
-architecture.  I think it's entirely reasonable for a container
-manager to delegate the uid mapping to a service.  I think it's not
-especially reasonable to delegate the actual creation of the container
-to a service.
-
-I wonder if there's a middle ground.  Some ideas:
-
-1. Have nnp-light, which is like nnp except with an escape hatch like
-in my patches.  (And maybe this doesn't even need LSM hooks.)
-
-2. Add CAP_CLEAR_NNP_USERNS or something like that, and require that
-anyone who wants this feature propagate it to their process that
-starts the container.  I don't really like this.
-
-3. Have an actual nice daemon-based escape hatch.  I'm not quite sure
-how to structure it, but I can imagine a daemon (with nnp clear)
-issuing a token that can be redeemed within the same userns to,
-depending on token type, either clear nnp or to create a userns with
-nnp cleared.
-
-But I'm still not convinced that my patch, with the smack issue fixed,
-is actually a problem.
-
->
-> If it turns out that we must have the flag, then Smack is
-> still missing.  It also refuses to change labels on exec with NNP
-> (smack_bprm_creds_for_exec()), but only AppArmor and SELinux have the new
-> hook. With your patches, a task labeled "Sandbox" that runs a program
-> with SMACK64EXEC "Service" gets -EPERM with NNP, but runs as "Service"
-> after CLONE_CLEAR_NNP.
-
-Indeed, good catch.
