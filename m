@@ -1,90 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589281;
-	b=o8rrbml3BAAhWItmPYXEPmAqisXEMQLyZZXEeDiqBfVbMP+f+KghB32rn4TUv3rEvB9O
-	 nxrOHoQ2q0htZy8a733vU6watxtdWJxSs3o4XpDuNLEXXBWgW5YuAw9byVYX924BUktsU
-	 hV6ierAaHONTFwR+ynYQ/hkJMqd8iZDXlRv8waJ5whYq9zIo81atUJV37vvR2FmnJQ58L
-	 H8et+WxO/cSEvOmfeV+9qIElCljJdBEUikel6bxMANjtgZQHUaJBnSd8Oezjx0aW3JrTz
-	 zdqH5qdvcL6XQmpGuPgXvIR+jjENSsKfY5pNc9NIQTh/u06g7HJu7inE28M88P4rgoA==
+	t=1797589282;
+	b=eZzh1cicQbovxC361MhaqBsI0mjRJLNCwC9coSw2bF9sg+n2iwd/TAjg8Su9bkV9vJEr
+	 J32hHf4Wdax6F8gBUhtoIywujlAdGpg35HJC66A0783O4QtodIn3H+rwwwWLsigVhHJsV
+	 JIy+OjanUv+wJwEuOO6UcYfGXYhZGC4emQNx2dMgy4ZYwyjnsuQNriRtYJVH1lf9PBLQo
+	 ajONXItIQPonx9govAZXjcfAT8O15GnldgcxsjLnoqvjLUgfoYTk+CFJiZ1eVdE+UYaUu
+	 AzITGLpf0Qsjd76+of8yPg4djgtvLsFKzEBCGy7V/Cd/9L5jCwkzaDciFYnm9+vIORw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589282;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Type:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
-	b=Uksr1CxIdI7wpPHv4IEIT5bNt3CT5netc4MSkeKeALbU0Y+JpcwI/AUohw3vCuP6Cyki
-	 7lSF2MWZ+8tk5TSHKO+uVaSY3R3oelhyY2UXtqJRNnr+qF3/kQGNddzWusg46HVU/yTBm
-	 EdEe8bFjl6Bs+1+y6m/hIQDWS+AZF6/2VX4MU77JG9lL+sIyuS+nBiUKQHAwq6N+O0zXH
-	 pwe8kOlhbTxqQFs0c3pA6385xFC4uPWRySc/ouJw0K36gydIgcibpmew/jJcNjjslP+tk
-	 NpvmYZB+tON1z/3i16Q6zSesD/Thre2Px/u+8u29V9UHvIcECLQuUSCtzWxTkUXi2rQ==
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=85P3u6cuoZa10AxGgtl690iB8ymahqKpy1GbjTJwwNk=;
+	b=sCajQI3fkyTs8ebYcXP8glCAHYf5heDnRJMUnpfFFvH+DNGhwJARtNso/TNh231fZ9E7
+	 RWGlSEWONRqsuutLEhGCbApWm/9QIgTRLynJzMC9XYv6LcwFVc/vX++F/iA0u489gtZME
+	 OxF2utVSCPUvTQq32ehO4gN84i1nzTaFEVXxQOssJnXL2n7CoKJtS+XBnJzyoz/Bh8FQt
+	 BSdabV680Yu/8mfG3OiUtn9oG8LdfGuzfsD70HcfOEJkKHu7kgB+qquGpJUE/dLLBDDaf
+	 7zGntIZ8EZBS2df3AN6cIXwFNdcArNNXeNu6xBALThZVxtHa35jEkk5gSRLVCBxxYwA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij+8LKL0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPJt2w3T;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A102D606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB0F606A695;
+	Fri, 18 Dec 2026 10:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij+8LKL0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPJt2w3T
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589281;
-	b=2zwdflDB3OVFj6xt8iuUgTjkMw106Uwr4hqOTKHe7FfzQOv561DzwgL3GL1G+pV16Iea
-	 76i0cJfFhNVIPCupeXy0/tij+CPpuLy3z4a9p6KK+FFSCDcR/Y+AgZpOqt+74ktkyw3LG
-	 8Us2QLLx65t8dX+9GrcJFe97EgJFMDov+c/Y3Qjf6NvgB1Muh1GmxavuCq6NyyhU1DXD/
-	 UT+kbLSWflRK5Z7SRfOIolLP6ahsVjfR/UR3N7x24uiBWCUEtKujfISjGjxMgcfXTNfhC
-	 ThU1Qd7y8iZ4GhRK02S2x4BBq7IPQ6d3GCSpn3q3Vh3kmnpE8bxwEmkeFA1esLrGYRA==
+	t=1797589282;
+	b=N+ZCsJA4S8xzYgxJVokA/YqNv+Risnooc1gEZSFTdwH6aZjkzgde67846aiOJEZdPSiw
+	 3jXBMdh93AczWhaqpgEc6qqhEVdcIb4KCbOgbXASUxCbkQNj0qjwcfWFFSiJObS2Pcgdy
+	 QataVUoMDnb6aG0RaMHZun3MOy4PKG0ceNi6r0ubN9GC1KlVzLH0FgMF9x0AVNMTmkUcb
+	 cdoe0sTxAqpEozUCQy2SWgS2uRxbO+hQgYvLx9Afi4XQQ/o3/OMzv9U2tmjKef+ImBs8+
+	 Xq0H97CcuUbt/9K2YparFGd+UA2z5zDNmEG7DReK+F5hBncB6DlzRni8g4b+H3ANPRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589281;
+	c=relaxed/relaxed; t=1797589282;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 Content-Type:MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
-	b=DuYI+cNSeR5RXUVAGVlgDrqAIo5glBSJvbThH1p7jg4klaG8VmFI2TC53aCg0wlh+4Lt
-	 5pFg1pgy+SfZGz+Yc71MlysgIUqkofZYb32rAKUBsxRU0wHN5+Np1CYcravNW0QcX0Fql
-	 4uCShtN3ROBqNvL0vx8X+h27VwHpps61ZE4c5hULxFdGTSPDliauaSRZ7paU6ERAHCWNw
-	 U8dI3q8q7HA8B2vo2MePM13jynqHEgL0LCqAVRN8cahgUBY91PLZC0MMi0PP674uDPECx
-	 gTUroGvoDJB6Hgx+GymIdhZM9AtnuIyo6trkU6IHddmHmlgjulhbHqt/tPoTGFgZdwg==
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=85P3u6cuoZa10AxGgtl690iB8ymahqKpy1GbjTJwwNk=;
+	b=bZtXjg2AesWSh24vBJoTKQo7z7wuPDM8HWRxoImR3CxrVngGUj4UD+ro0aA+SeFqelFV
+	 0SUxmqtdTj2pDeu6WnWoutQCmUG32HE9CQv/0SfMVCuj4pVVusG0cEa1mSwIZ/VOBZeRn
+	 Rxd8DRS83X/ukoFz7dG6/7w8tI0reF1iK76PuqZ4qAk3md9ro7nnvNCX0ARGvWGh6NJtW
+	 /tfaGjSGkVU03bc62FiaSTSsVx30x5E2vfjgRwqBr/oX7ULMJDSJUxNAjXo2b5gRvpn9u
+	 SIIKZDgIqHy8915qW/mTACagLOiFrgt/xilXUrxqvOO+9JehXceQ9niICh/kpcBrBKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 00FF91F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F8D11F000DA;
 	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589281;
-	bh=sWxr6VoUyhVkLQOLOW4PUqDwPj+HSi9aZrkZFBg8lu0=;
+	s=k20260515; t=1797589282;
+	bh=85P3u6cuoZa10AxGgtl690iB8ymahqKpy1GbjTJwwNk=;
 	h=From:To:Cc:Subject:Date:Reply-To;
-	b=ij+8LKL0uyEnW8SqO6l6tBOmwa3ViOeYV71o3d7Mxc/55swUmzbkb/i3RrhTQUNd6
-	 GhX37lcz3FHMISYDafIWyrVsh12vN/1/jv2GKgYsiaZ3xgTW+lWRj9fKRPFGRFxZLj
-	 V7wflSXSoe5PovHX9syqTE1fajTBJLBNORvLU8GKr7mopChmOJ1cNCHgDxECjZ/RwI
-	 kVt9bauB8rKyJAGB6yPMSUX4Bxrn1hBZmK9ryreU9cq2OHoHd/QS2iUGGOZIV/WKZQ
-	 8aZjYhbnVeMr6mKPV/ta6UqXFSo+jN0ksw5wCLdr+tW5eYex5w8Z95YAigycpAD+Jm
-	 iQiOZGBInt+rg==
+	b=cPJt2w3TsXIbZS60AG3recNByINvMduQ2PQ5vGFVhXPk7tLcOF4tD5S4H0llHnX2G
+	 MCJUVjo+Q7PE8bqTOn72ILZOxCLjklFnmHAzcQOgw7f+NPF09N9wuiAIabiMUSiFcY
+	 VdyG7yEHA2JTg1alXhebyNyS+JoSvJRGdehwzvyMfZC4u2mdb8liReEnqSrLKVgsD2
+	 HBUHDE8C7GuV8HgKqoZY42P/PWEhHDnoXZy177R+jBmEMRTxUj87b+/lzPxhs/ImR/
+	 cp9xK1tSlVbIFrwHIgQSxte8MB6bNrA75lHqP12ArPBflHXgl6emZAgcnJ9ujScy3V
+	 Y3yWyj8Oi+FVg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80E62551FE;
-	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 303075521F;
+	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Jianhua Lu <lujianhua000@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Cc: Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: [PATCH v2] drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120 Hz
- pixel clock
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v2 0/2] media: i2c: ov13b10/ov8856: implement get_selection
+ pad op
 Date: Fri, 18 Dec 2026 18:21:20 +0800
-Message-Id: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
+Message-Id: <20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,81 +91,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589280; l=2673;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589280; l=2235;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=n7nz+MITQhOoCYYdd3ODLx4ZxmlDUTN9WXe+d/PpAsU=;
- b=s7eLoVYViWSpxwX6LEqTehV6vo8g53r3EJzMPiGbKgEOAt1NME4JcpWU+j7yltDoWLuEBO4jv
- jX4GVVd+ZBxDFJ/Z4Dv0qfUY5naJ80pUO14A428EVue+nEou1BgsofA
+ bh=sbzqRnTIYJ7kUjbehMCoYZ5rWx0+08Jlc4mE5VnXCKY=;
+ b=o71VtT3VXdwAQ5EQUrDNwx5mPXHwvFu1ZCxnDd0nosaHHNyvLvqt32+vemnNrqeIvY/+eWgYz
+ 4RWnRm9wVJnDQGCaBfTPdYN7iNrzWTnj1LlLULnX7DOCrWdR0uuCIXV
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
  with auth_id=1923
 X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
 Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Both the OV13B10 and OV8856 sensor drivers lack the V4L2 subdev
+get_selection pad operation.  libcamera consequently logs ENOTTY for
+targets CROP_BOUNDS (2), CROP_DEFAULT (1) and CROP (0) and falls back
+to guessed pixel array dimensions.
 
-The 120 Hz modes for the Xiaomi Mi Pad 5 Pro (xiaomi,elish) BOE and CSOT
-panels compute the pixel clock with integer division:
+Patch 1 implements ov13b10_get_selection() and per-mode crop data for
+OV13B10.  Patch 2 does the same for OV8856.  Each driver reports
+V4L2_SEL_TGT_NATIVE_SIZE, V4L2_SEL_TGT_CROP_BOUNDS,
+V4L2_SEL_TGT_CROP_DEFAULT and per-mode V4L2_SEL_TGT_CROP for active and
+try states.  Crop rectangles are derived from the sensor window
+registers (0x3800..0x3814) in native array coordinates, and try crop is
+initialized on open and updated on V4L2_SUBDEV_FORMAT_TRY.
 
-  (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000
-  (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000
+The patches are based on the media-committers.git next branch at
+<fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa> (they also apply to
+torvalds/linux master at <93204efc930bd7e1d6c4ac323e77b7d1bd856023>).
 
-Truncation drops the fractional pixel clock and yields ~119.9999 Hz.
-Mutter then reports 119999 mHz over wl_output and Waydroid's
-hwcomposer truncates that further to 119 Hz (8403361 ns), causing
-periodic frame drops against the real 120 Hz panel.
+The corresponding downstream implementation was tested on Xiaomi Mi Pad
+5 Pro (xiaomi-elish, SM8250, CSOT panel):
+- libcamera 0.7.2 no longer logs "Unable to get rectangle 2/1/0 ...
+  Inappropriate ioctl for device" for either sensor and no longer falls
+  back to uncalibrated.yaml.
+- cam -c1 -p reports OV13B10 PixelArrayActiveAreas=(16,16)/4208x3120;
+  cam -c2 -p reports OV8856 active area (8,8)/3280x2464.
+- Camera enumeration and PipeWire video capture paths were exercised on
+  the device.
 
-Use DIV_ROUND_UP() so both modes report 120000 mHz (120.000 Hz).  The
-rounding adds less than 1 kHz to the pixel clock, which is within the
-panel timing tolerances and keeps both modes at 120.000 Hz.
-
-Fixes: de8ac5696ebc ("drm/panel: nt36523: Set 120Hz fps for xiaomi,elish panels")
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
 Changes in v2:
-- Rebased onto drm-misc-next at <9d3951739d71e676a1be144df83b6e3fcb6ef78a>;
-  the panel driver file is identical to the previous torvalds/linux base.
-- Resent as a clean plain-text patch without mail-client line wrapping;
+- Rebased onto media-committers.git next at
+  <fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa>, as requested by the media
+  CI robot.
+- Resent as clean plain-text patches without mail-client line wrapping;
   no functional changes from v1.
-- v1: https://lore.kernel.org/r/CAJ5MVFLG8qNmLMHoRfc3bpmnDLK8cpmhgOwSoOxNSQcKYUTrWQ@mail.gmail.com/
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFJB=-uNBm2gErKXbzoZgoEpFV14bJtzFVdc+F=o8RUSAA@mail.gmail.com/
 
- drivers/gpu/drm/panel/panel-novatek-nt36523.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-index 34b9123..6937a2a 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-@@ -8,6 +8,7 @@
- #include <linux/backlight.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/math.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
-@@ -889,7 +890,7 @@ static int j606f_boe_init_sequence(struct panel_info *pinfo)
- 
- static const struct drm_display_mode elish_boe_modes[] = {
- 	{
--		.clock = (1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120 / 1000,
-+		.clock = DIV_ROUND_UP((1600 + 60 + 8 + 60) * (2560 + 26 + 4 + 168) * 120, 1000),
- 		.hdisplay = 1600,
- 		.hsync_start = 1600 + 60,
- 		.hsync_end = 1600 + 60 + 8,
-@@ -903,7 +904,7 @@ static const struct drm_display_mode elish_boe_modes[] = {
- 
- static const struct drm_display_mode elish_csot_modes[] = {
- 	{
--		.clock = (1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120 / 1000,
-+		.clock = DIV_ROUND_UP((1600 + 200 + 40 + 52) * (2560 + 26 + 4 + 168) * 120, 1000),
- 		.hdisplay = 1600,
- 		.hsync_start = 1600 + 200,
- 		.hsync_end = 1600 + 200 + 40,
+Jialin Yang (2):
+  media: i2c: ov13b10: implement get_selection pad op
+  media: i2c: ov8856: implement get_selection pad op
 
-base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+ drivers/media/i2c/ov13b10.c | 91 ++++++++++++++++++++++++++++++++++++-
+ drivers/media/i2c/ov8856.c  | 88 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 177 insertions(+), 2 deletions(-)
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
 2.56.1
 
