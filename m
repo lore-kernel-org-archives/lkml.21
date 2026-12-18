@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613424;
-	b=fTMWJs9GHswZqTcYWKBaXvwml4TknVqR7/aZ8D3KDeOZLPR/RYW1rmVqV8CnMkNfVODW
-	 smG2j02dM2IDVU2tfbkJO7avLQ6gz+BrkdJAtDQ2Cwape0gg5K2QYpODJRWrl6EvlnURh
-	 wYIr4Y/ENtAZVI3m8lMbGJijoc2LG/qjj61Kloq551zY3DX+RZDdm7P90ZhThzIM9x7pY
-	 3Rn/IwdsLPVgLxHuY28sVjAhMwqtB9OWHeoNuIHvu+0wQcgEwKnEflOe+L9RA2lFe7PKy
-	 5a76LWDeBEuuzkups+htZ+ZgLsllC7dlxCeT4sTrlUnuQq+TvafLe9skrs49p0sQXvg==
+	t=1797613426;
+	b=FYtWzI+1kK1O48kqPtd34VlBzRoWECq5fS4Q6D67e57TnkIO2uapb/P1K//j4KffGJxf
+	 RgwNl9vI1w2Yga1s+tCHPwamXPnajmrPYzXfY7H9KyvYwXTLHjwXm9ocedF0G+9ieJPKF
+	 wYz2wAWY6zrXcYMpxwDDxlyAh7XCiKF6T6TfJGEXbhDmsLusU6bkurHq6VSAu7hM6NneR
+	 51LXXd022kxE9QkRJFjm9Dp9cs7M6+FSi4F95Fkvz7qFqHir+7KZliDHjM7z7GrMHNgme
+	 3+746xtmkSHPyEQkwH5H2pf9nn4A03fgn3CMP/BbPYhYhBbzRM1a0f5ThP9Yl19O9Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613426;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AhJ0Mm3tNYA2H+vZa5WVlGLOtZ7KlN8utUhcLThzwcw=;
-	b=nYkLSuD8NHwiAxs22lyarisvEc/ntET+ENydF9ytRfb2WWlmjqMQaqZIc0zhLYrWC7F2
-	 dFh28rqFN1H7u5H/QZWhMGm+HQoNjlgUZj0czQSQHFfluOsfAG5OnI7/SFG2Az5dsAT0V
-	 EQmvpn/JlnHDvGl/iq6EdKpAWtpXrzdLwvP5KUqgAFMIz5NOHjBpylPILw6wRT4d1oYU5
-	 EmOobt09jfozrN/epzpxxmnyWbApuSPHDgH3+5ktN8DmCbE8DDI+J3YXC1hZlYI01crLJ
-	 jciAw6N7nZAgeTPecG1aEcD41v/WQRPinDBRe2xLPjWBFKGE4McN+yG86pDAG6ZcYrQ==
+	bh=5cpeeoWNPRPm+L2qFZOMzaFFp+LSgW23NnMMysxhZ/M=;
+	b=Tn8ZndDPpppacNZOwkquHyKDpQsF+yXDfEeP5wv934P4bhCb3qlpwNAvADddokpiHTzE
+	 ivgL8BxFEKmhjQ5039hQCzwwKXRkAML5JtS/djH7hHTJJMqdM7bRWSB+fdSG2HmlZOtMj
+	 xiQoGjTr4Stj+8SKmdkOZpVMoLIl4sdqh87d0dZwPQh5Y/kmcY57oFY2pW3NLNlSRTRHj
+	 oY3DY4lKIHNzML+ogGpAl17BtjHn2v0dnt7dtr/y45kdHWfVuOjkSbLDSX6Pgn7cpZgEt
+	 g1NvYCfcMSeAyABneQ2mQWtBFKF713+bgEO5JFRcqHeaQprENR/4VHZNRyHdwiWX3jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xD6fDQK5;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="a2/iSGEE";
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF61606A32F;
-	Fri, 18 Dec 2026 17:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF61606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A479606A6AD;
+	Fri, 18 Dec 2026 17:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A479606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xD6fDQK5
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=a2/iSGEE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797613422;
-	bh=AhJ0Mm3tNYA2H+vZa5WVlGLOtZ7KlN8utUhcLThzwcw=;
+	s=smtpout1; t=1797613423;
+	bh=5cpeeoWNPRPm+L2qFZOMzaFFp+LSgW23NnMMysxhZ/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=xD6fDQK594JFo2TQa1hnr9uXbF7+uVKGVRpxdS++UBUo3l0RsGZeI8m/yMtSugMJ6
-	 o/eNQGuwsX+K8RGlfqAvGN9xZolTalGUe73JF92ClP0J6z5gBKiLF8yUrnWAr7acJ3
-	 ywHQ112flyNKwDw53V+IIOqIB7hNeNDal/NYQQMuKF7MlroGJ/Feexj3K8FHBgG0+r
-	 uSXHcwIw1h6G+l4zo/MiCZ7plGDn06fB4VT6n66Z/ooyGuVo+sIGSdDM1eG6pZOtgh
-	 eV9T9muFCc09xnpbcqZJ3RQWve5JGi9uL3KiJxh1yR1VU/wsRBtmUC4OmiSLCCuLgV
-	 wHu6bnl5ftkBg==
+	b=a2/iSGEESLqfKuSDZHyCm0mqqDW5X44/ISIm3JV5Bv/ldscrSPuNsw6F5LUp2qjSV
+	 8NVAudX7i8wOtSMOhgNTJ2mE3yUmgXOsT/yiRiTv+/dMUHaTTrrtHcUUzvsanYddYz
+	 KJ3AJaSgoYwn+4Zil0xQm0KDw/BcvDqzee60qGG1k4EOterW7RnA7ZOSAXHHL+Wxfq
+	 RWKsnvBOGrx5T3eUyruBKcSBRrtG4HfLo4EQfyksDYcbjDrytUFBGpjdIzj1dAez1X
+	 J7sCPtlQm0qGP3VfK2wXj/JcjrwMMoUnV46ZTQq9C+61UI4P6IWy4ma5vr6ngLqwfJ
+	 LS/Gtq1uobOew==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrt5qStzhgb;
-	Fri, 18 Dec 2026 12:03:42 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrv41wYzjF9;
+	Fri, 18 Dec 2026 12:03:43 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -85,12 +85,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org
-Subject: Re: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner whose donor did not change
-Date: Fri, 18 Dec 2026 12:03:34 -0500
-Message-ID: <20261218170341.1008468-2-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v1 11/17] sched/deadline: Keep the deadline of a departed task
+Date: Fri, 18 Dec 2026 12:03:38 -0500
+Message-ID: <20261218170341.1008468-6-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-278137@kernel.org>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278137@kernel.org>
+In-Reply-To: <sashiko-outbox-278153@kernel.org>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <fc66072aceaae87e9783a19f00b6c5cf56ea5c09.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278153@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,75 +102,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can dl_donor_unchanged() race with concurrent updates to pi_task on
-> another CPU?
+> Can dl_release_params() here preserve a next-period deadline with
+> zero runtime?
 
-Yes, by reading, but this is not new. On tip, rt_mutex_setprio() makes
-the same reads under the same locks. __rt_effective_prio() reads
-pi_task->prio before any rq lock is taken. Inside the sched_change
-guard, the boost test reads pi_task->prio and pi_task->dl.deadline in
-the same expression, and then pi_task->dl.pi_se. This patch copies that
-test into dl_donor_unchanged() and calls it earlier, under the same
-locks. It adds READ_ONCE() on pi_se. So the race and the 32-bit tear
-exist on tip in the same expression.
+Yes. This is known. The comment above dl_release_params() states this
+limit: a task that comes back between its 0-lag time and its deadline
+has no runtime until its next period. The task waits up to one more
+period. It is not throttled at once, though. It runs until the next
+tick, and that run raises the overrun signal. See the question below on
+a task returning before its kept deadline.
 
-> Does this early return compare pi_task->dl.deadline against a stale
-> p->dl.deadline?
+> Does checking only !p->dl.dl_runtime miss PI-boosted tasks whose own
+> static parameters have not yet been cleared?
 
-Yes, by reading. Before this patch, a deadline task always entered the
-sched_change guard. There, dequeue_task_dl() calls update_curr_dl()
-before the boost test. dl_donor_unchanged() runs before that update.
+Yes. The release then keeps the deadline that the boost left. The test
+of dl_runtime is for a task boosted into the class, with no parameters
+of its own. This task has its own parameters. A deadline task deboosted
+inside the class also keeps the deadline of its boost. With this patch,
+a task deboosted out of the class keeps it the same way.
 
-The update moves the deadline of p in one case. p is running and has
-run out of runtime, and update_curr_dl() replenishes it at once. It
-does so when the next period of p has started, or when p is boosted.
-Then a waiter whose deadline lies between the old and the new deadline
-of p does not boost it. p stays unboosted until the next call of
-rt_mutex_setprio() on it: at release of the lock, or at a change of
-its top waiter. In the other cases the deadline of p stays, and the
-outcome is the same as on tip.
+> Does this unconditionally clear a sleeping task's kept deadline on
+> deboost, contradicting the new comment above dl_release_params()?
 
-The message of this patch says that dl_donor_unchanged() makes the same
-choice of donor as the boost code. It uses the same test, but the boost
-code runs it after the update.
+Yes, by reading. A boost leaves the kept deadline of a sleeping task in
+place. The deboost then clears it, since the task has no parameters of
+its own. A return before the next period then starts a new period at
+once. So this path still has the bug that this patch fixes.
 
-Juri, a minimal fix is the one which the review suggests: update the
-runtime of p first when p is running. With it, the claim of the message
-holds. Something like this, on top of this patch:
+Something like this, on top of this patch:
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0a240b7e341a..e082b0b8090c 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7895,7 +7895,13 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 	 * For DEADLINE the donor must match too. A chain walk calls in here
- 	 * at every owner of a deadline-boosted chain, and the re-enqueue
- 	 * below would replenish the owner for nothing.
-+	 *
-+	 * If @p is running, update its runtime first, as the dequeue below
-+	 * does: running out of runtime can move its deadline, and
-+	 * dl_donor_unchanged() compares that deadline.
- 	 */
-+	if (prio == p->prio && dl_prio(prio) && task_current_donor(rq, p))
-+		p->sched_class->update_curr(rq);
- 	if (prio == p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_task)))
- 		goto out_unlock;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 21e37675002e..fb8c720dce3f 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -3714,10 +3714,13 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
  
+ 	/*
+ 	 * A task with no parameters of its own was boosted into the class.
+-	 * Its deadline and runtime are the donor's. Reset them, so that its
+-	 * next entry into the class starts a new period.
++	 * Once refilled, it runs on the deadline and runtime of its donor.
++	 * Reset them, so that its next entry into the class starts a new
++	 * period. A runtime of 0 on a sleeping task means no refill yet: it
++	 * still has the deadline that dl_release_params() kept, or none.
++	 * Keep it.
+ 	 */
+-	if (boosted) {
++	if (boosted && (task_on_rq_queued(p) || p->dl.runtime)) {
+ 		p->dl.deadline = 0;
+ 		p->dl.runtime = 0;
+ 	}
 
-> Should the pre-lock early exit in rt_mutex_setprio() also handle
-> unchanged deadline donors?
+The next version of this series will carry it.
 
-No. The pre-lock exit would only save the rq lock of each owner. A walk
-through a deadline-boosted chain now goes to its end. It calls
-rt_mutex_setprio() at every owner. The message of patch 1, "rtmutex: Do
-not stop the chain walk early at a deadline task", states this cost.
-Each step of the walk already takes the pi_lock of the owner and the
-wait_lock of the lock. The rq lock is one more lock per owner. On tip,
-a walk which reaches a deadline owner already takes its rq lock.
+> Does a task returning before its kept deadline actually wait for its
+> next period, or does enqueue_dl_entity() let it run with zero
+> runtime?
 
-The refill which this patch removes gave the owners runtime that
-admission control does not count. The rq lock costs time to the walk,
-as the other locks of each step do. It gives no task extra runtime.
+No, by reading. enqueue_dl_entity() lets it run with no runtime until
+the next tick. Until then, its deadline is in the future, so it can
+delay deadline tasks with a later deadline, by up to one tick. The tick
+then throttles it, and it repays the overrun in its next period. The
+comment above dl_release_params() says more than the code does here:
+"before its deadline, it has no runtime left" holds only from that tick
+on.
+
+A later patch of this work throttles such a task at its enqueue:
+"sched/deadline: Throttle a task enqueued with no runtime".
+
+> Does leaving a kept future deadline in place on a sleeping task break
+> deadline PI when an urgent SCHED_DEADLINE waiter boosts it?
+
+Yes. This is known. The comment above dl_release_params() states this
+limit: a boost leaves the kept deadline of a sleeping task in place.
+The task runs on the kept deadline until its first refill, which gives
+it the donor's deadline. If the task waits on another rt_mutex, its
+entry in the waiters of that lock keeps the kept deadline while it
+stays blocked.
+
+> Does dl_next_period() actually compute the kept period start plus the
+> new dl_period when the task returns with a different dl_deadline?
+
+No, by reading. With this patch, dl_next_period() subtracts the new
+dl_deadline from the kept deadline. The comment above
+dl_release_params() is right only when dl_deadline does not change. A
+return with a longer dl_deadline can start a new period too early. A
+return with a shorter one is throttled too long.
+
+Two later patches of this work give the right boundary:
+
+- "sched/deadline: Record the start of the period" keeps the start of
+  the period with the deadline.
+- "sched/deadline: Keep the debt of a task across a change of
+  parameters" makes dl_next_period() return that start plus dl_period.
+
+> Should dl_release_params() cancel a queued dl_timer before clearing
+> dl_throttled?
+
+Yes. The stale timer is older than this series. A later patch of this
+work cancels it where the parameters are cleared: "sched/deadline:
+Cancel the replenishment timer with the parameters".
 
 Thanks,
 
