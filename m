@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581167;
-	b=GIBsiPvzqbGiCfT/gC/bCqa8YPJ/1ZsUS4kJac9zCp3m/LuVUEUE/WOAHjwQ+mznyA00
-	 o80Q2NpWVrqgHisOgG790yCx0kOBk80HwsYENWoCyOh5BvOOlHFzNl+boGDC8+Jo4fwpo
-	 dM50UEM4rrKVCcZV8MtaWQdck7fa3Z8vN7XMxC3LjjT8v920+qFXkriVpJLOtlk/79WQa
-	 WRkP3Oq744XuhVWIZBgDvZf6JVA/MgXSxyvcLnnJZjn9V6VttA67EamZ8Imee2Cp6mgQp
-	 7DROfEjZKooHCl+snsJLkOP1ZfFGjZtbzpn50KaPS5z/dTr0u2W7dra0SnuND20VAIg==
+	t=1797581168;
+	b=bH4JpYnRa/gKzEteNmTQ2sd/TnolJWmG/ZYnTSYBSIXT1BE/XZP76hDcVVbUkRwtJwpX
+	 xX7sgXvqEdVMeFYf1o7kJWoKAJu6d4WIQ8lnQM85vc9nkmTDnjXJriqnHOrsdNd9KFrvx
+	 rJZOSXe30IfCG90vK9xswRQJ+PX0b1se5z3fr1ownbes3tDX58iJUi7gvnAWRkA3jUNwh
+	 dXoj9iWQg6UkIhSp/8sbEhLMBLA5WUcGAs8m6F3YnGkXYM50w4zNDjTOtDaSa5zhvY68q
+	 SwyFPqgLHr3klDkDhI7iDXboJkmZsOR8Z0yOmagakI+TqSFCWpx54H49Scu8ariaJbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581167;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	b=ZQJakeEzYLt3VCPAPO9R0/xGgmlPbI01CGloSBg3XAZ95JGK0D1thQ7DeVuzjt9TRlr9
-	 4NQvnZjD5bGjbfAmKsshEJpuotpt7U0e33wi1dFg1uWAN8citkp2X0+78FXa+NC/dng35
-	 AT5caeUWQNtbT6rK0Ke0kNx6SwRqTj1WrFTiIBtzXBwGmIWVOmbO74llCOvKODHGGw0x6
-	 zpQKdYUxrmQppxgZgU5G3/3zkhJXUgq/xyF/Bf9rAuZs/j7QzcnEWsMOKYnTUmteklinM
-	 mtJt6tahwL588CWsQQbUPPxF6kuxEWkhBQWV6D7INFCIqO/cv7h3S47N+7AdoSrr0Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581168;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5cK/nwU+/vsBly7NeMYNrS6PW8qU+l+bkGMyjd8dReA=;
+	b=VLbH4V5Y/xJLSUm0JweZ/OqOFyhzzwtL2h+ELH2iIInxYFrKF89TaGloc0d2lneFbqIB
+	 QSrVo4UAsT6V+nqRl0SVib6T6FQVQ54RfdiQe3L9AcpTs0+w9qiYcmftMhKQaJDTPY3ko
+	 h2OE4N57+Z3UGEvFyUEoVWSdrwNJhYmBBvAkhyOA5J0UyeTa6CpcPwH0judZiD9sSmotM
+	 6d1mvRaQDJzbbsc3Io4ug/MbPVwgqBJ3XegcCdfiEsm9obS+zu03jaL1kll23CzTcG1DH
+	 4KP3U3IRstCXQmXIryssY8mnwnmNjNyhRGBocOTOy5UNAUe2ZpKTozcjYpAPArLKKjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DgUMbo8/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2epj1/4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC80606A334
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92660606A699;
+	Fri, 18 Dec 2026 08:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgUMbo8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575651F00AE7
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2epj1/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25C9F1F000DB;
+	Fri, 18 Dec 2026 08:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581167;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=DgUMbo8/WDsoyn6RXvTCFGe7AYS8qnNwGbIXerypXtLrTV+Skzbfv5pZE+1Zl6ocx
-	 o7rtVpm88qTGH3ug19bkpdx4juNWp8WafF6945gOpZOw3CWx0/FrnK98xTVF96tvMT
-	 cNFTOjCd1KQzgEEgXAatMbnmlqWzJ+AgmqrM+XvEhJmZny+PXEJEPp2iRQD02f4WKQ
-	 Le1/D3ppVGWD0iZzrOKBJOZUlBeD4IRIUyzx4nBtcTkYMyh2RARSaFoJSMjigTliLz
-	 JRAOoOnphOpPACcCPtjPD/IyQaQbrgHufH0jwK/nl9RE5j0TPW2hQvTVuP0z9/tNe4
-	 bLyw7Z13vQuDw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso15707481fa.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:06:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFqb6RfkbdkUwcBHBrvWJXW2UahfFydG+PQeefaJ1ONiQ5D+OiA3IkInxyRG7oArbNyoV2GsJV/fPuT8HM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoK82JGjt8UIMr7T72BxhCptBspZ4mgo9TrAqjxF2UbjeRU75j
-	9IBqe2IK+ccC6FSi6JjIiLkdN/Tm/IGhnUTvocGDzmYgb+GELvYIP476RxL/kznMuvgEdBgUwvQ
-	To1e9/rW/cw4hhvYMAOfmmmJXoVukIYU=
-X-Received: by 2002:a05:6512:1195:b0:5c3:7f98:6dc3 with SMTP id
- 2adb3069b0e04-5c55ac86c52mr1069258e87.36.1797581165699; Fri, 18 Dec 2026
- 00:06:05 -0800 (PST)
+	s=k20260515; t=1797581168;
+	bh=5cK/nwU+/vsBly7NeMYNrS6PW8qU+l+bkGMyjd8dReA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i2epj1/4Kpyj6ULg4HYf3wkMhx/X0Ykij/p5Zysjs77pX5fr7kp/4gymAcTK2VtmN
+	 Wo7JYmdvqSrfQsCIcFAPRZOZ3MMCgESPnuQXCgu2FYcgLRQTEi7INVZc6qiXIH/9+K
+	 rHNikCF8hWh9PRaDcdtHRoGdulsqgM6e/SZFEvFAXvjsiP0kDy5/scsh+QlBqNNsYg
+	 cH/BuKrLMbJffxGHb7OYAIpcm/XC+zabvrLs/NjvC5FFEYmR3cByj0y9N6mw6OyBrg
+	 uC1DneO81i1m2P7rPbtFBoHalNlKWYuhRw3IHuUDREutZPu2Fj/tDVMuqdJmOlZ+A8
+	 D6ifo/fBhXW9w==
+Date: Fri, 18 Dec 2026 00:06:06 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 4/9] perf stat bperf cgroup: Map per-CPU array slots
+ via possible CPUs
+Message-ID: <ayTpbnkJBQqxWjWs@google.com>
+References: <20261216075243.1039370-1-irogers@google.com>
+ <20261216075243.1039370-5-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,134 +62,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213013127.3204917-1-alastair@d-silva.org>
- <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
- <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com> <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-In-Reply-To: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:51 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-X-Gm-Features: Aa3M54r0PVzqBHIaEMu_A4jGZhetp9ngx0HV3mSywULhLROmW_-ztpBFheNifrY
-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216075243.1039370-5-irogers@google.com>
 
-On Fri, Dec 18, 2026 at 3:49=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
-org> wrote:
->
-> On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
-> > On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kerne=
-l.org> wrote:
-> > >
-> > >
-> > > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
-> > > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI =
-host
-> > > > controllers.
-> > > >
-> > > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
-> > > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 =
-MBUS
-> > > > DMA) and two resets. The OHCI controller requires four clocks and o=
-ne
-> > > > reset.
-> > > >
-> > > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> > > > ---
-> > > >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++=
-++++
-> > > >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++=
-++
-> > > >  2 files changed, 149 insertions(+)
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ehci.yaml
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ohci.yaml
-> > > >
-> > >
-> > > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.co=
-m>
-> >
-> > Rob was saying that the MSI-lite clock probably should be an interconne=
-ct
-> > or power domain provider. I would agree. The clock does not feed this
-> > peripheral directly.
-> >
-> >
-> > ChenYu
->
-> Agreed, this will affect a number of peripherals.
->
-> I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
-> blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
-> reply yet. I also saw your note on the CCU thread [2].
->
-> Which DT representation vould you recommend for MSI-Lite0 and
-> MSI-Lite2?
->
-> 1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
->    block and holding its MBUS/AHB clocks.
+On Tue, Dec 15, 2026 at 11:52:38PM -0800, Ian Rogers wrote:
+> Full-map bpf_map_lookup_elem() on BPF_MAP_TYPE_PERCPU_ARRAY packs values
+> densely in for_each_possible_cpu() order, whereas bperf_cgrp__read()
+> previously indexed `values[cpu.cpu]` by logical CPU ID (which reads the
+> wrong slot or goes out of bounds on hosts with a non-contiguous
+> cpu_possible_mask).
 
-simple-pm-bus is probably not the right one, since the bus view is only
-for the AHB side. Plus we also have peripherals like the GMAC that sit
-behind the MSI-Lite but have a dedicated MBUS (NSI) gate.
+So is it only a problem with non-contiguous cpu_possible_mask?  Does it
+really happen?  How big holes do they have?  I wonder if we have other
+places to use cpu number as index and need to fix them all.
 
-And then we have peripherals not behind the MSI-Lite, but whose address
-is in between two peripherals that are. The whole design is just weird.
+Thanks,
+Namhyung
 
-> 2. A power-domain provider node per MSI-Lite block (managing the MBUS
->    clock via pm_clk / genpd), referenced via "power-domains" from each
->    master (ehci0/1, ohci0/1, dwc3, gmac0).
->
-> 3. An interconnect provider for MSI-Lite (and NSI), referenced via
->    "interconnects".
-
-The NSI is definitely the interconnect provider. The MSI-Lite is a bit
-iffy, partially because it covers both the AHB side and the MBUS side.
-Also we don't have any information about the actual MSI-Lite bridge.
-
-So a power-domain provider covering the MBUS side (with the AHB side
-covered by proper clock parents) is probably the better compromise.
-We'd have a small stub driver that enables the clock (since there's
-no information about any other registers to poke).
-
-> Also, following your comment on the CCU thread about AHB bus gates:
-> should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
-> ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
-> EHCI/OHCI nodes?
-
-Yes.
-
-I had my coding agent try to come up with a system bus diagram and fixes
-for the clock parents, but I haven't reviewed it yet. You can send your
-patches and I'll check them against the diagrams in the user manual and
-my agent's output.
-
-
-Thanks
-ChenYu
-
-> Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
-> GMAC series to match.
-> [1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.o=
-rg
-> [2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukP=
-LoWHeiWg@mail.gmail.com
->
-> Cheers,
->
-> --
-> Alastair D'Silva
->
+> 
+> Cache the possible-CPU map from /sys/devices/system/cpu/possible (falling
+> back to 0..(cpu__max_cpu() - 1) if unreadable or empty) and an O(1)
+> logical-CPU-to-slot table at load time in bperf_load_program(), free it
+> in bperf_cgrp__destroy(), and index PERCPU_ARRAY buffers by slot in
+> bperf_cgrp__read(). Also include <stdbool.h>, <stdio.h>, and <stdlib.h>
+> explicitly.
+> 
+> Fixes: 944138f048f7 ("perf stat: Enable BPF counter with --for-each-cgroup")
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
