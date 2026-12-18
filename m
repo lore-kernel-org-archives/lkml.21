@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588826;
-	b=aXlXAfoQasSPVjuXkFhKnt/aOYp10G/gruIB0XvSEiBAKjyS/CI8BOzSW5c98iZk3Z8w
-	 yKSk4Esnt8gzPDnGyC1M+9I2W+VOdRCBrJhn1iENeBrw7bwaHNgmhoqW7MHj1kDt+bd1i
-	 OoPQ+SqD+8yvTRahM5ga6oZ8+p5iL1l+F7eKw8bqt398ZzEmP0Ih9/NJEGnLfadWfYdAM
-	 8aSiexGI7sV2Dl7f0+bhhBLti+Kw+nq7KfFZzrUViIlMxa6mNMU8FCkERsFrURvKmGnVK
-	 sQ89nIqs5wMyWNSUgz+2g25lu5TFw+z7IGYBrpGZGA1P7CMJ/TMVAP/Sow8snnUakDg==
+	t=1797588838;
+	b=3a5cj4lCoOL9W6utHWCIiIxS3Ekm67/ZBX5PJM1mjKbLcIPJ/0mRIDgWbvp5hIXc9msX
+	 bqfsvCrDynbn9UjlWwJuc8oJtsMYPdHDQuKCWUYRacp8Ps5dAJZ9KaDkR89CQagDplvff
+	 yLR50k6O6pFHO8WhM73vwHcJtFD1Fn036hWmOXeJfpg8P41iZTypjRp5cnr4JvjM2k1KQ
+	 +833KrfGsBC7UM+C3m6XwJnE4bN/PZC/0iefXLnLe3lP1l0D21s9QUZBkQJS5Gw3Hn08u
+	 in8JhUDDrNoaDZq4MWpVlVdx/mLRGZpe2JZTsHeLJhtCh+pAzMC44SliO91xC94eQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588826;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=Y1lyz9zEP09ekhrahpxSgrLpYiLqdMEacdPePb8naID+h89JCx4NQBaEHyY2E6z1yCHf
-	 z8leUTg3tdKNVOfbxgaMBTJJwB6PfwoHri7aOyRM4LVvgEXi461Kf3S7+9IudCmjyKUKN
-	 MEb9wk0p668va/AFWbxLgGg35Y6z2ay16ROaXa22eya9896umOo068dTMLhUrr1+Jio82
-	 BQ+jywBZwKMhCZz/shQLuDpYIuOfKY6/kqbpm7H8Wr9KsN6TcIS3BteDmWwxKFm9pqP0v
-	 +FUUtL5dG23It/rKVjH7V0bNn3lpfSiNZzH8M9loi77y61QCeSC1aA3wxofwvDRwD5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588838;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=;
+	b=xqq+m3D2BXMyroj/c+RArU8c4M35E+F2zuEmZ+4lUawxDWUkxjeGVPMoMmhvuqUo37uG
+	 uQI5DMKZ1MW0JoQYJzdeU3pM2SAJinwd+7++C3BM9byup0T1CRqfPhVGm3/Jo9CHDVMVQ
+	 b28WccERH/RYP/1sqY6GnQxtZiu5BhjvSzbUJkGzTMZs3XxqVHHqMiOCMN9HqeskDKUQb
+	 kkd6mvSqbR66JejzsqTwRWQfyIunwLy3c1c1NryfCmXDtXL3MWdEMUVX4233kR+g/S3kF
+	 PydS28MRK9py82Ky6JVFDt+gB9etXTfyjBv6sbnKH7ZjIVh8GbdHG7FG0ng5l9CAGZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=VgUdlR4Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IAVQPE4e;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="tcw/B2Ul";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B289C606A6BF;
-	Fri, 18 Dec 2026 10:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B289C606A6BF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB7C606A32E;
+	Fri, 18 Dec 2026 10:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB7C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=VgUdlR4Z;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=IAVQPE4e
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797588824;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=VgUdlR4ZmnQ4+oGDnc24S4SnKyiZgdHQiX1vWJ/DCk9rNqaxo6DRP9rIWDlEh9c7IMo0PQ
-	gOxic1Wyc4IvyIrXhYy8dHGQuogtBv4pfBYSaJKssh4YmC5bTNpUCG9JOJdBsbnIUjxn4a
-	QqD1Z7eaOycIASnCI/my8CAtlLen1F/yKG6Ude5XLYyj3Wf3IfyJ8wYkphK5rIkXGswPhI
-	I/1b3UJRDsesors5KwiZEFtcrABQCLfwml4up5/Amq0Il72Wlfc4nYmBuKAjDGSFCZiYwZ
-	6zibGnyiTbd4WbykwZMOngW65q8f8osoVNVDwOIn5xNJI5gJ2tSsNXyCYCBkLQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797588824;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MgIkRwe12NK0qTNh5luwz53xiCYQkF86NbhrohcH2fg=;
-	b=IAVQPE4eW4G+SkhIa4P/R1y6KkoYjj0+tDtQZtOh4TQq6O2keSK3V3FrFjS8MhD7aX6tpx
-	UOOrskA3+v4ppXCw==
-To: linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v8 6/6] Documentation/sched: Replace wrong reference to CPU affinity
-Date: Fri, 18 Dec 2026 11:13:31 +0100
-Message-ID: <20261218-sched_dl-v8-6-f0eef46f2941@linutronix.de>
-In-Reply-To: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
-References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tcw/B2Ul
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=; b=tcw/B2UlreBt7u2D24uXwqVX4o
+	VC8ZPERfaHZDJNVDJgaFJfQptQgurAP7uz2rS6nn2emmRB5sZR8SX7gZh6QCQPEEE+D0Yy9weCLBF
+	FytIrO9ZT/wcrfkmFnX9vsttThRW5iAttiPi9Yzd6s+/iQzb7C5Gr1H6LS3AV6WK3iTM=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeUy4-005rtw-Sn; Fri, 18 Dec 2026 11:13:40 +0100
+Date: Fri, 18 Dec 2026 11:13:40 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	Georg Hackel <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
+Message-ID: <3aa94eb9-14c9-426b-93dd-518b8c2dae88@lunn.ch>
+References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+ <20261217-umac-v4-5-5b09ed224277@9elements.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,44 +76,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-umac-v4-5-5b09ed224277@9elements.com>
 
-Sashiko complains that the reference to tasks_cpu_affinity in "System
-wide settings" is wrong and was stale before.
-The sentence says that it would be ideal to run -rt tasks from a
-deadline server. This is the case since the introduction of the fair
-server.
+> +	umac->phylink = phylink_create(&umac->phylink_config,
+> +				       of_fwnode_handle(np), umac->phy_mode,
+> +				       &umac_phylink_ops);
+> +
+> +	if (IS_ERR(umac->phylink)) {
+> +		err = PTR_ERR(umac->phylink);
+> +		umac->phylink = NULL;
+> +		umac_cleanup_phys(umac);
+> +		return err;
+> +	}
+> +
+> +	if (umac->use_ncsi) {
+> +		err = phylink_set_fixed_link(umac->phylink, &state);
 
-Replace the reference to tasks_cpu_affinity by mentioning the fair
-server.
+With a fixed-link node in DT, you don't need this. phylink_create()
+will parse it.
 
-Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
----
- Documentation/scheduler/sched-deadline.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
-eduler/sched-deadline.rst
-index 9ee844d370089..12fd4584f65e1 100644
---- a/Documentation/scheduler/sched-deadline.rst
-+++ b/Documentation/scheduler/sched-deadline.rst
-@@ -581,8 +581,8 @@ System wide settings
-  -rt runtime. With !CONFIG_RT_GROUP_SCHED the knob only serves for the -dl
-  admission control. We realize that this isn't entirely desirable; however=
-, it
-  is better to have a small interface for now, and be able to change it eas=
-ily
-- later. The ideal situation (see :ref:`tasks_cpu_affinity`) is to run -rt =
-tasks from a -deadline
-- server; in which case the -rt bandwidth is a direct subset of dl_bw.
-+ later. The ideal situation is to run -rt tasks from a -deadline server (t=
-he fair
-+ server); in which case the -rt bandwidth is a direct subset of dl_bw.
-=20
-  This means that, for a root_domain comprising M CPUs, -deadline tasks
-  can be created while the sum of their bandwidths stays below:
-
---=20
-2.55.0
-
+     Andrew
