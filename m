@@ -1,41 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557905;
-	b=VP3w2oWklG7KxLgxE7oNdJB/4wzXpDB5SNtwAXg8jUhWZqS5BmFSgk8NhOqdMgjtrqS0
-	 GfPUirwuzgO6LVeqsjFIGdc6go0IAvAzB2lk0QyGsrE2lYV83tu8JTcrfibCZV5owQuwl
-	 bbKCByyGk4hnmnFGmuyGn0ucMaJH7pl2mNtjhXmdA+xQqg63fj+JYkpycGJ9B7xmrbB6b
-	 Vp0rommcpZlnud4a4Sl1iNdigPpwVsFw/VqMYbKnH2RDsNdl3zXhDQZdH/+qfNN+HeHD+
-	 7puGVLKwZijRTiuWVb8jWiijTH/NS1v4pz+74m45uMuI4F7ahT8SqaoOh5s4UC+DxJw==
+	t=1797557904;
+	b=lQATk7YWBwh3oYPKcCjXoMO8uM0to0Ym032HHmwzzYuJGRIizhPavj8BdUyEfYGPxXMY
+	 HUrGoJdMju4m5vkmU42OKdLDT1WePLhR8SSqpwnkmfk0lo7tFdHRqYeph8m6HRQKsZ2EW
+	 B8k0a15AFZ5H0eIIiRA8uP410PVy38BieQGaMFbRtEY7TnpzDXyZuGDxhU/PVyRov/m4Y
+	 jad7J+2QcQOscHXrhtpXlDMnC3sP3g7PGQnPAuFmUCLYXZP52mIGBxvk9CXg8JHoNaWdW
+	 j6o5NrnuWdWlS6FFIvT3WKx49GLHF+fSFnTwUe64uy5MJL56s3QxDat73xBkjAEKx0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557905;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557904;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GFefIa7KtAkP3vCV76stbqYbWokuKYM5hRkjVLzyzAo=;
-	b=aSNckbT066VAVJiUMUmmk3mqUu7a4SfKgnOK4XMAIVXQrgLQkTCY/0XUQMeWAN2ofD/D
-	 QBGrpNB7STpHrSvZLGPbam9mDnoNcHp/aQi8yLqhHmOYGA8TPFmdlAlnLckx09CqiDPIc
-	 8wSqf3sGql9SVamruDQLZO1ZbTTMJLB5btYi8rU++58VvHVHXFQWhuGkQWIcpBepnKAa0
-	 U/v6NF5XCaj9xKRBT0rSHoQjo4C4wqPVQ8IM/0tdT1C4bAB9hkoG+MBr5kLOJxdZnMOgD
-	 tzo1vBD8AR63G4MQ0IjuNJ4EgGn3vXzSc2gniuyZ3LWg5J850kIrPNMG5Dh8pBekX4w==
+	bh=c9rFasqajDpLjbdxE6RQZqtH38bgRMhKwHocAuh3jww=;
+	b=pW2xq2PfsBlS800TmDhBlOQMGO9ORJ6NYVosyQAahmzhmhC51VIjEDLsZUuigtSr8eqB
+	 Ri/jwCPOOI4qZ1xZYvTpJeTRFvktuK8c/ZaMq/tvVojR6fRgfveoKD/yUEGfp7HlCacaW
+	 T+PUriMuOC1geJ5v90tYKGicEskNsbmJSvmfIrX5YNBCubmxQ8Gd0s5iEkGGijVKV2nvA
+	 5Ch2tfG3iZjs2vPo4fBYBBCG/ajAbniWJd5zgMmiNp/Ge3svpdMloCgdCV9sAYEoDLOGM
+	 CHdlUhkzSD5T7DGZTayDvWTrneXLKCUxZFzE7bIhEdEAcr289QinMMJK729Rzf+ZJIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.98
-Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oJKjKqZl;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6A3606A31D;
-	Fri, 18 Dec 2026 01:38:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6A3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07447901|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.513685-0.00305416-0.483261;FP=11808368250457807966|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=27;RT=27;SR=0;TI=SMTPD_---.kQZq7OZ_1797557897;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kQZq7OZ_1797557897 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 09:38:19 +0800
-Message-ID: <e449e715-593e-46d8-95dc-f23f343c1b27@open-hieco.net>
-Date: Fri, 18 Dec 2026 09:38:20 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BBA606A32C;
+	Fri, 18 Dec 2026 01:38:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BBA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oJKjKqZl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797557904; x=1829093904;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=c9rFasqajDpLjbdxE6RQZqtH38bgRMhKwHocAuh3jww=;
+  b=oJKjKqZl0Z65uN48eZJLUbo8Do4CP2qpA2djrq0hTvFa+TuLvvj1jU/w
+   40ZMqbov4IEQwdmAeOq2F4Isdx8wKp6n0nHdlyaQmHXxgC30fgRBMVp9F
+   qsR+j5Hx4hXl9K8FipNl31y9tGoCf5ccDyjbKaQdTBI9uCxYETcrR8Dmo
+   av8S9vrpQO6uJcN8ZbcykmJjo+6tkB0CKYda8tc/SHBexg+lbQ3rzHxdx
+   fvYus2bh8g1LpaPRLkK+EEK+cxSGWruk3nwAqhyPEgG0o7Arr5xNi+TTS
+   5Hv81nBqI7Tq6LaeRF8i695MtWqnWKnIO+ZOPphr0kLYk6Qyr0EKsj6pT
+   Q==;
+X-CSE-ConnectionGUID: 5WeBt3x0TCafYKSU/TV3Tg==
+X-CSE-MsgGUID: O0sZH5WMRkygvARDZfGwNw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6610416"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6610416"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:38:23 -0800
+X-CSE-ConnectionGUID: 4MjGp+lQTIi9Txm7pIVwGQ==
+X-CSE-MsgGUID: +eIQiFDzT1CrnptPh4gYPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17733262"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:38:20 -0800
+Message-ID: <10eb33c1-118b-4481-9ef9-e7599c62eed5@linux.intel.com>
+Date: Fri, 18 Dec 2026 09:38:17 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,137 +73,105 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/20 v4] sched/eevdf: Add min slice check when selecting
- CPU
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com,
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
- linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org,
- linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com,
- arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev,
- qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com,
- sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
- elif.topuz@arm.com, qiliang.yuan@linux.dev
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-8-vincent.guittot@linaro.org>
- <f35ec225-0db4-4380-b873-64d6b47ed46d@open-hieco.net>
- <CAKfTPtCwCzeqzBiH+Z_i2LMV=Nh9UA7i1TM6eNp01gSwXEONNQ@mail.gmail.com>
- <7bba667d-6323-4488-ab18-966b35a0f2a9@open-hieco.net>
- <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
+Subject: Re: [PATCH] perf/core: Fix 32-bit truncation of address filter file
+ offset
+To: Nikolai Dokutovich <ndokutovich@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261217191110.35-1-ndokutovich@gmail.com>
 Content-Language: en-US
-From: Li kunyu <likunyu@open-hieco.net>
-In-Reply-To: <CAKfTPtCg05XiyHrmRWq5RYJcmrO9Q3hYjBTYfYvmm7rJUH46BQ@mail.gmail.com>
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261217191110.35-1-ndokutovich@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+LGTM. Thanks.
+
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
 
-On 12/17/2026 9:24 PM, Vincent Guittot wrote:
-> On Thu, 17 Dec 2026 at 11:27, Li kunyu <likunyu@open-hieco.net> wrote:
->>
->>
->>
->> On 12/17/2026 5:56 PM, Vincent Guittot wrote:
->>> On Thu, 17 Dec 2026 at 09:22, Li kunyu <likunyu@open-hieco.net> wrote:
->>>>
->>>> Hi Vincent,
->>>>
->>>> On 12/11/2026 10:11 PM, Vincent Guittot wrote:
->>>>> @@ -9096,14 +9119,14 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
->>>>>
->>>>>       for_each_cpu_wrap(cpu, cpus, target + 1) {
->>>>>               if (has_idle_core) {
->>>>> -                     i = select_idle_core(p, cpu, cpus, &idle_cpu);
->>>>> +                     i = select_idle_core(p, cpu, cpus, &idle_cpu, &slice_cpu);
->>>>>                       if ((unsigned int)i < nr_cpumask_bits)
->>>>>                               return i;
->>>>>
->>>>>               } else {
->>>>>                       if (--nr <= 0)
->>>>> -                             return -1;
->>>>> -                     idle_cpu = __select_idle_cpu(cpu, p);
->>>>> +                             goto abort_idle_cpu;
->>>>> +                     idle_cpu = __select_idle_cpu(cpu, p, &slice_cpu);
->>>>>                       if ((unsigned int)idle_cpu < nr_cpumask_bits)
->>>>>                               break;
->>>>>               }
->>>>> @@ -9112,6 +9135,10 @@ static int select_idle_cpu(struct task_struct *p, struct sched_domain *sd, bool
->>>>>       if (has_idle_core)
->>>>>               set_idle_cores(target, false);
->>>>>
->>>>> +abort_idle_cpu:
->>>>
->>>> I'd like to share my view. When we cannot select an idle CPU, we could try using
->>>> idle CPUs in the nohz mask of the LLC scheduling domain. The code is as follows:
->>>
->>> Accessing nohz.idle_cpus_mask is cureently costly (in particular on
->>> large/numa system) that's why we don't update it at each and every
->>> exit idle and why we don't use it here. Some proposals have tried to
->>> split it per Numa node/LLC to reduce the overhead of accessing it. If
->>> it were cheap, we would use it instead of looping through all CPUs in
->>> the domain.
->>
->> Thank you for your reply. Next, I will check whether any patches have been
->> proposed to split nohz.idle_cpus_mask by LLC scheduling domain. If feasible, I
->> will implement this part in a follow-up patch.
-> 
-> This would be a starting point:
-> https://lore.kernel.org/all/20261001192849.74788-1-kprateek.nayak@amd.com/
-
-Thank you very much for the recommendation. I'll first review the work in this
-RFC series, and then see whether I can contribute to it or build on it in some way.
-
->>
->>> Your proposal below add one more for_each loop which we don't want
->>>
->>>>
->>>> +#ifdef CONFIG_NO_HZ_COMMON
->>>> +       if (idle_cpu == -1) {
->>>> +               int nohz_idle_cpu = 0;
->>>> +               struct sched_domain *sd = highest_flag_domain(target, SD_SHARE_LLC);
->>>> +               struct cpumask *nohz_cpumask;
->>>> +               if (sd)
->>>> +                       nohz_cpumask = sched_domain_span(sd);
->>>> +               else
->>>> +                       nohz_cpumask = nohz.idle_cpus_mask;
->>>> +
->>>> +               /* Look for idle CPUs within the LLC sched domain. */
->>>> +               for_each_cpu_and(nohz_idle_cpu, nohz.idle_cpus_mask, nohz_cpumask) {
->>>> +                       if (!available_idle_cpu(nohz_idle_cpu))
->>>> +                               continue;
->>>> +
->>>> +                       if (!cpumask_test_cpu(nohz_idle_cpu, p->cpus_ptr))
->>>> +                               continue;
->>>> +
->>>> +                       idle_cpu = nohz_idle_cpu;
->>>> +                       break;
->>>> +               }
->>>> +       }
->>>> +#endif /* CONFIG_NO_HZ_COMMON */
->>>>
->>>> As mentioned above, if the code performs one final idle CPU lookup in
->>>> select_idle_cpu when NOHZ is supported, do you think this final attempt is
->>>> necessary?
->>>>
->>>>> +     if (idle_cpu == -1 && !choose_sched_slice_rq(cpu_rq(target), p) && slice_cpu != -1)
->>>>> +             *best = slice_cpu;
->>>>> +
->>>>>       return idle_cpu;
->>>>>  }
->>>>>
->>>>
->>>> --
->>>> thanks,
->>>> kunyu
->>>>
->>
->> --
->> thanks,
->> kunyu
->>
-
--- 
-thanks,
-kunyu
-
+On 12/18/2026 3:11 AM, Nikolai Dokutovich wrote:
+> perf_addr_filter_vma_adjust() computes the VMA file offset as:
+>
+>     unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
+>
+> On 32-bit kernels unsigned long is 32 bits, while a file mapping can
+> have a page offset large enough that the shift overflows.  The truncated
+> offset is compared with the filter file range in perf_addr_filter_match(),
+> so a filter matching the low truncated range can be applied to a VMA
+> mapping a different part of the file 4 GiB or more away.  perf_event_mmap()
+> in the same file already casts vma_start_pgoff(vma) to u64 before
+> shifting.
+>
+> Use u64 for off and widen the comparisons in perf_addr_filter_match() so
+> the full file offset is matched.  Replace the endpoint-sum range checks
+> with subtraction-based half-open overlap tests so that adjacent ranges do
+> not match with a zero-length range at the 4 GiB boundary and endpoint
+> additions cannot overflow.  Use min_t(u64, ...) for the clipped size.
+>
+> Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  kernel/events/core.c | 18 ++++++++----------
+>  1 file changed, 8 insertions(+), 10 deletions(-)
+>
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 0b015a868df6..0ea60e68eab6 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -10074,7 +10074,7 @@ static void perf_event_mmap_event(struct perf_mmap_event *mmap_event)
+>   * Check whether inode and address range match filter criteria.
+>   */
+>  static bool perf_addr_filter_match(struct perf_addr_filter *filter,
+> -				     struct file *file, unsigned long offset,
+> +				     struct file *file, u64 offset,
+>  				     unsigned long size)
+>  {
+>  	/* d_inode(NULL) won't be equal to any mapped user-space file */
+> @@ -10084,13 +10084,10 @@ static bool perf_addr_filter_match(struct perf_addr_filter *filter,
+>  	if (d_inode(filter->path.dentry) != file_user_inode(file))
+>  		return false;
+>  
+> -	if (filter->offset > offset + size)
+> -		return false;
+> -
+> -	if (filter->offset + filter->size < offset)
+> -		return false;
+> +	if (filter->offset < offset)
+> +		return offset - filter->offset < filter->size;
+>  
+> -	return true;
+> +	return filter->offset - offset < size;
+>  }
+>  
+>  static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+> @@ -10098,7 +10095,7 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+>  					struct perf_addr_filter_range *fr)
+>  {
+>  	unsigned long vma_size = vma->vm_end - vma->vm_start;
+> -	unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
+> +	u64 off = (u64)vma_start_pgoff(vma) << PAGE_SHIFT;
+>  	struct file *file = vma->vm_file;
+>  
+>  	if (!perf_addr_filter_match(filter, file, off, vma_size))
+> @@ -10106,9 +10103,10 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
+>  
+>  	if (filter->offset < off) {
+>  		fr->start = vma->vm_start;
+> -		fr->size = min(vma_size, filter->size - (off - filter->offset));
+> +		fr->size = min_t(u64, vma_size,
+> +				 filter->size - (off - filter->offset));
+>  	} else {
+> -		fr->start = vma->vm_start + filter->offset - off;
+> +		fr->start = vma->vm_start + (filter->offset - off);
+>  		fr->size = min(vma->vm_end - fr->start, filter->size);
+>  	}
+>  
