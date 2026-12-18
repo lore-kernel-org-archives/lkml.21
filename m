@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797554841;
-	b=21/T3zYBIHju3bDlwUBDDNRKAS5rWghgmExm3dImTBLSVdoccnddk8b9ix3kLOHhhyHL
-	 Sv0hQpWSC4R6//A4a16Xvz+rPds6D4wzUnJjYwInKWlrfDn+JsZXjlbMYx3Dt5rqull5h
-	 ey5JuZPmDv3j89UfagICmipQQ8rnVMHVPurV7QQAOiiPdAFygKsZkN3sdu25rH9eSQAOH
-	 xjf3lf2afVEmzVo+xRU9rimR827eTOfifH+Ky7zar2hi4h6ZN674h9lW4ErFiDeOZlf6f
-	 JDzq8K5SZjO4C36B0tsemz1HpLxnLKcy9UaDQQSPHZQGq0q4AwLoX8MzcUzOrZ+5h1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9gtiT9y7bgfbzX7Ou9YmYegXqStIaWUhqkiLY5WWuqc=;
-	b=LBdga2lgPkSzuoQDb1CYE2bPFDQK/EZhUEBV9xpXUMXKNtQqBOZx9ZFNO5CkaUSMxr3C
-	 HNQqymFT5CMxHIA0Cwf3QSwNkNCpzm0CfUM5VMEnN+qOy4c4YlKBDRaHmvs7SOYqvbHzs
-	 mFSfTNIR8prWK7TOuQnG1akXbcr6BddumK3SGvgUCbgybuBlgW9YvRjAW3VEcTCrx4yTB
-	 SZZI/ZT6mC16lJvX8ujRkH0wCkcLqvgZhFgCioh5aWFqqyNp6c2Zk+sExhle2GCeFN+M7
-	 lYFpJdiwviakebyjSvB9IwKNO+SWVT4ht+UlqVc/Jg0r+3zqQOtA5tHchMo3hTgDwUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4HpjL8L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797554944;
+	b=Rw/tQMpPRz60z2yJq4zfGDtBQsCCzznm35E7REZb8gasYtxZEoklPCDKwW3y7buNcgy3
+	 mJhSc7Ye6uUxsy0L12YbM1/VwC3l+Olqg32M1snRbxS4rYxWYwoE5Q1GcrrcETPAJzGxP
+	 yvLKG/2yoA54tSdJuZ5FevQp3UgyTyoLlM8WBkkBCN7UrPAivtumd8IYpCn/B9YTs7yRe
+	 +AwpJHvCGjtIlJEsNAxh0LhwgvgNCGi9KAReMAZO9h4AT/TKuboV8i0szt3cfTVvFD7+k
+	 n8IMlnVNU2uRrxL238C6AKPDOniD0AAqwGMNS0KgVI6s3wKozckb4E0yMH/74IPa9MQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554944;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VwBpZdPDtPqp2cPYiITyaRflrR8sIzcmUId0mNL4s6U=;
+	b=nglWizaIS1c4z2k8hCkRct8Yf+5/cslKaOZ+YIjh2WjX5OaN3+uBj8l0s4KxHYSUu2la
+	 60M/PJxWILZJn+QdL83rHvTiunqB1UbeT7+sFZ/cHMRcwJQn+k1OgPDBkriLVVnC3tBLq
+	 tnBg4aaFUqVB22Tyj/d8yTJ3XBhvllpIG/Xl76O8RiFrrwdRb/yF69rnnJhdkOG2l3zvx
+	 YIjoOGRgkNI6j3HOx5zv/c/Z5/EUt10bywaQFYlNIYBYY/qKaOA9R0sReQHdxxfB8awje
+	 gLuNb6tT8TAkHgC+0kTRS3M5Q6mKHa8z5zVc8RjADk9+wo1evl6pvqqGTwNn6RsuZMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBbLAHR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59502606A323
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59502606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C02606A323;
+	Fri, 18 Dec 2026 00:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4HpjL8L
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso21845e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:47:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797554840; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q9BcY+iM9DiYk2OANbKVecfo5rNeOxK+ZBBOrOQut2LZnc2x3e6o8Ik+jTQY0YCKP3
-         yEyLMUVs5wq2gi+FhPo8bn5WOeU9iOT3ybQbQJ3l9t/BcaQwBe1oc35fiywqTDwPRAf4
-         KWBE+tGbumJGGyxHe7d1U3VhIlhHAvrEsi7PFYqKGXN4JCx6pAfSvA1n5QhswMkhNDRt
-         Wjb3y0X2peXzPfHErmv5/EcCEp2DtOiNp/TRdk9pLeBVRYYt3pQ0K3jvQQtbjcJql1iw
-         3Io8w6PGus88J1ayj3xx24UVbVuL7Wf6Md3wuIRGh6itMiHB1OCTc9SX/DFz/rSxEUrQ
-         I8Uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9gtiT9y7bgfbzX7Ou9YmYegXqStIaWUhqkiLY5WWuqc=;
-        fh=Wm0g9WlHtBTt5ZVh5fGGb785RihxFGqtCim3Ew59+HQ=;
-        b=LRNWlK+ZDm10mFtjbBqDes/Odmmt4DhFZkdd9WEyV+ydF2IjBYsEQMkFEeW3W5WVcZ
-         t7KxbbvurkMl2y0i09dF7RKn090eqTV0CoXnmnPmkYNAuwNTlrSd84Frl09aKFuZX5id
-         3rGpCvqHrpMU2M/1mXbt/pMxF34lOzPBND634NWUb6rFj2MEJGSqypLspZfrfKvAVV+h
-         6VDlx1aKM6n6cTMAt7bjNouVgR+551iUpt7TcGnmusWcOeHL3w9HA8YWPFTBRnq9yS7d
-         HCL+8kVKvJRA25rEI9MEd8zVnYlCVC3jO6lfLlGxWxqXIvTP31ly6RqhDOmAJSiq22DH
-         CTiA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797554840; x=1798159640; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9gtiT9y7bgfbzX7Ou9YmYegXqStIaWUhqkiLY5WWuqc=;
-        b=R4HpjL8LB7S2SKYGU3T4Qq7MaIwkZjKZ7CbmjlWQimUAMHM/HiSRyKDQaQdBOnbEJx
-         r3/a11QyjRPGPWxD4kJiarxhi5zXBosqo7+2RqOr6MVO7bq9uFfirpoTNqp1npCTVZAf
-         Mo/eDkarsu8boKCrZxFz74qkxva5iFPVrBDfDTpUARXAFvFv2yhFAAc+kqdUlTCdeJB5
-         Go11BLx/whxqQ0pgBVj7aRuuJJa4l0VAlQnqk7ncAAAg3Uaedf0I4KL0Z5k7MoGvKMkJ
-         Z1YGn8qB0DpJEtAfR00NG5ByGqra4qH8XEclNPId5wDMZyIOpr88LvvV0hhF7mUbMF2l
-         YX0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554840; x=1798159640;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9gtiT9y7bgfbzX7Ou9YmYegXqStIaWUhqkiLY5WWuqc=;
-        b=LlIV17iBeuFvVAO/gyx09RZgjl2z4+AtXS4P2g2DtCd5pnrG8D2zZLiE+br2/i9AuZ
-         qkILbr8ACGeThRsvMCCdbzB5k5bT49rs6st6kenNZqhm293/O//3K3ScOzw7jwMxOePv
-         byFpDWGByYivuXqI2Dc/SBBXRPYzybOoV3inxecdJm5RW86/ckWdmTOvMgsY7O+QltvN
-         jHdEJnFDwJo/bQhB8RkV5voJdL0B9kWR9AY20nFaZNyiBE6s4yvRuAjjxrZl86Latua3
-         fyaFl+xNXNkdK2qQplt5XuFVblM1t3YsXIOYGcNo5VLpjjOrJf3c4dfTtTKxkpuyYXP5
-         1dwg==
-X-Forwarded-Encrypted: i=1; AL+hErFS7aKpXQmAW7j3FAGYPpBclOINl+94f6U1VlSqzKD3JQBxU71yc+mtiRvHvYEuGLYbRFC980PKxcEMgJs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEn2+E2VoeuWZIZpvT2DoQW0VYNePcyyFCLBgF6SlJ17/midNvJ
-	NhIwLAEd6lMFqnlxToX+m+cpyIHQhB1IdjHfOq8p3sc/7wxRZuG8M4TPyX3jUVMOFk0xXahRPul
-	iTXkrOJ7ae3ORWZPHkC6EgfSlXnhViQz3rqzmo7y/
-X-Gm-Gg: AZFdTZcfJp74Tvbd+7A/oXD1bOCOpfIfEY8y6+N88f14v6KmOfNAQQeZPrlD8TCQ/WZ
-	Swjm+kJRKAS46UkPvoTAzFikIr5vR2hG0sU3vGmXg1eRdQbxdO6CCyMq4c6lnL0aEBbzT9RGDk3
-	q9emagVOjxTl1vLgMjIPZfo/VtoBu+aw8yZMB+X7+3FVlUONfyz1n/klVHSmsDuGvsSGsKQpsYM
-	e3Pt6aPXSfUGpNGVfXzzHM1+SWQAsMlll2ic5I3tq11coqlp7BqG8xEvHY3CNstB+eAzrtp1+X8
-	S2+Nf2gakZjazoGxHnyyuyO/Knm9sxO+W9RXqsc/jFmGVwmRFuXGqSVUUNvKt8ohE95UJMZwhF3
-	7xKSserZGwS+bozo9rzAJYX8tvvrvJ1qA782FBmkejkS9PunrGwcQPkCoRkeOgcOokqKcc1hnTw
-	HwJwdXKj+p9JlP4zvxgGd+pN4CP0zXRrpexcybmKJOuW15
-X-Received: by 2002:a05:600c:468c:b0:4bd:a6ff:a2ce with SMTP id
- 5b1f17b1804b1-4bda6ffa5bamr21635e9.32.1797554839374; Thu, 17 Dec 2026
- 16:47:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBbLAHR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CBE71F000D9;
+	Fri, 18 Dec 2026 00:49:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797554944;
+	bh=VwBpZdPDtPqp2cPYiITyaRflrR8sIzcmUId0mNL4s6U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OQBbLAHR7r5FrfMEGQXEWKB5yJBZ4xtAEDd7s3+7vsOa3hrR+gduBzUQ//AAcwhFf
+	 DYBBS0eNCodlLutDmmW13TKUDFVr5n9YUWKdg6kO5zY7a2587MSUuiQWzcklNfH+XE
+	 1Y23gYVOkWwA5JU0vLLnsVwg/X21wVBpAplmklytB0nc17pZ9RJHKDbnbJ9EqMIIDL
+	 dk/GbFkHNBmDud9dVIxP/mYk73TRvN2Uqw7XXzVB+PMlJli0XYhCifPYm1G177emN/
+	 sqt6vaKe0dZMzU++m0JUImaAGk2XAsAy9mYkHlu5iSiELZMIVWZP6S/fvLNoGwxaUH
+	 82GH+iI9+u24Q==
+Subject:
+ Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator management
+From: netdev-bot+sashiko@kernel.org
+To: elder@riscstar.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ daniel@riscstar.com, ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ devicetree@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ maxime.chevallier@bootlin.com
+Date: Fri, 18 Dec 2026 00:49:02 +0000
+Message-ID: <179755494298.3147.9098095213155782489@kernel.org>
+In-Reply-To: <20261217001248.2558159-3-elder@riscstar.com>
+References: <20261217001248.2558159-3-elder@riscstar.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,41 +68,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217234536.2274583-1-cmllamas@google.com>
-In-Reply-To: <20261217234536.2274583-1-cmllamas@google.com>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Thu, 17 Dec 2026 16:47:06 -0800
-X-Gm-Features: Aa3M54r3f-fvKQY_5FT64MDFXJcuq00_A6qITPRyoJZt1a3WENdZInem6x_jGqc
-Message-ID: <CABdmKX36X5iinFbQzMxoZXsLTYw8my2QOk0Fx7Lo_qVA5NsGUg@mail.gmail.com>
-Subject: Re: [PATCH] dma-buf: system_heap: unmap with DMA_ATTR_CC_SHARED
-To: Carlos Llamas <cmllamas@google.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, Jiri Pirko <jiri@resnulli.us>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Jason Gunthorpe <jgg@ziepe.ca>, kernel-team@android.com, 
-	linux-kernel@vger.kernel.org, Leon Romanovsky <leon@kernel.org>, 
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>, Brian Starkey <Brian.Starkey@arm.com>, 
-	John Stultz <jstultz@google.com>, 
-	"open list:DMA-BUF HEAPS FRAMEWORK" <linux-media@vger.kernel.org>, 
-	"open list:DMA-BUF HEAPS FRAMEWORK" <dri-devel@lists.freedesktop.org>, 
-	"moderated list:DMA-BUF HEAPS FRAMEWORK" <linaro-mm-sig@lists.linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 3:45=E2=80=AFPM Carlos Llamas <cmllamas@google.com>=
- wrote:
->
-> In system_heap_map_dma_buf() the cc_shared buffers are mapped with flag
-> DMA_ATTR_CC_SHARED but system_heap_unmap_dma_buf() unmaps these without
-> attribute flags. The DMA API expects the flags to match as explained in
-> commit a34bd60bdaeb ("dma-debug: Ensure mappings are created and
-> released with matching attributes") so pass DMA_ATTR_CC_SHARED to unmap
-> as well to silence any "device driver frees DMA memory with different
-> attributes" warnings reported with CONFIG_DMA_API_DEBUG.
->
-> Cc: Jiri Pirko <jiri@resnulli.us>
-> Cc: Leon Romanovsky <leon@kernel.org>
-> Fixes: 78b30c50a7ac ("dma-buf: heaps: system: add system_cc_shared heap f=
-or explicitly shared memory")
-> Signed-off-by: Carlos Llamas <cmllamas@google.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Reviewed-by: T.J. Mercier <tjmercier@google.com>
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In drivers/net/phy/qcom/qca808x.c, qca808x_power_on() turns on
+  the avdd18/vdd/vdd18/vdd125 supplies.
+- [Medium] The QCA8081 rails come up only after phylib has released the
+  PHY reset, and no reset pulse is ever issued once power is valid.
+- [Low] net: phy: qca808x: unconditional fsleep() in qca808x_power_on()
+  if !REGULATOR
+
+--
+
+net: phy: qcom: qca808x: Add regulator management
+
+This patch makes qca808x_probe() turn on the optional avdd18, vdd, vdd18
+and vdd125 supplies for QCA8081, using devm_regulator_get_enable_optional().
+The regulators stay on for as long as the device is bound. If any supply
+was found, the driver waits for the reset-assert-us delay before
+returning.
+
+> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
+> index 59084c03e7a95..ec05b77b99542 100644
+> --- a/drivers/net/phy/qcom/qca808x.c
+> +++ b/drivers/net/phy/qcom/qca808x.c
+
+[ ... ]
+
+> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
+>  		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
+>  }
+>  
+> +static int qca808x_power_on(struct phy_device *phydev)
+> +{
+> +	static const char * const regulator_names[] = {
+> +		"avdd18", "vdd", "vdd18", "vdd125"
+> +	};
+> +	struct device *dev = &phydev->mdio.dev;
+> +	u32 count = 0;
+> +	int ret;
+> +
+> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
+> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
+> +		if (!ret)
+> +			count++;
+> +		else if (ret != -ENODEV)
+> +			return ret;
+> +	}
+
+[Severity: Low]
+Does count still tell us anything when CONFIG_REGULATOR is disabled?
+
+QCA808X_PHY only selects QCOM_NET_PHYLIB and does not depend on
+REGULATOR, so this file can be built with CONFIG_REGULATOR=n. In that
+configuration the inline stub of devm_regulator_get_enable_optional()
+in include/linux/regulator/consumer.h always returns 0. It never
+returns -ENODEV.
+
+Every pass through the loop then increments count. count ends up as 4
+and the if (count) guard is always true. A kernel built that way calls
+fsleep(phydev->mdio.reset_assert_delay) on every probe, even though no
+supply was enabled. On a board that sets reset-assert-us for its reset
+line, each bind of the PHY waits that long for no reason.
+
+The impact is only a delay at probe time. Still, the count logic relies
+on a return value that the stub does not provide. The other optional
+stubs, such as devm_regulator_get_optional(), return ERR_PTR(-ENODEV).
+
+Should qca808x_power_on() return early when
+!IS_ENABLED(CONFIG_REGULATOR), or is there a better way to tell that a
+supply was really found and enabled?
+
+[Severity: Medium]
+Does this power the chip up with its reset line already released?
+
+By the time qca808x_probe() runs, phylib has already deasserted reset,
+and these regulators are still off at that point:
+
+mdio_device_register_reset()
+    gpiod_get_optional(&mdiodev->dev, "reset", GPIOD_OUT_LOW)
+phy_device_register()
+    phy_device_reset(phydev, 0)
+phy_probe()
+    phy_device_reset(phydev, 0)
+    phydev->drv->probe()
+        qca808x_probe()
+            qca808x_power_on()   <-- supplies enabled here
+
+Later deassert calls, such as the one in phy_init_hw(), do not toggle the
+line, because mdio_device_reset() returns early:
+
+drivers/net/phy/mdio_device.c:mdio_device_reset() {
+    ...
+	if (mdiodev->reset_state == value)
+		return;
+    ...
+}
+
+On boards with a reset GPIO, the PHY therefore never gets a reset pulse
+after its supplies are stable. The reset-deassert-us delay is used up
+before the chip has power.
+
+The reset pin is also held at its deasserted level while the chip has no
+power. The same sequence happens again on every unbind and rebind:
+phy_remove() asserts reset, devres turns the rails off, and the next
+phy_probe() deasserts reset before the rails come back.
+
+Could reset be asserted with phy_device_reset(phydev, 1) before the
+regulators are enabled, and released with phy_device_reset(phydev, 0) once
+they have settled? at803x.c in the same directory already calls
+phy_device_reset() from driver code.
+
+> +
+> +	if (count)
+> +		fsleep(phydev->mdio.reset_assert_delay);
+
+[Severity: Medium]
+Is reset_assert_delay the right value to wait on here?
+
+That field comes from the reset-assert-us property. ethernet-phy.yaml
+describes it only as:
+
+  Delay after the reset was asserted in microseconds. If this
+  property is missing the delay will be skipped.
+
+Its existing user, mdio_device_reset(), uses it only for that:
+
+	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
+
+This gives the property a second meaning, the power-up settle time. That
+meaning isn't mentioned in the commit message, in the qca,qca808x.yaml
+binding or in a code comment.
+
+A board with supplies but no reset line, like the binding example
+(vdd18-supply without reset-assert-us), ends up with fsleep(0). A board
+that sets reset-assert-us for its reset pulse width gets that pulse width
+as its power-up delay.
+
+As soon as qca808x_probe() returns, phy_probe() starts MDIO accesses:
+first phy_disable_interrupts(), then qca808x_get_features(). The latter
+calls qca808x_is_1g_only(), which treats any read error as 1G-only:
+
+drivers/net/phy/qcom/qca808x.c:qca808x_is_1g_only() {
+    ...
+	ret = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
+	if (ret < 0)
+		return true;
+    ...
+}
+
+Could this drop 2500baseT_Full on a PHY that has not finished powering up
+yet?
+
+Would a dedicated, documented power-up delay, or a fixed value taken from
+the datasheet, work better here, before device trees start relying on
+this meaning of reset-assert-us?
+
+> +
+> +	return 0;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217001248.2558159-1-elder%40riscstar.com
