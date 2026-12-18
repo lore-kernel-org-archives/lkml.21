@@ -1,96 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587593;
-	b=DGJPhSp+IwD3UUZiorFmkcrYu/2e6zno0YvXaRenrxBiqvRNjQhKdAmqv8i84d9OOQU5
-	 9qINZCQP434sVepJr7+tYViAeqqbgddaop4tap3MzphFXz7YgEORe2znq4WGs8mdcBCVq
-	 K2hpNxkhHt7BkfkYswq4XZHgRkjrpcuoLhr6U63EkwgGBiIfp6PYi6ihH0QOVl4GOtiWv
-	 HpbdiNsbtH/mDAENxLdNs7chhv8xw4/JxHpvRjAvj3OZLQLPx3StjpB4cYFjU0JO90/0T
-	 cwluUnxKNajIn25Ms0a68VsbpIsJAbbF4cUetXrsRZXHMlSO7ncp4Tkavd7iNiKdU1w==
+	t=1797587622;
+	b=O951rscVc5rfWKL1fRqmES5UYGMvVI/gtx3Ts/PPesgH9WNhU4H7DjUk61dN8qgc5jsX
+	 5eLNxa5Pk6e3Tt8of6Jt9PKW9m9vtL3odFwv9tJAY1JSTn4rLkC/8G/Ij3XrY4iSwMOtj
+	 HDTcKTg78IweIQ1PjajlsEgoxKdlc7Kefmn9YdLEixu/gLpgmXTmxhAJn7o9rxVw6t+5N
+	 xxL5UE+kpa8/ZALkDFisSCCi4N1AQhKlo3YI7yDoLwjUO5k4SHP+ctKGxEmmDCcKMm/AJ
+	 eE/yMMWldHYnanJG8uNE3zyLmZtugl/wW0WMXyAU7IPEQK1K5wvP1zsTsGkC6TEifDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
-	b=nJW18n0YH/OL+bHICjU9h4n3H+Ygu//o+1YNVlvMmUZJt4UIOblJrN+DPoenS0ttDFjA
-	 l+s4aXHmWd70HWMMkIMmXd2HIsrSjzGtWM56azXd333vk6wb6W94euUnLVZUrkrxVvIxq
-	 q+F2rWIUcia4tLS0tqpyYaEljrylq01woX4TIywjAwar3Oy3sEY+oJdNZ11YwTjUjl0nF
-	 H2fg1bJ6qmlRRJXURWIQQsVHqDuEjJczxEOciarMbML4TaDY/ogl8iOVx7wE/yMgJMbx7
-	 wAq0h1GQpV0dnquCbPYnJmRYc1P5rfn0j14dkxfs78mDHiGuNu7y/EcEcAEvVE7IPKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587622;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OKhWVbqqqByrHfgEh99L23pFWj4GP63T5x1lNpD0OwQ=;
+	b=yDyOxv08a3QqHjFzsKnRNOKYSJ53IKMMBfURjL1E0wvo78EJ+6fY+CSjb2OxlVCisxF5
+	 VOKPptN8IJtyrGEWBPR0JFboTFicxU4qelpViTTmt+is4twdI2tofJwCxjEDjvnqsk2dr
+	 Q1aJNWj49+mzbFWcpa+7lanx88ESVag472n7FlMxgdS+uQPwNuJlmiFIjybyeR2gTULFa
+	 UM1xIDHpmUYFCG0MC9S6zMfEIsGAtr1D+FpIyMpcxFhrqJXEdX6CSVdPGRch/0kHLDCpN
+	 na09yTsfIzuTHRWIiMY/0cel3hJSgq0PS0qiwBIt/jZf8yf357l1iZ/BAbbmS80nJRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tsGce0Bq;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BF8606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7BF8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tsGce0Bq
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1397893f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:53:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797587590; x=1798192390; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
-        b=tsGce0BqiUsGvPZmxqPKbypaykBK80sWS4RXic1Da2DvIKlS6ouSASVz1e9DLwIZba
-         ryqqh64xo52F7XoH4DHjNcKQedPrkhQWfj3+cbrzoExJGMA7AzRaoFc5KFgBvYYcluJU
-         ABKOUXyqTkKin2L/DbnSpNmbwjxo5maxXTyHS4ViNdgneRykGDLd6n35+oMoeKNzeF+j
-         TnoLf/yDVpgeZveLdlkZMX/CsX0HGYwasfix06YTX1NwVLTehnh9pUkwPDqnhC4hzKDP
-         BtURhdjJ1OUSoCDOb1doF4QM5teV+K9jaPZZBtbCk1dHQnAlX8Ezds8Yjlo4bl599xt3
-         bkAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587590; x=1798192390;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
-        b=Ar7JDavXSJGtPEXh7jdcduSRGJWu2XJd45gc8j4wGvQbUbrFOjJpmw+69onrYLaSsb
-         v5qsyOMZr51BI8FS3OQZpUkiUfxVNMFOvqcfC0zpaV2z8+CGzKte4MYBphqy6sH4mQ/d
-         gra7CMYinURjDVVbGrsBikBQAnYPCFX8MaEB9ZhUVbf+U2o4ZINbcZUP1f0UtzBTZb8D
-         4GngXAcFJLAOYHh9tumG+IsfnCjoRWRzahYSHFjPhUwDgTo8dr09yi4z+RNwX5166J/5
-         cYAdueId0ufOuV+DVZmdmOah34LT/DUXEnjW21XAQySYOLontbMRVyjBQvh2wxHPfyyY
-         xeVQ==
-X-Forwarded-Encrypted: i=1; AL+hErFKfBNr5idcAl14/20Jf3W0Jc0sTCc1YimwoBMIANxlx475k5GZTGPjHEGbYXoIrXqVvPBsjpvO7TMhAZ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7+k3/tJ6WBgiKw4IiRSdQ7MXGS+nDQCvUxdcu+ZA/pASMqry8
-	Qaqs0wLVNoCY5X1QEgjw+Go/J6bINC+OxTHHxFR0GOwj/9N6ZQO1QoD/WlMjnEHT+EG7
-X-Gm-Gg: AZFdTZeObpgtFy7L4+7JPA1qRv4RhynSV5dQq8d7dYY4y2rYTtXayojNeL6vlDPqxRG
-	mtd9aTqcJ2TrHFg4XTflB2PajYDG1oWHQMs5GS/QOKP1JWr7KnoqVcBWCBeLHMK5Q+muRqwYUSJ
-	0OctFvuG7Vh/EX1PTxe1Wof3ecHSAHXG/eCX6k3B2QPtIpOoq/+759XxXeCBVrIxFs4wtRk2tbD
-	3wcE1caf5WXU/4Abx/7JhBaraa9O/dXp9C5kHcI8g5MOZPcX1kSohddj+mMeWed6g6HgkvBTIlx
-	nLWcRCni88QioqvPpPoMs9EBXz8IsiBzJyuNW5AmIcIeUgO1n/AB5wH4LJCsLY1NuMB3vURBpvO
-	drQzWzcazMdHDvZ1sL4l3p8SNXoEipjy2WgRK5M0JnrgjRkmNKDg1h84x+i+MXw41chl7oTMmaJ
-	3aSpoAt8tl4WiAqPYrgGSCyf92qYv80D8fz0MS1uY6fhBUMzgmQszyhpldcoWbh5LWcZ7WmczJI
-	RpSmGRABpzbJxH5FiF37MacxxDj5swmhy/ev5i9suxOcDkaVGgvZxZRE9BEtG1+99/7JzifL412
-	4o07t21fnbb2PHjPfjQnN6h7Q6mFwI0Iauaq0uOjD5Z/RSvbnI/y9RGVOfpbETN9AHGcFchypEN
-	0J5MkbFGjWQ==
-X-Received: by 2002:a05:6000:250e:b0:4eb:d1b:e51e with SMTP id ffacd0b85a97d-4ec2001b027mr9152446f8f.34.1797587590176;
-        Fri, 18 Dec 2026 01:53:10 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm19816723f8f.19.2026.12.18.01.53.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:53:09 -0800 (PST)
-Message-ID: <cb091a4c6d757cf60c581eeb318a76acf78754a6.camel@amutable.com>
-Subject: Re: [PATCH] gfs2: hash the quota id instead of struct kqid
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Josef Bacik <josef@bacik.io>, Andreas Gruenbacher <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 10:53:08 +0100
-In-Reply-To: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
-References: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E0606A32D;
+	Fri, 18 Dec 2026 09:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6E0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1049071|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00550949-0.0014171-0.993073;FP=14007191364111672345|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kR155UP_1797587605;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kR155UP_1797587605 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 17:53:29 +0800
+Message-ID: <0b17e0b0-343a-4027-95b0-15e9c5d9747d@motor-comm.com>
+Date: Fri, 18 Dec 2026 17:53:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,52 +45,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: Mattheus Happe <mail@tioan.org>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
+ horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, david.laight.linux@gmail.com,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com,
+ robh@kernel.org, willemb@google.com
+References: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+ <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Josef,
 
-On Wed, 2026-12-16 at 15:17 -0500, Josef Bacik wrote:
-> gfs2_qd_hash() hashes all the bytes of struct kqid.=C2=A0 That only works
-> because it doesn't have any padding.=C2=A0 If somebody makes kuid_t
-> bigger,
-> there'd be padding, and the same id could end up in different
-> buckets.
->=20
-> Hash the id and the type instead.=C2=A0 No functional change.
->=20
+On 12/18/26 11:23, Mattheus Happe wrote:
+> Hi Kyle,
+>
+> thank you for adding the MTU ops in v19. I tried them on a GL.iNet
+> GL-BE14000 (YT9224): the MTU part of this patch (.port_max_mtu,
+> yt922x_dsa_port_change_mtu and the register defines), applied verbatim
+> on top of the older YT922x driver that OpenWrt carries (Linux 6.18.64).
+> I did not test the rest of v19.
+>
+> .port_max_mtu works: lan2 to lan5 and sfp report maxmtu 9190.
+>
+> yt922x_dsa_port_change_mtu() rejects almost every value, though:
+> - It returns -EINVAL unless frame_size is a multiple of 1024 and at
+>    least 2048. For a user port frame_size is mtu + 18, so 1500 (1518) and
+>    1508 (1526) are both refused. Only 2030, 3054, ... would pass; the CPU
+>    port (+8) would need 2022, 3046, ..., so the two never agree.
+> - dsa_user_create() calls change_mtu(ETH_DATA_LEN) for every port, so
+>    each boot logs "nonfatal error -22 setting MTU to 1500 on port N" for
+>    all ports, the CPU port included.
+> - "ip link set lan2 mtu 1508" fails with "Invalid argument". That rules
+>    out PPPoE with an MTU of 1500 (RFC 4638), which needs 1508 on the
+>    port.
+>
+> The limit is also shared (JUMBO_CTRL, the GMAC global field), so writing
+> it from one port changes it for all GMAC ports.
+>
+> Could change_mtu behave like yt921x, where the limit stays at the reset
+> default (9216 here, which is what I read back after boot) and the
+> callback only validates the value? If the 1024 granularity is real
+> hardware behaviour, rounding frame_size up and never lowering the shared
+> limit would also work.
 
-If I understood it right, your point is that once we go with
-k{u,g}id_t extension, padding can contain garbage after passing
-struct kqid by value or returning it (or even copying), right?
+Thanks for your review.
 
-> Signed-off-by: Josef Bacik <josef@bacik.io>
+1. you are right, locally, we have already modified the configuration
 
-Anyways, this change makes code cleaner, because we should never
-rely on how (struct kqid) is built. Please feel free to add:
+to support non-1024-integer-multiple values, rounding up as you suggested.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+2. Yes, it is global. Even though the two SDS can be configured
 
-Kind regards,
-Alex
+separately, the MAC corresponding to the built-in UTP is global,
 
-> ---
-> =C2=A0fs/gfs2/quota.c | 2 +-
-> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/fs/gfs2/quota.c b/fs/gfs2/quota.c
-> index b2984fb7b35c3..ade7e341be3fb 100644
-> --- a/fs/gfs2/quota.c
-> +++ b/fs/gfs2/quota.c
-> @@ -88,7 +88,7 @@ static unsigned int gfs2_qd_hash(const struct
-> gfs2_sbd *sdp,
-> =C2=A0	unsigned int h;
-> =C2=A0
-> =C2=A0	h =3D jhash(&sdp, sizeof(struct gfs2_sbd *), 0);
-> -	h =3D jhash(&qid, sizeof(struct kqid), h);
-> +	h =3D jhash_2words(from_kqid(&init_user_ns, qid), qid.type,
-> h);
-> =C2=A0
-> =C2=A0	return h & GFS2_QD_HASH_MASK;
-> =C2=A0}
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261215-b4-gfs2-quota-hash-1ce700f487af
+so making it unified would be better.
+
+
+In my next commit, if there are any issues, we can continue the discussion.
+
+> Thanks,
+> Mattheus
