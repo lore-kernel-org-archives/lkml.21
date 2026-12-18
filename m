@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797569732;
-	b=1y/im0M3f31N84LhPMF83dSwztYPdWlEbuv1T2j0KZE8gPAwtADS6k8bwL4jpxf/2RCO
-	 IdeiDgFzAshr5WhLuwaaoFe00s4UHbuWlQ5fJSe/310mSdBTL/vffzec/kr2K/CtReCEy
-	 OXKw62fZ+yxwexdLiLeduoSKX98AhIqacREvfxCV19YvOw0wHtc4ntUu/jFU1WzRpBH16
-	 BWTLTktH+OacwWodUwoY4nmtknToEUh3tEvgalXvZoO7Ltq6QwtesujSGiDC9x98hkaXJ
-	 AnWl64HReB5rstCDx4J5jw3ufby77m8biwXvyWpGjmmSpMbgPbyJr2wacC56YKWiJQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
-	b=hfkWFBroao+Xqru4ZbQGpyHvItFBuCf0ifCIT/DlEzrnL7+C15XzClNKoeIZqRp+TaH0
-	 9RR0tWrQKmUxtHHLoR2O9jgTMpWuxSOLh2IzQPJGjbbbEfNYF+RyFCgEMMzxQrNeJP5A/
-	 3lW+SWTaARmtMzzVXO3tD64+guXhUThSkA/5I2UIvoeokMmdlgdkC/zBeOTKGXnue8MV4
-	 Wi6GPtEMkssbVTEhaknhnTxSdFrANO6WqpCEkwQVs/DlsJYBMGMZOf6+KaQXOS3cQLHrZ
-	 ltwSTvL2uMeRuOi4Lkzgwri3FgDwlLTRLp7l13EJvvemMImnf5qy718TjlT0apHKcKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EBxW7PJ0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797569793;
+	b=jviUqG2EVpD8L9jPE6STC7fxsJpLhy+eDO9k0WD+NKhLZV3cmb0ZMyzgy8fIwueJAGvO
+	 9dHNf2ga6mFowtO1XN9mpbB8VydZeuGWx5DMsrl2oV2hcb0kkFv91YEe44UbDs6TQ4UN0
+	 dDrqJqKM7JQPky8ZHzcY8msdhofVjiZBdrdoup4m5jW1CEwlmfqxDVq+U2z37kD0ZGY4x
+	 +DbI7hXaRuc+zeX43d2Vr1R9G2MkWyTuNBBT+LZE+icA7PE+SM63geFX8rdtGPEohOmoT
+	 3uuryL6V86jgcb+6sgqwmQCx84jdEwxfUUKHSCR89b351l+T5IwWEDwZ7twzyUU8Rbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569793;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+5Q3W09/WPzl2adTZ4uulUiXh/1B1MtPQsprFYxyjU4=;
+	b=IbCiTdixDucsh5xeB49Z7wL9WrNo9/Z/OX5l0fGzTRmj6Z1Q5pLQ9N9LkkMmSGFziZbQ
+	 gPNhapjDoToBSA1RDiCkzZx07af9fhOe4Bjv/U6Y0tlZgPkgQ8GIAEOiCOWjaCq189F6Y
+	 mwjbc3o5pPPij9V4CGjZq/baCTA5z96p4jXV/3q9srkbR4HLQwSqK+6199PnwSUJ4ZhdP
+	 qv9/Kq8UmTQj9AHm/NewOKjI3kK+h0ZSKj1nWrgQtZbphobTJtGEfMdiaLXwakYlEaJQm
+	 dPIUwqED968vxOzIAVLgWIfH49+O2r8KryjqcnyMI3k6DV116EO3/Y06ObxCSKvNTOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n3RMZp33;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Kj/3x30i";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11496606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11496606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07D4606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E07D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EBxW7PJ0
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-150ef97e790so3754c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:55:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797569731; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k8Dc74za6uPANSe6wZ/l1zOjbbbZNJlJ5GUbYkGTyfqnKpMbo/9OVG4fdSsJecLoXq
-         D41y7QJl6UjbnAMQfqvqEEgFepfD06vIYS6KxXVHp7IN4vGdC+yfkS7qH7kv+sibe+U6
-         4l+a+QCq9/puJj1txYGfTG02tRfZSCvsVlUpbMQCZ7sYdiqxvdexu7d/VBezu2Eg76+/
-         Hr2FKfrvOzTzSPaHnlscD9uw5FXDzDD/VpwQ6v9rszJGt9oQ/DNosbtMzoErXUqepiFe
-         8wdUfXR5gOPwkV+ZpmR6YcmZDIktkb9VBj2XZOC8Ynd9irw/i3P1261zKrKypRIBXRMF
-         1fWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
-        fh=Hgfr7N9KnlUzOzWSTez8HCc8zpa7bBqRcVNoQy+dAEw=;
-        b=pDFI0dNrRT2oyPQ+t/L2D8eRZzHtqOqmmTQh4x/rLzDGBXDujtIXHWzpLfE1QYSSpD
-         mGXmoaxKjeSo9KLl/l5d8rvnBtTWGKICB7+IdxFSNJug0LTK9pyyRBgSKyYOa9ozOmG9
-         7CarV/milf6Y7xnhdB4Z9abNa80bf4D3mwwTwTGQSwClg4yM/Sn2kHCSV1Tiw6W2vPhN
-         cKTa9otNiWWdxXce9lN+DySuvBOSEW6jpV+v9Q/iHisrhcTCg9upPiMENEAkGzN4IjxL
-         uaOtQFA2A2N9ZEC5vw6Dj4FwbrsaRJbVSOU+W7dbrMQay3Hu/Y9hWmwV66Gxn546yTAE
-         7tNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=n3RMZp33;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kj/3x30i
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bJIt1313416
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:56:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	+5Q3W09/WPzl2adTZ4uulUiXh/1B1MtPQsprFYxyjU4=; b=n3RMZp33cZaaDkqc
+	oWN+8m12baw93/E6c2821BkCMglPM1LNeNFnLfEcnsWYIeSipYJ21wnBL6kUTK0t
+	FCpVyk2FAWIDfiqAOgoZr+CT57dPYqumXWAsNmVODIT10xLFzVi6NJ2BE4ojoMmf
+	toPIPlArnaf0gB4zfH3O/Uq8Xpluw3B7RZ/Wt3B4EA1zgwKs+zfhG0BC48PaN3JP
+	nZ4Pl12ZYZTmVLnA24F2Z8nBLk1MXpsWPQPqSPJBZfAh3erY452L4wIXkmNiAGV8
+	IBCx4fMSOi3k9Z5NvaJVYnD+4nTd20E0ZM8R6A4HMGTOvtRTeevKOqCnUvWg90eU
+	5KY41Q==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmhq6b5cf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:56:31 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e28c8219d9so1169109b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:56:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797569731; x=1798174531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
-        b=EBxW7PJ0E+JgAQREgFp+ko3M+CAWVxu3Qnn+mnv0kZTuvHy5BuO1B4Vb/GuIIw31xJ
-         PQgUYcSOy0hlMtlGa1NmkCWkfpPJVdfSNqms228UKZJfIMfZc3mi5lDKY6bw1io5Ag2l
-         7UN3yTjVQfSI5ww2rql0dE1sDrKpcPXwKb3kLWU1DFe7fB1OQBh2aW7NmDBdjYm6Esfg
-         Le7v2a8Z1Qqsva8EKJ33kF2rptoiD6FIxzEA9vZxkmJBbVOa5wmRwfSXcOEuILZSfkwQ
-         7C1eXKWT17y56hYv6uHguzaCPEFIJ58sicq8nNZ0ncE4lqGGeBOAaT1eDscfzXWartfn
-         xXeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797569731; x=1798174531;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797569791; x=1798174591; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
-        b=TaZScIj+My7O+VXQDnpWXoCn39DbwNQSQxTX+kSTDm6JceNn5WlE/bICqJ6aXQmzK4
-         uZpqJV/REiv1Ma5svO318Dx8N7pmTGjRWaPlkFtI+/Gy9VubFohmTs7RLNcPSl+m4Ji8
-         KQeRNk0KZe6OD7lHW5wu56PQpvip63CX8YI+ZBns85Lyoe/YcyuYncK+H0boOmjs9kit
-         c5jFuN5p5G2FyiPtKL0Oqy0wPus0lKJJZO/N87L+1TE9XbcLRVDAxh5WZIngcGYhvudc
-         3wSJHqk2V8JIvn7+EWtKWOjuLxC5RP9G60dMCvDkqiKlWak9mUfF6iTFflYZYp1UFMtg
-         8v1g==
-X-Forwarded-Encrypted: i=1; AL+hErG2fuqN5FzRz1WRPQF/N5sh/90+DVleVk88iqHl7pZq2eq+bqRWKWZKxRH5S6rrY5gdCbrSrR5s+fQfvac=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFySTh1MN8eT3XcFpOBDl6B4iPxJaAuCRuTt2VS+eZ1E+u+yH6
-	uJrDuX348pr1vwKgwbFei3hVq75mjjw90h/9k6m2EjBsIdl15pwdddN0sqRCa+Wg1iVA47mybG0
-	/hsPyOsOEXogzkJbZrDOxr6Ex6mLptrhAk/aftLn2
-X-Gm-Gg: AZFdTZfdk0HK/XZuAtmyteo5P36uNSvhRAylMlnypreiLkC3Boo47NXy3szC54IRpZ6
-	G0aZkWVQ2WJLi7Sbm4It29T540iz5E00Vsmm//dFShF+tNMoCwU90+CiJmN3e5C1IIFF6m5HX3g
-	tI8iN7TfISQIQt9Aw9Qf0cnCP1je6yY76t7Hh+53yrl00zoHZP+DGTPtaSikIKVN64ssKexQiAD
-	ODGD8SfmHa+xayr4HUJD0NQTalo1UvZrpGmKOFox6ug816Kd+ogtUXEiA3i/s1+sQnL+HBinKq+
-	Jc/jH+tjNHfCl/iUQITOyl6pbIorIZBFpd60FiCKlIsxpGyaSnfTr7PuGdtBQto9WpBWdEku4AL
-	07zTl+Wf4rf6WKhRN63obR45jVkzPBylrujQRZ5Xy5VXLopUsVpRREDlZjg==
-X-Received: by 2002:a05:7022:781:b0:1b5:d73f:9031 with SMTP id
- a92af1059eb24-1be20bc0197mr385973c88.9.1797569730068; Thu, 17 Dec 2026
- 20:55:30 -0800 (PST)
+        bh=+5Q3W09/WPzl2adTZ4uulUiXh/1B1MtPQsprFYxyjU4=;
+        b=Kj/3x30i2XgCqo6+AQ6tTgSaGEDEop0ouElh+a6/HCyq7e1XX6tmTsBgkBAqM+iJLV
+         KZPjd7WbYs3mSowCWgW30S5CM507n77hNDN4nzhiG8V7rpSDMmoBk8up5qKy/OCIHwbi
+         q/uWCnqLNVIgk3ca8nhTL5bqKhjbM+SuzxeuTkPextOA/Qsj7nWRHjedYjGkkieHgqMO
+         3nvJY2QdVF+7eiWK9vbGJ2FzQ5RAe2OVh0x+q0E5R5qSOj2DSbZX5cLRMhFSfSjYLCQH
+         8H+3S566ZA4SV12VeL6DD7+34+EaxS/zN25NlPBc/BhQYtoDm04iaAAxygD463c9gGXP
+         vWPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797569791; x=1798174591;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+5Q3W09/WPzl2adTZ4uulUiXh/1B1MtPQsprFYxyjU4=;
+        b=CmjlIhDfNKpZ3kYy26/dEoVYQoDiXYgWzyWdD2tkGReFn2wzjxESQxf8N6+efZo2Pa
+         fgXcCO2cYUmPItic6Q36I24NGe0L52pUI78BrfyZ81HXTd7hyLlMRI8OVqgYGNclxEQA
+         vR9+6M+lg9MA1dUPDXnQ/LbnMrBhvCEYpkerxK4x5aRmuI3vzXYXmoY8Zgjd3w3ely2x
+         DeCSy4MqS0y0m+u6TuGOQvgtV2rBU7ohWeXa034nZGit6jOzniNznBLt3WpZdALnImz6
+         Li+gXXEeWECkncinFvIuDTnOqvhqAUviBFlx7ox7rdbK4eiTlYoOfrfWOMTy2nNx/wfV
+         UuhQ==
+X-Forwarded-Encrypted: i=1; AL+hErES40cUjFVMZtJF58V23f/rgfmsfE7MZ5vn0J+2eR5I+TxvCmovxeCx+CCQFEqbAnfdn5sDIhp4V+485Pw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXYGpNgcRiAiqGu+gz/BhXawpzTAEswbc2blartxuSGJ24xSsY
+	lPRZyRWaPqhaGVBp7zGlxxV89d1TURq+wvUxLNBJPmVTTnYeNbBJlvLNzvkJH8Byjrd1xHOhb36
+	Z3K+zC5vLl9Wb+8M3KZ5ffsRvjk/9EZ1CEmgROkNizt0Vso23vSp+Mj7LIsDdit9USpI=
+X-Gm-Gg: AZFdTZedYOhkVjPFiSmBVoKZVpgdcQLvCA2bmN5gecs9dexOGh6qnDTl7xluDoGivxp
+	3Ha1hFGTlmZ6WyHpc5HzlnEKbZIOI5phXFEtx3sFyP+jODfzOd0q/giRy1oDUj3jtWMnSq2UOIQ
+	YuQGqf9AfSs7Vbg4K8B6l3/5Z3vxV7igr7dY5WdASq0CO6zknPEaaCiHxYrFGVkpLbrbAlMPPtJ
+	zVBj1AhlH+20zAJg63MDnLrmYPnLgmg96XoQ3m/rAi/REIN2TACy5NTqwdRfv5D86whuSbRPI8z
+	TGa2zmRpF3xA7Se2/slRF5x5l7YyMDvJGkcvJXzxz+odRwCff6AD0yAWK9T5cE8G4Toe4rmT3Vs
+	PQTLDH9C+RHTJ62vceKYAAME+h5xVAMmJ4klQ2hly5T1n+s8Xs/5uwfP+4neWcIJtTef+DwsqIt
+	pjer9X6O4zdrt5lA==
+X-Received: by 2002:a05:6a21:918f:b0:425:b82d:8138 with SMTP id adf61e73a8af0-429e2b06feemr3970116637.0.1797569790618;
+        Thu, 17 Dec 2026 20:56:30 -0800 (PST)
+X-Received: by 2002:a05:6a21:918f:b0:425:b82d:8138 with SMTP id adf61e73a8af0-429e2b06feemr3970094637.0.1797569790135;
+        Thu, 17 Dec 2026 20:56:30 -0800 (PST)
+Received: from [10.239.133.197] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf9a00esm7816553a12.30.2026.12.17.20.56.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 20:56:29 -0800 (PST)
+Message-ID: <8b5e4cea-b63d-4faf-bbed-32901ae0256d@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 12:56:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,190 +116,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217164853.3671152-1-surenb@google.com> <20261217164853.3671152-2-surenb@google.com>
-In-Reply-To: <20261217164853.3671152-2-surenb@google.com>
-From: Abhishek Bapat <abhishekbapat@google.com>
-Date: Thu, 17 Dec 2026 20:55:17 -0800
-X-Gm-Features: Aa3M54oGgkaBehPhQ_Mc3a3V4CdLy0M2tvVmAF0FOoi87dX8tl4XzaY8rnwt5gE
-Message-ID: <CAL41Mv52xadbbau_h14Bf0Ffkm63ahqCGLiRUVM8aawiVAP38A@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up
- obj_exts ifdefs
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
-	dennis@kernel.org, souravpanda@google.com, tatashin@google.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] cpufreq: Do not mark the highest non-boost frequency
+ inefficient
+To: Guo Chen <guo.chen@oss.qualcomm.com>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Lukasz Luba <lukasz.luba@arm.com>, Pavel Machek <pavel@kernel.org>,
+        Len Brown <lenb@kernel.org>,
+        Vincent Donnefort <vincent.donnefort@arm.com>,
+        Matthias Kaehlcke <mka@chromium.org>
+Cc: "Rafael J . Wysocki" <rafael.j.wysocki@intel.com>,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261217-em-rank-boost-separately-v3-1-77890e92fa36@oss.qualcomm.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261217-em-rank-boost-separately-v3-1-77890e92fa36@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxOSBTYWx0ZWRfXx9ByANYb1D7B
+ sHQIaHUN0mfeR76MUzj3zyk0kSQK7wX4Pz1io8X4d3wP4bGx4LkJHSSuYdHVdtl7KWjw19VGOpf
+ rg0hVHML3nbp62c4gwzsoJ4b+7PZZOJytuX2vrRF5Co5gz/WMV3OrcCXzTp+msHofK64yjj8CAy
+ pDsCdZofRTM9YUu4KkYMCuEna5gfbfeODirRmeSeYSvtmcOVXkSVbOs7zq7edyqG94c2iGSTv6b
+ B3k993VFHL15zLEmvrNSFPAAyKcpRb4h94kbZmOp1YcLhResrLWoGStICkdpfUR5rfzfayAIF3u
+ WGX1rrCJHxucxAZ5n/4baqKO0pXw61yzz3AHinjYQ0uLU/LCwQst0IRWf0ufI+W4xL1mJv1yyUL
+ 9mx5X2Os3DmbdR3xoTNN3E7kogaxQXR6epNA8BQYIcL4GPQ6hHKiC6iNMPxlw6V4nEx7ArbcP6X
+ s+IDm1D606E50b6n5BQ==
+X-Authority-Analysis: v=2.4 cv=fK+sTpae c=1 sm=1 tr=0 ts=6b24bcff cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=XX4ZYp9WcqkVbk9HTz0A:9
+ a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxOSBTYWx0ZWRfX3kaUHnGg/xw4
+ WrRjx592iLOPEd/NM0oFOYMMamCNnnwGplQKhw9IOqk/SoVQJVoG7tApWsO/3Yq1PP8bwnj/jZu
+ JBvmx+6DO6oW3quiUDvF4kE8SISmZY0=
+X-Proofpoint-ORIG-GUID: qZYjeVoSR4LPambgWMxnoGjt6eH_AwhJ
+X-Proofpoint-GUID: qZYjeVoSR4LPambgWMxnoGjt6eH_AwhJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 impostorscore=0 suspectscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180019
 
-On Thu, Dec 17, 2026 at 8:49=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
-om> wrote:
->
-> need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
-> there from mm/percpu-internal.h.
->
-> While at it, wrap obj_exts initialization, allocation and freeing into
-> helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
-> pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
->
-> No functional change intended.
->
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Hi Guo,
 
-Reviewed-by: Abhishek Bapat <abhishekbapat@google.com>
+On 12/17/2026 6:30 PM, Guo Chen wrote:
+> The energy model ranks the whole frequency table, boost frequencies
+> included, so a non-boost frequency can be reported inefficient only
+> because a faster boost frequency has a lower or equal cost, e.g.
+> 
+>    3.9 GHz  4.0 GHz (cost C)  4.1 GHz (boost, cost C)
+> 
 
-Thank you for putting this together!
+> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> index d3d0d9d02aa4..5dcbf0ed403f 100644
+> --- a/include/linux/cpufreq.h
+> +++ b/include/linux/cpufreq.h
+> @@ -1131,28 +1131,42 @@ static inline int cpufreq_table_count_valid_entries(const struct cpufreq_policy
+>    *
+>    * The &struct cpufreq_policy must use a sorted frequency table
+>    *
+> - * Return:	%0 on success or a negative errno code
+> + * Return:	%0 on success, %-EOPNOTSUPP if the frequency is the highest
+> + *		non-boost one, which is never marked inefficient, or %-EINVAL
+> + *		otherwise
+>    */
+>   
+>   static inline int
+>   cpufreq_table_set_inefficient(struct cpufreq_policy *policy,
+>   			      unsigned int frequency)
+>   {
+> -	struct cpufreq_frequency_table *pos;
+> +	struct cpufreq_frequency_table *pos, *target = NULL;
+> +	unsigned int max_nonboost = 0;
+>   
+>   	/* Not supported */
+>   	if (policy->freq_table_sorted == CPUFREQ_TABLE_UNSORTED)
+>   		return -EINVAL;
+>   
+>   	cpufreq_for_each_valid_entry(pos, policy->freq_table) {
+> -		if (pos->frequency == frequency) {
+> -			pos->flags |= CPUFREQ_INEFFICIENT_FREQ;
+> -			policy->efficiencies_available = true;
+> -			return 0;
+> -		}
+> +		if (!target && pos->frequency == frequency)
+> +			target = pos;
+> +
+> +		if (!(pos->flags & CPUFREQ_BOOST_FREQ) &&
+> +		    pos->frequency > max_nonboost)
+> +			max_nonboost = pos->frequency;
+>   	}
+>   
+> -	return -EINVAL;
+> +	if (!target)
+> +		return -EINVAL;
+> +
+> +	if (!(target->flags & CPUFREQ_BOOST_FREQ) &&
+> +	    target->frequency == max_nonboost)
+> +		return -EOPNOTSUPP;
+
+CPUFREQ_BOOST_FREQ is static and this is not re-evaluated when boost is
+toggled, so 4.0 GHz is exempted also while boost is enabled, when
+4.1 GHz can be selected. With boost on, LE 4.0 GHz now selects 4.0 GHz
+instead of 4.1 GHz, which is faster at the same cost C.
+
+> +
+> +	target->flags |= CPUFREQ_INEFFICIENT_FREQ;
+> +	policy->efficiencies_available = true;
+> +
+> +	return 0;
+>   }
+>   
+>   static inline int parse_perf_domain(int cpu, const char *list_name,
+> diff --git a/kernel/power/energy_model.c b/kernel/power/energy_model.c
+> index d19a65461ae8..ca4b369e3e07 100644
+> --- a/kernel/power/energy_model.c
+> +++ b/kernel/power/energy_model.c
+> @@ -510,11 +510,16 @@ em_cpufreq_update_efficiencies(struct device *dev, struct em_perf_state *table)
+>   	}
+>   
+>   	for (i = 0; i < pd->nr_perf_states; i++) {
+> +		int ret;
+> +
+>   		if (!(table[i].flags & EM_PERF_STATE_INEFFICIENT))
+>   			continue;
+>   
+> -		if (!cpufreq_table_set_inefficient(policy, table[i].frequency))
+> +		ret = cpufreq_table_set_inefficient(policy, table[i].frequency);
+> +		if (!ret)
+>   			found++;
+> +		else if (ret == -EOPNOTSUPP)
+> +			table[i].flags &= ~EM_PERF_STATE_INEFFICIENT;
+
+On the em_dev_update_perf_domain() path the table has already been
+published here, so this modifies it under RCU readers such as EAS,
+right?
+
+
+>   	}
+>   
+>   	cpufreq_cpu_put(policy);
+> 
+
+Also, this still does not fix the case mentioned in v2 where policy->max
+is capped by scaling_max_freq, thermal or QoS at an inefficient
+intermediate frequency.
+
 
 > ---
->  mm/percpu-internal.h |  9 ------
->  mm/percpu.c          | 68 +++++++++++++++++++++++++++++++++-----------
->  2 files changed, 51 insertions(+), 26 deletions(-)
->
-> diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
-> index 8cbe039bf847..c9cb948f13f5 100644
-> --- a/mm/percpu-internal.h
-> +++ b/mm/percpu-internal.h
-> @@ -87,15 +87,6 @@ struct pcpu_chunk {
->         unsigned long           populated[];    /* populated bitmap */
->  };
->
-> -static inline bool need_pcpuobj_ext(void)
-> -{
-> -       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> -               return true;
-> -       if (!mem_cgroup_kmem_disabled())
-> -               return true;
-> -       return false;
-> -}
-> -
->  extern spinlock_t pcpu_lock;
->
->  extern struct list_head *pcpu_chunk_lists;
-> diff --git a/mm/percpu.c b/mm/percpu.c
-> index 9cae47e985b6..3a42265a79bf 100644
-> --- a/mm/percpu.c
-> +++ b/mm/percpu.c
-> @@ -1301,6 +1301,53 @@ static void pcpu_init_md_blocks(struct pcpu_chunk =
-*chunk)
->                 pcpu_init_md_block(md_block, PCPU_BITMAP_BLOCK_BITS);
->  }
->
-> +#ifdef NEED_PCPUOBJ_EXT
-> +static inline bool need_pcpuobj_ext(void)
-> +{
-> +       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> +               return true;
-> +       if (!mem_cgroup_kmem_disabled())
-> +               return true;
-> +       return false;
-> +}
-> +
-> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
-> +{
-> +       chunk->obj_exts =3D NULL;
-> +}
-> +
-> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp=
-)
-> +{
-> +       chunk->obj_exts =3D
-> +               pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-> +                               sizeof(struct pcpuobj_ext), gfp);
-> +
-> +       return chunk->obj_exts;
-> +}
-> +
-> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
-> +{
-> +       pcpu_mem_free(chunk->obj_exts);
-> +}
-> +
-> +#else /* NEED_PCPUOBJ_EXT */
-> +
-> +static inline bool need_pcpuobj_ext(void)
-> +{
-> +       return false;
-> +}
-> +
-> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> +
-> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp=
-)
-> +{
-> +       return false;
-> +}
-> +
-> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> +
-> +#endif /* NEED_PCPUOBJ_EXT */
-> +
->  /**
->   * pcpu_alloc_first_chunk - creates chunks that serve the first chunk
->   * @tmp_addr: the start of the region served
-> @@ -1351,10 +1398,8 @@ static struct pcpu_chunk * __init pcpu_alloc_first=
-_chunk(unsigned long tmp_addr,
->
->         alloc_size =3D pcpu_chunk_nr_blocks(chunk) * sizeof(chunk->md_blo=
-cks[0]);
->         chunk->md_blocks =3D memblock_alloc_or_panic(alloc_size, SMP_CACH=
-E_BYTES);
-> -#ifdef NEED_PCPUOBJ_EXT
->         /* first chunk is free to use */
-> -       chunk->obj_exts =3D NULL;
-> -#endif
-> +       init_pcpuobj_ext(chunk);
->         pcpu_init_md_blocks(chunk);
->
->         /* manage populated page bitmap */
-> @@ -1422,15 +1467,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t g=
-fp)
->         if (!chunk->md_blocks)
->                 goto md_blocks_fail;
->
-> -#ifdef NEED_PCPUOBJ_EXT
-> -       if (need_pcpuobj_ext()) {
-> -               chunk->obj_exts =3D
-> -                       pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-> -                                       sizeof(struct pcpuobj_ext), gfp);
-> -               if (!chunk->obj_exts)
-> -                       goto objcg_fail;
-> -       }
-> -#endif
-> +       if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
-> +               goto objcg_fail;
-
-Optional nit: fold need_pcpuobj_ext() into alloc_pcpuobj_ext(),
-returning true when obj_exts is not needed. That drops the
-!NEED_PCPUOBJ_EXT stub for need_pcpuobj_ext(). It also avoids a no-op
-stub that returns false and simplifies this check to just
-!alloc_pcpuobj_ext(chunk, gfp).
-
->
->         pcpu_init_md_blocks(chunk);
->
-> @@ -1439,10 +1477,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t g=
-fp)
->
->         return chunk;
->
-> -#ifdef NEED_PCPUOBJ_EXT
->  objcg_fail:
->         pcpu_mem_free(chunk->md_blocks);
-> -#endif
->  md_blocks_fail:
->         pcpu_mem_free(chunk->bound_map);
->  bound_map_fail:
-> @@ -1457,9 +1493,7 @@ static void pcpu_free_chunk(struct pcpu_chunk *chun=
-k)
->  {
->         if (!chunk)
->                 return;
-> -#ifdef NEED_PCPUOBJ_EXT
-> -       pcpu_mem_free(chunk->obj_exts);
-> -#endif
-> +       free_pcpuobj_ext(chunk);
->         pcpu_mem_free(chunk->md_blocks);
->         pcpu_mem_free(chunk->bound_map);
->         pcpu_mem_free(chunk->alloc_map);
+> base-commit: f1ac44c32cba88ad65dcecd4a279661d14e93651
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+> change-id: 20261029-em-rank-boost-separately-a7e7c7d78058
+> 
+> Best regards,
 > --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+> Guo Chen <guo.chen@oss.qualcomm.com>
+> 
+
+Sashiko also reported some issues. Please have a check.
+
+https://sashiko.dev/#/patchset/20261217-em-rank-boost-separately-v3-1-77890e92fa36%40oss.qualcomm.com
+
+
+
+-- 
+Thx and BRs,
+Zhongqiu Han
