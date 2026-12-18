@@ -1,59 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583436;
-	b=L6mDMEvTiQeorh/g6Bcwd6GJxbzRccuvJH9Sgy+gSJXS/hShkUMfKUlcqeoHJBhWuCJb
-	 BAACBQeNsXo7EdKQmq7alv8Ts0uYh90B8Q8taBCBLDaKddBCTVuyAU7zaUsMaf9RdqDRN
-	 CwKKVxEfSMtGk03pim9GH3hfdmR7pwApG3dTU9er9vA7RmjWMG2y2twaWQn8G6s0MJjxL
-	 AmQfZi4q1RjpA8NEG3qyN7EXNfN4pGULmKkuBX/n4kghSoC2K6inxpj630uXDw/oJl1iV
-	 RVucC5twF8m1oCo778ybsuBOE8ECP/E01skxLsxOJpGpx0YwN8s3iuRsmedXtspBLLA==
+	b=pGloBFABgqtvdC8HsoDOOWCcKxsredzTUJK+TQrN+qmLzp/o1sMvWpOmSayQt0bUX+Xg
+	 opVCbkkL3ooAKXff7tiixnUW89vT7lh36W2IUTgc7RQ35KcPKThTF27LjMBckptKSzbrX
+	 sIJY7NebdEAr2fBnumozq0GXgy3BfUtJptwZ14pzpS1tqEGRZ5qRGYWB/M/E1TRePAYzV
+	 4CdLZ7aWjScdy/U9Z6cnvzxcD6Tvb4s2mBa40kh3Qpq6MvkQhDl2kWv1+09sktFNqikTf
+	 tEI2ABpKnThRuUEW7SMB2jQzedxb1tjapwJ2BWxfOyt48tzIVPuqCg421fUTJUJ9qyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=;
-	b=V77yyBDQGgCVBNlHWbwXszTxpbgjYRetj5H3SLuJ8vk7WxNIItA+2ySfssU4LPI6ZDIY
-	 jDqm+UGts7HpX/DaOfuN6zBd4IOBLIaT8Sia5AvpyYK435pHQpH0/EuvwAu8XR1UHVaUD
-	 mhLMjbRTRdMP9avQcumzQr/p48d4fWVUa+cPzQS8C3/shCWmOxUiqJnGrsRwr3D+YSp1E
-	 eJw5gqTtUJu/cIRiuZJeNaEOu8ELFopJ56JSotgQt4Bmw1VPEGKdFq3mso6+7Wggtp9i3
-	 kRmJVaJo3hII3jRHgZO6BzcT1D0MHmaeOLj4fEHXwmPyV3HE04+qQkY0leIZP5RhAFg==
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
+	b=e00rXPi+skrXoDULjLgGglQjeRchQoqt98YB+iQ31ToRiMRa9AoaT2MIONz+/A1we6Xi
+	 9vGj3aegHJrJHVjY+qaagUyfMPAyhRzCqiierQDDmACMkA581Jyklfl7dCZjgJpoibZXs
+	 vVwmJ4iiwE/i32aoQjkGMqKMyWMLVKBADc1QjBS3t4RYwzJnIKc9VBW9MTisOkHEY1DmS
+	 QKilr/XfrcRDq8QJ89acYEkxzfqQ76Eyim9/7HKcDTLEnv2NTB6bM7sEACQ9ZG6pj++xz
+	 gHvlHonD8yjjnmj2LGumbnVhl+nTCrU0V97AZcK8F8mGB6vMq4Gtms3nkfzSeCuoZQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSHEAnZs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3347C606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B7A606A338;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSHEAnZs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 347F41F000DA;
-	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258A31F000D9;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583435;
-	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=;
+	s=k20260515; t=1797583436;
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kSHEAnZsIZov/783VCOSYYfOauxFx74dwd5U5k/0YqGJXiPduLuM0h0L/qgakGSpk
-	 5A9SB7AIP8lJcfg8kLdWYrx4vevWc8ArU24vHVU67Jz4ZRO3TsT/kp3b8vOVf5Jtfy
-	 0wInoT8Wm5G6P1KRzOCk0r2V2CRYS7K5+U5i9Y/xc9lBk9S0zzlr3oUE3yW9T4g+rp
-	 WkbByAkR4yBVjf4wRcGmh6JK4S1K1isyenR0rszwwVFs/neaEg2kJ7NmqHcGZZbZyE
-	 yUwZeps27zNI5no3Wgv1ggPAozqgnKA1zP8Q4KTsF60DaRppwLrSJpoum+1xH5yvX3
-	 aLqJE2dejGIrA==
+	b=IRoJTipslSGRJ3epJ8+3zQPtokznkSmnRL9K4gJDQn/2BuugUc83ixi9I7UpB45lm
+	 Q6vEHIRY9cRECehwEJSN9ku4G8mSV7dWYERRDO2vlV3t2W2seq2S2mBgOvWPxd7NNq
+	 MPF7A/cnfDb8zKFz5SB1KOH+NHMTv5Qo2xM7xfqqxmcrKv9KxJ+uwAtwuL6ibe0VLB
+	 gcmnL+w7oiff0rv6YG3T1hLQgkzLIMUxWnvTV8uUaaKR5osoqQLGDqDsFlTahLvGJK
+	 yOiug3kLSAPA7HTfJkgxzOXM2vpFvs93GrdkcF5uo0xqa0kkYI1AyMUM5EGJRR7p+m
+	 IPMTBlN75+pDg==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Alexander Letuchiy <asalde.le1@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, linux-mediatek@lists.infradead.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, Sean Wang <sean.wang@kernel.org>, 
-	linux-gpio@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl:
- Add MT6983
-Message-ID: <20261218-accelerated-tasteful-boobook-f5191f@quoll>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
- <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-arm-kernel@lists.infradead.org, 
+	Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-phy@lists.infradead.org, Srinivas Kandagatla <srini@kernel.org>, 
+	linux-kernel@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, linux-usb@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "David S. Miller" <davem@davemloft.net>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, Radu Rendec <radu@rendec.net>, 
+	Rob Herring <robh@kernel.org>, Georgi Djakov <djakov@kernel.org>, dmaengine@vger.kernel.org, 
+	Will Deacon <will@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Bjorn Andersson <andersson@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, 
+	Robert Marko <robimarko@gmail.com>, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH v2 08/22] dt-bindings: thermal: qcom-tsens: document the
+ Camano Temperature Sensor
+Message-ID: <20261218-dangerous-quirky-camel-eda6d8@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,25 +77,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 
 
-On Sun, 13 Dec 2026 22:20:39 +0530, Venkat Yadlapati wrote:
-> The MT6983 (Dimensity 9000) pin controller has the same register layout
-> as the MT6895 one: the same thirteen IO configuration groups and five
-> EINT blocks, with the same names, and the same pin configuration
-> properties.
+On Mon, 14 Dec 2026 11:06:26 +0000, Aditya Choudhury wrote:
+> Document the Temperature Sensor (TSENS) on the Camano SoC.
 > 
-> Add its compatible to the MT6895 binding. The MT6983 has fewer GPIOs,
-> 234 plus 11 virtual EINT pins, so limit its gpio-line-names to 245.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml   | 21 +++++++++++++++++----
->  1 file changed, 17 insertions(+), 4 deletions(-)
+>  Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
