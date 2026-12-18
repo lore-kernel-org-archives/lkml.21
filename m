@@ -1,75 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587560;
-	b=t4PpqC2bzltS/9yeND0MIh+R6s9fytmfLfdmzR2p0UxWEKvRtKBw4IdJTWvDRLaljYhR
-	 unLi7XatO7HdfE4geZWYHqhkW/f+Gomksh5JRxQEh0pFKblJ3OpCy6INlnQcgx6bDS6MX
-	 kieKXke3deGx6jePQrbdqVMNVf7Oh7VUW9nlst3nLgs31VEZ0+k5KCjWnKMWuzrWv2DPx
-	 5AWYBpGL5jgWHrPSF1nPvLrJ61Myxu+pFGx3Kkf+GJccugOY37O1kxQ/rp/WtFutufMr+
-	 KskTg/jU7SnDKYN5KxowRgI5m9hk5YIfxO+qHvnQ/nNHNBeP+qYEVBqAuUZO/aTGrnw==
+	t=1797587593;
+	b=DGJPhSp+IwD3UUZiorFmkcrYu/2e6zno0YvXaRenrxBiqvRNjQhKdAmqv8i84d9OOQU5
+	 9qINZCQP434sVepJr7+tYViAeqqbgddaop4tap3MzphFXz7YgEORe2znq4WGs8mdcBCVq
+	 K2hpNxkhHt7BkfkYswq4XZHgRkjrpcuoLhr6U63EkwgGBiIfp6PYi6ihH0QOVl4GOtiWv
+	 HpbdiNsbtH/mDAENxLdNs7chhv8xw4/JxHpvRjAvj3OZLQLPx3StjpB4cYFjU0JO90/0T
+	 cwluUnxKNajIn25Ms0a68VsbpIsJAbbF4cUetXrsRZXHMlSO7ncp4Tkavd7iNiKdU1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587560;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=39Ae+WkTlVOb/cy3LwA47YP80m4nOduX0wpZgaf9bFg=;
-	b=dEurZ+TAqUCYwdtXvwcl6dErSSRA93HUD7iFEyFlzlZSMvevmmaAomuzfMd5Vxx4V4Ow
-	 JgUfemgiURwBoqITr/0SmbDLlJJ8QmeAlJjMYuN1FVYzeUvlkWPQU2G1UF9n8BwVX1Uki
-	 1ZiVgWmJTEoguU5yHL4qkL/ogxWVObnZ9bvmEAgAq8IhMMLZGAswmMa72WJggbd8tiSDz
-	 mF/N28XT9Sc57W6T9oAtdOwqbeDp5GUanK/pW/pZ2alhEAl/jvV0CTCwYRfch8oviwbWc
-	 u5kK8VqoL2QOan/jGmTKjT6wIMd/qE0jWH1Mw+6mAXl1A0KcPmIxbGw+lPVdp+H6tHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+	b=nJW18n0YH/OL+bHICjU9h4n3H+Ygu//o+1YNVlvMmUZJt4UIOblJrN+DPoenS0ttDFjA
+	 l+s4aXHmWd70HWMMkIMmXd2HIsrSjzGtWM56azXd333vk6wb6W94euUnLVZUrkrxVvIxq
+	 q+F2rWIUcia4tLS0tqpyYaEljrylq01woX4TIywjAwar3Oy3sEY+oJdNZ11YwTjUjl0nF
+	 H2fg1bJ6qmlRRJXURWIQQsVHqDuEjJczxEOciarMbML4TaDY/ogl8iOVx7wE/yMgJMbx7
+	 wAq0h1GQpV0dnquCbPYnJmRYc1P5rfn0j14dkxfs78mDHiGuNu7y/EcEcAEvVE7IPKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v6Os7Tv6;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="yt93k/Yd";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tsGce0Bq;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D0C606A32E;
-	Fri, 18 Dec 2026 09:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15D0C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BF8606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7BF8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v6Os7Tv6;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yt93k/Yd
-Date: Fri, 18 Dec 2026 09:52:36 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797587556;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=39Ae+WkTlVOb/cy3LwA47YP80m4nOduX0wpZgaf9bFg=;
-	b=v6Os7Tv6Dh8G0l51v8bB4+MrTeAcDQQshKy5xEWzL+5onc66S9FEwxD46XbsplPL1AVAg+
-	4Rzz4z56ca22b2Y2SbTWG617cCUCBmjwEMZx3KCwwKy2J12NErHvM3Vf9qrDi55IHklcNr
-	AX4pCXlUrun5zJ+85+XnmDP/KthGvMJwhN+eWn9jfGJjemiScQwB2/+VNkE2Sey+RrAJYN
-	MR6GQDQhOA3iemcc3L3gNuskvzPBV++Q4qZ/24S0+ygNJgs7fqhtqg7vouX5C+BCO02ItO
-	dX6vwQzZYOfZ4fg35KyvOTaRysg4BtuOd7eFQVVd4vm+xWx+G+pWMdGsQ5/tfA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797587556;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=39Ae+WkTlVOb/cy3LwA47YP80m4nOduX0wpZgaf9bFg=;
-	b=yt93k/Yd2OuDCkRmBqkKM9kk9BzWXAd+o95lkXS3HvJ3eA+eQN7VYCxDUYDeAGzH+IPaiT
-	gPVO4AkOx1PRx9DA==
-From: "tip-bot2 for Jia He" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/gic-v3-its: Work around GIC-700/700T/720AE
- VMAPP errata
-Cc: Marc Zyngier <maz@kernel.org>, Jia He <justin.he@arm.com>,
- Thomas Gleixner <tglx@kernel.org>, Zenghui Yu <zenghui.yu@linux.dev>,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261215124701.3374208-1-justin.he@arm.com>
-References: <20261215124701.3374208-1-justin.he@arm.com>
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tsGce0Bq
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1397893f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:53:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797587590; x=1798192390; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+        b=tsGce0BqiUsGvPZmxqPKbypaykBK80sWS4RXic1Da2DvIKlS6ouSASVz1e9DLwIZba
+         ryqqh64xo52F7XoH4DHjNcKQedPrkhQWfj3+cbrzoExJGMA7AzRaoFc5KFgBvYYcluJU
+         ABKOUXyqTkKin2L/DbnSpNmbwjxo5maxXTyHS4ViNdgneRykGDLd6n35+oMoeKNzeF+j
+         TnoLf/yDVpgeZveLdlkZMX/CsX0HGYwasfix06YTX1NwVLTehnh9pUkwPDqnhC4hzKDP
+         BtURhdjJ1OUSoCDOb1doF4QM5teV+K9jaPZZBtbCk1dHQnAlX8Ezds8Yjlo4bl599xt3
+         bkAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587590; x=1798192390;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uv/v5PkmbuUdyJmIB8qod5BIvcX+clyTKDNBjZOhTz0=;
+        b=Ar7JDavXSJGtPEXh7jdcduSRGJWu2XJd45gc8j4wGvQbUbrFOjJpmw+69onrYLaSsb
+         v5qsyOMZr51BI8FS3OQZpUkiUfxVNMFOvqcfC0zpaV2z8+CGzKte4MYBphqy6sH4mQ/d
+         gra7CMYinURjDVVbGrsBikBQAnYPCFX8MaEB9ZhUVbf+U2o4ZINbcZUP1f0UtzBTZb8D
+         4GngXAcFJLAOYHh9tumG+IsfnCjoRWRzahYSHFjPhUwDgTo8dr09yi4z+RNwX5166J/5
+         cYAdueId0ufOuV+DVZmdmOah34LT/DUXEnjW21XAQySYOLontbMRVyjBQvh2wxHPfyyY
+         xeVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFKfBNr5idcAl14/20Jf3W0Jc0sTCc1YimwoBMIANxlx475k5GZTGPjHEGbYXoIrXqVvPBsjpvO7TMhAZ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7+k3/tJ6WBgiKw4IiRSdQ7MXGS+nDQCvUxdcu+ZA/pASMqry8
+	Qaqs0wLVNoCY5X1QEgjw+Go/J6bINC+OxTHHxFR0GOwj/9N6ZQO1QoD/WlMjnEHT+EG7
+X-Gm-Gg: AZFdTZeObpgtFy7L4+7JPA1qRv4RhynSV5dQq8d7dYY4y2rYTtXayojNeL6vlDPqxRG
+	mtd9aTqcJ2TrHFg4XTflB2PajYDG1oWHQMs5GS/QOKP1JWr7KnoqVcBWCBeLHMK5Q+muRqwYUSJ
+	0OctFvuG7Vh/EX1PTxe1Wof3ecHSAHXG/eCX6k3B2QPtIpOoq/+759XxXeCBVrIxFs4wtRk2tbD
+	3wcE1caf5WXU/4Abx/7JhBaraa9O/dXp9C5kHcI8g5MOZPcX1kSohddj+mMeWed6g6HgkvBTIlx
+	nLWcRCni88QioqvPpPoMs9EBXz8IsiBzJyuNW5AmIcIeUgO1n/AB5wH4LJCsLY1NuMB3vURBpvO
+	drQzWzcazMdHDvZ1sL4l3p8SNXoEipjy2WgRK5M0JnrgjRkmNKDg1h84x+i+MXw41chl7oTMmaJ
+	3aSpoAt8tl4WiAqPYrgGSCyf92qYv80D8fz0MS1uY6fhBUMzgmQszyhpldcoWbh5LWcZ7WmczJI
+	RpSmGRABpzbJxH5FiF37MacxxDj5swmhy/ev5i9suxOcDkaVGgvZxZRE9BEtG1+99/7JzifL412
+	4o07t21fnbb2PHjPfjQnN6h7Q6mFwI0Iauaq0uOjD5Z/RSvbnI/y9RGVOfpbETN9AHGcFchypEN
+	0J5MkbFGjWQ==
+X-Received: by 2002:a05:6000:250e:b0:4eb:d1b:e51e with SMTP id ffacd0b85a97d-4ec2001b027mr9152446f8f.34.1797587590176;
+        Fri, 18 Dec 2026 01:53:10 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm19816723f8f.19.2026.12.18.01.53.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:53:09 -0800 (PST)
+Message-ID: <cb091a4c6d757cf60c581eeb318a76acf78754a6.camel@amutable.com>
+Subject: Re: [PATCH] gfs2: hash the quota id instead of struct kqid
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Josef Bacik <josef@bacik.io>, Andreas Gruenbacher <agruenba@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 10:53:08 +0100
+In-Reply-To: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
+References: <20261215-b4-gfs2-quota-hash-v1-1-cbfa3c30a880@bacik.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,164 +100,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179758755650.3929465.16173465605477147618.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-The following commit has been merged into the irq/drivers branch of tip:
+Hi Josef,
 
-Commit-ID:     527c02bde3d3e646201e0b1b5115b65c0698ecb7
-Gitweb:        https://git.kernel.org/tip/527c02bde3d3e646201e0b1b5115b65c069=
-8ecb7
-Author:        Jia He <justin.he@arm.com>
-AuthorDate:    Tue, 15 Dec 2026 12:47:01=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Fri, 18 Dec 2026 10:39:23 +01:00
+On Wed, 2026-12-16 at 15:17 -0500, Josef Bacik wrote:
+> gfs2_qd_hash() hashes all the bytes of struct kqid.=C2=A0 That only works
+> because it doesn't have any padding.=C2=A0 If somebody makes kuid_t
+> bigger,
+> there'd be padding, and the same id could end up in different
+> buckets.
+>=20
+> Hash the id and the type instead.=C2=A0 No functional change.
+>=20
 
-irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
+If I understood it right, your point is that once we go with
+k{u,g}id_t extension, padding can contain garbage after passing
+struct kqid by value or returning it (or even copying), right?
 
-GICv4.1 defines VMAPP {V=3D0} as self-synchronising, so the driver does
-not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
-(erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
-GITS_CREADR without waiting for the Distributor to complete the unmap.
-As a result:
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-  - the virtual pending table can still be read or written for some time
-    after a VMAPP {V=3D0, Alloc=3D1};
+Anyways, this change makes code cleaner, because we should never
+rely on how (struct kqid) is built. Please feel free to add:
 
-  - a VMAPP {V=3D0, Alloc=3D0} and a VMAPP {V=3D0, Alloc=3D1} issued on diffe=
-rent
-    ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
 
-The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
-Use a VSYNC: on affected parts, keep the vPE as the sync object for
-the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
-The driver waits for the VSYNC before unmapping the vPE from the next
-ITS, which also takes care of the reordering.
+Kind regards,
+Alex
 
-This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
-Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
-architecture allows a VSYNC to a vPE that is not mapped to generate
-an SError. The affected parts do not report an error in this case.
-
-No fixed revision is currently documented. Match by product ID and
-implementer, leaving the workaround enabled for all revisions of
-these products.
-
-The additional VSYNC is only issued when unmapping a vPE; it does
-not add overhead to the normal interrupt delivery or vCPU load/put
-paths.
-
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Jia He <justin.he@arm.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
-Link: https://patch.msgid.link/20261215124701.3374208-1-justin.he@arm.com
----
- Documentation/arch/arm64/silicon-errata.rst |  6 ++++-
- drivers/irqchip/irq-gic-v3-its.c            | 33 ++++++++++++++++++--
- 2 files changed, 37 insertions(+), 2 deletions(-)
-
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch=
-/arm64/silicon-errata.rst
-index afe109a..185b73b 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -281,6 +281,12 @@ stable kernels.
- +----------------+-----------------+-----------------+----------------------=
--------+
- | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627=
-       |
- +----------------+-----------------+-----------------+----------------------=
--------+
-+| ARM            | GIC-700         | #4850137        | N/A                  =
-       |
-++----------------+-----------------+-----------------+----------------------=
--------+
-+| ARM            | GIC-700T        | #4860755        | N/A                  =
-       |
-++----------------+-----------------+-----------------+----------------------=
--------+
-+| ARM            | GIC-720AE       | #4860751        | N/A                  =
-       |
-++----------------+-----------------+-----------------+----------------------=
--------+
- | ARM            | SI L1           | #4311569        | ARM64_ERRATUM_4311569=
-       |
- +----------------+-----------------+-----------------+----------------------=
--------+
- | ARM            | CMN-650         | #3642720        | N/A                  =
-       |
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-it=
-s.c
-index dc78214..dc269d6 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -49,6 +49,7 @@
- #define ITS_FLAGS_WORKAROUND_CAVIUM_23144	(1ULL << 2)
- #define ITS_FLAGS_FORCE_NON_SHAREABLE		(1ULL << 3)
- #define ITS_FLAGS_WORKAROUND_HISILICON_162100801	(1ULL << 4)
-+#define ITS_FLAGS_VMAPP_NEEDS_VSYNC		(1ULL << 5)
-=20
- #define RD_LOCAL_LPI_ENABLED                    BIT(0)
- #define RD_LOCAL_PENDTABLE_PREALLOCATED         BIT(1)
-@@ -903,9 +904,11 @@ static struct its_vpe *its_build_vmapp_cmd(struct its_no=
-de *its,
- 			its_encode_alloc(cmd, alloc);
- 			/*
- 			 * Unmapping a VPE is self-synchronizing on GICv4.1,
--			 * no need to issue a VSYNC.
-+			 * no need to issue a VSYNC, except on parts that can
-+			 * still write to the VPT after the unmap.
- 			 */
--			vpe =3D NULL;
-+			if (!(its->flags & ITS_FLAGS_VMAPP_NEEDS_VSYNC))
-+				vpe =3D NULL;
- 		}
-=20
- 		goto out;
-@@ -4903,6 +4906,14 @@ static bool its_set_non_coherent(void *data)
- 	return true;
- }
-=20
-+static bool its_enable_vmapp_vsync(void *data)
-+{
-+	struct its_node *its =3D data;
-+
-+	its->flags |=3D ITS_FLAGS_VMAPP_NEEDS_VSYNC;
-+	return true;
-+}
-+
- static bool __maybe_unused its_enable_quirk_hip09_162100801(void *data)
- {
- 	struct its_node *its =3D data;
-@@ -5000,6 +5011,24 @@ static const struct gic_quirk its_quirks[] =3D {
- 	},
- #endif
- 	{
-+		.desc	=3D "ITS: GIC-700 erratum 4850137",
-+		.iidr	=3D 0x0400043b,
-+		.mask	=3D 0xff000fff,
-+		.init	=3D its_enable_vmapp_vsync,
-+	},
-+	{
-+		.desc	=3D "ITS: GIC-700T erratum 4860755",
-+		.iidr	=3D 0x0800043b,
-+		.mask	=3D 0xff000fff,
-+		.init	=3D its_enable_vmapp_vsync,
-+	},
-+	{
-+		.desc	=3D "ITS: GIC-720AE erratum 4860751",
-+		.iidr	=3D 0x0700043b,
-+		.mask	=3D 0xff000fff,
-+		.init	=3D its_enable_vmapp_vsync,
-+	},
-+	{
- 		.desc   =3D "ITS: non-coherent attribute",
- 		.property =3D "dma-noncoherent",
- 		.init   =3D its_set_non_coherent,
+> ---
+> =C2=A0fs/gfs2/quota.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/fs/gfs2/quota.c b/fs/gfs2/quota.c
+> index b2984fb7b35c3..ade7e341be3fb 100644
+> --- a/fs/gfs2/quota.c
+> +++ b/fs/gfs2/quota.c
+> @@ -88,7 +88,7 @@ static unsigned int gfs2_qd_hash(const struct
+> gfs2_sbd *sdp,
+> =C2=A0	unsigned int h;
+> =C2=A0
+> =C2=A0	h =3D jhash(&sdp, sizeof(struct gfs2_sbd *), 0);
+> -	h =3D jhash(&qid, sizeof(struct kqid), h);
+> +	h =3D jhash_2words(from_kqid(&init_user_ns, qid), qid.type,
+> h);
+> =C2=A0
+> =C2=A0	return h & GFS2_QD_HASH_MASK;
+> =C2=A0}
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261215-b4-gfs2-quota-hash-1ce700f487af
