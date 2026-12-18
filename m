@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577089;
-	b=SDG7D9lClcWJ6wm7skSvMF0L3yBiIVl/i9KZ+yr/zypj/9HFWavHxU1fSqLpMk8IjsNo
-	 Bv7z4XOyEvG/NemWHrAtI9GCx4t6MZrsCnFanLXYjt/R4To/fTk+7ql4JsmJmZ9qmWJtF
-	 BVD/LGdKDSq6Bt90kkGoKh2+mkiAp1maCatIKbWqFaJnyABSpYwBxG32VeJFyKx3KFf3U
-	 WizOBIR3BFeYKQP9Ns/6Fj8TYnusDzrq+oaq8w0D+dGXaw92a7UwwvhoJUMeWFjh/qDsY
-	 7GxOUALtvv3lwlMswNrtmRtovhIM/KRfldndv9xb5pqP47K23n5iljqHn5+8K24PLmg==
+	t=1797577136;
+	b=c0HssPW7MrbzltHHgKf1oMGzaJjMVZO9DKU7yJ54BVmc0laH+EndEkdhsjlEax4hrhXx
+	 sfsV3lSoN8pPua2AGlhwkLT6aaKK/8doEqVMYvC+pxU/ZG5QEtX+OAlnw0Tn7PyrVkRtu
+	 y8VJ6XUyHrfrzlmBbm2twvrbfsd0C4zLjKa7CEN4Ec9v6aZRJaK+zxW5tQ8MtfSeoTvMH
+	 /8Xkfcu5VdicCge2wuhFUU1LqIBVo00pPDX7G0Bw4/wW6JdPUMVcB3tqWU8NjbLhRyqMn
+	 e73xdkMm4CyfAnfZcXOtyPQ5mQ18ERd8V+9o+xkYycgQG9At+93ij0O372J9hYja6Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577089;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=AOxElS9zfHzsYuih25BHKLnJWV/93SdeQUkutXiXT7c=;
-	b=CKylOigk+r63Ozey9SgdMIkfJTVo//k2kEtxmgGMQOiBFtzZsh/ivdh5ob1e2L5687Dm
-	 IgqlN8rNlMpMb1dSR27g78k1EI9UxfQP4TaCCUgTGE6iV06ZDV3iX05Ung+i8zOU2aVZI
-	 oI5UYcntaMWXPdiFrtxtnK1hzRZKd2G5bu59l1i5M4WBnR6YuPJByFOdhstMmL8V3rnRJ
-	 BKzbG45ItPu0clYKL9CkomulPXjRV8MSq5vLvQmTr4nF5Gwk91pS3bRC7F3NIILUTjhMM
-	 byL6bf2TDEDtsd4ph78bDOeiPKf+5gJlRwRBJ+mZX3DuIm9GKFRmQsBidzvX0BjHAOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577136;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Nzsc+WHG4DOlXjMMxwU0I5LoT+3Jlvh+8l04HN1TOGw=;
+	b=5ssmzAElTrDoDZglGAqU47+V6QV0m+bqX302oXrK2tySekFGWDvBryDSxb/BgDtyFkb1
+	 meNKS3v5nuEtWefw1ZMpUCLGOC453RycIY35NcgjOuBZluIQe2MOXBaJkvYX5ev/EulV5
+	 pbsh+UuR3jMm0usxTDyfVxuKpc2pTufp00AY7xf5mHa6k+WexXGRTfKvOJzMLUg4Se1k3
+	 Uz9sAYMUGGVR2iKsvLoF7WoDm6lwb7EuhprDQ7HVT6FO0oQmSkWq0n0W8j65YAL/36Bl+
+	 acMYIwofUo2nI+Gy4IMz/E7F4eUtRVCgUBn1YpAY2EWbOAd+KRZlwKzwPCSwZIE5DiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OPzORg3g;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8070606A33F;
-	Fri, 18 Dec 2026 06:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8070606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=bLsolGUr;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D84606A687
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D84606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=OPzORg3g
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 4CE5320B716E; Thu, 17 Dec 2026 22:58:07 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 4CE5320B716E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797577087;
-	bh=AOxElS9zfHzsYuih25BHKLnJWV/93SdeQUkutXiXT7c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=OPzORg3g/r9tRaxFeYGe758cUWo56L/p3tno+70HVpZjLkXPZuLCiQ7dtfk2TUysG
-	 WXCLvKu5W3FtsKFwYeg7bMWQOasjq3vSbyOOBmmPkGlx4RzqR3FDh1hDz204c0ES/h
-	 bElAR6iLLzhO51IAHIxCtyZQ0r1d6F697x6avD84=
-Date: Thu, 17 Dec 2026 22:58:07 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: wei.liu@kernel.org
-Cc: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
-Message-ID: <ayTZf/3PJcfEqk4H@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261217010404.12683-1-wei.liu@kernel.org>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=bLsolGUr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=Nzsc+WHG4DOlXjMMxwU0I5LoT+3Jlvh+8l04HN1TOGw=;
+	b=bLsolGUriwtugZcoQzl4reiBB7AVEvcaL3CpiBsMGcgcKzA++z53bKmB74vRUX
+	VSa6rqXC+YfP12YqklmtAtNcdktJPy60TTviS+RNaeXxksF3VNIqmLhY7FGmtn1Z
+	HEQdWNH9lll1FQUYgoBYe5HNi2r5hoRz8pQqOTy9QyhCE=
+From: Bilal Hashim <AeeSec@126.com>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] nvmet: delete discovery controllers when disabling a port
+Date: Fri, 18 Dec 2026 14:57:21 +0800
+Message-ID: <179757704138.21560.3201005066469613289@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,66 +57,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="L/Qqf8WTWH03usDw"
-Content-Disposition: inline
-In-Reply-To: <20261217010404.12683-1-wei.liu@kernel.org>
+X-CM-TRANSID:PSkvCgB3P+pP2SRrHZ7GEg--.23105S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WF17Gr1xZFyfGw17WFW3Wrg_yoW8ur1rpF
+	WkJrnrCFZrKFWv9a17Ja15JFWUX3ZrX34DJ3s3Ka43A3Z8Kry5ZrWjk3ZY9FZ8WFyIgFy3
+	Cr4vyr1jqwn8ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWwZxUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBNuCWsk2VMuFwAA3k
 
+When the last subsystem is unlinked from a port in
+nvmet_port_subsys_drop_link(), nvmet_port_del_ctrls() is only called for
+the unlinked I/O subsystem and never for nvmet_disc_subsys.
+nvmet_disable_port() then calls ops->remove_port(port) without deleting
+any active discovery controllers attached to that port.
 
---L/Qqf8WTWH03usDw
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+For transports such as nvme-loop, nvme_loop_remove_port() only removes
+the port from nvme_loop_ports and flushes nvme_delete_wq, leaving any
+live discovery controller holding a dangling pointer to struct nvmet_port.
+Once the port is removed via configfs rmdir, nvmet_port_release() frees
+the port via kfree(port). Any subsequent command on the discovery
+controller (for example, Get Log Page for the discovery log) dereferences
+the freed struct nvmet_port, triggering a slab-use-after-free in
+nvmet_execute_disc_get_log_page().
 
-On Wed, Dec 16, 2026 at 05:04:03PM -0800, wei.liu@kernel.org wrote:
-> From: Wei Liu <wei.liu@kernel.org>
->=20
-> Sort the list alphabetically while at it.
->=20
-> Signed-off-by: Wei Liu <wei.liu@kernel.org>
-> ---
-> Cc: Allen Pais <apais@linux.microsoft.com>
-> Cc: Hamza Mahfooz <hamza@kernel.org>
-> Cc: Naman Jain <namjain@linux.microsoft.com>
-> Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
-> ---
->  MAINTAINERS | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 38fdab4554c6..d0b3680c676c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12440,9 +12440,13 @@ S:	Maintained
->  F:	drivers/media/i2c/hi847.c
-> =20
->  Hyper-V/Azure CORE AND DRIVERS
-> -M:	Haiyang Zhang <haiyangz@microsoft.com>
-> -M:	Wei Liu <wei.liu@kernel.org>
-> +M:	Allen Pais <apais@linux.microsoft.com>
->  M:	Dexuan Cui <decui@microsoft.com>
-> +M:	Haiyang Zhang <haiyangz@microsoft.com>
-> +M:	Hamza Mahfooz <hamza@kernel.org>
-> +M:	Naman Jain <namjain@linux.microsoft.com>
-> +M:	Saurabh Sengar <ssengar@linux.microsoft.com>
-> +M:	Wei Liu <wei.liu@kernel.org>
->  L:	linux-hyperv@vger.kernel.org
->  S:	Supported
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
-> --=20
-> 2.53.0
+Call nvmet_port_del_ctrls(port, nvmet_disc_subsys) in nvmet_disable_port()
+before invoking ops->remove_port(port), so discovery controllers attached
+to the port are torn down before the transport removes and releases it.
 
-Acked-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+Tested in QEMU (x86_64, KASAN + lockdep) with nvme-loop: unlinking the
+last subsystem and removing the port with an active discovery controller
+reproduces a KASAN slab-use-after-free in
+nvmet_execute_disc_get_log_page() before this patch, and cleanly tears
+down the discovery controller with no KASAN or lockdep warnings after
+applying it.
 
---L/Qqf8WTWH03usDw
-Content-Type: application/pgp-signature; name="signature.asc"
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
+---
+ drivers/nvme/target/core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index 111111111111..222222222222 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -398,6 +398,7 @@ void nvmet_disable_port(struct nvmet_port *port)
+ 
+ 	ops = port->tr_ops;
+ 	port->enabled = false;
++	nvmet_port_del_ctrls(port, nvmet_disc_subsys);
+ 	ops->remove_port(port);
+ 	port->tr_ops = NULL;
+ 	module_put(ops->owner);
+-- 
+2.47.0
 
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCayTZegAKCRBbHLbp+maJ
-piMPAQCSRItYK24XUmXngyDak7kyIKf/fHxYf8Hx+N58NwGpIwD9FECqO9EY/KKy
-ecsFZh6wWl7o4mU8hWIB7IjPpCQKPAU=
-=pIbp
------END PGP SIGNATURE-----
-
---L/Qqf8WTWH03usDw--
