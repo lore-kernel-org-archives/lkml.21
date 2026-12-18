@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616583;
-	b=x/mvyHk6SlJ1jAO9x0L6pFWt/sdKunNjSwOG3ZxaRfP4VDoGyiV8Vqk+BBcx+zIl/3B1
-	 ia1J+Lj27Nh/oP/eicxkfxZoXG1dh4HInKs/W/z/7fhROuvwRW6yiVR+aZQbLrhl7hpXM
-	 WhD0j2R85fxdpUGy4LHi35TyY7pLN6Wczb5yF/k15GXEwAXPoAyk+S0W4ozDxUeYgScI+
-	 idb21ABAPpYeJ4DLYcLZEl1j9hnvT4mH9tJGPow4qgP5FURCLj6mKpDsmNvvMmKuRXzjB
-	 XMTilKA4O5rv0ZNF5/O+JnBmtPis6mav2XbGxvjq/t/zL/HzeQqbWQrSYGY/CH9zRoA==
+	t=1797616578;
+	b=q65FnQc+goiYPj4z1KMjOP6sy+5Y7cFT+3J1WSoC5uQqzAU6hzw3Nf9qdx20EHyXnI5X
+	 V69N/Wcpm/Oq+WKMjux2wtsjVRHpzvhRnfu9OScGFxlFWK/Z9ZRe2GFAWU8dPmGzt0FaR
+	 u6dkI6SV6ISjnEI9GYyoLKi13bR/WDXHBY70L0oga/IBZimsir1g+kolblEXokX5aq1Rt
+	 2pOH6bPRxNeTfvdWL549Ui2IbqkDPLHIG8gO7SvUlK7DHuwAz34ppP1rzhQ5/1fEdL64d
+	 j04F3X/QHql/yyRCboCiMHjEyc1vrb5hD2V1vM2j+iMrUOwM+0XE4tsguhY7m/mOaWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=qeRJgJLJAW5sf7hDp/PBP1zZe+cMrWVgHD7wrbe2HoY=;
-	b=OsQYIhHVNKXH7R47wDlIUeSeLnZw7z+mshZlH+db94KWuOMbjUVCf20Kb3Xr77rDS07i
-	 zXvGJwFMyf2C7cru7DwnI+8xNNi/dlVlNArKDqZblEGSO5Vtb9/6KE6ld9tUT0KkP1ogb
-	 91/QEpQZ6wqgIpJswTbNxjUQc8Sbs/OBo/cCBh93Rv/o5zSjipzYTtXyQPXfd3JMeDeXr
-	 v3uQBLNRs3YOGhsxqMn7slaQO9GTR56aO3HdsC6F8x7tnwEiTUJW7UDfp7SwEvOKrwGZZ
-	 WQaAF7SQu5x42hlxyUgrg4tvZ+vsj1cTjgqUcAawlnKgf4KDJWSyqKfVWofIRKv1Pdw==
+	bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+	b=dEzSMOhwYhV7OOhjb6aUEN2qEBnxp8IqfmtKdEiE20tbnq3HXqkj9W9AVt0onGbtz3s3
+	 sAZvfIKUEo64EDTHPow1IYZzFghBAL0CHYHOvUka9UaRKg/P8qiuYOrhI5WfK+Ut7zxOO
+	 VN2ZAsgdskBj8y7xyr4Od+xUPo4wu71ePE2bzswreyDdpFyC1b2sB/PalPUMuqib9i+3f
+	 XKfPxPIhmNxgEtfcqwJOpN12hjpgh8OjbJJn3IQ7j/lE/efiNX6xodQ5A6fb4s9KX2SWX
+	 kfRhDL1Z9rMMVq2CfO+7e3KElIAzb2SrZLsKU0NGN/rEobk9fDrNk5TcIZKqfLWwTNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MpWtxqk9;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="egya/hID";
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD841606A336
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD841606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405DD606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 405DD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MpWtxqk9
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so2649349a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:56:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=egya/hID
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e798e36558so613657b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:56:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797616582; x=1798221382; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797616577; x=1798221377; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qeRJgJLJAW5sf7hDp/PBP1zZe+cMrWVgHD7wrbe2HoY=;
-        b=MpWtxqk9yUd+vOo6TOR/p1OMa7XFAO3rFHyLNQV2wanAy+x+4RFHiJ2HkcAI54GRo+
-         L2NR/+8GGFFiAjbJkWhVcgGGoW8SvyOgPnNIWX06emtYIvbqFS3YITA24F0BoMyTAjiC
-         NTNHnG3Ym/SwZHogKJM1fPl0nP/DYLq2R366dkLC3Oe+U+r7VvlQg4uMwp+NXsROkf1l
-         WTcG/VvqhxrniG2LJ2F3wqIkj2EQaZJXrhsy/P2UEVXV8CG+SI1uOEjabaNJIsfHJZAx
-         bqJRNeqH4IVp/ZZzH7xrGR5UXw+Tywz6rzazCnw64p+iGNhAefWzIhQxPcVMevwpZKfp
-         0RTw==
+        bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+        b=egya/hIDo8Oz6urf6li3KL0Gh1z21HOcG/kM64MQIk5m3/dtQASKQzYRhvMmHKxY7R
+         DqYjPJsmQC2Q9yJYBg7Ns0KB/NOO/bDRILrDhzYvLB4FpARPDWxtHQdUzCsCgtHsgQu0
+         6A47GtvfrB+Un1p469JiwYICfRJRcoJyJwzpF+ocmSfEjB9przR5Wv5HpAmNILxUS30E
+         +gQi25pTxOUBIfJMYetGsu6LViMGCfvd1tVIrLHggoK2OWbxUb35v9vSwfMcqyniJAKs
+         hEX/w4NHHGf71vWSw6fhCc7M+VXJ1xNeNxMUXYC29G2fOStdiYdoRgJPmzik2DQe7w0H
+         /t3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616582; x=1798221382;
+        d=1e100.net; s=20260707; t=1797616577; x=1798221377;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qeRJgJLJAW5sf7hDp/PBP1zZe+cMrWVgHD7wrbe2HoY=;
-        b=ORZGGTSxfNTynWfiPdRVBe6IwI8ratRrq/qEhOcSnlfGc27kz6dI8gNjHz9+RA+E0a
-         5IPN9u1jPNyLGNEnm6VgbRg2NbwM7p9HWmFTJheUcwUrsFzMsq/BAJJzbvLtB0Acqc+C
-         X2VsRpZ6sAtO7LdY0WpZw7GfkGP+cvyeq/qO1cUOuRpQ2B04uPYodyFigQn8+WLN9xcc
-         jfyctJPTlOgwrcTYo10ESLpeoQhIeuNQJSoZRlKw1ZAbPxFsFSyacNa6am5dNsIjhX4X
-         /q/YLSbtvoeEKdviSkHxXTw4ZUzOcbYskL4BRsvYQsabXXyMWUTIXGGFMTqpa8+S/WLB
-         00PQ==
-X-Forwarded-Encrypted: i=1; AL+hErEs4h2wjGrC6RUoSdiarkdGPtJXTl06kqFu1JIqZgwbsAoi8rM9olke4RUaR2ztrjAQpoumekJxMaKxqzE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmABMGFS28IGvedr1WIE2N5JrPXUt6+GnlWv5lEjubQHMIhm1Q
-	VCNkXrcS3Kpv48pv2kUXM/Q8l8UGvcglHwZ/1YgqqbYjGgxwom4tiucvljvjfbAbwabV8a5MhFO
-	UR3qP5Di0Wj+OS4JoPHN7e6x0hMGNgLEWuA==
-X-Received: from pjrm2.prod.google.com ([2002:a17:90a:b782:b0:3b4:ba3:17ee])
+        bh=CW+kpdxq35/iEjZnk8NAjoHa1qOJZQq4BS0ogpNc0jo=;
+        b=c796v8pfyPSyDbNa3VO38htgjqqmx7LbLhYCZ/sqg9sfGwEkp5F/iDZFGii7OIjOCL
+         kklkX3bFlcXijGxYW1YvJV9MnEng/1awKrR4ZCFZ/ryCwoypvRfkSZtsQvTcTwle84Nc
+         Rp1REjIpvTbO5uO09HfzKxoeh5VqzMhiJTxDeATlg2imQ1xPK95GgD4yzCV+XMCtc0qz
+         OFg0uY4cF2WnCswbJiTufeChfAbr2U3eZbdi6hhTdy4g8Br7tiHZb5XSoj/mDPRAyHWX
+         PKCdqDM6g/r2ywVfv9wKdyBr7rIUcWAETxvZHrrAlxqjb3Rri4zVBCF9BcegQycxGTOs
+         UQyA==
+X-Forwarded-Encrypted: i=1; AL+hErHLHRD3XwDOQkudtZcPHQcFUFFAOAP2rXbwCBknxjsFeskGM45wQfM/DuV4vh6XDmDgEwbFX7sxEnNGwrE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEa4tMlGWUhDIw6sYakvG1fo0B5nRPl1Qdnsv1XLKBbiAFQywa
+	F0+hb6B+sxvmcCQ2ELW342m4VmsEAffFhxOxmignj23e1U7053qacgT/A0C3Xz0kSAE+rlHh8hv
+	sViBSCVK34koJwzgO8zsK0kU8VIliKOLGeQ==
+X-Received: from pfnu22.prod.google.com ([2002:aa7:8496:0:b0:8e0:9cce:d05d])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2e49:b0:3b0:9e2c:9b57 with SMTP id 98e67ed59e1d1-3b96fe685c8mr5500058a91.4.1797616581950;
- Fri, 18 Dec 2026 09:56:21 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:56:19 +0000
-In-Reply-To: <20261214082233.52744-1-zhugl3@xiaopeng.com>
+ 2002:a05:6a00:a29:b0:8e1:9416:8b2e with SMTP id d2e1a72fcca58-8f2406fa63bmr479663b3a.5.1797616577376;
+ Fri, 18 Dec 2026 09:56:17 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:56:16 +0000
+In-Reply-To: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,30 +80,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211101646.1859696-1-zhugl3@xiaopeng.com> <20261214082233.52744-1-zhugl3@xiaopeng.com>
+References: <20261217195004.1541-1-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218175620.1886170-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] efi: fdtparams: reject a DT parameter with an
- unexpected length
+Message-ID: <20261218175616.1885810-1-rathodpriyank@google.com>
+Subject: Re: [PATCH 1/1] PCI: Fix too low head alignment due to remainder leftover
 From: Priyank Rathod <rathodpriyank@google.com>
-To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hey Guanglei and Weibin,
+Hey Ilpo,
 
-On Mon, 14 Dec 2026 16:22:33 +0800, Guanglei Zhu wrote:
-> From: Liu Weibin <liuwb@xiaopeng.com>
->
-> Refuse a property whose length is neither of the two, and report it once:
-> the caller only says that a property is missing when it really is.
+On Thu, 17 Dec 2026 21:50:03 +0200, Ilpo J=C3=A4rvinen wrote:
+> The remainder cannot be used to fill gaps smaller than its own
+> alignment. Therefore, zero the leftover when head_align has reached the
+> alignment of the current order.
 
-Looks good to me =E2=80=94 closes the OOB read for truncated/short DT
-properties while keeping 4- and 8-byte encodings intact across /chosen
-and /hypervisor/uefi, and v2 cleans up the misleading "Can't find
-property" message.
+Looks good to me. Zeroing remainder once head_align reaches align1 stops
+leftover >=3D align1 resources from incorrectly pulling head_align down to
+1M in later iterations, while keeping valid leftovers when head_align >
+align1.
 
 Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
