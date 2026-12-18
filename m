@@ -1,140 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606791;
-	b=WW9foGxjc4q0QcOq6RvQO65e6lM046HQUmq8pTxgtHRBzgGb81CmLnB5nrbyKeKkFENd
-	 /8k6ayOpeDvc5/Hjdu0FoIA7C1jfKh8/7/x5UJTpSDq4UXY/ciZ/8qlRhAIB7PJFK2129
-	 bWttab+tq0NPQHKDuSt0EXdFoGn4IrrF4dHIjjIHpOZer149vWKtJ+lTYD1hUYPBhhFXv
-	 EhNRsyMLGfsz1tph3oqXL0/poHxATKz0fAKRwYzye322yd5RP5Gut7ufAAlFrd/ciGaX3
-	 sonGDpZ1ONMs3JvVJqtEh7RxEBuqIeTo4wKjPagHjQVgJhkdbj/D975F29qbAP1JLTg==
+	t=1797606802;
+	b=B5Wioc1YTJkP6NlA9UATsg/4zyF5RZ6Z5+5v9pwHBST5c3AQcvL154KhY2RkwUKk36ie
+	 3Us6pJkPT1LzAxEioNzl0bEc1adbU4CrHOUuLWQ0WFiHiUqO9DaOs6NP1V7hSdZuPc3hi
+	 weLhakNgzG15UQHn7kYZso6aJH/IUSzEehAMt4A/LX4XjTjm97mdP9dPfB/AEL4CjUKya
+	 3iebYavkTT41vL6M0R2BWcwniXZZYdLP1V97EENlOfrvHyawMZ/DUNFIMujPovFP5OpLv
+	 ENEpyVfKsxc9l7yLavv/nYLnJrwR8cbB2xvcLHxdX6EfpZPv93Rk3Nf0P07uoeMUXlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606791;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=Oaa2erXDVS7REp5BaMY/uX0lOhsNPIgD5RDf+HAjclk=;
-	b=tXBwBvrjGuGLsQjZ6BgXBIF38MD5Y8gTjPfiCLAgVDDRBPe34Jamee5U6GsnSy+6LGdB
-	 4zY5S0diJjhsal39tTIHpV8rIL57RdPeWUbEL6aMmvBkzVOdC7fawoVJmaKvb9x/obCNR
-	 3qMA3JLtoN2DPNDqEnscFi3cm+skxShcpW87Y27sqGmi9ygvWTT8pQKtq52+rRRgAk5Zd
-	 HuVV1uDV/7ujhlzRuuaD/alnEEOPlQjb6Ro3tDnLmvKsZflToT8eSRPay5lLMOR9Ysg+i
-	 sHJCwO32cs+mAr6x++OpCkmUv1T6we2ys+ngBtwMvGfkqU3HITTZSaz10jOLMlWrrNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606802;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=CgekkHGc4xVNRO/lGnKaEx2XrFy4E4xt+dmwAb46DpM=;
+	b=pbuOT0gBedG7v1m+uhL1MWK76ZtgvsMC6sJC4Ra3zAaVWV5YgqKEX80avueKcDeXVRO8
+	 EjhJtHxKyDyuwFnwa/OWxPQ1QGbYmRoy/wYGV3pUZKI5mhHv9MwpZKKZ+zI8YFFi3F1g7
+	 TTPRLdj3bNfw9jLfJCuINIvJCRKhrz3Hlfsy6mgI4qqSfjtk+P/8werBui8MWby0L3tYf
+	 CWo7c/f5kLf7u3pTq5HnvhbhLHxmVqBNQmkgOjyBMF3ZctbVXIs4bJPH1g9F4TQbHx/TM
+	 494S47IA8Ex+tZSWx9G9S1oWB2SI3GLhjTAyDb5qwhOanAKCm4JNnlpiuDnQ7VPFFeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=IpFW3CYo;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UiVzYCiE;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=dtYxF3lc;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=G5kWgVxm;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D897660A6F46
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D897660A6F46
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2401760A5BCD;
+	Fri, 18 Dec 2026 15:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2401760A5BCD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=IpFW3CYo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UiVzYCiE
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 68EE11300896
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:13:07 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:13:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606782;
-	 x=1797610382; bh=Oaa2erXDVS7REp5BaMY/uX0lOhsNPIgD5RDf+HAjclk=; b=
-	IpFW3CYodMySUgT8NEUHX+4W2OdYjhud6BJPg1B9+VpbD4vc/NxNCv4YUP2E6sTr
-	gka7BG1LNOxKgAh2DZ1u4kZPcQ3HNqC2FUAU91SZcnLkN0K7OHflLT/6e/X18R2K
-	tnYsn14FeJCGYsIBLI+uUy3Z1FcBRcqSeBb+FqT/lyqtaFNvhuwa1ksLi2k0bvE7
-	lXuyC3gMTkxMfW/6S+jrSJof1WTG/cPYseFaG7oleEyOp1CDNPBT+NN1GLJM1d3C
-	9OrGCmt4zF/VXKY79aIU9liQthW6IwkUTBY93Y6a/hPqyRC8Xukk6JvJzuU902a2
-	eFyqbdmdk31a+3PR/rr1/w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606782; x=
-	1797610382; bh=Oaa2erXDVS7REp5BaMY/uX0lOhsNPIgD5RDf+HAjclk=; b=U
-	iVzYCiEJ8KxsxROpS9TSV8NjcjBEA8V0orCD+4IH0soBU14W3nDMZoQdY8TyvkH3
-	OZ30fEZEiPBMMmtpQrpbOIIC73Fs1YXscqaVwN+Zs7ZfMQ3Xb0UgeAhg3R8xZgyn
-	TtTIK3Jc/TPI4wmKsDPupceepPQK51VAHMULorzfvDePAO3gl6JsKthi1kGWQMy1
-	Gyo0i45fKvjhORoIjxDVhLxZEFT/y+38iXxdA3EQkvBoAld50fOFM/1oKZf+l5Ox
-	kcdUaciLc/x0Z/Gf9ioXNr60YhbMf9AKp79IATZkU4R0hieTvIkBbYa3Wh3ix+pF
-	MjwlKdXKG5f+d3JveTPGw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606782; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dNk1RRN1uCfCNjKWa6UKGabSFUQWtnIQgUfEap22Xrx5gof
-	ADWkvTPh7SAvX4l7QrRbhMIrk06WyMIFmn+0nveVKtBFuaycrHgAHwzpWWjAWSa8
-	x1DXi1CsDmBdApzzDS6UQpxmHyE0vt1C5j7OtDVTkWQfRgVmIhng8vqy3vtCF+v/
-	iR9Rmoa5QaVr6z9oGe1Her5nIt5ju0TeqbQFZEzx6iVNFRZGFK/p7czWb0QO6wZu
-	0mx6cqg9Yr6xiYDzucwpVdK4sofmy4iaJGhUP7BX3KbPN5EQNFxTzfuGGJvddtxO
-	9yy/ZreJ7NvxjXl3zZQGQydQFygIQzBoxUjLIZA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:HEHQeoaViGLyIiJrb/PvplaC3Jtfab754vC33T/UmAg=:VoBtqiCdTotxXzE+rW8K4HdbDvstJsDsxaE6Ao7dxGA=;
-X-ME-Sender: <xms:fk0la78TtuINI4QO4HdQD_49yD4B90D3HqIzNcmoVyVi0y--CheKZA>
-    <xme:fk0layjW5s5Jen12mFMnc4cPr1yQZnm-LXmNLZAxcb_zjJl3IuS8xl6P3tonJX6k_
-    ioyRoBl3ia8atXZ0xwjpUZpVFSQdBVk667D6mhFRybaLgLk6F-Whz0n>
-X-ME-Proxy-Cause: dmFkZTFjFmADZ8msGsYGvbCWnT27PUUkuQvK0HqQ9ROf2fXFy7f8qzq0fBTQu5lgfi00gC
-    oAptJtDVfZdk8w5IsnBxUnnxsNSSMv37FO14XTJJ7msu7EXjg4XjmBUEG/gDgfgf1aujAQ
-    wMV9pT7WyKvvbQWEwSrxEE9jATDE+uPpIpZl4DLMEtrmk3yeLHK6LZqL2C2KGdoCl4h008
-    1KdA7b+kS84WR/3o333f68Bgd1B9CE7HKyPo1vcc2DMDmY74NMbzT4oCZyYi+apgYxODTG
-    XZ5H5NwWKRYEeJ8Wc6naxglTGBJ5orz7k0Yqyjap8zesZ/jmgNbw0Q/9zCHyWqbwn7b4S8
-    pafDULHxFfSHU1E1I2EKLuY3OAI+dGlOHtWMMmuqw5LgYsdjwKhJQjybX0t5ymfH5tk4tJ
-    YM5wnn2ZkmoVCo9X/u3xGJVDoU4JxA1NgcguhJh2eU9OmEvo9XcfGBQ7aeU/yy3GNOt4b/
-    n12/WWS0HJALBasbEmHhOEgZCl/pM6Lm1d8TUpP0ywDdy2mc17jIDtYo5qFHRqWDjN014G
-    WALN/PI94bO37jOmmR1szFbQhq/l9cIyyy0NSFKOqoKM6wBqcG+UNyP6AwhgB+oN59Jv/w
-    yq6siBbNehg6zqNpXMJpXiypq1IXkX4HbKdIfmEqJqlFxevtF1nR2DQORBdA
-X-ME-Proxy: <xmx:fk0lay02SHmIAo-RrrGo25_RUnpOf8G5HEG5oiZcdHPzEOzEHo7d7Q>
-    <xmx:fk0la7bHUA98A13e-_hqSTvHOx05YGP2dgJnfn3ZAsXt39fXULBvMQ>
-    <xmx:fk0law4CJ_qTadT39ii_OhwXt804jnG5nSYX06KEisp_p27CEPflnw>
-    <xmx:fk0laxIVWfbEpfDQ1rBqEDpFqSPWPZC4rw-yM3eRLvLClfIYVi9ZUA>
-    <xmx:fk0la660_zotrzGlAF0zampq5vYwSnAuGbNhsrufYWJZw--XKJwy4axC>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 2A7DBB6006F; Fri, 18 Dec 2026 10:13:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
- Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
- Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH RFC v3 06/15] fs: add F_OFD_SEAL_META
-Date: Fri, 18 Dec 2026 15:09:38 +0000
-Message-ID: <20261218-b4-ofd-seals-v3-6-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=dtYxF3lc;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=G5kWgVxm
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfcGQ3322544;
+	Fri, 18 Dec 2026 10:13:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=CgekkHGc4xVNRO/lGnKaEx2XrFy4E4xt+dmwAb46DpM=; b=dtYxF3l
+	cUPZzd2bXppcyN0TApOqYPX8+fMFI/kXo2YignsORvQrbIMq+Rw5UISOysLYzAcd
+	sqhAnH5F9qz/v8sIGFF6BvKeWiH4hGyRiefXqsRF7rr0FGMVVdsl0i8PHCXXEfy3
+	urVjmKajXmae8FPCISQvJNFsaz1iLcSiXJrq3SJm75fV4PYUxM+zDAq28FQnfXYc
+	QrHZXbGQ2pS2GVhaxi+ep+g3OL3j80NNbCpH6PGZb+9B/AtTGfIcG2x6PwnwqjFl
+	vaF5OqyTbZ/CjeET+PR7Jk4RudXNgrRs2mHbN0+zW2By/2bx69WXAVrJFxR4LdCN
+	NShGqPFnRanzmQg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=Cgekk
+	HGc4xVNRO/lGnKaEx2XrFy4E4xt+dmwAb46DpM=; b=G5kWgVxmkqkSrc1oIV29O
+	wQChu9LbdYjbs7JXItKxvavQA4C+rMG99Bc9BMry9Fr/kvy3n7St6YMskiO2Ki4q
+	Umnvgp3gWFr1huKiqdPwR3xtffZILdDM0VfrW60kCnsO5m4Za+AySCYXSjAXvrCb
+	lOLfnBp/zv/P3n/n87+wkHnXjX2F+6wHiFScvQUx3a+MCWps4WKdvLBttxcDOn39
+	RYiCgM+daP3cYyY/wgrQkIkfnKGp54z/wN6dkNYUaGr0J1NTpbBHZr2IUk4LLc8B
+	TKmdZkPFw9I8qC1v9p3osQzWwO1XgJL4N+eEoRT0yrkgY3b9jBpe2uLumxHhMBZu
+	A==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jm5pp2gd9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 10:12:59 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFCwdW032801
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 18 Dec 2026 10:12:58 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 10:12:58 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 10:12:58 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Fri, 18 Dec 2026 10:12:58 -0500
+Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFCiQM011121;
+	Fri, 18 Dec 2026 10:12:46 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Date: Fri, 18 Dec 2026 16:10:29 +0100
+Subject: [PATCH v3 09/21] iio: adc: ad4170-4: Fix lock order inversion with
+ IIO direct mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,218 +98,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261218-ad419x-release-v3-9-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
+        =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>,
+        Michael Hennerich <Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        David Lechner <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+        "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
+CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
+        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=3933;
+ i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
+ bh=ZVTNikKkx0PuujNcoOpf9Dn6iCtXAPd+vZ2p8qvaACA=;
+ b=Z3/xyYKiswJRZ6MsYU4ktfuNW/lh5Ua5QccOS0FSXvGYh+1Ci1mMKaLGxwXW2dwvfijqr7afI
+ DXfagRPPZT3CAqsnHMoZqmtQCx+YJLKKEjp5ZIIDzNSq5DNRk1gAmzm
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfXyNiLay6P40P4
+ vxnoegwx4vzOW7plZSbHFgKMmN55kOnK5o4htUi9hSNXylo116aZ/562/iYWbz2bjb+0U1uspIN
+ 81WiuZqqKBzXZQBP3wF5qwon3lkfr8qj9eJumW3OVzvrDGdXWVrq
+X-Authority-Analysis: v=2.4 cv=BsYIUoX5 c=1 sm=1 tr=0 ts=6b254d7b cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
+ a=NBtDui7FGXSQu89Ez1IA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: JgB__4J_N67TiGB_d3zWYwqUnyHDbcQo
+X-Proofpoint-ORIG-GUID: JgB__4J_N67TiGB_d3zWYwqUnyHDbcQo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX9+ILrm5bgTvx
+ 0N6tZr4kdVOUyLQEgrvQi0HW7tDUVvkryO30ysNHamvAtPOBH1ODuktWxLLtm5t6kP3XIZhpIhX
+ 4ecoYKriEr/G0ei/7N9h0LGAXDUmC4/uV9FhjvGnhxCWDjEeGFmwvXNzuepBsEuqeiCQvTdWpVL
+ 5RnLJW3v1Ay28uTVuj5I3lOlHBgL0KeEPXr2DG1P/OrrHMQFXIRKyh3NuSgU1FQXZaNj8aCTYoN
+ p1KRr+3+i0ZSJw0OnRRMIQSVm4Dr2enoKXOGIM8+9mVVXpTl4NbTI0QumScYbZqrSR8zq2mrZyt
+ 5U437gOxa73zsbJDLTVJrwUFo3kBprx2/s27yM96JerF077vi6pZBPSrFPEbaesZdrZyWCikvO6
+ i3OnnfsABojxCYEgkEP0mwbuZOZkojgApW5r8/BZa1byxl2KI0wQRrDmSOLAMxdt79aZPacpAer
+ ZVdHRsovNIaQMfvP5Pw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 priorityscore=1501 phishscore=0
+ suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-A task that's only supposed to read and write a file may also be able to
-change its mode, owner, xattrs and so on, if it runs as the right user.
+ad4170_read_raw() and ad4170_set_filter_type() take st->lock before
+claiming direct mode, while ad4170_write_raw() and the IIO core claim
+the mode lock first and then take st->lock. A raw read or filter_type
+write racing with a sampling_frequency, calibbias or calibscale write
+can deadlock, each holding one of the two locks.
 
-Add F_OFD_SEAL_META, which makes fchmod(), fchown(), fsetxattr() and
-everything else that uses the open file to change the inode fail with
-EPERM.  That includes things like F_SETPIPE_SZ and the seals of a memfd.
+Claim direct mode before taking st->lock in both functions.
 
-fchmodat() and the like with an empty path already fail because of
-F_OFD_SEAL_REOPEN.  Ioctls of a file system, such as FS_IOC_ENABLE_VERITY,
-still work.  F_OFD_SEAL_IOCTL is going to be for those.
-
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
+Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
 ---
- fs/fcntl.c                 | 11 ++++++++---
- fs/file_attr.c             |  7 +++++++
- fs/open.c                  |  4 ++++
- fs/utimes.c                |  3 +++
- fs/write_streams.c         |  3 +++
- fs/xattr.c                 | 11 +++++++++--
- include/linux/ofd_seals.h  |  3 ++-
- include/uapi/linux/fcntl.h |  1 +
- 8 files changed, 37 insertions(+), 6 deletions(-)
+ drivers/iio/adc/ad4170-4.c | 56 ++++++++++++++++++++++------------------------
+ 1 file changed, 27 insertions(+), 29 deletions(-)
 
-diff --git a/fs/fcntl.c b/fs/fcntl.c
-index ce81d079621ae..b54435f10c395 100644
---- a/fs/fcntl.c
-+++ b/fs/fcntl.c
-@@ -472,10 +472,15 @@ static bool fcntl_sealed(struct file *filp, unsigned int cmd, unsigned long arg)
- 	case F_SETOWN:
- 	case F_SETOWN_EX:
- 	case F_SETSIG:
--	case F_NOTIFY:		/* these can change the owner and FASYNC */
--	case F_SETLEASE:
--	case F_SETDELEG:
-+	case F_NOTIFY:		/* can change the owner and FASYNC */
- 		return file_sealed(filp, F_OFD_SEAL_FLAGS);
-+	case F_SETLEASE:	/* so can these, and they are on the inode */
-+	case F_SETDELEG:
-+		return file_sealed(filp, F_OFD_SEAL_FLAGS | F_OFD_SEAL_META);
-+	case F_ADD_SEALS:	/* the seals of a memfd are on its inode */
-+	case F_SETPIPE_SZ:
-+	case F_SET_RW_HINT:
-+		return file_sealed(filp, F_OFD_SEAL_META);
- 	default:
- 		return false;
- 	}
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 3b249a0a6b36c..73a0a41b7eac2 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -7,6 +7,7 @@
- #include <linux/export.h>
- #include <linux/syscalls.h>
- #include <linux/namei.h>
-+#include <linux/ofd_seals.h>
+diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
+index 57f6a1c6a063..ffeef7df8d86 100644
+--- a/drivers/iio/adc/ad4170-4.c
++++ b/drivers/iio/adc/ad4170-4.c
+@@ -856,7 +856,6 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
+ 	struct ad4170_chan_info *chan_info = &st->chan_infos[chan->address];
+ 	struct ad4170_setup *setup = &chan_info->setup;
+ 	unsigned int filter_type_conf;
+-	int ret;
  
- #include "internal.h"
- 
-@@ -334,6 +335,8 @@ int ioctl_setflags(struct file *file, unsigned int __user *argp)
- 	unsigned int flags;
- 	int err;
- 
-+	if (file_sealed(file, F_OFD_SEAL_META))
-+		return -EPERM;
- 	err = get_user(flags, argp);
- 	if (!err) {
- 		err = mnt_want_write_file(file);
-@@ -365,6 +368,8 @@ int ioctl_fssetxattr(struct file *file, void __user *argp)
- 	struct file_kattr fa = {};
- 	int err;
- 
-+	if (file_sealed(file, F_OFD_SEAL_META))
-+		return -EPERM;
- 	err = copy_fsxattr_from_user(&fa, argp);
- 	if (!err) {
- 		err = mnt_want_write_file(file);
-@@ -468,6 +473,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __user *, filename,
- 		CLASS(fd, f)(dfd);
- 		if (fd_empty(f))
- 			return -EBADF;
-+		if (file_sealed(fd_file(f), F_OFD_SEAL_META))
-+			return -EPERM;
- 
- 		filepath = fd_file(f)->f_path;
- 		path_get(&filepath);
-diff --git a/fs/open.c b/fs/open.c
-index 8934bdad1b308..e0382c212a72d 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -707,6 +707,8 @@ int chmod_common(const struct path *path, umode_t mode)
- 
- int vfs_fchmod(struct file *file, umode_t mode)
- {
-+	if (file_sealed(file, F_OFD_SEAL_META))
-+		return -EPERM;
- 	audit_file(file);
- 	return chmod_common(&file->f_path, mode);
- }
-@@ -891,6 +893,8 @@ int vfs_fchown(struct file *file, uid_t user, gid_t group)
- {
- 	int error;
- 
-+	if (file_sealed(file, F_OFD_SEAL_META))
-+		return -EPERM;
- 	error = mnt_want_write_file(file);
- 	if (error)
- 		return error;
-diff --git a/fs/utimes.c b/fs/utimes.c
-index e22664e4115f6..3bcb1ceefce1c 100644
---- a/fs/utimes.c
-+++ b/fs/utimes.c
-@@ -8,6 +8,7 @@
- #include <linux/compat.h>
- #include <asm/unistd.h>
- #include <linux/filelock.h>
-+#include <linux/ofd_seals.h>
- #include "internal.h"
- 
- static bool nsec_valid(long nsec)
-@@ -113,6 +114,8 @@ static int do_utimes_fd(int fd, struct timespec64 *times, int flags)
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
-+	if (file_sealed(fd_file(f), F_OFD_SEAL_META))
-+		return -EPERM;
- 	return vfs_utimes(&fd_file(f)->f_path, times);
- }
- 
-diff --git a/fs/write_streams.c b/fs/write_streams.c
-index da9d4a62d63b6..214d926722df9 100644
---- a/fs/write_streams.c
-+++ b/fs/write_streams.c
-@@ -7,6 +7,7 @@
- #include <linux/file.h>
- #include <linux/fs.h>
- #include <linux/mount.h>
-+#include <linux/ofd_seals.h>
- #include <linux/slab.h>
- #include <linux/uaccess.h>
- #include <linux/write_streams.h>
-@@ -237,6 +238,8 @@ static int ioctl_write_stream_set(struct file *file,
+ 	switch (val) {
+ 	case AD4170_SINC5_AVG:
+@@ -872,6 +871,11 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
  		return -EINVAL;
- 	if (IS_IMMUTABLE(inode))
- 		return -EPERM;
-+	if (file_sealed(file, F_OFD_SEAL_META))
-+		return -EPERM;
- 	if (!inode_owner_or_capable(file_mnt_idmap(file), inode))
- 		return -EPERM;
+ 	}
  
-diff --git a/fs/xattr.c b/fs/xattr.c
-index 49ac80432b0c2..e3c165947f61f 100644
---- a/fs/xattr.c
-+++ b/fs/xattr.c
-@@ -23,6 +23,7 @@
- #include <linux/vmalloc.h>
- #include <linux/posix_acl_xattr.h>
- #include <linux/rhashtable.h>
-+#include <linux/ofd_seals.h>
++	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++	if (IIO_DEV_ACQUIRE_FAILED(claim))
++		return -EBUSY;
++
++	guard(mutex)(&st->lock);
+ 	/*
+ 	 * The filters provide the same ODR for a given filter_fs value but
+ 	 * there are different minimum and maximum filter_fs limits for each
+@@ -880,28 +884,20 @@ static int ad4170_set_filter_type(struct iio_dev *indio_dev,
+ 	 * filter_fs value affects the ODR (sampling_frequency), changing the
+ 	 * filter may lead to a change in the sampling frequency.
+ 	 */
+-	scoped_guard(mutex, &st->lock) {
+-		if (!iio_device_claim_direct(indio_dev))
+-			return -EBUSY;
+-
+-		if (val == AD4170_SINC5_AVG || val == AD4170_SINC3)
+-			setup->filter_fs = clamp(setup->filter_fs,
+-						 AD4170_SINC3_MIN_FS,
+-						 AD4170_SINC3_MAX_FS);
+-		else
+-			setup->filter_fs = clamp(setup->filter_fs,
+-						 AD4170_SINC5_MIN_FS,
+-						 AD4170_SINC5_MAX_FS);
+-
+-		setup->filter &= ~AD4170_FILTER_FILTER_TYPE_MSK;
+-		setup->filter |= FIELD_PREP(AD4170_FILTER_FILTER_TYPE_MSK,
+-					    filter_type_conf);
++	if (val == AD4170_SINC5_AVG || val == AD4170_SINC3)
++		setup->filter_fs = clamp(setup->filter_fs,
++					 AD4170_SINC3_MIN_FS,
++					 AD4170_SINC3_MAX_FS);
++	else
++		setup->filter_fs = clamp(setup->filter_fs,
++					 AD4170_SINC5_MIN_FS,
++					 AD4170_SINC5_MAX_FS);
  
- #include <linux/uaccess.h>
+-		ret = ad4170_write_channel_setup(st, chan->address, false);
+-		iio_device_release_direct(indio_dev);
+-	}
++	setup->filter &= ~AD4170_FILTER_FILTER_TYPE_MSK;
++	setup->filter |= FIELD_PREP(AD4170_FILTER_FILTER_TYPE_MSK,
++				    filter_type_conf);
  
-@@ -701,8 +702,11 @@ static int do_setxattr(const struct mnt_idmap *idmap, struct dentry *dentry,
+-	return ret;
++	return ad4170_write_channel_setup(st, chan->address, false);
+ }
  
- int file_setxattr(struct file *f, struct kernel_xattr_ctx *ctx)
- {
--	int error = mnt_want_write_file(f);
-+	int error;
+ static int ad4170_get_filter_type(struct iio_dev *indio_dev,
+@@ -1280,17 +1276,19 @@ static int ad4170_read_raw(struct iio_dev *indio_dev,
+ 	struct ad4170_setup *setup = &chan_info->setup;
+ 	enum ad4170_filter_type f_type;
+ 	unsigned int pga, fs_idx;
+-	int ret;
  
-+	if (file_sealed(f, F_OFD_SEAL_META))
-+		return -EPERM;
-+	error = mnt_want_write_file(f);
- 	if (!error) {
- 		audit_file(f);
- 		error = do_setxattr(file_mnt_idmap(f), f->f_path.dentry, ctx);
-@@ -1114,8 +1118,11 @@ removexattr(const struct mnt_idmap *idmap, struct dentry *d, const char *name)
+-	guard(mutex)(&st->lock);
+-	switch (info) {
+-	case IIO_CHAN_INFO_RAW:
+-		if (!iio_device_claim_direct(indio_dev))
++	if (info == IIO_CHAN_INFO_RAW) {
++		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
++		if (IIO_DEV_ACQUIRE_FAILED(claim))
+ 			return -EBUSY;
  
- static int file_removexattr(struct file *f, struct xattr_name *kname)
- {
--	int error = mnt_want_write_file(f);
-+	int error;
- 
-+	if (file_sealed(f, F_OFD_SEAL_META))
-+		return -EPERM;
-+	error = mnt_want_write_file(f);
- 	if (!error) {
- 		audit_file(f);
- 		error = removexattr(file_mnt_idmap(f),
-diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
-index 1e6994c6d2600..17d0a42a2bf3e 100644
---- a/include/linux/ofd_seals.h
-+++ b/include/linux/ofd_seals.h
-@@ -10,7 +10,8 @@
-  * The seals that each kind of file takes.  A directory takes none, because
-  * openat(fd, ".") gives a new open file that would not have them.
-  */
--#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS)
-+#define OFD_SEALS_FILE		(F_OFD_SEAL_REOPEN | F_OFD_SEAL_FLAGS | \
-+				 F_OFD_SEAL_META)
- #define OFD_SEALS_DIR		0
- #define OFD_SEALS_SOCK		OFD_SEALS_FILE
- 
-diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
-index ea55cfd8576d7..59afa7c797422 100644
---- a/include/uapi/linux/fcntl.h
-+++ b/include/uapi/linux/fcntl.h
-@@ -100,6 +100,7 @@ struct delegation {
- 
- #define F_OFD_SEAL_REOPEN	0x0001	/* prevent opening the file again */
- #define F_OFD_SEAL_FLAGS	0x0002	/* prevent changes of the file flags */
-+#define F_OFD_SEAL_META		0x0004	/* prevent changes of the inode */
- 
- /*
-  * Types of directory notifications that may be requested.
+-		ret = ad4170_read_sample(indio_dev, chan, val);
+-		iio_device_release_direct(indio_dev);
+-		return ret;
++		guard(mutex)(&st->lock);
++		return ad4170_read_sample(indio_dev, chan, val);
++	}
++
++	guard(mutex)(&st->lock);
++
++	switch (info) {
+ 	case IIO_CHAN_INFO_SCALE:
+ 		pga = FIELD_GET(AD4170_AFE_PGA_GAIN_MSK, setup->afe);
+ 		switch (chan->type) {
+
+-- 
+2.43.0
 
