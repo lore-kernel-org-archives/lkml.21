@@ -1,68 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574494;
-	b=fgrFqJ/rL4eNuOejrXESALU0YuEzZenY1zJPSR+QACfrgQHUEcirlF7kzqwWoRSHZvrD
-	 AaZRrKU9ioT+EgT88yuBv3Pq5HTaNyts29GfTkNkDfBj9N75uq3nsFuCwr27VafhnNj9+
-	 cvvlRu4f0LIUL6qoM9JVucjvgDVbEBgEpVGd1Ie2xGrFq4EvyOO8ncEotCfir2c0ADuQ8
-	 tdpyBezMauJNpfScEq3F5oN0GxKE4oWfBEkuyUSL9OsTyK2RCQ3Dp0agIdOa/Yih/0vvI
-	 b9QaguhFBAKT1is3fKYYX0ZkIs7VYgv54bxrAjxelqaOSJq+6qL6gQMAzrl7THSK28w==
+	t=1797574812;
+	b=fUqbiHEIoYnfBMfFniXc7TS7DFlQL8beD1LUCsFOVVe9mcvfavevd4lgrxKnuEPkQHOJ
+	 3gIvtxVQeM9ay5rU4YvmjVQoLqIA9MXmISdGLN+Flub8MHxxL6M4e15AgeYY6CdbaIJHm
+	 n+WANwlIHmOinCsxNZi4fAmAbvRvJd2cy9atsG+o7/VkuBQlcInozGmhoHMk+BRIysUmg
+	 /XDBHEMyKrUHvc6tGYAFwMDqbwHx4ykQC/wVJ04084q/sXFUcao7EgbLkoSbXLWLEyP29
+	 cNotWJwgv0zXMf9FSHn7p+MUEG6+dPUQVDJWO1RIMu4rvS+/QzgHcHOw7ce7MoR2SSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574494;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Uz5uTk44cX/uB/6cO8S+sRWtiOvwKL59Samg3sJhIDA=;
-	b=mIqoqPsm6kjUe4EGAmJ1OjOygBnpR/csFeMlzp6ZSqVl2qhNIJ1lPnypSq5ZAj/Jsbuv
-	 ADULxVQC/RdeeJ5+j5McPxD+mnyJcOLPz+IU/aYOxQEHgp5kF+mFpPxByywd2rLBcHinZ
-	 o+bPdhLu40DdrLL6DH1RCHIbGUu1ZVkatWpwI9X8TwBBwRwE0G9J2vRITB8iRlDo4GppV
-	 lqyIaQShje1rTkhFORvyxlRWlpDSiMeB0tlHfvz0F7di3KnYfSbHnRqD/u2HZqjEZH4gb
-	 DP7bXPBU4jY7sjfbwtqlQC/SGfwH0qih9jGdRdty/yha95n8+nUFbunf5e4Is5VMCDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VnDib15yNDS8NDYapw7OI0YybqVEcP2W+cUAZ2R21QQ=;
+	b=EpfAxWx03uVCZEzJ3WTZGFp6cIRjSUW5cppC5HJoOKuXVEUbYMOpskm60pCa9V6jj3h4
+	 vjaBsOsWHZhe/ooCcftgVxSAGXxK5SjVwXVREw0B7Gcw4QoIpVbAn60bOllxX9yaVaj/y
+	 xiEZt1T2sCc/ZPdd4bz8ox5pZLLkcBjV95pZCwqUnvLbOo8w36zbczsgWrOHZdQDEN2HB
+	 C+mYZR1HtVCUhyQcEvmX3SPXvS1nYvCl7l3CAkRVrDFJFor2w4Q1KfltNJfD+Q/4+AYGJ
+	 FKVQD5OLFvDclmJleD3iGPwAsXukQRr4JSZq0bOZUN2Eck3zRfNZJ18F0S89fPxhqcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRlDbqrk;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZgYbzn7;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410B1606A31D;
-	Fri, 18 Dec 2026 06:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 410B1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5482606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5482606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fRlDbqrk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qZgYbzn7
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389b4de3b08so153638eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:20:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797574493; x=1829110493;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Uz5uTk44cX/uB/6cO8S+sRWtiOvwKL59Samg3sJhIDA=;
-  b=fRlDbqrkl6IN25cyMJix7Sc6AZ0ArQ8FyzE+RYaviS4bVWmVTqk7qD7J
-   X3RZjPh+3onkqP5v4BUy/tQfJ+gNHO0OvakTyfBBtQPXmAe2hpwM+Ix8/
-   mXW3y+G+B9osSV/Ck61tiei3f4gI393ukqJQmLg4+K9T2ex//Gzuskf6/
-   UlM0qIS6X5/6QCQnqAWI6M3BvibTMSTA/rePIT2qnGnwzhYxpjf14Fv4Q
-   X5GcMP7+hy0XSfe+Ag1Nq1UVga1h+BSBWXkhluowf16b3RD9VNNxCctD1
-   5+iPARpyTjN9o2E3+wKwoGl52bioxzkMACieEI8PbJALUDZ54hzlFrRIa
-   w==;
-X-CSE-ConnectionGUID: MsQQ1X5jR7qjf9X5ADet6w==
-X-CSE-MsgGUID: Hr2/MhMsSjmLubzALuaesg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6728009"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6728009"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:14:52 -0800
-X-CSE-ConnectionGUID: LlQ9/M/fRxeGkZ4CyaAYMQ==
-X-CSE-MsgGUID: /kpVv1/6SPWCge/BsQ3zrw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17819549"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:14:49 -0800
-Message-ID: <e6e24f8f-0bb8-42f0-91c6-7da23edfc0f7@linux.intel.com>
-Date: Fri, 18 Dec 2026 14:14:44 +0800
+        d=gmail.com; s=20260707; t=1797574811; x=1798179611; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VnDib15yNDS8NDYapw7OI0YybqVEcP2W+cUAZ2R21QQ=;
+        b=qZgYbzn733VCqU/ukm37hT9YmbhulDV3JXHFPmz2OuRYShfM5JzIeAGklu4IYNe2d+
+         YY8XE2QhV0aTAToZxWHz5iw7DalpsFpOEoPI+p/IoN+JrSHlXPrUIKmmvS1WoGd8lk9R
+         uldoMTExUb3W7cKumUfLYWXJOcVoBtGjkr6MbjskBh3qsrpjdWXNbhD85bcp2+dFdT7A
+         pXNt4VjuI/wAwUMaJoItVCGoNGIWZBc3NHtDmRyenwTQS7RYcnWHNwHVIApQhoTvbaLe
+         bPU7PAsREH02WI85SdiZGve5mXdbVDsruEKUH82VhOQEOAgXKM7NxKr95XhcRug4wQBO
+         5CvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797574811; x=1798179611;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VnDib15yNDS8NDYapw7OI0YybqVEcP2W+cUAZ2R21QQ=;
+        b=CDt7kkuIFugMlbYHDuKBLo/uMPmwiXumbfAAQClkDyk68YtJubOuFrMXgT4qp0hAuW
+         PjthNCLEpjuMJP5rqPOwRrHXlkFCNVLfghWk8f4H+Yyl4sIly3xEuH1uhv46mIhSU//A
+         oD50GCfiu7quQ4waEZRxa8JcFdthXWy+irmmcrOkZhY7agrrShECyNKWWAacWjG0Pt2X
+         skERpeFYnJltpCzzO5d4Hew6lheOL+WGapjXCC4/MwqFjwQPpGvWCO32ccVg0PNu0qfC
+         mbQ+YeM/yHq0vrI3JTwzJ5ZIS5lCYB6MoIhOgJvMIInKxgPGP1cdYpwJJz56dJekmnt3
+         0bUA==
+X-Forwarded-Encrypted: i=1; AL+hErEC8uSdUjKTEQvsyGaYQY3F1rC8ig8AmY+hmhHtnMj8gQtDSATx8F/8LqWl/m1TUuV5b9h9KwiZ+TGnnSI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq4ZZL2UQeG3zz1HbXPQCNgcMVzunda0IeFVX1A5l4UnM1RjO+
+	18+2qm9oLRspcXgPM82jVCi/6skJLOTxnz0tAJpzfGznsVNyLpJEIpF1
+X-Gm-Gg: AZFdTZfihGwUnnjHiI14lvEPwWSvhWBDQ8qYhjoZIsBISRof8fvCxQugukuceMvSQ3p
+	kKe77MKs6PVeQRahwomNKudL0AhpPOzIw/R35vi69t5iNerHawj+7L02kW6xuSl38LoOvt7rDCf
+	EXjdSb1G03RRIEabr7G7Hp1ubh7x9vIDNYHky2edLY+8OxNV9DCextXT9+xleZWER36KmH929aP
+	h84lvjy1Iul+DqViZLgqb78DFK6MR1P9zanc9TZl5KRtx3GgOE2WVZDOSW0k4yYAxbFFsAh5LZL
+	SaticBjzX5Ia0mmq4c4xVymVSGdNKHzTanr45HHG3R2DhtiqksWj/RmFdzAAduzIIKktg9oVwb4
+	2IL/ZZZcnUNr2UvIQFaEl+0rhSXtfY7L8aGR8GmOCvPGq8su+piCo+g6lP3KVLJQ5cEmlFK7yUI
+	8JV63i7HBPanYE60iFpEYAeJHkvrkDkm+oIVGy+c66yunC8avjQT0xiYcAJt0jceLkOJnWbotqh
+	VrBXTlxPsBUGpv9Zo9cjxqCP0xVdVXvsBREXcHVEVJ9hKRHFNaRc7eFoobeZsxCFuK/PfnsTbfl
+	Ot1mdH7F4T2/6UR+AhsQkOG5n+X3bIs6YbbCElRzTrTpjw==
+X-Received: by 2002:a05:7300:748e:b0:389:d450:8e4d with SMTP id 5a478bee46e88-38a84d4fec7mr1379765eec.7.1797574810528;
+        Thu, 17 Dec 2026 22:20:10 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm25260699eec.5.2026.12.17.22.20.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:20:10 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-pm@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] fixp-arith, power: supply: Fix linear interpolation overflow and VBAT-to-Ri bounds
+Date: Fri, 18 Dec 2026 14:20:01 +0800
+Message-ID: <20261218062003.2728167-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,151 +101,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf/core: Keep the file filter count in sync with the
- list
-To: Yue Sun <samsun1006219@gmail.com>, peterz@infradead.org,
- mingo@redhat.com, acme@kernel.org, namhyung@kernel.org
-Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- mark.rutland@arm.com, alexander.shishkin@linux.intel.com, jolsa@kernel.org,
- irogers@google.com, adrian.hunter@intel.com, james.clark@linaro.org
-References: <CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAEkJfYPj0S_X0YRwFy0JmeM+GBAk=tGfVJ9hKFL5wTfy4TpEiw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-The changes look good to me, but it seems Sashiko failed to apply this
-patch and then review. Please rebase the patch and trigger sashiko's review.
-Thanks.
+As suggested by Linus Walleij on v1, fix the 32-bit intermediate
+product overflow directly in fixp_linear_interpolate() instead of
+open-coding 64-bit interpolation in power_supply_vbat2ri(), and audit
+all 11 call sites of fixp_linear_interpolate() across the tree:
 
-On 12/16/2026 9:52 PM, Yue Sun wrote:
-> A failed address filter replacement leaves the old list in place but
-> resets nr_file_filters to zero. Successful replacements can also
-> accumulate counts from earlier lists. The count determines whether
-> applying a filter needs to acquire the task's mm.
->
-> Count file filters in a local variable. Publish the count together
-> with the new list after parsing and PMU validation succeed. Clear
-> the count when freeing the active list.
->
-> AI-assisted review identified the mismatch. A host-side test of the
-> extracted parser and list operations confirmed the old behavior.
-> All 19 cases passed with the fix under both Clang 18 and GCC 11.
-> Hardware PMU integration was not tested.
->
-> Fixes: 6ce77bfd6ced ("perf/core: Allow kernel filters on CPU events")
-> Signed-off-by: Yue Sun <samsun1006219@gmail.com>
-> ---
-> AI tools helped review filter replacement and draft the change and
-> commit message. Codex also reran the host tests and rebuilt
-> kernel/events/core.o with Clang 18 and W=1.
->
->  kernel/events/core.c | 35 +++++++++++++++++------------------
->  1 file changed, 17 insertions(+), 18 deletions(-)
->
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 0b015a868df6..9b0eabd8fd20 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -12064,7 +12064,8 @@ static void free_filters_list(struct list_head *filters)
->   * Free existing address filters and optionally install new ones
->   */
->  static void perf_addr_filters_splice(struct perf_event *event,
-> -				     struct list_head *head)
-> +				     struct list_head *head,
-> +				     unsigned int nr_file_filters)
->  {
->  	unsigned long flags;
->  	LIST_HEAD(list);
-> @@ -12081,6 +12082,7 @@ static void perf_addr_filters_splice(struct
-> perf_event *event,
->  	list_splice_init(&event->addr_filters.list, &list);
->  	if (head)
->  		list_splice(head, &event->addr_filters.list);
-> +	event->addr_filters.nr_file_filters = nr_file_filters;
->
->  	raw_spin_unlock_irqrestore(&event->addr_filters.lock, flags);
->
-> @@ -12095,7 +12097,7 @@ static void perf_free_addr_filters(struct
-> perf_event *event)
->  	if (list_empty(&event->addr_filters.list))
->  		return;
->
-> -	perf_addr_filters_splice(event, NULL);
-> +	perf_addr_filters_splice(event, NULL, 0);
->  }
->
->  /*
-> @@ -12231,7 +12233,8 @@ static const match_table_t if_tokens = {
->   */
->  static int
->  perf_event_parse_addr_filter(struct perf_event *event, char *fstr,
-> -			     struct list_head *filters)
-> +			     struct list_head *filters,
-> +			     unsigned int *nr_file_filters)
->  {
->  	struct perf_addr_filter *filter = NULL;
->  	char *start, *orig, *filename = NULL;
-> @@ -12358,7 +12361,7 @@ perf_event_parse_addr_filter(struct perf_event
-> *event, char *fstr,
->  					     ->i_mode))
->  					goto fail;
->
-> -				event->addr_filters.nr_file_filters++;
-> +				(*nr_file_filters)++;
->  			}
->
->  			/* ready to consume more filters */
-> @@ -12389,6 +12392,7 @@ perf_event_parse_addr_filter(struct perf_event
-> *event, char *fstr,
->  static int
->  perf_event_set_addr_filter(struct perf_event *event, char *filter_str)
->  {
-> +	unsigned int nr_file_filters = 0;
->  	LIST_HEAD(filters);
->  	int ret;
->
-> @@ -12401,29 +12405,24 @@ perf_event_set_addr_filter(struct perf_event
-> *event, char *filter_str)
->  	if (WARN_ON_ONCE(event->parent))
->  		return -EINVAL;
->
-> -	ret = perf_event_parse_addr_filter(event, filter_str, &filters);
-> +	ret = perf_event_parse_addr_filter(event, filter_str, &filters,
-> +					   &nr_file_filters);
->  	if (ret)
-> -		goto fail_clear_files;
-> +		return ret;
->
->  	ret = event->pmu->addr_filters_validate(&filters);
-> -	if (ret)
-> -		goto fail_free_filters;
-> +	if (ret) {
-> +		free_filters_list(&filters);
-> +		return ret;
-> +	}
->
->  	/* remove existing filters, if any */
-> -	perf_addr_filters_splice(event, &filters);
-> +	perf_addr_filters_splice(event, &filters, nr_file_filters);
->
->  	/* install new filters */
->  	perf_event_for_each_child(event, perf_event_addr_filters_apply);
->
-> -	return ret;
-> -
-> -fail_free_filters:
-> -	free_filters_list(&filters);
-> -
-> -fail_clear_files:
-> -	event->addr_filters.nr_file_filters = 0;
-> -
-> -	return ret;
-> +	return 0;
->  }
->
->  static int perf_event_set_filter(struct perf_event *event, void __user *arg)
->
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+1. Affected by 32-bit (y1 - y0) * (x - x0) overflow (fixed by patch 1):
+   - drivers/power/supply/power_supply_core.c (power_supply_vbat2ri):
+     31 intervals across the 12 Samsung SDI VBAT-to-Ri tables exceed
+     S32_MAX (up to 2.19e10).
+   - drivers/hwmon/ntc_thermistor.c (get_temp_mc):
+     14 cold-temperature intervals across four NTC tables (ncpXXwb473,
+     ncpXXwl333, ncpXXwf104 and ncpXXwm474) exceed S32_MAX (up to
+     6.54e9); binary-search lookup bounds in lookup_comp() are sound.
+
+2. Audited and unaffected by overflow or lookup bounds:
+   - drivers/power/supply/power_supply_core.c
+     (power_supply_temp2resist_simple, power_supply_ocv2cap_simple):
+     products stay within 2.3e6 across all in-tree C and DT tables;
+     their descending loop bounds were already fixed in commit
+     093d27bb6f2d ("power: supply: core: Fix boundary conditions in
+     interpolation").
+   - drivers/iio/adc/qcom-vadc-common.c
+     (qcom_vadc_map_voltage_temp, qcom_vadc_map_temp_voltage):
+     products stay within 7.88e8 across all VADC maps; ascending bounds
+     clamp before interpolation.
+   - drivers/platform/x86/{acer-wmi.c, hp/hp-wmi.c,
+     uniwill/uniwill-acpi.c}:
+     fan/PWM scaling products stay within 65025.
+
+Patch 2 then fixes only the remaining table_len - 1 loop bound in
+power_supply_vbat2ri() while keeping its fixp_linear_interpolate() call.
+
+Verified across x86_64, i386 and arm64 under QEMU TCG (34,973,472
+table points tested across Samsung SDI, NTC, QCOM VADC and fan/PWM
+curves with zero mismatches after both patches, zero undefined symbols
+on 32-bit i386, and W=1 CONFIG_WERROR=y builds across all 13 translation
+units including <linux/fixp-arith.h>). LLM tooling assisted with the
+treewide caller range audit, temporary KUnit sweep and patch drafting.
+
+Changes in v2:
+- Keep calling fixp_linear_interpolate() in power_supply_vbat2ri() and
+  fix the 32-bit product overflow in <linux/fixp-arith.h> instead
+  (Linus Walleij).
+- Audit all 11 in-tree fixp_linear_interpolate() callers and document
+  the second real overflow user in drivers/hwmon/ntc_thermistor.c.
+- Split into a 2-patch series: library overflow fix + power_supply_vbat2ri()
+  last-interval loop bound fix.
+
+Link to v1: https://lore.kernel.org/r/20261217105111.1325580-1-li.richking@gmail.com
+
+Li Ruijian (2):
+  fixp-arith: Avoid overflow in fixp_linear_interpolate()
+  power: supply: core: Interpolate the last interval in
+    power_supply_vbat2ri()
+
+ drivers/power/supply/power_supply_core.c | 16 ++++++++++------
+ include/linux/fixp-arith.h               |  2 +-
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+
+
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+-- 
+2.43.0
+
