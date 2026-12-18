@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607325;
-	b=tEZ48fNNEA1Yie63iq+qTJvmI+p1sry7Df1mif2IlmoyE8/5jwSTfRJIHsx7By3kiQjf
-	 yC+wP+4+/MY1wD7enlTOMUxeSf1NAwBV9Wwi++mbFMFQQx1VFp52VrBKm9zXGrt4vIERg
-	 ES7O89VxkZNqfgE+wTJEYuQopxZSKlXNYRgplz47Q+zLnLztF5PnofAgQwxAR463Dm0Q8
-	 lwVdWszo4kF3EfUEvMtboOWbrc2IQmsOC5JUZvcSDEwCTL9kk8Y+brfPlEoRSveBzocCr
-	 KRl8q9U5+amqZBNPWVwZhIz8710H+M4OOeHptFqYyQz9wasmPd+XKECaPAAsAjbzGiw==
+	t=1797607340;
+	b=NoQSkHUipOZZIDiSDTR5f734ks+8aXtu+RlkTS+KVXU5SEMGawc+Gw8wr2byZPoAYSQi
+	 W0Y60cynvai7twRnP1teR/tbkpXrUNgl5Eunizw6QS3xgQdige2Qh2VVANeaVJ7Z0f6KS
+	 aAweZ50Olgz+PogtAdsD5JPxHwzG6NYlWunzzorV5gBtG4Pis8oUvpJCSG/Qn89BefAuv
+	 kM7F3c5OCbivWa2FqKswZJ6oKkdH1dYXUU6Lr7ZeYErlnFlokMpJa1tNsDZsiFLkXl2/s
+	 +ESaWZ1mK5is7ILCibOUttdh7/20JQoLv1ZKwMI75XuoDeoOV6L3pVoZIZhHXfGurgg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607340;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
-	b=RERdNicHUEESmSlW3nUhMSvxQq8tMe4zofejqe+MeKwlBQV3jpUneJGWZC4m2w7K70SC
-	 +NiwVpG5wrmiu+q1CSyeMoZ4W4X2cobxqjM443o6s/8kRcquhXUqI1ieze0u1FrnhmByg
-	 aRQkIK09WxDx70gpgGJRMw/Ok23cjjyk5gukqUxQWZLJaOLSLhEVd1T0ByYkqT6KtM+H/
-	 fk8qD7Gele9ZlUeVrLwJENpyVwkRPQT1vATSTlXfreRVQBe6Q3C3ZQC9lvupmFNaqwJxp
-	 +2+6Untb8jKzkZuyWsj/SP9D3psUl/q3IKpoSGI6Ox/T+pmDGt5+7iudtSneWObMYrA==
+	bh=KMKvQlBE6UkvHb8aRAyeaYtuyUIFCxjViAEmDwCYICo=;
+	b=c7QB9rJLTWtu6gWJGFB/kZDUH/8tqCpPQPXkPAwdHFiQpL9w4K9OUu0Dy/WNZ5Pm2yK7
+	 KbdkvsK452c3EAYWQbYT5Y6Cx8VHEagFJIOgx1yBX4dTZuzNeUlB/5kmLqETNzrF65y2X
+	 APIaKPl3IvQVr9XK83RyCuwDDo9iXYuIiZlMI6aNms/Ne2lNwixLyO/8Ajpm+LVdY0wjs
+	 VoIdAEqoi63Gy5FeZIEwdl94ylGWbsnsK5R5+3eL1wK+6qRubR8GL0KYV5pGwTfqFzCsR
+	 rGzy/ejDHxgSkHZbCYGkyP145Xf1HbjINLMfokJlS4HPEENptj+/FfCCwWsdoMMLarA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNTO3Esy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF33606A332;
-	Fri, 18 Dec 2026 15:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D586606A686;
+	Fri, 18 Dec 2026 15:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj0DakaU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNTO3Esy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797607325;
-	b=Y57Gi0Y04sbzBa9bw+iOHZdRKw4tkiE8TpL8ejdgDg/T2mCJDr/uDkSdFfbUvrTHYKb2
-	 Lc42hzvgrTf7bYvktKGG2k/F2HWLOwXiT0tcCwK75J/uKDr8VhrmHdyZqDX04Dy/zkYWr
-	 4bQy/6/SXTaEsjLidu9Qsjo1OkrH7Dfwhzg0+d0uK1ds9xOCva0pqPoAbTx1Yav2zDkPV
-	 jFSe8gIL5zygcO+zI8+Bedr9CQSIx08uH6Vf++cVVQlhOtFgz7k9X8WSvaseB3/OfelOt
-	 3ECKCX1zr5vv9qFZhhV9hQziIcScE/pdrJEs+LBwvOaQ/jnG68cLzsV19Ew+d10LEuA==
+	t=1797607339;
+	b=vms/onMuiW9Rlzk3r1Oe11yed4iLI2kpiFWU6jeQF8gdRi5sSYk2w+MxSdZ4C9bhKCz8
+	 o/U8rm421CTMkQsiIELjs3s+FDWX7OixjGNE+ebqWlJ6HduqjysEJp3BiUZmryRXgSXBW
+	 eDqeYZm5SwUG1psHTHso81ibYyvte2ls83a7Vkmc6s2V90laq3Ze7dXjZkqXntVq520pM
+	 K2OmzO+pJhkCP6jKgkQs/3txF/PvoMyQ1Ycd93/0W+kweQr63vTpVxXa3BbgbAMrmVdP2
+	 XOu9h5ORGucXHkFYN9RaERX5xHm8XfpnS9Ft3XR3wlTjINeTtnuPAiPXeKlM78LwLng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797607325;
+	c=relaxed/relaxed; t=1797607339;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
-	b=I5zhr50xn6OmT9ZhH827Fnod58/hfNoKtx/6thJjg74mHlst6fwvS/X5IMmCEvp7+5LI
-	 i0OMKhbTT3QGHhCMZdZ/GYbP0a35syYWm2eKv7nGYQCWNZJ90XLo2jdV/8aDdO6NH5JC8
-	 vfIePQysYTSq802+y7b+Hs5mKcvQuKibnVOAg7MNN5z/n4FQ9pEAhiRPT7F+9euekhvN2
-	 VWlA7LsoVHf+iAfJeEiAJQFhSUwxwTf4NCe0o6nIniBVL4RQuO1I08gZYMn6eGEBi/6cg
-	 U7hGZW6Wp7nJp2bGh4fqcGEiKJSJf6CvChxlQGsyEGOmIwxZXrFsjooVDhexzR5FOMw==
+	bh=KMKvQlBE6UkvHb8aRAyeaYtuyUIFCxjViAEmDwCYICo=;
+	b=LTLnVb0xRbHkYUgfJ661AEncqcWIKifyGVNGW3/na/6n49gQwUjPmBTEVQTt9wmJcPAl
+	 4ealNcCe3GycWvtLx1VU735/IUFZjIRUNS7p7yjHS8q1T6LpZpZ/RHm9IUhA8tXyO2/tr
+	 dqqxCY4XepXFruWHbiVperZwivk0mh+DOGC3gSaTMkNzl0WahxITKwe+/gfAhr8cubGtc
+	 Lc4/1Fb1gd+73fcNO0LMO4UrAFNXyzUhV3Bm2/X0WWylEd08nuqSD3EzLVYz68An41G92
+	 pNDZMpmLamqh9XDO9/oqmxLnJlZLgEcvuYNKoOpMHdb5hH/XtX52pe85Cn61WuPN3yA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F2041F000E4;
-	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6664B1F000DD;
+	Fri, 18 Dec 2026 15:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607325;
-	bh=0gfjVEg/QlpRixh+AgwN4CrdNGihIuAnL+vNKz9q7mc=;
+	s=k20260515; t=1797607339;
+	bh=KMKvQlBE6UkvHb8aRAyeaYtuyUIFCxjViAEmDwCYICo=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dj0DakaUiyCqLOQ7UoFlJ1RAwCZhvGEks0m+x5eCbz1a35cb4DZmkYJsXuRX3vDgw
-	 cQYaCgrjeujbyjCLYDyd5siIVjSIorIqqGOX6mpbEYITxAqIWXfMRYy7+Y6Kjw252W
-	 MWTT8FdnzykW/9J8ycbJh4ZDLcGlOvkb4tKvG09YHYK1dCcIl0o8fGd3I8xvlWlGsp
-	 5YPKook9H0kN3X5bFpK1vichtQuDvs3oVb0vchnFyHlJxSwriVQ4cuEG470bbRRM4S
-	 1e7mKJUIFYUBwND3lTAV0z2sQvlkem+OPXXQm5Ws28s8l++MHZpJLeI3ZZ4i1zbkbw
-	 9dDchS8xnjDxQ==
+	b=hNTO3EsyJdQgPPF+7uU0/cZe9JgF7434N/fjMBgBAvrzfasX/XeChwYrzmtPhiQG3
+	 bDXInHAlz3goPsAltYPWMVtZIacd47lngJHmyOB6cF4A7M5sXSpWRzGnoxk+UbH5FK
+	 OfU/F0ZuhCHm6BNiSh/YC6+0P6GEVhEPC2u12nS2B1vMdI3k3CXCuIm8TBzxdwbpEm
+	 RJcibm0/vmTnoL27/euwvupfCko+0VUPHGWiFsV1Bm8UwnyUVp3VU3Bbrl4lT0y2RF
+	 OhlGtLJeGUUE8lhZG3BRPfYQCuZ+2txrKnPxcRBpnfzlFMOIgvQ9jP1klGYNiHJNya
+	 3zNpsWccMcQHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C18955373;
-	Fri, 18 Dec 2026 15:22:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E7FFD55373;
+	Fri, 18 Dec 2026 15:22:18 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:22:03 +0000
-Subject: [PATCH] scsi: ufs: core: Clear clki->enabled on clock enable
- rollback
+Date: Fri, 18 Dec 2026 15:22:18 +0000
+Subject: [PATCH] clk: samsung: clkout: add Exynos7 PMU support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,21 +83,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-ufshcd-clk-rollback-enabled-v1-1-ab2166632ab6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYy3Dir4iHJs1cXOmk2UQY+
- /dVPb7L28CkqBhcmw2KvNV0zhXu1ACPIT8ENVaDb/3ZeXfBdbCRI3KasMwpUeAJJQdKEjF2nrh
- n6VuKUIdXkUE/v/12/9tWegov3xL2/QBnkjzpfwAAAA==
-X-Change-ID: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
-To: mkp@kernel.org, James.Bottomley@HansenPartnership.com
-Cc: stanleyjhu@google.com, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, beanhuo@micron.com, bvanassche@acm.org, 
- alim.akhtar@samsung.com
+Message-Id: <20261218-clk-exynos-clkout-exynos7-v1-1-eb5dbdfc632a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3eScbN3Uisq8/GIQM7+0BMoz101MsTBNMjVMNjVNNlUC6i8oSk3
+ LrACbHR0L4ReXJmWlJpeADFSqrQUAUWRo4n0AAAA=
+X-Change-ID: 20261218-clk-exynos-clkout-exynos7-ad85b51c55c5
+To: krzk@kernel.org, jbrunet+clk@baylibre.com, bmasney+clk@redhat.com, 
+ sboyd@kernel.org, cw00.choi@samsung.com, peter.griffin@linaro.org, 
+ s.nawrocki@samsung.com
+Cc: linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607322; l=1515;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607338; l=1440;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=msUsRRBOFjNZq1FuPaRJwuHgjLByUtIPKXhyPL8CFWw=;
- b=GbycPu+HaDYhO2iXReaFhhl1AShncWPdurXI8KH51802lrRLbZwimTdxbMaXp35mvFyV3cuuC
- ZfuV96Wtd5IA6OJ8/eNFDZgfnj330MfusozAjbad4csmfKQZPmHZ540
+ bh=gohrnP45TeZ3odlT5CYeyBcdnUGG9JlRKG89miARfFA=;
+ b=nF+SwMHVooqKfbnl74YkpiH0Mysxrfxs7qhhEjnNSRobTLyjKJsWO7eBXN/RESqhZ+Z1zKu09
+ GLGtyYj6KZwDV2RGC3fU1j8/wIRkGNxG0Zwf1nsyO+krMFmUa9JmxDs
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -109,44 +109,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-In ufshcd_setup_clocks(), if clk_prepare_enable() fails partway through
-the clock list, the error path disables and unprepares all previously
-enabled clocks but leaves clki->enabled set to true.
+The Exynos7 PMU (samsung,exynos7-pmu) uses the same PMU_DEBUG register
+offset (0x0a00), disable bit (bit 0), and 5-bit CLKOUT mux field
+(bits 12:8) as Exynos5 SoCs. The Exynos PMU driver already instantiates
+the "exynos-clkout" MFD child device for samsung,exynos7-pmu, and the
+exynos-pmu binding already allows clkout0..31 inputs.
 
-As a result, subsequent clock disable calls will disable those clocks a
-second time, causing clock enable count underflow warnings, while
-subsequent enable calls will skip re-enabling them.
-
-Clear clki->enabled after calling clk_disable_unprepare() in the rollback
-loop.
+Add the "samsung,exynos7-pmu" match entry using exynos_clkout_exynos5
+so Exynos7 boards can expose XCLKOUT (such as the 24 MHz audio codec
+MCLK) through the Common Clock Framework instead of poking PMU_DEBUG
+directly.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-scsi: ufs: core: Clear clki->enabled on clock enable rollback
+clk: samsung: clkout: add Exynos7 PMU support
 ---
- drivers/ufs/core/ufshcd.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/clk/samsung/clk-exynos-clkout.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index c9b2eef..bc24451 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -9955,8 +9955,10 @@ static int ufshcd_setup_clocks(struct ufs_hba *hba, bool on)
- out:
- 	if (ret) {
- 		list_for_each_entry(clki, head, list) {
--			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled)
-+			if (!IS_ERR_OR_NULL(clki->clk) && clki->enabled) {
- 				clk_disable_unprepare(clki->clk);
-+				clki->enabled = false;
-+			}
- 		}
- 	} else if (!ret && on && hba->clk_gating.is_initialized) {
- 		scoped_guard(spinlock_irqsave, &hba->clk_gating.lock)
+diff --git a/drivers/clk/samsung/clk-exynos-clkout.c b/drivers/clk/samsung/clk-exynos-clkout.c
+index 2d65f86..0f43aaf 100644
+--- a/drivers/clk/samsung/clk-exynos-clkout.c
++++ b/drivers/clk/samsung/clk-exynos-clkout.c
+@@ -75,6 +75,9 @@ static const struct of_device_id exynos_clkout_ids[] = {
+ 	}, {
+ 		.compatible = "samsung,exynos5433-pmu",
+ 		.data = &exynos_clkout_exynos5,
++	}, {
++		.compatible = "samsung,exynos7-pmu",
++		.data = &exynos_clkout_exynos5,
+ 	}, { }
+ };
+ 
 
 ---
-base-commit: e6507b9e08e144a447e505d68e65688e62ea1595
-change-id: 20261218-ufshcd-clk-rollback-enabled-d42bc7ce70bd
+base-commit: 4e531bbd707b86f361e3049cdd9ce85e95f68999
+change-id: 20261218-clk-exynos-clkout-exynos7-ad85b51c55c5
 
 Best regards,
 --  
