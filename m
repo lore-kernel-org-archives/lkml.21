@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559433;
-	b=AB5II4Z5plBUUVX8c1FIMQEmy0zpjp5NYRomHOjWl2hQRiTvTm5cVcrgYNyk8q9vcIY+
-	 BOUySBfoDT4a71YVTDYOZdlZZlb0+EA6ZVX6tR5gc1ctOoLlbRip7EufEOyxZG5HVcgYw
-	 m+ZCcWvHMQa/6NTOZ7HAJ23tFhGk4J7NH2V+g3eSdSdokL1I4V6MLobI3vmASjNN2usx8
-	 jrcjAjRRtGvo+IKJ9aXs0GcjGYZOUaY4igjfo3ist1KFfVdkApA+gHd921f9BT6CAC8nY
-	 dJB62N5dQtih7lsfWiaCQ6re5wMNOWb4LOzLcLDrBnwR4fxVHaXHZ3V5Y1pe2w1B+Qw==
+	t=1797559429;
+	b=xrMSLpP+Ukn2XzGw/xIvv0mT+F+aEtUBXY2VWE6vU83xcVS7//USbOIQTBqm8xNI0umC
+	 ghAN7Q1oQoN+JXgt9YXU7ENkrLRPoPkEOsxJTebngynIwHtRYl0dbhkf7vU9idGicO1fR
+	 P/qykLmN4V6s6QVmYKoPoum9LXe/MDw9uxsPxidQ522mv+HhRoyXTY6Kk5xjDvKLvq5ll
+	 1HlcpnYgPCe/U3QX91AbsipjingfkLBgN0CC48Hsr9T2lMw8eHDk1ZhIM1pfSa/xtLdt4
+	 T5eRPDjN6Kz8H+K9reCuEA7vB1RknxUNXEI+MIzL+5oWjw63s2Gj6jlwEdhtoerNC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559429;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wlGbzk1DAXDbnfyNDJFK1C9C5kpqjpAQ+E9rRiT84a0=;
-	b=B2pNcFD3PvR46Uxzr6iOO7eAsRDJVZ7bleYaXEsUjhVwZgIdBofdI7s/WRsKRO9nDtw0
-	 B0Q3TmwdtyyX2Y2Ug0pk6OEkpDe9ZCcC+5V0ANeyXqGTjiA9N7PiY9vN6lriO9rBlTxxT
-	 tsj//skoS8o+KyQWOcRr+fKJd+bI6xcNE6ir3qN2bnvc9NpQodVvHTu3fPLAlLGxnKkOO
-	 46hxP2eJ7fcHfZ04t60ZeVNszxDQklIv6GlhdVgp4axvfYlGcAm0nMUpXik/Ye1KWCX7H
-	 3/sAQNTVgchm24XnTli3iQyD8n9TwEVTS6I7UIjRad4MMNjzHbvnbDshdqtKS0kYg2A==
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=q57IXXVaP5WYdLkxqUzu/cNGFKCP156VaJ2fg1L+TkE=;
+	b=1McMLd2kk0TS3IBdcbuzuQ80vc9R0l2A6rxviaKPPr2rKrLakgEOb+BgK83RNjfzP+yN
+	 MFk2OZW7V6ZIz2H8pmzh+X1ry1tHL/rlYockp8LmBaiLxRLThNC75VaeRejE7tg7s7tyA
+	 tBbS6LS/mKRnk6Cj85CP3vPwBOVeIHpLohoEQAw7YDY2FhZoW66uGlvK8MUgZ8lhrKxl7
+	 xYzAfvRL3Ii+uFiYagaj1L3QCUIKUb1Z9yDaJDeIedwJL3WDN9EcEENR0oktFXk0YTfVM
+	 k8pBP13JyYSAHbsqLEQtO7nxaUBSo8+ifzr92aUEEeWX59LWx+cBhhLFTVAeNF0KQfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=18DEro89;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=erQGkqRK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LjPanyHR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RiDerksM;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5E3606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5E3606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EA8606A6B9
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94EA8606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=18DEro89;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=erQGkqRK
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LjPanyHR;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=RiDerksM
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797559431;
+	s=2020; t=1797559416;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wlGbzk1DAXDbnfyNDJFK1C9C5kpqjpAQ+E9rRiT84a0=;
-	b=18DEro8911uRYi/iunEg6gmAFL7JOWRb650i40jp+XdmJjsel8bjZeLoZs3zinFpR3Hb0K
-	4EsbRcx0682hB+jgSClcQBXw6vQU/8mFKDLlip7YAFii45/tmA7ITP1ndNBxKjnAuKdxKX
-	3/3nIDFCgX5nXwbfkzZTVkl/2l3+Xt/woiCrYkvT2nHlEK9g6CwmOC5XywIVR0T7YQpF79
-	MlIrByqh+ZOuydks9B+wCzV1SDsCm7gcuYToUh1WcKvWxYYrm22TAFJjgXLuEozV86nkB1
-	ETOEzxJDIZeR4RuPaSRE4ym2QcMTtNleD6TDUp8FMrdbJd7P0NN/Gl/PMycgsA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=q57IXXVaP5WYdLkxqUzu/cNGFKCP156VaJ2fg1L+TkE=;
+	b=LjPanyHRiDd/2E377beCeTFNdKJ+umpkyi+g6ZXj+qNjbneo2HSvqe1/ZhDP50hqAXG82e
+	wqZdHwn3oxFMJIX1Qn+sXZ9hZDweGfk32adr62ChBZGkZn+u+gQEpdNht3tV+OV6e6v2A9
+	g5bX6qFrfCqLqLJgaRQi2EIkNpwOLbDlMZpv8ULX2SoY0d+ar/zUEM5GkZo0QWm8ZyZxpL
+	xkCVXIvpjYEO4STV4Eq/mdAVwTp2uhMM7KN1Fw3n7M2ErDh1/zXTMfJ3x9sBAyPBtgvSSY
+	QZG66bfeWdwCkqVBvIIxa11UTk1k/xquIwMciN8btY9WqsHjNDfkGskMMbSUFg==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797559431;
+	s=2020e; t=1797559416;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wlGbzk1DAXDbnfyNDJFK1C9C5kpqjpAQ+E9rRiT84a0=;
-	b=erQGkqRKrmCbw8mGwOgZS1VBJPYxQwPtAB4BSxnRk721+xVXqwpnkUON2Vq4SwoghV3U8m
-	I6Ls+n/asV/JkaAQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=q57IXXVaP5WYdLkxqUzu/cNGFKCP156VaJ2fg1L+TkE=;
+	b=RiDerksMf8Yms8WKAdgYYomMeogZlE9k3Cwg8wK+QYHm4ytnOcixxbse/pMJKHHIIPBmCC
+	/oZ7+CaL6eshqCBA==
 To: Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	Ingo Molnar <mingo@redhat.com>
@@ -69,11 +66,9 @@ Cc: Thomas Gleixner <tglx@linutronix.de>,
 	x86-cpuid@lists.linux.dev,
 	LKML <linux-kernel@vger.kernel.org>,
 	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v1 05/11] x86/cpu: Use parsed CPUID(0x80000002) to CPUID(0x80000004)
-Date: Fri, 18 Dec 2026 03:03:22 +0100
-Message-ID: <20261218020328.438216-6-darwi@linutronix.de>
-In-Reply-To: <20261218020328.438216-1-darwi@linutronix.de>
-References: <20261218020328.438216-1-darwi@linutronix.de>
+Subject: [PATCH v1 00/11] x86/cpuid: Parse CPUID(0x2) and CPUID(0x8000000[0234])
+Date: Fri, 18 Dec 2026 03:03:17 +0100
+Message-ID: <20261218020328.438216-1-darwi@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,45 +80,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For CPU brand string enumeration, use parsed CPUID(0x80000002) to
-CPUID(0x80000004) instead of invoking direct CPUID queries.
+Hi,
 
-This centralizes CPUID invocation to the system's CPUID parser.
+This is part of the CPUID model work:
 
-Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
----
- arch/x86/kernel/cpu/common.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+    https://msgid.link/20260528153923.403473-1-darwi@linutronix.de
 
-diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
-index 23d5fe17f399..2d51b11c5cf1 100644
---- a/arch/x86/kernel/cpu/common.c
-+++ b/arch/x86/kernel/cpu/common.c
-@@ -823,16 +823,18 @@ static const struct cpu_dev *cpu_devs[X86_VENDOR_NUM] = {};
- 
- static void get_model_name(struct cpuinfo_x86 *c)
- {
--	unsigned int *v;
-+	const struct leaf_0x80000002_0 *l2 = cpuid_leaf(c, 0x80000002);
-+	const struct leaf_0x80000003_0 *l3 = cpuid_leaf(c, 0x80000003);
-+	const struct leaf_0x80000004_0 *l4 = cpuid_leaf(c, 0x80000004);
- 	char *p, *q, *s;
- 
--	if (c->extended_cpuid_level < 0x80000004)
-+	if (!l2 || !l3 || !l4)
- 		return;
- 
--	v = (unsigned int *)c->x86_model_id;
--	cpuid(0x80000002, &v[0], &v[1], &v[2], &v[3]);
--	cpuid(0x80000003, &v[4], &v[5], &v[6], &v[7]);
--	cpuid(0x80000004, &v[8], &v[9], &v[10], &v[11]);
-+	*(struct leaf_0x80000002_0 *)&c->x86_model_id[0]  = *l2;
-+	*(struct leaf_0x80000003_0 *)&c->x86_model_id[16] = *l3;
-+	*(struct leaf_0x80000004_0 *)&c->x86_model_id[32] = *l4;
-+
- 	c->x86_model_id[48] = 0;
- 
- 	/* Trim whitespace */
+I'm cutting that into much smaller pieaces, where each queue parses and
+converts one or two leaves.
+
+This series converts CPUID(0x2) and CPUID(0x8000000[0234]).
+
+Patch #2 is new.  The debugfs patch is not for mainline, just testing.
+
+Thanks,
+
+8<-----
+
+Ahmed S. Darwish (11):
+  x86/cpuid: Parse CPUID(0x80000000)
+  x86/cpu: store_cpu_caps: Snapshot the CPUID table
+  x86/cpu: Use parsed CPUID(0x80000000)
+  x86/cpuid: Parse CPUID(0x80000002) to CPUID(0x80000004)
+  x86/cpu: Use parsed CPUID(0x80000002) to CPUID(0x80000004)
+  x86/cpuid: Parse CPUID(0x2)
+  x86/cpuid: Introduce parsed CPUID(0x2) API
+  x86/cpu: Use parsed CPUID(0x2)
+  x86/cacheinfo: Use parsed CPUID(0x2)
+  x86/cpuid: Remove direct CPUID(0x2) query helpers
+  [testing] x86/cpuid: Introduce a debugfs interface
+
+ arch/x86/include/asm/cpuid/api.h    | 112 +++++++++++-----------------
+ arch/x86/include/asm/cpuid/types.h  |   8 ++
+ arch/x86/kernel/cpu/Makefile        |   2 +-
+ arch/x86/kernel/cpu/cacheinfo.c     |   8 +-
+ arch/x86/kernel/cpu/common.c        |  23 +++---
+ arch/x86/kernel/cpu/cpuid_debugfs.c | 107 ++++++++++++++++++++++++++
+ arch/x86/kernel/cpu/cpuid_parser.c  |  60 ++++++++++++++-
+ arch/x86/kernel/cpu/cpuid_parser.h  |   8 ++
+ arch/x86/kernel/cpu/intel.c         |   8 +-
+ 9 files changed, 245 insertions(+), 91 deletions(-)
+ create mode 100644 arch/x86/kernel/cpu/cpuid_debugfs.c
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.56.1
 
