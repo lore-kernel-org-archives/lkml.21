@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588680;
-	b=COeHuD9QtYJITM+FrItbzyAZDxsZGZPVgEp/Q+OmK6zssFwZBy428CX6olWV3UE/YVTw
-	 qXfNQWhPjHK0HmrBJ1UjcdLydtzKL5hqvlSXqKD8kItkMCGpq1KbtyEjY3hM7tbq2gHOD
-	 DVOnWr0sAVsfP80OnepKiIG+MU5ScrqokLxS9M+8tKgg1PkkEROJsGqH1oqLthm2rmEM+
-	 D7xgooQfbGRZJY554cK5sMxLbpDXxB5XSLZJ3SJAa1Ll3wtD5Ex+yPEXxnCHxPIsNoCgu
-	 1U15RNk0WZIqV7OT1TkRzBqfrVJjvdhNb5MoI3jT3VChP52b1riMkUlFC6cz4N9Wvdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588680;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=e9d3OPycWMdHdxzdGNQjfrnC4yYm6B4upRqIBXf87qw=;
-	b=rp95BCa6Zlkr5OboWGNqzyCb7Yrm775gqw8mg2uBvY+mp+igD1Vz1G23TDL92Fj6yt/J
-	 FrtpsicCumjc4+M9940LgnHbASCLBfwc5rnZKPE2zPbm1xKW31bXO8CNVduAgeUYm/1e3
-	 UoZGQbXOTxubWodBa1hr2QlRymEZp28TZmWhX6slNMzM8QBE2SSUVrtp9R7mcRF87oOtx
-	 7gF/WdcHuNDA1hk/zK2m+JZks9oDp11KIfaIZqiSYttfWjOdSNm1DPHbhXS+ERl4RIMQH
-	 HEAh1H8XaOrM/+TYMwElBpWTnL6tyOig1d3sOkvDjlvr9KVdYuOeDduODRqifwoQK7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aJhIXD4u;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W5PejCpu;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797588675;
+	b=DLklxfDptSAvsSWL6uQA2enyUyt7/KrnutgxZeRb0bBtOy+/LVzl+GWiCoxd2pNv9NaA
+	 NigHu1QQCjXDhqZBcRFnJqe4BUspjcLdN87VsB2kXEUz0690jME3uC55XTICOcd0J0hKy
+	 gt0F0pqOzfT4unJuzvSRqvD98DEZ40BTxrvdE7nK4EAVLwDSmNr4C+rk4m+0HxiiEXECc
+	 P3qC1tr/Ko1RzlZGnfB3wjzZFc4UDjlgUIQyhtgIC6Eg7qvS1lrASIuEgKe7EC8fTTCKm
+	 rMIvOsAz0omQH/u6hvEmtiCaRKEWca0VWOPNwbV8CFqdKUeofJxogj54yhKXScinjYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588675;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yrd5amX0Yeh3qTx8J/j+e2GMnuBEiyEyJOwFcHmxmpg=;
+	b=sqZ3zmB/4KM2XUQLHekz/sh0ILfuu/AKvgkasMyoS5bqiQd270kR+q6IuKwP5ZA0DYpa
+	 jGM0MIIBPXkzcsVJOBmU6TTxE4lwU15bSKkF9xL9Lh4JZNRR7ennjeDc3CzYDjeom1pQl
+	 g6BCm34W6ktlbJWjthO2t+a5Psy9I9NIy+64gYOc3NT3Iwl6XcM5prGZTqZcwjH+Fe45b
+	 zRI5Q5QtMKrjxzB58B87LNznw23ulTxJcsDpBV7We7u2U9EF4TaSCpHYZ4DdYrFHC98eg
+	 FHY3XdNOTaGQZBSOxqXniFAl6c4/Alzq7mPgJWnenb+gOKw+JKc3fAgCH4Ag2Lt3fdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxtrRpik;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120CF606A68E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxtrRpik
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797588674;
+	b=Fnhcp21Xu5pO48vNLVcSeUvjQ+0ALmMqBDbHpkSRMYsPPpTzcvsaUcTYS4PEJovNUc5F
+	 PPbvxsFZRj2nYhellKmLAYjLYII95KPPWl6afMxrM8/fbOuGjiW2Xw85Uc7xGKefGlK3s
+	 l4k3Diw1Kh6fvIu2Ck/rR3hds/YKO66I7LDdl3mV5vGM9ylSmCX0Xm9JbcqkSSXBKDJxr
+	 jC1FdBaADhus01ZUK04/QQfFdEf8zQqbIwZyQken+UY309ZmQ/edhNrlW6LqI6x+/e40M
+	 e9RfKxbLiODY3UOogFER2THqJawnZab1vX+e02OCqv2fQ0DXwsQLkLPGgfvREnYKL0w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797588674;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yrd5amX0Yeh3qTx8J/j+e2GMnuBEiyEyJOwFcHmxmpg=;
+	b=n6aTID3fnM735Okuft0ntOSYcWOALKwAfOIQHKI4GKZuwNHWu7ij7VVC1FXFiQqItYz/
+	 nzWfFME/ycPlKlY5/s3Q7BOTMviM+B3QkHSXjPijOfkie6WpKotfvEqcvWkJx3iALKONC
+	 9DS5Zc57FY8OVVHPpyNarbzHyOKWm/mJonKCiA72JC3zb/T2mJ4gFTnzAhcUZf3t0TYTI
+	 i2sZgUkbMky/6jtY99E/cK15gHzzeW6U9j7TjsvhAn2stbe4HxptPj1kKFUsXvap0TsWG
+	 ChSZkyr02y5COcxgo/DmajERBZCskL7I/0iB+W0Am2TPoCZj/HOOkCcRlNRpmx8WXvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960F660A2612
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960F660A2612
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aJhIXD4u;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W5PejCpu
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pvrg1844574
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	e9d3OPycWMdHdxzdGNQjfrnC4yYm6B4upRqIBXf87qw=; b=aJhIXD4uJdxd/lqH
-	Y2oLpRYhHtaiuZMP2U499qtX3txFqaB5HBPPmNpKYTj52wkpWSCUpI6kSMJhxZYo
-	3NF0VnmDrkvPRqHBYaxckCnhBmdi4JaXe3QqciCFzfoltSv9OgB9snnCIOOsrhzW
-	tG4TsKidb/K8IUJVxeeX6HZmbaQXKOA60oYp+CzetOnww5EXZtIgbppvQ1caOb2i
-	GI+Vup7WVleQzBcn805GCJYLcf/BwNVdi/mzMaDH1lg5borXkCLMfByGheptGKG5
-	MxikQCZmjdABblGry1Wk+KGi/aWg38rabp5dg8sHXeEaDd5DaStJUnLlQ4i8196M
-	iqFcVA==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0xn3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:18 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d3232fso303812285a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:11:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797588678; x=1798193478; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e9d3OPycWMdHdxzdGNQjfrnC4yYm6B4upRqIBXf87qw=;
-        b=W5PejCpuHqnIz7F4mjzgmFt2HYc4aujBawvUVOlz3o6VVrRftwEQ99L3ADER5StmaM
-         ZoukQonyJN8s5JWMyJONLse2gd5zqu4qeWaca0WhXbG4W/lwPNtKNyLiVNJbd1ru2XqU
-         pYsa8F4j9jZSaCpNRZfmZlG4AXIvB0JjPVZgq4WYBuqAf2eREjb/lwd8IGPqxmDq+Ubq
-         jQ0WIDiobOOtOVl2s69Vm+9dqQE7r7imYFC99rCjpqoCU/i14An4TPl1p1BzoMOr43cs
-         PF8BchK7hATIT6co8BJ58E0GQdxkZ/SH4RniwMInsgMwOIITlQtqxMDRFujXvi2xds51
-         txsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588678; x=1798193478;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e9d3OPycWMdHdxzdGNQjfrnC4yYm6B4upRqIBXf87qw=;
-        b=DYy1lzcoTewYAB6kBvTPfKoFw6j5afJU9e9/wHPTRhTwm9UPfCgLgQBYZhX2lkhWYB
-         Zc8T9MnbwpyP3S8YwZg+DXHZ5aL8xWMdPmJ0InLm0nyotIL2Kgb2QZnSmDzq6l/+f3Hk
-         W979R8ItblVI2+68Nnbs1LXz42PQsrxBOjb/edt2S2uxGD0evzfjWxRkpRXhJMB77sfr
-         84wup3RzmSMRWy980ESDeql94DcwZ3mc586BXUFeuA7DTYp38DJHCD+TToXBgDpX3uR5
-         RTcL/PDPwoDoL8Ko9vKGBoGMzfHn8PK9cPxSw1BOCG5QaDdSWDwJey5lfIx954U9W/cT
-         TEEA==
-X-Forwarded-Encrypted: i=1; AL+hErE65khD9GO7tkpPE/Lgtp4SYZ8j+PidlZl6Tt2LCQGQw0CdDy3lxvgxjjhCpuV4tWbyeGLyrAS4Tjw1F7w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+KRJMxmNXBptrEFGgpVfXUN9VQW62R2Udbof40KRYi3Qy/2xr
-	8adQ4oQhkn8SLxr2AmwrJy9ddTB19GVm3okvPcfJvOy9kHhBZXPqWDaeiL2uoHO4z22PJ/+BTaj
-	yFEgBpVuQDH5e7jjCFJD27iynfiDUzdTOxrIXpLG36PRYIvz8b197i31hYmlzwg3WT1w=
-X-Gm-Gg: AZFdTZeyMIMQBb0ETXAc6shp9XU0evodtKEpXnbuPbg9vhH5SasQ+3hzNwAl0VWHqNQ
-	7bgAzdj9Z9/13U4wXvOXlP887Hm4aHqx/9GQCIRLYT4K8O2g1d1WnW6G/9E2YkptEBPQxh+1vch
-	QfQVYHq2ZGg1KLHgHmzbEXDtAUnVblI+vTK4TIomsrFM9Mn5nTu0Dwo73YrZYo2gjViAf0CY8pb
-	9rkyX+O1aCo7qbP2f8QWyajMm5Ao9trNC37VusWzPdn2jisD+8Gbnf4vxyTPaQK7QBtBHijFtg8
-	lcCJeE9Z1kaBDxDKMs5QfwAPhPBs001PfZ/+5YpXNTlFGktprFFAT00iRCZryVlMPGqfAs+3TJ9
-	a4OvijO0Z8z+GkqWwNMH63LQJp/ZKtJQRKm9L+b1O2+kunkuzICtejOIg/6OXIMfRbtU8gzCDQ8
-	vG04ng7hOd/UrbbVjL2W/Kpo/ynl+EIXZgNsIgIWt3Q0ZHQgU9+45BP3QUwDZS9k6xwdIImFQwS
-	+9ARgVC9NmFXgglNXwjLX2nTmufe4Os9mXNtp0=
-X-Received: by 2002:a05:620a:288b:b0:94b:4841:66b5 with SMTP id af79cd13be357-94f0e97a3f5mr953323185a.3.1797588677950;
-        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
-X-Received: by 2002:a05:620a:288b:b0:94b:4841:66b5 with SMTP id af79cd13be357-94f0e97a3f5mr953320185a.3.1797588677456;
-        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
-Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:1de7:174e:8f08:d5c7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm240636425e9.5.2026.12.18.02.11.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:11:16 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:11:11 +0100
-Subject: [PATCH v10 8/9] i2c: qcom-cci: Extend i2c read limits based on CCI
- revision
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B9E41F00AF1;
+	Fri, 18 Dec 2026 10:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797588674;
+	bh=Yrd5amX0Yeh3qTx8J/j+e2GMnuBEiyEyJOwFcHmxmpg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QxtrRpiklXc343GsLUGbFDpu//ZSBz4A78gRpCUfEMT7fkDwDUUTpE4VRbuvhm2Wd
+	 P/f78G91xBGqNIqvCgeIuPgXoMZR1HGYlMVCz9KlvvkBDjEiMglRIR+404OYYZd1nq
+	 g21uzSQQUYrYlZUqLqEAAcX7Gxp2ik9GUXDpsXrbGNFGJxavO3foCtXJSYQr7nHRdX
+	 kkhZdBWNlUEdW0A5v8wluLxKqitq0WMo317xJT6dz/Wuu+p+Lm5/dB/Th2RX0P3u/C
+	 VAaHIVkSfIMF/JPC8P6YF+mtORJ3+4c8JFPb6+HTbfZR7GvyLvusYZmKT8dq8j8Yi9
+	 WmdJbf1K2CWjA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0550551FC;
+	Fri, 18 Dec 2026 10:11:11 +0000 (UTC)
+From: Eric Yun Lin Chiang via B4 Relay <devnull+ericyunlinchiang.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 18:10:25 +0800
+Subject: [PATCH v3 1/2] mtd: spi-nor: sfdp: keep the multi-chip dice when
+ the SCCR map comes later
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,145 +84,77 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-spinor-dice-v3-v3-1-4d2893a62235@gmail.com>
+References: <20261218-b4-spinor-dice-v3-v3-0-4d2893a62235@gmail.com>
+In-Reply-To: <20261218-b4-spinor-dice-v3-v3-0-4d2893a62235@gmail.com>
+To: pratyush@kernel.org, mwalle@kernel.org
+Cc: richard@nod.at, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, miquel.raynal@bootlin.com, vigneshr@ti.com, 
+ tudor.ambarus@linaro.org, Takahiro.Kuwano@infineon.com, 
+ Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797588639; l=2004;
+ i=ericyunlinchiang@gmail.com; s=buildserver; h=from:subject:message-id;
+ bh=GNJkNwOX0KREpfIXcnooZspKhXH5k61YGGCktOt6r4w=;
+ b=VM5ZkiS0pJ+wQNlSmKEhB12Embv/DPcSpalDpdhsVW9N54X5dVKFZsaKEXUxH0+Ytwnn0sz1W
+ tnYYDisI5fHD+VVtHpsmvSpSlizy/H0T1QjMqECLZyKKdV7SmqnvD3d
+X-Developer-Key: i=ericyunlinchiang@gmail.com; a=ed25519;
+ pk=SLmxL70hUNjRfGszN4A3xVdFdXkbmwKTu3X58JWsH2I=
+X-Endpoint-Received: by B4 Relay for ericyunlinchiang@gmail.com/buildserver
+ with auth_id=1832
+X-Original-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Reply-To: ericyunlinchiang@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-cci-imp-v10-8-a84394fc76ee@oss.qualcomm.com>
-References: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
-In-Reply-To: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
-To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Wolfram Sang <wsa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Guangshuo Li <lgs201920130244@gmail.com>
-Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Proofpoint-GUID: TBuWzEHB8AWMzSgFfesoo92QAJ_mYJ9x
-X-Proofpoint-ORIG-GUID: TBuWzEHB8AWMzSgFfesoo92QAJ_mYJ9x
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX9sqzZAe01Y22
- UPlLT9GJH9t7Zvdv2tsSV4lIceTWQB5Rxm/NNJa+HoucjrYQQFaEvYhnbTA2LlvGTeqkNNwwHmz
- KsDCCO6j269OLr2OSfSbt/Aro6K7aG309s88cBmcE9WO+gQTXvRpi/sDRGzM7qZ8IH3D6R8lIjL
- zinUoMsTWudQoJCsCn53yswHuFOH9yy31VPCti5PtjXbI7jTXKoi3oSIbDyTZWcRYX4SbRbK4SE
- BW/h23a29QMGLAzGh6a9DnvgOoa8Ws9WuOa2qhER0up1HvmlmWWAUzrdjf3V+ccKyhL3DEIvkF5
- TQG41jG1h9VvPX3rPHCzAfcw8Nw2ezxCmLYU1S8NYM0tZ/0qf4vAudeGk1Y6XRsMG1knvS1Z2dq
- 1LkyoCTqhce0leKiwl/SIPaFryRim7oogyR9CrPKyzrTr01eAsOAwrAHMJD/4wZA1We1740r8Z2
- 7WL4TVv4Pc5bhlNsZKQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX1RaYP2tEbY3u
- CtR/tZYo33oRjHYMa1Ot64kLhcVKul4ZGn7RXD/+2l2AeSx7ea9/7wHIf0DC1/e0x2h2FK9r8Rs
- KSls8DqYadpUQv7mz/YMOF+jiqNygMs=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b2506c6 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=tDstToJNDBJT-mDNIQYA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180040
 
-max_read_len was hardcoded to 12 bytes for all CCI revisions, which
-is far below what the newer revisions can do. Starting with v1.7.0,
-the read FIFO is 64 words deep (256 bytes), as confirmed by the reset
-value of CCI_I2C_Mm_RD_THRESHOLD. A read occupies that FIFO with one
-extra byte, the slave ID echoed back by the hardware ahead of the
-payload, so up to 255 bytes can be read in one transfer.
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 
-Add a CCI_I2C_READ_MAX_LEN macro to derive max_read_len from the FIFO
-size and raise the limit for the revisions whose FIFO depth is known.
-The older revisions keep their current conservative limit.
+spi_nor_parse_sccr_mc() resizes params->vreg_offset to one entry per die
+and fills entries 1 to n_dice - 1. Entry 0, the die 0 offset, comes from
+spi_nor_parse_sccr(). The parameter headers can come in any order. When
+the multi-chip map is listed before the SCCR map, spi_nor_parse_sccr()
+later resets n_dice to 1 and the offsets of the other dice are lost.
 
-Improve the FIFO read procedure, read the first word, discard
-its ID-echo byte, then drain the remaining words in a plain loop.
-Switch to readl_relaxed() for the FIFO reads, since the preceding
-wait_for_completion_timeout() already orders them against the
-hardware's completion interrupt.
+Set n_dice to 1 in spi_nor_parse_sccr() only when it allocates
+vreg_offset, so the dice of a multi-chip map parsed earlier are kept.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+A multi-chip map without a usable SCCR map is left as is: Takahiro noted
+that the Spansion parts that rely on vreg_offset have a usable SCCR map.
+
+Found and tested with an AI coding assistant (Claude); the fix
+(setting n_dice only when vreg_offset is allocated) was suggested by
+Takahiro Kuwano. Reviewed and submitted by the author.
+
+Fixes: 7ab8b810757a ("mtd: spi-nor: sfdp: Add support for SCCR map for multi-chip device")
+Suggested-by: Takahiro Kuwano <Takahiro.Kuwano@infineon.com>
+Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
 ---
- drivers/i2c/busses/i2c-qcom-cci.c | 31 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+v2 -> v3:
+- Subject was "parse the SCCR multi-chip map after the SCCR map". The
+  multi-chip map is parsed in table order again; the order case is
+  fixed by setting n_dice only when the SCCR map allocates vreg_offset
+  (Takahiro's suggestion). The v2 -EINVAL for a multi-chip map without
+  an SCCR map is dropped (not needed, per Takahiro).
+---
+ drivers/mtd/spi-nor/sfdp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index 96c8d86467c99674b39030f3efde2235dce83d11..f3b84d022047eaec0bd05efbcdbed5b1f6156d33 100644
---- a/drivers/i2c/busses/i2c-qcom-cci.c
-+++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -108,6 +108,9 @@
- 	(((qsize) - CCI_I2C_BURST_OVERHEAD) / CCI_I2C_WRITE_WC *	\
- 	 CCI_I2C_WRITE_MAX_LEN)
- 
-+/* A read occupies the FIFO with one extra byte, the slave ID echo */
-+#define CCI_I2C_READ_MAX_LEN(fsize) ((fsize) - 1)
-+
- enum {
- 	I2C_MODE_STANDARD,
- 	I2C_MODE_FAST,
-@@ -481,7 +484,6 @@ static int cci_i2c_read(struct cci *cci, u16 master,
- 	u32 val, words_read, words_exp;
- 	u8 queue = QUEUE_1;
- 	int i, index = 0, ret;
--	bool first = true;
- 
- 	/*
- 	 * Call validate queue to make sure queue is empty before starting.
-@@ -509,21 +511,16 @@ static int cci_i2c_read(struct cci *cci, u16 master,
- 		return -EIO;
+diff --git a/drivers/mtd/spi-nor/sfdp.c b/drivers/mtd/spi-nor/sfdp.c
+index 39b0c530a..b1ebfc836 100644
+--- a/drivers/mtd/spi-nor/sfdp.c
++++ b/drivers/mtd/spi-nor/sfdp.c
+@@ -1398,9 +1398,9 @@ static int spi_nor_parse_sccr(struct spi_nor *nor,
+ 			ret = -ENOMEM;
+ 			goto out;
+ 		}
++		params->n_dice = 1;
  	}
+ 	params->vreg_offset[0] = dwords[SFDP_DWORD(1)];
+-	params->n_dice = 1;
  
--	do {
--		val = readl(cci->base + CCI_I2C_Mm_READ_DATA(master));
--
--		for (i = 0; i < 4 && index < len; i++) {
--			if (first) {
--				/* The LS byte of this register represents the
--				 * first byte read from the slave during a read
--				 * access.
--				 */
--				first = false;
--				continue;
--			}
-+	/* The first byte of the read is the slave ID echo, not payload */
-+	val = readl_relaxed(cci->base + CCI_I2C_Mm_READ_DATA(master));
-+	for (i = 1; i < 4 && index < len; i++)
-+		buf[index++] = (val >> (i * 8)) & 0xff;
-+
-+	while (--words_read) {
-+		val = readl_relaxed(cci->base + CCI_I2C_Mm_READ_DATA(master));
-+		for (i = 0; i < 4 && index < len; i++)
- 			buf[index++] = (val >> (i * 8)) & 0xff;
--		}
--	} while (--words_read);
-+	}
- 
- 	return 0;
- }
-@@ -763,7 +760,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.queue_size = { 128, 32 },
- 		.quirks = {
- 			.max_write_len = CCI_I2C_BURST_MAX_LEN(128),
--			.max_read_len = 12,
-+			.max_read_len = CCI_I2C_READ_MAX_LEN(256),
- 		},
- 	},
- 	{
-@@ -772,7 +769,7 @@ static const struct cci_data cci_hw_catalog[] = {
- 		.queue_size = { 1024, 32 },
- 		.quirks = {
- 			.max_write_len = CCI_I2C_BURST_MAX_LEN(1024),
--			.max_read_len = 12,
-+			.max_read_len = CCI_I2C_READ_MAX_LEN(256),
- 		},
- 	},
- };
+ 	if (FIELD_GET(SCCR_DWORD22_OCTAL_DTR_EN_VOLATILE,
+ 		      dwords[SFDP_DWORD(22)]))
 
 -- 
-2.34.1
+2.53.0
+
 
