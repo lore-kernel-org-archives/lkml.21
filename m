@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598727;
-	b=fyPz5ldutUbSz5g8X9wZ/h7FMXbNulVaIqea6EXS98oi4dUQE19ajx09X+ut8qEHyEts
-	 BgoRmWdiSSB74bksrMwwpIOl1CUL891DrnHGGx0jHCd4AkICMrUpy8YjmvydcOcf+MRpZ
-	 FATGGJ/n69klQ/djfLrjmPRcxFI7GB+oMwShbACl3vtXxkjUGrFc5qO/UodYFBbSo5zMm
-	 btUpSjLH3pQUzP+WquFwUde6Q9SV0IXiwXGioZtipKkqDcq5Qva/BE3BxNWBZBRTrPRGI
-	 l4bUv1lVEh8uxizWY8HNQTj1pgyKvyJB6mJYjvJVqmFc85sbdM8z9E9QLe9/P1ourAg==
+	t=1797598717;
+	b=LQy43w+v6sNSwb/2VSw8UKdSKJTQy7wIu8caXeF9j8SqVbA281XY0u5tkYpyPQk7eneW
+	 /27NjT+4eGlcL01H5cXDM+pIF88NaAxkqseNkATFm6KJAy6X8bUQsaKc2DGEuPOJ9BaQM
+	 H8D4zcfCwtNtUBLzAZfdhQnfPaLIg1kegC5r344SOURU6P1HmiRPGPDUi33nCVjEEV48i
+	 7nCGlQgmlOElhy/+FaZSI0hEoNGoxJeDMh5Q/tPkPCYWAGb8ZOo7qEV6S/8sOkDU8MmBb
+	 4vRrcA/6veE07wzSaMH8zrLZ+XOSccMWgVVTc40Xjsy+/0j3urfNoxM0smIf36u6lDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598717;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CPyWULIi+Op8OlLclpe6Kn09pzppvwUH0xzttd0EGpQ=;
-	b=Xx9BtqAltjbzoM3YQNcWcTAJGvVra6rEoG24uL20EPIfZFaWGT3WgZKvqH1zA/2fCNW5
-	 Yl6AaGnJbl4cNoPMeGYyFS9NGen9q72IwHL6CZMQPpUyAnzjF4TrEimXGUD3dvoaZ497m
-	 6vqxT8d5Qazxnnl3g7iw+3rhLUrHYzSfAc+nc6UnQ6WirkrwSkWvgUitq+Ed+AzysgkSt
-	 ohvtaX7WY4UynZyCcGm1gS//oA9kLksxXdTw4xmuK3/gzZoR0BSHzOnlWxfgKVquyNiNX
-	 tTf6drw0AXRW5ntP7YZggobAX3U9x0krEJ5q5BhnbEqm1vXzfxezkae0wwtEwRe6TMA==
+	bh=cTJhTMDRfCK5guBp9J8Sf/HDij/oRhdbJnoA160TRwI=;
+	b=4Bc4Uer5J4ZG8lhw4+WXCaEqzThkZZbkU3JWE/Rl4n5Kt++8ARUJ/fJ3qN+htC+6yC6u
+	 V9+95s6O2Qc7+PWsqblEdJaPlY8ChKVLt1KHkvsVLNdlBCN9kbeTIcv67JoQWLVunFlJl
+	 9XnLVVOVHz8s2pLXuC6ZqssmyzVyK2a8Qn8s2PU8/QKSsFZPiAzUZgNAQsy7wtXKPxCWM
+	 3utG/Jlfcc5jn3VijKNFCr1eSlGzYyWkJNVSIBY1icM+GD8zTFdWl/LU5NW0kFzDIv89R
+	 IPQWtH4KpyEF0yEs1LR1rYiIs3XSkDB+KGhIqRaCCQRKCTSJXyathRfdbkOFXDqBFzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXvyXfl2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+CA3dIL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF4D60A3812;
-	Fri, 18 Dec 2026 12:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF5F60A383C;
+	Fri, 18 Dec 2026 12:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXvyXfl2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2584C1F000DE;
-	Fri, 18 Dec 2026 12:58:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+CA3dIL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BD91F000D9;
+	Fri, 18 Dec 2026 12:58:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598727;
-	bh=CPyWULIi+Op8OlLclpe6Kn09pzppvwUH0xzttd0EGpQ=;
+	s=k20260515; t=1797598717;
+	bh=cTJhTMDRfCK5guBp9J8Sf/HDij/oRhdbJnoA160TRwI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AXvyXfl2iEbPbCFlfOwZ3E/ZdIrTRcjea1gsGHaQsoUiv2+alGyZoKALWMqA507FA
-	 ijnGjDzKbtwxeDuoi1jtUHMnBpJpttHB4VefJR4AzSv4IIqi66TlrX3P8vOrnCcPSv
-	 x+o3tv4W+7z8+Oo5L/buPVi+qTy0DgYrGjjXkq3kQwmIIWRVlG25TqyMaHWZBnZIA8
-	 WLgkl5m69Iu1DCEkYVNe5njDQczla1fz5Gq/uTmcDVQeO8jVmgvWiIY/Bywarxj6NP
-	 LXRKppI8K6unVXC/RfgNjBLn25r6i2nnkzR0mn0CwVGNiICrw4ZZsrugeUT9V4c8wq
-	 HPbJxhauPDTsw==
-From: Hannes Reinecke <hare@kernel.org>
-Date: Fri, 18 Dec 2026 13:58:30 +0100
-Subject: [PATCH v11 01/11] nvme-auth: modify nvme_auth_transform_key() to
- return status
+	b=F+CA3dILThvFioId3AF4oLkjn5ym0poDF4L/7QnQbpTj4Lnu5tHRjtGjv2xLJuYhG
+	 pUMdoMkZ1RYqJrn3i7H3yW8wFq5ZQP1VFk7q+pdJcC4890WUXrLmId0vf0qXBVQHV4
+	 al/JJyPlpZR/eHRxj8krKxru9r94pwYsCfrrxLpApPZCQEUwHpfswt7yQsbx3jG8Cv
+	 cbYSzMchA+xgdtimAtTGob1HXRIuJvdWMLdQuRMSutIxVlobXFw2rQBoaaJGS131ew
+	 kzs2RCWhZITpVcFjohPulmFvyVcfyFO34MYvAVX2hn4yI5dQwtIPMD2jIphUIE+Ijv
+	 LSkFqJXLu+sOg==
+From: Jeff Layton <jlayton@kernel.org>
+Date: Fri, 18 Dec 2026 07:58:17 -0500
+Subject: [PATCH v4 12/13] nfsd: count a timestamp delegation the holder
+ wrote through as modified
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,318 +54,249 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-dhchap-keyring-v4-v11-1-4f55c49de35a@kernel.org>
-References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
- Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
- Martin Belanger <martin.belanger@dell.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797598717; l=10791;
- i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=YHo1nI1Pu4YW61IWw1Ww+FQSzgHlqzw/Dc3LuZ6XDFg=;
- b=89lBPCUw/w6ElemmwI7QjaXAICTZWmis2tc2Zy0yyBmh+WtMKkq1jHAwPU7CI/PLSjxb0xJqT
- RjTb15UDdKLCQGJzO6RJFNYqYYPXdOBRfFUZsETZlmetWYV6Q458JHJ
-X-Developer-Key: i=hare@kernel.org; a=ed25519;
- pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-delegts-wt-v4-12-850eb03f1667@kernel.org>
+References: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
+In-Reply-To: <20261218-delegts-wt-v4-0-850eb03f1667@kernel.org>
+To: Chuck Lever <cel@kernel.org>, NeilBrown <neil@brown.name>, 
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, 
+ Tom Talpey <tom@talpey.com>, Shuah Khan <shuah@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Jeff Layton <jlayton@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8666; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=i5hVv++wPYqxF/F6I8IX36sWq/2EyEKW0gyN6L4sAN8=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrJS3v5mmOMRxQtToXaJmdmmG2GPWZUM+nyWkcz
+ V5dJ4JR10OJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCayUt7wAKCRAADmhBGVaC
+ FbI4D/9BUM3yfT2bEc9Ac9oyTuZvwJv+z8UBsf9nFZAm98hX+ANeO4eVN0/fj0uw01/Y96O4Zii
+ rnUCD3NPgHD2iJ3K8en+2N7zsQK+p+eynIJm980//eYzLdxtLXAJ/EvJlyEYCF90+X6cFeS2db0
+ 7OP9eG6M3981OutPlsja5SLkeQStJ8W1VDLUkaoxmqGCfKb9fzyjmkNia/VHkxOOqfFkJb7Viq3
+ Z/g4Ls/LwWHO3h8iUp6Gb08QeILEIaawBXt4hpiPWFnutNjp3LJJ86xvwykBkx8MRhYKGlridCm
+ 3L8E90ZX/jUdeLgz0n+Slb5EdQoi6BOqQEJMyn3XuTlnBSYhtgKW77Y2dWoyt6eV08I/aRGUsrd
+ zGR1HEstNTQj20UjULGoK61wN1foFyGN26HBFaYduJ0DKRHMDInmjQCuItNVk5Ho51c/ZWmB5zb
+ UT4e1YdHbXlGVwcLmjDVhOeYHkBAWJVmpI0pUKoMJY1YGvc/JoJObavRQBS1lvQuUPfM3E3e91x
+ W1IQymi4TT5oCisAxdJkT0kZ/aovkBxaSLmp7/wRVhdibbzYjL+252I+r1VFWH1a4DVvVSzHHD5
+ QGDmulUm+8+OCmYxmBCmNmaBpteLbPqDcmVmb7r30VlA4eemV+HyDNBivFBGZhY6dS6TU15GnaG
+ 0razHDnRACZfp5A==
+X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
+ fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-In preparation for converting the DH-HMAC-CHAP code to use the
-kernel keyring modify nvme_auth_transform_key() to return a status
-and provide the transformed data as function argument as raw data.
+When another client's GETATTR conflicts with a write delegation, NFSD
+asks the holder for its change attribute and size with CB_GETATTR. Per
+RFC 8881, section 10.4.3, the holder reports a change only while it
+holds data the server hasn't seen: the Linux client returns the change
+attribute it had at grant, plus one while it has writebacks
+outstanding. Data the holder has already written is meant to show in
+the server's own change attribute.
 
-Reviewed-by: Martin Belanger <martin.belanger@dell.com>
-Tested-by: Martin Belanger <martin.belanger@dell.com>
-Signed-off-by: Hannes Reinecke <hare@kernel.org>
+Under a timestamp delegation it doesn't. FMODE_NOCMTIME keeps the
+holder's WRITEs from moving ctime, and with it the change attribute,
+and NFSD reports the change attribute from grant unless a CB_GETATTR
+reply showed a different change attribute or size. After the holder
+writes and closes a file, which flushes its data, and keeps the
+delegation, a same-size overwrite never shows: every CB_GETATTR finds
+the holder flushed, and other clients see the change attribute from
+grant until the delegation is returned, even as the holder's newer mtime
+is applied.
+
+NFSD already notes in dl_written that the holder wrote through a
+timestamp delegation, for WRITE, ALLOCATE, DEALLOCATE and LAYOUTCOMMIT.
+Count a delegation with dl_written set as modified, so the change
+attribute other clients see moves past the one at grant. dl_written is
+now read without fi_lock, so annotate its accesses.
+
+CLONE and COPY don't set dl_written, as they stamp the destination's
+times themselves, and DELEGRETURN would replace those with the current
+time. Stamping moves the inode's change attribute, but not the one other
+clients see. So mark the delegation modified directly when they stamp,
+after the data change and before the stamp. Find it through the inode's
+leases, as nfsd4_deleg_getattr_conflict() does, so that it's found
+whatever stateid and file the operation used, and also when it was
+granted during the data change.
+
+Fixes: e5e9b24ab8fa ("nfsd: freeze c/mtime updates with outstanding WRITE_ATTRS delegation")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- drivers/nvme/common/auth.c | 60 +++++++++++++++++++++++++++++++++-------------
- drivers/nvme/host/auth.c   | 44 ++++++++++++++++++----------------
- drivers/nvme/target/auth.c | 37 +++++++++++++++-------------
- include/linux/nvme-auth.h  |  4 ++--
- 4 files changed, 89 insertions(+), 56 deletions(-)
+ fs/nfsd/nfs4proc.c  | 21 ++++++++++++++----
+ fs/nfsd/nfs4state.c | 62 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ fs/nfsd/state.h     |  4 ++++
+ 3 files changed, 82 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/nvme/common/auth.c b/drivers/nvme/common/auth.c
-index 1fdc4e4ed0b94d8a36aade033f19e17463f15632..02ce7b577ef6442bfe2babcf4a5b4de2d8bc9a1e 100644
---- a/drivers/nvme/common/auth.c
-+++ b/drivers/nvme/common/auth.c
-@@ -317,37 +317,63 @@ static int nvme_auth_hash(u8 hmac_id, const u8 *data, size_t data_len, u8 *out)
- 	return -EINVAL;
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index 286c29b6f86d..081863700db7 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -1608,7 +1608,7 @@ static void nfsd4_file_mark_deleg_written(struct nfs4_file *fi)
+ 							      struct nfs4_delegation, dl_perfile);
+ 
+ 		if (dp->dl_type == OPEN_DELEGATE_WRITE_ATTRS_DELEG)
+-			dp->dl_written = true;
++			WRITE_ONCE(dp->dl_written, true);
+ 	}
+ 	spin_unlock(&fi->fi_lock);
+ }
+@@ -1761,6 +1761,19 @@ static bool nfsd4_file_nocmtime(struct nfsd_file *nf)
+ 	return READ_ONCE(nf->nf_file->f_mode) & FMODE_NOCMTIME;
  }
  
--struct nvme_dhchap_key *nvme_auth_transform_key(
--		const struct nvme_dhchap_key *key, const char *nqn)
-+/**
-+ * nvme_auth_transform_key - Transform DH-HMAC-CHAP secret
-+ * @key: key holding the adminstratively configured secret
-+ * @nqn: NQN to be used for the transformation
-+ * @transformed_secret: transformed secret
-+ *
-+ * NVMe Base specification 8.3.4.5.7: The KX-HMAC-CHAP key is derived
-+ * from an administratively configured secret. Each host and NVM subsystem
-+ * shall support:
-+ * - transforming the provided secret into a key applying the HMAC function
-+ *   using the hash function specified in the secret representation with the
-+ *   secret as HMAC key to the concatenation of its own NQN not including the
-+ *   null terminator and the seventeen ASCII characters “NVMe-over-Fabrics”
-+ *   (i.e., key = HMAC(secret, NQN || ”NVMe-over-Fabrics”)). This transformation
-+ *   ensures the resulting key is uniquely associated with the entity identified
-+ *   by the NQN; and
-+ * - using the provided secret as a key.
-+ * This is intended for use with key management solutions able to ensure that
-+ * key is uniquely associated with the entity identified by the NQN.
-+ *
-+ * Returns: length of @transformed_secret on success, a negative error code
-+ * otherwise.
++/*
++ * Stamping moves the destination's change attribute, but other clients'
++ * GETATTRs report the one from grant until a timestamp delegation counts
++ * as modified. So first mark the timestamp delegation on the file
++ * modified, whichever stateid the CLONE or COPY came with, and even if it
++ * was granted during the data change.
 + */
-+int nvme_auth_transform_key(const struct nvme_dhchap_key *key, const char *nqn,
-+			    u8 **transformed_secret)
++static void nfsd4_stamp_dst(struct nfsd_file *nf)
++{
++	nfsd4_deleg_file_modified(nf->nf_file);
++	nfsd_update_cmtime_attr(nf->nf_file, 0);
++}
++
+ static __be32
+ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 		union nfsd4_op_u *u)
+@@ -1803,7 +1816,7 @@ nfsd4_clone(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 
+ 	/* A failed CLONE may have remapped part of the range */
+ 	if (nocmtime || nfsd4_file_nocmtime(dst))
+-		nfsd_update_cmtime_attr(dst->nf_file, 0);
++		nfsd4_stamp_dst(dst);
+ 
+ 	nfsd_file_put(dst);
+ 	nfsd_file_put(src);
+@@ -2625,7 +2638,7 @@ static int nfsd4_do_async_copy(void *data)
+ 	/* attr_update notes FMODE_NOCMTIME set before the copy */
+ 	if (copy->cp_res.wr_bytes_written > 0 &&
+ 	    (copy->attr_update || nfsd4_file_nocmtime(copy->nf_dst)))
+-		nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
++		nfsd4_stamp_dst(copy->nf_dst);
+ 	nfsd4_send_cb_offload(async);
+ 	/* Drop the kthread's reference (taken in nfsd4_copy()); copy may be freed after this. */
+ 	nfs4_put_copy(async);
+@@ -2741,7 +2754,7 @@ nfsd4_copy(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+ 				       copy->nf_dst->nf_file, true);
+ 		if (copy->cp_res.wr_bytes_written > 0 &&
+ 		    (nocmtime || nfsd4_file_nocmtime(copy->nf_dst)))
+-			nfsd_update_cmtime_attr(copy->nf_dst->nf_file, 0);
++			nfsd4_stamp_dst(copy->nf_dst);
+ 	}
+ out:
+ 	trace_nfsd_copy_done(copy, status);
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index e3c22a6e01c9..89c2328719c1 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -1504,7 +1504,7 @@ static void nfsd4_finalize_deleg_timestamps(struct nfs4_delegation *dp, struct f
+ 	smp_mb();
+ 
+ 	/* was it never written? */
+-	if (!dp->dl_written)
++	if (!READ_ONCE(dp->dl_written))
+ 		return;
+ 
+ 	/* did it get a setattr for the timestamps at some point? */
+@@ -3014,6 +3014,55 @@ static void nfsd4_put_leased_deleg(struct nfs4_delegation *dp)
+ 	nfsd4_put_client(clp);
+ }
+ 
++/**
++ * nfsd4_deleg_file_modified - count a file's timestamp delegation as modified
++ * @f: file whose data NFSD changed and whose times it stamps itself
++ *
++ * CLONE and COPY stamp the destination's times themselves, rather than
++ * mark its delegation written, as DELEGRETURN would replace those times.
++ * Stamping moves the inode's change attribute, but other clients' GETATTRs
++ * report ncf_initial_cinfo until the delegation counts as modified. Call
++ * this after the data change and before stamping.
++ *
++ * Look for the delegation through the inode's leases, as
++ * nfsd4_deleg_getattr_conflict() does: that finds it whatever file and
++ * stateid the operation used, and also when it was granted during the
++ * data change. A write lease excludes every other lease, so there is at
++ * most one write delegation.
++ */
++void nfsd4_deleg_file_modified(struct file *f)
++{
++	struct nfs4_delegation *dp = NULL;
++	struct file_lock_context *ctx;
++	struct file_lease *fl;
++	struct nfs4_file *fp;
++
++	/* As in nfsd4_deleg_file_written(): the grant can add the context */
++	smp_rmb();
++	ctx = locks_inode_context(file_inode(f));
++	if (!ctx)
++		return;
++	spin_lock(&ctx->flc_lock);
++	for_each_file_lock(fl, &ctx->flc_lease) {
++		struct nfs4_delegation *ldp = fl->c.flc_owner;
++
++		if (fl->fl_lmops != &nfsd_lease_mng_ops ||
++		    ldp->dl_type != OPEN_DELEGATE_WRITE_ATTRS_DELEG)
++			continue;
++		if (nfsd4_get_leased_deleg(ldp))
++			dp = ldp;
++		break;
++	}
++	spin_unlock(&ctx->flc_lock);
++	if (!dp)
++		return;
++	fp = dp->dl_stid.sc_file;
++	spin_lock(&fp->fi_lock);
++	dp->dl_cb_fattr.ncf_file_modified = true;
++	spin_unlock(&fp->fi_lock);
++	nfsd4_put_leased_deleg(dp);
++}
++
+ static void
+ free_client(struct nfs4_client *clp)
  {
- 	struct nvme_auth_hmac_ctx hmac;
--	struct nvme_dhchap_key *transformed_key;
--	int ret, key_len;
-+	u8 *key_data;
-+	size_t transformed_len;
-+	int ret;
- 
- 	if (!key) {
- 		pr_warn("No key specified\n");
--		return ERR_PTR(-ENOKEY);
-+		return -ENOKEY;
+@@ -11360,11 +11409,22 @@ nfsd4_deleg_getattr_conflict(struct svc_rqst *rqstp, struct dentry *dentry,
+ 		status = nfs_ok;
+ 		goto out_status;
  	}
- 	if (key->hash == 0) {
--		key_len = nvme_auth_key_struct_size(key->len);
--		transformed_key = kmemdup(key, key_len, GFP_KERNEL);
--		if (!transformed_key)
--			return ERR_PTR(-ENOMEM);
--		return transformed_key;
-+		key_data = kzalloc(key->len, GFP_KERNEL);
-+		if (!key_data)
-+			return -ENOMEM;
-+		memcpy(key_data, key->key, key->len);
-+		*transformed_secret = key_data;
-+		return key->len;
++	/*
++	 * The holder reports a change only while it holds data the server
++	 * hasn't seen (RFC 8881, section 10.4.3). Data it has written to
++	 * the server must show in the server's own change attribute, but
++	 * under a timestamp delegation FMODE_NOCMTIME keeps that from
++	 * moving, so a timestamp delegation the holder wrote through counts
++	 * as modified too.
++	 */
+ 	if (!ncf->ncf_file_modified) {
+ 		if (ncf->ncf_initial_cinfo != cb->change)
+ 			ncf->ncf_file_modified = true;
+ 		else if (i_size_read(inode) != cb->size)
+ 			ncf->ncf_file_modified = true;
++		else if (deleg_attrs_deleg(dp->dl_type) &&
++			 READ_ONCE(dp->dl_written))
++			ncf->ncf_file_modified = true;
  	}
- 	ret = nvme_auth_hmac_init(&hmac, key->hash, key->key, key->len);
- 	if (ret)
--		return ERR_PTR(ret);
--	key_len = nvme_auth_hmac_hash_len(key->hash);
--	transformed_key = nvme_auth_alloc_key(key_len, key->hash);
--	if (!transformed_key) {
-+		return ret;
-+	transformed_len = nvme_auth_hmac_hash_len(key->hash);
-+	key_data = kzalloc(transformed_len, GFP_KERNEL);
-+	if (!key_data) {
- 		memzero_explicit(&hmac, sizeof(hmac));
--		return ERR_PTR(-ENOMEM);
-+		return -ENOMEM;
- 	}
- 	nvme_auth_hmac_update(&hmac, nqn, strlen(nqn));
- 	nvme_auth_hmac_update(&hmac, "NVMe-over-Fabrics", 17);
--	nvme_auth_hmac_final(&hmac, transformed_key->key);
--	return transformed_key;
-+	nvme_auth_hmac_final(&hmac, key_data);
-+	*transformed_secret = key_data;
-+	return transformed_len;
- }
- EXPORT_SYMBOL_GPL(nvme_auth_transform_key);
- 
-diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-index 9a3da74dec5aa818538dfbc36fd27f7f756cc059..295e0a9533c8995c32781324650d73b6bfedbf13 100644
---- a/drivers/nvme/host/auth.c
-+++ b/drivers/nvme/host/auth.c
-@@ -22,7 +22,8 @@ struct nvme_dhchap_queue_context {
- 	struct work_struct auth_work;
- 	struct nvme_ctrl *ctrl;
- 	struct crypto_kpp *dh_tfm;
--	struct nvme_dhchap_key *transformed_key;
-+	u8 *transformed_secret;
-+	size_t transformed_len;
- 	void *buf;
- 	int qid;
- 	int error;
-@@ -436,22 +437,21 @@ static int nvme_auth_dhchap_setup_host_response(struct nvme_ctrl *ctrl,
- 	dev_dbg(ctrl->device, "%s: qid %d host response seq %u transaction %d\n",
- 		__func__, chap->qid, chap->s1, chap->transaction);
- 
--	if (!chap->transformed_key) {
--		chap->transformed_key = nvme_auth_transform_key(ctrl->host_key,
--						ctrl->opts->host->nqn);
--		if (IS_ERR(chap->transformed_key)) {
--			ret = PTR_ERR(chap->transformed_key);
--			chap->transformed_key = NULL;
-+	if (!chap->transformed_secret) {
-+		ret = nvme_auth_transform_key(ctrl->host_key,
-+					      ctrl->opts->host->nqn,
-+					      &chap->transformed_secret);
-+		if (ret < 0)
- 			return ret;
--		}
-+		chap->transformed_len = ret;
- 	} else {
- 		dev_dbg(ctrl->device, "%s: qid %d re-using host response\n",
- 			__func__, chap->qid);
- 	}
- 
- 	ret = nvme_auth_hmac_init(&hmac, chap->hash_id,
--				  chap->transformed_key->key,
--				  chap->transformed_key->len);
-+				  chap->transformed_secret,
-+				  chap->transformed_len);
- 	if (ret)
- 		goto out;
- 
-@@ -500,19 +500,20 @@ static int nvme_auth_dhchap_setup_ctrl_response(struct nvme_ctrl *ctrl,
- 		struct nvme_dhchap_queue_context *chap)
+ 	/*
+ 	 * The holder of a timestamp delegation is the authority for atime
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index d33a2a9a58f1..152633c4a123 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -1031,6 +1031,7 @@ void nfsd4_stop_copies(struct net *net, struct list_head *to_stop);
+ int nfsd_net_cb_init(struct nfsd_net *nn);
+ void nfsd_net_cb_shutdown(struct nfsd_net *nn);
+ bool nfsd4_deleg_file_written(struct file *f);
++void nfsd4_deleg_file_modified(struct file *f);
+ #else
+ static inline int nfsd4_revoke_states(struct nfsd_net *nn, struct super_block *sb)
  {
- 	struct nvme_auth_hmac_ctx hmac;
--	struct nvme_dhchap_key *transformed_key;
-+	u8 *transformed_secret;
-+	size_t transformed_len;
- 	u8 buf[4], *challenge = chap->c2;
- 	int ret;
- 
--	transformed_key = nvme_auth_transform_key(ctrl->ctrl_key,
--				ctrl->opts->subsysnqn);
--	if (IS_ERR(transformed_key)) {
--		ret = PTR_ERR(transformed_key);
-+	ret = nvme_auth_transform_key(ctrl->ctrl_key,
-+				      ctrl->opts->subsysnqn,
-+				      &transformed_secret);
-+	if (ret < 0)
- 		return ret;
--	}
-+	transformed_len = ret;
- 
--	ret = nvme_auth_hmac_init(&hmac, chap->hash_id, transformed_key->key,
--				  transformed_key->len);
-+	ret = nvme_auth_hmac_init(&hmac, chap->hash_id, transformed_secret,
-+				  transformed_len);
- 	if (ret) {
- 		dev_warn(ctrl->device, "qid %d: failed to init hmac, error %d\n",
- 			 chap->qid, ret);
-@@ -565,7 +566,7 @@ static int nvme_auth_dhchap_setup_ctrl_response(struct nvme_ctrl *ctrl,
- 	if (challenge != chap->c2)
- 		kfree(challenge);
- 	memzero_explicit(&hmac, sizeof(hmac));
--	nvme_auth_free_key(transformed_key);
-+	kfree_sensitive(transformed_secret);
- 	return ret;
- }
- 
-@@ -628,8 +629,9 @@ static int nvme_auth_dhchap_exponential(struct nvme_ctrl *ctrl,
- 
- static void nvme_auth_reset_dhchap(struct nvme_dhchap_queue_context *chap)
+@@ -1062,6 +1063,9 @@ static inline bool nfsd4_deleg_file_written(struct file *f)
  {
--	nvme_auth_free_key(chap->transformed_key);
--	chap->transformed_key = NULL;
-+	kfree_sensitive(chap->transformed_secret);
-+	chap->transformed_secret = NULL;
-+	chap->transformed_len = 0;
- 	kfree_sensitive(chap->host_key);
- 	chap->host_key = NULL;
- 	chap->host_key_len = 0;
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index a4a2a5cfd823f921a9e9503f41de51b846c43296..150818d7009d8c2fca96e12fd54fdc1cb6b68882 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -295,17 +295,19 @@ int nvmet_auth_host_hash(struct nvmet_req *req, u8 *response,
- 	struct nvme_auth_hmac_ctx hmac;
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	u8 *challenge = req->sq->dhchap_c1;
--	struct nvme_dhchap_key *transformed_key;
-+	u8 *transformed_secret;
-+	size_t transformed_len;
- 	u8 buf[4];
- 	int ret;
- 
--	transformed_key = nvme_auth_transform_key(ctrl->host_key,
--						  ctrl->hostnqn);
--	if (IS_ERR(transformed_key))
--		return PTR_ERR(transformed_key);
-+	ret = nvme_auth_transform_key(ctrl->host_key, ctrl->hostnqn,
-+				      &transformed_secret);
-+	if (ret < 0)
-+		return ret;
-+	transformed_len = ret;
- 
--	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_key->key,
--				  transformed_key->len);
-+	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_secret,
-+				  transformed_len);
- 	if (ret)
- 		goto out_free_response;
- 
-@@ -357,7 +359,7 @@ int nvmet_auth_host_hash(struct nvmet_req *req, u8 *response,
- 		kfree(challenge);
- out_free_response:
- 	memzero_explicit(&hmac, sizeof(hmac));
--	nvme_auth_free_key(transformed_key);
-+	kfree_sensitive(transformed_secret);
- 	return ret;
+ 	return false;
  }
++static inline void nfsd4_deleg_file_modified(struct file *f)
++{
++}
+ #endif
  
-@@ -367,17 +369,20 @@ int nvmet_auth_ctrl_hash(struct nvmet_req *req, u8 *response,
- 	struct nvme_auth_hmac_ctx hmac;
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	u8 *challenge = req->sq->dhchap_c2;
--	struct nvme_dhchap_key *transformed_key;
-+	u8 *transformed_secret;
-+	size_t transformed_len;
- 	u8 buf[4];
- 	int ret;
- 
--	transformed_key = nvme_auth_transform_key(ctrl->ctrl_key,
--						ctrl->subsys->subsysnqn);
--	if (IS_ERR(transformed_key))
--		return PTR_ERR(transformed_key);
-+	ret = nvme_auth_transform_key(ctrl->ctrl_key,
-+				      ctrl->subsys->subsysnqn,
-+				      &transformed_secret);
-+	if (ret < 0)
-+		return ret;
-+	transformed_len = ret;
- 
--	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_key->key,
--				  transformed_key->len);
-+	ret = nvme_auth_hmac_init(&hmac, ctrl->shash_id, transformed_secret,
-+				  transformed_len);
- 	if (ret)
- 		goto out_free_response;
- 
-@@ -426,7 +431,7 @@ int nvmet_auth_ctrl_hash(struct nvmet_req *req, u8 *response,
- 		kfree(challenge);
- out_free_response:
- 	memzero_explicit(&hmac, sizeof(hmac));
--	nvme_auth_free_key(transformed_key);
-+	kfree_sensitive(transformed_secret);
- 	return ret;
- }
- 
-diff --git a/include/linux/nvme-auth.h b/include/linux/nvme-auth.h
-index d674d8ab26e6b3b4b297ebaefa3f33b8ec97bc0a..1c5ce635b169dd0747c1344e9adcc14839776cd1 100644
---- a/include/linux/nvme-auth.h
-+++ b/include/linux/nvme-auth.h
-@@ -41,8 +41,8 @@ u32 nvme_auth_key_struct_size(u32 key_len);
- struct nvme_dhchap_key *nvme_auth_extract_key(const char *secret, u8 key_hash);
- void nvme_auth_free_key(struct nvme_dhchap_key *key);
- struct nvme_dhchap_key *nvme_auth_alloc_key(u32 len, u8 hash);
--struct nvme_dhchap_key *nvme_auth_transform_key(
--		const struct nvme_dhchap_key *key, const char *nqn);
-+int nvme_auth_transform_key(const struct nvme_dhchap_key *key,
-+			    const char *nqn, u8 **transformed_secret);
- int nvme_auth_parse_key(const char *secret, struct nvme_dhchap_key **ret_key);
- int nvme_auth_augmented_challenge(u8 hmac_id, const u8 *skey, size_t skey_len,
- 				  const u8 *challenge, u8 *aug, size_t hlen);
+ /* grace period management */
 
 -- 
-2.51.0
+2.56.1
 
