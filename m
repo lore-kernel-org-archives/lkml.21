@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634113;
-	b=VuTlKFS8u7HyeBnCvI9sSrKg6lcZNsVuxEvrZiSFGgE70AhTPLdio/N6Rv4Y79twcKDE
-	 Mr6p/BGv2Eu3K7YFcMku5fdGmSykOg9qel3aAdZuTnMc0A8LrAWqyoUnYa/9n+/LJrwEX
-	 GvKd0qBMdf33gqKkgfzTH177bhAna8WCEivKnqZkgc3rEBlKFr7MQqMno6DUAsuLuQ/NI
-	 SFwFHbGUPFCyNBBBKhYB40IfdjzC1kGYw9nESCtyYmeQt00bkH7lAG/r80ANSYmafuShI
-	 6hVpD+Ze9ckInZnWFurUd41buHK7GpTw0x4Tmp0u/ra2xNKw5/KIiFOwljG6JG1XAcA==
+	t=1797634273;
+	b=FKaQwG58hCTdplSEeazJ8vXJEVONFLXKjGsgWHmvExGxr/dsKxFfad7TJ/6N8mAnpC7w
+	 0hKI+3SsF2czrRUuA5jM1SqAZQyKp2wf2RfSDf3JzPF/wg9EGoBzOTpTDJNBAApC9zkKx
+	 IsGDj9W7DeidWtE+ddlJcCKAmcVHBKPH+PDvJrQ5z44o8uqO25kN7N8yChoW1iIizioQS
+	 GQM+OuPWi/93dsLxJ1I/4ue0ZV7XTX+G67nF/ybCIDBFKWJtKkJEQciaOId0KM9Lw92dy
+	 vn9WBKHuXEpDDGidPdv35oPXjjHAxZns8FXxOvtvy8rHv6uiqyerdZoDIgIQkSed77w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634273;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
-	b=g8sawiQXcCoyjP3VZ71v1P4pUOwmL+kvqvM3xTPxgwW397HCbH+ujMuN6Kk3zcynbj8t
-	 IUYSW2Bx2koM40ORVsIZOY2AFX4sMN20LHTn4bow+UoZH3tL/8YdQOROjJPxXpwoGS9oh
-	 ursV9AhVtqtQKp2oqhD3TTcdQUKa49ONPaayYmzx5S3i7uc81GkVGq1GxnSs+6bgd16SO
-	 qbv55QN1ZFj+fdBPcM+PpN7A1/PJN158m9RtWyUEBeh8mMXSZcgsLgwtW7LMN089FGOWg
-	 G40iFQfqzKDlGLXDPD7a8SXGp6fVVEKEITZUYW1EzePKB2Lha5MZiSAVPYwTwEJKLmw==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=SG7UOxMdtrSmHZgoj9+oTyBDZy7FkOq19gTn9E02CJA=;
+	b=tReMlutywfGN1UPmm5NUAH8BB6QhD/IOvs1/iTIRpWT70ZHhWEBEpEq2KoXVe8oo7GiZ
+	 CfcHr2i64iaNO/ZFCPGYxPjiKoGytU+MZ1oQnpnsruak11bOGy9VEeHqfm1d7WEFm5S6B
+	 E7NVsYaON1Ka/DYNYehjRZP/N4vBRIFoQ5vmZieYXPKNATUBa5JXG+O0pRoRhjnNb420X
+	 4y5vUmMBS0dDim0eo7TrXTyKIoqnTHjRQncYmo6Ao5ZisamN6UmL8yKE88OEM1rDuDcF5
+	 /3Gld4Or3O84AhOWt+fhO6Q5pNecNlb45ppjr0I1fFH0LaMcvYP2ub90BxqwJQYXqlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JL3URWpU;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E278B606A32D;
-	Fri, 18 Dec 2026 22:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E278B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975DD606A32D;
+	Fri, 18 Dec 2026 22:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975DD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UNYFfVhz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JL3URWpU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797634113; x=1829170113;
+  t=1797634273; x=1829170273;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=goRTXG2nsVU5/hxCoRim4cXuGZtzmkyCavXOuSXZMRA=;
-  b=UNYFfVhzRX3hQyJZUOgv35h/05Sg/XmlFX4kYqh8i2qLlkKo0Bv3HcIg
-   vobJlRRfDeoQb6YGX/LQPIPZQ/rQ5XBZFoZ2NcpVLm5fqSjYG2CKxx5Vq
-   Rusfb38GNX0HRgpOjOO9nKso8J4AB7E5+/02+1XTBEzZxU5glt0uL22z8
-   HxGbFnp18WBu5WJELX+dh6I51JNP/QM1yMYqwp+/1w/Nb+uVniFjob4eV
-   00/fn58m7wcdvAWj1XEqlAUyUzNJxZimWqsHeZa6Bvq+uv7wl3EHBEet5
-   g46zckTQu84tWkQqyUpK4uMJ03+Ss2A0U6ZDD+6QDn81T2R7gp+GlB4As
-   A==;
-X-CSE-ConnectionGUID: gT5ccYgASjeuYT3ySOkd1Q==
-X-CSE-MsgGUID: uPm+C+5lRUG7eQNPhFdXrg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6935604"
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=SG7UOxMdtrSmHZgoj9+oTyBDZy7FkOq19gTn9E02CJA=;
+  b=JL3URWpUw3zrFhyHRSqHD3hIuh9ZSBaq1H4M+ZSHOX6a1NlupHWMqwt3
+   HTED8De0JJhixaFK8Cu7+hWxICS2WuyzDFW7wPG6stjvtmFd1Bcn2Dvc+
+   5x9L7fcsssADo4U73M2GNMEchwLoVHAeXGJS7bAAIhXD4jjfHWgCutl7Z
+   YlkDqerBaBMfbBCbMy+xdZasYdXKYrP7w25rS8efUNoN0NMTRyOIg+qbd
+   PankkYdvCFYhjwJHYsBK585nxxzuG1cBRzN7ccDl7cp7V99j3vC8i9TMZ
+   vytLOQ4amCO8To/p/YGRDApHMNJAT95P6LdHPMvMxDVb1AvEQgHikBT4+
+   g==;
+X-CSE-ConnectionGUID: C5ZEpcF9SbOyyK1T+6UOiw==
+X-CSE-MsgGUID: JofjtSUmSAC0W9RMCGKGTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6689664"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6935604"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:33 -0800
-X-CSE-ConnectionGUID: srL8fjycQCeOw5fo4jUOOQ==
-X-CSE-MsgGUID: C055C369RnuQCMs3PbweEA==
+   d="scan'208";a="6689664"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:51:08 -0800
+X-CSE-ConnectionGUID: dMukZYAZTjiqMIZZoSSIqQ==
+X-CSE-MsgGUID: iFrJqa34S7K2po9YeH6IvQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18176119"
+   d="scan'208";a="18043985"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:48:29 -0800
-Date: Sat, 19 Dec 2026 00:48:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: nanami@yosoro.hk
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
-Message-ID: <ayW4OmfHo2NAMdKc@ashevche-desk.local>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:51:06 -0800
+Date: Sat, 19 Dec 2026 00:51:02 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Eren =?iso-8859-1?Q?=D6zen?= <erenozen@protonmail.com>,
+	Cian Ruane <cian.ruane1@gmail.com>,
+	Denis Yakovlev <denis@mfthesun.ru>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] platform/x86: huawei-wmi: List the features one
+ per line in Kconfig
+Message-ID: <ayW41g3juRSm84mU@ashevche-desk.local>
+References: <20261217194236.15777-1-christophm30@gmail.com>
+ <20261217194236.15777-2-christophm30@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,142 +87,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217194236.15777-2-christophm30@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 18, 2026 at 01:14:23PM +0800, NanamiKite via B4 Relay wrote:
+On Thu, Dec 17, 2026 at 08:42:31PM +0100, Christoph Müllner wrote:
+> The help text of HUAWEI_WMI lists the supported features in a sentence,
+> which has to be reflowed for every new feature. Turn it into a list with
+> one feature per line.
 > 
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-> with scale, shared 6DOF ODR configuration, and mount-matrix.
-> 
-> This initial submission covers I2C direct-mode reads and keeps both
-> sensors enabled while bound; hardware FIFO buffering and runtime PM are
-> left for follow-up patches.
+> While at it, add the keyboard backlight, which is supported since commit
+> 9568b9489f9d ("platform/x86: huawei-wmi: Add keyboard backlight support").
 
-...
-
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-
-> +#include <linux/bits.h>
-
-No need, it's guaranteed by bitops.h.
-
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/device/devres.h>
-> +#include <linux/err.h>
-> +#include <linux/errno.h>
-> +#include <linux/i2c.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/time.h>
-> +#include <linux/types.h>
-> +#include <linux/units.h>
-
-...
-
-> +#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
-> +					 QMI8658C_STATUS0_GDA)
-
-Better to read and maintain when written as
-
-#define   QMI8658C_STATUS0_DATA_READY			\
-	  (QMI8658C_STATUS0_ADA | QMI8658C_STATUS0_GDA)
-
-Also you have a specific indentation, is it deliberate?
-
-...
-
-> +struct qmi8658c_data {
-> +	struct regmap *regmap;
-> +	struct iio_mount_matrix orientation;
-
-I hope we will have a series that adds this to IIO core be applied for the next
-cycle before any other driver.
-
-> +	/* Serialize CTRL2/CTRL3 updates, raw reads, and mutable state below */
-> +	struct mutex lock;
-> +	unsigned int accel_fs_idx;
-> +	unsigned int gyro_fs_idx;
-> +	unsigned int odr_idx;
-> +	bool ready;
-> +};
-
-...
-
-> +static const struct regmap_config qmi8658c_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = QMI8658C_REG_RESET,
-> +	.rd_table = &qmi8658c_rd_table,
-> +	.wr_table = &qmi8658c_wr_table,
-> +	.precious_table = &qmi8658c_precious_table,
-
-No cache? Why?
-
-> +};
-
-...
-
-> +static int qmi8658c_read_raw_val(struct qmi8658c_data *data,
-> +				 const struct iio_chan_spec *chan, int *val)
-> +{
-> +	struct regmap *map = data->regmap;
-> +	__le16 raw;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	if (!data->ready) {
-> +		unsigned int seen = 0, status;
-> +
-> +		/*
-> +		 * Wait once for both sensors to produce their first sample
-> +		 * after probe. Accumulate observed bits across polls because
-> +		 * reading STATUS0 was observed on tested silicon to clear
-> +		 * asserted bits (unspecified in Table 24).
-> +		 */
-> +		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
-> +					       status,
-
-> +					       ((seen |= status) &
-> +						QMI8658C_STATUS0_DATA_READY) ==
-> +					       QMI8658C_STATUS0_DATA_READY,
-
-This is hard to read. Better
-
-> +					       QMI8658C_READY_POLL_US,
-> +					       QMI8658C_READY_TIMEOUT_US);
-
-	unsigned int mask = QMI8658C_STATUS0_DATA_READY;
-	...
-		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
-				status, ((seen |= status) & mask) == mask,
-				QMI8658C_READY_POLL_US, QMI8658C_READY_TIMEOUT_US);
-
-> +		if (ret)
-> +			return ret;
-> +
-> +		data->ready = true;
-> +	}
-> +
-> +	ret = regmap_bulk_read(map, chan->address, &raw, sizeof(raw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*val = sign_extend32(le16_to_cpu(raw), 15);
-> +
-> +	return IIO_VAL_INT;
-> +}
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
 -- 
 With Best Regards,
