@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608821;
-	b=N0tSnCbDTM7f7ADMEvIvexKaY+M9dQLsO/NL1v0W9ernaLVTepdfvfP7tFEQibxPdLg8
-	 eyI55xQ5YeICt/jFRj7EvqmjCzdA14Fe8IG6JRoaktjbhRtbHOW9kSWWvl4HJXmwt+bUA
-	 KMgW+tUbyIgm/TI0IOKMifa+gHx0201wFHO5NTr6iITMd0dvOXvecOzAJ7fzFau0mXimA
-	 W+MVU4c7nsqGmqsi2+NDtfkFQBMV9kT3Na/KdMvMBcUwY71urx36O24+akLNFIv7f3UQr
-	 88ep5Duvz5kXTRfFB85BySuCnJq5vDPKFRuQwILi7DOirwl98doZp4jp8hfwYGRdycA==
+	t=1797608846;
+	b=HRqQ2QaqKXf2cTFXe21AhlTpkkSv7UCfgXvhhtDGUqlo9cegGFLCMRm1z0Kea9LH2FJU
+	 AMY0vdYKd8E4o1LnEWJdRzjteZIIW725nWcGcM2G5LYcbuJmsG18sP6uVKJGm/5QHnA5w
+	 q5lkCNsXoqsFJJAYan5vLKuK5xrC5jb08KtuS2BYlIV/zByIKNCYc6bXIPAZoOyBlPbzz
+	 lQfSFaHI/OShuyGtuZhsZQSZxbWMl77W9O4Txexc98uoN5w0NEVqk7egDECVMki0JEZ4R
+	 MfANOBCRckov2wwrLLQLNvNKRcH5OrloBOolxqOC9TnTYdPA+b06u4NVmy1i/CZNcIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608821;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=+M4VqtGua4dUTNEcAQ5FOK+VcOD+ea2jajF+j3IAOj8=;
-	b=CfYKdoMEE+VNlylM1rWalvNHwUBKwJ9jQWV0k670BP0z4JWpgbdGoEWUdMTaQGc0CAah
-	 5wOycCbodC2ZrTIy5dusOThw0hAtNhGy9fnssydVRtFbwoyWJVrscZDUkLJvDCqzumrep
-	 fLVinNtFOs3mOhLsmttXwZS6wMBKBJINjKNJGWtW0zHfHivh8V2qmtBz7+o02iCmgnlTj
-	 15tzqgRujG6gJDapevyspXzBAPMFi8Q3auuUFgNWZrTzSyXUoN6+6t2LVtc5LUx/nbQwb
-	 7bYWUCHNmieCQbmkyoubkPO+VRHQK0dt/6XLmjA0WsSZiBDH/Lo/afKRL9Bgug5g3Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608846;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=LdloaSVhM53q0x/fUr98nLli4uwlWuEt7NRhFzsEE5QfAYqy5RD5kqknTOUqH/5hiTbi
+	 xZlkEn912qABhxwCMJ+YzIfRIXunltF6JvNCdm9jAEBzkth0I3FJ/ST56L6xXI+nC9Ff0
+	 xZz5/YZVEtH8eJQxZX821dCeIIWvAnshSpSBAzca3DJg/omQxrk2LmFSeFtQgUlGP73fZ
+	 fGCdp/9e5rlUG9uITxSzQyekSIHun1iV4Ee7/Qyls47+jV+9+hi/lbpuSx2NxtvEe0nz0
+	 nLEP18SIu6aSrFc1bWstDrDIVs2F+vUtodNruFb2Z3CnG5FvhDrkFksT8LhlNh/3K1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LFCKL7v6;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF8E606A331;
-	Fri, 18 Dec 2026 15:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF8E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B34606A68E;
+	Fri, 18 Dec 2026 15:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B34606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LFCKL7v6
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id A7AAC8082E;
-	Fri, 18 Dec 2026 15:46:58 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 9552920029;
-	Fri, 18 Dec 2026 15:46:56 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:46:55 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Torra Sowmya <sowmyatorra@gmail.com>
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, mhiramat@kernel.org,
- linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, mathieu.desnoyers@efficios.com
-Subject: Re: [PATCH] rxrpc: Remove unused drop_ack tracepoint
-Message-ID: <20261218104655.61ce577a@gandalf.local.home>
-In-Reply-To: <20261218065451.5821-1-sowmyatorra@gmail.com>
-References: <20261218065451.5821-1-sowmyatorra@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1quFIozq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=a7XFGo3Y
+Date: Fri, 18 Dec 2026 16:47:19 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797608842;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=1quFIozqbUO4oW6HtdUhO9eNykOJv5HFb/IRRkLQQ7j2DBlkns7C0k4ZkEpXXrTlcitJwS
+	8YrjONNuEou2TpcfL8FuFVsv82pGnxIXdjXL35WNMN+cLrBe2WyONdOvhWhh/uqVytOUTN
+	3lbZEzqZjwYzRI9fnaJ6G8+8U315G0FZGi5ekmomT7RvFjTi6Rguanen3qG40HNBDGG9zf
+	NJWoNIdGVlZYbgCN31XiywS8A+6H0UHh9tOq4nywGlFn940wG9PSjtd/ZvcFOWFgZ/qPHP
+	U6JzenHSdV+SzjdX+fgs4iJwPCFDZPziip0JlywmqAxHNKec43DNywAMcpA6hw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797608842;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=lZTfT9sBVEojvLYw8kMQ6KL2X8m/i/S52vjma2Re2JE=;
+	b=a7XFGo3YMJOZidPGUnZtrIYdpjjXkAgyjP7Vn2/X9zBFz2RilW3Fmzqa2/tAHyiSOsh4bQ
+	p9J7DUTs82fLOwDw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: Re: [PATCH v8 1/6] sched: Mark RT_GROUP_SCHED broken
+Message-ID: <20261218154719.Xr4xPI1u@linutronix.de>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-1-f0eef46f2941@linutronix.de>
+ <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,33 +103,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: 9552920029
-X-Stat-Signature: 4phr3c76iwuibhwcn7ry9sejrm38nz6q
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18G/xPxSnX5JCOrLmT2/4OeLSmGSQuDo3Y=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=+M4VqtGua4dUTNEcAQ5FOK+VcOD+ea2jajF+j3IAOj8=; b=LFCKL7v65SqTe9XJrNZia0pQNe9x5LByplAawQWSanM1y6N4LjeeZ9dFNjFoK9KpZNtSnTVS6a0Vd5AHJA2Y6UX5fS0A4jfiJ+kquWStjjXb2QiOi62hp7cnmquEcneqd4v5fyYZ2iCGRPxIO+V7kRXd7nvW3fbN7WQgkalpaEE=
-X-HE-Tag: 1797608816-230580
-X-HE-Meta: U2FsdGVkX18bhOgn54zquWkyCMGrzYxF/NZKCZAA60tIjM939qoFw2hVMuAme6BtT6qI+QruCaNw+Li1KniFRM/X8FSsOi9wLm8Lfdg8ZNAgUnm6tN5DROPB5PV3gWlvCkrDP6++lPRh+GcHwLsRt34kKhKIExM6V5gfhWWeLLf1XSurh3hVR+WvI+IW06iZh7HP1a+wPdLYr8Rn+FqqUyEjZsDalJbU+gLSrc64tFThLhT84wUSquo1muj/oYw8FaeScJsnAmTGSuZMccFYQnLEcAJH4O8Vph6XGr17sRknOMlW8fpgaBP9unNu1wjZB/6YVHTvcrmzSlpJtj5HeGfYh6485ZqWPGADx9yVw2VaF3PBOG5npO8RDOwEQUdB2Ay+sVnR9zevfA+yDWbOXw==
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <ayUoZZOnWqbzELdF@jlelli-thinkpadt14gen4.remote.csb>
 
-On Fri, 18 Dec 2026 12:24:51 +0530
-Torra Sowmya <sowmyatorra@gmail.com> wrote:
+On 2026-12-18 13:34:45 [+0100], Juri Lelli wrote:
+> Hello,
+>=20
+> On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
+>=20
+> ...
+>=20
+> >  The default values for sched_rt_period_us (1000000 or 1s) and
+> > -sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+> > +sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
+> >  SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-a=
+way
+> >  real-time tasks will not lock up the machine but leave a little time t=
+o recover
+> >  it.  By setting runtime to -1 you'd get the old behaviour back.
+>=20
+> Read on its own, this now says SCHED_OTHER gets nothing and nothing
+> protects it from run-away RT tasks, which isn't the case. The fair
+> server is set up per-rq whatever RT_GROUP_SCHED is, so fair tasks still
+> get their 5% (50ms/1s by default) also with RT_GROUP_SCHED enabled, in
+> root and child groups alike. So I believe I agree with Matteo's v7
 
-> Commit 5e6ef4f1017c ("rxrpc: Make the I/O thread take over the
-> call and local processor work") removed the only caller of
-> trace_rxrpc_drop_ack(), but left the event definition behind.
-> 
-> Remove the unused event.
-> 
-> With the tested x86-64 configuration and CONFIG_AF_RXRPC=m, the
-> change reduces rxrpc.o by 4310 bytes: 2302 bytes in text and 2008
-> bytes in data.
-> 
-> Fixes: 5e6ef4f1017c ("rxrpc: Make the I/O thread take over the call and local processor work")
-> Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
+Ehm. So if the fair-server is also throttling RT-Groups-RT-Tasks in
+favour of SCHED_OTHER, why does it have still have still its own
+throttling? My understanding was that it does not=E2=80=A6=20
 
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+> comment. can't we say something like the following?
+>=20
+>   The default values for sched_rt_period_us (1000000 or 1s) and
+>   sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the
+>   group level. Starvation of SCHED_OTHER tasks is prevented by the fair
+>   server, which reserves 5% of each CPU for them by default, see
+>   Documentation/scheduler/sched-deadline.rst.
+>=20
+> Changelog typos: "can no be", "distors", "is stuck can only".
 
--- Steve
+Let me pull that in
+
+> With that:
+>=20
+> Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+>=20
+> Thanks,
+> Juri
+
+Sebastian
