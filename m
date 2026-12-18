@@ -1,98 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797574057;
-	b=lhv3OjCwDPvw6BgrzlhcxF2lrNJ6F9umdAYYwvMBNgyrQ2zeGEgjueU/I/iOCzLC6FjD
-	 8cSwAQJGi0r7Ddy0dLHQ7GkbracQV2pm57dy7LfZAXRHMyAvQVutrsDQy6QybkK0Qit4M
-	 nqF1w9eFhBXtChv4tmOJcO0GgbhUI9h4ufdZ3G5k4LJtZBe7wBC+2m6fuC52vFpdV8vNe
-	 HlsvAvP/rN3oT0NYqJbY5bd9ps0shcXC97O1btajDAplZzDYNI96NyKTcW2/B+gDO9Oni
-	 90m88E5vlEzMXB4A/PpDnyIN1QF0JK7rL2MBEyU2Wrl5trye6LoUdBYDpXjwkeYaNVQ==
+	b=IHS2XqPXuf9b59mOhHlLc5DAbE0ZYcqVqI6BKA3tmUYfGuyywWDeahOQ8MXc5iozZWN4
+	 bUjMaIJjr6AANYZaSbpdpw+wJJRKdFCtKQb9/AeGUPxkstTcNOYw03lsmxnA2DGfMW9T+
+	 ipGhEGtkP+Apz/N20lzYlwmI4QB4W8jqEKySDgn7AtfZ/wgVrwKFssXqzs4DPVW2e9cmU
+	 fQyy/cFLjTqdT55FUZ/NweDHqY9sJzc/ms5C5zeQ45JO5lbV1sm1AFDprge3lj+Piy8Wv
+	 n4bD2OfXJVHSdC+aJmyIgmhwcoO8SHSSOl/mBDMSOHni8Cz76umfnpxydjGRb3ZUmAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797574057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Iw9Qa4HZEcz5VO5FAbHUgKOij4Zvzz9eCQn3f00IRCE=;
-	b=QmR2+dmCxjcoiCLVjzHNJjqyxG7DAYcbhcJ/cbT7eodqPJCwx5VGW/LF2Ox/BgfxygBL
-	 SnLwv4UBtktD/pFHf97qAhagmQR9HLEOwlsc3G5XqFF0x/Ys+1FBKUFmWpDReAFRrXJwq
-	 O1daShACb3rBR1hgOkAPGtw8H7y71i02pfQwp24/KgBUsF/ZP5ztds06i/6AVcRGpLXBe
-	 F6bdiZgn2M4k0/juy/4P9QwnGueocLlJcxBk/6XiIKMDDZmfnXV6e4npTng3amgFcBwCx
-	 9/XGy4UaHdaUn+WkxC1rvOf03xG5d4Ti4fL2UmAtH52HRtqvFcfYbvOZRraYzMLiCvA==
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p4hKsW2kPp4E/WwAujvnuK8MAPlGdHlybeSl+eTxutk=;
+	b=kUs7nOfsXu2L92QSucxcOqmVkMuYrMe2AwAn21QUhzf93/3l4ScJtn6bPSSPXb3Me648
+	 OVb3dXm240YvapwDkTCcfc9xkVqIRiWRzNrSIFZmgTKm/iRiNMdvIIups7pvZD+xX4BSn
+	 +1/HCg91FCn1kNoXRy7S8wb2ADsie8/Qrfz8hqGOszdjxOPbM4CJOPW03R0ZnR9OPFzLA
+	 fIT5VbxRTPYNXWcxY7DdLt2I+EAz4z4p72IC0VzOMQhU4xPhpDyfqQByZIX8UG8C3nxRZ
+	 ucMUDMxmb67ytBoLPaOnNiry6qmM3QlfaPJpC8+8rfrdC7mp68I5o6Njqm+3YHQV+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afRd7nIY;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="f71Hu/mB";
+	arc=none smtp.remote-ip=115.124.30.99
+Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14ABC606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14ABC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBFA606A31D;
+	Fri, 18 Dec 2026 06:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFBFA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afRd7nIY
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b970c6b56eso732220a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:07:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797574055; x=1798178855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Iw9Qa4HZEcz5VO5FAbHUgKOij4Zvzz9eCQn3f00IRCE=;
-        b=afRd7nIYY1XqTc5aSlpwqMsO4IeSgY3JIIWpGeTB+eOVLhSgnvWBN3AIt3szus35RL
-         M6yxNJpOfbx3E6AeHHas5fw9ylbyLV7NEYK/E2bJqDe65ZDYWyfx5L9hi3URp0/KzqRi
-         X6BaLhgRsPa6bUIRdnCzDVotv62LB/4eEdPp43MKcZygDgX7Uo13u0cx8HFuwkrba8He
-         NcKzsFu0gz489LkQJ6dZKOUfNl/Bf6tMq5g9H6fv6U8JrvDp730x0JIzT5E660GgJH6i
-         99cXu8zDqQdrrjrrozMpbc8Fj2DFzDFMVWo7fXelcph+Nrhh7hW1wXJSKzdw+FPZrKOI
-         Fj0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574055; x=1798178855;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iw9Qa4HZEcz5VO5FAbHUgKOij4Zvzz9eCQn3f00IRCE=;
-        b=bZBtw2Yg2dRongBo87xytRwRGBlo9nTF4VnPN574xSxF+QPdrdQCk15MdMpWiMgjpO
-         HkOMyXPzuOQhxrFL+2h5gaFLUoMqCGkiRR+vvjBS9kaxqBnQgthphugw57T7BEi9fNT1
-         aEkh1D6VVjpGi93VENEYKzjjeBBdKziTNiQBd43M1XgrlMy+HMHP1bRW1IykrrGWB8N/
-         oIbEImhefqmfw5PTWW0lCwD64z51GaxOs7B2I/jUilHqHjvTv6FnINusxs+gIXbsDQx0
-         x4F0Qg0hNt4gbKD7c2FDJioHY2A7X2irgZu5McpG9lbuA4KWO24DLQ56iy6q4K2AdPyv
-         kZSA==
-X-Forwarded-Encrypted: i=1; AL+hErFPFxXIF0m2mWOY6n42NzMK2CY/M46L5M7JbwXtwKczFtrt0uaX8ApUA1Rr2TRtxL3WVyBr/qcJZOpjGWc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP2mXgt2ZFWqRXqJG8NQoVqwx+TD1r+jYNv4Im4x/nJ0z2KV5z
-	q56u6GO6rmFKVhe5nJOb9EEBwwwGZiFSvfKUYiQRJC3LjhVlSXgetGftMuRk8Lqo4W3e
-X-Gm-Gg: AZFdTZePf/n/C+VqKaizEqlQ1esqOowK2b0xPOYwi2TJrQxG51syRGkgrXBIY4U6ANG
-	m3hsnXHSru405zQHKwagLcLS7FM255XRu5ENLrf/pVvV5eWM8BkHt0bxwQTQ3wg6lM95oH+Q6jy
-	9WOPtMVHsby5+t82Fbap0cAKvimafNxYX73epCD6Tva1URArAruivNIQ6Zq41B48HgdUitWnmTf
-	hadoHaFMC6H5yvQjfQAUYmLDmdhEVIwUMn2xFuZFbXGgGKVu6KkwBdHXw7l/EUYkehSHHKcO5si
-	cE27i0C1u+6cdG+lnGPoVkfkabpPliCWnsuoZcS7rDveIpZTkHVQtno0EtyML1SDYUSix+AjQ4G
-	zIMc1Mj5SjPusVZq3hc5fjLz0RlylHzXciSWSk9Ed3xmAC4xyxj16Gi3S9Cv4wkoIbnjcgkfUNM
-	Ucbe7J8MBaEIli1dZEyFZSmbrTGaEC5ZDYYHyHMtRjgmnMJJ5DKhnkwoHhwIGY6EH9YoE+bA6yM
-	wW58UOzNVrUJKeD8mH/7+vEXESQdfwTWAcBIFChxg1G/+qu6fQsBtJRLISoUJkJuWglYaK1RyzO
-	2jLZb/RApj0faF2i8AaYOgwkVxtT8vC7OVND9vaJiWQnV4W8rMYouMhuW8o9UTD7CdvOvW5By72
-	F
-X-Received: by 2002:a17:90b:540c:b0:3b5:8d10:28b2 with SMTP id 98e67ed59e1d1-3b9702a2156mr2862064a91.44.1797574055199;
-        Thu, 17 Dec 2026 22:07:35 -0800 (PST)
-Received: from Jinwoo-Park.tailf4dc5a.ts.net ([220.73.47.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm19977795a91.2.2026.12.17.22.07.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:07:34 -0800 (PST)
-From: Jinwoo Park <jinwoopark2202@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jinwoo Park <jinwoopark2202@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] tracing/syscalls: Zero the padding of perf syscall event records
-Date: Fri, 18 Dec 2026 15:05:58 +0900
-Message-Id: <20261218060558.1948-1-jinwoopark2202@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261216033348.1971-1-jinwoopark2202@gmail.com>
-References: <20261216033348.1971-1-jinwoopark2202@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=f71Hu/mB
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797574053; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=p4hKsW2kPp4E/WwAujvnuK8MAPlGdHlybeSl+eTxutk=;
+	b=f71Hu/mB/vYS73wvYhyfdybmD2U8fh3fhgGk9Tni+70zW2R+9VJHDzQl8U8uuwGDXKM+IpO7ecxMJbFP/L385JSKl2FHVpMew3g9XurUxEhPfPOylCSnauTH+Nfue8FQ93aVtugFrX655dcVtrWJyWOmcA5+s9oCT+i/VLP81ew=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHddnsQ_1797574041;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHddnsQ_1797574041 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 14:07:33 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] perf: nvidia: Preserve C2C counts after unstable reads
+Date: Fri, 18 Dec 2026 14:07:19 +0800
+Message-ID: <20261218060719.418501-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,85 +65,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_syscall_enter() and perf_syscall_exit() build their record in the
-per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
-by the perf handlers of all tracepoints and is not cleared between uses:
-perf_trace_buf_alloc() only zeroes the trailing u64.
+read_reg64_hilohi() returns zero when the high-low-high sequence does
+not stabilize. nv_c2c_pmu_event_update() treats that value as a valid
+counter, stores it in prev_count and adds the unsigned delta from the
+old value, which can permanently corrupt both states.
 
-On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
-a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
-writes it, so the record keeps whatever an earlier tracepoint record left
-at that offset, for example the upper half of a kernel pointer.
+Return -EIO from the helper and pass the counter value through an output
+parameter. Abort an aggregated read if any instance fails, and leave
+prev_count and event->count unchanged on error. A later successful read
+can then account from the last valid snapshot. The PMU disable path
+still resets prev_count after the update attempt because the hardware
+counters restart from zero, but it no longer adds a false delta.
 
-Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
-task bound event use PERF_SAMPLE_RAW on them, and the raw record is
-copied to the ring buffer as is. The stale bytes therefore reach user
-space.
+Qoder, an AI coding assistant, helped analyze the state transitions,
+develop this candidate, and draft the description. Build and source-model
+checks are not runtime or hardware validation.
 
-Clear the fixed part of the record before filling it in.
-
-The problem was found with the help of an AI coding assistant (Claude)
-during a review of the perf tracepoint code and confirmed with a
-reproducer. The assistant also drafted this patch and changelog, which I
-reviewed and tested.
-
-Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
-Cc: stable@vger.kernel.org
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
+Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
-Changes in v2:
-- Drop the obsolete Assisted-by tag and describe the tool use in the
-  changelog instead (Masami).
-- Add Masami's Reviewed-by.
-- No code change.
+v2: Add the missing Signed-off-by; no code changes.
+v1: https://lore.kernel.org/linux-arm-kernel/20261218054236.385999-1-jiangtianfeng@linux.alibaba.com/
 
-v1: https://lore.kernel.org/r/20261216033348.1971-1-jinwoopark2202@gmail.com
+ drivers/perf/nvidia_t410_c2c_pmu.c | 33 +++++++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-Notes (not part of the commit message):
-
-Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
-without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
-taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
-at offset 12..15 of the record; with the patch they stay zero. The build
-is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
-741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
-(e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
-
-A reproducer exists. It is not posted here; I will send it to the
-maintainers separately.
-
-An alternative would be to clear the whole record in
-perf_trace_buf_alloc(). I kept the change local to the two events whose
-raw data an unprivileged user can read.
-
- kernel/trace/trace_syscalls.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
-index d9190fdc030d92..f1adcde8235bc8 100644
---- a/kernel/trace/trace_syscalls.c
-+++ b/kernel/trace/trace_syscalls.c
-@@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
- 	if (!rec)
- 		return;
+diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+index 1fc2adeb7195..601d65cb64ba 100644
+--- a/drivers/perf/nvidia_t410_c2c_pmu.c
++++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+@@ -287,25 +287,25 @@ static int nv_c2c_pmu_event_init(struct perf_event *event)
+ /*
+  * Read 64-bit register as a pair of 32-bit registers using hi-lo-hi sequence.
+  */
+-static u64 read_reg64_hilohi(const void __iomem *addr, u32 max_poll_count)
++static int read_reg64_hilohi(const void __iomem *addr, u32 max_poll_count,
++			     u64 *val)
+ {
+ 	u32 val_lo, val_hi;
+-	u64 val;
  
-+	/*
-+	 * The per-CPU buffer is shared with every other perf tracepoint
-+	 * handler and is not cleared between uses. Clear the fixed part of
-+	 * the record so that the padding between ->nr and ->args does not
-+	 * hand stale data from an unrelated event to user space.
-+	 */
-+	memset(rec, 0, sizeof(*rec));
- 	rec->nr = syscall_nr;
- 	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
+ 	/* Use high-low-high sequence to avoid tearing */
+ 	do {
+ 		if (max_poll_count-- == 0) {
+ 			pr_err("NV C2C PMU: timeout hi-low-high sequence\n");
+-			return 0;
++			return -EIO;
+ 		}
  
-@@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
- 	if (!rec)
- 		return;
+ 		val_hi = readl(addr + 4);
+ 		val_lo = readl(addr);
+ 	} while (val_hi != readl(addr + 4));
  
-+	/* See perf_syscall_enter(): do not leak the padding after ->nr */
-+	memset(rec, 0, sizeof(*rec));
- 	rec->nr = syscall_nr;
- 	rec->ret = syscall_get_return_value(current, regs);
+-	val = (((u64)val_hi << 32) | val_lo);
++	*val = (((u64)val_hi << 32) | val_lo);
  
+-	return val;
++	return 0;
+ }
+ 
+ static void nv_c2c_pmu_check_status(struct nv_c2c_pmu *c2c_pmu, u32 instance)
+@@ -333,13 +333,14 @@ static u32 nv_c2c_ctr_offset[C2C_NUM_EVENTS] = {
+ 	[C2C_EVENT_OUT_WR_REQ] = C2C_OUT_WR_REQ_CNTR,
+ };
+ 
+-static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
++static int nv_c2c_pmu_read_counter(struct perf_event *event, u64 *count)
+ {
+ 	u32 ctr_id, ctr_offset, filter_mask, filter_idx, inst_idx;
+ 	unsigned long *inst_mask;
+ 	DECLARE_BITMAP(filter_bitmap, C2C_NR_PEER_MAX);
+ 	struct nv_c2c_pmu *c2c_pmu = to_c2c_pmu(event->pmu);
+-	u64 val = 0;
++	u64 val = 0, tmp;
++	int ret;
+ 
+ 	filter_mask = get_filter_mask(event);
+ 	bitmap_from_arr32(filter_bitmap, &filter_mask, c2c_pmu->nr_peer);
+@@ -360,28 +361,36 @@ static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
+ 			if (ctr_id == C2C_EVENT_CYCLES)
+ 				return read_reg64_hilohi(
+ 					c2c_pmu->base[inst_idx] + ctr_offset,
+-					HILOHI_MAX_POLL);
++					HILOHI_MAX_POLL, count);
+ 
+ 			/*
+ 			 * For other events, sum up the counts from all instances.
+ 			 */
+-			val += read_reg64_hilohi(
++			ret = read_reg64_hilohi(
+ 				c2c_pmu->base[inst_idx] + ctr_offset,
+-				HILOHI_MAX_POLL);
++				HILOHI_MAX_POLL, &tmp);
++			if (ret)
++				return ret;
++
++			val += tmp;
+ 		}
+ 	}
+ 
+-	return val;
++	*count = val;
++	return 0;
+ }
+ 
+ static void nv_c2c_pmu_event_update(struct perf_event *event)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	u64 prev, now;
++	int ret;
+ 
+ 	do {
+ 		prev = local64_read(&hwc->prev_count);
+-		now = nv_c2c_pmu_read_counter(event);
++		ret = nv_c2c_pmu_read_counter(event, &now);
++		if (ret)
++			return;
+ 	} while (local64_cmpxchg(&hwc->prev_count, prev, now) != prev);
+ 
+ 	local64_add(now - prev, &event->count);
+
+base-commit: d0d767939b4e8d581e6f4947b8b223282b99b8b1
+-- 
+2.47.3
+
