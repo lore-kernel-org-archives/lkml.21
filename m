@@ -1,75 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628701;
-	b=aFfLQWrPshYVPkjs3xD0s20W8qMcTs4VXTGUWe5KXOSJd6RjOHcltvKJ/UYcfKqXOBWb
-	 6dBoJFhEGaJAW+LMLnhVSSyLdjV8IXAYunIbbmFCrWgTMR1u2p8vo4C1nzyfCZYDLpFsJ
-	 pc7sXfsGDTcCvTOOmPU7xr8tN0JZh8fdxxu1erpWrWHz0CUDJupL5WgjNl55/A0irf3eq
-	 DL+1Zh+AFtwHWTw7CYRg/Xty9wfh9jaa7mVPM/imeROl1S7Ll+CdkB696GuUsONqSHvyn
-	 hIzIawCWakuLIyIRjAqykJcf2gamqb4FNqkcGdkkvK/B6KVWRkr8o/7LWjaHxCoyqQw==
+	t=1797628730;
+	b=NxbfP9FBKg34lvpC42UfmB3U+OcgwAIT9bq+pouq4PE2pyp4/Fdfz7awnpYY1Vq7GwPQ
+	 ht/1y7Iw69F8fI1yWusVgm37fo/vblnuCma4dDWv7c7jSqeEGTS39fFHD5UJAwpueMqOS
+	 OuRCuevXbJdEjIWIBX3mEw4QqiqM8+aewGD3sviIaoi+HNTkIxCUO9Vz6ADGasVgR/i3z
+	 KhGRcEmIhiO4UzP6o6wlssUlRR1+YFecC6v/G8dUIqVG0jLTgXoyqBdso418QITf94wmk
+	 YHDQ9WyAodUBO+3i3qG0QgH8fetV1pBUgPDbsQZugPsvBJPDvPmfPk//4V4PtdUhe+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628701;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=GhByP+KLgOF4/CrC56z3OobhyyJsNyNIHl4ymWWNOzk=;
-	b=Jkar/qzWPPC5NYp94dVVBdqBjbekAqH+XaK646b/Zn7+G8h48K7GyjOINXsmCUQ3vRv8
-	 juEHBfIirhPpYtFzhq3URD1UhU5SbSo45M2+Y2gYCKIAEBe6EuMwd8Bx+eVOJ+WDYHao7
-	 hf5ohlnQuykNukmqDDBghBWsDADZ9tTPd0OOWQmi4swafICPfYN7iPGGm+B4mEAY0FsS0
-	 Yi5BbfHfZOqcBnGCSn4TIoobQ6Uu4qUvZafjUzq7Tw19QLBMivz7I2hM1b3eoUoR+1jvg
-	 bsMA1m+MIbn1jwL49yCShBjkQi2/YBW/6VAB8M+pZcPvBznk+/U+3KEZcMy3xLtZ8Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628730;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OmSJCAet/eXynh0h+/LQqiBaiJAMTHZhv+XgnRhItbQ=;
+	b=Sip5MXfOyTcgIf1EhN0ryiI4UsjnZT/WD7NCkEQYBW3QAvA5IHjY5+6SRZWwS0OftmP/
+	 L0CwvrAZne2vCCb9FE6M8L2ekKldtxS53369X9Bktic4c+gHbnd1zLk+4IGFDRAfVySEa
+	 Ukc8D8WTYkSmXZM5mtpNYaNBpF2yDbP9eRw2lr72PfJgiKJ74wnLFINPweOrQTW2fbh90
+	 SfQITlyX8b+VssutE8SafvMczDxnS4/ygRdcRPnDPJ97qjulOZXgYfD9l/500aCJ/dTDT
+	 5HdyTlx6w5PdVqTxciudlW9f8gId6y6h0yyJuoZjrxN+2Ymri+YpYiggYHc4lYiMg7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KI8qcSkq;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I0utQk6G;
+	arc=none smtp.remote-ip=91.218.175.17
+Received: from mta0.migadu.com (out-17.mta0.migadu.com [91.218.175.17])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17393606A680;
-	Fri, 18 Dec 2026 21:18:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17393606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4E1606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4E1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KI8qcSkq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797628701; x=1829164701;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=GhByP+KLgOF4/CrC56z3OobhyyJsNyNIHl4ymWWNOzk=;
-  b=KI8qcSkqYwv13cyR76S/9yYIpMG4rx8/6n13RsNQTVKEsVo03xarWsfL
-   Omi3YeEswBJKJYpkwrMERs/B00CVWb/rpPxD6IScIQxa6aOVBBArtep6p
-   kurGPGXfuWDlHX66PvoTc5SiAspH3IC0GPT3fs7ZQty/TXcKL7Yz6q0Wt
-   RF5DEeZsIseWpaHl7t0mEBjjIu7wnM386c/BVfyx62TWdcVSzFwAGMr5F
-   /3+plJoGU7klLjG/tqGaPqsE7GaLse5U5ljDJQZfFZhOL/0rzWGzS6Tzl
-   e18HTUYwcNeFBgyF39Y8M3zrKYQvGn8lItl4iA0iDa4KLE6NxTdsamzK3
-   g==;
-X-CSE-ConnectionGUID: aAE8IXAlTludCllg1rpFoA==
-X-CSE-MsgGUID: tGbQDzzwS4GAS/dVFBhdqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6843465"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6843465"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:18:20 -0800
-X-CSE-ConnectionGUID: 68EkUop0QKiXEJ4Cx0r27A==
-X-CSE-MsgGUID: 1/oUv1/WRomF1a3odp3CmQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18261050"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:18:19 -0800
-Date: Fri, 18 Dec 2026 23:18:16 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/1] string: Add missing Return sections
-Message-ID: <ayWjGEmSSwaCJ7Y7@ashevche-desk.local>
-References: <20260714193557.868356-1-andriy.shevchenko@linux.intel.com>
- <1797489676.e67c86a2087786ff@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I0utQk6G
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RuXOhy74iXzrYueZLLa/rpOAFweHOmWLsw+BG3NUPVA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797628727; v=1; x=1798233527;
+ b=I0utQk6G3LES/eY0OXGf666EIAKY7/NbLztN4Wk+1rTsgUYkMts7WWYLf2JfxQU3SuQDCIlJ
+ Lm0+W/fnu5YFsoLmsr88GgCcND37IuFflPe2nbqvS2CKTO1EBYw82Yu0PfaBCtaDRdVakEqdsmH
+ qMcMHDOpqaukTOsPteixmh84=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7cad82c95d817f8e;
+	Fri, 18 Dec 2026 21:18:46 +0000
+X-Mizu-Trace-ID: 7cad82c95d817f8e
+X-Migadu-Flow: FLOW_OUT
+From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	oleg@redhat.com,
+	mhiramat@kernel.org,
+	tglx@kernel.org,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org
+Cc: hpa@zytor.com,
+	jolsa@kernel.org,
+	ast@kernel.org,
+	alexei.starovoitov@gmail.com,
+	andrii@kernel.org,
+	gourry@gourry.net,
+	ljs@kernel.org,
+	martin.kelly@crowdstrike.com,
+	andrey.grodzovsky@crowdstrike.com,
+	linux-open-source@crowdstrike.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH 0/2] uprobes/x86: Fix failed unoptimization of nop10 probes
+Date: Fri, 18 Dec 2026 13:18:29 -0800
+Message-ID: <20261218211831.137350-1-jp.kobryn@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,27 +81,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1797489676.e67c86a2087786ff@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 10:41:48AM -0800, Kees Cook wrote:
-> On Tue, Jul 14, 2026 at 09:34:56PM +0200, Andy Shevchenko wrote:
-> > Address both problems here. Choose Returns over Return as it will be
-> > less invasive change.
-> 
-> Sorry for the slow reply! I've taken this and sorted the conflict against
-> your patch that groups the zero helpers[1], which I've also just added
-> to the tree.
+These two x86 fixes were patches 1 and 2 of "uprobes: Don't stall fork()
+when mmap_lock is busy" [0]. They don't depend on the rest of that series,
+so they are sent separately. The remainder of that series will follow
+independently as v3.
 
-Thank you!
+Patch 1 fixes an optimized probe that is left in a state nothing
+recognizes when unoptimization fails half-way. Patch 2 removes two WARNs
+that userspace can trigger.
 
-> [1] https://lore.kernel.org/all/20260422155824.769913-1-andriy.shevchenko@linux.intel.com/
+Changes since v2 of that series:
+- Dropped the references to the fork() patch from both changelogs.
+- Rebased onto tip/master, no code changes.
 
+[0] https://lore.kernel.org/all/20261216034126.786115-1-jp.kobryn@linux.dev/
+
+Alexei Starovoitov (2):
+  uprobes/x86: Finish an unoptimization which failed half-way
+  uprobes/x86: Don't WARN if an optimized probe can't be written
+
+ arch/x86/kernel/uprobes.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+
+base-commit: bd13f4a8791713094633b4ac151c496113115ab6
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
