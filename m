@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611145;
-	b=djnN1nDh5ibiY1e6QCZmUBW7SigM3ZrgkznyTBlYEQ2xg2BItGkwot5q0de91IahMmph
-	 EYn6Z+YMCgZWAMnsp9ATdPIUi0KEvIVOhN4dmSlDLg0gEcC0ZyhYWMAmMeqib6bv6WlkQ
-	 x0uqXz34KZ8Wmx8ez2vqhIaMeHpjoGLCqh8/E7n9u1cMBAtmDc8E0/HAZmVYs7kjSWA4I
-	 aBoz/O2wahYah9SFj8amCmzLo/hvl8BbyoAkHnqlNQh4CWy7SMMDoXjrm+hz0tlq4IQng
-	 FVmlkQmyGTAwyrtInXeodhi9QY6KrWl9AoyTbKlHrj4tSeWC1pfWFLMvsKJf6tlH1yg==
+	t=1797611152;
+	b=UGw4DNh7ENWJFQn7aKjxH2HVbiF/veX8s5XAe/GkEgoucggEAWot4HgZbVBhJNGnxvtJ
+	 BnfLv8gPRnDtrrdSfz/0f0ZjVQ4AuftxwQ7bbPEs853O1TTHa7zQ9rXgVjOAGhEG+eBfe
+	 n5IlooLfvNkIQSmy6hXDemHG+DibiJAGnpLUauo6mE6pN9PcBtc9CPFm68xDXvgS4UXA5
+	 VqUaqVbSJRuhsUYjXrYm/wWCDNVGqWWE2UxpSewZe/BC4+7YqvK1qlmHqlDNtCMInBBKO
+	 TYWe3R61Wv+aEmGdiZNCk8v/L601oFzoYdPCzmfQ+Lmg5d6gzmbYro6CagZF8xUswLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611152;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YXLtC/oejyCZdMmMzGXmVJbbT00sgINHVoVH3pP+Psw=;
-	b=gjyqpC9Ceaz60wqNtxXFF6wQSAg3Tf+xLPZo397Z9LWU1fZvQJ4y10CO+CH84J6Is0rq
-	 +I9hGSLczyGCphsjm6x/IfWIwaN3xGlCJ2hIe7AlT9pIv0eEemilQ7c57eFDZBS9pdQdy
-	 dgQLJ49teTTuy4l3Dx+iKtnLuiD/M9iaD1SIq1a09umbrKoOyAM5nMIjMC8GIsdGW1+/Q
-	 5NLyV9on3UtwZgdlfTZ9AofXqGUhcnH/rb4Xvc7mZi53UtvkMbJ3+WiN2unOiLOYjI+P3
-	 Tjk8CAcOeQsS6hLwEIPxzSCaMYDrPFkiJBzG87MFVjx4Pr3/cbHmZ7Otsmo6zLzt9UQ==
+	bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
+	b=zhrUiceDQhSftitQaQEic/zO/ljcoCQGYNJGPDOZS44OcPKzyJxYguNyurv/Mn9b+Y6j
+	 IblBE6Prg3GxlCOvxb4Fzsl+qQaR5aypnttS761oiaY7+iW2dAcZATkQC+flrggo4PWlf
+	 v6uMyZ4wBOQdjL2f0oyKXF19Lw3bTwGb7091zLvCooyd6Hr6T1jT4BoK5CdCXxybHbhv3
+	 /ScmauRn6TeStsnhAXrbXn4gUhswQH8pAY6duHUa3gKnGFFD4IEAB0vyRdczW/kt0SkS0
+	 Mi+HvK8MAu4YuGf74D7QzT569xWhSb22vnpejk79XKPUEE41Za0USbb8jfbdxeEcPgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wZPeDsPU;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv76+Ifk;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C05A606A691
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C05A606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FBC606A68B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FBC606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wZPeDsPU
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b471f641e1so21936311fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:25:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv76+Ifk
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so17693401fa.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:25:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797611143; x=1798215943; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797611149; x=1798215949; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YXLtC/oejyCZdMmMzGXmVJbbT00sgINHVoVH3pP+Psw=;
-        b=wZPeDsPUzI6L4PbyfXrS1MZkUcuW7dMGhhpDVIGnL6EsssWj2lACe0ddCMJS8vesyl
-         BbnsJkoqc1fKJv68WgYfd0dFkwfx2gKH9KvX01Ra7J7b+UzxkXAozwic1Bswz6ntnRhP
-         OJfmydpFaoJFAwjnolytoZ4i1Zp/7m9PkmEo/SnaQqTp+RYkEovMCdwNlMG57yBaYhuc
-         RwOkC39+Ctn7Fa7zfux3f4fYm2clmLV/dI6rjZH5gpFUgjpAUiHSFZgaxkyNsXOs+S47
-         SS+37D39FqJsB+hWus4UvVGzudUbnhGEKZEMD1nkqWBG3z9RNI5ytnLDvjs/REeiYNez
-         zNWw==
+        bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
+        b=wv76+Ifkk385fa4zFsq4SZfoqsTEbhMo55ttuJMUxIskLEljvNN1xeD5YAxtMPvFz6
+         qoNZm7w8VjakuR+6zmOVL5LhJMcFhP6Sikk1qSVBQnqUDRBqF2DVSHfv+/4r2/y65I9d
+         /jFk1Zrk6dQsLgd+Xarzzu46W6HqigVG3qZXDvtBmzEp6H86zYHEOdI1S6i2P5prG/YT
+         wdulhEDcCMzQoedYCZvmgnlP0CPCD8DrLyWeAgPiuBHQXPLHH2VLjiNL1MRwHMT6ClCW
+         pVtL8MqFJE4l5IwivsfNXUICOojV7rJ13KxGUP4VIY+CjYNtv1Ue8okpcc1uxyeceDz2
+         sWyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797611143; x=1798215943;
+        d=1e100.net; s=20260707; t=1797611149; x=1798215949;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YXLtC/oejyCZdMmMzGXmVJbbT00sgINHVoVH3pP+Psw=;
-        b=Ki7lsLRM3Mp+pi+H70pY2XA/LOmPf0EgXdhBBMYdogkkVZg+zYvFzmmGWq/xHCbHwc
-         KkjpVP+8G4C799kK1WnC4ydULye1Ng9V3mlxabotSJ9VjQ84vtSaz8N/VuoKDNCKqGlG
-         iYbyKPReJzJwaiRI7AH+b+9JBh58AbyIJlRFvZp1NgkAIJ8RwjB2UmVAV4jXFX9kDpZe
-         PSf7wxnSoYkuC73jUjCEHNKBY/Q1/jnV617APtFxRIinpMU2l7lRSgP6OQZMDbPEm38a
-         SFWMb3oKXULe5hUC2GBqF0wyawTBAGZg1LYzBgHG420EZ/0MDSh49VGM3KH8wFHo81i8
-         1PDg==
-X-Forwarded-Encrypted: i=1; AL+hErFuMqvG3C+cG1jUprMqmsUX71zwfg+OnhqthbHOWl3geoLyZGH4U5JXavWnFrxJxS9EADxxMHDMi36TEW8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYfF5OF3+685x6+LAasdc67EZxsZPCRFYYV9HMAtlgS2a3UDaj
-	p5edcOjzBL8kTi/cfpI6EvMF2wgrIZIVBipFSF9UgaxLCMrmTRIWiyUG
-X-Gm-Gg: AZFdTZe4/rwK9Lgcu4piHr6R0lFvPsazHkiegRXMKt1eFMyQOTqqc5n/P3GueTqw6uj
-	JNu0/tsnS0CBKOXY4dl2qIimhv46JQvyZxSxi10UoDLpLtbRN4FlkeoqUBJxfYm7mtte8kdqm9q
-	UFLV0HwSmvOQtQjsQD+NDaC25PKxg/ux4MEHPox/7pFuNocO19B+4DwMGEfYKIs4D+DPWk7XVlT
-	gvB05O+sp2M1usmF7qp15XB4c532eszvKEeNRLxarAoP3yrQN9d8Wc0zcbJlmqoPDdXPNxWfkps
-	uTESosD1ZKheI/qBEqceKbyndyavULosHAtkKOfUNvkAoDHViVJIDCf/jGxStmDZxrvlLPcRHk3
-	A11GehWei9uH8LNhQpdm0+iLfo5rxXAxCe60dsdFG5KVay8WKpAruzZF6ewnasPywYhcMkU8ONH
-	XsZpmrJCcjm+14PnvKueIuhudQCIN/X1sI0kmGQkrqO601orYjXYC9pQcd9gxOGRF0jP1DnajS5
-	VKmRGvVUjTs8bTy2Am5byl0gh/PkRqwAB0GyT7SzAkNUKVdlDgb5cp5H7aXu9/xYQKm65WAierL
-	URNNoYvkAxACHHbRd4+aCSKlx1mAN5cxXsmEwiTBDZXBGNBRdaPPeBDZZcq56lHrh2RC8tmwepg
-	NQi4MJnhJtAS54fvhw+iI3lDknW5iDsY=
-X-Received: by 2002:a2e:a802:0:b0:3b0:2508:20bc with SMTP id 38308e7fff4ca-3bba5cf3dfemr13281391fa.15.1797611142500;
-        Fri, 18 Dec 2026 08:25:42 -0800 (PST)
+        bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
+        b=rMWjbS3CnZcD183DAzoe+dn2RsYEPLD49nD6queYwlHV/ZsAi5sQqjaLvOVYUHDaEv
+         eCYKU7Dd2tGVN87r40zpU/z5c1PzEqzw0Eqwg4UXkNwCj2O3IAdnIolxAVSjG8Y8MdoG
+         6m+riQxSyE4aGN5yVLTrIGGWI7ecxbNbWG+WutvVDrUrSaa/RNXUCnt+kEIweunh41FF
+         pQNSfMGzKzV8VK3RAnYMGaV0wRp06CPDSe2o7ke59CxcJd7FgZjP7Mq6zsaLE/To9bGY
+         RE6wadFQ4xIodBr2uaSC4vVgFyG4xtsI4l7fGb+bD4J9qRErZnJfuFuvrpLhJojZziKB
+         TWnA==
+X-Forwarded-Encrypted: i=1; AL+hErEsNIrCbrob++ccPPMZ+jMNBdHDcgkKn39Csm/dG8o8aMcLdOUl5yiUF7oJBPWSebSK22bACQNb5BfBsOs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoeUZNPzRAaWOJhAaaCHy9/DADaXsFyMIRHpG/ur76F7aAf1U7
+	V8KgmGDBeIzqpd9fSY21gTUykF9OWOWy4OhJHiAAegEMnESy8/a9UPpi
+X-Gm-Gg: AZFdTZfYbcg1eEthPn1so6RW9y6yzX0kh3srHAM6tgKeKd0oaKielcXcgkQ2YEKApiY
+	IqifxWcTEltTf7TjUbd/EKo+3wp+ywJd84ScyWiskyRe8vfZzInoz1XsNZCVvMQqcEbFybWu0xd
+	yYR+DKZnxYGLLreLqvGbYNn3V7Gzt1e0mfKselPoZkpx8HY5M4oZGd1pz4/0txBjTDvwvT2kkah
+	kNWx+W37DqtAlbIJynEor6Qqzao7FU3fELd4NrkDeqZbGQAmrfb4cF+bZapGIk4cdCRsAG7ZTPP
+	ycg+iGdWa54e5CuFKJM0xHtneuZBZs4d6foll8s21rXU4Ztz0v4eWjLQylVLDRcg046AfF0o15F
+	IEv2dMV8nL3eUpHTf8G/FH76t2huMpDQrQS6laOQu/l5zOBRMDk7Ovw9G1ux2Y5TWpZrTPBgpU0
+	fhAdTtsBwTMjP3mcDe51B0jY2mJXGOmbVPAxDJHT6VqrYwVI3z+5TS9uKzCEqxC0q+SWRIfHsQ/
+	Kd4AvEvLaOFh4iT+5zi7wBO2jQ7k+3FZa/eSkOB3zSJq83kGRr72R7n5OlykEZTHgd4cZGSEfWh
+	GVJknkeEyrtNdYGL+xJmwpXvW8AXOeud6kGSrUopGF5tOqA5+dzgi8Q6/z+HQBsWOeZ+VpEJRoH
+	CiLevE3kibTAwXFkung027gdFbCDv/hk=
+X-Received: by 2002:a05:6512:65c4:10b0:5c5:4c68:1372 with SMTP id 2adb3069b0e04-5c55ac81ccfmr1223396e87.8.1797611149367;
+        Fri, 18 Dec 2026 08:25:49 -0800 (PST)
 Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.25.38
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.25.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:25:40 -0800 (PST)
+        Fri, 18 Dec 2026 08:25:47 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v12 04/13] drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
-Date: Fri, 18 Dec 2026 18:24:58 +0200
-Message-ID: <20261218162507.144870-5-clamor95@gmail.com>
+Subject: [PATCH v12 06/13] drm/tegra: dc: Add elements required by Tegra MIPI DBI
+Date: Fri, 18 Dec 2026 18:25:00 +0200
+Message-ID: <20261218162507.144870-7-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218162507.144870-1-clamor95@gmail.com>
 References: <20261218162507.144870-1-clamor95@gmail.com>
@@ -115,154 +115,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch from a generic platform driver to a dedicated MIPI DBI Type B
-driver.
+Add DC register definitions with additional fields in preparation for
+adding the 8-bit CPU interface (MIPI DBI). Perform some cleanups and
+alignments within the scope of this change.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/panel/Kconfig             |  2 +-
- drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 34 ++++++++++-------------
- 2 files changed, 16 insertions(+), 20 deletions(-)
+ drivers/gpu/drm/tegra/dc.h | 126 +++++++++++++++++++++++++++++++++----
+ 1 file changed, 115 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index a156341c86817..d040b0985df9d 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -588,8 +588,8 @@ config DRM_PANEL_LG_LG4573
- config DRM_PANEL_LG_LH400WV3
- 	tristate "LG LH400WV3 MIPI DBI Type B panel"
- 	depends on OF
-+	depends on DRM_MIPI_DBI_BUS
- 	depends on BACKLIGHT_CLASS_DEVICE
--	select DRM_MIPI_DBI
- 	select VIDEOMODE_HELPERS
- 	help
- 	  Say Y here if you want to enable support for the LG LH400WV3 MIPI
-diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-index 557bcb6f2ca70..6fe9654a7c3e8 100644
---- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-+++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-@@ -6,16 +6,14 @@
- #include <linux/gpio/consumer.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
--#include <linux/of_platform.h>
--#include <linux/platform_device.h>
--#include <linux/property.h>
-+#include <linux/of.h>
- #include <linux/regulator/consumer.h>
- 
- #include <video/mipi_display.h>
- 
- #include <drm/drm_mipi_dbi.h>
-+#include <drm/drm_mipi_dbi_bus.h>
- #include <drm/drm_modes.h>
--#include <drm/drm_of.h>
- #include <drm/drm_panel.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -25,7 +23,7 @@ static const struct regulator_bulk_data lg_lh400wv3_supplies[] = {
- 
- struct lg_lh400wv3 {
- 	struct drm_panel panel;
--	struct mipi_dbi *dbi;
-+	struct mipi_dbi_device *dbidev;
- 
- 	struct regulator_bulk_data *supplies;
- 	struct gpio_desc *reset_gpio;
-@@ -40,9 +38,10 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
- ({ \
- 	const u8 d[] = { seq }; \
- 	struct drm_panel *panel = &(priv)->panel; \
-+	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
- 	struct device *dev = panel->dev; \
- 	int ret; \
--	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
-+	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
- 	if (ret) \
- 		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
- 	ret; \
-@@ -54,10 +53,6 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
- 	struct device *dev = panel->dev;
- 	int ret;
- 
--	priv->dbi = dev_get_drvdata(dev->parent);
--	if (!priv->dbi)
--		return -ENODEV;
--
- 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
- 
- 	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh400wv3_supplies), priv->supplies);
-@@ -73,7 +68,7 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
- 	usleep_range(10000, 11000);
- 
- 	return 0;
--};
-+}
- 
- static int lg_lh400wv3_enable(struct drm_panel *panel)
- {
-@@ -129,7 +124,7 @@ static int lg_lh400wv3_disable(struct drm_panel *panel)
- 	usleep_range(10000, 11000);
- 
- 	return 0;
--};
-+}
- 
- static int lg_lh400wv3_unprepare(struct drm_panel *panel)
- {
-@@ -182,9 +177,9 @@ static const struct drm_panel_funcs lg_lh400wv3_panel_funcs = {
- 	.get_modes = lg_lh400wv3_get_modes,
- };
- 
--static int lg_lh400wv3_probe(struct platform_device *pdev)
-+static int lg_lh400wv3_probe(struct mipi_dbi_device *dbidev)
- {
--	struct device *dev = &pdev->dev;
-+	struct device *dev = &dbidev->dev;
- 	struct lg_lh400wv3 *priv;
- 	int ret;
- 
-@@ -203,6 +198,9 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
- 				     "Failed to get reset gpio\n");
- 
-+	priv->dbidev = dbidev;
-+	mipi_dbi_set_drvdata(dbidev, priv);
+diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
+index 0cb0515968b35..d22d96f316644 100644
+--- a/drivers/gpu/drm/tegra/dc.h
++++ b/drivers/gpu/drm/tegra/dc.h
+@@ -272,14 +272,82 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
+ #define  DC_COM_CRC_CONTROL_WAIT (1 << 1)
+ #define  DC_COM_CRC_CONTROL_ENABLE (1 << 0)
+ #define DC_COM_CRC_CHECKSUM			0x301
+-#define DC_COM_PIN_OUTPUT_ENABLE(x) (0x302 + (x))
+-#define DC_COM_PIN_OUTPUT_POLARITY(x) (0x306 + (x))
+-#define LVS_OUTPUT_POLARITY_LOW (1 << 28)
+-#define LHS_OUTPUT_POLARITY_LOW (1 << 30)
+-#define DC_COM_PIN_OUTPUT_DATA(x) (0x30a + (x))
+-#define DC_COM_PIN_INPUT_ENABLE(x) (0x30e + (x))
+-#define DC_COM_PIN_INPUT_DATA(x) (0x312 + (x))
+-#define DC_COM_PIN_OUTPUT_SELECT(x) (0x314 + (x))
 +
- 	ret = drm_panel_of_backlight(&priv->panel);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-@@ -211,9 +209,7 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add panel\n");
++#define DC_COM_PIN_OUTPUT_ENABLE(x)		(0x302 + (x))
++#define DC_COM_PIN_OUTPUT_POLARITY(x)		(0x306 + (x))
++#define LVS_OUTPUT_POLARITY_LOW			BIT(28)
++#define LHS_OUTPUT_POLARITY_LOW			BIT(30)
++#define DC_COM_PIN_OUTPUT_DATA(x)		(0x30a + (x))
++#define DC_COM_PIN_INPUT_ENABLE(x)		(0x30e + (x))
++#define PIN_REGISTER_INDEX(pin)			((pin) / 16)
++#define PIN_SHIFT(pin)				(((pin) % 16) * 2)
++#define PIN_VALUE_BIT(pin)			BIT(PIN_SHIFT(pin))
++/* Pin unmask is 1 bit above position of the pin in the OUTPUT_DATA register */
++#define PIN_UNMASK_BIT(pin)			BIT(PIN_SHIFT(pin) + 1)
++
++#define DC_COM_PIN_INPUT_DATA(x)		(0x312 + (x))
++
++/*
++ * DC_COM_PIN_OUTPUT_SELECT(x) is a set of 7 registers that allow selecting
++ * one of 8 functions for each pin using 3 bits. Clearing all bits sets
++ * the pin to its primary function, while setting them to 1 configures it
++ * as a GPIO output. Other functions are unique to each pin. For details,
++ * check "23.7.17 DC_COM_PIN_OUTPUT_SELECT0_0" in the Tegra30 TRM.
++ */
++#define DC_COM_PIN_OUTPUT_SELECT(x)		(0x314 + (x))
++#define PIN_OUTPUT_SELECT_MASK(x)		(0x7 << (x))
++#define PIN_OUTPUT_SELECT_PRIM(x)		(0 << (x))
++#define PIN_OUTPUT_SELECT_OUT(x)		(1 << (x))
++#define PIN_OUTPUT_SELECT_F2(x)			(2 << (x))
++#define PIN_OUTPUT_SELECT_F3(x)			(3 << (x))
++#define PIN_OUTPUT_SELECT_F4(x)			(4 << (x))
++#define PIN_OUTPUT_SELECT_F5(x)			(5 << (x))
++#define PIN_OUTPUT_SELECT_F6(x)			(6 << (x))
++#define PIN_OUTPUT_SELECT_F7(x)			(7 << (x))
++
++#define PIN_SELECT_REGISTER_INDEX(pin)		((pin) / 8)
++#define PIN_SELECT_SHIFT(pin)			(((pin) % 8) * 4)
++
++#define PIN_LD0					0
++#define PIN_LD1					1
++#define PIN_LD2					2
++#define PIN_LD3					3
++#define PIN_LD4					4
++#define PIN_LD5					5
++#define PIN_LD6					6
++#define PIN_LD7					7
++#define PIN_LD8					8
++#define PIN_LD9					9
++#define PIN_LD10				10
++#define PIN_LD11				11
++#define PIN_LD12				12
++#define PIN_LD13				13
++#define PIN_LD14				14
++#define PIN_LD15				15
++#define PIN_LD16				16
++#define PIN_LD17				17
++#define PIN_LPW0				24
++#define PIN_LPW1				25
++#define PIN_LPW2				26
++#define PIN_LSC0				28
++#define PIN_LSC1				29
++#define PIN_LVS					30
++#define PIN_LHS					31
++#define PIN_LHP0				32
++#define PIN_LHP1				33
++#define PIN_LHP2				34
++#define PIN_LVP0				36
++#define PIN_LVP1				37
++#define PIN_LM0					40
++#define PIN_LM1					41
++#define PIN_LDI					42
++#define PIN_LPP					43
++#define PIN_LSCK				48
++#define PIN_LSDA				49
++#define PIN_LCSN				50
++#define PIN_LDC					51
++#define PIN_LSPI				52
++#define PIN_LSDI				53
  
--	platform_set_drvdata(pdev, priv);
--
--	return 0;
-+	return devm_mipi_dbi_attach(dev, dbidev);
- }
+ #define DC_COM_PIN_MISC_CONTROL			0x31b
+ #define DC_COM_PIN_PM0_CONTROL			0x31c
+@@ -303,9 +371,15 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
+ #define  UNDERFLOW_REPORT_ENABLE (1 << 0)
  
- static const struct of_device_id lg_lh400wv3_of_match[] = {
-@@ -222,14 +218,14 @@ static const struct of_device_id lg_lh400wv3_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, lg_lh400wv3_of_match);
+ #define DC_DISP_DISP_SIGNAL_OPTIONS0		0x400
+-#define H_PULSE0_ENABLE (1 <<  8)
+-#define H_PULSE1_ENABLE (1 << 10)
+-#define H_PULSE2_ENABLE (1 << 12)
++#define H_PULSE0_ENABLE				BIT(8)
++#define H_PULSE1_ENABLE				BIT(10)
++#define H_PULSE2_ENABLE				BIT(12)
++#define V_PULSE0_ENABLE				BIT(16)
++#define V_PULSE1_ENABLE				BIT(18)
++#define V_PULSE2_ENABLE				BIT(19)
++#define V_PULSE3_ENABLE				BIT(20)
++#define M0_ENABLE				BIT(24)
++#define M1_ENABLE				BIT(26)
  
--static struct platform_driver lg_lh400wv3_driver = {
-+static struct mipi_dbi_driver lg_lh400wv3_driver = {
- 	.driver = {
- 		.name = "panel-lg-lh400wv3",
- 		.of_match_table = lg_lh400wv3_of_match,
- 	},
- 	.probe = lg_lh400wv3_probe,
- };
--module_platform_driver(lg_lh400wv3_driver);
-+module_mipi_dbi_driver(lg_lh400wv3_driver);
+ #define DC_DISP_DISP_SIGNAL_OPTIONS1		0x401
  
- MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
- MODULE_DESCRIPTION("LG LH400WV3-SD04 MIPI DBI Type B panel driver");
+@@ -456,6 +530,22 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
+ #define DC_DISP_SHIFT_CLOCK_OPTIONS		0x431
+ #define  SC1_H_QUALIFIER_NONE	(1 << 16)
+ #define  SC0_H_QUALIFIER_NONE	(1 <<  0)
++#define  SC0_H_QUALIFIER(x)			(((x) & 0x7) <<  0)
++#define  SC1_H_QUALIFIER(x)			(((x) & 0x7) << 16)
++#define  SC_H_QUALIFIER_DISABLE			0
++#define  SC_H_QUALIFIER_NONE			1
++#define  SC_H_QUALIFIER_HACTIVE			2
++#define  SC_H_QUALIFIER_EXT_HACTIVE		3
++#define  SC_H_QUALIFIER_HPULSE			4
++#define  SC_H_QUALIFIER_EXT_HPULSE		5
++#define  SC0_V_QUALIFIER(x)			(((x) & 0x7) <<  3)
++#define  SC1_V_QUALIFIER(x)			(((x) & 0x7) <<  19)
++#define  SC_V_QUALIFIER_NONE			0
++#define  SC_V_QUALIFIER_RSVD			1
++#define  SC_V_QUALIFIER_VACTIVE			2
++#define  SC_V_QUALIFIER_EXT_VACTIVE		3
++#define  SC_V_QUALIFIER_VPULSE			4
++#define  SC_V_QUALIFIER_EXT_VPULSE		5
+ 
+ #define DC_DISP_DATA_ENABLE_OPTIONS		0x432
+ #define DE_SELECT_ACTIVE_BLANK  (0 << 0)
+@@ -493,6 +583,20 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
+ #define DC_DISP_CURSOR_POSITION_NS		0x441
+ 
+ #define DC_DISP_INIT_SEQ_CONTROL		0x442
++#define SEND_INIT_SEQUENCE			BIT(0)
++#define INIT_SEQUENCE_MODE_SPI			BIT(1)
++#define INIT_SEQUENCE_MODE_PLCD			0
++#define INIT_SEQ_DC_SIGNAL_SHIFT		4
++#define INIT_SEQ_DC_SIGNAL_MASK			(0x7 << INIT_SEQ_DC_SIGNAL_SHIFT)
++#define NO_DC_SIGNAL				0
++#define DC_SIGNAL_VSYNC				1
++#define DC_SIGNAL_VPULSE0			2
++#define DC_SIGNAL_VPULSE1			3
++#define DC_SIGNAL_VPULSE2			4
++#define DC_SIGNAL_VPULSE3			5
++#define INIT_SEQ_DC_CONTROL_SHIFT		7
++#define FRAME_INIT_SEQ_CYCLES_SHIFT		8
++
+ #define DC_DISP_SPI_INIT_SEQ_DATA_A		0x443
+ #define DC_DISP_SPI_INIT_SEQ_DATA_B		0x444
+ #define DC_DISP_SPI_INIT_SEQ_DATA_C		0x445
 -- 
 2.53.0
 
