@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618747;
-	b=TEU0rYP5bsWFRGHH7m8lwN0sP+iuqONeaYTmoNmVQ3delBnYJlmR6FDvYve5spUqaUH3
-	 yQvdW/dqSFw2iaUESiKtwM0GzpOfF9w0Ueh6yzrTspmIaoSM3Iye6chDWvSL5QOmMdR7E
-	 9Uopa5brTDTB5LLUEV/tOmvCsPMy+bWvakpgI7BzIhxKrcZlOvL8UyAaDlPmKwNnwbRfq
-	 YaZAscFV62286DBQFUtpS6nHmeQhQ1wEpV2le9J/ycqbm7BQHZvwiD+UaO+9+aG2iwzal
-	 yuPNqi1S7HpPsOJB5Ny4prkmguKo3DPSnHPRctkKBMi7B35nIwCiCp+nWxjYu4hQzvw==
+	t=1797618751;
+	b=VUfLmViu2gnUKlpCwr0foW/qcf1p5nnlKjBcTNuAZbhRQchL0hKByDUx/wPMULlp2gJC
+	 1/76jtN9L/rMLeq2i9LoPZwHYmgXrJGDXwSQXXOhIqQm51r3z5MXK3tx/z4AlhBFNhiKq
+	 7GEUOdZKek6yeIig7dqpU4qKLvbwiPpef5xu6Mm4A3XUQwKXZh2Mxuh1mzA+byMysd2wW
+	 jwACe4cWNQbvb2A7bG88MqY02rWy9C9VbFa38R3EG7Hs+NXGfZKUmUvekfsOHihWkDfa4
+	 req2UjmUkXBQjQljSGKB46IJ54A6tI2nW5o0W844g3W1ZtNVKaiznVSTOs8XEen4q6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618747;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
-	b=kqC0wWqz0+tq+NMEVPNqTEvmF3smBj7rlflF2Xma7Gz/EHBYoNG+Q8k4Beat1nve2sdY
-	 KR94zWk0U6EK/r2oqAXI2DSrn4I9GQdAo9JXwSLfjDAKxDCKGpN8L6qF/g5SDVMSBCb7X
-	 FbZb6mTaqIa5yYPTzsGTlUI/lxagAM4+k0KNrROLqxFsJx5ckgZo5g+wZ/wDnrAltnz8Q
-	 SAAt8imzH3x3SYrsJjhjCBqpNNusjEfIOPrzFgMVBMca1OWoVB8DRT3ZjW7efQCyp4FFr
-	 QYYOFJDf7UQbOoUYoEAqg3PCBTv6B2uRztPvo1He1LGprpBFS/BVG8NQQ6fKUhPaYIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618751;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=awP4NU4KM9PepkfPXF3uuRaOj22pYaErWcsGQ28WKb4=;
+	b=VHWySrXOeJDKLf/MtpE6Pf0LLzIRiuhFmqGLaoK/SlzZmT4jDnNA2R7uLaB4NZWxS5td
+	 izX/iQ++nfRRscPJEf5Y/DWnmnrL060EbJs7ZyX4L7A5CTpNZd7wMK6vfK4U10qOUZkFu
+	 2fl1lYD6DWppICdEPwvYsjNFnGSr3FMKgD6v/7WjlNO4JTEWY7bO6arQ7DHhqk7KjwaQQ
+	 L+4B61DdZZLbZfChOvkjvF3BwoKlQpw25nI8/FZcg8tPkbm+Pj2kl69RM9Wknfl+MXXjV
+	 SLZZWDsdxEvdXIHD0lqW2mEu6xNnf2DzIr4Xe7dwzHh96/U+WgYqrJGclLU5euZpJvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOex4twB;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F945606A338;
-	Fri, 18 Dec 2026 18:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C5606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:32:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799C5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762F61F000DB;
-	Fri, 18 Dec 2026 18:32:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618746;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=n+4f1ovOKIQu1x0/h3sB/LWFIU7Gp8I1NbLZu2LLuH7UAzP4VDL6kyKdy+T1WMRoI
-	 9TK3rFC8uYR9jPYNUQZJyJ1i76JuNsF+V59dvbP8ZObHRFdhTixpPdf3iBYlEaQYjN
-	 tu84UIiusGeM5Gcp9H/PY22/n/dqnV5pqlu/JGsCySu6f/pGxHTAAoYznrv8ELsp1k
-	 /RB4tCctosyoVUWjvVie53oZkoR74NHQvF/SgW3BA0NLoFNSnbXSrLfy9yibBaOCUQ
-	 C/Np4wZeFW2dC7Y/+i6JWsfhogfBlYkYNRzb5GyrX8CzBhy4sFo7kFlIkr9OfRg/8O
-	 0nnPruSVXXZnA==
-Date: Fri, 18 Dec 2026 18:32:18 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Pan Chuang <panchuang@vivo.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: opt4060: init completion before IRQ
- request
-Message-ID: <20261218183218.7eb355be@jic23-hlaptop>
-In-Reply-To: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-References: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JOex4twB
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5C2661A1B3C;
+	Fri, 18 Dec 2026 18:32:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2F4936044E;
+	Fri, 18 Dec 2026 18:32:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A32A103C1455;
+	Fri, 18 Dec 2026 19:32:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797618747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=awP4NU4KM9PepkfPXF3uuRaOj22pYaErWcsGQ28WKb4=;
+	b=JOex4twBo/tnmGytxIFVh2TECHBhIglq2G7yX/l/dWX2qy6KZmiCGBx+u2SOoV6zc5iuSY
+	rTM6LSmFXPmoZnoABtI6dOTAX7+ZtPVRDyPtHJeJeHQSQ1DGbmqHUZEmPuNnzzbnNk4I/5
+	r4PDyxSrb0aijiB8VaZ4vemR9u84mlQXTzzTO8oFWGONw7nTo9u7ReNTT3wfsn2KsmYakI
+	pfuPiRilaYa+AU3LM+dBGdIMonQnayQS02iOeD7VnLEH+Bbk62YCV9GHpuzGkVFRd4sMYF
+	LlrFnXyRLi5uFrJVbUxzZqvDqNtouX6rw54JJ0IMLdva507X/bhPk5sbZMLxpw==
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Date: Fri, 18 Dec 2026 19:28:23 +0100
+Subject: [PATCH v8 34/42] drm/vkms: Introduce configfs for connector
+ supported colorspace
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,62 +64,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-34-009c1c59b71a@bootlin.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com, 
+ Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>, 
+ Lucas De Marchi <demarchi@kernel.org>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com, 
+ victoria@system76.com, thomas.petazzoni@bootlin.com, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, markyacoub@google.com, 
+ Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3737;
+ i=louis.chauvet@bootlin.com; h=from:subject:message-id;
+ bh=kbENDR1u/i9IlPOix0iZndAzMbKyq6Xv4MhMCegIaNw=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs62akRn/FVg9OSp/3WwGeMsHWChMh45W58o
+ 7N6AdFswUWJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7OhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOL/QQ//YKCLC0cv65uW9IOWKp2hyuizGHQ4JYI
+ ODmJ0ibYfmywQqutqAxDvXu6evRxipUfXuLb0TfLSHCgR7CRm3ApI5EcT/Sp60ejHNtkRiDjO+v
+ gsTYq9Cw7cHtF/By0Xo7kHMbzwYw1t8EXTlF/laO3MRkfANGCisHy8NEgppKxG8f2Qbe/lJ5GDb
+ gc3IS5/I5EAOYp5tvAbCGskmL1uv5FGZpPR6yzGCjxQQNQwQbT5KaLzUGsIBgKL/lYorua/iTUi
+ F+rCVeJWVh7CF/n81yHyKAg/yuQImufd31zHsoeyRZM68jIWP5KoaEOUL/i2ih840NlfjywfdRv
+ bhVJ34RNplLhtae234uRn4GpCEOCFtcJnO3OGli9oEqOsv9httAk/zap18NgD8Awm9+tNlAXQj8
+ Zn3udNreiQ1kMZ4bJAazAKG3Xm5NSae3nCbCjylyt7/VwPV5vIsh32jmLzFcR0gunuklI1uLtcS
+ KE93KQGVdlCGRuTC5Q7ofK9lrwqF5VyGyu1i+MI6okV3nFoX4/Ggoh/XaiaA21T4m9fhp4K3cqr
+ kyPaCUmkWrE/VhYmpe59bWhRNcwjjHJA8rwjWTrW3+iFMyq/yfQN4jZEt+MADLr9YYJc4l9wX+j
+ 275MreyE0ZsrI2ktD7Vd6oI64XxXRLVWK6Ww8Y7fhqHZdeI9JEaw=
+X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
+ fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 13 Dec 2026 16:21:40 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+Add the attribute supported_colorspaces to configure the supported
+colorspace of a connector. It will allows emulating some HDR features of
+displays. This feature is only supported for HDMI, DP and eDP connectors.
 
-> The threaded handler can run before devm_request_threaded_irq() returns
-> and complete() an uninitialized completion.  Initialize it before
-> requesting the IRQ.
-> 
-> Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
-> Cc: stable@vger.kernel.org
+Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+---
+ Documentation/ABI/testing/configfs-vkms | 14 ++++++++++++++
+ Documentation/gpu/vkms.rst              |  7 ++++++-
+ drivers/gpu/drm/vkms/vkms_configfs.c    | 15 +++++++++++++++
+ 3 files changed, 35 insertions(+), 1 deletion(-)
 
-Have you checked if the driver setting initial register values is sufficient
-to ensure that no interrupt should occur after the request?  I.e. is there
-a path to this other than spurious noise on the interrupt wire or badly
-behaved interrupt controller.
+diff --git a/Documentation/ABI/testing/configfs-vkms b/Documentation/ABI/testing/configfs-vkms
+index 4974f3851090..672fe57effba 100644
+--- a/Documentation/ABI/testing/configfs-vkms
++++ b/Documentation/ABI/testing/configfs-vkms
+@@ -48,6 +48,20 @@ Description:
+ 	USB. Writing fails with -EBUSY if the device is enabled and the
+ 	connector is enabled.
+ 
++What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/supported_colorspaces
++Date:		Nov 2025
++Contact:	dri-devel@lists.freedesktop.org
++Description:
++	Read-only supported colorspaces of the connector, derived
++	from the connector type: the full HDMI colorspace range
++	(DRM_MODE_HDMI_COLORSPACES) for HDMI-A and HDMI-B, the
++	full DisplayPort range (DRM_MODE_DP_COLORSPACES) for
++	DisplayPort and eDP, and 0 for all other types. Value is
++	a decimal number, where bit 0 = NO_DATA,
++	bit 1 = SMPTE_170M_YCC, etc. This attribute is read-only:
++	writing fails with -EACCES. See enum drm_colorspace for
++	the full list.
++
+ What:		/sys/kernel/config/vkms/<device>/connectors/<connector>/possible_encoders
+ Date:		Nov 2025
+ Contact:	dri-devel@lists.freedesktop.org
+diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
+index f2622b3fd8af..11058b6e6250 100644
+--- a/Documentation/gpu/vkms.rst
++++ b/Documentation/gpu/vkms.rst
+@@ -137,11 +137,16 @@ Last but not least, create one or more connectors::
+ 
+   sudo mkdir /config/vkms/my-vkms/connectors/connector0
+ 
+-Connectors have 2 configurable attribute:
++Connectors have 3 configurable attribute:
+ 
+ - status: Connection status: 1 connected, 2 disconnected, 3 unknown (same values
+   as those exposed by the "status" property of a connector)
+ - type: Type of connector. Same values as exposed by the "type" field in drm_connector.
++- supported_colorspaces: Supported colorspaces values for HDMI, DP and eDP connectors.
++  If supported_colorspaces is not 0, the HDR_OUTPUT_METADATA will also be created.
++  Value is a bitfield, 0x1 = NO_DATA, 0x2 = SMPTE_170M_YCC... see enum drm_colorspace
++  for full list.
++
+ 
+ To finish the configuration, link the different pipeline items::
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_configfs.c b/drivers/gpu/drm/vkms/vkms_configfs.c
+index 26dbb9301b1f..5b1409665692 100644
+--- a/drivers/gpu/drm/vkms/vkms_configfs.c
++++ b/drivers/gpu/drm/vkms/vkms_configfs.c
+@@ -1153,12 +1153,27 @@ static ssize_t connector_type_store(struct config_item *item,
+ 	return count;
+ }
+ 
++static ssize_t connector_supported_colorspaces_show(struct config_item *item, char *page)
++{
++	struct vkms_configfs_connector *connector;
++	int colorspaces;
++
++	connector = connector_item_to_vkms_configfs_connector(item);
++
++	scoped_guard(mutex, &connector->dev->config->lock)
++	colorspaces = vkms_config_connector_get_supported_colorspaces(connector->config);
++
++	return sprintf(page, "%u\n", colorspaces);
++}
++
+ CONFIGFS_ATTR(connector_, status);
+ CONFIGFS_ATTR(connector_, type);
++CONFIGFS_ATTR_RO(connector_, supported_colorspaces);
+ 
+ static struct configfs_attribute *connector_item_attrs[] = {
+ 	&connector_attr_status,
+ 	&connector_attr_type,
++	&connector_attr_supported_colorspaces,
+ 	NULL,
+ };
+ 
 
-If not, I'm fine with this change as a reasonable improvement in ordering
-/ hardening of the driver, but not as a fix that would need backporting
-to stable etc.
-
-Jonathan
-
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Initialize the completion before requesting the threaded IRQ.
-> ---
->  drivers/iio/light/opt4060.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-> index 8253a6a8bee4..09cc95c0349c 100644
-> --- a/drivers/iio/light/opt4060.c
-> +++ b/drivers/iio/light/opt4060.c
-> @@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger(struct opt4060_chip *chip, struct iio_dev *idev
->  	if (!name)
->  		return -ENOMEM;
->  
-> +	init_completion(&chip->completion);
-> +
->  	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
->  					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
->  					name, idev);
->  	if (ret)
->  		return ret;
->  
-> -	init_completion(&chip->completion);
-> -
->  	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
->  	if (ret)
->  		return ret;
-> 
-> ---
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-> change-id: 20261212-b190-v2-14d1125df270
-> 
-> Best regards,
+-- 
+2.56.0
 
