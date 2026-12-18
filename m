@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797619054;
-	b=bsGZPtsBew1liMIOb+7sGeBss2/CBXrlXWp/ntReUZK3oUUGdqRZHoSjO3RKW/dSByU8
-	 z2HaTCGLUdHmg2Zlz/kttFgd9/M/6o19LnGtjUH7mG7KYFhvrpYg/+3Jtcy8rc/6xJfIK
-	 MSWILLA1GOLEP5I0RT5/uU87KqMLdHpvFFKzq1vurpXe4H67CrelOq7gT1/yFQkTa+w5V
-	 Gl34mJheZ5PkzpoonhZa6cRrW5k84wZhfrRtNZdUlcTYxYaW2Sw72KiaaoBwaTcO5VBHZ
-	 q+OKVpll5jqKgdUdTM685l1U0kTplvnrZ8oFs2emmglEKqAYW+gsx6sgayTygjyfwiQ==
+	t=1797619055;
+	b=mpOzgAJirPwxh9PCyW4bBAx9vltCKSF0qeIfuMvu5QKAK79BqgPiLoSLKGmCxINoRsoD
+	 pcyD1whNtj6kkxcOU6MgBXsHzIvTT517WyPRHwoNLVoI6yiJVi+83Ob+tAW9cmCjMFsmb
+	 LSPH5m46bdKtt0TRTfPBZzNwc5+roM1nKqa8KZLh73OWxiMcP1yowSm590q4DlOaiVcfi
+	 Lx/s5g26M2rZGMvaHMUArJ/yHGEHzU+aXcUoE/pi0535g08AIEas7k8sGfjS+62wssb6b
+	 BcYw6s5NwdylhyDDckxgwyGFS2goHn5CYFMBVJ7XqNaa//Ms4QmEGehUr+1tldkIG6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619055;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
-	b=SNwUh8/2d2PtS+6WQSVEeb3IRFQYloj2/NiqzTLRzC3rv44APWSOl3sobbnv0QQokVeb
-	 jSad4oFI4ZE9nrrmVFR05mfGHpJp7d6+riPxoNY2vA/4FxkFOEOR1SF+bpB8dd10zUPY5
-	 q77Nca2VYnZ94mFA9ybw2koOFp/KleP6cIWZu21ePIBEc8LKyukSM/9vd9euBKp2fCwJA
-	 PGpiv0InCPBAT+iN27QolU/rBJSWTxyAaeLGvZ8kalm1PM9axTWEK2aBMD789MTdFMm+o
-	 9YVLSxfYuVgDh4yjHIHj7wNBIiPE1YJbotnl3Vc2rHtPzjzLtXl90n9TbennQ2gMwQw==
+	bh=XVPNkQN0KIxrtaT1pez7L4HYk7ojaLHCrnP0dmovWsM=;
+	b=L8kSlQtUGrRdEjN7J60G/8/BcBhrUR42mGU3klRaIPKjKp9a46NBXNPfUkqMC5w8a0RR
+	 vGuevM9c+YnS5D8AONzzwGMoOQ6zC29SsZh4xv6zRk4qESpdaym8LoYT92YkXqJXztwkC
+	 iyl/8DAlUw8fJTEFxMFLQBhJ8bsYKPVkCl5GPH9Qp8CV74JvJU2BU4B+XCXhtbwnUTw0h
+	 x4AU8V7dzbBWsUP/GZds/umDxGqyMQEGpZgs4OkoXfb1bBb2IDqaUQnoM3nbdrF3nFmFb
+	 Z9IhJ3NTONNdJQuBm7r17W74Jfeal72oQpQZ/Yjgss72mtp8flUYLJbAPXoI8uYwrAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJh8paJh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gg1dx0v4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC06A606A332;
-	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CC5606A681;
+	Fri, 18 Dec 2026 18:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJh8paJh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gg1dx0v4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797619054;
-	b=sDbK3vnEK5wkLEvjwMqFS6nLnCtkEvBDvwYoTLNt7dgU4CttNSrlvr7cAtNsRGOBrjCx
-	 uCrq8EBAKDwxPLTbKGdwPqqXyxwpFsomYHadD197sc6TIfjphNVYZK0zI7BdtSFfqtbkX
-	 T5YIdF3n7pA9Ot9C0Mzg/1qSrRqQdhg+Ou4mtfVJQkagshRJiCO63pZqHuTlmLbiLsSPK
-	 tklcXzXPHqYMn+UX/Jcl4zPL5NkruX0lnHhsjwxj73CF21+y8AAW7uXekf2dJbeFrzXsC
-	 ougsbor6bWCH9yeTC2kU35IPL4XeN7atZtfurKPMkW9XYSf5r7oNB+Y6w1/E+jsV48A==
+	t=1797619055;
+	b=0JFlqsvCmzt+xgrwOgmvp8JvOlHbAtS9wOQQat8fyKaTXGGRN1phRxz1Ml9zgoXNawF7
+	 kn/BZ6OkKWThXv6B3pMNM92uBbQMpF8RttyzVgSJgcftvat360kB3XaJ08MQHhsfsEV+C
+	 8AphqFOtK6iRuOYpZEWnl8T8VPGBy+YFcdG9awpaiFmHz2JqDppJ4r3NgX1FCHguSDurZ
+	 49Fj7TyujW6qPZDber0XAdP7VoHL3JzN3oawiahMugPgtn2w+iMA5fjkELlHiT6n2loum
+	 nQVxYWo9VgzLuy8DXS0EOtpxrZCe1yZCmQ5HCzHSo6bJnc5zsb7rp+nPYC1kv0JLmcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797619054;
+	c=relaxed/relaxed; t=1797619055;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
-	b=SvvhImgOCs9Rf2LZw1cjiBYqYVpR+8Q2AD1k1jm4k08rRDRT96sFh4kl/k82XBr/p/gt
-	 VUEtJBgyytt9I9v00GRchhZ4kDVbqIEub+ZspBxb4gmOGhOj+e4/UHt9fVv7Mya1SLurs
-	 JtRE9ZxmRuAH2gc6X0lb6Y0VMtCzxzOIZeHSe1HAuxvo20cCNH2naROmagMo27qpZpET3
-	 MUqLbojsE6vSIxo0aBWhbo7BlcSqyJifl+BBgA9IF+3ApdRsOVlKXguxfMwEIMgAE7Wzq
-	 RBdqboeKB7kAgX8R2vDBip3Mxfe6JJ0QZjqHNV/oU/9LazT79dl/wDrcYdec2UqzsoQ==
+	bh=XVPNkQN0KIxrtaT1pez7L4HYk7ojaLHCrnP0dmovWsM=;
+	b=hEXut1FvsAD58luf6dDN0eGz5fiVZpzE3Ni23cn2026yl7c6BwXUEchQDmWHmPj6fa1P
+	 BGrKyIgMgeN+okDXmLXOzr+h+mv7lNgcBAN4d+V5JwElJdDiJzXSGrH8u/rfKxLiZZKvp
+	 sVfWb6PekYclut6mVLbj7/M/QhpEBbm+2neeTZbnXSCdJk0dU1P1OLH1G4RbTTnaSEK8U
+	 4t2nNHVoHRAyPuCq0kJqiW74eJIX1zQPcMs0JfcUXhT6d7c9lSxkZdDhqqF4NvDaa9G2A
+	 WLA38YasHjuKkBjMoUa4OJ0nCFIPPqwgS98rJBY2jhjyz/C2PmIscwzMaIVTa/65qag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2F7A01F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id C17B01F000DD;
 	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619054;
-	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
+	s=k20260515; t=1797619055;
+	bh=XVPNkQN0KIxrtaT1pez7L4HYk7ojaLHCrnP0dmovWsM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MJh8paJhPtrcNzlfYoCTGEPeFqkYh6c0RDSOiiJNDW7h4mnXcUYuywKWBgjCQuAMP
-	 H1Ykb8Xddp8ZWOAj9sM5bVLN/XlTgQNNXMknvWh0h16looWm3cysXyrGXZHdgxnoRD
-	 fERviLQaN0vLZGRY9VH9aA9cGIpjwXhKelYSjLCRQpw5dQcprMgtlcbA6aANkPWZRr
-	 KDjNLLO+w6m5p2sDEKJUEdq1OS/ZnFboiXN9R6odyLa4QPmy0iIdIz3LyOSYrT5TjC
-	 YSyPkeoy28wCGDyMUZuGFiFAMXzDGtqIibNg/06QaFmrd4vFlD6bdDSGrH3YTuznCA
-	 9ei5FFKXe2R9Q==
+	b=Gg1dx0v4q9MZCezs5vZ2leacvbVan7wqLbnkagEoHAHNBOeEP74O6H1XC/Zqe3lns
+	 IQ1kvNkbsm4VPHVV05v+F1CvAODLY44qQQIPHOq7enXKbh6g4kW8RXlzZqRjXiF9QE
+	 IfhqLoLLU1j5q5G085nhdE3tv3cXtxXdsEBMf0hYNdZgMZ//Rz9Zb3kDZ7fwbgXBS7
+	 IHM+/fcaUMOOYdlqSvIx5lmnWV1AYuFfP8JV9m4IfgPf6QFlKzfolrPilTRB1C9L4s
+	 WlPuopNLjjcGRINvfC4xqY01DlDdpq5RY8m/GIvWhEtVNuGyinCDa7eZUmdySx94vC
+	 ZOtYJGWRQsbNA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8FFB5545A;
-	Fri, 18 Dec 2026 18:37:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4D7D05546C;
+	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
 From: Roland Dreier via B4 Relay <devnull+rolanddreier.rivian.com@kernel.org>
-Date: Fri, 18 Dec 2026 18:37:18 +0000
-Subject: [PATCH v3 1/3] dmaengine: dw-axi-dmac: Bound the cyclic LLP search
- to the descriptor
+Date: Fri, 18 Dec 2026 18:37:20 +0000
+Subject: [PATCH v3 3/3] dmaengine: dw-axi-dmac: Decode errors in the
+ transfer failure log
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-dw-axi-fixes-v3-1-0ef4bc58e0d7@rivian.com>
+Message-Id: <20261218-dw-axi-fixes-v3-3-0ef4bc58e0d7@rivian.com>
 References: <20261218-dw-axi-fixes-v3-0-0ef4bc58e0d7@rivian.com>
 In-Reply-To: <20261218-dw-axi-fixes-v3-0-0ef4bc58e0d7@rivian.com>
 To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
@@ -92,11 +92,11 @@ To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
 Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Roland Dreier <rolanddreier@rivian.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619052; l=1845;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619052; l=3909;
  i=rolanddreier@rivian.com; s=20260814; h=from:subject:message-id;
- bh=NtjfFbSUX+DoSB3axH5nL1MVrornCsmst/gagTRUSm8=;
- b=mzyaCPgNnQKJ4sKin61RwZTIRx9bngmAZyPpFq5fLRgV5OPOKIsE7/ASAqaLk1WIygYzawoKe
- +DMpjFMqAAMBbuhIMcieIa/LHYArtQBYlJ0xuE/ToctwyIrKULQJ15l
+ bh=5YhgdDR1Plr1FQ0qvFnpKTnpdAJdvJeKVsglWmxk8E4=;
+ b=d9nHKRYVjSNd/D0EfTUWSyuEKjTALlFMQQR2Fvwzw4g9EF61foG924ndpGVJI71bg3Y956NXe
+ io/iiGX9qGvAMGZDwjbAhHSgPgMJZBjLSzoD7fT7F7ljnG6G3+AO2zB
 X-Developer-Key: i=rolanddreier@rivian.com; a=ed25519;
  pk=C7SBXsDIlarq7BpINqyDL67XV/AGNqNt09NCCpFcExk=
 X-Endpoint-Received: by B4 Relay for rolanddreier@rivian.com/20260814 with
@@ -107,45 +107,95 @@ Content-Transfer-Encoding: 7bit
 
 From: Roland Dreier <rolanddreier@rivian.com>
 
-For a cyclic transfer, axi_chan_block_xfer_complete() looks for the
-LLI whose address matches CH_LLP by walking the descriptor's hw_desc
-array, but it bounds the walk by chan->descs_allocated. That counts
-the LLIs of every descriptor allocated on the channel, not just this
-one. If CH_LLP matches none of the descriptor's LLIs (should never
-happen, but...) while another descriptor is allocated, the loop reads
-past the end of the array.
+axi_chan_handle_err() reports every error with "Bad descriptor
+submitted" and dumps the transfer's LLIs. Common errors are source and
+destination decode or slave errors, from an undecoded address or a
+target returning an error response. These errors don't necessarily
+indicate a malformed descriptor, so the message is misleading. The
+dump also has one line per LLI without any indication where the
+transfer failed.
 
-Bound the walk with the descriptor's nr_hw_descs, as was already fixed
-in axi_chan_list_dump_lli() by commit e6b49f8016ee ("dmaengine:
-dw-axi-dmac: Fix LLI dump out-of-bounds access").
+Report the first matching error name and the raw interrupt status so
+additional error bits remain visible. Include SAR, DAR and LLP to
+provide hardware progress and linked-list context without dumping
+every LLI. (It's a diagnostic snapshot, not necessarily the exact
+addresses of the failing transactions if the engine progresses before
+software reacts)
+
+Dump the LLIs only when a descriptor or programming error is present.
+Leave the transfer result and recovery path unchanged.
 
 Signed-off-by: Roland Dreier <rolanddreier@rivian.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 46 +++++++++++++++++++++++---
+ 1 file changed, 42 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-index 7520c78f55cc..0b27ad4798af 100644
+index d59bebd36dae..4d1e5a9f37b0 100644
 --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
 +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-@@ -1094,7 +1094,6 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
+@@ -1058,6 +1058,36 @@ static void axi_chan_list_dump_lli(struct axi_dma_chan *chan,
+ 		axi_chan_dump_lli(chan, &desc_head->hw_desc[i]);
+ }
  
- static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
++#define AXI_DMA_DATA_ERR	(DWAXIDMAC_IRQ_SRC_DEC_ERR | \
++			 DWAXIDMAC_IRQ_SRC_SLV_ERR | \
++			 DWAXIDMAC_IRQ_DST_DEC_ERR | \
++			 DWAXIDMAC_IRQ_DST_SLV_ERR)
++
++static const char *axi_chan_err_str(u32 status)
++{
++	if (status & DWAXIDMAC_IRQ_SRC_DEC_ERR)
++		return "source decode error";
++	if (status & DWAXIDMAC_IRQ_SRC_SLV_ERR)
++		return "source slave error";
++	if (status & DWAXIDMAC_IRQ_DST_DEC_ERR)
++		return "destination decode error";
++	if (status & DWAXIDMAC_IRQ_DST_SLV_ERR)
++		return "destination slave error";
++	if (status & DWAXIDMAC_IRQ_LLI_RD_DEC_ERR)
++		return "LLI read decode error";
++	if (status & DWAXIDMAC_IRQ_LLI_RD_SLV_ERR)
++		return "LLI read slave error";
++	if (status & DWAXIDMAC_IRQ_LLI_WR_DEC_ERR)
++		return "LLI write-back decode error";
++	if (status & DWAXIDMAC_IRQ_LLI_WR_SLV_ERR)
++		return "LLI write-back slave error";
++	if (status & DWAXIDMAC_IRQ_INVALID_ERR)
++		return "invalid LLI or shadow register";
++	if (status & DWAXIDMAC_IRQ_MULTIBLKTYPE_ERR)
++		return "invalid multi-block transfer type";
++	return "slave interface error";
++}
++
+ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
  {
--	int count = atomic_read(&chan->descs_allocated);
- 	struct axi_dma_hw_desc *hw_desc;
- 	struct axi_dma_desc *desc;
  	struct virt_dma_desc *vd;
-@@ -1121,7 +1120,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
- 		desc = vd_to_axi_desc(vd);
- 		if (desc) {
- 			llp = lo_hi_readq(chan->chan_regs + CH_LLP);
--			for (i = 0; i < count; i++) {
-+			for (i = 0; i < desc->nr_hw_descs; i++) {
- 				hw_desc = &desc->hw_desc[i];
- 				if (hw_desc->llp == llp) {
- 					axi_chan_irq_clear(chan, hw_desc->lli->status_lo);
+@@ -1077,11 +1107,19 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
+ 	/* Remove the completed descriptor from issued list */
+ 	list_del(&vd->node);
+ 
+-	/* WARN about bad descriptor */
++	/*
++	 * SAR and DAR advance as each burst is issued, so with bursts still
++	 * outstanding they can be a little past the one that failed.
++	 */
+ 	dev_err(vchan_chan_dev(&chan->vc),
+-		"Bad descriptor submitted for %s, cookie: %d, irq: 0x%08x\n",
+-		axi_chan_name(chan), vd->tx.cookie, status);
+-	axi_chan_list_dump_lli(chan, vd_to_axi_desc(vd));
++		"%s for %s, cookie: %d, irq: 0x%08x, SAR: 0x%llx DAR: 0x%llx LLP: 0x%llx\n",
++		axi_chan_err_str(status), axi_chan_name(chan), vd->tx.cookie,
++		status, lo_hi_readq(chan->chan_regs + CH_SAR),
++		lo_hi_readq(chan->chan_regs + CH_DAR),
++		lo_hi_readq(chan->chan_regs + CH_LLP));
++	/* Only dump LLIs on non-data errors */
++	if (status & (DWAXIDMAC_IRQ_ALL_ERR & ~AXI_DMA_DATA_ERR))
++		axi_chan_list_dump_lli(chan, vd_to_axi_desc(vd));
+ 
+ 	/* A cyclic period callback may still be reading vd->tx_result. */
+ 	if (!chan->cyclic) {
 
 -- 
 2.54.0
