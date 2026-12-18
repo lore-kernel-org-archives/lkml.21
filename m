@@ -1,111 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612993;
-	b=Hb2/608DowlkY/VUQwmA3Dc5lJ5W77rakMpaB28Y2REUGORbjC4+vuAv+LiZEHE/AhGo
-	 bbT0QKKjXwEHLQkFh0XcQNTcdr5TeIqs2VE2CuiHqVrBUWa2gQuygcj5HQ2+U+g+UCzMi
-	 hXSaNQSwehFrLQTwKRTkgL17uXpo48e/i8XusELvxMwTl3VWZ6duF2JhEmEKoInalJSAO
-	 +dyg/vUNq0wVH4Fow5qnbrV2mCPq5ZkS6prbtD3/nPrSHkHH//lwTJBVjzWBAtDcDwika
-	 mNhc/tU+NnrHseyZArk6z3Yw1Ezej65SaXchufAgkrfoy2hhioH0ZEnh3cDopcvXZ5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612993;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=;
-	b=wD5bDTZbaQIQAUeeg9Ep4pqaREs6YOH2Bj+0HQOHN8rm/3BMHmHF3JcqROzMm8wjKJW/
-	 XEXnvw+k9Xg81Cm8SwjzNReGmXDG2O4cdVSXmjaZyXzdTXaxUVmRUjIJUVM5626OFfavn
-	 49X7fXwE7kjzuhR0cthvxPNdwzhSvXU3+bWFhUS5xNNXo01jvOXMEBZobvUPue538HMWX
-	 czJ1uPTIHIcA47hdnQGzfrSJh/oqulq2o2h189Y/+R4RQ7ry/vlSKRfBUocED1hYGuetR
-	 gDggLKgV8FAlSXc9XyE1TdDw35tvaY/Bjq2rZCIGpo1y+IGpws5U7QuM/F/rDHv6/0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797612998;
+	b=ehXvfUtSLpEIMIpwd8RIfrB9bViX3O41N5WrhPrHepAZMrHTfAI845V87Ws3v/mZQp9C
+	 zRcUM6fgBP8IZKyqX9QR5WljcVd6PgmPZnpDuw5gGgdOk/LbNV0ukkFfUTCA23K1Ybeoe
+	 EI89hWprD5po3O6sOJ1joM8XBccqSOMhHWpcWb8BXBLf4BNWyv7oAx/Ts/xGa4FTGgI3O
+	 CfdZKZOfP+tRk0rUAH1ZEXEAe1JwiWzrfBg1THzVZLEXxmt5fYi0B+kl58ymrHiHMrPaP
+	 n50O/5urQlKmfwE4fAvYIf8n0Xtb9HktT3T+lqPc+73qw1LqhFRiqVWwJcfr/bONp/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612998;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
+	b=CyzJE3KwwuqIaTTi8IrChyExzaiZLPx3kvITDO0LFs+Mi/Ass4Ao4d7IvZfHWz9705T3
+	 1V0gGHt61+jsK+g3IdaPF9Gzz3vpCg9Z9VogzuTyc/NTwMaNGIw+iFmL5A4UV+uYU6ukt
+	 0R8sVpSAH+vBftIy7WsnYvLhHOn8jx4M6qGt8qx2lbL4DAGl3AwppLlG1IerxROq/4AjZ
+	 kTXR20aHNem9Xh4ivynPlyWVuE2YCv282thPodRyjkyz1ttZFRzsx17PPBfyJpWQwWthk
+	 raxDb+CePkQWoDYFauI0ZxymoQ68/nUcGROUgPuXsxGNFODSgjy5IaCQA9L5TRQ/N3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=GxdmaE5b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A6D606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A6D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86284606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:56:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86284606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id D4F2313808A5
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:31 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:56:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797612984;
-	 x=1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=
-	bkr0tqgFiH4owa1HHOyBzBnbGk4KkjZYz0P6HP7AmiCjnZvBSN5D3LlgKGfOdT6y
-	7YOO3N9aDeFq1eycVlzvT09yQUaSRN27CROU6iX/sV+gA/7TSUSGGjBe1l5QOp5b
-	JM7kIqG11sj4GL72CVA5y+Z+4SCyS1A00y/efuTlkQP1PugPBn1o+6aAO5EqZLPO
-	AipEVpX/W5osWBa+szHNKl26soFCc3nj9vVIyxuXxORHcSpo7Udlh1gg7p6fwMXQ
-	9Vj9ZJSY7n76zNgZDWngqH1YLRKfwsOc8sdMJTqcqIRTU2eJEPKgphZb+ETr0LSV
-	SyCIYsxhOBNs/AMsZpYQ8Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797612984; x=
-	1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=P
-	7DoTMGpVJ/dq08ra0cJNouAAwqI1ItNCCDBNb3su2bOQwOyPbdmONxoYht9TM0Tm
-	DvScW/xY9Y589jDfls5bRMYbYjeKbQITlaN38+Hv8P/hgwo4KvHTF50tBn8t+wes
-	dH/3/jlZPPwY0iVPzVppgt/YUBwbhBbWDtztIxcDwFm9rao0AZmRhfOHTnsJTDD2
-	vJI4ntJwDtCdTVq1Dfsvl0BRvUAKKe0O6NP1jbo7W/RCphID3byNNJNkxgQp8u0d
-	+B6RwCR9GUr7jU79DPkaFZhZwQ43LpAaNfp4yKhOcsggbMzAaGEcTV5FLbAh0Yvk
-	Ng3E+F8q7ZzdfUXoWq1jg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797612984; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:aEqvx9hfzmLTyNlDmH5ouDge17CPG4o9a60ZmZ3CCCVhSR8
-	DNqeGuAW5XFasUv+98fx71/63ley7DfULZd5nTjSL+jst4vOSwavECkAgPdg2/nJ
-	CH/9CJqzljAtAGYg25joQq6Q88K5y3i+a1u4lHc/Pqv8of91TZvtXb55rV7IffIa
-	1uZKKtDja7YzhazdzfykDCkEZ9ugpzhGjtBkiDzh6G3jJTKzvuYHeK5VlhgNI6G7
-	bonj0wGT76o7gEd+OVuXGEnMvvX8PJDhnPJaOKGgjvdnZNfA8JO80NnjXzzATb07
-	PI4uRkpMRjShd8UTCASeyo2KHNtJVEXMJ4u6gNA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eQth+2k4FdbIQ/AqaNvpqpILBCOaYtoF/APTK9I61wA=:6paC21UCuqdkuH2VUe7b7KWo76uiPj9nZBFjJ9m+QNc=;
-X-ME-Sender: <xms:tGUla79zqSXzg0fp7av7bYX_-xGz_e3vIT4Ke1Q0ihu5iHCItz7Kaw>
-    <xme:tGUlayi2xnigdmFyyL6ow9IyNXYautXzIz_GMrxUgx55YEiv5vzVe4N30aDpznMVb
-    0OHE6Or0oF7rjNOdHWGsyAWiNNmtjJb5EIDZ7K6ez-Czhbjkdz3wBU>
-X-ME-Proxy-Cause: dmFkZTFVHBD1473kNovwxcCVhPgHt0UbiF1Rgpom1iefEoCaYf5jodrBPhdAs1SA/sniWo
-    bS1hIHd7CqK36+Fj7UhTQ9+ZBb2I0l4tLcw8wihJRoE6hDpgjTEkM1nGJXl6u7UdPXCpaG
-    CgpU/B2BwwR1zR1IqQGNNevBkRFvEMXDNRvBaEfWCNV1p7HAwEEH3XHwtxPzi7SFO4kBwn
-    0kVBjvw1nUJhYodyIKyYS1bhj17ANde5KMv324Wv5uW2mbWRuH0LbeDtc2rLznJ6d86NrE
-    41islpyk+8vWy444tb8zaM83fhOvrnqIRPrp/N+oJKk6ijEt4duGB2mFruTPM0BSym7vuD
-    9enKXzvznj98MvrADd7KMINid1r1lOdO1NSlAUdIUcGn57WUQYvGGTG2WIyK8LAzTiV5bu
-    rBYmlQpOQxtJcCGIcsPCLDZb6FX9qC47BYVcU8xfszPLbO5UHYFpr+WiFnft3elaqkjRP/
-    eAlpPBSQ/WnxIb52vd+BnvAgIkz+0PfElKBGPn42ji94bPlUqDiNuD/nXd6kuBgB8kqDZq
-    yjwjlC4MggRKpvjPYvLxg/h4/jWH5iOAviPZONHyvjpcbSBT8s3ZlRfRfBaWHsl1b81Haf
-    PcsylogvEQwkXodrjLLIDBOl58B/9g+bVBbzSxFIq5szxKPeIplR43XSYTsQ
-X-ME-Proxy: <xmx:tmUla5jVdFZdyoT_cKSC8l4w4iND8V_PSd5OinSh9iNV7pJ1ZGXNgQ>
-    <xmx:tmUla2wd7hyQdeuqJEP7G36xJL03KtFvpXeVY7JqyBoP8tpomn6Kng>
-    <xmx:tmUla3yuAFJVwUyBq0YD_WrYXboeaTVKFnERasO27-A2s1ZsucWCjA>
-    <xmx:tmUlawpKeEtFUM6xQ8cn30ZdEVGyBspr2Sl26hSAiejU2YgTai3sXQ>
-    <xmx:uGUla39QxHe2id7AHVfhW8z0uz6zsHLsV9cqSG3LurNh0IqS8eqnRIBH>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0AB01F800A1; Fri, 18 Dec 2026 11:56:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=GxdmaE5b
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-949589c1495so191227985a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:56:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797612997; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JLkSASu4gRX9AjEmXEToSMQWqeR7pcn29WLj8ylyTFo9NdIi+kg6PVy3Ymr+8QYbFR
+         KkaZFxukDdQjidZBcAL3dhEv86n65pEq5J36OlyXR64wWzFsyjgUOI+ahW7adfnNlDaM
+         /MJgoJzD41SoXi6Xa1UqIWR/6qPEoedzxSowT1qfeKL+ESSUjodzMaWiZcQYRC0QNpy3
+         znROn6htZtJcdIhLDCoIONPbCtqYKMD/Eh8F3DNiuOWgYENxzfuGFuAPnxYZW1bVA8Sb
+         6l4ZXtI04IBRQKfzuBt46pY0N+GIJbQkOiv3lc83MUOy2aa8pEO8f9xSZR4FdZ0oN9hP
+         1zLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
+        fh=pzBNKN5ZWbe+DVWZtGPCYfAERpE+s9li8B5y+folXRM=;
+        b=lReqUtMqwBX7hWR/5AuyS0yjZD3bdVq07tsgVfNovJ0EdZMHCw0L8+dli11cw1d0kG
+         NGre3/pbAwFJSoeEzsUhdpeS7EF8z4z+Ueo4jxsrb/I06v4mmEG0AtluHJfghcOPffJU
+         UffUIU/urOuqfQDpbSBRiDGgcqkWm3VdEkeGvm6srpEApVsP44U/jp603qbMGQ3r0GYw
+         yFE4Z1aIgS3+2x9py/vJN5WfEmf1NMywU09JtwIFvXXjr1xF48j6VXJM/Thp2YvVMjLW
+         cR0yuotfQ800aojyf2Rf425DY9iQ5KE8j20H3H5q4TAQ7mVvA2FI/35ecZ/9S+jYM61G
+         VRfg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1797612997; x=1798217797; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
+        b=GxdmaE5bNalL0QyJJh3WmGSkPXK/n3dwjh2NhSlQKYE69di8sXaO4CNKiUuYT6xRDv
+         nTt3OzuXar38jIitoo/71QukSbBG9tgZQH+T2GvqdO1p8SXY7iPHxNdXWlsC3unS4lmX
+         pctcceYBMQ1XYYqXbRE38Y3jSpU5k/MjXd69s=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612997; x=1798217797;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QTpHVdyRqDDlj+UxmU+OIpQzMEK6k3twSHLkyPjqJ8I=;
+        b=yCQzAXAgTbpL8tWqwwyBagy3+uUWTi/IYlvbRu75cedZdWrxg0g4tVismoI0kLDTp9
+         t5mALMFA7BG/Am4TgTOVlIBgizXkxc8uRlN8rEROwvdXOkyA54qupagQB2DvaU71GpKP
+         l97xjDcJ5ewEi5POP4PQWSFelAW6Yk7xHvTlIgZFmmVlbegLut1oqIo3rwYROJaaoOLT
+         lpefwsgYfo0wmwNE06unsm9DxIpDEP+wUj2ESaU+rvVKPs8ZdJnt8K9p3TMdH03Q4Kw3
+         H16rBC7heDAuoY1kk707MBmQXNMlHcnGcD5+gzn16GjttGo+V7OGRijsdi59as2aR5mr
+         DTLA==
+X-Forwarded-Encrypted: i=1; AL+hErGHDmp059A5Nim3Y3XV2ljWco+9kMzTeesAI8amTzlr1InjdsGY32vtz1eT2wHBk9TrVL8lY5K/5RcYtzI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8SWcfQDZ04mQ8aXDa3hhwKVEl4OP4WjtH93OzWaXBbzhvPLOv
+	pKNRWWaAawTP2coufpjBg3vN2Ww99t1XrxXwab8aDXODIXS6j9WTxObe86eVKXsTinLEdNfQv0z
+	CUxTALdw7ZbEpTUniU9zWmYTT4Krf86AXNb7eQ7LOVg==
+X-Gm-Gg: AZFdTZdSsRmzjki5/ADNwWZuO6R42r42d5iEtbr81GNNyzktkD2JK5b1ROnf/bJe7KQ
+	NOFtsegie/eszEC+lW4VftpPQjX4Q7dzPlDvPXI5SIL5cDRLw/L4QPQ4/iLyoHJmx7EmfZxEgbC
+	lmyFUuTfJx1xxLNBad1a7DTZdsplzPbGjBLTcwX7yrXM5ZVv25rIMYDijbIHYz9BtQ7hbzWpcG2
+	8+Z6xd1mlu6JSyFgTrJwsTQCtP4hGjvuxISwfGKC1qgaFclHgW06yQD1bxOjYfr5zxuXaGoyH61
+	ao8aIl62l460+rgS7dc2g9ogo5p4pjsV2ZEP0EhwdMBbZsOIj/HzdgF+l78fg59CfGA1UvjmY6A
+	rHleOlVi8Ck1Ukus0oZO8xXfNUSEHc0K6MvsRN7hm7B6wpeBXSLQ0y4eiHMR/fcxUK/9c/9gtG/
+	xua/tp9ZAEjaSa
+X-Received: by 2002:a05:620a:f04:b0:949:7759:7fb2 with SMTP id
+ af79cd13be357-94f12aa8dbemr1043557085a.47.1797612997413; Fri, 18 Dec 2026
+ 08:56:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,75 +101,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ABM46lT-aiXJ
-Date: Fri, 18 Dec 2026 17:55:59 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>
-Message-Id: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
-In-Reply-To: <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+In-Reply-To: <CAJfpegvTnTVFqpPFaQpOQncZy0xcSEK=z9kz-NTWz-cR-f+hPg@mail.gmail.com>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Fri, 18 Dec 2026 17:56:26 +0100
+X-Gm-Features: Aa3M54pk8eLV3TeIzX5E6e_Ab2JSN04lxY2vYjR_M_jDMWSPOIrIrMnQoge2bJA
+Message-ID: <CAJfpegvEG_uG+sxm=FNcyOpXS2d+m6rQFzs2ghCqzOCXdq0FFw@mail.gmail.com>
+Subject: Re: [GIT PULL] fuse fixes for 7.4-final
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: fuse-devel <fuse-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Ramesh,
-
-On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
-> Add the MTU3a pins and enable the node when PMOD_MTU3 is set. The PMOD
-> GPIO8 pin (PK0) is used as the MTU4_IOC_A PWM output, and the PMOD
-> GPIO13 (P84) and GPIO10 (P85) pins are used as the MTU_CLK_C and
-> MTU_CLK_D counter inputs.
+On Fri, 18 Dec 2026 at 17:51, Miklos Szeredi <miklos@szeredi.hu> wrote:
 >
-> These pins reach the PMOD only when SW_SD2_EN and SW_DPI_EN are 0, and
-> PK0 is also used as the CAN0 transceiver standby GPIO when
-> SW_GPIO8_CAN0_STB is 1. Stop the build if PMOD_MTU3 is set with any of
-> these options.
+> Hi Linus,
 >
-> PMOD_MTU3 is 0 by default, as these pins are general PMOD GPIOs.
+> Please pull from:
 >
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+> git://git.kernel.org/pub/scm/linux/kernel/git/mszeredi/fuse.git
+> tags/fuse-fixes-7.4-final
+>
+> - Fix bugs introduced in this cycle, all simple few-liners.
+>
+> Thanks,
+> Miklos
 
-Thanks for your patch!
+And missing gitstat:
+---
+Miklos Szeredi (3):
+      fuse: prevent UAF write to fb->backing_id in fuse_backing_id_alloc()
+      fuse: check connected state in fuse_get_conn_for_passthrough()
+      fuse: don't invalidate the data of a DAX inode
 
-> --- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> @@ -23,6 +23,18 @@
->  #define PMOD_GPIO6		0
->  #define PMOD_GPIO7		0
-> 
-> +/*
-> + * To enable MTU3a on the PMOD GPIO pins, set PMOD_MTU3 to 1:
-> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
-> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
-> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
-> + */
-> +#define PMOD_MTU3		0
-> +
-> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
-> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
-> +#endif
-
-GPIO13 routing needs SW_GPIO_PMOD, too.
-
-The rest LGTM.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+---
+ fs/fuse/backing.c | 6 ++----
+ fs/fuse/dev.c     | 2 +-
+ fs/fuse/inode.c   | 4 ++--
+ 3 files changed, 5 insertions(+), 7 deletions(-)
