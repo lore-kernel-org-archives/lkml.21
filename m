@@ -1,71 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797583436;
-	b=pJo5e2znkVPwcQSJEbzd2n11kiCEiF+Fi3MIYRyjwtKjgKpTvMdxHbBmjp5WmQyloMBS
-	 px+eH3BscZR0D2M/Hcfwcb77LlGJqxFhK/j3cGPkHGyceHGnU/qs0Y6PKnA5UY8tfKdQ0
-	 T2tolLa0SbBG+jFZ95RpCe0nE2RHXWIF5YtJxuLyKMxTWFmsFu7d5fUvxQc9Vj06JYqL5
-	 VsOz4VhaMCACvOae4d5rx+Wnz077Mb+fDnAAhMA+gTBlfU5s68/jiaxmgbdgR4h+UqjVP
-	 OgeWT/f6KnC+H1QFtaqfzudVRngbaCqH3+lRilLEPrFioSJOl0XE91YdCFMawqYmL0w==
+	b=fzuUxThvoL8WWddDqDyt4/RGGUsdSNFmWWzlkXfaPxomUg6wF0z2DqOJ7Hl40u8w6gGW
+	 DuN9RuSKGaK6k7K1cVjxRdclSfIY8IulLv/xRhRn5VXmxLpsyCs4DWAngpJrPHkiunD8x
+	 JGpRDzVc9bR9rLgE/h2h/5ZIdqi8nrK6LdW9jMkoHHCM97wwxonjFFU4S0xmRsYow12UP
+	 a0hfpg6Cqh62XMmHfAqzEFVGmiLGlfun+RYfu4BM8w8/z8GwShY1WTUTpTVyL1rulGe8p
+	 B1qPwYvzZG3agLFolyQFU+tA3VpKe68p7E7Vw2d8y+faZKvaIIPCHHY7HbChCiy2agg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
-	b=0llDWlQlYi+qwi16ztQdjtSXw68HIpNhIhxxioM6eIcenC87AnGQhR3vMyhdt5G/hVc8
-	 VeeueKKpxyRw90WqVB976vl+YsLGvN/XsLiZiC8gNUjTqy1EVYN5UL+U3VBACPJjGrEB3
-	 OpamPr+lBtqXLvVIOz0ceSD+/NEONT0aZqIC27O8SAFGLs/5XpazXOPQ9Fbjumw3/nLkq
-	 IOoZ5Wp9YPLRLK7fDshj4h2sYJvNskHT/Z+CtuEURI9qpCCvdSZoeiUyH+vIYs+i0IMrS
-	 lCW1qd4UlZuydSMcWxa3vsNif49MeZcRQB7xbWBMiugJk5yIQFaB3/8JzWtapMK60tg==
+	bh=vHNnFmIsdiP7jqWJcC16U2xtRp+Z/af6tgM0co7uf/s=;
+	b=2csTh/grtYsz1y+Z6ouUTRGw4fvg0ChZAO4yuV381U5aaWt4r7z1wxzFg5Tr4haRRhkM
+	 n3SGWuD21FZK3OJ+2CqcsenCNK8W9gNTFnLl8EeeOT2JbtoN9Y3vcZdfFnSSLzIZ4x16m
+	 Xkh1viYUS7lpeay7gRgj5WhAj2QKxE6xJjU7d6Wsi8pmrZVyye9shRDFyv5P1Q+6XoGxe
+	 sLhJngbbCpwz1QHM+/LxvnpcdBywLTPeViik9oIw+QFsCJI0V4gkkp6FMeoqfDYrG+BKP
+	 ijeMdDyD5Pze7zRdixSF1Vm98D3TgAU+pxaqT50vtF3kNn2rlMjmT+3g6FtSZdmwgZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiHyPd0m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5063606A6B1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107DD606A32F;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqmYHHAj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669C31F000E4;
-	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiHyPd0m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3639F1F000DB;
+	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583436;
-	bh=OprJ69tOWJcy1kSI43hH5MpUH7y5nucT/QVwcSnS4jE=;
+	s=k20260515; t=1797583435;
+	bh=vHNnFmIsdiP7jqWJcC16U2xtRp+Z/af6tgM0co7uf/s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dqmYHHAjbAgeX3RJwnETsv6Ku9BN4k20YL5JrU4etjSFdt6rxKoCS0NDyBIPxekVe
-	 cYMwLrP2OOhPBaUrT+aTFEFF13uZgye2s7plI7rUYPVb7eUMuSh3KE9I3lId7yKeiF
-	 SZEVSB/P7p0ThZzh6TugcFAuqkuCivBT5HEPpnUWWtQcI41yJjIH7ixqytM0435Rso
-	 B3KIf6T0gFh44e60d9KMFNCtpPE01i+1AGzNTk8vlXD058b0q11FVi72t91zKjnR+A
-	 20ThRoyGcM29JRGTZAGfHtXQUyeuYuWpc64TA1lbAoWou1qWhR79LTlJK5Oh+ZdJRQ
-	 mBL6tb+MDTdCg==
+	b=XiHyPd0mKiPu6MuWNKT+dvZ4t8J7YSsd1TUTxNNbCTSc4OLBWTJxnyeJa+pIrbIns
+	 vGG19gJ441TZo/OjUa0PudPDWgUr8iANaQfW+XAZqTFaZCgSmIwWRL06SZw3IJcisI
+	 8NcZH+2OjuW39Cma2wO09UdFFeASuMWljmDGQCvsA0rBUYu6sUJf9pcQpiV+exjyEM
+	 d4sGjz7HXFQ4vIG/4g70zWS9CAcdy2frfzLNjezxljzhO3GbwmTx67t7/MpZse6jvJ
+	 du+NAEyiQxuPlPsQHsxnuNbHKlgrrtRSocfPfxcQt6rE0CaRItmVRSzA/6flXlJDYo
+	 kr5HufoeMyooA==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Robin Murphy <robin.murphy@arm.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	linux-usb@vger.kernel.org, Frank Li <Frank.Li@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Radu Rendec <radu@rendec.net>, linux-phy@lists.infradead.org, 
-	Konrad Dybcio <konradybcio@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Thara Gopinath <thara.gopinath@gmail.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Will Deacon <will@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, iommu@lists.linux.dev, Viresh Kumar <viresh.kumar@linaro.org>, 
-	linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, 
-	linux-mmc@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, linux-kernel@vger.kernel.org, 
-	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Zhang Rui <rui.zhang@intel.com>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v2 13/22] dt-bindings: cpufreq: qcom-hw: document Camano
- CPUFREQ Hardware
-Message-ID: <20261218-purple-finch-of-opportunity-6becf8@quoll>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, linux-mediatek@lists.infradead.org, 
+	Hector Yuan <hector.yuan@mediatek.com>, linux-pm@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
+Message-ID: <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
+References: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,17 +64,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-13-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
 
 
-On Mon, 14 Dec 2026 11:06:31 +0000, Aditya Choudhury wrote:
-> Document the CPUFREQ Hardware on the Camano SoC.
+On Sun, 13 Dec 2026 22:20:37 +0530, Venkat Yadlapati wrote:
+> The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
+> Cortex-A710 and Cortex-X2, each with its own frequency domain and its
+> own register range in the CPUFREQ hardware.
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> Add a compatible for it, with the generic one as fallback, and allow it
+> three register ranges. The other SoCs keep at most two.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
->  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+> I used an LLM-based coding assistant to help write and split this
+> patch. I reviewed every change and tested it on the OnePlus Pad.
+> ---
+> Changes in v2:
+> - Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
+>   and allow the third performance domain for it only, instead of for all
+>   SoCs (Sashiko, Zhongqiu).
+> - Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
+> ---
+>  .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
+>  1 file changed, 21 insertions(+), 2 deletions(-)
+> [...]
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
