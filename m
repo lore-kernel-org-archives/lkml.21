@@ -1,140 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606783;
-	b=foiSxVfYFFR2cL2Tm6Bz4Wc6QipsBR9EU+cv9CxmIil85S0UkS4aOJkafVO7Ni1zEpy3
-	 +tgmeQ+q5GdoLZe2gHJDpai5O1E1LPG4ZgdfMAGXq8ILtlECm5Q2h15rurHWAjWR3WS/e
-	 F2PseXwIcbnUWvU3aD3dkRNI92EuSMg0+p0rZ7g90goxNkdAkHrjdxwXkabbexxUoDX3M
-	 qVRXYHaWmxYXcJ0oUx5vFS2JkPijxw5B8J5Xa6KvJKudO1VBBomC6J+FvQ7jiaMeJAg8d
-	 EOgOrk5CEbNwMGWRaEN1kXCkUqKzlo7c2sG8u8lYTt5MmOMij8HAvbFGbzIgdEArAVA==
+	t=1797606784;
+	b=DmWGtUciN5a0rJP6xdcQhVymzXgiaW2HJ7NFmOgPLGyIXRrPdivny8EEU6skP8JFnOM3
+	 HGmBrRs+CDj0NSbquITcAkX6mdMLqZYqDgTmdR4nu6X3KftcqajnF0WneY2gN2PjqKeF0
+	 xPPlQzznWP0IYLv2COPgErOy6YBVI2McSmJ06EHnJ+aoe3ebTVTFWNGuYvUkn0FYpoDqW
+	 SJh+alHTzXfg4avCBV9gmAcCHrE3O8ZPrG4AO6d+vi6S3oSZvkSwv6HseTqpnFjWjO2O9
+	 XUKg7e9zOntaQXFBJLLOn0ixoLp3NeQof25GrjCeTWt2vl2saUH6sOWKE41YvtUAzIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606783;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=i8dUEyHjRBAeiXgwzQrN0FpvDpK4c0v5XtAewfRAeAc=;
-	b=ZnPzBUBE75uHBMRoSp/PwAXVZ3kpnDjEzY6OHAhRCkTJMbgZPCyDhsqyZYIJDT0AFxeW
-	 1UrEYSuhdAKGlLtVZ9BWZaVKMLBDb2vvukUjqwRmQqvOuYq9Jk6h2a0lqMXrufkFBEzJe
-	 gi6A2PhzbtisNb+FHbtogIBDrTx96xceIdnUOzy1o7i34H250Z7PS2qUzgL3NQcwukvuq
-	 3+nkWFyY5/a7xKXsu0c1UjNy9Qw53Eqxrdzu8YKwkSjmyzXnaLP/hWJZ1SD3+Ts+IRNA6
-	 JcCBUncX96yiXxuX77MnnlplvxYeR+Zn/nrkP8Fh3Delln4t8OyW/Q47hocCUXFmS0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606784;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=7gs+X6DN3x+Kfn3XZpN8x5Rx8G37t97SG0l4EEePMlk=;
+	b=CGLXfvCVotCDmBOFTBfM3IZs/IhsdG6IW/S4dgQ2ZRp1jfp4Xs7siEIFo+Egx/hZ/SrQ
+	 gQkN2P423befus8X/xBj+ZVIHztKMFhEq1LEe+IMT0sOk9Qlp/tz/K1N1fETksEVi+p4K
+	 4B34BubHkDLffUUNr5vwdw514NhzNQyz8ZBnPxbaHYSk09jYyJxRLq63wOHxpUAHsNOkf
+	 2xKiSkEzLzHDVSk+IQYwRC81D98wvAjoJASGRn1rMLL0nUbTXhnKGfmEH35KFfdAuTigS
+	 3ZMJgcJ3Cg1ISlisNd3n9z377TZEmK6977nyBqDC1u0vD3x1sWSrf5uPmx4x3Aww6/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=JghfOMGj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j97XvOkw;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=l1yfs+Bn;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50C160A3831
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50C160A3831
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A34E60A261A
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A34E60A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=JghfOMGj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j97XvOkw
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 16A7D1300917
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:40 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:12:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606755;
-	 x=1797610355; bh=i8dUEyHjRBAeiXgwzQrN0FpvDpK4c0v5XtAewfRAeAc=; b=
-	JghfOMGjDyN2q71Ajp3BbSLSVomWd4PAjYCeWB2E1NBOOidPIQ6hueSdVhcUxjxO
-	X7cpwINTd2vhbVOhW5e239c4E5+bkJUlDYex5qwhBa2IOVz1/PKsQ70/HSu8Zddy
-	3dFocUkxbjcFKXx5VY40DmCuBmSaGW0UqiPl1ErrebpkSK5uSq3A9MGC3Wu9xuBJ
-	d3D4piHGGH1i9nmO+BlzzyHQO7HcQ9dXi7ExJvHyRODSKclE+gzuniY12Td0dojf
-	bQ77b73NWv/cbxXm+PyIq9+HvNjORJ4ERUXW4y1u+wgjsCngcqWZpB7jIqEoeE7j
-	iw/V1zILJc/LNwgMLXnSZA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606755; x=
-	1797610355; bh=i8dUEyHjRBAeiXgwzQrN0FpvDpK4c0v5XtAewfRAeAc=; b=j
-	97XvOkwEU/Ux1QOxdOxj/ghgZslSNuhJZLATakXT8z4OedyktOD8/h7GzAqGW7Ik
-	nvTPXeBtUUGGTgnH0bfdKhvj+4bBiusmOGrQif7sTiV5ySKgUKGju6ZrqTX7Ri3j
-	N8xlvwFLQGLHwO+SYa9S6wR5M3f3ndugr/PaTVwywBrwFAkTl2s7Ugzib59wROBW
-	L9mkwwv7n3+AJLUzuwoXIqGPLDZ4Lo+KziPXg8JRZwYbTXYfydyGCm1Rr+Q0L77Q
-	Wo+K8OF7eNMi4IPoQOqT2C7D/tAzgVNQ1jEOKh0ey4PrGzo59uQc1R2sYHHXjNIp
-	Y1iIJmEYUxCed12D/Ot0w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797606755; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:dnt33vVKekiDy4xf4+smQ1daM5z68PayLREhamQaEsQBE/f
-	DohG1q3hckmnn2z8OTd4rjiTfqcQslh19Eh1WzpXX3Vwggo54wSFe6Uyj/KG9LTl
-	utw/K+Hha/PZfP9pvpC54HdPvOIg1Rqap4Cr4E8Vvv6KHznTbNOzCtkt7DqswN2x
-	07bvex1iD+G2gbyNGiQzfdOcr0f3tPPAGqTpcExADP4SnrtLy5q6zFTjPmEBwY1g
-	ZTMtQvpEjdwly4iIM+O7uzEBDTZBMEbjoOaue/XRzwEu47wU3pm+d0jOeZkJjiu9
-	UDEKwNMs/Vv3dbaEgEP6jUSENURSE2q+nvw+umA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:5X3IkhykBP6HOv2IBRzTXXXtJKnS0hItPGHrhWDTty4=:2qi4mig45apGIhel/wkQbGerhC0GLgaFa2/lZG/CP4M=;
-X-ME-Sender: <xms:Yk0la60cztYc19_lBHxkcGdV74F4UXcGGenAFgtv7wOHSzJKBo_2iA>
-    <xme:Yk0la353kPSzUlZ6GoEsTS4chsK_2HBXwNVVSO7d4zQA3FCTILoqyqhmYDWb3oWpw
-    dO2W2qSSVK_xWupDH-zx4_ojdp9bpjzhGEKVkZ6E0kZtb0-pheGO2c>
-X-ME-Proxy-Cause: dmFkZTEs4nT7uEFoz4Iq+VbI06kQIq0XhHVmPtWKKEHadXz/QSCwUrNWX8yEJE3E10RMgf
-    BMQZhsdvRRLLZeHWtBoTEKEOWr4f7HgY12pMG5qFeW6hWYo6Y94Igu9M73AYCeHNZmq0u0
-    HyLVvyQPd2uZXJ5RdlunvBODtRx/0Pl0t28muP9qO9YUciZdWn72aDSw8jsfDrZ6+QydXj
-    uvflOB8IKoDt2BS9EnpOuvC8QxSFdUJyHGblPy9lxGvL93xA+PeDz/bsvmkd2eie44lUSJ
-    gy++jBwENJ3ufj3mLaFAegBQKeK+NIry9LVDWHtHYCtAwvbygIghYSUIWDClL9iqDxFhoR
-    JGb/WdXBNXPrljYY6G7+sMNDIhysgFFqYoTLSsXrhqzVD7F5Pu2BHAO0JyDu5VduMvmWUe
-    TR7AcRShXHo0J8XdGNbyHG8D/q+y6RZDkaVS2r2yBN4I5d+Pwl/12Mq7UwUIPB+F0NcPZx
-    qdxJSfOkILH1i7ai0WHRdn+xH6bKoSGPaHlwPaAx9VETpW79dBDJip3yDdMAlD0Vz+ijjJ
-    8uVQfH2MQntVS/l8A9CP1fL0oUS/TMJwvsmLcjVnGqRlloQ3G+5anbZJabiFqSHj3xvArW
-    tauhLHHcMAI3rSMbBDuyCrzXRmzChydWpKidWlgL5SifOaed0n07DN2cBR4g
-X-ME-Proxy: <xmx:Yk0la6vI7-aXv7w6wj8j_7gsvRJp2x1wsvDxIuX1x35PmKLFSDfGzA>
-    <xmx:Yk0la1xbb50zaF24f21sAhJ_DWjnnocedCIaicJwaiYM8fW6iEvbkg>
-    <xmx:Yk0la7wD2waqZNqXQFozj25TDbwlnh10WzYwiafoSsfER13-oSXdcg>
-    <xmx:Yk0laygg6Ij_jXQpoeZvcaK6Q4U_EH7yj9QlHE251lvPlU30y6HPuA>
-    <xmx:Y00lax7UC1ZaCxvhTJaI6XcockUx8Wm0swU-P1SNAujWWMETWMOGSHDJ>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6D46EB6006E; Fri, 18 Dec 2026 10:12:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Christian Brauner <brauner@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
- Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
- Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
- Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
- Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
- netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH RFC v3 03/15] fs: let openat2() open a sealed file
-Date: Fri, 18 Dec 2026 15:09:37 +0000
-Message-ID: <20261218-b4-ofd-seals-v3-3-93593b025d9b@bacik.io>
-In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=l1yfs+Bn
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BI7nbD74051173;
+	Fri, 18 Dec 2026 15:12:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=7
+	gs+X6DN3x+Kfn3XZpN8x5Rx8G37t97SG0l4EEePMlk=; b=l1yfs+BnIh4NzYLho
+	LbThNotGHGsM7+xZI8Zswc2bFHKeu4RXZHNJL7GeqSYuHsVraD2LW8/ZkZuj33L6
+	9hU/YjzRHYzSu2N+XBUKCTdcn5waEpXmDt5Mhy0s/ZR3oTNeh9irYy/YP05M5S5l
+	SziovJO+UItQW+QfCGzwZ44pV9sc8BNgmGin9fkY4xUE8T0AdRGoMJDfsH0IK/sF
+	agmcjscpooQgNHmdUM2cP/Jiuji9PUwVqIM3+W84UNGWV3XN4aKDnJBXuk6d+aed
+	F0HZVs8UheMTESsuovga7/PApv25haPgZUeO33mRpj0ik2b4Rhs6Ns3mWXdWRCNu
+	cchZg==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80dpdt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Fri, 18 Dec 2026 15:12:15 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
+ 2026 15:12:12 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Fri, 18 Dec 2026 17:11:56 +0200
+Subject: [PATCH v8 2/4] drm/imagination: Make the MIPS firmware headers
+ arch-independent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,232 +70,1078 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261218-b4-simplify-mips-pte-defs-v8-2-bd5a1860a5f1@imgtec.com>
+References: <20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com>
+In-Reply-To: <20261218-b4-simplify-mips-pte-defs-v8-0-bd5a1860a5f1@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>
+CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
+        <dri-devel@lists.freedesktop.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Brajesh Gupta <brajesh.gupta@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606728; l=44985;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=oV4y23CaiAHJHbGUP5MqjOLkZHqNbsk2Te2Zb49gP/0=;
+ b=IfamSZfCWhZTMVTzqiilvEGw1ayewl9mhsa4l4BhgEvVD4yNZ8jmVrECMe5Hlwzjfu1ZHniju
+ Y5jm90IFCLxBgyTL7mVAH9zTTu6bfhL6jd/EkWZ58pr/GBlvsynwYPF
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b254d4f cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=veFuZ-MWkUqy_VuYZwIA:9 a=Wi-m_hBPOQrF8Rj2:21
+ a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: ZLnCkCI2OtJu0yxMhIlZu1YcBIlwPFY7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX7icgyGqth52z
+ rIx5UWxkt5xbgK7dNO7b3Hl7gPp5bE47xzgUnIc8H1O3LetIdMRoXVQnwqPNoWCy+Cku3jHLyRC
+ 5aEex33933N4Q8tUTs5sbwtiRSOgQM4zkpO0dWUu3rqbENNCMo7OGlLfi/1mFoZMvN2aX8tNKdy
+ n/BsrHQ7r4H7aqisGU0QqWwT5LOScGxvw1wjQyBPf5Gj/+TDy/Gwx74Bmi4s2dGKmlH0F5x2nWw
+ pllUJq5NHbqQMgrUJdXaqZBZrzV1StcZNZP33nzLHuC0jmys336WcEpruCANmsbfdyXibnOl0CS
+ mVu6AXPmvhCNdkNPU3SOMkARGPnA9iu1NoSWHrKtkxL+eZrqdQEC5SqSUlr1IxJ27FJwuU+rrL/
+ SVf93RSVy0vFrlIfcsM/tJIL+EbujTk37rwl+iEWzM+bDe9iskstj28RSD/f+Rk1NXcWnQvdaKY
+ dNW1qCEjSnaXcjAMZNQ==
+X-Proofpoint-ORIG-GUID: ZLnCkCI2OtJu0yxMhIlZu1YcBIlwPFY7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX1uvI3HdOrstO
+ 4wxE6F6+GycZdNRQACfi/jUNjL+twb6DrBiIhIFw13fzewG52CrB73tfuEqtbht75YiTnhamY3c
+ x5NAiUYZcNodhYwxcQV2EpmlfuxgpqI=
 
-Add the seals to struct open_how, so openat2() can open a file that has
-them from the start.  With O_EMPTYPATH it can also open a file again that
-you already have, and then only the new one has them.
+From: Alessio Belle <alessio.belle@imgtec.com>
 
-Nobody else can be using the new file yet, so everybody who can open it can
-also ask for seals.
+While this header is specific to Rogue, rename it and its contents
+anyway with arch-independent prefixes for consistency with the other
+firmware headers.
 
-If the file doesn't take one of the seals it fails before it creates or
-truncates anything.
-
-The downside is that struct io_open in io_uring is full now.  It can't get
-bigger than 64 bytes, so the next field in struct open_how won't fit.
-
-Signed-off-by: Josef Bacik <josef@bacik.io>
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- fs/internal.h                                     |  1 +
- fs/namei.c                                        | 15 +++++++++++++--
- fs/ofd_seals.c                                    | 12 ++++++++++++
- fs/open.c                                         | 15 +++++++++++++++
- include/linux/fcntl.h                             |  3 ++-
- include/linux/ofd_seals.h                         |  1 +
- include/uapi/linux/openat2.h                      |  2 ++
- .../selftests/filesystems/openat2/helpers.h       |  5 +++--
- 8 files changed, 49 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  24 +-
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 335 +++++++++++++++++++++
+ .../drm/imagination/pvr_fw_mips_internal_check.h   |  35 +++
+ .../gpu/drm/imagination/pvr_rogue_mips_internal.h  | 335 ---------------------
+ .../imagination/pvr_rogue_mips_internal_check.h    |  35 ---
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          |  56 ++--
+ 6 files changed, 410 insertions(+), 410 deletions(-)
 
-diff --git a/fs/internal.h b/fs/internal.h
-index 0cfe116b7f2fd..ad55845418d3e 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -190,6 +190,7 @@ struct open_flags {
- 	int acc_mode;
- 	int intent;
- 	int lookup_flags;
-+	unsigned int seals;
- };
- extern struct file *do_file_open(int dfd, struct filename *pathname,
- 		const struct open_flags *op);
-diff --git a/fs/namei.c b/fs/namei.c
-index 895dfe2a9ef8b..8111e96e8a403 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -33,6 +33,7 @@
- #include <linux/capability.h>
- #include <linux/file.h>
- #include <linux/fcntl.h>
-+#include <linux/ofd_seals.h>
- #include <linux/device_cgroup.h>
- #include <linux/fs_struct.h>
- #include <linux/posix_acl.h>
-@@ -4950,6 +4951,9 @@ static int do_open(struct nameidata *nd,
- 	if ((nd->flags & LOOKUP_DIRECTORY) && !d_can_lookup(nd->path.dentry))
- 		return -ENOTDIR;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+index b1b23e37b0e7..1d79163b716f 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+@@ -4,7 +4,7 @@
+ #include "pvr_device.h"
+ #include "pvr_fw.h"
+ #include "pvr_gem.h"
+-#include "pvr_rogue_mips_internal.h"
++#include "pvr_fw_mips_internal.h"
+ #include "pvr_vm_mips.h"
  
-+	if (unlikely(op->seals) && !ofd_seals_valid(nd->path.dentry, op->seals))
-+		return -EINVAL;
-+
- 	do_truncate = false;
- 	acc_mode = op->acc_mode;
- 	if (file->f_mode & FMODE_CREATED) {
-@@ -4983,6 +4987,8 @@ static int do_open(struct nameidata *nd,
- 		mnt_drop_write(mnt);
- 		mntput(mnt);
- 	}
-+	if (!error && unlikely(op->seals))
-+		error = file_add_seals(file, op->seals);
- 	return error;
- }
+ #include <drm/drm_managed.h>
+@@ -63,7 +63,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	const struct pvr_fw_layout_entry *boot_data_entry;
+ 	const struct pvr_fw_layout_entry *exception_code_entry;
+ 	const struct pvr_fw_layout_entry *stack_entry;
+-	struct rogue_mipsfw_boot_data *boot_data;
++	struct pvr_mipsfw_boot_data *boot_data;
+ 	dma_addr_t dma_addr;
+ 	int err;
  
-@@ -5096,6 +5102,8 @@ static int do_tmpfile(struct nameidata *nd, unsigned flags,
- 	if (error)
- 		goto out2;
- 	audit_inode(nd->name, file->f_path.dentry, 0);
-+	if (unlikely(op->seals))
-+		error = file_add_seals(file, op->seals);
- out2:
- 	mnt_drop_write(path.mnt);
- out:
-@@ -5103,13 +5111,16 @@ static int do_tmpfile(struct nameidata *nd, unsigned flags,
- 	return error;
- }
+@@ -90,8 +90,8 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	if (!stack_entry)
+ 		return -EINVAL;
  
--static int do_o_path(struct nameidata *nd, unsigned flags, struct file *file)
-+static int do_o_path(struct nameidata *nd, unsigned flags,
-+		const struct open_flags *op, struct file *file)
+-	boot_data = (struct rogue_mipsfw_boot_data *)(fw_data_ptr + boot_data_entry->alloc_offset +
+-						      ROGUE_MIPSFW_BOOTLDR_CONF_OFFSET);
++	boot_data = (struct pvr_mipsfw_boot_data *)(fw_data_ptr + boot_data_entry->alloc_offset +
++						    PVR_MIPSFW_BOOTLDR_CONF_OFFSET);
+ 
+ 	WARN_ON(pvr_fw_object_get_dma_addr(fw_dev->mem.data_obj, stack_entry->alloc_offset,
+ 					   &dma_addr));
+@@ -104,8 +104,8 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	if (err)
+ 		return err;
+ 
+-	boot_data->pt_log2_page_size = ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
+-	boot_data->pt_num_pages = ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES;
++	boot_data->pt_log2_page_size = PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
++	boot_data->pt_num_pages = PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES;
+ 	boot_data->reserved1 = 0;
+ 	boot_data->reserved2 = 0;
+ 
+@@ -116,7 +116,7 @@ static int
+ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
  {
- 	struct path path;
- 	int error = path_lookupat(nd, flags, &path);
- 	if (!error) {
- 		audit_inode(nd->name, path.dentry, 0);
- 		error = vfs_open(&path, file);
-+		if (!error && unlikely(op->seals))
-+			error = file_add_seals(file, op->seals);
- 		path_put(&path);
+ 	struct pvr_fw_mips_data *fw_data = pvr_dev->fw_dev.processor_data.mips_data.fw_data;
+-	const u64 remap_settings = ROGUE_MIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE;
++	const u64 remap_settings = PVR_MIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE;
+ 	u32 phys_bus_width;
+ 
+ 	int err = PVR_FEATURE_VALUE(pvr_dev, phys_bus_width, &phys_bus_width);
+@@ -129,13 +129,13 @@ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
+ 		return -EINVAL;
+ 
+ 	pvr_cr_write32(pvr_dev, ROGUE_CR_MIPS_WRAPPER_CONFIG,
+-		       (ROGUE_MIPSFW_REGISTERS_VIRTUAL_BASE >>
+-			ROGUE_MIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN) |
++		       (PVR_MIPSFW_REGISTERS_VIRTUAL_BASE >>
++			PVR_MIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN) |
+ 		       ROGUE_CR_MIPS_WRAPPER_CONFIG_BOOT_ISA_MODE_MICROMIPS);
+ 
+ 	/* Configure remap for boot code, boot data and exceptions code areas. */
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG1,
+-		       ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN |
++		       PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN |
+ 		       ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG1_MODE_ENABLE_EN);
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG2,
+ 		       (fw_data->boot_code_dma_addr &
+@@ -157,14 +157,14 @@ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
  	}
- 	return error;
-@@ -5128,7 +5139,7 @@ static struct file *path_openat(struct nameidata *nd,
- 	if (unlikely(file->f_flags & __O_TMPFILE)) {
- 		error = do_tmpfile(nd, flags, op, file);
- 	} else if (unlikely(file->f_flags & O_PATH)) {
--		error = do_o_path(nd, flags, file);
-+		error = do_o_path(nd, flags, op, file);
- 	} else {
- 		const char *s = path_init(nd, flags);
- 		while (!(error = link_path_walk(s, nd)) &&
-diff --git a/fs/ofd_seals.c b/fs/ofd_seals.c
-index 66ab0e3a02f84..a4942a73978f3 100644
---- a/fs/ofd_seals.c
-+++ b/fs/ofd_seals.c
-@@ -26,6 +26,18 @@ static unsigned int ofd_seals_known(const struct dentry *dentry)
- 	return OFD_SEALS_FILE;
- }
  
-+/**
-+ * ofd_seals_valid - check if a file takes some seals, before it's opened
-+ * @dentry: the file
-+ * @seals: F_OFD_SEAL_* values
-+ *
-+ * Return: true if file_add_seals() is going to accept @seals.
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG1,
+-		       ROGUE_MIPSFW_DATA_REMAP_PHYS_ADDR_IN |
++		       PVR_MIPSFW_DATA_REMAP_PHYS_ADDR_IN |
+ 		       ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG1_MODE_ENABLE_EN);
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG2,
+ 		       (fw_data->boot_data_dma_addr &
+ 			~ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG2_ADDR_OUT_CLRMSK) | remap_settings);
+ 
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG1,
+-		       ROGUE_MIPSFW_CODE_REMAP_PHYS_ADDR_IN |
++		       PVR_MIPSFW_CODE_REMAP_PHYS_ADDR_IN |
+ 		       ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG1_MODE_ENABLE_EN);
+ 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG2,
+ 		       (fw_data->exception_code_dma_addr &
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h b/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h
+new file mode 100644
+index 000000000000..fe03c280428f
+--- /dev/null
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips_internal.h
+@@ -0,0 +1,335 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++/* Copyright (c) 2023 Imagination Technologies Ltd. */
++
++#ifndef PVR_FW_MIPS_INTERNAL_H
++#define PVR_FW_MIPS_INTERNAL_H
++
++#include <linux/bits.h>
++#include <linux/types.h>
++
++/* Utility defines for memory management. */
++#define PVR_MIPSFW_LOG2_PAGE_SIZE_4K (12)
++#define PVR_MIPSFW_PAGE_SIZE_4K (0x1 << PVR_MIPSFW_LOG2_PAGE_SIZE_4K)
++#define PVR_MIPSFW_PAGE_MASK_4K (PVR_MIPSFW_PAGE_SIZE_4K - 1)
++#define PVR_MIPSFW_LOG2_PAGE_SIZE_64K (16)
++#define PVR_MIPSFW_PAGE_SIZE_64K (0x1 << PVR_MIPSFW_LOG2_PAGE_SIZE_64K)
++#define PVR_MIPSFW_PAGE_MASK_64K (PVR_MIPSFW_PAGE_SIZE_64K - 1)
++#define PVR_MIPSFW_LOG2_PAGE_SIZE_256K (18)
++#define PVR_MIPSFW_PAGE_SIZE_256K (0x1 << PVR_MIPSFW_LOG2_PAGE_SIZE_256K)
++#define PVR_MIPSFW_PAGE_MASK_256K (PVR_MIPSFW_PAGE_SIZE_256K - 1)
++#define PVR_MIPSFW_LOG2_PAGE_SIZE_1MB (20)
++#define PVR_MIPSFW_PAGE_SIZE_1MB (0x1 << PVR_MIPSFW_LOG2_PAGE_SIZE_1MB)
++#define PVR_MIPSFW_PAGE_MASK_1MB (PVR_MIPSFW_PAGE_SIZE_1MB - 1)
++#define PVR_MIPSFW_LOG2_PAGE_SIZE_4MB (22)
++#define PVR_MIPSFW_PAGE_SIZE_4MB (0x1 << PVR_MIPSFW_LOG2_PAGE_SIZE_4MB)
++#define PVR_MIPSFW_PAGE_MASK_4MB (PVR_MIPSFW_PAGE_SIZE_4MB - 1)
++#define PVR_MIPSFW_LOG2_PTE_ENTRY_SIZE (2)
++/* log2 page table sizes dependent on FW heap size and page size (for each OS). */
++#define PVR_MIPSFW_LOG2_PAGETABLE_SIZE_4K(pvr_dev) ((pvr_dev)->fw_dev.fw_heap_info.log2_size - \
++						    PVR_MIPSFW_LOG2_PAGE_SIZE_4K +    \
++						    PVR_MIPSFW_LOG2_PTE_ENTRY_SIZE)
++#define PVR_MIPSFW_LOG2_PAGETABLE_SIZE_64K(pvr_dev) ((pvr_dev)->fw_dev.fw_heap_info.log2_size - \
++						     PVR_MIPSFW_LOG2_PAGE_SIZE_64K +   \
++						     PVR_MIPSFW_LOG2_PTE_ENTRY_SIZE)
++/* Maximum number of page table pages (both Host and MIPS pages). */
++#define PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES (4)
++/* Total number of TLB entries. */
++#define PVR_MIPSFW_NUMBER_OF_TLB_ENTRIES (16)
++/* "Uncached" caching policy. */
++#define PVR_MIPSFW_UNCACHED_CACHE_POLICY (2)
++/* "Write-back write-allocate" caching policy. */
++#define PVR_MIPSFW_WRITEBACK_CACHE_POLICY (3)
++/* "Write-through no write-allocate" caching policy. */
++#define PVR_MIPSFW_WRITETHROUGH_CACHE_POLICY (1)
++/* Cached policy used by MIPS in case of physical bus on 32 bit. */
++#define PVR_MIPSFW_CACHED_POLICY (PVR_MIPSFW_WRITEBACK_CACHE_POLICY)
++/* Cached policy used by MIPS in case of physical bus on more than 32 bit. */
++#define PVR_MIPSFW_CACHED_POLICY_ABOVE_32BIT (PVR_MIPSFW_WRITETHROUGH_CACHE_POLICY)
++/* Total number of Remap entries. */
++#define PVR_MIPSFW_NUMBER_OF_REMAP_ENTRIES (2 * PVR_MIPSFW_NUMBER_OF_TLB_ENTRIES)
++
++/* MIPS EntryLo/PTE format. */
++
++#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_SHIFT (31U)
++#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_CLRMSK (0X7FFFFFFF)
++#define PVR_MIPSFW_ENTRYLO_READ_INHIBIT_EN (0X80000000)
++
++#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_SHIFT (30U)
++#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_CLRMSK (0XBFFFFFFF)
++#define PVR_MIPSFW_ENTRYLO_EXEC_INHIBIT_EN (0X40000000)
++
++/* Page Frame Number */
++#define PVR_MIPSFW_ENTRYLO_PFN_SHIFT (6)
++#define PVR_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT (12)
++/* Mask used for the MIPS Page Table in case of physical bus on 32 bit. */
++#define PVR_MIPSFW_ENTRYLO_PFN_MASK (0x03FFFFC0)
++#define PVR_MIPSFW_ENTRYLO_PFN_SIZE (20)
++/* Mask used for the MIPS Page Table in case of physical bus on more than 32 bit. */
++#define PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT (0x3FFFFFC0)
++#define PVR_MIPSFW_ENTRYLO_PFN_SIZE_ABOVE_32BIT (24)
++#define PVR_MIPSFW_ADDR_TO_ENTRYLO_PFN_RSHIFT (PVR_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT - \
++					       PVR_MIPSFW_ENTRYLO_PFN_SHIFT)
++
++#define PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT (3U)
++#define PVR_MIPSFW_ENTRYLO_CACHE_POLICY_CLRMSK (0XFFFFFFC7)
++
++#define PVR_MIPSFW_ENTRYLO_DIRTY_SHIFT (2U)
++#define PVR_MIPSFW_ENTRYLO_DIRTY_CLRMSK (0XFFFFFFFB)
++#define PVR_MIPSFW_ENTRYLO_DIRTY_EN (0X00000004)
++
++#define PVR_MIPSFW_ENTRYLO_VALID_SHIFT (1U)
++#define PVR_MIPSFW_ENTRYLO_VALID_CLRMSK (0XFFFFFFFD)
++#define PVR_MIPSFW_ENTRYLO_VALID_EN (0X00000002)
++
++#define PVR_MIPSFW_ENTRYLO_GLOBAL_SHIFT (0U)
++#define PVR_MIPSFW_ENTRYLO_GLOBAL_CLRMSK (0XFFFFFFFE)
++#define PVR_MIPSFW_ENTRYLO_GLOBAL_EN (0X00000001)
++
++#define PVR_MIPSFW_ENTRYLO_DVG (PVR_MIPSFW_ENTRYLO_DIRTY_EN | \
++				PVR_MIPSFW_ENTRYLO_VALID_EN | \
++				PVR_MIPSFW_ENTRYLO_GLOBAL_EN)
++#define PVR_MIPSFW_ENTRYLO_UNCACHED (PVR_MIPSFW_UNCACHED_CACHE_POLICY << \
++				     PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT)
++#define PVR_MIPSFW_ENTRYLO_DVG_UNCACHED (PVR_MIPSFW_ENTRYLO_DVG | \
++					 PVR_MIPSFW_ENTRYLO_UNCACHED)
++
++/* Remap Range Config Addr Out. */
++/* These defines refer to the upper half of the Remap Range Config register. */
++#define PVR_MIPSFW_REMAP_RANGE_ADDR_OUT_MASK (0x0FFFFFF0)
++#define PVR_MIPSFW_REMAP_RANGE_ADDR_OUT_SHIFT (4) /* wrt upper half of the register. */
++#define PVR_MIPSFW_REMAP_RANGE_ADDR_OUT_ALIGNSHIFT (12)
++#define PVR_MIPSFW_ADDR_TO_RR_ADDR_OUT_RSHIFT (PVR_MIPSFW_REMAP_RANGE_ADDR_OUT_ALIGNSHIFT - \
++					       PVR_MIPSFW_REMAP_RANGE_ADDR_OUT_SHIFT)
++
++/*
++ * Pages to trampoline problematic physical addresses:
++ *   - PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN : 0x1FC0_0000
++ *   - PVR_MIPSFW_DATA_REMAP_PHYS_ADDR_IN : 0x1FC0_1000
++ *   - PVR_MIPSFW_CODE_REMAP_PHYS_ADDR_IN : 0x1FC0_2000
++ *   - (benign trampoline)               : 0x1FC0_3000
++ * that would otherwise be erroneously remapped by the MIPS wrapper.
++ * (see "Firmware virtual layout and remap configuration" section below)
 + */
-+bool ofd_seals_valid(const struct dentry *dentry, unsigned int seals)
-+{
-+	return !(seals & ~ofd_seals_known(dentry));
-+}
 +
++#define PVR_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES (2)
++#define PVR_MIPSFW_TRAMPOLINE_NUMPAGES BIT(PVR_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES)
++#define PVR_MIPSFW_TRAMPOLINE_SIZE (PVR_MIPSFW_TRAMPOLINE_NUMPAGES << \
++				    PVR_MIPSFW_LOG2_PAGE_SIZE_4K)
++#define PVR_MIPSFW_TRAMPOLINE_LOG2_SEGMENT_SIZE (PVR_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES + \
++						 PVR_MIPSFW_LOG2_PAGE_SIZE_4K)
++
++#define PVR_MIPSFW_TRAMPOLINE_TARGET_PHYS_ADDR (PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN)
++#define PVR_MIPSFW_TRAMPOLINE_OFFSET(a) ((a) - PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN)
++
++#define PVR_MIPSFW_SENSITIVE_ADDR(a) (PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN == \
++				      (~((1 << PVR_MIPSFW_TRAMPOLINE_LOG2_SEGMENT_SIZE) - 1) \
++				       & (a)))
++
++/* Firmware virtual layout and remap configuration. */
++/*
++ * For each remap region we define:
++ * - the virtual base used by the Firmware to access code/data through that region
++ * - the microAptivAP physical address correspondent to the virtual base address,
++ *   used as input address and remapped to the actual physical address
++ * - log2 of size of the region remapped by the MIPS wrapper, i.e. number of bits from
++ *   the bottom of the base input address that survive onto the output address
++ *   (this defines both the alignment and the maximum size of the remapped region)
++ * - one or more code/data segments within the remapped region.
++ */
++
++/* Boot remap setup. */
++#define PVR_MIPSFW_BOOT_REMAP_VIRTUAL_BASE (0xBFC00000)
++#define PVR_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN (0x1FC00000)
++#define PVR_MIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE (12)
++#define PVR_MIPSFW_BOOT_NMI_CODE_VIRTUAL_BASE (PVR_MIPSFW_BOOT_REMAP_VIRTUAL_BASE)
++
++/* Data remap setup. */
++#define PVR_MIPSFW_DATA_REMAP_VIRTUAL_BASE (0xBFC01000)
++#define PVR_MIPSFW_DATA_CACHED_REMAP_VIRTUAL_BASE (0x9FC01000)
++#define PVR_MIPSFW_DATA_REMAP_PHYS_ADDR_IN (0x1FC01000)
++#define PVR_MIPSFW_DATA_REMAP_LOG2_SEGMENT_SIZE (12)
++#define PVR_MIPSFW_BOOT_NMI_DATA_VIRTUAL_BASE (PVR_MIPSFW_DATA_REMAP_VIRTUAL_BASE)
++
++/* Code remap setup. */
++#define PVR_MIPSFW_CODE_REMAP_VIRTUAL_BASE (0x9FC02000)
++#define PVR_MIPSFW_CODE_REMAP_PHYS_ADDR_IN (0x1FC02000)
++#define PVR_MIPSFW_CODE_REMAP_LOG2_SEGMENT_SIZE (12)
++#define PVR_MIPSFW_EXCEPTIONS_VIRTUAL_BASE (PVR_MIPSFW_CODE_REMAP_VIRTUAL_BASE)
++
++/* Permanent mappings setup. */
++#define PVR_MIPSFW_PT_VIRTUAL_BASE (0xCF000000)
++#define PVR_MIPSFW_REGISTERS_VIRTUAL_BASE (0xCF800000)
++#define PVR_MIPSFW_STACK_VIRTUAL_BASE (0xCF600000)
++
++/* Bootloader configuration data. */
++/*
++ * Bootloader configuration offset (where PVR_MIPSFW_BOOT_DATA lives)
++ * within the bootloader/NMI data page.
++ */
++#define PVR_MIPSFW_BOOTLDR_CONF_OFFSET (0x0)
++
++/* NMI shared data. */
++/* Base address of the shared data within the bootloader/NMI data page. */
++#define PVR_MIPSFW_NMI_SHARED_DATA_BASE (0x100)
++/* Size used by Debug dump data. */
++#define PVR_MIPSFW_NMI_SHARED_SIZE (0x2B0)
++/* Offsets in the NMI shared area in 32-bit words. */
++#define PVR_MIPSFW_NMI_SYNC_FLAG_OFFSET (0x0)
++#define PVR_MIPSFW_NMI_STATE_OFFSET (0x1)
++#define PVR_MIPSFW_NMI_ERROR_STATE_SET (0x1)
++
++/* MIPS boot stage. */
++#define PVR_MIPSFW_BOOT_STAGE_OFFSET (0x400)
++
++/*
++ * MIPS private data in the bootloader data page.
++ * Memory below this offset is used by the FW only, no interface data allowed.
++ */
++#define PVR_MIPSFW_PRIVATE_DATA_OFFSET (0x800)
++
++struct pvr_mipsfw_boot_data {
++	u64 stack_phys_addr;
++	u64 reg_base;
++	u64 pt_phys_addr[PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES];
++	u32 pt_log2_page_size;
++	u32 pt_num_pages;
++	u32 reserved1;
++	u32 reserved2;
++};
++
++#define PVR_MIPSFW_GET_OFFSET_IN_DWORDS(offset) ((offset) / sizeof(u32))
++#define PVR_MIPSFW_GET_OFFSET_IN_QWORDS(offset) ((offset) / sizeof(u64))
++
++/* Used for compatibility checks. */
++#define PVR_MIPSFW_ARCHTYPE_VER_CLRMSK (0xFFFFE3FFU)
++#define PVR_MIPSFW_ARCHTYPE_VER_SHIFT (10U)
++#define PVR_MIPSFW_CORE_ID_VALUE (0x001U)
++#define PVR_FW_PROCESSOR_MIPS "MIPS"
++
++/* microAptivAP cache line size. */
++#define PVR_MIPSFW_MICROAPTIVEAP_CACHELINE_SIZE (16U)
++
++/*
++ * The SOCIF transactions are identified with the top 16 bits of the physical address emitted by
++ * the MIPS.
++ */
++#define PVR_MIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN (16U)
++
++/* Values to put in the MIPS selectors for performance counters. */
++/* Icache accesses in COUNTER0. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_ICACHE_ACCESSES_C0 (9U)
++/* Icache misses in COUNTER1. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_ICACHE_MISSES_C1 (9U)
++
++/* Dcache accesses in COUNTER0. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_DCACHE_ACCESSES_C0 (10U)
++/* Dcache misses in COUNTER1. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_DCACHE_MISSES_C1 (11U)
++
++/* ITLB instruction accesses in COUNTER0. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_ITLB_INSTR_ACCESSES_C0 (5U)
++/* JTLB instruction accesses misses in COUNTER1. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_JTLB_INSTR_MISSES_C1 (7U)
++
++  /* Instructions completed in COUNTER0. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_INSTR_COMPLETED_C0 (1U)
++/* JTLB data misses in COUNTER1. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_JTLB_DATA_MISSES_C1 (8U)
++
++/* Shift for the Event field in the MIPS perf ctrl registers. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_EVENT_SHIFT (5U)
++
++/* Additional flags for performance counters. See MIPS manual for further reference. */
++#define PVR_MIPSFW_PERF_COUNT_CTRL_COUNT_USER_MODE (8U)
++#define PVR_MIPSFW_PERF_COUNT_CTRL_COUNT_KERNEL_MODE (2U)
++#define PVR_MIPSFW_PERF_COUNT_CTRL_COUNT_EXL (1U)
++
++#define PVR_MIPSFW_C0_NBHWIRQ	8
++
++/* Macros to decode C0_Cause register. */
++#define PVR_MIPSFW_C0_CAUSE_EXCCODE(cause) (((cause) & 0x7c) >> 2)
++#define PVR_MIPSFW_C0_CAUSE_EXCCODE_FWERROR 9
++/* Use only when Coprocessor Unusable exception. */
++#define PVR_MIPSFW_C0_CAUSE_UNUSABLE_UNIT(cause) (((cause) >> 28) & 0x3)
++#define PVR_MIPSFW_C0_CAUSE_PENDING_HWIRQ(cause) (((cause) & 0x3fc00) >> 10)
++#define PVR_MIPSFW_C0_CAUSE_FDCIPENDING BIT(21)
++#define PVR_MIPSFW_C0_CAUSE_IV BIT(23)
++#define PVR_MIPSFW_C0_CAUSE_IC BIT(25)
++#define PVR_MIPSFW_C0_CAUSE_PCIPENDING BIT(26)
++#define PVR_MIPSFW_C0_CAUSE_TIPENDING BIT(30)
++#define PVR_MIPSFW_C0_CAUSE_BRANCH_DELAY BIT(31)
++
++/* Macros to decode C0_Debug register. */
++#define PVR_MIPSFW_C0_DEBUG_EXCCODE(debug) (((debug) >> 10) & 0x1f)
++#define PVR_MIPSFW_C0_DEBUG_DSS BIT(0)
++#define PVR_MIPSFW_C0_DEBUG_DBP BIT(1)
++#define PVR_MIPSFW_C0_DEBUG_DDBL BIT(2)
++#define PVR_MIPSFW_C0_DEBUG_DDBS BIT(3)
++#define PVR_MIPSFW_C0_DEBUG_DIB BIT(4)
++#define PVR_MIPSFW_C0_DEBUG_DINT BIT(5)
++#define PVR_MIPSFW_C0_DEBUG_DIBIMPR BIT(6)
++#define PVR_MIPSFW_C0_DEBUG_DDBLIMPR BIT(18)
++#define PVR_MIPSFW_C0_DEBUG_DDBSIMPR BIT(19)
++#define PVR_MIPSFW_C0_DEBUG_IEXI BIT(20)
++#define PVR_MIPSFW_C0_DEBUG_DBUSEP BIT(21)
++#define PVR_MIPSFW_C0_DEBUG_CACHEEP BIT(22)
++#define PVR_MIPSFW_C0_DEBUG_MCHECKP BIT(23)
++#define PVR_MIPSFW_C0_DEBUG_IBUSEP BIT(24)
++#define PVR_MIPSFW_C0_DEBUG_DM BIT(30)
++#define PVR_MIPSFW_C0_DEBUG_DBD BIT(31)
++
++/* Macros to decode TLB entries. */
++#define PVR_MIPSFW_TLB_GET_MASK(page_mask) (((page_mask) >> 13) & 0XFFFFU)
++/* Page size in KB. */
++#define PVR_MIPSFW_TLB_GET_PAGE_SIZE(page_mask) ((((page_mask) | 0x1FFF) + 1) >> 11)
++/* Page size in KB. */
++#define PVR_MIPSFW_TLB_GET_PAGE_MASK(page_size) ((((page_size) << 11) - 1) & ~0x7FF)
++#define PVR_MIPSFW_TLB_GET_VPN2(entry_hi) ((entry_hi) >> 13)
++#define PVR_MIPSFW_TLB_GET_COHERENCY(entry_lo) (((entry_lo) >> 3) & 0x7U)
++#define PVR_MIPSFW_TLB_GET_PFN(entry_lo) (((entry_lo) >> 6) & 0XFFFFFU)
++/* GET_PA uses a non-standard PFN mask for 36 bit addresses. */
++#define PVR_MIPSFW_TLB_GET_PA(entry_lo) (((u64)(entry_lo) & \
++					  PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT) << 6)
++#define PVR_MIPSFW_TLB_GET_INHIBIT(entry_lo) (((entry_lo) >> 30) & 0x3U)
++#define PVR_MIPSFW_TLB_GET_DGV(entry_lo) ((entry_lo) & 0x7U)
++#define PVR_MIPSFW_TLB_GLOBAL BIT(0)
++#define PVR_MIPSFW_TLB_VALID BIT(1)
++#define PVR_MIPSFW_TLB_DIRTY BIT(2)
++#define PVR_MIPSFW_TLB_XI BIT(30)
++#define PVR_MIPSFW_TLB_RI BIT(31)
++
++#define PVR_MIPSFW_REMAP_GET_REGION_SIZE(region_size_encoding) (1 << (((region_size_encoding) \
++								      + 1) << 1))
++
++struct pvr_mips_tlb_entry {
++	u32 tlb_page_mask;
++	u32 tlb_hi;
++	u32 tlb_lo0;
++	u32 tlb_lo1;
++};
++
++struct pvr_mips_remap_entry {
++	u32 remap_addr_in;  /* Always 4k aligned. */
++	u32 remap_addr_out; /* Always 4k aligned. */
++	u32 remap_region_size;
++};
++
++struct pvr_mips_state {
++	u32 error_state; /* This must come first in the structure. */
++	u32 error_epc;
++	u32 status_register;
++	u32 cause_register;
++	u32 bad_register;
++	u32 epc;
++	u32 sp;
++	u32 debug;
++	u32 depc;
++	u32 bad_instr;
++	u32 unmapped_address;
++	struct pvr_mips_tlb_entry tlb[PVR_MIPSFW_NUMBER_OF_TLB_ENTRIES];
++	struct pvr_mips_remap_entry remap[PVR_MIPSFW_NUMBER_OF_REMAP_ENTRIES];
++};
++
++#include "pvr_fw_mips_internal_check.h"
++
++#endif /* PVR_FW_MIPS_INTERNAL_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips_internal_check.h b/drivers/gpu/drm/imagination/pvr_fw_mips_internal_check.h
+new file mode 100644
+index 000000000000..efa41b5c41f9
+--- /dev/null
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips_internal_check.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
++/* Copyright (c) 2023 Imagination Technologies Ltd. */
++
++#ifndef PVR_FW_MIPS_INTERNAL_CHECK_H
++#define PVR_FW_MIPS_INTERNAL_CHECK_H
++
++#include "pvr_check.h"
++
++OFFSET_CHECK(struct pvr_mips_tlb_entry, tlb_page_mask, 0);
++OFFSET_CHECK(struct pvr_mips_tlb_entry, tlb_hi, 4);
++OFFSET_CHECK(struct pvr_mips_tlb_entry, tlb_lo0, 8);
++OFFSET_CHECK(struct pvr_mips_tlb_entry, tlb_lo1, 12);
++SIZE_CHECK(struct pvr_mips_tlb_entry, 16);
++
++OFFSET_CHECK(struct pvr_mips_remap_entry, remap_addr_in, 0);
++OFFSET_CHECK(struct pvr_mips_remap_entry, remap_addr_out, 4);
++OFFSET_CHECK(struct pvr_mips_remap_entry, remap_region_size, 8);
++SIZE_CHECK(struct pvr_mips_remap_entry, 12);
++
++OFFSET_CHECK(struct pvr_mips_state, error_state, 0);
++OFFSET_CHECK(struct pvr_mips_state, error_epc, 4);
++OFFSET_CHECK(struct pvr_mips_state, status_register, 8);
++OFFSET_CHECK(struct pvr_mips_state, cause_register, 12);
++OFFSET_CHECK(struct pvr_mips_state, bad_register, 16);
++OFFSET_CHECK(struct pvr_mips_state, epc, 20);
++OFFSET_CHECK(struct pvr_mips_state, sp, 24);
++OFFSET_CHECK(struct pvr_mips_state, debug, 28);
++OFFSET_CHECK(struct pvr_mips_state, depc, 32);
++OFFSET_CHECK(struct pvr_mips_state, bad_instr, 36);
++OFFSET_CHECK(struct pvr_mips_state, unmapped_address, 40);
++OFFSET_CHECK(struct pvr_mips_state, tlb, 44);
++OFFSET_CHECK(struct pvr_mips_state, remap, 300);
++SIZE_CHECK(struct pvr_mips_state, 684);
++
++#endif /* PVR_FW_MIPS_INTERNAL_CHECK_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h
+deleted file mode 100644
+index 83cdc57812d7..000000000000
+--- a/drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h
++++ /dev/null
+@@ -1,335 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+-/* Copyright (c) 2023 Imagination Technologies Ltd. */
+-
+-#ifndef PVR_ROGUE_MIPS_INTERNAL_H
+-#define PVR_ROGUE_MIPS_INTERNAL_H
+-
+-#include <linux/bits.h>
+-#include <linux/types.h>
+-
+-/* Utility defines for memory management. */
+-#define ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K (12)
+-#define ROGUE_MIPSFW_PAGE_SIZE_4K (0x1 << ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K)
+-#define ROGUE_MIPSFW_PAGE_MASK_4K (ROGUE_MIPSFW_PAGE_SIZE_4K - 1)
+-#define ROGUE_MIPSFW_LOG2_PAGE_SIZE_64K (16)
+-#define ROGUE_MIPSFW_PAGE_SIZE_64K (0x1 << ROGUE_MIPSFW_LOG2_PAGE_SIZE_64K)
+-#define ROGUE_MIPSFW_PAGE_MASK_64K (ROGUE_MIPSFW_PAGE_SIZE_64K - 1)
+-#define ROGUE_MIPSFW_LOG2_PAGE_SIZE_256K (18)
+-#define ROGUE_MIPSFW_PAGE_SIZE_256K (0x1 << ROGUE_MIPSFW_LOG2_PAGE_SIZE_256K)
+-#define ROGUE_MIPSFW_PAGE_MASK_256K (ROGUE_MIPSFW_PAGE_SIZE_256K - 1)
+-#define ROGUE_MIPSFW_LOG2_PAGE_SIZE_1MB (20)
+-#define ROGUE_MIPSFW_PAGE_SIZE_1MB (0x1 << ROGUE_MIPSFW_LOG2_PAGE_SIZE_1MB)
+-#define ROGUE_MIPSFW_PAGE_MASK_1MB (ROGUE_MIPSFW_PAGE_SIZE_1MB - 1)
+-#define ROGUE_MIPSFW_LOG2_PAGE_SIZE_4MB (22)
+-#define ROGUE_MIPSFW_PAGE_SIZE_4MB (0x1 << ROGUE_MIPSFW_LOG2_PAGE_SIZE_4MB)
+-#define ROGUE_MIPSFW_PAGE_MASK_4MB (ROGUE_MIPSFW_PAGE_SIZE_4MB - 1)
+-#define ROGUE_MIPSFW_LOG2_PTE_ENTRY_SIZE (2)
+-/* log2 page table sizes dependent on FW heap size and page size (for each OS). */
+-#define ROGUE_MIPSFW_LOG2_PAGETABLE_SIZE_4K(pvr_dev) ((pvr_dev)->fw_dev.fw_heap_info.log2_size - \
+-						      ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K +    \
+-						      ROGUE_MIPSFW_LOG2_PTE_ENTRY_SIZE)
+-#define ROGUE_MIPSFW_LOG2_PAGETABLE_SIZE_64K(pvr_dev) ((pvr_dev)->fw_dev.fw_heap_info.log2_size - \
+-						       ROGUE_MIPSFW_LOG2_PAGE_SIZE_64K +   \
+-						       ROGUE_MIPSFW_LOG2_PTE_ENTRY_SIZE)
+-/* Maximum number of page table pages (both Host and MIPS pages). */
+-#define ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES (4)
+-/* Total number of TLB entries. */
+-#define ROGUE_MIPSFW_NUMBER_OF_TLB_ENTRIES (16)
+-/* "Uncached" caching policy. */
+-#define ROGUE_MIPSFW_UNCACHED_CACHE_POLICY (2)
+-/* "Write-back write-allocate" caching policy. */
+-#define ROGUE_MIPSFW_WRITEBACK_CACHE_POLICY (3)
+-/* "Write-through no write-allocate" caching policy. */
+-#define ROGUE_MIPSFW_WRITETHROUGH_CACHE_POLICY (1)
+-/* Cached policy used by MIPS in case of physical bus on 32 bit. */
+-#define ROGUE_MIPSFW_CACHED_POLICY (ROGUE_MIPSFW_WRITEBACK_CACHE_POLICY)
+-/* Cached policy used by MIPS in case of physical bus on more than 32 bit. */
+-#define ROGUE_MIPSFW_CACHED_POLICY_ABOVE_32BIT (ROGUE_MIPSFW_WRITETHROUGH_CACHE_POLICY)
+-/* Total number of Remap entries. */
+-#define ROGUE_MIPSFW_NUMBER_OF_REMAP_ENTRIES (2 * ROGUE_MIPSFW_NUMBER_OF_TLB_ENTRIES)
+-
+-/* MIPS EntryLo/PTE format. */
+-
+-#define ROGUE_MIPSFW_ENTRYLO_READ_INHIBIT_SHIFT (31U)
+-#define ROGUE_MIPSFW_ENTRYLO_READ_INHIBIT_CLRMSK (0X7FFFFFFF)
+-#define ROGUE_MIPSFW_ENTRYLO_READ_INHIBIT_EN (0X80000000)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_EXEC_INHIBIT_SHIFT (30U)
+-#define ROGUE_MIPSFW_ENTRYLO_EXEC_INHIBIT_CLRMSK (0XBFFFFFFF)
+-#define ROGUE_MIPSFW_ENTRYLO_EXEC_INHIBIT_EN (0X40000000)
+-
+-/* Page Frame Number */
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_SHIFT (6)
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT (12)
+-/* Mask used for the MIPS Page Table in case of physical bus on 32 bit. */
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_MASK (0x03FFFFC0)
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_SIZE (20)
+-/* Mask used for the MIPS Page Table in case of physical bus on more than 32 bit. */
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT (0x3FFFFFC0)
+-#define ROGUE_MIPSFW_ENTRYLO_PFN_SIZE_ABOVE_32BIT (24)
+-#define ROGUE_MIPSFW_ADDR_TO_ENTRYLO_PFN_RSHIFT (ROGUE_MIPSFW_ENTRYLO_PFN_ALIGNSHIFT - \
+-						 ROGUE_MIPSFW_ENTRYLO_PFN_SHIFT)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT (3U)
+-#define ROGUE_MIPSFW_ENTRYLO_CACHE_POLICY_CLRMSK (0XFFFFFFC7)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_DIRTY_SHIFT (2U)
+-#define ROGUE_MIPSFW_ENTRYLO_DIRTY_CLRMSK (0XFFFFFFFB)
+-#define ROGUE_MIPSFW_ENTRYLO_DIRTY_EN (0X00000004)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_VALID_SHIFT (1U)
+-#define ROGUE_MIPSFW_ENTRYLO_VALID_CLRMSK (0XFFFFFFFD)
+-#define ROGUE_MIPSFW_ENTRYLO_VALID_EN (0X00000002)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_GLOBAL_SHIFT (0U)
+-#define ROGUE_MIPSFW_ENTRYLO_GLOBAL_CLRMSK (0XFFFFFFFE)
+-#define ROGUE_MIPSFW_ENTRYLO_GLOBAL_EN (0X00000001)
+-
+-#define ROGUE_MIPSFW_ENTRYLO_DVG (ROGUE_MIPSFW_ENTRYLO_DIRTY_EN | \
+-				  ROGUE_MIPSFW_ENTRYLO_VALID_EN | \
+-				  ROGUE_MIPSFW_ENTRYLO_GLOBAL_EN)
+-#define ROGUE_MIPSFW_ENTRYLO_UNCACHED (ROGUE_MIPSFW_UNCACHED_CACHE_POLICY << \
+-				       ROGUE_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT)
+-#define ROGUE_MIPSFW_ENTRYLO_DVG_UNCACHED (ROGUE_MIPSFW_ENTRYLO_DVG | \
+-					   ROGUE_MIPSFW_ENTRYLO_UNCACHED)
+-
+-/* Remap Range Config Addr Out. */
+-/* These defines refer to the upper half of the Remap Range Config register. */
+-#define ROGUE_MIPSFW_REMAP_RANGE_ADDR_OUT_MASK (0x0FFFFFF0)
+-#define ROGUE_MIPSFW_REMAP_RANGE_ADDR_OUT_SHIFT (4) /* wrt upper half of the register. */
+-#define ROGUE_MIPSFW_REMAP_RANGE_ADDR_OUT_ALIGNSHIFT (12)
+-#define ROGUE_MIPSFW_ADDR_TO_RR_ADDR_OUT_RSHIFT (ROGUE_MIPSFW_REMAP_RANGE_ADDR_OUT_ALIGNSHIFT - \
+-						 ROGUE_MIPSFW_REMAP_RANGE_ADDR_OUT_SHIFT)
+-
+-/*
+- * Pages to trampoline problematic physical addresses:
+- *   - ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN : 0x1FC0_0000
+- *   - ROGUE_MIPSFW_DATA_REMAP_PHYS_ADDR_IN : 0x1FC0_1000
+- *   - ROGUE_MIPSFW_CODE_REMAP_PHYS_ADDR_IN : 0x1FC0_2000
+- *   - (benign trampoline)               : 0x1FC0_3000
+- * that would otherwise be erroneously remapped by the MIPS wrapper.
+- * (see "Firmware virtual layout and remap configuration" section below)
+- */
+-
+-#define ROGUE_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES (2)
+-#define ROGUE_MIPSFW_TRAMPOLINE_NUMPAGES BIT(ROGUE_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES)
+-#define ROGUE_MIPSFW_TRAMPOLINE_SIZE (ROGUE_MIPSFW_TRAMPOLINE_NUMPAGES << \
+-				      ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K)
+-#define ROGUE_MIPSFW_TRAMPOLINE_LOG2_SEGMENT_SIZE (ROGUE_MIPSFW_TRAMPOLINE_LOG2_NUMPAGES + \
+-						   ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K)
+-
+-#define ROGUE_MIPSFW_TRAMPOLINE_TARGET_PHYS_ADDR (ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN)
+-#define ROGUE_MIPSFW_TRAMPOLINE_OFFSET(a) ((a) - ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN)
+-
+-#define ROGUE_MIPSFW_SENSITIVE_ADDR(a) (ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN == \
+-					(~((1 << ROGUE_MIPSFW_TRAMPOLINE_LOG2_SEGMENT_SIZE) - 1) \
+-					 & (a)))
+-
+-/* Firmware virtual layout and remap configuration. */
+-/*
+- * For each remap region we define:
+- * - the virtual base used by the Firmware to access code/data through that region
+- * - the microAptivAP physical address correspondent to the virtual base address,
+- *   used as input address and remapped to the actual physical address
+- * - log2 of size of the region remapped by the MIPS wrapper, i.e. number of bits from
+- *   the bottom of the base input address that survive onto the output address
+- *   (this defines both the alignment and the maximum size of the remapped region)
+- * - one or more code/data segments within the remapped region.
+- */
+-
+-/* Boot remap setup. */
+-#define ROGUE_MIPSFW_BOOT_REMAP_VIRTUAL_BASE (0xBFC00000)
+-#define ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN (0x1FC00000)
+-#define ROGUE_MIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE (12)
+-#define ROGUE_MIPSFW_BOOT_NMI_CODE_VIRTUAL_BASE (ROGUE_MIPSFW_BOOT_REMAP_VIRTUAL_BASE)
+-
+-/* Data remap setup. */
+-#define ROGUE_MIPSFW_DATA_REMAP_VIRTUAL_BASE (0xBFC01000)
+-#define ROGUE_MIPSFW_DATA_CACHED_REMAP_VIRTUAL_BASE (0x9FC01000)
+-#define ROGUE_MIPSFW_DATA_REMAP_PHYS_ADDR_IN (0x1FC01000)
+-#define ROGUE_MIPSFW_DATA_REMAP_LOG2_SEGMENT_SIZE (12)
+-#define ROGUE_MIPSFW_BOOT_NMI_DATA_VIRTUAL_BASE (ROGUE_MIPSFW_DATA_REMAP_VIRTUAL_BASE)
+-
+-/* Code remap setup. */
+-#define ROGUE_MIPSFW_CODE_REMAP_VIRTUAL_BASE (0x9FC02000)
+-#define ROGUE_MIPSFW_CODE_REMAP_PHYS_ADDR_IN (0x1FC02000)
+-#define ROGUE_MIPSFW_CODE_REMAP_LOG2_SEGMENT_SIZE (12)
+-#define ROGUE_MIPSFW_EXCEPTIONS_VIRTUAL_BASE (ROGUE_MIPSFW_CODE_REMAP_VIRTUAL_BASE)
+-
+-/* Permanent mappings setup. */
+-#define ROGUE_MIPSFW_PT_VIRTUAL_BASE (0xCF000000)
+-#define ROGUE_MIPSFW_REGISTERS_VIRTUAL_BASE (0xCF800000)
+-#define ROGUE_MIPSFW_STACK_VIRTUAL_BASE (0xCF600000)
+-
+-/* Bootloader configuration data. */
+-/*
+- * Bootloader configuration offset (where ROGUE_MIPSFW_BOOT_DATA lives)
+- * within the bootloader/NMI data page.
+- */
+-#define ROGUE_MIPSFW_BOOTLDR_CONF_OFFSET (0x0)
+-
+-/* NMI shared data. */
+-/* Base address of the shared data within the bootloader/NMI data page. */
+-#define ROGUE_MIPSFW_NMI_SHARED_DATA_BASE (0x100)
+-/* Size used by Debug dump data. */
+-#define ROGUE_MIPSFW_NMI_SHARED_SIZE (0x2B0)
+-/* Offsets in the NMI shared area in 32-bit words. */
+-#define ROGUE_MIPSFW_NMI_SYNC_FLAG_OFFSET (0x0)
+-#define ROGUE_MIPSFW_NMI_STATE_OFFSET (0x1)
+-#define ROGUE_MIPSFW_NMI_ERROR_STATE_SET (0x1)
+-
+-/* MIPS boot stage. */
+-#define ROGUE_MIPSFW_BOOT_STAGE_OFFSET (0x400)
+-
+-/*
+- * MIPS private data in the bootloader data page.
+- * Memory below this offset is used by the FW only, no interface data allowed.
+- */
+-#define ROGUE_MIPSFW_PRIVATE_DATA_OFFSET (0x800)
+-
+-struct rogue_mipsfw_boot_data {
+-	u64 stack_phys_addr;
+-	u64 reg_base;
+-	u64 pt_phys_addr[ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES];
+-	u32 pt_log2_page_size;
+-	u32 pt_num_pages;
+-	u32 reserved1;
+-	u32 reserved2;
+-};
+-
+-#define ROGUE_MIPSFW_GET_OFFSET_IN_DWORDS(offset) ((offset) / sizeof(u32))
+-#define ROGUE_MIPSFW_GET_OFFSET_IN_QWORDS(offset) ((offset) / sizeof(u64))
+-
+-/* Used for compatibility checks. */
+-#define ROGUE_MIPSFW_ARCHTYPE_VER_CLRMSK (0xFFFFE3FFU)
+-#define ROGUE_MIPSFW_ARCHTYPE_VER_SHIFT (10U)
+-#define ROGUE_MIPSFW_CORE_ID_VALUE (0x001U)
+-#define ROGUE_FW_PROCESSOR_MIPS "MIPS"
+-
+-/* microAptivAP cache line size. */
+-#define ROGUE_MIPSFW_MICROAPTIVEAP_CACHELINE_SIZE (16U)
+-
+-/*
+- * The SOCIF transactions are identified with the top 16 bits of the physical address emitted by
+- * the MIPS.
+- */
+-#define ROGUE_MIPSFW_WRAPPER_CONFIG_REGBANK_ADDR_ALIGN (16U)
+-
+-/* Values to put in the MIPS selectors for performance counters. */
+-/* Icache accesses in COUNTER0. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_ICACHE_ACCESSES_C0 (9U)
+-/* Icache misses in COUNTER1. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_ICACHE_MISSES_C1 (9U)
+-
+-/* Dcache accesses in COUNTER0. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_DCACHE_ACCESSES_C0 (10U)
+-/* Dcache misses in COUNTER1. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_DCACHE_MISSES_C1 (11U)
+-
+-/* ITLB instruction accesses in COUNTER0. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_ITLB_INSTR_ACCESSES_C0 (5U)
+-/* JTLB instruction accesses misses in COUNTER1. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_JTLB_INSTR_MISSES_C1 (7U)
+-
+-  /* Instructions completed in COUNTER0. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_INSTR_COMPLETED_C0 (1U)
+-/* JTLB data misses in COUNTER1. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_JTLB_DATA_MISSES_C1 (8U)
+-
+-/* Shift for the Event field in the MIPS perf ctrl registers. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_EVENT_SHIFT (5U)
+-
+-/* Additional flags for performance counters. See MIPS manual for further reference. */
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_COUNT_USER_MODE (8U)
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_COUNT_KERNEL_MODE (2U)
+-#define ROGUE_MIPSFW_PERF_COUNT_CTRL_COUNT_EXL (1U)
+-
+-#define ROGUE_MIPSFW_C0_NBHWIRQ	8
+-
+-/* Macros to decode C0_Cause register. */
+-#define ROGUE_MIPSFW_C0_CAUSE_EXCCODE(cause) (((cause) & 0x7c) >> 2)
+-#define ROGUE_MIPSFW_C0_CAUSE_EXCCODE_FWERROR 9
+-/* Use only when Coprocessor Unusable exception. */
+-#define ROGUE_MIPSFW_C0_CAUSE_UNUSABLE_UNIT(cause) (((cause) >> 28) & 0x3)
+-#define ROGUE_MIPSFW_C0_CAUSE_PENDING_HWIRQ(cause) (((cause) & 0x3fc00) >> 10)
+-#define ROGUE_MIPSFW_C0_CAUSE_FDCIPENDING BIT(21)
+-#define ROGUE_MIPSFW_C0_CAUSE_IV BIT(23)
+-#define ROGUE_MIPSFW_C0_CAUSE_IC BIT(25)
+-#define ROGUE_MIPSFW_C0_CAUSE_PCIPENDING BIT(26)
+-#define ROGUE_MIPSFW_C0_CAUSE_TIPENDING BIT(30)
+-#define ROGUE_MIPSFW_C0_CAUSE_BRANCH_DELAY BIT(31)
+-
+-/* Macros to decode C0_Debug register. */
+-#define ROGUE_MIPSFW_C0_DEBUG_EXCCODE(debug) (((debug) >> 10) & 0x1f)
+-#define ROGUE_MIPSFW_C0_DEBUG_DSS BIT(0)
+-#define ROGUE_MIPSFW_C0_DEBUG_DBP BIT(1)
+-#define ROGUE_MIPSFW_C0_DEBUG_DDBL BIT(2)
+-#define ROGUE_MIPSFW_C0_DEBUG_DDBS BIT(3)
+-#define ROGUE_MIPSFW_C0_DEBUG_DIB BIT(4)
+-#define ROGUE_MIPSFW_C0_DEBUG_DINT BIT(5)
+-#define ROGUE_MIPSFW_C0_DEBUG_DIBIMPR BIT(6)
+-#define ROGUE_MIPSFW_C0_DEBUG_DDBLIMPR BIT(18)
+-#define ROGUE_MIPSFW_C0_DEBUG_DDBSIMPR BIT(19)
+-#define ROGUE_MIPSFW_C0_DEBUG_IEXI BIT(20)
+-#define ROGUE_MIPSFW_C0_DEBUG_DBUSEP BIT(21)
+-#define ROGUE_MIPSFW_C0_DEBUG_CACHEEP BIT(22)
+-#define ROGUE_MIPSFW_C0_DEBUG_MCHECKP BIT(23)
+-#define ROGUE_MIPSFW_C0_DEBUG_IBUSEP BIT(24)
+-#define ROGUE_MIPSFW_C0_DEBUG_DM BIT(30)
+-#define ROGUE_MIPSFW_C0_DEBUG_DBD BIT(31)
+-
+-/* Macros to decode TLB entries. */
+-#define ROGUE_MIPSFW_TLB_GET_MASK(page_mask) (((page_mask) >> 13) & 0XFFFFU)
+-/* Page size in KB. */
+-#define ROGUE_MIPSFW_TLB_GET_PAGE_SIZE(page_mask) ((((page_mask) | 0x1FFF) + 1) >> 11)
+-/* Page size in KB. */
+-#define ROGUE_MIPSFW_TLB_GET_PAGE_MASK(page_size) ((((page_size) << 11) - 1) & ~0x7FF)
+-#define ROGUE_MIPSFW_TLB_GET_VPN2(entry_hi) ((entry_hi) >> 13)
+-#define ROGUE_MIPSFW_TLB_GET_COHERENCY(entry_lo) (((entry_lo) >> 3) & 0x7U)
+-#define ROGUE_MIPSFW_TLB_GET_PFN(entry_lo) (((entry_lo) >> 6) & 0XFFFFFU)
+-/* GET_PA uses a non-standard PFN mask for 36 bit addresses. */
+-#define ROGUE_MIPSFW_TLB_GET_PA(entry_lo) (((u64)(entry_lo) & \
+-					    ROGUE_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT) << 6)
+-#define ROGUE_MIPSFW_TLB_GET_INHIBIT(entry_lo) (((entry_lo) >> 30) & 0x3U)
+-#define ROGUE_MIPSFW_TLB_GET_DGV(entry_lo) ((entry_lo) & 0x7U)
+-#define ROGUE_MIPSFW_TLB_GLOBAL BIT(0)
+-#define ROGUE_MIPSFW_TLB_VALID BIT(1)
+-#define ROGUE_MIPSFW_TLB_DIRTY BIT(2)
+-#define ROGUE_MIPSFW_TLB_XI BIT(30)
+-#define ROGUE_MIPSFW_TLB_RI BIT(31)
+-
+-#define ROGUE_MIPSFW_REMAP_GET_REGION_SIZE(region_size_encoding) (1 << (((region_size_encoding) \
+-									+ 1) << 1))
+-
+-struct rogue_mips_tlb_entry {
+-	u32 tlb_page_mask;
+-	u32 tlb_hi;
+-	u32 tlb_lo0;
+-	u32 tlb_lo1;
+-};
+-
+-struct rogue_mips_remap_entry {
+-	u32 remap_addr_in;  /* Always 4k aligned. */
+-	u32 remap_addr_out; /* Always 4k aligned. */
+-	u32 remap_region_size;
+-};
+-
+-struct rogue_mips_state {
+-	u32 error_state; /* This must come first in the structure. */
+-	u32 error_epc;
+-	u32 status_register;
+-	u32 cause_register;
+-	u32 bad_register;
+-	u32 epc;
+-	u32 sp;
+-	u32 debug;
+-	u32 depc;
+-	u32 bad_instr;
+-	u32 unmapped_address;
+-	struct rogue_mips_tlb_entry tlb[ROGUE_MIPSFW_NUMBER_OF_TLB_ENTRIES];
+-	struct rogue_mips_remap_entry remap[ROGUE_MIPSFW_NUMBER_OF_REMAP_ENTRIES];
+-};
+-
+-#include "pvr_rogue_mips_internal_check.h"
+-
+-#endif /* PVR_ROGUE_MIPS_INTERNAL_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h
+deleted file mode 100644
+index 60bc83d7cdbc..000000000000
+--- a/drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h
++++ /dev/null
+@@ -1,35 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
+-/* Copyright (c) 2023 Imagination Technologies Ltd. */
+-
+-#ifndef PVR_ROGUE_MIPS_INTERNAL_CHECK_H
+-#define PVR_ROGUE_MIPS_INTERNAL_CHECK_H
+-
+-#include "pvr_check.h"
+-
+-OFFSET_CHECK(struct rogue_mips_tlb_entry, tlb_page_mask, 0);
+-OFFSET_CHECK(struct rogue_mips_tlb_entry, tlb_hi, 4);
+-OFFSET_CHECK(struct rogue_mips_tlb_entry, tlb_lo0, 8);
+-OFFSET_CHECK(struct rogue_mips_tlb_entry, tlb_lo1, 12);
+-SIZE_CHECK(struct rogue_mips_tlb_entry, 16);
+-
+-OFFSET_CHECK(struct rogue_mips_remap_entry, remap_addr_in, 0);
+-OFFSET_CHECK(struct rogue_mips_remap_entry, remap_addr_out, 4);
+-OFFSET_CHECK(struct rogue_mips_remap_entry, remap_region_size, 8);
+-SIZE_CHECK(struct rogue_mips_remap_entry, 12);
+-
+-OFFSET_CHECK(struct rogue_mips_state, error_state, 0);
+-OFFSET_CHECK(struct rogue_mips_state, error_epc, 4);
+-OFFSET_CHECK(struct rogue_mips_state, status_register, 8);
+-OFFSET_CHECK(struct rogue_mips_state, cause_register, 12);
+-OFFSET_CHECK(struct rogue_mips_state, bad_register, 16);
+-OFFSET_CHECK(struct rogue_mips_state, epc, 20);
+-OFFSET_CHECK(struct rogue_mips_state, sp, 24);
+-OFFSET_CHECK(struct rogue_mips_state, debug, 28);
+-OFFSET_CHECK(struct rogue_mips_state, depc, 32);
+-OFFSET_CHECK(struct rogue_mips_state, bad_instr, 36);
+-OFFSET_CHECK(struct rogue_mips_state, unmapped_address, 40);
+-OFFSET_CHECK(struct rogue_mips_state, tlb, 44);
+-OFFSET_CHECK(struct rogue_mips_state, remap, 300);
+-SIZE_CHECK(struct rogue_mips_state, 684);
+-
+-#endif /* PVR_ROGUE_MIPS_INTERNAL_CHECK_H */
+diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/imagination/pvr_vm_mips.c
+index 4382ad4ff8bd..3a8a357b658b 100644
+--- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
+@@ -3,8 +3,8 @@
+ 
+ #include "pvr_device.h"
+ #include "pvr_gem.h"
++#include "pvr_fw_mips_internal.h"
+ #include "pvr_mmu.h"
+-#include "pvr_rogue_mips_internal.h"
+ #include "pvr_vm.h"
+ #include "pvr_vm_mips.h"
+ 
+@@ -16,7 +16,7 @@
+ #include <linux/vmalloc.h>
+ 
+ #define PVR_MIPS_PT_PAGE_COUNT \
+-	DIV_ROUND_UP(ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * ROGUE_MIPSFW_PAGE_SIZE_4K, PAGE_SIZE)
++	DIV_ROUND_UP(PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * PVR_MIPSFW_PAGE_SIZE_4K, PAGE_SIZE)
+ 
  /**
-  * file_add_seals - add seals to an open file
-  * @file: the open file
-diff --git a/fs/open.c b/fs/open.c
-index 6c85a78fd5db5..1072ea18e7bec 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -33,6 +33,7 @@
- #include <linux/compat.h>
- #include <linux/mnt_idmapping.h>
- #include <linux/filelock.h>
-+#include <linux/ofd_seals.h>
+  * struct pvr_vm_mips_data - MIPS-VM-specific data
+@@ -53,15 +53,15 @@ struct pvr_vm_mips_data {
+ int
+ pvr_vm_mips_init(struct pvr_device *pvr_dev)
+ {
+-	u32 pt_size = 1 << ROGUE_MIPSFW_LOG2_PAGETABLE_SIZE_4K(pvr_dev);
++	u32 pt_size = 1 << PVR_MIPSFW_LOG2_PAGETABLE_SIZE_4K(pvr_dev);
+ 	struct device *dev = from_pvr_device(pvr_dev)->dev;
+ 	struct pvr_vm_mips_data *vm_data;
+ 	u32 phys_bus_width;
+ 	int page_nr;
+ 	int err;
  
- #include "internal.h"
- 
-@@ -1297,6 +1298,20 @@ inline int build_open_flags(const struct open_how *how, struct open_flags *op)
- 	if (how->resolve & ~VALID_RESOLVE_FLAGS)
+-	/* Page table size must be at most ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * 4k pages. */
+-	if (pt_size > ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * SZ_4K)
++	/* Page table size must be at most PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * 4k pages. */
++	if (pt_size > PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * SZ_4K)
  		return -EINVAL;
  
-+	if (how->seals & ~(u64)(OFD_SEALS_SOCK | OFD_SEALS_DIR))
-+		return -EINVAL;
-+	/*
-+	 * Creating or truncating a file can happen before it's known what kind
-+	 * it is, but only works for a regular file, or a directory for mkdir.
-+	 */
-+	if (flags & (O_CREAT | O_TRUNC | __O_TMPFILE)) {
-+		u64 valid = O_IS_MKDIR(flags) ? OFD_SEALS_DIR : OFD_SEALS_FILE;
-+
-+		if (how->seals & ~valid)
-+			return -EINVAL;
-+	}
-+	op->seals = how->seals;
-+
- 	/* Scoping flags are mutually exclusive. */
- 	if ((how->resolve & RESOLVE_BENEATH) && (how->resolve & RESOLVE_IN_ROOT))
- 		return -EINVAL;
-diff --git a/include/linux/fcntl.h b/include/linux/fcntl.h
-index ff0c3e04e1b31..50076e5c8a901 100644
---- a/include/linux/fcntl.h
-+++ b/include/linux/fcntl.h
-@@ -54,7 +54,8 @@ static inline bool O_IS_MKDIR(unsigned int flags)
+ 	if (PVR_FEATURE_VALUE(pvr_dev, phys_bus_width, &phys_bus_width))
+@@ -94,11 +94,11 @@ pvr_vm_mips_init(struct pvr_device *pvr_dev)
+ 		goto err_free_pages;
+ 	}
  
- /* List of all open_how "versions". */
- #define OPEN_HOW_SIZE_VER0	24 /* sizeof first published struct */
--#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER0
-+#define OPEN_HOW_SIZE_VER1	32 /* added seals */
-+#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER1
+-	vm_data->pfn_mask = (phys_bus_width > 32) ? ROGUE_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT :
+-						    ROGUE_MIPSFW_ENTRYLO_PFN_MASK;
++	vm_data->pfn_mask = (phys_bus_width > 32) ? PVR_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT :
++						    PVR_MIPSFW_ENTRYLO_PFN_MASK;
  
- #ifndef force_o_largefile
- #define force_o_largefile() (!IS_ENABLED(CONFIG_ARCH_32BIT_OFF_T))
-diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
-index 416e63dd425c5..330dd5f2c8e97 100644
---- a/include/linux/ofd_seals.h
-+++ b/include/linux/ofd_seals.h
-@@ -23,6 +23,7 @@ static inline bool file_sealed(const struct file *file, unsigned int seals)
- 	return unlikely(READ_ONCE(file->f_seals) & seals);
+-	vm_data->cache_policy = (phys_bus_width > 32) ? ROGUE_MIPSFW_CACHED_POLICY_ABOVE_32BIT :
+-							ROGUE_MIPSFW_CACHED_POLICY;
++	vm_data->cache_policy = (phys_bus_width > 32) ? PVR_MIPSFW_CACHED_POLICY_ABOVE_32BIT :
++							PVR_MIPSFW_CACHED_POLICY;
+ 
+ 	pvr_dev->fw_dev.processor_data.mips_data.vm_data = vm_data;
+ 
+@@ -142,15 +142,15 @@ get_mips_pte_flags(bool read, bool write, u32 cache_policy)
+ 	u32 flags = 0;
+ 
+ 	if (read && write) /* Read/write. */
+-		flags |= ROGUE_MIPSFW_ENTRYLO_DIRTY_EN;
++		flags |= PVR_MIPSFW_ENTRYLO_DIRTY_EN;
+ 	else if (write)    /* Write only. */
+-		flags |= ROGUE_MIPSFW_ENTRYLO_READ_INHIBIT_EN;
++		flags |= PVR_MIPSFW_ENTRYLO_READ_INHIBIT_EN;
+ 	else
+ 		WARN_ON(!read);
+ 
+-	flags |= cache_policy << ROGUE_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT;
++	flags |= cache_policy << PVR_MIPSFW_ENTRYLO_CACHE_POLICY_SHIFT;
+ 
+-	flags |= ROGUE_MIPSFW_ENTRYLO_VALID_EN | ROGUE_MIPSFW_ENTRYLO_GLOBAL_EN;
++	flags |= PVR_MIPSFW_ENTRYLO_VALID_EN | PVR_MIPSFW_ENTRYLO_GLOBAL_EN;
+ 
+ 	return flags;
  }
+@@ -188,15 +188,15 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
+ 	    start >= ROGUE_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
+ 	    end < ROGUE_FW_HEAP_BASE ||
+ 	    end >= ROGUE_FW_HEAP_BASE + fw_dev->fw_heap_info.raw_size ||
+-	    (start & ROGUE_MIPSFW_PAGE_MASK_4K) ||
+-	    ((end + 1) & ROGUE_MIPSFW_PAGE_MASK_4K))
++	    (start & PVR_MIPSFW_PAGE_MASK_4K) ||
++	    ((end + 1) & PVR_MIPSFW_PAGE_MASK_4K))
+ 		return -EINVAL;
  
-+bool ofd_seals_valid(const struct dentry *dentry, unsigned int seals);
- int file_add_seals(struct file *file, unsigned int seals);
- long ofd_seals_fcntl(struct file *file, unsigned int cmd, unsigned int seals);
+-	start_pfn = (start & fw_dev->fw_heap_info.offset_mask) >> ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
+-	end_pfn = (end & fw_dev->fw_heap_info.offset_mask) >> ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
++	start_pfn = (start & fw_dev->fw_heap_info.offset_mask) >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
++	end_pfn = (end & fw_dev->fw_heap_info.offset_mask) >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
  
-diff --git a/include/uapi/linux/openat2.h b/include/uapi/linux/openat2.h
-index 575c2c59d14a9..c9196f77d36f3 100644
---- a/include/uapi/linux/openat2.h
-+++ b/include/uapi/linux/openat2.h
-@@ -15,11 +15,13 @@
-  * @flags: O_* flags.
-  * @mode: O_CREAT/O_TMPFILE file mode.
-  * @resolve: RESOLVE_* flags.
-+ * @seals: F_OFD_SEAL_* values that the open file gets.
-  */
- struct open_how {
- 	__u64 flags;
- 	__u64 mode;
- 	__u64 resolve;
-+	__u64 seals;
- };
+ 	if (pvr_obj->flags & PVR_BO_FW_FLAGS_DEVICE_UNCACHED)
+-		cache_policy = ROGUE_MIPSFW_UNCACHED_CACHE_POLICY;
++		cache_policy = PVR_MIPSFW_UNCACHED_CACHE_POLICY;
+ 	else
+ 		cache_policy = vm_data->cache_policy;
  
- /*
-diff --git a/tools/testing/selftests/filesystems/openat2/helpers.h b/tools/testing/selftests/filesystems/openat2/helpers.h
-index 3f01fb68c5a6d..d04ddf1adf7df 100644
---- a/tools/testing/selftests/filesystems/openat2/helpers.h
-+++ b/tools/testing/selftests/filesystems/openat2/helpers.h
-@@ -21,7 +21,8 @@
- #define BUILD_BUG_ON(e) ((void)(sizeof(struct { int:(-!!(e)); })))
+@@ -208,13 +208,13 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
  
- #define OPEN_HOW_SIZE_VER0	24 /* sizeof first published struct */
--#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER0
-+#define OPEN_HOW_SIZE_VER1	32 /* added seals */
-+#define OPEN_HOW_SIZE_LATEST	OPEN_HOW_SIZE_VER1
+ 		err = pvr_fw_object_get_dma_addr(fw_obj,
+ 						 (pfn - start_pfn) <<
+-						 ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K,
++						 PVR_MIPSFW_LOG2_PAGE_SIZE_4K,
+ 						 &dma_addr);
+ 		if (err)
+ 			goto err_unmap_pages;
  
- __maybe_unused
- static bool needs_openat2(const struct open_how *how)
-@@ -122,7 +123,7 @@ static void __detect_openat2_supported(void)
- 	struct open_how how = {};
- 	int fd;
+-		pte = ((dma_addr >> ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K)
+-		       << ROGUE_MIPSFW_ENTRYLO_PFN_SHIFT) & vm_data->pfn_mask;
++		pte = ((dma_addr >> PVR_MIPSFW_LOG2_PAGE_SIZE_4K)
++		       << PVR_MIPSFW_ENTRYLO_PFN_SHIFT) & vm_data->pfn_mask;
+ 		pte |= pte_flags;
  
--	BUILD_BUG_ON(sizeof(struct open_how) != OPEN_HOW_SIZE_VER0);
-+	BUILD_BUG_ON(sizeof(struct open_how) != OPEN_HOW_SIZE_LATEST);
+ 		WRITE_ONCE(vm_data->pt[pfn], pte);
+@@ -249,9 +249,9 @@ pvr_vm_mips_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
+ 	const u64 end = start + size;
  
- 	/* Check openat2(2) support. */
- 	fd = sys_openat2(AT_FDCWD, ".", &how);
+ 	const u32 start_pfn = (start & fw_dev->fw_heap_info.offset_mask) >>
+-			      ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
++			      PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
+ 	const u32 end_pfn = (end & fw_dev->fw_heap_info.offset_mask) >>
+-			    ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
++			    PVR_MIPSFW_LOG2_PAGE_SIZE_4K;
+ 
+ 	for (u32 pfn = start_pfn; pfn < end_pfn; pfn++)
+ 		WRITE_ONCE(vm_data->pt[pfn], 0);
+@@ -277,15 +277,15 @@ pvr_vm_mips_get_pt_phys_addrs(struct pvr_device *pvr_dev, u64 *phys_addrs, u32 m
+ 	struct pvr_vm_mips_data *vm_data = fw_dev->processor_data.mips_data.vm_data;
+ 
+ 	static_assert(PVR_MIPS_PT_PAGE_COUNT * PAGE_SIZE >=
+-		      ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * ROGUE_MIPSFW_PAGE_SIZE_4K);
++		      PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES * PVR_MIPSFW_PAGE_SIZE_4K);
+ 
+-	if (max_num_addrs < ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES)
++	if (max_num_addrs < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES)
+ 		return -EINVAL;
+ 
+-	for (u32 page_nr = 0; page_nr < ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES; page_nr++) {
++	for (u32 page_nr = 0; page_nr < PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES; page_nr++) {
+ 		/* Firmware expects 4k pages, but host page size might be different. */
+-		u32 src_page_nr = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) >> PAGE_SHIFT;
+-		u32 page_offset = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) & ~PAGE_MASK;
++		u32 src_page_nr = (page_nr * PVR_MIPSFW_PAGE_SIZE_4K) >> PAGE_SHIFT;
++		u32 page_offset = (page_nr * PVR_MIPSFW_PAGE_SIZE_4K) & ~PAGE_MASK;
+ 
+ 		phys_addrs[page_nr] = vm_data->pt_dma_addr[src_page_nr] + page_offset;
+ 	}
+
+-- 
+2.43.0
 
