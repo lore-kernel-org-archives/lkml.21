@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619107;
-	b=osMOUBzHZOdsM4HYe3rMQtI57iDCgwzawPKYoAtA1ssKqKIugkBAB10OXtSTIXa+MrWV
-	 G+ehBdoaNbdHRc/jWHparNY6k/wFGRz4PeQ4fko5sII55FYtIfusYnfnOdcvnVn0QA0P2
-	 551Cp+sJi4NA1ZARglh3EbGAr9WWWPiibo+nu0lIpzS5JphMR8+ZI8qnY1gsWN8b8/QuR
-	 W4yHdHCJd3d6PmLSr8CKUcJXIzBSefISKr6CJi1awE5kE7JuAmESKpAmp/lfiECRtvaUx
-	 EBKydtRIADKhVKi9Wa9+SRwQcYIX3UacLGOvDDnOGJUJhY+GlVDLoDTg4WCheYYki5w==
+	t=1797619111;
+	b=WJ0ns4bKgVmBWqp3iq7F7miaYMkii3Jf2Kt8CyLXpLX/YyvpHbQP0DS2qK3vySU+5eD0
+	 MMh9dTa0/+H7qpi+ZFt3DqmvMEd56x6STf0jAcDBIniB+HxegzonjcTpSiQVqRWO/uC+z
+	 LRmjIq88sjdvSkg+c0ODCQTHaRLZVtjQccoFT/+OtxcEK7h9DdubPcOJYy36fA2KZnGvK
+	 Xo6ciZPJXLRKLyFJtaZyWGzG8TOJPGz5vA6mHbKBMjISAxIh1I8cqfUEZnIhrK0rAHwSC
+	 JGQX3kOatXqcYPrKeQeIB/kp1ELtXzWyKEU7jusfwzMG+rMFeIA68tgOlhumhS559Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619107;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=rwpV42L7o02ST9hSXIIQObHquFmk8kaLKmzKoVqJzIY=;
-	b=3o0u3QfppRyH8pHaR6rm5/Wxq/3T+HdAQq8EC/xAX0Zehjr3YgIRkJDqhfjmiQR2kvCL
-	 FxtIMDaUzVZlUsDZYKQb2x9h6CT0BWp5s6p7y2lRw+q4e87gUwLaqMfvHGGDMy4h4JSBf
-	 4qndef1puxOjUxc/9MpJy5XalHYEvIpptUCkmIBYFiFgWGkBHs/DXlj8tGK4bffFO4cjR
-	 97h6Kq6D8TRc5EKOIKuq2sJXm6RejNNHGmuxd17+GW+pDXVrBPB9PzjUJipRCID9+DnAC
-	 19oHpqSoIDlfugoahLaL5/TNG4nkYzszjP1CJFc44je9Bz26GYkQfIOyKZ5pFh0Q50Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619111;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
+	b=jCU8mPGsgz+qpAc+VGusrTOEWaCuEKqGwZrofx5H3NNHMh75suR7oKoLc6l17VQSIncZ
+	 2pf/XjM8IqbkKRcDD0KuGYqWleg7EXxxiCyGzFAVH91/TJ+NnRjsi1JjGsMGT0JjFT4jt
+	 2EzGX820K8e6lqi5fLhiiaKFWPbwkM6hDREJmsiRsftOA/xNsDOwCeGMYewv1vVbwKrr3
+	 DFd0CygrUKht+lvsFt5bd1LW8oQLCB6SmIsfx5gmm4jeLRJKf7wwRhGsO+w9pAhlm2H7f
+	 7jaIE/3+g45+dTnT27O/dHesBtUqnjaEQZK6ZHl9a4cgst3YsEQsgmNoQysWiP50SxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="ZAI/bMh9";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F259606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:38:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F259606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6960606A332;
+	Fri, 18 Dec 2026 18:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZAI/bMh9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797619106;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=rwpV42L7o02ST9hSXIIQObHquFmk8kaLKmzKoVqJzIY=;
-	b=ZAI/bMh9yQKPbapWsmJDlcLQIfztz9bUkgnOMrZd/0HcMubhujUGwAFMm86uiO0GfYNC6b
-	iZHRfSTJovkUFbx4o067AEh967WoeQXQ1tSqtmDk3Miu/4ICasAspxgxoa5j//z1UXTwt3
-	Vtv6yf9dFBbrX/ixF/bpzjo7j0fb9/0=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-93-4t8lyLF4O4WudqdaalaRmQ-1; Fri,
- 18 Dec 2026 18:38:22 +0000
-X-MC-Unique: 4t8lyLF4O4WudqdaalaRmQ-1
-X-Mimecast-MFC-AGG-ID: 4t8lyLF4O4WudqdaalaRmQ_1797619101
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2F3A31800471;
-	Fri, 18 Dec 2026 18:38:21 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E9F21180047A;
-	Fri, 18 Dec 2026 18:38:19 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Subject: [PATCH v3 0/6] KVM: remove the dummy allocation case from async page fault handling
-Date: Fri, 18 Dec 2026 19:38:12 +0100
-Message-ID: <20261218183818.345789-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0391F000DD;
+	Fri, 18 Dec 2026 18:38:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797619110;
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=OEsUIFWKxo+kZYXsYwFqxu7lA4jevktEz7mxdYE3LaP7fpB3Yf1PWly/axfODpqy1
+	 Xp8EPMzEW85rAIvkDfYTj6Eybt5++1SCA7v9dBRPllCZimfqSMdNNIXkm/vuCxyOic
+	 HMjpscsDX+vhjFCVwCKtYZxNwwfSXi+vPuQQImHGvpx0vYN9bKBEu2xuh8L2M99AAy
+	 HnbHW1EqduxzYRc2rB61p5KvOAe50Nmc1/7eAzdqAZqRZd8doPEDb2Rx7q/96ChPb1
+	 wx5amYf+6hZDKvp9+69b/wK3tWPuQVMWCZ/tmfrJWfHQRVJ0X1rQXhFRjuUaPFJUsU
+	 f9TEhqccIGw4g==
+Date: Fri, 18 Dec 2026 18:38:25 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: st_uvis25: allocate trigger before
+ request_irq
+Message-ID: <20261218183825.09645ace@jic23-hlaptop>
+In-Reply-To: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+References: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,58 +61,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Asynchronous page fault handling is supposedly able to detect page
-ready notifications that are sent before the waiter is registered,
-but this code is broken for PREEMPT_RT because it tries to allocate in
-hardirq-disabled context.
+On Sun, 13 Dec 2026 16:21:42 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-Fortunately, this code has been almost dead since page ready notification
-was moved to an interrupt!  The notification will be delivered to the same
-vCPU as the waiter, and not until after the waiter enables interrupts;
-outside guest mode, interrupts are only enabled once the waiter has
-registered itself, which guarantees that an outstanding (non-spurious)
-waiter will always be found.  This unfortunately is not the case for
-asynchronous page faults that are delivered while in guest mode, but
-that can be fixed and the dubious code removed.
+> The interrupt thread can run as soon as request_threaded_irq() returns
+> and dereferences hw->trig, which is allocated later.  Allocate the
+> trigger first.
+> 
+> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Paolo
+Similar to other patches, have you verified if this is a spurious
+interrupt only case?  The driver does some stuff that looks like it
+might be resetting state before this (sadly I can't find a working link
+to the datasheet).  
 
+As with the others, I'm fine with tidying this up as an ordering
+improvement / hardening of the driver, but perhaps not as a fix.
 
-v2->v3:
-- new patch 2, "KVM: x86: never reflect a vmexit that was handled via fastpath"
-- split out "x86: KVM: split kvm_async_pf_queue_task from kvm_async_pf_task_wait_schedule"
-- introduce EXIT_FASTPATH_APF to cover case where token is 0
-- squash the two KVM patches together
-- mark all KVM patches for stable to account for the squashing
+Jonathan
 
 
-Paolo Bonzini (6):
-  KVM: x86: allow handle_exit_irqoff to return EXIT_FASTPATH_*
-  KVM: x86: never reflect a vmexit that was handled via fastpath
-  x86: KVM: take b->lock around wait
-  x86: KVM: split kvm_async_pf_queue_task from
-    kvm_async_pf_task_wait_schedule
-  KVM: x86: register asynchronous page fault waits with interrupts
-    disabled
-  x86: KVM: remove the dummy allocation case from async page fault
-    handling
-
- arch/x86/include/asm/kvm_host.h |   5 +-
- arch/x86/include/asm/kvm_para.h |  20 ++++++-
- arch/x86/kernel/kvm.c           | 103 ++++++++++----------------------
- arch/x86/kvm/mmu.h              |  16 +++++
- arch/x86/kvm/mmu/mmu.c          |  19 +-----
- arch/x86/kvm/svm/nested.c       |   4 --
- arch/x86/kvm/svm/svm.c          |  19 +++---
- arch/x86/kvm/vmx/main.c         |  24 ++++----
- arch/x86/kvm/vmx/nested.c       |   3 +-
- arch/x86/kvm/vmx/vmx.c          |   6 +-
- arch/x86/kvm/x86.c              |  20 ++++++-
- 11 files changed, 116 insertions(+), 123 deletions(-)
-
--- 
-2.56.1
+> ---
+> Allocate the trigger before requesting the IRQ.
+> ---
+>  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
+> index 94d5261b2663..d9d0ff5d09dc 100644
+> --- a/drivers/iio/light/st_uvis25_core.c
+> +++ b/drivers/iio/light/st_uvis25_core.c
+> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  	if (err < 0)
+>  		return err;
+>  
+> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> -					st_uvis25_trigger_handler_thread,
+> -					irq_type | IRQF_ONESHOT,
+> -					iio_dev->name, hw);
+> -	if (err)
+> -		return err;
+> -
+>  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
+>  					  iio_dev->name);
+>  	if (!hw->trig)
+> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  
+>  	iio_trigger_set_drvdata(hw->trig, iio_dev);
+>  
+> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> +					st_uvis25_trigger_handler_thread,
+> +					irq_type | IRQF_ONESHOT,
+> +					iio_dev->name, hw);
+> +	if (err)
+> +		return err;
+> +
+>  	return devm_iio_trigger_register(dev, hw->trig);
+>  }
+>  
+> 
+> ---
+> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+> change-id: 20261212-b191-v2-9835ae361537
+> 
+> Best regards,
 
