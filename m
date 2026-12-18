@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603436;
-	b=lnjm/z0oOctE5kOlioWQlnKbJYl6qyrsA/bmuoYH5iI92nFg5+PjaJBQeOWoCf0+BLEx
-	 qQxyIKAYAdime+Ov0eFUD4nz/z1ovNFeEkwt5890pVbdgWNMPA/I0BpQ7Ts+2C6YO1W/n
-	 +iioFaGjVkTKkxIV07/ARgfH79vkH29boF8gsPFee7pRlhRr84YOFEQxqdNx21h/iUA+2
-	 JHUUy7m13rftosnsnSHA9mgOjcuDrRwMJPEW0n2d8WJ4jC1eQVyXSdIRairBLB4twu0nW
-	 zSUqS/cdRMgGVIxTBStB24/KBDQLWJbtOpiarMO7d5sgfo2PdqWL7VtYKQ0TpEEavLQ==
+	t=1797603440;
+	b=gaQ28UypVCnSrsVdpGpkvrVVPFv+qEoO8jWQIRSLKpZs87NCFVuX7jkQQFOxkFwqBZvm
+	 fDQc8hBgpDDcX/8JKidK7yD/fIguO8BfDiyf57KVUekxwcZm54HY9x/Gv0QKQmHR2T26I
+	 qNXAwbITyAQ4+Sm/DzoJkZqt2N5hKfYhW0KfEp5CaFn4tSoor1fuRz9P0OET9XPm2YVzc
+	 p+3w/4qNw0XmOqzLpt+fIL1XWNh4xsEieWjDnEqGC2JNu9SD0Hxhjrj9M3Y7wnMLJmeYv
+	 BYH9FyJ57vs2DTgPmNcVZx9Gka7TqQ8BIe7tgBq2rociOJ2UqDWoUJFvve5tUd3XggQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603440;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,91 +16,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=q5gMgpLdNNz/ZcE5WzQfv+QD/8Y+KVceuOpEj1mGNd8=;
-	b=at24Lq9Gs2pIe3L8oPa8Im+auvSiO77CGogahNlZY95WK+QFCM430rsJ34BkDZp4D818
-	 3hr1aPBv0QtPcVTiTxYslMonoHxt1VrnO4PuB2YKAA+cb567+VqDnImuN85ozhB8LeP+4
-	 bCwawleaECgmMpSuhCemu5s81KEazFX/7hfPYJoE6Ppiipj97/EgxsaKeBg6RIXGtwWZA
-	 f2M+fAbQfYzlbPyyP+u5UTxER2DW4/0J2MUdryRsbN0wg0D/YUtJBfC6zLd7V4KbTVQaI
-	 6Cv6q6/vD9URt4WyhFkkGAUfSGx6y5vadRnhN/e9TipRjl4UIrnmFFGJ9eWR7qMR6IQ==
+	bh=kkaSqiFCr6MHrCvOFSWakNtHU+t/q8ifLaJqgOEQEuQ=;
+	b=p2SxocTe8E2gAghJVehUC4TIJnc0unrWOExPCzkKI32FdkPT5GeeLL/7xwfaJFaBAhcI
+	 Zt4/GcfEbrMykKgbiR26W5TCZFP+3XGn4aXFapDbtHSZJyZ5+3uIsBpAxdMe//sHy0evw
+	 XkoPrlrY2yJhBHTMK2XVE4b1i/7gktCF/3LD+68H8WHOAjY38RXyKcMvf0aot5nnhdGJr
+	 Y801ERrxQyWuW0+bdHNsmXGpxJYCpJZ1BKbkYTSZbyG9gfKES1xVeSOUkolNkl2orq/xT
+	 iFuZOd/h5gZx6F0dmTE0L/ZPyfkbpP88j7dy06+AxQzL//vtOGq7ARv3bvveS+e867w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QH5xmwfk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gWJIH1HY;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpjL98bk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BUh/UbYh";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E973C606A6B9
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E973C606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B37606A69B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B37606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QH5xmwfk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gWJIH1HY
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CpjL98bk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BUh/UbYh
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg5F32620388
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:15 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg33l2620347
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=q5gMgpLdNNz
-	/ZcE5WzQfv+QD/8Y+KVceuOpEj1mGNd8=; b=QH5xmwfkopZyck0ca6LSQoMVfT4
-	PYiV4DMaoWvPP6lWRNrB4cs9DSOinbdaIuFgAMjBd0NuAKaZvIqDMXb+IGUPu7v3
-	WZm4XDz5FjujjdL58mbJtIGxmPbb2J3hw9q1/hPyj2KX99JV6cIOBxjvAMR82nlS
-	2KKkzrr8esJBAhLPwAbDvHyFBJ1v8r/3VeKdppeBeAPiWY3juZ2uG3YDiDnxOc4P
-	XrjUsZfPUvMeHfpyeBYU0Hg1mMlEqG+OjDg0u+Nq/mOv21ZyHFNoHGlDvlk6hjW8
-	WdLyPz0yFo2+kW7pcWY3L7Gha85Ix17e4oWuFJ4SlL9KSMsSZ9DPNWUsomA==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7ac35b-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=kkaSqiFCr6M
+	HrCvOFSWakNtHU+t/q8ifLaJqgOEQEuQ=; b=CpjL98bkAGd3D0ZGEUDiVDhtVD7
+	MW5rTqqJVWHTa1df3pPQ0Nk0+sV71BKlC1akjk3ozFCU7hrjb7IvrFHqFC1fJRVy
+	yCzH7a5UeTT4EpvgU+J+JzWNxnhVJfUrSorZPw90jwTczBspAzTLM1eRmx/6n2WL
+	HRnFf8cniQ9ndd3isL6UuhUPcp/B7dgDm/i3X098znhZCSklfSYRVcL7+NelVEmr
+	EBI6eGy8nSOrOZv2vEkO2YloIT81D1IqGaK4z4shPtqnFuSPfep/A297rjAgC/vb
+	UYLKsxSVXAJLfd5IvsTOYfTq4vdHp2kKv8QTVZku+G41yG1m1HNBYMnDxIA==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7ac35p-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:14 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7b206156cc6so1325103137.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:17:14 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:17:17 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db14716c4eso602617137.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:17:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797603434; x=1798208234; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797603437; x=1798208237; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q5gMgpLdNNz/ZcE5WzQfv+QD/8Y+KVceuOpEj1mGNd8=;
-        b=gWJIH1HYgLhrU6k4dMPmULLeMnYZEUFLrF0dG3H+LdRF3ggZgwh2w49wNYLJZTXmBj
-         N7ypU3D+Gdwdl6Hl59/JDVN8ZbpJ3bZlC1nRpHj4f4nBTIg22JduYNWQ8BZk9YxLXcui
-         I+C6Aq2gZ/BjVxT7pR3dobc28jcvqgUmOfUS5UTJqOy+Bmd7k/Q95vTNVQotlIP0KO0i
-         dv/IUerfQ4O4UGhRdxNA6xUb419oZp6ZOEcJB9lNhrRQN88tPoI3IgBMqbLCDZtnJMW+
-         +clH552q3LHJc7rrSyHEr4H2gSY8fRcxqa9NYa6xdta/c1YTsI1Im1FznMql5oQvwm0j
-         DXzQ==
+        bh=kkaSqiFCr6MHrCvOFSWakNtHU+t/q8ifLaJqgOEQEuQ=;
+        b=BUh/UbYhy+6US9Wossy7Zsv3wwU2rbQNECQRsMEoxImpkKk2rNjIxx/PfkSHG1/Qth
+         x1vshTVqpbaHELfbrbSxzx2MRFNkCDjlaMYFW3nRcwKrnE2xQDoyPx4Lnr0I4+WUZGhO
+         Zsyfpx67ZoyYUZA1wDmkE44bWV9UPh1NBLRAdDCyqugRNX4jRpbk9uizCYsSNkhv3C0T
+         t4HSILpaQtAsJCyBDY2UwT9kRqcF8gftat3fAcIE0VBnuzEVxLgfWIdG0d+mbLiVf6K4
+         XNQIJGdsu53g1igrXacQe0MizlVPkuvuKgqE34UPU0z7CeyexHYAZkfMJdZF9pfVr1XT
+         D4Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797603434; x=1798208234;
+        d=1e100.net; s=20260707; t=1797603437; x=1798208237;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q5gMgpLdNNz/ZcE5WzQfv+QD/8Y+KVceuOpEj1mGNd8=;
-        b=JNJxOOG/NEhgBL4dKQ8FqUlcNZ+OZnVS+UEQD1p30/pjNKXKjOjjnOLIuAmM3K4Q+G
-         XsN9MU92sbg7kuKuo/91V9sL216Qcp9bvXF14mQ+jRBT6zM4AW+/6movN9hIgcMpGL68
-         DsEgownCIGYABBFaOYiYfSRSFi1tOV6xnljNzVR11q6EirAETbguZhLKr954l6NXd5As
-         IZTagmayFA6LH7Dd9grkbACoizUgutYIymUNwMFhNKiA9tGe1j5q+XjCK3OHDM3Cql2u
-         VMtDEGmd9yKLL18HpTwUnmjFBDjjQ4Azt/4cTjUR86BSxhPYV/caSE17RSn80ktdT3H2
-         z1HQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBQw7GTJ7DKvgQroL7UlPr/x2wNOxxnSr6LqiuFpofZJy7k3ixlsapFnKJ/af97cdoPWniise0MxpTcdo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGde3A3VJ9rNs4eNSdbfzg05Wg0fHwaOlyioDDL9kKd6Dlka/4+
-	oED3o4RJdppD6IfQdogQGUnE1Zt/PWNn6/4mi7e2XszCV36XWinmnwKq7OcD7bSkYe4t/i3QCR5
-	WolRNjnn0StWXiC1Z/LwqjrW/QGWW9kFUe2O0MUJP5qqoENGVQ+Q0rHsoIgn/ANiojgc=
-X-Gm-Gg: AZFdTZdSl4imWdsksSBDWQ2Dd3KK9ru2eJlsaZ1tO+4UU8/3BWGqlbOuFXuFwpeRV+b
-	9E+IqK6ml74XzcxBIB1TzI1azGSEex3vDcg+MrTH3iYyOsG/ZO/lPQDotVedCkZr7txcIyBL9Dq
-	Qz96K39ZnpNH4voLpPj4Wi2jHBOjxCU4+BBa0OQr8I7Bho3cepmjQPr4onL4sgWGupA1p7deHjy
-	PLfo2xB4nCxXxX5IRW0QdaSdou3WV4fW5KxgpyBEp9nLcl3x82FGsQyu0AMqwQfaObhRJNhLgDZ
-	L+QXycD5fTSJVus4zKhm7SNQShhR+acAtELac0duP0JFF+4jeI9Z3Nwz+faj0iQ2LXQ+WBSPRuK
-	yhavRGQ2oLJjnpakNQPmYXY+99FLy0ql4onVhMwifDMZxukngkelIAqHTEzdrquPjfWNDN7sCas
-	VO/IoGLq19
-X-Received: by 2002:a05:6102:149a:b0:7d2:7266:2c8a with SMTP id ada2fe7eead31-7dd6c50d519mr2824454137.32.1797603433911;
-        Fri, 18 Dec 2026 06:17:13 -0800 (PST)
-X-Received: by 2002:a05:6102:149a:b0:7d2:7266:2c8a with SMTP id ada2fe7eead31-7dd6c50d519mr2824423137.32.1797603433435;
-        Fri, 18 Dec 2026 06:17:13 -0800 (PST)
+        bh=kkaSqiFCr6MHrCvOFSWakNtHU+t/q8ifLaJqgOEQEuQ=;
+        b=KB4t1VR3hjeM+EWlqXTvg7iOZ6rWEqDcDjqG+IMbnzWmZYWCjdAOKJjPth4Flos8+V
+         YX7gebULy8Woos3xAk7JQBjBdRrgJiHmoSzAJ8OCyX8kYE9j6R9YhuprtQNbUGWJKpqL
+         uI40bxdB/5inWyfax8EbSKylPxOW6nQqy+W54OwKsPb+zwYl4c5P6c67mZ90sSyVKvIy
+         rxVXUaj/qhmWguoQMqo0UmRJJiqy2zPbTeX6d2Eitfn1y1su1//VCF0lrJKR3GMLjzs2
+         N+i+se86mYcNbttjirPTwmubfApRg8BI827ZizRh79CnHyIeAWkQVaNHQ56Gn+13HUeG
+         ouNA==
+X-Forwarded-Encrypted: i=1; AL+hErFlaj4Ifl3qvQtQR5AwpB6Y2tLWVoveUe4dU/NXZ3uO1Td+mX6tDKWYlHFlVgasYiNxW1gulGwWpW8jj0c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjY4UI1VjltPF+hPeV3Eoak0jyFhO4UK+FWLzneSIqjldYma0g
+	QwCxdHc5G6hbkAxwEvxsSF9/iHL8CwiyUmFIADIZCzI9u+qrejtBwXEsJo34Epqk0pda8ERozaM
+	JabUJ6/JKfG/BRYiSXPM6efRxPNK7RUwYOJimzGB7L8KHr0eFKbrSAeywavBitqyQX8k=
+X-Gm-Gg: AZFdTZdwJAkiNXkIO0S3jcQ0YOviVdZBoRCJDm47U0X13t0ceFhCQ00TusXIJXo76yz
+	NANqAA6Nlb6xKv8IIMjHZRUIyUap9VlTxkXfC/SHIAhn/fq/Tt7T/b91iCQEi/xvstKc+WzEaJX
+	dyAzIKieeHvdTWRge/M3TDpoXRtWN5vG+XDg2b9WZbkDN9XFyIgbBxUvtXi/baAR7e6gAIY9qNX
+	cA49D1HE90SfoIuoMZuX7ENelOvH9e8P12jYcclrP05/SEeVaPyH6KbXGdnxbnPckZDGA58U3md
+	SZvYCmzUZwhpdv2taK/sy9Z913umQxfLhap6PeusI+ua0ANPGWo1vbFerYIrjEAznwTCQhRc+S0
+	qB6panY6zbRMYP5Xq4Ho44u3c1U3Q7sDQF3CROWs7ZjDddENHc+3u+ZwqohY6/xoqjuVzLwiyk7
+	13yrmWBxdE
+X-Received: by 2002:a05:6102:509f:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7dd8ae13f31mr53602137.1.1797603436660;
+        Fri, 18 Dec 2026 06:17:16 -0800 (PST)
+X-Received: by 2002:a05:6102:509f:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7dd8ae13f31mr53563137.1.1797603435913;
+        Fri, 18 Dec 2026 06:17:15 -0800 (PST)
 Received: from lin-0772.qualcomm.com ([212.136.9.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm11700015f8f.55.2026.12.18.06.17.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm11700015f8f.55.2026.12.18.06.17.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:17:12 -0800 (PST)
+        Fri, 18 Dec 2026 06:17:14 -0800 (PST)
 From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 To: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
         linux-media@vger.kernel.org
@@ -114,9 +114,9 @@ Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
         Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
         Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>,
         Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Subject: [PATCH v3 03/10] dt-bindings: interconnect: add the Qualcomm SA8775P Titan camera NoC
-Date: Fri, 18 Dec 2026 16:16:57 +0200
-Message-Id: <20261218141704.3506896-4-atanas.filipov@oss.qualcomm.com>
+Subject: [PATCH v3 04/10] interconnect: qcom: cam-icc: add the Titan camera NoC driver
+Date: Fri, 18 Dec 2026 16:16:58 +0200
+Message-Id: <20261218141704.3506896-5-atanas.filipov@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
 References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
@@ -130,25 +130,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b25406a cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b25406d cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=dNlqnMcrdpbb+gQrTujlOQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=gEfo2CItAAAA:8
- a=EUspDBNiAAAA:8 a=pf8lZyejvn6c_wc__5QA:9 a=crWF4MFLhNY0qMRaF8an:22
- a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX7j/Bta39LcW1
- nFdcslX5h04k+SqC51X53KV3enc7LKlMinGZ7SSumnpvW1h+upKZ7vVdm+f35MLN/TnLtFDZpil
- B0BQ+dMadJpBPSmPiNSrQqObBkVBVkg=
-X-Proofpoint-GUID: SBW4qtbRks1Fs_JqSJV4ceXfDCPnsqu6
-X-Proofpoint-ORIG-GUID: SBW4qtbRks1Fs_JqSJV4ceXfDCPnsqu6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX+K3EC/i+HeH4
- 6EygUXpDGDqV0RDROdNC00u3ZbxDF6+vzQd8WszOTnthYTD5OWKiOVYBnVSVI8yjurWYIynM39t
- Ie/7LykUO4/+B7irfbVYfbTqxY0BlWpV1ixIOl0+NdkCFnkjWVp8yppuYn2MDnKFdTdwpWfMvyd
- SpRrts+Gb/oLnnH9sQ8Fy9FXKYQXLoUAlaQH1zbi1HdavSJjF+goOp46VpscXd5DQM6vurWx/L2
- +guVpV6ia+3i65Q65K/9J0jcx2DfbfIef0Atw0W+Rs9Rp4TF/V/TE1DvLLQDqKNXH1MH+jEk7e6
- xtiGs/5kuZ0lgUdmMOL/HxvjB6VwIdTfQEpKj9i0vKSq2cPnoRInW6r9948PtkzN++1DLMVJQbp
- 5aSDKCbNbDw5ITaWBOYjmZLWOxW16UdYZ+EgbstjBZfXFOXD9ss9wVsCWWc10on9f4deD0bqYSC
- BPIJkCGW9WSMLoGyuDQ==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=3W7WzvGxGL_VApbHPx4A:9 a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX+5FdpjSP+xGi
+ TQNwmsAro6S81AB1gHVPXIlM9ZDbT70jZxvIKuPpyC496L8Kn31YtO8RWCrqu/Z7cXe+/Pat32O
+ yl8FOdTvGYS9oubJHTvEFbXEogI74Ys=
+X-Proofpoint-GUID: C4f5GSD4JikfdZn6r8bmy7uHYn4f3_dr
+X-Proofpoint-ORIG-GUID: C4f5GSD4JikfdZn6r8bmy7uHYn4f3_dr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfXwux3oVgjvK7h
+ SLf3eUklapyVNVCAxPWmqSw7WKevPWdNVbI/ceGFrEIqAZ1hNaVGYvB33qu//YGfsszpWmqpOuC
+ SnIT6s9jKECPGyzmKIl8O4FUntl6bQ3+BJp+BU/U6U2lw/J4DBa/xA7wBO1MtXBqrR9I4Y3AQ0o
+ AqYJpl7jYWqlGByZxOuOWOXG9P6hl5Aenz9VoHFGXSM19NKXueZ7zWcGfpM6/WNpgIeL4OKVfc6
+ OlBgU17C0A96F4tVb6ecF1z078QJ3WLlyx35YF16/2F2+XIGj7zQ9szbE+YyVWhayVLzqk7oyRZ
+ BTEH3PPSAHBGDvLt5eYII8d8/FdScgL2LTIfGi9jS6vLEkxgXB71ZeWILpi3j4s+m5ta71BAlgX
+ cWd6G14E+WO0b5IDnvunDmFGEmoKg7nMHsRiqCKZW3b/cHBGrWo3Pmr7oT28X/dqgk1PbqcwKI2
+ kX3MSc83Ym9vACSe8Dw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
@@ -159,171 +158,807 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612180056
 
-Add the Titan camera NoC of SA8775P. Compared to SM8250, the camera NoC
-needs both the MMCX and MXC rails.
+Add an interconnect provider for the Titan camera NoC. CAMSS blocks
+vote bandwidth on their camera NoC port to DDR and on the camera AHB
+path. The driver sets the camera NoC AXI and AHB clock rates from the
+aggregated votes, and the rail level through an OPP table.
+
+On every runtime resume the driver writes the static QoS settings and
+enables the camera NoC error interrupt.
 
 Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 ---
- .../interconnect/qcom,sa8775p-camicc.yaml     | 127 ++++++++++++++++++
- .../interconnect/qcom,sa8775p-camicc.h        |  17 +++
- 2 files changed, 144 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/interconnect/qcom,sa8775p-camicc.yaml
- create mode 100644 include/dt-bindings/interconnect/qcom,sa8775p-camicc.h
+ drivers/interconnect/qcom/Kconfig   |  15 +
+ drivers/interconnect/qcom/Makefile  |   2 +
+ drivers/interconnect/qcom/cam-icc.c | 602 ++++++++++++++++++++++++++++
+ drivers/interconnect/qcom/cam-icc.h | 125 ++++++
+ 4 files changed, 744 insertions(+)
+ create mode 100644 drivers/interconnect/qcom/cam-icc.c
+ create mode 100644 drivers/interconnect/qcom/cam-icc.h
 
-diff --git a/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-camicc.yaml b/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-camicc.yaml
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index e22113028759..e5ed63a91a39 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -9,6 +9,21 @@ config INTERCONNECT_QCOM
+ config INTERCONNECT_QCOM_BCM_VOTER
+ 	tristate
+ 
++config INTERCONNECT_QCOM_CAM_ICC
++	tristate "Qualcomm Titan camera NoC interconnect driver"
++	depends on ARM64 || COMPILE_TEST
++	depends on COMMON_CLK && PM
++	depends on INTERCONNECT_QCOM
++	select PM_OPP
++	default ARCH_QCOM
++	help
++	  This is a driver for the Titan camera Network-on-Chip on Qualcomm
++	  SoCs. It sets the camera NoC clock rates from the bandwidth votes
++	  of the camera drivers.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called qcom-cam-icc.
++
+ config INTERCONNECT_QCOM_ELIZA
+ 	tristate "Qualcomm Eliza interconnect driver"
+ 	depends on INTERCONNECT_QCOM_RPMH_POSSIBLE
+diff --git a/drivers/interconnect/qcom/Makefile b/drivers/interconnect/qcom/Makefile
+index 7fdb3967d391..06490e0d20fe 100644
+--- a/drivers/interconnect/qcom/Makefile
++++ b/drivers/interconnect/qcom/Makefile
+@@ -4,6 +4,7 @@ obj-$(CONFIG_INTERCONNECT_QCOM) += interconnect_qcom.o
+ 
+ interconnect_qcom-y			:= icc-common.o
+ icc-bcm-voter-objs			:= bcm-voter.o
++qcom-cam-icc-objs			:= cam-icc.o
+ qnoc-eliza-objs				:= eliza.o
+ qnoc-glymur-objs			:= glymur.o
+ qnoc-halliday-objs			:= halliday.o
+@@ -56,6 +57,7 @@ qnoc-x1e80100-objs			:= x1e80100.o
+ icc-smd-rpm-objs			:= smd-rpm.o icc-rpm.o icc-rpm-clocks.o
+ 
+ obj-$(CONFIG_INTERCONNECT_QCOM_BCM_VOTER) += icc-bcm-voter.o
++obj-$(CONFIG_INTERCONNECT_QCOM_CAM_ICC) += qcom-cam-icc.o
+ obj-$(CONFIG_INTERCONNECT_QCOM_ELIZA) += qnoc-eliza.o
+ obj-$(CONFIG_INTERCONNECT_QCOM_GLYMUR) += qnoc-glymur.o
+ obj-$(CONFIG_INTERCONNECT_QCOM_HALLIDAY) += qnoc-halliday.o
+diff --git a/drivers/interconnect/qcom/cam-icc.c b/drivers/interconnect/qcom/cam-icc.c
 new file mode 100644
-index 000000000000..b3f8d8cbb0e3
+index 000000000000..9ee547e9d016
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/interconnect/qcom,sa8775p-camicc.yaml
-@@ -0,0 +1,127 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interconnect/qcom,sa8775p-camicc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm SA8775P Titan camera NoC
-+
-+maintainers:
-+  - Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-+
-+description:
-+  The camera NoC connects the camera blocks to the multimedia NoC and
-+  DDR. It has one node for each camera NoC port and one node for the
-+  camera AHB (config) path. Clients request bandwidth on paths that
-+  start at these nodes.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - qcom,sa8775p-camicc
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: CPAS AHB clock
-+      - description: camera NoC AXI clock
-+
-+  clock-names:
-+    items:
-+      - const: ahb
-+      - const: axi
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  power-domains:
-+    items:
-+      - description: Titan top GDSC
-+      - description: MMCX power domain, for the camera NoC clock rate
-+      - description: MXC power domain, for the camera NoC clock rate
-+
-+  power-domain-names:
-+    items:
-+      - const: top
-+      - const: mmcx
-+      - const: mxc
-+
-+  operating-points-v2: true
-+
-+  opp-table:
-+    type: object
-+
-+  interconnects:
-+    items:
-+      - description: config path from the CPU to the camera config space
-+      - description: camera NoC HF port to DDR
-+
-+  interconnect-names:
-+    items:
-+      - const: cfg
-+      - const: hf
-+
-+  '#interconnect-cells':
-+    const: 2
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - power-domains
-+  - power-domain-names
-+  - operating-points-v2
-+  - interconnects
-+  - interconnect-names
-+  - '#interconnect-cells'
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,sa8775p-camcc.h>
-+    #include <dt-bindings/interconnect/qcom,icc.h>
-+    #include <dt-bindings/interconnect/qcom,sa8775p-rpmh.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
-+
-+    interconnect@ac1a000 {
-+        compatible = "qcom,sa8775p-camicc";
-+        reg = <0x0ac1a000 0x9400>;
-+
-+        clocks = <&camcc CAM_CC_CPAS_AHB_CLK>,
-+                 <&camcc CAM_CC_CAMNOC_AXI_CLK>;
-+        clock-names = "ahb",
-+                      "axi";
-+
-+        interrupts = <GIC_SPI 459 IRQ_TYPE_EDGE_RISING>;
-+
-+        power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
-+                        <&rpmhpd SA8775P_MMCX>,
-+                        <&rpmhpd SA8775P_MXC>;
-+        power-domain-names = "top", "mmcx", "mxc";
-+
-+        operating-points-v2 = <&camnoc_opp_table>;
-+
-+        interconnects = <&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ALWAYS
-+                         &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ALWAYS>,
-+                        <&mmss_noc MASTER_CAMNOC_HF QCOM_ICC_TAG_ALWAYS
-+                         &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+        interconnect-names = "cfg", "hf";
-+
-+        #interconnect-cells = <2>;
-+
-+        camnoc_opp_table: opp-table {
-+            compatible = "operating-points-v2";
-+
-+            opp-400000000 {
-+                opp-hz = /bits/ 64 <400000000>;
-+                required-opps = <&rpmhpd_opp_svs_l1>,
-+                                <&rpmhpd_opp_svs_l1>;
-+            };
-+        };
-+    };
-diff --git a/include/dt-bindings/interconnect/qcom,sa8775p-camicc.h b/include/dt-bindings/interconnect/qcom,sa8775p-camicc.h
-new file mode 100644
-index 000000000000..7b403b9deb2b
---- /dev/null
-+++ b/include/dt-bindings/interconnect/qcom,sa8775p-camicc.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++++ b/drivers/interconnect/qcom/cam-icc.c
+@@ -0,0 +1,602 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Qualcomm SA8775P camera NoC interconnect IDs
-+ *
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + */
 +
-+#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_SA8775P_CAMICC_H
-+#define __DT_BINDINGS_INTERCONNECT_QCOM_SA8775P_CAMICC_H
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/interconnect-provider.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/pm_opp.h>
++#include <linux/pm_runtime.h>
++#include <linux/property.h>
++#include <linux/slab.h>
 +
-+#define MASTER_CAMNOC_IFE_RT_WR0	0
-+#define MASTER_CAMNOC_IFE_RT_WR1	1
-+#define MASTER_CAMNOC_AHB		2
-+#define SLAVE_CAMNOC_HF			3
-+#define SLAVE_CAMNOC_AHB		4
++#include "cam-icc.h"
++#include "icc-common.h"
++
++#define QCOM_CAM_ICC_AHB_RATE		80000000
++
++#define QCOM_CAM_ICC_ERL_MAINCTL		0x08
++#define QCOM_CAM_ICC_ERL_MAINCTL_FAULT_EN	BIT(0)
++#define QCOM_CAM_ICC_ERL_MAINCTL_STALL_EN	BIT(1)
++#define QCOM_CAM_ICC_ERL_ERRCLR			0x18
++#define QCOM_CAM_ICC_ERL_ERRLOG0		0x20
++#define QCOM_CAM_ICC_ERL_ERRLOG0_CODE		GENMASK(10, 8)
++#define QCOM_CAM_ICC_ERL_ERRLOG1		0x28
++
++struct qcom_cam_icc {
++	struct device *dev;
++	const struct qcom_cam_icc_data *data;
++	void __iomem *base;
++	u32 irq_mask;
++	/* serialises powered and the QoS/SBM register access */
++	struct mutex lock;
++	bool powered;
++	struct clk *axi_clk;
++	struct clk *ahb_clk;
++	struct icc_provider provider;
++	struct icc_onecell_data *icc_data;
++	u64 axi_rate;
++	unsigned long ahb_rate;
++	struct dev_pm_domain_list *pd_list;
++	struct dev_pm_domain_list *rail_pd_list;
++};
++
++static u64 qcom_cam_icc_axi_rate(struct qcom_cam_icc *camnoc)
++{
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	u64 rate = 0;
++	size_t i;
++
++	for (i = 0; i < data->num_nodes; i++) {
++		const struct qcom_cam_icc_node *desc = &data->nodes[i];
++		struct icc_node *node = camnoc->icc_data->nodes[desc->id];
++		u64 bw;
++
++		if (!desc->width)
++			continue;
++
++		bw = max(node->avg_bw, node->peak_bw);
++		rate = max(rate, div_u64(icc_units_to_bps(bw), desc->width));
++	}
++
++	return rate;
++}
++
++static int qcom_cam_icc_set_axi_rate(struct qcom_cam_icc *camnoc, u64 rate)
++{
++	unsigned long freq = min_t(u64, rate, ULONG_MAX);
++	struct dev_pm_opp *opp;
++	unsigned long old;
++	int ret;
++
++	if (!rate) {
++		old = clk_get_rate(camnoc->axi_clk);
++
++		/*
++		 * Set the lowest OPP before the OPP table is disabled. The OPP
++		 * core keeps the last OPP as the current one, so the next vote
++		 * is then handled as a scale up and the rails are voted before
++		 * the clock is raised.
++		 */
++		opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
++		if (IS_ERR(opp))
++			return PTR_ERR(opp);
++
++		ret = dev_pm_opp_set_opp(camnoc->dev, opp);
++		dev_pm_opp_put(opp);
++		if (ret)
++			return ret;
++
++		ret = clk_set_min_rate(camnoc->axi_clk, 0);
++		if (ret)
++			goto err_restore_opp;
++
++		ret = clk_set_rate(camnoc->axi_clk, 0);
++		if (ret)
++			goto err_restore_opp;
++
++		ret = dev_pm_opp_set_rate(camnoc->dev, 0);
++		if (ret)
++			goto err_restore_opp;
++
++		return 0;
++	}
++
++	opp = dev_pm_opp_find_freq_ceil(camnoc->dev, &freq);
++	if (IS_ERR(opp))
++		opp = dev_pm_opp_find_freq_floor(camnoc->dev, &freq);
++	if (IS_ERR(opp))
++		return PTR_ERR(opp);
++
++	ret = dev_pm_opp_set_opp(camnoc->dev, opp);
++	dev_pm_opp_put(opp);
++
++	return ret;
++
++err_restore_opp:
++	if (!dev_pm_opp_set_rate(camnoc->dev, old)) {
++		clk_set_min_rate(camnoc->axi_clk, old);
++		clk_set_rate(camnoc->axi_clk, old);
++	}
++
++	return ret;
++}
++
++static int qcom_cam_icc_update(struct qcom_cam_icc *camnoc, u64 rate, unsigned long ahb_rate)
++{
++	u64 old_rate = camnoc->axi_rate;
++	int ret;
++
++	if (rate == camnoc->axi_rate && ahb_rate == camnoc->ahb_rate)
++		return 0;
++
++	if (rate != camnoc->axi_rate) {
++		ret = qcom_cam_icc_set_axi_rate(camnoc, rate);
++		if (ret)
++			return ret;
++
++		camnoc->axi_rate = rate;
++	}
++
++	if (ahb_rate != camnoc->ahb_rate) {
++		ret = clk_set_min_rate(camnoc->ahb_clk, ahb_rate);
++		if (ret)
++			goto err_restore_axi;
++
++		ret = clk_set_rate(camnoc->ahb_clk, ahb_rate);
++		if (ret) {
++			clk_set_min_rate(camnoc->ahb_clk, camnoc->ahb_rate);
++			goto err_restore_axi;
++		}
++
++		camnoc->ahb_rate = ahb_rate;
++	}
++
++	dev_dbg(camnoc->dev, "axi %llu Hz, ahb %lu Hz\n", rate, ahb_rate);
++
++	return 0;
++
++err_restore_axi:
++	if (rate != old_rate && !qcom_cam_icc_set_axi_rate(camnoc, old_rate))
++		camnoc->axi_rate = old_rate;
++
++	return ret;
++}
++
++static int qcom_cam_icc_commit(struct icc_provider *provider)
++{
++	struct qcom_cam_icc *camnoc = container_of(provider, struct qcom_cam_icc, provider);
++	struct icc_node *ahb = camnoc->icc_data->nodes[camnoc->data->ahb_id];
++	unsigned long ahb_rate;
++	u64 rate;
++
++	rate = qcom_cam_icc_axi_rate(camnoc);
++	ahb_rate = (ahb->avg_bw || ahb->peak_bw) ? QCOM_CAM_ICC_AHB_RATE : 0;
++
++	return qcom_cam_icc_update(camnoc, rate, ahb_rate);
++}
++
++static int qcom_cam_icc_get_bw(struct icc_node *node, u32 *avg, u32 *peak)
++{
++	*avg = 0;
++	*peak = 0;
++
++	return 0;
++}
++
++static int qcom_cam_icc_link_path(struct qcom_cam_icc *camnoc,
++				  struct icc_node *node, const char *path)
++{
++	struct device_node *np = camnoc->dev->of_node;
++	struct icc_node_data *link_data;
++	struct of_phandle_args args;
++	struct icc_node *link;
++	int idx, ret;
++
++	idx = of_property_match_string(np, "interconnect-names", path);
++	if (idx < 0)
++		return idx;
++
++	ret = of_parse_phandle_with_args(np, "interconnects", "#interconnect-cells", idx * 2,
++					 &args);
++	if (ret)
++		return ret;
++
++	link_data = of_icc_get_from_provider(&args);
++	of_node_put(args.np);
++	if (IS_ERR(link_data))
++		return PTR_ERR(link_data);
++
++	link = link_data->node;
++	kfree(link_data);
++
++	return icc_link_nodes(node, &link);
++}
++
++static int qcom_cam_icc_init(struct qcom_cam_icc *camnoc)
++{
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	struct icc_provider *provider = &camnoc->provider;
++	struct icc_onecell_data *icc_data;
++	size_t i;
++	int ret;
++
++	icc_data = devm_kzalloc(camnoc->dev, struct_size(icc_data, nodes, data->num_ids),
++				GFP_KERNEL);
++	if (!icc_data)
++		return -ENOMEM;
++
++	icc_data->num_nodes = data->num_ids;
++	camnoc->icc_data = icc_data;
++
++	provider->dev = camnoc->dev;
++	provider->commit = qcom_cam_icc_commit;
++	provider->aggregate = icc_std_aggregate;
++	provider->get_bw = qcom_cam_icc_get_bw;
++	provider->xlate_extended = qcom_icc_xlate_extended;
++	provider->data = icc_data;
++	icc_provider_init(provider);
++
++	for (i = 0; i < data->num_nodes; i++) {
++		const struct qcom_cam_icc_node *desc = &data->nodes[i];
++		struct icc_node *node;
++
++		node = icc_node_create_dyn();
++		if (IS_ERR(node)) {
++			ret = PTR_ERR(node);
++			goto err_remove_nodes;
++		}
++
++		ret = icc_node_set_name(node, provider, desc->name);
++		if (ret) {
++			icc_node_destroy(node->id);
++			goto err_remove_nodes;
++		}
++
++		icc_data->nodes[desc->id] = node;
++		icc_node_add(node, provider);
++	}
++
++	for (i = 0; i < data->num_nodes; i++) {
++		const struct qcom_cam_icc_node *desc = &data->nodes[i];
++
++		if (desc->link_path)
++			ret = qcom_cam_icc_link_path(camnoc, icc_data->nodes[desc->id],
++						     desc->link_path);
++		else
++			ret = icc_link_nodes(icc_data->nodes[desc->id],
++					     &icc_data->nodes[desc->link]);
++		if (ret)
++			goto err_remove_nodes;
++	}
++
++	ret = icc_provider_register(provider);
++	if (ret)
++		goto err_remove_nodes;
++
++	return 0;
++
++err_remove_nodes:
++	icc_nodes_remove(provider);
++
++	return ret;
++}
++
++static void qcom_cam_icc_qos_init(struct qcom_cam_icc *camnoc)
++{
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	size_t i;
++
++	for (i = 0; i < data->num_qos; i++)
++		writel(data->qos[i].value, camnoc->base + data->qos[i].offset);
++}
++
++static void qcom_cam_icc_irq_init(struct qcom_cam_icc *camnoc)
++{
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	size_t i;
++
++	for (i = 0; i < data->num_irq_errs; i++) {
++		const struct qcom_cam_icc_irq_err *err = &data->irq_errs[i];
++
++		writel(1, camnoc->base + err->base + err->clear_off);
++		writel(err->enable_val, camnoc->base + err->base + err->enable_off);
++	}
++
++	writel(1, camnoc->base + data->err_logger->base + QCOM_CAM_ICC_ERL_ERRCLR);
++	writel(QCOM_CAM_ICC_ERL_MAINCTL_STALL_EN | QCOM_CAM_ICC_ERL_MAINCTL_FAULT_EN,
++	       camnoc->base + data->err_logger->base + QCOM_CAM_ICC_ERL_MAINCTL);
++
++	writel(data->sbm->clear_val, camnoc->base + data->sbm->clear_reg);
++	writel(camnoc->irq_mask, camnoc->base + data->sbm->enable_reg);
++}
++
++static int qcom_cam_icc_access_on(struct qcom_cam_icc *camnoc)
++{
++	int ret;
++
++	ret = clk_prepare_enable(camnoc->ahb_clk);
++	if (ret)
++		return ret;
++
++	ret = clk_prepare_enable(camnoc->axi_clk);
++	if (ret)
++		clk_disable_unprepare(camnoc->ahb_clk);
++
++	return ret;
++}
++
++static void qcom_cam_icc_access_off(struct qcom_cam_icc *camnoc)
++{
++	clk_disable_unprepare(camnoc->axi_clk);
++	clk_disable_unprepare(camnoc->ahb_clk);
++}
++
++static int qcom_cam_icc_program(struct qcom_cam_icc *camnoc)
++{
++	int ret;
++
++	mutex_lock(&camnoc->lock);
++
++	ret = qcom_cam_icc_access_on(camnoc);
++	if (ret)
++		goto out;
++
++	qcom_cam_icc_qos_init(camnoc);
++	qcom_cam_icc_irq_init(camnoc);
++	camnoc->powered = true;
++
++	qcom_cam_icc_access_off(camnoc);
++out:
++	mutex_unlock(&camnoc->lock);
++
++	return ret;
++}
++
++static void qcom_cam_icc_erl_handle(struct qcom_cam_icc *camnoc)
++{
++	void __iomem *erl = camnoc->base + camnoc->data->err_logger->base;
++	u32 log0 = readl(erl + QCOM_CAM_ICC_ERL_ERRLOG0);
++
++	dev_err_ratelimited(camnoc->dev, "slave error, code %lu, errlog0 %#x, errlog1 %#x\n",
++			    FIELD_GET(QCOM_CAM_ICC_ERL_ERRLOG0_CODE, log0), log0,
++			    readl(erl + QCOM_CAM_ICC_ERL_ERRLOG1));
++	writel(1, erl + QCOM_CAM_ICC_ERL_ERRCLR);
++}
++
++static irqreturn_t qcom_cam_icc_irq(int irq, void *dev_id)
++{
++	struct qcom_cam_icc *camnoc = dev_id;
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	irqreturn_t ret = IRQ_NONE;
++	u32 status, pending;
++	size_t i;
++
++	mutex_lock(&camnoc->lock);
++
++	if (!camnoc->powered) {
++		ret = IRQ_HANDLED;
++		goto out;
++	}
++
++	if (qcom_cam_icc_access_on(camnoc))
++		goto out;
++
++	status = readl(camnoc->base + data->sbm->status_reg);
++	pending = status & camnoc->irq_mask;
++
++	if (pending & data->err_logger->sbm_mask)
++		qcom_cam_icc_erl_handle(camnoc);
++
++	for (i = 0; i < data->num_irq_errs; i++) {
++		const struct qcom_cam_icc_irq_err *err = &data->irq_errs[i];
++
++		if (!(pending & err->sbm_mask))
++			continue;
++
++		dev_err_ratelimited(camnoc->dev, "%s error, status %#x\n", err->name,
++				    readl(camnoc->base + err->base + err->status_off));
++		writel(1, camnoc->base + err->base + err->clear_off);
++	}
++
++	writel(data->sbm->clear_val, camnoc->base + data->sbm->clear_reg);
++	ret = IRQ_HANDLED;
++
++	qcom_cam_icc_access_off(camnoc);
++out:
++	mutex_unlock(&camnoc->lock);
++
++	return ret;
++}
++
++static int qcom_cam_icc_irq_request(struct platform_device *pdev, struct qcom_cam_icc *camnoc)
++{
++	const struct qcom_cam_icc_data *data = camnoc->data;
++	size_t i;
++	int irq;
++
++	for (i = 0; i < data->num_irq_errs; i++)
++		camnoc->irq_mask |= data->irq_errs[i].sbm_mask;
++
++	camnoc->irq_mask |= data->err_logger->sbm_mask;
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
++
++	return devm_request_threaded_irq(camnoc->dev, irq, NULL, qcom_cam_icc_irq, IRQF_ONESHOT,
++					 dev_name(camnoc->dev), camnoc);
++}
++
++static int qcom_cam_icc_runtime_suspend(struct device *dev)
++{
++	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
++
++	mutex_lock(&camnoc->lock);
++	camnoc->powered = false;
++	mutex_unlock(&camnoc->lock);
++
++	return 0;
++}
++
++static int qcom_cam_icc_runtime_resume(struct device *dev)
++{
++	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
++
++	return qcom_cam_icc_program(camnoc);
++}
++
++static const char * const qcom_cam_icc_pd_names[] = { "top" };
++
++static const struct dev_pm_domain_attach_data qcom_cam_icc_pd_data = {
++	.pd_names = qcom_cam_icc_pd_names,
++	.num_pd_names = ARRAY_SIZE(qcom_cam_icc_pd_names),
++};
++
++static int qcom_cam_icc_pd_init(struct qcom_cam_icc *camnoc)
++{
++	int ret;
++
++	ret = devm_pm_domain_attach_list(camnoc->dev, &qcom_cam_icc_pd_data, &camnoc->pd_list);
++	if (ret < 0)
++		return ret;
++
++	ret = devm_pm_domain_attach_list(camnoc->dev, camnoc->data->rail_pd_data,
++					 &camnoc->rail_pd_list);
++	if (ret < 0)
++		return ret;
++
++	return 0;
++}
++
++static int qcom_cam_icc_config_clks(struct device *dev, struct opp_table *opp_table,
++				    struct dev_pm_opp *opp, void *data, bool scaling_down)
++{
++	struct qcom_cam_icc *camnoc = dev_get_drvdata(dev);
++	unsigned long freq = dev_pm_opp_get_freq(opp);
++	int ret;
++
++	ret = clk_set_min_rate(camnoc->axi_clk, freq);
++	if (ret)
++		return ret;
++
++	return clk_set_rate(camnoc->axi_clk, freq);
++}
++
++static int qcom_cam_icc_opp_init(struct qcom_cam_icc *camnoc)
++{
++	struct dev_pm_opp_config config = {
++		.clk_names = (const char *[]){ camnoc->data->rate_clk, NULL },
++		.config_clks = qcom_cam_icc_config_clks,
++	};
++	int ret;
++
++	ret = devm_pm_opp_set_config(camnoc->dev, &config);
++	if (ret)
++		return ret;
++
++	return devm_pm_opp_of_add_table(camnoc->dev);
++}
++
++static const struct of_device_id qcom_cam_icc_of_match[] = {
++	{ }
++};
++MODULE_DEVICE_TABLE(of, qcom_cam_icc_of_match);
++
++static const struct dev_pm_ops qcom_cam_icc_pm_ops = {
++	RUNTIME_PM_OPS(qcom_cam_icc_runtime_suspend, qcom_cam_icc_runtime_resume, NULL)
++	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
++};
++
++static int qcom_cam_icc_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct qcom_cam_icc *camnoc;
++	int ret;
++
++	camnoc = devm_kzalloc(dev, sizeof(*camnoc), GFP_KERNEL);
++	if (!camnoc)
++		return -ENOMEM;
++
++	camnoc->dev = dev;
++	camnoc->data = device_get_match_data(dev);
++	if (!camnoc->data)
++		return -EINVAL;
++
++	ret = devm_mutex_init(dev, &camnoc->lock);
++	if (ret)
++		return ret;
++
++	camnoc->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(camnoc->base))
++		return PTR_ERR(camnoc->base);
++
++	camnoc->axi_clk = devm_clk_get(dev, camnoc->data->rate_clk);
++	if (IS_ERR(camnoc->axi_clk))
++		return dev_err_probe(dev, PTR_ERR(camnoc->axi_clk), "no %s clock\n",
++				     camnoc->data->rate_clk);
++
++	camnoc->ahb_clk = devm_clk_get(dev, "ahb");
++	if (IS_ERR(camnoc->ahb_clk))
++		return dev_err_probe(dev, PTR_ERR(camnoc->ahb_clk), "no ahb clock\n");
++
++	platform_set_drvdata(pdev, camnoc);
++
++	ret = qcom_cam_icc_pd_init(camnoc);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to attach the power domains\n");
++
++	ret = qcom_cam_icc_opp_init(camnoc);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to add the OPP table\n");
++
++	ret = qcom_cam_icc_irq_request(pdev, camnoc);
++	if (ret)
++		return ret;
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable runtime PM\n");
++
++	ret = qcom_cam_icc_init(camnoc);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register the interconnect provider\n");
++
++	return 0;
++}
++
++static void qcom_cam_icc_remove(struct platform_device *pdev)
++{
++	struct qcom_cam_icc *camnoc = platform_get_drvdata(pdev);
++
++	icc_provider_deregister(&camnoc->provider);
++	icc_nodes_remove(&camnoc->provider);
++}
++
++static struct platform_driver qcom_cam_icc_driver = {
++	.probe = qcom_cam_icc_probe,
++	.remove = qcom_cam_icc_remove,
++	.driver = {
++		.name = "qcom-cam-icc",
++		.of_match_table = qcom_cam_icc_of_match,
++		.pm = pm_ptr(&qcom_cam_icc_pm_ops),
++		.sync_state = icc_sync_state,
++	},
++};
++module_platform_driver(qcom_cam_icc_driver);
++
++MODULE_DESCRIPTION("Qualcomm Titan camera NoC interconnect driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/interconnect/qcom/cam-icc.h b/drivers/interconnect/qcom/cam-icc.h
+new file mode 100644
+index 000000000000..c1c923fe5f58
+--- /dev/null
++++ b/drivers/interconnect/qcom/cam-icc.h
+@@ -0,0 +1,125 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __DRIVERS_INTERCONNECT_QCOM_CAM_ICC_H__
++#define __DRIVERS_INTERCONNECT_QCOM_CAM_ICC_H__
++
++#include <linux/types.h>
++
++struct dev_pm_domain_attach_data;
++
++#define QCOM_CAM_ICC_PRIORITYLUT_LOW	0x30
++#define QCOM_CAM_ICC_PRIORITYLUT_HIGH	0x34
++#define QCOM_CAM_ICC_URGENCY_LOW	0x38
++#define QCOM_CAM_ICC_DANGERLUT_LOW	0x40
++#define QCOM_CAM_ICC_SAFELUT_LOW	0x48
++#define QCOM_CAM_ICC_MAINCTL_LOW	0x08
++#define QCOM_CAM_ICC_SHAPING_LOW	0x20
++#define QCOM_CAM_ICC_SHAPING_HIGH	0x24
++#define QCOM_CAM_ICC_DECERRSTATUS_LOW	0x110
++#define QCOM_CAM_ICC_DECERRCLR_LOW	0x118
++#define QCOM_CAM_ICC_DECERREN_LOW	0x120
++#define QCOM_CAM_ICC_ENCCTL_LOW		0x188
++#define QCOM_CAM_ICC_ENCERRSTATUS_LOW	0x190
++#define QCOM_CAM_ICC_ENCERRCLR_LOW	0x198
++#define QCOM_CAM_ICC_ENCERREN_LOW	0x1a0
++
++struct qcom_cam_icc_node {
++	const char *name;
++	u16 id;
++	u16 link;
++	u8 width;
++	const char *link_path;
++};
++
++struct qcom_cam_icc_qos {
++	u32 offset;
++	u32 value;
++};
++
++struct qcom_cam_icc_sbm {
++	u32 enable_reg;
++	u32 status_reg;
++	u32 clear_reg;
++	u32 clear_val;
++};
++
++struct qcom_cam_icc_irq_err {
++	const char *name;
++	u32 sbm_mask;
++	u32 base;
++	u32 enable_off;
++	u32 enable_val;
++	u32 status_off;
++	u32 clear_off;
++};
++
++struct qcom_cam_icc_erl {
++	u32 base;
++	u32 sbm_mask;
++};
++
++struct qcom_cam_icc_data {
++	const char *rate_clk;
++	const struct qcom_cam_icc_node *nodes;
++	size_t num_nodes;
++	size_t num_ids;
++	u16 ahb_id;
++	const struct dev_pm_domain_attach_data *rail_pd_data;
++	const struct qcom_cam_icc_qos *qos;
++	size_t num_qos;
++	const struct qcom_cam_icc_sbm *sbm;
++	const struct qcom_cam_icc_irq_err *irq_errs;
++	size_t num_irq_errs;
++	const struct qcom_cam_icc_erl *err_logger;
++};
++
++#define CAMNOC_PORT(_id, _name, _link, _width)		\
++	{						\
++		.name = _name,				\
++		.id = _id,				\
++		.link = _link,				\
++		.width = _width,			\
++	}
++
++#define CAMNOC_INTERNAL(_id, _name, _link, _width)	\
++	CAMNOC_PORT(_id, _name, _link, _width)
++
++#define CAMNOC_LINK_SLAVE(_id, _name, _link_path)	\
++	{						\
++		.name = _name,				\
++		.id = _id,				\
++		.link_path = _link_path,		\
++	}
++
++#define CAMNOC_QOS(_base, _reg, _value)				\
++	{							\
++		.offset = (_base) + QCOM_CAM_ICC_##_reg,	\
++		.value = _value,				\
++	}
++
++#define CAMNOC_IRQ_DEC_ERR(_name, _mask, _base, _enable_val)		\
++	{								\
++		.name = _name,						\
++		.sbm_mask = _mask,					\
++		.base = _base,						\
++		.enable_off = QCOM_CAM_ICC_DECERREN_LOW,		\
++		.enable_val = _enable_val,				\
++		.status_off = QCOM_CAM_ICC_DECERRSTATUS_LOW,		\
++		.clear_off = QCOM_CAM_ICC_DECERRCLR_LOW,		\
++	}
++
++#define CAMNOC_IRQ_ENC_ERR(_name, _mask, _base, _enable_val)		\
++	{								\
++		.name = _name,						\
++		.sbm_mask = _mask,					\
++		.base = _base,						\
++		.enable_off = QCOM_CAM_ICC_ENCERREN_LOW,		\
++		.enable_val = _enable_val,				\
++		.status_off = QCOM_CAM_ICC_ENCERRSTATUS_LOW,		\
++		.clear_off = QCOM_CAM_ICC_ENCERRCLR_LOW,		\
++	}
 +
 +#endif
 -- 
