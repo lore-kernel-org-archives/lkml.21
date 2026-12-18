@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797608918;
-	b=DBfA78gLj1hlgaojmnY1ixe4c+VMtMuoIQ0v7oYUSXyvMUe4+6Tez0rN5fderYLvAsPK
-	 aAA2lWn9JJU7iGDuNYITwqV6ABA97bybm6wBqj6aKjQ1nAufZn6DV5/xFytlHITS0ncBY
-	 10sUCf8ZUkVCyuA03DC6afZVjJ5HYvOFNirTGb4f/UCrfff11eFkKSE83g1XpgBkW42MZ
-	 7R0nDq/LVDsAtfVQH+wvPW6L05VjSKsOAIfewQNw902n9P8m/TYPfnffwk7nubsyC0ELk
-	 xJsS5mJbORldPYEr5vw+DQYGvw10Psvk2Kaz3U824lQ70uD0fLPNBunO+vuDSRcoQjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608918;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Q2zuSAZsvOlugyyUR2cl3IdCVElCt9wBakde6kih15o=;
-	b=zMbTeoH7v3xvXV1zIQs+P/SY1wWOMhzGx2hfp8j0xAgybsFvCdRFkhDp07BvIoFywXYm
-	 +lvwVa7bv0+7o2y6PqjNbgD8O9LaUFtnf25PgF4jggx/o4TWG30mjju1XlSZFVkJ63ON7
-	 s0380n5LW7EWNWVwviodg2yvo8o+Eds8ZSyvxwWvNReQvahtGe+pS3F1Jgsm54WYvn2YC
-	 4FX3LONg8skUeAiG9IkAC79v/2tmXU/y+aCcbz4VcT55ykSIjzPixVJdRfSDFc0MeZXIT
-	 fWahBfESH9pL1aHf0AHKVrMEDbi+ai8Q5vPYQ1V2ESglJ8cUchnVMnqHHtThD1CtY5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmXE+DnZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2902160A5BE3;
-	Fri, 18 Dec 2026 15:48:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmXE+DnZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797608917;
-	b=FgEXrTlxt+dr16RvOBaBKIyJqrxwf7IyDLoD8F6/cwhPLL5J1TKIIRULtXIOCE3NXord
-	 EPkR55XbJrHCJ0GEwXI7qAR79njrYuKUeNU+eewxdmEtelTXHkEeVnQZ92YpsSf5j/0w9
-	 B/oM/qJc51XIdNneiuWFdjTAFJl2/MIiu8PZK6MQesKrfShHJYQN3d8FasEI5QUZI7r7Z
-	 P0+uVnbkXN5zv015EQCMZJAhOD2RY3ejKTxd25jzzLglPpB+rM2rq50eP4QGNyQaUSonI
-	 1zBSqHnEGriovJHqZChlVbY2fAeMxpSh3aTv5rxkDTgbCfMliP+mgjiOs+CHR55LScA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797608917;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Q2zuSAZsvOlugyyUR2cl3IdCVElCt9wBakde6kih15o=;
-	b=G50Qx5GIfQNSgyTy0VhCazOG0y8xtqmlbkm3pM9+iDdX47RtXAzmP9/znYJ/fK6Ypy3w
-	 StwyTccxS82TCwwTS9T7MuazMssw5qXWkqx+wgUUy1SsQsoa3oU2gVXO09lrcMHSUzIlj
-	 fL9YK9tKFK1wn27o1IxHWSDD6AjxDrlE9OIzNTydtgSfkRgiQAdtbtV69lij5DX4AR3UQ
-	 bKRnOBz1Ns+U9O7aufYoa6RtvBlEW/4K125oPSs2c+1yG8WRH5mJhuN/Pr+0xDKSVSo9i
-	 RIckMvwD/eVynyOtqZQ1E0u0RYs3BjMoKInm9tMdFTmm8JbxBK2YIgQXckaX/uTqiVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797608951;
+	b=TEoqFqdSTFaWCm0E/L5g9uKxjRCSv5RSkmH+2paoCHf/ifdcl1qIz+U2Ytvr5WNMXHBe
+	 NKn8gXQPzNanLhOtG0fukwjAk5/Ab8mtY/ygG9ZtCE4dhuy2MzayHaj4RkANOAEjrdGoP
+	 EyaKuUSEkYdCpSCjf+9GM8flHxWB01PE7a89H0qikJq4UI7kulIhH3SviKZAgSF04d2cl
+	 taIYXxivqflWzoDT2VG/yfst739MwiIeAaRhm8SD5iY0EBrDsVk3oMra7KqU8II61Mh61
+	 2OUf2HcczEx3W2I/6uHkm14wFkD65SseV3a+GIjfRaSm8HZrdt5oKyBwETknvjtITqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608951;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=de/R9rjJfqDYCd3jqB7aI4J0QA8Bhv6LwUzWwmrVd9Q=;
+	b=pERs1/y1GjgFPkTzhafQmnALf8qxCej2E/0//jaGvYUkifwAgMVPzlr1812OhuFv/ZpX
+	 8WwFZLNE99CEXoSGxIhSGG3Y4pib77OYCaLEN3mWvOpkPHGTsFJaVyw1AIK+sX8H0ffB8
+	 Lzsf7wTW8xKJwhmD6w69bV2PKGJg+B0LUJ5upib6BqYmnP3vGHaP1JXG0YlCl8zODa1Q7
+	 DViqsXjly/Y71QGnCAJZ2RB8pflFu5Qejt7zSPFszx/bynuR2kZbLBrb2H0D/0xzqEKkl
+	 yipxLEne68VvvcEhkAGsjEB3ei/lrS5mOq23Ztasza/BiaYvUpR8oclntFMUZW7DsNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jVbUboFv;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C7B841F01557;
-	Fri, 18 Dec 2026 15:48:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797608917;
-	bh=Q2zuSAZsvOlugyyUR2cl3IdCVElCt9wBakde6kih15o=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=LmXE+DnZD7I3qY6BPEnIvHup2E4b7AiPWCI1IiZkxVQ33/SqevvIbkqdfPNKBo7/U
-	 rAZ5yuMb0Y9wTzB/uA/IK7oFy32Deu0Ufe0R/Ui8IN82XgV4pHIkzGksIHbuM82b0f
-	 at/jA4bvPv0/gVcmLiFvUsJIj1CunmQUVZ5w+PsgrNI55mC/qJscT9zfzexkQLNeSo
-	 S/AOjzRj9rR1thZkGqZsANHGnzkNDzHETG/WYCpbfj/WhcuCR7c4Ar+PMANEiEwkuT
-	 az7/wIqR/j6l60+EGvxaq1ZzYjUPuYVR9jvNCBNBKMhU/hcDOtw+xgWnfX2LeMuBuM
-	 kvpPsYxFVpC5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 50950553B8;
-	Fri, 18 Dec 2026 15:48:32 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] Input: tm2-touchkey - add Samsung Galaxy S6
- (zeroflte) support
-Date: Fri, 18 Dec 2026 15:48:31 +0000
-Message-Id: <20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526CC606A32D;
+	Fri, 18 Dec 2026 15:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526CC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=jVbUboFv
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 597F4C0886;
+	Fri, 18 Dec 2026 15:49:09 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id 1A7232000E;
+	Fri, 18 Dec 2026 15:49:07 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:49:05 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Torra Sowmya <sowmyatorra@gmail.com>
+Cc: kuba@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, kvalo@kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: mt7601u: remove unused trace events
+Message-ID: <20261218104905.0a552465@gandalf.local.home>
+In-Reply-To: <20261218065156.5637-1-sowmyatorra@gmail.com>
+References: <20261218065156.5637-1-sowmyatorra@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,59 +62,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw7CIBAA0Ks0s3YSh/ghXsW4EBzs+IEGBmPb9
- O6iLt/mzVA4Cxc4dDNkfkmRFBvMqgPfn+OVUS7NYNZmR4YsShyqoj4Naqq+v/OIE+cUHspIjtw
- +0MZug4U2DJmDvH/78fR3qe7GXr8lLMsHpuK3Y38AAAA=
-X-Change-ID: 20261218-input-tm2-touchkey-zeroflte-1b1b7f1485f8
-To: stephan@gerhold.net, robh@kernel.org, krzk+dt@kernel.org, 
- dmitry.torokhov@gmail.com, conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- devicetree@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608911; l=1384;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=hR9H5Hqy+d8VosC05zvdkuosIAaSl2mUn/wFLf+sPt0=;
- b=9DxwxYrAaQ7yX3XAFpcDWEL8kkgEtSe30bvxiJco0UI8mmM6Fhki7PnGId9t54p/ulrD6Qabk
- GFsM4WYpDDTBH8qF6B3uOnVsWAmOs0RlkRPwfQLhfRdMYX1Ux4VxBmo
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
+X-Rspamd-Queue-Id: 1A7232000E
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: iey6jh8xfx4j9h7ny1phokikndswb9r5
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX198m5YOgoF2X/KENiyRE2GRlptz990joS0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=de/R9rjJfqDYCd3jqB7aI4J0QA8Bhv6LwUzWwmrVd9Q=; b=jVbUboFvXZbkTZlYw+yGmffZTEVNEJUs88TZ0OObE/MrYD9aFxuaqLNPJrz1neFW0RUONgyHs5EiBfIpHXkvC4EOqRL7cj/a7Li6zAVPdq10VgCaXU3UxtztJ8g/Amfdxi/kZyPqW//CGefat8zhLsiLrevSI8mWxAulFA2zpyM=
+X-HE-Tag: 1797608947-617904
+X-HE-Meta: U2FsdGVkX1/ZF/UXJ5Hz7qsTd1sYKUWK0q1zNyOXRjtBPiJblOPDOWy/amKnbkUa+vEwtcDwQ5aq3aPFA6VR/RJr6XZtX/wR4npLIgSNbSAILUZ7e6Er5A+HGhhK9vL2efZApPhIBBfjxWBZ9etuWbOt1MFCGnzzcv5O37/QNO6vG8K6ZFCOKi8bxgHuTXdXxgVkMRJ1Tj48360cj5CHCNOFrZih9rU4snYKC1jP/Bgw+a5cY8yBxefDVdZ3OH7a93tvTNtsi+gNE4zdNnroDkJ90uLHa09DND7C+rXxbxyqY2H0H3XkMBKypCHQ0zirNiGe7gyaXhwsg5qE9Ym9HkHxQd39hksqlCr45GuV73/h7KBaexMcAwxhat2w0DzETRoAGAxLT2oj2nRIUg15nA==
 
-Samsung Galaxy S6 (zeroflte) boards use a Cypress capacitive touchkey
-controller on I2C that shares register 0x03 and the regulator startup
-sequence with TM2, but reports two-bit per-key press/release status
-fields and omits the TM2 I2C LED control protocol.
+On Fri, 18 Dec 2026 12:21:56 +0530
+Torra Sowmya <sowmyatorra@gmail.com> wrote:
 
-This series adds the "cypress,zeroflte-touchkey" binding and extends
-the existing tm2-touchkey driver to support it.
+> Commit c869f77d6abb ("add mt7601u driver") introduced the ee_read
+> and mt_tx_status trace events, but no callers were added for them.
+> Remove both events.
+> 
+> With the tested x86-64 configuration and CONFIG_MT7601U=m, size
+> reports a reduction of 3588 bytes in trace.o: 2228 bytes in text
+> and 1360 bytes in data.
+> 
+> Fixes: c869f77d6abb ("add mt7601u driver")
+> Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
 
-Changes in v2:
-- Explicitly match 0b01 (press) and 0b10 (release) in
-  tm2_touchkey_report_bitmask() and ignore invalid 0b11 states (such as
-  0xff reads during resume) instead of decoding them as phantom key
-  presses; also skip input_sync() when no key state changed.
-- Link to v1: https://lore.kernel.org/r/20261218-input-tm2-touchkey-zeroflte-v1-0-b3bba093bcc6@gmail.com
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
-Jiang Tianyou (2):
-      dt-bindings: input: cypress,tm2-touchkey: add cypress,zeroflte-touchkey
-      Input: tm2-touchkey - add support for cypress,zeroflte-touchkey
-
- .../bindings/input/cypress,tm2-touchkey.yaml       |  1 +
- drivers/input/keyboard/tm2-touchkey.c              | 80 +++++++++++++++++++++-
- 2 files changed, 80 insertions(+), 1 deletion(-)
----
-base-commit: d89398cc2a16cd7ca54eedc5754d632280ea3cd9
-change-id: 20261218-input-tm2-touchkey-zeroflte-1b1b7f1485f8
-
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
-
-
+-- Steve
