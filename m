@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618283;
-	b=S3VrWC18YQ7IHO7A0kznAqNLyW/VS0iT0aMI6egLCl7/489H1FPGsT6hkVI6ituxhH6y
-	 UfsuTHEdxhgXcV47PlE5FR8j3qOX2aPgoXhh7bQP3h6VYgQWSKFdeNt5faQTzU5ER0E7F
-	 CQASrd9O6qyAUqiWYjuHcNDurGiE4wEO6w0QpNScs/kS7udlf2WAtzILw8Xvo8ZDiXu1r
-	 TACnKNSRTScicuvgacN5k26D/9B3tHWgkbnlhC0bSt/w1FEz9y/7xVLPMQLoABNW+WPbk
-	 jgsJ4yX4Zaet5sxGuEaDIsA7NN2n9jSjJvcEMjsuTVf5Y0UJ12ysGsjy1I3v7XsPM7g==
+	t=1797618366;
+	b=hVD5J93kltuZymRChuSI8HTAoYKPnmbepm+uEfUdCLPRb7e+g0hw3jmo2lhw+BTlz0tW
+	 TeYcTP36S+FOkrdN8hZyAVs1GhuN9m3lxkjFgMjmJQQvI4ySTzTUA0X5FDnD35k6vAibS
+	 qNxu2BFdd6XFXmRPCzjKeSZ1uo3bcnzxY/XAhunZ9rMX4mnOvSq+49ojRTF9EdCCUml0J
+	 WYRCC3mbWDhcnfqbisHUc+q5VOQyWGyZMokidBstu+mUU+Kw1JAGSfWff+aC+aZ1Ka/rG
+	 Yp1LG/RP/S4X9XovlwZXJvZYQ4OfEvmkPOahnAAGefnW8AjnEZ8B/ltc0Nl96fO9aww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618366;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V2ILTD1/0+Ppgqg/sL1qfWqijk4VRrOFNxQDLnwo6BE=;
-	b=v9g7beq8dqQNZsX/fOyn1A6ulHEbN0pMI/3WSXjvjyGmtomUE/56WjBmmHnYSmXKO7Ts
-	 40+Tthx/pPZghkQ5s8QNzVMRKhOuqxHno47l6KJ8pRe+BOC3Vlk+rpep+AWdkZ97EyvEf
-	 n+1Sw22UfpZxh1o5vD8/tEyU+bOiZTyRAO0ffAhl3ASqEcqf+NlLAZkhHGdhqXA9I69Lm
-	 x/9Q/QMfpJir+TLBr6YJ+Bf9wheau0iSJhQWtXoCmceDA/pKRU+xB8RYiv75tT96PtV5W
-	 2g5W3vebUgxVxLPXAPv9rwvcQchTASfin6IDiY2BzEUR81zLiNfGa7bsxKzaOMJiH2A==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
+	b=vQpu59rSRQtO8LMMatuUKX58yRKB5PDkaPMsXS/ePytYsaHDUc7nzBc85dbX6Vm/xrqm
+	 KBKA49k0FXPaOQhbhmo6qE7GB+fazVgY95/mNslLYRHk100WO+Qv1nMSkbmYvZ300XvO8
+	 S1BbU1nbW1BMAEtVE5xjDL6fZHfV9okjpUqznag8IYsc6fC9LB53PQcjU+vphc4YdFeS1
+	 5j67Yx3ZFL1enHFedM2qUVG5PUYYtjfqZEa6SNtTqNZtE3QUVQe7yYLxR1v82VjguGW58
+	 gmrVj5T2mfE904FsZ5tFym19Im7L4eo6jQfVOkNKHCXHPIA0PbcRco1tr9FgWa+Hohg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEY4XCVv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8B2606A32E;
-	Fri, 18 Dec 2026 18:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE91606A32D;
+	Fri, 18 Dec 2026 18:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEY4XCVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A931F000D9;
-	Fri, 18 Dec 2026 18:24:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282331F000D9;
+	Fri, 18 Dec 2026 18:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618283;
-	bh=V2ILTD1/0+Ppgqg/sL1qfWqijk4VRrOFNxQDLnwo6BE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NEY4XCVvlifzZqE2D8s9GJAfSB2GQFCQbtcW4CEnP7s6vbx8JEGjkOpEV5kzuB0C9
-	 x/uT7nc/e2jN68oLyTiin6umY++SVKhFlWJEFVq8Wl3rT9qinbwxvaq5+x0/+n5NYZ
-	 kvTBvkGOp/4o7adUZ2Wb9iW4Q2L4i2hc/CnopExTqoXVA3prLl1MqH/B05ki35SE7j
-	 Yeyd19WWwlBWk2HvJSpRwKviGnYL9FSasvbmFA/We9vAwGfratP2A/1oO22clFqC7+
-	 ZxEWODtQYO/ty0KZy76bRYEfRs6lJyK0xScDh+7ufpJhUc08vJETKBXcPSPQ9hBt/+
-	 P3PCT/dkbExCA==
-Date: Fri, 18 Dec 2026 18:24:38 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Ze Huang <huang.ze@linux.dev>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Hoan Tran <hoan@os.amperecomputing.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Serge Semin <fancer.lancer@gmail.com>, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: gpio: dw-apb: Add Canaan K230
- compatible
-Message-ID: <20261218-unlocked-skier-2ff2bc5d2891@spud>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
+	s=k20260515; t=1797618366;
+	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ezCbYb6cnP3YqKHQ03TLEISH4cTwbBYxq1FHAhdrGQzy8mo/jX4a2/Kk4L0vbPNN2
+	 CFmLuwxUIny1V/4FTXn9M7zpvC1sh63ASiesJWXzanjjTpYu68KY/iyiCsSE4ma7cS
+	 /1QhjJwiF1qtroKwrmc6Ls+WNtbPtr0cRaglSpjOtdxJ/On7jlY5LXvd6b005UjMCb
+	 zT5tdWuF4eC+JX78fDZaG78mF6fFytZbUaXI460Puw7DQYwVBECe3iI9/QjTqBBZHA
+	 EtVd3wx7YNbdiiGym0sk5JupcCxqxDwDFLy1ZHK1ILz6DhmW9zpGP/w4vJ8KH00BnT
+	 seYLh7oB4Zlaw==
+Date: Fri, 18 Dec 2026 18:25:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, Daniel Lezcano
+ <daniel.lezcano@kernel.org>
+Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
+ enable
+Message-ID: <20261218182558.5dc9200c@jic23-hlaptop>
+In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,27 +62,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="trRUXRZRHxCLH7C2"
-Content-Disposition: inline
-In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---trRUXRZRHxCLH7C2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Sun, 13 Dec 2026 16:21:34 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+> The IRQ is requested before the clock is enabled and before the
+> completion is initialized, so the handler can read the ISR register
+> with the clock off and complete an uninitialized completion.  Move the
+> IRQ request after devm_clk_get_enabled() and init_completion() next to
+> spin_lock_init().
+> 
+> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
 
---trRUXRZRHxCLH7C2
-Content-Type: application/pgp-signature; name=signature.asc
+Without a path confirmed to the spurious interrupt, given we aren't even
+talking external wires here, I'd treat this as a nice to have bit of hardening
+rather than a fix suitable for backporting.
 
------BEGIN PGP SIGNATURE-----
+It seems likely the only way we'd get an interrupt in this driver is from
+userspace interaction that can't happen until usespace interfaces are exposed
+long after these various calls.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV6ZgAKCRB4tDGHoIJi
-0ivgAP9Xb/sQ8S+T1ScYS+cnCLB7Jzz51AM86KOrT2vfLdEekQEA79cyDWqJ3RZ9
-d6CvAP1QubNqbB/4C1l6FD8sQGaUqQk=
-=SL6N
------END PGP SIGNATURE-----
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
+> ---
+>  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
+> index 2f716a2f97b8..399b0cb3af4d 100644
+> --- a/drivers/iio/adc/nxp-sar-adc.c
+> +++ b/drivers/iio/adc/nxp-sar-adc.c
+> @@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+>  	info = iio_priv(indio_dev);
+>  	info->vref_mV = data->vref_mV;
+>  	spin_lock_init(&info->lock);
+> +	init_completion(&info->completion);
+>  	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
+>  	if (IS_ERR(info->regs))
+>  		return dev_err_probe(dev, PTR_ERR(info->regs),
+> @@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+>  	if (irq < 0)
+>  		return irq;
+>  
+> -	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
+> -			       indio_dev);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	info->clk = devm_clk_get_enabled(dev, NULL);
+>  	if (IS_ERR(info->clk))
+>  		return dev_err_probe(dev, PTR_ERR(info->clk),
+>  				     "Failed to get the clock\n");
+>  
+> -	platform_set_drvdata(pdev, indio_dev);
+> +	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
+> +			       indio_dev);
+> +	if (ret < 0)
+> +		return ret;
+>  
+> -	init_completion(&info->completion);
+> +	platform_set_drvdata(pdev, indio_dev);
+>  
+>  	indio_dev->name = data->model;
+>  	indio_dev->info = &nxp_sar_adc_iio_info;
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261213-b187-v2-227ec1bad51c
+> 
+> Best regards,
 
---trRUXRZRHxCLH7C2--
