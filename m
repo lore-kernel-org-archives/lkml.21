@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619996;
-	b=gfQ2SkYxBPlJwjfhoW6c4/7e2jxeAbI1KEPyKgjejbrbiabrBrqcPw2I235AA4SfDT2p
-	 q5Etfba0QOi7Hr1VBbI3dQaTjDgXRrokmzwRoS7woudNx0MVbcWitt0N5F9uqnXBrmBxd
-	 4aNIW+aYXI1m55FPDUOmgmzBvM/pVLIa4ntdIMUI6ESBcwjO2YpzIl1V5jMwj4gWK3TCA
-	 yGs6dhfOxq/V1mqZ4QXpyE2U/We41NMFNEAKXQlc6xomJ3V/yveO4jAevNYzXOAJZ4Nj9
-	 vcQsC/vJ0Fl9hhQH+bjFYE9trqlqziXKJ55OWoV2Po9znstJG6EteIIoXH+/7wUSqvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619996;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding;
-	bh=3vgSxADFQRDPPHS657vKORDweHg5VHRRoQcm8hmQam4=;
-	b=0luMZVzZ4sUIn9aCyFSylKse4f/D3cnxCYMmvZlh2DwtBJzbLE68IlB9esm+/FmnEmIx
-	 wCUz+vq3WLji1zKEsR+tQMsoxi7BBC1di9CXv+mvnbc2K2lxLlAu/6ayBRSmc7hzVr92s
-	 xFwTZHF2jQmUOPctQK2NPplZknYAGxf2bsaZLRRbdJntg1bbYZu+MP+wKljUdAnN0C42/
-	 KOGTFnkU3hF+JVnWjzG0fexYYuw42aJyShL8frPAyrC4doyPBn8Wv0YXPcowKa5F23jaI
-	 BEJbsOLbn9fqy7QpVQ1igMWuFOOFyRcg/VfrzMQh1UV8vk4ugsiiLTCKd6Xlovqv6gQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IcX42fFV;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="TUbHmPM/";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797620055;
+	b=qqPmTgAsmlXpWqj8rPtD0bHJnDNPB88wvIlaxETS2jxf5ea7wZAFV+hpw7XLh4e0BGdv
+	 63wNy8c26GaGNIJYtCzIciDlN9ZuiXm1H+dcvAh1IHcyjoRz/wIZmoZcFfSu/tWF2jGx7
+	 0XCm5hoMI84ryUFJzdlJDna5xjlhGWjENViFbP+4uZvjZZyL5vbsZklwyuLb+MZqp/Qcg
+	 ygwawbA2FKfuH8qB+dwD4rb0yHlVtachCfmcb1YwcZ1/ZEtp+Z/M4geL8mGzVDfzEayi0
+	 vZRQQLhQ5z586LlktKcRgS2JngcBt7mXVTNrQ+eNCzdtpvyYmf+4PNMhQLUq2QX4rHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620055;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+	b=5kJSi2B+Yi6z0plquaJ9+ONHq11iHw9z8GEuCckYrU2tuNUJRg7E8VprDIae6lwVwor4
+	 lNTukxhw23fqmhxHayvMkDEnCj6LxV4FdJ4FUpMTYyVIRi8eldJ4jpDGkJ2J+lUyoxkGo
+	 FZ6kS9ekQLwJkB+Eiv3JlVgEX/W5dUqvVPb8cKPNd1V4ssncZVusgOCDCUtkgC23gXL/L
+	 ikB2rrApfK/y7u9XY6uuMnMA0jSbDwipRBhU/zp45sBXD7xo0sDGU/Y+eTBZldv8VRee7
+	 ZujogGSo6N7OPHZV5NoZWwHWfbUJTwcU7OIxFCRGflUH0eaW75lStvlTlLoljwg8DxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrJKRSZn;
+	arc=fail smtp.remote-ip=209.85.222.51
+Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86B6606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C86B6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CCE606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2CCE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IcX42fFV;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TUbHmPM/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797619994;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=3vgSxADFQRDPPHS657vKORDweHg5VHRRoQcm8hmQam4=;
-	b=IcX42fFVQmyRlu/ivUIkn+mgoZ3oip0BSIjcHrbWvApz6jUr/Kw5NBx0GzJ4PY8kCEuICd
-	EXPEKU3yPE50b11rWfVH7kcjjSdS+Skox+GT0zlKMuWdeJhbWSfZ41QtBbJ38zhInF3SJz
-	KoYwRI//WjIh0rkIMZzYvtlXifN5Ws0=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-447-E1ixS461MxGM2UjEXidBqw-1; Fri, 18 Dec 2026 18:53:12 +0000
-X-MC-Unique: E1ixS461MxGM2UjEXidBqw-1
-X-Mimecast-MFC-AGG-ID: E1ixS461MxGM2UjEXidBqw_1797619992
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-544019b1831so39981561cf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:53:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PrJKRSZn
+Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so1143379241.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:54:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797620054; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IpNIR3pu32LY5fOJJ3k2yopm8FEi7UxhCyr5QpRiWEugFTklWudCHPe91rKrxPb0dE
+         bRt+f7j8X6frrxN/8q/JY+5Zg6T0hkmdY0wyYmLuAwWi89Yhw2ziJbSX1y6EXAKC2D0b
+         32WpI2OI/yCuz8Q8gjhUiK7WGMGkv4MErdsuNnxHiWPVbtMsB84QjR5g8rQjZ/dK6lDV
+         5zktLNh5l2SC1RTKljX3IBjramOkZjQnUSAAz+AWN9nQHEmqLuFCSb/wK0EWS4QgmfSC
+         Zqsm0rQpnZ/7872ymNkE56+7F9cJz9fi7U2Mwr/ERoZkactqop4iDdDVtyLhekGGH/IF
+         KbJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        fh=P2tiXF7zNGDj5TU7XWVYYY/+9zqkJEP1VUg/vhIYRRc=;
+        b=qs3BR2ZiNwNZGW5RpWFl7DqDecSTyVzev/XdRUH1ZNBp879H/Bn3glHoDKzgUohR++
+         1QsxTZjFpTGQdzKO/98pCvtLwjpXN+Vdn+5K+CwXTEaXUQljcjYWviinsRrj8/we85d0
+         SdTvSG6Ic3w4RbP8CQiY885spztNKIcmpAZsQ+aq0/5LWENkkrPKDn6xx03YxFPxjHpv
+         ql+WRK6XtOciO+IvV/KTXTL+iacH81kMYQSbduNpXiNygECgzN+XRpVrMdksJLzBzfsj
+         1HMYjipVWA6Aub+9IirBRzmWdMo+WmTwXcwusVva0IWWNhwWMcsEeBK8XXeeu52TB3US
+         EWyg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797619992; x=1798224792; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797620054; x=1798224854; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3vgSxADFQRDPPHS657vKORDweHg5VHRRoQcm8hmQam4=;
-        b=TUbHmPM/DvnLFMFwRX+rrOOOYkwPDzjTw1HQfYhOJzZ9pa92oCZmOoq7zNXYfTrNsO
-         WC0uOSLLeQ5N5U3srcq9Ex+rT4Wb82hMPZxZLUxk1ekOW/akIQnbfG8m32dushkudsve
-         35ptGe8uCynFDrK5U18Zxt7qMnEjUp7rMgrRGBd8srdzCOCX6otLnou0tm3Cpx/3Q90l
-         hRBaiuqq2M4wfXuLuTfHk8BF6GVTJKr81YljPwZ1FhK3koq04umrgnVfGZyKaPFg99pW
-         I39V5pik5rYcj4UHFAlYW441sy3ziFtr/mQu0HOvJ/J5X2FtyJGaL0phfMyx9+uDljGo
-         dTBQ==
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        b=PrJKRSZnj8FzQAsdImfk/NNyI1vDgryofJ9FHHo/8rtBZue1vTW+H7tEn7LDaPn2mT
+         3p6rHc3SCVt0Jpr0v/EBLEPZMAjBCndDSh2/dY5kQWE8NYbhL7Ylsd7VMaRjkUrhTMnq
+         hjlx6tUGlHY/J5rBwbu72pYXWXISzRkpQHW/R+gpfdJAzdQ9NCSKg5wlTEgCQaIXo5Gd
+         4ElkVHWud0mdIa6wo1l6EmJF/fVD4TZS89/sle0DxqB5IKIFkcTQCsyMbDcimh0loJc1
+         e3jtG8tG/ycsy1bD0Jdz5WVIAnEWORLMFzFCKmP3Syv3WerR9hwy4PXAohQLs4jnQ5dB
+         e++w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797619992; x=1798224792;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797620054; x=1798224854;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3vgSxADFQRDPPHS657vKORDweHg5VHRRoQcm8hmQam4=;
-        b=MCzgjBhF3GT9xsFgeXdPAc2gFn9VnaqMXe7QH9TH+pNCRVQdiN6673kxpSMh/MZ77x
-         xbvMzjiDI6/LqZTyoLI5KLdgC1YgP0PnrmLVPOHRG2HpOUhjjku8FrEiCI2odazCT8O3
-         G9EXuHaR105yrMR2QKpTfTE0nFSWDLR8qZ56ys3fmyMC/HQaNL8rpFzoMfFG/yYPzt+K
-         RAmRFmZsTMKVYSXIK8jRH8OlzerHuHUX+EZZhJftXsDNiGvzmRLzsNylLqT6lR8v1530
-         M8JXc3m9BeZm3n8Njh0SbW2R/Q4YEWxpsm59zQ8EAafp3yEH6Gu0+LGvRDQ04/vyVlBb
-         IaOA==
-X-Gm-Message-State: AB4q+uEE8ndKq/3+8/UOxLStI7mwUUR5rsbR/zGDAzLpYtP+65AC09L/
-	aEiOQhV9BDKokjUxUNMaSdnwRg4akkpr7C3X6IiqizfX6nl/5JuENhJwDnigUE2mMERRyT0Y2CO
-	8O5k4Gma2xgcQKUMhcSArjGIBbs6iljiD7Sk4PKfEb7vSuhxXxJuaiL9mzidE1Hu1dg==
-X-Gm-Gg: AZFdTZf7azEpFwrpynuBwF/QpRgDi6nmk0/n/ebtvvUTRfBMdp6UQS97JKd/Ddh3MCr
-	/oK/TeKU4wZXv1yBxIRcZaM/CQwuCkIVZRBHdb7EYX+9t9SRvQnC0Fcm4YXSL7miygJ4Cvpnc3x
-	JQdMxrqPh2rxN+tK9CQUZIDNAs6YDmwXqJO+fVGakEztUol631Ej06blKbZxX1ScM9VoHXHJf/8
-	KPtuY/XjL3c9/PuMDdeVbo/HZMZ3vMhHHb6jmGaiJtckNm17he5ZLUBLYBOC3LXGTtzfvdJuQT5
-	ZSbnZpd8KagjzbK4Bq8Nr6+bhuxgghtLpogEnDgoCFcs9NpzJSot3o/QvxwNbyxAV6pkkS49ZW2
-	tMtrBIGEQQ2Zx+sHarVzwsfdMjOqjrHFPs0SgakoM5ExK/BSoTw5kwkF9KcbzsVIngWxITiikuS
-	7Wbxu1Fg==
-X-Received: by 2002:ac8:59c4:0:b0:560:5d0c:72be with SMTP id d75a77b69052e-5605d0c762dmr45957271cf.75.1797619992074;
-        Fri, 18 Dec 2026 10:53:12 -0800 (PST)
-X-Received: by 2002:ac8:59c4:0:b0:560:5d0c:72be with SMTP id d75a77b69052e-5605d0c762dmr45956961cf.75.1797619991477;
-        Fri, 18 Dec 2026 10:53:11 -0800 (PST)
-Received: from localhost ([2600:1701:430:16b0:894e:ad05:215d:9827])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d06bsm77037561cf.15.2026.12.18.10.53.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:53:11 -0800 (PST)
-Date: Fri, 18 Dec 2026 12:53:09 -0600
-From: David Teigland <teigland@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, gfs2@lists.linux.dev
-Subject: [GIT PULL] dlm updates for 7.5
-Message-ID: <ayWBFV73KXK320wc@redhat.com>
+        bh=WRIb5R2Un9cjn565wsMcc2Hq0EQL5kK9JpZMlfuLv8A=;
+        b=19QTrKb9Zv+9nvqNRf82bc+NIjljTmBz+lrx1vbvTNCD1f/wuFJG/kFRxT6ELojWy+
+         UaW3+d/u8SrNZsPwhwyZ17pi8aUktakEoZgsc/d7KJ1Rb1kyu3rpG1d3j8a3abNMeQc+
+         IaFRjzM04lnWRRqkdRGJbXzty0m5UNssfafVM3YfDp4mHmziqg6xJzqwtAVvSCdGKZPo
+         8E9hwHL8uaV/0Dqkz+YlCVs/ft0muFhdX0V37g+Q1oi/xYB8sbqDlf2yq0iMenqoRgAq
+         e7m9AlxL/7PK13IiHpBvkduOkgFYdVr8Q7IoZ3Djvt+bWsdNz+1iOGB5QRVPvYs/Bz1S
+         3UEg==
+X-Forwarded-Encrypted: i=1; AL+hErEWIlhtfAOvaL+UaiISONxg5REegd6Z2NAY/tb/pPCB9esnJmKUo9E9/BGRSxVwob0KHGVedELfqDaiVl0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhP4HdcVvMEXVW/xLjS6jy0IgWmHSOy6mwqSL0KrziUw+SwZB/
+	6y6b3OYRYYPVGP+Fi4R7C1XgxADlB26sSkgV/EizV3vwrGh1yzxxifJj678MVmc4tN5F9aV0Ly8
+	vDJ98dZmiZliUjLkxGw9tfTmaJ0aA89k=
+X-Gm-Gg: AZFdTZc05AxvSR9hv2Im5ef8VFxySGSbo4lQOdsqFvdBNDfO+gKldfKHRDE6mZidFnF
+	vnj/8gOvJsuHCqVhCmDTHAUpH/9VVbFyjKLUGrkUmUuckMOeqoc4dXXtyhWhRtAZXYHHzkyuHI+
+	wZIp98wN34EEhdQU2ZP0aSpZMg//3Uk1DtfGKwDyC46weHNWyZLa0M1lpitBKwiqQj29gm1/mek
+	eyCCRNJRzTb3YWXSgnctTZcaJCS1Nm+c16yDghVAFg+1D6nMpu5MImLcHbwtlHz/ISCUilY76Zg
+	nLYVe05uAB/Bkox5fHcXK/LpGBd0n6Fd6UNcqr55xdtmifQi7V1S2fVn3HpdcIW91D/0nCqC3ic
+	lsTnV55FvVAD7jTNLq7FMwL3SKOjcI4npuHpxTLSj7oyapwwIHo7F8JpOd/WbcPbSVtQJYfdOXu
+	Be5FTHu77RQiEYAtXz1ebJ1HqIi/27jL9Rqxux+g==
+X-Received: by 2002:a05:6122:894:b0:5f0:4b06:4c5e with SMTP id
+ 71dfb90a1353d-5f1bf8fd13cmr3530991e0c.0.1797620053689; Fri, 18 Dec 2026
+ 10:54:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,41 +105,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+References: <CAO=70tRTYb+MT-0Z_67isNB_pcH4kxuFTanaytiAKO=mnej9Zg@mail.gmail.com>
+ <87y09mmz0r.fsf@trenco.lwn.net>
+In-Reply-To: <87y09mmz0r.fsf@trenco.lwn.net>
+From: Daniel <florindanielflorin2020@gmail.com>
+Date: Fri, 18 Dec 2026 20:54:01 +0200
+X-Gm-Features: Aa3M54pLp_Vx9GYrBg486JTMEIWCU_0diHrQ8DDsEPyK6hWsF-2QOFJq-v_TjTc
+Message-ID: <CAO=70tRTmTPBH7sfQVswsSZfePypZj=4Mq1jKcm5HwP3fOR2yg@mail.gmail.com>
+Subject: Re: [PATCH] docs: proc: Explain how overcommit_kbytes affects CommitLimit
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+Thanks, Jon. I missed the sign-off. I'll resend the patch as v2.
 
-Please pull dlm updates from tag:
-
-git://git.kernel.org/pub/scm/linux/kernel/git/teigland/linux-dlm.git dlm-7.5
-
-This set contains four bug fixes. All but the first are very
-unlikely to occur in practice.
-- memory leak in configfs code (small but regularly occurring)
-- panic from combination of cancel, lookup and recovery
-- null pointer deref from racing userspace unlock request
-- memory corruption from malformed messages sent by a remote node
-
-Thanks,
-Dave
-
-
-Alexander Aring (1):
-      dlm: fix memory leak on active leaving member
-
-Ameer Hamza (1):
-      dlm: don't set RSB_MASTER_UNCERTAIN on rsb with no master
-
-Jérémy Jean (1):
-      dlm: reject wrapped messages with oversized inner lengths
-
-Yogesh Gaur (1):
-      dlm: don't publish a lkb in ls_lkbxa before it has an rsb
-
-
- fs/dlm/config.c   |  9 +++++
- fs/dlm/lock.c     | 98 ++++++++++++++++++++++++++++++++++++++-----------------
- fs/dlm/midcomms.c |  8 +++++
- 3 files changed, 85 insertions(+), 30 deletions(-)
+=C3=8En vin., 18 dec. 2026 la 16:41, Jonathan Corbet <corbet@lwn.net> a scr=
+is:
+>
+> Daniel <florindanielflorin2020@gmail.com> writes:
+>
+> > The /proc/meminfo guide gives administrators only the ratio formula
+> > for CommitLimit. Setting vm.overcommit_kbytes clears vm.overcommit_rati=
+o,
+> > so that formula yields just the size of swap.
+> >
+> > Document how vm_commit_limit() adds the fixed allowance to total swap
+> > and compare both settings on the same system.
+> >
+> > I reviewed this change. I found the issue, drafted the
+> > patch and commit message, and checked the example.
+> > Fixes: 49f0ce5f9232 ("mm: add overcommit_kbytes sysctl variable")
+>
+> You did not provide a Signed-off-by line, though.
+>
+> jon
