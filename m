@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797605247;
-	b=Ery7TArNsfIYTu33bO7fM3t4WOufSG5U4vyjRVAoj9QS6hbNz7AXgpZQvL0pxznOp+hW
-	 1DxVX3ks0KkzmlCHN7ETrOluBzbr9AI+M/saImrGxW9z5dpy4uRfgyWYu9eFbf7F/VOiB
-	 cuFWDx093P7Dp5sfXlGIo2i5ye7JLoBc8KQKkfKBFH9bw1WbHd6nTZeFIf7jSov7thTgr
-	 9A6cKNXIqPOBH/diX9fUZ86dooWPWD9fUZ6ZWwTlLhgMA49IaVxP9P4Xk/bxAnv8zII/E
-	 yszoawEyxyNaAbdQ/c/eKUPo3V2YHRmfhzpIFhKjewn5flDLpff0Z/3A/hiUqcZZhGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605247;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CQrkKpyCJjp2YADBRpsHkdsbIjKxlOvWJJqgPk4p5iY=;
-	b=B2xDR77hJGZVv8NtcMmLxOf1EVkoOQkSyI1ck3nhsDqcXN/pgyL7nUOMH59weH48WgUo
-	 TXLDirjiTZdRkxFYuTKKMwy0/IYp2v3Thcgmb8YQpLom9/CCn80GxwIIEb/2LDRarnwOe
-	 nk2StL4djOK1Rr+hzqbkvXlhBsgwWlD4t4MqasVdMDMj4ar96jDFcMhkeqArULn28y1LI
-	 xvpJ8a3dssz48CF0taO80l/lgjGwnz5F7egYvjH7H/un3UR04i2HUQOizrsPPnLrtRB4r
-	 FEu2m/4ZHwrvkVWPYTBbEAUPQgcrhNZYNTPmEXcBmI6UhFv1DQef0nCiiwpmqZ7aHMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nafXJuOm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797605334;
+	b=3BJd/1B5JRFv8Bd0ISAp1UWKp07qsvLHM6ZRVIA2rlHZJw5rBF/XaPJaZwzr7XxOVKN8
+	 CO7zzDvJqvfT+CGKy353CN1WdiAEA72338dxSVoI2g7eWpFrHPQTiBOsoJVfs+uDQHmfy
+	 L9dDm3LjUvKtHGAtag/U2W0QuDq+UozgEXnY6PrWq6X9GLxD4roLDv63jl/yciL+IvHaN
+	 Stbf5h1CyOWhoseHY+RYtCOOmZ0yFJ/yiMz7TDLthJ9ASWzXAzTfhHh8I87leJBgXGE6f
+	 7nO3MZZPnzU49HAXhbgWl8UWs2jgEi3tZM/DltMG9KqorlLML+XK2Js/I7EoVonsVcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=skPaCWo09Mm8ZuVGy6yM55v+e4L5BFThzLRca0aDzPs=;
+	b=dwFAiA0u047Z9imIA0U0zdFJY+2hJKdSw7o6/N3ap4EaxL3AYAQOdUbApcNwXJin+yF9
+	 OR9gA2+wCulyQfau8JShW3gaOBYbYa/xJw0bX/pJUx5n2gCO3x/WKMbJMkpCRt0yYHg5P
+	 E8+169os8crlpQjRqbbtPDwtmurmmF77XGHze6Nw4dBMGv2NC1/aLsBTuyRp8LD0mDnA+
+	 QkNDO2J/z2slR+SaHfMquVcbOf//ZD90PjzCbS8jIn94/WcXON4Fe1ZX/Z6rp8nWgLPQe
+	 RiyPHwIZstxUVHq7JKG6TuNlaOFlbeyeiO21RwNFvNBzkrG0k1YtpK1tZNwh3kZNYNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIdZjhDF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239A3606A32D;
-	Fri, 18 Dec 2026 14:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D39606A32D;
+	Fri, 18 Dec 2026 14:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nafXJuOm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797605247;
-	b=BOzhbIzFpVcK5oXtX28Z9Azxn6qeqwYhTUpLMGCE+BoRvS6d499KnMb+CHfMQSS3NYQl
-	 zQ18uJV/VxxLPhQUsswB4tp1gqxvoA20JK6weSpXwQe+a7cU+CBTmQ9uZdh7XTb/zTSOk
-	 7RnvMroTOFIxR+3hT//4+Bjq4gLZf4qaRIrUiUvWzWSqMfBtNwwWGYKXgQ8/2ZA/d72XN
-	 jVHHf12R94EtUodL1kCygMS2l0BjjHkJyd4XFqKGoOMMA0f+v0i49uExyL8nGmGlTNhHB
-	 02oCkhLoWJURueurXVW1J7L9C7u67Qcd+ZGIGMnABafbTewFoALJBQsnKaBQJL6xmAA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797605247;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CQrkKpyCJjp2YADBRpsHkdsbIjKxlOvWJJqgPk4p5iY=;
-	b=QdgKVnQe1w9rSVP+vUJQkwzdadi209LmF8XFCmw+Ewt1atZoWxOH3yLqjjsMvQo/4XvD
-	 K9L1NNY/f1YHQbb6LEM6Oe/hVJtYSInmgSxsr9fo4UKyW92ha8i9QUInpJOekcOD14kF/
-	 /KIqq/eafv6+jzEBk1O09X3AbF3LbY3IyVilYp8XXnIdKlzzT1AXanuc9HUjXCOFrEml6
-	 CQroztqjWru+hvLNGvqdXbE7cDAQdpTpsnw6xzicXQptoN+mrCVD5WJe5IraViuw+AXO1
-	 h2Zdrwy4G4Cv54Ge9KndfbyJRqegGFzPZQjXtrZhw5StEGVbzoMvm/T9n/8qejAcGMA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 869241F000DB;
-	Fri, 18 Dec 2026 14:47:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIdZjhDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE8351F000DB;
+	Fri, 18 Dec 2026 14:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605246;
-	bh=CQrkKpyCJjp2YADBRpsHkdsbIjKxlOvWJJqgPk4p5iY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nafXJuOm6fbaINO+Zu5IUUdoKs43Tt5zkGVsBpfuYpZGUuvSgwKZGNVH3OON13my3
-	 cf/CP4KOESjjZ3KxOk2wnmH/z37ThdLYT+LKTzHtWpHVIaM+y99hiMmGsxG5i0BfrJ
-	 tZa5+aeW8tdteoXX+MnI4idH4v5YPMKZhNoYfj0pAZ9C+GwB5R2i7KuzoCFjcH9P7T
-	 fZcqDvigT0LuaBGk0kCYHcKaEqZhsb9iE8tIYwkkBUzhHAPF/Z6srKvFeV/TtB31SI
-	 gsBiLFgk+pyQ6UtpI+/Xv2nvW+bT7IR00A8hcoYAB4U6S8hO0Zy7FzhhU62I/sNDzO
-	 lEBQaHLMfpzPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1983F55369;
-	Fri, 18 Dec 2026 14:47:26 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Fri, 18 Dec 2026 16:47:24 +0200
-Subject: [PATCH v2] KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't
- always be filtered
+	s=k20260515; t=1797605334;
+	bh=skPaCWo09Mm8ZuVGy6yM55v+e4L5BFThzLRca0aDzPs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XIdZjhDF0p3bb0G+MdgX/5YeWgUHDQ5iex48RQNbzB7R0Z83BwutIPMPyUxcQznAU
+	 5lDOiWQ6cnEaBjkCuBoZdzQ587e7BUSJKx7vERzW2ziuC4UTlb9v+CLFcBhQ1Rf1pU
+	 70fj2yHMmKjfthqR1nUB90VPWGLjArgGL49scRK6C+KW+9k3lAR1jYnjV96PKE3dU/
+	 4WlzZ5mEy+5DpUHCDYVHRh+SueowgjU/ilJkGF7zzZwLAjRXie01Dg6HDy53WcRxni
+	 shLVkQtys47VNPaogRWKi/6ohQsHWr9nj6tCEilAi8PMMFc1RAya/I4HCTfy2eoOwo
+	 G6AbVwopRyw8g==
+Date: Fri, 18 Dec 2026 14:48:42 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
+	rppt@kernel.org, mhocko@suse.com, hanchuanhua802@gmail.com, baohua@kernel.org, 
+	wangzicheng@honor.com, ast@kernel.org, song@kernel.org, jolsa@kernel.org, 
+	ihor.solodrai@linux.dev, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, yonghong.song@linux.dev, 
+	emil@etsalapatis.com, brauner@kernel.org, jack@suse.cz, adobriyan@gmail.com, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH v2 3/5] mm/vma: handle !CONFIG_MMU consistently in VMA
+ locking APIs
+Message-ID: <ayVHNPdWoUnB2ebI@gremlin>
+References: <20261217155756.3506853-1-surenb@google.com>
+ <20261217155756.3506853-4-surenb@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,79 +66,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-kvm-msr-filter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4Xs2TW0Kogn38Nw2NLFVuUnbW00h
- He3YDx6mnzJzHwTeHaWPZyyCRxH6+3QJ5CbDBpD/ZXR6sQgc1kIKQq8xw4777C1j8ApyIeRgsF
- GyYr1oah4x5DWo+PWvtbnS/1l/1Q3bsJytzSM9WFw71UdxdL7Wcq/ligwx1yVgsSR5L5SZzIda
- 1KaHy2FQGarOUI9z/MHAYZvRdsAAAA=
-X-Change-ID: 20261216-kvm-msr-filter-fastpath-cb29ed569e3e
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797605245; l=2162;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=bQPRJwFriC/4aZShShK/LSiDDYfGiR/H4ZCjTi/iLeA=;
- b=Detbwb1YL1BYeY76DtgT8tI1FuC0i2r/o65Z2pELTRAjY+YuR/hkjaBRKwm1lm4j0ieUth+pY
- XLMnunBJ1+hBfR+7sQMFgNDASF3mwsbEsSmNu+iFlo9UWnWl6k2wds+
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217155756.3506853-4-surenb@google.com>
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+On Thu, Dec 17, 2026 at 07:57:54AM -0800, Suren Baghdasaryan wrote:
+> Per-VMA locks are not used on !CONFIG_MMU: vma_mark_attached() and
+> vma_start_write() are no-ops, so vma->vm_refcnt stays zero and
+> vma->vm_lock_seq is never set. Several public VMA locking APIs do not
+> handle !CONFIG_MMU explicitly:
+>
+> - vma_start_read_locked_nested() (and vma_start_read_locked()) attempts
+>   to increment vma->vm_refcnt, which always fails on !CONFIG_MMU because
+>   vm_refcnt is zero, rather than returning false up front.
+>
+> - vma_start_read_unlocked() falls back to taking mmap_read_lock(),
+>   looking up the VMA, and calling vma_start_read_locked() only to always
+>   return NULL on !CONFIG_MMU.
+>
+> - lock_next_vma() finds a VMA and calls vma_start_read(), which sees
+>   vm_refcnt == 0 and returns -EAGAIN, causing lock_next_vma() to loop
+>   indefinitely on !CONFIG_MMU.
+>
+> - vma_end_write_all() invokes __mm_reset_vma_seqcounts() on mm_lock_seq
+>   wraparound even though vma->vm_lock_seq is never used on !CONFIG_MMU.
+>
+> Handle !CONFIG_MMU explicitly across these APIs:
+>
+> - Return false from vma_start_read_locked_nested() and NULL from
+>   vma_start_read_unlocked() on !CONFIG_MMU.
+> - Return ERR_PTR(-EOPNOTSUPP) from lock_next_vma() on !CONFIG_MMU.
+> - Skip __mm_reset_vma_seqcounts() in vma_end_write_all() on !CONFIG_MMU.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 
-KVM handles guest writes to MSR_IA32_TSC_DEADLINE in the WRMSR fastpath
-without consulting the userspace MSR filter, so a filter that denies
-writes to the MSR is honored only when the write takes the full WRMSR
-path, e.g. when it comes from L2 or is emulated.
+One small comment below about desired follow-up but LGTM so:
 
-Rather than add a filter lookup to the fastpath, document that filtering
-MSR_IA32_TSC_DEADLINE is unsupported when the local APIC is emulated
-in-kernel and TSC deadline mode is advertised to the guest, next to the
-existing note for x2APIC MSRs.  In that configuration the timer is
-emulated by KVM, and userspace that doesn't want the guest to use it
-can leave TSC deadline mode out of the guest's CPUID.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Suggested-by: Sean Christopherson <seanjc@google.com>
-Link: https://lore.kernel.org/all/ayPosHeWqK0erOzy@seanjc-mac.roam.internal
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
----
-Changes in v2:
-- Drop the fastpath change and its selftest, and document the
-  restriction instead, as suggested by Sean.
-- Link to v1: https://patch.msgid.link/20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev
----
- Documentation/virt/kvm/api.rst | 4 ++++
- 1 file changed, 4 insertions(+)
+> ---
+>  include/linux/mmap_lock.h | 21 +++++++++++++++------
+>  mm/mmap_lock.c            |  9 +++++++--
+>  2 files changed, 22 insertions(+), 8 deletions(-)
+>
+> diff --git a/include/linux/mmap_lock.h b/include/linux/mmap_lock.h
+> index e42f391a8ab7..8013e3d6dfa4 100644
+> --- a/include/linux/mmap_lock.h
+> +++ b/include/linux/mmap_lock.h
+> @@ -244,15 +244,20 @@ static inline void vma_refcount_put(struct vm_area_struct *vma)
+>   * This functionality is used to obtain vma read lock and drop the mmap read lock.
+>   *
+>   * VMA can't be detached while we are holding mmap lock, therefore in practice this
+> - * function can fail only when there are so many readers that vm_refcnt overflows.
+> - * The failure case is very unlikely and is already annotated as such internally.
+> + * function can fail only on !CONFIG_MMU or when there are so many readers that
+> + * vm_refcnt overflows. The failure case is very unlikely and is already annotated
+> + * as such internally.
+>   *
+> - * Returns true if the vma is now read-locked, false on vm_refcnt overflow.
+> + * Returns true if the vma is now read-locked, false on !CONFIG_MMU or vm_refcnt
+> + * overflow.
+>   */
+>  static inline bool vma_start_read_locked_nested(struct vm_area_struct *vma, int subclass)
+>  {
+>  	int oldcnt;
+>
+> +	if (!IS_ENABLED(CONFIG_MMU))
+> +		return false;
+> +
+>  	mmap_assert_locked(vma->vm_mm);
+>  	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+>  							      VM_REFCNT_LIMIT)))
+> @@ -543,9 +548,10 @@ static inline void vma_rcu_iter_init(struct vma_rcu_iter *rvmi,
+>   * Locks next vma pointed by the iterator. Confirms the locked vma has not
+>   * been modified and will retry under mmap_lock protection if modification
+>   * was detected. Should be called from read RCU section.
+> - * Returns either a valid locked VMA, NULL if no more VMAs, -EINTR if the
+> - * process was interrupted or -EOVERFLOW if the VMA has too many readers, in
+> - * which case the caller may fall back to using the mmap lock.
+> + * Returns either a valid locked VMA, NULL if no more VMAs, -EOPNOTSUPP on
+> + * !CONFIG_MMU, -EINTR if the process was interrupted or -EOVERFLOW if the VMA
+> + * has too many readers, in which case the caller may fall back to using the
+> + * mmap lock.
+>   */
+>  struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  				     unsigned long from_addr);
+> @@ -602,6 +608,9 @@ static inline void vma_end_write_all(struct mm_struct *mm)
+>  	mmap_assert_write_locked(mm);
+>  	mm_lock_seqcount_end(mm);
+>
+> +	if (!IS_ENABLED(CONFIG_MMU))
+> +		return;
+> +
+>  	/*
+>  	 * VMA seqcounts are not updated on unlock, so once the mm seqcount has
+>  	 * wrapped, any VMA still carrying a sequence number from before the
+> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+> index 785ebd909c18..af0f46fa7af3 100644
+> --- a/mm/mmap_lock.c
+> +++ b/mm/mmap_lock.c
+> @@ -386,14 +386,17 @@ struct vm_area_struct *lock_vma_under_rcu(struct mm_struct *mm,
+>   * looked up, if a stronger guarantee is required, take an mmap_lock.
+>   *
+>   * Return: If a VMA exists which spans @address, return that VMA, read-locked.
+> - * If no VMA is mapped there or, very unlikely, a reference count overflow
+> - * occurred, return NULL.
+> + * If no VMA is mapped there, VMA locks are unavailable (!CONFIG_MMU), or, very
+> + * unlikely, a reference count overflow occurred, return NULL.
+>   */
+>  struct vm_area_struct *vma_start_read_unlocked(struct mm_struct *mm,
+>  					       unsigned long address)
+>  {
+>  	struct vm_area_struct *vma;
+>
+> +	if (!IS_ENABLED(CONFIG_MMU))
+> +		return NULL;
+> +
+>  	/* Fast path: return stable VMA covering 'address': */
+>  	vma = lock_vma_under_rcu(mm, address);
+>  	if (vma)
+> @@ -467,6 +470,8 @@ struct vm_area_struct *lock_next_vma(struct vma_rcu_iter *rvmi,
+>  	int err;
+>
+>  	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu read lock held");
+> +	if (!IS_ENABLED(CONFIG_MMU))
+> +		return ERR_PTR(-EOPNOTSUPP);
 
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index 03d5e1241196..f454033badda 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -4355,6 +4355,10 @@ an error.
-    x2APIC MSR accesses cannot be filtered (KVM silently ignores filters that
-    cover any x2APIC MSRs).
- 
-+   MSR_IA32_TSC_DEADLINE accesses cannot be filtered if the local APIC is
-+   emulated in-kernel and TSC deadline mode is advertised to the guest (KVM
-+   may or may not honor such filters).
-+
- Note, invoking this ioctl while a vCPU is running is inherently racy.  However,
- KVM does guarantee that vCPUs will see either the previous filter or the new
- filter, e.g. MSRs with identical settings in both the old and new filter will
+Again, would be nice to eliminate these things, but can be a follow up :)
 
----
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
-change-id: 20261216-kvm-msr-filter-fastpath-cb29ed569e3e
+>  retry:
+>  	/* Only trust the iterator's position if the tree cannot have changed. */
+>  	if (vma_rcu_iter_maybe_changed(rvmi)) {
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
 
-Best regards,
---  
-Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-
-
+--
+Cheers, Lorenzo
