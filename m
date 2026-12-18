@@ -1,64 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612859;
-	b=3UyKMkeKc2EF64F3WNphRHKIdQ4qnWR/9Ax1UJsI/RaQ3Jb/PCGiWY/Ql8tpnKP3SBHU
-	 6I5NkGcuRbjTS/rKgn5hqDfpYVeWlTGdc+k3ve7fFLT7O+Sw61EgbDTy0trlmAdCtOdAp
-	 okp4Agh+rs6LPbCQD+LyyXnYWGemyIV5PCIxkodbMQcDWs8M9cMFW5YM4u7lWAailhar9
-	 pWOzmIuCjpLU/EYWpuGN9c/sw3kU0jdRvr3M7PlzfHoOR6NNq4pti2QYHz8z1oQdbb1Ki
-	 nPzIk5TGYJQ2EU5EHSA0NlDEQk8DC7/4ltQHXX9GpWo90vtpnL+DscxPolsy3AV9sMQ==
+	t=1797612879;
+	b=gVXh/cm4WVurGCIYDloqA9NJND483O3gbsvxTVzSxlDtZ/Z7Y96wBfAZ/dOCgMwLe4V8
+	 vOzi8s0hKvcGTdF4RH/Y36i8Q50j9+R3XUgCxVDVnSqBgdh470T3kj6Hs9QYCkNMWuJ/4
+	 6RuatdLMY/czFO1NJaUOyHA6Q9dFTPF1IjG/N1n60+JYKBRbYNuojfapyg1dH5prpyfxc
+	 JaKzr1NRbiNJz2r/mxGa7APGFkx3ltBvFbQQUjL8cwnjwYW6HfQd7Kxx2jWwqi5Hg4rgA
+	 ov3sTqpRIG2XauJRqdWIQH1g/SlpJNqjheU6SI/v5VWADYLpN31Ccf609lC5DejphsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612859;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=ZncvQV1Ug0jft2A30OObWgbk38SenDI4i6Oochz/mJz40i1NrjFDO+hloCd0ZuFo801W
-	 8Pt45xQL4ghPxrfqkMYnR4Fz8otyvdqlH18hMlBo1jt2LLmoG0j/zCXpooiqQLsSnVloe
-	 ZOTHDzazrYImxqGUEve6hPPRGtOcICRBSkfzWwfY98UN5YyqFMr+jqJw/wBTWpUhWB9nk
-	 gOpfexkOwFXceorNZwPD3HXWukSE0n0hH4ipRZZ9S4JkLB6SADETT1cHvJIaZFJr6TXoL
-	 +orvyiJH/m3g932zaCdfHPMVaxhZcHitz0Mcj4xT1wED/NahRP+yJVJ5dAtJgro226g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612879;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bdP/spKTSQh4Jgj2Xs9C7K5BqehTyImq4pfhZGjEg+8=;
+	b=h40IJS2ZIdfptQx4fV1XXbfa0UO48se4Sh273SYNrwC/H1L3qsSGqxOzlRjim5DlGSuD
+	 urIIX/ViVmIOBBHmJbwzQ5yK7TA//CwvPHX9quPyGve3sn4XitANzFFLIPhbIo5L8bIsT
+	 8nYQfveUt4ZggJE1LcotTGg1NKowHd/Ew29+sCETzM5VaF5grY00ho3iidFhyelRykcGO
+	 JwVGjONzttscKcWOVbHZI8wkn+/dFERYHsiOrEmRZ/DpvB2qvcdz1ciAFx3UMbUmartCo
+	 sDOckV2rDUwelcXLsUVENWyWJNvheX/owrLotcAayqrbeKfdBx+QsiuDTs5wggfqGxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWLs1BtT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Wh60gepv;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A79EC606A32D;
-	Fri, 18 Dec 2026 16:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4108D606A32F;
+	Fri, 18 Dec 2026 16:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4108D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWLs1BtT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D86941F000DB;
-	Fri, 18 Dec 2026 16:54:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612859;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWLs1BtTNCTnVNDxsub8Ro3hTF68bbslNoqD7dR+SuTjY1mKAFDL73wUZI9tf5c3o
-	 xUL1bhLUHsPzT3/oRyvjrpeXPBC8CjJD/zY0hqd83B7VctVWafUkvXme430keOnTTp
-	 WzLP44/lOaDmbAA8dELmXYEkYm2El/zXxpXFDQdfxsBBIbg1gRhlHAT9OwoI3tH7sZ
-	 vLksaZzhFyqpH+cTNQ7cmWmIQp/bvgUYfqZNXXRWHjuOQ1c/DW1OWa76RWqMGySHCj
-	 RAnVuhwTfU2Xz9J4W1MtBx1zI+mEt2/I2B71rdHuiSYk225HraAuYWOtqiEFb+QWnU
-	 yBPamzvJe0I5w==
-From: netdev-bot+sinfo@kernel.org
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Divya Koppera <divya.koppera@microchip.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Vadim Fedorenko <vadim.fedorenko@linux.dev>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and
- unbalanced skb_push() on RX
-Date: Fri, 18 Dec 2026 16:54:18 +0000
-Message-ID: <179761285843.382735.10575495041375842234@kernel.org>
-In-Reply-To: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
-References: <20261218164744.59977-1-K.Prabhakarr84@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Wh60gepv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=bdP/spKTSQh4Jgj2Xs9C7K5BqehTyImq4pfhZGjEg+8=; b=Wh60gepv0H91Th+2MxTVSbY87r
+	JxvaalZaa/5AXqGKWRnRK107JTj68uGDfMlxIjp+ENdcDLwv0YFTf8Bvo9LH+i20aPwm0sO8HgNY8
+	NwvX4MYI5/vyC0RcJ0o0f4ZrnVkWUdtsEfdPaCOvO5MnH+y1qUJzWlsPPSKV5bigSpckQrKfr9Mze
+	qA4wT9P/VRcC8f9mWlg+DKcJiP4RgDWpmwjbCMN/Xp3ZIxmm4EvC9fY9DgwV/yjmXpp6b96dQEtMX
+	D03uVlypDCpNQKZ42VzIyecsH4YMx3VP4F+ou7ag7p/iceFoTkXp6zv+nBC3o80yjPNsGjvUP8WbM
+	HQnr42AQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xebDv-00000008p8T-15ZJ;
+	Fri, 18 Dec 2026 16:54:27 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id CEDD7300312; Fri, 18 Dec 2026 17:54:25 +0100 (CET)
+Date: Fri, 18 Dec 2026 17:54:25 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Rick Keilty <rkeilty@meta.com>
+Cc: Krister Johansen <kjlx@templeofstupid.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Cruz Zhao <CruzZhao@linux.alibaba.com>,
+	Peng Wang <peng_wang@linux.alibaba.com>, mingo@kernel.org,
+	tip-bot2@linutronix.de, x86@kernel.org,
+	linux-kernel@vger.kernel.org, linux-tip-commits@vger.kernel.org
+Subject: Re: [tip:sched/urgent] sched/fair: Clear ->h_load_next when
+ unregistering a cgroup
+Message-ID: <20261218165425.GB2013804@noisy.programming.kicks-ass.net>
+References: <20261218160448.GA2013804@noisy.programming.kicks-ass.net>
+ <20261218163126.2504064-1-rkeilty@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,22 +72,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218163126.2504064-1-rkeilty@meta.com>
 
-Hi!
+On Fri, Dec 18, 2026 at 08:31:26AM -0800, Rick Keilty wrote:
+> On Fri, Dec 18, 2026 at 05:04:48PM +0100, Peter Zijlstra wrote:
+> > On Fri, Dec 18, 2026 at 07:53:07AM -0800, Rick Keilty wrote:
+> > > f85fd15b0da7 never reached Linus, and it no longer applies after
+> > > 85570f10a4c6 ("sched/eevdf: Move to a single runqueue"), which removed
+> > > the sched_delayed block around it. Was it dropped because of the
+> > > questions below?
+> >
+> > 9e3fa63360bc ("sched/fair: Rework/fix task_h_load()")
+> >
+> > Should have cured this upstream, no?
+> 
+> Yes, it should. Sorry, I missed your series when I was hunting around
+> for this. I'd only checked Linus's tree, and it's still in sched/core.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Right -- the patches are/were a bit intrusive since they re-architect
+the whole thing. But my now I think its had enough runtime -- esp if you
+give it a go on the fleet -- to have proven itself.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+If you feel it is useful (7.3 was LTS?) you can backport them to 7.3, it
+shouldn't be too hard I think.
