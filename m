@@ -1,113 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797567323;
-	b=5ijqSL16z7HSpIeCHbpRQ8fAvqqNAC/KXGl61PqrrC5kWYjWrL5F1voEcS8ZNRZ90i4F
-	 +dMW4vlKlESpSAR0gBoGc5lzKHFEtxMw50Y5ofEhAk0pEzb/BZ2LPoXVdRbtec08y4Puk
-	 wsPlf8bTkARS9d2h+owRd+T8WCCuxPvXQmTBZqg6hZlEvVd+oKhIVcD8VXrUheaxZYTDT
-	 Up8VGCHQ9pl+ijMO1VdluQVLZAcweSkdXtzRQ8k5XCFXcQ+Y8Gt0BvIKgRwF9QwexlZlE
-	 Ztoos+6u/+de7E5rdRL2/DMAQYBik28oKxG44Zh3TL2AcA4Y4WZZa0OCBhNUFzIfHGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797567323;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mPzg3/9xRl32/3a7EMxGqiDB0Wqmog4r0TypD7LcrA4=;
-	b=aKDE8fXic3mPx+unfPO1Fjc6C0L1jDVAst/yK7S+Q+pe5nVSbEvyQxgRRjrfnqhXaGDE
-	 6M+KxU/yft3E/yuW20jtd5gxw0L546wwX2hzFnL7dpYDWSaoC2uBnn4bv9PIs3LS/WhBO
-	 EFyNv2IDWkdwoJyU7ZX0/JQWw+J4fA+8u6k0AU7Ox6ZaURVeq268CBuNU89BjXgiTtKSs
-	 /5tRaQcabmdaDZYL6yuraQTO7TnPPYaWOx5Apjlp23EWdOdHwVXMpB+OCJnLb0lPMoMRU
-	 Rr+PTYDNFxfnQfj5ezl6Pf8OK5V0E7xHLftt0qFxvVLjN6L+CYwrAct13sNzBPlTeYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g1iPWQTE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="f6u/kdFs";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797567517;
+	b=LvVtDdncaLcrlysROl+VzMy4MGPjQ5/lx4kzNjvy6cLEixXJ61XXJJt0LwO8IrYvtoos
+	 RFR3UnA8DwepprVJGfuE+q9m9xfXMjns4ov/bZKHWUkMKTrWRQaIQ/IxF6Nbov0HCIZAr
+	 gUd/lzBz+M3MPsg52pTgRR9Ufkwje5aJ4OQOWP2zhgxoty9u4175uoA4AEeDsHkq5YM2k
+	 WieOHb/isQ1FC3JY713BbBK787TwWplyb6nqWIRhhMdOwD+K5Iim5groPgvsKrtPWZPOt
+	 2DjHso8GzLoWzMKsNnA1wLpzIBzG2d/C5JMsE2+kEAXWOsWGESVnae9Jduguzs4Wp9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797567517;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=UkSdgUrna2gnnTPKF176Muk7k2XiXcag7wWxm+e86TE=;
+	b=oi8E+fRgQtSChYSMLNYrhGolFDU76wCkrQxjs5zc66xWXRO1XYP/lvl6bagiE1GPXSbr
+	 vn22QmIN46g4gO+z9a6+A4MA/sjnmhfS6z6oOhmH53OlWLu++qkleB3hYoCBihKajshQ/
+	 rrob5PNYX9kYsuh9W8D4yLflKUL4YKrSgR8brdhMw28+wuXIreaXA1Szyn4nl8f/hxD9B
+	 IaC/PMskymKZLaB1IY46BDg3Tf0DJcRePAVQO9J6lOUqy5okz95ZLZvnPpTHANfnouahs
+	 kDkB7wQxJwhj7IPDO5p8ZkoFjbZFtZFCXLj5JCza6CCWmaEsGI5ZG505Oe5X9dIPSAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="BnShZ/uX";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.66
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013066.outbound.protection.outlook.com [40.93.196.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8FC606A689
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C8FC606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B37606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B37606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g1iPWQTE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f6u/kdFs
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3dqbW2327863
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:15:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mPzg3/9xRl32/3a7EMxGqiDB0Wqmog4r0TypD7LcrA4=; b=g1iPWQTEbnuMP3xK
-	bwLCb/m1nomscMVpgd31UxB6FImx1QgZ9QK/Ft7343rnx/G+kwSy/nSnYdmGPIW4
-	Qzsu00WtddGdNAlGrX+WiK1/5KJFz1IcMUW4Tr8flvIVqxHgRKF8nTlEffs1JPG7
-	4qxH2wyewVFFr7WAKUHaI2os8KbbKPtbr0gVKgiSvvfNL2Wtg0abHe5gxvB6VgPc
-	5Fk/V1rCx6D4TWfHKYj2KQwpQKSn1phgB2qGBOsodQ0g9hCYrWx0SKbAWjkJClyh
-	s6LG08j3Gtf6YJUCpv8GBPYLBETRjCaePaYSQ9Qt7NKRMlCNz9p4g3g/CRm8bU/K
-	09l6RQ==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s3y3b-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:15:22 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a66so3580480c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:15:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797567321; x=1798172121; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mPzg3/9xRl32/3a7EMxGqiDB0Wqmog4r0TypD7LcrA4=;
-        b=f6u/kdFsA2yd8KjwuoRVcv7JCUYDJOLhbASzR+9xr36xWGUEJn4ZkrpPtc81P7oh9D
-         XQ2HdE8+iOA3HaZC/zbp+0nW7T4+MeLGXPUZO5I/4YK3Uy3pSAK8KZr26fnEwm9AnxRF
-         8NFt5yIlRMTJ+BMlnwzAak3QfIY0Fzu2lDyhCYY2FN7/DnBYI3mETwCDse+mZhuswH/B
-         lehFD25+R+5fE7jzuJzEXKiZ8r/PZ3tH5cLqH3k0MHQUG7kSJLQHqzFBRyV80JncWvQi
-         n7xyxxh/JzXj3rmDOVdJ6Im/tO+jXQkU2englTQm6hZz0nV+z2hh0Pu0GvzE9Hml5vkT
-         jmBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797567321; x=1798172121;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mPzg3/9xRl32/3a7EMxGqiDB0Wqmog4r0TypD7LcrA4=;
-        b=d7YXk7TkwtmDDkBXef+04a1Lvfftt6QspuNiKn8GrHuZt0GehNlxHdt0yTBIWDOawH
-         h3b987aWSWm35jaLrDAWsmxyJ1jzVGIAgMsi1xxYXXN57fhwcbd/GKKx03HZEGwCN9Q9
-         nKnNj4t4QfkB+L6ffuVqvoSiPRq8BqnyECsfn0CePYuPprS2t+499EtPKCJTzr3QfLZ2
-         rCX6GpyC260mRU+kij5z9Y0nRtRzjTSXGVUc1DsRGi9WrOur0H9GGaUMXfkE81phgrM5
-         sqsNSf98DAgEYySPemz1wuXRiZ4nZezh/mLgQET8a5wq8NkiAaRIYZQdC8voQDSD/e/F
-         NqwQ==
-X-Forwarded-Encrypted: i=1; AL+hErExgtB6d9UwlOyq+6lwnkW4N3UE5TYbubxIgp0D/xwIoRyLyiSCRWEGqzJCWr2Ohyp7gM3qsyhEEXAz/eo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSEyq17jkcIi1oTYOPOvDP7Oyer5euNgYAwqAgAJ9lckANph2L
-	Nz2n9csPzpQ8NfyLJ7/lU97RPwXh2W2JgqO1Gzght/8sYoPbWdBMheqx8rXACuoLvNuWe0QrjKx
-	ZHAuOl74d7xyrk7immnxB146haiDJDF8yiRHRzm2TjoZ+kBysTfd/8oFbu5sGQw31LnQ=
-X-Gm-Gg: AZFdTZfKAnHKm2AAe2izsoFgSw1bHs7128Nfp2FgMd7sbyBUGpMrjoEA80M49h3vkr9
-	FK1p7GfNMBIhFtxFJTtwTSjxwh6w5aQSz8o8KQ3aMNrDcxVS5AyJCNRpwlar/Ine2ygiz7cApHh
-	cPt9CtCnoZkZiZ9TQfK2s8ieNZaioBrCgzHruo3MpjobFgnxRqdBl7m9WBqq73YX4PAiXKsWSy+
-	x+RNKmbff0nwJRH4lpgzc2ifxvqOEeaVSBN7nKP4/OCWzs+66xmkVcD9Kd2n5jX7CDB6wvW0DRy
-	MvDCsWvNM9++H3oODYAJF7Pa67phFCCPr2QX+zyAS4dZ5oyXAPyrrjRO8usaUTS5UmGRiNQHKtp
-	zpWzktVoq+X/epKhnhiEVnnZGyt7x7VchBW3EMO0xVvcCDAF6fGHoy3sw5l76el7ISK4tb3dXgy
-	jYhwEB6b8PS7nw9vK6vNzM799fwzhc6e0Zbfhp
-X-Received: by 2002:a05:701a:cc1a:10b0:1b7:7a35:50b1 with SMTP id a92af1059eb24-1bc0c202c2cmr3803640c88.29.1797567321045;
-        Thu, 17 Dec 2026 20:15:21 -0800 (PST)
-X-Received: by 2002:a05:701a:cc1a:10b0:1b7:7a35:50b1 with SMTP id a92af1059eb24-1bc0c202c2cmr3803606c88.29.1797567320311;
-        Thu, 17 Dec 2026 20:15:20 -0800 (PST)
-Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bf3f4d4bf2sm138587c88.13.2026.12.17.20.15.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:15:20 -0800 (PST)
-From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 20:15:14 -0800
-Subject: [PATCH v5 4/4] soc: qcom: pmic_glink_gio: Create RTC consumer once
- the service is up
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BnShZ/uX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a/nIo8Yywoqj9yNZf5SBOT4djg/1bGy8MQ45AXnBURJeidphJj+4HbZQWxzeVI6vWixPoewIHpD1IFd3WJtWpvmw4jz1D75+UBkeAx6G9h1+YzWX117AhF5+e7mqbPHK+/ASz09L1UW1Ld8lSy58+vgmQoBAWU/m82ZhkJbLwJOT6CPKwCeqhTUZNqPwrwvwM7hjVH8nVMdVEkHr95VlPbDiEPHcTdwpuQ5f5BEtgjnwzNSpc6lRthTmdLCtBe+M3lqGwVlCADOKTi+NCdBRDRjKpmSyeXNRMVJuGwdAL7LjxEwQnOGDg+ahYQbwJLT9v9aIguF2HizWBX8bZetxxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UkSdgUrna2gnnTPKF176Muk7k2XiXcag7wWxm+e86TE=;
+ b=MkheJ0yKRYPZ6Nv6O2Wm5Lh3TS+odXIKqDbJ00RT6j5fEN5zlRflgvVfOUOYm1HNK+8/9rl/wVv4bgOJguJpg7j6/+YAo9qQ6Is4ldOj0csqmVqq4XRC24IE2tokio4Lh8S4IfEU8/ZQor3Y9VnrP7+2KP1WDGfjMlzMhhJYZWxKyE/ob5U32RvDIv8rXMb2z77J3z15jRbEnbMIH35dLYTbTcac4GeJOzANXSaMbM14CtSGibEZbSEuS/9yqRtpvYRiG2Ix5n475SVTd53PrueLo65q7612ECqjvmWh+DtcC/1q3xFB7Fbe3Jdww3EI/ZGUfXEYXe0nfSPeCYp03w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UkSdgUrna2gnnTPKF176Muk7k2XiXcag7wWxm+e86TE=;
+ b=BnShZ/uXQ8eSzLkQtWlQbxdCAoCwMZausP2iqvcPLNHgUxg35ebpTEDdCBG04v3PO6l23NsyKME2h6kfjauGtk1oVKoe+l7phuk+ZVsDJHXl8FLr0NhFkiN7h6BSvz7QrrzlqPPYGAh4PC2cQtWqgAPxwnHsPuCI6aJ108kjxOE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SJ0PR12MB6942.namprd12.prod.outlook.com (2603:10b6:a03:449::13)
+ by SA0PR12MB7480.namprd12.prod.outlook.com (2603:10b6:806:24b::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 04:18:30 +0000
+Received: from SJ0PR12MB6942.namprd12.prod.outlook.com
+ ([fe80::20d8:2aab:1836:8d69]) by SJ0PR12MB6942.namprd12.prod.outlook.com
+ ([fe80::20d8:2aab:1836:8d69%4]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
+ 04:18:29 +0000
+Message-ID: <de843669-32dc-4804-822a-b6611eb2bfe8@amd.com>
+Date: Fri, 18 Dec 2026 09:48:24 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/2] i3c: master: amd: Add hot-join support
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+ linux-kernel@vger.kernel.org, michal.simek@amd.com, git@amd.com,
+ Shubham Patil <shubhamsanjay.patil@amd.com>
+References: <20261217114818.3323126-1-shubhamsanjay.patil@amd.com>
+ <20261217114818.3323126-3-shubhamsanjay.patil@amd.com>
+ <ayQJf4PrgqAfysQT@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: "Patil, Shubham Sanjay" <shubpati@amd.com>
+In-Reply-To: <ayQJf4PrgqAfysQT@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN2PR01CA0026.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:25::31) To SJ0PR12MB6942.namprd12.prod.outlook.com
+ (2603:10b6:a03:449::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,200 +101,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-gio-framework-rtc-driver-2026-10-12-v5-4-28d08690b655@oss.qualcomm.com>
-References: <20261217-gio-framework-rtc-driver-2026-10-12-v5-0-28d08690b655@oss.qualcomm.com>
-In-Reply-To: <20261217-gio-framework-rtc-driver-2026-10-12-v5-0-28d08690b655@oss.qualcomm.com>
-To: linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        linux-kernel@vger.kernel.org, linux-rtc@vger.kernel.org,
-        Fenglin Wu <fenglin.wu@oss.qualcomm.com>
-X-Mailer: b4 0.16-dev-17187
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797567313; l=5967;
- i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=SGk2oEPBTpKyeHxXJ2Wd1k95+oyi4vyPhEEIKGx+jaE=;
- b=t6FWOF36pDDlheF6wxccAYGWYAQaM8qmNXzoKUe0KrFpqvttqhh5w6UCcnkOtty1vRWjCWWb6
- yzQEgFUN8PWBVKwvXlGWWbE0odlP3H0IHBE+23DEgYEyLDve77B+n+d
-X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
- pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
-X-Proofpoint-ORIG-GUID: a-F53jFXQzbWBdi42-HT4XpwvK8rGena
-X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b24b35a cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=sslTmYhAndsoWj1fHIYA:9 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-GUID: a-F53jFXQzbWBdi42-HT4XpwvK8rGena
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNiBTYWx0ZWRfX2afFJ85ndCE3
- /hTlavtngm9SMg0EhMY7NL42iFnHwovYJ/TBajTx3zc3v960UKTss3vPRPM0w3v8YaE5b4odlMD
- qtXYe5TEdiK+oqHQ6XxNo7T3evYi6aus36Q0oYr6xGUwr2LUm90f5n3zgf+Xs/XztLzPSABu+r+
- PyTtVJro/28ED6y7ZjIcYT5nSLTz4/1UuE6wnmgIBUbTt10cuhp+krI71YrbAUox8afh5HZQSiQ
- 10d8Mpa79GEoGW6eIJ2dXuBCN8FNuRMlbjrKmCWjh3WHb/bTkWfmTybnyLK+XpTLdxuzX+JH8Xu
- Nglx6pOCWBxd89bFFVlZ7Do7d+V5DhjdRqmEyyZaDj3kx5TVBYOiwdSRV5vTAZ+piKfbLID+1C6
- gUB+wMDjFTLU3IzVdxCqsUXvL8KYvF9sGS/pVIo9dIKGdZ3JY+jPWqZTMFCFoDOrGIyG9EZCex/
- FfCYe5SCszxho28I5OQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNiBTYWx0ZWRfXwFQ+7nyz7Mh8
- SdULPySe1x8iJaHNAWu3WobxLID3jTeXrNw7biS1OFH3SeljOMlht0pKTtHohnyXSHl/Oag1QJC
- O7fiRsnSLwTSPbLXSDd2OIijqtm3Dvg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180016
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR12MB6942:EE_|SA0PR12MB7480:EE_
+X-MS-Office365-Filtering-Correlation-Id: ee1d5768-d96c-4f42-5332-08df5cbdf850
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|56012099006|5023799004|11063799006|4143699003|261009223027099003|261009221227099003|6133799003|3023799007|22082099003|18002099003|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	4rqUQS/o7VgFQxf4JzN6DR9jCeh4mi4LtW5PfjVWmOTWsQDyk8qxthwB7o1PaQtd7C7RzckDK3fTE9aalzqzmT5TUAM+LqVUlVE+ExPmdwhk2jr3sucW+wtjl02EeNLZfDWolyQwS4G5vCNSTVEr0rZ4pg3Jh6fJ8d6ZXgtiI11d0LZvSTKlWgS206vE8A+KckffIOUSebDX1KxQWxCBaOSVAcFpg3/+ReqKBcx38m5IZ7XXxssP2EYCL3YRHqFqw59xYsFy9JiM15zo1ckzE2umNFMAdk+/DQ8tEMDkvNX70p8rS+hUG/k0m9bIVwTGy4Dd905wXRRXZT4KTMnkQWb9kLnHUZd2OWsELH4xtL2lJ1SQ70g8U5l8XTQoSZcPh8DHurnSIdWKqBzVH9ZHcW6qiYwn1kZ5vRkdiZXFKblMXxFGKgNdIPcvHoS+yrCwyPo+CRJavFjGhEWY/qm1+awoTxi2DxuDSq56zhDrat22dRZfvjDIafaKYjwQC6wkRKsC8C3kUK73Jy20Jq/067lUPy96yR4E+wUL4iQ16MaZ20OmOiAL3PwjOEkNhxIoyMJ7MZBP6rn+5qaT5XadHg+5fxExs09sjsTCv8VHLa3ym4LECXyXf1WxpZa6ZEVedOmU8w+hheq/8ANRJ0/3Z3ftshhSSoJHLVCef1Cgw3o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB6942.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(5023799004)(11063799006)(4143699003)(261009223027099003)(261009221227099003)(6133799003)(3023799007)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZVNydjVhL2pLMEp5Q1dHOGMva2FrWUo2emFGOHNqRlR6VU43YVlGWGR2R0lF?=
+ =?utf-8?B?TDg0dncxUmJMR2NqQlBqcnNFUms5VFNLVDNRQnBJSU56cjduQlJpbTNaU2xO?=
+ =?utf-8?B?aWJKMEEweUUydlNCL01CeW1zTGtTeWEvck5jOWF6enNaVDZBZmtUOGVwY05W?=
+ =?utf-8?B?N205ZzhmcHBYRTlYU2RoakhFTm4xZVdXenlvTHpaOHBxSkVSTTNKNEFzMHpn?=
+ =?utf-8?B?cEI2dkVJb0Q4di8wSk94alhPNHVGcDFEcUZIdGp4dEZqbW1rVzFZdEJOL1F3?=
+ =?utf-8?B?VDZyVlRnTlNCY2orRDRLQUYxdWxjSThoODlkd0plRlNaTGZ0UXFoR3VHM0JL?=
+ =?utf-8?B?MDdSVE1SV1RKbVFLeUhmcnhsMnFQZUZaSFZhK0dLQkZEUW1qRE1kUjNCWFgr?=
+ =?utf-8?B?RlkxSWh4cU96cEh3TjhnQjJSbGhDUlpJQ2dnVGZaOTU5YzNmZDQ0TDh2NzJ4?=
+ =?utf-8?B?eTVteG5GeEp1cTY4WURYOU8zd3lLekVCYk9jM1o0NkFSakpKeGpZRkJMNHlO?=
+ =?utf-8?B?b2RsUzJBMkpVOERvZ283S28vbk1JMnFyaFY1TW9wMnMxWEVrTnpoMFloNVJN?=
+ =?utf-8?B?bzZuOGwxZGxuaU11ckxFTmsyU29nM25WQ3c3NVppZzhtSUswUy80dzZVdkg4?=
+ =?utf-8?B?UDZoYncvdm9SU1ZNdWdYYUZTUDAyeFIvMks5NHBCTWt5QWxhOTJEb3lWT0RS?=
+ =?utf-8?B?L2toUTlkMkN6c1dldzJXd3dWUzFCb2xISnJOUitnYWZweEhuTlI2N244QnBK?=
+ =?utf-8?B?aFFlajJMcWE1Y283bk1QNWxiY1N4WEpmVXlhVEZubVRNaG1neWd2bjJEM2VG?=
+ =?utf-8?B?MnZTWjVOM2pzSmJHWTVZOXltMFRnb3hwTmY2OHI1cFVncE5HZExHL3ZyUUNE?=
+ =?utf-8?B?UnIrLzgxV2ttUFdiOUo2NDBHaUE3VXJnbmZBVzRTVTl3TGFHbEVyeTA0MXRn?=
+ =?utf-8?B?K0dGSUxZUmZhNzFyZnliWEMyaXhLSVIyQkd0anNyOFB4aVRlUnlWdW1lL2Iw?=
+ =?utf-8?B?SzlVQStZai9DSGd4eXRmaGs5V1JQWVhwSUk4N1FEanlLWkVIeHBjM2trUHR1?=
+ =?utf-8?B?SnZKelJPUkp5dXhrZ0pkcmw1TTVJSkJnbTM0Z0JKUElvUDRrUWpIQnlOYng0?=
+ =?utf-8?B?UWtuTUNFSXArWDRVVFIyalFRaVNDRGM1dllVV2wrVms3WndwNFA2T29zaFhs?=
+ =?utf-8?B?ZmNnaUdhNkdrdzZZMHh3dGpJbUNlQ1dGZG9aRk5oYkxrcnZNRWt1dzZLVi80?=
+ =?utf-8?B?eUVRNzZ3QmRVb2FybHV0M3YxUDJsTER0V2pidHR5NFNXcVVVTy9SWG52RlZM?=
+ =?utf-8?B?dDU1ckxzQ1NxazlYQXJFU09wQTlzMGxsQlpXc1R2NEFYditES2J6eUllcCtK?=
+ =?utf-8?B?bmMxc0lBZEE2cVA2NHVBRjVQaGs2bjVVMUJMbDRmYUVsdE52MmtXc1VGT3B2?=
+ =?utf-8?B?RzFtdUxjdVlRVHZKZDlPd3NHU0dXWG5IVDg1Z3RSRVNSQTVmNVo5TnZzNG8w?=
+ =?utf-8?B?WVpZY1B6dzYyNTZ2Wm5qVDdHbEtJcnpNTW10SDNIWFkzbThQR0J2OGlHb2lF?=
+ =?utf-8?B?QTNKQXBEa2hUaTIwdDF4M2JxWlRmSUFieW1GdFFlOEw0c2IzN0J5N0ZBc3hs?=
+ =?utf-8?B?b2xuZ3A4QTdsdVRlbDV4NDZMUk1nSk85YWl1NWVDelduYkdXODhwVXJ4Z09F?=
+ =?utf-8?B?NHlMckQ2cEpSVWRWY0s4dG5pOHNld3lTc28vendkaU9XdStyUlgyRXFneU9K?=
+ =?utf-8?B?WG9GVHZTcDQ2eEFlQTdZNS9Oam15UjdGZGFRRkpkZmcvMU4wanpEODg1N2Ji?=
+ =?utf-8?B?bmNRZzI1VFVCdzdxL09MemxGa2R0TmJJdGpjaFRrZGE5SEl4NEovcHNQYnhz?=
+ =?utf-8?B?NkZMWlJSZFpzN25wdXRtd1J6b0Z0WHhGRUN6QVM3M3BUMUloRG9yQnNZT3Ry?=
+ =?utf-8?B?SmVWaXdUQlZ1RkVGT3ZST21VSGlTdVRGWHcxUnVSekhOa0pqaTJtVmtxMGRh?=
+ =?utf-8?B?MWdod2FDNGVzOURhS3ZYNUxZdzBlM3NjNHRLMXpKUktmTmVtdFNPZmYzSytY?=
+ =?utf-8?B?Ukc3OS82TExpSy9COEVCYjhBNlJWRjBFWU5ENUtLVVFzMi9uUTFBdDIzcVp1?=
+ =?utf-8?B?TzUzc0xNWWFNVllnTXZFc3RUVWRhbGI0dkZYUWFIRXM4ZnhNVEpTT3JZMW50?=
+ =?utf-8?B?WWVEWDZxWXFoSS9BbEY2M0VJdjZncG13NDh0MHNKd3VaZHJTSGM5ejg1bGpY?=
+ =?utf-8?B?djlHeUZuc01JZFZtSjFNOURoTVRxcWFDMmNtSURoSVA5MUlLWVBCejlSWkU1?=
+ =?utf-8?B?RC83VGVNdUNaN1BUcFJlbXViL2hKOGttS3dqcUxpUCszd2pVdnJOZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ee1d5768-d96c-4f42-5332-08df5cbdf850
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB6942.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 04:18:29.6309
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mK1bGyfvf+NdN0/AUVo2nilsV6SNATMF64RJNa21N3uI/ULRwkGmHjeR/RieUHjx9CWsRUWG/ebOrCb8PvB7bA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB7480
 
-The GIO RTC is exposed as the "pmic_gio.rtc" auxiliary consumer device
-of the GIO framework device. Create it from the init work after the
-PDR service comes up, so the transport is ready before the consumer
-driver probes and accesses the GIO regmap.
 
-Since the consumer creation may sleep and runs outside pgio->lock,
-serialize it against pmic_glink_gio_remove() with a mutex that remove()
-holds while setting @removing, and re-check @removing under it.
-Otherwise the init work could pass its first check, let remove() bring
-the GIO state down, and then still create and probe the consumer while
-the parent is being removed and the transport is already down.
 
-Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
----
- drivers/soc/qcom/pmic_glink_gio.c | 76 +++++++++++++++++++++++++++++++++------
- 1 file changed, 66 insertions(+), 10 deletions(-)
+On 12/17/2026 9:40 PM, Frank Li wrote:
+> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+> 
+> 
+> On Thu, Dec 17, 2026 at 05:18:18PM +0530, Shubham Patil wrote:
+>> Add hot-join support for the AMD AXI I3C master controller.
+>> By default, the hot-join acknowledgment is disabled. Users can use the
+>> sysfs entry to enable it. A hot-join event is handed to the i3c core
+>> with i3c_master_queue_hotjoin(), which runs DAA from the core workqueue
+>> so the new device is enumerated.
+>>
+>> Register Hot-Join callbacks only when a controller interrupt is
+>> available and the Hot-Join ACK-enable bit reads back as set.
+>> Runtime enable/disable stays on the controller ops / sysfs.
+>>
+>> Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+>> ---
+>> Changes in V6:
+>> - Unmask the Hot-Join interrupt before enabling Hot-Join ACK. Disable
+>>    ACK before masking the interrupt, so the controller only accepts
+>>    requests while the interrupt is unmasked.
+>>
+>> Changes in V5:
+>> - Detect Hot-Join support by writing the Hot-Join ACK-enable bit and
+>>    reading it back. Register Hot-Join callbacks only when an IRQ is
+>>    available and the bit reads back as 1.
+>> - Update the commit desciption accordingly.
+>>
+>> Changes in V4:
+>> - Probe "xlnx,hot-join-capable" again, matching the restored v2 binding.
+>> - Update the commit desciption accordingly.
+>>
+>> Changes in V3:
+>> - Probe "hot-join-capable" instead of the xlnx, property.
+>> - Update the commit description accordingly.
+>>
+>> Changes in V2:
+>> - Use the core's i3c_master_queue_hotjoin() instead of a private work
+>>    item, and only queue when hj_capable is set; the core owns the work
+>>    and cancels it on unregister.
+>> - Update the commit description accordingly.
+>> ---
+>>   drivers/i3c/master/amd-i3c-master.c | 51 +++++++++++++++++++++++++----
+>>   1 file changed, 44 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/drivers/i3c/master/amd-i3c-master.c b/drivers/i3c/master/amd-i3c-master.c
+>> index 6ae28f9740e7..3c769a67dc8a 100644
+>> --- a/drivers/i3c/master/amd-i3c-master.c
+>> +++ b/drivers/i3c/master/amd-i3c-master.c
+>> @@ -56,10 +56,12 @@
+>>   #define XI3C_CR_EN_MASK                              BIT(0)  /* Core Enable */
+>>   #define XI3C_CR_RESUME_MASK                  BIT(2)  /* Core Resume */
+>>   #define XI3C_CR_IBI_MASK                     BIT(3)  /* IBI ACK enable */
+>> +#define XI3C_CR_HJ_MASK                              BIT(4)  /* Hot-Join ACK enable */
+>>   #define XI3C_SR_RESP_NOT_EMPTY_MASK          BIT(4)  /* Resp Fifo not empty status mask */
+>>   #define XI3C_SR_IBI_STS_MASK                 BIT(7)  /* IBI in progress */
+>>   #define XI3C_RD_FIFO_NOT_EMPTY_MASK          BIT(15) /* Read Fifo not empty status mask */
+>>   #define XI3C_INTR_IBI_MASK                   BIT(7)  /* IBI event (INTR status/enable) */
+>> +#define XI3C_INTR_HJ_MASK                    BIT(8)  /* Hot-Join event */
+>>
+>>   #define XI3C_BCR_MASK                                GENMASK(23, 16)
+>>   #define XI3C_DCR_MASK                                GENMASK(31, 24)
+>> @@ -190,10 +192,11 @@ struct xi3c_xfer {
+>>    *                been taken from the shared response FIFO. Guarded by @lock.
+>>    * @xfer_resp: Response word claimed for the transfer in flight; valid while
+>>    *          @xfer_resp_valid is set. Guarded by @lock.
+>> - * @irq: Controller interrupt line, used for IBI events; 0 when the controller
+>> - *    has none and runs in polling mode only.
+>> + * @irq: Controller interrupt line, used for IBI/Hot-Join events; 0 when the
+>> + *    controller has none and runs in polling mode only.
+>>    * @ops: Controller ops handed to the framework, assembled at probe time from
+>> - *    the base ops plus, when @irq is available, the IBI callbacks.
+>> + *    the base ops plus the supported IBI and Hot-Join callbacks when
+>> + *    @irq is available.
+>>    * @ibi: In-Band Interrupt slot tracking.
+>>    * @ibi.lock: Protects @ibi.slots against the IBI handler.
+>>    * @ibi.slots: Per-device IBI registration, indexed by slot.
+>> @@ -1268,14 +1271,15 @@ static void xi3c_master_bus_cleanup(struct i3c_master_controller *m)
+>>        struct xi3c_master *master = to_xi3c_master(m);
+>>
+>>        /*
+>> -      * Disarm all interrupt sources and the IBI ACK so the controller can't
+>> -      * assert once disabled; reset the refcount that tracks them.
+>> +      * Disarm the interrupts and the IBI/Hot-Join ACKs so nothing is left
+>> +      * armed for a later bus_init(); reset the refcount that tracks them.
+>>         */
+>>        scoped_guard(spinlock_irqsave, &master->reg_lock) {
+>>                iowrite32(0, master->membase + XI3C_INTR_FE_OFFSET);
+>>                iowrite32(0, master->membase + XI3C_INTR_RE_OFFSET);
+>>                iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) &
+>> -                       ~XI3C_CR_IBI_MASK, master->membase + XI3C_CR_OFFSET);
+>> +                       ~(XI3C_CR_IBI_MASK | XI3C_CR_HJ_MASK),
+>> +                       master->membase + XI3C_CR_OFFSET);
+>>                master->ibi.enabled_count = 0;
+>>        }
+>>
+>> @@ -1590,6 +1594,32 @@ static void xi3c_master_process_ibi(struct xi3c_master *master, u32 resp, u8 da)
+>>                xi3c_master_resume(master);
+>>   }
+>>
+>> +static int xi3c_master_enable_hotjoin(struct i3c_master_controller *m)
+>> +{
+>> +     struct xi3c_master *master = to_xi3c_master(m);
+>> +
+>> +     guard(spinlock_irqsave)(&master->reg_lock);
+>> +     iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) |
+>> +               XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+>> +     iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) | XI3C_CR_HJ_MASK,
+>> +               master->membase + XI3C_CR_OFFSET);
+>> +
+>> +     return 0;
+>> +}
+>> +
+>> +static int xi3c_master_disable_hotjoin(struct i3c_master_controller *m)
+>> +{
+>> +     struct xi3c_master *master = to_xi3c_master(m);
+>> +
+>> +     guard(spinlock_irqsave)(&master->reg_lock);
+>> +     iowrite32(ioread32(master->membase + XI3C_CR_OFFSET) & ~XI3C_CR_HJ_MASK,
+>> +               master->membase + XI3C_CR_OFFSET);
+>> +     iowrite32(ioread32(master->membase + XI3C_INTR_RE_OFFSET) &
+>> +               ~XI3C_INTR_HJ_MASK, master->membase + XI3C_INTR_RE_OFFSET);
+>> +
+>> +     return 0;
+>> +}
+>> +
+>>   static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+>>   {
+>>        struct xi3c_master *master = dev_id;
+>> @@ -1610,6 +1640,9 @@ static irqreturn_t xi3c_master_irq_handler(int irq, void *dev_id)
+>>                        xi3c_master_handle_ibi(master);
+>>        }
+>>
+>> +     if (status & XI3C_INTR_HJ_MASK)
+>> +             i3c_master_queue_hotjoin(&master->base);
+>> +
+>>        return IRQ_HANDLED;
+>>   }
+>>
+>> @@ -1632,6 +1665,10 @@ static void xi3c_master_init_event_ops(struct xi3c_master *master, u32 caps)
+>>                master->ops.disable_ibi = xi3c_master_disable_ibi;
+>>                master->ops.recycle_ibi_slot = xi3c_master_recycle_ibi_slot;
+>>        }
+>> +     if (caps & XI3C_CR_HJ_MASK) {
+>> +             master->ops.enable_hotjoin = xi3c_master_enable_hotjoin;
+>> +             master->ops.disable_hotjoin = xi3c_master_disable_hotjoin;
+>> +     }
+>>   }
+>>
+>>   static int xi3c_master_probe(struct platform_device *pdev)
+>> @@ -1690,7 +1727,7 @@ static int xi3c_master_probe(struct platform_device *pdev)
+>>                                             "Failed to request IRQ\n");
+>>
+>>                /* With the core disabled, read back which ACK bits exist. */
+>> -             iowrite32(XI3C_CR_IBI_MASK,
+>> +             iowrite32(XI3C_CR_HJ_MASK | XI3C_CR_IBI_MASK,
+>>                          master->membase + XI3C_CR_OFFSET);
+> 
+> Did you set i3c_master_controller::hotjoin to true? if not, framework
+> think your controller don't support hj.
+> 
+> Frank
 
-diff --git a/drivers/soc/qcom/pmic_glink_gio.c b/drivers/soc/qcom/pmic_glink_gio.c
-index 50aaf87c0087..0dcc8ec20062 100644
---- a/drivers/soc/qcom/pmic_glink_gio.c
-+++ b/drivers/soc/qcom/pmic_glink_gio.c
-@@ -11,6 +11,7 @@
- #include <linux/completion.h>
- #include <linux/device.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/regmap.h>
- #include <linux/slab.h>
- #include <linux/soc/qcom/pdr.h>
-@@ -103,6 +104,7 @@ struct pmic_glink_gio {
- 	struct completion ack;
- 	atomic_t alert_pending;
- 
-+	struct mutex consumer_lock;	/* serializes consumer creation against removal */
- 	spinlock_t lock;	/* protects the transaction state and flags */
- 	bool pending;
- 	u16 pending_opcode;
-@@ -113,6 +115,8 @@ struct pmic_glink_gio {
- 	bool service_up;
- 
- 	struct gio_write_req write_req;
-+
-+	struct auxiliary_device *rtc_aux;
- };
- 
- /* Must be called with pgio->lock held. */
-@@ -316,12 +320,61 @@ static void pmic_glink_gio_init_work(struct work_struct *work)
- {
- 	struct pmic_glink_gio *pgio = container_of(work, struct pmic_glink_gio, init_work);
- 
--	guard(spinlock_irqsave)(&pgio->lock);
-+	scoped_guard(spinlock_irqsave, &pgio->lock) {
-+		if (pgio->removing || !pgio->service_up)
-+			return;
-+
-+		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
-+	}
-+
-+	/*
-+	 * Create GIO consumers after PDR to ensure the transport
-+	 * is up before consumers use the GIO regmap device. Hold
-+	 * consumer_lock and re-check @removing, which remove() sets
-+	 * under the same lock, so no consumer is created once the
-+	 * transport has been torn down.
-+	 *
-+	 * Known limitations:
-+	 *
-+	 * - remove() takes consumer_lock before it sets @removing and aborts
-+	 *   the pending transaction, so it waits for a consumer probe already
-+	 *   in progress, and that probe cannot be aborted in the meantime. If
-+	 *   the transport is removed without a PDR down notification while
-+	 *   the probe has a GIO access outstanding, the firmware never
-+	 *   answers and the access only fails after PMIC_GLINK_SEND_TIMEOUT,
-+	 *   which delays remove() by the same amount (more if the probe makes
-+	 *   several accesses). Nothing else is affected, the removal just
-+	 *   stalls.
-+	 *
-+	 *   This could be avoided by setting @removing and aborting the
-+	 *   transaction under pgio->lock before taking consumer_lock. That
-+	 *   would, however, allow a consumer probe that already passed the
-+	 *   @removing check to run while remove() marks the transport DOWN,
-+	 *   so the consumer could be created with the transport down. The
-+	 *   stall is accepted instead, as it needs remove() to race with the
-+	 *   consumer creation, which is rare, and it is harmless, whereas
-+	 *   creating a consumer after teardown has started is not.
-+	 *
-+	 * - A PDR down is not serialized against the consumer creation, as
-+	 *   pdr_notify() runs in atomic context and cannot wait for a probe.
-+	 *   This only matters when the service goes UP, which queues this
-+	 *   work, and goes DOWN again before the consumer probe is done, for
-+	 *   example when the remote processor crashes right after it came up.
-+	 *   The consumer is then probed with the transport down and its
-+	 *   initial GIO accesses fail with -ENETRESET (the pending one) or
-+	 *   -ENOTCONN. The consumer is kept, as @rtc_aux is already set, and
-+	 *   works once the service is back up. The race is considered rare
-+	 *   enough to accept. Consumers must handle the transport going down
-+	 *   at any time anyway, through the GIO state notifier.
-+	 */
-+	guard(mutex)(&pgio->consumer_lock);
- 
--	if (pgio->removing || !pgio->service_up)
-+	if (pgio->removing || pgio->rtc_aux)
- 		return;
- 
--	pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_UP);
-+	pgio->rtc_aux = devm_pmic_gio_add_consumer(pgio->gio, "rtc");
-+	if (!pgio->rtc_aux)
-+		dev_err(pgio->dev, "failed to add RTC consumer\n");
- }
- 
- static void pmic_glink_gio_alert_work(struct work_struct *work)
-@@ -464,6 +517,7 @@ static int pmic_glink_gio_probe(struct auxiliary_device *adev,
- 		return -ENOMEM;
- 
- 	pgio->dev = dev;
-+	mutex_init(&pgio->consumer_lock);
- 	spin_lock_init(&pgio->lock);
- 	init_completion(&pgio->ack);
- 	INIT_WORK(&pgio->init_work, pmic_glink_gio_init_work);
-@@ -497,14 +551,16 @@ static void pmic_glink_gio_remove(struct auxiliary_device *adev)
- {
- 	struct pmic_glink_gio *pgio = dev_get_drvdata(&adev->dev);
- 
--	scoped_guard(spinlock_irqsave, &pgio->lock) {
--		pgio->removing = true;
--		pgio->service_up = false;
--		if (pgio->pending) {
--			pgio->ack_error = -ENODEV;
--			pmic_glink_gio_complete_transaction(pgio);
-+	scoped_guard(mutex, &pgio->consumer_lock) {
-+		scoped_guard(spinlock_irqsave, &pgio->lock) {
-+			pgio->removing = true;
-+			pgio->service_up = false;
-+			if (pgio->pending) {
-+				pgio->ack_error = -ENODEV;
-+				pmic_glink_gio_complete_transaction(pgio);
-+			}
-+			pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
- 		}
--		pmic_gio_set_state(pgio->gio, PMIC_GIO_STATE_DOWN);
- 	}
- 
- 	cancel_work_sync(&pgio->init_work);
+The driver leaves master->hotjoin false at probe so Hot-Join starts 
+disabled. It registers both Hot-Join callbacks when an IRQ is available 
+and the ACK bit reads back as set. i3c_set_hotjoin() checks those 
+callbacks and sets master->hotjoin to true after a successful enable 
+through sysfs.
 
--- 
-2.43.0
+Thanks,
+Shubham
+
+
+> 
+>>                caps = ioread32(master->membase + XI3C_CR_OFFSET);
+>>                iowrite32(0, master->membase + XI3C_CR_OFFSET);
+>> --
+>> 2.34.1
+>>
 
