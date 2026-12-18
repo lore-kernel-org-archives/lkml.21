@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614212;
-	b=SLnCep7/eu8nVzO8vlDApglHnnNUD2/ypEeJg7PRKl9OG6GmS66h2L2lBoXNsTTAlNCK
-	 8ZNJtQUQ72LOAfsDLDGeRZ54kUax7EAqOFKLRB5hyHUqCUo7Q52wSEudqddxYEmFftCuf
-	 t5iwBf/poHOjlR/aZqUdK0zOPBm6eVBSOH8hE/MU1iw12R723WcahMuncCm5YayDXowXb
-	 fd3VGZwk129kw2d24bC3AbnVsbGnVlepqLELBzlvlyy96QeVSUm3ee6n8PQIR+FswWWy9
-	 Jzjag0izYtgxUlRtCCVG/MuvzUbE8qESxd7ClcCCO9ENGN8UkspJp0t9UNvxBZRLXsA==
+	t=1797614314;
+	b=EuRwgz0gv3hZFCWks5LmYC2P49jCntlMm1OwT+0fTefCU0H9jrlcw0Uk/nOWYdCadwpV
+	 Volq/X73iv+++K7Mj48Wxi+6J4gaUfXgfd6CUGrT28SNseWozw0gYYGOq9A231xH18ang
+	 x2FuG4n5N+h5fwZY/PN5QcEnK1ffp6AXLUpcx4hMAbDXFwOFzUPgRnmnoskdw1kFnrzWu
+	 Hkmhsr1wB62QGccW5AC9URVAj8aUlD5B0fWaeTsgnJRC4nzVuUafnlpTgRoJPo/QW5Lgk
+	 DwWL/oXMT7ewZ0aE8mKq9GvPrnbUkdrS4ii5vN39l9ujVYaOfV9t3LiBZmC2k/ds+GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8xDYLzXg6nZ7ajHpBLEI25vvx+cOXaPlPWBpbIeltIo=;
-	b=ofAGaLBbSRTnfrL2++c2LCN6vPkT+ITRGYMEzUP2lHrKB22cXgNzdFjwyxUOEUDpYzcA
-	 aN3daN5J231PiTzqABmgmiqOwkk23bm+6ltqv4IPpFxKAPGtOcGP5U/b8+G+yr/CatAkh
-	 J7pqKAivwLeKawPY1MYOggTRIfR1GxmDM2jkKAXq+Qng579UkUfUdBAD0+OqiTRR0SYGx
-	 Zk8bUxf4NfH2qbQC/1UCgjXL9AM3FAWFU3pLv32rzpzYhZPmwjN48sOqwjozNVy379DF8
-	 f8sPY8BLo0CiAanb/TUZYaJufyeXh9aRXBgc1YhymHMfyTePtekL9A3qhXGfzLkCOUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+	b=0P3dAEPoMuXZ52Oj7Yebyh22tJxHCij/sYBmeAiC/7KYnJ6g76YrpzsfRguEZtbBy8BG
+	 69H8aT+hMlJp2zscSr0l6IDkrgDuNxzGFtC7sBXrq27pragRHTteDFmyqA5SqEbSxwtv+
+	 YzX0gq1bEyMtJ7BwW6z98dZC0khdGoOa8lYZzI+TTkOpvQ+RcBHJL4QJgdRzUNRcfYrRg
+	 slRFwD9bb+AljnKntUFND4f3/A6OOPasMHa373lfFCaKncevw2noMEYEDNZLzpJQNhLJK
+	 EKb5qT1GU+IyJhXfDfsNKWudHno203guZc0ElCrskcZT2ncyo/hFkcO9Bfq8MvA6VdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=TMpRg1Lj;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="b/w8mnUa";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D8960A2619
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D8960A2619
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4D6606A68F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4D6606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=TMpRg1Lj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614209;
-	bh=8xDYLzXg6nZ7ajHpBLEI25vvx+cOXaPlPWBpbIeltIo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=TMpRg1LjLc9j+JXEpXfBhFmreqe5o2+yMtyeXavci93nn1XwQUWOYKHm49GikdHTG
-	 SCfIFEQu31Y4PLBy6YjKO5awn+Nbb54UCG1G1qPL6o2AtfNY8rKc2/LdBTQKYFoelo
-	 G56JPoh5gxuEn++KPOrsLpFWc4I6mshuVbp0emaV6q6bjOL04xETyWySiqKJczPMze
-	 5ph361VjGlM4BUdKtPHAx0n6VKpsM4qBOVNDPuiaeNHvQfz/zlDZ+l9pKTH2+QviOi
-	 nt0CFN7yzMQqH/xkMAYwuuF43C10z0qDvOEiDjkViDhKv6Wpt95H+fToGiyhGH2dw+
-	 hVPCz4p7lKJhg==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ816PyJzhgd;
-	Fri, 18 Dec 2026 12:16:49 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v17 35/51] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Fri, 18 Dec 2026 12:16:27 -0500
-Message-ID: <03135d9ffa04ac4ee93bb6f8638666ea7e4933a9.1797611987.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=b/w8mnUa
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so18660375e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:18:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797614312; x=1798219112; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+        b=b/w8mnUaj9bbOhdg+xEsvd3W8mDV3pEwOUaewiqcHOUiQ3AhFv2YHxqzl3mVpbC0qj
+         1xRRN7D8Tdv44ydgeaYq6wU5ft/raGrKEPTh53FsbCWauqthjE3YiTnkey0oWQqGd8ZL
+         BxwBO6THCny7OXEzk5ZhZtD517+4k5uarpeq8zw1yI6X+a8cg58vXRNTtqFpqvIN34IT
+         w1S3Rw0heOQB14NR+TzFPmwc88Re9GYm5R9qeBZKThDk83u7oQ3oVoNeua9kxFS8vUjJ
+         uhNb2IzNBb1Nr9j0PjEFEDJGANbcLedogdPFvj9NYcRcbQUdbsVcpLleDoLirOwfaLjZ
+         R7mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797614312; x=1798219112;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+        b=mvYC4H4UbXBDwspuWFJ0i3W5LVn9yZW7aPGEDJ3zObrDUsNCSt+73M/gu5EMWUP38a
+         twBY9Y4CxD9sVHrRB6VQAqgZLZ+0PSRNEljz1OSdtJ2HxM9FcM+cCoetYZT86vSmH8ij
+         Sj8SfMjBSrAYBDZdTu+j4lzij0SplBoeR2FvuZISdAr36qoImRQSKLZPj8K1T/Y8PC66
+         CzGE/4btsQhCicKOEKv78AucIYDHl8HbezNztDhWrsZE7VRtE6v2jMSTv8y/XOAuwrHU
+         vXUVmHNAMgo+UoJABYC6pU1Oettyl74Vrpt2XAPw1etvVONqZjdm0jBQ1nDaT1pS3vC9
+         OQBQ==
+X-Forwarded-Encrypted: i=1; AL+hErECZaOX9kOSX6N/qXNytz+RdaypfMOSeiq3AL9pHaTci0btdWifGBJEPyXJlbQ5DW4GhA52vnvcOBvVMsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEx/mVbl/OWTSstzJ04+3pwmMQvspiAp1nKXiyeADUlRorigbQU
+	kxW8VV8adxuW5Hu31dlv8rqGrgTQIcM5RfbMmeuoPjkDeX3ttX152tgGlJgfpx3dvNs=
+X-Gm-Gg: AZFdTZdv0yrNdLFgjIPhxL9WtGnval7UdB6Hg9P9EZGmEcp+YTSh5MFYuBB9wskPBZ+
+	aAnufdQqzaruQ1+MZ9aDIQgGfCYwXBtyVKjBiu3pizDvOsrOX7vPMsg/LW0g+jF/agLWCKyfMbu
+	Mtc6pmkPH7LJKor/HubYmoXKl6yccSVCjOZugR4T7HwF4xGFcO4CF2DBtg7Btc8QHbUmIeKS9S2
+	61laOkbUSGxGI45gsLqWP/q9iaoKzV80p81ay3r02O6uS52fZ+Qo++czau2DlpoYyhQqstKX+QH
+	3B71PEBfdHEzD5LRK+dIvOouDejbH/5s3LrTkWxQanL05ZXw3CgAjn3eT2uLVRxfoqR/BAIebFL
+	ruWS2N4EoQ0J1v3LES662tp5XRz6SuCdZbB8uZWF6qQSDkW+PFXrwmuZt9stmGGzzKbAfPAMM6z
+	4nlIcejWvFnd7E9PhfUM7ki3dczajKDlhhMsNtJEDQ853T0GdBChS36T3pNPV962hDRhUUziWDj
+	BBKqDU2+ULjQXSNGkydjybYXm7FZgI31Yl99TGs/7pTzzJwezeYrt5rlj28Ww4hB+vuWyKphms8
+	oNt5FOW1RzJShuQgwCn7b4AnAsTWdGDg1MROEPywNMTnWdWwIirzmYTDiUwU/eoQqs6+1ADTtSG
+	MRKGpJ+AAfdgeug8jNT/uxPclBQUGX2lVEPUKoA==
+X-Received: by 2002:a05:600c:1989:b0:4bd:9057:57c1 with SMTP id 5b1f17b1804b1-4bda5ee383bmr50399465e9.1.1797614312556;
+        Fri, 18 Dec 2026 09:18:32 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm10541543f8f.6.2026.12.18.09.18.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:18:31 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:18:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: michielvanbeers@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
+Message-ID: <ayVpQGGG2SibpSlD@monoceros>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+ <20261218-max17135-v3-2-812e15abee9d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,76 +103,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5evzia5wwgdzzyt6"
+Content-Disposition: inline
+In-Reply-To: <20261218-max17135-v3-2-812e15abee9d@gmail.com>
 
-A task that leaves SCHED_DEADLINE and comes back can be replenished
-by the timer of the reservation it left. Its parameters are cleared at
-its 0-lag time. Its replenishment timer can still be armed then. If the
-task comes back and throttles before that timer fires, start_dl_timer()
-does not restart it, since it is queued. The replenishment would then
-come at the period of the reservation the task left. Too early, it would
-give the task runtime it has not earned. Too late, it would delay the
-task by up to a period.
 
-Commit a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") armed
-the replenishment timer when a task leaves the class. The timer then
-reset the task if it was still out. Commit 209a0cbda7a0
-("sched/deadline: Improve the tracking of active utilization") moved
-that reset to the inactive timer, at the 0-lag time. Nothing cancels
-the replenishment timer there.
+--5evzia5wwgdzzyt6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
+MIME-Version: 1.0
 
-The timer of a throttled task fires at its next period, which can come
-after the 0-lag time. A task that yielded is throttled with runtime
-left. Its 0-lag time comes before its next period. Without
-"sched/deadline: Count the 0-lag time from the next period", the 0-lag
-time of a constrained-deadline task that overran by little also comes
-before its next period.
+Hello
+On Fri, Dec 18, 2026 at 11:22:04AM +0100, Michiel van Beers via B4 Relay wrote:
+> +#include <linux/i2c.h>
+> [...]
+> +#include <linux/mod_devicetable.h>
 
-Fix this by cancelling the timer where the parameters are cleared.
-This includes task_non_contending(). It clears them at once for a task
-that leaves the class after its 0-lag time.
+Please don't include <linux/mod_devicetable.h>. You only need
+of_device_id in your driver and <linux/i2c.h> already gives you that.
+So there is no need for a replacement.
+I wonder what made you add that in v3, v2 was ok in that regard. I
+didn't spot a reason in the cover letter and the review thread for v2.
 
-The Sashiko AI review of this series found this. It has no reproducer.
+Best regards
+Uwe
 
-By reading, two windows remain. hrtimer_try_to_cancel() does not
-cancel a timer while its handler runs. The handler can stall on
-another CPU after task_rq_unlock(). Meanwhile, the task can yield,
-which arms the timer again. A change to SCHED_OTHER after the 0-lag
-time then clears the parameters, and the timer stays queued. A return
-to the class can then get the refill of the old reservation. In the
-second window, the task is boosted and throttled twice while the
-handler stalls. start_dl_timer() does not move the timer that is still
-queued. So the task keeps the earlier expiry, and its refill comes
-before its next period.
+--5evzia5wwgdzzyt6
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: 209a0cbda7a0 ("sched/deadline: Improve the tracking of active utilization")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
----
- kernel/sched/deadline.c | 2 ++
- 1 file changed, 2 insertions(+)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 35292083895e..f3a73af0c002 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -824,6 +824,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task)
- 				if (dl_task && READ_ONCE(p->__state) == TASK_DEAD)
- 					sub_rq_bw(dl_se, &rq->dl);
- 				dl_task_release_bw(p);
-+				cancel_replenish_timer(dl_se);
- 				dl_release_params(dl_se);
- 			}
- 		}
-@@ -2756,6 +2757,7 @@ static enum hrtimer_restart inactive_task_timer(struct hrtimer *timer)
- 		}
- 
- 		dl_task_release_bw(p);
-+		cancel_replenish_timer(dl_se);
- 		dl_release_params(dl_se);
- 
- 		goto unlock;
--- 
-2.47.3
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslauAACgkQj4D7WH0S
+/k4czQf/X13U6ff8XeCHJu/LYfUnLodRA2reBvWWK9YCTYFUeUUcUqYUsINGW7Au
+RB7ilAbOEYu+F64uzVxUBkxs4+ZeOermGZVQOxcIBnrqXmOuQkcGL8iO5Y65gb1L
+eWV6NYMvEkBf3M2IlZVOfefo+A3xGJ/TqKLntz8Xm923Xj5g0g55zl5ZqxBW1MnY
+VVanhlsKxVoXbATNFLDZsdxY797oemxzIQbkKuhbvEU5h96Iuk5f5NEfCd5pe3iL
+JHzri5W+H/5y30z2SlJ2TYAHOf+p8jQS9okF7wRq+H/gCvV+IVW7rv850dcu1RSO
+BXrRZ/gXodwwACYe2gBLTBaBGosRJA==
+=3JmL
+-----END PGP SIGNATURE-----
 
+--5evzia5wwgdzzyt6--
