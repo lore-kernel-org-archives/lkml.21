@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552114;
-	b=n8ReP2gL3y/pxigKjm+duyRh0u/00mRNY6cPGiq913miSrPeaKbDO0VuT/1uxO8JdJP+
-	 w9yCDJge/l1yuwzXKKnYR2kgV9y03rgi1zh8pK2Udw5IkE30L0X339Je0FD8OTLGyD/bX
-	 JA/OPVQBHY14CePndpJOSCVGNBZzjgqAQd/KFaoNR1HBZ/WFzio/yc9ku05nAKUxqCAx1
-	 atw3/UUgJmQWCqTHm5lgz69I78VNGw3jT5JgcWcFeMTxR3zh47R9sGKfP5wXcwfMYYYpE
-	 7nfq5tgAPLltXWHikLtSPRBrjb0gYr9kyOML6nPBSZeP+Om+ppRmUjZf9AsNMso4deA==
+	t=1797552117;
+	b=EYkO5A6brtutI0mmWMiU4yTtIa66lrAvK2GocTE1wzCc8ntilbZxslfUtKahn8IQv4KO
+	 /9cZM0GSkTqAFLDRyFwXpHgI6ZYCZaHVpGLUBOETBWd+ZoqzuHOoWKRYeJmioMsKq4iTw
+	 GCuhxmhQae2AT0i2pHTp5NsdfSITv2LBj/N2y7k13y1sOUlSRf313X7DwkFCJORyLj5xY
+	 04969kLRF9SwoaiTaPsnLFJy061NtoabOWO+A0aI+4b//60qO73h1XRZXR8C9Nrtj3s9h
+	 x5KlEGX++hhWy7oKbjgtogEDc2w0CVjYxsT1KP7uUnGCTz77r5CfqeNvw6uooynOe7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552117;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5HystP4RYyuYHsSMulRoCrAdgX8aiUTRV8nwp+Msulg=;
-	b=Ay2WqliwlWmj9xKaqfrGJ6GH/Jetl0gxHfzMTVCicPJX98tpaIwOTGRgQXr+Cz7Jnr8T
-	 yJ1rFzP+I3CLo4lhYf07JV9ExLD9ZoVBxlVAHm61PRqaVKTwx/fQFtJ2dIcIE/PouCUc/
-	 Rg4w/yICAGEAkWoz6T76HPxBmC95C4q3hCnZ28ur4AqYDNGJN0Tno/k29XYLkMTJ4eS/X
-	 WtI07V5GXj/lokPMWA0pILXiZVyvsB14nFtuo3JCgh+80HChIr+PzkYrf0D3fj/A9UAJ3
-	 z60nhd8J75Mmm7vbYon/K8CovZPeLhRzZiwtmdD2aCoBftlbc7Wb7yZp2uAU+GLbmNg==
+	bh=7op9CxD5WHZ9F9yOyfS0UbN1obUlCmzb+Vgi4JQqhA0=;
+	b=fi24RGFkTGdkwXLmXU3F9cOKTvayFTxQKqEVqOISkOjrYDxrW0eppC0u9RXB0EEgsbq5
+	 iUibHjIckmXoDgfYZ1tku6pswqSSS/mE9FZSZOcVEBA0e+ubkC6m4r2iq+MqSRRWUjdIu
+	 0SIXuVUGUNqDDVrtCtgOHuR2cuk0prbOhum9okdwzjqkljdryF8fXcfsgH/AhhicvhnOP
+	 UKyI2sjeHqgkwSa8X5v10IEhW+BY/8gIbssQCAwULqaFe+r1ZUv7zW/Xpi/kibnGDzUhc
+	 RVk8s0yTW25DKCxIPZnoumYrNxkKIiWtr2YKVWMaPKmQ1a4JvZiTCzNYqtjJ5+ALkHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKZn0BUp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cux3AJ/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF4A606A32D;
-	Fri, 18 Dec 2026 00:01:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD7E606A691;
+	Fri, 18 Dec 2026 00:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKZn0BUp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A231F000E7;
-	Fri, 18 Dec 2026 00:01:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cux3AJ/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DC91F000DB;
+	Fri, 18 Dec 2026 00:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552113;
-	bh=5HystP4RYyuYHsSMulRoCrAdgX8aiUTRV8nwp+Msulg=;
+	s=k20260515; t=1797552117;
+	bh=7op9CxD5WHZ9F9yOyfS0UbN1obUlCmzb+Vgi4JQqhA0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HKZn0BUpqUi9MVRYUbseOG5BCoX+Wc5CPjMPuHXlyYr2I0mUEa6QNiG6Cs7BXUtJB
-	 PA2dbQYDbzSTdJl7RNSMkpiwOdcwUG3n9wtkfFdrIvEXYm7ogUA3jJybmk80/nm+7K
-	 NRV/xaNU2jx1qEbPfQf+iEnuGiEIkb2tpUP27/TIcDrXhrKq6EKlSHRsOhgUWp5+CW
-	 I1NYjlkik/BV1lGKQSIP56iCCvUQb9YgY8H9uFgOegSgd5Z15oZgl92DEABepo3ROk
-	 gCvRsdT+v21NdHLRCjK2hcsiQo1IcqiCuDid6RtfEW+EZQZlEXugwa66caVB4qu3UY
-	 RDi0jSgX6v+pA==
-Subject: Re: [PATCH net-next 3/6] netxen_nic: inline P3 MMIO doorbell and
- status register accesses
+	b=cux3AJ/ZHP3TaX/lZ0WoXlEXnq3/C3XFnZNB2O8D4eF4cAGhM9bAYpSxcluoc3fzN
+	 JzjrOTh+zYr85E8nCbkXuWvZuFDT8GjC11RYDe49TK9iVcJfOCXtUfh2FXHtGtPv3e
+	 F+xiUOfp997WhBTeVXlD+qtHawj4G2+UUiWnvzUBfBPyIvuTFXev9ek746WFIjqmi+
+	 rNDZJn8KQNvUiO6uCVEuDG620U4uP3KW+2/cvf49b3S8uX2ixIcBajY0J4uqJIj6im
+	 KIkf8IHcBg31LxzL3FGomWhqfZge07srLI3QV4LA94L7VSEUMY1Gcun8SXkrVaqUkR
+	 QxFkYN6h+Si1A==
+Subject: Re: [PATCH net-next 6/6] netxen_nic: batch RX free-list removal under
+ rds_ring lock
 From: netdev-bot+sashiko@kernel.org
 To: germanaizek0@gmail.com
 Cc: netdev@vger.kernel.org, manishc@marvell.com, rahulv@marvell.com,
  GR-Linux-NIC-Dev@marvell.com, willemb@google.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
  linux-kernel@vger.kernel.org, GermanAizek@yandex.ru
-Date: Fri, 18 Dec 2026 00:01:52 +0000
-Message-ID: <179755211257.3147.1035773782904340697@kernel.org>
-In-Reply-To: <20261215085913.21936-4-GermanAizek@yandex.ru>
-References: <20261215085913.21936-4-GermanAizek@yandex.ru>
+Date: Fri, 18 Dec 2026 00:01:56 +0000
+Message-ID: <179755211645.3147.12669578325401866975@kernel.org>
+In-Reply-To: <20261215085913.21936-7-GermanAizek@yandex.ru>
+References: <20261215085913.21936-7-GermanAizek@yandex.ru>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,101 +71,225 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message's performance data does not show what this
-  patch does on its own.
-- [Low] The commit message says NXRDIO()/NXWRIO() go through the indirect
-  pointers "on every TX doorbell, RX buffer post, status consumer…
-- [Low] The commit author is "Herman Semenoff <germanaizek0@gmail.com>",
-  but the only sign-off is "Signed-off-by: Herman Semenoff…
+- [Low] The commit message presents this as an RX hot-path optimisation
+  backed by an A/B table, but the table does not support that.
+- [Low] The commit author is 'Herman Semenoff <germanaizek0@gmail.com>',
+  but the only Signed-off-by is 'Herman Semenoff…
+- [Low] In netxen_post_rx_buffers_locked(), the posted buffers are not
+  really detached from the free list.
+- [Low] The patch makes the exported netxen_post_rx_buffers() a thin
+  wrapper around netxen_post_rx_buffers_locked().
+- [Low] netxen_nic: data race between list_cut_before() and
+  list_empty_careful()
 
 --
 
-netxen_nic: inline P3 MMIO doorbell and status register accesses
+netxen_nic: batch RX free-list removal under rds_ring lock
 
-This commit turns the NXRDIO() and NXWRIO() macros into static inline
-helpers. On P3 adapters the helpers call readl()/writel() directly. P2
-adapters still use the adapter->io_read/io_write function pointers.
+This commit changes netxen_post_rx_buffers_locked() to walk the RX free
+list with list_for_each_entry(). It detaches all posted buffers at once
+instead of calling list_del() for each one. It also turns
+netxen_post_rx_buffers() into a wrapper around the locked helper, and
+converts a list_for_each()+list_entry() loop in netxen_process_rcv_ring().
 
-> On P3 adapters (such as NX3031), netxen_nic_io_read_2M() and
-> netxen_nic_io_write_2M() are trivial wrappers around readl()/writel(),
-> yet NXRDIO()/NXWRIO() dispatched through adapter->io_read/io_write
-> indirect function pointers on every TX doorbell, RX buffer post, status
-> consumer update, and IRQ rearm.
+> Iterate with list_for_each_entry() instead, hoist constant cpu_to_le32()
+> and ring-mask calculations out of the loop, and detach all posted entries
+> at once via INIT_LIST_HEAD() (or list_cut_before() on partial fill).
 
-[Severity: Low]
-Is this description accurate for NXRDIO()?
+[ ... ]
 
-The TX doorbell, RX buffer post, status consumer update and IRQ rearm
-sites in netxen_nic_main.c and netxen_nic_init.c all use NXWRIO(). None
-of them uses NXRDIO().
-
-NXRDIO() is only called from netxen_nic_get_regs() in
-netxen_nic_ethtool.c, which is the ethtool register dump:
-
-netxen_nic_get_regs() {
-    ...
-    regs_buff[i++] = NXRDIO(adapter, adapter->crb_int_state_reg);
-    ...
-    regs_buff[i++] = NXRDIO(adapter, adapter->tx_ring->crb_cmd_producer);
-    ...
-}
-
-Could the message describe the NXRDIO() change as a consistency cleanup,
-rather than as part of the hot path change?
-
-> Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
-> against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
-> 192.168.5.1 (10s runs + 40-packet ping):
->
->   Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
+>   Test (eth2 -> 192.168.5.1)    Before (P1-P5)       After (P1-P6)
 >   ------------------------------ -------------------- --------------------
->   ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
->   iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
->   iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
+>   ping -c 40 -i 0.1 min/avg      0.408/0.513 ms       0.380/0.507 ms
+>   iperf3 TX 1 stream (run1/run2) 661 / 725 Mbps       671 / 749 Mbps
+>   iperf3 RX 1 stream (run1/run2) 607 / 423 Mbps       632 / 604 Mbps
+>   iperf3 TX 4 streams (run1)     909 Mbps             914 Mbps
+>   iperf3 RX 4 streams (run2)     664 Mbps             667 Mbps
 >
-> Back-to-back 6s step measurements in the same test run:
->   Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
->   Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
->   Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
->   Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
->   Patch 4: TX1 642, RX1 393, RX4 635 Mbps
+> Full series (10s): Stock TX4 904 Mbps (391 retr) -> P1-P6 934 Mbps
+> (2 retr), RX4 655 (P1-P4) -> 673 Mbps, ping mdev 0.050 -> 0.037 ms.
 
 [Severity: Low]
-Do these numbers show what this patch does on its own?
+Do these numbers support calling this an RX hot-path optimization?
 
-netxen_nic_io_read_2M() and netxen_nic_io_write_2M() already just call
-readl() and writel(). That makes the P3 path functionally the same as
-before, so performance is the only reason for the change.
+In the Before column, one tree gives RX 1 stream results of 607 and
+423 Mbps, a swing of about 30%. The previous commit in the series,
+"netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass",
+reports RX1 615 Mbps for that same P1-P5 tree.
 
-The table compares Stock with "After (Patches 1-4)", but this is patch 3
-of the series. The benchmark text is the same as in the next patch,
-"netxen_nic: coalesce RDS ring locking and skip idle ring cleanups".
-Earlier patches in the series label the same table "Patches 1-5".
+Every After delta is inside that spread: RX1 632/604, TX4 909->914,
+RX4 664->667, ping avg 0.513->0.507 ms.
 
-In the step block, the Patch 3 row moves ping avg from 0.426 ms to
-0.411 ms. Its TX4 of 935 Mbps is lower than the 954 Mbps reported after
-Patch 1.
+The ring-mask hoist also produces the same expression as before, because
+get_next_index() in netxen_nic.h is already a mask operation:
 
-The data also looks noisy:
+#define get_next_index(index, length)	\
+	(((index) + 1) & ((length) - 1))
 
-- The two Stock baselines disagree: ping 0.461 vs 0.658 ms, and RX4 649
-  vs 558 Mbps.
-- RX1 drops from 620 to 393 Mbps in the Patch 4 step.
-- TX4 is already near line rate on the 1 GbE link to the MT7621 router.
+The "Full series (10s)" line covers all six patches and is almost the same
+as the one in the previous commit. It says nothing about this RX free-list
+change. The P1-P5 and P1-P6 labels also won't mean anything once the series
+is in git history.
 
-Could the message include numbers that isolate this patch, or drop the
-performance claim for it?
+Could this be described as a cleanup with minor micro-optimizations
+instead? Or could the claim be backed by repeatable RX measurements?
 
 > Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 
 [Severity: Low]
-This isn't a bug, but the author address (germanaizek0@gmail.com) does
-not match the Signed-off-by address (GermanAizek@yandex.ru). checkpatch
-reports this as a From:/Signed-off-by: email address mismatch. The other
-patches in the series have the same mismatch.
+This isn't a bug, but the Signed-off-by address does not match the author
+address (germanaizek0@gmail.com), and checkpatch.pl reports
+FROM_SIGN_OFF_MISMATCH.
 
-Could the series be resent with matching addresses, or with an in-body
-From: line?
+The other commits in the series have the same mismatch. Examples are
+"netxen_nic: use RX-only NAPI poll for secondary MSI-X rings" and
+"netxen_nic: fuse TX DMA mapping and descriptor fill into a single pass".
+
+> diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> index 3779bf38c66db..d848d57df9fca 100644
+> --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+> +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
+
+[ ... ]
+
+> @@ -1805,101 +1801,77 @@ int netxen_process_cmd_ring(struct netxen_adapter *adapter)
+
+[ ... ]
+
+> +	list_for_each_entry(buffer, head, list) {
+>  		if (!buffer->skb) {
+>  			if (netxen_alloc_rx_skb(adapter, rds_ring, buffer))
+>  				break;
+>  		}
+>  
+>  		count++;
+> -		list_del(&buffer->list);
+
+[ ... ]
+
+>  	if (count) {
+> +		if (list_entry_is_head(buffer, head, list)) {
+> +			INIT_LIST_HEAD(head);
+> +		} else {
+> +			LIST_HEAD(done);
+> +
+> +			list_cut_before(&done, head, &buffer->list);
+> +		}
+
+[Severity: Low]
+Can this race with the lockless checks of rds_ring->free_list done by
+the other SDS ring pollers?
+
+netxen_napi_add() registers one NAPI instance per SDS ring:
+netxen_nic_poll() for ring 0 and netxen_nic_rx_poll() for the rest.
+All of them run netxen_process_rcv_ring() against the shared
+adapter->recv_ctx.rds_rings[]. A poller whose own free_list[ring] is
+empty calls list_empty_careful(&rds_ring->free_list) without holding
+rds_ring->lock. netxen_post_rx_buffers_nodb() does the same check
+before its spin_trylock().
+
+On a partial refill, list_cut_before() updates head->next with a plain
+store. The list_del() this replaces went through __list_del(), which
+writes head->next with WRITE_ONCE(). The INIT_LIST_HEAD() branch used
+on a full refill also uses WRITE_ONCE().
+
+So this branch adds a new unmarked writer to rds_ring->free_list.next.
+It races with the smp_load_acquire() and READ_ONCE() in
+list_empty_careful(). KCSAN should report it under ordinary
+multi-queue RX traffic once an skb allocation or DMA mapping fails
+partway through a refill.
+
+The comment above list_empty_careful() also limits lockless use to the
+case where list_del_init() is the only concurrent modification. The
+list_splice_tail_init() in netxen_merge_rx_buffers() already breaks
+that rule, because __list_splice() stores head->next and head->prev
+without marking.
+
+That part comes from the earlier patch in this series that started
+checking the list before taking the lock. This patch adds another
+unmarked writer on top of it, so open-coding the cut with WRITE_ONCE()
+would not be enough by itself.
+
+The practical effect seems limited to a stale result. At worst a
+poller skips an opportunistic refill until the next poll.
+
+Would it be better to drop the lockless list_empty_careful() checks and
+rely on spin_trylock()? Or could pending buffers be tracked in a
+separate counter or flag accessed with READ_ONCE()/WRITE_ONCE()?
+
+[Severity: Low]
+Does this leave the posted buffers with list pointers into a dead stack
+frame?
+
+On a partial fill, list_cut_before() links the posted chain onto done,
+which is a LIST_HEAD scoped to this block. When the block ends, the first
+posted entry's ->prev and the last posted entry's ->next still point at
+that stack slot.
+
+On a full fill, INIT_LIST_HEAD(head) leaves the outer pointers of the
+posted entries pointing at the live rds_ring->free_list.
+
+Before this patch, list_del() set these pointers to LIST_POISON1/2, and
+CONFIG_DEBUG_LIST checked each removal.
+
+Right now, the only path that relinks a posted buffer is list_add_tail()
+in netxen_process_rcv_ring(), which overwrites both pointers. The driver
+has no list_del() or list_move() on rx buffers. A later list_del() or
+list_move() of an in-flight buffer would write through the stale
+pointers without hitting an oops on poison.
+
+Would it be cleaner to detach directly, for example:
+
+	head->next = &buffer->list;
+	buffer->list.prev = head;
+
+or to poison the endpoints of the posted chain?
+
+>  		rds_ring->producer = producer;
+>  		NXWRIO(adapter, rds_ring->crb_rcv_producer,
+
+[ ... ]
+
+> -static void
+> -netxen_post_rx_buffers_locked(struct netxen_adapter *adapter,
+> -			      struct nx_host_rds_ring *rds_ring)
+> +void
+> +netxen_post_rx_buffers(struct netxen_adapter *adapter, u32 ringid,
+> +		       struct nx_host_rds_ring *rds_ring)
+>  {
+
+[ ... ]
+
+> +	netxen_ctx_msg msg = 0;
+>  
+> -	if (count) {
+> -		rds_ring->producer = producer;
+> -		NXWRIO(adapter, rds_ring->crb_rcv_producer,
+> -				(producer - 1) & (rds_ring->num_desc - 1));
+> +	if (netxen_post_rx_buffers_locked(adapter, rds_ring) &&
+> +	    NX_IS_REVISION_P2(adapter->ahw.revision_id)) {
+
+[Severity: Low]
+This isn't a bug, but netxen_post_rx_buffers() now calls
+netxen_post_rx_buffers_locked() without holding rds_ring->lock. Does the
+_locked suffix still describe how the helper is used?
+
+The other two callers hold the lock. netxen_process_rcv_ring() takes
+spin_lock(&rds_ring->lock), and netxen_post_rx_buffers_nodb() takes it
+with spin_trylock(). The only caller of netxen_post_rx_buffers() is
+netxen_nic_attach(), which does not take the lock.
+
+This is safe today because netxen_nic_attach() runs before
+netxen_nic_request_irq() and before NAPI is enabled. All of its callers
+(netxen_nic_open(), netxen_nic_reset_context(), netxen_attach_work() and
+netxen_nic_attach_late_func()) reach it on first open, or after
+netxen_nic_detach() has freed the IRQs and deleted NAPI.
+
+The helper has no lockdep_assert_held(). If one were added later because
+of the name, it would fire on the attach path.
+
+Would it make sense to take the lock in the wrapper, or to rename the
+helper to something like __netxen_post_rx_buffers()?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215085913.21936-1-GermanAizek%40yandex.ru
