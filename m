@@ -1,48 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621739;
-	b=00ItJscRQMENAIkafpgBrexYeKNY0u7sJUvYsr3iGDqaucoTZMM4c8AJa+sghBNQYZcc
-	 EnkBrd6HoGhNV2EPod+qHxc53PGiVdJIE0UZ6I8NMH3vWnyI6Vm/y9aSZZ7N/FBfSPgdx
-	 an+7MGBUoV9vPgviFwflvSVg2vVCrm8dp9VTM3ySbrnr417tJffNdp3potttKaE94nqJh
-	 aq8cqRpk0pXjzsqRH1WUuhDzxkZvYSXDE4N9oppJ0Wp5alhFHHpjvYJUQztPnbPWDQJcn
-	 SFWeAl0opaXimYDiH+MJ5PmHW2RILsIq0GaLrAVJIk7zXz+2IqXewATUa4DhE+bvq7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621739;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=HRr88cGp0aJ6hkWcsN77WfomiuKofwdfs4HW/t4DLtI=;
-	b=t7ZrgpzuFIVwdCCoONqdbvZGysd7UHhL6cKBziFUH52DF5VVCs/h1SqrK2rX1NP5xuvL
-	 FLxjb62f35Y0OotVufvLnpift+29gjJYlitpu8im7X0mWfy0z5UGX+zOTKyGoerWbL/yg
-	 tcYsrh69A4/IpGOe4/J/p5gGd+TDVhQEolGbPiMk0N+5EOzSN6xz5DXOjfQVxP9J4QpR/
-	 Cyh+OzT4CDKOVXa+kSPhNSbfuRDMirq6HvFRgosJAH3ixtf3af+Dj+SisztEgnRA2odaW
-	 JUp2evVJ8RD7BZZI2+nwrtCgAffNdzsJxEDgnc01N6ebyNmEnn+FhgYdMDBrTMFtG3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPisOtcY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797621741;
+	b=pzQjgNBAcuV1w85f+BYshN6pBde88qtjHMMxm5cwx7cFpfDT3OiamlqEZYKUOxVWzr/T
+	 udw4tw7JwGQzHwvUYusMneQFEQlLaRAWau3oBtLVc3DtwmNoGagjrWTjhJYonXphlE9bi
+	 rd4m29BSpgIN1NxlJLYl/l2fiJpaTDxwJjbjDNUdeJhp+VyYJYlgl4w2Qn5FfBIH5AWcW
+	 LliW1POgtCXR4mDmd2ZqS3Wd/LtzwvVmEhWmlDiuM04M+xWvEJFiaxhzUaiOukquAcDuu
+	 zPgcVWieXpRwq9nJJ2++FCVwrkddaCQnBHyTef8iHI825/wlClUsNddJ631b2IihPbQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621741;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=r2PblLbJx3Ret5AcrBMHIDx5nK6pGIWbiZdf5hZHrWE=;
+	b=l1l4j8/QdWCPo/UTuoLxacDdB/dhB9VKxCWv6YL6KN6w1tc7aRZdm2JXUllJNlSNQv/9
+	 5X0MyIkNA5X9EM8rGC/ykPSOmUh+828jz4p9s1TT05phec2DxVUI7QW1E8HwJDIT1K0pv
+	 gHmkICZhgbLHd9GHKCDBW5HCcAVngSwit7BJn7ccCV9Y5bFI4HB5NECtBGCtCa2wQFi0q
+	 F9m4Dr6tj7frPgDu6lLdhxVlXOv7b2VAFt+oODWAjcIVjbm4U+5gw2os4ICq59z/kZoXj
+	 uDYgsWmhHPaAy0TW5EBwqCa7kMXZZqWk0QKxBLqp1QxHyQD0lwa3HuY04AZ0yInM/Kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q4t0rP75;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.3
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011003.outbound.protection.outlook.com [40.107.208.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488B8606D8C7;
-	Fri, 18 Dec 2026 19:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7446076992
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7446076992
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BPisOtcY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E212F1F000DB;
-	Fri, 18 Dec 2026 19:22:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621739;
-	bh=HRr88cGp0aJ6hkWcsN77WfomiuKofwdfs4HW/t4DLtI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BPisOtcYGucjNtIMXZdjz4btFftczOloh3vcyml3TM6Y7Pmy6cvMWgEvYvcOBOGa5
-	 6szDoKG4SC8lbjhRYPZcJYL9wW8bAAgb9Bd8mxfdX930gyQg00jjfH+rPI/cl8yrNT
-	 eMC780sITIqZFzjjawbeMGXYUQpqiXIu9+3L1CXKX0ng+4aTSyvu+L9AnL5AC/lILv
-	 qTQxIDPeSdjvn1keDCImOAqDrHEOi2Aq5ceiH7LdLJMM9iz/5s5kI1XLf+f/vs9K9F
-	 C0LkS3WLw2YKv9rk3/GtJ+kkyA3/15GbawHnE7iPcjiDwqupU2W4jUBmKndsWxfre6
-	 7ZgPEAOhJ+uEg==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:37 +0100
-Subject: [PATCH RFC 39/83] splice: add __pipe_consume_claimed()
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q4t0rP75
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=brOr9e70iuYV6mC2iuoseW+veTZQ3zBqGdOK3+HUPekiIF/2maYVph1pIEd2PahLZ3etRJhLBCaXolAY9F76xW7iIFhVn3EIOE7tVxC9IFyFMIG3oDkzsiq6yD2dJoVOTKQ/e4R2akUwiFx6BYNCcvCQrPFVT6+xQEAcdlrtZGTprAh+fLV99qbYo2lU+x05IXaKQZAM8rLaqaQWqyRuWUD5+Zw7dkApCNvCTxL/t8XSs2cxuDfiVuvPvCuYeHXr/XiInSvYTQJWb+sdcQ9aL+3eosDLFq/HxWk3RN9oNTp7pTsWxHBZTAnu2ryjJX35lhUyHU8ckAVeH7IjV9N13g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=r2PblLbJx3Ret5AcrBMHIDx5nK6pGIWbiZdf5hZHrWE=;
+ b=dIrFPkT3Yi27adg+7/3sGMi7zaBTC1Oaxm50WGcoFn+nMQdlp/pl6D1ga+C+FUGj+MdfwoKuNQX2PFo+AMJraLOPQCavat0sh2HPPnVmv8Pn3KlA/BEuJORXkNbrJEe1XdWdOC6PSlnZ9n6UzHeyLaMPI1H4II+3WCfDutkOAcUnjk4FWGFyN46mpve28EnhThohUgJYhzRVVPhu9Vthz2aVRNbmQ99MhSCccBeNfGsmdC3L4zCNv8k3bd1JgHkltXVEQe7PMLNwv0WuQw2Gpk778/0jKtXxFuEF5HRWb7qkIHrHuO3xU3WRdw6BIVYbgkipWEIp6vSHySTaMBVdVw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=google.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=r2PblLbJx3Ret5AcrBMHIDx5nK6pGIWbiZdf5hZHrWE=;
+ b=q4t0rP75JhBeZNtuQ4YbtcmhoqC7uYjpuGcj4dqZX7gHfO+ZZdjwAE0uYkYCzyN+W7hca5N89WBli2UuSDf4ySsh6V9+4M39iWQ6kifbgRlwUnUaQCyP89T5cljEW5+d+S+FHdrWZLkrGFV43IAq3vkkFMmQFMA2qGAhNDmL+9Hu8+qz7dUMztsvpOcRiHCXWbPBVMcVZJG57KjiCx7hFZRReWkIZ/e62+6q08/SCYKuKqhVjNCrCzdu6IkGZ5W9sIM+a+XeBrbYTPrRCpHv5VAF+0boohTZSJYfiGvk+mM7jgWE1idWa9vtoj9T+n8d5vcQgTNZvUg9kQQ4aeDsbA==
+Received: from CH0PR03CA0085.namprd03.prod.outlook.com (2603:10b6:610:cc::30)
+ by DM4PR12MB7550.namprd12.prod.outlook.com (2603:10b6:8:10e::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 19:22:06 +0000
+Received: from BL2PEPF000352CD.namprd02.prod.outlook.com
+ (2603:10b6:610:cc:cafe::90) by CH0PR03CA0085.outlook.office365.com
+ (2603:10b6:610:cc::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 19:22:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ BL2PEPF000352CD.mail.protection.outlook.com (10.167.249.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 19:22:04 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
+ 2026 11:21:37 -0800
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
+ 2026 11:21:36 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Fri, 18 Dec 2026 11:21:34 -0800
+Date: Fri, 18 Dec 2026 11:21:34 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Mostafa Saleh <smostafa@google.com>
+CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, <linux-kernel@vger.kernel.org>,
+	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	<shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayWHvh9oLEcfSAv+@nvidia.com>
+References: <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <ayLb0nMus7Nw6dHx@nvidia.com>
+ <ayLpwmTtdOXym2V_@google.com>
+ <ayMLTHgvf+ujUe3h@nvidia.com>
+ <ayPIwqfWpLVZYClX@google.com>
+ <ayQbBpmBdgxUoymV@nvidia.com>
+ <ayQyZGV5zezIJVAy@google.com>
+ <ayRACzgxSzcBSYUi@nvidia.com>
+ <ayUFX1F4groYVl2k@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,123 +131,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-39-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
- Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
- Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
- linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
- Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2465; i=brauner@kernel.org;
- h=from:subject:message-id; bh=nRrmY4gsLvC/2O/YcCRLywLQj5MfdYB2hM9gdTpuC4U=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbdxpKYAT5pFJ8KR6x3XO+4u50qjLBUXfcV9
- /Hzi9HwTDSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG3QAKCRCOsFbVPuyx
- LRCUD/9lxqeO/jQC64lF1tqPlnrEgQE5xWEVY+jFu55gwFAPs3yiRdO2F2y4pWmAJi0EkDliGqg
- v86ROcGqNh9Tgfr6Rf5PKQvRIpryJx7PVh7fp81/n9xL9Xb8X433ozvmRoitL493TW4FQ+rThv2
- 7fuAwFnjwfPNCa7fhx4faQwDvcUnLApybzLgzZsggn1T68jGTme/O0yK6dOA3ss5kCyHl3JOEy0
- mzxukx5L7IDMLVv2zOpQszE7mL6/LC79PR98wWFlG3DkkaTjg/q5pqKLn1uaXaNjC6zrdRbzUUT
- 8M84e0Q5ZTwhyY44rwW//q1jCI9q/gDsAEYqheMXpvh+QsBDIsJK176E3PdUOBlmU7hWj9BIizB
- jQRIXwbitGBJmaRZ5j6t4WDxdypihDEUQhEaWrIOMFan0/LeQl2reOsQ2yBYZtEXGhrhe+vqYSr
- +dxKxD133EwWZ+k+67daTOQT8zWKAppd1NylHSDqWW47A4Qb00mK/A3c1yN+6aQeR3+9AvcHO1u
- qkV1BGTsUYQS7hPmywHPNpskRyNyl7UOZhf2fuse/rkbw+Gvdyu+EzjlRgzR2V2Ny9v4VoilHMj
- sFH/QG5nABqYktEEkZWJsI/NRorm7ElEIkD6oni6scB7JZWf5/lyCVhiAx2QsAXgHL5Y0ogCILz
- ra/B7JQe+KeksEg==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <ayUFX1F4groYVl2k@google.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CD:EE_|DM4PR12MB7550:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7eab3812-727d-4f98-81d2-08df5d3c3317
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|36860700016|82310400026|18002099003|22082099003|261028144727099003|10067099003|261022075727099003|261021135927099003|261022105027099003|261009223027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|6133799003|4143699003|56012099006|11063799006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	QAXKkx+R0mmg5Nir94qo+Yo2g/vz4UOhPEs4Cxllim+P9ZCf7Sin2mpSHHzxRBgTg8X4UdzlfRRCDc/cfXaPkPa+V2Vn2TO/rSzCXF+6zlThl9CWTSzFiNYqvzVU0j+4HUdgGJZooJQdiOHb4wIMpz/Ag8/riM8zoTT7n24WLg2ed0imvDCQkhK+j+JIWFuhC6ywqymfnANSiQ8z6ypooDdmgiJqzJ0SELoIUHztnk+QEoeiSzoynkkZR3uhlRv6BtgdrSgHbhRf3lqkKHlsuJDhKc40EB1gQRBSR1cRtrm7NbjZLj6B8gPqMFa3RI7Y8phEIzCxZ4PH0be3EPzERnoieHu95nh/XQmE1TqGDF0bwvlxa2hfIYg7Djy7syw1X8sHdnnVh8+jehHLMyRb18yWisGzxJxo9zBTvtzdqO8jDTTk9uaUUDl9ue2UFRsHvKiH0KtPU+5rse2uBA34avbD3qAaDsO/8JEqszdimiNMR7ztE4nzckArMwWw+mC5QH5peow/WUQeTGlI32CeMe6iJPTnYlOQeEs1lc+iugTL9aDUHK6zkQWQMQNQItWs9LcPiJV2unYfv6boiPleBDdLbQzN/vZu5r+RPdb6nWTfzeAtfPYpzphClCkdltpOr29JskYuskkihpEKTMs+lh7IF5Mw61sTGQwejaCEeDunp3Y+LmTRQxwjmSFl3z8xDKQPRpQ177XPMY7wftAvjA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(36860700016)(82310400026)(18002099003)(22082099003)(261028144727099003)(10067099003)(261022075727099003)(261021135927099003)(261022105027099003)(261009223027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hkGhAtYKBaR5YX6s9yyd/1gXMtaTUv7AQZZEsmbysq5fHydmJ6NgJvZ1Xt69eNugNayow4KY1pOxtD696QIB8NVz9FD9YeSnw2j/Ds9hj7OSNURjTSwLKetdpddPwzmcYYI5mSdEHCJgUawAsfmm+57Uaas7JXDfZ642ENluhNg5h4HFrYOIG1DQfe4aVfdCIRMvksrv9JeP2pEJo6P8gQfEB1b6BZ8EwdFCVgV1CCThWIqkLxOwrn39EIqhNMYuC0feCJUDemH6PS9hboMP0zOLLrrquLvEd8r/DCjF1AbGmwi4oRfzQK8SHwIjZzzShYKgosbwF1zJfKYBNKaqCNDfGq7WUjMqoqeBxqTp8nPbPua3X909HWSaqO0ODCdVvBOYEIynxEaEpDzNARX5HfnIH06Qcf6yh52Vp9WDILqn7bHxwCB32tkIc8ad5LG/
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:22:04.4506
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7eab3812-727d-4f98-81d2-08df5d3c3317
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL2PEPF000352CD.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7550
 
-Split out the loop that takes what was written out of the pipe from
-iter_file_splice_write() into a helper. We will change how the buffers
-are released there in later patches. splice_to_socket() uses it in the
-next patch and a splice() into /dev/fuse is going to take its reply out
-of the pipe the same way.
+On Fri, Dec 18, 2026 at 10:05:19AM +0000, Mostafa Saleh wrote:
+> On Thu, Dec 17, 2026 at 12:03:23PM -0800, Nicolin Chen wrote:
+> > On Thu, Dec 17, 2026 at 07:05:08PM +0000, Mostafa Saleh wrote:
+> > > On Thu, Dec 17, 2026 at 09:25:26AM -0800, Nicolin Chen wrote:
+> > > > But one can argue that FW (e.g. DTB) is supposed to describe the
+> > > > HW accurately, as it's not a "config" to turn on and off certain
+> > > > features. And the realm SMMU on NVIDIA chip does support CMDQV.
+> > > > So, such a FW describing CMDQV is accurate.
+> > > 
+> > > No, this is not about config vs HW, this is virtualization. The
+> > > hypervisor provides a virtual platform (with device passthrough in
+> > > some cases) and the HW description presented must match it, that
+> > > includes IPA, virtual SID, GSIs and interrupt controller, supported
+> > > features, CPU topology, etc... and many of those have nothing to do
+> > > with the real HW.
+> > 
+> > Again. The "HW description" is written by VMM. Neither kernel nor
+> > RMM could control. Letting it probe in the guest kernel does not
+> > sound safe per CC standard. So, kernel must do something about it.
+> 
+> We both agree that the VMM is not trusted, my argument is that this is
+> not the kernel's problem and the CoCo environment should ensure the
+> guest gets a correct view of the virtual topology, for example in pKVM
+> the guest bootloader (pvmfw) does that, it santizes the device tree
+> before booting the guest, and any kind of attestation is also done
+> there and not in Linux drivers.
 
-No functional changes.
+But RMM does not have something like pvmfw. It is kernel's job to
+validate each description against the RMM through RSI, by its IPA
+range.
 
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/splice.c | 50 ++++++++++++++++++++++++++++++++------------------
- 1 file changed, 32 insertions(+), 18 deletions(-)
+And, CMDQV doesn't have an RSI yet for validation. If kernel does
+not reject that: nothing would validate it; kernel would trust it
+and probe the emulated CMDQV; it would live in the T=0 space; and
+kernel would issue commands to the VCMDQs that cannot invalidate
+T=1 cache. Is this safe?
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 5ced2a8af6df..29b3f80c9211 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -355,6 +355,35 @@ static inline void splice_unlock(struct pipe_inode_info *pipe,
- 	}
- }
- 
-+/*
-+ * Take @bytes out of the claimed buffers at the tail of @pipe, which is locked.
-+ * The last one keeps what @bytes doesn't take of it. Returns whether the
-+ * writers have to be told about the space that this made.
-+ */
-+static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
-+{
-+	unsigned int tail = pipe->tail;
-+	bool made_space = false;
-+
-+	while (bytes) {
-+		struct pipe_buffer *buf = pipe_buf(pipe, tail);
-+
-+		if (bytes < buf->len) {
-+			buf->offset += bytes;
-+			buf->len -= bytes;
-+			break;
-+		}
-+		bytes -= buf->len;
-+		buf->len = 0;
-+		pipe_buf_release(pipe, buf);
-+		pipe->tail = ++tail;
-+		/* The private pipe of a task isn't locked and has no writers. */
-+		if (!pipe_is_private(pipe))
-+			made_space = true;
-+	}
-+	return made_space;
-+}
-+
- /**
-  * splice_from_pipe_feed - feed available data from a pipe to a file
-  * @pipe:	pipe to splice from
-@@ -703,24 +732,9 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		sd.total_len -= ret;
- 		*ppos = sd.pos;
- 
--		/* dismiss the fully eaten buffers, adjust the partial one */
--		tail = pipe->tail;
--		while (ret) {
--			struct pipe_buffer *buf = pipe_buf(pipe, tail);
--			if (ret >= buf->len) {
--				ret -= buf->len;
--				buf->len = 0;
--				pipe_buf_release(pipe, buf);
--				tail++;
--				pipe->tail = tail;
--				if (!pipe_is_private(pipe))
--					sd.need_wakeup = true;
--			} else {
--				buf->offset += ret;
--				buf->len -= ret;
--				ret = 0;
--			}
--		}
-+		/* Take out what was written. A short write leaves the rest. */
-+		if (__pipe_consume_claimed(pipe, ret))
-+			sd.need_wakeup = true;
- 		pipe_unclaim(pipe);
- 	}
- done:
+> Linux is not written in a way (and it can't be) to defend against a
+> malicious device tree/ACPI table, who knows what kind of bizarre
+> configuration the VMM can create or lead to probing of other features
+> or devices opening up a massive attack surface in the guest.
 
--- 
-2.53.0
+I think this point contradicts Robin's remarks on RMR rejection.
 
+The RMR rejection is the kernel refusing a firmware table, based
+on is_realm_world() and on what the RMM allows. No RSI validates
+an RMR either. The CMDQV rejection works the same way. The only
+difference is that an RMR is always a bug, while a CMDQV is only
+unsupported until an RSI exists for it.
+
+And an ACPI/DSDT table describing CMDQV isn't really malicious..
+
+Let's say a future kernel would support CMDQV in realm correctly
+after its RSI gets released in the RMM spec. A future QEMU would
+support CMDQV and create the DSDT table accordingly. What if the
+future QEMU runs the old kernel where RSI isn't ready?
+
+> > > For example, KVM hides many CPU features from the VM, or vfio-pci
+> > > will trap and emulate the config space (vfio_pci_config.c) for the
+> > > guest and it hides many capabilities (/* not yet */) as PASID, instead
+> > > of the guest figuring out it is being virtualized and ignoring it
+> > > from the PCI driver code.
+> > 
+> > Both of the examples hide a feature in the device's own registers,
+> > not in a firmware table. On the other hand, CMDQV isn't detectable
+> > via any VSMMU register.
+> > 
+> 
+> This is not about the mechanism, there are not many upstream examples
+> for the device tree due to the weak support for VFIO-platform. But the
+> same argument holds: The guest sees the virtual topology and not the
+> physical one.
+> 
+> Checks as is_realm_world() and arm_smccc_hypervisor_has_uuid() shouldn't
+> be abused by the guest drivers but this up to Will and Robin decide.
+
+If you concern is about abusing the is_realm_world() check, I'll
+group all realm specific validations together in the realm probe
+function running validating RSI/RMR/CMDQV. Then, we would have a
+single is_realm_world().
+
+Thanks
+Nicolin
