@@ -1,143 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633856;
-	b=eLhxrnk9WXKyrRn8+B9MefHisaDvTeasAV0HAzj7jxfBpFGLhUvYkMLDuk32IwVMnFfN
-	 +Zc4/3AyMVDI6SyGdQRgmw/JgW7aTSWZt9zDA75HISR3gsiSiFowmvptJQfTuguqb1yl5
-	 0VqQUnq9ohj9vd2V0CYfsSpEAAQFJQ7J/48cjrithjroGHjErtAeHAj9Cksr64+vmnZc0
-	 hh87DKrWSxsblabbNzR49B92YSTD3bwcHRtdL4c+dif5BbLEJDaW6ICOJKMxshuPIMvHX
-	 thgsqccpP0pbVzZj9T67USirAsvudtWuL4eHCXVZAWSOBvXM83EW6TPq6pfz0xgWNcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633856;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
-	b=VAg+JTo3oub3H/7QMb7nicy1wmTw8UTNZwFcisN2Hw/cXYP7PYTKKuV9qbmLnVxeCdU+
-	 txxpCdban/wONxmRMgzanXvnrCytHeQ8tQSQ0g0OqeREI8sg1cTmX9lmDJrk8jFr6Tan8
-	 tULy4cjfP8NDo3GY1bCk2XhX0S44T3HCCyLzOCegxt0x0siEPdTmVNHGjjvjdOkaze8tS
-	 6A7aGx2J1a/b05iWBC3MyXIf/0dC7MJS77CpPMNmM5jHA8hzO4jv4ERroYjeH89/4YNPh
-	 lplf+4d+FISHao58cKaL/amjHLR/MvNlVCV+gaHywJHFhO5az5LyfofKlfssyv0ryXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen;
-	arc=none smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797633864;
+	b=aywxgbsoAsZehiWqB9PVDaPhBfpX8wW0fUInF+8Wu6bmns8HgJcIOx6xRMT/6V7FIbRE
+	 Uwmqjftz/cVd7xQwV88sRWfAEQ6d0Don2N+Xo5tv1g1UN6W3opCQuGXxKFNClTI/B/F/J
+	 qOluNbu8We4GM7aqZPvJ/zygK6NUfR6hBPRY4ME4x6PuxaPqZ5erNvfvXrssCuH4Rgr+S
+	 O+tJLDTQ0qUKlxZrCw5MikLwiyUaBHDe5bo6NT1NpwuvA/KALSHHlH6NtLchd3ocXdkU5
+	 5PBo/kwf3GzCgPMO2hGkrt7cpQmtrThmomIfY8mKPHMAdzLnpPDUEi5DsIXePs7YWVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633864;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=;
+	b=rb+TJZ7J4HZBe8/dY/ZwFQk+YtOqyMtKfOPmEFDo7uB+sDp1foyv5B1QJTYdteAOhHHz
+	 EkmP2bs08UVfWOV43wxOkIn1NTi9xcSSnvHi4oRRuGEDAbvGKdyDsPJR88ZfApkxDwAAo
+	 RolwghKp2e5h2hpD/j4CPRC93zKQe4LwNiDaiY9QIY7GoQAay41LgfZ/IiCz7s+J/brGr
+	 KpJN4JvzNjZqn4u1PQWgSbqqUhaI6GpZLwtxlNdL9O8jz7tq2N7ZCJpsP0MJwg16GxkUT
+	 WMbOpcIMQuq/8NN0j8/uKVTrrPtwguDy3chbBGh2KWcjIqGQOEYYl4eEKqdMFPJHqtg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwX6RLCh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B954606A32F;
+	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwX6RLCh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797633864;
+	b=pq8nnxaLE1zPI+errYJ8m4OrbvAHtVrtSchfenaO4vguMaHATSilamEHxMTopgieGBwk
+	 fz7N9WnTMHHKh9ouIya4W4ahn1LwdUVWZSL78djIlfs7SINduitOQuf90B7le5ka2fcP8
+	 DLovZqaByCNpIJTuzGtYpuSqnOw2AG6YfnXXwOAEZHH4VvVf9URgrxATDxWQ9NMQr0yil
+	 wR0HcnRKZHRqqwd6codjM8BxTpwfjte/8dwGOdW0JLx9bAl05uVCOlzAVZ8tArQQhryfY
+	 sY0m3Mau9u/Vr9SZCLlxP2ZS8sqZ0eoQlSXilgHoAZdeZhwPM7zyjif15K/1F4c7jLw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797633864;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=;
+	b=P/JM4vUBwSlONW8gQlrysLOBcKv2OM8GMBlpaRGOVLS8tBk6G+qpqDlOmCuc5OcBtQCd
+	 0kYl2bXndVgskVo0eknfj0KByx9C0lk3DjEC9mvd4pzgrrqMIziBN47YqPhYhDixDnZtI
+	 NuDUxaAcvEQJUFn22Uz1CqOJarxK7X8hMKypibhaszmiZzNK+PZQUqfueoNdDSTJInGFK
+	 ES14k3ThATLLwAD5sPgzRsQCtV9x6ZByH71ROrI9snp0vVMyHcIY/o+QA8q3KNDmdan+l
+	 vP4yHrHGgI9WRHNSwYjeh6LoK5alDbeDSydRrrdFriyU5gx+LXF6a8fkBF3DmD3FHdQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36113606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36113606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-681d7999c8aso48379d50.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:44:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797633854; x=1798238654; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
-        b=uHw2eUenVnLFjzz9BoR3819Ztwmig1nxG443TasFb0wqtxykHWrqDnW/rGrdBZx8Ax
-         UR/qfuNECSpOezb1oxVEiUzncqUWO9N9cA5nXTzi242DK16bC5auLWNghrMXo4lH8QeV
-         NYsv+YRqa4ajQQn5uLdU3UylU0zGp76xMhBB8d0sxPN8aKhj1s8Z5vR5dmPLnyJSxWju
-         P43PZQ9bw3LMGYpndlS3EwhiIqHWxGuVDJhfWz52OsNboL1TFjfI9ir7yrkrKo1KbjR3
-         NW2vck7ZayS6UYL07fZTb+NrV45ADQjpTLQBSUzfIgiIhWC3cBp/Ptp3oE5KhnAJEdv8
-         loPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633854; x=1798238654;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
-        b=hsTLnEjvQFrWwZR5ntbed4eGEzeZeS+kEu5od3ZQwKiDyy4zwY4xPCKll+MKz8fcrD
-         WYc/3KgKGaAbxWerA4sdCZGC61MlfGVL1lbl0CEZ4Xnlj+eQH95okOVwrIMnxRHsSL4d
-         +EwvQUeduwSfGKG+7H4hXWNy9wnKFrAxU+NitrSlhLZ5uyQcMSMbnMZylz/pZ2YLSTLu
-         l5zDeqQcrLKmf6M/sMrikS23vmMCaUtpFhO1coCBTQUrT2XKqywQU+yG4Lc2bu0YY/nO
-         Fzygo8uXWpC01Qc/Av8H8lUerh9jdjxhyXGwty/kNqni0xU20SuDmcDJcD/pqRbLa893
-         cJDw==
-X-Forwarded-Encrypted: i=1; AL+hErEFY41h3i3O4vLev9DEQoaFIBlnCwynz9pV+MlocrQ/7MiKZjmBVYmneflXbPObmO46w18KC8QDqHkI7Qc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFk1Xx2BlzSIoBMBcpLJKRLt0tmNHwbpxSUsgsi6JEpn8+5jXDT
-	X8ik/YecsEX2iZ6KBDQZ0HJdDds5f5BTKIieididO8p+FIU6XXoFJmgWbtY6BltLlYk=
-X-Gm-Gg: AZFdTZdVfkbykwtKlpmFY9/bDvgr3JNVy6tV3V9Jw0NoKtyFobTPThyTdGhiemyMi+L
-	zsOpUS1aXr9Kkik7R1y81VtyhbQNgj+XpW6raeOuzBAcciGRS29UZ+5GuKQihB23mwpN9rbcQVg
-	GqSmibzy4vYG+JTP+51TX3jiRhIKFF/7jHlO9FAY0IcN9KbU9ZvBn9DFR+wP9NDdTf4sOEmz20k
-	+sv8en/YlwFXBYQSBdWVEvr/9XHKkckV6EadagW82Qj5/ZqldTJ4b5HkhMw80zSVOCj14o0gk/p
-	MeKlDSFS5K3TEArILTH5UWqyyEDEwbtpnmxitE5ufU3B+u4uhBD2I04YfMt2mMqC1nqKylsKceC
-	WTHjn0hBjAwgTk9ZAnZD0WlCgb5ketoCUVEAdLxxRLRlV2KdPBphhz+pnKOqZovEjxZBpgsreNG
-	L+5OBuNotskHXgYAEkR16wHXc+qsNAvQCzsw4dIav9QiSnig8g4JbkOSRFedzVRZiwNbylQqnPq
-	X89sz2ZfDqyqLbiJ2IlPn8R+ztkitlCdaTLlASjdoJDTQa48R2zK/e5Pa+SVtECoEuX5AYV8NFs
-	gBumT9y+OAWhZMcquHd7Lvk0sp7Bd4BbVkzEME3PrfwewgUYiiD8QGHEIopmaTHpOUzJsjCBAiC
-	uRlg05eO9WSdfBKOWqkxZ9VeITjnufNlvyUUmTixxrw2gXj/s71g8y+u3WyMfj9IdnWAwg+k94Y
-	oLXcguXVr8VafR7ors4hij5OhFKfXGjwdWOBU=
-X-Received: by 2002:a05:690e:474f:b0:67b:eaef:6955 with SMTP id 956f58d0204a3-680bd5ff005mr1780939d50.136.1797633854324;
-        Fri, 18 Dec 2026 14:44:14 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:4b80:f3c:6853:59f? ([2600:1700:6476:1430:4b80:f3c:6853:59f])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095382792sm4749801d50.10.2026.12.18.14.44.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:44:13 -0800 (PST)
-Message-ID: <c2da13fde2e8be6d06a0b8291fe8acc031d143b9.camel@dubeyko.com>
-Subject: Re: [PATCH 09/11] nilfs2: report the direct I/O alignment
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Chung-Wei Lan <zwwe1f@gmail.com>, Christian Brauner
- <brauner@kernel.org>,  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara
- <jack@suse.cz>
-Cc: Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, David
- Sterba <dsterba@suse.com>, Namjae Jeon <linkinjeon@kernel.org>, Sungjong
- Seo	 <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA
- Hirofumi	 <hirofumi@mail.parknet.co.jp>, John Paul Adrian Glaubitz	
- <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, Dave
- Kleikamp	 <shaggy@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>,
- Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
- linux-fsdevel@vger.kernel.org, 	exfat@lists.linux.dev,
- linux-ext4@vger.kernel.org, 	jfs-discussion@lists.sourceforge.net,
- linux-nilfs@vger.kernel.org, 	ntfs3@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 14:44:11 -0800
-In-Reply-To: <20261218101202.241119-10-zwwe1f@gmail.com>
-References: <20261218101202.241119-1-zwwe1f@gmail.com>
-	 <20261218101202.241119-10-zwwe1f@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	by smtp.kernel.org (Postfix) with ESMTPS id 72FA91F000D9;
+	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797633864;
+	bh=KnTi7ofR6ZvoKGL/S41ht8/up4kMm8qij86kHiQa704=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XwX6RLCht7YBnMN/NVGaYnZ7L4PZ5hmsXLPt+GN8tahgIe3VPJqQ+g28hDdgoQbBg
+	 D53N+oBUJfwfDd1XqvnAfsTgobj2N8H2gFkd1xPDHCuMWBJzQWBeh6sKhV4MUz4OPg
+	 OSYKZEuqDXjIpW1nvjP05lVwystd2rnc2WsAbidhR0lpN8/LnJkp6x4y/pbfJATQwE
+	 n9LjGBuVlsetP09aC8Srpy5EmiMvNva7ToL1tJhpZRhWvgLNRIw9aSXh5iYDTih/gB
+	 rgU6KyBfgETbZI8YH9Kv1TckaHDdGBCT+jt7GG4czuNoav9L3Zau4n20d8NcpaOoAX
+	 sxrAnQRfv5NDw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C77285552A;
+	Fri, 18 Dec 2026 22:44:22 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH mt76 0/2] wifi: mt76: do not fail a ROC cancel
+Date: Fri, 18 Dec 2026 17:44:22 -0500
+Message-Id: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,55 +83,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CMBAFf4Xs2U3YRmnrrxgPQB+wJiLpojEh/
+ LtVjzPJzEaGrDA6VxtlvNT0MReQQ0X91M4jWFNhcrVrxEng7shJbeEQXEwCzwExoj15DxEq2ZI
+ x6Pu3vNB99Q1d/9ae3Q39+r3Rvn8A/daZuHoAAAA=
+X-Change-ID: 20261218-b4-disp-8829d1e7-8e99ea577e11
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
+ Quan Zhou <quan.zhou@mediatek.com>, linux-wireless@vger.kernel.org, 
+ Deren Wu <deren.wu@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797633862; l=2970;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=uEN68/tz9YxEog/+yVJu+wT1TfwSgEWCJDQB6iXZs9k=;
+ b=p2DYSfeRbDArzF13172cLP5m+C0G4CxqVBWnbksVC9peXx8nNAo5SgdW0XktO0CUX0EJazXud
+ FtHPp3ugqDCDOb8jlqyqTrPftbgy9VT1YocV3jZpuTjUAHvlCjf87EL
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
 
-On Fri, 2026-12-18 at 18:12 +0800, Chung-Wei Lan wrote:
-> nilfs2 does direct reads with iomap to the block device it is mounted
-> on, and turns direct writes into buffered writes.=C2=A0 Add a ->getattr
-> for
-> regular files that reports the alignment of the reads with
-> generic_fill_statx_dioalign(): the DMA alignment of the device for
-> memory, and its logical block size for file offsets.
+The cancel_remain_on_channel ops of mt7921, mt7925 and mt7615 drop the
+driver's ROC state, then return the error from the firmware abort
+command. On an error, ieee80211_cancel_roc() hits its WARN_ON_ONCE and
+keeps the ROC on its list. mt76 does not report the end of that ROC
+later. The next scan on the wiphy is then deferred: it is accepted but
+never ends. Later scans get -EBUSY. The ROC ends when its interface
+goes down, when the system suspends, or when a second cancel comes.
 
-How did you test it? A line in the commit message, for example the
-xfs_io -c statx output on nilfs2, would be enough.
+f04bac59c8c6 made mt792x report the end of a ROC that the driver drops
+on its own. A ROC that mac80211 cancels gets no report. As
+a5d0fd9d9799 puts it, "ieee80211_cancel_roc() ends the ROC itself".
+That holds only when the op returns 0.
 
->=20
-> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
-> ---
-> =C2=A0fs/nilfs2/file.c | 12 ++++++++++++
-> =C2=A01 file changed, 12 insertions(+)
->=20
-> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
-> index d1bf52b00349..9baad1b8654f 100644
-> --- a/fs/nilfs2/file.c
-> +++ b/fs/nilfs2/file.c
-> @@ -190,8 +190,20 @@ const struct file_operations
-> nilfs_file_operations =3D {
-> =C2=A0	.setlease	=3D generic_setlease,
-> =C2=A0};
-> =C2=A0
-> +static int nilfs_getattr(const struct mnt_idmap *idmap,
-> +			 const struct path *path, struct kstat
-> *stat,
-> +			 u32 request_mask, unsigned int query_flags)
-> +{
-> +	struct inode *inode =3D d_inode(path->dentry);
-> +
-> +	generic_fillattr(idmap, request_mask, inode, stat);
-> +	generic_fill_statx_dioalign(inode, stat, request_mask);
-> +	return 0;
-> +}
-> +
-> =C2=A0const struct inode_operations nilfs_file_inode_operations =3D {
-> =C2=A0	.setattr	=3D nilfs_setattr,
-> +	.getattr	=3D nilfs_getattr,
-> =C2=A0	.permission=C2=A0=C2=A0=C2=A0=C2=A0 =3D nilfs_permission,
-> =C2=A0	.fiemap		=3D nilfs_fiemap,
-> =C2=A0	.fileattr_get	=3D nilfs_fileattr_get,
+  1/2  mt7921 and mt7925: send the abort and return 0 whatever it
+       returns. Its notes have the mt7921u results, before and after
+  2/2  the same change for mt7615, whose ROC ops exist only with the
+       MT7663 offload firmware. By inspection, not run
 
-This looks good to me.
+2/2 has no Cc: stable because no part of it was run.
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Other cancel ops already return 0. mt76_cancel_remain_on_channel(),
+used by mt7996, always does. iwl_mld_cancel_roc() in iwlwifi logs a
+failed command and returns 0.
 
-Thanks,
-Slava.
+Viktor Pashaiev's patch [1], for a deadlock on disconnect, makes
+mt7921_abort_roc() and mt7925_abort_roc() return 0 once MT76_REMOVED
+is set. A failed command transfer does not set that flag, so his
+patch does not change this case. 1/2's notes have a run with his
+mt7921 hunk. His patch and this series change different functions.
+
+Tested on a software model of the MT7921U (raw_gadget on dummy_hcd),
+under KASAN and lockdep. The kernel is 7.4-rc7, built from mainline at
+93204efc930b with its own cfg80211 and mac80211. I built the mt7921u
+modules from the mt76 tree (github.com/nbd168/wireless, branch mt76) at
+5b05cc15b1f4, with and without the series. A modified dummy_hcd makes
+the abort fail with -EPROTO. Before the series, the cancel returns
+-EPROTO and the WARNING fires. The next scan never ends, and the one
+after it gets -EBUSY. With the series, the cancel returns 0, and the
+scans work.
+
+Not tested: a real adapter, PCIe, SDIO, suspend, mt7925 and mt7615.
+W=1 and sparse on the whole mt76 directory, mt7925 and mt7615
+included, print no warning with or without the series.
+
+[1] https://lore.kernel.org/all/20260927180415.1498019-1-w.paszajew@gmail.com/
+
+---
+Bryam Vargas (2):
+      wifi: mt76: mt7921, mt7925: do not fail a ROC cancel
+      wifi: mt76: mt7615: do not fail a ROC cancel
+
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c | 8 +++++---
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 6 +++++-
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 7 ++++++-
+ 3 files changed, 16 insertions(+), 5 deletions(-)
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-8829d1e7-8e99ea577e11
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
