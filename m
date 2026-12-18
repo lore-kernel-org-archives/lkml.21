@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593932;
-	b=GBFUJ639BxsuSsF1TtrPYJbmltQW8Qzd+971UjirvnvbaHUwi12wY7S4N3LhH8DOkVkZ
-	 D0Cchor9bE2H50B+leJg9P1asFYcTm/SVZLmzhNqtcIuKW4lpZsL5Xrl4iIlu9NJGdBoQ
-	 ubTTTPv8BwHDNInl3K0i+2PQUuSlxeuUpaOSNnOJvxEFg6zGrUj8rrX9yrxZ4+e3HWSYQ
-	 ac2RKqpx1FlC17ulB7Yl3reiNfjA+OyXejHk59OkUnKX0TUlHtjPoZkwEED1wMX5w1Smr
-	 lAaWyxWCcxXXhmPASV5AbtX80Q/5Nm/CjAi3KZSxiXpkyJVMfEt9bu8016PrS3/xMsw==
+	t=1797593940;
+	b=NUsQrzlNUkPNu9WOzvjU0QGMccNKmVao0N8Q19uhYwoy3BdWGkxhxlriB4rr8pVhmd0c
+	 79aixYZQ7WNDaGA7LQ1ieAqRAtRLWUhfdWVxbqi62DLYt+c1Xdkk93lWOGIuNsYDF7Rkg
+	 emwIcJk4KAu2KttKTrh7+7Uv7AFTf6rti25ZQTy8ZkdOh7zRfdN68NIR765v4S4hSGSIV
+	 ro4asDyNj7IEa7Ocif/ydBLm2mPR8Y3Cul5taON78nYmhZnzDWBk+9X+0rWZqEH4VSfsa
+	 3vImJ1+GkO7pmbw7NQ6MODsNBHFI0S82FSoJrrbwmcUV7XzUjcL+b/5YKedpyxBU73w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593940;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
-	b=2nKiHbBtVyZIKyJL09a/WjS5XoSzdGbfyow9EuTHYZsJ54tOT8FwUFY8/vq0NJyBmj0o
-	 PrFv5yjE4mxkX+ynHzZ/TkGo4EgbkX5QZfWMbNrsgpp+HQQgwpXP0fzekYi9d+Zeg2uQ3
-	 Mfr8wG70IoB3O+q/FazQxcZ0LRNffeIsusswAHdcC/d5jEqq0XLqmdP30iBpl3K+ZKLBG
-	 6ApH+bagWYpLgDhKEfOCEjzF7wPFYFb65jYP8twe++Mf76vvu3qt2k/7T6XiDCiupVNAT
-	 7nKJ56bJvw+o1gec0CYcMpbYqfdBD2hIk5iov4KUDhVoEcCmsEBjbagim0Egth6bGSg==
+	bh=qBoHzxdCJ9MdtxjvmD0uUcZCgsaon9kFCStmZ3HpmJ4=;
+	b=q6hXTb8QE80Vkbq3jRTMu/dTEEs6LWiY3BoOBPp1JQtC830xHjnmrsM94XNu9r0OynVI
+	 YyxUbuGPjPDy0JHd6C5leJeNI8L9xpatpU9ZpTNsl2wE675kdTcts4VQh+Dow1YSWLrml
+	 gOMZxFPHqgMWryjwiajqmf9zGyO0a2IswqHHQubwCEc6vUkIFZt2/6avJuiDJ+4+eamRk
+	 KueYX0HOlbHSJB2KOy/YW5msoEDSc8nEIo4G3ZaxqsQYgvRjTyEASGjNTfgN7ETdWQHu8
+	 smFqWY6AYSN0dwMD5oVU2AcAU58LrS23eJoHG0hhaPUcG5lBlfWi4AeRgUG5NYYh8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpUTLq7j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E9D606A32D;
-	Fri, 18 Dec 2026 11:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01E0606A69C;
+	Fri, 18 Dec 2026 11:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAKfgPfe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8101F000D9;
-	Fri, 18 Dec 2026 11:38:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpUTLq7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8381F000DE;
+	Fri, 18 Dec 2026 11:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593932;
-	bh=OXbBNqr3MjcooBB+f9ldGv14kmtATkxU0a1S4jXbvqs=;
+	s=k20260515; t=1797593939;
+	bh=qBoHzxdCJ9MdtxjvmD0uUcZCgsaon9kFCStmZ3HpmJ4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kAKfgPfenrpW5+NPKPItuNffqCsgXefTaup92+ikjkRmRWFLaDvYkbhM7QYLbITr9
-	 1GJH8LEdZ3x68W5JMl0RfnX8oVQICdSU5601+Z/eK7QzQfW5sMHVhxD6q6oPpiCmkI
-	 RqucMkjMYpANt14i1CL/l7dWnAGWmv35UDPIn2u9WfdVGSRDZndHyOSTAn/411QrbP
-	 1v8ivvGVaikFajnqhwYHgIPdXpRVqe/f0gBZlFMskCwDLAw/dH1KAFkIBQyBQTTTVI
-	 rX7htyqCgY/rkzlshLGgblW3j0apNOqoCEE2unMvrrNdAyZntaiSbKCbFyNSGhgxwE
-	 Qe1zvQX+F+5sw==
-Subject: Re: [PATCH net-next v14 02/15] Documentation: networking: Add
- timestamp related APIs to OA TC6 framework
+	b=TpUTLq7j3vKLF76vbXIRuYMv+Vniou175jX9p6zjg3GdPPFp2NodaUk2Vc4TLWmfv
+	 jj1dgtHEoA8ydO18wrm7/RBYX1/JkhUxj/wm7yl630b6N39O0valXhBLHWWqxbv2mr
+	 oQuCO8l9yPVFek05UOdxMpPeSHjbhHGaW64nrybkqc6K44we5MWLaUp7IibloSOZat
+	 rioYqBwb3WeEZNwxBm+vjPrT6VIWkxS2NqPBcCiwQzX97SYryFvaUj+prHYC6CVEgr
+	 tleyZOCRixepg8zVFZeGWxNcmqTjYwsIYfTFGZD9lfFJAl4gEhzdh+BO5IA22WGlZR
+	 otg0tBrdvLcBQ==
+Subject: Re: [PATCH net-next v14 11/15] net: phy: ncn26000: Enable enhanced
+ noise immunity
 From: netdev-bot+sashiko@kernel.org
 To: Selvamani.Rajagopal@onsemi.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
@@ -53,10 +53,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
  jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Fri, 18 Dec 2026 11:38:49 +0000
-Message-ID: <179759392999.3147.17284785564974662200@kernel.org>
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
-References: <20261214-s2500-mac-phy-support-v14-2-75475944266b@onsemi.com>
+Date: Fri, 18 Dec 2026 11:38:57 +0000
+Message-ID: <179759393780.3147.12966495940095768973@kernel.org>
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
+References: <20261214-s2500-mac-phy-support-v14-11-75475944266b@onsemi.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,77 +76,94 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] At this commit, Documentation/networking/oa-tc6-framework.rst
-  documents six OA TC6 exports that do not yet exist:…
+- [Low] In drivers/net/phy/ncn26000.c, ncn26000_c45_plca_set_cfg() only
+  updates the vendor ENI bit (MMD31 reg 0x8001, BIT(7)) when…
 
 --
 
-Documentation: networking: Add timestamp related APIs to OA TC6 framework
+net: phy: ncn26000: Enable enhanced noise immunity
 
-This commit documents new OA TC6 framework APIs for the hardware
-timestamp feature from the OPEN Alliance 10BASE-T1x MAC-PHY serial
-interface specification. It also documents the existing
-oa_tc6_read_register_mms() and oa_tc6_write_register_mms() helpers.
+This patch wraps genphy_c45_plca_set_cfg() in a new driver callback,
+ncn26000_c45_plca_set_cfg(). When PLCA is enabled or disabled, the
+callback sets or clears the proprietary ENI bit (MMD 31, register 0x8001,
+bit 7).
 
-> diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
-> index 2545ef694016f..12d87cfc285bd 100644
-> --- a/Documentation/networking/oa-tc6-framework.rst
-> +++ b/Documentation/networking/oa-tc6-framework.rst
-> @@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
->  - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
->    subsystem.
->  
-> +- If supported and enabled, timestamps are stored in the skb. Transmit
-> +  timestamps are requested via the TSC header field and read from
-> +  timestamp capture register A, B or C. If the next capture register is busy,
-> +  the frame is transmitted without requesting a timestamp and the TX
-> +  timestamp error counter is incremented. Receive timestamps are
-> +  prepended to the frame when the RTSA footer bit is set.
-> +
+> diff --git a/drivers/net/phy/ncn26000.c b/drivers/net/phy/ncn26000.c
+> index cabdd83c614f0..888d74b831256 100644
+> --- a/drivers/net/phy/ncn26000.c
+> +++ b/drivers/net/phy/ncn26000.c
 
 [ ... ]
 
-> @@ -496,3 +503,74 @@ the MAC-PHY.
->  Zero align receive frame feature can be enabled to align all receive ethernet
->  frames data to start at the beginning of any receive data chunk payload with a
->  start word offset (SWO) of zero.
+> @@ -100,6 +103,24 @@ static int ncn26000_read_status(struct phy_device *phydev)
+>  	return 0;
+>  }
+>  
+> +/* Intercept PLCA enable/disable request to
+> + * set the proprietary, ENI mode accordingly
+> + */
+> +static int ncn26000_c45_plca_set_cfg(struct phy_device *phydev,
+> +				     const struct phy_plca_cfg *plca_cfg)
+> +{
+> +	int ret = genphy_c45_plca_set_cfg(phydev, plca_cfg);
+> +	u16 eni_cfg = 0;
 > +
-> +.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
-> +                                        struct ptp_clock_info *info)
+> +	if (ret || plca_cfg->enabled < 0)
+> +		return ret;
 
 [Severity: Low]
-This isn't a bug, but should this patch come after the implementation in
-the series rather than before it?
+If genphy_c45_plca_set_cfg() fails partway through, can the ENI bit end
+up out of step with PLCA_EN?
 
-At this commit, none of these documented functions exist yet:
+For a disable request, genphy_c45_plca_set_cfg() clears PLCA_EN as its
+first write:
 
-  oa_tc6_ptp_register()
-  oa_tc6_ptp_unregister()
-  oa_tc6_get_ts_info()
-  oa_tc6_hwtstamp_get()
-  oa_tc6_get_ts_stats()
-  oa_tc6_hwtstamp_set()
+drivers/net/phy/phy-c45.c:genphy_c45_plca_set_cfg() {
+    ...
+	if (plca_cfg->enabled == 0) {
+		ret = phy_clear_bits_mmd(phydev, MDIO_MMD_VEND2,
+					 MDIO_OATC14_PLCA_CTRL0,
+					 MDIO_OATC14_PLCA_EN);
+    ...
+}
 
-include/linux/oa_tc6.h has no prototypes for them, and oa_tc6.c has no
-TX/RX timestamp path. That path would be the TSC header request, capture
-registers A/B/C, RTSA footer handling and the TX timestamp error counter
-described in the hunk above.
+After that it still accesses PLCA_CTRL1, TOTMR and BURST, and each of
+those accesses can return a negative errno. If one fails, PLCA is
+already off in hardware, but this early return skips clearing ENI. The
+PHY would then run plain CSMA/CD with ENI still set, even though the
+commit message says ENI is meant for PLCA enabled nodes.
 
-They are added later in the series by "net: ethernet: oa_tc6: Support
-for hardware timestamp", and the final code matches what is documented
-here. For example, oa_tc6_hwtstamp_set() returns -EOPNOTSUPP when there
-is no PTP clock and -EIO when the interface is down.
+For an enable request, PLCA_EN is the last bit the generic code sets:
 
-The documentation build doesn't need the symbols to exist, so nothing
-breaks. The docs and the code are only out of sync between this patch
-and the one that adds the implementation.
+drivers/net/phy/phy-c45.c:genphy_c45_plca_set_cfg() {
+    ...
+	if (plca_cfg->enabled > 0) {
+		ret = phy_set_bits_mmd(phydev, MDIO_MMD_VEND2,
+				       MDIO_OATC14_PLCA_CTRL0,
+				       MDIO_OATC14_PLCA_EN);
+    ...
+}
 
-Would it make sense to move this patch after the implementation patch,
-or to fold it into that patch?
+If the phy_modify_mmd() of NCN26000_REG_PHYCFG1 below then fails, PLCA
+stays enabled without ENI and userspace gets an error. Nothing rolls
+PLCA_EN back.
+
+Either mismatch stays until a later set_plca_cfg call with enabled set
+explicitly succeeds. Hitting it needs an MDIO error, which can happen,
+for example, on the S2500 MAC-PHY where MDIO goes over SPI through
+oa_tc6. The S2500 entry added later in this series uses the same
+callback. lan86xx_plca_set_cfg() follows a similar pattern.
+
+Would it be worth clearing ENI on the disable path even when
+genphy_c45_plca_set_cfg() returns an error? On the enable path, could
+PLCA_EN be cleared again if the ENI write fails?
 
 > +
-> +Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
-> +when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
+> +	eni_cfg = (plca_cfg->enabled) ? NCN26000_PHYCFG1_ENI : 0;
+> +	return phy_modify_mmd(phydev, MDIO_MMD_VEND2,
+> +			      NCN26000_REG_PHYCFG1,
+> +			      NCN26000_PHYCFG1_ENI, eni_cfg);
+> +}
 
 [ ... ]
 
