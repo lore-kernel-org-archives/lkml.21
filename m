@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588901;
-	b=wHjbGRbMo6GolfHUPe3sS1QlLiri044S7cVKOziok/xZ9R4IMRiHQV+guxzzOC1exMbq
-	 W0wPLEM/9DZ6/3bA1qSRO/yyu2iVtJnZm1i0O+hld+8z8l9Sn1j5yduagSxU/sIjB9CE6
-	 M/1ssGtNJ9z+4W51PwjAbBUgie9wR24N4rxpq3KJwcb4jH729GIDgZJVZ+007iNc0Oepb
-	 W681jeyVv4v3sRzokzax0MDqJVp2H/jsKuEyjJcC7DnmS3QGYHoDWHVMY+nYolLydbxXD
-	 Z7p9yweEJvGvcc+ysE2kliss++AK2P9E1E9LTwgzDvqWnfxWBPxkzaqFZiJdkq78peQ==
+	t=1797588906;
+	b=0uxKShlicBQg6hP4HxeJcMmBzbuP5XghRevMALD3IxuMoTOM9dl7qjvd8vAawFJsusr0
+	 0Kf31EBj8MxG+BbJfyVTvWUS8iPhcyGICO1cTk1uzwpPEAmERLLGyoYXVucxcHiSR6RRX
+	 4YvKKrTqUOtmN8IeAJpI+HcMFRmsSxJlBL7wjoNPhaTmGMA37k0peB2slBb1In/5NnjeV
+	 RhGACnLuA5JsZK3DYB6D2yKPxEbXFw3crdH4vSQ1JvV7qyK1uRp1zR/VXmK315wSR5Spt
+	 iWhmDHIbC/70ZHkG9np/uNJCyOeZDXzQyST+gRX0wH3MaDIcAJ3rt9oltCcXZX+nMGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588901;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
-	b=0zPM8G3/KatnFjC9YHpM4z4kyoBfsABe68mI8q6ca0+29e42v73xva+ko8vnaYciCSzy
-	 ggdQ7kl7yui+lXHojqMpoVwD0kP5VNNlzYbPeMB62XTu/GBWp3wy3oUngHD59/g+qOWUZ
-	 MlXTHZ//qC92T5BjJNaKaTGlajjlh7iGN2wqYJGfIdnbQtwM+PoHR/+K2Olx6FZVg/vks
-	 K/nk+SEAKdjcAbBJOD4O/OKfuDrBAMWLDM53Ho3vFMCUOyCIAs8wHiHYoEnv4aBWszQte
-	 J8ewqHjPGH/sdfgaVwtxog/nGbXWD/4/EQrlZtye6SLzsSIysM1Xf/VfCRoihB4DVRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588906;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Uf/XOMTvOpPULa2lVAbGrga0OZp2StwS9S6yEvqK9qY=;
+	b=S2sF0f/jMJrMwkrkEKrRq3OFTY4WNNhbwQlwZ4R3WmeTHit1NBg3uIBYH6i8eHUJtdGu
+	 9KaB0htaii+xDSNjvOnl5FN7ofIVhvbzbRjHAqMowc7wF1YfvqUIZlBEAaVWxIHrr1uzY
+	 Zhjxs5oKpN5YsO5p2xzAjsGVPhq+lw7H9SX0zMhlLScOmct5apwOD6CBTL+9pJMqRx9rd
+	 rjfpe7kt9ya3HzGRcf66aHg8H9PjT1niBUPGDyKgLYX88shd2p54jK9DIc9ckLDsqYVOL
+	 bvt099l9L7o5TRX/Wk9Gfep9ISx/zAlyJdlv4o/iUh4IPHGxAntpNZ2thl3d6IAtYew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m771z/Tc";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 136C2606A32D;
-	Fri, 18 Dec 2026 10:15:00 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TUycp1ne;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BA8F606A32F;
+	Fri, 18 Dec 2026 10:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA8F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m771z/Tc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C47B1F000D9;
-	Fri, 18 Dec 2026 10:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588900;
-	bh=VnGMWLS56UyVv4i5v8Trl3Oj8uga5fK6jN4j4EM9S6s=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=m771z/Tc1ZHguCHwXCpkw4BiSbTZkQIvDWgK09lQku9JFYcfwJ+rO6IkREIMh7Hct
-	 wNnBtttIFqAfDSn+o18Rflb3BwY3dhbybiEShnB8aWfkes8UbD08skE4LW6N50tbQp
-	 p4cx5ENoiMoi40pVcmsI7jx31x3XZs3IbeuUVmiqNOHdwyzQu9qU98XMyEbAU6Ujz3
-	 C8UahMHbFfqm/6BwFqf6Bi8WGwks8g7QoAtzC1qMtEOcFto8En5vAfR1bEw3xQcGZG
-	 L3l6FrKOA+SFqNbGX+TNy203xmUoLe+nWAa/IIjwM9zn7TgbkCX+T+kYWGbqHYRdQo
-	 CDhz2y1dPsaMg==
-From: Christian Brauner <brauner@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Samuel Wu <wusamuel@google.com>
-Cc: kernel-team@android.com, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org, 
- bpf@vger.kernel.org, linux-modules@vger.kernel.org, 
- linux-kselftest@vger.kernel.org
-In-Reply-To: <20261211013215.2443888-10-wusamuel@google.com>
-References: <20261211013215.2443888-10-wusamuel@google.com>
-Subject: Re: [PATCH v5 0/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME and
- KALLSYMS_QUERY_BY_ADDR ioctls
-Message-Id: <20261218-imstande-beiwohnen-entnimmt-732463346627@brauner>
-Date: Fri, 18 Dec 2026 11:14:52 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TUycp1ne
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DBACF143D;
+	Fri, 18 Dec 2026 02:15:02 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.81.85])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 191EF3F99C;
+	Fri, 18 Dec 2026 02:15:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797588905; bh=E96bIAoHJGeJ+K21EANeVrq9SsIbb1FLcjfF26Mxf8I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TUycp1ne1GeYRSbTrISEH8Rd2Pmx0ys1SD0tQX4gqf66Lg3CLkefUqAU7iN/jwymT
+	 9XtzBUF+V1wElgnittRB8j3JPI6wEiT/zAAH4rnOyJEPgAu+PTD5iUowQFazLwfRFi
+	 eS6AS538+anR/uNIBqMF7CBOqHPhu5TFomnv83S8=
+Message-ID: <9a2b9bbd-21d7-4195-9a31-59e692c21bfe@arm.com>
+Date: Fri, 18 Dec 2026 10:15:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,59 +53,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] fs/resctrl: Return unhandled monitor read errors
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+ Tony Luck <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>
+Cc: x86@kernel.org, James Morse <james.morse@arm.com>,
+ Jonathan Corbet <corbet@lwn.net>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261218050656.295783-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261218050656.295783-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-61706
 
-On Thu, 10 Dec 2026 17:32:12 -0800, Samuel Wu wrote:
-> /proc/kallsyms is the primary interface for userspace to query the kernel
-> symbol table. However, resolving even a handful of symbols or addresses
-> requires reading and parsing the entire text file, which is often several
-> megabytes and takes thousands of read() syscalls.
+Hi Jiangtian,
+
+On 18/12/2026 05:06, Jiangtian Feng wrote:
+> rdtgroup_mondata_show() handles EIO, EINVAL and ENOENT with special text,
+> but other negative errors fall through to printing rr.val as a numeric
+> value. For example, MPAM can return -EBUSY when a CSU counter remains
+> NRDY after its final read attempt, which would otherwise look like a
+> successful zero occupancy reading.
 > 
-> This series (rebased onto vfs-7.5.procfs) adds two ioctl() commands to
-> /proc/kallsyms:
-> 1. KALLSYMS_QUERY_BY_NAME: Finds a symbol by name, or by prefix with the
->    KALLSYMS_QUERY_NAME_PREFIX flag. The default is to search vmlinux
->    followed by modules, but userspace can specify a specific section with
->    the optional query_module. Each call returns one match along with the
->    match position, such that subsequent ioctl() calls can continue with a
->    (position + 1) call.
-> 2. KALLSYMS_QUERY_BY_ADDR: Finds the symbol that covers query_addr. A
->    caller that needs an exact match can compare input, query_addr, with
->    the output, sym_addr.
+> Return unhandled negative errors to userspace instead of printing rr.val.
+> The existing special errors and successful zero or nonzero values remain
+> unchanged.
 > 
-> [...]
+This looks like a duplicate email to me. I've replied on the other instance.
 
-Applied to the vfs-7.5.procfs branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.procfs branch should appear in linux-next soon.
+Thanks,
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
-
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.procfs
-
-[1/8] Documentation: ioctl-number: Add PROCFS_IOCTL_MAGIC range 0x10-0x11
-      https://git.kernel.org/vfs/vfs/c/de999f04c527
-[2/8] module: Add module_kallsyms_query_name()
-      https://git.kernel.org/vfs/vfs/c/3ed2ff2f526f
-[3/8] bpf: Add bpf_kallsyms_query_name()
-      https://git.kernel.org/vfs/vfs/c/be3b1d4466a6
-[4/8] kallsyms: Add KALLSYMS_QUERY_BY_NAME ioctl to /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/0b2ba454ba35
-[5/8] kallsyms: Add KALLSYMS_QUERY_BY_ADDR ioctl to /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/39cfbe8428b6
-[6/8] docs/procfs: Document KALLSYMS_QUERY_* ioctls on /proc/kallsyms
-      https://git.kernel.org/vfs/vfs/c/0bcfc8c90387
-[7/8] tools: Copy KALLSYMS_QUERY_* definitions to linux/fs.h
-      https://git.kernel.org/vfs/vfs/c/3c543b996c1b
-[8/8] selftests/proc: Add KALLSYMS_QUERY_* ioctl tests
-      https://git.kernel.org/vfs/vfs/c/0c6702d397e8
-
+Ben
