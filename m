@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576920;
-	b=SKuawWeRjK999zOoApih3ZrCOhB5vGfE9CwMXQdq269B8kU5BvNJ57feAP68dibgfBfC
-	 ks9O3htQAOLHipSWo3LY51qUXDZ/iNl552uMi3Mt2aXMXnLKS5LJMcvabwOWX9UYJLjtG
-	 I0OewZVd69TuSiD04DoTZhch0JUCiczdFkRSI0ZnGpkxSWWFl3srTgeGNUCyqwXfbGNI3
-	 7W9Gz3xn4xansHulPkdgz5G8SyIoiP2gLUakT+tR5L4SuiEfmBCLBzbA6ogCQVWZ+QRWy
-	 osS7w4FDeJaXKRsx+uwYzxLDaTM6lTQbWvZTDnS7RUFwSMZsVkLWvES1b9my8/BhvIw==
+	t=1797576952;
+	b=jWvkseyv/HA6tEdSU9+ulxWQftNnBqsV70z+nBSlZuICBurTHnRpNhgRiK2yLjbdD7sc
+	 54jia1YszUPnqlHf425oyEo4LCnS8dPwUMxkT2dNM/o9P57lMV7xsGnRiKqxw4OcuN3ZS
+	 wL3k2PSywPe04LlEzKrgTjORfrqrTMYWq3Sz2cyFHTC3bWKfVR4eTAkt1Nl0Irzrp20Sj
+	 gQMD+4wo9s0oJcSjTMKMYcFOs4d1pJVd/zBQueDFUE7nIguUe9/V0cW7dZshxzr6t81Xa
+	 Fjp6xp9NPfP3WtTIu8GQmmYpXffkOh6rHmyVFvjWSRhoyxBAzAK9Na1c2uD4tiEhR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576920;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3evPhBdhv1xYp1p0XrRSrOJiFm3kc6xBk1RvLwPm4Zo=;
-	b=STMBcPQSyNOdB9vHvGE3n5RCKWj0lrUXWX2y1KM5Eth/CMvGGHAyYOFrEAC/ug2VJOxI
-	 VkRRBLuB2K46iNJN9vKRDZdK/6bgk9sAHhfU0q/A2bz+40appb4BIyF6edldiFViCtGkK
-	 Xe2PpIaViG8RmFAN4qgiQVSbPz+5nDogJh7b/bsH+wPNGD8iEbqwdTzFJowXtRN7AU+e9
-	 0uIyHO0a8CwxtS1ojkNTWCLQVosXvJjTqjzseutDmsA0MHO1kRULHo5ll/RscBG6uAW3s
-	 XLEdZ0plbtjPIkpH8nG0k9wfMVFKiuAVGPSjj+TjR11zZwrycnwsR88h48KkPV0jFCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XfObQpniKe9pQyaNLION57X9740ePoKnGO7Vt8I0Ck8=;
+	b=l6F9oFoHc9MgeLOsIoJsJ+3Hxx+CJaTd+LYmCJjUzDuBzFTpk0ZoA458u9CYiej3/2Gi
+	 QkNNeb/hodquUBN52dt5BBsekWcFzVfBfQwJ/oQ+AO97pfr6MrCc44arn5kNMUeUsXiqz
+	 z7Dg1jb6poyfE25jQLGWaVyGXLYa6fHlFkUR9DojYGTS4ZpDOCOt+p9qWKcnv5G7XNzOR
+	 QnpFxpJhyAvXAQRkMw/9aE9wUIKEMLiEf2q37Vom/G2V/46IEVLJ4QHK7og3xi/YxIsoJ
+	 7SHo6PHvS6B/+Kovn4Zk9JhZ4a/XKcNH/on1gmY9TsA4sIFF8hsicgo3PgFcxWYFH+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ou/OxETE";
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw933C33;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B09D606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B09D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E556F606A32F;
+	Fri, 18 Dec 2026 06:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ou/OxETE
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1974635c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:55:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576918; x=1798181718; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3evPhBdhv1xYp1p0XrRSrOJiFm3kc6xBk1RvLwPm4Zo=;
-        b=ou/OxETEZqsfkV2hZbygMyM+VLodJxJ0CiufGaIlrzcDtFgSd/6RQwQBoFj53k9wm7
-         ALWEpRQPyN4ZXlSe+j9pIe16FCBo79aLzb8MhUKUGZlIF+AHwav8zRzYYLAKPayHisYj
-         NCxfoOmoHNL6FP/qLdAwQ7+AWkC5dd4xa0A1AcUmi+IHVjbrqsUAdgL9rNffxrWhu1+8
-         sz+cwjHT0iFqMmh57PSTJiTnGbML3NNBi/WOd3Z5Rw400/CIyb7Uc51mHnRXQ/F1bAeV
-         u1FBrQdArjilxYkByThaVyKrIRppjszKBNw4XlwuVRquP9quInO7u406hogXdXjupjl5
-         25kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576918; x=1798181718;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3evPhBdhv1xYp1p0XrRSrOJiFm3kc6xBk1RvLwPm4Zo=;
-        b=hlEh3D+HzOcysWvr8UJeR9EbXrgh/Rs5BDD/exOq9HWUpWeLyFpsYYsQz2DROlGhWY
-         09szyvpNajhsUi4vgFT2bUceBJcoIld2splVdhiZSEbBYiHgH10ZvRhwwe6DxmRCTijK
-         kM4UHHKFlv/YyhDjsNp6VzBtIVmkMDGQeOjFmGeRr+xFNKFPM9fv5HXfvQNf49baWXXE
-         PygYHlXi/dN08yNIUOOCeBHneG21BdKBX0qSJStGL8c8ookSkhi/YSkfImI1d8yxEgCO
-         iYXroKPrum6LRHomvVvBHbcT1gCM0FOA22WPSOdXRAtJGQr6W6b198jFY+6gcLl1Y1Tm
-         SyRA==
-X-Forwarded-Encrypted: i=1; AL+hErG5jzbCrEGmdUqDYkoIBrh3cgBbQPzcxRRn7qJTPg5ij2+iqUmotfBXwT1EY1zzu+lu9rkH8Uit029BZ+M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVBPWr8VbwTFQCOBfWC1jS1X/x20kZ04nyo9muwGNUl8//JJ2C
-	jWpyQX2mf+Nw4p0n1Ads2z5rHFWKLSgUYEBW9Ek9aEXqlE5hYtUvy+w4
-X-Gm-Gg: AZFdTZeZNii7lY/bPjeqICq3PDQLSC0zlXiGsV37ZS9mBu9YJrrYKMzcK/YrHg7Yigb
-	DHs3ys+4J2dhsdKEKddbnLGgXSfy2oKawNl3FqktijxuwMBEyNHZlq8zCBfN2bsyanxkqjXPY96
-	5epCFNSFjxFt5evJF9SRzvM/XWgPSlESZsII0bFpULUmzmXwvLc/9b9XQERRJwkrVFgysga1Jya
-	nSvdBSr+peodd3UwxvxMt0CVtg0j7JfvPBWCPz5GvF5rP94ek8amjoiFJcmATawxvvAE2BF0dkU
-	PGhNdjhyi5kBLSsSagKwti0WDV4GuoCU/0UaQK4JxUau+8pZwgAvCm0s+/knw4O3JSKLM9Mjk1q
-	ceBJkKvE2ld0juB9EnmiQ0l3NIjPPqPQXWQReY8XgBlOZIE89+VSRWRUy6X01ySK3ULOJRwW9Jf
-	l9qXcdSIUgIfURTzxFJ6uNqMBL6csQ0O1U/XokcXN37EdH9AlZeILUbFw1ov97MwaDEftlFzUnW
-	ELL26PV3p/B+OVUGzDEQ5ipSZ624yj2dR+rHm+VwgJqiJVtXFPw5jVp5Fbj9IctHwUAtVV3+qVv
-	ndyyyOZEdjAiNS1EsV/k+AI01FX3SXn8k1JQaRBxrXIMKXw8PTDQV7ISvnIok1CgwBvnKgkUok1
-	vkP85FpefORTN5/b/uVNWxS+XFHnE0ZC3RLtdQgmMaqMSIoqPIiE=
-X-Received: by 2002:a05:701a:cc88:20b0:1ba:5489:6067 with SMTP id a92af1059eb24-1bc09e49fbemr3818829c88.31.1797576918478;
-        Thu, 17 Dec 2026 22:55:18 -0800 (PST)
-Received: from localhost.localdomain ([2409:40f0:102e:8543:af9b:e65e:5f52:824c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm22607829c88.12.2026.12.17.22.55.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:55:18 -0800 (PST)
-From: Torra Sowmya <sowmyatorra@gmail.com>
-To: dhowells@redhat.com,
-	marc.dionne@auristor.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	linux-afs@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com
-Subject: [PATCH] rxrpc: Remove unused drop_ack tracepoint
-Date: Fri, 18 Dec 2026 12:24:51 +0530
-Message-ID: <20261218065451.5821-1-sowmyatorra@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dw933C33
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2A31F000DA;
+	Fri, 18 Dec 2026 06:55:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797576951;
+	bh=XfObQpniKe9pQyaNLION57X9740ePoKnGO7Vt8I0Ck8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dw933C33j+DrRwv6QvwVkFZLh3PLa4eL6XB2he7BnOszn/b1DtO2PqoipUpFuV7lh
+	 0fRRudw3O1coaidFHm5F2sNSEtAeLoX+xGys17oCbU4cyhdhcC7WPQklyZ3vzvJdUA
+	 mipF4voY/b06R8bpAjw/Q0G5j478E6YUoMa471mTTNhCD0KuVkoo1hha8yDv33rWLI
+	 CqQrzxVTogcbkatGwt+L0aHQGzGNOlc61AMgZ6svDo9k3p+qk4u8lf2UgjqNQVedZj
+	 e5xhbjAlSh8jaDuzvCWytl0Q/WcOme5k+icDzboAR+BRZgd1IpB+uMHs1nzMApxAAf
+	 h1Fq9WIZwFbqQ==
+Date: Fri, 18 Dec 2026 07:55:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Rahul Tanwar <rtanwar@maxlinear.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	linux-serial@vger.kernel.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Songjun Wu <songjun.wu@linux.intel.com>, 
+	Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Jiri Slaby <jirislaby@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Rob Herring <robh@kernel.org>, x86@kernel.org, 
+	linux-kernel@vger.kernel.org, John Crispin <john@phrozen.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>
+Subject: Re: [PATCH v3 3/7] dt-bindings: timer: intel,ce4100-hpet: Add LGM
+ compatible
+Message-ID: <20261218-pragmatic-esoteric-oxpecker-98df90@quoll>
+References: <cover.1797469863.git.daniel@makrotopia.org>
+ <ec03903550cccf9c41d7a82d38eb4253bacab623.1797469863.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,64 +67,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ec03903550cccf9c41d7a82d38eb4253bacab623.1797469863.git.daniel@makrotopia.org>
 
-Commit 5e6ef4f1017c ("rxrpc: Make the I/O thread take over the
-call and local processor work") removed the only caller of
-trace_rxrpc_drop_ack(), but left the event definition behind.
 
-Remove the unused event.
+On Thu, 17 Dec 2026 01:46:14 +0000, Daniel Golle wrote:
+> The MaxLinear (formerly Intel) Lightning Mountain SoCs have an HPET
+> which is programmed like the one of the CE4100. Add a compatible for it,
+> which falls back to intel,ce4100-hpet.
+> 
+> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+> ---
+> v3: new patch (Conor Dooley)
+> 
+>  .../devicetree/bindings/timer/intel,ce4100-hpet.yaml        | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
 
-With the tested x86-64 configuration and CONFIG_AF_RXRPC=m, the
-change reduces rxrpc.o by 4310 bytes: 2302 bytes in text and 2008
-bytes in data.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fixes: 5e6ef4f1017c ("rxrpc: Make the I/O thread take over the call and local processor work")
-Signed-off-by: Torra Sowmya <sowmyatorra@gmail.com>
----
- include/trace/events/rxrpc.h | 29 -----------------------------
- 1 file changed, 29 deletions(-)
+Best regards,
+Krzysztof
 
-diff --git a/include/trace/events/rxrpc.h b/include/trace/events/rxrpc.h
-index 56dc9b614071..ec145da21ca8 100644
---- a/include/trace/events/rxrpc.h
-+++ b/include/trace/events/rxrpc.h
-@@ -1837,35 +1837,6 @@ TRACE_EVENT(rxrpc_send_ack,
- 		      __entry->serial)
- 	    );
- 
--TRACE_EVENT(rxrpc_drop_ack,
--	    TP_PROTO(struct rxrpc_call *call, enum rxrpc_propose_ack_trace why,
--		     u8 ack_reason, rxrpc_serial_t serial, bool nobuf),
--
--	    TP_ARGS(call, why, ack_reason, serial, nobuf),
--
--	    TP_STRUCT__entry(
--		    __field(unsigned int,			call)
--		    __field(enum rxrpc_propose_ack_trace,	why)
--		    __field(rxrpc_serial_t,			serial)
--		    __field(u8,					ack_reason)
--		    __field(bool,				nobuf)
--			     ),
--
--	    TP_fast_assign(
--		    __entry->call	= call->debug_id;
--		    __entry->why	= why;
--		    __entry->serial	= serial;
--		    __entry->ack_reason	= ack_reason;
--		    __entry->nobuf	= nobuf;
--			   ),
--
--	    TP_printk("c=%08x %s %s r=%08x nbf=%u",
--		      __entry->call,
--		      __print_symbolic(__entry->why, rxrpc_propose_ack_traces),
--		      __print_symbolic(__entry->ack_reason, rxrpc_ack_names),
--		      __entry->serial, __entry->nobuf)
--	    );
--
- TRACE_EVENT(rxrpc_retransmit,
- 	    TP_PROTO(struct rxrpc_call *call,
- 		     struct rxrpc_send_data_req *req,
--- 
-2.47.3
+
+
 
