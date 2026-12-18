@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617387;
-	b=JvGs4GssuoD05LBhVioUdD/bZINlNhLnm1Y7r3ZtRwnlCfD52WQvaTO6OEqwLkUtB+zm
-	 t76Sgs/q0xYWY3QD5bggLlHy65Fw/YqYDgm9Xle+SecA7/46Gys681df11X1Lsw18RFjc
-	 Ws+65moxDT0OgOsRRf+Zp8c5FPA3EwhNl+205OwycvEDX35n8GEyJeG8tX58FnPY3olEb
-	 AXnhN6aEJumJ29V+mLSS6tSHtfA34VZrlAKM8TeA72H13ez098WMkJODuW5M96JAJYd37
-	 Wf7cOZSYWRtrgA15MVP2t7caesP9IzD3N2Z4Jzb1lpgDBi8LT++YEHtPC2CgLrDRbjQ==
+	t=1797617391;
+	b=Xp8Ouw6zU0roAtEPdiD7UmOCDZ3DXWbUdYlntWWyq4sPsW9fNzfH2S0F34uCQPhe/BLm
+	 ha5CKHgq0afWJUyh0R9/ueiBJtQM/ZVQamg70OdP7/9oo260miyOVxuh6/TTkSeACrFF3
+	 l0/WD7dtqZCs/DHYFPyTtQqn2ABuMXD2G/yXrdhqrTAL82pG+yb1NZi8V1T8DrSgG8T+x
+	 0crVjzWm5g05PjhD3BzVQk9OzqoF/4cyEXeNvl3LGjHxRtPpvSGAPRynKvxu/o50krOQB
+	 +jSoGmUxSmwmtvLnxho9YdS86VgFUssPh4k727p34S13Fw8fTJx5WVPDxTcMh5Yd/Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617387;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=XsEe00JEO7iZsInbqYtRQWmiHLvcHyiEa/qxL/9IOSg=;
-	b=k0x/rfes/W8Dpjn5MRf5pTl/0iwVCRq/fGb94+R0NTAgj6CricuNp2fYw3Ai0pEHG2cW
-	 EBqg3s2XleqdTC6rPAzfKIvtrOvyy0t51kz6tS57QofQzgsc3Vm1mwnkUrLFalvcmmVff
-	 DG4cGgODG50Da8jD75sFone+AY3otOjWqqxU/szaLIW4eI1u5HNjLDWwqG/JBO3YFjvZw
-	 6gBjfNCcZIfI7fj3UId5eFZYEzIhs2gkAh/VcU4vbPPIGpf9I0jLtkD3juFOJRa0CAfZf
-	 27mzh45u40ZHUNjvUbpZ8eQAZNCZUA4FT7t9PneTYR0uJe1jaiW9wCU8Xj26YmKhFFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+	b=e/JHdqWAO+8i8EhpABtqjq4TcuN497Lx6hqMKuuiPTGDWZ6a3aFeL3VmTUHWnJTYGYh0
+	 vC3v/30yUtoPuvkWNPyCO4Ykoee0mzNnCvs8MfYFC13ndSNi0jB12GiLzfkyInw3tB5y5
+	 yrmBsJ3r7qtiw+bSjX85bHpL5D9zZN+373eizH7HBHmczG6TgifM8X4tRcfJ3rD9TUL5c
+	 BxzsEDJnUFYjyRHo+/v2Pn9ICd8OL9cSoRBiI/sQJsRAj0eEJyVuvwfnrkgxc9Kumljck
+	 IhkEdAd5wfLqKsSTAH/3Uu50kR67y+rpJZORgfvT7ZDZE0vjUxoUn6MSfrNpr19kz4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhuYhXSw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaH+LQqk;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD3E606A32D;
-	Fri, 18 Dec 2026 18:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92A5606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D92A5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhuYhXSw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E63A1F000D9;
-	Fri, 18 Dec 2026 18:09:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617387;
-	bh=XsEe00JEO7iZsInbqYtRQWmiHLvcHyiEa/qxL/9IOSg=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=QhuYhXSwZi9PJ19WYkOMIHAyaeGgPwZzlDzefR/LfueL+fIsozUK/FDbPyLrfzjtF
-	 HdwVk7J6U/R2wN1XSu0juxei4jMyOW4543rMT8m3iGVcgzarCTKx12Yq2Qqj3edqRS
-	 zlJ0MAqVNjZkFkvBv07his+a7zqxzEnoNibvXLLWAaK45PgdV6alejiYHqC5FTljJA
-	 4V47g9Y/E9LCNm48ajmnETU9qvdl1eUKCPOSYvhBtczjD/thrZUVanLwFck2BX4TK1
-	 TjVEQgn0Ym+BE+PJGBqi291RNjn4LjCedtzf4EomTFOIPsY2hT+MHaeqMqU8RqJxyK
-	 BddbKdZmo7qig==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaH+LQqk
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-943e8d35f74so237627685a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797617390; x=1798222190; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+        b=OaH+LQqkPqMPrC2UQaQ9n8V8968oKbmTqW1CT3BmmTfn/nQqitLe4utS62v4az+/Dw
+         FVkWu6bxwHP2wKV6/vJCfV447d6pgA8WHIHlqN1XlHLwTqETuixy5Pjihai3ASlOhyWo
+         lzrA4USu5KPHjc1FxorF/M6eCtKbphPL+lWP9VuELbeimFEU1tZK4j3qE0SFZTgMWrq4
+         R4CMRyOqoLUsfvUOb07tJ9gaadUHDAGBKB5WdL3jlcKW/4F3ilrru1Nwo6q1j/ktv3dy
+         mNXv5BgKrWdr3yT/47BgmtDKfLPFZjwcy4xWAYxpezCMzB37dIYFmjY2NPrc9LvOqOIo
+         Z9bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617390; x=1798222190;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EIBd56GIJ4WG6eWnWOJvxri1Llb0YY3c6w+U3pTGsM0=;
+        b=LsRBwqhl0NEkvTQ2eeaNOoICDOyVs5qCa445wDXamzq02XIXFiAQDLebRnFnQCdTOj
+         vbvYPlti7vtQM7rs6IHSbilOcugXt2DiMJ8P3Er4dVk/CKXRIWr0y1+xoxN7J69jI9hD
+         hhLYg53ZdwDrrMR6ttfrM5nWFJgIJdGLreddPj0MIWOTE58GHdqaHzUw9pNU0miZvfvS
+         wERYXpzY9YF2d52nrRSYD+V5aCegL1z8xwHYqeZAP4vA78cKk8YK5KwQ8gux6+W8sNST
+         OaWfW6W4/FQzfL2+XUzU0Me3L/efpgzGeeLJoP5uQvJkPSX5OcCx8/+cve/F8ZUpXikn
+         RBQg==
+X-Forwarded-Encrypted: i=1; AL+hErGdQYgxQSEQeX6K2h04VLObYijW/LI7drjvRT61Q0S7sLOexdNwSgm91MtFlz9kWqNwUpWIcp5Yh7mUdbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVErsGGCtw6p4A5Fo5lw4+cldFpNcKT+JRp7lSbsILl24yY2Fr
+	uQTh/7mFEq8FU//tmRyaENWQGjJfh17Je9qk5Q1u+/tLWdFjsMa8BDzC
+X-Gm-Gg: AZFdTZdNx+4f5dDIioS0gBp+twl7THrC9etPcO88STAwNZdDPz9u4A/jkHVOpqfggD4
+	Q2BUVJLSYcskvn5a4XqtDm12rqo0Fy3h85mvuC20+CTt+6vuesHZN3y6zPlOxFf280iff+6zwXP
+	BhYihChqusTUuvcXLGf1lauaNRfOV9sXtoRvDDLiOLHVNq3fZNDnBMWZPpTZK5I6ND9G+eVhTzN
+	sVA1J3G+0pdK0JCZ42/xGay7n96ARixHv3UwjWsvYxStLxFezHAIbcxEMn/lkFZbI1X8S1dtZn2
+	bwM+GV51bMwkfrBlSY9Itp4p9k/NCK75IomRAIkfeWAjuQnmo8pYkyrlyrC1nthAaLCuyiv0l6r
+	GTx/5RcqffdEh0A2PNStXdmnPpnHvFLajZ9OF0ONudMJk0ZiSCwFvouwKAyHQwZRwXZd8D1XBS/
+	dP6FBp+GVwA/SCHw6GS/JvJQO2KFBd87nhCAXc782HEl8DzBhHSKXZeXshZ1BZVdTw369yXkXrC
+	BFJlrL2KNFtOX+kCtM7i25PuguNqHUaoNFcFXh818hWLGbKcbFL4yaJHCmD+ojHhyRL+QfDN476
+	VLPf2YUjtlCAIojvqt4NHd5nUF16PZJYYKtqJJ5w6y7J88Rizuij6W/QqcUeuRgzSRq7WOivlin
+	95YsXOg+QnN7OZrYED7hsXisOBL0=
+X-Received: by 2002:a05:620a:4142:b0:949:72f0:cc12 with SMTP id af79cd13be357-9504eb60e0amr580403285a.64.1797617389654;
+        Fri, 18 Dec 2026 10:09:49 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e0e13d19bsm588059485a.38.2026.12.18.10.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:09:49 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	Matthew Wilcox <willy@infradead.org>
+Cc: linux-nilfs@vger.kernel.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/6] fs: fix 32-bit truncation of directory page offsets and count
+Date: Fri, 18 Dec 2026 21:09:40 +0300
+Message-ID: <20261218180946.77-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,94 +101,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 19:09:43 +0100
-Message-Id: <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
-Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
- driver attachment
-Cc: "Leon Romanovsky" <leon@kernel.org>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- "Johan Hovold" <johan@kernel.org>, "Greg Kroah-Hartman" <gregkh@suse.de>,
- <driver-core@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
- <dmitry.torokhov@gmail.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261217-driver-attach-legacy-v1-0-64c90fd93600@nvidia.com>
- <20261217-driver-attach-legacy-v1-2-64c90fd93600@nvidia.com>
- <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org> <20261217185243.GD32164@unreal>
- <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org> <20261218072916.GH32164@unreal>
- <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
- <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
-In-Reply-To: <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 18, 2026 at 3:15 PM CET, Andrew Lunn wrote:
->> Sure, but AFAICT this only tells us that no driver is bound at the point=
- where
->> we check !d->driver in phy_attach_direct().
->>=20
->> Andrew mentions that the respective driver might be missing from the ini=
-tramfs.
->> He also describes a use case where the driver becomes available and is l=
-oaded
->> later.
->
-> I'm not sure how devices actually do that. I _guess_ for some, it is
-> as simple as down/up on the interface, so the PHY is disconnected and
-> then reconnected. On reconnect, it maybe will connect to the newly
-> loaded driver?
->
-> But what i'm more worried about is cases where:
->
-> 1) genphy should be used, because there is no specific driver
->
-> 2) genphy should not be used, because there is a specific driver which
->    is loaded.
->
-> This second is maybe racy,
+dir_pages() casts inode->i_size + PAGE_SIZE - 1 to unsigned long before
+shifting, so on 32-bit kernels a directory larger than 4 GiB -
+PAGE_SIZE reports a wrong page count.  UFS2 and nilfs2 support 64-bit
+directory sizes and s_maxbytes above 4 GiB; ext2 directories can reach
+the top of the 32-bit range, and qnx6 stores 64-bit directory sizes on
+disk.  Directory loops then terminate early or compute wrong page-local
+state.
 
-Yeah, I think there are preexisting races around the access of d->driver in
-phy_attach_direct() that can cause NULL pointer dereferences.
+The helper patches fix the 32-bit page-index-to-byte arithmetic in
+ufs_last_byte(), ufs_readdir(), nilfs_last_byte(), nilfs_check_folio(),
+ext2_last_byte(), ext2_readdir() and qnx6 last_entry()/qnx6_readdir()
+before dir_pages() starts returning the real page count.  Ext2 cannot
+persist directories at or above 4 GiB because its on-disk i_size is
+32-bit, so one patch also rejects directory growth that would overflow
+that field; this also fixes the pre-existing 64-bit wrap.  The ext2
+helper patch aligns its page-offset arithmetic with the other
+filesystems before the growth limit is enforced.  The final patch fixes
+dir_pages() itself.  Keep the six patches together for stable backports
+so that the final patch never exposes those shifts.
 
-> So what i was hoping is that the core parts could be merge, and then
-> the networking change submitted using the normal networking
-> process. That will get the netdev LLM review bot involved, which is
-> better than the generic bot, and it will trigger all our CI stuff,
-> getting the patches run on a number of systems. We can then see if
-> there are any regressions. That is a good start. I can also try to
-> find systems where we have had issues in the past, and see if i can
-> get some additional testing done.
+At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
+in unsigned long.  The series applies cleanly on the stated base and
+passes checkpatch --strict.  The modified files were built as i386
+objects, and dir_pages() was runtime-tested around the 32-bit boundary on
+an i386 kernel.  The old expression is correct at 0xfffff000 and starts
+returning wrong values at 0xfffff001 (just below 4 GiB): it returns 0 at
+the tested sizes 0xfffff400 through 0x100000000 where the fixed helper
+returns 1048576, returns 1 instead of 1048577 at 0x100000fff, and at
+MAX_LFS_FILESIZE returns 1048575 instead of 4294967295.  No runtime
+filesystem tests were run; the filesystem impact described above follows
+from code inspection.
 
-What does it take for your tooling to properly work? Is it enough if a patc=
-h
-series applies to your tree?
+Nikolai Dokutovich (6):
+  ufs: fix 32-bit truncation of directory page offsets
+  nilfs2: fix 32-bit truncation of directory page offset
+  ext2: fix 32-bit directory page offset arithmetic
+  ext2: reject directory growth beyond 32-bit size limit
+  qnx6: fix 32-bit directory page offset arithmetic
+  fs: fix 32-bit truncation of directory page count
 
-If so, I think we could split out a prerequisite series that has only the
-relevant driver-core and phy changes and subsequently merge it with an immu=
-table
-branch?
+ fs/ext2/dir.c           | 12 +++++++++---
+ fs/nilfs2/dir.c         | 10 +++++-----
+ fs/qnx6/dir.c           |  9 ++++++---
+ fs/ufs/dir.c            |  4 ++--
+ include/linux/pagemap.h |  4 ++--
+ 5 files changed, 24 insertions(+), 15 deletions(-)
 
-> We also might want to think ahead for when there are regressions
-> reported. What choices do we have?
 
-In the worst case, I think we could temporarily revert to today's
-implementation, although this would require a driver-core workaround to all=
-ow
-genphy to bypass device_trust_prepare().
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+--
+2.43.0
 
->> That said, I'm perfectly fine to add this temporarily if people agree th=
-at we
->> look into cleaning this up subsequently.
->
-> What does cleaning this up actually mean?
-
-I'd drop device_driver_attach_unrestricted() and probably go with something
-along the lines of Leon's original patch in [1]. I could also imagine a
-device_driver_attach_locked() helper, which would allow phylib to use
-device_trylock() before checking whether a driver is already bound and hold=
- the
-device lock throughout the fallback attachment.
-
-[1] https://lore.kernel.org/driver-core/20261105-device-trust-core-v1-3-1e5=
-36825b4eb@nvidia.com/
