@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628316;
-	b=aQlBcNFGKWtz+l5dYE8TscY29VSFnlAZzLsPIuvjte7mgfwIisOP6bTP8LqSpwrQpAPX
-	 TCeZKuQSDPwoAMbJR8+Ne2l4NoQmpQZd/7p/H7Kybgd+ebqAOdgt0l2+HPqP2dMdGZmOV
-	 CpA5qwsRjJbLJW9h6R25eT+eJsTas0o8ui1x/FMCDqaLj70OPo3E33f2+fjiEgoZ26k4Y
-	 vL1AuP+QZ4MO/GSvyaWHuP7ntW27KXzzThpib4spFXt6ZDWZpcHZ3abx0cZXObKWNjDBo
-	 lamjbJGcYTOEUbuOv5+/Ezt4eYjWi+BoW9T8zdix76zYhQ8jAjEHzzDOTiPCLWMWsYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628316;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797628440;
+	b=PWbE1zGOKU9xOeI59LkHUZxHaHAQ6KhUqa6JGV5sDoD7/x7EBekskOs7kCl7Wr6aYNZp
+	 Jkt5qvui7nK9Ftv0Xcn6bWUU6ceeSgh5+W0VfeViEKtY7bDBtnVZ18UC6lJcZ7FELS70Y
+	 YzzODPVTmHwDS+DM6HRTx0Segcmfsxz3mhZm80fEbPcMYj57qbKl3HO8zdhu4r0UQ9v+K
+	 fp2A2QZkXEZh4B40MVUXtdLnGgPxV9lLMfI3AT0Bfdou2JtXjkNG2TiVCSxJuE6e/9jbs
+	 u0fpkrzgFuIEFnmSa1YRogfbSvT/qpcepeT4Jwwy08+i4Y4YmOtVm28yiNmWIfraVAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628440;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nlm/9LppKXi104OddjyseKtybFod5Uad7bKLV/Ta62k=;
-	b=f1DCFu/ispdkq6v5ze1R39NFX8Pl/vrpx3C+r7IL17UWq2jJFAO8Elw3dz7WzbspQZdE
-	 ygUy1VCPQKoys6okFdXj+LGKR+X5P617mkbj0TfZh2pvi0bzhh5jC0OBzimwy4VxRwGBH
-	 UruQUWLtElTIEgkAbmL1WFiX7+nzGA07Pi8DaMvvhagxm46TKX9oWVAW71XRDL53o+Z9W
-	 XQZR3ZjhuVl0CwJmuzsLdoKUrEBsBseNryMd0yXfNs3koMZXxE+rE/bdZmhoupAJTOIby
-	 mKSGNOfJiAlb+/AfJQ2P9FYor0R2bGLXAc/BOAO7xKLE6Pf7AXfCO1+iUiWFwDVJU3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tfrKuR+S;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=;
+	b=e5d5pTka/vQIjxvj+nwIc8W5mOd8PDKVzwFoegLY4u2sk4iBJwnk5B9qr4EHXizuDC9e
+	 HtNYIxC3WXuJv5NK1xk/2aTys5UXNYkZJi21I5ZvRzll8mMDJZgqRsi6l+o1C9k/7C20F
+	 xc4Z7T4qUDcOK/VdjyeLYX8dO3ODMv5NuZ+1fq59ZiqVYDl9qKGNmd9dO9b75rptnt9Qf
+	 RfiM1hmEq9PcbXVpX8mUeOi+MHRVM0b4GjTN+3vhIg5y4djPrdVfKnKIH67CphkLb3ovv
+	 4GVOhkT7/KBnV6ujKZR7s8P2Lnn+goq/UgRxd484SKsQXs6bF5TuBRZ6/xBv5Z89h5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=FqGOKqOU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.14
+Received: from sender-op-o14.zoho.eu (sender-op-o14.zoho.eu [136.143.169.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E69606A6A1
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E69606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8746F606A33B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8746F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=tfrKuR+S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797628313;
-	bh=nlm/9LppKXi104OddjyseKtybFod5Uad7bKLV/Ta62k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=tfrKuR+SwTNxsMgcMx37K82XI81GgFLUlyZvr3TbMBX1tR7DdcHV2fBgRRnlCt7et
-	 0cmm6/EFQ1LeFBvIpCS+CbxhZ9in584cz/nZZxnEX13kEcQhLZ/Hi+GZeHBFBMlPFO
-	 HtkNrEEdnfqg1Yeb3y+Mz0S3rqoj5ROsx1SM86fOyCYYZNCueNd6A/cn+12DujwBwR
-	 012ezFCgg/jG15ZA8hBAby2ekCDCv9xgUjFsjraGjcioECvOCYvfPzPHdhalosFwVu
-	 gkJzbe9FqlUl89xR3YUUbMn2E6VItCGg48Q8CfWqWkPI9j/iZsfEJnOcKmJGnMrh6Y
-	 f7JtTkaA0ZlHQ==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF4P0pzhTB;
-	Fri, 18 Dec 2026 16:11:53 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 05/14] sched/deadline: Restore the owner's period at a deboost out of the class
-Date: Fri, 18 Dec 2026 16:11:42 -0500
-Message-ID: <3791cb92a910218087b8e2488b271332bb16e309.1797623146.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=FqGOKqOU
+ARC-Seal: i=1; a=rsa-sha256; t=1797628390; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=GgURm1gWCOY2G8HypAW4gMcl1eQ6831GAKUVfvNSRaVPGj78VhprctspAAP9n5IYQ2J7MJMgXWoPNxQ1X9sW86kFnO+7dZp3qa1sks03H6ONdmiUWa84FAigZvGOau7q/4f0lRT2zx8R8ZJy7pX2cA20/1j17LCwQH9QilY0GIs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797628390; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=; 
+	b=EEVdG13n2PhfliGGozb6LD7GrHej7iu2ma/ae0lZiKBqhQfPctNVouPYXiXwrFIRFeQh5jScoXMk9CbCunGNRd1tEx0Tu/OOR40cyYRgcC7w09S+TyXGLsZxz2SQoUldl1EtkEKl1oSp3iLM089elvWNsKt9N7jZG3mVqP7rqj4=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=FqGOKqOUmFbyodER3I+epiXgotuoCxaHwQ5oNWAWZwJqEfQN/enByL3fA9FDzpo9bln5c+HPnZlV74oqxgW9FJdkdOdQSBYV63hW8dqKnPvwN272Js4QznhjSeE6Jg6cII+XukzZwJ2oAzL/W+EQ5bbHPISSeDB9FfR3Bl+KM+Q=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797628388525575.237500801363;
+	Fri, 18 Dec 2026 22:13:08 +0100 (CET)
+Date: Fri, 18 Dec 2026 23:13:06 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Russell King <linux@armlinux.org.uk>, Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>, "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>, Chris Paterson <Chris.Paterson2@renesas.com>
+Subject: Re: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from phy_resume() to __phy_resume()
+Message-ID: <20261218-230435-re-607e91e0@iav.lv>
+In-Reply-To: <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+References: <20260412140032.122841-1-biju.das.jz@bp.renesas.com> <20260412140032.122841-6-biju.das.jz@bp.renesas.com> <b3521be0-c5da-45ef-b6bd-64e4a7b97966@lunn.ch> <TY3PR01MB113462DBCD0E25184E2B1630186252@TY3PR01MB11346.jpnprd01.prod.outlook.com> <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,124 +64,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE keeps its runtime and deadline, so
-that leaving the class and coming back gains nothing. Commit
-a649f237db18 ("sched,dl: Fix sched class hopping CBS hole") did this.
-The bandwidth of the task also stays in total_bw until its 0-lag time.
-At that time, inactive_task_timer() releases the bandwidth and clears
-the parameters of the task. It keeps the deadline and the start of the
-period.
+On Wed, Apr 15, 2026 at 10:00 +0000, Biju Das wrote:
+> This kind of cleanup/fixing will be in 7.2 cycle, right?
 
-Such a task can hold an rt_mutex. A deadline task that blocks on the
-lock before the task's 0-lag time boosts it back into the class. A deadline
-task that switches to SCHED_OTHER while boosted also stays in the
-class. Either way, the task still has deadline parameters of its own
-when the deboost takes it out of the class.
+Is a v4 planned? stmmac with an RTL8211F loses the PHY interrupt
+enable after hibernation for the same reason (ODROID-HC4); I can test
+a v4 there.
 
-A boosted task is not throttled. When it runs out of runtime,
-replenish_dl_entity() refills it from the donor's parameters. Its
-runtime and deadline are then the donor's. "sched/deadline: Restore
-the owner's period at a deboost in the class" saves the task's own
-values at this first refill. The boost is then "held" (dl_boost_held).
-At the deboost, dl_deboost() puts the values back.
-
-dl_deboost() only runs for a task that stays in the class. At a deboost
-out of the class, switched_from_dl() calls task_non_contending(). It
-computes the 0-lag time from the donor's runtime and deadline, with the
-task's own dl_runtime and dl_period. The bandwidth then stays in
-total_bw too long, or would leave it too early. Until it leaves,
-sched_setattr() refuses new deadline tasks that would fit, with EBUSY.
-
-Fix this in switched_from_dl(), as dl_deboost() does:
-- After a held boost, dl_end_held_boost() puts back the saved deadline
-  and runtime. If the task's own period has ended, it starts the next
-  one instead.
-- A task with no parameters at the first refill has nothing saved. If
-  it got parameters later in the boost, start a period of its own. Its
-  0-lag time is then now.
-- A task that slept while boosted, after a refill, armed its inactive
-  timer from the donor's values. Cancel that timer, and compute the
-  0-lag time again from the task's own values.
-
-The task can leave the class this way with its own runtime used up.
-If it comes back before its own deadline, a check in
-enqueue_dl_entity() throttles it until its next period. The deadline
-series added that check. This patch adds that case to its comment.
-
-The Sashiko AI review of "sched/deadline: Reset the deadline and the
-runtime with the parameters", in the first series of deadline fixes,
-found this bug.
-
-Two cases of deadline_bw_test, added later in this series, test it:
-- deboost_out_asleep_after_refill: the owner sleeps when the boost
-  ends, and its own period has ended. Without this patch, its bandwidth
-  was still in total_bw after the boost ended, in every run.
-- deboost_out_after_donor_refill: the owner runs when the boost ends.
-  Its bandwidth must still be in total_bw right after the unlock. It
-  passes without this patch too.
-
-Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
----
- kernel/sched/deadline.c | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 888f8c085279..3fe940badb25 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -3533,7 +3533,8 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
- 	 * Such a task can wake up just before its deadline, when
- 	 * update_dl_revised_wakeup() leaves it no runtime. It can also be
- 	 * woken or requeued after sched_setattr() left it no runtime, or
--	 * deboosted.
-+	 * deboosted. It can also come back to the class with no runtime
-+	 * left.
- 	 */
- 	if (!dl_server(dl_se) && !is_dl_boosted(dl_se) &&
- 	    !dl_entity_is_special(dl_se) && dl_se->dl_runtime &&
-@@ -5437,6 +5438,19 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
- 	 * it before task_non_contending(): a release there clears it too.
- 	 */
- 	bool boosted = !p->dl.dl_runtime;
-+	bool held = dl_end_held_boost(&p->dl, false);
-+	bool own_period = held || (p->dl.dl_runtime && p->dl.dl_donor_refill);
-+
-+	/*
-+	 * After a refill from the donor, the runtime and deadline are the
-+	 * donor's. task_non_contending() would mix them with the task's own
-+	 * dl_runtime and dl_period. So give the task values of its own first,
-+	 * as dl_deboost() does. After a held boost, dl_end_held_boost() above
-+	 * has put back the saved ones. A task with nothing saved starts a
-+	 * period of its own. Its 0-lag time is then now.
-+	 */
-+	if (own_period && !held)
-+		dl_start_own_period(&p->dl);
- 
- 	/*
- 	 * task_non_contending() can start the "inactive timer" (if the 0-lag
-@@ -5471,6 +5485,18 @@ static void switched_from_dl(struct rq *rq, struct task_struct *p)
- 		if (p->dl.dl_non_contending)
- 			sub_running_bw(&p->dl, &rq->dl);
- 		sub_rq_bw(&p->dl, &rq->dl);
-+		/*
-+		 * If the task blocked while boosted, its inactive timer can be
-+		 * armed from the donor's runtime and deadline. Cancel it, so
-+		 * that the code below computes the 0-lag time again from the
-+		 * values set above. If the timer handler is already running,
-+		 * it releases the bandwidth.
-+		 */
-+		if (own_period && p->dl.dl_non_contending &&
-+		    hrtimer_try_to_cancel(&p->dl.inactive_timer) == 1) {
-+			p->dl.dl_non_contending = 0;
-+			put_task_struct(p);
-+		}
- 		/*
- 		 * Without an armed timer, nothing releases total_bw. Do as for
- 		 * a queued task: arm the timer if the 0-lag time is ahead, or
--- 
-2.47.3
-
+Igor
