@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797561212;
-	b=LB+dKbAlfejSZuqoE8K+XGekJ6Bp35MaMaXqAkg4Rye/HMgF8j8LA9hjQpYB1kl9444G
-	 jLckt1SQFo1AlWAdOHaXQu9h+YXgJ//MOIUF8g7S4Gf/tJ+LCbwj0VlZEyeVww9H6Fw+u
-	 nr0F+mFr9JYgIl1d2PTUC0tBU9WUxW0b25auco91SHV4skr7K1X8KWW+k5eeG+/VuPgER
-	 a4c4UckEIwmItj8ufnARY0PfPXHSiWQRylewcVXvmbipdr9TzxJPyUSpD/CKIenPJLWW+
-	 4kact5j9NMQyDPFqBHOY8VQRtkfbLfQCJqo7i9pMxdThPJS+NoTD81tpz67oB7nO6HQ==
+	b=OvdqgR5sMjib+JzTzYtTewtVnm+B2O556s1AySYeXzwL7JA4yh0bhfOv1AxiBWCQbSuD
+	 57Sojm6seuE08gXA4nJ1X/HVmhYkaktMVcvq6dQuuDTkw66eB+deIbZMSXuqVVpF6kKFN
+	 UeXDjlv+CgMWJIMdGShZvCXHQf2noZMx0aL+pcJJnXTN9tONiPpvLUEDY6TJTx6iaS6qv
+	 fLuYKDm2SalRkrX0H4CNSWzyxplshTv1X5akJi0Z5fsVVC4Z36HYND/VobYYDVBZCUaJr
+	 vfBxUAMz4DoJHH59UgbCLtKWNHNhA4TUcNQ0jpjXI5XCENXOhXxTWEqC3JNNcSzO5BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797561212;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=F/cyjkMRRq+zove1wi57zH1YEotePjvRZU9HhTLGdlc=;
-	b=RwH+pBcvU5Zy2BJ8+7yyXojKprNaiGx3Mm1UruZjy6Xxw8w147IPwEItNNLm1G5UTUUh
-	 T9LLW429NoCENi2Blds3EkG7hFrzXId0ZxK5+C3/GWay5L42kfjwDNLP/m+iv6yJsmxYC
-	 4gjJBfgbL87A9dKt2Py+N6A+Oit9bjRxtiUTodrOcnYkbYf9khXzJIzS3LHY2uat2s5yr
-	 jd0zEaYp9mbYVZs8y9FcVTp1kYWJRbBFj2btO+3lr6wqQqizjr3+QcALn0D28In27dLrU
-	 mEAy6e1XrtktK6kJumh2pRlg2svTjTfJii0pAoby3woWynLN7+W1RrC6zHDKzeiqmGQ==
+	bh=xglUEaITw6zYvQzGHNz2dbkEoP8DT1TNdMg8moBGEhs=;
+	b=WS4jEki05ZF8hFZoUVZ5+fwTKniUS43tHusLkl731IZugHo8715ulrH8YuvInqkCefcU
+	 zt5INd8212dCQsYcAGqOYw+j+IjvPZgLCSCQBLSXUibmJtfX06oWtLplDWH8WZBxwJ+AL
+	 ikwaH8edL786uTF2Mt1vV9LVy2q3rjJqYUVqERQyzeLRYRFFpAYf2UyLoaopH5J6Y6vqa
+	 qt2izE8hiBcmTg0S0wJgo85zLfFRrFh+1ViYJQCryk19HYdeDx4g9evi2fHSoO+J1jhOx
+	 IBrUf5Vt47Pj/DtaoIR4ueqF1guE8oO/TqWaZhhPJNjSrgJbzow7s7TrCmxCJdUow7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i8Mfmlb0;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZsG3LnPV;
+	arc=none smtp.remote-ip=115.124.28.217
+Received: from out28-217.mail.aliyun.com (out28-217.mail.aliyun.com [115.124.28.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCEA606A32F;
-	Fri, 18 Dec 2026 02:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCEA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D80606A32D;
+	Fri, 18 Dec 2026 02:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7D80606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i8Mfmlb0
+	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZsG3LnPV
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797561203; h=;
+	t=1797561204; h=;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=i8Mfmlb0mVpVKN7sXEfHNHy/rpiRy0BDQEA8H7uuYTKJE12tdW/aQh0Gj/i/Btqe/gEp4oshsWG87CZKXGOCM+YviYNDk94I9TrwhirPWgUk7NLb5QTqgflop5Zrkg60kDPnbBm1fini8crd+9jagD/0UxvpL9QR/iSUxTQh274=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1046724|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0337708-0.0013463-0.964883;FP=17651284189670239348|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQgXkBi_1797561202;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQgXkBi_1797561202 cluster:ay29)
+	b=ZsG3LnPVraTT+7yM3xQ5XmzINbPjUkB4wF17+5863MlrZFvg5zKOao1S8enDSldYTi2SU6Nlql66hfW9T6bWnysd2XYbT5c+ycyIoaE6Mx2Ii+FUPkYbdGZncILWDPwpafagYEgMQqavYqAiPIKU1jcJglNXZWgY4D4Nyd8/M44=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08117847|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00249692-0.00016871-0.997334;FP=15485312242621165098|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQZBIiM_1797561203;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZBIiM_1797561203 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 10:33:22 +0800
+          Fri, 18 Dec 2026 10:33:24 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
 To: netdev-bot+sinfo@kernel.org
-Cc: Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: greth: keep the TX rollback inside the descriptor ring
-Date: Fri, 18 Dec 2026 10:33:22 +0800
-Message-ID: <179756120222.231150.5914807997963165260@xiaopeng.com>
-In-Reply-To: <179756091866.3303.11547664594152174813@kernel.org>
-References: <20261218022403.136060-1-guozh23@xiaopeng.com>
- <179756091866.3303.11547664594152174813@kernel.org>
+Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
+ what the loader reads
+Date: Fri, 18 Dec 2026 10:33:23 +0800
+Message-ID: <179756120334.231150.11971516985659583035@xiaopeng.com>
+In-Reply-To: <179756093569.3303.2232478466754215349@kernel.org>
+References: <20261218022405.136461-1-guozh23@xiaopeng.com>
+ <179756093569.3303.2232478466754215349@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +73,20 @@ Hi,
 Thanks for the reminder.  The two missing pieces of information:
 
  - How it was discovered: an internal static analysis scan of the
-   kernel tree flagged the rollback loop in greth_start_xmit_gbit(),
-   which was then confirmed by manual review against torvalds master
-   (db76e4b3b62c): the loop walks from tx_next towards curr_tx by
-   adding the loop counter to the ring index instead of masking it,
-   so a transmit that wraps around the 128 entry ring makes it walk
-   past the descriptor array.
+   kernel tree flagged that the firmware size checks do not account
+   for all bytes the loaders read, which was then confirmed by manual
+   review against torvalds master (db76e4b3b62c): the sequencer loader
+   reads 4 + 5 * codelen bytes after checking codelen + 4, and the main
+   loader reads datalen + 4 * numsects bytes after checking datalen
+   (with a 32 bit datalen that section sizes can wrap).
 
- - Hardware: the change has not been tested on real hardware; GRETH is
-   a SPARC (LEON) device and no such platform was available.  The
-   out-of-bounds access was reproduced with a userspace copy of the
-   rollback loop built with AddressSanitizer: with tx_next = 120 and
-   curr_tx = 5 the loop walks past the 128 entry descriptor array
-   (heap-buffer-overflow, READ of size 4, 4 bytes to the right of the
-   1024-byte region).  The same copy using NEXT_TX() is clean.
+ - Hardware: the change has not been tested on real hardware; no
+   slicoss adapter was available.  The loader logic was reproduced in
+   userspace with AddressSanitizer: a 64-byte sequencer image with
+   codelen = 60 (the loader reads 304 bytes) and a 68-byte main image
+   with one 56-byte section (the loader reads 72) are reported as
+   heap-buffer-overflow READ of size 4, 0 bytes to the right of the
+   64-byte region.  With the corrected checks both images are rejected.
 
 Thanks,
 Guo Zihao
