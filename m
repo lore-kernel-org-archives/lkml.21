@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563446;
-	b=tFNzNYT99YtAS/GHYyZ1+1+gN//ytpklixIbgUnErV/glHXgHsl0v0tfyOZAnucnknnV
-	 hTpol6vxb9o5Wnn09yKn/Ta61YzEPzOHFq7QglGedRw22rbwP73XZC272w8UIbLDbx/o5
-	 J49gmmHK3RqoW/CF7Pp5ZVd96KdiSv3Zjj3H2MmCQCvvRPJSen4IqinpwTkgDqRyBRska
-	 qWtKMl/2rs0PTO9x9RyZMaRNZKAZs5qtWGLZESUyEXjaDa6pIcUTrfm4SwRmNpv13hLPk
-	 N6sZjOyVXh9ENJnRb2lbm9DI7vtoJ9yhSkLCOCAzamXiRf8wEw2wCMotrl2NNnbIiZg==
+	t=1797563444;
+	b=W2KVEwZ0x3ase4/GFwkhBHAu3MtEuTkpbXtA7GkK5Fy8NuHM30YnIeB+Lh6e2NATCNm7
+	 K9ZNFW7So1CbiQt1tx2KtFBdFWotBfJTWVuixzMy1GJ/IJSsGntQiHyci4OeUMKSHO5dp
+	 gXaSkEfv0swLrhKzqI/2NX/3CgTztOVRWz0EZLOfS8kn+mEfRZmujkt0YfppA6k4rQPDA
+	 nxIDHyWhNy6wq0vg0ej7WlmOmZRONd7EvSnvLG+Mk1u/Xqw54c+Dci7hGpVBmtWiMz2/L
+	 z2dlG5O2a4B3UWja96vssXuTKvAG3EXjxFQuiIDpOe/VdYttH28cf94GPHog34RRJ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563444;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f6IeM982+2D55Sm1p8TFLiCkM8n9toi7E0JRlpXlM78=;
-	b=1etahrKk1Z/oAEWa9cTgIWJsMSbKeSwSfB0og1EutHeMNn4XH22WaGcWY1w9dMOGlnpu
-	 Rbz2VHNQSmqz5Gir+U2iAUzKsSNgcZpK5r+PfkF3WQhg8541rkt2zViy3NgeCXqVzE3RE
-	 sDLMZhHnpLD+e5MbGOh61aY/4auFeeqa9xGFUTldz8JhojVh4kT77ZXSHwGuHflfXGvuv
-	 8xjL9WoNDK49QrwU1ZRTmOqi88/yKepd6kv2F6cLLMzAqyHUpOEB8rFmyco+oVsqFRowV
-	 oo8huZckDBLfU8xnQgFACtHelwspo/qjS2mfJTHHlDBOWcsj6imyz245SgCyUvXrrqA==
+	bh=3uzSZK4fGs3ICd1X4WZzCXw1ePRZ8nbchconz9485Fw=;
+	b=E/1GmCV9pjRtzEygtwls6T4zJoKDxsEd3iw7PbMMesX8yPSep6JSlpiO9NB/qA2fJ++O
+	 ySGOvYf/1+RzKI7iQhhRzTHr0y6OF2ZpDMPaL02xA5Vfp3AHg84ubXI1ROkibjuzO6hVd
+	 nzc76RY+8+X5U57Gxnm5jtaXVKoZl3GllZ3jtLxLC+Rpe5ckbowi0s07DKMi7osGGnYI4
+	 v+jkg7vybjKyL3Ss+oDam9VwtaThh/pJvRI0gbU07q/t+efJXqcHLo+mA2rTrDe5ap3VV
+	 JoUhZxMOdP6DvcS5IywNkkPb4op2jESUixVFEYXn5nnudj4m05hCEH8mJYvHFl+Qotg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="c/MoCriE";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LSvCJZUr;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2840760A2633;
-	Fri, 18 Dec 2026 03:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2840760A2633
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2887606A32F;
+	Fri, 18 Dec 2026 03:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2887606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c/MoCriE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LSvCJZUr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797563446; x=1829099446;
+  t=1797563444; x=1829099444;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=f6IeM982+2D55Sm1p8TFLiCkM8n9toi7E0JRlpXlM78=;
-  b=c/MoCriEbbCnsLpsr/iTuxovieNAGFgAEc39Emw9LQokPqyjCjM2azEI
-   NR6v9YLxrubzGJB+hvqQfwE96w0F0fS7SvgaOy6oJuAqROsg7qg0Zf6Tm
-   Ee1isJ466DcQwN2Ab6I3va4R7KMS9X1l9Hgc+w7+Fed5rHsh0PozkjkEX
-   tTXWiFbodoxnaMri9sS5xONSZr8nJPISCc6hLTcC1W7iXijMYLZ3Fcml/
-   CCFoBW0PzPj1CYbMINci0AWib9Z7VnpCSMvEJR+9KrASiLM1Ro8o5NnIV
-   jmpBo+1Z/CnfjxV4UHmuK/+sQJezgzrqmE4u92KTckn24k1YD3n9tfv7B
+  bh=3uzSZK4fGs3ICd1X4WZzCXw1ePRZ8nbchconz9485Fw=;
+  b=LSvCJZUrNnKgBJdjgo8gizdWOe6Frl99kzYsFOjmeI3X2/nTKwmjCnQT
+   TEhtfa3ly+/CPWE8w/gHL7uyjkDn6BKPhiE20cyoEBoSGY7SrZuUaxbLk
+   LwrUYaL0+17LiPLU8hI+M3FUJLcBS60ErYSCzG6g7TCQcmT2j3Kr754hI
+   hjfW1pisADhcl9TUAKNV1Hz0+CKjJyU4z+tNTP33tqwq/IoAW4AIoAtD5
+   7p6tpKhMRv5xSOd8N2aNWXY8eWPhihHpPYSGoC9TDbEynmTkq1kHKY8ZI
+   ywsAQ2G0QUdNgJERuWKG/HiblSm1tQ6W3E68ZGWBVtg4lqZloh9CyrwyP
    A==;
-X-CSE-ConnectionGUID: Q8NxV5WJSSOgy5FJ7bwZ4g==
-X-CSE-MsgGUID: 3wU0BiLgRvqqdclrHm4YSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845518"
+X-CSE-ConnectionGUID: cKDPFyD0SJyR2nYIeG4O3w==
+X-CSE-MsgGUID: s65fleDHS4u0OxbpXBJ39g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845441"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6845518"
+   d="scan'208";a="6845441"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:39 -0800
-X-CSE-ConnectionGUID: sI8FAbbZT1Sz9l/pyhEUvQ==
-X-CSE-MsgGUID: LGaWRDP4TJGVb0PQdg46nQ==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:34 -0800
+X-CSE-ConnectionGUID: wyFvReEGTHmXFqnZIThiNA==
+X-CSE-MsgGUID: BAeY9iG7S4S8i85GYR5eag==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18627821"
+   d="scan'208";a="18627763"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:38 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:33 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 18/23] perf/x86/intel/uncore: Fix pmu_alloc_topology() cleanup
-Date: Thu, 17 Dec 2026 19:58:34 -0700
-Message-ID: <20261218025839.6536-19-zide.chen@intel.com>
+Subject: [PATCH 03/23] perf/x86/intel/uncore: Avoid signed shifts into bit 31
+Date: Thu, 17 Dec 2026 19:58:19 -0700
+Message-ID: <20261218025839.6536-4-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261218025839.6536-1-zide.chen@intel.com>
 References: <20261218025839.6536-1-zide.chen@intel.com>
@@ -93,33 +93,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In pmu_alloc_topology(), an allocation failure of topology[die] jumps to
-the cleanup label with topology[die] still NULL, causing an immediate
-NULL pointer dereference when unwinding topology[die][idx].
+SNBEP_PCU_MSR_PMON_CTL_OCC_EDGE_DET, SKX_PMON_CTL_TRESH_MASK,
+IVBEP_U_PMON_GLOBAL_FRZ_ALL, and NHMEX_U_PMON_GLOBAL_FRZ_ALL shift a
+signed 1 or 0xff into bit 31, which is undefined behavior in signed
+arithmetic. Use unsigned constants (1U / 0xffU) so the shifts stay
+in unsigned arithmetic.
 
-Check topology[die] is non-NULL before freeing its entries to fix this
-theoretical bug.
+The 16-bit mask in nhmex_mbox_hw_config() has the same problem: it
+shifts a signed 0xffff into the sign bit when reg_idx is 1. Use
+0xffffU there as well.
 
-Fixes: 4d13be8ab5d4 ("perf/x86/intel/uncore: Generalize IIO topology support")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
- arch/x86/events/intel/uncore_snbep.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/x86/events/intel/uncore_nhmex.c | 4 ++--
+ arch/x86/events/intel/uncore_snbep.c | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
+diff --git a/arch/x86/events/intel/uncore_nhmex.c b/arch/x86/events/intel/uncore_nhmex.c
+index 7a6855281102..4c9578020c1e 100644
+--- a/arch/x86/events/intel/uncore_nhmex.c
++++ b/arch/x86/events/intel/uncore_nhmex.c
+@@ -28,7 +28,7 @@
+ #define NHMEX_U_PMON_GLOBAL_PMI_CORE_SEL	0x0000001e
+ #define NHMEX_U_PMON_GLOBAL_EN_ALL		(1 << 28)
+ #define NHMEX_U_PMON_GLOBAL_RST_ALL		(1 << 29)
+-#define NHMEX_U_PMON_GLOBAL_FRZ_ALL		(1 << 31)
++#define NHMEX_U_PMON_GLOBAL_FRZ_ALL		(1U << 31)
+ 
+ #define NHMEX_U_PMON_RAW_EVENT_MASK		\
+ 		(NHMEX_PMON_CTL_EV_SEL_MASK |	\
+@@ -795,7 +795,7 @@ static int nhmex_mbox_hw_config(struct intel_uncore_box *box, struct perf_event
+ 			return -EINVAL;
+ 
+ 		reg1->idx &= ~(0xff << (reg_idx * 8));
+-		reg1->reg &= ~(0xffff << (reg_idx * 16));
++		reg1->reg &= ~(0xffffU << (reg_idx * 16));
+ 		reg1->idx |= nhmex_mbox_extra_reg_idx(er) << (reg_idx * 8);
+ 		reg1->reg |= msr << (reg_idx * 16);
+ 		reg1->config = event->attr.config1;
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index bd63d4071c84..ce34cc8e5c7a 100644
+index 4d6f92a196ad..cd2676bb76ed 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -3771,6 +3771,9 @@ static int pmu_alloc_topology(struct intel_uncore_type *type, int topology_type)
- 	return 0;
- clear:
- 	for (; die >= 0; die--) {
-+		if (!topology[die])
-+			continue;
-+
- 		for (idx = 0; idx < type->num_boxes; idx++)
- 			kfree(topology[die][idx].untyped);
- 		kfree(topology[die]);
+@@ -49,7 +49,7 @@
+ #define SNBEP_PCU_MSR_PMON_CTL_OCC_SEL_MASK	0x0000c000
+ #define SNBEP_PCU_MSR_PMON_CTL_TRESH_MASK	0x1f000000
+ #define SNBEP_PCU_MSR_PMON_CTL_OCC_INVERT	(1 << 30)
+-#define SNBEP_PCU_MSR_PMON_CTL_OCC_EDGE_DET	(1 << 31)
++#define SNBEP_PCU_MSR_PMON_CTL_OCC_EDGE_DET	(1U << 31)
+ #define SNBEP_PCU_MSR_PMON_RAW_EVENT_MASK	\
+ 				(SNBEP_PMON_CTL_EV_SEL_MASK | \
+ 				 SNBEP_PCU_MSR_PMON_CTL_OCC_SEL_MASK | \
+@@ -126,7 +126,7 @@
+ 					 SNBEP_PMON_CTL_TRESH_MASK)
+ /* IVBEP Ubox */
+ #define IVBEP_U_MSR_PMON_GLOBAL_CTL		0xc00
+-#define IVBEP_U_PMON_GLOBAL_FRZ_ALL		(1 << 31)
++#define IVBEP_U_PMON_GLOBAL_FRZ_ALL		(1U << 31)
+ #define IVBEP_U_PMON_GLOBAL_UNFRZ_ALL		(1 << 29)
+ 
+ #define IVBEP_U_MSR_PMON_RAW_EVENT_MASK	\
+@@ -321,7 +321,7 @@
+ #define SKX_IIO0_MSR_PMON_BOX_CTL	0xa40
+ #define SKX_IIO_MSR_OFFSET		0x20
+ 
+-#define SKX_PMON_CTL_TRESH_MASK		(0xff << 24)
++#define SKX_PMON_CTL_TRESH_MASK		(0xffU << 24)
+ #define SKX_PMON_CTL_TRESH_MASK_EXT	(0xf)
+ #define SKX_PMON_CTL_CH_MASK		(0xff << 4)
+ #define SKX_PMON_CTL_FC_MASK		(0x7 << 12)
 -- 
 2.56.1
 
