@@ -1,44 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797589382;
-	b=MD/nITYqQKOkhKxhByyHQO6nmjk/4Jz7EUSq0nTf2qnJzlm+1dao65VJ0yVcLkKWYDJl
-	 ndDBiZpxQj4tyN0V9EipVoY+8LhAOjyVHw87Ot2wYESpomwWPprU7I2ca9vMpwsOD/q/M
-	 f7xn6N/bW5yBoSIBs74Ozt3XERtWPHXM7fOG8bawKYhxskSBwbH4mc7iMDE1u+t0A13aQ
-	 5L52+OiHj0iDEDBdxX+tL3HJcVLmtDlKxwZ8epS2XJjU72KUiZ0otnfAqL2LGG2e27yPu
-	 p77a/zbH9y4voXDIKLgn8hG+TVzforuheoD8ArIFtiG+ZEz2Tos35nSoGYLdp9clhaw==
+	b=CV/YRnKss7Sx5n6bjFcmRF+rXH8cSsqGV4QAfiRMm1nYO13ga/u7sf6w1W58U0na0xpE
+	 9b9/J7biGd21dgNud/G46AJfppZBKQJG6Mh82mzZl0jEOVXdpzpwbiUdJ7AXYj1tafppe
+	 V+ybW87cEmwPvhnItqk0uSbcJDC91CfUQiH23OQ5SnsqkDiO4nhRY5lKd1POSxrLOG2ul
+	 cEv5Y9JjjaOiMpLkStTjaJAMju/ereAwhRABlkY/FlLqIyFZ8/mg0+xF19RnjiL/k946u
+	 63+RR+pE8tLVuEFhH/kRpR6X7Z/gj/o7FY68svwvZLDVOEIaQhI0f7MdnapRfffIC3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589382;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=4sgIoULREDVXi2c8m0urAa+UMQ7ke3UK5xQJQigZ3hY=;
-	b=3zfpPWRs7rbU0RxhnxM7kCkWu8r4F1Tpv/AnGwJnomndvTWAHj1okm5mRJYYul3HSfSG
-	 pBiOl94SCZHu7UQhclZt7kx0pY99Z7VBY4OQRmzidALJKrUjeKjo2BHM2Z3Z6y1uj3xbV
-	 PhC51QCSZky3nmlTCInPMRjnjk+qaiY+2jRwsHdFPg1b9JShEzQhrWL0YYvEIxq8m2lau
-	 inLHO5hdZQ6znLJkA5mQw7LaDkLKk7kZRz+l7f3uyki3ztJbYWu6nvRgnkWotvXQIpyRe
-	 9Y9/f2cyHxqkv7UXOh12GfVgxdjWS58mcCovoGDMKs00zk6vl1036JdfyBE+3xGeP7w==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ku2cu5k0O2sMvJYuT5nl2FubI3ybu1TCJgCkd/STmVo=;
+	b=QHsXxtGZSPZP7VCxu0d1TH6jQL1z0NWaozv07OIuh1ZwrNjEWAEixg12otf+u3kue7Hn
+	 LcRuAL7ZLzWk16ooKF0aXo9YFtTrtU6NuTMsN0jMuLe/gseTzIT/PfcsjwugdMMrOqANR
+	 FQmJ3vQk2LL2XukYPGctqvM9ibR1n0MAMs2gwTM1DFE5c5RXW95/P9EnQ6LHJNh3+7zMf
+	 Kz9rmrWvlDo3guCNt74zJ2U4IeT5GhhG7/t8hsrDHXPNKiMIsUzkMIiiaj+NDd/lMXvDN
+	 SVy5z6JQAeMlipaBi3AEtxGjm8SKsNC5cMsFTfJn21mmcJkvAYnA/X2bO8JyU8uF8Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="QlTGzB/j";
-	arc=none smtp.remote-ip=160.236.53.126
-Received: from mail-m16023653126.xmail.ntesmail.com (mail-m16023653126.xmail.ntesmail.com [160.236.53.126])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OeXkkfjx;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D8D606A690;
-	Fri, 18 Dec 2026 10:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D8D606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773D260A381E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:23:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 773D260A381E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QlTGzB/j
-Received: from [172.16.12.90] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7170d08b6;
-	Fri, 18 Dec 2026 18:22:48 +0800 (GMT+08:00)
-Message-ID: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
-Date: Fri, 18 Dec 2026 18:22:47 +0800
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OeXkkfjx
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c92a83cbb1so2640548a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:23:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797589381; x=1798194181; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ku2cu5k0O2sMvJYuT5nl2FubI3ybu1TCJgCkd/STmVo=;
+        b=OeXkkfjx7xzwfZqkbPtqFSk4A6zOPo0TsleHkJRuIlctVCFcbMFvsHiy6MLyfP88xp
+         9W0lUCnxbmuL39YNObs0PQeJgYkvi9/OM5rgWYIfJD1zd6nPGI+GO2eMEKMVBn8LJZeb
+         oKRI1T4B9Dbpn2YdPePPueT3xv1hn2vpoVlR4W9A66aXDf6a120Y6M/4goIcE06Ol5gl
+         UusutlMSCCrnxcfNVliMSLc7rQub2HbCLZmxyZg1forHkNiqdj9CJ17gxVgCfX5T0Duy
+         FStn4wi2Llo+H4tayi2abXz+0SZlOcrY1csIzB3E4dcl5/lgXP3r5Anfvv1V0BJ7LF8P
+         a7hQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589381; x=1798194181;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ku2cu5k0O2sMvJYuT5nl2FubI3ybu1TCJgCkd/STmVo=;
+        b=HptEsZ8T3n/O9eE6uIK2kd+WXK8zgdEZupu/LGdXEZ2WdLQw4DPWezqzmMxYK6seyf
+         1I09GUmUjV+6xJxZkZ1kA2LgyCVxc8vunTHxRFqJzZHJ69IhzQ5jalWPAib9kT4IF2jK
+         NVx4j/2UFy0tlV9KeQVTKKl65K1MRAiwdMrXZmS2LGzZQj7oognOhRtPqhNtU9eEVkMX
+         N7nWLTU7IIgy3WJr2J2PDI+hFoqHXPElCpRcF3mK0zJhI8pfEVTLAhld1pOXZidaRGau
+         09OiCKBjXfPL4L8DyXpecgQ56wIlxMhmfq9XSYry4I3O2hfFwWQYXAhsgNJj25jIieW3
+         g+eg==
+X-Forwarded-Encrypted: i=1; AL+hErGQZHTuSRsOU1xVqATj2xR30EylRTmUxun8sMsKzs5PxKbvWgEQ25jo4HLIPQqrs7XQ8QFYyT3RJb0GwT0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2Oq5UgPjWeJ6PL8vhxFuLHbanUfVlizpJD93ZIjiloUm9DZbX
+	H1mMZhw6tHm0Ci3P5UiDNbpqR7x9vBrlrxBRZxrj4dzTxoxd6//tBY7ZwL4w9N7G1Q==
+X-Gm-Gg: AZFdTZef7cuhdpOWnwjC9dm2VUc8lpYLItTLchm98KWc4v4t/zWJUMNvHupm02Ov6vZ
+	PgNNFURVTe6TwZxX2jihMRj/YTJTrjw6i+7zYBCa75vFHRQ/VxcEQKm3eE4/UNJ2tVeDkgq5uvJ
+	YsJB40EApCUEyaiwcrRGsghIutWiNkhqe3srmFEv3qU7ThxGiOrTFKi54JAE+fTpVqHzDj9vzlI
+	u2mTw1AvuVE7VfgyQKh/ucRefJZBBcPCDO8HZ2X4myPjwLVm/N/wtHoeP/9jJG9ulpTyR8pkyTB
+	PUGrI2T9FqaFNH2xnxMHNbseCu5cMQkQzgKhB3zeWXhCh/y1pdgSUX9A65FjhcqR5FfNG4aeU4B
+	hRfXkIkYP8WP29kzVO7OOIXx4Cq3GXdZdvqvwYowOL6GDIG54FVW/l320DserwI/xoZq6jWcdx0
+	8qZnGnHRmCfYZ5ROyhEoV5wyc/RPCwPMI1T86wCpYILSEyHoaekR6A6rF1POZyO96Yh1gSzBmQm
+	SInr87v0pwBmYQt2Id4lad6MpLVpZJfKWFclDWOJ0OtTK3hNEYvVwqM+148FEGlj/wbmAUPProQ
+	LShXGz4a2UgoBJlOFMxrBt0b1CNUszfu9erdx1PMDJb35KZH6gd5H2h8DvV1RDLV/AL0tJu5cpl
+	9CJO97of9F23aKjj01JdVBShd+DSnzbc2AkPHeX1kXZW6krJ9v8WEKdrpt8mJnIyi51vMKMkeg1
+	dH7zNQoavNGv7Itj36FRtJFxaYwOsv/BSS1Pl18JFrvHlmoyn7F0eQqwH4ZEaDNKgbYjuBV/z34
+	RJoZJ0WnyV3EVdwxgw0nZo7JOS3HK7SArMZn39vOFkDjJM+trNwSga9d/arYdIUh0c7Mk50MqW3
+	7cxiw4/weAfkK+zxoPPsKVtVIVvgIM4cIeg=
+X-Received: by 2002:a05:6402:42d2:b0:6ba:857e:ae8b with SMTP id 4fb4d7f45d1cf-6ccb0fd749emr923130a12.44.1797589380636;
+        Fri, 18 Dec 2026 02:23:00 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb28ec5868sm1587666a12.11.2026.12.18.02.22.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:22:59 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pawel Dembicki <paweldembicki@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v4 1/2] net: dsa: tag_8021q: undo a partial VLAN add on the ports of a switch
+Date: Fri, 18 Dec 2026 11:22:57 +0100
+Message-ID: <20261218102258.3270851-2-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218102258.3270851-1-julius@bairaktaris.de>
+References: <20261218102258.3270851-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,164 +110,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-To: Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
- <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
- <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa288acfde903a7kunm34b7a770ffe9c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkxOS1YdTkkaSEpMGk
-	wdTR5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=QlTGzB/jsFTWT1IZ3NPuHRJBWhPn5p6AYlvnFqoRRWaqozHMCYTyE+Ge7mzP8bu1YuO7lesiVJqnQ0W9m2W8abNbIbP/fr+RLKt3ojN7ChkiRzlw048EPIbEF5MtvrfSeIqcYs2jQAkjQ43zU47yfrOLgRSU4YBKCWJz/QgGHrg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=4sgIoULREDVXi2c8m0urAa+UMQ7ke3UK5xQJQigZ3hY=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
 
-Hi Jonas, Midgy,
+dsa_switch_tag_8021q_vlan_add() walks the ports of a switch, adds the
+VLAN to the target user port and to every CPU and DSA port, and returns
+on the first error without undoing the ports already done. The caller
+treats the notification as failed and does not delete the VLAN, so a
+user port can keep a tag_8021q VLAN as its PVID without its CPU and DSA
+port entries, and an earlier CPU or DSA port keeps an entry and a
+reference nobody drops.
 
-On 12/18/2026 6:00 PM, Jonas Karlman wrote:
-> Hi again,
-> 
-> On 12/18/2026 10:26 AM, Jonas Karlman wrote:
->> Hi Midgy,
->>
->> On 12/17/2026 1:17 AM, Midgy BALON wrote:
->>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
->>> bus, so the page tables themselves must live below 4 GiB; with the
->>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
->>> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
->>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
->>> allocation and the DMA mask need constraining.
->>
->> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
->> revisions. One that does not have this limitation (i.e. VOP) and a
->> different revision that have this limitation (i.e. NPU).
->>
->> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
->> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
-> 
-> I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
-> does not seem to have the issue you describe here.
-> 
->   IOMMU			DMA addr	DTE reg
->   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
->   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
-> 
-> Fluster video decoding test suites all come back as expected, e.g.
-> JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
-> limitation.
-> 
-> A new compatible for the IOMMUs that have the 32-bit DTE limit should
-> likely be added, and current rockchip,rk3568-iommu should stay as-is.
-> 
+This happens when the second step fails after the first succeeded: a
+user port numbered below the CPU port, or a second CPU or DSA port.
+dsa_tag_8021q_register(), dsa_tag_8021q_bridge_join() and
+dsa_tag_8021q_bridge_leave() all add VLANs this way. On felix the
+standalone VLAN of a user port is a set of VCAP rules, which stay
+installed after felix falls back to its NPI tagger.
 
-It appears that only the IOMMUs for the NPU and ISP are unique (i.e. version 1.0).
-The IOMMUs for the VOP/VPU and other components are the same[2].
+Add the VLAN to the CPU and DSA ports first and to the user port last,
+and on an error delete it from the CPU and DSA ports already done. The
+user port then gets the VLAN only after the CPU and DSA ports of its
+switch, and a failure on one of those leaves the user port's VLANs and
+PVID as they were. Deleting the VLAN from the user port instead would
+not bring back its previous PVID on sja1105 and vsc73xx. Deletion now
+takes the user port first. Switches notified before the failing one keep
+the VLAN: dsa_tree_notify() and dsa_broadcast() do not undo it on them.
 
-So, yes, it is necessary to add a new compatible.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+v4:
+- Comments and message: the order covers the ports of one switch;
+  switches notified before the failing one keep the VLAN, which
+  dsa_tree_notify() and dsa_broadcast() do not undo; deletion takes the
+  user port first, the CPU and DSA ports in the same order as the add
+  (Sashiko).
+- Rebased onto net-next d3b2e59b37b1.
+v3:
+- Add the VLAN to the CPU and DSA ports first and to the user port
+  last, so that a failure no longer deletes it from the user port,
+  whose earlier PVID sja1105 and vsc73xx do not restore (Sashiko).
+- net-next instead of net, without the Fixes tag.
+v2: new. Sashiko's review and Willem de Bruijn's review of v1 found
+that the partial add of the failing port is not undone.
+v3: https://lore.kernel.org/netdev/20261212155523.2509590-2-julius@bairaktaris.de/
 
-[2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+Reproduced in QEMU (x86_64, KASAN) with dsa_loop given the tag_8021q
+ops and a CPU-port tag_8021q_vlan_add() that fails once (test-only),
+on net-next 82560a7ce5dd with v3, whose code v4 keeps, 3 runs each:
+a failed tag_8021q register and a failed bridge join leave no VLAN
+added without a delete, and the failed join does not touch lan1,
+whose PVID stays its standalone VLAN 3072. On net without the series
+the join leaves VLAN 3088 as the PVID of lan1.
 
+ net/dsa/tag_8021q.c | 51 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 33 insertions(+), 18 deletions(-)
 
-> Regards,
-> Jonas
-> 
->>
->> The rockchip,rk3568-iommu compatible is for the revision that support
->> 40-bit DTE/PT. What you likely want is to add a new compatible to
->> describe the iommu revision that has the limitation you describe here.
->>
->> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
->>
->> Regards,
->> Jonas
->>
->>>
->>> Select the ops through the match table instead of overriding them in
->>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
->>> fallback compatible, so an of_device_is_compatible() check in probe
->>> would downgrade those SoCs to the RK3568 ops as well.  List
->>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
->>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
->>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
->>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
->>> node's own compatible also covers RK3566 boards, which share the
->>> rk356x device tree nodes.
->>>
->>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
->>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
->>> ---
->>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->>>  1 file changed, 27 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
->>> index 1fa3110b1..53f74fbec 100644
->>> --- a/drivers/iommu/rockchip-iommu.c
->>> +++ b/drivers/iommu/rockchip-iommu.c
->>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->>>  	.gfp_flags = 0,
->>>  };
->>>  
->>> +/*
->>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
->>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
->>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
->>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
->>> + */
->>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
->>> +	.pt_address = &rk_dte_pt_address_v2,
->>> +	.mk_dtentries = &rk_mk_dte_v2,
->>> +	.mk_ptentries = &rk_mk_pte_v2,
->>> +	.dma_bit_mask = DMA_BIT_MASK(32),
->>> +	.gfp_flags = GFP_DMA32,
->>> +};
->>> +
->>>  static const struct of_device_id rk_iommu_dt_ids[] = {
->>>  	{	.compatible = "rockchip,iommu",
->>>  		.data = &iommu_data_ops_v1,
->>>  	},
->>> -	{	.compatible = "rockchip,rk3568-iommu",
->>> +	/*
->>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
->>> +	 * compatible.  of_match_device() picks the highest-specificity
->>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
->>> +	 * them on the plain v2 ops.
->>> +	 */
->>> +	{	.compatible = "rockchip,rk3576-iommu",
->>>  		.data = &iommu_data_ops_v2,
->>>  	},
->>> +	{	.compatible = "rockchip,rk3588-iommu",
->>> +		.data = &iommu_data_ops_v2,
->>> +	},
->>> +	{	.compatible = "rockchip,rk3568-iommu",
->>> +		.data = &iommu_data_ops_v2_rk3568,
->>> +	},
->>>  	{ /* sentinel */ }
->>>  };
->>>  
-> 
-
+diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
+index f91646e60246..239e768c839d 100644
+--- a/net/dsa/tag_8021q.c
++++ b/net/dsa/tag_8021q.c
+@@ -207,13 +207,6 @@ static int dsa_port_do_tag_8021q_vlan_del(struct dsa_port *dp, u16 vid)
+ 	return 0;
+ }
+ 
+-static bool
+-dsa_port_tag_8021q_vlan_match(struct dsa_port *dp,
+-			      struct dsa_notifier_tag_8021q_vlan_info *info)
+-{
+-	return dsa_port_is_dsa(dp) || dsa_port_is_cpu(dp) || dp == info->dp;
+-}
+-
+ int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
+ 				  struct dsa_notifier_tag_8021q_vlan_info *info)
+ {
+@@ -228,22 +221,35 @@ int dsa_switch_tag_8021q_vlan_add(struct dsa_switch *ds,
+ 	if (!ds->ops->tag_8021q_vlan_add || !ds->tag_8021q_ctx)
+ 		return 0;
+ 
++	/* This switch's CPU and DSA ports first and the user port last, so a
++	 * failure on one of them is undone here without touching the user port.
++	 */
+ 	dsa_switch_for_each_port(dp, ds) {
+-		if (dsa_port_tag_8021q_vlan_match(dp, info)) {
+-			u16 flags = 0;
+-
+-			if (dsa_port_is_user(dp))
+-				flags |= BRIDGE_VLAN_INFO_UNTAGGED |
+-					 BRIDGE_VLAN_INFO_PVID;
+-
+-			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid,
+-							     flags);
++		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp)) {
++			err = dsa_port_do_tag_8021q_vlan_add(dp, info->vid, 0);
+ 			if (err)
+-				return err;
++				goto rollback;
+ 		}
+ 	}
+ 
++	if (info->dp->ds == ds) {
++		struct dsa_port *user_dp = dsa_to_port(ds, info->dp->index);
++
++		err = dsa_port_do_tag_8021q_vlan_add(user_dp, info->vid,
++						     BRIDGE_VLAN_INFO_UNTAGGED |
++						     BRIDGE_VLAN_INFO_PVID);
++		if (err)
++			goto rollback;
++	}
++
+ 	return 0;
++
++rollback:
++	dsa_switch_for_each_port_continue_reverse(dp, ds)
++		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp))
++			dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
++
++	return err;
+ }
+ 
+ int dsa_switch_tag_8021q_vlan_del(struct dsa_switch *ds,
+@@ -255,8 +261,17 @@ int dsa_switch_tag_8021q_vlan_del(struct dsa_switch *ds,
+ 	if (!ds->ops->tag_8021q_vlan_del || !ds->tag_8021q_ctx)
+ 		return 0;
+ 
++	/* The user port first, then this switch's CPU and DSA ports */
++	if (info->dp->ds == ds) {
++		struct dsa_port *user_dp = dsa_to_port(ds, info->dp->index);
++
++		err = dsa_port_do_tag_8021q_vlan_del(user_dp, info->vid);
++		if (err)
++			return err;
++	}
++
+ 	dsa_switch_for_each_port(dp, ds) {
+-		if (dsa_port_tag_8021q_vlan_match(dp, info)) {
++		if (dsa_port_is_cpu(dp) || dsa_port_is_dsa(dp)) {
+ 			err = dsa_port_do_tag_8021q_vlan_del(dp, info->vid);
+ 			if (err)
+ 				return err;
 -- 
-Best, 
-Chaoyi
+2.53.0
 
