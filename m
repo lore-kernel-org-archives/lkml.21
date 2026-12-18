@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633864;
-	b=nmBWi70qfkW+SWjzhFHEEsF0P17LA6WKzkauEDSnShtFn/+Pp+lanDalCBGJZU76LKRd
-	 +h2ELbB9Kx26pD2KZyzn8Eb8ek7gSy6rq+SAl55cXIeTJvmG3YrXrk2zf4fjGNsSUT8uD
-	 Ekj3iCdrXjHFdQCH7MEVCAOH5ozXVoQDikNR2G6KTrc7A+86mU+fMzKkXmOzFPFc4HY39
-	 YtKL+9MCah5V/MntPSCuB0tLLVyRmlqPJXPin0DzIypV1uBzlsc/0QyMQ7dRcjTNS+tJ9
-	 WYKynWFDxqIjgTlMS5Qj8bduJQhu+HwsqJZQ7PhT41falPpDcVnsc+8m/YL/6OoEd0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633864;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=;
-	b=4NYKtV4+Ln3fxd9N3OwJQN3CtUMa6ACzLk2ggtaOLrjd7FILRnWF147IAOtcelb9gwb2
-	 Xh12aEcObHN3F0QvQeh3x6LtzBkVIDRbkVYoaJu1dy3pxx5H9KsHCmu6y21k4gLk2co6f
-	 yaSuORbv70gqRr6iyBeaHx1Kk7g9BTRXRKQmEDOSLclFWILjgtvbglY3OTDVf7A0zDRSp
-	 UYdH5pPoW5p9CkK11Rc88FpibB6CFjQvqYBl9tdBRg5fUC9Ybo7kFw/tYIky29jwFhBiI
-	 TdJ+07aesaE/Q73q5P3DETZyD6DWH9ySMpVnmkHGdGItf1A9GjQ+E3uiI1rBIyuWG+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj2VaBDl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D061E606A333;
-	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj2VaBDl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797633864;
-	b=YvNYJBVQxs6e6Tmqh4+HDBRvEk1DPSyjfmGXlb2Hb5+thi2isReZq0FVmBJfEDTU+ogz
-	 fPR7pVEnVzFwm9khUUsW2Zz2zbimRaGwT60SR+9CvrLQHnQqUMYUupNW1poIIEA76txUI
-	 3eLZfQmUz4twxOqjlf9nngSTKy6sVMuLe7xMhlWGkEIP52D45IKUKEHR6TGFLBUQoQ3sX
-	 BZ81coDaV5Pa3AT5eUFSqWbDYRfSxwq+5DD5IRgRVWglF8Wi/oB+kTn11CxvuWGUksAhA
-	 dmLQDH8ExaQUIZAAMPE25dsWZYMQ3oWGyudz5+Vg67cvMtOs7wNZJQj9R4kVgK4+JpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797633864;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=;
-	b=VHfr4Z1ux7nyn9HEE4GdStwBH8xlPQRb/019JYryFUr01hKu+z1+COasG3clg/MnE1F8
-	 QLwNRBL8ZQmC0IqJ0D2qzNVlLuk0i8uNyswxi3OqGb+nZQJno3YZFe90tgDCutwxoI+v9
-	 Vbc2A7HJA8Zlj0OZ1dHSlPb1/gqJikT7EFCG8CVE44rT5Na2OKgduXl38OUZq29YG+z3x
-	 kwi60VYkNvCpz58SwKQZcN5n8KtNq0zk0HPx8IqdfOOCG9GnU66oN8K1WD3eVaWa/Z5QI
-	 ruQY7VlfbxYYovNPXCvbCmvsi+CeG2RTvaVp7nparlKixv6XMH4eMGNZP6jsohSjkFQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797634074;
+	b=OmEfXp3SDl/vWpaBu0wcD/V5zn0CjdPL1olrEymKbQHnH6Lt/7f4Y2Z2vKySzrsI4S/1
+	 9d+Qzhyk+DpYyQIzjJXYhXAwzaOyXLvJgUCDuZq8AwG6jy2htAuNL0ODB8sEheUxKwCB7
+	 V7NMWbXrGFcBgh5vrygRhFrpT6PCq+BO50oBt4klAcT0lqXnNEX2ovX93tLwfZjL5V2vc
+	 Xc9aFrMnyVLTbCzBfqy6LfTXWNvsj+TTzNBK+AQRMtItfKhxhYYkz+Ob/uIofZDt5ZJgM
+	 z3i7pN63653P1BrtBvz9xhjl/IPOOloMO5fIKnR+oADiIAb7rz+fiJlWBDqJOMXUVbA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+	b=XpDDwZG1fnHuIzJbVFCi5TAUqVGSzNjWRncON6nOHj2NqxmAtnApE2zIjqypEFFObpTU
+	 Pkv1R5q79yotSR+Rj9dIr+8bn//I2GVyqKGkHQdOcq2YEwWA0vt1c0gM6bhfdIFKL66fT
+	 WgVAn2CkLJpSqTEDSUkOJuxzow21KER0UykHXqjZ+WzWoE6D1pKq7HZ4OpU1cj371V+PW
+	 c5p68FdraTKQ9Kd5IOGirguGfKb9tsk2nLjEwo7gYypEpm+36spKgvRdNIgd3jSrO+vsm
+	 3/fLGPCjAdKVmVlr3JkqOm2pEaVST7GdmjwM4+fx6o4D2aV3Kwcg7q5amp7RcMLz0lA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0FE31F000DA;
-	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797633864;
-	bh=BbRwtuTOPITULAAbmTgTk8v+kZj9KlGYkCeFITi7aGQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sj2VaBDlmyCjNPfIdnPzRhmddt0sQYESsvduk+zW9fzLoE7fmO/EYaHLrOIAlvkIs
-	 mDKIEkzuZ7jhWwRy8KWvX1KsgdBLJ3kwUd3+Kws5xgrFz84+QP02D7/YnaAeqK8q/Y
-	 Sw4WStB49quxNT8JE4oHeuN2vnDZWfXwQ/1hoowGzlMHp1yS+qn3zGn479cgWwiuYC
-	 fR83Mv21Oa7vmiJkcF7eZSy6P4FPFtp1Vkw/cdudAgPNKsv9P1Exc09sacwosgpSML
-	 k4Bz/XJErt6kZuP7EvY+W8v6NKXQV4sfI0HsXjT/cKDgzAtAHkMq0JUtlTrHG/lmKa
-	 tCKEYvuRby+Wg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D22A554F6;
-	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 17:44:23 -0500
-Subject: [PATCH mt76 1/2] wifi: mt76: mt7921, mt7925: do not fail a ROC
- cancel
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FA1606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FA1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pPTTZRXD
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec2361c706so1494431f8f.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:47:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797634072; x=1798238872; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+        b=pPTTZRXDtWGXq+QJ6jJmmh5N+cgxqICo4vwCJj1JYzQkUwc43g8CrBQEpEvv589l9D
+         7oJKDkEn6wXyUFk3ME/K6b6xc3qWtYrimCCr5PJzZDX+OxvrvnIq7twlBU6pR2svAvAN
+         +eJlKM4N0cOVOg3uJCipVhCX78/rozcctiAZ799tFmI6OnTM3FtiUNkljWz7A/dmnz6r
+         6Y+vJfFCKIjZIBoxXrZYjb9cvscSVdix1m7YgnFpwo5nHUdrvxB3zAha2htM1gFW8rQA
+         ChCXZF36DFq2QQyEBXaiwFTxrjRaq2/b7fUZNik5GjRdg4kUeoWexqsHTS2aeLKvRVLP
+         KpOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797634072; x=1798238872;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:sender:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JQ28T1ocg15Vf2OUnbSBNvVCZ39vGAdwg1jPriseJfo=;
+        b=o+MmRjtWQYBH9EWTwyOfIvlP2EFeXAQA7cwXJ1R04MFtSsOzKnzjdLCX8u2DqqP9CQ
+         jd/88dMAJwH/YWf1eGgO2oZkFHZTqHWjlb5ZIzMMCpBtLU7zrj0yVO6dZaV7GMgP83Cs
+         Mdplr8sZmaPnLu/M443hzbAiIKvvSn/q2YbtQBgRvDmbJv2lHRdFnBTEbipr+LBKqsek
+         qU7cnD3tPPChLn/z8zHwTIGUeH3SwEBkt+fd1gH7mGGMeiAjDHCZTDIH8gCGToZMnAae
+         4jhHjIYYOiIhOA+lykxL2aw5SDvrh5XbR26T06DWxuh1hub1qQYZChyHpwQwyBbDzrls
+         PccQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgYlAvaWBCKoibg6SzQrzYhQl+5FzhFIHM7TGMPyfCWjnGeGXcQ4UzNZkDt0YYS0gKz2LNtmv6PgHsv7A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBZ5ipDTbQqgVPj/RS2lfcZ8EaNa0kw354pWjJPHRUV/rgIAQ1
+	BRZlYepzEho/Hy0OfeEA0KMpVqQ7GTSU5+IXYeFj0exzNKESPFQvT9ZQ
+X-Gm-Gg: AZFdTZd/27/bRsH69LnQSiI+tx9POzgb7CHovpFf8zgXrEDrb/gBZNeL3plcjdWZfmj
+	BV09mt8E4gOzcz2itr/oIjuBcGKq4Kn1v29lK7uXOncWPSn0IfK3g31yVOohmUGcgxJrE7DvDMV
+	2ZBFgBpwzt+ugihP82e60GR7FO8XCZG+3ww/96w3vd07CqZa16KJWYXzsAu6WGY9WP/R849XpD/
+	jrWd4XxMSh4M/cvtVBxuwk/9MeOsd089RuNbqzHUzo+r0PaTABHRnCcVdWYIXq5rP7EwL82SHi7
+	OApQm92/2eaQX1ntKXRaJEmOloXOV2Y3m63jYLD+IgMAyYc+lZKDD+SuWqhz5ZEXLGWdmsHYTou
+	Y8tyBDPyhx2LLHKUfPZPQ1d+0PWpezs2HzRnW3Q63ITDd+tjNxr0mUApkOzCOcZ9SVt2VLjC/R9
+	T4Y0q+j96lKS9ckA+PM3YOtAqgGfCjMCIuh3piyvlUPbS4FOE8Coa+/SaiZQVkQvvTIK9osQyPe
+	ikExjuDtpL5sMQHVr/xVK20kxLOa2nDYxLjKOpiWvjUGj+ABiejrxw/HhGw79G8f3IYfOHACCWG
+	PIhzzjFbuj3pVNAkv3/sgXL2YsWvrz1uOKxe7szaR8sLbBpS+jpBubupMR5uuqGbCTiQp7OYROW
+	dul3IOxik0KhbXVGSrUnUzwb5g+uE92wcy9sgyw==
+X-Received: by 2002:a05:6000:25c3:b0:4a8:2fb7:e610 with SMTP id ffacd0b85a97d-4ec1a8836c8mr11888648f8f.2.1797634071701;
+        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
+Received: from [127.0.0.2] (195-23-151-163.net.novis.pt. [195.23.151.163])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1df6sm12879158f8f.56.2026.12.18.14.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 14:47:51 -0800 (PST)
+Sender: Julian Braha <julian.braha@gmail.com>
+From: Julian Braha <julianbraha@gmail.com>
+Date: Fri, 18 Dec 2026 22:46:34 +0000
+Subject: [PATCH] kconfig: allow but ignore dependencies for transitional
+ options
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,178 +95,308 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-8829d1e7-v1-1-caf25d4010f6@proton.me>
-References: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-In-Reply-To: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, linux-wireless@vger.kernel.org, 
- Deren Wu <deren.wu@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797633862; l=6984;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=SiUqw/AeIDe5IHnUglFWqxhts4inUFE1wkmW4qpwb0I=;
- b=tv3eu/Vlwr7zw7IiVxMmSGLETuNVUDwEejOWlZCABFkmhy4/AKrkfsyciTqSxBQd2a84k0n0s
- +RsFsPYrbWpBL0k/QMSSoXDHERkI159cNUULdNnkRGFwwNWClz4gmds
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-transitional_ignore_deps-v1-1-ff0056697757@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMUQqDMBBEryL73VATWtFepRRJdNRtJUo2FkG8e
+ 2P9Gt4w8zYSBIbQI9so4MvCk0+gLxk1g/U9FLeJyeSm0EaXKgbrhWOa2bHm3k8BdYtZlLmjqNC
+ VVX7TlO5zQMfrX/18nSyLe6OJh+9YOCtQLvma4ag+buGxvZ6hPNaoFi/RuhG07z/2cRw8qgAAA
+ A==
+X-Change-ID: 20261218-transitional_ignore_deps-25e69ef89041
+To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, jani.nikula@intel.com, 
+ kees@kernel.org, vegard.nossum@oracle.com, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kbuild@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10364;
+ i=julianbraha@gmail.com; h=from:subject:message-id;
+ bh=hPFwyFk5s9fXuMmEoQ4BG/J6pYI6DKG8xWZWnY2cJkg=;
+ b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNmqO0SZHuk0z2/quvBI9eGk29rHPnQrbGAVnPIvf8Kcx
+ dohlcKnOkpZGMS4GGTFFFl+rbJM/f3aQ1ywxtcZZg4rE8gQBi5OAZhI9HaGf5p6744Y/57Zp861
+ a3GX50mHeTvnfu299O7S7OuPbpWcuX+N4a/QSidRR0PBWjPm+5XXjjpzLPgQlMPlf0lC+M9dYd9
+ CHUYA
+X-Developer-Key: i=julianbraha@gmail.com; a=openpgp;
+ fpr=DEF5E89D3A6C6B7C39450AA90664101D2FC252D1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+'transitional' options are intended not to be used with other properties,
+but rather to act as simple passthrough options. However, as reported by
+Jani, this has led 'transitional' to be unusable within if..endif block
+dependencies, thus making it entirely unusable in some subsystems, like
+DRM.
 
-mt7921_cancel_remain_on_channel() and mt7925_cancel_remain_on_channel()
-drop the driver's ROC state, then return the error from the firmware
-abort command. On an error, ieee80211_cancel_roc() hits its
-WARN_ON_ONCE and keeps the ROC on its list. The driver does not report
-the end of that ROC later, so it stays there. The next scan on the
-wiphy is then deferred: it is accepted but never ends. Later scans get
--EBUSY. The ROC ends when its interface goes down, when the system
-suspends, or when a second cancel comes.
+Allow 'transitional' options to have dependencies, but ignore them for
+everything other than submenu rendering, ensuring that subsequent options
+with the same dependency continue to render properly.
 
-Send the abort and return 0 whatever it returns.
-mt76_cancel_remain_on_channel() always returns 0 too. A device that
-missed the abort may stay on the ROC channel until the ROC time ends.
+Warn for 'transitional' options with an explicit 'depends on', as this is
+most likely a mistake on the user's part.
 
-Fixes: 034ae28b56f1 ("wifi: mt76: mt7921: introduce remain_on_channel support")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Update tests and docs, accordingly.
+
+Reported-by: Jani Nikula <jani.nikula@intel.com>
+Closes: https://lore.kernel.org/linux-kbuild/782a2b14339bf1c3406375d8750d27af38175f5d@intel.com/
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
-The abort command fails when the bus is hung (-EIO), when a USB
-transfer fails, when the command cannot be allocated, and on mt7925
-when the firmware does not answer (-ETIMEDOUT).
+Kconfig is complicated, so here's how this works:
 
-Run on a software model of the MT7921U (raw_gadget on dummy_hcd) under
-KASAN and lockdep. The kernel is 7.4-rc7, built from mainline at
-93204efc930b, with its own cfg80211 and mac80211. I built the mt7921u
-modules from the mt76 tree at 5b05cc15b1f4, with and without this
-patch. The model answers a ROC request with a grant event and logs
-every ROC command it gets. A modified dummy_hcd fails one transfer on
-the command endpoint with -EPROTO. The fault is armed after
-READY_ON_CHANNEL. Kprobes show that the failed transfer is the abort
-sent from the cancel op. The first value in each result is what the
-cancel returned.
+To allow transitional options to have dependencies, we remove the existing
+dependency check in transitional_check_sanity(). Then, to ensure they are
+ignored i.e. to prevent recursive dependency false alarms, we clear the
+dependencies in conf_parse(), after submenu rendering used them in
+menu_finalize().
 
-  The abort fails. A 3000 ms ROC on 2437 MHz, and its cancel about
-  0.5 s after READY_ON_CHANNEL. Then two scans, each with a wait of
-  up to 15 s for its end. Then "ip link set <if> down", up, and a
-  third scan.
-    before:  -71, and one WARNING inside the cancel:
-               WARNING: net/mac80211/offchannel.c:759 at
-               ieee80211_cancel_roc+0x3e9/0x540 [mac80211]
-             No expiry event for the ROC. The first scan returns 0,
-             never reaches the device, and has no end event in 15 s.
-             The second scan returns -16. Taking the link down sends
-             the expiry event, 22 s after the cancel, and reports the
-             first scan as aborted. The third scan works
-    after:   0. The abort itself still fails with -71. No kernel
-             report. The expiry event comes at once. The three scans
-             return 0 and end with results
-
-  The same, without this patch but with the mt7921_abort_roc() hunk
-  from [1]. That hunk returns 0 early when MT76_REMOVED is set.
-    result:  the same as before. A failed command transfer does not
-             set the flag
-
-  The cancel sent again, without the patch. The first cancel as
-  above, a second one with the same cookie 2.5 s later, then a scan.
-    result:  -71 and the WARNING, then 0. The second cancel sends
-             nothing to the device, since the driver's ROC bit is
-             already clear. The expiry event comes, and the scan works
-
-  A cancel that works, before and after: 0, the device gets the
-  abort, the expiry event comes, no kernel report, and the next scan
-  works.
-
-Each case was run once. KASAN and lockdep print nothing in any run.
-
-What the patch gives up. A device that still works and missed the
-abort may stay on the ROC channel until the ROC time ends, while
-mac80211 treats the ROC as ended. In the "after" run, the model never
-got the abort, and the cancel still returned 0. User space also no
-longer gets the error from the cancel. User space could not use the
-error to send the abort again: without the patch, a second cancel
-returns 0 and sends no new abort, as the run above shows.
-
-By inspection, not run:
-  - On mt7921, 0 from the cancel never meant that the firmware had
-    left the channel: mt7921_mcu_abort_roc() does not wait for an
-    answer. mt7925 waits for it, and when none comes it queues a
-    chip reset.
-  - mt7925_abort_roc() also stops the driver's ROC before it sends the
-    abort, and with "cancel" set it does not report the end.
-    a5d0fd9d9799 says that a cancel gets no report "since
-    ieee80211_cancel_roc() ends the ROC itself". That holds only when
-    the op returns 0.
-  - New ROCs and off-channel frames from NL80211_CMD_FRAME also go
-    through ieee80211_start_roc_work(). While the stuck ROC is on the
-    list, they are queued behind it or merged into it.
-  - A system suspend clears the stuck ROC through
-    ieee80211_roc_purge(). A chip reset does not: mt792x does not call
-    ieee80211_restart_hw().
-
-Not tested: a real adapter, PCIe, SDIO, mt7925, what real firmware
-does after it misses the abort, a frame TX with a wait and its cancel
-(NL80211_CMD_FRAME_WAIT_CANCEL reaches the same op), and a system
-suspend. W=1 and sparse on the whole mt76 directory, mt7925
-included, print no warning with or without this patch.
-
-[1] https://lore.kernel.org/all/20260927180415.1498019-1-w.paszajew@gmail.com/
+To warn on an explicit 'depends on' used with 'transitional', we move the
+call to transitional_check_sanity() earlier (right before menu_finalize()),
+where dependencies get inherited from elsewhere (like 'menu' and
+'if..endif').
 ---
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 6 +++++-
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 7 ++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ Documentation/kbuild/kconfig-language.rst          |  1 +
+ scripts/kconfig/parser.y                           | 32 ++++++++++++++--------
+ scripts/kconfig/tests/auto_submenu/Kconfig         | 12 +++++++-
+ scripts/kconfig/tests/err_transitional/Kconfig     |  2 +-
+ scripts/kconfig/tests/err_transitional/__init__.py |  5 ++--
+ .../kconfig/tests/err_transitional/expected_stderr |  4 +--
+ scripts/kconfig/tests/transitional/Kconfig         | 30 +++++++++++++++++---
+ scripts/kconfig/tests/transitional/__init__.py     |  2 ++
+ scripts/kconfig/tests/transitional/expected_config |  1 +
+ scripts/kconfig/tests/transitional/initial_config  |  1 +
+ 10 files changed, 69 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 2cdaeece5b36..4f33d99595c5 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -560,8 +560,12 @@ static int mt7921_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
+diff --git a/Documentation/kbuild/kconfig-language.rst b/Documentation/kbuild/kconfig-language.rst
+index 00402d43e0dc..dc84a613c183 100644
+--- a/Documentation/kbuild/kconfig-language.rst
++++ b/Documentation/kbuild/kconfig-language.rst
+@@ -265,6 +265,7 @@ applicable everywhere (see syntax).
+   - Is processed normally during configuration (values are read and used)
+   - Can be referenced in default expressions of other symbols
+   - Is not written to new .config files
++  - Dependencies are possible for submenu rendering, but otherwise ignored
+   - Cannot have any other properties (it is a pass-through option)
  
- 	phy->roc_notify = false;
-+	mt7921_abort_roc(phy, mvif);
+   Example migration from OLD_NAME to NEW_NAME::
+diff --git a/scripts/kconfig/parser.y b/scripts/kconfig/parser.y
+index ecb18c213d83..074c7656a99d 100644
+--- a/scripts/kconfig/parser.y
++++ b/scripts/kconfig/parser.y
+@@ -504,14 +504,9 @@ static int transitional_check_sanity(const struct menu *menu)
+ 	if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
+ 		return 0;
  
--	return mt7921_abort_roc(phy, mvif);
-+	/* The ROC state is dropped and its end is not reported later, so an
-+	 * error here would leave the ROC on mac80211's list.
-+	 */
-+	return 0;
- }
+-	/* Check for depends and visible conditions. */
+-	if ((menu->dep && !expr_is_yes(menu->dep)) ||
+-	    (menu->visibility && !expr_is_yes(menu->visibility))) {
+-		fprintf(stderr, "%s:%d: error: %s",
+-			menu->filename, menu->lineno,
+-			"transitional symbols can only have help sections\n");
+-		return -1;
+-	}
++	if (menu->dep)
++		menu_warn(menu, "dependencies will not affect transitional '%s'",
++			  menu->sym->name);
  
- int mt7921_set_channel(struct mt76_phy *mphy)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index d422ec6dd41e..926af07fe64a 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -938,7 +938,12 @@ static int mt7925_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
- 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
+ 	/* Check for any property other than "help". */
+ 	for (prop = menu->sym->prop; prop; prop = prop->next) {
+@@ -593,17 +588,32 @@ void conf_parse(const char *name)
+ 		menu_add_prompt(P_MENU, "Main menu", NULL);
+ 	}
  
--	return mt7925_abort_roc(phy, &mvif->bss_conf, true);
-+	mt7925_abort_roc(phy, &mvif->bss_conf, true);
++	menu_for_each_entry(menu) {
++		if (transitional_check_sanity(menu))
++			yynerrs++;
++	}
 +
-+	/* The ROC state is dropped and its end is not reported later, so an
-+	 * error here would leave the ROC on mac80211's list.
-+	 */
-+	return 0;
- }
+ 	yynerrs += menu_finalize();
  
- static int mt7925_set_link_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
++	/*
++	 * The dependencies of transitional options have been necessary for
++	 * proper submenu rendering of subsequent entries. Now clear them,
++	 * because dependencies have no effect on transitional options.
++	 */
++	menu_for_each_entry(menu) {
++		if (!menu->sym || !(menu->sym->flags & SYMBOL_TRANS))
++			continue;
++
++		menu->dep = NULL;
++		menu->sym->dir_dep.expr = NULL;
++	}
++
+ 	menu_for_each_entry(menu) {
+ 		struct menu *child;
+ 
+ 		if (menu->sym && sym_check_deps(menu->sym))
+ 			yynerrs++;
+ 
+-		if (transitional_check_sanity(menu))
+-			yynerrs++;
+-
+ 		if (menu->sym && sym_is_choice(menu->sym)) {
+ 			menu_for_each_sub_entry(child, menu)
+ 				if (child->sym && choice_check_sanity(child))
+diff --git a/scripts/kconfig/tests/auto_submenu/Kconfig b/scripts/kconfig/tests/auto_submenu/Kconfig
+index b20761edc2f4..f60af1ae18dd 100644
+--- a/scripts/kconfig/tests/auto_submenu/Kconfig
++++ b/scripts/kconfig/tests/auto_submenu/Kconfig
+@@ -18,9 +18,17 @@ config A0_0
+ 	  Submenus are created recursively.
+ 	  This should be a submenu of A0.
+ 
++if A
++
++config OLD_A
++	bool
++	transitional
++	help
++	  OLD_A should not be rendered in the submenu of A, but later entry A1
++	  should be.
++
+ config A1
+ 	bool "A1"
+-	depends on A
+ 	default y
+ 	help
+ 	  This should line up with A0.
+@@ -39,6 +47,8 @@ config A1_1
+ 
+ endchoice
+ 
++endif # A
++
+ config B
+ 	bool "B"
+ 	help
+diff --git a/scripts/kconfig/tests/err_transitional/Kconfig b/scripts/kconfig/tests/err_transitional/Kconfig
+index a75ed3b2fe5e..682828e37e0e 100644
+--- a/scripts/kconfig/tests/err_transitional/Kconfig
++++ b/scripts/kconfig/tests/err_transitional/Kconfig
+@@ -34,7 +34,7 @@ config BAD_DEPENDS
+ 	transitional
+ 	depends on OTHER_SYMBOL
+ 	help
+-	  This transitional symbol illegally has a depends.
++	  Dependencies do nothing on transitional symbols.
+ 
+ config BAD_RANGE
+ 	int
+diff --git a/scripts/kconfig/tests/err_transitional/__init__.py b/scripts/kconfig/tests/err_transitional/__init__.py
+index 7dffb5b0833f..3d7aae019870 100644
+--- a/scripts/kconfig/tests/err_transitional/__init__.py
++++ b/scripts/kconfig/tests/err_transitional/__init__.py
+@@ -2,8 +2,9 @@
+ """
+ Test that transitional symbols with invalid properties are rejected.
+ 
+-Transitional symbols can only have help sections. Any other properties
+-(default, select, depends, etc.) should cause a parser error.
++Transitional symbols should only have help sections. 'depends on' should
++cause a warning. Any other properties (default, select, etc.) should cause
++a parser error.
+ """
+ 
+ def test(conf):
+diff --git a/scripts/kconfig/tests/err_transitional/expected_stderr b/scripts/kconfig/tests/err_transitional/expected_stderr
+index ba317850c043..dac29a1b3527 100644
+--- a/scripts/kconfig/tests/err_transitional/expected_stderr
++++ b/scripts/kconfig/tests/err_transitional/expected_stderr
+@@ -1,7 +1,7 @@
+-Kconfig:46: warning: config symbol defined without type
+ Kconfig:7: error: transitional symbols can only have help sections
+ Kconfig:14: error: transitional symbols can only have help sections
+ Kconfig:21: error: transitional symbols can only have help sections
+ Kconfig:28: error: transitional symbols can only have help sections
+-Kconfig:32: error: transitional symbols can only have help sections
++Kconfig:32: warning: dependencies will not affect transitional 'BAD_DEPENDS'
+ Kconfig:42: error: transitional symbols can only have help sections
++Kconfig:46: warning: config symbol defined without type
+diff --git a/scripts/kconfig/tests/transitional/Kconfig b/scripts/kconfig/tests/transitional/Kconfig
+index faa4d396f828..ffd00d19bf6c 100644
+--- a/scripts/kconfig/tests/transitional/Kconfig
++++ b/scripts/kconfig/tests/transitional/Kconfig
+@@ -12,10 +12,6 @@ config NEW_BOOL
+ 	bool "New bool option"
+ 	default OLD_BOOL
+ 
+-config OLD_BOOL
+-	bool
+-	transitional
+-
+ config NEW_TRISTATE
+ 	tristate "New tristate option"
+ 	default OLD_TRISTATE
+@@ -130,3 +126,29 @@ config OLD_CONDITIONAL_DEFAULT
+ 
+ config REGULAR_OPTION
+ 	bool "Regular option"
++
++# Test that transitional ignores dependencies
++
++config DISABLED
++	bool
++	default n
++
++if DISABLED
++
++config OLD_BOOL
++	bool
++	transitional
++
++endif
++
++config NEW_NOT_RECURSIVE
++	bool "New option"
++	default OLD_NOT_RECURSIVE
++
++if NEW_NOT_RECURSIVE
++
++config OLD_NOT_RECURSIVE
++	bool
++	transitional
++
++endif
+diff --git a/scripts/kconfig/tests/transitional/__init__.py b/scripts/kconfig/tests/transitional/__init__.py
+index b50ba2397548..26c0ccdb24f3 100644
+--- a/scripts/kconfig/tests/transitional/__init__.py
++++ b/scripts/kconfig/tests/transitional/__init__.py
+@@ -9,11 +9,13 @@ This tests that:
+ - NEW_* options with defaults from transitional symbols are not prompted
+ - All Kconfig types work correctly: bool, tristate, string, hex, int
+ - User-set NEW values take precedence over conflicting OLD transitional values
++- Dependencies are ignored
+ """
+ 
+ def test(conf):
+     # Run olddefconfig to process the migration with the initial config
+     assert conf.olddefconfig(dot_config='initial_config') == 0
++    assert not conf.stderr
+ 
+     # Check that the configuration matches expected output
+     assert conf.config_contains('expected_config')
+diff --git a/scripts/kconfig/tests/transitional/expected_config b/scripts/kconfig/tests/transitional/expected_config
+index e01f5f070a26..a8676fbcb02b 100644
+--- a/scripts/kconfig/tests/transitional/expected_config
++++ b/scripts/kconfig/tests/transitional/expected_config
+@@ -13,3 +13,4 @@ CONFIG_NEW_INT_PRECEDENCE=100
+ # CONFIG_DEPENDENCY_TEST is not set
+ # CONFIG_NEW_CONDITIONAL_DEFAULT is not set
+ # CONFIG_REGULAR_OPTION is not set
++CONFIG_NEW_NOT_RECURSIVE=y
+diff --git a/scripts/kconfig/tests/transitional/initial_config b/scripts/kconfig/tests/transitional/initial_config
+index 68b7da672426..f9ffb6b7d543 100644
+--- a/scripts/kconfig/tests/transitional/initial_config
++++ b/scripts/kconfig/tests/transitional/initial_config
+@@ -18,3 +18,4 @@ CONFIG_OLD_INT_PRECEDENCE=200
+ # CONFIG_OLD_DISABLED_UNSAVED is not set
+ # CONFIG_DEPENDENCY_TEST is not set
+ CONFIG_OLD_CONDITIONAL_DEFAULT=y
++CONFIG_OLD_NOT_RECURSIVE=y
 
--- 
-2.56.1
+---
+base-commit: fc3c7379797c51771f3a6f02cd4d275ea7c78bfc
+change-id: 20261218-transitional_ignore_deps-25e69ef89041
 
+Best regards,
+--  
+Julian Braha
 
