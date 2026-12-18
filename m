@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617425;
-	b=mCIh7XmAQCGiEBGlTgvpAMC7CqltsFECEXyZUKeUstYvUS9JfUwjQQzykVm4H0fB766T
-	 ELYvDbYTGpIA2KVN+y3QlORyqUvIhNNesueHNh+qUJKbWe+7xnDwHys3ewnVAx10qIm5I
-	 uiKj5Kh3+VInrVmwHIicbOHMlibjnw4uqS91np+MWqwRrpCg0psh/IB3FxN7FcEPPGiit
-	 fHmGYhBBymwtYG3VWb48BmBZjjDiQukmmazI36p0o4Kri8e+6hsD2vS7//HvPu9DOEjRL
-	 M+IX1z7cv5/M3SKjPVcGYPa90Ow8zdJm4+6c6XMC4VZMOx30VIyb+Nz1B8dc1lur2vQ==
+	t=1797617422;
+	b=AdPz9z11k5jjf+bA/1KXqvDavOxglbnG74iLV7J7wt61QesEUW2zSK+ZATGfw6nDsWb4
+	 M88wb8cHM7k/slhKgZQPW3v5B7WIyRJikCKLP0D0BLAtk02VphkMLzcFJYDjRsmdOP44D
+	 TDiX20qkU0jfEbwzRUiXr571QzdwmdVdRdjrhD8BT9aVJm0SWuVSPrnd1T1qnhNG2dAwR
+	 oDCs6f/yDkGjh00cwwtufeGbPM+cBxV4C+BVcXphf1WCVyY8VXrRd4fSlMW0yvBYSUy3j
+	 wIEFq6EDuqR2xgGkzHu/pChnHZDu8Qc7HZsTMfbm2T1fgt99QmrYico/0zAl0mqHBBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617425;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
-	b=ryXnY4KJR4EbESiw6FgKj5ug7f9DMOx6UuFJnL2wlgGU6/hjbPSuf8V3uJauFxUOCtfD
-	 0pq4Y5ibKS7H7nrzSlD4riYS/Q9RA802FM7Q3uDMrfmpbYX5BWRwnlDrpIJZjnnIKwT9l
-	 udyf5HSJ3b8dal8Z+Vx9u7TVi7tH1LHV5r40DbelEzmqP1SVXM8zBXXdZyGKQ4r3BN8+t
-	 FHkTm6SnY+7/8VyeHSV0JGD70nYHoQ0lAz7ztoWF+CC3/atTJFqQmrETAWPQjNcn/nqrR
-	 +C1DwFJE0PT8lQ1VssCBAPFovCKj9ITIOCB/jihoqWGrQOklWUqM7cSBufWDw1N6zlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
+	b=PVBHtZlW6I6eoJlp0anQNF7MKGt93zShf1UTotzl4XW6umu+OdcAlpzEdx5thWMq8Zs3
+	 dlbBYGBfx49pV+XbKqFDZnfdhCihAePNY41xL3xZpGq5PhhcLLUJt70ZNXoh4F+iawmx9
+	 CjwGla43SBXN0HWaThSRs3QTz/eO9IGENADSb14IhgYV/evfyIvodsYuThrHFpvrWaiLx
+	 eYlNErFA8ZXbktoJ/tHqenpvH1efAuCUW68wJ2wMfIGFwhoJp0SeKZ8S5LxM7PrvN73Zb
+	 a/9CJ6xqJ2LPVrm6NC850e4V1Q4LHeKco+2ZYq7MZrbD/3COpXkugwEd+Iq5nkRcexA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B17606A32E;
-	Fri, 18 Dec 2026 18:10:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B17606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F077606A32D;
+	Fri, 18 Dec 2026 18:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F077606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=Ref4tJLr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797617423;
-	bh=Ze/VLQOw3CZHIsYunXN8XahvZsxHP0KwaSeGf2En1d4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ref4tJLrVBzBTFRDIdcsLcG6OQo0wo4VVtfBYG0JcLKqGa8U33yUgIV3pE5bAJZx4
-	 57LrKROFcCoi6BU09MU0/IdaLMiTFK9O1aIO8R0Qi6+o6pr+ZIsCbjED6E5j+CgDM3
-	 A9yqD6lMDJngA6B7cwkt9WmJVXnwp94sXCKeYMGFhevK+xGzo6M5cvxruxbwOrQG0L
-	 hSxJ3MiwVGoTkg9eg+zmOurdENWoYUvHH8k02wtpinn91ZTgg7yATGm/04t78fgYFh
-	 MnV9QH710JG9pa0yJYGEIrCObq6pMT3KDo0/P8npggAZNr1yRB8s/fCmF/pjqBDjjf
-	 4xaD6BRU2OOtw==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrbKq1HHTzj8N;
-	Fri, 18 Dec 2026 13:10:23 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: Re: [PATCH v1 01/17] rtmutex: Do not stop the chain walk early at a deadline task
-Date: Fri, 18 Dec 2026 13:10:19 -0500
-Message-ID: <20261218181021.1015753-1-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <ccd5cb24d31825db91d02f5da1c15d1cb52734ca.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278129@kernel.org> <20261218170341.1008468-1-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797617422; x=1829153422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
+  b=dhSmPpULJcEALRfJ+Iz82vTjwTPr0zrvJIAP253eSTayiTwOrvIhD/sP
+   doIFoNT/b2SrVnp+WIGBwBRRzOwlOcu/wxBesSM70EGeMGoNGLL+7BFe5
+   sb2ml29FfCTh+j6oLe0poQeJiipOw1N91wkuDrZl7VeD6WTGPxMvdAkbo
+   3TOoPijhmUHfos9j/u/MXGXdIZXVNQLx3VSPju/AlIdF6zGcdAZqHDd9E
+   7eI/KnDHvpJ16CquU+JNCHpYcXtAVlT+nJJ6twjbABV718i/ZK5VT8KR3
+   kwAOaalW16IdwmJxvb2J8KuGJkbK7SMZDhbns+U7zrLhrBWwgp5DzVakJ
+   Q==;
+X-CSE-ConnectionGUID: 2RzPaTkSRKK4Q0t5QRXUOg==
+X-CSE-MsgGUID: QZRUxqrQQ32A/QLQiYZ7uw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676578"
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="6676578"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:10:21 -0800
+X-CSE-ConnectionGUID: kMxY6hPgQAyrQjietM1kng==
+X-CSE-MsgGUID: 9dVtJhu/TI6A0+NCv9hCCw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="18003176"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 10:10:14 -0800
+Date: Sat, 19 Dec 2026 01:57:02 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>,
+	"will@kernel.org" <will@kernel.org>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+Message-ID: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+ <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+ <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
+ <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
+ <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,23 +102,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
 
-The fix I proposed in my previous reply also needs a patch from the
-rtmutex series: "locking/rtmutex: Initialize the ww_mutex context of a
-waiter" [1].
+On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
+> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
+> > > 
+> > > So struct tdx_iommu_mt_param can be broken up into two registers that point
+> > > at
+> > > different page array lists.
+> > 
+> > Compared to "x pages of 4K", does "x pages of order y" have much use
+> > cases?
+> 
+> It was intended to address this tdx_iommu_mt_param, where the length is encoded
+> the page list elements. Basically it can cover the case of passing larger
+> physically contiguous chunks of variable length.
+> 
+> >  At least the kernel doesn't have helpers of this kind. So I doubt
+> > if we really need to define an ABI like that.
+> > 
+> > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
+> > the starter, can we just use 2 registers, instead of one register pointing
+> > to one container page?  something like:
+> > 
+> > 	rdx:	invalidation queue,		a page of order y
+> > 	r8:	invalidation queue metadata,	a page of order y
+> > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
+> 
+> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
+> might be worth making it flexible. Or at least mark some bits reserved so we
+> could make it flexible in the future.
 
-rt_mutex_init_waiter() does not set ww_ctx. So the waiter of a PI futex
-keeps a stale ww_ctx: the poison of CONFIG_DEBUG_RT_MUTEXES, or stack
-garbage without it. On PREEMPT_RT, my fix then takes that waiter for a
-ww_mutex waiter. A change of donor is then not passed down past the
-task which waits on the PI futex. I have a test of a chain of PI
-futexes, not posted yet. With my fix alone, it failed on PREEMPT_RT with
-CONFIG_DEBUG_RT_MUTEXES. With that patch and my fix, it passes in 3 of
-3 boots. The ww_mutex test of my previous reply still passes in 3 of 3.
+OK. I think we can extend the HPA_LIST_ENTRY. Define some
+now-reserved0-bits to indicate the page order, so that it is a superset
+of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
 
-[1] https://lore.kernel.org/all/20261217184253.949709-3-mathieu.desnoyers@efficios.com/
+The IOMMU_MT is already heading this way, but it defines the bits as
+"number pages", not page-order:
 
-Thanks,
+	HPA and size of the 1st contiguous buffer page:
+	Bits 0-11: NUM_PAGES
+	Bits 12-N: HPA
 
-Mathieu
+Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
+make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
+could use HPA_LIST_INFO as the argument too.
