@@ -1,75 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578944;
-	b=bq+EmXEpLl68/77X/q9jMvzArxYvm588HPtUDXUvhfXdszEpNQT4KeJJPE8bu7an1/yE
-	 t7Isy4uO3UpJ28Ybl+oe+mDZSRxM6Fv5Y8xD246/Ub3j8FVl6Gt2uWMrauomlI/oH0E/m
-	 QXlzmEK5YgpSXToUabpA9LE/GqCO5mlR7dF79h9btOXtF/DcedsU2Gfb5UM71xHdi78kc
-	 v10nagbDUMrFmQpoxL9/NXJCWFijHxLdOj6H3tQVLU0gb1ZQW7zu74Z60ESYyX7nYLyGI
-	 5sDJoBOTLMsdpqgmOY3CscKJ6dmpMj9uILrw6WpEA6pyyblxKffZ2JvcUI4EEXnCqmQ==
+	t=1797578949;
+	b=Uwq4gm1qYMXNl7BYIZbbTzdeVAcVzaFg101Aa2VQDoEpnJXaX8BZ5ioxSctDzhjWgJ8C
+	 IPpU89E90yPSBjJT6/k5Q12M2qnDWsmyu73GgCUPUSFcUYlQCs1UQSYddMf502HJ8LgzD
+	 khnBoyNUWZEhlfeJsFmDSF8Ia23JLnFiT2hMH55zDDhYFpsdzLAft+q5LZBmYm/lFmb4k
+	 VGHjFFlN3ba0QsV8AbZGhv7Pd+P38rMKiy9XOtNr6sNUIkborLzOPGLn9LOE847M0vYDT
+	 iUVSBRPa8lMLXNMCf4kTjVM3L8uSFjYKNppUyWHjhcWQ8lh30Q4KsdqAIrgWwHHxafg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-	b=lbnR80IomLVG1hEm1K2vaELvybO4HGhu1aVbQXO57M40QYtqHMVRmp0Tx5eXhljiczfU
-	 1CtHsZWKCB+EiE3kteR0gHVj0CsD8jvvauiCfHlgQZgz4N6kJ4qU4BbQaYhjD8GQcIVlG
-	 DhsUxMPCzgllTP2STnLquiqALIZ3fggFiXcgkYSanOQCfEAW6M+EyoQ9UKWcpowOT/XrC
-	 V1yIIYZy+c181XYTixS8b2XNngDJfLYcsg4mUaZUJorjz0bqDEAoyNKHvzWWqMf+qmVw4
-	 FYraFme46Dd0EBeApAqYo+z6Nzd7HBWVAQ3XRrRltYI0f69INem32lm0jxBV3R/98LQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=LrOgVgoxFA0r65IS6982tSoTF4fW7SWBmXP0rXosxkM=;
+	b=UYajb+7ccE2c8yXFa2al/BAiI1wwvnnmgeCHiW7AXU2OA+7B7E+XurTmYwkIzIcUpzoc
+	 bWH5Cd5mIZWUAJ1y0AsjjgwJaOYPB2M35aLyJoIh+X64IS594qgiS6n5Dhm6tEo2DquK7
+	 eNYvdNzGd+YjGglM18tUQblIOSsFytKnLaLUDKMT3jKt/ppOjaR9eHmUKW9tXagIXJrFR
+	 MGtNZZgHbMi2XNOWgGxVgAOxeBcU3XYhWE4o5PSC4LwoJ91pPUaCPwPoIulpakAkH0eyv
+	 g7fNyIF3R76R5Sj1EbuIccMIs7+NeuOBLISH0zDUt42fvkLvxsOaXUT1LuLdNs3MaNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PU3IyJZf;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvkOCi+D;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E73A606A693
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:29:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E73A606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B410E606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B410E606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PU3IyJZf
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f238eedbceso143234b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:29:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvkOCi+D
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so947744f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:29:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797578944; x=1798183744; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-        b=PU3IyJZfiHwypcCA+PkybQ0y0A3cZNIsDiZBV0bAzRdm/rZri8tKZMw3C/EtEox+3k
-         D1MqBoQiAlI2lxQWXyHpk7OqoLbKcaeu2T5gpNLdSfgLOwjiQa5lPrLkxl5Hhg5NSzDL
-         9Rqd0MvOw3Ldfeq+22nfe8YJbgJac6ZNT7y7jJftsqcIlMrXBGTATZu0CUWplm7KsRrY
-         vC2tP7JyU5nUpSok98A53zbbgxz418Vn7lt5cOqyx7Q4FuwKvrOKwTepfDG1ycX2fv+t
-         fjvWHvW6Wn8rVM9EVXZi+WIIF8t8q4uG3MRCC3WvREESlfPzGAYA9S08ySHDweBQowAv
-         Q+tQ==
+        d=gmail.com; s=20260707; t=1797578947; x=1798183747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LrOgVgoxFA0r65IS6982tSoTF4fW7SWBmXP0rXosxkM=;
+        b=JvkOCi+DRpzxKcO8nH1eaei8f3VJgPvOfTOWPMn9yuU7Pq1CPnia4A+TIKA/NN/Sv+
+         27xO+a4Yx2qB6AI2fW7U9fheqeJK9cDuK0zNY7r29NEZiYtmV9U2sceI+Zj6YkrfZL8l
+         USwj1DSJpuOpLcEJriOU5wkQqhIupxbrUHQn20H/rge84zQX2lvGygL8zmwOorsqtua2
+         JZ0CAW2uKZNgArkwSKlHdAtW7O4oc8EkMifaURN8ttm3K4HW0G3j/iVtOtYzXA4F5mme
+         BhMt70b1TVdqAlme5tD1ydJxg+nQQFgNMxlj54oHyiV7fNb4SUTHBPALP3aQvNvW/twz
+         sTRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578944; x=1798183744;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qQuIoEy9ScGj1Oh2ISRLOkML76an+F/kLjMykYgrKDQ=;
-        b=LljZUpJgdnII5/nQUuI/4FlxiUAEeX1Y6Kk9RJoaa4a++Pecjir3kqipIY6NWhmUn7
-         Xjf3vGB3XLz9XviQdeRzcU51joUgOD/sPs5G03bEebHVNP71eUW2CVp3YlG5jNJs+maU
-         xoGghWUTaNiwXnddBBxwjOTOnmvrKFW5rZOqSL+9AqmC21w2whQhmVZMjlKa38LWfNXD
-         0IKfrJK9fo/Envv7g+9uddgDYoqk9vBllInaG4G4GeeBeesW/IFi1qkQ+83cHfLT3M94
-         IVcFuNzr3YkmZHt2mv5kw48hEHyzbcBwvSO2uAQ4XszCXuPW8dAXxtHHVOVgTNq4FtJw
-         wSuA==
-X-Forwarded-Encrypted: i=1; AL+hErFzmjWEnWkbs0QsQsMrmKXc4kezmWN85b/RdLM0++9cneEjOYxdfd+R6PezzHN5pdUxMALthI+DPL0v4Tc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeAIKCnpvryZMVgvq6vqoTyw9ghomZVqAmS+yy3OWP/o8PKKNN
-	rdsWkO6KUbcvYylUzGakPUoni/o9XeWBONvW+g48jJquXSLqPiqjRah2u+7d+2DCW85zbfju3kq
-	WMn78KpsAoWlKFK8/4SmudQ==
-X-Received: from pfbfn5.prod.google.com ([2002:a05:6a00:2fc5:b0:8e0:9043:9702])
- (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:a257:b0:8e0:5374:19a7 with SMTP id d2e1a72fcca58-8f210f22944mr3693379b3a.13.1797578943449;
- Thu, 17 Dec 2026 23:29:03 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:28:32 +0000
-In-Reply-To: <20261218072840.122022-1-cchihchien@google.com>
+        d=1e100.net; s=20260707; t=1797578947; x=1798183747;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LrOgVgoxFA0r65IS6982tSoTF4fW7SWBmXP0rXosxkM=;
+        b=NFUujPuTh9SIjsISJEGLORXW5Yk93Ub06pTON931m3nqS0nRQMQX5YZpWmmdPavb4B
+         CimP6OiCFI+by1Z9z8+wpb/v7yLdA/3ARjXhlfCI/8xvmN9SjPhERFj5+84zWeExg2sG
+         +yGpixFvbLtuayAmGc2jW/lDNeE8Qm3/CWyYOYCOaxV4F8jsvAJJIvVXaw7/M+Skj90W
+         +UooISjfx4rl8mfhcKEwWkpRzX91/VkaNBu6XT7Sz3PMp+xCypMJksvWZCAQglQnU4lr
+         mwZY1k0zpDABJUtcpdOaPb37B3/UTmRRzkagXzsPmoFKIrodvL8893Lzb21VNwtI+Fzv
+         EMkQ==
+X-Forwarded-Encrypted: i=1; AL+hErEV5z9Wd7y+PNWkc0uvMU+OICKQwXiZz/QvSXc7uINtLsvRLYXTyWe+eSQwdYr5Udndmuwy5tsyoGMvkUM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLSoZnaOzruItRZW3rdaUMhVVHsHxYK+P8vH+3JnjBW5w+U6Rf
+	+W/q6ag4Mmrc5Il64Tw2Itj2z0sn9uwsFqGl2rIsyKQ3QUZ3kJGPHfmm
+X-Gm-Gg: AZFdTZdWeIoZewwOv8blljnUO5sIz+0sbTFA0iQEVUWDFLf+AHA4FqHHiuwr/kpOHwO
+	lnA80x+KPgmPZQRC0XEyQYzqKjIBSpOH2RyNc6I8S01ft4nd5/Zek9wObVlBlNITbKk7PlvIWa6
+	G7e4AMR50WGyJ8G7vN/CzxqT08jA+LKZcvpjyjEF/Zl0IO74pMo3Gk+wt8bki5Fea54x89rxGcY
+	4H6EinbNdE8vj7x307Rz9cEBEREcPTtGjEfXTyEstPPqSAY0T9wnWjJ0pqYFrWnBHclNFEpHhvf
+	twJ/NYTrCyIDyz0xaykBSUe4i1iY1k9P+qJ3Je5fVmd6Wrj/clIJ9s4BELmbbJAg5Oq9kkR8l0e
+	jzp86vnPwwWZlYy88TTrZCjYSnjHpajWCONbudjRbwZKvxdyMjZrdyY5ogGZTPj5QVXRpuON0kg
+	do1LVnFDGkIVjFJjAX8949OyfNjZ2jeVpZWR6i0lPh20vCdfmbwEsb4lQZ9hzhTFwWMMAUeTKeN
+	R7pcsOXvkohTE95FC3dtAIq+9OcWivzNdkEG0BkGENrFKmKQoKkNnScGgRXDi81wQe22o2glvlc
+	ObaXTYwg5L1Wl2gVcV1rTRAPgtzjR+PVTl3iBTfci7csskl9JfeqWlXa2rVJRWCDlCr28ioWayo
+	=
+X-Received: by 2002:a05:6000:420d:b0:4ec:5562:2025 with SMTP id ffacd0b85a97d-4ec55622139mr7049522f8f.44.1797578946794;
+        Thu, 17 Dec 2026 23:29:06 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm17315382f8f.41.2026.12.17.23.29.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:29:06 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Matheus Alves de Almeida <matheus.aalmeida@inf.ufrgs.br>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] drm/vkms: support more formats and fix RGB565 regression
+Date: Fri, 18 Dec 2026 08:28:59 +0100
+Message-ID: <ayTgs8MUHsUdARf5@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260928005301.367977-1-matheus.aalmeida@inf.ufrgs.br>
+References: <20260928005301.367977-1-matheus.aalmeida@inf.ufrgs.br>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,439 +107,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218072840.122022-1-cchihchien@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218072840.122022-6-cchihchien@google.com>
-Subject: [PATCH 5/9] PCI/P2PDMA: Check PCIe Tag compatibility
-From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
-	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
-	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	"Chih-Chien(CC) Chien" <cchihchien@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Refuse P2PDMA mappings when the client (Requester) is configured for a
-larger PCIe Tag width than the provider (Completer) supports, or than the
-Root Complex preserves on PCI_P2PDMA_MAP_THRU_HOST_BRIDGE paths:
+On Sun, Sep 27, 2026 at 09:52:56PM -0300, Matheus Alves de Almeida wrote:
+> Hi,
+> 
+> This series adds support for RGB332, BGR233 and BGR565 writeback. This
+> is done with new helpers added to make conversion easier. It also fixes
+> a regression in the RGB565 write conversion.
+> 
+> The argb_u16_to_RGB565() code currently truncates the resulting
+> channels. This behavior was originally fixed by commit
+> ab87f558dcfb ("drm/vkms: Fix RGB565 pixel conversion"),
+> but the fix was lost during a refactor in commit
+> cc4fd2934d41 ("drm/vkms: Isolate writeback pixel conversion functions").
+> The rounding behavior has been restored using the new 
+> argb_u16_to_channels() helper.
+> 
+> Matheus Alves de Almeida (5):
+>   drm/vkms: make argb_u16_to_RGB565 round resulting values
+>   drm/vkms: support BGR565 writeback
+>   drm/vkms: add a helper for channel to argb_u16 conversion
+>   drm/vkms: add support for RGB332
+>   drm/vkms: add support for BGR233
+> 
+>  drivers/gpu/drm/vkms/vkms_formats.c   | 136 ++++++++++++++++++++------
+>  drivers/gpu/drm/vkms/vkms_plane.c     |   2 +
+>  drivers/gpu/drm/vkms/vkms_writeback.c |   5 +-
+>  3 files changed, 112 insertions(+), 31 deletions(-)
+> 
+> -- 
+> 2.43.0
+> 
 
-- Compare cached pcie_req_tag_enabled(client) against
-  pcie_cmpl_tag_cap(provider) in calc_map_type_and_dist() across all TLP
-  classes (no runtime PCI config reads, safe regardless of peer power
-  state), failing closed with dev_warn_ratelimited() when Tag
-  configuration is unknown.
-- Augment struct pci_p2pdma_allowlist_entry with max_tag_bits (0 defaults
-  to 8-bit) so cross-RP / ACS-redirected PCI_P2PDMA_MAP_THRU_HOST_BRIDGE
-  mappings with >8-bit Tags require host bridge(s) explicitly validated to
-  preserve the Tag width through the RC fabric. Keep existing unannotated
-  host bridge entries fail-closed at 8-bit until verified; same-switch
-  PCI_P2PDMA_MAP_BUS_ADDR classes remain unaffected when the completer
-  supports the client's Tag width.
-- Apply the same host-bridge Tag width guard when whole-device ATS
-  withholds PCI_P2PDMA_MAP_BUS_ADDR and routes through the host bridge
-  instead. Cache the whole-device ATS host-bridge fallback result in
-  p2pdma->map_types alongside the TLP classes so per-I/O lookups in
-  pci_p2pdma_map_type_tlp() avoid config space reads and allowlist scans,
-  and report the exact failure reason (unallowlisted host bridge, Tag
-  width mismatch, or unknown Tag configuration) from
-  pci_p2pdma_distance_many().
-
-Based-on-patch-by: Dongdong Liu <liudongdong3@huawei.com>
-Based-on: https://lore.kernel.org/linux-pci/20211030135348.61364-7-liudongdong3@huawei.com/
-Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
----
- drivers/pci/p2pdma.c | 250 +++++++++++++++++++++++++++++++++++++------
- 1 file changed, 216 insertions(+), 34 deletions(-)
-
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index 00b9644626da..38927aa68017 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -1061,6 +1061,7 @@ static const struct pci_p2pdma_allowlist_entry {
- 	enum {
- 		REQ_SAME_HOST_BRIDGE	= 1 << 0,
- 	} flags;
-+	u8 max_tag_bits;	/* 0 defaults to 8-bit */
- } pci_p2pdma_allowlist[] = {
- 	/* Intel Xeon E5/Core i7 */
- 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
-@@ -1143,15 +1144,16 @@ static struct pci_dev *pci_host_bridge_dev(struct pci_host_bridge *host)
- 	return NULL;
- }
- 
--static bool __host_bridge_allowlist(struct pci_host_bridge *host,
--				    bool same_host_bridge, bool warn)
-+static const struct pci_p2pdma_allowlist_entry *
-+__host_bridge_allowlist_entry(struct pci_host_bridge *host,
-+			      bool same_host_bridge, bool warn)
- {
- 	struct pci_dev *root = pci_host_bridge_dev(host);
- 	const struct pci_p2pdma_allowlist_entry *entry;
- 	unsigned short vendor, device;
- 
- 	if (!root)
--		return false;
-+		return NULL;
- 
- 	vendor = root->vendor;
- 	device = root->device;
-@@ -1164,16 +1166,16 @@ static bool __host_bridge_allowlist(struct pci_host_bridge *host,
- 			continue;
- 
- 		if (entry->flags & REQ_SAME_HOST_BRIDGE && !same_host_bridge)
--			return false;
-+			return NULL;
- 
--		return true;
-+		return entry;
- 	}
- 
- 	if (warn)
- 		pci_warn(root, "Host bridge not in P2PDMA allowlist: %04x:%04x\n",
- 			 vendor, device);
- 
--	return false;
-+	return NULL;
- }
- 
- /*
-@@ -1187,15 +1189,86 @@ static bool host_bridge_allowlist(struct pci_dev *a, struct pci_dev *b,
- 	struct pci_host_bridge *host_b = pci_find_host_bridge(b->bus);
- 
- 	if (host_a == host_b)
--		return __host_bridge_allowlist(host_a, true, warn);
-+		return !!__host_bridge_allowlist_entry(host_a, true, warn);
- 
--	if (__host_bridge_allowlist(host_a, false, warn) &&
--	    __host_bridge_allowlist(host_b, false, warn))
-+	if (__host_bridge_allowlist_entry(host_a, false, warn) &&
-+	    __host_bridge_allowlist_entry(host_b, false, warn))
- 		return true;
- 
- 	return false;
- }
- 
-+static int host_bridge_p2p_tag_cap(struct pci_dev *a, struct pci_dev *b)
-+{
-+	struct pci_host_bridge *host_a = pci_find_host_bridge(a->bus);
-+	struct pci_host_bridge *host_b = pci_find_host_bridge(b->bus);
-+	const struct pci_p2pdma_allowlist_entry *entry_a, *entry_b;
-+	int cap_a, cap_b;
-+
-+	if (host_a == host_b) {
-+		entry_a = __host_bridge_allowlist_entry(host_a, true, false);
-+		return (entry_a && entry_a->max_tag_bits) ?
-+			entry_a->max_tag_bits : 8;
-+	}
-+
-+	entry_a = __host_bridge_allowlist_entry(host_a, false, false);
-+	entry_b = __host_bridge_allowlist_entry(host_b, false, false);
-+	cap_a = (entry_a && entry_a->max_tag_bits) ? entry_a->max_tag_bits : 8;
-+	cap_b = (entry_b && entry_b->max_tag_bits) ? entry_b->max_tag_bits : 8;
-+
-+	return min(cap_a, cap_b);
-+}
-+
-+static void pcie_p2pdma_filter_tags(struct pci_dev *req_dev,
-+				    struct pci_dev *cmpl_dev,
-+				    enum pci_p2pdma_map_type *map_type,
-+				    unsigned int tlp_flags, int req,
-+				    bool verbose)
-+{
-+	int cmpl, rc_cap;
-+	unsigned int flags;
-+	bool has_host = false;
-+
-+	cmpl = pcie_cmpl_tag_cap(cmpl_dev);
-+	if (cmpl < req) {
-+		if (verbose &&
-+		    map_type[tlp_flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED)
-+			pci_warn(req_dev, "%d-bit Tags enabled for requests but %s supports only %d-bit Tags as completer\n",
-+				 req, pci_name(cmpl_dev), cmpl);
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+			map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		return;
-+	}
-+
-+	if (req <= 8)
-+		return;
-+
-+	for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
-+		if (map_type[flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE) {
-+			has_host = true;
-+			break;
-+		}
-+	}
-+	if (!has_host)
-+		return;
-+
-+	/*
-+	 * Cross-RP routing inside a Root Complex is not architected by PCIe,
-+	 * so endpoint config space alone does not guarantee that the RC
-+	 * preserves >8-bit Tags on PCI_P2PDMA_MAP_THRU_HOST_BRIDGE paths.
-+	 */
-+	rc_cap = host_bridge_p2p_tag_cap(cmpl_dev, req_dev);
-+	if (rc_cap < req) {
-+		if (verbose &&
-+		    map_type[tlp_flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
-+			pci_warn(req_dev, "%d-bit Tags enabled for requests but host bridge routing to %s supports only %d-bit Tags\n",
-+				 req, pci_name(cmpl_dev), rc_cap);
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+			if (map_type[flags] == PCI_P2PDMA_MAP_THRU_HOST_BRIDGE)
-+				map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	}
-+}
-+
- static unsigned long map_types_idx(struct pci_dev *client)
- {
- 	return (pci_domain_nr(client->bus) << 16) | pci_dev_id(client);
-@@ -1205,8 +1278,15 @@ static unsigned long map_types_idx(struct pci_dev *client)
-  * One cache entry holds the routing of every TLP class, four bits each,
-  * indexed by the &enum pci_p2pdma_tlp_flags combination that selects it. An
-  * absent entry reads back as PCI_P2PDMA_MAP_UNKNOWN in every class.
-+ *
-+ * Four additional bits above the TLP classes cache the host-bridge fallback
-+ * result used when whole-device ATS withholds PCI_P2PDMA_MAP_BUS_ADDR, so
-+ * the per-I/O lookup avoids config reads and allowlist scans.
-  */
-+#define PCI_P2PDMA_MAP_ATS_HOST_SHIFT	(PCI_P2PDMA_TLP_CLASSES * 4)
-+
- static_assert(PCI_P2PDMA_MAP_THRU_HOST_BRIDGE < 16);
-+static_assert(PCI_P2PDMA_MAP_ATS_HOST_SHIFT + 4 <= BITS_PER_LONG - 1);
- 
- VISIBLE_IF_KUNIT unsigned long
- pci_p2pdma_map_types_pack(const enum pci_p2pdma_map_type *type)
-@@ -1276,11 +1356,13 @@ EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_map_types_unpack);
-  * ports per above. If the device is not in the allowlist, return
-  * PCI_P2PDMA_MAP_NOT_SUPPORTED.
-  */
--VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
--calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
--		int *dist, unsigned int tlp_flags, bool verbose)
-+static enum pci_p2pdma_map_type
-+__calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
-+			 int *dist, unsigned int tlp_flags, bool verbose,
-+			 enum pci_p2pdma_map_type *ats_host_out)
- {
- 	enum pci_p2pdma_map_type map_type[PCI_P2PDMA_TLP_CLASSES];
-+	enum pci_p2pdma_map_type ats_host = PCI_P2PDMA_MAP_UNKNOWN;
- 	struct pci_dev *a = provider, *b = client, *bb;
- 	struct pci_dev *a_child = NULL, *b_child = NULL;
- 	struct pci_host_bridge *provider_host, *client_host;
-@@ -1289,9 +1371,11 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 	bool cpu_p2pdma, host_allowlisted = false;
- 	bool cache_store = false;
- 	bool host_fallback = false;
-+	unsigned long packed;
- 	unsigned int flags;
- 	int dist_a = 0;
- 	int dist_b = 0;
-+	int req = 0;
- 	void *old;
- 
- 	if (verbose)
-@@ -1461,15 +1545,60 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 				map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
- 	}
- done:
-+	if (provider != client) {
-+		bool any_supported = false;
-+
-+		for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++) {
-+			if (map_type[flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED) {
-+				any_supported = true;
-+				break;
-+			}
-+		}
-+
-+		if (any_supported) {
-+			req = pcie_req_tag_enabled(client);
-+			if (req < 0) {
-+				if (verbose &&
-+				    map_type[tlp_flags] != PCI_P2PDMA_MAP_NOT_SUPPORTED)
-+					dev_warn_ratelimited(&client->dev,
-+							     "unable to determine Tag configuration (%d)\n",
-+							     req);
-+				for (flags = 0; flags < PCI_P2PDMA_TLP_CLASSES; flags++)
-+					map_type[flags] = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			} else {
-+				pcie_p2pdma_filter_tags(client, provider, map_type,
-+							tlp_flags, req, verbose);
-+			}
-+		}
-+	}
-+
-+	if (map_type[PCI_P2PDMA_TLP_TRANSLATED] == PCI_P2PDMA_MAP_BUS_ADDR ||
-+	    map_type[PCI_P2PDMA_TLP_TRANSLATED | PCI_P2PDMA_TLP_RELAXED_CPL] ==
-+	    PCI_P2PDMA_MAP_BUS_ADDR) {
-+		if (cpu_supports_p2pdma() ||
-+		    host_bridge_allowlist(provider, client, false)) {
-+			if (provider != client && req > 8 &&
-+			    host_bridge_p2p_tag_cap(provider, client) < req)
-+				ats_host = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			else
-+				ats_host = PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+		} else {
-+			ats_host = PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		}
-+	}
-+
-+	packed = pci_p2pdma_map_types_pack(map_type) |
-+		 ((unsigned long)ats_host << PCI_P2PDMA_MAP_ATS_HOST_SHIFT);
- 	rcu_read_lock();
- 	p2pdma = rcu_dereference(provider->p2pdma);
- 	if (p2pdma) {
- 		old = xa_store(&p2pdma->map_types, map_types_idx(client),
--			       xa_mk_value(pci_p2pdma_map_types_pack(map_type)),
--			       GFP_ATOMIC);
-+			       xa_mk_value(packed), GFP_ATOMIC);
- 		cache_store = !xa_is_err(old);
- 	}
- 	rcu_read_unlock();
-+	if (ats_host_out)
-+		*ats_host_out = ats_host;
- 	if (verbose) {
- 		pci_dbg(client,
- 			"P2PDMA ACS: final provider=%s result=%s(%d) tlp-flags=%#x distance=%d unreadable=%s cache-store=%u index=%#lx\n",
-@@ -1491,6 +1620,14 @@ calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
- 	}
- 	return map_type[tlp_flags];
- }
-+
-+VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
-+calc_map_type_and_dist(struct pci_dev *provider, struct pci_dev *client,
-+		       int *dist, unsigned int tlp_flags, bool verbose)
-+{
-+	return __calc_map_type_and_dist(provider, client, dist, tlp_flags,
-+					verbose, NULL);
-+}
- EXPORT_SYMBOL_IF_KUNIT(calc_map_type_and_dist);
- 
- VISIBLE_IF_KUNIT unsigned int
-@@ -1513,10 +1650,10 @@ EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_client_tlp_flags);
-  * Take the Address Type from @tlp_flags rather than reading the ATS Enable
-  * bit again, so the policy and the class it applies to always agree.
-  */
--VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
--pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
--			   bool per_mapping, unsigned int tlp_flags,
--			   enum pci_p2pdma_map_type type)
-+static enum pci_p2pdma_map_type
-+__pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
-+			     bool per_mapping, unsigned int tlp_flags,
-+			     enum pci_p2pdma_map_type type, bool verbose)
- {
- 	if (per_mapping || !(tlp_flags & PCI_P2PDMA_TLP_TRANSLATED) ||
- 	    type != PCI_P2PDMA_MAP_BUS_ADDR)
-@@ -1526,11 +1663,47 @@ pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
- 		"P2PDMA ACS: provider=%s bus address withheld; ATS is enabled for the whole client\n",
- 		 pci_name(provider));
- 
--	if (cpu_supports_p2pdma() ||
--	    host_bridge_allowlist(provider, client, false))
--		return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+	if (!cpu_supports_p2pdma() &&
-+	    !host_bridge_allowlist(provider, client, false)) {
-+		if (verbose)
-+			pci_warn(client,
-+				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not allowlisted\n",
-+				 pci_name(provider));
-+		return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	}
- 
--	return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+	if (provider != client) {
-+		int req = pcie_req_tag_enabled(client);
-+
-+		if (req < 0) {
-+			if (verbose)
-+				dev_warn_ratelimited(&client->dev,
-+						     "unable to determine Tag configuration (%d)\n",
-+						     req);
-+			return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+		}
-+		if (req > 8) {
-+			int rc_cap = host_bridge_p2p_tag_cap(provider, client);
-+
-+			if (req > rc_cap) {
-+				if (verbose)
-+					pci_warn(client, "%d-bit Tags enabled for requests but host bridge routing to %s supports only %d-bit Tags\n",
-+						 req, pci_name(provider), rc_cap);
-+				return PCI_P2PDMA_MAP_NOT_SUPPORTED;
-+			}
-+		}
-+	}
-+
-+	return PCI_P2PDMA_MAP_THRU_HOST_BRIDGE;
-+}
-+
-+VISIBLE_IF_KUNIT enum pci_p2pdma_map_type
-+pci_p2pdma_client_map_type(struct pci_dev *provider, struct pci_dev *client,
-+			   bool per_mapping, unsigned int tlp_flags,
-+			   enum pci_p2pdma_map_type type)
-+{
-+	return __pci_p2pdma_client_map_type(provider, client, per_mapping,
-+					    tlp_flags, type, false);
- }
- EXPORT_SYMBOL_IF_KUNIT(pci_p2pdma_client_map_type);
- 
-@@ -1595,13 +1768,9 @@ int pci_p2pdma_distance_many(struct pci_dev *provider, struct device **clients,
- 			    pci_p2pdma_client_tlp_flags(pci_client, 0);
- 		type = calc_map_type_and_dist(provider, pci_client, &distance,
- 					      tlp_flags, verbose);
--		map = pci_p2pdma_client_map_type(provider, pci_client,
--						 per_mapping, tlp_flags, type);
--		if (verbose && map != type &&
--		    map == PCI_P2PDMA_MAP_NOT_SUPPORTED)
--			pci_warn(pci_client,
--				 "cannot be used for peer-to-peer DMA with %s: ATS is enabled for the whole device and the host bridge is not allowlisted\n",
--				 pci_name(provider));
-+		map = __pci_p2pdma_client_map_type(provider, pci_client,
-+						   per_mapping, tlp_flags,
-+						   type, verbose);
- 
- 		pci_dev_put(pci_client);
- 
-@@ -1920,7 +2089,7 @@ pci_p2pdma_map_type_tlp(struct p2pdma_provider *provider, struct device *dev,
- {
- 	struct pci_dev *pdev = to_pci_dev(provider->owner);
- 	unsigned long cache_index, cached = 0;
--	enum pci_p2pdma_map_type type;
-+	enum pci_p2pdma_map_type type, ats_host = PCI_P2PDMA_MAP_UNKNOWN;
- 	struct pci_p2pdma *p2pdma;
- 	struct pci_dev *client;
- 	bool provider_state;
-@@ -1961,11 +2130,24 @@ pci_p2pdma_map_type_tlp(struct p2pdma_provider *provider, struct device *dev,
- 		 pci_p2pdma_map_type_name(type), type, provider_state);
- 
- 	if (type == PCI_P2PDMA_MAP_UNKNOWN)
--		type = calc_map_type_and_dist(pdev, client, &dist, tlp_flags,
--					      true);
-+		type = __calc_map_type_and_dist(pdev, client, &dist, tlp_flags,
-+						true, &ats_host);
-+	else
-+		ats_host = (cached >> PCI_P2PDMA_MAP_ATS_HOST_SHIFT) & 0xf;
-+
-+	if (!per_mapping && (tlp_flags & PCI_P2PDMA_TLP_TRANSLATED) &&
-+	    type == PCI_P2PDMA_MAP_BUS_ADDR) {
-+		if (ats_host != PCI_P2PDMA_MAP_UNKNOWN) {
-+			pci_dbg(client,
-+				"P2PDMA ACS: provider=%s bus address withheld; ATS is enabled for the whole client\n",
-+				 pci_name(pdev));
-+			return ats_host;
-+		}
-+		return pci_p2pdma_client_map_type(pdev, client, per_mapping,
-+						  tlp_flags, type);
-+	}
- 
--	return pci_p2pdma_client_map_type(pdev, client, per_mapping, tlp_flags,
--					  type);
-+	return type;
- }
- 
- /**
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
+Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
