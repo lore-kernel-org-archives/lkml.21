@@ -1,77 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622573;
-	b=pE88QSdE3xh30dMgBxwUU5ehMwXJC10KRzgbhHOibjGSaN46X836d7QHD3wX/lwM1RT1
-	 hHRSeu6i6qQjerkSyZILDhmFsJCHieKcSGaUlUod/3GVkD8G0Rj+Dl0GgK9Bg21cvLSQH
-	 ug5r+HF+Ak4okwdPr6C+r43v5tEGS74vWpFgxgZeLIzkctalsJJULOwxSfBcnvwCtocsp
-	 edTDclrnz3I0l70V1X5/Va4qiIgF+oHtMfZpY/e1S2WUKqE9WtEN6XnDu86tWvD1iyGOM
-	 Q4hqiaIF3PB//bAZRZxCpGqdpmOjRF16hlOxIbWck7Hh1/yiOQomMCEYqJTgoNkKcMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622573;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
-	b=ktR8/CdE4SxaDt4xAYSm8FciK7t0RZrXECPwsxN20RguByDpu2CvaSDsUlcWYNvB9Gpp
-	 fsYbpJfY7PO4aZS7240L3KBHtzVQuqx/dhGLnTYLZ4T/LZTjFTFB79ewEUNL9mxJPJVcG
-	 mmtmm513UyPmhJgmzx2SsGh+2aj0rIoVijktqrT11g2+k6C3jxjzJTsSoerTuyrr1ipUC
-	 ugnIdiWul7hn5Vc9zcMAk79IfGpWqysbf2Pa4Mxd8k8qpPC8IszUhr5SArzdY7+RGkVrB
-	 5EVNh+rvH7rFZEOVCLxuJMIftmdp4fJnC+am3DS0HGBnjZ7SBfBj9/htNhgzyG4epWw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797622632;
+	b=bl+3nPfa7FR0jy16RX0u+sA0R1JQqXXjYF6A5nQRzyNR9e+bxnOUhfK57IvCpn5bAOZ+
+	 xl7QAatOLMtyH/W5B8POz4eJTC0syoelnDqIWGtvZwt6/1AWtGItkxXwKqU7Lsz5QlEch
+	 xE7E1unnQ7FN0sKpdi4spjuNJ9L9NPZMoHyJZtCGqH3q7I5JyiT97i8+m3Q52ATqH59AO
+	 HZ7O5IKQw/l4O0j2IRKvJSUVrpgt786nqcPIFn76g52/JgUHAcSnFaE/E8Lreq4c/myUv
+	 rKSQTSuis731VWNmouqlpeGUhCZ34Y9blpaHzfQGTXBg4Dhei/6Jpxq8qNBsUQYXGJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+	b=VB9kr0LxDMUagnFjXW3f3yEBt7+6tHj+qEqSE/vK2hXTmDlt3e5hlkWfZA+yOecbJisP
+	 4W/gof53VPDjgPcgUuEnbM+XguUjEm0CULLK/Uo64qMk8Jzl6I6R9jPD/bfXShk0M2JlW
+	 eAY9FWMPUH2Y5gyhfV/h0wJaiIYdsvdONaFumU3GdRyKWo1isHJeeivhqiROUwpIuVHUQ
+	 bt9w4ouWizj+GLo19SdJ9OS/9LEg1fHNpF+8argxska/aMCNbqK2swZJYYkbpa2roBz0j
+	 TmfsdtbE5u357YXH+fZFYzhoZaQxDrSQ4pUbbMtEDUuufWGi8/B8wOqxVAp6LFjPL4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Vb1HqdzB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7B66606A32D;
-	Fri, 18 Dec 2026 19:36:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5116C606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:37:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5116C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B2B611F000D9;
-	Fri, 18 Dec 2026 19:36:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622573;
-	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YxtjbJrQPvZnyhOpatqF/rQztLHdJn5nPhwUWwCEaSem1YfcFiYNvO1EC2u/roDrC
-	 JTJRxMY52sbW0Y4/vYV6FdIwSXJW2BKun7jZc9thlWaWcK6zpZ9aK+Shd4euE7E2ur
-	 6gVPhb5rLVSA1TX4K6Zc2qboHwXeSH8YpJBFPKgc+TdOYgBvoarsjPLrtUuYvUgU0L
-	 NipHsQkncXQpQkTI4QbEDWLDfJroGEQY7w5T7xgbhKNhl8hr5TFhxG6mgzo9f7t//C
-	 vFUISBASc9TXCHrZZfTPyzoBtq+ysG6ApyiLBB1XNbJyWpm7YGyK73Pgaj0AJhF4nD
-	 JTHw25dv+/eqQ==
-Date: Fri, 18 Dec 2026 21:36:09 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 35/38] docs: trusted-encrypted: Correct the TPMKey
- field descriptions
-Message-ID: <ayWLKe5uagme5XP6@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-36-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=Vb1HqdzB
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f04e3bf46dso16233295ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:37:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797622632; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KnoiP6n9hNfJqR4OFEhi4mzAdVfeUN1IVnZHOKQ12MoTMjySy0Fx3SAKYBEoEIkxk+
+         oeDRYe4kJaWcB7+jlYF1R5n+CKD/KUtfxp1HpQoDAXzrmnoMAjPlANnwkXnxC5rpfRL6
+         I45QeZt7idi4NWa8EzerIJOqgYyAegMbW6J3LoIDriS3crEDYVzVbP+Rtlc7/NOzcXr8
+         a3qVXTatpYFLDoGgVSg7/rWUomxKPynjyL/Oz9rsiZBhCjNaZQTZH5trIwP7qmHMcUS1
+         RnKWKuX5yXFusfXYQ/pZHtIK58Fu0909hJnx7Im4CV2QZlceU9mmpItyEHcPu9Eq9TsQ
+         U5yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        fh=KdCNomTijrGI73c96EfnkFWNF8D6vMussf4tfiSOcM4=;
+        b=Oh7iBywxpIaDeH+hTk5kiJ22dc1U9zgDCfDJL6MOzGQ+SrB5kLtZLT03FNRctmH0nm
+         GLYnnv40BDxDfBgvhhsKsX/iSgYvOAp4gffFTa0IDtr+o/OCl+P+Z91zxGGBSqzaK4O5
+         Ei3Jjf/7S4NGbkqsvg2UQsQ+jiqhNaEWyn0XM14LajOUBHuo6SznpjfGw6zi8/OyJW9J
+         aYZUMyjiALsf3vMuQLEBBHQSav8faCyjXS6FpgbnHRnVuawlAxFhThQnNi2WFYhFKHMD
+         0x9+nHU5uGg9+sFBV5urGrsCp99taHrW3CQZWdAY/wK5z7bfCJQpyl2g/SKjtxMi3pSf
+         Hnfw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1797622632; x=1798227432; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        b=Vb1HqdzBj/vDc1hL5G/sBy0Mw1mF/T5Chbcy6PKizBh7DaikavFzJxyvbNbyxMeoRI
+         txhxWYDViIU8lAJpjf5jS9ValZoGv8GfOaCeO4A+H2kfxP+fZIfHbadstbf0N3UaEQhZ
+         Q6wPIEiHbzYD2iWStLGab8KquqgEx8o3DiLQ37tNEu/crGv+H4UP40MW9TAd7Lm9vGDm
+         vS8QKKR5alkeKThgKcAbjpVool/1grecB4Vnu5S/EtHbOo/Tzjf7ql7YoVmMnFtauXNn
+         TzsLTShgJIzcWkLz76gUkwT1KG4Z8EImUWmTXDSMoZ4RluchPsbTW4jpfiXQAbo65xx7
+         l5Bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797622632; x=1798227432;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cTKu1KdDhGnbYebbXVc7TeJuv2SoU2tvcWkJajUMKFY=;
+        b=HRBdjDuz66HZzeEhCKIp5dlOwzbY5uQZF0Db0Id9Wd7mPOK1Xg+XWGbvJvsokg3muQ
+         wyobahLTFqqfiQ7fwH4XrYkptIgbDTK4/ocLe2Wz9JcMIJCxv2qIQZT3bqllvTsnNuRv
+         9S+KTLTPnFAHvXlcPjhRMPM8rYDHjvJXBAlFPbTreA/gnjSNy4//nAWU4yM9PlvdXbg3
+         8Tl4Z69dgyDw/bqRcF9osk7wrG5q9f9p8pG76Pl4EMOB1O1CIEsr0XQjusu3udh+HYn6
+         IWwWAdzRepZ8s+42mAZGw0Hjuu09Glsm7iaflpc1cVh77y/DpJZJD4qRykYKtxSXpnf0
+         OtCQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6KJnrqBDnOIr1l7uigQrAedcaBYpb0fbIc0i2CBGJgrim8k8O7nqiQChONLQ0v3TrJsGVf3lnHn3MUzY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1j8pygdyqvG6/fM790PAo7IzH+4GKwstsrx+eTTLuElHD/MzP
+	bz3pOBtghEZvAirdH03i2UlEK+y/w2T+5knzWB2EoP1gd8VWnUzQM01ozofD3j0/YYJLF35l8VK
+	+uYJyvE2FFpSsghw6kYUts4zG5vsK2oUJ03lZ8FYV
+X-Gm-Gg: AZFdTZezT0MjAthwAtHRtWots6sPRPpiw5f4L1Ed6WOVtaWM3Nfe91bYF+J0yREDgkI
+	rPPCT6fFrNxKagDXpO2MjOL1C72e4ajsvjhVHumz41IbcA8xz8xaBKunEEGDae2oBHuT94DlgG5
+	Rz7LTYurLJiQiru6KVT53U1IgteugOIH9CPfKsu/oKWaTawj7zDk8dJFbVHhEVH0jZ8oUpUSfvo
+	LO1uY4d0olk789nnz2OGqgwxXmVKJOVb7e0mmfsFXTgOUAydx5JgdeZZCw3U4AOZnBhma3xRRjc
+	2kQRXVvLxli+P+rJw76C7D3IQ0veCEkqbUMTrvYoCTBx2Ugf26hKTASBK5hsdwYSFu3zG2ecFfm
+	PBwmWrIdE9rUHnAHgCneiF+K/r/uBHIykOwRQ5odjZgUNtpuPGqObn8ht65bNoCPd2OMh8iDdCD
+	cl0AtQqZzzGqFA
+X-Received: by 2002:a17:903:3245:b0:2ef:cf8a:622f with SMTP id
+ d9443c01a7336-2f548b6ea15mr61250205ad.17.1797622631697; Fri, 18 Dec 2026
+ 11:37:11 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,25 +105,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-36-jarkko@kernel.org>
+References: <20261218071613.496639-1-xmei5@asu.edu> <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+In-Reply-To: <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+From: Xiang Mei <xmei5@asu.edu>
+Date: Fri, 18 Dec 2026 12:36:59 -0700
+X-Gm-Features: Aa3M54p8LvGvwefeFlNf-ThNmuyBz8q06VMrXokvwySvXFn24K7qLK5EHClMuAw
+Message-ID: <CAPpSM+SdY5BQTN+08PDN_6_YgpCo5KcnAeU9eVD477asa4tZNg@mail.gmail.com>
+Subject: Re: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an
+ ethernet header
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, co+aeef9ea503bbb0ee@bugs.sh, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 01:51:03AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TPMKey field descriptions swap the public and private areas and omit
-> their size fields. Describe the complete TPM2B values, the plaintext limits
-> for new and loaded keys and how emptyAuth and blobauth= work.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Fri, Dec 18, 2026 at 5:44=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> > Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000=
+ Ethernet device driver")
+>
+> How did you decide on this commit?
+>
+>         Andrew
 
-I've rewrote most of this and other documentation patches to be more
-trimmed and consistent (not yet pushed).
+Thanks so much for your review.
 
-One infrastructural change is renaming tpm2-sessions.c into
-tpm2-integrity.c because it has turned into central of software crypto
-associated with TPM2.
+Sorry for the wrong fixes tag.  I blamed the touched line, got
+7f247f5a2c18, discarded it as only a partial check, and fell back to the
+initial commit.
 
-Br, Jarkko
+At 55d7de9de6c3 the frame is skb_clone'd into the URB buffer, so the
+over-read hits device bytes so no uninitialised slab.  The leak needs the
+fresh allocation from ec4c7e12396b.
 
+v2 was sent at:
+
+https://lore.kernel.org/netdev/20261218193514.1371508-1-xmei5@asu.edu/T/#u
+
+with only the fix tag change.
+
+Thanks again,
+Xiang
