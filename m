@@ -1,89 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576160;
-	b=OOARLot4V3N9Cfs7BW4IVWT5x7DKAEhVfeC98hKXlXJUGMdbruOZyRnutQGENlaL8wvb
-	 qVV03p1HuianfXMgd+mhMtX03JdrA+HT+ztIOLYH/QPVbyt52E/ONf6STXM6F8q6T6/N1
-	 Mg2Orm/iQrReQ8U71JOnQD+zlQ0wgTBRjkr6M5QlE0py3OHc0GEHVDPPcWYBQ1DmSzVto
-	 xMvlK8mv7yOIxhsDYnKUSdolfeFGQVm/JKWZaFzoaNF5rBmOvl6dkRqcGAV9YkZdZO2d5
-	 GOvgVdCIhtRUYG+4W3TWZk2LlimOAJBeVl9iCrD2zUbpc/UDQuX+OWj+2ZvBGR+g3ZA==
+	t=1797576224;
+	b=bkVEWiLFcqK7ZtXqi76a2gIViNYZ65jRk1ilJGixmZUs4Q113L3/5OtTCydwrCz7uHE3
+	 5G2n7yrKs3aBxAjXA7wf+ZetxZ/UaRKLi3YN6CvoZngmjCA84Ozhr1Gf51r+zHlskVg0H
+	 dyA+oymcMc7+07xTm9phH+yWo50kjWV4ZIquensRXjrqMYK6cZ1xHlKWZl39pSQO74BY/
+	 pbcjjXt1KIgO91nPV2E/N1tQq3lMat56xyCdGdlkBUV43Jw8XDEbIULWD2CZOOV1lvwnh
+	 qPdbtb9oKa3FOElYJgu2s+Ir90vaydt1Yah6Re8UFdQHKs9TQcR1TBESzuvltGonLvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576224;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kdG0nYDlsFtvq3MYBOKj0/XF9djRgRce/r7xAihzu7c=;
-	b=PFw5bVKLX8dbXQ46cXkrQOlqaRfaYwpJjPvg68zAg4Q3JDTHqT1ZkoKHGTbwpcVg29g4
-	 QklLlBGg+lG17nVWCk9LNy8/J9VcMxDUV3wNUDxuYNXsd0tgk4RwYtqL+t3bmfed0N/ly
-	 6gXyM/OINoa1Pxggm8UGJHDEcjvOz0dZ8jE4iTqMnmBBKxeQ+ZO26uH9D2TpgBsEAOK+d
-	 eYflT1+7Z20xESa3zqkY/ZLKIUNAysLSglEyyOP0TzRiqd8tisnAVCJmNz+szbVLCKraJ
-	 62RbivHIPlOIGyv5LOrPqpYz9plGQNn8ph9B08COpYxj6bGsOCdhG6KbexnxpBOWBuw==
+	bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+	b=vfARDXwi6j/QZDyI9uIiCjvGcFCi4kqTp/+20pioDmxUhiNq9mafjULwvuqG5yT0iWPi
+	 S3K10BHWoiCtFR65u1jy+rBoR+AXqjN1RnyPNq9j1y6lz8GmPEaj9QDVfRw3VBbhemTks
+	 +JhG6eT6EFEZNeD6nYZcmLmFy6ma2eaecZpb/hRR47+Dj0cBGG946rDWGimFZWWNEiyp2
+	 fXFrJ0nGvI8tE/s8O86RNDyu66qmF6xfuEnpGB6oOfEHVlxSw+mQPD3qhT2x5dpqCQ+Sm
+	 bZsxo9/QT6pQpxv4lPZVltXWnsUdV7MEoQYAzCJbdI+CHDuh40RT8dWacv6bCA+eOLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7f8+jQ;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9116606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:42:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9116606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BA1606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BA1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7f8+jQ
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4a77761ff8aso909641fac.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:42:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1754678c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576159; x=1798180959; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kdG0nYDlsFtvq3MYBOKj0/XF9djRgRce/r7xAihzu7c=;
-        b=Sk7f8+jQbt+a6ExTa+559HPUdHYTPECa0rrHFcsSIgB0Sc9pI//zEZuWzGGvgJn0nn
-         p8DAeXd8DlJeC2PVYObOqL/yRup7+UN0Z8CgC9tq0v7Hxqs5ihOMLI3HzQKibNLsoovo
-         q/+4Vmq5hlSn+ysdAqwpCVDMLtm5esH4pJg2Vn53IHVbyCEIg6IC8Z//oxDuVARwgmut
-         /dxZBTkO6ZEjz6JRWhaFnuF9HvKDtAv8VxP/0zC0wAGOZmidPVJfpb5NOmNRULTVteei
-         PEALHb620AWwAWaAV454xfYEzP4Ki10cvsyoRabwED4aQwRsPSeOO0LAPFfC8tArnYwf
-         d7aQ==
+        d=asu.edu; s=google; t=1797576222; x=1798181022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+        b=ILJsi4AuZrHLmiwt72LA9DxCu935zoNpqwq+mW+sChhDuU4jm5N+Kx3Ykd9BSKr5XY
+         UuqraA9cchHenW88ENpiPgCLlsJlKTgpAauT7qTR+l4bub18F0YTKOaiYWGEVvRud1Jh
+         oWSVXgX0fMP8A862JwIIdj6PuVid+HjCENaru3QR9+NkkNGHMOa2q3nHcFaBgkEtcFIV
+         IVpowZKPPTfz86WetKvq6H0UwnEmPCXHcZwapvceNUkYnomklgSD9o2NQ95Z3PS5S/G3
+         DuFgs/xCwxDzDYERXV6k4MaqQbK1J6pIAOBCiqXYaBp/kEdCSEe/cdAQh5WJfwiVUkOC
+         o1mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576159; x=1798180959;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797576222; x=1798181022;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kdG0nYDlsFtvq3MYBOKj0/XF9djRgRce/r7xAihzu7c=;
-        b=wzsGY9pDSYln7kjVuGGKh6EUsXUSolGTv4WguXdfd1ftrsNiG2qW5PMyVw0XXzy3R3
-         wMDMaYU+3UOnU1CnYZZp783Wa17zjZeziOq4NOJcSoXOK+Fp4y6iRGPSu2eVLTF3sMSk
-         CSFA66R8uRI9El9ljQ8DV+590obfdRXJTcOgAPc3wlV8LQSPvlXHBlCFRLWuYObAO6/u
-         lumXgb57UzaRLrWZIAiRv7r8g/rnNlhhy5fqJRUe62A+HCQSaL0fVGbRXITAfBnkxwfb
-         U4dAYMPtUPJkZ5/FO0TPjzUaPKhKL+iiR77u1bk7NvY6lab1K1Tz+S/CZOf85xN4+c6f
-         ANBA==
-X-Forwarded-Encrypted: i=1; AL+hErFBspSIjNunJvffEedz8NigB1Us9khxMtxovGLxrEljnE4+2jNZZh3MKBCq3bghCNbgjcjv1schBKehlDM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDZlebhW7z4mygHvTo4cIGjN2lIUFV/ca0cdpF8ACnOPqF+Pu6
-	d4H+rfwQY5TFShAh3/QMqwy6+AUsQqxOj/P8Ip/zbowx5BXFn4V++koQ
-X-Gm-Gg: AZFdTZfAvCp551dEEl8JJ/UuSaHwz064uSSh4XPrPSQdyM/IFPJPgIW6qz2bTzHBT+R
-	4oKhdV97YIhLGqQOAQTXNQO3YG93Epj0UQgkvk1TUsfSqqJ/grs51heCZMCA3ekHExzaY4F6N7g
-	GL/BMEnO/OWqtPC2OQhdjW/MOEfneqd8WdY54g80rVrXLi+tgAQFX4nXf1H/a7YilYw9N/4s3yw
-	ic1t4mLKMY2jbhdFmwT2V2Z+TqyL4AMQIhFlw2i/0tNLQPM5DtYoabBed7JjUNDScjq2P+SiZ37
-	T6rjQO8MgG0slcKrI8krY0IWEPW87MPF8B8tHUEfgweSPDdw272Pu8yaIzWF/xBOOoLhypM2XU6
-	lllFw+WDqzRY+DBBBjMiPkIMyTh2Mk9bXScoZ1NYsHTW9lDJ9OP3V10DojrCWjLneqgaAS26mca
-	0VaGp/6/Nuq2sEawNZEQxJXwJyGB7rsV39buL4IJ7yPcoDltkfw/orJf0Kqh2VitRdrqRjB42G4
-	75vCInkKBfjSJdwjGolJe1WiDxB6gad09P8oQ2SCEBJ6zZB9Ya+TiUrg5zU3fX1JwgrIKy/DnTi
-	isaAkSC2cCi/eGsSzHuFMysr/TrPts8qoQ+bKQsJfwJv2XO9QSVzXurKPeI5kXC4NjBMoGpTUIN
-	1pueYlmA5octfiWGcf+LY4OBKf/C7
-X-Received: by 2002:a05:6870:1b05:b0:48f:e0e5:a1fe with SMTP id 586e51a60fabf-50c8e5fc151mr3132972fac.50.1797576158672;
-        Thu, 17 Dec 2026 22:42:38 -0800 (PST)
-Received: from ?IPV6:2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8? ([2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1810asm9481783fac.5.2026.12.17.22.42.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 22:42:38 -0800 (PST)
-Message-ID: <c5957e58-802d-4a4a-9808-7f043e36ebda@gmail.com>
-Date: Thu, 17 Dec 2026 23:42:36 -0700
+        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+        b=FRpz1I9wbbuf7hEmkP1IZC9YdrG5zTiuiV2SiTvOVh/ZAdioLZvlGYf1yJUcb/IYPj
+         0hj7/4vU9IK1Km5pYW9gVeGRifzN9YvY+gRszO+P1SiZFkgBErEppssfKnZOPVwrPz9W
+         mqU+VVuj+JNC+eo/DQs5An3tn2Mt+zgRCSzwS0RiZAR0/jk6mc8kcogMHCSLW7XdISKu
+         MTx8r6H3HcdtzCefl+KFtIJhevGWkGC9jWojGV96rVPEy39qhQyv7CcsuU/SNZMpJPhN
+         n0l9xWbNiisI4HyAOPk8KFhsGlbXWwZCVcMuYWjCJzJnWEu/fcqS08KDtLZwF8iNq2tv
+         IAxA==
+X-Forwarded-Encrypted: i=1; AL+hErF1yn9wKkt43wuJgoOfhNLoXqLmmjR9aNMXpMkdFadkIluWPe7Marfr0wwFeJOo+GcfDH3isM0Rh2vYHps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEB32biFM+MCtTQ8mkr/jxZ0Vb+qeqHBT28/V5OvIjnIc6f7SYt
+	GLbJhSs+rjrur33itlcKtSKreCVw0MGBlBGamU1ZOQcKCgCi2NfDmUdh7qveL4cTX7bJFCO8kCl
+	1hHCvhrYJ
+X-Gm-Gg: AZFdTZcVoxnKZs7HL/sr+1qyp1Xxp5IxAHV4O2fIQkZ9oWBf5O6v9tE95znOSDmQlMH
+	IP3gHGr/6HdH9yOJH3KvAAbj5sicQMZ9JbehxmP6Da/KlgJ3ZXRGv1NtMQnPIZXHHeiHOl3mj0S
+	qcz9AVkLhkUnoh3MwTuF8BL0ZlI3IDEo43xzJw2KSoXClgPEemH1qYseeHw4fYv0rrkJBuLuHGW
+	8DbxujptiHummg7Qj7Km3HlOrQypRWWC/+58c6eBlmAB6tojp+V6mzzec5L13IpQ+OaxftNZmNx
+	+Bxkbh1iEy3yaW5n3dr7X5jtId2rhFAxYX/gZS/pd20YMZxA9z4JPVpY0CuFxBLhhPXVU+e4wXf
+	aLD1+d46rwTfv3Y59apnEU7ZsKZuyPJZcbHu72qGEkH+7XB51pm4HkznzeTAtJG2MbwRVVR5oOL
+	4Js5P/0SPtuFN+Jj1n3HGnecJvFDtRDAJ/y3I7SIDp1fkXFQVgh5Ii2HrktD/fBApdJL52rwpxw
+	Dj4v24Yq9CKEIWa5mFgze6Q0JoVRYVE62+nY4GgFiFLiJRvCs/4QjS89uPEQx7ciky9BlZBeddu
+	WmOPJysGl3iaIGgdAZSRrRYWRnunPtvAQETl2Rjmb6W+YnBMUYOK39rgLiOx+/KEw37bNBFJngz
+	9U4h15UQwYkCZpEa3KeCoWbAo9sFZUHRj
+X-Received: by 2002:a05:7301:37c4:b0:387:312c:1d5f with SMTP id 5a478bee46e88-38a84dab495mr1417529eec.21.1797576222092;
+        Thu, 17 Dec 2026 22:43:42 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm7862022eec.29.2026.12.17.22.43.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:43:41 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org,
+	co+8aaecb7730dc51f3@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: openvswitch: use skb_set_transport_header_careful() in check_iphdr()
+Date: Thu, 17 Dec 2026 23:43:38 -0700
+Message-ID: <20261218064338.469489-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,68 +108,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/vkms: Keep composition enabled for concurrent
- users
-To: Aditya Tipre <tipreaditya@gmail.com>, louis.chauvet@bootlin.com
-Cc: dri-devel@lists.freedesktop.org, oaroraetimis@gmail.com,
- hamohammed.sa@gmail.com, simona@ffwll.ch, melissa.srw@gmail.com,
- corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129210542.53757-1-tipreaditya@gmail.com>
-Content-Language: en-US
-From: Sidharth Saha <ssaha2000@gmail.com>
-In-Reply-To: <20261129210542.53757-1-tipreaditya@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Aditya,
+check_iphdr() computes its checks in unsigned int, so it cannot see
+skb_set_transport_header() truncate the 16-bit offset.
+Commit b9b77e243003 ("net: openvswitch: use
+skb_set_transport_header_careful() in parse_ipv6hdr()") converted the IPv6
+call site; this is the IPv4 one.
 
-On Sun, Nov 29, 2026 at 04:05:42PM -0500, Aditya Tipre wrote:
- > CRC capture and writeback share composer_enabled. Cleaning up a writeback
- > clears this flag even when CRC capture is still active.
+OVS_PACKET_CMD_EXECUTE builds a linear skb big enough to push
+skb->data - skb->head past U16_MAX, reached with a chain of
+OVS_ACTION_ATTR_POP_NSH plus OVS_ACTION_ATTR_RECIRC. The truncated offset
+points back into the skb's own headroom, and ovs_nat_update_key() reads
+udp_hdr(skb) there without re-validating, so OVS_KEY_ATTR_UDP returns
+uninitialised heap. The ovs genl ops are GENL_UNS_ADMIN_PERM, so an
+unprivileged user in its own netns can do this:
 
-This also fixes a writeback-only case I ran into:
-kms_writeback@writeback-check-output times out when writeback-fb-id ran
-before it in the same IGT process. The previous job's deferred cleanup
-turns the composer off while the next job is pending, so that job is
-never composed. With a reference per job, it stays on.
+    head[08..0f] = 0xffff888016d5bd00
+    head[10..17] = 0xffff888016d5bd00
+    head[18..1f] = 0xffff888022151b00
+    head[20..27] = 0xffff88802219fa00
+    head[28..2f] = 0xffff888022d48700
 
-Reproducer, on a freshly loaded vkms:
+Use skb_set_transport_header_careful() and return -EPROTO, as
+parse_ipv6hdr() does. key_extract_l3l4() clears key->ip and key->ipv4
+before it inspects the error.
 
-   kms_writeback --run-subtest writeback-fb-id,writeback-check-output
+Cc: stable@vger.kernel.org
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Reported-by: co+8aaecb7730dc51f3@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ net/openvswitch/flow.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-I tested on drm-misc-next (e46572d1a0d2) in an x86_64 VirtualBox VM
-with IGT 45b7aef25, loading a fresh vkms for each test, with and
-without your patch:
+diff --git a/net/openvswitch/flow.c b/net/openvswitch/flow.c
+index 5fbeb0cca9dc..46c26a693b95 100644
+--- a/net/openvswitch/flow.c
++++ b/net/openvswitch/flow.c
+@@ -201,7 +201,9 @@ static int check_iphdr(struct sk_buff *skb)
+ 		     skb->len < nh_ofs + ip_len))
+ 		return -EINVAL;
+ 
+-	skb_set_transport_header(skb, nh_ofs + ip_len);
++	if (unlikely(!skb_set_transport_header_careful(skb, nh_ofs + ip_len)))
++		return -EPROTO;
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
 
-                                          stock      with v2
-   reproducer (3 fresh loads)             fail 3/3   pass 3/3
-   check-output again, same load          fail 3/3   pass 3/3
-   full kms_writeback x3, one load        check-output fails every run;
-                                          with v2 all 4 runnable subtests
-                                          pass (2 XRGB2101010 skips)
-   kms_pipe_crc_basic, then kms_writeback, then kms_pipe_crc_basic again:
-                                          with v2 writeback passes and
-                                          CRC still works afterwards
-   rmmod right after writeback-fb-id x3   ok         ok
-
-No warnings in dmesg. This also means the
-kms_writeback@writeback-check-output entry in
-drivers/gpu/drm/ci/xfails/vkms-none-fails.txt can go once this lands.
-
-One note: the patch no longer applies cleanly to drm-misc-next. The
-kernel-doc of struct vkms_output in vkms_drv.h conflicts with
-9c01914eee08 ("drm/vkms: precompute the gamma LUT for every channel
-value"). git am -3 resolves it automatically, so it's only context.
-
-I ran the same tests on Oarora's series for the same TODO item, with
-the same results:
-https://lore.kernel.org/dri-devel/20261119-composer-v4-0-5973fc9296ee@gmail.com/
-
-An AI assistant (Claude Code) helped me investigate the bug and write
-the test script; I ran the tests myself.
-
-Tested-by: Sidharth Saha <ssaha2000@gmail.com>
-
-Thanks,
-Sidharth
