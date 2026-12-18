@@ -1,55 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592179;
-	b=u/V4VA7rNh4RVJAPAg610EG4zHuswSnThJGg3jtCFi7KppAXlKaSSoWZb1Ego2Tns7Af
-	 h92wQV4LAd09Xsvi1bfgoGUf6+YnUvtuWaxROaAdhyKAJ3qcIBgutq2pBRsNE9tXUDCOJ
-	 kukndBEg8nSJ5hgMRFucq4COKv8osBf/zTKVloYSrHKqnGzN1FEhDT5uiM0hGLxmldRkj
-	 FGUqCtH/V4UUrJkwYnBBP65A0k7ifmt5mKbljIb7fjrnNrbIhTHhttgjBSLVstWzFf4U9
-	 SUjX7oFOCD5guPC5bqbfCOyMO1blCVu/lSPHepLCewdgF8w1mg2XuALnDoJjZikYspw==
+	t=1797592185;
+	b=xzBWa5GLifVW1hFUd6RARrd52EXMBrD2XXIu3pCWH0XEV6+rYzSjg8jh4qgs9LTGxfF2
+	 +slLz8oEhL7geo+BYPc0WL3mRTx7XYEKwsxnRDi8bl8bgGdnOHH+6m5iJ+VGxM9MaLtV5
+	 kkzegNsz66uYQfiXK3mXe5CwMBANQ/vQ16Wnfl3GvzCOwT3TbQjH6rMPYqPvFt51yjWkh
+	 oRHsJe0kjaFgD8Rjp29H7yNHIOMvczghM+WhIhOVY/+sX33z8tXC2jl8Bp3VNBefKMgVS
+	 NZADrzu8LjwE4JjfhE2lj4LaMfffbouOIZpQEy+nyL+TYTEB/Vh8ugyxd6cJNYYfZ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592179;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DqyZ8uRajCt5SJlDtAcRU+CsZklr7dVhGxwQEzldik8=;
-	b=n0loUSJi3w+PFcg90Zlihnka1/DaMC9MHTErELVVBzeODnWtUFpg98ieY2hzKZchH/Zc
-	 G9N/AyjpZfKOx/dlhvWgy3h1fXPwuzXCJHBaI3kzGU+isDYVoHpcT+FzS04S79JsUXNZ9
-	 A3Rxa/tPg1LbUkwzAqoORKX4S+xlsPGvDf0fZABZUL8Ez8wLY7cYW2zkqQ86GVfY5TPqo
-	 qkrsjNXIHeWzJqq19+y+O/0eSvozk6pxAameBehgUwIg/7Z+ADQTreKG3S7EqdTNo92Wu
-	 tsSqJjDAii8cpgCJOxKctcF9k+jtOzMOIvdUU3lJOj0xFQHwEFZ3JTYpKIygKJhnOrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592185;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=fIBLTxmylwp0fGIwc2pOmiePiBUBvmFin0c4roBm7zo=;
+	b=cvcyXuH+N6wflaLM61XdHl2IATE77V5rLfDXv3X5YPw54V0nTtu3oMYNn67TX9xDUdlS
+	 1qNap8XUWjz2mVl3YvyTmSei/SYmaujdVZcmk+Ej5UQbJOt47VSECvhlW0DBt79khX8Mb
+	 HbK3xTIhi/svZGCpMh7GlC6sIWMRp0cL5Vs0vVQDim52K4DlDMH1737xnemj74L/Z26zC
+	 e6GccvlYph3u0WR90DT3yuuRMNFSp1Wxn/zu1bskyOL6EzD/aqHIsrE89H1h+tl5yuniA
+	 rXKsVeNuy/CCiDaq76WwOhvyKYbFiSsZlBb8lwZTlhICF6iDCKO3kRQpt053iartTUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqeskf45;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkcAM5Br;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B049606A32D;
-	Fri, 18 Dec 2026 11:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC33606A32D;
+	Fri, 18 Dec 2026 11:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqeskf45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF171F000D9;
-	Fri, 18 Dec 2026 11:09:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkcAM5Br
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74371F000DE;
+	Fri, 18 Dec 2026 11:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592179;
-	bh=DqyZ8uRajCt5SJlDtAcRU+CsZklr7dVhGxwQEzldik8=;
+	s=k20260515; t=1797592184;
+	bh=fIBLTxmylwp0fGIwc2pOmiePiBUBvmFin0c4roBm7zo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wqeskf452snLRu+V04D/yUBS9vA1xwDxNDrCnTHVeRdTLMetX+FLUjkKdmJOu5VKG
-	 5XP49U3r9lm7feHGcFz63sbqRwUvn+GdnorwXI9dcn87EkZOdclCZTVuy2SnWroY26
-	 i5DOl4+vp7GUtv6upseVHlODDb31jYWXtfH+SnC2EtFDYwb7sEm96Nn72xclI81Aes
-	 FOdMThFlDPY6i5igtJVoa/yM/U0t/Ve9dPIvbP3qKl7AZ2RoKfODTGweaKhCJy/IH+
-	 BUEeZFgdm8DSBpQO+TswKGF08gNCrszzEmBQpPW5jeRqLKIy8SzB54M9qvJhFZNJLC
-	 Z3tDhxqOVySiQ==
-Date: Fri, 18 Dec 2026 12:09:34 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Brahmajit Das <listout@listout.xyz>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Andrey Vagin <avagin@openvz.org>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzbot+1237755f15774cab431f@syzkaller.appspotmail.com, 
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: Re: [PATCH] kcmp: don't take ep->mtx under exec_update_lock
-Message-ID: <20261218-ehrte-wandlung-beichten-620be53ecacb@brauner>
-References: <20261211045857.689640-1-listout@listout.xyz>
- <20261211081541.865050fbddb8fd5899aeb286@linux-foundation.org>
+	b=nkcAM5BrSOTaU4GOQaMbFRQJqg2qsx9TXyjcBD5t9/wyVAH06CwxD41QlxQpZE4Fj
+	 ii9ggv8wT2Q1QidBfyJC6gbyQGNdLgqiArdV2V7U/LKG22aHufC/QVnE6eVwaayZlw
+	 AvE7K/NpkEJUt0C1mL2Vleq5iT9oElxrwt8EZCCA5xASoUz7pVFKEBExAZ8Qk0VSWd
+	 GA2ZawZtI7083kvSQXTu6juIOVJmyWw2jzyaaXUPsIhop86Cb/IGz5L/mWgTIjoiG5
+	 zNTIf6tNHNcPKFvULuKvKkxGaeV3jX/3lErt7TnfFcFHREw8QcUczpfL/ptdJ+5KbL
+	 UJ4yk7EPAK25w==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 1A92938FFE44; Fri, 18 Dec 2026 11:09:37 +0000 (GMT)
+Date: Fri, 18 Dec 2026 11:09:37 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
+	Kiran Gunda <quic_kgunda@quicinc.com>,
+	Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
+ restarts to ten per second
+Message-ID: <2a55da83-360d-4bc3-9ab1-69c17b5d7b98@sirena.org.uk>
+References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
+ <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+ <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
+ <4hfjpprl4k632op5y3lr2qoykkqdyialfcg5qq4dqh26xdz4is@u5wllvvcqw2v>
+ <aySi-B5VE4TuSU1M@umbar.lan>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,45 +76,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cECjTTnIss1VBmeg"
 Content-Disposition: inline
-In-Reply-To: <20261211081541.865050fbddb8fd5899aeb286@linux-foundation.org>
+In-Reply-To: <aySi-B5VE4TuSU1M@umbar.lan>
+X-Cookie: Phasers locked on target, Captain.
 
-On Fri, Dec 11, 2026 at 08:15:41AM -0800, Andrew Morton wrote:
-> On Fri, 11 Dec 2026 10:28:57 +0530 Brahmajit Das <listout@listout.xyz> wrote:
-> 
-> > syzbot reports a possible circular locking dependency:
-> > 
-> >   &sig->exec_update_lock --> &ep->mtx --> &xs->mutex --> &dev->lock -->
-> >   &nft_net->commit_mutex --> &sb->s_type->i_mutex_key (procfs) -->
-> >   &sig->exec_update_lock
-> > 
-> > kcmp(KCMP_EPOLL_TFD) calls get_epoll_tfile_raw_ptr(), which takes
-> > ep->mtx, while holding exec_update_lock of both tasks. Everywhere else
-> > ep->mtx ranks above exec_update_lock: vfs_poll() under ep->mtx can reach
-> > arbitrary driver/subsystem locks, which in turn can reach VFS inode
-> > locks, and procfs takes exec_update_lock under the directory inode lock
-> > (proc_map_files_readdir() -> mm_access()).
-> > 
-> > exec_update_lock is only needed while checking ptrace access and
-> > resolving the file descriptors in the target tasks' file tables. Once
-> > the epoll file is pinned, looking up its target item does not depend on
-> > the tasks any more. So split kcmp_epoll_target(): resolve the fds and
-> > take a reference on the epoll file under exec_update_lock, then drop the
-> > lock before calling get_epoll_tfile_raw_ptr().
-> > 
-> > Error precedence is unchanged: the user slot is still copied after the
-> > ptrace check.
-> 
-> Thanks.  LLM tell me that this is fixed by Christian's "[PATCH RFC v3
-> 00/26] exec: move sleeping work out of exec_update_lock"
-> (https://lore.kernel.org/all/20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org/)
-> 
-> btw, it also claims Christian's change "copies the user slot before
-> taking the lock and before the ptrace check.  A caller without
-> permission and with a bad slot pointer now gets -EFAULT instead of
-> -EPERM" which might be an unintended API change.
 
-Ye, this is all handled by my series.
+--cECjTTnIss1VBmeg
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
--- 
+On Fri, Dec 18, 2026 at 05:05:28AM +0200, Dmitry Baryshkov wrote:
+> On Fri, Dec 18, 2026 at 05:03:53AM +0200, Dmitry Baryshkov wrote:
+
+> > Sorry for the confusion. The LCDB is used by this panel and it was a
+> > part of the series. You merged the version from v2, but later I checked
+> > the Sashiko comment and implemented the fix. I have been testing it with
+> > this panel, so for me it was easier to post it as a part of the series.
+> > If you prefer, I can send it separately.
+
+> And FWIW note that Sashiko has flagged an issue in the fixup, so I'd
+> need to send another iteration.
+
+If you're going to post a new version anyway please post it
+independently.
+
+--cECjTTnIss1VBmeg
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayUUcAAKCRAv73Ows9A4
+icQpAP0YzQQvTZdUItC07oWsHNDzH5lqTCURXmFtGZWVOsCdZAEA7gxqYOkUeX6Y
+Mthi0urD+6zFAge3IigHm5Rb+75T3Qw=
+=cgui
+-----END PGP SIGNATURE-----
+
+--cECjTTnIss1VBmeg--
