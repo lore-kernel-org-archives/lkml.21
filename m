@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588089;
-	b=QisLh9p3yHm2xApToz7VKxeMZdzX2O17EhzKbWtAwckpUsQOzUbYcz7KMuIdy7zwu599
-	 efLaxz/04dsCh76dZhdJ+bIr3IHIWM4ES2PRDqCMbZ6jCamx+hU6hzLkMDBnOmbN7LxvQ
-	 aoVjcbQS6CwkI0LXjyK5DFeqOz0M7JqNKCs49ucnkv4PG0n+icm97uDZ955aeWwkYckwZ
-	 3RsWBwepDAC6BRe0ktaeh9d+jjpDjwSBiQUVtLqbgEhWKmlwG5Rp2MunazLgA1Cr9dk0M
-	 ZtUTC09bTPKcosQ+Car42y4QfQO4yQMnJnQxZo86QTQHXTlHAKyF+9YLNwd1r29bVBA==
+	t=1797588105;
+	b=XAyhhFYdXc6iRymi8l+8V5a8IoqkUUK6CD3ZrlqvF5vpbxeQ0IVUknkYKdlyR7dHJXWt
+	 vXqwmjAyf5EDebg+/OzxQwja5QIzAe3lEgNxBp/lVjmE7UjGrA8OxQEf/3DFRGw2KfCil
+	 ikmsQ1pzLkr7ocj+Wgy0c3ohBkZR8gqcdrUTzDZSXl1XDGEWs1bcCsUNgmnvsnWQTP1UL
+	 WtFbggWZxKxZL8fhD8jiy549VsRCevCfbVs1NgUNuKLULSAn2PYwyVr8vFZtaPy7k61M4
+	 p5MuIyhHmiYVZAo988remJJTB3OW1owjSygXIqJVQtmsC0iLXuR+Em6G64ZXr3TmApQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588089;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
-	 X-Spam-Level:X-Spam-Score;
-	bh=VYHWOnoJpVJfCMnPT9HhHhaVy8uVr07PJ0gtXPXa2eg=;
-	b=lNArmfLEU1y5KKOCIuVkQfYldRaHbrGczkihdkJVmEwD6yPCuzBVQg8fb5mPrwF9+HdC
-	 p4pwk/cm2DFp3y6aNbEwUmSfGPUQZNI0/Co31lDjRVL4tBw7Lp7ZyhRxp80j7V6ezdzlG
-	 aClBBeYFtwJH0IttK29g6bJDTIZ2p0A8l9vi2KcZ7U5n4C30WiVAgGPxyTP0VLRCNf/t+
-	 56EmrfedD17XzqTdeP2aeTejrMaWoxRyuo5Wqa8l7eo0XdzOjuCMm+84kLXRK7lk8Ls3S
-	 mKkZ8rs9BGNPLi7k62JQJwDxEg1JjgCZ02zvU5/HE4J/dXd2wc5788wZ149ICMS9dDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588105;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
+	b=4sajQ5LtlgOWctKqwg1Oanu5jPtLERs40FgBL3YAqIKxX8CTtGInOd5fnVGvIyGa5KdD
+	 w9R8z7O/rGQVBh/FEUYW6rgTPGM+1R/zGW66v3rwIUNXTGWdAFL2z0LasEr/NNR9W66OJ
+	 ofBdS1XrhH+qCTHpftJC6CKL+SiWkns5RsN2nCesHeQICcjpaccU0Toqyfz6J1SNeqFT6
+	 INcUI5NSldZ5FDSxzy7F0SAGbYg9xbkT8yTsimFMp+BSKDIWgbp/JvT1b5cpg3DoV+HAN
+	 fy+s7kvNy446D062BPkjfKbfwiEqXAzAHss/mPU/Mg/3F59K4GGtA7IdtXo65A3sncA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YD0BGSLu;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xiw+DfF8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YD0BGSLu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xiw+DfF8;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="qYEgNSQ/";
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF0F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF0F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0736606A32E;
+	Fri, 18 Dec 2026 10:01:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0736606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YD0BGSLu;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xiw+DfF8;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YD0BGSLu;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=xiw+DfF8
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 08ADF21DAD;
-	Fri, 18 Dec 2026 10:01:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797588085; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VYHWOnoJpVJfCMnPT9HhHhaVy8uVr07PJ0gtXPXa2eg=;
-	b=YD0BGSLuNCHO7u+yq87dcLkQ8IILUwmqi/S5oGayjaapI3tHnqsOr/e0ldVfD8RcUmrmTb
-	Jo+fQIKvBZ992FT1Ray+0pxHhD3WJLlimWwIPGeW5/wwRspVdL9dfUjllK1rmIwKALGNCE
-	zAfDxQLqtlKMWlRc4kXbK6N+RucT0VU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797588085;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VYHWOnoJpVJfCMnPT9HhHhaVy8uVr07PJ0gtXPXa2eg=;
-	b=xiw+DfF8x+GdX9MfCHFWsuOl2uZK4zKdtsnhCQg3ICTzTWbFrsezKgM4ApBp53Jw5q3d2z
-	bQMypgn8JC68XDDQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YD0BGSLu;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=xiw+DfF8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797588085; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VYHWOnoJpVJfCMnPT9HhHhaVy8uVr07PJ0gtXPXa2eg=;
-	b=YD0BGSLuNCHO7u+yq87dcLkQ8IILUwmqi/S5oGayjaapI3tHnqsOr/e0ldVfD8RcUmrmTb
-	Jo+fQIKvBZ992FT1Ray+0pxHhD3WJLlimWwIPGeW5/wwRspVdL9dfUjllK1rmIwKALGNCE
-	zAfDxQLqtlKMWlRc4kXbK6N+RucT0VU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797588085;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VYHWOnoJpVJfCMnPT9HhHhaVy8uVr07PJ0gtXPXa2eg=;
-	b=xiw+DfF8x+GdX9MfCHFWsuOl2uZK4zKdtsnhCQg3ICTzTWbFrsezKgM4ApBp53Jw5q3d2z
-	bQMypgn8JC68XDDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B6E451348F;
-	Fri, 18 Dec 2026 10:01:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 4S2/J3QEJWsTcQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 10:01:24 +0000
-Message-ID: <0d077e4b-3cea-4bba-be5a-0a788fe6f28e@suse.de>
-Date: Fri, 18 Dec 2026 11:01:24 +0100
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qYEgNSQ/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797588102; x=1797847302;
+	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=qYEgNSQ/Jjz7Jd1G/5e9PGrzx7TfPIl8bilDGNk3SdYI4HMHdDGC4wvt2LNm5nTpm
+	 pC2CVkatWsjv2DcXl4UyvKMfTttgM68lC7hj4vHC5HcOKMg5IVVJGozcXhuqw/UN9G
+	 nqIEG/Y6ncPop8JyS1Ixk7xS6EoYuOzab4EGx6cmxL8Rcio+vq3Qp95kodILzBJCO+
+	 Vc6i41Fu+Hdm5Orh0cAPYJOxnHAzZRp0x4py7Rc9Ms8CQoL3N8wTZMOIBZSdbsB+22
+	 gHNciOF76d3Z4CCoitcGb6bIaounZHg5bxIakrdxdzKo4M2790b7k+adzFdPy8TvTS
+	 XDjXd6eUAVAKg==
+Date: Fri, 18 Dec 2026 10:01:39 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
+Message-ID: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
+In-Reply-To: <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
+References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 74d1eb9f3c3a6c159f6d054748bb646226d68443
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,124 +64,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] nvmet-auth: fix use-after-free and out-of-bounds
- read across queues
-To: Lee Seong Hyeon <ihopenre@gmail.com>, linux-nvme@lists.infradead.org
-Cc: hare@kernel.org, hch@lst.de, sagi@grimberg.me, kch@nvidia.com,
- linux-kernel@vger.kernel.org
-References: <20261212154801.1981-1-ihopenre@gmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261212154801.1981-1-ihopenre@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 08ADF21DAD
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com,lists.infradead.org];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_TRACE(0.00)[suse.de:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:email,suse.de:dkim]
-X-Spam-Level: 
-X-Spam-Score: -13.50
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/12/26 4:47 PM, Lee Seong Hyeon wrote:
-> The DH-HMAC-CHAP keys and the negotiated hash live in struct nvmet_ctrl
-> and are shared by all queues, but each queue processes AUTH_Send and
-> AUTH_Receive on its own and sq->auth_lock is per queue.
-> 
-> 1. AUTH_Negotiate on one queue frees ctrl->host_key in nvmet_setup_auth()
->     while a Reply on another queue uses it (KASAN use-after-free read).
-> 2. AUTH_Negotiate on any queue can change ctrl->shash_id. A queue that got
->     its challenge for SHA-256 and replies with hl=64 after another queue
->     negotiated SHA-512 makes nvmet_auth_host_hash() read 64 bytes from the
->     32 byte sq->dhchap_c1 (KASAN slab-out-of-bounds read).
-> 
-> Changes in v2 (patch 2 only, patch 1 is unchanged):
-> - A hash change seen on Success2 now ends the transaction with Failure2.
->    v1 set Failure1 and returned success, so the host considered the queue
->    authenticated while the target kept waiting for a receive that never
->    comes (Sashiko).
-> - nvmet_auth_receive_data_len() sizes the Success1 buffer with the hash
->    of the transaction instead of ctrl->shash_id, so that the host gets the
->    Failure1 instead of an "invalid field" error (Sashiko).
-> - Dropped Hannes' Reviewed-by from patch 2 because of these changes.
-> v1 (RESEND): https://lore.kernel.org/linux-nvme/20261205004816.2017-1-ihopenre@gmail.com/
-> 
-> Tested in QEMU with KASAN over nvmet-tcp on 007722b8211f. Both reports
-> are gone with the series. Both Sashiko cases were reproduced on v1 with
-> a host that authenticates with a valid response on the admin queue,
-> switches the hash from an I/O queue and then receives Success1 or sends
-> Success2. On v1 that gives "invalid field" and a stalled transaction; on
-> v2 the host gets Failure1 (hash unusable), and the controller is failed
-> right after Success2. The in-kernel nvme-tcp host still connects with
-> dhchap_secret, with and without dhchap_ctrl_secret, and reads and writes
-> the namespace; a wrong secret is still rejected. W=1 is clean.
-> 
-> Not tested: lockdep, DH groups other than NULL, TLS, RDMA, FC and loop.
-> 
-> Both patches were found and drafted with the help of an AI coding
-> assistant; this is stated in each commit message.
-> 
-> Lee Seong Hyeon (2):
->    nvmet-auth: serialize the controller authentication state
->    nvmet-auth: fail the transaction when the hash was changed
-> 
->   drivers/nvme/target/auth.c             |  2 ++
->   drivers/nvme/target/core.c             |  3 ++
->   drivers/nvme/target/fabrics-cmd-auth.c | 41 ++++++++++++++++++++++++--
->   drivers/nvme/target/nvmet.h            |  3 ++
->   4 files changed, 47 insertions(+), 2 deletions(-)
-> 
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+On Sunday, December 13th, 2026 at 6:51 PM, Venkat Yadlapati via B4 Relay <d=
+evnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-Hmm. In principle, yes, but to my knowledge the nvme target only 
-requests authentication on queue 0:
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> Add the pin controller driver for the MediaTek MT6983 (Dimensity 9000):
+> 234 pins configured through thirteen IO configuration groups, with
+> PU/PD and PUPD/R1/R0 bias, RSEL pull resistance selection and advanced
+> drive strength, and 245 external interrupts in five EINT blocks.
+>=20
+> The pin, function and EINT tables are based on the MediaTek downstream
+> driver, with the register tables merged into ranges.
 
-bool nvmet_check_auth_status(struct nvmet_req *req)
-{
-         if (req->sq->ctrl->host_key) {
-                 if (req->sq->qid > 0)
-                         return true;
-                 if (!req->sq->authenticated)
-                         return false;
-         }
-         return true;
-}
+If you're referring to vendor downstream driver, please use a Link tag.
 
-So how do you get here?
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
 
-Cheers,
+Few comments below, I didn't check the pin or register tables since
+I can't verify them, but from a quick look the rest seems fine.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+...
+
+> +static struct platform_driver mt6983_pinctrl_driver =3D {
+> +=09.driver =3D {
+> +=09=09.name =3D "mt6983-pinctrl",
+> +=09=09.of_match_table =3D mt6983_pinctrl_of_match,
+> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +=09},
+> +=09.probe =3D mtk_paris_pinctrl_probe,
+> +};
+> +
+> +static int __init mt6983_pinctrl_init(void)
+> +{
+> +=09return platform_driver_register(&mt6983_pinctrl_driver);
+> +}
+> +arch_initcall(mt6983_pinctrl_init);
+
+Perhaps use module_platform_driver like mt8163?
+
+> +MODULE_DESCRIPTION("MediaTek MT6983 Pinctrl Driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h b/drivers/pinc=
+trl/mediatek/pinctrl-mtk-mt6983.h
+> new file mode 100644
+> index 000000000000..9eb625f08976
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h
+> @@ -0,0 +1,2921 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright (C) 2021 MediaTek Inc.
+> + * Copyright (C) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> + *
+> + * Author: Light Hsieh <light.hsieh@mediatek.com>
+> + */
+> +
+> +#ifndef __PINCTRL_MTK_MT6983_H
+> +#define __PINCTRL_MTK_MT6983_H
+> +
+> +#include "pinctrl-paris.h"
+> +
+> +#define EINT_INVALID_BASE 0xff
+> +
+> +#define MTK_PIN_VEINT(_number)=09=09=09\
+> +=09MTK_PIN(=09=09=09=09\
+> +=09=09_number, "veint" #_number,=09\
+> +=09=09MTK_EINT_FUNCTION(0, _number),=09\
+> +=09=09DRV_GRP4,=09=09=09\
+
+DRV_FIXED, it's not a real GPIO.
+
+> +=09=09MTK_FUNCTION(0, NULL)=09=09\
+> +=09)
+
+Best regards,
+Roman
