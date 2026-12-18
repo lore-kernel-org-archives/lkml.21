@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593250;
-	b=w1OBO7P83sk2bviiMmiB24CgC7dG1FFrvYlH6dB5t/dOXn4P7kWId6BYWKu+CqDGpl4C
-	 Fm1ZidMu8YAM9+j7MPtXnRT4Fm9ozxjFLy+QezAKQJtPCVv9etQpg0I906F9xbOog6uT+
-	 iuMP3nDEBXsfUhgORPqQZAieWsvswNAXS1f80EejITZbaDL5zgx8nH/67LrUyNDDmHWRn
-	 UDfXS/DVnQq7bUP7Sj+xJjbtjmoEBavr4Mt9iZHYGlxL2HWzT4Y0WLd1tgu7Q/PNuDEus
-	 8u2EsQTKk2T0aPN0D1RPJgRAYZXNdeEcl3WIDC4qPlIpmhTILnjsZ3Pe2Tb6/z08zdQ==
+	t=1797593240;
+	b=0c4nk6NVf7mEuaDce67r70BfUWtHVXkZftvSou0tFDejCKQQeVrX1uEm6WfepjvcP8tg
+	 RzzCwMUnuc1sv2WB/gOs79WtMzHQ0ezUJYr8s6JopCjR8K1wv48bxJ9jN+1vCIVt7A+bT
+	 QUp+7FJb4OA7uS2KoPprK9uBkhbc6VHFOkESkW51t6I9vAGgA5s64YRPxlum2Aw5+poF5
+	 3I+Wjv28PfZj+sb1gOGlPNqGUVgeW79TjsAWlDJi8tZ20h7xOuDMkCJWQJN43GLMJM4S9
+	 B3zAQQhJJMg+Kme27zbGbXAA6oH/0GgZbFdgO7FQvMuDoE5ak34b1tReNH70yXEXM2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593250;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=A1uP33hQ+XUNPMt+DuSKqxyakRxLVlOD2EVhbnwQipE=;
-	b=E1jkaKapg4GdGVKaXnvukD8vhezMjp58NBXM7SI91H5aEOrZHAe9/tIejygkL0CFluob
-	 91qsNtfpt4NVjPanJCcTAia1mQ/Qv6D9ZAUxMKDlIoe7fSJpq4Q10MC3pYTxwD43Gt99T
-	 nMX8wQObVZcQFLupTfB3sdLuClCoa8SQN7XX8Jf3WmttSp7d6PE9dMh+8xj84ivbwAj2W
-	 H8Xcq2T/almXbquVl9652gmPnaeLCC/tYogZ4nSTkRTkC0dZfuYvKsUqK2DbP5bYGJCJ2
-	 xmr35aePNmb1AMO/LgfUcG0hQftSg7Qy9hGg/Esvo6Rt5qmAQfX2bshLhkaKViUF0Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593240;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
+	b=KB8wOaNv1gwRMVdaWdgc6acjUtLwSZlxCFYYaNtcB/YWaHbFXHvhztrsQ3m+Rom9U+vH
+	 TGKf5GXy3e1dvUe4FWcMzMVFFaGpmrnoBQISBsIsuDfcyFbEq6lEvJ90TVNs35Y7+gUce
+	 rCtzg9O6QKXqJYX5zPRp/dc/Lku3pjYeQ+clHAlRA3jCvYOmxOBZhMtwkQt2tEU44rwIH
+	 cMe2w9tokScSNAzwpjRkaDj2Uwta7FE5iCWgSzBcX7ftisEQyNyzcO2JNgdlGOVi2LiLn
+	 dLFg4tcyy3eOYWeuouGgX617ALydhkTWbZoah583HjKDeLdY2Fw9kBascwj4vbqhexA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k4KqOLxT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bp4CRjP5;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F85760A2619
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:27:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F85760A2619
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1297606A6BC;
+	Fri, 18 Dec 2026 11:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k4KqOLxT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bp4CRjP5
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pr2U1844128
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:27:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	A1uP33hQ+XUNPMt+DuSKqxyakRxLVlOD2EVhbnwQipE=; b=k4KqOLxTup4ts7l+
-	cN28ehCWs01wfe085ypP9zPpPjDpRiMlwgBxCZEigQTbTRWHuF0Uf3PdUop1WnHr
-	48T3WSajgcsF3pimArBMoQTkK7edgvm898bAGQgqiv4uarolRT5mVD7Hyx2dXSw0
-	mAa/mInsU9xyw81KvulqYChVF4vSph53GtDKbbsdE6agFxNF6F9Q8k4eJHJxA796
-	iYu/Q7bdnlNm9/sEhpsBbAc0Z4Mdn1mpQCvQdvzT36A9Z6cRr/W9R0DcovGyaeTx
-	/vObMj05LnOlEmYysO+5bUewYkUs96Yel79pEMYzwg/M2h99+++IFtOCXdnfQecL
-	8BN24w==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp17b4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:27:28 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37beso467632985a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:27:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593248; x=1798198048; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A1uP33hQ+XUNPMt+DuSKqxyakRxLVlOD2EVhbnwQipE=;
-        b=bp4CRjP5Y0NrRDI5vtiLYjqTDSIHJcQsaII4/aJkCBIop8+YGiYAI6NfmPqsKcv7J6
-         rzLq/ZsCaAPP7NrWKhpR8t1mgxmbgOY8is+4A6CbBGbyYOqmIllN3YFiUV9xqzbS2qex
-         RC/xdnUkVs7LMyKQCUqcspo62LzL90VTquSCNLycuwSkFc5+/god94CnIblUU0CMvTrF
-         ZEt8OVpBCbAcmV3RJXXfccIk3v5fD3KR2lXEODeTZ/9s78aE3McCdFVQYVsTgNjTEtiY
-         zoOVyhdHQxUcVBUwnnydOQiuEIae28fuPZLKbYg5GYOA+3cd8BO6fQ3mWOLa6clPT3rj
-         c0aQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593248; x=1798198048;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A1uP33hQ+XUNPMt+DuSKqxyakRxLVlOD2EVhbnwQipE=;
-        b=VtDY+OfIeoDvGBeftGrlVTEKzC0UrWH5yATWvfBtaIAE5bwhyV8xEvIk5mawf1lP5L
-         NS9Yf8TF8LqYak/pG6OzmZUsoMde8FiepnAtdVVg04DKEjj/LgrmcrMtlc61lBUqSkI+
-         hoDNVtO0lkJmKWJcPcxkH5AilRQ1aBK9CubGZsC1vKhHYT4MRDTHIm+ujh80J6Vi3Ezu
-         DMEvIU9Yvb5MX72ZwRj4PQIKtlAPRlXGtLcmjMmx+fyxo/Hrc8HtQdMQSXCYO8C1B59l
-         PHsEYD1OCdQBiPJMeakdalpNz6wP3c19oIWFFaIBNtApwgTvNFbj+7dqzdmQt0ixq0DU
-         OQlw==
-X-Forwarded-Encrypted: i=1; AL+hErGeZmAF6HdOQEBrQmhM/qdy+Qq2Ja2RYzamf2AKDxrCD8Y4rjKdB/zvaIWNYx+gpwYHry8pgH8NTAVUM+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpbZ97BrFY9CXajaxRAW2lOPuJHelhO4ohtx2snGxszFd23UOy
-	Tzpu0wD/DUj7+t/3TOYIwwjET93br7HOrD66PDFyprtDWhWjSpW7M+gdY3yC74lrSRYrkg2XKor
-	aBPhJh89AooswGBPFiB5MNq8mtI0i0bZTmZW4QDaOrb8pyV89Nuvvvo0q0e+2CsKyJpx2/56PMo
-	k=
-X-Gm-Gg: AZFdTZf1uYax8GG/72/MdZBQ4dkbDajcvddSqWw16m5Td5m6l67zp81B9f3kgPB3Z4B
-	uQV5jXj8qFS17qG1ygDi0hLnBMvRcqFaV4NN72hWGso0AYb0FXRMKhGXJ1SgKnGpcx1V3Z5vQI6
-	eP04sETMxqF0hyeDNmHkRZOfsm4//7/5f7yEjA/+bi79CiRNQJAY5o1HKVEwbyfb06HHhxMgZGF
-	V5JJLR6O4jY+gahdQM92BwEPpT97JPaQhz9YDzEA6DNiOLoJ8q0ct+iBVzIqDr7IFs/jjMyHQay
-	StckQNeABpy4OQpQelZ2O1Zz2+aV5U4oEJlPlcyTmEGfgPKSwfXvqncgSRruWP2uOuQswWQjrOj
-	QHBIZdSgmyK+qTePQa7qzld0DeYTemaHgJ0lpsrR6y1fF1z6jKMS0RfAbjYBrMTDtLYZrxPDxo2
-	WwmQGppQWErjgd/53Y6JfuQvdjr5cqcnhPFYS6CSI+592QwfPVvGSR4bwzfCFfZJ2McP2ry56x
-X-Received: by 2002:a05:620a:540a:20b0:93f:5717:e7b9 with SMTP id af79cd13be357-9504dec54f1mr237028685a.30.1797593248091;
-        Fri, 18 Dec 2026 03:27:28 -0800 (PST)
-X-Received: by 2002:a05:620a:540a:20b0:93f:5717:e7b9 with SMTP id af79cd13be357-9504dec54f1mr237025385a.30.1797593247395;
-        Fri, 18 Dec 2026 03:27:27 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de496873sm18542761fa.15.2026.12.18.03.27.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:27:26 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 13:26:52 +0200
-Subject: [PATCH 11/11] DNM: media: iris: add SDM845 support
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7981F000E4;
+	Fri, 18 Dec 2026 11:27:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797593240;
+	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=EO0u6Fi4/hUzrz7ErgvviAEXIgHIxQQRfilsDzCghSMekvYW/1Kbbk2fVP3X9uhlO
+	 cJvwpixNVSlmpBQhnldS/B1tzTG0EzhY9UW3BSIZ8H9kfK/9Dq4B0f1WPrSy/kFV7i
+	 FJao5SCmqujp7vo1Fd8eXCHc4P/JhTaj1j9Z2ErawyGnMTTLxG9waEGt+d2D5pcI3L
+	 nYIYCMLgZipngGAdj1nbzeQlfVzrRNU6Ub5oc3tyZoYJF4/aP1S8y1LMu4koBoUef3
+	 dCZJXkdZ/rMKrqnCusiOXN9QREbBWUDqrG3B8uf1F+cQ4qTYwBJv1DcK+TUA4Uph1O
+	 8i4KMpQOyHOzg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Andy Lutomirski <luto@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Jarkko
+ Sakkinen <jarkko@kernel.org>, Andrei Vagin <avagin@gmail.com>, Anna-Maria
+ Behnsen <anna-maria@linutronix.de>, Dmitry Safonov <0x7f454c46@gmail.com>,
+ Frederic Weisbecker <frederic@kernel.org>, Vincenzo Frascino
+ <vincenzo.frascino@arm.com>, stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
+ initialization
+In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
+References: <20261209221145.1259129-1-jarkko@kernel.org>
+Date: Fri, 18 Dec 2026 12:27:17 +0100
+Message-ID: <87a4m2esmi.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,399 +61,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-iris-sc7180-v1-11-2600d5dd35b2@oss.qualcomm.com>
-References: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
-In-Reply-To: <20261218-iris-sc7180-v1-0-2600d5dd35b2@oss.qualcomm.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Philipp Zabel <p.zabel@pengutronix.de>,
-        Robert Ijtsma <robertijtsma@gmail.com>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12311;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=5mRl9ezs+A7kd4qoCDTI+Ku1czLG7jKQrb197EL4lmc=;
- b=kA0DAAoBizyKPgIpKNUByyZiAGslGIPIEvuADZcb7CIaawyaYmLfFkWPnNQ6f3kJurpAGPrWR
- YkBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrJRiDAAoJEIs8ij4CKSjVWGEIAIaD
- qUoN+PLf6nngnSAkdUVhw+d4Eusr3J7zwNBkQ/q7v+hg3ZLx4OoyHXlanGp0sDkOFci3lH4Bx00
- WWIpLsw1DUoK+zQ1Fbn3IvKJzUkgP+ZwApnJlhZmDLVnw5rIaL+xTs/yGP5qi7J4q3VJOkEMi9F
- 0oNC3SvvzKJkpaX+XTgbQg0+7y0Rg5Z6G2HnynqE4QWXJI/S35hSS3s1YyIZK1oi0YN/eXgGsCn
- k+bKqciQV6Q8GrXl7+n1nR9UNEQ8fHYNUKJ6t8e3U9ImDKHDnmTtr2luzYadlq991/kjxc8Eg3x
- bCABnC6EpyDgi2Ydm+RWIf0U5N7Nb3jU0hrJlFs=
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: mzook2lUd9sSIq8J3n_2YFf4jBDFGzPl
-X-Proofpoint-ORIG-GUID: mzook2lUd9sSIq8J3n_2YFf4jBDFGzPl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfX97ZcHeIdjPnd
- Y6fLQDPaSPeXmBaBIU1L8H5gGhAo3MZpklYYiJl5bZC+TqeVNbudOrBsUkeqIHgdOIOv6yb1kKi
- xPS/nlUDmrMiM8Y1SrTzSG+lGIh6Gn2XSdnRoiUtY9NJguXGbnKsHS86nBSsAwpQTIJc/gDc1OI
- UIQ35LECJKDRLHgt4qkiQyHd4vIlN0wIJ4OizFIbzjsJsdxTmZlwY4P5Zn0tmFwSXXL/ia1dkoB
- pidOAtnkuUCxAOe9HmBcgaBrmr39WzuwH3wncHN+8glIXfPb/g61ThTiX871SO9LTqKpa5a/472
- bSVtzbPnXLcJe8nmThKcJXbnhnuKJkyoZBVN3GwsmWNfCUkj/76Wb8d84E4I68SRYMwK3SBbVdX
- e6kewNHgVlH7Itqs/gxttgYAsn07o+yPAWxJyj1f6rv7TtSmjDmWiSZ64z3K552KS5UWt+YlC5z
- Ba9MG/8E0fJY86P/4EQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NSBTYWx0ZWRfXy+Ki1qTV6s8Y
- pbIRaYoWvBLx3sR5W9HrJ6rAqfuubdZu/r/rFDTfeVljoUH/ZUHpcy6NKCfxUpxDEVOGCbFPIx2
- Zx12YW1rMsVsTkJtlsAr2Q//UdRfyL8=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b2518a0 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
- a=3nhakmDXxv9TRFJSwv4A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180045
+Content-Type: text/plain
 
-SDM845 has the same AR50 video core as SC7180, but with two codec cores
-(vcodec0 and vcodec1), each with its own power domain and clocks, so it
-is still handled by the Venus driver.
+On Thu, Dec 10 2026 at 00:11, Jarkko Sakkinen wrote:
 
-Describe both codec cores in the SDM845 platform data and let the AR50
-VPU ops power and switch to hardware mode every core of the platform
-instead of just the first one. Both core clocks are fed from the same
-source, so the OPP table of the first one sets the rate of both. The
-firmware is the one used by Venus (qcom/venus-5.2/venus.mbn).
+> Concurrent time threads can see frozen_offsets before vvar_page is
+> published. Synchronize the froze_offset update with smp_load_acquire()
+> and smp_store_release().
 
-Stop the Venus driver from probing SDM845 if Iris is enabled. The older
-qcom,sdm845-venus compatible has been unused since Linux 5.7, when
-sdm845.dtsi switched to qcom,sdm845-venus-v2, so drop both of them.
+timens_set_vvar_page() is only invoked by timens_commit().
 
-Pick the core for each session from the load of both cores, like the
-Glymur core selection does for HFI Gen2, and send it to the firmware in
-the HFI 4xx video core usage property. Clock the cores for the busier
-of them, as they share the clock source.
+timens_commit() is invoked from three places:
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- .../platform/qcom/iris/iris_hfi_gen1_command.c     |   2 +-
- .../platform/qcom/iris/iris_platform_common.h      |   1 +
- .../platform/qcom/iris/iris_platform_vpu_ar50.c    |  69 ++++++++++++++
- drivers/media/platform/qcom/iris/iris_probe.c      |   4 +
- drivers/media/platform/qcom/iris/iris_vpu_ar50.c   | 105 ++++++++++++++++++++-
- drivers/media/platform/qcom/venus/core.c           |   4 +-
- 6 files changed, 179 insertions(+), 6 deletions(-)
+   1) clone() -> copy_namespaces() -> timens_on_fork()
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-index 77e91ee28c5b..ec932874d7d2 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-@@ -818,7 +818,7 @@ static int iris_hfi_gen1_decide_core(struct iris_inst *inst, u32 plane)
- 	const u32 ptype = HFI_PROPERTY_CONFIG_VIDEOCORES_USAGE;
- 	struct hfi_videocores_usage_type cu;
- 
--	cu.video_core_enable_mask = HFI_CORE_ID_1;
-+	cu.video_core_enable_mask = inst->core_id ?: HFI_CORE_ID_1;
- 
- 	return hfi_gen1_set_property(inst, ptype, &cu, sizeof(cu));
- }
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index 4f04223f6625..8b3218ef2db3 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -68,6 +68,7 @@ extern const struct iris_platform_data qcm2290_data;
- extern const struct iris_platform_data qcs8300_data;
- extern const struct iris_platform_data sc7180_data;
- extern const struct iris_platform_data sc7280_data;
-+extern const struct iris_platform_data sdm845_data;
- extern const struct iris_platform_data sm8250_data;
- extern const struct iris_platform_data sm8550_data;
- extern const struct iris_platform_data sm8650_data;
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-index 62af4efd67ca..240c3efb9a45 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-+++ b/drivers/media/platform/qcom/iris/iris_platform_vpu_ar50.c
-@@ -19,6 +19,12 @@ static const struct iris_firmware_desc iris_venus_5_4_desc = {
- 	.fwname = "qcom/venus-5.4/venus.mbn",
- };
- 
-+static const struct iris_firmware_desc iris_venus_5_2_desc = {
-+	.firmware_data = &iris_hfi_gen1_ar50_data,
-+	.get_vpu_buffer_size = iris_vpu_ar50lt_gen1_buf_size,
-+	.fwname = "qcom/venus-5.2/venus.mbn",
-+};
-+
- static const u32 iris_fmts_ar50_dec[] = {
- 	V4L2_PIX_FMT_H264,
- 	V4L2_PIX_FMT_HEVC,
-@@ -49,6 +55,29 @@ static const struct iris_power_domain_data iris_vcodec_ar50[] = {
- 	},
- };
- 
-+static const struct iris_power_domain_data iris_vcodec_sdm845[] = {
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec0",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec0_core", "vcodec0_bus",
-+		},
-+		.clk_cnt = 2,
-+	},
-+	{
-+		.pd_names = (const char *[]) {
-+			"vcodec1",
-+		},
-+		.pd_cnt = 1,
-+		.clk_names = (const char *[]) {
-+			"vcodec1_core", "vcodec1_bus",
-+		},
-+		.clk_cnt = 2,
-+	},
-+};
-+
- static const char * const iris_opp_clk_table_ar50[] = {
- 	"vcodec0_core",
- 	NULL,
-@@ -114,3 +143,43 @@ const struct iris_platform_data sc7180_data = {
- 	.max_core_mbpf = ((4096 * 2176) / 256) * 2,
- 	.max_core_mbps = ((4096 * 2176) / 256) * 30 + ((1920 * 1088) / 256) * 30,
- };
-+
-+static const struct icc_info sdm845_icc_table[] = {
-+	{ "cpu-cfg",    1000, 1000    },
-+	{ "video-mem",  1000, 5551000 },
-+};
-+
-+static const struct bw_info sdm845_bw_table_dec[] = {
-+	{ ((4096 * 2160) / 256) * 60, 3929000 },
-+	{ ((4096 * 2160) / 256) * 30, 1987000 },
-+	{ ((1920 * 1080) / 256) * 60, 1040000 },
-+	{ ((1920 * 1080) / 256) * 30,  530000 },
-+};
-+
-+const struct iris_platform_data sdm845_data = {
-+	.firmware_desc_gen1 = &iris_venus_5_2_desc,
-+	.vpu_ops = &iris_vpu_ar50_ops,
-+	.icc_tbl = sdm845_icc_table,
-+	.icc_tbl_size = ARRAY_SIZE(sdm845_icc_table),
-+	.bw_tbl_dec = sdm845_bw_table_dec,
-+	.bw_tbl_dec_size = ARRAY_SIZE(sdm845_bw_table_dec),
-+	.ctrl_data = &iris_ctrl_ar50,
-+	.vcodec_data = iris_vcodec_sdm845,
-+	.num_cores = ARRAY_SIZE(iris_vcodec_sdm845),
-+	.opp_pd_tbl = sc7180_opp_pd_table,
-+	.opp_pd_tbl_size = ARRAY_SIZE(sc7180_opp_pd_table),
-+	.opp_clk_tbl = iris_opp_clk_table_ar50,
-+	/* Upper bound of DMA address range */
-+	.dma_mask = 0xe0000000 - 1,
-+	.inst_iris_fmts = iris_fmts_ar50_dec,
-+	.inst_iris_fmts_size = ARRAY_SIZE(iris_fmts_ar50_dec),
-+	.inst_caps = &sc7180_inst_caps,
-+	.tz_cp_config_data = sc7180_tz_cp_config,
-+	.tz_cp_config_data_size = ARRAY_SIZE(sc7180_tz_cp_config),
-+	.num_vpp_pipe = 1,
-+	.wd_intr_mask = WRAPPER_INTR_STATUS_A2HWD_BMSK,
-+	.icc_ib_multiplier = 1,
-+	.max_session_count = 16,
-+	.max_core_mbpf = ((4096 * 2176) / 256) * 2,
-+	.max_core_mbps = ((4096 * 2176) / 256) * 60,
-+};
-diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-index 8f6e4aea9534..92fd017dc1d9 100644
---- a/drivers/media/platform/qcom/iris/iris_probe.c
-+++ b/drivers/media/platform/qcom/iris/iris_probe.c
-@@ -557,6 +557,10 @@ static const struct of_device_id iris_dt_match[] = {
- 		.compatible = "qcom,sc7280-venus",
- 		.data = &sc7280_data,
- 	},
-+	{
-+		.compatible = "qcom,sdm845-venus-v2",
-+		.data = &sdm845_data,
-+	},
- 	{
- 		.compatible = "qcom,sm8250-venus",
- 		.data = &sm8250_data,
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_ar50.c b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-index efa677da943a..4e47d3aed0b1 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_ar50.c
-@@ -10,6 +10,7 @@
- 
- #include "iris_core.h"
- #include "iris_instance.h"
-+#include "iris_utils.h"
- #include "iris_vpu_common.h"
- 
- #define CPU_CS_BASE_AR50			0xd2000
-@@ -208,20 +209,59 @@ static int iris_vpu_ar50_power_off_controller(struct iris_core *core)
- 	return 0;
- }
- 
-+static void iris_vpu_ar50_power_off_vcodec(struct iris_core *core, int core_id)
-+{
-+	iris_genpd_set_hwmode(&core->vcodec[core_id], false);
-+	iris_disable_power_domain_and_clocks(core, &core->vcodec[core_id]);
-+}
-+
- static int iris_vpu_ar50_power_on_hw(struct iris_core *core)
- {
--	return iris_enable_power_domain_and_clocks(core, core->vcodec);
-+	u32 num_cores = max(core->iris_platform_data->num_cores, 1);
-+	int i, ret;
-+
-+	for (i = 0; i < num_cores; i++) {
-+		ret = iris_enable_power_domain_and_clocks(core, &core->vcodec[i]);
-+		if (ret)
-+			goto error;
-+	}
-+
-+	return 0;
-+
-+error:
-+	while (--i >= 0)
-+		iris_vpu_ar50_power_off_vcodec(core, i);
-+
-+	return ret;
- }
- 
- static void iris_vpu_ar50_power_off_hw(struct iris_core *core)
- {
--	iris_genpd_set_hwmode(core->vcodec, false);
--	iris_disable_power_domain_and_clocks(core, core->vcodec);
-+	u32 num_cores = max(core->iris_platform_data->num_cores, 1);
-+	int i;
-+
-+	for (i = 0; i < num_cores; i++)
-+		iris_vpu_ar50_power_off_vcodec(core, i);
- }
- 
- static int iris_vpu_ar50_set_hwmode(struct iris_core *core)
- {
--	return iris_genpd_set_hwmode(core->vcodec, true);
-+	u32 num_cores = max(core->iris_platform_data->num_cores, 1);
-+	int i, ret;
-+
-+	for (i = 0; i < num_cores; i++) {
-+		ret = iris_genpd_set_hwmode(&core->vcodec[i], true);
-+		if (ret)
-+			goto error;
-+	}
-+
-+	return 0;
-+
-+error:
-+	while (--i >= 0)
-+		iris_genpd_set_hwmode(&core->vcodec[i], false);
-+
-+	return ret;
- }
- 
- static void iris_vpu_ar50_start_cpu_no_tz(struct iris_core *core, size_t fw_size)
-@@ -245,6 +285,61 @@ static void iris_vpu_ar50_stop_cpu_no_tz(struct iris_core *core)
- 	       core->reg_base + WRAPPER_A9SS_SW_RESET_AR50);
- }
- 
-+static int iris_vpu_ar50_check_core_load(struct iris_inst *inst, bool mbpf)
-+{
-+	const struct iris_platform_data *platform_data = inst->core->iris_platform_data;
-+	u32 max_load = mbpf ? platform_data->max_core_mbpf : platform_data->max_core_mbps;
-+	u32 num_cores = clamp(platform_data->num_cores, 1, IRIS_VCODEC1);
-+	u32 load[IRIS_VCODEC1] = { }, sessions[IRIS_VCODEC1] = { };
-+	u32 new_load, id, best = 0;
-+	struct iris_inst *instance;
-+
-+	list_for_each_entry(instance, &inst->core->instances, list) {
-+		if (!instance->core_id || instance->core_id > num_cores)
-+			continue;
-+
-+		load[instance->core_id - 1] += mbpf ? iris_get_mbpf(instance) :
-+						      iris_get_mbps(instance);
-+		sessions[instance->core_id - 1]++;
-+	}
-+
-+	if (inst->core_id)
-+		return load[inst->core_id - 1] <= max_load ? 0 : -ENOMEM;
-+
-+	new_load = mbpf ? iris_get_mbpf(inst) : iris_get_mbps(inst);
-+
-+	for (id = 1; id <= num_cores; id++) {
-+		if (load[id - 1] + new_load > max_load ||
-+		    sessions[id - 1] >= platform_data->max_session_count)
-+			continue;
-+
-+		if (!best || load[id - 1] < load[best - 1])
-+			best = id;
-+	}
-+
-+	if (!best)
-+		return -ENOMEM;
-+
-+	inst->core_id = best;
-+
-+	return 0;
-+}
-+
-+static u64 iris_vpu_ar50_get_required_freq(struct iris_inst *inst)
-+{
-+	u64 freq[IRIS_VCODEC1] = { };
-+	struct iris_inst *instance;
-+
-+	list_for_each_entry(instance, &inst->core->instances, list) {
-+		if (!instance->max_input_data_size || !instance->core_id)
-+			continue;
-+
-+		freq[instance->core_id - 1] += instance->power.min_freq;
-+	}
-+
-+	return max(freq[0], freq[1]);
-+}
-+
- const struct vpu_ops iris_vpu_ar50_ops = {
- 	.power_off_hw = iris_vpu_ar50_power_off_hw,
- 	.power_on_hw = iris_vpu_ar50_power_on_hw,
-@@ -260,4 +355,6 @@ const struct vpu_ops iris_vpu_ar50_ops = {
- 	.prepare_pc = iris_vpu_ar50_prepare_pc,
- 	.start_cpu_no_tz = iris_vpu_ar50_start_cpu_no_tz,
- 	.stop_cpu_no_tz = iris_vpu_ar50_stop_cpu_no_tz,
-+	.check_core_load = iris_vpu_ar50_check_core_load,
-+	.get_required_freq = iris_vpu_ar50_get_required_freq,
- };
-diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/platform/qcom/venus/core.c
-index fac5d75d5801..06565f16928d 100644
---- a/drivers/media/platform/qcom/venus/core.c
-+++ b/drivers/media/platform/qcom/venus/core.c
-@@ -926,6 +926,7 @@ static const struct venus_resources sdm660_res = {
- 	.fwname = "qcom/venus-4.4/venus.mdt",
- };
- 
-+#if (!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS))
- static const struct freq_tbl sdm845_freq_table[] = {
- 	{ 3110400, 533000000 },	/* 4096x2160@90 */
- 	{ 2073600, 444000000 },	/* 4096x2160@60 */
-@@ -1003,6 +1004,7 @@ static const struct venus_resources sdm845_res_v2 = {
- 	.dec_nodename = "video-core0",
- 	.enc_nodename = "video-core1",
- };
-+#endif
- 
- #if (!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS))
- static const struct freq_tbl sc7180_freq_table[] = {
-@@ -1240,9 +1242,9 @@ static const struct of_device_id venus_dt_match[] = {
- 	{ .compatible = "qcom,sc7180-venus", .data = &sc7180_res, },
- #endif
- 	{ .compatible = "qcom,sdm660-venus", .data = &sdm660_res, },
-+#if (!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS))
- 	{ .compatible = "qcom,sdm845-venus", .data = &sdm845_res, },
- 	{ .compatible = "qcom,sdm845-venus-v2", .data = &sdm845_res_v2, },
--#if (!IS_ENABLED(CONFIG_VIDEO_QCOM_IRIS))
- 	{ .compatible = "qcom,sc7280-venus", .data = &sc7280_res, },
- 	{ .compatible = "qcom,sm8250-venus", .data = &sm8250_res, },
- #endif
+      If and only if the new task is not sharing the VM of the process
+      which creates it. The new task is not live yet.
 
--- 
-2.47.3
+   2) exec() -> exec_task_namespaces() -> timens_on_fork()
 
+      If the exec()'ing task gets a new name space. That task is single
+      threaded.
+
+   3) sys_setns() -> commit_nsset()
+
+      If and only if the validity check in sys_setns() succeeded.
+
+         sys_setns() -> validate_ns() -> ns->install()
+
+      timens_install()
+         if (!current_is_single_threaded())
+         	return -EUSERS;
+
+So where exactly is the concurrency to protect against?
+
+Thanks,
+
+        tglx
