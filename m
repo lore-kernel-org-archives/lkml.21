@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628840;
-	b=DODu+p9os6kZ+XSjfA7S7S/NEqYg3dW7t3cIka9qStFkS/cdjBuQMg4OHeLNDfuH81/E
-	 exuDluVBugwFQhV82F2cD/BqmIA16UlqDe0zG+4APX2yG7qFfNzbejGR+mOf17vsTleJX
-	 nEKkLgCAqzymdLhhbY53WYTeu/nJB1SBR7E4oc4Wy92E3jdfnqNCis/byATkF4McdO96j
-	 KL0EsTGwMKSVi6Y+y2UkiY1VMxYzdP/FtWMYLRck/47zb2GcHo3JT0YYxd0cWM3J1K0+x
-	 QETjB6xxTUK2RWPNgheoV8eF5F1WWWwgwYEc2VWyUf0eldTunnURfHyiHxp0l/qp10A==
+	t=1797628945;
+	b=Bbek2z/ErNrdvGM+a4eSBMhXx5pXKA3KfltiNgPksv4KFJd/gFao7RlyOUij41mNghEg
+	 aCh/26aiepHGzGo1x9nqk9+zmasM2OLafN3ci/EHfFf8SPeT/V+BEAk0PejCZVA8GMwWw
+	 VnybRKS3SB1tQ0CqObq5wAEg24yD493QpKUDAta5fPY8DSdz+XKl3BO06AptxsbITbDbl
+	 GuSKTTqb5v6xM8Yp70zplmgiiMXP8Q76UQ8US7J/ug6n+qi8KApaI4Lj/rR87ufeIt4jU
+	 OKsnakS4cEQdh6pWzw81ppA+tRnD+n9YPoSfGjlffPFvE3NRGplox1oFt2NT7iGZT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628945;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-	b=cfkG69A9jKzioE7mUbb59W94cBPD19uuelP6vqO40cvAfg16Hnx2Dk2/Oy9e2dMtSW2t
-	 wOHi/G9uNhEKw9RwGbNVpbY4XTWFtC8fWXVDA7Y2sGn9Kjf7LZ6hP6aTy4xxipsmVdUo6
-	 rR/AF+A9NU09C/kS8rWm8bNQKcpI+PeZvraM68BPmlCieALtVyRUzcqLlWow+klQQ3N+y
-	 eTq9QnhZ+AjWaNbYMuW2GPiymZ63XbGqsebsgHxFTGBigpuzBcgr2/whsNsg/MYjpMS5X
-	 TJNuMwg9WYNLO/u++iV8ELu8YK21UgEZxYE6TMsVoYp3qG3akWF3QBLuY3ynnvCl6Ug==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
+	b=zk7zrQdeSWlCQJg7F27mPuFLUGxj7f0G+U1ke35dDbPEVpER6d0LBmSH/Cr4cYcOTG29
+	 gBWuLEqnx6URMQesPJmnT++yktan+JROKZDfsVp9IxdAMlKM5Wkl/ZfNskfgO3W8bXQCe
+	 DQBKHcX2ioeXYMQ6Jo1PJSNLFWFCSWPKW24U65qc0aiPujrFm9h9+Jcpo1QRsoLJtNrw1
+	 OR/3uusCZbcYmnTIm8ifmBNdiAuxVO/gotnQIDTBgcVrV0UNpH3PdS9dqG+ccOxZFWTBi
+	 QfQUhsdS5dUlmrtt+qwZxk14Ix+WFH+xUjjrDX3/q52b/6Tu5mLRHbjXY0A6u4DZEAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=CwR11HfO;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dmarc=pass header.from=rowland.harvard.edu;
+	spf=fail smtp.mailfrom=g.harvard.edu;
+	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="QKc7BjA/";
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7902606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:20:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7902606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942A4606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 942A4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=CwR11HfO
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c559e9bf774so340456466b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:20:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=QKc7BjA/
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eafee7931so33532961cf.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:22:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797628838; x=1798233638; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-        b=CwR11HfOus0hgawlkSe2xfkepG1vZlVfr50iRmCGoiKFyozHpD1JGuH1BJwhOHSRle
-         yVspXexxKG3DgFiDUEHb+qrmzTMwaJMHuXiIr43v9NoGFnL0DT+7zxz6+X9rsLXil7o2
-         v9eYqydpvmvhJhGINuET44P8jOH8zmDlD85os=
+        d=rowland.harvard.edu; s=google; t=1797628943; x=1798233743; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
+        b=QKc7BjA/HSoSZwnNtQSNrGKwa+scJlMVEKROiCB7V/NSxo5zctEyWoNTH5cB5anlMV
+         L9wqOhg3OlQfOQ9X2iUCDn29bLjVJxIAes9TNRjVHvxqrf14c0uY1WmHgjSvKM9VfUFw
+         JCEvYQqRpXZM1PLXAP5qNBPYuwOl9e3bkByN7y7UqDgRDrwcBylwrxUARxSpmx09famQ
+         FSL8XpB+9vAFG/9KiZKOiE8Tj7ndhG/Vf2c0Y8xz3/EcWsPCrbaOg2AHm5Is0SAJfEtg
+         +Yc4n4nWzILnVxvlTS5qlvvqHH8DIPUKu8nNYitC8q03SV+bosvJRUHYJlu4Cxis2+jj
+         kvAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797628838; x=1798233638;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
-        b=OGCjMK7cHQsJ5xSfSVHSOWC8lwWetJFKeUgzalYGkQn6Rc97XxiQS2qTTsitIL5fSl
-         TGkiB9eSxXHVCsIA1MVVsXjdQe7UPo8/X71vJD0lasDy/vmAPePt1Di4z9ReQ/4wUcP7
-         sBanbfH2HhCuSzoaS+gHwjl2+bkY3rwHz9NC2B5pX//TtDKTmyyX9Tfeqfn0isj3ivHQ
-         shmNY4sB2fcguGDdaWBxXcAEeiahcGcHWOGXhhtUNVy2AF9HZOFZtlD+zEVvLwfAvMUY
-         XXiIlwDi4qmjK2qgq84QtGZPmfy7447MkCruivpacm2GSiHCfvPHK283bDQIsfLF54aL
-         MT9g==
-X-Forwarded-Encrypted: i=1; AL+hErFSQiF/4fwFYZpi8QNCXRZiFdRqftYx20XVgtTMOfxr4QSueMP3vSMktZlG/iQ6JpyyH/BvDCYNwFoPX70=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHhnuiz+WzzKyBDSmPJ90jMnIpsYGHRreWpVeL20e83QSVD9iNL
-	kA3ctKSdifrRpSCqFB+0uCIprAlsvfD1C55/VhWxm5EDtbwJT9wqmpxLkfs17TBgePa47Tj7o//
-	+plVXTw4=
-X-Gm-Gg: AZFdTZcRt00f7zoadBNrNbNEVYXXu9/jAwazdS2S2d/EzhIwZk9RepW+EJEjBU8iVIb
-	Bhb0VwWFySrYfIwy/F6ybjqC0wySMW3zWilNVgchDcsuKTc79aTNMKM7diCKLA7ViW2u6/tDY0B
-	mE6XmpQKlHxVpV4FNkFbcNdaCsOxCOCp8gHozOpUPnUqd4QlWBwj+fJpeN27QUoB2EEJu6CI/0i
-	f69S5GdSxwUIzH/F8iRaaHfr9MeuzcIioB7VueRjXi2Lq87XVPOdyIKonY+HNP3/SOJxfxCyt1H
-	2wT7ltRuBemF8pxXvVcUpXjjUYBI0saMrZ2kdloR3qAxNxNl3oZhuOk1FLH1Pc1kEsIvvjMIO/k
-	WnnMb+vXd92/wEkmYHto8AObJi7ZjFnUd1co4KD0qTOs+94YDFY8IOZrbF+uiQkChMCeH4nGDqg
-	b+HgUJPNYslX+skoEOH5beX2eZTlkxU8nPZ89FEcGaRGWlVCsR2isuM7FpM3A3ox2RD5RbokZWK
-	28W0px/OAvEYAU78FQhFzWjtW5EkPQ9p7xRu49sgTZBwoDjVy5K4fb7FzqBEOcCUfpQBxJjUOTT
-	Tf0ut2/vfxptFAfJon8PhHB1tenKUnjhX+cPTIpZinK29/n+SVdtVf1ymjwKKXNc4jFscN4CN/d
-	PU+mfZR+y/pClkmiMYjg37fow0kxVzKcGo/X7mfIhWq9v6g==
-X-Received: by 2002:a17:906:794e:b0:c56:c702:9c1e with SMTP id a640c23a62f3a-c56c7035d01mr230072866b.4.1797628838064;
-        Fri, 18 Dec 2026 13:20:38 -0800 (PST)
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com. [209.85.208.49])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5889cff0d2sm60297066b.41.2026.12.18.13.20.37
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 13:20:37 -0800 (PST)
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3061956a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:20:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGjKxBapy5gWb0SAsPCWIcbe35bDGtcXonHposedLhehN83MYXVs9hES0eBOdYEqTd1j0gzCPaDpO3Lfvg=@vger.kernel.org
-X-Received: by 2002:a17:906:99d2:b0:c52:701c:eab3 with SMTP id
- a640c23a62f3a-c56a3781140mr474633766b.43.1797628340420; Fri, 18 Dec 2026
- 13:12:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797628943; x=1798233743;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
+        b=bbzjdsIVFH7vLWDhOFWvmQIUCAxtAOTVoX0iMb0FS/CmXIdSxML7qwEEu1LNwU/6vx
+         9mffm8sd75at+HQE6aJUNkyC4LssGo9SKb884bCE3SSjgI/lWZuRrk20V9ZWjfZQjqVD
+         O2yzGe+BLJTytYGiPGEhcSDglryXCW1p17BK9r/YhCL8gJDjvmdhXMYxwnLs3Dnwfwaj
+         leVJeP9hHhS1DwEMADSe2C2iSePapfyP8jHymy8fD1/aWJUZEI9ldWZJBLJ/DKVEICdV
+         u3VZAYsNo0mfNIZXshqC86zh5K3pkYz8lxnzhJnUWk6z/WSOO/nX5pQLTRmnhZNP3XlJ
+         odpA==
+X-Forwarded-Encrypted: i=1; AL+hErHfj/e5fLtoRy14dOBEDlRDiv9zMBl6c/pb86novyi0Zc1vkPHPfWluj3cd45/q8tkmfHezYZAPw6jx3ZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdbPurOXLuA4NCv5Pnn/Dk7HSmnQavGjLXmy7fJELrl6PVC4Cf
+	tWMnol4bZLk6L4trcews7tmNk9XkzSpwaxkImakingJN1x9tGewvzDUtHV8RFA6Ulg==
+X-Gm-Gg: AZFdTZfaJQLcDraLoETY3TF4mTh0lVDAPIkoirNZTC3/I5UlZUuerrFn4IWmbbO/y6k
+	wiHWXopi9x9mLEg5rGP7dnW7lc1EshUW8NA09kbGJYXy2QDkkfBX3CQiX6cS4BHDPyQzX4P6E0r
+	FpDwGrbusn+ilQBk101+cCQrQzV13pjacQEXvtH9gfhz8EKt9ifOK18aJlPlc815b2KBQj/j6Zs
+	ps3NaGG7j5ERoN9HrNDg0feczCzFBbmOriDdrjYQyxDZY6nIdxh9atuNSIpb+x7P6sg7gDMG/Df
+	WFTNB0z8EN+y2Zz3XB01ZDBCLtZO/usS+iqHCE3ut7nZbcdoGL1S3o99iVs/NW2UaPYIAOzvOtu
+	NyL80wx7GvTAXU4ea8DMdnUYP7hSzcDWPZ/mJTQVOVeNLSg23PKZ3HKuKSC9Cc+ituIdifW9upK
+	W9OcH+ZOWzzRTt1RB250+YdBE21F3g3m7HGiskxy3Y1tI3lBDpaTQsKJc7qzDnSs0uaSs6cwHSl
+	af6tuRie0K8C4ixoTHGLmNmAjEo3TvQAuK7L2NguOFkwBgsDjHmuXC6C/J9fS87ea6p0LHgjFjB
+	l1RepdfWdQBtVlkyitG/ds0mmE+w1IOPEvpt/j6RxGQpq4JbMJc=
+X-Received: by 2002:a05:622a:8d05:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-56050b4a5bcmr99467421cf.67.1797628943260;
+        Fri, 18 Dec 2026 13:22:23 -0800 (PST)
+Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8060sm79232151cf.3.2026.12.18.13.22.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 13:22:22 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:22:19 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: kayano050408@gmail.com
+Cc: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v11 1/6] usb: gadget: gadgetfs: fix ep0 request lifetime
+ on unbind
+Message-ID: <8bcbbeae-e2f5-4523-9bd3-f618d2ef3157@rowland.harvard.edu>
+References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
+ <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,44 +101,296 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
- <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 18 Dec 2026 13:12:04 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o95HNiAYG1zexdfcRGdsuHP8w27qUlDj0SQ9b4LELZMjN_mhH_6d3haMs
-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
 
-On Fri, 18 Dec 2026 at 11:22, Christian Brauner <brauner@kernel.org> wrote:
->
-> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
-> +                                   unsigned int end)
-> +{
-> +       /*
-> +        * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
-> +        */
-> +       unsigned int head = READ_ONCE(pipe->head), tail = pipe->tail;
+On Sat, Dec 12, 2026 at 11:41:15PM +0900, Jing Lin via B4 Relay wrote:
+> From: Jing Lin <kayano050408@gmail.com>
+> 
+> gadgetfs_unbind() frees the preallocated ep0 request after disconnecting
+> the gadget, assuming that no I/O remains active.
+> 
+> With controllers such as dummy_hcd, disconnecting does not necessarily
+> drain ep0, so a delayed userspace response can leave dev->req queued
+> when it is freed.  This triggers the warning in dummy_free_request() and
+> a use-after-free when dummy_udc_stop() subsequently drains the endpoint
+> queue.
+> 
+> Complete all ep0 requests through ep0_complete(), using
+> dev->setup_out_pending to distinguish delegated control-OUT data stages,
+> and submit them through a shared queue_ep0_req() helper that tracks
+> dev->ep0_req_queued under dev->lock and wakes dev->wait whenever the
+> flag clears.  Track dynamically allocated ep0 buffers separately in
+> dev->ep0_req_buf so clean_req() never frees descriptor storage inside
+> dev->buf.
+> 
+> In gadgetfs_unbind(), tear down non-ep0 endpoints first, then dequeue
+> any active ep0 request and wait under dev->lock with
+> wait_event_lock_irq() for completion to finish before freeing dev->req.
+> 
+> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+> Reported-by: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=c73e1942197af9f54ca3
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> ---
 
-This reads really oddly to me.
+Here are my reactions to the patch, plus comments on the Sashiko review.  
+Overall it looks like relatively little remains to be done.
 
-If you need to read the pipe head once, then read the pipe tail too,
-and use the
+Perhaps the most disturbing comment Sashiko made was that some UDC 
+drivers don't ever call the completion routine for certain 0-length ep0 
+requests (the ones signalling the delayed-status stage for a 0-length 
+OUT transfer).  This certainly should be considered a bug in those 
+drivers, but we have to live with it for now.  This means we can't rely 
+on ep0_complete() being called for these requests, nor clean_req().
 
-        union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
+The simplest way to make this work seems to be this: Have clean_req() do 
+nothing but deallocate the transfer buffer.  In particular, don't touch 
+setup_out_pending or setup_out_ready.  Those flags will have to be 
+handled somewhere else.  Then it won't matter that clean_req() isn't 
+called, because 0-length requests don't use a separately allocated 
+buffer.
 
-pattern and get that head and tail atomically like they are designed to be.
+Similarly, ep0_complete() won't be able to handle setup_out_pending, 
+setup_out_ready, or ep0_req_queued.  Nor will it be able to call 
+ep0_readable() or wake_up().  I don't think we need to worry about 
+setup_out_pending and setup_out_ready; since the request length is 0 
+these flags don't need to be set at all.  Likewise, there's no reason to 
+call ep0_readable() after one of these transfers completes, because the 
+final result of the status stage request doesn't get sent to the user 
+program anyway.
 
-                Linus
+As for ep0_req_queued, its purpose is to prevent the driver from 
+deallocating a request buffer while it is still in use.  That doesn't 
+matter in this case, since 0-length transfers don't have a buffer to 
+deallocate.  So it doesn't need to get set; queue_ep0_req() can set 
+ep0_req_queued to 0 whenever req->length == 0 (and there should be a 
+comment explaining why this is done).
+
+Finally, the wake_up() call matters only during unbinding.  As discussed 
+below, this isn't critical because (for other reasons) the wait added to 
+gadgetfs_unbind() has to have a timeout.
+
+>  drivers/usb/gadget/legacy/inode.c | 181 ++++++++++++++++++++++++--------------
+>  1 file changed, 117 insertions(+), 64 deletions(-)
+> 
+> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+> index cc059a6ee..f2047e9c0 100644
+> --- a/drivers/usb/gadget/legacy/inode.c
+> +++ b/drivers/usb/gadget/legacy/inode.c
+> @@ -135,11 +135,14 @@ struct dev_data {
+>  	unsigned			usermode_setup : 1,
+>  					setup_in : 1,
+>  					setup_can_stall : 1,
+> +					setup_out_pending : 1,
+>  					setup_out_ready : 1,
+>  					setup_out_error : 1,
+>  					setup_abort : 1,
+> -					gadget_registered : 1;
+> +					gadget_registered : 1,
+> +					ep0_req_queued : 1;
+>  	unsigned			setup_wLength;
+> +	void				*ep0_req_buf;
+
+Sashiko's observation that gadget_registered is written without holding 
+the spinlock is a good point, even though the problem is in the original 
+code and not in the patch.  There are two obvious ways to fix it: 
+acquire the spinlock in the two places where gadget_registered is 
+written, or move the flag to its own word in the structure.  The first 
+seems safer.
+
+>  static void ep0_complete (struct usb_ep *ep, struct usb_request *req)
+>  {
+> -	struct dev_data		*dev = ep->driver_data;
+> +	struct dev_data		*dev = req->context;
+>  	unsigned long		flags;
+> -	int			free = 1;
+>  
+>  	/* for control OUT, data must still get to userspace */
+>  	spin_lock_irqsave(&dev->lock, flags);
+> -	if (!dev->setup_in) {
+> +	if (dev->setup_out_pending) {
+>  		dev->setup_out_error = (req->status != 0);
+> -		if (!dev->setup_out_error)
+> -			free = 0;
+> +		if (dev->setup_out_error)
+> +			clean_req(req);
+> +		else
+> +			dev->setup_out_pending = 0;
+>  		dev->setup_out_ready = 1;
+>  		ep0_readable (dev);
+> +	} else {
+> +		clean_req(req);
+>  	}
+> -
+> -	/* clean up as appropriate */
+> -	if (free && req->buf != &dev->rbuf)
+> -		clean_req (ep, req);
+> -	req->complete = epio_complete;
+> +	dev->ep0_req_queued = 0;
+> +	wake_up(&dev->wait);
+>  	spin_unlock_irqrestore(&dev->lock, flags);
+>  }
+
+As Sashiko pointed out, ep0_readable() already calls wake_up() so you 
+don't need to call it again.  This region could be rearranged to be 
+cleaner.  For example:
+
+	dev->ep0_req_queued = 0;
+	if (dev->setup_out_pending) {
+		if (req->status == 0) {
+			dev->setup_out_error = 0;
+		} else {
+			dev->setup_out_error = 1;
+			clean_req(req);
+		}
+		dev->setup_out_pending = 0;
+		dev->setup_out_ready = 1;
+		ep0_readable (dev);
+	} else {
+		clean_req(req);
+		wake_up(&dev->wait);
+	}
+
+> @@ -1072,14 +1108,10 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+>  			struct usb_ep		*ep = dev->gadget->ep0;
+>  			struct usb_request	*req = dev->req;
+>  
+> -			if ((retval = setup_req (ep, req, 0)) == 0) {
+> -				++dev->udc_usage;
+> -				spin_unlock_irq (&dev->lock);
+> -				retval = usb_ep_queue (ep, req, GFP_KERNEL);
+> -				spin_lock_irq (&dev->lock);
+> -				--dev->udc_usage;
+> -			}
+> +			retval = setup_req(ep, req, 0);
+>  			dev->state = STATE_DEV_CONNECTED;
+> +			if (retval == 0)
+> +				retval = queue_ep0_req(dev, true);
+
+It would be better to put this call before the change to dev->state, so 
+as to maintain the ordering in the original code.
+
+> @@ -1483,6 +1513,15 @@ gadgetfs_setup (struct usb_gadget *gadget, 
+const >struct usb_ctrlrequest *ctrl)
+>  	}
+> 
+>  	spin_lock (&dev->lock);
+> +	if (dev->ep0_req_queued) {
+> +		/*
+> +		 * An earlier ep0 request is still being submitted or
+> +		 * completing; leave ep0 unqueued so the controller NAKs
+> +		 * rather than reusing dev->req or halting the endpoint.
+> +		 */
+> +		spin_unlock(&dev->lock);
+> +		return w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
+> +	}
+
+What if dev->setup_out_ready is set?  You need to return early in that 
+case too.
+
+Also, it's notable that this routine doesn't call setup_req() in the 
+non-delegated pathway.  (In fact, it was by comparing the code here with 
+the code in setup_req() that I noticed the missing test.)  You might 
+want to add such a call at the start of the routine (assume the length 
+is 0).
+
+> @@ -1509,7 +1548,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+>  		dev->setup_abort = 1;
+>  
+>  	req->buf = dev->rbuf;
+> -	req->context = NULL;
+>  	switch (ctrl->bRequest) {
+
+Here and below there won't be any need to set req->buf if you add a call 
+to setup_req().
+
+> @@ -1664,20 +1696,17 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+
+The line just preceding this hunk is:
+
+	if (value >= 0 && dev->state != STATE_DEV_SETUP) {
+
+Is the second part of that test really needed?  If dev->state is 
+STATE_DEV_SETUP at this point, it means the user has already read the 
+setup information for an old control transfer but the data hasn't been 
+written or transferred yet, and so dev->setup_abort must have gotten 
+set.  In this situation, don't we want to go ahead and send the response 
+for the current control transfer?
+
+>  		req->length = value;
+>  		req->zero = value < w_length;
+>  
+> -		++dev->udc_usage;
+> -		spin_unlock (&dev->lock);
+> -		value = usb_ep_queue (gadget->ep0, req, GFP_KERNEL);
+> -		spin_lock(&dev->lock);
+> -		--dev->udc_usage;
+> -		spin_unlock(&dev->lock);
+> +		value = queue_ep0_req(dev, false);
+>  		if (value < 0) {
+>  			DBG (dev, "ep_queue --> %d\n", value);
+>  			req->status = 0;
+>  		}
+> +		spin_unlock(&dev->lock);
+>  		return value;
+>  	}
+>  
+>  	/* device stalls when value < 0 */
+> +	req->buf = dev->rbuf;
+
+Should be unnecessary.
+
+> @@ -1784,12 +1814,32 @@ gadgetfs_unbind (struct usb_gadget *gadget)
+>  	spin_unlock_irq (&dev->lock);
+>  
+>  	destroy_ep_files (dev);
+> +
+> +	spin_lock_irq(&dev->lock);
+> +	req = dev->req;
+> +	dev->req = NULL;
+> +	if (req) {
+> +		if (dev->ep0_req_queued) {
+> +			spin_unlock_irq(&dev->lock);
+> +			usb_ep_dequeue(gadget->ep0, req);
+> +			spin_lock_irq(&dev->lock);
+> +			/*
+> +			 * usb_ep_dequeue() may return before the completion
+> +			 * routine runs; wait until completion finishes.
+> +			 */
+> +			wait_event_lock_irq(dev->wait, !dev->ep0_req_queued,
+> +					    dev->lock);
+
+Sashiko mentioned that some UDC drivers won't dequeue requests on ep0.  
+IMO that behavior is a bug, but you can work around it here easily 
+enough.  Just add a 1-second timeout to the wait.
+
+> +		}
+> +		clean_req(req);
+> +	}
+> +	spin_unlock_irq(&dev->lock);
+> +
+> +	if (req)
+> +		usb_ep_free_request(gadget->ep0, req);
+> +
+>  	gadget->ep0->driver_data = NULL;
+>  	set_gadget_data (gadget, NULL);
+>  
+> -	/* we've already been disconnected ... no i/o is active */
+> -	if (dev->req)
+> -		usb_ep_free_request (gadget->ep0, dev->req);
+>  	DBG (dev, "%s done\n", __func__);
+>  	put_dev (dev);
+>  }
+
+Sashiko mentioned two other things.  The matter of setup packets getting 
+dropped should be addressed in one of the later patches in the series, 
+so we can ignore it for now.
+
+The other was the matter of unnecessary wake_up() calls.  Sashiko's 
+suggestion that the new calls be made only when dev->state is 
+STATE_DEV_UNBOUND sounds like a good solution.
+
+Alan Stern
