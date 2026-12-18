@@ -1,63 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584843;
-	b=rWNdurzG+f+g7auPukG6gcd2C3MGrMX+DkYvsJxa9pGue06Dyguf5Gbl/fYfmc3qri87
-	 Pv0yY9jr7E9bp2RKkH8njG1055NUFxcakx9imArCNz7gNFCyMsZLEKJs+5ziXNcTfZaRI
-	 yVR7sML21VgujMksZOQW7MMLWJO66iYm9jXMtteEKTDXfWwEY06/ZSYHvTvq0Toqlgy0l
-	 hE8KbGwUaYjFb+F8eYvHYlua+3heRRIqS8iOr494jFxM/86ruBIui172AKj6gQ3+iIsPm
-	 aVUavFHUd9Vaw89FKrA+b+qQTum7dtPXNozpASEfcJOE4clmoyLNFGXWhTkTQ9z1KhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584843;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1zBAqHlo87I=;
-	b=ZboZ3Ic58TwaZXqvPfdQ/zx04XAF5z/aA5fGX6RNJCTjNXoUsD3TW4VqAqj8AK0es6I3
-	 m+a0F5k0r+d527YCytCmski5kq1ZwUUxZ0hTp4eWY8lkILmYHApzVfgJ/GVsUkEk2Yzs8
-	 PxZlgesB5tZln3k5ssmxsATBOmtx6KEda+Zk+PUeZ58WQU62W+cA+WeWxF8+XJ2xwZTTR
-	 HEAvCB9To7fU2+9lRWkMQrqI+AH9mNaYGxKGTyca8l0ZqMZMscrON4MgqujNP+33dgVz2
-	 vUfat4vXmS8dPKNJVCHFRWsHQD/wXWdU3fxc/xXsKZhR3HltIYGjQ3leZ4P3XNay0lQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 383F8606A32D;
-	Fri, 18 Dec 2026 09:07:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383F8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797584901;
+	b=4vJHIpnfFc5gGiruorPR9XwJq99ZUD7yl6vJA1N3VdBePPDqXUXv7VopLrKjf7qnxkfi
+	 YGv4D1cyo/0Aac0YWG9bf+BdwoJIawIf2fIFuMVGZhi2YlrVYIzk77dlpbVYeS8KbF995
+	 aBmeifn2bGD8a1EtRVq1L3L2k7v8JNKl75feo7AXh8e5WIbsZRu5n+CTujm5vmAEkNWUC
+	 shFihMeUCmUHFeSaBPeYK+A0ELNIWKlxyK2oa41DIU6tEz48SnNiUR5IBhshadaFDQWce
+	 SZhQnAzFEzaXVbOnjwOwJ97Vzj6/YFJIis+VMvtiy2DjPBFXtxzcmR20Zg+PCc4f5Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584901;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=;
+	b=rS1hVhk0uvRZOFaJV79eZC9IVd7CjXSCBr9dqSE4ugHsZkF7ago2SEjpITy495X0Pq2G
+	 9ydoNuRWee3MqjduvtMnnHhR3170bDViB9wbQh4bQ3q2keJFRXfXXC8VlCni2IVL20y9g
+	 AbGAwCoIJ4GsGPTxY54am0qfvGoRk1P+pWn0mqj/DAJ+7eKiItAiGUyB/zasMCRSwlyo0
+	 odL0q9NGD9QTwH8WkXjvyt6CPCy5AFEK16HtBReWLj3iJJV20DEFCYZfpAX1hsa51Ox1g
+	 OMOlscQyxwQc5JMl9kCFznF31pEsA4nogq2oLSTVX0ADDNwcXBcoYz9qBHx3uNk4iqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=UCInTYdW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99AF606A32D;
+	Fri, 18 Dec 2026 09:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1z
-	BAqHlo87I=; b=IfW7bPEjhAx43cfXGPPj6g2xVyx9X/isalDIm3TUboe9jhbrTA
-	BZ1zH7uacDRWNqrH28/87MKjhVI2s+a7gzqNiVVJT2TXN916oqA2uJIxSWjsuKOX
-	nd+DpLhmgQW0LQrbfr69wsVZ1mRAotj2GAoV7e9M0L4wzlGRKj7pQLMiY=
-Received: from jbt.. (unknown [59.66.217.140])
-	by web2 (Coremail) with SMTP id yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2;
-	Fri, 18 Dec 2026 17:06:53 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-Date: Fri, 18 Dec 2026 17:06:33 +0800
-Message-ID: <20261218090633.205751-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=UCInTYdW
+ARC-Seal: i=1; a=rsa-sha256; t=1797584802; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=D+0pML/vc8siSEtVjvnJcFI2NVDOYa6Vh6de8B9iCPJlfo+I7iUSfjtPbQKYtAB3qR1vrhwDw5wg25LEdsBUS81nhX7lrb2g6NZ284dvQ5uLJnVbs7j2+yuySz+6BRB4TsmZrOpsoz4V/9rMkPdBVFHVcDZTS5zQFmvCfit+zkw=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797584802; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=; 
+	b=CkSkIxqzFZk+z1O5FPzqnYWJAF2X0s2p9lCTC7h+f/suVmgxQvj9qgfAeO1OGB5wIYEU1waMv7AA6oteXsAQGH/EmAFC5HbkzwQX5xU92uQhhiCbIlUxOExQzR+ZaNJWs+Uyml9MH6TrJ0fvuHGd19SH3R1ggjE1l3n/Ttq88Wg=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=UCInTYdWLfvTGqwrWkEnPKjuwg00yOsfOPSDz1gCgeP3505HDMIGfGYrhfrr1gsJNpEu2chiMaz3vHFs+yem/dT3c4+wTq2MMP8D8z+d69XEmWu644t0YhpdYvudWyVJ3iEKgBIyjTJepV2xvSbU7a2mt80qk2C7XSXZQIq3sC0=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797584799980805.0641447362975;
+	Fri, 18 Dec 2026 14:36:39 +0530 (IST)
+Date: Fri, 18 Dec 2026 09:06:30 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 05/22] dt-bindings: arm-smmu: document the support on
+ Camano
+Message-ID: <ayT3loizQrS51hjE@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-5-05cf157bf454@inferno0230.in>
+ <20261218-merciful-chinchilla-of-serenity-eda72a@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,41 +99,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtryrZF1fCr47GryfGr43trb_yoW3WrcE9r
-	Z3tr42k3ZrXw4rKw1Ikan3Zw4qq3yDAr95Gw4rtF1fKFy8Jr93Grn3uwnIyFWS93y8ua1D
-	Jw13Zrs8ZryqvjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbDxFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
-	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
-	A2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
-	v_GFWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
-	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUYPEfUUUU
-	U
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgEFDGskY1L63AAAsS
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-merciful-chinchilla-of-serenity-eda72a@quoll>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.557.5
+X-ZohoMailClient: External
 
-Sorry for the noise, please ignore and drop this patch.
+On Fri, Dec 18, 2026 at 09:44:20AM +0100, Krzysztof Kozlowski wrote:
+> On Mon, Dec 14, 2026 at 11:06:23AM +0000, Aditya Choudhury wrote:
+> > Add compatible for smmu representing support on the Camano SoCa
+> 
+> Which SMMU?
+> 
+The APPS SMMU (MMU-500). I'll add it in the commit message in v3.
 
-As the netdev Sashiko review on v1 [1] pointed out, qe_set_multicast()
-also wakes the TX queue unconditionally without checking
-TX_BUFFS_AVAIL(), so live tx_buf[] slots can still be overwritten even
-with the macro fix alone. More importantly, echoing Andrew's point on
-v1 [2], there are no real-world reports for this legacy 1990s SPARC
-driver, and I should not be churning such an old driver without real
-hardware for runtime testing or an actual user hitting the issue.
-
-I am withdrawing this patch.
-
-[1] https://lore.kernel.org/r/179744013201.3136.5890978672062863039@kernel.org
-[2] https://lore.kernel.org/r/1aac3007-b399-410e-b9be-5c95685dc31a@lunn.ch
-
-pw-bot: rejected
-
+> Best regards,
+> Krzysztof
+>
+Best regards,
+Aditya Choudhury
