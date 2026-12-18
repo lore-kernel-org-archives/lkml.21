@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617042;
-	b=KIGmT+RmLd8IX+5LkKQ7TosB1DJktC0/sjbmRpyG6EYtwZVclRmtmstFxqyLK+0QXIT5
-	 7gO9jkpgkaTh1EcqoM37ln3x/IQgJYe85raa90RuS9/85vIPz9XFf1mWI8mpgAYsiEm3n
-	 6mOIFBfwJNQI2AbWAGyfrAEUtWab6iBpPYhSOInjCzdhcYzAhV9tHsQAWefLyMAsaW19L
-	 VVqCAks7ZC/ZUA0ofysgODHLmCgIk0QXF6+NP/HoNQ4vMjgwtnQoMSbIDBm9QYhxHsHkC
-	 RqajeodscA+kBsYTuMntmr/xXuMBteKHX6P5TPTqueflDpcz9amd4kUZO3SfjqQ00lg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
-	b=AZZyCvFvtmUC/Aj1vIZwES2nTUNVteWSclocGqZIASt2yrgB4j8NdpG+vvYyMNvgehRF
-	 zDV5cIrhIV7HJQmON3u64mXVHtwEOoUzPyG5P7aKP6tr9Tqw9i3PNQqQMB1w1ehOdWEsP
-	 8JUFdT4cs0Dwsw6gksX2r6xp+VnTs2oNiLaPr7ws+YwTDVh81LrxD44OvR0nbxto08oYM
-	 nK9ZSeGf+Q/Fv59/tzCGTISy5PxDgITgQ95usEUGijFCWqhcHSlDCC8nYSls7zBjuVW5P
-	 g/FTtiJPb0Y6oqKe0S3W3pe3Pni6W53U3Gtnauong9OuWqDy3BAhv044e7sk7DEblhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NcDmVozY;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797617066;
+	b=Xw7Noe2LFMwdYW27WyFAn5MRXFPeu0DjKfqi0z3pSKtEjYhk0Bb4cjaWetW1j00yADyD
+	 um9kjkVAp2fJvUjr0jNxX1sS36OA4txidkVyycAzNZ34+aHkGA6n4klOby3iruC/gQo5I
+	 H830iqZURVFLvTOwd5oR9YP+J8BIM38C2KCleDsdsm3Ccv1lLPEjx16KP3HnYwigo/Wko
+	 RPX4kWqKbonNsooFUKEvV8vfDh84q4I7RfZrEK9Mn8cClV7FW0+iT/cxl6vb8f4TgHdbn
+	 GnB6uNOn+aOArFWcXhNzjB85hjkcAFvlb1uP4rNM9LSRiZf9K+uQofWGdxB7sGHI2Aw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617066;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=U+u9OFw0lROw/63MQ1pLEEr9CUI+Xaj03kWNWXQbpyY=;
+	b=LLnxLabriP41zIlvLchPInAIcp22DXUb//xtrawZKmoSYvL2FdOg6v26hmMq12KSXFW7
+	 QWFseHRsDy6mcPZDq7AGKIn/8NumqSNEmARXlf3R8gp9n0qICos1zel1ovdl8epBmFpxe
+	 duf/RKGHLll9TSFvw0NaijCqcmMtiSpzDIODFoxrkmwQK9WGjIklItFQRpeBZ4MD4/7br
+	 iILPK5r9BySr1fb60Sz3j7sLMUBTn887sUDvkt/wsPRekH49kK4ZbOrsWNfReGBDun95W
+	 m2fJjaktH8LDpHSGCj6zt4JfGkSQZF5uN3m7bfx84nt1k+R+oqrCymvkLmDbrNWG/+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ASLU0/zV";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8189606A32F;
+	Fri, 18 Dec 2026 18:04:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASLU0/zV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797617066;
+	b=WDP8trN59Hb8P1Z12fMNAgjyqA2ccZdiWlHklxaEUCHQ2Q36BJi+En20a8bjr/bOBJN1
+	 qDNdKUu8WwBcArXCq8rSxyjqtHoZvIYPtGWec2O90sbveBq1Ru4DKYkorHI1MqlL5nLuB
+	 enSZT2HtBZtAYPwX+SCu4MGHKJttCq2glcDLwTNx/xNiZybyxouAOO3AicEE4X5PIlW5Z
+	 Tuf9kXO1mzK/M8hvkpyTnm2uhmdB6lTLF27KJJ9C/t1p9fnoOUUSl2+ROG7eaWvFGN40i
+	 ZuqGlfelXftP2WRFGdpj1O6Fs2rrRqfpQ8Z9SQoe/rzAfxPHt8I5bAHVuqxnO0qY0gQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797617066;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=U+u9OFw0lROw/63MQ1pLEEr9CUI+Xaj03kWNWXQbpyY=;
+	b=fTAWS6pfjTjEqoSoJL+Ej24cQHU5DARRP4yacuGS7kvxMT60xToD9SFBIVhLfJ2WxnDT
+	 FvPVDVV12VmhRCU6Z19DXfeVb/s/dq4crp/V2cnikt4fpIZO8/aIh6wcTeCJxVQRNKi2b
+	 050oB80d20SH3omUP63qklg3nVXFNU4ZajiDufv9WCvZQojLIuVKLn4/gMKUL5hHKqIOZ
+	 sdiRZRbaBfa1YSN9eXKuTpWpb58FyKd1DfJy8Lq97p1+JbcWQfWlNLbQCcB7HcX9r/5Bq
+	 SSiWMf/SRXRVrxAe9scr71qxrYdyvNrc56/PMreks8wYzmfjMxLBGoxM1TjXYPjMIvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAC6606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAC6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NcDmVozY
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d6036854so5943048c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:04:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797617041; x=1798221841; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
-        b=NcDmVozYFTbW5rc0e5s0YKWE/O7wgtf/DUaqsKUEx7dyQf4pyP6rlsNKPE+iS0kIcW
-         DgytLupAsw2NDpUw9xkH4xLbKdUBbGnnPIS8j9VrZ4Yd7V2wbXJ/LbjVaH5Kbd6/M3Cw
-         CWrjhY52QOYAOFF70JyI/pxpp0IuPQ5kkMkCkv+0zbwtnQ5prN8gcjtK7eIukZFRf17K
-         Burt0OZQwy3QerM+64VCUOkx5fDPagLxNKAhLVhbHoNOZfmyRgPW07dXRohbcEPYS5kW
-         cGexv3ryrpHQXYXBukm/bL5KvwtUkuMJb8msSTgda04P5mfajNNJcKrE534UGIc61m4R
-         Drrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617041; x=1798221841;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=29cqcK/N2UKxlM4U0ZifDabA3khiPrPNs01rQX+BBqw=;
-        b=CwiiSnR1b1w1geLY/EathB8JtK+QN2R5pHPg9RKjtbgKKCNNTgkDnzjg5pOBgmFC+A
-         AIF/m9jVxCK7EJM+7kWK2x0mYlAx3vZ6vHM6E70EjoMVEMVxCfSgHKxMmdMXnc1asgRf
-         QGZlYHu551Eb8KTEaEpmrUysCyCPdUBgsErA8KThpvb77erGocghJtqtnhIQ2Gr+cmpi
-         kZQQUQR/DQpWtCFghLBhAOmSBSsPXvAR6vYyTtB7CBpOprjlbt/ULBMiEUnEj7wHPXXd
-         8iLgR9VdaHoJDNU2HmpvhgHPH/SnxejETxBjB8CZsw9hlZmBpskdihNpXvoF1EpIj5fF
-         F4yQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNOd5iHdqFuMeCc6Yd3giKyQmM9tPVJUZfib4L6N668mufCzu9adQOgWxBxsFjisWHejWcqlqJRGJh738=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbRoHN8DdE6xWtmoOeEZu6mclw7SIBL5hxRNjjfDIr5YXCtT3b
-	m/FM+rovdYdsYVSBlN7RzvZiIJ0ntiPrzwUqbL4FYzmvFzziRyuK8buAl2AWOdR7X6vgmEFDy8E
-	0XUbavIY+jFEYSA==
-X-Received: from dlbts5-n1.prod.google.com ([2002:a05:7022:b045:10b0:1ba:54f5:33f7])
- (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:1719:b0:1b7:7637:2513 with SMTP id a92af1059eb24-1bc0aeb1f2fmr5422463c88.13.1797617040877;
- Fri, 18 Dec 2026 10:04:00 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:04:00 GMT
-In-Reply-To: <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id F24D41F000DB;
+	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617066;
+	bh=U+u9OFw0lROw/63MQ1pLEEr9CUI+Xaj03kWNWXQbpyY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ASLU0/zVt5KTkAe+DHYD4QI2z0jlWy5pp/FJ5fH5o9oHg2EazH/XFCpOrOZWxJXP+
+	 ST8ifSJEj8xhjGvAE20GAULcWyT3nIFQhfR6zqNNe2lfE+sZfwwJp8RUwR4JSBm5Bv
+	 2JgGwHJSBpJ5JMsIJjd71e0g6IgFVadi5fkO8oBD2l20fYzqdGYrYnfUPtWYhkk43P
+	 r1+fQv4+sPiFigh7F/PZjkToU/HA8XjawI5JXo6I376dWME6X1SFxlSdw5UXs+n6yo
+	 I9BxJPNRNKfih1udIOESlbGW1mMgSGThAH80fdAr0zPsqTfOit5mWWRsUZsbopBTDg
+	 PmmsIM/AgMhqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D6715543E;
+	Fri, 18 Dec 2026 18:04:24 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:04:23 -0700
+Subject: [PATCH v4 2/7] x86/static_call: Add
+ arch_static_call_transform_queue() and apply()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,164 +82,266 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
- <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
- <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
-Message-ID: <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
-Subject: [PATCH v3] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
-From: Mo Elbadry <elbadrym@google.com>
-To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-tracepoint-batch-v4-2-332f72c47853@gmail.com>
+References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617063; l=8410;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=JjGiTpCULJL5lT/zgyvEA1OUfS7zvg0W0T18ghQmv48=;
+ b=5gsSoXGg17oSHpg/C/2vqMS5o+JDLF7KXhMqx5R0aczz8f8UoRLG+8qHJphD9uI9LfyilqubD
+ 5WMoEbbyWdvChZVGZB2ioyf3Si2CTJlty2fT+YvqsQPGlpcbK3MqxMR
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
+Content-Transfer-Encoding: 7bit
 
-In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
-and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
-with parent_id = -1, leaving them as parentless root gates that report
-0 Hz in the Common Clock Framework.
+From: Jim Cromie <jim.cromie@gmail.com>
 
-On AST2700:
-- SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
-  MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
-  gated by SCU0_CLK_STOP[4] (SCU0 0x240).
-- SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
-  (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
-  MAC controllers (MAC0/MAC1/MAC2).
+arch_static_call_transform() on x86 patches each trampoline and inline
+callsite through smp_text_poke_single(), sending a full set of
+cross-CPU text-poke IPIs for every individual site even within a
+single static_call_update().
 
-Register an internal read-only "bclk" divider using a dedicated
-ast2700_bclk_div_table ((div + 1) * 4) via
-devm_clk_hw_register_divider_table_parent_hw() parented to
-hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
-SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. Keeping "bclk" local
-avoids exposing a new clock ID in the DT binding and preserves the
-__counted_by(num) invariant on struct clk_hw_onecell_data. Since
-ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
-LIFO devres teardown unregisters bclk-gate before bclk, mpll, and
-clk_ctrl.
+Expose queued static_call patching hooks mirroring jump_label on the
+shared text_poke_array:
 
-Signed-off-by: Mo Elbadry <elbadrym@google.com>
+1. Define HAVE_STATIC_CALL_BATCH in arch/x86/include/asm/static_call.h
+   (when CONFIG_HAVE_STATIC_CALL_INLINE is enabled) and declare
+   arch_static_call_transform_queue() and
+   arch_static_call_transform_apply() in include/linux/static_call.h.
+
+2. Add smp_text_poke_batch_queued() in arch/x86/kernel/alternative.c
+   to report whether an address is already staged in text_poke_array.
+
+3. Add a batch flag to __static_call_transform() that elides live-text
+   memcmp() no-ops unless already queued in text_poke_array, and queues
+   pokes into text_poke_array via smp_text_poke_batch_try_add().
+
+4. Implement arch_static_call_transform_queue() (using synchronous
+   transforms when SYSTEM_BOOTING) and
+   arch_static_call_transform_apply() via smp_text_poke_batch_finish(),
+   both asserting text_mutex held so text_poke_array remains serialized
+   across the batch.
+
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
-Changes in v3:
-- Confirmed both SCU0 0x280[22:20] (P-Bus BCLK divider) and
-  SCU1_CLK_STOP[10:8] (MHCLK gate for MAC0/1/2) with Ryan Chen on the v2
-  thread.
-- Rebased onto clk-next (where ast2700_clk_hw_register_gate() is already
-  devm-managed and devm_clk_hw_register_divider_table_parent_hw() is
-  available), eliminating the v2 devm teardown ordering UAF reported by
-  Sashiko AI.
-- Replaced ast2700_clk_div_table2 (divisors 2..16) with dedicated
-  ast2700_bclk_div_table ((div + 1) * 4, divisors 4..32) and marked the
-  internal "bclk" divider CLK_DIVIDER_READ_ONLY.
-- Rewrote commit message to remove unsupported consumer impact claims and
-  dropped Fixes: tag since this targets clk-next as a clock-tree topology
-  cleanup.
-- v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
-- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
+ arch/x86/include/asm/static_call.h   |  4 ++
+ arch/x86/include/asm/text-patching.h |  1 +
+ arch/x86/kernel/alternative.c        | 16 ++++++++
+ arch/x86/kernel/static_call.c        | 74 +++++++++++++++++++++++++++++++-----
+ include/linux/static_call.h          |  4 ++
+ 5 files changed, 90 insertions(+), 9 deletions(-)
 
-Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
-both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
-/sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
-exercised yet.
-
-Disclosure: An AI coding assistant (Gemini) assisted with drafting and
-compile verification against clk-next; code and register definitions
-were reviewed by the author.
-
- drivers/clk/aspeed/clk-ast2700.c | 45 +++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
-index 963cc271e..5ce817c5a 100644
---- a/drivers/clk/aspeed/clk-ast2700.c
-+++ b/drivers/clk/aspeed/clk-ast2700.c
-@@ -183,6 +183,18 @@ static const struct clk_div_table ast2700_clk_div_table2[] = {
- 	{ 0 }
- };
+diff --git a/arch/x86/include/asm/static_call.h b/arch/x86/include/asm/static_call.h
+index 4cd725a8fe91..6e363020395d 100644
+--- a/arch/x86/include/asm/static_call.h
++++ b/arch/x86/include/asm/static_call.h
+@@ -4,6 +4,10 @@
  
-+static const struct clk_div_table ast2700_bclk_div_table[] = {
-+	{ 0x0, 4 },
-+	{ 0x1, 8 },
-+	{ 0x2, 12 },
-+	{ 0x3, 16 },
-+	{ 0x4, 20 },
-+	{ 0x5, 24 },
-+	{ 0x6, 28 },
-+	{ 0x7, 32 },
-+	{ 0 }
-+};
+ #include <asm/text-patching.h>
+ 
++#ifdef CONFIG_HAVE_STATIC_CALL_INLINE
++#define HAVE_STATIC_CALL_BATCH
++#endif
 +
- static const struct clk_div_table ast2700_hclk_div_table[] = {
- 	{ 0x0, 6 },
- 	{ 0x1, 5 },
-@@ -413,6 +425,7 @@ static const struct ast2700_clk_info ast2700_scu0_clk_info[] __initconst = {
- 	GATE_CLK(SCU0_CLK_GATE_ECLK, CLK_GATE_ASPEED, "eclk-gate", -1, SCU0_CLK_STOP, 1, 0),
- 	GATE_CLK(SCU0_CLK_GATE_2DCLK, CLK_GATE_ASPEED, "gclk-gate", -1, SCU0_CLK_STOP, 2, 0),
- 	GATE_CLK(SCU0_CLK_GATE_VCLK, CLK_GATE_ASPEED, "vclk-gate", -1, SCU0_CLK_STOP, 3, 0),
-+	/* Parent overridden with internal "bclk" divider in ast2700_soc_clk_probe() */
- 	GATE_CLK(SCU0_CLK_GATE_BCLK, CLK_GATE_ASPEED, "bclk-gate", -1,
- 		 SCU0_CLK_STOP, 4, CLK_IS_CRITICAL),
- 	GATE_CLK(SCU0_CLK_GATE_VGA0CLK,  CLK_GATE_ASPEED, "vga0clk-gate", -1,
-@@ -540,11 +553,11 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
- 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
- 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
- 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
--	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 8, 0),
--	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 9, 0),
--	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 10, 0),
- 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
- 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
-@@ -873,6 +886,20 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
- 		return hws[idx];
+ /*
+  * For CONFIG_HAVE_STATIC_CALL_INLINE, this is a temporary trampoline which
+  * uses the current value of the key->func pointer to do an indirect jump to
+diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
+index de43b5266867..bc88c22b64a6 100644
+--- a/arch/x86/include/asm/text-patching.h
++++ b/arch/x86/include/asm/text-patching.h
+@@ -41,6 +41,7 @@ extern void *text_poke_set(void *addr, int c, size_t len);
+ extern int smp_text_poke_int3_handler(struct pt_regs *regs);
+ extern void smp_text_poke_single(void *addr, const void *opcode, size_t len, const void *emulate);
+ 
++bool smp_text_poke_batch_queued(void *addr);
+ bool smp_text_poke_batch_try_add(void *addr, const void *opcode, size_t len, const void *emulate);
+ extern void smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate);
+ extern void smp_text_poke_batch_finish(void);
+diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
+index 37bda9cadb69..a6deffd63480 100644
+--- a/arch/x86/kernel/alternative.c
++++ b/arch/x86/kernel/alternative.c
+@@ -3075,6 +3075,22 @@ static bool text_poke_find_slot(void *addr, int *pos)
+ 	return true;
  }
  
-+static struct clk_hw *
-+ast2700_soc0_register_bclk_div(struct device *dev,
-+			       struct ast2700_clk_ctrl *clk_ctrl,
-+			       const struct clk_hw *mpll_hw)
++/**
++ * smp_text_poke_batch_queued() -- check whether @addr is staged in batch
++ * @addr:	address to check
++ *
++ * The caller must hold @text_mutex.
++ *
++ * Return: true if @addr is already queued in @text_poke_array.
++ */
++bool smp_text_poke_batch_queued(void *addr)
 +{
-+	return devm_clk_hw_register_divider_table_parent_hw(dev, "bclk",
-+							    mpll_hw, 0,
-+							    clk_ctrl->base + SCU0_CLK_SEL1,
-+							    20, 3,
-+							    CLK_DIVIDER_READ_ONLY,
-+							    ast2700_bclk_div_table,
-+							    &clk_ctrl->lock);
++	int pos;
++
++	lockdep_assert_held(&text_mutex);
++	return !text_poke_find_slot(addr, &pos);
 +}
 +
- static int ast2700_soc_clk_probe(struct platform_device *pdev)
- {
- 	const struct ast2700_clk_data *clk_data;
-@@ -1000,7 +1027,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
- 		} else if (clk->type == CLK_GATE_ASPEED) {
- 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
+ /**
+  * smp_text_poke_batch_try_add() -- queue a batched live-kernel text poke
+  * @addr:	address to patch
+diff --git a/arch/x86/kernel/static_call.c b/arch/x86/kernel/static_call.c
+index bab9406e6d6a..f47882329fe1 100644
+--- a/arch/x86/kernel/static_call.c
++++ b/arch/x86/kernel/static_call.c
+@@ -72,8 +72,8 @@ asm (".global __static_call_return\n\t"
+      "ret; int3\n\t"
+      ".size __static_call_return, . - __static_call_return \n\t");
  
--			phw = get_parent_hw_or_null(hws, gate->parent_id);
-+			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
-+				struct clk_hw *bclk_hw;
+-static void __ref __static_call_transform(void *insn, enum insn_type type,
+-					  void *func, bool modinit)
++static bool __ref __static_call_transform(void *insn, enum insn_type type,
++					  void *func, bool modinit, bool batch)
+ {
+ 	const void *emulate = NULL;
+ 	int size = CALL_INSN_SIZE;
+@@ -133,13 +133,20 @@ static void __ref __static_call_transform(void *insn, enum insn_type type,
+ 		break;
+ 	}
+ 
+-	if (memcmp(insn, code, size) == 0)
+-		return;
++	if ((!batch || !smp_text_poke_batch_queued(insn)) &&
++	    memcmp(insn, code, size) == 0)
++		return true;
+ 
+-	if (system_state == SYSTEM_BOOTING || modinit)
+-		return text_poke_early(insn, code, size);
++	if (system_state == SYSTEM_BOOTING || modinit) {
++		text_poke_early(insn, code, size);
++		return true;
++	}
 +
-+				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
-+									 hws[SCU0_CLK_MPLL]);
-+				if (IS_ERR(bclk_hw))
-+					return PTR_ERR(bclk_hw);
-+				phw = bclk_hw;
-+			} else {
-+				phw = get_parent_hw_or_null(hws, gate->parent_id);
-+			}
- 			reg = clk_ctrl->base + gate->reg;
- 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
- 							       gate->flags, &clk_ctrl->lock);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
++	if (batch)
++		return smp_text_poke_batch_try_add(insn, code, size, emulate);
+ 
+ 	smp_text_poke_single(insn, code, size, emulate);
++	return true;
+ }
+ 
+ static void __static_call_validate(u8 *insn, bool tail, bool tramp)
+@@ -196,18 +203,67 @@ void arch_static_call_transform(void *site, void *tramp, void *func, bool tail)
+ 
+ 	if (tramp && !site) {
+ 		__static_call_validate(tramp, true, true);
+-		__static_call_transform(tramp, __sc_insn(!func, true), func, false);
++		__static_call_transform(tramp, __sc_insn(!func, true), func, false, false);
+ 	}
+ 
+ 	if (IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
+ 		__static_call_validate(site, tail, false);
+-		__static_call_transform(site, __sc_insn(!func, tail), func, false);
++		__static_call_transform(site, __sc_insn(!func, tail), func, false, false);
+ 	}
+ 
+ 	mutex_unlock(&text_mutex);
+ }
+ EXPORT_SYMBOL_GPL(arch_static_call_transform);
+ 
++#ifdef HAVE_STATIC_CALL_BATCH
++/**
++ * arch_static_call_transform_queue() - queue a static_call text patch
++ * @site:	inline callsite address (or NULL for trampoline-only)
++ * @tramp:	trampoline address (or NULL)
++ * @func:	target function (or NULL for NOP/RET)
++ * @tail:	true for tail-call sites
++ *
++ * Stages the patch into @text_poke_array without flushing. Callers must hold
++ * @text_mutex across queue and apply calls.
++ *
++ * Return: true if queued (or handled synchronously during SYSTEM_BOOTING),
++ * false if @text_poke_array is full or an address is already queued.
++ */
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
++{
++	bool batch = system_state != SYSTEM_BOOTING;
++	bool queued = true;
++
++	lockdep_assert_held(&text_mutex);
++
++	if (tramp && !site) {
++		__static_call_validate(tramp, true, true);
++		queued = __static_call_transform(tramp, __sc_insn(!func, true),
++						 func, false, batch);
++	}
++
++	if (queued && IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
++		__static_call_validate(site, tail, false);
++		queued = __static_call_transform(site, __sc_insn(!func, tail),
++						 func, false, batch);
++	}
++
++	return queued;
++}
++
++/**
++ * arch_static_call_transform_apply() - apply queued static_call patches
++ *
++ * Flushes @text_poke_array via smp_text_poke_batch_finish(). Callers must
++ * hold @text_mutex.
++ */
++void arch_static_call_transform_apply(void)
++{
++	lockdep_assert_held(&text_mutex);
++	smp_text_poke_batch_finish();
++}
++#endif /* HAVE_STATIC_CALL_BATCH */
++
+ noinstr void __static_call_update_early(void *tramp, void *func)
+ {
+ 	BUG_ON(system_state != SYSTEM_BOOTING);
+@@ -250,7 +306,7 @@ bool __static_call_fixup(void *tramp, u8 op, void *dest)
+ 
+ 	mutex_lock(&text_mutex);
+ 	if (op == RET_INSN_OPCODE || dest == &__x86_return_thunk)
+-		__static_call_transform(tramp, RET, NULL, true);
++		__static_call_transform(tramp, RET, NULL, true, false);
+ 	mutex_unlock(&text_mutex);
+ 
+ 	return true;
+diff --git a/include/linux/static_call.h b/include/linux/static_call.h
+index 78a77a4ae0ea..2f8a83825e62 100644
+--- a/include/linux/static_call.h
++++ b/include/linux/static_call.h
+@@ -179,6 +179,10 @@ struct static_call_tramp_key {
+ };
+ 
+ extern void __static_call_update(struct static_call_key *key, void *tramp, void *func);
++#ifdef HAVE_STATIC_CALL_BATCH
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail);
++void arch_static_call_transform_apply(void);
++#endif
+ extern int static_call_mod_init(struct module *mod);
+ extern int static_call_text_reserved(void *start, void *end);
+ 
 
-base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
+-- 
+2.56.1
+
+
