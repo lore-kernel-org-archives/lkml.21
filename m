@@ -1,112 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797569727;
-	b=XMNogaeC/mwscbsUzr2J13LR5+TBoubCEp9a+bQaDD3YuYxJovuvqp3Hwa9Huf7BkkXF
-	 SZoyr28pc+JO8Wb73rBlG0c73M+wl1CY2y3iva1mbCHMGs5RqlxOYF3gbAUbAiJzpBtRL
-	 t0JiAvFk526cFGmHWnT+HPhMDo6HZXIz0MIrGpkRoE1l8H8Yfmf/NaM4RHwjRJRsng46y
-	 et86gKqi45E3s7dxC8RJrYTenRVIc0hn3L9w7rUmd4yM3YZojGsYL+CD7zPq9bk4B+0A8
-	 SRsyf2VyxgOzDtTGSuBFVO3yylfo9zRev5kCiOPlPY8cRw1eAyYfTdrYTuEp83SpXwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569727;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4lYkTJouk1JSn1ZUFpcsmIpAvxks2l78xoLjEhC724Y=;
-	b=BLBYK+CojqqSvu83E+aYgx/10sjJmkjXYT1BCASLZdZPVhtlexMEUyNqgZCoRt5Dr30K
-	 +JzATjt56kvaGnM+Njow4cU3rH55r5XFuGMHqkYd4t6Qq0UWYEaKJ2vTM9f3qR0ynqKuU
-	 r9K9Tor9r9rYYOmcndGZpJw2LPKcMwh6imvs7ldaH/MEaLpHhCtCGPRm6yO0N+ZEhYXby
-	 29fHQs0OIJ3kBqEcKbowzJOt/LsFmpW+5mZfIEnM6IJLk1DDpZbDnOEY2JuvtbpowIpGp
-	 tnbtyfS0GvCUAU5uMu2bvWwj9S9LQwDccm+I7JnpR6EVTz+4eZwzzHHsqhZ1NFKktbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g4hF8X+O;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5+LS44V;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797569732;
+	b=1y/im0M3f31N84LhPMF83dSwztYPdWlEbuv1T2j0KZE8gPAwtADS6k8bwL4jpxf/2RCO
+	 IdeiDgFzAshr5WhLuwaaoFe00s4UHbuWlQ5fJSe/310mSdBTL/vffzec/kr2K/CtReCEy
+	 OXKw62fZ+yxwexdLiLeduoSKX98AhIqacREvfxCV19YvOw0wHtc4ntUu/jFU1WzRpBH16
+	 BWTLTktH+OacwWodUwoY4nmtknToEUh3tEvgalXvZoO7Ltq6QwtesujSGiDC9x98hkaXJ
+	 AnWl64HReB5rstCDx4J5jw3ufby77m8biwXvyWpGjmmSpMbgPbyJr2wacC56YKWiJQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569732;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
+	b=hfkWFBroao+Xqru4ZbQGpyHvItFBuCf0ifCIT/DlEzrnL7+C15XzClNKoeIZqRp+TaH0
+	 9RR0tWrQKmUxtHHLoR2O9jgTMpWuxSOLh2IzQPJGjbbbEfNYF+RyFCgEMMzxQrNeJP5A/
+	 3lW+SWTaARmtMzzVXO3tD64+guXhUThSkA/5I2UIvoeokMmdlgdkC/zBeOTKGXnue8MV4
+	 Wi6GPtEMkssbVTEhaknhnTxSdFrANO6WqpCEkwQVs/DlsJYBMGMZOf6+KaQXOS3cQLHrZ
+	 ltwSTvL2uMeRuOi4Lkzgwri3FgDwlLTRLp7l13EJvvemMImnf5qy718TjlT0apHKcKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EBxW7PJ0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4811E606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4811E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11496606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11496606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g4hF8X+O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5+LS44V
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bLJN1483478
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:55:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4lYkTJouk1JSn1ZUFpcsmIpAvxks2l78xoLjEhC724Y=; b=g4hF8X+OnQPi9P1Z
-	27mrk4CN2TEz9R6AtaYZOnCiAPf1Pz28eHgiNTB0ncRR6j1zsQgL61E8MunNTjaM
-	Bj0sr4G2tZNWuky99G/O2k29e/f7EbNDYTJYhwKHSfRmANiA+1ldwxxYzIGfQ+Fq
-	F4K8MXu+mOohCKh7r6Dze8oJ7UUxbrkL1sn08G7VgKDv7Fc0vbZzisirEXUp7Vgl
-	uzNhQiWK/XKH5IgsjGR5jO1GNYpzSAVVq0KALRXHC1jbfHeM5fiCKXLqtzGK+xcW
-	rKUGcsj19GesXW8agVgEvwmfg0kliOfl5WfiwrTdvAHXJh1Ep4vGOafXUTOlkMXG
-	zvraBw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7a9tu9-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:55:26 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f2276936b2so342017b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:55:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EBxW7PJ0
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-150ef97e790so3754c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 20:55:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797569731; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k8Dc74za6uPANSe6wZ/l1zOjbbbZNJlJ5GUbYkGTyfqnKpMbo/9OVG4fdSsJecLoXq
+         D41y7QJl6UjbnAMQfqvqEEgFepfD06vIYS6KxXVHp7IN4vGdC+yfkS7qH7kv+sibe+U6
+         4l+a+QCq9/puJj1txYGfTG02tRfZSCvsVlUpbMQCZ7sYdiqxvdexu7d/VBezu2Eg76+/
+         Hr2FKfrvOzTzSPaHnlscD9uw5FXDzDD/VpwQ6v9rszJGt9oQ/DNosbtMzoErXUqepiFe
+         8wdUfXR5gOPwkV+ZpmR6YcmZDIktkb9VBj2XZOC8Ynd9irw/i3P1261zKrKypRIBXRMF
+         1fWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
+        fh=Hgfr7N9KnlUzOzWSTez8HCc8zpa7bBqRcVNoQy+dAEw=;
+        b=pDFI0dNrRT2oyPQ+t/L2D8eRZzHtqOqmmTQh4x/rLzDGBXDujtIXHWzpLfE1QYSSpD
+         mGXmoaxKjeSo9KLl/l5d8rvnBtTWGKICB7+IdxFSNJug0LTK9pyyRBgSKyYOa9ozOmG9
+         7CarV/milf6Y7xnhdB4Z9abNa80bf4D3mwwTwTGQSwClg4yM/Sn2kHCSV1Tiw6W2vPhN
+         cKTa9otNiWWdxXce9lN+DySuvBOSEW6jpV+v9Q/iHisrhcTCg9upPiMENEAkGzN4IjxL
+         uaOtQFA2A2N9ZEC5vw6Dj4FwbrsaRJbVSOU+W7dbrMQay3Hu/Y9hWmwV66Gxn546yTAE
+         7tNw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797569725; x=1798174525; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4lYkTJouk1JSn1ZUFpcsmIpAvxks2l78xoLjEhC724Y=;
-        b=B5+LS44VwPb8CXynIYVJjlgWqVZD8c+6l6BcmOvgwDYjHC1duW84370UQQVmmBg71Q
-         tITT7mkJ3bKBAIloG/fQT5hDChXqb92rGj8NR5ftXmatRH6WOqdpEVXIaidxBChEedtQ
-         gSSCxPFWbjOzfLt/W3osfWM1HwzXWiOg6psAL1mxSjz9D6wrT/Jp7HarjDwDF897DoKK
-         9g0nUNKeHO/9+Qrg5jyk7xMxe668ooaRwfsjbCFw5uGuqprukszrXWEQRYN+pERAMy+g
-         nw6SkAiwA3YF7tQ6dr3PRZUVuo71CUW6S4PlnUkKeRmx7TXiiqafYG9ajHrzDDBOnyDP
-         fLRg==
+        d=google.com; s=20260707; t=1797569731; x=1798174531; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
+        b=EBxW7PJ0E+JgAQREgFp+ko3M+CAWVxu3Qnn+mnv0kZTuvHy5BuO1B4Vb/GuIIw31xJ
+         PQgUYcSOy0hlMtlGa1NmkCWkfpPJVdfSNqms228UKZJfIMfZc3mi5lDKY6bw1io5Ag2l
+         7UN3yTjVQfSI5ww2rql0dE1sDrKpcPXwKb3kLWU1DFe7fB1OQBh2aW7NmDBdjYm6Esfg
+         Le7v2a8Z1Qqsva8EKJ33kF2rptoiD6FIxzEA9vZxkmJBbVOa5wmRwfSXcOEuILZSfkwQ
+         7C1eXKWT17y56hYv6uHguzaCPEFIJ58sicq8nNZ0ncE4lqGGeBOAaT1eDscfzXWartfn
+         xXeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797569725; x=1798174525;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4lYkTJouk1JSn1ZUFpcsmIpAvxks2l78xoLjEhC724Y=;
-        b=Cta4ky7lAFgolh/HHaRsFilAFwsuWShMHox2R+qDNKfXJDQLta30mcSCD0o2I3jTBw
-         BcD8KNCVGZ+c7xgfv8a//H7lBOhHwMxR8kUyjk7Jog1E2DaYnBBI+J7ABSMBHnWIMQ7Z
-         tDTKaHESxp/lvVu2F9dDsdOFx8LHiTXA7cN2nmAiNblpXzHSrZ6pE6Ecq45O9DsAbgS3
-         YZW99yweiSxx9NUIobUtT8kF3cOZ8hHZNYz4QLOSBvS5iN/JFJOyiL/zi5skGVkY/sDc
-         0M/K2cEiz0HMPr1Eo6EYvs2oFjPiWB0DOi6C74zAa4XbmE1uTGyfvLue/RjCYvctLPFQ
-         LbfA==
-X-Forwarded-Encrypted: i=1; AL+hErHTeD/tY7gnDNhkDJB7C/tDQXPzG+zS+lga4tiGqDDDT1syzvp0BlaCFn8aN9nssk0jqNmbgLMRWoH588Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3Iclvu4enxrubwPwkdf5zgQfQhZ2+laUA6yHv09zmaISlLVNg
-	gScSY6I0y2NkUl7X/m4bCE89AHzj82R+/FanjUqRekOjOPaot0MGFcVt2GiRvGMAMhpkblHnJPr
-	bpTtdkrXrsNb0a6L8Xllcn/VPgLJ6vAb8NmDyXnsxsicindZ9rqWK+aLr6qaz09MrGuM=
-X-Gm-Gg: AZFdTZfCWyuY0tw5Uh4+R6n/MERGs9UbpFXsLZ6c1qIVXx/O/ghIaaGs8dH4nj9tV8k
-	v+3MCDgAMiYtPYGd9PgccpprTuXY/8ClLkCHhywFyrYzB4Oj4hIUlikMvmP3bU07DOvwJdAdH93
-	UfSRsEKoS9RR5/TAZNS/ROGcACkkqLPnZf7M315vvT5TDVNRlwgIxQz9WTjJKLUqFZqq2vL9oJg
-	NrSeh5oZnO+c5bd/iu4CcivBuMMY3LRIbSxAdeadtWjpXNIz/0Ir2kUsw9aD9Gf8QblcnCyLHD2
-	5kCGB7UFVjtPnGjs1grQefNvs5iBj0ysEYkUS0VlsMTosB4Cjq6jAwY8P+berOCj7FLPjPX5bTa
-	vIhqV8nkTxM/Jd8BhZk4lzI6RbYuNa/d5aTKa7Ih8JFLMpQ3FjzHp4//w9/gkJR66PJBN32AJlm
-	0/gbV5cbntlJfzU3ig/g==
-X-Received: by 2002:a05:6a00:3c8e:b0:8e0:467b:9b2d with SMTP id d2e1a72fcca58-8f21091b63bmr2981067b3a.21.1797569724673;
-        Thu, 17 Dec 2026 20:55:24 -0800 (PST)
-X-Received: by 2002:a05:6a00:3c8e:b0:8e0:467b:9b2d with SMTP id d2e1a72fcca58-8f21091b63bmr2981049b3a.21.1797569724188;
-        Thu, 17 Dec 2026 20:55:24 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5ad101sm9826626b3a.53.2026.12.17.20.55.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 20:55:23 -0800 (PST)
-Message-ID: <d320764c-0f57-4e58-93a1-21ba7a2c9bd8@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 10:25:19 +0530
+        d=1e100.net; s=20260707; t=1797569731; x=1798174531;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SFA6QgBZGMp+zfGvlGNkzwRq6fHwCJtlCiieCCdJrcQ=;
+        b=TaZScIj+My7O+VXQDnpWXoCn39DbwNQSQxTX+kSTDm6JceNn5WlE/bICqJ6aXQmzK4
+         uZpqJV/REiv1Ma5svO318Dx8N7pmTGjRWaPlkFtI+/Gy9VubFohmTs7RLNcPSl+m4Ji8
+         KQeRNk0KZe6OD7lHW5wu56PQpvip63CX8YI+ZBns85Lyoe/YcyuYncK+H0boOmjs9kit
+         c5jFuN5p5G2FyiPtKL0Oqy0wPus0lKJJZO/N87L+1TE9XbcLRVDAxh5WZIngcGYhvudc
+         3wSJHqk2V8JIvn7+EWtKWOjuLxC5RP9G60dMCvDkqiKlWak9mUfF6iTFflYZYp1UFMtg
+         8v1g==
+X-Forwarded-Encrypted: i=1; AL+hErG2fuqN5FzRz1WRPQF/N5sh/90+DVleVk88iqHl7pZq2eq+bqRWKWZKxRH5S6rrY5gdCbrSrR5s+fQfvac=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFySTh1MN8eT3XcFpOBDl6B4iPxJaAuCRuTt2VS+eZ1E+u+yH6
+	uJrDuX348pr1vwKgwbFei3hVq75mjjw90h/9k6m2EjBsIdl15pwdddN0sqRCa+Wg1iVA47mybG0
+	/hsPyOsOEXogzkJbZrDOxr6Ex6mLptrhAk/aftLn2
+X-Gm-Gg: AZFdTZfdk0HK/XZuAtmyteo5P36uNSvhRAylMlnypreiLkC3Boo47NXy3szC54IRpZ6
+	G0aZkWVQ2WJLi7Sbm4It29T540iz5E00Vsmm//dFShF+tNMoCwU90+CiJmN3e5C1IIFF6m5HX3g
+	tI8iN7TfISQIQt9Aw9Qf0cnCP1je6yY76t7Hh+53yrl00zoHZP+DGTPtaSikIKVN64ssKexQiAD
+	ODGD8SfmHa+xayr4HUJD0NQTalo1UvZrpGmKOFox6ug816Kd+ogtUXEiA3i/s1+sQnL+HBinKq+
+	Jc/jH+tjNHfCl/iUQITOyl6pbIorIZBFpd60FiCKlIsxpGyaSnfTr7PuGdtBQto9WpBWdEku4AL
+	07zTl+Wf4rf6WKhRN63obR45jVkzPBylrujQRZ5Xy5VXLopUsVpRREDlZjg==
+X-Received: by 2002:a05:7022:781:b0:1b5:d73f:9031 with SMTP id
+ a92af1059eb24-1be20bc0197mr385973c88.9.1797569730068; Thu, 17 Dec 2026
+ 20:55:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,86 +104,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: dwc: do not treat all-ones read as enabled outbound
- iATU
-To: Jiang Tianyou <jiangtianyou189@gmail.com>, jingoohan1@gmail.com,
-        mani@kernel.org, lpieralisi@kernel.org, kwilczynski@kernel.org,
-        bhelgaas@google.com
-Cc: robh@kernel.org, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <CANiBRxftkXbQUJaWbf2FA17rcFCAGX46ckiPqp_HKoNh+=wKBg@mail.gmail.com>
-Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <CANiBRxftkXbQUJaWbf2FA17rcFCAGX46ckiPqp_HKoNh+=wKBg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24bcbe cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=pGLkceISAAAA:8 a=BIgm5opEafBoIT-bbdgA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxOSBTYWx0ZWRfX0urgwCVTy2x4
- 0JnP/8DngZiC95fhW3bNbStavBjwYj11D2KXtoC1K4dQmjAzN+bNy+pHA8UYisZKDOXsLi+eJ+m
- LEqMO9zaBE40QosQnLZEmUEIfrVVu9c=
-X-Proofpoint-GUID: YjVs4amodYA5yDCVtF5oGKN8tQf_Uq70
-X-Proofpoint-ORIG-GUID: YjVs4amodYA5yDCVtF5oGKN8tQf_Uq70
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxOSBTYWx0ZWRfX4HlW3x0sas/b
- /nZpTxbdKIfeWszdDRCuFSohGJ+FgM3qepqaoklB4dfSmIuGabcTyMeGTKZ1afWsbHLuzXHovBe
- HPCAMmBDV7aud+6W2wt+QThFLlza+FpzjDY9O5h1yH4pRg52pAXiRbgAszIMe1XS2A/JjE6TORt
- AdRESuY+wXxfWKAVjKBWPIocAtTd73QNx02TSKjA3lSyTUrElcBFRIfGh6Ol03ykmindcrfOmFv
- dG3xCVxQjPKmAkXL/eHEerom0yClBg1xhXBqgSD1b6DYI0/pYQ1RxPK8oRGJ3VXGRsBnxG1TGKx
- Bi4Cca7VZ2qIWrVO66L+HjKb1mSTdBnq+BfVGkiv6YH15nNEH3jzC47QBXoimJA21qgEBuzzAMY
- sSNzsAkWqlCZUUz2ejZ3xZiZgf83yCgGnsUCsBqNsMyXhyaBmWgsh3ySzLFr3q0iehEBpls7K6C
- lWoGqql3AWhNAPvtCoA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180019
+References: <20261217164853.3671152-1-surenb@google.com> <20261217164853.3671152-2-surenb@google.com>
+In-Reply-To: <20261217164853.3671152-2-surenb@google.com>
+From: Abhishek Bapat <abhishekbapat@google.com>
+Date: Thu, 17 Dec 2026 20:55:17 -0800
+X-Gm-Features: Aa3M54oGgkaBehPhQ_Mc3a3V4CdLy0M2tvVmAF0FOoi87dX8tl4XzaY8rnwt5gE
+Message-ID: <CAL41Mv52xadbbau_h14Bf0Ffkm63ahqCGLiRUVM8aawiVAP38A@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm/percpu: move need_pcpuobj_ext() and clean up
+ obj_exts ifdefs
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, hao.ge@linux.dev, 
+	dennis@kernel.org, souravpanda@google.com, tatashin@google.com, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/17/2026 9:54 PM, Jiang Tianyou wrote:
-> dw_pcie_prog_outbound_atu() polls ATU_REGION_CTRL2 and returns success as
-> soon as (val & ATU_ENABLE) is non-zero.
+On Thu, Dec 17, 2026 at 8:49=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
+om> wrote:
 >
-> If the DBI or iATU register space is inaccessible (for example when the
-> controller clock/power is gated or an aborted read returns 0xffffffff),
-> U32_MAX has BIT(31) set, so (val & ATU_ENABLE) evaluates to true.
-> dw_pcie_prog_outbound_atu() then returns 0 immediately, and callers
-> proceed with downstream accesses through an unconfigured ATU.
-Can you add info like config access might not give functional issue with out
-this change but the access will wait till completion timeout occurs which can
-be some us to ms based up on the controller.
-
-- Krishna Chaitanya.
-> Detect an all-ones readback and fail with -EIO instead of reporting
-> success.
+> need_pcpuobj_ext() has no users outside of mm/percpu.c, so move it
+> there from mm/percpu-internal.h.
 >
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> While at it, wrap obj_exts initialization, allocation and freeing into
+> helpers with stubs for !NEED_PCPUOBJ_EXT, to remove the ifdefs from
+> pcpu_alloc_first_chunk(), pcpu_alloc_chunk() and pcpu_free_chunk().
+>
+> No functional change intended.
+>
+> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+
+Reviewed-by: Abhishek Bapat <abhishekbapat@google.com>
+
+Thank you for putting this together!
+
 > ---
->  drivers/pci/controller/dwc/pcie-designware.c | 4 ++++
->  1 file changed, 4 insertions(+)
+>  mm/percpu-internal.h |  9 ------
+>  mm/percpu.c          | 68 +++++++++++++++++++++++++++++++++-----------
+>  2 files changed, 51 insertions(+), 26 deletions(-)
 >
-> diff --git a/drivers/pci/controller/dwc/pcie-designware.c
-> b/drivers/pci/controller/dwc/pcie-designware.c
-> index 12f102f..fb2ded6 100644
-> --- a/drivers/pci/controller/dwc/pcie-designware.c
-> +++ b/drivers/pci/controller/dwc/pcie-designware.c
-> @@ -587,6 +587,10 @@ int dw_pcie_prog_outbound_atu(struct dw_pcie *pci,
->  	 */
->  	for (retries = 0; retries < LINK_WAIT_MAX_IATU_RETRIES; retries++) {
->  		val = dw_pcie_readl_atu_ob(pci, atu->index, ATU_REGION_CTRL2);
-> +		if (val == U32_MAX) {
-> +			dev_err(pci->dev, "Failed to read outbound iATU control\n");
-> +			return -EIO;
-> +		}
->  		if (val & ATU_ENABLE)
->  			return 0;
+> diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
+> index 8cbe039bf847..c9cb948f13f5 100644
+> --- a/mm/percpu-internal.h
+> +++ b/mm/percpu-internal.h
+> @@ -87,15 +87,6 @@ struct pcpu_chunk {
+>         unsigned long           populated[];    /* populated bitmap */
+>  };
 >
+> -static inline bool need_pcpuobj_ext(void)
+> -{
+> -       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+> -               return true;
+> -       if (!mem_cgroup_kmem_disabled())
+> -               return true;
+> -       return false;
+> -}
+> -
+>  extern spinlock_t pcpu_lock;
+>
+>  extern struct list_head *pcpu_chunk_lists;
+> diff --git a/mm/percpu.c b/mm/percpu.c
+> index 9cae47e985b6..3a42265a79bf 100644
+> --- a/mm/percpu.c
+> +++ b/mm/percpu.c
+> @@ -1301,6 +1301,53 @@ static void pcpu_init_md_blocks(struct pcpu_chunk =
+*chunk)
+>                 pcpu_init_md_block(md_block, PCPU_BITMAP_BLOCK_BITS);
+>  }
+>
+> +#ifdef NEED_PCPUOBJ_EXT
+> +static inline bool need_pcpuobj_ext(void)
+> +{
+> +       if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
+> +               return true;
+> +       if (!mem_cgroup_kmem_disabled())
+> +               return true;
+> +       return false;
+> +}
+> +
+> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
+> +{
+> +       chunk->obj_exts =3D NULL;
+> +}
+> +
+> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp=
+)
+> +{
+> +       chunk->obj_exts =3D
+> +               pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+> +                               sizeof(struct pcpuobj_ext), gfp);
+> +
+> +       return chunk->obj_exts;
+> +}
+> +
+> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
+> +{
+> +       pcpu_mem_free(chunk->obj_exts);
+> +}
+> +
+> +#else /* NEED_PCPUOBJ_EXT */
+> +
+> +static inline bool need_pcpuobj_ext(void)
+> +{
+> +       return false;
+> +}
+> +
+> +static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+> +
+> +static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t gfp=
+)
+> +{
+> +       return false;
+> +}
+> +
+> +static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
+> +
+> +#endif /* NEED_PCPUOBJ_EXT */
+> +
+>  /**
+>   * pcpu_alloc_first_chunk - creates chunks that serve the first chunk
+>   * @tmp_addr: the start of the region served
+> @@ -1351,10 +1398,8 @@ static struct pcpu_chunk * __init pcpu_alloc_first=
+_chunk(unsigned long tmp_addr,
+>
+>         alloc_size =3D pcpu_chunk_nr_blocks(chunk) * sizeof(chunk->md_blo=
+cks[0]);
+>         chunk->md_blocks =3D memblock_alloc_or_panic(alloc_size, SMP_CACH=
+E_BYTES);
+> -#ifdef NEED_PCPUOBJ_EXT
+>         /* first chunk is free to use */
+> -       chunk->obj_exts =3D NULL;
+> -#endif
+> +       init_pcpuobj_ext(chunk);
+>         pcpu_init_md_blocks(chunk);
+>
+>         /* manage populated page bitmap */
+> @@ -1422,15 +1467,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t g=
+fp)
+>         if (!chunk->md_blocks)
+>                 goto md_blocks_fail;
+>
+> -#ifdef NEED_PCPUOBJ_EXT
+> -       if (need_pcpuobj_ext()) {
+> -               chunk->obj_exts =3D
+> -                       pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
+> -                                       sizeof(struct pcpuobj_ext), gfp);
+> -               if (!chunk->obj_exts)
+> -                       goto objcg_fail;
+> -       }
+> -#endif
+> +       if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
+> +               goto objcg_fail;
 
+Optional nit: fold need_pcpuobj_ext() into alloc_pcpuobj_ext(),
+returning true when obj_exts is not needed. That drops the
+!NEED_PCPUOBJ_EXT stub for need_pcpuobj_ext(). It also avoids a no-op
+stub that returns false and simplifies this check to just
+!alloc_pcpuobj_ext(chunk, gfp).
+
+>
+>         pcpu_init_md_blocks(chunk);
+>
+> @@ -1439,10 +1477,8 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t g=
+fp)
+>
+>         return chunk;
+>
+> -#ifdef NEED_PCPUOBJ_EXT
+>  objcg_fail:
+>         pcpu_mem_free(chunk->md_blocks);
+> -#endif
+>  md_blocks_fail:
+>         pcpu_mem_free(chunk->bound_map);
+>  bound_map_fail:
+> @@ -1457,9 +1493,7 @@ static void pcpu_free_chunk(struct pcpu_chunk *chun=
+k)
+>  {
+>         if (!chunk)
+>                 return;
+> -#ifdef NEED_PCPUOBJ_EXT
+> -       pcpu_mem_free(chunk->obj_exts);
+> -#endif
+> +       free_pcpuobj_ext(chunk);
+>         pcpu_mem_free(chunk->md_blocks);
+>         pcpu_mem_free(chunk->bound_map);
+>         pcpu_mem_free(chunk->alloc_map);
+> --
+> 2.98.0.rc1.278.g4ba0cf19fe-goog
+>
