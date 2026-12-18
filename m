@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608908;
-	b=SndZNaTyr3JIf4+eJ+mmRnNRbzlLV7/1aI/HaxQoblyRi+0OtWpAF8suDcRG0zmzdd9Z
-	 xdMvRv8ZsDNkACGP5ms3r+nCBLHdrx9eGsMHDN248wZmbXs3tq4YV0LGLpPXzkE5NZMf4
-	 r84upRHtYiGve8qqgL4YMtWUQ/jqZwZQxdzQX/YFZlCMPRFruu57EcxFqTR0h4HuV1uRX
-	 bkXy96vSXRILrSLnzURxHvWiv9OMBPy+YoKYTO6p6c0OmSd3voJ31ZSwful6R+LGnWeBC
-	 zY6xwh7c6UZICBfpZckUJX3pQt6yjqc1XAHK5l2DbVWrOOfxqbsIoDN5jsyldxr1tmQ==
+	t=1797608909;
+	b=oN6DhnVKEZaltHJlvqOMiItYB0c96fig7aTa/v/w3Zw2oPNmA/d+Cy1XkRgji2KTsoIB
+	 ocVQd7Jt/BDZDyolbxOnzHgIHeHb+qBsX5sjPEGgbFF9yY7iJbc+2sWDUMLxl1bO6cgkf
+	 kECDRH4b0ctuJgR+P3Nj+/bRDPUpZ56pgih3MKGAGvxBD0GD7M5yIwjQKo5hIl79JPgr4
+	 K92kttoRmSyZ/c9oXiy93lvkMp0jk06cuaG6ZSrwfanqMXWeSRDddWtuD0MHU/h0IAp+b
+	 ZXBhJe2IcXuORYkIfqSVwwSeJjoyN9REehkpNpUvrEZfkbmgnYsCIJ0O2MF35D1Zu8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
-	b=guwCdgUzJFM6bJuLb9trbB0W4ak3VNHr/wHzh3d9Xkyf+YxHc09MXP67NeufPO+CDrhu
-	 lHrwLajDWsTFlQH9n2Mv+VxBMvUwFFA03ZnBrkG+7uztP8Rfb9k3cyhfo65el4QHBa9cF
-	 Uzoy+A459vXCAcGIpV9u5ycgd1/bbtsysxOQmRQE3QBTa6S3jA1XKoygq3SmIg1NtcB3t
-	 Rk44mmIMKT/yI3ocn5AaI8JNYQw1t+eqZs6UbP3pLU13X63ed8nTaRQuepQW4y46dDWJE
-	 JpEgJZOodYekwAfLAMfxOBriV9M+DR9cMjJdO4vqb7S7TWaHTU7pSY1pWzBx9Y2CYzA==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4WvsndaMDQjniLvV9hoT4t1OdBrgfgK6yZydjbr73B8=;
+	b=KkZfEwg7cmySVHgiFM3xoYnLYYKHdPRQj5q4ZkSIpm58hixBYHqX821uaBaFh5Utn8hR
+	 zFXOJUxHAWc6ElHuxTK/BnwtveRxcEmH2eyPjg3rS7evtFRE8iprwEmz8gkyb4g1WRQ4a
+	 cbIFq+0VUQhKvm4GQLvadAQyMmRjQERnAJgCBUXRq5mt05VRSuN6RIcalm0nPD6lVY3Vc
+	 XKMmK8pf8fcgXIAbo3Oq5P5fiCsbscS18yqmphNLrCzwWo6p6OBrK60MVjqFd/kEIgtx2
+	 zK5RmZ02r6rdQJkJUb4GIowANlN7VZIgskjhB9U4Uy4hfBR/0ciqlcu+u9el2xSeu1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=surTIie6;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904F9606A33B;
-	Fri, 18 Dec 2026 15:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904F9606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDC7606A6AA;
+	Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDC7606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=rMfBfiKC
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=surTIie6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608899;
-	bh=YjOrK21SAB5HcymFJlb+qhmSBjfNw72ALWT6ftMbmx8=;
-	h=From:To:Cc:Subject:Date:From;
-	b=rMfBfiKC/xot6pE/tDRvy2R0B/LwYf78F1Jacqu8GsKIah4rsLqaSHFy14EIKnDlb
-	 O+bkfTpApVCUuqdeSFQ4UTxhR4tb0E2d/YQxykX+4DdS4faKHjjmfGAFBWqn5oj7wF
-	 DglKo8OeRm7KC0obvhi8WxThTHNzkqhyb1glTnb0B5Dj3G4WR+LE+3pP26smG7ixJO
-	 LCEDfxsY7pbLgaDt/dfdEKaJ4aaCg7TFOycpKKyJfvDV+FMQiEaAQx6yFnPKDaNi5e
-	 kwQ646mhPWSgLh/PElakUdm6vwv2Ka8ioDPTb3UM36C+NyaxcDnQpoboJfUAbYo0iq
-	 fyVy8zy3ooBDQ==
+	s=smtpout1; t=1797608902;
+	bh=4WvsndaMDQjniLvV9hoT4t1OdBrgfgK6yZydjbr73B8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=surTIie6hmlBymHMpBWJDGRwkS7NJr9Jay3uaFDsBxx4foOI2ZhK7Tw/5hvJsbTXr
+	 aXMBekZfxWuD04KHUSTjBltrRvG3KDmnRvSe5VUUQBxFrM+Gfuncm9RpNSibTXoQ0M
+	 B1PJon64zgsKPfml0LC+6bdKIqYWtH84bEz1cRd5MMQXMAr7bDXsRY8PP2zGwKCq3s
+	 ENt1+gjMN0kqtHdR9XMC9Sai4l6UpTPSDksI8SH9cUbXZqbUHYAN/2Ik6AMGsQ2+Hj
+	 x5dRJlukcYCLym1E0vnMqYC3//AM7lXraaxLK7RS3CdSEp0WKKR+F010esh5EKQ4HD
+	 5LgD7JwmlPgFQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9v4Mp2zglC;
-	Fri, 18 Dec 2026 10:48:19 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9y4pYNzh8G;
+	Fri, 18 Dec 2026 10:48:22 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org,
 	mingo@redhat.com,
 	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
+Cc: tglx@kernel.org,
 	anna-maria@linutronix.de,
 	frederic@kernel.org,
 	will@kernel.org,
@@ -83,11 +83,13 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-rt-devel@lists.linux.dev,
 	oleg@redhat.com,
 	brauner@kernel.org,
-	keisuke.nishimura@inria.fr
-Subject: [PATCH v1 00/17] sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
-Date: Fri, 18 Dec 2026 10:48:01 -0500
-Message-ID: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Subject: [PATCH v1 17/17] selftests/sched: Test that an offline CPU stays out of cpudl
+Date: Fri, 18 Dec 2026 10:48:18 -0500
+Message-ID: <9ff2acca6a37e252035ccd8421e0439745fbe821.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,204 +101,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Ingo, Juri, Peter,
+From: Juri Lelli <juri.lelli@redhat.com>
 
-This series takes 13 fixes of SCHED_DEADLINE out of "sched/deadline:
-bandwidth accounting fixes and selftests" (v16 [1]). It adds a fix from
-Juri, a fix from Keisuke Nishimura [5], and two test patches. Juri
-proposed this split in his reply to v16. The first series was split
-out of the same work, and is in tip sched/core [2]. The 15 fixes apply
-on tip sched/core as they are, and add about 350 lines. The rest of
-v16 holds the design questions still under review. It is not in this
-series. It will continue as an RFC series to Juri and Peter, with lkml
-in Cc. Tell me if you want to stay in Cc of it.
+A CPU keeps running tasks after its runqueue goes offline in
+sched_cpu_deactivate(), and before it comes back online in
+sched_cpu_activate(): cpuhp/N, ksoftirqd, per-CPU kworkers. If its fair
+server is queued then, inc_dl_deadline() and dec_dl_deadline() write
+the CPU into the cpupri and cpudl of def_root_domain, where the runqueue
+is attached. When the CPU goes back to the housekeeping root domain,
+rq_attach_root() does not clean def_root_domain, as the CPU was never
+online there, and the entries stay.
 
-The bugs:
-- An rt_mutex owner can keep an exited task as its deadline donor.
-  KASAN then reports a use after free (patches 1 and 3). Reproduced in
-  a VM. Patch 2 is needed with patch 1: without it, each walk of the
-  chain refills the boosted owners.
-- A task boosted while it sleeps never runs again (patch 4).
-  Found by reading, then reproduced in a VM. Patch 5 fixes a second
-  bug in the same timer.
-- A bandwidth sum can be truncated to 32 bits (patch 6).
-- A task that leaves the class and comes back can get more than its
-  bandwidth, or hold bandwidth it does not use (patches 7 and 9
-  to 11).
-  Patches 7 and 11 also fix a regression of the first series, from its
-  commits dbb46475fc1e and 5582a6d907c9. They should reach the same
-  release as these commits.
-- A rebuild of the accounting leaves the bandwidth of the dl servers
-  in the default root domain (patch 12). The writes to a fair server
-  in debugfs can then fail with EBUSY.
-- A task can keep more runtime than its parameters allow after a
-  change of parameters (patches 13 and 14).
-- A clear of dl_overrun without the rq lock can undo a change to
-  another flag of the task, such as dl_throttled (patch 8).
-- A CPU that goes offline and comes back online can stay in cpupri and
-  cpudl of the root domain it left (patch 16). RT and deadline tasks of
-  that root domain can then be placed on it.
+The fair server is a deferred server: it is only queued once the fair
+tasks of its CPU were starved up to its zero-laxity time. So starve
+them with a SCHED_RR spinner before the offline, at priority 1: the
+offline waits for an RCU grace period, which on PREEMPT_RT needs the
+rcuc kthread of the CPU, SCHED_FIFO 1 by default, and a spinner of
+higher priority would hang it. The dequeue in sched_cpu_dying() and the
+enqueue when the CPU comes back then leave CPUPRI_HIGHER in that cpupri,
+which RT placement skips, and an entry in that cpudl, with the server's
+deadline.
 
-Patch 15 adds nine cases to deadline_bw_test, for six of the fixes,
-as Juri asked on v16. Each fails on tip sched/core and passes with
-this series. Patch 17 is Juri's test for patch 16.
+Add hotplug_dl_isolated to the hotplug cases of deadline_bw_test. A
+deadline task allowed on an isolated CPU and on hp_cpu is woken up on
+the isolated CPU while a deadline task with an earlier deadline runs
+there. It must not be sent to hp_cpu, which is in another root domain.
+With the stale entry in the cpudl of def_root_domain, find_later_rq()
+picks hp_cpu until the server's deadline passes. The case checks once
+before any hotplug, then after each of 3 rounds of starvation, offline
+and online of hp_cpu.
 
-Patches 1, 2 and 17 are Juri's. Patch 16 is Keisuke's v2, with Juri's
-Reviewed-by. Juri asked for patches 16 and 17 in this series.
+In a guest of 8 CPUs booted with isolcpus=domain,2, the case failed on
+tip sched/core in the first round, in each of 2 runs: "round 0: the
+deadline task of CPU 2 woke on CPU 7".
 
-Peter, patch 1 changes the rtmutex chain walk, and patch 2 changes
-rt_mutex_setprio().
+The case needs isolcpus=domain, so that a task can be allowed on both
+an isolated CPU and hp_cpu, and is skipped otherwise.
 
-Changes since v16
-=================
+Signed-off-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+---
+ .../sched/deadline/deadline_bw_test.c         | 241 +++++++++++++++++-
+ 1 file changed, 240 insertions(+), 1 deletion(-)
 
-v16 patch 1 keeps its number. v16 patches 2 and 3 are now 3 and 4.
-v16 patches 4 to 10 are now 6 to 12. v16 42 and 43 are now 13 and 14.
-Patches 2, 5 and 15 to 17 are new. v16 patch 11, "sched: Keep the
-exec_start of a running task in normalize_rt_tasks()", goes to [3], as
-Juri asked. These changed:
-- 1: Juri's patch replaces mine, "rtmutex: Pass a deadline donor
-  change down the chain". It only keeps the walk going at a task with
-  a deadline priority.
-- 2: Juri's check in rt_mutex_setprio(). It skips the re-enqueue when
-  the priority and the donor did not change.
-- 3: the comment of dl_set_donor() is Juri's, as he wrote it. The
-  message states one more limit, found by reading.
-- 4: as Juri suggested, dl_task_timer() lifts the throttle of a boosted
-  task that sleeps. It no longer refills the task from the parameters
-  of its donor.
-- 5: the check for a timer armed again was part of v16 patch 3. It is
-  now a patch of its own, with Fixes: feff2e65efd8.
-- 11: a departed task with an implicit deadline also keeps its
-  deadline. Before, a constrained task could lose its deadline. It
-  came back while asleep as an implicit task, then left again. The
-  Sashiko AI review of v16 found this. The limits about the kept
-  deadline are now in the comment above dl_release_params(), in
-  Juri's words.
-- 14: the message tells older stable trees, without ENQUEUE_CLASS,
-  where the check goes.
-- 15: the nine cases come from v16 patches 29 and 49, with the
-  helpers they need.
-- Messages and comments give the claim first, and the locking and the
-  return value last, as Juri asked on v16 02. References to the rest
-  of v16 are gone.
-
-Order and backports
-===================
-
-Every fix carries Cc: stable. I added it to patch 16, with a note.
-Checked with git apply on tip sched/core:
-- Patches 1 to 4, 6, 7, 9, 10 and 12 to 17 apply alone.
-- Patch 5 needs patch 4. Patch 8 needs patch 3. Patch 11 needs
-  patches 3 and 7.
-- Patch 3 also needs patch 1 to fix the bug, so a backport of 3, 8 or
-  11 takes patch 1 too. A backport of patch 1 takes patch 2.
-- A backport of dbb46475fc1e or 5582a6d907c9, from the first series,
-  needs patches 7 and 11.
-- Patches 3, 7 and 11 are over the 100 lines of the stable rules,
-  with context. The messages of 3, 7 and 14 name what older trees
-  need.
-
-Alone, patch 9 can still admit beyond capacity, as tip sched/core
-can. A task that moved while out of the class holds its old bandwidth
-in another root domain. The rest of v16 closes that case.
-
-Other series
-============
-
-The rtmutex series [4] conflicts with patch 1. Its patch 4,
-"locking/rtmutex: Do not stop the chain walk at an owner whose top
-waiter changed", removes the top waiter check. It keeps one check:
-whether the owner still has a waiter. Patch 1 makes the walk go past
-that check too, at a task with a deadline priority. Fixup: keep the
-line of [4], and add the test of patch 1 to it:
-
-	if (top_waiter && !dl_walk && !task_has_pi_waiters(task))
-		goto out_unlock_pi;
-
-Testing
-=======
-
-On tip sched/core af472be82873, in QEMU guests:
-- Each commit builds kernel/sched, kernel/cgroup, kernel/locking and
-  kernel/time with no warning. This holds with and without
-  CONFIG_CPUSETS. The head also builds with PREEMPT_RT, with kmemleak
-  and with KASAN. The selftests build with no warning.
-- The nine cases of patch 15 fail on tip sched/core in 4 of 4 runs.
-  They pass in every run with this series. The runs used guests with
-  and without PREEMPT_RT.
-- The test of patch 17 needs isolcpus=domain. Without patch 16, it
-  failed in 2 of 2 runs. With patch 16, it passed in 5 of 5 runs, 3 of
-  them with PREEMPT_RT.
-- The full deadline selftests pass on this series. Lockdep was on, and
-  no guest printed a WARNING or a BUG. They ran in 10 guests of 5 to 8
-  vCPUs:
-  - with proxy execution on (two guests) and off;
-  - with PREEMPT_RT;
-  - without CONFIG_CPUSETS;
-  - booted with isolcpus=domain;
-  - with kmemleak, which found no leak;
-  - with KASAN, which reported nothing.
-  move_cancelled, already in tip, skips: it needs
-  CONFIG_RT_GROUP_SCHED.
-
-How this was developed
-======================
-
-Patches 1 and 17 are Juri's, with their messages. The code of patch 2
-is also Juri's. Patch 16 is Keisuke's, with its message. An LLM coding
-assistant wrote the rest, under my direction and review.
-
-[1] https://lore.kernel.org/all/cover.1797258819.git.mathieu.desnoyers@efficios.com/
-[2] https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/
-[3] https://lore.kernel.org/all/20261210144311.615876-1-mathieu.desnoyers@efficios.com/
-[4] https://lore.kernel.org/all/20261217184253.949709-1-mathieu.desnoyers@efficios.com/
-[5] https://lore.kernel.org/all/20261218002507.799120-1-keisuke.nishimura@inria.fr/
-
-Juri Lelli (3):
-  rtmutex: Do not stop the chain walk early at a deadline task
-  sched/deadline: Do not refill a boosted owner whose donor did not
-    change
-  selftests/sched: Test that an offline CPU stays out of cpudl
-
-Keisuke Nishimura (1):
-  sched/deadline: Do not register offline runqueues in cpupri/cpudl
-
-Mathieu Desnoyers (13):
-  sched/deadline: Hold a reference on the deadline donor of a boosted
-    task
-  sched/deadline: Lift the throttle of a task boosted while asleep
-  sched/deadline: Do not refill a task whose timer was armed again
-  sched/deadline: Do not truncate a bandwidth to 32 bits in
-    __dl_add/sub()
-  sched/deadline: Count the 0-lag time from the next period
-  sched/deadline: Clear dl_overrun under the rq lock
-  sched/deadline: Admit a returning task without the bandwidth it holds
-  sched/deadline: Leave an active task alone in the inactive timer
-  sched/deadline: Keep the deadline of a departed task
-  sched/deadline: Clear the default root domain in a rebuild of the
-    accounting
-  sched/deadline: Cap the runtime left of a constrained task at
-    dl_runtime
-  sched/deadline: Check the runtime of a task that comes back runnable
-  selftests/sched: Test returns and parameter changes in
-    deadline_bw_test
-
- Documentation/scheduler/sched-deadline.rst    |   12 +-
- include/linux/sched/deadline.h                |    3 +
- kernel/cgroup/cpuset.c                        |    1 +
- kernel/locking/rtmutex.c                      |   16 +-
- kernel/locking/rtmutex_api.c                  |    5 +-
- kernel/sched/core.c                           |   35 +-
- kernel/sched/deadline.c                       |  228 +++-
- kernel/sched/sched.h                          |   84 ++
- kernel/sched/syscalls.c                       |   15 +-
- kernel/time/posix-cpu-timers.c                |    4 +-
- .../sched/deadline/deadline_bw_test.c         | 1042 ++++++++++++++++-
- 11 files changed, 1352 insertions(+), 93 deletions(-)
-
-
-base-commit: af472be82873f9e0f184a44ec22aabb3a88c9577
+diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+index ffdd8918f1b0..d1fa05e34c22 100644
+--- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
++++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
+@@ -25,7 +25,8 @@
+  * The CPUs that isolcpus="domain" isolates are in the default root
+  * domain: the root domain of the isolated CPUs. The other CPUs are the
+  * housekeeping CPUs, in the housekeeping root domain. The test leaves the
+- * isolated CPUs out, and keeps its tasks off them.
++ * isolated CPUs out, and keeps its tasks off them, except for the deadline
++ * tasks of hotplug_dl_isolated(), which needs one.
+  *
+  * The cases of p_cases[] run with P, a partition root of the last
+  * housekeeping CPU. P is made anew for each case. Making it rebuilds the
+@@ -5417,6 +5418,243 @@ static int hotplug_server(void)
+ 	return KSFT_PASS;
+ }
+ 
++static int read_online(int **cpus, int iso);
++
++/* The shared state of the hotplug cases below, after that of the others */
++#define HP_STATE	(mv_state + 32)
++
++static int dl_iso;	/* the isolated CPU of hotplug_dl_isolated() */
++static sem_t dl_wake;
++
++/* Make the calling thread SCHED_RR at @prio, on @cpu only. */
++static int rr_on(int cpu, int prio)
++{
++	struct sched_param sp = { .sched_priority = prio };
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    sched_setscheduler(0, SCHED_RR, &sp))
++		return -errno;
++	return 0;
++}
++
++/* Spin on hp_cpu as a fair task, until the process is killed. */
++static void *fair_spinner(void *arg)
++{
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(hp_cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set))
++		return NULL;
++	while (1)
++		;
++	return NULL;
++}
++
++/*
++ * Starve the fair tasks of hp_cpu with a SCHED_RR spinner for longer
++ * than the zero-laxity time of its fair server, so that the server is
++ * queued, then take hp_cpu offline and back online. Return 0, or -1.
++ *
++ * The spinner still runs during the offline, which waits for an RCU
++ * grace period first. On PREEMPT_RT that needs the rcuc kthread of
++ * hp_cpu, SCHED_FIFO 1 by default: a SCHED_RR spinner at 1 lets it run
++ * at the end of each time slice, where a higher priority would hang.
++ */
++static int hotplug_starved(void)
++{
++	atomic_int *st = HP_STATE;
++	int err = -1;
++	pid_t pid;
++
++	st[6] = 0;
++	pid = fork_child("the spinners of the CPU to take offline");
++	if (!pid) {
++		pthread_t t;
++
++		if (pthread_create(&t, NULL, fair_spinner, NULL) ||
++		    rr_on(hp_cpu, 1)) {
++			st[6] = -1;
++			_exit(KSFT_FAIL);
++		}
++		st[6] = 1;
++		while (1)
++			;
++	}
++	if (pid < 0)
++		return -1;
++	if (wait_for(1000, st[6] != 0) || st[6] < 0) {
++		ksft_print_msg("no SCHED_RR spinner on CPU %d\n", hp_cpu);
++	} else {
++		sleep_ns(1200 * NSEC_PER_MSEC);
++		err = cpu_online(hp_cpu, 0);
++		if (err)
++			ksft_print_msg("offline of CPU %d refused: %s\n", hp_cpu,
++				       strerror(-err));
++	}
++	reap(pid);
++	if (!err) {
++		err = cpu_online(hp_cpu, 1);
++		if (err)
++			ksft_print_msg("CPU %d cannot come back online: %s\n", hp_cpu,
++				       strerror(-err));
++	}
++	return err ? -1 : 0;
++}
++
++/* Keep dl_iso busy, as a deadline task of 60ms every 100ms, until told. */
++static void *dl_hog(void *arg)
++{
++	atomic_int *st = HP_STATE;
++	uint64_t end = now_ns() + 300 * NSEC_PER_MSEC;
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(dl_iso, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    set_deadline(0, 60 * NSEC_PER_MSEC, PERIOD)) {
++		st[3] = -1;
++		return NULL;
++	}
++	st[3] = 1;
++	while (!st[4] && now_ns() < end)
++		;
++	return NULL;
++}
++
++/*
++ * Become a deadline task of 10ms every 200ms on dl_iso, allow hp_cpu too,
++ * and sleep. Once woken up, tell on which CPU it runs.
++ */
++static void *dl_wakee(void *arg)
++{
++	atomic_int *st = HP_STATE;
++	cpu_set_t set;
++
++	CPU_ZERO(&set);
++	CPU_SET(dl_iso, &set);
++	if (sched_setaffinity(0, sizeof(set), &set) ||
++	    set_deadline(0, 10 * NSEC_PER_MSEC, 2 * PERIOD)) {
++		st[0] = -2;	/* not allowed there: no test */
++		return NULL;
++	}
++	spin_ns(NSEC_PER_MSEC);
++	CPU_SET(hp_cpu, &set);
++	if (sched_setaffinity(0, sizeof(set), &set)) {
++		st[0] = -2;
++		return NULL;
++	}
++	st[2] = gettid_();
++	st[0] = 1;
++	sem_wait_sig(&dl_wake);
++	st[5] = sched_getcpu();
++	st[0] = 2;
++	return NULL;
++}
++
++/*
++ * Run dl_wakee() and dl_hog() in a child, and wake dl_wakee() up while
++ * dl_hog(), with an earlier deadline, runs on dl_iso. Return the CPU
++ * dl_wakee() woke up on, -2 if it cannot be a deadline task there, or -1.
++ */
++static int dl_wake_cpu(void)
++{
++	atomic_int *st = HP_STATE;
++	int cpu = -1;
++	pid_t pid;
++
++	st[0] = st[3] = st[4] = 0;
++	st[5] = -1;
++	pid = fork_child("a deadline task of an isolated CPU");
++	if (!pid) {
++		pthread_t w, h;
++
++		if (sem_init(&dl_wake, 0, 0) ||
++		    pthread_create(&w, NULL, dl_wakee, NULL))
++			_exit(KSFT_FAIL);
++		if (wait_for(5000, st[0] != 0) || st[0] < 0)
++			_exit(KSFT_FAIL);
++		if (wait_for(1000, proc_state_of(st[2]) == 'S') ||
++		    pthread_create(&h, NULL, dl_hog, NULL) ||
++		    wait_for(1000, st[3] != 0) || st[3] < 0) {
++			st[0] = -1;
++			_exit(KSFT_FAIL);
++		}
++		sem_post(&dl_wake);
++		wait_for(200, st[0] == 2);
++		st[4] = 1;
++		join(h);
++		join(w);
++		_exit(KSFT_PASS);
++	}
++	if (pid < 0)
++		return -1;
++	if (!wait_for(2000, st[0] == 2 || st[0] < 0))
++		cpu = st[0] == 2 ? st[5] : st[0] == -2 ? -2 : -1;
++	reap(pid);
++	return cpu;
++}
++
++/*
++ * A CPU runs tasks for a while after its runqueue goes offline, and
++ * before it comes back online: cpuhp/N, ksoftirqd, per-CPU kworkers. If
++ * its fair server is queued then, inc_dl_deadline() and dec_dl_deadline()
++ * must not write the CPU into the cpupri and cpudl of def_root_domain,
++ * where the runqueue is attached. Once the CPU is back in the housekeeping
++ * root domain, nothing takes such entries out.
++ *
++ * Starve the fair tasks of hp_cpu before its offline, so that the server
++ * is queued. Then check the cpudl of def_root_domain with a deadline task
++ * allowed on an isolated CPU and on hp_cpu. Woken up on the isolated CPU,
++ * which runs a deadline task with an earlier deadline, it must not be
++ * sent to hp_cpu, in another root domain. With a stale entry of hp_cpu in
++ * that cpudl, find_later_rq() picks hp_cpu, until the deadline of the
++ * entry, a server period after the CPU came back.
++ *
++ * Needs isolcpus=domain, for a task allowed on both CPUs.
++ */
++static int hotplug_dl_isolated(void)
++{
++	int *iso = NULL, niso, round, cpu;
++
++	if (ext_switched_all()) {
++		ksft_print_msg("a hotplug can end the sched_ext scheduler\n");
++		return KSFT_SKIP;
++	}
++	niso = read_online(&iso, 1);
++	if (niso <= 0) {
++		ksft_print_msg("needs a CPU isolated by isolcpus=domain\n");
++		free(iso);
++		return KSFT_SKIP;
++	}
++	dl_iso = iso[0];
++	free(iso);
++	cpu = dl_wake_cpu();
++	if (cpu == -2) {
++		ksft_print_msg("no deadline task on isolated CPU %d\n", dl_iso);
++		return KSFT_SKIP;
++	}
++	if (cpu != dl_iso) {
++		ksft_print_msg("before any hotplug, the deadline task of CPU %d woke on CPU %d\n",
++			       dl_iso, cpu);
++		return cpu < 0 ? KSFT_FAIL : KSFT_SKIP;
++	}
++	for (round = 0; round < 3; round++) {
++		if (hotplug_starved())
++			return KSFT_FAIL;
++		cpu = dl_wake_cpu();
++		if (cpu != dl_iso) {
++			ksft_print_msg("round %d: the deadline task of CPU %d woke on CPU %d\n",
++				       round, dl_iso, cpu);
++			return KSFT_FAIL;
++		}
++	}
++	return KSFT_PASS;
++}
++
+ /* Return whether @cpu is in @list, a CPU list as sysfs prints it. */
+ static int in_cpu_list(const char *list, int cpu)
+ {
+@@ -5542,6 +5780,7 @@ static const struct hp_case {
+ } hp_cases[] = {
+ 	{ "hotplug_refused", hotplug_refused },
+ 	{ "hotplug_server", hotplug_server },
++	{ "hotplug_dl_isolated", hotplug_dl_isolated },
+ };
+ 
+ #define N_HP_CASES	((int)ARRAY_SIZE(hp_cases))
 -- 
 2.47.3
 
