@@ -1,45 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552361;
-	b=OAcg/1zIj+i0uG5GmfcY+SRtFwGpoCEeTK9Gu0Q4fh2XJH1cSnuGgwxeG+/2D0flIh/6
-	 cHuYa/eZ5vUrik0fTZ5w+qhgqQTMqHa/oypoECRCgRcL6pnB30EQr2C4Xnt/AEp6s5oqA
-	 mdA3yKMXVLeZixL/D+Ac9Ubm/cqTdrYzMCgCiZD7NuXoZjCPsZt+lmBiUhxbuGpmwOi98
-	 dQE4kGp4zV5DTC97t4puC0DhrkoBXT0msAlD2rkvmNLT1047ipiHoOrShu7YYjGza4uMN
-	 kA6YzuBwonzlXyFTn5iaaWqsWGbW5sOpJFd8nfbS+P1BNOuVWpkXq8+auwELPzmNFww==
+	t=1797552435;
+	b=ZBiXuZlsgIk0Qs84LKR1MDxJ29AvFiPrkL79aZMnYnafrlscnomCd04/nVeOjsj2iYzL
+	 Ti09U9Rq7ifzMyWKHxVxjnRQ+xLi9ATZ514KEpDiudRuxNzjJX624a/yqX6mwU8W4tf2W
+	 BB72hFlDAO8ov9EjU2rJR+NlL97D+va9fSjVgKaYqol59EapPBJUhOkwUqjcSQileheEj
+	 yV6y/JIBwmMjKGOWJiZYqpY2Y7QS+PvilEVWEzfiD4XBD6TeuogKfaLALcCR0anQhOkwu
+	 MLjjJh7P7cmjhEFVWdiNIKJxnlS4qevNLW2zUANgq6gyzyX5GZ/zcPwmZxas/cjO8TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552361;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=2qYDbaDQcOSc5OTGngcizq+hnmbXWethNRUvN3xkLzA=;
-	b=IeehnruuugrlCxzIfcrUtMNp/xZQkpi/jOAX2mt++GerzXWmebm+uBcPoxmSbuwS0ino
-	 OVNxjGFKP1tSRzxB+zzADfNzXkOjXXidatrQZ/QIr/qT+9MTzmaOttxM/kyTb/4t3SXFP
-	 gwTgEj3/NuBuMTEWxfutgT5O8dwl3jmeDbYSAEVyK9c2MFCShE2zMaaEgsAAGOUAxHtCy
-	 8u6GH6f1111H0RVv545pblEhESDxEE5OFWGI8jth3R4/DhOUSHwOQLxyJV/SEbLbKjnEm
-	 BWVpvOvs0cnZLNmhImjJsuZry+gtbt5vqxwRoNQwHzw3GKvLh8PvxeG/qp8BOYfICYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552435;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rs9bMVMNk9xhCUZxLJF7kAeyxz28A+VXq/gcE1vFitk=;
+	b=YtGBGeTpF8Ds/kXDnWX6MC3QF7PPQjpAYDFgQfGNqMAqa2H3HmLiEuwWgwHIN34iC0IJ
+	 hXRQaw/zlhz68GJX9fKUL05ye4Q0DIo+VSswkQ7SOE7TyXf2AkFuqjAilyVL5GC1BUSRT
+	 pG28ePXoD6IgaJ7i7WDk7z68dc1WO4du3tjdvKPdb4PcjjnAJPF4QAyWb3yW1YBNsZorE
+	 XpHbXAhH/m9CO2esdyZI0cfJ+M9h5v8+FwXBYQMPdbI9GAm5yBIO7AT2fEQVywKh2SkUI
+	 3VnGibNaEHO3JZkRggxFyKC+g+kPCdF22pgGk0hUYtXkmOCc1kMmvTc9RGKQ7tErg8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWhfguCl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ksJHrEzG;
+	arc=none smtp.remote-ip=91.218.175.222
+Received: from mta0.migadu.com (out-222.mta0.migadu.com [91.218.175.222])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765B9606A337;
-	Fri, 18 Dec 2026 00:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79567606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:07:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79567606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWhfguCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A4E1F000D9;
-	Fri, 18 Dec 2026 00:05:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552361;
-	bh=2qYDbaDQcOSc5OTGngcizq+hnmbXWethNRUvN3xkLzA=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=bWhfguCl297loHR+8zvNtCsKwgkfsEIDCPTk7BS0wV1FcWAuvvu3uMv6foy+PXluE
-	 28QVizzhv9pzFFFF80d0pfJYsBDjstVkok3O2+VYFJqxMTVxkjfwyR6lsWwbnXsxTv
-	 nsIiPysQDoszMMF1aTttRtYJ6jBkEY7N3KCltFcWg/r4j9JP2kybhfJ8qxcIlnQe35
-	 yoE3kDJFOaa9gGRxy/UBvxsCohzdPQilhPbkEiT7EZ5o0OCTEDXb4CcXTNmYyJZY9L
-	 a1kLWw9eRd2xckVc+33Xl/Iy/S+qrSE2LqGOkRDSD8n3cMzbvOpdPwhj9e6apaxMHV
-	 lzFy4NVEPl2eQ==
-Content-Type: multipart/mixed; boundary="===============6787312446339207124=="
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ksJHrEzG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AL+ULi4ocgLuZpg9Mw3FYF5rPiCpzf9v/5UFqsYJzVk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797552431; v=1; x=1798157231;
+ b=ksJHrEzGZ4OKjjHKO/BwnThwjsVLdEKGhcTnKl4WrHAcGsRqMxvaiUEv2qQ6UosedUwiR0rP
+ D59d+mNVJpw6mIMmONxpLmK9yGI6cMl5UhWkWfM4iqGxymkYlhtt3lcbkXdXLB2gymlhN1Be81V
+ 45sIO3iPkMVRcmS+Fbvd5ZY8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 29cb0b01f07eec9f;
+	Fri, 18 Dec 2026 00:07:11 +0000
+X-Mizu-Trace-ID: 29cb0b01f07eec9f
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: brauner@kernel.org,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	linux-fsdevel@vger.kernel.org
+Cc: jack@suse.cz,
+	linux-kernel@vger.kernel.org,
+	avagin@google.com,
+	adobriyan@gmail.com,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com,
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] seq_file: hoist the buffer pointer out of the seq_put_hex_ll() loop
+Date: Thu, 17 Dec 2026 16:06:58 -0800
+Message-ID: <20261218000658.573422-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,128 +74,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <ba665517ad93ff732f25adefa545b235b2bfc8c3a23270ba9e2a2cde1f0b6521@mail.kernel.org>
-In-Reply-To: <669265cec6ef1c346e2ba018d7bbdc2d1becd594.1797549893.git.bgardon@google.com>
-References: <669265cec6ef1c346e2ba018d7bbdc2d1becd594.1797549893.git.bgardon@google.com>
-Subject: Re: [PATCH bpf-next v6 22/36] bpf, preload, oomd: account for clean file cache in threshold policy
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org,lianux.mm@gmail.com
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,muchun.song@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,chris@chrisdown.name,peterz@infradead.org,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,mingo@redhat.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Fri, 18 Dec 2026 00:05:56 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============6787312446339207124==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+seq_put_hex_ll() stores each digit through m->buf[m->count + i]. The
+store may alias m->buf and m->count, so the compiler reloads both for
+every digit. That is cheap on its own, but arm64 CPUs affected by
+Spectre-v4 run the kernel with speculative store bypass disabled, so a
+load cannot pass an older store whose address is still unknown. Each
+store address comes from the reloads, so every digit has to wait for
+the previous one and the loop runs serially.
 
-> bpf, preload, oomd: account for clean file cache in threshold policy
+Compute the destination once and write through it. The output does
+not change.
 
-TL;DR: Nits only: the new clean-file-cache helpers and selftest duplicate
-existing code (host vs memcg helper, memory_holder.h), and the CO-RE enum
-guards may be unnecessary.
+seq_put_hex_ll() prints the addresses in /proc/PID/maps and smaps and
+the Cap* lines in /proc/PID/status. Time per call or read on a
+Neoverse-V2 host with the default mitigations, and in a KVM guest on
+AMD Zen 5 with spec_rstack_overflow=off:
 
-> diff --git a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-> --- a/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
-> +++ b/kernel/bpf/preload/oomd/oomd_threshold.bpf.c
+                                      before     after   change
+  Neoverse-V2
+    seq_put_hex_ll(), 16 digits      51.3 ns   10.0 ns   -80.5%
+    read /proc/self/maps, 514 VMAs  106.6 us   64.8 us   -39.2%
+    read /proc/self/status           4207 ns   4043 ns    -3.9%
+  AMD Zen 5
+    seq_put_hex_ll(), 16 digits      9.95 ns   9.50 ns    -4.5%
 
-[ ... ]
+On Zen 5 the gain varies between 3% and 5% with code alignment and is
+too small to show in a status read.
 
-> +static __always_inline __u64 host_clean_file_bytes(__u64 page_size,
-> +						   __u32 long_sz)
-> +{
-> +	__u64 file_lru = 0, dirty_wb = 0;
-> +
-> +	if (!bpf_ksym_exists(&vm_node_stat))
-> +		return 0;
-> +
-> +	if (bpf_core_enum_value_exists(enum node_stat_item, NR_INACTIVE_FILE))
-> +		file_lru += host_node_stat_bytes(
-
-[ ... ]
-
-> +	return file_lru > dirty_wb ? file_lru - dirty_wb : 0;
-> +}
-
-[ ... ]
-
-> +static __always_inline __u64 memcg_clean_file_bytes(struct mem_cgroup *memcg,
-> +						    __u32 long_sz)
-> +{
-> +	__u64 file_lru = 0, dirty_wb = 0;
-> +
-> +	if (bpf_core_enum_value_exists(enum node_stat_item, NR_INACTIVE_FILE))
-> +		file_lru += memcg_stat_bytes(
-> +			memcg,
-> +			bpf_core_enum_value(enum node_stat_item,
-> +					    NR_INACTIVE_FILE),
-> +			long_sz);
-
-[ ... ]
-
-> +	return file_lru > dirty_wb ? file_lru - dirty_wb : 0;
-> +}
-
-This isn't a bug, but memcg_clean_file_bytes() looks like a line-for-line
-copy of host_clean_file_bytes().  Both have the same four
-bpf_core_enum_value_exists() blocks for NR_INACTIVE_FILE, NR_ACTIVE_FILE,
-NR_FILE_DIRTY and NR_WRITEBACK, and the same
-"file_lru > dirty_wb ? file_lru - dirty_wb : 0" formula.  They differ only
-in the reader they call, memcg_stat_bytes() versus host_node_stat_bytes().
-
-Could the two share one helper, for example one that takes the memcg (NULL
-for host-wide) or the already-resolved indices?
-
-Also, are the bpf_core_enum_value_exists() guards needed for these
-long-standing node_stat_item entries?  The NR_FREE_PAGES lookup in
-base_free_bytes() is read without one.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-> --- a/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/test_oomd_threshold.c
-
-[ ... ]
-
-> +static void test_clean_file_cache_credited(void)
-> +{
-
-[ ... ]
-
-> +	cache_pid = fork();
-> +	if (!ASSERT_GE(cache_pid, 0, "fork_cache_holder"))
-> +		goto out;
-> +	if (cache_pid == 0) {
-
-[ ... ]
-
-> +		if (prctl(PR_SET_PDEATHSIG, SIGKILL) < 0 ||
-> +		    getppid() != parent_pid)
-> +			_exit(1);
-> +		close(start_pipe[1]);
-> +		close(ready_pipe[0]);
-> +		if (read(start_pipe[0], &c, 1) != 1)
-> +			_exit(1);
-
-[ ... ]
-
-This isn't a bug, but this child setup looks very close to
-memory_holder_spawn() and memory_holder_cleanup() in memory_holder.h.  It
-repeats the PR_SET_PDEATHSIG plus getppid() check, the pipe end closing,
-the wait for a start byte, the ready byte write, and the sleep(1000) loop.
-The parent side and the out: label also repeat spawn_holder(),
-memory_holder_start(), memory_holder_wait_ready() and the cleanup.
-
-The only real difference is the work step, which mmaps and touches
-/proc/self/exe instead of doing malloc plus memset.  The copy also uses
-write() on a pipe where memory_holder_start() uses send() with
-MSG_NOSIGNAL on a socketpair.
-
-Could memory_holder grow a file-backed mode, or take a work callback, so
-this test can reuse the existing handshake and cleanup?
-
-
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+ fs/seq_file.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/50186363312
---===============6787312446339207124==--
+diff --git a/fs/seq_file.c b/fs/seq_file.c
+index 456c78719fd063..f1f29f25ac19a2 100644
+--- a/fs/seq_file.c
++++ b/fs/seq_file.c
+@@ -743,6 +743,7 @@ void seq_put_hex_ll(struct seq_file *m, const char *delimiter,
+ 				unsigned long long v, unsigned int width)
+ {
+ 	unsigned int len;
++	char *p;
+ 	int i;
+ 
+ 	if (delimiter && delimiter[0]) {
+@@ -766,8 +767,9 @@ void seq_put_hex_ll(struct seq_file *m, const char *delimiter,
+ 		return;
+ 	}
+ 
++	p = m->buf + m->count;
+ 	for (i = len - 1; i >= 0; i--) {
+-		m->buf[m->count + i] = hex_asc[0xf & v];
++		p[i] = hex_asc[0xf & v];
+ 		v = v >> 4;
+ 	}
+ 	m->count += len;
+-- 
+2.53.1-Meta
+
