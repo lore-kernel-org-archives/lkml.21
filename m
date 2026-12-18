@@ -1,108 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600486;
-	b=LmBVZxmIQ4sNSXRrxt8gc0tfoi+e5+8ZV+vNPFEoXmV9xNub8vBM9tZxCjGnAw9m4/iM
-	 3tOMRt8dRlkO14aULLpFYSbffOX1cQOu3IVRhpWApVYL5fdzTOK+85cwBzBSzwKMGe1X8
-	 TgEjmLVT6l+cF41U3Wl9w7VlmqyVv/0SY5KWd2afQw2C0y043Cb3lcdz7DNCz3E2Ue8Qo
-	 It/o2EG7c6zSuRKKdda1AkYgBamGdLsPvDHVIg/w/686XwRCPRadwCqC8d0kW4/3/fmN7
-	 mp2dG01qkutlWEdL1N75aq62aDZgRO+f5nRmSvk8zoCGL6EV1pZQWlQ6chJoN4ZlHsg==
+	t=1797600495;
+	b=TCLNinm6dVqU+z61tzffTUQ4lktKTn7p8op1JTtlfqn6Qrjta0s3pkuGl/fBKOV6tbUm
+	 h2xw+9nM9oeiX4gvR9Mvexn43j12GmRQLjfbl+vpM3zf7mSgRRAmnkJMoKfmIE/SU4oAw
+	 QAlaCHcsvZ9m5+S6/CxN8FKFgxVdsVDV1K6EZaG7yx/EAQ44KJYCkjqLEPAMto4fYf5Tu
+	 afQ6upMxKyx6E4KhyKn7L9tJN8pS8je5+TpB4sbOeYrMty8wThR0gRsJGSo55jSCHsOGx
+	 uUNJHLlWZCUaY+N0uvRqQNWb7+MZIR58X/YyCOk++lD/goyzjYTBuh9Hedo11hSXJwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600495;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=K8seU3cYfHrqbrNUGYHTmiLoNWjCUgj7wT+AnTMJMLQ=;
-	b=OwKskveTGVy0cTynjrdbH1Qyi01SD+TGHxn8mJGx1n+Az2zbDjl7oW5bZI6ZrqIKgECf
-	 jov3QEnHnJsZqm633Kp8KVRVRx3q1F/o8oNrtmDf5pn6kovghJdDVJMvWvbP0GK9Tputa
-	 JALfE1GAwqFKE2zyAMx1u90kUkc4Jez9SwKm7sU8P4H012NHxTg5TgcqQM1nFoxI8bZXU
-	 ewEyACWifjf5ahaglwKvkr2pzSEQ7234mnbL+KSnRxmkvGw5GuSfcYfb3YH8OqMLQWaKK
-	 Y8+sFX9yEB/KuKd1EfyCU8hKlFloKAFTOBrRDzWg5T36JsDoS1VfT8EzCJy/efF5maQ==
+	bh=lodZGZl2iKwDv53ecmjcW3yDk6+sU7bjCxSMblQe9q8=;
+	b=GcNqvLMUlgQ/tPmN1uo1RhAFOJCrQ6GJ3R4mzm6Q+gV0D+Ph3A098MaB/meELEBDWe4W
+	 faUNa8fq9U1h5VVY6HkZ79ip7qOQvBh4LPg7aum0tX9P2+eAXoHzB/InSNChRc96NWX40
+	 bPZIz+RoveRRZ2NvpB+ZzxAiSrrH3xthNN3E9p438NsftczeBzsu0IgN3/x/nBMWcgBbv
+	 O17N3ojFpJHK6XOL1I2dC+DXOhXk2F6RCe+Z7TWqRqKPTEta7dDsY4qg5v3+QLanBapna
+	 HSAERdKA0KjAyiVdfqyj/KwfiCAD75pEMNlPcYdSOxv+w5KhtRoSKAhUa+hAMnTSk9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="v/i1SIPY";
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xrzt7jAv;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1BE606A682
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD1BE606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA00C606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA00C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=v/i1SIPY
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c559930c761so276834866b.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:28:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xrzt7jAv
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so17031675e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:28:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797600484; x=1798205284; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797600493; x=1798205293; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K8seU3cYfHrqbrNUGYHTmiLoNWjCUgj7wT+AnTMJMLQ=;
-        b=v/i1SIPYvuYm9DnfoxB9LkUHWv5SPwMqKv01IXVtMFoZhfmg98O3T39j53thQD+lEY
-         hges4jX5DT4VWQB5KPYbwlAoUutgI/FBd/kvZI2XJEpFVLBp9y6H5HwJseLx+ApiV9hO
-         coNF73jKzYl0kBLOWDoOJPOPQ8l7k20S8DfKKUiKXKf2ak4mdk3HgEgoikUDj1EPru/g
-         dnyfiFGBkhKrxjO1QUkxaSTWxYFUj7hEvi0X9BI+4zcyeW0YLZ81/pegZJr/NMZsNEHj
-         eulixdfFtrMJfpYPXpR34V0wfoQT03BqkbpILVEvogDSVuiHqgDJv8zZZ9Th3KGT7RFM
-         fIEw==
+        bh=lodZGZl2iKwDv53ecmjcW3yDk6+sU7bjCxSMblQe9q8=;
+        b=Xrzt7jAvzisFeOjfipoWnGX7TU7CGgw7Gt2KJsewdW0rrqTyFqVcFlJEBpEuUsyDk4
+         qn5phVTHz3CzWl8O3VfDrdVQXuifFHfIF9QTMcWOQFWePyrMcRRobkfBEC+Znb6LOLyd
+         yE96GhSoAtvN3s/foIfQPyuYOjeN8cisDN5DzXoiW6ZPm1PelI/rsWzudrMX4wJJbj6+
+         CAfrk2OtS+ZvS+5HUdkyG3MNyD99aNGm60pf05fHiQnehDqjQvDr5X/0R3I1pxKNwRhT
+         nr0Wronoy09JBn9byAbXn1OZn7lKMOZbL+St1PzmQ0PdbrWAkHHVe1br3qP9p11w8Tzk
+         SDzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600484; x=1798205284;
+        d=1e100.net; s=20260707; t=1797600493; x=1798205293;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K8seU3cYfHrqbrNUGYHTmiLoNWjCUgj7wT+AnTMJMLQ=;
-        b=onz3uVt7/BropqnD1AHqexLYVXkFFrfrCnhrk7/2yl5Yme7wn1sIcsSy522obzkRsn
-         XNCTrhakhEf/5GkxCiuu4LlrSNwj4ueuNWEfKciE3fDACWyB8yh+3QuxWGRGi42feJaH
-         xdJ+wC5TX99w/SpGur/CUsH7v2+eau5nIqaTTl2qeAWpxcWG9lutMKfsqVAOKtrCeCQk
-         sDOnzJRMeoE7b07YmlrbWImryAm7Do6BJtuiFBdV/P9HBTmFkUPoPBGsZIx0BV+2bz5E
-         9OBbjw4O9ynNRARnA2M0LeZMuEIWx9PuUt+o6uW6MMkbGg2LQvDKHF573JJdCQstfBSM
-         iTGQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/BPiyqKnya4XgALbEPfy1RAOSmXnpmx2Y9S1wRiy0KGqIow0hte9TtQQ25uNR2iIgS3rzG6Z1PGjhcbg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6hyB1CUkEACXxQ4bhi3d2s+R9dGvAC0mjhrIPpuwIUx6vy88s
-	P1WZ5tvvE3cIhnFwkoDTgzKIdI3Vi3H6Je4Liu9MnE48A6TzGCsQXWPmIiWS1G0j0g==
-X-Gm-Gg: AZFdTZdR3S0I92RzmxSZYs+1TSL6YhjHvz05BO0z3HUws7z/K9blf8Jcztmk9UplUaH
-	Q11iyQzGPJKZSRrQfxnwl5gm8n76KA2WGRCuRhi1s9EgNE01723ovDVWOHVpvNUlZ0Xis/qjG3R
-	PAemdC83wjgfN8VECMGte5AjD67cwqbbAR3jPnqo0Xd2KsmReqA7OZ0o0FJiLZKqNWe+17arU8A
-	YaQfgwbueLLRvmMCU2N7rL+1ZjjyKD5wz50kDr0BpRJLxyXHMtsllPyIHfdR/KiqVwjM/9jJIJS
-	lA+Cjgq4DEADTHTFkrgUUWoL01CH48ePD0kZsnZzY7inkHWKWoGCm/0L4an5HOKAUB42yGt+25n
-	I9VS/6+sMgmx0sm+l/m/KcG3NMcsuYKnzmlkplZ4BHsG8PtsFTmySd/sXUaKUrf9l5NTuPENnEW
-	Q+hddGcOkCWuM3sZXwMlNrS9JGWcDB0CVuzPGH8R3ajY/9buc8X8xdYyjIx9vVSSBstRQj9e3Xd
-	QaDLOtmyLCBXYkbftXKWEALnitL0BajNlYFnKIy0LwDfV3I302ZJlkiEIANCQxyZRGn6iZQgOpS
-	yLOQezO6ZEPok/qx6927XWAfiL7S5XNilgnxhC7f91UAY7REo/v07crhjRzX9exOFZS/yJG7Ide
-	B+C2oDCzIOM4/AAt7SKKbQ5AZPstGJsEhPNZM6JoYM+4LQfbnzpt127I4Pb7fvdDYE22laCda0k
-	qQuS/0q8/7RNLKD4SurE1PCfjFbqbrwUhJx+A3AwcYmCHmIxGl7MfNtbqhAjnEtSRYQ/k9myoXt
-	ywIY9PSbFnsfxdr75czCp0RPqhRuPWUmbCvsQmnmLYYjf3psojr2iUpoxINqgacTlactzqTZpZc
-	XVDhhHXI1IeomIeGYc6bvBaQ7CSq+UjCGafVnXQZfloJ6IlIVTbPm7tt7YqCiDk=
-X-Received: by 2002:a17:907:c1b:b0:c55:9f2c:c345 with SMTP id a640c23a62f3a-c56a35bfe37mr374877466b.19.1797600484120;
-        Fri, 18 Dec 2026 05:28:04 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513d69.dip0.t-ipconnect.de. [217.81.61.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae328sm265994266b.11.2026.12.18.05.28.03
+        bh=lodZGZl2iKwDv53ecmjcW3yDk6+sU7bjCxSMblQe9q8=;
+        b=nBMl8XBHutcVAn9AWPHAbexLPIFwmza4qmt+nUBCKXShlgF2zkGRm97EWhxcF6SrDV
+         2bmUubE78GkjXltUqq8EhqK7iHqI13uz/cSmfRAGhdHHbo8DjT7MP6lDxbSRXvvA4kvJ
+         RsjTavYKX5dU5D6SsYOS6XB0bROfvUfwdQWcdBFYQxJHlHmTC6I/xLscsv3Fo9jbQvB0
+         8VzQHm7IiHqbxbm5+hSXvaxmwCXqj36HQ0RbezZT36ozepYbrncj44A6SgLEMhnqNAFT
+         lQKmrTs/bBzkb0HPdXYmtUPcCugsrIco7zw23cwslfj+twYymkqq5DXMJZQ5pocVZ+2+
+         JBCQ==
+X-Forwarded-Encrypted: i=1; AL+hErGChtnd5L2GORQLkIENG1kyPsilbMLvxF5+jz3CQqPQd0BCVk6t1ClcRTnRoEoLDH0HzxBNPyB81Q0IGco=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElEt1Vdv5bD9OxM7Qef8SsGq/886a7Z1yj9nQf5ip7VcvukrFp
+	3bEf31EOycya5P7ZPXgb4Q7ymCOIb6I4MgVE1AgRwJeEiFlb4aS92qJN
+X-Gm-Gg: AZFdTZeSN1Tr5GNb4xWkYnzX9gJoOrx6oC1avrDtLU5BwSf9E+LK9pkyi9ni0cw/+7z
+	dNYTcIxnZFFIUPOhqoAhnKJp64IUqOk7uvSjIV6nBWGcJzKfCzTFba3tV4udqRuRQkm/9IWmHhr
+	qJxAjkBpP98ZLBq27/PAqzepxuS+z3OEASJn7CqbkwCmyYvGmDzMQrr2WJcqGo6046PWYpp1HzN
+	rJm3Rv91ffQSMBhithqgoKYW1rRYIIYI3S1g/sxR95a4VMs5QDYLp8J7O8/my5xE8kx6N4R4ST8
+	aLSYnETDmRiaNfrovwSiJMEXDM93lAhw2ETHwExUmDplIkd1A73bh3oj0wurldptBZzWcUCcdWD
+	K8y9jtPq0g5MAQKsWZpMohdPrDKv+rMICv/qj3cLslNxEl8sjpdrBheGyceGd23gpl2Rg3J7xOP
+	9LvR6vw/Ft8A2gurvB/MHYKMqC9F6CqFfIaTx34o/adLNzxbYIuv9hzG6ZlBAT6TldKivRaFS7C
+	bpG6pmBichARegtF5Pmqg/yNhuanISP2Vi3O8d2Py8YlJYyTVtjISqy2kvD1A7UrfQS6pNyCdvM
+	JUB0RnpLlkQiFads92CajM7S1OYEcgPpWcReCVnthW3ty8DjcHpSjPFCpddTiNhH3mAfCZTEFtJ
+	pbp6xl05VYcw=
+X-Received: by 2002:a05:600c:3b8c:b0:4bd:9417:dc50 with SMTP id 5b1f17b1804b1-4bd9e0b49f5mr86081705e9.15.1797600492984;
+        Fri, 18 Dec 2026 05:28:12 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaeaasm236234735e9.10.2026.12.18.05.28.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:28:03 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: ernis@linux.microsoft.com
-Cc: linux-hyperv@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	kys@microsoft.com,
-	gregkh@linuxfoundation.org,
-	stephen@networkplumber.org,
-	sgarzare@redhat.com,
-	linmq006@gmail.com,
-	juvazq@linux.microsoft.com,
-	namjain@linux.microsoft.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] Drivers: hv: vmbus: channel setup error path fixes
-Date: Fri, 18 Dec 2026 14:27:59 +0100
-Message-ID: <20261218132759.1870069-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <aySx3ZHahyp6VfDq@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <cover.1797087109.git.julius@bairaktaris.de> <aySx3ZHahyp6VfDq@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+        Fri, 18 Dec 2026 05:28:12 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:28:11 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Helge Deller <deller@kernel.org>
+Cc: Max Filippov <jcmvbkbc@gmail.com>, linux-kernel@vger.kernel.org,
+ sparclinux@vger.kernel.org, Chris Zankel <chris@zankel.net>, Arnd Bergmann
+ <arnd@arndb.de>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ linux-mips@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-parisc@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>, Thomas
+ =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>, Andreas Schwab
+ <schwab@linux-m68k.org>, Helge Deller <deller@gmx.de>
+Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
+ architectures
+Message-ID: <20261218132811.70a09a6a@pumpkin>
+In-Reply-To: <20261217203946.4540-2-deller@kernel.org>
+References: <20261217203946.4540-1-deller@kernel.org>
+	<20261217203946.4540-2-deller@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,35 +106,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 04:09, Erni Sri Satya Vennela wrote:
-> would it be okay with you if we fold those primary setup-error improvements
+On Thu, 17 Dec 2026 21:39:40 +0100
+Helge Deller <deller@kernel.org> wrote:
 
-Two setup failures on the same path stay after both series. Each needs
-a vmbus interface or ordering change, so I am asking before writing it.
+> From: Helge Deller <deller@gmx.de>
+> 
+> The comment for the msqid64_ds states that:
+> "On big-endian systems, the lower half [of the 64-bit time entries] is
+> in the wrong place."
+> 
+> This is wrong for some big-endian architectures which have an own copy of this
+> struct and store the 64-bit value at the correct place in high/low layout.
+> 
+> Drop this statement and add an implementation for 32-bit big-endian targets,
+> so that upcoming patches can drop the architecture-specific headers and switch
+> to this generic header instead.
 
-A sub channel offer that vmbus drops is never reported to the primary's
-driver: alloc_channel() failing in vmbus_onoffer(), and
-vmbus_add_channel_kobj() failing for a sub channel. netvsc's open_chn
-then stays below num_chn and rndis_set_subchannel() waits under RTNL;
-with your 9/9 it waits until the primary is rescinded. uio_hv_generic
-cannot take a sub channel without its kobject (hv_create_ring_sysfs()).
-Is a second per-primary callback, called at both drop sites with the
-sub channel index, acceptable? netvsc would count it as a failed open.
+Would it be clearer to use _u32 and _u64 rather than __kernel_ulong_t
+for the msg_time fields.
+And/or test sizeof(__kernel_ulong_t) == 8 instead of __BITS_PER_LONG == 64.
 
-> so the maintainers can review a single consolidated series?
+> 
+> Note that this patch does not affect 64-bit architectures since they continue
+> to use the 64-bit "long" entries.
+> 
+> Signed-off-by: Helge Deller <deller@gmx.de>
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Cc: TAKANO Mitsuhiro <takano32@gmail.com>
+> Cc: Andreas Schwab <schwab@linux-m68k.org>
+> Cc: Geert Uytterhoeven <geert@linux-m68k.org>
+> Cc: linux-mips@vger.kernel.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: linux-parisc@vger.kernel.org
+> Cc: sparclinux@vger.kernel.org
+> Cc: Chris Zankel <chris@zankel.net>
+> Cc: Max Filippov <jcmvbkbc@gmail.com>
+> ---
+>  include/uapi/asm-generic/msgbuf.h | 57 +++++++++++++++++++------------
+>  1 file changed, 35 insertions(+), 22 deletions(-)
+> 
+> diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic/msgbuf.h
+> index 6504d7b741ce..fedbce3e6737 100644
+> --- a/include/uapi/asm-generic/msgbuf.h
+> +++ b/include/uapi/asm-generic/msgbuf.h
+> @@ -11,13 +11,17 @@
+>   * Note extra padding because this structure is passed back and forth
+>   * between kernel and user space.
+>   *
+> - * msqid64_ds was originally meant to be architecture specific, but
+> - * everyone just ended up making identical copies without specific
+> - * optimizations, so we may just as well all use the same one.
+> - *
+>   * 64 bit architectures use a 64-bit long time field here, while
+>   * 32 bit architectures have a pair of unsigned long values.
+> - * On big-endian systems, the lower half is in the wrong place.
+> + *
+> + * Note that
+> + * - powerpc uses the high/low layout for both big-endian and little-endian
+> + *   userland
+> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
+> + *   __BITS_PER_LONG == 32
+> + * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
+> + *   sh-be, and arc-be use the low/high layout
+> + * - x32 uses the same binary layout as 64-bit x86_64
+>   *
+>   * Pad space is left for:
+>   * - 2 miscellaneous 32-bit values
 
-vmbus_device_register() probes the driver before it creates "channels"
-and the channel kobject; if either fails, device_del() runs ->remove()
-and the channel is freed. hv_sock keeps the channel in its socket past
-hvs_remove(), so hvs_destruct() later passes the freed channel to
-vmbus_hvsock_device_unregister(). I would stop vmbus_match() from
-matching until the channel sysfs exists and probe afterwards, with
-device_initial_probe() (honours drivers_autoprobe, not exported) or
-device_attach() (exported, ignores it). Which one, or another order?
-Both failures need an allocation failure. Should these go into your
-series or follow it?
+That pad is 64-bit values for 64-bit kernels
+(and you might be changing it for n32 (which matters) and x32 (which
+probably doesn't).
 
-Julius
+> @@ -25,25 +29,34 @@
+>  
+>  struct msqid64_ds {
+>  	struct ipc64_perm msg_perm;
+> -#if __BITS_PER_LONG == 64
+> -	long		 msg_stime;	/* last msgsnd time */
+> -	long		 msg_rtime;	/* last msgrcv time */
+> -	long		 msg_ctime;	/* last change time */
+> +#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
+> +	__kernel_long_t msg_stime;	/* last msgsnd time */
+> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
+> +	__kernel_long_t msg_ctime;	/* last change time */
+
+Any idea why those are signed?
+
+David
+
+> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
+> +      defined(__PPC__)      || defined(__powerpc__)	|| \
+> +      defined(__sparc__)    || defined(__hppa__)
+> +	__kernel_ulong_t msg_stime_high; /* last msgsnd time */
+> +	__kernel_ulong_t msg_stime;
+> +	__kernel_ulong_t msg_rtime_high; /* last msgrcv time */
+> +	__kernel_ulong_t msg_rtime;
+> +	__kernel_ulong_t msg_ctime_high; /* last change time */
+> +	__kernel_ulong_t msg_ctime;
+>  #else
+> -	unsigned long	msg_stime;	/* last msgsnd time */
+> -	unsigned long	msg_stime_high;
+> -	unsigned long	msg_rtime;	/* last msgrcv time */
+> -	unsigned long	msg_rtime_high;
+> -	unsigned long	msg_ctime;	/* last change time */
+> -	unsigned long	msg_ctime_high;
+> +	__kernel_ulong_t msg_stime;	/* last msgsnd time */
+> +	__kernel_ulong_t msg_stime_high;
+> +	__kernel_ulong_t msg_rtime;	/* last msgrcv time */
+> +	__kernel_ulong_t msg_rtime_high;
+> +	__kernel_ulong_t msg_ctime;	/* last change time */
+> +	__kernel_ulong_t msg_ctime_high;
+>  #endif
+> -	unsigned long	msg_cbytes;	/* current number of bytes on queue */
+> -	unsigned long	msg_qnum;	/* number of messages in queue */
+> -	unsigned long	 msg_qbytes;	/* max number of bytes on queue */
+> -	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
+> -	__kernel_pid_t msg_lrpid;	/* last receive pid */
+> -	unsigned long	 __unused4;
+> -	unsigned long	 __unused5;
+> +	__kernel_ulong_t msg_cbytes;	/* current number of bytes on queue */
+> +	__kernel_ulong_t msg_qnum;	/* number of messages in queue */
+> +	__kernel_ulong_t msg_qbytes;	/* max number of bytes on queue */
+> +	__kernel_pid_t	 msg_lspid;	/* pid of last msgsnd */
+> +	__kernel_pid_t	 msg_lrpid;	/* last receive pid */
+> +	__kernel_ulong_t __unused4;
+> +	__kernel_ulong_t __unused5;
+>  };
+>  
+>  #endif /* __ASM_GENERIC_MSGBUF_H */
+
