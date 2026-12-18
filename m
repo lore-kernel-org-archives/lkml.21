@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626608;
-	b=gQrBFaVVWC7ylM+JKNkCIK115sxxMLgFppyiVGVWzQCHNY4f8G43/IR7GsKEd6BEH8N7
-	 cO/SOtg4zW8Si/E7X+QClpA8UvUX8wzcqxqDB0oL77iZ5XROH+s+6gJGAzsyCVXXWw09U
-	 IRsM7CsCHq8sc3Ot0jY+Mxsowq2i5AJ6QXV/LG7C2LXiR+r63kF/9p7lOOficsuBPck55
-	 ae580bQwyb6PtM47/eH9EvBx2SoTbiFpyB1F9Fqitt7md/44fZjBthqjb6rgSYmf9oXt7
-	 HC+q4Itr84BEoYjS19S1ZJ/Jd+Vz3l3n+20qgqWbp4w16hD83OAZXFR/QNI6KMyJGKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626608;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
-	bh=sS/LzthjkeksU8ByeAd9APgOw4E6B2hooIKMjEv0KBc=;
-	b=1tzekgbx8VrfAQsR0twXdrfGfKPWbg6dHi4NSr5HvO3fLURhmRKpncn8IcY1us3r5u4Z
-	 5yiqJc1iTl72G4sYzyWo5cmIvkfTdiJYmD7MPk7dCZfGdei5VfBDxPYTNf6iTDPbyfETh
-	 w7TkTvIhFOQ8axacK5iy0huGaImvpaTy9T5cnQB/FZoM+1ME5MyZIPh7mtvmdNNRIvU/Q
-	 301zqgKl2tOL/ze7irhJN/gw97wBAI0c3nRADm4Pf2lxLwlCGbPmxNY7yhQclc5gqHiQI
-	 uufEHOne643bekg0PJA8r+JaF4d1nIAro3IOKsbTDVX+OZ55rbl0GFe53uRZPWTXJ7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TGDff+dy;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797626620;
+	b=m3DAKE6s/Mz/tI224rqTf3BHoMi16gZB5qkc+Wl4lSEB8G9kKPGNoQXaNS5uvn13CHPo
+	 5B+m+CBeX9LfQc3Ykge/j4hqI61KsQyhEgs9KeD2PVBBpMeB+5Lw0Pw2SwHANfYEGAfo2
+	 PJyGoY7tWY1JS2ePOvr9pwxAVqxee/xxZLGTcQSrjq4oa79M+HHSDoB9fxXr82uUjIa9s
+	 x62sLkXgE1asZ+l/7bbloDaYWrlK+jg+v10Mu8Txrhn1Vhq0uSfX8Xxfut0n5pk/U3yFP
+	 8oPqrLWrvzQcO7Eq8ztQAWaWar7R6Y9RStEK5k+Od7YHWk0wmGcqb8QamYS2mrme7nA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626620;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6bxjRUBo5OYI+a61Da8EZ1tLflxd3TsQQZ+e+OAwjug=;
+	b=w0JlQ+8esbyNBTwNxBe+5YQaXZW2Nu4nWuUsI7fNEAVH5s04/LTcsUg6rlls84Aoe3XI
+	 +54hSTUfRlfvfe/b/P6/xVI2ESkiax2qH+oendPD87SjtmPolHRjjxcr6wZAVv6hy0UsP
+	 HEHTkdeZ3RGE0HzNyoaK7ZHJjVm+nbvy5lm/NgKP02BrMl0vKdTcZLIvi70TIy4G59dAs
+	 B6hHnSPwJE7hsBT33xM8IKMy5gWjulB/a/q4eVwb++DKbFqMNvf8f5neQrEZnaN0t6uw/
+	 UfMCXDGJ6gj7dOWYqVceskENozSS/WxAtl8uq0NK1IpGFSrPKz1WA9bDrEgbke5BNrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SwJMO31A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.51
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011051.outbound.protection.outlook.com [40.93.194.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2070606A32E;
-	Fri, 18 Dec 2026 20:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2070606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E451D606A32D;
+	Fri, 18 Dec 2026 20:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E451D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TGDff+dy
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6EFFD4E41A2F;
-	Fri, 18 Dec 2026 20:43:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1D7A76044E;
-	Fri, 18 Dec 2026 20:43:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3D58C103C195C;
-	Fri, 18 Dec 2026 21:42:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626597; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=sS/LzthjkeksU8ByeAd9APgOw4E6B2hooIKMjEv0KBc=;
-	b=TGDff+dyYIS6Dx+jLUt5fZYXFyzifE84dIzw+nWlpexmmxFInVzcQKjJf+ZUCSKkLxKkuf
-	sMiumjr/C3tgrBo5QUkbjkpeGe2t3GGA4JQmSZtFdcaJgDZ9aV45fgIeIOGuGvb6n5MSdQ
-	XgePFPzJPoVeMQIg9BB9hmk6CIHBsKR3Ra+B51mxLXgrdzuCEYD41ZJRQW6nTmELFasEb8
-	ywq8F2QxuIw3UMWvxpm5u/jaoCfeBUogL0/m7Q3/ncQTSjOm+cvtW5KU1E4IwcIwQLmmqB
-	YtjAzHe6LL2Gjj84+XlrbavOz5o8N49lkTWVvUcS1TH2bCVgcKvp09pV6XNRNQ==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Subject: [PATCH 00/21] MIPS: add PREEMPT_RT support
-Date: Fri, 18 Dec 2026 21:42:52 +0100
-Message-Id: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SwJMO31A
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RZK2om7cPaLR3+3LGmwE8i/91puo5AIuuYwopn0oXV0k0YhKlux8sVGu5XPaEzy5lvaP+f9DAD2GGMcjDC8OTsUgSQPC9MimSsKhTsXCcfz53G8L49Za+GsQI8XqA1Y/Z5k/XUlNIOnVzc4pmsAn/wqmeXBUszWsgqtRBq19t+gPfPpScd6UJnX30a0G6JoZgzYADsXa5ny9yodR6JhDcUB/psPJpi9bz5pLBBnlgEM8x63wU2hb+CfgvP0i5G8al5KHvmAORR4As+RWiGqbHDccHZt4vOP9apjSLFE4tSFB0UjZMgg94PuWI6VMLbmDSObE5sKjTLhCMOxMgBzRFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6bxjRUBo5OYI+a61Da8EZ1tLflxd3TsQQZ+e+OAwjug=;
+ b=vHaUPeeBqlV/dwvJ8SzMvi0hVcNdSomEnJsZg7vwIfOWhQ+y2joNO+ssqVZjJP64rNO/zo8F0xXV9ZI91E3+tly5mp17pMErh8jRKIT4bKa9jKIyAYB+CEhEcShl/OjGU+QpXrujYonkFd8U2UYFORMKUQ37f3lEp1+MRvEg2L+nrApH0oe1geMHOkqYTu4GIMulQYeJOnJFgmTXu2nc4kWKe7Bc+Wq5UBILJ06ILUsPsR/XWhMrze/r2JHFhpGTtzSn24o7/08kk8JhOUK/HYXwmMtl0/er1w7AH+8j2i+T1/JEHJ10iS7VvE8goa62Y1K1OkaXma9XZWWQXpSD4g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6bxjRUBo5OYI+a61Da8EZ1tLflxd3TsQQZ+e+OAwjug=;
+ b=SwJMO31AQ3wAZC7ogRP3m/Q3UxQK9WKkQ2LRgW0OabvbHpsENXlyU8864C6JbdQ+bLnjp8gdPd8J//YcQm20nShLHklBHtIdht7VC6lQZtq6jOXKmdTPARywhRoPj17yLKaoneeE21lf8p62aHMnq9ifxw7FbS8OGqczLoWreEU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CH0PR12MB5387.namprd12.prod.outlook.com (2603:10b6:610:d6::17)
+ by CY8PR12MB8338.namprd12.prod.outlook.com (2603:10b6:930:7b::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 20:43:35 +0000
+Received: from CH0PR12MB5387.namprd12.prod.outlook.com
+ ([fe80::caa2:e846:62b3:33d9]) by CH0PR12MB5387.namprd12.prod.outlook.com
+ ([fe80::caa2:e846:62b3:33d9%5]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 20:43:35 +0000
+Message-ID: <ba2258b1-4bc8-4bd5-b3e0-61cb7457a5e8@amd.com>
+Date: Fri, 18 Dec 2026 12:43:32 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] PCI: Allow quirks to extend the link-up wait after
+ reset
+To: Priyank Rathod <rathodpriyank@google.com>,
+ Brett Creeley <brett.creeley@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
+ Shameer Kolothum <skolothumtho@nvidia.com>, Kevin Tian
+ <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Lukas Wunner <lukas@wunner.de>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>,
+ "Nikhil P. Rao" <nikhil.rao@amd.com>, netdev@vger.kernel.org,
+ kvm@vger.kernel.org
+References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
+ <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
+ <20261218182748.2253381-1-rathodpriyank@google.com>
+Content-Language: en-US
+From: "Creeley, Brett" <bcreeley@amd.com>
+In-Reply-To: <20261218182748.2253381-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4P222CA0021.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:303:114::26) To CH0PR12MB5387.namprd12.prod.outlook.com
+ (2603:10b6:610:d6::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,168 +109,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAMyaJWsC/yXM3QpAQBCG4VvRHNsyiy1uRQ78DEZh21lScu8Wh
- 09f33uBkGMSKKMLHB0svK0BGEfQTc06kuI+GHSiDWo0ynm1sBVlHdFi/WvdYJabIiXMegjHMA1
- 8ftGq/i17O1Pn3xLc9wOhx6PWdgAAAA==
-X-Change-ID: 20261216-rt-mips-preempt-rt-2a145693e14d
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org, Paul Burton <paulburton@kernel.org>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5387:EE_|CY8PR12MB8338:EE_
+X-MS-Office365-Filtering-Correlation-Id: 95ca7285-d152-4790-da4e-08df5d479617
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|18002099003|22082099003|10067099003|261009223027099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	Gl1Zi7kUGFD/c3WaM51EZ0b68jYVY5ksaCJMmO+vcmQcr3nSihKkjAu1PtBW0tAgk6NRJwOpPKq5TTroM8InpmMJ6Xj4F05/1/6fTnO0qAweVBwtk4+iIBcbEFUHKS9vuf3BTuLu2G8ZXD3oeuXklNcB9X3FwFiP4no+kl9Kqu+2dCR1NvmIlP+9FGfaFkZ79M7P+kYQEuSRKWPOpPglfXuS+c7afXenIj+zpB4LSHASutOjZz5kZIRLKrymF0fhAg/DDsV0wdm9XHimX5gF4oM8FE9Xk2rkUzd7Mrq2icC+TMGtc6+AibCJ0sSvriQ8BruSVwoG3Sn1ZGS2xp2GKb4wJMuFWSt7RrJEESs9gYh+WKncCdhbeRbDf1QL8/jzZ2x2gRPGqs2XlF2+Yp5tANRUO7Chpl0m6QpHC8XXnurt8F/BTgpOKO+vzKKaQKrvEQek+nYDIG/vVhvbeJDjSMR3+dPk7gMMNtNUuq3BA9XKYUB1V8Hym3H8oRoWzDxtNzza1VeOFmGj9Ru/4PCiyOgxD8utXYSSIXgpFfvGAhvpWmSlg4xM5ni3yeWf/N49lKkQgzNslw8AIdZERX2ZTI4UVt8heananhBdRgNSxavP+wpdWvV0J71K1X9sL7Snpll9g819aDu8POraH/ZIHIPDqKrW4AHDIEkPUsQcRiA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5387.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?a3dXYVJJN09PdWExU2tuNmZRcmtlaFZ0RURqV1NFZE50SXc3U1BsTS9hNDNJ?=
+ =?utf-8?B?WThxVzVnTzdva3QxUXpmRklKNDBGLzV0M0JVYTljTytsRDc4RGt1Q3BSM1ZG?=
+ =?utf-8?B?blhmYUdRc0dLZTlJY0sralkwQXV4RjlmMHF1RHJBL3JoMWdXSXR0ZjAzWlpy?=
+ =?utf-8?B?NzVIWE5DSU1hU0JzckVxSjF6MTBIVHdTd1NXVXlxbmFmOXY5ajQxRWxFdXYv?=
+ =?utf-8?B?NlJlL0ZBdmw3c2JYOFdVKzZTTGdycnZHMW56SXdacTFQZG12RzhZY3R6OE5y?=
+ =?utf-8?B?V3c4dllTTlE1bTdNUmt6WUFrMEpqRkVaVWt4Nnc2RzRqcjYzaGFSdXpGZTNj?=
+ =?utf-8?B?eGxZemcyQ2ZGRlJ5THBKSEZIajRBZXNHMXBJUVpuK2JneWhGczA1UUZvTVhy?=
+ =?utf-8?B?c1Foc29ISGNNMWFKR09ySnpqVUhRU1RMQUJWSFNiQ3RZMnhua0ZIZ2hOVVBZ?=
+ =?utf-8?B?L29hQUh2dHB5eU8zR1NSRVNtUTRwbDZ3L2E4bGJpekJHQ1EwTnBHOVBLZWps?=
+ =?utf-8?B?ZVk1L21VcC9jcFByTHZHWkFrYVNLK0FkdTBRZmc5OC8yeTIwdTFqcGtWdVV0?=
+ =?utf-8?B?bm91c29GZXFYR0NEQW4vMUdJT1ErcFFwbjliTGRIUjhEbnJJazkvcTRPamVD?=
+ =?utf-8?B?NHFseVBKVXdYUTRCRGo5TWlUeGNvM0JhRXJjejFrMU50SzV4aTRSRm1DcTVU?=
+ =?utf-8?B?bUtxOW83YUtscUFZcVdMOEh2VnpZenFWaW9IbGpZVjVpYklGd1g0RTBsNWd6?=
+ =?utf-8?B?ZEErK3FtVE5MZE5RVEVxRWVzSzQ3aFM5MEQ1WmxzYnJmVXFPNEl6d2cwc0R5?=
+ =?utf-8?B?d0tqczVWcFNzMXpaNk52aDNsb1oyeXJmVUNId2tEUW9RVzBGamt0UkgwTnU5?=
+ =?utf-8?B?THFyUm11RlBGZ0Q1bEZiaE5rWURYRTkzTFJENEJmWmtIMU5DblRkb0lQUXhM?=
+ =?utf-8?B?VXBrL3NtalM2REZPbis1T0g5dDhSWTIzVWYvbWxJbGZudXdXYkMzRytjMkdz?=
+ =?utf-8?B?Q0s3ZitjTEVZYTYzbkNKd2dsd0wxeURVNnpLNExmbXQ2VnRZbHdBc20vQjdJ?=
+ =?utf-8?B?TXV1Q1BIQ0I1ZDdMWDBjV3UyUWFJK1hHUjRTb0s4alh1cWhja3lxRTFmTmtH?=
+ =?utf-8?B?UG4vemptamQ2Q0pieUR2ckZTRVVQY3FtTGxmaEZvNTFhSU9BQU84TmNiK002?=
+ =?utf-8?B?aURrQTNObUNaMkZhZWpBd282dndrdWFZWXlHUlNJNzhsVUNuTktRdk85ckE4?=
+ =?utf-8?B?VU1JTjRyWHhITk1Id0J5dkZ4YVU0M3NzZUVtbEtzMWJzY2ZhZGJYbjFNQjJz?=
+ =?utf-8?B?ekVKTnlQTVhqaFl6bC9oYUNjRERvMzZRaDlxejFOR25Kc2FqTjdUNmFYRW1p?=
+ =?utf-8?B?RC9mRU9TaWN3WGdSMzRxRFMyU1oveFRUWnUxWmZ4dTNLclJ0TUY1cW5DOXY5?=
+ =?utf-8?B?aTY2NXA2dkNtOFJsTkF6ZTV4cDlOUU9WTFkza01YTndQcENYOWVCQWExZTBs?=
+ =?utf-8?B?bXJ1bUJmdjJ0ZkJEb0M4Zzk3UmNHZG1qQ3JmUVQyTmw2cTNHTndpUUZpN211?=
+ =?utf-8?B?M0E2Q3F6ZGxiOHhrMlhnTUR1eGJwbjdIMGhwNjg5dDdqYXN4UWtoRnZrb0JI?=
+ =?utf-8?B?OG5wZG9IWVM4VUJJRlVlRlpEWmdVQUF0RW82cVJsV2tzb2NWVWhncjZ1aGhM?=
+ =?utf-8?B?cGhHSG9XMmtXZGg2QnA3eWQxQ1lXNWdkYktTWW9nYTAyYXNQeGE4MHlITGkx?=
+ =?utf-8?B?QjN1TXROUUVvTjMvRmEvN0FHUHZ0YW9pdVBobFpKeHlkdWlLZTRSZ25YZGpn?=
+ =?utf-8?B?Z2oxWVI1VXR5UmJVc0JrVWVoSDlZM2xuQXRwNEh6dU1VcXdZaU5zcXIrTG9Q?=
+ =?utf-8?B?SVBoRldrSkh6ZHFTV3pSWkRrVzFHbk1PbDNQR0xSZEtYenJteUo5dEg4aEJl?=
+ =?utf-8?B?R1NoemxscHBvajlUZDZDU1dtbndZQVpXVDZYaU9OeWJsc1FwS1htWGNmUnVa?=
+ =?utf-8?B?VlpCeTh2aHpzMVZkdWkvcDZKNnFWaHlMUVlFa2pHNHlOV1llWkE2VU8rVENI?=
+ =?utf-8?B?TU1YRG5WTVdBWk5oSWV4V2diTG1NeXBvQUx1RmxyVGd5L0FreEIxZERwakN2?=
+ =?utf-8?B?azV4QkxCbHFHUm9lODR3Q3Y5YnBVa05Sc1Z4dDc3MCs5RUJSWDN6eFl6alVr?=
+ =?utf-8?B?NEdxT1FwU3NRVmw0K3FQcnVva2NvMncxbnRkdlU1cHN3SXNHMDdnc0VrY0R0?=
+ =?utf-8?B?RXZ6WFcwcmFvbjl0TTdBdEMyM2VyWGE4dXZwSmgwNzZrSmRWalErc1hXMmpT?=
+ =?utf-8?Q?z54Ldr2GDfTWh64beZ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95ca7285-d152-4790-da4e-08df5d479617
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5387.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 20:43:35.4385
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: E7bkpnlxkr1Fwe3H/8vBY8Ht9XIERADpDf/mfN5Ccw+OGp5FFBZljfOEzDjTI82VfhWdiG+9K2S5Eh/jfP2+Kg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8338
 
-Hello all,
 
-Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
-They have clocked a few hours~days each, running part time with runtime
-checks (to detect bugs) and part time without (to measure latency).
 
-Cyclictest worst latency numbers are good, going from 12ms to 115µs
-worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
-was a mix of idle / hackbench / mbw / iperf3 both ways.
+On 12/18/2026 10:27 AM, Priyank Rathod wrote:
+> [You don't often get email from rathodpriyank@google.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+>
+>
+> Hey Brett,
+>
+> A few things I noticed in patch 2/3:
+>
+> 1. Checking `active && !use_lt && pdev->link_up_delay` directly inside
+>     pcie_wait_for_link_status() also affects pcie_retrain_link(pdev, false)
+>     (for instance via pcie_set_target_speed(..., false) in
+>     pcie_failed_link_retrain()), stretching normal retrain timeouts from
+>     1s to 20s per call (40-60s across clamp/restore). Keeping this scoped
+>     to the post-reset link wait path (pcie_wait_for_link_delay()) avoids
+>     that.
+>
+> 2. In pci_bridge_wait_for_secondary_bus(), the early `if (!delay) return 0;`
+>     after pci_bus_max_d3cold_delay() will bypass pcie_wait_for_link_delay()
+>     (and link_up_delay) completely if a child device sets d3cold_delay to 0
+>     (e.g. via ACPI _DSM). Also, on timeout the pci_info() message still
+>     prints `delay` (d3cold_delay) rather than the actual link-up timeout.
+>
+> 3. Since pcie_wait_for_link_status() is already being touched, it doesn't
+>     check PCI_POSSIBLE_ERROR(lnksta) — if the Downstream Port itself
+>     reads 0xffff, PCI_EXP_LNKSTA_DLLLA is set and `active && !use_lt`
+>     will immediately return 0.
 
-   # cyclictest -m -S -p90 -i200 -h400 -q -D600
+I need to take another pass. I made significant changes to the first 
+version and I don't think it's the right direction. I will post a v3 
+after the new year.
 
-Please note that a good chunk of this series is not strictly required
-for *my usecase*. The goal was to make a read-through arch/mips/ and
-fix glaring issues. Hopefully others can test and report back; I can
-give pointers to anyone unfamiliar if needed.
+Thanks for the feedback,
 
-Below is a list of patches. A star means it is code I can run on my
-targets. The rest is all theoretical (because platform-specific code).
-
-   # Raw spinlocks
-   mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks    *
-   MIPS: module: make dbe_lock a raw spinlock                        *
-   MIPS: sysrq: make show_lock a raw spinlock                        *
-   MIPS: perf: convert pmuint_rwlock to a raw spinlock
-   MIPS: BMIPS: make ipi_lock a raw spinlock
-   MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
-   MIPS: lantiq: irq: fix irq_set_handler API misuse
-   MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
-   MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
-
-   # Atomic context fixes
-   MIPS: traps: enable interrupts before sending SIGBUS on bus error  *
-   MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
-   MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
-
-   # IRQ threading fixes
-   MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
-   MIPS: SNI: fix the ISA cascade interrupts with forced threading
-   MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
-   MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
-
-   # KVM
-   MIPS: KVM: free GPA page tables with free_page()
-   MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
-   MIPS: KVM: handle pending work before entering the guest
-
-   # Config
-   MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                       *
-   MIPS: Allow to enable PREEMPT_RT                                   *
-
-Note about the first patch: it comes from Vladimir Kondratiev's
-series [0]. It is here to make sure the series is standalone and we can
-discuss patches needed for PREEMPT_RT easily, as it is key.
-
-My testing was done with more patches than that:
- - some fixes on gpio-nomadik [1], the platform's GPIO controller.
- - MIPS hotplug fixes, to be sent soon.
- - MACB patches to improve IRQ management, to be sent soon.
-
-[0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688f@mobileye.com/
-[1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com/
-
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
----
-Paul Burton (1):
-      mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks
-
-Théo Lebrun (20):
-      MIPS: module: make dbe_lock a raw spinlock
-      MIPS: sysrq: make show_lock a raw spinlock
-      MIPS: perf: convert pmuint_rwlock to a raw spinlock
-      MIPS: BMIPS: make ipi_lock a raw spinlock
-      MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
-      MIPS: lantiq: irq: fix irq_set_handler API misuse
-      MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
-      MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
-      MIPS: traps: enable interrupts before sending SIGBUS on bus error
-      MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
-      MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
-      MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
-      MIPS: SNI: fix the ISA cascade interrupts with forced threading
-      MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
-      MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
-      MIPS: KVM: free GPA page tables with free_page()
-      MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
-      MIPS: KVM: handle pending work before entering the guest
-      MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
-      MIPS: Allow to enable PREEMPT_RT
-
- arch/mips/Kconfig                            |  2 +
- arch/mips/bcm63xx/irq.c                      | 32 +++++++--------
- arch/mips/include/asm/kvm_host.h             |  1 +
- arch/mips/kernel/mips-cm.c                   | 20 ++++-----
- arch/mips/kernel/mips-cpc.c                  | 12 +++---
- arch/mips/kernel/module.c                    | 14 +++----
- arch/mips/kernel/perf_event_mipsxx.c         | 14 +++----
- arch/mips/kernel/smp-bmips.c                 | 10 ++---
- arch/mips/kernel/sysrq.c                     |  6 +--
- arch/mips/kernel/traps.c                     |  1 +
- arch/mips/kvm/Kconfig                        |  1 +
- arch/mips/kvm/emulate.c                      |  5 ++-
- arch/mips/kvm/mips.c                         | 61 ++++++++++++++++++++++------
- arch/mips/kvm/mmu.c                          | 37 +++++++++++++++--
- arch/mips/lantiq/irq.c                       |  8 ++--
- arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++----
- arch/mips/mm/tlb-r4k.c                       | 35 +++++++++++-----
- arch/mips/pci/msi-octeon.c                   | 24 +++++++----
- arch/mips/sgi-ip22/ip22-eisa.c               |  3 +-
- arch/mips/sgi-ip22/ip22-mc.c                 |  7 ++--
- arch/mips/sni/a20r.c                         |  4 ++
- arch/mips/sni/irq.c                          |  3 +-
- arch/mips/sni/pcit.c                         |  8 ++--
- arch/mips/sni/rm200.c                        |  6 +--
- arch/mips/txx9/generic/pci.c                 |  2 +-
- 25 files changed, 215 insertions(+), 117 deletions(-)
----
-base-commit: da5c1bea5c12208394c0c1ec005aa60618563de1
-change-id: 20261216-rt-mips-preempt-rt-2a145693e14d
-
-Best regards,
---  
-Théo Lebrun <theo.lebrun@bootlin.com>
+Brett
+>
+> Thanks,
+> Priyank
 
