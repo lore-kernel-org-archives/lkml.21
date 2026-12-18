@@ -1,49 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611191;
-	b=KZ0PjLiBAFJd2/uO9s7/w7Z0l6L7hZad6vS1T+nFeeBVmtqsQXBfD/edYEBwMCTU6OKc
-	 k2sWkFjsCrdS3hZ12u4GqjLKO8xxkxHSXjmHuQFi3UloLMo9BFmwlhS/mJPv1PdVjUPWL
-	 ccJEHm/SceVA86HEAPzY4NvyVWODz9xwl/xqfl2EVAg14WOTBWwlJz8NrZdbMw2+b5Jkl
-	 ir+/99cxaO89FipHoqQi6yPNvZoLnHA/ZM9vXIfBavMdj6epabl9/om1Pr3NeJV65X1ti
-	 EqvwpiLyatO1Il2yepvAZ8tg/LeSGO1t/kebLTZQytce9IO4HUeG5nZfACAsII28sUQ==
+	t=1797611218;
+	b=gRPoz7qjXgQe8pJ22uPtovnXUPNlVJaWLL7QOvAYmnR0ctICrzSd87VIZXHLGSYr9Pi2
+	 TG2jtH3Nv/tkgBnCwxO/v5Vq7vabmMaAXuuTUEy4tpJZ+9Rf5xTZ0RL8PrxmMZXYf9Huh
+	 m8wRABhnmr2VW15cLzT9YEQ8yFB2q1N8xax7nxs4BDhArV6E1ZyI7Ox0iHRNpPgDqfs3/
+	 XHcFLwubaZkJElPxnckXjLAT/oHUX6sK/+Nt9d7Kw4vkYODpLOQfaVNlw9R24SFciibxg
+	 GdsbCzLjCwmfMcP1Vg0UIoW73iHaGRG7SA8TQd/4OxzDFB5eANWBkIfnbcEjmpcD5NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611191;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=B49xyXpvVevqsZLdFQaENZ7oYXackv9G5tB3J8MLFkE=;
-	b=VQagwh5XdZfmaVATJbyG8y6I9Cyn654pmksJdP5i6jVIGQ/rOLlAaS1tfqZEUtTuE0kn
-	 t0COs3IV4XJ+BxF4Efq0VurNE8dDrSwyOMcxi2O6jpaR9Dqe9XToktlfrOzaG85+0Hdnd
-	 199XNPWHczPF7h0aQtfzWTd0+leIixkdfpmjvOaXgaCBZf+U5TZjBbdQ8m/3h4OOBnKMQ
-	 bE8IiEGcW2Kpd6fIQK0eZwN54rNmx/PH8CzcuSddbHyMvC+rKsWCVsGhP1cEHKBVYmM9q
-	 Ixuh7j7hoMdMeTzRZ+BX5jzYhnNyuqh70panqVJ7gMWvzFsOFGmFWxvSUyrDNFT3vnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611218;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=y3meNyx8v31GgO2djLiQMdzMMsEqDjLddjlQ94d11V4=;
+	b=gj+PbP9kH5aU7O1/EVO6BMvYc58qicLGiqodV2OPtCQjfGvgefxg0Li+CXaAbNMXg4t6
+	 eawN1DH9Xr5mbdLKkRfHKKcfElovSTcd+pQEwUI6TbqfUzW5BmMNAO8Ju6J5J8BvtACoh
+	 b604RmTvyi8WQ6yWeMOmBPA/gyohElR1sYRXs4/qJqYp1RIskwSRTO/nJsi3O9WIqx5RY
+	 UXqgfuGtZI9CyBpNQAOrC5ldf9/0G0fOjYzmwdJKPRNm5fOeApjBdf+BnRNo/Ts8hl7LS
+	 kT7r7BxLBVORVZD2waFLnkIuV1BDp6RaHWanIs6if7ucO+2l4rfuJlEyOKgtukYTG6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Lg6E1c6r;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84AD1606A33B;
-	Fri, 18 Dec 2026 16:26:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84AD1606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeNgWMp1;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2F3606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2F3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Lg6E1c6r
-Received: from [192.168.1.200] (unknown [182.70.187.165])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 67CF320B716D;
-	Fri, 18 Dec 2026 08:26:20 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 67CF320B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797611184;
-	bh=B49xyXpvVevqsZLdFQaENZ7oYXackv9G5tB3J8MLFkE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Lg6E1c6rIHjKr8j3qeeMWtfF/4Vq/JRrB+JjaCCFjnJMASSbSYK6M1I3o9J3x6rlJ
-	 X9uIjdxWOcPKO7vGWSXFydEo8WSoOK513Z9ofUnfR1HlCnumOlaVRfKOGyc3bv2a4b
-	 jDVjGIyuqZi3COm8qba7lXDv/fyME1xbRkal1tT0=
-Message-ID: <93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com>
-Date: Fri, 18 Dec 2026 21:56:17 +0530
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeNgWMp1
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id eZS8xA8mTV16IeanIxLfCF; Fri, 18 Dec 2026 16:26:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eanGxuyHMl0cZeanGxPd2C; Fri, 18 Dec 2026 16:26:54 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b255ecf
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=1XWaLZrsAAAA:8
+ a=NAbL8h5mfgsfgVnp_xUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=y3meNyx8v31GgO2djLiQMdzMMsEqDjLddjlQ94d11V4=; b=EeNgWMp1E8Y6
+	+Panki6utPsEWeJ0zWRBKg1UQ9JwbTLKwXwrMUkbwqFb9WV++QgtU+Pc59Aj+2WXw6bZoB/cdR39R
+	Y7Mz4dhHbpem2rPIsYPwLgWWdG8UlTaudtxPeJ/TDXfLBX6kux+gsDS2JYt0tTbgdhWrjSh6OdHSW
+	G6jAVk8Vtfefx5pd2UZY+NXgqLxaDyu2pin4535oTz4HKKgmV+qbePefZsOO/nwIBhfj1hh9JyQTo
+	mE8v0FsJmGrSK3UXfprmwmEBK0qNEK5fOsH4CqaLoGi1Fcsk975gi9LgPn33byRJb838rqUQ/mvBN
+	GJGS2y5DWaqCtpQU8FCufA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51596)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeanF-00000000XFy-3zwj;
+	Fri, 18 Dec 2026 21:56:53 +0530
+Message-ID: <c46b5140-8cdb-468b-a365-894271ca3c78@roeck-us.net>
+Date: Fri, 18 Dec 2026 08:26:52 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,242 +76,229 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] hv_netvsc: delete the NAPIs of the channels a
- lower count drops
-To: Julius Bairaktaris <julius@bairaktaris.de>, netdev@vger.kernel.org,
- linux-hyperv@vger.kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ernis@linux.microsoft.com, stephen@networkplumber.org,
- linux-kernel@vger.kernel.org
-References: <20261218155018.993217-1-julius@bairaktaris.de>
- <20261218155018.993217-2-julius@bairaktaris.de>
+Subject: Re: [PATCH 2/3] hwmon: (fsp-3y) Mark pages as virtual and route all
+ ops via set_page()
+To: Arthur Korn <akorn@google.com>
+Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?B?VsOhY2xhdiBLdWJlcm7DoXQ=?= <kubernat@cesnet.cz>
+References: <cover.1797575971.git.akorn@google.com>
+ <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
 Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <20261218155018.993217-2-julius@bairaktaris.de>
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeanF-00000000XFy-3zwj
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51596
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGlyNjjY1byhP8PdNpafYaiXEIeGpan/C6IUtuxl9aifmWgZ5GA5+gGHETOS68oRq7BX9zotYtjuaE1p+DMYklHzbg6nOXcoViDVPGaXa1fO7UwJ8b9/
+ G4XDgtFWh0ubGSnpU5jcBIQh/nuDBqGfkn2Cno1kRQe6EXMaGFmBRFtpz+X8GqKFg3Lo3IeOeYa7Sgz/DnMCldt0SE3YnZup65viIAufJdrC3XM32Acbh3Qx
 
-On 18-12-2026 21:20, Julius Bairaktaris wrote:
-> rndis_filter_device_add() adds a NAPI for every channel it asks the host
-> for and fills the RSS indirection table for that count. The count is
-> lowered afterwards in three places, and none of them deletes the NAPIs
-> above the new count:
+Hi Arthur,
+
+On 12/17/26 23:01, Arthur Korn wrote:
+> fsp-3y maps logical pages to non-contiguous hardware PMBUS_PAGE values
+> (0x00, 0x10, 0x11, 0x20), caches the active page in fsp3y_data->page,
+> and waits 20 to 30 ms after switching pages in its own set_page() helper
+> because these PSUs return stale values during that settling window.
 > 
-> - rndis_set_subchannel() takes the number of sub channels the host
->    granted, which can be lower than the number requested;
-> - netvsc_detach() sets it to 1 when it cancels a pending subchan_work;
-> - the fallback in netvsc_attach() sets it to 1.
+> Mark all fsp3y_info pages with PMBUS_PAGE_VIRTUAL so pmbus_core does not
+> issue unmapped, undelayed PMBUS_PAGE writes via pmbus_set_page() behind
+> the driver's page cache. Also implement read_block_data, write_byte,
+> write_byte_data, and write_word_data wrappers that call set_page() first
+> so fallback paths in pmbus_core (such as fault clearing, STATUS_CML W1C,
+> and debugfs block reads) always select the mapped hardware page and
+> keep fsp3y_data->page synchronized.
 > 
-> netvsc_device_remove() deletes only num_chn NAPIs, so the others stay on
-> the napi_list of the net_device after the netvsc_device that holds them
-> is freed. The next netif_napi_add() for the device walks that list.
+> Translate -ENODATA from i2c_smbus_write_byte_data() in set_page() to
+> -EIO so a failed page switch cannot trigger the _pmbus_*() -ENODATA
+> fallback and execute the transfer on a stale page.
 > 
-> When the host grants fewer sub channels, the indirection table also keeps
-> entries for queues that do not exist, and rndis_set_subchannel() sends it
-> to the host.
+> Fixes: 1734b4135a62 ("hwmon: Add driver for fsp-3y PSUs and PDUs")
 > 
-> Add netvsc_drop_channels(), which lowers num_chn and deletes the NAPIs
-> above the new count, and use it wherever num_chn is lowered, so that
-> num_chn is the number of NAPIs added on every path. Fill the indirection
-> table in rndis_set_subchannel() once the count is final; until then it
-> is all zeros, which points every entry at the primary channel.
+> This patch and commit message were drafted with assistance from Gemini.
 > 
-> Fixes: 8195b1396ec8 ("hv_netvsc: fix deadlock on hotplug")
-> Fixes: 3ffe64f1a641 ("hv_netvsc: split sub-channel setup into async and sync")
-> Fixes: 7b2ee50c0cd5 ("hv_netvsc: common detach logic")
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> v2: new (Sashiko on v1: NAPIs above the granted count never deleted).
-> 
->   drivers/net/hyperv/hyperv_net.h   |  1 +
->   drivers/net/hyperv/netvsc.c       | 26 +++++++++++++++++++++-----
->   drivers/net/hyperv/netvsc_drv.c   |  4 ++--
->   drivers/net/hyperv/rndis_filter.c | 19 ++++++++++---------
->   4 files changed, 34 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-> index 4841367fdab2f..c6033c4a8fb64 100644
-> --- a/drivers/net/hyperv/hyperv_net.h
-> +++ b/drivers/net/hyperv/hyperv_net.h
-> @@ -226,6 +226,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
->   					const struct netvsc_device_info *info);
->   int netvsc_alloc_recv_comp_ring(struct netvsc_device *net_device, u32 q_idx);
->   void netvsc_device_remove(struct hv_device *device);
-> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn);
->   int netvsc_send(struct net_device *net,
->   		struct hv_netvsc_packet *packet,
->   		struct rndis_message *rndis_msg,
-> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-> index fc6548b16c91e..a9d7afce4a753 100644
-> --- a/drivers/net/hyperv/netvsc.c
-> +++ b/drivers/net/hyperv/netvsc.c
-> @@ -93,6 +93,25 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
->   	return 0;
->   }
->   
-> +/**
-> + * netvsc_drop_channels - lower the channel count of a netvsc device
-> + * @nvdev: the netvsc device
-> + * @num_chn: the new channel count, at most @nvdev->num_chn
-> + *
-> + * rndis_filter_device_add() added a NAPI for every channel it asked the host
-> + * for, and netvsc_device_remove() deletes only num_chn of them, so delete the
-> + * NAPIs of the channels dropped here. They must not be enabled.
-> + */
-> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
-> +{
-> +	u32 i;
-> +
-> +	for (i = num_chn; i < nvdev->num_chn; i++)
-> +		netif_napi_del(&nvdev->chan_table[i].napi);
-> +
-> +	nvdev->num_chn = num_chn;
-> +}
-> +
->   /* Worker to setup sub channels on initial setup
->    * Initial hotplug event occurs in softirq context
->    * and can't wait for channels.
-> @@ -102,7 +121,7 @@ static void netvsc_subchan_work(struct work_struct *w)
->   	struct netvsc_device *nvdev =
->   		container_of(w, struct netvsc_device, subchan_work);
->   	struct rndis_device *rdev;
-> -	int i, ret;
-> +	int ret;
->   
->   	/* Avoid deadlock with device removal already under RTNL */
->   	if (!rtnl_trylock()) {
-> @@ -117,11 +136,8 @@ static void netvsc_subchan_work(struct work_struct *w)
->   			netif_device_attach(rdev->ndev);
->   		} else {
->   			/* fallback to only primary channel */
-> -			for (i = 1; i < nvdev->num_chn; i++)
-> -				netif_napi_del(&nvdev->chan_table[i].napi);
-> -
-> +			netvsc_drop_channels(nvdev, 1);
->   			nvdev->max_chn = 1;
-> -			nvdev->num_chn = 1;
->   		}
->   	}
->   
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..beaa67c0c9194 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
-> @@ -985,7 +985,7 @@ static int netvsc_detach(struct net_device *ndev,
->   
->   	/* Don't try continuing to try and setup sub channels */
->   	if (cancel_work_sync(&nvdev->subchan_work))
-> -		nvdev->num_chn = 1;
-> +		netvsc_drop_channels(nvdev, 1);
->   
->   	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
->   
+> Signed-off-by: Arthur Korn <akorn@google.com>
 
-Hi Julius, Thank you for the fix.
-I have two comments on this netvsc_detach() hunk.
+Fixes: should come just before Signed-off-by:. I guess that applies to
+all patches of the series.
 
-1) cancel_work_sync() can return false here. If netvsc_subchan_work()
-    is already running, it fails rtnl_trylock() because the caller of
-    netvsc_detach() holds RTNL, and if the cancel comes before its
-    schedule_work() requeue, that requeue is dropped and nothing was
-    pending. num_chn then stays at N with the sub channel NAPIs never
-    enabled. Since netvsc_device_add() points every chan_table[i].channel
-    at the primary channel, if the device is up,netvsc_wait_until_empty()
-    calls napi_synchronize() on their NAPIs and waits forever with RTNL
-    held.
-
-2) netvsc_xdp_set(ndev, NULL, ...) runs after num_chn is lowered to 1.
-    If an XDP program was attached while subchan_work was still pending,
-    netvsc_xdp_set() took num_chn - 1 extra references and installed it
-    on all N channels, but the detach puts it only once, so N-1
-    references leak.
-
-After cancel_work_sync() the worker is not running, and
-rndis_set_subchannel() and the fallbacks all leave open_chn >= num_chn,
-so open_chn < num_chn means sub channel setup never ran. Something like
-this covers both cases:
-
-	/* Don't try continuing to try and setup sub channels */
-	cancel_work_sync(&nvdev->subchan_work);
-
-	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
-
-	/*
-	 * cancel_work_sync() returns false if the work was running but
-	 * failed rtnl_trylock(), so check whether the sub channels were
-	 * opened instead. Drop them after netvsc_xdp_set(), which puts
-	 * one program reference per channel.
-	 */
-	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn) \
-		netvsc_drop_channels(nvdev, 1);
+Other than that, I question the need for this, or at least part of it.
+It assumes that the functions are actually called and that paging is needed
+on them. Someone with access to the hardware will need to confirm.
 
 Thanks,
-Aditya
+Guenter
 
-> @@ -1034,8 +1034,8 @@ static int netvsc_attach(struct net_device *ndev,
+> ---
+>   drivers/hwmon/pmbus/fsp-3y.c | 68 ++++++++++++++++++++++++++++++++----
+>   1 file changed, 62 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/hwmon/pmbus/fsp-3y.c b/drivers/hwmon/pmbus/fsp-3y.c
+> index acce713a1..27f1ecfae 100644
+> --- a/drivers/hwmon/pmbus/fsp-3y.c
+> +++ b/drivers/hwmon/pmbus/fsp-3y.c
+> @@ -86,7 +86,7 @@ static int set_page(struct i2c_client *client, int page_log)
+>   	if (data->page != page_real) {
+>   		rv = i2c_smbus_write_byte_data(client, PMBUS_PAGE, page_real);
+>   		if (rv < 0)
+> -			return rv;
+> +			return rv == -ENODATA ? -EIO : rv;
 >   
->   		/* if unavailable, just proceed with one queue */
->   		if (ret) {
-> +			netvsc_drop_channels(nvdev, 1);
->   			nvdev->max_chn = 1;
-> -			nvdev->num_chn = 1;
->   		}
->   	}
+>   		data->page = page_real;
 >   
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-> index 9622513275069..b42eaf44188c8 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-> @@ -1290,6 +1290,7 @@ int rndis_set_subchannel(struct net_device *ndev,
->   	struct net_device_context *ndev_ctx = netdev_priv(ndev);
->   	struct hv_device *hv_dev = ndev_ctx->device_ctx;
->   	struct rndis_device *rdev = nvdev->extension;
-> +	u32 num_subchn;
->   	int i, ret;
+> @@ -169,6 +169,53 @@ static int fsp3y_read_word_data(struct i2c_client *client, int page, int phase,
+>   	return rv;
+>   }
 >   
->   	ASSERT_RTNL();
-> @@ -1318,12 +1319,12 @@ int rndis_set_subchannel(struct net_device *ndev,
->   	}
->   
->   	/* Check that number of allocated sub channel is within the expected range */
-> -	if (init_packet->msg.v5_msg.subchn_comp.num_subchannels > nvdev->num_chn - 1) {
-> +	num_subchn = init_packet->msg.v5_msg.subchn_comp.num_subchannels;
-> +	if (num_subchn > nvdev->num_chn - 1) {
->   		netdev_err(ndev, "invalid number of allocated sub channel\n");
->   		return -EINVAL;
->   	}
-> -	nvdev->num_chn = 1 +
-> -		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
-> +	netvsc_drop_channels(nvdev, 1 + num_subchn);
->   
->   	/* wait for all sub channels to open */
->   	wait_event(nvdev->subchan_open,
-> @@ -1332,6 +1333,12 @@ int rndis_set_subchannel(struct net_device *ndev,
->   	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
->   		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
->   
-> +	if (!netif_is_rxfh_configured(ndev)) {
-> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
-> +			ndev_ctx->rx_table[i] =
-> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
-> +	}
+> +static int fsp3y_read_block_data(struct i2c_client *client, int page, u8 reg,
+> +				 char *data_buf)
+> +{
+> +	int rv;
 > +
->   	/* ignore failures from setting rss parameters, still have channels */
->   	if (dev_info)
->   		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
-> @@ -1570,12 +1577,6 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
->   	/* We will use the given number of channels if available. */
->   	net_device->num_chn = min(net_device->max_chn, device_info->num_chn);
->   
-> -	if (!netif_is_rxfh_configured(net)) {
-> -		for (i = 0; i < ndc->rx_table_sz; i++)
-> -			ndc->rx_table[i] = ethtool_rxfh_indir_default(
-> -						i, net_device->num_chn);
-> -	}
-> -
->   	atomic_set(&net_device->open_chn, 1);
->   	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
+> +	rv = set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return pmbus_read_smbus_i2c_block_data(client, reg, data_buf);
+> +}
+> +
+> +static int fsp3y_write_byte(struct i2c_client *client, int page, u8 value)
+> +{
+> +	int rv;
+> +
+> +	rv = set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_byte(client, value);
+> +}
+> +
+> +static int fsp3y_write_byte_data(struct i2c_client *client, int page, int reg,
+> +				 u8 byte)
+> +{
+> +	int rv;
+> +
+> +	rv = set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_byte_data(client, reg, byte);
+> +}
+> +
+> +static int fsp3y_write_word_data(struct i2c_client *client, int page, int reg,
+> +				 u16 word)
+> +{
+> +	int rv;
+> +
+> +	rv = set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_word_data(client, reg, word);
+> +}
+> +
+>   static struct pmbus_driver_info fsp3y_info[] = {
+>   	[ym2151e] = {
+>   		.pages = 2,
+> @@ -177,26 +224,35 @@ static struct pmbus_driver_info fsp3y_info[] = {
+>   			PMBUS_HAVE_PIN | PMBUS_HAVE_POUT  |
+>   			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 |
+>   			PMBUS_HAVE_VIN | PMBUS_HAVE_IIN |
+> -			PMBUS_HAVE_FAN12,
+> +			PMBUS_HAVE_FAN12 | PMBUS_PAGE_VIRTUAL,
+>   		.func[YM2151_PAGE_5VSB_LOG] =
+> -			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT,
+> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_PAGE_VIRTUAL,
+>   		.read_word_data = fsp3y_read_word_data,
+>   		.read_byte_data = fsp3y_read_byte_data,
+> +		.read_block_data = fsp3y_read_block_data,
+> +		.write_byte = fsp3y_write_byte,
+> +		.write_byte_data = fsp3y_write_byte_data,
+> +		.write_word_data = fsp3y_write_word_data,
+>   	},
+>   	[yh5151e] = {
+>   		.pages = 3,
+>   		.func[YH5151E_PAGE_12V_LOG] =
+>   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
+>   			PMBUS_HAVE_POUT  |
+> -			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 | PMBUS_HAVE_TEMP3,
+> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_TEMP2 | PMBUS_HAVE_TEMP3 |
+> +			PMBUS_PAGE_VIRTUAL,
+>   		.func[YH5151E_PAGE_5V_LOG] =
+>   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
+> -			PMBUS_HAVE_POUT,
+> +			PMBUS_HAVE_POUT | PMBUS_PAGE_VIRTUAL,
+>   		.func[YH5151E_PAGE_3V3_LOG] =
+>   			PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT |
+> -			PMBUS_HAVE_POUT,
+> +			PMBUS_HAVE_POUT | PMBUS_PAGE_VIRTUAL,
+>   		.read_word_data = fsp3y_read_word_data,
+>   		.read_byte_data = fsp3y_read_byte_data,
+> +		.read_block_data = fsp3y_read_block_data,
+> +		.write_byte = fsp3y_write_byte,
+> +		.write_byte_data = fsp3y_write_byte_data,
+> +		.write_word_data = fsp3y_write_word_data,
+>   	}
+>   };
 >   
 
