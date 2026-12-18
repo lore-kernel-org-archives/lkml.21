@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558388;
-	b=2+M8OHiiHGUys09vw3hwtNuSkDRGRkPMtMLL8DPxZjQBqIOnOGs887YMHty34WhaBGYl
-	 i/SIeJFJm425Xrg87eczxnRsgqWy58O+h/ykEDn0OyRDRLb3Mir/GmZ2xdJRn+784kk2x
-	 tTVpbDaslO3LT2h6NL8T72XdFvilRwQhwB+u/yvtFYbDM+rNqEP9ZO5CYqrnnA4HZ/wf/
-	 46suGmDLubUsBvjaUSp+028eI10oo1E0pjXT+2vVtQYEYKFuxoN9fWoiorvKQtWHzLug1
-	 ECkJuLk2w8vMT9cmk0p2Bz1tD6KO0T61prSJuyRRv2q76ZTlKkM4RBFORY9LVVPHKcw==
+	t=1797558704;
+	b=aKwQqNYeiqmWIbKVCedqb21s2Q5BpAB4oWU5HY/pzYthvjyv1tNW6lkpWg2mxBx6XctQ
+	 8qIttscSlEjoZJ6Y77mhJpV2SUMPjOaY7D9OKAYCxeMd2592oxkwcqSr8/PYyxB19FGzw
+	 L/ZAbbnnlT1BPfLFfnG4jlQ8cHZVDRB3aQbXbQGyRlDqt+70WvEVuXyRpdVvScptVKuGB
+	 dK9AlWdyYtajRZMHxfFVPJsKbuIaoGGcaurcEcuW+mPGsD/lv/zc9GJXmLWBMitclbS/G
+	 Xys11/GM07IY43S+MYfncXv+4JNScoxGoo2YviiHnJ47Bbre8cvcHv3jVquliT51voQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797558704;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
-	b=z4/GL8PgznAY1fb8peFGSPwKJZRvnuhj37I1rUbHsRde9L3x39gycyK16lCm0lqPmYKW
-	 58lJjP0TYG61LSRFrjBaxuEDEVBBVjzjt1Me2CYvgb1G45W3jrpGsEf1+gdPvifUGGfW8
-	 DzK2WLwE2PwoC78gCVDKnme/owVXdiIFdO5DVf7KE7BpKAvnqYvK/N8fxjthQPyx4UmqU
-	 IaZZ8glh3epDkbVGrQLLEf8cXJ0wcCX/HhE792bM6rgHhH7SGkrAAfsV+tGDj8fmSPPzT
-	 QSL56iVa+SmyzBG4Q0Uc2tVE22cvrxMiG/7IXhp8k5I2XwjO4rcwKhKREMuMiUpxe9g==
+	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
+	b=notSTqEqRCR2Kp3cnZLiaTQGM818wiD7a7b+X/mTaUZWvlY7Ofwcr/Cm8UhmJWPteGjx
+	 /KmYYNEj4iDozqbpeCkjHObsEyoElUntXfcUDB7ObY6FiiVJIT/HTuJ9cAlFO89GexnYN
+	 B1vBQV7EZeASf4skGSy1O6hCpNIOOiqCACQzb5R0mubI1Uzn9h9TrSoUulINyWilQge1H
+	 er4RcLdR987TmcuKqukbjPWfVxCM/vNYleyQwGyJIaeHY8/usETnkatZq6ZTr1h4oKSOw
+	 V9xvRvkmKYct2Q/HSdnaUGHrT/c212Z8t7TveVf979//mS6YX/R2Bqh3Y1RGq/5l2Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/wc7ax8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4949D606A31D;
-	Fri, 18 Dec 2026 01:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC39606A31D;
+	Fri, 18 Dec 2026 01:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/wc7ax8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2151F000D9;
-	Fri, 18 Dec 2026 01:46:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRZWDElx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF86A1F000D9;
+	Fri, 18 Dec 2026 01:51:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797558387;
-	bh=ykKoaQRtd4SkNuiAYHjblkhXolflvpKrrCaCE28LMrQ=;
+	s=k20260515; t=1797558704;
+	bh=aFD91psdHxF0ajdenyePsWSumBKcPIxfQc1JLBkuI+k=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=V/wc7ax8QEG5SIfG2xJizDV06c6aRKbagNlHYyp4fAyo60NbyzImyRy8XcmENVML+
-	 X/UW9uWSi7RhECbahxf67ZnsTrHyx34psCv4//RBcw+2b2zuGjQXOww1rLWl3/v+Y9
-	 7pjtMHf7aWm+oJZXSq7lrn0vrexAN/g5R70J0vu+06dCFIXb6bz7XeT6pcqkPQVKQ0
-	 GhEcdiwB6BkA1xh6qzKLYh8VLQw1fGrmeKhJTYA/iHXNPw65NY+4U9g/KYSlfIpixA
-	 nvse8/dmS0IX672fJAwvzunWrGYT4das3VjyUQKZdcpe3ISsl4BJv2cU1XmXxdqu8W
-	 GuEgC0wMe+s5A==
-Date: Thu, 17 Dec 2026 17:46:26 -0800
+	b=CRZWDElxYKfS/ib30ZPGiDg+F0093V/AxW/twU5RnqLM918dAJ01TRiDT9ALttA6A
+	 OFVPxRppC466qB76sDlinFf04v3yqA4eFJ4EgKJvqQB0ciuXxMa7LIxDRypdcOQD3V
+	 hRR77hP29hLkjfZ5uGuxbZXT6vWOBM+r2Aiw7vD1/mDFEeMh8e1HnQk6LgaxPPCwO2
+	 hEGTq+l4spm2rfVxZ0mn3GMYFnTsI46TYy2u+tM2egzH9zw2OOsqDQTHMlRsIcLOPM
+	 phcm6PkUqY+KJJtCSmRKkWu/IEYzPm7d2dS2g4B9QxAGRnxkYouiEvx2yQqzmtTt3A
+	 WC/Q0hfyXzcGQ==
+Date: Thu, 17 Dec 2026 17:51:43 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
- hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
- sarosh.hasan@oss.qualcomm.com
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
- multi-descriptor frames
-Message-ID: <20261217174626.7d973dc3@kernel.org>
-In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
-References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+To: Linkui Xiao <xiaolinkui@126.com>
+Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org, "David S .
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, James Morris
+ <jmorris@namei.org>, linux-security-module@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
+Subject: Re: [PATCH net] netlabel: fix a race in
+ netlbl_unlhsh_condremove_iface()
+Message-ID: <20261217175143.0156c38a@kernel.org>
+In-Reply-To: <20261127092325.3563681-1-xiaolinkui@126.com>
+References: <20261127092325.3563681-1-xiaolinkui@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,31 +65,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, 25 Nov 2026 11:25:31 -0800 Sagar Cheluvegowda wrote:
-> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
-> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
-> fields other than bits [31:28], is only valid on the last descriptor
-> (LD set). HL, on the other hand, is only valid on the first descriptor
-> (FD set), and the databook's "Header Length Availability in RDES2"
-> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
-> without any dependency on L34T.
-> 
-> A frame spans multiple descriptors when it is larger than the RX buffer
-> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
-> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
-> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
-> 
-> For such a frame, the first descriptor has FD set and LD clear, and
-> L34T is not valid there. When it reads as zero, hlen stays 0 and
-> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
-> buffer 1 as a full dma_buf_sz although it only holds the split header.
-> The frame length accounting is then wrong and the skb is built with
-> the wrong data.
-> 
-> Read HL whenever the first descriptor is not also the last one, and
-> keep the L34T check for single-descriptor frames. Also return early
-> when FD is not set, as HL is not defined there. The caller already
-> ignores the header length for non-first descriptors, so this part
-> does not change the current behaviour.
+On Fri, 27 Nov 2026 17:23:24 +0800 Linkui Xiao wrote:
+> Subject: [PATCH net] netlabel: fix a race in netlbl_unlhsh_condremove_iface()
 
-Applied, thanks!
+Applied both patches from this thread, thanks!
