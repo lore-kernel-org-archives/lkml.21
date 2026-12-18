@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797603171;
-	b=aVNI6194XI++VgMCGcg2hrGncYfRrAGcVmkf4i7ZkBznGUFLEwDJQvacYOwJE6zmS+yZ
-	 FmolSWpYMTWAJEat4l5oK0tvHsbCpWgJA32gfpT7DEelc10IYSzYzbkklmjyNLaelELXr
-	 Y3X2ln6/dAR0u3rnYk0qZbvPlGqHiOvyL1chCm2WLkWHy5t/GqyXy7xqWnkKqZyyZLTuS
-	 tNbSNM46rULgbsut1M/KmCY1TNB1CPZkkFZnRLYWCi0OUjvXCHRJby3m+aPwbAmaNBD86
-	 QrBAQmEWZ7sfYJcdigYaiwOUIwPet2WG7dHoKsATfl2v1cxrt838Meph2bkCQrpvfvg==
+	b=J7e/zP0qRTYPlzxPEOwQdYj+h1j89MLjD9dP55uHrsHmhIlcscntGGchhqsBVJOTXHgT
+	 QMJg61O+1wJYDOAlXI+fO+v0JoRmAj/hYxh4ovIDKP8pkJUQmvblcGlQieSEAQka7suwu
+	 ncw1L4kph5K04+Fc8FCM57yG34WpiBn3H2JBnq5TSMmRcrYJ4rlll0XMNA28PJuD2LiAe
+	 B3utXrlOGnFEEzlfctH1AUjJuCrOBafb/vOxnCzEkt/oyI6Tn242K5N91F2AA38RYIRG0
+	 MR8cUzGfCU3HqvxQD6G/ylHBYZmipsC52SKAICLQZxx0RAKRq1z+/1bOnncFip3izHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797603171;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a3FJYgYgVgLwJqzviZHUD0g7BB0oVtqMZCzcKokJQnQ=;
-	b=HE1/pQ6mprsZgQGSSu27Xihl9hzOuqTjUs3Dl5/b2wpWNVWgvoRidFWFGHWNusq5d8nk
-	 nKiNPU1rZo9SvnejxPWeR2mH3jinoUcydD+0OOlDoobGTUfVB/wp7jGU1c7qH7xhbNCQY
-	 r2QEoPJ9c8Am2cigzdf2XuR0B8q/oi0lfe278d8GRv9eUtiE3++oWVYnsX8dCgdZyzdoW
-	 9gDc4fZX3X08H/P6zN6VZWUcG0gwPFxmAYh9xi9JWjKFkqTqQRqM77HREwzDNcBpw3/ta
-	 RG07Gzxd50vasIDfEXvb1sAyKpsAOj5eGEEjIQjNZa57Yioj+Uef4HmgIzN1sliplRg==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=;
+	b=TH0P29/8g2wQM1AcRFyNbAkkth5pIV4wnus9ClA8eWg7763piA1r5ym2w/Kdiqyy4g52
+	 wtBKB0zs/ybbCTV19OKsj4Wo/DQS05Q4lMc80Yv55Et/D4+pucJMXuW7I7FhLThiLVFJr
+	 2kYj8SuExofgzQfcFq4ODLwqhcUOViPCvzKjNabfxLz96FAJ0HqrOOZ/TSmYpCawF7h5l
+	 0SVfOfjONVOHHuAtIPzwmMJN8vXRscaKyo1cSMZLawrAgVkEf7xgcqaLP3TtaaMvxxrdY
+	 tNgIMnc/OMPTzHInUvrDGcNMsNrjKmTMrjgUE8hrBBKrm68OrFAJYl7LxJXffxfFSwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tdigv5Q1;
-	arc=none smtp.remote-ip=91.218.175.172
-Received: from mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=D22eJIzm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wEmNM66j;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D09606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F89606A682
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D09606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F89606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tdigv5Q1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jKiPjWYdJLSltMqO1RnGWpv3IhkXU73ZifJeV3koUX0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797603168; v=1; x=1798207968;
- b=tdigv5Q1viTGMLii30DZbhTEc7ajscggkp8fy/qnBGWuEn606Lxn3JA12j2V78uMKcqT2o9u
- 1+7wDv7bJUuv2P8JKXilUjgjeX59gnewYOjPkO8myyJojZjYdqIVsI2XQ828Nr3RWOptvuWNFZX
- vz6DpX1wzT9zDElCw3NasnYM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e61896279cd61b0;
-	Fri, 18 Dec 2026 14:12:48 +0000
-X-Mizu-Trace-ID: 9e61896279cd61b0
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v20 10/20] HID: asus: add support for response curve
-Date: Fri, 18 Dec 2026 14:11:49 +0000
-Message-ID: <20261218141159.123734-11-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261218141159.123734-1-denis.benato@linux.dev>
-References: <20261218141159.123734-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=D22eJIzm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wEmNM66j
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id D5EC3138074C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:12:49 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:12:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797603164;
+	 x=1797606764; bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=; b=
+	D22eJIzm7MO0KEwnORrnf9FXQAV/l6hpyX4WM6Rw0aj+AK+q5GCHp+JZTitU3JqG
+	/RAvAr5s5y8C/rIkxJXRZVRPhiWDMpcM9ogEIPkN+vO/FbFPPc6M+Ohs1CYltWbB
+	mctAjHukO0GonGhKLizbR/G2/4YDgOt3HnyseZXKIh1txacMTH9gm85YpJRaos7J
+	Rm/3L2wqRfhmgzPGUqXOJqXSR/KgSt/oTdrOTl7TWWmfSzSg/dQdtoR8tnpzNqV8
+	tqTBnLwXw/JkOrlkw/80MV6esFVbspmMDKtSmIe7iMplveZ86aZsi/i/W7ZpuaMl
+	Aau3vROht/68CQa+wMbFUQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797603164; x=
+	1797606764; bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=; b=w
+	EmNM66jJqYYuqGIKJneisVVyJ7e2X3pkD4IRmE3CjnawZ4M0bTRiHAgodJCSgtqu
+	E4LxSQlO9qF0XOVS7FaDnAwpwmwJfa001nGMuxJLG0GY7di7nGMMp6EklZizMPT5
+	ryE3+ivw838I3muSsoJwsaLH3rOeulG5HsiVlBjdPgsPBjYLZ8T31QZzs89D28p9
+	1c4l30cxVPpNzFP8mMaLg7QGdnc4Az/griO0H/Zze4hq66WZFXrQ1GCTHAv/PsuE
+	vviWXUG75vT6ac8tFGKy216s012XgxbfbtIUqvghugcIg2fjLDStSaCNSq6RpIL3
+	ixTTLZRYHQ4qA7Arb5sgA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797603164; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:HthmGFNszQn446No4dnSeEDii7v080S3a20DnU+1PIdRsEa
+	Mc1Tv3ThvV2yXqfX+1eBX6Aw/TPB2kpCJD6kwxeKdL3174AV0DidbjhtJZRj3e1+
+	botGoor/cifpAt/+y0Rnik5JW273WBN2cgrpBAdWZ56rgp5vnC0RSD9ow/sae7ZR
+	8vUP6SBOnkXbe1PvljiIKBgo3GX2f3rtg0lcoZ8aFIW8zLlYHBNV49jYNDCMhAe3
+	Eoesqiv775Ka3zoTba1OEhwwHPMo1JE51ivvWBQoYNSyuEOCLvKM4yJsgcVmeLXb
+	ImngFiq5jeCgWUeCO8SBeAQ1nW9Zs45C7qALf9A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:m7PdB7jng39HuiePaEVZGsc8wanNWEfFJH0NGSx3q3A=:oSPsnWkK1dgdBxBCc4kR0VBhb49HCB7Xjus0Wv+ETXI=;
+X-ME-Sender: <xms:WT8layKsodkNxHTWM_mVkbnaja0oopKUC7jndj1qIPk2Tx_ywl2m9g>
+    <xme:WT8la0-qY_FEcKnCMwvqj7Wl7jplBtTLyUHaocvwKVfT_CyMUAV7exs1BLF0RIb6A
+    wxuYbQn5Cd3OZfDwrnGRCRngs5coKV97kTich92HYgSlaP9jRRkRQ>
+X-ME-Proxy-Cause: dmFkZTFqeJ4M8Wtt5UqitYuWxarOnPIOP/CKqROudIaOBjggmBgjxf9lDyDI5BZn9+0A+/
+    5Dkja+8Peq9bBAaoJT4/pv9XFKC78LmTHveRchGRHyv+KYqML46xF1tpf3mX27W92F32+S
+    7f/vJ4mdsErtu9aEnyoNbLQPjvkHFaKlzClJHB0nnlq/Ihf96D6shGLxJ7B3Ktjo8SzUIm
+    0yOXg/HjMPmthlIldwIMaR5+lrt7HT+qxJLSXpxC9VICPYG19WgXlKszv3fiNLUEyAp8YJ
+    t/C6DJ2qFOEJoD1kk+hY3AE1cXMFK/iY98f/NiMJ0ihc06bKmPpxcySifg8LlW2QeQZZHC
+    2zNQl61dhhQWxpYIXc9cqd5htEj2E+74JVLunnrdNH0lvTlV+Ae5viKIdT/CYroL4BzdMG
+    J7ieGChDtHzZcAJejff1mJn9TVtQ6CG0Zy3gmdVrj64BAopRlmjigrxqOPekoL4ewhAXCb
+    OSGZgL9O2S79ZCwjV8vzSkYm8Oi97/K1feeT72IsgX8AgUWeFuSDhisvfphB6oI5+96eNa
+    n4ydF938o/x4iYtVyKvhcBCjo4wdiq8ezin8fBnBxfJJ1kSMkqNFV2rEOhrE5DhC7mi+Nk
+    aQyMmlOjwAjXCzsrCouu1Zd+sO853GBcz1iW6YbWuB2v5LmxmkPqosHysApw
+X-ME-Proxy: <xmx:Wz8la1xXi_98dxUfbQZfuGKCvuF9CZDDpIVBCFXKmdoP0RNyFKW5zQ>
+    <xmx:Wz8la1ZrXJLRMj2cYvPfxvki3IXWZqkg_nCZ0Qu3-zQE5SgNd9PCNQ>
+    <xmx:Wz8la2wMRmipnKmxA1I8rkBXOwCsYAORuU5PLBmeCgaMNZIlzWspTw>
+    <xmx:Wz8la-HxUh12XLnclK5e74nXq2-NVFNNZQlSyCJsfKBW7QdIoLM4VA>
+    <xmx:XD8layOvFHX1xgPkzyaOJZ82f4g8fSR1yLzyzfFgvwEMuzy64M5va35n>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3C4C7F8009C; Fri, 18 Dec 2026 09:12:41 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,359 +115,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AgHKF-0oevH3
+Date: Fri, 18 Dec 2026 15:11:54 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ "Biju Das" <biju.das.jz@bp.renesas.com>
+Message-Id: <30cb4b08-7678-4902-b32e-745862cd5967@app.fastmail.com>
+In-Reply-To: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
+References: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
+Subject: Re: [PATCH v2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-ROG ally devices allows configuring the response curve of both joysticks,
-therefore add the ability of userspace to modify the response curve by
-exposing relevant sysfs attributes.
+On Fri, Dec 18, 2026, at 14:42, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Document the serial communication interface (RSCI) found on the Renesas
+> RZ/T2N (R9A07G076) SoC.
+>
+> The RSCI IP on RZ/T2N is identical to that on the RZ/T2H (R9A09G077) and
+> RZ/N2H (R9A09G087) SoCs. The only difference is that the PCLKSCIn clock
+> source mux has an external clock input. Hence use the RZ/T2H compatible
+> (renesas,r9a09g077-rsci) as a fallback.
+>
+> While at it, drop the redundant "# RZ/T2H" comment on the fallback
+> compatible.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
-Co-developed-by: Luke Jones <luke@ljones.dev>
-Signed-off-by: Luke Jones <luke@ljones.dev>
----
- drivers/hid/hid-asus.c | 280 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 280 insertions(+)
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index d695b3a87299..f85badd0be53 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -24,6 +24,7 @@
- #include <linux/cleanup.h>
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
-+#include <linux/ctype.h>
- #include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/hid.h>
-@@ -962,6 +963,18 @@ static int ally_get_endpoint_address(struct hid_device *hdev)
- 	return ep->desc.bEndpointAddress;
- }
- 
-+struct ally_joystick_resp_curve_param {
-+	u8 move;
-+	u8 resp;
-+} __packed;
-+
-+struct ally_joystick_resp_curve {
-+	struct ally_joystick_resp_curve_param entry_1;
-+	struct ally_joystick_resp_curve_param entry_2;
-+	struct ally_joystick_resp_curve_param entry_3;
-+	struct ally_joystick_resp_curve_param entry_4;
-+} __packed;
-+
- /*
-  * Settings that must survive the controller powering off and coming back.
-  * No device or input pointers live here: every transfer uses the interface
-@@ -1013,6 +1026,9 @@ static struct ally_prefs {
- 
- 	u8 left_anti_deadzone;
- 	u8 right_anti_deadzone;
-+
-+	struct ally_joystick_resp_curve left_curve;
-+	struct ally_joystick_resp_curve right_curve;
- } ally_prefs = {
- 	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
- };
-@@ -1697,6 +1713,248 @@ static struct device_attribute dev_attr_right_joystick_anti_deadzone =
- static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
- 	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
- 
-+enum ally_joystick_side {
-+	JOYSTICK_LEFT = 0,
-+	JOYSTICK_RIGHT,
-+};
-+
-+/**
-+ * ally_set_joystick_resp_curve() - Set a joystick response curve
-+ * @hdev: HID device the command packet is sent on
-+ * @side: joystick to program, %JOYSTICK_LEFT or %JOYSTICK_RIGHT
-+ * @curve: response curve to apply
-+ *
-+ * Context: Caller holds ally_prefs.lock.
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int ally_set_joystick_resp_curve(struct hid_device *hdev,
-+					enum ally_joystick_side side,
-+					struct ally_joystick_resp_curve *curve)
-+{
-+	const u8 payload[] = {
-+		side,
-+		curve->entry_1.move, curve->entry_1.resp,
-+		curve->entry_2.move, curve->entry_2.resp,
-+		curve->entry_3.move, curve->entry_3.resp,
-+		curve->entry_4.move, curve->entry_4.resp
-+	};
-+	size_t buf_len;
-+	int ret;
-+
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_RESP_CURVE, payload,
-+						sizeof(payload), &buf_len);
-+
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
-+
-+	/*
-+	 * Previous function returns the number of bytes sent, or a negative error code.
-+	 * From this function I only need either success or the failure.
-+	 */
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static bool ally_resp_curve_is_valid(const struct ally_joystick_resp_curve *curve)
-+{
-+	return curve->entry_1.move < curve->entry_2.move &&
-+		curve->entry_2.move < curve->entry_3.move &&
-+		curve->entry_3.move < curve->entry_4.move;
-+}
-+
-+/* Linear curve. */
-+static const struct ally_joystick_resp_curve ally_linear_curve = {
-+	.entry_1 = { .move = 0,   .resp = 0 },
-+	.entry_2 = { .move = 33,  .resp = 33 },
-+	.entry_3 = { .move = 66,  .resp = 66 },
-+	.entry_4 = { .move = 100, .resp = 100 },
-+};
-+
-+static void ally_curve_defaults(void)
-+{
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (ally_prefs.initialized)
-+		return;
-+
-+	ally_prefs.left_curve = ally_linear_curve;
-+	ally_prefs.right_curve = ally_linear_curve;
-+}
-+
-+/* Indexed by enum ally_joystick_side */
-+static struct ally_joystick_resp_curve * const ally_resp_curves[] = {
-+	[JOYSTICK_LEFT]  = &ally_prefs.left_curve,
-+	[JOYSTICK_RIGHT] = &ally_prefs.right_curve,
-+};
-+
-+static ssize_t response_curve_show(enum ally_joystick_side side, char *buf)
-+{
-+	const struct ally_joystick_resp_curve *curve = ally_resp_curves[side];
-+
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (!ally_prefs.resp_curve_support)
-+		return -EOPNOTSUPP;
-+
-+	return sysfs_emit(buf, "%u %u %u %u %u %u %u %u\n",
-+				curve->entry_1.move, curve->entry_1.resp,
-+				curve->entry_2.move, curve->entry_2.resp,
-+				curve->entry_3.move, curve->entry_3.resp,
-+				curve->entry_4.move, curve->entry_4.resp);
-+}
-+
-+/**
-+ * ally_parse_u8_token() - Parse one decimal u8 from a sysfs write
-+ * @buf: write buffer
-+ * @count: number of bytes in @buf
-+ * @pos: offset in @buf to start scanning at; on success it is advanced to
-+ *       the first byte after the token
-+ * @val: where the parsed value is stored; only written on success
-+ *
-+ * Skips leading whitespace, then parses an optional '+' followed by one or
-+ * more decimal digits. The token, sign included, may be at most 15 characters
-+ * long and its value must fit in a u8. The token must be followed by
-+ * whitespace or by the end of the buffer: "0+0" is one malformed token,
-+ * not two valid ones.
-+ *
-+ * The scan is bounded by @count, not by a terminating NUL, so an embedded NUL
-+ * is a byte in the write, not the end of the buffer.
-+ *
-+ * Return: 0 on success, -%EINVAL if there is no number at @pos, the token is
-+ * too long, not properly terminated, or the value does not fit in a u8.
-+ * On failure @pos is left at an unspecified offset.
-+ */
-+static int ally_parse_u8_token(const char *buf, size_t count, size_t *pos, u8 *val)
-+{
-+	char token[16];
-+	size_t n = 0;
-+
-+	while (*pos < count && isspace((unsigned char)buf[*pos]))
-+		(*pos)++;
-+
-+	if (*pos < count && buf[*pos] == '+')
-+		token[n++] = buf[(*pos)++];
-+
-+	if (*pos >= count || !isdigit((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	while (*pos < count && isdigit((unsigned char)buf[*pos])) {
-+		if (n >= sizeof(token) - 1)
-+			return -EINVAL;
-+		token[n++] = buf[(*pos)++];
-+	}
-+
-+	/* Enforce whitespace separation between tokens. */
-+	if (*pos < count && !isspace((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	token[n] = '\0';
-+
-+	return kstrtou8(token, 10, val) ? -EINVAL : 0;
-+}
-+
-+static ssize_t response_curve_store(struct device *dev,
-+				    enum ally_joystick_side side,
-+					const char *group, const char *buf,
-+					size_t count)
-+{
-+	struct hid_device *hdev = to_hid_device(dev);
-+	struct ally_joystick_resp_curve curve;
-+	size_t pos = 0;
-+	int ret, i;
-+	u8 v[8];
-+
-+	/*
-+	 * Parse and validate the whole curve before taking the lock: a
-+	 * write is all-or-nothing and a rejected one must leave the
-+	 * recorded curve untouched.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(v); i++) {
-+		ret = ally_parse_u8_token(buf, count, &pos, &v[i]);
-+		if (ret || v[i] > 100)
-+			return -EINVAL;
-+	}
-+
-+	for (; pos < count; pos++)
-+		if (!isspace((unsigned char)buf[pos]))
-+			return -EINVAL;
-+
-+	curve = (struct ally_joystick_resp_curve) {
-+		.entry_1 = { .move = v[0], .resp = v[1] },
-+		.entry_2 = { .move = v[2], .resp = v[3] },
-+		.entry_3 = { .move = v[4], .resp = v[5] },
-+		.entry_4 = { .move = v[6], .resp = v[7] },
-+	};
-+
-+	if (!ally_resp_curve_is_valid(&curve))
-+		return -EINVAL;
-+
-+	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-+	if (ret < 0)
-+		return ret;
-+
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.resp_curve_support) {
-+			ret = -EOPNOTSUPP;
-+		} else {
-+			ret = ally_set_joystick_resp_curve(hdev, side, &curve);
-+			if (ret < 0)
-+				hid_err(hdev, "Failed to set joystick response curve: %d\n",
-+					ret);
-+			else
-+				*ally_resp_curves[side] = curve;
-+		}
-+	}
-+
-+	hid_hw_power(hdev, PM_HINT_NORMAL);
-+
-+	if (ret < 0)
-+		return ret;
-+
-+	sysfs_notify(&dev->kobj, group, "response_curve");
-+
-+	return count;
-+}
-+
-+/* Generates <side>_response_curve_{show,store}. */
-+#define ALLY_RESP_CURVE_FUNCS(side, SIDE)						\
-+static ssize_t side##_response_curve_show(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						char *buf)					\
-+{											\
-+	return response_curve_show(JOYSTICK_##SIDE, buf);				\
-+}											\
-+											\
-+static ssize_t side##_response_curve_store(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						const char *buf, size_t count)		\
-+{											\
-+	return response_curve_store(dev, JOYSTICK_##SIDE,				\
-+					#side "_joystick_axis", buf, count);		\
-+}
-+
-+ALLY_RESP_CURVE_FUNCS(left, LEFT)
-+ALLY_RESP_CURVE_FUNCS(right, RIGHT)
-+
-+static ssize_t response_curve_index_show(struct device *dev,
-+					 struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf,
-+			  "move_1 resp_1 move_2 resp_2 move_3 resp_3 move_4 resp_4\n");
-+}
-+
-+static struct device_attribute dev_attr_left_response_curve =
-+	__ATTR(response_curve, 0644, left_response_curve_show,
-+	       left_response_curve_store);
-+static struct device_attribute dev_attr_right_response_curve =
-+	__ATTR(response_curve, 0644, right_response_curve_show,
-+	       right_response_curve_store);
-+static struct device_attribute dev_attr_left_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
-+static struct device_attribute dev_attr_right_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
-+
- static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_inner_threshold.attr,
- 	&dev_attr_left_joystick_outer_threshold.attr,
-@@ -1704,6 +1962,8 @@ static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_outer_threshold_range.attr,
- 	&dev_attr_left_joystick_anti_deadzone.attr,
- 	&dev_attr_left_joystick_anti_deadzone_range.attr,
-+	&dev_attr_left_response_curve.attr,
-+	&dev_attr_left_response_curve_index.attr,
- 	NULL
- };
- 
-@@ -1714,6 +1974,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
- 	&dev_attr_right_joystick_outer_threshold_range.attr,
- 	&dev_attr_right_joystick_anti_deadzone.attr,
- 	&dev_attr_right_joystick_anti_deadzone_range.attr,
-+	&dev_attr_right_response_curve.attr,
-+	&dev_attr_right_response_curve_index.attr,
- 	NULL
- };
- 
-@@ -1873,6 +2135,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 	ally_vibration_defaults();
- 	ally_joystick_defaults();
- 	ally_trigger_defaults();
-+	ally_curve_defaults();
- 
- 	scoped_guard(mutex, &ally_prefs.lock) {
- 		if (!ally_prefs.initialized) {
-@@ -2199,6 +2462,23 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			if (ret < 0)
- 				hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
- 		}
-+
-+		/*
-+		 * The MCU does not keep the response curve across a reset.
-+		 * A sysfs write validates the curve before it is recorded, so the
-+		 * cache always holds one the controller accepted.
-+		 */
-+		if (ally_prefs.initialized && ally_prefs.resp_curve_support) {
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_LEFT,
-+							   &ally_prefs.left_curve);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore left response curve: %d\n", ret);
-+
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_RIGHT,
-+							   &ally_prefs.right_curve);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
-+		}
- 	}
- 
- 	hid_hw_power(hdev, PM_HINT_NORMAL);
--- 
-2.47.3
+Gr{oetje,eeting}s,
 
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
