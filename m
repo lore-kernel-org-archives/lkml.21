@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609710;
-	b=vV7AC85+rc30ftX5mUiR5KjGAGJFr0n07LS5iXyooAAU6RcX1fYkw2IbSbpOQsdIEDBd
-	 1Ps7NrzekubrBH+SiQkp8vObuETpiNYIEEz/tb8iEz/UXPRUdlZ5EZhv9TEybXIGkegFh
-	 43KCrF7J/DjSA1I1G/TW5q47FeUybVVnRGEJ0TsMDAhDC6IKrHr4+0SAIW7YYDtursHgb
-	 3+0fBlPmyikO9o2fHbGObyArIJWibXlSNS/Dy3EcO7mpfCAgi/v0k6r8VJ5hKmr9L8HzW
-	 q9/QwZE9s53+aa1deXssxgZlZB5SIAD1b1NqD/+/QeydVQmIiWZSoKaI5UKVuoTPy+w==
+	t=1797609766;
+	b=EQzgirARC/67Ax6D4lxRfF1m8Lx53jh6pmAk09S8aqSD2x5o4IOn29p20geMzQHOuRrm
+	 /jwPW4Trt4iDZLBZDEEbzGPaiF1K2SFjgOnwjV2kZWVEkGjESYXb6L03dxz3w/NRoA4V1
+	 f86FnEycBZ/wjawo06u5BaaFcuZqoBuRyFazQPlLK1M5u/UM6d74x59UaUjfvPFoGue9h
+	 Z64a2e6zqCvFBMpAk+6BdtJEuHyUanG2YiYTuajl/TCov7Tbk6PXhlrAb+7BwLvqxqemH
+	 1Ejfew4Ty2EtLJg5haClXSe5L2oV6pFC7zAILHLZ3jRAhilQQT7ijdzv6Ald1SG/JtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609710;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=B/0HN7RKKtvn98K3m/dbQuZ303rTK1ACWO+sx/Si5Pw=;
-	b=DLk1SWeIQPSQwyRxJybRFPU2lu5gtjaaK6Hdxmf1Fqrgd/bX0PFJu3QwPiICpu4bQJUf
-	 XnCDCV6r7ffMLiWo1B1JFXahD/TnrFcdcHnPKBViVXzpsKW2BC3E4+SpPfqFnARgsL80t
-	 mv9vK3bMOQV8ORC2zUqHHMqz7IUGtZwhB3BeHJ1hXpSI9TxFJrqH+RSvCUmicPCT9snuA
-	 vUgsG+bSNNzBxM9udz0tQLziO7UADhnkHa8nFSFZQ10EGzHvzMOeROrgVoPxrc7fEqb91
-	 HKCfuInlFXnpFzUI3bXlIsgxTqfZJrVKgNg3x7VY+ovpUNJS50E8xbb4ksnmjB1DgPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609766;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
+	b=iJWBbtAniFmO5SoNUgqiqDgbTtCVIwEw4vlw9ywrJx+23zodKdPpOJPlBjrlIlvL4PKs
+	 MZTCvaYx6uTJ5CMeXh5o1ZENnzDTzh02ZF1nfZOtz7YuFvEH73I0KAKXh0+zohy5EBcVQ
+	 9yE8IbRvf1h0BgLi3clTx7IyqTf1YFznZpWT4Hh/YQHK2mToup58um2PoFLAeejPHccGV
+	 ATTj6MTyvYr99AYKjkHDU2Wu9F7P0rpqdB5XCOtyDazKy0TfFJmFg5LNxQW989SvN6eBr
+	 KBRtYDPjJRX28317s039Q1fKffna3IDrUvft5Semrvgv05+yLbf5wqErORY4MYTVuug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9g3wBtV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D7D606A32D;
-	Fri, 18 Dec 2026 16:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E745F606A68E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9g3wBtV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 635091F000DB;
-	Fri, 18 Dec 2026 16:01:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYiqEhuj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FE11F000DD
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609710;
-	bh=B/0HN7RKKtvn98K3m/dbQuZ303rTK1ACWO+sx/Si5Pw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E9g3wBtVYC0Qann6nzKlsJt/hJqtz5b9c0fuGoZ1d7fOklnoAuOB1zE0Fd6g2UUEK
-	 S/Q5c8UI6JlLYQMwCO+qdWnYSp3o/0Nx71Slx+dY0+yFOnW/enCIGAgSVXmZrUPvvT
-	 yaLVrYxv/AnA20ax5yu8yZ4qn3BccxzLnE2y1xTAAy/nlHz15rt9oYOH4o3FnuR4Tn
-	 +eLAs7i1RihG2MpZHQ2DCEgNh7Rxj6+z7RT4IecY9q7o2XLiZJS+IBUBJku5E+2n48
-	 cNJss6tAKFvzQhpp3GP4yYV4AsspACpra3FXgRVse93mrr7rO6aS1iolHrHn4oAp1Y
-	 u2H2gra1zqvDA==
-Message-ID: <sashiko-outbox-278130@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 05/17] sched/deadline: Do not refill a task whose
- timer was armed again
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
-In-Reply-To: <ba3172bdd5f8cedbe0dfa9a674bb650b1db5972f.1797608828.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
- <ba3172bdd5f8cedbe0dfa9a674bb650b1db5972f.1797608828.git.mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797609765;
+	bh=TcfwScESjT+frH6edyx6dfDF5qdVnjaM5UXItpVlaVY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BYiqEhujqBiKPKCe3Y8nuLPMcoE+sAbxx2nTZcgNWx5VotB7+9Gw0KGvZV11aYRaD
+	 x7uK8lAJUynyNSBRgubpwUmkYePaniAnPdOhnHCzin4Jzca8hURUBbcYcyeq99/A+V
+	 DNyHy6bLPiGGQpsaw+BtStCP/FR1M4JcsLQMkQGCfXsgUbwKyakVajIvSVpfWgQvhN
+	 VC6qx63JBlr6DxHR4LpepiGisBBOxhleFuHBjhtEUZajh0lcTEhg+hZLI9BQge6n40
+	 9QXHX76z7ey3OkyT0JsKz7qmfwSTWl5SsMXp1m9fG+iSFK+96aWdHlwkmsE0bPn4c2
+	 V7WsFTm+3yfDg==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39d5028deso1469013e87.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:02:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHZ9jATGVPvzoQfWRdUzf9Y/Yuhh1BMl92aWYf8sfqhdChl7p3ytPzlVZzmBWHHZjPLEQEGgyo9GXQPaSs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAccDtZzB69SJqQ4aNE7csPxbILWuA4WFUM6HXJ2VkxebiwkBe
+	e+y3CvOxPaV1SQqZpZK88630Hr2lg5bIm0XUCcmTIPZ2aRBLRVJO6eO1X+CvNoX2hHB0mwgPc6X
+	AeQvgt/UMxYpZC5olTj2oeBvXgyow6f4izQD0eySD
+X-Received: by 2002:a05:6512:a8e:b0:5c5:6811:a1f6 with SMTP id
+ 2adb3069b0e04-5c56811a6b6mr1008015e87.65.1797609763804; Fri, 18 Dec 2026
+ 08:02:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,81 +59,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:01:48 +0000
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io> <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
+In-Reply-To: <20261218-b4-ofd-seals-v3-2-93593b025d9b@bacik.io>
+From: Andy Lutomirski <luto@kernel.org>
+Date: Fri, 18 Dec 2026 08:02:31 -0800
+X-Gmail-Original-Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+X-Gm-Features: Aa3M54rW2m-GM60baJ9ZjOCP6U_UbPelvRgKeDzdq1zcK1RnGaJ7DuEECk-WvU4
+Message-ID: <CALCETrWv6Pt4EODJnO8PRSwidDxEMKshE03svYTd0J-_CftRrA@mail.gmail.com>
+Subject: Re: [PATCH RFC v3 02/15] fs: add F_OFD_ADD_SEALS and F_OFD_GET_SEALS
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, 
+	Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>, 
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sched/deadline: start_dl_timer() skips reprogramming stale
-  queued dl_timer
---
+On Fri, Dec 18, 2026 at 7:13=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote:
+>
+> A task that passes a file to another one can't say what it's for.  The
+> other task can open the file again with a different mode, change its
+> flags, do any ioctl, change the inode or connect a socket to something
+> else.
+>
+> Add seals for this.  They're in struct file, so they apply to everybody
+> who has the file, and nothing removes them.  fcntl(fd, F_OFD_ADD_SEALS,
+> seals) adds seals to an open file, and F_OFD_GET_SEALS returns them.
+>
+> The next patch lets openat2() open a file that has its seals from the
+> start.  That's the better way, because nobody else can be using the file
+> yet.  But some files have to be set up before you can seal them.  You hav=
+e
+> to bind a listening socket, and do TUNSETIFF on /dev/net/tun, and the
+> seals forbid both.  After that it's too late for openat2(), because you
+> can't open a socket again, and if you open /dev/net/tun again you get a
+> different one.
 
-commit 91139f02489f4a6156e0ee78d9a096dbad768c06
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+I like this a lot better.
 
-sched/deadline: Do not refill a task whose timer was armed again
+>
+> So fcntl() is only for those: sockets, character devices, and anonymous
+> files like an eventfd, which you can't open at all.  For all others it
+> fails with EOPNOTSUPP.
 
-This commit returns early from dl_task_timer() if the timer is queued
-again when the handler acquires task_rq_lock(), and updates the comment
-in enqueue_task_dl() accordingly.
+Why are chardevs on this list?
 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 17256b5c431a6..7a9deb9a755d5 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -1346,6 +1346,14 @@ static enum hrtimer_restart dl_task_timer(struct h=
-rtimer *timer)
->  	p =3D dl_task_of(dl_se);
->  	rq =3D task_rq_lock(p, &rf);
-> =20
-> +	/*
-> +	 * The timer was armed again while this handler waited for the rq
-> +	 * lock: the task ran and was throttled again. A refill now would come
-> +	 * before its next period. Leave the task to the new expiry.
-> +	 */
-> +	if (hrtimer_is_queued(timer))
-> +		goto unlock;
+>
+> Only the program that opened the file can add seals, or somebody who has
+> CAP_SYS_ADMIN in the user namespace that it was opened in.  Otherwise a
+> task could use them against the one that it got the file from.  And once
+> the program has dropped privileges it can't anymore, because a child that
+> still has them could be using the same file.  That's if it has another
+> euid or egid, or fewer capabilities than when it opened the file, much
+> like commit_creds() decides if a process stays dumpable.
 
-[Severity: Medium]
-Can a task still be replenished before its next period if it goes through
-two PI-boost and throttle cycles while dl_task_timer() waits for the rq
-lock?
+I still find this to be rather strange set of rules.
 
-hrtimer_try_to_cancel() refuses to dequeue a queued timer whenever
-hrtimer_callback_running(timer) is true, and start_dl_timer() skips
-hrtimer_start() when hrtimer_is_queued(timer) is already set:
+How close to something fully workable can we achieve by instead
+requiring FILE_REF_ONEREF?  That excludes io_uring using the file, and
+it excludes a task that does not share the file table using the file,
+but it does not exclude:
 
-CPU0                                    CPU1
-__run_hrtimer() [T1]
-  dl_task_timer()
-    task_rq_lock() [waits]
-                                        enqueue_task_dl() [boost #1]
-                                          cancel_replenish_timer() -> -1
-                                          dl_throttled =3D 0
-                                        ... throttled for T2 ...
-                                        start_dl_timer(T2)
-                                          hrtimer_start(T2)
-                                        enqueue_task_dl() [boost #2]
-                                          cancel_replenish_timer() -> -1
-                                            (T2 stays queued)
-                                          dl_throttled =3D 0
-                                        ... throttled for T3 ...
-                                        start_dl_timer(T3)
-                                          hrtimer_is_queued() =3D=3D true
-                                          (skips reprogram) <-- stale T2
-    task_rq_lock() [acquired]
-    hrtimer_is_queued() -> unlock
-...
-__run_hrtimer() [T2 < T3]
-  dl_task_timer()
-    replenishes p early                 <-- exceeds bandwidth
+- another task sharing the file table getting file after we check
+- another task using pidfd_getfd
 
-Skipping the refill in the first callback leaves the uncancelled T2 expiry
-armed, so the task wakes up before T3 and exceeds its reserved bandwidth.
+But maybe those two don't matter -- conceptually, they approximately
+either observe the file seals before the operation or after, and in
+the latter case they could just as easily have observed an entirely
+new OFD.
 
-Reprogramming the timer in start_dl_timer() even when hrtimer_is_queued()
-is true, while taking get_task_struct() only when it is not queued, would
-keep the expiry aligned with the latest period.
+So I propose one of these three alternatives:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
-t.mathieu.desnoyers@efficios.com?part=3D5
+1. Instead of the capability / cred check, require that there be only
+one reference to the file.
+
+2. Instead of sealing in place, remove the file from the file table,
+then confirm that there is only one reference, then seal it, then add
+it back (and return the new fd, since it might change).
+
+3. Reword the file ref mechanism to allow genuinely acquiring
+exclusive access.  Probably not worth the complication.
+
+--Andy
