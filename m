@@ -1,87 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559116;
-	b=zZ791Pc/oNwssrRksOBiEOzavCPiBBW9Qz8GfQUNl4AJQMRWVLSLvER7BnVnij1bf5RP
-	 70xyQAWUMxOYApVtmGNDz7mXN1cvOkyKa6jZuxmg6+uS8ep4Hk6A+lwihEL5q440PXhHc
-	 2d9b6TY88Ik5gcKQXzMI/BBpL3iF7+FAkX6zcSrYnhWCBiEm7gB02SRVgG9T20A1Y+GhD
-	 /vJDy9Ic10Fvb4akFjGU9hMhC2O8Vr3f79bFQum8aDBvwtin+f6BIQ360wKJIs27YZLSn
-	 vdZiibiM/F7QRITa6zAKvfCoD2V++qqGrJu5+9CT2HEn6mqH1M0nANhMM9Za5rQOeJw==
+	t=1797559158;
+	b=To8gsD2RXDeLmvuh4N4vNYEDI+k6iGXGM8Dl4bUU1IRSNgcwulYBAMypyHmRNPg9M3CU
+	 tZtUoOckDOW5bOvj0ZykEhsW5MM5EWC0tnDBv5kXBhQ809eT6rHFnjmriWAsTLHpUxdY+
+	 IUifixrxUBLDt8bnI6bBQ7L9MIzlxFHJqoGT69CVj5lDAqoO+EREYtry5hUPG611fG6iy
+	 9piR10ihXiK8cedcOhYbafhahdqKG4btlWkGAMmNCETu0gX0R/8NHFok75TKAvzep88R5
+	 Rz8JrY9x36nKEzJPrTz+LStwosZgMz6qycTl9ymh43/FnSgv5U8dSUMAH4w9s9hKx9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559116;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8Gjsy+Qx3xqEptBskqdb+VZChvDk2wtQ1AInrmXv/6w=;
-	b=XM/cPQew25Nu39B6yX7T/Ba2WPPcKF0MaMGTOfKZyOaYTx6rzWfqKmICFjKbRed1geUn
-	 5/irMwVG3ic9SgXR2vNrl3B+atbyx0N0m5iGwlLz6u/fmEPe0PTYeaa9dbC1Xy7ye1tgC
-	 eeJvG9svXf4ET1rQnsEEyllySp1sRQ3qcSUGWWAU8MkW/LHP9DuJ7rA+xvrMwPZzwoXkE
-	 fUyr/eVzCnwuDJmkUCGKA+1px4Gx5E8it3p/3Dt5+iYqAF9j/kS6k9uahI7/Dl3Pr7LDV
-	 Pk5OddE9zdmIYGHGRU9SBZkxWTatSmg+v+goz1p3yrHg47beRSKrJ76plcDYkx6q1Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559158;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pbwLNCIGbI+0EyG06VQgm2g1FxMVSjK/6Z/REXzSejM=;
+	b=QH4IzKoBU3eYh6LELD5tfMCHDbzDk5fTVo1HzpxuxpN0TO9WBP5q/EZUTwezL2nOER5r
+	 Jvs3r+Vll9bt0KvNoxqxvNU5uUFGBW8J7wSLNgzm/bnB+UQ5f4//lYmP4f8Z3Y8mJwK1H
+	 FrftdoihMuUwvMT0/IsivAufub8dyP3yGC+pLcBrWk1NG0UPmhJOnasArXuA2WviXRUX9
+	 bA1iSEEJeV8LLQalZkPg3n/k+WAEpbF50b/kU5nTAEbdmL15RXLy5UEFLXDXyDCcS9rqK
+	 k92IjAYgDOzkZq3+xsEqBXg+VUCCDRai6p66oTNSYPBLfsQKrdUK960DBT3uwOAQGxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClojJVOM;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=b8TdKtf3;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47565606A6AF;
-	Fri, 18 Dec 2026 01:58:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47565606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524FF606A6A6;
+	Fri, 18 Dec 2026 01:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524FF606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ClojJVOM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797559116; x=1829095116;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8Gjsy+Qx3xqEptBskqdb+VZChvDk2wtQ1AInrmXv/6w=;
-  b=ClojJVOM9EPHmGRtrnaWepQDaR86xAwzZ+SWGCO93UYaXb8HG8qnhZug
-   3lrP4tGE1ecepOONRzpiMObqV9bKx27VAwQ7jbHrzNnG0HgH8kUE4msa9
-   GYMyDE6y46mc06ukwx8KUPZaMfsiBZxibuE1wDwVczBIQKbokfERSWi8n
-   4tBPAd+sLsJO8sfvLzbHIDwT3dqgeN7bD6fIHdsj7cVYTpELQPu0afIG/
-   Kj+b8PSfYXJWFJResrNiU7V4RmCCUJaOVZRROJZ6866l3a7Ys9txMLydM
-   1SEFuSDCHRbCIkoop9TyurW0BSJ28Uy86quvjcBQy629x1E+dVmWfoho3
-   w==;
-X-CSE-ConnectionGUID: Cvpp1B4SRhm6cBV5T8T5BA==
-X-CSE-MsgGUID: 8DT+ZSb0RfyPjv1EBfx7WQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6723778"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6723778"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:58:36 -0800
-X-CSE-ConnectionGUID: ERQRYKG+SuWp2TZFQjurcg==
-X-CSE-MsgGUID: oRiA+JE/SIuRer4fRd5lzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17768168"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:58:32 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: Jay Vosburgh <jv@jvosburgh.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jamie Iles <jamie.iles@oss.qualcomm.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Simon Horman <horms@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	baoli.zhang@linux.intel.com
-Subject: [PATCH net v4 2/2] bonding: cancel the slave notify work before putting the slave
-Date: Fri, 18 Dec 2026 09:58:17 +0800
-Message-ID: <20261218015817.2859365-3-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
-References: <20261218015817.2859365-1-baoli.zhang@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=b8TdKtf3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797559261;
+	bh=pbwLNCIGbI+0EyG06VQgm2g1FxMVSjK/6Z/REXzSejM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b8TdKtf3JEmqz1HKBw6KYRIbtA+KDhWhJBxCHVql2bpF1rDOtGdCVDTcW8W23xKa3
+	 TCDVCKu4X9hirGXIajnmiKhsCBLrFnj84MPvpNW6KvdleaXulWpncFB3TeT689BRM7
+	 DC0ek6Et++++Z4mgXe090C6ybaW24ca2MG3gydJEfON6KWKMAbSDTI1ajuQZRoNc5S
+	 xqJMgRvPIlk++efj88kN90t+HlftEwBtjFxUecWb77bjvgT/RRZJKpQxrHIwY45uqk
+	 yrpV5BoE9KbHEh2hjyFXxFbodEDjGACGM3bd1rdyxm8fVC59kWKpXCDxoRXNGnrrHs
+	 1IvPVLlCwrwIA==
+Date: Fri, 18 Dec 2026 09:58:56 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: Liviu Dudau <liviu.dudau@arm.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v5 2/5] drm/panthor: Support disabling system cache
+ allocation
+Message-ID: <aySTYGgImnzAaf9b@cix>
+References: <20261216123226.1848422-1-cunyuan.liu@cixtech.com>
+ <20261216123226.1848422-3-cunyuan.liu@cixtech.com>
+ <ayLb-696Afqcw-Aw@e142607>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,51 +69,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayLb-696Afqcw-Aw@e142607>
 
-Commit b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before
-freeing struct slave") moved the cancel of slave->notify_work into
-slave_kobj_release(). With CONFIG_DEBUG_KOBJECT_RELEASE that release is
-delayed, and by the time it runs the bond may have destroyed bond->wq.
+Hi Liviu,
 
-__bond_release_one() queues the notify work while holding RTNL, so the
-work fails rtnl_trylock() and re-arms itself with a one jiffy delay.
-destroy_workqueue() in bond_destructor() does not wait for a delayed
-work whose timer is still pending, so the timer can fire later and try
-to queue the work on the destroyed workqueue, which triggers the
-"cannot queue" warning in __queue_work().
+On 2026-12-16 18:44:11 +0000, Liviu Dudau wrote:
+> 
+> With these changes:
+> 
+> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+>
 
-bond_enslave() has the same problem on its error path.
+Thanks for the review.
+I will address these comments and pick up your Reviewed-by tags in v6.
 
-Cancel the work before putting the slave in both places. The work only
-trylocks RTNL, so cancelling it synchronously under RTNL is fine.
-
-Fixes: b9ad3e9f5a7a ("bonding: wait for sysfs kobject destruction before freeing struct slave")
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
----
- drivers/net/bonding/bond_main.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index a02d9c8218c22..f3a2a5d1a12dc 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2398,6 +2398,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	dev_set_mtu(slave_dev, new_slave->original_mtu);
- 
- err_free:
-+	cancel_delayed_work_sync(&new_slave->notify_work);
- 	kobject_put(&new_slave->kobj);
- 
- err_undo_flags:
-@@ -2599,6 +2600,7 @@ static int __bond_release_one(struct net_device *bond_dev,
- 		slave_dev->priv_flags &= ~IFF_BONDING;
- 
- 	bond_xdp_set_features(bond_dev);
-+	cancel_delayed_work_sync(&slave->notify_work);
- 	kobject_put(&slave->kobj);
- 
- 	return 0;
--- 
-2.43.0
-
+Best regards,
+Cunyuan
