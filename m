@@ -1,52 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596907;
-	b=HE0IM/OV9O3VZvMWbfskpUrl0VJJRHb7boT3yKKiQIkpo8UCHSYiXnud7K3I4EYCpets
-	 X7oTpB11eJlcG/Qcq2dZ9yzMmSFbNv8f2PS6xXVVBs7yTZCY6tEWcRR6vx/seKXmiCFnT
-	 sd7eZRcln6fHMTkf5ufEDp3OLWWXJT8m4AR1PoQAwzaHhfyHyShxzGFiWseEBx7gOfSPH
-	 ZWW//6ZkQE5fU5BTWNjwWRFLoMV/xnfhaSN2FuWRcxZern0XAS1DZsq1smVYHVUFih20L
-	 MKDXgps4LFbmhs+WlAoEw0B9sRGqw2ZUY3KuLVAA9Y6WDKTIyXfgKSMecy82WjjB7KA==
+	t=1797596910;
+	b=RIK/eRxL87/vRXmQsYwMLqsnj7Ej2xFOhcOI9/VxsjLHlb7K5uqC3z9zsB6rcEBi6EwY
+	 jZ5xdfKzYmmksfXws2FcuMjJQiXIgk5bEVHViVAJylGYPYDz8f6gI6UK0AupsG5qCUNlG
+	 NxZDUV5iHk6xvaXWptt9MndzRWeyWIMpVWVqHesjgJTvI8Q+WeZcJutDDTvx1S+S++dNl
+	 otlh1TIuTSvErNDq2sjIg5k88qm08aY3VG5u7NafwGDwJdS/NhAIjCsJ9A2E1FTvL9CAj
+	 XoW8FdnLU4osiz1hapLFMqq1AAN0jDgRf0cUDh8dDHp1n/HIiXEcWXbn3EJTLMb57Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596907;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=8hX3KTQnTiHdFKWsDbK3H1yzm+o9Fc2ju3VNbNC1EUs=;
-	b=n++spm8jTw5imz/l1u3D3FTxzbOJtPm/he6T1B0MIgbyUCz1OYQ9Ub1CD//zV0mi7R+8
-	 TYPr6Ll7pPxf4RNI7I7iU17Lo7cddleRJH8CS6iEkUyRX4z4gNH4mgJWx45qyVYWSsT3e
-	 zxoi7V3ZYneGHMIhHyJc2oszRuohaKx720qr0yiaMM4Lq3FtzjEHa69O1+Y7rFZKOqjUG
-	 4xrTPgUIfRm90YXR2z+ZXGUi96at7/Gmg33PmkATujrzkMV21EW5FCWLmTgb8WetoLN3S
-	 W0lWWvRx5PVv7aS6QQQjUA5PUuToOIiitf4EFNTUG7mFqpR95y2bd8f+FWmjNf1rC2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596910;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=1StikpZJ3KGIZ70dduBrsMSgAtd96I6ni+e+zAXBvdk=;
+	b=oFOqk9cgVYL4VgeV+V81euATpM/p8J39fAmUKP1sC8gWlt16h6BcvAkD+W1FyrTYQ/0G
+	 gOQeX/C4ibwDPijouuEUtgSbWFNlngoh3jLqk3vTlY+y7eGCvU0FwiG1wneFghVxIlv8e
+	 D6lL9+2Dozi80f00MV8wJhIKCeExUb6AJqvRCcnwE3GpCf/t6ZtQnc+EFVEHft03/1qJF
+	 fG7tR+ES+z81rk5lHAOnxS9tfBT00a+V3EXCWw2gD1b4eBx49MvsdkVr/1CMX6ahOAYXl
+	 QvoxpXmXA5J9Rvtzh0ZBbpGUEfmdkzyBLhqWMvfiteZcpxtAQcI1fJjwZS74OzZ80dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D61EA606A33D;
-	Fri, 18 Dec 2026 12:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61EA606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8BxbdDmJiVrI_cpAA--.9499S3;
-	Fri, 18 Dec 2026 20:28:22 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxlMzhJiVrEMg+AA--.30559S3;
-	Fri, 18 Dec 2026 20:28:20 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Shuah Khan <shuah@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>
-Cc: linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 1/4] selftests: lib.mk: Add CLANG_TARGET_FLAGS_loongarch mapping
-Date: Fri, 18 Dec 2026 20:28:14 +0800
-Message-ID: <20261218122817.1652-2-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261218122817.1652-1-yangtiezhu@loongson.cn>
-References: <20261218122817.1652-1-yangtiezhu@loongson.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZuL8LY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569CE606AF68;
+	Fri, 18 Dec 2026 12:28:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZuL8LY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD9C1F000DD;
+	Fri, 18 Dec 2026 12:28:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797596910;
+	bh=1StikpZJ3KGIZ70dduBrsMSgAtd96I6ni+e+zAXBvdk=;
+	h=From:Date:Subject:To:Cc;
+	b=DkZuL8LYskMrtF9j0EO4+SpMJ9OnGF1voFGE2UpIiUK+5pVkb4HpYb5XpXI9IJ4Q7
+	 T1hbRUhzteC5sRmIG2MIGMbua3BLdIRTOz7K+GMsFNhOkyTldRv3/0N3LQXUZX4N1c
+	 9iudMfBQ/VqkQZakq4+X+PrHoplZa3R8yEaLKO8G/vgGkIAXiAFAU0cKuNq4KF1iSC
+	 lTEsjfYs7WmPkJbV+Zr1lFZoR2XmzH02bxq7klPoVGw+bhBYif4R6ZKMOFenJiw0l4
+	 5MKBzwXrG7jhw88XEBseEPoQ+Irce7oWjaNk9YvqUy13RIgBCxvkPzjbYFlx2FhwzH
+	 SZ/FL3Jzs2NVQ==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Fri, 18 Dec 2026 13:28:24 +0100
+Subject: [PATCH v3] usb: musb: shut down USB PHY before platform exit in
+ musb_remove()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,54 +53,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxlMzhJiVrEMg+AA--.30559S3
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7XrWUKw4kJw1rtr1fXF1rXwc_yoW8JryDpa
-	n7WFyDKr4rZr1rtw1DG34Fgr4FvF1xAF4xZr17trWkC3y8Ar1xXr9FkF1UXa17W348JrZ0
-	vF97Grn8uF4DCacCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
-	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
-	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcCD7UUUUU
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-usb-uaf-fix-v3-1-020a7993d4a8@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAOcmJWsC/23Oyw6CMBAF0F8hXVvTByC68j8Mi7ZMoT6omUKjI
+ fy7BTeYuLyTmTN3IgHQQSCnbCII0QXn+xTkLiOmU30L1DUpE8FEyblgdAyajspS617U2txoKE3
+ OWUHSxRMhjVftUn9zGPUVzLAQy4ZF/6BDh6A2Kjv8qJFTTrWSsqyODTNKnm+APdz3HtvF6FwYP
+ L7XylEsv/63iyI5xkijhZKVaoqtU8/z/AFZnuok/QAAAA==
+X-Change-ID: 20261120-usb-uaf-fix-ff4cbe6c4105
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>, 
+ Felipe Balbi <balbi@ti.com>, Johan Hovold <johan@kernel.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797596908; l=2129;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=7AG7ysoH0Pv0uxwB8DtZEp9UNIPByNj6oUSnuNlQpiI=;
+ b=HONi7w1sJVstjo7WB28brz8Crh/6/TxPfOgQ9Cppu00S1YLdGjhNZWHIM1wqdT22NmgijTrgL
+ Bbo3naKxAXXDSik/ni+lLc53qT4fj7jljTPX+NQB0MWpQLTi5UmBjS5
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-When building selftests for LoongArch with LLVM=1 (such as vDSO where
-Makefile.arch sets ARCH=loongarch), lib.mk fails because there is no
-CLANG_TARGET_FLAGS_loongarch definition:
+Currently in musb_remove(), musb_platform_exit() can drop the PHY refcount
+before usb_phy_shutdown() is called. While this could lead to a
+use-after-free if the PHY driver is concurrently unbound while removing
+the controller, it is unlikely to be a real issue in practice.
 
-  $ cd tools/testing/selftests/vDSO
-  $ make LLVM=1
-  ../lib.mk:33: *** Specify CROSS_COMPILE or add '--target=' option to lib.mk.  Stop.
+Still, reorder the function so that usb_phy_shutdown() is called before
+musb_platform_exit(), the same way as musb_init_controller() does in the
+error path.
 
-Add the missing CLANG_TARGET_FLAGS_loongarch := loongarch64-linux-gnu
-mapping for LLVM builds.
-
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-d180c2b9-0006-4638-a22b-13df8c201235
+Fixes: 39cee200c23e ("usb: musb: core: call init and shutdown for the usb phy")
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
- tools/testing/selftests/lib.mk | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v3:
+- Change commit title
+- Reword commit as it is unlikely this could be an issue in practice
+  (still, good hardening, thanks Johan)
+- Link to v2: https://patch.msgid.link/20261120-usb-uaf-fix-v2-1-cc3cb2a38ad5@kernel.org
 
-diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
-index 506cb26510e4..75d0942182ab 100644
---- a/tools/testing/selftests/lib.mk
-+++ b/tools/testing/selftests/lib.mk
-@@ -13,6 +13,7 @@ CLANG_TARGET_FLAGS_arm          := arm-linux-gnueabi
- CLANG_TARGET_FLAGS_arm64        := aarch64-linux-gnu
- CLANG_TARGET_FLAGS_hexagon      := hexagon-linux-musl
- CLANG_TARGET_FLAGS_i386         := i386-linux-gnu
-+CLANG_TARGET_FLAGS_loongarch    := loongarch64-linux-gnu
- CLANG_TARGET_FLAGS_m68k         := m68k-linux-gnu
- CLANG_TARGET_FLAGS_mips         := mipsel-linux-gnu
- CLANG_TARGET_FLAGS_powerpc      := powerpc64le-linux-gnu
--- 
-2.42.0
+Changes in v2:
+- Rebased on usb-linus branch
+- Link to v1: https://lore.kernel.org/linux-usb/20261107-usb-uaf-fix-v1-1-ba33689d0ca3@kernel.org
+---
+ drivers/usb/musb/musb_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/musb/musb_core.c b/drivers/usb/musb/musb_core.c
+index eb29ae47697c..1715ff1dd424 100644
+--- a/drivers/usb/musb/musb_core.c
++++ b/drivers/usb/musb/musb_core.c
+@@ -2651,6 +2651,7 @@ static void musb_remove(struct platform_device *pdev)
+ 	cancel_delayed_work_sync(&musb->finish_resume_work);
+ 	cancel_delayed_work_sync(&musb->deassert_reset_work);
+ 
++	usb_phy_shutdown(musb->xceiv);
+ 	musb_platform_exit(musb);
+ 
+ 	pm_runtime_dont_use_autosuspend(musb->controller);
+@@ -2659,7 +2660,6 @@ static void musb_remove(struct platform_device *pdev)
+ 	musb_phy_callback = NULL;
+ 	if (musb->dma_controller)
+ 		musb_dma_controller_destroy(musb->dma_controller);
+-	usb_phy_shutdown(musb->xceiv);
+ 	musb_free(musb);
+ 	device_init_wakeup(dev, 0);
+ }
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261120-usb-uaf-fix-ff4cbe6c4105
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
 
