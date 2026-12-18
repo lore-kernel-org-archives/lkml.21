@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605514;
-	b=xVidaTIHDRv85LePlnTUvLBbjzX8Rks6himPPsKaxMKRQ3shlsr89KipdwSi2f/MZkwX
-	 EFO/P0TZIHjolJAD5N4aNeRHlCeicg8zbb6r2LSpi3izMf++tJWxdE6bWDZUSwUynXF+7
-	 pzwx49Y5snlb8M2pQBWX4YULmo550IYmz41Dv3p0YV21+md/0CKZt3DCT4j7o9yVR0duX
-	 YbjX0wTMEljnwdpTmPMGAsqfqqGfJju4jXOYK2okO7CgB5XQ7fj2knDPppG4VgOQKMGRe
-	 3mbNC5ABgydvLMa4lhrslC/E+DnfeMsQz9h93uENoP61+DUUkaLOhH7o4sEdnH5HsOg==
+	t=1797605588;
+	b=NqieOkp/7GLi2fLZ+Ku0AzZyRoZVsd7uIkA9FT3k3Wsb1LMImJn1VI5Cy00SpEqwwYrZ
+	 qI6O8pMcFeo+OpbLy8c7b2tm8obOObgQ+Iv7VXYssLxYnNy4IlM+RqHlVtcxcXRERbGz9
+	 mkrNs98Dp7gu0hifor9Z3gr7sRZ5iEdY3E+9ksWHfrpDoh2B7ykcsiQvQVaEWIFQuPRNY
+	 d46vjUSgnNbQ1ZtEunrQ1x3KLsBshXUlVzHfI0Yp2qV4Ubg9K/wkBOBmn7gXPy+EAM8GE
+	 asrnSELL29+2hxM48mUFOkL7Zb4xCbu6srxg/Oy0YenTS+9K2Ra1ksGZMqBe0IfoJ1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605514;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
-	b=Dr69helgkIbN7dLu8IRvqqZzm6RWgMt+96tlSBZYxnuHBSedAcKKn8CONaqYhkz8Euv/
-	 do5nT003g/i0B7yHq6X6RzMwNQJ4LEyrQXwEJXmIuukpdprvH3DyAwYaImNFMxbUTQyL4
-	 E8NBlGGt/rmgyhlXyMV3RCTG0/zk5b9mg3YSDQCAlNLQdZpff+igiSuZTCvXTSMTMvwLH
-	 /WUZkb2PeEFgReeRWZJy4lQ3Ka5j7QUhASYVJzijfeV6r9YPUH3rQwG8j5AHRL/0hiHVT
-	 PYD1SIljTOBZRC+VaJ0FkHPYuNQ4Ky76ejX5cIx86r+U1uYAYPKn+cJL2NCTZWmPwfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605588;
+	h=Received:DKIM-Signature:Date:From:To:CC:Subject:User-Agent:
+	 In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=euGw+jFx8B7W4VP1YRqubAkF4JNqd/FeGXBe3jDeI6s=;
+	b=TcGM77HNeKlHbqWbIQVgBshpwkcINtW1rLnxvzDZcyd+LHKVE2uWTINYFqo6V0XDGlSV
+	 jCOQR0639EnfJvO/Z7IQpFgry1RzVLo14k6mc7osMYEmBK7NCGxxVmMr3/+jbOe19jdwF
+	 wGxzCh7OgAgNUwpjia8KbJAdK3kacgWCoVFfknaEEQ4HmkGJBhFzxmJVOHfMrxupHmh6k
+	 8y8dEBjDudAoQ3EMZwJhzt8QOtERQpWqxKAl0XwO/rNt7G66s2jv7xbqnvI157viXr5tY
+	 8ElDZjCvyz/jKLpAK40xfZwn55VyTPflp4R+e9blttirpqHjJwQas4G8TX44LSx2glA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens-energy.com;
-	spf=pass smtp.mailfrom=errorhandling.siemens-energy.com;
-	dkim=pass header.d=flowmailer.net header.i=@flowmailer.net header.a=rsa-sha256 header.s=s1 header.b="ClXPYJ/H";
-	dkim=pass header.d=siemens-energy.com header.i=schuster.simon@siemens-energy.com header.a=rsa-sha256 header.s=fm4 header.b=gWQfuvyP;
-	arc=none smtp.remote-ip=185.136.65.129
-Received: from mta-65-129.flowmailer.net (mta-65-129.flowmailer.net [185.136.65.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqwRDHox;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28101606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:51:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28101606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens-energy.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=errorhandling.siemens-energy.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64E3606A32D;
+	Fri, 18 Dec 2026 14:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=flowmailer.net header.i=@flowmailer.net header.a=rsa-sha256 header.s=s1 header.b=ClXPYJ/H;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens-energy.com header.i=schuster.simon@siemens-energy.com header.a=rsa-sha256 header.s=fm4 header.b=gWQfuvyP
-Received: by mta-65-129.flowmailer.net with ESMTPSA id 2026121814514403e8034a300019fdd5
-        for <linux-kernel@vger.kernel.org>;
-        Fri, 18 Dec 2026 15:51:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=s1;
- d=flowmailer.net;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
- b=ClXPYJ/Hm6/z6vZuX81o5+TJbfamgzNTepNxMLhHy+SJ54Zx9e2dD5UxpA5Peumtizu8Ct
- y6ZU0dek8y5EwwX/U24gHEhnkNDoWGu+uMhbDMpdIk/cT/+KYAzCHLU45CZmjF8yqi2BC6WC
- vMNdtJgR6faXD5MZWPW/XwI/8A4kw=;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm4;
- d=siemens-energy.com; i=schuster.simon@siemens-energy.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=BHv6M8su8a1dW28rHgBrt6mimCquS9E5eRSk2Psxgds=;
- b=gWQfuvyPRIS/m9AZgKOZHC/yvnfL4vwFX8j6fPekGo+M3nK7vzw7W5bEsjZi35Vqb/aZYH
- d89q1AdDs09aYZRSYWJzuIVvyYJGT4X1xc29wZt9VkA0pmOulKrKBl19uFV+3wgfR3TJohvP
- VCEIsLPnualWPDIGifaKsUB1yiZwBY0R1Qw7+nX8h3P2ueEgXfMBWdIAgwroCbYIK6OHafAo
- /h4TqA/DVWcYQVXOTmXqgrpxgywYhk1NiUeT/q6DdqoOgh0Q4CmkJKWsXMqbuEO3BJ7ibFWx
- cKR0rzxWfiGa3FSaa7FE+3cQBKYQYbBysePNEyKPImbqep2whLSYzvIw==;
-Date: Fri, 18 Dec 2026 15:51:43 +0100
-From: Simon Schuster <schuster.simon@siemens-energy.com>
-To: Tobias Klauser <tklauser@distanz.ch>
-Cc: Dinh Nguyen <dinguyen@kernel.org>, Ley Foon Tan <lftan@altera.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] nios2: fix stack bounds check in __get_wchan()
-Message-ID: <20261218145143.jb5lb3mz7ow3mx4x@dev-vm-schuster>
-References: <20261217110542.17406-1-tklauser@distanz.ch>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqwRDHox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7E81F000DB;
+	Fri, 18 Dec 2026 14:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605587;
+	bh=euGw+jFx8B7W4VP1YRqubAkF4JNqd/FeGXBe3jDeI6s=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References;
+	b=lqwRDHox7lP9GzNaBefCXI5G1Q8rmifx2Q8RO7XJ/2HgwefHKOawPaKWg0Uqqq7Nv
+	 tA9oDULh6Tf/YQb2Gz/b6NLnR+tinLBSN5osmghQGtc3Gz7vCbL4lsMS3Oh9Pl9vQr
+	 Rz7+hMORv2JbddbcyK9TITEG222QZCNCeDNlm10C7oPsOAwAFWn1/L34iOW9WyhM63
+	 Jdybgy9sMYA5jZ3lrtPvXm4BFcYLv8vAwU1LsapdtwvPPY+P7xSaTNYWZAwzXy1R55
+	 fDjQd9c3CRndJjGd3taATbyrE1HFgXDO96C4ojrbp1UxzLfa2a+ti0AtMaxXFJA7ej
+	 uxtM4tkIVQm6w==
+Date: Fri, 18 Dec 2026 06:53:06 -0800
+From: Kees Cook <kees@kernel.org>
+To: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@amacapital.net>
+CC: Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>,
+ Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+ Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+ =?ISO-8859-1?Q?G=FCnther_Noack?= <gnoack@google.com>,
+ Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>,
+ Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+ LSM List <linux-security-module@vger.kernel.org>,
+ Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+ keyrings@vger.kernel.org,
+ "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+ linux-kselftest@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+Subject: =?US-ASCII?Q?Re=3A_CLONE=5FCLEAR=5FNNP_=28Re=3A_?=
+ =?US-ASCII?Q?=5BPATCH_v2_1/4=5D_userns=3A_int?=
+ =?US-ASCII?Q?roduce_capability_bounding_set_for_user_namespaces=29?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner> <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+Message-ID: <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,90 +75,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217110542.17406-1-tklauser@distanz.ch>
-
-Hello Tobias,
-
-thank you for the patch, nice to see some further activity on nios2!
-
-The patch looks good to me and makes perfect sense for now (as we
-currently depend on CONFIG_THREAD_INFO_IN_TASK=n), so your analysis of
-the split stack layout seems sound.
-
-However, I was wondering a bit: did it work reliably for you?
-The way stack-unwinding is implemented indicates that it expects a fixed
-stack layout including framepointers; and indeed, some cursory testing
-indicates that its not reliable:
-
-# sleep 1000 &
-# PID=$!
-# cat /proc/$PID/wchan
-0
-
-So I guess, we require FRAME_POINTERS for this to work (and indeed it
-works if I add them, i.e. I get the expected hrtimer_nanosleep as
-output)? I see no real problem in doing so, but maybe we should make
-this explicit?
-
-diff --git i/arch/nios2/Kconfig w/arch/nios2/Kconfig
-index 9c0e6eaeb005c..b4d14cf1799f7 100644
---- i/arch/nios2/Kconfig
-+++ w/arch/nios2/Kconfig
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- config NIOS2
-        def_bool y
-+       select ARCH_WANT_FRAME_POINTERS
-        select ARCH_32BIT_OFF_T
-        select ARCH_HAS_CPU_CACHE_ALIASING
-        select ARCH_HAS_DMA_PREP_COHERENT
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
 
-Otherwise:
 
-Reviewed-by: Simon Schuster <schuster.simon@siemens-energy.com>
+On December 18, 2026 1:20:35 AM PST, Christian Brauner <brauner@kernel=2Eo=
+rg> wrote:
+>On Thu, Dec 10, 2026 at 07:14:46AM -0800, Andy Lutomirski wrote:
+>>=20
+>>=20
+>> > On Dec 10, 2026, at 6:27=E2=80=AFAM, Christian Brauner <brauner@kerne=
+l=2Eorg> wrote:
+>> >=20
+>> > =EF=BB=BFOn Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wr=
+ote:
+>> >> I'm thinking that this isn't a problem (except with LSMs, and I have
+>> >> that covered)=2E  So I actually suggest relaxing the rule so that
+>> >> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+>> >> allowed, mostly for consistency=2E  (I'm less comfortable with it
+>> >> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+>> >> least the way I've structured it=2E)
+>> >>=20
+>> >> What do you think?
+>> >=20
+>> > Yeah, that sounds totally fine=2E The caller owns the new user namesp=
+ace=2E
+>> > Which means they have CAP_KILL over everything=2E So they can already
+>> > kill(2) whatever autokill would kill=2E
+>>=20
+>> I feel silly :)  I came up with a far more elaborate argument that the
+>> caller could still kill the target, but yours is much more
+>> straightforward=2E  I=E2=80=99ll update the comments and such and send =
+it out=2E
+>
+>An LLM might be the only thing left able to understand all the reasons
+>for why X holds privilege over Y=2E ;)
 
-@Dinh: What do you think? If you have no objections either, would you be
-ok with maybe taking the patch via your tree? I've (yet) to complete
-keysigning...
+I'll go dig through the thread, but I think we don't want a way to undo NN=
+P at all=2E The whole point was to make it permanent, and a lot of the secc=
+omp and LSM logic is predicated on it being irreversible=2E Why is this fla=
+g needed?
 
-Thanks and best regards,
-Simon
+-Kees
 
-On Thu, Dec 17, 2026 at 12:05:42PM +0100, Tobias Klauser wrote:
-> __get_wchan() walks frame pointers on the task's kernel stack, but derives
-> the bounds from p. Since task_struct and the kernel stack are separately
-> allocated on nios2, the check typically rejects valid frame pointers and
-> /proc/<pid>/wchan reports no wait channel.
-> 
-> Use task_stack_page(p) as the stack base and thread_info size as the
-> lower bound.
-> 
-> Fixes: 71995e4d004f ("nios2: Process management")
-> Signed-off-by: Tobias Klauser <tklauser@distanz.ch>
-> ---
->  arch/nios2/kernel/process.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/nios2/kernel/process.c b/arch/nios2/kernel/process.c
-> index 151404139085..c2a48a7f8d4f 100644
-> --- a/arch/nios2/kernel/process.c
-> +++ b/arch/nios2/kernel/process.c
-> @@ -224,10 +224,10 @@ unsigned long __get_wchan(struct task_struct *p)
->  	unsigned long stack_page;
->  	int count = 0;
->  
-> -	stack_page = (unsigned long)p;
-> +	stack_page = (unsigned long)task_stack_page(p);
->  	fp = ((struct switch_stack *)p->thread.ksp)->fp;	/* ;dgt2 */
->  	do {
-> -		if (fp < stack_page+sizeof(struct task_struct) ||
-> +		if (fp < stack_page+sizeof(struct thread_info) ||
->  			fp >= 8184+stack_page)	/* ;dgt2;tmp */
->  			return 0;
->  		pc = ((unsigned long *)fp)[1];
-> -- 
-> 2.56.1
-> 
+
+--=20
+Kees Cook
