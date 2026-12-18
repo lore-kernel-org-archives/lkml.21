@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617607;
-	b=Knw+wpRiLs+2I9W51fNMH3h1tfDNFwVajMO6A5uy4rilsfICdvi97Kcjes0F/4QMsut1
-	 taldaUtRyqZLmJu72cT+zjZ+hcKQfgbOiA98RSUR5xfVqW/KnmMspBImkbUhJL5iyr8Xf
-	 uOJNQNVq5T/6pXHV0qwSFQXgbwpaLR6jXQGIH9lP1mhToBOW8zkqFoOazCmg+Na1LcF+r
-	 i/NP66gtJtaQF7dwjuGuWgByTyYuOM9VrEpgjggNAp7Gs7HNlqeocKH82dLmT79GWChpl
-	 ICjIFdaKACZVCDjP0qUFSO/FtNk2cW78jRItHDp/nXx7hcylQDXf9qERgHumTds7BGg==
+	t=1797617610;
+	b=U9UqqrosbeS1JFAt6DQBoUYrOqh0Q5NCAN3vtNrtcG7qmLDmkvLCZGld4YbrMbZVjDkB
+	 xN9ekVbt9V6V4clZ4rTJxCvhY9C6FDq+p87AyVMNtB3yc37aYpGFI94N9I0r0SCe1ZOAp
+	 Ev08xlmGujwKCrFquODahsKmTimIZPj4GmBcEnjsPSyVRhRJJA6ijLJjIRGVlozA9pAhL
+	 Pzvy+UXmPCeD/+xZ3C2lFZcN2QD4/eOWff91MyrjyCRTktBT4gloq7NtwMcUwhZobVMOm
+	 9FenuiwervFagkJCFTpUjwYyBfkiyfXK+XPbASFD59R2b0QLf82eGsT18tNMGlZiZ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617610;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=zf39QIgL1prwboMuboe2iqh4IyDENJ6iEHVbrY78UkM=;
-	b=vD+p6GD5QzA96LedtOapd2ZrZpcg1nhQ+al0thjrgUpaIeACzcTuXuOnnnM2rk8iiVpf
-	 wk1w2gITHgKeTJHqqoIQnburIH3fMFsa4/JNecWSGUSasmKNZEM8uoC+5Y7+Qe16V/Xeh
-	 cGlaopIOqEKcgJE4hgP8X2FBn1pVHrXwuv/w+vz263npOWt7ajHjcPkesWjWPxjLK8Dyc
-	 mNvYJlM2LbtTLOyPgkee70QCkxqfYKlid0I2M/n+VoxvAYNuowttnYkU1xT9y6RMhNJkr
-	 0CbYUn08C69tFPXQmO5b3DR4aYy7di7B2YegAkVr1ggrEIIXPwggh7zSU6dGrBuWmKg==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=WqYSKR+tO1Sa0ru3NIZ6rEFw9aoBoB9IKWP6EycKZT44S6Mv9vng43M3yv64TJuNQ7qZ
+	 WmivhRIMlnsbCByqw9ecfdnUvHoavx3X08yXEpR2vh0pPvJov1j2dNRWCGQmYH2eVxt+g
+	 r0+7rxzXLZ2JhS8utuDZXojR8zTNzPnKo6BV0EEmvd7lkUDlMKxmFdHFLVhCTm9oqRHKZ
+	 NwpQvSyBfFaVRdMBtrzdXxKAdEG03lIBN4HS2MhMH0hYOSdawNM7phjjJC2iCyOlDH8+B
+	 PfElDvPm7hb3c2Wkf1CbfYsRr9bZDfisV7W6f8MhTw84VorbZGx6rVPCGlBOjPZEAcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f2szEiUR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ObxTGjRP;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300B9606A33C;
-	Fri, 18 Dec 2026 18:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300B9606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4302E606A692;
+	Fri, 18 Dec 2026 18:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4302E606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=f2szEiUR;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ObxTGjRP
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ZFBYvyMV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+pi7Nymb
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797617605;
+	s=2020; t=1797617608;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zf39QIgL1prwboMuboe2iqh4IyDENJ6iEHVbrY78UkM=;
-	b=f2szEiURyyndZEJw3Z8rxpuvs5dtNE38auKnBE2zUniEGGv7nAV2wC/m65t7zrjQ7/vJsR
-	wBfTmDP3RXMNhVEZeP310oln+kGb4O1IxoURu+cDx2Xw7ALl1snhZPf/Lxo6NCfZStETbz
-	TLYE4mo7hCRkPXTc9AUKgOR2s79MXv08U9s6LWOCtJOMvMj5llPp48NHkX4EbSATeuliAA
-	7poZ+WtCS0sWWQyKBP81HU+ZcJGVvPoZe+nfppWwq0+8umf1HySNs181Iewm+ZSkgGSHfQ
-	oVtMr9ktqCyVG79jAtSdsMNvBrgMed7TBaZHwTf/D5bBS1sEvGPI3XioQ46tFw==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=ZFBYvyMVHOE1HBGtww3kQO+cfO6aYHHcPwtYiUcSFO8GKzf/7XNA9KH3sgMhQWlbhcA2s0
+	Pr/FDo9MbLoAX8AjW+gD87c0etdWgpWxxH/7Z5a2DA9uDgbWynux+mms+Vp3E464oiYf7p
+	MPxdRjllYOiGsTSyxrPFFKRZKXXJWaZbFeKwsB3M5jWty4MKzkIuNoYrRWXvi9gAIMQxqf
+	nIO08qCzOMN6M+muGYke6HoOuBzHtJGQH2LVUcJVLOJf1fRG9MaiNUbX10E6sUPekyh9Cj
+	zFwuzw4VKhAgROlFtw/UJAr+vfeGTts9onBtFSWMe8TI040GXx4hAZ2Q+O99AQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797617605;
+	s=2020e; t=1797617608;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zf39QIgL1prwboMuboe2iqh4IyDENJ6iEHVbrY78UkM=;
-	b=ObxTGjRP4Kh8dUNr7rPWIMSqkNBe4nVaoUbqylqQZyt8dwn0X2Qyc7IseDt8rYyHnFjybK
-	4Fyzvqs2GrjbTKDA==
+	bh=d2QHyaHwgIX6MesWmU3N14ABHfr+1yvvejF6sVNH9zw=;
+	b=+pi7NymbTScDYStBoSYLLdfXvwjMiIJW+nBYph55gt2XiosNJE8gGOf9jSj6/bKzxji6u2
+	SkkkC0aL27c4l1BA==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -95,9 +95,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>,
 	Matteo Martelli <matteo.martelli@codethink.co.uk>
-Subject: [PATCH v9 2/6] sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SCHED
-Date: Fri, 18 Dec 2026 19:13:13 +0100
-Message-ID: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+Subject: [PATCH v9 4/6] Documentation/sched: Add fairserver to sched-deadline
+Date: Fri, 18 Dec 2026 19:13:15 +0100
+Message-ID: <20261218-sched_dl-v9-4-df55d88fc581@linutronix.de>
 In-Reply-To: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 References: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -112,61 +112,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-The sysctl interface used to control RT throttling which is no longer its
-purpose. It still controlls RT throttling but only within a RT group
-which requires RT_GROUP_SCHED to be enabled.
-Without RT_GROUP_SCHED there is just admission control for SCHED_DL
-which is currently at 1s/1s runtime/period.
-Writing -1 to sched_rt_runtime_us used to disable global RT throttling
-and disables also admission control for SCHED_DL.
+The fair_server ensures the fair-class gets CPU run-time and throttles
+even the rt-class if needed. Add this bit of wisdom for the current
+debugfs knobs for configutiation.
 
-Add a warning in the !RT_GROUP_SCHED case if it is attempted to disable
-RT throttling to let people know that it does not disable RT throttling.
+This patch was created with LLM assistance. Juri Lelli extended parts of
+the document.
 
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Reviewed-by: Matteo Martelli <matteo.martelli@codethink.co.uk>
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- kernel/sched/rt.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ Documentation/scheduler/sched-deadline.rst | 51 ++++++++++++++++++++++++++=
++---
+ 1 file changed, 47 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 6320d095e0c38..734e2863f6f5f 100644
---- a/kernel/sched/rt.c
-+++ b/kernel/sched/rt.c
-@@ -2855,6 +2855,15 @@ int sched_rt_can_attach(struct task_group *tg, struc=
-t task_struct *tsk)
- #endif /* !CONFIG_RT_GROUP_SCHED */
+diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/sch=
+eduler/sched-deadline.rst
+index 68de838db6a7f..c0555453b179e 100644
+--- a/Documentation/scheduler/sched-deadline.rst
++++ b/Documentation/scheduler/sched-deadline.rst
+@@ -559,10 +559,11 @@ Bandwidth management
+  level.
 =20
- #ifdef CONFIG_SYSCTL
-+static void sched_rt_proc_warning(void)
-+{
-+	const char *msg =3D
-+		"sched_rt_runtime_us=3D-1 only disables SCHED_DEADLINE admission control=
-.\n"
-+		"RT throttling is done by the fair server, see /sys/kernel/debug/sched/f=
-air_server/cpuX/{runtime,period}\n"
+  A main difference between deadline bandwidth management and RT-throttling
+- is that -deadline tasks have bandwidth on their own (while -rt ones don't=
+!),
+- and thus we don't need a higher level throttling mechanism to enforce the
+- desired bandwidth. In other words, this means that interface parameters a=
+re
+- only used at admission control time (i.e., when the user calls
++ is that -deadline tasks have bandwidth on their own (while -rt tasks don'=
+t:
++ they are throttled by RT group scheduling, if enabled, or by the fair ser=
+ver,
++ see below), and thus we don't need a higher level throttling mechanism to
++ enforce the desired bandwidth. In other words, this means that interface
++ parameters are only used at admission control time (i.e., when the user c=
+alls
+  sched_setattr()). Scheduling is then performed considering actual tasks'
+  parameters, so that CPU bandwidth is allocated to SCHED_DEADLINE tasks
+  respecting their needs in terms of granularity. Therefore, using this sim=
+ple
+@@ -591,6 +592,39 @@ System wide settings
+  be thus free of oversubscribing the system up to any arbitrary level.
+  This is done by writing -1 in /proc/sys/kernel/sched_rt_runtime_us.
+=20
++.. _fair_server_settings:
 +
-+	pr_warn_once("%s", msg);
-+}
++Fair server settings
++--------------------
 +
- static int sched_rt_global_validate(void)
- {
- 	if ((sysctl_sched_rt_runtime !=3D RUNTIME_INF) &&
-@@ -2863,10 +2872,13 @@ static int sched_rt_global_validate(void)
- 			NSEC_PER_USEC > max_rt_runtime)))
- 		return -EINVAL;
++ The fair server ensures that fair-class tasks (SCHED_OTHER) are not starv=
+ed
++ and can be scheduled even when tasks in the RT scheduling class
++ (SCHED_FIFO and SCHED_RR) are consuming all CPU time. It replaces the
++ legacy RT throttling mechanism, which was configured through the procfs
++ interface.
++
++ The fair server executes fair-class tasks through a deadline-scheduling
++ server with a runtime budget. It guarantees that the configured runtime
++ is provided within the interval defined by period.
++
++ Both values are specified in nanoseconds and can be configured on a
++ per-CPU basis through /sys/kernel/debug/sched/fair_server/cpuX/. Setting
++ runtime to 0 disables the fair server on the corresponding CPU.
++
++ By default, the runtime is 50 ms and the period is 1000 ms. This reserves
++ 5% of a CPU's time for fair-class tasks when they are runnable. Real-time
++ tasks can use up to the remaining 95%. The reserved runtime is shared by
++ fair-class tasks on that CPU; it is not a 50 ms guarantee for each
++ individual task. The fair server reservation is charged against the global
++ SCHED_DEADLINE admission-control bandwidth pool.
++
++ The fair server runs in deferred mode: time that fair-class tasks get on =
+their
++ own (and idle time) is counted against its runtime, and the server only r=
+uns
++ when fair-class tasks have been starved long enough that the remaining ru=
+ntime
++ barely fits before the end of the period. Until then, and whenever no
++ fair-class task is runnable, real-time tasks run unthrottled; they can us=
+e the
++ whole CPU if nothing else needs it.
++
+ Task interface
+ --------------
 =20
--#ifdef CONFIG_RT_GROUP_SCHED
--	if (!rt_group_sched_enabled())
-+	if (!rt_group_sched_enabled()) {
-+		if (sysctl_sched_rt_runtime < 0)
-+			sched_rt_proc_warning();
- 		return 0;
-+	}
+@@ -645,6 +679,15 @@ Default behavior
+  Finally, notice that in order not to jeopardize the admission control a
+  -deadline task cannot fork.
 =20
-+#ifdef CONFIG_RT_GROUP_SCHED
- 	scoped_guard(mutex, &rt_constraints_mutex)
- 		return __rt_schedulable(NULL, 0, 0);
- #endif
++ In addition to SCHED_DEADLINE tasks, the system can run real-time tasks u=
+sing
++ SCHED_FIFO or SCHED_RR, and normal tasks using SCHED_OTHER. SCHED_DEADLINE
++ tasks have higher scheduling priority than real-time tasks, SCHED_FIFO and
++ SCHED_RR tasks are scheduled according to their priorities, and SCHED_OTH=
+ER
++ tasks have the lowest priority.
++
++ The fair server helps ensure that SCHED_OTHER tasks receive CPU time when
++ real-time tasks are runnable. It enforces a per-CPU runtime for fair-class
++ tasks and throttles real-time tasks when necessary.
+=20
+ Behavior of sched_yield()
+ -------------------------
 
 --=20
 2.55.0
