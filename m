@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593578;
-	b=Eb8FIqREt7eNqMeX9z9Ej8VTn86o6c/jGX/CNcEj2kQLrB3Ev81Wx9bFBCEZ2dsYE+5P
-	 c4DhMLAGCpRGFqmSXCmIsynVtsYqRBB96nIXZF2K927EaQWu3WrXq2Q6MzdE1oErlLmul
-	 1j2Ur/gEljm27nUP1bxXh1fPpPfK8itp4Ez0rfIKnLwbQPysEHJL1OelXOpJ02a+4UeUy
-	 45fy64J6+6vdsi/ANKWFKYxgoECwzNxCx0tpi0JlueQNv1vZGE2vHy3wj3L6FD13buQJI
-	 G7KbeZ1eLt0YJtfTUCzrpowd8OWzmtauVYd4QhirTq8FIwdQ9Cjt4VbLcFYVkc7ivEQ==
+	t=1797593588;
+	b=tHfAMfVTqKzxZiLLnpyrSvGUTBbAa8vGYsXCKJrYS4xdumicI3BiwrIo2HSPFJT6BVXR
+	 CdlXKoOBMuko5anbU0yBpsRAyLB13B/uqthPrHIjbT7HNBH7p5TFC2c1tF9b3WU/lbZX0
+	 44AAp7afWSnoqBEYWAvpA/NDdk1SwuqeZtrFttnmKMLl46ipIeeJdm/iyWQXNlOtJKwBe
+	 t1bqv3iKXvT6OgewZ88jyi+T6BkEu/85xXOrHAP44vHIjKRwWskOOhA+YeDcEQIPsTwBF
+	 ttXAqAvt0qGyatxo+Q7ZSm9sAGjkIqL5jEKFcedTuuwRC5fjmzyPf8sEVyEgNB8t97A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593588;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dOdm9/yFk8DVIQTRFjYEFIR0pkYFzRegnyT3hlaGpIw=;
-	b=2Re5Y/zgv5ljwsHo+NKftsA4jLHj2z5h9cZYvnkSki0P4YbXQVMAcHZAn8yKeLHp3J+P
-	 /IO1p9p9HAJUhyBZwnrpWiPqq+kHzSFzMXM6JOdPYfRM8astPFCwRmyGmT4nvfPzZAFV9
-	 iLiydScv9QtCJnRySiW/Md29XYWU8HWzbb+2p9x4amyEZB7BBKuvyv2ciyjzpIuyh8fo7
-	 Ikskpesr8oGrJyOFpUG7yYDvM6q5/NhnNvVTtE7g34LWpW0MpP/Q/WEGFETuyB9WmkFqC
-	 +tQU/VGTuO3q/853+PLnECXCE2CH/nY397xzwBMisz1LuXhi4cToHbb3hG+OJpfcWsA==
+	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
+	b=oZIT/KR070dGc4H9dXF1qOTm1Ksc2mScO9gX9CIIehfJrwFLVy3Xbbjg8cTQYAQwJQAv
+	 WbHmbLu25KmXPXUhPliglAFBPqUaa3zUVtOIqhTfy60JO3HcnzHiVpP5GQ3C8cJQdvOSy
+	 GFPsSvPpYw0+JewTdWkTrJG2h61ssoXVksRwZnmMosVg2cypM5O5i2uVinBrKlgbUPi35
+	 /qW1bBtv3IGUd2VkiRa3TdDefj2Z/yp6rd4ANaPskYcdx/5AGnC0N1cJZeLH55hqaaIZ7
+	 ISWdXlnN+gLdw8uPDHJ4ynIzzsXfa4EebHKQD9HJe5J/3PqqmFQXwmSnne7Q2me9fpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hPxDyOHw;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hP8TVi3J;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE689606A68A;
-	Fri, 18 Dec 2026 11:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE689606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8C0A606A331;
+	Fri, 18 Dec 2026 11:33:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8C0A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hPxDyOHw
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=hP8TVi3J
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797593689;
-	bh=dOdm9/yFk8DVIQTRFjYEFIR0pkYFzRegnyT3hlaGpIw=;
+	s=smtp-int; t=1797593699;
+	bh=pGHjZZb01s//+FHZsg85wITdJCCurRihxWUJSHBj4ag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hPxDyOHwJw+O6+wTMn74JHx8ZexXNNh2+8puuvZ3xneeuvdpECBqAwIHrsbHRuSqt
-	 GJCVaEs29RvfJ74Kc6tdXU+4L1N7W2/ilq38fjvrksdD6czSjCeM6H2P2OfpCLVdeV
-	 WxkNaoweHWjGdvvWLB+UHz1HZeVNzxwmuKM2UdIgLvhHjheShL2IelRfWIldDMmDt1
-	 QUcH4xIMqMUqrXSkhDeHqZuL/qIk9Gb+0GsRTmm/RblNG7eSuOxKGHJqAwIZhfTbzX
-	 i0tYtl1RleAnsBDHW7g/fU/w+Kt9c3WX+hrsK+vHR4bTgqIeffMaGNJM96daSVs5Ev
-	 8aoVkUkU6tNJQ==
+	b=hP8TVi3JGE7NxT6lePVJNWVptfOdALU7mzJdkNh5Q7N53JxOI7cTMrDAgF2r2wHiQ
+	 z1qruFGM6enh6c8fu98A+vxSdP+B49NkQbrn80PSwW+zewmk7WfuSBKxt+IaFMr2ZE
+	 RM6ADuQKz/WqivMWJZwl+tgW9BqWpOQB5xoL5OupnINnACxchDiFvilc0pv1pcnqGa
+	 O419kd6+4A84VmECMvRg8INGsdL07TBIp771OQNJzd5SNfcWGcRrjyrGC2z23l8cIq
+	 uFmm6e/IHFjL/pF6Xs4ol5JZCHLYpsQU20SWtRLLP3wR2XoKYaU5y1+KFUQOZOMNLf
+	 LifksVXLCKB9A==
 From: Cunyuan Liu <cunyuan.liu@cixtech.com>
 To: boris.brezillon@collabora.com,
 	steven.price@arm.com,
@@ -68,9 +68,9 @@ Cc: akash.goel@arm.com,
 	cix-kernel-upstream@cixtech.com,
 	robin.wang@cixtech.com,
 	cunyuan.liu@cixtech.com
-Subject: [PATCH v6 1/5] drm/panthor: Add optional external reset support
-Date: Fri, 18 Dec 2026 19:32:41 +0800
-Message-ID: <20261218113245.3008548-2-cunyuan.liu@cixtech.com>
+Subject: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+Date: Fri, 18 Dec 2026 19:32:45 +0800
+Message-ID: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
 References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
@@ -85,80 +85,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GPU on CIX Sky1 needs an external reset before the driver accesses
-the hardware. Without this reset, the GPU hardware cannot be accessed
-correctly.
+Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
+external reset and GPU power domain.
 
-Acquire an optional exclusive reset for all platforms and apply it after
-enabling the clocks on resume. Platforms without a reset keep working
-through the reset framework NULL handling.
+Keep the node disabled in the SoC file and enable it on Orion O6.
 
 Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
 ---
- drivers/gpu/drm/panthor/panthor_device.c | 11 +++++++++++
- drivers/gpu/drm/panthor/panthor_device.h |  5 +++++
- 2 files changed, 16 insertions(+)
+ arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
+ arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_device.c b/drivers/gpu/drm/panthor/panthor_device.c
-index 9687c59de350..3ae0acf95af0 100644
---- a/drivers/gpu/drm/panthor/panthor_device.c
-+++ b/drivers/gpu/drm/panthor/panthor_device.c
-@@ -229,6 +229,11 @@ int panthor_device_init(struct panthor_device *ptdev)
- 		return ret;
- 	}
+diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+index e39c87774c12..853c9c6f202c 100644
+--- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
++++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+@@ -52,6 +52,10 @@ &fch_gpio3 {
+ 	status = "okay";
+ };
  
-+	ptdev->reset_control = devm_reset_control_get_optional_exclusive(ptdev->base.dev, NULL);
-+	if (IS_ERR(ptdev->reset_control))
-+		return dev_err_probe(ptdev->base.dev, PTR_ERR(ptdev->reset_control),
-+				     "Failed to get GPU reset\n");
++&gpu {
++	status = "okay";
++};
 +
- 	ret = panthor_devfreq_init(ptdev);
- 	if (ret)
- 		return ret;
-@@ -511,6 +516,10 @@ int panthor_device_resume(struct device *dev)
- 	if (ret)
- 		goto err_disable_stacks_clk;
+ &iomuxc {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_hog>;
+diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
+index 0a820f45feb9..d5d347964ad7 100644
+--- a/arch/arm64/boot/dts/cix/sky1.dtsi
++++ b/arch/arm64/boot/dts/cix/sky1.dtsi
+@@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
+ 			};
+ 		};
  
-+	ret = reset_control_reset(ptdev->reset_control);
-+	if (ret)
-+		goto err_disable_coregroup_clk;
++		gpu: gpu@15010000 {
++			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
++			reg = <0x0 0x15010000 0x0 0x480000>;
++			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
++				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
++			interrupt-names = "job", "mmu", "gpu";
++			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
++				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
++			clock-names = "core", "stacks";
++			resets = <&s5_syscon SKY1_GPU_RESET_N>;
++			power-domains = <&smc_devpd SKY1_PD_GPU>;
 +
- 	panthor_devfreq_resume(ptdev);
- 
- 	if (panthor_device_is_initialized(ptdev) &&
-@@ -553,6 +562,8 @@ int panthor_device_resume(struct device *dev)
- 
- err_suspend_devfreq:
- 	panthor_devfreq_suspend(ptdev);
++			status = "disabled";
++		};
 +
-+err_disable_coregroup_clk:
- 	clk_disable_unprepare(ptdev->clks.coregroup);
- 
- err_disable_stacks_clk:
-diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-index 31f9341b5aed..562606be9093 100644
---- a/drivers/gpu/drm/panthor/panthor_device.h
-+++ b/drivers/gpu/drm/panthor/panthor_device.h
-@@ -21,6 +21,8 @@
- 
- #include "panthor_device_io.h"
- 
-+struct reset_control;
-+
- struct panthor_csf;
- struct panthor_csf_ctx;
- struct panthor_device;
-@@ -169,6 +171,9 @@ struct panthor_device {
- 	/** @soc_data: Optional SoC data. */
- 	const struct panthor_soc_data *soc_data;
- 
-+	/** @reset_control: Optional external GPU reset. */
-+	struct reset_control *reset_control;
-+
- 	/** @phys_addr: Physical address of the iomem region. */
- 	phys_addr_t phys_addr;
- 
+ 		s5_syscon: syscon@16000000 {
+ 			compatible = "cix,sky1-s5-system-control", "syscon";
+ 			reg = <0x0 0x16000000 0x0 0x1000>;
 -- 
 2.53.0
 
