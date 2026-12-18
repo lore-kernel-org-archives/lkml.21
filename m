@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610769;
-	b=0lP0EhJKaGbpNzzl+BHkj8chRY15y7+NnVHwC5T/2Y1gVNmT7NWDQPZKZ3CnJXW7HBwX
-	 tw4QHAnpFW4ZDB3RpAIzEiwBddkxaO9NlvAN7hT49dTr7sVabkWjGmW6AOnO6LIgJb7fJ
-	 8zQMjYXy4ocLcUSXmbBEtJ+XkA0FONbROcVEzZqGk/oofbSUvLcvvgfnhNurx2PQeP9y4
-	 RVQPJzcJRaEiEpH/3h/CcowS7P5gOjypC20jhoU1q6+NF+Tyw40qJFhhYTdJF2/64+unN
-	 S5blIiLqpjJKlb1lvUMRRCbXoHIGhFOzllsVEgJW6WMZVKoiafvenbuRX8R2s+QQMmA==
+	t=1797610811;
+	b=CRbczv+PcccW33s8KwqA+TeB6UwyZ18SWtmdCfN/qpywl1GHwyUa9a0maK91BbBrmHiL
+	 3Yfpto86aBELXpnqK+XZgz7BP17G6slHRhPOAa1zP1Y32QZlDoWq9Db9WjcA9EPmNzXwm
+	 1DvWCXe20I1cW78hZXzJHRwVvHwVKQWmH7nN3ULTtvNdlSaTFRThDbVfb4WpkFGjRpERP
+	 I7WmamQjNj1Tz9MmsfB16Qz7bVparT6ZFxXMyRxviCEqXG/TpkYJ47iuTqATkQmkbhS9X
+	 DgTH+gxyE6a+Ebc2Ta/JV6EmdW/qUZu3bUxew19t4eedEKkt+CviYWxEnB802SCLjeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610769;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
-	bh=j6Lu90xgpNkRNzbYuNcXcEaHl0r7pXvQ/pMfzu3+dvs=;
-	b=YjN9LVolQ/G2wA4ZBPDUo/mUXre8OLI6SX8XvHUELflE4TuEslHKiAbwiLkVZf5QU2ak
-	 fCxCCAw0xIvyGiRIRQ5jKv/lfQ18GZAbKBk6Qn8CjrlucytW7++dJXAdYVWK6jgYHfOqb
-	 PnzYBmar1pP6Qdxwa7AFtlboYgjWZ49rnfKlW3bHuKQbEABv+eJbxYyTAE7idWenSNIA7
-	 DmaE18cYbWsh6priYHH5MO+cyzrsimqm+fvmGHr242pSkes6oj8zHYxnYCWTF589rLDtR
-	 61UH7ciiVY6e+E+LeAjlLthvkwMszOmpD9YEOTWbgbbRcZhGfrbOm2mTrzM1TwlNJAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610811;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vTltuQdEojWckwNs876dNE7usTTV7g4jfNqLttxwKbQ=;
+	b=B8shb3ssuo/KOz+m3lNJdXg8dYzj1JhYhNhB3oU8axI3wMJnAT74fHjDPVqJhnrz+GN8
+	 bD8q+3rMHST7BF572qNbTxndGxpSytMmSV4T/6bcf8/UBP/b3mUz3n8L+bZl8OsUGWamh
+	 U2Plg2zSHK0BnXoL5caE4Va0EGrrzV2adcgLK8ISjApb3GsNMr5FUHxxf6zNHqLc130tO
+	 Y4P55JmWx61sSkkBe8KQnJXC6OCOyVf12OKU8Iu63njxChyC7pxit7T/Lpycjv2N3ySYr
+	 yRo5l3oPAvJzor9kH6pNo/IDJNItGxiGiPJccO98SLlHjZkuHbAGU5wKkNdFTjfCAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="R/lqlMBK";
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpuaF8L7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77BC606A331;
-	Fri, 18 Dec 2026 16:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77BC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A16606A32D;
+	Fri, 18 Dec 2026 16:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=R/lqlMBK
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id B8821805D7;
-	Fri, 18 Dec 2026 17:19:26 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GJXy5_Il0mWj; Fri, 18 Dec 2026 17:19:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797610765; bh=xuTuZngEoaBSMUYg8iTOm1ogxuQ/EtKUPRAfdFJGvVE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=R/lqlMBKnwlighCwH1UPUg97IQyv+rB0jPqHlx3dc57Rga75XoiLytxCtIgBEnYgT
-	 0xBY1BoF1xFOBIDUa4b0yhMGr9FhI9HncfzOL9LUcrtyPB4a9wgF0mji4q4AXbBqo2
-	 Kfnj/xlQ4CV/MeU6WYEbwiYt1kh2fsbw3bPQCOVkGRzDK3Sswt5EgN1BTlUdgwptAL
-	 pcSA0uDE6OCC1yfKtE+l22LxD8IO6jaqqGjtF0+CWXKZqFjTey3M4vrr3pu+oeTRHa
-	 wvwAGD7LkLCzdz52n7i5m1MjuObbLvNTsEiaLmIKnbL8z9IoucNOKueNstiouksnzo
-	 a53Ek8Q5h/JMQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpuaF8L7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28901F000DB;
+	Fri, 18 Dec 2026 16:20:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610811;
+	bh=vTltuQdEojWckwNs876dNE7usTTV7g4jfNqLttxwKbQ=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=KpuaF8L7SMdWgODGgJuYJIxbpozljWKOTrn/Dkpc3KRb5iyyrW/VYIG+UtJyHc+XD
+	 RIuIWQetjZFPSOsa6bBZFooZxrwydiWgOWyEVjL9LWeGl1pjMqg96GY2Al8IYmsEO8
+	 AAysRhusc9hEtWLewN+O76J3o2eW1E5Vgl+PBs6u5+ji1u6l63H9upf1l7kpY1aIkH
+	 7q3wFNBR1B22ncMbbjsvQL7o9OySJHRMpm46Rhja8DZG4J7nQzO6HqQn8/f3qQF+Gs
+	 1SnPxJoV6307zAPLLnx9J3PGPpSvHeGNN1r694v6hDMYxo64zgG8yMKO8p+GTbx7Hl
+	 62RnfYY3ZwGrg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D94392ECDB;
+	Fri, 18 Dec 2026 16:20:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,76 +53,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:19:25 +0000
-From: Rustam Adilov <adilov@disroot.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
- <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
- <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
-In-Reply-To: <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
- <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
-Message-ID: <aa325943985e5969fb1654086e7b87e1@disroot.org>
-X-Sender: adilov@disroot.org
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] Bluetooth: btusb: Don't use LE Coded PHY on Barrot
+ 33fa:0010
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179761080973.1314114.6702720520006608033.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 16:20:09 +0000
+References: <20261217210957.1804194-1-gocoelho@gmail.com>
+In-Reply-To: <20261217210957.1804194-1-gocoelho@gmail.com>
+To: =?utf-8?q?Guilherme_=C2=B4Elsa=C2=B4_Coelho_=3Cgocoelho=40gmail=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ernesto.salvetti@tambosi.tn.it, stable@vger.kernel.org
 
-On 2026-12-16 18:51, Andrew Lunn wrote:
-> On Wed, Dec 16, 2026 at 06:21:10PM +0000, Rustam Adilov wrote:
->> On 2026-12-15 23:07, Andrew Lunn wrote:
->> >> Oh yes... i found about this soon after from sashiko review. Clearly i
->> >> shouldn't have blindly trusted myself to spot all build issues without
->> >> compile testing it first. I spent some time yesterday trying to make
->> >> backporting this patch series work on OpenWrt so i can actually build
->> >> instead going back and forth with local files like it was originally.
->> > 
->> > Ideally, you should be testing net-next. 
->> 
->> The upstream kernel doesn't support rtl9607c platform (yet) if that is an
->> acceptable answer. And also i have only ever compiled kernel from the OpenWrt
->> environment and no nothing about compiling kernel by itself if that is what
->> you mean.
+Hello:
+
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+
+On Thu, 17 Dec 2026 18:09:57 -0300 you wrote:
+> The Barrot based USB dongle with ID 33fa:0010 (product string
+> "USB2.0-BT", bcdDevice 88.91) reports the LE Coded PHY feature, so the
+> default PHYs include it and extended scanning is set up on both LE 1M
+> and LE Coded. The controller never answers that command:
 > 
-> Compiling the kernel on its own it not very difficult. It is a skill
-> worth learning.
+>   < HCI Command: LE Set Extended Scan Parameters (0x08|0x0041) plen 13
+>           Own address type: Public (0x00)
+>           Filter policy: Ignore not in accept list (0x01)
+>           PHYs: 0x05
+>           Entry 0: LE 1M
+>             Type: Passive (0x00)
+>             Interval: 60.000 msec (0x0060)
+>             Window: 30.000 msec (0x0030)
+>           Entry 1: LE Coded
+>             Type: Passive (0x00)
+>             Interval: 180.000 msec (0x0120)
+>             Window: 90.000 msec (0x0090)
+> 
+> [...]
 
-I do know the basic gist is that i make a config and then run make to
-compile it. But obviously the config is a challenging part. I was looking
-through docs [1] [2] for more in depth but they are for compiling kernel
-for my host machine... There is make defconfig but not for realtek machine.
-And i can't seem to enable a specific config option like MACH_REALTEK_RTL
-because any attempt at make menuconfig overrides with my host's x86_64
-config file.
+Here is the summary with links:
+  - Bluetooth: btusb: Don't use LE Coded PHY on Barrot 33fa:0010
+    https://git.kernel.org/bluetooth/bluetooth-next/c/e11fc52c7a72
 
-Maybe i am very close to getting it and just missing one small detail.
-But maybe it is irrelevant since rtl9607c SoC is not officially supported.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-> Newer kernels generally work with older user space. So what i normally
-> do is build the net-next kernel, with all the needed modules
-> builtin. I use uboot to tftpboot the kernel, and use the existing root
-> filesystem in the flash. Maybe not everything will work, but if all
-> you are interested in is testing the switch, do you care if the wifi
-> does not work?
 
-Well yeah, that is also i test things on my board using the kernel
-image generated by make menuconfig & make from OpenWrt source code.
-
-[1] https://kernelnewbies.org/FAQ/KernelCompilation
-[2] https://kernel.org/doc/html/latest/admin-guide/quickly-build-trimmed-linux.html
-
-Best,
-Rustam
