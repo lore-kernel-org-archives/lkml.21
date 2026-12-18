@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613659;
-	b=cll5WdJhWbussB8uMvonL/GITTkBv7Sh92vNYPzNocbKpW0hU2aYqngFFJQjESOMj7Tx
-	 4CSAMjgii33F3VWXNtj3npiWKHwYvTpS48/lek7WQyhwuBckBmlEhNGEK2itHIAuLYw1u
-	 WH6RJ/FHODSCTgvGHPPuQJPeNiOvDlXu7KYKdCpgdFzAkdnH5t/In8FcbOsowcSRJWfJ5
-	 iQr0jOtA0bVUGTMqhd6u6IjWZLveVq++VozJov7HvjCcEbNqKbvI4OP7AH/5O5+xAUbc7
-	 UeyrBlP7zEiht0IGzquRlZMImM6jWBPTOMMpPOwwOBZRhmbg6uoLkrQygNuCTk+iYgA==
+	t=1797613669;
+	b=ro5/DMGvBX4rjDpb5aQwR5ldQdyVyx2mqwzvc2kdbEfldX5tvVr6+ruJVaC7r8+HrubS
+	 pe3FzKeO2ZZKvEmq6PSpPCQDwK2qclLgb+khas+6gmalqMCs0Tj28DM6eO0oBF9YzyFas
+	 67P23dxg/5mrXBaA1eodNGa5TAcPr87EcEiUgZ5HY7BkOpqXZ8G0JVlGYmpeglullFM6+
+	 MzbGLvVVbh24bHRC3f42NCN1NdINj0fpyDXDDPxO1feCb+sZCnkLYwpDOQRhB8fKibIxw
+	 ogGcSI0iZh5gtIKlEtZRg3yr7xwtsOKsVtlCngi8HdTtxOiAJ+nhs9j0QOi4D7QgvBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-	b=JniBewuqnP4bTHJAsESuAx7+UIL2roa1M+uv/fc6nU2nCx8HDQN7OVNpaTEx/Hymqv0a
-	 8hd7E7/1mV8sysqVM/j9VFtbA8jseIZh08+1k0bv1p6Q+GQQOqDiVpmYlthZsrh5FO/+s
-	 FOcUu0E7U35LD7whZvHYE5WF6wmst2TmtkRp/vY7RNhOQU0V3pzOxEXndI/9tQkQ/5Mom
-	 rKyk7Rgveo+LDKuYtSLWE260LOjiTxZx3T1JQpq9miwow7FGbUScuJOc9WCCboN2Epp2r
-	 FTcKEBQ/n7j6JepGzfjd3BJrrdteqVTDCNJP1RTvEa1u65k1wFsNr0ZF7NX2vCRGTWg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+	b=2IU4m0c1sK7X+ge1p91cVzOvbow2mKyhQohLFKaZeZ3OQTMURARt7jdijGo9rKHsCaMU
+	 yIoozRRmUO3VekpbSd77oIW32QT4cZy8340tcqTLemGg9PQVg5whwmbd3WFMguCAPDDGu
+	 lmmdPkaUKS4G6ourJBinG9Mnze23nrQiw48BhSTI77n/urW5OdBiVynyZ0qs+bAe3uUps
+	 4ipxUIGM5ZPaEah5ebowsawFr5b41OIvaj5TMegt1Rz4r74lH7mxTz7ZwEUszaX6gdLsC
+	 qlojZ6061sCMUTaskVNUc40W9bSgN5FpQgMDYq21nXP1NHs+iPDqz6B0hAPpyC68zpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553EB606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553EB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376A7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376A7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c56b64846dbso207712366b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3JOLtMI
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cc758830601so1653393a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797613657; x=1798218457; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=RYkNLLj7/ewL6yu0wI0LYrUDjUBNVr6C/KHIWb7vfUa3yqlQeae20gMKiGF/aCRyQ/
-         U+yuW4LS5kmtcMnbDtMhCLq454edSlDmXQcFtK7kxxGjPWHa35lt1ojDZNJrXhkxLxmN
-         ew6J8JSp4VBCzpFWL5Q28f6XFv9/4msJjReBKThyfU3Ulktbl7HVsoXiFnAfC0N8PJcz
-         0kUHAHP/ZASePHTw3x8rJWzeK0bgqMgNIJCjrz04BQyIKKNvbu6nxb3Z9qEuSDDGnV3Y
-         VMWhOddFEMR/XJpyNGYcPKC+VBhQ02UHLtteCc+hGKIeIcMTigW0AFMishirt0j5uCyY
-         57lQ==
+        d=gmail.com; s=20260707; t=1797613667; x=1798218467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+        b=X3JOLtMIe9+V7MG3S4Mdup3zD9gynds2lAp/mB/+4MCwuwizVUHiWHG1bz7kBLl7zv
+         ciLOp5B5sgSNalZJxA7/oi9Dci6MTixyNfaC/emGgpwmrShNx0LmtB2neUd1zWMJdlch
+         0sV+D3mGxikdGxL2yEDceguUj8Ubhp9RXU1sv+YFPn/CHFqVlDI07Ej2ZcZZUmZSkpcG
+         QP0tMgu3jmnjA79QJYNPMKI5jQhC7b/d5Zg/p7QEhh6kmAEQFA71zIRxvZ3XLE51k4Of
+         RXzAI4uFxKEyWBvwTPkjaxES1seGSLM6oTjVKZo08Z55OE5aZVaenq6+kx0teUaADdm8
+         bPUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613657; x=1798218457;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
-        b=NTVfNtr9RuqmBQDqrpXpd3H6esHRfxNxSwbQ376QEhPLNzEyoUtNZzPbo4gzm8qWbm
-         MvOH+XRhRhQ4chB7AcWJgf6MmwdQ5pfKejjevoTE7Kq4Vu6/9yJR7M/zevPNszCltG1Y
-         mp7JC4C4RO3p3jzqsFkHKbVhID5en5Yz7N6TwShdTPUgsMjZfaTLmH/0SGrdY+YUFpSC
-         9Y42gv0NJOqkF/heuhU7KSSICDVGZNvHFTXayU8CK6IR6IL3Fw/XUjbGXzJ7cMTOzbW1
-         JQ12QE75eQksuXlis8Ckljj9H3zGH7LY0LKUk+bnHuS7YEeCFsAnXWFLguBQkPoXOrEQ
-         n/Zw==
-X-Forwarded-Encrypted: i=1; AL+hErECr3nxpqtwKUCRoJlEecfXcYbDDscDXGoe/xhB+lohC2HVqh2dcS6lnxIQ8VVk/uinjjq+TSnYUQ7jyp4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFl74jSb4KD+1jUYqW8KSx+nHj1vCAxWEtK7cgo6fs+EesFIbre
-	lnm+mBTuSxmdxUG1RuAQ9qB6UhOalAAIIoo75fw+0wrg9Qjv/NMjHeNjydNcdWv8kgU=
-X-Gm-Gg: AZFdTZfOp032i827wKhUPuU+Ul8gFBLSmD23QQ8X++frWVw9BCKKUde9Sn52ZmKUnxN
-	SNygsdSvCRDhgOyNCSTLyVq9Ea77o06qhg6ks1YkkJB7wjasXqZk+Fw75H/9j0RefHocxHbXRch
-	FSJBIN8LmdRsjpx9BOQCRcgeKjNS/BuQW36K60XUBtSuli8ajkZfmY3zNuBRwa53S0/N9S/ZB/H
-	7AzCkVAQMKgZuY/0DF0al0SBr8RI/Zmh0dYXPBeEIwfSFqxUj3h1wlktQNwIOXsBeWN1kpq5gQx
-	JrGDFBfvqj4V+l+QSXz0nRc28tgqDIMfCFZYv95ogORiTBsOlGiBN0/YBmvIC5ahDdAIbI0V7fk
-	lxwlr/rrXHbxnVF83L7FZ8JwRtynfQtoccI1Txe10fWDub+lmjSW2F9+F8gy7iCHRD4bDIyr6Ll
-	2xuYMJBM0IxiHYDNjUZTw7tImKvnVf4s6kqjbiv2QQFBn+ZJK9Sd2wQElQ4LYDLuK6lPKBuYO/9
-	7fRfnwMW1N4QCUD4nYt6jxCkrhO6DzBIFlHQj7llL34bkYp86oYV6eWi7wR+Pq8xiKJjMqyrCsS
-	9XORXf5BaWb5F4P3L1sedinPmRtlxjToASxFOR0DtPzvj5CwKJaYWV9s0171iY0I68zTjJ+0oW4
-	6NfQw2EykSmKcFAfEtQ4p7eptUaZl0dfzZfG2hA==
-X-Received: by 2002:a17:907:b411:b0:c57:4fd0:69d4 with SMTP id a640c23a62f3a-c5991481757mr37633366b.18.1797613656661;
-        Fri, 18 Dec 2026 09:07:36 -0800 (PST)
-Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm22683388f8f.4.2026.12.18.09.07.35
+        d=1e100.net; s=20260707; t=1797613667; x=1798218467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U1U0DwlynFWv9EGb06UBsgn0d0jqclfoStloKb6ZJy0=;
+        b=Oll8mq6TQj5Lk59aKYktHWSXGFDFv95Iu7o2SmATlzt2KpJW52wgdm59egHRi9xPLX
+         9PXc+SG5BkX53LEbILhv8BttvwVyRSActeloNQSo3G5b1nqnEPDEeCH7es9/nns94edz
+         mXlSPeVhZyJWyP8f1u69Bf0hnhgtvxEYs0TuVQG4osjqE02EJ87qDs0c1ghX7i/GkVaV
+         Eq9uyP2ZBrvtpjtTs9IyExa/kEzhnz+ifiEy4LoiTYrUipTRSe0j5aWVRguob0rijFO2
+         /Z28CzwNOMqSZHecyJKd3Z45qfZl8udum3r806fRK9DTb3n/yaLjolma6obO4l6znHJn
+         RbAA==
+X-Forwarded-Encrypted: i=1; AL+hErEE1CniUdd578VU0XSA4OqegAcdFhb0gQrtVdu6QMtwIo2+h98c8e+vK30JqfF0Mw15rrojO+5h5dmAUBg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERZJw5PNA2NaRQZgGHI7S+/+qheuIcvHPwHGUH75rA76/Rwhlj
+	/xwccmtROin+5l0WIjfmdG7JSTzW3u9Oni0Y7Sbj9nO21rd8OUIMyeVa
+X-Gm-Gg: AZFdTZc+Q74yQdiAKcdm2NBWbK3w+k//IWBOrm1fmUjnIXhiNKCMmWd7NTUf2GXZuAu
+	LzxQkumfOmK7CynM0ur3Ny6P3G7T6Sq0AQ0KTqDGQlLyzs2jHN3y3NYHs0D/L+FoIftOU4Md8Mj
+	/hb0pc+kPyKIuyoatgSna0vkZlyh5iTfPtvr7ufiVjiNp3B6ZODy4ahj3wdfzQmc8PvVGJAmqn/
+	/TlxDeuCc1LwFDwHw8btQPUJpzHN1Lw12PZiiq9N7Z/c33jwHaERpSbmCLykFxGA+t8sJML4xfW
+	3xx5A0FryPUwZnT6xo3wrkUXhjaLkIJpLwtJgV4ncrK+PZr4qfavFtP7XmwoIF2K3pvZQ40MpyY
+	8kqJzBqjtESeCmqY7TGKLHWlNseeTyXofNtO0fzQV2a13AtDoosuqXcJWqrcpIQr6XzhA+xm9pl
+	LBujmCgQ/M4lTsFjMNJ/3+87xwNSOmVX6RkLyWGZEG+JJxnZggdYszKrPNp+xwDgk4r+HQq9GQh
+	1wwgMimknIrK7akO4g2m5s0jzSFeAl1xir3qP8MY1M4AG4QDouGP5KAV0NEjwMxo8k0AOgYYq+8
+	MJ+Z29E6lnsApOoRJhr3J4QtZ0qQCu91Nxmj5aziCwCNxEHijTbc2wo7Zg+F3hpB4/1kAuVbNtX
+	t4hkfVP2cWtWvBjndT9/tSJqii//7fk+0gg==
+X-Received: by 2002:a17:90b:4fd0:b0:3b9:48ed:e89e with SMTP id 98e67ed59e1d1-3b970259f56mr4911949a91.43.1797613667428;
+        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+Received: from DESKTOP-GS8NDGJ.tail1c3199.ts.net ([150.117.25.129])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6aa88ccsm367299a91.14.2026.12.18.09.07.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:07:35 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:07:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-Message-ID: <ayVnvmKMc9WG-sTw@monoceros>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+        Fri, 18 Dec 2026 09:07:47 -0800 (PST)
+From: Tommy Hsu <toy26zq@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Michael Riesch <michael.riesch@collabora.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Tommy Hsu <toy26zq@gmail.com>
+Subject: [PATCH 0/2] media: synopsys: dw-mipi-csi2rx: Fix stream handling with routing
+Date: Sat, 19 Dec 2026 01:07:38 +0800
+Message-ID: <20261218170740.14325-1-toy26zq@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,61 +101,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cfu7qlys4bwye75e"
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
+Content-Transfer-Encoding: 8bit
+
+This series fixes two bugs in the way dw-mipi-csi2rx handles streams
+when the routing is not the default identity routing.
+
+Patch 1 makes enum_mbus_code on the source pad use the requested stream.
+At the moment it always reads sink stream 0, so it can return the wrong
+code, or dereference NULL if the routing has no sink stream 0.
+
+Patch 2 makes enable_streams and disable_streams translate the source
+pad stream mask to sink pad streams before they call the remote
+subdevice. At the moment they translate in the wrong direction.
+
+Testing: both patches are compile-tested only, with W=1 and sparse on x86_64.
+I have no hardware with this receiver
+(the mainline i.MX95 device tree has no camera nodes), so I could not
+write a reproducer or run v4l2-compliance.
+
+AI assistance: the bugs were found by an AI assistant (Claude, by
+Anthropic) that I asked to review this driver for bugs. It also wrote
+the fixes and the commit messages. I reviewed both patches and built
+and checked them myself.
+
+The series is based on the media-committers next branch.
+
+Tommy Hsu (2):
+  media: synopsys: dw-mipi-csi2rx: Honour the stream in enum_mbus_code
+  media: synopsys: dw-mipi-csi2rx: Translate source streams to sink
+    streams
+
+ .../media/platform/synopsys/dw-mipi-csi2rx.c  | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 
---cfu7qlys4bwye75e
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
- timer driver
-MIME-Version: 1.0
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.53.0
 
-Hello,
-
-On Wed, Dec 16, 2026 at 08:45:36PM +0800, Han Gao wrote:
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/platform_device.h>
-
-<linux/platform_device.h> provides of_device_id.
-<linux/mod_devicetable.h> provides many more *_device_id that you don't
-need in this driver and thus introduces unneeded and unwanted build
-dependencies. Please drop <linux/mod_devicetable.h>.
-
-> [...]
-> +static struct platform_driver sg2042_timer_driver = {
-> +	.probe = sg2042_timer_probe,
-> +	.driver = {
-> +		.name = "sg2042-timer",
-> +		.of_match_table = sg2042_timer_of_match,
-> +		.suppress_bind_attrs = true,
-
-Is it usual for timer drivers to have .suppress_bind_attrs = true? If
-not, a comment why this is needed would be awesome.
-
-> +	},
-> +};
-> +builtin_platform_driver(sg2042_timer_driver);
-
-Best regards
-Uwe
-
---cfu7qlys4bwye75e
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaFEACgkQj4D7WH0S
-/k7XGgf/dNfLN8YnRSmzFlm3nooyNkIa8qrieG4SmX+jpjl0Ho/Wkmc/eo9sF9BL
-rM2bsdmUgU33fT0B976RLXq5nolDf3TNuUKQ5mnuzrN/KrUWe2rR6bG7K8yATFzq
-nYfwmUCqpgnbrIrTFwbby8EaeNH2EcgWF4z1OZ4aYLCGkfds5UayVCLSdqvVV+Vs
-81l8+Ub6iqVpcAiNQYzrWp/2HBdVaxIEcyxPEv1Q7Jl9oWFAE+OCL05rTWn7j+fF
-dFY7QIvXGMJAjJCh9qO+fPftE3rs99xlTJkdLyfvlmdtuBtjX6r8aFPjLk/xsi4n
-aZgXueXN0oN6r5X7qx7ijiPk5/iEtg==
-=bQit
------END PGP SIGNATURE-----
-
---cfu7qlys4bwye75e--
