@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.201.172.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554544;
-	b=ucCkfRGGpiXi25ON9DkLJoqh4Fku6LF88zwQsVQujUgMGngfylilWG5BTV48fFkiX7Kr
-	 cMRvdglmApYX3mN7ETu7IIvgBI8tgS98twuCC6r0w4f6Y8Q9U53CbPusY3w1+TUjNyCY0
-	 ZlMn1GjpCm+W8B/exray9d5U1BbNpLx/QV8Anzqh9xxChvjHije7IEGnWhonBVX+3YHSR
-	 mEwdn3j0pooKk33USfmtSQipFtTnBasGl4GkJe14PR8n+OFabsvcz0nuYnVC+y8+u1hvs
-	 JgD/rVwB8jrc2Cova4ESvUTudJMr7ugWEYZ142E2KjHE/ZteCK18UtABCQ3gwjEkT9g==
+	t=1797554598;
+	b=To+i31AVwNmUagv6qznJtfgiyfwlUBiuonfYoSfOpRyLzrbprQRVe5n1dh75qar6l/AR
+	 k9zRmf8aZXoT9Bglzvc+2b6aGP82l8I1Xi0g1gCogiMz5wZwJV0nZ4BHEtNRiTcieDpKf
+	 YEBF1t7d5E8ze7bqrt15eGwIFFz173fJbSJ8TKNGWOqqFxvA40anooKEJMU15V7xPyG99
+	 aPV2WAHae3qXYHVoZLWLJvN8spvhP2u8g6W0t4DaHGa0VVNdS1P+8h8gRPQkbpV4s5EGW
+	 ufJgg/Lfo+pU/pms7l7YgBJNwXDIEp5bGlQ4SN9ostIAZxlQhTbD9MeiglkxG0wZuqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
-	 Mime-Version:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-	b=029URF9+j2jpJ7qLoUm0zAKpl5pavrTf63/Uoh6X4e5NcpsrF6sWV+ZXsarA+YdGr8sl
-	 G0luK0pouMt6czw5EPY0bWtK1OXYVgBZM3gzfundep/ULxyzKZxNTkEmfSGKDxYauvQ2K
-	 I/nWBqMPopTmjVoy4M4cA4KkU6M7HnhkbGM0QqvG/Z1csQRTIs7R3K52RjXNRAwAkYHYE
-	 JXq7oziXnA7yNULVL92SaNCvX8OKYGkPB6/P8deDDOqc+lTgfP5jj0Szuv1FfbLNsBYnq
-	 heEtLTkQCTDj1pDs3yX4Yks9JHuabW+h8p6kcPH1kg7i6kfbxloMetI8doaBOjpJwUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554598;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-purgate:X-purgate:X-purgate-type:
+	 X-purgate-Ad:X-purgate:X-purgate:X-purgate-size:X-purgate-ID;
+	bh=+Znntm2P4ga47Vp/B40KxHvE+vp01XbeCpph45K71SU=;
+	b=4btS2exu9shdabWg44FdG4vAWa/c3r1uz6qmvjGklNuxGAh7Wj108hlEPcIzWcZGqE29
+	 5JhrMPPDIiyuoUX7WFRG73fgjruvYR8neHcTkvYwlyGdujIMcPrZqJkuFVEpABrHZrJhX
+	 aJ13vS3GpO1KkgpSEDgATNUZCMkMHQ9R/sfp0GOfITWAChi+MYssXCGVCYtJzYezqiE/i
+	 0Bph/PVdVM9wGdSg5J3k2eTmEcgcgQx6FyMVH4YFShM17W0Pfdgl9BqJrpkwM3CVes2HC
+	 StvPhr7Od9OZByyQpMFACBJnRMiQrbgu6odCAgvCrRL/XAObzqhlYZoh1xJtEDjUZiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.de;
+	spf=pass smtp.mailfrom=mail.de;
+	dkim=pass header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r;
+	arc=none smtp.remote-ip=62.201.172.57
+Received: from shout11.mail.de (shout11.mail.de [62.201.172.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CBD606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CBD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B76606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B76606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0717e54b0so11378045ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:42:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797554543; x=1798159343; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-        b=d8xgNm7JSgzVPG9P49LqYQ5Atvu7/Ky9hOdMkQFsl+XtSx9NNhlDXSTlNPw68+LrhQ
-         EfemvCi9UIMRzYgpezVL/J/PYSQEcNMJ4IvsZRjo4TKXT+kmBVEOPnatFDxUMWcO76Jp
-         nQjWJ/3xNxPTtXwqFuJeCK1ZmBgoKceMdlmjEwG07A/w91aV1q5tsVuF7mXF6SzcHBXo
-         uMlFhS36BgSi9iedwpiyF9CO2xYBw4mzhl7wYdrDU3QrAjECWRLkCRTEbvtVvtuj7KaN
-         Boug3z4rDZ5e6zRFfGPbOTOVycUXlTrpgUNay4paG2eOm3en77hsEox/RShpSNPlRUuw
-         Hc4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554543; x=1798159343;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-        b=i8he3shygZaQ9Kl4pKhJLyBJmSTsSvYuQS9n+mW76b4ACq/zbVtZj4HZLp9+IQ2KK7
-         hbjjjZf8vGW2fEkBz3iHCXdmBvxkyS+qdGhKnCT2gmfmprN15IMj+tuftKyGAzfY1YBk
-         3193D9HSkWkbP5g12zacQ24eFRTMsqKjo8SekhFtB0veFqEr/SAM6rC7/x8dAQEIQQ+a
-         m5o1CPDl3on+rdSwpbAR05gmjdjkblqf1QSHa5rCw4bPq495YFPkLfMa1vzXnbs7Nxq3
-         kn0aYjEpZ7ufoA74VN7QLwJCHsq8ZUmao6IAIGAck9c1EefBzB6tSm5p72e5QQO/ecDO
-         orgA==
-X-Forwarded-Encrypted: i=1; AL+hErEjmasOtFsBXlo++fg7Fc48Kb6ZOnDf18MVw9aQniqlGOAOu5aeH8AZHU+nymrzx3w1MApGGdds+0ZXhts=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/TWdUZSmgU+0DjzRWv32IJ93Rum2RbKbX0FZ4WhICWqli9p3d
-	0Y+TOQkdYUJ7ApetUjIM00CIpH5BoR6rsjJ9sARbeiUxzi3bI6HKkXAbQl8xQE6cMVf3VybbLR7
-	gcpRjUQ==
-X-Received: from pjzg21.prod.google.com ([2002:a17:90a:e595:b0:3b4:51c7:396f])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2685:b0:3b3:b36e:8c40
- with SMTP id 98e67ed59e1d1-3b9701f3965mr2516729a91.62.1797554542751; Thu, 17
- Dec 2026 16:42:22 -0800 (PST)
-Reply-To: Sean Christopherson <seanjc@google.com>
-Date: Thu, 17 Dec 2026 16:41:44 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=mail.de header.i=@mail.de header.a=rsa-sha256 header.s=mailde202009 header.b=1fdrj53r
+Received: from shout02.mail.de (unknown [10.0.120.222])
+	by shout11.mail.de (Postfix) with ESMTPS id 8483524072F;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+Received: from postfix02.mail.de (postfix02.bt.mail.de [10.0.121.126])
+	by shout02.mail.de (Postfix) with ESMTP id 6383A2415AC;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mail.de;
+	s=mailde202009; t=1797554590;
+	bh=FKkFjSOhbWlpK43HNjOZQCF2g5vY95r44wxFe1Jv2ag=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:CC:Subject:Reply-To;
+	b=1fdrj53r/pCcSuJ+FwMFAoNE5BpLme5aUpDSkQb02h+lW+Mem3/AUKklbbnWQ3Qvk
+	 Lw4HASAVyGSjECaQz5UxM0c1f2X3lR4op+epN3x+gEJnBjI9vZ/DdECCeMLLuXx/2j
+	 l8yJ3NLkIPsN8VIRf6ax4XFf1BG6KV6fklAbZfHpSGajMGYA+0LrL6tNZC5a/nG7ET
+	 2NQ2bvQHgboQCF3QHLV4Rs1ZgU42tp74aaK0KCPnMmJapQk2+xC9fBOO3sPGUth0Gu
+	 jSXVc+jOGQF2nE7WUZiC589GSVUqSkWiAZifBD7x3YkbwTdd0ij/6OWQY1du1SvxYV
+	 u1JhJ0TkgY66w==
+Received: from smtp01.mail.de (smtp01.bt.mail.de [10.0.121.211])
+	by postfix02.mail.de (Postfix) with ESMTP id 3EC992405B5;
+	Fri, 18 Dec 2026 01:43:10 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp01.mail.de (Postfix) with ESMTPSA id 718A12406ED;
+	Fri, 18 Dec 2026 01:43:05 +0100 (CET)
+From: Thies Jahn <thiesjhv2@mail.de>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>
+Cc: Neal Gompa <neal@gompa.dev>, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] iommu/apple-dart: Reject stream IDs beyond the DART's stream count
+Date: Fri, 18 Dec 2026 01:42:55 +0100
+Message-ID: <179755457550.600.6748837817657374460@mail.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,61 +73,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218004144.10618-1-seanjc@google.com>
-Subject: [PATCH] KVM: selftests: Finalize vCPUs in the pre-fault dirty ring testcase
-From: Sean Christopherson <seanjc@google.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Mark Brown <broonie@kernel.org>, Oliver Upton <oupton@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-purgate: clean
+X-purgate: This mail is considered clean (visit http://www.eleven.de for further information)
+X-purgate-type: clean
+X-purgate-Ad: Categorized by eleven eXpurgate (R) https://www.eleven.de
+X-purgate: This mail is considered clean (visit https://www.eleven.de for further information)
+X-purgate: clean
+X-purgate-size: 2214
+X-purgate-ID: 154282::1797554590-86D848A6-238B0F71/0/0
 
-Finalize vCPUs in the pre-fault memory test's dirty ring testcase to fix
-a collision with an in-flight bug fix on arm64[*] (and for good hygiene).
-Once KVM arm64 requires vCPUs to be initialized when pre-faulting, trying
-to pre-fault will fail with -EBUSY if the test doesn't init the VM's vGIC.
+From: Thies Jahn <thiesjhv1@gmail.com>
 
-  ==== Test Assertion Failure ====
-    pre_fault_memory_test.c:334: !ret
-    pid=23429 tid=23429 errno=16 - Device or resource busy
-       1	0x400977: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 20)
-       2	 (inlined by) main at pre_fault_memory_test.c:424
-       3	0x416987: __libc_start_call_main at libc-start.o:0
-       4	0x416dfb: __libc_start_main at ??:0
-       5	0x400faf: _start at ??:0
-    KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy)
+apple_dart_of_xlate() takes the stream ID from the first "iommus"
+argument and sets it in the per-DART sidmap without checking it against
+dart->num_streams. sidmap holds DART_MAX_STREAMS (256) bits.
 
-Link: https://lore.kernel.org/all/20261207142851.3709151-3-justin.he@arm.com [*]
-Fixes: 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring")
-Reported-by: Mark Brown <broonie@kernel.org>
-Closes: https://lore.kernel.org/all/05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk
-Cc: Oliver Upton <oupton@kernel.org>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
+A stream ID between num_streams and 255 is set in sidmap, but the stream
+is never configured because the loops that program TCR and TTBR stop at
+num_streams, so the error goes unnoticed. A stream ID of 256 or more
+makes set_bit() write past sidmap: into the next stream_maps[] entry,
+where it corrupts the dart pointer that for_each_stream_map() later
+dereferences, or past the end of the kzalloc'ed apple_dart_master_cfg
+for the last entry.
+
+Only a broken device tree can trigger this, but it should fail cleanly.
+Return -EINVAL for stream IDs that the DART does not have.
+
+Tested with a userspace harness that compiles apple_dart_of_xlate()
+unchanged from the tree under AddressSanitizer: stream ID 16 on a
+16-stream DART was accepted and ignored, 256 left stream_maps[1].dart
+set to 0x1, and on the third DART set_bit() overflowed the heap
+allocation. With this change all three return -EINVAL and valid IDs
+are unaffected. Not tested on hardware.
+
+The bug was found, and the fix and this message were written, by an AI
+coding agent (Claude) that I run; I reviewed the result and take
+responsibility for it.
+
+Fixes: 46d1fb072e76 ("iommu/dart: Add DART iommu driver")
+Signed-off-by: Thies Jahn <thiesjhv1@gmail.com>
 ---
+ drivers/iommu/apple-dart.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-I'm going to chuck this on top of kvm-x86/next as soon as the lore link is
-viable so that linux-next stops failing, but I'll ask Paolo to grab it
-directly for the "official" commit.
-
- tools/testing/selftests/kvm/pre_fault_memory_test.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/pre_fault_memory_test.c b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-index 9588781fc540..1f4a7eedc916 100644
---- a/tools/testing/selftests/kvm/pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-@@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
- 	vm = vm_create(1);
- 	vm_enable_dirty_ring(vm, TEST_RING_SIZE);
- 	vcpu = vm_vcpu_add(vm, 0, NULL);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+
- 	gfns = vcpu_map_dirty_ring(vcpu);
+diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
+index d8302128b465..fa095d8ab399 100644
+--- a/drivers/iommu/apple-dart.c
++++ b/drivers/iommu/apple-dart.c
+@@ -824,6 +824,11 @@ static int apple_dart_of_xlate(struct device *dev,
+ 		return -EINVAL;
  
- 	/* A ring entry is a host page. */
+ 	sid = args->args[0];
++	if (sid >= dart->num_streams) {
++		dev_err(dev, "Invalid stream ID %u (DART has %u streams)\n",
++			args->args[0], dart->num_streams);
++		return -EINVAL;
++	}
+ 
+ 	if (args->args_count == 5) {
+ 		dma_addr_t length = ((dma_addr_t)args->args[3] << 32) | args->args[4];
 
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+base-commit: 426c963dc35117b206c5e74993efa201c8e8db85
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+2.47.3
 
