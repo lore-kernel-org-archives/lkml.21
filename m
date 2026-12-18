@@ -1,90 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606764;
-	b=a8zXnhM8c6zhjUrzeRqAgI9Ha0THJvhF2normpIHSriUHzHk26hga3lJDmRkbtE1KQiF
-	 U1RNGFsbjtXvY9gkG6I0jGOEK6X4ddudJxpllmeSmeCp2WkyQphvwb85EkKSsq9Z/Z1Dm
-	 SttiSKA0MpVO2QMHmj96VDNnLZ7QYF8lmrDW35+dVONMEKzf4vlhpnbzmvDpPw8/QLQwR
-	 E6arFWqvz18q8UOjX5tHt6jnQu+f35pABGC6WMh3qNI8CSmkxNm4zP312Vb9vcZtAF7h3
-	 Df+3bYL2ae98n26BmQBlrAY0ZuN6UlNnmhVOjGn2lGpT2EjaHQiLQwCC52WwKI/LqOw==
+	t=1797606765;
+	b=v7ONVlyrQfw7CpKC3PI/mFqotlxObXf5/wDTVh160OvH7SxQnqNC6fUiz8mqUPFpwJvQ
+	 MqAI/Rw/KUXh6cFPiLPHIBmV/bGRqq8aO6ud1734S3J0GrhIO4MGbvWBt5uGe8CtMM1Tf
+	 OnSl3O7YXIb9TbpA/wD3N1ERwjOnr0FuK2CpeJ6o+OqfA8oX2QdYNJu0dY2HTo/a8mglj
+	 tCVl0/bReKPSQk12pqtwgwEmMQEasIHsrUOHMvD8GNEFD0MhrgICHsCIrC4hRfvuzTYzC
+	 MiT/DRtmtpNsknYOE5WcQl4QStUnBjyGbp3lvtTT5PB8G6EA39wNlJwiUevp9CXa5Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606764;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KxqvMHHTDpZjuSYDzTy4nXRVENF1Q72lJ528UM5Mu5o=;
-	b=LEM9FFWEFFML4Nlb9N9GUsV/2jYh8cc0mnnNz2T91XiWR+Dtnhl8VYe+CGTxeP/NCTWc
-	 x7NGPsi1SyH6A5MtjU4h0tYZRLUqxBFLTPNj+F37EkcZ9i/TCGoDFOIApVkzclEhotWeZ
-	 rICdeygYofVuo7ZOCdtMImHE5s/Bws7tM71Zu/BJNfsgYq9V4MkFr2RWO3akAvbhhbhDh
-	 gdht1+4uST8b+ZDtDqS9F0jiPquoku3twtV+YT8YMvP8DHAyFMGPfbUJAxtY5YWli1QMh
-	 zUJv+kxvB8uAXX3MyagiTSPdRFXJokVZ6bzaA/vbIZChOmzcjDeJceAa0+SjlP+JggA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606765;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=xRv0Zo7bdOt998rVv2pnfi7ME2qkrNjXosjKxBrAJjA=;
+	b=Ou0Wjy+mZkFyjEvlDz9W2gJQIeJgqkuVNiQP5m16zowkpKOpcstWbPBkEihv4o6u3Owo
+	 6HblNfVf38F4EHzlkBhFvxZKfGs05hllrJHz+uNBmpw+zrrvuuLJH+DYXTv+2bH9hRuSU
+	 Z3iNYq1qLaRmbTlK8FNuaximFSt0zKNNBhA1D6B2fkePnxXbd8Cb2bl04sCkoGOWa9/rC
+	 V1/cxvDrvO7MlZ3HNXJ2Id+H0JOpxJtKUowI8Er/YpHKAq43cdG18Zwa5Qj7CXVxtsMBC
+	 lsv1mrR/dUOlWCq5hegsnLSmDN/YDLt33tfBOCgADbua5SV7W39SG7pSnoAWMuzoyMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=INqZjkkS;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=iS6wjh0i;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Q7C4ozVV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HEtBU393;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E87606A6B8;
-	Fri, 18 Dec 2026 15:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E87606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62CB606A683
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62CB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=INqZjkkS;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=iS6wjh0i
-Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfBPf1374923;
-	Fri, 18 Dec 2026 10:12:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=KxqvMHHTDpZjuSYDzTy4nXRVENF1Q72lJ528UM5Mu5o=; b=INqZjkk
-	SPpRCoKYYnOHvJMOV1KoLa0FEJ51/shMOlS4+vFxAb/XAOO4eKF/xjHBVqCIF9TV
-	Wfb66imrgWm5h04L6A7gW0uFDtQWP/LeFHkyUQ2Rv+lAYBWGkdhGxnCBZz/f6ZJj
-	nGWibJrxQqbzF0ZNOaareUyo00Kyo8JGlNJjD/jZV1UY7C9l/qEsrMThuGDSfFz1
-	gx718Q6WOZ/dOldqjz6fHBa8fTymmmiqohrGsmKSHwxnlR7LSgybt9V1501FFqUx
-	J8IZv1eq/MCP2hBIt826b1L/wiuZhJi/xIWgQrqlsuvIDZbTuOOUadwYHzeQyKC0
-	ceIBOh2FVTYdtlA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=KxqvM
-	HHTDpZjuSYDzTy4nXRVENF1Q72lJ528UM5Mu5o=; b=iS6wjh0imDKejkpzhAg39
-	s1KuBVl7XyL15twQInnpLWeDHY0og+7g3VgnQDFU6Ygd5HIlKCl9Yf5LL+Iar5NV
-	liJ8VRVbqJlshlTXRI8pnA8W2t390ZOhXUy/wV8W6YZ+VrlL3ZjD0Bz+Qxj3Vjt3
-	XKj3fB+Lr9zcgHgauPbqw9QO133pb5y3Y6dkTO8OqBkVbbH60AJQjDNArwJLojVr
-	2ZFwDsmsi2K4JA0WNBNbz30ueJGFa/hlHkKM+zy50kq0zwvLK1Fjiu5H3eyfSGvV
-	nhKu72rOEJbxTK14m+2IgZFHil52t59w7tu6Q/HbSO9fAyH5xeZrqNLHr2L3E6q5
-	w==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jmetcym9k-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:12:29 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFCSSM032779
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 10:12:28 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 10:12:28 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 18 Dec 2026 10:12:28 -0500
-Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFCDIq011112;
-	Fri, 18 Dec 2026 10:12:16 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Date: Fri, 18 Dec 2026 16:10:27 +0100
-Subject: [PATCH v3 07/21] iio: adc: ad4170-4: Fix output data rate on
- AD4190-4 and AD4195-4
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Q7C4ozVV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HEtBU393
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 6751113008E2
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:22 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:12:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606737;
+	 x=1797610337; bh=xRv0Zo7bdOt998rVv2pnfi7ME2qkrNjXosjKxBrAJjA=; b=
+	Q7C4ozVVlSrj7CejbZTUlDOtzvV72SNNbnR/XOrQH1sHSMEL24DcrnUAm4JL85kh
+	RNOOoE34UVgxFlIbINEYs2TfL7qUCrmt/+K+vq695WKpUQlofxUWOm85KyPS4Sch
+	vCHLA4VLTFIIxho5gUOb8089FujW7EPlp3tQ+0B84KBiqb/3Scb8J79ASXgHJA5s
+	YrsNh+5gCZG6u2yfhRU96vhC9Rarcmdea6gkTRGOj1wCCZoLRiUDuMmTvPVtVZVJ
+	FwBAJhNHp0R2rSgZOqEKh7HMjb5HwoYr6nTf5RFIiWyE6jcZU8+lIIxNbJhtQxbH
+	ksd61i8SzB+zXfn4ANW8Xg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606737; x=
+	1797610337; bh=xRv0Zo7bdOt998rVv2pnfi7ME2qkrNjXosjKxBrAJjA=; b=H
+	EtBU393vihwWOdm95rkgk0r4Usyy856hXDOKAAgOUfokboFT69uVAhRucRixftQS
+	fURfJ4+9Ijpywnr/ZrQmGhFSCKy4uS/6mUZnFB7gZN0D6WwlfNOVxlBHHrOen/Wr
+	zdibwv/SSnPntyrVCB/tMAvXGU0epAoYOFHTpwoy6khxg8+Yyp67Dc6aB7Z/3WbF
+	BnP15/e5XQuFiBH10pwS1Hwmju33pgCv8UnNIZwJV58Aw6Y8nqny7/yesCXbYl6s
+	9mRl+RoK4+KGbZ38DPjxoO4oFmdU3YxyXET0A95pi596L13sUgDfeS5E715CLwRv
+	r9ePnwWQOunOdv56gowDA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797606737; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:UlNqL+kCFoRFOnclpEfZJxXqgrA4Sn18j6J8mecoW2G7CFP
+	Gq8WQaODlSZ4IKQ29KJRZJGNt1vsU0GEHAZMEvvLX2OYZVM/0jiurnLJ9z7aXaNC
+	Dm12H545ukypkKZOu84BRrp4Wpu1rC2IJumPkX0waMveT+txfR0t8g3tALhPYTQA
+	mP9zdgHpvIIOkg3V2rv3ID9F1W6JjxSvELRuMDW+yhzuwG81lB6L84qhQ+KTKSNy
+	Nlh0L+7V+BUkzMnUzEh0R98lJzOpPoRWiL0utS/fXNuXRasqosu/lgzTZLKFKR6x
+	oxvjNd/qKdSgEdwvuSOTQOxxnKIKAXeONvkrH8A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:m75r+PZ/ShRCDAwvfeSJ0jc/Vk30mBgT57t7Ht0LsA8=:e64BOsqsQxO+haZ9PXgfHGhCrDOXXdCm4vkEoPnMrcw=;
+X-ME-Sender: <xms:UU0la78iq37nweK-r24r-q3tXwGD3wM1ehsv8KG4bdNlrKoNoWB7Kw>
+    <xme:UU0layg5uDX3NEhrELGuf-53zWsLwalgdCdiQn2uIQ-PbIN_7rF8bP7ENxQU6HboD
+    x32zvVRDoEqsIi0cMLuj3bqengpG0eI2W_xBUhBJnU-N680vSVSJJfM>
+X-ME-Proxy-Cause: dmFkZTFBk78j23J+WFPpF5OHVMx6y3Xl63pFl7iLhsRnw3rW7zyz2TLupSICDHa1mcncvr
+    hqGNx/fBaF+8BPLmZwrSTA91YfkWn7q14nTbBCmBB+jMccuyW4Kw9S7UJd0JgTwvknvG4l
+    QP2S+Of7rkFyloxeZ7CthFwOj3wwV9fA3Qv8+iMhopDmVbuu/qBAz/joJseLh33Dvz3fF3
+    iodLOjgi1DNaMsIpG/qeBW54iRz/r00b8WmDq9972F/Ncjyk+FwzqWvmoz/PAn7Ezx+urX
+    BbQ748FT1rtdhy0El4UwuqDXWvtDS5Ou16Fvt5PxjCo5gGTGE17XBtoNTY/eZISDLAssZD
+    achTzLPJMmiHLJNQx79AhOqZYHtWMYU44+OslNbFMkWAc1zSegTsiAqJh7MGEFzri4H9om
+    qdqiH6fyhln9QeNYmhiYz+XEb10YaG/vn4eWN400scTMvKG6HPo01rOAMj1zYBzzEgc175
+    Lmkmgqyns5mLCIm6KDJid5UruwqSb/cIEl8AP/6Qj6fTFvQkdb+9BviY2ga0ziWE7VjlNK
+    RSR4tOxCqGMrGenHLlWG5d0O6lv3QhG61SlzvKqsG7PJ5KtKkofNLgWZzl6RgDiKPwSZDF
+    FXLf142/j4cawW+ybp26DAjrau6F6pcIUM/J16lcMu/tzQBDXu1RRVK12MnQ
+X-ME-Proxy: <xmx:UU0lay1N0QKDhRRnm9-3NmCJTvsUIHzYthmpoPTq5-s-QTVs589O8w>
+    <xmx:UU0la7aSWf2WI8zr8UmUBottkGtvjBbkni6o8Rp9ndmOmBoLgXjiEw>
+    <xmx:UU0law5xR154IulJ8S19Ls8ONpaYxz-nVYe6f4XIf-QdUX_9oDqoLA>
+    <xmx:UU0laxJY4g91GD0tcZzvgIYiYXU6iN0x9BJMBQzFKpAPaHki8asQEQ>
+    <xmx:UU0la67LRCBnMv-JDhjXnl7a6Y45vS5Mj7Wp2S-1gFth4Wk4zt69ySpX>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 10930B6006E; Fri, 18 Dec 2026 10:12:17 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+ Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
+ Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>,
+ Kees Cook <kees@kernel.org>, Andy Lutomirski <luto@kernel.org>,
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?q?G=C3=BCnther?= Noack <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
+ netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH RFC v3 01/15] cred: add a cookie for the process
+Date: Fri, 18 Dec 2026 15:09:37 +0000
+Message-ID: <20261218-b4-ofd-seals-v3-1-93593b025d9b@bacik.io>
+In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,184 +144,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-ad419x-release-v3-7-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        =?utf-8?q?Nuno_S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof
- Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Ana-Maria
- Cusco <ana-maria.cusco@analog.com>
-CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=4059;
- i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=MM+4KaOA3j2mXhWv7zEhA3+IbIJUnZzySAl41vXOkfI=;
- b=J/ctfpCeBa4TN7yUX7BWz1StPccrN0pdie0KmD9vmzhSKjLFNdxKoxBZTXo0ZDyPL7d0MOnCT
- THtw1PMD/EXB/YhZF/9JbqnD26fDHCZQEQO5YHsg6RzP9GPE4pT5wuA
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX3rtp/jnX9XBe
- VCsnOh2AaGysxW+xk9SC4kpihhANja0dtt7lSpNxyJW3R1XVJO+QMWGJGTx9m4INifyu11+gbeK
- y0lLg8Xw31AW9QWeOz9dwk2b57SAjOnRpACSwuiBFSBkkUO9XmOs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX/jMKaahYZb2A
- 4lHXayv+DAv9dqO/9A3Cb2uz7dqHNqfa/+JYKDWNPzjdx35vLt+hUKCCxyyt3qNIJsQ5VPkPOKB
- osfeIamw3AP3dKmQk3J+uEfL4k87Yn+xQfg8/WTNKUj0xqlTZdyqs8HvPKYVsh6KnWfc3W2cdqv
- NUwXe4UfZGCD7z2rBZFfoySp7xaqrB1NhKoMLbl8LnUcTnPrWQtSFaZvAhA81gSBEVzUaw37Kl+
- rX1NWUUEMa6v/EVsiKG8vndhETIqiD5q+rTWjhpbCGtrJJteHQGWUA3qyLaGJwYdk+Bh6pJjL3F
- UT3CsAZEDE6i2Z/l6HUeXlCVItAqzKF8i9yEIOFxMz2KGYBTECD3OQ387NdoaUFNoKiQxa38LCh
- aT3eOPvpyKZbDG8yLZPYTMLQRDbAZVjL/chUXF2XVG7f+jQqJx9KrqNQPZ8q4LSDmC0TgunEJLb
- r1WYOu+n5Ar5dMK4pfA==
-X-Authority-Analysis: v=2.4 cv=JJOuIMKb c=1 sm=1 tr=0 ts=6b254d5d cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=OmVn7CZJonkx5R5zMQLL:22 a=gAnH3GRIAAAA:8
- a=pzBHx4Tfc4aFZkoC4qIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: YLU2JnMhbldpiAjnFmtDWyR8es6bySDP
-X-Proofpoint-GUID: YLU2JnMhbldpiAjnFmtDWyR8es6bySDP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 spamscore=0 adultscore=0 impostorscore=0
- bulkscore=0 clxscore=1015 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-The main clock divider (CLOCKDIV in CLOCK_CTRL) defaults to divide-by-1
-on the AD4170-4, but to divide-by-2 on the AD4190-4 and AD4195-4. The
-driver uses the undivided input clock for the sample rate table and the
-conversion timeout. On AD4190-4 and AD4195-4 this doubles the reported
-sampling frequencies and halves the calculated settling time.
+F_OFD_ADD_SEALS needs to know if it was the current program that opened a
+file.  f_cred has the credentials that it was opened with, but they don't
+say which process they're from.
 
-Add a per-device clock_div to chip_info and divide the main clock by it.
-Initialize each channel's FILTER_FS to its reset value of 4. A fixed
-default sampling frequency assumes a 16 MHz clock and can make probe fail
-with -EINVAL for a valid external clock. For example, with a 12 MHz clock
-the default filter on AD4190-4 runs at 46875 samples per second.
+struct cred already has the keyring of the process, so add a cookie to it
+too.  fork() and execve() set a new one, just like they drop that keyring,
+because the child and the new program didn't open the files that they
+inherit.  Threads, setuid() and so on keep it, because that's still the
+same program.  So open() doesn't have to do anything, and struct file
+doesn't have to grow for this.
 
-Fixes: 5731f2a06c0f ("iio: adc: Add basic support for AD4170-4")
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+struct cred grows from 184 to 192 bytes, but that's what the slab already
+uses for each of them.
+
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
+ include/linux/cred.h         |  1 +
+ kernel/cred.c                | 15 +++++++++++++++
+ security/keys/process_keys.c |  1 +
+ 3 files changed, 17 insertions(+)
 
-AI-assisted review identified the probe failure with a valid external clock.
----
- drivers/iio/adc/ad4170-4.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index f36d4bc2af29..d4a7654bb28b 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -194,7 +194,6 @@
- #define AD4170_SPI_INST_PHASE_LEN			2
- #define AD4170_SPI_MAX_XFER_LEN				6
- #define AD4170_NUM_CURRENT_SRC				4
--#define AD4170_DEFAULT_SAMP_RATE			(125 * HZ_PER_KHZ)
+diff --git a/include/linux/cred.h b/include/linux/cred.h
+index 7fb1663a5fc68..1681c264453f7 100644
+--- a/include/linux/cred.h
++++ b/include/linux/cred.h
+@@ -143,6 +143,7 @@ struct cred {
+ 	struct user_namespace *user_ns; /* user_ns the caps and keyrings are relative to. */
+ 	struct ucounts *ucounts;
+ 	struct group_info *group_info;	/* supplementary groups for euid/fsgid */
++	u64		process_cookie;	/* which program it's for, never reused */
+ 	/* RCU deletion */
+ 	union {
+ 		int non_rcu;			/* Can we skip RCU deletion? */
+diff --git a/kernel/cred.c b/kernel/cred.c
+index 5e10e0bdd11e9..98a27ef036e28 100644
+--- a/kernel/cred.c
++++ b/kernel/cred.c
+@@ -8,6 +8,7 @@
+ #define pr_fmt(fmt) "CRED: " fmt
  
- #define AD4170_INT_REF_2_5V				2500000
- 
-@@ -211,6 +210,7 @@
- #define AD4170_SINC5_MIN_FS				1
- #define AD4170_SINC5_MAX_FS				256
- 
-+#define AD4170_FILTER_FS_REG_DEFAULT			4
- #define AD4170_GAIN_REG_DEFAULT				0x555555
- 
- #define AD4170_ADC_CTRL_CONT_READ_EXIT			0xA5
-@@ -374,18 +374,22 @@ static const char * const ad4170_sensor_type[] = {
- 
- struct ad4170_chip_info {
- 	const char *name;
-+	unsigned int clock_div;
- };
- 
- static const struct ad4170_chip_info ad4170_chip_info = {
- 	.name = "ad4170-4",
-+	.clock_div = 1,
- };
- 
- static const struct ad4170_chip_info ad4190_chip_info = {
- 	.name = "ad4190-4",
-+	.clock_div = 2,
- };
- 
- static const struct ad4170_chip_info ad4195_chip_info = {
- 	.name = "ad4195-4",
-+	.clock_div = 2,
- };
- 
- /*
-@@ -437,6 +441,7 @@ static const char * const ad4170_filt_names[] = {
- 
- struct ad4170_state {
- 	struct mutex lock; /* Protect read-modify-write and multi write sequences */
-+	const struct ad4170_chip_info *chip;
- 	int vrefs_uv[AD4170_MAX_SUP];
- 	u32 mclk_hz;
- 	struct ad4170_setup_info setup_infos[AD4170_MAX_SETUPS];
-@@ -2471,7 +2476,7 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
- 
- 	if (!ext_clk) {
- 		/* Use internal clock reference */
--		st->mclk_hz = AD4170_INT_CLOCK_16MHZ;
-+		st->mclk_hz = AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
- 		st->clock_ctrl |= FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
- 					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
- 
-@@ -2498,6 +2503,8 @@ static int ad4170_clock_select(struct iio_dev *indio_dev)
- 				     st->mclk_hz);
- 	}
- 
-+	st->mclk_hz /= st->chip->clock_div;
-+
- 	return 0;
+ #include <linux/export.h>
++#include <linux/cookie.h>
+ #include <linux/cred.h>
+ #include <linux/slab.h>
+ #include <linux/sched.h>
+@@ -224,6 +225,15 @@ struct cred *prepare_creds(void)
  }
+ EXPORT_SYMBOL(prepare_creds);
  
-@@ -2614,6 +2621,7 @@ static int ad4170_initial_config(struct iio_dev *indio_dev)
- 		chan_info = &st->chan_infos[chan->address];
++DEFINE_COOKIE(process_cookie);
++
++/* For a new process, or a new program in one. */
++static void set_process_cookie(struct cred *new)
++{
++	guard(preempt)();
++	new->process_cookie = gen_cookie_next(&process_cookie);
++}
++
+ /*
+  * Prepare credentials for current to perform an execve()
+  * - The caller must hold ->cred_guard_mutex
+@@ -246,6 +256,8 @@ struct cred *prepare_exec_creds(void)
+ 	new->process_keyring = NULL;
+ #endif
  
- 		setup = &chan_info->setup;
-+		setup->filter_fs = AD4170_FILTER_FS_REG_DEFAULT;
- 		setup->gain = AD4170_GAIN_REG_DEFAULT;
- 		ret = ad4170_write_channel_setup(st, chan->address, false);
- 		if (ret)
-@@ -2628,12 +2636,6 @@ static int ad4170_initial_config(struct iio_dev *indio_dev)
- 			return dev_err_probe(dev, ret,
- 					     "Failed to write CHAN_MAP_REG\n");
++	set_process_cookie(new);
++
+ 	new->suid = new->fsuid = new->euid;
+ 	new->sgid = new->fsgid = new->egid;
  
--		ret = ad4170_set_channel_freq(st, chan,
--					      AD4170_DEFAULT_SAMP_RATE, 0);
--		if (ret)
--			return dev_err_probe(dev, ret,
--					     "Failed to set channel freq\n");
--
- 		ret = ad4170_fill_scale_tbl(indio_dev, chan);
- 		if (ret)
- 			return dev_err_probe(dev, ret,
-@@ -2926,6 +2928,7 @@ static int ad4170_probe(struct spi_device *spi)
- 	if (!chip)
- 		return -EINVAL;
+@@ -316,6 +328,9 @@ int copy_creds(struct task_struct *p, u64 clone_flags)
+ 	}
+ #endif
  
-+	st->chip = chip;
- 	indio_dev->name = chip->name;
- 	indio_dev->info = &ad4170_info;
++	if (!(clone_flags & CLONE_THREAD))
++		set_process_cookie(new);
++
+ 	p->cred = p->real_cred = get_cred(new);
+ 	inc_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
+ 	get_cred_namespaces(p);
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index c878a5f8d47ca..f4652c6bc8dcf 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -999,6 +999,7 @@ void key_change_session_keyring(struct callback_head *twork)
+ 	new->ucounts	= old->ucounts;
+ 	new->user_ns	= get_user_ns(old->user_ns);
+ 	new->group_info	= get_group_info(old->group_info);
++	new->process_cookie	= old->process_cookie;
  
-
--- 
-2.43.0
+ 	new->securebits	= old->securebits;
+ 	new->cap_inheritable	= old->cap_inheritable;
 
