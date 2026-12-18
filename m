@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608908;
-	b=dmF7WN9k0cFzCFh6SqyBVCpxCkqcIDRW/v/xM4akNWp60L2VXVAQ989AvgpvSiG13v/4
-	 eUix7R4UT9qlNygeduUakeUqlS27FneEUXw/LKbPoNfoSLCiJmGaGdEYZOVW/tDJF5osW
-	 KnYnKo4G4L841h8IZUvBfHfRw49oIzkJxHgPi2eLRjroGTxQNpeHHSddm1senIdjt83wh
-	 csgHN6WhmpZCalq7h1S67P15boxPrYvEeL5eMke5tXKmfP2jguEMRhlpbMIJdkIq6JQd8
-	 cPiwaucz0Nx5eWix+0cDXu9J0W7+vB3+MvVWjGcj9FPXpNnXabqRmcapra4aP3Oly7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608908;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6nHvL45JvjX13OI7Xb8zavgXY8HLwjpzwqTJBe/LOnE=;
-	b=OGykkWEPsCNMtV4yMmTKhs27U1XOHc+3rOa8xgZhdgL25dcgblVhi+sRUaHNQjY536lB
-	 S25moB6N8MA2MsuKTdjWjw1BKldE/xgRIUz8qS2XJEueTvLfI2h16Kdgna5zm/fnx+pj+
-	 H8tRRTYX5KVcMFe5MCkZ5lVJnMSAShM5beIIp3yz+A1DphYtXytaBULQdJ4P/irId6/dX
-	 unbIeUQmy0fmQw9JfM06H+K776vooSfAO4t8zOEbIztFED2Hnu2t0ly1KuOeabkCwyFQZ
-	 Qurhy8nIIYe1BjI4k7/UDimMawsC1koX175ni9vO68iBWbaVoHu47pPfLE4ARoA4/AQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vWqcKMvm;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797608909;
+	b=WxW+swPHPGuXF978Yp6Tim+pa+awG37y13hXhZLWcQCSIEXlraageZ2YvTDZG82Q0Y6e
+	 gfwbyIuIuNAsqL3puYC4OwqIZ+v9p2gOx0yQNjWGebuoX3YPK3I+HPltUYPiHh+JOvIpo
+	 72gB9gpAZreYKdYoc8R7fZmLi7mAtINgyI576kWkYdR+hY7Wx1j4Lg+tkABVEC8jQftbB
+	 qqG3BugbA454+ZhrZb3CYnIhS+CELjWC8mJXHFAHOskP/7FGfmIO5to2oeaxBRKr/LmkF
+	 DmBYxWNb+6l+ZVJztB7RnBt1j0CMcdA+hKtEg3k+bef6qeOVY64XDpRE8+Z4399A8hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	b=1c+SB0k5uVbu8xINd40tXqz4SdP9ikUbzdKcnCsJyA1klSsmdWq0tandBGnAdMJC2qXR
+	 AJRP+3zGtJY0NeO29WTIRJcY5xWrBquvWqRnnp+EecIojNxERsVYVVhiwWAbiJOzJktbt
+	 wkQIfWr0DhPEN31lZmdSKAOH6HCOoipuXTYK5EiO1d3Y1Hx67HdI8dhyf+OOxXaGJnZuT
+	 J67zD8XmEFtBjAaECU4C/THSDS1e3b9Z9cprq8RZ1LYrysfTo86FExueyxmeXYA4ZfgzE
+	 T+fqOa8ieWptFVe9lar4yaJa/sf2FREfp+jtqS0RjHjkSROXfFJnZlH9UTopX1yxsEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfS7eGuX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8B7606A69C;
-	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8B7606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2798606A33E;
+	Fri, 18 Dec 2026 15:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=vWqcKMvm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797608902;
-	bh=6nHvL45JvjX13OI7Xb8zavgXY8HLwjpzwqTJBe/LOnE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vWqcKMvmkS82FSvVciwKHhLcYzRgd7V1z+wxr5/v/+IPBSaZer0OH1RjlyUjUHV3o
-	 5MQRtn4TlUUHEqY/KOMewKD23w6aory9xpKdY1TAGw1LAO79Yl/ldUYcLlaoyhA4wm
-	 HpQDNLX15CannJSHtQVRp4gEzbofN2V+k9WMM01woWi+V9saJaaQYdGYVAx1Rcr8yV
-	 2WFsBbXj+GRmZIfAkWjuJce8y2wPSW3/acgfQEr3Ncjt1Fpp12VrrQlwUSOfYgDoHO
-	 pmD35v+X5Rl4G6g1kI+gzqq/mXBh94r9Tt99Sn0pkk/QwAASaYIohgyROF7/+FarB8
-	 WGvMSQqCaNV7Q==
-Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x6t1CzhH8;
-	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: juri.lelli@redhat.com,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	vincent.guittot@linaro.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	tglx@kernel.org,
-	anna-maria@linutronix.de,
-	frederic@kernel.org,
-	will@kernel.org,
-	boqun@kernel.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it,
-	tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org,
-	longman@redhat.com,
-	ridong.chen@linux.dev,
-	tj@kernel.org,
-	hannes@cmpxchg.org,
-	mkoutny@suse.com,
-	shuah@kernel.org,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	parri.andrea@gmail.com,
-	m.szyprowski@samsung.com,
-	kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com,
-	linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	oleg@redhat.com,
-	brauner@kernel.org
-Subject: [PATCH v1 13/17] sched/deadline: Cap the runtime left of a constrained task at dl_runtime
-Date: Fri, 18 Dec 2026 10:48:14 -0500
-Message-ID: <7aea466d166320bfb6bc37750d918cd1133d2836.1797608828.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
-References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfS7eGuX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797608908;
+	b=OTVG7K5y6WnQhEmJ4B8cJAy3fpdNQe66H62+YzSuwlc5pUhiPslrRIwJFHsFUevpylr/
+	 GcTgnHRPm6ugSIOAs72M0AISE2hU+i/yjv2wAbyB/qeFyeMJzZj/dJq2AfO5i/jiImA6/
+	 1TK01vFFM66wl9yRmes2Taw+pl2k2xtXq4X6Z83WOShNbgzew1WRWONzYluMex6d046Hb
+	 LNjutk9rT6J8LYQBjBTx3wSmw5wOJybms+jOOLyBvDamrR8vf4+ycdBeyNu92dhTdsWis
+	 y4W8+9v2esCjyB8IabZKVXafRndKIQy/ITUeDpvyjK86FYWveZG/xH2AT6qtccIdjcQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797608908;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	b=mBNvSeIb+2Lxcq0R7V+NzBIilRs+4yTl97cAZ14W32Vnsf2tED5zANSaiIvbofILs9q0
+	 /dW3MFckbkq876+J723VG15hH9dlTyD7tY/kORSJ/YZVci/M1VAFqylYxCRlDPK0egIN9
+	 OWQo9mpLUFJNfmkaorzBoNkXXeEAn4EIxHmQtifpJPYWGlyCCbxjNpBtPrnjMR5x3PQis
+	 uiMzf8e7BEwA14aIzfEzJb/2/JyRGDpw3yUKVBv9rSdlhgw656SQw2Fn/mfl2ZTmay6d0
+	 r9yX73RhuL3+Ec/LNBXykYDxehKbBdglFRR9wfdZ2vErHnt4u8xWCBKiaaXBUwz58Uw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 879971F00AE7;
+	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608908;
+	bh=scd6YdMnbmjTs1OCtNpF99YmZ/iHBJPvwvDzOKaghrc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=JfS7eGuX3RveMQEreqG9iaZ5vi/zVPQifWPsbytFbJGyi6DMyoag1kfZneWuq+UWw
+	 /ZzCcL/7gjvfl6IxyFdVggEqgNCynQBofpYOtC0KO6XUmJzv17GYFFn0147jYa3Qlg
+	 uXz+ZWU3XGMw3hxBlvbkQvSrjrkQk9/guIJXPkQ8nREfc81dEQD/ejzlP6cA3g9m9Z
+	 YGZ7z+Xwr7TYJuNQlLaq5th7zkktt2J4uqfJr+yuy8z02V4kU+03rsWpBSGEWZcZ0d
+	 Fd3NVVPPIzAKJFAymt2BO0JB5vY/P68hMuI/pms3kveLkl7zpDTpX+Glk0o0gKS1H0
+	 RuR5W1qdPO5lQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 12E6E55392;
+	Fri, 18 Dec 2026 15:48:27 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 15:48:26 +0000
+Subject: [PATCH v2] drm/exynos: Remove conflicting framebuffers before
+ registering
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,85 +83,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-drm-exynos-aperture-remove-v2-1-8d86649ed765@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBAG0KuQWTsJlJ80XsW4aOFTakJLZoBgC
+ He36vJt3kEKCVC6FgcJtqAhxQxzKagfXXyCw5BNpjRdZSrLg0yM/R2TspshyypgwZQ2sLNNU/v
+ Wdi085WAWPML+y2/3v3X1L/TLd6Tz/ACcdgcofgAAAA==
+X-Change-ID: 20261218-drm-exynos-aperture-remove-a8443b5865eb
+To: simona@ffwll.ch, sw0312.kim@samsung.com, airlied@gmail.com, 
+ krzk@kernel.org, inki.dae@samsung.com, kyungmin.park@samsung.com
+Cc: peter.griffin@linaro.org, linux-samsung-soc@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608906; l=2589;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=pqtFO1aDA2Z89IsYMYCXSZiGKbt/bOQso5mkB+wWQMc=;
+ b=eteKdQPkZWzIkXb6TePRZ0dRZszztRDNPu8zXT8fp632DZJevXR0ifEbttguD9W1nq0fT98QE
+ NW2fBPSuJjUBtwa3b+9jsq3/ZuO+Dhu7va2qmnibkbXlHAydPFXmvA/
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-After sched_setattr() shortens the dl_deadline of a constrained
-SCHED_DEADLINE task, its next wakeup can leave it more runtime than its
-new dl_runtime.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-sched_setattr() keeps the runtime and the absolute deadline of the
-task: the new parameters take effect at the next period. At the next
-wakeup, update_dl_entity() checks the runtime left against the new
-parameters. For a constrained task, that check uses the density,
-dl_runtime / dl_deadline:
-- Commit 2317d5f1c349 ("sched/deadline: Use deadline instead of period
-  when calculating overflow") made dl_entity_overflow() compare with
-  it: "We care about if the runtime can make its deadline, not its
-  period."
-- Commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for
-  suspending constrained dl tasks") cut the runtime of a constrained
-  task that overflows to density * laxity.
+When booting an Exynos platform with a bootloader-provided framebuffer
+(e.g. simpledrm via simple-framebuffer), exynos_drm_bind() currently
+registers its DRM device without removing conflicting firmware
+framebuffers, leaving two DRM devices claiming the display.
 
-Both bound the runtime by dl_runtime only while the deadline is at
-most dl_deadline ahead. After a change to a shorter dl_deadline, the
-old deadline can be farther ahead. The check then keeps more runtime
-than the new dl_runtime, or computes more.
+Call aperture_remove_all_conflicting_devices() after all components have
+bound and before drm_dev_register(), but only when at least one physical
+Exynos display CRTC (EXYNOS_DISPLAY_TYPE_LCD or EXYNOS_DISPLAY_TYPE_HDMI)
+has been registered. This avoids tearing down an active firmware
+framebuffer when exynos_drm_bind() only binds virtual VIDI or
+non-display accelerator components (such as G2D or GSC).
 
-For example, take a task of 50ms every 100ms, with 49ms left and its
-deadline 99ms ahead. Changed to 8ms in 20ms every 100ms, it would wake
-with 0.4 * 99ms = 39.6ms. Admission control already counts the new,
-smaller bandwidth. So other deadline tasks could miss their deadlines.
-
-An implicit task is not affected. Its check compares with its
-bandwidth, which keeps it within its reservation for any deadline.
-
-Fix this by keeping no more than dl_runtime before the check, for a
-constrained task. A boosted task runs on the parameters of its donor,
-and is left alone. The runtime left is signed and can be negative, so
-compare it as signed.
-
-The wake_constrained_new_params case, added to deadline_bw_test at the
-end of this series, tests this with a sleeping task. It fails without
-this patch, and passes with it.
-
-The Sashiko AI review found this.
-
-Fixes: 2317d5f1c349 ("sched/deadline: Use deadline instead of period when calculating overflow")
-Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-Cc: stable@vger.kernel.org
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- kernel/sched/deadline.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Changes in v2:
+- Only call aperture_remove_all_conflicting_devices() when at least one
+  physical display CRTC (EXYNOS_DISPLAY_TYPE_LCD or
+  EXYNOS_DISPLAY_TYPE_HDMI) is bound, avoiding tearing down the active
+  firmware framebuffer when only virtual VIDI or non-display accelerators
+  (such as G2D or GSC) bind.
+- Link to v1: https://lore.kernel.org/r/20261218-drm-exynos-aperture-remove-v1-1-f8a2977016e8@gmail.com
+---
+ drivers/gpu/drm/exynos/exynos_drm_drv.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 42d9cacf7401..673d62daf727 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -1146,6 +1146,22 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
- {
- 	struct rq *rq = rq_of_dl_se(dl_se);
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_drv.c b/drivers/gpu/drm/exynos/exynos_drm_drv.c
+index 9ee3008..ad8cc6a 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_drv.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_drv.c
+@@ -7,6 +7,7 @@
+  *	Seung-Woo Kim <sw0312.kim@samsung.com>
+  */
  
-+	/*
-+	 * Cap the runtime of a constrained task at dl_runtime before the
-+	 * checks below. They let it keep up to its density times the time
-+	 * left to its deadline. After a change to a shorter dl_deadline, the
-+	 * deadline can be more than dl_deadline ahead, and that allows more
-+	 * than dl_runtime.
-+	 *
-+	 * An implicit task is checked against its bandwidth, which keeps it
-+	 * within its reservation for any deadline.
-+	 *
-+	 * A boosted task runs on the parameters of its donor.
-+	 */
-+	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
-+	    dl_se->runtime > (s64)dl_se->dl_runtime)
-+		dl_se->runtime = dl_se->dl_runtime;
++#include <linux/aperture.h>
+ #include <linux/component.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/platform_device.h>
+@@ -24,6 +25,7 @@
+ #include <drm/drm_vblank.h>
+ #include <drm/exynos_drm.h>
+ 
++#include "exynos_drm_crtc.h"
+ #include "exynos_drm_drv.h"
+ #include "exynos_drm_fb.h"
+ #include "exynos_drm_fbdev.h"
+@@ -282,6 +284,13 @@ static int exynos_drm_bind(struct device *dev)
+ 	/* init kms poll for handling hpd */
+ 	drm_kms_helper_poll_init(drm);
+ 
++	if (!IS_ERR(exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_LCD)) ||
++	    !IS_ERR(exynos_drm_crtc_get_by_type(drm, EXYNOS_DISPLAY_TYPE_HDMI))) {
++		ret = aperture_remove_all_conflicting_devices(exynos_drm_driver.name);
++		if (ret)
++			goto err_cleanup_poll;
++	}
 +
- 	if (dl_time_before(dl_se->deadline, rq_clock(rq)) ||
- 	    dl_entity_overflow(dl_se, rq_clock(rq))) {
- 
--- 
-2.47.3
+ 	/* register the DRM device */
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret < 0)
+
+---
+base-commit: c4edc0fc0f5d6878548448c593fe115ab25d00fa
+change-id: 20261218-drm-exynos-aperture-remove-a8443b5865eb
+
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
 
