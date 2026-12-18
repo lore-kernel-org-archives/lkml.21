@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797618602;
-	b=ovw8vRH8+qELWD+NMDuDiEUJJFNXhw4rhv8CffbybHrlwaFv/Djw2MMno2FN5rDMFc0E
-	 /kAcw1R7yNZyMq6zQDsb/Rjj9SDG4jwcQ+PKJPPRFWsB1RyXyqepudp6ApykTQ2q+ajS6
-	 35L3gYKqBu+y3kt3+q4nyKxrUxq50tuBwZq4suVB+pxyHus4l2klSPlpPb+MgMhnepOoI
-	 FefTCnVA96Wkiuf5X2Og9Gqbn2eY3qGLuz4W9MhG6tLOVupheg09nyF3i3zZo58xVaSm/
-	 zklLUuSJ18M/Xevh3C/mSBuFzm+jHFe2RfFXhtc1Fy/6UQSIT46mCIHt7cedNvEEB3w==
+	b=LD90zTNPT/uzj6YsV2xsym9CoUMjpXtyZEtNeTLTDykr3oQemOGMQi8u6dwWKHQRXcJO
+	 ftE4tkKZc/vCHeX4T0h2A5khUOPbwPNmIijh9a5WpMta6XtKD/XiCLlurzxgZe5YQflOB
+	 PH5ZmS+77qRjqBYz/C208xJbI9mKp8e0ABd9PGoLA2OLCtyZwPGr71AqdqHxj6LC8vtWn
+	 4wiqg+QbmKSBf34HLY51Nm5XJ4/n2tdXnc+4R9neL5RYW1C4JbP6+gzkNdOoeOWQGRsHw
+	 Xt95Q6OtxatEPHf/iEENzZ7VOy0E0VeIQJ9FNlh5o8loUITAI+sEKbjqs1f+KU/XHDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797618602;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=47PGCUaPQd58I9RmdZJSnMmgeT1sipkPtrRQ8v9zTeM=;
-	b=mUJR1pW+59VK2S5/bh6aAZka+6I6UcIOcMMt7Xr6rix8kh34VInkIr1FK12uPI34Ds+4
-	 7zj5dM7zAGfNIITijccV3xxf3bV7PyzZWO1QpBahzBjT7XyuPFTvRD4R8T5hi2YKtYynd
-	 VfkFscgYcGgUaU4HO7wkAOhYAmqwuuj0dvQHpE/D33pVSxRlzlx23bbeSAcdyzHbGJXPg
-	 3AqeixgQsgSeZkqTjFYD7AFxSr0MAaBRY24t4ZXliywmQjOg0shX696Uu4f2XvT9iF/7a
-	 i0AW2KcU9AmCIVgwsXNguwqbig0jUXPfFOxEcy8+QXutPUBNg9GH5FiMOuQqqCVZL6A==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
+	b=iE67Pdaz7RO4AjRGmv2U+hXvzWFxY/PjTKAB0rL8hUIUn+L00l2g24uJVrWxd1xxsYCc
+	 KO2haPGtflgM9umLToXHl0GSUTbbhlxfoPgPeweyWSy6UxnphdqWGxn3YrecYRnzM45qs
+	 GcDkF12ZEpqI7YQIQh7E345rYjyJPR3mzD6W1lglp1uIPJUlXDR2wQNLjL/mjhG8MsRaV
+	 MeBBehKDNAYyGceF+I52YVEyvY6Q4bn0RduRuTOIzRHhzDBqX7nQ4DQz484FzJB25anxh
+	 1EazoCIYUP8DyXcKGrT6msYMSPoN/bsH7ZfBRd5UicNuXXH8ZGcAhnAZ2Vo2G8paZIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sECxGFI5;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F0C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31D8606A338
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79F0C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31D8606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sECxGFI5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 95F45C01332;
-	Fri, 18 Dec 2026 18:30:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 78712608AB;
-	Fri, 18 Dec 2026 18:29:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83DA7103C1006;
-	Fri, 18 Dec 2026 19:29:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797618594; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=47PGCUaPQd58I9RmdZJSnMmgeT1sipkPtrRQ8v9zTeM=;
-	b=sECxGFI5nnRW0RtEDqIZsOrC/1jFSfKNCl8WJOiRFJg9IJFpSYq2DAwzcxeP5c0PqNQ2RP
-	B8htzt/9OReeSJF3rRJuDBkduor6mREqick/JVW24MbE2Yw5bx0hzZwTJF11TY084TyY/w
-	g7dKkKOVmhpbADAGNErahGGwLdJ0FD04v8b4NNR8nxqy/RrpOf/K780IcNV9/ZDkeikqAv
-	NiQXNIZlD2jofvfaVkG13vssNvebRwWtW45cby65x3V/gM4XTP/a32zo4EUorjGKbijGu4
-	aqvmE57nOrgdEfSvOFXGYXcaDmE7Wq1/3142vEeDFYhJp10/4iVJ0bzoQQCEtw==
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Date: Fri, 18 Dec 2026 19:28:01 +0100
-Subject: [PATCH v8 12/42] drm/vkms: Reference-count vkms_config and
- vkms_config_connector
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1c00498b961so867333c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:30:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797618601; x=1798223401; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
+        b=WucQusl4HlU9Tc+C1cSscHTBT5uyJGAbfdA4q/3MF7VUEeC/vxmtLJwNEMaMYqZ3xs
+         9JhscWIJOngxgKFayNETno585y4whGK4e/lFBIolC0iVZVVPnQflpPuaruhbrU97d4tf
+         CN36/0IJgjSQw0Qox+Fom+dVNbdVP2y/p2p306ZF7Ai5IYw4lhHU/VOgBEnsfL3CPolR
+         SM60Tt/rgXiw3XdNfjmmAr5EaOKk23X9mfs/ppFqqjr2oL7gjQ5DM7js6/l4bOfOAbmJ
+         lsQzrBlqx+hnnytslL9Dby71tLOUwXOkigyza/wP1NNfUjXgBUNzbDB+bOlenLrKZKvG
+         o7xQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618601; x=1798223401;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
+        b=jA7Vsc+zz1OlAgC/0VFJjUdjK0bLKgCG9aFyCP3JJqNH2pTCe7YbYte38PQEfO+/VJ
+         PhWKpbemEPZBw2u9ughupcphGdGoxvC/93bzyLxZ942XE7RLL79qEtNjqnWTi2u5I+nV
+         HeR9t1x8U1kuCpXF8sLc2bIySnhqWnLmsB7spCUMu8OM7D140DMHnSJ7vQWD+UklRMKd
+         AHihSpEnI2c+kv42CxGDcyxl4sgcVF6W5KLiSH8dCGEiWXerTHPfWJdw3OmLrDjT4EE2
+         KZmLkeHM8thiv/+g7CMANh18srtu8ceYS6Ew46ksMziB6+gMsT0j/i4aoBwmNOoa0wcz
+         xO0w==
+X-Forwarded-Encrypted: i=1; AL+hErHKAyks4x0wHVEFVp7+tcqlEhavkYns0iXZNfZCjd4kMV51LQPQim3xCSlPypChAyvBF+f2qs8xTnKaZ/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExK1Z3aYnhdNtXmGtX5JdKObbeko0WqWgLh8i2frWhFFm1o1xD
+	Iz29g53kCyx13QBrIMFVk0IPvnZ23Mso/C2fRyp6RQeYWsN9KaiyuXM=
+X-Gm-Gg: AZFdTZeAgEfkU53oovskPph/KYWU0nEDzCaAG4Dj+zd6RaSKAv7OpehBgS3BV1Uwn4l
+	HxudpdzEStg5me4pSRfgaffYxkQJUltNaqzVO+6Z2EbvICrdHJvbHNbAbwA+WnsbExz8Ki+CfiJ
+	3QgkrvdYEmliU1EQv4lmBFj/t4LjChISz3WgYMBrW2MWmxXsvi+CKciQuR2gvbnNOKVLvtA6CSa
+	LODiDr6XDNPwMS6x1e/N6aTw3XJJ8VDVhUz1lcQP6tb8J9wqp0cR+vFtNZTF3+KU4fBZZUkvJSu
+	vT+GUq6Z9czoGgjPvjC0SBjHCoaDMf47bIMdct3/QYwPYbHFsE0FzsvzVxyR0JCj1ogngwov4he
+	L+u9b14THMNSV5vy0eqfgCNEbpoamcSF18XEAwpLOfIRbSjyeny8SqsMWZAGHfz26bqUIxr4wo+
+	H06SYm9UTSeibNd0pLnuIz0pxUMRkynbhXiIMOo/mSjIeo38t3Cj107PkXp3U9rOUNdfqX7LKEI
+	X1K0Ta2mHrnIVodNIdjR88aUECzi5sPWPLKcqmziY6Qdo4pKs950kszmvJ6CxHH0bABUum8clWV
+	XLH+YZTKoyOY6LWikXJnxsOr/bPOuwvOV7Fmb42bikgZbByolhe8bsNObZR6Ejg1Rv4rC7cnce/
+	a3fVooXz60Eqkd/xrLpKDaESxxOdPDcAKigoEceNFFeynw4J3sh1uV8c0c2Jl5En+m5Y=
+X-Received: by 2002:a05:701a:6991:20b0:1ba:97e5:8d82 with SMTP id a92af1059eb24-1bc0c203f03mr6159859c88.32.1797618600979;
+        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
+Received: from localhost ([186.158.238.108])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm27426654c88.6.2026.12.18.10.29.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,403 +88,128 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-all-config-v8-12-009c1c59b71a@bootlin.com>
-References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
-To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com, 
- Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Lucas De Marchi <demarchi@kernel.org>, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com, 
- victoria@system76.com, thomas.petazzoni@bootlin.com, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, markyacoub@google.com, 
- Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12779;
- i=louis.chauvet@bootlin.com; h=from:subject:message-id;
- bh=1W/gSv0IfG0K9aggaBh25WulUKZJm1MujPtjd6L3wBs=;
- b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs38yPtj+MW5j1f7DUS2ypezXeGZu+AiJXAq
- CUxhA3ghI+JAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOK4NxAAprVJTEwB+kYT5JogFWb8VY9wUCWPpl8
- paqCRSqCqy1FbiDscPjtGD9crPj19I7GcvXAfi/EtbLLv+e1K/QCZ7FeYzNbn0JGz1immnMApvq
- 1y5p36eMVYvkZSjqAeW3I+WBfZb6kqp6wle2qUizsunyKhi0G89/eTGw1viTmm4Kxe4AEUVDpVI
- AyeNnfm8YOP2umbWkjqSq6bV6B0E2KN7sRJEQ4pmC0U5aAqwn6YIIQxs3wPXTNqm0UKWmF9MMW0
- DMCOm/HV30Cgw37BF6BQT+daDAqGvmI2BolTmCkoBjdMCXsLm4EiSeXDLkAxOrQoNoz9ViYwvDS
- Sr+rLFZXR8m8OxH3p4U/NwLim6YM7LtXFZ2+RbjcB84x4Wec6069xGl7MUZJsoZywrp9+FkqTFo
- 7uobOjs9W2t0lwKqgVXM1lms0QxNzbIvDHr11Oqu7Zt435O/6oJBDjcUaTaGRoNUe+k7Hyw7sft
- TFUXqSekfvGuO54Sbx2S+RrpHcSb/oOj0WH38s/MnexHd9Et5aQeYdlT8cvykJmsciJgToPqAE3
- snrYvQrfPXHXaDwPyLsG7sCUVyMtuOKzpMyzbqCWUrYyFZU8jIiKxYErpSm6FDWudN5BOovzXtP
- Q7CKbtiyHBHJB8LPJmS+6WFjfHDcoIVl9BdkBmPgCopiVMlgZtAY=
-X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
- fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 15:29:55 -0300
+Message-Id: <DNO2LY6LKBKQ.YRQPPQZRNXX3@gmail.com>
+Cc: "Brigham Campbell" <me@brighamcampbell.com>, "Christophe JAILLET"
+ <christophe.jaillet@wanadoo.fr>, "Jori Koolstra" <jkoolstra@xs4all.nl>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, <devicetree@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
+ OLED controller
+From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
+To: "Javier Martinez Canillas" <javierm@redhat.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <cover.1795008752.git.nico.antinori.7@gmail.com>
+ <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com> <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+In-Reply-To: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
 
-The configuration objects are referenced from places with independent
-lifetimes: connectors keep a pointer to their vkms_config_connector, the
-DRM device outlives the configfs view, and userspace can delete a
-configfs directory while the device is still running. Freeing a
-configuration when its configfs representation disappears can therefore
-lead to use-after-free.
+Hello Javier,
 
-Add explicit get/put references to vkms_config and vkms_config_connector:
-a configuration destroyed while still referenced is detached and kept
-alive until its last reference is dropped.
+Thank you very much for the review!
 
-The connectors list owns the initial reference of each connector (taken by
-kref_init() in vkms_config_create_connector()). A connector does not take
-a reference on its configuration at creation time: the configuration
-already owns the connector through config->connectors, so the opposite
-reference would create a cycle that plain krefs cannot reclaim. Instead,
-vkms_config_destroy_connector() pins the configuration when the connector
-is detached, so a connector which outlives its configuration keeps it
-alive until its own last put.
+On Thu Dec 17, 2026 at 8:04 AM -03, Javier Martinez Canillas wrote:
+>> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
+>> +				  const struct iosys_map *vmap,
+>> +				  struct drm_framebuffer *fb,
+>> +				  struct drm_rect *rect,
+>> +				  struct drm_format_conv_state *fmtcnv_state)
+>> +{
+>> +	unsigned int dst_pitch;
+>> +	struct iosys_map dst;
+>> +
+>> +	dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
+>
+> I think this needs to be after you calculate the rect? And then do
 
-Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+I think `ch1115->width` is the correct pitch. What is set as `dst` here
+is `ch1115->hwbuf` whose size is the same as the panel size.
 
-Fixes: e822da2d6a205b79429509e111415a0a04864c05 ("drm/vkms: Add dev_lock to protect creation/deletion of vkms devices")
----
- drivers/gpu/drm/vkms/vkms_config.c | 70 ++++++++++++++++++++++++++++++++++----
- drivers/gpu/drm/vkms/vkms_config.h | 49 +++++++++++++++++++++++++-
- drivers/gpu/drm/vkms/vkms_drv.c    | 32 +++++++++++------
- 3 files changed, 134 insertions(+), 17 deletions(-)
+>
+>         dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
+>> +
+>> +	rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
+>> +	rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGHT=
+), ch1115->height);
+>> +
+>> +	rect->x1 =3D (rect->x1 / 8) * 8;
+>> +	rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch1115=
+->width);
+>> +
+>> +	iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect-=
+>x1 / 8);
 
-diff --git a/drivers/gpu/drm/vkms/vkms_config.c b/drivers/gpu/drm/vkms/vkms_config.c
-index 31671dc09223..cccb5e0dc800 100644
---- a/drivers/gpu/drm/vkms/vkms_config.c
-+++ b/drivers/gpu/drm/vkms/vkms_config.c
-@@ -9,6 +9,8 @@
- 
- #include "vkms_config.h"
- 
-+static void vkms_config_connector_release(struct kref *ref);
-+
- struct vkms_config *vkms_config_create(const char *dev_name)
- {
- 	struct vkms_config *config;
-@@ -27,6 +29,7 @@ struct vkms_config *vkms_config_create(const char *dev_name)
- 	INIT_LIST_HEAD(&config->crtcs);
- 	INIT_LIST_HEAD(&config->encoders);
- 	INIT_LIST_HEAD(&config->connectors);
-+	kref_init(&config->refcnt);
- 	mutex_init(&config->lock);
- 	mutex_init(&config->dev_lock);
- 
-@@ -113,8 +116,9 @@ struct vkms_config *vkms_config_default_create(bool enable_cursor,
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_default_create);
- 
--void vkms_config_destroy(struct vkms_config *config)
-+static void vkms_config_release(struct kref *ref)
- {
-+	struct vkms_config *config = container_of(ref, struct vkms_config, refcnt);
- 	struct vkms_config_plane *plane_cfg, *plane_tmp;
- 	struct vkms_config_crtc *crtc_cfg, *crtc_tmp;
- 	struct vkms_config_encoder *encoder_cfg, *encoder_tmp;
-@@ -130,14 +134,33 @@ void vkms_config_destroy(struct vkms_config *config)
- 		list_for_each_entry_safe(encoder_cfg, encoder_tmp, &config->encoders, link)
- 			vkms_config_destroy_encoder(config, encoder_cfg);
- 
--		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link)
--			vkms_config_destroy_connector(connector_cfg);
-+		list_for_each_entry_safe(connector_cfg, connector_tmp, &config->connectors, link) {
-+			/* The config is dying: drop the list's reference on each connector */
-+			vkms_config_connector_put(connector_cfg);
-+		}
- 	}
- 
- 	mutex_destroy(&config->lock);
- 	mutex_destroy(&config->dev_lock);
- 	kfree_const(config->dev_name);
--	kfree(config);
-+	kfree_rcu(config, rcu);
-+}
-+
-+void vkms_config_get(struct vkms_config *config)
-+{
-+	kref_get(&config->refcnt);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_get);
-+
-+void vkms_config_put(struct vkms_config *config)
-+{
-+	kref_put(&config->refcnt, vkms_config_release);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_put);
-+
-+void vkms_config_destroy(struct vkms_config *config)
-+{
-+	vkms_config_put(config);
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy);
- 
-@@ -613,19 +636,54 @@ struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *c
- 	connector_cfg->config = config;
- 	connector_cfg->status = connector_status_connected;
- 	xa_init_flags(&connector_cfg->possible_encoders, XA_FLAGS_ALLOC);
-+	/* refcnt starts at 1: this reference is owned by config->connectors */
-+	kref_init(&connector_cfg->refcnt);
- 
-+	vkms_config_get(config);
- 	list_add_tail_rcu(&connector_cfg->link, &config->connectors);
- 
- 	return connector_cfg;
- }
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_create_connector);
- 
--void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
-+static void vkms_config_connector_release(struct kref *ref)
- {
-+	struct vkms_config_connector *connector_cfg =
-+		container_of(ref, struct vkms_config_connector, refcnt);
- 	xa_destroy(&connector_cfg->possible_encoders);
--	list_del_rcu(&connector_cfg->link);
-+	if (!connector_cfg->unlinked)
-+		list_del_init(&connector_cfg->link);
-+	vkms_config_put(connector_cfg->config);
- 	kfree_rcu(connector_cfg, rcu);
- }
-+
-+struct vkms_config_connector *vkms_config_connector_get(struct vkms_config_connector *connector_cfg)
-+{
-+	kref_get(&connector_cfg->refcnt);
-+	return connector_cfg;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_get);
-+
-+void vkms_config_connector_put(struct vkms_config_connector *connector_cfg)
-+{
-+	kref_put(&connector_cfg->refcnt, vkms_config_connector_release);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(vkms_config_connector_put);
-+
-+void vkms_config_destroy_connector(struct vkms_config_connector *connector_cfg)
-+{
-+	/*
-+	 * Pin the config, then unlink and drop the list's reference. If this
-+	 * was the last connector reference the release callback runs right
-+	 * here, so it must not walk config->connectors (already unlinked)
-+	 * nor free the config (pinned). list_del_rcu() because a concurrent
-+	 * dump may still be walking this connector.
-+	 */
-+	vkms_config_get(connector_cfg->config);
-+	list_del_rcu(&connector_cfg->link);
-+	connector_cfg->unlinked = true;
-+	vkms_config_connector_put(connector_cfg);
-+}
- EXPORT_SYMBOL_IF_KUNIT(vkms_config_destroy_connector);
- 
- int __must_check vkms_config_connector_attach_encoder(struct vkms_config_connector *connector_cfg,
-diff --git a/drivers/gpu/drm/vkms/vkms_config.h b/drivers/gpu/drm/vkms/vkms_config.h
-index f2654457f651..86e7bd6a268f 100644
---- a/drivers/gpu/drm/vkms/vkms_config.h
-+++ b/drivers/gpu/drm/vkms/vkms_config.h
-@@ -3,9 +3,13 @@
- #ifndef _VKMS_CONFIG_H_
- #define _VKMS_CONFIG_H_
- 
-+#include <linux/cleanup.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
--#include <linux/rculist.h>
- #include <linux/mutex.h>
-+#include <linux/rculist.h>
-+#include <linux/rcupdate.h>
-+#include <linux/string.h>
- #include <linux/types.h>
- #include <linux/xarray.h>
- 
-@@ -26,6 +30,8 @@
-  * @dev_lock: Serializes vkms_create and vkms_destroy without locking the whole
-  *            configuration. Mandatory lock order: @dev_lock then @lock.
-  * @dev: Used to store the current VKMS device. Only set when the device is instantiated.
-+ * @refcnt: Reference counter, starts at 1 (owned by the creator)
-+ * @rcu: RCU head for deferred freeing of this object
-  */
- struct vkms_config {
- 	const char *dev_name;
-@@ -36,6 +42,8 @@ struct vkms_config {
- 	struct mutex lock;
- 	struct mutex dev_lock;
- 	struct vkms_device *dev;
-+	struct kref refcnt;
-+	struct rcu_head rcu;
- };
- 
- /**
-@@ -119,10 +127,14 @@ struct vkms_config_encoder {
-  * @config: The vkms_config this connector belongs to
-  * @status: Status (connected, disconnected...) of the connector
-  * @possible_encoders: Array of encoders that can be used with this connector
-+ * @unlinked: Set when the connector was unlinked from config->connectors
-+ *            by vkms_config_destroy_connector()
-  * @connector: Internal usage. This pointer should never be considered as valid.
-  *             It can be used to store a temporary reference to a VKMS connector
-  *             during device creation. This pointer is not managed by the
-  *             configuration and must be managed by other means.
-+ * @refcnt: Reference counter, starts at 1 (owned by config->connectors). The
-+ *          object is freed only after an RCU grace period
-  */
- struct vkms_config_connector {
- 	struct list_head link;
-@@ -131,9 +143,12 @@ struct vkms_config_connector {
- 
- 	enum drm_connector_status status;
- 	struct xarray possible_encoders;
-+	bool unlinked;
- 
- 	/* Internal usage */
- 	struct vkms_connector *connector;
-+
-+	struct kref refcnt;
- };
- 
- /**
-@@ -227,6 +242,23 @@ struct vkms_config *vkms_config_default_create(bool enable_cursor,
- 					       bool enable_overlay,
- 					       bool enable_plane_pipeline);
- 
-+/**
-+ * vkms_config_get() - Acquire a reference to a VKMS configuration
-+ * @config: vkms_config to acquire a reference to
-+ */
-+void vkms_config_get(struct vkms_config *config);
-+
-+/**
-+ * vkms_config_put() - Release a reference to a VKMS configuration
-+ * @config: vkms_config to release the reference from
-+ *
-+ * When the last reference is released, the configuration and all its
-+ * sub-components are freed.
-+ */
-+void vkms_config_put(struct vkms_config *config);
-+
-+DEFINE_FREE(vkms_config_put, struct vkms_config *, if (_T) vkms_config_put(_T));
-+
- /**
-  * vkms_config_destroy() - Free a VKMS configuration
-  * @config: vkms_config to free
-@@ -462,6 +494,21 @@ void vkms_config_encoder_detach_crtc(struct vkms_config_encoder *encoder_cfg,
-  */
- struct vkms_config_connector *vkms_config_create_connector(struct vkms_config *config);
- 
-+/**
-+ * vkms_config_connector_get() - Acquire a reference to a connector configuration
-+ * @connector_cfg: Connector configuration to acquire a reference to
-+ */
-+struct vkms_config_connector *
-+vkms_config_connector_get(struct vkms_config_connector *connector_cfg);
-+
-+/**
-+ * vkms_config_connector_put() - Release a reference to a connector configuration
-+ * @connector_cfg: Connector configuration to release the reference from
-+ *
-+ * When the last reference is released, the connector configuration is freed.
-+ */
-+void vkms_config_connector_put(struct vkms_config_connector *connector_cfg);
-+
- /**
-  * vkms_config_destroy_connector() - Remove and free a connector configuration
-  * @connector_cfg: Connector configuration to destroy
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index d25fb0d63bbf..7e4ae3ac0841 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -160,8 +160,12 @@ static int __vkms_create(struct vkms_config *config)
- 	struct vkms_device *vkms_device;
- 	const char *dev_name;
- 	size_t num_crtcs;
-+	/* The device keeps the config alive for its whole lifetime */
-+	struct vkms_config *cfg __free(vkms_config_put) = config;
- 
--	dev_name = vkms_config_get_device_name(config);
-+	vkms_config_get(cfg);
-+
-+	dev_name = vkms_config_get_device_name(cfg);
- 	fdev = faux_device_create(dev_name, NULL, NULL);
- 	if (!fdev)
- 		return -ENODEV;
-@@ -178,8 +182,9 @@ static int __vkms_create(struct vkms_config *config)
- 		goto out_devres;
- 	}
- 	vkms_device->faux_dev = fdev;
--	vkms_device->config = config;
--	config->dev = vkms_device;
-+	vkms_device->config = no_free_ptr(cfg);
-+	scoped_guard(mutex, &config->lock)
-+		config->dev = vkms_device;
- 
- 	ret = dma_coerce_mask_and_coherent(vkms_device->drm.dev,
- 					   DMA_BIT_MASK(64));
-@@ -214,7 +219,8 @@ static int __vkms_create(struct vkms_config *config)
- 
- out_devres:
- 	devres_release_group(&fdev->dev, NULL);
--	config->dev = NULL;
-+	scoped_guard(mutex, &config->lock)
-+		config->dev = NULL;
- out_unregister:
- 	faux_device_destroy(fdev);
- 	return ret;
-@@ -261,21 +267,27 @@ static int __init vkms_init(void)
- 
- static void __vkms_destroy(struct vkms_config *config)
- {
-+	struct vkms_device *vkms_device;
- 	struct faux_device *fdev;
- 
--	if (!config->dev) {
-+	scoped_guard(mutex, &config->lock) {
-+		vkms_device = config->dev;
-+		config->dev = NULL;
-+	}
-+
-+	if (!vkms_device) {
- 		DRM_INFO("vkms_device is NULL.\n");
- 		return;
- 	}
- 
--	fdev = config->dev->faux_dev;
-+	fdev = vkms_device->faux_dev;
- 
--	drm_dev_unregister(&config->dev->drm);
--	drm_atomic_helper_shutdown(&config->dev->drm);
-+	drm_dev_unregister(&vkms_device->drm);
-+	drm_atomic_helper_shutdown(&vkms_device->drm);
- 	devres_release_group(&fdev->dev, NULL);
- 	faux_device_destroy(fdev);
- 
--	config->dev = NULL;
-+	vkms_config_put(config);
- }
- 
- void vkms_destroy(struct vkms_config *config)
-@@ -297,7 +309,7 @@ static void __exit vkms_exit(void)
- 		return;
- 
- 	vkms_destroy(default_config);
--	vkms_config_destroy(default_config);
-+	vkms_config_put(default_config);
- 	rcu_barrier();
- }
- 
+Here when I set the starting address in the iosys_map,=20
+`rect->y1 * dst_pitch` sets the row and `rect->x1 / 8` sets the column.
+When a new scanline needs to be processed, adding dst_pitch would move
+the processing one row forward in hwbuf.
 
--- 
-2.56.0
+In the first version of the patch I used the rect width as the pitch and
+it worked only when the whole screen had to be refreshed, I noticed it
+using the panel directly as a TTY (characters would not show up until a
+new line was produced, also the cursor did not blink, I thought it was
+normal given the size of the screen). In the first version I tested the
+panel using ssh and modetest and I did not notice it.
 
+>> +	drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_state=
+);
+>> +}
+>> +
+
+>> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
+>> +{
+>> +	struct drm_device *dev =3D &ch1115->dev;
+>> +	int ret;
+>> +
+>> +	ret =3D drmm_mode_config_init(dev);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>
+> Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
+> think you need to allow the max width/height to be bigger. Otherwise the
+> framebuffer can't be bigger than the panel size. I suspect things like
+> console scrolling with fbcon to not work in this case.
+>
+> So you need something like the following:
+>
+>         dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width=
+, DRM_SHADOW_PLANE_MAX_WIDTH);
+>         dev->mode_config.max_height =3D max_t(unsigned long, ch1115->heig=
+ht, DRM_SHADOW_PLANE_MAX_HEIGHT);
+
+I reduced the size to the actual size of the screen in v4 because of
+this Sashiko review [1]:
+
+"Could this calculation result in an out-of-bounds heap memory access?
+The damage rectangles returned by drm_atomic_helper_damage_iter_next are
+in plane source coordinates. If a user sets a non-zero plane source
+offset or a framebuffer larger than the panel, rect->x1 and rect->y1 can
+exceed the panel dimensions, causing the absolute offsets to point
+outside the hwbuf allocation. These coordinates should be translated to
+the plane's destination coordinates first."
+
+Although I did not use the sizes you suggested, they were the max width
+and height this kind of panels accept.  I did it to simplify things.
+Testing the device using the console, scrolls with no problem, but if it
+is common to allow max width/height to be bigger when using shadow
+planes I'll change it. This will also require solving the damage rect
+translation to panel coordinates, my idea is to develop that and check
+if the damage area intersects with the panel coordinates (as the ssd130x
+driver does) to update the panel.
+
+I'll send a v8 with all your suggestions applied (I won't add the
+'Reviewed-by' tag because this point requires a little bit more work).
+
+Thank you!
+Nicol=C3=A1s
+
+[1] https://sashiko.dev/#/patchset/cover.1787321297.git.nico.antinori.7%40g=
+mail.com
