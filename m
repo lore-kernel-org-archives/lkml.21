@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611152;
-	b=UGw4DNh7ENWJFQn7aKjxH2HVbiF/veX8s5XAe/GkEgoucggEAWot4HgZbVBhJNGnxvtJ
-	 BnfLv8gPRnDtrrdSfz/0f0ZjVQ4AuftxwQ7bbPEs853O1TTHa7zQ9rXgVjOAGhEG+eBfe
-	 n5IlooLfvNkIQSmy6hXDemHG+DibiJAGnpLUauo6mE6pN9PcBtc9CPFm68xDXvgS4UXA5
-	 VqUaqVbSJRuhsUYjXrYm/wWCDNVGqWWE2UxpSewZe/BC4+7YqvK1qlmHqlDNtCMInBBKO
-	 TYWe3R61Wv+aEmGdiZNCk8v/L601oFzoYdPCzmfQ+Lmg5d6gzmbYro6CagZF8xUswLg==
+	t=1797611159;
+	b=yeiauC/pXpAk8OiYmC+d8HY9aRvWJ0kvzNNpucH3yI0ZzScoS3vcF83qcEhsI6m+ZWrl
+	 I0nekFzN/mcrT0HrcOg/ZeoR8R+Q19Bl547acP8KH2trHuNcOZWsQ2Py+PAXJQJJxjby4
+	 6bBNlGm7MTfBiVNJWlDRXlnyc2iImSKHaaJ+Wem+5Q0Aj/cS21CKYHZWaXxEv0U36SGEf
+	 SSYBhSthuqmF9Gjez7O+JUbUSkxl66US0d6yB7qyHEZQLimIxciEXhK3HXXEEaucIjTM3
+	 tGwl5gO8BWcfAz5WX1DYW4KfhJ1POyZ/folu0fqsZM53EMLULTmjnHzYU/yYqJbDU3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
-	b=zhrUiceDQhSftitQaQEic/zO/ljcoCQGYNJGPDOZS44OcPKzyJxYguNyurv/Mn9b+Y6j
-	 IblBE6Prg3GxlCOvxb4Fzsl+qQaR5aypnttS761oiaY7+iW2dAcZATkQC+flrggo4PWlf
-	 v6uMyZ4wBOQdjL2f0oyKXF19Lw3bTwGb7091zLvCooyd6Hr6T1jT4BoK5CdCXxybHbhv3
-	 /ScmauRn6TeStsnhAXrbXn4gUhswQH8pAY6duHUa3gKnGFFD4IEAB0vyRdczW/kt0SkS0
-	 Mi+HvK8MAu4YuGf74D7QzT569xWhSb22vnpejk79XKPUEE41Za0USbb8jfbdxeEcPgA==
+	bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
+	b=r/RbBHrvybQcveA4InlWPBnkb/N43/+b7nN2ld5Rx1LAbRj+YQWQ0UkHIcHjztB2mCI1
+	 lM8Ut6krMkDKSfRyZqX/zjlzWXyC2WqdHWoeapUMD5Sayhusa5G2+P0MO6IAkkwMkVD0W
+	 zrljxKxLv2VNtylRTF2NihBZpfbVQH83LFwjscTjsaNyezi3t0m5w6YpLFSx1FbvLdBa2
+	 utmAukm6sYWe0j6dLjpZ99etwMzVbr0qdy81FMx9Hq1WV+Hokkms5BAm2PeBXmos4PERC
+	 vLAb615fNpejHIV2vpnpXWSi+vi6E3uOIt7dd1bV/EmcoYFXKpFuih+xvNVfAWpEzZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv76+Ifk;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHMeftSI;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FBC606A68B
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50FBC606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D31606A686
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D31606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wv76+Ifk
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so17693401fa.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:25:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHMeftSI
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so1490457e87.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797611149; x=1798215949; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797611153; x=1798215953; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
-        b=wv76+Ifkk385fa4zFsq4SZfoqsTEbhMo55ttuJMUxIskLEljvNN1xeD5YAxtMPvFz6
-         qoNZm7w8VjakuR+6zmOVL5LhJMcFhP6Sikk1qSVBQnqUDRBqF2DVSHfv+/4r2/y65I9d
-         /jFk1Zrk6dQsLgd+Xarzzu46W6HqigVG3qZXDvtBmzEp6H86zYHEOdI1S6i2P5prG/YT
-         wdulhEDcCMzQoedYCZvmgnlP0CPCD8DrLyWeAgPiuBHQXPLHH2VLjiNL1MRwHMT6ClCW
-         pVtL8MqFJE4l5IwivsfNXUICOojV7rJ13KxGUP4VIY+CjYNtv1Ue8okpcc1uxyeceDz2
-         sWyA==
+        bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
+        b=xHMeftSI2Gs4YGL5L5E15iIKcgkaP8XUUWGSrnKN/yxbtv1RGyqd1TA+K3aIBstWcE
+         qr2wvDnhOLufIDzPaJTh7SXIr5Mypyuap9eCCHnnCXGcq5sJlsUjHvlocv1T3UYwomFs
+         z2DqG/tPFm02uA0M5p5HIiKi16IDG80rTe7wyxrzjTJpH1kcDfKxKOWmU6HA+eAKiX+O
+         ehAByn5bsXEDtGPd2a6vB3OeIpoaCtZ6eTQmhDgE3TXxRIz8OXzPHUlky5IeXBjFh0WV
+         rlFO+M+V7NUUcZn5LRta3VkLr2OGLoRCpzUM4Q8m0A4tAO+gdSMsQiYKMCieblPqoJhT
+         Bq8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797611149; x=1798215949;
+        d=1e100.net; s=20260707; t=1797611153; x=1798215953;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FWtKO98DcX+4NSqMzPxmiVdHSiXq2AsvIN3cIsMpWCY=;
-        b=rMWjbS3CnZcD183DAzoe+dn2RsYEPLD49nD6queYwlHV/ZsAi5sQqjaLvOVYUHDaEv
-         eCYKU7Dd2tGVN87r40zpU/z5c1PzEqzw0Eqwg4UXkNwCj2O3IAdnIolxAVSjG8Y8MdoG
-         6m+riQxSyE4aGN5yVLTrIGGWI7ecxbNbWG+WutvVDrUrSaa/RNXUCnt+kEIweunh41FF
-         pQNSfMGzKzV8VK3RAnYMGaV0wRp06CPDSe2o7ke59CxcJd7FgZjP7Mq6zsaLE/To9bGY
-         RE6wadFQ4xIodBr2uaSC4vVgFyG4xtsI4l7fGb+bD4J9qRErZnJfuFuvrpLhJojZziKB
-         TWnA==
-X-Forwarded-Encrypted: i=1; AL+hErEsNIrCbrob++ccPPMZ+jMNBdHDcgkKn39Csm/dG8o8aMcLdOUl5yiUF7oJBPWSebSK22bACQNb5BfBsOs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoeUZNPzRAaWOJhAaaCHy9/DADaXsFyMIRHpG/ur76F7aAf1U7
-	V8KgmGDBeIzqpd9fSY21gTUykF9OWOWy4OhJHiAAegEMnESy8/a9UPpi
-X-Gm-Gg: AZFdTZfYbcg1eEthPn1so6RW9y6yzX0kh3srHAM6tgKeKd0oaKielcXcgkQ2YEKApiY
-	IqifxWcTEltTf7TjUbd/EKo+3wp+ywJd84ScyWiskyRe8vfZzInoz1XsNZCVvMQqcEbFybWu0xd
-	yYR+DKZnxYGLLreLqvGbYNn3V7Gzt1e0mfKselPoZkpx8HY5M4oZGd1pz4/0txBjTDvwvT2kkah
-	kNWx+W37DqtAlbIJynEor6Qqzao7FU3fELd4NrkDeqZbGQAmrfb4cF+bZapGIk4cdCRsAG7ZTPP
-	ycg+iGdWa54e5CuFKJM0xHtneuZBZs4d6foll8s21rXU4Ztz0v4eWjLQylVLDRcg046AfF0o15F
-	IEv2dMV8nL3eUpHTf8G/FH76t2huMpDQrQS6laOQu/l5zOBRMDk7Ovw9G1ux2Y5TWpZrTPBgpU0
-	fhAdTtsBwTMjP3mcDe51B0jY2mJXGOmbVPAxDJHT6VqrYwVI3z+5TS9uKzCEqxC0q+SWRIfHsQ/
-	Kd4AvEvLaOFh4iT+5zi7wBO2jQ7k+3FZa/eSkOB3zSJq83kGRr72R7n5OlykEZTHgd4cZGSEfWh
-	GVJknkeEyrtNdYGL+xJmwpXvW8AXOeud6kGSrUopGF5tOqA5+dzgi8Q6/z+HQBsWOeZ+VpEJRoH
-	CiLevE3kibTAwXFkung027gdFbCDv/hk=
-X-Received: by 2002:a05:6512:65c4:10b0:5c5:4c68:1372 with SMTP id 2adb3069b0e04-5c55ac81ccfmr1223396e87.8.1797611149367;
-        Fri, 18 Dec 2026 08:25:49 -0800 (PST)
+        bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
+        b=guvkSGusrKPiPmFAqYDZp6PwH/yhHhLjua6QlRL2BOhwA/L2di45RfgS4s4tQjv0Ce
+         KuFKs+mEtszG6eELZf0yN5m1tefnnrRSvSuTDd+spu4fJ48tBYrPI7rJNULkwrs+IDLk
+         6Vt0sRX357Ka7cslPI0+Cx9dv1xcHvxMmxhg23ZV02wy2kAvpvpWjNbQHEkHcQ5ruoDH
+         QWgqCw4YQifvKS1N89rBsFSnbHO08sRD+bcpKSgAzFdxx+PgIa/q2bB/x8oMH+nDVgX1
+         bav7flSkKWz9fjK3H7ic/M2sE3Pc0Q04PgxCXhdq9WaC34HkrfMjUiIVB3gp+IG+Umyl
+         f2Aw==
+X-Forwarded-Encrypted: i=1; AL+hErFrPxMjjgzeXmTw2xPNKnQEn0J7Fyk9RAct94G+kgM9wN8OnWJrwFjdtU8PdAv9cu4wKvu7izsr+l+UKiA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGzxdfT3sKFnyI86OrBvb/EU6fxBksbSbocL5P/O+lI7DSvwfq
+	0QKmMUqpV9GtmhVuWMONA1s4HY4bxshr3g2sx3AQSaACLxIMtoqQmKTE
+X-Gm-Gg: AZFdTZcXAbdQNhqePDC7+dhY/CO/V28fUqJchEtXyAFBbQjE7K0MzmXlyQMfHb/X1Ya
+	L12PS5OWX4uwIL9Rl/ye9TePorWHmZMZ/q2/sD9lT08u7kDQMsyxKhun34kigFgtLcsZyPc8Mzc
+	6V4V6hUo1pZxd4QSziKObFu805yImEbkkasT9ntkwupVRvbNq/0Ogwipm73E+877zg607vTxpWo
+	TOv7s7x8UJRwQDxl7An41gFu/JJvKyyXNZv4psFGQzhYCh/JjwulYyxYRZp75lGDzeqWLptTum2
+	NYYkAGzT5fDEWIp4a112HMxjh5pgW3hQJItGoZ87tfxY+29KTBdZGPIWzntXIitjRf53ifTkriz
+	PZM2BA6mGtq95lRNBw56AKsR5eQm7tdQY1JBxpWFhqadVUaVZ3XBJeuf5ZW+zSpzIJIAEuQFREL
+	s8QJF1J6bBlUVK8oEvE2Lilzh1nlho53etjk+f8/L5fcu5mpPqFAyyVDEtmvPk4OsMOQKawH6B8
+	KB67StK9zqk2gycwiAi+Fg8XpoixMFRQb9Cg9925DhSiTDPXIi3LQCjeTqihhx5KRrqWbwSwPlc
+	KYBX4iLIkXDgRv9Lg2eXLeRB0hCZNQZzHh/HEko0mLC9tFSo1m2Wd117qbwwdF4I8EWEHo3dG6R
+	lo/pboZ/ibQLyJp1lj01yP3x6J43jnRs=
+X-Received: by 2002:ac2:4e05:0:b0:5c3:3aba:ef1f with SMTP id 2adb3069b0e04-5c56cdd94acmr735838e87.48.1797611153391;
+        Fri, 18 Dec 2026 08:25:53 -0800 (PST)
 Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.25.45
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb82c1183bsm12371331fa.24.2026.12.18.08.25.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:25:47 -0800 (PST)
+        Fri, 18 Dec 2026 08:25:51 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v12 06/13] drm/tegra: dc: Add elements required by Tegra MIPI DBI
-Date: Fri, 18 Dec 2026 18:25:00 +0200
-Message-ID: <20261218162507.144870-7-clamor95@gmail.com>
+Subject: [PATCH v12 07/13] dt-bindings: display: tegra: Document Tegra20 DSI port
+Date: Fri, 18 Dec 2026 18:25:01 +0200
+Message-ID: <20261218162507.144870-8-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218162507.144870-1-clamor95@gmail.com>
 References: <20261218162507.144870-1-clamor95@gmail.com>
@@ -115,174 +115,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add DC register definitions with additional fields in preparation for
-adding the 8-bit CPU interface (MIPI DBI). Perform some cleanups and
-alignments within the scope of this change.
+Document the optional port node, which is required for correctly modeling
+a dual-mode panel.
 
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/tegra/dc.h | 126 +++++++++++++++++++++++++++++++++----
- 1 file changed, 115 insertions(+), 11 deletions(-)
+ .../bindings/display/tegra/nvidia,tegra20-dsi.yaml          | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
-index 0cb0515968b35..d22d96f316644 100644
---- a/drivers/gpu/drm/tegra/dc.h
-+++ b/drivers/gpu/drm/tegra/dc.h
-@@ -272,14 +272,82 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
- #define  DC_COM_CRC_CONTROL_WAIT (1 << 1)
- #define  DC_COM_CRC_CONTROL_ENABLE (1 << 0)
- #define DC_COM_CRC_CHECKSUM			0x301
--#define DC_COM_PIN_OUTPUT_ENABLE(x) (0x302 + (x))
--#define DC_COM_PIN_OUTPUT_POLARITY(x) (0x306 + (x))
--#define LVS_OUTPUT_POLARITY_LOW (1 << 28)
--#define LHS_OUTPUT_POLARITY_LOW (1 << 30)
--#define DC_COM_PIN_OUTPUT_DATA(x) (0x30a + (x))
--#define DC_COM_PIN_INPUT_ENABLE(x) (0x30e + (x))
--#define DC_COM_PIN_INPUT_DATA(x) (0x312 + (x))
--#define DC_COM_PIN_OUTPUT_SELECT(x) (0x314 + (x))
-+
-+#define DC_COM_PIN_OUTPUT_ENABLE(x)		(0x302 + (x))
-+#define DC_COM_PIN_OUTPUT_POLARITY(x)		(0x306 + (x))
-+#define LVS_OUTPUT_POLARITY_LOW			BIT(28)
-+#define LHS_OUTPUT_POLARITY_LOW			BIT(30)
-+#define DC_COM_PIN_OUTPUT_DATA(x)		(0x30a + (x))
-+#define DC_COM_PIN_INPUT_ENABLE(x)		(0x30e + (x))
-+#define PIN_REGISTER_INDEX(pin)			((pin) / 16)
-+#define PIN_SHIFT(pin)				(((pin) % 16) * 2)
-+#define PIN_VALUE_BIT(pin)			BIT(PIN_SHIFT(pin))
-+/* Pin unmask is 1 bit above position of the pin in the OUTPUT_DATA register */
-+#define PIN_UNMASK_BIT(pin)			BIT(PIN_SHIFT(pin) + 1)
-+
-+#define DC_COM_PIN_INPUT_DATA(x)		(0x312 + (x))
-+
-+/*
-+ * DC_COM_PIN_OUTPUT_SELECT(x) is a set of 7 registers that allow selecting
-+ * one of 8 functions for each pin using 3 bits. Clearing all bits sets
-+ * the pin to its primary function, while setting them to 1 configures it
-+ * as a GPIO output. Other functions are unique to each pin. For details,
-+ * check "23.7.17 DC_COM_PIN_OUTPUT_SELECT0_0" in the Tegra30 TRM.
-+ */
-+#define DC_COM_PIN_OUTPUT_SELECT(x)		(0x314 + (x))
-+#define PIN_OUTPUT_SELECT_MASK(x)		(0x7 << (x))
-+#define PIN_OUTPUT_SELECT_PRIM(x)		(0 << (x))
-+#define PIN_OUTPUT_SELECT_OUT(x)		(1 << (x))
-+#define PIN_OUTPUT_SELECT_F2(x)			(2 << (x))
-+#define PIN_OUTPUT_SELECT_F3(x)			(3 << (x))
-+#define PIN_OUTPUT_SELECT_F4(x)			(4 << (x))
-+#define PIN_OUTPUT_SELECT_F5(x)			(5 << (x))
-+#define PIN_OUTPUT_SELECT_F6(x)			(6 << (x))
-+#define PIN_OUTPUT_SELECT_F7(x)			(7 << (x))
-+
-+#define PIN_SELECT_REGISTER_INDEX(pin)		((pin) / 8)
-+#define PIN_SELECT_SHIFT(pin)			(((pin) % 8) * 4)
-+
-+#define PIN_LD0					0
-+#define PIN_LD1					1
-+#define PIN_LD2					2
-+#define PIN_LD3					3
-+#define PIN_LD4					4
-+#define PIN_LD5					5
-+#define PIN_LD6					6
-+#define PIN_LD7					7
-+#define PIN_LD8					8
-+#define PIN_LD9					9
-+#define PIN_LD10				10
-+#define PIN_LD11				11
-+#define PIN_LD12				12
-+#define PIN_LD13				13
-+#define PIN_LD14				14
-+#define PIN_LD15				15
-+#define PIN_LD16				16
-+#define PIN_LD17				17
-+#define PIN_LPW0				24
-+#define PIN_LPW1				25
-+#define PIN_LPW2				26
-+#define PIN_LSC0				28
-+#define PIN_LSC1				29
-+#define PIN_LVS					30
-+#define PIN_LHS					31
-+#define PIN_LHP0				32
-+#define PIN_LHP1				33
-+#define PIN_LHP2				34
-+#define PIN_LVP0				36
-+#define PIN_LVP1				37
-+#define PIN_LM0					40
-+#define PIN_LM1					41
-+#define PIN_LDI					42
-+#define PIN_LPP					43
-+#define PIN_LSCK				48
-+#define PIN_LSDA				49
-+#define PIN_LCSN				50
-+#define PIN_LDC					51
-+#define PIN_LSPI				52
-+#define PIN_LSDI				53
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
+index 59e1dc0813e73..0f4837648d179 100644
+--- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
+@@ -83,6 +83,12 @@ properties:
+       gang up with in order to support up to 8 data lanes
+     $ref: /schemas/types.yaml#/definitions/phandle
  
- #define DC_COM_PIN_MISC_CONTROL			0x31b
- #define DC_COM_PIN_PM0_CONTROL			0x31c
-@@ -303,9 +371,15 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
- #define  UNDERFLOW_REPORT_ENABLE (1 << 0)
- 
- #define DC_DISP_DISP_SIGNAL_OPTIONS0		0x400
--#define H_PULSE0_ENABLE (1 <<  8)
--#define H_PULSE1_ENABLE (1 << 10)
--#define H_PULSE2_ENABLE (1 << 12)
-+#define H_PULSE0_ENABLE				BIT(8)
-+#define H_PULSE1_ENABLE				BIT(10)
-+#define H_PULSE2_ENABLE				BIT(12)
-+#define V_PULSE0_ENABLE				BIT(16)
-+#define V_PULSE1_ENABLE				BIT(18)
-+#define V_PULSE2_ENABLE				BIT(19)
-+#define V_PULSE3_ENABLE				BIT(20)
-+#define M0_ENABLE				BIT(24)
-+#define M1_ENABLE				BIT(26)
- 
- #define DC_DISP_DISP_SIGNAL_OPTIONS1		0x401
- 
-@@ -456,6 +530,22 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
- #define DC_DISP_SHIFT_CLOCK_OPTIONS		0x431
- #define  SC1_H_QUALIFIER_NONE	(1 << 16)
- #define  SC0_H_QUALIFIER_NONE	(1 <<  0)
-+#define  SC0_H_QUALIFIER(x)			(((x) & 0x7) <<  0)
-+#define  SC1_H_QUALIFIER(x)			(((x) & 0x7) << 16)
-+#define  SC_H_QUALIFIER_DISABLE			0
-+#define  SC_H_QUALIFIER_NONE			1
-+#define  SC_H_QUALIFIER_HACTIVE			2
-+#define  SC_H_QUALIFIER_EXT_HACTIVE		3
-+#define  SC_H_QUALIFIER_HPULSE			4
-+#define  SC_H_QUALIFIER_EXT_HPULSE		5
-+#define  SC0_V_QUALIFIER(x)			(((x) & 0x7) <<  3)
-+#define  SC1_V_QUALIFIER(x)			(((x) & 0x7) <<  19)
-+#define  SC_V_QUALIFIER_NONE			0
-+#define  SC_V_QUALIFIER_RSVD			1
-+#define  SC_V_QUALIFIER_VACTIVE			2
-+#define  SC_V_QUALIFIER_EXT_VACTIVE		3
-+#define  SC_V_QUALIFIER_VPULSE			4
-+#define  SC_V_QUALIFIER_EXT_VPULSE		5
- 
- #define DC_DISP_DATA_ENABLE_OPTIONS		0x432
- #define DE_SELECT_ACTIVE_BLANK  (0 << 0)
-@@ -493,6 +583,20 @@ int tegra_dc_rgb_exit(struct tegra_dc *dc);
- #define DC_DISP_CURSOR_POSITION_NS		0x441
- 
- #define DC_DISP_INIT_SEQ_CONTROL		0x442
-+#define SEND_INIT_SEQUENCE			BIT(0)
-+#define INIT_SEQUENCE_MODE_SPI			BIT(1)
-+#define INIT_SEQUENCE_MODE_PLCD			0
-+#define INIT_SEQ_DC_SIGNAL_SHIFT		4
-+#define INIT_SEQ_DC_SIGNAL_MASK			(0x7 << INIT_SEQ_DC_SIGNAL_SHIFT)
-+#define NO_DC_SIGNAL				0
-+#define DC_SIGNAL_VSYNC				1
-+#define DC_SIGNAL_VPULSE0			2
-+#define DC_SIGNAL_VPULSE1			3
-+#define DC_SIGNAL_VPULSE2			4
-+#define DC_SIGNAL_VPULSE3			5
-+#define INIT_SEQ_DC_CONTROL_SHIFT		7
-+#define FRAME_INIT_SEQ_CYCLES_SHIFT		8
++  port:
++    description: specifies the connection port for the dual-mode panel
++      and is required only when the panel is operating in dual-mode
++      configuration.
++    $ref: /schemas/graph.yaml#/properties/port
 +
- #define DC_DISP_SPI_INIT_SEQ_DATA_A		0x443
- #define DC_DISP_SPI_INIT_SEQ_DATA_B		0x444
- #define DC_DISP_SPI_INIT_SEQ_DATA_C		0x445
+ allOf:
+   - $ref: ../dsi-controller.yaml#
+   - if:
 -- 
 2.53.0
 
