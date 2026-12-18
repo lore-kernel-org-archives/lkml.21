@@ -1,114 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589003;
-	b=n0UcpTKuNkPU0X32TRHXmdaAbMJ5Ljm74uRm+ZB4HbZT8sVjfS2YIBFYV/o74DffY8eB
-	 Mrv/J+RZKg9wrmWj69ObfrZMeQqavrg+PgNsYa00qIgzCnT1kMm5XMeeE7AkRTpvC+3Md
-	 UHW5G+RmiKn9L6N57DbLjVvYeTVS3kM2kcjvbsw6B9KBMxVeUxQ9LBXH4CX3MRuhGO6E7
-	 1jJiLp4BAc4T0oiSDKgt5anH9Yl7tpePI1bEjH8A8NqYxRwFJ18IEVbkNoWB2FTGYNPjU
-	 hgtqkSFEFLR4Gq/l13mpflFQpg0jlpoXR+hMGyEAUF/JcDscN/kc2Yrjp4err86DVwQ==
+	t=1797589013;
+	b=3jqWq72qno/wR2bMfhh300JvZvJPMr0A5NjQoHH/zu0Grj/XHpSdGaSDpxDQfNpPWyls
+	 JdIVa1X4xvcMnaW7fK9+JffmMQmJoXOGETi7YFJZgy2YkncIrRKLkO7k/Nl7tvpLBewiC
+	 UN1TQe8GepyzcnhCGqRy3JlGFocuXmiV2LlKJjvwLGuusUfR2JMS9yPPjKLVGpWOirAdU
+	 TPeJyGRqx0ekGK8u9aPyFEITiK2kXhodTDrNFjXKaSuVj+m13ebUfSOJIZq1Cvj77dJov
+	 oZGzdc9bCfFJud7pGrKc2mtz7Ea8ZAVmHjfgwXEijWQ4WzE0Mo0PYkjFwEY7cFm+9ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ie8UncrtSSkceAWtJjwsMLPeE88qsfGLzuhbyI+vtuo=;
-	b=2gfHai9S+QuJ4aN2mcyj+QL5fJIsMZUsXTQGTPcL23Dh0CBFNSGW6kq7cDb3hbFQIkBL
-	 3Rare7B8yyZO+VNJcVnVFEeLIEKoIpAeZMiaAeCzEnrHZeJVeXykhM7A20y8uKb3B3rcH
-	 PscoRsQytt/xxUMA7kesBvZ97WR6w+6g8ctg5I82DbM+BLSEbsAmeF2Y6KvqNH6DhtXML
-	 tvSZSIRFreLdYK7D3lLUEF6s6NQQ+1alO3HN//pTm5/73o3Ra40+/FIv8RMU96v7OOG3Z
-	 3wkFM59+3yHD2vPkQnLCTOr4qve2rDCwN32oCjOB8whKSPbWopgwr3XfVu854NtQZ5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589013;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6ykgSw7K7ZjAN3Z0Kbseh0jAuea4I9Nzw9mR/Zya84U=;
+	b=4cuL/LTJBTSUbXDJdji2fz/DuupgwzE7+tyMOWoLHyPVwmxyCbluYqAEYSw5m77CZCAM
+	 eFjen6Untnq/jUC+4utQ3nQeLp/hM/xHaqxFNtrRHQsYl9ztQMkfV7tNLcHsirKzbgGub
+	 j1vAQv/gaLVFpZ9smURHM4VNy4E5ZNmwxPhtNgbkBLhv5lZnFdlJyIpYHz7LtAWZpSaZ2
+	 eqGuXxxe4IJc/89XE7hFRJnm6RX9zm/fao/XEguiyalJBa1vwXypHqCwxa1wNM6Rk/F4Q
+	 shaeFtGSONyLcu9F3P2k+rO6xQVfNlknHEfaWqqZ7qFw4e9qadYu0S9CoIC/ZTdTzTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQUHYggo;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="pCr9e/1M";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8D5606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8D5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 521D1606A334;
+	Fri, 18 Dec 2026 10:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 521D1606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LQUHYggo
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce3dcc8d9f3so68005a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:16:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797589002; x=1798193802; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ie8UncrtSSkceAWtJjwsMLPeE88qsfGLzuhbyI+vtuo=;
-        b=LQUHYggoCuGuqDMczpSm/pAXQnZVkdSFOh9qJTTs5UTrbEdQY+4YkTBFA1qpzokyEI
-         UJrRFxa2fyOmAE8O3XkbyPmSZX4PTEEFY2UTggRD+mpXRxfn4hsOs4RX/1nNMX+ErEsK
-         Q115iAi7lIh0EvrwtEQxENTfdOVk5z341RX5pQz0YWTvFCy8x5JwP0GbLhejSAqhfH0g
-         81TkQTDHhNPrJUWwc3tr2G1nsGliAXMujGeXzWZYbI+PuXqvQiV0nIGffq8YMkBiCKiZ
-         AUZMxovCGDm6sCgv4NjtclCSTrDHbBGS2lnTBp2C71QAN0Sfk6uTVoQRbs3Jx2D3ybiR
-         nd2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589002; x=1798193802;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ie8UncrtSSkceAWtJjwsMLPeE88qsfGLzuhbyI+vtuo=;
-        b=r69M92EolerlokwZ7btRrjpm1I4xWrMfpOr5Ol1D7xNiJl0IcgqD47dSvfcFGDOGfK
-         /eLNYMxIB4jepktHfcyDrGulZ9reH/TjbwKZRJsc16Do2t+G4psbThJ0Bt3I+1p9lvL6
-         6XUm34h81KK7wOMCOtxe4bqC2Tp2p+lTMB2LM9ViNndpMI22HDvISS3HccaOLHsjCXiM
-         ywA7hVfHa6HZQ3meguMwdiXn4CoFuzbxp3ox2MBWe4aqMRRSRqOKZJy76mf0n2A8cafS
-         4HYYznKVYbjOL2kZi930IjoMW+4wfczW77fE6PYK+Kpkhb/N+EhW43Bp01+9AMiREczs
-         E+0A==
-X-Forwarded-Encrypted: i=1; AL+hErFc5GK7ysYpGm6Z+izvDSQD72vO5FJf/cukQfgn1IEQ6aotuCP4IUVcnodMIw6KCKC9/elJDmmDg6KeWjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdy7tS2qZ3/KzWfjkjg89zdcFCOskU0rqOEU3NjadgK2rwEroY
-	7G5290D1urcMn2Vc9XYN1XmAjgiE9cuwaWj0Jcu6+SdJEDoKrln21Dlx
-X-Gm-Gg: AZFdTZcTceaFM3GcCoqgFLiD+j3BWorQkJ/0CL53sDGFIVo7GOKlVPjeR5n+P5GXAzh
-	nElpchF0bJrGP5epFFo3Rz2zrmu3DOkf2irhLvMDYrTeZbNwRjQHeK6NSUDfKtz4AneufUqNPhs
-	ofXmqDIXZiFU+dc7uPNNzOUG8zr9dqoF3SijK2le/bwp4j6lpg//NaUidzgg5p/jEMt2y23HwDb
-	cqsG6nvH0nZZS1ebMtk0VmWpjp2RTvaf1t9lJqGL/J6Gpb1Ve6LXuKTReSOYkYsjb9yqK5fvOk8
-	8ZKYsRCEk1S0rOrk6lLWFzlKkfnbVAp211RBJodda4oM5Hih2HnhTFeSJqfaw+aMmBV8fA/3ckJ
-	LYRsCCPfGY49nEsL+3NkbAZwKNDl7EWoRukT7oyGhog3l8Zhllf9SGyFlm8Uap6cZETHa6TrmeA
-	GBiBhX8vSzGTw+OtnkPIUZLROKG7gPwzccGGNNMOkLXGFFPrOlEmNO9muSQ/HHPKMJ38NcUNmEV
-	fmTG/UORYsuo/QFcdCHicx9XcS39Nbv8S4sklpDdLd1yVkQVm9Y5rth4Sj1mFegSIN0BLary9XJ
-	HStjuU19eSdbEb9n7BjVv3rtowdPRB4HA6Hzl5/xyVTOTyf2QkUweEtm5wcQnorRugDck7YG1DY
-	5TqUPeZEPkqdCHgt/7GNtHYioAPci9rlMxPRh
-X-Received: by 2002:a17:90b:1802:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3b97013b327mr6645105a91.6.1797589001586;
-        Fri, 18 Dec 2026 02:16:41 -0800 (PST)
-Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.16.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:16:41 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>
-Cc: Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	David Sterba <dsterba@suse.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	Dave Kleikamp <shaggy@kernel.org>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	linux-fsdevel@vger.kernel.org,
-	exfat@lists.linux.dev,
-	linux-ext4@vger.kernel.org,
-	jfs-discussion@lists.sourceforge.net,
-	linux-nilfs@vger.kernel.org,
-	ntfs3@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=pCr9e/1M
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=6ykgSw7K7ZjAN3Z0Kbseh0jAuea4I9Nzw9mR/Zya84U=; b=pCr9e/1Mg/T0sx9hYLpjfnzVDp
+	un6vb9fgivW4TVwypIHem/Jge4Dz/fLN2fVO+BFbMqidNXePk/bP05N1yEJLwzAJpIOZVeK03A1jj
+	alOzZMbxb1cF7/SCrWYvHLsiVngGrWV/hg1n5pPwc1F1fg+Wzat1nbgiioXijNAPQm1Ih/8z8eqOO
+	uNILxpdHNhcjUUr4/5VHYxEvqSw9L+GZDBkG0KGAmG2EcEWWEAD8YCXz+jdsURWlNBVN2v7WHOrDs
+	egrImtDw1LULMCeePIr1Wx5PJ3R3njC7g5qyTGkOOCgA6ezKHB4pybAd7BN1N7qfworz/ACXAaFl7
+	v+Qi58Kw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeV17-00000008QgI-3jgN;
+	Fri, 18 Dec 2026 10:16:49 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id B37A8300C91; Fri, 18 Dec 2026 11:16:48 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:16:48 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: John Stultz <jstultz@google.com>, Tejun Heo <tj@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 08/11] jfs: report the direct I/O alignment
-Date: Fri, 18 Dec 2026 18:11:59 +0800
-Message-ID: <20261218101202.241119-9-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218101202.241119-1-zwwe1f@gmail.com>
-References: <20261218101202.241119-1-zwwe1f@gmail.com>
+Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
+ retained proxy donor
+Message-ID: <20261218101648.GD1480904@noisy.programming.kicks-ass.net>
+References: <20261217165341.2976299-1-arighi@nvidia.com>
+ <20261217165341.2976299-2-arighi@nvidia.com>
+ <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
+ <ayTduu5ftLA6KXVt@gpd4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,44 +80,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayTduu5ftLA6KXVt@gpd4>
 
-jfs does direct I/O with __blockdev_direct_IO() to the block device it
-is mounted on.  Add a ->getattr for regular files that reports the
-alignment that needs with generic_fill_statx_dioalign(): the logical
-block size of the device, for memory and for file offsets.
+On Fri, Dec 18, 2026 at 08:16:10AM +0100, Andrea Righi wrote:
 
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
- fs/jfs/file.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> The rest of the series doesn't depend on how the donor is replaced, so
+> for v3 I'm planning to:
+> 
+>  - leave proxy_reset_donor() untouched, so the series doesn't collide
+>    with yours;
+> 
+>  - make sched_change_block_task() switch the donor to rq->idle instead
+>    of rq->curr and resched, letting the next pick choose a task through
+>    the classes as usual. This also gets rid of the balance callback
+>    zapping, the rq->dl_server copy and the "is rq->curr still runnable"
+>    check.
 
-diff --git a/fs/jfs/file.c b/fs/jfs/file.c
-index 2f5bb79c0591..23628e5aee38 100644
---- a/fs/jfs/file.c
-+++ b/fs/jfs/file.c
-@@ -131,9 +131,21 @@ int jfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	return rc;
- }
- 
-+static int jfs_getattr(const struct mnt_idmap *idmap, const struct path *path,
-+		       struct kstat *stat, u32 request_mask,
-+		       unsigned int query_flags)
-+{
-+	struct inode *inode = d_inode(path->dentry);
-+
-+	generic_fillattr(idmap, request_mask, inode, stat);
-+	generic_fill_statx_dioalign(inode, stat, request_mask);
-+	return 0;
-+}
-+
- const struct inode_operations jfs_file_inode_operations = {
- 	.listxattr	= jfs_listxattr,
- 	.setattr	= jfs_setattr,
-+	.getattr	= jfs_getattr,
- 	.fileattr_get	= jfs_fileattr_get,
- 	.fileattr_set	= jfs_fileattr_set,
- #ifdef CONFIG_JFS_POSIX_ACL
--- 
-2.53.0
+Right that zapping is getting out of hand  ... less complexity more
+good.
+
+Anyway, I'll be off for two weeks, as mandated by the emperor pinguin;
+so I'll be look at this new version somewhere next year.
+
+Happy holidays all!
 
