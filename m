@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617694;
-	b=zzxjdaL0nuzTbfHF8l3QIfwmwsx2bKjYrV9/s04FPqluXvs4/Hc7hdT9BFWjS0bKuQkc
-	 9kft0sIFIIUOiDblVFoHCx422CxxCwMxDNPOZww8Sgdi0uC2fwpeizjirO9odJN38QOe/
-	 5orkjErFz4vBrqEuKMox9NtlrCQuTeFKgSJP3nx+yvTJj4AlT9eMEVa98A8QlBpWmAjGv
-	 ArCuD1UyYXlJPld1stUmMeZZ+1TIVgRL02KjFhz2iY8Tn7wCY1hh1TymzZZjCDq5pCswt
-	 ogHiKQKaxTcmKYhlM/uIUvFcSSrZjtvk5kxz5XPQmRm/qsfYsfT8qoULgejDd+UDU5A==
+	t=1797617695;
+	b=re+uyAfZIXdAasCXVqZQmKy84ca3+4nrwoRwcof0SDLOd2lX8is/v61iAkWVN1gALopt
+	 qArSI+NrT3UqYJ7qgN7ybRIfpoopSZD24VXCX9sZPHsL7FDv4bMhtnXJ6foLtA+Z6R9ly
+	 RYwGlv1UrrACpNxmu7+kceXGFhFNQ1YU/K2/7OtIJZc0yYIy0FJIj+gf2vz8jdbgfQgO2
+	 yM40MXsxDWN7pph48X5D3PNM+LhDCF5OY2wU1iN7pbMJmDghKOklIeLvTFCgqEbCQoPQk
+	 sHYGbebH/Udz6gvmuVNcDRDMB1050w2PPzCRjclAfEFBswIRU2HsX7fSINmV8PwxM1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617694;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dpLDq0qaACdWmTMD6yXLfTmO5mU8h1WpMGD+bDo/b2c=;
-	b=yOzz2onUNn3Oo2OFBTrXU1WV5k35xQC5SaZUbR0dWEf7fwEmR57pcQkf9L56wCx5sCcv
-	 loRGeDWVuj8r3K6AUwSFDKgW4EUKixnKe7sEjD33sUVXjz+0ar03amTzCV+1huX/TMI1v
-	 sxpEx3Plr1Mshmh8D/Srt9gVSlLlNJkKwKsGS6Xi81AjwTqD3M2PJexyz9FBXP14I61Qe
-	 6s31CVGpWSJ8rAzVNchg3txJQ9++Nz2YgeCCOdyFf/2ita7ljcX+wzORVuohjOAqG+HQt
-	 aVfdp8gyr16H6uczfGRUveoyUSgFMiaOkdvFeHehMPigQo4HBhF+5JtU6/CdqQr97pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617695;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=jdiwv6bur7tF1eW8Af/Relb4RB42VHUZ83CqF9kRCAI=;
+	b=H+1kTMloC0/GsmXIBFSQDil6wW9l9dUL7e5knLdVUWBRwdXFmli0mV3d0WHTAaqh0+JL
+	 oFuPbdT/PjUEvRJKJLH4xDNoDnXGfMAF/AyjOe67TrVIruq290QxCsT/LUdgOp9gDFb75
+	 wtvFwOQdYGM0v/sadksbgaow/whx+KEYIwqTt0LJNNY3hshR3ipYpiSsgAjiJkFKLCZnu
+	 wal+p3UjapxphTz+iQiHLHOIR865lwva0doIA0JD3LaEmtQW7zqo2EIIDPatv8VgpvSUY
+	 sccbyFNFFhFEe9wuKdIsx5iN4mic6K1vgZ9XIb6KDSUx+m9Zz+2QNNEjhlqExhFYy6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90A5C606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A5C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EC33A1476;
-	Fri, 18 Dec 2026 10:14:39 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8755C3F628;
-	Fri, 18 Dec 2026 10:14:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797617682; bh=MyVD6wWbAVblpOmMCVJPUPSSzwDXi10S6Tl+LeQbAJ4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Dff5z/AqloCwNAoM7tkBJKCoskWJRp1b19gnz2KXHyWVckIaA2t3ueoiUa9fsRA3f
-	 umz99GIHxjrJRmX3QRPDhg9S0LEFb04F8OXTJKcsxmXxCPkQHZcTzdTE47h2ZiDg4i
-	 zi0nIXKZNDg2S9UYprt1/7DrOx6Susf2iyrHqzus=
-Date: Fri, 18 Dec 2026 18:14:37 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
-	linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
-	Steven Price <steven.price@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Sudeep Holla <sudeep.holla@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Message-ID: <ayV4DSrCOVzC3G-n@arm.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <sashiko-outbox-248492@kernel.org>
- <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r0PGcNqK;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4D6D2606A685
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6D2606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r0PGcNqK
+Received: from localhost (unknown [4.194.122.136])
+	by linux.microsoft.com (Postfix) with ESMTPSA id A43DB20B716D;
+	Fri, 18 Dec 2026 10:14:49 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A43DB20B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797617694;
+	bh=jdiwv6bur7tF1eW8Af/Relb4RB42VHUZ83CqF9kRCAI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=r0PGcNqKta4ZmKOtg0SgW9cHxRn3z/bYMkTvHmxE4sb+PIUmcn8Rig7+BdI2g8mlO
+	 Q0mJpe9sBWYfT1rjVXVykLNWeItAXucTrHLPgnfOPAyXbYUzLnyqVAqjqh88trI6sH
+	 ZRE7JzIfIgKsUCjvbQ5appYgEwqTMhIIWPfldhYY=
+Date: Fri, 18 Dec 2026 10:14:45 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: John Garry <john.garry@arm.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
+ Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Jason Gunthorpe
+ <jgg@nvidia.com>, jroedel@suse.de, mrathor@linux.microsoft.com, Zhang Yu
+ <zhangyu1@linux.microsoft.com>, jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+Message-ID: <20261218101445.00007ec6@linux.microsoft.com>
+In-Reply-To: <11c8a7d3-a9a2-4eb4-8ef9-dbfe25353b84@arm.com>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
+	<8b743f47-180f-4d0d-8402-46a3cba2d586@arm.com>
+	<20261217212702.00001695@linux.microsoft.com>
+	<11c8a7d3-a9a2-4eb4-8ef9-dbfe25353b84@arm.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,68 +69,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-(replying to sashiko is annoying because it drops linux-arm-kernel and
-other recipients, then my filters move this into different mailboxes; we
-might as well get sashiko subscribed to linux-arm-kernel since these
-messages are cross-posted to other lists anyway)
+Hi John,
 
-On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
-> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
-> >> +/*
-> >> + * rmm_activate - Activate the RMM if it is usable.
-> >> + *
-> >> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
-> >> + * ACTIVE).
-> >> + */
-> >> +int rmm_activate(void)
-> >> +{
-> >> +	int ret;
-> >> +
-> >> +	guard(mutex)(&rmm_mutex);
-> >> +
-> >> +	if (!READ_ONCE(rmm_ready_for_activation))
-> >> +		return -ENXIO;
-> >> +	if (READ_ONCE(arm64_rmi_is_available))
-> >> +		return 0;
-> >> +	if (READ_ONCE(arm64_rmm_active))
-> >> +		return -ENXIO;
-> >> +	ret = rmm_do_activate();
-> >> +	if (ret)
-> >> +		rmm_ready_for_activation = false;
-> >> +	return ret;
-> >> +}
-> >> +EXPORT_SYMBOL_GPL(rmm_activate);
-> >
-> > [Severity: High]
-> > Can rmm_activate() bypass the kexec and kdump guard when an image is
-> > preloaded before RMM activation?
+On Fri, 18 Dec 2026 10:50:57 +0000
+John Garry <john.garry@arm.com> wrote:
+
+> On 12/18/26 05:27, Jacob Pan wrote:
+> > Hi John,
+> > 
+> > On Wed, 16 Dec 2026 08:08:59 +0000
+> > John Garry <john.garry@arm.com> wrote:
+> >   
+> >> On 12/14/26 21:58, Jacob Pan wrote:  
+> >>>    	return -EINVAL;
+> >>>    }
+> >>> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> >>> index b486b8bbd1fc..15fb580609ad 100644
+> >>> --- a/drivers/iommu/iommu.c
+> >>> +++ b/drivers/iommu/iommu.c
+> >>> @@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct
+> >>> iommu_group *group, /* We can bring up a flush queue without
+> >>> tearing down the domain. */ if (req_type == IOMMU_DOMAIN_DMA_FQ &&
+> >>>    	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
+> >>> -		ret = iommu_dma_init_fq(group->default_domain);
+> >>> +		gdev = list_first_entry(&group->devices,
+> >>> +					struct group_device,
+> >>> list);  
+> >>
+> >> There is a later check for no devices in the group when we don't do
+> >> this special transistion:
+> >>
+> >> /* Otherwise, ensure that device exists and no driver is bound. */
+> >> if (list_empty(&group->devices) || group->owner_cnt) {
+> >>
+> >> Please check that.  
+> > I am not following. The check above for the shortcut transition is
+> > reached only if the list is not empty. Because under the same group
+> > mutex, default_domain gets cleared when the list is empty.
+> > 
+> > Maybe I missed your point?  
 > 
->  We expect the users, KVM to activate at boot. On arm64,
-> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
-> be built as a module and can be used without KVM. Anyways, I can
-> make this safe by using something like a refcount on RMM activation
-> "blockers"
+> ok, if it is guaranteed that the group is not empty for this case
+> then no problem. I was just pointing out that the later list_empty()
+> implies that the group may be empty.
+> 
+> However, please note that I could create an artificial crash on
+> mainline with the following change:
+> 
+> -------8<-------
+> static ssize_t iommu_group_store_type(struct iommu_group group,
+> const char buf, size_t count)
+> {
+> @@ -3272,6 +3273,7 @@ static ssize_t iommu_group_store_type(struct 
+> iommu_group group,
+> req_type = 0;
+> 	else
+> 		return -EINVAL;
+> 
+> +	msleep(10000);
+> +
+> 	mutex_lock(&group->mutex);
+> 	/* We can bring up a flush queue without tearing down the
+> domain. / ------->8-------  
+> 
+> # cat /sys/kernel/iommu_groups/6/type
+> DMA
+> # ls -l /sys/kernel/iommu_groups/6/devices
+> total 0
+> lrwxrwxrwx 1 root root 0 Dec 18 10:45 0000:00:1f.0 -> 
+> ../../../../devices/platform/40000000.pci/pci0000:00/0000:00:1f.0
+> # echo "DMA-FQ" > /sys/kernel/iommu_groups/6/type &
+> # echo 1 > /sys/bus/pci/devices/0000:00:1f.0/remove
+> [ 661.430578] sd 0:0:0:0: [sda] Stopping disk
+> [ 758.779835] Unable to handle kernel NULL pointer dereference at 
+> virtual address 0000000000000000
+> 
+> ...
+> 
+> [ 758.783514] Call trace:
+> [ 758.783575] iommu_group_store_type+0x17c/0x238 (P)
+> [ 758.783699] iommu_group_attr_store+0x24/0x38
+> [ 758.783850] sysfs_kf_write+0x7c/0x94
+> [ 758.783984] kernfs_fop_write_iter+0x134/0x1e8
+> [ 758.784120] vfs_write+0x294/0x43c
+> [ 758.784240] ksys_write+0x70/0x108
+> [ 758.784368] __arm64_sys_write+0x18/0x24
+> [ 758.784497] invoke_syscall+0x54/0x108
+> [ 758.784657] el0_svc_common.constprop.0+0x40/0xe0
+> [ 758.784824] do_el0_svc+0x1c/0x28
+> [ 758.784984] el0_svc+0x38/0x1d0
+> [ 758.785102] el0t_64_sync_handler+0xa0/0xe4
+> [ 758.785233] el0t_64_sync+0x198/0x19c
+> [ 758.785385] Code: 97dc85dd aa1603e0 941b8dd9 f9405260 (b9400001)
+> [ 758.785472] ---[ end trace 0000000000000000 ]---
+> 
+> Maybe we need something like this:
+> 
+> -------8<-------
+> 
+> commit de54289e4a7e5b8e382b0eeecb0aef41ef780a1c (HEAD)
+> Author: John Garry <john.garry@arm.com>
+> Date:   Fri Dec 18 10:35:08 2026 +0000
+> 
+>      iommu: check group->default_domain under lock in 
+> iommu_group_store_type()
+> 
+>      The group->default_domain is not checked under the group mutex in
+>      iommu_group_store_type(). Then we deference the
+> group->default_domain under the lock.
+> 
+>      If all devices are removed after checking the default_domain
+> initially, then it becomes NULL and we get a NULL deref.
+> 
+>      Move the check to under the group lock.
+> 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index 5b2986210239..af2cd2725c80 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -3260,7 +3260,7 @@ static ssize_t iommu_group_store_type(struct 
+> iommu_group *group,
+>          if (!capable(CAP_SYS_ADMIN) || !capable(CAP_SYS_RAWIO))
+>                  return -EACCES;
+> 
+> -       if (WARN_ON(!group) || !group->default_domain)
+> +       if (WARN_ON(!group))
+>                  return -EINVAL;
+> 
+>          if (sysfs_streq(buf, "identity"))
+> @@ -3276,6 +3276,10 @@ static ssize_t iommu_group_store_type(struct 
+> iommu_group *group,
+>          msleep(200000);
+> 
+>          mutex_lock(&group->mutex);
+> +       if (!group->default_domain) {
+> +               ret = -EINVAL;
+> +               goto out_unlock;
+> +       }
+looks good to me, moving the default_domain check inside the mutex will
+fix the race with deinit.
 
-Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
-similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
-combine it with the boot-time probe so that we don't block kexec on a
-host without an RMM and save it to a ro-after-init flag. kexec,
-hibernation and rmm_activate() would all check this flag. It is fixed
-before user space starts. Interestingly, TDX goes the other way, it
-requires "nohibernate" on the command line before activating it.
+This is a separate bug fix patch, right?
 
-For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
-actually needed without kvm-arm.mode=rmm, we can make sure proper
-tear-down of delegated pages and RMM deactivation is possible. At that
-point we can also reduce the restrictions on kexec.
+>          /* We can bring up a flush queue without tearing down the 
+> domain. */
+>          if (req_type == IOMMU_DOMAIN_DMA_FQ &&
+>              group->default_domain->type == IOMMU_DOMAIN_DMA) {
+> ------->8-------  
+> 
+> Thanks,
+> John
 
-My proposal was deferred activation thinking it's the easiest but the
-actual problem to address was blocking kexec and hibernate simply
-because the firmware advertises the RMM even if no-one was using it.
-
--- 
-Catalin
