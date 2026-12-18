@@ -1,49 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627608;
-	b=TMOgeR626e7Se/p6ebJrzUKFCBkoAUb626EnzfX4uIVu02V3XHqdGRciOzPy9txVCnJW
-	 sMliGjpEF6cUdjjVUxfGxfEhoZrYoybAh3asc98YMNGwSZViCbzbSgLWlBdyaeQNMrhHd
-	 hxMzuWbJiPrIxfL3qA171DTqjUQvkBs27hUiiXMxb5sF6fsap+CBmuia7Fr4d8hefRDug
-	 J3Ucb8Z2uuuA2hItXfAbRnzw7uYxFjWysYzj4Mof9usyicf0RCiGC+4zsRaf/ghoNFDAT
-	 hCePzVoLbDKJdPsTmzgiaHXTjP3+7yDA+HdhIUjuU6FZTSWRxAgBlcqlNupmV0/vTFg==
+	t=1797627625;
+	b=2/F96wQlas46O3O51OzChICoKuMgea7y93s7d/iMXv86YJ7BJAdh3cH0oUnrLriW7PLy
+	 7a0jLbb/EZYGva02pKIw3Q6RfW+PNSffJGUiBNa2dOA9b4UFCi9tBs/+ODkCsRGvFChWQ
+	 R3LeOt3cDExU4e4pVzpWLIVR1FqN3JTHZ/JSXJBdUImSDoIaD3IBgmHWOmgSwIU0B1zqB
+	 jyo6ULl8fwru1WKCZKeIkNtifNfnr5oNxgd9P6w7zFuLdQnGKp564c0nJinAAaYBZODJz
+	 HwsMExY8subAkj8m7wPNAQtsPoWThGwqomN2ftXntNfS7Rh0p84Ql82M5SDe/rGF/Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
-	b=dnX7MF9n3QqbzExsIGR8y3z4B73ArJbZgiHX5uaJxIe83y2wlrA35BeOz6dQhyFOuB8y
-	 nBnodgq12A2n+p80uDC89HueHAZwNcSU5w8m75CzyC5HJp5S9tsUPwSZ4gCmuHSgQ8nH3
-	 6oKtMAiumhTVF3aaKUpUgpUpAcR/QEZp8pArBvETrdtw85VZazIPHXPMimFmPbKlNy5bQ
-	 Epgwz9MXkwloNc2z2+d1+j49ET3cH4JX0z4rlJ2PvIDv9F6QjF778lvLRXHwJ6gpXkalY
-	 uKzXs0dxktKbPoy7g7MJtvHZtUUn4/vZfK5Y/Y7xIpKygyrbIrbM7Cva65oksmMfzyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jAPEhorQmR3W3gqJ5cjv6ANmPnJtyMZ6K1vWWhR604U=;
+	b=NhUdKJ6qPkiOzG2xkwGGn2IT387/dMHTccKhq92b8rdw3DhU8m89uhe22joFeOPoVhu/
+	 IlruI6mN4vVjRYdl+Xu6HwsEBqQ8N2EVb31/bB0DO/Bj17T2QtaHljbjh0L8NtbuTICUV
+	 rjRV29fVYu2Z/dbLcWmDlTIHLlYWDMiyu6hrwrCBwEd5LZwIV4NT5OI+TXGoMqQWH4VZ4
+	 jtPmZR3Y/pkIwsocjgwv1gAtOPTTGH2rRTkiUB1xxxcRIyMMNN7bXIuhDU8MSSD4/UpQd
+	 vYYwhAGCvqU8KDTWFhAyJoyBSKv7JvtBb1uBFpUsXOGGbHJtxkECizbKnux8XfxqYkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImGEvTuw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3593606A695;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA000606A32F;
+	Fri, 18 Dec 2026 21:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8711F000DC;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImGEvTuw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20CC51F000DC;
+	Fri, 18 Dec 2026 21:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627607;
-	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bcy532JwoDITRMFTJdaHgSjU9awy/sLa0qgmC6Nlcnen6XMpnbaNWRLA7Ur1uFf9r
-	 AhqBozpPmc5g300bZ8Tp2r9VgzQ70HaQXKSBc9OVT4jUwAIe35Su9IOSJ4+8Okrdxu
-	 RziKZKJPY3081Ow+ZFPbgOKPXd+gaeQ5MzLbbJrxt7gki3ldwrIe8splONtjtWMv3d
-	 zfJcrFyOoreg63RV6kH+D6pawOXUDSuxOa7Rm8Iq2a0dd7brXhmIJ+0NPkQpi5SpBY
-	 AgYnHLRTuM3pvuneFsJMXyK0ifi5RNSVW6svNIK5s9bLKddCfWV7O0h3+9lkUNhBLe
-	 KnKCa70mP90SQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD43392ED58;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797627624;
+	bh=jAPEhorQmR3W3gqJ5cjv6ANmPnJtyMZ6K1vWWhR604U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ImGEvTuwblgPkfmRRC8JUTlrJPiv/slWKZjN7P1QAyXsI1JOUVGSp3J2aXNqPjEFn
+	 CG/grflWz3qiuHUpc7h0iV943Z6MAQxoobJ4b7TcnlMcYQQg2B16CbVjqAkNKeEqyQ
+	 Gf+Ce69tj5uZW2xeu+AUbPt8ltmHkbvcI4P3+OZmghG6Ci258jpSlHTczHhtGdXXVB
+	 uZIvverpF17O8chKFe/QQGVhnIJGxxefGhI18HR5sc2yIHmYJOD6zt34C6FANUt0uX
+	 b6iFqohe865JOJio5hGNl80AAE0qjRj8hx017SqLbjTmKZSYb5t2wOo18gdotSZ1ch
+	 WFaDst8bK+olw==
+Date: Fri, 18 Dec 2026 23:00:20 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Greg Kroah-Hartman <gregkh@suse.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, dmitry.torokhov@gmail.com
+Subject: Re: [PATCH 2/2] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261218210020.GJ32164@unreal>
+References: <DNN6OEKFDGE4.7A1CQZ3DUL6K@kernel.org>
+ <20261217185243.GD32164@unreal>
+ <DNNB8M70HSA3.1VKO6I24X9EQV@kernel.org>
+ <20261218072916.GH32164@unreal>
+ <DNNW2Y07E8KZ.3VU1W4S1V707Q@kernel.org>
+ <cb1894a0-804b-43d1-a1cc-981b89208840@lunn.ch>
+ <DNO26HJM78MB.2XEED3NM3E44I@kernel.org>
+ <eaab10e5-77ae-4d27-a1fc-87116999009b@lunn.ch>
+ <20261218190248.GI32164@unreal>
+ <DNO58GWOMVVD.3Q9DWS59YQEDR@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,48 +71,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] bna: Keep debugfs accesses within the device resource
- lifetime
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179762760626.1954768.10213914494732414640.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 21:00:06 +0000
-References: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: rmody@marvell.com, skalluru@marvell.com, GR-Linux-NIC-Dev@marvell.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
- wencheng@xidian.edu.cn, 26031212453@stu.xidian.edu.cn
+In-Reply-To: <DNO58GWOMVVD.3Q9DWS59YQEDR@kernel.org>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Sat, 12 Dec 2026 15:12:41 +0800 you wrote:
-> KASAN reported a use-after-free in bfa_nw_ioc_debug_fwsave() while
-> bnad_pci_remove() was tearing down the device. The debugfs callbacks
-> can still access IOC buffers and registers after the driver releases
-> them. The same ordering occurs on probe failure.
+On Fri, Dec 18, 2026 at 09:33:22PM +0100, Danilo Krummrich wrote:
+> On Fri Dec 18, 2026 at 8:02 PM CET, Leon Romanovsky wrote:
+> > On Fri, Dec 18, 2026 at 07:37:36PM +0100, Andrew Lunn wrote:
+> >> > What does it take for your tooling to properly work? Is it enough if a patch
+> >> > series applies to your tree?
+> >> 
+> >> Base the series on net-next, and use the correct tag in the Subject:
+> >> 
+> >> https://www.kernel.org/doc/html/latest/process/maintainer-netdev.html
+> >> 
+> >> It will then get picked up and run.
+> >
+> > It is a little bit awkward to send driver-core series which is supposed
+> > to be applied by Greg and/or Danilo with net-next tags.
 > 
-> Publish debugfs only on paths that return success, including the
-> diagnostic path taken when bnad_ioceth_enable() fails. Remove the
-> entries before releasing any resources in bnad_pci_remove(). Keep
-> conf_mutex unlocked while waiting for active callbacks to finish,
-> since the driver information callback takes it.
+> The series would contain a networking patch and if we use an immutable branch it
+> would land in both trees, so that seems fine.
 > 
-> [...]
+> >> > If so, I think we could split out a prerequisite series that has only the
+> >> > relevant driver-core and phy changes and subsequently merge it with an immutable
+> >> > branch?
+> >> 
+> >> That could work, but it would be more normal to merge the core now,
+> >> and then all the other parts in the next cycle.
+> >
+> > Agreed, given that the merge window is almost here and we are discussing
+> > just one function call, needed only in driver core.
+> 
+> Sorry, but I don't see how this patch could make it into v7.4 even if I would
+> not have objections.
+> 
+> We are discussing adding a new lock into the the absolute core code paths of the
+> driver-core and v7.4 is expected to be tagged in two days, so this patch
+> wouldn't even make it into linux-next before the merge window opens.
+> 
+> Something like this would need significant soak time in linux-next.
+> 
+> > I am also unclear about which part of driver core we are discussing.
+> > Andrew and I are talking about providing a "legacy" API with minimal
+> > changes to PHY for now, while Danilo is proposing a full PHY conversion.
+> > Is that right?
+> 
+> No, although eventually that would be great. :)
+> 
+> For now I'm proposing to *not* add a new driver_lock, but do something closer to
+> your approach from v1 (or rather use device_trylock() together with a
+> device_driver_attach_locked() helper).
 
-Here is the summary with links:
-  - [net] bna: Keep debugfs accesses within the device resource lifetime
-    https://git.kernel.org/netdev/net-next/c/d1f0612dcc29
+Okay, I think I know how I’ll spend my winter holidays :).
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Thanks
