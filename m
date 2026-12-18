@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561281;
-	b=fcf0uS8VFFLNQ8/V+gTqDJcq7mKbxjDK9IFll3TdneEMYbmhDNqKB4l1SveBJ1r7um/o
-	 YLlZcVP9pEayIyS2jnaA1Wl8m+Ca32Wt/GUF9/WTY0Aii7xzlHRzFbpz5UnRrnvPIyyKC
-	 19N0TKNrPi0L9Ht1T6AdEnC7QYsyRMhM4mBnzZN/yqP6z9HP8hjixmcGFP0w/ZI0mm6C6
-	 E4PXvd6LeAerBzP1owqPeqWm6qJJIKSOkz9WdYmf/c+SS+kHTnPYwEv4QVIR7DBQ84rxo
-	 RKbTx/dLoUzF4D5ik7DBtxUKhNrWDlxIol3WRU4oeVQLpxxrGQRWJFKQtmnD3eLzikg==
+	t=1797561479;
+	b=KT1qgbAR7INVKqz7xp3TgJhfAjJBjow5Z9uz0d1VqR+3ezyiwko/ibrQZflCIjm3vjtg
+	 qXn39BU1kqFap771JXHcR5r2TAtV0YmkiWgPDuNLX0S6PohcWSsA/E4yaBFRdYFQjrjWq
+	 QMIzY+fQkG4G6c9wuyrMeKnhIYCDQUagW3QEoW/fYM1FNMdxnfvvzi/iKLGVV+a9j2iKS
+	 QaCOtZIyyKJgT8MkJp6joUTC3DwgbroHTaCOuSdqx39gMC/qN/a/LGLAkfsVTR7zIavl8
+	 ngUNvAhNFjYQzswlsMJ/EKQKQiU2H2J9Ln8Bi4RryIBWX3hEE23twLUfJADKCs0NwSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561281;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=XtIZUD3ECkyCxezZO1pEKx9MQDNDHqgBKCs6Iv61aQO3CA7nKMpoAZC3N4GXVhjdzH08
-	 vckPiL3IAe8mrUSUBtV+MhhvKkSJuJwfEKAoMPrSBeeGIpi8at8iFEgeWEAl42LKFK7ls
-	 NWMGBl4VTprEAWgAT/Px5YxRSy0F7CMenuPjBdjvHAOFGwZYd/JvcGkPA5su6d3SGXEEl
-	 pkSaDHLrIMZUqp9qVAKrySbVYUwsVarjuIAoMyo9lCGDpUsJFIA3s7LJK0+Y9w0LsL98k
-	 L6fBos60a0V7t9KXdz95LzUSP1r3X2v0wUls5Mwp9UKhIjpwIgWwEWBlFRWoPBU1XVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561479;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gIrEh3oMzcPREoZFkv5+UqCdUA5sxheF0QYK4q83nu0=;
+	b=2dsdffqAoXKJlGiBOlBFZlNCzxtOlL2MPkLIlYcwC5CVyAxuBF2zV86MmPHdq8zWT6ga
+	 iVnUEzdEH9D6mbXLoclChV9JZCKalxnZ8VSxf3ZCUY94D6gvu67UQdk2odlag60kT6OAK
+	 /y2GraAN6g7C0lyWO8trJ7DR7n+jwEaEQIUg7LqQuK1UTtPTleEBnudO5XK39yBjKcR44
+	 paw5W2NVYRQoI1+aOkx4dimeMmX6ajFO39kXHTrzDiXUG75X5g1BWi8aVabsooNxfceHS
+	 U3uVeiXQDzhQwvnV4X192kU1y5KHM9e5lhhxkEa7q2/W4AjxwyV0a9UTtMXXb7OqPGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGkxaEzG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8;
+	arc=none smtp.remote-ip=91.218.175.63
+Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8757606A31D;
-	Fri, 18 Dec 2026 02:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B5B606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B5B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGkxaEzG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57581F000D9;
-	Fri, 18 Dec 2026 02:34:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561281;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZGkxaEzGd5gl+veHhOhiCCOIm3bVmgDm9WMaIBbeqyI2IF85jkZdV2q0mvcvlwBla
-	 NXN+sPkhPdH7mXt0sqnUe6Co8cjJnRRpjRylakuk/5KPJHf3QDp7k/3ic1hBx+VbOQ
-	 2f1Ig0HZP9oPBbYUJVsP/HqAD7+97hEIB9CTLuQ051Hz77TsMyagiPeMKaHooK1J2y
-	 TC1Ghwc+V2jco0Nus18SdXdiw01gAzK2kudWZVzqhMSZxUHnE34b5dv93lQAJ4TaZ7
-	 TYVPRJX4jbrunoOh2k4yHekghEf5uqG69Nfl57CSTAclrrSbWxWdhm2Ub8eS3ypoh/
-	 1ovLZiLca63zQ==
-From: netdev-bot+sinfo@kernel.org
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- XinCheng Wang <26031212453@stu.xidian.edu.cn>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>
-Subject: 
- Re: [PATCH net] net: fddi: skfp: unmap RX buffers only once on queue teardown
-Date: Fri, 18 Dec 2026 02:34:40 +0000
-Message-ID: <179756128028.3303.13128497819415981468@kernel.org>
-In-Reply-To: <179756096374.20816.10042392164559759538@stu.xidian.edu.cn>
-References: <179756096374.20816.10042392164559759538@stu.xidian.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3HB7EIZQuqkwtMyIzWnHJTajMxSeoFTXEzUlzeko/jM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797561477; v=1; x=1798166277;
+ b=W17E2tj8n2gS30U1y+iyO/QlJIv8Myzqi39VtZnz0hczRpwitUdonv8habjMZ4IxvR58ZpbS
+ V8hREZeIcIQML6Oyt6tYV8L0IGdw5jc/AL4ZrzfdnUOCh+TFjFcT7oJ64ieaL7zbRWcYjIAW8gH
+ SIpi8a9k6P68gmW9V61AFhq4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 0d9647795c6c3a85;
+	Fri, 18 Dec 2026 02:37:56 +0000
+X-Mizu-Trace-ID: 0d9647795c6c3a85
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 10:37:49 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: netdev-bot+sashiko@kernel.org
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, willemb@google.com,
+	pabeni@redhat.com, jon.toppins+linux@gmail.com, shuah@kernel.org,
+	jay.vosburgh@canonical.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
+ updelay if available
+Message-ID: <ayScfeDywYQ-qSfl@fedora>
+References: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+ <179749844599.3147.1342882143312184521@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,26 +69,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179749844599.3147.1342882143312184521@kernel.org>
 
-Hi!
+On Thu, Dec 17, 2026 at 09:07:25AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The fix leaves balance-tlb (mode 5) and balance-alb (mode 6)
+>   with tlb_dynamic_lb=1 (the default) on the usable_slaves branch of…
+> 
+> --
+> 
+> bonding: use curr_active_slave for ignore updelay if available
+> 
+> This commit changes bond_miimon_inspect() so that balance-rr and broadcast
+> use curr_active_slave, as active-backup already does, to decide whether
+> updelay should be ignored. Previously those modes checked usable_slaves,
+> which they never build. All other modes keep using the usable_slaves
+> count.
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> > index e6e7a58179d7e..d313126c96afb 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond)
+> >  	struct list_head *iter;
+> >  	struct slave *slave;
+> >  
+> > -	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
+> > +	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
+> > +	    BOND_MODE(bond) == BOND_MODE_ROUNDROBIN ||
+> > +	    BOND_MODE(bond) == BOND_MODE_BROADCAST) {
+> >  		ignore_updelay = !rcu_dereference(bond->curr_active_slave);
+> >  	} else {
+> >  		struct bond_up_slave *usable_slaves;
+> 
+> [Severity: Medium]
+> Should balance-tlb and balance-alb with tlb_dynamic_lb=1 (the default)
+> also be in this list?
+> 
+> Commit f8a65ab2f3ff, which is in the Fixes tag, moved TLB and ALB off
+> curr_active_slave along with RR and broadcast. In dynamic TLB/ALB,
+> miimon does not seem to keep bond->usable_slaves up to date.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+In my cover letter I added a note.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+1. In default modes 5 and 6, enslaving links that are still waiting for
+   updelay can build an empty usable_slaves array. This is not related
+   to this patch and should be fixed separately.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> 
+> When bond_miimon_commit() promotes a slave to BOND_LINK_UP, the path is
+> bond_miimon_link_change()->bond_alb_handle_link_change(). That function
+> only rebuilds the array for nondyn TLB:
+> 
+> drivers/net/bonding/bond_alb.c:bond_alb_handle_link_change() {
+>     ...
+> 	if (bond_is_nondyn_tlb(bond)) {
+> 		if (bond_update_slave_arr(bond, NULL))
+> 			pr_err("Failed to build slave-array for TLB mode.\n");
+> 	}
+> }
+> 
+> bond_slave_netdev_event() does rebuild the array on NETDEV_CHANGE.
+> However, with updelay > 0 the slave is still BOND_LINK_DOWN or
+> BOND_LINK_BACK when carrier returns. bond_slave_can_tx() requires
+> BOND_LINK_UP, so the recovering slave is not added and the count can
+> stay at 0.
+> 
+> Here is an example. All ALB slaves are down, and slaves A and B get
+> carrier back within the updelay window:
+> 
+>   carrier events for A and B
+>     bond_update_slave_arr() -> usable_slaves->count == 0
+> 
+>   inspect pass 1
+>     ignore_updelay = true
+>     A -> BOND_LINK_UP, ignore_updelay = false
+>     B keeps its updelay
+> 
+>   commit
+>     A becomes UP and curr_active_slave is set
+>     usable_slaves is not rebuilt (dynamic ALB)
+> 
+>   inspect pass 2
+>     usable_slaves->count is still 0 -> ignore_updelay = true
+>     B's delay is forced to 0 and B goes UP at once
+> 
+> Can B skip updelay this way even though the bond already has an active
+> link? bonding.rst section 13.1 only allows this for the first link that
+> comes up when there are no active links.
+> 
+> The commit message says:
+> 
+>   The modes that relay on usable_slaves keep the same.
+> 
+> Dynamic TLB/ALB do not use usable_slaves to transmit, though.
+> bond_mode_uses_xmit_hash() excludes them, and the bond_update_slave_arr()
+> kernel-doc lists only the nondyn TLB/ALB case:
+> 
+>   * (c) (BOND_MODE_TLB || BOND_MODE_ALB) && tlb_dynamic_lb == 0
+> 
+> bond_change_active_slave()->bond_alb_handle_active_change() keeps their
+> curr_active_slave correct. Would a condition like
+> bond_uses_primary(bond) || ROUNDROBIN || BROADCAST cover these modes as
+> well?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Maybe we can just use condition like !bond_mode_uses_xmit_hash(). I will
+update the patch and test case.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks
+Hangbin
