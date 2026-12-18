@@ -1,147 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585290;
-	b=eIx2/bpH2q8E4DEKPVzIIcNBe2DqQ3gPsisCjQQX1TMI1yLTzf921130ZMnH71q15PPh
-	 v6d01ZANmiMUcWQbzs7sCRylmT4QP17/L2U6HiOiPA7ZHhVFVCmcp/bPQQFRUnaXio5G2
-	 zckeKX2f0QMYlsUxiueLg1efwEYeOC5AgXI9//DhMUoVz1n+LJFaFKmshbwC+7RbZLOFQ
-	 itf4v4wZV4cYp7vWFr8/XpuIT1zEQDolKu0k8ZYbTGCf2k7JKlvt7fixTF9cy+nfHR56e
-	 GzbPMJLe8KcHOWQ+DXTC2YiuCGfDIBFJOJTMzZylSz/J+x589pAhY/yftaqVfKlwrzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585290;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0h0ydQPZLFxHH7HwcOAUfCW9oaI8sQLyPSAoR46LWcI=;
-	b=1Hrp6Vti82UjwuTCTeFpm47bk4w+d6pZ1GmXCjWlNODOrLnKHdGNtbFlZl/HZDRzYn5T
-	 qS8cPwA0kmdGePF9NaxZJX1LiyRZNoliQoL2+J38KuOPg5HqaiLXoCfGwT5j3hBMJ9qw8
-	 67b4jKK6JE7909gqEsaTz0W86QLZ40SGKAaacGRqDMSvv00CKnuABXTnXgNI91RgNNyAT
-	 wZOn+lG27Tl9IpSYn7rCZtUwMnbM5qEvscrO9GzVpwAI4fCulZ2xpj66U1DVcSEGOT6/I
-	 1TJ1frxCOcrScyefn4zJWk+jpGRkL4wp4yokPrTJdDg5Sa15GrzIekZeDHLtCuE0sbQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=E7l5NNVz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.70
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012070.outbound.protection.outlook.com [52.101.66.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797585342;
+	b=G6Mz4r3TfU7t6G6dM/NfM2Pz+JsDrF7YZfcnsCowIvSct91lP7+tvBs077Fsg02KJ2YQ
+	 DQhWSEH2ek88T5KD6/BIJGsjrJOwO3wXr8P5c11rULxI6CW0X/X8CJw4DImFdvEBUHAf0
+	 Th5ed+FIl1TgXrDH7RQmL5urHAlqCFYKM0MJgEK4eULAhUzQ6f5SXdpd86HlZgMcYYzTc
+	 Zx//ZBKXfbfevYZOhWEELLWlnbx6r1+xTlWQ7BMqibY8n8xV2uAPq4FX/tPDyePlMcQTs
+	 ylv4aVkaOx6kvEoy+RYck2xMKL99IsjHvK0n1yt1BOjOXnz9TymyvkEihT/EXsORdsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585342;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LO9ffif3MXImxFQiWpYn6xab67+jlRLKxnqSOx6V6bM=;
+	b=1E1V8Uq1FghLB/Pp9ZKwB7QgxxRDrfb3gAP7/ucf2iQ7PJjNYxzvfoMOl00DRVyn6D10
+	 4u5POI1WPFtRg1Ffw9X2Q23rNtbfWqPQe6887Z8S7zCe/bLqa4YNNmEhcdC4bSuQmrzvN
+	 C4yylOcOjWXWdb7M/o9ECsoYlk9cRYndJXQxb1Es/gMcMVTigKHnjeBSRd3D3HUuzt+aC
+	 D+hFacUXsTZlK3D+oPiJtPD5HOh7+stOYxKxlQyiDOmOOYGK3AwMtuQ7ZxtYy+VGg51sg
+	 Czc5LlczAxibHRNWO9kARB+1MMqtngOTIZC5QfyRcVPN0A1SKkSL7Gm3rKjsIG0qWog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=akxO118T;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="fv48u9/g";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775C8606A331;
-	Fri, 18 Dec 2026 09:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 775C8606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63890606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63890606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=E7l5NNVz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wdQ0wWlZ65ZdL0RoInWqG61A7qs1l1rN8A6aOj8qZVlnyGZbA7hF4DMJ0kSmegAeq4vbxUMq1NCY4/M42AC34/TD4e59VZG41EXQoMBBgDKgijmNybi4Y43xbpADDJ3fWuLUSybifAfK77ED03G7Iwc16DXocE+crQoXmKs098eIt/lGikQWSbCJ3/ILdfq4IVaEq+ONeHKkM0LA3cVEUI4IAJ5S6Ju4JE/PvUNMnvBBOmLvJ/5UWm1aPqnJJBmGvJPZ+dg51EU07Oi30STwPtr1aGGm58tJlW46XU8z2I09YkLgBI736dAscnmyg3CFZ10DJuYTnLoCcvh5WJ9Bsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0h0ydQPZLFxHH7HwcOAUfCW9oaI8sQLyPSAoR46LWcI=;
- b=T9WEwPsDBO2BBNrTKueAEitdV0s8UW5HxrzYaWHO82z1Eb6taBe7YWfJuek4GYk9M88/4+N2BONJ+TynCEiMIe1SFDUNCoLpvpiIlIACieQnXzJpxz5gJhC3ZWFqZU/wpCWKoxrHe7sfNTMH6E8VTZukaopAsOTbDqWycVfWgdvAbG6JP3TQEB/WG7RN2isSWaZ+HjaFwYI0dizM/jnGBFQlYi2kV9+05JTa6qjYuxvvI18D5vDdEG5XzKXZ/u57703ZCS2Ky4arGXa4940D+SyAuFYTbakcOZboVu0o23s65N167TSESXO3dRXlbVeL4sjNMEvQT6Le1yM1duTRLg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0h0ydQPZLFxHH7HwcOAUfCW9oaI8sQLyPSAoR46LWcI=;
- b=E7l5NNVzi+fXAH9krwJ1sbgGmlNXwbc59BOUb44daGnd01QEhedL7XD7/nTjO0yV6XvZBos8PXt/V5lEcAp9umd1Hk5raNa/5LoJG3xFW3LWDtfX9ZHfmE+O1mDSshSK4NDkgh+a4fT1RvYOYV7rokHN0uvy8JFh5ixSNjcGHPy7G7dVMFaec8/BvTPz0Y5gc+vrK2AjiFstqPN84RnYgbCE59g8EiG1QdPC7eG14seo62zHmeGvgPsGjz/mUpJToFzFKFo3dojDCKr0Ggps9ODqWI732ZIqrZdueJ8NlGYreMO8H8f4pOgrzbU9LMp7Q0dUOxcnZ5cHcHArvVPCCg==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by AMZPR04MB341710.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 09:14:46 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 09:14:46 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Yaohan Li <shunsheng1218@gmail.com>
-CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Frank Li
-	<frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, Richard Cochran
-	<richardcochran@gmail.com>
-Subject: RE: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Topic: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-Thread-Index: AQHdjFFFKlGt7PbA/0q2mGR9VSH4z7dienbQ
-Date: Fri, 18 Dec 2026 09:14:46 +0000
-Message-ID:
- <AS4PR04MB9338C478CB31467ECF2BA42D885C2@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261215050030.1809001-1-shunsheng1218@gmail.com>
- <20261215050030.1809001-3-shunsheng1218@gmail.com>
-In-Reply-To: <20261215050030.1809001-3-shunsheng1218@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|AMZPR04MB341710:EE_
-x-ms-publictraffictype: Email
-client-request-id: c50fdd5e-d10a-43d5-bfa4-42d78bc1296b
-request-id: 356e1cf6-9f15-4192-eb3f-08df5ce75c3e
-x-ms-office365-filtering-correlation-id: 356e1cf6-9f15-4192-eb3f-08df5ce75c3e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|7416014|1800799024|56012099006|4143699003|11063799006|261009220027099003|261009223327099003|261009223027099003|261009221227099003|261009221727099003|3023799007|38070700021|22082099003|18002099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info:
- MQzCl6Rd8DU9/hjiY5T8ZNn0na+VFcjFo3DKFOevyZWgK1k89yU9PpxmHRrSaTJnlJEb1skDNEBfJY59EwF8tnfmPFEKuoiCKiWGmUOlP5rMKl6pEwwGVmnXnHbxB5lIYdkLqp540gMGntefS6GFIAfa0bxzhYvWr+wLzDd3cUwHqbZwDYUutfLXDD+Sr4SdbsvVwvZC4txELq285D0Dg06eNpVn5UIELt73gUv0XICAVUs7h7V3hba05BCs3jqPMRkhuxmX6yMwhIX1by7QydKmGb4Y9vubv7PbNOyE5QsHJF9hUEB2os323/l0K11hWuVI5tGfJJI0bZGcul/4Ov+nOk/Ztu9c5Wjm0rcnwbG7HNssp2oGXZG42HHLkkwlSzrpBQsaDX/aKYhN2ds0xBThsRRyY0PrR+JscXoQvBoOhm8Sx6uFz1bptlERJCVqz1qCEDGBSb7PCILmBPJQ6R3hQlHbWYgiddeXNlK7lX99Qu0JVGeoDSGKXgxH7rl4klETU1OjRARRGWudun0JsodaVuDgH3dvx+RAmzAPqQUEOMw+dAtiGN3nN4rPMKK2UH9sd1GwrG80LKvd3anJiUmtH8jMl5xfWJBvBbC0/BFWhRKUJTGXWdNxmk7PERaoFMqohuJVHJJvDEn6wCyligrJB7INqWHVVf5wGDOhA+NpVnz0m4QDPsorIHhAMnpBJgfETbaUPDYVtCzW5ZjxxDnbZzvkrvTcVzF84I7amM0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(261009220027099003)(261009223327099003)(261009223027099003)(261009221227099003)(261009221727099003)(3023799007)(38070700021)(22082099003)(18002099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?5NKdxyvsUiPidyLmblkF0Awf93SKuxSg1zxDLbHbTo1VPk4aXD5XVgNxxfmW?=
- =?us-ascii?Q?DRTQGrWaKYMNeBA5iy40keGy+GOmxAgJtCfZeYO9wsmBa/6cgIZuZkRbGo+m?=
- =?us-ascii?Q?r8pwTJc2vY52KJlIdx+9DSHThMdVx0BjJT6iisqd0OvTb9bcbypSIcFG+nwZ?=
- =?us-ascii?Q?RtScnTInSPmimle4VZQ4m21lW8AEw8Okt51CBbW5L8Z82Yj5zEWmcc/YvN8J?=
- =?us-ascii?Q?MxgnJyn6eNci69l4B+uj8Uu14v6dZn/lQeIDJJ2IpueZSIeveu0pzsxhsw1L?=
- =?us-ascii?Q?1tY8MqKFpB+r8JP3b2hpqekBiigphSg0OPpcNFYI+YLWHQTKowrhnOOUK6oW?=
- =?us-ascii?Q?WS2Psl3gI9ziis/kiEe4n5hndkWzM2myxlVS5BXWo8yM1wD5nYzC9lYIiv14?=
- =?us-ascii?Q?IoUiM0uLt2aJPBapt9IvG9JTMB9bf5JIcYBBB5wauXC9K6nyGWWayIFvAh/j?=
- =?us-ascii?Q?bo0fUFqBReYmwdG96VFJtp89g4H2g2wfF7XkZZX7K+1FaSnw/r95neT3XLZg?=
- =?us-ascii?Q?EFCSLxeWMzfU1nM7GFv7sX3xoBW3l3VrWkIxDojT4eVCyYQqFiom6ZUXp85t?=
- =?us-ascii?Q?YpL6pqeqroRdJJV+tRi9VvfqUlfWRzwpviAO+efHvK51RKy8ier9BXNsPpHX?=
- =?us-ascii?Q?RCoiQ8DhbzzyKg4CE5qbgxjAGx/k65tsFAc9f7QCbT9Sfs2sUaoOTghcaols?=
- =?us-ascii?Q?gUCSXF/XP/X4AHcU/KKokpx4nRvBkqxgCzu6MurUbM9RhexABJl5X82Fy4JI?=
- =?us-ascii?Q?9rOqWfOzqGHFAmkZOGmu2F/ndzop5HwZ5x/0oUMprQAxW976iWG/N6px/htH?=
- =?us-ascii?Q?q04EL48ww1AiCcC2L2bHPxkNHbFyaYtCTwKShv8W/6gD4lTiS32om3ZAxJ/H?=
- =?us-ascii?Q?oe5G+VBHzgcR0rvF0eyl9xaJ4YU58md7o09S8QzEEWkXrwmFnHy1map4x60v?=
- =?us-ascii?Q?ka7wLSO875K7ixVP5L+p5n5FFdtLrbkpNX34pcyDEXNPZGxS/bR6iRtGLvpZ?=
- =?us-ascii?Q?N+Y3929G6FDECJFi+pk6tK2R1lKgyWh02GKtu7ZCd70ZtySijPkEJ+GX+BiV?=
- =?us-ascii?Q?b+/HKcKTHdJHm86T4IpmFwY6+wJMwP11MeWthMaUr0J9C9AKzLvO3LgSlAwD?=
- =?us-ascii?Q?2GODMMhvsFw8HZ1w+Jwd5zf2s5QvMry/UTAxYaskPmVujmdQwbCHiz1lMbCw?=
- =?us-ascii?Q?HmnH2cpNtt6AquOYwTci5gRRmwNHfWLtdRAiFWNlTF8O+Rhxkmk0et1pDE1T?=
- =?us-ascii?Q?mmqemv9TZCI8GlLw50y79oDZpmjB0Oz2Ej4Bmhnk2+fZtNAVT50LrgHR7VXW?=
- =?us-ascii?Q?tqD7u1XeOFeCJ5e27JDDW/cbOlhN1H0GZQNU5v5K3hczOP7WR39B+5vRzZm4?=
- =?us-ascii?Q?10Xu9fo+ms9/Js9VM1C/T11Q9ikC36syyvpAbP+/K6yTGN9xlSbAEiOQyxd5?=
- =?us-ascii?Q?l3OCwKKcztPQtWqwjILpagI6Y+MnSRFVfGsxWPB0YHkXBCfKzwBz943sZ/B/?=
- =?us-ascii?Q?oIJKQOAzFTy54xYO8453B6C2DwtTstpYlSmeWj3EYlFryGYbOgCwIjXRQnHp?=
- =?us-ascii?Q?u3yQfFGwt0bg62J2gIyjPsfe31S7R6zbcDem7r9C/z2wnf0amE+xdSgPRIn4?=
- =?us-ascii?Q?acp8JPk1Oh4G5QkwsNazMf3/s97A2h1pMWbG5OS1D7Br5qvRbMTk2l9Mp5AW?=
- =?us-ascii?Q?JIfpmGJI5NjfifVwMuFBI3R61JKBNjwFVLLu4UP2J+A+ipgQ?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=akxO118T;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fv48u9/g
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pr3f4064045
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:15:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	LO9ffif3MXImxFQiWpYn6xab67+jlRLKxnqSOx6V6bM=; b=akxO118T/TEKasLM
+	tScq3L9+xw+jqwHx64EnTgSti4RrlZLLJlgSzJzP/v9YpzPMkgjP7wOQOkqimmX8
+	YY4ThjP2HEI43cDeB4diUnTjkpzwo1MEWajnJfJgrINpPhdVCWDXCpDl05pZ+P/w
+	SKMW+tYP9TlVgC84Ms3XHqMOxQyAEV5YpjoGteafXfxJzajq4pFfEjhH5m9tLKKf
+	eYd1Xl/3H/LsHPlXwyjDKxTpOS20zVAkNEG+XtW5jrftXBk9HVFbjKJ8GB7Sg3Gc
+	Sb0wQLg6C8J+m2ZJcK1BNkJ7Cf1Edopr5mqrapBV5bKTtIcu2kMuKcoQBEOLOwK8
+	jtVJsA==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjp960j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:15:40 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-95041ca2e02so147283685a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:15:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797585339; x=1798190139; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LO9ffif3MXImxFQiWpYn6xab67+jlRLKxnqSOx6V6bM=;
+        b=fv48u9/ggLZ42PIkEMKr5ZXNXDegE99lbzNTynTQXE3lIthQca3jl/edkbIeyE7J95
+         Uz4SvjRMscWNMzeCdSbFupECWDZTzG5BORXL8OWQxV29FpaG/rY2KEu+QuDQy0TJrRAX
+         qijsJtS/LdSoVWS2LYkXqAtqrqv1JkckH6Nnj9yuJ1hY93v/BZBm2z1eB5rZRvDyrd7q
+         C66HiR6xu413xb8kETtqSKjK8R9HKEfaNQj9zUXGlm9W8mK+b494WtZ5bCnKMW0rmPSF
+         NA1+hCg3X1m85UbdOFAaTteBuHDJrO7UP5UmQb1lulXRAAl3K4I/JSjvA4MGe1in38VZ
+         DFVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797585339; x=1798190139;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LO9ffif3MXImxFQiWpYn6xab67+jlRLKxnqSOx6V6bM=;
+        b=i8Uw2R12XN+3lH6tipuOtEOIEUXXcdXTkZiYCAz7BkdEDg6plrpUhXsswh2GinVmcu
+         owB1CBgSxMgXcFn2oy20nY4qs3Sdt0hw0k23JikYH1KNvByuUVi/qc5HGG/LNvpDYSOm
+         tIYmR73IBZEtbOLaHSom7UE1F+2G/NB3tOG7UOAg8d1gqgbsf+I0m3GOqechBhC/EsSb
+         UsvkzabxDplIq4EynMerbQEbC+hHF5k49SO99yJt+ktmN6+bs+MlFeWZ0rUYg63KPz9F
+         k1JlHRk4tTpEvCzMTkG3198vxGQWVO/ZYgoCF35tQ93fpuV8TqXUfzRShzvzm46sOxA9
+         AfKQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5fJVqxusxp0DcCJmEGnO+G/wFiYnl4j1wyeffChIfSVFdg0HmCbC1Ad8F3+9GlZu0Sk/cJATP262EEO0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgjg8bE1mGPK6KbXDbdl9maGcg0P17E5xIVRdR83813O1cg3Bf
+	umx8NLoYUR1PGMJkDZpvVpI4npPUK82jHdQZ+7qY6CcCLlOMPfb3kCmF5A0fnV33b7+FpGhKj4O
+	0xJfshKRsgJgQLM2R+vbbv9AJThkVIgIdos0FV97r3SRfOP1cm1gixBT8AhyPV3om7W8=
+X-Gm-Gg: AZFdTZdhmlGwzBdh4atDks6wqT8tMYQN+46w1a3tQ8srEuT0dM57oBkw9VgjLdL5rZa
+	bwBpZu0s24rru4+8IMEm801k+NHwFjZNWPOChEY6QMmPBSbUnTf2ErB8u2SzcBZEDnfwdCHjesK
+	gRdnurgjqQiPdOw/0GLQ2BChHD3Q1MRkvP9j0M2mD0mQC3oY4yipMWPUMmUjitPXh8XSStvC66G
+	l22eAWvkY1v7tXkOm0u80ovcEbYdJNIchJBRJgR80rzdA3WKJYIh7kX0uL7c98HOwpeUXfD9cfa
+	IoH65eyYmu4DipndqKJozUzZU7E6bWBKBfYwYT1+oChuoGdl3XiS9sLFAs6J9KJJryPn0VHQ7+B
+	4CR3uk51A7lFJW+wPCKL65rtr8FX5bOa2KcHlfcNMlBlEAVpvkkoq1S2jruKwYF617PdElKBMip
+	juuMdQH8bLD2mWTKXhL2r+3O5N
+X-Received: by 2002:a05:620a:28ce:b0:94d:817a:353d with SMTP id af79cd13be357-94f0f233d2emr908605785a.5.1797585339528;
+        Fri, 18 Dec 2026 01:15:39 -0800 (PST)
+X-Received: by 2002:a05:620a:28ce:b0:94d:817a:353d with SMTP id af79cd13be357-94f0f233d2emr908602185a.5.1797585338932;
+        Fri, 18 Dec 2026 01:15:38 -0800 (PST)
+Received: from [192.168.25.64] ([94.155.124.210])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c6e710desm29581466b.81.2026.12.18.01.15.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:15:37 -0800 (PST)
+Message-ID: <099d01c5-23f6-498a-84b2-4e2992935c27@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:15:34 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,291 +116,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 356e1cf6-9f15-4192-eb3f-08df5ce75c3e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 09:14:46.4187
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ecLJZRM20mQVe4Gs89rk4wD4A8XRvQ+tp40qxKirPDIJ+wYEpqUrFXBJ4F4B9hAIHDEcH86G6t+2wgP7XkHs5Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB341710
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] interconnect: core: Add an optional commit callback
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+        linux-pm@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215093620.3244788-1-atanas.filipov@oss.qualcomm.com>
+Content-Language: en-US
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+In-Reply-To: <20261215093620.3244788-1-atanas.filipov@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX+LwAeQZSV+ZC
+ hMuaO6FBFxRUsQy0yr5uFGvS0EYLbQoWXV2q4g9FQ4liWEo23vwB/Vv7JkmKYIcNp2RzmJtA246
+ aMOxoQKXJWZhfFmxjGADcvI8GuqGQFg=
+X-Proofpoint-GUID: ctyCBmXgZlKqvuH3g4-zOz-vmYD0Ejce
+X-Proofpoint-ORIG-GUID: ctyCBmXgZlKqvuH3g4-zOz-vmYD0Ejce
+X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b24f9bc cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=rrvpFksajBFMGxuNnpIA:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXyf1MzgK/IQMk
+ 9Gln6pXXbhv1+bV1s2bzH5uQ2Zg3tpW6f8uzqK0or6Nmbr1UW6AKPe5O/gmBq1VW/vzWTgnOE6h
+ GiIxamdt7/RzBB0F7WwAQ4oKfYVNCr/3ez5URDIQLTx/3rsJSLjIOXL56I8cT8JvvdF3jwQCZXO
+ CXEWA+HX0mD4jTZdb77VLqPHoz5ugJhGKWksXgXwNkEhoUnVXAThBo3wjo140LuWU3OEGmwns9z
+ juZowoOIJAmJ1AIE0Im3vsHqtcNix0gjbJGfgdlfJYAYNN26nnTghLVH+Cn0PKIUpAaqtTFeDsW
+ SYkYjGZ8Z5D5cwDdB0HKeKj7OEM+JDXy8G+vtwEQwEp8m93H3hSGc81rtzf1BDt0qSjvQZh+0F5
+ CMZ8nb8nqZPXc/uU7HIwvOMNXg8DfDGicjGcJzblh1ysPDYHx2WjcUo6wYknqNHw4jCtx1rSUAC
+ QgWio06EeoIszCqmNng==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180036
 
-> +static void fec_ptp_disarm_tcsr(struct fec_enet_private *fep, uint chann=
-el)
-> +{
-> +	u32 val;
-> +
-> +	do {
-> +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(channel));
-> +		val =3D readl(fep->hwp + FEC_TCSR(channel));
-> +	} while (val & (FEC_T_TF_MASK | FEC_T_TIE_MASK |
-> FEC_T_TMODE_MASK));
+Hi Atanas, Thanks for the series,
 
-Only need to check FEC_T_TMODE_MASK to ensure the Timer channel is
-disabled. Writing to the FEC_T_TIE bit should take effect immediately.
-For this reg, only TMODE needs a few cycles to be updated.
+On 12/15/2026 11:36 AM, Atanas Filipov wrote:
+> Some interconnect providers scale clocks or power rails to follow the
+> bandwidth votes. Today they can do this only from set(), which is
+> called with icc_bw_lock held. This lock may be taken during memory
+> reclaim, so a call into the clk or OPP framework from set() is not
+> safe.
+> 
+> This series lets a provider split the work in two steps. set() still
+> records the new state under icc_bw_lock. A new optional commit()
+> callback applies it later, without icc_bw_lock held. Providers without
+> commit() work as before.
 
-> +}
-> +
->  /**
->   * fec_ptp_enable_pps
->   * @fep: the fec_enet_private structure handle
-> @@ -128,6 +138,15 @@ static int fec_ptp_enable_pps(struct
-> fec_enet_private *fep, uint enable)
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
->=20
-> +	if (!fep->ptp_clk_on || (enable && !fep->ptp_present)) {
-> +		if (!enable) {
-> +			fep->pps_enable =3D 0;
-> +			fep->ptp_saved_state.pps_enable =3D 0;
-> +		}
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return enable ? -EOPNOTSUPP : 0;
-> +	}
-> +
->  	if (fep->perout_enable) {
->  		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->  		dev_err(&fep->pdev->dev, "PEROUT is running");
-> @@ -235,6 +254,12 @@ static int fec_ptp_pps_perout(struct
-> fec_enet_private *fep)
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
->=20
-> +	if (!fep->ptp_clk_on || !fep->perout_enable) {
+I want to add as of today there are providers calling clock API's
+from set_bw which means that they also need to switch to this model.
 
-Is this correct? Should it be "fep-> pps_enable "?
+Apart from that i think that the documentation and guidelines in
+icc framework documentation shall be updated to say what can be
+called in set_bw call.
 
-> +		fep->perout_enable =3D false;
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
->  	/* Update time counter */
->  	timecounter_read(&fep->tc);
->=20
-> @@ -396,6 +421,10 @@ static int fec_ptp_adjfine(struct ptp_clock_info *pt=
-p,
-> long scaled_ppm)
->  		corr_ns =3D fep->ptp_inc + corr_inc;
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EINVAL;
-> +	}
->=20
->  	tmp =3D readl(fep->hwp + FEC_ATIME_INC) & FEC_T_INC_MASK;
->  	tmp |=3D corr_ns << FEC_T_INC_CORR_OFFSET;
-> @@ -502,8 +531,11 @@ static int fec_ptp_pps_disable(struct
-> fec_enet_private *fep, uint channel)
->  	hrtimer_cancel(&fep->perout_timer);
->=20
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> -	fep->perout_enable =3D false;
-> -	writel(0, fep->hwp + FEC_TCSR(channel));
-> +	if (fep->perout_enable) {
-> +		fep->perout_enable =3D false;
-> +		if (fep->ptp_clk_on)
-> +			writel(0, fep->hwp + FEC_TCSR(channel));
-> +	}
->  	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->=20
->  	return 0;
-> @@ -562,7 +594,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  			perout_stime =3D timespec64_to_ns(&start_time);
->=20
->  			spin_lock_irqsave(&fep->tmreg_lock, flags);
-> -			if (!fep->ptp_clk_on) {
-> +			if (!fep->ptp_clk_on || !fep->ptp_present) {
->  				dev_err(&fep->pdev->dev, "Error: PTP clock is
-> closed!\n");
->  				ret =3D -EOPNOTSUPP;
->  				goto unlock;
-> @@ -596,12 +628,6 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp=
-,
->  			fep->perout_stime =3D perout_stime;
->  			fep->perout_enable =3D true;
->=20
-> -unlock:
-> -			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> -
-> -			if (ret)
-> -				return ret;
-> -
->  			/* Because the timer counter of FEC only has 31-bits,
-> correspondingly,
->  			 * the time comparison register FEC_TCCR also only
-> low 31 bits can be
->  			 * set. If the start time of pps signal exceeds current
-> time more than
-> @@ -611,9 +637,16 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp=
-,
->  			if (delta > FEC_PTP_MAX_NSEC_COUNTER) {
->  				timeout =3D ns_to_ktime(delta -
-> NSEC_PER_SEC);
->  				hrtimer_start(&fep->perout_timer, timeout,
-> HRTIMER_MODE_REL);
-> -			} else {
-> -				return fec_ptp_pps_perout(fep);
->  			}
-> +
-> +unlock:
-> +			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
-> +			if (ret)
-> +				return ret;
-> +
-> +			if (delta <=3D FEC_PTP_MAX_NSEC_COUNTER)
-> +				return fec_ptp_pps_perout(fep);
->  		} else {
->  			fec_ptp_pps_disable(fep, fep->pps_channel);
->  		}
-> @@ -687,9 +720,15 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  {
->  	struct net_device *ndev =3D dev_id;
->  	struct fec_enet_private *fep =3D netdev_priv(ndev);
-> -	u32 val;
->  	u8 channel =3D fep->pps_channel;
->  	struct ptp_clock_event event;
-> +	irqreturn_t ret =3D IRQ_NONE;
-> +	bool pps_enable =3D false;
-> +	u32 val;
-> +
-> +	spin_lock(&fep->tmreg_lock);
-> +	if (!fep->ptp_clk_on)
-> +		goto unlock;
->=20
->  	val =3D readl(fep->hwp + FEC_TCSR(channel));
->  	if (val & FEC_T_TF_MASK) {
-> @@ -704,16 +743,19 @@ static irqreturn_t fec_pps_interrupt(int irq, void
-> *dev_id)
->  		/* Update the counter; */
->  		fep->next_counter =3D (fep->next_counter + fep-
-> >reload_period) &
->  				fep->cc.mask;
-> +		pps_enable =3D fep->pps_enable;
-> +		ret =3D IRQ_HANDLED;
-> +	}
->=20
-> -		if (fep->pps_enable) {
-> -			event.type =3D PTP_CLOCK_PPS;
-> -			ptp_clock_event(fep->ptp_clock, &event);
-> -		}
-> +unlock:
-> +	spin_unlock(&fep->tmreg_lock);
->=20
-> -		return IRQ_HANDLED;
-> +	if (pps_enable) {
-> +		event.type =3D PTP_CLOCK_PPS;
-> +		ptp_clock_event(fep->ptp_clock, &event);
->  	}
->=20
-> -	return IRQ_NONE;
-> +	return ret;
->  }
->=20
->  /**
-> @@ -733,6 +775,7 @@ int fec_ptp_init(struct platform_device *pdev, int
-> irq_idx)
->  	struct net_device *ndev =3D platform_get_drvdata(pdev);
->  	struct fec_enet_private *fep =3D netdev_priv(ndev);
->  	struct device_node *np =3D fep->pdev->dev.of_node;
-> +	unsigned long flags;
->  	int irq;
->  	int ret;
->=20
-> @@ -784,10 +827,17 @@ int fec_ptp_init(struct platform_device *pdev, int
-> irq_idx)
->  			return ret;
->  	}
->=20
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	fep->ptp_present =3D true;
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+One example is icc_rpm when qc->bus_clk is used. Other are all
+icc-clk providers. 
+So it will be good to have follow up fixes for those providers once
+this functionality land.
 
-fec_ptp_init() is only called in fec_probe(), at this point, there are
-no concurrency issues. Using spin_lock is pointless here.
+~Gjorgji
 
-In addition, I do not understand why introduce a new flag ptp_present
-here. It seems to be unnecessary. This flag is only set to false when
-ptp_clock_register() fails or when the driver is removed.
-
-> +
->  	fep->ptp_clock =3D ptp_clock_register(&fep->ptp_caps, &pdev->dev);
->  	if (IS_ERR(fep->ptp_clock)) {
->  		ret =3D PTR_ERR(fep->ptp_clock);
->  		fep->ptp_clock =3D NULL;
-> +		spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +		fep->ptp_present =3D false;
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->  		dev_err(&pdev->dev, "ptp_clock_register failed\n");
->  		return ret;
->  	}
-> @@ -847,16 +897,50 @@ void fec_ptp_restore_state(struct fec_enet_private
-> *fep)
->  	}
->  }
->=20
-> +void fec_ptp_clock_off(struct fec_enet_private *fep)
-> +{
-> +	bool cancel_timer =3D false;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (fep->ptp_clk_on && fep->ptp_present) {
-> +		/* Disarm compare output and clear pending TF before gating
-> +		 * clk_ptp.  Keep pps_enable intact for reopen/resume, while
-> +		 * clearing perout_enable below.
-> +		 */
-> +		fec_ptp_disarm_tcsr(fep, fep->pps_channel);
-> +		cancel_timer =3D true;
-> +	}
-> +	fep->perout_enable =3D false;
-> +	fep->ptp_clk_on =3D false;
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
-> +	if (cancel_timer)
-> +		hrtimer_cancel(&fep->perout_timer);
-> +}
-> +
->  void fec_ptp_stop(struct platform_device *pdev)
->  {
->  	struct net_device *ndev =3D platform_get_drvdata(pdev);
->  	struct fec_enet_private *fep =3D netdev_priv(ndev);
-> +	unsigned long flags;
->=20
-> +	cancel_delayed_work_sync(&fep->time_keep);
-> +	fec_ptp_pps_disable(fep, fep->pps_channel);
->  	if (fep->pps_enable)
->  		fec_ptp_enable_pps(fep, 0);
->=20
-> -	cancel_delayed_work_sync(&fep->time_keep);
-> -	hrtimer_cancel(&fep->perout_timer);
->  	if (fep->ptp_clock)
->  		ptp_clock_unregister(fep->ptp_clock);
-
-From below
-> +
-> +	hrtimer_cancel(&fep->perout_timer);
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	fep->ptp_present =3D false;
-> +	fep->perout_enable =3D false;
-> +	fep->pps_enable =3D 0;
-> +	fep->ptp_saved_state.pps_enable =3D 0;
-> +	if (fep->ptp_clk_on)
-> +		fec_ptp_disarm_tcsr(fep, fep->pps_channel);
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->  }
-
-to here, I think this code block could be removed.
-
-> --
-> 2.34.1
->=20
+> 
+> Patch 1 adds commit() and the locking around it.
+> Patch 2 lets a provider with commit() leave set() unset.
+> 
+> Validation:
+> - Built for arm64 with W=1 and sparse, each patch on its own.
+> - Tested on RB5 (SM8250) and RB3 Gen2 (QCS6490) with lockdep enabled.
+>   The test used a provider with commit() and no set(), together with
+>   the other interconnect providers of these boards. Camera and JPEG
+>   tests and an interconnect stress test passed. Lockdep did not report
+>   any problem.
+> 
+> Atanas Filipov (2):
+>   interconnect: core: Add an optional commit callback
+>   interconnect: core: Make set() optional for providers with commit()
+> 
+>  drivers/interconnect/core.c           | 98 +++++++++++++++++++++++++--
+>  include/linux/interconnect-provider.h | 11 ++-
+>  2 files changed, 103 insertions(+), 6 deletions(-)
+> 
+> 
+> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
 
