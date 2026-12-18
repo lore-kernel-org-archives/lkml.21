@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590774;
-	b=177zARRiIQf+aYgGfdYns2dZ/xLgeC1jMwcfXf2WvBi98I8s3NPUE3Uv87/lkFfedlLG
-	 w98QdLCEkSg8SwD5MLqKPADgUCkOzYeq5bIEEw+QNA5NLcKkKc4LWaeYiqw3OCEb1AA5i
-	 o2PhGfgCU9twirMiLfxis8ZRVK0eYfCMO90OfZ1uhPMqvqKWj1UyuyS291O1q7uirMg/D
-	 dtIqyJb0BNhjCDmGCUgoUQd7e9/3afavU1xfwZfM2Ou2enzQD3OhO2bJQtry/L/rlJEfj
-	 BLbdxvb4exi8uCHlFCYKufJ36u9a0pdY43o7J8zfLq+ehMHsRQOSSGd0iCKOGRZ5Z3g==
+	t=1797590813;
+	b=s6w/dTs8FO/mCTz6cWOQ0BZCKzP42WLrf/MS5e+YEpLingMcFkwtyYzpqmwVDJBE3Xjs
+	 QCDSqhod6n/ymxonGnZ2JsR3sJFtwS3bLH6DszVNVjAjRh6fPbHXOklyZi6y3vb0VVf62
+	 pd0ZOBVphrCJPumyidpZsx5XfwfaTqmVbCkZS8NUXyHepXnTu73fbnRxjSSQsHOOjz5Fo
+	 HZxOVAb5QCx9VoAZkusPor3Ojj92XCseIEPwJW/bPOopjq5P0DYLfi16Jf0Em14QAE+q9
+	 1G22DOj5bh85bJSH16Qpkalyq4ATOYjsQvOSY2SlyUxTwXs32xvZO61JOEyVG19/m+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590774;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	b=nAzQ49QQU3qsVJQCRUGsPrY+rMCpbdYTNgE1rzi1SVJJspsNjAv64cCDNiObyvSXXUTz
-	 7/oLzJUwwf+2w81f7zr4Io2HMAtoT25L/0PmejdarBD0Q5bYltDYryTS54A1RHnG8FtM0
-	 6zsqTjOMKUbaCeNoBSaXxwR2L2FvIOK98Pia0zOmrNEWbSmZ8N7DjO+AG6ubaydurpBj4
-	 X5G5sitRTabs5SggJ15f+ttb6ve4+vyZFA/P4kGxhOXEaiIyfc3ZRYtJYB88qGFkGhQIf
-	 qVJPRK84S2ETuiY66+Jv6spSZoevfHG89lCCSWv7ukA0uaKrwbPdCJX5pGv22CJJzLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590813;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LECfFv8me8cYzEbZPe1gN3oNDFX0Yb1ILzS6DWNX3wc=;
+	b=J7NfjK2fw151YnBTwGMeNhL9+PWYC8NMYyJADhWhawBoYdOGCXmq5jowVyvK9i6GrBLL
+	 U5RRHcDc5XE8QlQKJ18AgQAN+9VDJh+3Ee74Dv6PDOsJAnONbjQm/l27TYjbnnREC2RzG
+	 679pFFiazz7tcUw93BM3EAGMnW5GxwunjscE3QPLRsJ4vsqMZSkSPah19tteehEQGTrz7
+	 f7G2xQ0c51AL6xRKOqKw2DXo9bXesQ5TgjzyX6uHygB6X3D3OBY3pjLL9Lg9txCVDhvYT
+	 nzvIbUxAQDlfPtTfiLxnRm6SLIlw1Cs0AS7pfPSp0+X7LtOKFF50ayGKoxmJg7HrROg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78C606A32D;
-	Fri, 18 Dec 2026 10:46:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12CC0606A32E;
+	Fri, 18 Dec 2026 10:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CC0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C301F000D9;
-	Fri, 18 Dec 2026 10:46:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590774;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5kbR+c36GE7seBQaLMQW5sg322gK/9hzauxEBzGsvXOvmLi1iTVMU4ki2B9lQDFD
-	 KutLk2Gp1Tn3BtIkrE4ABnxyggs+PUXyzZ+XehPc1ErLy9z8ZtdKvYeVA366DHn16/
-	 PEoBm7aCMFqRVW6Ry4GEJ4KcLf325MC3PMLHxwprXPP/RAmkdax6PNHH2hsFdxGWIE
-	 o5qDRDgnYC3C+wbQcamuCzSL1HFk3akhLUYm4HanR0O09hc9/gw+w7oRSK/N0gcgGK
-	 7okODoABfggcXeBCHcmeYDWX3Ag6IpGw7Q4wgv8lOj3G1JIu1u4f5C5uhV7ronAPnh
-	 lU9yqWWbsUcxw==
-Date: Fri, 18 Dec 2026 11:46:11 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-Message-ID: <ayUMyhqLgQRsNnEu@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
- <ayJZZTkXJJR-2kD1@houat>
- <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b5INbmwi
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3767C143D;
+	Fri, 18 Dec 2026 02:46:48 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 79D673F86F;
+	Fri, 18 Dec 2026 02:46:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797590810; bh=igKKGoNeOMcC7MbcjB2ytSyyA+6yPgj4/sOxhj4HUgw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=b5INbmwiyr5r3LOZsqx7tht9vuFAd7bxx8HDBUAIiXhJOBhjykE6z6Wd+jLAgUlqI
+	 Bc2ntsI6D37ajrB4RIP4xGyiYfb5RPQDDtetjYutIl7C8y9/LSEkGX092oAuAf1iQV
+	 auFzXjsGl6J6IAGPo9/qG8hF+WtfLBxxZIcL4QQc=
+Date: Fri, 18 Dec 2026 10:46:48 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Puranjay Mohan <puranjay12@gmail.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Kunal Pathak <kupathak@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+Message-ID: <20261218104648.GM7232@e132581.arm.com>
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+ <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+ <20261215184917.GJ7232@e132581.arm.com>
+ <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,133 +70,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="hlxwaesiqnugskwx"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+In-Reply-To: <22c51e28-9ed4-4465-9afb-09f1918148e7@linaro.org>
 
+On Wed, Dec 16, 2026 at 10:26:38AM +0000, James Clark wrote:
 
---hlxwaesiqnugskwx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-MIME-Version: 1.0
+[...]
 
-On Wed, Dec 16, 2026 at 03:59:59PM +0100, Danilo Krummrich wrote:
-> On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
-> >>  impl Bridge {
-> >> +    /// Allocates and initialises a new bridge, together with its dri=
-ver
-> >> +    /// data.
-> >> +    ///
-> >> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semant=
-ics: the
-> >> +    /// initial reference count is dropped when `dev` is unbound, and=
- `T` is
-> >> +    /// dropped at that point too. Use [`Registration::register`] to =
-add the
-> >> +    /// bridge to the global bridge registry.
-> >> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: Connecto=
-rType) -> Result<ARef<Self>> {
-> >> +        // SAFETY: `dev` is valid by its type invariants;
-> >> +        // `BridgeFuncsVTable::build()` returns a valid, static
-> >> +        // `drm_bridge_funcs` pointer.
-> >> +        let container =3D from_err_ptr(unsafe {
-> >> +            bindings::__devm_drm_bridge_alloc(
-> >> +                dev.as_raw(),
-> >> +                core::mem::size_of::<BridgeContainer<T>>(),
-> >> +                offset_of!(BridgeContainer<T>, bridge),
-> >> +                BridgeFuncsVTable::<T>::build(),
-> >> +            )
-> >> +        })? as *mut BridgeContainer<T>;
-> >> +
-> >> +        // SAFETY: `container` is a valid pointer to the block alloca=
-ted by
-> >> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
-> >> +        // initialised yet.
-> >> +        unsafe {
-> >> +            core::ptr::write(
-> >> +                core::ptr::addr_of_mut!((*container).data),
-> >> +                ManuallyDrop::new(data),
-> >> +            );
-> >> +        };
-> >> +
-> >> +        // SAFETY:
-> >> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
-> >> +        // - `container.cast()` is a valid pointer to the initialised
-> >> +        //   `BridgeContainer<T>`.
-> >> +        to_result(unsafe {
-> >> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on=
- failure,
-> >> +            // so `data` is dropped even if this registration fails.
-> >> +            // Registering after `__devm_drm_bridge_alloc` ensures de=
-vres LIFO
-> >> +            // order: `drop_bridge_data` runs before the initial brid=
-ge
-> >> +            // reference is dropped, and thus before the container is=
- freed.
-> >> +            bindings::devm_add_action_or_reset(
-> >> +                dev.as_raw(),
-> >> +                Some(drop_bridge_data::<T>),
-> >> +                container.cast(),
-> >> +            )
-> >> +        })?;
-> >
-> > I don't think that's correct. In their data, bridges might have two
-> > different types of data: the ones used related to their underlying
-> > device (clock, interrupts, etc.), and the ones to make the DRM driver
-> > work (things like mutexes, workqueues, timers, connectors possibly,
-> > etc.)
-> >
-> > The two kinds have different lifetimes. The device ones indeed need to
-> > be dropped when the device goes away and their access gated by
-> > drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
-> > there and be dropped only when the last refcount to the bridge is
-> > dropped.
->=20
-> Yes, there's two lifetimes that need to be decoupled. The lifetime of the=
- core
-> data structure and the lifetime of the associated private data of the dri=
-ver.
->=20
-> The core code should take care of this by synchronizing core callbacks th=
-at
-> provide access to the associated driver's private data, such that they ca=
-n't
-> reach the driver anymore after the bridge is removed.
+> > > For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+> > > it together with kernel branches would fail at event init, since the
+> > > handler's own branches would then be recorded. An event with the bit
+> > > would not be scheduled together with branch events without it, the same
+> > > way as differing LBR filters on Intel, and a group mixing the two
+> > > would be rejected at open. Without the bit nothing changes. Does that
+> > > sound right?
+> > 
+> > My take is this patch effectively reduces the rejected samples for user
+> 
+> Only for this specific use case though.
+> 
+> > only recording. When both user and kernel branches are recorded on the
+> > same CPU, this patch keeps FZP set as it is today. Would it be a
+> > reasonable trade-off to avoid adding a new ABI?
+> > 
+> > Another reason is that CPUs with FEAT_EBEP could mitigate skid on CPUs
+> > that support it, potentially reducing the mismatch cases.
+> > 
+> 
+> It's hard to tell. I'm 50/50 whether it makes sense to make this change or
+> add a new flag.
 
-I know we discussed it a couple of times already, but still not really
-sure how it could work in practice. Let's assume the worst (I think?)
-case where the bridge is removed while a commit is happening.
+The PMU driver leaves PMCR_EL0.FZO clear, so counting can continue
+after overflow. When BRBE records only userspace branches on a CPU,
+the kernel is a prohibited region for BRBE. With both FZO and FZP
+clear, user-only counting and branch recording can continue up to
+IRQ entry from EL0, consistent with the sampled IP and FP callchain.
 
-You're after the ioctl has been made, so gating any driver access there
-wouldn't prevent it. And yet, since the commit is in flight we might
-still do some things at the driver level that are important, like
-sending the vblank event.
+I'd also consider whether llvm-profgen could safely recover rejected
+samples by checking callers. We'd need similar support for kernel
+profiling anyway, and it might help us avoid adding a new ABI.
 
-drm_bridge_enter is pretty new, so I don't think its usage reflects what
-drivers need for now, but if we consider drm_dev_enter/_exit instead we
-have things like:
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/gpu/drm/amd/amdgpu/a=
-mdgpu_gem.c#L130
+I lean to this patch, but I'll leave the call to the maintainers.
 
-However, that's true that the vast majority of drivers just don't bother
-and abort everything when drm_dev_enter() fails, so maybe it will be
-good enough for now.
-
-Maxime
-
---hlxwaesiqnugskwx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayUO7gAKCRAnX84Zoj2+
-dj0BAYCT9QgNB4v21YsK9astcftCLhuPDQuRbm5bJbI6xYzZXXVQHaMt0gkvVVxK
-8Pnenh8BgPxrAUL4vuoHve+3gYAbozwfdNOcBap8tYTMjziItgf11L5Ei1fzZq4a
-Hnd+3HZ2sQ==
-=CUjn
------END PGP SIGNATURE-----
-
---hlxwaesiqnugskwx--
+Thanks,
+Leo
