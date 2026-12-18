@@ -1,184 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797581972;
-	b=OmcUFvYTNUNXMjNQxWaKgsiT817Y0entoN5gd1+ahDX5inoadjmBTZo+Or8+TSxU6Njz
-	 3Rah560EMHfuhZx77MCIMB9iqvfhpBkp69QQSIj5YLGYsyHi/llDQ5MxwMHxwuOxMsnWK
-	 U5TokyTFJFJPdviYObTTVXmuoCEETIvxic8jBtB6YjGR20N2BJ6eW+brMAMLzDbrydkKl
-	 kGpN1GLzapeWODNbEqK0hD98lfT4AckMoyEqW666kxrHkBEx8S0YiydwqtHx8QyzhwG40
-	 gBbIeA+qZipBXvpJt8XqmIm/457dX9M5c/hawTScI7nXtO46p0DMDI7oONM4GEgd1Uw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581972;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=fNyaX9Tml3On40+X35HWEKXJIQFMTwXwyZrKu8GZyh8=;
-	b=FbLsrgRFqkQrRiqlR39E8hQfcaX0Nns0PW69je/7ABn/ovI/l2TS/m6/8dEp/B1guJSK
-	 hKCV0+7g3xJuK3nI3sHoV8zPpQhr+fDbqNHABHIy3jyWtJpfUJ97xKL1LHlKk0YaFfQHs
-	 mV6nDuO30Ezni7SOY6aIKqTJLrtqtyO48IEWZhyax045GjCFoQQy+H//h3YN4rmc+cRWQ
-	 ueehqAMhprx+KxaJtNGS/i6aG8ax34PGR3Zsmd8rEmkBAl1eYPdH3ll3t4y4/fCfKU+mQ
-	 w12GZ0y7B+FOMWZJKYK7+/IBGIcd6eCC7RL4j4mP+e5Gq7/ztQ+6Tb2q7dd7qTRyGuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hJ7ubk5Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797581994;
+	b=qZ3AaN7i1A+BNiWxd7b2qHR4Vn1urnybxR2lGi6Cw68vvnIPux0HVfNzwzWEQ/akVP1e
+	 2IGUtQPY8ymvWmVLKmX7bNLYacCWRFc4qzYhZWfA8kr7aPGbzu4cLdeGAw+TDcehX4VFo
+	 SGeX3h2Hng0wnywvI9bdKlPl7TRIytdCMhYhiK5rHvKv1av2MCbjqcXU26HSYocQjWpVF
+	 UHOyvdslpldltiaSyw5Yy0E8/IWe3FRvKDj1HoJaJlWItdwo1i1TJDc44RcibKrZ5hqZj
+	 kerH/HmBdbqFcMv1aQgC+LFgzlg9rIkf/n1UCKy/afAT3M0MPvotvXt08k/fLn+Fgvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581994;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=V1MlxlPSAkn+gJwIo94O78K9GM3KpakAr0pqviXVZlw=;
+	b=p2mmZJ4Km+TgeBVTPwr2q3qBZVSYIvtxbSx6a8kn9H5GUj1amsj7SUOcE5x/PQK2fuxS
+	 DdCQdjjnPyDwbeEr1MgKCuip3mQFA6H0Ae1fg4o/4aa8uUKDBua7IOOe4zylKPh2fZ3Zl
+	 gibkR6MsAwDKrpExsBwvrj72KiBQRfJMNNdcx29K3chLqHIhK4zfOD2o9VeotYGINXlCe
+	 h4Wkzq/e7yKxvi3SfqiPSap3flc93w17cfyiUcvZNi6X5nEtCUf6pu5Rz3y/ywRgZdDyz
+	 MXy8ec2Nbuhdh1CvQGyAeLp4bS57U/Y4D48rMFDp3ETwYNE4utE4TuiXehqbjJeJvZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E25606A32F;
-	Fri, 18 Dec 2026 08:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E25606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hJ7ubk5Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797581970; x=1829117970;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=fNyaX9Tml3On40+X35HWEKXJIQFMTwXwyZrKu8GZyh8=;
-  b=hJ7ubk5ZFudwZBL/jc02zW2U/1QOWrkLgcRXAffuCwW/VPeDMfsMaalS
-   fA/NqHRE1RG6/aEFSv9wg+v7CiZKjEhfMppN3Ib+Ds/VAWvzsEM4QCX+Y
-   pADxjlMECwmeyC354yMTsmqxGwVyBZ6LukyOqD0lPYaKeIGi9GcFskLZI
-   aSpOw9Vawlvsd/s11/l23IuCxCvxQ1xYtd+ZK6tE5vR3W+pFc0TlU6bZP
-   Vr2ewxnHtElT2lKdrX3INxK4fcwJHxpVQ3EapR8AFLL1W7FYAkziqvU0S
-   mAXX/y3uZlolqz3JaAAazyTXaIIkWwPdar/Lx9EeqxPhU6XCpDkILJThD
-   A==;
-X-CSE-ConnectionGUID: OSCc/fvFT2OSvTcRq+gjfQ==
-X-CSE-MsgGUID: 3UMrDDNsTlWGtJfjNjMJvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6595178"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6595178"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:19:29 -0800
-X-CSE-ConnectionGUID: tN8yntwsTU6jrkiQI8PYtQ==
-X-CSE-MsgGUID: kT/E0NV+RVeiHb80PpGtxg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18021343"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:19:29 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 00:19:28 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 00:19:28 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.56) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 00:19:27 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NVpLk45+grfVyPmceiy7npOpurQuX4BzMFKauOKCCRZT8pEpyBvx3BGrS4woo5UxfyCpBAd5knFiWOU/DGbkk6kZeb9zM90SDAOHdpp9VRcJNYXWaFh/T4wTuGQkc91lgR/Dvj9XIqcPco+bFVQ4m1mGvfzd1ZT5nj1IKhvNYVxVu4PPXgI+oYKxLKZPw2I4jmZtJulD0r8ZExH/o3S6HO6Eg3ugA9w4a8DcLlCpFyNX2lC6C8qBpmRJgC9FCjDzjXIaYwB9Te7DQYX0pzS8bHTY1XZE2miFyj+UzXZqWIl+8ScjsarV1+PUWFZqnWFeWS/DL8vW8oXYeqwLFzv/Eg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fNyaX9Tml3On40+X35HWEKXJIQFMTwXwyZrKu8GZyh8=;
- b=W80pDcmWLUxz5VBn3F99W2cr8CGN9mebdELxYljkwHH/RWT7Hf55fcoY7TsJ488cPrY5PwE1xYkiCLNSDnq8hujRrHIQ3mh7CoPx8QpJ9MxuhOaOG+qvDD+g5chxSkfUAzcoWVJu872iKvitLDL6X7bJowtp46orBFEZ5qzQEUpoWzrEK++X7zlZmwAr3ce12SDQ0BgLlwqgizOgWaSdGC3oyj+mgdzpFJSxykBlo1p7p5YZXaTQH2whzywk1PaX5F/4rTVhO7NPphOeA6VqjgVh6fsCzIHPy1u6HiSkvPKUdpmvjs6o9e6UL+SIyEFe5f8xfSwj82TBGswGSkuFMg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by LV1PR11MB8818.namprd11.prod.outlook.com (2603:10b6:408:2b5::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
- 2026 08:19:24 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 08:19:24 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Lu Baolu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
-	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
-	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Joerg Roedel
-	<joro@8bytes.org>, Will Deacon <will@kernel.org>, Robin Murphy
-	<robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
-	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
-	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: RE: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM
- connect
-Thread-Topic: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on
- TSM connect
-Thread-Index: AQHdifA6LaU567za2UytPcZ4TW3bl7dienbw
-Date: Fri, 18 Dec 2026 08:19:23 +0000
-Message-ID: <CO1PR11MB48350F2AD935055667E5BB3C8C5C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-7-baolu.lu@linux.intel.com>
-In-Reply-To: <20261212035940.504658-7-baolu.lu@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|LV1PR11MB8818:EE_
-x-ms-office365-filtering-correlation-id: 3ebdbabb-2bed-420f-078e-08df5cdf9fea
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|7416014|18002099003|22082099003|38070700021|10067099003|261026121527099003|261009223027099003|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|6133799003|56012099006|11063799006|5023799004|4143699003|3023799007;
-x-microsoft-antispam-message-info: DuVDGkRMEmSchZp/hDE4PeZviAM7IX0L4tUfEmgRG6vnINuv48PxVt7xwiP/EhoYolRoJS5rXLy65h/5Wri/CgNIpKMB8lISBEjhMHW3UCroSPseUwckn+bA69o5/0kwDvR3GIoRKYRk6I4Ye23a+pWYLlzqTcEcmM/ASgzzgPsiFzmzP1GOs7I1BcgpzgP/Yp/TYCyzp0X8i3jKObLJsorH0AgzvOyMTSv8z6NO2lnIFkV4AYx6I/trje4YphEa7HtMfv2arbt7VgyP0Bm8xuFv7OMJkGmEhP/IeKM9GE1MChZb/pqULiIEauSET3xe0fErxG433OH2ZEz9hB3iR/XcrXwZKK9xg94iET6Uq3avbxAITSIQzGd/uzd/0zXa6CKNh+MyRZAC5Jp49NT6sgkSzDykcVJFUJp0KmL6QZou17M24mEXfeKeAeQl3Wtf+igB0AIc7EazdAuwmD1FYJkJG1oMNfzqTe4k4b+CzhEr2g/jZ88FUDKnjI953o57WXrjAj7x86IvQ1/mgtkZZGzuptkn/Ai74HTAewDNBzINDvkcmiPn9IxSsW95Y5vVCrf/iNkpoF8U34bFZ7M9mvrucYCm0BBNDOEFg1v+5Gr4iJptuDIc5yhuVwNOXdKSAylCOLtaSh7JJvTE7IqT65IxXVFoc1rKTfaVwzovf1wOgoCvbXZJWOY6gPxMExyJZRAYk1ESeFmZkyIQfgxat3YsKnFpcTNh6opR1jmbz94=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(7416014)(18002099003)(22082099003)(38070700021)(10067099003)(261026121527099003)(261009223027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?siz2mGM2nNOfFxZeIg5w6Ya9M1TTZYvI5rRNbOoxrwatJjcQysCUzQTzaq3U?=
- =?us-ascii?Q?UMT7tbzAU0zkr8+i6c84uoa4M1rYiOXqbeJcfhh43WUpWbRPC7ML8K/SrtL/?=
- =?us-ascii?Q?2sFETgl0rr19VeAr5K0t8qLGFBfIKlJJeFWZ5V6ArPuymC1OvqwgHoPhWr9T?=
- =?us-ascii?Q?POt9ZlMMBmHxCDhUv6rO6i2NA0pNd7BLkbQauDh9heRcKmrnk5l90Z+UX6HA?=
- =?us-ascii?Q?zfxVozowNYgPGjzK0g9tAJc2tKUYsdu1xwUBFs20aE1HACidrcbCizV+Ll4M?=
- =?us-ascii?Q?Odf8IWMEvZ9OPC9LqyUctD8sZzLybXUlLLCA20dyfUH+mYS2OSdEXNPpL7BB?=
- =?us-ascii?Q?AWISgJaZLoHlF/+j1pMuunMtfdWugquSoQiGtNMlC6ZrwEXBwo7Pki4Tcsz1?=
- =?us-ascii?Q?hyN5/pd7ZI4fBwhirZWqz4r2hDneMS9BbaUK9VMQWUDuEVtaVnamBbUdVQ9Y?=
- =?us-ascii?Q?VLrVKFYjWZZ36MCQqAmipzGyBn1rlwX9BPdZlmsnSwuJqupdipb4VUmni03b?=
- =?us-ascii?Q?syo8bzr1e9EukcsGeDKEKiWn67/FacfL6ZN3kLBQZtQSmP0wT5MLNpuYS5E8?=
- =?us-ascii?Q?yzD8vJKOmL1w6IiVNHu3WhxGNhPvf1W2tKfKoMy0AeXYG8pYk8EJkEmCQGXz?=
- =?us-ascii?Q?4sBDeAYeG2HvCS3LKkfZP3TEz5MOI5VDkre/zN0ESky0nS5+kdzL5Pjz3fyD?=
- =?us-ascii?Q?MjKUUQBXWNu914p9DAKhBbDVa7JETDHbFgaqR/ln96sUT3LQfMJQP02dTMct?=
- =?us-ascii?Q?Ctl9MajtW8ry6QjLyN3Zi85m5384a8cRmmUPWPCYBMiWAmQ4JZfdPpatpa4e?=
- =?us-ascii?Q?BcRzvZT4BE5Rn38Rre4ytHp+/n+uGxzFL2Mf0o473M3FQDpOm81fk2HUki8b?=
- =?us-ascii?Q?XEZLxEuTaSi7fDCw7cf/lHpfAmIiyQj/L81L6QQWb+mDJa4b87gl39Vi4j6a?=
- =?us-ascii?Q?DBr1ejEYYm1gWardPy29NR2HEo44BiIfRvm3crxF0uTzpsPDUnF+RmOtHgHB?=
- =?us-ascii?Q?po1DVflbdCYKSl6PJIyqN5xsarEplwtrrg/mkXr0qWD0yxRz24aQbED9NMXf?=
- =?us-ascii?Q?XXscFjlE4Og44Zg3B1f5Qds4aR6v9OIWu+wMS9acoTQCYr9Y+7Io7GlOJG8w?=
- =?us-ascii?Q?24gEDU6qufoQ1qpdw9TcNHG/QqQs616VlOAKim55HK3c9lAU9VnHBzrJfWod?=
- =?us-ascii?Q?lNBXa13m/pGwudE5cuykYCYNGzfp/9E7f0L9VsPLW4MT+n2xd8EDvllL5qSf?=
- =?us-ascii?Q?eAIUUAIgXVueiyQ/GBxPA99HRHjz7TsOx+I3+MLMIhO2TDO1tAbhkkUaCY72?=
- =?us-ascii?Q?X2Aci+3M2gFCQsBjxQaAWSkjmWLw5mJl1F1w+Kzhsh3bU8PL96jeV9VeGLzO?=
- =?us-ascii?Q?NJC+FAsT0aSJDsughHMIhe92mkrMxvTImtZUujhfsESEJiMr/s5oKy76Q+aQ?=
- =?us-ascii?Q?U9wPQxVOUSeGVf07DepwsTlsQO63DcVhorwL8HgI4rpDJm6WRSccg1qD2Qal?=
- =?us-ascii?Q?T8Q7uniCSdw4m5XMW2jke7pUjw++WVURkyS6S67ASFN0unBIamNzklYw3LsA?=
- =?us-ascii?Q?90OZFFq3BSzMb2c66f5EKoTCis6XUDZf4u8fRUkr083AyuwDhMiw/klen/iJ?=
- =?us-ascii?Q?+kWJNxEqTdIU2x934oextDI/v5Do1NBgU7pCayDKrWAjQsAnwhUe0C0Y5kB4?=
- =?us-ascii?Q?ujN0IJfwh1J3FuZPjb8hbIZqUd1GIJKf5go+9EiszVPO2fFnUXopkxGCW9uJ?=
- =?us-ascii?Q?wMezClyIKg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7576606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7576606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-851f720d7afso1369155a34.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:19:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797581993; x=1798186793;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V1MlxlPSAkn+gJwIo94O78K9GM3KpakAr0pqviXVZlw=;
+        b=RzU9qsk7Er8s0RzhFLtbCEHJr8jJfWwdAYTlmPuzXqhGc8tdHTsDVoTovvFOwWirjF
+         8BHNOmWpq44Rgm5Y7cGUOB4TiIGvPb0W1TtrwpAF4rS7b8WOSvQqARJppXUxvPD6XxoH
+         PExuXu/4hhe65Iv1x7gCn1ljt6IYDbOgRVf5UG6d998sLVgNXjOx/cc0FlsPX0BN4lBC
+         VP9eYAOTMvdAIp5R0nHt4Wkcx197oeTnMQ3JqNEd6uVJJ9hkwjuaj17z5+UwmfjqdqSK
+         FBKwOqYNsAQW221XMsdp3X/GQPC8t6lNxB9EVqDT/6uTB8SfbaB3MlkJVr90I0MKl8r5
+         KEvw==
+X-Forwarded-Encrypted: i=1; AL+hErEfIBlHWuLTnltMxjhfKtB+3YDe9ZnQQs+OctXmJOWI5pVqGJH5AEXrS/pqC0GGyRrt5/iGRjT86QNRgYk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQ5DSMaZblRTzHL7rvOylA9RZug/JQCKeVVWCkTfyPsnfKNV24
+	arO9Zd8559Gm6MSMTFgdNlVSO/qIeiZrm9vSPNYf5NXHnUT/NGgJFDLJ9PAuAiTr2IyU9Yr3f+j
+	/zyA3J00el0InbUPOM0SrbhSmMjjGahFwBIafx4F6ccjbSKRMfRCxa04mDBg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -188,132 +58,327 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: eR+RmCy/XIVt2EdMK9M1djXEnbTo9RzeBakgy4CNJbuEd+5qAknIrDRX336HnklU6tYs6qbxk0+VjWL/9YE7f36Ty3KdS6lfBfYBvJNIYIdSiz+ByW9QT+HMEqhRLQ8OEeDC3SsIVtF6u0K6SZpGDS2yqJjMpzgeKZdakxnr3wZwOoUMCwIwKdi0YQ1fPBpYXtoHme9bdgO1bU/SLVV4FsIN9VmuOHszTfYB84r6c2/dM3eV5YUJ6wVWVE+bsQt713/VdUINWsICn6w0f4AyIuJX5jSMISdE2/vYdbW1FlISSjJsXmg6Ky1dNQ7mPOE8/f6kTbJJn3Caai890kGa+A==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ebdbabb-2bed-420f-078e-08df5cdf9fea
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 08:19:23.9792
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: T0YsohMX09gw4du06m5asaSETvE6tEN20Kn4AZei19+hzYfrNYcTDIinaYZDHyLh8fTp60EX+XgIm+zn0MkcNw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR11MB8818
-X-OriginatorOrg: intel.com
+X-Received: by 2002:a05:6808:4fcb:b0:53b:1d13:dffd with SMTP id
+ 5614622812f47-5826f2a54admr3480240b6e.7.1797581992879; Fri, 18 Dec 2026
+ 00:19:52 -0800 (PST)
+Date: Fri, 18 Dec 2026 00:19:52 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b24eca8.4d0c2b3a.33b95a.00bf.GAE@google.com>
+Subject: [syzbot] [nbd?] possible deadlock in cgroup_attach_task_all
+From: syzbot <syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com>
+To: andrealmeid@igalia.com, axboe@kernel.dk, dave@stgolabs.net, 
+	dvhart@infradead.org, edumazet@google.com, josef@toxicpanda.com, 
+	kartikey406@gmail.com, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mingo@redhat.com, nbd@other.debian.org, 
+	peterz@infradead.org, syzkaller-bugs@googlegroups.com, tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> From: Lu Baolu <baolu.lu@linux.intel.com>
-> Sent: Saturday, December 12, 2026 12:00 PM
->=20
-> Assigning a device to a TD for private memory access requires DMA from
-> that device to be translated by structures controlled by the TDX module.
-> An Intel IOMMU with trusted DMA support provides a parallel set of
-> translation and invalidation resources for this purpose, initialized
-> when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host
-> keeps
-> the regular translation path.
->=20
-> Issue TDH.IOMMU.SETUP on demand when the first device behind an
-> IOMMU
-> connects through the TSM, rather than for every capable IOMMU at probe
-> time, to avoid paying the resource cost (TDX metadata pages and half
-> of the domain ID space) for unused IOMMUs. A mutex serializes setup so
-> concurrent connects behind the same IOMMU set it up only once.
->=20
-> Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
-> TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
-> last device disconnect could let the host allocate from the upper domain
-> ID range before a reconnect (such as after a link error), causing a
-> subsequent TDH.IOMMU.SETUP to fail.
->=20
-> The IOMMU_MT parameter page lists two contiguous buffers for the
-> trusted invalidation queue, followed by the metadata pages. The TDX
-> module reports how many metadata pages it needs in its global metadata.
-> All of them are allocated as one physically contiguous block to keep
-> the bookkeeping simple. The parameter page itself is only read by
-> TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
->=20
-> If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
-> the IOMMU acquired in the VT-d driver since the TDX module may still
-> reference them; later setup attempts (including after module reload)
-> will fail with -EBUSY.
+Hello,
 
-Patch3 describes the two commands related to I/O stack setup, but the
-entire description here is only about IOMMU.=20
+syzbot found the following issue on:
 
-btw the subject line "Enable trusted DMA" is incorrect. trusted DMA is
-only enabled after a complex sequence. Here is only about initialization
-or preparation of the I/O stack.
+HEAD commit:    d0d767939b4e Merge tag 'vfs-7.4-rc8.fixes' of git://git.ke..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=11ba146b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
+dashboard link: https://syzkaller.appspot.com/bug?extid=95c9d8eea222a3da64f8
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=173f6b9b580000
 
->=20
-> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
-> ---
->  drivers/virt/coco/tdx-host/Kconfig    |   1 +
->  drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
->  2 files changed, 210 insertions(+)
->=20
-> diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-
-> host/Kconfig
-> index f8c8cc29d46c..285c36e0c68e 100644
-> --- a/drivers/virt/coco/tdx-host/Kconfig
-> +++ b/drivers/virt/coco/tdx-host/Kconfig
-> @@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
->  	tristate
->  	depends on INTEL_TDX_HOST
->  	depends on PCI
-> +	depends on INTEL_IOMMU
+The issue was bisected by AI to:
 
-this means firmware update is disabled once CONFIG_INTEL_IOMMU=3Dn.
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
 
-consider splitting new changes to a new file and conditionally compiled
-against CONFIG_INTEL_IOMMU?
+    nbd: don't warn when reclassifying a busy socket lock
 
-> +struct tdx_iommu {
-> +	struct list_head node;
-> +	struct dmar_tdx_params params;
-> +	u64 tdx_iommu_id;
+reasoning:      https://syzkaller.appspot.com/ai_job?id=613df856-c153-48fb-bd42-c551f6ce1fc8
 
-s/tdx_iommu_id/id/
+AI-generated root cause summary:
+In drivers/block/nbd.c, nbd_reclassify_socket() silently skips reclassifying a
+user-supplied socket's lockdep class (leaving it in the generic sk_lock-AF_INET6
+class instead of sk_lock-AF_INET6-NBD) whenever sock_allow_reclassification(sk)
+returns false due to concurrent socket lock activity. Because nbd_add_socket()
+still attaches the unreclassified socket to the NBD device, NBD's block-reclaim
+lock chain (cgroup_threadgroup_rwsem -> fs_reclaim -> q_usage_counter ->
+elevator_lock -> set->srcu -> cmd->lock -> nsock->tx_lock -> sk_lock-AF_INET6)
+becomes linked in lockdep with the generic sk_lock-AF_INET6 -> cpu_hotplug_lock
+dependency from ipv6_flowlabel_opt(), forming a cycle with cpu_hotplug_lock ->
+cgroup_threadgroup_rwsem in cgroup_attach_lock().
 
-> +
-> +/* Serializes setup so concurrent connects can't set up an IOMMU twice. =
-*/
-> +static DEFINE_MUTEX(tdx_iommu_lock);
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=95c9d8eea222a3da64f8
 
-the tsm core already serializes concurrent connects via pci_tsm_rwsem
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+95c9d8eea222a3da64f8@syzkaller.appspotmail.com
 
-> +/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
-> +static int tdx_iommu_setup(struct tdx_iommu *tiommu)
-> +{
-> +	const struct tdx_sys_info *sysinfo =3D tdx_get_sysinfo();
-> +	struct dmar_tdx_params *params =3D &tiommu->params;
-> +	struct tdx_iommu_mt_param *mt_param;
-> +	unsigned int nr_mt_pages;
-> +	unsigned int mt_order;
-> +	struct page *page;
-> +	void *mt_pages;
-> +	int ret;
-> +	u64 r;
-> +
-> +	if (!sysinfo)
-> +		return -ENXIO;
-> +
-> +	nr_mt_pages =3D sysinfo->tdx_connect.iommu_mt_page_count;
-> +	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
-> +		return -EINVAL;
-> +
-> +	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it.
-> */
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
 
-what does it try to convey?
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+vhost-6037/6076 is trying to acquire lock:
+ffffffff8f602870 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
 
-> +	mt_param =3D kzalloc_obj(*mt_param);
-> +	if (!mt_param)
-> +		return -ENOMEM;
-> +
-> +	/* IOMMU_MT is only a few pages, so a single block is enough. */
-> +	mt_order =3D get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
-> +			     nr_mt_pages * SZ_4K);
-> +	page =3D alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO,
-> mt_order);
+but task is already holding lock:
+ffffffff8f44e730 (cpu_hotplug_lock){++++}-{0:0}, at: cgroup_attach_lock+0x15/0xa0 kernel/cgroup/cgroup.c:2575
 
-probably give an example on the number of pages in the typical case
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #8 (cpu_hotplug_lock){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
+       static_key_enable+0x12/0x20 kernel/jump_label.c:222
+       tcp_enable_tx_delay+0x273/0x3c0 net/ipv4/tcp.c:3629
+       do_tcp_setsockopt+0x1357/0x1f70 net/ipv4/tcp.c:4181
+       do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2397
+       __sys_setsockopt net/socket.c:2422 [inline]
+       __do_sys_setsockopt net/socket.c:2428 [inline]
+       __se_sys_setsockopt net/socket.c:2425 [inline]
+       __x64_sys_setsockopt+0x15d/0x1c0 net/socket.c:2425
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #7 (sk_lock-AF_INET6-NBD){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x120 net/core/sock.c:3914
+       lock_sock include/net/sock.h:1717 [inline]
+       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
+       sock_shutdown+0x15e/0x260 drivers/block/nbd.c:420
+       nbd_clear_sock+0x24/0x170 drivers/block/nbd.c:1464
+       nbd_clear_sock_ioctl drivers/block/nbd.c:1617 [inline]
+       __nbd_ioctl drivers/block/nbd.c:1645 [inline]
+       nbd_ioctl+0x33c/0xe60 drivers/block/nbd.c:1705
+       blkdev_ioctl+0x5e6/0x750 block/ioctl.c:795
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:598 [inline]
+       __se_sys_ioctl+0xff/0x170 fs/ioctl.c:584
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
+       blk_mq_try_issue_directly+0x3f7/0x890 block/blk-mq.c:2778
+       blk_mq_submit_bio+0x2192/0x2f30 block/blk-mq.c:3242
+       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+       bh_submit fs/buffer.c:1162 [inline]
+       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
+       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2549
+       do_read_cache_folio+0x2bf/0x560 mm/filemap.c:4189
+       read_mapping_folio include/linux/pagemap.h:1012 [inline]
+       read_part_sector+0xb8/0x2b0 block/partitions/core.c:724
+       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
+       check_partition block/partitions/core.c:143 [inline]
+       blk_add_partitions block/partitions/core.c:591 [inline]
+       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
+       blkdev_get_whole+0x2fb/0x490 block/bdev.c:793
+       bdev_open+0x324/0xd00 block/bdev.c:1002
+       blkdev_open+0x47f/0x630 block/fops.c:682
+       do_dentry_open+0x841/0x1410 fs/open.c:1006
+       vfs_open_consume+0x4a/0x360 fs/open.c:1137
+       do_open fs/namei.c:4862 [inline]
+       path_openat+0x1701/0x2100 fs/namei.c:5027
+       do_file_open+0x23e/0x4a0 fs/namei.c:5056
+       do_sys_openat2+0x115/0x200 fs/open.c:1449
+       do_sys_open fs/open.c:1455 [inline]
+       __do_sys_openat fs/open.c:1471 [inline]
+       __se_sys_openat fs/open.c:1466 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1466
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #5 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
+       blk_mq_try_issue_directly+0x3f7/0x890 block/blk-mq.c:2778
+       blk_mq_submit_bio+0x2192/0x2f30 block/blk-mq.c:3242
+       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+       bh_submit fs/buffer.c:1162 [inline]
+       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
+       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2549
+       do_read_cache_folio+0x2bf/0x560 mm/filemap.c:4189
+       read_mapping_folio include/linux/pagemap.h:1012 [inline]
+       read_part_sector+0xb8/0x2b0 block/partitions/core.c:724
+       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
+       check_partition block/partitions/core.c:143 [inline]
+       blk_add_partitions block/partitions/core.c:591 [inline]
+       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
+       blkdev_get_whole+0x2fb/0x490 block/bdev.c:793
+       bdev_open+0x324/0xd00 block/bdev.c:1002
+       blkdev_open+0x47f/0x630 block/fops.c:682
+       do_dentry_open+0x841/0x1410 fs/open.c:1006
+       vfs_open_consume+0x4a/0x360 fs/open.c:1137
+       do_open fs/namei.c:4862 [inline]
+       path_openat+0x1701/0x2100 fs/namei.c:5027
+       do_file_open+0x23e/0x4a0 fs/namei.c:5056
+       do_sys_openat2+0x115/0x200 fs/open.c:1449
+       do_sys_open fs/open.c:1455 [inline]
+       __do_sys_openat fs/open.c:1471 [inline]
+       __se_sys_openat fs/open.c:1466 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1466
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elv_iosched_store+0x50e/0x630 block/elevator.c:831
+       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
+       kernfs_fop_write_iter+0x420/0x610 fs/kernfs/file.c:352
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x61e/0xbb0 fs/read_write.c:667
+       ksys_write+0x156/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&q->q_usage_counter(io)#49){++++}-{0:0}:
+       blk_alloc_queue+0x54c/0x690 block/blk-core.c:503
+       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
+       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
+       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #1 (fs_reclaim){+.+.}-{0:0}:
+       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+       might_alloc include/linux/sched/mm.h:316 [inline]
+       slab_pre_alloc_hook mm/slub.c:4673 [inline]
+       slab_alloc_node mm/slub.c:5011 [inline]
+       __do_kmalloc_node mm/slub.c:5530 [inline]
+       __kvmalloc_node_noprof+0x134/0x8b0 mm/slub.c:7143
+       futex_hash_allocate+0x49d/0xea0 kernel/futex/core.c:1885
+       copy_process+0x285c/0x4390 kernel/fork.c:2442
+       kernel_clone+0x2d2/0x8d0 kernel/fork.c:2803
+       __ia32_sys_vfork+0xda/0x140 kernel/fork.c:2907
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (cgroup_threadgroup_rwsem){++++}-{0:0}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       percpu_down_write+0x4f/0x330 kernel/locking/percpu-rwsem.c:232
+       cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
+       vhost_attach_cgroups_work+0x42/0x80 drivers/vhost/vhost.c:655
+       vhost_run_work_kthread_list+0x220/0x340 drivers/vhost/vhost.c:440
+       kthread+0x38b/0x470 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+other info that might help us debug this:
+
+Chain exists of:
+  cgroup_threadgroup_rwsem --> sk_lock-AF_INET6-NBD --> cpu_hotplug_lock
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(cpu_hotplug_lock);
+                               lock(sk_lock-AF_INET6-NBD);
+                               lock(cpu_hotplug_lock);
+  lock(cgroup_threadgroup_rwsem);
+
+ *** DEADLOCK ***
+
+locks held by vhost-6037/6076: 2, on CPU#0:
+ #0: ffffffff8f602418 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
+ #0: ffffffff8f602418 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_attach_task_all+0x26/0xe0 kernel/cgroup/cgroup-v1.c:71
+ #1: ffffffff8f44e730 (cpu_hotplug_lock){++++}-{0:0}, at: cgroup_attach_lock+0x15/0xa0 kernel/cgroup/cgroup.c:2575
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6076 Comm: vhost-6037 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ percpu_down_write+0x4f/0x330 kernel/locking/percpu-rwsem.c:232
+ cgroup_attach_task_all+0x2f/0xe0 kernel/cgroup/cgroup-v1.c:72
+ vhost_attach_cgroups_work+0x42/0x80 drivers/vhost/vhost.c:655
+ vhost_run_work_kthread_list+0x220/0x340 drivers/vhost/vhost.c:440
+ kthread+0x38b/0x470 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
