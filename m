@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599568;
-	b=jEOVdU0F+Zm9iT7Mie0fkHQhsm44v5Ua+2ikQmt4ZMRtuUGoiVbzJyvKHa7JUROnh7Ny
-	 oGWTxPnK4IeE99SGEg5XI53cieGEuroKJlUAg1eRGXBge0MiWePNbUo8asv7K3wmHzgDh
-	 U6BEdh6lwRpigAz5KhELhxMqO8W6JaRW0BHGEAfr4cB5e37MGckfXtyNIFNG0VVLyS1zR
-	 lqtHwboJGbhIoUJSVIE+/ebZRf5IkU46QP6g5FSu/2+Qj9MJWdsq2u6N0bxNptKMRXhgt
-	 z362EU9Z9SRHrIetZeBMwTmLnHSOALFSgJVK8qB2iqPcZ5UU/hHn3Dh22mC/IqiymfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599568;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797599614;
+	b=kZ0hzPx3VLGGXcj8qMKmKIumflbj0O13XFze3hlj4D3inbgNP84oWcdZkMzwnHkNtupb
+	 4aHFJ1bhymceYigLHEL6pMTmm65FesrRkt6jrMJ5kOMfEmvRyDQAbJi/ei4Vo5hJvtKxU
+	 zjS679wO2Lc1ZnL2PBx/UUjVOYyGZ2BB6/u8OmHbRccd3IjQLpOtA29CkM4ll4/ZYDNss
+	 MUeK5ZO5+DFPL1wOJvv5IBhDCJxsUhrrh9XK+h5ab8H6J/qeMF2muA7Qc5OnUUGRETADN
+	 KTqsVuc7U5MI5Da9Aq14BkFrWMGRtRdNaXLYRQwdVGmThj3ol85rDMWnVUHZ2TbTXtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599614;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j969tAxyPKm562C3OUHraJAACfI7g/nPiAAP/g/1dW8=;
-	b=Tto3B2TV74JDNfCgOWUAAat2z+UaB6yn9gJl5uC2vTOB916yj2mrs4N7t0kszK+hcnfh
-	 iaXa8sJgkEpr+peGRGEME/gRCyzVkm1W7Hyynk8Zzq3gLGSow+UERMH8hqEAFZbpV8asr
-	 LZ3+qB8eK+6HdybT1OdRrepB/SJxoOp7uMHfo8xuMu/gDPgraXLy9FhPvbXslfrl4vW8+
-	 sfpLR8KF3mcTRl38um1fY7Deq55u9xPJKVbtstyQgw50wlOdYUSGR/Plyfa8NfaPGWjg4
-	 9fTLAyYeh6s4eprsBvZ5ipnddukeykXqAEDnfF69lfKZTdTWnphVj6/rYvZ9aFcSOOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=GYtzzEWw;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eCMXhwgAkQTB+YJD7ZFdvGRaYdImIxYaPjKuyA69BU8=;
+	b=Dr/s383n/sY4jpFbwsBfV868laKGGXBe3vll0x6Im/ifEUF/1J4QGQoWXdZa8GoNzU3Y
+	 AdF1+kyNHsI/AW3dQGmZruxNhlTPoez0uRbZ4r4yQFCWkkLP/Ls90cWYWNhtZjfTLe/Tt
+	 rHOTQehQFoM2FIVR1Ni7cg/qoCTpiNge0PUWXMxn4DQ7LYgrN0A9pRLtVbXDyx2RqL/Gc
+	 zZkuboMtDAkLZT5HbjO2N4LfNsT0VTbnyuh48AnuYFZ0+vrWDAwSYnk8w15olDnWZP/ed
+	 0bIOmhHCO7SGfQqQ2E4FRNeUjGEkOUA9hsUnpIswuwi0orXXNqmcVzXQzDCWTnnBzqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wrec7V8b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6513606A339
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6513606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D90606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D90606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=GYtzzEWw
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so1402612a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:12:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wrec7V8b
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b546061d58so4644516c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:13:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797599613; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iXcEuwPYUnkHMcLmrlrhO14BoTFDIojWylxVmV0CBSEpX75aImVdpcMSAhzCTbvYnS
+         kizyWg1VWoN3ieKCRue2DO1u3XTyuNVh+vCnzRulQfDUMMCOEIUwBXWmc4F5T95qsr8W
+         fR7T6pqL9EGuEOUvJiuSCAA3TkOye4UAiF23CvaR4ej2yR+qSH/gQvYcz49bbqvbyL+s
+         Z62YvJ4q9CakI5fRjw5eyqCdZQe5ueKXAAzr7mxUyJrDw59Xy257eiJM0z5zxxhxMemW
+         Px1upwI+3aILAIB/C9C7sPIoRMB7lSOcSsdX0BZfPcjMru0SyPP6CeHxAvWM/xqnlpCX
+         HT0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eCMXhwgAkQTB+YJD7ZFdvGRaYdImIxYaPjKuyA69BU8=;
+        fh=aCWtRCgZrRsnhQR4e6u4GS05pgU+vPg52pB+CMDhQJI=;
+        b=WtfRgO5S+amQiMwYip87PoQtyFN0fP/GJAFKpr9ESYX8O7WodG9pXK17PMVTZFKwx6
+         uF0oKv+qZZ8i/kv++UPPlNeR04hCuajR5j53IOZjBgBzqs8s0DhJsIolMqA/ZZR06159
+         rkuUMxMtNNTqjnM18xAxXrGuFZoImlAhjGbkRJY+6BwQ0Xbh7FvApjrJiXjDeJVLrzNO
+         DJHmiv+EpTL+qfUOmwmxGZRAmAqArBjO3rO0t3WG3WP4IDY+6DLBtlJtnoR0Ev1j8rT5
+         aUqBUNg06ShdvanRj1dl5b4un4UyXU9+4sQ2bEFF2Uo5TprODKZkyAt+GTIKGsF5G4tm
+         GlJA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1797599567; x=1798204367; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j969tAxyPKm562C3OUHraJAACfI7g/nPiAAP/g/1dW8=;
-        b=GYtzzEWwt7mRIV8NySnk8UYncEfcQ1pmxLzVgL3pF1F5hIOrHn80M50sjMwUOpxPHy
-         Q7D04eRCvrFiFBF4T6nMWCN6poWYFmOepZN9xWVeP6NPsTKb/mwHKlTy4Gcq9xdjgrfX
-         oyFnB8bRyK3pAHBV1u1ooRLv2ZuTZVc2Xkwc8=
+        d=google.com; s=20260707; t=1797599613; x=1798204413; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eCMXhwgAkQTB+YJD7ZFdvGRaYdImIxYaPjKuyA69BU8=;
+        b=Wrec7V8b/xNresKpl9intJabAFoBBLzUVJYxgsBglV9LBZDCrQeq5al/Yahp8Y9XLV
+         dEQrfoTPjbjbRWRnOJfJQa/3bA+jkgK87pldaEZujwwY0haZWA3WwWIpfDNbnHwRnZm/
+         lq3N3rOR8auEcsaA6a/5e0UgvxMr2e6crgORljpMcoiVc3+q+Qw/uCNHZbHfSDUXJV0o
+         PcM3lyqwI1rY6HuZ1hcHIvy+lVrehkGJx1wWx/SuEu5LTwDXVP0zX6YvPSQ72Qdxkdu4
+         D4no1jg8/mfyhERs5EHzgLE2pBHH4ztXnSZULMV88AmfbmN/RTQTqIVytyim3l4HBbSo
+         YqsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797599567; x=1798204367;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j969tAxyPKm562C3OUHraJAACfI7g/nPiAAP/g/1dW8=;
-        b=VaP4w//hU4NZrPrQ7wFENvXLSZuq4Vh/LS8zBOlb7rWQ3S7Wflv4o4wy4A32YiZ5dc
-         G1N4mdfwq6+BOTpYK/cDXf1JICDy+SLOzwLuXXmJerS/TsBgoUFIZ+BmAd/0TI9+vcOx
-         moIBA8gaUbAn1iqRTvR7BHBpZ5afXDDWkxwr2uU9YVdCgejiCwF1B9d41OyXkhpXN6a8
-         CoMzQ7/PVgspnJH3zMn6GE3FO6HYWcyGwCwvb1XGSWODNDeJBKpSFZD1Kqd1bwgsgfyv
-         NKf2pt2DF8EBV7R0r4W3kICPXJJeMdA3bKLiBOz67OzE6IOEKSaADv2+fzpvxMQWMqP5
-         Tulg==
-X-Gm-Message-State: AB4q+uGXunQwvPrcpum8ZO/Pkfi16/Sc4fetYI4/8N/9Zmn+5yZOOe3N
-	wMob05kTzXvo+Z32yTu+VXaAO5YGghc7s1XVVrH06gYUvllG3QtUn7Kh1kz+60s6TD4=
-X-Gm-Gg: AZFdTZflU4J/njYVUBdmWE4o8qUeWjS04ZPkYQcVQBapiXnczBkJUMcsR+kZ16KC8xl
-	gsqlVCfB1PmCD/ORe2RFW1xi9wYAxyIwdV67z1yU9LcsyW0DKwHRODc+ty+gF/1nlibFDKJTnfz
-	jo969SQr/lokONtHztYY+/ul4aP0GzWKuIbTetKC8hCaMjjzATrVjvNAgOpSVAkZxua5gGddwW6
-	4AbmrgLczOMAdbIltwI0TYkLts+9uCy3R3NbxSqY7OhgX2i+52nCmZKdst0rmkPTPNuQdNf7fq/
-	3197CC76D8amKO4gOgnJNxGOVNXV4wq5iiQ6mZHOMwUxhvxHX9SN8TGm8HCcyupC2WGVKSx0omM
-	iukddkr6AAU2ieeCX3Auxb43iIPtXn7SXWCX5op/c9RXPGgZeE/SbSG1s+nemVxml4ldPoYG2Ow
-	e8/9SA49fI78yalt8DG3v/a/q26GgAU+WNAnC6Ieqo5PJybKhRywLzB57CROUPodCuDaRm9Ud+x
-	CQfc2KmjMRQhHB5DGpRNHPCHnxsWKgiXUwpwED78MeKvZseRGf/jHEU1SLy6bVNP8XODdqIwmAw
-	TMGgGajkIo7eC5SGqVtBYq1lBpCGerP+n1PQQGY43bGYEsAbgzmFr9lS1dpl8w2yKzZ7EXJfYw9
-	T6otHCl+ml7JCrcw0
-X-Received: by 2002:a17:90b:51c3:b0:3b9:4809:894f with SMTP id 98e67ed59e1d1-3b9701cc387mr4470312a91.19.1797599566676;
-        Fri, 18 Dec 2026 05:12:46 -0800 (PST)
-Received: from shiro (p1780023-ipxg00e01sizuokaden.shizuoka.ocn.ne.jp. [153.207.120.23])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b934b95ed7sm22493324a91.6.2026.12.18.05.12.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:12:46 -0800 (PST)
-From: Daniel Palmer <daniel@0x0f.com>
-To: w@1wt.eu,
-	linux@weissschuh.net
-Cc: linux-kernel@vger.kernel.org,
-	Daniel Palmer <daniel@0x0f.com>
-Subject: [PATCH v6 2/2] selftests/nolibc: Add a basic test for fallocate()
-Date: Fri, 18 Dec 2026 22:12:33 +0900
-Message-ID: <20261218131233.89595-3-daniel@0x0f.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218131233.89595-1-daniel@0x0f.com>
-References: <20261218131233.89595-1-daniel@0x0f.com>
+        d=1e100.net; s=20260707; t=1797599613; x=1798204413;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eCMXhwgAkQTB+YJD7ZFdvGRaYdImIxYaPjKuyA69BU8=;
+        b=BqqABJC9I4CFAzwmqmJthMD5ivbAmPj75UNZXXaPRp147idss59n3V5nwS18IG0TYZ
+         djiJokX7E1htJfnadr1dl+HPQH/+VSwRBwWJNFbta6Jl3aZXqL5nixbZH0rAM3Bc+vmI
+         vo/1MObz9BOhWaK0mzXZft/XL3yT7JEzk8Mbwc+JJ5AfQII0+xYSNJGfaQK9l7I4rZUZ
+         wkSELp8+YG9Dlun1bUfb1gG6BLVQL2R6f4VzQz833OAU+F4ywY7ngi18TeaqGFBoOf1a
+         Z1seS8fiZwn7ryLDDOmJFowWuNgdWJG+WWP78SYZY63Wwg2jzPSQuKz5pDlG97ETMg4k
+         Kxow==
+X-Forwarded-Encrypted: i=1; AL+hErGDfmhi9K/GzqkwES3q2WQGWnOECkAz7Kc6S27eXPlEd3GohIdqxjvTwurYr5RvZfl+6r3FvOwWpILzvfU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUxyuR9IvLQukoHUi2DC1u0XunT7mUFNJRZxW49rAiyPcu2M6c
+	WajZ+eiaXMMNyYykj+TkG67ze3X8EoP6jOmDFfNy7ypLGCsjV8xUG+n2TRintOlUS/NnuxdLh7v
+	SIOx9c7xRjV7Hhl8WAbJtgiqSt7anJBc9RS4hCTf6
+X-Gm-Gg: AZFdTZdbxdjxwOU77IrkroUoLZ5yUAXnkJIkPxsZDMTxPHXxfH8jwQzPFT/8HqEAkpm
+	0fr51Irm3844LvtpLH1x6wjRdSqudB7NQv2RejyXEijrsBJhU7XsMTdNjoPGLK/u7Ktn5gWwrYs
+	dDlxHyBzSjeHrkf2BVbkUFBEI8gb5mPhKS0NzDTR0itASys/SQ4TULOqq8ww13Bx1I9qQ4WiOxx
+	TouSk1TrS7v/tuRnBfTBkYzNR7D3NrzA0ZY58X4vkrNJqfLCXmnS4dyb7tuRxJ93sn7Gu/dEgYt
+	bV3Xgx1/dYTa2whhh6aG+pCko/UXJQWzH2Se+7gaERZF7kU9u9OlDzH5/gob7O28ugufWdDAfzg
+	d9F5xD9kONfpeFMbSf+OrV/OO8mnIDiwI9Q+nt8bBoQGrMlEOfPLJcf2UCibChfc00iln/zwvWa
+	CrL+WfYMHORgrJ
+X-Received: by 2002:a05:701b:418f:20b0:1b5:c1c7:6a41 with SMTP id
+ a92af1059eb24-1bc0b674213mr5547638c88.23.1797599606803; Fri, 18 Dec 2026
+ 05:13:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,114 +105,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261107131710.89264-1-kmehltretter@gmail.com> <20261107131710.89264-4-kmehltretter@gmail.com>
+In-Reply-To: <20261107131710.89264-4-kmehltretter@gmail.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 18 Dec 2026 14:12:49 +0100
+X-Gm-Features: Aa3M54qWPAlu1XItab6ZK51nQlJqU1MqvO89_XErG5TiLsZ2YipgDebU0wFbqWk
+Message-ID: <CAG_fn=XMLzt3nFKpBNTspwqQhSDPsSsdsTs2vhAVYotyBq5Mrw@mail.gmail.com>
+Subject: Re: [PATCH v5 3/6] hrtimer: Pause KCOV during deferred rearm
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Marco Elver <elver@google.com>, 
+	Bradley Morgan <brads@mainlining.org>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Since we need to take care with 64bit arguments on 32bit machines
-the first few checks are to check that the arguments are being
-passed correctly.
+On Sat, Nov 7, 2026 at 2:17=E2=80=AFPM Karl Mehltretter <kmehltretter@gmail=
+.com> wrote:
+>
+> Deferred hrtimer rearm can run after HARDIRQ_OFFSET is dropped. in_task()
+> is then true, so KCOV attributes the instrumented timer-reprogramming
+> subtree to current.
+>
+> With CONFIG_KCOV_SELFTEST added to x86_64 defconfig, the interrupt
+> selftest fails under QEMU, detecting spurious coverage in
+> __hrtimer_rearm_deferred(). The same happens on s390, RISC-V and LoongArc=
+h,
+> which also enable HRTIMER_REARM_DEFERRED.
+>
+> Excluding the involved files instead would cost their coverage on real
+> task-context paths, e.g. the hrtimer and timekeeping syscalls.
+>
+> Pause KCOV with kcov_pause_scope() in an __always_inline wrapper around
+> __hrtimer_rearm_deferred(), and map the wrapper directly to
+> __hrtimer_rearm_deferred() when CONFIG_KCOV=3Dn. Use it at all call sites=
+,
+> including hrtick_schedule_exit(). Callers that may run with KCOV enabled
+> for current are built without KCOV instrumentation or marked noinstr.
+> HAVE_NOINSTR_HACK covers pre-GCC-12 x86. The other affected architectures
+> restrict KCOV to GCC 12 or Clang through ARCH_WANTS_NO_INSTR. This avoids
+> relying on __no_sanitize_coverage, which is empty before GCC 12. Tested
+> with GCC 8.1 and 15 on x86_64.
+>
+> A later patch also pauses __schedule(); keeping hrtick_schedule_exit()
+> guarded here makes the deferred-rearm fix independent of that scheduler
+> change.
+>
+> Fixes: 15dd3a948855 ("hrtimer: Push reprogramming timers into the interru=
+pt return path")
+> Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
 
-If those pass we can be pretty sure the arguments being passed
-to the kernel are safe and a massive file won't be created by
-an allocation.
+Looks good from the KCOV side.
 
-Finally, we try a small allocation that shouldn't fail and check
-that the resulting file looks correct.
-
-Signed-off-by: Daniel Palmer <daniel@0x0f.com>
----
- tools/testing/selftests/nolibc/nolibc-test.c | 72 ++++++++++++++++++++
- 1 file changed, 72 insertions(+)
-
-diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-index f3d0d27cdbe1..e329794031f3 100644
---- a/tools/testing/selftests/nolibc/nolibc-test.c
-+++ b/tools/testing/selftests/nolibc/nolibc-test.c
-@@ -1074,6 +1074,77 @@ int test_fork(enum fork_type type)
- 	}
- }
- 
-+int test_fallocate(void)
-+{
-+	struct stat stat_buf;
-+	int ret, fd, err;
-+
-+	/* Create a new tmp file */
-+	fd = open("/tmp", O_TMPFILE | O_RDWR, 0644);
-+	if (fd == -1)
-+		return __LINE__;
-+
-+	/*
-+	 * Try to punch a massive hole in the file with a small offset.
-+	 *
-+	 * If the arguments are passed correctly this will give EFBIG.
-+	 * The flags prevent an allocation happening if they aren't.
-+	 */
-+	ret = fallocate(fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, 1, INT64_MAX);
-+	if (ret != -1 || errno != EFBIG) {
-+		if (ret == 0)
-+			errno = EINVAL;
-+		ret = __LINE__;
-+		goto end;
-+	}
-+
-+	/* As above but small hole, massive offset. */
-+	ret = fallocate(fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, INT64_MAX, 1);
-+	if (ret != -1 || errno != EFBIG) {
-+		if (ret == 0)
-+			errno = EINVAL;
-+		ret = __LINE__;
-+		goto end;
-+	}
-+
-+	/* Try a real allocation. */
-+	ret = fallocate(fd, 0, 0, 42);
-+	if (ret != 0) {
-+		/*
-+		 * EOPNOTSUPP means the filesystem doesn't support this,
-+		 * the two above tests shouldn't return EOPNOTSUPP because
-+		 * the EFBIG is returned before any interaction with the
-+		 * filesystem.
-+		 *
-+		 * Mark the test as skipped but getting here means the
-+		 * argument passing is ok.
-+		 */
-+		ret = errno == EOPNOTSUPP ? -1 : __LINE__;
-+		goto end;
-+	}
-+
-+	/* Get the new stat. */
-+	ret = fstat(fd, &stat_buf);
-+	if (ret != 0) {
-+		ret = __LINE__;
-+		goto end;
-+	}
-+
-+	/* It should be 42 bytes long. */
-+	if (stat_buf.st_size != 42) {
-+		errno = EINVAL;
-+		ret = __LINE__;
-+		goto end;
-+	}
-+
-+end:
-+	err = errno;
-+	close(fd);
-+	errno = err;
-+
-+	return ret;
-+}
-+
- int test_ftruncate(void)
- {
- 	struct stat stat_buf;
-@@ -1754,6 +1825,7 @@ int run_syscall(int min, int max)
- 		CASE_TEST(dup3_0);            tmp = dup3(0, 100, 0);  EXPECT_SYSNE(1, tmp, -1); close(tmp); break;
- 		CASE_TEST(dup3_m1);           tmp = dup3(-1, 100, 0); EXPECT_SYSER(1, tmp, -1, EBADF); if (tmp != -1) close(tmp); break;
- 		CASE_TEST(execve_root);       EXPECT_SYSER(1, execve("/", (char*[]){ [0] = (char []){"/"}, [1] = NULL }, NULL), -1, EACCES); break;
-+		CASE_TEST(fallocate);         tmp = has_working_64bit_syscall_arg ? test_fallocate() : -1; EXPECT_SYSZR(tmp != -1, tmp); break;
- 		CASE_TEST(fchdir_stdin);      EXPECT_SYSER(1, fchdir(STDIN_FILENO), -1, ENOTDIR); break;
- 		CASE_TEST(fchdir_badfd);      EXPECT_SYSER(1, fchdir(-1), -1, EBADF); break;
- 		CASE_TEST(fdopendir_notdir);  EXPECT_SYSER(1, (uintptr_t)fdopendir(STDIN_FILENO), (uintptr_t)NULL, ENOTDIR); break;
--- 
-2.55.0
-
+Reviewed-by: Alexander Potapenko <glider@google.com>
