@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559448;
-	b=sbi3KuhT12QEQfFPFe1rLJQdZYpp6Cg6tSYUKVHK54Ip038ZXIjiY/yrRc4t5qmijj9Y
-	 JBNiclBBFsfgy0wG+iU2UkE0c8MDmVZM9pziQ3cziSq+wBiUG4PdxwfQOnH7DCWBmkjVg
-	 GtSUE2elaekxG56m3S37hKK+Bp6WBArOXzaS1l4HS+bc/jbD3s8RbJqmNVN0baicoM/HK
-	 coqVl1MKpyIf6zjEJ9lhNAgKtB58q6M56JK61s9cwTTo0FtKErsF3AMXH8DqBEwHtw6jW
-	 Ffy2pdVJ/Ybu+KBLIUZqRqasKgseQzsyO4xMugVg5y9eI6r+pCJZbw85HofcFq+rnAw==
+	t=1797559451;
+	b=pdQTNWwOAA/t7IpQgGo24ZnGbHnvb8sunKQ2s+xm9846mi+0lN6PTBNjL/shnDKhJqI6
+	 G25C49aoFIsqT6DcI0Xdl2+wqvXGjPAwcmDGoczgkYK7LHn7sCZAmLJWPRYJxeuTowdUK
+	 d/hn0VgwuF99X20Rohle1JCoaxW6eMornk4ocKBxxxAX/9IIpH0GvCTg/EcW7Nts9Ba4a
+	 K9mAp3AmH1P1c4ZMtZR5553DiAA4aQ2hzmFn5pFnto29UDE82XF9QUD/KtwfQ5VH2vEEF
+	 voezn1iLRJOJW3BklvlhMEgwNKjsYNmyU5d68X6DsBqWHj0AN+4vk+/HNtjYzuKUzvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559451;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1hXF3ze2EUX/JTYVVbcNUZYrlTPaEzPCJeqZ0re9Gss=;
-	b=evU4xJEeZdeQIzUalCOisuKEk9+znZqM8IZ8LcCfoAKjrHskth0Culwxust6JIZL+Q1F
-	 AxcJv5WvGSpLmLkiMZ3koWww3jnzbAcBhiHG1zGtBQdgU6GkvOSiMjDzSLAJfY/Bg1YSe
-	 0W5V/JexElngxa/DyZ49blQLq9yZwupT5BhMhSt5SFsf9XcwP6AiLXfVBCo8LhD5UBuyn
-	 /2LC8zfMW/bgbSSQdcm7Ig3WxR/U4aJhnFHFatTbIN4kVODWU2jZ3x1ttNkYRW3J/w77t
-	 4EKCsY3qjjAWJITCzdB7oZMqtUsU8B1bis22Xr91a5j5BbnPuwMLopVMHMsATH6U8DQ==
+	bh=sJ/m+ofh3hQhwnY+VVNYPdxlHUR5gvhZW8bs6YAGLvw=;
+	b=DmZ+c+eESqzHXCakEULn0mphqmb5a5zEbt8nW/a/snGln73zSxmiJTE/dgyZ+dc1d/iH
+	 mwTnPqWfXjHjuFCb9H+4sYHSF8tBFEDWbabrBDOyv2pW8rdx1OZzTr5MLDTT8qBudhZoB
+	 WjlK/11s1qy22WaxolIZjCkewBKUXklOgQxOsRZ5NehtZVlZ3SfsT9VwPkO1h5GBi3nej
+	 Tgpoxl7z6YvInY8ttympmU9WfbpqMG6buZxXOtNl/xSKeBqwfLtjU9OMQeXlGG1jLPeLu
+	 Xe3eHeyRrWENYNUDDF22T19Meh/0MF+vT+N7mroUg8bXHHtI1LLp7nuF3eqlyhuge6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dm9YHW2L;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BFUZDY6X;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dMD2jyNI;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=lxoVIFoS;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD05B606A68E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD05B606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0517E606A6B0
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0517E606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dm9YHW2L;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BFUZDY6X
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dMD2jyNI;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=lxoVIFoS
 From: "Ahmed S. Darwish" <darwi@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797559437;
+	s=2020; t=1797559446;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1hXF3ze2EUX/JTYVVbcNUZYrlTPaEzPCJeqZ0re9Gss=;
-	b=dm9YHW2LhrLudklYRm/HgD+E70Slw9VeRFytKsMuG9MQMKZrxX2PG+mrwDnVmw1n2Q63z+
-	fTyjy+Skni3woE/D26RIa2WkrWZPKxemVY7iymUgP+1y5COo92RGb+VmvjFxNRinpQ5bKE
-	nTheXwrSAKjm0UlIq0n4RBxUuuAQqsJY2nkgfG+YDNlJFYV74UbuifmyUujlYB4Fu0W9jY
-	sAf57RrCJWyr+cJ1w+x4Zg8rswIMFgPhiblXR2WkIu/5QWArum8WSo9MMdHWtxkMe2UStq
-	mbt6puhR3dnoguOtEdFtf5/IeW9+78sfCxPwm9cQX3d8ILDMC+ZBSNYIX/GM3A==
+	bh=sJ/m+ofh3hQhwnY+VVNYPdxlHUR5gvhZW8bs6YAGLvw=;
+	b=dMD2jyNIc1LiJtnD5I+sZXlBv/OPbe6D8MtBKk9eU2qborH8SIYTwulZPXRQ08ZLrx8kJm
+	bqyoM8JyGAS/i77hlfzkHiwkS2yRvOD+YleWFmYO873gooO0o7FK+t1ZIWBMyBaWNYWkMA
+	PHEwIaqJKieRsv5igrkkMK5SFig09rH4/r1VDFio/7wIr6KJMW2ZttSkCDkf10HRwO1xse
+	M3ToQKCHhJoUvdkJ1kjpwDwA9soLJ5PcIhYuV2Bg2YZyFUxlS7OttexbsHx27y6uss79Ul
+	ya625h4GKQ1BudY7UbdYj2L5d84yllSsF0B1sPtJ3fNeDDMpP9a4PFmhP6EwvQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797559437;
+	s=2020e; t=1797559446;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=1hXF3ze2EUX/JTYVVbcNUZYrlTPaEzPCJeqZ0re9Gss=;
-	b=BFUZDY6XNIwCV5QkERYJInyUU/360vrwwD4iExQAUFH9fAfP3wMkj+qTqMlMaVlxXv5JTF
-	//jkEX/h7+1VXwAQ==
+	bh=sJ/m+ofh3hQhwnY+VVNYPdxlHUR5gvhZW8bs6YAGLvw=;
+	b=lxoVIFoSC3pQSxaVSmz3xcPl0FrZzZAVescikRIp4MaoiBc5YcWKupct3PZD3MrkbJrJvl
+	yZudyBDynJWM7FBQ==
 To: Borislav Petkov <bp@alien8.de>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	Ingo Molnar <mingo@redhat.com>
@@ -69,9 +69,9 @@ Cc: Thomas Gleixner <tglx@linutronix.de>,
 	x86-cpuid@lists.linux.dev,
 	LKML <linux-kernel@vger.kernel.org>,
 	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v1 07/11] x86/cpuid: Introduce parsed CPUID(0x2) API
-Date: Fri, 18 Dec 2026 03:03:24 +0100
-Message-ID: <20261218020328.438216-8-darwi@linutronix.de>
+Subject: [PATCH v1 10/11] x86/cpuid: Remove direct CPUID(0x2) query helpers
+Date: Fri, 18 Dec 2026 03:03:27 +0100
+Message-ID: <20261218020328.438216-11-darwi@linutronix.de>
 In-Reply-To: <20261218020328.438216-1-darwi@linutronix.de>
 References: <20261218020328.438216-1-darwi@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -85,81 +85,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Introduce for_each_parsed_cpuid_0x2_desc(), for retrieving parsed
-CPUID(0x2) entries as 1-byte descriptors.
+All call sites at x86/cpu and x86/cacheinfo have been converted from
+directly invoking CPUID(0x2) queries to parsed CPUID access.
 
-This is aimed to replace for_each_cpuid_0x2_desc(), which does direct
-CPUID(0x2) queries instead.
+Remove the direct CPUID(0x2) query helpers
 
-Assert that the passed "regs" are the same size as "union leaf_0x2_regs".
-Use a size equivalence check, instead of a typeof() check, to give callers
-the freedom to either pass a "struct cpuid_regs" pointer or a "struct
-leaf_0x2_0" pointer; where both can returned by the parsed CPUID API at
-<asm/cpuid/api.h>.  This size comparison matches what other kernel CPUID
-APIs do; e.g. cpuid_read() and cpuid_read_subleaf() at <asm/cpuid/api.h>.
+    cpuid_leaf_0x2()
+    for_each_cpuid_0x2_desc()
 
-Put the size equivalence check inside a GNU statement expression, ({..})
-so that it can be placed inside the macro's loop initialization.
+And rename the parsed CPUID(0x2) iterator macro
+
+    for_each_parsed_cpuid_0x2_desc()
+
+back to
+
+    for_each_cpuid_0x2_desc()
+
+since by now only parsed CPUID(0x2) access is allowed.
 
 Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
 ---
- arch/x86/include/asm/cpuid/api.h | 43 ++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+ arch/x86/include/asm/cpuid/api.h | 75 ++------------------------------
+ arch/x86/kernel/cpu/cacheinfo.c  |  2 +-
+ arch/x86/kernel/cpu/intel.c      |  2 +-
+ 3 files changed, 5 insertions(+), 74 deletions(-)
 
 diff --git a/arch/x86/include/asm/cpuid/api.h b/arch/x86/include/asm/cpuid/api.h
-index 759b12d94bbf..23a927d39d33 100644
+index 23a927d39d33..6490c783d110 100644
 --- a/arch/x86/include/asm/cpuid/api.h
 +++ b/arch/x86/include/asm/cpuid/api.h
-@@ -529,6 +529,49 @@ static inline bool cpuid_amd_hygon_has_l3_cache(void)
- 	__cpuid_table_nr_filled_subleaves(&(_cpuinfo)->cpuid, _leaf, n);	\
- })
+@@ -213,75 +213,6 @@ static inline u32 cpuid_base_hypervisor(const char *sig, u32 leaves)
+ 	return 0;
+ }
  
-+/*
-+ * Convenience leaf-specific functions (using parsed CPUID data):
-+ */
-+
-+/*
-+ * CPUID(0x2)
-+ */
-+
-+/**
-+ * for_each_parsed_cpuid_0x2_desc() - Iterator for parsed CPUID(0x2) descriptors
-+ * @_regs:   Leaf 0x2 register output, as returned by cpuid_leaf_raw()
-+ * @_ptr:  u8 pointer, for macro internal use only
-+ * @_desc:  Pointer to parsed descriptor information at each iteration
-+ *
-+ * Loop over the 1-byte descriptors in the passed CPUID(0x2) output registers
-+ * @_regs.  Provide the parsed information for each descriptor through @_desc.
-+ *
-+ * To handle cache-specific descriptors, switch on @_desc->c_type.  For TLB
-+ * descriptors, switch on @_desc->t_type.
-+ *
-+ * Example usage for cache descriptors::
-+ *
-+ *	const struct leaf_0x2_table *desc;
-+ *	const struct cpuid_regs *regs;
-+ *	const u8 *ptr;
-+ *
-+ *	regs = cpuid_leaf_raw(c, 0x2);
-+ *	if (!regs) {
-+ *		// Handle error
-+ *	}
-+ *
-+ *	for_each_parsed_cpuid_0x2_desc(regs, ptr, desc) {
-+ *		switch (desc->c_type) {
-+ *			...
-+ *		}
-+ *	}
-+ */
-+#define for_each_parsed_cpuid_0x2_desc(_regs, _ptr, _desc)				\
-+	for (({ static_assert(sizeof(*_regs) == sizeof(union leaf_0x2_regs)); }),	\
-+	     _ptr = &((const union leaf_0x2_regs *)(_regs))->desc[1];			\
-+	     _ptr < &((const union leaf_0x2_regs *)(_regs))->desc[16] && (_desc = &cpuid_0x2_table[*_ptr]);\
-+	     _ptr++)
-+
+-/*
+- * CPUID(0x2) parsing:
+- */
+-
+-/**
+- * cpuid_leaf_0x2() - Return sanitized CPUID(0x2) register output
+- * @regs:	Output parameter
+- *
+- * Query CPUID(0x2) and store its output in @regs.  Force set any
+- * invalid 1-byte descriptor returned by the hardware to zero (the NULL
+- * cache/TLB descriptor) before returning it to the caller.
+- *
+- * Use for_each_cpuid_0x2_desc() to iterate over the register output in
+- * parsed form.
+- */
+-static inline void cpuid_leaf_0x2(union leaf_0x2_regs *regs)
+-{
+-	cpuid_read(0x2, regs);
+-
+-	/*
+-	 * All Intel CPUs must report an iteration count of 1.	In case
+-	 * of bogus hardware, treat all returned descriptors as NULL.
+-	 */
+-	if (regs->desc[0] != 0x01) {
+-		for (int i = 0; i < 4; i++)
+-			regs->regv[i] = 0;
+-		return;
+-	}
+-
+-	/*
+-	 * The most significant bit (MSB) of each register must be clear.
+-	 * If a register is invalid, replace its descriptors with NULL.
+-	 */
+-	for (int i = 0; i < 4; i++) {
+-		if (regs->reg[i].invalid)
+-			regs->regv[i] = 0;
+-	}
+-}
+-
+-/**
+- * for_each_cpuid_0x2_desc() - Iterator for parsed CPUID(0x2) descriptors
+- * @_regs:	CPUID(0x2) register output, as returned by cpuid_leaf_0x2()
+- * @_ptr:	u8 pointer, for macro internal use only
+- * @_desc:	Pointer to the parsed CPUID(0x2) descriptor at each iteration
+- *
+- * Loop over the 1-byte descriptors in the passed CPUID(0x2) output registers
+- * @_regs.  Provide the parsed information for each descriptor through @_desc.
+- *
+- * To handle cache-specific descriptors, switch on @_desc->c_type.  For TLB
+- * descriptors, switch on @_desc->t_type.
+- *
+- * Example usage for cache descriptors::
+- *
+- *	const struct leaf_0x2_table *desc;
+- *	union leaf_0x2_regs regs;
+- *	u8 *ptr;
+- *
+- *	cpuid_leaf_0x2(&regs);
+- *	for_each_cpuid_0x2_desc(regs, ptr, desc) {
+- *		switch (desc->c_type) {
+- *			...
+- *		}
+- *	}
+- */
+-#define for_each_cpuid_0x2_desc(_regs, _ptr, _desc)				\
+-	for (_ptr = &(_regs).desc[1];						\
+-	     _ptr < &(_regs).desc[16] && (_desc = &cpuid_0x2_table[*_ptr]);	\
+-	     _ptr++)
+-
  /*
-  * CPUID parser exported APIs:
+  * CPUID(0x80000006) parsing:
   */
+@@ -538,7 +469,7 @@ static inline bool cpuid_amd_hygon_has_l3_cache(void)
+  */
+ 
+ /**
+- * for_each_parsed_cpuid_0x2_desc() - Iterator for parsed CPUID(0x2) descriptors
++ * for_each_cpuid_0x2_desc() - Iterator for parsed CPUID(0x2) descriptors
+  * @_regs:   Leaf 0x2 register output, as returned by cpuid_leaf_raw()
+  * @_ptr:  u8 pointer, for macro internal use only
+  * @_desc:  Pointer to parsed descriptor information at each iteration
+@@ -560,13 +491,13 @@ static inline bool cpuid_amd_hygon_has_l3_cache(void)
+  *		// Handle error
+  *	}
+  *
+- *	for_each_parsed_cpuid_0x2_desc(regs, ptr, desc) {
++ *	for_each_cpuid_0x2_desc(regs, ptr, desc) {
+  *		switch (desc->c_type) {
+  *			...
+  *		}
+  *	}
+  */
+-#define for_each_parsed_cpuid_0x2_desc(_regs, _ptr, _desc)				\
++#define for_each_cpuid_0x2_desc(_regs, _ptr, _desc)					\
+ 	for (({ static_assert(sizeof(*_regs) == sizeof(union leaf_0x2_regs)); }),	\
+ 	     _ptr = &((const union leaf_0x2_regs *)(_regs))->desc[1];			\
+ 	     _ptr < &((const union leaf_0x2_regs *)(_regs))->desc[16] && (_desc = &cpuid_0x2_table[*_ptr]);\
+diff --git a/arch/x86/kernel/cpu/cacheinfo.c b/arch/x86/kernel/cpu/cacheinfo.c
+index a38b9911e87b..851f65824507 100644
+--- a/arch/x86/kernel/cpu/cacheinfo.c
++++ b/arch/x86/kernel/cpu/cacheinfo.c
+@@ -398,7 +398,7 @@ static void intel_cacheinfo_0x2(struct cpuinfo_x86 *c)
+ 	if (!regs)
+ 		return;
+ 
+-	for_each_parsed_cpuid_0x2_desc(regs, ptr, desc) {
++	for_each_cpuid_0x2_desc(regs, ptr, desc) {
+ 		switch (desc->c_type) {
+ 		case CACHE_L1_INST:	l1i += desc->c_size; break;
+ 		case CACHE_L1_DATA:	l1d += desc->c_size; break;
+diff --git a/arch/x86/kernel/cpu/intel.c b/arch/x86/kernel/cpu/intel.c
+index 53e1feb18987..78fd5e541f61 100644
+--- a/arch/x86/kernel/cpu/intel.c
++++ b/arch/x86/kernel/cpu/intel.c
+@@ -742,7 +742,7 @@ static void intel_detect_tlb(struct cpuinfo_x86 *c)
+ 	if (!regs)
+ 		return;
+ 
+-	for_each_parsed_cpuid_0x2_desc(regs, ptr, desc)
++	for_each_cpuid_0x2_desc(regs, ptr, desc)
+ 		intel_tlb_lookup(desc);
+ }
+ 
 -- 
 2.56.1
 
