@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617249;
-	b=XG4mCHABhMaOZ8fzb8bsEHKOfX4vQC1oOWqmVJync1QQPtyYF9cH8RH+lB4fdKqsgFoS
-	 2daZoQib3ov5LO+AHTjr60JEGcsFtQbf+M0AZRWRdlDlCH9yMngQCLNAULvdy8s6Zeqin
-	 aSHbto5fi9fyk3ce278FpQ8xsCCeGQ3xNSuaXbjIGDBHezCp6WHIdxdE2Xcwb5IjSXUPp
-	 YNdk8m2x9AtOQKsYG0LXNxvHEl+lgvjPEK/34teI5IkjjbrtHFRQzia3Car2KxMbuTnIr
-	 s9k5ugeZ5HnsNW33LohZzDl+mAM77+6dHnhrJ/nJmolucskNeP0NT9+ayjwsdzvdepw==
+	t=1797617281;
+	b=3uetgw1evGKxxbmwfTDSPfGVN7rVpXPPSDcNoFzTVbqCpOkbLpnG97gDStKZyI/7PHxB
+	 HqE32XD3nyoKOcPA/EzuRXZSmq1GOLS0WgTJf+5Pcz8t+p5f0fUMquR8i/Doq4Ei0Cs0f
+	 64eFTmzbyF21umfHypQaneM+3ozwcbz+lNYxFdz4brifkNUTVLn3j/AN6TkQYUpivO//R
+	 jmXOEdItCZ8EyMRSTXzaejFwrdcTeVqBdtBhlAf7DEUdcpwhTDyI3C7BAU8HGsySHt83k
+	 pCyEzFChtCo9SBJJz6LpYrO/OUaenfC3idT7fvvzs59ThadwFr2Bx0u/KRl9occmdUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617249;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=;
-	b=iL7R4/eqFWlbe5D3A8tv+QprTgbN7Zl9YsQ2CviCiqiFUaYd6IBbpsF2yUdf9NuSwk/m
-	 mcV5tvfu2dLN3W4Ml8vLCL87tWwERjKkT1mAC1LjiKwI1Amp1Qm2TwKntGSP9O5drJHih
-	 PEZzTSwwLS+by9oI2e9AgI7OyXzr/iqY6Km9CKB+FCX0vPKDi7c1MW30zQIsNtNsxh20D
-	 VTKwgLiWy6UemQqJprC/FRKLfMlVJLrpKVNEItg4IRw00b2vGG5fDFFcCxo0x6QsubtYW
-	 5pRP4HwZcURko3IWaRZcDelQEj4D+TK7oR7p14r18Pr4z0dJXgxwRnxhH0Tvpaj2oZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=warqSowadwnGE6qCdWEKd04+5X2YVxMPIUa+w9lD6rA=;
+	b=uNC5pom4tgerlYKBJ8bswgNKxaY2VEicgVB3/gCOd+zP7bmbaPqdnbTzfLPaYm/gjC9e
+	 tJxvkW1e0v3EqZ0QoxHyDTI8gYKCM4Arqzc8ft6fPKKMRFYv2bBwTo1hphearXDKxUgtK
+	 iGkOWzMjbo319XYjfFkcoD7NXPasLfvyhgjMLZpSizQjs1IWKNX11afDUDuTHnSkzl5x+
+	 Wa8u03mMT0GULvOAHknsFSjFWbt7jzNMUSFhRRFKZsiOTvEP+kFLWwfLUlHvKbrGScj+W
+	 CCu0v6dz/gX1f1RSsQb8Eg0dLirus+5cPBZmcOXZvvauRtwpupDVJ23+Mn9ha/BFHnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="aC/psXOf";
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80344606A32D;
-	Fri, 18 Dec 2026 18:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80344606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF91C606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:08:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF91C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD
-Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id B3C5980908;
-	Fri, 18 Dec 2026 18:07:20 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id E46166000F;
-	Fri, 18 Dec 2026 18:07:18 +0000 (UTC)
-Date: Fri, 18 Dec 2026 13:07:17 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: David Carlier <devnexen@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] tracing: kdb: Do not truncate trace_flags in
- ftrace_dump_buf()
-Message-ID: <20261218130717.20893014@gandalf.local.home>
-In-Reply-To: <20261218054058.11514-1-devnexen@gmail.com>
-References: <20261218054058.11514-1-devnexen@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aC/psXOf
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04e3bf46dso15654775ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:08:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797617280; x=1798222080; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=warqSowadwnGE6qCdWEKd04+5X2YVxMPIUa+w9lD6rA=;
+        b=aC/psXOfUV2FrorQzEJ/XqyW2ybWK6+yEpq6u9JHTVn9fSl+eOTSLK33ZBFWMYV4KL
+         W0i+hFpNwGKAyjYixcJTUcVe8FpVShrKl+oLDrXtJTlvFlbValK6SodWDu1Zm2eg5mrb
+         eqUXqmjWFgjNZrxHfXF3aHjOX6r3CkjTmhhIi1dQ7bSQbluk0U0vUwzRfS0Vwyzhl+Ns
+         ef5OEwNfTGh9Fo+JC1w//PjgMtY3Ik03BRr7WOuw+anHA7xRQpNoYAw12a2URR7mRbNe
+         nv9QMBlyyqYNwpbk69X9rxjGKTMSRTsPMqlw+tuyUq+hzQ90xtjauI0azRvxqZ8PuY1k
+         0iFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797617280; x=1798222080;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=warqSowadwnGE6qCdWEKd04+5X2YVxMPIUa+w9lD6rA=;
+        b=2IQAQ+jgwQ5YNcdvrfuY5dUpa2vp/5O8J8ZCQGns95Zbk1cTubP9vrrgmo1VyhIcGO
+         4OyOQItfqE81LFS2/fgeC5N6crBSu9IlBefgmokItWwDhNbHjuJlpK68IWE+DIblzOVo
+         zMUaccs3ZNXGf/HLYH62QJfVSzwW+c7G1a9UizYaFAn2NJhGyHomYhfs2z0vomGJNHg1
+         n6D8daNjmeTtr+sQR0Pf2joS/qlLPdN+as5uwxUl0NPqsrm1xtZfp2srelm1iR1zVR/u
+         xEDGrE/5psbYcnKzSlZBI+MKffxrAsI8EoNvA3VIQaXcW1tutxyQj+CqM7quS7gTdIc0
+         8kCg==
+X-Forwarded-Encrypted: i=1; AL+hErHlEft8mhrMN0VlaKSycdQZcZ9Qz58m6SPC5dXR88q6RzUTGOp/3zOMa2XRvRGfbFHbBxW58UHAgBbCAxQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG/W4En2HGilhSKAD1wO2yoRb4o94G9y6EJBhNMM7kZVEvfHhw
+	/iPRUWYBE+eSx7/cK6emlWPFe5XOitVq7ThAqfsvpnWK3OaxvwkZObo1xqdyNJfl0RI=
+X-Gm-Gg: AZFdTZeRcR1akVxbhW1sYk/rzblVPeEQ/THy56SYiKGejaUj0QPPtoMQHj2E86123We
+	XgJGDb4XgyzjqKNRx8WkPBaO4WxStLKBoaIdHe+D0ktDaGJ2wpaFyBuOnPMM6DiBG68vXQsJUet
+	oHG5VfWO4pdtfHvEY4bEjEdn0tbCTQWS74/VSAn1cRSBKof3pNVGI0CUH253x7lEsjoUbnjBPgT
+	/4OFoed/oQuAHtau5Zen9BaTKURDLM3vfGG20T8bNq9qU/82m3iumEO/gi8dylNHP+DQf7Ogefk
+	o/TeV84WL4wpuKKuva5dDQcnsbxAhoGwbLsue9ls9T4O95Fom9Os/hkVNgT3p0Q2/LvRaxMBQge
+	JhXNKzkfe8KDSpNRgsd7mAtgt+/oVYTsejpwuViIPWlLu8vooakIIp9sNyhx72tKgNZ+y8TxrUq
+	m2JUFdfasqJbxzf9Jel4KOTNUQeqfXtzlczheHaeEfojENd7Lie8rc8UVcxq3h6sk+3v+SY+V+j
+	ZM1Wc/fV7/0WYPuRUT3d8LVtyqJKiJuqcmQlqS4K53WyuUwopfp6Rh8S5gC2O3QyQ0xAK9dzMJq
+	A46Xb3IKUMJpicfxY/kgSZJDTx+Sk78CskO4pJTS32kxmP4=
+X-Received: by 2002:a17:902:f64b:b0:2ef:f0cc:17ce with SMTP id d9443c01a7336-2f548b6e5a2mr64579865ad.11.1797617280181;
+        Fri, 18 Dec 2026 10:08:00 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f509ba0d91sm104056585ad.53.2026.12.18.10.07.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 10:07:59 -0800 (PST)
+From: Kevin Hilman (TI) <khilman@baylibre.com>
+To: Nishanth Menon <nm@ti.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
+In-Reply-To: <20261217204730.iw4clkc47tqdfdox@unsent>
+References: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
+	<7h1p7flut4.fsf@baylibre.com> <20261217204730.iw4clkc47tqdfdox@unsent>
+Date: Fri, 18 Dec 2026 10:07:59 -0800
+Message-ID: <7h8q1mjwcg.fsf@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,69 +100,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: E46166000F
-X-Stat-Signature: cykzp51air8eb9xc1fa9pka5krmin6uk
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19wwcAgDGiSHdjn3a9Xc0A8BQVex8EmRcQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=; b=nV99MxXDbtVGKuLMNNvqHkLAafE4oo+Ecfp99W+G59eYV/NZMAyZgKHf+pWnJCNzxoouebDzproABDeZk7J59FRUypZSi9zZ35Uj0FNaTrZDi1UxCuqyelTbBn3jr2sfFQZA9SeTcSx6Ny4fsLbbkT1tFKEXM6ulGYzXcNBXIro=
-X-HE-Tag: 1797617238-120703
-X-HE-Meta: U2FsdGVkX1+haBdG0gbpUSOo3u5zqQPDVg/VA+0iAsQCYzbdAS6E+TYfeKmn1V1O4mqNghFgrx7QHPKU4YKzJhjUrP1+S30QJgU26NmAJ3GzXEhqc1Aq/Hi6S1bcF35rAX9SGW3ME8k6htWGm7oeEFggEhyMPzZzh0vlPmZYXQkKsianhlUuHr8RFfjoMTSoiLS4uhUg97ObmEg61N0lKKQu5/pVC3a2UnwBn3SbINrIeWswAvMLB/tbu/MflqtgqlpbNRxK2j/d+3uKM+p09yAS0MgV8b1jkdVmQzjJWbA8zCp7RWGFnC27CkzFUtzEQ3VppYqO2X1vefADiYf2SJYwrYu5z2nd9TWTAS06r/gIext7QBR5JQ==
+Content-Type: text/plain
 
-On Fri, 18 Dec 2026 05:40:58 +0000
-David Carlier <devnexen@gmail.com> wrote:
+On Thu, 17 Dec 2026, Nishanth Menon <nm@ti.com> wrote:
+> On 08:45-20261217, Kevin Hilman wrote:
+>> @Nishanth.  This file touches pm33xx.c which is under drivers/soc and
+>> maintained by you, but is really about the legacy devices.  Should I
+>> update MAINTAINERS to add this file (and wkup_m3) in this dir to be
+>> under the OMAP2+ entry?
+>
+> Kevin,
+>
+> that will be a good idea.
 
-> ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
-> it back after the dump, clearing every option above bit 31 now that
-> trace_flags is 64 bits wide.
-> 
-> Save and restore only SYM_USEROBJ, as ftrace_dump_one() does.
+Thanks, MAINTAINERS patches sent:
 
-The way kdb does it is fine. There's no reason to update it, especially for
-a stable backport.
+https://lore.kernel.org/r/20261218-omap-maintainers-v1-0-a422a3e440cc@baylibre.com
 
+An Acked-by there would be appreciated.  With that, I can take this patch
+via the OMAP tree of the soc maintainers don't queue it up.
 
-> 
-> Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
-> Cc: stable@vger.kernel.org # 6.19+
-> Signed-off-by: David Carlier <devnexen@gmail.com>
-> ---
->  kernel/trace/trace_kdb.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
-> index b30795f34079..0795e6da7c81 100644
-> --- a/kernel/trace/trace_kdb.c
-> +++ b/kernel/trace/trace_kdb.c
-> @@ -23,12 +23,12 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
->  static void ftrace_dump_buf(int skip_entries, long cpu_file)
->  {
->  	struct trace_array *tr;
-> -	unsigned int old_userobj;
-> +	u64 old_userobj;
-
-This is the only change needed.
-
--- Steve
-
->  	int cnt = 0, cpu;
->  
->  	tr = iter.tr;
->  
-> -	old_userobj = tr->trace_flags;
-> +	old_userobj = tr->trace_flags & TRACE_ITER(SYM_USEROBJ);
->  
->  	/* don't look at user memory in panic mode */
->  	tr->trace_flags &= ~TRACE_ITER(SYM_USEROBJ);
-> @@ -77,7 +77,7 @@ static void ftrace_dump_buf(int skip_entries, long cpu_file)
->  		kdb_printf("---------------------------------\n");
->  
->  out:
-> -	tr->trace_flags = old_userobj;
-> +	tr->trace_flags |= old_userobj;
->  
->  	for_each_tracing_cpu(cpu) {
->  		if (iter.buffer_iter[cpu]) {
-
+Kevin
