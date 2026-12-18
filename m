@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561479;
-	b=KT1qgbAR7INVKqz7xp3TgJhfAjJBjow5Z9uz0d1VqR+3ezyiwko/ibrQZflCIjm3vjtg
-	 qXn39BU1kqFap771JXHcR5r2TAtV0YmkiWgPDuNLX0S6PohcWSsA/E4yaBFRdYFQjrjWq
-	 QMIzY+fQkG4G6c9wuyrMeKnhIYCDQUagW3QEoW/fYM1FNMdxnfvvzi/iKLGVV+a9j2iKS
-	 QaCOtZIyyKJgT8MkJp6joUTC3DwgbroHTaCOuSdqx39gMC/qN/a/LGLAkfsVTR7zIavl8
-	 ngUNvAhNFjYQzswlsMJ/EKQKQiU2H2J9Ln8Bi4RryIBWX3hEE23twLUfJADKCs0NwSw==
+	t=1797561483;
+	b=Cozp/vvz+oHSryCRCeyuBiSAMpS/6r4RMMBseTwLIU32azjlQgGHqp/SG+LBxVUy0XVp
+	 N9pzx/NvRUjBkZBVnwitR1crzbbhOWRw3YEXxwh4arMfHjTRvZowPAFdrfOp5fJl4jJgL
+	 i7G9AHyFsuWIBka38WS8DO88B+0nKNJcOdhQC6I7fsQgNiK7TT1g1JaykEkFcuLVWZFg4
+	 YxEm0Gle+TdaZJboSZcxdvpDY6FmxiC/LVpZ/Ov5vD03G+g/jQZ7E0j5q9RePl3dgbFSU
+	 vRibwYuiKA7JJbObaI1yd3W2pocdtGTaLOmQNVuW1c0rpSxSZ4JOoBXPHTeq5213Orw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561479;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=gIrEh3oMzcPREoZFkv5+UqCdUA5sxheF0QYK4q83nu0=;
-	b=2dsdffqAoXKJlGiBOlBFZlNCzxtOlL2MPkLIlYcwC5CVyAxuBF2zV86MmPHdq8zWT6ga
-	 iVnUEzdEH9D6mbXLoclChV9JZCKalxnZ8VSxf3ZCUY94D6gvu67UQdk2odlag60kT6OAK
-	 /y2GraAN6g7C0lyWO8trJ7DR7n+jwEaEQIUg7LqQuK1UTtPTleEBnudO5XK39yBjKcR44
-	 paw5W2NVYRQoI1+aOkx4dimeMmX6ajFO39kXHTrzDiXUG75X5g1BWi8aVabsooNxfceHS
-	 U3uVeiXQDzhQwvnV4X192kU1y5KHM9e5lhhxkEa7q2/W4AjxwyV0a9UTtMXXb7OqPGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561483;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
+	b=U5F52BghKL6WFKcYY0bE5UrBSS8Bg9RdyRaEbGWb44nsC40rl3Dh24ogyYLny/kM1dXS
+	 I8U5qcG4+EvO0QBmtqfaT/p+7ycxXbeuss92JrF40rScRNsSMahncL3SZYSmXR9hKN360
+	 sn1I8ipVyOeth9LMXAentv2JVcBBEWnI+Np83oUC3t+9myw2kk3VF/yrNKM/jmKjGaREk
+	 vpt3b9+2yPvuaQrd8PAmXBuaRkw5Xe+oRNsPZRGKecmW9N2D+8v+pInwJZCakZDYzCEdD
+	 DwL41JYvGkGeOgqd59jkJm+BGJVtcDCxZlRqFQsvbqt0rAQ3FhHE2mX21Cbq98RgD2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8;
-	arc=none smtp.remote-ip=91.218.175.63
-Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B5B606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B5B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188D7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W17E2tj8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3HB7EIZQuqkwtMyIzWnHJTajMxSeoFTXEzUlzeko/jM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797561477; v=1; x=1798166277;
- b=W17E2tj8n2gS30U1y+iyO/QlJIv8Myzqi39VtZnz0hczRpwitUdonv8habjMZ4IxvR58ZpbS
- V8hREZeIcIQML6Oyt6tYV8L0IGdw5jc/AL4ZrzfdnUOCh+TFjFcT7oJ64ieaL7zbRWcYjIAW8gH
- SIpi8a9k6P68gmW9V61AFhq4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 0d9647795c6c3a85;
-	Fri, 18 Dec 2026 02:37:56 +0000
-X-Mizu-Trace-ID: 0d9647795c6c3a85
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 10:37:49 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, willemb@google.com,
-	pabeni@redhat.com, jon.toppins+linux@gmail.com, shuah@kernel.org,
-	jay.vosburgh@canonical.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
- updelay if available
-Message-ID: <ayScfeDywYQ-qSfl@fedora>
-References: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
- <179749844599.3147.1342882143312184521@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxFrrSJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A7C1F000DA
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:38:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561482;
+	bh=KSYul4/pd7QPp9s9sH3yYpTsVEUJ2oxmLGov9zKBaRo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZxFrrSJ0RZTHnVyInWaxie9GChNG6agXF1ZQ8HWifHdfSDKvNbxQrCV/xl++fY2ZI
+	 mCaBIzAwZuzC0OFEMGHsV3xhZ1J6rBGjymzfjkfJgxyBzfo7G2YNYSA5rGgjcAntPU
+	 zG7Md2fPa3LMGpQi0sbTkDPI2pQ9Gf0Al1asGoOddgxRr0durlap4Q2QGF7Fmar3wa
+	 r8t4q3HtdpvEFoW5kod+bBH3Tq+MZAse1H5+jvQW8AQRn71WNwK/Zqo9FcbtD5N1HK
+	 TMQBBCkQOrHhXULgxKokEv1apgIapH/qGRsCfCl86YQSf01A7EC1odLjC5N5QRhlxN
+	 +fHioosmNM7vA==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c521de65d01so251567766b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:38:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFN6hdJhegbmUVa4950pGNfjQggPF7lnsSaQbdySfkiscHoZWHKqMKfJYhP3eZ+bAwvPoPvT15xaVEIg8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwRVIm9YBzJML69xAoVAqNX+sOVl4eDyVc9pr2fJkwGyF8AJxz
+	/k8JGZlqu9/5dEbOIZM40dkKLO6JC/liiIMbiB+ezl+fpkYKfVewbxvqN97kkDfjronOPOOet5i
+	E07BpAFHbQtvMLZr/AKffjJuBcnRdpx8=
+X-Received: by 2002:a17:907:3fa6:b0:c3f:d912:ff8e with SMTP id
+ a640c23a62f3a-c56a359d889mr271714666b.16.1797561481387; Thu, 17 Dec 2026
+ 18:38:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,125 +59,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179749844599.3147.1342882143312184521@kernel.org>
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+ <20261201095106.468000-4-dongtai.guo@linux.dev> <20261217190121.GA603259@ax162>
+In-Reply-To: <20261217190121.GA603259@ax162>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Fri, 18 Dec 2026 10:37:49 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+X-Gm-Features: Aa3M54oNUbQmAKtuv4YTlhbcO1hp7KEA5qY2cx2HmLyWuVrCcT-k90p8ZJ-Ca1Y
+Message-ID: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: dongtai.guo@linux.dev, yangtiezhu@loongson.cn, hengqi.chen@gmail.com, 
+	guodongtai@kylinos.cn, bpf@vger.kernel.org, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 09:07:25AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The fix leaves balance-tlb (mode 5) and balance-alb (mode 6)
->   with tlb_dynamic_lb=1 (the default) on the usable_slaves branch of…
-> 
+On Fri, Dec 18, 2026 at 3:01=E2=80=AFAM Nathan Chancellor <nathan@kernel.or=
+g> wrote:
+>
+> Hi Huacai,
+>
+> + bpf folks from 0af9879da4c0 as an FYI
+>
+> On Tue, Dec 01, 2026 at 01:51:03AM -0800, George Guo wrote:
+> > From: George Guo <guodongtai@kylinos.cn>
+> >
+> > In order to implement JIT support for BPF exceptions, bpf_throw() needs
+> > to find the frame of the exception boundary program by walking the
+> > stack, and then call the exception callback with the stack pointer and
+> > frame pointer of that frame.
+> >
+> > The stack walking is done by arch_bpf_stack_walk(), which was added by
+> > commit e7103e5e3bde ("LoongArch: BPF: Add arch_bpf_stack_walk()
+> > implementation") and only works with the ORC unwinder, so make
+> > bpf_jit_supports_exceptions() return true only if CONFIG_UNWINDER_ORC
+> > is enabled.
+> ...
+> >  arch/loongarch/net/bpf_jit.c | 82 +++++++++++++++++++++++++++++++++---
+> >  1 file changed, 76 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.=
+c
+> > index eafa8e8d3e15..04b40558a859 100644
+> > --- a/arch/loongarch/net/bpf_jit.c
+> > +++ b/arch/loongarch/net/bpf_jit.c
+> > @@ -121,27 +121,45 @@ static void prepare_bpf_tail_call_cnt(struct jit_=
+ctx *ctx, int *store_offset)
+> >   *                            +-------------------------+
+> >   *                            |           tcc_ptr       |
+> >   *                            +-------------------------+
+> > - *                            |           arena         |
+> > - *                            |         (optional)      |
+> > + *                            |   $s6 (arena/exception) |
+> > + *                            |        (optional)       |
+> > + *                            +-------------------------+
+> > + *                            |           $s7           |
+> > + *                            +-------------------------+
+> > + *                            |           $s8           |
+> > + *                            |   (exception, optional) |
+> >   *                            +-------------------------+ <--BPF_REG_F=
+P
+> >   *                            |  prog->aux->stack_depth |
+> >   *                            |        (optional)       |
+> >   * current $sp -------------> +-------------------------+
+> >   *                                        low
+> >   *
+> > - * The area from $ra down to the optional arena slot is allocated on i=
+ts own
+> > + * The area from $ra down to the optional $s8 slot is allocated on its=
+ own
+> >   * and addressed with small offsets from $sp or $fp. The BPF stack bel=
+ow
+> >   * it can be up to MAX_BPF_STACK_JIT bytes plus the may_goto slots, wh=
+ich
+> >   * do not fit the 12-bit immediate of addi.d, ld.d and st.d.
+> >   */
+> >  static int jit_save_area_size(const struct jit_ctx *ctx)
+> >  {
+> > +     const struct bpf_prog *prog =3D ctx->prog;
+> > +     /*
+> > +      * Exception boundary and callback programs must agree on the fra=
+me
+> > +      * layout: the callback reuses the boundary's frame to restore it=
+s
+> > +      * callee-saved registers, so the s6, s7 and s8 slots are always
+> > +      * reserved for them.
+> > +      */
+> > +     const bool is_exception_prog =3D prog->aux->exception_boundary ||
+> > +                                    prog->aux->exception_cb;
+>
+> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
+> for exceptions") in -next should be dropped/reverted, as it conflicts
+> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
+> which appears to make this patch unnecessary?
+Hi, Tiezhu and George,
+
+What's your opinion? If there are no objections I will drop this patch.
+
+Huacai
+
+>
+>   arch/loongarch/net/bpf_jit.c: In function 'jit_save_area_size':
+>   arch/loongarch/net/bpf_jit.c:153:49: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_boundary'
+>     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                 ^~
+>   arch/loongarch/net/bpf_jit.c:153:82: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_cb'
+>     153 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                                =
+                  ^~
+>   arch/loongarch/net/bpf_jit.c: In function 'build_prologue':
+>   arch/loongarch/net/bpf_jit.c:170:49: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_boundary'
+>     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                 ^~
+>   arch/loongarch/net/bpf_jit.c:170:82: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_cb'
+>     170 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                                =
+                  ^~
+>   arch/loongarch/net/bpf_jit.c:193:22: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_cb'
+>     193 |         if (prog->aux->exception_cb) {
+>         |                      ^~
+>   arch/loongarch/net/bpf_jit.c: In function '__build_epilogue':
+>   arch/loongarch/net/bpf_jit.c:292:49: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_boundary'
+>     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                 ^~
+>   arch/loongarch/net/bpf_jit.c:292:82: error: 'struct bpf_prog_aux' has n=
+o member named 'exception_cb'
+>     292 |         const bool is_exception_prog =3D prog->aux->exception_b=
+oundary || prog->aux->exception_cb;
+>         |                                                                =
+                  ^~
+>   arch/loongarch/net/bpf_jit.c: At top level:
+>   arch/loongarch/net/bpf_jit.c:2821:6: warning: no previous prototype for=
+ 'bpf_jit_supports_exceptions' [-Wmissing-prototypes]
+>    2821 | bool bpf_jit_supports_exceptions(void)
+>         |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+>   make[6]: *** [scripts/Makefile.build:303: arch/loongarch/net/bpf_jit.o]=
+ Error 1
+>
 > --
-> 
-> bonding: use curr_active_slave for ignore updelay if available
-> 
-> This commit changes bond_miimon_inspect() so that balance-rr and broadcast
-> use curr_active_slave, as active-backup already does, to decide whether
-> updelay should be ignored. Previously those modes checked usable_slaves,
-> which they never build. All other modes keep using the usable_slaves
-> count.
-> 
-> > diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> > index e6e7a58179d7e..d313126c96afb 100644
-> > --- a/drivers/net/bonding/bond_main.c
-> > +++ b/drivers/net/bonding/bond_main.c
-> > @@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond)
-> >  	struct list_head *iter;
-> >  	struct slave *slave;
-> >  
-> > -	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
-> > +	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
-> > +	    BOND_MODE(bond) == BOND_MODE_ROUNDROBIN ||
-> > +	    BOND_MODE(bond) == BOND_MODE_BROADCAST) {
-> >  		ignore_updelay = !rcu_dereference(bond->curr_active_slave);
-> >  	} else {
-> >  		struct bond_up_slave *usable_slaves;
-> 
-> [Severity: Medium]
-> Should balance-tlb and balance-alb with tlb_dynamic_lb=1 (the default)
-> also be in this list?
-> 
-> Commit f8a65ab2f3ff, which is in the Fixes tag, moved TLB and ALB off
-> curr_active_slave along with RR and broadcast. In dynamic TLB/ALB,
-> miimon does not seem to keep bond->usable_slaves up to date.
-
-In my cover letter I added a note.
-
-1. In default modes 5 and 6, enslaving links that are still waiting for
-   updelay can build an empty usable_slaves array. This is not related
-   to this patch and should be fixed separately.
-
-> 
-> When bond_miimon_commit() promotes a slave to BOND_LINK_UP, the path is
-> bond_miimon_link_change()->bond_alb_handle_link_change(). That function
-> only rebuilds the array for nondyn TLB:
-> 
-> drivers/net/bonding/bond_alb.c:bond_alb_handle_link_change() {
->     ...
-> 	if (bond_is_nondyn_tlb(bond)) {
-> 		if (bond_update_slave_arr(bond, NULL))
-> 			pr_err("Failed to build slave-array for TLB mode.\n");
-> 	}
-> }
-> 
-> bond_slave_netdev_event() does rebuild the array on NETDEV_CHANGE.
-> However, with updelay > 0 the slave is still BOND_LINK_DOWN or
-> BOND_LINK_BACK when carrier returns. bond_slave_can_tx() requires
-> BOND_LINK_UP, so the recovering slave is not added and the count can
-> stay at 0.
-> 
-> Here is an example. All ALB slaves are down, and slaves A and B get
-> carrier back within the updelay window:
-> 
->   carrier events for A and B
->     bond_update_slave_arr() -> usable_slaves->count == 0
-> 
->   inspect pass 1
->     ignore_updelay = true
->     A -> BOND_LINK_UP, ignore_updelay = false
->     B keeps its updelay
-> 
->   commit
->     A becomes UP and curr_active_slave is set
->     usable_slaves is not rebuilt (dynamic ALB)
-> 
->   inspect pass 2
->     usable_slaves->count is still 0 -> ignore_updelay = true
->     B's delay is forced to 0 and B goes UP at once
-> 
-> Can B skip updelay this way even though the bond already has an active
-> link? bonding.rst section 13.1 only allows this for the first link that
-> comes up when there are no active links.
-> 
-> The commit message says:
-> 
->   The modes that relay on usable_slaves keep the same.
-> 
-> Dynamic TLB/ALB do not use usable_slaves to transmit, though.
-> bond_mode_uses_xmit_hash() excludes them, and the bond_update_slave_arr()
-> kernel-doc lists only the nondyn TLB/ALB case:
-> 
->   * (c) (BOND_MODE_TLB || BOND_MODE_ALB) && tlb_dynamic_lb == 0
-> 
-> bond_change_active_slave()->bond_alb_handle_active_change() keeps their
-> curr_active_slave correct. Would a condition like
-> bond_uses_primary(bond) || ROUNDROBIN || BROADCAST cover these modes as
-> well?
-
-Maybe we can just use condition like !bond_mode_uses_xmit_hash(). I will
-update the patch and test case.
-
-Thanks
-Hangbin
+> Cheers,
+> Nathan
