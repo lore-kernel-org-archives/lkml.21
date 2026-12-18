@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618949;
-	b=0iui+euIoNHAYWzDLM0kt1nc2RFXt0oaH6tuhVCYfzeMfxHU7YdtgTrWGxYJpuwQh7m8
-	 +5pRMVhDSITLuTdEEifjICFlnhKuM/idXv+786gZRrQyxK6UpQU1TncGp3wiowGrPtjgr
-	 gblWbYi1uGnmRXnHUqQ2sccrn3vlu1WjXnyuqfdqUJ4/QYEFn0TRO5uNoxDRG8yfYQ0vI
-	 rNanWMOt2fbqfosTQ8TMcKIjtEZwwv6ouK943P+QPDu7RV4dZDP8AgJx0H9CyaZEfdc2I
-	 OlequHY/ZliGgXBwraZ+9+EkVdkrLEZxAoLepqUKb2xJPmsvaCZo9gywEQjoxuig72g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618949;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zudqtq1XZlsFR9LSrrMnUX68YjhWPAAJ67KMjZ3WDlA=;
-	b=o2tZOeAGRdzUSe7SPfD5iMxfLaU2mSgJUvJXFdKFjzKGByEBKNrO7UVcDsmVX+ZylxTI
-	 b7ldT1HbxWZAJMNqTFPzMdbjYXvWnWpjUlhkgWt52+FtmH9U1kJS4f0WLwIAt+CBpHFMC
-	 251TxNXh3gftLPndZIpmimlsmwk+aeFTXGZZ4DnloLMG9JE+DSuWGDJNTvRidFLqixSuy
-	 iKzLsnx7hx8SlSmYnN2OH+fymOIJXrt5qAR1zfdrphU2jqLGureZZC27Z2kSsHRhrODhs
-	 hEAtNT/ctmQlkX/iXoyr5cdS8bA7DvXORKQ/X3v86ZHA3AyO62PQQrvWx1JLrmMFASA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=DnECAkAN;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797619054;
+	b=bsGZPtsBew1liMIOb+7sGeBss2/CBXrlXWp/ntReUZK3oUUGdqRZHoSjO3RKW/dSByU8
+	 z2HaTCGLUdHmg2Zlz/kttFgd9/M/6o19LnGtjUH7mG7KYFhvrpYg/+3Jtcy8rc/6xJfIK
+	 MSWILLA1GOLEP5I0RT5/uU87KqMLdHpvFFKzq1vurpXe4H67CrelOq7gT1/yFQkTa+w5V
+	 Gl34mJheZ5PkzpoonhZa6cRrW5k84wZhfrRtNZdUlcTYxYaW2Sw72KiaaoBwaTcO5VBHZ
+	 q+OKVpll5jqKgdUdTM685l1U0kTplvnrZ8oFs2emmglEKqAYW+gsx6sgayTygjyfwiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619054;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
+	b=SNwUh8/2d2PtS+6WQSVEeb3IRFQYloj2/NiqzTLRzC3rv44APWSOl3sobbnv0QQokVeb
+	 jSad4oFI4ZE9nrrmVFR05mfGHpJp7d6+riPxoNY2vA/4FxkFOEOR1SF+bpB8dd10zUPY5
+	 q77Nca2VYnZ94mFA9ybw2koOFp/KleP6cIWZu21ePIBEc8LKyukSM/9vd9euBKp2fCwJA
+	 PGpiv0InCPBAT+iN27QolU/rBJSWTxyAaeLGvZ8kalm1PM9axTWEK2aBMD789MTdFMm+o
+	 9YVLSxfYuVgDh4yjHIHj7wNBIiPE1YJbotnl3Vc2rHtPzjzLtXl90n9TbennQ2gMwQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJh8paJh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC06A606A332;
+	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJh8paJh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797619054;
+	b=sDbK3vnEK5wkLEvjwMqFS6nLnCtkEvBDvwYoTLNt7dgU4CttNSrlvr7cAtNsRGOBrjCx
+	 uCrq8EBAKDwxPLTbKGdwPqqXyxwpFsomYHadD197sc6TIfjphNVYZK0zI7BdtSFfqtbkX
+	 T5YIdF3n7pA9Ot9C0Mzg/1qSrRqQdhg+Ou4mtfVJQkagshRJiCO63pZqHuTlmLbiLsSPK
+	 tklcXzXPHqYMn+UX/Jcl4zPL5NkruX0lnHhsjwxj73CF21+y8AAW7uXekf2dJbeFrzXsC
+	 ougsbor6bWCH9yeTC2kU35IPL4XeN7atZtfurKPMkW9XYSf5r7oNB+Y6w1/E+jsV48A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797619054;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
+	b=SvvhImgOCs9Rf2LZw1cjiBYqYVpR+8Q2AD1k1jm4k08rRDRT96sFh4kl/k82XBr/p/gt
+	 VUEtJBgyytt9I9v00GRchhZ4kDVbqIEub+ZspBxb4gmOGhOj+e4/UHt9fVv7Mya1SLurs
+	 JtRE9ZxmRuAH2gc6X0lb6Y0VMtCzxzOIZeHSe1HAuxvo20cCNH2naROmagMo27qpZpET3
+	 MUqLbojsE6vSIxo0aBWhbo7BlcSqyJifl+BBgA9IF+3ApdRsOVlKXguxfMwEIMgAE7Wzq
+	 RBdqboeKB7kAgX8R2vDBip3Mxfe6JJ0QZjqHNV/oU/9LazT79dl/wDrcYdec2UqzsoQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BB9606A32F;
-	Fri, 18 Dec 2026 18:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BB9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=DnECAkAN
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2EC3340E0217;
-	Fri, 18 Dec 2026 18:35:39 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id rFlbzzx8u5xO; Fri, 18 Dec 2026 18:35:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797618934; bh=Zudqtq1XZlsFR9LSrrMnUX68YjhWPAAJ67KMjZ3WDlA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DnECAkANRU00iZQHfGNIhVE/pBH7nsXpL7oUf6egfJ8TqJk5zLdvo1739AIdDJ2Cz
-	 c+yqwTSJDgS18YtmTDp6roPLjdtIMNCmtsDymMNIXz3zMkDy+FKFd/BKCb7/DZ9KZG
-	 M+GvvGEU/aK1aP37fRsFl4Bp8RumecdTvAqzRpqDhnol5MLZtdKUROpFpcd0qVZCHM
-	 6GumlnI8xZ0AtPXiglpsFfHkBm7Uz+OiOqYAqZ1GZKxJzr0EqKjR3TNdje77vrPnGo
-	 WXWR//YdJyOoI91sER9jkhfv7P7IcN9tjcbAU9We5NJkHlO67+YUopNAJL+S29B3gG
-	 VETZYs8uLFZX78q9RL8Uw0a6Fu2e8dj2NeQpUv7W2qaoBIU3DfHWc361ixvhshWzDb
-	 tPSO+N5VKUb3Hfu3nR330vm5f4+FGjJJwYGtn9T2qKiusiwl3gyBBqUS3S03iQVhQT
-	 IzYPg5JN8LqyV9JMIc55vhXkvmudMdF6FKBkDcuU+RvJV63auvvoNCdNjdpVn467Bi
-	 df3du0EnYJA4ZZlCfIpudFPlgLUXBj7Bf82ttJ8izqtQ8WFPWpVh4aaL+irgRKN/DI
-	 9H/HQBzr4OIzMjbGZ8lkO885uWzkbvP7KSoNenj+r/9+w6rCA0sEuUj37gO5tutqsK
-	 vYiFViTf4Sisq6hz/BTpsSx0=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 114E140E01B4;
-	Fri, 18 Dec 2026 18:35:09 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:35:06 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Jim Cromie <jim.cromie@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Jim Cromie <jim.cromie@gmail.com>
-Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
- multi-event tracepoint updates
-Message-ID: <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
-References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2F7A01F000DC;
+	Fri, 18 Dec 2026 18:37:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797619054;
+	bh=M2s7ll4Dy0fHo+Ug0r4zg0n5HsXATQm1SOFxirA/2xs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MJh8paJhPtrcNzlfYoCTGEPeFqkYh6c0RDSOiiJNDW7h4mnXcUYuywKWBgjCQuAMP
+	 H1Ykb8Xddp8ZWOAj9sM5bVLN/XlTgQNNXMknvWh0h16looWm3cysXyrGXZHdgxnoRD
+	 fERviLQaN0vLZGRY9VH9aA9cGIpjwXhKelYSjLCRQpw5dQcprMgtlcbA6aANkPWZRr
+	 KDjNLLO+w6m5p2sDEKJUEdq1OS/ZnFboiXN9R6odyLa4QPmy0iIdIz3LyOSYrT5TjC
+	 YSyPkeoy28wCGDyMUZuGFiFAMXzDGtqIibNg/06QaFmrd4vFlD6bdDSGrH3YTuznCA
+	 9ei5FFKXe2R9Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A8FFB5545A;
+	Fri, 18 Dec 2026 18:37:33 +0000 (UTC)
+From: Roland Dreier via B4 Relay <devnull+rolanddreier.rivian.com@kernel.org>
+Date: Fri, 18 Dec 2026 18:37:18 +0000
+Subject: [PATCH v3 1/3] dmaengine: dw-axi-dmac: Bound the cyclic LLP search
+ to the descriptor
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,248 +83,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-dw-axi-fixes-v3-1-0ef4bc58e0d7@rivian.com>
+References: <20261218-dw-axi-fixes-v3-0-0ef4bc58e0d7@rivian.com>
+In-Reply-To: <20261218-dw-axi-fixes-v3-0-0ef4bc58e0d7@rivian.com>
+To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
+Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Roland Dreier <rolanddreier@rivian.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619052; l=1845;
+ i=rolanddreier@rivian.com; s=20260814; h=from:subject:message-id;
+ bh=NtjfFbSUX+DoSB3axH5nL1MVrornCsmst/gagTRUSm8=;
+ b=mzyaCPgNnQKJ4sKin61RwZTIRx9bngmAZyPpFq5fLRgV5OPOKIsE7/ASAqaLk1WIygYzawoKe
+ +DMpjFMqAAMBbuhIMcieIa/LHYArtQBYlJ0xuE/ToctwyIrKULQJ15l
+X-Developer-Key: i=rolanddreier@rivian.com; a=ed25519;
+ pk=C7SBXsDIlarq7BpINqyDL67XV/AGNqNt09NCCpFcExk=
+X-Endpoint-Received: by B4 Relay for rolanddreier@rivian.com/20260814 with
+ auth_id=952
+X-Original-From: Roland Dreier <rolanddreier@rivian.com>
+Reply-To: rolanddreier@rivian.com
+Content-Transfer-Encoding: 7bit
 
-Hey,
+From: Roland Dreier <rolanddreier@rivian.com>
 
-which part of: "Wait for a minimum of one week before resubmitting or pinging
-reviewers" don't you understand?
+For a cyclic transfer, axi_chan_block_xfer_complete() looks for the
+LLI whose address matches CH_LLP by walking the descriptor's hw_desc
+array, but it bounds the walk by chan->descs_allocated. That counts
+the LLIs of every descriptor allocated on the channel, not just this
+one. If CH_LLP matches none of the descriptor's LLIs (should never
+happen, but...) while another descriptor is allocated, the loop reads
+past the end of the array.
 
-Is your set that important that you need to send it every other day?
+Bound the walk with the descriptor's nr_hw_descs, as was already fixed
+in axi_chan_list_dump_lli() by commit e6b49f8016ee ("dmaengine:
+dw-axi-dmac: Fix LLI dump out-of-bounds access").
 
-Dec 15   Jim Cromie via B4 Relay [PATCH RFC 0/5] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 15   Jim Cromie via B4 Relay [PATCH RFC v2 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 16   Jim Cromie via B4 Relay [PATCH RFC v3 0/6] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
-Dec 18   Jim Cromie via B4 Relay [PATCH v4 0/7] static_call, tracepoint, tracing: Batch multi-event tracepoint updates
+Signed-off-by: Roland Dreier <rolanddreier@rivian.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+---
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-We have a merge window coming up so no one will look at your patches now.
-
-Or did you have some offlist agreement with someone and you're dumping the set
-again?
-
-In any case, I would suggest you stop spamming because what usually happens is
-the opposite of what you're trying to achieve, if you keep sending
-uncontrollably.
-
-From: Documentation/process/submitting-patches.rst
-
-Don't get discouraged - or impatient
-------------------------------------
-
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
-
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
-On Fri, Dec 18, 2026 at 11:04:21AM -0700, Jim Cromie via B4 Relay wrote:
-> Enabling or disabling many tracepoints at once -- via events/enable,
-> set_event, or tracefs instance teardown -- currently sends separate
-> static_call and static_key text-poke IPIs for every tracepoint.
-> 
-> On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=n,
-> 5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
-> and wallclock by 2.6-6.1x:
-> 
->   Workload              master              tp-batch            Gain
->   ------------------------------------------------------------------
->   events/enable=1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x CAL, 2.80x ms
->   events/enable=0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x CAL, 6.02x ms
->   set_event=*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x CAL, 2.71x ms
->   set_event=trunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x CAL, 6.06x ms
->   inst events=1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x CAL, 3.93x ms
->   inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CAL, 2.62x ms
->   events/sched=1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x CAL, 1.70x ms
->   events/sched=0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x CAL, 1.87x ms
->   events/kmem=1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x CAL, 1.20x ms
->   events/kmem=0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x CAL, 1.74x ms
->   record-cmd=1           771 /   1.22 ms     152 /  1.06 ms     5.1x CAL, 1.15x ms
->   record-cmd=0           773 /   1.22 ms     153 /  1.02 ms     5.1x CAL, 1.20x ms
-> 
-> Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=y)
-> with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, and
-> zero lockdep splats across idle and loaded runs.
-> 
-> In 4-vCPU virtme-ng ftracetests (1,533 events):
-> - toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 ms
-> - event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 ms
-> - event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 ms
-> 
-> Based on tip/locking/core (98b4d9a1ea9e, which carries the v6 jump_label
-> batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
-> and static_key_batch, this series adds batching across all three layers
-> of the tracepoint stack:
-> 
-> 1. jump_label (1/7): Hold text_mutex under jump_label_mutex across
->    static_key_batch and jump_label_batch_lock() when
->    HAVE_JUMP_LABEL_BATCH is enabled, and assert text_mutex held in x86
->    and riscv arch_jump_label_transform_queue() (and x86 apply()) so the shared
->    text_poke_array remains exclusively owned across a batch.
-> 
-> 2. x86/static_call (2/7): Define HAVE_STATIC_CALL_BATCH and add
->    arch_static_call_transform_queue() / _apply() on the shared
->    text_poke_array, adding smp_text_poke_batch_queued() and asserting
->    text_mutex held across queue and apply calls.
-> 
-> 3. static_call (3/7): Add non-nesting static_call_batch_begin/end(),
->    DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
->    static_call_batch_lock/unlock() under cpus_read_lock(),
->    static_call_mutex, and text_mutex (when HAVE_STATIC_CALL_BATCH is
->    enabled). Flush early on same-key revisits (A -> B -> A) and convert
->    __static_call_update(), static_call_init(), and
->    static_call_module_notify() to batching.
-> 
-> 4. tracepoint (4/7): Add non-nesting tracepoint_batch_begin/end() and
->    DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
->    Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
->    direction change, duplicate tracepoint revisit, or queue full, and
->    run one tp_rcu_cond_sync() plus ordered static_call_batch and
->    static_key_batch phases per flush.
-> 
-> 5. tracing (5/7): Batch tracing_sched_{register,unregister}() with
->    tracepoint_batch and collect matching trace_event_reg() files in
->    256-entry chunks inside __ftrace_set_clr_event_nolock(), keeping
->    cmdline/tgid refcounts and non-tracepoint callbacks outside
->    tracepoints_mutex to preserve existing lock ordering.
-> 
-> 6. tracing (6/7): Extract ftrace_event_batch_add() (filtering no-ops
->    and soft_mode entries before queueing) and batch
->    ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
->    "echo > set_event").
-> 
-> 7. selftests/ftrace (7/7): Add event-batch-race.tc stressing concurrent
->    static_call (set_event + function_graph) and jump_label
->    (dynamic_debug) batching.
-> 
-> Verification & Tooling Disclosure:
-> 
-> 1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=n) and 16-CPU
->    Ryzen 9 6900HX (CONFIG_LOCKDEP=y) on v3; on v4 (4-vCPU
->    virtme-ng), verified lockdep (PROVE_LOCKING=y + CALL_THUNKS=y +
->    STATIC_CALL_SELFTEST=y, full ftracetest 89/89 PASS, 0 lockdep/WARN/
->    BUG splats) and b0-ftrace (full ftracetest ~180 PASS, 0 FAIL,
->    2 expected XFAILs, 0 warnings).
-> 
-> 2. AI coding assistants (Gemini CLI / Antigravity) assisted with
->    implementing the static_call_batch and tracepoint_batch plumbing,
->    commit splitting, and verification; all code and commit messages
->    were reviewed and tested by the author.
-> 
-> [1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com
-> 
-> Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
-> ---
-> Changes in v4:
-> - Drop RFC prefix now that jump-batch is in tip/locking/core and
->   single text_poke_array alignment is resolved.
-> - Implement Peter Zijlstra's single text_poke_array preference:
->   drop sc_poke_array and smp_text_poke_array_*() duplication in
->   jump_label, x86/static_call, and static_call, serializing the shared
->   text_poke_array by holding text_mutex across both static_key_batch
->   and static_call_batch.
-> - x86/static_call: guard arch_static_call_transform_{queue,apply}()
->   under #ifdef HAVE_STATIC_CALL_BATCH for CONFIG_X86_32 builds.
-> - static_call: document static_call_batch_begin/end() locking rules;
->   add WARN_ONCE() on non-init !kernel_text_address() sites in
->   __static_call_init(); check test_sc_fill_sum() after overflow batch
->   and fix stale selftest comments.
-> - tracing: capture tr->trace_flags booleans before enabling in
->   ftrace_event_enable_disable_batch() to avoid stale RECORDED_CMD/TGID
->   rollback underflows; use explicit tracepoint_batch_begin/end() around
->   goto error paths in tracing_sched_register().
-> - selftests/ftrace: trap INT/TERM/HUP to exit 1 instead of returning
->   from cleanup(); select dynamic_debug prefix dynamically and preserve
->   file:lineno excluding class: entries; race set_event (*:*) alongside
->   function_graph and verify set_event non-empty before clear; enable
->   CONFIG_DYNAMIC_DEBUG=y in tools/testing/selftests/ftrace/config.
-> - Link to v3: https://lore.kernel.org/r/20261216-tracepoint-batch-v3-0-ec68132b0a41@gmail.com
-> 
-> Changes in v3:
-> - x86/static_call: keep text_mutex held across
->   arch_static_call_transform_queue() (fixes callthunks_translate_call_dest()
->   and text_gen_insn() static-buffer race); parameterize active_poke_array
->   in smp_text_poke_array_finish() so sc_poke_array flushes without
->   touching text_poke_array; elide memcmp() no-ops unless already queued
->   in sc_poke_array; guard HAVE_STATIC_CALL_BATCH on
->   CONFIG_HAVE_STATIC_CALL_INLINE and add API locking kernel-docs.
-> - static_call: move static_call_pokes_queued check into
->   static_call_queue_key() (fixes !HAVE_STATIC_CALL_BATCH builds such as
->   PPC32) and append key before checking batch limit; skip
->   !kernel_text_address() sites in __static_call_init() post-boot.
-> - tracing: use test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags) in
->   ftrace_event_batch_add() to avoid KCSAN unmarked read.
-> - selftests/ftrace: hardened event-batch-race.tc against CONFIG_ACPI=n
->   false passes, host +p state clobbering, and signal/cleanup leaks.
-> - Link to v2: https://lore.kernel.org/r/20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com
-> 
-> Changes in v2:
-> - x86/static_call: skip live-text memcmp() in batch mode and isolate
->   static_call into its own sc_poke_array via
->   smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
->   with jump_label and kgdb.
-> - static_call: move static_call_queue_key() after all
->   static_call_transform_queue() calls to prevent mid-key overflow from
->   evicting key; drop batch_depth in favor of non-nesting
->   static_call_batch_begin/end() and static_call_batch_lock/unlock();
->   add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST
->   (reproduced the v1 mid-key overflow+revert bug: 138 vs 120; passes
->   since v2).
-> - tracepoint: drop tp_batch_depth for non-nesting semantics matching
->   static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
-> - tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
->   queueing, and initialize __free(kfree) batch at declaration.
-> - selftests/ftrace: added event-batch-race.tc to catch the
->   text_poke_array race flagged by sashiko on v1.
-> - Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com
-> 
-> ---
-> Jim Cromie (7):
->       jump_label: Hold text_mutex across static_key_batch
->       x86/static_call: Add arch_static_call_transform_queue() and apply()
->       static_call: Add static_call_batch API
->       tracepoint: Add tracepoint_batch API
->       tracing: Batch tracepoint updates across mass event enable/disable
->       tracing: Batch tracepoint updates in ftrace_clear_events()
->       selftests/ftrace: Add concurrent static_call and jump_label batch test
-> 
->  arch/riscv/kernel/jump_label.c                     |   3 +-
->  arch/x86/include/asm/static_call.h                 |   4 +
->  arch/x86/include/asm/text-patching.h               |   1 +
->  arch/x86/kernel/alternative.c                      |  16 ++
->  arch/x86/kernel/jump_label.c                       |  19 +-
->  arch/x86/kernel/static_call.c                      |  74 ++++-
->  include/linux/static_call.h                        |  15 +
->  include/linux/tracepoint.h                         |   8 +
->  kernel/jump_label.c                                |  38 ++-
->  kernel/static_call_inline.c                        | 303 +++++++++++++++++++--
->  kernel/trace/trace_events.c                        | 185 ++++++++++++-
->  kernel/trace/trace_sched_switch.c                  |  10 +-
->  kernel/tracepoint.c                                | 267 ++++++++++++++++--
->  tools/testing/selftests/ftrace/config              |   1 +
->  .../ftrace/test.d/event/event-batch-race.tc        | 113 ++++++++
->  15 files changed, 983 insertions(+), 74 deletions(-)
-> ---
-> base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
-> change-id: 20261204-tracepoint-batch-04354e079fc8
-> 
-> Best regards,
-> -- 
-> Jim Cromie <jim.cromie@gmail.com>
-> 
-> 
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 7520c78f55cc..0b27ad4798af 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -1094,7 +1094,6 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
+ 
+ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+ {
+-	int count = atomic_read(&chan->descs_allocated);
+ 	struct axi_dma_hw_desc *hw_desc;
+ 	struct axi_dma_desc *desc;
+ 	struct virt_dma_desc *vd;
+@@ -1121,7 +1120,7 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
+ 		desc = vd_to_axi_desc(vd);
+ 		if (desc) {
+ 			llp = lo_hi_readq(chan->chan_regs + CH_LLP);
+-			for (i = 0; i < count; i++) {
++			for (i = 0; i < desc->nr_hw_descs; i++) {
+ 				hw_desc = &desc->hw_desc[i];
+ 				if (hw_desc->llp == llp) {
+ 					axi_chan_irq_clear(chan, hw_desc->lli->status_lo);
 
 -- 
-Regards/Gruss,
-    Boris.
+2.54.0
 
-https://people.kernel.org/tglx/notes-about-netiquette
+
