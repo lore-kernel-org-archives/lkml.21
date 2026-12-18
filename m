@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618602;
-	b=LD90zTNPT/uzj6YsV2xsym9CoUMjpXtyZEtNeTLTDykr3oQemOGMQi8u6dwWKHQRXcJO
-	 ftE4tkKZc/vCHeX4T0h2A5khUOPbwPNmIijh9a5WpMta6XtKD/XiCLlurzxgZe5YQflOB
-	 PH5ZmS+77qRjqBYz/C208xJbI9mKp8e0ABd9PGoLA2OLCtyZwPGr71AqdqHxj6LC8vtWn
-	 4wiqg+QbmKSBf34HLY51Nm5XJ4/n2tdXnc+4R9neL5RYW1C4JbP6+gzkNdOoeOWQGRsHw
-	 Xt95Q6OtxatEPHf/iEENzZ7VOy0E0VeIQJ9FNlh5o8loUITAI+sEKbjqs1f+KU/XHDA==
+	t=1797618614;
+	b=I8Z90qnw1cZIGkMrTixPiH3jGM/DTlKBixrgUENQE7XfXfi9sxM9+8HhT58cCY2zrdcW
+	 JRBcZR0prGEdz+T3xBpdM6MhGfx28QQ56JyhpjPohNlAvk3xhUvjzp5P6AJKQaBAGaUbU
+	 Oqf8hm7jXmmWlFpy13Q4VnAddV2vBzZRWmiWuaP+jcvRfFheurQu8dpuLjpmEg7tbXdMS
+	 C2lDt/H7qRuhdz/zyK82+IIXsOM0rlfYARQotYRDqkGnCKgYvFgDhzsNR7i5K+ZQyao6K
+	 rzYd/e8rxPNO7XveCt7wykPhC6qG8nE3kSLQKsstoumI6Txfo/RNXvDnv2cdysTr37Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-	b=iE67Pdaz7RO4AjRGmv2U+hXvzWFxY/PjTKAB0rL8hUIUn+L00l2g24uJVrWxd1xxsYCc
-	 KO2haPGtflgM9umLToXHl0GSUTbbhlxfoPgPeweyWSy6UxnphdqWGxn3YrecYRnzM45qs
-	 GcDkF12ZEpqI7YQIQh7E345rYjyJPR3mzD6W1lglp1uIPJUlXDR2wQNLjL/mjhG8MsRaV
-	 MeBBehKDNAYyGceF+I52YVEyvY6Q4bn0RduRuTOIzRHhzDBqX7nQ4DQz484FzJB25anxh
-	 1EazoCIYUP8DyXcKGrT6msYMSPoN/bsH7ZfBRd5UicNuXXH8ZGcAhnAZ2Vo2G8paZIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618614;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=QLmUMxtJN28kM3TcKoh42si9Aevf7hrXUq9SL6GlbF8=;
+	b=GysdKPlhOItJuijN6enuWRyaAAOX4vY08nlZtq97hYINzrNrU3yFa30OvO7fPz4NHVm/
+	 zQIC5a8yy6MU1nhQ2NWHCpmREc+fSHEmZUZDlUlqcXwBCiqRxnmQYP6thWQ6Ox4qUi0aW
+	 bikAQB88ESUJHhxwz481+qVn0V49FkD2ylszpiK0h7dcJtFm3aOTu1tU7tBPKTOURTfJu
+	 IM1vCSEvb/88UuI1BcqThpYSdvA5n0TcgZ4uPFsG8cv3n/Z8m65q9VhvKXk6wRiIBhPre
+	 HnYhA/+qN0lPcC1+tMVD0KE03Y+qWYnNuUGyB0YvFV8tzV8eHYp11OkEokjC0GvMRjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NFwJfTyj;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F31D8606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F31D8606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D2C606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83D2C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1c00498b961so867333c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:30:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797618601; x=1798223401; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-        b=WucQusl4HlU9Tc+C1cSscHTBT5uyJGAbfdA4q/3MF7VUEeC/vxmtLJwNEMaMYqZ3xs
-         9JhscWIJOngxgKFayNETno585y4whGK4e/lFBIolC0iVZVVPnQflpPuaruhbrU97d4tf
-         CN36/0IJgjSQw0Qox+Fom+dVNbdVP2y/p2p306ZF7Ai5IYw4lhHU/VOgBEnsfL3CPolR
-         SM60Tt/rgXiw3XdNfjmmAr5EaOKk23X9mfs/ppFqqjr2oL7gjQ5DM7js6/l4bOfOAbmJ
-         lsQzrBlqx+hnnytslL9Dby71tLOUwXOkigyza/wP1NNfUjXgBUNzbDB+bOlenLrKZKvG
-         o7xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618601; x=1798223401;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-        b=jA7Vsc+zz1OlAgC/0VFJjUdjK0bLKgCG9aFyCP3JJqNH2pTCe7YbYte38PQEfO+/VJ
-         PhWKpbemEPZBw2u9ughupcphGdGoxvC/93bzyLxZ942XE7RLL79qEtNjqnWTi2u5I+nV
-         HeR9t1x8U1kuCpXF8sLc2bIySnhqWnLmsB7spCUMu8OM7D140DMHnSJ7vQWD+UklRMKd
-         AHihSpEnI2c+kv42CxGDcyxl4sgcVF6W5KLiSH8dCGEiWXerTHPfWJdw3OmLrDjT4EE2
-         KZmLkeHM8thiv/+g7CMANh18srtu8ceYS6Ew46ksMziB6+gMsT0j/i4aoBwmNOoa0wcz
-         xO0w==
-X-Forwarded-Encrypted: i=1; AL+hErHKAyks4x0wHVEFVp7+tcqlEhavkYns0iXZNfZCjd4kMV51LQPQim3xCSlPypChAyvBF+f2qs8xTnKaZ/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExK1Z3aYnhdNtXmGtX5JdKObbeko0WqWgLh8i2frWhFFm1o1xD
-	Iz29g53kCyx13QBrIMFVk0IPvnZ23Mso/C2fRyp6RQeYWsN9KaiyuXM=
-X-Gm-Gg: AZFdTZeAgEfkU53oovskPph/KYWU0nEDzCaAG4Dj+zd6RaSKAv7OpehBgS3BV1Uwn4l
-	HxudpdzEStg5me4pSRfgaffYxkQJUltNaqzVO+6Z2EbvICrdHJvbHNbAbwA+WnsbExz8Ki+CfiJ
-	3QgkrvdYEmliU1EQv4lmBFj/t4LjChISz3WgYMBrW2MWmxXsvi+CKciQuR2gvbnNOKVLvtA6CSa
-	LODiDr6XDNPwMS6x1e/N6aTw3XJJ8VDVhUz1lcQP6tb8J9wqp0cR+vFtNZTF3+KU4fBZZUkvJSu
-	vT+GUq6Z9czoGgjPvjC0SBjHCoaDMf47bIMdct3/QYwPYbHFsE0FzsvzVxyR0JCj1ogngwov4he
-	L+u9b14THMNSV5vy0eqfgCNEbpoamcSF18XEAwpLOfIRbSjyeny8SqsMWZAGHfz26bqUIxr4wo+
-	H06SYm9UTSeibNd0pLnuIz0pxUMRkynbhXiIMOo/mSjIeo38t3Cj107PkXp3U9rOUNdfqX7LKEI
-	X1K0Ta2mHrnIVodNIdjR88aUECzi5sPWPLKcqmziY6Qdo4pKs950kszmvJ6CxHH0bABUum8clWV
-	XLH+YZTKoyOY6LWikXJnxsOr/bPOuwvOV7Fmb42bikgZbByolhe8bsNObZR6Ejg1Rv4rC7cnce/
-	a3fVooXz60Eqkd/xrLpKDaESxxOdPDcAKigoEceNFFeynw4J3sh1uV8c0c2Jl5En+m5Y=
-X-Received: by 2002:a05:701a:6991:20b0:1ba:97e5:8d82 with SMTP id a92af1059eb24-1bc0c203f03mr6159859c88.32.1797618600979;
-        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
-Received: from localhost ([186.158.238.108])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm27426654c88.6.2026.12.18.10.29.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NFwJfTyj
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 317331A1B3C;
+	Fri, 18 Dec 2026 18:30:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E27386044E;
+	Fri, 18 Dec 2026 18:30:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59019103C1945;
+	Fri, 18 Dec 2026 19:29:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797618603; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=QLmUMxtJN28kM3TcKoh42si9Aevf7hrXUq9SL6GlbF8=;
+	b=NFwJfTyjHyFB4kaIcFHbPE9q+TA2v4cgPCV2ebBEd6MfkouVd3B7EFp8YAJIwQ7oE1fdq8
+	kY7aUCmR/OIvO6/UEQ7T+mVqTHt041uPri659fZtRcbP1MNMvSlIWv6T/cb4bxTsa8FJEM
+	kCAOC+qYFg7i0YbCAhbxHweiZIg4RS4/0w490oyoPTIqT4uSjKOJtffrHbyFo1ICWMWXCO
+	XvCmPRjKxn1FuD2FLv3mqiq1iXIvW0hq7FKbXpOt/M+puuedyTaCQNndg7uZmAnGAgug6b
+	1Dmi37ywfjhCyNjzjrxM1kwMcLHyQ5DsaOU16NYUhUnOivmKLqOOqL+w+jQ7Dw==
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Date: Fri, 18 Dec 2026 19:28:02 +0100
+Subject: [PATCH v8 13/42] drm/vkms: Add KUnit test for device lifecycle
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,128 +62,377 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 15:29:55 -0300
-Message-Id: <DNO2LY6LKBKQ.YRQPPQZRNXX3@gmail.com>
-Cc: "Brigham Campbell" <me@brighamcampbell.com>, "Christophe JAILLET"
- <christophe.jaillet@wanadoo.fr>, "Jori Koolstra" <jkoolstra@xs4all.nl>,
- "Shuah Khan" <skhan@linuxfoundation.org>, <devicetree@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
- OLED controller
-From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
-To: "Javier Martinez Canillas" <javierm@redhat.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <cover.1795008752.git.nico.antinori.7@gmail.com>
- <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com> <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-In-Reply-To: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-all-config-v8-13-009c1c59b71a@bootlin.com>
+References: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+In-Reply-To: <20261218-vkms-all-config-v8-0-009c1c59b71a@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, jose.exposito89@gmail.com, 
+ Jonathan Corbet <corbet@lwn.net>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>, 
+ Lucas De Marchi <demarchi@kernel.org>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <nick.desaulniers+lkml@gmail.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Kory Maincent <kory.maincent@bootlin.com>, sebastian.wick@redhat.com, 
+ victoria@system76.com, thomas.petazzoni@bootlin.com, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, markyacoub@google.com, 
+ Simona Vetter <simona.vetter@ffwll.ch>, llvm@lists.linux.dev
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9913;
+ i=louis.chauvet@bootlin.com; h=from:subject:message-id;
+ bh=ISUqhlYcikNVDrwhc0gtghkTF/Wp5jPBHKjf/zo9JbM=;
+ b=owEBiQJ2/ZANAwAIASCtLsZbECziAcsmYgBrJXs3tzlijK14F5lzbkiowKpl7XytAfmVJyRqT
+ zaqM+epM1mJAk8EAAEIADkWIQRPj7g/vng8MQxQWQQgrS7GWxAs4gUCayV7NxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQIK0uxlsQLOIYPw//ZRnL652bA4JLtVmLpNGYoIqtoAL3m4t
+ 1jCwffBecU7ogKakRkLIEqPEODokvcuGLTwFpGwT+bp22ru2jGkajpWeir/FSjix+BSfCHMsHTV
+ vKrMJAQVU77VQM51r2Q5pVb9K+uxrc1fsrg8hXesw4UDFRHx8pO+FsE0iQa1tMDqJ6CcN5CgvAn
+ KiPydJaAXaXaf5ANg1Qw7e0wXSdzNA76HB5JTHlPMSUl7hcacKb/6G7/OmxOeJdPMQXjsymVk31
+ jyqFOoHSyylTYbWPPX9d87Hv9oUtqqRbfjnZSRd+b22+RT17b8k8PvXecNY6YH170SM391kVwZf
+ ezPyUjJQqATQZkrNn2v7A/kBBy+fNBTZKsxiwRiLEVg07zIUqti/+5OA2RxHUs34cJgxlzm6fmy
+ DYFkKjZB5Zd/B27O68x5Je+RqKbiOcxKWRBM2ZoXp2PGaZbUaialB6BshesUVeYq+xnlQu9jl3D
+ 1mvM08UshxjFoM4AAgzctu2Mb8S69M2+Fx0yfAoB75kNBM55XDerK3bwUsFJgNTaOQF81zUhyXF
+ tSKZDXXGvoGBdtTerJy9mTV1prZuvknPt7p0lIRn/tDmaveAMO9DtZvaHGWdYPnH3XV8ipA8Zjz
+ LACVm8BsQAnhQ8f2SB5E6R1ryifsEbv+ucJhoIG5XtM/O8ei9WTk=
+X-Developer-Key: i=louis.chauvet@bootlin.com; a=openpgp;
+ fpr=8B7104AE9A272D6693F527F2EC1883F55E0B40A5
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello Javier,
+The configuration objects are now reference-counted and their lifetime is
+driven by explicit get/put calls. Add tests aiming to spot UAF and leaks
+using KASAN.
 
-Thank you very much for the review!
+Signed-off-by: Louis Chauvet <louis.chauvet@bootlin.com>
+---
+ drivers/gpu/drm/vkms/tests/Makefile              |   3 +-
+ drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c | 264 +++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_drv.c                  |   3 +
+ 3 files changed, 269 insertions(+), 1 deletion(-)
 
-On Thu Dec 17, 2026 at 8:04 AM -03, Javier Martinez Canillas wrote:
->> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
->> +				  const struct iosys_map *vmap,
->> +				  struct drm_framebuffer *fb,
->> +				  struct drm_rect *rect,
->> +				  struct drm_format_conv_state *fmtcnv_state)
->> +{
->> +	unsigned int dst_pitch;
->> +	struct iosys_map dst;
->> +
->> +	dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
->
-> I think this needs to be after you calculate the rect? And then do
+diff --git a/drivers/gpu/drm/vkms/tests/Makefile b/drivers/gpu/drm/vkms/tests/Makefile
+index d4d9ba8d4c54..a7810a12c9c8 100644
+--- a/drivers/gpu/drm/vkms/tests/Makefile
++++ b/drivers/gpu/drm/vkms/tests/Makefile
+@@ -3,6 +3,7 @@
+ vkms-kunit-tests-y := \
+ 	vkms_config_test.o \
+ 	vkms_format_test.o \
+-	vkms_color_test.o
++	vkms_color_test.o \
++	vkms_lifecycle_test.o \
+ 
+ obj-$(CONFIG_DRM_VKMS_KUNIT_TEST) += vkms-kunit-tests.o
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+new file mode 100644
+index 000000000000..acfee0a6361f
+--- /dev/null
++++ b/drivers/gpu/drm/vkms/tests/vkms_lifecycle_test.c
+@@ -0,0 +1,264 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <kunit/test.h>
++#include <linux/string.h>
++
++#include "../vkms_config.h"
++#include "../vkms_drv.h"
++
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
++
++#define LIFECYCLE_ITERATIONS 50
++#define STRESS_ITERATIONS    500
++
++/*
++ * vkms_init() may already have registered a device named DEFAULT_DEVICE_NAME,
++ * so give each test configuration its own name: vkms_create() fails with
++ * -EEXIST otherwise.
++ */
++static void vkms_lifecycle_test_set_unique_name(struct kunit *test,
++						struct vkms_config *config,
++						const char *name)
++{
++	const char *new_name = kstrdup_const(name, GFP_KERNEL);
++
++	KUNIT_ASSERT_NOT_NULL(test, new_name);
++	kfree_const(config->dev_name);
++	config->dev_name = new_name;
++}
++
++static void vkms_lifecycle_test_create_destroy_default(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_with_overlay(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_with_pipeline(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, true);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_minimal(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(false, false, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_create_destroy_writeback(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < LIFECYCLE_ITERATIONS; i++) {
++		config = vkms_config_default_create(false, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_stress_many_cycles(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < STRESS_ITERATIONS; i++) {
++		config = vkms_config_default_create(true, true, true, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_interleaved_create_destroy(struct kunit *test)
++{
++	struct vkms_config *configs[5];
++	char name[64];
++	int ret, i, j;
++
++	for (j = 0; j < 20; j++) {
++		for (i = 0; i < 5; i++) {
++			configs[i] = vkms_config_default_create(i & 1, i & 2, i & 4, false);
++			KUNIT_ASSERT_NOT_ERR_OR_NULL(test, configs[i]);
++
++			snprintf(name, sizeof(name), "%s-%d", test->name, i);
++			vkms_lifecycle_test_set_unique_name(test, configs[i], name);
++
++			ret = vkms_create(configs[i]);
++			KUNIT_ASSERT_EQ(test, ret, 0);
++		}
++
++		for (i = 4; i >= 0; i--) {
++			vkms_destroy(configs[i]);
++			vkms_config_destroy(configs[i]);
++		}
++	}
++}
++
++static void vkms_lifecycle_test_destroy_uncreated_device(struct kunit *test)
++{
++	struct vkms_config *config;
++
++	config = vkms_config_default_create(true, true, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++
++	KUNIT_ASSERT_NULL(test, config->dev);
++
++	vkms_config_destroy(config);
++}
++
++static void vkms_lifecycle_test_double_destroy(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret;
++
++	config = vkms_config_default_create(true, true, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++	vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++	ret = vkms_create(config);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++
++	vkms_destroy(config);
++	KUNIT_ASSERT_NULL(test, config->dev);
++
++	vkms_config_destroy(config);
++}
++
++static void vkms_lifecycle_test_create_after_destroy(struct kunit *test)
++{
++	struct vkms_config *config;
++	int ret, i;
++
++	for (i = 0; i < 20; i++) {
++		config = vkms_config_default_create(true, true, false, false);
++		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++		vkms_lifecycle_test_set_unique_name(test, config, test->name);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++
++		ret = vkms_create(config);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++
++		vkms_destroy(config);
++		vkms_config_destroy(config);
++	}
++}
++
++static void vkms_lifecycle_test_connector_ref_outlives_config(struct kunit *test)
++{
++	struct vkms_config_connector *connector_cfg;
++	struct vkms_config *config;
++
++	config = vkms_config_default_create(false, false, false, false);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, config);
++	KUNIT_ASSERT_FALSE(test, list_empty(&config->connectors));
++
++	connector_cfg = list_first_entry(&config->connectors,
++					 struct vkms_config_connector, link);
++
++	/* Simulate the rmdir while DRM hold the device */
++	vkms_config_connector_get(connector_cfg);
++	vkms_config_destroy_connector(connector_cfg);
++	vkms_config_destroy(config);
++
++	/* The connector must survive, detached from the configuration. */
++	KUNIT_EXPECT_EQ(test, kref_read(&connector_cfg->refcnt), 1);
++	KUNIT_EXPECT_TRUE(test, connector_cfg->unlinked);
++
++	/* Last reference: connector and configuration are freed here. */
++	vkms_config_connector_put(connector_cfg);
++}
++
++static struct kunit_case vkms_lifecycle_test_cases[] = {
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_default),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_overlay),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_with_pipeline),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_minimal),
++	KUNIT_CASE(vkms_lifecycle_test_create_destroy_writeback),
++	KUNIT_CASE(vkms_lifecycle_test_stress_many_cycles),
++	KUNIT_CASE(vkms_lifecycle_test_interleaved_create_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_destroy_uncreated_device),
++	KUNIT_CASE(vkms_lifecycle_test_double_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_create_after_destroy),
++	KUNIT_CASE(vkms_lifecycle_test_connector_ref_outlives_config),
++	{}
++};
++
++static struct kunit_suite vkms_lifecycle_test_suite = {
++	.name = "vkms-lifecycle",
++	.test_cases = vkms_lifecycle_test_cases,
++};
++
++kunit_test_suite(vkms_lifecycle_test_suite);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("KUnit test for VKMS device lifecycle, aiming to catch UAF and memory issues");
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index 7e4ae3ac0841..acce85230544 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -18,6 +18,7 @@
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_colorop.h>
++#include <kunit/visibility.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_fbdev_shmem.h>
+ #include <drm/drm_file.h>
+@@ -225,6 +226,7 @@ static int __vkms_create(struct vkms_config *config)
+ 	faux_device_destroy(fdev);
+ 	return ret;
+ }
++EXPORT_SYMBOL_IF_KUNIT(vkms_create);
+ 
+ int vkms_create(struct vkms_config *config)
+ {
+@@ -289,6 +291,7 @@ static void __vkms_destroy(struct vkms_config *config)
+ 
+ 	vkms_config_put(config);
+ }
++EXPORT_SYMBOL_IF_KUNIT(vkms_destroy);
+ 
+ void vkms_destroy(struct vkms_config *config)
+ {
 
-I think `ch1115->width` is the correct pitch. What is set as `dst` here
-is `ch1115->hwbuf` whose size is the same as the panel size.
+-- 
+2.56.0
 
->
->         dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
->> +
->> +	rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
->> +	rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGHT=
-), ch1115->height);
->> +
->> +	rect->x1 =3D (rect->x1 / 8) * 8;
->> +	rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch1115=
-->width);
->> +
->> +	iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect-=
->x1 / 8);
-
-Here when I set the starting address in the iosys_map,=20
-`rect->y1 * dst_pitch` sets the row and `rect->x1 / 8` sets the column.
-When a new scanline needs to be processed, adding dst_pitch would move
-the processing one row forward in hwbuf.
-
-In the first version of the patch I used the rect width as the pitch and
-it worked only when the whole screen had to be refreshed, I noticed it
-using the panel directly as a TTY (characters would not show up until a
-new line was produced, also the cursor did not blink, I thought it was
-normal given the size of the screen). In the first version I tested the
-panel using ssh and modetest and I did not notice it.
-
->> +	drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_state=
-);
->> +}
->> +
-
->> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
->> +{
->> +	struct drm_device *dev =3D &ch1115->dev;
->> +	int ret;
->> +
->> +	ret =3D drmm_mode_config_init(dev);
->> +	if (ret)
->> +		return ret;
->> +
->
-> Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
-> think you need to allow the max width/height to be bigger. Otherwise the
-> framebuffer can't be bigger than the panel size. I suspect things like
-> console scrolling with fbcon to not work in this case.
->
-> So you need something like the following:
->
->         dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width=
-, DRM_SHADOW_PLANE_MAX_WIDTH);
->         dev->mode_config.max_height =3D max_t(unsigned long, ch1115->heig=
-ht, DRM_SHADOW_PLANE_MAX_HEIGHT);
-
-I reduced the size to the actual size of the screen in v4 because of
-this Sashiko review [1]:
-
-"Could this calculation result in an out-of-bounds heap memory access?
-The damage rectangles returned by drm_atomic_helper_damage_iter_next are
-in plane source coordinates. If a user sets a non-zero plane source
-offset or a framebuffer larger than the panel, rect->x1 and rect->y1 can
-exceed the panel dimensions, causing the absolute offsets to point
-outside the hwbuf allocation. These coordinates should be translated to
-the plane's destination coordinates first."
-
-Although I did not use the sizes you suggested, they were the max width
-and height this kind of panels accept.  I did it to simplify things.
-Testing the device using the console, scrolls with no problem, but if it
-is common to allow max width/height to be bigger when using shadow
-planes I'll change it. This will also require solving the damage rect
-translation to panel coordinates, my idea is to develop that and check
-if the damage area intersects with the panel coordinates (as the ssd130x
-driver does) to update the panel.
-
-I'll send a v8 with all your suggestions applied (I won't add the
-'Reviewed-by' tag because this point requires a little bit more work).
-
-Thank you!
-Nicol=C3=A1s
-
-[1] https://sashiko.dev/#/patchset/cover.1787321297.git.nico.antinori.7%40g=
-mail.com
