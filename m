@@ -1,62 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612913;
-	b=n3rZx4SJO5Taxk1cmf+7FRboeOjk84C8K4dNou2WvUEsKoC9ZvQZGq05WnBCH4OFbu+2
-	 mFnWkSYXoHKfLq0KIQBDAh/Aw1IH49k80P7n+fdW8LkRoyFlxzB9xQ5zScRyWhugfW1iG
-	 slhlTZa3HJBv+kK7hTHpcLoiDs3UTCGhqBgw1YpcxfkeA51eS6T9XvoSv+pQVgi08Y6tm
-	 i9RKFL21jaDWd826nsEwbvg2oW1n1WJOp0lsKXRcI4/JNa0LIKO5QAzN2gfNdsSNm/u/A
-	 C51ySZgwhMRxdD2Q9R2VbG8FAvAcbwoelQSujMPRFiTZ0g9Lykk8N5WMuL5ej5d6pyg==
+	t=1797612916;
+	b=kYfJQlECEz9Q+RAIhBjGrMjFG1eZAGoFhQZhUhQ5gvKmSX1xyrwz9lKTflHcH+IsiDQE
+	 OU0e54afWOCnUk+WJOlluEmd+t6Mf1cLv6/g/GwpKug+TVirGJotrn+oNjbRKUdENBJ9F
+	 G+C7JG9ojC6eZ5cb2UCXOpG9Ba1RWF7Snw436EP/cVqNkQUPm6YdCU3oZ1I8D0PLL9dUc
+	 JUEdYFvAeULKJ861M3IpJQbJ3FcGjjRtGyPBXAb2FBNYHx+YGA+J4KJmjidjFntzwTq89
+	 tyAng0uRRe+nMO6TSBs9k4fXi2OnIRqChX+VqSua8zgLhXV6EObi2NI6lBVZtipWBbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612913;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9BUYgtzpKxNDqvSkU23KRG9j8js13TSbxs/53Gb28og=;
-	b=m3jjSgWOLNqE5iba8LsKtvoGSC7+6hlFffTI14shi9AedE6w4lsshikrwcpKmmslg+hw
-	 m2EzHT/RroHDrZlZzf4AfgIjaWkY2FXrTvlQqCwx0vpZFz8d+2ClOqZXw/O8fpmrsg4mg
-	 2HGf9sboQeKvxJf9KZxz+fnbBUr2Bk3toEcmnhKDOCvbLej6pepQAtJBDJrIwxYYWtOjx
-	 zc70Me149VduBivdbkVSAVPvqdzeMNQCuE4igLxrd2SU+QQQkXSbLEx3yf5XMoetlK9Ih
-	 39xTbi5kCS3+rEoIpfyvWZ81kW/DD1LZ8HBUq1uu99BkTJKTepTah67bYjmUk3DP2gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612916;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	b=2ElzsHXnLtVaY/Zetts641FonSIW4MiursqQ1XMWSYpK6vzRDjIpopIS+AQzh7waaoxN
+	 2howI6ca4XC5jg5H5/3rulZEgSopOnRHzTfF8rfbrFwgF76gQLy4VuHgdqP1rJGuGRhgn
+	 7VoY7YtvKL2ifBS02e1tz+HLldMQcywIeWcGHxBVUsk7GP5Eb6AkD4XXXKCKVXO+JYZIH
+	 mQ1FAnaHBdwrUSHeU2sfN9GTUERFlPIlSXBtIyOLxqKA4j178hWJ7gAZ5ArjKwR6vQaLq
+	 jdmyhGiFb7OU4aPLao0zx5CyN18yMApJNGDIwJ373SjFmoeGSb1gscIvcHInnoOoxrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zcvwu1s1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BA8606A333;
-	Fri, 18 Dec 2026 16:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8397606A33B
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8397606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zcvwu1s1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C241F000DB;
-	Fri, 18 Dec 2026 16:55:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612913;
-	bh=9BUYgtzpKxNDqvSkU23KRG9j8js13TSbxs/53Gb28og=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zcvwu1s1LXXexCLv9giamJX+INir+nNP5pmhJpeHkILmv/Q/bp52kyUMgpgZ5RQTt
-	 976vnExiyXj0WKTLRNZeHm4kyorOW007YXWsfLI+rTJR4Zf81RK4z+tfBmFX6Nsjco
-	 lg5XsoXzTgHG1SNzjoqAonePxZa3WBR7sG+ksQLeo71rFRMk8nP3MsIysJxo8Hf3A2
-	 QGZ4+jf990Nqtm0QSOsA+0Q1g8+krP/siuTuXuct4BmvDeNHngUxhfGgegu7fEgWCL
-	 7FjW+2AKgd42q4Gp0IzzNKxIBUG7J0YyHaTrSdEE+NX3dIY9PdR0AIvO4ABMiSP/ie
-	 yWqorxPg+2axw==
-Date: Fri, 18 Dec 2026 16:55:01 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Wei Huang <wei.huang2@amd.com>
-Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
- <shuah@kernel.org>, <nathan.lynch@amd.com>, <mario.limonciello@amd.com>,
- <Stephen.Bates@amd.com>, <tycho@kernel.org>,
- <suravee.suthikulpanit@amd.com>, <rientjes@google.com>,
- <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
- <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v1 06/44] dmaengine: sdxi: support the full context
- table hierarchy
-Message-ID: <20261218165501.15c1aaa8@jic23-hlaptop>
-In-Reply-To: <20261119202321.1734355-7-wei.huang2@amd.com>
-References: <20261119202321.1734355-1-wei.huang2@amd.com>
-	<20261119202321.1734355-7-wei.huang2@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797612910;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	h=From:To:Cc:Subject:Date;
+	b=VUp14J5U7TGrZDIQBv/2slGw75YIMVarwb7mGiXhh54zxM1da2+w3Fs/3nN6KunX3
+	 IFgwE35nD+DHNm9Wi21WQn8W7LY8f1Hx2JYXj4ih15mbDIRaPdNL7A3J5JYkUkBWnX
+	 XXCBg6HjRr6vGu1ssn8L1rG4i65UIlBn+6BRjXzI=
+Received: from LAPTOP-TKBJAGN4.localdomain ([121.235.10.95])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id DC0BB4C9; Sat, 19 Dec 2026 00:55:00 +0800
+X-QQ-mid: xmsmtpt1797612900tex5dqh8l
+Message-ID: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+X-QQ-XMAILINFO: MlWHLI1Iugf/Wnahm6+gCK/smGEFb/FJXhi+4x6lLcl6O/QdTVM3M1/6ZpjxPW
+	 /p3PPV79uNldpNhQCulf1NxgJy0vRJd3Z/VbE3RHZiUcg13qGVMgztkg2R0Ym6SKKeGRibz0zdRr
+	 iTb7KutFHwZuLzmQ813Il8l8AyVLjaz3ROKGWOQS29psbpGi5TMApIlXDbsBwyGmspOdrlliyaAI
+	 PCWwQegDxNQh5u4tLhBMIHPU9swLFv1oNlCKiInjKkBpjg5HhyImrSwJHVmWyeBG6Kg6FJ0s7E0B
+	 Mz81Ah2tanYt+feOPDrlRpGQ7GJybuIu0mOCrOLzAqbEYOlJbexOb4HAtfpetxp7ON5ARn9Ul1xf
+	 /yOaIn+NxTxFsUVO+DDQWYSRq1docSINvWsVHXil4w7nubi1mp0FjuNQ+XanZxi3w6+aN7ZrS5Wq
+	 GRjhtwt9cQUgP/3yYY7Xz+kjgYKBGaYFqhAXbj049jSKtLGNPFXuHPDfvpGVbsrHMbBB/JGKiVh5
+	 9wPRPikvdyrQm0hVsX3i5Zeju9sMBedRvvV/FAPYJfg9/6/eZ0UTp6bGVyto/UIV/ogtEa7mIXJ6
+	 T9uyHIuR0kbzvLOa0h6jewMr1TyOHCrrpEIMSso8ODSUlke1A4H14XvWdL9868n9h4VLJwSDNVhZ
+	 fPs5gdsNb8QGz1SpBwHLCG6ooAplhjyD5hzGqI3pc/36GX0t0090yQpryDvea6L7i71wkvS1hHWn
+	 wsP7lIYZdT8mU1b73D/jICpNh0M2ev4SuFYKFEo84NwQy2vSxhw69bQtxEmDfT6e1OOe1E43yrOd
+	 XE046+mVTtk+cXnfZbbVUOFN37NC0l4uqpYzhvcBuGKDLa/aKZap/rSxRKwzxok8EZpMeygZyovt
+	 WEYZeEl/vhpSFEgs6PzlnPvblvwQpQW5U1evTuKIvJjc8SB+JKKfK0UYapwOMYLartUOjNur6lpO
+	 3TPkBKjdLavKYvytZ0ifj6x6tZwUK/S6sUuzW+0B2WPUINc+nrb9zYqjhjZKtul6uNvO4NYQIzvx
+	 l9kghAWLvsRDyj4v+t352sqlKVHO9DLXKxB7ix72nIOIXYCHnI/050gLQDJxex1wGJ5wCMVlRDh9
+	 MNdrF6
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Haobin Jiang <lemonoutput@foxmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Carlos Song <carlos.song@oss.nxp.com>,
+	Vincent Jardin <vjardin@free.fr>,
+	dillon.minfei@gmail.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Haobin Jiang <lemonoutput@foxmail.com>
+Subject: [PATCH v7] i2c: imx: honour I2C_M_IGNORE_NAK
+Date: Sat, 19 Dec 2026 00:54:58 +0800
+X-OQ-MSGID: <20261218165458.115412-1-lemonoutput@foxmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,142 +89,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Thu, 19 Nov 2026 14:22:42 -0600
-Wei Huang <wei.huang2@amd.com> wrote:
+The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+sending wake-tokens that need to continue after an address NACK.
+Honour the flag in both interrupt-driven and polled PIO transfers.
+Keep these messages off DMA to avoid DMA stalls.
 
-> Remove the single-L1-table context limit and allocate hardware L1 tables
-> on demand for the full context ID range reported by the function. Keep
-> the existing xarray as the authoritative context registry, and serialize
-> table publication and teardown separately.
-> 
-> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
-> ---
->  drivers/dma/sdxi/context.c | 78 +++++++++++++++++++++++++++++++++++---
->  drivers/dma/sdxi/device.c  | 28 ++------------
->  drivers/dma/sdxi/sdxi.h    | 11 ++++--
->  3 files changed, 84 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
-> index 0979fa35346b..d75668e89e61 100644
-> --- a/drivers/dma/sdxi/context.c
-> +++ b/drivers/dma/sdxi/context.c
+Allowing the I2C_M_STOP flag preserves existing behavior and
+backward compatibility [1]. Reject flagged zero-length reads before
+START with -EOPNOTSUPP to avoid an existing receive-path overrun [2].
+Unflagged zero-length reads are unchanged. Tested on an ALIENTEK
+i.MX6ULL mini board [3].
 
-...
+AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex
+assisted with test plan and submission text.
 
->  
->  static void free_admin_cxt(void *ptr)
-> @@ -561,7 +614,9 @@ void sdxi_cxt_submit(struct sdxi_cxt *cxt, struct sdxi_slot slot,
->  int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  {
->  	struct sdxi_dev *sdxi = cxt->sdxi;
-> -	struct sdxi_cxt_L1_ent *ent;
-> +	struct sdxi_cxt_L1_table *L1_table;
-> +	u16 l2_idx = ID_TO_L2_INDEX(cxt->id);
-> +	u8 l1_idx = ID_TO_L1_INDEX(cxt->id);
->  	u8 state;
->  	int err;
->  
-> @@ -572,9 +627,15 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  	if (state != CXTV_STOP_SW && state != CXTV_STOP_FN && state != CXTV_ERR_FN)
->  		return -EBUSY;
->  
-> -	ent = &sdxi->L1_table->entry[ID_TO_L1_INDEX(cxt->id)];
-> -	invalidate_L1_entry(ent);
-> +	mutex_lock(&sdxi->cxt_lock);
+Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
 
-Maybe a good usecase for scoped_guard().
+Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+---
+Changes in v7:
+- Rebase onto 95793dd6f77d and rework the commit message following
+  Carlos Song's review; no functional change from v6.
+- Link to v6: https://lore.kernel.org/linux-i2c/tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com/
 
-> +	L1_table = sdxi->L1_tables[l2_idx];
-> +	if (WARN_ON_ONCE(!L1_table)) {
-> +		mutex_unlock(&sdxi->cxt_lock);
-> +		return -EIO;
-> +	}
-> +	invalidate_L1_entry(&L1_table->entry[l1_idx]);
->  	invalidate_cxt_ctl(cxt->cxt_ctl);
-> +	mutex_unlock(&sdxi->cxt_lock);
->  
->  	err = sdxi_cxt_update(cxt);
->  	if (err) {
-> @@ -584,6 +645,11 @@ int sdxi_cxt_exit(struct sdxi_cxt *cxt)
->  		return err;
->  	}
->  
-> +	mutex_lock(&sdxi->cxt_lock);
-> +	if (!WARN_ON_ONCE(!sdxi->L1_users[l2_idx]))
-> +		sdxi->L1_users[l2_idx]--;
-> +	mutex_unlock(&sdxi->cxt_lock);
-> +
->  	sdxi_free_cxt(cxt);
->  	return 0;
->  }
-> diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
-> index e3fa39ee9988..c5b5b39a7fe5 100644
-> --- a/drivers/dma/sdxi/device.c
-> +++ b/drivers/dma/sdxi/device.c
-> @@ -321,8 +321,7 @@ static int sdxi_fn_prepare(struct sdxi_dev *sdxi)
->   */
->  static int sdxi_fn_activate(struct sdxi_dev *sdxi)
->  {
+Changes in v6:
+- Clarify the I2C_M_STOP comment; no functional change from v5.
+- Rebase onto f7813d226107; the base driver is unchanged from
+  123cffeca4a3.
+- Rework the commit message and review history following Carlos Song's
+  feedback, and document AI assistance.
+- Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+- Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
 
-> @@ -445,6 +424,7 @@ int sdxi_register(struct device *dev, const struct sdxi_bus_ops *ops)
->  	sdxi->bus_ops = ops;
->  	ida_init(&sdxi->vectors);
->  	xa_init_flags(&sdxi->client_cxts, XA_FLAGS_ALLOC1);
-> +	mutex_init(&sdxi->cxt_lock);
+Changes in v5:
+- Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+  following Sashiko's review of v4.
+- Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
 
-Maybe 
-	err = devm_mutex_init();
-Small advantage but then it's cheap to add.
+Changes in v4:
+- Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+  c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+- No functional change from v3.
+- Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
 
->  	dev_set_drvdata(dev, sdxi);
->  
->  	err = sdxi->bus_ops->init(sdxi);
-> diff --git a/drivers/dma/sdxi/sdxi.h b/drivers/dma/sdxi/sdxi.h
-> index 0bc08fc6ae75..6d2b9ba88182 100644
-> --- a/drivers/dma/sdxi/sdxi.h
-> +++ b/drivers/dma/sdxi/sdxi.h
-> @@ -13,13 +13,16 @@
->  #include <linux/dev_printk.h>
->  #include <linux/idr.h>
->  #include <linux/io.h>
-> +#include <linux/mutex.h>
->  #include <linux/types.h>
->  #include <linux/xarray.h>
->  
-> +#include "hw.h"
->  #include "mmio.h"
->  #include "version.h"
->  
-> -#define ID_TO_L1_INDEX(id)	((id) & 0x7F)
-> +#define ID_TO_L2_INDEX(id)	(((id) >> 7) & 0x1ff)
+Changes in v3:
+- Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+  series; move flag checks to i2c_imx_check_msgs().
+- Keep ignore_nak=false in the DMA write ACK check and leave
+  I2C_M_STOP unhandled for compatibility, as agreed during review.
+- Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+- Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
 
-Feels like perhaps a mask and FIELD_GET() might be clearer?
-Not that important though.
+Changes in v2:
+- Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+- Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+- Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
 
-> +#define ID_TO_L1_INDEX(id)	((id) & 0x7f)
+ drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-If you want to use lowercase, fix this is in the earlier patch set.
-If not, leave it alone here.
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 38d15a8253c7..e91c0fb2573f 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -611,9 +611,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+ 	return 0;
+ }
+ 
+-static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
++static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+ {
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+ 		return -ENXIO;  /* No ACK */
+ 	}
+@@ -970,11 +973,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+ 	return ret;
+ }
+ 
+-static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
++static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
++				    bool ignore_nak)
+ {
+ 	i2c_imx->isr_result = 0;
+ 
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		i2c_imx->state = IMX_I2C_STATE_FAILED;
+ 		i2c_imx->isr_result = -ENXIO;
+ 		wake_up(&i2c_imx->queue);
+@@ -987,7 +994,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1016,7 +1023,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1248,7 +1255,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+ 	if (result)
+ 		return result;
+ 
+-	return i2c_imx_acked(i2c_imx);
++	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
++	return i2c_imx_acked(i2c_imx, false);
+ }
+ 
+ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+@@ -1267,7 +1275,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1400,7 +1408,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1415,7 +1423,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1612,8 +1620,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+ 	return ret;
+ }
+ 
++/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+ #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+-	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
++	I2C_M_NO_RD_ACK
+ 
+ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ {
+@@ -1624,6 +1633,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ 		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+ 			return -EOPNOTSUPP;
+ 
++		/* The receive path cannot handle zero-length reads. */
++		if ((msgs[i].flags & I2C_M_RD) &&
++		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
++		    msgs[i].len == 0)
++			return -EOPNOTSUPP;
++
+ 		if (msgs[i].flags & I2C_M_NOSTART) {
+ 			/*
+ 			 * NOSTART continues an already open frame. The first
+@@ -1711,6 +1726,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+ 		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+ 			msgs[i].flags & I2C_M_DMA_SAFE &&
+ 			!(msgs[i].flags & I2C_M_NOSTART);
++
++		/* A NAK'd byte may not generate a further DMA request. */
++		if (msgs[i].flags & I2C_M_IGNORE_NAK)
++			use_dma = false;
+ 		if (msgs[i].flags & I2C_M_RD) {
+ 			int block_data = msgs->flags & I2C_M_RECV_LEN;
+ 
 
->  
->  #define DESC_RING_BASE_PTR_SHIFT	6
->  #define CXT_STATUS_PTR_SHIFT		4
-> @@ -77,8 +80,10 @@ struct sdxi_dev {
->  
->  	struct sdxi_cxt_L2_table *L2_table;
->  	dma_addr_t L2_dma;
-> -	struct sdxi_cxt_L1_table *L1_table;
-> -	dma_addr_t L1_dma;
-> +	struct sdxi_cxt_L1_table *L1_tables[SDXI_L2_TABLE_ENTRIES];
-> +	dma_addr_t L1_dma[SDXI_L2_TABLE_ENTRIES];
-> +	u16 L1_users[SDXI_L2_TABLE_ENTRIES];
-> +	struct mutex cxt_lock;		/* context table serialization */
->  
->  	struct dma_pool *cxt_ctl_pool;
->  
+base-commit: 95793dd6f77dffe55ebc81c06df5880a5af88126
+-- 
+2.34.1
 
