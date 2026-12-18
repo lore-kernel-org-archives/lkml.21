@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797576988;
-	b=Yn4qo/zRbsJASueWWRcxNy+zJn9BDXgVsnFtDmGJJzd/r5q5XJrDNhHW2ocpQ+hGa0c2
-	 9DItBjpaKhfiGvdARJ4uMf7ogeub+hdroXVx4GLkiw+PfZFwKaiLPvq7IJUsL4m1dJ3aL
-	 AMiC+xKJyhGtEAHuPbZN3F2zcM1yNeXeJVbTp6wEwNs3kUBcnNKd3eleJfsG6Uxh5uVHP
-	 LDzahaP5+vEnC7ddUT7TAKeu3en4tMqfdQF85/FXMwmhUnj34KNMi+mh1GLeIxG3eFqcp
-	 5jHGE9afeiwerTDF9eyXtvPD9ojaXDbpKm9cBASc5osetK7KY9MPqjdkYEkdebkqx8w==
+	b=1cUTVLrGhPciNoFNOmSNIVa/r55FdCEb0egyjTNmaolhOXvbwGalLYZFyedogQF17vbS
+	 IU2ETLuQ6BSOQwEIIf47hBBu37bTKW5mwJpoyjv5TLrr4NaEPtqtwWEY5LOI42lJB0gfr
+	 KjKP3QJZSZ/64jOxJ/lQXParhLKg1Ti5wj+BrqEanawt1VC4I7ERhmiqN2peO+aObBfOy
+	 phN1dRlxpAIoFolwWhj26I5whc1VnnJ2L5XAL1uPQPoEQrK5SnZ9oSz37B+TC6fphW6ER
+	 jG7JPPuSkr9epMhbirGWlbBtMPc+lL+E7PKSFvD7apoA7cvVO9iBnbnBUgXiqAsyWCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797576988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XhYJqGGIX/mVJemv4XZ7aVghfSWJsy49za5PcCS2A3g=;
-	b=qcwjeTRCErMdX+QB1nXVbGAGeIPOy7mdck6ivbUJiWwk1AjnQAS8hAD1tcOQ11lSqbrE
-	 e4KMYlQybz6PXpJ/9xWAAmLwKkXk90fW2As/hz1oRzDrfAA8NZ8lcR17NBJxJ1J16aBbp
-	 iexOMx07tvP1UGwmbkqWo+lIHG23PzLisTGMZSJ3j2dOqcNvTS/VBogEOP4dIXU66VK3u
-	 oHmgdGxyCdRXIAX55yDObEBkXjwi/T9dDIdqfcuxfhdCuwoU/vFevdtaYMCCSQ6t+8dU/
-	 QP/tKdVQ1OKsPWkiHAB5YJq3WDzAOj1lhrFO1uTpdYKfcz1IKwYO5sn3RxBPmgrp9aQ==
+	bh=0MIqExuu+9PgNTO1ZClZlnzV1KCQYNDDTrZywJKBXcg=;
+	b=1hHskd+LdFVHSgNr8aDgHtlM3gKZqXypM0ddvnayxICKHYyceUL2j/29OOm0lvcdZen6
+	 ww20xxi7eE1we1Bcewu3+CZz8KrCq8udJ3r1138GjLyWZ2jGw5Dy+Q9XShascfGptBYHU
+	 J3rBAeAq61M2uDd48ggrIeCmekq+KazZKO9FLFmNSH3xHl9d+IyTKuAlF1rP0aQGzk23H
+	 t1emGuuh1w+qFSOGeGJUmjK565j9q05CaeY1g1qxXKsvJtg2X9qx53QlsGIbSJu+dW62/
+	 ET1itAPv2IsdtjJoz9vX6RP06hSCfaM9SnOfJ4rq+9VO6Q+Qg9utE6r9F/c4aPcN5AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P8zuJ0ai;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KOp6UFsB;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D75606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D75606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B369606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B369606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P8zuJ0ai
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f02c63901aso16621115ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:56:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KOp6UFsB
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so2217036a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:56:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797576987; x=1798181787; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797576988; x=1798181788; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XhYJqGGIX/mVJemv4XZ7aVghfSWJsy49za5PcCS2A3g=;
-        b=P8zuJ0aipJVEw4kyY8Un+r+5gieONBj99O5HJPyLSdZET9tWZVWm82cfyuqc/EP6oA
-         K3CIjaqgCltA5lsL4whnoeLmOsxAswX6QPllXtvj7die09G/SoaPglNRq3q3JHBeUfKY
-         k0+H0Gt+UVi2WiS1KgKjYQvzlLozy8GRu0H/RlVJmGHiwnyUD/pGtf42NSoxkdIxWQFJ
-         JoFH8zCIxhUQk6kk690/ikOr7JyQqTssbYjiqd8FGhQdO7LWZUuzl5/hxsDo+0nDDO+l
-         YuS/ayB4UPQ2fVoShjwBuMozDNZgKZ3TwfAnxEKH1rssdfhKPH6PUDHtV9DyaJJzndvS
-         ILxA==
+        bh=0MIqExuu+9PgNTO1ZClZlnzV1KCQYNDDTrZywJKBXcg=;
+        b=KOp6UFsBoFd/TOTk/kB2YFAyPbKlgGD4bzVN22rS/ZUAdWmeOmjeGTpfmQmHQNVtqI
+         lIvhdxcUIBDcf/sOocC+pj9gnJvg6b+uNTfwg3GCRtISYyAp/aaCFbN70N2I+AuFOrCV
+         T68isz5zvfaZC/ne84J01UemhbNewC/X2ebkmheuO31+Ztjgcwi2QtgcoBYIDatIzQy4
+         zPelAZ/bKMMm8hhQlztZeZzonYkAFqOb31wNxLVrIszFJk0Ug6RbOZVOLoPFAHd1dXbA
+         0TJAEcArhJH5Kw59asJZ3vTUTnr2tAoduekM8aVXkNGkgPR1EgFeva8UuM/5KemKGT+t
+         uJow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576987; x=1798181787;
+        d=1e100.net; s=20260707; t=1797576988; x=1798181788;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XhYJqGGIX/mVJemv4XZ7aVghfSWJsy49za5PcCS2A3g=;
-        b=Mh7wTrccduBvY4oDlOrE+VNl0PGIfhQfqcyCMrfRFq7XUMdncoL2tljmtPfOAeLM3V
-         DEBG243D3e/wWbRQDDRLHnDF4jjmSsai+oyCMAOvoxwc1rpmehnK0GAlQIVClfhr6n0V
-         dQqB7q2S5MgTHCZ7Q2rkejeOurSWBAA8BgnFsOcSmTI6+pbtZU5QeWp8N9p/NDIdtVQD
-         M6gQ4AEYpD5ZXt1MlOC/1bG9FPTZT36MFSuh7TKFXIcI78+Y4dKRT4tRr2KnUSzZ1sJ2
-         mPNOq7dskZF2UMNaTg2qCdW4jnymaJ2OOrUUkutq0MDT8uagaEEHruJD3NNWqQbTg+sE
-         S24Q==
-X-Gm-Message-State: AB4q+uGWJ6crR6xJhSbB/gVtsCZ6lCGD7MsuoiHc8/pST70UO3EzFZXI
-	CboonRF5l+x9H50zVXp6FHegO1gyBzy/2PMiaCNtXrdi3ErDRa/0wXtCQ7Q7iQypTQjYgRd46On
-	PX3vYXMwTJooWz9rRoWP1sGLZ50y19M7HjGRe24vWcW7R/9qsIiBnhv1n2LOCGCJZchtrGVi6l+
-	wBKMa3//cyC0yma/iwOIbr165dCa1slQhNxWX+2r4/ogE2jOQv
-X-Received: from plkn7.prod.google.com ([2002:a17:902:6a87:b0:2f4:6168:20d6])
- (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:32ce:b0:2f0:4168:fb35
- with SMTP id d9443c01a7336-2f548eb9274mr41468425ad.11.1797576986613; Thu, 17
- Dec 2026 22:56:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 06:56:02 +0000
+        bh=0MIqExuu+9PgNTO1ZClZlnzV1KCQYNDDTrZywJKBXcg=;
+        b=xD/XUWYxVgk/zAHd24B8UaMbqyU8qkQ2OUDa05OG6t3boVrxWwuRgvfcyQcvfewyRh
+         5Co3vmHtg8iN8gdF/GAxmKW8GGdiBidnEppe32Xz8XN6le95p4q3bDrfniy+V5GW148z
+         EgjW3hFNmUpRMLqH8GKi+4Y/gaFxTSQE3ZKCNtJ0/BHDR4Mk16JxUB8Gk+FSUmzimlbz
+         sHTxjNnqQo7NqhoMMT/OYorj83vJDZLKd6jGlowNQDCqkFBS/vcAVDCzuUjcfgP1c3FX
+         kWbVrj1gm532vx3yY0iuKB7sUyrFlbeWkiGgfV4HPAIh7OF/rGELUpqPUdLhLiEVXCIk
+         WuYw==
+X-Gm-Message-State: AB4q+uFYdqZ8jzcicdxFORfBgT345yJAMZ1QaP59Cc96Dp0SNyPYrjq0
+	E7GiwghWMhoYTyd+4BRLOt8UbpbqrqAoBJ7KuNkGjQfAqJ64b7bk7hNQCbZwoYu9a6ZpWF9q49+
+	u+Arwmu52pr987ETVs8PDPRJ1PEvwbCan9TeJjufKoNzG8ZdILNJXpDHcBqCxOrv3xduIAC5Gh5
+	lr/TGimDr0tMIsJehtD+BRftfFA7YVRvmQfNRUR+HqgEX66O+L
+X-Received: from pjbbl15.prod.google.com ([2002:a17:90b:98f:b0:3b4:3183:3616])
+ (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4b02:b0:3b9:5a39:fd2b
+ with SMTP id 98e67ed59e1d1-3b98f5d0b59mr1142110a91.9.1797576987474; Thu, 17
+ Dec 2026 22:56:27 -0800 (PST)
+Date: Fri, 18 Dec 2026 06:56:03 +0000
 In-Reply-To: <20261218065616.865477-1-jstultz@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,9 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261218065616.865477-1-jstultz@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218065616.865477-4-jstultz@google.com>
-Subject: [RFC][PATCH 3/4] sched/deadline: Don't offline-migrate a
- migration-disabled task off its cpu
+Message-ID: <20261218065616.865477-5-jstultz@google.com>
+Subject: [RFC][PATCH 4/4] sched/deadline: Don't offline-migrate running or
+ donating DL tasks
 From: John Stultz <jstultz@google.com>
 To: LKML <linux-kernel@vger.kernel.org>
 Cc: John Stultz <jstultz@google.com>, Ingo Molnar <mingo@redhat.com>, 
@@ -94,26 +94,31 @@ Cc: John Stultz <jstultz@google.com>, Ingo Molnar <mingo@redhat.com>,
 	kernel-team@android.com
 Content-Type: text/plain; charset="UTF-8"
 
-If a deadline task is throttled in a migrate-disabled section
-(effectively pinned), and then the cpu it was on goes down (edge
-cases, eh?), dl_task_timer() will move the task to a different
-cpu, which would be outside of its cpus_ptr set (tripping
-multiple warnings).
+Its possible that dl_task_offline_migration() gets called on a task
+that is either the active rq->donor or even a task that's on_cpu.
 
-This will also cause the later migrate_enable() to decrement the
-new cpus nr_pinned instead of the old, causing the new cpu's
-nr_pinned to be corrupted and potentially underflow, while the
-old cpu being hot-unplugged will get stuck in
-balance_hotplug_wait().
+The latter is unintuitive, but possible because it seems
+dl_task_timer() assumes if the dl_se->dl_throttled then the task
+isn't on the rq and can't be running. But with proxy-execution
+this isn't the case, as we may be running a dl_throttled task on
+behalf of a lock waiting donor task.
 
-Since there is no where to safely move the task, leave migration
-disabled tasks on the cpu they are pinned to, and wait for the
-task to run and get to migrate_enable() and be pushed away
-normally.
+Since dl_task_timer() misses this, if the cpu is going down, it
+may erroniously try to migrate the actively running task.
 
-Further, since proxy-exec can move a task outside of its
-affinity mask, add a helper to test p->cpus_ptr as well as
-is_migration_disabled()
+Similarly, if the task is the active rq->donor, we don't want
+to try to migrate it away either. In both cases this can cause
+the system to try to be running the same task on two cpus at
+once which will quickly cause crashes.
+
+So similar to the migration_disabled case, lets also check
+that if the task is on_cpu or the current rq->donor and
+refuse to migrate those tasks. The tasks can then finish
+up and later be pushed away normally.
+
+Additionally, use the dl_task_can_offline_migrate() helper in
+the rq relock validation check, and since that's getting long
+winded, move it to its own helper dl_task_offline_stale()
 
 Signed-off-by: John Stultz <jstultz@google.com>
 ---
@@ -131,41 +136,47 @@ Cc: Andrea Righi <arighi@nvidia.com>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: kernel-team@android.com
 ---
- kernel/sched/deadline.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ kernel/sched/deadline.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index c979f1aae054d..34dc043a22935 100644
+index 34dc043a22935..8cce1616cc219 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -737,6 +737,18 @@ static inline void deadline_queue_pull_task(struct rq *rq)
+@@ -740,6 +740,9 @@ static struct rq *find_lock_later_rq(struct task_struct *task, struct rq *rq);
+ static inline bool dl_task_can_offline_migrate(struct rq *rq,
+ 					       struct task_struct *p)
+ {
++	/* Don't migrate tasks currently running or donating */
++	if (task_on_cpu(rq, p) || task_current_donor(rq, p))
++		return false;
+ 	/*
+ 	 * Here we also check cpumask_test_cpu() because
+ 	 * the task might be proxy-migrated outside of its
+@@ -749,6 +752,13 @@ static inline bool dl_task_can_offline_migrate(struct rq *rq,
+ 	       !cpumask_test_cpu(cpu_of(rq), p->cpus_ptr);
+ }
  
- static struct rq *find_lock_later_rq(struct task_struct *task, struct rq *rq);
- 
-+static inline bool dl_task_can_offline_migrate(struct rq *rq,
-+					       struct task_struct *p)
++static inline bool dl_task_offline_stale(struct rq *rq, struct task_struct *p)
 +{
-+	/*
-+	 * Here we also check cpumask_test_cpu() because
-+	 * the task might be proxy-migrated outside of its
-+	 * affinity mask.
-+	 */
-+	return !is_migration_disabled(p) ||
-+	       !cpumask_test_cpu(cpu_of(rq), p->cpus_ptr);
++	return task_rq(p) != rq || !task_on_rq_queued(p) ||
++	       !dl_task(p) || !p->dl.dl_throttled ||
++	       !dl_task_can_offline_migrate(rq, p);
 +}
 +
  static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p)
  {
  	struct rq *later_rq = NULL;
-@@ -1409,7 +1421,7 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
- 		goto unlock;
+@@ -785,8 +795,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
+ 	 * Both find_lock_later_rq() and double_lock_balance() may have dropped
+ 	 * rq lock so double check the task state is valid before continuing.
+ 	 */
+-	if (unlikely(task_rq(p) != rq || !task_on_rq_queued(p) ||
+-		     !dl_task(p) || !p->dl.dl_throttled)) {
++	if (unlikely(dl_task_offline_stale(rq, p))) {
+ 		double_unlock_balance(rq, later_rq);
+ 		return NULL;
  	}
- 
--	if (unlikely(!rq->online)) {
-+	if (unlikely(!rq->online) && dl_task_can_offline_migrate(rq, p)) {
- 		struct rq *later_rq;
- 
- 		/*
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
