@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605942;
-	b=0OU6nRYzbtdmWN2wgAGh7dbqbxrw7UqDQxzZCRS9IeE4ZxM89IiHMpbnDLvNc+RykIKg
-	 jmJqmLBJzYXCArwE7YwoZ+NoT2Odf1g1eOMS+LBz+UGsx6OGfKxoCJa7tVkOW48ldhLUM
-	 bkngSi0t15+KAPv3slD/4oK365sOsQyl/tvE5QzV3bZwx1baeHFH0YogP7T9alp8CudgX
-	 AdOvWnq2BdeLJO52BTvmGiEqf8RTQHFIvG8CoH6mZ2UVeLVupPwj7HPWcwTvCZCZdtBW5
-	 UvhXjW+3/jDVGhbFPKkwaK76qHmLEFoRzzRD6MShBZg32hs3RYRIZ7uwHco0B4W+03w==
+	t=1797605961;
+	b=g/N+QCoonTcrT/WV4fpn1E/VBXje86nmIx4JuzxioOTUjW//fm5KKfJq+XNLQBrkKI1B
+	 SRALaGQbJOUXWw6bGTiIFa4ND1FW36lShSmpfXdC+qQUYgEUIDhuMV3MfM8N7i7gz0Pjr
+	 1RlruHEUIM05zmrkChwvnYYURgU5c1vLoSudltD64PGp1x9YgyW3Mqe25LPJapTXxFWZi
+	 7yu5bLJ5oppNy1ghA0d2RtVmNfgDfcDdPe4jG3VW3xZii/kVQkIZmf7tatKjQJko3l4Rw
+	 yNhjWhdQEVzGeNpf3g0ZT6LnukQsHWpD6xFXze0mOfEBWBHMxPlSLujfTz27xnfADWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605942;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:From:To:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=0AfYa1rtAf9V7rRmpK1qbwIjRXlrsedaBlTnUk1kG4g=;
-	b=RTPF+w7rUn8uBFEh/xIQs1LIjImtwaz67HWeeTjdBmiBDsSHaCF01F7qYdQyRFR5ikv5
-	 kV6te4Q2hDQ6xWdANbgZBWNMpiqK/wUs6Lly6ltOkmySHbSBbBI6bZQ9eveA6u5/kOrnD
-	 lNP4RJ4eRBYm9VfHCEdKTZADIa6Jg8LNKJrHeBahOmAcVEInTB5KjZrbWr5iaObZ9YQjl
-	 caMm/VP5EWdJcoNdroZJ8+B6q4qoC5Ondof4pg4R9c/i7+84DmSbn5IbJJRqyp0u10/XX
-	 cPYPdEktWmKPePZ+3umR9m18Z/Ftc/ISaPQ3AF0uxFAZt3139nHp+3o+T1X89xLvwNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605961;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
+	b=jFzfmelqaQO9aCwFQQK2ZkJx+8OTKkvoZOBmBZK6akh9ACqmRi0vVQU/GZtHTS9mUo7I
+	 pu/PTE/+DrKRQMig6RtJ1iZp5ME94xR1LQQh3GuXPQDRBbBpTH+YhuHIpAdTh6irFomVH
+	 rrL068Mwum36K9NAa/MSloNwAdKvGLdEsxrLjwk1m6WCKpJvss9GQwPx9XuE8FOtVxiju
+	 1LVwqClwqOYBol0bfhggbqeis/MFz3rGNHKY5s1mj2LWvcRoO4mB4tCi0v8O3UzfE41VO
+	 qsEHsx3SBsdGk4Zg6zIc0UJPr7ORMxOm4efbHFU3TIpRUzFt7AdLPgowpzKRyWNZfIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=21U3GSNt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41786606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41786606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DF7606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DF7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=21U3GSNt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D0DEAC072BB;
-	Fri, 18 Dec 2026 14:59:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AE73D6044E;
-	Fri, 18 Dec 2026 14:58:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1B19C103C1014;
-	Fri, 18 Dec 2026 15:58:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797605934; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0AfYa1rtAf9V7rRmpK1qbwIjRXlrsedaBlTnUk1kG4g=;
-	b=21U3GSNt4nmYJWxwmo+avOR6K4to9LpbwqEtpPpp8fO0ygX6XiPWgy/T+AEGa9qv5lgRCJ
-	TY7CV7OHFXTOJAzPgR8JGxQxxE+7knAWEw6wYW7lV5XDqKmVKgRgkdmeakO6nCAmfNajGO
-	zNoHQVOSRBpCnUCaNjNUTQuNrjOEI3z4rFlT+9RYOlaNPed9tqDh154MAOhyo+p86T+uGa
-	TGR9MSdPaPi6Zlz38hofvX6Lw9ID/MyofzhwrN6OKJdM2J58B5ElwmyWaqHGYwgwDt+PN+
-	aRmh3zeo69kOr+5tfikDHLsup0YnmKND2jw0DURQCqT79hUhIZfxASaEOiKXmQ==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PRvg8dxm
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797605956; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=BXNmetsPXakIM4eEaBmMwqFmYwWt4JTRaZHlwr1RNjM=;
+	b=PRvg8dxmC856JdaQO7WuZVHz0GYnxFuwR8OIfvg+2QVj83dAGf3WRbb5B8+R8AjBZxyPmdOiMHXhysa4EcloX/ylLVGZ8b3XsiyVjGlKWS74J6unvOZXuvmGyOWfpyDWZU3Lyo7CXBV10SXz5PAs4hrxfSak0W2TXl4w6YDjA+c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHeoAPO_1797605944;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHeoAPO_1797605944 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 22:59:15 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Subject: [PATCH 0/2] iommu/amd: Fix log IRQ disable and stale GA log status
+Date: Fri, 18 Dec 2026 22:58:32 +0800
+Message-ID: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,111 +63,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 15:58:48 +0100
-Message-Id: <DNNY4B0YR9VL.2BQ0O9AHFUYI3@bootlin.com>
-Cc: <ebpf@linuxfoundation.org>, <bastien.curutchet@bootlin.com>,
- <thomas.petazzoni@bootlin.com>, <bpf@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <martin.lau@kernel.org>, <mason@kernel.org>
-From: =?utf-8?q?Alexis_Lothor=C3=A9?= <alexis.lothore@bootlin.com>
-To: <bot+bpf-ci@kernel.org>, <alexis.lothore@bootlin.com>, <ast@kernel.org>,
- <daniel@iogearbox.net>, <andrii@kernel.org>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <martin.lau@linux.dev>, <song@kernel.org>,
- <yonghong.song@linux.dev>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <rongtao@cestc.cn>, <danieltimlee@gmail.com>
-Subject: Re: [PATCH bpf-next 5/8] samples/bpf: drop the tracex4 sample
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261217-drop_kprobe_samples-v1-5-561ac9b1a3b9@bootlin.com>
- <de1cf6e8f3346f13362d7d958d24a96f4868ebe5ec4dc4f843d2ff2c74fa7d37@mail.kernel.org>
-In-Reply-To: <de1cf6e8f3346f13362d7d958d24a96f4868ebe5ec4dc4f843d2ff2c74fa7d37@mail.kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu Dec 17, 2026 at 4:43 PM CET, bot+bpf-ci wrote:
->> samples/bpf: drop the tracex4 sample
->
-> TL;DR: Commit message only: dropping tracex4 removes the last in-tree use=
-r of
-> BPF_KRETPROBE_READ_RET_IP, so the claim that selftests cover it looks wro=
-ng;
-> the hashmap key description is also inaccurate.
->
->> samples/bpf: drop the tracex4 sample
->>
->> The tracex4 sample hooks bpf programs on allocation/free functions and
->> collect statistics in a hashmap keyed by the calling function IP. The
->> data is collected periodically by the userspace part.
->> The bpf selftests already cover the bpf features used in this sample:
->> - kprobe/kretprobe programs are used as a base for plenty of selftests,
->>   either for kprobes testing or for other features
->> - hashmap maps are used in plenty of selftests
->> Drop the sample.
->> Signed-off-by: Alexis Lothor=C3=A9 (eBPF Foundation) <alexis.lothore@boo=
-tlin.com>
->
-> The commit message says the selftests already cover the bpf features used=
- by
-> the sample, and lists only kprobe/kretprobe programs and hash maps.  The
-> removed bpf_prog2() in samples/bpf/tracex4.bpf.c also used the libbpf mac=
-ro
-> BPF_KRETPROBE_READ_RET_IP():
->
-> -	/* get ip address of kmem_cache_alloc_node_noprof() caller */
-> -	BPF_KRETPROBE_READ_RET_IP(ip, ctx);
->
-> Before this patch, this was the only in-tree user of BPF_KRETPROBE_READ_R=
-ET_IP
-> or BPF_KPROBE_READ_RET_IP.  After it, and at the end of this series, the =
-only
-> matches are the definitions in tools/lib/bpf/bpf_tracing.h.
->
-> So nothing in-tree expands the per-architecture variants of these macros
-> (the ctx->link variant on powerpc, PT_REGS_RET(ctx) on arm64/sparc, and t=
-he
-> bpf_probe_read_kernel() with PT_REGS_FP(ctx) variant elsewhere).  Doesn't
-> that contradict the statement that the selftests already cover everything=
- the
-> sample used?
->
-> Should the commit message mention that BPF_KRETPROBE_READ_RET_IP loses it=
-s
-> last in-tree user, or should a small selftest cover it before the sample =
-is
-> dropped?
+The AMD IOMMU log interrupt status bits (EvtInt, PPRInt, GAInt) gate
+MSIs on 0->1 edges. Two problems in the current log handling can
+silence a log permanently:
 
-Indeed, there isn't any internal usage anymore. I guess I can add a
-small test exercizing the helper.
+1. amd_iommu_handle_irq() clears the status up front and drains the
+   log in an unbounded loop. Under high-rate logging (e.g. AVIC GALog
+   entries for non-running vCPUs), entries arriving mid-drain raise
+   intermediate MSIs that count as unhandled while the previous
+   thread callback is still running; the spurious detector eventually
+   disables the IRQ ("nobody cared"), permanently for a dedicated
+   IntCapXT IRQ. The unbounded loop can also keep the thread running
+   indefinitely under a sustained storm.
 
-> Also, the message says the statistics are collected "in a hashmap keyed b=
-y
-> the calling function IP".  In the code, my_map is keyed by the object
-> address (PT_REGS_RC(ctx) in the kretprobe, PT_REGS_PARM2(ctx) in the
-> kmem_cache_free kprobe), and the caller IP is stored in the value
-> (struct pair { u64 val; u64 ip; }).  Could the description be made more
-> precise?
+2. GAInt and GALOverflow are only cleared by a system reset or an
+   explicit W1C, not by toggling GALogEn. Neither
+   iommu_ga_log_enable() nor the kdump disable path clears them, so a
+   stale GAInt suppresses the first notification edge and a sticky
+   GALOverflow stops log writes without ever raising an MSI, leaving
+   the GA log permanently silent after takeover or kdump.
 
-True, will be fixed.
+Patch 1 reworks the handler into bounded batches drained from a tail
+snapshot fixed at entry, keeping the INT bit set for the whole batch
+so no intermediate MSIs are raised, and re-running the thread via
+irq_wake_thread() instead of looping. Overflow bits are cleared only
+by the restart path, which runs in the same pass; if the readback
+still sees overflow, another pass drains and retries the restart.
+The existing ERBT1312 readback is kept.
 
-Alexis
+Patch 2 W1Cs GAInt and GALOverflow in iommu_ga_log_enable() and in
+the kdump disable path, matching the clear-before-enable step of the
+overflow restart flow.
 
->
->
-> ---
-> AI reviewed your patch. Please fix the bug or email reply why it's not a =
-bug.
-> See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/READM=
-E.md
->
-> CI run summary: https://github.com/kernel-patches/bpf/actions/runs/500894=
-06649
+This series is based on Linus' master tree (7.4-rc7); the exact base
+is recorded in the base-commit tag below. Patch 1 leaves overflow
+clearing entirely to the restart path; neither patch depends on any
+other unmerged series.
 
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
+Guanghui Feng (2):
+  iommu/amd: Fix spurious IRQ disable from high-rate log MSIs
+  iommu/amd: Clear stale GA log status when enabling the GA log
 
+ drivers/iommu/amd/amd_iommu.h |   2 +-
+ drivers/iommu/amd/init.c      |  24 +++++
+ drivers/iommu/amd/iommu.c     | 166 +++++++++++++++++++++++++++-------
+ drivers/iommu/amd/ppr.c       |  18 +++-
+ 4 files changed, 173 insertions(+), 37 deletions(-)
 
+-- 
+2.43.7
 
---=20
-Alexis Lothor=C3=A9, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
