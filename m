@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630679;
-	b=X/OrIyyA32EM5iwtiJ/J1BLG+7XnCWhx0H3DpcwByZVGrJIRtvsenr9QV/hMHymaJm3Q
-	 VQKPeIstlpdaeWZ5Hfmp8e4wp/lG88RxEi1qhsRzRJOxj9rcuCcEkbvmPoiVyjyMPGw0J
-	 J/KSR5dkmrTmiIDSkKuhBhiPQuRtn3y5B5Egb6AKWe200xNBPXDK9lMyCsU9ADQGXdcHJ
-	 aU5a1yGautaNDM8hxn/TkxMit1/OJfsP+3CqjtMwPjVOn0pDFQT+jPyIlW6K1dWYPx0MQ
-	 aSJyGnikdNZGbLYsjxNQ8dFs3cSeTq34sphXz0rEqfwXG6MmgK3A/8KvaMkirXifnEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630679;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=LfANcb8c6K/Ul41yu3X1CIIhQ4aNhFLOgjs9s12SEmE=;
-	b=oU2LVZ9RXl8XVopmk36FA/Q5I98F12Fb2NLRbR229HqV6c9Z3uu8Q8tdDsbGTW054S1w
-	 Mi8qBZgy0weEpG6SfqcTS3IYficJdGywXXeBHPyjiWnrn5RHRYpxNtHZroUFFMIQpuBub
-	 52U8PJs/SV4vxmggQjgW/ayTURzfbv8YAizzaH8A77IZgyX3AJjOEykH4FCD3ZMrgSVkW
-	 vZQDqXz5e0DNMi0OBJqNSkk4ELlHasdE+5bdF4xpoxTgCjWqORMf0YxBvaxMTIDU/0BOX
-	 cpxAsIck78rECspdaR3SzgDimnDUKra0C+bhEacC/W1mdu+ry/7Oh8Ud8rh77sJlLSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ke4+hJnx;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797630682;
+	b=TK8R3oymRXhUKjPb4D10VNXDytSaEaKkfhap3gBsVebNl3AnOeZCG55Y+T0CYW34ONlz
+	 gqiLg8NO9M5jxEuALWI8lR61jOggvFGaXF7S1jTfLe43GglBi83hRU3fmAa92xbdudKoh
+	 oV0UqwtUmtMXag9c9laimEqJShK7+pk9T6bqTqsjdUGHXj4R0AmmiQt38X86zsiP+1CPF
+	 VTNEz4ikM2/pW8dDQbJ8zR4WmlVcGRtGPifwum4X5XwcNc+9maE+fpiYcaYbRwB8kqpCz
+	 Jdnk1ZmlETOLqlpGZ84djq30/PH5t1y29aFDKvnqX331NA+LyZkqlZbfOUSls9ugVeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630682;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+	b=DP6WUI5AcoahZ6trGEnoAt4lb2Si/BbJ0z66EjDn9u4Tij458MVzt35za9+YItWiIFBV
+	 kvHChumXRsNz4fHGQAePHY4BCaNhg8dJWT3o+Cr4R/e+HkhjQOf2nKQkZArqG1ha9Brol
+	 20EnGj7M5EKARmkIpQYwufl+gylPLZgDhSIdDCNxILXt/caUTsDTlUgIpqenC+1IFo7Q2
+	 0kzAzBRPQh9HBFqy2J7MqqmJv7vXXfGPlwLl7a2K7lYnatE0w+zqdvKAPyOm4joKUw9zo
+	 nkC8FwAErKmqGuW+DnsP6JgiakcZvJBLgoc0n2zWx/AOcGBCrIbTz+XGD1F1x3RAWig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FB3606A333;
-	Fri, 18 Dec 2026 21:51:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FB3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F336606A683
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F336606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ke4+hJnx
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3024029a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b82iiycJtS4HaiZzqKkVJi43ii4/ceRH8F0FTEM4H+SXK9zyglM+j/QPwbglG8XEpd
+         tX4zkm1gFIHCu1sJEtA6vQbG8DgXvEOHrAJXHsuhQzmaDd0DCqcJFB4KVMC3JVWeaqmh
+         T8N0OHUCkY+00QvKiEvJt0SeVCz4Mt8mv/Ncg1Fg3A0m2iqwVTAXMzzwG/QET7MAL9pN
+         mvWpTcZsVZFqzs5GNlMVMhZ8P97KNFO0TT92gvSGFJTrL0ks77ETlm0hkGwn7HV7H9m7
+         qvmLl42fTrWSj+xolu8fQvC5ZD2qiDmIzRyC2Cv+0ytTgvm7mHCzA8Ru8yzTiUGQr0KR
+         9Liw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        fh=J6IM0+AIu7LHdFkmKTaUKvjKjSI6UHnr7j/R2Y4yF8Q=;
+        b=BGlUuV5thgiZsTOmspYsCplPefCPnqchQvRYF/WzeKFfUMwgrdAURqU9ptqGehtTq6
+         2kMQlkqdsfbk+MKmv2j0mWFzz29j8E1/NqoqPPLp9LYO1XT5oXG6AOQx5Pso0uC+gTGf
+         MesPNv1k6IC7uHCdEl0piodSDv2DfQxqsptSwhqgtI45CdYdm1Gze3IBP8tkD1rCp1J7
+         +Ic5MYF1zXl8TCBwbopW5W2CH0ALEeAkOGTjWcR9uB3ISj76WTyRi0HYrJhDFYga7VpV
+         yZAEMOLOnnvemo4XMgG4z2hhmoluIuW9KEQfYaDLeiJTEMeRoQQbRZB1CY2HJh4uWz0C
+         WxBg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797630679; x=1829166679;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LfANcb8c6K/Ul41yu3X1CIIhQ4aNhFLOgjs9s12SEmE=;
-  b=ke4+hJnx9sTF8CsAcwHys+QbLAkHLovhnpCzoX9p0wrUrBrESEWWpUUc
-   5u+lLPY0qOvX7Yw3ngH3mLVx5ue6LUHR5Is/2dECwEBfaNsCcL9cPugd5
-   ylxkAHOZFepTiGynzQJ0BdCFj7NONT0+WsWwCbgqIctQi+1pL6GEDe64o
-   I5/m3Xn/dUp7nhDN4Hri/7E0MOxh6bBsXtLhcgr1nuY3nIjyDyNNewBlV
-   hf7HoG7RhktGx+JHeGiOblTg+bKV5Y/QkY4EjwmrR+inCnM7bhWGielhx
-   ouulGHLE6LkLNoEE/9xgCCSv0kG3DsiBqwSIFKw/PFvvA+OwVD7hW755/
-   w==;
-X-CSE-ConnectionGUID: cXP+Zui2QeS9du9a7+jiOg==
-X-CSE-MsgGUID: R0GIg5rGSNWaby/39bkITA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6686129"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6686129"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:51:18 -0800
-X-CSE-ConnectionGUID: ZBamRjI5QLiIXk+Zl73ilA==
-X-CSE-MsgGUID: ua2nXsJPSA+k06OMXdNu7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18214707"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:51:13 -0800
-Date: Fri, 18 Dec 2026 23:51:10 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 19/21] iio: adc: ad4170-4: List supported devices in
- Kconfig
-Message-ID: <ayWqzhfRVo7zRFFK@ashevche-desk.local>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
- <20261218-ad419x-release-v3-19-8c0cc98464b5@analog.com>
- <ayWqQQwZUn05HbgQ@ashevche-desk.local>
+        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        b=P5Maw209lG7IYFWUoK06chLCe13TacoM1moM88Qn4Ge2zObU5YsUGbiPd4qHONwgwn
+         beSrzJSp05APHsDi1m805SKM7xesNeUJv6Jj5Su4SwjvObpmec4o13gu3ULg37qXxmxr
+         ur9mITtyrKQMfZTJsIE273vRq9f/7Phw/YZMs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
+        b=cq1BbnKwhfkWDgu8ILxChuR7YsxIAOP5O9uEuJSn1rdUUmb+XmwQ+PENLOWKpS/d6q
+         KSNmuDCxaanGjDx1sV4R2rqPwTxRKt1/0DZ3CPKKVjl7qf0M0zqeR8SQtnr2GmToUL7R
+         56hcd1r/jciznNLXg4mrrqZ9n9oPyxhQU1qxcD+Oi3DaLJlYg6SEA5kV65Ao/dPYEO6X
+         wkkNjkfgl/lq0tq5q79DmTWF67ET9Ncbj9+GO+jbda5TNOz7j573+KGwkN2EqLrsneL2
+         RVHo1ayyE9RbzcNhKh7/HKHiPxqn43xbettJA26YmDXNaurjpdz5vdNoCxLCIKtYuKjc
+         DIeg==
+X-Forwarded-Encrypted: i=1; AL+hErFOl/9REwWL+0zsbNJ+GKnHBSr3GzlZZYbHkFHF9O1utGG49ihXi7zIJY9nRWMDIj/sCS0Vtp/KmEH61U4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF//6EXqsiPppO9gfT+Jrp91Hn+VlkD8oLTjHV6DWesBeNKZar8
+	fAIDu4ISs5I1HEf+y7gqcLKiPirSy8Gu0peuJublQ0obUgyjrso+HrR9tPk5484pWSLO2YiO5wO
+	LQ71UcyN0KbaD6pYvzKsrsRMlAnXS8zyLWsIc0C1ZpyTFXFYoDCm4xegj
+X-Gm-Gg: AZFdTZc0nuJPE1rWeM0uiIObgdyhCp5tzoXXBVkLpjHcyJ1PptSoNhZnm2BtTOlccJJ
+	foOeiDagD8RtCyk16wE2ai7Sgo9Rf0otvkrM5kpQlZRZ8hAS2n4ZGdam/BieNRZXc06rqL7M7ws
+	Gi914glVYzq5o1BWoAoDozayljuXVRgewjuoZVHvVplSfvMmXq1PeaFefFIrY/Vfkel+QZXywIr
+	bMNn9v+zgIjBZM8KpNr9HF2g6bizWsLlC5IsqLmu6PKIw0+UjhMKbH0HttfJPJd4lDsUqHjPZmh
+	S2c5/phXSPHScE4VFKs5Iqr1NkKRa+7HnUO3vHKYEvpQ2CkdQt6GrV8xSIKAvDJs0lbX61r6u6o
+	fiNVsWU+4WZUucpZR/mYACOxh6b9xeBpBqtnWWovnKojXUSI78qaJUOEbb5sxmbYuV9cJi28rKB
+	eiiwMRsxK928RdfNau
+X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
+ 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
+ 13:51:20 -0800 (PST)
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,23 +105,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayWqQQwZUn05HbgQ@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
+References: <20261113210918.356261-1-dianders@chromium.org>
+From: Simon Glass <sjg@chromium.org>
+Date: Fri, 18 Dec 2026 16:51:18 -0500
+X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
+Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
+ sc7180-trogdor and google,lga
+To: dianders@chromium.org
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
+	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
+	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	workflows@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 11:48:56PM +0200, Andy Shevchenko wrote:
-> On Fri, Dec 18, 2026 at 04:10:39PM +0100, Janani Sunil wrote:
+Hi Doug,
 
-...
+On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
 
-> Shouldn't Kconfig be updated immediately when support is added?
+> 1. It uses a checked-in `.fitconfig` configuration file alongside the
+>    `.dts` files to select which DTBs belong in the FIT image and to
+>    associate metadata with each board's configuration in
+>    `scripts/make_fit.py` [1].
 
-Ah, it's already in tree.
+Thanks for reworking this - it is a lot smaller and simpler than v1.
 
--- 
-With Best Regards,
-Andy Shevchenko
+On v1 you said the list would need to be updated in parallel with the
+Makefile but you didn't see a significantly better way to do it, and
+that you wanted the list to limit which DTBs get compiled. Both are
+fair, but the trogdor file shows the cost: it holds nothing but the 47
+section headers already listed in qcom/Makefile, so a new trogdor
+board added to the Makefile is silently left out of the FIT unless
+someone also updates the .fitconfig file. Since you are reworking the
+format for v3 anyway (the dtb-dir section), perhaps a section name
+could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
+what is compiled, since the filter in Makefile.dtbs can take the same
+pattern with % in place of * and match it against all-dtb. A family
+with no per-board metadata then needs only one line, and lga can still
+use one section per board. What do you think?
 
-
+Regards,
+Simon
