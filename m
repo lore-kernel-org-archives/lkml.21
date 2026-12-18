@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615097;
-	b=p0Pp7iXZMTYFv71M/1t+/AA9G8tx2YdA/OvRPH2Jb4Qn0EOIVPKfNfrCEllXV4yFv7ln
-	 tJAtBxRLaoK0gB6/If8Gz+TxLeXDJ7yAd3LTxEyjCR/+MKi8ujVzfMyj99vXrqwC8flFi
-	 UqHNFCej+G6dQnU4wPaWBRAcL40bcwVbIYzTRlgWPHrP8QBiOqRBM/mfejkkXAuvcy5po
-	 A/reJII9+wt1SoxyDqy2UqwPyR6GB5fmqFkWwe50iDjv6IDzcOABoZNPaJ3JUBOoebT/S
-	 nstZsTW7fYOl6d6egpKOGl5Y/8S/CcGb+8X2sk56e4bES02E22iQYRVvQfp0a3Eke2Q==
+	t=1797615187;
+	b=wiOYu6Nfkl7WdFCGxSJqEnaBxbD21TtjMkoaKQww8rruF1YvGMV8vVxfCAYgpEvFMCFp
+	 E5MUa3GMwtH6lYBhu7Ain2nWoEP/LtWFNJ0XoxNJL6g8JBgq5LzlELSFUn7Wc2dY+wppp
+	 pIR1iPoU2r0nkn66ecuey28Pr0qtm8tkcm30Y7niZ2vXiJpEVqPRKLoo+OI5hjuX8b0A8
+	 N0Q3GtqjpTxYyiZGxdEC2uRSJ+L0qbyCcsd/GtAoWNwyeysMi1KzCV5fyBfNWpGORExju
+	 1h9kVVRM7acoc9tNcAskLlBVQcSlA7B6i0uhLjHb3et3hKnbbutOXO28vTy0YuOSiag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615097;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=Y3C4kSM2X3/ySTqUhRag3vQTqPFLTpW16je7j46AyPo=;
-	b=QH7XRQoL7YCis6FgSH3wWd3HBF7+riP8gu7st7aSnJ3mdsy8FuFd4+z2TSedLZsXYchm
-	 Zm6ycogYjRO4Co/ozE9Ga0aDQdO7Uj0/rpKNeA+bOsRpzylsu1qD1CpPvs2rPWBwxLBqe
-	 LIoWi7PtH7+E3ouRn2jAJhIbgJfnLkRaYNuJHCsuob4CVZjFx0VYM9FFnb3984+KxjAzd
-	 XoleCCFW5+28xLiC1F9NGzatc0NKZEZOASBgIYMVOLS2F9796xufTqAeUoOU0BffOM1Fj
-	 wrwxxZbGd+Uh8f/v3P1WPhU3/alHFk4X18k8N2ZA1Ik1oywNddVJ7TlLAVsmWx5iIfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615187;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
+	b=eAEhMl4Rg1HLVu8HszZGCuMsMN4cd0WmbemakIeKnVkE0JY0dQFAKxRBJ0DDk0bHcAbx
+	 7G6tdtX4EFZufO1duRjcY3c3PU/oGjeN87IPFzY601Klw2ZWI24VzGDcNnDpAR9+UU/4r
+	 JdhxCUCv5ujDA/o986Wj9EuPr1aEc8FBSRmzqhWRdm+JrxZ7Y29Apo8/ObD1YFmDmRS6g
+	 C9yWH4ygufyL3N08wu1bLsjWzDPw7cZs0YaSmy2KgFLVXXMYXDJfqhOvc6fwC1XdOVxr+
+	 YaDgANQt99Vo+XVjULNhPl8YBCdUcXGuzhImyXIk3jwBwZIAWL4WG73oL+lo9bG1/UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=ToClmMYn;
-	arc=none smtp.remote-ip=18.194.254.142
-Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16B6606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F16B6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD4B606A32D;
+	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=ToClmMYn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797615081;
-	bh=Y3C4kSM2X3/ySTqUhRag3vQTqPFLTpW16je7j46AyPo=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=ToClmMYnky62biNwvvddsDWIGxqgu0blEt9JXk16Tyk1A0jfZXUcI3znpYoYc3ij4
-	 n8pSknAPrpFH5sVlctxuBHn5J0WJpHAgS3yThhGS/K+w2HynCb812ndlA0w9zNbfu5
-	 KJ8ZcG6HJNqCJU0dTo870n+T2P96Hok0DCeQZ+aM=
-X-QQ-mid: esmtpsz21t1797615076t51266574
-X-QQ-Originating-IP: NF1vGDVqk4UeL+aQTuVKZFY1gCMZg5oded7Mx9a43x4=
-Received: from smtpclient.apple ( [114.94.184.153])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 01:31:14 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10383007860438208499
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSugPrRT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BB51F000DA;
+	Fri, 18 Dec 2026 17:33:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797615187;
+	bh=cCtQVMD4LJ27R6Xz3QTTOpYhLWx7B+uBzCTaEQwV4Lw=;
+	h=Date:From:To:Cc:Subject;
+	b=SSugPrRT1MGZVs7eD43DslCFlC+zazDNhXctXvUFi/HXAVfYUq0Al6NNKarIYMDkY
+	 yoguzT3xkgxF6vsFloqMJQG1StkUhThMcvJ1CM7cnsnAX8QlOrIR5oW3/H5UVM3jol
+	 r6mf8BC3u84lgn1RZxd1jt4l5TP1zrONmL4gFrKurFdX3Y8Tgci4AdOamx26OXbSaZ
+	 BLzdw9RWM2S/mCEDrUG23n8yyPHMBoSyYOPmVQR0gAcb7ZWlQYkDUF/cekEWplnTal
+	 PyoOjCriOtyM4qz7si3yAVWamFhlNEWTyWV0kueGlrp8SULS6hrUv82b4QIogIsRWp
+	 La19Hv1nH1jBw==
+Date: Fri, 18 Dec 2026 09:33:07 -0800
+From: Kees Cook <kees@kernel.org>
+To: Willy Tarreau <w@1wt.eu>
+Cc: Security Officers <security@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] docs: security-bugs: ask for a fix up front for AI-found
+ bugs
+Message-ID: <20261217135322.3660927-1-kees@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,129 +61,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] orangefs: slab-out-of-bounds read in debug_string_to_mask()
-Message-Id: <72E52CB0-6860-424B-9DEE-23BA39235F2B@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 01:31:03 +0800
-Cc: Martin Brandenburg <martin@omnibond.com>,
- devel@lists.orangefs.org,
- linux-kernel@vger.kernel.org
-To: Mike Marshall <hubcap@omnibond.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: MIAHdi1iQo+zKI1MFazFdDZYs4MRDq9fiRlUXBnCJk7yutujAYaVp5nS
-	YLTxCm7LMPlGDUEMrObDDvo0SaYgLQd747AMolmypiBTCLD5oxEKY+S1muQVTwEHdJJDWAQ
-	yHAXbxLSjsW9oRhsegSrprIqwi8cWtLdbNIUdajCKwS3V8eFAugbbke/K0gQaO5CpSbAOg3
-	yJ3HrB6UufdjYrIRDe/LURn6kXWZcp0QCmXrzerHejMI7XfIWXIve+CNz4F/SbRk/AYkZnm
-	hNBjG6KhGzWPuYVT81lJ1+BtUdDjjPadI9qMqZcN0gA/XeZG6/G1ELQWuoSvOi1kar3lbZY
-	V6EfgBFiucnR8R0yQzATV1vb11xVXsx8Q2GAe2OD/e1pqvnWsrvRsNJYGeJDrbNFor64eDz
-	0gtySeHoneNPHy1vH+tUZauIesv8WeI45kXIUtzLKEOWF3QkcHny/AmnUZyBX7JLeRSOmq8
-	3XBz9dMYKGm+uCSBhZ8xROpASIPTzyDuFQe4CjEZfVQSr5rdzwfgRd4uVQ3GsIV9Xo9zfdr
-	h7YdEy8MCgFXsFKsIOSM+FHdpgnAEWYdhF15UpSHeYet21H524eAv333349UCqTvvjJYHgu
-	I3eEdF+sv+uloE7i/II77Si9k4sVxqHnviK7mmRszijCuwfpcnFv9y6g8Zrfi4gGNt2rDBZ
-	xr+7P/KNGtW+Ylv5j41fakdzfxrjZIDbxatH8k4odxj0HvCZ+MxnuQBpAx6WDW38vAQJmOh
-	zl6UA6kRkKgUWhPFLFhk/VFUY3cAEBbIk0JuGhNlo7IxQgl4yYNxvfjGuXPvKRkJK8Vkh/3
-	ZlW74tpmARaN8qpLAJIhZqqYu5ntwe2PD67q4CR2vLL2Um/OH9SlQ16hVxD73P83/YscsTG
-	7cIkQY1qO3a5yb3l19/eW0qMzK88f3ODtkjCLRzhw+84uA91u9OT7sy6MRdvWYJGxO26VB5
-	BHKXY7pEDBkBeZzbKYVWg+d0jDkE5fxFTRtE3yaHuX5dZwFFWKmqktQsDhnqtqs6tCi8c3q
-	bnujQuj7EWS7sirksy9aY9zSQ/IBHMt+X87udOS3PMgK/QvfXI
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Mike and Martin,
+The paragraph on AI-found bugs, which is the first thing an AI reporter
+reads, says to treat the bug as public but doesn't ask for a fix. That
+only comes much later, under "Propose a Fix", which also reads as
+optional ("if a fix is proposed"), while coding-assistants.rst says that
+writing the fix is not optional.
 
-Racing writes to the orangefs client debugfs file against client debug
-string updates via /dev/pvfs2-req ioctl triggers a slab-out-of-bounds
-read (and occasionally a GPF on a concurrent thread) in
-debug_string_to_mask() on next-20261217 (4ec6bc80cce1).
+Ask for a tested fix in that first paragraph, rename the later point to
+"Send a Fix" and say there that a fix is required, and rename its
+section to include "and fix". And "resorted to" is weird; just say
+"used".
 
-In orangefs_debug_write -> debug_string_to_mask(), element_count is
-loaded from the global cdm_element_count and passed to do_c_mask(),
-which dereferences cdm_array[i].keyword at
-fs/orangefs/orangefs-debugfs.c:918. Concurrently, the ioctl path
-(orangefs_debugfs_new_client_string -> orangefs_prepare_cdm_array)
-reallocates cdm_array and updates cdm_element_count without
-synchronizing against debug_string_to_mask(), causing an 8-byte read
-past the end of the newly allocated 24-byte cdm_array.
+The next paragraph still asks everybody who is unsure to report
+privately. Ask that only of those who didn't use AI.
 
-Note that the interleaved GPF line in the log below comes from a
-concurrent racing thread.
+I found the line-wrapping hard to read the diff, so here's a trimmed
+version of "git diff --word-diff":
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+  If you [-resorted to-]{+used+} AI assistance to identify a bug, you
+  must treat it as public{+, and send a tested fix for it+}. While you
+  may have valid reasons to believe it is not{+ public+}, [...]
+  needless embargo. {+A tool able to find a bug is almost always able
+  to fix it (see "Send a Fix" below), and the fix is posted publicly
+  like any other fix (see "Sending a fix").+} This applies [...]
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/orangefs-debug_string_to=
-_mask/repro.c
+  If you {+did not use AI to find the issue and+} are unsure whether
+  [-an issue-]{+it+} qualifies, err on the side of reporting privately:
+  [...] Reporting ordinary {+or AI-discovered+} bugs to the security
+  list, however, [...]
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
+  Responsible use of AI to find {+and fix+} bugs
 
-KASAN report:
+  [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
+  [-propose-]{+write+} a fix and test it before reporting the
+  problem{+: a fix is required, as the procedure in
+  Documentation/process/coding-assistants.rst describes+}. [...] the
+  issue is likely not a security bug{+, but still worth fixing+}.
+  [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
+  [...]
 
-BUG: KASAN: slab-out-of-bounds in debug_string_to_mask =
-(fs/orangefs/orangefs-debugfs.c:918 fs/orangefs/orangefs-debugfs.c:904)
-Read of size 8 at addr ff11000018274d18 by task poc/309
+Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.1.0); the
+changed text adds no warnings.
 
-CPU: 0 UID: 0 PID: 309 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_address_description.constprop.0 (mm/kasan/report.c:378)
-print_report (mm/kasan/report.c:482)
-kasan_report (mm/kasan/report.c:595)
-__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
-debug_string_to_mask (fs/orangefs/orangefs-debugfs.c:918 =
-fs/orangefs/orangefs-debugfs.c:904)
-orangefs_debug_write (fs/orangefs/orangefs-debugfs.c:480)
-full_proxy_write (fs/debugfs/file.c:389 (discriminator 4))
-vfs_write (fs/read_write.c:670)
-Oops: general protection fault, probably for non-canonical address =
-0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-ksys_write (fs/read_write.c:724)
-__x64_sys_write (fs/read_write.c:735 fs/read_write.c:732 =
-fs/read_write.c:732)
-</TASK>
+Reviewed-by: Willy Tarreau <w@1wt.eu>
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+v2:
+- Only ask those who didn't use AI to report privately when unsure (James
+  Bottomley)
+v1: https://lore.kernel.org/all/20261217050604.i.756-kees@kernel.org/
 
-Allocated by task 333:
- __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
- __kmalloc_noprof (include/linux/kasan.h:268 mm/slub.c:5601 =
-mm/slub.c:5626)
- orangefs_prepare_cdm_array.constprop.0 (include/linux/slab.h:988 =
-include/linux/slab.h:1305 fs/orangefs/orangefs-debugfs.c:564)
- orangefs_prepare_debugfs_help_string =
-(fs/orangefs/orangefs-debugfs.c:666)
- orangefs_debugfs_new_client_string (fs/orangefs/orangefs-debugfs.c:989)
- dispatch_ioctl_command (fs/orangefs/devorangefs-req.c:700)
- orangefs_devreq_ioctl (fs/orangefs/devorangefs-req.c:719)
- __x64_sys_ioctl (fs/ioctl.c:52 fs/ioctl.c:604 fs/ioctl.c:590 =
-fs/ioctl.c:590)
+ Documentation/process/security-bugs.rst | 59 +++++++++++++------------
+ 1 file changed, 31 insertions(+), 28 deletions(-)
 
-The buggy address belongs to the object at ff11000018274d00
-which belongs to the cache kmalloc-part-04-32 of size 32
-The buggy address is located 0 bytes to the right of
-allocated 24-byte region [ff11000018274d00, ff11000018274d18)
+diff --git a/Documentation/process/security-bugs.rst b/Documentation/process/security-bugs.rst
+index b37d9ed94f6e7..af1951379b2e5 100644
+--- a/Documentation/process/security-bugs.rst
++++ b/Documentation/process/security-bugs.rst
+@@ -39,25 +39,27 @@ can be easily exploited, representing an imminent threat to many users.  Before
+ reporting, consider whether the issue actually crosses a trust boundary on such
+ a system.
+ 
+-**If you resorted to AI assistance to identify a bug, you must treat it as
+-public**. While you may have valid reasons to believe it is not, the security
+-team's experience shows that bugs discovered this way systematically surface
+-simultaneously across multiple researchers, often on the same day. Others are
+-then likely to be already working on exploiting the same bug, so keeping it
+-private would protect nobody, while handling it publicly lets everyone fix it
+-quickly without wasting time in a needless embargo. This applies even when the
+-bug falls within the threat model: only the fix and its description are made
+-public, and reporters following this procedure will never be blamed for it. In
+-any case, do not publicly share a reproducer, as this could cause unintended
+-harm; just mention that one is available and maintainers might ask for it
+-privately if they need it, or better, send it upfront in a separate message to
+-maintainers only.
+-
+-If you are unsure whether an issue qualifies, err on the side of reporting
+-privately: the security team would rather triage a borderline report than miss
+-a real vulnerability.  Reporting ordinary bugs to the security list, however,
+-does not make them move faster and consumes triage capacity that other reports
+-need.
++**If you used AI assistance to identify a bug, you must treat it as public,
++and send a tested fix for it**. While you may have valid reasons to believe it
++is not public, the security team's experience shows that bugs discovered this
++way systematically surface simultaneously across multiple researchers, often
++on the same day. Others are then likely to be already working on exploiting
++the same bug, so keeping it private would protect nobody, while handling it
++publicly lets everyone fix it quickly without wasting time in a needless
++embargo. A tool able to find a bug is almost always able to fix it (see "Send
++a Fix" below), and the fix is posted publicly like any other fix (see "Sending
++a fix"). This applies even when the bug falls within the threat model: only
++the fix and its description are made public, and reporters following this
++procedure will never be blamed for it. In any case, do not publicly share a
++reproducer, as this could cause unintended harm; just mention that one is
++available and maintainers might ask for it privately if they need it, or
++better, send it upfront in a separate message to maintainers only.
++
++If you did not use AI to find the issue and are unsure whether it qualifies,
++err on the side of reporting privately: the security team would rather triage a
++borderline report than miss a real vulnerability.  Reporting ordinary or
++AI-discovered bugs to the security list, however, does not make them move
++faster and consumes triage capacity that other reports need.
+ 
+ Preparing your report
+ ---------------------
+@@ -122,8 +124,8 @@ In addition, the following information are highly desirable:
+     the issue appear. It is useful to share them, as they can be helpful to
+     keep end users protected during the time it takes them to apply the fix.
+ 
+-Responsible use of AI to find bugs
+-----------------------------------
++Responsible use of AI to find and fix bugs
++------------------------------------------
+ 
+ A significant fraction of bug reports submitted to the security team are
+ actually the result of code reviews assisted by AI tools. While this can be an
+@@ -161,13 +163,14 @@ handle:
+     report will be posted to a public list, the reproducer must only be
+     shared privately with the maintainers.
+ 
+-  * **Propose a Fix**: Many AI tools are actually better at writing code than
+-    evaluating it. Please ask your tool to propose a fix and **test it** before
+-    reporting the problem. If the fix cannot be tested because it relies on
+-    rare hardware or almost extinct network protocols, the issue is likely not
+-    a security bug. In any case, if a fix is proposed, it must adhere to
+-    Documentation/process/submitting-patches.rst and include a 'Fixes:' tag
+-    designating the commit that introduced the bug.
++  * **Send a Fix**: Many AI tools are actually better at writing code than
++    evaluating it. Ask your tool to write a fix and **test it** before
++    reporting the problem: a fix is required, as the procedure in
++    Documentation/process/coding-assistants.rst describes. If the fix cannot be
++    tested because it relies on rare hardware or almost extinct network
++    protocols, the issue is likely not a security bug, but still worth fixing.
++    The fix must adhere to Documentation/process/submitting-patches.rst and
++    include a 'Fixes:' tag designating the commit that introduced the bug.
+ 
+ Failure to consider these points exposes your report to the risk of being
+ ignored.
 
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 =
-index:0xff11000018274700 pfn:0x18274
-
-Memory state around the buggy address:
- ff11000018274c00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ff11000018274c80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ff11000018274d00: 00 00 00 fc fc fc fc fc fc fc fc fc fc fc fc fc
-                            ^
- ff11000018274d80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ff11000018274e00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-
-Note: this was found using automated testing with LLM assistance=20
-and manually verified on next-20261217.
-
-Best regards,
-Kun Hu=
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
