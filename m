@@ -1,113 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588685;
-	b=3qPT632eyaPs5oiQJDqjd9KTRTVgEmAOQ3ztXPYuz4b8IJUhEqTnpKsRG0TcGyFhJpa4
-	 gAIgm2SrIHNCnYWpKVEHpmR8xYMhHEGbLQYlehZrpLYjjcflL2mrniP/bW0lfyIK5U6VF
-	 rc6UqLZNqdLYCIG49dZrGCSh9wHMJQYwuxV9BlDQumAPdxByoVSzeiXp87MT3sFxOBAK2
-	 94c+yx+f6oKnN6lY0Ox7f+Sn6LjeNzCT7jUV9Rx6YIdtFhYPA97hhTuq8i66LJWm9LVza
-	 f7AsHoDqi5cRBVaDnX6wItBDZo2BIQ7dnVf5jAqNtbt+3V8kbcolNUh1wl2lhyxtIPg==
+	t=1797588743;
+	b=bQYKhderyM+dNOKDHyCiGOLbs3CJUhlUkdF/HzDVq6TAn+o0/S+qdjahA9C4CIF8BAYu
+	 QWG3A05XeJ/ymvWybjaeXkWVgw9ddz1D5KKv2VbfxznlsoN1ot/chnJsZUxQYm0eyyVz3
+	 Jhm3WXrSS6Tn0o9W7GJ40SFUQQe4cYYX2zTmS9WuWi4cgsfnrlViJC63YjQ/+jA0yzxd6
+	 2pJ6NFBeJGRDZT/dF3Vt9XYLUb/8rlM10wIMG6hw++T+XtN5M3rflk9FWz+zUhYXTlQp8
+	 cQ9Bs7af1eWvH7zVXbcnSBlI/Ikhw0vz9Geof4JqlW1CZUzBk7GJPS/wftCA0phf1uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588685;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
-	b=C1ZQAcW/AY/6YU5JVcaOvs07ACHp1W6t7Gf4iRL2y/CTIQHyABLVZzqWnCrMaHgZPiX+
-	 0ABUg1/VXIxM6+EdSLbmR8mjjiNT88DWeWePqsj0DUqwhK1nW8bX1pzmES/cNr0x/Gnlk
-	 7Bhtl44jQ6FaQdRuuTqRfjIEHXwiTHJgI4w2vD4RHIYQwASks2/HvT3qKZMBjIkof7BWU
-	 bl65wjuWVjo+IZV/cJe74gvpJ1w3EH09Xw1ZFPnFCq4bWkkH+koNCdmDf8fYnfiDlQ1Ds
-	 8tgEtW4gfIBZGoB6ODSaBMtsvJcGOhQN0wAk8zRlMxLPN08FzzyuHFRF32f976vHyCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+	b=vYIZIGUOQ73nUl+o4yndBbJRrle57H2Lxu+bkMIxskDOCKeeBhZq5fRJh9feEGiHdd7R
+	 iVa+8rnGvH4M0xsx2cORoMCHOkvV1W4dhV3BjucwUcRUKXSA95QSJ6LaUEzY4eO2KUlVC
+	 f+L89HFdqdBBgA7vkxm8tx1DlKzVxntE96oGrEM3YYOkgyuTJyX8G6Vs9QuEBAJ2C9YTx
+	 Tzr5l9rVUxGB+YR5iiCL9fQz5g5aFoXRFw0SqrjyFRRaZ9xdgGREmtnldfUO4tmbLPjL9
+	 nSJCFAPr8Wjk5z35wznMx0Tpm05/GUXVgNI/2iZjItlBP1tnB6dQhkAm/r7EyIZsQlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QS8akVLD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h06astQS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+5RuLNn;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F9C60A261D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F9C60A261D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195AB606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195AB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QS8akVLD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h06astQS
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q7t03189185
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=1N2FC6tUAREK4xYcrBwS6l
-	kdeJ22Z00cuc7TThNdA9Y=; b=QS8akVLDxTsMOzP4wQlRfEasrZ6lh+hwMYQwim
-	JVK1zelFf5dEshGisV+pLLE2yVneICy2JjulHJ8wLc/clHA1AfD6L7ztsxST5Xx5
-	Q5CehSPzJKbdSIve7vCNc/RaW9wl/qwDOOovZx3A5b5JVIXdiLL/25cfeBhPBvUd
-	T39Le1NKuDd2CloNyFQUVGTux1m16X0TojfyGOOeci0lozLNPs2lkh+05NgALCQS
-	nOq9M/j57B3b7LkJVpCdtCkH01k22eriKfK879xPPIjzgnBaiUADVstiNUcuQgZm
-	3npk0SF4tptyNu9LA2ceX7ARMqAEIkFa2ico/X6rexgAP+4w==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm313ppb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:11:19 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94960131b4eso382128385a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:11:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q+5RuLNn
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f2288ffb7cso26499b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:12:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797588679; x=1798193479; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
-        b=h06astQSytU3JIcywJoSoGuqZ6RFsMHKPWNq/PUkkJUp8vRJMOfA5nWZo+fO97xPlq
-         Wk59SZRy4rCeaRpcmO5smeW+82ejv+bCSObBu8z1VaeNSNhONwKWv4c/WXdBWQH12t2O
-         0KzcczLo4pegG8cZwNdr1GYFA/hufiTu40CN7CMVuQFyLwYjviHt5Ql4GEUvIYcP13D3
-         LhptBlW4l/tRgLcbbf8mMeaVFEXZ0kNdRAumtXAZuETdIp9dYaGtjLY4godPDLzZAxbm
-         1+90QrMxjOGoz6PVYsOwDp0THMJtbXPs6Y92l8I6QUTF9rScU0fPFVLLmBTvO4XUKbXi
-         9YSA==
+        d=gmail.com; s=20260707; t=1797588742; x=1798193542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+        b=q+5RuLNnw1IlxAuR+ZGWMJmlVv1x703gZ6HQgvS2oKs5TmSqZhRNqSzvxGW0M8iD+Y
+         JcT/CRhVFoE0LYH0L+m6lBYIHqHVYmsJzgVLehIRBfs9H4QtzhAEjyVOvyixRHd5rTkS
+         EY4xoSjBBmwAujy3NVhJ7mgXxkyd2yMt7iNVcImy5zudDUZ6F99iERQ3um5x21n5i9j2
+         2mFxMP1IUIy3HQvRL8wlZ3X4gvzt7B7PjN3RT8moHl01AzIC9RRZ+LdLCaMmNvUxgNyG
+         jZj6UrmFSM3OlEDSJEkrml0Sd8BaDPIPaxXGaXd33YZ0UB+MR54H+CWOdzTeVmpSJDXG
+         cNhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588679; x=1798193479;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=1N2FC6tUAREK4xYcrBwS6lkdeJ22Z00cuc7TThNdA9Y=;
-        b=KIS9YTmwuhq4Q2RtlQc0pJLT+fjSJ37h1JdrcZnssXelzc+GHQWjTG8Ne0zToBaE58
-         c3pdpzo+UVK0BdtJ7kH4BU6uCzLpGXY8V7HRGv1u/ScH+rqoALFInTeAtbxXGG+dQwO4
-         Ojj6mobt+jiSPTB6KIKm0fWjUUAVZ9BwvuuBaYpC5v+cPBHEyP0o+5DNJpP1/X6/pg9D
-         oH9GXDGFUsak3+v+j5WcpgPZq9i9ydgzl9ltBnpGNEAF8c6MVCvLryn3CZLFcUE8K8tm
-         ypr5VFfYXkwVzkDAzRAvsT7abUjMBOLg+P040FeDwEOAzoWZy1unu54RWV2BPJoUJfUW
-         jpPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGc1PKUoySOmIrNzPj1RkD7t+ICtc6P2ewjLadNOIZvynDYlj2j2kBgw4dI3+VUgiWTw7xsAcca1awt56s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHONxGxaPO010/5Zsxc+7VVocsN3AzODszlKmiDpq8pWYDf3GO5
-	/X6tq+W5PGq8fE9Q+Yraq6Gpt4d5YFePxR6QYlgqtaAzC+rcE8xz7MrOcSIiGfP7k6LWVsByrTF
-	yKlcHN4YVaDI2GA8xJiZILVgRZNHkE7e5QlzRJ4KpwWpHWcKYsbJswFQ0sXb8dycfHy0dvwxh50
-	A=
-X-Gm-Gg: AZFdTZcXyaxW2YrhJ1H6q4pm27J8o0eXbas0QDZL8PwZ/bMOpnXXBi5uanWweflJX+C
-	NsrUb185pjf7HfaoFPFaPE8QHs1rosPCErFSVWbnx9moF9GqsSqIE+TSTzYiAYhABhKG9N71nB9
-	1mPRtTMVwdSe1uXxEOfdKYETR38qZwy8rwqh6wJU6LL+A7unPlkjG4deOsyxuBtwbWy4JcbGPQP
-	zQUgGCUOu05kPO0CkS7SNTQa5CYSDr43ZqCxu/jhkmz+vvKbp0/vDC2oTd/CTkPHVYkSC2q1JPl
-	1YfPAqDeOr9haoL8VW8WBNE7NkoTzsNC2Xo9aTIBwCuSDICuR7ZKXcSiJ6yhxhFIgdYNmllIckJ
-	LKKuahcV7zuQeqyJHiA2NQ92XygzYIwI6d914PWthd6Cn+2NLJ44qlIx/ca5cRd90H/wCk3JG4h
-	nThaFi0udLwgA7gQ8I3p7FfVfITwODI9NH5slMhdxwtZ4hhwfyO5SykuWSDHMRejdZiri183nmp
-	Q==
-X-Received: by 2002:a05:620a:29cf:b0:949:7069:3fa6 with SMTP id af79cd13be357-94f1384b239mr922430385a.75.1797588678467;
-        Fri, 18 Dec 2026 02:11:18 -0800 (PST)
-X-Received: by 2002:a05:620a:29cf:b0:949:7069:3fa6 with SMTP id af79cd13be357-94f1384b239mr922427285a.75.1797588677979;
-        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb7a0f44a1sm13191216f8f.16.2026.12.18.02.11.16
+        d=1e100.net; s=20260707; t=1797588742; x=1798193542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b7xRH+VHrV50vNT/jm15qYeUh0mr+qb8pTQir1XUn0E=;
+        b=vMfrJ9e573/8oo2+nyf0rpNK2ivBE1aXIpFDxoCp2rB234OHCknVDcT6B8IaRClqBU
+         Iw4SXBjJfNZavoiOqYM86X/mAHAbz3rod5PnQAPBO7Hzpuh9wUlBlnflU87+T4cEBuqd
+         u+H/FmTC6vKyowQwUTdHyzyb2bSJGr6L1mc4u/6In6RT2/Ne7OGMaZ60WBJNmuQeKOaf
+         NwhuSs3FbejH/lfD8q/snDdic1i3DiBbQ+VgACpQz8e7KquUTJ7BflKXCbZqWyAqyKTA
+         NXKyJH7nxV9SBOXM7Qo+/u7Io/mOfs9Q531l7pgukIxRRB0L/fw19YUIEVh78Ft5wjwr
+         12TA==
+X-Forwarded-Encrypted: i=1; AL+hErErKRrwmztlVQAMI0CVPUXJSL1lo5qtDEHTvj1x0QYjo/wkgVCQpl2CagV2rMUZrq7cjNJWKt8C5fEJtyE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa5few7SSqc5DkLYWfjD0x1oAkcRG3wJwyA/IEno5zszhgeOS7
+	MeMPWSoDvaf8+e0c3c/m2AWRgNYEx4au1SYoPueCKsl4QH4hOhVZe/Zg
+X-Gm-Gg: AZFdTZdhG0Ral2H22+/CURFUALjgn7mQVr1TkQdoZkixNVLyBmTBgqFyidQ4UdverbP
+	861ZUpEOx1qLtHcYbjd6nMJQ/geIv7OfajhspOnmUK+ku7yzQXA/cwyVDU13fhyj3hgRpUYB3Sf
+	cVR2OvDK7z4p+Y4Dth+hQQQSAAAwx2Ep6fAQ9sfXG8A5UQn6nLKUtA4ApnKSgubuAba3W+W4kTx
+	KgqWbCJp57zPTFeWny8ls41RSvxulwERbaCnUiyENyVPH3dTP8KaYdnbP6aAlfK0u1ZdmkeFpEB
+	Ca3O0HxVlnFLcblmf+Hl/eULj/k1c0VZKam+7CZy/wFf1E+p1M8J2WXOqfsd1BNJ8mezTQnD6E8
+	ZcjCW4kOC+/JQNGAhBdNcrkk6LZ/9LnL6E8/TVGMxqv1ZbhSFrcL4/dDs+ckfEPzFXDRZjV8oqv
+	njSJzbo/e1fFjGSu9IIPteVDPqNDNMR5SbVN00wAi4oxuBvKv5ITHn+I67TuUu+yk1JZWzs0+yX
+	0+YpRE1TL6v2vnkcJrbIsM/L4HiwrYd/7hNbY2uvaChVcg2I1tSnwTaUwQoOkt6YQkTxOl59CkG
+	dBZzvw2VSwuIAZJSyFK4olunxiFuREzYwTb5uGj3Lz5IyK6WDQ1P8PbWca3XpMHlGo3lHMTqRTl
+	pAJTleubUOB8rQ6/ppHqrl5dcPnmU5hFpaiZF
+X-Received: by 2002:a17:90b:4a50:b0:3b3:cb03:8740 with SMTP id 98e67ed59e1d1-3b96ffe48e7mr5927731a91.5.1797588742298;
+        Fri, 18 Dec 2026 02:12:22 -0800 (PST)
+Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.12.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:11:17 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:11:12 +0100
-Subject: [PATCH v2] gpio: shared-proxy: make the module built-in if
- building the onboard USB hub
+        Fri, 18 Dec 2026 02:12:21 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>
+Cc: Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	David Sterba <dsterba@suse.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	linux-fsdevel@vger.kernel.org,
+	exfat@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-nilfs@vger.kernel.org,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/11] fs: report the direct I/O alignment of simple block based file systems
+Date: Fri, 18 Dec 2026 18:11:51 +0800
+Message-ID: <20261218101202.241119-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,116 +115,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAL8GJWsC/5WNQQ6CMBBFr0K6dgjTohBX3sOwKLSFRu1gRwiEc
- HcrN3Dzk/cX722CbfSWxTXbRLSzZ08hgTxloht06C14k1jIQl5QIkI/egIedLQGxkjLCo+OgvM
- 9TNwChZZ0NFAodcbayboqjUiuMVrnl6NzbxIPnj8U1yM74+/9tzAjICipFbqqLI1xN2LO35N+d
- vR65WlEs+/7F3aXkojhAAAA
-X-Change-ID: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Chen-Yu Tsai <wenst@chromium.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>,
-        Arnd Bergmann <arnd@arndb.de>, Will Deacon <will@kernel.org>,
-        Thorsten Leemhuis <regressions@leemhuis.info>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        linux-gpio@vger.kernel.org, stable@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1938;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=2uZOujc2csyAfKnrAmxQNDnLMqoNaKg4SGcjRD9kuuY=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJQbE1dFwM1Y6+mOm8UjiFo1FUHGS+6eubBrFt
- cdK8FqUl9WJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayUGxAAKCRAFnS7L/zaE
- w/6oEACA8TFbEajDTZHleHffSgGVB0+pHT2F6pJQ1wELKjGbe+IVmQp29I8umNGGx6ncme3QEsz
- WB0h03ZnpiiqXUl6/RU55E7vLFRvX9Q5zJdAS97/NGhJqFqGxjoBbbzarNtzaSbvbogCovBztZG
- idVM1AARwRytu5tk5YMZCEIwpmd5WiRmB6ZG1wrNkUuWZK8se9sHNYdcjAb9LNJEdW67QEsrmgG
- ToAhM3svJ+av7WqclXLs+rTz/qRwNwiPOmPA3bglbR7Th3xYC5ZnNkELOua4tTRpZ6S+5HyeY6M
- 0P19/rareUehyRap0QkqHaT2WkLKAYSc/QMQET2TlDp3YUG+d8WXpz4Q857BZjeF3d8wTp9fBCH
- 9I6TPsXdkmeUKfuVQa3ejMPR4gHhUgiqXuWcK0jPM4CZ6InJJEl95cXbtGCOaCyNrgiMBNCFVth
- gMDxaehrLaGq8CA6v00NlPld3ZFYy5+1j1a7x9M3lqaJEEJj6Um+XM6YTGsmFgLjpjgNF78tZR8
- /eeROkO98DqaGyotlWLMVlYxySh/D6mzemZrNLwwDKaE7IlyGpcHvAvyr4rhPmvBtH+i67T498X
- JNS2ogqLzVdpwg2DlyxIruDc/Hjh3UvEeRM5YnqTwV7+k5vD5vSWFVY4xvI5ocImKzOwE9Gwzq6
- QmrsPqPAd2rGTMQ==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXygP3A4iT7sb7
- tno7MdtNhqC9PLh+X96w3tCd3XrZ/Zn/bZn25UmT935Vnl2qUSvfk4YwC8sqlok0Q93cA7snBzg
- 3lKwBAnjtAqFMDwd1AXiGK2o/307dZE=
-X-Proofpoint-GUID: TksGRbousB4Qgsua2Sod4__xzMMoMyoa
-X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b2506c7 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=cm27Pg_UAAAA:8
- a=bSWYRtQkPsN6Q-GNILYA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX/XEtcyGb2jJe
- nIOBSYjYBzKzomsl++ehrCJ/y97sMLT9SCo6jxhWPxhQDPrV4pLTSRFSep8pDiN7Lh8aMoklK6r
- SEka1hjuA8fGumxE4Bi5rf/kddaKsp3s+R44AfEa30ZBoDMG/87qhwfME/cT5QuJiSVKIl3dBZ5
- vQuLu1Ph1M3zZudp8NLcj25p/qFF3uVtjbRI9ubPbDJTCIxsLNxRACvjrkhcYrCEv0m44WRjcg9
- pkta/RNeds0c00Vttwa9YT7+1dgIxhDksHz+tgJId52ldiXtfHxPH4lv+xSPj2GYt6OXodHl85W
- 6SB9vlkncdFHHh4ijzMYcwfgEAKicUM+GM5ajNyAvNub/FVIn23cv9MOEw0xPxcbHIaGhYHb4Ib
- NHbPVlFXltqPsGdV1wrirCUDaKS+fcObxRCnfRQSeEqKUxd7MWc1wY2IBAiNsElkTxsE3SXbDsY
- HLo00gOdygA4QTJpS0Q==
-X-Proofpoint-ORIG-GUID: TksGRbousB4Qgsua2Sod4__xzMMoMyoa
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
- clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180040
+Content-Transfer-Encoding: 8bit
 
-If the onboard hub platform device driver needs to request a shared GPIO
-manaded by gpio-shared-proxy as its reset pin and the shared-proxy
-driver is a loadable module, the hub driver will enter an endless
-deferred probe loop.
+Only a few file systems report STATX_DIOALIGN. Kernel users that do
+direct I/O to a file need it: loop and zloop fall back to the limits of
+sb->s_bdev when a file system doesn't report it, and the NVMe target
+needs it to use direct I/O only for commands that meet it [1].
+Christoph asked for a generic STATX_DIOALIGN, wired up to the simple
+block based file systems, instead of another copy of that fallback [2].
 
-Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
+Patch 1 adds generic_fill_statx_dioalign(). It reports the limits of
+sb->s_bdev: the logical block size for file offsets, and for memory the
+DMA alignment of the device, as iomap_dio_rw() checks. Files with
+->direct_IO go through __blockdev_direct_IO(), which checks memory
+against the logical block size, so they get that for memory too.
 
-Cc: stable@vger.kernel.org
-Fixes: e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy driver")
-Suggested-by: Arnd Bergmann <arnd@arndb.de>
-Reported-by: Chen-Yu Tsai <wenst@chromium.org>
-Closes: https://lore.kernel.org/all/CAGXv+5GFRCvWf7ahXyGcQHhth2yyOfGuknV1MM5-L2HjEQ4-Ew@mail.gmail.com/
-Tested-by: Chen-Yu Tsai <wenst@chromium.org>
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
----
-FWIW this could work as the alternative to reverting "arm64: enable
-HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
-sailed...
----
-Changes in v2:
-- Don't leave 'm' as a valid option if USB_ONBOARD_HUB is built-in
-- Link to v1: https://patch.msgid.link/20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com
----
- drivers/gpio/Kconfig | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Patches 2-11 use it in ten block based file systems that do direct I/O
+and don't report STATX_DIOALIGN yet: affs, exfat, ext2, fat, hfs,
+hfsplus, jfs, nilfs2 and udf. ntfs3 reports its own alignment instead,
+which can be larger than the logical block size. affs, hfs, jfs, nilfs2
+and udf get a ->getattr for regular files.
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 221f48e6c27681e7c750fd8dd60f0b72240feac1..2c046e873e6e51d63a948e5f202459cd50e4ab3f 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -2223,7 +2223,8 @@ config GPIO_SIM
- 	  driver.
- 
- config GPIO_SHARED_PROXY
--	tristate "Proxy driver for non-exclusive GPIOs"
-+	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
-+	default y if USB_ONBOARD_DEV=y
- 	default m
- 	depends on GPIO_SHARED || COMPILE_TEST
- 	select AUXILIARY_BUS
+loop and zloop keep their fallback for now: btrfs, gfs2, ocfs2 and
+zonefs have rules of their own and don't report STATX_DIOALIGN either.
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261211-gpio-shared-proxy-kconfig-usb-onboard-033518f2874d
+Tested on arm64 in a virtme-ng guest with KASAN and lockdep, on Linus'
+master 93204efc930b with and without the series. Each file system on
+two memory backed null_blk devices with a dma_alignment of 1, one with
+512-byte and one with 4096-byte logical blocks; hfs doesn't mount on
+the second. On a 1 MiB file: statx, then an O_DIRECT write and read of
+8 KiB, each compared with a buffered read, with
 
-Best regards,
+  A: buffer and file offset aligned to what the series reports
+  B: buffer aligned to half of dio_mem_align
+  C: file offset aligned to half of dio_offset_align
+
+Without the series no file reports STATX_DIOALIGN. With it, all 17
+report what they should:
+
+  exfat, ext2, nilfs2: 2 for memory, the logical block size for offsets
+  fat, hfs, hfsplus, jfs, ntfs3, udf: the logical block size for both
+
+Directories don't report it. A works, apart from one read below. B and
+C fail with EINVAL, except where the file system turns direct I/O into
+buffered I/O: all of B and C on ntfs3, their writes on ext2, and every
+write on nilfs2. With the page cache dropped before each I/O, fincore
+after it shows no page of the file cached for A, except the nilfs2
+writes, and cached pages for what ntfs3 and nilfs2 turned into buffered
+I/O. Each O_DIRECT result is the same with and without the series, and
+dmesg has no warnings.
+
+The read in A on nilfs2 on the 4096-byte device returns zeros in the
+last 2 bytes of each 4 KiB, with and without the series. That comes
+from null_blk: with 4096-byte blocks it marks only the first sector of
+each block it writes, and returns zeros for a read that starts at
+another sector. The same read straight from the device does the same.
+I'll look into null_blk separately.
+
+affs is only built: Ubuntu has no mkfs for it, so the OFS check in
+patch 2 is not tested.
+
+W=1 builds of the changed objects have no warnings with gcc 15.2 for
+arm64 and clang 21.1 for x86_64. The series also applies to
+next-20261217, where the arm64 W=1 build has no warnings either.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) wrote these
+patches and this cover letter, and ran the tests above, after I asked
+it to do what Christoph asked for in [2]. I reviewed them.
+
+[1] https://lore.kernel.org/r/20261217143505.401025-1-zwwe1f@gmail.com
+[2] https://lore.kernel.org/r/20261218075851.GA12127@lst.de
+
+Chung-Wei Lan (11):
+  fs: add generic_fill_statx_dioalign()
+  affs: report the direct I/O alignment
+  exfat: report the direct I/O alignment
+  ext2: report the direct I/O alignment
+  fat: report the direct I/O alignment
+  hfs: report the direct I/O alignment
+  hfsplus: report the direct I/O alignment
+  jfs: report the direct I/O alignment
+  nilfs2: report the direct I/O alignment
+  ntfs3: report the direct I/O alignment
+  udf: report the direct I/O alignment
+
+ fs/affs/file.c     | 14 ++++++++++++++
+ fs/exfat/file.c    |  1 +
+ fs/ext2/inode.c    |  1 +
+ fs/fat/file.c      |  1 +
+ fs/hfs/inode.c     | 12 ++++++++++++
+ fs/hfsplus/inode.c |  1 +
+ fs/jfs/file.c      | 12 ++++++++++++
+ fs/nilfs2/file.c   | 12 ++++++++++++
+ fs/ntfs3/file.c    | 17 +++++++++++++++++
+ fs/stat.c          | 30 ++++++++++++++++++++++++++++++
+ fs/udf/file.c      | 12 ++++++++++++
+ include/linux/fs.h |  2 ++
+ 12 files changed, 115 insertions(+)
+
+
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.53.0
 
