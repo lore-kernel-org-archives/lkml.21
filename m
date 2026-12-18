@@ -1,99 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601456;
-	b=u+j9wmLAWv0+juQWvv8cua5llIJTNBdmpG59gtQe2c5byBOkSiwtH6TIl+GXja+ZaubA
-	 jZ8Xfu/WjSH7faBVTxNf8swwr0W+JaXa3VZt+RKOY9l1JiaBih0oDKcoEPh3ZdCs18FGu
-	 5vc0JjLsfdI/+jQ/UN3+tWHSvKbxkSki+AKxK7qQAgDr3DXhDtJiX5vxnwRe5lpYCzfYh
-	 dgLNfUbVThJCyIcF3Ploc/mMXt2IfpTnv9JlevlXAGoGlrpn8L3UxsCk5xOELKqnRJ/VL
-	 8eerhjen4rAEk3laxlSDV4Yu9WsGI89JoHC7FXKx6uQBKawsmFfmidKoCac6wrvFB8Q==
+	t=1797601470;
+	b=CrWkXvQcq4p1jhYX/bGFmmW+Usrqbicx9Ak+bRK1B5mWd+rtHF96p5FRhjznQLeaS707
+	 tooriYA8iKXre5lKO4+qL0RWR5xsEoASEbrOgQT4uuT+Qh1/pW2t31gzRcDQazLqHOQco
+	 8bx9NHW7Ysy9+U8wuRsPTsdFZL70yZCOfwe+tt2JvKcuTBqV7xJslhtO49PqpgWtvfxwx
+	 wcsZAgYrjwx66KGyVp2nH2uXNp75YeT75vrHE0/nebK3RVKr/5e0KHO5gESFko+aflGj/
+	 xEGB3Cy2JZXvNx2j+6Yf2WTBJU56YmuCl+nCmU/URD0j67Y98Do/k1wpo4ysmgRCBuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601456;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SnYFXhYko4MaT+zbqLJMq3ZTm3XTI9zC7FKROh+Z7AQ=;
-	b=QIRBu2snT0aN0rADLJ6BS4ii9CjeIXUYXQ5UWTVeXVP5QPGoe0LtNldtgh6EI7IO/gwb
-	 TJZdfTtjgKt78gnS7qkZXXs4+JqLTxdV3dJLklFCZpLXMkZ31DS4W+BaTtEkNZeO49x56
-	 0lLsZXTKrLLbEmkhx1deR/Eh76uz0U52bI/Bf3Te6os8pIgEIq8NAK96T9srrFrOWOg8B
-	 GuTvuzRYrUYvGR/fY4OOkY0jbQUhXfibylUsY4s91K6GLt5gFLSAnQsG2J8U20DO0iuvb
-	 P0zuzmypapqw/TzarbVXbynG/hDhXGGd0TwCw5b3rnUQ6JVjV82HwzB4o7V/T2+pkVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601470;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=P9pRiLZ71klzxSVuSt/+QaUY+NO0CCGumHSF10Cm3C0=;
+	b=mNi+CezG6UYTJbe27WcJTjqwJ2PhmwPsB1h+pn4P0fEMpit367P+PouxWghgDbpqDGQu
+	 k7dKfmiBWOki3Oxoz8C6e4LPvVcJPUOD3634MnV2Q6W5gedbhv+/NTTeex7M8UNwq+Znv
+	 /oU0DXtNfNAsda6zMnJeKMmwVqPoqJom+qvkeGafTSlIzrOdnMApRpK2rINwV2kKONAFL
+	 HKorNSeklIuPBRfs/Lwjgh3oxy47Ri/L1I17ueuyHq0s1N/ZfEU5hsLRMQrScqHbwnF3r
+	 BzRQsScG0ki+4aZfxav84j6tTak5t7FLu2cQMx6WIDIp6WvFjI27KisOvmoq36OZ4Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6oPoWZm;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FHYZ2C80;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="p/ReIJR+";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE143606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE143606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE232606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE232606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6oPoWZm
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so361613a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:44:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601455; x=1798206255; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SnYFXhYko4MaT+zbqLJMq3ZTm3XTI9zC7FKROh+Z7AQ=;
-        b=z6oPoWZmuEJQr8vvthhs3ib2aystbbg4XzLTtlctRaqv7n1bPjxoDx22BZioGQ5yZO
-         P9fHeNZPGUjhR/HWYzcD0BFn+VGU/eQRZK0IYfPehPLnTzCAVKJkPNNqPhUdyop3Xk79
-         fqbRRPewnU8JTkZmARGnXirhtIlr6E8bYaHHuxq+s4+GLprFHEFwSjBVYLpBCTxbt1QH
-         oti+FwSNmr7WEhF4pf9m+Yf1msb3ImxVCoig0Ps3BgurxeUK4FiHFpt7/FEkuP96olhO
-         2uU+JQM5/2JJItDrz2IZnz6/H8hpCTLo5w/4eOfnUtY7p9erY51h6uSeUOrudFONTz5R
-         s4vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601455; x=1798206255;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SnYFXhYko4MaT+zbqLJMq3ZTm3XTI9zC7FKROh+Z7AQ=;
-        b=VL8MHSSxnrQ0pXax/AA+EFHLx9/POGHXglvX+bkgLDqwOt6G4wxmOQbnPWRDy7PZUO
-         TZR5xl9n0jPAW7cpyVlTaSA595OkkQ5gWeutwM3ZHDZ1FcKyl71bm8CEROcjRYgto/o4
-         +JN7OSu6E74zihZ72oM7NN+V7BqR+PjdD0s3AM7pguo8VJns5MpEouTcGmgLslXUFmdC
-         TOQOthNQNU8IrP8R4I27okN6oUX2e0Iv7uUskRu7/M7uUM2XD6ZaP1FEAj0UmT2nhMAe
-         zhYrxC06vt9sAPl9b4GJO0Nv14ZkGLzRCKUHEhPfulG66R6YuWVdx18supCyLNgjFu+7
-         XQXg==
-X-Forwarded-Encrypted: i=1; AL+hErGlQ3YU1UJ/DH0tGAukvrtuWxos/ehbtgva79dsBaxsJDrXOn7vAoQZYVID2KzVfQZS0wzmg8bJq5xk/98=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNydNBHFutn2tIZf/95o59RP4r8TtJbdangYOWqBsykCHeHGGT
-	wXSxodL4SV8juQeO9QWQh/Cfg3uCISYrNuoYn9Qha9t1v2QIsvne86Xc
-X-Gm-Gg: AZFdTZcdDJ0OBBhcMMCc7ijPQ9iVyFyLiZiE4ZBTWz6f++vhq1ArAyIti0UR5ez5iMM
-	k8HdRzloGJIVGZku5eCz/h0I9vbP3CZ0blMQ4xcpeXf6JJTjkohyKQw6tCjSZvjcNzKKYK+fIyw
-	s8AnjCpv4biImdIU18sh1nz7M6YZQwtsFRqy/lPISNFTiSincnyrc9VxTE04uc8M0UmLJIfzu7k
-	D0l5PVC3PplZyvSRxkY8br2IuNq1jx+xNdJ7A5wc8Ey+dbH0Z8ohaeHILkT6PjwhrAaLzpKwVEs
-	HFiHeKpSD7jtJLf77b10DwLRYhESM3dtR1KjfaN5T+HzWQGb7okX3MFcRGZjpGfLF7TbDFuMuHH
-	KEC9ZrHB6JD0aywwwz4a8hjl5nlCu8+b7b1/MXGnax61byM0gyJc3DTD1QQTEVidFxdBMH57fh9
-	beLohGabhbgXbEAft6EpJ7Gb475y8kKg8Sy6LgB1CHPCN3LVa1AnSPyyOkuZYbFgjOt2AiLHBfI
-	1x6aK8h50GQZ0HC4XqeqgUZsGQq3CU0kBLjpvV9aXIQDTZveQ5ajhug8FxfBREiOhtme5gOIDtS
-	I9AUh4wBC0b29cBYKzlk+O5bd/DJ7dkB0B8BfjubwE5FLfQshbWp0bBxIepNGUGqi04FRjeb/zs
-	=
-X-Received: by 2002:a17:90b:4f87:b0:3ac:3cdc:49c3 with SMTP id 98e67ed59e1d1-3b95e58d9c9mr4965083a91.21.1797601454655;
-        Fri, 18 Dec 2026 05:44:14 -0800 (PST)
-Received: from localhost.localdomain ([2406:da1e:b54:9800:fc97:524d:6edf:6a7c])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d89dsm9595931a12.4.2026.12.18.05.44.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:44:14 -0800 (PST)
-Date: Fri, 18 Dec 2026 21:44:03 +0800
-From: Jianhua Lu <lujianhua000@gmail.com>
-To: zeshimengxin71453@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Subject: Re: [PATCH v2] drm/panel: nt36523: round up Xiaomi Mi Pad 5 Pro 120
- Hz pixel clock
-Message-ID: <ayU4o1bXlH56SOM-@localhost.localdomain>
-References: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=FHYZ2C80;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=p/ReIJR+
+Date: Fri, 18 Dec 2026 14:44:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797601467;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P9pRiLZ71klzxSVuSt/+QaUY+NO0CCGumHSF10Cm3C0=;
+	b=FHYZ2C80x+yHU0XjOJyeuAQb9HhsXWy2RKAAK0meWaE1F82TzQi5c5HQF5HnJOs1ACfv6w
+	oy8eh6WsLcCqUCsOCBZTfBDqjhNroaltsb87OB5yRZz1CZ92qSe0cY29OEbo9mRZX6o26V
+	XKxOmiplOljg2rrUwB5kY65827/tWqEEmp97lPE7UQDf1SHUMYDUDqJxa/1g9wRKiBEtQ1
+	UYnbKdrtBIEPKxHGmh2pcI+KFSIf2m0D4v5KsVTx/+7uR6WWrX4z+fu6YOuEMG+zYEp8xh
+	nI/BFF/bdrmT7R61vZqnjh0r4qghfyP0iGTS6FC83W+fs7ZXbW6xmJBuDLtczA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797601467;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P9pRiLZ71klzxSVuSt/+QaUY+NO0CCGumHSF10Cm3C0=;
+	b=p/ReIJR+9CWqO4vUF5tpgwQIRmVx32muaqv8TrV4+HdT+n3k7hIc7x340Q8tO0KYDTb0Yc
+	7Bs8/rYv36EDWUBA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Alexander Potapenko <glider@google.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>, Marco Elver <elver@google.com>,
+	Bradley Morgan <brads@mainlining.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	linux-rt-devel@lists.linux.dev, kasan-dev@googlegroups.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 5/6] sched/core: Pause KCOV in try_to_wake_up()
+Message-ID: <20261218134425.YxiU2oua@linutronix.de>
+References: <20261107131710.89264-1-kmehltretter@gmail.com>
+ <20261107131710.89264-6-kmehltretter@gmail.com>
+ <CAG_fn=XViAi0zWayELdXeYCSCMZmGC3KwPUsPxArxN5QZ0bP-g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,12 +90,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-nt36523-elish-clock-v2-1-76fba4ca4a74@gmail.com>
+In-Reply-To: <CAG_fn=XViAi0zWayELdXeYCSCMZmGC3KwPUsPxArxN5QZ0bP-g@mail.gmail.com>
 
-On Fri, Dec 18, 2026 at 06:21:20PM +0800, Jialin Yang via B4 Relay wrote:
-> From: Jialin Yang <zeshimengxin71453@gmail.com>
+On 2026-12-18 14:40:00 [+0100], Alexander Potapenko wrote:
+> > During task-context wakeups such as a pipe write waking a reader, these
+> > helpers record coverage that depends on the target task and runqueue
+> > state into the waking task. Before commit feb5c9a2447a ("softirq:
+> > Preserve interrupt context on return from interrupt"), the IRQ-exit
+> > ktimersd wakeup under PREEMPT_RT also ran in task context and failed
 > 
+> Nit: I couldn't find references to ktimersd in the code, was it renamed?
 
-Reviewed-by: Jianhua Lu <lujianhua000@gmail.com>
+kernel/softirq.c:       .thread_comm            = "ktimers/%u",
+
+Sebastian
