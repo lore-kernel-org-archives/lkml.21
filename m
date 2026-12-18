@@ -1,77 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594661;
-	b=lBmkh7QuhobW/YkNtoDdGuxj/VqHsYbOy/m68ehzCsatbG/x3LYnxKe0SekPrrnch824
-	 3FCVUpHKSLEIMATtrm7lWAAFAq6IhIPKmmMKE1Id1dvDRxBX4fhGhD146vYd9Guw0y2ST
-	 JFWtOOwtONz0bohdP2euKJlz/sb9w2iQy2HHZIXC35tberLYM9+78IG4+Iz+pNABPZWDa
-	 co3zW+AO5WqlqeCKZwNAcz86WJEFoJbar1H6O2EVlRUr0uVp+ZV7WrlVBJDZJ/BeMSDIF
-	 IbHQO9uMy+dQRvSYEvH0HH6ZQ7wx4Gx1XzLfJFf0fXH12Ogm8TlYYVaC85PqKKPbX8w==
+	t=1797594728;
+	b=5pc5JtTNtaoA11U4qntnZkKQ5P3A05Auo5uhLHoIYQ3PDgXVgWvu1N30tjYq76r0llgE
+	 z32tZwc0nGDz/8MuTcy1JNJ6b+o2VoMk+F50nTg86GPEj/DaIElhL7zfqaLfWe2by5mtB
+	 l7P1hfx9we8yFF8jODs4EuZjPFjnH9lXAJ5drlt85ErrVw7OcCsdBsY7JTHarRoTgJvpH
+	 YoZX78ZgXM1LFVr2MmdHPCdQ4dcVO1cQpBLKMVRqXvrrittykpyZW9u/oTr/HpWw73wFw
+	 2EbFm6gOSsN7s17NzDZ5IXbHAoyUNdV0FjfTzm+fktzaQyWF3Psjaof6HHC3OfS44sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594661;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=T3Mc8iae3qurSKMwjobpWxcmk1MarQlYJ1UU8QRvUYs=;
-	b=oIIENTD6P4DkQcolGBtwwXEvoFGUWfBpCJb+NzwgkmC7aaUcvsG8bOeLzXFHwMy3zMMJ
-	 tvkUfpMtqsiHlnF58qAUL3atg7AxltfQ+PuPivY+GFARbqXLry5g2kyCk9lkd0FtaWygY
-	 5AGdHxz3pEN07kvRNbRkv8ITz8fTYxhKIKiPEksduyj5y5Deas0P3yzGDpK5dLWAfeQze
-	 3C41IGsPo7u24RitwLX/HaS/O1dIGd58t07Lnr8tnVhPtXOxm7uvBOjS/SJiTlwcNoFRd
-	 vhEY544fJtER8HKQy8KNPGyY2Q4X5qnvU59R1F+IEd46FlEBo2XKTZSI2iwy6gLkybw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594728;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
+	b=Ccy273yX09HP7MANLDjleBU21ROLBiJCFKJG11Jd2ev7c3/bg5hZ5/dW/Fxm1C3zXS0b
+	 GXMuWW2ExbnzbmL2Lhtp691ncGXLKZ9DrkpKPa6kDTqfu9uB3M7yLexa4S5381oU+vqvi
+	 RyVsSB4SZ6EmpO/l1Ps2Ubs1obyjV09jhLwLHOZKf4G6u2twHrFyEwu3QvH56OtcY0mi9
+	 Y0PpQbqQNZN6BeEId5Cn6rwjz+2gbYIYMH57pw/2vGj251y7dphe04WHeCPPqItIH3Xr2
+	 p2EZ+S5dGcq/GUI4oc3fEy96i7PhFj2MgpCTcVxInPN8rMmjFQYE6wKaFnKuvt1lURQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j3rsssV9;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DK6eV3qN;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gEkf2b47;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288A3606A32D;
-	Fri, 18 Dec 2026 11:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288A3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490F1606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490F1606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=j3rsssV9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797594655; bh=T3Mc8iae3qurSKMwjobpWxcmk1MarQlYJ1UU8QRvUYs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3rsssV9nRUKsrbdE7xYROCqpRR4vYDvHflIRMNwZgl/GBq53A4hB77DyPlUS2379
-	 8AD0HH5ttGLtPmP3pONsazi3R5nvTYCx3ELv1LMCjeVveXD/Q7HV3LqAWItNZFxvu5
-	 oWnydcU9o4Jmdo7SlByEmQDGVdKQSwtpKBMRnEKo=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id CA19BE8E; Fri, 18 Dec 2026 19:50:33 +0800
-X-QQ-mid: xmsmtpt1797594633tvrkljb15
-Message-ID: <tencent_4185ECE0DFD0085A8C4F8FDDF574A32B5009@qq.com>
-X-QQ-XMAILINFO: Oc2e0q0Op0JgmoCVPKpVule0XYsXkzFvVhWXbXHuSBloi0uzUi5FcJ30fGIg2j
-	 tlFjdQmgT4CeYs8KT0AF3CjMXIkKit9ypgrMSWu2tzNO2bZXJc8YCDDKdHeXs/ktN3Zr17TzhDml
-	 pOTojURH8NjeF1cOQp7mNqHn7H7p5s+gF8ZZhvrZfREgvTn4zmK5Kaggr7prR4n9n2JyM+x1tTAS
-	 GD2blfVkcY4v6OnWC1lFCcsFkhmRMXURCkI5ICJa1P7TRaeXKSTBbNlGyg8SVNnbtTlkvghYcPtg
-	 Dg5nRxRaXroe81RNip0YHKDGiWNn1j8B+ZOf2H7/Sc2n34OURu0S18P7fXGOey8Rv67E/lFlnX8G
-	 FfAwLt1nGon003YBdWPMSkotTqZ0QFgA4dUSr1pPTQ7VjhZ4lF+CJsl8B8gVWQkxsz6Qx8BhbTa3
-	 LK4t65nvYvmw1OiW58O48aVbZ2rUEOQfkrBWLfd7eQKOvjgqERkW1DH+IdzXzKn2se5JpQa0g+hZ
-	 MKifxYLjnVdh/ybtpoJFZkj6azX2i6PVVSMcHl0Ch1k/68WfjhZnVnVqxBxzBq0PVK7kn+8qMGVC
-	 m1BQxFv3F6zCB45ZxMNzvyeEkAVRSkMLxa3ys1xYcKLoef9iZ3b/PVGF99G6fkdYEl7G4LZTw6eu
-	 ukDqVcxp85JkCh4ZsiEUdaLeTtaFz/dzA1gHMYWMgU/8Ebq3AYKrUGVuQ/adCz3U4XoV4GaCPw6b
-	 nh8Y8kKWOeaFotupdD9hlropbKz5O7lU44iyFCuv3BpOZc6u5TqF4cmeqWM73ZRZAOR0RqBJzfM7
-	 xufvHrpSdMTgHvzbYulhaen36l0dF4jDbZZYzZKrn+XfkT7iMR973Pb8aWAk+Oj6w9i1RILyPdqi
-	 4G2lE+FO90qus+MZHnj5IZy/tNko0UsvJp/rt7fzpOTU+a4eVFLO+Z6hj7STJqMJ0bh5UinvhY9j
-	 3wlek6LcLRafPC3TfjriEMqs5AQz6JtQMlvlAZUC/r+4JMeMs4dzCM0Oh+xpyoxsSwQgUQOEMLUw
-	 cX4GZXBulnmY8QBOIsPiEQxGURvESzOJj5Ntz6CArZNiBETxg2
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jingyi Sun <1045704958@qq.com>
-To: Sumit Garg <sumit.garg@kernel.org>
-Cc: Jens Wiklander <jenswi@kernel.org>,
-	op-tee@lists.trustedfirmware.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] optee: avoid phys_addr_t truncation in dynamic protected memory pool
-Date: Fri, 18 Dec 2026 19:50:26 +0800
-X-OQ-MSGID: <20261218115026.1143-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206113813.9768-3-1045704958@qq.com>
-References: <20261206113813.9768-3-1045704958@qq.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DK6eV3qN;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gEkf2b47
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797594725;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
+	b=DK6eV3qNHpuiKPHOK8Iu5HAe76XSIhGNOg2+dPm4ZWL1KgTiqr4Y7oaWmllru8L8Gp1gEV
+	lK097tF2QfUYZytoeDb6vc0AXjquN5RKNCPi5XqXaf2XHUTvmBP4pHbbZc2Nag1jUlKoN4
+	OQDBSh/ECPXBth25voUbPSMZV3jk7MaeNLmT+mMeojDS4Gb3I+itS2GEkAQ/jdrklGsaKh
+	Lv02tz2oHdQrMPZ20TLjCJpJ6WN2hrp1QWX6IE7UUw5DBCjsOoxnBgVD9kd6LRBFjb2iPC
+	u6YYIvfTrxI7GrqJcHtnSPgJ9YSTdG1B5o7xnAGLkz2jgYMz0cZd4GzwsjbN9w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797594725;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
+	b=gEkf2b47XFe1THkaKHPpAw8noyu4zVWoyPxdoQykDlU1aXcdWuT5TQE2urOpuS1pY/CFq/
+	coKmXPsh22HTvpBw==
+Date: Fri, 18 Dec 2026 12:51:57 +0100
+Subject: [PATCH] lib/vsprintf: Correctly format negative timespec64 seconds
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,34 +67,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQBBvSXqV0YXSiU2gqmRgE8
+ e6NunyL/zcQSkwCz2aDRIWFf7FC3xropy6OhDxUg1HGaqMdFpkTxxww0thlLoSZv2RbVF65u7d
+ qcI8ANZ8TBV7P9et9WRb/oT4fP9j3PyYCsDF8AAAA
+X-Change-ID: 20261218-vsprintf-negative-time64-0b085b60d89f
+To: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: printk@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797594723; l=2088;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=FZv6VmOplGK8zvGS+SxGci8C+G1khaVPTNEcnc47Rpo=;
+ b=qe1c6KJFHtkVc+H387f6aJO9e5Nk6UaLBV6FJeF3/ie5Qf4ky5xmlLErLJRBNNdwfeE85tTZ8
+ gL0jeuMedD/AG8CcrAu0D4ayk9MAUp7HQjt1gqpedGM8CfEp6Kxfqtb
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-Hi Sumit,
+struct timespec64 can contain negative seconds. Currently these are
+formatted as their unsigned underflow equivalent.
 
-Thank you for the feedback!
+According to the documentation:
+    The %ptSp is equivalent to %lld.%09ld for the content of the
+    struct timespec64.
 
-1. Fixes tag: You are completely right that FF-A depends on ARM64 and
-   32-bit only became reachable with SMC ABI support. I will update the
-   tag to:
-   Fixes: dbc2868b7b57 ("optee: smc abi: dynamic protected memory allocation")
+Fix the formatting to print signed values.
 
-2. Platform / lowmem question: To be completely transparent, this was
-   found by static code inspection rather than observed on a specific
-   production board.
+Also add a test.
 
-   On 32-bit ARM with CONFIG_ARM_LPAE, "lowmem" refers to the linearly
-   mapped window starting at PHYS_OFFSET rather than strictly physical
-   addresses below 4 GiB. On platforms where DRAM starts at or above
-   4 GiB (for example TI Keystone 2 with KEYSTONE_HIGH_PHYS_START at
-   0x800000000 in arch/arm/mach-keystone/keystone.c, or LPAE systems /
-   AArch32 guests whose PHYS_OFFSET places lowmem at or across the
-   4 GiB boundary), lowmem pages returned by dma_alloc_pages(...,
-   GFP_KERNEL) still have page_to_phys(page) >= 4 GiB.
+Fixes: bccd5937447f ("lib/vsprintf: Add specifier for printing struct timespec64")
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+ lib/tests/printf_kunit.c | 4 ++++
+ lib/vsprintf.c           | 8 +++++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-   That said, if no real 32-bit OP-TEE deployment currently runs with
-   lowmem >= 4 GiB, I am happy to drop Cc: stable (or follow whichever
-   direction you prefer) when sending v2.
+diff --git a/lib/tests/printf_kunit.c b/lib/tests/printf_kunit.c
+index 290d59b22c29..0fa41c00778a 100644
+--- a/lib/tests/printf_kunit.c
++++ b/lib/tests/printf_kunit.c
+@@ -572,6 +572,10 @@ time_and_date(struct kunit *kunittest)
+ 
+ 	test("2019-01-04T15:32:23.011235813", "%ptS", &ts);
+ 	test("1546615943.011235813", "%ptSp", &ts);
++
++	ts.tv_sec *= -1;
++
++	test("-1546615943.011235813", "%ptSp", &ts);
+ }
+ 
+ static void
+diff --git a/lib/vsprintf.c b/lib/vsprintf.c
+index f44c4eeb6629..199f2acdefdc 100644
+--- a/lib/vsprintf.c
++++ b/lib/vsprintf.c
+@@ -1989,6 +1989,12 @@ static noinline_for_stack
+ char *timespec64_str(char *buf, char *end, const struct timespec64 *ts,
+ 		     struct printf_spec spec, const char *fmt)
+ {
++	static const struct printf_spec default_dec_sign_spec = {
++		.base = 10,
++		.precision = -1,
++		.flags = SIGN,
++	};
++
+ 	static const struct printf_spec default_dec09_spec = {
+ 		.base = 10,
+ 		.field_width = 9,
+@@ -1997,7 +2003,7 @@ char *timespec64_str(char *buf, char *end, const struct timespec64 *ts,
+ 	};
+ 
+ 	if (fmt[2] == 'p')
+-		buf = number(buf, end, ts->tv_sec, default_dec_spec);
++		buf = number(buf, end, ts->tv_sec, default_dec_sign_spec);
+ 	else
+ 		buf = time64_str(buf, end, ts->tv_sec, spec, fmt);
+ 	if (buf < end)
+
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261218-vsprintf-negative-time64-0b085b60d89f
 
 Best regards,
-Jingyi
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
