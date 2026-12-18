@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555592;
-	b=XzWloTrM6jOeoqeh2V+Lm3U1JaRWNFD+slRJ8udz+hHpu2l3PbeubklWL2g06ebH0ML8
-	 Rpku1cKJmlxnHc+ySOPGNI+TH4dq+JZU5eOoyKC27Z/2nUW4ISEn3zxfM/itKqA0uHkQ4
-	 2TRe8M3O8oh4N64Z4f5fIstpe7RhZjzrdQbGqAh+r59CeLiCcUzQReUBW8hYf9UcTLU9B
-	 FX9viYTuyFjXM+bOIg4980bsbVWiFiD1wqUct58T9sOPkM66XXNfkGmlPoKpAkoNWipnK
-	 Ld8fbd18IXSGuwB+mDz1b/1fUi8qQ8SnNoZGAw/vX55FCuwa5NPxgM0aD+hVCj9or9w==
+	t=1797555749;
+	b=AZE1Z8GmtSey6ND5c9G2rBwaSo7gNFMnrFAPOs5OWSY11ZiiJA1buZfi+kwE1MOVWthb
+	 6ajZ4t2yjZw+DR30sShjCed3xotBToYOLF6Ll9dW6MYUqXOIJRaS4/W7bI0UiKblLRoNt
+	 mlostyuVy5t0oEV0bAtlDmfeABBIgsmLU2fyL0ud9EB200wrMM4x7CtI+4MEyPGnG58Eo
+	 twh0Xv7o8zXf6FkxAB9NszeqTw3porc5cKJTXjwWlDTOOJ3qTQOWI09nN2J7NGAlmZGCX
+	 Svy+R5vxS2O/YOVUSVHXsMOz4xEDOMxgMVfP8QB5Brl8oZJnICG7PEIEzRUCNRYhXQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-	b=jyLVWM6hyojsYgb+1N+wcVZI+Koy036Gtg7ifqssSlFvn5v24pHIqudxTvqd3n5NPdbR
-	 4k3ywQ9OnMLVJhewFKiY191EdJFAhrxXGXvLT2HlN8Oya6c0Ci5v/qJmXofr8W3xWkuiZ
-	 oJlhYyWIKkYxfvcPGufOZg+lg4hf3zWLH/H8YQHEi64DHF1INJZRzqSyixER+2z6iOO43
-	 gdteXgWJF59bzRacjnrJnR6V2i+1sOB/roUHZLB83aL3WXEOL5VFnFElMSNDpy2IH/aMu
-	 F1ttJykY3cqcXPY5aoGnC0l97ThIIDXqAUA/AXjrM0Ou87yqrurl9KZH1lcGVeW3eRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555749;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=TRdRLHLmro1AYYgu0Y6OlUZiCPvx3x2MFgppiX0P2h0=;
+	b=PYzsqsakBEnf191jxIbmxwpFQoTRCw7t1BqbdepUKOeuM5bSy7WSZJKvOoTvqwH2ckK7
+	 YnGGbr0g/OO3gRZTGEJm+bCr+kkJqnN0eNS0ALDwv+ly6r9T5JA2SeMW3uAH6hdt5IjEy
+	 xs3ILqfQRHOEbS6oUU9q5z5PLQT4RMfR7eSRzl7+9uFBtviF1DtfJGFqM+G5PY31azOSt
+	 t8EL120NtyNYlS7rDGKNw/duaQYD62z4y000eNgc67Er0HhRMdapdSzMdYTfnLsZdEAvq
+	 yFXu3RKumA/V6LYAAqBu9AMxAIHv+Nzsw0CDrWrmdxnGm8hOv0kvh2Te66s/TyXCuiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5Kh43zy;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KgxgIRTL;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0D0606A323
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0D0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00C1606A323
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:02:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00C1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D5Kh43zy
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1847366c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:59:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KgxgIRTL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797555591; x=1798160391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-        b=D5Kh43zyRleIPTEvL8nEAJ7EevjhvENj3AZaZ7zbcKiQPyfmQ9qlv2yM2aMVPjimIN
-         pF9w+TwrD/e6tgWPq5TveNxr2iRISXxnLhFwB+4c3VOCWS+tJxIPqb28AmVMYI8GcXUv
-         olJ09aeAw3CFKezdrBuLJESt6J61E6wY+dTo+6/OT9np9YnZt+792pY/JWZ1WPrjNl/E
-         kzork5mdd4mSljh/+ynd8S0HA7wVqhWZ8P1IFDt/cNaepl2iIC7/PBUf8Sk751vLfvC6
-         sXsZ7FqwtrAWj2Fd7YMkVwfg4EmFIAytLCDNDJL+24POzVzeZ9zNIL7/PT0J4pY5jpFa
-         dKiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797555591; x=1798160391;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WmDy2TAmaUUTM+kWh/oCCG1tBuWGWOiwCSnsqWK15u4=;
-        b=sYA6Gpio8yzaqmvNyPg9UOB2VPRKMIIlR4+btc8QGBN95M5brW4YGx7jQ3DzgCyVmb
-         NWAeAGlWrjOlEsVrBm48zfjUxEKBSAYoFodWjP8aaRlwXDMGHeW90zhbElMmNqKvfvMz
-         vwnqsDTCE6S3rD+JwLU0nbT3LwFyk+62k8WFPk+vUlhTuREACf4ZutBCen1taDCw12BH
-         x56O1RZd0nYKHctAh5/X8i76pui8/OjfVQJFylTCMLn+HvqxRIZq5Cn7G5QaqBgJVG2P
-         iNmL4fLEphfaC/51NiZvck1hKvTQ2/CPYFlwo3eW5yC9wRIFXmLc8GRrptiVMd4PkOuq
-         X+8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFYUqrSGw0avJSksL4RnYGeaTsiKcDnMpdmYgpbia26rTHmJaPcWvNQ2iU1lOMdnJs9H1JUvZKvLb5SQTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzYb8KvFBMD2G72+WJ7bbeudX9FZ+jHwWzYDgJAE7sQJ6j9rRL
-	L8TWDxgbgDZ8R+18OizwqhwM70tKy5jbkhp9gn2zBR8AQwwP/ry5nVVN
-X-Gm-Gg: AZFdTZfJJNERNANGzoP214yHj31lRDccuLis9RanNKwW8J94sEZ0csL3nssuRqxsR4u
-	1ScZQD201XF+KqGGFVK/mlqdNhQMEUu4SXqhudAegrnpk+eYyAE62Z45q7LC6ZQ5DPQX17ceoUG
-	0fA3xaDfRUxuPNt2LwB7sOhJ94Ifojm9RI7RUAkoeSMd1zV7kAXfZvrb8en8BUPYnxVPPBqtNWU
-	KDQ+XFbn/Wz1VFtfeOLgNbuEJLmfS8m7kmUAbtKXHLFLZ22aNg4MfQtlvd5QaD+pHn7z54vU+F2
-	Bnbj81FEoazxtrPPvpAnWAC0Zqtj6MJh3idrigMf/sK9BwdcPw0RFUpS3ZDqXB6vRJ+B51pI1/j
-	O8KP+gN7vdfpd7doDPTnG+2y08FdLiRLM/AeGNOQU7qkmz+j+n3/+r+4AaV6CyFbPf4LffQnTN4
-	sBLMvYcIO/Mk3irh8iyrS6U0JdPC65sb6Sq+XHpVLaM8OpxgEG+IhtUxxctBpfJJVz8DEQvkxGe
-	ZrByE0OiSJLDnkR4qphI6t0Z+4J8dZZ4wDHVSjzCnBbnmuNUBv5zjw586UusZOiCa8SFRP5/POl
-	MvPoc0sb3g5xuXUhYbdbKAPhWeVSGof2O798xLvhaV4JYUOUCYXFYZp9FMzVD8mghbBfEKgDsWa
-	lnCvTGHt4FxnFKF02mcZ2LKDQKz3/juDZ
-X-Received: by 2002:a05:7022:ead3:b0:1bc:def4:fde0 with SMTP id a92af1059eb24-1be98e6665cmr447392c88.24.1797555591396;
-        Thu, 17 Dec 2026 16:59:51 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1be1836f8a2sm2382396c88.2.2026.12.17.16.59.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:59:50 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
-Date: Thu, 17 Dec 2026 16:59:49 -0800
-Message-ID: <20261218005949.2553917-1-heyheyco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217164936.674822be2fc3d63fff4d1979@linux-foundation.org>
-References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org> <20261129235255.848478-1-heyheyco@gmail.com> <20261202170644.8b79f3de9e4e9c1df1b85e0f@linux-foundation.org> <20261217181132.2249852-1-heyheyco@gmail.com> <20261217112009.145e83b7afae607c5fd862e7@linux-foundation.org> <20261218002134.2529324-1-heyheyco@gmail.com> <20261217164936.674822be2fc3d63fff4d1979@linux-foundation.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797555747; x=1829091747;
+  h=date:from:to:cc:subject:message-id;
+  bh=TRdRLHLmro1AYYgu0Y6OlUZiCPvx3x2MFgppiX0P2h0=;
+  b=KgxgIRTLkRDVOJJrPdcG/x3EDlpm5GQxm7YtKReAgSPkwd17zBS9pOMS
+   2S9dzNblEllHAFRSFULmZ6eJsKGBRHWYFFOwdwbnVhwSqHAZ9YFc5HBxg
+   ewPNlFaIn5482MaqUkgKxMBwJRHMoKmLbtO9GE0QzNLSeIw5QMy8ZPUXw
+   e8+VX1bajb9g4+AhFqbSeqHL7NRGYC1GJJ/gNpUmFKg2q4ggI4hspLidR
+   YRNIGp5QPptq9c4bYm6ZtrKrWY/+JVx/5al6ZhCiuBER+Jpjy9p+MxFjp
+   FWXQY7PCGjnJsCN45/tGd1rL4IH29rYgcCGOY9CnOFS2Pe1XJ32LFgskB
+   A==;
+X-CSE-ConnectionGUID: h5b+dK3AT++Dlhgb7CU7Dg==
+X-CSE-MsgGUID: mLfymuZYQtWKtVoOSAvdcg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6565937"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6565937"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 17:02:27 -0800
+X-CSE-ConnectionGUID: 8yhJWANrQXaR7oEPK0mugw==
+X-CSE-MsgGUID: xGtxnwWZQJq2c8oIdxqv6A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9368249"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa010.jf.intel.com with ESMTP; 17 Dec 2026 17:02:25 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeMMY-000000004M5-30F5;
+	Fri, 18 Dec 2026 01:02:22 +0000
+Date: Fri, 18 Dec 2026 02:01:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Austin Zheng <Austin.Zheng@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Dillon Varone <dillon.varone@amd.com>, waynelin <Wayne.Lin@amd.com>
+Subject: 
+ drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c:407:140-184: ERROR:
+ test of a variable/field address
+Message-ID: <20261218020046.HxkrQ9bZ-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,14 +82,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 16:49:36 -0800 Andrew Morton wrote:
-> Sounds great, thanks!  Please prepare that as a 2-patch series - I like
-> to see the selftest separated out.
->
-> There's no hurry on this - mm development has fallen asleep so any time
-> in January would suit :)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f6d1bb828be5f391126146200bc99f4b4ad0fee3
+commit: e6a8a000cfe6a1106c17ab4a47eb6dd21596968c drm/amd/display: Rename dml2 to dml2_0 folder
+date:   1 year, 2 months ago
+config: x86_64-randconfig-2101-20261216 (https://download.01.org/0day-ci/archive/20261218/20261218020046.HxkrQ9bZ-lkp@intel.com/config)
+compiler: clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
 
-Sounds good, I'll send the 2-patch v4 in January. Happy holidays!
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: e6a8a000cfe6 ("drm/amd/display: Rename dml2 to dml2_0 folder")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218020046.HxkrQ9bZ-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c:407:140-184: ERROR: test of a variable/field address
+
+vim +407 drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
+
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  353  
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  354  void dml_print_mode_support(struct display_mode_lib_st *mode_lib, dml_uint_t j)
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  355  {
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  356  	dml_print("DML: MODE SUPPORT: ===============================================\n");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  357  	dml_print("DML: MODE SUPPORT: Voltage State %d\n", j);
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  358  	dml_print("DML: MODE SUPPORT:     Mode Supported              : %s\n", mode_lib->ms.support.ModeSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  359  	dml_print("DML: MODE SUPPORT:     Scale Ratio And Taps                : %s\n", mode_lib->ms.support.ScaleRatioAndTapsSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  360  	dml_print("DML: MODE SUPPORT:     Source Format Pixel And Scan        : %s\n", mode_lib->ms.support.SourceFormatPixelAndScanSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  361  	dml_print("DML: MODE SUPPORT:     Viewport Size                       : %s\n", mode_lib->ms.support.ViewportSizeSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  362  	dml_print("DML: MODE SUPPORT:     Link Rate Does Not Match DP Version        : %s\n", mode_lib->ms.support.LinkRateDoesNotMatchDPVersion == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  363  	dml_print("DML: MODE SUPPORT:     Link Rate For Multistream Not Indicated    : %s\n", mode_lib->ms.support.LinkRateForMultistreamNotIndicated == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  364  	dml_print("DML: MODE SUPPORT:     BPP For Multi stream Not Indicated         : %s\n", mode_lib->ms.support.BPPForMultistreamNotIndicated == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  365  	dml_print("DML: MODE SUPPORT:     Multistream With HDMI Or eDP               : %s\n", mode_lib->ms.support.MultistreamWithHDMIOreDP == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  366  	dml_print("DML: MODE SUPPORT:     Exceeded Multistream Slots                 : %s\n", mode_lib->ms.support.ExceededMultistreamSlots == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  367  	dml_print("DML: MODE SUPPORT:     MSO Or ODM Split With Non DP Link          : %s\n", mode_lib->ms.support.MSOOrODMSplitWithNonDPLink == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  368  	dml_print("DML: MODE SUPPORT:     Not Enough Lanes For MSO                   : %s\n", mode_lib->ms.support.NotEnoughLanesForMSO == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  369  	dml_print("DML: MODE SUPPORT:     LinkCapacitySupport                        : %s\n", mode_lib->ms.support.LinkCapacitySupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  370  	dml_print("DML: MODE SUPPORT:     P2IWith420                                 : %s\n", mode_lib->ms.support.P2IWith420 == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  371  	dml_print("DML: MODE SUPPORT:     DSCOnlyIfNecessaryWithBPP                  : %s\n", mode_lib->ms.support.DSCOnlyIfNecessaryWithBPP == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  372  	dml_print("DML: MODE SUPPORT:     DSC422NativeNotSupported                   : %s\n", mode_lib->ms.support.DSC422NativeNotSupported == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  373  	dml_print("DML: MODE SUPPORT:     MPCCombineMethodIncompatible               : %s\n", mode_lib->ms.support.MPCCombineMethodIncompatible == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  374  	dml_print("DML: MODE SUPPORT:     ODMCombineTwoToOneSupportCheckOK           : %s\n", mode_lib->ms.support.ODMCombineTwoToOneSupportCheckOK == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  375  	dml_print("DML: MODE SUPPORT:     ODMCombineFourToOneSupportCheckOK          : %s\n", mode_lib->ms.support.ODMCombineFourToOneSupportCheckOK == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  376  	dml_print("DML: MODE SUPPORT:     NotEnoughDSCUnits                          : %s\n", mode_lib->ms.support.NotEnoughDSCUnits == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  377  	dml_print("DML: MODE SUPPORT:     NotEnoughDSCSlices                         : %s\n", mode_lib->ms.support.NotEnoughDSCSlices == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  378  	dml_print("DML: MODE SUPPORT:     ImmediateFlipOrHostVMAndPStateWithMALLFullFrameOrPhantomPipe : %s\n", mode_lib->ms.support.ImmediateFlipOrHostVMAndPStateWithMALLFullFrameOrPhantomPipe == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  379  	dml_print("DML: MODE SUPPORT:     InvalidCombinationOfMALLUseForPStateAndStaticScreen          : %s\n", mode_lib->ms.support.InvalidCombinationOfMALLUseForPStateAndStaticScreen == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  380  	dml_print("DML: MODE SUPPORT:     DSCCLKRequiredMoreThanSupported            : %s\n", mode_lib->ms.support.DSCCLKRequiredMoreThanSupported == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  381  	dml_print("DML: MODE SUPPORT:     PixelsPerLinePerDSCUnitSupport             : %s\n", mode_lib->ms.support.PixelsPerLinePerDSCUnitSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  382  	dml_print("DML: MODE SUPPORT:     DTBCLKRequiredMoreThanSupported            : %s\n", mode_lib->ms.support.DTBCLKRequiredMoreThanSupported == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  383  	dml_print("DML: MODE SUPPORT:     InvalidCombinationOfMALLUseForPState       : %s\n", mode_lib->ms.support.InvalidCombinationOfMALLUseForPState == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  384  	dml_print("DML: MODE SUPPORT:     ImmediateFlipRequiredButTheRequirementForEachSurfaceIsNotSpecified : %s\n", mode_lib->ms.support.ImmediateFlipRequiredButTheRequirementForEachSurfaceIsNotSpecified == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  385  	dml_print("DML: MODE SUPPORT:     ROB Support                                : %s\n", mode_lib->ms.support.ROBSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  386  	dml_print("DML: MODE SUPPORT:     DISPCLK DPPCLK Support                     : %s\n", mode_lib->ms.support.DISPCLK_DPPCLK_Support[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  387  	dml_print("DML: MODE SUPPORT:     Total Available Pipes Support              : %s\n", mode_lib->ms.support.TotalAvailablePipesSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  388  	dml_print("DML: MODE SUPPORT:     Number Of OTG Support                      : %s\n", mode_lib->ms.support.NumberOfOTGSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  389  	dml_print("DML: MODE SUPPORT:     Number Of DP2p0 Support                    : %s\n", mode_lib->ms.support.NumberOfDP2p0Support == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  390  	dml_print("DML: MODE SUPPORT:     Writeback Latency Support                  : %s\n", mode_lib->ms.support.WritebackLatencySupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  391  	dml_print("DML: MODE SUPPORT:     Writeback Scale Ratio And Taps Support     : %s\n", mode_lib->ms.support.WritebackScaleRatioAndTapsSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  392  	dml_print("DML: MODE SUPPORT:     Cursor Support                             : %s\n", mode_lib->ms.support.CursorSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  393  	dml_print("DML: MODE SUPPORT:     Pitch Support                              : %s\n", mode_lib->ms.support.PitchSupport == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  394  	dml_print("DML: MODE SUPPORT:     Viewport Exceeds Surface                   : %s\n", mode_lib->ms.support.ViewportExceedsSurface == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  395  	dml_print("DML: MODE SUPPORT:     Prefetch Supported                         : %s\n", mode_lib->ms.support.PrefetchSupported[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  396  	dml_print("DML: MODE SUPPORT:     VActive Bandwith Support                   : %s\n", mode_lib->ms.support.VActiveBandwithSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  397  	dml_print("DML: MODE SUPPORT:     Dynamic Metadata Supported                 : %s\n", mode_lib->ms.support.DynamicMetadataSupported[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  398  	dml_print("DML: MODE SUPPORT:     Total Vertical Active Bandwidth Support    : %s\n", mode_lib->ms.support.TotalVerticalActiveBandwidthSupport[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  399  	dml_print("DML: MODE SUPPORT:     VRatio In Prefetch Supported               : %s\n", mode_lib->ms.support.VRatioInPrefetchSupported[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  400  	dml_print("DML: MODE SUPPORT:     PTE Buffer Size Not Exceeded               : %s\n", mode_lib->ms.support.PTEBufferSizeNotExceeded[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  401  	dml_print("DML: MODE SUPPORT:     DCC Meta Buffer Size Not Exceeded          : %s\n", mode_lib->ms.support.DCCMetaBufferSizeNotExceeded[j] == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  402  	dml_print("DML: MODE SUPPORT:     Non supported DSC Input BPC                : %s\n", mode_lib->ms.support.NonsupportedDSCInputBPC == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  403  	dml_print("DML: MODE SUPPORT:     Exceeded MALL Size                         : %s\n", mode_lib->ms.support.ExceededMALLSize == false ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  404  	dml_print("DML: MODE SUPPORT:     Host VM or Immediate Flip Supported        : %s\n", ((mode_lib->ms.cache_display_cfg.plane.HostVMEnable == false && !mode_lib->scratch.dml_core_mode_support_locals.ImmediateFlipRequiredFinal) || mode_lib->ms.support.ImmediateFlipSupportedForState[j]) ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  405  	dml_print("DML: MODE SUPPORT:     dram clock change support                  : %s\n", mode_lib->scratch.dml_core_mode_support_locals.dram_clock_change_support == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  406  	dml_print("DML: MODE SUPPORT:     f_clock change support                     : %s\n", mode_lib->scratch.dml_core_mode_support_locals.f_clock_change_support == true ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28 @407  	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || &mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  408  	dml_print("DML: MODE SUPPORT: ===============================================\n");
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  409  }
+7966f319c66d946 drivers/gpu/drm/amd/display/dc/dml2/display_mode_util.c Qingqing Zhuo 2023-07-28  410  
+
+:::::: The code at line 407 was first introduced by commit
+:::::: 7966f319c66d9468623c6a6a017ecbc0dd79be75 drm/amd/display: Introduce DML2
+
+:::::: TO: Qingqing Zhuo <Qingqing.Zhuo@amd.com>
+:::::: CC: Alex Deucher <alexander.deucher@amd.com>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
