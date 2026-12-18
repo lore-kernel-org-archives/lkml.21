@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587648;
-	b=wxB6K5e+cscpbDJdsfc1x9A5nEhXZB1j9A1hnlLCglXdxb9FwekpF182eJJcqx/m0X+u
-	 x1ERb5asvUHDC2Bkg5HqNPf093gs474WqFX9ERpZG+QlRQyd+VvuYTxXQwsmIg6nc0fbG
-	 EFjKXAHvMTJGn4dEovZ3/mHL4lHlL1XVxdKv4jzvv3j/IbV0rup8pGcR4Jx5xJcIzX8U1
-	 mIuhW1IQ+zU68wntJ3J8Bo0PZ+Wku6WIG38hoD/L6XWa6IHjWjH4PzzwtN/JD6idUBcE+
-	 V1ZY4PP+Gxlh55O1gUQ9AZfY6IaRV1BzANEZMMbeE0PEHzquiYD4ER+N7cUBCxvzUSw==
+	t=1797587644;
+	b=Z5p7GkTwnJ+P/Lffm1icjXyv7+Vd+tE72a9v7niD/BU610TF2TYYd2D+Uuc6MAOSDCms
+	 mopXU4CAPyPmLVuyTju3hPawBhgSm+1sI1g1HOmcREWBNGQsgsysn8hBcuPV+xD1QCARc
+	 9jn8WD3mcOK7mmYmY+/ROYqIHJ7ftJbS+oqOYrmwzMyRt8KBxm9EhGHXbEEv9aWVNaJ+w
+	 WjKg3/+3r/WVhfb4VzQBH5p10cdG/hTCaKv9KNJVJTo3rHQmPSZhuLqghfsAI0mbbU9IM
+	 3dquBSA7T1EPX5fFGS0AITb9VZsY1hWGuN2FwZV7IunlLZgAeh54IQ2X0jCfLvd4Weg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587644;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cXgOfRGmwx9ZQTEVIg5tTg7VIP5MvGnzdcDWt8u89xA=;
-	b=du2CGumULU3mTeO7W8kz8dEdn19LCmJIOcQstJfrrsgyoyUmpBfFsUo+ODDT1WmbJxkX
-	 /8fejX8sl3VOOGpckfNEgdAgLDYXDFcyt7qKOIZm2/KpR36B93xNQoRjZZ48omWzVI/ml
-	 4YR+OY+fg4C9jm0wKv7QTyCyxeiLIAF9DvQpNTTTe2juq+cccEnXhMEUeV7G/nKjGAdKp
-	 L+0yLS8z01t8i/o11CuQRnJmTJKYaF7jj9PNlgPf0EU61WWcpeSZEbtyR4GmZecMQi34z
-	 bxKPXf+/ELcREzOgW1sGSiOgQdgS7Z9NhI103ra8yJpqJqnwEdpuojNwR2ioLmc52KQ==
+	bh=fTdxQb8Mg+ZbtBkImd1sY4t4iF/I8/JAsiGRgWFXAr8=;
+	b=EWtxgy/2Goic0n3G2EFLjops7rkMkGXsQtt/S7GMUvzJeDU9L5V88tcp0K6067yiUMwg
+	 o8DmsBebLbIDVPlu8+2BQCyTkFwVnqEFEsA7tfJA8wJXRSYPpmgcc+e4NRrmTAT06IxyF
+	 eKvdMMb36zXha0ga0iNQZktxS169eBBH/5PBKfksICxB3PN9m1tsra2RUBQjGkQj4ucuE
+	 aGKPHXuerUaZUgRDwvemc7/lxsLdy0eZj2v89/qVHaqaG8zJ/c7+QvoFCzePq6JFm7sUj
+	 5VzTUVa9C4sncXZ9wIW0cQT04bBF7hrfc214cMx4CLYIxRS/M2Q6Sm48ajgs9xu8d5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=LlLIa57K;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bLeWjV6x;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0745A606A332
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0745A606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BD9606A337
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BD9606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=LlLIa57K
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so349471a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:54:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bLeWjV6x
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f55eda5cfbso5260965ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:54:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797587647; x=1798192447; darn=vger.kernel.org;
+        d=wkennington.com; s=google; t=1797587644; x=1798192444; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cXgOfRGmwx9ZQTEVIg5tTg7VIP5MvGnzdcDWt8u89xA=;
-        b=LlLIa57KjxjtgTLDuvreacrpOBkVhIbIEJZYnKE2MExJGlcnnE4/eakFDBr/opDAk7
-         hVQaqInyr1vyE5KmEV85i1nmftuqSReZC9DT2TtWQEDAG5zgvikaPnOZxrthL3q5jqyz
-         MGRm7PwHRv1XVeRlXFmmGFoqCHb4Pjz0MGpv24ixMQrNVLzr7GB5i+j2rysi3q51HJfh
-         +2Vs2eNPHQgNfSsndLjpDhPURlR79ogyz4NGOILY+XrwHmUpLNbG+3F5N3CQHUNgkcbi
-         TI+o4sPuIhVc35x/KIIq66GE2WU7jDwEWjtXmaxGBUA6iTKFWzfCQLaBsBSyR1nJ9usJ
-         /5Wg==
+        bh=fTdxQb8Mg+ZbtBkImd1sY4t4iF/I8/JAsiGRgWFXAr8=;
+        b=bLeWjV6xn+Woj4f5CKjr9QKtPldYK0OGRU8kHVDRPb8JNv0dItw8U/eFcCqW0U60hv
+         p6dqAewOh1Ms4qxpsMDbKp4vivmPwrMoDwV4UL+29K0VMVPVzwlR46OqckC36rzdbO7W
+         nbqWro7Wx8XrGbp/zAqujPaB6Ee+sudeuvOwMQ2HzhJUMNMeWkl/bCAxtsKwVFJ99Mc6
+         lP/aVCqnGe30m+jIOZj/dMWQn/URfzw7pMYealYvrfCd3mb0skNSCCHbR1zWr2jq1fML
+         eWf/67MM66P4m7REiz1Q9okNYMUIkMhwIoFzOa1XZ1WhG+CHcqxhIVD+kU5xQWgAirU2
+         FHaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797587647; x=1798192447;
+        d=1e100.net; s=20260707; t=1797587644; x=1798192444;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cXgOfRGmwx9ZQTEVIg5tTg7VIP5MvGnzdcDWt8u89xA=;
-        b=gRXvkMymSCBE68sGijxCLAi/Vj/WCb4am21Q0BI6r5q6k0HdoA7rnHFJ5ihlMtkv28
-         z4558zA7cj5EhhjvTcoWi04RQ//v+GEwmtjwW8uJ1l5+py2SC/6/urjqSaohbwlK3zCi
-         IMveLNRwtGSphSJAGzLhFi0dUSO3t+MDECk5wKcXgss+8DsZGrFN/bRCF6nlOjf48RES
-         vIWwlN/qgSD3D+Nx+QaxxbQtzded3rsk3s+p+P751M/364DF1XqUdMVky1f90CNp1z8Y
-         tsVvfzuIJfdHTH51Tfic8QsEyMj7AmkymufzQA1kabJFAWQKItyfcYfTfRqcMH8l/Okw
-         WQ6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEXuAxqTPXOYtMMdFVioCoqWel0Qk5u+uHCVFQJOqimdoL1Y4NsFUIXPB7zHDEoLKpKF2WadOKrujpKV/8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvSgfIYNBlI5oyL+1OWrMOXCj9vJtaQVJj1ZZooBmGkZzT1YC/
-	Abco92ANa0JAINOV24eJVMRqd0eCRycG4jGPI6wzF11pQim53S2ehb/V1DlYC2b46Us=
-X-Gm-Gg: AZFdTZeniwUyvbLP2JHxtY4crILWTM27nq7UFJo3hkNcRSg9VG60/m5i2D28W8VoF89
-	1ONjKulK58bIRIposSAe7q9IZAYckh3p/8ZKZizq5dmdB3Nm0+P9eiu/9jHmTPN9REqyh7I0sZG
-	V24sdiPg7eFd8U+4PV4zfiHsjD0QF0McEZ8BKcaMFiRcZjYC/Cir4SeqXvfi5pUTFT9QGGBflw1
-	rSVeZFu8uJK7xcx7CUs+7OdqfChO09gX3oOHYfv2XiDSBIwjTMHx5Zk85U0GfvuqPhU0Wwig5TA
-	62xZCpbFqZygZTKyvPmN1LyIwSyHCYqBCOhF15q+ngNfZf/OhYkjbUYJj2V5tTkQOetVllCPwAn
-	2fwxuFVdmpdeR5WzBaXuLaR0WD1HdXrjVMv+UsFFseTHQrzHds8CmZR7yKmH12jmNNaWVqd14Iq
-	LJaa+obiO+5HbkJZwaGgcF5MCkvMBPp1reG838YkhSEQeS6zmn811g24cclASFzg6mZcQQj2Fad
-	1bD+xo39p3T36ivipNFjpOSO/2S87rao44rZBFS2Ip1mMHn456awfHHnH2iBdh7ZyjmATSIyuFe
-	L5MKLdJkinLqF/lE7ycqhylZYuWMxJkZ1lFVEZsMV/fGwqnHuJnuDwGTK85jHoiXN2XQpl7ep/Q
-	UpFqihkZLE0gri4LyJQ99/D4h7cNQFDmQqi0=
-X-Received: by 2002:a17:903:4b47:b0:2e3:643:279b with SMTP id d9443c01a7336-2f548cc4ce4mr34075855ad.31.1797587647243;
-        Fri, 18 Dec 2026 01:54:07 -0800 (PST)
+        bh=fTdxQb8Mg+ZbtBkImd1sY4t4iF/I8/JAsiGRgWFXAr8=;
+        b=VqfS8EZ1CgyVoDqY/ER1km9x8M9I7SF+XU+1iCe2RulDwuDRBlroYYeP/JchLUIjTW
+         9FfFc0yiaA+dqsr4ohTMcYd7NuYnMq3NK4XnM9UvsS6194C3WdHUhdY7hV6CuM88oq2g
+         DeO1308G5A2ll7K5Ql5w7aiSIUK62TVN0BTHBgUdTRkx1TlEf0VVMfBNXxhLQeF1m5nA
+         2ewgff1kciwb/DPmAo+a0yCsPVQhg7Bs+Ow0ZSmuNQLYVkj9N6AF36o42i4VlJbcbGle
+         6oG+2TOPJaVQS/Cfx5mLz0WQnlXYfLwleETMJ3bUvfuz9O5a0yF/4AVFyhCHCmswYb2s
+         p+5g==
+X-Forwarded-Encrypted: i=1; AL+hErHQ3i8ovzgXm43hHeSSchTcv5xd3DKQll1bKbf90P0SLo1URMUNGLYfhOUIDyRuBgDAw9Z1iBCFYvtmV7I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ8nGCJwRB1/Q828re8oe5JupYuevthEMeCNdJ5gvxuBOONn1b
+	n2fMLl97EdQtv/JxQV5hLd2Gdz3UvgI1X+NjTY3v9IXT9GDMYJJl8IWZ+Xnz5Eif5CRFduNhZ64
+	HgkCnGxM=
+X-Gm-Gg: AZFdTZfrK1ClRl7Wla+3pjbFD7M73BS9gKaf+6rwe9VCEQYW2VWyPJRuCqfpFwI1265
+	99T6i3ug1h6WHYqjy6zsdHXTzISW4MHyt/uGhYyXXBvcotMVJJ6+cnpuDAAvr6vBLsWTQXhHeft
+	JQ8/hbJNDEQYaEbQpdZY8V5mx01g5HF+Pm+j+wBEBWklD+nZNpPvL3oIigtqdPxhd8UJ4VojlHv
+	pur6bIExl5ddQ2HcT4g9FzFckFV7ZxyFz0/sR5jbxnNOjjWyPSCiyWCl+M7zfJ42DtvV4kbUXLo
+	3JiWhULThtu07Gr/V9vZQ09sK8U2w7YVrBa1KfvNFDLrBvG/qT3v31gitzuY3kZj76YbNn36GaI
+	CJZ9B+Fjqwa784bv1wTBDfAHdzpAMDb5eNicCIQFIOiW46syiAOs74ZiBo5M9jhtry9/vtDSjnM
+	ZiH5YrsE/8/dgcIBHJQnpwCQ17n+m9AKw3zeNgkgwbEwWDVi1uu5/EDFvjANr3e3L4aRCI9Qqvh
+	cuexitY8QqWR5CW0qLWgX8tK7iJ6tY8hWD5je4l1Wzoj61FZGHD3bewqcrbL08GUDPTKsWA+kYa
+	F1a2qwQHw1BanroqxRmyxiSLU1PnjD1YHa5+6c6MnICfuBu+WzO2tvM+xEY+ByHcrjBlkl9t0oB
+	3U6G5TzpHuklUIaB3BzMa9yJuDa4+OHhOkWE=
+X-Received: by 2002:a17:902:d2cb:b0:2f0:7707:22a0 with SMTP id d9443c01a7336-2f56b5383e2mr15027055ad.16.1797587643635;
+        Fri, 18 Dec 2026 01:54:03 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f55970114asm27768795ad.74.2026.12.18.01.54.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5614355a2sm20008505ad.75.2026.12.18.01.54.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:54:06 -0800 (PST)
+        Fri, 18 Dec 2026 01:54:03 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-To: Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	linux-mtd@lists.infradead.org,
+To: Phillip Lougher <phillip@squashfs.org.uk>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] mtd: spi-nor: release read lock and yield between read chunks
-Date: Fri, 18 Dec 2026 09:54:06 +0000
-Message-ID: <20261218095406.4156626-1-william@wkennington.com>
+Subject: [RFC PATCH] squashfs: make metadata cache size configurable
+Date: Fri, 18 Dec 2026 09:54:02 +0000
+Message-ID: <20261218095402.4156575-1-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,118 +98,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a controller splits a large read into smaller chunks (for example via
-spi_controller_mem_ops.adjust_op_size() on a slow SPI-NOR bus),
-spi_nor_read() currently holds spi_nor_prep_and_lock_rd() across the entire
-while (len) loop. Concurrent flash callers waiting on nor->lock or
-nor->rww.wait stay blocked until the whole read completes, and on
-non-preemptible polling controllers no scheduling point occurs outside the
-flash lock.
+SquashFS hardcodes SQUASHFS_CACHED_BLKS to 8 (64 KiB across eight 8 KiB
+uncompressed metadata blocks). On a 42.5 MiB SquashFS rootfs backed by
+SPI-NOR with 29 metadata blocks (232 KiB uncompressed across inode,
+directory, and fragment tables), the 8-entry block_cache thrashed during
+boot, re-reading 72 KiB of unique metadata into 7.82 MiB of flash traffic.
 
-Move spi_nor_prep_and_lock_rd() and spi_nor_unlock_and_unprep_rd() inside
-the while (len) loop and call cond_resched() outside the lock whenever more
-chunks remain. Releasing the lock unconditionally between chunks avoids
-depending on need_resched(), which waiting flash callers do not set and
-which IRQ-exit preemption or sleeping SPI transfers clear before the loop
-continues. For single-chunk reads (ret == len), the loop runs once with no
-extra lock/unlock or cond_resched() call.
+Add CONFIG_SQUASHFS_METADATA_CACHE_SIZE gated on SQUASHFS_EMBEDDED,
+mirroring CONFIG_SQUASHFS_FRAGMENT_CACHE_SIZE, with default 8 so existing
+configs keep current behavior. Bound the range to 2..1024: setting 0 or 1
+would let calculate_skip() return 0 and divide by zero in
+fill_meta_index(), and 1024 caps per-mount memory (8 MiB on 4 KiB pages)
+and the linear lookup under cache->lock in squashfs_cache_get().
 
-For RWW flashes, scoping each iteration to the remaining (from, len) range
-also narrows the locked bank set as chunks complete and pairs every
-spi_nor_prep_and_lock_rd() with its matching unlock.
+Allocate cache->entry with kvzalloc_objs() and free it with kvfree() so
+large entry counts do not require a high-order contiguous allocation, and
+keep calculate_skip() capped at min(SQUASHFS_CACHED_BLKS - 1, 7) so raising
+the cache above 8 does not coarsen the meta_index stride and increase
+metadata rescanning while smaller values still stay within cache capacity.
 
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
 Notes:
-- Target tree: mtd/linux.git spi-nor/next (base-commit below; sending as
-  RFC for early review ahead of the v7.5 merge window).
-- Runtime testing: compile-tested only on spi-nor/next; not yet runtime-
-  tested on mainline v7.4-rc7 or on RWW-capable flash. A non-RWW
-  equivalent (using spi_nor_unlock_and_unprep() /
-  spi_nor_lock_and_prep()) was runtime-tested on a downstream Linux 5.15
-  SPI-NOR system.
-- Build testing: compiled drivers/mtd/spi-nor/core.o on spi-nor/next
-  with ARCH=i386 W=1 KCFLAGS="-Werror" COMPILE_TEST=y CONFIG_MTD_SPI_NOR=y
-  under both CONFIG_PM=y and CONFIG_PM=n (0 warnings). Not compiled for
-  ARCH=arm, ARCH=arm64, or ARCH=x86_64.
+- Target tree: akpm/mm.git mm-nonmm-stable (base-commit below; sending
+  as RFC for early review ahead of the v7.5 merge window). Independent
+  of the separate squashfs_readahead() EOF-clamp RFC.
+- Kconfig verification: verified olddefconfig keeps default 8 with
+  CONFIG_SQUASHFS_EMBEDDED=n, selects 64 when CONFIG_SQUASHFS_EMBEDDED=y,
+  and clamps out-of-range values 1 -> 2 and 2000 -> 1024.
+- Runtime testing: compile-tested only on mm-nonmm-stable. On v7.4-rc7
+  (ARMv7 NPCM7xx, CONFIG_SQUASHFS_EMBEDDED=y,
+  CONFIG_SQUASHFS_METADATA_CACHE_SIZE=64), this exact min3() revision
+  booted the SquashFS rootfs and walked 3248 entries on a read-only loop
+  mount of the 44,630,016-byte SquashFS image cleanly with no kernel
+  warnings. An earlier v7.4-rc7 revision differing only in
+  min_t(u64, min(...)) instead of min3() also verified via
+  kprobes/kretprobes squashfs_cache_init("metadata", 64, 8192) and
+  squashfs_cache_init("fragment", 8, 262144) paired with matching
+  squashfs_cache_delete() calls on unmount, walked 3248 rootfs and loop-
+  mount entries, and matched a 555336-byte file SHA-256 against the
+  rootfs. Not exercised: runtime calculate_skip() clamping above 7
+  (needs a multi-GiB file), vmalloc fallback at entries=1024, and
+  runtime values other than 64. Downstream earlier tested
+  SQUASHFS_CACHED_BLKS=64 hardcoded on Linux 5.15.
+- Build testing: compiled fs/squashfs/file.o and fs/squashfs/cache.o on
+  mm-nonmm-stable with ARCH=i386 W=1 KCFLAGS="-Werror" COMPILE_TEST=y
+  under CONFIG_PM=y (at both default 8 with SQUASHFS_EMBEDDED=n and 64
+  with SQUASHFS_EMBEDDED=y) and CONFIG_PM=n (default 8), 0 warnings; the
+  v7.4-rc7 revision also cross-compiled/booted for ARMv7 (NPCM7xx) with
+  0 warnings in touched files. Not compiled for ARCH=x86_64 or
+  ARCH=arm64.
 - Tool-assisted preparation: Gemini assisted in porting the downstream
-  change, rebasing onto spi-nor/next, drafting the commit message, and
-  running checkpatch.pl and the compile checks.
+  change, rebasing onto mm-nonmm-stable, drafting the commit message,
+  and running checkpatch.pl and the compile checks.
 
- drivers/mtd/spi-nor/core.c | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ fs/squashfs/Kconfig       | 19 +++++++++++++++++++
+ fs/squashfs/cache.c       |  4 ++--
+ fs/squashfs/file.c        |  7 ++++---
+ fs/squashfs/squashfs_fs.h |  2 +-
+ 4 files changed, 26 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index 91e140f4721a..05aad7176d13 100644
---- a/drivers/mtd/spi-nor/core.c
-+++ b/drivers/mtd/spi-nor/core.c
-@@ -19,6 +19,7 @@
- #include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/sched.h>
- #include <linux/sched/task_stack.h>
- #include <linux/sizes.h>
- #include <linux/slab.h>
-@@ -2008,44 +2009,42 @@ static int spi_nor_read(struct mtd_info *mtd, loff_t from, size_t len,
- 			size_t *retlen, u_char *buf)
- {
- 	struct spi_nor *nor = mtd_to_spi_nor(mtd);
--	loff_t from_lock = from;
--	size_t len_lock = len;
- 	ssize_t ret;
+diff --git a/fs/squashfs/Kconfig b/fs/squashfs/Kconfig
+index a9602aae21ef..612c381c15ce 100644
+--- a/fs/squashfs/Kconfig
++++ b/fs/squashfs/Kconfig
+@@ -285,3 +285,22 @@ config SQUASHFS_FRAGMENT_CACHE_SIZE
  
- 	dev_dbg(nor->dev, "from 0x%08x, len %zd\n", (u32)from, len);
- 
--	ret = spi_nor_prep_and_lock_rd(nor, from_lock, len_lock);
--	if (ret)
--		return ret;
--
- 	while (len) {
- 		loff_t addr = from;
- 
-+		ret = spi_nor_prep_and_lock_rd(nor, from, len);
-+		if (ret)
-+			return ret;
+ 	  Note there must be at least one cached fragment.  Anything
+ 	  much more than three will probably not make much difference.
 +
- 		if (nor->read_proto == SNOR_PROTO_8_8_8_DTR)
- 			ret = spi_nor_octal_dtr_read(nor, addr, len, buf);
- 		else
- 			ret = spi_nor_read_data(nor, addr, len, buf);
- 
-+		spi_nor_unlock_and_unprep_rd(nor, from, len);
++config SQUASHFS_METADATA_CACHE_SIZE
++	int "Number of metadata blocks cached" if SQUASHFS_EMBEDDED
++	depends on SQUASHFS
++	range 2 1024
++	default "8"
++	help
++	  By default SquashFS caches the last 8 uncompressed metadata
++	  blocks read from the filesystem.  Each cached block holds 8 KiB
++	  of metadata (allocated as PAGE_SIZE buffers, so at least one
++	  page per entry).  Increasing this reduces repeated reads and
++	  decompression when the metadata working set exceeds 64 KiB, at
++	  the cost of extra memory per mount and a longer linear scan
++	  under cache->lock.  Decreasing it saves memory at the expense
++	  of extra reads from storage.
 +
- 		if (ret == 0) {
- 			/* We shouldn't see 0-length reads */
--			ret = -EIO;
--			goto read_err;
-+			return -EIO;
- 		}
- 		if (ret < 0)
--			goto read_err;
-+			return ret;
++	  The minimum is 2 because calculate_skip() caps the skip factor
++	  to min(SQUASHFS_CACHED_BLKS - 1, 7) and fill_meta_index()
++	  requires a non-zero skip factor.
+diff --git a/fs/squashfs/cache.c b/fs/squashfs/cache.c
+index a81a1d396074..d0e568874292 100644
+--- a/fs/squashfs/cache.c
++++ b/fs/squashfs/cache.c
+@@ -313,7 +313,7 @@ void squashfs_cache_delete(struct squashfs_cache *cache)
+ 		kfree(cache->entry[i].actor);
+ 	}
  
- 		WARN_ON(ret > len);
- 		*retlen += ret;
- 		buf += ret;
- 		from += ret;
- 		len -= ret;
--	}
--	ret = 0;
- 
--read_err:
--	spi_nor_unlock_and_unprep_rd(nor, from_lock, len_lock);
-+		if (len)
-+			cond_resched();
-+	}
- 
--	return ret;
-+	return 0;
+-	kfree(cache->entry);
++	kvfree(cache->entry);
+ 	kfree(cache);
  }
  
- /*
+@@ -338,7 +338,7 @@ struct squashfs_cache *squashfs_cache_init(char *name, int entries,
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+-	cache->entry = kzalloc_objs(*(cache->entry), entries);
++	cache->entry = kvzalloc_objs(*cache->entry, entries);
+ 	if (cache->entry == NULL) {
+ 		ERROR("Failed to allocate %s cache\n", name);
+ 		goto cleanup;
+diff --git a/fs/squashfs/file.c b/fs/squashfs/file.c
+index f969d7b204d5..aa4ab7a192ee 100644
+--- a/fs/squashfs/file.c
++++ b/fs/squashfs/file.c
+@@ -211,8 +211,9 @@ static long long read_indexes(struct super_block *sb, s64 n,
+  * to distribute these over the length of the file, entry[0] maps index x,
+  * entry[1] maps index x + skip, entry[2] maps index x + 2 * skip, and so on.
+  * The larger the file, the greater the skip factor.  The skip factor is
+- * limited to the size of the metadata cache (SQUASHFS_CACHED_BLKS) to ensure
+- * the number of metadata blocks that need to be read fits into the cache.
++ * limited to min(SQUASHFS_CACHED_BLKS - 1, 7) to ensure the number of
++ * metadata blocks that need to be read fits into the cache without widening
++ * the rescan stride when SQUASHFS_CACHED_BLKS is raised above the default.
+  * If the skip factor is limited in this way then the file will use multiple
+  * slots.
+  */
+@@ -220,7 +221,7 @@ static inline int calculate_skip(u64 blocks)
+ {
+ 	u64 skip = div_u64(blocks, (SQUASHFS_META_ENTRIES + 1)
+ 		 * SQUASHFS_META_INDEXES);
+-	return min((u64) SQUASHFS_CACHED_BLKS - 1, skip + 1);
++	return min3(SQUASHFS_CACHED_BLKS - 1, 7, skip + 1);
+ }
+ 
+ 
+diff --git a/fs/squashfs/squashfs_fs.h b/fs/squashfs/squashfs_fs.h
+index d126db0533dd..8fcda5003c7c 100644
+--- a/fs/squashfs/squashfs_fs.h
++++ b/fs/squashfs/squashfs_fs.h
+@@ -105,7 +105,7 @@
+ #define SQUASHFS_XATTR_PREFIX_MASK      0xff
+ 
+ /* cached data constants for filesystem */
+-#define SQUASHFS_CACHED_BLKS		8
++#define SQUASHFS_CACHED_BLKS		CONFIG_SQUASHFS_METADATA_CACHE_SIZE
+ 
+ /* meta index cache */
+ #define SQUASHFS_META_INDEXES	(SQUASHFS_METADATA_SIZE / sizeof(unsigned int))
 
-base-commit: ded8be76c0fa9ec26ffa03e8da27c0f60f0c8c1a
+base-commit: a96e503e1ea8fb1f6cfce089fe1d4ea76dad4470
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
