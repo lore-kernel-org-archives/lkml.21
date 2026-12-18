@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584624;
-	b=aEFjbQScVUCmWyfCu+ROFnwA8tI1dfgmfyohdovClInW+fy3CKMp0W+semNkm9qIEsS3
-	 cwu7nLDfp5sPHDIBKhKjDlrXJevq/Hc+mPYHK+mUGJkhG8yJJD0s5EYg6FvtVZzOYUL1S
-	 j7OEI6Q2OvtDXS9nSqwagX4bae4+rVAB8u1EzB08KSH9Z0yXA2O+PveM+z1zHkJu2ku+z
-	 6PU08hK5DMMDXSsp2deZzzDKS6af/dLUKRitg6GJ6h1XZOiNE7dnuJ2TzA8Piecwl8u/K
-	 HGON5dCV7z+aFkKAwOlX9Xe3cwFRlVX1ihfMtbTtZZBS0TOIMpo6fh27QH8HFqLCfhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584624;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	b=ldtWXTpd4QtWGCAa/5aAt52gXror8pwWRUjHPUIpqk2lWdtGk6TAAjjW7VXbe4ilJQv6
-	 /jSyAvzVdRzdf+s9/20YoiPkBWP/00Q0KSScpYj1UcnF9Rs0Ia/DRiXfHyn+6O2ORAb2+
-	 vNYvD9JK/LO5xym2yZSszbSpJ/WDBtfLPr0jxOlG5f+1CgS08mn9eWEf6yvYqgSFMKbhS
-	 90lcsyNL0jCAH08fW6npWfnoRvHHgIQTLwlMoDXV/kqaIdr+kR9jcwV0/BWUZ1WsJHYsg
-	 k+m6jZ1XyU15QKbm+o8qTHamkWsRpUWos2KXKNUT0wZZqr/9Z5YA8smwzAysfX6c78A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797584702;
+	b=390QZr6NvCkF+KyioOeFlf4ldKnb9fhUaIybytqA3aACjirVhJd9JyDOD6vyZkwjTU4+
+	 BoL3iBaHH+rQqmGYl/93yBVDvJJQqW1g3Woyfz9B7zbe2LZqbVx2y718P+pI+xS0PXpub
+	 Uug+VqHTIXHMpc2R2xAgjZYAGCPr3jwvlIPu7kIabaPDDwMlVL5HME9DloQZ7y0OIYpSG
+	 dCswgEFpVkkJ2iQ3rgX7YzGZHly5BB+rCBjCL8GW8hpHz79oSyZJ37MBr/7cwQYotNZHq
+	 SPxELZ/2eVSEcYsI8BAiSAZam/4sJWOFKs54+3VgBWBeUR+rQ1JW73ZBCakPspstUhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584702;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	b=EEfhOm8AzJPEB/RUIszPcwsmOSejqjwpy3ZfT8lazIgklJ73ikBGhhL49FuCiRg77fsa
+	 DdBg2UA2aMu7Nqqb9+ugE58ajTX9kSRoAe7dewCIFfwkJ2yi06qA68StpgdUqmPY5i0fi
+	 1YQX50hN1SaXo6kk4NRjKsoPpebPNWhFD0ouukDAAfY2DAYV+Nf+ychsU6S6K1a65ET4k
+	 ec/HlBW4/unW0cqtXrgsElDLzZcTkdoMteZ/wniUauntFoXLd+slTzoKN8SDF0sfbF/cp
+	 yngxlxkRRLZYgBKUXkSI9dRmiYEB5UCTij3kte+V+uuOFKsc7n98PdGYd7CHb2/q3cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4QAn9yD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CF606A32D;
-	Fri, 18 Dec 2026 09:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DB1606A32D;
+	Fri, 18 Dec 2026 09:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B08D1F000D9;
-	Fri, 18 Dec 2026 09:03:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4QAn9yD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797584702;
+	b=Ri4fu74Kwrfa/rCuH2gcTNAOB1TuA1HZ7Sca7q/Z6iS4qaLrng7zctNTAYhU0glo3MHp
+	 nauhMyCZ7smpeqBOsMghRsaNpkg/RHUxQdenwVpeX3FF5KRAS0xob25iKIGQGBGnglmM5
+	 Iqm3XY6m5olPWqYy9z1DLkLfsSV0qStI4i2wmfsiSGpKJqviaPvF59NcNRe4rPz9fM2Ff
+	 ntYDgjcjHBksSUo/oy26BvX3yoroP9VYKpyJ768lLWJLxhpXGVKQfG5FEPCiOejHLn91q
+	 h1DKl8a7UeydT+kiIxj9BBfhRY7lPU2e7+SlgKuLI1LZgVCV1vy9/6NqSSslDG3or6A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797584702;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	b=0PnkR1+uubvcA6CtuTuovXz+ETBu9KEFwSUandObkhyT/kNEjKv54VK1ENVr+QDe9VSC
+	 9zq+ZkQ77N72U1EmrTUGGq0MY/1cEV06MPSGzcglQat5EmlwlgnGY9foihgjSL9Ad37/f
+	 zI+WSUpZOHnApgzJNV6eYoHJTPE64gZn/gCz8NKhrqR9DBzbQJj698Zg7ZnbI7XZcvEzv
+	 vZYfm7PtRGHdT5Tr0wCqj3Rfq3q/ADJmbWADIloKAnS2jL3MOnTPcazc0NSMP/+uXeLfm
+	 CwfY74gTabebpD4QOWIFc+zIM2gD0Ewltt4dJw2PhiP0qcgZ9zEG3aUnzLny4/p5+ag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A261C1F000D9;
+	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584624;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PZvCq8KY/nSeNc4yu9iZTL0EcXDVBcZvMGziewMpHkg/ZFq+lhAj+UVUOiOMzQrBz
-	 ZtGhxG0QLGp8YtGZpg76PmzH5c1fqoooCnlG2jGrkaxNRG3YQ5UcdaoeWwBT+BZgy6
-	 SxaZyoLHA35s/u1ZZX9x2X4rXmLr7DMmNOa+Stf3BU7lu5qwpe4jWQSCno/C46aBV+
-	 cyv8xCiqO4QgrafOL1pY/70AyCd0mfyURg+414IACoVkBCctLY1tWw7vrn0zpOZBl1
-	 7ipdRX+rANCcZuNCeOUoLpZ1KSG0Dq9/BZaEQACVjgR+s5Q1qiuMHou9ZlKHISlUOO
-	 /qGEAbFnlaQ5Q==
-Message-ID: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
-Date: Fri, 18 Dec 2026 10:03:37 +0100
+	s=k20260515; t=1797584702;
+	bh=0tQvGPqFABmeBMFLf/JeiTj+NATPE9FhsC1EJRUygjE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=i4QAn9yDb4GLwy0ZqyqEbagQSZFK4ddhPdu+qTf68GSG8k+BtlJf/cyEJ8pIx1hi6
+	 dCvuzWTI/lnt7sz45VyFK1e/kSW2g6LMn272C3llORevISYE0EfonqTLKW7rvMmKHa
+	 BJSsXm3Ev6NvrRg6GbDWzm53ny7SucOX/HTs9ypsC3QdGS/CRV2SNliEflxd1xyGo1
+	 4I8N0LPVo4ftLGVsX0HOsdsrbaVcgYIkMzmhxbbxh2tdEGQegiYbkeomwZbIdtttcE
+	 ZQtopg0rykPWRfdo75bfUmepBQL0OKtEPWMb1fzrGM6+qFzv+9kLhbTur/5JS49BYi
+	 wySzFMeOEBsGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1AC69528A3;
+	Fri, 18 Dec 2026 09:05:01 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Subject: [PATCH v7 0/7] pmdomain: rockchip: Add RK3572 power domains
+Date: Fri, 18 Dec 2026 09:04:29 +0000
+Message-Id: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,143 +83,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
- mptcp_reset_tout_timer()
-Content-Language: fr
-To: Ian Rogers <irogers@google.com>
-Cc: Mat Martineau <martineau@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
- netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261214181332.532193-1-irogers@google.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214181332.532193-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XPTU7DMBAF4KtUXmM0M/5Jwop7IBaOx6YGNW6TE
+ oGq3B2nCJpIKCyf9Py98UUMoU9hEA+7i+jDmIaUuxKqu53we9e9BJm4ZEFAFoGUdMyyza5nmd+
+ UqUh6eTxwPrjUSYpA7BBVbYMowrEPMX1c9afn7zy8t6/Bn2dybuzTcM7953V+xLn3s0R/LY0oQ
+ UILkWvjFIbweDrd+3wQsz7S8v32pSMVqGqYWVNoyOMKUkvIbkNqhoAtalbc0BrSNwhBb0O6QGh
+ 8rFvjbDDNCjILCOttyBQooosNlv9ppVeQvUEE/0C2QBbAGbKlX/MvNE3TF7i/4iw5AgAA
+X-Change-ID: 20261023-add-board-ok3572-c-pmdomain-2f02da11386e
+To: Ulf Hansson <ulfh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Elaine Zhang <zhangqing@rock-chips.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Lina Iyer <lina.iyer@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Cunhao Lu <1579567540@qq.com>, Finley Xiao <finley.xiao@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797584699; l=6355;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=6Tow0Z9GRJM9jgwslS8Phtc+VqJXN8vrD8bnE9PJFE0=;
+ b=5rNFLbi/w/EzQFiXvIsQWiTzDfYZMfy5b+Iry2CHBq5e8qsszAs3QP0VuY9od8eBXWRE6Wjh9
+ SSyqLn5KEYaCgBA7vHrSz6JDIBQOpIn8jp+g7ukAPO4Ngv42NEVewgX
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
 
-Hi Ian,
+This is one of the subsystem submissions for RK3572 support.
 
-On 14/12/2026 19:13, Ian Rogers wrote:
-> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-> `tcp_jiffies32` timestamp (often in the past, e.g. set via
-> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
-> 
->   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
->                   tcp_jiffies32;
->   close_timeout += jiffies + mptcp_close_timeout(sk);
-> 
-> However, promoting `probe_timestamp` to `unsigned long` before
-> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-> and `tcp_jiffies32` has wrapped past 0,
-> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-> value near 2^32 instead of a small negative delta, arming
-> `mptcp_tout_timer` ~49.7 days in the future.
-> 
-> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-> avoids two separate volatile reads of `jiffies` and skips reading
-> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+This series adds the RK3572 power-controller binding and power IDs,
+followed by support for the 13 domains outside the NPU power tree. It
+includes system GRF firmware shift-ready checks and genpd startup
+protection for boot-enabled IMG, VOP, VOP_PRE and VO.
 
-Thank you for fixing this! It looks good to me, just a small note.
+The RK3572 SoC has eight CPU cores: two Cortex-A73 cores and six
+Cortex-A53 cores. It also integrates an Arm Mali-G310V2 MC1 GPU.
+The OK3572-C board provides two Gigabit Ethernet ports, three USB3 Type-A
+ports, a Type-C dual-role port, eMMC, microSD, and UART.
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Testing was performed with Debian 13 minimal and Linux 7.4-rc2 on the
+OK3572-C with the FET3572-C module. Shared peripheral tests were run with
+the system booted from SD, while eMMC validation covered the complete
+boot chain.
 
-(...)
+Passed functionality:
 
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index cef861ea026e..12ef18ac4734 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -3123,19 +3123,23 @@ clear_scheduled:
->  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
->  {
->  	struct sock *sk = (struct sock *)msk;
-> -	unsigned long timeout, close_timeout;
-> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-> +	unsigned long timeout;
+- SD and eMMC complete the firmware, kernel, and root filesystem
+  boot chain.
+- UART console works at 1500000 baud.
+- SD read/write and data persistence checks pass.
+- All eight CPUs start; CPU frequency scaling and hotplug checks pass.
+- Both Ethernet ports obtain IPv4 addresses and pass bidirectional file
+  transfers.
+- All three Type-A ports pass USB2 and USB3 enumeration, data transfers,
+  and reconnect persistence checks.
+- Type-C host and device modes pass in both plug orientations. Physical
+  reconnects correctly select the expected device, host, and device roles
+  in sequence.
 
-Sorry for this picky note, but in net, variables are declared by
-following the reversed Xmas tree order:
+Stability:
 
-  https://docs.kernel.org/process/maintainer-netdev.html
+- Repeated cold and software reboots complete on SD and eMMC without
+  data integrity failures or power-domain transition failures.
+- A combined CPU, memory, network, SD, and USB3 stress test completes
+  without a crash, lockup, CPU offline event, or thermal shutdown.
+- Ethernet error and drop counters do not increase during bidirectional
+  network tests.
 
-So it should be:
+Power-domain validation:
 
-  struct sock *sk = (struct sock *)msk;
-  unsigned long timeout;
-  u32 probe_ts;
+- On OK3572-C, 10 domains completed 1,030 runtime-PM cycles. The tests
+  verified startup-protection release.
+- Eight return-value injections on OK3572-C after successful operations
+  checked idle-exit and firmware-readiness rollback, original errors
+  and saved QoS. Retries succeeded after removing injection.
+- 124 host model cases using the driver and genpd pass ASan and UBSan.
+- Host fault injection covered normal power-on and late ON after a
+  polling timeout across all 13 supported domains. Retries completed
+  idle exit, shift-ready checks and QoS restore where applicable.
+- Panthor jobs passed with and without domain-supply
+  across runtime PM and suspend-to-idle cycles. Jobs also passed after
+  an injected GPU power-off timeout at probe. The GPU regulator was
+  always on.
 
-  probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
+Untested hardware and paths:
 
-  if (!fail_tout && !probe_ts)
-          return;
+- NPU
+- PCIe
+- GPU rendering, DVFS and physical supply switching
+- Video output and audio
+- CPU rates above 1.2 GHz and voltage scaling
+- Other low-speed external interfaces
 
-TBH, I would be fine to let this pass, but on the other hand, I guess we
-will get annoying patches trying to fix this later...
+Some files in this series are derived from the Forlinx OK3572-C BSP
+Alpha1. Thanks to Forlinx for their support.
+Thanks also to Rockchip's David Wu, Elaine Zhang, Finley Xiao, Frank
+Wang, William Wu, and Ye Zhang for providing the driver source files.
 
-Do you mind fixing this in a v2, please?
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+---
+Changes in v7:
+- Rebase onto the next branch of Ulf Hansson's linux-pm.git tree.
+- Honor domain-supply on the GPU domain.
+- Complete GPU power-on if shutdown at probe leaves the domain idle.
+- Link to v6:
+  https://patch.msgid.link/20261208-add-board-ok3572-c-pmdomain-v6-0-600a5260268d@qq.com
 
-If you send a v2, Clashiko has a small note about the commit message not
-mentioning why probe_timestamp is now read with READ_ONCE():
+Changes in v6:
+- Limit driver support to the 13 non-NPU domains.
+- Fix retries after late power-on or a failed power-on rollback.
+- Handle genpd initialization failures in a separate patch.
+- Move PMU register handling changes into preparatory patches.
+- Link to v5:
+  https://patch.msgid.link/20261118-add-board-ok3572-c-pmdomain-v5-0-f1af919dd434@qq.com
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214181332.532193-1-irogers%40google.com
+Changes in v5:
+- Rebase onto the next branch of Ulf Hansson's linux-pm.git tree.
+- Link to v4:
+  https://patch.msgid.link/20261104-add-board-ok3572-c-pmdomain-v4-0-15cf8b5a6e59@qq.com
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+Changes in v4:
+- Drop generic pending-state tracking and power-off recovery; reuse the
+  separate power-on rollback fix for firmware readiness errors.
+- Support all 14 domains, including NPU voltage-domain control and
+  cleanup after failed transitions.
+- Retain boot-enabled IMG, VOP, VOP_PRE and VO domains until sync_state.
+- Use firmware shift-ready naming for the GRF status.
+- Build ungate write masks with unsigned arithmetic.
+- Link to v3:
+  https://patch.msgid.link/20261026-add-board-ok3572-c-pmdomain-v3-0-70d614d3d921@qq.com
+
+Changes in v3:
+- Track incomplete shutdowns to preserve QoS and complete firmware updates.
+- Preserve pending memory resets across shutdown and cancel unfinished
+  power-on requests.
+- Attempt to restore the domain after power-off errors, while preserving
+  the original error returned to genpd.
+- Link to v2:
+  https://patch.msgid.link/20261023-add-board-ok3572-c-pmdomain-v2-0-79ddd42e92c1@qq.com
+
+Changes in v2:
+- Split the original RK3572 support series by subsystem.
+- Track low-level power-on and restoration separately. Retain unfinished
+  memory resets across retries, avoid repeating completed resets, and
+  preserve QoS snapshots when shutting down after a failed power-on.
+- Link to v1:
+  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
+
+---
+Raw dmesg: see the v1 cover letter.
+
+---
+Cunhao Lu (6):
+      pmdomain: rockchip: Use an unsigned clock-ungate mask
+      pmdomain: rockchip: Allow per-domain idle and ACK status offsets
+      pmdomain: rockchip: Allow a per-domain clock-ungate bank
+      pmdomain: rockchip: Support active-low power-chain status
+      pmdomain: rockchip: Handle pm_genpd_init() failures
+      pmdomain: rockchip: Add RK3572 power domains
+
+Finley Xiao (1):
+      dt-bindings: power: rockchip: Add RK3572 power domains
+
+ .../bindings/power/rockchip,power-controller.yaml  |  17 ++
+ drivers/pmdomain/rockchip/pm-domains.c             | 244 +++++++++++++++++++--
+ .../power/rockchip,rk3572-power-controller.h       |  30 +++
+ 3 files changed, 267 insertions(+), 24 deletions(-)
+---
+base-commit: df8979f53af17d5c2e3eaeda8c751cef78ef0f87
+change-id: 20261023-add-board-ok3572-c-pmdomain-2f02da11386e
+
+Best regards,
+--  
+Cunhao Lu <1579567540@qq.com>
+
 
