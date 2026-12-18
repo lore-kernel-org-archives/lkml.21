@@ -1,66 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592235;
-	b=PtTx3vLes5UcmiUs+hBP6PoxvBEvtPP8aKAr3vTJncoAtxod2nT0vGZPrp41g8kA9QtF
-	 DOmg4b9GLhvbtlNoOyYWb4DFpCb7jQzWjGPAjh8lM6/7zqQz7R49fpyH3gwfHjeMb1r2P
-	 +LxjjicO+zuo3MhlSiK5I8c0aI4dxapXfAA+XIPMz1v2C1lPGVnh0+PRSBp+VLfvkPe9n
-	 aryNlMr2URIGk3S2M4zMaK0c5DyTrakPMZuyMlyZWtitI77jS9DoWD0JhRr8nXehG+oty
-	 IczKWcBMn52YC0SRBHRwKkSQm79mhSrdPXoWP7MUTGpZ7j7wcFYo4T8EqU39p7fPjzA==
+	t=1797592296;
+	b=MYumRBI1auic6JU7J0aV256D7n/s8rwnw2LeGASqIg/ZXF8RfTjXIZjKZzN7GJaf7bd2
+	 +/WkWhL90lEX9UVl9mEDGHITVoMELdG6Jg0tlM4nrRe4UsV5K/GUL6FGHmP1Cy33ZJ3Ws
+	 sS44wOrcrSJBJ5wGJgwnYrbP0r2sRo3VoXracIkbz+i+GHGNk1xrs0QKw7HDIyAhmv/wb
+	 JENvZErdQUm/LgZmU3pTliGVYYtF9d9gSiRh/dQ4SUlaWveggg7p28L/4MIxHDRE29Bz2
+	 AijL1L2Y/56ExG2z3cgZ8UPYO1ZlZroXK2id+OkhCNlz1wwbo5dIEjBUNJd8XgvmzEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592235;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=U3/aPPa1c510DfnayG9GIAce8/1PV9To2H3alJBROSE=;
-	b=OqzsZ+TDA7Z+rH0NresrW/IIxEGtx+5SXHeulQNiFOnfwx9040+IQzpWJqAy3zDKkIj/
-	 iuxyVtQSjW+K2OT4dUtzXxds5+r/0yDtb3poupJFNh6pk3zCDEs/08cEKHdLFS68vDHmz
-	 +qAwhCjKsa436ozE3unniYL9nbYFQ0N+0fWTOhrpTbJoXpKAg7aMy04arYcg9Sx5nfLxv
-	 82g/FeXPKTzzixvDvCz11vQfMNniHDK8jlEv8h9n3kOx7T7Jv2TfSd4dpyaHkO42mYo5k
-	 WW6LMSbR3NT9cvPsmaXb3rCj/rYq6zcMoXf85oS8XeoE0e4T1L3K5p5atUFMK4VEKTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+	b=2rCeXmHSAfBU9XkvrG2lSbcWNIPNzd7BtUFvuiNEsARxSbxHSipwF62IWaavL7PVGFEm
+	 WZRp77rlII2plECKYg39mJwiboa0QarkbaJRLDItTw07WsiPwuQx/cp3BYFO1ayXvEUzW
+	 8TM0JI+VEzqrQ/2fHcI1yluHGkESoqCUHyyUx9+l8ADqFGTO8GMMFXbsdX3RPddOZXdq+
+	 16aUw/zyakXE0MLvYLx/82cI0UubEpU//J/vn0/c2BLz90ps8DKMhKmZTtNEumkzSyxme
+	 GGAW9x/LIDPVPhI+rxY61PYdsRFVc4sRAdrL+lIIsE5VuYtg51u6Ws7tH3q5DzN4frA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=e5w9ySp4;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mM3tMYRa;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76415606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76415606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7F8606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B7F8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=e5w9ySp4
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261218111027euoutp01c63e60db1b4e8a7c7802473e0ae0d70b~yVJtbcjdy0833308333euoutp01K
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:10:27 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261218111027euoutp01c63e60db1b4e8a7c7802473e0ae0d70b~yVJtbcjdy0833308333euoutp01K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797592227;
-	bh=U3/aPPa1c510DfnayG9GIAce8/1PV9To2H3alJBROSE=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=e5w9ySp4YItwRdUUTaKFDINd1skUHTeI6xoobkr4mtgCW+M6ajni9w291nXoVVzXO
-	 JaZzU8beCw7Ekhpy7HqPFpeDxyaY2h7TobhngJKM1x1YIhOD3N5LTqYV4jOC+JNisj
-	 AsgMaFtPsMzwOPmsKqw3mIXzAHW1FjpNnrwvih5g=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261218111027eucas1p1e7ff72137476493598cca0cd90b3a0eb~yVJtG3_UD0878708787eucas1p17;
-	Fri, 18 Dec 2026 11:10:27 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261218111026eusmtip267fe2a724eebab2e47fdeafbff0904c1~yVJsgJ3kR3199331993eusmtip2_;
-	Fri, 18 Dec 2026 11:10:26 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, iommu@lists.linux.dev, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>, Jakub
-	Kicinski <kuba@kernel.org>, Magnus Lindholm <linmag7@gmail.com>
-Subject: [GIT PULL] dma-mapping updates for Linux 7.5
-Date: Fri, 18 Dec 2026 11:54:17 +0100
-Message-ID: <20261218105419.3571860-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mM3tMYRa
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so992722a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797592295; x=1798197095; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+        b=mM3tMYRaa7zdbIbwvkz20YA0gfN4TvjO0ASciU/jrTbAXJL5GeMVd7oAR8xQJX9zOJ
+         E6FusHFqMrPbhVQ3aquOBJfxnHSk6IbLTg+PDpfiLqHtdteMzF/OjqUG+8ynCslquSbt
+         DH3vALvtCCUJPaKxc51dMh1DCLmp9uCGNja6Gf4UtthbYPvEUMX30B4mmXwjIxX0aXnl
+         TtOt5H9O4sWKmj1cVlJEjP4f2l1eJuX6TICWBF+2T36gUm8DYjFhTzjnKcI7+LqRSW5K
+         bBorwOUj0FmdKgsL/WMuATy82KCBZJuerU6Bmouym4yakp2uxQ0z4Yy7VbBlkGWTP2i8
+         /Vfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592295; x=1798197095;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kziilGiHPI+YN2hXTLO7hhDhzFaqRnjqH/FIRM8dupw=;
+        b=FixEZMjy63uD81NmukfGkAqeW6DpxCfoW0MBo9Z501F06c5H0amG4E+Z/0F8dJ+5i7
+         H57OsoRge27YEqnIAxttzUv3ICn5JQrROfTpsURSx/j4NhT2AoAA1X10pQ4Cj8550pb9
+         RzQ1D75HRU/vfdphPV1fKC1QIZlY61jNtakW1KBlvOoybnnrAc4GD9fQ5tKF+eb6WUzR
+         lgSr/3aOfI3MUUgaAlWjV2KJ/6fdltN6qRkXYGu22K+kwwMhbMIKOV/ms2DjyTFGSMVW
+         Fv5Wz24x8qs30sV3RnhuS1sOKCNZJBjlJuFYrRU+8YaArRX7qDahaPrg7Qu29D0oZxkI
+         Zf2Q==
+X-Forwarded-Encrypted: i=1; AL+hErG2j6WRMwP5lD5+Dh4t2bYGo5dOU2/MKjJB8Y2b+oE38jy1M3xEvPXFwPTHcoLWgo4a6WmwS9K/Yr1Fp+w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0Qmg47wNBtZz33KypYY9lKHhKawJKW2R2+zVKbuRYtng8BRSW
+	E9uMemeBIAotclPBWW81cwuMlRgeL9XRvCCs4dd+jD5tjplWeOQY1UvH
+X-Gm-Gg: AZFdTZfT9kdfwl07gYsRJtUvUBzmYlYxzYNd2Ff+Yp5YS+xwaaPC9uASSJKSeD8eYs2
+	o+0gEhFNjmebmZ2JJXSkGxFGHAv1D4KBvSKiyLw0wUKm22cGWc/t/TjbYwp2X2cPe6CBzCHjUpr
+	MIys3dvPovxIliVEg3WFPMNrokRKtFxYX2M+5TnwhLkO+4xOQ8Yhh+I0ZemGr7HfBDKu16LHCH2
+	iLuKXQLTeNIwY/+ADRIlNodLkGHrtl/m+oZXPmuwy1WBJ+BzJTme9mRq6nDqCufdGzWdz3lKC6W
+	NDLvF7/5+rU0T9oNCTyCCinsYinuzIJtUr+AZ5HQmZ1sigDqXxG11aO/3ult9fAr1cbeiyw6e/9
+	u+k+1xwa+5ndoFQIeXVF79shJYXdDORJNVFrvUx8TfpIa3J6AzXo6ghyCG6MW8KlAQ6LFG1az8C
+	pNplWHVsZKinbVOPJXqOOBtcb8q11YDOYpoPFXrnkS5oFr5mUSNrnF4sR4EQ++s7lVtmpQji4Z5
+	OQ+NZs1nuEPk9tPtzSvqnQgAL9wnbvQf2MpzHOntOGmTkgHlM39nLX3G+ZHYS+8o3+Nd3FmuSVh
+	dK7w4poGI1bop57x4AvPxZ5NEZrB9Fl+igWVrWRr2TO8rYZAvEczvgZYy9wiaJ35qI2Xh02/pT2
+	/uV0/9Rb6SLi+oKNaWKvMgBhWKyUxOgRjpQSNyM+MnqmDyQdv/pl0y3HNdYNe+xVEfOQUu1+yOH
+	j+ANJ88Vqm/eyA6E4=
+X-Received: by 2002:a17:90b:17cd:b0:3b9:31dd:333f with SMTP id 98e67ed59e1d1-3b98f685582mr1628949a91.28.1797592295411;
+        Fri, 18 Dec 2026 03:11:35 -0800 (PST)
+Received: from [192.168.50.20] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3fbd512dfsm3317090a12.25.2026.12.18.03.11.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:11:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,136 +90,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261218111027eucas1p1e7ff72137476493598cca0cd90b3a0eb
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261218111027eucas1p1e7ff72137476493598cca0cd90b3a0eb
-X-EPHeader: CA
-X-CMS-RootMailID: 20261218111027eucas1p1e7ff72137476493598cca0cd90b3a0eb
-References: <CGME20261218111027eucas1p1e7ff72137476493598cca0cd90b3a0eb@eucas1p1.samsung.com>
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/2] mm/mglru: skip lru_gen_age_node() during
+ boosted reclaim
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 18 Dec 2026 21:17:22 +1100
+Message-Id: <179758904263.351640.7755984798697389827.b4-reply@b4>
+To: Xiang Liu <liuxiang.277@bytedance.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Kairui Song <kasong@tencent.com>, wang lian <lianux.mm@gmail.com>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+ Sashiko <sashiko-bot@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>, Bo Zhang <zhangbo56@xiaomi.com>
+In-Reply-To: <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+ <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+X-Mailer: b4 0.16.0
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Xiang,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On Wed, 16 Dec 2026 16:47:12 +0800 Xiang Liu wrote:
 
-are available in the Git repository at:
+> Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+> when !sc->may_writepage || !sc->may_unmap.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mszyprowski/linux.git tags/dma-mapping-7.5-2026-12-18
+Looks good to me.
 
-for you to fetch changes up to e264120ed55a981479dd004fed19cc5e95a0a1f5:
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
-  dma-contiguous: reject missing and empty CMA cmdline parameter values (2026-12-08 13:36:41 +0100)
-
-----------------------------------------------------------------
-dma-mapping updates for Linux 7.5:
-
-- new dma_alloc_coherent_node() / dma_alloc_attrs_node() API for
-  NUMA-aware coherent allocations, with the node passed down through the
-  dma-direct, dma-contiguous and dma-iommu paths; this lets networking
-  drivers allocate rings and buffers close to the NAPI-handling core
-  without set_dev_node() tricks (Jakub Kicinski)
-
-- fixes for DMA_ATTR_NO_KERNEL_MAPPING allocations in dma-direct: zero
-  the allocated memory and do not skip cache maintenance for highmem
-  pages; arch_dma_prep_coherent() is now required to handle highmem and
-  was fixed accordingly on xtensa, MIPS and powerpc (Marek Szyprowski)
-
-- dma-debug cleanups: skip debugfs registration when dma-debug is not
-  initialized and remove an obsolete mapping dump helper (Avi Weiss)
-
-- minor fixes and cleanups: eliminate a spurious CMA allocation warning
-  in atomic_pool_expand() (Maximilian Heyne), use system_percpu_wq for
-  dynamic swiotlb pool freeing (Kohei Enju), allocate the restricted DMA
-  pool slot array with kvzalloc() (Zhendong Liu), reject missing and
-  empty CMA command line parameter values, fix a stale dma_map_benchmark
-  path in Kconfig (Zenghui Yu) and remove redundant 0x prefixes in
-  messages (Thorsten Blum)
-
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-
-----------------------------------------------------------------
-Avi Weiss (2):
-      dma-debug: Skip debugfs registration when uninitialized
-      dma-debug: Remove obsolete mapping dump helper
-
-Jakub Kicinski (11):
-      dma-mapping: add dma_alloc_attrs_node() and dma_alloc_coherent_node()
-      dma-direct: add dma_direct_alloc_node()
-      iommu/dma: pass the NUMA node to iommu_dma_alloc()
-      dma-contiguous: pass the NUMA node to dma_alloc_contiguous()
-      eth: libwx: restore the device's NUMA node after ring allocation
-      eth: libwx: use dma_alloc_coherent_node()
-      eth: ixgbe: use dma_alloc_coherent_node()
-      eth: xgbe: use dma_alloc_coherent_node()
-      eth: fungible: use dma_alloc_coherent_node()
-      eth: mlx5: use dma_alloc_coherent_node()
-      eth: mlx4: use dma_alloc_coherent_node()
-
-Kohei Enju (1):
-      dma: swiotlb: Use system_percpu_wq for dynamic pool freeing
-
-Marek Szyprowski (11):
-      Merge tag 'dma_alloc_coherent_node' of git://git.kernel.org/pub/scm/linux/kernel/git/kuba/linux into dma-mapping-for-next
-      xtensa: write back dirty lines in arch_dma_prep_coherent()
-      xtensa: handle highmem pages in arch_dma_prep_coherent()
-      MIPS: mm: handle highmem pages in arch_dma_prep_coherent()
-      powerpc/mm: skip kmap for lowmem pages in __dma_sync_page()
-      powerpc/mm: handle highmem pages in arch_dma_prep_coherent()
-      dma-mapping: document that arch_dma_prep_coherent() must handle highmem
-      dma-direct: do not skip cache maintenance for highmem pages in no-mapping allocations
-      dma-direct: zero memory allocated with DMA_ATTR_NO_KERNEL_MAPPING
-      Merge tag 'no_kernel_mapping_fixes' into dma-mapping-for-next
-      dma-contiguous: reject missing and empty CMA cmdline parameter values
-
-Maximilian Heyne (1):
-      dma/pool: eliminate CMA alloc warning in atomic_pool_expand
-
-Thorsten Blum (1):
-      dma: Remove redundant 0x prefixes
-
-Zenghui Yu (1):
-      dma-mapping: fix stale path to dma_map_benchmark in Kconfig
-
-Zhendong Liu (1):
-      dma: swiotlb: Allocate the restricted DMA pool slot array with kvzalloc()
-
- Documentation/core-api/dma-api.rst                | 17 +++++++++
- arch/mips/mm/dma-noncoherent.c                    | 10 +++---
- arch/powerpc/mm/dma-noncoherent.c                 | 16 +++++----
- arch/x86/kernel/amd_gart_64.c                     |  1 -
- arch/xtensa/kernel/pci-dma.c                      | 12 ++++++-
- drivers/iommu/dma-iommu.c                         | 30 +++++++++-------
- drivers/net/ethernet/amd/xgbe/xgbe-desc.c         |  6 +---
- drivers/net/ethernet/fungible/funcore/fun_queue.c |  8 ++---
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c     | 20 ++++-------
- drivers/net/ethernet/mellanox/mlx4/alloc.c        | 12 +++----
- drivers/net/ethernet/mellanox/mlx4/en_cq.c        |  9 ++---
- drivers/net/ethernet/mellanox/mlx4/en_netdev.c    |  2 +-
- drivers/net/ethernet/mellanox/mlx4/en_rx.c        |  5 ++-
- drivers/net/ethernet/mellanox/mlx4/en_tx.c        |  5 ++-
- drivers/net/ethernet/mellanox/mlx5/core/alloc.c   | 24 ++-----------
- drivers/net/ethernet/mellanox/mlx5/core/main.c    |  4 ---
- drivers/net/ethernet/wangxun/libwx/wx_lib.c       | 22 +++++-------
- include/linux/dma-direct.h                        | 11 ++++--
- include/linux/dma-map-ops.h                       | 20 +++++++----
- include/linux/dma-mapping.h                       | 14 ++++++++
- include/linux/iommu-dma.h                         |  2 +-
- include/linux/mlx4/device.h                       |  2 +-
- include/linux/mlx5/driver.h                       |  2 --
- kernel/dma/Kconfig                                |  2 +-
- kernel/dma/contiguous.c                           | 22 ++++++------
- kernel/dma/debug.c                                | 44 +++++------------------
- kernel/dma/direct.c                               | 31 +++++++++-------
- kernel/dma/mapping.c                              | 40 ++++++++++++++++++---
- kernel/dma/ops_helpers.c                          |  5 +--
- kernel/dma/pool.c                                 |  2 +-
- kernel/dma/swiotlb.c                              | 10 +++---
- 31 files changed, 217 insertions(+), 193 deletions(-)
-----------------------------------------------------------------
-
-Thanks!
-
-Best regards
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+Thanks,
+Aveline Noir
