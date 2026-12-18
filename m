@@ -1,44 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.129.254.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561170;
-	b=gV84qBoA+H6FDhAOceBAv2JMaXLEnrPq7szCJHNyZMKBOgSU3398vqXYlEgJP6NBmPDr
-	 nZrJj+vQ/2++FThFSjXTkrvaqehY0B0DELoEg6ljNLmAiIPJoUVRaICeEfj48J4BvtZTB
-	 ZTxW/uG2lP1QEOymkcIGrE/6QnP6kKMaQNb7Eq1vxMu0ggOoN1YaC/XVqSCMNVQU8h9Ne
-	 kDXrwveI8neNGeHIfRhe3LTYKLOUevDOHZOlUI1UQnJrnOz1xQ82EBcBVtoHB+LnyAtNy
-	 6CltMhr9Wx1EXTgdY4FR+FlapYrvnoWYM2+Be405ImV8OQsa6SSoqSxNOYAugk4le8A==
+	t=1797561212;
+	b=LB+dKbAlfejSZuqoE8K+XGekJ6Bp35MaMaXqAkg4Rye/HMgF8j8LA9hjQpYB1kl9444G
+	 jLckt1SQFo1AlWAdOHaXQu9h+YXgJ//MOIUF8g7S4Gf/tJ+LCbwj0VlZEyeVww9H6Fw+u
+	 nr0F+mFr9JYgIl1d2PTUC0tBU9WUxW0b25auco91SHV4skr7K1X8KWW+k5eeG+/VuPgER
+	 a4c4UckEIwmItj8ufnARY0PfPXHSiWQRylewcVXvmbipdr9TzxJPyUSpD/CKIenPJLWW+
+	 4kact5j9NMQyDPFqBHOY8VQRtkfbLfQCJqo7i9pMxdThPJS+NoTD81tpz67oB7nO6HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561170;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=EvmbWw/Hg2WmqONQ85PBMKWCg2O5cHPOXbRZoMxo8sc=;
-	b=gCMVn+3I4HN0QJSgqsl2bqYatly2C8qWH2Uko41eLmPcO/EX+ias2hEqImIksseLFU+7
-	 A5IlJzUm7TCdwnImQN/Ko/9iWyldNe2MuChZGFrCMa1hw6gIX+hoE59sdCT1QtE9o4Tyx
-	 96dIqtTTEP01JrOnGC4bawxcoaCXhvuryjdnZe5ADJOvP31Bz1M9zjHOsMzLrqbE2Bw5K
-	 EvZxovH9SB9l7Ueem4b90Vgdx+48FgxHu70n1noTp9BCFja2bjZ1EynW8+uKsRL3ccgWb
-	 y9V98S03cEfuuSOcIsQokCkpKUIAC0fIBiuAwMIeYEAwAn2PSF/LAq24yKzqiH0C3Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561212;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=F/cyjkMRRq+zove1wi57zH1YEotePjvRZU9HhTLGdlc=;
+	b=RwH+pBcvU5Zy2BJ8+7yyXojKprNaiGx3Mm1UruZjy6Xxw8w147IPwEItNNLm1G5UTUUh
+	 T9LLW429NoCENi2Blds3EkG7hFrzXId0ZxK5+C3/GWay5L42kfjwDNLP/m+iv6yJsmxYC
+	 4gjJBfgbL87A9dKt2Py+N6A+Oit9bjRxtiUTodrOcnYkbYf9khXzJIzS3LHY2uat2s5yr
+	 jd0zEaYp9mbYVZs8y9FcVTp1kYWJRbBFj2btO+3lr6wqQqizjr3+QcALn0D28In27dLrU
+	 mEAy6e1XrtktK6kJumh2pRlg2svTjTfJii0pAoby3woWynLN7+W1RrC6zHDKzeiqmGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T174W8nv;
-	arc=none smtp.remote-ip=103.129.254.87
-Received: from mail-m25487.xmail.ntesmail.com (mail-m25487.xmail.ntesmail.com [103.129.254.87])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i8Mfmlb0;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CC8606A31D;
-	Fri, 18 Dec 2026 02:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73CC8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCEA606A32F;
+	Fri, 18 Dec 2026 02:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCEA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T174W8nv
-Received: from [172.16.12.48] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 715ed598f;
-	Fri, 18 Dec 2026 10:32:37 +0800 (GMT+08:00)
-Message-ID: <7598fbf4-8e86-4e74-8549-fa04b780cb19@rock-chips.com>
-Date: Fri, 18 Dec 2026 10:32:34 +0800
+	dkim=permerror header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=i8Mfmlb0
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797561203; h=;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=i8Mfmlb0mVpVKN7sXEfHNHy/rpiRy0BDQEA8H7uuYTKJE12tdW/aQh0Gj/i/Btqe/gEp4oshsWG87CZKXGOCM+YviYNDk94I9TrwhirPWgUk7NLb5QTqgflop5Zrkg60kDPnbBm1fini8crd+9jagD/0UxvpL9QR/iSUxTQh274=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1046724|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0337708-0.0013463-0.964883;FP=17651284189670239348|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQgXkBi_1797561202;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQgXkBi_1797561202 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:33:22 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: Andreas Larsson <andreas@gaisler.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: greth: keep the TX rollback inside the descriptor ring
+Date: Fri, 18 Dec 2026 10:33:22 +0800
+Message-ID: <179756120222.231150.5914807997963165260@xiaopeng.com>
+In-Reply-To: <179756091866.3303.11547664594152174813@kernel.org>
+References: <20261218022403.136060-1-guozh23@xiaopeng.com>
+ <179756091866.3303.11547664594152174813@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,87 +63,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, Ivan Semenov <ivan@semenov.dev>,
- Alex Hu <alexyh@google.com>, linux-mmc@vger.kernel.org,
- linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>
-Subject: Re: [PATCH] mmc: core: Gate HS200 on 4/8-bit hosts and reject 1-bit
- fallback
-To: Mo Elbadry <elbadrym@google.com>
-References: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa286fe885f03a4kunmb41156d3505b1
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGk0eSVZLQx5OH09JSU
-	9MT0JWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=T174W8nvQOPdNV1KAXRrzd9V7jusIwDcFRCUPWbObVwnCJW1xHT6FmTaVmLJsd3SzaPbGrvmXwHBpRHsUbOSGKckbmlprbGUd5YdRDFgiRAT6FDlxUrvjV8lL0Bqjux1wwhBZonswB9hm152FwAo0IoASnV8frVw0Oh23W+XOeg=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=EvmbWw/Hg2WmqONQ85PBMKWCg2O5cHPOXbRZoMxo8sc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
+Hi,
 
+Thanks for the reminder.  The two missing pieces of information:
 
-在 2026/12/18 星期五 2:54, Mo Elbadry 写道:
-> JEDEC eMMC HS200 requires a 4-bit or 8-bit data bus, but
-> mmc_select_timing() invokes mmc_select_hs200() even on 1-bit-only hosts,
-> and mmc_select_hs200() treats a 0 return from mmc_select_bus_width()
-> (1-bit fallback after 8-bit and 4-bit tests fail) as success. When that
-> happens, mmc_select_hs200() returns 0 without restoring the previous
-> signal voltage, and mmc_select_timing() skips clearing
-> EXT_CSD_CARD_TYPE_HS200 and skips falling back to mmc_select_hs().
-> 
-> Gate HS200 selection in mmc_select_timing() on MMC_CAP_4_BIT_DATA or
-> MMC_CAP_8_BIT_DATA so 1-bit-only hosts skip HS200 cleanly without
-> logging spurious errors, and convert a 0 return from
-> mmc_select_bus_width() inside mmc_select_hs200() to -EBADMSG so
-> mmc_select_hs200() restores the prior signal voltage and
-> mmc_select_timing() clears EXT_CSD_CARD_TYPE_HS200 and falls back to
-> High Speed or legacy mode.
-> 
+ - How it was discovered: an internal static analysis scan of the
+   kernel tree flagged the rollback loop in greth_start_xmit_gbit(),
+   which was then confirmed by manual review against torvalds master
+   (db76e4b3b62c): the loop walks from tx_next towards curr_tx by
+   adding the loop counter to the ring index instead of masking it,
+   so a transmit that wraps around the 128 entry ring makes it walk
+   past the descriptor array.
 
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+ - Hardware: the change has not been tested on real hardware; GRETH is
+   a SPARC (LEON) device and no such platform was available.  The
+   out-of-bounds access was reproduced with a userspace copy of the
+   rollback loop built with AddressSanitizer: with tx_next = 120 and
+   curr_tx = 5 the loop walks past the 128 entry descriptor array
+   (heap-buffer-overflow, READ of size 4, 4 bytes to the right of the
+   1024-byte region).  The same copy using NEXT_TX() is clean.
 
-> Fixes: ff3206d2186d ("mmc: core: Fix eMMC initialization with 1-bit bus connection")
-> Signed-off-by: Mo Elbadry <elbadrym@google.com>
-> ---
-> Testing: compile-tested only on mainline v7.4-rc7 (ARM64 and ARM32,
-> W=1 with -Werror, CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n).
-> Runtime testing on a 1-bit-only eMMC host has not been performed yet.
-> 
-> Disclosure: An AI coding assistant (Gemini) assisted with drafting and
-> compile verification; the patch was reviewed by the author.
-> 
->   drivers/mmc/core/mmc.c | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mmc/core/mmc.c b/drivers/mmc/core/mmc.c
-> index a02b04938..3d82e1e4e 100644
-> --- a/drivers/mmc/core/mmc.c
-> +++ b/drivers/mmc/core/mmc.c
-> @@ -1502,6 +1502,8 @@ static int mmc_select_hs200(struct mmc_card *card)
->   	 * switch to HS200 mode if bus width is set successfully.
->   	 */
->   	err = mmc_select_bus_width(card);
-> +	if (err == 0)
-> +		err = -EBADMSG;
->   	if (err > 0) {
->   		val = EXT_CSD_TIMING_HS200 |
->   		      card->drive_strength << EXT_CSD_DRV_STR_SHIFT;
-> @@ -1566,7 +1568,8 @@ static int mmc_select_timing(struct mmc_card *card)
->   		goto out;
->   	}
->   
-> -	if (card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) {
-> +	if ((card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) &&
-> +	    (card->host->caps & (MMC_CAP_4_BIT_DATA | MMC_CAP_8_BIT_DATA))) {
->   		err = mmc_select_hs200(card);
->   		if (err == -EBADMSG)
->   			card->mmc_avail_type &= ~EXT_CSD_CARD_TYPE_HS200;
-> 
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+Thanks,
+Guo Zihao
 
