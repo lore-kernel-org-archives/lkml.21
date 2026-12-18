@@ -1,113 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598996;
-	b=jAikOqAe+BFWYJQfOUoKKdoq299Fxy6Ftoo4AtO1yfxg89WBC6ou9N33Y3AgX4Iej3xK
-	 KtwyfjtixlCLWNFz/QkdYMN/W8UDjXzpKBIFkz1iWVfGUSqcy5LMTdPmUf4t7PJuMETFh
-	 L1+2eaBDbbSS3ugc6xyBHx8t4ThbVKcWz1XqOEwHdMJncB61hXeHNzGxJtfphzk3uu2bV
-	 BNJ/BXfuR3oEhzNWFvnuCebH+i9laYY37FFkkYrvr94MKqHEWL0x+7QuaqOdwxXEIwqpo
-	 AabcI83JjQOEoeAKAhPKxFKTe/N3ZHfoA9eEJjTAmnndQpbYtYVD3CypZPIz+VC+o7w==
+	t=1797599084;
+	b=C8QTaVi3j+1Ba9M398V1e8z1XEtCE8rh4D/y8y+qU7C4X4BY2+8vusMraAuzYT88SHYc
+	 hOJUpnIdyUDrSG0YXzbXBZwVidxMI4C0ZR2BUGtsV+7T9adiDUdyNDGTFhsblDl89JztS
+	 SvIRNiAV6WdYP4NO8eOyXZGjqkybjumlQ3AXw6U+JR2+LqVOVry1OKidLbeeyG4OBC4ov
+	 MA5mHFotWyA3dHC/ViAe9fR6OQl0WcZbJv4yRZP8CnlTq9YTtTeHIEJiZl/pUL6vJIMze
+	 CuqIX2aRS+3DzK3im7O/3SzPB11/3nFYOBJa1WUiGF8ViBk+WOuAM3CrLjqbaAFOcWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598996;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
-	b=lCvE1/56Jb/ZdzWlOK6Qx2aIabcIVHs4bKUHa4e82Px2WDnkocrrL3EakNPR6afpOMKw
-	 cEOobNqqeuNC7g7D7Kveu4eLMuT6n6C93y5gVipne93k0KB72N8bboUyiqRD1N6eoyxUC
-	 myzfvtiw4JHa0v2y0YlaNSK/PMjdcl3mZRg4++6nh7DrNQGSg1uPZngRvWtN4cyc60yrM
-	 vMj4eX4bHMDiM1JeBDfN/dlG+4G7WeM52X5I4wjuy+tqnqimEXs/i1Lo+Ar0rlg+Ajm+D
-	 n+zNAL90BoZtZZUkpHkfbTcUwQbeAPUS1gx+T8UD+IuPLWzYZkhtECp8lXzvnG+g0xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599084;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3QeIEN7zN1cSCvY0aZBQHY4ciQgo3ubI1dTqh/Z3k58=;
+	b=csPpJqp3au14lWW+9+FzZVgIwXYRXoAQeOsiuiaSjS5H95S2Tc+cQoI5oJop2S+l4hTd
+	 uao6mByjvkXw6qIfO2OJ40N1fOTPkyrJbHe8Me8729iZ3AD+c0x90Yf4cvw6vNV2tocI7
+	 U0FyIf0fBJIgVM2Cs6hWP4Mt9P4tsAmQug9LfBvN4wOZ7L1y//PCCXzxkJhgyixZQ1B1m
+	 lRlmWHXquKxy/Bzmg8GsLmFI6AkzGjtcF3l1HmZvUtEevPin/Mg9h1RzHEzG+2Q7uLFcb
+	 LtKbycaCVQUOw/BV4JryelWkIhNs2AflG/1nT+G/cHER2e+VJ3L+4XdiEd8586hlAcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG;
-	arc=none smtp.remote-ip=106.10.241.140
-Received: from sonic306-20.consmr.mail.sg3.yahoo.com (sonic306-20.consmr.mail.sg3.yahoo.com [106.10.241.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6jstNME;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4950E606A6AA
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4950E606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 54FA4606A33F;
+	Fri, 18 Dec 2026 13:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=HNcJY2iGn5w7MWd8vePvO8ExQhKLfQk4Aqkbwt+dJ5wCNMhd/2wGWUeWGX8OdbVhQU76O44TuBi
- G+oQF4IV8lz0VvAimW9zWlsj6gIDLZjn8MAcuYIvrEpggUctsYkkf9C+kbDxiNgStzMJvrm0iFEq3
- ykCLcJ9enKU0fLcDVFqWQWDpflSp/LSIsOL4kuuzuPktW+WYStEhOluI/vXGO9acXt9M4r7anZf4e
- FFXkEQgh2ec3u2gEVp/Wd5XDqlXFb52UzMi/s3g265CnebTHT/ko/Y9owwNgwLjdUyFwpWxUQu2Wr
- GFTan65zVEhR9N8/Gsu2/UilV5ZTsxjc/ATQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BOasP63HaPldzYjAl6ibBUrOY32zJRQ5kfOTqr9yX0k=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=cCDI+3RWdLr1cuAujHFzRzBMYdA
- FIuyxTg3+375eOqan4Gn0j3so0WCFzz+15oOhltbAU+G8Lo/+ffDYZCgxAloHvIyfhKVXxh85/06P
- uv2SDImG5YooHv3hy/L6vB+eHobabD677qws6WSQZkbK9Ld9y+xwNIyhkaF2lNM++oess/fK7AbPA
- 7Zd8H77zVLS2OFce3MYWfUE7IJUjVYn6i4wqnInk6GORpt04X+fjGIhRONzwFPOvFUmxfLEYdu9+t
- ZYxs9OmA8iQE2pJ0I7Y5KrFikS02nqghVN6j5OxdCpsmA3o4H74fIEg7vpJzAbxyk7QRkH7I1yH/2
- yGYS8vA==
-X-YMail-OSG: nRVTlcUVM1nItUuXQztpy5TJTZVMtemlJG2FGxOZHADfBzQubDdBH7tEDY.a0.1
- s25OJRErOvy7UYHPEisgo5SVc7v0xVj1XJgCTR_lo4.X4bD7FagN4ZfY6.JhK9LsGI7jhaiqMCRg
- p7In0RNFDWokQXBO_EI9svjaXbwg5FSDsczbeS0sB.H.P.zKVPONHToOUeZGEXpkz.mpPjfVE1sE
- ykFuvlFg.a_PqCBqa068OCA.Ih89PRc5ghq_nFkYMMmtX2nqucheyNIFAkfO4Gb4kSPaXSIHf6LT
- W_3RIBIWNKed3.R1HCY0HptvFJme7Jn31D1xImSMYyOebAwlBUnuVPVWWDwKM.1XGOiSUgtv6i3O
- Hbl6ahrID4AMN4zWxAouXvRAT.qXeg3yoxtkDbGW5H7okJdftQFRnwsN2hZTJ7tZE98xMYjvDpGl
- 0q.tlmYT0pruewDlFk6XmK5FQqGZVjVPe1UTuE6q_GzxnCFEUJJjJPTSG_M4Ge48DG1DUkn1dPVQ
- HXtIvdpWK5WQrfNO3B9FBcNPbEfhLO_H3tFaKGZpHw8vM5ejhwaSjD9SseT10N1pRWWGhzcXhpnU
- H9twQMTpYjg_kHhQh16KJ592Rz0kC3K861.fvW0lAgzS8iplSZJV3DVQS0JBB8Wk8Y.yL7Wfqaam
- usG1I997P7rE5LQEGXHARhGWbOVyCgjR0A7vo0YgKWnw7TeHL9bwJMEWi87g2eWpjy6El8HbiPpO
- ntnr0C4WIx2Nd6qqMwj2Jyq4b7dpYgttqieHE1F4Sh5Tv5VkgSMSTs9csqcAQefVkS.HGEiFpssW
- pfsxYKRwK5yHtZQTLcIr9.SN6aqi59f07vraf2pT4lAp3_l35ZzVt_TZc3TQd9FySTWTQmjT1DV.
- T8SKZUFVEACbOQSbNlJ2BqvSHXzUdVVgTllwUJEIl23DrzCg9v8McRxhtfLJ5pBE2OnVg3AV1BaI
- RBiQJzz7qsRayfvSVvy78CJgk0yXeU0GTRsCOwEpyZEhw4sBeCVTCnYOvsQHLxpQzWc7plJmz9dl
- UZY4TRf87r57TAaUubJusMgAu3ppPeYbHC8HFe4xpFItb9Z2A3toRQzOpg8kEba0GDSG9jq2N5Mg
- xYS0DZ_tkAgi3vy82UENM4I8MgFQ63gP3BoXr1ahfsFogp27rywIJYSMGSCclwDZmYUyBeDocVjE
- 6KQ6PMYMJ8PpjkTOBxGT6WijFxBTRzdsLtbmUhGIeng9vDv0uNtEQzGkn56lopiCTrysO7bOq5ZW
- TgDIaX7D0JRyWwCkOawtOOmzZoJ80M.SuzRJ3ubyK.U_aWQOJlnqJFcuk6sh2UH.ATvvDDLrltNI
- U0hfyTTdfNaxHE0..ZU91wTaQErMx7yr2CeWnduSEJsksI7caV0ta1o9imDAuGWnoedUscV8bF1X
- _chU8Zy98NezTHgxwflilQJQpJek3n.xnpDT.hg_qTi5M9hOwp247MOIicf0C6jeIAsvrn9Bpm_4
- xDTdYcOdkocMeILYt1p9c4l._nWD3ifOGS_ScDa2GPydxnsWOCM5BohLGLRxWtOEV.ANAXeSC0.1
- P9xrWINzQlGM.funv08XAnNkggonXBDkyARity5DKJkJ58ZMZOMqyGS54Rvx2FqimrdpKAp5Ub4a
- w8HUjtbnMItDyEbhG8Uz8sdGCW05qH.AA.yXqGNlET1volac0YEu5ZaOzL0GrGG9TN0ccBxcHz0L
- 2kUeqJRpE.Cne7DPxWqtdUcPH0BFQ8MnZHfx7jQ.NwwnHONUt4CKufQN1LlhV2N54QSKHeWY.bDD
- bo7ID0sg8W4StB8qTssjxkhFDN1lct.WUBzAnrwZ8DSHImJL91jtucuFw_H11Lp.Ny3mbH3xxsmY
- QCkLYFvc6fd4Ic8ALyOcS_fvBSocl8uOvAm82UdexTGqut_wO6P_6Zx8M6a0x3o7P5x_njzSbWhK
- S17BSXofd0UxnrqaC4nULuRS5zEIGMimaIkC0voh9TV7rlNEwgOvqq5BHgNmYuZT_K7jUGkMOh53
- .OutlKRQAMmFkc_PJby.K2yUelUAhDeo2XXkXXxK2TuZOCy186F9MpD_YTpCYSr9hXZ95O4rXK3u
- .ntsSVwXSk1p2T_aX9cyGYgqeyNmNifyyfuQvBn1LGRAR.AI4XOxtCe3iEAUFZ.jANKgILQQVJ4c
- .2.rcpaWrpWeL79TDXZOeRD8mRqV4r8IxyAqsuDsNrUiBX1QTDOG8xqzDz3YPMjidiZcxxw1wGWT
- FQ7VI.wMfcWDEvACPM1Y3eJmVi5dYVvm6Se3.FaJ5fpMKeg--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: f85a1c07-597f-4332-bdc5-e0ea5480c956
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:03:13 +0000
-Received: by hermes--production-sg3-5ff9d6888d-rrvs4 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4c875cfbe50d221ac99d88f2ac75a33f;
-          Fri, 18 Dec 2026 13:03:09 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexander Letuchiy <asalde.le1@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Date: Fri, 18 Dec 2026 18:32:59 +0530
-Message-ID: <20261218130303.1231189-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com> <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6jstNME
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AF0B01F000D9;
+	Fri, 18 Dec 2026 13:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599084;
+	bh=3QeIEN7zN1cSCvY0aZBQHY4ciQgo3ubI1dTqh/Z3k58=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L6jstNMEFCHYd/jnaI5k2IQWrUkN4dSx6gebv3Y+uJr5AXPTzaj/aKOAeeaDkf+RM
+	 wTadH9S2m43aB2zTRo0Hm4rUtr5Sj7WoiUX8LtYX6044B7iR+ZCVhKrQo8jPXiNEK7
+	 sPUzC+xz/UkM0ziSL5vLfU2kdAzzYW4hqq9Vn/U6Q3WkWr7bN4Jg6f8tlC5HjEBtsJ
+	 4zmNyP3PnLf1lyD06bjdJAPR0upkoZDrc/oHKD/IPBpmalAWtHfOG7a8BT69odvcJM
+	 aSJ03IXJdFt5ImxaoeQR8C8csCizQq/4+482FZbRZcALq8N/gMnnj2Rs8yzZDDV930
+	 JIxe2YWxxGJhQ==
+Date: Fri, 18 Dec 2026 15:04:40 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.belanger@dell.com>
+Subject: Re: [PATCH v11 02/11] nvme-keyring: use user_describe()
+Message-ID: <ayUvaJn6uMVJ55Yb@kernel.org>
+References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
+ <20261218-dhchap-keyring-v4-v11-2-4f55c49de35a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,23 +68,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-dhchap-keyring-v4-v11-2-4f55c49de35a@kernel.org>
 
-Hi Roman,
+On Fri, Dec 18, 2026 at 01:58:31PM +0100, Hannes Reinecke wrote:
+> The .describe callbacks are indentical to user_describe(), so use
+> the generic function.
+> 
+> Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> ---
+>  drivers/nvme/common/keyring.c | 9 +--------
+>  1 file changed, 1 insertion(+), 8 deletions(-)
+> 
+> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+> index 87cb51e1f5a7f330af4705f4058f661d15f5984a..04dc2f6007f2576519d6c7eec112fc37137cbbd0 100644
+> --- a/drivers/nvme/common/keyring.c
+> +++ b/drivers/nvme/common/keyring.c
+> @@ -4,7 +4,6 @@
+>   */
+>  
+>  #include <linux/module.h>
+> -#include <linux/seq_file.h>
+>  #include <linux/key-type.h>
+>  #include <keys/user-type.h>
+>  #include <linux/nvme.h>
+> @@ -42,12 +41,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
+>  }
+>  EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
+>  
+> -static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
+> -{
+> -	seq_puts(m, key->description);
+> -	seq_printf(m, ": %u", key->datalen);
+> -}
+> -
+>  static bool nvme_tls_psk_match(const struct key *key,
+>  			       const struct key_match_data *match_data)
+>  {
+> @@ -85,7 +78,7 @@ static struct key_type nvme_tls_psk_key_type = {
+>  	.instantiate    = generic_key_instantiate,
+>  	.revoke         = user_revoke,
+>  	.destroy        = user_destroy,
+> -	.describe       = nvme_tls_psk_describe,
+> +	.describe       = user_describe,
+>  	.read           = user_read,
+>  };
+>  
+> 
+> -- 
+> 2.51.0
+> 
+`
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-On Friday, December 18th, 2026, Roman Vivchar wrote:
-> If you're referring to vendor downstream driver, please use a Link tag.
-
-Will do in v3.
-
-> Perhaps use module_platform_driver like mt8163?
-
-Yes, it's tristate anyway. v3 uses module_platform_driver().
-
-> DRV_FIXED, it's not a real GPIO.
-
-Right, pins 234-244 are EINT-only virtual pins with no pad behind them.
-Fixed in v3.
-
-Thanks for the review,
-Venkat
+Br, Jarkko
