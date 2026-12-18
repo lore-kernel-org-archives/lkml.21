@@ -1,119 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797622255;
-	b=qjZWDrWquSR3cyDoOCck28T/DRh8ot8gRnY8NCxZPGpKOzFWaLKf/1iq2JV6F6nejegG
-	 qqRq0iXw8Veyc46Gkj/+yijYEA07u0Sfxeufoa2Z73AzNxY187rTCIFU7GbXy9Y6FCX4r
-	 DJoMxFle+vB779npiQgV9YiT6J49r/nTalKnOAqf88UgdKSxtnwG+A0/Llnt6UjwJhLj9
-	 lHlXkuJ278NehNQzPTpv3jqMkDqkCbAOciK1S4Vra6tPHj1yQ641lrNp7+Nv7rmmOxWWh
-	 b1ENFgIfef2NDB8ljbLq/EIhjbvjhZcjSkorf8AeiO9vWtZOnDf1LzDyrOnaLrH7ABA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622255;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-	b=NIm2fnJ1Xi1eYrnVt6VUt86Phj2GnHun7GZN1D0tzkl/GqfHpv3ZtUIe2XfAGefuJKVA
-	 409HKOInIWi1Ah9PGUgA4QAqUiZ9PFjx3oQFHjEhf/M9uOJz9my+X1HWNYyNVUbnRFi7+
-	 xRA0E/guqFCiRegXlRvd9uM/WcaxiNsaVKoPWvGHMkU/FDq00W1PjZfJylyDq4ZcsaKCS
-	 1kf9uSVNPB/cOdqFdYa5MNGDurn93AvRuLE6ntN4t+Zdp5zrSuHtY+ofZMgjB2KNMw/zL
-	 xmKPOhI3oKBsfJqN+QG39nVsvDBR0gQ4a3ltTw+Bw7tf/o8+PMGtyRdxTMpOaDRMpJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZlVpnoCm;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797622307;
+	b=B3K2EZLp9l/qzsI+7vFsV+UYQz/vI139Htt1uVcAp4rbW+/TyJgOK96VY2FA4QzevnDP
+	 VoHqUf+Ll/stu99PVJViQQNFNnPouf7fyGaOhgNJZ66KwLU/a9FkWZQ0XTltKphC1Ig7a
+	 ykbzlEdR2h+ganTsKIpXnd89pIuOPfcgHbuGJvnuFvIih0sQMmazefEkv6lweuhze8xjf
+	 Wc5KoNX/vNWWsHC568Oai76JLagwr+mQf6NGdbyS92mIiqlG/9IxiCnvOzvXj5bAO5QTM
+	 zmcu3K9JCYt+WXUAqGZTQz5p6ls2kOn3zf6iVJ1zZQgWekQljq+lEw3hH+AoiY8focg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4pyTu4OBQF9Rwh27aDZWUYavjoTJjImNaIXDkLUNFFU=;
+	b=sFNdzPC9ILgtYfgvYGLyFnpEIcqSlH4OnIo1KuOLRjxAK4YTP2Y8FdWI8pk0N5douBdm
+	 SYr1S5tpdZgyNmYcPP8C5ufEpdIjQPmSMl3+mbqbS0Niw0YGnVyl5PCotjSBQbGPYEIwN
+	 +NwrgeZLh3BrVwqciu2APuHZbTSg5sVAJcxHZahaA97D2ljhQo0LIpLOEkDBORKWKvfCO
+	 OmEIVELt1MMfvdwg69VTXnSatwx1YN6YSZ5lbd4FvSpNDFvoPXnMETdUyv9v/sOBLDeDM
+	 suKeQJIM6tqmTRXgj6riHPrIUvAFN9LVWpAwuGlIYWvjChr9OdIV/FnnUCpumC5uFXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+ZxUAHB;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0551606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0551606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86140606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86140606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZlVpnoCm;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ReHuBGq3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797622253;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-	b=ZlVpnoCmG0XHTCRdlqHohSjJnLUSTEuSMP0iIs3Yasm0XSSOssESJ9emYfIqSGLSAnm1S0
-	mm3myfrECWjnCWeOUsSCjrB4VXzCEox6omUarJb32scsZ6j7Zv0l41xoUJ5pLAi6QEkdEs
-	bXkxTE5FDHHdfkXSputN1vL49SNuouw=
-Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
- [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-527-TN5xfqybN9mci-fhCF7e-w-1; Fri, 18 Dec 2026 19:30:51 +0000
-X-MC-Unique: TN5xfqybN9mci-fhCF7e-w-1
-X-Mimecast-MFC-AGG-ID: TN5xfqybN9mci-fhCF7e-w_1797622251
-Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-6790b1d3bc9so3420870d50.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:30:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797622251; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qkjH0yayFsUG5KtocOszUbmqVaopN75HPtElmBe8HeYkx8YN2ChbIYoPT0GwkWms5J
-         B7Y7Jl8QJpV6iqazLSAsfkH8CMTw5FVTqr6bxSMm/NoPjM0e5vKGb3g6IizHNaqUVf72
-         VSw9FSCCd1IUROWlsiIsYgCc1GCYEvlzcJmAJHF3I5LeqtElDijQ2t5fl3o8WzsDyTV3
-         8Nt/8KDnWcBJNC7j2MYdF7/An2tKF9haWGgVpEgdXpNmFWzQw1XoDq8v5x5paZzi7PO9
-         kLVUl4+8MXTySNdeIXd2UjMDnP7/FB6ILx6R1pLu07WIqHsgtxY919XKvbacW5V88ZlM
-         2mtQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        fh=R0JVY39DNSO/jo6BwWUb6qWdFrG1OxTMUCJqLg4pM1o=;
-        b=kZlnZiovp/lgaA15UDEmpRFgt46TiflJG3TG9BkaZ0NVMnBZR249bc7qwJIe6lAiZI
-         Nj2wxFGSGLqLb9r9L1lncKRPJ8oqsaTO4a8DBIpTD8WeO9kIbYyXk1Su5Q2YKO9mhXzh
-         OLyEP03q8Nw2z499BqZf4b26mUqj2IxdmcRBCAQmzjtRrVYSMw0RpwuGNiZaXOWLc4Sp
-         vi6UfvpMAao9dE4l5Xj0GJYurB14XoOMdKu2yrDFDJaAgn5f1sQ1sE7dnIqEpNJ05DNi
-         gIVWesbnkFHvcvf9ZzwKmuDHscG5mOuraiIhHUM3RiFplOJm9l1xK/56BkjYS3Jm3WKc
-         eaiQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+ZxUAHB
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-384d59d1ee1so232747eec.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797622251; x=1798227051; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        b=ReHuBGq3nrK8PxdUEXHY3TXCPMaDSA4HkysVigiHOfp02LnveD/JRq5Z0wYydvLP3Z
-         BXlmJUQi/sclCEMZlfLPfI/BqV2QojKFLCxIi8QW/hSI2EXbOPZj7cVf342NvvN5D18g
-         c71NP4kkoGjRE6TaKKIPepvvigze5V6cXnA5pQ9BLF+bjZ2cudNep+drfe2Lx784W30x
-         xf88oHRGfJwFFF7t5IpXBLuqIAWtBdffHANZjY/iHFXtmQtFLUNzrWAtWUMWkZDysQDj
-         9ofD8HwzeJ5wU6LNE8zvbWEjJ5xZ4Yoe53dcLGc9yWauOjBT0rvMtCM6vNtEa1TTfISa
-         68uA==
+        d=gmail.com; s=20260707; t=1797622306; x=1798227106; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4pyTu4OBQF9Rwh27aDZWUYavjoTJjImNaIXDkLUNFFU=;
+        b=L+ZxUAHBytEUeOwlXS8i8SGrGcjcT3y/WpJ58dghARfv0t46GAe8pzABvGnttHY88j
+         r8d5cy1SC0C3Fj4wFSAADPVV3CH8dp1lh35ytJ2CeDlwuFLHAc4H2W+xzLzJ6OTIWO4G
+         xNeUcL4Jem6kzIFiZpfc60jYB7gi9n6p3chtkkc90djpqkiYPtmt9Ks2cyMissydFRei
+         1tpzugDaHBcWrDe6vodwxKEMzxyN5vLmkYIFJ25btfBqJnd3mvJgMGS+/5Q03zzlpG1S
+         LjyDGijzzyjUoKrcDoZjCYXZ/riNp07nUnpkkmdu0hyC7e3hx+qG0yWl18+THAgNWfHU
+         o0xQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622251; x=1798227051;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/Oicu3qgkCLWVgfZHYYmzs0YIlRvYJ5A5KPQNvwnR1U=;
-        b=UnziHfeSebaxEqgGkSg1SMBuFNKFrf0f/ermWAyACj9Uizow39GhWpI8zDaFY2r/7R
-         D0usYzS0B+4YiwNCp7zpwt38QW0T6bnWick6uqaL537OHqcAqdxa2PtlSnwtlrdLM3Wg
-         n0gIzNU8oSk7lKQ5+5Sa9vA6l/EVT53OJA8fGZ1srVcMukm9sgAzmVIMo/W9suwraXY3
-         Khdii/zlGBcnazEeurEmn0Tsr7/T/ltuxi6C5Q6qAXtydZ6dmwzDpaeVVa4ZKRaO/e3k
-         PwDMkqHzf2zmi/s7GvIvHvg+Wjs3h3Bw6QXAUczrSPN+XkRq41Juxicxvss9ytdNAxOc
-         WTBg==
-X-Forwarded-Encrypted: i=1; AL+hErH3pQ8PyGxDW+mGYKxT7EoACy3Vb/CwQB8hJEvhOA/VW3GgZgIFCLlPFjhF79SHBEArEshIsSPWz6zhFpk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHc7vrjx32+jEgUbuG7zQfn2YwHhJTCHRX5lR5xa69FTYaamvMC
-	/qBoGarPOe6ybcOnEL88xarkGDIuk3tTH0F7eDzQJsqkQPA93e9+q31x/dnb+aMNOI/B37IdBPb
-	C3swhhhnQudMh4yicjI2ZV6dQAI5DPD4CoSpbII+6yp8ZfnHFfvn5sTJWkkdJYYgsLS394SPdtV
-	gorhpULpTRC3zAa1eo9jp4tRPPz76ziKD+xZkGopli
-X-Gm-Gg: AZFdTZeEDOM7N4uWKvTKqHZ2Z0PYedGkf560tdy91HUzpgeOWHAmMZDbc7R8Nb6vIsy
-	Q621Oa1Dl0C9WsQqlVj/NKudLr06iYy6Lyl27HCdPoIYgtkPcDp4o1AiNs6JanPphTEKgeVwji/
-	2j1z3HYJnEDOl1CETDH00rYMvRVl13o6oCiUD5Aax5LrmpjvI001wtoowLq87GOuUWI4x/rnTMt
-	zNcrauzgqP/+YMbED/GgpHmptcWSVX/Gxj6FnfVUy6k7mwzi6KASR/HsgnkmzcRTdCCkgT3jt6S
-	6GYMzpr55pujnJ7c
-X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id 956f58d0204a3-680cfa114bfmr1598172d50.85.1797622251305;
-        Fri, 18 Dec 2026 11:30:51 -0800 (PST)
-X-Received: by 2002:a05:690e:12c8:b0:67d:b729:eee6 with SMTP id
- 956f58d0204a3-680cfa114bfmr1598150d50.85.1797622250835; Fri, 18 Dec 2026
- 11:30:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797622306; x=1798227106;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4pyTu4OBQF9Rwh27aDZWUYavjoTJjImNaIXDkLUNFFU=;
+        b=eSX/cNc6lsLnp/Zp9jPzfGTyNiD07L4OK5t4Yojpd+TuW78arogYVbFZ0HTeoQC4ok
+         YXBnWSQ3lzJwKH9fnuwLIRFHaAConjU3KxAutKJvGXMBO2ho+cKHvXrdAvmyEeUW2Otn
+         JveSM9qCJ32HvR40ryFB9L9HdGrnQv3OZFwu5PFD7jVsqmJS6UNc4ZmzkkyemOf6sJmd
+         US5MiTrfDsHhxZSqZGW9foFEbewxQGKNpfRDoOE6zJgcfhFyW2oOHiqhr+D30sc+TYCd
+         KdIiFGVTTzmtZkb7Ebiy0L8T4BxapoCTB6qt2HjPfMs+r6YbszwGyyAqxjte7JQRKBq3
+         yFoQ==
+X-Forwarded-Encrypted: i=1; AL+hErGxzNp6J61AtW5vh/iiJrdz6itb3BJBfdlRK7fNdhFHDBrjl6Hv37NmJ7oEwPa/ih5et7RUK6A/lwRUTrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9qC7lyD4OApnTnlvU9VZXqkK5didiV7iefY932U+H1cqoGfkh
+	gWSl21WdC7RsLpfUNk9Vi55Mm3KD2FW1xOTMjpkej7POD27XmoArlMffLOYIQMOqlBE=
+X-Gm-Gg: AZFdTZeoPPh0HkBEAOlNJeRCeCA6UzOdH7zE4Z+VjHHsFGLuid3NqpEmLrW1DCHDSi4
+	TQrK4y9gcS0cG8vzpRuv10GWViOWNLQ6TuWBNvKv2YziFIa0DmJics972ILDh7XoFHMcCifD/z6
+	dd0Hh51hOR7ZAKgM93hTvuKjCZRnHeblLosj9m/vhjQZhAtg5MZzdLaGQx+UukzK6hw4ew+e4h4
+	y1jZzd9Bv1YdPItnzYrAqtEeKPAhlztMPV3nnlITxzFOzDaBBAP0CTJAcZh91hsHJAVcZ+FzgNX
+	MXR8SVMlSaZebt2l0Se8jVWS3Do2og8T83akCj8Eb4GZfJlv6og6NafIuzgzWU2mUp8xKssJSV9
+	ZnuFDgzYXgR68+yq5OWwqevcZiQSTFxEKoLgIRNmg3f/YDmV5yDjLPmu6CzvHt7Tv3YcdpyLk2d
+	nrCkp9zh9aziX8zwGuIgR4gw1jfH2SY1DIbK2IkApuA9ngkEKQv1B/VuQDP3JuYkOwaRvFsElUd
+	5QulBjVDeFXO1d9Da4HZx5drikG4OmEMR8BDU8nxfiEEsgJ9pZMSzOnowNkxoWvGfBtcqxQG8nD
+	akPUIKulsvhtLuSxAot8iGWLDOPTPb+GVwRZ7C++EhcLnT7bsAHOiz1mpAf82gVAsabc3hUjCsU
+	UGe+1Skbv0zlAfVQSOFNAZd/R9D2kq4rbOAecl16KXj+/hnKrgKZtbaHS/7Hb/Te4Id67kpXrp5
+	uRQ934c/d1O2m0tp147F/oWDQpry1X77CEEgA=
+X-Received: by 2002:a05:7300:d810:b0:384:cea9:a109 with SMTP id 5a478bee46e88-38a71e57aa6mr7080288eec.0.1797622306200;
+        Fri, 18 Dec 2026 11:31:46 -0800 (PST)
+Received: from localhost.localdomain ([2409:40c4:13a:3bda:9c3d:179c:a33d:e8da])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm25717827eec.18.2026.12.18.11.31.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 11:31:45 -0800 (PST)
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+To: jic23@kernel.org
+Cc: dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Subject: [PATCH v3] iio: adc: ti-ads1100: fix unbalanced regulator disable at unbind
+Date: Sat, 19 Dec 2026 01:01:33 +0530
+Message-ID: <20261218193133.34932-1-ayushkumar2.0ds@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,81 +100,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-In-Reply-To: <20261216103911.3301249-1-yi.zhang@huaweicloud.com>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Fri, 18 Dec 2026 20:30:39 +0100
-X-Gm-Features: Aa3M54rJYhleo8EWxRed_i2czOv8tH63anBCx6wiSivXpcEvH6vsGhu47Vo4jPk
-Message-ID: <CAHc6FU6VwsWZdLQ5rUqD7Y3hs9wLMTkYu4wLywTDcAHDcT7zqQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] iomap, ext4: avoid unnecessary writeback on punch hole
-To: Christian Brauner <brauner@kernel.org>
-Cc: Zhang Yi <yi.zhang@huaweicloud.com>, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, hch@infradead.org, yizhang089@gmail.com, 
-	chengzhihao1@huawei.com, yangerkun@huawei.com, yukuai@fnnas.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Christian,
+At unbind, the action of devm_pm_runtime_enable() calls
+pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
+it is still active, and then disables runtime PM. When runtime PM is in
+use, vdd is therefore already off by the time ads1100_reg_disable()
+runs, and it is disabled a second time:
 
-On Wed, 16 Dec 2026 at 11:50, Zhang Yi <yi.zhang@huaweicloud.com> wrote:
-> From: Zhang Yi <yi.zhang@huawei.com>
->
-> Andreas Gruenbacher reported a concern that ext4's iomap writeback path
-> can race with a partial folio punch hole and corrupt data.
->
-> When the block size is smaller than the folio size, punching a hole
-> that partially covers an already dirty folio first invalidates the
-> partial folio and then removes the file system mapping and frees the
-> blocks. However, the folio may not have an iomap_folio_state (ifs)
-> attached, for example when it was dirtied by a buffered write that
-> covered the whole folio. In that case iomap_invalidate_folio() cannot
-> clear the dirty state of the sub-blocks in the partial folio, so
-> writeback can submit I/O for the blocks that are about to be freed. If
-> those blocks are freed and reallocated to another inode before the I/O
-> completes, the writeback silently corrupts the data of the other file.
->
-> This issue does not actually happen at the moment because of the
-> workaround I posted in '3c612a5720942 ("ext4: drain writeback before
-> removing extents on the iomap path")', which drains writeback before
-> punch hole frees the blocks.
->
-> However, after discussion, we think it is better to create the ifs on
-> demand in iomap_invalidate_folio() so that the ifs is guaranteed
-> to exist when a partial folio is invalidated. Then
-> truncate_pagecache_range() clears the ifs dirty bits under the folio
-> lock, which is mutually exclusive with writeback, so ext4 can then keep
-> its previous behavior (before the iomap conversion) and stop doing
-> unnecessary writeback of the data that is about to be punched during
-> punch hole.
->
-> One thing to note is that for a dirty folio without private data,
-> folio_needs_release() is false, so truncate_inode_partial_folio() does
-> not call ->invalidate_folio() at all. The ext4 mapping that uses the
-> iomap buffered path therefore needs AS_RELEASE_ALWAYS so that
-> iomap_invalidate_folio() is reached for such folios.
->
-> - Patch 1 makes iomap_invalidate_folio() materialize the ifs for a dirty
->   folio before clearing the invalidated range.
-> - Patch 2 sets AS_RELEASE_ALWAYS on ext4 mappings that use the iomap
->   buffered I/O path, and clears the flag again when the inode leaves
->   that path.
-> - Patch 3 drops the punch hole writeback drain workaround from ext4.
->
-> Thanks,
-> Yi.
->
-> Zhang Yi (3):
->   iomap: materialize ifs when partially invalidating a dirty folio
->   ext4: use AS_RELEASE_ALWAYS for the iomap buffered path
->   ext4: drop the punch hole writeback drain on the iomap path
->
->  fs/ext4/inode.c        | 22 ++++++++++++++--------
->  fs/iomap/buffered-io.c |  7 +++++--
->  2 files changed, 19 insertions(+), 10 deletions(-)
+  unbalanced disables for regulator-dummy
+  WARNING: ... at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
 
-can this patch set go on a branch of yours for 7.6?
+Without CONFIG_PM the callbacks never run, vdd is still on at that
+point, and ads1100_reg_disable() has to turn it off.
 
-Thanks,
-Andreas
+Keep track of vdd in the runtime PM callbacks, and only disable it in
+ads1100_reg_disable() if it is still on.
+
+Fixes: 541880542f2b ("iio: adc: Add TI ADS1100 and ADS1000")
+Suggested-by: Jonathan Cameron <jic23@kernel.org>
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+---
+
+Notes:
+    Changes in v3:
+    - Call ads1100_set_config_bits() unconditionally in
+      ads1100_disable_continuous() again: it returns early when single-shot
+      mode is already selected (Jonathan).
+    - Commit message: vdd is only off at that point when runtime PM is in
+      use (Jonathan). Dropped the claim that ads1100_disable_continuous()
+      writes to a powered-down chip; it was wrong, for the same reason as
+      above (sashiko-bot).
+    
+    Changes in v2:
+    - Keep track of vdd in the runtime PM callbacks and skip what runtime
+      suspend has already done, instead of resuming the device before
+      runtime PM is disabled at unbind (Jonathan).
+    - Moved the notes on how the bug was found and tested below the ---
+      line (Andy, Jonathan).
+    
+    v2 was tested on Linux 6.8 with the same change to the driver's v6.8
+    source, bound to a simulated chip: unbound after autosuspend, unbound
+    right after a read (device active), and bound where no chip answers
+    (probe fails in ads1100_setup()). None of them warned "unbalanced
+    disables", and the regulator's user count came back to where it was;
+    without the change both unbinds warn. I have not rerun this for v3,
+    which only removes the check in ads1100_disable_continuous(). Not
+    tested on hardware.
+    
+    Found by a test harness that runs the driver's own source against
+    simulated chips. The patch, and the harness, were written with the
+    help of an AI coding assistant (Claude).
+    
+    v2: https://lore.kernel.org/all/20261213033613.14295-1-ayushkumar2.0ds@gmail.com/
+    v1: https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/
+
+ drivers/iio/adc/ti-ads1100.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iio/adc/ti-ads1100.c b/drivers/iio/adc/ti-ads1100.c
+index 9957c4d..61e5b11 100644
+--- a/drivers/iio/adc/ti-ads1100.c
++++ b/drivers/iio/adc/ti-ads1100.c
+@@ -79,6 +79,7 @@ struct ads1100_data {
+ 	const struct ads1100_config *chip_info;
+ 	u8 config;
+ 	bool supports_data_rate;
++	bool vdd_enabled;
+ };
+ 
+ static const struct iio_chan_spec ads1100_channel = {
+@@ -425,9 +426,13 @@ static int ads1100_setup(struct ads1100_data *data)
+ 	return 0;
+ }
+ 
+-static void ads1100_reg_disable(void *reg)
++static void ads1100_reg_disable(void *arg)
+ {
+-	regulator_disable(reg);
++	struct ads1100_data *data = arg;
++
++	/* Runtime suspend may have disabled vdd already */
++	if (data->vdd_enabled)
++		regulator_disable(data->reg_vdd);
+ }
+ 
+ static void ads1100_disable_continuous(void *data)
+@@ -471,8 +476,9 @@ static int ads1100_probe(struct i2c_client *client)
+ 	if (ret < 0)
+ 		return dev_err_probe(dev, ret,
+ 				     "Failed to enable vdd regulator\n");
++	data->vdd_enabled = true;
+ 
+-	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data->reg_vdd);
++	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -508,6 +514,7 @@ static int ads1100_runtime_suspend(struct device *dev)
+ 
+ 	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
+ 	regulator_disable(data->reg_vdd);
++	data->vdd_enabled = false;
+ 
+ 	return 0;
+ }
+@@ -522,6 +529,7 @@ static int ads1100_runtime_resume(struct device *dev)
+ 		dev_err(&data->client->dev, "Failed to enable Vdd\n");
+ 		return ret;
+ 	}
++	data->vdd_enabled = true;
+ 
+ 	/*
+ 	 * We'll always change the mode bit in the config register, so there is
+-- 
+2.55.0
+
