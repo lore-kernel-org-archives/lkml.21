@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609898;
-	b=27gf43LHxmHFdTTcBXDAmRRvUrFefGqM6f/b343g+aT8pu7XHqeQ2FohikZ3icvzQHrn
-	 e7kVwxmA6bsnqKd/IBh+w5GPxY1GjJQCaX4geIaHqo50VlgyP4Rsenzn4jLAoHKrq/bmZ
-	 l9qmMFrQzPqdhv1KJerPuwE9+85dkO/EL7yExWTSOI/ikTF+U91riN8aCL4rd2pyk6xGX
-	 u598eMJdd6POZHMgd7qoLvw1suLqJSv95E2hM3ZQOM0fthWYyUxJMO37MUbY1VpPgLDG/
-	 SQGBH/SPPt99qxvX6D1P400KpFCqpNc35doZ6NuiWOGUNvMrNsQCvcBvh7D0cbHUsPw==
+	t=1797609899;
+	b=w+bqNPr2GDrVnhBiTLkcgrHaqHD9gSnlV+QZJNcsHLdn20xQtkDLXr38yhKsbucHLjxF
+	 YahXSczMgyQVij1I3K906J+/bYgbsTDP9Q3KEkLoXKrxbZLYF9xiY90AKZjBCtRGR3sL5
+	 BpiEkkmuDDKC/KRwJYv/HchMUNBc58Mg4/9Bfbx12NlF8mjW4IvhZ5iRygMgcjz+xxMZy
+	 ND51wM7B6UF+1Yjzi+iRUp7gzoJiwaCF6PBnmUwzGmDp6Bx1btU4b+qw7fzhoEyUDdodo
+	 3aYvOu+T75qDmx80SWedQH0mOXehDFoGyOSyKeEY4iJbyx4MCGjsb1/0iYXUqlVZxiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609898;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PNUze79cF9q55y9UpEUK4pi+0X6pKwpKFokDBsvMyWI=;
-	b=AyoBWrRjA+Q9LLsi0h0Hbwt2dRcBAwlt0bPhfI2vTE8Zkk2KY/V9A0XMoKpNjXFwi8uc
-	 by0J5AEpKEMXRxUWbiCsItPI9cDpL39/wlrHHwRs+pMU7PAstYtzK2rrGsOZNHhdCAvll
-	 t/FO5CwlQzIzBDwH3bGb4zauIbJWdHOni6E4ZmwVv+GAuigHUd24cot4p8wufUcatEhoY
-	 N0KsImFTrSArapOPho7oRvRHA26EAUZfRw21QHEol8pkG/rBVGEA+MejEP8d7Eh6IE4kc
-	 4zaEK8ALl0nFF93yMMvKpkYD7RcvpJYomGi/rU6GVsdvE1hRHMcMjkIP4UZEw3gxIbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609899;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=v/RM7FKNhd4bdRGpi5DuG88tOG1xcXskISlrNMaCa7E=;
+	b=OS/NEV1rbLFhZl93hzGC5h/SZ4egnK+ATGmp0Qy1MoF1/RV3lVUvhkz66k+BOCuwmKlp
+	 blkWgKI2QNkLmR7Qwt6Rl9dLZxSG2ctXHTuuy1HdHrmh8JwWj8LMXNE+LBsX+Rn5zgtNX
+	 cgCYSnrrnq3BTpepvoZzFQiDM1edzXAKgzjqaGesg55YS1XUq9be2SI05SPf6ogvKXSq/
+	 Gk1lH1/nquaMvgBZkWc7wwd8LEOPGns/K3yzDrRHX9lrly98nWo5mg3flqIwFIPb6VrbQ
+	 6FkLbBry6CoQvffjS25sZa/exJeywnOWemcMEvtDQiodec64maI9sBMspInYYBcGo9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=sxFBVPjS;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RGdos1/R";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61696606A684;
-	Fri, 18 Dec 2026 16:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61696606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F852606A336;
+	Fri, 18 Dec 2026 16:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=sxFBVPjS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=PNUze79cF9q55y9UpEUK4pi+0X6pKwpKFokDBsvMyWI=; b=sxFBVPjSPwYIKgO+SeTOBg3BWT
-	SSQAw6K6PiBuT8360voo7gt79bjwPUH1NGmvRSm/bJHVGfbiCXrZv+mghCqDB2xtnCbFXruLapSkV
-	tYubykaCJUXVjHWE2KVoL61r4wJ2MzWuUf8XrTjqnYKEteKg/NJXLoDMPl+Gd/DYjvHNvR/QGLaMP
-	US8+Av4JakhBghfKVfc0WzfZ3jllFVYh36jNmxfdr1Uw9t//9uV5K4HDZrhHLy8ipUcvgHAx34YLZ
-	F44Bj4//xsi7lW3K7/4oJ03o6rbPN8pVfDQ3ec5tiXZSAM+4YD1TMCV/sPpbBBVhIIucRWsJZzS0l
-	xB2tjwyw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaRu-00000001qG7-1fWt;
-	Fri, 18 Dec 2026 16:04:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 0619F300621; Fri, 18 Dec 2026 17:04:49 +0100 (CET)
-Date: Fri, 18 Dec 2026 17:04:48 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Rick Keilty <rkeilty@meta.com>
-Cc: Krister Johansen <kjlx@templeofstupid.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Cruz Zhao <CruzZhao@linux.alibaba.com>,
-	Peng Wang <peng_wang@linux.alibaba.com>, mingo@kernel.org,
-	tip-bot2@linutronix.de, x86@kernel.org,
-	linux-kernel@vger.kernel.org, linux-tip-commits@vger.kernel.org
-Subject: Re: [tip:sched/urgent] sched/fair: Clear ->h_load_next when
- unregistering a cgroup
-Message-ID: <20261218160448.GA2013804@noisy.programming.kicks-ass.net>
-References: <aWilDYZ8S-yoZA9u@templeofstupid.com>
- <20261218155307.2243751-1-rkeilty@meta.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGdos1/R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D50D1F000DB;
+	Fri, 18 Dec 2026 16:04:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609899;
+	bh=v/RM7FKNhd4bdRGpi5DuG88tOG1xcXskISlrNMaCa7E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RGdos1/RdeQRQB0TGT/UtUITdE35wjgbjuApDQK8c8GhdvPoSIV1K1Z/tHwyNrVwQ
+	 MGKvOI9jAj7+EcYa7Tfk9zUGYUU84pyxKmPXGR/S9trr859Jt0Syi+PJ5G3yzj7QMJ
+	 E0qPClzrMnw+4gnvDCYoUO+A7O9Oy6A4Cxl4LuKEF/7noc+OJ4aSxETAVaV+Op+axD
+	 jeDKUe+Q6tdKZ2PLW4UeOOo4FdXu3JtBMsl8rngrvKSvu46/AxJBqQonlRz/rMQF4G
+	 V+XRoR/V3i4APMHOf72QdH5rythlJN0WP5shBgOLtO05SH8GAfe2xX5eOsqSawEBzo
+	 PaPVSIGnrSF2A==
+Message-ID: <sashiko-outbox-278137@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 02/17] sched/deadline: Do not refill a boosted owner
+ whose donor did not change
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
+Cc: linux-rt-devel@lists.linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, linux-kernel@vger.kernel.org
+In-Reply-To: <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+ <9d9090f6482a287de607df7b04896ab152b70793.1797608828.git.mathieu.desnoyers@efficios.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,24 +61,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218155307.2243751-1-rkeilty@meta.com>
+Date: Fri, 18 Dec 2026 16:04:58 +0000
 
-On Fri, Dec 18, 2026 at 07:53:07AM -0800, Rick Keilty wrote:
-> Hi all,
-> 
-> We're hitting this in production at Meta on arm64 KVM hosts (Neoverse
-> V2), on 6.18 and more often on 7.3. It's the same signature Peng
-> reported: a NULL dereference in update_cfs_rq_h_load() from the wakeup
-> path, with p->pi_lock held and no NUMA balancing involved.
-> 
-> f85fd15b0da7 never reached Linus, and it no longer applies after
-> 85570f10a4c6 ("sched/eevdf: Move to a single runqueue"), which removed
-> the sched_delayed block around it. Was it dropped because of the
-> questions below?
-> 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] sched/deadline: dl_donor_unchanged() compares stale owner
+  deadline
+- [Medium] sched/deadline: unlocked plain reads of pi_task in
+  dl_donor_unchanged()
+- [Medium] sched/deadline: rt_mutex_setprio() misses pre-lock bailout
+  for DL chains
+--
 
-9e3fa63360bc ("sched/fair: Rework/fix task_h_load()")
+commit aaad488adba00c4d3117ad87caddeea18e1d204f
+Author: Juri Lelli <juri.lelli@redhat.com>
 
-Should have cured this upstream, no?
+sched/deadline: Do not refill a boosted owner whose donor did not change
+
+This patch adds dl_donor_unchanged() and uses it in rt_mutex_setprio() to
+skip re-enqueuing and replenishing a deadline task when both its priority
+and its deadline donor remain unchanged.
+
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 4d6353082339c..0a240b7e341a7 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -7831,6 +7831,22 @@ void rt_mutex_futex_post_schedule(void)
+>  	lockdep_assert(fetch_and_set(current->sched_rt_mutex, 0));
+>  }
+> =20
+> +/*
+> + * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
+> + * is? It picks the donor of @pi_task when @p has no deadline parameters
+> + * of its own, or when @pi_task has the earlier deadline, and @p itself
+> + * otherwise.
+> + */
+> +static bool dl_donor_unchanged(struct task_struct *p, struct task_struct=
+ *pi_task)
+> +{
+> +	if (!dl_prio(p->normal_prio) ||
+> +	    (pi_task && dl_prio(pi_task->prio) &&
+> +	     dl_entity_preempt(&pi_task->dl, &p->dl)))
+> +		return p->dl.pi_se =3D=3D READ_ONCE(pi_task->dl.pi_se);
+> +
+> +	return p->dl.pi_se =3D=3D &p->dl;
+> +}
+> +
+
+[Severity: Medium]
+Can dl_donor_unchanged() race with concurrent updates to pi_task on another
+CPU?
+
+When p is a SCHED_DEADLINE task, dl_donor_unchanged() uses READ_ONCE() for
+pi_task->dl.pi_se, but reads pi_task->prio, pi_task->dl.flags, and 64-bit
+pi_task->dl.deadline without holding pi_task->pi_lock or
+task_rq(pi_task)->__lock:
+
+CPU0 (holds p->pi_lock, rq(p)->__lock)    CPU1 (holds rq(pi_task)->__lock)
+rt_mutex_setprio(p, pi_task)
+  dl_donor_unchanged(p, pi_task)          dl_task_timer()
+    dl_entity_preempt(&pi_task->dl, ...)    replenish_dl_entity()
+      read pi_task->dl.deadline               pi_task->dl.deadline =3D ...
+        <-- data race / 32-bit tear
+
+Likewise, inactive_task_timer() -> __dl_clear_params() zeroes
+pi_task->dl.flags and pi_task->dl.deadline, and concurrent priority updates
+write pi_task->prio under task_rq(pi_task)->__lock.
+
+This causes KCSAN data races and, on 32-bit architectures, 64-bit load
+tearing of pi_task->dl.deadline can invert dl_entity_preempt(), skipping a
+needed boost or deboost or causing an unnecessary replenish.
+
+[ ... ]
+
+> @@ -7875,8 +7892,11 @@ void rt_mutex_setprio(struct task_struct *p, struc=
+t task_struct *pi_task)
+> =20
+>  	/*
+>  	 * For FIFO/RR we only need to set prio, if that matches we're done.
+> +	 * For DEADLINE the donor must match too. A chain walk calls in here
+> +	 * at every owner of a deadline-boosted chain, and the re-enqueue
+> +	 * below would replenish the owner for nothing.
+>  	 */
+> -	if (prio =3D=3D p->prio && !dl_prio(prio))
+> +	if (prio =3D=3D p->prio && (!dl_prio(prio) || dl_donor_unchanged(p, pi_=
+task)))
+>  		goto out_unlock;
+
+[Severity: Medium]
+Does this early return compare pi_task->dl.deadline against a stale
+p->dl.deadline?
+
+Previously, deadline tasks always entered scoped_guard(sched_change, ...),
+where get_prio_dl() and dequeue_task_dl() called update_curr_dl(rq) before
+dl_entity_preempt(&pi_task->dl, &p->dl).
+
+If an unboosted running SCHED_DEADLINE owner p overruns past
+dl_next_period(&p->dl) before update_curr_dl(rq) runs, update_curr_dl_se()
+would see !start_dl_timer(&p->dl) and replenish p to its next period.
+
+When a waiter pi_task blocks on p with a deadline between the stale and
+replenished deadlines, dl_donor_unchanged() compares against the stale
+p->dl.deadline, returns true, and skips boosting p.
+
+Once update_curr_dl(rq) runs, p->dl.deadline advances past
+pi_task->dl.deadline while p remains unboosted, causing priority inversion
+until lock release or another top-waiter change.  Calling update_curr_dl()
+when task_current_donor(rq, p) before dl_donor_unchanged() avoids this.
+
+[Severity: Medium]
+Should the pre-lock early exit in rt_mutex_setprio() also handle unchanged
+deadline donors?
+
+The pre-lock check earlier in rt_mutex_setprio() still excludes all
+dl_prio(prio) tasks.  Every redundant chain walk from commit "rtmutex: Do
+not stop the chain walk early at a deadline task" therefore still takes
+__task_rq_lock(p, &rf) and updates rq_clock on every boosted owner.
+
+For boosted non-deadline owners (!dl_prio(p->normal_prio)),
+dl_donor_unchanged() only reads p->normal_prio and p->dl.pi_se (protected
+by p->pi_lock) plus READ_ONCE(pi_task->dl.pi_se).
+
+Without bailing out before __task_rq_lock() in that case, an unprivileged
+task looping on timed FUTEX_LOCK_PI can still drive sustained cross-CPU
+rq->__lock contention on the CPUs hosting boosted owners along the chain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797608828.gi=
+t.mathieu.desnoyers@efficios.com?part=3D2
