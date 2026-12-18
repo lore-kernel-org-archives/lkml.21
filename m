@@ -1,94 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606765;
-	b=j+AuOR+T9S3FkERzYM+CC19z4ZGN98TMfK/CFHetwYaWKKaWLPFyQZ2Yoyv4TygQ85Ix
-	 Zq/4GazLL3Wg8Yixke2tovEdjkNSINsjwTaObIJRjqWkU6ljqiPVgvoT3sjkm6lcngKpN
-	 v8RTUacNafYeS2vygim0akFMTAWeAL/19MJEUoMpV6HCBeXwSFQ4uwrxAHZbdTo07pNXP
-	 7Q2PSzoE/XDhSGDNVYoRL3CrOcEYeZ0Sp62Xyl8z6jQNUlohY6RN1HONG8f+JlRsZR14f
-	 kOK22zoCjig9FJGWqhkyA2Ed+KYCypoDKmJyqKOJVM79xE8Hvx5e6T6/O6UMWtACKqQ==
+	t=1797606776;
+	b=NJdcw1MGL7T2ZPRQ/+u2CIgz5BWo4QD2/T56b36gKqmIK0DGB1GpoZZ7nA7MYu0y2ojt
+	 VRev/YXVEKW153dH+MCnn7JqIHFF6Vv7ppwcEO1pQB4nHS0bAeobIw631xIqjyNU65nk0
+	 MONkIbfqKW+MP746ualuTlivRgxDIgNh3fctgarrDVnJUqmoi09pHe63k1ktKEhQUD3Lk
+	 xf98WODQJb/n80SkLMAhF19eDTtR5GnifkXg6Rblr14u1V4iiZP+svlcrdBKvq97+jJ1i
+	 5/2ayZpduXxolrdj8tXdTyDktdLyvWYV5yymnxDIaHEpYqs0U/za0Qfnzq5OS1sTYSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606765;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Mx/B9Yb9Qy6UsFotwRElSMPHuVFbUEV1oVXRXxeiAWY=;
-	b=rxeu20xGMyENzOYvX5lEN4lrJEYOhi+6gH1JvX3ypLxh1gN5gII8F5l1JOihL5t1ZqTD
-	 ZLklP/HT95sCbbf1q8KcVHt1534Ee3e0wRVFezzOzDsBhzttF8KZvQkVkxO5CzE4wmjF1
-	 Vcnqz9DpvduQMJOpeIm3HPCNtePqbNJzR98av7zAcuNhjH7udhRhDt9zviSV6Tw3cC3gh
-	 6X3f7AwlgPjjeKqHLFIFnEPRLwx0p3rCuATQXfnIzrKnCGCQ2fX/xrTgrfCyWGdK1iwMA
-	 ere244SvTVrc7INMqnfBsrz2LAtpvdCe9D9kDBnI4Kqn3F+xw+7fNRRlMQle/pN+rVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606776;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=hmzxvrrxxBtXCEe3lQ+xdfG0kPliZq2/j8+NEjUrp9w=;
+	b=cpWs/PIRMhjksGX45o/DJdTYFFYf0A+s8MasMYVOs1B5BxrTI7HFXW72N+v3ErFVI7Hc
+	 P8KbLBW9xyOqvswgVnk5kPTLhUJc7ivSj4PqTZc1uCMcEMksI7LaCcsagz5e5CUg6RD5X
+	 RbYiZf4D3+N0GTyogDeqyT43JJ3CSEjgPWTijEl4ZJKyF4zGA5Ymn6nSxSx3fcC8UElyz
+	 h9V9BmrUPcvI77N+1336D/9pEtSF4YJQMSw0z8WNLupeuX/i8EKFq8tpYMiBa0xXAMaqN
+	 Or00e8wJ/XOdtvYhHplxBMKpujtQ11Zarplk4sKP0O8dThctNbLywiy9yHyANw2idrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=rmAYOsw9;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=KaPNQ8WL;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8331Jde;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5E260A260B;
-	Fri, 18 Dec 2026 15:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5E260A260B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0AA5960A2611;
+	Fri, 18 Dec 2026 15:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=rmAYOsw9;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=KaPNQ8WL
-Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEetpM1355875;
-	Fri, 18 Dec 2026 10:12:14 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=Mx/B9Yb9Qy6UsFotwRElSMPHuVFbUEV1oVXRXxeiAWY=; b=rmAYOsw
-	90L7ZRzaGd0GG5PRl2lmEtEwy+AwsUrEjiMoU491rFfSn0PAbuG9C4nIAcesukmX
-	aSbSZDJKAYsna+qBrY7hRN+WwPkFEY4lIdwhtKUvuexVG4ubqHHXLixXykO+56sT
-	uSuBzmtDdb8NboihkJwibvolMNuexvcSJzlNO/Z0AYvlHNRhgEzrGhYE6th5+GMq
-	+zdV1bz3idla+LZ5O3Iy1uvDgGQqVUclHjTAjaGjsWM6FXbOPbjocnESoS/eq8yA
-	dcd3SynDhMWn3sh30E3xJXucC+Jhq6R622oAAFFduAf95ea/n2+JkkEDei71hYJt
-	inJM24BXaMSlxUw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=Mx/B9
-	Yb9Qy6UsFotwRElSMPHuVFbUEV1oVXRXxeiAWY=; b=KaPNQ8WLfaJAsKdKtpQBZ
-	Jk5851Tklfy7OP3cJrlolkZgeuZXp5aL3E8V0EbMPS4aneqzFeJ+GzkyuqOc0yio
-	HsCr0P6CKuo7xhsDSRAzvL87kyfAkmriBHg/65KgLVlH0Lz6sxPL27ZQ7QaUGSCZ
-	tf33UaYZ4/VpTOQ5RfB9rMP46w/u66UohPBRrePlEirV7fvBcD1wrPYGtAlKLGYw
-	BmdJZuZ5uGriU7gK3cEaDhx4GsjEXCvsjvbl28JXD/cicQvuO+b3zeiCA2KZVnqb
-	51kfHyuAzQqQTP4CLAcSSJDqxDLL2wtAIA9dv9FPjZp5N3G1fPovfNAXgOAKW++n
-	w==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jm9amhy3r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:12:14 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFCD39032755
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 10:12:13 -0500
-Received: from ASHBCASHYB5.ad.analog.com (10.64.17.133) by
- ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:12:13 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB5.ad.analog.com (10.64.17.133) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:12:13 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 18 Dec 2026 10:12:13 -0500
-Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFBwNs011108;
-	Fri, 18 Dec 2026 10:12:01 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Date: Fri, 18 Dec 2026 16:10:26 +0100
-Subject: [PATCH v3 06/21] iio: adc: ad4170-4: Fix voltage bias programming
- and offset
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8331Jde
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F157F1F000DB;
+	Fri, 18 Dec 2026 15:12:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606775;
+	bh=hmzxvrrxxBtXCEe3lQ+xdfG0kPliZq2/j8+NEjUrp9w=;
+	h=Date:From:To:Cc:Subject;
+	b=h8331JdedMLgDA6dyUKOiOS7hc0s1iow3TcB297CPfeA06JG2YPwnh7LQhUC2U8xj
+	 z2R3CIubLivrCFheLXCSHlBCbTii/vwNNKOAj0QzoegKS2FNPZHzZONEhWbM+B3UiD
+	 dajKimitWLmWQ8+zvLvjVNb5v3T6AJTD36ORvBqGXQul0d196BfhAOB6xvKIDFpr9j
+	 eQm+G+hrDbOJbwj5c3Kpfql4GZlDLNv116Owa2Q9zYFbVs9cdFCsWJQW4ZYBKGu5Oh
+	 7fYv4SJKBnseJTTZKjnxWf5wRRlCUMSqSIMiRuSmnhDyXOdjP/KGvgG/8k0aNfGODz
+	 znbP3p/346H7g==
+Date: Fri, 18 Dec 2026 16:12:49 +0100
+From: Nicolas Schier <nsc@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>,
+	Arnd Bergmann <arnd@arndb.de>, Daniel Syauqi <syauqicode@gmail.com>,
+	Dmitry Kandybka <d.kandybka@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dmitry Voytik <voytikd@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
+	HONG Yifan <elsk@google.com>,
+	Hamdy Abou El Anein <hamdy.aea@protonmail.com>,
+	Hamdy Abou El Anein <info@daylightlinux.ch>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Kees Cook <kees@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Leizhen Zhang <lzsx618@gmail.com>, Liu Shuai <770722922@qq.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mathias Krause <minipli@grsecurity.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nicolas Schier <n.schier@fritz.com>,
+	Pavee Zheng <pavee.zheng@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>, Sasha Levin <sashal@kernel.org>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Zuo An <zuoan.penguin@gmail.com>
+Subject: [GIT PULL] Kbuild/Kconfig updates for 7.5
+Message-ID: <ayVNcc4lA-F1ZmQ0@levanger>
+Mail-Followup-To: Linus Torvalds <torvalds@linux-foundation.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-kbuild@vger.kernel.org, Armin Wolf <W_Armin@gmx.de>,
+	Arnd Bergmann <arnd@arndb.de>, Daniel Syauqi <syauqicode@gmail.com>,
+	Dmitry Kandybka <d.kandybka@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Dmitry Voytik <voytikd@gmail.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
+	HONG Yifan <elsk@google.com>,
+	Hamdy Abou El Anein <hamdy.aea@protonmail.com>,
+	Hamdy Abou El Anein <info@daylightlinux.ch>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Kees Cook <kees@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Leizhen Zhang <lzsx618@gmail.com>, Liu Shuai <770722922@qq.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mathias Krause <minipli@grsecurity.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Pavee Zheng <pavee.zheng@gmail.com>,
+	Petr Pavlu <petr.pavlu@suse.com>, Sasha Levin <sashal@kernel.org>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Zuo An <zuoan.penguin@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,171 +107,304 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261218-ad419x-release-v3-6-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        =?utf-8?q?Nuno_S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
-CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=4372;
- i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=g/84AnyuplXFJNpkXI8T6qoSSZFK3zHzX69DzN1USgA=;
- b=ms7SvUECwPytnVRoVGYleW1v4kPxcLgyqqfz1hamis5CQa0acf+PEAUSff0kZ4Ny5uEFd9FYP
- S6Qbr7kLAZFB5Nw6UXE78JQPOQ9um4E1qcPUPBLddnfK8rzgj8dtRuS
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Authority-Analysis: v=2.4 cv=c5k+0h9l c=1 sm=1 tr=0 ts=6b254d4e cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=uXIjobp8t2wMuQ0fPvqm:22 a=gAnH3GRIAAAA:8
- a=yIu8qQKE3-YXA84DV6AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX2+8Dpzrvkc2S
- TjFEq3WI9sU1kIdUSBaRnWyneaJX5ZuGSaK8xyL173JmsmQb9tEP2HUIZeCo+kbjSDeh6bHWSWR
- 9OTWuBZxgQidE9jRtgw0UgI5g8xIv6XpiM2DCFblb08lmEsZVM/6
-X-Proofpoint-ORIG-GUID: Pwg7zufF4_fl68rsFiXU-UivEIEyjr_2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfXy9KDhTLvPzcn
- d/swPJ/qykHFUzx4TYf1afm7TNO3kxp5nFPddFDpMNqbAic57XHLdd0v5Q51KKSa6RU3suLT3BC
- Z9c4RZVw217WawUGQ1OB5gNhjdUrsr9GL+6c+pkaP1SCmgttxXjf0IlVlbWgSJskt+Ulg6X44Nc
- ji7Vu4do+2RwSGQ97qRsySPImT+yXPuO/DX0mGGXI8CdHyDc/Zk6+H158MYNTRpq0Z3YjSdX7z7
- vMTCZDKU5U4i95o0FcdmL4nLnvIh6djYm6PlSvWMhCXeA14fEHk6TSyiHjcU1pEU1A0rTLjAQdB
- L4d76jg2j3GPQGm0DjlZ8dvKjI6UfDXX2MPOruWM6i43YYjUSuLJm4bwmCfIcKmsnlNpr3zRAvm
- GxfF7M0LHN6vBG4gNg9MlcG8iaBJchGZUMqLKiYhyoBx+mU83Xc11XrW/6/YCPVtGnOiKstGtrn
- kCHJzD8z4vKKqwfaDMQ==
-X-Proofpoint-GUID: Pwg7zufF4_fl68rsFiXU-UivEIEyjr_2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="+AXKjHe1AqOsGoG4"
+Content-Disposition: inline
 
-A bipolar voltage channel with diff-channels = <0 1> measures AIN0
-relative to AIN1. For a floating source, setting adi,vbias-pins = <1>
-on the ADC node holds AIN1 at mid-supply and gives the source a DC
-reference. With AVDD at 5 V and AVSS at 0 V, AIN1 is biased to 2.5 V.
 
-The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
-but V_BIAS is only written while setting up a thermocouple with
-excitation properties. The bias is therefore never applied for other
-channels, each thermocouple write replaces the whole register so a
-later channel clears the bias of an earlier one, and a write failure is
-logged and then discarded.
+--+AXKjHe1AqOsGoG4
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-VBIAS is (AVDD + AVSS) / 2. The driver stores AVSS as a negative
-voltage on split supplies, so subtracting it gives half the supply
-span. With +/-2.5 V supplies, the driver uses 2.5 V for a pin biased
-at 0 V and calculates an incorrect IIO offset.
+Hi Linus,
 
-Program V_BIAS once with all the listed pins after parsing them, and
-fail probe if the write fails. Calculate the bias voltage for the
-IIO offset using the signed supply midpoint.
+please pull the following Kbuild and Kconfig updates for 7.5.
 
-Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, thermocouple, and RTD sens")
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
----
+All reported conflicts in -next have been handled before finalising
+kbuild-7.5-1, thus I do not expect them to reappear.
 
-AI assistance was used to identify and correct the split-supply offset calculation.
----
- drivers/iio/adc/ad4170-4.c | 32 +++++++++++---------------------
- 1 file changed, 11 insertions(+), 21 deletions(-)
+There are two cross-subsystem changes:
+  - Input: apm-power - remove driver
+  - ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
 
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index 9bad480e69d7..f36d4bc2af29 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -977,17 +977,11 @@ static int ad4170_get_ain_voltage_uv(struct ad4170_state *st, int ain_n,
- 	int v_diff;
- 
- 	*ain_voltage = 0;
--	/*
--	 * The voltage bias (vbias) sets the common-mode voltage of the channel
--	 * to (AVDD + AVSS)/2. If provided, AVSS supply provides the magnitude
--	 * (absolute value) of the negative voltage supplied to the AVSS pin.
--	 * So, we do AVDD - AVSS to compute the DC voltage generated by the bias
--	 * voltage generator.
--	 */
-+	/* VBIAS is the midpoint between AVDD and the signed AVSS. */
- 	if (ain_n < AD4170_NUM_ANALOG_PINS &&
- 	    st->pins_fn[ain_n] & AD4170_PIN_VBIAS) {
--		int v_diff = st->vrefs_uv[AD4170_AVDD_SUP] - st->vrefs_uv[AD4170_AVSS_SUP];
--		*ain_voltage = v_diff / 2;
-+		*ain_voltage = (st->vrefs_uv[AD4170_AVDD_SUP] +
-+				st->vrefs_uv[AD4170_AVSS_SUP]) / 2;
- 		return 0;
- 	}
- 
-@@ -2114,9 +2108,9 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
- 					struct iio_chan_spec *chan,
- 					unsigned int s_type)
- {
--	unsigned int num_exc_pins, reg_val;
--	struct device *dev = &st->spi->dev;
- 	u32 pins[2], exc_pins[4], exc_curs[4];
-+	struct device *dev = &st->spi->dev;
-+	unsigned int num_exc_pins;
- 	bool ac_excited;
- 	int ret;
- 
-@@ -2144,15 +2138,6 @@ static int ad4170_parse_external_sensor(struct ad4170_state *st,
- 
- 	ac_excited = fwnode_property_read_bool(child, "adi,excitation-ac");
- 
--	if (s_type == AD4170_THERMOCOUPLE_SENSOR) {
--		if (chan->channel2 < AD4170_NUM_ANALOG_PINS &&
--		    st->pins_fn[chan->channel2] & AD4170_PIN_VBIAS) {
--			reg_val = BIT(chan->channel2);
--			ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, reg_val);
--			if (ret)
--				dev_err_probe(dev, ret, "Failed to set vbias\n");
--		}
--	}
- 	if (s_type == AD4170_WEIGH_SCALE_SENSOR)
- 		ret = ad4170_setup_bridge(st, child, setup, exc_pins, exc_curs,
- 					  num_exc_pins, ac_excited);
-@@ -2520,8 +2505,8 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
- {
- 	unsigned int vbias_pins[AD4170_MAX_ANALOG_PINS];
- 	struct ad4170_state *st = iio_priv(indio_dev);
-+	unsigned int num_vbias_pins, vbias_mask = 0;
- 	struct device *dev = &st->spi->dev;
--	unsigned int num_vbias_pins;
- 	int reg_data, ret;
- 	u32 int_pin_sel;
- 	unsigned int i;
-@@ -2577,7 +2562,12 @@ static int ad4170_parse_firmware(struct iio_dev *indio_dev)
- 						     vbias_pins[i]);
- 
- 			st->pins_fn[vbias_pins[i]] |= AD4170_PIN_VBIAS;
-+			vbias_mask |= BIT(vbias_pins[i]);
- 		}
-+
-+		ret = regmap_write(st->regmap, AD4170_V_BIAS_REG, vbias_mask);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to set vbias\n");
- 	}
- 
- 	ret = ad4170_parse_channels(indio_dev);
+that do cleanup before hardening the module name conflict detection.
 
--- 
-2.43.0
 
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git t=
+ags/kbuild-7.5-1
+
+for you to fetch changes up to d21580729e8ba701bf03ba9471c9b1ee42023df3:
+
+  kbuild: add Bash completion for more Rust targets and `CLIPPY` (2026-12-1=
+8 15:44:30 +0100)
+
+
+
+----------------------------------------------------------------
+Kbuild updates:
+
+ - Follow-up changes and cleanups for toolchain checks that were moved
+   to scripts/Kconfig.toolchain
+
+ - Continue deprecation of mod_devicetable.h:
+   - Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
+   - devicetable-offsets and file2alias: Include the needed device-id
+     headers instead of the catch-all
+
+ - kbuild: detect module name collisions between '-' and '_'
+   Related cross-subsystem changes:
+    - Input: apm-power - remove driver
+    - ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
+
+ - Continuation of kbuild speedup:
+    - kbuild: calculate list, composite object state per object
+    - modpost: cache section relocation mismatch state
+    - modpost: emit module descriptors as assembly
+    - kbuild: batch module finalisation
+
+ - kbuild target dependency fixes:
+    - kbuild: make rq-offsets-file an explicit preparation dependency
+    - kbuild: move preparation checks out of single-build
+    - kbuild: move scripts/mod target out of single-build
+    - kbuild: avoid recursive make headers when HEADER_ARCH is set
+    - kbuild: serialize scripts after scripts_unifdef
+
+ - Minor changes:
+    - kbuild: prevent building single targets twice
+    - kbuild: Makefile.lib: fix offsets generation with debug info
+    - kbuild: drop the tools/ target
+    - tools/build: Deduplication and reduction of 'DESCEND' messages
+    - Eliminate CONFIG_CC_HAS_ASM_GOTO_TIED_OUTPUT
+    - check-uapi: avoid truncating the failure count in the exit status
+    - scripts/config: honor $KBUILD_OUTPUT by default
+    - kbuild: builddeb: Use ${KERNELRELEASE} consistently
+    - kbuild: deb-pkg: allow to set package name version
+    - kbuild: dtbinst: Create destination directories before installing
+    - scripts: checkkconfigsymbols: detect references in visible if stateme=
+nts
+    - scripts: extract-vmlinux: return failure when extraction fails
+    - kbuild: sort the config fragments in kselftest-merge
+    - kconfig: diffconfig: preserve a final line without a newline
+    - scripts/config: preserve ampersands in string values
+    - scripts/config: print string values literally with --state
+    - scripts: diffconfig: return failure on input and argument errors
+    - scripts: checkversion: match complete version macro names
+    - kbuild: add Bash completion for more Rust targets and `CLIPPY`
+
+Kconfig updates:
+
+ - Minor changes:
+    - kconfig: show number of search results in search UI
+    - kconfig: fix use-after-free when a variable refers to itself
+    - kconfig: fix dangling check_top after an unexpected recursive depende=
+ncy
+    - kconfig: add prop_err function to simplify property error handling
+    - kconfig: error on reverse range
+    - MAINTAINERS: cleanup Kconfig entry
+    - kconfig: tests: avoid mutating extra_env dicts in Conf
+
+----------------------------------------------------------------
+Daniel Syauqi (2):
+      scripts/config: preserve ampersands in string values
+      scripts/config: print string values literally with --state
+
+Dmitry Kandybka (1):
+      kbuild: Makefile.lib: fix offsets generation with debug info
+
+Dmitry Torokhov (1):
+      Input: apm-power - remove driver
+
+Dmitry Voytik (1):
+      scripts/config: honor $KBUILD_OUTPUT by default
+
+Guido G=FCnther (2):
+      kbuild: builddeb: Use ${KERNELRELEASE} consistently
+      kbuild: deb-pkg: allow to set package name version
+
+HONG Yifan (2):
+      kbuild: avoid recursive make headers when HEADER_ARCH is set
+      kbuild: serialize scripts after scripts_unifdef
+
+Hamdy Abou El Anein (6):
+      check-uapi: avoid truncating the failure count in the exit status
+      kbuild: detect module name collisions between '-' and '_'
+      scripts: checkkconfigsymbols: detect references in visible if stateme=
+nts
+      scripts: extract-vmlinux: return failure when extraction fails
+      kconfig: diffconfig: preserve a final line without a newline
+      scripts: checkversion: match complete version macro names
+
+Julian Braha (3):
+      kconfig: add prop_err function to simplify property error handling
+      kconfig: error on reverse range
+      MAINTAINERS: cleanup Kconfig entry
+
+Konrad Dybcio (1):
+      kbuild: dtbinst: Create destination directories before installing
+
+Leizhen Zhang (2):
+      kconfig: fix use-after-free when a variable refers to itself
+      kconfig: fix dangling check_top after an unexpected recursive depende=
+ncy
+
+Liu Shuai (1):
+      scripts: diffconfig: return failure on input and argument errors
+
+Lorenzo Stoakes (ARM) (4):
+      kbuild: calculate list, composite object state per object
+      modpost: cache section relocation mismatch state
+      modpost: emit module descriptors as assembly
+      kbuild: batch module finalisation
+
+Mathias Krause (1):
+      kbuild: prevent building single targets twice
+
+Miguel Ojeda (1):
+      kbuild: add Bash completion for more Rust targets and `CLIPPY`
+
+Nathan Chancellor (7):
+      scripts/Kconfig.toolchain: Remove CONFIG_CC_HAS_NO_PROFILE_FN_ATTR
+      scripts/Kconfig.toolchain: Do not dynamically probe '-fno-addrsig'
+      scripts/Kconfig.toolchain: Clean up '-fno-allow-store-data-races' han=
+dling
+      riscv: checksum: Fix CC_HAS_ASM_GOTO_TIED_OUTPUT check
+      Eliminate CONFIG_CC_HAS_ASM_GOTO_TIED_OUTPUT
+      scripts/Kconfig.toolchain: Document minimum supported versions for dy=
+namic checks
+      ARM: kprobes: Rename test-kprobes.ko to test-kprobes-arm.ko
+
+Nicolas Schier (2):
+      Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
+      Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' into kbuild-n=
+ext
+
+Pavee Zheng (1):
+      kconfig: tests: avoid mutating extra_env dicts in Conf
+
+Sasha Levin (2):
+      s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
+      kbuild: sort the config fragments in kselftest-merge
+
+Thomas Wei=DFschuh (3):
+      kbuild: drop the tools/ target
+      tools/build: Deduplicate the descend commands
+      tools/build: Don't print DESCEND messages when executed through kbuild
+
+Uwe Kleine-K=F6nig (The Capable Hub) (2):
+      devicetable-offsets: Include the needed device-id headers instead of =
+the catch-all
+      file2alias: Include the needed device-id headers instead of the catch=
+-all
+
+Vincent Mailhol (3):
+      kbuild: make rq-offsets-file an explicit preparation dependency
+      kbuild: move preparation checks out of single-build
+      kbuild: move scripts/mod target out of single-build
+
+Zuo An (1):
+      kconfig: show number of search results in search UI
+
+ .gitignore                                         |   1 +
+ Kbuild                                             |   7 +-
+ MAINTAINERS                                        |   3 +-
+ Makefile                                           |  32 +-
+ arch/arm/configs/pxa_defconfig                     |   1 -
+ arch/arm/probes/kprobes/Makefile                   |   8 +-
+ arch/loongarch/kvm/main.c                          |   2 +-
+ arch/m68k/include/asm/module.h                     |   6 -
+ arch/riscv/lib/csum.c                              |   4 +-
+ arch/x86/include/asm/uaccess.h                     |  82 ++-
+ drivers/input/Kconfig                              |  12 -
+ drivers/input/Makefile                             |   2 -
+ drivers/input/apm-power.c                          | 122 ----
+ drivers/s390/crypto/pkey_cca.c                     |   1 +
+ drivers/s390/crypto/pkey_ep11.c                    |   1 +
+ include/linux/cpufeature.h                         |   3 +-
+ include/linux/device-id/cpu_feature.h              |  23 +
+ include/linux/kbuild.h                             |   2 +-
+ include/linux/mod_devicetable.h                    |  14 +-
+ include/linux/module.h                             |   3 -
+ include/linux/vermagic.h                           |   2 +-
+ kernel/gcov/Kconfig                                |   1 -
+ scripts/Kconfig.toolchain                          |  80 ++-
+ scripts/Makefile.build                             |  16 +-
+ scripts/Makefile.dtbinst                           |   4 +
+ scripts/Makefile.lib                               |  13 +-
+ scripts/Makefile.modfinal                          |  40 +-
+ scripts/Makefile.modpost                           |   2 +-
+ scripts/bash-completion/make                       |   3 +-
+ scripts/check-uapi.sh                              |   2 +-
+ scripts/checkkconfigsymbols.py                     |   3 +-
+ scripts/checkversion.pl                            |   4 +-
+ scripts/config                                     |  33 +-
+ scripts/diffconfig                                 |  19 +-
+ scripts/extract-vmlinux                            |   1 +
+ scripts/kconfig/lkc_proto.h                        |   2 +-
+ scripts/kconfig/mconf.c                            |  11 +-
+ scripts/kconfig/menu.c                             |  49 +-
+ scripts/kconfig/nconf.c                            |  11 +-
+ scripts/kconfig/nconf.gui.c                        |   2 +-
+ scripts/kconfig/preprocess.c                       |  21 +-
+ scripts/kconfig/qconf.cc                           |   2 +-
+ scripts/kconfig/symbol.c                           |   7 +-
+ scripts/kconfig/tests/conftest.py                  |  16 +-
+ .../kconfig/tests/err_num_reverse_range/Kconfig    | 111 ++++
+ .../tests/err_num_reverse_range/__init__.py        |   8 +
+ .../tests/err_num_reverse_range/expected_stderr    |  11 +
+ .../kconfig/tests/err_transitional/expected_stderr |   2 +-
+ scripts/kconfig/tests/preprocess/variable/Kconfig  |   5 +
+ .../tests/preprocess/variable/expected_stderr      |   1 +
+ scripts/mod/.gitignore                             |   1 +
+ scripts/mod/Makefile                               |   8 +
+ scripts/mod/devicetable-offsets.c                  |  60 +-
+ scripts/mod/file2alias.c                           |  57 +-
+ scripts/mod/modpost.c                              | 645 +++++++++++++++--=
+----
+ scripts/mod/modpost.h                              |   8 +
+ scripts/mod/module-offsets.c                       |  32 +
+ scripts/module-common.c                            |   3 +
+ scripts/modules-check.sh                           |  13 +-
+ scripts/package/builddeb                           |   4 +-
+ scripts/package/mkdebian                           |  12 +-
+ scripts/tags.sh                                    |   5 +-
+ tools/scripts/Makefile.include                     |  12 +-
+ 63 files changed, 1162 insertions(+), 509 deletions(-)
+ delete mode 100644 drivers/input/apm-power.c
+ create mode 100644 include/linux/device-id/cpu_feature.h
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/Kconfig
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/__init__.py
+ create mode 100644 scripts/kconfig/tests/err_num_reverse_range/expected_st=
+derr
+ create mode 100644 scripts/mod/module-offsets.c
+
+--=20
+Nicolas
+
+--+AXKjHe1AqOsGoG4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEh0E3p4c3JKeBvsLGB1IKcBYmEmkFAmslTW0ACgkQB1IKcBYm
+Eml5Ug/+OrAWxx9qWyAToo2efMfkr3R1cZrR0oY/gXsP3iyOqVLK3wlzVsN2Suop
+cmHeq2TAfFr2Eizuth+XCPEivwt/q57WSqGHPeHfwO4VXgUkgG6e3qIUYWTww6G+
+yBdgLk3LWUlpvM8Tbl70vNXblqBuP7QIBHLfeyY+zq/+xXOisc5gtmB8CJh+sTpZ
+6/vUM7zU0TB0pp2qzFj92cshf24wvtrt2GsQRFqZaMnD+QYu1dE6ecw/Q7KPJEPs
+FQStMTO2J0p9WKkDBP/9yf04n34eH6KVyh0mYXaMyKEWSNin0k4o3lK+TmzK2Qqs
+3Bdd2e6F1sOIhEAIa3Z6a7FQzTD7bKhmNA9mWbNVwBTz+mm5YF3xKixfjlQAiCsQ
+iU9AGVglv1vhn5ahlDpi6HGFm/xv2GsgXGz3/B0ZxmNZ9nlXp+mwxGCU4N5rgzA7
+mzjPk7jZPr2/o9zQrBsLuERY4pX5fUCK8x8f+eaG8+EiwVQPGRdkfugQqq+fJWpK
+90Ef9MO36XpC1K6yoPZxiSPh6I092IQQf7qnU6YVpcKmTDDtgsze7hOoYnBZLKPP
+Hmu8RVM1D+qVhF/wyhwS6HY7SvhOhOv3Ee+t2gFNbAuyf6urBKF2cIQthOwvy2hn
+yIYi6/vBYd3yQzdQyMbCi5gMRe7/mkRQbQSn/VI1kk/hGJ+tL60=
+=jbuD
+-----END PGP SIGNATURE-----
+
+--+AXKjHe1AqOsGoG4--
