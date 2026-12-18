@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623662;
-	b=A3n+Vbjl6LZH9210HYROvWDDJ4uqdwmZUaxozU421KLkIbjlIJRkqUrz8Afr0a2B5Ico
-	 Kc8Oeq9BNxUVUf+9h1fYvFXB/janDB5B2MK+i1Wtso/B8BS/v8j5FhmjbBJmv0hoXg6Ht
-	 uA4nmnsep5zBTbnchlQ8Z4c46qNZ9pFvof/lfCrbfPOaUYSvzLBYJyhfr/f90z+VyOfFb
-	 dW3DzaIvIeQIdBrPMLGC07gTNMMJdwYKuAD0koPPFl5dj1CVIeN3HhstbCgSrWD5g8Eo1
-	 1feO990/TMTycT0aKEkuutp0tropsOpHioRyULsoVUORTmmkTLhuX97Mrqng3Av/SWw==
+	t=1797623773;
+	b=lRhKwZ57gfUYYQ7juZB8YrRxSJWTkuQ3v+CKjfJ2mqGsUd4CMvwdujyt1MQZR3w9h7WC
+	 2qql1zRccO+ZevPZTKeEPqg2DJaW2RYP0E47mLvdcbklS1mvJH8rE4jRzH/xyexedOp8D
+	 41LyxrtumbTGnFgZh1GMe2fUgl1C4MM2u8FanIUKgHMRGCS1ApdwbUJCCM3O+XReWWmjC
+	 1xPPSPK93aU9bFPGdnk7zmZ7kgzcrY/Y6dsQBaV3Yj3ryeUfH7u93OC/UYpIRnl0Fwkm7
+	 fNVSnXnM+JSjtcki+njmYUwMm6RLVZ+1I2HpqTGof6kq/a3lGb1d4Uld7ETJ7E1X2DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623662;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
-	b=HEn7xWp9E8wFfKXOYLhnE2Q22P0NiP+l/0riyXUVHSEZ12wz9ewEvgPRvylDje/J5ZR/
-	 LDJspjAmJV2wFNAcyUeldTZotUjASTmET2DERxGOl7apQW7Ym2tEz0bc8P59WT/UEoBXg
-	 iMzEh1dCbaj+oWIcfeQ/jondXzzjUzPJ2ZGVO9uW4zWhko20dZ8y04wGZ7hxOU/NDMpV9
-	 +FC5PGEYPo99vcNxtQSK3TjduN4xovj8s/5pyz9og19OH70Z+b9oSDYqQOKaDaErNn1kJ
-	 /7w7NcWgrpflRocKYbGpWABpXNDkjgWPjo0TY5UVcBVqZC5C6fCSkfHUqtnEAbbkozg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623773;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nK4tBUzE8aA7e3NHWYxxWhxTmcnaVMu2yvjqR2dvbDg=;
+	b=IOC1JA5VEZQs2E4QXGLC4da9DguA24IY0DtZkOEsT9FVY3Nh2K98gnctzChJFcDUg+Ce
+	 BIzq1RiYJHbn8zc7HpQdqhjyXJ4SKjMmLGQGlUWlvi93vauKl2fNCOOkZkQfjEnBvi0Cv
+	 IhEBtmKplxiwFulEQJvbYKvO673pkT1yr+Baj9vq5E7d/+dP1LK9g8W6Ej3pCmaTX/cMv
+	 q0H5heo3RXLNrslpF3wcj4sFLqwUqNK+/OqTT1/DyN5G63mcyfTWjHU7wvz+UykSnmXHF
+	 c2IwM+vF6DKnQw9hBX5O7DVkvEr7CslKgbUh8jHnNh0ksokmot6O4NAXwwCJZhKHhcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tF0OGRSa;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=condado.dev;
+	spf=pass smtp.mailfrom=condado.dev;
+	dkim=pass header.d=condado.dev header.i=@condado.dev header.a=rsa-sha256 header.s=protonmail3 header.b=ffOCLMSI;
+	arc=none smtp.remote-ip=109.224.244.117
+Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC00606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC00606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64D9606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E64D9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=condado.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=condado.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tF0OGRSa
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf160dso2126842c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:54:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797623661; x=1798228461; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
-        b=tF0OGRSaammUhqKh3t65azQNIwoRA+kzFPQRlklnfrrnBrqmjbIpkTy+6RNdh5mNuC
-         /T6uh2asK2WlXRpU7/1mMEoRSYa81zLHJNZ4jwy5ESi1O+zQEu6XE6flsbdE1yVvhgNI
-         WEXQ7+BamBETWU+NAXQ9afL6zeryU65VLyavGlb6WeooKvBH4VDzknd3U3C68lPnm8NJ
-         vPHmxeDPd3PUoerKz+l1YW8bbrX4dL0MkVfmaYilImU5OxPguhIKbb11Fb540oFKErUY
-         x+JlxlHoJTLYYDNtBj7V5S+dawaxj4Nln3l1Nlkx6+P/FG+BEAuK8lTPnEBxVe/u+M3D
-         O5yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623661; x=1798228461;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PQDCDEn6cVL6+x9akUQUBp9OHCHm9IxUV+IDE0ACTS0=;
-        b=n3Z2z6sZEQQIjEgZ+yEs09Y0JVVdmM58+S8+r1RfUYPBAW1nSVwkKNpeLghRzS8uIk
-         NsXMPe+gCQppJna4PJKuA05xRpndtT1hGMJJD8uoqRuDyWSKqk08TeOu5zp5UmV/LgiD
-         JI1u7HcmH4aiMGWP22dUIiVasgyeXlFNQlZMXNh/yWBuE9rywrhot2Yt0I23d7yEPvNA
-         msBeOSd9PSLzH/BMT53AoW/7+4ghFBrvbwDK7G6fK5LErWM7aRsJYuiK7Z221ZnAJgVc
-         dkv832PFcUijXoDPyde1Uav/fVV4bBRykkqz9bf0wNTbmYp08A1MhaLcm876F+cEj+45
-         Hkhg==
-X-Forwarded-Encrypted: i=1; AL+hErGyPO0PQB8W7lWsX5Wtm/lRK9QQsyMJyDgsNnpAKH3nlF0VSfb4Npe1VcTfavLAlo07GN6qZf6RaomBqDA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHCJhdLv/haZUOpI2/E7hXSMqdmWy/6nawFEDbivVqe+mgDbBu
-	RbW2TNvTeTdmhIb/gb8OCN4Q1Ejf78H5fnCXokm08z0M9BGjMC+yimK7x8l3Pw==
-X-Gm-Gg: AZFdTZdmkXE4YvUsIk5G/M0Gfl4ZGHCvG8hVgbmEQsDNCHMsWe5xBtYIp0n/l8zO/hY
-	CPsKSYD9TEhuZeCTQFrv91TwIPI2oWRtE5Hfjx1o7N9IxH1ujI0OeKdIFEIS0jX4hcXSRsnU6U0
-	yDhfUe9ul/eAlvd4MffmYKjjPVCDqwlEP+sdONQoknMNuWtkE7/GWCmQRXKltIfsDS7918MztAm
-	Pz4Fh87HdapVWAeatERQ1VYoE6MAyNRo4Fa9VXGzt4lAXRsP5vJQ46LoHe6s0h0uohI/T75Tsja
-	WHMIXQzcqOBOK6MNq7jyi4MQSXPp0oXzdThL11mn3X72e0OzMOfZZeUgiUtezoLiEHKTUxsrd+j
-	yF0BLMcTd6irECz9dUC1lFVUTLvi7xI7EMPOpP1fB2XaI4jMWkv0WgcRASYNFAiufFV+5JH9nWp
-	fM1J/551A6GtPaY3qERU6L8tWfvD0bLMXF9YPSeF+khhj9gfn++7Jtr7ea1yERUR9L4bKeU5nzj
-	ASDV0T7UQBIHFoQts9RE0GOc23FHw0pi2IGSAwr/HlHymzcPD6Pkcx8mgBKmMBsTi/DeTMA2E2E
-	KTFRdUGFsrqNv0p5T+1Y6eLTL6IqUhMBYQ72eQ6/3Y1qqw5pEygGQsXlsMJWy5ONLdZLbyYHsAh
-	mB8rjWENWNk5l53pO
-X-Received: by 2002:a05:701a:cc88:10b0:14a:8df8:56c5 with SMTP id a92af1059eb24-1bc0bc403cbmr5697013c88.26.1797623660668;
-        Fri, 18 Dec 2026 11:54:20 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:acc0:723a:cde9:fb73])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1bc19604856sm14392027c88.15.2026.12.18.11.54.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:54:20 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:54:17 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Joshua Perry <josh@6bit.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
-Message-ID: <ayVtNeVu4jqQHAhr@google.com>
-References: <20261217113809.20630-1-josh@6bit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=condado.dev header.i=@condado.dev header.a=rsa-sha256 header.s=protonmail3 header.b=ffOCLMSI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=condado.dev;
+	s=protonmail3; t=1797623769; x=1797882969;
+	bh=nK4tBUzE8aA7e3NHWYxxWhxTmcnaVMu2yvjqR2dvbDg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ffOCLMSIPOYokQzC/ihG8qqhJEPVx8TJHFzwz4hS1Oth5Ef1tiaq24qE+2sA+/yN4
+	 tJnDRys1cVeb+i3TTpo8xd5Y5JGKUo9wW7ZQNbru2zuupaqLKkRsqvp6kxreUp0QvV
+	 i0VHex2FtHjbOq6ZcqOJdq//hXfI8AB2J/F9WVK8xNPgS5L+wU2lChzmATrsvYYMom
+	 nvY5FLV0Aer6rOTVWj/sUzODjA5jFb3XFz1KX65q1nLrPECHbIjYE9wDj4VXN1T3T1
+	 yVLkV8M0PFS/Ki/kXr4H9PqF/ZvTGYVskNYKdGhBegefH1RVbzDZQeM+Uh8/10XSBt
+	 lV+TZ87eRsRqw==
+Date: Fri, 18 Dec 2026 19:56:04 +0000
+To: gg@condado.dev
+From: =?utf-8?Q?Geyslan_Greg=C3=B3rio?= <gg@condado.dev>
+Cc: bpf@vger.kernel.org, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Samuel Wu <wusamuel@google.com>, Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, tweek@google.com
+Subject: Re: [PATCH bpf-next v3 0/3] libbpf: Load objects with weak typed ksyms on kernels without BTF
+Message-ID: <p20xt-95Gb4U144cYVA8D2bTF44Y9xgecAcxfaJVL3Ivb55jGdmW_0W5Cuo1Jq7Qrq_wcVMVi69fzsapbpKaouVtS2tRQ1yG1xrlJ5XUNIQ=@condado.dev>
+In-Reply-To: <20261209-libbpf-weak-typed-ksyms-no-vmlinux-btf-v3-0-a2edc9dd0560@condado.dev>
+References: <20261209-libbpf-weak-typed-ksyms-no-vmlinux-btf-v3-0-a2edc9dd0560@condado.dev>
+Feedback-ID: 148305326:user:proton
+X-Pm-Message-ID: 922985467872256e287685d2c0b3263343ab7dcd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,41 +64,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217113809.20630-1-josh@6bit.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Joshua,
 
-On Thu, Dec 17, 2026 at 04:38:09AM -0700, Joshua Perry wrote:
-> Lid changes are reported only through the SW_LID input switch, so any
-> process that wants to follow the lid has to open the lid's evdev node.
-> That needs root or membership in the input group, and the group grants
-> the same access to every keyboard. The power and sleep buttons, by
-> contrast, also send an ACPI genetlink event. The acpi_mc_group multicast
-> group has no GENL_MCAST_CAP_* flags, so any local user can listen.
-> 
-> The lid had a channel like that until /proc/acpi/event was dropped by
-> commit 1696d9dc57e0 ("ACPI: Remove the old /proc/acpi/event interface").
-> After that, a netlink event came back for the power and sleep buttons
-> only, in
-> commit 0bf6368ee8f2 ("ACPI / button: Add ACPI Button event via netlink routine").
-> That fixed a reported shutdown regression (bug 71721). The lid was not
-> mentioned in that bug or on the list, and has had no event outside the
-> input layer since.
-> 
-> Send a "button/lid" netlink event whenever the lid state reported to
-> the input layer changes. The event type is ACPI_BUTTON_NOTIFY_STATUS
-> (0x80) and the data is the new state as returned by _LID: 1 for open,
-> 0 for closed. This matches how ac_adapter reports its state.
+On Wednesday, December 9th, 2026 at 09:24, Geyslan Greg=C3=B3rio via B4 Rel=
+ay <devnull+gg.condado.dev@kernel.org> wrote:
 
-I guess there is already precedent, but by relying on netlink you
-confine whatever solution you build to only work on devices that report
-LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
-some of x86 Chromebooks and Android tablets that report SW_LID through
-other channels.
+> A program can declare a kfunc __weak, test it with bpf_ksym_exists() and
+> call it only where it exists. On a kernel built without
+> CONFIG_DEBUG_INFO_BTF this fails: any typed ksym makes libbpf load
+> vmlinux BTF, and the object load fails with -ESRCH even when every
+> typed ksym is weak. We hit this with bpf_preempt_disable() and
+> bpf_preempt_enable(), declared weak in a tracing program that also runs
+> on Ubuntu 20.04 kernels older than 5.4.0-92, which have no BTF.
+>=20
+> Patch 1 stops kallsyms_cb() from resolving typed ksyms. Without it, a
+> weak typed variable that kernel BTF lacks is relocated with BTF id 0
+> when the object also has a typeless ksym, and the verifier rejects the
+> program. Patch 2 would run into that on every kernel without BTF.
+>=20
+> Patch 2 has bpf_object__resolve_externs() load vmlinux BTF before it
+> resolves the typed ksyms, and leave them unresolved when there is none.
+> It still rejects an unresolved strong one.
+>=20
+> Patch 3 adds a ksyms_btf subtest. The test kernel has BTF, so a child
+> hides /sys/kernel/btf in its own mount namespace.
+>=20
+> How this series was made: I wrote it with Claude Code, an LLM coding
+> agent. From my instructions it traced the failure, wrote the patches
+> and this letter, searched the bpf archive for earlier discussion, and
+> built and ran the tests below. I reviewed the code, the tests and the
+> results, and I answer for all of it.
+>=20
+> Tested on x86_64 with the selftests config, in QEMU with the BPF CI
+> root filesystem, with libbpf of bpf-next ("base") and with the series:
+>=20
+> 1. A kernel built without CONFIG_DEBUG_INFO_BTF and a small loader:
+>=20
+>    object                               base     series
+>    the object of patch 3                -ESRCH   loads, ksyms absent
+>    weak typed ksyms and CO-RE,          -ESRCH   loads, ksyms absent,
+>      btf_custom_path from pahole                 CO-RE read correct
+>    the same, no btf_custom_path         -ESRCH   -ESRCH
+>    weak and strong typed ksyms          -ESRCH   -ESRCH
+>    strong typed ksyms (test_ksyms_btf)  -ESRCH   -ESRCH
+>    weak kfunc called without a guard    -ESRCH   verifier rejects it
+>    the example of patch 1               -ESRCH   loads
+>=20
+>    "Error loading vmlinux BTF: -ESRCH" is printed in every case. For
+>    the unguarded call the log reads "kfunc 'bpf_rcu_read_lock' is
+>    referenced but wasn't resolved".
+>=20
+> 2. The same kernel built with BTF. Every object loads with both and
+>    its ksyms resolve, except the example of patch 1, which base
+>    rejects ("pseudo btf_id 0 in ldimm64 isn't KIND_VAR or
+>    KIND_FUNC"). With /sys/kernel/btf hidden, the object of patch 3
+>    behaves as on the kernel without BTF. With a garbage, an empty or an
+>    unreadable /sys/kernel/btf/vmlinux, it fails to load with the same
+>    error as on base (-4001, -EIO, -EACCES).
+>=20
+> 3. "./test_progs -d @DENYLIST" on the kernel with BTF, linked
+>    statically, with the series and with the same tests on base:
+>=20
+>      series:  Summary: 894/9278 PASSED, 169 SKIPPED, 4/8 FAILED
+>      base:    Summary: 893/9276 PASSED, 170 SKIPPED, 5/9 FAILED
+>=20
+> The new subtest fails with base and passes with the series.
+>    build_id/raw-tp-nofault-paged-out was skipped in the base run and
+>    passed in the other. attach_probe/uprobe-lib, file_reader,
+>    uprobe_autoattach and three verifier_passes fixups subtests fail in
+>    both runs.
+>=20
+> ---
+> Changes in v3:
+> - Patch 2: load vmlinux BTF in bpf_object__resolve_externs() instead of
+>   bpf_object__resolve_ksyms_btf_id(). A BTF load error other than
+>   -ESRCH now reaches bpf_object__load() unchanged instead of becoming
+>   -EINVAL. (sashiko, bpf-ci)
+> - Patch 3: print why the subtest skips. (sashiko)
+> - Link to v2: https://lore.kernel.org/r/20261207-libbpf-weak-typed-ksyms-=
+no-vmlinux-btf-v2-0-92ae7ea3ed1a@condado.dev
+>=20
+> Changes in v2:
+> - Patch 2: load vmlinux BTF in bpf_object__resolve_ksyms_btf_id() and
+>   treat -ESRCH there as no BTF, instead of the enum in
+>   obj_needs_vmlinux_btf(). The "Error loading vmlinux BTF" warning
+>   stays. (Alexei)
+> - Patch 3: one object without CO-RE and one subtest. (Alexei)
+>   A missing /sys/kernel/btf no longer fails the subtest. (sashiko)
+> - Kernel style for multi-line comments. (Alexei, sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261205-libbpf-weak-typed-ksyms-=
+no-vmlinux-btf-v1-0-77cc642f7d4b@condado.dev
+>=20
+> ---
+> Geyslan Greg=C3=B3rio (3):
+>       libbpf: Do not resolve typed ksyms through kallsyms
+>       libbpf: Load objects with weak typed ksyms on kernels without BTF
+>       selftests/bpf: Test weak typed ksyms without vmlinux BTF
+>=20
+>  tools/lib/bpf/libbpf.c                             | 28 +++++----
+>  tools/testing/selftests/bpf/prog_tests/ksyms_btf.c | 67 ++++++++++++++++=
+++++++
+>  .../selftests/bpf/progs/test_ksyms_weak_no_btf.c   | 33 +++++++++++
+>  3 files changed, 113 insertions(+), 15 deletions(-)
+> ---
+> base-commit: 653033585181fecef93476a030e8b6a4abad65cc
+> change-id: 20261205-libbpf-weak-typed-ksyms-no-vmlinux-btf-b19f8c5a8928
+>=20
+> Best regards,
+> --
+> Geyslan Greg=C3=B3rio <gg@condado.dev>
+>=20
+Hi,
 
-Thanks.
+Gentle ping on this series. It still applies cleanly to bpf-next at
+03ab752565f9, on top of Ihor's "libbpf: Resolve kfunc variants by
+prototype", and libbpf builds there. That change still leaves an absent
+__weak kfunc unresolved with -ESRCH, which is what patch 2 relies on
+when the kernel has no BTF.
 
--- 
-Dmitry
+I can resend it rebased if that helps.
+
+Thanks,
+Geyslan
