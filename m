@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592542;
-	b=ElUw6YYjhskcg89mo1OJ/s0VQfGoYrc5cMWgVLA7izKCCozN4xKLhELqwoMUtlQT5EZm
-	 HHb8kQrkywmOH9j+jy03gq9/VQOtSp+dUIltyILNq5EOUthJ5CwaRN/PlReg2vFUIkXNy
-	 cw+B2uf2q11tWnTvtd21CB1NXoZ1mkBn9NzwXoMUjbsH/cJKvvVo5bowEB/l0h3DYT/Wu
-	 mCr/blkQNCQppPrdwO1bwrduOS5+oKfryjJF55CTyAYc1hYTlZDco+MzVD6GXJEu6wmJx
-	 9H00jllRcioz/0rBzIOuRPK/1ZexxiW9IQHsSIQ7EPZIFHMamQWvyagltILVrreL82g==
+	t=1797592570;
+	b=C3EylZKhuqV2gqF2FtcHPHVwElrge5oVLz4g7v6bgd/2fj+zGiOr0cY9GG/8EfH8CZqV
+	 gMKrEQGd1TDwP+ri7EqnqMNz02NM5Zbgz/P4U9FFWg3fokh6lbOvr4GfIGFjZz4LTMO9d
+	 TxOj/oYD2PniGdC6leaVHnaL5FImYkGCeBBGJ9F+jCBV0wjUi7FHO1pdUV1a+L8Se/GwL
+	 4lMwRuC/EQ1Q1R3yPcmoyjsddKGXbp5NcrlvWhGYQh3QYC20AUZwOjiaXaqc1ssPSnV1X
+	 o9bN20gmwR5xPdDkcDjBmTYBZ67QWgfDknDb6FoaQZh7UjygbhIwQ3tv2L39ysxUegA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592542;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1HB+9FZYqyYvv2hYHc1384k8JiAsGTWx/KfzuXDoT3U=;
-	b=VJRIrb/guonQiG57htsOh7OhstHWg4yKEA4moKzduGNGsSy34C30ygJ0jPFjn/IdSPN1
-	 XwQQcYB+fhBfjPOm58hJbBMJIRGc9/Q0vl6bJSnWCoZ5DsBAd+zLI8v8+4zNYKdHyGR3s
-	 LUWjiHPNQSn38PzyS/li/Sapk4v5YsDa6Y6f+5ZuY7y72TkdAwUvrmlLDqfXDFfETDrGF
-	 xR9HHNLwavbyfMGex+juSPsXZNcV4YU2ol8s03jfjtG0QvI7F61Y8PXQdVdA3j+LvjMvm
-	 UZLP0XEDcIBVGLUw+489r2iTrWkOpGmnVZKvmS7ui1htvTcKTiyMknTRG4vuUufO3JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=EHNBPjH/8bvoEwO4R11aKdrqfgMBnKq5wQNiTWhZuYQ=;
+	b=XrEQWsK7GEcXB0NIdlva+3G7cvmOYkaaxWwNOjr19gfAq2tvxbKGxIXfhe9ycytqPIou
+	 JiRpDmwp0p6V+XvkPSXAg93H2OPaohcQH+KvU+HdV7KWWRB9AacC/R/43s+bmUoXbHeLD
+	 tHQbbgNvt5161OhZ2K5/lCVzCFdEMQIOdDRyUlUdUCEoOJnLCS8aB8QLNkEMd+b6mFxZ/
+	 gw4QC4G5fgVqsWrvkxKApfrwq04ehby936dsSuRQu7MMqUKHGuGvsizxYx/xNKra9lsn/
+	 2F9YVImR/atOIZXt7jXGFchh7b6fdM1P/T7rPYYVzmH07qHOrw1X8ZxuJKeF/IFn7Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=r80HFlhs;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fPF0R9KQ;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD68606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD68606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DD4606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5DD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=r80HFlhs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=1HB+9FZYqyYvv2hYHc1384k8JiAsGTWx/KfzuXDoT3U=; t=1797592540; x=2112952540; 
-	b=r80HFlhsUGd5XsC+NMX3/0yoeL/VjZtdiYAddYzt4ez+FiQKZGxVzvgBx1ufTorl4j9hfbUQHNx
-	7OWzXjebwwA7czPai/bHIakx+XcsAD9H/tsTpRxAWp8EC9+8vzxjj6+aHc183idWTej/AJr7BJWqH
-	AAIsJJkYGMMP+6EiMHyUfEdScUgwPpcgNy1hTf8tvz+hsg4P0TjaNRBRY5HY5yMTvKnwqMOg6On+j
-	Ybw5nWvT2+ajEh85zDpS+x+83CZC05K5uJK7NglrATDPFmMLfz2BcLBLSuYrUV25baIGFKkkRY/Zq
-	/WEAn68iyqHxsdZ3uLC0Wn13MoyO7mqMn89Q==;
-Received: from [179.105.94.163] (helo=[192.168.0.4])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <mcanal@igalia.com>)
-	id 1xeVvt-00000007jRy-0d5E;
-	Fri, 18 Dec 2026 12:15:29 +0100
-Message-ID: <49c04c33-6f10-478a-841b-d46695f81ee2@igalia.com>
-Date: Fri, 18 Dec 2026 08:15:24 -0300
+	dkim=pass (2048-bit key, unprotected) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fPF0R9KQ
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so5369405e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:16:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797592568; x=1798197368; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EHNBPjH/8bvoEwO4R11aKdrqfgMBnKq5wQNiTWhZuYQ=;
+        b=fPF0R9KQHDZW9ZZzlb82ZN4YhZeQMPazMvoqcneuc45X9D3/xnhKjuv5+yUm1xFTKg
+         9dlQ6k7smcy1iwNSm4e0STm5jO3hiiMe/pjhyW1l2/0ELx6JiMUxCEnE1RM2bQhJBwVX
+         sgdMyfP2eypEnVLNMEiSGxwAjppsobBoNMOQMJQdPcMyvB5vRvmZyUzcz5XOc1vRATft
+         6wYGtYqWqNSD5oNCmD16wb1nKYsZnPH51d7iJOJShxveituVuhBLfPsZ1Vdr1gStncpz
+         8nE1ZXwDFV+XlmzT5Y6RJIaT5s5EabSjPrW31T6drqaUPOmHbtjFwgme2Bclg1UQi1QJ
+         4PyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797592568; x=1798197368;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EHNBPjH/8bvoEwO4R11aKdrqfgMBnKq5wQNiTWhZuYQ=;
+        b=jc5CmJ2v1aJL2f7gSb4bOXmzeGqkpNKU4iPV4qZIIP3mvN5DsIp2LT0Gad11/rCSu2
+         hqBbKPrFkBvX2xT4PnlXakCSRGaJz4jsW5EQuZzMFZ90my5tMF3JuO4WCDYkY50U/qsB
+         39y1dVWhXgS9IGxs4exxnPLrhnZqdXCGHu7taVzNxKQNrRR6h86LFr1vIXJEI+ns+Zzw
+         vJ1R5kwoMxiJUs9FutwIWCxujlexJgzP3sqaBk4bglQUgzdrx+XMzcjxsbd/W8DxXWdW
+         iAUbAGzq4dmKipcuBjUKRs8BiYWQkxQy4MahjFWKCx/AVSvOQM7RK3ybcbZggM2/ktMw
+         TNFw==
+X-Forwarded-Encrypted: i=1; AL+hErHM6O7kOcPVC/XLYEpA/KUhqDyLIOJ7gkPJB5q7gcQOxrWDzDI1WYs1z4H3WNMUWcSCqpS2Wt0W3Q0YZKw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUeG6ygiNQnwiUPkyRt98V+WKx3Jiv42QTUVq8YmOFW8DD+Ggv
+	YEN3Kn3gyLY6GwICl/MnoVgG19ovNM6mXEQBNY9tn1MCz0VOF5XUj5tUgEMz+EK7u64=
+X-Gm-Gg: AZFdTZdVUuzPoQd4boNkmzF9wuUKCmTUh/JtPvfWXWLnO3Bh8Ny7WE1R80FD+zyzkAp
+	j0z7EbcbiR4Yt6eGcIYDsVZP9PMR4nFd60dm6wV0N5RGXKo+8+FkGe2PT3m58PxkdCu9BAS/d/S
+	r+84PkSVMqvI+FWlyHeInlWT9LVH8HOyyuQxnIRfG5xt38UGJA29R0OmxLRnPttEfwneBSgCmS+
+	v7Ffeg80ZgwdAeA4ncO7qZqC7sNvcuGkHXsumYsnWbAIxFtXbR3syo8w0iAT74zTfn6Ze90TGm+
+	v5Eaf2mHOSqSrO3RZXMoKCvC0mxeXQ7yM+l3O/sX5F1HYhCsy9gz4jPC+MzyflWbwhj8hRkwOu/
+	qAgct3tcyh0dR/10+wA7Rnquiw70X9J6WPHsWtqG58ozhEZDzAHRe1RmS/fqo7/VSd/5yAzQP2U
+	R0mn2EpzuuGu5uDCTI+5g9cQsYcfEVDT/50STiuLv7In0VptKkBQtkb07Iu0iHPf3FsCiMfepJd
+	aQtsvKKuz516xIJzQRmS2Zwwk2fhUbkXOiccvm8Ob6q5ff8E+VgpVmsqlyjuxJVoRUGgRMgT0Ot
+	j3Pi2igrw6HjS9q842GOC4ym17g9F/L06QBahdeXQWR/lDwZFvgI+2AZ
+X-Received: by 2002:a05:600c:a301:b0:4bd:8fa0:17f3 with SMTP id 5b1f17b1804b1-4bd9902323cmr115357495e9.17.1797592567642;
+        Fri, 18 Dec 2026 03:16:07 -0800 (PST)
+Received: from localhost ([2a09:bac6:37aa:ebe::178:1e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecab643c23sm7763819f8f.12.2026.12.18.03.16.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 03:16:06 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:16:05 +0000
+From: Matt Fleming <matt@readmodwrite.com>
+To: Alexander Potapenko <glider@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Marco Elver <elver@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
+	Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
+	kernel-team@cloudflare.com
+Subject: Re: [PATCH v5 08/10] stackdepot: Remove stack_depot_fetch()
+Message-ID: <ayUV3AZzXCac6Wzh@mfleming-Dell-Pro-Max-14-Premium-MA14250>
+References: <20261207133807.3175503-1-matt@readmodwrite.com>
+ <20261207133807.3175503-9-matt@readmodwrite.com>
+ <CAG_fn=X_Y1B9Te8AftBi678xYxFphs+R9xoEXQMWOGdOT2Gi0w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,111 +110,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/vc4: plane: Don't log LBM and UPM allocation failures
- as errors
-To: Roy <rongh7426@gmail.com>, Maxime Ripard <mripard@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261126103709.655707-1-rongh7426@gmail.com>
-From: =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
-Content-Language: en-US
-Autocrypt: addr=mcanal@igalia.com; keydata=
- xsBNBGcCwywBCADgTji02Sv9zjHo26LXKdCaumcSWglfnJ93rwOCNkHfPIBll85LL9G0J7H8
- /PmEL9y0LPo9/B3fhIpbD8VhSy9Sqz8qVl1oeqSe/rh3M+GceZbFUPpMSk5pNY9wr5raZ63d
- gJc1cs8XBhuj1EzeE8qbP6JAmsL+NMEmtkkNPfjhX14yqzHDVSqmAFEsh4Vmw6oaTMXvwQ40
- SkFjtl3sr20y07cJMDe++tFet2fsfKqQNxwiGBZJsjEMO2T+mW7DuV2pKHr9aifWjABY5EPw
- G7qbrh+hXgfT+njAVg5+BcLz7w9Ju/7iwDMiIY1hx64Ogrpwykj9bXav35GKobicCAwHABEB
- AAHNIE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+wsCRBBMBCAA7FiEE+ORdfQEW
- dwcppnfRP/MOinaI+qoFAmcCwywCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQ
- P/MOinaI+qoUBQgAqz2gzUP7K3EBI24+a5FwFlruQGtim85GAJZXToBtzsfGLLVUSCL3aF/5
- O335Bh6ViSBgxmowIwVJlS/e+L95CkTGzIIMHgyUZfNefR2L3aZA6cgc9z8cfow62Wu8eXnq
- GM/+WWvrFQb/dBKKuohfBlpThqDWXxhozazCcJYYHradIuOM8zyMtCLDYwPW7Vqmewa+w994
- 7Lo4CgOhUXVI2jJSBq3sgHEPxiUBOGxvOt1YBg7H9C37BeZYZxFmU8vh7fbOsvhx7Aqu5xV7
- FG+1ZMfDkv+PixCuGtR5yPPaqU2XdjDC/9mlRWWQTPzg74RLEw5sz/tIHQPPm6ROCACFls7A
- TQRnAsMsAQgAxTU8dnqzK6vgODTCW2A6SAzcvKztxae4YjRwN1SuGhJR2isJgQHoOH6oCItW
- Xc1CGAWnci6doh1DJvbbB7uvkQlbeNxeIz0OzHSiB+pb1ssuT31Hz6QZFbX4q+crregPIhr+
- 0xeDi6Mtu+paYprI7USGFFjDUvJUf36kK0yuF2XUOBlF0beCQ7Jhc+UoI9Akmvl4sHUrZJzX
- LMeajARnSBXTcig6h6/NFVkr1mi1uuZfIRNCkxCE8QRYebZLSWxBVr3h7dtOUkq2CzL2kRCK
- T2rKkmYrvBJTqSvfK3Ba7QrDg3szEe+fENpL3gHtH6h/XQF92EOulm5S5o0I+ceREwARAQAB
- wsB2BBgBCAAgFiEE+ORdfQEWdwcppnfRP/MOinaI+qoFAmcCwywCGwwACgkQP/MOinaI+qpI
- zQf+NAcNDBXWHGA3lgvYvOU31+ik9bb30xZ7IqK9MIi6TpZqL7cxNwZ+FAK2GbUWhy+/gPkX
- it2gCAJsjo/QEKJi7Zh8IgHN+jfim942QZOkU+p/YEcvqBvXa0zqW0sYfyAxkrf/OZfTnNNE
- Tr+uBKNaQGO2vkn5AX5l8zMl9LCH3/Ieaboni35qEhoD/aM0Kpf93PhCvJGbD4n1DnRhrxm1
- uEdQ6HUjWghEjC+Jh9xUvJco2tUTepw4OwuPxOvtuPTUa1kgixYyG1Jck/67reJzMigeuYFt
- raV3P8t/6cmtawVjurhnCDuURyhUrjpRhgFp+lW8OGr6pepHol/WFIOQEg==
-In-Reply-To: <20261126103709.655707-1-rongh7426@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAG_fn=X_Y1B9Te8AftBi678xYxFphs+R9xoEXQMWOGdOT2Gi0w@mail.gmail.com>
 
-Hi Roy,
+On Thu, Dec 17, 2026 at 03:25:06PM +0100, Alexander Potapenko wrote:
+> On Mon, Dec 7, 2026 at 2:38 PM Matt Fleming <matt@readmodwrite.com> wrote:
+> >
+> > From: Matt Fleming <mfleming@cloudflare.com>
+> >
+> > All callers now use stack_depot_fetch_into(), stack_depot_print() or
+> > stack_depot_snprint(). stack_depot_fetch() hands out a pointer into
+> > depot storage, which leaks how frames are stored internally by
+> > stackdepot. This will be undesirable when compressed frame support
+> > lands in a later patch.
+> 
+> The stackdepot changes look good to me.
+ 
+Thanks for the review!
 
-I'm not quite fond of this change. I still believe that this error
-provides useful information. Maybe drm_err_ratelimited()?
+> >
+> > Add a KUnit test that stack_depot_snprint() output and return value
+> > match stack_trace_snprint(), including truncation.
+> 
+> Sashiko's finding below makes sense, please consider fixing it.
+> 
+> >
+> > Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+> 
+> 
+> With that KUnit fix:
+> 
+> Reviewed-by: Alexander Potapenko <glider@google.com>
 
-Best regards,
-- Maíra
-
-On 26/11/26 07:37, Roy wrote:
-> vc4_plane_allocate_lbm() and vc6_plane_allocate_upm() run from the
-> plane's atomic_check. When the line buffer memory or the BCM2712's
-> unified pixel memory can't fit a new state, they return -ENOSPC, which
-> is the expected way to reject a configuration that needs more of a
-> limited resource than is free. They also print it with drm_err().
-> 
-> That lets the DRM master fill the kernel log with error messages just
-> by testing configurations with DRM_MODE_ATOMIC_TEST_ONLY, as a
-> compositor or an igt test probing plane limits does. On a Raspberry
-> Pi 5, 1000 TEST_ONLY commits of 18 full-screen planes add 1000
-> "*ERROR* Failed to allocate UPM entry: -28" records, and the same with
-> the planes upscaled 2x adds 1000 "Failed to allocate LBM entry: -28"
-> records.
-> 
-> Use drm_dbg_kms() for both, as is already done for running out of UPM
-> handles in the same function. The messages are still there with
-> drm.debug=0x04.
-> 
-> Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39, with this
-> change applied to its vc4 driver), counting /dev/kmsg records around
-> 1000 TEST_ONLY commits that fail with -ENOSPC:
-> - UPM: 1000 records before, 0 after
-> - LBM: 1000 records before, 0 after
-> - with drm.debug=0x04, both messages are printed from
->    vc4_plane_atomic_check
-> 
-> This change and its description were written with the help of an AI
-> coding assistant (Claude); the testing above was done on real
-> hardware.
-> 
-> Signed-off-by: Roy <rongh7426@gmail.com>
-> ---
->   drivers/gpu/drm/vc4/vc4_plane.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
-> index 20c9fc9..81df567 100644
-> --- a/drivers/gpu/drm/vc4/vc4_plane.c
-> +++ b/drivers/gpu/drm/vc4/vc4_plane.c
-> @@ -958,7 +958,7 @@ static int vc4_plane_allocate_lbm(struct drm_plane_state *state)
->   		spin_unlock_irqrestore(&vc4->hvs->mm_lock, irqflags);
->   
->   		if (ret) {
-> -			drm_err(drm, "Failed to allocate LBM entry: %d\n", ret);
-> +			drm_dbg_kms(drm, "Failed to allocate LBM entry: %d\n", ret);
->   			return ret;
->   		}
->   	} else {
-> @@ -1028,7 +1028,7 @@ static int vc6_plane_allocate_upm(struct drm_plane_state *state)
->   							 0, 0);
->   			spin_unlock_irqrestore(&hvs->mm_lock, irqflags);
->   			if (ret) {
-> -				drm_err(drm, "Failed to allocate UPM entry: %d\n", ret);
-> +				drm_dbg_kms(drm, "Failed to allocate UPM entry: %d\n", ret);
->   				refcount_set(&refcount->refcount, 0);
->   				ida_free(&hvs->upm_handles, upm_handle);
->   				vc4_state->upm_handle[i] = 0;
-
+Thanks, will fix the sashiko finding in v6.
