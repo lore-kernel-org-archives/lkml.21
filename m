@@ -1,112 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579887;
-	b=g+reWzpYBUlYFBsk1tzlZoLhDqg1hlOp2ZNnLOgZQllV5QYQXEc79UVDm9BSXVpgWtFZ
-	 1i8MqHVUaYWac/mx1lTulhD02RevDlCXPTZsGPGrwsu/eDEESM6v4P+N9f3DyOOwD4Uat
-	 IC6+gSItJvAEu18lkZeAsLtkR0UF8msmEy+QfkhH+2cTFnbGdh9ElBXj59EoRJN1s7wB5
-	 TlcQF5QLookRLAv8zzFIaw6z5pmn7SzRKF8s6eYrS9+/rUVsC2ap6+Mtt9SvIGskfh8q+
-	 DY0s2I0ZnZku+4IeOgRTSYRPRdeonAxhrfFFWK6RaJzHDRgRSE+HTF8bawCGTLmfNEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579887;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=CwRQlaLMetSK79ZOvGp74LuRX7Xl5YbK7YtuZjpz4jc=;
-	b=MPXMIaspNPguTOBYCNATib4Qkj/r7JlOQJ7JDz4Z9wxQMpVqphHhxWzYnmIMrQ26AWFW
-	 EqGe67Ucx3x5ys178ofxIWW3FByjjLo88Ec2ulM/BSwHJSGw1MUq4TILSqLfAYvEZZ9+M
-	 ZqL66HPWktulJC2STDki5iofcGgYWs0SKuLVChpe5wb+ebrBYO93p5jdCkKQp2j/RQ4b8
-	 fMqw7ZxUXU9Y+mIur44/jBxRT9FFE2SvftBrWpDxSPkB//NV9UFLeU1lNCx4Yub8nu1NY
-	 UQUQXZpSs/QrIOm8R6/0nAfFwA/iTs0PIz4NSTGIeV1CDbZMKS1CCi+2IdYGwem/gOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fk8Je+vh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Kxip/e98";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797579952;
+	b=m6AzH5MvwmNwsqlAvlgT3TI+JDyPrf2IjYdmbWNK4YO0iY+w+55R/dOayZkLishPHBYn
+	 NCYV4sn3hzU+JTTbkijtsAsdgO83jMEVBuHZaYQCasgONDmx/dDzT85/TwdTsJxIxb5G1
+	 z5NaP1MUL030ivzy3aX2gL7jqOv5WVouBVNEARnYNms/o1GQv/caS5x677vZz8mgHrTrZ
+	 nHWarDWj7YozIXrkK/kCfvYNMWtySa4XG6kkU7hWiIdG8I2bAPaGxoWf7Dao7KWGNROEs
+	 BKd/oVE47HR+3U2VTlKNGv/DCJfz02FYV/r0pfLtrUx58Vj0ZPbd+SOtUGUd5anx8Kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579952;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=m6HfbpSG0/DKyW9nYnYaQN75n3KNme9oxmb5vbeXN60=;
+	b=k3J6+7E222TQDVyZ5+lS28PcvxQwev8mxm0L1UhggsqOy5VV0rYZuKgqWC/bzUoLtP5p
+	 JkE0EVq3Tz/ccrNa9kQakNlORoc/RCsqV/5dd47Hc5lb+XDITgIFs4vbL2pF+JKqpYYKS
+	 uYfEs7DNavSVJxso1cukeA2txztRnuNFkzSTiO6PYRuu+cnMrso885FV17ciuJMBHpoXW
+	 tAs+EUDIwfPKInBoiWcOCYaPBJ0DDaacjsFmgl2zoUsCzPTG08ZmQ82WW8B1qjNl0O6kb
+	 NZj7IzRoCpM17z45sdJ6BonSSx22CX0cjm6FRJd16QCWzVt2AZvOFQwDS+xvujLCKdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BZIemRMm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.38
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010038.outbound.protection.outlook.com [52.101.61.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90564606A337
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90564606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F72F606A32D;
+	Fri, 18 Dec 2026 07:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F72F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Fk8Je+vh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kxip/e98
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QX8B2638261
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:44:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	CwRQlaLMetSK79ZOvGp74LuRX7Xl5YbK7YtuZjpz4jc=; b=Fk8Je+vhJmCEgh2a
-	+qZyW1uXgRIwQM0LfPXFyA28ioUmORmfGHaXeCMuGetAyyTPW9BpMFXu1t3eViky
-	dXevtPm8wzycDnQjOb2rOuVFfhISORzOchrgeZ1hmgjerk5A8T/Z79B/mOi4cVOm
-	ea/uXaP1xjVozFCjNXjEAUZSMTXjiR/5IClX/olQzXXFMkSOnSSQhNFMiKvALVxt
-	foEr+kO0Kf69S3T4gkCi80A0CHur9oUAtJGnOEvCaLW5x4ObQd2BfQtKqnjXeYn3
-	yDJLUPw1MrV6/5bbZVgRtA8LLpRQ9k5juBgG5FPn9V6A6lMmW+FwQzmOcPM0fzz+
-	yZsuYg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp882ft4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:44:45 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53522770cso14098825ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 23:44:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797579884; x=1798184684; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CwRQlaLMetSK79ZOvGp74LuRX7Xl5YbK7YtuZjpz4jc=;
-        b=Kxip/e98M/znAJYJYAYjRsuCZWTW+YXTJe6CntJxlr9TmeGJJNDHDZ+4d7J8oOdIlG
-         r2l6mLKSMhH3GG0SoFCq5uafSQQzkB+b+FjoTqyNrXYuWZIOYyAgroJ8/B7VKR4gBeKP
-         ILsQiEYPHkLv3m61WV0A9ryoskTseLMI5fawhAoqLEBE8kV751G1a8e1si4lzRd1bGVG
-         gVKtLC73SUjqrMRl9TcbK4WyBjxlLKrPWaap8znvKBmTgz3aa2RzOm5XZ5ZLuZNi01u+
-         KMnBbuZn+ImCkteHFAQJGd9bmCDDUtB6qdMEMbwzpNZHkzzp9yXle7xbNERC/v+tI9n6
-         +vwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797579884; x=1798184684;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CwRQlaLMetSK79ZOvGp74LuRX7Xl5YbK7YtuZjpz4jc=;
-        b=1uMBLncu/jWoImGtCb0yhkDZ+A3MicwBBHbHHchWmV3bA5eazolomU4Cdt9UxlO6th
-         3P9IVIxBHV9or9olYRmXIKWnxjKD5POeuRLzm2yqvxUQJR92neYf8lG5Rk6EyX8KE075
-         baRnncakg8ZtinYmI8nXyxNv5Irnd/LrQFSLztZl0aTfHFDD8Q4qNb8FDMwaBw0G/P2N
-         9QYXSdFxIG9XhYSCKy8yWPY+zVRpenQSyAYLXTlY8QbIPtcNWfOR6e/zx71+zp/PjpiX
-         jOusaowhM4OFiM8hCK99Utfq1gb2oSWoQquBZglAc5RrQGiWuAKA2/ZJeqbvuHKNtqD/
-         4B5w==
-X-Forwarded-Encrypted: i=1; AL+hErFmX/7jYTvou5okrmfFcxJB+HY20deTOQyLK4j8q7IlYfaNCYzWKyX32LEuRJTpkfkr5lcYvZ4GI/tHe8A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbBhi59I8NSrK/busHL4wBq1T3YACfDfl9IdUHF5IjYHVhZ7iq
-	JejSvIICHmc4qbf786aOreenqGSkXZ9mLZbljhD0p7th1Sw5sdzUBCfEdtlUo+M3vRiP88QERkQ
-	s2H7uv35GLWNgTUKtMmIti9ffvmAapjt1KKlyesBRysaIituMyI3YRQ5tutN/1cisxLs=
-X-Gm-Gg: AZFdTZfntt9TDG+kQH1fRut5wS/zpJSMIc8MFp8VqAigPg3eRBDywaY1rgYUakgeqSU
-	t2nTAC3TzIVAzZbk5CzpAOed1ilBdR/UlkKVMXspgWaYxY8o/FAs5hhDYzD1bwzYpCfapxQyYCH
-	xmqf0mENt1Og21TExt6+I3on+hmgSxKuD9jy4KHbN5llYGBaPU0rGl5Uun/CVbbhvPtof/A2MSH
-	jJ+mexaEdA6jQHuinHXW6JObh4c4N8a3bp2tlGrQ2nyQEQzHWZGMkdpfhP0S3kFa3cgBFNZn/7v
-	lF9CO8m2bjegTPIT2BMiX6iAKP3cBi4QgElu+2W9ze5YRj543C46O85ie3mH7up6xQV/Vh+kcW4
-	45U80Yu6P6r4qU+6+01uVdk3/aZxI6eutATE2JV5x5pqs8Umf21RC0ka+Q5j0fAiJ6rxd3H5jLj
-	QBdiYoPhHuIfaE1d+b
-X-Received: by 2002:a17:902:e551:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f5492c0588mr38161745ad.55.1797579884305;
-        Thu, 17 Dec 2026 23:44:44 -0800 (PST)
-X-Received: by 2002:a17:902:e551:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f5492c0588mr38161305ad.55.1797579883642;
-        Thu, 17 Dec 2026 23:44:43 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54d44129esm33757075ad.59.2026.12.17.23.44.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:44:43 -0800 (PST)
-From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 15:43:53 +0800
-Subject: [PATCH 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BZIemRMm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zVck8Te2YwqNfG/ZWr2pYjYMMqzlZomXDMDFsQBLfPah36lX5iQNxA1IhOctcQ6QJ8g+wyEy9fLuVWF1hwYzWpWy7VxwCgvToJ+/obFYqbyldtpEw0zKfIfGIkrlddeo8dQC98aW0RREZF89/PBQ/40axAhJZiASs5VdnSX9irWf0igQWDiPMYUqDwiY4HSPyzkgEjNJoIFd1BDejIuql89GDzYMzcNJABnEv+G+yxdm74DDmzwqsk4FnoYwV0UGpTdK380ok20a/o+3LKHZfyRi9tkeM6xsylHvYcFZYgrKJnRncfVpzQ4Op3FBPZux/9EtnTbI1D9qRg8dUDtKag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=m6HfbpSG0/DKyW9nYnYaQN75n3KNme9oxmb5vbeXN60=;
+ b=MAmOIpsCsnzZlZQEIwglWr5th6i0QcTjc5cQSTtdyV84LrDDZfaYGm7rBcI5CqIvYkDKaCYM7OFmnekhaFDlHAC9/PWm/XzZ9tYzVliFS+vrCK3YiWw/OZU/mfUDTxJssnaAdevYKTZVFbg0nZi/X758wC/nBNO2KCzC1GzYfP8GxR7/tYRng5GQyz0rZDtwc94WL9rd5ktA118eSksk78o6xpBVwtbvYy7r4DTuaHv7M2SzICo5KbsNdAulxNLsugs+Y5qeLgl9xug+mQieNE1JXhQu2QL/NQT3HJK4TVZWrd7aC5TBTYApEe29HPxoWH0wZVdqA2ChBPomgN/boA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=m6HfbpSG0/DKyW9nYnYaQN75n3KNme9oxmb5vbeXN60=;
+ b=BZIemRMmZXY7/XaJp+J6C0/3BW/rXtoYNyOlpFRGKL0v6lHMvbuPcAdAIZNaUC3nq1S1V24qdM9yD4Se71/2TJI9eVfp0JvV+RBG4iw25gyLrLZ34lzaSZdfen1JQN8US4Ygfqd1vN99xyj+j1HcLE4GJFR6jW1twWf8YB7Afk9rXRY4sN8IltbJduAiCheFxbivLty36MSDcQnK0C3nr10XuVCgk4KGHR9A5CPFSP8uQ/s1Wz398P/+PM0IbV5qHFT5jQ7JhCUCJL5DYIrrkKcK7qlWDqH5+Cab+Us73/1FJwD+BeaXjuRYktHpq4gnry9DIGLJgmQRdfuTuOtRBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by IA4PR12MB616689.namprd12.prod.outlook.com (2603:10b6:207:12a::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 07:45:49 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
+ 07:45:48 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 16:45:45 +0900
+Message-Id: <DNNOWQLL4LTP.3HGD2GUIDFVI4@nvidia.com>
+Subject: Re: [PATCH 4/5] gpu: nova-core: gsp: cmdq: consume elements of
+ unknown NVDM type
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "Benno Lossin" <lossin@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+References: <20261204-r000-followups-v1-0-17164ae87e31@nvidia.com>
+ <20261204-r000-followups-v1-4-17164ae87e31@nvidia.com>
+ <DNE80RJCBTWR.2JIED8FLXWGHZ@nvidia.com>
+In-Reply-To: <DNE80RJCBTWR.2JIED8FLXWGHZ@nvidia.com>
+X-ClientProxiedBy: TY4PR01CA0107.jpnprd01.prod.outlook.com
+ (2603:1096:405:378::15) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,206 +106,231 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-qcom-sgmii-scmi-sa8797p-v1-3-c16e2ca405b7@oss.qualcomm.com>
-References: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
-In-Reply-To: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        bartosz.golaszewski@oss.qualcomm.com,
-        sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        hongmei.xu@oss.qualcomm.com, Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579865; l=5356;
- i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
- bh=z26haLN2lza2KgdBv5X80RJIV+R6FV34DBCvTAQdqb4=;
- b=WtJJEk43wUOJ82RoP6CtOdBDlqkx0d2kIB2PYeXiDX9ZicArOsP/x1YRJwmXTyhOLi/DDOZl0
- J/kle+40XBnCGUj8nsQyPWRzg3nG+fLXXawgAgujhABdrMUzYaVCVGP
-X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
- pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
-X-Proofpoint-ORIG-GUID: zJd7RXdpGllJxNGADcqgoxyDaNAq1m7z
-X-Authority-Analysis: v=2.4 cv=EuNHPicA c=1 sm=1 tr=0 ts=6b24e46d cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=q3DNzBO8ZRoM_QPTYHkA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX+iRpHNiDIXvT
- b5aCD6yeoKd7vteYtCrIUp+mM7PUkG1BQQwoyHKp/XhTbhyMJSm/TLANJJCuOCyl8c/HN3ZnLIL
- CW8wjexDQmwLr6GjmnWXEqdAOLmjPr67T4QX8sDXTKHYW6KZejlmRgSac8HUeND8wiF7jtS/lJf
- QIvqx/+4DD0Sb2695edrN7uKQf0H4TKXyw6KWKs2ezDARkWpgma7CPEC/qF6RUXbt3oy9oO5Fhj
- cvq170jn+eDWTANiOXdM3CffwNyAIxYTps25gtEmAPfYLV/uVTCqOa9This9XlbbEQ/pIgUux1o
- ctAOGkOb6A3VeAw2/gKlLNmD0oTEQmLeO0KvyNN2/6j7En7KM7b1O6aUlKWq4+cb0LkhZ/C6h1J
- a5vR//YSk1uS6FqsjPz+yFf+eCBeFqjl7J8dWSmN/M0TRNShveg4UgLBfE1kig99F/2i8Anf0ER
- BXLssmmTUcERLq7YMbw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX9ZPS20jP4UYI
- C8UeepXW/P85RtplYBWW7E48Ee3x9FcC5hoChcFTwH5LDFLX+TyfYGqmlinjTUhXCSRSzgVkeuh
- mw3OUs7g5mGUuNa7bWpVJuMwKFYwKi4=
-X-Proofpoint-GUID: zJd7RXdpGllJxNGADcqgoxyDaNAq1m7z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 adultscore=0 phishscore=0 clxscore=1011
- lowpriorityscore=0 suspectscore=0 malwarescore=0 bulkscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180030
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|IA4PR12MB616689:EE_
+X-MS-Office365-Filtering-Correlation-Id: 59faebdb-faf8-4344-0ae5-08df5cdaee87
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|10070799003|7416014|366016|22082099003|18002099003|261021123027099003|261021121427099003|261022075727099003|10067099003|261102123227099003|261009223027099003|261026121527099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	4koniPSL8xnnX7PgjViPi6ZoMa91/8eSgsgo0fTjE8ipz7v+0q7RWhjZ+VOYFPCkbQoEY1fpxZCuZX7fyxEtIZwHMJ5GmIov7jcwuFnREk+O1fp6aAPpEx7tqCArndMwx6uaNpQ8WXTcgqBca/LinkjZOqwNyApVLZI41st4xW4LTbsq0PwOokm862YRYhpULvn/mnCN4V+YXaJ+YwWzEzLsRpdOXgEx2fa7Mg3CgpCMtJrgEJzCFwFUx7/R4bJL62YNqSi/fjxkWcyMNj8ljef5GUfFCU4rilyOiwSL/a0LDc60zN0lbkwcyGLnQBRqYNFiwCWqvGiswj2rGLo764Uhvx5ReWvIgvk3LtSrKOzze+6QAhvrYPyGdKQhgB0v19tbamBjl+xULNDshnVVv4YoZAlMuiIKt9QsGvJacz46h1aWUwJS1ZQxUm+SKbbdmbgNW+dHOCmAFmo7Qh2wC6/N2Qa1xo15HI9O7GSjSTX1ajiqnn3DgPH+ZYbt/w1LP/n+omFLzU8dOKTH5pqkuFhrHyRLPie8Wq3+S4cRR8pLmzZO5NHpnXXOh1RaipP4FoGHMTkd28RzkhXmtbT775Cq9SOVlEOKyTnbGBCKgtrcFcYYJ21JUnqTLQlYRXbVhR4ic3LHd70M9oGoAZk8lQXynPne4sPqLt36b9Kb2+8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(10070799003)(7416014)(366016)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261022075727099003)(10067099003)(261102123227099003)(261009223027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MTlCTG5IeEVvZExMNnZFa2xsL3RQLzdYTUJKRnVkUmo1czZZdGZGTmM5RmhV?=
+ =?utf-8?B?anVMZU53U3BlMGVGREE1M3YxRjRXcVJIaHJFSWVmTysvZzJkeHhSWTZsaWF0?=
+ =?utf-8?B?Ung1SGl3b1BtTVJjb0xyNEQrMU9NUjlMMUtjbmpVTjFtYi8zRDgxbG14a0Mx?=
+ =?utf-8?B?aUc4Rk5KejkxQ0xVMXBMaVBJVG1uUUI4bXJOdjMvVU1jNUdzdHd3UW5wNDRS?=
+ =?utf-8?B?anZUNnpVcjl6YWVnSmg1eXJTbXUrS1lLOHl1NWxqY0JHbFkwbWEyMmRITlpN?=
+ =?utf-8?B?UkZBWDhiWDZnL0pLUGpTdVh5TDY2YUJFczFsUTJmRkFka2c4aUg3MFJuN3R0?=
+ =?utf-8?B?M05ibzJGNE83c2x2cWxUTHo3SVo4UUVPY1V1b1gxNWJEcHFmZDdaMlRqMjlx?=
+ =?utf-8?B?ekJ3M25tSkFPcXBiMTRERUZEeStIZGdIeGs2RmtGektPdkVEZ3RCVU10Njhz?=
+ =?utf-8?B?bjdoUXpGckpiNmxBaDVQMDFYTHA5OFB0OXVlTEdleXptOTlQME1uRDY5UFpK?=
+ =?utf-8?B?T0NKaDF6ay9hR3dHTjNuV2NlTEZPWjJzcE9CR3ZRczNOMm9pU1FFZElMY1c1?=
+ =?utf-8?B?bzdBUUVJRkJLOVNydkk1K1VYRkU0aTRPOXQ5Z200WnFCc0NSa25EUE9JaVU5?=
+ =?utf-8?B?SlhuK2duMW03NVRUWlo0NkFoR3E0OUlsMEgvNWxRZUxDd3FoTEhnc0hZUE1w?=
+ =?utf-8?B?TjNBZG5SLzFNbTgvR2duVU0yZEo2ZTc3eVhQaUl1YU5hekUzK0dnbHhFdzQw?=
+ =?utf-8?B?TmswRys0cTNOSEtVaDY2QjFVb2xMODdOU3N6SVpQRFVTNURHcnhxUzlORnEx?=
+ =?utf-8?B?SERBNUhLa3A1b3RYajY2Zi9WNUtSeWpBOU1ZR0w0RGNEamE0ZGVjTkRPc0Uy?=
+ =?utf-8?B?YkpVbSszNzJlMFI5YVJQN3FhTlRreVlHQjhuNVpVZnpKQkRwL0dPME0vM3NZ?=
+ =?utf-8?B?aGdISlo5cXNuWEF0TDVxeXFZbUxwaitaMzJ2R1RNUFFVU0t2S1BZVSttdytE?=
+ =?utf-8?B?NHR5V2Z5eEcvU1k4UWJvVUQvQk5peG1PRmUyUE80aEpHZFJpTE9tK093SlhV?=
+ =?utf-8?B?OW4rUExNeHZzV0lTbFA0alFJbmhtV3FaOHgvZHVFMHdKL2M0ZkVVUFZ5ME1P?=
+ =?utf-8?B?M3RqV005UWVrNW1QQlVqdXgzeXVDL1VVQWV4eWY4clpQU3BzMXBMa3VwcTZO?=
+ =?utf-8?B?dzB6QUQ1T242aXFyNyt0d0tOMy8rdFhWOGVXeWdCWnkxR3ZINTFVOUM5QklL?=
+ =?utf-8?B?RHpwV0QxbFNHaXpGOTRWTngrSmpueUZ0eFhibW5QNGh5SktVSkRPcEMxcTVm?=
+ =?utf-8?B?d0tkUEhuMjA2ek5MZDVrN256VnVzaUVVeG1VZXJWL3dEWU5hZjFNeDlENzZO?=
+ =?utf-8?B?Mmx6YkVPbWNEa3QweWk2SmQwV0FUVStzY29jOVR1MDV4cjRrT0JQMnVGMG5k?=
+ =?utf-8?B?MkxGbFcvUnBmZ2l4Z2xzMFArUHFpaDZUL1Y0MUNTM0kydVMyVXpsczBxZVZ3?=
+ =?utf-8?B?UW1xdlA4ZVNiRmJ2QkxyeFk1cXFQY1JMUmpqYWxaU0RDb1h2dDU5bDJvcUJO?=
+ =?utf-8?B?UXlmS1hmUVprWDdyMVRQT2tlbDQ2TDc2dGZ4aCttRG0zTmdwQTRvQTBhMEww?=
+ =?utf-8?B?UnpYSi94VnhWZlZyMFcwdWxvZVltcDMxWEc3SitvckVycmVzdmp3eVBhODJD?=
+ =?utf-8?B?RDVJU3FhMDlhN3VQcjN4S2t1WkQ3UjNEZElPdzhnZ3JBVm9FeDUwRUptQTFQ?=
+ =?utf-8?B?SktCUk8rYnBBSThxMDJhaHlGL0RzNUs5NiswdUNMVnB5a280ZytzTU1hMUlq?=
+ =?utf-8?B?YjBhbExSeHFqWGk4K1lsbHNJbjBnUFh0NzVGZDdqcVllWjEvSEhNelNTMS9S?=
+ =?utf-8?B?azhGcE40dkptaVJobjF1TnZRMjRLUnlHZUJLbVB3V2owTGROTFIwU2dHck5i?=
+ =?utf-8?B?amxPR2d5NWN1N0ZvVnAvTXViK0NaQ2NLQllvbEJCV0JPajVZVkc0Sk04c3RQ?=
+ =?utf-8?B?LzZmNVVScVBwMkZUY3NFTGIwL01RbzhaSHVseTVVclJsK0QyWDN3V2JHLzhi?=
+ =?utf-8?B?UFFNZERKUEdaUGV2TW9SZDVlVUlmeFBFK24zdnM4d2tlSnJ3UURtRTJRMzU3?=
+ =?utf-8?B?VzB0Yk5zUzZlbGNtQW1MbmZjRzZQOTRRcVgwalpVakZ1aWxPUzkrQ1NCeTB3?=
+ =?utf-8?B?SEdDeUpUc3kycVEwanpIU1ZtZnhqc2Urd05Zd0hLQUVXblFGa3hTM2hiRGhh?=
+ =?utf-8?B?UEo3WVlKQk5jNmFsT2VYVkR5Q3M1d2FkS1NwR2VKTUY5aTFZdTZsV2R2WWZs?=
+ =?utf-8?B?UjVVU0ZRaWRoaGNnNjBpNGEvdS9Rd3V1YkZrVzNwMHl6b3NLNFlsTnVybU5i?=
+ =?utf-8?Q?OkUR9tli+euSxIf7Ox3BMmEcPi1w3E9hWHBPW+VJ4H4g9?=
+X-MS-Exchange-AntiSpam-MessageData-1: 9nkY46BgEZIEfg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59faebdb-faf8-4344-0ae5-08df5cdaee87
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:45:48.7421
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MKFgBhwjAG9zwTPLQMD/bHWazZIh9zvWYKQiWxsOaQ6RViw0o9ShIPK0ffQ6IzUUVy82D8rdpjSAExuOL8aMrQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB616689
 
-SA8797P supports only 5GBASE-R, USXGMII and 10GBASE-R. It has two
-SerDes performance domains: "serdes-5g" for 5GBASE-R and "serdes" for
-USXGMII and 10GBASE-R. Add an SA8797P config with the two domain names
-and its mode table.
+On Mon Dec 7, 2026 at 1:37 PM JST, Eliot Courtney wrote:
+> On Fri Dec 4, 2026 at 1:16 PM JST, Alexandre Courbot wrote:
+>> An element whose framing is valid but whose NVDM type is neither RPC nor
+>> GMC currently fails the receive with EIO and stays at the head of the
+>> queue, which stalls it for good.
+>>
+>> Its length is known, so log it and move past it instead, as OpenRM does.
+>>
+>> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+>> ---
+>>  Documentation/gpu/nova/core/interrupts.rst |  8 ++++----
+>>  drivers/gpu/nova-core/gsp/cmdq.rs          | 24 ++++++++++++-----------=
+-
+>>  drivers/gpu/nova-core/gsp/fw.rs            |  5 +++++
+>>  3 files changed, 21 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/=
+gpu/nova/core/interrupts.rst
+>> index a155c0532cfc..bb3509f636a3 100644
+>> --- a/Documentation/gpu/nova/core/interrupts.rst
+>> +++ b/Documentation/gpu/nova/core/interrupts.rst
+>> @@ -581,16 +581,16 @@ reply or an unsolicited event:
+>> =20
+>>  GMC replies match on command ID and sequence number, and GMC events arr=
+iving
+>>  during a wait go to the caller's handler; unclaimed replies and unknown=
+ command
+>> -IDs are logged at warning level, and other GMC events are dropped.
+>> +IDs are logged at warning level, and other GMC events are dropped. Elem=
+ents of
+>> +unsupported NVDM types are also logged at warning level and dropped.
+>> =20
+>>  A command's reply must carry the RPC sequence number that nova-core wro=
+te into
+>>  the command, as well as its function code to be considered a reply to t=
+hat
+>>  command. An unsolicited event answers no command, so a caller awaiting =
+one
+>>  matches on the function code alone.
+>> =20
+>> -The read pointer advances past every valid element, whether it matched =
+or was
+>> -an event. An element that fails framing or message-header validation, o=
+r
+>> -carries an unsupported NVDM type, stays at the queue head and every lat=
+er
+>> +The read pointer advances past every element that passes framing and
+>> +message-header validation; otherwise it stays at the queue head and eve=
+ry later
+>>  receive fails with ``EIO`` until the device is reset.
+>> =20
+>>  The polling path and the IRQ thread both read the queue under the comma=
+nd-queue
+>> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/g=
+sp/cmdq.rs
+>> index f6bede6a77e7..f526558d4d59 100644
+>> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
+>> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+>> @@ -57,7 +57,10 @@
+>>          GSP_PAGE_SHIFT,
+>>          GSP_PAGE_SIZE, //
+>>      },
+>> -    mctp::NvdmType,
+>> +    mctp::{
+>> +        NvdmHeader,
+>> +        NvdmType, //
+>> +    },
+>>      num, //
+>>  };
+>> =20
+>> @@ -432,6 +435,8 @@ enum GspParsedMessage<'a> {
+>>      Rpc(rpc::RpcMessage<'a>),
+>>      /// A [GMC message](gmc::GmcMessage).
+>>      Gmc(gmc::GmcMessage<'a>),
+>> +    /// A message of a type that the queue does not use.
+>> +    Other(NvdmHeader),
+>>  }
+>> =20
+>>  impl GspParsedMessage<'_> {
+>> @@ -440,6 +445,9 @@ fn log(&self, dev: &device::Device) {
+>>          match self {
+>>              GspParsedMessage::Rpc(rpc) =3D> rpc.log(dev),
+>>              GspParsedMessage::Gmc(gmc) =3D> gmc.log(dev),
+>> +            GspParsedMessage::Other(nvdm_header) =3D> {
+>> +                dev_warn!(dev, "GSP receive: ignoring {:?}\n", nvdm_hea=
+der);
+>> +            }
+>
+> Actually AFAICT openrm doesn't warn here, it just silently ignores. Here
+> we have some un-ratelimited warning, plus the same for unknown GMC and
+> RPC messages (see gmc.rs:log). It's expected that future FW versions can
+> add new e.g. GMC message types, and the FW stability guarantees should
+> mean that additive things like a new MCTP message type, or new GMC
+> message kind should not be required to handle for things to still work.
+>
+> So I am worried that this means we may end up doing a lot of logspam
+> warnings when a newer FW adds some new message (both here, but also in
+> the GmcMessage::log fn etc). For now I think it's ok but may be worth
+> considering rate limiting, or dropping this to dbg, or something. WDYT?
+>
+> This is a preexisting issue so ok to do in a follow-up.
 
-set_mode() takes the domain from the mode table. Switching domains
-while powered on is not supported and returns -EBUSY: on SA8797P the
-SerDes connects to a fixed-link switch port or to a PHY with a single
-host interface, so the mode does not cross domains at runtime.
+Would it be ok if I changed this to `dev_dbg`?
 
-USXGMII carries 10M to 10G over the same interface. The lane rate does
-not change with the link speed, but the firmware scales its
-interconnect bandwidth vote with the level, so the level has to follow
-the link speed. set_mode() sets USXGMII to the highest level, 10000,
-and the new set_speed() op then sets the level from the link speed in
-Mbps. For other modes, set_speed() does nothing.
+>
+>>          }
+>>      }
+>>  }
+>> @@ -645,9 +653,8 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<Gsp=
+Message<'_>> {
+>>      /// # Errors
+>>      ///
+>>      /// - `ETIMEDOUT` if `timeout` has elapsed before any message becom=
+es available.
+>> -    /// - `EIO` if a message fails framing validation, or carries an NV=
+DM type that the queue does
+>> -    ///   not use. In this case, the read pointer does not advance and =
+the queue is stalled. This
+>> -    ///   is a fatal error.
+>> +    /// - `EIO` if a message fails framing validation. In this case, th=
+e read pointer does not
+>> +    ///   advance and the queue is stalled. This is a fatal error.
+>>      ///
+>>      /// If an error is returned, then `f` has not been called.
+>>      ///
+>> @@ -669,14 +676,7 @@ fn consume_element<R>(
+>>              Ok(NvdmType::GmcApi) =3D> {
+>>                  GspParsedMessage::Gmc(gmc::GmcMessage::parse(self.dev, =
+message)?)
+>>              }
+>> -            nvdm_type =3D> {
+>> -                dev_err!(
+>> -                    &self.dev,
+>> -                    "GSP receive: unexpected NVDM type {:?}\n",
+>> -                    nvdm_type
+>> -                );
+>> -                return Err(EIO);
+>> -            }
+>> +            _ =3D> GspParsedMessage::Other(message.header.nvdm_header()=
+),
+>>          };
+>> =20
+>>          let res =3D f(message);
+>> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp=
+/fw.rs
+>> index a576fc86708c..5fd8cff209df 100644
+>> --- a/drivers/gpu/nova-core/gsp/fw.rs
+>> +++ b/drivers/gpu/nova-core/gsp/fw.rs
+>> @@ -665,6 +665,11 @@ pub(crate) fn element_count(&self) -> u32 {
+>>          self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
+>>      }
+>> =20
+>> +    /// Returns the NVDM header of the message following this header.
+>> +    pub(crate) fn nvdm_header(&self) -> NvdmHeader {
+>> +        self.nvdm_header
+>> +    }
+>> +
+>
+> If we add this, the below `nvdm_type` seems a little redundant since you
+> can access through NvdmHeader, plus it's only used once.
 
-Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
----
- drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c | 72 +++++++++++++++++++++++++-
- 1 file changed, 71 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-index 8d9218d9568d..e4e16f740c76 100644
---- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-+++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
-@@ -20,6 +20,7 @@
- 
- /* Index into pds->pd_devs[], in power-domain-names order */
- #define PD_IDX_SERDES		0
-+#define PD_IDX_5G_SERDES	1
- 
- struct qcom_dwmac_sgmii_phy_scmi_mode {
- 	phy_interface_t submode;
-@@ -39,6 +40,7 @@ struct qcom_dwmac_sgmii_phy_scmi {
- 	struct dev_pm_domain_list *pds;
- 	unsigned int active_pd_idx;
- 	unsigned int perf_state;
-+	int submode;
- };
- 
- static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8255p_modes[] = {
-@@ -53,6 +55,25 @@ static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8255p_cfg = {
- 	.num_modes	= ARRAY_SIZE(sa8255p_modes),
- };
- 
-+static const char * const sa8797p_pd_names[] = {
-+	"serdes",
-+	"serdes-5g",
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_mode sa8797p_modes[] = {
-+	{ PHY_INTERFACE_MODE_5GBASER,	PD_IDX_5G_SERDES, SPEED_5000 },
-+	/* Initial level, then set by set_speed() */
-+	{ PHY_INTERFACE_MODE_USXGMII,	PD_IDX_SERDES,	  SPEED_10000 },
-+	{ PHY_INTERFACE_MODE_10GBASER,	PD_IDX_SERDES,	  SPEED_10000 },
-+};
-+
-+static const struct qcom_dwmac_sgmii_phy_scmi_cfg sa8797p_cfg = {
-+	.pd_names	= sa8797p_pd_names,
-+	.num_pds	= ARRAY_SIZE(sa8797p_pd_names),
-+	.modes		= sa8797p_modes,
-+	.num_modes	= ARRAY_SIZE(sa8797p_modes),
-+};
-+
- static int qcom_dwmac_sgmii_phy_scmi_power_on(struct phy *phy)
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-@@ -152,6 +173,8 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- {
- 	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
- 	const struct qcom_dwmac_sgmii_phy_scmi_mode *m;
-+	struct device *dev = phy->dev.parent;
-+	int ret;
- 
- 	if (mode != PHY_MODE_ETHERNET)
- 		return -EINVAL;
-@@ -160,15 +183,61 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struct phy *phy, enum phy_mode mod
- 	if (!m)
- 		return -EINVAL;
- 
-+	/*
-+	 * The SerDes is connected to a fixed-link switch port or to a PHY
-+	 * using a single host interface, so the mode never has to move to
-+	 * the other domain while powered on. Changing the mode within the
-+	 * same domain is still allowed.
-+	 */
-+	if (m->pd_idx != priv->active_pd_idx && phy->power_count) {
-+		dev_err(dev, "cannot change performance domain while powered on\n");
-+		return -EBUSY;
-+	}
-+
- 	priv->active_pd_idx = m->pd_idx;
- 
--	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	ret = qcom_dwmac_sgmii_phy_scmi_apply_state(phy, m->level);
-+	if (ret)
-+		return ret;
-+
-+	priv->submode = submode;
-+
-+	return 0;
-+}
-+
-+static int qcom_dwmac_sgmii_phy_scmi_set_speed(struct phy *phy, int speed)
-+{
-+	struct qcom_dwmac_sgmii_phy_scmi *priv = phy_get_drvdata(phy);
-+
-+	/*
-+	 * The USXGMII lane rate is the same for every link speed, but the
-+	 * firmware scales its bandwidth vote with the level, so the level
-+	 * follows the link speed. Other submodes keep the fixed level set
-+	 * by set_mode().
-+	 */
-+	if (priv->submode != PHY_INTERFACE_MODE_USXGMII)
-+		return 0;
-+
-+	switch (speed) {
-+	case SPEED_10:
-+	case SPEED_100:
-+	case SPEED_1000:
-+	case SPEED_2500:
-+	case SPEED_5000:
-+	case SPEED_10000:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return qcom_dwmac_sgmii_phy_scmi_apply_state(phy, speed);
- }
- 
- static const struct phy_ops qcom_dwmac_sgmii_phy_scmi_ops = {
- 	.power_on	= qcom_dwmac_sgmii_phy_scmi_power_on,
- 	.power_off	= qcom_dwmac_sgmii_phy_scmi_power_off,
- 	.set_mode	= qcom_dwmac_sgmii_phy_scmi_set_mode,
-+	.set_speed	= qcom_dwmac_sgmii_phy_scmi_set_speed,
- 	.validate	= qcom_dwmac_sgmii_phy_scmi_validate,
- 	.owner		= THIS_MODULE,
- };
-@@ -248,6 +317,7 @@ static int qcom_dwmac_sgmii_phy_scmi_probe(struct platform_device *pdev)
- 
- static const struct of_device_id qcom_dwmac_sgmii_phy_scmi_of_match[] = {
- 	{ .compatible = "qcom,sa8255p-dwmac-sgmii-phy", .data = &sa8255p_cfg },
-+	{ .compatible = "qcom,sa8797p-dwmac-sgmii-phy", .data = &sa8797p_cfg },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, qcom_dwmac_sgmii_phy_scmi_of_match);
-
--- 
-2.34.1
-
+Indeed - removed it, thanks!
