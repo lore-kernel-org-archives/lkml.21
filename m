@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617403;
-	b=NiHTv9ZX9Edc4rm+AoraMQZxf9eR4YL5dblwqh6s2sx4LcptwLfCw0OaTxIzvlN2Lb0n
-	 wVVE2obK6SE+paespxQbf+ToSoHeDiV7S8i5KEB6Cc8QbI9T7y0z6s64PTDV/P84OEd4X
-	 LEp9l+zK/inT/9P8Gl4AmOD8UeTLFHWr5OAAInoL0jnv3gJjY66/E9Tv+QsCBecCt6859
-	 F+u15dfDEjnPCH4UUcqQumiQ7dFkLLCuohjFoP+q+MJQZQGlr4bmHhYLAy9xNOzr/epeQ
-	 U7mheRXdVnrj953m/C57LhHv0WGUZzbYZBCym3TTgX1vRIjc47jotfj9ZoFX4Kjn/7g==
+	t=1797617406;
+	b=MkB8R0oQKrdgLecmJeNGFl1pCI40x+hHupjKDSOi4LjHiipOxMtXLlGGr0X7K79HVM1w
+	 YgiKLrC5JjEPObCNXmzX7nrIKR6LzaNJ9XO87FrmnTF8Q9A6RKdibOu+viTU09g15eUFY
+	 sR5OXCNwyjmhMp2Dr9jKYOu3G6D+usXJamDTmahjzsPnuCZ7dX24LwA/t92NLiUEho8wl
+	 J3GGDVoFE5E1NWtp+8F7ofFUXL+/dkMhhFC+l/Xki0Aw0rMuTGX3Ip5SsEhjdGszYtK/0
+	 vGdVmV6fAyTng4U6wGcxtlGo7a2T15WnvHwdTvPUgGkg5SRrh3RuozV0CDPWEr/yBwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HNpR4cQ+SfalxcmjI7xYwdzjilhLMfo25QZpyApIBjA=;
-	b=czV6Y5J1MGig9kI/R1z+htEDpkjVijbNxFKEGTN8VU5hSB3jreAM4n8lc224jTZF5EEz
-	 IihGWFyiLvRn40ZJH3pGFdE/SoAZvUs1iPrMaG0VGTtACROBpMH7HcNfeiOEEmmBZjdkl
-	 1nPbESVmvEmXF9+nEBS/UrsmOmT440jtqhl3E5jVC6UpC3l3t2bmlfTEiYf1kdboQjEoT
-	 +5obz7xNOIAWe+kbfUwbajg6LPTvAD8oC1VPfOgv8Io7ZTmH9Ov87ioITvTnMgFOB1v6Q
-	 ljJNRf3PmWkol0BZl/KsvYGTQ1kbPsQ/knXd592jAtlD0kO4zYX3LLCL+a/6syhSGBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617406;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bKo8sEGqSSWsQvTTPqLh1UePiN1IoVDTfxeuv/8mfho=;
+	b=wFbG5KhGJJBLqlZwnhL1l0MEwXHWfYq4ZAlZgRO9MLDNRt/SVX0P9wtf6zc2lDkNR9V5
+	 LrjWmMGiTg8wla42fsTA8ohsdmZRNJjYaFSUFaHwocDyXzCNFtG/ZXAyGgfjww2cy/Ffu
+	 qjuM+YigYaB+nrpxIrrT1IgtMcqDUbJh8SFRc3ZgydQ61ojtsRMi2d/Wlin46Y9LBED1T
+	 uQj3gl7/JfMZsRTYxRT4qgLhQ5QbuiqmVJ/IxAkZF66CWeleE61WFAknykCbJYnGO8ECz
+	 7h4S9aXtuFwPeO5BESb3SzOCwNSbxPoUqfRIXvONnbZkj3Xvls8UCO23aKMEX4y+ORQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vRdf22Y/";
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RcfXBDcS;
+	arc=none smtp.remote-ip=95.215.58.28
+Received: from mta1.migadu.com (out-28.mta1.migadu.com [95.215.58.28])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BDD606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BDD606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F06606A333
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F06606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vRdf22Y/
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55eafee7931so30810791cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:10:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617402; x=1798222202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HNpR4cQ+SfalxcmjI7xYwdzjilhLMfo25QZpyApIBjA=;
-        b=vRdf22Y/VIoNVZszBBdsKgrSN/TnLGxd7PW1b1iqtGVt+Kyb+iqBH3eufbSz/wdITj
-         xrUa1iEn1ZsaRsr60yRdaGA/n2RO+hB7zaCtdG5UB0wJD6HPkTptzeZ2InCbiFctwnsD
-         mn+Yt4G3xD5K3Y4iaKRL/lkAM7L+NFIWacbgZfCN1mkvui3zmzQ3fng28IOJQN4YXnFX
-         L9BXyU5Y/UPfBjW47kr5l5FynQYiuYZc+J77ZJ3U8tmbsIpdr6oBhJJXB9ZGQpwN88Ky
-         9NdB9AogNNaPOJnwTTXKH85maqSGGIXf3A/ATDOURwhAAyWAeuphAiY91VPtT7rmLc+k
-         h9fQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617402; x=1798222202;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HNpR4cQ+SfalxcmjI7xYwdzjilhLMfo25QZpyApIBjA=;
-        b=l3gJuIdNENUQqBZ3/Si2sx3XNSkclTKVwD+vw1BzS0xvzeezpbbBpB1zjSTVihM6Uc
-         yQSLFkBpGk0UchtbPaqlYZEiZEXIMoktYzrqSamAPkIq/fmTvD9ZfF7QUrg2IUw5oPQb
-         PpSXHxVmNL+jWgMwdYc1R3zMwT6Cvixhvqfu5hVOK8vy1/xYrgSAqeEMAZpenSwL2t8s
-         0rZeEaEX64EpbmaJAjx/jsZllKy2EXE2zc682NPegLvEeHEbN+YQyXJfDx7/mzR0GpSs
-         E0V47XFEGmIUT+KjBxxT6o4eohf0ralnnD6csKj4vDeXr9U6go1PRDNYwpj3xva3XlHM
-         jusA==
-X-Forwarded-Encrypted: i=1; AL+hErEaVB2bCt8vA0MrWONAAsItGl8r2Nmh9tAWWhzgMWjpM0Mv1Lf7IKwVCwdRMKDbNrVe1/ZRRNzWyAFioLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH62yTPXG0QUSsl+9Qjjk2rN+CU7mu+jM/0/PDsn0n2vJmQ/DvV
-	D/+relG+590B+l1aBXxFQ561BpnAkTaXqp6H3P9frKs+a98hPIJpbM1G
-X-Gm-Gg: AZFdTZeektzqZpk1c4S31KCLC+By4g0QEd4oUnZJr8cEnqjcW6InrFRVRPhIaEK9g4b
-	+pOEewHcWw5dV779xxA7Cz7oRBizDD9dJV97YrXIrCZFmmFLECpWpPzh3uDPHEWHfJb0uyztj4x
-	Mh/3lOhxY4L+eN9eE5hiDIhgCW9iMgHqjKAJyBq8FcMcc4hVcMdn4SZ+6gLssngkAcFvfH+26Ez
-	U16G7oOU5hmxAb0tlghtha3imVk7MFlArF/EijvZ2CrDKlEO+bFZhPq679Ymy7KpFU2jmp389OZ
-	gJBwHyzUsaBv1WZdh9Ol/L87+DG2wo7InFWGUOEifPR02/ytGA9/ihvRo/+YSbCrljBABSoI1Oy
-	vaGC8eLUzo7sbSWCf4JXigVCeZ2GtqYlM44ABJHp7mv2b3Cp3CpFwrgWHMeR02MUnLHkkCrzYKW
-	6ut4GCc0yTdbR3/oYLPF7Ow5RFrruy0NjJNIfa6IXLOhCq3WHOfisRJrodUBSP2hXg+houojMC6
-	a0B/BmPYMUuaZDrlZOj0wi4R8lHtDvSX2jr8EOTiorWgL3qZyFNrSvwEzgUuaRYuTDNoX4XKGvm
-	lC9pFUMQZnoNPEBbYZLbhCWl2e1zbz57f4IOGXpMROCIVGYhIuNVl14ROdrIyadRRsBdwTTE2PY
-	eVS1SRASlkb51OBV4mhdpipDySw==
-X-Received: by 2002:a05:622a:413:b0:560:2e99:1d92 with SMTP id d75a77b69052e-560508e452bmr117358141cf.1.1797617402178;
-        Fri, 18 Dec 2026 10:10:02 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09cb26sm75726571cf.13.2026.12.18.10.10.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:10:01 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Jan Kara <jack@suse.cz>,
-	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	Matthew Wilcox <willy@infradead.org>
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 4/6] ext2: reject directory growth beyond 32-bit size limit
-Date: Fri, 18 Dec 2026 21:09:44 +0300
-Message-ID: <20261218180946.77-5-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218180946.77-1-ndokutovich@gmail.com>
-References: <20261218180946.77-1-ndokutovich@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RcfXBDcS
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=f7epo96mIBbLNYUdAt8/x+McVE+mXpiS3cb61Ow3s/E=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797617404; v=1; x=1798222204;
+ b=RcfXBDcSGPW15cYCcLIivJiZx6Bh9kEIetSVuDpk+AvASUj7n1GmxStWylh8thuJ9c5vEnJr
+ 3e+9IXXsOZFnXNq4JnSll6WwAjkxyVwMXPxYI4857NSP+DflSPI70II3FCloecqX3bfDL0ljQZR
+ STQEiDMYAdtxA32dyuUT2PdE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 9deddafcb5016c22;
+	Fri, 18 Dec 2026 18:10:03 +0000
+X-Mizu-Trace-ID: 9deddafcb5016c22
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2b4700e8-0b03-4b33-833f-6d008030022b@linux.dev>
+Date: Fri, 18 Dec 2026 18:09:59 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,42 +58,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: libsas: Bound the host name copy in manufacturer
+ information
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Jason Yan <yanaijie@huawei.com>, linux-scsi@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
+References: <179758374445.5948.6748716032853142323@stu.xidian.edu.cn>
+Content-Language: en-US
+From: John Garry <john.garry@linux.dev>
+In-Reply-To: <179758374445.5948.6748716032853142323@stu.xidian.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ext2 directory inodes store i_size in the 32-bit raw_inode->i_size
-field; the high 32 bits (i_size_high) are only used for regular files.
-Growing a directory to 4 GiB sets the in-memory i_size to 4 GiB, but
-writing the inode back stores zero and the directory appears empty after
-eviction or remount.
+On 12/18/26 08:49, XinCheng Wang wrote:
+> The host manufacturer information response copies a fixed field width
+> from the SCSI host template name. A shorter name does not provide that
+> many readable bytes and KASAN reports a global out-of-bounds read.
+> 
+> Copy only the string contents and zero-pad the remainder of the field.
+> Keep the full field width for names that are at least that long.
+> 
+> Host SMP processing introduced the fixed-width copy from the host
+> template name.
+> 
+> Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+> ---
+>   drivers/scsi/libsas/sas_host_smp.c | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
+> index 2ecb8535634c1558b53772423daaec75fe6ee247..4bb390fc53c646c72bba4a0569176c02d0e78554 100644
+> --- a/drivers/scsi/libsas/sas_host_smp.c
+> +++ b/drivers/scsi/libsas/sas_host_smp.c
+> @@ -267,8 +267,8 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+>   
+>   	case SMP_REPORT_MANUF_INFO:
+>   		resp_data[2] = SMP_RESP_FUNC_ACC;
+> -		memcpy(resp_data + 12, shost->hostt->name,
+> -		       SAS_EXPANDER_VENDOR_ID_LEN);
+> +		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
+> +			       shost->hostt->name, strlen(shost->hostt->name), 0);
 
-This is already reachable on 64-bit kernels, and on 32-bit kernels with
-page-sized blocks.  The fixed directory page arithmetic also lets 32-bit
-kernels with sub-page blocks grow a directory up to 4 GiB.  Refuse to
-append a new chunk when it would make the directory size exceed U32_MAX
-and return -ENOSPC.
+since resp_data is zero init, would the following be neater:
+	memcpy(resp_data + 12, shost->hostt->name,
+	   min(strlen(shost->hostt->name), SAS_EXPANDER_VENDOR_ID_LEN));
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- fs/ext2/dir.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks,
+John
 
-diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-index 7bb97035a895..a20522ade0b3 100644
---- a/fs/ext2/dir.c
-+++ b/fs/ext2/dir.c
-@@ -511,6 +511,10 @@ int ext2_add_link (struct dentry *dentry, struct inode *inode)
- 		kaddr += folio_size(folio) - reclen;
- 		while ((char *)de <= kaddr) {
- 			if ((char *)de == dir_end) {
-+				if (dir->i_size + chunk_size > U32_MAX) {
-+					err = -ENOSPC;
-+					goto out_unlock;
-+				}
- 				/* We hit i_size */
- 				name_len = 0;
- 				rec_len = chunk_size;
--- 
-2.43.0
+
+>   		memcpy(resp_data + 20, "libsas virt phy",
+>   		       SAS_EXPANDER_PRODUCT_ID_LEN);
+>   		reslen = 64;
 
