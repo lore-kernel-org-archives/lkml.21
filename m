@@ -1,77 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797634805;
-	b=WxDl3wcWHI5GON/29tjPdngD7uBc9CZl5u39DLN96fkbIoErzUEMV1/pzJ15OFzu50Wy
-	 WHVTG8442V48JpleChxMc5DCBxdmyHlpLvT7bYr4FJNZ0BjDArMbdD4K2tavN4XD5KVvQ
-	 nRxXQdrfsSxncYhpq/mWrVUxTZ1oErmm/ZCGTNnQX/Se6UMZU+XUqFcemeW07Bj1FH80Z
-	 WNMa41qQ4/vJXCWiKJYtE1fxcO2jvG3LACtqbojUu9cXZjfug2j1CF779IVmfmMrH1X0j
-	 FfjAocY9KBnc5norj4JAK0mxnSelzqEmzhK1qcVcnhRYdYeJVoDyX3ioePxJ1o9lK1Q==
+	t=1797634959;
+	b=nyRxYNXOIkED+7CtQeZ3NLCl5NOd6MMQ4zuFJXIowWh8/TkT023k2Zg/cXbjXXMeG0IV
+	 aNd4gZMADFpD0mxN7No+5cEvOdZdZKRN8hYv8fRxw3T9wwOLcQbXU6dOW8fAhsJ3BzVg0
+	 4++kI/9SMuMqDd3shDmAO/0cxKhlhbKsUbsTT45FGHrZ3gBDM5JYrMqO9Pc2Sk5BmkC+l
+	 jEibe/fUy7CVCndXARDxmlpN83XWPOhXRrqVu8vFWuM+MKIZv3MS6k7u/GFlsxOEPG9kG
+	 oLT59FOR54VbCjirB2hv6TWJXNM1kEGPrTcS8xClytYZdpndCKIYdBdVbZVwTrPQp4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634959;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=oL9eLqrPGuOIjNbT6np37H6/OWXnDyHgx6zmhPrHVfA=;
-	b=ipAX2d09PwKPtX/sm998m0/hZNkxRjPVlvwMbdISDxcFnAfOfjZsLFDBdlSEsFhTs2K4
-	 AKe79asSAsugp1k8WdbYyB1CyHNUKTOJU4moRZBxzvkCzWfQ3rqTKKePU5ChyeWRKjb/O
-	 uT1UyZx637NXelEHiXJ8N9k9zMbh0YVYECsiaa1jsIPBWEWmMU/zTdkfbsg42akIXt72a
-	 Ky4rcl6edUrQkdOPeAB1l32fJLoaL67iothDjvuW0Ot6lIxfmTRtYJ0iKwL60qzuI1Ncu
-	 hduRHXZl+KU4NLNXZVAhGD1xFq0IepGEvdCTfI9Sd+ZX+2M4P7ztepO2pXtrNfX6Now==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NQdsPfZLgur9iyMIJf0DzWWLWEzfRYPNu8WOtiaWTO8=;
+	b=I7Xk9IUNyTnCIN76WKPI91cuGcAIas8x47Jdalhs+1vUJVvsgu3FKNADFxDJIZcTcBFb
+	 IFlE6szpu5RZKdgBUmIcZu4t2Pnkux2F154qa/Gj6bAGLPCuEcnlxZGy360GR0ELUPZka
+	 fhS66JKttHN9QMunrwK6bcO2RzFaPFywcPKrT6OkbHGMLt013tZq8mykM17TSntpm956W
+	 NkNOMXKhcAsIFRdGDaJUWUB0+mYPjmc2dVCi8DlF9iLYn5jGecH6X9xTGgZeOZw2zG248
+	 sjeElLHRDBlowpglE7HXkwCHPLLl7w2dvnzuGXbDt7JL7Vohz+/IOTbszNtMn9cgDIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cjSqDPKN;
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GlnjaiF7;
 	arc=none smtp.remote-ip=198.175.65.20
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A12606A6A8;
-	Fri, 18 Dec 2026 23:00:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A12606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CE6606A32D;
+	Fri, 18 Dec 2026 23:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CE6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cjSqDPKN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GlnjaiF7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797634805; x=1829170805;
+  t=1797634956; x=1829170956;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=oL9eLqrPGuOIjNbT6np37H6/OWXnDyHgx6zmhPrHVfA=;
-  b=cjSqDPKNU+35/Fi5yRgDn96yhIXABNAblUsfpmB9ayboQnm+WwHArE0u
-   4E0DQyW3QBeSVm5F9MoajRClKGiKYsTV0vGBnOuPZWax7hwaw1ZOB4bSt
-   vkWb0aFyDcm27XOZq5UojXdxb2BYdpmbWRjxa+72e2XHuzY4Nfkm32iwJ
-   fSFjeVhkvMyPLq5r44AcFEtaOLM2Bs8YRq42XIFUbokXBQCRs3IlnP8yT
-   aE6Hw/e7/DcTt67hEJvGn5dvdV4MjdWErKioV/tyCBPPAMe2Uozbx2KRB
-   s0q6fKoEEIUs1N5E+fHL98xLIZ1uZ1iud5+BLTmx/MF7Np7fk0DtRkKUN
+   mime-version:in-reply-to;
+  bh=NQdsPfZLgur9iyMIJf0DzWWLWEzfRYPNu8WOtiaWTO8=;
+  b=GlnjaiF7pEFhA/OvhChooJen+cowEg1FHV8JerGZTtFgmnhywRljRkC+
+   +7FOyCz4/cm6bmro8BaosGRl0w3mhpkuPbyZsal18o6bdIR6i5JV7fIgz
+   yc8+uwmJGjsbdv/9c43UERYCj2i6Yyiiv+pVURAzrjVLEQqfwA/ugTLNH
+   24IwtjnazUeVSdNbFxQMjrIIohLdhcCcPWaXjqm/QHw1ok9Ap/E3WnmEP
+   QjzfANdGP4OwPGtN3/Y+1yx7mFy0bo7UN8zY/J71gZQmpSqXVZniiOgvD
+   C27/Vlz5Qb2YvIk33PM0qHQCcQqlBJfGQEHyj0DxHiTY5cDTXiCgds+sY
    w==;
-X-CSE-ConnectionGUID: d4X836LnQJKV9TrtaoVFOQ==
-X-CSE-MsgGUID: YsJ2XFhoROKx5rbVpoXAxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6849807"
+X-CSE-ConnectionGUID: qhcmkatvTCKW8Zx9O5q7Wg==
+X-CSE-MsgGUID: vy5ZfZHfSgKsKiY7bvN3Qw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6849904"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6849807"
+   d="scan'208";a="6849904"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:00:05 -0800
-X-CSE-ConnectionGUID: jeOt1b19S6uAnzA8yqbHwQ==
-X-CSE-MsgGUID: ABzmPsGjSYqszEFh8B0HPg==
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:02:36 -0800
+X-CSE-ConnectionGUID: e4jfTtpFQxaNkmJcTrHqWA==
+X-CSE-MsgGUID: yItG4gi+Q7eMI/aKyfdgow==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18309510"
+   d="scan'208";a="18310083"
 Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:00:02 -0800
-Date: Sat, 19 Dec 2026 00:59:59 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] spi: pxa2xx: Load idma64 before the controller drivers
-Message-ID: <ayW674MzTdIzyERb@ashevche-desk.local>
-References: <20261217194157.10786-1-christophm30@gmail.com>
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 15:02:33 -0800
+Date: Sat, 19 Dec 2026 01:02:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: AYUSH KUMAR <ayushkumar2.0ds@gmail.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] iio: adc: ti-ads1100: fix unbalanced regulator
+ disable at unbind
+Message-ID: <ayW7h2fsPM9XVgl6@ashevche-desk.local>
+References: <20261218193133.34932-1-ayushkumar2.0ds@gmail.com>
+ <ayWo9Z3M_zi_3ghE@ashevche-desk.local>
+ <CANGTaSrZjKvmrJ=QW5KBid9yXH-D=+i2BTSsc2CLkFEGTyRJpw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,61 +82,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217194157.10786-1-christophm30@gmail.com>
+In-Reply-To: <CANGTaSrZjKvmrJ=QW5KBid9yXH-D=+i2BTSsc2CLkFEGTyRJpw@mail.gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu, Dec 17, 2026 at 08:41:57PM +0100, Christoph Müllner wrote:
-> On Intel LPSS, the DMA channels of the SPI controller come from idma64.
-> If both drivers are modules, spi-pxa2xx-platform may probe the controller
-> before idma64 is loaded. As it requests the DMA channels only when it
-> probes, the controller then stays in PIO mode:
+On Sat, Dec 19, 2026 at 04:21:12AM +0530, AYUSH KUMAR wrote:
+> On Sat, Dec 19, 2026 at 3:13 AM Andy Shevchenko wrote:
+> > > +     bool vdd_enabled;
+> >
+> > Can we use regulator_is_enabled() instead of this?
 > 
->   pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
+> I don't think so. It tells whether the regulator itself is on, not
+> whether this driver still holds an enable on it. If vdd is shared with
+> another device, is always-on, or is the dummy regulator (as in the
+> warning in the commit message), it returns 1 after runtime suspend
+> too, so the second regulator_disable() would still run and warn.
 > 
-> This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
-> Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
-> idma64 about three seconds later from the root file system.
-> 
-> In PIO mode the interrupt handler can't keep the Tx FIFO filled. On this
-> machine a loopback transfer takes about 4.5 us per byte at 5 MHz as well
-> as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. With
-> DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
-> 
-> The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
-> mode: it drops the end of a reply that is read with pauses or at less
-> than about 4 MHz.
-> 
-> intel-lpss has a soft dependency on idma64, but this has no effect if
-> intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
-> with an LPSS SPI controller are probably affected, too.
-> 
-> Add idma64 to the soft dependencies, so that it is loaded first and gets
-> added to the initramfs, too. Move them from spi-pxa2xx-platform to the
-> core module, so that they also apply to the PCI driver.
+> I can add this to the commit message if you want a v4.
 
-> Suggested-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-
-Hmm... But it was your idea and a fix. I just reviewed it, not suggested from
-day 1.
-
-...
-
-> +MODULE_SOFTDEP("pre: dw_dmac idma64");
-
-For this we have
-
-include/linux/dma/idma64.h:12:#define LPSS_IDMA64_DRIVER_NAME           "idma64"
-
-So, add the include and
-
-MODULE_SOFTDEP("pre: dw_dmac " LPSS_IDMA64_DRIVER_NAME);
-
-Maybe we should do the same for dw_dmac, but that is unrelated to this change.
-Of course, if you add the one, I will happily review it.
+Better to add it to the code when explaining the variable.
 
 -- 
 With Best Regards,
