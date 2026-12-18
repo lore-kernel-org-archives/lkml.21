@@ -1,61 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628103;
-	b=oBPRvLIdUkxf7dFTX/3ASmc/zEcDRClXDep2I1GO8GYMAY7TSvhNtFVIjC1urALr0G+O
-	 640pzv7niqhW8kNh1f9d8xXNuk19F+9GSacfWH99IFv+QBtcLf6TSy9Kc6vPITBehgSjX
-	 WvKRq3k6Oo2bwj/sJcM6Py3D0Iz2qUaEGdoyVSVsOl5haSkndPY8ydxXCbMxEo0Q4hozE
-	 qTqR9mD3zCjq77D1s+g9TujdsaGKeTPsPmsigU3Ub9e8u8scLJA/gSDCgODACxIw4XwgL
-	 OagtWX6ti+uXQa5F3zUrNnErziN8CICkpcMbck1S+2M+WZkILXHi4dC1rBXRCIWS87A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628103;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Debian-User;
-	bh=G7bN9Uogn7X2rXQ/A3QyM3hqGZQY4zMj/Lc8LM+w+I8=;
-	b=2ws5O6EXvBO7HzK8cg7DnDVgAj0K6hVudciDXqPAwrSxkbwuc03x2whuOj5SQ+L5ZYmS
-	 sDogkGm+nF9cV/eLDLNwOjM74Euc2aTQwbM2Tlaikwn0NOZ829M9wDmpYCx4svf8VWyFM
-	 Q6LJRwJUEHUMyua3jrcVJ921uAsUZt+9Yhx3RGQqyCO5tvMH0LFifBQ7WJDd05KupJYuv
-	 EmwoZqWDC3/wNcP9fEyKrGYyUK0M+TIdQkH9wFOOAftKTnLh9i5Jw+zAYB0lU8w80RvF4
-	 MMJu9oH8OCDo5LOBioi0C3OewUga6pTzS6OA1DTzVp4yWnF6+amNcOh+ks4reFuUwfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=JvlLVSzf;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797628152;
+	b=hruu58U/sbIcIvuiBwalOi4tOV+fmPEc+va3p1xOgTevGZXxD5+Bowa7EZopWxFbZldA
+	 D1PcGnwjfN66Jj3+ItF4jqZarLsig8WHTH/CCKv990piHStPCCkLRmKKJJlcarvrVN85+
+	 WgNgAOcpVPYHBerClWanupfnx3FoeTlFkpfbkYacDrBTBhHNm+W89bCUbl1wjkIcrlF6O
+	 zWjvd2imrHAtz+lCdET2Sox38oOC7nYGt1mLos2rEP4lQbduVnR4n/ztwsd45GnBKIQqw
+	 I4HYqrrHf7r3zeS3FCJQNywH6561c2wCgHLZ08X3/aGLLkNaYGPQhtBHQYVnHtw/tiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628152;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=xN5SGQ1UcbET/+urORuk35dw5YXUYTNCzwFBHIyp1Ow=;
+	b=0tbV4pD1HJEC56trtd4/Wg6WMg97M9uAzCwQoJXqro5tilWpHWYn5YIXwnMA80EANx2+
+	 MD8RWFrTgPFxIEEvO7W1n/x/Gib1rg/rWly5Rbsm3qPluGwsu0a/jQrJggy9m6Yu2gKuV
+	 4FSjeE0ITQg0+1i1rqh92h5Oh+HrulikCvvmeJQgFUFyLkudUenWFnujITLi9jWvfs9aY
+	 1bne5C4YrE0t/JVuz5Jv6mplYRMtkxOOVB/okBrjuhM1QeJa0/HmA921yCrHzMOJWTsks
+	 xuXjk+HMuIK0ESw3M/2F6XKmV7/wIALZzzc6KjCpHT2nByLOQGVUCIbCd50qw2Z9eCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NEicPMTb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4690F606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4690F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72417606A32D;
+	Fri, 18 Dec 2026 21:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72417606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=JvlLVSzf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=G7bN9Uogn7X2rXQ/A3QyM3hqGZQY4zMj/Lc8LM+w+I8=; b=JvlLVSzfFioTTPqmA7TVxIBZho
-	sMmVDemIKUK1GhwgwWVaKQ1+ba5JV3PJh0Jy+Y9V+L0/Pu+5OrXtLxxzF0nXRSiVwdyuoPHD48PZb
-	ZJFfKdyNrCJ7gkMK44k+y6PIubHQNzbBkx0K0pGbbUZBB63H51RE0R9LK51Jx7oBn40QcMjyBIXNa
-	fKFadjZ79CtDGvCJS/un5N5Pe+iPfGpsCiuue2QG7NKGTxYn/l7vslPGVHmLXSeSfkQ9QoDZRm/c+
-	SGlcWOrbkEPJISID6ps8y8N+zoL3S55Bt4nmERXVb53ntu3gBajaXqGvr0xxE0rbFnytPqk9SQPCP
-	5EDvTzWQ==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <leitao@debian.org>)
-	id 1xefBb-000maJ-1C;
-	Fri, 18 Dec 2026 21:08:19 +0000
-Date: Fri, 18 Dec 2026 13:08:15 -0800
-From: Breno Leitao <leitao@debian.org>
-To: torvalds@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org, a.hindborg@kernel.org, 
-	kernel-team@meta.com
-Subject: [GIT PULL] configfs: Updates for 7.5
-Message-ID: <ayWgpdesE9v8PXp7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NEicPMTb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797628151; x=1829164151;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=xN5SGQ1UcbET/+urORuk35dw5YXUYTNCzwFBHIyp1Ow=;
+  b=NEicPMTb9DrD8ZmRYyGnA3SawXIa+KgjiQ8TqewhT0LCCpuW2xD9KFun
+   9u04v6HJFPcytdDder/W1WWBeyqRbV36EdPm8/SX/ed5SwQoc1Ax8LQpn
+   w9XwNpqvOaIOrWg/3HtoOb0uxKqcYl2q7xlsJIr0p9uPLLeKTQ7f3ag6L
+   Uw2eP1DMKPpcSuWpZcKgh/oR0IGgHw8ZdyEs1ird+U/MRGXWNovtZy5D6
+   lunpYZZ00o5ni140MOf9lgItQ+c3BTdK3tTe3QMYXjoAcxgOZiaP+JyOm
+   VhtngXjOLYrYFud7mT3i2GomDwNeWSBscdqVkfwMNAs8CQaMQIazvV4zQ
+   Q==;
+X-CSE-ConnectionGUID: eoBwZB/qQyWpEqnTP99eQg==
+X-CSE-MsgGUID: zIRFqBnORwSe30IqZHVyJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6807433"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6807433"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:09:10 -0800
+X-CSE-ConnectionGUID: 8T0AirZdSdOtvpH6ZHJr7A==
+X-CSE-MsgGUID: 1gkImAh3So2INzn0yL7wKw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="20087515"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:09:09 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 13:09:09 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:09:09 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.2) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 13:09:08 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KlrS2Dn7LILLxLSgkxj80PwR9TYzU5NwZdlHVg6/DLmdEz7PsPrW8TCSNfGRGFfjjGQ6YeGO0UAZ/OLlB6oKdB9cyuK+slrhkneC/wIeChvBME1wMOb7ZviyoWOJX+I8TayUeFw0ASycY+a15P/3l3hRbXMNSVLHexy5jAQ6ywRKmZqS/rKxp6kR9JqUsfMjmyGqvzuFDEYIPffsJIPOW8XyG7GB/ivMCbnVZomKDX4mY5eRE7F9s/zIenHxpyBvN/0WSj4ci884JKgHhaSZquN3IJWpD6Mq+uDchPl7VVdwycoCjJR4SZK+bmAXZWmmWyVeB0OLryNZvNDTWSs/KQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xN5SGQ1UcbET/+urORuk35dw5YXUYTNCzwFBHIyp1Ow=;
+ b=a72juz0EQAzHB04PAImYa3FZ/iIiWHUElVGr4wnKK3bdtSEeCmvvq16Dgs6LKizEVqfKpfDFa+TgwZ+JQTZIOAWtIeqiXo33QWzuzOI8InBD+kPvZVE2fmmxWBTGm+iZ1iL2ky13Cb8oOED+7UoLk35pXD6D/ojkQl9So/VecgTu/aojWmv5VB+vq0AE1pIvgsax4FgNChGxM4LA8ZL1X1SZFesxYdcYeCl8hZlBmrUwgwNmyqm4uCo5luToFF12OhvgtFBaIbpnmHfewJjWxdWWgQ3vKD2qLmkTk4R2+B7Vbs326nGMNiqw+jp27otCYsiZwPO2G4hhwBJOvN/VOg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by LV8PR11MB8536.namprd11.prod.outlook.com (2603:10b6:408:1ec::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 21:08:59 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 21:08:59 +0000
+Message-ID: <98d324fd-9c8e-438b-9ccb-e3c4598e4b6e@intel.com>
+Date: Fri, 18 Dec 2026 13:08:55 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-net v2] ice: handle 200G PHY types in media type and
+ PHY type dump
+To: Jakub Kicinski <kuba@kernel.org>
+CC: Alex Guo <alexguo1023@gmail.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, <intel-wired-lan@lists.osuosl.org>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+References: <179670319189.1332326.8872307673988752534@gmail.com>
+ <fb49e96c-1d94-4bc4-a57d-5c1a7ca35cdc@intel.com>
+ <20261218114849.7e7887f8@kernel.org>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <20261218114849.7e7887f8@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0367.namprd04.prod.outlook.com
+ (2603:10b6:303:81::12) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,91 +139,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-X-Debian-User: leitao
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|LV8PR11MB8536:EE_
+X-MS-Office365-Filtering-Correlation-Id: 652667a3-37bf-4a2a-26ca-08df5d4b217f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|11063799006|56012099006|4143699003|22082099003|18002099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Y9tQpsel0wyIMeKDHdec9IVwJjhNeW+mVYxlLkcZNZvqnDb2GvH+ckBcuuQ2rTDgS5Tm5Xuiz3aMI6JtfMHw5M2Bfu3yfLO4Y42duA2Zmpl2vcIqL5nsoJm8NhsTUmNJdvrAabU9b3SGdbQoGJ0EtrQCG+WJuBX4xBdjIBzY8aAiwFzYOJ/MymOuyc0jJkjv9RGxThHep7WPvdpn6vtOSziaOnVjjCKeWVk6do0LTRqvaxCoX7qn9gCtnywAzNaFSPuq/Xp8BXWjQeO/Tn1QEe/h5/kVUab9YErAJVqshIbjimv6K9RyhVxsfI5l6Hecml26jpArnEX5MvA1w6EDJtpiLyEUi3GX4+a6CL4k0fmtIhvx5OTZ+bDP7I2Iq5WlJ/wQ1a55iaHzsll08LV0cHa1rJCBwTUpEuT9GCyDE2BKDdBdE7PGKYw93olLVZ7o9otmQxxp7hpsDMd3qxuLWXreiRy+iPURmHVWz+iaMqFuHS29Clie5Tk9+vVbjJU9k2xpyS1OMgFB9SDUZOqBtqF0aDt+Czk3e05GQqryrqiBgMHngX889RhF3EmfxsEer2N7mY8EVDUh/cphKU80DgXzuUy6PWsvC8FGTLcDLEkc1RsuUgqcmF3RF5ZnXZcO
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(22082099003)(18002099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y0VoSFMxcVdJVmlpejFiUUdWTkpQQSt1OHFjaHFuOWpxTitFWFlDc0dUUzdw?=
+ =?utf-8?B?VGk0dHBBODFmbi9Wd1FRSGRSZUhFR3k3RndtRFpxYjIrU0hRaFNJVk1HdnJL?=
+ =?utf-8?B?OGtXbG1UUy91bDJwaWs2M0R4bEQrREU1ZjF5VU95UytobFoxMzlOL28yQkNu?=
+ =?utf-8?B?RzBrSWtTbUlpcG9sL2M4elAzZ1ZoSktWcUI0QTBEb2FaWiszbklmenp6bVVN?=
+ =?utf-8?B?NDVRK1F2RjlhMDVhVDBKV1pHOTlMS3RxUHdpcTNwNFQ3dWFBbGJGTmJiKzVh?=
+ =?utf-8?B?SkJaS0RKbnUzeXI5OG5obHd3R05mMW5oZjEraEVBYkNaaVBXRitpRStpMy9z?=
+ =?utf-8?B?RVAwTHkrTkZ2Wmhvd0FNa3dwNU8rVXJMMWd1cDJrYlUxVEJyQk16U3puUU15?=
+ =?utf-8?B?Y0Q1bVc5b0NyNC84b0IyUXdhMGI3TTZNTWNuZUd3am5hZmRhTzROTjNQdGtT?=
+ =?utf-8?B?dGVJT3puR1FBT3hRR0dBZk0rUE9QZUhjK0ZDWUs3ZjZHcXVBR0l3V3dySkZU?=
+ =?utf-8?B?VGNpR0wzQUNzbExuMjNUbktIdmFuYUpBb0dpY3YxbGlDZk91UVNDMU1IazAw?=
+ =?utf-8?B?L21hZmFCMmQvYzVpWHJyZnUyNmszVzFGTDU1TmJ6bEIvRlowd1R3Y3lURzlE?=
+ =?utf-8?B?OENxUE9iSXp0SWI1cUl1eHQ3WU9JRDdrTVhqelIyVUpzQkZpMUJmL2taT0Jx?=
+ =?utf-8?B?bTdENGsxUXB5SVVqekx6bUxqOCtkK1hSVTZZSzJvWVNsdHIxTW1lcnhmOGhS?=
+ =?utf-8?B?Y3RwTnFlV29yUEtOVUxybG43NUlTbzA5Q1dEQ0RHZ3FPbXhoZ2o4SHBvVDhQ?=
+ =?utf-8?B?TmFrRlE0ait6N2RXdWdERk12bE9XNm4vSWtlQXZEcGh4QUhaV1QvWUI0QUZY?=
+ =?utf-8?B?YXpNa29ySWg1QTRGZnFZYjhlTDB6dE9SdStQaGlpMS9ybjBFQnNGT1RHSmpk?=
+ =?utf-8?B?ZkdIR3ovdUxNczNzUzVaUkJSY3RRR0l4SDdxMm41d21zR2w4amNWdzRqR1kx?=
+ =?utf-8?B?VmNZNk1EMmcxOXdvcE9JbldwUFEralk3WXdmYUJjR21CSXdLMkxOdkZNM0Qw?=
+ =?utf-8?B?MzBrWHoyUzVPSThXd2szSG1CZ3hOdHRWODVMREJ4OWl2TnlZbytFcGIvemtH?=
+ =?utf-8?B?M0tOWnkxa21mZGRxZk9iWkw1S0NMU2hCTEhpRStDZzZRSmF4TEJzY0k2NjdV?=
+ =?utf-8?B?bjV2TzRoajFVc0sreXd5Y0RKZ0RQcmtnZDVBbE16cUtFTmRsS3prZ3drYWJa?=
+ =?utf-8?B?WkpmM2JGSVU0YW9teXpkcXMwS1lKekdIUmNmL1haK0oxNmtLU3I0Z3phTVBP?=
+ =?utf-8?B?Vk0wRWRtVVBSeSswR0hXUjh2aWVpU1M5Qk1ETkZTN1l5SWFKQkliRVhQU2Fs?=
+ =?utf-8?B?VXJiK2lhNU45R205REFmamkwMGl0NnlFRmluZFNrcjErdjZlSnJ4ZVo1NGg3?=
+ =?utf-8?B?VFVpM2hkNUVYMFM5eWZ2UThIdUVYL2JQcU8yRmJmSFVPbFgvSUkvajhSU1RC?=
+ =?utf-8?B?eEdOK0dmN1lmdkxNd0FjemJMZ0c2bkNjdUxWdWs3Y25LTFJrTFVxWVdwQnJy?=
+ =?utf-8?B?bTBGM2JsU0lUeWdMTHh1K3hnSElOYXhqNVFoT0kvTndjRlVUV29uTW85OWE0?=
+ =?utf-8?B?N0didEptZ3E3WXJGSzRaVDNtYld5QVFVNHdSajhvTkdyK25qNGJPUW5qRUZT?=
+ =?utf-8?B?REgwUkp6VFVIdlNQNkh4MDVFWHA0NUUvYlFKLzRqemUwTmhNVTRPVWIySFFT?=
+ =?utf-8?B?N3MyRndWZE50K1FyVkExbXpTd2EwVU0yS0lvaTJ6Wk41aEc1OFMrNnFDV0Jv?=
+ =?utf-8?B?Z0pUSTl5NlZydi9lQi9XM2pDak9HSExtRUFUK1BuVThWOEtISzlCT1dnUHkr?=
+ =?utf-8?B?ZHdYa081TFhscUJoNHVoRE4xMEx0T3dFd0RIQll6aDNLd01DNllibmt4R2h0?=
+ =?utf-8?B?ekFnS2tmWGJiMjY5UGlwMUR1RHRLYlQ4QVJqVTcrTUhUeWtSelVwTUhORUg3?=
+ =?utf-8?B?M2loMXVqZ1FKQ1pYYkVaWlE1Ry9CeG9JNWRhOCtWNjN1NjRPaTVseERDbjY3?=
+ =?utf-8?B?YTdwUzJzdGsxdjlacFFSdmF1emp0TzIvajlUQ0hzMTZzTm5aY3BNTnI4UlFs?=
+ =?utf-8?B?TlJoZXVYRGh3MjdJcEZIVk1KRFduOXB2TGcyazRNLzNQK3RPZGU4SnR3TUtO?=
+ =?utf-8?B?U2pXQ0N6Qit1YTd2Z1NLTm1SdWZZa1JjVmJYdWlKZVA4MTdlcXpaeS80TzVB?=
+ =?utf-8?B?WDZpSWVWRTNQaVNobmpMMEJPWG5XUkZEbVp5Y3g0MFRiblZZeE9kSVJDemxv?=
+ =?utf-8?B?U041UUFtcjRGZFVXbjBBRVo5RDRzY3VhTGRoUmpmU2taU3pIck5mQWlZRHp4?=
+ =?utf-8?Q?in4Ge9YV69GvMzHM=3D?=
+X-Exchange-RoutingPolicyChecked: H5jfo0YN4KRzTi9irFCyXjlNylGCV2Eg5By3jVQfslKjBLJOdkSXIuSVkR4F4uJSNKJm+IHrfwihLYm3rjTFioplE3oh7Tz4fkDE8LN4vH6kHGIB74V8HJ2UgyJnWgZFHDTLozJk6XqpVJrGIDOlyp6GM+12+ZqtOmQxvdH6Y6r5OJ+DGGHM5+JxOMFdNkKvcrzi9GHS3LoYKW+JAzDRwVyVcF4crcDgibr/Xt3yoFJmjgqqeQBdhBrowC5UO+XmJclV4xrxvnhEFaGqStwa9EKFHc1goA+75WypFQH0cgxMdyFkLLICq7lv4DZkd9v/zBslUNplhJ62CMjLWS0lLg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 652667a3-37bf-4a2a-26ca-08df5d4b217f
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:08:58.1938
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uflvJToEZRSlGFDmpiATPepWKdWtV+WLJQROjfsw1DZz2lsIBvAEPb7AHrlbOTip/wxZB7WH82R69ZiE9UWt+Gt73+L6MROpxUtcwyvtbZY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8536
+X-OriginatorOrg: intel.com
 
-Linus,
 
-Please consider pulling these configfs updates for 7.5-rc1.
 
-These are silly configfs fixes, two of them for syzbot reports, and two
-Rust binding changes that I merged from Andreas Hindborg's signed tag. No new
-development or anything scary.
+On 12/18/2026 11:48 AM, Jakub Kicinski wrote:
+> On Tue, 8 Dec 2026 11:04:36 -0800 Tony Nguyen wrote:
+>>>       Changes in v2:
+>>>       - Also add the 200G PHY types to ice_link_mode_str_high[] (Tony Nguyen).
+>>>       - Drop Alice Michael from Cc; the address bounces.
+>>>       - v1: https://lore.kernel.org/r/179665804477.1184304.5098156870738807181@gmail.com
+>>
+>> Thanks for the changes.
+>>
+>> Reviewed-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+> 
+> To be clear - I don't think we will directly take patches tagged
+> with iwl-* Please take this one to your queue
 
-FWIW: the only change outside configfs is Andreas's MAINTAINERS update,
-which points the CONFIGFS [RUST] entry at his new configfs tree.
+Would you be okay with us asking the submitters to resend acked patches 
+targeting net?
 
 Thanks,
---breno
-
-----------------------------------------------------------------
-The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
-
-  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/leitao/linux.git tags/configfs-7.5-rc1
-
-for you to fetch changes up to 186d41de77a76112a1036ee1a11d4206a23da911:
-
-  Merge tag 'rust-configfs-for-v7.5-rc1' of https://git.kernel.org/pub/scm/linux/kernel/git/a.hindborg/configfs into updates-v7.5 (2026-12-18 12:23:40 -0800)
-
-Tag SHA: 33a2ee2b7175515c85d002781ce649000b826c78
-HEAD SHA: 186d41de77a76112a1036ee1a11d4206a23da911
-
-----------------------------------------------------------------
-configfs: Updates for v7.5
-
-- Fix a use-after-free when symlink(2) into a default group races with
-  rmdir of the item that embeds the group. Found by syzbot.
-  Abdelmalek Mohamed Said.
-
-- Take the group's own inode lock in configfs_unregister_group(), as
-  rmdir and configfs_unregister_subsystem() already do. Without it,
-  symlink(2) into a group that is being unregistered can dereference a
-  NULL item, or run ->allow_link() on a freed group. The race goes
-  back to v4.4, when dynamic groups were added.
-
-- Two fixes for configfs_depend_item_unlocked() from Slawomir Stepien:
-  return -ENOENT for a target that is not linked into the tree instead
-  of dereferencing its NULL ci_group, and give the configfs root inode
-  its own lockdep class, so lockdep stops reporting false circular
-  dependencies that syzbot hit through f_tcm.
-
-- Zero the write buffer when it is allocated. A read after a write on
-  the same file descriptor reused the page, so ->show() got a page
-  holding stale heap data.
-
-- Rust bindings, merged from Andreas Hindborg's signed tag: set the
-  module owner of attributes created with configfs_attrs!, so an open
-  attribute file pins the module (marked for stable), and point the
-  CONFIGFS [RUST] entry in MAINTAINERS at Andreas's new configfs tree.
-
-----------------------------------------------------------------
-Andreas Hindborg (1):
-      MAINTAINERS: configfs-rust: move configfs-rust tree
-
-Breno Leitao (3):
-      configfs: zero the write buffer on allocation
-      configfs: lock the group inode in configfs_unregister_group()
-      Merge tag 'rust-configfs-for-v7.5-rc1' of https://git.kernel.org/pub/scm/linux/kernel/git/a.hindborg/configfs into updates-v7.5
-
-Drif Abdelmalek Mohamed Said (1):
-      configfs: fix slab-UAF Write in config_item_put
-
-Shengqiang Zeng (1):
-      rust: configfs: set the module owner of attributes
-
-Slawomir Stepien (2):
-      configfs: handle unlinked target in configfs_depend_item_unlocked()
-      configfs: give the root inode its own lockdep class
-
- MAINTAINERS             |  2 +-
- fs/configfs/dir.c       | 11 ++++++++++-
- fs/configfs/file.c      |  2 +-
- fs/configfs/mount.c     |  9 +++++++++
- fs/configfs/symlink.c   | 16 ++++++++++++++++
- rust/kernel/configfs.rs | 11 +++++++----
- 6 files changed, 44 insertions(+), 7 deletions(-)
+Tony
