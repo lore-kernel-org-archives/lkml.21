@@ -1,83 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624669;
-	b=au1iIkstoqxIgfYvDXgbSCWxwnoP7nQ1dIP08mBZBqmG8LylxmsN9AyJdjx+53BF6o3U
-	 xAr+HtQ1NtAo8les4IWFLZyW0EUYDRnw6sB0/ojOGfSSFa8CgiaipjJyJCNS5Cpbqymmw
-	 15EIx7tvWTBIDH7ynn1qYNTtcN3a0ayFiDAkVikUhVSKLffaJuyKiu7kjwEKswIWySUty
-	 YP9ngXfJ2t1uTUDOVNAtT4TsOfSk3j+bLRaM0xPCS7/mBnVE/7ooWSPURPmN4jAm39Rfe
-	 wonUISGzWTezJcziFUd42td505aexW3nl+OljY9qXlkKJMfo9umJaSg/bIcfuw/se1A==
+	t=1797624738;
+	b=0GrWzmP3RACG5MYsn+u4ppFmvZB6XLvavN5HnzMmbpz/g8kfAIYbhfeMoql3+AcFbJOc
+	 2bThpxIwbyZ/Lewfn+srMD0/yVT0szey1EABRuU7fumHQJ/K9d3xEOlheVqLkYoB0KsS4
+	 C/GkIhM5DchSd3p7j+yQreHiPtiNzmPnVqths0HiPHOA6/y4j/fl2ff2dds0bsjo1e6px
+	 1B44JHAjRLTYgu4/IRcfjE0bX1kMbluaLJplHFelXRMv5d/qkjEcXNjbh0VYF97BfP7ZS
+	 0wkR+dKPrUrVHlB0quk8Gpy/1ONYd/tCobfTdzhiFD1pfXBWk00jIb6FWWN+QRYrTmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624669;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+fwiJ8UE5nTCdNuJ0R3aaBy//aUZInce6aWXintuT8Y=;
-	b=Lts5gesyIWDg/isvpeYxsHCcn2vWHaXXAYwpqarc0PBlonCUN2jHd101vhCpSd2CBj6x
-	 2rgYSR2vbSLeZOgAkMwpOznojEsudUT0RbqH+0j5QAUVpsbTmh+zAPCiWvfLsM61EtaIX
-	 hXJIIj0O3fPuVWplRXheUToz76Zosk1DSRTwqJMWjraSUvN43H9uYOcXZxwUP3V7y5aba
-	 vfBZijBBTxxBU0S8CjQrQ6G4rrlvTNAbR9+J1ZHc2T8bIWTU0sWbqVSw/arf/GfK2VGTx
-	 ejoSc7JFcDHylfRymgulo2ueMY0Y0T2d40PHvCcZRtMlQqeupaU3Zn6ehay9WWxBD+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624738;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=p/5CWtZYp5qGWs20z0IcLLruDpKbSWyhW4Y78+E89Ro=;
+	b=C2UQtUGagsRG70JLFQG2Y7r3MaOaq+bj0CLfLmAES22/kRTudWvroxdoW6N2sLI6T665
+	 PGNSW1uySTcKFNBwNPA1KhFTboUxhIWNr1xrS5GUcWpemZfPBMzMEWkZvAiyypqUrsYRh
+	 pag3l49kZ71QjKYfAuLNMdp8DbaQeIw0bLq1kmUHPm0Em5NNWUwvproPWtObzH/49F3pr
+	 JpJHCWvz6C/ugpV6n1m+I7id9eMr27dX/Py6ifG0FTgzxjqQM63rEAISi67P53gGdRczI
+	 CfY3WcL1U3Pt/lHkLl28+vq8OSrCbKzIAhDezNk1IfF5evmArOqM6zYB2A6H7uKvYZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lKumqj5x;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QoddiL3K;
+	arc=none smtp.remote-ip=209.85.128.227
+Received: from mail-yw1-f227.google.com (mail-yw1-f227.google.com [209.85.128.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBC3606A32E;
-	Fri, 18 Dec 2026 20:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFBC3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B188C606A339
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B188C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lKumqj5x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797624668; x=1829160668;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Us2PNVOu8g+Dk/D9StlOCTUrljzPEMsf2sY0Y8TKT1A=;
-  b=lKumqj5xxkPxMtzqPXiMkGW2LvqYgG0gJJOz/GN2k1uXuzZA/oeNmQcS
-   91wbo/fq8depU+rhN7Gx919AY8znA3BoQ1bzlCsGhhoVvy1b7aME3XL/b
-   oPd3V57gkZGoxphLlmDfS1xI56XuVN/gb+sGEqjaG1HM1rknDS/edDGHF
-   AbC0LN/fvz4DeGk8Xiyjj1rIMbW+Gi3q9kRPvjPJ8jQMO4jozP0c8kzbi
-   79gb2Qd67yWb+8ZaOnV39Px/YnofANIcH0jKxPSxcHBCsUpZtJttyK5sQ
-   De876v60ZpeoLGH9t213YMeaK9fydEI89Pyj1FLxbeYz1tAPyzKYNth3t
-   Q==;
-X-CSE-ConnectionGUID: L1/SNwpNSWCrX8m4QYwGgw==
-X-CSE-MsgGUID: c6IB3v2zSb+u++30Vq/LSg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="1555468"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="1555468"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 12:11:08 -0800
-X-CSE-ConnectionGUID: pRbsBFWRQq29OsgeHWqXew==
-X-CSE-MsgGUID: 6ABcrfQWQDeto51LnrLECw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18196584"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 18 Dec 2026 12:11:06 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xeeIC-000000004gv-0BpJ;
-	Fri, 18 Dec 2026 20:11:04 +0000
-Date: Fri, 18 Dec 2026 21:10:07 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Arec Kao <arec.kao@intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: Re: [PATCH v2 1/2] media: i2c: ov13b10: implement get_selection pad
- op
-Message-ID: <20261218210557.gSpRPI2K-lkp@intel.com>
-References: <20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5@gmail.com>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QoddiL3K
+Received: by mail-yw1-f227.google.com with SMTP id 00721157ae682-8b7d5547177so22911507b3.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:12:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797624737; x=1798229537;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p/5CWtZYp5qGWs20z0IcLLruDpKbSWyhW4Y78+E89Ro=;
+        b=srRcjR9xyq/fBZt54pbEtMz/+DUhTZa2PHZ7Oh0+rnDnQPOHYKtbiaj5kiQ8pLiGhZ
+         ebyrA1G7+JziEHo6RFF5aRc0mktEsvBqV56qDVK1kyQ3M6NLctr2xbG37/7GrpGPawoG
+         3mtxIV0VrQYrlkqHCoPMDsUKIeHS9QodNOKsKc/bE9ZdTq66S2EeS/eQwExlOzdmejvj
+         ESFdJe0ncOzDruyzS2hzPBmpfTIDzSA91B0YwWtziiJisz6+eIqT2t+3juu/P1lKyjhe
+         XaDzOWT/mXJOp17E0/F4FRxDVZuJax4UeKjmRhMmrC7ldusUWJJArBENvf19BS2rOXtr
+         8t3g==
+X-Forwarded-Encrypted: i=1; AL+hErHUiMg6EQJvble2+sChqHrcreOy7xiQ9UEVRFPRq1JTxFgFMXcWfLBIWeSpKu0kGcdL2hOMuXyRHp5+384=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/Po7giRzM/zrV90Ei3+rRqlGVlCT+r/ZFCV+QHTUpNmVxZ1Hn
+	1DHTRUuiZDiKALjtS5GesmGkGj2KdJui1VJ2RyQWk1Q1QCTSXTO/mYcEZAdsaFi9E+H0Yg+M2uI
+	t/OgPZLQMMcR2HVQG7CTHEZhwlDSc9k7Q7fV+3RqVfIKIeR2WMDMmzHCwNQeTfXH6gUjXnc3/WO
+	XwKn8ArksNxkG5CbaamysCqcFtJimIq/+nXsZQY6nYJdT+lir0kOIXYZik2IMLnNfKIK8OE00I6
+	sOYeXiMF0ABmMG3E+UqI8YaPQ==
+X-Gm-Gg: AZFdTZf5/lqpEiDS8WbZjyYHnI7shazPS+aU8f4vRoCxvlup6Bn4g9j9S4dHdW+oR6B
+	j6ZZ1KarZEARsi0ddObrrmrUGHLJ1gzU86aA6FAx45dJtLF6NavQvwknpNwk2Dg8Y9PY0e9em0T
+	gnC9OnZoTr5W3gPj6uC4mgLLiF21bPHMA7Fx1NGYTaojuGln68B4OFbaUnoAItJ/lTnTRhgsajE
+	emVf/o9EU2O3QYGuR3yZy06lqch3YH6fVWvCsrgDl077L07uBV96XtyMRh80kszgIE/0a9VTuvv
+	qaqjQiz2658+3WiXZ/UJJIsZD7brx8QD/R0LaKl+hTDUiVfxH3Y/eDCmM19JTp7Yb9pToarziZu
+	8ekeQhs1qmRehQLhC0kuZq1ErBr1UIx4jjhDGWvcsB4crgpWe0JEycYK6141FWewoyL5p3gMGkV
+	SUNKzTL0JsrQOErBbGmU1iQSaSNsuzrUg4TuP1YRxKbIKgatChTQ==
+X-Received: by 2002:a05:690c:4ca1:b0:8b3:59dd:11bb with SMTP id 00721157ae682-8b7d89b4f3fmr25829907b3.32.1797624736685;
+        Fri, 18 Dec 2026 12:12:16 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b7d7acf0e7sm1403297b3.41.2026.12.18.12.12.16
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 18 Dec 2026 12:12:16 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-944138ed63fso385452185a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:12:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797624736; x=1798229536; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p/5CWtZYp5qGWs20z0IcLLruDpKbSWyhW4Y78+E89Ro=;
+        b=QoddiL3KmEBKKbS4daOEwD6S6KuTFU0WIdVuGi707J+S4AyjdW4BrAZBuv1KQGjRLA
+         5K2xklfGrMSC88FBOWj1a0iECaihkN5agPEUlnIThSwAhSExbqjyL9D/DxD8elUlXc6z
+         QnB2wayJVXogxe7g4OYHTNm3OkrICb+8j1irU=
+X-Forwarded-Encrypted: i=1; AL+hErGZISLjj+pbrvgbeeun4pthlpNSl7L/6gHazy8ooHhg8SNNZZRSEQ9++ZyiexfknapsXonPv0+Q2XNTSkg=@vger.kernel.org
+X-Received: by 2002:a05:620a:29c9:b0:94a:8da1:16f7 with SMTP id af79cd13be357-94f1326ad8emr1216752085a.57.1797624735958;
+        Fri, 18 Dec 2026 12:12:15 -0800 (PST)
+X-Received: by 2002:a05:620a:29c9:b0:94a:8da1:16f7 with SMTP id af79cd13be357-94f1326ad8emr1216747085a.57.1797624735529;
+        Fri, 18 Dec 2026 12:12:15 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ec831efsm733075585a.33.2026.12.18.12.12.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:12:15 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH] wifi: brcmfmac: avoid WARN on unexpected PNO result metadata
+Date: Fri, 18 Dec 2026 21:12:12 +0100
+Message-ID: <20261218201212.2234198-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205164939.4080-1-25031212351@stu.xidian.edu.cn>
+References: <20261205164939.4080-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,51 +117,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Hi Jialin,
+On Sun, 06 Dec 2026 00:49:39 +0800, YuanZhe Liu wrote:
+> Handle these cases the way other invalid firmware data is handled in this
+> driver (see brcmf_inform_bss()): report a partial result through the scan
+> debug channel and reject an unsupported result version with bphy_err()
+> instead of warning.
 
-kernel test robot noticed the following build errors:
+[...]
 
-[auto build test ERROR on fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa]
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+> ---
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 21 ++++++++++++++-----
+>  1 file changed, 16 insertions(+), 5 deletions(-)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jialin-Yang-via-B4-Relay/media-i2c-ov13b10-implement-get_selection-pad-op/20261218-182121
-base:   fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-patch link:    https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5%40gmail.com
-patch subject: [PATCH v2 1/2] media: i2c: ov13b10: implement get_selection pad op
-config: openrisc-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218210557.gSpRPI2K-lkp@intel.com/config)
-compiler: or1k-linux-gcc (GCC) 12.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218210557.gSpRPI2K-lkp@intel.com/reproduce)
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218210557.gSpRPI2K-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov13b10.c:1434:26: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' [-Werror=incompatible-pointer-types]
-    1434 |         .get_selection = ov13b10_get_selection,
-         |                          ^~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13b10.c:1434:26: note: (near initialization for 'ov13b10_pad_ops.get_selection')
-   cc1: some warnings being treated as errors
-
-
-vim +1434 drivers/media/i2c/ov13b10.c
-
-  1429	
-  1430	static const struct v4l2_subdev_pad_ops ov13b10_pad_ops = {
-  1431		.enum_mbus_code = ov13b10_enum_mbus_code,
-  1432		.get_fmt = ov13b10_get_pad_format,
-  1433		.set_fmt = ov13b10_set_pad_format,
-> 1434		.get_selection = ov13b10_get_selection,
-  1435		.enum_frame_size = ov13b10_enum_frame_size,
-  1436	};
-  1437	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+Arend
