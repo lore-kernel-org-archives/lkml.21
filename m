@@ -1,78 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797598562;
-	b=pYZCxOCSyBCUdhwTfJ2/QwcmvWmPiC5HeA1walvFcp876OFXeSqwCCI4PRCAMkvI2DwP
-	 EsSC3I70wAxzLv2jZ020H8F+jlyxCMMwonZjFGrmyT0NximzvQ6nult902rtxkE4XAMqP
-	 rvkswmkNN3eau2qCVz4iuuuFrXsCbaQTYUlQ5FTIT6DhV19vhHk72Zk+fqzRGwsQMACXP
-	 BmATGMLMYOI0h0K/XDlfgFuwMPZsq9Ve6cG2APCbK+VR5PL0Tpdo9pFGPfrRba7TPU+yL
-	 etEK86rARa4WaPPDsrVeCfj0c+ojhPWiPlWnVZSVySMnNdV3xeKkErSxPc4drJblTKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598562;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
-	b=QJczIhAgh1uboRw5kYu/KdBsrXG7C/u/9qVnA4uL63OvUHdQPNuYUsEKXgomZjv43vxh
-	 R8hUOLnwLMCRRWLsodirvT3sw3CHFJCjaQSWHKh80aV3ky1i/75Qke7vtOZzdvy81L6P9
-	 eNqq7eSFUiGtvqDlMQyt6v+2CAEZYDP8krr0Q+1keLZ3Gg7bubjGhq6m7vrFcrI0PIpkR
-	 5YKAK0dy9tv03rcoGNqDGPoIEVavyukZIPiSCbvQea2J4WVYzPnATu6JjeU4Q7lujZP9l
-	 TU8bkZmLO5FQTeLvN7MoDqgfALfG9gZH6gIaU6ou/dNtPiwVjIlS1o3nrgUlmn8hhQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKNQf3+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8B7606A69B;
-	Fri, 18 Dec 2026 12:56:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKNQf3+C
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797598561;
-	b=paOebwsuhXFYt1WRr9KPeUWun1y2xFXFiF4tGKXbe1B177L8+wwMFMAFDs3PDwwkYcdm
-	 g+UO9pwPXqPKDVmJ7gOXwnOuUH901gCWCVKsYVcQyLpczwBAAWDdSrNvEBErx6H0tIZs8
-	 IY+EOSk6zyockOwevWDC72ZXAcfi0MbuYJRrlvb0zsNBgLoedsncztjWwsOlDxBVnTbbV
-	 aJJzDkl4EUxZUS3+zGQczd/X4EDn1zB2bUrH46gMh1yJkjIZzYiSben7QlO2ypQHaUDaz
-	 hiMIb6FswV58wtIVSxYxL0ghMHlbM6es2uT07KuBLmcvbClSEn0Q+DBvO8TgVDK3+0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797598561;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
-	b=lOjItj6IaolX0ey7cBjB5RM7+qft9gUmWSfQPjl9e7uX1wheGCIjiMatl4GvXcEbeEoj
-	 9DV6PijPAKN93SgK+tNEdH8gtTf3dN/a3HzV1X3IdqYNUdytfXjv2pav5Ug4HbL3G5W2Q
-	 h2uro8WaSdjkgnpE355i7K5BAoV9oVGdlIPBJrFtWZT3PLnl44SgKS/E405TChFAPAxev
-	 VYWC0e8FDPFTrDl8sP3hUP2ePJqKpgVNEr9LtEAgkVDGXVQzz8jRCZcrzzNioRMTUAD8y
-	 0+ro8C5dN389IPwXkpktZJUKy5OyCv19DNKu7YX97qIa9Y59u29W02q47SE9VZSnssA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797598577;
+	b=l0/FFOkVqeINS0eLmJPaSRLaBJ7fytrxpQ5pf5ivOHKak2oNpIl0Bdla28if+Ngfj7CB
+	 0hjKGPbW76fwmgsA+PtRp8gCueV7BpL+qK7N850lyrRVhzHEeO5O17HSLsPigYPR7THMi
+	 LKrdpn+QRV7DfjdDokimvlWpE5LUIEjIMjzwI1kI6J5343xquAso7JmJS/3VLPP5Ik6EJ
+	 kZY0cr6LvysWQp1i8wDl0j5u902WXv3+P/ziBJZWXGYI85vdajJc8W0TWvYgC1kN3/h8c
+	 p0r3GDknwJf4wVnJJ6ejK+jL0BHhh1sAprwYsPNhSaxZzL4tV3059cttMn/UkBWLWqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598577;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=mNFNGywM+yjcJvXb6IPUzksigtTem1TzmN6TY5scaug=;
+	b=NaaxgJwfWoEng3ZkwZT1DiJtQQH87Cjlab5GVrWG9sFJGFZDu9h+X1H129SXel+qYCS7
+	 PYX0iU+L2+i8TMa6t/ZMETNxSYLbqDqEbf4o3xpqFdlvO1ShMGZbYV/NNlmdfdS+tU61H
+	 6iJYbN9evizDFpb8nWpDUpzQPcwZsNOge5hgcU8CB+Lyr1qLhAQuXetdQgfyIcCw8dXSD
+	 ERHax/z8EZ6Esc45q0WDT10kyLKnwJ+zlS5xwsTIqntvICCvgDpK+WxmVOIkZyIwmia7R
+	 /I/fESaU/nizWSTzeQRymuMPiPp0CNIpIoURZiDCwoEtKzy71MtZFd7IxDV/zDQGkcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="iw/4A3/I";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XbErnccy;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 713751F000D9;
-	Fri, 18 Dec 2026 12:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598561;
-	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LKNQf3+Cpft88uwGmYvjQPxEV1j095MJnXy5x4KT7nFd8Sv+/pSVPwOMuGDNos0jf
-	 EQYYQ+X5Td7azQL9eMmYFzwpM/C3rcvzlqSbhRe3nOHPIl9igusWnk4IgSZeSaaxTZ
-	 Z9NeKNSEEXe0xJpygGlCDgdewL7nIJrSOZl1qaRziN8LB0xP5zOxMVhQXVUTnQzMY4
-	 CWAooZ4XF7BHkUfs8tLX3FE2DmhTFJyrmrKdkowSfZq09x6z5ok1xVGd0bjHU13lnW
-	 fYvFJqriyp1Hek2faKrDeBroKKaaX7DDFXy59dctrE2d1S4dBUmybzaYVXgola5aRG
-	 RAJl9xsV3VdHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C09FE552D2;
-	Fri, 18 Dec 2026 12:56:00 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 19:56:00 +0700
-Subject: [PATCH] usb: chipidea: host: Do not bounce pre-mapped URBs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD39A606A699
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD39A606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iw/4A3/I;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XbErnccy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797598571;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mNFNGywM+yjcJvXb6IPUzksigtTem1TzmN6TY5scaug=;
+	b=iw/4A3/I4y/XsnOzAJHG8OS79IVMwsZuNXSlxO3ceGZD+MUPN+XIZyKZ7prCMQT0Vh5Q27
+	M6gb8dnAL5qvWpPZ9CZcV6PNgQNVkqEqy8Ynz2SUEGfb2gb2Mub/VMaF5DwC64odrdqbNy
+	sZV/Z/uXH+a7z/RBVxrttCyKGN0FDQs=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-595-62Hj8whkMSyW5-208Ph6ng-1; Fri, 18 Dec 2026 12:56:10 +0000
+X-MC-Unique: 62Hj8whkMSyW5-208Ph6ng-1
+X-Mimecast-MFC-AGG-ID: 62Hj8whkMSyW5-208Ph6ng_1797598569
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso1319207f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 04:56:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797598569; x=1798203369; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mNFNGywM+yjcJvXb6IPUzksigtTem1TzmN6TY5scaug=;
+        b=XbErnccycPy0ty56GAMWfMjjHFWGdvbrqSUJqxBX7zNdkz9BpxER+daa+iW2kM0mz5
+         c0YE7f/+rv8cD6RudFZhdS/iPTYV2ZsMPt5cfZv6A+FAHukYDOeT6KAK25lLrdpgQ9b0
+         jJASSTwb+YxTe16xYnPI60uE06/xp4mEw8a8MYxzJZj725Z6IdHEG1sduPNPqsIPSh3c
+         lvhprFPuo1zYqvhxiJ/oJN4qeApz5Vbm4FxaDGgsm3imKbiQkIuQJixOnF0WS2KEcqGf
+         Qww6mHXKoGtO9eXZ4q8kO+4FaBWXIK8ZBcobUn7avINjq6uSjUqoGzgIF9pdZQLqs4z/
+         5+RQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598569; x=1798203369;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mNFNGywM+yjcJvXb6IPUzksigtTem1TzmN6TY5scaug=;
+        b=CnegtpVcGidYL3ZVP/T/5pycLmvpMYQHkrloQebMgxVfRD2Ys3EnxhGIXRKAdnk8xh
+         8CMh+pNlqih4OLhgAsukUKffHzaQPURJC2FwUFM3qUEsXIp3gs6sg4A5xN7owYtQDGrz
+         ry8kGtpKWeEet6AV7jfHWZ4ucfu5EILtCTxstRRrXoFNFwD79VnEpC7vvdWow5LoSJdd
+         t71A2W5fLQkkTtUgX03oHDGGxe1e1r+6TEC8gok8O5ZptX4JcCfLinVsXdkLd0Jw//t1
+         Y21ehaGlEEdwFA1wwzI8/vNNjugyS0uzXS811e9ykDR89M6Ilma1iZ/w0WgH4ueMbYrm
+         qG0A==
+X-Gm-Message-State: AB4q+uFh9h1QU27hEFhLGyQKIDIDW3IBGCIFXN26lgJ5fTow3KIywoYl
+	pCMw3w3hJWLxdtSZQCMULxat6Wgx+YyFNolt8gxVzbOmkBDRUoP2r5jQmWOcyPsSXLX+rrvRMD9
+	eLJ5anSBbsP2oEa2Y+dK/Bp9jHTlM+20CfIei+95UJgynX7JxX4ZSBgOs38DdTWwYbg==
+X-Gm-Gg: AZFdTZcVFg0B88SaRFYGO2Yfi0dxu2+7eLehKq2dxIfGWAxbCQqMlOiyWZXUGV6wVRb
+	x3/miJbQTN4a83HNP3kmX17rQ5KyMaRceyvOOnlDT8zn14UPZ/8RjWnsQxVQC2qwZzQ6fkyaZuy
+	E9wu+7Y5B8fAfjHaCefvSJ7uy5fp74uDjJkWDHJImcv4WuaIUxI5xMgD+aG+sulu7yaN+ElSP6Z
+	BMF6bKq04jjRUs/niYukI8Aja8+TshNk5V82m3OMw30G62CkUKWNT7eRppyDVDvud/7Jn3bb3lc
+	IjL0mgYM4eOMsEMN2Nk9enGVQA2UVUKksrJskX41sDT5F18HSLZwb00K7dmYzTYD/mNxdu3s7hM
+	GVXg4/qEmtjvxsMdmjfTudVH+/HbAwGG+RdI7g6lCyMbUKmV0f+E7EXvg9Gv/d6S/H4KytgH0aK
+	+gi5WXLiAdRTsE4A==
+X-Received: by 2002:a5d:6f0f:0:b0:4ee:5c3:98e6 with SMTP id ffacd0b85a97d-4ee05c39907mr1836645f8f.33.1797598569047;
+        Fri, 18 Dec 2026 04:56:09 -0800 (PST)
+X-Received: by 2002:a5d:6f0f:0:b0:4ee:5c3:98e6 with SMTP id ffacd0b85a97d-4ee05c39907mr1836596f8f.33.1797598568715;
+        Fri, 18 Dec 2026 04:56:08 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm20946479f8f.14.2026.12.18.04.56.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:56:08 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:56:05 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: Re: [PATCH v8 3/6] Documentation/sched: Drop the section enumeration
+ in sched-deadline
+Message-ID: <ayUtZdrLf0W0UlPn@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261218-sched_dl-v8-0-f0eef46f2941@linutronix.de>
+ <20261218-sched_dl-v8-3-f0eef46f2941@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,73 +144,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQqDMAwA0F8JORuwFUT6K2OHNo0zg7mQzjEQ/
- 122Hd/l7djEVRom2NHlrU2fKyYIHSAveb0JacUEGPs4hhgm4kVNq2Qyl0c2k0qbFyojcx76oca
- ZsQM0l1k/v/hy/btt5S78+m54HCfGBn3yegAAAA==
-X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
-To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>
-Cc: linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797598559; l=1545;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=zRWxn6Bbjy7fNuSn0TRtfA1XF+ONbiWdeHe2PApifUg=;
- b=VRG4tE6wcoV3HidnUk67qMtqJTjQfBgcynyJwSZGE2rPJDbDD6NXWDGAZQAVOVkeO2u7G8z6O
- gdz/Og4tDRvBsmZzmmTv1RrrURRMcqE7XvKz2VrT1KgsPy33nlCG1oB
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-sched_dl-v8-3-f0eef46f2941@linutronix.de>
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Hello,
 
-With URB_NO_TRANSFER_DMA_MAP the controller writes to urb->transfer_dma,
-not to the bounce buffer, which is then copied over the received data.
+On 18/12/26 11:13, Sebastian Andrzej Siewior wrote:
+> Each headline within the document has a manual numbering. If a new
+> section is added in the middle of the document then one has to renumber
+> the sections that follow plus update the maunal TOC at the top of the
+> document.
+> 
+> Remove the manual created TOC and the numbers before the section. The
+> rendered HTML has a TOC.
+> 
+> Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-reports never change.
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 
-Pre-mapped buffers are aligned and at least 32 bytes long, so skip them.
-
-Fixes: 7ab8716713c9 ("usb: chipidea: Fix DMA overwrite for Tegra")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
-the built-in gamepad reports stick and button state again.
----
- drivers/usb/chipidea/host.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-index 3862aebccb23..597ea1283a05 100644
---- a/drivers/usb/chipidea/host.c
-+++ b/drivers/usb/chipidea/host.c
-@@ -416,7 +416,8 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- {
- 	struct ci_hdrc_dma_aligned_buffer *temp;
- 
--	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
-+	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0
-+	    || (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP))
- 		return 0;
- 	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
- 	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-
+Thanks,
+Juri
