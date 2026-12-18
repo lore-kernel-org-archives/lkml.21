@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797605631;
-	b=pJInqt1Hk84IIusvz9PU5mJtoKpGEwVfZFhKH09UC0EpiCY5PW8bd609rpWPyAFXc8in
-	 ltkh7q8DEcjLN4HN09yYPPBrL2i7mi6abZ/ge5701+BTb23UaO8vHsQdrp5q8toXkPcBm
-	 viZHUYkk7YzjAIoAY2xzuGYvwH9qqnmgkzJC/9cFHz87qBbMdc1NpcsE3CkgncEHIaAJK
-	 RhqdmBzB/FPBqDihu40EqJ7P9pyWooX3y3lIvlIY98vtElAefcoQ5UXveDwerSApKqNKB
-	 FSlEEsHtq4uN2Ay9bHmQGlumu3rOTXqz0MlSTEVhHDrUILPq+2Iv+lLx1wOHHq7E1Dw==
+	b=LmGoslnFRoG3P1EvQ76ltEeYuU+cDBrXOcmnDV3GNTB7JkXYVQfMLicWLR5vbnDvk1Yo
+	 7k/iLnUNvbmhkQNKlOGbgX04DB8Zna7cFrTZb7vagAbe8tj8W6/Ua2clZUg0qdkilkADx
+	 D1HwqfkFa/UenwT19B6M0ObO1zFsKewM0aMzjGfrF1s0x6SC4FChF2R2bxrphf07GqNZC
+	 OnFPcq62S31+bTZoYkiaRMb/PxxKnyDT/+tOApf30MeJFRKGYEiMq/1bzK7wLIRdAuTAi
+	 /TEkBcYVUoVU3DwJFBWrJr8wfd22i3Jnd7bTloW3TgGQ9LTE8LxEpnkj07QHyAM3hNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797605631;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=gkzbA+n3x2nzmvcDaPv0olT8soTsAJ5rEf2z63uVmmM=;
-	b=vntoyMnIDFvgGAqtMpEXsB68AD5nsrhc5axDbHL/4tJ5LEkGvK/riz2Z724Z6DGTNKQV
-	 8Bt7baEs5Vpa5DPatUPeDIGleTvQUFYcs9tWoGa7WaEnIIMAw+om0/85hgM00krYyo5wh
-	 pc9lD/m50YrBrxZ5ECWR2KqGLlQHJQG4R1C7qwBk7dZPXBu+ZEewZIgpPuXQR2J/Swnp0
-	 hQRcgF72F03oowNpaB4Ahh86u63wcwbYHic9dJhwaY/leupxQhRUenqoE7TpIAm5CUovh
-	 ezs3aze9z4orneV5u5SmzH3syaiKzmTjSDQDjag/tmLHf2/iel429Jp8c7A0Nm0RM1g==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=2d49WFgi9Z8ezCf7jof4FOg8FwNfILSN2oBdLSnwmpE=;
+	b=dM65LOQp1a7NK8xDxdaOYNtyABU/G90nowCc08Kk0s9jrEfh0Zc0ihnCwpLj+UjzePba
+	 iKWoWkYtkFoutlQHUrZaEnYtLnK4bsGWIHh82RpW9Z07/elDwVqdU/HmuJJ4NNbk1e9Wb
+	 8abmUnx06mrcikomS65Sg5QePWhfK33xXF+LvKh9L3o5VbMqxNwdk95R8PYxIP4FJg73u
+	 xXzhRvtaDGZif2XK60IjkvQyH/GOf9AdJkv1ea5NCTChmPO5cP55j+3L5d+Xv1VOmBjFt
+	 eAQy+YZ7x5Flf68BnglYjO4ruo7BncdVkMJnOMQ1dK3mcMzCUBG+Wi+ym3HDQ67Tb0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WL7FOYro;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A40DD606A32F;
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U5u+Q8yA;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CFD606A333;
 	Fri, 18 Dec 2026 14:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40DD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02CFD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WL7FOYro
-Received: from jeffbarnes-ThinkPad-P14s-Gen-2i.lan (unknown [52.177.6.198])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 8441920B716D;
-	Fri, 18 Dec 2026 06:53:47 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8441920B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797605629;
-	bh=gkzbA+n3x2nzmvcDaPv0olT8soTsAJ5rEf2z63uVmmM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WL7FOYro2scONrxOc7dClLp/NkykG0AxN33UeyIArwgmJcuf1HNmZlcZ7+DSayF/0
-	 XI/O0+40K4uKbRnRSUixsZBHFOCDvCLANYntiIXrrJK2XkrpdzBeRkdYlua/XVb0qT
-	 jS0IPWDYhwq1i/AWGlXznfELeQjt/0mt0oBIH2qQ=
-From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-To: sahil.malhotra@oss.nxp.com
-Cc: linux-crypto@vger.kernel.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	horia.geanta@nxp.com,
-	pankaj.gupta@nxp.com,
-	changwei.zou@canonical.com,
-	meenakshi.aggarwal@nxp.com,
-	tudor-dan.ambarus@nxp.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] crypto: caam - fix in-place RSA DMA mapping
-Date: Fri, 18 Dec 2026 09:53:46 -0500
-Message-ID: <20261218145346.3343476-1-jeffbarnes@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217105612.2428459-1-sahil.malhotra@oss.nxp.com>
-References: <20261119195948.816661-1-jeffbarnes@linux.microsoft.com> <20261217105612.2428459-1-sahil.malhotra@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U5u+Q8yA
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A53701A1B2A;
+	Fri, 18 Dec 2026 14:53:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 73A206044E;
+	Fri, 18 Dec 2026 14:53:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EB796103C1974;
+	Fri, 18 Dec 2026 15:53:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797605624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=2d49WFgi9Z8ezCf7jof4FOg8FwNfILSN2oBdLSnwmpE=;
+	b=U5u+Q8yAcnjhJH0pjFbpNj/ih99WJS2yurPHL9vWGcZs1tkYTj1VTbRpn/yVoTxl8BF+oo
+	wA+NZ5QheHbuLATQKQ28r/+mb3Rq5g+FVggFTEPXD6HBWANCBgVBv12m+1GemTVB0enc8X
+	7gFjXBZAEvIBzpmNTi5TJyHbR+wR1gumeGfUt7ugqlmkqPKEJHnvU+maSc7UnBEYUhT0UF
+	t5JmPp9sse6YQiAjPosU/2l3Mn2MiBB2L/XxLs5neCPlSyV1fSkHHhzs0oUcDL8l7zL6Jk
+	QsOWqZ/pWvyOeYWB6SwNESvA3bA4p9I20anGe4qWi1xTuHDJkvJlQPl+uf2b7w==
+From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Date: Fri, 18 Dec 2026 15:53:33 +0100
+Subject: [PATCH v2 2/2] iio: temperature: tmp117: add support for HIGH and
+ LOW alerts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,392 +64,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
+References: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
+In-Reply-To: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
+To: Puranjay Mohan <puranjay@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Miqu=C3=A8l_Raynal?= <miquel.raynal@bootlin.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5519;
+ i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
+ bh=bixHketq/MoPjd+RYuTsP9hsXZAwogwsnL4mtFac2wM=;
+ b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWSrerxjri9pvMWon2Z74pmgVu7r+YdEX+1Ztbk0+s3Om
+ J0bM3PndpSyMIhxMciKKbJc8E8tEVh8wjglPWwizBxWJpAhDFycAjCRBS8Y/opIz4zjvzBRamK4
+ 44LZL58HLllx4sUm4fY2lagLZ69wx+9h+MMh8CfJ6zX3ydzyObZ/PwnsWHNl0xYlz8mrpwvLp+/
+ sruECAA==
+X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
+ fpr=D04F657410A3C83364675691DCB1F04923B3C43A
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Sahil,
+The TMP117/116/119 chips allow the user to set an alert if the
+temperature reaches a HIGH or LOW limit.
 
-Thanks for reviewing patch 1/2 and for offering to test patch 2/2 on
-i.MX8M and Layerscape.
+Add support for setting the high and low alert limits.
+An IIO event is generated when the temperature crosses either limit
+thanks to an interrupt on the Alert pin.
 
-> 1. Is the test code available (a kernel module, a tcrypt/testmgr
->    change, or a branch)?
-
-The exact test source I ran is below as an inline diff. It is a
-temporary CAAM-specific test, not a tcrypt or testmgr change. It
-allocates "rsa-caam" by driver name and checks the driver's request
-context for the expected shared or bounce path, so it depends on the
-CAAM internals from the series.
-
-My run used a 6.6.160.4 backport of v2 and Changwei's prerequisites,
-with CONFIG_DMA_API_DEBUG=y and CAAM behind a translated SMMUv2
-domain. It also included the separate leading-zero iterator fix,
-which matters for the case where the zero prefix ends at an SG
-boundary:
-
-https://lore.kernel.org/linux-crypto/20261119192007.786827-1-jeffbarnes@linux.microsoft.com/
-
-Apply the test on top of those changes with CAAM public-key support
-enabled. For a module build, add `obj-m += caam_rsa_test.o` to
-drivers/crypto/caam/Makefile and build the CAAM directory with
-`make M=drivers/crypto/caam modules` from the configured and built
-kernel tree. Once rsa-caam is registered, load the test with
-`insmod caam_rsa_test.ko run=1` from the module's directory. I ran
-it built in: with CAAM built in, add `obj-y += caam_rsa_test.o`
-instead and boot with `caam_rsa_test.run=1`. The test logs to dmesg
-with the prefix "caam-rsa-test:".
-
-> 2. If not, could you describe the scatterlist layout of each case?
-
-There are six layouts, each run once without and once with
-CRYPTO_TFM_REQ_MAY_BACKLOG. Both modes set CRYPTO_TFM_REQ_MAY_SLEEP.
-Enabling MAY_BACKLOG did not establish that a request was actually
-backlogged.
-
-Each SG entry has its own allocated page, and src and dst point to
-the same SG list. These are the sizes and page offsets from my run,
-where dma_get_cache_alignment() returned 64. The test derives the
-alignment-dependent lengths at runtime. The RSA modulus is 256 bytes.
-
-Case                    SG lengths    Offsets  src_len  dst_len
-----------------------  ------------  -------  -------  -------
-single-entry-long-dst   [320]         [0]          256      320
-two-entry               [128,128]     [0,0]        256      256
-three-entry-long-dst    [128,128,64]   [0,0,0]      256      320
-advanced-within-entry   [320]         [0]          320      320
-advanced-to-next-entry  [64,256]      [0,0]        320      320
-unaligned-entry         [320]         [1]          256      320
-
-The first case used shared mapping; the other five used destination
-bouncing. The third SG entry in the three-entry case was destination
-capacity only. Both leading-zero cases start with 64 zero bytes and
-have a 256-byte effective source. In the within-entry case, the zeros
-are at the beginning of the single entry; in the next-entry case,
-they fill the entire first entry. The +1 offset applies to the only
-entry in the unaligned case; there was no unaligned multi-entry case.
-
-> 3. How was the result checked: against a known-answer vector, or
->    by comparing with rsa-generic?
-
-Against a known answer, not rsa-generic. I used the RSA-2048 public
-key from crypto/testmgr.h and computed the expected 256-byte
-big-endian result independently in Python:
-
-    pow(int.from_bytes(b'\x11' * 256, 'big'), 65537, n)
-
-The test also checks that bytes beyond the 256-byte result and guard
-bytes outside the SG entries are unchanged, and that there is exactly
-one final async completion. All 12 cases passed. Private operations
-and other key sizes weren't covered by this run.
-
-GitHub Copilot assisted with developing the regression test and
-drafting this reply.
-
-Thanks,
-Jeff
-
+Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 ---
+ drivers/iio/temperature/tmp117.c | 119 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/drivers/crypto/caam/caam_rsa_test.c b/drivers/crypto/caam/caam_rsa_test.c
-new file mode 100644
-index 0000000000000..f6db2ba9b1d77
---- /dev/null
-+++ b/drivers/crypto/caam/caam_rsa_test.c
-@@ -0,0 +1,298 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#define pr_fmt(fmt) "caam-rsa-test: " fmt
-+
-+#include <crypto/internal/akcipher.h>
-+#include <linux/crypto.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/init.h>
-+#include <linux/mm.h>
-+#include <linux/module.h>
-+#include <linux/scatterlist.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#include "caampkc.h"
-+
-+#define RSA_TEST_SIZE	256
-+#define RSA_TEST_MAX_SG	3
-+#define RSA_TEST_GUARD	0xa5
-+
-+static bool run;
-+module_param(run, bool, 0400);
-+MODULE_PARM_DESC(run, "Run the temporary RSA alias tests (default: false)");
-+
-+static unsigned int iterations = 1;
-+module_param(iterations, uint, 0400);
-+MODULE_PARM_DESC(iterations, "Repetitions per case, from 1 to 1000 (default: 1)");
-+
-+/* RSA-2048 modulus and exponent from crypto/testmgr.h. */
-+static const u8 rsa_test_key[] =
-+	"\x30\x82\x01\x0a\x02\x82\x01\x01\x00\xdb\x10\x1a\xc2\xa3\xf1\xdc"
-+	"\xff\x13\x6b\xed\x44\xdf\xf0\x02\x6d\x13\xc7\x88\xda\x70\x6b\x54"
-+	"\xf1\xe8\x27\xdc\xc3\x0f\x99\x6a\xfa\xc6\x67\xff\x1d\x1e\x3c\x1d"
-+	"\xc1\xb5\x5f\x6c\xc0\xb2\x07\x3a\x6d\x41\xe4\x25\x99\xac\xfc\xd2"
-+	"\x0f\x02\xd3\xd1\x54\x06\x1a\x51\x77\xbd\xb6\xbf\xea\xa7\x5c\x06"
-+	"\xa9\x5d\x69\x84\x45\xd7\xf5\x05\xba\x47\xf0\x1b\xd7\x2b\x24\xec"
-+	"\xcb\x9b\x1b\x10\x8d\x81\xa0\xbe\xb1\x8c\x33\xe4\x36\xb8\x43\xeb"
-+	"\x19\x2a\x81\x8d\xde\x81\x0a\x99\x48\xb6\xf6\xbc\xcd\x49\x34\x3a"
-+	"\x8f\x26\x94\xe3\x28\x82\x1a\x7c\x8f\x59\x9f\x45\xe8\x5d\x1a\x45"
-+	"\x76\x04\x56\x05\xa1\xd0\x1b\x8c\x77\x6d\xaf\x53\xfa\x71\xe2\x67"
-+	"\xe0\x9a\xfe\x03\xa9\x85\xd2\xc9\xaa\xba\x2a\xbc\xf4\xa0\x08\xf5"
-+	"\x13\x98\x13\x5d\xf0\xd9\x33\x34\x2a\x61\xc3\x89\x55\xf0\xae\x1a"
-+	"\x9c\x22\xee\x19\x05\x8d\x32\xfe\xec\x9c\x84\xba\xb7\xf9\x6c\x3a"
-+	"\x4f\x07\xfc\x45\xeb\x12\xe5\x7b\xfd\x55\xe6\x29\x69\xd1\xc2\xe8"
-+	"\xb9\x78\x59\xf6\x79\x10\xc6\x4e\xeb\x6a\x5e\xb9\x9a\xc7\xc4\x5b"
-+	"\x63\xda\xa3\x3f\x5e\x92\x7a\x81\x5e\xd6\xb0\xe2\x62\x8f\x74\x26"
-+	"\xc2\x0c\xd3\x9a\x17\x47\xe6\x8e\xab\x02\x03\x01\x00\x01";
-+
-+/* pow(int.from_bytes(b'\x11' * 256, 'big'), 65537, n), big-endian. */
-+static const u8 rsa_test_expected[] =
-+	"\xd7\xa9\x4b\x53\xef\x7d\x8f\x16\x2b\x1e\x91\xe5\x79\x8a\x07\x1b"
-+	"\x51\x56\x15\x42\x4e\xa7\x17\x8f\x1d\xda\xdc\x44\x1c\x84\x55\x0d"
-+	"\xde\xcd\xad\x95\xd4\xdc\x4f\xdf\xa4\x7e\x22\xa2\x43\x0f\x6b\x6f"
-+	"\x5d\x41\x68\x01\x87\xe6\xdc\x5a\x6e\xeb\x08\xaa\xd6\xcb\x62\x74"
-+	"\x42\x89\xc9\x09\xaa\x83\x12\x6c\x86\xd5\xdc\xa1\x5d\x6a\xf7\x2e"
-+	"\xd9\x7c\x5a\x3e\x7b\x42\x89\x84\x8c\x40\xd4\x0e\x89\x45\x85\xf9"
-+	"\x5b\xf7\xa8\xc8\x46\xe0\xd5\x14\x25\x3e\x80\xf0\x01\x69\x49\x0f"
-+	"\x0f\x12\x19\x1b\xbf\x6a\x55\x60\x80\x64\xf9\xb5\x49\x82\x0e\x59"
-+	"\x2c\x91\xed\x5e\x4d\xe6\xc3\x4e\xca\x36\xa8\xa8\x6c\x8c\x72\x68"
-+	"\x22\x63\x56\x0c\x16\xd1\xf4\xce\x5d\x7e\xe8\x3c\xa4\xf7\x93\x65"
-+	"\xb0\x07\x8d\xcf\x55\x92\xe8\x72\xdc\x7b\xc9\x45\xec\xf5\xb5\x73"
-+	"\x0c\x79\x47\xce\x65\x8d\xb2\xf6\xfc\xaf\x11\x33\xde\x83\x27\xa6"
-+	"\xad\xb9\x05\xcf\x68\x1e\xb4\xd9\xc1\xdd\x00\x27\xc0\x1f\xd4\x9d"
-+	"\xcf\x68\x07\x20\x05\x94\x00\x6f\x28\x98\x85\x1f\x78\x0a\x94\x4b"
-+	"\xac\x4f\x5b\xd7\x67\xc5\x47\x50\x0a\xcc\x08\xf1\x1a\x55\xbd\x84"
-+	"\x63\xdd\x83\x12\xb5\x9c\x17\xde\x3f\xea\xfa\xb3\x03\x6b\xa3\x7f";
-+
-+struct rsa_test_case {
-+	const char *name;
-+	unsigned int lengths[RSA_TEST_MAX_SG];
-+	unsigned int nents;
-+	unsigned int prefix;
-+	unsigned int offset;
-+	bool bounce;
-+};
-+
-+struct rsa_test_completion {
-+	struct crypto_wait wait;
-+	unsigned int callbacks;
-+};
-+
-+static void rsa_test_done(void *data, int err)
+diff --git a/drivers/iio/temperature/tmp117.c b/drivers/iio/temperature/tmp117.c
+index 74cb8d62bef3c..ca90a8b71586a 100644
+--- a/drivers/iio/temperature/tmp117.c
++++ b/drivers/iio/temperature/tmp117.c
+@@ -22,9 +22,12 @@
+ #include <linux/regulator/consumer.h>
+ 
+ #include <linux/iio/iio.h>
++#include <linux/iio/events.h>
+ 
+ #define TMP117_REG_TEMP			0x0
+ #define TMP117_REG_CFGR			0x1
++#define TMP117_CFGR_HIGH_ALERT		BIT(15)
++#define TMP117_CFGR_LOW_ALERT		BIT(14)
+ #define TMP117_REG_HIGH_LIM		0x2
+ #define TMP117_REG_LOW_LIM		0x3
+ #define TMP117_REG_EEPROM_UL		0x4
+@@ -52,6 +55,95 @@ struct tmp11x_info {
+ 	int num_channels;
+ };
+ 
++static irqreturn_t tmp117_interrupt_handler(int irq, void *private)
 +{
-+	struct rsa_test_completion *result = data;
++	struct iio_dev *indio_dev = private;
++	struct tmp117_data *data = iio_priv(indio_dev);
++	int ret;
 +
-+	if (err == -EINPROGRESS)
-+		return;
++	ret = i2c_smbus_read_word_swapped(data->client, TMP117_REG_CFGR);
++	if (ret < 0 || !(ret & (TMP117_CFGR_HIGH_ALERT | TMP117_CFGR_LOW_ALERT)))
++		return IRQ_NONE;
 +
-+	result->callbacks++;
-+	result->wait.err = err;
-+	complete(&result->wait.completion);
++	if (ret & TMP117_CFGR_HIGH_ALERT)
++		iio_push_event(indio_dev,
++			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
++						    IIO_EV_TYPE_THRESH,
++						    IIO_EV_DIR_RISING),
++			       iio_get_time_ns(indio_dev));
++
++	if (ret & TMP117_CFGR_LOW_ALERT)
++		iio_push_event(indio_dev,
++			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
++						    IIO_EV_TYPE_THRESH,
++						    IIO_EV_DIR_FALLING),
++			       iio_get_time_ns(indio_dev));
++
++	return IRQ_HANDLED;
 +}
 +
-+static int rsa_test_one(struct crypto_akcipher *tfm,
-+			const struct rsa_test_case *test, bool backlog)
++static int tmp117_get_alert_reg(enum iio_event_direction dir, u8 *reg)
 +{
-+	struct page *pages[RSA_TEST_MAX_SG] = {};
-+	struct scatterlist sg[RSA_TEST_MAX_SG];
-+	struct rsa_test_completion result = {};
-+	struct akcipher_request *req = NULL;
-+	struct caam_rsa_req_ctx *req_ctx;
-+	const char *reason = "allocation";
-+	u8 *before = NULL, *after = NULL;
-+	unsigned int total = 0, i;
-+	int submitted = 0, err = -ENOMEM;
-+
-+	crypto_init_wait(&result.wait);
-+	sg_init_table(sg, test->nents);
-+	for (i = 0; i < test->nents; i++) {
-+		pages[i] = alloc_page(GFP_KERNEL);
-+		if (!pages[i])
-+			goto out;
-+		memset(page_address(pages[i]), RSA_TEST_GUARD, PAGE_SIZE);
-+		sg_set_page(&sg[i], pages[i], test->lengths[i], test->offset);
-+		total += test->lengths[i];
-+	}
-+
-+	before = kmalloc(total, GFP_KERNEL);
-+	after = kmalloc(total, GFP_KERNEL);
-+	req = akcipher_request_alloc(tfm, GFP_KERNEL);
-+	if (!before || !after || !req)
-+		goto out;
-+
-+	memset(before, RSA_TEST_GUARD, total);
-+	memset(before, 0, test->prefix);
-+	memset(before + test->prefix, 0x11, RSA_TEST_SIZE);
-+	reason = "input scatterlist copy";
-+	err = -EFAULT;
-+	if (sg_copy_from_buffer(sg, test->nents, before, total) != total)
-+		goto out;
-+
-+	akcipher_request_set_callback(req, CRYPTO_TFM_REQ_MAY_SLEEP |
-+				      (backlog ? CRYPTO_TFM_REQ_MAY_BACKLOG : 0),
-+				      rsa_test_done, &result);
-+	akcipher_request_set_crypt(req, sg, sg, RSA_TEST_SIZE + test->prefix,
-+				   total);
-+	submitted = crypto_akcipher_encrypt(req);
-+	reason = "RSA operation";
-+	err = crypto_wait_req(submitted, &result.wait);
-+	if (err)
-+		goto out;
-+
-+	reason = "asynchronous completion";
-+	err = -EINVAL;
-+	if ((submitted != -EINPROGRESS && submitted != -EBUSY) ||
-+	    result.callbacks != 1)
-+		goto out;
-+
-+	req_ctx = akcipher_request_ctx(req);
-+	reason = "mapping path (shared/bounce or advanced source)";
-+	if (req->src != sg || req->dst != sg ||
-+	    req_ctx->fixup_dst != (test->bounce ? &req_ctx->dst : sg) ||
-+	    (req_ctx->fixup_src != sg) != !!test->prefix ||
-+	    req_ctx->bounce_buf)
-+		goto out;
-+
-+	reason = "output scatterlist copy";
-+	err = -EFAULT;
-+	if (sg_copy_to_buffer(sg, test->nents, after, total) != total)
-+		goto out;
-+
-+	reason = "RSA known answer or trailing destination bytes";
-+	err = -EBADMSG;
-+	if (memcmp(after, rsa_test_expected, RSA_TEST_SIZE) ||
-+	    memcmp(after + RSA_TEST_SIZE, before + RSA_TEST_SIZE,
-+		   total - RSA_TEST_SIZE))
-+		goto out;
-+
-+	reason = "guard bytes outside scatterlist entries";
-+	for (i = 0; i < test->nents; i++) {
-+		u8 *buf = page_address(pages[i]);
-+		unsigned int end = test->offset + test->lengths[i];
-+
-+		if (memchr_inv(buf, RSA_TEST_GUARD, test->offset) ||
-+		    memchr_inv(buf + end, RSA_TEST_GUARD, PAGE_SIZE - end))
-+			goto out;
-+	}
-+	err = 0;
-+out:
-+	if (err)
-+		pr_err("%s: %s failed: %d (submit=%d callbacks=%u)\n",
-+		       test->name, reason, err, submitted, result.callbacks);
-+	akcipher_request_free(req);
-+	kfree(after);
-+	kfree(before);
-+	for (i = 0; i < test->nents; i++)
-+		if (pages[i])
-+			__free_page(pages[i]);
-+	return err;
-+}
-+
-+static int __init caam_rsa_test_init(void)
-+{
-+	unsigned int align = dma_get_cache_alignment();
-+	struct rsa_test_case tests[] = {
-+		{
-+			.name = "single-entry-long-dst",
-+			.lengths = { RSA_TEST_SIZE + align },
-+			.nents = 1,
-+		}, {
-+			.name = "two-entry",
-+			.lengths = { RSA_TEST_SIZE / 2, RSA_TEST_SIZE / 2 },
-+			.nents = 2,
-+			.bounce = true,
-+		}, {
-+			.name = "three-entry-long-dst",
-+			.lengths = { RSA_TEST_SIZE / 2, RSA_TEST_SIZE / 2, align },
-+			.nents = 3,
-+			.bounce = true,
-+		}, {
-+			.name = "advanced-within-entry",
-+			.lengths = { RSA_TEST_SIZE + align },
-+			.nents = 1,
-+			.prefix = align,
-+			.bounce = true,
-+		}, {
-+			.name = "advanced-to-next-entry",
-+			.lengths = { align, RSA_TEST_SIZE },
-+			.nents = 2,
-+			.prefix = align,
-+			.bounce = true,
-+		}, {
-+			.name = "unaligned-entry",
-+			.lengths = { RSA_TEST_SIZE + align },
-+			.nents = 1,
-+			.offset = 1,
-+			.bounce = true,
-+		},
-+	};
-+	struct crypto_akcipher *tfm;
-+	unsigned int i, j, backlog;
-+	int err;
-+
-+	if (!run) {
-+		pr_info("disabled; enable with caam_rsa_test.run=1\n");
++	switch (dir) {
++	case IIO_EV_DIR_RISING:
++		*reg = TMP117_REG_HIGH_LIM;
 +		return 0;
-+	}
-+	if (!iterations || iterations > 1000)
++	case IIO_EV_DIR_FALLING:
++		*reg = TMP117_REG_LOW_LIM;
++		return 0;
++	default:
 +		return -EINVAL;
-+	if (!align || !IS_ALIGNED(RSA_TEST_SIZE / 2, align) ||
-+	    RSA_TEST_SIZE + align + 1 > PAGE_SIZE) {
-+		pr_err("unsupported DMA cache alignment: %u\n", align);
-+		return -EOPNOTSUPP;
 +	}
-+
-+	tfm = crypto_alloc_akcipher("rsa-caam", 0, 0);
-+	if (IS_ERR(tfm)) {
-+		pr_err("rsa-caam unavailable: %ld (no software fallback)\n",
-+		       PTR_ERR(tfm));
-+		return PTR_ERR(tfm);
-+	}
-+
-+	err = crypto_akcipher_set_pub_key(tfm, rsa_test_key,
-+					 sizeof(rsa_test_key) - 1);
-+	if (err)
-+		goto out;
-+	if (crypto_akcipher_maxsize(tfm) != RSA_TEST_SIZE) {
-+		err = -EINVAL;
-+		goto out;
-+	}
-+
-+	pr_info("starting RSA-2048 alias tests, alignment=%u iterations=%u\n",
-+		align, iterations);
-+	for (i = 0; i < ARRAY_SIZE(tests); i++) {
-+		for (backlog = 0; backlog < 2; backlog++) {
-+			for (j = 0; j < iterations; j++) {
-+				err = rsa_test_one(tfm, &tests[i], backlog);
-+				if (err) {
-+					pr_err("FAIL: %s queue=%s iteration=%u\n",
-+					       tests[i].name,
-+					       backlog ? "backlog" : "direct",
-+					       j + 1);
-+					goto out;
-+				}
-+			}
-+			pr_info("PASS: %s queue=%s path=%s source=%s\n",
-+				tests[i].name, backlog ? "backlog" : "direct",
-+				tests[i].bounce ? "bounce" : "shared",
-+				tests[i].prefix ? "advanced" : "original");
-+		}
-+	}
-+	pr_info("ALL PASS: %zu cases, %u RSA operations\n",
-+		ARRAY_SIZE(tests) * 2, (unsigned int)ARRAY_SIZE(tests) *
-+		2 * iterations);
-+out:
-+	if (err)
-+		pr_err("suite failed: %d\n", err);
-+	crypto_free_akcipher(tfm);
-+	return err;
 +}
-+late_initcall(caam_rsa_test_init);
 +
-+static void __exit caam_rsa_test_exit(void)
++static int tmp117_read_thresh(struct iio_dev *indio_dev,
++			      const struct iio_chan_spec *chan,
++			      enum iio_event_type type,
++			      enum iio_event_direction dir,
++			      enum iio_event_info info,
++			      int *val, int *val2)
 +{
-+}
-+module_exit(caam_rsa_test_exit);
++	struct tmp117_data *data = iio_priv(indio_dev);
++	u8 reg;
++	int ret;
 +
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Temporary CAAM RSA in-place DMA hardware regression test");
++	if (info != IIO_EV_INFO_VALUE || type != IIO_EV_TYPE_THRESH)
++		return -EINVAL;
++
++	ret = tmp117_get_alert_reg(dir, &reg);
++	if (ret)
++		return ret;
++
++	ret = i2c_smbus_read_word_swapped(data->client, reg);
++	if (ret < 0)
++		return ret;
++
++	*val = sign_extend32(ret, 15);
++	return IIO_VAL_INT;
++}
++
++static int tmp117_write_thresh(struct iio_dev *indio_dev,
++			       const struct iio_chan_spec *chan,
++			       enum iio_event_type type,
++			       enum iio_event_direction dir,
++			       enum iio_event_info info,
++			       int val, int val2)
++{
++	struct tmp117_data *data = iio_priv(indio_dev);
++	u8 reg;
++	int ret;
++
++	if (info != IIO_EV_INFO_VALUE || type != IIO_EV_TYPE_THRESH)
++		return -EINVAL;
++
++	ret = tmp117_get_alert_reg(dir, &reg);
++	if (ret)
++		return ret;
++
++	return i2c_smbus_write_word_swapped(data->client, reg,
++					    clamp_t(int, val, S16_MIN, S16_MAX));
++}
++
+ static int tmp117_read_raw(struct iio_dev *indio_dev,
+ 			   struct iio_chan_spec const *channel, int *val,
+ 			   int *val2, long mask)
+@@ -112,12 +204,27 @@ static int tmp117_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec
+ 	}
+ }
+ 
++static const struct iio_event_spec tmp11x_obj_event[] = {
++	{
++		.type = IIO_EV_TYPE_THRESH,
++		.dir = IIO_EV_DIR_RISING,
++		.mask_separate = BIT(IIO_EV_INFO_VALUE),
++	},
++	{
++		.type = IIO_EV_TYPE_THRESH,
++		.dir = IIO_EV_DIR_FALLING,
++		.mask_separate = BIT(IIO_EV_INFO_VALUE),
++	},
++};
++
+ static const struct iio_chan_spec tmp117_channels[] = {
+ 	{
+ 		.type = IIO_TEMP,
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 				      BIT(IIO_CHAN_INFO_CALIBBIAS) |
+ 				      BIT(IIO_CHAN_INFO_SCALE),
++		.event_spec = tmp11x_obj_event,
++		.num_event_specs = ARRAY_SIZE(tmp11x_obj_event),
+ 	},
+ };
+ 
+@@ -126,6 +233,8 @@ static const struct iio_chan_spec tmp116_channels[] = {
+ 		.type = IIO_TEMP,
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 				      BIT(IIO_CHAN_INFO_SCALE),
++		.event_spec = tmp11x_obj_event,
++		.num_event_specs = ARRAY_SIZE(tmp11x_obj_event),
+ 	},
+ };
+ 
+@@ -150,6 +259,8 @@ static const struct tmp11x_info tmp119_channels_info = {
+ static const struct iio_info tmp117_info = {
+ 	.read_raw = tmp117_read_raw,
+ 	.write_raw = tmp117_write_raw,
++	.read_event_value = tmp117_read_thresh,
++	.write_event_value = tmp117_write_thresh,
+ };
+ 
+ static int tmp117_probe(struct i2c_client *client)
+@@ -208,6 +319,14 @@ static int tmp117_probe(struct i2c_client *client)
+ 	indio_dev->num_channels = match_data->num_channels;
+ 	indio_dev->name = match_data->name;
+ 
++	if (client->irq) {
++		ret = devm_request_threaded_irq(&client->dev, client->irq,
++						NULL, tmp117_interrupt_handler,
++						IRQF_ONESHOT, match_data->name,
++						indio_dev);
++		if (ret)
++			return dev_err_probe(&client->dev, ret, "irq request error\n");
++	}
+ 
+ 	return devm_iio_device_register(&client->dev, indio_dev);
+ }
+
+-- 
+2.56.1
+
