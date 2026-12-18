@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583204;
-	b=doo2Vk9ySgc8dpBIncvUUzPWY6jAUZhMUGKeW77WJg3zYpvAlWM3k/im1L3Lno5eYWTF
-	 QZcz4RU0LIi6SOoObzS9jXjtVL1erpI5QI+hVxmJz9t4mtZHpE2ZGObUi3sDLULeyEcW+
-	 mKQSzHv/4/pzLFFVWNthhhX7BBrD5bYfHzNymEWz69AAL8wSOwSdg7hxD+44wVxwMHGo2
-	 uxw2hxEWt29pSStCUtjDqe/8+Lup5gg5lOj8e7lM1ThoG1jmxLOQVSPIivp8Z+FHnikMb
-	 yRDukf35ay2eAAmjjNi+jnPPm3ssKhtLlhJtSp530vNCXeJuQNwRv/62lhF5prgnElQ==
+	t=1797583212;
+	b=5rQBEZvTNJbk/S5YdYd4HBJPZJxeP/9d5Ws4JS0wLZJkNajWFnd5WfA+c6Kh1XYFPTfB
+	 wNBRtYDoMpQt2qrtswsFDzLKUpxreQRpDkmllrO9dFdr9vaejbMAxzW+5fzZ+YSSHEE5b
+	 17//Xll6GAyNu1lbq2NRlzF9Pkp0fprmvbI/Ye6gwptUPB6Q6vlvh21OhHaylsu6zqM7G
+	 AM1iPqZsUFNL9Eq8zGRmN38vZBJEibSGLK6b2fS4nsv1JWNKvlNqxEHDtrEoblXXpD7E6
+	 kP8L2tmakX52cS4Esi27/77x3M+sDs17mDdFNHezdJfPJHROxSk/tqv5TSpGb+fAQ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583204;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uX1fiFCaaycdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=;
-	b=Wdj+NhzkZXMHfsrBoYch3yT2jZJTXMiFTeOefX3v1+9Myh0HYbt8aXINDUzoyHzqEhHs
-	 ata+Ls0XY7AOgYH6Ov9Cyky7b38uNhu9r7gLD7uYUvRE+3yxLke2D7PwmaXOw3BsJOZzb
-	 ehyZR+Qx752QeVo7XkmM6jnrW91NBmNzx6cMDv97nHhueoTrDuEw5D0tDbk6/ULOXJRh9
-	 Oj/9OJz2OsP+8B3Co0+8BR+j/ulGspQoK12OKRDefRQIvYtfgJMCeeJROnZHf99jIdmEK
-	 +NTEZjRak3e8yWysF0pF3Hxz6ADF+mVMsL5PnURBFikg4cSgjzT9uDebWRsbcLP2Idg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583212;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=PMjscrKbhpty+FB1gE2GrcYI7Z85QouE8BGC2pBEda0=;
+	b=4RIAHTQFjfQyxWg8EWVQLYEYs4F4xUHTjjW0nFz4Fc4HRKKDVqzjSxeu+QLqfFyBrRP2
+	 wBMqjCJPT8tp42YglaHhBVMJyfcyDfQHAqb8ZiP/XVHuIqgT3IFUSnnC1vWeqU57Uo1Du
+	 3LazUxjXY/NlDES7PXaZgWzjNxfdui6jsJdhVWzMfEl3RvBzEthD6Ig8cxq+YfF3Zaz4b
+	 hb2uwJ8cHh0/epTAZnwU4imMPwCmyX6DI09TWMVyA/5xtEmU8mH9y7ZEvxLAbApF00OQG
+	 1xyr4asbmHj+2gA3uRLu5FMFMfUM4753ktgi3lUpLwrfIuSxMA1Ci23wkleeSn69Nfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 82E7C606A683;
-	Fri, 18 Dec 2026 08:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E7C606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=uX1fiFCaay
-	cdBTZozZ8tmYoH0dqBU5oy2HwDh2+SNlw=; b=BnJG8ysPAn//ivaY0zL0IKqCYX
-	RmJuRJvgRgLDVgxiOQuEef9C3wXQosPhEnJow85y555MKqci7jtELhpn8EpRWc1L
-	y7BUnn0yPyWi1/Xj3Ag7ZBCOk0TX63rCIbOEQ0dilL8kPDnxWgmkhgIRFSa2HYwu
-	qdORQSDaone21x9tQ=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2409:8970:1073:2d9f:ada3:73bc:bdef:7644])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkA2OS5F8SRrElkJAA--.7246S2;
-	Fri, 18 Dec 2026 16:39:39 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: yukuai@fygo.io,
-	axboe@kernel.dk
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bvanassche@acm.org,
-	lucmiccio@gmail.com,
-	paolo.valente@linaro.org,
-	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH v3] block, bfq: serialize debug stats with scheduler lock
-Date: Fri, 18 Dec 2026 16:39:10 +0800
-Message-Id: <20261218083910.590780-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Uq6uPlls;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488A8606A689
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:40:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488A8606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Uq6uPlls
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=PMjs
+	crKbhpty+FB1gE2GrcYI7Z85QouE8BGC2pBEda0=; b=Uq6uPllsqC1SCkaTkIUW
+	9GdM/N7zpGsrbl0OzUcjYoD2uD5zcKHB/ILujYxp3qMBGddC/Td4Wi/4AVm5Qp9L
+	J+4Gptohyi7EbNUe4vXHI/iHd2Gt8V9DLIIP/QenLfobOuUaLVk75hLdQdFozFEk
+	AGCc4HgeWia7R9Ds1PuWsXjv3BCupzKgd5X91yXa23Hbq+qUFaBe5swqv8AfzGF+
+	7uFQ/evAfZdhW+3YsuQfGAUKR2yN33ca7bJHt4pkKTJICbHlDmbJyBciALGNdRsN
+	3Ul3prZ8TCaX09VHtmR1i0Z4cSrhC9kPgtBZRXnnl+k/u1ZDLphk5X8jM6+KXzS6
+	eA==
+Received: (qmail 220163 invoked from network); 18 Dec 2026 09:40:09 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:40:09 +0100
+X-UD-Smtp-Session: l3s3148p1@9omedORiLIQujnuQ
+Date: Fri, 18 Dec 2026 09:40:08 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Marcus Folkesson <marcus.folkesson@gmail.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 2/8] i2c: mux: add idle_state property to i2c_mux_core
+Message-ID: <ayTxaFVixpolwF0E@shikoro>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
+ <20261015-i2c-mux-v13-2-778a12cfe93b@gmail.com>
+ <ayGx2ThOTEi75Ubq@shikoro>
+ <ayJBCq0d8AGd9F_I@gmail.com>
+ <ayJnOxvoc3Jw1YXu@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,189 +72,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkA2OS5F8SRrElkJAA--.7246S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3XF4rtr1rZr15CFWrWF1xXwb_yoWxJw1Upa
-	y3Ka1Iya10qr1YqF18Jw4UX3y3Kr4fC3srtrZ7K3y8JFs7trn3XF1vyr18ZFWfZr95urnr
-	XF1qq3ykuF4jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4
-	kS14v26r1q6r43MxkIecxEwVAC3wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07jfcTdUUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgULEWsj9+GJzAAAsG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJnOxvoc3Jw1YXu@shikoro>
 
-bfq_insert_request() updates debug statistics after dropping bfqd->lock.
-The request may be dispatched and completed, and bfqq may be freed or moved
-before bfq_update_insert_stats() dereferences it. q->queue_lock does not
-serialize all BFQ state read by the helper: bfqq->entity.parent,
-bfqd->in_service_queue, and the group's state flags are protected by
-bfqd->lock.
+On Wed, Dec 16, 2026 at 11:26:03AM +0100, Wolfram Sang wrote:
+> 
+> > The reason for this choice is to remain reasonably consistent with
+> > MUX_IDLE_* in include/dt-bindings/mux/mux.h.
+> 
+> I see, makes sense.  But then, the default value should be something
+> like -65535? Otherwise, a new addition to the DT binding header will
+> break the above assumption.
 
-Move both bfq_update_insert_stats() and bfq_update_dispatch_stats() back
-under bfqd->lock, and remove q->queue_lock from the helpers. Moving both
-together serializes their updates to the shared group flags and start-time
-fields. The helpers also read queue-to-group associations protected by
-bfqd->lock.
+Seeing this comment in patch 8
 
-The helpers are only active with CONFIG_BFQ_CGROUP_DEBUG, so the longer
-critical sections affect debug-stat configurations only.
+"/* I2C_MUX_IDLE_UNKNOWN is internal to the mux core. */"
 
-Fixes: 24bfd19bb789 ("block, bfq: update blkio stats outside the scheduler lock")
-Reported-by: syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=1aa50774379f0420d8f9
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
-v3:
- - Move both debug-stat updates under bfqd->lock and remove q->queue_lock.
- - Drop v2's temporary reference-counting approach.
-
-block/bfq-iosched.c | 59 ++++++++++++++---------------------------------------
- 1 file changed, 15 insertions(+), 44 deletions(-)
-
-diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index b21ddba..1e5516f 100644
---- a/block/bfq-iosched.c
-+++ b/block/bfq-iosched.c
-@@ -5244,30 +5244,19 @@ exit:
- }
- 
- #ifdef CONFIG_BFQ_CGROUP_DEBUG
--static void bfq_update_dispatch_stats(struct request_queue *q,
-+static void bfq_update_dispatch_stats(struct bfq_data *bfqd,
- 				      struct request *rq,
- 				      struct bfq_queue *in_serv_queue,
- 				      bool idle_timer_disabled)
- {
- 	struct bfq_queue *bfqq = rq ? RQ_BFQQ(rq) : NULL;
- 
-+	lockdep_assert_held(&bfqd->lock);
-+
- 	if (!idle_timer_disabled && !bfqq)
- 		return;
- 
--	/*
--	 * rq and bfqq are guaranteed to exist until this function
--	 * ends, for the following reasons. First, rq can be
--	 * dispatched to the device, and then can be completed and
--	 * freed, only after this function ends. Second, rq cannot be
--	 * merged (and thus freed because of a merge) any longer,
--	 * because it has already started. Thus rq cannot be freed
--	 * before this function ends, and, since rq has a reference to
--	 * bfqq, the same guarantee holds for bfqq too.
--	 *
--	 * In addition, the following queue lock guarantees that
--	 * bfqq_group(bfqq) exists as well.
--	 */
--	spin_lock_irq(&q->queue_lock);
-+	/* bfqd->lock protects the group association and timing state used here. */
- 	if (idle_timer_disabled)
- 		/*
- 		 * Since the idle timer has been disabled,
-@@ -5286,10 +5275,9 @@ static void bfq_update_dispatch_stats(struct request_queue *q,
- 		bfqg_stats_set_start_empty_time(bfqg);
- 		bfqg_stats_update_io_remove(bfqg, rq->cmd_flags);
- 	}
--	spin_unlock_irq(&q->queue_lock);
- }
- #else
--static inline void bfq_update_dispatch_stats(struct request_queue *q,
-+static inline void bfq_update_dispatch_stats(struct bfq_data *bfqd,
- 					     struct request *rq,
- 					     struct bfq_queue *in_serv_queue,
- 					     bool idle_timer_disabled) {}
-@@ -5313,10 +5301,10 @@ static struct request *bfq_dispatch_request(struct blk_mq_hw_ctx *hctx)
- 			waiting_rq && !bfq_bfqq_wait_request(in_serv_queue);
- 	}
- 
-+	bfq_update_dispatch_stats(bfqd, rq,
-+				  idle_timer_disabled ? in_serv_queue : NULL,
-+				  idle_timer_disabled);
- 	spin_unlock_irq(&bfqd->lock);
--	bfq_update_dispatch_stats(hctx->queue, rq,
--			idle_timer_disabled ? in_serv_queue : NULL,
--				idle_timer_disabled);
- 
- 	return rq;
- }
-@@ -6201,32 +6189,23 @@ static bool __bfq_insert_request(struct bfq_data *bfqd, struct request *rq)
- }
- 
- #ifdef CONFIG_BFQ_CGROUP_DEBUG
--static void bfq_update_insert_stats(struct request_queue *q,
-+static void bfq_update_insert_stats(struct bfq_data *bfqd,
- 				    struct bfq_queue *bfqq,
- 				    bool idle_timer_disabled,
- 				    blk_opf_t cmd_flags)
- {
-+	lockdep_assert_held(&bfqd->lock);
-+
- 	if (!bfqq)
- 		return;
- 
--	/*
--	 * bfqq still exists, because it can disappear only after
--	 * either it is merged with another queue, or the process it
--	 * is associated with exits. But both actions must be taken by
--	 * the same process currently executing this flow of
--	 * instructions.
--	 *
--	 * In addition, the following queue lock guarantees that
--	 * bfqq_group(bfqq) exists as well.
--	 */
--	spin_lock_irq(&q->queue_lock);
-+	/* bfqd->lock protects the group association and timing state used here. */
- 	bfqg_stats_update_io_add(bfqq_group(bfqq), bfqq, cmd_flags);
- 	if (idle_timer_disabled)
- 		bfqg_stats_update_idle_time(bfqq_group(bfqq));
--	spin_unlock_irq(&q->queue_lock);
- }
- #else
--static inline void bfq_update_insert_stats(struct request_queue *q,
-+static inline void bfq_update_insert_stats(struct bfq_data *bfqd,
- 					   struct bfq_queue *bfqq,
- 					   bool idle_timer_disabled,
- 					   blk_opf_t cmd_flags) {}
-@@ -6241,7 +6220,6 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
- 	struct bfq_data *bfqd = q->elevator->elevator_data;
- 	struct bfq_queue *bfqq;
- 	bool idle_timer_disabled = false;
--	blk_opf_t cmd_flags;
- 	LIST_HEAD(free);
- 
- #ifdef CONFIG_BFQ_GROUP_IOSCHED
-@@ -6278,16 +6256,9 @@ static void bfq_insert_request(struct blk_mq_hw_ctx *hctx, struct request *rq,
- 		}
- 	}
- 
--	/*
--	 * Cache cmd_flags before releasing scheduler lock, because rq
--	 * may disappear afterwards (for example, because of a request
--	 * merge).
--	 */
--	cmd_flags = rq->cmd_flags;
-+	bfq_update_insert_stats(bfqd, bfqq, idle_timer_disabled,
-+				rq->cmd_flags);
- 	spin_unlock_irq(&bfqd->lock);
--
--	bfq_update_insert_stats(q, bfqq, idle_timer_disabled,
--				cmd_flags);
- }
- 
- static void bfq_insert_requests(struct blk_mq_hw_ctx *hctx,
--- 
-2.34.1
+we should maybe move it out of the header into the core source file?
 
