@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589917;
-	b=RvMxNtmzOk3I66zHW4/cgGsFj11y2aZHP9NNoy9UxameMMtQxGiCFGcVme27A4C1UaMA
-	 ELf9TUekjgVD+I7XnluqGNu2vtPFqMMSwYomflEFPG7hStsGPhuzmHqGKj3hoICPJfMZy
-	 1rM+ciQOeCLYlxfp6u3Cz62HgzrHTFcZyzjkxPR1EBmOC45B1rCgrXXAE1rQqv5RumeRR
-	 vAX9tbk1d/x0IB4pSwbDmthHmlg3qtLb0RG1Wm6ykGZtLEoY1jQgBT9cDgT+1VwYL35ZW
-	 i1VQtJbXVn2EpyJucjpD+Xrk6ALRJbud7vU4siCHDsICKC+231/TPifter+i4Kd8HjQ==
+	t=1797589963;
+	b=X1L/k7bDcQX66NXRrYpnY6f2ClH/jdhaCe5dhzF0BCuQ/iG2qtElTsDYjvN1gSoJf2o1
+	 zd8kWtMZHZMw6v2S69aGqL28q+3acyH2ew2KPNWbOgFYhlXQOkUrEI9IF1rG7r/b58VJf
+	 SSzKL8CjMtVIfurlJrUPuLcVdu2sSG6wPSrJjrSqrf4kNIbzKnoZQPR6LGnKy/QwR8fMz
+	 TQuVZcr1poOzy6jnmSrG3pls/Kcx0LN+Gb2XO3MXC2LSNSHubAJlkxWglNIagmFBLe7Ot
+	 HGYH/KYGEF6TUsqNEqAlrH0Mf2aQHggf7g/MsN3NeFIv7AXzF1mUfYQpHqdntD6IbPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589963;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
-	b=CG6TCITvrC7+eCC8Oi4l7beuIePR0RlVfke10r/+operT2rl/3jOgRoY14X3XhONS+3+
-	 vg4RoXuPscHXZ/LPmS82vLtFnZiwSTCX4aGNg59KYqY6TX51K1mn0GMuvBfE5ZWW7NJQ7
-	 EnHL4Zq1LJn4nMdqsjBrBcVexy8GTBBwmFJlwolYJk/nnb7aiKmS28He2w0JUuH84HRCu
-	 650sz9RiDPWBhE4FzabJNFLMFtiK5QYxSZob4h/bF8/2CnjOSGn99+tKjeYIrXBy9FaUZ
-	 IAXGBPHDnp5svtGSRX9tGXV60ekDNMRYeTKlvHwySv6kxKf6CeYFRDjuxp2L3fFdamw==
+	bh=M+iuT/84FbldFGfNHW2IfcfS0QZu0wjKrgV4zb6lqtM=;
+	b=zMnqKrBFk+Co7dH/pwKj9AyPKvJFaWiMdL1anhXI9mcA8ZVpSZR5IBiqRcGcJGAPS+gR
+	 iDi400+JDF6ptwiJYyRIs7iak8pGJwrmnXCZbPEGs2UMjvlVUc3galGBL60hC/2vaI+BC
+	 AkXGjny9jm/vMklKfzsKbzDvUJCQlrPg4HJRAe6TH+/go5/Kpla1jVeF/ObxcpB7oPBXa
+	 eo4AIUE3zvh3Zdch4ZoHf6UDapLhbmJRMG52b0jzoO5SAknCgnusTEBrAmq1FNcsXNmgN
+	 /6ot99VsZHymssXpWXR8tfyA8OQbjCyejK4S58ytn6e5qtdr7MLYegP9b+jZ9Fkv4ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT0of5XV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B945606A32D;
-	Fri, 18 Dec 2026 10:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76721606A32D;
+	Fri, 18 Dec 2026 10:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69F71F000D9;
-	Fri, 18 Dec 2026 10:31:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HT0of5XV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A371F000D9;
+	Fri, 18 Dec 2026 10:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589916;
-	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
+	s=k20260515; t=1797589963;
+	bh=M+iuT/84FbldFGfNHW2IfcfS0QZu0wjKrgV4zb6lqtM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XYeIZin9j8Ah72d81jP+Ybk5Kw0uXEiWuavhDjvfqkpogwD/t1tD9cQLdaA0rJxb3
-	 M0mR/1Cf8HUVk5DkIRVe+ItqafmBekQcpT1nZa4m6UjmqclZOd9tbaO4qlOkQ+vCZ9
-	 dKnH504Il4qDRW4At0vB/InZ5KiPHHjVEwh93m8uXaNodsaCCPr/4bg96UDGYT2oBV
-	 1hNZ60mYycMeMMcPEPYnpzIp5T5LO/sFiKLDr/XsoQL1teUS3eA+gjRvgxz0UiR7iR
-	 gpuDs6W9fubP6qIr03kWHYyW8hV+dInKCV1HIBuPJVUFfwXsuAs4k6wrXLyOlO0scn
-	 UA6UCGXWC8Itw==
-Date: Fri, 18 Dec 2026 11:31:53 +0100
+	b=HT0of5XVZuE5Tjw6zXAJ7NnL8mVhcitHYF4PQtApguf8q/Uj+scNzy/BzOvYiL0sx
+	 d18f8/NrHn3cJFhKclMmUcoHFtV/gQ4NIUs/K+QPkoPyB8Au0UPeku4IXYGaEsrLt3
+	 sSyAiPCUiP4e8hrUTmrIixH7nw2e9M0b9ujurjBAbZwWU9pT4xttn4W1cjia/QE4rc
+	 vy9RDTuBiStOl3dHkHbg8Qlhu+MU+aVLD/HGnpvVVdJ9ifxLUt5BKk+G0+Q8J+APer
+	 xjsvxpdj9HZXeU2qoXr6pVQcI3TKrbc69m37TyRWXxnjteuu+eqFxIpqrRZlpzJpRr
+	 ab5K+i+sxhGig==
+Date: Fri, 18 Dec 2026 11:32:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ishu Brar <patches@brar.si>
-Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, david@mainlining.org, 
-	adrian@travitia.xyz, taniya.das@oss.qualcomm.com, danila@mainlining.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
-Message-ID: <20261218-realistic-grouse-of-grandeur-678aaa@quoll>
-References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
- <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
- <179748988753.16237.6395546553084742552.b4-reply@b4>
- <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
+To: Ze Huang <huang.ze@linux.dev>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ze Huang <18771902331@163.com>, Conor Dooley <conor@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Xukai Wang <kingxukai@zohomail.com>, 
+	Troy Mitchell <TroyMitchell988@gmail.com>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
+ APB clock
+Message-ID: <20261218-pastoral-finch-of-correction-722d2e@quoll>
+References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev>
+ <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +66,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
+In-Reply-To: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev>
 
-On Thu, Dec 17, 2026 at 02:51:06PM +0000, Ishu Brar wrote:
-> On Thu, 17 Dec 2026 07:44:47 +0100, Krzysztof Kozlowski wrote:
-> > On 2026-12-16 21:38 +0530, Ishu Brar wrote:
-> >> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
-> >> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
-> >> layout, input clocks, power domain and clock, reset and GDSC indices as
-> >> SM7150, so the existing header is reused.
-> >
-> > If it has the same register layout, then the same clocks, no? Why
-> > devices are not compatible then? There must be some differences.
-> >
-> > Best regards,
-> > Krzysztof
-> >
-> > -- 
-> > Krzysztof Kozlowski <krzk@kernel.org>
-> 
-> 
-> Clock, reset and GDSC ids are same, RCG and branch offsets too, but
-> PLL is not. SM7150 has Fabia PLL, SM7250 has Lucid PLL, these have
-> different register layout and config, so SM7150 driver can not program
-> it. PLL also runs at different rate (1035 MHz, not 860 MHz), so MDP and
-> rotator frequency tables differ.
-> 
-> "same register layout" in commit message is wrong, Sorry for that. 
->
+On Thu, Dec 17, 2026 at 12:59:48AM +0800, Ze Huang wrote:
+> The K230 IOMUX registers cannot be accessed with the APB clock gated.
+> Require the clock in the binding so DTs describe the hardware
+> dependency.
 
-Please rephrase commit msg, with that:
+So how did it ever work if it cannot be accessed?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 SoC")
+
+Describe observable bug - device was never working?
 
 Best regards,
 Krzysztof
