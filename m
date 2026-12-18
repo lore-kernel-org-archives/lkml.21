@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583580;
-	b=ckmvDObEm94/VPtAC3YsxTZlHqCpTx/bLYTdSkNRAd9UsJSNS1k5XBbB/iVQ3/lpFfUN
-	 JBXh+G0WE/iGot+DBd7OwoDpQnM7XT7+YzBfRFvVz72pSyIEeCDPBlY986e2L8iRlbEPC
-	 S4dOakusjebQXqjEjqdBFE73K7K0B89E+GImrR8ff5RNVihVnTR/G6QGVOEu4PVrLHS9h
-	 DSiP14Hlmy97BaeoiaM+ehowzlzdaXr9TDt2FdwZYonzzU5b/sgwdxfhB3jzqtUPMlfn1
-	 nEsk6OffpBzF0wmr04dRHJ1eYshFyR1dw8WiqKI1k4eWnKOSn18Dk0EcbDXENKZZyfQ==
+	t=1797583599;
+	b=0YGGX15ZK36pgYYbD0j8uikYeGKlKey5WPcszPrZ8gN0FCNz6AvedTLYUMxpHLlKJ9ob
+	 LjHAZfyX23yCd6PAAK8ivENcYF6p2+SDlGI5H9Rf4CRKOrLLoMG1qNmteHS0ZKwuL4J4i
+	 GnIOLsURaedS7547KibWKFV2Uj/NwEvAIpZcWnvTwvodAkWsWxEDqslAhaSBC+p1dCMyb
+	 JpIH0W5FMhDQW4dG0G4rwXrlDbiQUEM0EeLSLDWHYByrP5SNl8SIBQBBfreWS4tSWxn9p
+	 THpVcMgXYa/YnDw5A+/NtRhcdDrcDK5V2ytVZ7R9C4moMhanzWx/yL3jhUwwUuSMx6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583580;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1O3BtcYwuUZxt6ClQYqCGXRJ0qn8Ts2ctC61sUcDaTY=;
-	b=Yy7xaDRTbYeGtTTbIAbnEirtJlICtjVBAwnJoIPjSvcFVxYjn91Ah6H4GIVkVcQMAuKS
-	 cM39s8xQWyMcih2GSDfUDj4AZLPARF+EKdscPcDmJW060XY+RC9cbpLonhsAe8RVD0+em
-	 mlV0KH3+k5dJN0Mjsf7VLh0WLza5PzcF6GWcV+QT7dBgi19QlBrYprNv3J2jkAqLnhPjz
-	 iZvK+HQcFlddwWhbPao8AFgcZQX9pv7eVzWWXSG+5G2AC2NTsXAvfFpiIi/72ODk0InUu
-	 mXpQpbbcHE7qJ2qczHV5Gg2VIoZCiD2zspGHmXv23d76KY7rWaWn27xjd/7py1dBQfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583599;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=meQYduZZjCe7wEQIwPsGUjttUIEV2s0/fpgkGbw0M/o=;
+	b=KSwXXEtB16PkPfWP/GsHLWC7/p7tfaLP+aSVqvT78jC+MzJANdn+mCEfZelxy9MhTasM
+	 s1NFLizMaHvubX7yMwnDLinxPT6ym5o2c6hyeYNl1fIdYf3t63WJDe+om7N+MIhuJ2TSF
+	 CFxwyUAxQcQ29JK0nDPLnijzE/Q6FbY0ArkoFzBYW17CxDFd54tTgj1IshwXx63dvng1I
+	 /SBhBLw4HwkHtaMitzG9CU681SxJQdM1pQ4P0Gh6SiOyTMWoNCcN2JY78xSj/Y0gWmLeQ
+	 wTYO5xMEsDS9x+IITwFSMzreG0KqJGec+Ukqr8O1bytOJQpFfz5VAes/+NjIlqjrY/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nKCVllM4;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ozBRqkWe;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ccK7ytuA;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC32606A33D;
-	Fri, 18 Dec 2026 08:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC32606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0122A606A68C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0122A606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nKCVllM4
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ozBRqkWe;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ccK7ytuA
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QCB12015718
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:46:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	meQYduZZjCe7wEQIwPsGUjttUIEV2s0/fpgkGbw0M/o=; b=ozBRqkWeEnMHwsA1
+	0aGQ6yxzX2lqgL7c8TEnlqVw1v9cAS8KS2eGZ5nd8+4MEofnmQBxzCLp7Z0VpReP
+	iYtmxG7gbu4z9bqZKXdAQJz8iJ44ZlONJpSx3TPiVQTQQgPLl/TN1E1e0m2svdVz
+	kWp8OXmFlF4yACgVT5mmxC76M2GtN3mc7BOty8me6hZy39brCvXqnuss0adNSxCm
+	W3YzrRvkUbSXq9k21Yw6nxIrivaKrL/+2Oj8KrN0JtvmwH+BvL1FYhyFegtu0WYe
+	2FFMYmnfPQ64qRPZD3OXt/55t8gvnIIPgzCOFDvs3qSRpbzbnMmJT7Ivz8wypY0e
+	nNfrRg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7aasy5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:46:37 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55dc507006bso3558341cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:46:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797583580; x=1829119580;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=1O3BtcYwuUZxt6ClQYqCGXRJ0qn8Ts2ctC61sUcDaTY=;
-  b=nKCVllM4yD7Y/SSIAtxSgy8822IZdYuiqdOC1bJ7kqLEN4FNnrbeMhqq
-   ONcdfWwNMv25nq/QmaFVRSNXbRlIIpzWXnpMJNR0v9+HhvEQeVsRD2Xap
-   n5uKru3tpnDjZKfv03KONL8meCoqMTIHYG/hC4gTeZQRtjP7v4WchII/3
-   5QlDcFWthVhRjUf9rlmY+/OrXS98iVnfwCmc1udBuciFaWAlbN558FmK4
-   EkB3QqFNDb/QAPRqRvasXWLhLzdlmNMKNmjYGAi0jdO99GL2xP112rrC4
-   MS3Zl3UX4zvnibAlGKp1DR2l4zyDgXJI7hRrE+IjXrOx3Ja7eeOOzgvpK
-   g==;
-X-CSE-ConnectionGUID: AzWuF3SVSGWlbGbnNaWDTA==
-X-CSE-MsgGUID: psqV9C/DRXemrsssdrVtbw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6654494"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654494"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:19 -0800
-X-CSE-ConnectionGUID: nyHElQwUTTy7g8fbnKSlFg==
-X-CSE-MsgGUID: ChnXAlgkTD+DUf/CrwTYCw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18103387"
-Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 00:46:20 -0800
-From: Chao Gao <chao.gao@intel.com>
-To: linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: yilun.xu@linux.intel.com,
-	chao.gao@intel.com,
-	binbin.wu@linux.intel.com,
-	tony.lindgren@linux.intel.com,
-	rick.p.edgecombe@intel.com,
-	nik.borisov@suse.com,
-	kas@kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>
-Subject: [PATCH v5 07/11] x86/virt/tdx: Convert the td_conf metadata reader
-Date: Fri, 18 Dec 2026 00:43:11 -0800
-Message-ID: <20261218084334.21974-8-chao.gao@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
-References: <20261218084334.21974-1-chao.gao@intel.com>
+        d=oss.qualcomm.com; s=google; t=1797583597; x=1798188397; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=meQYduZZjCe7wEQIwPsGUjttUIEV2s0/fpgkGbw0M/o=;
+        b=ccK7ytuAg/n7U31Vooth7Hru4bCIrGNKzgJ59pfyU5vXXmGoVA0cZMX2Krt7q2NZkW
+         UlCLjx3vP0NzONk5rTh3af3KXqEEwqUSgTorlUEpT2cMdECoHEyXph7SaishkjXeVpw0
+         deWooij3niym6mHZ0x9f6p0hVPnylmIP8pe5PWcR4/fpB9bZVmrRm++VcsH53fPu+iSP
+         22s/pfZ0GdRDbZan/KMo2l9BiTPJ3E7n32UYSFopvlCcAWOL2iW7N8eFKCFOvC6scxm/
+         YeLVqrydzWKgjnX6vZZc8jhzM2MVq/WAGAGAtZlv+9q0GHIkc/2OCaxJmf3Cy1T89EGn
+         HrEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797583597; x=1798188397;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=meQYduZZjCe7wEQIwPsGUjttUIEV2s0/fpgkGbw0M/o=;
+        b=tdt6dpOHRoa47NDwq2/DQJsG/OGD4hKq4VVlsdKdHpy4fyBOzx4auORVHORnhrWx5d
+         qOl/lZgU7CdotSjogHGDivCpQz2P2QwwrzUO0LbagHR93dxTxZxi1m/8iAxDD7/1a+6J
+         3MZmcpgA9BUU2KsObTWzlFq5tjkWQaC/mQxq6WhinxGa1hpnSpMvNvTE0a9QFeMMOH+u
+         U6FEi6DvDf/KGu4Vk6bHKJVB9p4lFoW2JnoFRMqtJa5oMknI+hc1VBNjo9cbi5y4jwbn
+         KltrNB/3Jfjg70tjcdYsU/QxqO+T7IHWPYJdj533w6pLuep8Ac3Yf/G7yGPW7Bmni3O1
+         9Yhg==
+X-Forwarded-Encrypted: i=1; AL+hErEt53MR7ZpxOgs6nWIFBy2TNi5fKK+Hh7qQIWfs979TY5xU2rNTY1rUqzvm6Wp/6U/J/xh0uJtfDytLo94=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmXfzsxbu2D4fjnfVoIACfIhxKHBAuC9DnOftOGOuhK6j8H6ew
+	Q2Fq+2NDHc+SD+Jj1Y/AEAQm9SL1zGT8Ork6TBLvCv/rNrQ3cNw4ujUMvSqPt/sT0eLmG7vqAnX
+	6Qb8CRUf2TdN4FNxDO1Mn3TaFYR9+6rYUf/BPyh5oAWimnBGcHQ1DEhmG8FNSAW7yOAk=
+X-Gm-Gg: AZFdTZcJ/2NkwA6nECwtzVu5idZNOid1Gr8dAbMA+E2vVcNZvm6ytcTQJv0krgbhBeS
+	GhZMgUMDoCevSQzLRxw1T0iulPyz+JxtSSVErVg2yXtnknkg+wZ1G3TILZyFqdpb1sRiatjOMbI
+	Lv4YFRc9pVtmv21GN1yWS0KkTN9U5gvM8NMSQXxIybsxsXXVq/jLrf2FhuFvn9WrakxoOR+x0N+
+	EI05niF0Ij2R/UctnKqW+Gxtsz+w6gwi9317hYN25OW69sf6rlTOS83g/6Ao6p/owDjdamFRIuv
+	XC+IfI48I5rwbMZjuK9jUhn2EKeWFikF/3hJCgLrECXFv+Ehz+BWrFPdH1irQLObBAaMopB8TG6
+	FNx51oro6HY9LkfD8WhSp1OesIrOL+pFsbqBfF5XcKVquYm/mLWJlKCf3pv1PWevV0ZrYtNm99K
+	oF+Z7L7g==
+X-Received: by 2002:a05:622a:ea0a:10b0:55d:3123:cc62 with SMTP id d75a77b69052e-5605085ff11mr73150421cf.1.1797583596936;
+        Fri, 18 Dec 2026 00:46:36 -0800 (PST)
+X-Received: by 2002:a05:622a:ea0a:10b0:55d:3123:cc62 with SMTP id d75a77b69052e-5605085ff11mr73150071cf.1.1797583596417;
+        Fri, 18 Dec 2026 00:46:36 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c1cf8386sm34362166b.60.2026.12.18.00.46.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 00:46:35 -0800 (PST)
+Message-ID: <8a66536f-a74f-44aa-8bfd-8016cda9c403@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 09:46:32 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,104 +116,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/4] serial: qcom-geni: Select the sleep state before
+ requesting the wakeup IRQ
+To: Praveen Talari <praveen.talari@oss.qualcomm.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Jiri Slaby <jirislaby@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Xueyao An <xueyao.an@oss.qualcomm.com>,
+        Komal Bajaj <komal.bajaj@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
+ <20261217-rb2-bt-fix-v3-1-e7cffd2cbdb8@oss.qualcomm.com>
+ <20a95d24-d112-44bf-ac99-59d0eeb371b2@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20a95d24-d112-44bf-ac99-59d0eeb371b2@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b24f2ed cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=hmnSizhBLX7zFj-9Xz4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfX15eIApsWF0GL
+ cOA+YrahYqQFk6VZBPOiIDF2XZZbDgDygtOwJz/9p25EwgkkM+UwblfIdQNP0r7g6HCNfnfLXv7
+ HtEFZFRZQOafyScX/pUffydWrrFxiAw=
+X-Proofpoint-GUID: s7F9fAYqZ25sIgFtYi9Gc7vjIeIUdEKz
+X-Proofpoint-ORIG-GUID: s7F9fAYqZ25sIgFtYi9Gc7vjIeIUdEKz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNCBTYWx0ZWRfX3oJoK1vRPwss
+ bdcO41MCjeJ9RiGu72NY9VpuHiiKG/k3bzBylbQ2rFuMnTp1bl+xQJZlOEAc3SQW/qdRzO4Exqn
+ ihVWoEXKZ09mieKOVFot4aeLstEt9Dn4ig2PaqlGdSnXPy0LxtuBw0y/sBmvdJNvwUWyx6VhHyy
+ WtOou91AI2f6Zj6MRf/Ne+1XlVhqTAqa5p1vjazhZkKY3HtdxAncK8yOpAM/3kyznwewkez4TZi
+ dgPsRETEofB1B3uIaDLD2z5MQL5IDc7aiCm/C9u1Q7hytjpnaD/GTsy15vT/IxedDTulWVPCxOI
+ r6pCAH47PGGNo/KEyw8moDmmfKRzVBRrKq/h/q6iAnMF/UC/CR8+1hvsZdvTlEtYUA18S3WdlAL
+ nL05nLVu3ZOAVujW6SQ56+wC+bV5f0ESjmNTF0UXPqkhUz1FZ4CJP5sB+AQvyD1m1ssCTHiR7VB
+ ewHU8LIzAIQK2r0jvsw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180034
 
-Continue converting the metadata readers to the table-driven helper.
+On 12/18/26 5:59 AM, Praveen Talari wrote:
+> Hi Dmitry,
+> 
+> On 17-12-2026 23:00, Dmitry Baryshkov wrote:
+>> Bluetooth fails to initialize during boot on the Qualcomm RB2 platform:
+>>
+>>    Bluetooth: hci0: command 0xfc00 tx timeout
+>>    Bluetooth: hci0: Reading QCA version information failed (-110)
+>>
+>> Qualcomm RB1 and RB3 Gen2 are affected too, but recover on the first retry.
+>>
+>> Requesting the wakeup IRQ muxes the RX pin to GPIO, but pinctrl still
+>> considers the default state to be selected. Selecting it again on runtime
+>> resume is a no-op, so the UART doesn't receive anything until the port
+>> goes through a runtime suspend.
+>>
+>> Commit fb47423dc7bf ("serial: qcom_geni: Fix BT failure regression on RB2
+>> platform") depended on uart_add_one_port() suspending the port before
+>> registering the serdev device. This is no longer the case, as probe now
+>> holds a runtime PM reference across that call.
+>>
+>> Select the sleep state, which has RX muxed to GPIO, before requesting the
+>> IRQ. The following runtime resume then switches the pins to the default
+>> state.
+>>
+>> Without a sleep state this would silently change nothing, so don't use the
+>> wakeup IRQ on such platforms, warning about it instead.
+>>
+>> Fixes: aee1f94dab13 ("serial: qcom-geni: remove .pm callback, use runtime PM in startup/shutdown")
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> ---
+>>   drivers/tty/serial/qcom_geni_serial.c | 13 +++++++++++++
+>>   1 file changed, 13 insertions(+)
+>>
+>> diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
+>> index 123d1395c7ce..6b476b0471e3 100644
+>> --- a/drivers/tty/serial/qcom_geni_serial.c
+>> +++ b/drivers/tty/serial/qcom_geni_serial.c
+>> @@ -20,6 +20,7 @@
+>>   #include <linux/module.h>
+>>   #include <linux/of.h>
+>>   #include <linux/panic_notifier.h>
+>> +#include <linux/pinctrl/consumer.h>
+>>   #include <linux/pm_opp.h>
+>>   #include <linux/platform_device.h>
+>>   #include <linux/pm_runtime.h>
+>> @@ -1994,7 +1995,19 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
+>>       if (ret)
+>>           goto error;
+>>   +    if (port->wakeup_irq > 0 &&
+>> +        of_property_match_string(pdev->dev.of_node, "pinctrl-names",
+>> +                     PINCTRL_STATE_SLEEP) < 0) {
+>> +        dev_warn(&pdev->dev, "no sleep pinctrl state, not using the wakeup IRQ\n");
+> Even if pinctrl is not configured (is managed by firmware), the device can still
+> register its IRQ as a wakeup source. Therefore, wakeup IRQ registration should not
+> depend on the availability of a pinctrl sleep state.
+> 
+> I suggest checking for PINCTRL_STATE_SLEEP before calling pinctrl_pm_select_sleep_state().
+> 
+> if (of_property_match_string(pdev->dev.of_node,
+>                              "pinctrl-names", PINCTRL_STATE_SLEEP) >= 0) {
+>     ret = pinctrl_pm_select_sleep_state(&pdev->dev);
+>     if (ret)
+>         goto error;
+> }
 
-The 'struct tdx_sys_info_td_conf' has several scalar fields plus two
-CPUID arrays. The arrays have a fixed capacity, but the number of
-entries to read is variable and reported by the num_cpuid_config field.
-A mapping table reads a fixed set of fields, so it cannot read the
-arrays.
+select_sleep_state() is inert when there's no pinctrl-N/names
 
-Add a mapping table for the scalar fields and walk the table to read
-them. Leave the arrays as they are.
+Where this would fail is on platforms where a "default" state is
+defined, but "sleep" isn't
 
-Annotate the table as __initconst as it is referenced only during init.
-
-Signed-off-by: Chao Gao <chao.gao@intel.com>
----
-v5:
-- Move the CPUID array rework into the next patch
-- Drop Binbin's and Yilun's Reviewed-by tags due to the split
-- Shorten the changelog
----
- arch/x86/virt/vmx/tdx/tdx.c                 |  9 +++++++++
- arch/x86/virt/vmx/tdx/tdx.h                 |  8 ++++++++
- arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 18 +++++-------------
- 3 files changed, 22 insertions(+), 13 deletions(-)
-
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index 73f0d5df9d77..4b0181ddc855 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -471,6 +471,15 @@ static const struct field_mapping handoff_mappings[] = {
- 	FIELD_MAP(TDX_FIELD_MODULE_HV, handoff, module_hv),
- };
- 
-+static const struct field_mapping td_conf_mappings[] __initconst = {
-+	FIELD_MAP(TDX_FIELD_ATTRIBUTES_FIXED0,	td_conf, attributes_fixed0),
-+	FIELD_MAP(TDX_FIELD_ATTRIBUTES_FIXED1,	td_conf, attributes_fixed1),
-+	FIELD_MAP(TDX_FIELD_XFAM_FIXED0,	td_conf, xfam_fixed0),
-+	FIELD_MAP(TDX_FIELD_XFAM_FIXED1,	td_conf, xfam_fixed1),
-+	FIELD_MAP(TDX_FIELD_NUM_CPUID_CONFIG,	td_conf, num_cpuid_config),
-+	FIELD_MAP(TDX_FIELD_MAX_VCPUS_PER_TD,	td_conf, max_vcpus_per_td),
-+};
-+
- #include "tdx_global_metadata.c"
- 
- static __init int check_features(struct tdx_sys_info *sysinfo)
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index 720e301f599e..ccb899671f5a 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -78,6 +78,14 @@
- #define TDX_FIELD_TDCS_BASE_SIZE		0x9800000100000100ULL
- #define TDX_FIELD_TDVPS_BASE_SIZE		0x9800000100000200ULL
- 
-+/* Class "TD Configurability" */
-+#define TDX_FIELD_ATTRIBUTES_FIXED0		0x1900000300000000ULL
-+#define TDX_FIELD_ATTRIBUTES_FIXED1		0x1900000300000001ULL
-+#define TDX_FIELD_XFAM_FIXED0			0x1900000300000002ULL
-+#define TDX_FIELD_XFAM_FIXED1			0x1900000300000003ULL
-+#define TDX_FIELD_NUM_CPUID_CONFIG		0x9900000100000004ULL
-+#define TDX_FIELD_MAX_VCPUS_PER_TD		0x9900000100000008ULL
-+
- /* Class "TDX Module Handoff" */
- #define TDX_FIELD_MODULE_HV			0x8900000100000000ULL
- 
-diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
-index 87ecb2cc8741..824fe265c375 100644
---- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
-+++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
-@@ -9,22 +9,14 @@
- 
- static __init int get_tdx_sys_info_td_conf(struct tdx_sys_info_td_conf *sysinfo_td_conf)
- {
--	int ret = 0;
-+	int ret;
- 	u64 val;
- 	int i, j;
- 
--	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000000, &val)))
--		sysinfo_td_conf->attributes_fixed0 = val;
--	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000001, &val)))
--		sysinfo_td_conf->attributes_fixed1 = val;
--	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000002, &val)))
--		sysinfo_td_conf->xfam_fixed0 = val;
--	if (!ret && !(ret = read_sys_metadata_field(0x1900000300000003, &val)))
--		sysinfo_td_conf->xfam_fixed1 = val;
--	if (!ret && !(ret = read_sys_metadata_field(0x9900000100000004, &val)))
--		sysinfo_td_conf->num_cpuid_config = val;
--	if (!ret && !(ret = read_sys_metadata_field(0x9900000100000008, &val)))
--		sysinfo_td_conf->max_vcpus_per_td = val;
-+	ret = read_sys_metadata_table(td_conf_mappings, sysinfo_td_conf);
-+	if (ret)
-+		return ret;
-+
- 	if (sysinfo_td_conf->num_cpuid_config > ARRAY_SIZE(sysinfo_td_conf->cpuid_config_leaves))
- 		return -EINVAL;
- 	for (i = 0; i < sysinfo_td_conf->num_cpuid_config; i++)
--- 
-2.52.0
-
+Konrad
