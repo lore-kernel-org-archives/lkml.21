@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559459;
-	b=kKohK/ok4y132dPTaFenAq4/SnQ5UtSO9N1Nasoe3YliCDoBrT0xHDp+PfUVG0Gl9A5m
-	 k6+lJQtUuCGck5loLC3ecMkalansDfCDYVziAfJy+tEKZ06/wCFIrqee8Y1TPNWHIj4AQ
-	 ltIqf/XJGslQ+wqON73+4yndy2A1LObc7hY5nrFfpWQXXg7jVALe88F5SVwtE2RSI6ij0
-	 sbixn2vm0KVsy4hiYFqpQTc0u2YVyvBRmCYSNwIZoEZEiy2aP6C8P/3zmgm83JTc+yO+R
-	 R+tIcD4Cdo6Zbid743Wiw6PLOCV5ggXAbZ6DyRNCIsHhDzfqFI0wVCvvFXXRxMz4JSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559459;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=x+izTQ9mR9sU5ALV857cYwRJ4gou+se6Cr93M2q4JSE=;
-	b=HKOqVvRjjpFIivrfTd1CMD/uxgG4lEdFMlBqSQgDd8K4tze4OZdxHeCE/on3F6STc1jY
-	 XnkCfE5cEx8nWml8IhGEXINeSvtCh/2tgFh9qMVeENDXnW6EIRhCXks5Jd8WQUF6nVnMh
-	 wkiB4y2Dgn/4floRddWsu8v+rSKQ0AmHZXdZE4ANIJOzOzTbjtWWZ0pZMEiaCPxhwcn9N
-	 Ydv+tjEMGgT0z6pnD4OK8E/d9JBJxgD5ZMbBBzFAiJp7crtDM5/EbufUoOHKwN2ZfJY3J
-	 RRMxXqEg7QxfljZxsQS7DnCnfUKuBvM93px8kcbXRbbFF1Oqjw1G4x1Ctq5JcOL2D4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qXDdh4h3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tRfyucIi;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797559468;
+	b=ghNLdmHCPjG08y0aqwUtkvL5fhHgd+3nL4q9WlEAe/a4k9x0jp/fziYZDq6Vsj6XgBN5
+	 6YPm4PbmwKnUoaxDYHbk0PHc3jC4Q2D9kbrAyvAFqxqrnGLosUN7iWKffIe/ARoRVL5Gn
+	 bUSp906qFz97rGkf2QLR0NqL0cb2MxDuzpwoCJyRlS9NaK2oPNOUbrFhc5bGdmYdvoGEP
+	 QIiFJJAOVqF3pJtK47VAKTidSkCdsdJfDWLjHojgqtTuzAuhneJkYGaXhJRx73IZymZJ6
+	 zRho0rOKUAwKQxU40T8gsUL6uRoaiNkyF5HCqqORKIciwdgwJXg4Tq3ZWeqaGlejL1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559468;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WIPdFBwuqm7uY+Fa3Qyciy77R+7Tb80BxRIzl+NxNcg=;
+	b=lHSx7gkj9BBqB0/GWeSJ040kC0v9f5+DKYfWIhLIeHab7HEf4qYaPjFJllrB0DziMI7F
+	 CCDbhuc820bZAWTxOpw74b30EAO7QoivKg98JwJ0Iw2gV9sXQ1JKc2BnTrPlBvN+Ec6kS
+	 3pojPilVETEzqF5SdJsvGZ9tXf56fZCRikFlijjXoWuU4g+/D0Exhnanj2M7mLUfh1uzt
+	 jy/VIdntfCbQpdP8AuJL/223/w1OAmuvwMRiH6SH/sUE1bB2JfIzoTl3tSulfZQDrOVfo
+	 JitkSa0LzXLrNWPoSAC7q1TFcrna9VfEJD8Eqzo0Y/hW2zrjMu/6PmwBXrRK2iyfmBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fqmCjHBS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.38
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012038.outbound.protection.outlook.com [52.101.48.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9170606A6A8
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9170606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749F4606A32D;
+	Fri, 18 Dec 2026 02:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749F4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=qXDdh4h3;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=tRfyucIi
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797559449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=x+izTQ9mR9sU5ALV857cYwRJ4gou+se6Cr93M2q4JSE=;
-	b=qXDdh4h3oHMe3U83ZIkzVUJXH7Y7pLnc66uZnoAwb5WmKrAe8cKMi4VOmeG40Ci/ye7y/j
-	hqmV0tCa/2JoQ5RkuI/27i6hFSqyilLpvWtwIXs2yk0zOPvkHBQ6qOT1gRF9ek8OVVgYk8
-	u3/oKClXiPOsjRIkuOjba2xIwMyMPjKt81IVzTZGGTm7phZKFgX6nI4U4EbTQgImMEKyqr
-	gd64o+xvN7w6J8oVdq3gwb3vklfWEXz3S9/peE4QmShPSFLmDADrAuQkTfkCpQOVZfwhWE
-	opogM75GXAsxFA3DDsJKMqvfxtAXC4MeIEOXlCgCnjXnE6rwdtnsuj/Ds98KFA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797559449;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=x+izTQ9mR9sU5ALV857cYwRJ4gou+se6Cr93M2q4JSE=;
-	b=tRfyucIiVevIMqnry6wNMWZaoMQ8RK8Q9Fx2fJ9GImCjKhN8Qx63WYeevg0yVVdVSG5AeG
-	jqgD0biTVyn6fKBw==
-To: Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Christian Ludloff <ludloff@gmail.com>,
-	John Ogness <john.ogness@linutronix.de>,
-	x86@kernel.org,
-	x86-cpuid@lists.linux.dev,
-	LKML <linux-kernel@vger.kernel.org>,
-	"Ahmed S. Darwish" <darwi@linutronix.de>
-Subject: [PATCH v1 11/11] [testing] x86/cpuid: Introduce a debugfs interface
-Date: Fri, 18 Dec 2026 03:03:28 +0100
-Message-ID: <20261218020328.438216-12-darwi@linutronix.de>
-In-Reply-To: <20261218020328.438216-1-darwi@linutronix.de>
-References: <20261218020328.438216-1-darwi@linutronix.de>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fqmCjHBS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iNrX1VH16XG4IiMoBHla4vvAlkNoEOCTkHJDrdXJVWfjubb+hKxB8fCGjmULKdWs2kotBNKWagUfhxAGERYQtcUrg7Ui7g7JV6UXCNgzt12GQYIkX3+NapjGdm9Ebi4jvCb52n7n1EKVzjyrK5nnRwPjxD3QE6FvYoee9KTzR9fVralzvOdPCKA76rzauF1QCrRkGB2/Y2Y3RNF+1B4k0UpCxDn3R2W/070ThjX1P12eiEd1gIa8KklBtuY26OY9oQdrii24u9ajA9lxy1/HWk09xh9YP2N+N5jwouXdAMn7kn2iOrwxuOfQ0tIHRouosFIZuEHf/P4n+cugQ4B3GA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WIPdFBwuqm7uY+Fa3Qyciy77R+7Tb80BxRIzl+NxNcg=;
+ b=hDQfG3g4czCS7XZrajkYtpoQwAUoYyznPCkFg0IQPBLBIjLz8AVx0Rx6yLCKtarx5A1I7Vx0jyoRRHaK3rTdTdz1D0rasaeWJWt2NMYf8cELBQ2A3VuBng4RbUzlCUl0zodwkN99+v1rp5LwQoedRVwyiTt5zdvnWgWT6IaVKq7IhT7wAX8qtiviJwsttQmTXC28BlgNIdxsJoBDhJwxVdrVaUIqSJz39lomyxE6ZXmztarr3tU3jiC7c/Gc60nkwkG9sCJ5m9tego0vZ7zsJaKDgWx0ZQ2jh/mGf1e9UYSgwpJ66X+qQj6xYsZIuEGh5+xFZO8OBnLczmd7M6Hp/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WIPdFBwuqm7uY+Fa3Qyciy77R+7Tb80BxRIzl+NxNcg=;
+ b=fqmCjHBS1zvQkGFg2HLqDGYlUBvWkV0rgqlhiRkhyvrzIXsoa9MFFwsMSUAoHk2t7fOcYO9EmiDOZ1K1J4s0orhBamtgb0yKo+N5e3Vm8Yi3ZqUnBC7azfxQy2ahFXpbExTKq/gHK+89VBOe9t6/Zskp7h6eBivu/D1afb2l3zPgsfuQv8dorQXxeaO9Tp3Wmv/cfXz0/dg9sHuYQDxrNTcQb51yBLKkfNu0kLWo9/tssi/RvZjvPaeU4NZOYDtoiEVWfsDhXRnCf/3zmM94zLU6XIa9akvqG2JVtFlGwi+JfMaoP+2PKu8c7+qywXwnfl1oEaNd4b2b5qMOiYOrMg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by LV5PR12MB9825.namprd12.prod.outlook.com (2603:10b6:408:2ff::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 02:04:25 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
+ 02:04:25 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: hda/acpi: use pm_ptr() for the PM ops
+Date: Thu, 17 Dec 2026 18:04:21 -0800
+Message-ID: <20261218020421.1222880-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BY5PR17CA0027.namprd17.prod.outlook.com
+ (2603:10b6:a03:167::36) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,182 +95,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|LV5PR12MB9825:EE_
+X-MS-Office365-Filtering-Correlation-Id: f3199bd4-7399-4fa7-5e20-08df5cab3d60
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|5023799004|11063799006|56012099006|18002099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	dgLS3sGpuh7XKskD2Bcz7t3Zc9TR1Ucz6o77OZpsZTZbtlHvY2n6jv9gITGG1XTUQ796q7J77j30tpgQB4nls87nCy1PuUlNwBGKxB90mSWR9+6JL06sO0h+KCf8+Ae+jN7x4m+vN/Jw7GqO3M10XbgYh0C3KVruEOJWVCq4YneeYcKebXgUswWCkMa5t68mvXfaNF62LR1CDpc46gIlJRTrsXR7nU8WdPByttHk1UhGUMhtHXYLq4zkKsXQud0m8+Jh01mJ21Itnv+Jze5SV2R330dSgnTZjmKYu0cANBDWkf+NZRhAumjUYvRpOeW96uJcIfJljVa2xP6KcCpdkc1LDNfZkyDrvMSemuxbQf/swIviDdeVPVLSiJXKQCQW9VqqrrCYSbloeLkDREp23t6h1BaaMSEpGCzQZ82vq1bGD9roTlYF2H1vHE2+YrPAcWGUmimi4QLMjRLzTPQn/Yt0qDBbFfZ6EvJGVPrlR8G93/5/tpXYbkq9a6MVr+4I5rnZem9JfMeKe3IY+kVfrQ1rlRzbt674FAdRZZA5mA3d9AqGWEmBJP2m3aj7CE6t2eC4ZiXBbz3yfBWERlhJiVn1yZ08gDFKHX1pGZ2RsHArqPFJ7vcoInymGVSKcw57IJtOh3SdG+2krZFoEs6aISI0Jl9VrfaIyhETKnoBpZ4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(5023799004)(11063799006)(56012099006)(18002099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?WFnBQrUp7MenlS6uf0maMZk7e3zlDrr3NVFj70+AzB0wPQIcxZ4hi7zdOAFe?=
+ =?us-ascii?Q?uZUVgFsXAE4BdrpB1GMh6pq0M+MTNkXEmzbKJdBtTxhQilPWInbYnUOttBMr?=
+ =?us-ascii?Q?V+WU8TFfyIcp66W/uNdEVE4zB4HYbgkC1VAMGtwgmeRd5vmeF7/KtrLnSxs/?=
+ =?us-ascii?Q?WWy0igENfkyin4ikeZ+wJxjtgy9NXC4GKuGUFK8EIEzrrBBcATptDrVOb3vP?=
+ =?us-ascii?Q?cZ/qXTuGkxM2V2lLRqd0HAC5ZuhTnARH+gGtemZTFmOsasYa9ucCEYvTN1cN?=
+ =?us-ascii?Q?wSy/Dl5p2/1dpRLOD8o8Q5Vv3VYv9kCftooanZQS/O7xNqbl0r23ImfPTb8z?=
+ =?us-ascii?Q?oRA1BFLnhZ8UWNBsuXVyz2tFjBRh4FSqg4qSkdASNVca8RBa29MM6PKP20u+?=
+ =?us-ascii?Q?/z0kxGu6ZqLCzNMT0BVdEZJjQSW5+gC+9w/B9Gj/WNl8y+D7dHgjIAqDaQoQ?=
+ =?us-ascii?Q?UlBDoA8KOX5y3CL7rqbj/0kHa/OqiYTf0qUorl/t1dvAfg435ZMSGgaBAnbn?=
+ =?us-ascii?Q?k10dLFnPGzL1tr0J3iDNMc1wRUKwJ/YGVXr1b6yA8Gp9gCqqh1QVeA0s7nHH?=
+ =?us-ascii?Q?vWpMbKZPgV4CsIPIpSwfyHLRGP6czybJLOTeP8ksq6OOd28mw16wDML3qvaE?=
+ =?us-ascii?Q?YvzjSNd33nTYtYiMrpXZYw63V3UZDEx+1gxcD12IPxONI0Eal8WdflLWXl2N?=
+ =?us-ascii?Q?uRjskUzBXJFRxZJu3nrZUu1saaKTmgjHOJcWXtcPRBXTuU47Rrz7aOqAU7FL?=
+ =?us-ascii?Q?T22ZNlU0V2Q3onP53jdAPZAHPR/zJE5z9ZjPzxywm5v8AFK8B8Vzt+a2/hSL?=
+ =?us-ascii?Q?uKGueYffxT2u/FUrgfZ0/0juhO2eyAenKVHPWH2e/xiYfLHwVc31lqnEHEVa?=
+ =?us-ascii?Q?Lg23UgmiSF1gaHvPORK5WPHL1WDNzRYDaefad405JOy196hWEtR4SIfBLzyp?=
+ =?us-ascii?Q?PuNW2nUB5Otw9LmPW64RHKFAri/wwuAGh61itoFu/Ff5tRXJP64SOt1cY3/e?=
+ =?us-ascii?Q?zCUcpmzkY3WpNipytjpz2qNx7lSuh6BDz13UGWQnYCKCKAL5FgcplANIi0o+?=
+ =?us-ascii?Q?9+saWqPVZrt1JyB0iReKqwkqSNqz+wYXFYmmH6ydApaK1D+/BZCw0cAkiPyd?=
+ =?us-ascii?Q?4Ka1CYaUMBGI0YyusvVs+/QpQYtokfexJHwiUIo3G/aHo+ldm44woHY6zdPB?=
+ =?us-ascii?Q?8MxdgVmG5gBPncCPAqRgfjJcwxR8/mNXJWlwWGVZsYXV7hG/bOPw9+fM/eQx?=
+ =?us-ascii?Q?scRm4C0oCDR2UECYnGrePdgL/GNNa0B6nXeAb0sbIWwhpxF930C1vkgqUXQq?=
+ =?us-ascii?Q?geBioYZiPuR4rT4wMSZglVvHt3XdIYSsNYiC4xiTmolMMp7cxZ5eM98ZrNBY?=
+ =?us-ascii?Q?6HH/fl0Ykz6BoppsdKXnfgNrIt89/KgsPL0qgKYxGcBYTUdgg4NwMo1RqQbL?=
+ =?us-ascii?Q?08tgJyfxG6HTrF+jPlOPa0WmZw3dFzoaVHqGC3y/EEY20WvjMr8kb1/9dbkQ?=
+ =?us-ascii?Q?wmAfDjGHvHGtJPkmD5cjQI1U8sLO172P9Bu7WsvGEUArYb6GAtoiiyKo87H9?=
+ =?us-ascii?Q?ISL/9wtjL9kuiVLZDgSR6BdJ1S8UmHrP6XSToX61OKdbbzDx9EN+GU85gEii?=
+ =?us-ascii?Q?AEqTjYDHkRQ5fMYuw8bx+SlADyGTLuJtiWif7f7guSwLUrb6ZIfk0e2M5B8B?=
+ =?us-ascii?Q?iB/yzNWbB7A/v65tIBbDjO63SOPZuHCmneYDHBi4IRc7qIAevHkGLng5uhcw?=
+ =?us-ascii?Q?G6MZZDxI3Q=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3199bd4-7399-4fa7-5e20-08df5cab3d60
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 02:04:25.1615
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jplJn+9lqbqgzWHCJm+5Wjzv5wuJecH9ABX/hBRZn5WsYRO1SorgiUuUBqbNCsvYljWVHsrD45hp6EjfpUrGIA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV5PR12MB9825
 
-Introduce the debugfs files "x86/cpuid/[0-ncpus]" to dump each CPU's cached
-CPUID table.  For each cached leaf/subleaf, invoke the CPUID instruction on
-the target CPU and compare the hardware result against its cached values.
+The platform driver references hda_acpi_pm unconditionally, so with
+CONFIG_PM disabled the dev_pm_ops structure and the two runtime PM
+callbacks it points to stay in the object although nothing can call
+them. SYSTEM_SLEEP_PM_OPS() already drops the system sleep callbacks
+through pm_sleep_ptr(), but RUNTIME_PM_OPS() stores its callbacks as
+they are and relies on the driver to wrap the pointer to the structure.
 
-Mark any mismatched cached CPUID output value with an asterisk.
+Wrap hda_acpi_pm in pm_ptr(), as the other HDA controller drivers do
+(intel.c, tegra.c and cix-ipbloq.c). On an x86_64 build with CONFIG_PM
+disabled, the structure and both runtime callbacks are then discarded
+and the text of acpi.o shrinks from 2505 to 2105 bytes.
 
-Note, expose the parser table and its entry count via "cpuid_parser.h" so
-the debugfs code can traverse and dump parsed CPUID data.
+No functional change with CONFIG_PM enabled. Follow-up to
+commit a41da0bb086e ("ALSA: hda/acpi: add runtime PM suspend/resume to
+the ACPI controller").
 
-Signed-off-by: Ahmed S. Darwish <darwi@linutronix.de>
+Signed-off-by: David Cemin <dcemin@nvidia.com>
 ---
- arch/x86/kernel/cpu/Makefile        |   2 +-
- arch/x86/kernel/cpu/cpuid_debugfs.c | 107 ++++++++++++++++++++++++++++
- arch/x86/kernel/cpu/cpuid_parser.c  |   4 +-
- arch/x86/kernel/cpu/cpuid_parser.h  |   3 +
- 4 files changed, 114 insertions(+), 2 deletions(-)
- create mode 100644 arch/x86/kernel/cpu/cpuid_debugfs.c
+ sound/hda/controllers/acpi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/cpu/Makefile b/arch/x86/kernel/cpu/Makefile
-index 5b1070ec85d9..36c540818e74 100644
---- a/arch/x86/kernel/cpu/Makefile
-+++ b/arch/x86/kernel/cpu/Makefile
-@@ -61,7 +61,7 @@ obj-$(CONFIG_HYPERVISOR_GUEST)		+= vmware.o hypervisor.o mshyperv.o
- obj-$(CONFIG_BHYVE_GUEST)		+= bhyve.o
- obj-$(CONFIG_ACRN_GUEST)		+= acrn.o
- 
--obj-$(CONFIG_DEBUG_FS)			+= debugfs.o
-+obj-$(CONFIG_DEBUG_FS)			+= debugfs.o cpuid_debugfs.o
- 
- obj-$(CONFIG_X86_BUS_LOCK_DETECT)	+= bus_lock.o
- 
-diff --git a/arch/x86/kernel/cpu/cpuid_debugfs.c b/arch/x86/kernel/cpu/cpuid_debugfs.c
-new file mode 100644
-index 000000000000..33bb99f15e46
---- /dev/null
-+++ b/arch/x86/kernel/cpu/cpuid_debugfs.c
-@@ -0,0 +1,107 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * CPUID parser debugfs entries: x86/cpuid/[0-ncpus]
-+ *
-+ * Dump each CPU's cached CPUID table and compare its values against current
-+ * CPUID output on that CPU.  Mark changed entries with an asterisk.
-+ */
-+
-+#include <linux/debugfs.h>
-+#include <linux/init.h>
-+#include <linux/smp.h>
-+#include <linux/types.h>
-+
-+#include <asm/cpuid/api.h>
-+#include <asm/percpu.h>
-+#include <asm/processor.h>
-+
-+#include "cpuid_parser.h"
-+
-+static void cpuid_this_cpu(void *info)
-+{
-+	struct cpuid_regs *regs = info;
-+
-+	__cpuid(&regs->eax, &regs->ebx, &regs->ecx, &regs->edx);
-+}
-+
-+static void
-+cpuid_show_leaf(struct seq_file *m, uintptr_t cpu_id, const struct cpuid_parse_entry *entry,
-+		const struct leaf_parse_info *info, const struct cpuid_regs *cached)
-+{
-+	for (int j = 0; j < info->nr_entries; j++) {
-+		u32 subleaf = entry->subleaf + j;
-+		struct cpuid_regs regs = {
-+			.eax = entry->leaf,
-+			.ecx = subleaf,
-+		};
-+		int ret;
-+
-+		seq_printf(m, "Leaf 0x%08x, subleaf %u:\n", entry->leaf, subleaf);
-+
-+		ret = smp_call_function_single(cpu_id, cpuid_this_cpu, &regs, true);
-+		if (ret) {
-+			seq_printf(m, "Failed to invoke CPUID on CPU %lu: %d\n\n", cpu_id, ret);
-+			continue;
-+		}
-+
-+		seq_printf(m, "  cached:   %cEAX=0x%08x   %cEBX=0x%08x   %cECX=0x%08x   %cEDX=0x%08x\n",
-+			   cached[j].eax == regs.eax ? ' ' : '*', cached[j].eax,
-+			   cached[j].ebx == regs.ebx ? ' ' : '*', cached[j].ebx,
-+			   cached[j].ecx == regs.ecx ? ' ' : '*', cached[j].ecx,
-+			   cached[j].edx == regs.edx ? ' ' : '*', cached[j].edx);
-+		seq_printf(m, "  actual:    EAX=0x%08x    EBX=0x%08x    ECX=0x%08x    EDX=0x%08x\n",
-+			   regs.eax, regs.ebx, regs.ecx, regs.edx);
-+	}
-+}
-+
-+static void __cpuid_debug_show(struct seq_file *m, uintptr_t cpu_id,
-+			       const struct cpuid_parse_entry *entry, int nr_entries)
-+{
-+	const struct cpuinfo_x86 *c = per_cpu_ptr(&cpu_info, cpu_id);
-+	const struct cpuid_table *t = &c->cpuid;
-+
-+	for (int i = 0; i < nr_entries; i++, entry++) {
-+		const struct leaf_parse_info *qi = cpuid_table_info_p(t, entry->info_offs);
-+		const struct cpuid_regs *qr = cpuid_table_regs_p(t, entry->regs_offs);
-+
-+		cpuid_show_leaf(m, cpu_id, entry, qi, qr);
-+	}
-+}
-+
-+static int cpuid_debug_show(struct seq_file *m, void *p)
-+{
-+	uintptr_t cpu_id = (uintptr_t)m->private;
-+
-+	__cpuid_debug_show(m, cpu_id, cpuid_parse_entries, cpuid_nentries);
-+
-+	return 0;
-+}
-+
-+static int cpuid_debug_open(struct inode *inode, struct file *file)
-+{
-+	return single_open(file, cpuid_debug_show, inode->i_private);
-+}
-+
-+static const struct file_operations cpuid_ops = {
-+	.open		= cpuid_debug_open,
-+	.read		= seq_read,
-+	.llseek		= seq_lseek,
-+	.release	= single_release,
-+};
-+
-+static __init int cpuid_init_debugfs(void)
-+{
-+	struct dentry *dir;
-+	char cpu_name[24];
-+	uintptr_t cpu_id;
-+
-+	dir = debugfs_create_dir("cpuid", arch_debugfs_dir);
-+
-+	for_each_possible_cpu(cpu_id) {
-+		scnprintf(cpu_name, sizeof(cpu_name), "%lu", cpu_id);
-+		debugfs_create_file(cpu_name, 0444, dir, (void *)cpu_id, &cpuid_ops);
-+	}
-+
-+	return 0;
-+}
-+late_initcall(cpuid_init_debugfs);
-diff --git a/arch/x86/kernel/cpu/cpuid_parser.c b/arch/x86/kernel/cpu/cpuid_parser.c
-index 5086c4e4c9d7..595f592c6a51 100644
---- a/arch/x86/kernel/cpu/cpuid_parser.c
-+++ b/arch/x86/kernel/cpu/cpuid_parser.c
-@@ -94,10 +94,12 @@ static void cpuid_read_0x80000000(const struct cpuid_parse_entry *e, const struc
-  * CPUID parser table:
-  */
- 
--static const struct cpuid_parse_entry cpuid_parse_entries[] = {
-+const struct cpuid_parse_entry cpuid_parse_entries[] = {
- 	CPUID_PARSE_ENTRIES
- };
- 
-+const unsigned int cpuid_nentries = ARRAY_SIZE(cpuid_parse_entries);
-+
- /*
-  * Leaf-independent parser code:
-  */
-diff --git a/arch/x86/kernel/cpu/cpuid_parser.h b/arch/x86/kernel/cpu/cpuid_parser.h
-index 3ad99afa2525..d64cc4005a91 100644
---- a/arch/x86/kernel/cpu/cpuid_parser.h
-+++ b/arch/x86/kernel/cpu/cpuid_parser.h
-@@ -122,4 +122,7 @@ struct cpuid_parse_entry {
- 	CPUID_PARSE_ENTRY   (	0x80000003,	0,		generic			),	\
- 	CPUID_PARSE_ENTRY   (	0x80000004,	0,		generic			),	\
- 
-+extern const struct cpuid_parse_entry cpuid_parse_entries[];
-+extern const unsigned int cpuid_nentries;
-+
- #endif /* _ARCH_X86_CPUID_PARSER_H */
+diff --git a/sound/hda/controllers/acpi.c b/sound/hda/controllers/acpi.c
+index 91dd9a9a08bd..05ee2aca8f8f 100644
+--- a/sound/hda/controllers/acpi.c
++++ b/sound/hda/controllers/acpi.c
+@@ -352,7 +352,7 @@ MODULE_DEVICE_TABLE(acpi, hda_acpi_match);
+ static struct platform_driver hda_acpi_platform_driver = {
+ 	.driver = {
+ 		.name = KBUILD_MODNAME,
+-		.pm = &hda_acpi_pm,
++		.pm = pm_ptr(&hda_acpi_pm),
+ 		.acpi_match_table = hda_acpi_match,
+ 	},
+ 	.probe = hda_acpi_probe,
+
+base-commit: e98de5351ed1f153c653cd434b09554201607764
 -- 
 2.56.1
 
