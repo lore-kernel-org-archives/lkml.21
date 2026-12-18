@@ -1,106 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607283;
-	b=3SLfWIdhUMV284a7cmRM1NurZtSOqDK3UI2F+DtDX9NgyPRJbhMsZBgpwnUVBxRuuM6V
-	 5LBdr3K5rKBubkG7UDWO3wwcJWv0csJPWf4VDThVPTWHopby2paf8RKNQT2gIoCKg1HxI
-	 Ug5ujrmDTmZ5G9r2RDRI1c8S4tVQyxXXCkX8dj5iw37K6oceYalZcKBf5NnnrK+kTiYmb
-	 j6gjmQ05MgxgetCO4C9brpCZUO5O0bGnVRlzVSlxTjKM841DKIWZnayDfF1DnO0c2+87X
-	 Q+sO01g9MsacdjxyndHHbCL4FZ+/E/kDooDkUoygP5nPr9othhLBgFd5iAm7WEolCng==
+	t=1797607301;
+	b=DDJzSKY8hreLasHpjZlAhMFF0wQU1FhNn0v+yT+ktUBf7cu9MwkRKufituxspfCJvblK
+	 NaMIYPrIhfRPomFPhq1GaPBmig3yI4fW3tBhTszYFJaGZdBs2wbpMca2niA6d74KceHX9
+	 0pNRPj6yQ/xfdp6Sy0JIdyCvq5GaEm57cpN8yiy8/XqSLY62pPtD048thV4n08HwufzeF
+	 t9rmuZ2jKNl4vJ5KtXmWIYBWPwcR8MS/2yrdarcVRA5Z3YCJaM2Pl2DFsIdfwTvKRxzRy
+	 dkqTv3PKvXBX0XsFERSr0qtYf3yRz3VW1yoK9lRg+EPfunVZZCawEkIwPMztAt/eoSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wOyKVdsTV156Ff/UqHVV8X3FEaza+6uSz4cj/rfS/ns=;
-	b=G4F4GFKz7DNHwTqDHypURDzmmtX4IXOL4/JLnzlVOc9zTo6PwJO+rlG/nXYHpXXXhEGO
-	 HJPyJebkJU2gY1Gw/6SicBtIJWJ/Sg498qTBvgN4REBzVFLflMYx1PiRqwpWD9GmpaDtY
-	 MuxAeYpHNf7LLSAT6WBIx2yoN/phj4UAxusaN9khFfpWgMBA4VKPCopoqXP+rgxfYK+dl
-	 p1odguyXCK2dbjQq/b7fRCzeFZWgYM3W9TrniP2MfdGid3mVZbWCe+O5r+CHvXfE2jzSM
-	 950jf6vW4ab1khrpLqx4j6k1LUIKdjr49OLipphpBGUn7h8YJXg2E1HPt3GIitQD8bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607301;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=H4FmHjlT4M9OF+Zc6ou80k4vGFt8gnT1HOKIdRge3J4=;
+	b=oXBD/tEsTM1NyvGfU60ZsBsoRgtiMAD+wYduxGRMEcY6h11Kr4tuk9Q/Ja6jqy0SmZly
+	 SVCKYpX9qVYLee1Hw4WGbN22FoTHxvl51Xl5UCmmINNbteHDD69HcbwvqH50mkBEkSCuy
+	 3s0gN7d3msGYBEzGMNGidg25ZldOd5TWu7TrqUac1T8m5398eiIfgx8lxy28ZVCD5Vg5w
+	 rrwde6B1l7vE6gCPZRln81BhnP8BzocawwtrXrmFIIHNpdTIdK3MePMFs1Yy6A3TVShep
+	 +h2kgRUJZOMTJuN0IsmrdNypfXC5OvGPpEStzePkLE8t/xPMSEIaHXy8TsYVCIo9OkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ATP1lGl;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jTqHEF28;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BH07CE1E;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6EA606A6B3
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6EA606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25166606A699
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25166606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ATP1lGl
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f47a86637fso11774145ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:21:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jTqHEF28;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BH07CE1E
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEc3Mx576987
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:21:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	H4FmHjlT4M9OF+Zc6ou80k4vGFt8gnT1HOKIdRge3J4=; b=jTqHEF28Drzsu7z4
+	FZzC8c3mVhD7ir2EXvlV2KRkcBrX5Lk8WTxQU3JkNDH3TNj3XA0j+e2ko3ntbCWB
+	GLT48RG3iTirPivL4cU2IbJsXbsjJK7Vu734IBsoo7UrR2NrqClrGpP3gmzqPXyK
+	h26JKxUBlSqsmDG6RebpB+pyWFzkpW3714zsnQKr28jC36wnbdf79HgPgP/662Yn
+	zkpeotQ8S+lSWdKOA9h4PnQJ8xyIJt3R3jvkNQMUO1r+jmX0pV3NGwj8cEZvtmke
+	44X76Iinho5tcRwPZ/qEl3uLp0yhbfnwITCpvtRlhJ6WZlYdyv2yb9XczRjIv+mG
+	RlZUUg==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn50e0k20-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:21:40 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94c92342b0dso296763485a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:21:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797607279; x=1798212079; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wOyKVdsTV156Ff/UqHVV8X3FEaza+6uSz4cj/rfS/ns=;
-        b=0ATP1lGllnekEis2Vk+DUSneZbi5t854wZQxhjLmg25ipsKkZcvFcz0viCOUun4KPV
-         uRF7kBXB0Y5hyOZHwaSTnfVUwvSnzeKl2vOQkGbyBC8RaMlm+QmO+k8tg3eiJZ+e2LOw
-         A9AQpCD7eOeFx6iJHF1Ygiv00Ve5AWTZrBIWVwfDJhGzA2MowLJppHlWCNYyjRbyDshN
-         xFAjzd3Ix8nv9vkAScNW/k5GUuYbcrH90arOIdT5i+OqYLZ5mgopuA85rwki5pyVHrpP
-         1ms3kMUTwVSKf/plRC7KcPh6CFdGpMXptvPvbX6J3QeRPlwj3Ex7qlO94Y12/nDijNHz
-         i2sw==
+        d=oss.qualcomm.com; s=google; t=1797607299; x=1798212099; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H4FmHjlT4M9OF+Zc6ou80k4vGFt8gnT1HOKIdRge3J4=;
+        b=BH07CE1EHW5jYP9nNnRxDT625T7o81pEMxmer4qRBCTipM0t1lmWZsb/TmM3sz42uc
+         AjZmJtu2L3MEqlPTKKCx3eoFhevoS8BZX3h2NNKQJs1tDFgHnfIW5dttsilFoznFZA0V
+         nTvV3fdaZmRGmX+Ba7KdQl4/BMF8tJKyDKHX17TCpxAsybrFvKSMNkp+B7AW99AQMryU
+         91mYERjL5wixXOHCb3emWyCALAZSbjIoIAIaWghtILd8n70A8/pYjNZeqVTel7cqGH/E
+         u1LHok0yzTZnqdJUchgN7VH0kS/T2B9H3eCKs1rbZ+fN/qvH6uStlDnUO8VtSe53hfyy
+         pyXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607279; x=1798212079;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wOyKVdsTV156Ff/UqHVV8X3FEaza+6uSz4cj/rfS/ns=;
-        b=bPC4V8ha4O63tstR9Q8Ot4C7RyLkXzZuvn6lw5kvZhs8zo2zsDrkyLS9n6yolf/1/d
-         ApPml9ZhAJX9r9aGre08vHxp6SzySGDSUv4HCKLSqwh0m3/alT6LXUcxkzTwvq5kqYjS
-         cW54x7ZxJ0WzN+XvjKKDAnSp6m3HKfrBLxsbAg1G/ywBV2kEPDe3aIsv5b9xw6HjlmZK
-         B7PrIaJf+mJwEx67saG0vPqfPuJMuqBTAKoYGedQNnbdi8cB7P2RWNvyADlMUpkG2Bp8
-         i6uf1/fzatOteJWIeCyteN9R3MyY5tzgGTwpOCV3t+f5xY/ebP7OcO1eGgao8roY+qD4
-         aLJw==
-X-Forwarded-Encrypted: i=1; AL+hErEuOHIwPBiX2afWBkcW8Hx5mdJ0euBdVFU3PqofFNs1QtsYKEODlEq69JykLmZQbNn7c617eN6nRqjOElM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEW+LAicH0pDCA1SZaAxP8afZ8HdxgJnQGpVk2accC2/+gyp9/W
-	uCKmPIkHgxna1ZYVkDXrpJQcHPc5tF/KlITmm+2EPS/7cibLcVMiWyKv
-X-Gm-Gg: AZFdTZex/36lKonHAwE4pvhu4iACPMF6vagAK0cv5I0Mrm/ob2MeB6kVVIlnbi3FSuc
-	FXvkwBRHgUMukht+Ixru5DRDetjzr7HfwPp2+v7bxDrmDTZOc+xin1FOhP6K7fXE0wEXHzFuNkh
-	TsaOLwCmrJDAm0ORaOzgGrCkG1SC0j5Fi7hNryny3+sYxYl/iMegJGeIfUneSYeDO7C2H6Gehhe
-	qpvNL9Vy4IDFXMsbyrmRifMPcILOFLZqeVwo73cgCGorbnYtVhEVwKWH063wDm1CPW9FSdg1VKL
-	EoxO/u873BmKkwCSo3l59e7Qfm5seBQzyGvpADoQAiMghg5Wya9BZvUnvBK98baefAjeQvO5wEd
-	30vh+TaYs7Xjw/g16pkwZhtzSTrwsIcSTlxGFy2gwJ0LwfN8gMCg3FDnwcGxNl5kSKt/DYfP7Gq
-	XLUUgWjUj0CkzhzVOcark/K6dmMR0l/YS7feJICVcRUPUvqDwfSuAW39PgQh9s8yZZQKnm8vvag
-	4s5N/YXXydqzriiuQYO0UdAbHLzFIv+AxwnfmjpLZMBnfcdUnShvOLtPdXoSsMnXKerEzeJQSBo
-	97mQjEQHQQek8troglcd9bmLbs3IjKNNePF3nuOKEFuJoA91GyeyIc/zHo2C6gaGfDAEyrTj1OW
-	BWMLw+4fFdgV/515cWhpWTrpYFSIrZVIEbVfuUvo4t7tbl5jN1AwcOzCjQHJ4f2liamEgGfcRBg
-	FrBn1d1hO1XnsdBzAczo1C
-X-Received: by 2002:a17:903:2301:b0:2db:3b35:1ac6 with SMTP id d9443c01a7336-2f548881cf3mr58494755ad.5.1797607279239;
-        Fri, 18 Dec 2026 07:21:19 -0800 (PST)
-Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a66903sm99931605ad.39.2026.12.18.07.21.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:21:18 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v4 8/8] regulator: bq257xx: Add platform device ID table
-Date: Fri, 18 Dec 2026 23:20:22 +0800
-Message-ID: <20261218152022.13561-9-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218152022.13561-1-jerrysteve1101@gmail.com>
-References: <20261218152022.13561-1-jerrysteve1101@gmail.com>
+        d=1e100.net; s=20260707; t=1797607299; x=1798212099;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H4FmHjlT4M9OF+Zc6ou80k4vGFt8gnT1HOKIdRge3J4=;
+        b=VvELEGUGm04J51nFy2GcffJmIrrVayg507mvkB1L14vknJvfeXrfYtBHYJtde4oH38
+         AsYOWm52w9lwYz4bZush7iD9biH0AWgQvvSArK3F6tfBL/wfLvMSfh2Y+Advyg7NJa2v
+         Ax0EcafMIOOX5E39OIoucKK3TGR0GQJhEPIOgWj0+bF4bz5+R3YqfvL7XuHN9TLP5lEI
+         1OdIW8K/5QTBP8HSIgbp/a3zId/+gk2MAs/MVIuw73YIOEiopdXqwikRZN5F6n8oHBWv
+         kA5R0jXCM82l80U7zS9G0prWQP6DBs77CcH8jFrYMRV6JkMwKLQXdqIbvD8a0ZYoLiob
+         ktnQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLTubVWnL8P7AwHkjez0gg9RtwmGCOLjan+mRACkQI0Ez4KXvkMvN+i848vtKOsLbngyQys4yErugcZLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHQIytBKi/7gp16WhmNMqKFP5pPGui87Vbw8+OCz3vHpzEtBAo
+	TqfoqeP3GdyfQxQIwSM77k4drEDho2gIaf4TaMsOeanrRyeYeQCtWMgHngvitHK2rzEzdrAXiIA
+	FaLHFaUj1ZwscrU8aKZu7HchfMHrDSakQcYebJvGLhxCCKK3dQiyFOygWJLMFdnSIu5w=
+X-Gm-Gg: AZFdTZdJB84MBXQnibg/+vBL+9ZaE0e+mCGDGJqC5lWDyfR9uQhkAL+B/oDdiKXEVhf
+	Y+IQAxYEfBW9cC6fI4LV4wnGXmnbz8P/0cpnqmI5J/OkZtqlQOUbF7BHnfbX7qDqXKsKiOF8I7C
+	Qr/EO6KZcXIoe0MRR/HS2+WWRzEyYD5r3VyCFfxvMuty6Omb6eJW/6TrC3X1Ltvfd4xHdCvI1DE
+	kfDCPDzKILbNLFYnjCGLNCgJfjYmDvi9RkPpkURaJI/DWqcchtFKxnNvERIXRl3yRTgdIIz1gND
+	q3jH4+thw35uNF/aO3Wo+9URKeZsoaqiqQKufZT9MfVUgTVeucF6wlLDCqOSCxcs9Q92Vo8qGey
+	GPkhXxQgs196wK/HLXVsZvU86OGL/M2xjIHnODYOl6+8sVrGj9NngEvdr9YBK9QEdYMAan20te1
+	CgqFtObA4iLm0pvO9Vs8oxH+lW
+X-Received: by 2002:a05:620a:f02:b0:93b:eb9a:ca47 with SMTP id af79cd13be357-94f11810f22mr1076513385a.31.1797607298865;
+        Fri, 18 Dec 2026 07:21:38 -0800 (PST)
+X-Received: by 2002:a05:620a:f02:b0:93b:eb9a:ca47 with SMTP id af79cd13be357-94f11810f22mr1076504885a.31.1797607298095;
+        Fri, 18 Dec 2026 07:21:38 -0800 (PST)
+Received: from [192.168.25.64] ([94.155.124.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf5d87csm2806875e9.0.2026.12.18.07.21.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 07:21:37 -0800 (PST)
+Message-ID: <0cd83e29-12df-4ae0-874c-8f36faa9ef4e@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 17:21:36 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,41 +114,362 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] interconnect: core: Add an optional commit callback
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+        linux-pm@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261215093620.3244788-1-atanas.filipov@oss.qualcomm.com>
+ <20261215093620.3244788-2-atanas.filipov@oss.qualcomm.com>
+ <05923476-5ece-43cf-a7a3-30e85268238d@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <05923476-5ece-43cf-a7a3-30e85268238d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=DbaCOftW c=1 sm=1 tr=0 ts=6b254f84 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=05baYfSm0MJriGJt5a8A:9
+ a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: eeeNsXFyXmkzcW05BGDs2mXlqzg50BPm
+X-Proofpoint-ORIG-GUID: eeeNsXFyXmkzcW05BGDs2mXlqzg50BPm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MSBTYWx0ZWRfX4P8rQF1h46xX
+ nNqeUo+EnHuIZD8xduMqhpYGtf76/E2Boay/VxdlG/SnnWUWJSx4ioWjlUzYMDN1JQtxTkw9zNV
+ JZf36jmgI/Ue8kdo0GoxwMr6ChCXJ4iweN11ADUZPVCL3Zq0xqhML9cwP7uTWPX8DOlNRbVdmwz
+ 7XPRZwaBtUGovlds3J706Y59X3eW2S+ETUJ2yRRrC1y/UxUk3rRoGo1ixM6GLzVqXwG1+0/rury
+ rDtQhGx3tJH7W9OLfB9E0va19HuJwJtWiFFun/vUbYLijegzxZlk/gIHaujJI8x+ADpTGSUG3YW
+ WitmdDlRj7U1pJD+uEbJOan+KJkv00GmFHjqn+9xKfI+YIDDX8cz3tb7ibMjM7i0baNIqMQ/o/i
+ Kkyo7+3q4YhZRwBrMzvOZzYd90DfpcGll3nbphsqZLD3h7CrsLIiYRIw/vcymfR3d8lVW5SJKGV
+ Cf9Tv/5EuKWe7R+rXXw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MSBTYWx0ZWRfX3LEahQ537rhd
+ E+6f/TnHZCV/d8b6NY+QC6F7ndXtI0An4adCcpz9MHdhETYxD/NQBC/WhP1/6TGMdDkO6qL66vs
+ eZzgAF8gHhnTwDDhlTcGeIidwfb1Lf8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 bulkscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180061
 
-The bq257xx MFD core registers the regulator sub-device as a platform
-device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
-modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-the driver is auto-loaded when the parent MFD device probes.
 
-Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # SC8886, RK3588 laptop
----
- drivers/regulator/bq257xx-regulator.c | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
-index a1876a355aa6..0e07e7ed106a 100644
---- a/drivers/regulator/bq257xx-regulator.c
-+++ b/drivers/regulator/bq257xx-regulator.c
-@@ -383,11 +383,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct platform_device_id bq257xx_reg_id[] = {
-+	{ .name = "bq257xx-regulator" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
-+
- static struct platform_driver bq257xx_reg_driver = {
- 	.driver = {
- 		.name = "bq257xx-regulator",
- 	},
- 	.probe = bq257xx_regulator_probe,
-+	.id_table = bq257xx_reg_id,
- };
- 
- module_platform_driver(bq257xx_reg_driver);
+On 12/18/2026 11:55 AM, Gjorgji Rosikopulos (Consultant) wrote:
+> Hi Atanas,
+> 
+> On 12/15/2026 11:36 AM, Atanas Filipov wrote:
+>> set() is called with icc_bw_lock held, and icc_bw_lock may be taken
+>> during memory reclaim. A provider that calls the clk or OPP framework
+>> from set() creates a circular locking dependency, because these
+>> frameworks allocate memory under their own locks.
+>>
+>> Add an optional commit() callback. A provider with commit() records
+>> the new state in set(), and commit() applies it without icc_bw_lock
+>> held. The core calls commit() from icc_set_bw(), icc_node_add() and
+>> icc_sync_state() for each provider whose set() succeeded.
+>>
+>> commit() runs under a new icc_commit_lock, so the bandwidth values do
+>> not change while it runs. The lock is taken only for providers with
+>> commit(), and paths with such a provider must not be used from memory
+>> reclaim. If commit() fails, icc_set_bw() restores the previous
+>> request.
+>>
+>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>> ---
+>>  drivers/interconnect/core.c           | 92 ++++++++++++++++++++++++++-
+>>  include/linux/interconnect-provider.h |  9 +++
+>>  2 files changed, 98 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/drivers/interconnect/core.c b/drivers/interconnect/core.c
+>> index 802f07e806d5..4a88c8c298e2 100644
+>> --- a/drivers/interconnect/core.c
+>> +++ b/drivers/interconnect/core.c
+>> @@ -31,6 +31,7 @@ static int providers_count;
+>>  static bool synced_state;
+>>  static DEFINE_MUTEX(icc_lock);
+>>  static DEFINE_MUTEX(icc_bw_lock);
+>> +static DEFINE_MUTEX(icc_commit_lock);
+>>  static struct dentry *icc_debugfs_dir;
+>>  
+>>  static void icc_summary_show_one(struct seq_file *s, struct icc_node *n)
+>> @@ -301,6 +302,26 @@ static int aggregate_requests(struct icc_node *node)
+>>  	return 0;
+>>  }
+>>  
+>> +static int icc_provider_set(struct icc_provider *p, struct icc_node *src, struct icc_node *dst)
+>> +{
+>> +	int ret = p->set(src, dst);
+>> +
+>> +	if (!ret && p->commit)
+>> +		p->commit_pending = true;
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static int icc_provider_commit(struct icc_provider *p)
+>> +{
+>> +	if (!p->commit_pending)
+>> +		return 0;
+>> +
+>> +	p->commit_pending = false;
+>> +
+>> +	return p->commit(p);
+>> +}
+>> +
+>>  static int apply_constraints(struct icc_path *path)
+>>  {
+>>  	struct icc_node *next, *prev = NULL;
+>> @@ -319,7 +340,7 @@ static int apply_constraints(struct icc_path *path)
+>>  		}
+>>  
+>>  		/* set the constraints */
+>> -		ret = p->set(prev, next);
+>> +		ret = icc_provider_set(p, prev, next);
+>>  		if (ret)
+>>  			goto out;
+>>  
+>> @@ -708,6 +729,32 @@ const char *icc_get_name(struct icc_path *path)
+>>  }
+>>  EXPORT_SYMBOL_GPL(icc_get_name);
+>>  
+>> +static bool icc_path_has_commit(struct icc_path *path)
+>> +{
+>> +	size_t i;
+>> +
+>> +	for (i = 0; i < path->num_nodes; i++)
+>> +		if (path->reqs[i].node->provider->commit)
+>> +			return true;
+>> +
+>> +	return false;
+>> +}
+>> +
+>> +static int icc_path_commit(struct icc_path *path)
+>> +{
+>> +	int ret = 0;
+>> +	size_t i;
+>> +	int err;
+>> +
+>> +	for (i = 0; i < path->num_nodes; i++) {
+>> +		err = icc_provider_commit(path->reqs[i].node->provider);
+>> +		if (err && !ret)
+>> +			ret = err;
+>> +	}
+>> +
+>> +	return ret;
+>> +}
+>> +
+>>  /**
+>>   * icc_set_bw() - set bandwidth constraints on an interconnect path
+>>   * @path: interconnect path
+>> @@ -718,6 +765,7 @@ EXPORT_SYMBOL_GPL(icc_get_name);
+>>   * in terms of bandwidth for a previously requested path between two endpoints.
+>>   * The requests are aggregated and each node is updated accordingly. The entire
+>>   * path is locked by a mutex to ensure that the set() is completed.
+>> + * commit() is called after set() under a separate mutex, without this mutex held.
+>>   * The @path can be NULL when the "interconnects" DT properties is missing,
+>>   * which will mean that no constraints will be set.
+>>   *
+>> @@ -727,6 +775,7 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
+>>  {
+>>  	struct icc_node *node;
+>>  	u32 old_avg, old_peak;
+>> +	bool commit;
+>>  	size_t i;
+>>  	int ret;
+>>  
+>> @@ -736,6 +785,10 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
+>>  	if (WARN_ON(IS_ERR(path) || !path->num_nodes))
+>>  		return -EINVAL;
+>>  
+>> +	commit = icc_path_has_commit(path);
+>> +	if (commit)
+>> +		mutex_lock(&icc_commit_lock);
+>> +
+>>  	mutex_lock(&icc_bw_lock);
+>>  
+>>  	old_avg = path->reqs[0].avg_bw;
+>> @@ -755,6 +808,11 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
+>>  	}
+>>  
+>>  	ret = apply_constraints(path);
+>> +	if (!ret && commit) {
+>> +		mutex_unlock(&icc_bw_lock);
+>> +		ret = icc_path_commit(path);
+>> +		mutex_lock(&icc_bw_lock);
+> 
+> Personally i really do not like this kind of locking scheme. I think proper way is to 
+> have apply_commit function to be called outside the locking section. And as i can
+> see there is already such call. Can we get explanation why we are doing it twice i 
+> am little bit confused :/
+> 
+> Maybe i need to get more info why only set_bw lock is in the fs_reclaim 
+> lockdep.
+> 
+> Just proposing. The your first your proposal to have worqueue
+> for calling set rate maybe make sense. We can just expose one sync callback to 
+> the nodes which requiring syncing. So that will limit
+> to just call sync on the nodes if needed, the call will be outside of the
+> locking section.
+
+Digging more in to this topic it seems that the lockdep was added from those series:
+https://lore.kernel.org/all/20230807171148.210181-1-robdclark@gmail.com/
+
+"Anything that
+can trigger reclaim, or block on any other thread that has triggered
+reclaim, can block the GPU shrinker from releasing memory if it is
+waiting the job to complete, causing deadlock"
+
+Because camera camnoc is a separate provider maybe it make sense to add
+a possibility each provider to provide bw_lock if does not want to use the global bw lock.
+For sure some rework will be needed since bw_lock also is used for path creation but
+i think is doable.
+
+~Gjorgji
+
+> 
+> 
+>> +	}
+>>  	if (ret) {
+>>  		pr_debug("interconnect: error applying constraints (%d)\n",
+>>  			 ret);
+>> @@ -770,6 +828,11 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
+>>  
+>>  	mutex_unlock(&icc_bw_lock);
+>>  
+>> +	if (commit) {
+>> +		icc_path_commit(path);
+>> +		mutex_unlock(&icc_commit_lock);
+>> +	}
+>> +
+>>  	trace_icc_set_bw_end(path, ret);
+>>  
+>>  	return ret;
+>> @@ -1100,10 +1163,14 @@ EXPORT_SYMBOL_GPL(icc_link_create);
+>>   */
+>>  void icc_node_add(struct icc_node *node, struct icc_provider *provider)
+>>  {
+>> +	bool commit = provider->commit;
+>> +
+>>  	if (WARN_ON(node->provider))
+>>  		return;
+>>  
+>>  	mutex_lock(&icc_lock);
+>> +	if (commit)
+>> +		mutex_lock(&icc_commit_lock);
+>>  	mutex_lock(&icc_bw_lock);
+>>  
+>>  	node->provider = provider;
+>> @@ -1127,13 +1194,21 @@ void icc_node_add(struct icc_node *node, struct icc_provider *provider)
+>>  			provider->aggregate(node, 0, node->init_avg, node->init_peak,
+>>  					    &node->avg_bw, &node->peak_bw);
+>>  		if (provider->set)
+>> -			provider->set(node, node);
+>> +			icc_provider_set(provider, node, node);
+>> +	}
+>> +
+>> +	if (commit) {
+>> +		mutex_unlock(&icc_bw_lock);
+>> +		icc_provider_commit(provider);
+> 
+> Already to complicated :/. I now we need to set some bw when new node is added but
+> i was with impression that we will limit the commit only in set_bw :/
+> 
+> ~Gjorgji
+> 
+>> +		mutex_lock(&icc_bw_lock);
+>>  	}
+>>  
+>>  	node->avg_bw = 0;
+>>  	node->peak_bw = 0;
+>>  
+>>  	mutex_unlock(&icc_bw_lock);
+>> +	if (commit)
+>> +		mutex_unlock(&icc_commit_lock);
+>>  	mutex_unlock(&icc_lock);
+>>  }
+>>  EXPORT_SYMBOL_GPL(icc_node_add);
+>> @@ -1250,6 +1325,7 @@ static int of_count_icc_providers(struct device_node *np)
+>>  void icc_sync_state(struct device *dev)
+>>  {
+>>  	struct icc_provider *p;
+>> +	bool commit = false;
+>>  	struct icc_node *n;
+>>  	static int count;
+>>  
+>> @@ -1259,6 +1335,11 @@ void icc_sync_state(struct device *dev)
+>>  		return;
+>>  
+>>  	mutex_lock(&icc_lock);
+>> +	list_for_each_entry(p, &icc_providers, provider_list)
+>> +		if (p->commit)
+>> +			commit = true;
+>> +	if (commit)
+>> +		mutex_lock(&icc_commit_lock);
+>>  	mutex_lock(&icc_bw_lock);
+>>  	synced_state = true;
+>>  	list_for_each_entry(p, &icc_providers, provider_list) {
+>> @@ -1268,11 +1349,16 @@ void icc_sync_state(struct device *dev)
+>>  				n->init_avg = 0;
+>>  				n->init_peak = 0;
+>>  				aggregate_requests(n);
+>> -				p->set(n, n);
+>> +				icc_provider_set(p, n, n);
+>>  			}
+>>  		}
+>>  	}
+>>  	mutex_unlock(&icc_bw_lock);
+>> +	if (commit) {
+>> +		list_for_each_entry(p, &icc_providers, provider_list)
+>> +			icc_provider_commit(p);
+>> +		mutex_unlock(&icc_commit_lock);
+>> +	}
+>>  	mutex_unlock(&icc_lock);
+>>  }
+>>  EXPORT_SYMBOL_GPL(icc_sync_state);
+>> diff --git a/include/linux/interconnect-provider.h b/include/linux/interconnect-provider.h
+>> index 8a2f652a05ff..c8034cfc1abb 100644
+>> --- a/include/linux/interconnect-provider.h
+>> +++ b/include/linux/interconnect-provider.h
+>> @@ -46,6 +46,12 @@ struct icc_node *of_icc_xlate_onecell(const struct of_phandle_args *spec,
+>>   * @provider_list: list of the registered interconnect providers
+>>   * @nodes: internal list of the interconnect provider nodes
+>>   * @set: pointer to device specific set operation function
+>> + * @commit: pointer to device specific function that applies the state recorded by @set, called
+>> + *	    after @set without the bandwidth lock (optional). It can be called before all nodes of
+>> + *	    the provider are added. icc_node_add() and icc_sync_state() call it with the
+>> + *	    interconnect lock held. It must not take device_lock(), must not vote on paths with a
+>> + *	    provider that has @commit, and must not be used on paths that are used from memory
+>> + *	    reclaim
+>>   * @aggregate: pointer to device specific aggregate operation function
+>>   * @pre_aggregate: pointer to device specific function that is called
+>>   *		   before the aggregation begins (optional)
+>> @@ -55,12 +61,14 @@ struct icc_node *of_icc_xlate_onecell(const struct of_phandle_args *spec,
+>>   * @dev: the device this interconnect provider belongs to
+>>   * @users: count of active users
+>>   * @inter_set: whether inter-provider pairs will be configured with @set
+>> + * @commit_pending: internal flag, the provider has state that @commit has not applied yet
+>>   * @data: pointer to private data
+>>   */
+>>  struct icc_provider {
+>>  	struct list_head	provider_list;
+>>  	struct list_head	nodes;
+>>  	int (*set)(struct icc_node *src, struct icc_node *dst);
+>> +	int (*commit)(struct icc_provider *provider);
+>>  	int (*aggregate)(struct icc_node *node, u32 tag, u32 avg_bw,
+>>  			 u32 peak_bw, u32 *agg_avg, u32 *agg_peak);
+>>  	void (*pre_aggregate)(struct icc_node *node);
+>> @@ -71,6 +79,7 @@ struct icc_provider {
+>>  	struct device		*dev;
+>>  	int			users;
+>>  	bool			inter_set;
+>> +	bool			commit_pending;
+>>  	void			*data;
+>>  };
+>>  
+> 
+
