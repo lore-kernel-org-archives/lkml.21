@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608548;
-	b=txI6k/6Tv+qNKtPHPxrnEhXq1oQLhn1jp9MW7ghg2Dx4GmlQvMXQFWWQuCHKysxzkkBI
-	 QrsCwQ3lHKyHmNZe8P60QwxTcjGrkLvfLwlbRVPRshyjIgvNQggkdkvlqXRT98xqRpBXT
-	 wtmPWbYUj4YVzUsFQd9y19UwBvTLkYxxT6cEM3L6F6TSnoMZXN9DAq4vSg6ijpgjWYWwt
-	 KHo3XH5wKdSmnApbIj1tdIgcVFv5Wh40FdfAPi3sziJDQ1y+b982FQ8ZeA2bRs7WVm/H8
-	 Lkjr9lF+1HiNzw+gVWNTk4v8VKAGvKJxlS3yJcw1wM5DTc7yqj3t+nXKpGWG9UgMjsQ==
+	t=1797608708;
+	b=Jy1dk+qasCd3KKxUYpeL7hyb/J6dVwR8Gys41NB3DZGGyF7j8hy/Er9QnvItNoF8b74s
+	 FsQ4smcpmZyV9W3jFj1q2ZNDgoIvd2iRKlMaLM3wNALyyFyVJe0XcH1ZaIm1LHxJIElF8
+	 FH1p14V41l8TI627U9l3M54e8NNMh9Bg67BYvN1oZu7hpQm/G6Tf2hbdS/pr1jX1zSu3/
+	 3/oFPELBMu8sgCWEFgdTKa/G2eTC/80M1JE/3Ajry/8hng0bZMr78VPE8kzzA/yR5MK0H
+	 Yj2U6RjxLB1GwDddIXf0KYQv5rYO8nBg+zW1U//TKj2MmKBfVP2nJN0ZdFmcqc41dHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=;
-	b=EtgvOKt81j+hFS3evOEBxfvRZbDMkt+41ZXHQwG78xgKuImdHIlNjKU91kNTRypa83jq
-	 U2MYawdvg79ZPr2uvB18fDF9OjL8upbFrooraMiTxJQc4zsgUEndSKimqmMctGHY4125O
-	 4TRCK/p2rYJ7jRLgJkQGjDFCV53clJmE1ds9gLK7fvZTeDHhqCVuTz7++l6B/1wh8WBJ+
-	 UhIWrOCy3C0CF8JX6M9hZxF+G9f951m2heWT0zHCX9Zg7n/H7Ap+W0V1cp4eE1xOi473U
-	 zN1pdLJ32I3L0BDLp2qfNr1PEYYEVZsGT4b+9lqAmQUf1HPzA92Oq0xpQ5hdcGmSd+Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sbrou9BzSCn8BTkD1W6k2dpEttUT8vIh4k5EKtgIWxc=;
+	b=nRejnxYb5hLCKBO0wtgjsbscABCwWG109SAAaBCq3JjKavZ+u84iL4gZX9H0d+nRZQBL
+	 E+DMsi4sy0NDbY4Mi2DZ/jO17B8aJ+bf4TCo6MjeqyuwfRcL+qDE9nVswmrYVgbxGJFSh
+	 25GDqNK5HSKw+2xTukxvY+rWCdKLmnmnMiGupjNQA+ByelLQQlGlQ2bDGcuM+jV/VJ/eQ
+	 8q7zgYi+bx6rgjyuYYKIg5nx6e4J0vqckT4VX9abzhiJFotuKJNxh6AV4/rd45tMJVr54
+	 34MKUQ58tDADCaXpEiOvOfBmuMyOJVTPF8XgN2GAqmQ6D6uHleUTgi8b6hnRXTk5pKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6ViDB4p;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tZo0rhH;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A117E606A33D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A117E606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26405606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26405606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6ViDB4p
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55ca0025c1so365304866b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:42:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tZo0rhH
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c525b413cceso371231366b.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:45:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608546; x=1798213346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=;
-        b=A6ViDB4pvZCFhWt+DOUKbkASB8s4XErde7E8/MEUqP+hTIL3Q3Hxp7l/vD5u5XEWeQ
-         i4hTB6qYQjtsSuLxLlOHDbArZBvw3kwFURXehEe5zYoR2Ir2KYEi4CY2CkS+UznqDHGc
-         ZQYghQiX5lO8Zbv4Keq0ks8ELgcvsMrsO1DduGjh51yxZvU8zNeCEy9YLDHZAgrPImL0
-         DfdEEj9MorKo6tYbFOQgX5ZgKxCJ0QH4+nYSXDEBCECTtIfQAolVOkeABhPy10j2eyTx
-         J0QS2qCauom+T/7rJmWPUODLcUbMc1I5vwdGIVl76b8VzDttooam1Ax/Y04O60cnpJiS
-         ns8A==
+        d=gmail.com; s=20260707; t=1797608707; x=1798213507; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sbrou9BzSCn8BTkD1W6k2dpEttUT8vIh4k5EKtgIWxc=;
+        b=0tZo0rhH/n0Sb1W2pt5ibSetcPdCPanpao7K34n7Qp1ukYjRkil22YWllNyzeavXyB
+         HGPDi+PSq1W53QEPa4NuV/vWbTfrUXYvkfgk7kd8SLQ5rknQgRDDaK+2MTwUlSut+tEp
+         xTe+8V4XkOTihBGL65U7eqLGKp960SPRgT2zhADlTx0dj0tsmLGuNY8/F67acnhqHKG5
+         t5/N6S/kw7f3tmvNssRtkA2IsJP4fLCqiJI1jkJmZfi1L83NPykPoWyDdi58gsLhJw1q
+         z6bVKpmITBrksr/+ykB5juD3BklrvaVIfwoFqhCU39wbAgji4bHCswJ7mdu7nvGZI8nE
+         PypA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608546; x=1798213346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=;
-        b=1a5BNYa7k6ZKcIFsXmg7iaeHh5FikoFDsRPXrquOrzQBS6++MCQU6Mhbiux3DNJ9eU
-         8Nw/tONz1yMqsATqSV0HR9q4DNpzTla9f++HGQlQkFDom/QzmrPIUaztT2Euq2kAqQat
-         gZGC9tT1Y05nRBQJt+l4Ae6QIKuWsbDHIpwebJzQKt1UPyonWNKdFyNkG3mfs889Xe6D
-         hJI8VNqHk7PB2daa2XjrkRmPRm1TpcjhOvTpVR8WDlQVPx0j9yZ8A8p3zowXmxwzBhBl
-         ONvgXEDXYSxWWqgqBF1NtLKvXeAKvS4yatOhUDg2SDh0Qn+cfRI3VBNs0tkNuvgcCIxj
-         L8/Q==
-X-Forwarded-Encrypted: i=1; AL+hErE4J8IvnVQsKqLJ55NbotM+6H9so59f1jxs0W+VAqrAipix4x0opk+gCrFVEVuPp/wRpMTR3/NxI+RQjNQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1z2FnS8YxVSdbjrQk1HTPNHvUBFSBFpieIeCVHLkre86rTv8Q
-	PfMOPfBl460gYoscvRBQIUNRF+1yycfR66u4Hd2i18/RhRmlcORh3YLX
-X-Gm-Gg: AZFdTZfvNRLq893B/0HLhUEAulyugU7bBKDiiTvm4yZrdvruqdy9hBf9s6r23MahfHl
-	sxO4WwwnASmkm/AwObwu23ypFVWZ+WDWaJJXalywXEX0+nQIpRzw2K2U3uWx2FutQrcymItHx0F
-	S3WifWkr8fAK0jI/E+5TWHfAV1Z1wfQxEm2bnXeTG0eZrOA8DaKBzBV6yEaRFjPSuGT/jV9xS4u
-	5uhhAUI8eSqXSE4t5mdAQxSzCubWdVdxcCCLVZfYKTpQL0EMHBWLb1CNtzTzmjdwr/8VOCK7I3c
-	ozv1IInvgPkQabd0JOOxUqbZEBnD8LLFSQD8V7eZVudh0eubVU6LjAW+XHVu6nchCSEHm+K/7I/
-	lnFk0D4557un1TfIyGdrfLH54tjHWSMsS2rINNAy5eQrogBKj3ijp06u0h2DYJ5FFvwlIL/5Vzd
-	dL/mgx8iw0o5tXc6sTm31MKc5EmMeqE9oSun2eO6slEI5oXQI8ZDYs9phSlyRxXfoHIW/3y99wO
-	6wKoL/pIZp84vgsQBKvuP9ngncjvt2MZ/6HbDkmk4OHgNEesnTQVL0OTrpSvx4JCRoqpY6tLKYD
-	2/0J9x+hdYB60Mhp6/sKPBirIHY5Xv3EH6muRZ4ysThIjvfSonz7OaGHB1OiDjhcSlNRb0Zg/2H
-	r
-X-Received: by 2002:a17:907:8e88:b0:c55:5eb6:7ee8 with SMTP id a640c23a62f3a-c56a37692fbmr468749566b.42.1797608545699;
-        Fri, 18 Dec 2026 07:42:25 -0800 (PST)
-Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c578e59b47fsm47778066b.32.2026.12.18.07.42.25
+        d=1e100.net; s=20260707; t=1797608707; x=1798213507;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Sbrou9BzSCn8BTkD1W6k2dpEttUT8vIh4k5EKtgIWxc=;
+        b=jzmwJY1p7NLp7i9JkZ4xbjHvdcowzH4LakVWBJh4ZhMgLpY1lWtlCVE9WqOYBRjum8
+         UGIPp+t4zl9L6ptLpYzvMdERHLotSG6QvK5IzESXx/jiMJDhj3daOZTHZ2APg/RsVzFW
+         pZlolbNny/MC1liTk3a7ZlXXfb5e6+EdMjOEZO4An4IX4iO6QjK8yOjcwxeZ3qQj6euh
+         AJpZE/hHKJOBBQjvBiDzTR7EAgUA3ga5hi/DSe8VagoNOMlQhkqCK5XLASZbzyk8POwB
+         Ik9hQis1BrMScQYcVh6aCsMGQMmKwGODv549YxBrJ4HSyq+lM2Xjr1DefsUqS+lVOJHL
+         cCmw==
+X-Forwarded-Encrypted: i=1; AL+hErFfDVB9M0QHzhjPltXGNnCHei1syxdjKbXyRGrB6ZxqBzRaXFiB4U0yx3+Zypjp5go4oLRRUA9Z5tmVzG8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3TJoIBD79rVUuImrARvKjW1Jbi+WVgvITSvfCqnLraKVJTKDT
+	lnKt0iRiVepKvPCD5eYv2UoXYEr3OMRLAo9wJGsOYzpSRDPRHonSztfh
+X-Gm-Gg: AZFdTZeqx0heGWhKdWYJoKS9aBC0e9xdodRj1b5gXgt85GejQcPqbH2Z1NIF/F5yOEx
+	efFlQ8q5Y6GTcdlwic+ilKKqpZ0/jJg2zG7q3Ig4bxZur9gm/4wdPmQYo6MOA0z3+ER0IevU3ot
+	dZbykLypYKquUjDfOmt9F4o7LGTmittvnjsUwAnWHe6MTZ2P+++MgguCr76gy76TwIA8Sb0S6HY
+	EnzfWMLVIW0+DFuDktmNNLqv5Iw4m8TMFwqNqgNDPOaRNsaypOmzLUgw27dCr/BVqI2Jc3sPLup
+	86RvO8/nVH54rJGfXhxzGxEYRuCzzGVvVozbE8j7VI6lp7sgpU7J1oACdjL9BSstkBu2ld1xgFR
+	+bhJtjxrQWGN1JkQMw1E1CmWqyi1KhgowixU1/wkCtxn7/Us0RpmnDE4npSPXK6GdD6DEDyavls
+	tAR01s5Q5+dDS6jWj+2ReXNuq5ud3L8/sRDpMriTjeMeKrzdtLsBHbP3L7FIItEKT36xPAFAppX
+	EfF4AcUsmoMoStwlpM4fR24tA0dJrg5TgHObLWhy2HoMiDIF3w9Q+X4NJuVNWCU4QeuekLOrY/B
+	VncCctLgGMkrrb50dDU8ctrKd9f3QdZNkcnNuGWV/V3LBEDT2wVWIXLwTvhY+16HN6L8Y33ouuW
+	B
+X-Received: by 2002:a17:906:c102:b0:c31:8cfe:9a25 with SMTP id a640c23a62f3a-c56a35a26eemr425471866b.9.1797608706071;
+        Fri, 18 Dec 2026 07:45:06 -0800 (PST)
+Received: from lfs508-Zenbook (iitdrt.iitd.pan.wroc.pl. [156.17.90.253])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c1cf8386sm62549066b.60.2026.12.18.07.45.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:42:25 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer AX11000 v1
-Date: Fri, 18 Dec 2026 16:42:17 +0100
-Message-ID: <20261218154217.559880-3-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218154217.559880-1-kudzo51@gmail.com>
-References: <20261218154217.559880-1-kudzo51@gmail.com>
+        Fri, 18 Dec 2026 07:45:05 -0800 (PST)
+From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <hansg@kernel.org>
+Cc: Ahmed Yaseen <yaseen@ghoul.dev>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
+Subject: [PATCH 0/2] platform/asus: Two fixes for ASUS Zenbook S 14 (UX5406SA)
+Date: Fri, 18 Dec 2026 16:44:54 +0100
+Message-ID: <20261218154456.1745097-1-lsobala1@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,159 +102,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The TP-Link Archer AX11000 v1 is a router based on the BCM4908, with 1 GiB
-of RAM and 512 MiB of NAND. Describe its buttons, its USB ports, the four
-LAN sockets on the SoC's switch, and the bootloader and firmware
-partitions of its NAND.
+I compared the asus-wmi driver with the firmware on a Zenbook S 14
+(UX5406SA, BIOS 309) and found two small problems.
 
-As on the Archer AX6000 v1, the case numbers these LAN sockets in the
-opposite order to the switch ports: socket 1 is port 3.
+1. The second fan shows the wrong mode after boot.
 
-Port 7 of the switch is left out for the same reason as on the
-AX6000 v1: the crossbar can connect it to the SerDes, which leads to the
-2.5G WAN PHY, or to the RGMII pins of the BCM53134, and bcm_sf2 cannot
-route the SerDes yet.
+   This laptop has two fans and an integrated GPU; the driver calls the
+   second fan the "GPU fan" (fan2_label reads "gpu_fan"). When the
+   driver starts, it switches both fans to automatic control, but it
+   only remembers this for the first fan. So pwm2_enable (the second
+   fan's mode) reads 0, "full speed", although the fan follows its
+   automatic curve. Patch 1 makes it read 2, "automatic".
 
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
----
- arch/arm64/boot/dts/broadcom/bcmbca/Makefile  |   1 +
- .../bcm4908-tplink-archer-ax11000-v1.dts      | 113 ++++++++++++++++++
- 2 files changed, 114 insertions(+)
- create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
+2. Linux ignores a firmware warning before an overheat power-off.
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-index 2fe00776b59f..44baa7023e97 100644
---- a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-+++ b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-@@ -5,6 +5,7 @@ dtb-$(CONFIG_ARCH_BCMBCA) += \
- 				bcm4906-zyxel-ex3510b.dtb \
- 				bcm4908-asus-gt-ac5300.dtb \
- 				bcm4908-netgear-raxe500.dtb \
-+				bcm4908-tplink-archer-ax11000-v1.dtb \
- 				bcm4908-tplink-archer-ax6000-v1.dtb \
- 				bcm94908.dtb \
- 				bcm4912-asus-gt-ax6000.dtb \
-diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
-new file mode 100644
-index 000000000000..98d51737f918
---- /dev/null
-+++ b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
-@@ -0,0 +1,113 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+
-+#include "bcm4908.dtsi"
-+
-+/ {
-+	compatible = "tplink,archer-ax11000-v1", "brcm,bcm4908", "brcm,bcmbca";
-+	model = "TP-Link Archer AX11000 v1";
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x00 0x00 0x00 0x40000000>;
-+	};
-+
-+	gpio-keys-polled {
-+		compatible = "gpio-keys-polled";
-+		poll-interval = <100>;
-+
-+		key-led {
-+			label = "LED";
-+			linux,code = <KEY_LIGHTS_TOGGLE>;
-+			gpios = <&gpio0 22 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-wps {
-+			label = "WPS";
-+			linux,code = <KEY_WPS_BUTTON>;
-+			gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-restart {
-+			label = "Reset";
-+			linux,code = <KEY_RESTART>;
-+			gpios = <&gpio0 26 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-wifi {
-+			label = "WiFi";
-+			linux,code = <KEY_RFKILL>;
-+			gpios = <&gpio0 30 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&usb_phy {
-+	brcm,ioc = <1>;
-+	brcm,ipp = <1>;
-+	status = "okay";
-+};
-+
-+&ehci {
-+	status = "okay";
-+};
-+
-+&ohci {
-+	status = "okay";
-+};
-+
-+&xhci {
-+	status = "okay";
-+};
-+
-+&ports {
-+	port@0 {
-+		label = "lan4";
-+	};
-+
-+	port@1 {
-+		label = "lan3";
-+	};
-+
-+	port@2 {
-+		label = "lan2";
-+	};
-+
-+	port@3 {
-+		label = "lan1";
-+	};
-+};
-+
-+&nand_controller {
-+	status = "okay";
-+};
-+
-+&nandcs {
-+	nand-ecc-strength = <4>;
-+	nand-ecc-step-size = <512>;
-+	nand-on-flash-bbt;
-+
-+	partitions {
-+		compatible = "brcm,bcm4908-partitions";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		partition@0 {
-+			label = "cferom";
-+			reg = <0x0 0x100000>;
-+			read-only;
-+		};
-+
-+		partition@100000 {
-+			compatible = "brcm,bcm4908-firmware";
-+			reg = <0x100000 0xf900000>;
-+		};
-+
-+		partition@fa00000 {
-+			compatible = "brcm,bcm4908-firmware";
-+			reg = <0xfa00000 0xf900000>;
-+		};
-+	};
-+};
+   If the lid is closed and the CPU stays hot, the EC turns the
+   laptop off after about five minutes. Two minutes in, the firmware
+   warns the driver with event 0x6D. ASUS's Windows software hibernates
+   the laptop when it gets this event. Linux has no entry for 0x6D, so
+   it only logs "Unknown key code 0x6d", and three minutes later the
+   power goes off. Patch 2 turns 0x6D into a sleep key press
+   (KEY_SLEEP), as the older asus-laptop driver already does, so the
+   desktop suspends the laptop instead.
+
+I tested both on v7.4-rc7 on this laptop, where the files are still in
+drivers/platform/x86; the code changes are the same.
+
+Two things left out on purpose:
+
+- The middle fan (pwm3_enable) also reads 0 after boot. But the driver
+  does not set that fan's mode when it starts, so I cannot say what
+  mode it is really in, and I have no laptop with a middle fan to test.
+
+- ASUS's Windows software also knows event 0x6C ("Request Suspend").
+  This laptop never sends it, so I did not add it.
+
+An AI coding assistant (Claude Code, Claude Opus 5.5) did most of the
+firmware analysis (EC firmware, ACPI tables, and a decompile of ASUS's
+Windows service) and wrote both changes. I reviewed and tested them.
+
+Cc: Ahmed Yaseen <yaseen@ghoul.dev>
+
+Łukasz Sobala (2):
+  platform/asus: asus-wmi: Report the GPU fan as automatic after probe
+  platform/asus: asus-nb-wmi: Map hibernate request event 0x6D to
+    KEY_SLEEP
+
+ drivers/platform/asus/asus-nb-wmi.c | 1 +
+ drivers/platform/asus/asus-wmi.c    | 1 +
+ 2 files changed, 2 insertions(+)
+
+
+base-commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
 -- 
-2.56.1
+2.53.0
 
