@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797603732;
-	b=cia17dlGwSZczT22IMIl0CP6WCYSex+P4WouOXCOzINwDwvubA2xOvSJp/YKo51mzZ+A
-	 5MWKEo4sxfiKOoR/o/rR5pbM9LK5o45clwnzXdX6f7fWXFDnR0F8rMJyF6y924IkH+xiN
-	 aetVhQ0HnqBTI2YgokHDDIYzlJPvW5UddEYsE8IgGnlKzP0gXto332/GqplN2xI8fRKS+
-	 JDweN9EXKDGFgFtCxuhwAQI2gDmip1Ew06VnzcKFkcBD5cPMF5VKdTN0MAPhatSWjtzzP
-	 5v28xEIhsALrdNV274t/96auprwh5rdY6WNuj7cBZ8683THTxHPFhUsB7G20H6YkYuA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603732;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797603756;
+	b=lWwD6dG4EoWX3jXLjaAmFAF6QCrtp8mS0J1LXnV6RCiL77ZlLRtvBwzoWpPQLR+yTywr
+	 uaCxgGXuPpt/185NazfJIyWbL1Rk//b0a0ENCtHo6QqMqJHlsrEON8SVw7JNz4pfXxNCv
+	 Jt/ZX5nt2Nr8fNAbO38nt3cXiLtMAflkSwcEqWVDpCC3TH5x71L7fAcL6ooXdaHpzc/R1
+	 /jqxDxYPmsLxOpewDEKRo557424KjVUk9oBsdRklOmGlSAosr8Hw1cYbh7i+ybB1b3jHx
+	 HWo2jfh90mCGW6MjiuJMjrEswRdPylb4x8f3Qs8KAdK7yR19rNVuiI7FMEhop5h4u0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603756;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+pMXGZBH/wG6QsmK2SR9aeYQ+XpITBN0oHSA6ePP6xQ=;
-	b=b7K69zRT0yDPIULTpaHRi1aLsWdJpcWrVdCGSzWxX6W0GSrbY+5tSOOHY0NCw+O8oaBG
-	 zZd3snWhmUb4X6PWgZrA1ybiwuqX+zCypy4VZ3ont3AcqwcqmLLqU5DYjrqd4tY9SP6c6
-	 NS0Jckv9sHCHi33cisMGcxOwiNX58MwvMv2AvKO8zrPv/jw91HqK4WcmNNSNHlzbvV1Av
-	 nA2v3CkSnj+iVIefdGuQbVNTfTprOEKwLbrSRpTcs2H1XXP6a2FgpRVcOQgmfdwA8FJ65
-	 CCF0nKaUIcN2Z9ULFFiURnTgtqkqmDrFmj0EkHCj0QYKpGdTLHrXb0vcnL5/CDmsapQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHw9DvOj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HafWrEPIzYNkxaZHfpzu5DmInvfVVTBQzd47yLi7+4s=;
+	b=5Kx33aEvrvUyD1FOOnVvvDfMetFuhI3fpibSWoBt1GD0/ZXexX0z1rKdPy/+3VuvbJ+7
+	 9ARuggCPYD46r7MpT/pM6Y7ed5ITIviwYDFkxmiU7Ximk1mYmV6Q1X0l745RVz3OEhE4x
+	 d2yEe83U+0p/Ti/Y8SHuPLqGgQiAWqsz9ZR2eMPUwQV/jNBSUVrt50r5Oy9MQBSKhoAPp
+	 Yz93hTcXBYX6ObtrbG+xxjCpCPDiIRnNRvV6JMdoKx38Gup0AhJNS4JcG7ffe9o35FgeW
+	 aiufuE8c1eK2mJzwYjkUVce4E5d8AjZiri+5Dzz8Y3fs8N66IOv25qYvqdyvBAo2Hrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tyu4n0gv;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DABE606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DABE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E16606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E16606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sHw9DvOj
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1aefd1bf74aso473354c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:22:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797603731; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IgeZBe1nX81mm7ETghKI+Pr0qixZ3HAbuRGj5jfodYwqEx7KL/nBMFYk/mGSJpkOVU
-         feiEQ5et1VHyOUUlQOlSY5eoBVQZDq23wrqPLt3/N0GM155Z1jeOMxuNArAuA0nDaWRX
-         8beioQ5+u0utecun04o+MAJ62TgWNKzsK+1qSauldZvR3KfCjOPCaiZKu+KCvDzwHENc
-         hdc93kKcNW4/B/wAZZFB+0C2fCXAAJhdJXNB1prQa/yK1xPMHmswjfgBEnyAMJR0d+a/
-         Lls7f/MfrJRdKBuOSKLXT8+uoo6sEjn8R0Dyf72XYQzYmxGVwhC1Qj0TclsnUbxdkGLR
-         x8WQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+pMXGZBH/wG6QsmK2SR9aeYQ+XpITBN0oHSA6ePP6xQ=;
-        fh=wyMpKAq7F8XMfKUQyQ+5Y0A5YeJQ/NDg3axud4u7Q04=;
-        b=Szi1fZ/DB8ae2UmFD36Mzpo1Il5FMu3n3hYGhere0uWAiYrqaS+gJy8RnccHTdRZDV
-         Mg13auRp/pYZ3jkDmS70543KsXWA7FjINcnM0/SsFjN/VoisVMGvdpeQFFmdCm16RneX
-         uP/v/Ll7OHRAQY/9aP6U8Vm1HpulDRqVaEwzbu294cpRB/lfTYSXsQxlg/GLr0S3Lh2C
-         E9ytkkN94/r3hJP8CEk//L7Y+6or9Z6xKjClJL6MWLI0Q9FO74QKEkYuUIwOo3Jh9OLb
-         PbgfUuo0fuK7zlysmEMJWAFnqpZjYEoXpoymnfNZJL7sLc2yvBb9sdJfK+ilHp0WLxRp
-         3+GA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Tyu4n0gv
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so5051155e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:22:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797603731; x=1798208531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+pMXGZBH/wG6QsmK2SR9aeYQ+XpITBN0oHSA6ePP6xQ=;
-        b=sHw9DvOjgnE8kRWMyXGbSwUhe1Bzvp0Db5iHt5wE+CZM+ZaH9jifuRx5hpp0LUCDk4
-         XIF4KI8gNsZ+Ny3Xhx+OKpML3HTnAbLw5wYfFRAG8DBvhe+dJaoCSFuT16fQkXhNbN0g
-         C9f+qxvP8A64cIqeubvCZoAShDWLi/ccKX5P1JRF+Zucva4LrtQAjwmBPFFqfqZDs4Oq
-         n2QVMf71TPEnAEqpI5ZiRnyU80hohUJV3aQrFRbEJq8L9kH5vOciL8zTeGWzBAfIpDIL
-         LyDzb6gZUr1Nwa4GI4cq5PzMzfBP/VSlXhwNIJCBp3D59Frn4qrv6tO0+R4RPp+C0Ldb
-         P9Ow==
+        d=linaro.org; s=google; t=1797603754; x=1798208554; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HafWrEPIzYNkxaZHfpzu5DmInvfVVTBQzd47yLi7+4s=;
+        b=Tyu4n0gvEvgDiWwwaVXvx6hOXhHWRaB2XZcok+g908vDKPdS+RjyEpjdgROH/4NpFe
+         w0sz57QXibIRfjYQrqlAu+G5czlIeYhQlWbc7hTPj2XS9ovPl9X+5RsB3tib+Dy/M13M
+         LbNdu3pxVzu2ypmNNiuYPO9osyGwaCMopHDGWFYCX0neRGOBRpKjOD0cjEatbLng7VyF
+         M0Fgl6haDb+6oCjtefi3QEsD73v3CPpsgVp/ngR1pHdihm68GZVdTIHwYZ7Z8nEvgRMt
+         iwv85uvdcAyO/bgmTdNH3Ny/IjfUqb2yHq6e/Ae5aO4kkWZm3aQL6sDA8lg7GsWN9xm9
+         c5GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797603731; x=1798208531;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+pMXGZBH/wG6QsmK2SR9aeYQ+XpITBN0oHSA6ePP6xQ=;
-        b=yaybwqreNZJyVEy0g3NqaZ0YLckop2nE9sgDMM114UJio595gMLf6UBKztaGaCyrMb
-         IMipgjizihtHwCbZyQqFjZ/kFdS0nTdu2snEeWuR6MJzc9tSRvf67dvtmU+vIhfbKuf8
-         jCKM+ehn2wZKiFeCv3980B/86x0jWLjcKpEx9FpnkUUMEQ/6RvKoYxiQzGyehCdvNNg/
-         Gk7KGAvmpWbspWw2E71UJh9fFXaqQf99IHJLUBaBAbAVvPcrCAJMpELaxDDq7gxzjOi+
-         AAp+dJTJpr50VJZ/87lj5eYumTaqb1L4KFDW6PXvxCv/rhJZwThXsCtOvdvepbZTEpDn
-         7REw==
-X-Forwarded-Encrypted: i=1; AL+hErGu3PEYz0bN2r2gdcRzNi8NXKn62QtfV4TiIo/sLjHxXsjkQSATfd+Cq/wucEkvS48xleuivoXQ7gXF/Xc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMSNIC6xdY1pZSZ9s0Crsj2ahDUe6SIkgpaRAdeE3u5UOrs8i+
-	d/dLtumOOI1E9EigaFeMDdAwTIzTcT7oIKgFaTnUJnZUc90UNXuimL2Zz5MNf4IITugtnH+EID1
-	SxA37PltTH9Dp9bNTEdhScR4KjjmkvL42BQ==
-X-Gm-Gg: AZFdTZflkezppE01sducwlA2RkmHcVIUl7fwHqxCPbV/ywyrcQEYC5l20Ni9908b2gs
-	4KtFGGWYEMetF5+lUp4VaBeiU6aCgqt/vihTqNjUry1eRMM1xUxUggwE+WMypOw+72MD6SpSgH+
-	CxLQ2IQ/zCloN4oTwWz0q4BogOtdiiVdEb+sR5Pne/DgaOrVKK7MOQ1pOARUZK1mr11YPWir23L
-	bLoiCY5Z5DCmEp12l6zs6zkiAAw9a/FrfpA2HSZ7HDxWYmDPWGUW5qa/QWR4WolRWCIxQ9xpOZb
-	3vAb56bFkQJpYRcdoAQ3jxm3JzebReUHxxRQ5dn7mRY3ATEm7o7t9+yOsntT5dJbSh6ZmKZfi4y
-	eeNM7jfG25sEkXFuaVsByTkjcW/psWdMDnhNK4Anp+EJ/y4Y2H9MsdXaAC+oGPONuVEMQy4dSxy
-	OLWnUQI3M1fb/plurvzPS/kIT0nkHecXaNyna3XSRX+cFrIM8BNg==
-X-Received: by 2002:a05:7023:c9db:20b0:1b6:f9b:bdf9 with SMTP id
- a92af1059eb24-1c0731d28bbmr20037c88.11.1797603730476; Fri, 18 Dec 2026
- 06:22:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797603754; x=1798208554;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HafWrEPIzYNkxaZHfpzu5DmInvfVVTBQzd47yLi7+4s=;
+        b=FBNhZTDx77PtSm7drRHIBI6InX0Mc/jgjt6uysTWI5c8dHhHVAScIyEdWsU72wfqb/
+         /PtdupPMMFpCB5EQLEZIm2Dk+IBNduZJm6U2PLWP0tQT4gOF+q4Ku2Z5LFd1z6aP6sh+
+         epjXZu3xOgEUweLAUat/1BurMeTK+wFsUVK/o3PItXGcBV5TPlwdbmeAU5cg1tLh/rqA
+         sZA4qsd0lCVz1U8RSkWzVjmyaRxjPmqQ3t2voO9YEJEh5T6OivdPjiTZ+uv6CzMvnYj0
+         sj+akdyd4bPq/Y+TjXfkbDbWpXz5LKgBzC9Mp/JZfVimO1AVOVv1xNqpGr7OZdlpX7I4
+         4mCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPG0Bu6Jehx485/efZXaJEkUAMeWVRr1/JwWDqnZAfQHPPI++pLg6w5NXcJOv5farkl4mkf95yZ/STCFI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLxpFVO23JgWAfRP4QdstsH0bA7ADTeCud6SVFWCGcCfLj8aj0
+	BnNNB7Nsp8OIp6Zwo7LZVRfbyZ1mL74PI3STDUGutY/28gKr7jnCM1UHDYm6UROip7g=
+X-Gm-Gg: AZFdTZcSlI1BboLjxWIuWNRmTKKVYm/aGkXD7C0EIZ1J2ByplmE72mnqWR45eRy2Kw7
+	hzcy+M/cTkumF4erx81jj7Fy+yN7ecaC8LuseMogBn8rYtqOulXwGcl7FD5dbcY65oskpIwN2qq
+	0sHpVW2ZtAj2pnWhedmIXfh/Fi+/tBzymPxd6KdlNfIh0xl2ZBxj6teI4dd6hZEW3ZyaDyJQOka
+	8KBtz3nNSBvgyilSU5QqQqXLBnPsZ7Z+1up/8l8wz1O3AzPyDMy8af4IJHEXLpcp78Gr9RQAIFP
+	Hp580MIFdlaWnSq/ZPxxQ4r3RKvgH8sn/dD/vALnhtE4fDtqmvk8myHp9AEBcj2F1faNaOq1xkw
+	HMDj6BG2Vw1+1wK0tt08l9IsYzRCmFpQ8w6zU0KNj4SpXAyzu+JEijN9LiTIWRlvh6th3OnWsFp
+	GpsFdAQcjKSRRqlMGKeAvXcFBORSIlgQq5UKSOynmLcVeZeXtEP0/iYWNWc2ZlXWKWcpzncLr4j
+	2S4si/GS1uP+I4HjTM6USqjHGmrAj3entt7NNWS5xoSkNP2/95k8u6a/fCPCJSMENxIZaPyXBlh
+	3pY5kIXMeyoCFLhxJlPfZip2qDDGyp1P3P3dT0CVUTUv///Mm+n1cCNY1xiGmHJq283ZwQo6c2c
+	1GYN67By7zQEE1S4rQ32rZjMqbD5/iA==
+X-Received: by 2002:a05:600c:1d08:b0:4bd:8327:c400 with SMTP id 5b1f17b1804b1-4bdadddfd54mr1141385e9.9.1797603753513;
+        Fri, 18 Dec 2026 06:22:33 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:ba2d:4c5d:62ea:38e1? ([2a01:e0a:106d:1080:ba2d:4c5d:62ea:38e1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm20244994f8f.33.2026.12.18.06.22.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:22:33 -0800 (PST)
+Message-ID: <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
+Date: Fri, 18 Dec 2026 15:22:32 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,88 +93,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
- <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk> <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
- <CAGudoHFf5ed7R=t7XR1-BLB0DUYkv5d4_Hj=DFRxTWz7S9nj7A@mail.gmail.com> <ab266018-f1ff-4a13-8dda-b52a214f2526@kernel.dk>
-In-Reply-To: <ab266018-f1ff-4a13-8dda-b52a214f2526@kernel.dk>
-From: Mateusz Guzik <mjguzik@gmail.com>
-Date: Fri, 18 Dec 2026 15:21:58 +0100
-X-Gm-Features: Aa3M54q4-XJorMw3JhlCNhZANNFk3zUz4QUtDtp5OS7uFZpya292q2CYhKEjlMM
-Message-ID: <CAGudoHFsQgyw=_o8pgm7PgW9d7Gx-5S05LYyWZVZmPNdOm5gNQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christian Brauner <brauner@kernel.org>, Bradley Morgan <bradley.morgan@linux.dev>, 
-	linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, oleg@redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 00/20] (no cover subject)
+To: ao.xu@amlogic.com, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 3:10=E2=80=AFPM Jens Axboe <axboe@kernel.dk> wrote:
->
-> On 12/18/26 6:59 AM, Mateusz Guzik wrote:
-> >>> Promising idea imho, I'll take a look at that.
-> >>
-> >> OK, so I did that, and ran some testing too. One interesting fallout i=
-s
-> >> that the mutex of the percpu allocator in mm_init() is the limiting
-> >> factor for a plain fork(). That's kind of sad, honestly. Taking a look
-> >> at that separately, not included in the below, just worked around it
-> >> with vfork()/exec
-> >>
-> >
-> > That's a known problem I ranted about at length. It has some
-> > experimental solutions, but the work has stalled.
-> >
-> > See https://lore.kernel.org/all/CAGudoHHeqvtK83ub1FPuc4JYk4XMxPM+Es=3DP=
-p3V0Zq-EKGBs5A@mail.gmail.com/
-> >
-> > You can probably add this to get rid of the bottleneck for the
-> > benchmark purposes.
->
-> Didn't care too much about it, just worked around it with vfork()
-> instead. Separate topic, and didn't want to nerd snipe myself on that
-> front.
->
-> >> Find the mix of patches here:
-> >>
-> >> https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=
-=3Dio_uring-waitid-ms
-> >>
-> >> A wait takes tasklist_lock for reading to look at its children. Each
-> >> fork, exit and reap takes it for writing. With many CPUs, a workload
-> >> that makes and reaps tasks spends most of its time on that one lock.
-> >>
-> >> This series has two parts. The first part removes tasklist_lock from
-> >> the wait path. The second part lets io_uring reap many children at a
-> >> time.
-> >>
-> >
-> > The seqcount idea did not work out?
->
-> It did, but it only helps to answer the "is there anything to report"
-> side of it, reaping still needs the lock. Did try it and tested it,
-> didn't gain anything on top for my testing. Hence I didn't include it in
-> the series.
->
-> If we want to reap without the tasklist_lock we'd need to exclude the
-> write sections that do a basic EXIT_ZOMBIE check followed by an
-> EXIT_DEAD store (eg reparent_leader(), __ptrace_detach(), the leader zap
-> in release_task(), de_thread()) to avoid a  double release_task().
-> That'd either be a cmpxcgh swap of all of those, or a lock. And the per
-> process lock was a much smaller change.
->
-> With that lock in place, the seqcount look on top of it benchmarkred the
-> same here. In a 128 cpu vm, vfork+waitpid at 128 procs runs at 289k/sec
-> on master, 379k with the series referenced above, and 378k with the
-> seqcount added. With the per-process lock, it's entirely uncontended and
-> hence there's nothing that the lockless path saves on top of that.
->
+Hi,
 
-Oh, ok. you went further than I thought. I was merely eye-ing getting
-rid of read locking in the scan thing and still needing the write lock
-for reaping.
+On 12/18/26 14:47, Ao Xu via B4 Relay wrote:
+> This series refactors the Amlogic Meson DRM driver to introduce a
+> block-based VPU pipeline framework.
+> 
+> The existing driver handles VPU hardware configuration across several
+> large source files, including meson_plane.c, meson_overlay.c,
+> meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
+> variations are spread across these files, making the driver increasingly
+> difficult to maintain and extend to newer SoCs.
+> 
+> The goal of this series is to separate hardware block implementations
+> from pipeline management and SoC-specific hardware descriptions,
+> while preserving the existing DRM atomic interfaces.
+> 
+> Design overview
+> 
+> The new framework introduces four main components:
+> 
+> 1. RDMA
+>     The RDMA implementation is refactored to provide a more generic and
+>     maintainable register update mechanism.
+> 
+>     RDMA provides the register update mechanism used by the VPU pipeline
+>     to synchronize hardware configuration changes with vblank.
+> 
+> 2. VPU blocks
+> 
+>     Each hardware block is represented by a common descriptor and
+>     operation interface.
+> 
+>     Individual blocks implement their own initialization, atomic
+>     checking, configuration, enable and disable operations.
+> 
+>     The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
+>     OSD blend, Video MIF, Video AFBC, Video scaler and VPP
+>     preblend/postblend.
+> 
+> 3. VPU pipeline
+> 
+>     A pipeline describes how hardware blocks are organized and
+>     coordinated for a display pipeline.
+> 
+>     The framework manages block initialization, pipeline state,
+>     atomic checking and hardware updates.
+> 
+>     Block configuration is performed according to the pipeline
+>     topology, keeping the hardware programming sequence independent
+>     of the DRM plane and CRTC implementations.
+> 
+> 4. SoC-specific descriptions
+> 
+>     Hardware capabilities, register offsets and pipeline topology
+>     are described through SoC-specific data structures.
+> 
+>     This separates SoC variations from common block implementations
+>     and provides a foundation for supporting additional Meson SoCs.
+> 
+> DRM integration
+> 
+> The final patches integrate the framework into the existing DRM driver.
+> 
+> Plane atomic operations populate the pipeline state with framebuffer,
+> source/destination geometry and blending information.
+> 
+> The CRTC manages the pipeline state through its atomic state lifecycle
+> and triggers pipeline atomic checking and hardware updates during
+> atomic commits.
+> 
+> The legacy plane and overlay hardware programming paths are replaced
+> by the corresponding VPU block implementations.
+> 
+> This refactoring aims to improve code organization, reduce
+> SoC-specific conditionals in common hardware paths and make future
+> hardware extensions easier to maintain.
+> 
+> Comments and suggestions are welcome.
 
-Not going to protest that. :)
+I need to more closer review, but due to the end of the year vacation,
+I won't be able to do a complete review until early January.
+
+But I have some initial comments:
+- I just merged an OSD2 plane feature on drm-misc-next, so always base your work on drm-misc-next
+- I don't see the current RDMA code removed, so I'm puzzled here
+- The "old" DT should still work, so in this case you may need to still
+workaround and add a irq-less version for currently shipped DTs.
+- You didn't indicate if you actually tested this implementation on GXBB, GXL, GXM, G12A, G12B and SM1 SoCs
+and you found some regressions, or lacking features.
+
+Neil
+
+> 
+> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+> ---
+> Ao Xu (20):
+>        dt-bindings: display: meson-vpu: allow RDMA interrupt
+>        drm/meson: Add RDMA channel management
+>        drm/meson: Add RDMA register buffer management
+>        drm/meson: Add RDMA channel hardware configuration
+>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+>        drm/meson: introduce VPU block definitions
+>        drm/meson: introduce VPU pipeline definitions
+>        drm/meson: add common VPU block definitions
+>        drm/meson: introduce VPU pipeline framework
+>        drm/meson: add OSD MIF block
+>        drm/meson: add OSD AFBC block
+>        drm/meson: add OSD scaler block
+>        drm/meson: add OSD blend block
+>        drm/meson: add video MIF block
+>        drm/meson: add video AFBC block
+>        drm/meson: add video scaler block
+>        drm/meson: add VPP blend blocks
+>        drm/meson: describe SoC-specific VPU pipelines
+>        drm/meson: integrate VPU pipeline with planes
+>        drm/meson: integrate VPU pipeline with CRTC
+> 
+>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+>   drivers/gpu/drm/meson/Makefile                     |  10 +-
+>   drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
+>   drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
+>   drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
+>   drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
+>   drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
+>   drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
+>   drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
+>   drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
+>   drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
+>   drivers/gpu/drm/meson/meson_block.h                | 135 ++++
+>   drivers/gpu/drm/meson/meson_crtc.c                 | 736 ++++----------------
+>   drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
+>   drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
+>   drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
+>   drivers/gpu/drm/meson/meson_overlay.c              | 738 ++-------------------
+>   drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
+>   drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
+>   drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
+>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++
+>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+>   drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
+>   drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
+>   26 files changed, 3906 insertions(+), 1915 deletions(-)
+> ---
+> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> change-id: 20261218-meson-vpu-pipeline-38ded32cc133
+> 
+> Best regards,
+> --
+> Ao Xu <ao.xu@amlogic.com>
+
