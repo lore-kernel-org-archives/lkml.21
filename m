@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588838;
-	b=3a5cj4lCoOL9W6utHWCIiIxS3Ekm67/ZBX5PJM1mjKbLcIPJ/0mRIDgWbvp5hIXc9msX
-	 bqfsvCrDynbn9UjlWwJuc8oJtsMYPdHDQuKCWUYRacp8Ps5dAJZ9KaDkR89CQagDplvff
-	 yLR50k6O6pFHO8WhM73vwHcJtFD1Fn036hWmOXeJfpg8P41iZTypjRp5cnr4JvjM2k1KQ
-	 +833KrfGsBC7UM+C3m6XwJnE4bN/PZC/0iefXLnLe3lP1l0D21s9QUZBkQJS5Gw3Hn08u
-	 in8JhUDDrNoaDZq4MWpVlVdx/mLRGZpe2JZTsHeLJhtCh+pAzMC44SliO91xC94eQxA==
+	t=1797588851;
+	b=GN7+Wg/RdpNU5JkUEbaq3fpSetRZ242o/mdraZD/TbDMAEg5nVzTYwI1PKH2HrrD8lKz
+	 ztN/m1kxREOhLWZLZKeZZl44/TYg+i5LnSj5MxUjvRBRyJHPp1FuYskdGmUtt+vWUUhAM
+	 zS4UmIJpgGnUai+nZ1ZGvfld912jiRDM3zFKOsZPF08GAmnCKhonGNW1lp/3BH9PsfeXg
+	 rkLKePmLC4oj5Ltw/v6yWGQGtNVAvLg1G8KYwX95e0yA0c+jZ9rfUBqjCTjoc1PhSBUFs
+	 0lFQXEp/X6T8O9uPwe4t/MwDW9WCkBTcHIVlA+s5O3Ltom04tbm4+PJtAlNDJBBmInQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588838;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=;
-	b=xqq+m3D2BXMyroj/c+RArU8c4M35E+F2zuEmZ+4lUawxDWUkxjeGVPMoMmhvuqUo37uG
-	 uQI5DMKZ1MW0JoQYJzdeU3pM2SAJinwd+7++C3BM9byup0T1CRqfPhVGm3/Jo9CHDVMVQ
-	 b28WccERH/RYP/1sqY6GnQxtZiu5BhjvSzbUJkGzTMZs3XxqVHHqMiOCMN9HqeskDKUQb
-	 kkd6mvSqbR66JejzsqTwRWQfyIunwLy3c1c1NryfCmXDtXL3MWdEMUVX4233kR+g/S3kF
-	 PydS28MRK9py82Ky6JVFDt+gB9etXTfyjBv6sbnKH7ZjIVh8GbdHG7FG0ng5l9CAGZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588851;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=zjzf4g3RClIJp3Fw20p6ZSSsScxZH14Malzc+2TUEZw=;
+	b=BynOrF9uEdWOphqxWftuN45eRLZb6cC/rEmxyxPzVY3sQLOsATVDfF69lhbI+/Z9l1ZR
+	 qRsf7x9Hp7/eKh4sbDNTtwm/clZk1ADhEl+ZGyX0+oXZW/jpXjjmBc6WMCF4TGxL5DdEF
+	 Y5ZFhY6O3C3VMjDqtugy8Iwh2eQUNw0GammhLVZ8J8lsy3pC4RPlJ89JpdhBV8HR+A9YD
+	 hhrJzkzPvUSvmb8mbe9t46OVjpU/cn9v6lf137DX6soxfu9E/QVkUtGosMLj9nmgq1abI
+	 cDLtWq5my23prIuLLZlWYa883W/nukXoaAMXhKlbPBbseLCCqqO5eVjD/vsQDPN/5Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="tcw/B2Ul";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="UK2/Tye6";
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB7C606A32E;
-	Fri, 18 Dec 2026 10:13:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB7C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDD4606A32D;
+	Fri, 18 Dec 2026 10:14:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDD4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tcw/B2Ul
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=; b=tcw/B2UlreBt7u2D24uXwqVX4o
-	VC8ZPERfaHZDJNVDJgaFJfQptQgurAP7uz2rS6nn2emmRB5sZR8SX7gZh6QCQPEEE+D0Yy9weCLBF
-	FytIrO9ZT/wcrfkmFnX9vsttThRW5iAttiPi9Yzd6s+/iQzb7C5Gr1H6LS3AV6WK3iTM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeUy4-005rtw-Sn; Fri, 18 Dec 2026 11:13:40 +0100
-Date: Fri, 18 Dec 2026 11:13:40 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Po-Yu Chuang <ratbert@faraday-tech.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	Georg Hackel <georg.hackel@9elements.com>
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-Message-ID: <3aa94eb9-14c9-426b-93dd-518b8c2dae88@lunn.ch>
-References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
- <20261217-umac-v4-5-5b09ed224277@9elements.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=UK2/Tye6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=zjzf4g3RClIJp3Fw20p6ZSSsScxZH14Malzc+2TUEZw=; b=UK2/Tye62ZsnB5eSkCvBeV08MF
+	kaJ1Bv+8i/vQOnbZaq8ekWqHJo3Xf56LR9Zs8jpu7nErVRmnz+jtNXAzwq3Sgofi4uxLnN8c2V92N
+	WZ/ve8wdn9CKobTOCfroFwquwhVk3L2qEca9vp0qfjjCkc1qqPM0Fhx5qakQY9Ozf+b+DHncP6ZVc
+	jWYKYSiBnzSC3XKHWWAlEOi7llzn+UoSgYCftuoTZQEOsCQdq2q6V2l3OrJmExgIBsIrzkM4QjHz9
+	WZ0vS2RIcDvefA8YEEqZYXN9w7+MZbtqdpHqQc7R2cD+ykNIvFKUjbhLEhu4amNbbariuGSmAcjq9
+	JtnPbh0g==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeUyR-00000008QTK-0j0y;
+	Fri, 18 Dec 2026 10:14:03 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 69A9230301A; Fri, 18 Dec 2026 11:14:01 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:14:01 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: John Stultz <jstultz@google.com>
+Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>,
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] sched: Let switching_to() decide whether to keep a
+ retained proxy donor
+Message-ID: <20261218101401.GC1480904@noisy.programming.kicks-ass.net>
+References: <20261217165341.2976299-1-arighi@nvidia.com>
+ <20261217165341.2976299-2-arighi@nvidia.com>
+ <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,25 +79,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-umac-v4-5-5b09ed224277@9elements.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANDhNCoscWBZeqS__jkJMysq6RLoPT7FLCd0V_vFFemY+SNPgA@mail.gmail.com>
 
-> +	umac->phylink = phylink_create(&umac->phylink_config,
-> +				       of_fwnode_handle(np), umac->phy_mode,
-> +				       &umac_phylink_ops);
-> +
-> +	if (IS_ERR(umac->phylink)) {
-> +		err = PTR_ERR(umac->phylink);
-> +		umac->phylink = NULL;
-> +		umac_cleanup_phys(umac);
-> +		return err;
-> +	}
-> +
-> +	if (umac->use_ncsi) {
-> +		err = phylink_set_fixed_link(umac->phylink, &state);
+On Thu, Dec 17, 2026 at 01:56:30PM -0800, John Stultz wrote:
+> On Thu, Dec 17, 2026 at 8:54 AM Andrea Righi <arighi@nvidia.com> wrote:
+> >
+> > Proxy execution retains mutex-blocked donors on the runqueue. A BPF
+> > scheduler with SCX_OPS_ENQ_BLOCKED admits donors that block while it
+> > owns them, but sched_ext is not currently designed to pass it donors
+> > retained elsewhere, regardless of SCX_OPS_ENQ_BLOCKED. To enforce this,
+> > explicit hooks in __sched_setscheduler() and in the root enable path
+> > block a retained donor before sched_change_begin() records its queued
+> > state.
+> >
+> > These hooks don't cover every way into sched_ext. For example,
+> > rt_mutex_setprio() has no such hook: an EXT task that is PI-boosted into
+> > RT/DL and blocks on a second mutex while boosted is retained by RT/DL
+> > and handed back to sched_ext as a queued blocked donor on deboost. The
+> > __sched_setscheduler() hook also only triggers when the requested policy
+> > is SCHED_EXT. When the BPF scheduler takes over all tasks (no
+> > SCX_OPS_SWITCH_PARTIAL), switching an RT/DL task to SCHED_NORMAL, e.g.,
+> > via sched_setscheduler(2) or sysrq-n, also moves it into EXT without
+> > blocking the donor. In both cases, a BPF scheduler without
+> > SCX_OPS_ENQ_BLOCKED receives a queued blocked donor it never admitted:
+> > the donor is enqueued without SCX_ENQ_BLOCKED and, once picked, proxy
+> > execution runs the mutex owner on its behalf, even though the BPF
+> > scheduler opted out of it.
+> >
+> > Rather than adding more hooks, let the incoming class decide: make
+> > switching_to() return whether the class accepts a retained proxy donor.
+> > When it doesn't, sched_change_end() blocks the task instead of
+> > enqueueing it; sched_change_begin() already dequeued the task from its
+> > old class, so finish the block without dequeueing it again: hand the
+> > donor role back to rq->curr if needed, account the sleep and clear
+> > p->on_rq. The callers hold p->pi_lock, so the task cannot be woken and
+> > migrated underneath.
+> >
+> > On the sched_ext side, switching_to_scx() refuses retained donors unless
+> > the BPF scheduler admits them, which covers every class transition into
+> > sched_ext, so the explicit hooks can go. The root enable path also drops
+> > DEQUEUE_NOCLOCK, since the hook was the one updating the rq clock.
+> >
+> > A BPF scheduler with SCX_OPS_ENQ_BLOCKED now inherits retained donors on
+> > class entry instead of having them blocked. A queued donor is passed to
+> > ops.enqueue() with SCX_ENQ_BLOCKED as soon as the scheduler isn't
+> > bypassing. The current donor, like any running task entering sched_ext,
+> > keeps running without going through ops.enqueue(), and gets
+> > SCX_ENQ_BLOCKED the next time it does.
+> >
+> > Update the enq_blocked selftest, which checked the donor state after
+> > root enable, accordingly.
+> >
+> > Fixes: be8be8acb268 ("sched_ext: Block proxy donors before taking control")
+> > Reported-by: Tao Cui <cuitao@kylinos.cn>
+> > Closes: https://lore.kernel.org/r/20261112144935.583937-3-cui.tao@linux.dev
+> > Reported-by: Peng Huang <penghuang@google.com>
+> > Closes: https://lore.kernel.org/r/20261122042605.2996910-1-penghuang@google.com
+> > Suggested-by: Peter Zijlstra <peterz@infradead.org>
+> > Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> 
+> I have also been getting automated AI review reports on this, similar
+> to what Tao and Peng raised, so I'm glad to see this getting sorted!
 
-With a fixed-link node in DT, you don't need this. phylink_create()
-will parse it.
+Yeah, if only those AI things could actually search LKML and find
+duplicates and discussions on the issues they find... :-(
 
-     Andrew
+
