@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628317;
-	b=ATBtxN/I2HX1kropeIJm7BHcLF9MlEP96BIqdBTMrPwM6xfeEbpUg0PpcuKJIFpZqk00
-	 aroxEuQD0aazl/QRwBKiLJJrBeS0k1Iun4XBxjj+DCOBY4xU4z7ix9ynvcdRu9lHPOy3q
-	 fO8GHolbD5Dp8atpYbpluap7tpqcKiSXGssLth7iKJ46x+uqhEY5OzQaDVCglxOAUtG72
-	 y7zPl+969TUcBEV5cX9M+IuRnAVogQIrYmOuTx7rpzvaw5A8/XWDlbRtvbk0/d+vdUVO/
-	 PHt1zHB5u3u5EwGQSr/iEnZunGANV3vYGgMiWgZvzxtxGkPjAelV1+lFpRx4oC9BaBw==
+	t=1797628318;
+	b=kR7etophqIwEEP6mJnQn0Xc5W1kZ3/t+o4usyijKHMtlk1Go70mIHbR+CQq3mRBD33Q5
+	 O/80efgPVdUsc+ezNsk0h0jCjTYTf2psdDl9gr9bvI+pdukNbjsvyX3lwxTKCkHW0uJPR
+	 wFSKISj2D5GAOSoeAWi6oQtMf6W3kIKWJ6bVmf/5cqcEgIqPAXVBT5MBcat13JFE2iKWD
+	 +LegLw6cyCz4AGnrlUAYxUSAe52JHhyTuCNNGhdNqod2ILul3rbhYz5VfPGzc60XLIB0i
+	 POkcn6CEg2LjLaqV+KDOz+Tyquxmrgt83jMw8nEkFlytACZ/bnH1JKCgUh5JTlpYkVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628318;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bjFSpajYiUHtdMgkvt371BL7L/Iy8/fJU/f1FVuznyE=;
-	b=4DFKxDIxPFejFK0ECJKqJ/eXEAq8AJZ1JuDp6fJmLB2B+cV+lHO8Xb8TQ5uiocaZOVjW
-	 wMA8hCosyYL/5dMwXI1bZOLVxK4RoOZHTjAcDo/CoKZDJUgeXDEVnUzp/5z3mFe0TDVTX
-	 JQ65BgWa1TOKeCAG4NZgdZcD077OY7OOnT9YkjCfK4cMU+3PMF7o9IPNSznMCW0OW8ZtM
-	 6GY6R+WLPnlcDZ+R/cuQTPAUmBerw4yl25iQOhqrRX6WiLjHJwX/nE4FeoANF8IQDvTqK
-	 GXwdCTAcVde6+vYDyopUwZ1RfGSpVHYFf02d1BCiD2v/mFBp1UlIz/B4D/fsddi88tw==
+	bh=RpPyCXRRMTEmP//ageSKzuJWudcJ6ghxpQ6GI5MJ2cw=;
+	b=ZqmLJJL/oKAe9+vPJNv79iO40UFeOnDQ67EWsplaGguvzw+5zYLJszV/V7qWtnGStXKl
+	 CR+ioF3CYjnSoH5KcBFJE6E3ycVBx0eolsqgvgRWyFNgFPLiPg0LtEJyKst6LWgEc1U9D
+	 /2qsCY9r6V8d0cotVXEX1WI77z95MKZnR1cR8wuLBQC98o8SXdL10TwX2KW4uWYiaTgjK
+	 eiOL2pPAd2bkVojN5HDxV3VY3GL7zLSOTsRdP9vNbnMtxbrFIRtiITx0XECnZBPbEQAIc
+	 zUbHSjgRIY9BX9DygsIEHbhB23hXbekw3v8+dWYVg7txx3dbK7Tql/Hry1hTTt3SmQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pGIOtlws;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gbxcP315;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADEA606A6BB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADA5606A6B9
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADEA606A6BB
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADA5606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=pGIOtlws
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gbxcP315
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797628314;
-	bh=bjFSpajYiUHtdMgkvt371BL7L/Iy8/fJU/f1FVuznyE=;
+	bh=RpPyCXRRMTEmP//ageSKzuJWudcJ6ghxpQ6GI5MJ2cw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pGIOtlwsFjumxumM2at5Mt7NoZCzZiih5qg2CYzSQWACKikQVa9/d5b4PUnexM480
-	 4/Ok0EidL+J8yLGz13Wh/ETuiiYCY2KU06Cy037YQr9+1tu57SOnVHZDsht4iWzI44
-	 sF1Qh2Zt5HZJIbEPonBw9WEwotDzk2zW1dj7dPUcv201qnpS5djRaE7hNDQBVGnjEa
-	 R7ECSVod7vXUURwMS6YCaBWTemuMk7Htqw+Fhv271YXLiNe11h1qNvXQKp3wb4ittE
-	 D75D0P3UC2KGZPm3SuiAUtksuEVHH96TSmQc9hao8sgIF3rme/H4qnmAVbMDm5N5Jb
-	 F8DvbYWDobBfw==
+	b=gbxcP315aBVNniRXNU29f7ruATgUyb0BYhIAYUhK442nSuNMkVbwtegZ6ktIt43zw
+	 F4emxmya87PeIwSvuSsqoUFRn50dCy25Lp8tz4xYfktr4nUkxf/icBCDSkEJd3sBzT
+	 eIHmLMtkJtYLwZqySu0wNnjBke1beIZ9Rtldn7NGZBJSxO0Nen9pC+J4M7Rahgao+l
+	 2ENcJPBCp76pGsqWOl1tDxX0q0ZdTAysVXUrrRueq7bd8bch6D049h95qtDWLC3sPZ
+	 ZgIAdSETsxhecm9WEewVkGOYYpSY8Ioc80czGrAdTXU7Qu9n6UJNgXnInxzzHGrxhk
+	 CJ75pScVMbtFw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMG0WNSzj7S;
-	Fri, 18 Dec 2026 16:11:54 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrgMF6rsLzhvM;
+	Fri, 18 Dec 2026 16:11:53 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 09/14] sched/deadline: Boost an owner that cannot run on its own reservation
-Date: Fri, 18 Dec 2026 16:11:46 -0500
-Message-ID: <83cbc326b917346bdd6b3edce08a965cff00093c.1797623146.git.mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH 08/14] sched/deadline: Fit the period of a boosted task to new parameters
+Date: Fri, 18 Dec 2026 16:11:45 -0500
+Message-ID: <a6907bd2203dda3fab305c1d30195df464677a66.1797623146.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797623146.git.mathieu.desnoyers@efficios.com>
@@ -68,847 +68,655 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rt_mutex_setprio() lets a deadline waiter boost the owner of the lock
-only if the waiter's deadline is earlier than the owner's. Commit
-2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
-added this test with the boost. The boost is there to "ensure a pi-lock
-owner with waiters is never throttled down". The test assumes that the
-owner runs on its current deadline. Two owners do not:
-- An owner that ran out of runtime is throttled until its next period.
-  Its deadline is often earlier than the waiter's.
-- A constrained owner past its deadline and before its next period is
-  in its constrained gap. Its deadline has passed. Its next enqueue
-  throttles it, since commit df8eac8cafce ("sched/deadline: Throttle a
-  constrained deadline task activated after the deadline").
+"sched/deadline: Keep the debt of a task across a change of
+parameters", in the deadline series, fits the period in progress to
+new parameters at sched_setattr(). The task keeps the debt it ran up
+under the old ones. That patch leaves a boosted task alone, since the
+task runs on the reservation of its donor. It records the old
+parameters in dl_kept_*. The first enqueue after the deboost fits the
+period with them.
 
-The waiter does not boost these owners. It waits for the owner's next
-period, and can miss its own deadline. This holds for a deadline task
-that waits on a PI futex, or on an rt_mutex in the kernel.
+But a boosted task runs in its own period until the first refill from
+its donor. That refill holds the boost: it keeps the task's own period
+aside until the deboost. "sched/deadline: Restore the owner's period
+at a deboost in the class", earlier in this series, added this. Either
+way, the fit waits for the first enqueue after the deboost. This has
+two outcomes:
+- A task that leaves the class at its deboost is not enqueued in it.
+  Its 0-lag time then comes from the old period, and its bandwidth can
+  leave total_bw before its debt is repaid. Admission control can then
+  admit too much. Other deadline tasks can then miss their deadlines.
+- A task that stays in the class is fitted too late.
+  rt_mutex_setprio() has already compared it with its top waiter, by
+  the deadline of the old parameters. A fit that moves that deadline
+  past the waiter's does not boost the task again. The task is
+  throttled, and its waiter waits for its next period. The waiter can
+  then miss its own deadline.
 
-Fix the test in a new dl_waiter_boosts(). It always boosts an owner that
-cannot run on its own reservation. The new dl_cannot_run_own() tells if
-the owner is throttled, in its constrained gap, or out of runtime with
-its deadline still ahead. An owner deboosted while asleep with its own
-runtime used up is in that last state. In M-BWI [1], an owner runs in
-the reservation of a waiter when its own cannot run. Another owner past
-its deadline is compared at now + dl_deadline, the deadline its next
-enqueue gives it.
+A boosted task can also wait on a second rt_mutex. In the deadline
+series, dl_check_blocked_params() checks such a waiter at the change,
+but not while it is boosted. The check then waits for its next enqueue.
+Before that, the chain walk copies the task's deadline into its waiter
+node. The node is then sorted by a deadline that the check would have
+moved later. The task would then get that rt_mutex before a waiter with
+an earlier deadline.
 
-Such a boost is held from its start, until the owner's own next period.
-The new dl_boost_start() saves the owner's period, as a boost held at
-its first refill does. The new dl_boost_donor_period() then runs the
-owner on a period of the donor's parameters, starting now. A refill
-from the owner's own deadline would often end after the waiter's.
+Fix this by fitting the period of a boosted task with the same rules:
+- A held boost keeps the task's own period in own_*. Fit that copy at
+  the change. dl_end_held_boost() puts it back at the deboost.
+- Before the first refill, dl_kept_* records the old parameters, as in
+  the deadline series. If the refill comes first,
+  dl_hold_refilled_boost() fits the period with them. If the deboost
+  comes first, dl_deboost() fits it, or the new dl_drop_boost_out() for
+  a task that leaves the class. Every deboost now clears dl_kept_*. So
+  the fit at the first enqueue after the deboost can no longer run.
+  Remove it, with dl_refit_period().
+- Until the fit, the new dl_zerolag_period() counts the 0-lag time from
+  a fitted copy of the period. A task that blocks or leaves the class
+  during the boost then releases its bandwidth at the right time.
+- dl_deboost() now checks the runtime left itself, at the deboost. The
+  next enqueue is too late for a task blocked on another rt_mutex.
+  dl_proxy_block() now clears dl_new_params after its own check, so
+  that the deboost does not check the same parameters again.
+- rt_mutex_setprio() deboosts a task whose parameters changed during
+  the boost. Then it compares the task with its top waiter, with the
+  fitted deadline. A walk whose donor did not change still returns
+  early, before this: dl_donor_unchanged() does not test dl_new_params.
 
-Nothing charges the donor for this time. A waiter that times out again
-and again would give the owner one donor runtime per boost. So the
-deboost keeps the donor period, and the next held boost goes on with
-it, until that period ends.
+New parameters of a boosted task still take effect only at the refill
+that holds the boost, or at the deboost. Until then, a lower bandwidth
+is not enforced, as on v7.4-rc2.
 
-The next boost can have a donor with other parameters. Then the saved
-period cannot be used as it is. Each refill moved its start by the
-period of the old donor, so the start can be in the future. A deadline
-taken from it could come far after the waiter's. So
-dl_boost_donor_period() fits the saved period to the current donor,
-with the rules that sched_setattr() uses for a change of parameters.
-This patch moves these rules from dl_setattr_place() to a new
-dl_place_period(), which takes the new parameters as arguments. The
-owner keeps the debt that it has under the bandwidth of the old donor.
+These cases of deadline_bw_test, added later in this series, fail
+without this patch:
+- deboost_out_new_params: the main thread changes the owner's
+  parameters before any refill. The owner then leaves the class at its
+  deboost. Its bandwidth must stay in total_bw until its debt is repaid
+  under the new parameters.
+- deboost_new_params_reboost: the owner changes its parameters while
+  boosted, and runs past its share. At the deboost, its fitted deadline
+  is later than that of another waiter, which must boost it again.
 
-During a held boost, the owner can also get a donor with other
-parameters, in two ways:
-- The top waiter changes.
-- sched_setattr() changes the parameters of the donor.
-rt_mutex_setprio() then fits the donor period to the new parameters at
-once, with the new dl_boost_check_donor(). Otherwise the owner would
-keep the deadline and the runtime of a period of the old parameters.
-With a long period of the old donor, the owner could then run long
-after the deadline of its donor. __setscheduler_dl_pi() does the same,
-when sched_setattr() gives a boosted owner a policy other than
-SCHED_DEADLINE.
-
-rt_mutex_setprio() returns early when the priority and the donor of the
-task do not change. dl_donor_unchanged() tells it. It must make the
-same choice of donor as the boost code: see "sched/deadline: Do not
-refill a boosted owner whose donor did not change", in the deadline
-series. So it now uses dl_waiter_boosts() too. With the old test, it
-would return early for an owner that dl_waiter_boosts() boosts. It also
-goes on for a held boost whose donor changed its parameters. The donor
-is the same task then, but dl_boost_check_donor() must fit the donor
-period. For a running owner, rt_mutex_setprio() updates the runtime
-before this test. So dl_waiter_boosts() sees the runtime that the owner
-has used.
-
-dl_donor_unchanged() does not cover one case. rt_mutex_setprio()
-first deboosts a boosted task whose parameters changed. A walk with an
-unchanged donor still returns early for that task. All test cases pass
-with this gap. None of them was written for it.
-Testing dl_new_params there could make every walk deboost and boost
-again, since a task asleep or in its constrained gap keeps the flag.
-
-The patch also handles these cases:
-- At the deboost, an owner throttled while asleep is throttled again
-  until its own next period, with its timer moved there.
-- A yield gave up the rest of the owner's own period: dl_boost_start()
-  saves no runtime for it, and the donor period ignores the yield.
-- "sched/deadline: Fit the period of a boosted task to new
-  parameters", earlier in this series, made dl_setattr_period() fit the
-  saved period of any held boost to new parameters. If the fitted
-  period has runtime, dl_end_held_boost() now also lifts a throttle
-  from before the boost.
-- replenish_dl_entity() no longer warns that it "lagged too much" when
-  it refills a boosted entity past its deadline.
-- During a chain walk, the donor of the top waiter can be the owner
-  itself: the owner then waits, through the top waiter, on a lock that
-  it owns. dl_set_donor() now reports it, and rt_mutex_setprio() ends
-  the boost instead of leaving it held. A Spin model of the chain walk
-  found this.
-
-A held boost thus gives each owner at most one donor runtime per donor
-period. This limit is per owner: a waiter that boosts N owners in turn
-gives them N donor runtimes per donor period. The limit also needs a
-donor with an implicit deadline. With a constrained donor, a wakeup
-after the deadline of the donor period still starts a new one, as on
-v7.4-rc2. An owner with no parameters of its own still has no limit, as
-before this patch.
-
-The Sashiko AI review of an earlier version of this patch, in the
-deadline series, found the gap case. It also found that a saved donor
-period must be fitted to a new donor. "selftests/sched: Test more
-deadline boosts in deadline_bw_test", later in this series, lists the
-cases that fail without this patch.
-
-[1] D. Faggioli, G. Lipari, T. Cucinotta, "Analysis and Implementation
-    of the Multiprocessor BandWidth Inheritance Protocol", Real-Time
-    Systems, 2012, section 5.1
-
-Fixes: 2d3d891d3344 ("sched/deadline: Add SCHED_DEADLINE inheritance logic")
-Fixes: df8eac8cafce ("sched/deadline: Throttle a constrained deadline task activated after the deadline")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: stable@vger.kernel.org
 ---
- include/linux/sched.h   |  22 ++-
- kernel/sched/core.c     |  55 +++++--
- kernel/sched/deadline.c | 342 +++++++++++++++++++++++++++++++++++-----
- kernel/sched/sched.h    |  35 ++--
- kernel/sched/syscalls.c |   5 +-
- 5 files changed, 388 insertions(+), 71 deletions(-)
+ include/linux/sched.h   |  10 +-
+ kernel/sched/core.c     |  11 +-
+ kernel/sched/deadline.c | 319 +++++++++++++++++++++++++++-------------
+ kernel/sched/sched.h    |   2 +
+ kernel/sched/syscalls.c |   2 +-
+ 5 files changed, 236 insertions(+), 108 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 4c25239cf069..51520d723ebb 100644
+index f4d1a7b0eae2..4c25239cf069 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -671,6 +671,12 @@ struct sched_dl_entity {
- 	u64				own_deadline;
- 	s64				own_runtime;
- 	u64				own_period_start;
-+	/* The donor period of a held boost: see dl_boost_granted */
-+	u64				boost_dl_runtime;
-+	u64				boost_dl_deadline;
-+	u64				boost_dl_period;
-+	s64				boost_runtime;
-+	u64				boost_period_start;
- 	unsigned int			flags;		/* Specifying the scheduler behaviour	*/
+@@ -772,10 +772,12 @@ struct sched_dl_entity {
  
  	/*
-@@ -700,9 +706,12 @@ struct sched_dl_entity {
- 	 * reservation. The end of the boost clears the flag.
- 	 *
- 	 * @dl_boost_held tells that own_deadline, own_runtime and
--	 * own_period_start hold the task's own period. The first refill of a
--	 * boost saves them, for a task with parameters of its own. The deboost
--	 * puts them back.
-+	 * own_period_start hold the task's own period. dl_boost_start() saves
-+	 * them for a task that cannot run on its own reservation: see
-+	 * dl_cannot_run_own(). While a waiter waits, that boost lasts at least
-+	 * until the task's own next period. The first refill of any other
-+	 * boost saves them too, for a task with parameters of its own. The
-+	 * deboost puts them back.
- 	 *
- 	 * @dl_server tells if this is a server entity.
- 	 *
-@@ -738,6 +747,12 @@ struct sched_dl_entity {
- 	 * the task back into the class. It stays set while the task is
- 	 * boosted, or when the task had no period in progress: see
- 	 * dl_setattr_period().
-+	 *
-+	 * @dl_boost_granted tells if boost_runtime and boost_period_start
-+	 * hold the donor period that the last held boost ran on.
-+	 * boost_dl_runtime, boost_dl_deadline and boost_dl_period hold the
-+	 * parameters that the donor period was last placed or fitted with.
-+	 * dl_boost_donor_period() fits that period to the current donor.
+ 	 * A boosted task keeps its period when sched_setattr() changes its
+-	 * parameters. @dl_kept_runtime, @dl_kept_deadline and @dl_kept_period
+-	 * are then the parameters which that period has. The first enqueue
+-	 * after the deboost fits the period to the new parameters: see
+-	 * dl_refit_period(). @dl_kept_period is 0 when there is nothing to
++	 * parameters before the first refill from its donor.
++	 * @dl_kept_runtime, @dl_kept_deadline and @dl_kept_period are then
++	 * the parameters which that period has. The first refill, which
++	 * holds the boost, or the deboost fits the period to the new
++	 * parameters: see dl_hold_refilled_boost(), dl_deboost() and
++	 * dl_drop_boost_out(). @dl_kept_period is 0 when there is nothing to
+ 	 * fit.
  	 */
- 	unsigned int			dl_throttled      : 1;
- 	unsigned int			dl_yielded        : 1;
-@@ -754,6 +769,7 @@ struct sched_dl_entity {
- 	unsigned int			dl_bw_attached    : 1;
- 	unsigned int			dl_bw_oncpu       : 1;
- 	unsigned int			dl_new_params     : 1;
-+	unsigned int			dl_boost_granted  : 1;
- 
- 	/*
- 	 * Bandwidth enforcement timer. Each -deadline task has its
+ 	u64				dl_kept_runtime;
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 13a530469e23..ec091c727b34 100644
+index 8183dba872ee..13a530469e23 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7993,15 +7993,18 @@ void rt_mutex_futex_post_schedule(void)
- /*
-  * Would rt_mutex_setprio() leave the donor of the deadline task @p as it
-  * is? It picks the donor of @pi_task when @p has no deadline parameters
-- * of its own, or when @pi_task has the earlier deadline, and @p itself
-- * otherwise.
-+ * of its own, or when dl_waiter_boosts() tells that @pi_task boosts @p,
-+ * and @p itself otherwise. A held boost whose donor changed its
-+ * parameters must go on too: rt_mutex_setprio() then fits the donor
-+ * period with dl_boost_check_donor().
-  */
- static bool dl_donor_unchanged(struct task_struct *p, struct task_struct *pi_task)
- {
- 	if (!dl_prio(p->normal_prio) ||
- 	    (pi_task && dl_prio(pi_task->prio) &&
--	     dl_entity_preempt(&pi_task->dl, &p->dl)))
--		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se);
-+	     dl_waiter_boosts(p, pi_task)))
-+		return p->dl.pi_se == READ_ONCE(pi_task->dl.pi_se) &&
-+		       !(p->dl.dl_boost_held && dl_boost_donor_changed(&p->dl));
- 
- 	return p->dl.pi_se == &p->dl;
- }
-@@ -8023,7 +8026,7 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 	int prio, oldprio, queue_flag =
- 		DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK;
- 	const struct sched_class *prev_class, *next_class;
--	struct task_struct *old_donor = NULL;
-+	struct task_struct *old_donor = NULL, *old_donor2 = NULL;
- 	struct rq_flags rf;
- 	struct rq *rq;
- 
-@@ -8101,9 +8104,9 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 		 * 1. -rt task is running and holds mutex A
- 		 *      --> -dl task blocks on mutex A
- 		 *
--		 * 2. -dl task is running and holds mutex A
--		 *      --> -dl task blocks on mutex A and could preempt the
--		 *          running task
-+		 * 2. -dl task holds mutex A
-+		 *      --> -dl task blocks on mutex A, and dl_waiter_boosts()
-+		 *          returns true for it
+@@ -8106,8 +8106,15 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
+ 		 *          running task
  		 */
  		if (dl_prio(prio)) {
- 			/*
-@@ -8115,13 +8118,31 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
++			/*
++			 * A boosted task whose parameters changed gets back its
++			 * own period, fitted to them, only at the deboost.
++			 * Deboost it first, so that the top waiter is compared
++			 * with that deadline.
++			 */
  			if (!dl_prio(p->normal_prio) ||
  			    (pi_task && dl_prio(pi_task->prio) &&
- 			     !(p->dl.dl_new_params && p->dl.pi_se != &p->dl) &&
--			     dl_entity_preempt(&pi_task->dl, &p->dl))) {
-+			     dl_waiter_boosts(p, pi_task))) {
++			     !(p->dl.dl_new_params && p->dl.pi_se != &p->dl) &&
+ 			     dl_entity_preempt(&pi_task->dl, &p->dl))) {
  				struct sched_dl_entity *old_pi_se = p->dl.pi_se;
  
--				old_donor = dl_set_donor(&p->dl, pi_task);
--				scope->flags |= ENQUEUE_REPLENISH;
--				if (!scope->queued && p->dl.pi_se != old_pi_se)
--					dl_boost_blocked(p);
-+				if (!dl_set_donor(&p->dl, pi_task, &old_donor)) {
-+					/*
-+					 * The donor of the top waiter is
-+					 * @p: @p waits on a lock that it
-+					 * owns. End the boost of a deadline
-+					 * task, as a deboost does. Another
-+					 * task keeps its donor: a deboost
-+					 * would leave it in the class with
-+					 * no parameters.
-+					 */
-+					if (dl_prio(p->normal_prio) && old_pi_se != &p->dl)
-+						old_donor = dl_deboost(&p->dl);
-+				} else {
-+					if (dl_prio(p->normal_prio) &&
-+					    old_pi_se == &p->dl && p->dl.pi_se != &p->dl)
-+						dl_boost_start(&p->dl);
-+					else if (p->dl.dl_boost_held)
-+						dl_boost_check_donor(&p->dl);
-+					scope->flags |= ENQUEUE_REPLENISH;
-+					if (!scope->queued && p->dl.pi_se != old_pi_se)
-+						dl_boost_blocked(p);
-+				}
- 			} else {
- 				old_donor = dl_deboost(&p->dl);
- 				/*
-@@ -8130,8 +8151,10 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 				 * task again then.
- 				 */
- 				if (pi_task && dl_prio(pi_task->prio) &&
--				    dl_entity_preempt(&pi_task->dl, &p->dl)) {
--					dl_set_donor(&p->dl, pi_task);
-+				    dl_waiter_boosts(p, pi_task) &&
-+				    dl_set_donor(&p->dl, pi_task, &old_donor2)) {
-+					if (p->dl.pi_se != &p->dl)
-+						dl_boost_start(&p->dl);
- 					scope->flags |= ENQUEUE_REPLENISH;
- 				}
+@@ -8130,12 +8137,12 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
  			}
-@@ -8157,6 +8180,8 @@ void rt_mutex_setprio(struct task_struct *p, struct task_struct *pi_task)
- 	__task_rq_unlock(rq, p, &rf);
- 	if (old_donor)
- 		put_task_struct(old_donor);
-+	if (old_donor2)
-+		put_task_struct(old_donor2);
- }
- #endif /* CONFIG_RT_MUTEXES */
- 
+ 		} else if (rt_prio(prio)) {
+ 			if (dl_prio(oldprio))
+-				old_donor = dl_drop_boost(&p->dl);
++				old_donor = dl_drop_boost_out(&p->dl);
+ 			if (oldprio < prio)
+ 				scope->flags |= ENQUEUE_HEAD;
+ 		} else {
+ 			if (dl_prio(oldprio))
+-				old_donor = dl_drop_boost(&p->dl);
++				old_donor = dl_drop_boost_out(&p->dl);
+ 			if (rt_prio(oldprio))
+ 				p->rt.timeout = 0;
+ 		}
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 64cbe454809a..3a3d17e4886b 100644
+index a88cf767b0eb..64cbe454809a 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -97,10 +97,10 @@ static inline void dl_start_own_period(struct sched_dl_entity *dl_se)
+@@ -155,13 +155,13 @@ static inline bool is_dl_boosted(struct sched_dl_entity *dl_se)
+ static void dl_hold_refilled_boost(struct sched_dl_entity *dl_se);
  
  /*
-  * Put back the deadline, runtime and period start saved when the boost
-- * was held, by dl_hold_refilled_boost(). If the task's own next period
-- * has started since, start a period of its own instead. Return true if
-- * the boost was held. The caller holds the rq lock and has updated the
-- * rq clock.
-+ * was held, by dl_boost_start() or dl_hold_refilled_boost(). If the
-+ * task's own next period has started since, start a period of its own
-+ * instead. Return true if the boost was held. The caller holds the rq
-+ * lock and has updated the rq clock.
-  *
-  * A task @asleep on anything but an rt_mutex gets that period at its
-  * wakeup instead: a period started now would run while it sleeps.
-@@ -112,30 +112,60 @@ static inline bool dl_end_held_boost(struct sched_dl_entity *dl_se,
- 
- 	if (!dl_se->dl_boost_held)
- 		return false;
-+	/*
-+	 * Keep what is left of the donor period, for the next held boost to
-+	 * go on with: see dl_boost_donor_period().
-+	 */
-+	dl_se->boost_runtime = dl_se->runtime;
-+	dl_se->boost_period_start = dl_se->period_start;
-+	dl_se->dl_boost_granted = 1;
- 	if (dl_time_before(now, dl_se->own_period_start + dl_se->dl_period)) {
- 		dl_se->deadline = dl_se->own_deadline;
- 		dl_se->runtime = dl_se->own_runtime;
- 		dl_se->period_start = dl_se->own_period_start;
- 		/*
- 		 * Past its own deadline, the task is in its constrained gap:
--		 * it waits for its own next period. Give back no runtime, so
--		 * that dl_deboost() throttles it. Before its deadline,
-+		 * it waits for its own next period. Give back no runtime left,
-+		 * so that dl_deboost() throttles it. An overrun of its own
-+		 * runtime stays, as a refill pays it back. Before its deadline,
- 		 * dl_hold_refilled_boost() can keep runtime left, from a
- 		 * wakeup refill. Cap it at what the task's own density allows
- 		 * until its deadline, as update_dl_revised_wakeup() does.
- 		 */
- 		if (!dl_time_before(now, dl_se->deadline))
--			dl_se->runtime = 0;
-+			dl_se->runtime = min_t(s64, dl_se->runtime, 0);
- 		else if (dl_se->runtime > 0)
- 			dl_se->runtime = min_t(s64, dl_se->runtime,
- 					       (dl_se->dl_density *
- 						(dl_se->deadline - now)) >> BW_SHIFT);
--	} else if (asleep) {
--		dl_se->deadline = dl_se->own_deadline;
--		dl_se->period_start = dl_se->own_period_start;
--		dl_se->runtime = 0;
-+		/*
-+		 * sched_setattr() during the boost can have started a new
-+		 * period of the task's own, with runtime. A throttle from
-+		 * before the boost does not apply to it: lift it.
-+		 */
-+		if (dl_se->runtime > 0 && dl_se->dl_throttled) {
-+			dl_se->dl_throttled = 0;
-+			if (hrtimer_try_to_cancel(&dl_se->dl_timer) == 1)
-+				put_task_struct(dl_task_of(dl_se));
-+		}
- 	} else {
--		dl_start_own_period(dl_se);
-+		/*
-+		 * The own next period has started, which lifts the throttle.
-+		 * A task asleep since before the boost still has its
-+		 * replenishment timer armed for its old next period: cancel
-+		 * it. A task asleep keeps the end of its own period: its
-+		 * wakeup starts the next one.
-+		 */
-+		if (asleep) {
-+			dl_se->deadline = dl_se->own_deadline;
-+			dl_se->period_start = dl_se->own_period_start;
-+			dl_se->runtime = 0;
-+		} else {
-+			dl_start_own_period(dl_se);
-+		}
-+		dl_se->dl_throttled = 0;
-+		if (hrtimer_try_to_cancel(&dl_se->dl_timer) == 1)
-+			put_task_struct(dl_task_of(dl_se));
- 	}
- 	dl_se->dl_donor_refill = 0;
- 	return true;
-@@ -177,10 +207,13 @@ static inline void dl_note_donor_refill(struct sched_dl_entity *dl_se)
- }
- 
+- * Record that a replenishment changes the runtime of @dl_se while it is
+- * boosted. At the first refill, dl_hold_refilled_boost() saves the
+- * task's own deadline and runtime. Call this before the replenishment
+- * adds runtime or moves the deadline. A task with no parameters of its
+- * own at the first refill, or no period yet, has no period to save. The
+- * deboost then starts a period of its own. Later refills of the
+- * same boost save nothing, even if the task gets parameters meanwhile.
++ * Record that a replenishment changes the runtime of @dl_se while
++ * boosted. At the first refill, hold the boost: dl_hold_refilled_boost()
++ * saves the task's own period. Call this before the replenishment moves
++ * the deadline or adds runtime. A task with no parameters of its own at
++ * the first refill, or no period yet, has no period to save. Later
++ * refills of the same boost save nothing, even if the task gets
++ * parameters meanwhile.
+  */
+ static inline void dl_note_donor_refill(struct sched_dl_entity *dl_se)
+ {
+@@ -179,6 +179,18 @@ static inline void dl_note_donor_refill(struct sched_dl_entity *dl_se)
  static void task_non_contending(struct sched_dl_entity *dl_se, bool dl_task);
--static int start_dl_timer(struct sched_dl_entity *dl_se);
+ static int start_dl_timer(struct sched_dl_entity *dl_se);
  
- static void update_dl_entity(struct sched_dl_entity *dl_se);
- static inline bool dl_in_constrained_gap(struct sched_dl_entity *dl_se);
-+static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
-+					   struct rq *rq);
-+static int start_dl_timer(struct sched_dl_entity *dl_se);
-+static void cancel_replenish_timer(struct sched_dl_entity *dl_se);
- 
- /* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
- static inline bool dl_task_pi_blocked(struct task_struct *p)
-@@ -195,10 +228,10 @@ static void dl_fit_period(struct sched_dl_entity *dl_se, u64 old_runtime,
++static void update_dl_entity(struct sched_dl_entity *dl_se);
++static inline bool dl_in_constrained_gap(struct sched_dl_entity *dl_se);
++
++/* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
++static inline bool dl_task_pi_blocked(struct task_struct *p)
++{
++	return p->pi_blocked_on;
++}
++
++static void dl_fit_period(struct sched_dl_entity *dl_se, u64 old_runtime,
++			  u64 old_deadline, u64 old_period, bool asleep);
++
+ /*
   * End the boost of @dl_se, whose task stays in the class. Then bring the
   * runtime and the deadline of the task back to its own parameters:
-  *  - After a held boost, dl_end_held_boost() puts back the values that
-- *    dl_hold_refilled_boost() saved. The time the task ran on the
-- *    donor's refills is not charged to its own runtime. If that runtime
-- *    is used up, throttle the task again until its own next period, or
-- *    start that period if it has started.
-+ *    dl_boost_start() or dl_hold_refilled_boost() saved. The time the
-+ *    task ran on its donor's parameters is not charged to its own
-+ *    runtime. If that runtime is used up, throttle the task again until
-+ *    its own next period, or start that period if it has started.
+@@ -189,10 +201,27 @@ static int start_dl_timer(struct sched_dl_entity *dl_se);
+  *    start that period if it has started.
   *  - After a refill of a task that had no parameters of its own at the
   *    refill, start a new period now, or at the wakeup of a task asleep.
-  *  - If sched_setattr() changed the parameters during the boost, before
-@@ -274,6 +307,13 @@ struct task_struct *dl_deboost(struct sched_dl_entity *dl_se)
- 	if (held && dl_se->runtime <= 0 && (!asleep || dl_se->dl_throttled)) {
- 		struct rq *rq = task_rq(p);
- 
-+		/*
-+		 * The timer can still be armed. enqueue_task_dl() cancels it
-+		 * when it boosts a runnable task, but a task that slept through
-+		 * the boost kept it. sched_setattr() can have moved the task's
-+		 * next period since. Cancel the timer before arming it again.
-+		 */
-+		cancel_replenish_timer(dl_se);
- 		dl_se->dl_throttled = 1;
- 		if (!start_dl_timer(dl_se)) {
- 			dl_se->dl_throttled = 0;
-@@ -343,6 +383,205 @@ struct task_struct *dl_drop_boost_out(struct sched_dl_entity *dl_se)
- 				 kept_period, false, false);
+- *  - Without a refill, the task keeps the runtime and the deadline of its
+- *    own reservation.
+- * Do it now: the next enqueue is too late for a task blocked on another
+- * rt_mutex. The chain walk copies its deadline into its waiter node first.
++ *  - If sched_setattr() changed the parameters during the boost, before
++ *    any refill, fit the period to them with dl_fit_period(). It uses the
++ *    old parameters recorded at the change in dl_kept_*.
++ *  - If dl_new_params is still set, check the runtime left against the
++ *    parameters, as a wakeup does.
++ *  - Otherwise, keep the runtime and the deadline of the task's own
++ *    reservation.
++ *
++ * Do this now: the next enqueue is too late for a task blocked on another
++ * rt_mutex. The chain walk copies its deadline into its waiter node
++ * first. rt_mutex_setprio() then compares the result with the top waiter.
++ *
++ * Leave dl_new_params set, and the check to the next enqueue, in two
++ * cases:
++ *  - The task is asleep on anything but an rt_mutex. A period started now
++ *    would run while it sleeps.
++ *  - The task has a constrained deadline, and is past its deadline and
++ *    before its next period. The enqueue throttles it until that period:
++ *    see dl_check_constrained_dl().
++ * A throttled task needs no check: its replenishment uses the new
++ * parameters.
+  *
+  * The caller holds the rq lock and the pi_lock of the task, and has
+  * updated the rq clock.
+@@ -200,6 +229,9 @@ static int start_dl_timer(struct sched_dl_entity *dl_se);
+ struct task_struct *dl_deboost(struct sched_dl_entity *dl_se)
+ {
+ 	struct task_struct *p = dl_task_of(dl_se), *old_donor;
++	u64 kept_runtime = dl_se->dl_kept_runtime;
++	u64 kept_deadline = dl_se->dl_kept_deadline;
++	u64 kept_period = dl_se->dl_kept_period;
+ 	bool asleep = !task_on_rq_queued(p) && !p->pi_blocked_on;
+ 	bool held = dl_end_held_boost(dl_se, asleep);
+ 	bool own = held;
+@@ -251,13 +283,65 @@ struct task_struct *dl_deboost(struct sched_dl_entity *dl_se)
+ 			resched_curr(rq);
+ 		}
+ 	}
++
++	/*
++	 * Without a held boost and without a refill, fit the period with the
++	 * recorded parameters. After a refill, the period started above follows
++	 * the new parameters. A held boost had its own period fitted at the
++	 * change, or at the refill that held it. In all three cases, no check
++	 * is due.
++	 */
++	if (kept_period) {
++		if (!own && dl_se->deadline && dl_se->dl_runtime)
++			dl_fit_period(dl_se, kept_runtime, kept_deadline,
++				      kept_period, asleep);
++		dl_se->dl_new_params = 0;
++	} else if (held) {
++		dl_se->dl_new_params = 0;
++	}
++
++	if (!task_on_rq_queued(p) && !dl_task_pi_blocked(p))
++		return old_donor;
++	if (dl_se->dl_new_params && !dl_se->dl_throttled && dl_in_constrained_gap(dl_se))
++		return old_donor;
++	if (dl_se->dl_new_params) {
++		dl_se->dl_new_params = 0;
++		if (!dl_se->dl_throttled)
++			update_dl_entity(dl_se);
++	}
  	return old_donor;
  }
-+
-+/*
-+ * Return true if @dl_se cannot run on its own reservation now. That is
-+ * the case when it is throttled, in its constrained gap, or out of
-+ * runtime with its deadline still ahead. The caller holds the rq lock
-+ * and has updated the rq clock.
-+ */
-+static bool dl_cannot_run_own(struct sched_dl_entity *dl_se)
-+{
-+	u64 now = rq_clock(rq_of_dl_se(dl_se));
-+
-+	return dl_se->dl_throttled || dl_in_constrained_gap(dl_se) ||
-+	       (dl_se->dl_runtime && dl_se->runtime <= 0 &&
-+		dl_se->deadline && dl_time_before(now, dl_se->deadline));
-+}
-+
-+/*
-+ * Return true if the deadline waiter @pi_task must boost the owner @p,
-+ * which has a deadline policy of its own. Compare @pi_task with the
-+ * deadline that @p would run on:
-+ * - The boost of @p is held: keep it until the next period of @p
-+ *   starts. After that, compare with now + dl_deadline.
-+ * - @p is not boosted, and cannot run on its own reservation: see
-+ *   dl_cannot_run_own(). Boost it.
-+ * - @p is not boosted, and past its deadline otherwise: its next enqueue
-+ *   starts a new period. Compare with now + dl_deadline.
-+ * - Else, compare with the deadline of @p.
-+ * A special entity (a sugov kthread) always boosts @p.
-+ *
-+ * The caller holds the rq lock of @p and has updated the rq clock.
-+ */
-+bool dl_waiter_boosts(struct task_struct *p, struct task_struct *pi_task)
-+{
-+	struct sched_dl_entity *dl_se = &p->dl;
-+	u64 now = rq_clock(task_rq(p));
-+
-+	if (dl_entity_is_special(&pi_task->dl))
-+		return true;
-+	if (dl_se->dl_boost_held) {
-+		/*
-+		 * A boost held at a wakeup refill can keep runtime of the
-+		 * task's own, before its own deadline. The task can run on
-+		 * it: compare with that deadline.
-+		 */
-+		if (dl_se->own_runtime > 0 &&
-+		    dl_time_before(now, dl_se->own_deadline))
-+			return dl_time_before(pi_task->dl.deadline,
-+					      dl_se->own_deadline);
-+		if (dl_time_before(now, dl_se->own_period_start + dl_se->dl_period))
-+			return true;
-+		return dl_time_before(pi_task->dl.deadline, now + dl_se->dl_deadline);
-+	}
-+	if (!is_dl_boosted(dl_se)) {
-+		if (dl_cannot_run_own(dl_se))
-+			return true;
-+		if (dl_time_before(dl_se->deadline, now))
-+			return dl_time_before(pi_task->dl.deadline,
-+					      now + dl_se->dl_deadline);
-+	}
-+	return dl_entity_preempt(&pi_task->dl, dl_se);
-+}
-+
-+static bool dl_place_period(u64 now, u64 *start, u64 *deadline, s64 *runtime,
-+			    u64 *job_release, u64 dl_runtime, u64 dl_deadline,
-+			    u64 dl_period, u64 old_runtime, u64 old_deadline,
-+			    u64 old_period, bool run, bool asleep);
-+
-+/*
-+ * Run @dl_se, whose boost is held, on a period of its donor. Go on with
-+ * the donor period that the last held boost ran on, if it has not ended.
-+ * A new period at each boost would give the task one donor runtime per
-+ * boost. Nothing charges the donor for that runtime.
-+ *
-+ * That period can come from a donor with other parameters. So fit it to
-+ * the current donor by the rules of dl_place_period(): a debt under the
-+ * old donor stays a debt. Do not take the saved start as it is. Each
-+ * refill moved it by the period of the old donor, so it can be far in
-+ * the future. A deadline taken from it would then come far after the
-+ * waiter's.
-+ *
-+ * Save the parameters of the donor with the period, for the next fit.
-+ * The caller holds the rq lock and has updated the rq clock.
-+ */
-+static void dl_boost_donor_period(struct sched_dl_entity *dl_se)
-+{
-+	struct sched_dl_entity *pi_se = pi_of(dl_se);
-+	struct rq *rq = rq_of_dl_se(dl_se);
-+	/*
-+	 * Read the parameters of the donor once: they can be cleared
-+	 * meanwhile, and the fit divides by them.
-+	 */
-+	u64 runtime = READ_ONCE(pi_se->dl_runtime);
-+	u64 dl_deadline = READ_ONCE(pi_se->dl_deadline);
-+	u64 period = READ_ONCE(pi_se->dl_period);
-+	u64 now = rq_clock(rq);
-+
-+	if (dl_se->dl_boost_granted && runtime && dl_deadline && period &&
-+	    dl_se->boost_dl_runtime && dl_se->boost_dl_deadline &&
-+	    dl_se->boost_dl_period &&
-+	    dl_time_before(now, dl_se->boost_period_start +
-+				dl_se->boost_dl_period)) {
-+		u64 start = dl_se->boost_period_start;
-+		u64 deadline = start + dl_se->boost_dl_deadline;
-+		/* The donor period has no job of the task: it starts it. */
-+		u64 release = start;
-+		s64 left = dl_se->boost_runtime;
-+
-+		/*
-+		 * If the task must wait for the next donor period, give it that
-+		 * period now, as a refill would. Add a donor runtime to what is
-+		 * left. A wakeup then keeps that period, since its deadline is
-+		 * ahead.
-+		 */
-+		if (dl_place_period(now, &start, &deadline, &left, &release,
-+				    runtime, dl_deadline, period,
-+				    dl_se->boost_dl_runtime,
-+				    dl_se->boost_dl_deadline, dl_se->boost_dl_period,
-+				    true, false)) {
-+			start += period;
-+			deadline += period;
-+			left += runtime;
-+		}
-+		dl_se->period_start = start;
-+		dl_se->deadline = deadline;
-+		dl_se->runtime = left;
-+	} else if (runtime && dl_deadline && period) {
-+		dl_se->period_start = now;
-+		dl_se->deadline = now + dl_deadline;
-+		dl_se->runtime = runtime;
-+	} else {
-+		replenish_dl_new_period(dl_se, rq);
-+	}
-+	dl_se->boost_dl_runtime = runtime;
-+	dl_se->boost_dl_deadline = dl_deadline;
-+	dl_se->boost_dl_period = period;
-+}
-+
-+/*
-+ * Call this when @dl_se gets its first donor, after dl_set_donor(). If
-+ * @dl_se cannot run on its own reservation, hold the boost from now. Save
-+ * its deadline, runtime and period start in own_*, and set dl_boost_held.
-+ * Then run it on a period of the donor. A refill would instead add donor
-+ * periods to its own deadline. That is often later than the waiter's.
-+ *
-+ * A task with no parameters of its own has nothing to save. The caller
-+ * holds the rq lock and has updated the rq clock.
-+ */
-+void dl_boost_start(struct sched_dl_entity *dl_se)
-+{
-+	if (!dl_se->dl_runtime || !dl_cannot_run_own(dl_se))
-+		return;
-+	/*
-+	 * A yield gave up the rest of the task's own period: save no runtime
-+	 * for it. The yield does not apply to the donor period placed below.
-+	 */
-+	dl_se->own_deadline = dl_se->deadline;
-+	dl_se->own_runtime = dl_se->dl_yielded ? 0 : dl_se->runtime;
-+	dl_se->own_period_start = dl_se->period_start;
-+	dl_se->dl_boost_held = 1;
-+	dl_se->dl_yielded = 0;
-+	dl_boost_donor_period(dl_se);
-+}
-+
-+/*
-+ * Return true if the parameters of the donor of @dl_se, whose boost is
-+ * held, differ from those its donor period was placed with: the donor
-+ * changed, or sched_setattr() changed its parameters. Return false if
-+ * the donor has no parameters: it is leaving the class. The caller holds
-+ * the rq lock.
-+ */
-+bool dl_boost_donor_changed(struct sched_dl_entity *dl_se)
-+{
-+	struct sched_dl_entity *pi_se = pi_of(dl_se);
-+	u64 runtime = READ_ONCE(pi_se->dl_runtime);
-+	u64 dl_deadline = READ_ONCE(pi_se->dl_deadline);
-+	u64 period = READ_ONCE(pi_se->dl_period);
-+
-+	return runtime && dl_deadline && period &&
-+	       (runtime != dl_se->boost_dl_runtime ||
-+		dl_deadline != dl_se->boost_dl_deadline ||
-+		period != dl_se->boost_dl_period);
-+}
-+
-+/*
-+ * Fit the donor period of @dl_se, whose boost is held, to the current
-+ * parameters of its donor, if dl_boost_donor_changed() says they
-+ * changed. Save the period as a deboost does, and let
-+ * dl_boost_donor_period() fit it. The caller holds the rq lock and has
-+ * updated the rq clock.
-+ */
-+void dl_boost_check_donor(struct sched_dl_entity *dl_se)
-+{
-+	if (!dl_boost_donor_changed(dl_se))
-+		return;
-+	dl_se->boost_runtime = dl_se->runtime;
-+	dl_se->boost_period_start = dl_se->period_start;
-+	dl_se->dl_boost_granted = 1;
-+	dl_boost_donor_period(dl_se);
-+}
- #else /* !CONFIG_RT_MUTEXES: */
- static inline struct sched_dl_entity *pi_of(struct sched_dl_entity *dl_se)
- {
-@@ -1905,7 +2144,13 @@ static void replenish_dl_entity(struct sched_dl_entity *dl_se)
- 	 * entity.
- 	 */
- 	if (dl_time_before(dl_se->deadline, rq_clock(rq))) {
--		printk_deferred_once("sched: DL replenish lagged too much\n");
-+		/*
-+		 * dl_waiter_boosts() can boost an owner past its deadline: do
-+		 * not warn for a boosted entity. The new period takes the
-+		 * donor's parameters.
-+		 */
-+		if (!is_dl_boosted(dl_se))
-+			printk_deferred_once("sched: DL replenish lagged too much\n");
- 		replenish_dl_new_period(dl_se, rq);
- 	}
  
-@@ -6104,19 +6349,22 @@ static u64 dl_mul_div_cap(u64 a, u64 b, u64 c, u64 cap)
- #define DL_SETATTR_WAIT_MAX	(1ULL << 62)
- 
- /*
-- * Fit a period of @dl_se to its new parameters, and keep the debt of the
-- * task across the change. Admission control already counts the new
-- * bandwidth, so repay the debt at that bandwidth. Otherwise, a change could
-- * give the task a new period at once, ahead of the tasks it was admitted
-- * with.
-+ * Fit a period to the parameters @dl_runtime, @dl_deadline and
-+ * @dl_period, and keep the debt of the task across the change. Admission
-+ * control already counts the new bandwidth, so repay the debt at that
-+ * bandwidth. Otherwise, a change could give the task a new period at
-+ * once, ahead of the tasks it was admitted with.
-  *
-- * sched_setattr() changed the parameters from @old_runtime, @old_deadline
-- * and @old_period. At @now, *@start, *@deadline and *@runtime describe the
-- * period in progress under the old parameters. On return, they describe a
-- * period under the new ones.
-+ * The new parameters replace @old_runtime, @old_deadline and @old_period.
-+ * Either sched_setattr() changed the parameters of the task, or a held
-+ * boost goes on with a donor period of other parameters. At @now,
-+ * *@start, *@deadline and *@runtime describe a period under the old
-+ * parameters. It is the one in progress, the one that a held boost keeps
-+ * aside, or a saved donor period. On return, they describe a period
-+ * under the new ones.
-  *
-  * These terms are used below:
-- *  - The release of the job is dl_se->release: when its period started.
-+ *  - The release of the job is *@job_release: when its period started.
-  *    A job that goes on across a change keeps it, though *@start moves.
-  *  - The 0-lag time is when the task, served at its old bandwidth since
-  *    *@start, would have received the runtime it used.
-@@ -6158,16 +6406,13 @@ static u64 dl_mul_div_cap(u64 a, u64 b, u64 c, u64 cap)
-  *
-  * Return true if the task must wait for the new period, with no runtime.
-  */
--static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
--			     u64 *start, u64 *deadline, s64 *runtime,
--			     u64 old_runtime, u64 old_deadline, u64 old_period,
--			     bool run, bool asleep)
-+static bool dl_place_period(u64 now, u64 *start, u64 *deadline, s64 *runtime,
-+			    u64 *job_release, u64 dl_runtime, u64 dl_deadline,
-+			    u64 dl_period, u64 old_runtime, u64 old_deadline,
-+			    u64 old_period, bool run, bool asleep)
- {
--	u64 dl_runtime = dl_se->dl_runtime;
--	u64 dl_deadline = dl_se->dl_deadline;
--	u64 dl_period = dl_se->dl_period;
- 	bool constrained = dl_deadline < dl_period || old_deadline < old_period;
--	u64 release = dl_se->release;
-+	u64 release = *job_release;
- 	u64 zerolag = *start + old_period;
- 	u64 debt = 0, keep = 0, used = 0, next = now, end = *deadline;
- 
-@@ -6239,26 +6484,38 @@ static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
- 		if (dl_time_before(next, now))
- 			next = now;
- 		*start = next - dl_period;
--		dl_se->release = *start;
-+		*job_release = *start;
- 		*deadline = *start + dl_deadline;
- 		return false;
- 	}
- 	if (!dl_time_before(now, next)) {
- 		*start = now;
--		dl_se->release = now;
-+		*job_release = now;
- 		*deadline = now + dl_deadline;
- 		*runtime = dl_runtime;
- 		return false;
- 	}
- 	*start = next - dl_period;
--	dl_se->release = *start;
-+	*job_release = *start;
- 	*deadline = *start + dl_deadline;
- 	return true;
- }
- 
-+/* Fit a period of @dl_se to the parameters sched_setattr() just set. */
+-/* Return true if @p waits on an rt_mutex. The caller holds its pi_lock. */
+-static inline bool dl_task_pi_blocked(struct task_struct *p)
 +static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
 +			     u64 *start, u64 *deadline, s64 *runtime,
 +			     u64 old_runtime, u64 old_deadline, u64 old_period,
-+			     bool run, bool asleep)
-+{
-+	return dl_place_period(now, start, deadline, runtime, &dl_se->release,
-+			       dl_se->dl_runtime, dl_se->dl_deadline,
-+			       dl_se->dl_period, old_runtime, old_deadline,
-+			       old_period, run, asleep);
-+}
++			     bool run, bool asleep);
 +
- /*
-  * Fit the period in progress of @dl_se to its parameters, by the rules
-- * of dl_setattr_place(). The period was set with @old_runtime,
-+ * of dl_place_period(). The period was set with @old_runtime,
-  * @old_deadline and @old_period. A task that must wait for its next
-  * period is throttled until then. A task @asleep keeps no runtime.
-  *
-@@ -6324,7 +6581,9 @@ static void dl_fit_period(struct sched_dl_entity *dl_se, u64 old_runtime,
-  *    wakeup check at the deboost instead.
-  *
-  * Return true to keep dl_new_params set. A boosted task keeps it until
-- * its deboost. A task with no period in progress keeps it until its
-+ * its deboost. dl_new_params also makes rt_mutex_setprio() deboost it,
-+ * and compare it again with its top waiter, when the walk does not
-+ * return early. A task with no period in progress keeps it until its
-  * next enqueue, which checks the runtime left as a wakeup does. Return
-  * false for any other task: it is now in a period of the new
-  * parameters. A wakeup check would round its
-@@ -6633,6 +6892,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
- 	dl_se->dl_bw_oncpu		= 0;
- 	dl_se->dl_new_params		= 0;
- 	dl_se->dl_kept_period		= 0;
-+	dl_se->dl_boost_granted		= 0;
++/*
++ * End the boost of @dl_se, whose task leaves the class. If sched_setattr()
++ * changed its parameters before any refill of the boost, fit its period
++ * to them. switched_from_dl() has already worked out the 0-lag time from
++ * a copy of the period fitted the same way: see dl_zerolag_period(). Out
++ * of the class, the task does not continue its job, and is not throttled.
++ * Return the old donor to put, as dl_drop_boost() does.
++ *
++ * The caller holds the rq lock and the pi_lock of the task, and has
++ * updated the rq clock. The task is not on its dl_rq.
++ */
++struct task_struct *dl_drop_boost_out(struct sched_dl_entity *dl_se)
+ {
+-	return p->pi_blocked_on;
++	u64 kept_runtime = dl_se->dl_kept_runtime;
++	u64 kept_deadline = dl_se->dl_kept_deadline;
++	u64 kept_period = dl_se->dl_kept_period;
++	bool saved = kept_period && !dl_se->dl_donor_refill;
++	struct task_struct *old_donor = dl_drop_boost(dl_se);
++
++	if (saved && dl_se->deadline && dl_se->dl_runtime && kept_runtime)
++		dl_setattr_place(dl_se, rq_clock(rq_of_dl_se(dl_se)),
++				 &dl_se->period_start, &dl_se->deadline,
++				 &dl_se->runtime, kept_runtime, kept_deadline,
++				 kept_period, false, false);
++	return old_donor;
  }
+ #else /* !CONFIG_RT_MUTEXES: */
+ static inline struct sched_dl_entity *pi_of(struct sched_dl_entity *dl_se)
+@@ -1011,6 +1095,41 @@ static void dl_change_utilization(struct task_struct *p, u64 new_bw)
+ }
+ 
+ static inline u64 dl_next_period(struct sched_dl_entity *dl_se);
++static bool dl_setattr_place(struct sched_dl_entity *dl_se, u64 now,
++			     u64 *start, u64 *deadline, s64 *runtime,
++			     u64 old_runtime, u64 old_deadline, u64 old_period,
++			     bool run, bool asleep);
++
++/*
++ * Return the start of the next period of @dl_se, which its 0-lag time
++ * counts from. Set *@runtime to the runtime left in the period.
++ *
++ * Before the first refill from its donor, a boosted task whose
++ * parameters changed keeps its old period until its deboost. Fit a copy
++ * of it to the new parameters, as the deboost does: see
++ * dl_setattr_period(). The task does not continue its job here, so the
++ * copy keeps no runtime. Its next period then starts when its debt, if
++ * any, is repaid. This matters when the task blocks while boosted, or
++ * leaves the class at its deboost: switched_from_dl() runs before
++ * dl_drop_boost_out() fits the period.
++ */
++static u64 dl_zerolag_period(struct sched_dl_entity *dl_se, struct rq *rq,
++			     s64 *runtime)
++{
++	u64 start = dl_se->period_start, deadline = dl_se->deadline;
++	u64 release = dl_se->release;
++
++	*runtime = dl_se->runtime;
++	if (dl_se->dl_kept_period && !dl_se->dl_donor_refill &&
++	    deadline && dl_se->dl_runtime && dl_se->dl_kept_runtime) {
++		dl_setattr_place(dl_se, rq_clock(rq), &start, &deadline, runtime,
++				 dl_se->dl_kept_runtime, dl_se->dl_kept_deadline,
++				 dl_se->dl_kept_period, false, false);
++		/* dl_setattr_place() can move the release: this is a copy. */
++		dl_se->release = release;
++	}
++	return start + dl_se->dl_period;
++}
+ static void __dl_clear_params(struct sched_dl_entity *dl_se);
+ static void dl_release_params(struct sched_dl_entity *dl_se);
+ static unsigned int dl_task_root_domain_cpu(struct task_struct *p);
+@@ -1041,19 +1160,20 @@ static unsigned int dl_task_root_domain_cpu(struct task_struct *p);
+  */
+ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
+ {
++	s64 runtime;
+ 	/* Time to the next period. Negative if it has started. */
+-	s64 left = dl_next_period(dl_se) - rq_clock(rq);
++	s64 left = dl_zerolag_period(dl_se, rq, &runtime) - rq_clock(rq);
+ 
+ 	/* A task with no period yet has used no runtime: no 0-lag time. */
+ 	if (!dl_se->deadline)
+ 		return -1;
+ 
+-	if (dl_se->runtime < 0) {
++	if (runtime < 0) {
+ 		/*
+ 		 * Overrun: the 0-lag time is after the next period, by the time
+ 		 * needed to pay the overrun back at the reserved bandwidth.
+ 		 */
+-		u64 overrun = -dl_se->runtime;
++		u64 overrun = -runtime;
+ 		u64 room = S64_MAX - max(left, 0LL);
+ 
+ 		/*
+@@ -1082,13 +1202,13 @@ static s64 dl_time_to_zerolag(struct sched_dl_entity *dl_se, struct rq *rq)
+ 	 * passed. The runtime left is more than the bandwidth gives until
+ 	 * the next period.
+ 	 */
+-	if (dl_se->runtime > mul_u64_u64_div_u64(left, dl_se->dl_runtime,
+-						 dl_se->dl_period)) {
++	if (runtime > mul_u64_u64_div_u64(left, dl_se->dl_runtime,
++					  dl_se->dl_period)) {
+ 		return -1;
+ 	}
+ 
+ 	/* The quotient is at most @left here. */
+-	return left - mul_u64_u64_div_u64(dl_se->runtime, dl_se->dl_period,
++	return left - mul_u64_u64_div_u64(runtime, dl_se->dl_period,
+ 					  dl_se->dl_runtime);
+ }
+ 
+@@ -1572,7 +1692,6 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
+ 
+ static void
+ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags);
+-static void dl_refit_period(struct sched_dl_entity *dl_se, bool asleep);
+ static void enqueue_task_dl(struct rq *rq, struct task_struct *p, int flags);
+ static void dequeue_dl_entity(struct sched_dl_entity *dl_se, int flags);
+ static void wakeup_preempt_dl(struct rq *rq, struct task_struct *p, int flags);
+@@ -2079,6 +2198,7 @@ void dl_proxy_block(struct task_struct *p)
+ 	    dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+ 	    dl_time_before(rq_clock(rq), dl_next_period(dl_se)))
+ 		goto unlock;
++	dl_se->dl_new_params = 0;
+ 	update_dl_entity(dl_se);
+ unlock:
+ 	__task_rq_unlock(rq, p, &rf);
+@@ -3489,14 +3609,6 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 	WARN_ON_ONCE(on_dl_rq(dl_se));
+ 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
+ 
+-	/*
+-	 * sched_setattr() changed the parameters of the task while it was
+-	 * boosted. Fit its period to them now. A task that is not boosted
+-	 * gets this fit at the change.
+-	 */
+-	if (dl_se->dl_new_params && dl_se->dl_kept_period &&
+-	    !is_dl_boosted(dl_se))
+-		dl_refit_period(dl_se, flags & ENQUEUE_WAKEUP);
+ 	new_params = dl_se->dl_new_params;
+ 
+ 	/*
+@@ -3537,8 +3649,8 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 	/*
+ 	 * Clear the flag: the code below checks the runtime left, as a
+ 	 * wakeup does. A throttled task keeps the flag until its
+-	 * replenishment. A boosted task runs on its donor's reservation:
+-	 * keep the flag for its first enqueue after the deboost.
++	 * replenishment. A boosted task keeps the flag: dl_deboost() checks
++	 * it at the deboost.
+ 	 */
+ 	if (!is_dl_boosted(dl_se))
+ 		dl_se->dl_new_params = 0;
+@@ -5629,16 +5741,17 @@ static void switched_to_dl(struct rq *rq, struct task_struct *p)
+ 		 * start a new period now for a task that waits on an
+ 		 * rt_mutex, as setup_new_dl_entity() does at an enqueue.
+ 		 *
+-		 * A task that comes back to the class keeps its deadline. For
+-		 * a constrained task, that deadline can have passed before its
+-		 * next period. As dl_check_constrained_dl() and
+-		 * dl_proxy_block() do, leave such a task alone unless it is
+-		 * boosted. Its wakeup throttles it until its next period.
++		 * A task that comes back to the class keeps its deadline. If
++		 * sched_setattr() brought it back, dl_check_blocked_params()
++		 * has checked its runtime. For a constrained task, that
++		 * deadline can have passed before its next period. As
++		 * dl_check_constrained_dl() and dl_proxy_block() do, leave
++		 * such a task alone unless it is boosted. Its wakeup
++		 * throttles it until its next period.
+ 		 */
+ 		if (dl_task_pi_blocked(p) && !p->dl.dl_throttled &&
+ 		    dl_time_before(p->dl.deadline, rq_clock(rq)) &&
+-		    (is_dl_boosted(&p->dl) ||
+-		     !dl_time_before(rq_clock(rq), dl_next_period(&p->dl))))
++		    (is_dl_boosted(&p->dl) || !dl_in_constrained_gap(&p->dl)))
+ 			replenish_dl_new_period(&p->dl, rq);
+ 
+ 		return;
+@@ -5974,34 +6087,6 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	return err;
+ }
+ 
+-#ifdef CONFIG_RT_MUTEXES
+-/*
+- * A boosted task is refilled from its donor when its runtime is used up,
+- * or when its deadline has passed. A wakeup also refills it when the
+- * donor's density does not allow the runtime left. After the first
+- * refill, the runtime and the deadline of the task are no longer those
+- * of its own reservation. So save them in own_* at that refill: this
+- * holds the boost. dl_deboost() puts them back.
+- *
+- * Keep the runtime left if the task's own deadline is still ahead.
+- * Otherwise save no runtime. A negative runtime is an overrun that comes
+- * from the boost, so the task's own reservation does not pay for it (see
+- * replenish_dl_entity()).
+- *
+- * The caller holds the rq lock of the task, and has updated the rq clock.
+- */
+-static void dl_hold_refilled_boost(struct sched_dl_entity *dl_se)
+-{
+-	u64 now = rq_clock(rq_of_dl_se(dl_se));
+-
+-	dl_se->own_deadline = dl_se->deadline;
+-	dl_se->own_runtime = dl_time_before(now, dl_se->deadline) ?
+-			     max_t(s64, dl_se->runtime, 0) : 0;
+-	dl_se->own_period_start = dl_se->period_start;
+-	dl_se->dl_boost_held = 1;
+-}
+-#endif /* CONFIG_RT_MUTEXES */
+-
+ /*
+  * Return @a * @b / @c rounded up, capped at @cap. With a raised
+  * sched_deadline_period_max_us, a runtime times a ratio of period to
+@@ -6227,16 +6312,22 @@ static void dl_fit_period(struct sched_dl_entity *dl_se, u64 old_runtime,
+  * its deadline into its waiter node before any wakeup, so that deadline
+  * must be right at once.
+  *
+- * A boosted task runs on the reservation of its donor. Leave its period
+- * as it is, and record the parameters of that period. Its first enqueue
+- * after the deboost fits the period with dl_refit_period(). A task with
+- * @pending set gets the wakeup check instead.
++ * For a boosted task, it depends on the boost:
++ *  - A held boost keeps the task's own period aside, and the task does
++ *    not run in it. Fit that period. dl_end_held_boost() puts it back.
++ *  - Any other boost runs the task in its own period until the first
++ *    refill from its donor. Record the parameters of that period in
++ *    dl_kept_* at the first change before that refill. If the refill
++ *    comes first, it holds the boost, and dl_hold_refilled_boost() fits
++ *    the period with them. If the deboost comes first, dl_deboost() or
++ *    dl_drop_boost_out() fits it. A task with @pending set gets the
++ *    wakeup check at the deboost instead.
+  *
+- * Return true if the runtime left still needs the check that a wakeup
+- * does, or the period still needs a fit. This is the case for a task
+- * with no period in progress: its next enqueue checks it. It is also the
+- * case for a boosted task. Return false for any other task: it is now
+- * in a period of the new parameters. A wakeup check would round its
++ * Return true to keep dl_new_params set. A boosted task keeps it until
++ * its deboost. A task with no period in progress keeps it until its
++ * next enqueue, which checks the runtime left as a wakeup does. Return
++ * false for any other task: it is now in a period of the new
++ * parameters. A wakeup check would round its
+  * runtime and deadline to about a microsecond. It could then find an
+  * overflow and start a new period, which would drop the debt.
+  *
+@@ -6259,8 +6350,17 @@ static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
+ 	if (!dl_se->deadline || !dl_se->dl_runtime || !old_runtime || !old_period)
+ 		return true;
+ 
++	if (dl_se->dl_boost_held) {
++		dl_se->dl_kept_period = 0;
++		dl_setattr_place(dl_se, rq_clock(rq_of_dl_se(dl_se)),
++				 &dl_se->own_period_start, &dl_se->own_deadline,
++				 &dl_se->own_runtime, old_runtime, old_deadline,
++				 old_period, false, false);
++		return true;
++	}
++
+ 	if (is_dl_boosted(dl_se)) {
+-		if (!pending) {
++		if (!pending && !dl_se->dl_donor_refill) {
+ 			dl_se->dl_kept_runtime = old_runtime;
+ 			dl_se->dl_kept_deadline = old_deadline;
+ 			dl_se->dl_kept_period = old_period;
+@@ -6273,28 +6373,6 @@ static bool dl_setattr_period(struct sched_dl_entity *dl_se, u64 old_runtime,
+ 	return false;
+ }
+ 
+-/*
+- * Fit the period that @dl_se kept across a boost to its parameters, as
+- * sched_setattr() does for a task that is not boosted. Without this
+- * fit, the task keeps the next period that its debt gave at the old
+- * bandwidth. With a tiny old dl_runtime, that period can be days ahead.
+- * At a wakeup, the task is @asleep. If the fit does not throttle it,
+- * the wakeup then checks its runtime left.
+- *
+- * The caller holds the rq lock and has updated the rq clock. The task
+- * is not on its dl_rq.
+- */
+-static void dl_refit_period(struct sched_dl_entity *dl_se, bool asleep)
+-{
+-	u64 old_runtime = dl_se->dl_kept_runtime;
+-	u64 old_deadline = dl_se->dl_kept_deadline;
+-	u64 old_period = dl_se->dl_kept_period;
+-
+-	dl_se->dl_kept_period = 0;
+-	dl_se->dl_new_params = 0;
+-	dl_fit_period(dl_se, old_runtime, old_deadline, old_period, asleep);
+-}
+-
+ #ifdef CONFIG_RT_MUTEXES
+ /*
+  * Check the runtime left of @p now, as a wakeup does, before
+@@ -6307,12 +6385,12 @@ static void dl_refit_period(struct sched_dl_entity *dl_se, bool asleep)
+  *
+  * Leave the flag set in three cases. A later event takes the new
+  * parameters into account:
+- * - a boosted task: its first enqueue after the deboost;
++ * - a boosted task: its deboost;
+  * - a throttled task: its first enqueue after its replenishment;
+  * - a task in its constrained gap: its wakeup.
+  *
+- * A deboost while @p stays blocked does not call this: its waiter keeps
+- * the unchecked deadline until the wakeup.
++ * A deboost while @p stays blocked does not call this: dl_deboost()
++ * checks the runtime left then.
+  *
+  * The caller holds the rq lock and the pi_lock of @p, and has updated
+  * the rq clock.
+@@ -6329,6 +6407,45 @@ void dl_check_blocked_params(struct task_struct *p)
+ 		update_dl_entity(dl_se);
+ 	}
+ }
++
++/*
++ * A boosted task is refilled from its donor when its runtime is used up,
++ * or when its deadline has passed. A wakeup also refills it when the
++ * donor's density does not allow the runtime left. From then on, the task
++ * runs on the donor's reservation. So save the task's own period in own_*
++ * at the first refill: this holds the boost. dl_deboost() puts it back.
++ *
++ * Save a negative runtime as 0: it is an overrun that comes from the
++ * boost, so the task's own reservation does not pay for it (see
++ * replenish_dl_entity()). Save no runtime once the task's own deadline
++ * has passed, unless the period is fitted below.
++ *
++ * If sched_setattr() changed the parameters before this refill,
++ * dl_setattr_period() recorded the old ones in dl_kept_*. Fit the period
++ * saved in own_* to the new parameters with them. The fit counts the
++ * runtime left as unused, even past the deadline.
++ *
++ * The caller holds the rq lock of the task, and has updated the rq clock.
++ */
++static void dl_hold_refilled_boost(struct sched_dl_entity *dl_se)
++{
++	u64 old_runtime = dl_se->dl_kept_runtime;
++	u64 old_deadline = dl_se->dl_kept_deadline;
++	u64 old_period = dl_se->dl_kept_period;
++	u64 now = rq_clock(rq_of_dl_se(dl_se));
++
++	dl_se->own_deadline = dl_se->deadline;
++	dl_se->own_runtime = max_t(s64, dl_se->runtime, 0);
++	dl_se->own_period_start = dl_se->period_start;
++	dl_se->dl_boost_held = 1;
++	dl_se->dl_kept_period = 0;
++	if (old_period && dl_se->own_deadline && old_runtime)
++		dl_setattr_place(dl_se, now, &dl_se->own_period_start,
++				 &dl_se->own_deadline, &dl_se->own_runtime,
++				 old_runtime, old_deadline, old_period, false, false);
++	else if (!dl_time_before(now, dl_se->own_deadline))
++		dl_se->own_runtime = 0;
++}
+ #endif /* CONFIG_RT_MUTEXES */
  
  /*
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 9e151f8d4669..361f63a195bf 100644
+index be81de4eb9a7..9e151f8d4669 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -406,30 +406,41 @@ static inline struct task_struct *dl_replace_donor(struct sched_dl_entity *dl_se
-  * left the class: the task of @dl_se gets a deadline of now, and runs
-  * ahead of the deadline tasks on its CPU until the walk fixes it.
-  *
-- * Called with the rq lock and the task's pi_lock held. Returns the old
-- * donor, to be put after the rq lock is released.
-+ * The donor of @pi_task can be @dl_se itself: the task of @dl_se then
-+ * waits, through @pi_task, on a lock that it owns, while a chain walk is
-+ * in progress. Return false then, and leave the donor as it is. Return
-+ * true if @dl_se has the donor of @pi_task, or keeps its old donor as
-+ * above.
-+ *
-+ * Called with the rq lock and the task's pi_lock held. Sets *@old_donor
-+ * to the old donor, to be put after the rq lock is released, or to NULL.
-  */
--static inline struct task_struct *dl_set_donor(struct sched_dl_entity *dl_se,
--					       struct task_struct *pi_task)
-+static inline bool dl_set_donor(struct sched_dl_entity *dl_se,
-+				struct task_struct *pi_task,
-+				struct task_struct **old_donor)
- {
- 	struct sched_dl_entity *pi_se;
- 	int tries;
- 
-+	*old_donor = NULL;
- 	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
- 		pi_se = READ_ONCE(pi_task->dl.pi_se);
-+		if (pi_se == dl_se)
-+			return false;
- 		if (pi_se == dl_se->pi_se)
--			return NULL;
--		if (pi_se == dl_se ||
--		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
--			return dl_replace_donor(dl_se, pi_se);
-+			return true;
-+		if (tryget_task_struct(container_of(pi_se, struct task_struct, dl))) {
-+			*old_donor = dl_replace_donor(dl_se, pi_se);
-+			return true;
-+		}
- 		/* Pairs with the release in refcount_dec_and_test(). */
- 		smp_rmb();
- 	}
- 	if (dl_se->pi_se == dl_se) {
- 		get_task_struct(pi_task);
--		return dl_replace_donor(dl_se, &pi_task->dl);
-+		*old_donor = dl_replace_donor(dl_se, &pi_task->dl);
- 	}
--	return NULL;
-+	return true;
+@@ -444,6 +444,7 @@ static inline struct task_struct *dl_clear_donor(struct sched_dl_entity *dl_se)
  }
  
- extern void dl_check_blocked_params(struct task_struct *p);
-@@ -446,6 +457,10 @@ static inline struct task_struct *dl_clear_donor(struct sched_dl_entity *dl_se)
  extern struct task_struct *dl_deboost(struct sched_dl_entity *dl_se);
- extern struct task_struct *dl_drop_boost_out(struct sched_dl_entity *dl_se);
++extern struct task_struct *dl_drop_boost_out(struct sched_dl_entity *dl_se);
  extern void dl_boost_blocked(struct task_struct *p);
-+extern bool dl_waiter_boosts(struct task_struct *p, struct task_struct *pi_task);
-+extern void dl_boost_start(struct sched_dl_entity *dl_se);
-+extern bool dl_boost_donor_changed(struct sched_dl_entity *dl_se);
-+extern void dl_boost_check_donor(struct sched_dl_entity *dl_se);
  
  /*
-  * End the boost of @dl_se, and forget the deadline and runtime saved for
+@@ -458,6 +459,7 @@ static inline struct task_struct *dl_drop_boost(struct sched_dl_entity *dl_se)
+ 
+ 	dl_se->dl_donor_refill = 0;
+ 	dl_se->dl_boost_held = 0;
++	dl_se->dl_kept_period = 0;
+ 	return old_donor;
+ }
+ #endif
 diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index e73df22393ca..6354957a13e2 100644
+index f60235bcedfc..e73df22393ca 100644
 --- a/kernel/sched/syscalls.c
 +++ b/kernel/sched/syscalls.c
-@@ -304,8 +304,9 @@ static inline void __setscheduler_dl_pi(int newprio, int policy,
- 	if (dl_prio(newprio) && !dl_policy(policy)) {
- 		struct task_struct *pi_task = rt_mutex_get_top_task(p);
+@@ -315,7 +315,7 @@ static inline void __setscheduler_dl_pi(int newprio, int policy,
+ 	 * the class. Drop its boost then, as rt_mutex_setprio() does.
+ 	 */
+ 	if (!dl_prio(newprio))
+-		*old_donor = dl_drop_boost(&p->dl);
++		*old_donor = dl_drop_boost_out(&p->dl);
  
--		if (pi_task) {
--			*old_donor = dl_set_donor(&p->dl, pi_task);
-+		if (pi_task && dl_set_donor(&p->dl, pi_task, old_donor)) {
-+			if (p->dl.dl_boost_held)
-+				dl_boost_check_donor(&p->dl);
- 			scope->flags |= ENQUEUE_REPLENISH;
- 		}
- 	}
+ 	/*
+ 	 * Check a blocked task before rt_mutex_adjust_pi() requeues its
 -- 
 2.47.3
 
