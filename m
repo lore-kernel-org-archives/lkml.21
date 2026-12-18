@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797613358;
-	b=1NqCn1YTwvakkkqcMvrnUdZdZ2aU9rsEmYcn7iVrCYdnKDtP5Z2Gk84HMMJ+wSGCTwtI
-	 n3wn8eTL6MJM/LHO4nCOG9+qzHfeo0N6VAEmbqOyOu46cAaNDO8+uWVBI8oHSngDfehxj
-	 wBvf+K+cuGOf/1nh5FvgMHCgLjDimn7uz4Gg/TiqR0/4+C6fwA9MDxvdMm8sCPNtA9RxP
-	 L9o0g9m17V6UbllaJ91a7qtrHkSApu2lnzWjEnv/0e2SGfKevlAacn0WSjYsu9EKF+IF0
-	 gqpV/uVo6RbjK9MHFl69EZW/80mYwxzx2xUE/X+8WR4eiVYGb6ihuCy3n3qz9EQBl5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613358;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mSKAFGIRJYpdxHSWb00GvJixhgvilQ/AdCd3sL0xsLM=;
-	b=R+5+K+H7/t20svGhXC9bnxO1cnydUbrTBdA6U6pI6Eb/fHBy7dD3pYsbA8iHM3VSGuSA
-	 fEA0TiWRVcvH2Cr956GlxHM31RjPkRvKtdhAxN/ZI64P2uA1+fNAgOqfH5IBxX6Z2udG1
-	 t9VD7946IPk9Spwksuwf2Gd61gZYP2skixUI2IQXcndyLsiIog/D0rIfCuiVHzIWkmyD9
-	 d3BZvBNkj8lvTYt2zhJNZZJf1eHf50ZHvJ764/XFDk7gxHycfNBFmMToFp6bZxNWVMZIh
-	 kU959A9WX3aeORErScpur7TxGSf3nJoIaHsKfm9oB5V9v6rE5KIj0pEpx04G8epYChg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufdNEdEM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797613424;
+	b=GSyu9+Ps+EXh9NX4fWh6IPBhrTkY+7ZZWkYlHbE8Bl55cYUlm96lBSuTOMG3uE9VMCYi
+	 LnNIpOm9cat3ew1BMGrDLLbNRJ4RqIYq5zhdVAL2KD2BqC10PGOA/quxZZt7DI5YEVZzp
+	 +I3/KM6BMfP4QrW0a8cVYK+8D1iFcguSNLVBKIbcxp1N0qahG0qJlWjL7zADaW8HanSzP
+	 Njm7FDU4otp7fQSrTwuV7+pk8cKtwYBExjNYFLT/vucpnqFpUv2vL/7JWnm+JsXnwdTZH
+	 sdIF8XYXCPRNVUFLMRzKUAesWzm+TtUUEoI2FvIVkSOx2wO/j+EF8Gh0eXKuhdrlCYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613424;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qB+oD43lyWt6uMUp1/RIU1JRcNCDcc0ppwm9Zf3QA3s=;
+	b=4wtrGBBwYx5bZuUEZwUSlL4ZPyavZIXqa33hWdsxxkUvuz1g/0l5u+5DC/OswfVaB93Q
+	 LXCDkAZRp8/L59waNrw7tpq7e0E+T/QoJv2g7tuHMNaA6KDaWDf1LkO0JzHr9PPX/JkMm
+	 FYo4YRBHrIvHg3C1OKKUitWN4RUbtCEJL0jPZy4PqisxYzV6q0d1TIjAYyRgStMZ9xhML
+	 SRXBFBSrNKQmmVspxYSCxSzbm7gebI/bzgY3vc7sXMv7mDGle2m5zZFUJAo0bIk0s4kWJ
+	 qEc5uRsxkwSJVoGbLPcH3D8Q7g8/O7fHqRjyRIVoZP4J7ZUbJYKLhZYY9EiLfMCKS5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nMEwMwLG;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6709B606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6709B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF29606A32E;
+	Fri, 18 Dec 2026 17:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CF29606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufdNEdEM
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so341430b3a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:02:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797613358; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mJ4OKPfIsTO20LbqhdXFgd2D6w8yXli/F6lrzBrLxwbjj1Ez87fpeB1IeeOitsSMQc
-         OXJB7TwMibApHa0QWktmdBRbAuW9x5b7EqZEBP3JZW1kzWL0Dg9vXIbAR+MMqLfUIBuU
-         +EyosWPFX/f+UTJYlqbFfp6matXLnqxTqbNhGDWK3sxq7zrV4p8g5071LTHHWjZGtqur
-         lnIlsU3bTt8/bhA62pu5ixnWYyUYMBdJoM8UXHKBcKTGWGgDiRljWxtV3M+zx0fOuqHn
-         4FfbH9ldoyJJ4udclsscuWl6jonftQY7BkjeekImEWDc+cXWmnKTW+OiCmSO1y+VjEV1
-         5VYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mSKAFGIRJYpdxHSWb00GvJixhgvilQ/AdCd3sL0xsLM=;
-        fh=gusSmVw08qkHKicFAHPgrdJgQjjNmMAgk1429FYnYf4=;
-        b=lFk6ssTMCHz/8i+BeYDW0A99EMKaZhLBrfc4g+LJ9G9S0lzj9bxpXu9ISwQqrgvvsL
-         Z4AzGQQbhxaWR75btoa5SBV2GKdRaMgEVkXzRYs7R+ZisLeA1EHNhLnhnJqmq0tGvMVt
-         BJMW90vYWGSVCCvCXJ6nRyQxTAn17afST3LA+xzC4LvjR8O3iihziXMoTdxA6HaO5r2V
-         MXqtEeJlNFvkHs28w7mhLigY7w17NQ3vI77y3jle7G9KlL23eCAdz8mifski/vjfvWgd
-         rnCjerTzv8aIMmj+w3+/mTzQb9BomAYUZkVRprXrAw2reiMVGHMZ4lwVyzYmxCzdJCFZ
-         E+tg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797613358; x=1798218158; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mSKAFGIRJYpdxHSWb00GvJixhgvilQ/AdCd3sL0xsLM=;
-        b=ufdNEdEMSvWNvQBjNi5MFBLpp3809lvfD7Gk2LsWstD437cAeo9JdIYYr9ZYpL/gee
-         wBz82sz0cy4wl2DEQBPtQE6+6eDGNHhKdFkBA+pHYLWOhSwHaPNs7nbHOnBhbxgECQIc
-         +agKCRYPgi7LsNzH97hKXWy9boV2NdQ8TkPU0sskRIGDFUbWjPR5Rkb3NFBdRxbnufkv
-         RNTfbgT6HQQoxYJcrgAdlsNvWsr4gJ+5VI/dkJDB2UPFj7cbFob/jcM1yg5zbYde4c0S
-         UgjA3MnM7Up7h1wIJh+0gDuZ6u6oeMLNnOejUmSyqhmUL7XRWqrYcRCPDqxjbQMdrXIp
-         bbdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613358; x=1798218158;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mSKAFGIRJYpdxHSWb00GvJixhgvilQ/AdCd3sL0xsLM=;
-        b=m7XfF7f3tJFejBh6urDiJdr2MQ5ojqEz+ey3/yhVo9J+QL66FA8FZyOtBtqs8eoVFv
-         FJUV4NXh08qxwwCRlI6066ijKfIMehkxcZSo3TmrFKQLNFG4f6f6UGnc5VtYnr9/6Nuw
-         D4DHx3VhSddKhl7PR07Mkudr3Y3YbZtmYROv4qqTwBFe025px/wgUyq9VCDbsvEnZGMd
-         500LBp8WuqZFI0gKtfCiBEKerodUwBFyx8QlXHjv5sIwoM5Cb54TmDzEJvF/wJvS4nD2
-         GMEp68c1AwYbQ/UvGnrw8TGGkC6lvV7SulczzGogW2Fkih4AM6OTnrOqK+8Zf87LYm8T
-         /eaA==
-X-Forwarded-Encrypted: i=1; AL+hErGpbjxibFMTDtqQpocw1TgRi0/5B3ecfnQpaaintKEL9Q2+bNQGUXwRx2TSWXSWIQW3BZdpK0mhMG4e+hc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXVtDLT9OUCMXbZYWNNiGCrLQGzCgIQCaKGqKiX/+gRiWT4+AC
-	EsQq42mPdXq9+I6Nt+tt1MuTjGZLNh2oxTfWB7KNhcyovOLHj/aJ4h+byqZOLhEcbh9Ga+t4ppF
-	yc/MpCZCYEN2tisR/Ufqoz4/upWncR+c=
-X-Gm-Gg: AZFdTZdHfJp557JvGJRKF2zvkzY6bMmmWbgyQQwcW8Twy/edrFp0zA+/7U/1l0kBGLw
-	pBObtygStCeC+2VRENi+ctZNKMQJfSUJys90U0WZWeEvbH9Rc0MFUE8x7AV2FyYX95aYwRw7ty+
-	w7sLIkBQq8wEhX7/9qhXGky8+3PpM+9bew9g+beOnVaeYUtrk92vaCPEiCttukHS21luadcdgb8
-	XY0wXnHCK1M0ry7mMIFcSYQn3P+eiGcCIGyhlfjoDhbjNA7kHsf8ewjxFlOxSmqo5yGLTQ6aztT
-	51DydYnNFYsRGtDiDeSA4IA94gwdHaVE17UJSGsXut9Uytxpg5TPOeAWN8LL7Q+WIMmPrittDjJ
-	6lHeCNoaQ4AxH0+rq9rkwpOBhmCHRZaLrNhg4vNhyi1P9ZscJpMm1fyAHYIr5Xox26PbC/C0e9L
-	yCERXYJhiRdHA=
-X-Received: by 2002:a17:90b:2744:b0:3b4:184c:c216 with SMTP id
- 98e67ed59e1d1-3b98f6d45f0mr2555279a91.53.1797613357545; Fri, 18 Dec 2026
- 09:02:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nMEwMwLG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797613423;
+	bh=qB+oD43lyWt6uMUp1/RIU1JRcNCDcc0ppwm9Zf3QA3s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=nMEwMwLGj019RIxWh3iiY8IRqTPchlkwVfgOPcSc4t6t0beRLh9C0hFlKBI+ipATd
+	 Jvn8R4ZVO3pLuvxQJT89r1ISiZu9Gtcq8qtyaMFkxBsYsM8vA1HQ6kp3YwoNF8r0Ey
+	 TQIXne2L0cOJFuE5qapvV7fFxQ6bwuUkSqlI5jK34e70AB+qZYCa7pxrsSlgY2F7Qe
+	 PI+Tru+vMK6EeuTfuud+CJx9DdXSCrqIj0o3qiBXrNJEiBn2Sbz8arn13VOI3iVpjs
+	 k+sVace3CIM+yk0+7ZXH7LFMvImFliKMSfq99tMJfXvdRGKlqU3HTRS2kD/ogXb6s6
+	 uD9km9lDk3m7A==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrYrv03tyzj8M;
+	Fri, 18 Dec 2026 12:03:43 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: Re: [PATCH v1 04/17] sched/deadline: Lift the throttle of a task boosted while asleep
+Date: Fri, 18 Dec 2026 12:03:35 -0500
+Message-ID: <20261218170341.1008468-3-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-278146@kernel.org>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com> <742b0ce5aca4a9b190c066fe972352b7b4a8708e.1797608828.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-278146@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,56 +100,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218164744.59977-1-K.Prabhakarr84@gmail.com> <179761285843.382735.10575495041375842234@kernel.org>
-In-Reply-To: <179761285843.382735.10575495041375842234@kernel.org>
-From: Prabhakar Reddy <k.prabhakarr84@gmail.com>
-Date: Fri, 18 Dec 2026 22:32:25 +0530
-X-Gm-Features: Aa3M54qcIBux87ZQqdWW92fMMg7Is2BKgkzauXUUNa3min0QEJRY-MII9z4BjZI
-Message-ID: <CAPrLsA6b3f2pcUTC4MwLKfXMvRgvDYSTOVP-YrPokjdUN2UM+Q@mail.gmail.com>
-Subject: Re: [PATCH net] net: phy: microchip_rds_ptp: fix skb leak and
- unbalanced skb_push() on RX
-To: netdev-bot+sinfo@kernel.org
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Russell King <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Divya Koppera <divya.koppera@microchip.com>, Richard Cochran <richardcochran@gmail.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+> Can clearing dl_se->dl_throttled without clearing dl_se->dl_yielded
+> leave a stale dl_yielded flag across the next wakeup?
 
-This was spotted during manual code review of Junlin Li's recent
-microchip_rds_ptp patch (with LLM assistance while cross-checking the
-RX path), not hit in production.
+Yes, by reading. The stale dl_yielded is older than this patch.
 
-Reachability was verified against skb_defer_rx_timestamp(),
-ptp_classify_raw(), and ptp_parse_header(), and the leak and skb->data
-shift were reproduced and verified A/B in virtme-ng using a mock
-MDIO/PHY test module (not tested on physical Microchip PHY hardware).
+On tip, the boosted case gives the same result. The task yields, is
+switched to SCHED_OTHER, sleeps and is boosted. dl_task_timer() skips a
+boosted task. The task wakes up still boosted, and enqueue_task_dl()
+lifts the throttle. Its deadline has passed, so update_dl_entity() calls
+replenish_dl_new_period(). dl_yielded stays set. The first
+update_curr_dl_se() throttles the task again. replenish_dl_entity() then
+zeroes the fresh runtime and moves the deadline by one period of the
+donor.
+
+A yield gives up the rest of the current period only. So a new period
+should end it, in replenish_dl_new_period() as in
+replenish_dl_entity(). This is a candidate for an extra patch in the RFC
+series that continues this work. Something like this, on top of this
+patch:
+
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -821,6 +821,12 @@ static inline void replenish_dl_new_period(struct sched_dl_entity *dl_se,
+ 	dl_se->deadline = rq_clock(rq) + pi_of(dl_se)->dl_deadline;
+ 	dl_se->runtime = pi_of(dl_se)->dl_runtime;
+ 
++	/*
++	 * A yield gives up the rest of the current period, so a new period
++	 * ends it, as in replenish_dl_entity().
++	 */
++	dl_se->dl_yielded = 0;
++
+ 	/*
+ 	 * If it is a deferred reservation, and the server
+ 	 * is not handling an starvation case, defer it.
+
+> Does this discard pre-boost CBS runtime overruns when a sleeping task
+> is transiently boosted across dl_task_timer()?
+
+Yes. This is the chosen design. As Juri suggested, dl_task_timer() only
+lifts the throttle of a boosted task that sleeps. It does not refill the
+task. The wakeup starts a new period, and a new period drops a negative
+runtime. So the overrun from before the boost is not repaid.
+
+Tip does the same for a task that wakes up still boosted after its
+deadline. enqueue_task_dl() lifts the throttle, and update_dl_entity()
+starts a new period.
+
+The cost is small. The debt is the negative runtime: how far the task
+ran past its budget before the throttle. By reading, that is at most
+about one tick of running, less with hrtick. It spans several periods
+only when dl_runtime is shorter than a tick.
+
+To repay it, the timer would have to refill the task from its own
+parameters while it is boosted. replenish_dl_entity() uses the
+parameters of the donor.
+
+> Is dl_se->deadline guaranteed to have passed when dl_task_timer()
+> fires?
+
+No, not on rq_clock(). The timer runs on CLOCK_MONOTONIC.
+start_dl_timer() maps rq_clock() to that clock once, when it arms the
+timer. The two clocks can drift apart, for example under an NTP
+frequency adjustment. The timer can then fire before rq_clock() reaches
+the deadline. The gap grows with the time from arming to expiry. A
+constrained task has the gap between its deadline and its period as
+margin. So the comment of this patch, "Its deadline has passed", holds
+on the clock of the timer. It does not always hold on rq_clock().
+
+A wakeup in that gap keeps the old deadline and a runtime of 0 or less.
+The task is then enqueued with no runtime. It runs until the next update
+of its runtime. Tip has the same kind of enqueue:
+update_dl_revised_wakeup() can leave a constrained task no runtime at a
+wakeup just before its deadline.
+
+A later patch of this work, "sched/deadline: Throttle a task enqueued
+with no runtime", throttles such a task at the enqueue. The timer then
+refills it at its next period. That path does not set dl_overrun, so it
+sends no second SIGXCPU.
 
 Thanks,
-Prabhakar
 
-On Fri, Dec 18, 2026 at 10:24=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrot=
-e:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Mathieu
