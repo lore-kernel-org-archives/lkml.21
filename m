@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797599749;
-	b=NKd3VXgU0tM8j8VmPOO4s3lV1dwyZlJ0YYbMZod/lf5hoRLnzpzcfmUFgG25uBadakHf
-	 Jt2KD1OH9//dAqpQ1sB9y8gl+MG4xURYI6ziKVn3QOBTjT5a1j4+z1Scm9SZKwylVPRPL
-	 iG2KP45S87aYDJD/0Z+l82z97MmoG1rG/zNpMmLHBajSlRs3hgNDIaKRMIFWmOPbhoJyS
-	 F4xYZufOGnnDbcU8j3YuIGtFc61GS5xNggkDgiUebLwlwMV++md//bBYTVvLkkQtR7vf0
-	 p8qQQzZ8nm2ZeR+bmnQyC2B92G7Yvv8gRG4Q9vklgwJLQLKga9+K37CkMQ590bAEOiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599749;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gdyLbRQiFY14S2JYaMiVXik7NjTBaIE/IjhILajxadE=;
-	b=GOJD/iK5V1X2qfriS9CqH1x8tZE28YMXLwRop6BQ5o26/jU7+t1u6vrmIkBvTMpiW1tL
-	 Fp9vTpAIEGfm1K6hZ5zlrvxt74Ue5wzGeEcgjtzYK1aNXlV62aJDkyMt9HPotm03Z+mPS
-	 rG3KZWr6nirAG/j9g6wR6puyEcuGMj4VYsRnn+7aWvr1L8BmmgWBDy7+puOHhxgPpEwTR
-	 6w2etfEGfQ8dREIXONVy36jlQNtLWn6gJFRxWMph/LZr+Rq7iZRBA7tM6OHzjsR5H2d/E
-	 p0q3SD0535sUVzfw/49/F+uQm9/pL0nuIxqu1GFcIFfp3LGIwr/MV9fhwP3iYEsU+dQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=X7PKTpMe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.13
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011013.outbound.protection.outlook.com [40.107.130.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797599793;
+	b=Zv1dSZKvEwdRUY4T9VmgcZfkTrMoR6P0yEnATAzHta5PhZOVylsUEHcthDmzg7u9OYet
+	 fajBqyUEMBZaGri95/2Wwi7G6Hf1RETtyT3J6w4Jo0y2QjHi1VCs/bmYiFZV4uxaCr79Y
+	 06/PeqAaMmR1y8KYln4QAXMsky2Vwh81ZCLvqDI+hnp/1FH/+5FeQ3ANyPw6hfAzS27na
+	 czhg4nB3nuUnC8t9T9mBqUJ/tQwK7QT5T1+hFPzZUBTo5lJmQ/TpICt1JLvisz1R83scc
+	 qWN1dvzfj1EZExsGZ2n5kuSP9t7qZRTJpSWs+c2SHKUZmpTWsXr/q8racrHTAXURduw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599793;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FiUkGEOWqOIQS9ltrP6/q2PXzDLflwZ6fBNuru3TMac=;
+	b=UCs8tjXgXrc2rc4+iF6s5dzT9oDaPo0A0zWCPqX9sgTfep1fDCrpJIYNx5h85qeGJR3c
+	 6mkZVyQScgY36OXQQl7F4v+zuuU6V92+aqgYwcsCoqRfWP0lmYmLEsMoL1D5G06PqRNJp
+	 qnjtnsy6kv3kAcrqfQrsMlr8qhvoYFKrlPTgXOg1/ld6ofMLRhconHj8HXISYOkpGUV4B
+	 v35RQDMPjtWMH9qORFFVDyQ5hmzQg5DrylEb8OwtAB++dJOTHtTq7bmNuxmBVCzIPGBhc
+	 2tb5NWvAoW4sgBvO86cXGZxw5ZPDm04Cf6XgCxvXOi+YQ+XBQT/a0x2Iy8mxLtRXxZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eIT0saz6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zaWZ0g25;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D73606A331;
-	Fri, 18 Dec 2026 13:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D73606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC07606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC07606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=X7PKTpMe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rRMfiSY6SYQ4ZAkn+ZTgcTnpcDcEvlw8/DJGEHVBrynfnwYpxd/dm/9Er1PNVVRGcGybWsuYuxE0G1jj/bZDNzvHmsayonHNXQqX+BYB63zrt2vR+aVkbj2V5B/nN38hnA14UvpD/OW9es5WAcS5T4l8+9v0QrTAj+HaviiXn3nFzfAdx6tsZOR27Zwzri4ApQotEMoul8sRUzQmdim4UHMQ6oxNxXFtovL7JvTkjJ5kuOgO/dO0FTdj6r8sKlAqkJXwuElG4hFATRF5slOVZeX4enjZuqN8MOLn1yz18x3vScVvd8sO15B3eSP0VbX1VQ7kOkma/lz368A7IT9ECA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gdyLbRQiFY14S2JYaMiVXik7NjTBaIE/IjhILajxadE=;
- b=e6NoF6C5CuFP/tqDMazRoRfvIbYm3JiNJH3eP+EyqsHKRXC1afnLRYqGP1LVxQKPATis1xh1e2uo2V3uQz+bfxiKFbMmOdZpLIiETcOW9GzAfrO2/1kHj9shXQWEh+VQvozPWczlh+xZltOj3j6cZusQLGoXkYbpi0V4qCOO5P77pdGcECJg+UMvJYh0WCmWrQPLOKpUPblUet2DXOuz4xpHaSe2YbyOvfKK8kFAbhvgZNdYaB1nO96TFk2jGkDmZTlAp+hXxqGVSGKMQSQ+ej52rXZybLrCuf20RdIA5U6Pf/wSVIQfr5B2jOBk6/4JUhpmstEekvIH/+yORaYbVQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gdyLbRQiFY14S2JYaMiVXik7NjTBaIE/IjhILajxadE=;
- b=X7PKTpMesvRfjZnVMr+g8dUpWkCM191X1K4k7lxf3H9Vfvu7SG+pOLzW+fuyFVwTyoVOjFeNLzZRrfLYQoVUvfSCr0FaQ1nmrpmUMSC925dq33kLYPIGqiRO/8O01ry5B8AururXltumjeU7lv/eV9fgpfM5XC9H4BnDPhWZEoFZt16hiDfK+SdItqBjlV6xk4uhTIbxZ1LlcRZ7Vi2DiRf6Z+anurvcBHTUkBcfXOlz6WR+fMymEUak88Uf2r3TD8HCTCriwlxgHKBy1xEIpdheUO1toZswxDGRnOP+28Ym+KHZIOfVEwXBvAYNoe7JK8Sht/3WnTtDqt0Z2LOiPw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV2PR04MB11758.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 13:15:43 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 13:15:43 +0000
-Date: Fri, 18 Dec 2026 07:15:35 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Ming Qian <ming.qian@oss.nxp.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
-	linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] media: amphion: Remove unused core shutdown hook
-Message-ID: <ayUx97-9MsFx5yrk@SMW015318>
-References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
- <20261218-amphion-pm-v1-5-280413ab07de@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-amphion-pm-v1-5-280413ab07de@oss.nxp.com>
-X-ClientProxiedBy: CPH0EPF000005F3.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::62c) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=eIT0saz6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zaWZ0g25
+Date: Fri, 18 Dec 2026 14:16:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797599791;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FiUkGEOWqOIQS9ltrP6/q2PXzDLflwZ6fBNuru3TMac=;
+	b=eIT0saz6kDLo64rDoM7rxbnTY+D7Hnxou320/GoSoxLdn8hsbVUYqgyDPuoUx2srv9Ojcs
+	2Y1ow1iDXEAnqFIDf2Q1K3bzpIt/yScLkmDjO4S69nawUgRSGj55sj78WqZFhS3xPQu4Zw
+	jqxw+vhcj84nToNgJa9nkdaBbM/nhYjPDhBSfE3gWNSQYMTeUBZ6Y1BDxxVSgsWn/D+7rV
+	7y/xJWB/HBRz90hOhod6NAZDiH4sHtNsqgqliq4K8QC4EIXqPK8FMFIQ0Ij5JFcul0K0lv
+	dZ66xGVCfuWCZRyXcYBApgwYkCNTRi/mNXZ6kjWwZWnEuL7nC4Gl1kT0c+MXvw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797599791;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FiUkGEOWqOIQS9ltrP6/q2PXzDLflwZ6fBNuru3TMac=;
+	b=zaWZ0g25mCcNd0XY2pIgjyIUpg3y8NwpzW0s03ZcDZRcYpUmoKX0IcoG6DoGGD419/M+x2
+	RdNeB7pEJiUM8OBA==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, printk@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/vsprintf: Correctly format negative timespec64
+ seconds
+Message-ID: <20261218141232-5a238604-a46f-40b8-af87-187a59a03db0@linutronix.de>
+References: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
+ <ayUmmvjo96-SwYdE@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,141 +76,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB11758:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 43064f4b-8f8f-47dd-a1a5-5a70d2cf778e
-request-id: 4b12f37e-a79e-4b33-005c-08df5d090550
-X-MS-Office365-Filtering-Correlation-Id: 4b12f37e-a79e-4b33-005c-08df5d090550
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|366016|18002099003|22082099003|261102123227099003|261021121427099003|261021123027099003|260925021311599003|260925021911599003|260925022911599003|261022105027099003|261022075727099003|10067099003|261028144727099003|261026121527099003|261026140227099003|56012099006|11063799006|4143699003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	G2DZ9HGzfBIncX4LC34Tc8SIIXJjn2ttR4mfbWZfwhLiL1gQ7PkaNvwkxy0qmeREXmzoTdQRWwEz0MrW1lAZf0b6rAZTeb7bVRUWQOA4vTJiUg+ZRBUfLW2P6SosSkM9av3Jcr3zG3akZKSoS8wG9GjHjN7EmAVK+2tR/eL4+ui89ohAuYCauTHykf9ic03VyEb/AFebtoNLLRKggv08Yuc4FH4U9j4RJL4yX3vS8dVxq9HaJa+SdlY9bJLvHE6T9U73+FERvCwbLObeIvdsO701p+q+VziUckm1KOUTANv+wdEpb8QWX1rZUITl4holM2TlrrmgDvXbzBcKdUCsNPV0P242DitAcmYPtovDOjKQMNHw9Co2sq2wGFDs1rlDRrIMWnS4PdOSmk9D+ESkCr8zWKJwDvBkVxIeEn8Df+mV+fASHRmeWRbVnOgpgIz5UQutzcYVHNZetXb2bo5sfi7Er0HRDYvupqrNc+EichPpn7vXEDlKmqOfhAuzcUhKPyPBVtVvbci12LDQiSHoNc6Wq9ADikfWsEHLACxnOZ/ZkRFPVLiPeqRawMHa6MjRgb8Ml/M4lCvibNG9nevHkiHZYRRtCpKitpEgdyQ+9da8Rwl2QoYp8OSR1OLwbvjJZ5/Va1YmGq2i3IeuDQvDkgEbFtozgNNtp/Y9YThFasQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(366016)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261021123027099003)(260925021311599003)(260925021911599003)(260925022911599003)(261022105027099003)(261022075727099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006)(4143699003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7FJ2InLE7TgcBS0mhIjv9xaiE4Mvgv9TqS1GJK6HXuc7J494n4RIfcp/RCma?=
- =?us-ascii?Q?BmsORC3kyqcpXvLJjEgfVpgD1DZC4zcHxfZ+foIBoOxEuaQcspp8EsmgO/0g?=
- =?us-ascii?Q?mcG7PVuw6bnsBwjU59Wu0u5MdpLWEKqHh+3T59mAzghnXWjxf3mHvAVnjDJR?=
- =?us-ascii?Q?ZkJ0ScRpM7/H9xBqCERkHe1m/NbvbvkKcNqqmN7kBynx6JC9Ac/pY6pcav5e?=
- =?us-ascii?Q?oI0wIIg336rQg0ZAgOaXTxluSF8X6qS1g1YW4oMABntVrqFBVm/ytVH1XP31?=
- =?us-ascii?Q?Ij1DfhbMg6peu6Ogu+psWUqEcdDHQ/s5Bocr4e4EnO6W+9hR3jJwkODrAkW/?=
- =?us-ascii?Q?6WoyVryc/c6iOvFngXR61yGP48n2WQtgvEfnLrRB+X4mY67PF/bRgSXhdgqR?=
- =?us-ascii?Q?GME7NkEhS2Vr4T+NM/d+V+SN4eWjnmlVUrPHWcYir+ve9rli0YBguXs5Uo4h?=
- =?us-ascii?Q?dRpnfIdmpaHELFpA2hEfZ83Q6ubIg7QcX0BkbAFfgjCvj7MzSKS2eRW6npnO?=
- =?us-ascii?Q?dShXC3WKAxaJ2xbkU/j1bJgcMEoNxI3jnl4NQDope9U6ZOpgfQEcXgQI7cdg?=
- =?us-ascii?Q?+DpP/XtG3DHt0Lgr8FFaqM/fAdDNtmecoRwwPhNSl9OxsT6ADDvuQLRBCavV?=
- =?us-ascii?Q?BV/XzIT8WxSFFSLqGF3adHy3GUrZozP3gveKiADRZ+D4GCVihpm3q9OZ9D5R?=
- =?us-ascii?Q?akSIFO4INPePxCCKADzBF36dtsC0f+Vi++aCe/0b9oMuqHay9OLDxhVBKNCp?=
- =?us-ascii?Q?KjYifRgPdfuPPFlwhDVM8/nkat/fxJ1LrIeNRG6Sm/Uk7OkJ7Dsg8tcIeNj6?=
- =?us-ascii?Q?42wlZuHYh9NFv4R7ksfGmIJGyt4t4UmP3RUN6EPRwgkOh++Y63RRmgo+KfaR?=
- =?us-ascii?Q?1P44p1mx1rSPkP1PzRIUuuShfmJwLJeDCSl389nnrlANev+lzQLdW4Qy5P77?=
- =?us-ascii?Q?cCnV6tOCDHciwAks6LrCHpABDTKUDbSggUpiTloAGqQC/Pc8vwzFsFDxeOyh?=
- =?us-ascii?Q?0aUgsbUvzvTQxsJUwgIUCntDn623vr+6kiQHrthpnLenHShMGDwFQy0JdkV8?=
- =?us-ascii?Q?DLf8POiPNmqHCzzV1EwOfWgrJXll/2uWQc/ZbwsYYxtQCV/KaESTsAUK6Ytv?=
- =?us-ascii?Q?HYPxLe7M1f9fcZH94PFYkoIuB4O2InlRxvRi5CtsLIWDmcebsXmUXgmD8dLU?=
- =?us-ascii?Q?zcHXRMAr2oQNFelX0knlI0nhSPj0Kk+IQ/pRViFMD4suD+DpO7ziJHAbGYHz?=
- =?us-ascii?Q?HjJ5vg8Nnr/fKihXeEkUbgMTrdGG7khjFZiIbnthfPhlaHrNfJMP8t0YqM3a?=
- =?us-ascii?Q?PLyMkKQnb5lfaniLCsbcEL7CwL2YF6J2tw5GSZ67ld46LNDVdpO3Ae0BG5BZ?=
- =?us-ascii?Q?uZFuJ5mKiMkniTC5dM5CgMc9ei2TwaypCYiFwHfjSgZV6lzkix/I6v2BTlAv?=
- =?us-ascii?Q?zXw4ornCMT7DQ/hOKElm3Nx/wrYOnG8QduyWLbDR+Be0NKK16FFj8HqlyFvR?=
- =?us-ascii?Q?kgHCTteQRnjQFq7FsIxba55TS08Kz7kC37k+6kLO7OWIXKx2gXieJNNPT+YD?=
- =?us-ascii?Q?vBGH2lumIKE4tknLKXKA7Mn8y96TQs0pnCKqtW+xYHrn9cKra6jezSSgmKtW?=
- =?us-ascii?Q?35MAiqojmULr7j4m8LYKHTh6po2sPdOva4v+1Emk97NI6VUPffoEVWqmeDL3?=
- =?us-ascii?Q?eTDRzeVeizICkkh3ov0O2YayRGz/g1blwiO38t2XW9i538d8Ceg6jqEGK3Aj?=
- =?us-ascii?Q?6cKdQ8T8PBAANXj62PUCRSOr1vQ391FMYDV+AjnEP5poVbbcaw3N?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b12f37e-a79e-4b33-005c-08df5d090550
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:15:43.7752
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5YSEGdZNOkMO33tFSmfKv7RRUpi4iJUrSKkojhI3rCMtxcBqo/gWlpsCUZdGgnvnN1hCEiC6xKJY+ysU7mrgfvYm/mJArwLr5fBbbAqcbRsNOR2YAZ3SG0seftnKTmGm
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11758
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayUmmvjo96-SwYdE@ashevche-desk.local>
 
-On Fri, Dec 18, 2026 at 04:27:10PM +0900, Ming Qian wrote:
-> Core removal can resume a suspended VPU just to call shutdown_core,
-> which neither the i.MX8Q encoder nor the decoder implements.
->
-> Remove the unused hook and the runtime PM calls made for it.
->
-> Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
-> ---
+On Fri, Dec 18, 2026 at 02:27:06PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 18, 2026 at 12:51:57PM +0100, Thomas Weißschuh wrote:
+> > struct timespec64 can contain negative seconds. Currently these are
+> > formatted as their unsigned underflow equivalent.
+> > 
+> > According to the documentation:
+> >     The %ptSp is equivalent to %lld.%09ld for the content of the
+> >     struct timespec64.
+> > 
+> > Fix the formatting to print signed values.
+> 
+> Or maybe just fix a documentation?
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+IMO this should work as documented. Everything else would be surprising.
 
->  drivers/media/platform/amphion/vpu_core.c | 11 -----------
->  drivers/media/platform/amphion/vpu_rpc.h  | 10 ----------
->  2 files changed, 21 deletions(-)
->
-> diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
-> index bf090fdc753f..0734d731480d 100644
-> --- a/drivers/media/platform/amphion/vpu_core.c
-> +++ b/drivers/media/platform/amphion/vpu_core.c
-> @@ -122,11 +122,6 @@ static int vpu_core_boot(struct vpu_core *core, bool load)
->  	return vpu_core_wait_boot_done(core);
->  }
->
-> -static int vpu_core_shutdown(struct vpu_core *core)
-> -{
-> -	return vpu_iface_shutdown_core(core);
-> -}
-> -
->  static int vpu_core_restore(struct vpu_core *core)
->  {
->  	int ret;
-> @@ -721,16 +716,10 @@ static void vpu_core_remove(struct platform_device *pdev)
->  {
->  	struct device *dev = &pdev->dev;
->  	struct vpu_core *core = platform_get_drvdata(pdev);
-> -	int ret;
->
->  	WARN_ON(!list_empty(&core->instances));
->
->  	vpu_core_remove_dbgfs_file(core);
-> -	ret = pm_runtime_resume_and_get(dev);
-> -	WARN_ON(ret < 0);
-> -
-> -	vpu_core_shutdown(core);
-> -	pm_runtime_put_sync(dev);
->  	pm_runtime_disable(dev);
->
->  	vpu_core_unregister(core->parent, core);
-> diff --git a/drivers/media/platform/amphion/vpu_rpc.h b/drivers/media/platform/amphion/vpu_rpc.h
-> index 7eb6f01e6ab5..1e1684086343 100644
-> --- a/drivers/media/platform/amphion/vpu_rpc.h
-> +++ b/drivers/media/platform/amphion/vpu_rpc.h
-> @@ -45,7 +45,6 @@ struct vpu_iface_ops {
->  	u32 (*get_data_size)(void);
->  	int (*check_memory_region)(dma_addr_t base, dma_addr_t addr, u32 size);
->  	int (*boot_core)(struct vpu_core *core);
-> -	int (*shutdown_core)(struct vpu_core *core);
->  	int (*restore_core)(struct vpu_core *core);
->  	int (*get_power_state)(struct vpu_core *core);
->  	int (*on_firmware_loaded)(struct vpu_core *core);
-> @@ -153,15 +152,6 @@ static inline int vpu_iface_get_power_state(struct vpu_core *core)
->  	return 1;
->  }
->
-> -static inline int vpu_iface_shutdown_core(struct vpu_core *core)
-> -{
-> -	struct vpu_iface_ops *ops = vpu_core_get_iface(core);
-> -
-> -	if (ops && ops->shutdown_core)
-> -		return ops->shutdown_core(core);
-> -	return 0;
-> -}
-> -
->  static inline int vpu_iface_restore_core(struct vpu_core *core)
->  {
->  	struct vpu_iface_ops *ops = vpu_core_get_iface(core);
->
-> --
-> 2.54.0
->
->
+> Do we have real life examples of something went wrong so far?
+
+I ran into it while adding some debug prints in the timekeeping code.
+
+(...)
+
+> > +	static const struct printf_spec default_dec_sign_spec = {
+> > +		.base = 10,
+> > +		.precision = -1,
+> > +		.flags = SIGN,
+> > +	};
+> 
+> Isn't it the same as default_signed_dec_spec?
+
+It is, but that is new in the printk tree. It was introduced in commit
+6b33ba3e9d96 ("lib/vsprintf: Preserve the sign of seconds in %ptSp").
+Which is just what I tried to do here. So please discard this patch.
+
+
+Thomas
