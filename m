@@ -1,87 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589283;
-	b=JgOZOCvnZF+16R861U2EqxMRNaMJeltZ3yQtBEkNEiBOcVd4JrYtfrNDkXYwN4fxRnh9
-	 xYnBzOhPEWSRTuPcbSWOciPaWWgwJYvLzkKLsprBPqotg8JNenU4rBqJsDDfUQMQeYmDC
-	 MBmdOclJRi/HSn5B8ymMAtPEPwsIdLGCqd/nneyseVDf0PLW3LSQEtyHCoPaM46ciyzK3
-	 z6Yw1Jm/ZSfHEdUDbIEO2zYmsPLmONfURzTFGYmTCCDma6d7K3icGtWQ4B0rBFB3ZZeYE
-	 JKuV4qPjr/fh8p4FvH9Phc+b+1vsbYfC0MaMYGDr/7Ux4exBmRjYc+1hVP2glJjh2ZQ==
+	t=1797589341;
+	b=Hlaxomced7DhHQPjZ1Y7jiCl/xQRpDtQeOC9qdQvagHh+j+lA//7ypbZbY+9lueUNfj7
+	 71uiWnIhgLdXBWz5ldCNpiU9wjzS/mGoaHa7ix0B5Gv2kPgLsLsWOZdiiYzu5rxJzWJ8i
+	 QSHT6dWqTzcycqetTrdwFaf8Jplicqv/A3PJi72G9ruGHTCTFy56/zodiYY8KH4zbdcza
+	 N75oojsD9/PCMDIM46/k4eWBkpNRR9zmFjxVM5j6ovwx7xu2RdAVSohigG4I9CGXwU+/q
+	 80gl2mixDRPCsiBULAITepTymOsuoCbJvbaayqQKDhuI9sfJYEN7qHw939SUiG46rJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589283;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589341;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hjlmv6xocXsIxvR7GCax8he8Di1sBB8hfwOGZs1JQX0=;
-	b=5mMQt9S0WNCKTFJMLvbRmvcs4qpwrpAg1UyY78rOUk279jsNlmqeK/n1qjnngmG/520A
-	 bHniPTdpCDzsAquWeOia7Inf3CF8b911G3ydB9sVq8mUb21/lMXQkJq2cDSWS4jPYGYl8
-	 pPIoopKKyQmCah76KOIWkqWgGJqFfG5FfFIhc0EyuajMcklawDTgu6DCMJg2P7NushvM9
-	 vL0RNy8PZZvVWUm8nMoVX3ufXB1SRgJtLRFayemCy5vif23ePRjwucwiL5VpWZlk20LTR
-	 3+pmAkdJtSMQWm6wwa1LQL0w5kU5q91+1zilranrMIBygz1ZORlWpxcxqghE6NUWDBg==
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	b=fOGvZD5NF4D13ip/GSL+8W5WX/TUrCRbi32OsDSkU4AcEYCGu9nysW/SB7UaN/3wsEru
+	 h3cE1P0JCYVXv9l4ydpJelPLdTK17HtQVpTefdf0WUC+FTLL2rWU9FbsST3D+aeqN4ulu
+	 UDh8dvoe37Fx8F/nGUuV/Cd4KAKhiISjnHOmdvsgxMPYemSu4VoWd14/COrhn6CGLpbGF
+	 5AgntKUzU6bDmIvS8WA5UoB1jGsChB9PolgRuIu6UAFS/KMuNginFrnw4Bfrk+58qCcCI
+	 nQqgxD/gl4L6PhLHXaql6AcExvRkF+Meegdx7BS1drCKCwVh4oSR/w4sS+eUCboQXSA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYt+UcPB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iNp/JJXG";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC53606A6BD;
-	Fri, 18 Dec 2026 10:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9A606A334;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYt+UcPB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNp/JJXG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589282;
-	b=QQd2SUIiYqaFFUbKafhTU+MbdDx/JNq3G2n4jhnm9WK+Hhq9MYi+kqBeiczusR4nI/+o
-	 B/BkCItFtNAMgZVM9offZj244AccLVu5dHPUXlMLAclEH/z2iQSnOgwELCnpYjwl9Rt89
-	 dZ7NEVN1IZslWpEqC12lfBqKQDbzWZEqrDGi/yJyyGGnXj9NbMq4Tecg3umPIWX6mBOBj
-	 Bjji8Mx9hnnZf0GQu3tFW22rmdcLE3GLVFhs7zyacs+YDYz0onxLIr233b7kMSqtbnWDM
-	 Qa5A7rTb4OL2QvsjqiLLvBxyI6byxMu7LScXtMO0oXBu+r00Vd3rMS56F0xXA5XZwmQ==
+	t=1797589340;
+	b=ZnO2I1fTe1IBwmea3vObG4NxRof+o9mdFyzOlhbynZwHnzpGVXkxARoIRmrl9RN5Xyb1
+	 CquWodnRD9Vz9OsOR7xOqiLTCVMOnO9TwbCNyjjP4tcxUE5hT15M91cWiHNoaxqZYhmIq
+	 QGpZlgQ9xwAEJobTTI1igbr7r/o+hwHZR3a8JdOhjtGFcrBL/7FCsfAkH9U0ZoBF2jf7I
+	 AzWcW6T9pxNL7SD80ojURdYXCspfQs5gLWRfsyNCGBKiJXWrDcOgDabq2VrhJjcugwNN+
+	 afGzPBdgKemlmW7Ok12jpjsL/gGHr57aK7hCernbVH8fkQIIBY5Ffc35l2DVUz5/OLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589282;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	c=relaxed/relaxed; t=1797589340;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hjlmv6xocXsIxvR7GCax8he8Di1sBB8hfwOGZs1JQX0=;
-	b=HSu7/mBHakIkCaQqX4U2GfeQH8ZTrsW/F/GNkHEVFO6UbkhbDDMQQB3n7XmY6Yo4uJW0
-	 RFIWlDzCoJ5LFto0Pyg7gDK0aB+VxdRagbZTXD8II0IyEzdQh/PxPDyG6oWuHpI6kM4H0
-	 wClaxHGol5iY8tqEGCGWWqfN5iTvX3YrdzgbquW19pTyUlfiBTJQ52BhEUQePWRpqj/sg
-	 k4irWLOXFh2Bd0i75h+AehdtLS2QDpsJjcFcR53O7squX3vnY65RoPKUzfLXBuHzTOFdK
-	 3upqOs6JFlmlPYcSt24a9SECk1ToSv63N3YWMXJC3BPX1RusorRj5beNfTX/gM/DUXQ==
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	b=GO20b2Mab3rpfOdv1F5pISa+t+vh9sB66HjAY6WDLkkP28Bwr+w4abwTlqsXR/3IWhWl
+	 vClzX1bx5jCUGVK1fDxcD26x8d7NUpLp6rZkNvH1s6Re/IMWvQadJUojlN2ZcK5HNsSjd
+	 QsLYQbV2HESgR0GqntPbnl27VlgJ3MVWTP1IgV4th52RH8jmp7QWOd2Y109JaTv6AlKKW
+	 qs4j6X3HBuGJeGzchybh7p7X++5m9ZxUlDl6SY0K2ckXGSMKqzzULxKRlRHOGewxFWwSi
+	 T4lN1TUNvo4jNfz2SXtYGLTJ/M9zwWAE2o2SbPRBYExXLZNOeyTaXpSN7kLziyN28Iw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 244941F00AC4;
-	Fri, 18 Dec 2026 10:21:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 20F631F000DA;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589282;
-	bh=Hjlmv6xocXsIxvR7GCax8he8Di1sBB8hfwOGZs1JQX0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=eYt+UcPBLVMh1m+YxSDlaRKcyMefCjsAq0luluCC3TAMqXaRzVgu9uUV8uuIT9VX7
-	 8KgF32z7voN/X3X8xNpSqeMWHZI4hMjb631EmiySZopubsyfX5gjzSFpYfk2oSDNsl
-	 IjK65AU2f+A/UmKKygPJs+fnSWNhMYw1nbU5f2QErBiWQn2s/jbpwiKOGzbrVIgwgB
-	 VJ53oQqoFukRb3Lq3BZfXCgPsnGv5pOlBlHWE8hQaQIKtahz14+vS8TwXQyTo99Hkd
-	 l/Skmgb+PkNmVaZ9SBumOKtyE8NcFeoH/BS4bS2KzRvU5LHNB5BYOj29V55mcef2Lx
-	 L2eBgw5v6V/ow==
+	s=k20260515; t=1797589340;
+	bh=aGJmm2VB7Xtr4pb8ADuhgaFfEtFnEt0uDou770VHtT8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iNp/JJXG8K0dBrlAwTcFNe7wCJrWBh1oYEy4gDgCHST5BwJwfXY+Yo5AryPS7O13m
+	 ASzN7WNi6+/kjsmOoSvR3cchXxJbq7uDCTmkGds7W5SPhke6/64ue8K8H2gq7Q/R7w
+	 clbCX/3b6lc+O63jhwH6WbnflDI039ct4kXXYiEC/NWu05aXgYr1h52TCrawwmbs7k
+	 Ihg400WS7AWRuQ9t+XFMhdFeBGxZkybdpDu5tJpUvAWUVK+Fde6A3tVA0EjK5MSaAq
+	 FkycqyX722MRGV6V9YuUDSM0Nyzb1KOC5kV0NxOaSNys60bbwmssn3Hnb+1b5l1IaC
+	 KejRY13iGI1NA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A90E955231;
-	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: [PATCH v2 2/2] media: i2c: ov8856: implement get_selection pad op
-Date: Fri, 18 Dec 2026 18:21:22 +0800
-Message-Id: <20261218-ov13b10-ov8856-get-selection-v2-2-c137ffb247a5@gmail.com>
-In-Reply-To: <20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com>
-References: <20261218-ov13b10-ov8856-get-selection-v2-0-c137ffb247a5@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	by lkml.kernel.org (Postfix) with ESMTP id A5A8855238;
+	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
+From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:22:03 +0100
+Subject: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,231 +82,228 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589280; l=6811;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=tmNovOdG+wnkXXIL5I3F6ox8TAPYp/JlKXICojiBNCY=;
- b=P+NQhEhCS8pJ6lVh5QnpSoSHYMULgH5kqI2WaJh4BSuoHAkFNaRIgYDNuoGzZ14Y2t9YZjSmy
- 4Q6bA8rZ/GlAVauRCu+6AySKMciXQlI5xu4ocrglZZjwyjQvNe3VWQw
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-max17135-v3-1-812e15abee9d@gmail.com>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+In-Reply-To: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+To: Michiel van Beers <michielvanbeers@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=6283;
+ i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=+xBlm3kQB9gOUlT5oBJRBPa/esmeuvXDPU63sQxRy0o=;
+ b=vT3pQq4LJhP5G+WWErnv22zNL0I7nqtwWWW5bF3k0fyp9eoYobUNgDOsdArNbnlbd+TNlaJK1
+ yudnSNveJKsBdo4WyTn/13PC66nDZeOLe9xMuFlbqORGnAYNvbj3CY5
+X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
+ pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
+X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
+ with auth_id=1444
+X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
+Reply-To: michielvanbeers@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+From: Michiel van Beers <michielvanbeers@gmail.com>
 
-Implement the V4L2 subdev get_selection pad operation for the OV8856
-sensor, reporting V4L2_SEL_TGT_NATIVE_SIZE, V4L2_SEL_TGT_CROP_BOUNDS,
-V4L2_SEL_TGT_CROP_DEFAULT and per-mode V4L2_SEL_TGT_CROP for both active
-and try states.
+The MAX17135 is a power management IC for E-paper displays. It provides
+the source and gate driver rails, a VCOM amplifier with a non-volatile
+preset and a temperature sensor.
 
-The native size is the full 3296x2480 pixel array and the default crop
-bounds are the 3280x2464 active area starting at (8, 8).  Each mode's
-crop rectangle is derived from that mode's sensor window registers
-(0x3800..0x3814) in native array coordinates.  Initialize the try crop
-in ov8856_open() and update it on V4L2_SUBDEV_FORMAT_TRY in
-ov8856_set_format().
+Describe the whole chip, including the pins and settings that a first
+driver does not use yet.
 
-Without get_selection, libcamera logs ENOTTY for targets 2/1/0
-(CROP_BOUNDS, CROP_DEFAULT, CROP) and falls back to guessed pixel array
-dimensions.
-
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 ---
-Changes in v2:
-- Rebased onto media-committers.git next at
-  <fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa> as requested by the media CI
-  robot.
-- Resent as clean plain-text patches without mail-client line wrapping;
-  no functional changes from v1.
-- v1: https://lore.kernel.org/r/CAJ5MVFJB=-uNBm2gErKXbzoZgoEpFV14bJtzFVdc+F=o8RUSAA@mail.gmail.com/
+ .../bindings/regulator/maxim,max17135.yaml         | 173 +++++++++++++++++++++
+ 1 file changed, 173 insertions(+)
 
- drivers/media/i2c/ov8856.c | 88 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 87 insertions(+), 1 deletion(-)
+diff --git a/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+new file mode 100644
+index 000000000000..b6f29ea77b01
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+@@ -0,0 +1,173 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/maxim,max17135.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Maxim MAX17135 Power Management IC for E-Paper Displays
++
++maintainers:
++  - Michiel van Beers <michielvanbeers@gmail.com>
++
++description: |
++  The MAX17135 powers an electrophoretic (E-paper) display. It provides the
++  source driver rails POS and NEG (+15 V and -15 V), the gate driver rails
++  GVDD and GVEE, a VCOM amplifier with a non-volatile preset, and a
++  temperature sensor with an internal and an external diode channel.
++
++  POS, NEG, GVDD and GVEE are sequenced together and are described as one
++  regulator, vposneg. VCOM is a second regulator supplied by the first.
++
++  Datasheet:
++  https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
++
++properties:
++  compatible:
++    const: maxim,max17135
++
++  reg:
++    maxItems: 1
++
++  enable-gpios:
++    description:
++      EN pin. Starts the power-up sequence of the display rails. If absent,
++      the rails are switched through the Enable register and the pin must be
++      low or unconnected.
++    maxItems: 1
++
++  vcom-ctrl-gpios:
++    description:
++      CEN pin. Enables the VCOM output. If absent, VCOM is switched through
++      the Enable register and the pin must be low or unconnected.
++    maxItems: 1
++
++  pwr-good-gpios:
++    description:
++      POK pin. High when all display rails are in regulation.
++    maxItems: 1
++
++  interrupts:
++    description:
++      FLT pin. Open drain, low while a fault is latched.
++    maxItems: 1
++
++  vin-supply:
++    description:
++      Supply of the IN pin, the power input of the chip (2.7 V to 5.5 V).
++
++  vinn-supply:
++    description:
++      Supply of the INN pin, the power input of the inverting converter
++      (2.7 V to 5.5 V).
++
++  vdd-supply:
++    description:
++      Supply of the VDD pin, the logic and I2C supply (1.6 V to 5.5 V).
++
++  maxim,power-up-delays-ms:
++    description:
++      Delays of the power-up sequence. Each one runs from the moment the
++      internal converters have started. If absent, the values preset in the
++      non-volatile memory are used.
++    items:
++      - description: t1, the delay before GVEE starts
++        maximum: 255
++      - description: t2, the delay before NEG starts
++        maximum: 255
++      - description: t3, the delay before POS starts
++        maximum: 255
++      - description: t4, the delay before GVDD starts
++        maximum: 255
++
++  maxim,power-down-delays-ms:
++    description:
++      Delays of the power-down sequence. Each one runs from the moment the
++      rails are switched off. If absent, the values preset in the
++      non-volatile memory are used.
++    items:
++      - description: t5, the delay before GVDD is discharged
++        maximum: 255
++      - description: t6, the delay before POS is discharged
++        maximum: 255
++      - description: t7, the delay before NEG is discharged
++        maximum: 255
++      - description: t8, the delay before GVEE is discharged
++        maximum: 255
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      vposneg:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The display rails POS, NEG, GVDD and GVEE.
++
++      vcom:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          The VCOM output. The voltage is negative; it is given as a
++          positive magnitude from 500000 to 3050000 microvolts. If no
++          voltage is given, the value preset in the non-volatile memory is
++          used.
++
++        properties:
++          vposneg-supply:
++            description:
++              The vposneg regulator of this chip.
++
++        required:
++          - vposneg-supply
++
++required:
++  - compatible
++  - reg
++  - pwr-good-gpios
++  - vin-supply
++  - vinn-supply
++  - vdd-supply
++  - regulators
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@48 {
++            compatible = "maxim,max17135";
++            reg = <0x48>;
++            pwr-good-gpios = <&gpio2 7 GPIO_ACTIVE_HIGH>;
++            enable-gpios = <&gpio2 8 GPIO_ACTIVE_HIGH>;
++            vcom-ctrl-gpios = <&gpio2 9 GPIO_ACTIVE_HIGH>;
++            interrupts-extended = <&gpio2 0 IRQ_TYPE_LEVEL_LOW>;
++            vin-supply = <&reg_epd_3v3>;
++            vinn-supply = <&reg_epd_3v3>;
++            vdd-supply = <&reg_1v8>;
++            maxim,power-up-delays-ms = <30 60 90 120>;
++            maxim,power-down-delays-ms = <30 60 90 120>;
++
++            regulators {
++                epd_vposneg: vposneg {
++                    regulator-name = "epd-vposneg";
++                };
++
++                vcom {
++                    regulator-name = "epd-vcom";
++                    regulator-min-microvolt = <1250000>;
++                    regulator-max-microvolt = <1250000>;
++                    vposneg-supply = <&epd_vposneg>;
++                };
++            };
++        };
++    };
 
-diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
-index 8e5fe1a..37d89be 100644
---- a/drivers/media/i2c/ov8856.c
-+++ b/drivers/media/i2c/ov8856.c
-@@ -101,6 +101,14 @@
- #define OV8856_REG_MIRROR_OP_1			BIT(1)
- #define OV8856_REG_MIRROR_OP_2			BIT(2)
- 
-+/* Pixel array geometry (full 3296x2480 array, 3280x2464 active area) */
-+#define OV8856_NATIVE_WIDTH			3296
-+#define OV8856_NATIVE_HEIGHT			2480
-+#define OV8856_PIXEL_ARRAY_LEFT			8
-+#define OV8856_PIXEL_ARRAY_TOP			8
-+#define OV8856_PIXEL_ARRAY_WIDTH		3280
-+#define OV8856_PIXEL_ARRAY_HEIGHT		2464
-+
- #define to_ov8856(_sd)			container_of(_sd, struct ov8856, sd)
- 
- static const char * const ov8856_supply_names[] = {
-@@ -147,6 +155,9 @@ struct ov8856_mode {
- 	/* Link frequency needed for this resolution */
- 	u32 link_freq_index;
- 
-+	/* Analog crop rectangle in native array coordinates */
-+	struct v4l2_rect crop;
-+
- 	/* Sensor register settings for this resolution */
- 	const struct ov8856_reg_list reg_list;
- 
-@@ -1482,6 +1493,12 @@ static const struct ov8856_lane_cfg lane_cfg_2 = {
- 		.hts = 1928,
- 		.vts_def = 2488,
- 		.vts_min = 2488,
-+		.crop = {
-+			.left = 8,
-+			.top = 8,
-+			.width = 3280,
-+			.height = 2464,
-+		},
- 		.reg_list = {
- 			.num_of_regs =
- 			ARRAY_SIZE(lane_2_mode_3280x2464),
-@@ -1497,6 +1514,12 @@ static const struct ov8856_lane_cfg lane_cfg_2 = {
- 		.hts = 3168,
- 		.vts_def = 1514,
- 		.vts_min = 1514,
-+		.crop = {
-+			.left = 8,
-+			.top = 8,
-+			.width = 3280,
-+			.height = 2464,
-+		},
- 		.reg_list = {
- 			.num_of_regs =
- 			ARRAY_SIZE(lane_2_mode_1640x1232),
-@@ -1533,6 +1556,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
- 			.hts = 1928,
- 			.vts_def = 2488,
- 			.vts_min = 2488,
-+			.crop = {
-+				.left = 8,
-+				.top = 8,
-+				.width = 3280,
-+				.height = 2464,
-+			},
- 			.reg_list = {
- 				.num_of_regs =
- 				 ARRAY_SIZE(lane_4_mode_3280x2464),
-@@ -1548,6 +1577,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
- 			.hts = 3820,
- 			.vts_def = 1256,
- 			.vts_min = 1256,
-+			.crop = {
-+				.left = 8,
-+				.top = 8,
-+				.width = 3280,
-+				.height = 2464,
-+			},
- 			.reg_list = {
- 				.num_of_regs =
- 				 ARRAY_SIZE(lane_4_mode_1640x1232),
-@@ -1563,6 +1598,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
- 			.hts = 1932,
- 			.vts_def = 2482,
- 			.vts_min = 2482,
-+			.crop = {
-+				.left = 16,
-+				.top = 16,
-+				.width = 3264,
-+				.height = 2448,
-+			},
- 			.reg_list = {
- 				.num_of_regs =
- 				 ARRAY_SIZE(lane_4_mode_3264x2448),
-@@ -1578,6 +1619,12 @@ static const struct ov8856_lane_cfg lane_cfg_4 = {
- 			.hts = 1932,
- 			.vts_def = 2482,
- 			.vts_min = 2482,
-+			.crop = {
-+				.left = 16,
-+				.top = 16,
-+				.width = 3264,
-+				.height = 2448,
-+			},
- 			.reg_list = {
- 				.num_of_regs =
- 				 ARRAY_SIZE(lane_4_mode_1632x1224),
-@@ -2143,6 +2190,7 @@ static int ov8856_set_format(struct v4l2_subdev *sd,
- 	ov8856_update_pad_format(ov8856, mode, &fmt->format);
- 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
- 		*v4l2_subdev_state_get_format(sd_state, fmt->pad) = fmt->format;
-+		*v4l2_subdev_state_get_crop(sd_state, fmt->pad) = mode->crop;
- 	} else {
- 		ov8856->cur_mode = mode;
- 		__v4l2_ctrl_s_ctrl(ov8856->link_freq, mode->link_freq_index);
-@@ -2190,6 +2238,40 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
- 	return 0;
- }
- 
-+static int ov8856_get_selection(struct v4l2_subdev *sd,
-+				struct v4l2_subdev_state *sd_state,
-+				struct v4l2_subdev_selection *sel)
-+{
-+	struct ov8856 *ov8856 = to_ov8856(sd);
-+
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP:
-+		mutex_lock(&ov8856->mutex);
-+		if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
-+			sel->r = *v4l2_subdev_state_get_crop(sd_state,
-+							     sel->pad);
-+		else
-+			sel->r = ov8856->cur_mode->crop;
-+		mutex_unlock(&ov8856->mutex);
-+		return 0;
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
-+		sel->r.left = 0;
-+		sel->r.top = 0;
-+		sel->r.width = OV8856_NATIVE_WIDTH;
-+		sel->r.height = OV8856_NATIVE_HEIGHT;
-+		return 0;
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+		sel->r.left = OV8856_PIXEL_ARRAY_LEFT;
-+		sel->r.top = OV8856_PIXEL_ARRAY_TOP;
-+		sel->r.width = OV8856_PIXEL_ARRAY_WIDTH;
-+		sel->r.height = OV8856_PIXEL_ARRAY_HEIGHT;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static int ov8856_enum_mbus_code(struct v4l2_subdev *sd,
- 				 struct v4l2_subdev_state *sd_state,
- 				 struct v4l2_subdev_mbus_code_enum *code)
-@@ -2229,10 +2311,13 @@ static int ov8856_enum_frame_size(struct v4l2_subdev *sd,
- static int ov8856_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
- {
- 	struct ov8856 *ov8856 = to_ov8856(sd);
-+	const struct ov8856_mode *default_mode =
-+		&ov8856->priv_lane->supported_modes[0];
- 
- 	mutex_lock(&ov8856->mutex);
--	ov8856_update_pad_format(ov8856, &ov8856->priv_lane->supported_modes[0],
-+	ov8856_update_pad_format(ov8856, default_mode,
- 				 v4l2_subdev_state_get_format(fh->state, 0));
-+	*v4l2_subdev_state_get_crop(fh->state, 0) = default_mode->crop;
- 	mutex_unlock(&ov8856->mutex);
- 
- 	return 0;
-@@ -2245,6 +2330,7 @@ static const struct v4l2_subdev_video_ops ov8856_video_ops = {
- static const struct v4l2_subdev_pad_ops ov8856_pad_ops = {
- 	.set_fmt = ov8856_set_format,
- 	.get_fmt = ov8856_get_format,
-+	.get_selection = ov8856_get_selection,
- 	.enum_mbus_code = ov8856_enum_mbus_code,
- 	.enum_frame_size = ov8856_enum_frame_size,
- };
 -- 
-2.56.1
-
+2.43.0
 
 
