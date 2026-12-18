@@ -1,64 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599084;
-	b=C8QTaVi3j+1Ba9M398V1e8z1XEtCE8rh4D/y8y+qU7C4X4BY2+8vusMraAuzYT88SHYc
-	 hOJUpnIdyUDrSG0YXzbXBZwVidxMI4C0ZR2BUGtsV+7T9adiDUdyNDGTFhsblDl89JztS
-	 SvIRNiAV6WdYP4NO8eOyXZGjqkybjumlQ3AXw6U+JR2+LqVOVry1OKidLbeeyG4OBC4ov
-	 MA5mHFotWyA3dHC/ViAe9fR6OQl0WcZbJv4yRZP8CnlTq9YTtTeHIEJiZl/pUL6vJIMze
-	 CuqIX2aRS+3DzK3im7O/3SzPB11/3nFYOBJa1WUiGF8ViBk+WOuAM3CrLjqbaAFOcWA==
+	t=1797599089;
+	b=T5ZCu2YnbQjF/TAC26UX6Qhk4MR0gNfrDasFarl73LuVhR7wBd0aV2yWfPOnLq4vJxaX
+	 CRBWRPLQii52cwMCpZQonlodyc8n+RyejuM+Mvg0L2r2ZH4U4vAiEH67Ga5f2crL3XO/h
+	 M1vAP1mBGJI2b1fy9a7/A8a5uBjnhXMbsEeKMVXumTMs+pEd112sAP/0aJz7M94a/dBGn
+	 1H1zKI3UzVElpo38o8437CxmQmziylU2cnQvJ6PJ+iHw2inCM4l7ZfTDZOyBWPFA+JPzr
+	 T8qyuVlUmhuTAOmj/QDDIk7PYH+w6h5NIlu2srXY+Ch7jwMGIfFYyriacI2ZsAQUY8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599089;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3QeIEN7zN1cSCvY0aZBQHY4ciQgo3ubI1dTqh/Z3k58=;
-	b=csPpJqp3au14lWW+9+FzZVgIwXYRXoAQeOsiuiaSjS5H95S2Tc+cQoI5oJop2S+l4hTd
-	 uao6mByjvkXw6qIfO2OJ40N1fOTPkyrJbHe8Me8729iZ3AD+c0x90Yf4cvw6vNV2tocI7
-	 U0FyIf0fBJIgVM2Cs6hWP4Mt9P4tsAmQug9LfBvN4wOZ7L1y//PCCXzxkJhgyixZQ1B1m
-	 lRlmWHXquKxy/Bzmg8GsLmFI6AkzGjtcF3l1HmZvUtEevPin/Mg9h1RzHEzG+2Q7uLFcb
-	 LtKbycaCVQUOw/BV4JryelWkIhNs2AflG/1nT+G/cHER2e+VJ3L+4XdiEd8586hlAcQ==
+	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=;
+	b=XAqynwhEhMkWQ0VPvVcRn4+9xDUDrjJi/NWJ6cqiN8Q6yAX0VoeSyoiQyR+ilPfODWqN
+	 v51IVbiiPhoi1DhcR1sEIntcVLwbhEB6vKNoV1uItcePaTOKUyW8sgZl6+CDEqRribklt
+	 9OHjP93Stx9bjQZEKMPkMmuHlcu/VslvJeU8ZHMTiZG0A+MUnT0oPNqaovBidg0tCH4Fe
+	 LeMZg1FH2aJgo11SpxpnHt1paIVUY7xfQxWVlAQ+Q9RCxHyBAqPiRToyAxkFtopT4k692
+	 iD74pYlIN9kXp+te9idRQgZvglu9nvGj/y2GAblNI8gkar+cIYzZvvTMKWWN7hQoRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6jstNME;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpPbSzmq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 54FA4606A33F;
-	Fri, 18 Dec 2026 13:04:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2D234606A696;
+	Fri, 18 Dec 2026 13:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6jstNME
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AF0B01F000D9;
-	Fri, 18 Dec 2026 13:04:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpPbSzmq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55BF91F000DE;
+	Fri, 18 Dec 2026 13:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599084;
-	bh=3QeIEN7zN1cSCvY0aZBQHY4ciQgo3ubI1dTqh/Z3k58=;
+	s=k20260515; t=1797599088;
+	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L6jstNMEFCHYd/jnaI5k2IQWrUkN4dSx6gebv3Y+uJr5AXPTzaj/aKOAeeaDkf+RM
-	 wTadH9S2m43aB2zTRo0Hm4rUtr5Sj7WoiUX8LtYX6044B7iR+ZCVhKrQo8jPXiNEK7
-	 sPUzC+xz/UkM0ziSL5vLfU2kdAzzYW4hqq9Vn/U6Q3WkWr7bN4Jg6f8tlC5HjEBtsJ
-	 4zmNyP3PnLf1lyD06bjdJAPR0upkoZDrc/oHKD/IPBpmalAWtHfOG7a8BT69odvcJM
-	 aSJ03IXJdFt5ImxaoeQR8C8csCizQq/4+482FZbRZcALq8N/gMnnj2Rs8yzZDDV930
-	 JIxe2YWxxGJhQ==
-Date: Fri, 18 Dec 2026 15:04:40 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Martin Belanger <martin.belanger@dell.com>
-Subject: Re: [PATCH v11 02/11] nvme-keyring: use user_describe()
-Message-ID: <ayUvaJn6uMVJ55Yb@kernel.org>
-References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-2-4f55c49de35a@kernel.org>
+	b=WpPbSzmqoPZm1FBo+3voKkhH7ObUOJOwC3LHxgEHBFATfoS0dnnUG/1vwYnvI8DMx
+	 EnA91OeuLoM3OUOpSwfs6wIsm5o8NV0MFSi+5v+4jpwHKaYz5KljiMaUNQ0AZHjCIb
+	 T3BXLi1eoOq+Q3f2rUSwER7ACFbMTLpreygxtZTxvZ1eQMJ1O1D8RHNjAhrjlPwC1r
+	 IfeUU5Xrg5ADrUWCz9z9kz/3tXMcNVaXAtVzX+346kOwJ/rkeq+4B3V5Mb7h4X/69U
+	 Z/gW/toEFm32bZQ6XIQUFdSOvdLN7r9B0WHS2yQAwZDxpXhY1QGNaQmzxxBv5r6pzY
+	 /5t5MVEI1pZrg==
+Date: Fri, 18 Dec 2026 14:04:44 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 01/23] soc: qcom: socinfo: Add SoC ID for SM7550
+Message-ID: <4xqcpe2i2hdzdo7cjgg6mspvrufc274s2i4hwa47tfd2nvq4l3@tajycms2b2t2>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,57 +78,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-dhchap-keyring-v4-v11-2-4f55c49de35a@kernel.org>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
 
-On Fri, Dec 18, 2026 at 01:58:31PM +0100, Hannes Reinecke wrote:
-> The .describe callbacks are indentical to user_describe(), so use
-> the generic function.
+On Fri, Dec 18, 2026 at 12:24:58PM +0000, Aditya Choudhury wrote:
+> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
 > 
-> Reviewed-by: Martin Belanger <martin.belanger@dell.com>
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  drivers/nvme/common/keyring.c | 9 +--------
->  1 file changed, 1 insertion(+), 8 deletions(-)
-> 
-> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
-> index 87cb51e1f5a7f330af4705f4058f661d15f5984a..04dc2f6007f2576519d6c7eec112fc37137cbbd0 100644
-> --- a/drivers/nvme/common/keyring.c
-> +++ b/drivers/nvme/common/keyring.c
-> @@ -4,7 +4,6 @@
->   */
->  
->  #include <linux/module.h>
-> -#include <linux/seq_file.h>
->  #include <linux/key-type.h>
->  #include <keys/user-type.h>
->  #include <linux/nvme.h>
-> @@ -42,12 +41,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
->  }
->  EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
->  
-> -static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
-> -{
-> -	seq_puts(m, key->description);
-> -	seq_printf(m, ": %u", key->datalen);
-> -}
-> -
->  static bool nvme_tls_psk_match(const struct key *key,
->  			       const struct key_match_data *match_data)
->  {
-> @@ -85,7 +78,7 @@ static struct key_type nvme_tls_psk_key_type = {
->  	.instantiate    = generic_key_instantiate,
->  	.revoke         = user_revoke,
->  	.destroy        = user_destroy,
-> -	.describe       = nvme_tls_psk_describe,
-> +	.describe       = user_describe,
->  	.read           = user_read,
->  };
->  
-> 
-> -- 
-> 2.51.0
-> 
-`
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Br, Jarkko
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
