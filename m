@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614898;
-	b=wlkOVA/Sbm1V0YxGSCieXZqTFRLJ/ApnowEH5oTY1XerMV+hR1KfoH3ncKB7vbuEuCia
-	 6/QgNwCATT2yLZJORxlX3UqRcnJMzRgt569pycCgy76yCiIV7775F6MGrXSEGU1mJLE5g
-	 zbbzDxiEpTaeR+l8J57TLUibRHQuR+ZQ6EoKfdwXXkEvIgZbWSoNzGuCjcy47aJZXd7Ac
-	 9d6jyuch2OsaWQG06NrgBe9JLSorOyS5LfcK0z7N4JwS4o4if1oOiO3ZlpZb8Kr0znn+g
-	 YXN3K4g47lqMaRfMAWu3Ij/0jyAJ0wG43WzHABNOrQRBNqypIxGIGGhKeg3E8FQIk8w==
+	t=1797614968;
+	b=0kSCk/XUiuJvNrbq2ryPzfmjtOIy+LhRqR4xP8QkuFXfKxMci7x/Nc28z9v+Q2Zvz1Ay
+	 1JyaY+kdk7dAejXBFqPDSNo0gkqlGi2va4LP/vEGxRVUg3RLA3T60iLY/waYUoXogPXft
+	 FjwjBMRcmwHu+8Cb/jLpaivzveQcKxi9I6KNvT41NIfGSlSzhEzVYSliPA9sZjObD1i3A
+	 4VbdrZIVhL30mNiTzYsinzDTcyj1yjEgzdERi+UCN3uQGBZwjqvgVZmqVuVT/RYK92L0Y
+	 Thzf467iexSA9ptAIXzS7/1Y6xCEt7fyLgae5KKXEuayRZEh8r65DzAJmLrfCBsbKzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614898;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=fmjsgYmG1kxVt1OhdXW6cfJLDIJyeeV1CBrAckIunzA=;
-	b=rl6pTLAGPc5LyfjS/Jpvip2oNGK8BkzUeuWSt9YR86tF10JwDQXPr6llmXMYb5jAWKjL
-	 6e2vC7O7SFjzf5z/phm48bSuVVC83D88bNaiD+Kq+GS9Yd2roIkCLnM7vYzSzOM4p5mfs
-	 jb4qSSx576lvGqpkelRk01sJ1TYaBwVGh2NSXnoDpPIKqc8EXk6vGzWStqIxyA9Wdt5e9
-	 XbV+2GJfc5CkiHyzpuXDKGdkMCgI9m93tWxK8xj3cysCAzUR8mC4nw/62Q6Whi7QebD1+
-	 NMDX151LYcBBIDnNAXHOINGyclDkLp+kzAj344T4+Ip97pz/OPa5ZOJPjacky6WYsBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614968;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+	b=tAn4WBZf0vL5pY9ovh94/T8AaSOcVPdkkK6tl3cD0AhCCPDQD3WWjShqO9AMJRSw6iR3
+	 lmuv5dh8XfO3KyP2W/N0tr0oBgr00/Cwiv3EpdRIGi3HtkCojuIy3w1XgHYSN6vBSezXi
+	 w9u2Kd+n/OUlJN9+AbpfMdLcYHtQ2ZBP/ZPaT3SSjc7h83/UPR2quCffKCcHQMDc2o+b/
+	 JnZb0xt4ucRwHM1sLsKuEpIRSajM6aZH2rYx7nSYODdOpCWr34bZLvOavsm8okBAUuQ3B
+	 a7JqrkcQaPkZ8bCdG6icxfXiadegd0w4UVkdAanVqonOxyRoPxXQ33+5t07L9dIcLTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yf+6+rrp;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6C7606A32D;
-	Fri, 18 Dec 2026 17:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6C7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yf+6+rrp
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D27A74E41A2F;
-	Fri, 18 Dec 2026 17:28:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EEEE6044E;
-	Fri, 18 Dec 2026 17:28:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 72626103C1006;
-	Fri, 18 Dec 2026 18:27:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797614884; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=fmjsgYmG1kxVt1OhdXW6cfJLDIJyeeV1CBrAckIunzA=;
-	b=yf+6+rrpJGvmcww1ZWTcGh4//Ex5YttLNZ4be3aaWklcjsEndoHLsye3IgWhCuRD004TLQ
-	0AA2Odi4bkXx6ulGmGjMRuZ6Ta1km/sKwFPWQWyiK3ZJ5O5lj0QzuxbZFJx3zsBlKZ6tTd
-	3XhaGM1EVzu5pLZAD++WuzTItu3riRFkR6upTiyXeAJSwFol22v+exjQ8qTH+rT/i77ppS
-	PvS3RJ0WWOZ6saQ8bRSSrgIulz5y09iRhXANDTNmyPT9RLDP21i0G+bzA5qD8+2mAXyUDX
-	/aZ0eeGdbOz33US9yWWogeBTnRsOaY4/gTz+nV2MD8xCGzVbJt7VbIsIdSAweg==
-Message-ID: <5ef0c3d0-fdef-4923-b6d3-1a099ff432c4@bootlin.com>
-Date: Fri, 18 Dec 2026 18:27:56 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED03606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED03606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-847e2926d94so2653918a34.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:29:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797614967; x=1798219767;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+        b=MSSPjBRPr/2QfCZsbcFX3QnMBf5PFpN8f6haYj5fnbLtY9JRdqCiHsjTlbasfGn4St
+         r3qBmsROUPGyBFqKkCP2SZdlIrVSnh5i/z3oBVf0N2LCnszL/bktphh9Riz9St7dXff3
+         d/bfRklhyPC4Im2RP0HlDiwJfUn1Lw6wpmCJiXOCX/HrDRcEvgqC3FKBjKZUdUG9kZ+s
+         lkGGEwbnYgmpJYwzTug+HSbUL4XpcALGSa04FnU5LJw05iNYztR975RCTp88Dl1AHsh1
+         kVxGb0Nki1EN3g4YTX8syeV4H6MpQyYpR4URIf5Jhrhi9lgdXwG8PWt/fdCmdFrf9p04
+         Qq7A==
+X-Gm-Message-State: AB4q+uGFl7lbO1yW7KlSr/NiQw7zTR5IgN/Sske1EglJCFjFdvkQ5vJ+
+	9dbldVmU5/VYuygn9V5xFPrcTTI6YFZbLAFAZeJVuBZibvXnmy3czO+G7cZfDNtybl/a/XlVru/
+	rau+NNs2RxI6sJCkUZaGV5mVf7aJdwnfK3OXWcUnBJH2GbyyIvpXCgsAhqfQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,111 +57,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two CRTCs
-To: Oarora Etimis <oaroraetimis@gmail.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Melissa Wen <melissa.srw@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
- Harry Wentland <harry.wentland@amd.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>
-References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-Received: by 2002:a05:6808:4fe7:b0:56c:b022:adac with SMTP id
+ 5614622812f47-583c00da5fcmr2368147b6e.26.1797614967292; Fri, 18 Dec 2026
+ 09:29:27 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:29:27 -0800
+In-Reply-To: <6aa70858.f81106d8.2ab401.0038.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b256d77.32c8cf76.1cd9ff.0002.GAE@google.com>
+Subject: Re: [moderation] KCSAN: data-race in __rb_reserve_next / rb_iter_head_event
+From: syzbot <syzbot+530af6f1e5c230588975@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	mathieu.desnoyers@efficios.com, mhiramat@kernel.org, rostedt@goodmis.org, 
+	syzkaller-upstream-moderation@googlegroups.com, vdonnefort@google.com, 
+	zhujun2@cmss.chinamobile.com
+Content-Type: text/plain; charset="UTF-8"
 
-
-
-Le 18/12/2026 à 14:26, Oarora Etimis a écrit :
-> Hold vkms_output->lock across event handling and the composer_state
-> update in vkms_crtc_atomic_flush(), drop the now empty
-> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
-> lock.  With two CRTCs in one commit this avoids the old begin/flush
-> split re-enabling interrupts while the second output lock was held and
-> deadlocking the vblank hrtimer.
-> 
-> Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
-> Cc: stable@vger.kernel.org # v6.19+
-> Reported-by: Joel Winarske <joel.winarske@gmail.com>
-> Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
-> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
-
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-
-> ---
-> Joel's configfs two-CRTC reproducer triggers lockdep on
-> vkms_output->lock, or a CPU stall in the vblank hrtimer without lockdep.
-> 
-> Stable backport note: v6.19 uses struct drm_atomic_state * in
-> atomic_flush(), so context adaptation is needed there.
-> ---
-> Changes in v2:
-> - Also hold vkms_output->lock across event handling in atomic_flush(),
->    keeping event_lock under it.
-> - Link to v1: https://patch.msgid.link/20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com
-> ---
->   drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++--------------
->   1 file changed, 2 insertions(+), 14 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-> index ab8ef23d93c4..42c278760f4b 100644
-> --- a/drivers/gpu/drm/vkms/vkms_crtc.c
-> +++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-> @@ -159,23 +159,13 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
->   	return 0;
->   }
->   
-> -static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
-> +static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
->   				   struct drm_atomic_commit *state)
-> -	__acquires(&vkms_output->lock)
->   {
->   	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
->   
-> -	/* This lock is held across the atomic commit to block vblank timer
-> -	 * from scheduling vkms_composer_worker until the composer is updated
-> -	 */
-> +	/* Keep event handling and composer_state update atomic for vblank. */
->   	spin_lock_irq(&vkms_output->lock);
-> -}
-> -
-> -static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
-> -				   struct drm_atomic_commit *state)
-> -	__releases(&vkms_output->lock)
-> -{
-> -	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
->   
->   	if (crtc->state->event) {
->   		spin_lock(&crtc->dev->event_lock);
-> @@ -191,13 +181,11 @@ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
->   	}
->   
->   	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
-> -
->   	spin_unlock_irq(&vkms_output->lock);
->   }
->   
->   static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
->   	.atomic_check	= vkms_crtc_atomic_check,
-> -	.atomic_begin	= vkms_crtc_atomic_begin,
->   	.atomic_flush	= vkms_crtc_atomic_flush,
->   	.atomic_enable	= drm_crtc_vblank_atomic_enable,
->   	.atomic_disable	= drm_crtc_vblank_atomic_disable,
-> 
-> ---
-> base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
-> change-id: 20261218-vkms-lock-scope-77f74f231121
-> 
-> Best regards,
-> --
-> Oarora Etimis <oaroraetimis@gmail.com>
-> 
-
+Auto-closing this bug as obsolete.
+Crashes did not happen for a while, no reproducer and no activity.
