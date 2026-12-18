@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621724;
-	b=tMzn5K1VqLFGISKc/xtHVRrl1dX8HU/avhjUF1TjaWdI38WYzlza7y5kmM7Kz6+/2Shj
-	 Aq3VvBdUdyEEFLQ4qpPfvExX+CycOur5eIaUEKVGBRPDihAYMWaLp96H7ISPK64Ft+u8E
-	 Z4dNTAExVbt7kmW7gV0uMyKgQqxsAaW9sOMiEMcItoic8/h20pK7b6/A7759YJI0EhPrw
-	 QhloqL6umSNiHu1KPMDVvKfH1/QjHel94Jnm5JVqMiBbGe6ZqYd+7VAxcWqn8axIYY2dL
-	 35gGryB3/rxb+K0/+OglVBbhEjlc5pRbA+t5KMx7SJw5Ih/SiyQyohpS5TDZEzbsxbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621724;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sTFwUVdlR+tStQnhGsKoy7b9Tq5edUmeVHAaN3EI6tc=;
-	b=nvlRHTf4ck3f6sYlkkrnDvqLyoGhpaCFh1K+IZVsHuDVg2H4gm/lc7E+lldfbQUByONS
-	 nHAdGwZHRTE8L+fRBMBPZKgrXQDBDpTduAuzwpWVuFWRHk2IB0WKzm3W032Jv9PSPlkDK
-	 ubIDLUt9HwYhgq29Y3RfQh/LQmdBxoCExui7qVkqozdIKv0OfTkXt1zXj8KKFIgyo9F7D
-	 0JRpFo7LdmzVNecsbEFtf0UzoGLZkguMx7LuyQzWHg+1G4OSEibQvNrIPqSV9oxhdp5dg
-	 KfYXOArvPFnIaUpD93zqcd3b5yzG4tGDZ0CUQJfNr3oEWDqf1clbpoWmXzn3ehu+42g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lNsO/U7f";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797621738;
+	b=J4W7PbXqunl5I6KwvqtPYklKiVvZchvVmCsdXxUOk2BCMYVyR+Zp6gV4N7e7+0Wujcuh
+	 fCyouJQARaPPQdKzoNEO4JNzsc7aMkZBT+DuSnaVQuMfh6qHd0c8GgGmXojkCSsMnObpg
+	 OCkTvbcJH4AJAV1R3IcwxeO0gFPQYFgxxtUDEZxqzYxahLwCLrULflDv5Ie71f7jqUQLm
+	 LqAqvDkP2TCWXLwH/6m9uhAfEfMF2/zGvw3ZuWTc09uyrXfRZ2XNmI0lrvHWA+t6wKsWw
+	 zR0ls9ZfQPXEGkeiRxxwqTka4a9OypdxytncDAzC+U/NWAlTm0HoTQOfN6bY4SlN7dQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621738;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Rm/CFu5vyVqvXavJYxp1PeP3Rf+LA5Y3bZm9fDCNswA=;
+	b=ES8K67Od2SSbWFAE8FhQa56TrDKQf1sTLovkalTeLgCMkTmvmQnlBHRb81bVz7ZfJVh/
+	 w9NJBGYVzcaUmW6QbRBFT4ud4hxij5kBlvVJy+Vn8/Qa4RiuR3hdJPK/20dm73aKcHjKm
+	 39WwTI7eIKveRw+n5RJbkrYpQlNVa7FA18OCn+IdZ0cXvMENdbugF1/XPvc66L7hmBreb
+	 NSQJXz0SlraZgIUzI2wpqppfqSEiLxVj3cJJKV3ndom2PeccKzoBb5eiWhKuLNMv5RZiA
+	 86SxGhg9OgO4Zfx9Dplk2+BWHFWST/pU8DIvXLJh995tXZFJSAPEwViUDfU77v1FaQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="eR4Pt7/C";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.34
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013034.outbound.protection.outlook.com [40.93.201.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CFE606A33D;
-	Fri, 18 Dec 2026 19:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA1F606D8C1;
+	Fri, 18 Dec 2026 19:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBA1F606D8C1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNsO/U7f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779CC1F000D9;
-	Fri, 18 Dec 2026 19:22:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621724;
-	bh=sTFwUVdlR+tStQnhGsKoy7b9Tq5edUmeVHAaN3EI6tc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=lNsO/U7fEBA+ZPNoJLpehHCEo9RphGcoaxVzckIgGW1LxRVxr12Qp7sSG21WUAnS5
-	 txiQCboCXqYHyfCJVUMFS8/LQUVOfs71+c0FlLEI7TJoGHyqsJ/WVXB7f3aDCuptYU
-	 g0Db8caT36pwiROAcRZIz/Ve0SP5XiOVAEWceZnQsB595PnbvlTMD3jY/jGHAsSKK+
-	 ffysfZkcLXjtv9+zksGYU9nt2YFSIWh6hrrTwYy3YLdu2MJOQ+jyrHkhUfM65g2TP3
-	 T4ulc0eCsS+Rs1PqUUipVzPn3o2UhYBNQUc/gbrwDuNVoQRZ6zkIx+YPPUfOk2CFre
-	 wAjfstt+pdTzw==
-From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:34 +0100
-Subject: [PATCH RFC 36/83] pipe: let a consumer claim the buffers at the
- tail
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eR4Pt7/C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=agW/w+cxTL03sBVcThPrnva5U66sfGrVzv5S4T5gRa8ERkMGzOLXxqL8Aun09XH+iJ4ToYg7z6EBTPoF8rtRe5b3Slz8E4bgMO2ynEFT5zlhkRdD3pDlJKVUa0DW+yze5E+8oq8HivDOst3wPjrfTLrkpRHV22fDiJCw7MrP32Sm0GXVYAd7h0jB/OYmzDuLcJJU4FtCZ/EDzHFwt6EMVXtvDVgcgNYSwdEpyqMrvypz4pwPAHTYir8LIEtU+qEy9uk773LZzWBx9+PXR+Zpepp/zppyjWvu8ADH9211F2lVBiUkc5v7Fp8z5qZL/Az9cTJEdaBtTVUTQfKmYRBrgg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Rm/CFu5vyVqvXavJYxp1PeP3Rf+LA5Y3bZm9fDCNswA=;
+ b=YDfLpC1v3QvIqtBWh4s3i0KwIyhBBk1Sbb+1IK2y2BLUkNhEIgIP2M/FrvqaI0K3QDcdAm8hea3B4CBVFjay/jBkvIetUDfABjUxRvmacH4M1Z+98eR84B93TMdmVsZAEEiiVHVDS5BN3x4M1g+SILlGgeLZr+/z0euJ/QNuzAafLM9vtVLqOJCbBW8yEp0JH+PDdqRj+0Pa6Ml7r2TW+NMvRz0qW6sy4B6CHTMgTUy+IL5pfWzdPSzi5Qk5E9OwOxGoK2irtC9bPg6jLTsL7XYP2i/chHPbfNVFVI2svrsDp4liJy63Ql4qorp2cnl/mfcgz0G/VAOGn7ylDEVuXg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=163.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Rm/CFu5vyVqvXavJYxp1PeP3Rf+LA5Y3bZm9fDCNswA=;
+ b=eR4Pt7/C1HHbZvY13JMmlex0Nhew8pHkT7gHlrTZGOKYc5AMN6jEOsil/MZKvqKnjDSKlSutboAKixgUvBs+Xum/pWkSf+BIdA8iAoyoWhAyneGfFDu12wT+BYT69wl2yl8uJ3cTgeJQh7vOjeL2B+rWTPa+xVAHqtne0BAeVUo=
+Received: from CH0PR03CA0295.namprd03.prod.outlook.com (2603:10b6:610:e6::30)
+ by SJ5PPFC41ACEE7B.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::9a0) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 18 Dec
+ 2026 19:22:12 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:610:e6:cafe::3a) by CH0PR03CA0295.outlook.office365.com
+ (2603:10b6:610:e6::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 19:22:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.0 via Frontend Transport; Fri, 18 Dec 2026 19:22:11 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 13:22:10 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
+ 2026 11:22:10 -0800
+Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 13:22:09 -0600
+Message-ID: <56f02a7b-6bfe-bc97-ec05-599a64e6d754@amd.com>
+Date: Fri, 18 Dec 2026 11:22:09 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,765 +105,253 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH] accel/amdxdna: Fix GEM lookup use-after-free in
+ aie2_config_cu()
+Content-Language: en-US
+To: Ziyue Luo <yyymoon3@163.com>, <mamin506@gmail.com>, <ogabbay@kernel.org>
+CC: <kees@kernel.org>, <gustavoars@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+	<linux-hardening@vger.kernel.org>, <stable@vger.kernel.org>
+References: <20261218110517.39666-1-yyymoon3@163.com>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261218110517.39666-1-yyymoon3@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-36-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
- Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
- Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
- Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
- linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
- Jens Axboe <axboe@kernel.dk>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=27298; i=brauner@kernel.org;
- h=from:subject:message-id; bh=kkPG8EAq2W44T1Wp+qweQZkxA0oSrNQuxPa+4z/Mv6I=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYbYVdWqpCQXqSyrILJYSb3P43YT0S6ST2tRb
- IXDhjg4HRmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG2AAKCRCOsFbVPuyx
- La2eD/sGeOHsq0S9dfoYe9EREODtJEmUnGui99D3p/t0WPlwRIEnWma0AM22wdBOYQ8ZX2bjUz6
- R/VfMyZ5LitGqEGJM4zz4HBplFN/AHA0szYIeVnsEa+Yi3IpI9g4wx7NK+RSgUZOhjK4XU34t7m
- myE1A0i3Sh5f27KXYPcR5atIdHaqloRq+sUey/mVtyucVG12D3ebyC0bSJNwqmCB3HzdfgRqkpJ
- PYGgbT6Y5IQj6dTLX9ppBoANrO0EELLrSb+jMNa0Iu10zmzMqaYI6gTM7sHdYalB/rAvA2y1QGU
- 7bI9ERNzOspOcjk8gHNxwluTuYO6APCeY5BqHYXRnRwz2aSwchoTZX7TML6H/Jri5b/d/vhCoOA
- NC30Z/tiGpFBfpd2bsAnrMJm4wlnrG+vzFW3a93sdg9ADRXn7N1PXK/afDa3ld1TPMmoB8AzH/+
- aMR09ttJDBpVUW8GKAnM76K03G0rsdlahKBsehKapzAMJrgolcnsGsomCl1mLt96Sq0BgaTeRSn
- Pe8DyxRSGHYXD5SG+zKsw2RIc1/mT+q4HGst5BKELElWHgDdUryW+a1DTGTItlIf6zz0tTVpI0t
- M65a58777MpyLK7IJ3B+9J3gNAJd4NkMqFMclTmB7UFEXuRCfazXTiBjYjXM0vLr05iLHkZ6YcO
- kWSr4XJqpMf8BYQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SJ5PPFC41ACEE7B:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5b6e94ce-053d-4392-6e93-08df5d3c3705
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|22082099003|18002099003|261102123227099003|10067099003|261026121527099003|261028144727099003|56012099006|261026140227099003|261021123027099003|261022075727099003|261021121427099003|261009223027099003|261022105027099003|6133799003|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	3xBu/cXOtiSMm19HGdX7OZYtNOYyX8bnjg/ZTytsvv2PKFVuq1p1Z+Bx7dF9iNHtKM7aPc/Oxs6Q/LrUGOXzqOt46uP389NsA34SVkhEYqqtuJF8yIJsexrVhR7UUTnwG2qcGwefAxS0ytLlDcc7yj0/7cwD8HWlfCRJHRjCbdWaF6sHjO4IknsCew5s6/emubrHTO21Ry5kaLL1h62G/0eHg1rv+LLR/4aG/+YvwU5nboWzWMgSP4R4mcmGp5UFSEb/G5I4e0DTkgEla+1iVv7A+LiSsa7TGJg7pM1UcJ4c1O/1LCFjCRnjFwcKZ+Fk2BqCbRORL2/pZCvN4ad+YbukmKfLqMZ8wL5bm/2D8AbFZwJUocFQmp4xNSef4jkZtXFoSiR8sSv7Z7GlXNFsAda/Hmx+sZY3EGWQpH12mRXs3J9nTeF0Neq9VePcXo6q0uPiN/e5oen3mWZH5DAc+gZpNT+ky3UaOtFM0+970WYjEzEUNXaUGJ/X74G1AMMUrUiv8P8ClVGCQlBoMl2XVCzc6A3JxzrY1KRN1B2zS6HvNyzlNwYrFTKmz7YVubijtFVIPOIs+LR2C5AjrEK83EHeeFOZZ/rgNNX3xZoYqlWC5CO2UPRL17kKF9NaYgH5bG2TZnLSUQ9zziAX8GWJLUo6bJOtNewzjarjA+5euc39GGQL1QTlJa/lS35OZop8dXV+wseOSUFE2ZLDJpR20A==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(261102123227099003)(10067099003)(261026121527099003)(261028144727099003)(56012099006)(261026140227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261009223027099003)(261022105027099003)(6133799003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	r2ROPlUcpaxsRh9y0bCkau1WndzRqhTlQjjFQLt5O3pPXY+WC/LBcNaXqqdn/mwE5DqFj5mcG9qJxYznx/WKVbeCGyxclVReAeDN6ejPoC4U0jgzpWqn1nYpOcAIrcUJkOka1HjHQ1AveB4sg1t1ivjtCAGom/XvzeEyxU4hhZskpRNYHMTN4lrFg3i627C/D4YKBAH8waX898kSE6BdHBVKs7+JkKCHKEUWNP1LTl6TQJiZlwpndX0sPAclVdbvHk7BpVILIPxNX/vWXRz4tvf88bcYpp2wdYzPmnsR8NMVgU+ABjbEUz7VQJAstajI+FfYz31tKEGEu4kH/VImwq8VLbZWw4jDTcg/r56tmd/948fCoqH5tD3pB2XHBxMJgu/zYiJaMeZz+2XU78xfLh05NN6PQFWvxH1uw1iq9TN9suBUYqW8tWzXoPd6JTvW
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:22:11.0862
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b6e94ce-053d-4392-6e93-08df5d3c3705
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFC41ACEE7B
 
-Currently, a consumer that writes the data of a pipe out to a file or a
-socket holds the pipe lock while it does that. To stop that we need a
-way for the consumer to keep the buffers to itself without the pipe
-lock.
 
-Add pipe->claimed. A consumer sets it with pipe_claim() to the number
-of buffers at the tail that it is going to use and can then drop the
-pipe lock. The buffers stay in the ring:
+On 12/18/26 03:05, Ziyue Luo wrote:
+> aie2_hwctx_cu_config() saves the raw userspace CU configuration
+> (containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
+> resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
+> cu->cu_bo).
+>
+> While the initial call from aie2_hwctx_cu_config() runs synchronously
+> inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
+> asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
+> worker (aie2_sched_job_timedout()) and from device resume
+> (aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
+> xdna->dev_lock.
+>
+> When userspace closes the DRM file concurrently, drm_file_free() calls
+> drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
+> drm_gem_release() walks file->object_idr, drops GEM references, and
+> calls idr_destroy(&file->object_idr) without holding file->table_lock,
+> and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
+> result, aie2_config_cu() can call drm_gem_object_lookup() on a
+> client->filp whose object_idr is concurrently being destroyed or has
+> already been destroyed, causing a use-after-free.
+>
+> Validate the CU configuration and resolve each CU BO's device address
+> synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
+> store only the resolved device addresses and CU functions in an internal
+> struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
+> without accessing client->filp.
+>
+> Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+> ---
+> Note: This issue was identified during an AI-assisted static code audit.
+> The full call chains and preconditions (including drm_file_free() calling
+> drm_gem_release() without file->table_lock before postclose,
+> amdxdna_drm_close() blocking on xdna->dev_lock held by
+> aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
+> backing heaps remaining held by client->dev_heap_xa until after
+> amdxdna_hwctx_remove_all()) were manually traced and verified against
+> drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
+> checked with Sparse (C=2); no hardware runtime testing was performed.
+>
+>   drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
+>   drivers/accel/amdxdna/aie2_message.c | 29 ++++---------------
+>   drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
+>   3 files changed, 52 insertions(+), 31 deletions(-)
+>
+> diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+> index 9c6b7353c..b474c156c 100644
+> --- a/drivers/accel/amdxdna/aie2_ctx.c
+> +++ b/drivers/accel/amdxdna/aie2_ctx.c
+> @@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+>   {
+>   	struct amdxdna_hwctx_param_config_cu *config = buf;
+>   	struct amdxdna_dev *xdna = hwctx->client->xdna;
+> -	u32 total_size;
+> +	struct amdxdna_hwctx_cus *cus;
+> +	u32 total_size, i;
+>   	int ret;
+>   
+>   	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
+> @@ -954,13 +955,41 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+>   		return -EINVAL;
+>   	}
+>   
+> -	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
+> -	if (!hwctx->cus)
+> +	if (config->num_cus > MAX_NUM_CUS) {
+> +		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
+> +		return -EINVAL;
+> +	}
 
-- Writers see the slots as used. They may still add to the last claimed
-  buffer but only behind what the consumer is writing out.
-- Nothing is lost if the write fails or comes up short. The data is
-  still in the pipe.
-- A resize moves the buffers to a new ring but they stay the first
-  ones from the tail. The consumer must not keep pointers to them
-  across the unlock though.
+The MAX_NUM_CUS check should go above the struct_size() computation.
 
-All other tasks that want data treat a claimed tail like an empty pipe
-that still has writers. Whether there will be data for them or EOF is
-only known once the consumer is done. Readers and splice() wait or fail
-with -EAGAIN if they don't block and poll() reports neither EPOLLIN nor
-EPOLLHUP. FIONREAD keeps counting everything that is in the pipe.
+And the same check in aie2_config_cu() can be removed?
 
-tee() would duplicate data that is about to be removed so it waits as
-well. Like splice() between two pipes it does that once it holds the
-locks of both pipes. Currently, both sleep on the lock of the input
-pipe there.
+Thanks,
 
-When the consumer is done it takes the pipe lock again, removes what it
-wrote out and calls pipe_unclaim(). The readers only need to be woken
-and get SIGIO if the claim turned someone away. A splice() out of a pipe
-must not send SIGIO for data that the readers were told about when it
-was written.
+Lizhi
 
-So pipe_claimed() sets PIPE_CLAIM_WAITERS in pipe->flags when it finds
-the tail claimed. poll() and the wait conditions call it without the
-pipe lock. It sets the bit and then looks at the claim again while
-pipe_unclaim() clears the claim and then looks at the bit. With a full
-barrier in between on both sides one of them sees the other. Tasks that
-sleep are on the wait queue before they look.
-
-On the pipe lock a waiter that a new caller took the lock from gets it
-next (cf. MUTEX_FLAG_HANDOFF). We need the same for claims. For example,
-P1's write fails and P1 immediately tries again, over and over. Each
-time P2 which waits for data is woken but P1 claims the tail anew before
-P2 gets to look.
-
-So we queue tasks that sleep because of a claim. Each one puts a wait
-entry on pipe->rd_wait that stays there until it has the tail or gives
-up, like the waiters of the page lock and of a percpu rwsem do (cf.
-wake_page_function() and percpu_rwsem_wake_function()). Wakeups for
-data carry a poll key and pipe_claim_wake_function() ignores them. Such
-a waiter is only woken when a claim ends or the waiter before it is
-done.
-
-Like pipe_unreserve() pipe_unclaim() only records the wakeup in
-pipe->wake_pending and we do it once the pipe lock is dropped. Whether
-SIGIO is sent is still decided when the claim ends. Only the signal is
-sent later.
-
-A consumer that copies in batches claims the next batch before the pipe
-lock is dropped. The wait of the readers isn't over then. They aren't
-woken and get no SIGIO and we set PIPE_CLAIM_WAITERS again.
-
-If the tail isn't claimed again pipe_wake_claim_waiter() wakes up the
-first waiter and marks its wait entry with WQ_FLAG_WOKEN. Only that task
-is woken, with wake_up_process(), and SIGIO is still sent. The tail is
-free though and the waiter has to come and take it. A task that is
-running may take it first.
-
-If the tail always went from one sleeping task to the next every task
-that comes while it is on its way would be turned away and sleep as
-well. The page lock had that problem and commit 5ef64cc8987a ("mm: allow
-a controlled amount of unfairness in the page lock") made its waiters
-take the lock themselves first.
-
-A waiter that finds the tail claimed again stays where it is. When that
-claim ends its wait entry still has the mark so it has lost the tail
-once and now we hand the tail off to it. The entry is marked with
-WQ_FLAG_DONE as well and taken off the queue and pipe->claimed becomes
-PIPE_CLAIM_HANDOFF so the tail looks claimed to all other tasks until
-that task has picked it up. Callers that don't block get -EAGAIN for it
-like for any claim. In both cases the waiter that got the tail tells the
-next one when it drops the pipe lock, like the end of a claim does.
-
-If no one waits or nothing is left everyone that was turned away is
-woken. A task that gives up because of a signal leaves the queue. If it
-was woken for the tail or got it handed off the next waiter is woken,
-immediately if the tail is free and otherwise when the claim on it ends.
-This way tasks that sleep behind a claim are woken in the order in which
-they came and a waiter that was woken only loses the tail to one more
-claim.
-
-We only queue tasks that sleep though. A reader that doesn't block can
-get -EAGAIN every time next to a consumer that fails and immediately
-tries again, where today it sleeps on the pipe lock and ultimately gets
-it. Callers that don't block get no place in a queue in the kernel's
-locks and message queues either: mqueue, msg, tty and the trylock of an
-rwsem or a spinlock.
-
-io_uring retries a read from poll up to APOLL_MAX_RETRY times unless the
-file is O_NONBLOCK or the read is RWF_NOWAIT. Then it hands the read to
-a worker where it blocks and is queued.
-
-The queue also keeps a lot of readers from all being woken for every
-batch that one of them copies. With 256 readers that read 1 MiB at a
-time into memory that has to be faulted in and a version of this series
-where everyone was woken they read 0.27 GB per second with 6.9 million
-context switches per GB. Currently, they read 1.6 GB per second. Woken
-one at a time they read 2 GB per second with 32 thousand context
-switches per GB, with any number of readers.
-
-pipe_wait_unclaimed() is the wait for a claim. Every consumer that finds
-the tail claimed uses it, whether it waits for data or not, and callers
-that may not block get -EAGAIN from it. Currently, they all sleep on the
-pipe lock for as long as the write takes, even with O_NONBLOCK, and
-can't be stopped or frozen in the meantime. There's no reason to copy
-that.
-
-The caller must not have taken anything out of the pipe yet. Then we
-can make the wait interruptible and restart the system call after a
-signal. The handler runs and the call goes on waiting afterwards, with
-SA_RESTART or without. SIGSTOP and the freezer work and userspace never
-sees -EINTR because of it.
-
-That changes what a signal does to a read() though. Currently, a reader
-that sleeps on the pipe lock only sees a signal once it has the lock and
-then it finds data or an empty pipe. A signal without SA_RESTART only
-makes a read() fail with -EINTR if the pipe is empty then.
-
-A read() or a tee() that waits for a claim is restarted instead. If
-the claim takes all of the data the restarted read() waits for more
-where it failed with -EINTR before and a signal that was meant to end
-it is missed. aio and io_uring can't restart a read() and complete it
-with -EINTR, as they do on an empty pipe.
-
-F_SETPIPE_SZ can't shrink a pipe below what is in it and claimed buffers
-are in it. Currently, such a resize sleeps on the pipe lock until the
-consumer is done and then works. Now we wait for the claim if the
-claimed buffers are all that is in the way and fail with -EBUSY for
-O_NONBLOCK.
-
-The private pipe of a task is never claimed as no one else can see it.
-Nothing claims anything yet.
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/pipe.c                 | 337 ++++++++++++++++++++++++++++++++++++++++++++--
- fs/pipe.h                 |  14 +-
- fs/splice.c               |  22 +--
- include/linux/pipe_fs_i.h |   6 +
- 4 files changed, 360 insertions(+), 19 deletions(-)
-
-diff --git a/fs/pipe.c b/fs/pipe.c
-index 390af8dd2c1c..b81f44799922 100644
---- a/fs/pipe.c
-+++ b/fs/pipe.c
-@@ -27,6 +27,7 @@
- #include <linux/watch_queue.h>
- #include <linux/sysctl.h>
- #include <linux/sort.h>
-+#include <linux/sched/task.h>
- 
- #include <linux/uaccess.h>
- #include <asm/ioctls.h>
-@@ -108,21 +109,49 @@ enum pipe_wake {
- 	PIPE_WAKE_WRITERS	= BIT(0),	/* all tasks on wr_wait */
- 	PIPE_WAKE_SPACE		= BIT(1),	/* wr_wait: there is space */
- 	PIPE_WAKE_SPACE_SIGIO	= BIT(2),	/* SIGIO for the writers */
-+	PIPE_WAKE_READERS	= BIT(3),	/* all tasks on rd_wait */
-+	PIPE_WAKE_SIGIO		= BIT(4),	/* SIGIO for the readers */
- };
- 
-+static struct task_struct *pipe_wake_claim_waiter(struct pipe_inode_info *pipe);
-+
- static noinline void __pipe_unlock_wake(struct pipe_inode_info *pipe)
- {
- 	unsigned int wake = pipe->wake_pending;
-+	struct task_struct *next = NULL;
- 
- 	pipe->wake_pending = 0;
-+	if (wake & PIPE_WAKE_READERS) {
-+		if (!pipe->claimed)
-+			next = pipe_wake_claim_waiter(pipe);
-+		/*
-+		 * If the tail is claimed again or @next is woken up for it the
-+		 * wait of all other tasks isn't over. @next can read the tail
-+		 * so its SIGIO stays.
-+		 */
-+		if (pipe->claimed || next) {
-+			set_bit(PIPE_CLAIM_WAITERS, &pipe->flags);
-+			wake &= ~PIPE_WAKE_READERS;
-+			if (!next)
-+				wake &= ~PIPE_WAKE_SIGIO;
-+		}
-+	}
- 	mutex_unlock(&pipe->mutex);
- 
-+	if (wake & PIPE_WAKE_READERS)
-+		wake_up_all(&pipe->rd_wait);
-+	if (wake & PIPE_WAKE_SIGIO)
-+		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
- 	if (wake & PIPE_WAKE_WRITERS)
- 		wake_up_all(&pipe->wr_wait);
- 	if (wake & PIPE_WAKE_SPACE)
- 		wake_up_interruptible_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
- 	if (wake & PIPE_WAKE_SPACE_SIGIO)
- 		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
-+	if (next) {
-+		wake_up_process(next);
-+		put_task_struct(next);
-+	}
- }
- 
- /* pipe_unlock() for a pipe that has files. */
-@@ -431,6 +460,271 @@ static bool pipe_read_made_space(struct pipe_inode_info *pipe)
- 	return pipe_clear_nospace(pipe) || pipe->space_waiters;
- }
- 
-+/* pipe_claimed() found a claim. Leave a mark for pipe_unclaim(). */
-+bool __pipe_claimed(struct pipe_inode_info *pipe)
-+{
-+	set_bit(PIPE_CLAIM_WAITERS, &pipe->flags);
-+	/* Pairs with the smp_mb() in pipe_tail_freed(). */
-+	smp_mb__after_atomic();
-+	return READ_ONCE(pipe->claimed);
-+}
-+
-+/* Claim the @nr buffers at the tail of @pipe, which is locked. */
-+void pipe_claim(struct pipe_inode_info *pipe, unsigned int nr)
-+{
-+	if (!pipe_is_private(pipe))
-+		WRITE_ONCE(pipe->claimed, nr);
-+}
-+
-+/*
-+ * The tail of @pipe, which is locked, is free. If a task was turned away we
-+ * record the wakeup and perform it once the pipe is unlocked.
-+ */
-+static __always_inline void pipe_tail_freed(struct pipe_inode_info *pipe)
-+{
-+	/*
-+	 * Pairs with the smp_mb__after_atomic() in __pipe_claimed() for the
-+	 * store in pipe_unclaim().
-+	 */
-+	smp_mb();
-+	if (likely(!test_bit(PIPE_CLAIM_WAITERS, &pipe->flags)))
-+		return;
-+	clear_bit(PIPE_CLAIM_WAITERS, &pipe->flags);
-+	pipe->wake_pending |= PIPE_WAKE_READERS;
-+	if (pipe_readable(pipe))
-+		pipe->wake_pending |= PIPE_WAKE_SIGIO;
-+}
-+
-+/* End the claim on @pipe, which is locked, once what was used is removed. */
-+void pipe_unclaim(struct pipe_inode_info *pipe)
-+{
-+	if (pipe_is_private(pipe))
-+		return;
-+
-+	WRITE_ONCE(pipe->claimed, 0);
-+	pipe_tail_freed(pipe);
-+}
-+
-+/*
-+ * A claim waiter only wants to be told that a claim is over. A wakeup for data
-+ * or for space has a poll key and isn't for it.
-+ */
-+static int pipe_claim_wake_function(struct wait_queue_entry *wait,
-+				    unsigned int mode, int sync, void *key)
-+{
-+	return key ? 0 : default_wake_function(wait, mode, sync, key);
-+}
-+
-+/*
-+ * Queue @wait on pipe->rd_wait before we sleep on a claim, with @pipe locked.
-+ * We only do that once. It stays there until its task has the tail or gives up.
-+ * pipe_wake_claim_waiter() serves the first one.
-+ */
-+static void pipe_add_claim_waiter(struct pipe_inode_info *pipe,
-+				  struct wait_queue_entry *wait)
-+{
-+	if (!list_empty(&wait->entry))
-+		return;
-+	wait->flags = WQ_FLAG_CUSTOM;
-+	spin_lock_irq(&pipe->rd_wait.lock);
-+	__add_wait_queue_entry_tail(&pipe->rd_wait, wait);
-+	spin_unlock_irq(&pipe->rd_wait.lock);
-+}
-+
-+/* Take @wait off pipe->rd_wait. */
-+static void pipe_del_claim_waiter(struct pipe_inode_info *pipe,
-+				  struct wait_queue_entry *wait)
-+{
-+	spin_lock_irq(&pipe->rd_wait.lock);
-+	list_del_init(&wait->entry);
-+	spin_unlock_irq(&pipe->rd_wait.lock);
-+}
-+
-+/* pipe->claimed while the tail is handed off to the first waiter. */
-+#define PIPE_CLAIM_HANDOFF	UINT_MAX
-+
-+/*
-+ * A claim has ended and the tail of @pipe, which is locked, is free. Serve the
-+ * first waiter. We mark its wait entry with WQ_FLAG_WOKEN. The tail stays free
-+ * and the waiter has to come and take it.
-+ *
-+ * If the entry has the mark already the waiter was woken up before and found
-+ * the tail claimed again. In that case we hand the tail off to it. The entry is
-+ * marked with WQ_FLAG_DONE as well and taken off the queue, like the page lock
-+ * does it in wake_page_function(), and pipe->claimed keeps all other tasks away
-+ * until that task has picked the tail up.
-+ *
-+ * Nothing else marks a wait entry so its marks are stable with @pipe locked.
-+ *
-+ * Returns the task with a reference, or NULL if nothing is left or no task
-+ * waits.
-+ */
-+static struct task_struct *pipe_wake_claim_waiter(struct pipe_inode_info *pipe)
-+{
-+	struct task_struct *next = NULL;
-+	struct wait_queue_entry *wait;
-+	bool handoff = false;
-+
-+	/* Lockless: a watch queue adds to its pipe without the pipe lock. */
-+	if (pipe_is_empty_lockless(pipe))
-+		return NULL;
-+
-+	spin_lock_irq(&pipe->rd_wait.lock);
-+	list_for_each_entry(wait, &pipe->rd_wait.head, entry) {
-+		unsigned int flags = wait->flags | WQ_FLAG_WOKEN;
-+
-+		/* Only a claim waiter has it, see pipe_add_claim_waiter(). */
-+		if (!(wait->flags & WQ_FLAG_CUSTOM))
-+			continue;
-+		next = get_task_struct(wait->private);
-+		handoff = wait->flags & WQ_FLAG_WOKEN;
-+		if (handoff)
-+			flags |= WQ_FLAG_DONE;
-+		/* Pairs with the load in pipe_claim_sleep(). */
-+		smp_store_release(&wait->flags, flags);
-+		if (handoff)
-+			list_del_init_careful(&wait->entry);
-+		break;
-+	}
-+	spin_unlock_irq(&pipe->rd_wait.lock);
-+
-+	if (handoff)
-+		WRITE_ONCE(pipe->claimed, PIPE_CLAIM_HANDOFF);
-+	return next;
-+}
-+
-+/*
-+ * Sleep until the tail of @pipe isn't claimed or was handed off to us. Returns
-+ * false if a signal came first.
-+ */
-+static bool pipe_claim_sleep(struct pipe_inode_info *pipe,
-+			     struct wait_queue_entry *wait)
-+{
-+	bool ret = true;
-+
-+	for (;;) {
-+		set_current_state(TASK_INTERRUPTIBLE);
-+		/*
-+		 * The tail was handed off to us. Pairs with the store in
-+		 * pipe_wake_claim_waiter().
-+		 */
-+		if (smp_load_acquire(&wait->flags) & WQ_FLAG_DONE)
-+			break;
-+		if (!pipe_claimed(pipe))
-+			break;
-+		if (signal_pending(current)) {
-+			ret = false;
-+			break;
-+		}
-+		schedule();
-+	}
-+	__set_current_state(TASK_RUNNING);
-+	return ret;
-+}
-+
-+/*
-+ * @pipe is locked again after we waited for a claim. If the tail was handed off
-+ * to us we pick it up, and if it is free we take it. Either way we leave the
-+ * queue. If we were woken up for the tail the next waiter is served when the
-+ * pipe is unlocked, like at the end of a claim. If the tail is claimed again we
-+ * stay queued unless we @give_up. The end of that claim serves the next waiter
-+ * then.
-+ */
-+static void pipe_finish_claim_wait(struct pipe_inode_info *pipe,
-+				   struct wait_queue_entry *wait, bool give_up)
-+{
-+	/*
-+	 * The tail was handed off and pipe_wake_claim_waiter() took the entry
-+	 * off the queue.
-+	 */
-+	if (wait->flags & WQ_FLAG_DONE) {
-+		pipe_unclaim(pipe);
-+		return;
-+	}
-+	if (list_empty(&wait->entry) || (pipe->claimed && !give_up))
-+		return;
-+	pipe_del_claim_waiter(pipe, wait);
-+	if (!pipe->claimed && (wait->flags & WQ_FLAG_WOKEN))
-+		pipe_tail_freed(pipe);
-+}
-+
-+/*
-+ * A signal ended the wait so leave the queue. If we were woken up for the tail
-+ * or got it handed off we take the pipe lock so that the next waiter is served.
-+ */
-+static void pipe_abort_claim_wait(struct pipe_inode_info *pipe,
-+				  struct wait_queue_entry *wait)
-+{
-+	bool woken;
-+
-+	/* pipe_wake_claim_waiter() marks the entry under that lock as well. */
-+	spin_lock_irq(&pipe->rd_wait.lock);
-+	woken = wait->flags & WQ_FLAG_WOKEN;
-+	if (!woken)
-+		list_del_init(&wait->entry);
-+	spin_unlock_irq(&pipe->rd_wait.lock);
-+	if (likely(!woken))
-+		return;
-+
-+	pipe_lock(pipe);
-+	pipe_finish_claim_wait(pipe, wait, true);
-+	pipe_unlock(pipe);
-+}
-+
-+/**
-+ * pipe_wait_unclaimed - wait until the tail of a pipe isn't claimed
-+ * @pipe: the pipe, locked
-+ * @nonblock: fail with -EAGAIN instead of waiting
-+ *
-+ * For a consumer that hasn't taken anything yet. Tasks that sleep here are
-+ * woken up in the order in which they came, and a task that loses the tail to
-+ * another claim after that gets it handed off. Returns without the pipe lock if
-+ * it fails.
-+ */
-+int pipe_wait_unclaimed(struct pipe_inode_info *pipe, bool nonblock)
-+{
-+	DEFINE_WAIT_FUNC(wait, pipe_claim_wake_function);
-+
-+	while (pipe_claimed(pipe)) {
-+		if (nonblock) {
-+			pipe_unlock(pipe);
-+			return -EAGAIN;
-+		}
-+		pipe_add_claim_waiter(pipe, &wait);
-+		pipe_unlock(pipe);
-+		if (!pipe_claim_sleep(pipe, &wait)) {
-+			pipe_abort_claim_wait(pipe, &wait);
-+			return -ERESTARTNOINTR;
-+		}
-+		pipe_lock(pipe);
-+		pipe_finish_claim_wait(pipe, &wait, false);
-+	}
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(pipe_wait_unclaimed);
-+
-+/*
-+ * pipe_wait_unclaimed() for tee() and splice() between two pipes, both
-+ * locked. Returns without either lock if it fails.
-+ */
-+int pipe_double_wait_unclaimed(struct pipe_inode_info *ipipe,
-+			       struct pipe_inode_info *opipe)
-+{
-+	DEFINE_WAIT_FUNC(wait, pipe_claim_wake_function);
-+
-+	while (pipe_claimed(ipipe)) {
-+		pipe_add_claim_waiter(ipipe, &wait);
-+		pipe_double_unlock(ipipe, opipe);
-+		if (!pipe_claim_sleep(ipipe, &wait)) {
-+			pipe_abort_claim_wait(ipipe, &wait);
-+			return -ERESTARTNOINTR;
-+		}
-+		pipe_double_lock(ipipe, opipe);
-+		pipe_finish_claim_wait(ipipe, &wait, false);
-+	}
-+	return 0;
-+}
-+
- static inline unsigned int pipe_update_tail(struct pipe_inode_info *pipe,
- 					    struct pipe_buffer *buf,
- 					    unsigned int tail)
-@@ -514,7 +808,7 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 		}
- #endif
- 
--		if (!pipe_empty(head, tail)) {
-+		if (!pipe_empty(head, tail) && !pipe_claimed(pipe)) {
- 			struct pipe_buffer *buf = pipe_buf(pipe, tail);
- 			size_t chars = buf->len;
- 			size_t written;
-@@ -566,7 +860,7 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 				continue;
- 		}
- 
--		if (!pipe->writers)
-+		if (!pipe->claimed && !pipe->writers)
- 			break;
- 		if (ret)
- 			break;
-@@ -575,6 +869,17 @@ anon_pipe_read(struct kiocb *iocb, struct iov_iter *to)
- 			ret = -EAGAIN;
- 			break;
- 		}
-+		/*
-+		 * Wait for the claim on the tail to end. A signal restarts the
-+		 * read.
-+		 */
-+		if (pipe->claimed) {
-+			ret = pipe_wait_unclaimed(pipe, false);
-+			if (ret)
-+				return ret;
-+			wake_next_reader = true;
-+			continue;
-+		}
- 		__pipe_unlock(pipe);
- 		/*
- 		 * We only get here if we didn't actually read anything.
-@@ -928,7 +1233,8 @@ pipe_poll(struct file *filp, poll_table *wait)
- 	idx.head_tail = READ_ONCE(pipe->head_tail);
- 
- 	mask = 0;
--	if (filp->f_mode & FMODE_READ) {
-+	/* A claimed tail is neither data nor EOF yet. We're on rd_wait now. */
-+	if ((filp->f_mode & FMODE_READ) && !pipe_claimed(pipe)) {
- 		if (!pipe_empty(idx.head, idx.tail))
- 			mask |= EPOLLIN | EPOLLRDNORM;
- 		if (!READ_ONCE(pipe->writers) &&
-@@ -1337,6 +1643,12 @@ SYSCALL_DEFINE1(pipe, int __user *, fildes)
-  */
- void pipe_wait_readable(struct pipe_inode_info *pipe)
- {
-+	/* A task that sleeps for a claimed tail is queued. */
-+	if (pipe_claimed(pipe)) {
-+		if (pipe_wait_unclaimed(pipe, false))
-+			pipe_lock(pipe);
-+		return;
-+	}
- 	pipe_unlock(pipe);
- 	wait_event_interruptible(pipe->rd_wait, pipe_readable(pipe));
- 	pipe_lock(pipe);
-@@ -1692,14 +2004,15 @@ struct pipe_inode_info *get_pipe_info(struct file *file, bool for_splice)
- }
- 
- /*
-- * Wait for reservations if they are all that keeps the ring from shrinking to
-- * @arg bytes. Returns an error without the pipe lock if the wait fails.
-+ * Wait for claims and reservations if they are all that keeps the ring from
-+ * shrinking to @arg bytes. Returns an error without the pipe lock if the wait
-+ * fails.
-  */
- static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
- 			    bool nonblock)
- {
- 	unsigned int nr_slots = round_pipe_size(arg) >> PAGE_SHIFT;
--	unsigned int usage;
-+	unsigned int usage, claimed;
- 	int ret;
- 
- 	if (!nr_slots || pipe_has_watch_queue(pipe))
-@@ -1713,13 +2026,21 @@ static int pipe_shrink_wait(struct pipe_inode_info *pipe, unsigned int arg,
- 
- 	for (;;) {
- 		usage = pipe_buf_usage(pipe);
-+		/*
-+		 * A tail that is handed off to a waiter has no claimed buffers.
-+		 */
-+		claimed = pipe->claimed == PIPE_CLAIM_HANDOFF ? 0 : pipe->claimed;
- 		/*
- 		 * There is nothing to wait for if the ring is big enough as it
- 		 * is or still too small without the claimed buffers.
- 		 */
--		if (nr_slots >= usage + pipe->reserved || nr_slots < usage)
-+		if (nr_slots >= usage + pipe->reserved ||
-+		    nr_slots < usage - claimed)
- 			return 0;
--		ret = pipe_wait_unreserved(pipe);
-+		if (pipe->claimed)
-+			ret = pipe_wait_unclaimed(pipe, false);
-+		else
-+			ret = pipe_wait_unreserved(pipe);
- 		if (ret)
- 			return ret;
- 	}
-diff --git a/fs/pipe.h b/fs/pipe.h
-index bede63ee631c..d04068436bc1 100644
---- a/fs/pipe.h
-+++ b/fs/pipe.h
-@@ -22,6 +22,13 @@ unsigned int pipe_reserve(struct pipe_inode_info *pipe, unsigned int nr);
- void pipe_unreserve(struct pipe_inode_info *pipe, unsigned int nr);
- void pipe_end_reserve(struct pipe_inode_info *pipe);
- void pipe_set_nospace(struct pipe_inode_info *pipe);
-+bool __pipe_claimed(struct pipe_inode_info *pipe);
-+
-+/* Is the tail of @pipe claimed? If so, leave a mark for pipe_unclaim(). */
-+static inline bool pipe_claimed(struct pipe_inode_info *pipe)
-+{
-+	return unlikely(READ_ONCE(pipe->claimed)) && __pipe_claimed(pipe);
-+}
- 
- /*
-  * Does @pipe have data that can be taken out? Without the pipe lock that's only
-@@ -29,9 +36,14 @@ void pipe_set_nospace(struct pipe_inode_info *pipe);
-  */
- static inline bool pipe_has_data(struct pipe_inode_info *pipe)
- {
--	return !pipe_is_empty_lockless(pipe);
-+	return !pipe_is_empty_lockless(pipe) && !pipe_claimed(pipe);
- }
- 
-+void pipe_claim(struct pipe_inode_info *pipe, unsigned int nr);
-+void pipe_unclaim(struct pipe_inode_info *pipe);
-+int __must_check pipe_double_wait_unclaimed(struct pipe_inode_info *ipipe,
-+					    struct pipe_inode_info *opipe);
-+
- /* The maximum number of slots that a reservation takes. */
- #define PIPE_HOLD_BUFS		256
- 
-diff --git a/fs/splice.c b/fs/splice.c
-index f147b49c7cf9..50dda274b538 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -1886,10 +1886,10 @@ static int ipipe_prep(struct pipe_inode_info *pipe, unsigned int flags)
- }
- 
- /*
-- * Wait for data in @ipipe and for space in @opipe if we can and lock both
-- * pipes. If we found space with the lock of @opipe held we count as sleeping
-- * for it until both pipes are locked. Returns 0 with both pipes locked or an
-- * appropriate error with neither.
-+ * Wait for data in @ipipe and for space in @opipe if we can, lock both pipes
-+ * and wait for a claim on @ipipe to go away. If we found space with the lock of
-+ * @opipe held we count as sleeping for it until both pipes are locked. Returns
-+ * 0 with both pipes locked or an appropriate error with neither.
-  */
- static int splice_lock_pipes(struct pipe_inode_info *ipipe,
- 			     struct pipe_inode_info *opipe, unsigned int flags)
-@@ -1927,7 +1927,9 @@ static int splice_lock_pipes(struct pipe_inode_info *ipipe,
- 	pipe_double_lock(ipipe, opipe);
- 	if (counted)
- 		opipe->space_waiters--;
--	return 0;
-+	if (flags & SPLICE_F_NONBLOCK)
-+		return 0;
-+	return pipe_double_wait_unclaimed(ipipe, opipe);
- }
- 
- /*
-@@ -1984,9 +1986,9 @@ static int splice_pipe_to_pipe(struct pipe_inode_info *ipipe,
- 
- 		/*
- 		 * Cannot make any progress, because either the input
--		 * pipe is empty or the output pipe is full.
-+		 * pipe is empty or claimed or the output pipe is full.
- 		 */
--		if (pipe_empty(i_head, i_tail) ||
-+		if (pipe_empty(i_head, i_tail) || pipe_claimed(ipipe) ||
- 		    pipe_full(o_head, o_tail, opipe->max_usage)) {
- 			/* Already processed some buffers or can't wait, break */
- 			if (ret || (flags & SPLICE_F_NONBLOCK)) {
-@@ -2093,10 +2095,10 @@ static ssize_t link_pipe(struct pipe_inode_info *ipipe,
- 			break;
- 
- 		/*
--		 * If we have iterated all input buffers or run out of
--		 * output room, break.
-+		 * If we have iterated all input buffers, they are claimed or
-+		 * we have run out of output room, break.
- 		 */
--		if (pipe_empty(i_head, i_tail) ||
-+		if (pipe_empty(i_head, i_tail) || pipe_claimed(ipipe) ||
- 		    pipe_full(o_head, o_tail, opipe->max_usage)) {
- 			if (ret || (flags & SPLICE_F_NONBLOCK)) {
- 				ret = splice_pipe_stop(opipe, o_head, o_tail, ret);
-diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
-index 707538ee78be..f0dcd89d32f8 100644
---- a/include/linux/pipe_fs_i.h
-+++ b/include/linux/pipe_fs_i.h
-@@ -84,12 +84,14 @@ struct anon_pipe_prealloc {
-  * PIPE_RESERVE_WAITERS: a resize waits for a reservation to be given back
-  * PIPE_NOSPACE: a task was told that there is no space
-  * PIPE_ASYNC_NOSPACE: the same, and the write end wants SIGIO
-+ * PIPE_CLAIM_WAITERS: a task was turned away by a claim
-  */
- enum pipe_flags {
- 	PIPE_PSEUDO_EDGETRIGGER,
- 	PIPE_RESERVE_WAITERS,
- 	PIPE_NOSPACE,
- 	PIPE_ASYNC_NOSPACE,
-+	PIPE_CLAIM_WAITERS,
- };
- 
- /**
-@@ -107,6 +109,7 @@ enum pipe_flags {
-  *	@readers: number of current readers of this pipe
-  *	@writers: number of current writers of this pipe
-  *	@files: number of struct file referring this pipe (protected by ->i_lock)
-+ *	@claimed: number of buffers at the tail that a consumer has claimed
-  *	@reserved: number of free slots that are reserved
-  *	@space_waiters: number of tasks that sleep for space
-  *	@wake_pending: wakeups to perform when the pipe is unlocked
-@@ -131,6 +134,7 @@ struct pipe_inode_info {
- 	unsigned int readers;
- 	unsigned int writers;
- 	unsigned int files;
-+	unsigned int claimed;
- 	unsigned int reserved;
- 	unsigned int space_waiters;
- 	unsigned int r_counter;
-@@ -351,6 +355,8 @@ void pipe_unlock(struct pipe_inode_info *);
- void pipe_wait_readable(struct pipe_inode_info *);
- void pipe_wait_writable(struct pipe_inode_info *);
- 
-+int __must_check pipe_wait_unclaimed(struct pipe_inode_info *pipe, bool nonblock);
-+
- struct pipe_inode_info *alloc_pipe_info(void);
- void free_pipe_info(struct pipe_inode_info *);
- 
-
--- 
-2.53.0
-
+> +
+> +	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
+> +	if (!cus)
+>   		return -ENOMEM;
+>   
+> +	cus->num_cus = config->num_cus;
+> +	for (i = 0; i < config->num_cus; i++) {
+> +		struct amdxdna_cu_config *cu = &config->cu_configs[i];
+> +		struct amdxdna_gem_obj *abo;
+> +
+> +		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
+> +			ret = -EINVAL;
+> +			goto free_cus;
+> +		}
+> +
+> +		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
+> +		if (!abo) {
+> +			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
+> +			ret = -EINVAL;
+> +			goto free_cus;
+> +		}
+> +
+> +		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
+> +		cus->cfgs[i].func = cu->cu_func;
+> +		amdxdna_gem_put_obj(abo);
+> +	}
+> +
+> +	hwctx->cus = cus;
+>   	ret = amdxdna_pm_resume_get(xdna);
+>   	if (ret)
+> -		goto free_cus;
+> +		goto clear_cus;
+>   
+>   	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
+>   	if (ret) {
+> @@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+>   
+>   pm_suspend_put:
+>   	amdxdna_pm_suspend_put(xdna);
+> -free_cus:
+> -	kfree(hwctx->cus);
+> +clear_cus:
+>   	hwctx->cus = NULL;
+> +free_cus:
+> +	kfree(cus);
+>   	return ret;
+>   }
+>   
+> diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
+> index 56b919b35..a0d637538 100644
+> --- a/drivers/accel/amdxdna/aie2_message.c
+> +++ b/drivers/accel/amdxdna/aie2_message.c
+> @@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+>   	u32 shift = xdna->dev_info->dev_mem_buf_shift;
+>   	struct config_cu_req req = { 0 };
+>   	struct xdna_mailbox_msg msg;
+> -	struct drm_gem_object *gobj;
+> -	struct amdxdna_gem_obj *abo;
+> -	int i;
+> +	u32 i;
+>   
+>   	if (!chann)
+>   		return -ENODEV;
+> @@ -514,30 +512,13 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+>   	}
+>   
+>   	for (i = 0; i < hwctx->cus->num_cus; i++) {
+> -		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
+> -
+> -		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
+> -			return -EINVAL;
+> -
+> -		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
+> -		if (!gobj) {
+> -			XDNA_ERR(xdna, "Lookup GEM object failed");
+> -			return -EINVAL;
+> -		}
+> -		abo = to_xdna_obj(gobj);
+> -
+> -		if (abo->type != AMDXDNA_BO_DEV) {
+> -			drm_gem_object_put(gobj);
+> -			XDNA_ERR(xdna, "Invalid BO type");
+> -			return -EINVAL;
+> -		}
+> +		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
+>   
+>   		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
+> -					 amdxdna_gem_dev_addr(abo) >> shift);
+> -		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
+> +					 cu->dev_addr >> shift);
+> +		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
+>   		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
+> -			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
+> -		drm_gem_object_put(gobj);
+> +			 cu->dev_addr, req.cfgs[i]);
+>   	}
+>   	req.num_cus = hwctx->cus->num_cus;
+>   
+> diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
+> index 6e78bab8a..0ae1d9693 100644
+> --- a/drivers/accel/amdxdna/amdxdna_ctx.h
+> +++ b/drivers/accel/amdxdna/amdxdna_ctx.h
+> @@ -92,6 +92,16 @@ struct amdxdna_cmd {
+>   
+>   #define INVALID_CU_IDX		(~0U)
+>   
+> +struct amdxdna_cu_cfg {
+> +	u64				dev_addr;
+> +	u8				func;
+> +};
+> +
+> +struct amdxdna_hwctx_cus {
+> +	u32				num_cus;
+> +	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
+> +};
+> +
+>   struct amdxdna_hwctx {
+>   	struct amdxdna_client		*client;
+>   	struct amdxdna_hwctx_priv	*priv;
+> @@ -112,7 +122,7 @@ struct amdxdna_hwctx {
+>   	u32				last_attached_heap;
+>   
+>   	struct amdxdna_qos_info		     qos;
+> -	struct amdxdna_hwctx_param_config_cu *cus;
+> +	struct amdxdna_hwctx_cus	*cus;
+>   	u32				syncobj_hdl;
+>   
+>   	atomic64_t			job_submit_cnt;
