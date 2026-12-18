@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620415;
-	b=AQF9+xcARCnA1mn/nzQHtGiHtuS4z0+Hg+8BgvFqZdPnjX3kcwcX4/WVnaqh8OeMmwcQ
-	 xSEkOfK+2LXt7NyvEVLbF5KoB59pUpTOTtTRdZk5Dj25uct6jxRVrcoqBvZOXUEx3pgt/
-	 VjIVCHCKTl22uAiRzi/VySNbrnyfu9GRM5gr/nu5Zh/Wnl3sOK3c6ni6S1HaM+zZoTuNZ
-	 UEiQH0HzffVct7U1CwCO8MpXbDkE4/tm2fyp2KQOhNdI03O7YsY4XtCb1SawAGkP0BtS9
-	 3gZOV4dPW0ybwZJ+1NuFqJleluD+wT+JMHyVWiSyx9Jx5BoooT2ecZCRHcV54dEZqVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XaqDgo8xeiQoQ+YUN+CM3ynwwaGFk8oX62zZKJmD6eM=;
-	b=U/qR+SUt5aQUXmxNCRWPG9taWEok6/XzqQu+jHuq4EvWA1q/yJ3rxvC2wkB/0iHnUezs
-	 VAwJEK8EgGUFWHLLtIFhuyRBgWzEdSMxliMVmwEAlYBa2w9scoJfyMR3/OKTWeXu2Y4T/
-	 N8ZRemmBgOi7PZ+40n2RGSaDqPgSzxBBgLmIMT+CMb0bKnguO/RlZko7rNxxrLNyrygKV
-	 X0AjJcFfwxU+x6pLmNkym240cRbWLwr4RcUEUMuHveUpvudq/PmwjMhlYLbxVfJ3xEZZu
-	 urZEhZJltmHcyZ1z3CSwaSVc1JNfVSjzPveI/c874bm2fHSIsj27dHCE9P4T3KTyHsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ovi/aiId";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797620425;
+	b=c9MCHnuKa0edgtefo0FGFib+5MrKRETxPNNlENe2WL7qAhIRzBrMlBbGwdx5gKXr4Dd0
+	 lYL0VOc3N/yhyqYn00OZx1X/CLYBTuh1Oh38R1vIMfVitcBjK5lqTDXXPNcZBlyevzR0e
+	 PMTFbvVTcUXZP7qkRe8RAhiorW6bR2t1ZYsj/HHpJ1QT8L2xBahFuLasiyobTCIbh4l7u
+	 AbZ4SD6goRdcqaQR+aEu31N1Rv/y7FWyhjp04vgkPQ53yTC2KqpzwH30PUvBk1qfIsHX8
+	 njDtyR8t03WHm8uuxjuZewrUlpXJZhlEsOie5/PuOg/3Sxu1XVzco3M95OdiJBnCx5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620425;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+	b=u9gY33NVkeeaJW64ZBsQwp9T9baq7FDzJj6+xierKr0peyLlgtZJFQZUEOcz3byk3/5V
+	 7wCwOfF9FFeIKrTic9ldcnEvBxrD9wflFIulmvENYB3jBfI4sfwZdaoxBv18bAcWGPNjU
+	 E2DiEl2BxHJd1TOO53HKgzB7JB6fgJayQAat1CZ1NQFzI8V/IbGOpNNOTIK7ctP1Z+0xc
+	 orIStlW1swIdGsF84KrdCnPeTSzMOBuTOtDPI7y/byOuHFe3QNG1pwcHwskOICt83f1Fe
+	 i5S3QJ5WS51Xd9KOm9WOY3HjrF6m5giK687zTWeg/18H6odlDmZECyjNzv2H2lr2EoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+CuB0+y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D0C606A331;
-	Fri, 18 Dec 2026 19:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D66A606A681
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:00:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D66A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ovi/aiId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 646AE1F000D9;
-	Fri, 18 Dec 2026 19:00:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620415;
-	bh=XaqDgo8xeiQoQ+YUN+CM3ynwwaGFk8oX62zZKJmD6eM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Ovi/aiIdCxlHqpKdD99yY5NAIbz59bQrOO5JK6k1pWyEmj9t65PTcwkFBMFBZRjO0
-	 KWvlOTxOp70Gab9elKvHXFWrLJZbEJYRP4yzSDsA1KyS8t1xX7VMibX7naDpmZTdei
-	 KGlwm1fNvWjE+Kh6gcBT0V9Aq/dO1H4dH8TgCYsHzKHJ3CPQEnQNfgqd3XJLcIpRK8
-	 HXfCsChC9USjeRIT5R+DhiPywRgJ63FRmA82OXDVj1alkXyv5oOjcPKSyUeOmRDFkQ
-	 YwCkiu8UkEUFhVTBuDBi1fg1So8VG4UBK6qb0VoPDDe5Rzl2QKNk6oaAHXTqIDHwET
-	 l6zaQNRIKCFBg==
-Date: Fri, 18 Dec 2026 19:00:08 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iio: adc: ti-ads1100: fix unbalanced regulator
- disable at unbind
-Message-ID: <20261218190008.16f6e01c@jic23-hlaptop>
-In-Reply-To: <20261213033613.14295-1-ayushkumar2.0ds@gmail.com>
-References: <20261213033613.14295-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+CuB0+y
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680c3a138dcso1639002d50.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:00:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797620416; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PWdmlKuDiZcGrwq0ZgYgA2dgOszYWuMjmFfBTx7swaaxvWR2Z11rAcu6mjVEk6lff4
+         iERyXQKriUbJyhPAOeid+c5W77krhGxtbW6UCUGmxrhqCFSNjdsbWl5vXkENzg8brb2A
+         BCMk/mY3MtCrmiH8lPdLdJNFIGgVQk+94usRjaqV6DGuv3mPSwxSwFSrn0a0RUN4H0rR
+         /c7+GD8Mlmm8fmleNIdd0hd3uIRCJH3b2Kuzgb2gp5fGqYKJIRaQMwD+dwduRoMOfBkl
+         BPNJNJIBcM+FMMAz6AAdKEkB7iO9SgfzJQ1x820fhvSA2Q0d4FFzmwpkJs5PrK2TeFqf
+         WOSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        fh=MhO/hKOSdkDi0UXYRoZPafOJcsL0LYAIfh4e9PSiMZ8=;
+        b=LINZ7dpu9mFJpSgvaB3MjZffvAAsTsBgn5Jip5lSawhrtknlvQAw6brzYYMk6Lllne
+         QfkkLS/67vNYIpYKOHaGIocszXQLdIB4UDTfHo86QbAN7I+kgVBpx34WAtu5fqAQR7Ri
+         D44caXSoDN2Lt2zJlB4aWHhqxhFXSj2xTHjpPbPMrzxR0S61FLXxyZdtEKtMtYNYKVzB
+         rxDli9Wf9isgA8YRf6eUYijY6c8zhcRzDOhK6rxozBuji/W7c4NLjLtdod5/O9GXUwVB
+         qYBTfFIqAzGyYch8ehc3v4Yvh+FZEq/dSNwd03NIalgJ+0PlGWsuD6q0qGbB66ea+4wy
+         l9aw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797620416; x=1798225216; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        b=d+CuB0+ykH7W1an4vDQaShXCiyQIoh3wbfTmY6+a4Ws4hnHDzSqL5o+/oyCbdaHxgN
+         p2KUPn/mfEwscRZqbfmMZa3ldkFm7vT3THKenZ6z0bm5EX1NqPwEuxtPRmD5inX72j1F
+         prqD6qMMTcog5QWp3KLm0nEggt4ORijyjNGWIZ+qXYILRg1SumOd5cbdfZgfGWurYVgx
+         RdLV4X4nUdn4ks/v1HQ8Yvb4Pn80SSj5To70NVJUVETEO6dDgliM+9XLxCt2StGUMF1U
+         rEBsX0WpLaP2XI0tYwvjy+LeZq8nFOIr0chmsWt0ac/LmpYGMhGnmZPEw1/o0jm2kwtg
+         yiDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620416; x=1798225216;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c1Fd6+9WKESKrJ/gjfA15J+sRV3R9ccnffL4W9Qiy00=;
+        b=gkDwwAlmgJdGE4BXU1K7oIs32nabSXGiLt+fInzPFBhjJ1mOBmxVp+51468N6zreym
+         X2wCkS8GVdXHlfxOt/ByYS5IoYxDD/rtuBxsNdEYMQcD1jZWMg6BadrN/oRAiIUgKncC
+         ZrjixtJmyY5um1YaQQKjIpe9GL6IJ70ijdGzrXRFemdePFIVgLp8lNs3kWewyXxXy0NU
+         NkoWtlf2rdmSxfgGRC+15mbWWViKPcs3PToKDKiLiS7NM2o6vI0jffhmWQOJw1PHbA39
+         +6aLIAxyxPGfxnzSVcYWRfeseLLdsiNaCGPfxMnqFWcOMEBUduTNOHImGBjjlUhAz7wq
+         9IQw==
+X-Forwarded-Encrypted: i=1; AL+hErFItN0NzLSUKsuWqq6Q8iE2Lh4cdPLSIgF8PRrJyzqTqpM5cxWmgnfQWWxn7nKjTEkXB7BDkbQ1nU3k6fE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhGrDFcPTnazSFZCit1fL+lejhWVFfIwpltsA8PtyNNNQrGVj3
+	oH9Ukslg5ELteEWujKu8FIM962L4JXrIReUjfCDnZwt9yNF0gPNsgM+y60GeHlE9ikbXca4yleU
+	OChT+aWtcxWLUyUnlMmcfx87AtFOSs8E=
+X-Gm-Gg: AZFdTZfKLJ0xDxkRfUHgIIlFB5z6E15OqCodGjkA21cvLoljbMTPtprVtPpryMrNWUt
+	Flb8jiP6OjuFimqh4NHIKaHMgzpH7bildqM6V3F0DCtTEGaD/SRFE4wbddzcC77NFuqE1Ao+wSO
+	3ZnxwTG37018XJ3nUkmPFsSHEeg2BP3rB6/FUREkbrZRvfFcWUgnXLa4ABtZVhqTL5XBpftNNuZ
+	trdKAK6rV6sca0ywuDMA0rjLW47A89HArKxExKhh9r5BSKs2YWSRLETOGYkVTgtxkx5aLak0yxQ
+	bqD3QXRoxUjo0tPEKxcCSErDTvbL/i93/S3TdEQY89kOi4npwmUJepvcN09oxBnm/Cq7pu0CRtB
+	rNkjjnudMGeTOoAf2WlsdakTAHzGNeLu3uMHQb1jtF/VUey1TVIbvg5Ynsj1BwYvaBJ2081qJu4
+	LonBdvws3SAf5dN/g1sN/vy4wIAZTTlt+p6uy9
+X-Received: by 2002:a53:d00a:0:b0:67d:b8a9:2574 with SMTP id
+ 956f58d0204a3-680cf884213mr1171651d50.20.1797620415653; Fri, 18 Dec 2026
+ 11:00:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,138 +105,321 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com> <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
+In-Reply-To: <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
+From: jim.cromie@gmail.com
+Date: Fri, 18 Dec 2026 11:59:49 -0700
+X-Gm-Features: Aa3M54pxNCEv4hjd6JFhdCSuPfjRqGPLXKbaXkk8bkYsik66XMtNlKLrMqLHpDM
+Message-ID: <CAJfuBxwpXGTEF-TzRhyEmu-4dxfbzsqhZ7_O2S1nj3J2Kx+Xsw@mail.gmail.com>
+Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+To: Borislav Petkov <bp@alien8.de>
+Cc: Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>, 
+	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-riscv@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 13 Dec 2026 09:06:13 +0530
-Ayush Kumar <ayushkumar2.0ds@gmail.com> wrote:
+On Fri, Dec 18, 2026 at 11:35=E2=80=AFAM Borislav Petkov <bp@alien8.de> wro=
+te:
+>
+> Hey,
+>
+> which part of: "Wait for a minimum of one week before resubmitting or pin=
+ging
+> reviewers" don't you understand?
+>
 
-> At unbind, the action of devm_pm_runtime_enable() calls
-> pm_runtime_dont_use_autosuspend(), which runtime suspends the device if
-> it is still active, and then disables runtime PM. Either way vdd is off
+PeterZ had replied asking for a single text_poke_array instead
+of sc_poke_array, so I reworked and tested that,
+and replied with a new revision.
 
-There is also the path were runtime pm isn't even built and
-all this stuff does nothing at all.  In that case vdd isn't off.
-Code is fine wrt that corner, but the description maybe needs tweaking
-to not be so certain that the power is off.
+I'll wait for further feedback.
 
 
-> by the time the actions registered before it run, so
-> ads1100_disable_continuous() writes to a powered-down chip and
-> ads1100_reg_disable() disables vdd a second time:
-> 
->   unbalanced disables for regulator-dummy
->   WARNING: ... at drivers/regulator/core.c:3027 _regulator_disable+0x164/0x2a8
-> 
-> Keep track of vdd in the runtime PM callbacks, and skip both actions
-> when runtime suspend has already done their work.
-> 
-> Fixes: 541880542f2b ("iio: adc: Add TI ADS1100 and ADS1000")
-> Suggested-by: Jonathan Cameron <jic23@kernel.org>
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-
-https://sashiko.dev/#/patchset/20261213033613.14295-1-ayushkumar2.0ds%40gmail.com
-I'd ignore the corner of regulator_disable failing in suspend
-causing a warning. That's fine if it happens.
-
-The first bit might be true. I didn't check but is only about
-whether the write actually goes anywhere or not.
-
-One other thing inline. 
-
-> ---
-> 
-> Notes:
->     Changes in v2:
->     - Keep track of vdd in the runtime PM callbacks and skip what runtime
->       suspend has already done, instead of resuming the device before
->       runtime PM is disabled at unbind (Jonathan).
->     - Moved the notes on how the bug was found and tested below the ---
->       line (Andy, Jonathan).
->     
->     Tested on Linux 6.8 with the same change to the driver's v6.8 source,
->     bound to a simulated chip: unbound after autosuspend, unbound right
->     after a read (device active), and bound where no chip answers (probe
->     fails in ads1100_setup()). None of them warns "unbalanced disables",
->     and the regulator's user count comes back to where it was; without the
->     change both unbinds warn. Not tested on hardware.
->     
->     Found by a test harness that runs the driver's own source against
->     simulated chips. The patch, and the harness, were written with the
->     help of an AI coding assistant (Claude).
->     
->     v1: https://lore.kernel.org/all/20261211202724.72070-1-ayushkumar2.0ds@gmail.com/
-> 
->  drivers/iio/adc/ti-ads1100.c | 22 +++++++++++++++++-----
->  1 file changed, 17 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/ti-ads1100.c b/drivers/iio/adc/ti-ads1100.c
-> index 9957c4d81..1cddfbd0b 100644
-> --- a/drivers/iio/adc/ti-ads1100.c
-> +++ b/drivers/iio/adc/ti-ads1100.c
-> @@ -79,6 +79,7 @@ struct ads1100_data {
->  	const struct ads1100_config *chip_info;
->  	u8 config;
->  	bool supports_data_rate;
-> +	bool vdd_enabled;
->  };
->  
->  static const struct iio_chan_spec ads1100_channel = {
-> @@ -425,14 +426,22 @@ static int ads1100_setup(struct ads1100_data *data)
->  	return 0;
->  }
->  
-> -static void ads1100_reg_disable(void *reg)
-> +static void ads1100_reg_disable(void *arg)
->  {
-> -	regulator_disable(reg);
-> +	struct ads1100_data *data = arg;
-> +
-> +	/* Runtime suspend may have disabled vdd already */
-> +	if (data->vdd_enabled)
-> +		regulator_disable(data->reg_vdd);
->  }
->  
-> -static void ads1100_disable_continuous(void *data)
-> +static void ads1100_disable_continuous(void *arg)
->  {
-> -	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
-> +	struct ads1100_data *data = arg;
-> +
-> +	/* Runtime suspend has already selected single-shot mode */
-> +	if (data->vdd_enabled)
-> +		ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
-
-If this is idempotent (which I'd expect) just call in unconditionally.
-
->  }
->  
->  static int ads1100_probe(struct i2c_client *client)
-> @@ -471,8 +480,9 @@ static int ads1100_probe(struct i2c_client *client)
->  	if (ret < 0)
->  		return dev_err_probe(dev, ret,
->  				     "Failed to enable vdd regulator\n");
-> +	data->vdd_enabled = true;
->  
-> -	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data->reg_vdd);
-> +	ret = devm_add_action_or_reset(dev, ads1100_reg_disable, data);
->  	if (ret)
->  		return ret;
->  
-> @@ -508,6 +518,7 @@ static int ads1100_runtime_suspend(struct device *dev)
->  
->  	ads1100_set_config_bits(data, ADS1100_CFG_SC, ADS1100_SINGLESHOT);
->  	regulator_disable(data->reg_vdd);
-> +	data->vdd_enabled = false;
->  
->  	return 0;
->  }
-> @@ -522,6 +533,7 @@ static int ads1100_runtime_resume(struct device *dev)
->  		dev_err(&data->client->dev, "Failed to enable Vdd\n");
->  		return ret;
->  	}
-> +	data->vdd_enabled = true;
->  
->  	/*
->  	 * We'll always change the mode bit in the config register, so there is
-
+> Is your set that important that you need to send it every other day?
+>
+> Dec 15   Jim Cromie via B4 Relay [PATCH RFC 0/5] static_call, tracepoint,=
+ tracing: Batch multi-event tracepoint updates
+> Dec 15   Jim Cromie via B4 Relay [PATCH RFC v2 0/6] static_call, tracepoi=
+nt, tracing: Batch multi-event tracepoint updates
+> Dec 16   Jim Cromie via B4 Relay [PATCH RFC v3 0/6] static_call, tracepoi=
+nt, tracing: Batch multi-event tracepoint updates
+> Dec 18   Jim Cromie via B4 Relay [PATCH v4 0/7] static_call, tracepoint, =
+tracing: Batch multi-event tracepoint updates
+>
+> We have a merge window coming up so no one will look at your patches now.
+>
+> Or did you have some offlist agreement with someone and you're dumping th=
+e set
+> again?
+>
+> In any case, I would suggest you stop spamming because what usually happe=
+ns is
+> the opposite of what you're trying to achieve, if you keep sending
+> uncontrollably.
+>
+> From: Documentation/process/submitting-patches.rst
+>
+> Don't get discouraged - or impatient
+> ------------------------------------
+>
+> After you have submitted your change, be patient and wait.  Reviewers are
+> busy people and may not get to your patch right away.
+>
+> Once upon a time, patches used to disappear into the void without comment=
+,
+> but the development process works more smoothly than that now.  You shoul=
+d
+> receive comments within a week or so; if that does not happen, make sure
+> that you have sent your patches to the right place.  Wait for a minimum o=
+f
+>                                                      ^^^^^^^^^^^^^^^^^^^^=
+^
+>
+> one week before resubmitting or pinging reviewers - possibly longer durin=
+g
+> ^^^^^^^^
+>
+> busy times like merge windows.
+>
+> On Fri, Dec 18, 2026 at 11:04:21AM -0700, Jim Cromie via B4 Relay wrote:
+> > Enabling or disabling many tracepoints at once -- via events/enable,
+> > set_event, or tracefs instance teardown -- currently sends separate
+> > static_call and static_key text-poke IPIs for every tracepoint.
+> >
+> > On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=3Dn,
+> > 5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
+> > and wallclock by 2.6-6.1x:
+> >
+> >   Workload              master              tp-batch            Gain
+> >   ------------------------------------------------------------------
+> >   events/enable=3D1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x =
+CAL, 2.80x ms
+> >   events/enable=3D0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x =
+CAL, 6.02x ms
+> >   set_event=3D*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x =
+CAL, 2.71x ms
+> >   set_event=3Dtrunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x =
+CAL, 6.06x ms
+> >   inst events=3D1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x =
+CAL, 3.93x ms
+> >   inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CA=
+L, 2.62x ms
+> >   events/sched=3D1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x =
+CAL, 1.70x ms
+> >   events/sched=3D0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x =
+CAL, 1.87x ms
+> >   events/kmem=3D1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x =
+CAL, 1.20x ms
+> >   events/kmem=3D0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x =
+CAL, 1.74x ms
+> >   record-cmd=3D1           771 /   1.22 ms     152 /  1.06 ms     5.1x =
+CAL, 1.15x ms
+> >   record-cmd=3D0           773 /   1.22 ms     153 /  1.02 ms     5.1x =
+CAL, 1.20x ms
+> >
+> > Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=
+=3Dy)
+> > with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, an=
+d
+> > zero lockdep splats across idle and loaded runs.
+> >
+> > In 4-vCPU virtme-ng ftracetests (1,533 events):
+> > - toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 =
+ms
+> > - event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 =
+ms
+> > - event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 =
+ms
+> >
+> > Based on tip/locking/core (98b4d9a1ea9e, which carries the v6 jump_labe=
+l
+> > batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
+> > and static_key_batch, this series adds batching across all three layers
+> > of the tracepoint stack:
+> >
+> > 1. jump_label (1/7): Hold text_mutex under jump_label_mutex across
+> >    static_key_batch and jump_label_batch_lock() when
+> >    HAVE_JUMP_LABEL_BATCH is enabled, and assert text_mutex held in x86
+> >    and riscv arch_jump_label_transform_queue() (and x86 apply()) so the=
+ shared
+> >    text_poke_array remains exclusively owned across a batch.
+> >
+> > 2. x86/static_call (2/7): Define HAVE_STATIC_CALL_BATCH and add
+> >    arch_static_call_transform_queue() / _apply() on the shared
+> >    text_poke_array, adding smp_text_poke_batch_queued() and asserting
+> >    text_mutex held across queue and apply calls.
+> >
+> > 3. static_call (3/7): Add non-nesting static_call_batch_begin/end(),
+> >    DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
+> >    static_call_batch_lock/unlock() under cpus_read_lock(),
+> >    static_call_mutex, and text_mutex (when HAVE_STATIC_CALL_BATCH is
+> >    enabled). Flush early on same-key revisits (A -> B -> A) and convert
+> >    __static_call_update(), static_call_init(), and
+> >    static_call_module_notify() to batching.
+> >
+> > 4. tracepoint (4/7): Add non-nesting tracepoint_batch_begin/end() and
+> >    DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
+> >    Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
+> >    direction change, duplicate tracepoint revisit, or queue full, and
+> >    run one tp_rcu_cond_sync() plus ordered static_call_batch and
+> >    static_key_batch phases per flush.
+> >
+> > 5. tracing (5/7): Batch tracing_sched_{register,unregister}() with
+> >    tracepoint_batch and collect matching trace_event_reg() files in
+> >    256-entry chunks inside __ftrace_set_clr_event_nolock(), keeping
+> >    cmdline/tgid refcounts and non-tracepoint callbacks outside
+> >    tracepoints_mutex to preserve existing lock ordering.
+> >
+> > 6. tracing (6/7): Extract ftrace_event_batch_add() (filtering no-ops
+> >    and soft_mode entries before queueing) and batch
+> >    ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
+> >    "echo > set_event").
+> >
+> > 7. selftests/ftrace (7/7): Add event-batch-race.tc stressing concurrent
+> >    static_call (set_event + function_graph) and jump_label
+> >    (dynamic_debug) batching.
+> >
+> > Verification & Tooling Disclosure:
+> >
+> > 1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=3Dn) and 16-CPU
+> >    Ryzen 9 6900HX (CONFIG_LOCKDEP=3Dy) on v3; on v4 (4-vCPU
+> >    virtme-ng), verified lockdep (PROVE_LOCKING=3Dy + CALL_THUNKS=3Dy +
+> >    STATIC_CALL_SELFTEST=3Dy, full ftracetest 89/89 PASS, 0 lockdep/WARN=
+/
+> >    BUG splats) and b0-ftrace (full ftracetest ~180 PASS, 0 FAIL,
+> >    2 expected XFAILs, 0 warnings).
+> >
+> > 2. AI coding assistants (Gemini CLI / Antigravity) assisted with
+> >    implementing the static_call_batch and tracepoint_batch plumbing,
+> >    commit splitting, and verification; all code and commit messages
+> >    were reviewed and tested by the author.
+> >
+> > [1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e=
+80e@gmail.com
+> >
+> > Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+> > ---
+> > Changes in v4:
+> > - Drop RFC prefix now that jump-batch is in tip/locking/core and
+> >   single text_poke_array alignment is resolved.
+> > - Implement Peter Zijlstra's single text_poke_array preference:
+> >   drop sc_poke_array and smp_text_poke_array_*() duplication in
+> >   jump_label, x86/static_call, and static_call, serializing the shared
+> >   text_poke_array by holding text_mutex across both static_key_batch
+> >   and static_call_batch.
+> > - x86/static_call: guard arch_static_call_transform_{queue,apply}()
+> >   under #ifdef HAVE_STATIC_CALL_BATCH for CONFIG_X86_32 builds.
+> > - static_call: document static_call_batch_begin/end() locking rules;
+> >   add WARN_ONCE() on non-init !kernel_text_address() sites in
+> >   __static_call_init(); check test_sc_fill_sum() after overflow batch
+> >   and fix stale selftest comments.
+> > - tracing: capture tr->trace_flags booleans before enabling in
+> >   ftrace_event_enable_disable_batch() to avoid stale RECORDED_CMD/TGID
+> >   rollback underflows; use explicit tracepoint_batch_begin/end() around
+> >   goto error paths in tracing_sched_register().
+> > - selftests/ftrace: trap INT/TERM/HUP to exit 1 instead of returning
+> >   from cleanup(); select dynamic_debug prefix dynamically and preserve
+> >   file:lineno excluding class: entries; race set_event (*:*) alongside
+> >   function_graph and verify set_event non-empty before clear; enable
+> >   CONFIG_DYNAMIC_DEBUG=3Dy in tools/testing/selftests/ftrace/config.
+> > - Link to v3: https://lore.kernel.org/r/20261216-tracepoint-batch-v3-0-=
+ec68132b0a41@gmail.com
+> >
+> > Changes in v3:
+> > - x86/static_call: keep text_mutex held across
+> >   arch_static_call_transform_queue() (fixes callthunks_translate_call_d=
+est()
+> >   and text_gen_insn() static-buffer race); parameterize active_poke_arr=
+ay
+> >   in smp_text_poke_array_finish() so sc_poke_array flushes without
+> >   touching text_poke_array; elide memcmp() no-ops unless already queued
+> >   in sc_poke_array; guard HAVE_STATIC_CALL_BATCH on
+> >   CONFIG_HAVE_STATIC_CALL_INLINE and add API locking kernel-docs.
+> > - static_call: move static_call_pokes_queued check into
+> >   static_call_queue_key() (fixes !HAVE_STATIC_CALL_BATCH builds such as
+> >   PPC32) and append key before checking batch limit; skip
+> >   !kernel_text_address() sites in __static_call_init() post-boot.
+> > - tracing: use test_bit(EVENT_FILE_FL_ENABLED_BIT, &file->flags) in
+> >   ftrace_event_batch_add() to avoid KCSAN unmarked read.
+> > - selftests/ftrace: hardened event-batch-race.tc against CONFIG_ACPI=3D=
+n
+> >   false passes, host +p state clobbering, and signal/cleanup leaks.
+> > - Link to v2: https://lore.kernel.org/r/20261215-tracepoint-batch-v2-0-=
+16398b5669ca@gmail.com
+> >
+> > Changes in v2:
+> > - x86/static_call: skip live-text memcmp() in batch mode and isolate
+> >   static_call into its own sc_poke_array via
+> >   smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
+> >   with jump_label and kgdb.
+> > - static_call: move static_call_queue_key() after all
+> >   static_call_transform_queue() calls to prevent mid-key overflow from
+> >   evicting key; drop batch_depth in favor of non-nesting
+> >   static_call_batch_begin/end() and static_call_batch_lock/unlock();
+> >   add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST
+> >   (reproduced the v1 mid-key overflow+revert bug: 138 vs 120; passes
+> >   since v2).
+> > - tracepoint: drop tp_batch_depth for non-nesting semantics matching
+> >   static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
+> > - tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
+> >   queueing, and initialize __free(kfree) batch at declaration.
+> > - selftests/ftrace: added event-batch-race.tc to catch the
+> >   text_poke_array race flagged by sashiko on v1.
+> > - Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-=
+ba652060c3f6@gmail.com
+> >
+> > ---
+> > Jim Cromie (7):
+> >       jump_label: Hold text_mutex across static_key_batch
+> >       x86/static_call: Add arch_static_call_transform_queue() and apply=
+()
+> >       static_call: Add static_call_batch API
+> >       tracepoint: Add tracepoint_batch API
+> >       tracing: Batch tracepoint updates across mass event enable/disabl=
+e
+> >       tracing: Batch tracepoint updates in ftrace_clear_events()
+> >       selftests/ftrace: Add concurrent static_call and jump_label batch=
+ test
+> >
+> >  arch/riscv/kernel/jump_label.c                     |   3 +-
+> >  arch/x86/include/asm/static_call.h                 |   4 +
+> >  arch/x86/include/asm/text-patching.h               |   1 +
+> >  arch/x86/kernel/alternative.c                      |  16 ++
+> >  arch/x86/kernel/jump_label.c                       |  19 +-
+> >  arch/x86/kernel/static_call.c                      |  74 ++++-
+> >  include/linux/static_call.h                        |  15 +
+> >  include/linux/tracepoint.h                         |   8 +
+> >  kernel/jump_label.c                                |  38 ++-
+> >  kernel/static_call_inline.c                        | 303 +++++++++++++=
+++++++--
+> >  kernel/trace/trace_events.c                        | 185 ++++++++++++-
+> >  kernel/trace/trace_sched_switch.c                  |  10 +-
+> >  kernel/tracepoint.c                                | 267 +++++++++++++=
++++--
+> >  tools/testing/selftests/ftrace/config              |   1 +
+> >  .../ftrace/test.d/event/event-batch-race.tc        | 113 ++++++++
+> >  15 files changed, 983 insertions(+), 74 deletions(-)
+> > ---
+> > base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
+> > change-id: 20261204-tracepoint-batch-04354e079fc8
+> >
+> > Best regards,
+> > --
+> > Jim Cromie <jim.cromie@gmail.com>
+> >
+> >
+>
+> --
+> Regards/Gruss,
+>     Boris.
+>
+> https://people.kernel.org/tglx/notes-about-netiquette
