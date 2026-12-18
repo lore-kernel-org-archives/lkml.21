@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583436;
-	b=al6hKNv8QVO2o95sRcxr2mDHdHK6z1fIRbdR7Ci+HKWit7xCWMI+ZmGSUCjMRfpP6Fax
-	 1X6Y/R/uHM7hnQ7Oo9rVWadCSTt5JYdiaWV62n6bLDcrhZ4NuCQpScoDIM6TAwy9VVOc0
-	 PMVKIIJyFtTR889sznsPXXDYi+a0LPmNqeQFiIo6d6GtDsq0XBJ/N/PMurTZpZk4s7Iul
-	 XUYrsgd+Cs+xBYBN4/r10OAhdMUu/CKoE3yYSlvAkDINsWsWIjA8ya1wP0qtxubZJocrA
-	 6i/Y96NZBNKVu/j3emN0AKoLDz4o0kVRQTQI9Aq33jmiof7ADPzrc3VsGaWEwi17ImQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jWEpNLSv3hhIhH6Uy7cEyDGcNfqqmU21Wy5SB8hKaXI=;
-	b=gFUxI1kleasuIWmJu2/Df6/5uJ7yxRMPctunnAOfjj9BFBf6miVWCDbFW4cB3T005Q+P
-	 zR+ma3or/q3qKfnyEpgsqzwmAh+nvrtxKckNiJwMykbN07a6UVjktr2nvmED/nguUEyhv
-	 9WTFjxYAVa78phzUrz0TVTcLoxJwcRpNMlS9ehYUInOI87YvJvjGhH5maFFzyDcDdU6tI
-	 NX32XyVHfn8SRxA+n/Y1ycB1y3Da0MVhWk2QTKorH8FKt5Mbt1uzHjpJSqUwR8joROxHP
-	 Ow7Xw4A7SuQTP1RIzOGLTUJxXEcbRA9gMsig394rHc4t4N4zDc9rY/gXryA4oUj7kWQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdyKf3mR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797583459;
+	b=Qph6CdGZNWuzn514Ie3yyheodMB2CKEnn3EYQtKLkPm///bkiPrO98OnxUcmYvJoUUm0
+	 UI+2dLkSU6IjVqyv4fgA1AMAh4rTChhGNCOIFGOPWpEKzNoJu/H1DKiQFqXM+QFMzNqAv
+	 IATKh+yTq7zh7qKCEwkm/WukMtkkIg2OfjyOAQ84zjN3E/KMB0uUND4cl8EqilgTw5LzX
+	 F5E7wVKkhqI1rdsMs4Kf2ezvwFwnHEkVr9qRQt41cRynfPLVFIW+xWRhllbWQIt2RRuaa
+	 V8ggk3hJhxwdL0+P3+8MFl8qamDJKrC3bzMxX/9y8uYhMlOZoG4rFcZfs5q3AKBdu+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583459;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=qHXXX1+6ROfc68ECtOYLCspv7dkLh8Qu20qood6D2Yk=;
+	b=KeAh6jiZKPZi1pSwjbwwhkSkIgqidreDkQxE4xdp7XTIrXNIr9+e9l9fSsa7zkc4CNz+
+	 wxbuhWcSmt6ktPT1u4KohtlRVhDNj67GOusEzudf9Rd5giUqDBdn9hlGTTGnOpN8eUpOZ
+	 SMkKFoh18xEgW1Xd8V/POxp5R5pbMXZI5UQ8qnB12ECT5OLJM6QUlp5AuRHHaJB/6Iocx
+	 R5tXF52D8hIdQLhCz3AJe+imvWQMAMd6kR7sGO1NQoL2NqBXAUxWG0BdBdKeO7ucoN8wY
+	 CeGMd1Dxe2jR5Lr9wlLdLH6yuxaNyFMA3rp5iHVW2kWCvyWkmQUHmbThoDWm94hANCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=LRapwFCv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A3C606A6BA;
-	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B844E60A2617;
+	Fri, 18 Dec 2026 08:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B844E60A2617
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fdyKf3mR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714EE1F000E7;
-	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583436;
-	bh=jWEpNLSv3hhIhH6Uy7cEyDGcNfqqmU21Wy5SB8hKaXI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fdyKf3mRluGVnxbFLj5Xkj3qwJ2Gd9sJBtEOdpoB6UZsjpsBj1IEZA2JE3UvEMK+G
-	 bCKVYVkh0+iP1spI8MPXmZPu0mQTkFF5imNEsUknMeFpoP1zFOwojlUpgacI2s81B+
-	 h5s9+a9dvxl9I89SaaeynobNxshcaqn0Kx0eHJJe6E3n3rPaaM3B+C5ttPg4pEo07d
-	 q+KfU53BDQG7sw4lR7qJkU2xnQwFErLMe/cMeAwS7Z7omjxhJtGEH2crAIK5HsraY4
-	 kQnirLQ47XvpNW83bVkWuS3x+27EqTIltA1eRpwHmakyIOTgqzqtvyjAYxWZivpZpc
-	 QFUbs9NmlQ0FQ==
-Date: Fri, 18 Dec 2026 09:43:53 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Frank Li <Frank.Li@kernel.org>, Robert Marko <robimarko@gmail.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Will Deacon <will@kernel.org>, 
-	"David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, devicetree@vger.kernel.org, 
-	Abel Vesa <abelvesa@kernel.org>, dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Ulf Hansson <ulfh@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Srinivas Kandagatla <srini@kernel.org>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Zhang Rui <rui.zhang@intel.com>, linux-mmc@vger.kernel.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-usb@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Lukasz Luba <lukasz.luba@arm.com>, linux-phy@lists.infradead.org, 
-	Georgi Djakov <djakov@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
-	Amit Kucheria <amitk@kernel.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>
-Subject: Re: [PATCH v2 19/22] dt-bindings: mmc: sdhci-msm: document the
- Camano SDHCI Controller
-Message-ID: <20261218-diligent-visionary-crocodile-9abb10@quoll>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-19-05cf157bf454@inferno0230.in>
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=LRapwFCv
+ARC-Seal: i=1; a=rsa-sha256; t=1797583435; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=U+VF7Vh7u4mnt3oMBRH49dbPkdD1Jdrsp3dtphg4eLRbVvwyTBWHlGpTrT5lm/1sTaJbERFbV8k+0k+b52rNmaOLrJPxn7X2+N79WpqNhaySiATWcBaHFD0oI1FLmM30P12lRp0vFPdp5kW+f0SX+v54vHviimpwRrvc/bvZCI0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797583435; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=qHXXX1+6ROfc68ECtOYLCspv7dkLh8Qu20qood6D2Yk=; 
+	b=JSaHA/bFsvXiOiPDMPzNwm5Kl1zjaxN9eRu+LJaxy6kLWWMc5wldH32U++/HXSxgYo4IaQy1Ui3mpX8Whw5nrAjfvbE2cbsVg8ga2/aLq3RU0QDhUExuI8DTpQDliToEDrAa+labTBc6StwZt8+3Sivkh/P6Irmi/w7OePqUJ1M=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=LRapwFCv6CnJkI3I5HT4oLJcIVD3pnM+iV5EHdS0+iZN4WDRTHYeYU8ArNMfWHxs6QExTXr1ABuF8jUcgexPLjmqvDLOBIder0ZEwVJrsBWJ66geBTlv/ePqVjk3eUJ96ZDwhTEnfYUBKlDNgLvNwfEaMk1ghgD1V5+YS0zUbmw=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=qHXXX1+6ROfc68ECtOYLCspv7dkLh8Qu20qood6D2Yk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797583434428437.1978014012916;
+	Fri, 18 Dec 2026 14:13:54 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Fri, 18 Dec 2026 08:43:49 +0000
+Subject: [PATCH v2 5/5] dt-bindings: clock: qcom: document the Camano TCSR
+ Clock Controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,25 +60,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-19-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-camano-clk-v2-5-7c392a88448d@inferno0230.in>
+References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+In-Reply-To: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
+Add bindings documentation for the Camano (e.g. SM7550) TCSR Clock
+Controller. It is fully compatible with the one found on SM8550, so use
+that as fallback.
 
-On Mon, 14 Dec 2026 11:06:37 +0000, Aditya Choudhury wrote:
-> Document the SDHCI Controller on the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/mmc/qcom,sdhci-msm.yaml | 1 +
->  1 file changed, 1 insertion(+)
-> 
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
+index f199655790da..a9073443074c 100644
+--- a/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
++++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml
+@@ -42,6 +42,11 @@ properties:
+               - qcom,maili-tcsrcc
+           - const: qcom,hawi-tcsrcc
+           - const: syscon
++      - items:
++          - enum:
++              - qcom,camano-tcsr
++          - const: qcom,sm8550-tcsr
++          - const: syscon
+ 
+   clocks:
+     items:
 
-Best regards,
-Krzysztof
-
-
-
+-- 
+2.56.1
 
