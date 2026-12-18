@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797628536;
-	b=FHoLoAok+i+2xFbagKLU1xBqX6JXz4rnVw7SN0i1xlynWpJlNDP+Z/HnJOoGnYqqr55a
-	 M/WdxerURMFUSAb8tKk0gRy5+yW/7GcmwgJf0gUQtioCj3p9Dbl1Gpp0O6PT0sw5PaFnT
-	 tYVR83rxBNyVoXy9+6vRIWWQnchTqYy78V6BwC6m9u9IoLXH2K6FDML4zn3Z5mqfA4Kgh
-	 HDZ8NTf2pIeFzqxYpTXDOOfkyR1KB2N1r6eNC8tio7/GYSQlmc4HY3joMNY+66kvxRVff
-	 VEVRF3HaBwEB9STWiZQeu/lkva2ZijpZdEIC8AOck9GRkHcNVTH7ikvhFjrsbCmzGOA==
+	t=1797628618;
+	b=xxekfXAUpnw2TTcXUWaGNyV04ky9t2e2Fx/kdSXyhSNGDNjchD7bViYVyE5HoV/AKD3a
+	 kJhfpgdRoNK+qFfKVk21XC0ykEMPlR2ULkhKek/nTJsu5pKLi58jrvvwCXjomvCO7L12r
+	 f3qPrlZK1qA7b64osKnMw3LiB09JkLgTKLa7U4ivJg0y4sgMUuWc9YqNZBFLPe2+WOAOF
+	 VLF00oUzlERTF8beP5IHxNfay7ohMmvmtFJDM5+VO8nwwS6S41iBkLBJuUXALrYbWM2/V
+	 d32uVsKOXMCX69Jommq9yN85Aj88ONwQ4FOSjCpSt6u7bmUs03212X9jOy2MqQJapnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628536;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
-	b=fEY2kM9BEsZIN+UAFV7GP4xV+oqK99VQuMrtAN7M8M6WRMI2Xn9PjPJUIZ3UaxS+I7wS
-	 r+xlMuBow68DMe4k2/LqJJDUUzLspCAfkv7RrdAC0dGDuHHIn4BSCf0R0XOMuu4ANbdTG
-	 ofYwshZFhqrhtdOScVYWkpTUxVDYoYtNej7wwNU8fG9IXEwNuIC1js712fQSxww9x0B+t
-	 Vx9eh2n3LuhVY3wru0zrdgOLlxZYmNYRSowy+giWmCTf5tRInV5+jr2npRrYOOhk1Byu0
-	 yuRmk2HMZSSvj4FieBXNdcPTXVynpBbE5LXXktzZcldA5XsIMjOzwuwC2mrKcnAT4lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=ZwezznxtNv2JhGaQWz2uCcPVYmIfVW28IP06ApPSMyI=;
+	b=YVYPIw/1FJy2LxFyk3abCeKNFS18DYPn+TjBM93/ulDF2DF56JUDf8SU0e+5qBwtPoLi
+	 UvBMLL/KqC76CGcSekML6ixkE5Y/YlfUN+SjU58WpQJFPwf56P8zT2vC62uDNSJP2LjbG
+	 Ue1X44c99YPZuTPj4Db8MJ/BAk+EdaV8SmrBqOZcVpOnEfv98guMlEI1AYk+jc877rkMZ
+	 SUtsSQwb1TPawp4TDAJSlLR0DWjiqnAA/dSBa5oxjWGR7f/QufyWj7YjlN/QiW0ZYqKLk
+	 ja82LCubPhWUzbx8mxNWSRvbB5oQ2RONNpGSTC7GuShtmEHXqLLXc8ioPpWf4inIQDA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bXhRKAXi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010058.outbound.protection.outlook.com [52.101.85.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YbRICr/5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33CD606A69A;
-	Fri, 18 Dec 2026 21:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33CD606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B26606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B26606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bXhRKAXi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NF9Kqh391SJwEMHg2GoeV4ohR6DhyYPe2ocvU8zy9qoM9UhLeRdFm4EuDi3QGDF26i1qWjy99SZArKsUnzP3Apaz8Chk4v458vP8Mz5E5SkB1CSntaU9xkSIQbPXviPk7lk7QBI0Ylx428VMisBlNJ6rnmVqDryHm0Agb8FT3qmWm2CBBrd3XAAL4JCVTJdzsTXw8NIYcuAHhAGUSXY+zZ7vRA5DSQ135Is5cHf9jqiGeSWyH8LrFfw3bVAGZAAHE7kAQQtjmgADiZDG3Btu0pGAMdB+CCaZoqfXb+9yKSpa+Mexk82lfDefbKQ0yURQSTTBxoxpZM1cOiXiNnNwjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
- b=mDidY6NHa4f55RJI4mVaN6aisSygLiox+KS0rHYcc2ByH4rFGk7SmuOMUS1N/e0+E/oQ/ZG8Iac7i3TvYcai/CgzPGMmrwR5z7IW7AdxfEU2srgNTD5csEkwvLKBadNf7R6/lz/fA1O449ZUKnTGEHdkQAdcfhGVFyuMawyeJKnhDLo+Stn6IdrLFpSPiV9nRZ/ovccg4Jf5drhO5Q6LBYQCIzAJlUbVkxH9GbrxVC003Mp+FFioxKfpUSaR8NqiVonS27e4HAhHSjUmbcz86vZG0Wu1ZjMbcbL2TvwPowNReGsxqV7hISwkSlHhvEMcEW+tbcp1zRV1cF4yaH6xuw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uFGfviS1AOtzvXO+aXFmNfgUalXAQvVo8BnF4fEYVFs=;
- b=bXhRKAXivPoP2PyjxFqYRW++QW11YTfqdylqTbrSWjYZ0JR6Dd74te1ozyxHxaR9ChUICqEOEReHViDHvkhtxTiM+w3eWUJiF2BffrT4pGfdiivCCQMQIffQ6FqA94/+4xq6VTqyAHSM7/jjTYju0IH9FG0nOggkbaTq0uPvl6SwroCoOALQlSOzJcfNyDxuPh2RXR5r4tu2eX5t5dPHwA4u5BMvoH0EozRFMY6TGFAnW/aCxcJwGV3EaH0w5QpkVAvzAy9pDgnDrrBXbJpLc9cvPNlxNLT0VgEDNl5tnfiI4XAKIHVsgeXhao9rp1SROFGF8GWOhIT7sTKGFgsfzw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by CH1PPF4CBE7339A.namprd12.prod.outlook.com (2603:10b6:61f:fc00::60e) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 21:15:30 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
- 21:15:30 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Armin Wolf <W_Armin@gmx.de>
-Cc: mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	xy-jackie@139.com,
-	i@rong.moe,
-	marco_giunta@outlook.it,
-	ciro.pedrini@gmail.com,
-	ldemarchi@nvidia.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 4/4] platform: lenovo: wmi-fn-keys: ignore all Legion keyboard backlight events
-Date: Fri, 18 Dec 2026 13:15:19 -0800
-Message-ID: <20261218211519.1993558-5-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218211519.1993558-1-dcemin@nvidia.com>
-References: <20261218211519.1993558-1-dcemin@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR13CA0235.namprd13.prod.outlook.com
- (2603:10b6:a03:2c1::30) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YbRICr/5
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924480e90edso21268086d6.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:16:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797628616; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hVNHaFjSgXu0egjsbq/SA6uzTklcQ+VPOEuUyGibFjcxb/8ckXwvtFeAKCMmrihs8O
+         Y35SkDrA19zTtwVanVwQ0m9fKVwVMKwvrAqoK+WvynVo6HQb5zyY7EHnrV9mMuDx2EIf
+         4L+YnGXo+ql76uaVKeITcveXzVyW8M3do1nQl1AXa/GccHp48Ljy30oaZ+J7+AoHPNGN
+         PGglhr7SL/teuSRfdxsg1zfD8vLBqPdo77IKbJS9bYm48g6Iwa9wQqHKJOyRNQJvcUsK
+         g6Eya/gPgcuBCu9ECIFi3W0e8bOjacEnk229rlC6mJ/AMtE7vCFh1tPEEn6Cvk6nAXAR
+         0r1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZwezznxtNv2JhGaQWz2uCcPVYmIfVW28IP06ApPSMyI=;
+        fh=1kFTnukq4aUUO1e6f/HpNJmLaNAFfrqaYuCYmqnA6vE=;
+        b=dp8CShHala+7hyM4uiBpeK5KvtO1mo9Asjjps8cg/80Fw8DeQDSJfnP1aJ6WkmIiVh
+         vNWa8j3vi6+WgbOZahJZwBKO19Uu0WlfuVoX+yVC/qySe+MGRE2DGQJ2VZrnEn0nEWkV
+         TbcbJG0eT0dxXEDnfKO68502J5a3FUVPbD+ckS54yAzuxs/MspMSx5c3nlpkaDGN5NNP
+         Y4YitsUZ8oHxw7dEp/WHVzGNnaX7AhUi8rYlaz5cpjWhp4GValOCSZjm4PpnPYo0A3e3
+         wCcgxyNT4whzQ3/qhrpNQtisqXD21mtkkbOXHFsY1C4djObX+sh4pZWrs8NLo2/cP3vx
+         TsUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797628616; x=1798233416; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZwezznxtNv2JhGaQWz2uCcPVYmIfVW28IP06ApPSMyI=;
+        b=YbRICr/5uWR8tni9mQ/MuOkdFit5t/raXGlmXpM3BN04yN2mVl3T90EV3hEeLw5GGa
+         6goReYJiZsnRLYFvPnWEhOX2DBzVPmSz5EbTAtZ2jHIJ9NX02PK/TmBzJ4RoEmhk2Xyk
+         wOwy1jTVvypN/NqtDmnTu3fDMFr445oxqOm78iTIkElHUpGQkC2jdjAQhF5aQaEFSElN
+         UTFn1iG26sJ+3K+Z2xe1aeOhHoFJsd7zVMw+P/lh6VXZukFgoyNjoJx0NjqzLeewwL6q
+         Ap6XTAlKgWTC4ijrFOF8UMQsKg+Qh/JSLsrgIgWgKQ96Jl260iEgjBeQZbJRJWqtNS3t
+         gx0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797628616; x=1798233416;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZwezznxtNv2JhGaQWz2uCcPVYmIfVW28IP06ApPSMyI=;
+        b=HIEFQ19i9GKTob2oz6pyBhwJd0O6GgDm75Dr6dawynICdOegxvVADIppUynK4OL51h
+         FQyaRu5h6thrUBbLRx3Ip4S0HRG+7/iTay/yVENCaRSW2HoNj2wuNoistsXu+vhg3av8
+         xN93XJV9Vf31j8/ImZeSfL5Z10f2dNKwZXlDpASmLC2qjTB+8uQwUkaobfhbWifjj/yj
+         bjOBxEomgmia+NGN6ePh66G+Dhy5/5sqwN83Y9DYswqsoNo4EWbQg8hdykveh3411HJY
+         2/AUsACEJdBW+XCyBAydUi3k0F+twWKVWu7ZLY/zbam+Pl3HQq+N0gkRwcxQf9z1/oqM
+         5lcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPBL0PqViVHQ2jP3L2iF/BX5C64kfywdoPuJIS2jN5JokXh0tyzB5+E9OMaZycpUV6v//VFTX5S2T/HTc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO7m6SwtYZ29iquu99ug9c9MuYaqbr4CVK//TXsfpNcXlCQgX+
+	+1BP1RUJ6pDKfloocNtTjCBEwoArkFpn35892cVsOvn4CX7ND7i3oYtR3hGcbmabiz6D5C+IQxS
+	hSUqt8EFWEw3YdtAkdKwxepwu2xaVzHyLFctVZ6s=
+X-Gm-Gg: AZFdTZeeYIcZxrEXdT50rBGWYqBUvrKru+3cdhLCThQNZNVshFbAL/B5NJ5vF/vklJJ
+	H7pIyYECQDzc27Od4ge6Hakln/if58PyagcKEmVqMOo8lkTkmBy3xaz55XZx8Tp4ZNQbm9ApKYc
+	tY4AGz1tRXZqHkLKLhZBqts6R9wAcvbyl7i7RlPcaLsTJqhNvesSprDQvUON/nC/D2wrLNB84K+
+	sMDtWmr8BVYDDM8vAUtqshFVE1+H/vWMVprvVBVu4AePPs0LCsMMv+gGjLae5rYmV3RbgkUPEu9
+	ROrAlOQoUXppeEbSAtEsoOml7SGahvh6wY4O+DvVYBvISq3Nkc/Q+0507bRcKU+wu4tojztAG4+
+	J+E++LHX4Rm44vjY2bZ38xPBiVnEOwmrXER3IW5BoNY1UeN4ZKjsgDnOHa03mlq2Ghnr4Pro1dS
+	jvFe4W4jYaEOyLupXxXUb+BgQuzqVq1Z4CxEsyy4PpL1M=
+X-Received: by 2002:a05:6214:1bc9:b0:919:557c:f0a1 with SMTP id
+ 6a1803df08f44-9246045e6d7mr66576596d6.24.1797628616323; Fri, 18 Dec 2026
+ 13:16:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,113 +102,352 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|CH1PPF4CBE7339A:EE_
-X-MS-Office365-Filtering-Correlation-Id: b4ebccc1-5ffb-4d6f-d8eb-08df5d4c0b5b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|7416014|18002099003|22082099003|10067099003|261026121527099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	9RKL/g4sFVI3LU/ZJ7oOy7OqDLHXyTcgjCHqmEOTug1iY3MmE5yU8elPt5Wwr4mJUaLUgemQAt4L1+phz1M/CKAL+WRHZC0OiDB52r4ziVmxveUCAsebg1rYD8i6JcLZ/TzS/OqPK4oRBAd4iAGYAM/sJkhVgXUnpzu5PlPyH4jqsHTAvWH3x9y2iMsqjG19+INDKZISJiEA9O6+AHGeg8IDh1dZdI6Mb7EofrZCdei6cPlRzZBWkFbRvl4PkTM68p0Svc4uO1P3zFY14a+Zvsmsn0rxSCRBlYelRWuX2sdCg9+i9tjDd+IulmuB517I5H7owmsfPdtDDoRlDpa0jCzc+f9/fxqi7HduExHcO0KxbjvY2oXOiYJ5pte+US7tyWsbbkDn+ZUOIwbXbM7Jg5SCB36EPQUwq8Kr4WvrDbqI37uLXdhyBobJ9l5/iFrnWxQodTlZs+nuUuVtFH9fkg4s7BDviJPzAwKRjhDnziWjthFCa2O0nWT9reUMd6xlt6jhXyZBq92zXP0RFEm24FAUlrTrHa9aAye380CBYzYJvf7p0pJgiOyafra3ZqRoCtrkVFcdKjdDbvLu+Inm9Hz92YLf5R1zhQKToEJAVrpaICrXgsVAc4di9B4IlFJQrcilY1oA7adnAlaDTLGyIXnyIxTqFtv/CHgDr45uLZo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(7416014)(18002099003)(22082099003)(10067099003)(261026121527099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?0zWSvXZHBOEUPRrVpVN/f77KRUkA+HSFGYZY+dPn65wQdoajPx6DC1/lgkoo?=
- =?us-ascii?Q?eMSQ/8sUeoEfRyV4RCRyoIKhCyZHKuroZB9LuPtS7WTpllVnmQAqpvxrv6SJ?=
- =?us-ascii?Q?NPln+CYWL+WsdYeNL1/TH297YN+67FaizZGE0Lk+Z8cQvrYNB+jVmMql/gEg?=
- =?us-ascii?Q?n/cJwOIZg80JJfyWrqJWpOLC+0Xq+cjTYlkNINOOCaJT9TSKCoihGc3CV54D?=
- =?us-ascii?Q?Ti6ZxrMi2Q2EtkNARbFPiMnEG45wBXxf7DNEUldSh5UYyGB9lB+kAid0yx+p?=
- =?us-ascii?Q?I9JcXdfPJmxoYC8rSPW+6O6pgspI6dPxpFsbATt+B0E8TaTwY2UASw8hpmzf?=
- =?us-ascii?Q?rSd56a4j5WRXcYYD47SA+vRqSP3yhsUfded+muO4s2DXCQjcj1D7T54p8LFE?=
- =?us-ascii?Q?HJEHRcDWeKhK578NL5gIHsiMNTd++IPvH/Qid7ehLUCnBi0sekU8WtBGdV0p?=
- =?us-ascii?Q?c///Wyic0gdsU1N3bv5lcyA3iXxvdx0Ud9+GoQrhllkP71puZMp7RHaRpwor?=
- =?us-ascii?Q?ZtkdAll0eFzcyYYK3Jd6Nz88CZC8CMXIotNL7lXPsRjPZH+4STWySZiPQSEp?=
- =?us-ascii?Q?tEynijaduTAsSmY8oc81T1g82oNJmkqCiGjBKLGfOInw4K/2nlAatgVEvA9/?=
- =?us-ascii?Q?yjfaw6+khoYp9y2JsmCUxJl6UNjwfc1tgth/Z1Zp15g6Pz2EPG4AGXoDJibz?=
- =?us-ascii?Q?og0dOWN70sRfgpdd/EfZYCmaaQl+G+l7XXL6wsRnipFoqL6bCn+a3meoFBv2?=
- =?us-ascii?Q?oArjDqRmXIQLEsTc0jaP0/el0c/+IcTpd6Gkwy0P8hqmhpE+SrJv8Ri1pmN2?=
- =?us-ascii?Q?7UG2At6UQ7DxZmfpDmchQn/cXv5FXo0uCUz14huR3Gt0DLuIP4g/2V/qP8vt?=
- =?us-ascii?Q?UpSQGwKuo74w0TmbTd4B1a0NBIklQ0yvJ9C20inkiFxOIVs0TY2sLV3R3q3G?=
- =?us-ascii?Q?bQe9Ipoz3TQ9Bk7qrsWRU6sNKPwfYNS6pGf95bBabEZzC4sNKLsGHRuZfDPf?=
- =?us-ascii?Q?MqcMI8d119M1WeCaXmS4r0drScBezBjWxrWVcvKTTLXzfnTJ/qysbpYxvQ0W?=
- =?us-ascii?Q?FKYqobZHg7c53J9PCBsCNEOuN+3Tzn3l6IjPkQtEwk+GT/d1ivn1Gxo26r7/?=
- =?us-ascii?Q?9AXBkmNTsa5eIH6tXeo7U2HQOdMcjbe1WsQ/zxI9AMx2hP9wixsfEdsJu0yD?=
- =?us-ascii?Q?IOGkdKvvjsh7QCbJBl1gJ2kKx6u8LMUOn1quTe7fMQy2pqa4Eg54ex4fgJjT?=
- =?us-ascii?Q?NTysNSJjUHpBqb6E7VYikvvb/wGanGkRqVNPbWEQYvm1pT1hI44Iaf7SEJgm?=
- =?us-ascii?Q?MCj5R4dtfNM7wDLBVDdV7NexLnA8MJfV4f+5fHFZImt1MsdwXcq7SvZP0HIh?=
- =?us-ascii?Q?Nwip1Qa2oI78NGCMcycDxFvbEk23HCrYf//G/iCXeuNAzouSu5c4Qdswr1A8?=
- =?us-ascii?Q?RAc1fIpu2vdDifai7luwmx8fZB8XtdQLihuuvYQpTyJIAwFETFNwOd+kdx9f?=
- =?us-ascii?Q?zD6DQetofEhkzzpw1SYr5wgy8atCbqS8NxmxHEWSe18/DVtJvNIpDP6PaeDR?=
- =?us-ascii?Q?uH7jY+235HMKmSZhESQU82w5Kp9O1s4nAyIAyPUAJf3DCYofQ9qVDKkXsjK2?=
- =?us-ascii?Q?Iw3ViKYiPjhUtJOFj+/SNaBkuPDiNkN4I6WZuyZtkzhX4hLz1Kxy7FFvbdF9?=
- =?us-ascii?Q?7Emk0sqvcZYZoR3y+LmV4Grwq7GEdLjdT1HFLQaLS6QK3ybo53l9nzVEkPe5?=
- =?us-ascii?Q?Z9hi77JPtg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b4ebccc1-5ffb-4d6f-d8eb-08df5d4c0b5b
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:15:30.1449
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TQmBNWzWo1LNP2C1u9mlGUxmZsyS9WZlDAf7vL+eEa4J9WdiYq4ntmJyk/vBLESquaOHZ9LLlkYQDHRDPHtP0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF4CBE7339A
+From: Dave Airlie <airlied@gmail.com>
+Date: Sat, 19 Dec 2026 07:16:43 +1000
+X-Gm-Features: Aa3M54rL9bfjwGlnea3aHvwiazdrSkyJy1t987TosxoyrzRo0aDFGUZIMhDHpHU
+Message-ID: <CAPM=9twxf0V3OjM+j6-3gougY0iLcvfUDrKRDnPSquUoxMVgTA@mail.gmail.com>
+Subject: [git pull] drm fixes for 7.4 final
+To: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>
+Cc: dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On the Legion Pro 7 16AFR10H and 16IAX10H, the WMI events emitted by
-Fn+Up/Down and Fn+Space do not name a key, but encode the state that
-was reached: Fn+Up/Down report the new brightness level (0x18 off, 0x19
-low, 0x1a medium, 0x26 high), and Fn+Space reports the new lighting
-preset (0x20 to 0x25 for presets 1 to 6).
+Hi Linus,
 
-Commit eb119fefaae6 ("platform/x86: ideapad-laptop: Ignore keyboard
-backlight hotkeys") ignored only 0x19, 0x1a and 0x21, so the other seven
-still reach userspace as KEY_UNKNOWN.
+This is the final set of fixes for 7.4. I missed some earlier exynos
+fixes so they might be a bit out of place but there were some later
+fixes so I just took them, otherwise amdgpu is most of this, with a
+couple of minor core changes and some small driver fixes otherwise.
 
-The keyboard controller handles these keys itself and reports the
-brightness on its own HID interface, so none of these WMI events
-carries an action for the OS. Ignore all ten.
+I'll try and get my next pull requests done a bit earlier to avoid
+Christmas rush!
 
-Co-developed-by: Marco Giunta <marco_giunta@outlook.it>
-Signed-off-by: Marco Giunta <marco_giunta@outlook.it>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: David Cemin <dcemin@nvidia.com>
----
- drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Dave.
 
-diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/lenovo/wmi-fn-keys.c
-index 2bf5c3b80eca..ae1749e5d939 100644
---- a/drivers/platform/lenovo/wmi-fn-keys.c
-+++ b/drivers/platform/lenovo/wmi-fn-keys.c
-@@ -79,10 +79,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] = {
- 	{ KE_IGNORE,	0x02 | LWMI_FN_KEY },
- 	/* Esc (handled by the firmware) */
- 	{ KE_IGNORE,	0x03 | LWMI_FN_KEY },
--	/* Keyboard backlight down, up and effect (handled by the keyboard) */
-+	/*
-+	 * Legion keyboard backlight level after Fn+Up/Down, handled by the
-+	 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
-+	 */
-+	{ KE_IGNORE,	0x18 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x19 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x1a | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x26 | LWMI_FN_KEY },
-+	/*
-+	 * Legion keyboard lighting preset after Fn+Space, handled by the
-+	 * keyboard: 0x20 to 0x25 are presets 1 to 6
-+	 */
-+	{ KE_IGNORE,	0x20 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x21 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x22 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x23 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x24 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x25 | LWMI_FN_KEY },
- 	/*
- 	 * Keyboard backlight level after Fn+Space, handled by the firmware:
- 	 * 0x40 off, 0x41 low, 0x42 high
--- 
-2.56.1
+drm-fixes-2026-12-19:
+drm fixes for 7.4 final
 
+exynos:
+- hdmi: Free the EDID when the HDMI connector update fails.
+- Release the scaler runtime PM reference when reset fails.
+- Release panel node references after lookup and on DPI parse errors.
+- fimd: Switch the FIMD-to-DP pipe clock in the encoder enable and
+disable callbacks to restore video after system resume.
+- plane: Reject a zero destination width or height during atomic plane
+validation to prevent division by zero.
+- fimc: Embed each formats array in its driver context as a flexible
+array member annotated with __counted_by for bounds checking.
+- gem: Remove the duplicate 0x prefix from DMA address output.
+
+i915:
+- Fix for perf memory leak on error path and stream open/disable race
+- YUV420 mode limit check fix for scaler
+
+xe:
+- xe_late_bind_fw: Correct fan count parsing
+- restore TDR timeout for kernel queue
+- A couple GuC log fixes related to memory pressure
+
+amdgpu:
+- UALink fixes
+- Reset fixes
+- hwmon power reporting fix
+- Ctx stable pstate fix
+- usrptr fix
+- DP MST fixes
+- DMCUB fix
+- DCN 3.1.5 fix
+- Mutex ordering fixes
+- GC 11 pipe 1 fix
+- GART cleanuo fix
+- GC 12.1 fix
+- MacbookPro16,1 fix
+- RAS fix
+
+amdkfd:
+- Profiler fixes
+- Fix firmware version reporting
+- Fix MQD update flags
+- execve() fixes
+- APU memory reporting fixes
+- GC 12 fixes
+
+bridge:
+- ite-it66121: Fix probe regression
+
+core:
+- edid: Fix polarity of VESA DMT mode
+- vblank: Stop drm_crtc_wait_one_vblank() when vblank is turned off
+
+qaic:
+- Hold dma-resv lock when mapping imported buffers
+
+vkms:
+- Avoid overflow in format block-size calculation
+The following changes since commit 41f000256e9545e9a06aa412cc62e796953ce694:
+
+  drm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read
+(2026-12-16 11:25:22 +1000)
+
+are available in the Git repository at:
+
+  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2026-12-19
+
+for you to fetch changes up to ae0542ad5667fc4714d3ccb02556e741411656e1:
+
+  Merge tag 'drm-xe-fixes-2026-12-17' of
+https://gitlab.freedesktop.org/drm/xe/kernel into drm-fixes
+(2026-12-19 06:25:30 +1000)
+
+----------------------------------------------------------------
+drm fixes for 7.4 final
+
+exynos:
+- hdmi: Free the EDID when the HDMI connector update fails.
+- Release the scaler runtime PM reference when reset fails.
+- Release panel node references after lookup and on DPI parse errors.
+- fimd: Switch the FIMD-to-DP pipe clock in the encoder enable and
+disable callbacks to restore video after system resume.
+- plane: Reject a zero destination width or height during atomic plane
+validation to prevent division by zero.
+- fimc: Embed each formats array in its driver context as a flexible
+array member annotated with __counted_by for bounds checking.
+- gem: Remove the duplicate 0x prefix from DMA address output.
+
+i915:
+- Fix for perf memory leak on error path and stream open/disable race
+- YUV420 mode limit check fix for scaler
+
+xe:
+- xe_late_bind_fw: Correct fan count parsing
+- restore TDR timeout for kernel queue
+- A couple GuC log fixes related to memory pressure
+
+amdgpu:
+- UALink fixes
+- Reset fixes
+- hwmon power reporting fix
+- Ctx stable pstate fix
+- usrptr fix
+- DP MST fixes
+- DMCUB fix
+- DCN 3.1.5 fix
+- Mutex ordering fixes
+- GC 11 pipe 1 fix
+- GART cleanuo fix
+- GC 12.1 fix
+- MacbookPro16,1 fix
+- RAS fix
+
+amdkfd:
+- Profiler fixes
+- Fix firmware version reporting
+- Fix MQD update flags
+- execve() fixes
+- APU memory reporting fixes
+- GC 12 fixes
+
+bridge:
+- ite-it66121: Fix probe regression
+
+core:
+- edid: Fix polarity of VESA DMT mode
+- vblank: Stop drm_crtc_wait_one_vblank() when vblank is turned off
+
+qaic:
+- Hold dma-resv lock when mapping imported buffers
+
+vkms:
+- Avoid overflow in format block-size calculation
+
+----------------------------------------------------------------
+Alex Deucher (1):
+      drm/amdgpu/gfx11: disable gfx pipe1 support
+
+Andre Eikmeyer (1):
+      drm/amd/pm: use the VBIOS trained UCLK levels on the MacBookPro16,1
+
+Arun R Murthy (1):
+      drm/i915/scaler: Prune YUV420 modes against the max source width
+
+Asad Kamal (1):
+      drm/amd/pm: fix hwmon power1_input above 2147 W
+
+Avi Weiss (2):
+      drm/exynos: hdmi: free EDID on connector update failure
+      drm/exynos: hdmi: free EDID on connector update failure
+
+Ce Sun (1):
+      drm/amdgpu: skip ras error reset in gpu reset only when uniras is enabled
+
+Chen-Yu Tsai (1):
+      drm/exynos/gem: Drop extra "0x" prefix in front of "%pad" format
+
+Dave Airlie (6):
+      Merge tag 'exynos-drm-fixes-for-v7.4-rc3' of
+git://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos into
+drm-fixes
+      Merge tag 'exynos-drm-fixes-for-v7.4' of
+git://git.kernel.org/pub/scm/linux/kernel/git/daeinki/drm-exynos into
+drm-fixes
+      Merge tag 'drm-intel-fixes-2026-12-16' of
+https://gitlab.freedesktop.org/drm/i915/kernel into drm-fixes
+      Merge tag 'drm-misc-fixes-2026-12-17' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
+      Merge tag 'amd-drm-fixes-7.4-2026-12-17' of
+https://gitlab.freedesktop.org/drm/amdgpu/kernel into drm-fixes
+      Merge tag 'drm-xe-fixes-2026-12-17' of
+https://gitlab.freedesktop.org/drm/xe/kernel into drm-fixes
+
+Deshui Guo (1):
+      drm/amd/display: Add set_low_power_state for DCN315 clk_mgr
+
+Frank Min (3):
+      drm/amdgpu/gfx11: fix mutex unlock position for ucode loading
+      drm/amdgpu/gfx12: fix mutex unlock position for ucode loading
+      drm/amdgpu/gfx12.1: fix mutex unlock position for ucode loading
+
+Haoran Wang (1):
+      accel/qaic: hold dma_resv lock when mapping imported buffers
+
+Himal Prasad Ghimiray (1):
+      drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset
+
+Jernej Skrabec (1):
+      drm/edid: Fix sync polarity of DMT 1920x1080@60Hz
+
+Jesse Zhang (3):
+      drm/amdkfd: Report the full SDMA firmware version
+      drm/amdkfd: Fix overlapping MQD update flags
+      drm/amdkfd: Update the perfcount bit on existing GFX12 queues
+
+Jiale Yao (2):
+      drm/exynos: fimd: handle runtime resume failure for DP clock
+      drm/exynos: fimd: handle runtime resume failure for DP clock
+
+Karthik Poosa (1):
+      drm/xe/xe_late_bind_fw: Correct fan count parsing
+
+Luca Ceresoli (1):
+      drm/bridge: ite-it66121: fix silent probe regression due to reset timing
+
+Marek Szyprowski (1):
+      drm/exynos: dp: Enable pipe clock from encoder enable/disable callbacks
+
+Michael Chen (1):
+      drm/amdgpu: send MES limit_single_process change on the scheduler pipe
+
+Mukul Joshi (1):
+      drm/amdgpu: reject UALink imports from peers outside the vPod
+
+Oarora Etimis (1):
+      drm/vkms: widen the packed pixel offset to size_t
+
+Pierre-Eric Pelloux-Prayer (3):
+      drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc
+      drm/amdgpu: use pci_set_master in amdgpu_device_mode1_reset
+      drm/amdgpu: always clear stable_pstate_ctx in amdgpu_ctx_fini
+
+Prike Liang (1):
+      drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is turned off
+
+Priya Hosur (2):
+      drm/amdkfd: bound APU available memory by host available memory
+      drm/amdkfd: bound the APU GTT pool size by KFD's system memory limit
+
+Rosen Penev (2):
+      drm/exynos: fimc: allocate formats as a flexible array member
+      drm/exynos: gsc: allocate formats as a flexible array member
+
+Ryan Neph (2):
+      drm/xe/guc: Fix chunk boundary overrun in crash dump check
+      drm/xe/guc: Reduce GuC log snapshot chunk size to 16 KiB
+
+Shirong Zhao (1):
+      drm/exynos: reject zero-sized plane destination
+
+Suyuan Wang (1):
+      drm/amdgpu: Unreserve the GART BO before freeing it on bind failure
+
+Tom Chung (6):
+      drm/amd/display: Count free MST time slots like DRM in increase_dsc_bpp()
+      drm/amd/display: Offset the DSC fairness vars by link in the MST loops
+      drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window
+      drm/amd/display: Compute FRL MST DSC bandwidth in 64 bits
+      drm/amd/display: Give an unallocated MST payload no old time slots
+      drm/amd/display: Take the bandwidth as u32 in kbps_to_peak_pbn
+
+Tvrtko Ursulin (1):
+      drm/amdgpu: Check correct field in amdgpu_ttm_tt_is_userptr()
+
+Umesh Nerlige Ramappa (2):
+      drm/i915/perf: Enable the stream before installing its fd
+      drm/i915/perf: Remove sysfs group on OA config idr_alloc() failure
+
+Wentao Liang (2):
+      drm/exynos: dpi: fix panel node reference leak
+      drm/exynos: dpi: fix panel node reference leak
+
+William Palacek (1):
+      drm/amdkfd: fix eviction of a secondary context used after execve()
+
+Xiangwu Lai (2):
+      drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
+      drm/exynos: scaler: Fix runtime PM reference leak in scaler_commit
+
+Yinjie Yao (1):
+      drm/amdgpu: clear ring backup pointer on init failure
+
+Yongqiang Sun (1):
+      drm/amdkfd: reject KFD fd inherited across execve
+
+ drivers/accel/qaic/qaic_data.c                     |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c         | 15 +++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h         | 10 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_fence.c   |  8 ++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c   | 24 +++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c            | 12 ++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c         |  4 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c           |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c            |  3 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c           |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c            |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c         | 21 ++++++
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c             | 23 ++----
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c             |  2 +-
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c             |  2 +-
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c             |  2 +
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c           | 19 +++--
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c            |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c   |  4 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c   |  4 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c   |  7 ++
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c    |  8 +--
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c    |  4 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h              | 17 ++---
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c           |  8 +++
+ .../gpu/drm/amd/amdkfd/kfd_process_queue_manager.c |  2 +-
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c  |  9 ++-
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c  |  6 ++
+ .../amd/display/amdgpu_dm/amdgpu_dm_mst_types.c    | 64 ++++++++++-------
+ .../amd/display/dc/clk_mgr/dcn315/dcn315_clk_mgr.c | 26 ++++++-
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c                 | 31 ++++----
+ drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c    | 56 +++++++++++++++
+ drivers/gpu/drm/bridge/ite-it66121.c               |  2 +
+ drivers/gpu/drm/drm_edid.c                         |  2 +-
+ drivers/gpu/drm/drm_vblank.c                       | 16 ++++-
+ drivers/gpu/drm/exynos/exynos_dp.c                 | 41 +++--------
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c            |  7 +-
+ drivers/gpu/drm/exynos/exynos_drm_fimc.c           | 16 ++---
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c           | 10 ++-
+ drivers/gpu/drm/exynos/exynos_drm_gem.c            |  2 +-
+ drivers/gpu/drm/exynos/exynos_drm_gsc.c            | 17 ++---
+ drivers/gpu/drm/exynos/exynos_drm_plane.c          |  7 ++
+ drivers/gpu/drm/exynos/exynos_drm_scaler.c         |  4 +-
+ drivers/gpu/drm/exynos/exynos_hdmi.c               |  4 +-
+ drivers/gpu/drm/i915/display/skl_scaler.c          |  2 +-
+ drivers/gpu/drm/i915/i915_perf.c                   | 24 +++++--
+ drivers/gpu/drm/vkms/vkms_formats.c                | 11 +--
+ drivers/gpu/drm/xe/xe_guc_log.c                    | 83 +++++++++++++---------
+ drivers/gpu/drm/xe/xe_guc_submit.c                 | 12 +++-
+ drivers/gpu/drm/xe/xe_late_bind_fw.c               | 12 +++-
+ 50 files changed, 461 insertions(+), 215 deletions(-)
