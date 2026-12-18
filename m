@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797620563;
-	b=5AjFyaGPjRCdkCCAbKsjDgKOAbqD0P2AjvYN0lQT5FVcgCoMsS5x/W6XOJ2cPRz4sKgX
-	 cqIMqld6bE3niLD4OCGJcuS+Le/P9JuXvTZDD2hO9xyur/SFHLdG0hQ3PmqcyafezEe8o
-	 LZfbeBngNvOujZWVtWkDMRCtlreNoGiZO7tIbkPfA5Py+iOGltvVdrr7CjN9wsiB4Mxel
-	 6msOtrY7xwBHnZjgytM7DqN6IIelotNPlKwIIs20CHgnm+8r4Ahtxx+Qlfmm289wbFGg0
-	 xWDucOgKzYVUgewd2WK3KtkCIFOuyMLgUTaOEnJZlCWp1QXqnM1yiHfRzxU35P4Z27Q==
+	b=34Nqyf+xeNqJWiRQzKDqUQ2kMovuK0xpMKc9HCrk+D4KJSCN9PAdGN6tTXc7hIw/7Dnp
+	 KKfRBzbnKxm17PSO1Je87uJjG7X97IcxFoQICicmFciTcj1hB+jymjMWXk3IiLIt181Tt
+	 LuGilW29FALQuJggIvajhkpgb4UpOBLbEIkmtMs97tH7OE88RYrJMLN8I6u/12lRb0t0N
+	 nUm3szSi72ThzioJf1DNDsfyWYap6RtB2YCcdeeHF/StTyVv4yU85HwlEfhwXx+w1iUVH
+	 V99CatPBWfjAD/wqYe+HEdJ4QiATA4FzkdUkyUk/nYLGP7Q1Gz1NGrfxNRcNJJ6K4TQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797620563;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SCtiM3tH6bNC4ta/yj16oa6grJbvQGAmxawdAZiCcQU=;
-	b=pXluuxPCjHxDFrecOH+UrPyTn7faVwpkcYQC3u1aVrhaAGO8EnHQHJINleKPHkvkdopA
-	 vOaAN+ODaCERynbJbV9BSTKUFnoVOwgE5U/Ipq3k5f3Xk77RmfE61bxZTUKTRE7FS/GPT
-	 WNLgfykrtIzOI6jJDLVTvP+XFI7skqBCEm/dupk4gaZcuZWpXBwraOWck8ZBHQj174/Cn
-	 aEGxLsVQd9j9rki793MI3xFUeqor9AJyVYM/87ja7idlrRfh9J1Z8foKJpzq5nJb9Rbu8
-	 X1/Kxwpckx6s3hrxq7wRWf1+9msgi4M60Z9Hzrlks/NyCW+72LxjkJBwDSkc0IvPoDQ==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lvpjTNMmbH2yH0WaiQJQ1mP97yIItcy3rbqzcyogRgw=;
+	b=Mqe2hPMHjY4bCw3iwbO7TaU0m9tdKe/FiOkfIBPpG4G8PdcgPE978K4QWWgLWQOAuPRF
+	 JJ/N7jvfxSkZA3f/SmVdveI2xNe8B4ZD1q8/IxPIfosnfHRAN/PQNqA77xBr5c2lt+YpK
+	 nnotdXvkoKjPxsqHEP/arWH1KGzYtFAFHWoCTAJwwTy2O8iRDoA49zTI1Uux+PW1gIbGj
+	 pzWI7KvQ3kSe1gCHRRO/iRXuszOC4d89zU/IVUpHwHeTbFNdx9HJTZ7qWnNQhwPA9XDzX
+	 qNp0ABaxMYnxfEnO1BcM2F2Sev+9X9Mspm//vfFd1/HRmgAz7f2Kyy3wCtHACbi6heA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZITyhr0s;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+FW7i7h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD791606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7429606A32D;
 	Fri, 18 Dec 2026 19:02:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZITyhr0s
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+FW7i7h
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797620563;
-	b=czm50LBxEkjUx3IU+hp7CI/YZM2nODIzeOyJDRsZ3/ZqbgV65nzz2syiBb55Wijyi8wI
-	 Cz0R3kdxq9Cm31zDAG6BWQFyM3duxt/QtBZ4dv2PCGLbE6aCLsMyaBEuq9pZwUP3buIZY
-	 aeqJNk1lQh9ZNWHOi54b1c4XOjCINTP9rwfgolMJIoTS8G4LRdXOb+SibbVq6mM8kQoT+
-	 7Yi0sTdV2AdUO+PrMVZEtidhED5rPZEaxGHcv4Y+XF5ap6eRKDdE4dR2H/WdEJDVzcR//
-	 et5yb1qYbnMHNbiLi/jSbIeGs3M2WTjJEjmmHZoHrsM0p28fbOTWFuXWgtusONzZwSA==
+	b=UWtYw/leHlAJU93gBdY1ufoRZf3r7Ybu6PxF/zNy9v9H2dY+9tvp/573ibGtundesP0A
+	 rSz1xzZlEa3NGjO0qP97PfaL6UNU71wpRTJC/4GzwHNjOiBSEoqTuedW+VUI4bUbix1gw
+	 GgvH3gsuNU+aW8MEooohQn+Cms6s0OIMT1XiAhJhMrvrUiyV3yfdnIUPREu4EkpXDeWZQ
+	 eyXexuMLMuGXQDShs+qkyV1v2ydpAdNNy03xOw/W+PBSzLT/bT6JQWyzGTPx6KF3Yh++J
+	 PY7IGMBGxVcUWcRiWKj98hfWK5+c3ZtVKa0BTc40LHK8X74GugewhueerGVneZfCFFA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797620563;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SCtiM3tH6bNC4ta/yj16oa6grJbvQGAmxawdAZiCcQU=;
-	b=wiyYoyuBadoYEAM2KCATflYeMr+Wry7RD5c4kfCU78i/PFvrANef9s+oXPu0vY+002cA
-	 RNG64IIrc0ohmZ9Jc3cVuBvqZr6WJhJRH9h8q49tzG4IpUxrtO1SgXoJECK+yexIimzAO
-	 jVXTcEvYY/AGjy11/1TtFT8UwQZQDv3n/ExmAEDUiVoyUTihYMxdZ/r03tB1Ewam93qYW
-	 oWF3c0aI8gt0F9uvZ9Tt7sNzCQTQhUwuK+r8XQi1+Zwr1jtIvQBNPyuCcfWMPRf5lE0b6
-	 VxJRB+Wd4OuyNW58FU/qfMW1a8NykovXx3Btvz/sgF/IAq/v/bREfn9xNRIvpiUm1pw==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lvpjTNMmbH2yH0WaiQJQ1mP97yIItcy3rbqzcyogRgw=;
+	b=IMkOeXatZXdljuPUoCEFsxBGpwXvVWYFRZeHBpG4PztdD8t/LdewPJ80nVrcm6e69B7Q
+	 nrEirHseJK4lNh6p5d3HmV5gbtmA7HQVV5gJaTRXE7H9MNxORnL4/5GQCJyD3DOpzeH+p
+	 S035a6UvyV0Tc79k6i+Ligv8Djbl2O0ULuug6cO48rGG84CO0SLgR+tyGFJ3rXG4PxdN/
+	 eW5dCwUXIXzUFR6zHd2QnZ1OgDIzrNBhvLIEByRktFjD7gtZMPUkQaj46/SVq1u0ssTyl
+	 hSKOGl59GyWY7TZ9AhU3ZT+OD0Lcb277pm0EcwpfzTWOpjQ313qPFZLfR1ho0zPV+UA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D9891F000DB;
-	Fri, 18 Dec 2026 19:02:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B664E1F000D9;
+	Fri, 18 Dec 2026 19:02:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797620563;
-	bh=SCtiM3tH6bNC4ta/yj16oa6grJbvQGAmxawdAZiCcQU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZITyhr0s6vuhIs+INoNuFkiXOPG5E7kMmU5Z0DHkjRVK0ChcybJJCAPi74H+Pr1My
-	 hKCH06ixbvUzQPY7+24ZDUglKrQa23lQwRukXXNTR4tWjAyn7/zs/gfRcDL65Lqdyb
-	 klLDVSClO93t5GTSDNppAyi33UgPE1dLTImINmNWOOadEWS6Qw0+Gtl98P8o6phE8z
-	 uyUWVoh5PgqSBjpTB0q8NtPb6kdPrOUwoienXG1Sqog8vTYsE4+OsejtPARLTclVsd
-	 rXEQeLHKNQgcgFpOvIkH9ktFxU/QfySkzYxxlU1LamhMp0+StKTcK9437+K8xUpvJ+
-	 MjTzqDfQtA+Fw==
+	bh=lvpjTNMmbH2yH0WaiQJQ1mP97yIItcy3rbqzcyogRgw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=l+FW7i7hZvO0Uu4JMBEMBpY7Dul4Hm9GqoZ4NvWm9q15FB1Xs200aHK/3OL0z8bkG
+	 b/Eg8O2W4FtFUE22oKlN8ULHzqlmEMQmFHnO8DnUg5P0hGwgRtcnNMc8Qa0WUpuzZy
+	 rsARQha77xxrUbjTZgyrmNGl8hFlEbxhQXQrzzKGOMlOUZfWS0RxgSf44WCYoOumVq
+	 kAiN2DhZSf/z6WF01Ovp4v7zOzmwAhU8d2xgH4zTGaB4AkZO01bfDDX4L1SEwmSUY5
+	 SGAlU7Ql0NC4hU6ee06M62tOtsvTmMEyBTOwkuQxUvKC50MugRgdYMfgXIdtdtQPBQ
+	 Hx5lFJAGYsZGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BAEA55487;
+	by lkml.kernel.org (Postfix) with ESMTP id 150C45547F;
 	Fri, 18 Dec 2026 19:02:42 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 14:02:42 -0500
-Subject: [PATCH wireless 2/3] wifi: cfg80211: stop scheduled scans of every
- interface type on leave
+Subject: [PATCH wireless 0/3] wifi: end scheduled scans whose stop fails at
+ interface close
+Date: Fri, 18 Dec 2026 14:02:40 -0500
+Message-Id: <20261218-b4-disp-7d662483-v1-0-c7f5badeed9b@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,99 +85,75 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-7d662483-v1-2-c7f5badeed9b@proton.me>
-References: <20261218-b4-disp-7d662483-v1-0-c7f5badeed9b@proton.me>
-In-Reply-To: <20261218-b4-disp-7d662483-v1-0-c7f5badeed9b@proton.me>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CMBAFf4Xs2U3oUivxV4wHSp+6xiDpopIQ/
+ p2qx8lkZiFDVhgdq4Uy3mr6HAq4XUX9rRuuYE2FSWoJTlzL0XNSG/mQQhDfNuz3se6cR4Q0VLI
+ x46Lzb3mij2Y8YEbnv7FXvKOfvkda1w3w/ITUfgAAAA==
+X-Change-ID: 20261218-b4-disp-7d662483-45b0a14ebe23
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: Luciano Coelho <coelho@ti.com>, Eliad Peller <eliad@wizery.com>, 
  "John W. Linville" <linville@tuxdriver.com>, linux-wireless@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797620561; l=2829;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797620561; l=2364;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=cj/SZbeZHXn8R05CS2WwPX7xGFFaDEE91Onu5QeJQLw=;
- b=/Zm7Fq4zlKkfA6B9fhYqY6K7qoOaZdFnm+ICgOa7OBfG2R5lNZCUQgv9d4P43aUr4JsRh/+nN
- EZD40Xyp0epBkkJVmUnRDRi1uBGOnq++Guj2B3qHoIruxto63j0/6hq
+ bh=AO2bDEy89Kv79+aMjck/VdhDxblge++KuyLUSr6dFQY=;
+ b=9y04ke7W8bRuyNm9+p28AH6BDgL/1qdETUE8UKfvRIJSxDbcIFcJf32D+Dz2rUV5Ihrw9eQbO
+ 1b5qTZXjHCOByGPNswlVIKHehjjceITaGS+Dua6TK01P1sVNiHk8WZQ
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
  auth_id=893
 X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+When stopping a scheduled scan fails at interface close, cfg80211
+keeps the request and its req->dev, and mac80211 keeps
+local->sched_scan_sdata. Nothing clears them when the interface is
+then deleted while the wiphy stays. Later reads hit freed memory.
+Two were measured: a stop requested on another interface, and
+mac80211's RX path when a probe response arrives. Starting a
+scheduled scan needs CAP_NET_ADMIN. The series does not change which
+interface types may start one.
 
-cfg80211_leave_locked() stops scheduled scans only for stations and
-P2P clients. A scheduled scan on any other interface type (AP, P2P GO,
-mesh, IBSS, OCB) is still running when the interface is closed. At
-NETDEV_DOWN, the WARN_ON in cfg80211_netdev_notifier_call() fires, and
-the stop comes after the interface has left the driver. With mac80211,
-that stop fails, and the request still points to the interface after
-it is deleted.
+Two ways in, both measured under KASAN (see 1/3's notes):
+  - an AP interface with a scheduled scan is closed and deleted, with
+    no fault on the device. Before ndo_stop, cfg80211 stops scheduled
+    scans only for stations and P2P clients. The stop at NETDEV_DOWN
+    comes after the interface has left the driver, and fails.
+  - a driver's stop op returns an error at close. mt76's stop ops do.
+    A series on the list makes them return 0 [1]. That series does not
+    change the AP case, which needs no driver fault.
 
-Stop the interface's scheduled scans for every interface type, except
-when only one link of an MLD leaves. The other callers of the leave
-path now stop them too, as they already did for stations and P2P
-clients: a type change, a regulatory leave, cfg80211_stop_iface() and
-suspend without WoWLAN.
+  1/3  mac80211: end a scheduled scan when its interface is stopped
+  2/3  cfg80211: stop scheduled scans of every interface type on leave
+  3/3  cfg80211: remove a sched scan request whose stop fails at close
 
-Fixes: 807f8a8c3004 ("cfg80211/nl80211: add support for scheduled scans")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+1/3 alone closes both ways in for mac80211 drivers. 2/3 makes the stop
+happen while the interface is still in the driver. 3/3 is for a driver
+whose stop fails both at NETDEV_GOING_DOWN and at NETDEV_DOWN. By
+reading, I found no such driver in the tree. Such a driver would keep
+a request whose req->dev points to a freed netdev. With 1/3, no
+mac80211 driver reaches the removal in 3/3. Without 1/3, 3/3 still
+leaves mac80211's pointer behind.
+
+[1] https://lore.kernel.org/all/20261218-b4-disp-2d130fbf-v2-0-a7e077da80eb@proton.me/
+
 ---
-The same model and kernel as 1/3. With this patch alone, the AP case in
-1/3 has one stop at the close. The stop returns 0. There is no WARNING
-and no report. A station whose stop fails still leaves mac80211's
-pointer and cfg80211's request (KASAN as in 1/3): this patch does not
-fix that case on its own.
+Bryam Vargas (3):
+      wifi: mac80211: end a scheduled scan when its interface is stopped
+      wifi: cfg80211: stop scheduled scans of every interface type on leave
+      wifi: cfg80211: remove a sched scan request whose stop fails at close
 
-A type change of an AP interface with a scheduled scan: mac80211
-refuses it with -EBUSY, because mt7921u has no change_interface op. With
-the series, the scan is stopped at the type change even though the
-change fails. A later stop gets -ENOENT, with no report. Stations
-already work this way. Without the series, the scan stays and the
-later stop returns 0.
+ net/mac80211/iface.c | 15 +++++++++++++++
+ net/wireless/core.c  | 33 +++++++++++++++++++++++++--------
+ 2 files changed, 40 insertions(+), 8 deletions(-)
 ---
- net/wireless/core.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-b4-disp-7d662483-45b0a14ebe23
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 4e39db0c595c..2cd15881dd7d 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -1600,18 +1600,24 @@ void cfg80211_leave_locked(struct cfg80211_registered_device *rdev,
- 	cfg80211_stop_radar_detection(wdev);
- 	cfg80211_stop_background_radar_detection(wdev);
- 
--	switch (wdev->iftype) {
--	case NL80211_IFTYPE_ADHOC:
--		cfg80211_leave_ibss(rdev, dev, true);
--		break;
--	case NL80211_IFTYPE_P2P_CLIENT:
--	case NL80211_IFTYPE_STATION:
-+	/*
-+	 * A scheduled scan can run on a netdev of any type. Stop it when the
-+	 * interface stops operating, except when only one MLD link leaves.
-+	 */
-+	if (link_id < 0 || !wdev->valid_links) {
- 		list_for_each_entry_safe(pos, tmp, &rdev->sched_scan_req_list,
- 					 list) {
- 			if (dev == pos->dev)
- 				cfg80211_stop_sched_scan_req(rdev, pos, false);
- 		}
-+	}
- 
-+	switch (wdev->iftype) {
-+	case NL80211_IFTYPE_ADHOC:
-+		cfg80211_leave_ibss(rdev, dev, true);
-+		break;
-+	case NL80211_IFTYPE_P2P_CLIENT:
-+	case NL80211_IFTYPE_STATION:
- #ifdef CONFIG_CFG80211_WEXT
- 		kfree(wdev->wext.ie);
- 		wdev->wext.ie = NULL;
-
--- 
-2.56.1
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
