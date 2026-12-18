@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797608916;
-	b=X1R60uiJthYtrONmLuF3VXk32/QuhzPs7WbzQln/QkGi8Uv+VjdFHPsfESYwDvZOfylT
-	 hA9V2LWgKC2OsMXYqIU5yf3K4uggxofRUszfqiw/K7Vvu2j4mYq7nyw1gRaNG8i9Z2O1P
-	 QWibrXT9Fh/W8Z5rJ5MUw0gSjNCVppyzFcwrnfCOEvjr6t2krGFqwVlaY0P5ycfKW+r3J
-	 iivz/LfEx3PPW+U6yKJh3VFTvWwx40E9YIBRUr/nB9dh4NIJhjMuSFBsZtYW4LhYpmaox
-	 2m7QUq1e6nUdUwfFtc5hj4k4tdHw9pmfSXY+JmRjFOrX/IkZbYx0j4NBuBt/sh6QDMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608916;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
-	b=U7qb9/M6kGutXlamhXqw2ANHf5wsd8PK+zgk3bsTbW125LfbiViH6lF4ezp2EqZ9xQQG
-	 l19lTU9cM64MFDqqQ+Omw4NtaZVU4s7BRCs6OFrM96fG94ov6a5rONpONN1hsc2kG7TYu
-	 8m5t8j+XMbzreL/URWJj0PPWje6leKS4d0pwQmXwcwRLwavPdn4wu5i6v1eESKcX8weOU
-	 L1gIzvKwuKyV3rrWn7Q4COpr1SAwxus5rqdMOHzIxv1gqIvv4XLvkhSO9tdPJcL0dU9Dl
-	 hzk2vfYmurXriVb3yDpEsxpuIua1I6KVv2/1B7iVkT8Pz3EtS5lWLj6IXIc0g57uYRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ5iSrrU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797608909;
+	b=4oGCfxpiGoQEfR4cBsI7bf/wEd7TLilWEISxljARV1yhq51DGnUCdSCFo3dBMa0XfQ9q
+	 eMW5ywYm1+owdrcqqtZSBoa8pM9TnCrGAugzr80csFTxiNh75LYyxAD++qr1lI8gLL+GK
+	 ohsSZEbgtz6915aBJXa3tI7hAYKqIE946KkSJXUOa6bxBI/IkmyXh/1kv23lyH1ALJ4zQ
+	 flsMzUODcSqft5tkuS8wM6WTmdA9MeVXzIWfURNo7z2jS5+3UD4tFDyizQ/FOx7t1Axj1
+	 Mb5VbJqcEXiwO9yk0J+pkvbI6jy163vpPzzsevWB4eZtW4+FwMPYzoxOFniDv/+2H1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608909;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
+	b=czzQ+qGIfoG/x0AWDQn+Yzamu6fLS24is//4Y5oXPk+W2BuBrymG3ScmcRp1sA6hRQi6
+	 piS9ebJd1ekXl4qlx9cpZL1yAVUyNKGb8kbMLMX1smg2C4/blyCMSOwDaX0D/5GbsOX5h
+	 ZTHtcUe3/F6wH9QgdqHckajf8r7RzWnw1Dh++TmgBePFqP1Eyg5uIm4ISaelhDcCp8VuW
+	 jxgiCb/eRBKorcInD+XgnRYhWmZuK4NO3Kqh8RXMRTSG0O/8CCdtIkVOI6tuq8hn3SEB5
+	 +OTFi8efbvlKERAqCJwt6gcDZrkI9As9ZT23fHe1unHApYyc7RS4vIb9rDGARbSiwlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911D060A3830;
-	Fri, 18 Dec 2026 15:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E0C606A6B7;
+	Fri, 18 Dec 2026 15:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E0C606A6B7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ5iSrrU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797608916;
-	b=iKN9sekD4Fl/P7G1ctueC3X3zRSqImB1+UZtv3QPojhS6yf5e40a/gxmiG85Ej7x2ELK
-	 6Wl1UVBm31K6F/OvhCNh4CHoa+oeQZAuYzSXSqgoUwlnz0KPsrMCzLx4kvUQJcoRq5sTD
-	 ECKGvAT3JmA6QOnPkVCEV5pSlUdvFmK0eK1EubYxXLgyeLukFjE/LKvFNK60lDMLiiS3m
-	 scbBKstrBNMfrappfwwNcRIBwDUuiIcJB21P3Abu0o97ywJcYMzYgtN4tuGCX4iBIDjKA
-	 z/jFg+Op9VSK06R14LwE/F/pNi1C4aRX7yKDmmoSOKSCbWINxx5uQ3Gkdp6eTHOAngg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797608916;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
-	b=ImIY4cQCyAua9a4dY6T4rTM/hGiXzPhVc5efApAgquh0f7vm2BJAUTkSLDvH3og8Y2P1
-	 miYBHMUNRDhD3pBkHgWbpLt82bqQJUFCPD5qf/hmryscIiPzMeeNHzdEedBF+bJ5wPQ/i
-	 Emh34qs5gabiXub7ArTWX7vNDSpoc3z/LRFD75qWK0q9V6vYBzKoKN3JzmpHDlOtKYKWQ
-	 Gzx2FDZuxU6/Q3gJmdX2Bn3jiRpl+HBV+xQCugQv5mxJk9K5sb9iDEUCaqNpAWz1pRSLf
-	 wqzu+PEM3jV4hJ41sSlj6goutsH24GmQjU2bQyQZuexhzJ+ytmTSTramJvHhM30vzZQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BAB91F01548;
-	Fri, 18 Dec 2026 15:48:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797608916;
-	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aZ5iSrrUykf80q2MZyteOmGEeT25Y6Nesto4aq7jtHfuEWgQE5oMAFjHhaaFHWb7s
-	 w6pOujY04CYFQcgPA1TEblB62fq3Vfhq0WdpiU3+8xKiUga0Y+N9Z+i5VeOFmN6h8N
-	 8mBmc23IvSasRjoHyxrz3bLMglxTUwpv0a0ZRlMvx6x8VpNuJvxz1EvJJbpjhCpOQW
-	 NkQHyyapOnc8NstMH4q65vkfOxQsKFEET03tJ+chuU3Db9HsG4G7TpfvkNkSlONg0r
-	 X6J1FftDWt1K0stztEYDlktDyQiPq0Q7ll8uS7qR03DBfRNtR7HXvFghC5UsHUI+5h
-	 XokDLFU4S/8iw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88671553B7;
-	Fri, 18 Dec 2026 15:48:32 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 15:48:32 +0000
-Subject: [PATCH v2 1/2] dt-bindings: input: cypress,tm2-touchkey: add
- cypress,zeroflte-touchkey
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=QgbedNxG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797608901;
+	bh=GFyrupaOTl7XAmWNDsEdbDeuhPJUPxD+FlPk74b2gOw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=QgbedNxGPQ4hREJ+g8KGSyt3ne+DF3PU9LCRAkjS97dadEGYWaFPuyLUozxuPorHq
+	 WIQGXsDSJy9z719qECwNINdaVl6PHQKeEsmlu+tFKXiwkq2m2vzqpZ9w0hPloNBZv6
+	 b6KtkBDSIyWoi1gyZFeZ8pLcMijEQxHCg/mgl1FB9JzZmUJrvd8xpPnaka6Ox8R+VB
+	 0mBO+z/UniyiM9Hm7VhZObH/Gfnd9a3rsZJI5wiZNv6ymY0m43KwkzCPjsvPcg0ug2
+	 BVeZSahUxbq8lrNySGRkg/bh0SweUEZlpsDPhOh/bxMaNzTX9ZK2RIVDz4gcnQ6D5m
+	 FUikisAa1YITw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrX9x1kvtzj1r;
+	Fri, 18 Dec 2026 10:48:21 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	anna-maria@linutronix.de,
+	frederic@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
+	brauner@kernel.org
+Subject: [PATCH v1 09/17] sched/deadline: Admit a returning task without the bandwidth it holds
+Date: Fri, 18 Dec 2026 10:48:10 -0500
+Message-ID: <90edd99c05eaa786d02caec9ddad8aacc91c5f20.1797608828.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
+References: <cover.1797608828.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,56 +99,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-input-tm2-touchkey-zeroflte-v2-1-3fd597b5c092@gmail.com>
-References: <20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com>
-In-Reply-To: <20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com>
-To: stephan@gerhold.net, robh@kernel.org, krzk+dt@kernel.org, 
- dmitry.torokhov@gmail.com, conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- devicetree@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608911; l=1046;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=O1XOXHws8IfIPad9z/MOdaBbKOJWM4SuCnUm6XvbPVA=;
- b=fY4nVpUGdtyyUuE5lzl3AvxmW7yNLyBwRnOgCnY0BL57YUx06o872Kj5BoAotrSJ8e/5d+6Yq
- ElZeYMRIyNZAtnm1pfYlc+R+MN+SCJt91Q5ta+rZ3lEJ4tTJ6A4pDzX
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+A task that leaves SCHED_DEADLINE keeps its bandwidth in total_bw until
+its 0-lag time. If it comes back before then, sched_dl_overflow()
+removes that old bandwidth and adds the new one. But its admission
+check passes 0 as the old bandwidth:
 
-The Samsung Galaxy S6 (zeroflte) uses a Cypress capacitive touchkey
-controller on I2C with the same register 0x03 status address and power
-sequencing as TM2, but with a two-bit-per-key press/release event format
-and without the TM2 I2C LED command interface.
+	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
 
-Add the "cypress,zeroflte-touchkey" compatible string.
+So the new bandwidth must fit on top of the old one. The check for a
+task that stays in the class does leave the old bandwidth out. When the
+root domain has no room for both, sched_setattr() returns EBUSY to a
+task that leaves and comes back with the same parameters.
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+Fix this by passing the old bandwidth to __dl_overflow() when the
+inactive timer is active. This is the same condition as the one for
+removing it.
+
+params_return_full tests this. "selftests/sched: Test returns and
+parameter changes in deadline_bw_test", at the end of this series, adds
+it.
+
+Fixes: 387e31300b57 ("sched/deadline: Fix the update of the total -deadline utilization")
+Reported-by: Juri Lelli <juri.lelli@redhat.com>
+Closes: https://lore.kernel.org/all/axAxdNEE1Q2OuxNQ@jlelli-thinkpadt14gen4.remote.csb/
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Cc: stable@vger.kernel.org
 ---
- Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/deadline.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
-index 52dca8b..949a134 100644
---- a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
-+++ b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
-@@ -23,6 +23,7 @@ properties:
-       - cypress,tm2-touchkey
-       - cypress,midas-touchkey
-       - cypress,aries-touchkey
-+      - cypress,zeroflte-touchkey
-       - coreriver,tc360-touchkey
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 11e62e5b10d6..deeafebdafd6 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -3974,6 +3974,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	u64 period = attr->sched_period ?: attr->sched_deadline;
+ 	u64 runtime = attr->sched_runtime;
+ 	u64 new_bw = dl_policy(policy) ? to_ratio(period, runtime) : 0;
++	u64 old_bw;
+ 	int cpus, err = -1, cpu = task_cpu(p);
+ 	struct dl_bw *dl_b = dl_bw_of(cpu);
+ 	unsigned long cap;
+@@ -3994,10 +3995,18 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	cpus = dl_bw_cpus(cpu);
+ 	cap = dl_bw_capacity(cpu);
  
-   reg:
-
++	/*
++	 * A task that comes back before its 0-lag time still holds the
++	 * bandwidth it left with. The new bandwidth replaces it, so leave
++	 * the old one out of the check, as for a task that stays in the
++	 * class.
++	 */
++	old_bw = hrtimer_active(&p->dl.inactive_timer) ? p->dl.dl_bw : 0;
++
+ 	if (dl_policy(policy) && !task_has_dl_policy(p) &&
+-	    !__dl_overflow(dl_b, cap, 0, new_bw)) {
+-		if (hrtimer_active(&p->dl.inactive_timer))
+-			__dl_sub(dl_b, p->dl.dl_bw, cpus);
++	    !__dl_overflow(dl_b, cap, old_bw, new_bw)) {
++		if (old_bw)
++			__dl_sub(dl_b, old_bw, cpus);
+ 		__dl_add(dl_b, new_bw, cpus);
+ 		err = 0;
+ 	} else if (dl_policy(policy) && task_has_dl_policy(p) &&
 -- 
-2.56.1
-
+2.47.3
 
