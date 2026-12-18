@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585179;
-	b=kU4NutU8iP788SvwUK/kMS02DXWgHOmqi5iGAP2tjDLW39CcNwAkL7cVkz0hN4h9Vc4Z
-	 glDUN0qdd0jiFR4dJBqyvYXnMXwrVzvwi9FN3f7J8Ogz9JVp8qegruDyAz6ziByaZCbxU
-	 m/7yRMiUvOPF0g9275XMjcR2BllVA62FXnVDYuD6t19kCS48Y9Qn+ei7dZ24UbXDt6XRG
-	 NdZLCfE/9GTmICCZpIdfkOZKv7jmotuGaTue3w2ZHhybafzE3x6+z1WToLW7P0gqxldsq
-	 3OFf13MJHos8khN27PB9ZkDG51+2XM0a9HsfBDKV0pBAhdOHqzg//3Me32mDPLxIyOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585179;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3W5B8F8hkUxO3HBfsI79uYXDplazCGi1OQsp2IuLivk=;
-	b=LUQrXvU/stA0dl3clBQ4l1BZR6f5PUIKajaae2IzEf2gEYuaLGuPnKrr/PndxfeTbE7Z
-	 qrbYuCXnQcWxTAkelGj1aWSuatNzk2ZwRHr9KgudPLb50gtmCWH0PGN4lwQLZVBNDG3N1
-	 eNymzzd9twDAenmUCYcZZGctqbAYJzVpK8q8V3+iKM5JlourH++FzRcTOpmLoKFPUkYLP
-	 Zzg1P6CWajwAVQ+MG38IZf9gDfojYZlr6JfNxgzNQOOVFpnzofHjd8Rqg4sPNKBUqxBeI
-	 E/2FuC+jIOWzOhVXkS3JLw2nSEKLtPWi+urTMWUG1BKyA23AdHQr8ZWVyfpzEi4+KoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abxwYI+Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B923606A691;
-	Fri, 18 Dec 2026 09:12:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abxwYI+Z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797585179;
-	b=SQeeIJHrMENoLTLU6uEeTb3dX+wqKrwD6X9WXwsIcXAaGnM88Kl745JMfzQMqyLf6ut3
-	 XUUHjeRG3e77QbfXFmw6O9/nqfsNdYwIF1C0l2YfLMF/GVGzJVFAXqrC7ElcF0ejykQ6h
-	 qZ7Nfa/8/C+5b5vUL0f7TYuM87y2o+jbXcY6hqYpZUOd1xOxbBuilUtnZxvBqt/LOWZRT
-	 Ot7qtBhieqb10+pXhraDOwhdjdg2xyuAzb808TpmlfBUJzjbo/gm/M7ukENoas8/cMSRu
-	 FZ6TMPbqDW6qZoCr9DOvh0t3sncuL+8Q+o9BTzkWLZThVOCbz0jEua4bOYfvQqSOQ7w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797585179;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3W5B8F8hkUxO3HBfsI79uYXDplazCGi1OQsp2IuLivk=;
-	b=2QZVHA0balPHf7X0AUcLIPE9rbfbSXm/r3Utlm7HqEVks1+HdXzXxFzj1eaL9A7guQSq
-	 TYtB2pMITUqQuYJqtBSxzAWidNRM75bF/YXEej9ybrargWPhXrueRTyLIbQ1J4Pjtxdt+
-	 mrHSoPsPAqg5fFf5lSqpRonJH7q7J3+eUBaTk3cSBOJMOicrL7MsjsJmIdmjrQAMhub8j
-	 iuNmU86v1ZlG3jWW5fXanEs7xcCTH1e2GVxH/P/Cbq25cNvKsXOfl8edYEmOxyF0IWHrw
-	 86D+SZoYdqvCa3Wxrq2aWbORWqpnvujrAy3eXvyfsgRJ/GeLWy2HLMtf0BdVUiEOoKw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.166
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797585228;
+	b=OG+oBB2JTj9g6IiHUqryEcYiHsQRyEFjuOrKPfs5/n1NvvkHm+Ii9clyBV0VzER1k8/S
+	 O4P6vxcm7yndIxDElJ2lA0aBfZQtbiHMsrjOHZcANf3Fp37CSN43y+fCbAqgFu8PUYua9
+	 GSF8quZyMmK2XoMJAkOTizT8poM5mDfrP740Jra9m7dag0taF3R3VsaTHWgS70uWgMkrP
+	 04lrRO/nWRZRN5fRH4vhVM18rjvWxNL+QVtaHFFbglOwsUwli9xC5WBURk6+ZeoK42Ngo
+	 Ag+4KZtMNBtjAVgGyO4sROYJw9QLxt3r4JxVTutdnuHeXqrMIQs7V4jLv+wJ11YCqAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585228;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
+	b=TuP5oCB0bsHpvgkW4B/CSlY91xs7DGubAYfBosJAN+YJwqDTj6RU+HDFEDqjsQ3sfSok
+	 Jy8v6SfGoJGACFMTI78A+JRwFtpk8pjrzWQJrmJbAp01da/9i5Auus/cPoBx4y6/JqvWt
+	 7nd/8kSoQ3N/rYOBPpQVy96O8Ggb8o383bh54elb1SWpRJbScwMMlV+H80k8M+ErDnuc/
+	 uu6axZBR5fpHh0v8Rs7XrEipKz8BuNMeBEzlWWQ5cLyKvXFfY6bmnOx2m7IZElE3Ij1yO
+	 TrAZN3YcbHvLbXkkZS6uTkamxfi0I3ctiyTLQ8zWcUNdNaC5g/DlApeVd4iJG8+B0yA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA;
+	arc=none smtp.remote-ip=95.215.58.166
+Received: from mta1.migadu.com (out-166.mta1.migadu.com [95.215.58.166])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 789671F000DA;
-	Fri, 18 Dec 2026 09:12:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797585179;
-	bh=3W5B8F8hkUxO3HBfsI79uYXDplazCGi1OQsp2IuLivk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=abxwYI+ZHPMhLrxFqj6l3Y13363nvqmvXfVlsGAwdFjhTq04SZI9gGdhComijPuYV
-	 UoMlaRE5l69ZreLvxP7aOzuanvFGzeq7FUc73RznxppQtfMZ4j3IJfilpJ2qhyt7UC
-	 DDh6w9SBKDweCB0BOliLO7HODLMARNu9kGy75KKlVEp/Kwbr/IE0/r3DeA8uyE4tob
-	 PNAiiKptspb1gEEETUgTmSPYrJO7CC+Kyajk2r1U6dytOgOn5LQOP2MAk28dwgI7tO
-	 qePxkmm+Kz5LGm3foPjhPGtbAv7kEvO7EOmMDpVvei+eXmr4D3elWcBTGq9RmT/h0I
-	 J6DgOBitAwqAw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 09213528C8;
-	Fri, 18 Dec 2026 09:12:58 +0000 (UTC)
-From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 17:12:22 +0800
-Subject: [PATCH v3 1/4] opp: Add dev_pm_opp_get_clk_count() to get the OPP
- clock count
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4325606A686
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4325606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NlVW01xA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=opK6KF6Foej8ZTGuqtdCcNrFk5O7N9wzZ2pjJ9cRBys=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797585226; v=1; x=1798190026;
+ b=NlVW01xA69d+MKrTfUOQvXz4c/z8+g8F2OBBju4OHdRlem4EJ8TxVzNI9/n+TQqCjf2qBMRG
+ JfchuiviUtS63YJ9vs8Ps99EdlO14+BkX1xFTg/7YOJC3jCr/FhvPVneqTi79Prq/JYH8VAfqcu
+ hiIBrUVecpBPEBoZXlfnNhQs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1a947ab31507cc76;
+	Fri, 18 Dec 2026 09:13:45 +0000
+X-Mizu-Trace-ID: 1a947ab31507cc76
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6385bf21-cc24-413a-86d5-217580ec8144@linux.dev>
+Date: Fri, 18 Dec 2026 17:13:40 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,105 +58,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-opp_core-v3-1-5ec89ca51b4a@amlogic.com>
-References: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
-In-Reply-To: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
-To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Chuan Liu <chuan.liu@amlogic.com>
-X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585176; l=2749;
- i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=Zl724GZKjdBwpO+/IJfnurXAimJS3C33btM4pe8QuHA=;
- b=M4TKYQcfh9LxQgjLbB1WfOMCtCQ39euK56DX6l91ZdDOzqRoc5x5QzRkOsN/64sT9ZOC1GOfu
- g1MWmvBsNteAMoVFov74ZeBQKt0YD8XXWYWRTYgaDrTkkGF2OrL/6f3
-X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
- pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
-X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
- auth_id=203
-X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
-Reply-To: chuan.liu@amlogic.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, Justin Suess <utilityemal77@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Alexei Starovoitov <ast@kernel.org>, Josh Don <joshdon@google.com>,
+ Barret Rhoden <brho@google.com>, Hao Luo <haoluo@google.com>,
+ sched-ext@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] tools/sched_ext: scx_flatcg: Free the stashed
+ cgv_node on cgroup exit
+To: Mahdi Alizadeh <alizademhdi@gmail.com>, Tejun Heo <tj@kernel.org>,
+ David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
+ Changwoo Min <changwoo@igalia.com>
+References: <20261216200145.99303-1-alizademhdi@gmail.com>
+ <20261216200145.99303-3-alizademhdi@gmail.com>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261216200145.99303-3-alizademhdi@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Chuan Liu <chuan.liu@amlogic.com>
+Hello, Mahdi,
 
-CPUFreq needs to distinguish single-clock and multi-clock OPP tables
-to select the appropriate OPP transition API.
+在 2026/12/17 04:01, Mahdi Alizadeh 写道:
+> Take the node out of the stash and free it in fcg_cgroup_exit() before
+> deleting the element. Also drop a node found in a fresh element in
+> fcg_cgroup_init() instead of failing: try_pick_next_cgroup() can still
+> put a node back into the element right after fcg_cgroup_exit() deleted
+> it, which the commit above mentions as parallel users recreating freed
+> fields.
 
-Add dev_pm_opp_get_clk_count() to return the number of clocks
-configured in an OPP table. Return a negative error code if the
-OPP table cannot be found.
+What prevents try_pick_next_cgroup() from putting the old node back
+after fcg_cgroup_init() has installed the new one?
 
-The count reflects the OPP table's clock configuration. OPP tables
-which don't let the OPP core manage a clock still use a single rate
-entry, as required by the existing OPP representation.
+If the stash element has already been reused by another cgroup, the
+xchg would replace the new node with the old one and still hit the
+"unexpected !NULL cgv_node stash" error.
 
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
----
- drivers/opp/core.c     | 19 +++++++++++++++++++
- include/linux/pm_opp.h |  6 ++++++
- 2 files changed, 25 insertions(+)
+I checked that disabling the CPU controller succeeds while flatcg is
+running, so the cgroup itself can still be around when
+fcg_cgroup_exit() runs.
 
-diff --git a/drivers/opp/core.c b/drivers/opp/core.c
-index 4ccce7b6afcb..29f6a03de2f1 100644
---- a/drivers/opp/core.c
-+++ b/drivers/opp/core.c
-@@ -1117,6 +1117,25 @@ int dev_pm_opp_config_clks_simple(struct device *dev,
- }
- EXPORT_SYMBOL_GPL(dev_pm_opp_config_clks_simple);
- 
-+/**
-+ * dev_pm_opp_get_clk_count() - Get the number of clocks configured in OPP table
-+ * @dev: device for which the OPP clock count is requested
-+ *
-+ * Return: The number of clocks configured in the OPP table, or a negative
-+ * error code on failure.
-+ */
-+int dev_pm_opp_get_clk_count(struct device *dev)
-+{
-+	struct opp_table *opp_table __free(put_opp_table) =
-+		_find_opp_table(dev);
-+
-+	if (IS_ERR(opp_table))
-+		return PTR_ERR(opp_table);
-+
-+	return opp_table->clk_count;
-+}
-+EXPORT_SYMBOL_GPL(dev_pm_opp_get_clk_count);
-+
- static int _opp_config_regulator_single(struct device *dev,
- 			struct dev_pm_opp *old_opp, struct dev_pm_opp *new_opp,
- 			struct regulator **regulators, unsigned int count)
-diff --git a/include/linux/pm_opp.h b/include/linux/pm_opp.h
-index 789406d95e69..722ec86b88d8 100644
---- a/include/linux/pm_opp.h
-+++ b/include/linux/pm_opp.h
-@@ -210,6 +210,7 @@ void dev_pm_opp_clear_config(int token);
- int dev_pm_opp_config_clks_simple(struct device *dev,
- 		struct opp_table *opp_table, struct dev_pm_opp *opp, void *data,
- 		bool scaling_down);
-+int dev_pm_opp_get_clk_count(struct device *dev);
- 
- struct dev_pm_opp *dev_pm_opp_xlate_required_opp(struct opp_table *src_table, struct opp_table *dst_table, struct dev_pm_opp *src_opp);
- int dev_pm_opp_xlate_performance_state(struct opp_table *src_table, struct opp_table *dst_table, unsigned int pstate);
-@@ -448,6 +449,11 @@ static inline int dev_pm_opp_config_clks_simple(struct device *dev,
- 	return -EOPNOTSUPP;
- }
- 
-+static inline int dev_pm_opp_get_clk_count(struct device *dev)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
- static inline struct dev_pm_opp *dev_pm_opp_xlate_required_opp(struct opp_table *src_table,
- 				struct opp_table *dst_table, struct dev_pm_opp *src_opp)
- {
+I haven't reproduced this race, though, and it appears to predate
+the patch. Am I missing some synchronization that rules it out?
 
--- 
-2.42.0
+I also tested the mkdir/rmdir reproducer with empty cgroups. Stock
+flatcg exited within seconds. With the series applied, it was still
+running after 1200 cycles.
 
-
+Thanks,
+Tao
