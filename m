@@ -1,100 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613673;
-	b=aYHDHU+twS+2opia1/3kU3Xli9E2UkmsG+/GVBQz/eUamNrneMFcMzcua8CMWQpML4tB
-	 OLlWoxqDEpggI2Vspccvw96Xxkj+YqHRz9mOCr7qjhb+IBnpez3YEjJM2JGacSOBnF65w
-	 yjhoQwapiHYbSMG45Er3EgZr/0VPRYDsbHGu9pxHzYPFNKtLv6lojV/un2LTcmkbPSdh9
-	 pWEms4XnFCnXjuJ6SMofbLnf3Et27NM3zeShhhoEK5fyH+pDsudGrd+aBRt0Z+Miux7Hk
-	 grSiNW7uP55tT9rZ8qTUv6rk32x7zY4O61OXpE98KzZBbKesn3Hy2bFHjEi820LJmZQ==
+	t=1797613734;
+	b=xYqo2zG0Z3v6RyDDjKQeoDkxckuP+N/hzIH9/6zds5Jq9br9lmC0TNHj7yyhT5qn/a1N
+	 JXDbe+jvg65Alt1AgYedRFn9qD6FbZ0oQP/UlUpPGUJ1ryH25N45gjMytKsIU4dNao0Zi
+	 t+DZVDzGKxUo+puq/iedqJQDzDFDPNXhRG8S8ykxsXmdN2vMN+azhSMBKlYc8u9Y4bgS1
+	 WPsr2jwON258/tBbAljp9ffNHtwMQ7/ynoq0qJgUfoJ4NEIFBdxc0evI9WM35YZhRweAU
+	 L8oVGcWsxXCKyyLUsWeRfsSehEnU8ogx+D5ED8I8Ave10epTDoqk3AYI6rveOZk5Hgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SmYBKpZnWR54Gfui3C5UxVjra4SIeqjuIIvPAIkxYBM=;
-	b=NUO/oErAlx37nMlKrY+GqUvNTR2T9nyM8AiOvN2S2xNMBRnavGnsFgVK9/wywxLTJ3e2
-	 73vMwyshvPJt733hjrOf1kktSiqSW8G6Tu2UMwyFtyVXxX9VSfrS1fjGhoLUY7xguC5g1
-	 UbylBnkV6pkvzwiVX3LQ+JGHtb+gI9XFTQ8/HS8Ma8idPwlAPXqn0unYAMYsxusXxSKXF
-	 s01OhSoghP/m26aW76KgxeOgkfEgVcUhZsZDi6susVzM7I3HuQ7JR2QEc1mhg7ZTyY5FK
-	 xzQWZknKsbna1zJBIVO7NIPKhqAbu7d/owL9+6SKKx6QBCgvt5sHd7xo8yC5VOBgVaQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XXE44VhTluFZ3AE615Z8iiZstmKkaOdq/baoPDVGtBI=;
+	b=e3AlxnTlJmk3XGaV8XdnKgLqegEArVTTfbzemo8ETA36zPnasnV+JVUKIOfmN5T65wyP
+	 9fMkUkY5GkyObb/kp7vyqueOsrPGOtfZLSPiocvtcYcUkC3RTCyByJKkXzlT3mowSobNN
+	 S6awRfCTh/2Gh1T6Nm3iGPW1mDn3yLwyQ7vjDUqZE//y6lflhfCTOSRqpTnm0y78hAnEv
+	 G8Pd/n0qynMN6H4ZkKRZ7Tj1W6Qw1oao3sDSIQ4QDVHi1CzFbDOKQ2tvYywt9fWsgSPNL
+	 5/JROLf04W0LiOnNjymqJyC5a+67vvcmZyg/VHnSKd1Dv47nWDum8TI4PmYck6q2fIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0xdkMiz;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGX9sDHH;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BD5606A33E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BD5606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC68606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:08:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC68606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0xdkMiz
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so942904a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:07:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGX9sDHH
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so21969335e9.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:08:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797613672; x=1798218472; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SmYBKpZnWR54Gfui3C5UxVjra4SIeqjuIIvPAIkxYBM=;
-        b=e0xdkMizDTGworidcpYDe5TTnbkXfItQ/kMY/8uWsHqhKEGTAvmt8ActaFkkYPssMN
-         5SI5xuDqg98GytQNNuJly1fV6fFjynGZQ1Ed9QqE822dUXuGdAIc7x6d1QPCJvrh+s1X
-         135fM3WSrpol+TD36pOehJn83s8gwqoA1inlpU/ix8T9UhgQR6vstZMxcWQ+u5Y/+c2Y
-         7USms5mB+EcvqvENkZ15gqJZ1a7mPypFzbYuG0QtYeVLnCNz7zrTgzX6DqU9bX+6KxnG
-         uagaq4R0B8lqjPGodrHwUryPhA0BKeW1cUm2b0kHcNZhp2fsKLdW9rST+yvBxSKmfdXj
-         7GFA==
+        d=gmail.com; s=20260707; t=1797613732; x=1798218532; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XXE44VhTluFZ3AE615Z8iiZstmKkaOdq/baoPDVGtBI=;
+        b=vGX9sDHH2vokA0XKvT6ts7CEbrdcnyV1R1HJlTflhHAr5TQyH/FydAn4bezALpVyvX
+         FRFi5RqD1zBfY7+aBl/8yCBxIy6GAlJxe0DG0LYsagFotZjwg7sey7AmwE3SWsVnwTcr
+         XYQhzXgn94zUfZQIEUcLGFi7K5vBfTsG5vyJ0+nBUbOK2xqHwNlhhbemlnjmhApfQl8s
+         VHytdzcHuWqH6/3ekwFdQIlRwILv7p9hhxzxYn4DOf0WG46mBfUh9li9WHY4BGhsiBhg
+         AwRfT71Zkzrft+YU9+pW/ZmTDdvLgyEfir38vOJS/yaPOAs1o3ZR7M7jDDxzqKKvkXEZ
+         XrLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613672; x=1798218472;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SmYBKpZnWR54Gfui3C5UxVjra4SIeqjuIIvPAIkxYBM=;
-        b=fyzrhxNKMHhKhhiF4q/7znbbFUtyXIpWK2VEYGCRW+s4tW2nJs9KJM8xcK2u+vVNMv
-         8cZz6h9dTt+ULoLWtJVEEUSlRMdpY8mZQ7sYQblzj0ana8+2uY7kNVbIPJ6EPKWENxKs
-         IKUqmpgYMcLgJhdR9/syHmLIsJXM80oAU4GAJms++b5IvUx2KcpJjh+Ca0w5QUwAcUhu
-         FvT3uKK0I4wYVLzPt3/nMnmlK9P87/veQlg4feucaoZRX2CGCeLUV6xt2HY/xZYhULqZ
-         p/vDvNjt15LU7nTFCWX2iAIOFck+FffZxm+ZKDZXa1csZgYfEM9xd4OU5LcxzKHPSngq
-         qmQA==
-X-Forwarded-Encrypted: i=1; AL+hErE9b5HyyPgUeE+5gnpRO3DVuH/sloN/8XkmNAIKHFSgncqeB8U/eQ26O4q1yv612JT7qPBzTMMUxUiPzEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE5+nZgapehhoN3xYPjIz+n0+PC8JCvXHmYvArxegiqqniuOnO
-	5ILTfNSQ+azkc9WHkupA9bT/GkeiwrRBSKRSChn51xdo/Q+MnD2Kb4tw
-X-Gm-Gg: AZFdTZf256zHAtVmlf65tNR648ah1j5W3r4d9l8gGXwpQD6mXvu5B+s3uPDDQ3++KhS
-	yZPbf12Vo9LmzlBEmgb++M+DWSw06BjUTtmGFu6cNperUALjwhEOoMWNtTAsUKOvFIBNVabnXT+
-	Ef+KsILYBPQqXIQuYJfF/Qhp+VEBNAMTO5Z+TEIJTWAYMjZA3hE/sp08AvYcP94VKdpjK73fuFZ
-	yl1xcOxJYabTMIobV1wryrvTRjhHXVLzkSTJyGh6YUi8IruY42jLkKET6ZqOMXSq/yvdfGq15s8
-	/qi0ZyraWtZjYch6f8yQJI5aZfE/nbs2nY8xE7Ttliw4p9W3mNO6oq+VZOvoSlSIw0UqvnsFY/j
-	QtwZ/Pp5OUehJ9Vs3xHX+3tZszmEGuudTvE2ajw1GiNE0QgUH09QJiG9tlR2gRfyVTQiQAUhcUD
-	0SyIjX0s2RHnyTzHKzH9mn+pmNsSWt5rwhXblmL+rP89VZIn4pL9qLc0XUA2WNaxaMJRcgk8NOu
-	nzs1UVlV3NdJQA46mO7NEpLDPmxAWPWLDexzEycxEN5WF3BuEwa+YpD5Man6VbLHRQt4fC/q2/s
-	IfV5cCaY+6zlBZ37KoS8kinvMeSnQLPbooBJXKIo8jZvPcG5CscWzvW0YIKG7WefNVuvoRRQbWE
-	7Eom2I+abuLplLfQnYLIZke4mgwI4dYA2lg==
-X-Received: by 2002:a17:90b:578f:b0:3b4:1cd1:c1c5 with SMTP id 98e67ed59e1d1-3b98f695d87mr2544250a91.29.1797613672070;
-        Fri, 18 Dec 2026 09:07:52 -0800 (PST)
-Received: from DESKTOP-GS8NDGJ.tail1c3199.ts.net ([150.117.25.129])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6aa88ccsm367299a91.14.2026.12.18.09.07.49
+        d=1e100.net; s=20260707; t=1797613732; x=1798218532;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XXE44VhTluFZ3AE615Z8iiZstmKkaOdq/baoPDVGtBI=;
+        b=H5ORk6MVNrbZloQnV+yDcOr83dpB5QyDg9nZz4E37xdcW2SUsxMAnVFy8XF8n15B9d
+         k9Miomn9VhG+J1I/Tlo4pABBJ2E5qytU6dfq46gmPlVPxLNyAWuBO5zxLavIcCboYF7F
+         06Igw9KbihpcPY6SUp4z6vIBuUCE+n3x65DmQYWOZ7XXCF2JipLBoquGiystM1fKQq8O
+         h0LeoPbN2F2/MM6BUvQYctXz5b5QWaUPqjSovQ7xeuMgzDeWeW5N8sgZKVaKEdLWiZZ6
+         ZFaKgsc/9AKnyplIqSgdyzgYchSLG9KKqZtC4RyykDR0vZoz/KGfCvoNPA3YcOqOihS1
+         XCPQ==
+X-Forwarded-Encrypted: i=1; AL+hErHInuf2jq11rN0LvbHV5PpCwtuCZv8i42UuoHmo/0wL2M6aFZbIAPdMEk3t6GVC9ExfJ+RDTkSAh5x4DGU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSORwWCDVSoAoNRPsEngzLT6aYpzAkne9MRjlpTKp1ubDjnbfI
+	3AfJt7O1NHiATjr5SvNVAdnbZbhNZrn9Y6lF0T5E2ZfwxA6ltGRao8gp
+X-Gm-Gg: AZFdTZcwOfPsXdLsbygKclC2PrQt13HglaraocuWpjPJpS45khqWEr11KRoMjRncNoi
+	ALUMhWteSz6x9a2Xv+OvYk1EwhNbWHKTgT1kxkDGXllG/7IgBl320BYOy9SOUdEJbEf0lE4mw6I
+	zmJi47klaDT3tiSBiwD1BPtTaBRFn7ZpRJktb5U0j7Xh3GIoH0P+ZPkcJNuxyaSsrz1YyEuxqd9
+	/YyXngo8m6plHFC4EcSWBO39nScNC4tll+7ASSxx6Rl2QcmTeRNk1Yk3RFiKFtnz5kEOtdE1wcv
+	7PU0YLJDu6HTc8uch1iOJtjRCm+2bDgGf3OHFcowym2wvaE14OvseERzNr+Bti+Gvu58413tdNa
+	Y2stQE0nWmtuBKN9/90aoqTP2FsVkWYfFoUikwT4sl2O+0u4DvfQScQ28UWM9sDAc72uCzjZE3g
+	4tlFDkHfllnID6iECh/3zoihmam5KP9aoW1fFocB7jqyKYwzIFwGw2+UsXdjPTNiZbI1+ENyOdS
+	cgAjpmYsCXrQRaN2haAXu0i0hTjYOAwFYfkJ9PgMzru3KNUNrf552BiF9irEdQEjVxpGYsktONR
+	szc/oJy2DPKvWaT/JVZPhcwQJuJG0L6Y5LKb5cCtXY4uhOE7bstRWaZd7EOflzkR3udUWVmzuHS
+	VjsLWX2mZOAfDeDQ86SbdizNDSONZYoi7qUk2YMzdL4R0fT8DhQhKWsW/bIigFRZmi8PNtDwslp
+	D5sN5tcjqPDFtfhqo227rPCPf0xVLOjXHFikQvmssx0k1Q8qCXDmzgPq3VveuTzxFp6xIBC4iI
+X-Received: by 2002:a05:600c:4ec7:b0:4bb:5c5c:8130 with SMTP id 5b1f17b1804b1-4bd9e0a5fa3mr114807335e9.5.1797613732004;
+        Fri, 18 Dec 2026 09:08:52 -0800 (PST)
+Received: from unknown748F3CBA5068 (dynamic-2a02-3100-b03a-9601-50b2-6cdf-b5da-2866.310.pool.telefonica.de. [2a02:3100:b03a:9601:50b2:6cdf:b5da:2866])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm10431875e9.2.2026.12.18.09.08.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:07:51 -0800 (PST)
-From: Tommy Hsu <toy26zq@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: Michael Riesch <michael.riesch@collabora.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Tommy Hsu <toy26zq@gmail.com>
-Subject: [PATCH 2/2] media: synopsys: dw-mipi-csi2rx: Translate source streams to sink streams
-Date: Sat, 19 Dec 2026 01:07:40 +0800
-Message-ID: <20261218170740.14325-3-toy26zq@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218170740.14325-1-toy26zq@gmail.com>
-References: <20261218170740.14325-1-toy26zq@gmail.com>
+        Fri, 18 Dec 2026 09:08:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:08:48 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Alexander Potapenko <glider@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Marco Elver <elver@google.com>, Bradley Morgan <brads@mainlining.org>, 
+	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev, kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 2/6] kcov: Add a kcov_pause guard
+Message-ID: <ayVmDm54Vfvx4oLF@gmail.com>
+References: <20261107131710.89264-1-kmehltretter@gmail.com>
+ <20261107131710.89264-3-kmehltretter@gmail.com>
+ <CAG_fn=UdRhAuMnywwLS6siwW+gu7BueHCE_EhNr2PcJztgS-jw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,55 +109,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAG_fn=UdRhAuMnywwLS6siwW+gu7BueHCE_EhNr2PcJztgS-jw@mail.gmail.com>
 
-The enable_streams and disable_streams operations are called on the
-source pad with a mask of source pad streams. Both functions pass this
-mask to v4l2_subdev_state_xlate_streams() with the sink pad as pad0 and
-the source pad as pad1, which treats it as a mask of sink pad streams.
+Hi Alexander,
 
-With non-identity routing, the wrong streams, or none at all, are then
-enabled and disabled on the remote subdevice.
+On Fri, Dec 18, 2026 at 01:42:09PM +0100, Alexander Potapenko wrote:
+> > +{
+> > +       if (!prev_flag) {
+> > +               barrier();
+> > +               WRITE_ONCE(t->kcov_mode, READ_ONCE(t->kcov_mode) & ~flag);
+> > +       }
+> > +}
+> > +
+> 
+> This will write kcov_mode even if coverage is disabled (because
+> disabled tasks will also have prev_flag=0).
+> If we have __kcov_set_flag() return a bool indicating whether this
+> scope actually set the bit, we can avoid the extra writes.
+> 
+> __kcov_restore_flag() will then only need to clear the flag (dropping
+> the prev_flag parameter), so we can rename it to __kcov_clear_flag(
+> (and optionally check mode & flag inside for kcov_finish_switch()).
+> 
+> What do you think?
 
-Swap the pad arguments so that the source pad streams are translated to
-the sink pad streams that are passed to the remote subdevice.
+that makes sense. 
 
-The bug was found and this fix was written with the help of an AI
-assistant (Claude, by Anthropic). I reviewed the change and
-compile-tested it; it was not tested on hardware.
+I made this change in my v6 draft. Only the guard that set KCOV_PAUSED
+clears it, and kcov_finish_switch() checks KCOV_IN_CTXSW on the incoming
+task before clearing it.
 
-Fixes: 355a11004066 ("media: synopsys: add driver for the designware mipi csi-2 receiver")
-Signed-off-by: Tommy Hsu <toy26zq@gmail.com>
----
- drivers/media/platform/synopsys/dw-mipi-csi2rx.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I also updated the timer thread name to ktimers/%u and
+rebased patch 6 around the new en_flags declaration. 
 
-diff --git a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
-index 62a1f1759..d272e86cc 100644
---- a/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
-+++ b/drivers/media/platform/synopsys/dw-mipi-csi2rx.c
-@@ -569,8 +569,8 @@ static int dw_mipi_csi2rx_enable_streams(struct v4l2_subdev *sd,
- 	remote_pad = media_pad_remote_pad_first(sink_pad);
- 	remote_sd = media_entity_to_v4l2_subdev(remote_pad->entity);
- 
--	mask = v4l2_subdev_state_xlate_streams(state, DW_MIPI_CSI2RX_PAD_SINK,
--					       DW_MIPI_CSI2RX_PAD_SRC,
-+	mask = v4l2_subdev_state_xlate_streams(state, DW_MIPI_CSI2RX_PAD_SRC,
-+					       DW_MIPI_CSI2RX_PAD_SINK,
- 					       &streams_mask);
- 
- 	if (!csi2->enabled_streams) {
-@@ -628,8 +628,8 @@ static int dw_mipi_csi2rx_disable_streams(struct v4l2_subdev *sd,
- 	remote_pad = media_pad_remote_pad_first(sink_pad);
- 	remote_sd = media_entity_to_v4l2_subdev(remote_pad->entity);
- 
--	mask = v4l2_subdev_state_xlate_streams(state, DW_MIPI_CSI2RX_PAD_SINK,
--					       DW_MIPI_CSI2RX_PAD_SRC,
-+	mask = v4l2_subdev_state_xlate_streams(state, DW_MIPI_CSI2RX_PAD_SRC,
-+					       DW_MIPI_CSI2RX_PAD_SINK,
- 					       &streams_mask);
- 
- 	ret = v4l2_subdev_disable_streams(remote_sd, remote_pad->index, mask);
--- 
-2.53.0
+Thanks for reviewing and testing!
 
+Karl
