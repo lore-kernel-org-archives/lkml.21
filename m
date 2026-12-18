@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584027;
-	b=j+qZ+PilGEX0jQqktsBmgyvxIi3rFyePI1aOH2AjdsvjEyzQoqDTy/rnSsZRppy6iywZ
-	 yDQ6vezvayuwueXMO2g12crrtAuhkDf5AxlpRtHKM39P+1GCBk1nHScWDOR8ZdmGHB49R
-	 TGgSHDdpzi4rRl3r0oL88MHvhXpOWA+dgLt+X+U6TyBHKECvBGwlq9TsRR0v9rmVh9FCT
-	 qwkFQ0N5+mRd4WT16l4+/6JClvAGVR7dRk/mZegu/ysgK8fiaww4hDgldZvpgX9/qnY0H
-	 AuADLK1s/RmXhZIn/kUDFc979ctI0pFRnhWmQtkyooGl+oldnsiuqGQdpfpUFM213ZA==
+	t=1797584050;
+	b=1/C9Tl9SwExjnz8hbQrjOFkPUpPu7AKSlPdsd4kuAbXRgkrbYyJYz5ubv47xVCoPB7K4
+	 SkypnXO/bnc2Regsi3VDb6Rl340n4DPkjMzqbtnkQFd94wTYdbFS6b3RVb9F81x/CBFi+
+	 y8haC8wWn03J6U2pNEWxY8SAgf1uLD0OQlBf5PkWUHOoAf0sqmdWIZYVby3tGIZoKKR0E
+	 7n6irM6WvPKGenXstzqfOB6ZErqXkBE2iptzHyBMgrunSYIvzGBKZpu9wxrWUUgOKBr1j
+	 wSp9bbIb2+YfM9pzKrR1zYon/lZDr3lwygRkXnAzyjm+nPzuUih1LuedFA+7dOAifSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584050;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=owdr5iqzatwn5mDlwFdZdkv4FjKu08n8nrT+fu1OeMc=;
-	b=aBOXXkpUg2cfWbTyBPdDjo8KrqFvPIoAmnIBe2IuAM60TBBZhWLAH88eVpME52MWJ3pj
-	 5NY0dGsAwIvkvUxCECDYMKcNuVIYlLpq5jmIiFk8stOm4AyvUpn+av9quTUDjDNLvHWgp
-	 pIbO3x09JB4JZILQ67wXKjVvaXaiCDkv4ltxzxIfocB5q6GAX+exDm90DL0fFzs28g3tJ
-	 9zlZd1mJsVShCrbddbpB2d7DEY13J9hi0/jgVx0ZiLjEJW8iiUvLTSu2P5gGYaldFrDvD
-	 2Q5HnAlbtllmio4Jq2dnbikrOxC+4OYYgTRv7YG2Wt3s60KF/dmD+nuM4+54SEnv10Q==
+	bh=UvFKf5e35M68Uch65nVrjdWQmNe9uI7d+eLmPCqrKDM=;
+	b=JyOEb/IVA32wz+lxYe9/Y+eREaof7taWjkSjb0B8pB5dXVxiyCppJZ4ItsLiSvXLPcPx
+	 RmptAaBA4ISjgSzgTZMOoinb2hAOwqZhzJYV0hsGTAv1N9KKdXnvuWBNB0fsMFvIhzEjO
+	 SC9IaIAtOG8G+vx9USdUQSZGfy4gqe7nm/ASk7UBf6rMTNtM3arjGTUB4+zNeqDRDJzM7
+	 n35FKU+xd102rSgpVFVslQulg6D1HfjG2rzll94XNXnlzw9+a7rpzzLkO4mk7SLpplkOc
+	 S+WKSGDY0nZ5aSAoPCdok3BmdycbPOSBFva0xuEoJmKmwpb59Gy2Rxau/6m2pnhJhSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Tblj6Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvK9NQo4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50520606A32D;
-	Fri, 18 Dec 2026 08:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91359606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Tblj6Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9568E1F000D9;
-	Fri, 18 Dec 2026 08:53:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvK9NQo4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967A21F000D9;
+	Fri, 18 Dec 2026 08:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584027;
-	bh=owdr5iqzatwn5mDlwFdZdkv4FjKu08n8nrT+fu1OeMc=;
+	s=k20260515; t=1797584050;
+	bh=UvFKf5e35M68Uch65nVrjdWQmNe9uI7d+eLmPCqrKDM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X2Tblj6Yy2/EN+hhJMkcMKRvu3atf4Tiil67L8LzUoXJzw5wzQ5CUFQqXCFPhz1fV
-	 /zTwkQqSRD2p66R4LBIT2CZ5mkmFSfHlan3bteNeqF3BCzguuchOEt8xPNKQ4RInBB
-	 CCz6ffGusnWmdsWDrvbnmsVFc8AX/rmWF0hHK5QPT95wTqfpKvzcDY7kAmr4sopUyB
-	 s8Oq9p1rPwXxCYtbMBeQuYq8o7q37T2+xHl19MH6b2+KM+uQxzciOfPPHTByfEeoAO
-	 pVID8xRX0YgBT7vKTNC+qZ29K0Pe0CuzSJ9jm2Pb9qtvlld5s0LtA3BMouG/pEUOYp
-	 RanIobBSkf7lg==
-Message-ID: <df448aac-8439-4a21-a644-cd48ea5c0ec7@kernel.org>
-Date: Fri, 18 Dec 2026 09:53:34 +0100
+	b=BvK9NQo40tPIU37rguJeD3T7Ep4OhlJv/IlvwgFRNw/ObIxuhIdumc79CIW7HCtw9
+	 lc4WFC4HCk+QnJZEEBLFQdu3wYLga3qpkecKBZDl0czMTmNuVaGV+QJApG/x5FKHCA
+	 +SOSGw/7oM6MfWacwr9qVHZgYUreylsLB4zsWIJeljov2kqln4hcpkZWOzYXdfGLl2
+	 iJdeJTXHwpzlw9r/5Zg/Kb7TabBiSiZpXg3dcAg/RV9k0vK8rs8F02WlRIsZV+2hj3
+	 AveUo22BBzgxWpKhhsYNc3B93ymgmmReHLz/SjvVLtstQX7cI4C36r98Q2vMBZMqEt
+	 VPllEiAdw9eFA==
+Message-ID: <96291f8d-8026-4e62-9dbf-c5d69193e34c@kernel.org>
+Date: Fri, 18 Dec 2026 09:54:05 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,33 +52,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 0/5] partial huge: early-reserved, lossless promotion
- to huge pmd
-To: zou cao <zoucaox@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-trace-kernel@vger.kernel.org, Olice Zou <olicezou@tencent.com>
-References: <20261217-partial-huge-v1-0-9a3fbb223444@tencent.com>
- <1d2b0181-f3a1-4799-bdf4-e6f22706b0c9@kernel.org>
- <CAMhuB339i5QhOybDh6NasBXz0b4MZAjsL_ecqw0dtKp-=Bh1cw@mail.gmail.com>
+Subject: Re: [PATCH] oom: oom patches will be routed through a git tree
+To: Michal Hocko <mhocko@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org,
+ LKML <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
+References: <20261217153404.454039-1-mhocko@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -125,57 +105,27 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <CAMhuB339i5QhOybDh6NasBXz0b4MZAjsL_ecqw0dtKp-=Bh1cw@mail.gmail.com>
+In-Reply-To: <20261217153404.454039-1-mhocko@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 12/17/26 16:34, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> related changes (those that are covered by "MEMORY MANAGEMENT - OOM KILLER"
+> entries) are maintained through a dedicated git branch in the memch git
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git oom/for-next)
+> PRs will then be routed through David's mm tree.
+> 
+> There are not that many changes to warrant a dedicated tree so this will
+> piggy back on the memcg tree I have access to already.
+> 
+> This is effective since 7.4 release cycle concludes.
+> 
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
 
-On 12/18/26 03:24, zou cao wrote:
-> Apologies for not having done more rigorous environment testing beforehand.
-> The reason I sent this as an RFC — rather than a patch for merging —
-> is precisely because the change is large. My intent was to start a
-> technical discussion. The core idea is that huge memory (THP) might
-> benefit from a "reserve early, allocate late" path, which I believe
-> could improve overall huge memory utilization. What I mainly want to
-> discuss here is the feasibility of this technical direction, not a
-> finished implementation.
-
-Just to be clear, what you implement here is really just what FreeBSD does with
-its superpages. IIRC there are even papers about a comparison with both and the
-idea keeps coming up.
-
-I think there was even an earlier Linux proposal of this, an we kept discussing
-it in different context; so far it was never worth the complexity and the
-involved downsides.
-
-So none of that is a new idea AFAIKT from a very quick glimpse.
-
-> As for my not being a long-time contributor to MM, I don't think that
-> should affect whether the idea itself gets considered.
-
-Here are some of the problem:
-
-You are asking for time and energy from people that are out of time and energy
-and are already deferring important work from long-time contributors because of
-lack of time and energy. Yet, you don't participate with time and energy in the
-community.
-
-Then, we have no idea about your technical abilities and understanding. It could
-just well be that you are just work-schlopping us and we end up talking with an
-AI agent and do all the work. There is no way we can tell, because you have no
-track record at all.
-
-Last but not least, your cover letter starts with a "solution" without even
-discussing the problem in detail, without discussing the real implications
-(performance, complexity), or without motivating why we, as a community, should
-care.
-
-If you run into some performance problems with the current THP support in Linux,
-raise them and we can see what we can, and want to, do.
-
-Throwing RFC code at us with ideas that are well known to the community does not
-help at all, sorry.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
