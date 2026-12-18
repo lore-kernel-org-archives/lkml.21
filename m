@@ -1,86 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797575894;
-	b=i8SHqxhqilh/yfrLSuzV58NrieqGxC9NMNA9ggjNgUc39LetjyRxl/3jhRSWgYqxXN3l
-	 mkkm6ZjoFk0WHxAtWu2tty/dyZQ3hnYpQrYC2+seCNYZApgM1iUJu7k48CTntnoUtyil3
-	 vMThbB5FG841dOb0ZyKpfXUIKdXDijmfs6O5mFSm3E5XzHP8oeEBBTPub3boYw4ZY7eBZ
-	 rXAPAQRTlTA+T30OCxR2wQmsq/vHDUbv2A4BNMbY0ULMHIccft2u2c4qsOMsmKm900vQ/
-	 qV+opHDVnUqTdNgeRVMAwnm5nxC3vCVysUZjmg4G8E9kJDrXdi/e4g/E1feEChGNd5w==
+	b=i0/s4EqQDWik1IKJukbtz+vYU7CFxj2SkCig1meNFClOcOdooaK6zPSi4WEdcqbLosjj
+	 JEhcx2o1PkERfQVtLNRGBHWPGeDMxloWmbquOxDlpniATjBK6msgHxRAQ/RvmvBhLLQ5c
+	 NmBF8rESjCGrYvHIIUc/TRcYpjH/BGT58Nx6uIM84s539ac77y2WiuAInMtbdVQoZviJN
+	 zLtmlFGtJ9FFS+xKtQHsFsbVDqZLMaKkiFfzRavkle0COqXFp4bhIqbQqAqK3LU0qYoBX
+	 IcqxDdurg1Ah+cA/XzVKkNxi/7jT0kaBG6i18PddWpcoLc4LbNp3nY8fpTZqAgLZKYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797575894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-	b=AInOuXG4VFSp8BbHEjaxGGEpn5fRulw2xzc7Jl374aFbE/VOqTUaSIoivqIpoadf3sLi
-	 zJjXZa0lg2I6T6pXsPd/3gcI3NMutJh2dXE1z4PCsFqmZvDSbMu2t5ZUfaDebVTwlkI6n
-	 cZl9RIF0pF0zZMgqAFjT4mzBuG/1R6JNR6rhnXV6NVazZDujhAfXBNjpQvoXLfZ7Njvam
-	 Z8KzP61YzWVMnqMnXh4GuGX5/7MNjMRBQr0rw+1d27bukzBJuUQSGuDCBIQ0RE3gP7utv
-	 MaZD9RZMbhALdr10Zt1a71HeIuRaBuckWChbPBetwvhI//65kt4V4OQKQSv6plIAsUA==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QC8I1kSD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=;
+	b=fVOUOZVFgBphARacu0TCHNYFU5VX1V2igBdZaYi7//GgDzv5bII9eVRtopUHWCwPdO9T
+	 ursxAA5AywsNjbUTAauJ46kU82bml5PJlEEz7avL/B/miNei7gdpeEidBRyrmwNejW8Qj
+	 gxRRNWSmaS/+EO/3E6y7HtXz6JVrAm1hNcIw4PMVuPBhe8A6qRijqVEgBbc47Xs3lKk+T
+	 e6QaAmSSjlBpiI/wcLBZenET08GZdktrYNBZ8tN9gnpd0tOvXbcSvP5zMpcdiJm6ZCy5c
+	 GvVbgKMZbUI6Lh1BSALjnaj5yfRI169wYID8sgSB2fjSk17aXUT6bxAGFAEe/5h0Xvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7180606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A17606A333
 	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7180606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A17606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so913256a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:38:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797575893; x=1798180693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=vzxInf79M3fOpPiDdhfJC41ymidzfq8z9yuuWLZHUomiZL+pYkZAMDDe6DnCI7ahpV
-         12/kqkQXn3GkSdWdiqr4cNe+NRB10Uivl96F1zCj6egewf1mDCYEg9eZPxjF+DtkTBaR
-         WHX8gLZCbhier7iekUALSwYAkAEaMkgu8YEuF5SvMCeZJpmqqwu36aaiBsPUxG09Vtu6
-         pM8/idzOLdE+7V3bc+4Rqwu4V+hB6FFkh1TKn+/rc28qsViWm29/Q/qzyqrvFa2rXRh9
-         bMmflN/cDCYVewnqgSSI7f4F9JMkIME0/W14hp3WkZRKEV0YeWmzJ/anSRhuo/SCNyKh
-         +i7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575893; x=1798180693;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=qVbzTYcPIzUOJKAPYCDJkw2AuMATL6Ngs9RpEGpKTasAcGoG+4+tdFSBtUSO1TzD4B
-         H2bRFcMdopiMcoonvs/DgYa983Na0crOQRQUZ2VKL2PYcif+NbkuXzLWzr07d2PE/li2
-         tQp5wJspG9aZNU9zJ7CBIgjK0/UKNXo0Sw+sak06DICXOSr+GA9FRYE0vJZm/vbnNSmB
-         n7vGYH/vSM6ssZRXkrZJnY2Cw1SZ8+oCh30DjWeeONqtbixVpma3NqW4/MdwECkWoBCW
-         4r6jy0LN2+e6I3brGp08H3CSTtlirrNeGF7sPTlsHo3LzVifoEMlnjk+kpAYh4HB8JOq
-         D2LA==
-X-Forwarded-Encrypted: i=1; AL+hErGBz+VW7ok0sXm0ND8yr94g4IO8rDT8NS0b2a4Y06VlzTckOlaLalvPtNgyobjVaX9trkaBD0whdHNbcN0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBnCP4+Z9qP1Qyu/OmXQNKmxheerXxr3l96tDHDvPZEyFOxhCG
-	Bt5lVOlzruR3qznJ3dsnnJy5COxUmmbEjqNQiEGINhRK+sChUcfusY4z
-X-Gm-Gg: AZFdTZcWxp+u1CmUDkdNEKBfYeFxtlstWb5NJke91xdCz8lZ0dXKe3FHNsMwTULH0De
-	ruwkWzjF1ckPGpY/mxU1vCRi0+oM3qj8d8Ao+N54kK4UOvaApNAo2VzFQ756y1xcu7TxG3mqWWJ
-	h/pmayqBn8CTT66NaYScc8rS2IGLM7KGSPEJUu7crLfXotFhBAObPo3IlCvaRhocRvBLwzdpHIp
-	fDwum7QeKjAEsSqDuRMMsGjjrF0cSYdgutmrdewi6wO9W7k/I5rY5Q2prjvd8kEGEi9wT58OaPe
-	B5yRZLTivsCRNDEGHSAobJzuZaZSgaUiJhbbE6TIrz793y2RmCSgA7ZGE+iz95+C8HWVE5hGKct
-	LaaIvowCJpnUpI0tN5GpDSVSqvcqT5P0Zvp2RIRs3vE2RRcg5QpHAm5nz0NUbgCpBpGHUPy6fVK
-	Q3LfNv6s8roUcAN7T+qm6lJozP2/XVWPRWqvWKVunKw7Tl7NAUY70cJpX28+SDpku5PAjYW6nMJ
-	q+SKc31bTU9T3ZjvHMcczI0+RlAKapeGHx4r/tFr+skZdsfG3XaPIR9OYIt+dFNZvUD4IqR12Fb
-	zj1iBhcA1LWnF8FC9Raj/7/AfZ1fs0y52yVec3NxxQGmDV24AA==
-X-Received: by 2002:a17:90b:2710:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b96f55b2d0mr3543521a91.6.1797575892464;
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm1296070a91.0.2026.12.17.22.38.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Message-ID: <fb3f77a6-a33e-4f75-a73b-e1dbad9d489a@gmail.com>
-Date: Fri, 18 Dec 2026 15:38:00 +0900
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40IqK2791176;
+	Fri, 18 Dec 2026 06:38:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=QC8I1k
+	SD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=; b=lG4FOsj5GSJ8/7LUt9dUWZ
+	IeIYKifHCcJWv/q2ZkrPWI+GWE5XqMfO16yOJ3rrs6G2AnAAh/DSK+cbMD/u60k+
+	Wweh0iSHurIIuipSdT1tTlJY6Aydj5nauzdTLXKIHxukVN2nElZKBPq13/uU8AYW
+	Un2s51mSLkrYylwM6E3dakcfx5W+RucFi+BhJrapL/vub18/y4G0kaYOzZjnCTrw
+	1DUtDK7X8O7IxQbUvrbcSKbakC0pbjmsdcGzA8InDN5zw4cgmlR3xsZhYNTTWl3v
+	sqrimNiPXBWMt2jajCYbbhRxjINFQhzbmMsFrfakzkYdphH0H1iEVHUO+cIiy8sA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemygjb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:38:02 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nVTk3951224;
+	Fri, 18 Dec 2026 06:38:02 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmdg63yde-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 06:38:01 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI6bvSH39387432
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 06:37:57 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8B2332004E;
+	Fri, 18 Dec 2026 06:37:57 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6C60320040;
+	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
+Received: from [9.124.209.187] (unknown [9.124.209.187])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
+Message-ID: <eacc7d19-e3cd-4596-99de-1ff8d628491c@linux.ibm.com>
+Date: Fri, 18 Dec 2026 12:07:43 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,207 +87,157 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
- guwen@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, kuniyu@google.com,
- antonio@openvpn.net, ecree.xilinx@gmail.com, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
- <179755344417.3147.7617173234879041173@kernel.org>
-From: Wentao Luo <luowentao077@gmail.com>
-In-Reply-To: <179755344417.3147.7617173234879041173@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR
+ operations
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
+        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org
+References: <20261218054322.698886-2-srikar@linux.ibm.com>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <20261218054322.698886-2-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX00sz/cOwok6L
+ 846bH4LwybS0TtQc2YjJsJADxospnWPWLYMMo2Qt/MGqDL73dWqX0B9VOhL8wv0BgY5CxMU5afp
+ Oc3xYIP1UMe6mdl3K7bLMLQ5w6jynCg=
+X-Proofpoint-GUID: hOKMCROCtN2Ijut96tqezmrE3MFenOEi
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24d4cb cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=w5RGuL5ujWUV93xDrRAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: GnopxVCpci8vZURp6VlbpZWmWJHxvAd2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX962EX1VajQF9
+ 2PMKLRkkSgYvomLkYeAQlg9nTWNMUdwgNUr+ThUP3l9zvoDjM6Va99ryyXZYGIYd+c6IPtTuap+
+ SCuerBKmqtYlBxwKmJkv8OZJcYrvMjrhxOKoMcQ65+FNfhyEtDub2E8Wvrs55VBIEYAQ46Mn6JH
+ yBG0bkiZ2945toMHkxyQLan7CvcNYj+J0hoFTo9JwLslehxbanAbrs/LFHXmVxsf8AD31VPYsbE
+ +TMT4rmAi3r2n3paLja5iHdTxaHE1Vd9vQpsn+5tGJwJMllZNsfHw/oBTzfjBPJGJqMgJUocoJL
+ +4iiK8MtvmmZ/FKa3kwGVlrg2gZU2wwMAXJmgzb84Ippv2qlKzZhY5bfPRrSRy/KNtaK+8O519N
+ D5AOIZz5d5e7POu4yducurpd4WwwAEGZLUtBCYql/73Psa69PIhb8qmb/semT6GL/CWgeDuwAro
+ WuS/IPoYVXRmnIoKI9w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180025
 
-On 2026/12/18 at 9:24 netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch makes vxlan_igmp_join() return -EAFNOSUPPORT for an
->   IPv6 group when vn6_sock is NULL (an external or vnifilter device…
-> - [Medium] The commit message says that when the first per-VNI join
->   fails, vxlan_multicast_join_vnigrp() runs its rollback loop with vgood…
-> 
-> --
-> 
-> vxlan: fix NULL deref when joining a group without a socket
-> 
-> This patch adds NULL checks for vn4_sock and vn6_sock in vxlan_igmp_join()
-> and vxlan_igmp_leave(). A join now returns -EAFNOSUPPORT when the socket
-> for that address family is missing, and a leave returns 0. This fixes a
-> NULL dereference under ipv6.disable=1 when an external or vnifilter device
-> uses an IPv6 multicast group.
-> 
->> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
->> index a5ef6f66f00d4..6341cf3da44d7 100644
->> --- a/drivers/net/vxlan/vxlan_multicast.c
->> +++ b/drivers/net/vxlan/vxlan_multicast.c
-> 
-> [ ... ]
-> 
->> @@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
->>  	} else {
->>  		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
->>  
->> +		if (!sock6)
->> +			return -EAFNOSUPPORT;
->> +
-> 
-> [Severity: Medium]
-> 
-> This avoids the oops. Do the callers that now get -EAFNOSUPPORT leave
-> committed state behind?
-> 
-> vxlan_vni_update_group() changes the FDB entry, the stored group and the
-> old membership before it tries the join:
-> 
-> drivers/net/vxlan/vxlan_vnifilter.c:vxlan_vni_update_group() {
->     ...
-> 	ret = vxlan_update_default_fdb_entry(vxlan, vninode->vni,
-> 					     oldrip, newrip, ...);
-> 	...
-> 	if (group) {
-> 		memcpy(&vninode->remote_ip, group, sizeof(vninode->remote_ip));
-> 	...
-> 			ret = vxlan_igmp_leave(vxlan, &old_remote_ip,
-> 					       0);
-> 	...
-> 			ret = vxlan_igmp_join(vxlan, &vninode->remote_ip, 0);
-> 			...
-> 			if (ret)
-> 				goto out;
-> 	...
-> out:
-> 	return ret;
-> }
-> 
-> The out path does not restore any of this.
-> 
-> vxlan_vni_add() has already put the node into vg->vni_hash, vg->vni_list
-> and the socket VNI hash. It also sends the notification whatever err is:
-> 
-> 	err = vxlan_vni_update_group(vxlan, vninode, group, true, &changed,
-> 				     extack);
-> 
-> 	vxlan_vnifilter_notify(vxlan, vninode, RTM_NEWTUNNEL);
-> 
-> 	return err;
-> 
-> So under ipv6.disable=1, "bridge vni add vni N group ff05::1 dev vxlan0" on
-> an up device returns -EAFNOSUPPORT to the requester. Listeners still get
-> RTM_NEWTUNNEL, and later dumps still show the VNI.
-> 
-> vxlan_changelink() works the same way. It calls vxlan_config_apply() first,
-> then returns join_err from vxlan_multicast_join() without reverting the
-> config.
-> 
-> Once the IPv6 group is stored, every later "ip link set vxlan0 up" fails
-> with the same -EAFNOSUPPORT through
-> vxlan_open()->vxlan_multicast_join()->vxlan_multicast_join_vnigrp(). The
-> device stays down until someone removes or changes that VNI.
-> 
-> The commit message relies on this leftover state:
-> 
->   vxlan_vni_update_group() stores vninode->remote_ip before joining so a
->   subsequent stop, delete, or group update calls vxlan_igmp_leave().
-> 
-> Would it be better to reject an IPv6 group before anything is committed?
-> For example, vxlan_process_vni_filter() and vxlan_nl2conf() or
-> vxlan_config_validate() could check ipv6_mod_enabled() and point
-> NL_SET_BAD_ATTR at the group attribute.
-> 
-> The missing unwind predates this patch, and other join errors such as
-> -ENOBUFS can reach it too. With this patch, though, the error is
-> deterministic for this configuration.
 
-Valid point. Rejecting an IPv6 multicast group upfront when IPv6 is
-disabled / vn6_sock is missing (before updating FDB/VNI/config state)
-avoids leaving stale state behind and avoids emitting RTM_NEWTUNNEL on
-failure. I will add upfront validation in v3 while keeping the NULL
-socket checks in vxlan_igmp_join()/vxlan_igmp_leave().
-> [Severity: Medium]
-> 
-> The commit message also says:
-> 
->   vxlan_multicast_join_vnigrp() runs its rollback loop when the first join
->   fails (vgood is NULL), ... Returning 0 lets those callers continue
-> 
-> Is that rollback safe to run? Before this patch this configuration oopsed.
-> Now it runs the rollback every time the device is brought up:
-> 
-> drivers/net/vxlan/vxlan_multicast.c:vxlan_multicast_join_vnigrp() {
->     ...
-> 		ret = vxlan_igmp_join(vxlan, &v->remote_ip, 0);
-> 		if (ret == -EADDRINUSE)
-> 			ret = 0;
-> 		if (ret)
-> 			goto out;
-> 		vgood = v;
-> 	}
-> out:
-> 	if (ret) {
-> 		list_for_each_entry_safe(v, tmp, &vg->vni_list, vlist) {
-> 			...
-> 			vxlan_igmp_leave(vxlan, &v->remote_ip, 0);
-> 			if (v == vgood)
-> 				break;
-> 		}
-> 	}
->     ...
-> }
-> 
-> If the first multicast VNI fails, vgood stays NULL and the loop never
-> breaks. vxlan_igmp_leave() is then called for every multicast group in
-> vni_list. That includes IPv4 groups after the failing entry, which were
-> never joined.
-> 
-> vni_list is sorted by VNI. So under ipv6.disable=1 this happens every time
-> the lowest-numbered multicast VNI has an IPv6 group.
-> 
-> The loop also counts a join that returned -EADDRINUSE as a success. The
-> rollback then leaves that group without the vxlan_group_used() check that
-> vxlan_multicast_leave_vnigrp() does.
-> 
-> Two vnifilter devices with the same dst_port and flags share one vxlan_sock
-> through vxlan_find_sock(). Can the rollback on device B call
-> ip_mc_leave_group() on that shared socket and drop an IPv4 membership that
-> a running device A joined? A would then silently stop receiving multicast
-> BUM traffic for that group.
-> 
-> vxlan_multicast_join() also joins cfg->remote_ip before it calls
-> vxlan_multicast_join_vnigrp(). It does not leave that group when the
-> per-VNI joins fail:
-> 
-> 	if (cfg->flags & VXLAN_F_VNIFILTER)
-> 		return vxlan_multicast_join_vnigrp(vxlan, cfg);
-> 
-> The error path in vxlan_open() only calls vxlan_sock_release(), and on a
-> shared socket that just drops a reference. Does the cfg->remote_ip
-> membership then stay until the shared socket is closed?
-> 
-> The rollback logic predates this patch. However, the commit message treats
-> it as a safe path, and this configuration now reaches it on every bring-up.
 
-Agreed, the rollback path is broken:
-- When vgood is NULL, vxlan_multicast_join_vnigrp() never breaks and
-  calls vxlan_igmp_leave() on unjoined entries.
-- Rollback skips vxlan_group_used(), so it can drop active memberships
-  on a shared vxlan_sock (both when vgood is NULL and after -EADDRINUSE).
-- vxlan_multicast_join() does not leave cfg->remote_ip when
-  vxlan_multicast_join_vnigrp() fails.
+On 12/18/26 11:13 AM, Srikar Dronamraju wrote:
+> In pseries DLPAR CPU add and remove paths, finds the logical CPU
+> corresponding to each interrupt server by walking cpu_present_mask.
+> Currently, the lookup starts from the beginning of the mask for every
+> thread.
+> 
+> Avoid repeatedly searching from the beginning of cpu_present_mask.
+> Remember the previously matched CPU and use it as the starting point
+> for the next lookup. Use for_each_cpu_wrap() so that the entire
+> cpu_present_mask is still searched if necessary.
+> 
 
-I will fix the rollback path in a separate patch in v3 and drop that
-claim from the commit message.
+I had seen this code path recently, as i said in this series,
+https://lore.kernel.org/all/20261214104354.200832-1-sshegde@linux.ibm.com/
 
-pw-bot: cr
+
+3. powerpc method of finding present CPUs for DLPAR Add/Remove is inefficient.
+    It has cost of O(num_present_cpus * nr_smt_threads), instead it could
+    be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
+    After finding the first cpu, it is always going to range of
+    [first_cpu, first_cpu+nr_smt_threads-1]
+
+
+1. Introduce a new wrapper to get the first_cpu.
+2. Use the [first_cpu, first_cpu+nr_smt_threads-1] for the loop.
+
+I think this will simplify the code as well as provide the optimization.
+what do you think?
+
+> This reduces repeated traversal of cpu_present_mask while preserving
+> the existing lookup semantics.
+> 
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> ---
+>   arch/powerpc/platforms/pseries/hotplug-cpu.c | 13 ++++++++++---
+>   1 file changed, 10 insertions(+), 3 deletions(-)
+> 
+> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> index 640f52b799ab..c9a35c10f4ab 100644
+> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> @@ -300,6 +300,7 @@ static void pseries_remove_processor(struct device_node *np)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -310,9 +311,11 @@ static void pseries_remove_processor(struct device_node *np)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+> +
+> +			start_cpu = cpu + 1;
+>   			BUG_ON(cpu_online(cpu));
+>   			set_cpu_present(cpu, false);
+>   			set_hard_smp_processor_id(cpu, -1);
+> @@ -334,6 +337,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -344,10 +348,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!cpu_online(cpu))
+>   				break;
+>   
+> @@ -390,6 +395,7 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -400,10 +406,11 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!topology_is_primary_thread(cpu)) {
+>   				if (cpu_smt_control != CPU_SMT_ENABLED)
+>   					break;
+> 
+> base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+
