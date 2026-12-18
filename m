@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570924;
-	b=HLRiPyOr9pNygRRfYjwQQaSeehUkR2mpCNkvhs3c4i9vTvOBqIpE1RaTGUdqwJNtoX9N
-	 pjYJ50l575VycY/sZEzQfa/tmHf5BC2F9BKPtAfIz7pA5BJCUrXugCfqKtr4Ntk2kxlCj
-	 2e6ipY6DBzKYAg/TsCu/iK1BgwjaGhC+ZRPnycf9aztY37X+nn9Ftylrc1oYE1HcDH9ns
-	 0dKlRD1RUPDbiAk4qw294gx7CaGnzrPQtRe53XFf6FufiBG9hQFxBtSIaiv13GfarssHT
-	 j/Qja6u8w5CflzYFoB5sdZEJ+q6jj7r/G+EywMgGIRUTuWFTxzH4QAvFOQBIIX1Hpgw==
+	t=1797571360;
+	b=Ckw5pET579iXdf4ChAkNTc4JBUJv9EiFxDsKKDNK8rVtod+BADA4jj25dZSBKWObIci2
+	 FV2lvr8AOvWMqHVAhmCrKlXr8ErG752ZAr3pyqCeTBhjBnXRBtf/EwzJ2Mfvezozlnzgq
+	 C6ga6DO/FMCi2WbSq0Db17j6DB7wxKHbJm/++BTT1RKlitYQH0LRf7yr06neyTUV0TAJ6
+	 bI1nv+VkyYEkkXhBA2/zireBychlu3NSXmCzUl8fxlWZqsh8M9Wyoxrr/FPN8lYqfNpbD
+	 s/NusM79fdGkJx0vUtxKO3vPUxCW05ldgiEJPYMfqwAk5DfaWIGCiN1KcmwyQf0Ut7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
-	b=2T6CI+ygwgXXzf2yJloVR5bHaXNekzfoOufi01wXIMNnHtbdwkKrH5M1bex5zVOvrS9m
-	 0WtNBMNgkCpjcNzSYIvYnoepda1aAUtlVfPIDgt7RGBqLXMd9so/U1vz2q6zJh5b547jB
-	 cDLIb1tfa3mVrngNbwLlgtgZ7S9VGn75Fz6IGO5qZMvfqRxOrjRXmCLcq5Q7L60tk+S6+
-	 tbksVehlFL0duFkYYBtRxsVtN9GJLVp/XcF3AztmM5PG/HovmW85YKSGznii5A4yokNHi
-	 sIOvAqGpwhgOaGONdZN9hT13MSdxIJs4lWzAYqFnMNrUNS2SbbgAJoi9Hh/QFaHng8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571360;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ED514Mb1S4U1dfT35jOVugtvvlVia/daGUP/BK3D3g8=;
+	b=eNG7eGkE7X+1BZu1DaI3sgT87xpverg2Flb30h4ApNL278MUKE5nL8iBCIoSYAuO1fKi
+	 ss5iMgoSfMQfe/lM9wDxsgRXxBe8o/VvwPkCnVLPuD9aY7hJJ8Ly9PKAiKLfkfZFFvq5P
+	 GbOW/JFT7yEzEiOr34nLHnDSOvOboGQ4jO7fq0Q/hl6cgQWZryZkgXme4d7J7iACmElk+
+	 tSign8Yv+7NZprEYb2tgPRXzg421zMfrQu8muPryh9SJ+OxuHU+Y7yXhT5XtgmIgDE/wy
+	 1FElBzs3dUI8o1GkVXrgemprveE1bv6TiGV0ebnDVC277O1bmbg8q4fSb67ky4tY0/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=T8O1ZBX5;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEkUu10a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67735606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67735606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7186C606A31D;
+	Fri, 18 Dec 2026 05:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=T8O1ZBX5
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso14520755e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:15:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797570922; x=1798175722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
-        b=T8O1ZBX5TNOpNzUtXLfFjRjKFRwoAK3WlZ/gAsPuomLukCl0Euy4GwCKv6T6xvM+AL
-         a7CXwPEA3mstntUeDyw9Eq6vbE+HssbHldIJVLB0yJgn3AT+tlhTQGVm09PLt5Zgy2Aa
-         6qw7+ZnNmJ+CsyFgXDMzQ0YGiRCfYwfscQmKN+niNbjqAlbo4HvRDpvkUYi4kGVEoRDJ
-         hiZAeEOVjCUi42NRb7mPSHM4qL3qZJmfqE+0c3tWlEOlrogQ+S6A4wG8tV0Z4lq1itJ9
-         WfJ/QHf3FZrGuHSgxIILwgJG0Z0aBBvcKHJghoz6/HVrbGm7yMwycXEHBDDC/ygi14y7
-         AfEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797570922; x=1798175722;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wmy1IfmNZBN0sirgvixGJKgcvvkajZwRsPx5Ba0FVIs=;
-        b=rSc6lydJNNoktskx46twsUdQlw7D1r7QZ+mup+AVQAccQnFm7GUXFkc+SWlGleqzqG
-         fQAVZOIcg/y1amVTsD2MhZgAHz02/hRK1bQx0w6r5ItDHMJVFgJ3ZBU+rLimlqbOwk+u
-         o2DqQ3wsiHKyEUuyyojVQm6QQ29M5oXkhYugxUvb48RLrL0vfP2E7CHxFHjN/7MwCNw0
-         EQ6fYTaKGEljI5R2Dz5VbymT1ei2uKE7FCxa3mFP+7hormdedsmxS4OkOq0O1g2dXn0d
-         g/EV3YWbIUoHHq0rpnPfkVOrLMbHEVKIeBMC1uAdzRBxKWnkYiAE5EV6eZ+89G5ZSMIL
-         clbQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5EeLnXNGYmWZkXpoObgA7nmMh2+FinrpOKoVBMlbbmQTPOu9vTExUBJ2PaiPuIew7bBtWGdvX/YVkO98=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmPrGuFrsN8SJLtLTIEGyPwLqqpI0qJm0B63Bs0nBQnWipEjhj
-	eGuNP1yMhf4JR3gctYycACJ684/dJrEY6WzQIDN7o2NsaBrOkcTmqQJ0LODwXfuhs0c=
-X-Gm-Gg: AZFdTZe4X7YZYLEas416/OHZ3bi1NowuAkfarlkDuTlciAqYtfJQ2wbqJNlawF8RGWj
-	88SsQ//QgCAhF2kfoCCK5wO7idHsoQRlf/RJiP5CXN+TXLnyewU7yrQXIe2kZ4unftCOfk0VCHi
-	gLPxPGF1EF/0zwy5SGowV7DCDW+c5clM9TtMS+qEfX37lmUyvoJ2IayvGtN1e1LbLW6ezBIAw8e
-	NVJanGgvtFXpflgYYBnFsrdyptfUycIzqrd9Wcsoccjn7LK4s9JWmablg35lw5HCyQm2AOri5SQ
-	8cYpIAQZ56dL2vDmfx3kBIvjqqs9p+JNMB3i8720U8XhAQV2XVjCG2ZMWRulT/frrv9gRbVNmNm
-	vfFqxPWc2+IwK4gSZGQFYH7xorIplScQLg1VVqEPxyP/odGEuKWMwyQRCRx/lVVpYtrOm+m2UaW
-	dISBPOcpsvAdpxCu3+3ujrScT3ItlOk0cCWVshu85/XWIJUX+2e4Fq3GGveeQaLrcZZnoA5OUTO
-	/ym62EPHfMD8HpqVaiBhlsUYUhZudWbQS/XqrxXgVZ5r6mI+hsFGrbUJrtfRpoTavQUyaorvBKo
-	tF4n7VP1RcVOTvSQy2zAvx6bwGDwaHm1vBJmwOP19C//hr7lOiILIG+DihnHXlvQSnyW+Fp0eXI
-	Szax728ITzQnfj123NFK9ZzdEV7LT8x5TBmRvXnuSZuJgXrI+lhrCWqCkr6MSsfirk0W2r/TF1o
-	ERXGyjGyU=
-X-Received: by 2002:a05:600c:3494:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bda5f72c23mr10349685e9.32.1797570921751;
-        Thu, 17 Dec 2026 21:15:21 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db76246sm786714a91.4.2026.12.17.21.15.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 21:15:20 -0800 (PST)
-Message-ID: <35871b3e-a968-4c78-b187-2595b0c23a2a@clyso.com>
-Date: Fri, 18 Dec 2026 06:15:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LEkUu10a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD0591F000D9;
+	Fri, 18 Dec 2026 05:22:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797571360;
+	bh=ED514Mb1S4U1dfT35jOVugtvvlVia/daGUP/BK3D3g8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LEkUu10a8shjhpdh03uL4DUrYT/5oylwFCoOqpNyjZq99BYadNXp+iNrKDUNwg5Ny
+	 QxwZhBu7N2P7SQgYpNvZnOro2aQo3z3Hmn8rng/KZBjsmqAvVlD5nKQCr+ySp0mhMB
+	 zGBFX5Utg5haEUpeqWm/jpNckpwLt3VRFTMV5m43AQesbEGqptqWpAZQRIEINwxtZ0
+	 Fai0wl03cyFNMiepdtJUFhzGm7R9570lTaEOJYW6cyhuboTGeqT/SJWRyYpA30YkHY
+	 joUQGwR9OMTs9h46zaSFEmJImnmh5o8X/IOiggkVM4Ps9dkEUr1ojzqyi38hYaIYPF
+	 zYYyGaltT/3rA==
+Date: Thu, 17 Dec 2026 21:22:36 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Magnus Lindholm <linmag7@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>,
+	Arnaldo Carvalho de Melo <arnaldo.melo@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Matt Turner <mattst88@gmail.com>
+Subject: Re: linux-next: manual merge of the alpha-magnus tree with the perf
+ tree
+Message-ID: <ayTDHLoEC3JLZ6ZH@google.com>
+References: <ayPvdAOy6NUdTAgv@sirena.org.uk>
+ <CA+=Fv5QPSpbJjJ1zVrj_3XOHZ52Zc8wMgP_tCPF_gaXV8bhvbw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,59 +62,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] libceph: Avoid unsequenced accesses to jiffies in
- dump_linger_request()
-To: Nathan Chancellor <nathan@kernel.org>, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev
-References: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CA+=Fv5QPSpbJjJ1zVrj_3XOHZ52Zc8wMgP_tCPF_gaXV8bhvbw@mail.gmail.com>
 
-Hi Nathan,
+On Thu, Dec 17, 2026 at 06:08:13PM +0100, Magnus Lindholm wrote:
+> Hi Mark,
+> 
+> On Thu, Dec 17, 2026 at 3:19 PM Mark Brown <broonie@kernel.org> wrote:
+> >
+> > Hi all,
+> >
+> > Today's linux-next merge of the alpha-magnus tree got a conflict in:
+> >
+> >   tools/perf/check-headers.sh
+> >
+> > between commit:
+> >
+> >   916894832f20b ("perf regs: Add alpha support")
+> >
+> > from the perf tree and commit:
+> >
+> >   d2e9d78b903df ("perf alpha: Decode ProfileMe raw samples")
+> >
+> > from the alpha-magnus tree.
+> >
+> > I fixed it up (see below) and can carry the fix as necessary. This
+> > is now fixed as far as linux-next is concerned, but any non trivial
+> > conflicts should be mentioned to your upstream maintainer when your tree
+> > is submitted for merging.  You may also want to consider cooperating
+> > with the maintainer of the conflicting tree to minimise any particularly
+> > complex conflicts.
+> >
+> > diff --cc tools/perf/check-headers.sh
+> > index 5e4db2a693769,de66bb1487549..0000000000000
+> > --- a/tools/perf/check-headers.sh
+> > +++ b/tools/perf/check-headers.sh
+> > @@@ -37,7 -36,7 +37,8 @@@ declare -a FILES=
+> >     "arch/x86/include/asm/msr-index.h"
+> >     "arch/x86/lib/x86-opcode-map.txt"
+> >     "arch/x86/tools/gen-insn-attr-x86.awk"
+> > +   "arch/alpha/include/uapi/asm/perf_event.h"
+> >  +  "arch/alpha/include/uapi/asm/perf_regs.h"
+> >     "arch/arm/include/uapi/asm/perf_regs.h"
+> >     "arch/arm64/include/uapi/asm/perf_regs.h"
+> >     "arch/loongarch/include/uapi/asm/perf_regs.h"
+> 
+> Thanks for resolving this. Keeping both headers is correct.
 
-On 12/17/26 6:45 PM, Nathan Chancellor wrote:
-> After a recent improvement in clang to warn on unsequenced accesses to
-> volatile variables [1], an instance appear in dump_linger_request(),
-> which can break the build with CONFIG_WERROR=y / W=e:
-> 
->    net/ceph/debugfs.c:269:42: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
->      267 |                    req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
->          |                                           ~~~~~~~
->      268 |                    lreq->is_watch && lreq->committed && !lreq->last_error ?
->      269 |                         jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
->          |                                          ^
-> 
-> Per C11 5.1.2.3.p2, accessing a volatile object is a side effect. Per
-> C11 6.5.p2, unsequenced side effects on the same scalar object are
-> undefined behavior. Per C11 6.5.2.2.p10/p12, the evaluation of arguments
-> in a function call are only indeterminately sequenced with regards to
-> the function call, not each other.
-> 
-> Add a local variable to hold the value of jiffies before the function
-> call so that there are no unsequenced side effects, clearing up the
-> warning.
-> 
-> Fixes: a407f9961902 ("libceph: include current latency in debugfs osdc dump")
-> Closes: https://github.com/ClangBuiltLinux/linux/issues/2200
-> Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-> Reviewed-by: Alex Markuze <amarkuze@redhat.com>
-> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-> ---
-> Changes in v2:
-> - Update C standard references to be more accurate
-> - Slightly reword commit message based on my improved understanding of
->    the standard
-> - Pick up Alex's reviewed by, as there are no code changes
-> - Link to v1: https://patch.msgid.link/20261115-ceph-wunsequenced-v1-1-6910c560ba9b@kernel.org
-LGTM.
+Looks good to me, thanks!
+Namhyung
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-
-Thanks
-- Xiubo
