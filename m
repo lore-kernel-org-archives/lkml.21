@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581168;
-	b=bH4JpYnRa/gKzEteNmTQ2sd/TnolJWmG/ZYnTSYBSIXT1BE/XZP76hDcVVbUkRwtJwpX
-	 xX7sgXvqEdVMeFYf1o7kJWoKAJu6d4WIQ8lnQM85vc9nkmTDnjXJriqnHOrsdNd9KFrvx
-	 rJZOSXe30IfCG90vK9xswRQJ+PX0b1se5z3fr1ownbes3tDX58iJUi7gvnAWRkA3jUNwh
-	 dXoj9iWQg6UkIhSp/8sbEhLMBLA5WUcGAs8m6F3YnGkXYM50w4zNDjTOtDaSa5zhvY68q
-	 SwyFPqgLHr3klDkDhI7iDXboJkmZsOR8Z0yOmagakI+TqSFCWpx54H49Scu8ariaJbQ==
+	t=1797581207;
+	b=jFKQx/5s+G0yB73Q8ZCqKYqfZ82YvJ/D8EzF17x3r0e1AUW+AKXg0H0H3GuadQSOU3TF
+	 HG2kc7zWwPNAKVJ7gmlpB1ORD88JX7G3eGG5xIf9O8w2WaxSXtmG0wRP95QNDmriFBkTb
+	 gc9X1lkcATts6Yk8l1m2qCY1q3NUUzPMOPaDi7GDkqxzvOwYXUW8beDBn6jjexB/5yDS4
+	 kK2W4y91tqM3L4Ch2bPpSgrhx1g0QnOcx4rGL8SnHAhoceY5o3Rsqglb7ot7WLcjUTn9J
+	 Iy1Y8vdmBRQqGZy9k/vpDrwk4C0jGvVaVfWQP9SfJ+Npwk4l20V42F7t8TNaTtnO8GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581168;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5cK/nwU+/vsBly7NeMYNrS6PW8qU+l+bkGMyjd8dReA=;
-	b=VLbH4V5Y/xJLSUm0JweZ/OqOFyhzzwtL2h+ELH2iIInxYFrKF89TaGloc0d2lneFbqIB
-	 QSrVo4UAsT6V+nqRl0SVib6T6FQVQ54RfdiQe3L9AcpTs0+w9qiYcmftMhKQaJDTPY3ko
-	 h2OE4N57+Z3UGEvFyUEoVWSdrwNJhYmBBvAkhyOA5J0UyeTa6CpcPwH0judZiD9sSmotM
-	 6d1mvRaQDJzbbsc3Io4ug/MbPVwgqBJ3XegcCdfiEsm9obS+zu03jaL1kll23CzTcG1DH
-	 4KP3U3IRstCXQmXIryssY8mnwnmNjNyhRGBocOTOy5UNAUe2ZpKTozcjYpAPArLKKjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581207;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=gshur7Bj2UnhMiwYvxBvC0nn7vhgwycl9V7BrDm0rgc=;
+	b=c7N+ZovpH7uqturWgcEnTfftDQp+3m/83sY5oEzIYfFA8ZaaoJmB5T6LiuASNVagmmDN
+	 OiSylR+EB4zkKzlDlYljw/2gYPI2vH4drkmLQExw7iY3B44MCTXbvu2k2HI1pnbqMeQSV
+	 V3f+RwPn4/6zoAEy3QXLMDLVSPn6nCbFLra25xvk5TL2ErbuupAVQtBKmuUy+ZxessZpN
+	 XedhjpAR55Y7g/+4fIICGinRQ0lbFGech53tpSiw80h3FfnM8IUgvh/ysYI/y23OpgqNh
+	 lm5p73fWcfMIHYqCCuI3tYnZniSGASokJkqdjdcEOhrICU0cZbKwDNq1EvopdTLHNOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i2epj1/4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEH5ZqDI;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92660606A699;
-	Fri, 18 Dec 2026 08:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAA5606A684;
+	Fri, 18 Dec 2026 08:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAA5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2epj1/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25C9F1F000DB;
-	Fri, 18 Dec 2026 08:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581168;
-	bh=5cK/nwU+/vsBly7NeMYNrS6PW8qU+l+bkGMyjd8dReA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i2epj1/4Kpyj6ULg4HYf3wkMhx/X0Ykij/p5Zysjs77pX5fr7kp/4gymAcTK2VtmN
-	 Wo7JYmdvqSrfQsCIcFAPRZOZ3MMCgESPnuQXCgu2FYcgLRQTEi7INVZc6qiXIH/9+K
-	 rHNikCF8hWh9PRaDcdtHRoGdulsqgM6e/SZFEvFAXvjsiP0kDy5/scsh+QlBqNNsYg
-	 cH/BuKrLMbJffxGHb7OYAIpcm/XC+zabvrLs/NjvC5FFEYmR3cByj0y9N6mw6OyBrg
-	 uC1DneO81i1m2P7rPbtFBoHalNlKWYuhRw3IHuUDREutZPu2Fj/tDVMuqdJmOlZ+A8
-	 D6ifo/fBhXW9w==
-Date: Fri, 18 Dec 2026 00:06:06 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/9] perf stat bperf cgroup: Map per-CPU array slots
- via possible CPUs
-Message-ID: <ayTpbnkJBQqxWjWs@google.com>
-References: <20261216075243.1039370-1-irogers@google.com>
- <20261216075243.1039370-5-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gEH5ZqDI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=gshur7Bj2UnhMiwYvxBvC0nn7vhgwycl9V7BrDm0rgc=; b=gEH5ZqDIN/B26wVmYxbsokPpKg
+	AeYkzLO6asyVQsEws13a/AsXf2jqn6U1mK0J63G01CBfw6uLADepzhVKulUT6qO89GXD4vC6bE6/z
+	sdUuKV7GTlDPbhI/g6hThLilswCxG7Ta4mRUANdEsXnSdQa1RuXgKYyV6suJmKgc4DNTSOASNq41B
+	fqytNYrfJYNRCE7H5S2UH2Vso0G9DWtROv6L0fmb7vfsXmtzkAO8704H9565+9SSjCEGto8oAtv0R
+	SYOEvnjWv8YzYItrjsNay1WcNCKsnhD/YsQ8GhK5FVA3gOkr3pvkBQQGDUfPeWvP1HvG9AP9fsSYA
+	jy50FKrg==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeSzA-00000001XXT-0nG9;
+	Fri, 18 Dec 2026 08:06:40 +0000
+Date: Fri, 18 Dec 2026 00:06:40 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+	Christoph Hellwig <hch@infradead.org>,
+	Chris Mason <mason@kernel.org>,
+	Chengguang Xu <cgxu519@mykernel.net>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 4/9] fs: add sync_fs_and_bdev()
+Message-ID: <ayTpkLeUIG_TBoZb@infradead.org>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-4-38df60ef4bec@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,32 +71,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216075243.1039370-5-irogers@google.com>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-4-38df60ef4bec@bacik.io>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-On Tue, Dec 15, 2026 at 11:52:38PM -0800, Ian Rogers wrote:
-> Full-map bpf_map_lookup_elem() on BPF_MAP_TYPE_PERCPU_ARRAY packs values
-> densely in for_each_possible_cpu() order, whereas bperf_cgrp__read()
-> previously indexed `values[cpu.cpu]` by logical CPU ID (which reads the
-> wrong slot or goes out of bounds on hosts with a non-contiguous
-> cpu_possible_mask).
+On Thu, Dec 17, 2026 at 11:13:21AM -0500, Josef Bacik wrote:
+> +{
+> +	int ret;
+> +
+> +	if (sb->s_op->sync_fs) {
+> +		ret = sb->s_op->sync_fs(sb, wait);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +	if (!wait)
+> +		return sync_blockdev_nowait(sb->s_bdev);
+> +	return sync_blockdev(sb->s_bdev);
+> +}
 
-So is it only a problem with non-contiguous cpu_possible_mask?  Does it
-really happen?  How big holes do they have?  I wonder if we have other
-places to use cpu number as index and need to fix them all.
+I know it's a lot more work, but this would be so much cleaner if we'd
+push the sync_blockdev into ->sync_fs..
 
-Thanks,
-Namhyung
+> + */
+> +int sync_fs_and_bdev(struct super_block *sb, bool wait)
+> +{
+> +	WARN_ON(!rwsem_is_locked(&sb->s_umount));
+> +
+> +	if (sb_rdonly_any(sb))
+> +		return 0;
+> +
+> +	return __sync_fs_and_bdev(sb, wait);
+> +}
+> +EXPORT_SYMBOL_GPL(sync_fs_and_bdev);
 
-> 
-> Cache the possible-CPU map from /sys/devices/system/cpu/possible (falling
-> back to 0..(cpu__max_cpu() - 1) if unreadable or empty) and an O(1)
-> logical-CPU-to-slot table at load time in bperf_load_program(), free it
-> in bperf_cgrp__destroy(), and index PERCPU_ARRAY buffers by slot in
-> bperf_cgrp__read(). Also include <stdbool.h>, <stdio.h>, and <stdlib.h>
-> explicitly.
-> 
-> Fixes: 944138f048f7 ("perf stat: Enable BPF counter with --for-each-cgroup")
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
+And then we'd probably could avoid dealing with this helper.
+While we're at it, shouldn't this also get a write count to the
+sb vs just doing the racy readonly check if we'd want to get it
+100% right?
+
