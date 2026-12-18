@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585167;
-	b=pb851XBDqq2WxoHTlMbwH5diy9zjuyQmRq8uAT6xeHqCsZLojgM+7AXYHKP1ZU+VaSWr
-	 6rBJbI/Nrq+dOu23HqZCcWZNLId9ODAOdfkgURPBH5ABLX9i6qMmtPjUb9mN70MWCwtwq
-	 N5l4wNK5VXLyToLLkNlMlHIqnoKtX0wdmn6d9dflFUrtmx7nOM7fQhdnh0Eq2pp02uWpK
-	 nItjLNtG6meO5xufOg6MYzGwjk8f0CI6qLPpN6nUh16eRQ1oor33ECCZ2EBUz7ItEFU/A
-	 nwzsC2YYPAlOpKE7WLivlvbXGVtISzGskfgG0Yy9h672NSf1OoGtlg3CZwRW4rs9k9w==
+	t=1797585179;
+	b=VqWE8o77TJU00w/uT95kVivYhgS8+4nlnRRKQphW3ozBeuMK/izq+4SoHhQvZz1YA59L
+	 br/kAH77UAsMJanfVxgN1uVTTTdEUbP637qe2LrHupxq7MbJMaBEZRhSiBDa3J+XJQ6zx
+	 Sc6hBFN+pOsElz13YQwxFK2ESFX29KI0VKvhWsgvPmCMZUM7sus+2KOMmFP37RgHmw4ws
+	 K+8dNov5choGW9grkco/KjF9TWYVoA3GYt6jjPmogA++0lwz0u2EIr85sqjESsS4Li7ek
+	 9x16uMi9CYbnIj9Nf99JB3iiy4bickt/ge58aFtYV33qI2GPtqesW+GzOA5Dfhsz9zg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585167;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
-	b=OeLovY/1ENH5duw8iNG8FEnAkmSeDgtvGR97qaP0Zw6Q9tyC1yZBkc/hR7H+fKjFLY0N
-	 GgPsf4A0nOCqk3RC0KwhZe7yMvKLXUKylDxY+9M7RE4SN9+Ya2ZGkePA1Qk/zlpSsbTQO
-	 sSQMxivmxgLFW59xdYW3LqVdnIXGqKuk0JQT4zwzF0UnH3npmrNNfgqYbRm0ALfL9rjay
-	 I2KScF1YuCFZ5O9fBPvFJC+tZRFI3kuvFfFxdOA6th4KaU4W+c8nbn2OVa6aMKz7ENNWP
-	 3vcpr1q1Qi+h7e/VOubDx+7tmND8yXKTjDoKeOLucbU0lKy/z7o7sOLs/+WJZ8iBphQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585179;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=urR7El4HwKjuwLgvHNJPdfmYshOUH+oQ6b9puKlNj04=;
+	b=L7PHHGAyxlgXhrufFyBed+Aj6TsJ4QDDyR++3lyvB0ShIUhVQdkLvhvcHSVNcsATqEun
+	 sjzxXtBZ3zwh6n7lSofJKQvjyaAuwEZ5okN1SH9dKJXwuOq5U7vOmbVLX7ho3XYwBallh
+	 7rXokTay0tk2JTYZ9kndGx0UAsouVCr1qODciEwyBd8MGGxOY6KU5xeoqV8PJeo+hX6nN
+	 RtR7pktMNurrVaz5C7lHAygg5V2A3rcVqau8fcn1daQVt3ZqvkRQa2XaiB78upJmBxTw0
+	 rXt8E5hZNplupoAcjFnQEVxMkC/dJFSl55PO2WMO5SM9G7sLPH7gYiKLHwkCz7wqjJg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Ti/hpu0j";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.16
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011016.outbound.protection.outlook.com [40.107.208.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I1yO/Xt4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334AD606A32E;
-	Fri, 18 Dec 2026 09:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334AD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881C0606A684;
+	Fri, 18 Dec 2026 09:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ti/hpu0j
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Uu1lrKqeUNSnXSSrP+oZpZq5b7rbLEd/St3QzifI14VmJn6p59Ygr9llYCyXxGsUBKABlUG4ariBsOXfF1Sof5SQjMXUVJindPiOzLoW3LkXbc+OxZnAuC0laKIt7DaE8TRT31sEqNNPzEFJ/BNueVyas8LmpHGQSr8bQ8A6l0oBuWEUUJskCVmZAWw6APLgc7WdmKw8gbMXoD7HZx3qI9cDmV60RFsrwK/YkrKrcBIvY81ovPOPH6KzHLfJ85JvOX11Cb7m/YbfZgBioGtdNNRKTGf8W4AE4sURFkZjP4aCgP/Ose534hqHldL2paLBhsyiDMRc4hFrYWpxZv4TRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
- b=hwJLqSZ94QTow7WDULPy0TRiFqzZTNHMRw4IHPN+i0WaJOSPr0Zh2bdoSx7SgOO8xBJb2T3ECswbJQRtOhDee+qYT1XG8GwS2dNMqmFSbpE4J6JOwTW8KuadZJzVpYi3OdkGIQnrI7XP9v9aYpsUTbBeZNzPN01/no7wGipvmjDJXAnucEGabm1l/zsVBz87RtBhqOaiG8/fksQoKnrRGHbYOb/6zrwcxvaSyI4Eu9rom/PM1hGRIhlihB3cwIC2DnKUj8qZ58xsaYJJ9RIOxdKpFGff9WmU/9umt1SleY+YkvOHxnJhqtJFyuvuZnHNiZMSIb35OSlPxEuc9dUU0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8nhZHguILdJWF7C+91YeP5JM+dYyz4WtaOHfKUMjuKY=;
- b=Ti/hpu0jCnus+xx8bNdOay9kD0dwRWcR99ootMRPXG+8+Be9HSz4cjWTFhoulO/ABPhLDazoQs/MrXgm7YKog57o/WM24J8/xFWJXr996nhYlWkhJoedwG+hRjXlbhYNIFvE8PnIH3sy9BwtbVsxn/KJCxzVTsZqWqnRFKfCskM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by SA3PR12MB368938.namprd12.prod.outlook.com (2603:10b6:806:531::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 09:12:45 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 09:12:44 +0000
-Message-ID: <16873da1-b83d-41a1-b7da-5d1602142b88@amd.com>
-Date: Fri, 18 Dec 2026 14:41:09 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] ASoC: amd: add RT721 SoundWire support
-To: sravisar@amd.com, broonie@kernel.org
-Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, yung-chuan.liao@linux.intel.com,
- Basavaraj.Hiregoudar@amd.com, Sunil-kumar.Dommati@amd.com,
- venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
- Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- sound-open-firmware@alsa-project.org
-References: <20261218083903.776845-1-sravisar@amd.com>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <20261218083903.776845-1-sravisar@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0294.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:221::18) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1yO/Xt4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797585179;
+	b=OIkNMrqq9fq1/5SABOyOwj+tdctdUz+w2f0xdXwRfk73FYZL/cJdT+/j4Rhqa8EI2Axq
+	 v7ltk71cKG7AX6hZGAlk7scZTOHVbRnyidPZEFqR+zc7EwjiHdAQjjwPSDqEhafN23CRn
+	 33bVAnfH5SK1KJvHAsHGIDk0Y+LGXtmeMVJPW+xCZKt6woCXoM9VObMjBFk/kMxYB6Jbm
+	 0kfx/hv8oREo9d8jwzUO56MhIZCGMvrPr9vPrzeVb7uyoA9skoEF7DwregrynBFpXJWyH
+	 Kkx5oKUSKQ8hjpxtl76Olbq4wYmMJO+OXn0uNHH1qxCAfD1hiWLYKfa8O9f4pqqhMrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797585179;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=urR7El4HwKjuwLgvHNJPdfmYshOUH+oQ6b9puKlNj04=;
+	b=xnCXk5fCzfRtTsv2ILyQIXPGo0fNobPyShNNFq/U4GkcSKcCDvgCLXAC6ZMlFdK1WZ6N
+	 QNn2LxkgewzsphFWHqFGgUopjNJZzlJFcNpk/SBvmRtas2dgFqNpZVd9puEHvdxFjrHmR
+	 pSsJD+9W5XBquDsE+BCDsj/lD0atmVv4DDni+13lrt3X75nEwaHkO/HmBqAjSBiCfCTPs
+	 g6CdiRFGf3oDutyfI8jTj3ix8dImpndMT6LbXc8qXHJI0/aVynce+upSGQjZgPDEFHUxi
+	 159hF5/M640hxbu2N+gS7Crp3TVQPvhRlzhiZgc405zbIWh8zyBml5N+qEUuZAbdmRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 691F71F000D9;
+	Fri, 18 Dec 2026 09:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585179;
+	bh=urR7El4HwKjuwLgvHNJPdfmYshOUH+oQ6b9puKlNj04=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=I1yO/Xt4s4OVa027Hlg33XyYepxqF56uZSG9494HJ7E53DhiKxBybEQM0pg+xdHnv
+	 47chzMrJkcsLGGmWU4/WoMa3LY6lu4LiD+/HmIrpFTZnfxtkpVPKm038QSDy2EdkKj
+	 XYNdzyEBwCsD0uMPMVEkWJ13Oo4mLRrTpucdqF/Lzz0S19fByHqvgjQ5IDrldr5bus
+	 TZ7p+lEwUbnEhtUHn593yKXIvbkxanO+HPBotmEndGR6vW+4bgc1UR4DFbjgy+nGuj
+	 86SpERLgarFI0q+5+5Xz89SqKm1M025G88KCnvIX4NE5mKLmulnFLbyFdSJSGBlhW0
+	 f8kZ4WoLxEA1A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0DDA528B5;
+	Fri, 18 Dec 2026 09:12:57 +0000 (UTC)
+From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
+Subject: [PATCH v3 0/4] opp: Add multi-clock support for cpufreq-dt
+Date: Fri, 18 Dec 2026 17:12:21 +0800
+Message-Id: <20261218-opp_core-v3-0-5ec89ca51b4a@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,94 +83,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SA3PR12MB368938:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8997203f-b9d9-4c68-61a3-08df5ce71389
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|56012099006|11063799006|18002099003|22082099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	hOOgblPm8AVaaRaveMYQiD6xwrRmRyYLPL1WfFXZP8+FS5bPB7vMehjyZoGUq4YK7IN6F+7DWmrFAaj0xg/7DdecUAUOjQSJCslOYH/6MQdyN1slhCio0GwdpUlXYj95Vv0yH00MYleNU/VNNnr1dXNrcUvkMMGu/lBkan5Erk95xZ27sII1R63tVOOYiadNuOm12ibZDg+tfUydWZ2HcZDgRgRHQz/czYIxD+yZWi+NKibwrlD5Hj02RjYJ/b1Zpohj2OzgrjSM6Ya4t9nhARNZlymPMOHVUMmWPkAjBLzwui5hLQa5zDh2ktdPZh9VM63ZGkhyRaYRucaY8MAbEe3Qq2LI5zvC5CuwMdkPSNbaetS9+3Z9R8C/7VqPVGvvAgyPxL1Q339wxjGYE5bRg7/JyxGynQbdJ44w+QTZoXt6mKM4cBCvDVqSNu+LXT7IXIQBgpGeUf5ppX+fU9JyM1RwGK6w6oUy93qOpmNVw3m6wXDD+Ney9BBGuCvBSxNnJLH+BWuQ25Ze/5XMwcILhtbYoqdE92vgcnGjbc9xDu3ckmMlateY8wS2E7+bJUoZhWSHn1at577R7nnzYZwrXLMOqAmhlZYCLoX/H1tnr7j8ubhZw0JaUJtZVQZSQ7Ajw4qW+txv0RxdNjiGQIY81TSJKFokRysiyKXFx+okJ70=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(56012099006)(11063799006)(18002099003)(22082099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OVF2ejdrVlkxdDIrRmJ5VUcxR0V2L3JLbWt6V2Q3OHdSYXNwZjFKRjFJMjla?=
- =?utf-8?B?OEZYN2lGVkpWNlNOZzZzWCtFV3IwcmdJai9ab2xrZW9GRFJKTjNncFkvYjNs?=
- =?utf-8?B?dS9ObTZvRFdvRHZGM1JKUk5YZi9BY3BqcGdRNXZFbnU4ZDdsT1lIS3JTaHM5?=
- =?utf-8?B?ZEc3MnVwUzU4MTBSdWNoaC9tYm5yT3pKb3BaV1E3dnRKVnJQSjNEZGFpd3Fy?=
- =?utf-8?B?V3hOeXFKR09kZndWRUJnUVpqRUFFN2xZRDkxRU9Lak91YWtJRkFPcTZ2MEdM?=
- =?utf-8?B?YllqMCtKWHFhaytqT3ZMbWIxOUwrZE5va1JIRUJuLzd0bkhMVVZiMGxQak1a?=
- =?utf-8?B?OHQwa1E0NkZNTEN0YU0yZ09WU3ZySEtTVWpzcGhNcEVBT1B6bExuN3hQQ2lu?=
- =?utf-8?B?UFFTQ3F4eHE2ZFpTd1UvQlc1TGhwakE4ajF0NTFlZGN0VlNkbXdvUmJUT3VF?=
- =?utf-8?B?TW15b1ZBa09HUlJNWDgwNWZLV2VwdTRZZTE0eDJnbjZtcGkxWWZFVVpiMGw2?=
- =?utf-8?B?VTBBU1BxbHBEa28zcVNyUWNRSFM0dUJHSlFIbVFpR0Fid3ZvdDJ1UWdwN0R0?=
- =?utf-8?B?anJoQU1SZjdaUFBTTnFLTWFqMnRkS1AyWkxOVU9iWS9xbWZkd29SZ0hQU1Zs?=
- =?utf-8?B?aW9DRGVLMERVSTYxQUNyY1NNdFVINjhiQjV3RzFjQTFpYVVmWTFSS3k0RXZG?=
- =?utf-8?B?MVVPbnF2aUFzSE9TdUZlTFJUZUczMURLVGh2NEJjeFFkOHVoZmRrOHdta2Er?=
- =?utf-8?B?YUlBQW5yaHZaVWI1VEFqdDhUWmNnYWdYSlFJSWFYMHBYSm84bGJtU0dkb3NU?=
- =?utf-8?B?dWVFZ0NhWjFOK2xPSXl4cmtUZzNLUEVnR1lvOTBUN0NUWWU1a1VmUjYzcUpB?=
- =?utf-8?B?TUtscE8rRnBwR0p0QncvM0d2RTRraVNMeVg3ZUtsc3N3bVBZY1dSbU1aUVor?=
- =?utf-8?B?MzViMmdCaEFQSXlyNnJqU3UrWHE3QTFZSzFtNzB6NmRrUDVZaXErdXlBMXpz?=
- =?utf-8?B?YS9YRmEzKzlvcVJvYTRNdG4wYjRWOG5IMmhqYkVrS0REWnExejZYdnozUnZ5?=
- =?utf-8?B?d0ZUOGVYQjN5M015eVNRZEhFMGxMeEdrNitGRW5IZDJCUnBmWDlMMXVPY1c4?=
- =?utf-8?B?b2FCQ0RpcWhvWkJ5VXpBVGwraXA2emFLbTRDa1RHeE81OXc2elM0dHhoMUpH?=
- =?utf-8?B?WmRtejdwQ09OTHYyVmdaNlJuWFhIbW54ZklBWjBhSDNoY01meTJ0NFFWZWJm?=
- =?utf-8?B?bldNaEpQTDBQbTVpSVk5cjRvWm5xcm5UT3JPaDRxNXR1b0NSR0xNdlV4RVRE?=
- =?utf-8?B?ZHd6SlAvblluN3QyckNoWXpTZVd5RHdGalF0S0V5aEJUSFRKSiswRW9NMWRX?=
- =?utf-8?B?ci84dFExbjNyMTUwNEhVRUxHaVJSY3JGZndyYXc2RUNPSlljajNIUCtEalN2?=
- =?utf-8?B?TXpSc3lDenI3VTFEVjk1UjdCZDdDcWd3Q1JnYTJJRnZRb1pLcTVNc0Z6cHFI?=
- =?utf-8?B?dDBNVE9scFI0aU54QTl0c0Rjc040L09sY2k4NDlwZmpyMTAvTkFRUTZ6VXhK?=
- =?utf-8?B?Z0V3K04ySytYbUpoTW5RLyt1Z1JBQ09vVkxhMEhXekF2blkwR29LL3ZER2c2?=
- =?utf-8?B?MEZPeHBnbCtnREpuaExMeWtPYzZIOGpUUkVvZHhPRi9udU5tZnQxOUs0UkJZ?=
- =?utf-8?B?QmZpQUM0L2djTWc1c0FSNmdhckw3QTZiZ0UxQmk4VEVVemUzd04rZzNYaXZs?=
- =?utf-8?B?S2twaXV3WVRSaUxFRTVva3dEMUdLRjU5bG5LaGV0cDJTWG11M2JacWYveDlP?=
- =?utf-8?B?T1NGbFpLK1ZmNGZ5Q2JzcU4yTGpqUDN6VVdud1BobUxlNkxqYmM4MmxCNWVa?=
- =?utf-8?B?eGdjMjdOV0VXejV2QUlEMU11T2g5RmFmYkVORHoxeXIxU0tubTNhbU5BTU5t?=
- =?utf-8?B?b2Q0VUp2aFViUlorVWJ4d1k5VzAwdjJsb1JIZ2JtMDFUZHFzdTlpR0ZPdFpx?=
- =?utf-8?B?R1FEU2krVHkxZDl3MnJKRUN5emVDaVFuVzhqN0dEbEtIa3Irb1QrbmxxaVNR?=
- =?utf-8?B?Z1Y4RitxMExUSHJOa2VJdy9jbGVsSGJXYnd2aEZ6cy9zWDJIVU05M3Y1bmZP?=
- =?utf-8?B?dWNYSGNzaWRPZEFGLyswWlJxYW1zRWVTQ1VteWRRMC8waXQrTjlWZ2ZxZW9C?=
- =?utf-8?B?RDRubEhSN3lTNjcwV0RSSjd0N3lkT096UFQ5RFJ1a1prLzZzU2JCWGV6MWVQ?=
- =?utf-8?B?bDdIQ3ljSlFxMEZKbkhOY0xpeGppRFhzN01lbnBmUHlCdFc1YzAxeXFybVNK?=
- =?utf-8?B?MTNxbHZMVklWY2hsOEoyclhzWUMvYWtuN3VnL3FaMEd0SCsxb2NuQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8997203f-b9d9-4c68-61a3-08df5ce71389
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 09:12:44.8108
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1BAfxNAQuFe14+94E5jE2LpdkRKO3z85guaHcuylmmh7X1FzYp5HJQvOZAHfS/xydGVniMolQknybVI6qj1jPA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB368938
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPX4JGsC/1WNwQ6CMBBEf4X0bM1uqYie/A9jDJQtbCKUtKbRE
+ P7dggfx+CYzbyYRyDMFcc4m4SlyYDckyHeZMF01tCS5SSwUqAIxB+nG8W6cJ4mQWB/rky4akeq
+ jJ8uvVXW9Je44PJ1/r+aIS/qVKMCfJKJEaXRuSgsI9cFeqv7hWjZ743qxaKLaTHHzH5UESQSl1
+ aWqjNL/03mePzkh+NrdAAAA
+To: Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, 
+ Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Viresh Kumar <viresh.kumar@linaro.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Chuan Liu <chuan.liu@amlogic.com>
+X-Mailer: b4 0.14.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585176; l=3672;
+ i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
+ bh=kfSKFayeXRZfRTbAyMldSgk9IGgIfce+P/Oq09rTZKk=;
+ b=i1Nha/jZmp8UftymrD+GtvmERzUl8+U117NQx/dpQH+Bj0eqfAjvHiIt3eB1LUR3eKqYo67fc
+ JghwLU9OmrfBVIn1LnmrtSoYr+Z/xO+S6sHkyMFdiI7o5vm22RXIMdo
+X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
+ pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
+X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
+ auth_id=203
+X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
+Reply-To: chuan.liu@amlogic.com
 
+This series aims to extend cpufreq-dt to support multi-clock OPP
+tables.
 
+The OPP core already provides support for configuring multiple
+clocks through the config_clks callback. However, cpufreq-dt
+currently relies on single-clock OPP interfaces in several places.
 
-On 12/18/26 14:08, sravisar@amd.com wrote:
-> From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
->
-> This series adds RT721 SDCA codec support for AMD ACP SoundWire
-> machine drivers.
->
-> Patch 1 adds an ACP6.3 machine entry for platforms with a single RT721
-> codec on SoundWire link 0.
-> Patch 2 selects the RT721 codec driver for the SOF SoundWire machine.
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-> Changes since v1:
-> - Patch 1: select the RT721 codec driver for the legacy SoundWire
->    machine driver so it is built.
-> - Add patch 2 to select the RT721 codec driver for the SOF SoundWire
->    machine driver.
->
-> Siva Subramanian Ravi Saravanan (2):
->    ASoC: amd: acp63: add RT721 SoundWire machine
->    ASoC: amd: acp: select RT721 SDCA codec for SOF SoundWire machine
->
->   sound/soc/amd/acp/Kconfig                |  2 ++
->   sound/soc/amd/acp/amd-acp63-acpi-match.c | 44 ++++++++++++++++++++++++
->   2 files changed, 46 insertions(+)
->
+To support both single-clock and multi-clock OPP tables, the series
+first adds dev_pm_opp_get_clk_count() so cpufreq-dt can identify
+the number of clocks configured in an OPP table.
+
+Based on this information, cpufreq-dt keeps the existing
+dev_pm_opp_set_rate() path for single-clock tables, while using
+dev_pm_opp_set_opp() for multi-clock tables. The latter allows
+the OPP core to configure all clocks associated with the selected
+OPP through the config_clks callback.
+
+Additionally, the CPUFreq frequency table initialization and
+Energy Model lookup paths are updated to use
+dev_pm_opp_find_freq_ceil_indexed() with clock index 0. This
+allows these paths to work with multi-clock OPP tables while
+keeping the existing semantics of the non-indexed lookup APIs
+unchanged.
+
+Finally, the initial current OPP detection is updated to use the
+first clock for multi-clock tables. This ensures that the OPP
+core correctly identifies the initial operating point and
+maintains the proper voltage and clock transition order.
+
+The single-clock and multi-clock tests pass based on cpufreq-dt:
+  - Amlogic C3 (1 cluster, 1 clock)
+  - Amlogic A9 (2 clusters, 2 clocks)
+
+The corresponding test patches are available here [1].
+
+[1] https://github.com/chuan-aml/linux/commit/61a0f014f33ca73ec77737c13891f5f451b870ba
+
+Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+---
+Changes in v3:
+- Use dev_pm_opp_find_freq_ceil_indexed() in CPUFreq and Energy
+  Model lookup paths instead of changing the behavior of
+  dev_pm_opp_find_freq_ceil() (Viresh)
+- Preserve the existing single-clock handling and non-indexed
+  OPP lookup semantics (Viresh)
+- Reorder the patches to extend cpufreq-dt multi-clock support
+  before updating the OPP lookup paths (Zhongqiu)
+- Move multi-clock current OPP detection into a separate patch (Zhongqiu)
+- Clarify that the first clock (index 0) is used as the primary
+  clock for frequency-based OPP lookup (Zhongqiu)
+- Link to v2: https://lore.kernel.org/r/20261210-opp_core-v2-0-ee08f482ac24@amlogic.com
+
+Changes in v2:
+- Keep opp_table->clk unset for multi-clock OPP tables.
+- Use the primary clock (index 0) for OPP lookup and current OPP
+  detection.
+- Replace single-clock assertions with assert_clk_index() where needed.
+- Add dev_pm_opp_get_clk_count() to distinguish single-clock and
+  multi-clock OPP tables.
+- Extend cpufreq-dt to use dev_pm_opp_set_opp() for multi-clock OPPs.
+- Preserve the existing single-clock OPP handling.
+- Add testing on Amlogic C3 (single-clock) and A9 (multi-clock)
+  platforms.
+- Link to v1: https://lore.kernel.org/r/20261201-opp_core-v1-1-c43c8f010b5f@amlogic.com
+
+---
+Chuan Liu (4):
+      opp: Add dev_pm_opp_get_clk_count() to get the OPP clock count
+      cpufreq: dt: Support multi-clock OPP tables
+      opp: Use indexed lookup for multi-clock OPP consumers
+      opp: Detect current OPP for multi-clock tables
+
+ drivers/cpufreq/cpufreq-dt.c | 27 +++++++++++++++++++++++++--
+ drivers/opp/core.c           | 32 +++++++++++++++++++++++++++++++-
+ drivers/opp/cpu.c            |  2 +-
+ drivers/opp/of.c             |  6 +++---
+ include/linux/pm_opp.h       |  6 ++++++
+ 5 files changed, 66 insertions(+), 7 deletions(-)
+---
+base-commit: e237d3ab5ea30ff98c8ca66457863454ec60e4a8
+change-id: 20261130-opp_core-1011347b946d
+
+Best regards,
+-- 
+Chuan Liu <chuan.liu@amlogic.com>
+
 
