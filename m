@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614213;
-	b=km8uRFjBO2ih4s+hEKVgozJwH7bhSYkInhxargj1mblNjQxp1koKIqiW8/t6IiMgUW4e
-	 H3ZwFDN+KNiyQhGE/wKpqtG86Zs7RPpFNv8Xhq/fsi6DShBfR5p3lXlSGAkm8l+U96f+P
-	 VTp4ytDC0YJeNaVoAzbafCzByXaTw8WbOjTFH4FVbcvEyYIA+EuqyjYAMpcN2VAcQzuLr
-	 3BPBesKRMAp3k1iUjeZXXtQ91KETeUxFJuIQZg0kI30jaeRlIfSaLCn0CK4IOX13oE4Un
-	 JzlAfMPHgR/DKBSgFf+F+xdCQkDRksVtHJpBO6q294yODR68a8qT0gbvGwMacTHf5GA==
+	t=1797614212;
+	b=m7CwaCaA8jwbFboUkFdtasPF0vWAE3mjLlVgA4fwl32UBOBgw8ApWYeU3NC8qECKk1Az
+	 3oUkN2g/adv9RBY8TLIw2/8t1d9441YWP5oK4fwy5PI+oYgN2MZzo3NDzjG7AEN6YZDDc
+	 qawHvr6kvRjG8rypo1p7mZdtY+5NhgWJy4Usqs/3DOUYt1FKxDJz3qnesD/7SIscJHh/E
+	 LhNq3/k7+iVWfvRWb63Dwvdm9jIMqR72rpF7FQH6HRb/Q5ZeeJ3n0rCEPcAEelOFeqbTN
+	 nEWo2XIIZPHOZwRlbH2c+/F+pf0a5i2Qu4fGaxEJEgaMiuK2AliLMe5ou9x0Wo9SPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614212;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TVWdtREJD7Og8i6Sv8bWqFarPS8lGw/1TEJ7AuZ610o=;
-	b=0pQjnwqis6Wc2dF2zz9jJgw6+6tJ7kFJ+j3zirNVyLVqsOiqTHtVabwrEzf7okyVov4/
-	 ZEf1wWW5gLeTVr7YsXIDtFSYUgKBe+PVeC3y6zz3nIdLqprYSdMK4wVP6mfl9U0YeSuZZ
-	 EOODd3jCN0FPamcG+n6muWKuLzT8TIRe6v15hxGfExpMAKOSzA7mbx2Ot8USCfCiaqD5T
-	 Jxj/wHwBk5F5Tpqkaz17yj7swdG+Keqyv7B2X8dkT60knP9C7GQruX9jCU/4cfxDoapGj
-	 KVPnZBsyg8bcIfQ6JWk6Gchg9+E//UlUALt3gKl7WAHfJcwiinxcCmSdOULJxKxUPlw==
+	bh=/leyBYDE84M5lbW/PAmBR1UcSFXAFXGZSEM8BPh5MbQ=;
+	b=39TDjkl/N0w25Bq8ywt4XUPcVZKrsd80xMERIHy0oKoFubqKCJOvC1jMK0Xm1ZrBkKCt
+	 i4svmTHciqZIfjNyDb65h7a3SDEJXlyQSEMllmF/plloUIblX724A71hg+V4TAGscAOby
+	 uIUTlaP5vL/srRz54Tey181Zt9CwLBwwErNMfLsfZ7wZ/cHCYihB9Pt2JVCBx4SuvclFq
+	 Ly8o1F6NiMYC/R3sChtYvjtrm5Vsbu/aYQiUBbr8Le7AmWx6TfkRgXNO/jQP8F1TS8Wj8
+	 FYs1LiMwwFTxUPYN18imIygeUvrWmrJSdfy7tLMZby/ms/CsCws+XwPM4A81JxXNDTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wtNB4VyY;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qAUULbti;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9993606A682;
-	Fri, 18 Dec 2026 17:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9993606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 922E360A2621
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 922E360A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=wtNB4VyY
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qAUULbti
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614211;
-	bh=TVWdtREJD7Og8i6Sv8bWqFarPS8lGw/1TEJ7AuZ610o=;
+	s=smtpout1; t=1797614210;
+	bh=/leyBYDE84M5lbW/PAmBR1UcSFXAFXGZSEM8BPh5MbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=wtNB4VyYu7kOGSh5dL9LCgJk0T/UWEu/edVJR/qbGPDAoM2Yp8sJSzYTWpMrQ4TKx
-	 ub4XEJT5E6fjoK1MfXI40m7dShHztOkrq/jPXp3wC7JDyJ0M9RMSo48Le4QV0dxpQr
-	 VlWXX1nuuGvdiiZWHAfMkDnhJ26vmsSCf3yb40CCtzzp50KBQ74HTpeOVE3hFIysUH
-	 AhkqB1MtK9ZBHYmV+E53MlT8kKQI75WlmUGDZtyo7P7WORvsxE7MqJZd1az2qNFDJP
-	 lzAW+uSjIYkjNzzM4uSTLdHWSHuzFr8fsZn4PP5NX+4i8dUW1AQVve4RDSCp/H9Msc
-	 5Se/kIcxCE8IA==
+	b=qAUULbtieQxmacxm0wUPeHfZIofvjATvznq0K2VRCxMdoJGirVzQ1ZQ3Jf/imXPBc
+	 CYTg/zKYwmeAsBNZsXzbujGePyMN0ONImt1CKs80mdmQzBVJEtAbZjz9lrDeXNmWph
+	 684bpQeBsPiqyEa/VY3zFMp9BKUJq/eVkwNhCaxmdDTNVjkh9oDFhIUGpXxzF67jrH
+	 icQY7Yzh95Dv/CeV7OzHuMUGxldRkg7DdfmcAhK+RQkpRvOv3s1K8xNpmGwaI+S1JD
+	 d0gr43MYXhGMYtv32NgnUcmNyIfMQYDTztfmrvTb4eFjCFUpi33DnHRNZCeu0/F8lO
+	 RuDxFQ992lF5g==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ8353G8zjHW;
-	Fri, 18 Dec 2026 12:16:51 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ821bYYzh66;
+	Fri, 18 Dec 2026 12:16:50 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v17 51/51] selftests/sched: Test a cpuset mask that takes out a boosted departed task
-Date: Fri, 18 Dec 2026 12:16:43 -0500
-Message-ID: <ed3f8ac090a5d7d3489b3c35ee76bb725dd7579a.1797611987.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v17 38/51] sched/deadline: Add a flag to check the runtime at the next enqueue
+Date: Fri, 18 Dec 2026 12:16:30 -0500
+Message-ID: <f77bbf49c8450cb9ee5f2bfa042ee9facb169d0a.1797611987.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -70,167 +68,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE keeps its bandwidth counted until its
-0-lag time. A deadline waiter on a lock it holds can boost it back into
-the deadline class during that time. Its root domain still counts it,
-but its policy is not SCHED_DEADLINE. A cpuset check of a mask change
-that looks at the policy skips this task.
+The later patch "sched/deadline: Keep the debt of a task across a
+change of parameters" applies new parameters to the period in progress
+at sched_setattr(). It leaves three kinds of task as they are:
+- A task with no period in progress: it is new to the class, or it
+  left the class and its old parameters were cleared.
+- A boosted task, which runs on the reservation of its donor.
+- A task that comes back to the class with the same parameters, before
+  its 0-lag time. It still has its old runtime and deadline.
 
-The new case pi_departed_mask_refused gives the cpuset of such a task a
-CPU outside that root domain only. The write must fail with EBUSY, as
-in mask_out_refused for a deadline task.
+The runtime left and the deadline of these tasks were set before the
+change. They need the check that a wakeup does in update_dl_entity().
+A wakeup does that check, and so does an enqueue that brings the task
+into the class. A requeue inside the class does not, such as the one
+of sched_setattr() or of a deboost.
+
+So add the flag dl_new_params. The next enqueue of a task that is not
+boosted checks its runtime left and clears the flag. For a queued
+task, this is the requeue of sched_setattr() itself. A throttled task
+keeps the flag, and its replenishment checks its runtime left. A
+boosted task keeps the flag until its first enqueue after the deboost.
+
+The flag comes in its own patch, so that the later patch is smaller to
+review. Nothing sets the flag yet: no functional change.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- .../sched/deadline/deadline_bw_test.c         | 121 +++++++++++++++++-
- 1 file changed, 120 insertions(+), 1 deletion(-)
+ include/linux/sched.h   |  6 ++++++
+ kernel/sched/deadline.c | 33 +++++++++++++++++++++++++++------
+ 2 files changed, 33 insertions(+), 6 deletions(-)
 
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index bf90c96a7340..8ea071e2cbaf 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -51,7 +51,7 @@
-  *
-  * The test needs root, deadline admission control and 3 housekeeping
-  * CPUs. Some cases need 4, one needs 5. Most also need the cgroup v2
-- * cpuset controller. Some need debugfs or CPU hotplug. Thirty-two need
-+ * cpuset controller. Some need debugfs or CPU hotplug. Thirty-six need
-  * isolcpus="domain" at boot. One needs nohz_full.
-  */
- #define _GNU_SOURCE
-@@ -11052,6 +11052,124 @@ static int hotplug_user_mask_refused(void)
- 	return ret;
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 8d42b125a5ba..1ca809cb40d6 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -711,6 +711,11 @@ struct sched_dl_entity {
+ 	 * @dl_bw_oncpu tells if the this_bw of a runqueue counts the task's
+ 	 * @dl_bw: add_rq_bw() and sub_rq_bw() set and clear it, under that
+ 	 * runqueue's lock. Not for servers, which keep @dl_bw_attached.
++	 *
++	 * @dl_new_params tells that the runtime left still needs the check
++	 * that a wakeup does, after sched_setattr(). The next enqueue does
++	 * that check, or the replenishment of a throttled task. It stays
++	 * set while the task is boosted.
+ 	 */
+ 	unsigned int			dl_throttled      : 1;
+ 	unsigned int			dl_yielded        : 1;
+@@ -724,6 +729,7 @@ struct sched_dl_entity {
+ 	unsigned int			dl_defer_idle     : 1;
+ 	unsigned int			dl_bw_attached    : 1;
+ 	unsigned int			dl_bw_oncpu       : 1;
++	unsigned int			dl_new_params     : 1;
+ 
+ 	/*
+ 	 * Bandwidth enforcement timer. Each -deadline task has its
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 2c1c1e308172..d8a9d76428b0 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2969,8 +2969,9 @@ static void __dequeue_dl_entity(struct sched_dl_entity *dl_se)
+ static void
+ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ {
+-	WARN_ON_ONCE(on_dl_rq(dl_se));
++	bool new_params = dl_se->dl_new_params;
+ 
++	WARN_ON_ONCE(on_dl_rq(dl_se));
+ 	update_stats_enqueue_dl(dl_rq_of_se(dl_se), dl_se, flags);
+ 
+ 	/*
+@@ -3008,6 +3009,15 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		return;
+ 	}
+ 
++	/*
++	 * Clear the flag: the code below checks the runtime left, as a
++	 * wakeup does. A throttled task keeps the flag until its
++	 * replenishment. A boosted task runs on its donor's reservation:
++	 * keep the flag for its first enqueue after the deboost.
++	 */
++	if (!is_dl_boosted(dl_se))
++		dl_se->dl_new_params = 0;
++
+ 	/*
+ 	 * If this is a wakeup or a new instance, the scheduling
+ 	 * parameters of the task might need updating. Otherwise,
+@@ -3018,12 +3028,22 @@ enqueue_dl_entity(struct sched_dl_entity *dl_se, int flags)
+ 		update_dl_entity(dl_se);
+ 	} else if (flags & ENQUEUE_REPLENISH) {
+ 		replenish_dl_entity(dl_se);
+-	} else if ((flags & ENQUEUE_CLASS) && !is_dl_boosted(dl_se)) {
+ 		/*
+-		 * Check the runtime left against the new parameters, as a
+-		 * wakeup does. The task enters the class runnable. It may come
+-		 * back before its deadline, with the runtime left from older
+-		 * parameters.
++		 * With new parameters, check the runtime left as a wakeup
++		 * does. The replenishment above starts the next period at
++		 * the start of the period that ended, plus the new
++		 * dl_period. After a change to a shorter period, that start
++		 * can be in the past. The task would then get a full runtime
++		 * with a deadline close to now.
++		 */
++		if (new_params && !is_dl_boosted(dl_se))
++			update_dl_entity(dl_se);
++	} else if (((flags & ENQUEUE_CLASS) || new_params) &&
++		   !is_dl_boosted(dl_se)) {
++		/*
++		 * Check the runtime left as a wakeup does. The task enters
++		 * the class while it is runnable, or it has dl_new_params
++		 * set. Its runtime left may come from older parameters.
+ 		 */
+ 		update_dl_entity(dl_se);
+ 	} else if ((flags & ENQUEUE_MOVE) &&
+@@ -5406,6 +5426,7 @@ static void __dl_clear_params(struct sched_dl_entity *dl_se)
+ 	dl_se->dl_defer_running		= 0;
+ 	dl_se->dl_defer_armed		= 0;
+ 	dl_se->dl_bw_oncpu		= 0;
++	dl_se->dl_new_params		= 0;
  }
  
-+/*
-+ * A boost can bring a task back into the deadline class before its 0-lag
-+ * time. Its root domain still counts it, but its policy is not
-+ * SCHED_DEADLINE. A cpuset must keep it in that root domain, as for a
-+ * deadline task. The CPUs are those of fallback_case(). B is a cpuset of
-+ * I1, I2 and H. C, in B, is a cpuset of I1. Neither is a partition. The
-+ * owner of shm_lock is a deadline task of 200ms every 2s, allowed on all
-+ * CPUs. The housekeeping root domain counts it. It takes the lock, runs
-+ * 180ms and sleeps, its 0-lag time about 1.6s ahead. The steps:
-+ * 1. Move the owner asleep into C. It has I1 only. The root domain of the
-+ *    isolated CPUs counts it now.
-+ * 2. Switch the owner to SCHED_OTHER. That root domain keeps its
-+ *    bandwidth until the 0-lag time.
-+ * 3. A deadline waiter of 5ms every 50ms blocks on shm_lock and boosts
-+ *    the owner. The owner is in the deadline class again.
-+ * 4. During the boost, give C the CPU H only.
-+ * The write must fail with EBUSY, as in mask_out_refused: it would leave
-+ * the owner no CPU in the root domain that counts it. total_bw must not
-+ * change. Once both tasks are gone, and past the 0-lag time of the owner,
-+ * it must be what it was at the start.
-+ */
-+static int pi_departed_mask_refused(void)
-+{
-+	long long def0, hk0, bw, wbw;
-+	pid_t owner = -1, waiter = -1;
-+	int err, ret = KSFT_SKIP;
-+	char buf[64];
-+
-+	if (fallback_cpus(0)) {
-+		ksft_print_msg("needs isolcpus=domain: 2 isolated, 2 housekeeping CPUs\n");
-+		return KSFT_SKIP;
-+	}
-+	if (shm_lock_init() || cs_setup())
-+		return KSFT_SKIP;
-+	snprintf(buf, sizeof(buf), "%d,%d,%d", fb_i1, fb_i2, fb_h);
-+	if (cs_make(cs_b, buf) || write_file(cs_b, "cgroup.subtree_control", "+cpuset"))
-+		goto out;
-+	snprintf(buf, sizeof(buf), "%d", fb_i1);
-+	if (cs_make(cs_c, buf) || fallback_totals(&def0, &hk0))
-+		goto out;
-+	ret = KSFT_FAIL;
-+	bw = bw_of(ZOMBIE_RUNTIME, ZOMBIE_PERIOD);
-+	wbw = bw_of(5 * NSEC_PER_MSEC, 50 * NSEC_PER_MSEC);
-+	mv_state[0] = 0;
-+	mv_state[2] = 0;
-+	owner = fork_child("the owner of the lock");
-+	if (!owner) {
-+		cpu_set_t set;
-+		int i;
-+
-+		CPU_ZERO(&set);
-+		for (i = 0; i < CPU_SETSIZE; i++)
-+			CPU_SET(i, &set);
-+		if (sched_setaffinity(0, sizeof(set), &set) ||
-+		    pthread_mutex_lock(shm_lock) ||
-+		    set_deadline(0, ZOMBIE_RUNTIME, ZOMBIE_PERIOD)) {
-+			mv_state[0] = -1;
-+			_exit(1);
-+		}
-+		/* 20ms left: the 0-lag time is 200ms before the deadline. */
-+		spin_ns(ZOMBIE_RUNTIME - 20 * NSEC_PER_MSEC);
-+		mv_state[0] = 1;
-+		for (;;)
-+			pause();
-+	}
-+	if (owner < 0 || child_up("the owner of the lock", 0) ||
-+	    wait_for(1000, proc_state_of(owner) == 'S') ||
-+	    totals_check("the owner", fb_i2, fb_h, def0, hk0 + bw))
-+		goto out;
-+	/* The owner is asleep, about 1.6s before its 0-lag time. */
-+	err = enter(cs_c, owner);
-+	if (err) {
-+		ksft_print_msg("a move into C refused: %s\n", strerror(-err));
-+		goto out;
-+	}
-+	if (totals_check("in C", fb_i2, fb_h, def0 + bw, hk0))
-+		goto out;
-+	if (set_other(owner)) {
-+		ksft_print_msg("the owner cannot leave the class\n");
-+		goto out;
-+	}
-+	waiter = lock_waiter();
-+	if (waiter < 0)
-+		goto out;
-+	if (wait_state(&mv_state[2], 1)) {
-+		ksft_print_msg("no waiter\n");
-+		goto out;
-+	}
-+	sleep_ns(50 * NSEC_PER_MSEC);	/* blocked, boosting the owner */
-+	if (prio_of(owner) != DL_TASK_PRIO) {
-+		ksft_print_msg("the waiter never boosted the owner\n");
-+		goto out;
-+	}
-+	if (totals_check("boosted", fb_i2, fb_h, def0 + bw, hk0 + wbw))
-+		goto out;
-+	snprintf(buf, sizeof(buf), "%d", fb_h);
-+	err = write_file(cs_c, "cpuset.cpus", buf);
-+	if (err != -EBUSY) {
-+		ksft_print_msg("C given CPU %d only: %s, not EBUSY\n", fb_h,
-+			       err ? strerror(-err) : "accepted");
-+		goto out;
-+	}
-+	if (prio_of(owner) != DL_TASK_PRIO) {
-+		ksft_print_msg("the boost ended before the write\n");
-+		goto out;
-+	}
-+	ret = totals_check("write refused", fb_i2, fb_h, def0 + bw, hk0 + wbw);
-+out:
-+	reap(waiter);
-+	reap(owner);
-+	if (owner > 0)
-+		sleep_ns(ZOMBIE_PERIOD);	/* past the owner's 0-lag time */
-+	if (ret == KSFT_PASS)
-+		ret = totals_check("past the 0-lag time", fb_i2, fb_h, def0, hk0);
-+	cs_cleanup();
-+	return ret;
-+}
-+
  /*
-  * cgroup v2 works out the CPUs of each cpuset from the top down, at an
-  * offline too. A cpuset left with no CPU takes all those of its parent.
-@@ -15637,6 +15755,7 @@ static const struct hp_case {
- 	{ "hotplug_fallback_moved", hotplug_fallback_moved },
- 	{ "hotplug_fallback_in_mask", hotplug_fallback_in_mask },
- 	{ "mask_out_refused", mask_out_refused, 1 },
-+	{ "pi_departed_mask_refused", pi_departed_mask_refused, 1 },
- 	{ "hotplug_last_refused", hotplug_last_refused },
- 	{ "hotplug_keeps_root_domain", hotplug_keeps_root_domain },
- 	{ "partition_takes_refused", partition_takes_refused, 1 },
 -- 
 2.47.3
 
