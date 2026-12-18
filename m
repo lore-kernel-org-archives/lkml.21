@@ -1,105 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633847;
-	b=aboxdnuowi9Fn1R9eaAyhH99L/50NXpRMZ8hWzlFUVBUyK1epM34BZOikgWB8GPgr9qG
-	 4j2kLCXMsTpNpTDS1EiyUU8ULGlCmvpQuKEn94BhuRDvDAIYxMS3ZtUA50SvgNc4Fiqzo
-	 dmc9VPGIp3oCsJ7YNX+x4cKWTqEuhfGdYaU4ix4P3N9DAnILBOLPuuYKTmAP5wrZdqThD
-	 hVuygZeQdEQafCzqAmDg3SDvY51j/0vTuyhjee6RKiE9xX/Tadl+ZEDDq3JUIMrpWzrgd
-	 eSXr8rypcePkzkXeXxP3k96TWnBWduw54q32Hw/ALoMDd8KZSctizUlEqYvEspcXZaA==
+	t=1797633856;
+	b=eLhxrnk9WXKyrRn8+B9MefHisaDvTeasAV0HAzj7jxfBpFGLhUvYkMLDuk32IwVMnFfN
+	 +Zc4/3AyMVDI6SyGdQRgmw/JgW7aTSWZt9zDA75HISR3gsiSiFowmvptJQfTuguqb1yl5
+	 0VqQUnq9ohj9vd2V0CYfsSpEAAQFJQ7J/48cjrithjroGHjErtAeHAj9Cksr64+vmnZc0
+	 hh87DKrWSxsblabbNzR49B92YSTD3bwcHRtdL4c+dif5BbLEJDaW6ICOJKMxshuPIMvHX
+	 thgsqccpP0pbVzZj9T67USirAsvudtWuL4eHCXVZAWSOBvXM83EW6TPq6pfz0xgWNcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SmL4krDcRUyHMVHtb6qCXBZyJyY+eX6C6BCw/44jH2o=;
-	b=FNJaX7QuerP849eJL25zs2Yxh7Ccoa4d3NLcFY5wkz8bo5yIXkwbolOiM4q7ZbDN2OuX
-	 mhBCND79GzHiFpWX3X2zdUWgiO/fUFvQ63Uv1TUu0wmiBfcONnhjsAus/HYCveaoP9gfA
-	 YAiy+ldkno4PovTSfpr2kUCeAtjUrbiwsGn41D/f9XYvraCZgkWJqURphLG20d+/nikt1
-	 2kJdtH7FR+XHNhJ83ptKhJAHu2sHoiNHWoawPnyRJPa/RXcHfNo8Xt9Vy+LjECLraB2ug
-	 GLkLzr6SYR5IxOQFEoYCmxEFCTZpbtbY62qvYVJiXyv3aeFoyyuDmXtrgq5/nMzLEjg==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+	b=VAg+JTo3oub3H/7QMb7nicy1wmTw8UTNZwFcisN2Hw/cXYP7PYTKKuV9qbmLnVxeCdU+
+	 txxpCdban/wONxmRMgzanXvnrCytHeQ8tQSQ0g0OqeREI8sg1cTmX9lmDJrk8jFr6Tan8
+	 tULy4cjfP8NDo3GY1bCk2XhX0S44T3HCCyLzOCegxt0x0siEPdTmVNHGjjvjdOkaze8tS
+	 6A7aGx2J1a/b05iWBC3MyXIf/0dC7MJS77CpPMNmM5jHA8hzO4jv4ERroYjeH89/4YNPh
+	 lplf+4d+FISHao58cKaL/amjHLR/MvNlVCV+gaHywJHFhO5az5LyfofKlfssyv0ryXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBrco8Cx;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D603606A338
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D603606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36113606A33E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36113606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBrco8Cx
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ec5c465e29so127626f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:44:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=uHw2eUen
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-681d7999c8aso48379d50.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:44:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633846; x=1798238646; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SmL4krDcRUyHMVHtb6qCXBZyJyY+eX6C6BCw/44jH2o=;
-        b=YBrco8CxERR2T9BUr3rlsdWdc1/uO4sZKAyQHUjPI88dmWgXGUeqERRLZa3G+n1Y0u
-         Z1k2mYysADEnnRbSjtvuZuX3tdvhQxlFOzZHpcFX51iEV63It1d5T9+qsD4oIPwvKBLg
-         MPZM4r7lyYcZ9+luknaWSbRjdi2IPqPzKca8YKaQMazBPfwejGYmVUc4XYx/t6enCrrZ
-         GyplT3lkas1/L+6UMPclQdfEyy2bY68qM4+l5MI8WvR0XgwiPiq9u/AjlEey969uHt+h
-         WYsBUqh+CuFtVoR0ZL3WEydNBlPPkmPHPqok2+/EgKtO2adJ05MVgJLZZ5+AA7Y2O3c8
-         GegA==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797633854; x=1798238654; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+        b=uHw2eUenVnLFjzz9BoR3819Ztwmig1nxG443TasFb0wqtxykHWrqDnW/rGrdBZx8Ax
+         UR/qfuNECSpOezb1oxVEiUzncqUWO9N9cA5nXTzi242DK16bC5auLWNghrMXo4lH8QeV
+         NYsv+YRqa4ajQQn5uLdU3UylU0zGp76xMhBB8d0sxPN8aKhj1s8Z5vR5dmPLnyJSxWju
+         P43PZQ9bw3LMGYpndlS3EwhiIqHWxGuVDJhfWz52OsNboL1TFjfI9ir7yrkrKo1KbjR3
+         NW2vck7ZayS6UYL07fZTb+NrV45ADQjpTLQBSUzfIgiIhWC3cBp/Ptp3oE5KhnAJEdv8
+         loPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633846; x=1798238646;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SmL4krDcRUyHMVHtb6qCXBZyJyY+eX6C6BCw/44jH2o=;
-        b=J56pRvPHoHvwOlaAkBM33eUCnRfS5Mgv8FftPj/msBOHu05xYCJ6IqEMjjQoeRht4X
-         sAlmwtMqNdyhtta+ArSafhGVrwX8/mYusJ8XE9lrGSrOd2cB/2j7K7FRAgOtj3hjYkPA
-         ++Vpk0BeAvfBe2dNpejBOHIf0XGbVsdTM87h8+9DZ5rn/LHJYJ00pTF6RKWjPiDs5PDZ
-         GbwiylN16+dK74TFbppoF21QKGux7z7oHzInXKVsy1g2hRz3TNzjpCxrNxUkXCrjvB6Q
-         sV0+t8xZa4tcPUJCfzYq6GoaUxt2jt2keH2jB9Pn5WSOGY7W2dA87hv9Ox9LNVzf1px2
-         xfHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDeY1MHdBfHoOD2Dw/bLCDmZSHnv4N9Uw1QyB3nIeEl27URxHikgxQkDvcgk/gDuVW+sCT/tAfNZbCBlk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz1G2ZTi5kiS0d+t2Pv1OPesN7Ef96twEO/9JedwUoebJbjrvC
-	qnGO4/0377U512ZEg8PH0+5xji1ZvqqtefLpKsdJ2oed7GzPhaZT8enC
-X-Gm-Gg: AZFdTZeIyoBgP2EzY7AeyONUOpH2k21AhUL+ttphGcZVMRF+5p6LMNWZkhwun/3COsR
-	bNREWKmURVAxQgpcTFK/QArTACL3WDWIiKa3LAlPzsH0UBahENmI3n9UxOw52Gr9sN6eA3mYjBQ
-	daP6yVmE3cAGVPEUkMcEFESaL9L6ef6hGZpNRKPBFJQawjUruechefeoMY5vTvbI4E6aiVTitJz
-	ZARz8MvUDMB+pMfG93elHL8IivpmyWaRlmlcQax6wWFwdKkv5bjtuWLXKMVdH6qpi2aGEwN9J0f
-	QlKkfBvk5+D9aaq3EMrBt9Fbgm4wExzoYrl+rGwp8zLjJA2tuNI4M74gKhh68VhnmEgbYfJTDnG
-	S2aPkLIBGoxXMthUdtGAVXGwqqyDrjR4gDjHWelm0Hfm2IDfFYsib4uyP/PWCDHD4hjQTpMSMBf
-	kagUcmu9KZelk/K04cg26DW3QXae0mvEnMsDVb4i14GxbAI9Z+PC+Lkornsriv5kSMMcGFtGj3Q
-	xJSqb7sQm07j/GDMGIXVdZEHRPDjg565I6BrCukn3meecSqsBvqQb17ayjzGrniAqQ98UrtIX3l
-	qv7QhmfsNxPRBshHh47ZanM4eAKRwu2hXq4Ps0xPhlmze+TRbFdAHb+rNHI+IaTRO3g9eQytEDC
-	QK59+j3/UPfDf/jNSTpF4ACg=
-X-Received: by 2002:a05:6000:40c7:b0:4e8:dadb:3c27 with SMTP id ffacd0b85a97d-4ec1e611150mr12594922f8f.5.1797633845657;
-        Fri, 18 Dec 2026 14:44:05 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb41f07ccdsm17400967f8f.3.2026.12.18.14.44.02
+        d=1e100.net; s=20260707; t=1797633854; x=1798238654;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vOGu3o3nLbouuFcw4LLJiExL+Y+w+lH7hxxAAv8e5Rk=;
+        b=hsTLnEjvQFrWwZR5ntbed4eGEzeZeS+kEu5od3ZQwKiDyy4zwY4xPCKll+MKz8fcrD
+         WYc/3KgKGaAbxWerA4sdCZGC61MlfGVL1lbl0CEZ4Xnlj+eQH95okOVwrIMnxRHsSL4d
+         +EwvQUeduwSfGKG+7H4hXWNy9wnKFrAxU+NitrSlhLZ5uyQcMSMbnMZylz/pZ2YLSTLu
+         l5zDeqQcrLKmf6M/sMrikS23vmMCaUtpFhO1coCBTQUrT2XKqywQU+yG4Lc2bu0YY/nO
+         Fzygo8uXWpC01Qc/Av8H8lUerh9jdjxhyXGwty/kNqni0xU20SuDmcDJcD/pqRbLa893
+         cJDw==
+X-Forwarded-Encrypted: i=1; AL+hErEFY41h3i3O4vLev9DEQoaFIBlnCwynz9pV+MlocrQ/7MiKZjmBVYmneflXbPObmO46w18KC8QDqHkI7Qc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFk1Xx2BlzSIoBMBcpLJKRLt0tmNHwbpxSUsgsi6JEpn8+5jXDT
+	X8ik/YecsEX2iZ6KBDQZ0HJdDds5f5BTKIieididO8p+FIU6XXoFJmgWbtY6BltLlYk=
+X-Gm-Gg: AZFdTZdVfkbykwtKlpmFY9/bDvgr3JNVy6tV3V9Jw0NoKtyFobTPThyTdGhiemyMi+L
+	zsOpUS1aXr9Kkik7R1y81VtyhbQNgj+XpW6raeOuzBAcciGRS29UZ+5GuKQihB23mwpN9rbcQVg
+	GqSmibzy4vYG+JTP+51TX3jiRhIKFF/7jHlO9FAY0IcN9KbU9ZvBn9DFR+wP9NDdTf4sOEmz20k
+	+sv8en/YlwFXBYQSBdWVEvr/9XHKkckV6EadagW82Qj5/ZqldTJ4b5HkhMw80zSVOCj14o0gk/p
+	MeKlDSFS5K3TEArILTH5UWqyyEDEwbtpnmxitE5ufU3B+u4uhBD2I04YfMt2mMqC1nqKylsKceC
+	WTHjn0hBjAwgTk9ZAnZD0WlCgb5ketoCUVEAdLxxRLRlV2KdPBphhz+pnKOqZovEjxZBpgsreNG
+	L+5OBuNotskHXgYAEkR16wHXc+qsNAvQCzsw4dIav9QiSnig8g4JbkOSRFedzVRZiwNbylQqnPq
+	X89sz2ZfDqyqLbiJ2IlPn8R+ztkitlCdaTLlASjdoJDTQa48R2zK/e5Pa+SVtECoEuX5AYV8NFs
+	gBumT9y+OAWhZMcquHd7Lvk0sp7Bd4BbVkzEME3PrfwewgUYiiD8QGHEIopmaTHpOUzJsjCBAiC
+	uRlg05eO9WSdfBKOWqkxZ9VeITjnufNlvyUUmTixxrw2gXj/s71g8y+u3WyMfj9IdnWAwg+k94Y
+	oLXcguXVr8VafR7ors4hij5OhFKfXGjwdWOBU=
+X-Received: by 2002:a05:690e:474f:b0:67b:eaef:6955 with SMTP id 956f58d0204a3-680bd5ff005mr1780939d50.136.1797633854324;
+        Fri, 18 Dec 2026 14:44:14 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:4b80:f3c:6853:59f? ([2600:1700:6476:1430:4b80:f3c:6853:59f])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095382792sm4749801d50.10.2026.12.18.14.44.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 14:44:04 -0800 (PST)
-Date: Sat, 19 Dec 2026 01:44:00 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, 
-	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
-	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
-	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-Message-ID: <ayVhnDvtQ9_dt1LH@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <ayKY7iNsNdyvJZuC@vingu-cube>
- <ayKdfqM1CY_RKCeT@scheduler.schedules>
- <ayPjyQ4cCiAp3t5e@scheduler.schedules>
- <20261218034436.1221943-2-soolaugust@gmail.com>
+        Fri, 18 Dec 2026 14:44:13 -0800 (PST)
+Message-ID: <c2da13fde2e8be6d06a0b8291fe8acc031d143b9.camel@dubeyko.com>
+Subject: Re: [PATCH 09/11] nilfs2: report the direct I/O alignment
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Chung-Wei Lan <zwwe1f@gmail.com>, Christian Brauner
+ <brauner@kernel.org>,  Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara
+ <jack@suse.cz>
+Cc: Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, David
+ Sterba <dsterba@suse.com>, Namjae Jeon <linkinjeon@kernel.org>, Sungjong
+ Seo	 <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA
+ Hirofumi	 <hirofumi@mail.parknet.co.jp>, John Paul Adrian Glaubitz	
+ <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>, Dave
+ Kleikamp	 <shaggy@kernel.org>, Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ linux-fsdevel@vger.kernel.org, 	exfat@lists.linux.dev,
+ linux-ext4@vger.kernel.org, 	jfs-discussion@lists.sourceforge.net,
+ linux-nilfs@vger.kernel.org, 	ntfs3@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Date: Fri, 18 Dec 2026 14:44:11 -0800
+In-Reply-To: <20261218101202.241119-10-zwwe1f@gmail.com>
+References: <20261218101202.241119-1-zwwe1f@gmail.com>
+	 <20261218101202.241119-10-zwwe1f@gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,67 +147,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218034436.1221943-2-soolaugust@gmail.com>
 
+On Fri, 2026-12-18 at 18:12 +0800, Chung-Wei Lan wrote:
+> nilfs2 does direct reads with iomap to the block device it is mounted
+> on, and turns direct writes into buffered writes.=C2=A0 Add a ->getattr
+> for
+> regular files that reports the alignment of the reads with
+> generic_fill_statx_dioalign(): the DMA alignment of the device for
+> memory, and its logical block size for file offsets.
 
-Re-adding the CC list. It was already going to sched-ext, so it wasn't
-private anyways. Sorry if you did it knowingly!
+How did you test it? A line in the commit message, for example the
+xfs_io -c statx output on nilfs2, would be enough.
 
-I'm writing this while my left arm is broken. Also I'm sick.
-So this mail could feel a bit weird. It's really hard to write
-things with 1 hand...
+>=20
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+> ---
+> =C2=A0fs/nilfs2/file.c | 12 ++++++++++++
+> =C2=A01 file changed, 12 insertions(+)
+>=20
+> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
+> index d1bf52b00349..9baad1b8654f 100644
+> --- a/fs/nilfs2/file.c
+> +++ b/fs/nilfs2/file.c
+> @@ -190,8 +190,20 @@ const struct file_operations
+> nilfs_file_operations =3D {
+> =C2=A0	.setlease	=3D generic_setlease,
+> =C2=A0};
+> =C2=A0
+> +static int nilfs_getattr(const struct mnt_idmap *idmap,
+> +			 const struct path *path, struct kstat
+> *stat,
+> +			 u32 request_mask, unsigned int query_flags)
+> +{
+> +	struct inode *inode =3D d_inode(path->dentry);
+> +
+> +	generic_fillattr(idmap, request_mask, inode, stat);
+> +	generic_fill_statx_dioalign(inode, stat, request_mask);
+> +	return 0;
+> +}
+> +
+> =C2=A0const struct inode_operations nilfs_file_inode_operations =3D {
+> =C2=A0	.setattr	=3D nilfs_setattr,
+> +	.getattr	=3D nilfs_getattr,
+> =C2=A0	.permission=C2=A0=C2=A0=C2=A0=C2=A0 =3D nilfs_permission,
+> =C2=A0	.fiemap		=3D nilfs_fiemap,
+> =C2=A0	.fileattr_get	=3D nilfs_fileattr_get,
 
-On Fri, Dec 18, 2026 at 11:44:37AM +0800, zhidao su (Xiaomi) wrote:
+This looks good to me.
 
-> On Thu, Dec 17, 2026 at 03:21:44PM +0300, Kayra Cizmeci wrote:
-> > I don't think so. If the original set is kept. And again, if I'm not
-> > missing something.
-> 
-> I measured that this time: the throttle-time snapshot against the set
-> after tg_unthrottle_up has re-enqueued the limbo list, same tasks, same
-> run. In 25 cycles the final set is never the snapshot set up to a
-> constant shift, and the relative order never survives - equal-weight
-> 0/13, unequal 0/12, e.g. [-148899, -163351, 702750] ends up as
-> [8411, -1870, -1870].
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
-Thanks for testing!
-
-I tested with 2 tasks on top of tip. I'll call the first one to get throttled
-TA and the second one TB.
-
-TA got throttled with lag of -1514812 and with a weight of 1/2 (Because
-there are only 2 tasks, we'll count it as 1/2). Then TB gets throttled
-with 0 lag (The lag before TA left was 1514812) and with the weight of 1.
-So TB gets unthrottled with 0 lag, so it at first gets equal to V.
-Then TA gets unthrottled. We do: -1514812 + (-1514812 * 1/2) / 1 and
-that equals to -2272218. Then we do V + 2272218. So the new V is 
-((2272218 x 1/2) + (0 x 1)) / 1.5 = 757406. So TB's lag is 757406 while
-TA's lag is -1514812.
-
-Well in this case there is no problem.
-
-Because when we take the weighted average of 2 numbers,
-the weighted difference between the average and one
-of the numbers must be the opposite of the others.
-
-Complicated math stuff apparently...
-
-But with 3 tasks this changes and now there is nothing to save the
-difference between the weights that changed while throttling. For
-example with 3 tasks the first one gets 1/3, the second one gets 1/2 and
-the third one gets 1. In that case nothing saves us because above
-wouldn't happen.
-
-So in any case, most of this is from the stale weight. And weights just
-can't be equal just after tg_unthrottle_up()'s limbo loop. So your tests
-were not on equal weight.
-
-[snip..]
-
-
-Cheers,
-
-Kayra
-
+Thanks,
+Slava.
