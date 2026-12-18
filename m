@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614457;
-	b=5s1Ud3BsqTZVWe9QWXavBQYeUvF7JEPEqkvzRApWH/wK/Rk13JY3nUxIjgQfw0pTpKTH
-	 m6rx1axIOzbsOzG8dcQ68Rk8DQN6v5F4StI3yRlZ30lfXkOQPgTdt9GGbyBVka+QcqIa0
-	 gly5CshIaUZf6YYlQFlLKpl4KEjOHJboFb+0+QdRNg84AocX3chujuCksHFYMrJRkn7lf
-	 /G7OnZ35AMTvUUo42ic0NvCyP6byHo1GI/CEftMD1gGTGgdgqc8ycTqGiOlQLEfybPk3e
-	 La5sJFuW3qHOlux312oiHD0BCvUDv8pg5SALtWQuUmpfOXwD02JCMjjblkPFAwsDUQQ==
+	t=1797614452;
+	b=nenFHKPhIk7Es1GW4citbKuRlsmCuw5KNOPkr2X1YyTfh6lIc0SMVe2hMweXV+Gr+ztA
+	 B5nnKz63ZhX6gbbad5q5lKKHb//qL/7EsRFsi1Gt+S3+cCoqlxkfHuz7oVbYAGNuOZv7o
+	 8SV51UcnbnbT7VPl6oQSv5mve3KN8XKcLH+eaI3gAVTRi7ecBYB9K1V8lB3yG06CkqVuH
+	 I+UB6ep1++4+6Vk0/9EcGAMEEbSVfff6ZRBrctrbCgeXfjGhVRi+YkjFmjanx2LAIVQcm
+	 l47YVSWNlQElHuxNXJvYAgYr1g51UQGde1bb9o1zNp7yC2yZCRnb3qC9mzCrmvCGwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=6NKYMvOAuzpT8cktpoZd0XVeyo3Anrzqbd33flgH5ew=;
-	b=dTHvmNhAAd1vdH2CXJtFJ29no17N8HZdC/IdQpIU9eHvu90jaCeEeEzYV4xA+V6fa584
-	 ELCjLFl6rWiPns/FcQ5wnQrAc6jh3CgJqrT7pYYAZ1ygsA6/cx9fFKuQVnBgQGf0FhPoy
-	 wku6bv3XYUUarJz5MaLnJjAi1qRg5M61Fb53uHgIT6tHrkccBSyMxG5/fr2NoxDEyFa8r
-	 PeRuwoDklt13slczcnl7UeP8NIkhyXSU9660dr2sjKkGsGf2nvr9FwG/39TUlmGVktx11
-	 seZpGB8XYUZpJOtkUjefFdMnndsu/8d3K6i5ocJAtsfWF3NNe+Os3IDB1d/yKu/uUFw==
+	bh=P+A4WWpfsNOaWV9Fefort9pIq9JMwi3k9LrwIHqof44=;
+	b=CfB2IdTztyrS0nZ7s/YctKdlHB6+aGqLd9xk/SLiisCvlPxEbkm6nZX2seuDALjiGRFj
+	 jXArXUbuMhviCTQmwqt8HSmSZykFmXJALeW60QJbWaLqZ2N96X47QlmwlOPcTtpcMqXj6
+	 x6GnKBWnmGVYlZAcNOvDwuyR+HBzr9/l+tJ1Co4ULOtY6WCT++gUKojnlsZ3QuQgtg3KG
+	 q3NzVl5dnpYokArAEHL0af7Xzq7C/S+I0BLN2zRK+6EJ9wnYGP7rcPov0ZQE5RpFH5HLs
+	 2JlAvmQJlf6oNKb7644JEPn0l+ErlIOM2BZpST5rw3h5sRK4kC6I8laZiXxZo7tuZzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G107HL/A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdiugIrl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C226073A28;
-	Fri, 18 Dec 2026 17:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EDD60A6F79;
+	Fri, 18 Dec 2026 17:20:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G107HL/A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E8F1F000DB;
-	Fri, 18 Dec 2026 17:20:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdiugIrl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA11F000E4;
+	Fri, 18 Dec 2026 17:20:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614457;
-	bh=6NKYMvOAuzpT8cktpoZd0XVeyo3Anrzqbd33flgH5ew=;
+	s=k20260515; t=1797614452;
+	bh=P+A4WWpfsNOaWV9Fefort9pIq9JMwi3k9LrwIHqof44=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G107HL/AzRMa1ljumsFnCXBB+Fw3k5WHDfWKeRdHFDnz2ioV7zIc5fvjPjCFWLXWo
-	 eaOakZGfdrEYjjsoinLAGhkJ8/3fDu7/ayHVE+KwQX+RE9wuvrJNtiH5UGJ2rPbETp
-	 lwmayIzo644fLR3d5nRariGWLxD00fvZXNJiDOwm7q8BQjeNzKKxeTdNDU6kOPzTrT
-	 YMQAOYsszCheeLjAJ0OyeGk7hRNYrgwrrJtbGdpT2OfFJ3cWGgpKAoI2tHgJgY6RkC
-	 HTIGHRfRmRiG5ClwCn4xWFzbaffX0n/WIds5eD7b6i0Zc2R8R9nkBdDmMt9P9KWn3D
-	 zdgx0QjEG5VgA==
+	b=AdiugIrlAarzz0YhVJ55Jk0rv11/i/+nrPyTfFQPL9GhIpjFNoqPbXUc3uQnTlrij
+	 V+cEQ3Dne3+J7M409U+oUM1KOumK1ons4DIk/Uz/b5j94exFYHslnQAJaDPaFBlgML
+	 eL80FgahiXCJ2M+x/r9QEKnfOu4uKSs//2kQyUqz1l9AMHMvFNnuUYdVDCk7ff4gb9
+	 b4VIcBaa7QquYfk/MRA9evTWNHAUie0QaW6/OlaiuPtX7o7dq7odFjM8GN62Rb4a4q
+	 HL2dmJ5f3jZf102uuX3/8hYG6Wna6jIwj3v8PCwZWQdc/KJFvgt51dipkiixenPqV5
+	 AKmYSPv4daMyg==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 21/21 for v7.5] vfs writeback
-Date: Fri, 18 Dec 2026 18:19:05 +0100
-Message-ID: <20261218-vfs-7.5-rc1.writeback-0a86aa6cee5a@brauner>
+Subject: [GIT PULL 18/21 for v7.5] vfs readdir
+Date: Fri, 18 Dec 2026 18:19:02 +0100
+Message-ID: <20261218-vfs-7.5-rc1.readdir-7bc87ad4375b@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
 References: <20261218-vfs-v75-0b0253d279f9@brauner>
@@ -60,8 +60,8 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6710; i=brauner@kernel.org; h=from:subject:message-id; bh=Z5B+NXASLqgDSvGiUf3/UbrsrWM59K7nWF2DMRvJU94=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWstEHzeRSikHVoTxZL5Zl6wHtLvnzPIKrpBB R9vKaEc/LSJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrLQAKCRCOsFbVPuyx LW/bEACbZE1Uk0aU93UswebJb3B5uUV4/Y3mG5hsps9OTizqkc5/4k0imeDK8Y5bR5P/Ocr7QqZ OkCGcN1tMkA7qVKPPmVCh8QF2tk4kKf692Mjc/I0ZCNQoTbLZeLfkLRWju6X5ZHAMncqmO1QVre oBNYYCxL2QynHJMkEO557kL+Jk+rHJiNrz/uLrqtknaJpo0loIOaQCK34JJGMDtibtjDWwUWL8G +5bHpV/a8/GRqCxf5H23HfoGnEgnwyX/7Hpa/8vfg2FBrS/u0rPp2NruffQLso0Qkzw0+GrxrUs RIFXvazfm0JOEcPOUrJBoI7zddfWmdFcHo1cgUlDJsc6Qz/JORMEiNckriM46Sbwkaz1zDYh0PH LJhIAE/U9LvNAamg/G3ft8Z+I2oQgC2zMDLEO+5v7k+qEuI9DyqIeJlSOt1CneWinqfiYZbBeKa 0l2HivrGFj72U4SpFm55IW/r7H3AqiBElz3WZ6BMRCSH+OLJXh2DpAHT9Rm8gzR+BN1qmWPw+Nu RGp6rKIf/5XdxG7gkhi00SNOk/K8TTFp6xfueek7P9EESRGcN2U8eySOojtBgBzqXfsBcKZFpVM K40kfEmRXKmXxmFvrIb08l5ZOcNJ0BDvN5BE/2ONgsnoxlLxZwYnStFUw4t7OXSKjkj5Sidjbq8 P+yrMOABpe
- ZuELQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18377; i=brauner@kernel.org; h=from:subject:message-id; bh=sz+2eUesvXpCId2Jg0wDuHa6Tm469jHExQWcFXJGcnI=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWso8UOMYAz0hYbBGqZFEsNl15nWjCbCacT1o Rk6X7EKkleJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrKAAKCRCOsFbVPuyx LWc3D/9GoCeueCECoyRfvdtrnpB/s5tOwX4n3w2FLZeLTnIURj9BgMo8eRCQiP46N5FAZq0QD1f I8Qyo57iWxpdO4KSIpGITbmo4bg+jfBUg3SdUEksLVZaniDsbrWCthUapXOKW3WyjfAu7z2oLFT qtDahpPN52gsF4N6u72/nKkdT2B+gs0jrqwopqleI+wEK+M4U+Qyff8pJHM0lmyPNAXamWvmZlP bYzLtz7CSB7alQ7mDHi7xmAqkT7EiRZW52Gt3GtVugLJzObc4PYsA0NUdDUvNfEN0hTX7mdFcIS yl7jF9mfHz5g9axl/8FOizlPxsLu4Kh6Y6mt+GVmifFnk5iDCXQMirZ7vuW84Fj1QVlAsq2M8w5 vu+e9TlRePXmavhWnSmhL8oCNR/zzDQLf3dP4fT7w0EdlfgqLBf+OQ6qzcG0W0NcgeCiTl9wFrg NaHWf/37CSxZDZCv4CyuStUzSOZRqbsut845VhEBimqsC4INo8oIJGJYdkdxsXuR/fphMFRk4sa TIrNtT0+Mi8KZzvzmQ9iUsncoefL13EgkOtSASVY66Y0xo4nikUquKnsTQKOzdkVbTNetyaKiPI 7WfgY4uInGe1kKqlbY+RaiObw+kQjdkVLl8U/sBaiwFp6wgiA0fCTUMfsreO2Z5bG4MqvjfssEd WBEYHgnZ/
+ gW1Ppg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
@@ -69,69 +69,90 @@ Hey Linus,
 
 /* Summary */
 
-This contains the writeback changes for this cycle:
+This contains Linus' series to copy directory entries from a kernel
+buffer (cf. [1]) with the changes we discussed on top.
 
-- Let foreign flushes reach dying cgwbs
+getdents() and friends now write the directory entries into a kernel
+buffer with the directory locked and only copy them out to userspace
+once the lock has been dropped. So a fault in the caller's buffer
+doesn't hold up everyone else on that directory anymore (cf. [2]). This
+is done for getdents64(), getdents(), old readdir() and their compat
+variants as well as for alpha's osf_getdirentries() and the VFAT
+readdir ioctls.
 
-  Keep the wbs of a removed memcg in bdi->cgwb_tree until they are
-  released. We used to take them out of the tree in cgwb_kill() while
-  the dirty inodes stayed attached to them. So the foreign flushes of a
-  cgroup that kept appending to these inodes failed with -ENOENT and
-  that cgroup stalled in balance_dirty_pages() for seconds to minutes.
+On top of that:
 
-  That happens when a container is replaced and the new one keeps
-  appending to the files that the old one left dirty. This matches the
-  30-60s stall Honeycomb sees every time such a container is replaced.
+- Don't truncate getdents to a page
 
-  When a new wb takes over the slot of a killed one because the memcg's
-  blkcg association changed switch all inodes of the old wb over to the
-  new one right away. They used to move over only once they were
-  written back.
+  With Linus' patches the kernel buffer is a page and a getdents call
+  returned up to a page of entries no matter how large the caller's
+  buffer was. glibc reads with 32k so listing a directory took eight
+  times as many calls and FUSE sent 1564 READDIR requests for 200000
+  entries where it used to send 197.
 
-  In the reproducer the writes of the new cgroup now fall behind by up
-  to 1.0-1.2s instead of 46.9-85.3s.
+  Instead, getdents now loops. The first pass uses 4k and only a larger
+  directory gets 8k from the second pass on. FUSE is told how much the
+  whole call wants, keeps what didn't fit for the next pass and sends as
+  many READDIR requests as before.
 
-- Make the slow writeback report more useful
+- Look for a '/' in a name while copying it instead of walking every
+  name twice. Listing 200000 entries takes 6-14% less time depending on
+  the filesystem.
 
-  Terminate the slow writeback report with a newline so it shows up
-  right away instead of once the next message is logged. Add the name of
-  the bdi and the number of outstanding work items to it so it's
-  possible to tell which device is slow. And log how long the wait took
-  once it's over instead of printing one more "has been waiting" line.
+- Don't check for signals in the actors. They don't block anymore and
+  getdents ends the call once a signal is pending and it has something
+  to return. This removes FILLDIR_FLAG_NOINTR and dt_flags_mask again.
+  They were only needed so FUSE could opt out of the signal check and
+  had already caused regressions for overlayfs and afs.
 
-  Since v6.19 a task that waits for writeback for longer than
-  hung_task_timeout_secs logs this report instead of tripping the hung
-  task detector. On Meta's machines it's logged about 19,000 times a
-  day.
+- Let filesystems know when the actor doesn't sleep
 
-- Stop filesystems from testing I_DIRTY_* state directly
+  The actors of getdents64(), getdents(), old readdir() and
+  osf_getdirentries() write into the kernel buffer now. They don't
+  fault, don't sleep and don't allocate. A new flag in struct
+  dir_context says so and btrfs, kernfs and procfs now emit the entries
+  with their locks held for such actors instead of working around a
+  possible fault.
 
-  Add inode_is_dirty() and inode_or_folios_dirty() helpers and switch
-  jfs, gfs2, fuse, afs, nfsd and fscrypt over to them. xfs and orangefs
-  now check the page cache tags directly and bdev stops looping over
-  write_inode_now(). Testing I_DIRTY_PAGES directly is subtle and racy
-  without holding i_lock as __writeback_single_inode() clears it and
-  only sets it again later based on PAGECACHE_TAG_DIRTY. And some places
-  forgot that I_DIRTY_TIME also means that the inode has dirty metadata.
+  Listing a btrfs directory with 200000 entries takes 33% less time
+  with a 32k buffer, /sys/module 45% less, a cgroup directory with 600
+  children 50% less and /proc/net 22% less.
 
-  This also fixes the checks in gfs2_write_inode() and
-  evict_linked_inode() which tested inode->i_flags instead of
-  inode->i_state.
+- Move a directory that was read to its end to a fixed position
 
-- Add a writeback_inode() helper that writes out an inode without
-  waiting for the I/O but sets I_SYNC so the flusher can't write the
-  same inode at the same time and break the I/O up into smaller
-  requests. fat now uses it for its flush mount option which udisks
-  uses. Copying a 3 GiB file to a USB 3 stick goes from 6.8-9.1 MB/s to
-  17.2-18.0 MB/s.
+  A filesystem now sets ctx->eof when there's nothing left and the VFS
+  moves the position to INT_MAX or, for a filesystem with 63-bit
+  positions and a caller that can take them, to LLONG_MAX. getdents
+  returns 0 from there without allocating, locking or calling into the
+  filesystem. libfs, ext2, ext4, xfs, btrfs, kernfs, procfs and
+  overlayfs opt in.
 
-- Record jiffies when the inode writeback trace events are recorded
-  instead of reading jiffies in TP_printk() to compute the inode age.
-  TP_printk() runs when the trace is read and tools such as trace-cmd
-  resolve jiffies to its address there which made the printed age
-  nonsense.
+  Every listing ends with a getdents call that returns 0. Until now that
+  call allocated the buffer, took i_rwsem and called into the
+  filesystem which had nothing left to give. ext4 and btrfs already
+  move a directory that was read to its end to a fixed position
+  privately and Linus suggested to move that into the VFS (cf. [3]).
 
-- Make wakeup_flusher_threads_bdi() static.
+- Add dir_pos_is_32bit() for the 32-bit position rule and use it in
+  ext4 and nfs instead of their own copies.
+
+Listing big directories is 8-21% faster with this series and a
+directory with 100 entries 15%. An empty directory is about as fast as
+before.
+
+The series starts with a fix for an old procfs bug. Reading /proc from
+a position between its entries and the pids never got to the pids.
+That happens after an lseek() or when an entry goes away and has been
+broken since v3.11.
+
+And I've folded two fixes into Linus' patches. A failed copy returned
+4294967282 instead of -EFAULT on 64-bit and old readdir() could copy
+out an uninitialized buffer if ->iterate_shared() returned a positive
+value without an entry. eventfs does that at the end of a directory.
+
+[1]: https://lore.kernel.org/gmail-patch-mxfisp81.sq98fpoypdr7@linux-foundation.org
+[2]: https://lore.kernel.org/axmImqkuJWawV-K1@linux.dev
+[3]: https://lore.kernel.org/CAHk-=wi3eCbtj=PxL2TMLxVunhx-XiRbd2i3ZLyZ5DPCwWev4w@mail.gmail.com
 
 /* Testing */
 
@@ -142,7 +163,255 @@ No build failures or warnings were observed.
 Merge conflicts with mainline
 =============================
 
-No known conflicts.
+[1]: https://lore.kernel.org/linux-next/ax_yH8eMRBMvdweB@sirena.org.uk
+
+This conflicts with mainline in fs/fuse/readdir.c between commit
+3c8dc614fb628 ("fuse: make readdir requests big enough for the largest
+dirent") in mainline and commit 8bc8fdf3bb1f1 ("readdir: don't truncate
+getdents to a page") from this tree. Mainline makes the request at least
+as big as the largest dirent and passes that minimum to
+fuse_readdir_alloc_buf(). This tree sizes the request by everything the
+caller reads in this call and only does that after it handled the
+entries left over from an earlier pass. So the minimum has to go into
+the clamp() and the fuse_readdir_alloc_buf() call further down. Git
+doesn't see those two lines as part of the conflict:
+
+diff --cc fs/fuse/readdir.c
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@@ -334,19 -331,24 +340,26 @@@ static ssize_t parse_dirplusfile(char *
+  		buf += reclen;
+  		nbytes -= reclen;
+
+- 		ret = fuse_direntplus_link(file, direntplus, attr_version, evict_ctr);
+- 		if (ret)
+- 			fuse_force_forget(file, direntplus->entry_out.nodeid);
++ 		if (link) {
++ 			ret = fuse_direntplus_link(file, direntplus,
++ 						   attr_version, evict_ctr);
++ 			if (ret)
++ 				fuse_force_forget(file,
++ 						  direntplus->entry_out.nodeid);
++ 		} else if (over) {
++ 			/* Kept from an earlier pass, linked back then. */
++ 			break;
++ 		}
+  	}
+
+- 	return 0;
++ 	return emitted;
+  }
+
+ -static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize)
+ +static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize,
+ +					    size_t minsize)
+  {
+  	unsigned int i, nr_alloc, nr_pages = DIV_ROUND_UP(*bufsize, PAGE_SIZE);
+ +	unsigned int nr_min = DIV_ROUND_UP(minsize, PAGE_SIZE);
+  	struct page **pages = kzalloc_objs(*pages, nr_pages);
+
+  	if (!pages)
+@@@ -394,14 -468,23 +482,26 @@@ static int fuse_readdir_uncached(struc
+  	struct fuse_io_args ia = {};
+  	struct fuse_args_pages *ap = &ia.ap;
+  	void *buf;
+ +	/* Room for the largest entry the server may send, a direntplus. */
+ +	size_t minsize = max(PAGE_SIZE,
+ +			     FUSE_DIRENT_ALIGN(FUSE_NAME_OFFSET_DIRENTPLUS + fc->name_max));
+- 	size_t bufsize = clamp((unsigned int) ctx->count, minsize, fc->max_pages << PAGE_SHIFT);
++ 	size_t bufsize;
+  	u64 attr_version = 0, evict_ctr = 0;
+  	bool locked;
+- 	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
++ 	struct page **pages;
++
++ 	if (ctx->done == fuse_readdir_done) {
++ 		struct fuse_readdir_rest *rest = ctx->private;
+
++ 		if (rest->pos == ctx->pos)
++ 			return fuse_emit_rest(file, ctx);
++ 		fuse_readdir_done(ctx);
++ 	}
++
++ 	/* Ask for all the caller reads in this call, not just this pass. */
+ -	bufsize = clamp((unsigned int) max(ctx->count, ctx->total), PAGE_SIZE,
+++	bufsize = clamp((unsigned int) max(ctx->count, ctx->total), minsize,
++ 			fc->max_pages << PAGE_SHIFT);
+ -	pages = fuse_readdir_alloc_buf(ap, &bufsize);
+++	pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
+  	if (!pages)
+  		return -ENOMEM;
+
+It also conflicts with four of the earlier tags in this pull request
+series, so please merge it after them:
+
+- with vfs-7.5-rc1.procfs in fs/proc/generic.c and fs/proc/proc_net.c.
+  Commit 3bd62ee5e9c0e ("proc: resume readdir after the last name it
+  returned") from that tag resumes a listing after the last name it
+  returned, using a cursor in the open file. Commits ad94ed39d111e
+  ("proc: don't drop proc_subdir_lock for actors that don't sleep") and
+  25c6130915bea ("proc: mark a directory when it has ended") from this
+  tag emit all entries under proc_subdir_lock for actors that don't
+  sleep and report the end of the directory in ctx->eof. The loop for
+  those actors has to record the last name in the cursor as well.
+  Otherwise the next getdents() is back to counting entries from the
+  start. Neither tag has that part, see the first hunk of
+  fs/proc/generic.c below. In fs/proc/proc_net.c take the version from
+  this tag.
+- with vfs-7.5-rc1.directory and vfs-7.5-rc1.lookup in
+  tools/testing/selftests/filesystems/.gitignore and
+  tools/testing/selftests/filesystems/Makefile. Keep all the tests.
+- with vfs-7.5-rc1.misc in include/linux/fs.h. Commit 3d038ffac80d7
+  ("block: move FMODE_HAS_METADATA to fop_flags") from that tag adds
+  FOP_HAS_METADATA as bit 11 and commit c83e43c2e7e28 ("readdir: move
+  a directory that was read to its end to a fixed position") from
+  this tag adds FOP_DIR_EOF and FOP_DIR_EOF64 as bits 9 and 10. Both
+  add their flags after FOP_IMMUTABLE and the bits don't overlap.
+  Keep all three.
+
+diff --cc fs/proc/generic.c
+--- a/fs/proc/generic.c
++++ b/fs/proc/generic.c
+@@@ -350,22 -295,31 +350,44 @@@ int proc_readdir_de(struct file *file,
+  	if (!dir_emit_dots(file, ctx))
+  		return 0;
+
+ -	i = ctx->pos - 2;
+  	read_lock(&proc_subdir_lock);
+ -	de = pde_subdir_first(de);
+ -	for (;;) {
+ -		if (!de) {
+ -			read_unlock(&proc_subdir_lock);
+ -			return 1;
+ -		}
+ -		if (!i)
+ -			break;
+ -		de = pde_subdir_next(de);
+ -		i--;
+ +	cursor = proc_dir_cursor_at(file, ctx->pos);
+ +	if (cursor) {
+ +		/* Resume after the last entry emitted, wherever it is now. */
+ +		de = pde_subdir_after(dir, cursor->name, cursor->len);
+ +	} else {
+ +		/* Moved by a seek, count from the start like always. */
+ +		de = pde_subdir_first(dir);
+ +		for (i = ctx->pos - 2; de && i; i--)
+ +			de = pde_subdir_next(de);
+ +	}
+ +	if (!de) {
+ +		read_unlock(&proc_subdir_lock);
+ +		return 1;
+  	}
+
++ 	/* An actor that doesn't sleep is fine under proc_subdir_lock. */
++ 	if (ctx->atomic) {
+++		struct proc_dir_entry *last = NULL;
+++
++ 		while (de && dir_emit(ctx, de->name, de->namelen,
++ 				      de->low_ino, de->mode >> 12)) {
++ 			ctx->pos++;
+++			last = de;
++ 			de = pde_subdir_next(de);
++ 		}
+++		/* proc_dir_cursor_set() can allocate, keep @last until then. */
+++		if (last)
+++			pde_get(last);
++ 		read_unlock(&proc_subdir_lock);
+++		if (last) {
+++			proc_dir_cursor_set(file, last->name, last->namelen,
+++					    ctx->pos);
+++			pde_put(last);
+++		}
++ 		return !de;
++ 	}
++
+  	do {
+  		struct proc_dir_entry *next;
+  		pde_get(de);
+@@@ -392,33 -341,20 +414,29 @@@
+
+  int proc_readdir(struct file *file, struct dir_context *ctx)
+  {
+- 	struct inode *inode = file_inode(file);
+- 	struct proc_fs_info *fs_info = proc_sb_info(inode->i_sb);
+-
+- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
+- 		return 1;
+-
+- 	return proc_readdir_de(file, ctx, PDE(inode));
++ 	ctx->eof = proc_readdir_de(file, ctx, PDE(file_inode(file)));
++ 	return 0;
+  }
+
+ +/* the ->iterate_shared() of every /proc directory but the root */
+ +static int proc_dir_readdir(struct file *file, struct dir_context *ctx)
+ +{
+ +	int ret = proc_readdir(file, ctx);
+ +
+ +	return ret > 0 ? 0 : ret;
+ +}
+ +
+  /*
+   * These are the generic /proc directory operations. They
+   * use the in-memory "struct proc_dir_entry" tree to parse
+   * the /proc directory.
+   */
+  static const struct file_operations proc_dir_operations = {
++ 	.fop_flags		= FOP_DIR_EOF,
+  	.llseek			= generic_file_llseek,
+  	.read			= generic_read_dir,
+ -	.iterate_shared		= proc_readdir,
+ +	.iterate_shared		= proc_dir_readdir,
+ +	.release		= proc_dir_release,
+  };
+
+  static int proc_net_d_revalidate(struct inode *dir, const struct qstr *name,
+diff --cc tools/testing/selftests/filesystems/.gitignore
+--- a/tools/testing/selftests/filesystems/.gitignore
++++ b/tools/testing/selftests/filesystems/.gitignore
+@@@ -9,4 -7,5 +9,6 @@@ mgtime_tes
+  idmapped_tmpfile
+  ustat_test
+  rw_hint_test
+ +pseudo_backing_test
++ readdir_fault_test
++ readdir_eof_test
+diff --cc tools/testing/selftests/filesystems/Makefile
+--- a/tools/testing/selftests/filesystems/Makefile
++++ b/tools/testing/selftests/filesystems/Makefile
+@@@ -1,11 -1,12 +1,13 @@@
+  # SPDX-License-Identifier: GPL-2.0
+
+  CFLAGS += $(KHDR_INCLUDES)
+ -TEST_GEN_PROGS := devpts_pts anon_inode_test kernfs_test fclog ustat_test rw_hint_test
+ -TEST_GEN_PROGS += idmapped_tmpfile readdir_fault_test readdir_eof_test
+ +TEST_GEN_PROGS := devpts_pts anon_inode_test kernfs_test fclog ustat_test rw_hint_test open_o_creat_o_dir
+- TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test
+++TEST_GEN_PROGS += idmapped_tmpfile pseudo_backing_test readdir_fault_test readdir_eof_test
+  TEST_GEN_PROGS_EXTENDED := dnotify_test
+ +TEST_GEN_PROGS += mgtime_test
+
++ LOCAL_HDRS += readdir_hold.h
++
+  include ../lib.mk
+
+  $(OUTPUT)/idmapped_tmpfile: LDLIBS += -lcap
+diff --cc include/linux/fs.h
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@@ -1987,8 -1991,10 +1994,12 @@@ struct file_operations
+  #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
+  /* Never changes and is never removed, readdir of a directory takes no lock */
+  #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
++ /* Directory: parked at INT_MAX once read to its end, see dir_eof_pos() */
++ #define FOP_DIR_EOF		((__force fop_flags_t)(1 << 9))
++ /* Directory: parked at LLONG_MAX for callers that take 63-bit positions */
++ #define FOP_DIR_EOF64		((__force fop_flags_t)(1 << 10))
+ +/* Supports IOCB_HAS_METADATA, ->read_iter/->write_iter validate it */
+ +#define FOP_HAS_METADATA	((__force fop_flags_t)(1 << 11))
+
+  /* Wrap a directory iterator that needs exclusive inode access */
+  int wrap_directory_iterator(struct file *, struct dir_context *,
 
 Merge conflicts with other trees
 ================================
@@ -155,75 +424,83 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.writeback
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.readdir
 
-for you to fetch changes up to 611f5f2bdc22bbf9e47d54fb82824328fd9b26c3:
+for you to fetch changes up to 8f2877c176c820eaba81f693dec6a3f82281b735:
 
-  fs: change wakeup_flusher_threads_bdi() to a static function (2026-12-11 14:07:34 +0100)
+  Merge patch series "readdir: copy directory entries from a kernel buffer" (2026-12-11 15:44:22 +0100)
 
 ----------------------------------------------------------------
-vfs-7.5-rc1.writeback
+vfs-7.5-rc1.readdir
 
-Please consider pulling these changes from the signed vfs-7.5-rc1.writeback tag.
+Please consider pulling these changes from the signed vfs-7.5-rc1.readdir tag.
 
 Thanks!
 Christian
 
 ----------------------------------------------------------------
-Breno Leitao (3):
-      writeback: add the missing newline to the slow writeback report
-      writeback: name the bdi in the slow writeback report
-      writeback: log the end of a slow writeback wait
+Christian Brauner (26):
+      proc: don't end /proc before the pids
+      selftests/filesystems: check that a faulting readdir stalls nobody
+      readdir: add do_getdents()
+      readdir: don't truncate getdents to a page
+      readdir: look for '/' while copying the name
+      readdir: don't check for signals in the actors
+      readdir: tell filesystems when the actor doesn't sleep
+      btrfs: don't buffer directory entries for actors that don't sleep
+      kernfs: add kernfs_dir_next()
+      kernfs: don't drop kernfs_rwsem for actors that don't sleep
+      proc: don't drop proc_subdir_lock for actors that don't sleep
+      fs: add dir_pos_is_32bit()
+      ext4: use dir_pos_is_32bit()
+      nfs: use dir_pos_is_32bit()
+      readdir: move a directory that was read to its end to a fixed position
+      libfs: mark a directory when it has ended
+      ext4: mark a directory when it has ended
+      xfs: mark a directory when it has ended
+      btrfs: mark a directory when it has ended
+      kernfs: mark a directory when it has ended
+      proc: mark a directory when it has ended
+      ovl: mark a directory when it has ended
+      ext2: mark a directory when it has ended
+      selftests/filesystems: check that a rewind brings a listing back
+      selftests/filesystems: check where a directory read to its end is parked
+      Merge patch series "readdir: copy directory entries from a kernel buffer"
 
-Bryanna Marihugh (1):
-      fat: flush with new writeback_inode() helper that sets I_SYNC
+Linus Torvalds (7):
+      readdir: use a kernel buffer for getdents64 callbacks
+      readdir: fill a kernel buffer in getdents and copy it out afterwards
+      readdir: fill a kernel buffer in compat getdents and copy it out afterwards
+      readdir: fill a kernel buffer in old_readdir and copy it out afterwards
+      readdir: fill a kernel buffer in compat old_readdir and copy it out afterwards
+      alpha: fill a kernel buffer in osf_getdirentries and copy it out afterwards
+      fat: fill a kernel buffer in the VFAT readdir ioctls and copy it out afterwards
 
-Chaosheng Qu (1):
-      tracing: record jiffies in writeback events instead of computing age
-
-Christian Brauner (3):
-      Merge patch series "writeback: let foreign flushes reach dying cgwbs"
-      Merge patch series "writeback: make slow writeback report more actionable"
-      Merge patch series "fs: Various I_DIRTY_* state handling fixes"
-
-Damien Le Moal (1):
-      fs: change wakeup_flusher_threads_bdi() to a static function
-
-Jan Kara (12):
-      bdev: Drop pointless loop from blkdev_flush_mapping()
-      xfs: Drop pointless I_DIRTY_PAGES check in xfs_can_free_cowblocks()
-      orangefs: Check PAGECACHE_TAG_DIRTY instead of I_DIRTY_PAGES inode state
-      fs: Provide inode_is_dirty() helper
-      jfs: Use inode_is_dirty() in jfs_fsync()
-      gfs2: Avoid racy dirtiness check in gfs2_fsync()
-      fuse: Use inode_is_dirty() check in fuse_evict_inode()
-      fs: Provide inode_or_folios_dirty() helper
-      gfs2: Fix dirtiness checks in gfs2_write_inode() and evict_linked_inode()
-      afs: Use inode_or_folios_dirty() in afs_evict_inode()
-      nfsd: Use inode_or_folios_dirty() for dirtiness check in wait_for_concurrent_writes()
-      fscrypt: Use inode_or_folios_dirty() instead of explicit state check
-
-Liz Fong-Jones (2):
-      writeback: let foreign flushes reach dying cgwbs
-      writeback: switch a replaced cgwb's inodes to its successor
-
- block/bdev.c                     |  25 ++-----
- fs/afs/inode.c                   |   6 +-
- fs/crypto/keysetup.c             |   2 +-
- fs/fat/inode.c                   |  21 ------
- fs/fs-writeback.c                | 137 ++++++++++++++++++++++++++++++++++----
- fs/fuse/inode.c                  |   2 +-
- fs/gfs2/file.c                   |  10 +--
- fs/gfs2/super.c                  |   5 +-
- fs/jfs/file.c                    |   3 +-
- fs/nfsd/vfs.c                    |   2 +-
- fs/orangefs/orangefs-utils.c     |  20 +++++-
- fs/xfs/xfs_reflink.h             |   3 +-
- include/linux/backing-dev-defs.h |  23 +++++--
- include/linux/backing-dev.h      |   6 +-
- include/linux/fs.h               |  18 +++++
- include/linux/writeback.h        |   4 +-
- include/trace/events/writeback.h |   8 ++-
- mm/backing-dev.c                 | 138 ++++++++++++++++++++++++++++++++-------
- mm/memcontrol.c                  |   2 +-
- 19 files changed, 326 insertions(+), 109 deletions(-)
+ arch/alpha/kernel/osf_sys.c                        |  69 ++-
+ fs/afs/dir.c                                       |   1 -
+ fs/btrfs/inode.c                                   |  24 +-
+ fs/ext2/dir.c                                      |   6 +-
+ fs/ext4/dir.c                                      |  23 +-
+ fs/fat/dir.c                                       |  54 +-
+ fs/fuse/readdir.c                                  | 157 +++++-
+ fs/kernfs/dir.c                                    |  67 ++-
+ fs/libfs.c                                         |   4 +
+ fs/nfs/dir.c                                       |  15 +-
+ fs/overlayfs/readdir.c                             |  62 ++
+ fs/proc/base.c                                     |   5 +-
+ fs/proc/generic.c                                  |  23 +-
+ fs/proc/proc_net.c                                 |   4 +-
+ fs/proc/root.c                                     |   9 +-
+ fs/readdir.c                                       | 627 +++++++++++++--------
+ fs/xfs/xfs_dir2_readdir.c                          |  17 +-
+ fs/xfs/xfs_file.c                                  |   1 +
+ include/linux/compat.h                             |  14 +
+ include/linux/fs.h                                 |  26 +-
+ tools/testing/selftests/filesystems/.gitignore     |   2 +
+ tools/testing/selftests/filesystems/Makefile       |   5 +-
+ .../selftests/filesystems/readdir_eof_test.c       | 378 +++++++++++++
+ .../selftests/filesystems/readdir_fault_test.c     |  80 +++
+ tools/testing/selftests/filesystems/readdir_hold.h |   8 +-
+ 25 files changed, 1284 insertions(+), 397 deletions(-)
+ create mode 100644 tools/testing/selftests/filesystems/readdir_eof_test.c
+ create mode 100644 tools/testing/selftests/filesystems/readdir_fault_test.c
