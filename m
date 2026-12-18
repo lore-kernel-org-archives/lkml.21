@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584525;
-	b=vNse4Z7KgzVUquMIhx46KtYFOCJrs5UOODpPP+v9a8QSF/B9QMEu/5r9KLfK1dgi+0Ac
-	 euRZ+WxO0UxOEdCuXAfYWe1sH3VHlicZdqBd9WFwoL4vUaST7FXSY17jrXNO5BtvM9sr3
-	 vEhYaqJLjBCCEquYBrwZAeuL7+griGqoUsrNfmBEaBaAmDs8ImUAbactVS7pyHpoz7Gef
-	 tZHQopn3MErmBcxTXwIDxU1Lc4XCKIE3ZO0MlqBr7o76/0ZboQ+N0IAaERAWq1zmGZn5h
-	 MPwIBX0MXYg1U/OcPzYEykZXbFLA6ti8me0ULcx0CzffqT4lFdojC35wQcliFix3PcA==
+	t=1797584528;
+	b=G09WX+nlTqu61nW8IsJg80Q8wNPzrB/DrJb9HgigkqzckOtJiktT7QWg6T6IM68v5+Q5
+	 eVbtCZXvZzBIJSNpMpfkeyghPDIBiUVbnbwo/3T/Gz3+MBX6bY+gZfGMKqRXThwO1sUM+
+	 YmvlmE+JdQ9wgou93/JfmVX9j2f920CLU8DNErHbEGBZsak4bge4YE9rVwODm6vrNPTQe
+	 6AUkRqXXQp/gGlNrUxN87B0mHVxnfftG6pN6ht8XZ4YXfYCVE0a7diajRAfEmEkDiern2
+	 0kJcB29mELmEnJV0AstWi6QZ37PtwV5TwWJpByT2VsApGV6vVcbOmdFpKsmgWsp9bBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584528;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=smujn7xb5YBPn8n2srzutRXTVMvQ2GeBe+/NL91/Q24=;
-	b=PdLwUAI4oUmsEjox9/DV6mfDrY+XkSBhy+C8+WcIlDV15qkUJ16wmp+Q6dt20flQtodk
-	 jhwuG1QV4Uk/ZGXDolzzopD8Yq23mETd5y9BG+kVwqQrPzWsrD462DrdrIsL4ea4mRFEC
-	 xWY/Sa6AuEpBnZV53EqhzmWuH8fSWXEqrxPmi3Q6whVZYPRC97xI1a4YMyk/pwK19bPT7
-	 PKWqRTTzR10dGWSe0FmNatNLwiEcVf22Qfqnq2aPb/2Hm2xdlETlQx6+c7J1wksTEQkwK
-	 JAH47DdChealOUE0LFyyYRWD3ZJVRUOq4EdDlOzibsj6BqQwOxxjqhMZAOv3p1B1HIQ==
+	bh=6gVoXYkca4lTnRqhgNMN2XR6JBEGnqklfLrUTk1kWsk=;
+	b=IN+8VP/XMaZbpXcEOnXAVDiGG/LgaeDPFE1VIIECA7bg59QD+w4pso3II+GBCfXAHuci
+	 pxwdw8XY31DopXo+4Zu5upNy124Rdhx2+Iqs9QWaqemXOszMukOiiaPwLaExrlWst4cmP
+	 Cip2koSKyHQvXdWeEDB1iSNcHxWKQn4SPnyC8A07JrBVh/MpX0r56ckgj61B19QVE7ZCj
+	 KPDVXZo8TqSePFdTD3kOyKsfmZRirQceH2Y8Fa9GoHAs/3s7hXG95buQxsR/v4T1XR9Mt
+	 +RGyZOc3qJByvsU9wBwzUpsJljnN9eOr7NIdQ6aK80w8OGFrVV6z3FMPWC709hQoTnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe59O8yG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqx61Kqn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6198E606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDB1606A332
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe59O8yG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6F31F000DA;
-	Fri, 18 Dec 2026 09:02:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqx61Kqn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21B71F008B4;
+	Fri, 18 Dec 2026 09:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584525;
-	bh=smujn7xb5YBPn8n2srzutRXTVMvQ2GeBe+/NL91/Q24=;
+	s=k20260515; t=1797584528;
+	bh=6gVoXYkca4lTnRqhgNMN2XR6JBEGnqklfLrUTk1kWsk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Fe59O8yGLtsDL0oFF/TejcmBFxrkU/mJOtKAj9s9+6pfh8jISUCTiYmdx8ceb5d1F
-	 dRqbpP0XhBA11duqzXVvEjkDm87j4Lt1qMyAJaQ80CLEs/iA1pL4ygxgZx26rPjS7j
-	 Owhy/ZUnq1V2LgDv/szEZI4gHrkZu+wangB/UiZIepJBGdNfFcPw8bPCOHqzC96qqR
-	 QLcipc+HpBnynolp295L05SIVt7/95VLCPfGdBK8Mfze3dH53pygOMx+v5judTzQiq
-	 trxsyeby/FkJr2wDYXWhyrCmqx3P/8dvt6CnBiEXzju58rUKIeUFsaiYrhDSBdc1Vf
-	 M9INNUN4CGqoA==
+	b=kqx61KqniNUisoQ7/T7tR+BVtXC9mOmRvVdKS+RJZBgE8WrIq9Na856gG6XXvg164
+	 ZiClDnLvOsVSZ6iHXz9wdaQxBfoZYfoIwiKm9k3uUgEufhi7jk+SQ5TX1yJWk4HraR
+	 5yQ3AmX6qNAumti3uxSu3FURBjqeKuJIJrBXf4u91pafPaWqjtAZ90EaEGxi7PrZGx
+	 2jfJsL1A4LA+1p4UzEaBZvZNQl1+kbY5Vy2qmSiilW9pmLYqkrjS+3wjNtgVZrgCuB
+	 SikWdQkQlbNWGWfwq5rOUoGLvQUWIxta9/yg2KGc0ZOGOuILxfG+CJT6RUoFeV9j7H
+	 zanz3Yv1uZb9w==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Fri, 18 Dec 2026 10:01:39 +0100
-Subject: [PATCH v15 7/9] drm/msm/dpu1: Carry the mixers over to created
- CRTC states
+Date: Fri, 18 Dec 2026 10:01:40 +0100
+Subject: [PATCH v15 8/9] drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-drm-reset-state-flag-v15-7-3e176d137240@kernel.org>
+Message-Id: <20261218-drm-reset-state-flag-v15-8-3e176d137240@kernel.org>
 References: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 In-Reply-To: <20261218-drm-reset-state-flag-v15-0-3e176d137240@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -72,151 +71,280 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, freedreno@lists.freedesktop.org
+ linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5457; i=mripard@kernel.org;
- h=from:subject:message-id; bh=D7xaEpmQUUDeRHkOS8PfEvxyrTClRtLzKze0x+NEGyA=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34pSryi9ld96YY3kDtvvB674bW/Xd569dPqV+kmcz
- juPTl54sWMqC4MwJ4OsmCLLE5mw08vbF1c52K/8ATOHlQlkCAMXpwBM5GMwY8M55jIG7WCzo+G/
- VTmjfFe+YPDx6TmpvMs5PmQRS5dSnNGRD06/Pwm92LHyeNSOkAlXWBnrq3fOqhaNmq/Lf2D64QW
- /Yx8kTfTSUb/QbLptCu9iGbWgl37n3VbmPAz8GVFQfOl27t0zAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9390; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=JxLWmA7Q6zcKOg+z9VmpGdZ6sLhed9f4Dzz7lSGP4h4=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNkq34rd7xyb96k9cXXjvWdVMT0mWTmf5O/F6R4JnNAW2
+ m3H/ORax1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZhItBpjw6WbK1xn3JlR/vjy
+ FJn7V/LXd3J/D5Y4zbX872SlkufTzIxtzoUvuzm7KNFfyvbIpks/RRlr5Y782cjJkJy9Y+fsulP
+ Z7TpzjctsD4dOdPHMvhEQXsq3ezP7trUSWp+1mv7Zqj2b+zgFAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 
-drm_atomic_commit_fill_with_defaults() builds its commits out of
-states created through atomic_create_state() instead of duplicating
-the current state. A created CRTC state comes with no mixers, while a
-duplicated state carries the ones currently assigned, since the
-duplication copies the whole state.
+From: Sebastian Wick <sebastian.wick@redhat.com>
 
-dpu_crtc_atomic_check() only goes through dpu_crtc_assign_resources()
-when the mode, the connectors or the color management properties
-changed, so a CRTC that keeps its configuration with a created state
-runs with no mixers at all.
+Userspace currently has no atomic way to reset all KMS object states
+to their defaults. To bring a display pipeline to a known state, a
+compositor must explicitly set every property on every object, which
+requires tracking which properties exist and what their defaults are.
 
-Copy the mixers of the current state over when the new state has
-none, like a duplicated state would have carried them. This is a
-no-op for duplicated states, which already have them.
+Introduce DRM_MODE_ATOMIC_RESET (0x0800) which, when passed to the
+atomic ioctl, fills the commit with default states for all KMS
+objects before applying the properties supplied in the request.
+Properties not explicitly included in the commit remain at their
+defaults (CRTCs inactive, planes disabled, connectors unbound, and
+so on).
 
-Only do so for a CRTC that stays enabled. dpu_crtc_assign_resources()
-returns right after dpu_rm_release() for a disabled one, leaving the
-mixers it just released behind in the state it was given, and those
-must not be handed over to a new state where the consumers that don't
-check the CRTC enablement could reach hardware reassigned since.
+The flag cannot be combined with DRM_MODE_PAGE_FLIP_ASYNC, since a
+full state reset is incompatible with an async flip.
 
+Since the commit contains every CRTC of the device or lease, including
+the ones that are disabled before and after it, no page flip event is
+attached to those: they can't report a flip, and drm_atomic_crtc_check()
+would reject the whole commit. Such a CRTC doesn't count towards the
+CRTCs that can signal either, so a commit that leaves them all disabled
+while asking for an event is still rejected instead of waiting for an
+event that would never come.
+
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Sebastian Wick <sebastian.wick@redhat.com>
+Co-developed-by: Maxime Ripard <mripard@kernel.org>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
+ drivers/gpu/drm/drm_atomic.c      |  3 +++
+ drivers/gpu/drm/drm_atomic_uapi.c | 44 ++++++++++++++++++++++++++++++++++++---
+ drivers/gpu/drm/drm_ioctl.c       |  5 +++++
+ include/uapi/drm/drm.h            | 10 +++++++++
+ include/uapi/drm/drm_mode.h       | 22 +++++++++++++++++++-
+ 5 files changed, 80 insertions(+), 4 deletions(-)
 
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>
-Cc: Jessica Zhang <jesszhan0024@gmail.com>
-Cc: freedreno@lists.freedesktop.org
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 57 ++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 77a2d1f6700d..121581a19458 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1524,24 +1524,64 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index d2a3c4104960..7f6905787e06 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -1683,10 +1683,13 @@ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
+  * the current state.
+  *
+  * Color operations are not checked because they always use
+  * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
+  *
++ * This is used to report the %DRM_CAP_ATOMIC_RESET capability to userspace,
++ * and as a precondition in drm_atomic_commit_fill_with_defaults().
++ *
+  * Returns:
+  * True if all objects implement atomic_create_state, false otherwise.
+  */
+ bool drm_atomic_implements_create_state(struct drm_device *dev)
  {
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state,
- 									  crtc);
- 	struct dpu_crtc *dpu_crtc = to_dpu_crtc(crtc);
- 	struct dpu_crtc_state *cstate = to_dpu_crtc_state(crtc_state);
-+	struct dpu_crtc_state *old_cstate =
-+		to_dpu_crtc_state(drm_atomic_get_old_crtc_state(state, crtc));
+diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
+index 139210b093e8..cdfcc551cb5c 100644
+--- a/drivers/gpu/drm/drm_atomic_uapi.c
++++ b/drivers/gpu/drm/drm_atomic_uapi.c
+@@ -1438,24 +1438,43 @@ static int prepare_signaling(struct drm_device *dev,
+ 	if (arg->flags & DRM_MODE_ATOMIC_TEST_ONLY)
+ 		return 0;
  
- 	const struct drm_plane_state *pstate;
- 	struct drm_plane *plane;
+ 	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
+ 		s32 __user *fence_ptr;
++		bool page_flip_event;
  
- 	int rc = 0;
-+	int i;
+ 		fence_ptr = get_out_fence_for_crtc(crtc_state->state, crtc);
  
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
- 
-+	/*
-+	 * The CRC source is set on the current state by
-+	 * dpu_crtc_set_crc_source(), and a duplicated state carries it
-+	 * over, along with the vblank reference taken for it. A state
-+	 * created through atomic_create_state() comes with
-+	 * DPU_CRTC_CRC_SOURCE_NONE, which would stall an ongoing capture
-+	 * and leak that reference when the capture gets closed, so carry
-+	 * them over too.
-+	 */
-+	cstate->crc_source = old_cstate->crc_source;
-+	cstate->crc_frame_skip_count = old_cstate->crc_frame_skip_count;
-+
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
- 	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
- 	    crtc_state->color_mgmt_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
-+	} else if (crtc_state->enable && !cstate->num_mixers) {
-+		/*
-+		 * A CRTC that keeps its configuration keeps its mixers.
-+		 * A duplicated state carries them over, but a state
-+		 * created through atomic_create_state() comes with
-+		 * none, so copy them from the current state like a
-+		 * duplicated state would, to make sure the checks and
-+		 * the commit see the mixers in use.
-+		 *
-+		 * Only do so for a CRTC that stays enabled:
-+		 * dpu_crtc_assign_resources() returns right after
-+		 * dpu_rm_release() for a disabled one, leaving the mixers
-+		 * it just released behind in the state it was given.
-+		 *
-+		 * mixer_op_mode isn't copied: _dpu_crtc_blend_setup()
-+		 * zeroes it before use, and it can be doing so on the
-+		 * current state from the commit tail of a previous
-+		 * nonblocking commit while we get here.
-+		 */
-+		for (i = 0; i < old_cstate->num_mixers; i++) {
-+			cstate->mixers[i].hw_lm = old_cstate->mixers[i].hw_lm;
-+			cstate->mixers[i].lm_ctl = old_cstate->mixers[i].lm_ctl;
-+			cstate->mixers[i].hw_dspp = old_cstate->mixers[i].hw_dspp;
-+		}
-+		cstate->num_mixers = old_cstate->num_mixers;
- 	}
- 
- 	if (crtc_state->planes_changed || crtc_state->zpos_changed) {
- 		if (dpu_use_virtual_planes)
- 			rc = dpu_crtc_reassign_planes(crtc, crtc_state);
-@@ -1580,10 +1620,27 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 
- 		if (!pstate->visible)
- 			continue;
- 
- 		dpu_pstate->needs_dirtyfb = needs_dirtyfb;
+-		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT || fence_ptr) {
++		page_flip_event = arg->flags & DRM_MODE_PAGE_FLIP_EVENT;
 +
 +		/*
-+		 * The bandwidth and clock of a plane are only computed
-+		 * when it is committed, so the performance check below
-+		 * relies on a duplicated state carrying the ones of the
-+		 * current state. A created plane state comes with none,
-+		 * which would make the check see a CRTC that needs no
-+		 * bandwidth and lower the interconnect vote at the end of
-+		 * the commit while the planes keep being scanned out.
++		 * A commit with the DRM_MODE_ATOMIC_RESET flag contains
++		 * every CRTC of the device or lease, even the ones that are
++		 * disabled before and after the commit. Those can't report
++		 * a page flip, and drm_atomic_crtc_check() would reject the
++		 * whole commit, so don't attach any event to them.
 +		 */
-+		if (!dpu_pstate->plane_fetch_bw && !dpu_pstate->plane_clk) {
-+			struct dpu_plane_state *dpu_old_pstate =
-+				to_dpu_plane_state(drm_atomic_get_old_plane_state(state, plane));
++		if (page_flip_event && !fence_ptr &&
++		    (arg->flags & DRM_MODE_ATOMIC_RESET) &&
++		    !crtc_state->active) {
++			struct drm_crtc_state *old_crtc_state;
 +
-+			dpu_pstate->plane_fetch_bw = dpu_old_pstate->plane_fetch_bw;
-+			dpu_pstate->plane_clk = dpu_old_pstate->plane_clk;
++			old_crtc_state = drm_atomic_get_old_crtc_state(state, crtc);
++			page_flip_event = old_crtc_state->active;
 +		}
++
++		if (page_flip_event || fence_ptr) {
+ 			struct drm_pending_vblank_event *e;
+ 
+ 			e = create_vblank_event(crtc, arg->user_data);
+ 			if (!e)
+ 				return -ENOMEM;
+ 
+ 			crtc_state->event = e;
+ 		}
+ 
+-		if (arg->flags & DRM_MODE_PAGE_FLIP_EVENT) {
++		if (page_flip_event) {
+ 			struct drm_pending_vblank_event *e = crtc_state->event;
+ 
+ 			ret = drm_event_reserve_init(dev, file_priv, &e->base,
+ 						     &e->event.base);
+ 			if (ret) {
+@@ -1492,11 +1511,12 @@ static int prepare_signaling(struct drm_device *dev,
+ 			}
+ 
+ 			crtc_state->event->base.fence = fence;
+ 		}
+ 
+-		c++;
++		if (page_flip_event)
++			c++;
  	}
  
- 	atomic_inc(&_dpu_crtc_get_kms(crtc)->bandwidth_ref);
+ 	for_each_new_connector_in_state(state, conn, conn_state, i) {
+ 		struct drm_out_fence_state *f;
+ 		struct dma_fence *fence;
+@@ -1669,10 +1689,17 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
+ 		drm_dbg_atomic(dev,
+ 			       "commit failed: page-flip event requested with test-only commit\n");
+ 		return -EINVAL;
+ 	}
  
- 	rc = dpu_core_perf_crtc_check(crtc, crtc_state);
++	if ((arg->flags & DRM_MODE_ATOMIC_RESET) &&
++	    (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC)) {
++		drm_dbg_atomic(dev,
++			       "commit failed: reset cannot be combined with async flip\n");
++		return -EINVAL;
++	}
++
+ 	state = drm_atomic_commit_alloc(dev);
+ 	if (!state)
+ 		return -ENOMEM;
+ 
+ 	drm_modeset_acquire_init(&ctx, DRM_MODESET_ACQUIRE_INTERRUPTIBLE);
+@@ -1684,10 +1711,21 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
+ 	copied_objs = 0;
+ 	copied_props = 0;
+ 	fence_state = NULL;
+ 	num_fences = 0;
+ 
++	if (arg->flags & DRM_MODE_ATOMIC_RESET) {
++		if (!drm_atomic_implements_create_state(dev)) {
++			ret = -EOPNOTSUPP;
++			goto out;
++		}
++
++		ret = drm_atomic_commit_fill_with_defaults(file_priv, state);
++		if (ret)
++			goto out;
++	}
++
+ 	for (i = 0; i < arg->count_objs; i++) {
+ 		uint32_t obj_id, count_props;
+ 		struct drm_mode_object *obj;
+ 
+ 		if (get_user(obj_id, objs_ptr + copied_objs)) {
+diff --git a/drivers/gpu/drm/drm_ioctl.c b/drivers/gpu/drm/drm_ioctl.c
+index 9039a39c4324..f666a13da6bf 100644
+--- a/drivers/gpu/drm/drm_ioctl.c
++++ b/drivers/gpu/drm/drm_ioctl.c
+@@ -31,10 +31,11 @@
+ #include <linux/export.h>
+ #include <linux/nospec.h>
+ #include <linux/pci.h>
+ #include <linux/uaccess.h>
+ 
++#include <drm/drm_atomic.h>
+ #include <drm/drm_auth.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
+ #include <drm/drm_ioctl.h>
+@@ -302,10 +303,14 @@ static int drm_getcap(struct drm_device *dev, void *data, struct drm_file *file_
+ 		break;
+ 	case DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP:
+ 		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
+ 			     dev->mode_config.async_page_flip;
+ 		break;
++	case DRM_CAP_ATOMIC_RESET:
++		req->value = drm_core_check_feature(dev, DRIVER_ATOMIC) &&
++			     drm_atomic_implements_create_state(dev);
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+ 	return 0;
+ }
+diff --git a/include/uapi/drm/drm.h b/include/uapi/drm/drm.h
+index bc7ef7684099..b6e2f2edd122 100644
+--- a/include/uapi/drm/drm.h
++++ b/include/uapi/drm/drm.h
+@@ -793,10 +793,20 @@ struct drm_gem_change_handle {
+  * If set to 1, the driver supports &DRM_MODE_PAGE_FLIP_ASYNC for atomic
+  * commits.
+  */
+ #define DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP	0x15
+ 
++/**
++ * DRM_CAP_ATOMIC_RESET
++ *
++ * If set to 1, the driver supports the &DRM_MODE_ATOMIC_RESET flag in
++ * &DRM_IOCTL_MODE_ATOMIC commits. When supported, userspace can pass that
++ * flag to reset all KMS object states to their defaults before applying
++ * property changes.
++ */
++#define DRM_CAP_ATOMIC_RESET	0x16
++
+ /* DRM_IOCTL_GET_CAP ioctl argument type */
+ struct drm_get_cap {
+ 	__u64 capability;
+ 	__u64 value;
+ };
+diff --git a/include/uapi/drm/drm_mode.h b/include/uapi/drm/drm_mode.h
+index ed1a660a3dfd..ef55f75d7bd4 100644
+--- a/include/uapi/drm/drm_mode.h
++++ b/include/uapi/drm/drm_mode.h
+@@ -1326,10 +1326,29 @@ struct drm_mode_destroy_dumb {
+  * To the best of the driver's knowledge, visual artifacts are guaranteed to
+  * not appear when this flag is not set. Some sinks might display visual
+  * artifacts outside of the driver's control.
+  */
+ #define DRM_MODE_ATOMIC_ALLOW_MODESET 0x0400
++/**
++ * DRM_MODE_ATOMIC_RESET
++ *
++ * Reset all KMS object states (CRTCs, planes, connectors, color operations)
++ * to their default values before applying the properties in this commit.
++ * Properties not explicitly included in the commit will remain at their
++ * defaults (CRTCs inactive, planes disabled, connectors unbound, etc.).
++ *
++ * CRTCs that are disabled before and after the commit won't send any
++ * &DRM_MODE_PAGE_FLIP_EVENT.
++ *
++ * On a lease, only the objects part of that lease are reset. Partial
++ * pipelines aren't supported: if one of the leased planes or connectors
++ * is bound to a CRTC that isn't leased, or if a leased CRTC drives a
++ * plane or a connector that isn't, the commit fails with -EACCES.
++ *
++ * This flag cannot be combined with &DRM_MODE_PAGE_FLIP_ASYNC.
++ */
++#define DRM_MODE_ATOMIC_RESET 0x0800
+ 
+ /**
+  * DRM_MODE_ATOMIC_FLAGS
+  *
+  * Bitfield of flags accepted by the &DRM_IOCTL_MODE_ATOMIC IOCTL in
+@@ -1338,11 +1357,12 @@ struct drm_mode_destroy_dumb {
+ #define DRM_MODE_ATOMIC_FLAGS (\
+ 		DRM_MODE_PAGE_FLIP_EVENT |\
+ 		DRM_MODE_PAGE_FLIP_ASYNC |\
+ 		DRM_MODE_ATOMIC_TEST_ONLY |\
+ 		DRM_MODE_ATOMIC_NONBLOCK |\
+-		DRM_MODE_ATOMIC_ALLOW_MODESET)
++		DRM_MODE_ATOMIC_ALLOW_MODESET |\
++		DRM_MODE_ATOMIC_RESET)
+ 
+ struct drm_mode_atomic {
+ 	__u32 flags;
+ 	__u32 count_objs;
+ 	__u64 objs_ptr;
 
 -- 
 2.56.1
