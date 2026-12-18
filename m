@@ -1,108 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609025;
-	b=zkX3U7DZW2S2ZFQ3CkQrXXzitNg7m8ithMMfeCOWfoyDhJ+2w6fAP/bml1LQy8orr2NI
-	 bM1Y+Nvv7NeGMamCF62fARx2wnBOcc+LSQ8VDO6jwG0UorV/ZlLc0SP7Ho7z0vAO8nfJl
-	 g7dJgK2BDoFmVEE23di2FcPCS+W0l1SXHx2ny8LKqbWv9pLi9DMN6y0HiEz1QNUF2dOcr
-	 HoEwVAlTr3m4/TFNyWRjEcm1aTQcW9P5rNYJfvK8/hSq1zsRw+mX0HW4jzND+YjoJEJYd
-	 /OXHOXub82L9CYT4xOMLpzDtQCj51flayBwOwfrdSI7Ohw+qVxV0tA2nDzYDYqyFtdA==
+	t=1797609098;
+	b=3anCarR3dRIzHpeaqnMIPXnHu9CNu9JWMT0RQSsahX3MitsKSU74dqyC/Jl98vV8pzvP
+	 X9EHil3fUV4dIjgLmzClycmHhEjQ2v/AmF4nDl+QoEgF8+y38kfg/+Vyr3ydZSKUCpvEI
+	 j1CqihtmJoE0J76+/OX8WLExX/LGo3zYQv0awxv/wHB88S8amJzKIvUBgmiMcNzfuWNtV
+	 PmiqfzZ1wrHdE6r/NEKs9JWqdmm7qlERf8CObHM6tS29QMrMKlfeKpU4h2g13UwiOxlER
+	 syguoT69BBv0hizGFVbpv15uDQvAzTzTHpc/WxfLFVXiby/Ud0QHpWwMRqxpZfbRv4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1dQxrwjqMw5BPkq8Ai+LV+aTb6DrVvoTNcrczNHUpvY=;
-	b=RiWpR11rXnvy/T3tZraXUhD/3EUeWPuQjIOzre7nr40ZYK2bx3H7LWsPKH+H3SUkhGVs
-	 phO3UwbA1Q6jJ06wmodSII2F78BABApUNxkUGNIllAPnBuHLMFhUBVmecYFLOcLAGeBEG
-	 4AvEZbgS5K9e0SoizzMVIfTUok11P1PzqDZivJoKWFTAQO3dtQV2Yn9uTVI8aPdG9xWCC
-	 eAQ3q4j5kd+NH3gepqYKSbtRUl/ActpWG06u+J8sFE0dwAO+XymuXiDEAXOT5826XYwjT
-	 itcK6wAa6a7zEeM1UXHo0oWNYdqTtrM7XUqVCMXR/dhxAA5jpyUcGqmBiEnTKiDcd1g==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=JHti6nmaJMcfmLbIo65+1uMs0Hhv9FLbHqu5NWUS0HM=;
+	b=w99GcS9X+ZdTzodzdwAAcg5ap6FZpjQnULyim6xE+O8pTSOqEjfSczn45tKTB/bbpNgd
+	 +ElcK3k3NOtMHgwnfJRcqzs4MbxAlNQU2+0slLMdpjxFkGGEQ/ZNS4GpCbUN1dExtOQe2
+	 Mr6IF0qUq6DTWyZEnboLpEc9rYPRMDY/0Eqkykv/wCXVhNtCXpyFogZ04Ko3Ah1gJb4oA
+	 JgQGtLfjZBBkS9w4gofp7UdqzVBonOFo+yQMiDv7Jchj0LgzLbrTUN4qQty9giYuT6qOP
+	 kNylNH5hPLGAE06YP5/H2Rz//6PPl130iLSYoxLOuVVujLW1cDt4rBZkBA7XQHWMoow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="oT55Q/sN";
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H4S9iVaU;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8AB606A68D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E8AB606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA7D606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA7D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oT55Q/sN
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1160681a12.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:50:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H4S9iVaU
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so298346b3a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:51:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797609023; x=1798213823; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1dQxrwjqMw5BPkq8Ai+LV+aTb6DrVvoTNcrczNHUpvY=;
-        b=oT55Q/sNbpeoAVVhbBZCe5Syw2wIlA5xNvxSO1S4yuJCNPaRTp6iTsaBLAc+oI30Wz
-         qJxEtWvP1mrCEMJgjjv42U1IfFuDVYMHnR+PARWpGCOoQtFpPYvswcWiCjlEQKkYQFge
-         3wzwrw4laMW0PXAzWHRW+RX/sUdBPkdBopaylGTox6lOvcE/8a1PyVVMsuMYGFM1e2YN
-         RYTizznB9xdDe3JZ2z51wN1J7Nf4oPal8dPqkC1AOPHSgtchMGnMV4HfWU5eZFjxwtFW
-         edhnw2feWgzlVIZM0PXAbzZIB31RH7CNTyDRBfEH01t7mu7RzI5zNrIYNpun99z24j8Z
-         9h7g==
+        d=linaro.org; s=google; t=1797609097; x=1798213897; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JHti6nmaJMcfmLbIo65+1uMs0Hhv9FLbHqu5NWUS0HM=;
+        b=H4S9iVaUhsAQFvEsuJcsNw3R2IXJP7StMG0HblrbC3cFGGoWfz2IZc4hemIyR6CdCH
+         WL0cVR0uR8njxI08EsWScCyn3lc/ds4uxy+5pg7ldEQvPZhaB8facEzu9Wh9o5pGnnDz
+         +fiY7Cutpv5OT+hS+858GSyjfuTNbQSiFv6qwdykNP7yYqAAMFy4w6nOPntxywaTs7eE
+         Bom6JHscsqsRx4+L0qC9EYjT4FRNFohcvxSzMeNYoFpwQISYoyanJGGnMv48rofhkPC7
+         J474SJ6XvDJbcOjAPkZiSOm/WczRVfrmjQnmiIPneLusSenwdIe5lVKABnDwnDvYiHXD
+         epdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797609023; x=1798213823;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1dQxrwjqMw5BPkq8Ai+LV+aTb6DrVvoTNcrczNHUpvY=;
-        b=aLqqJc2yVD/ZYnaf5bvhU352JXVdYg3RXfCJkXExwZXhwboUe3Knjgl3jVGeF8keem
-         vZ3C3SuQiI4hvIGvn3s2W3A35Ja3nTDuqZAHlJdvMIUzM8w+FLkrqFb5IyG5qgQC9ne5
-         ul/eEWsqZBBMIKBZQg0x8n9pkbULVQRu7Ik/LQWqnXpigAuw+Ki30K0rv1uNTvUh6054
-         Ur2lhERv1aO6gUgLvGgrSzhwoa2EQ5FhqOFZ2rThZ2DWjM0r4U+Twyp2eMMPQeDZbMLU
-         WtRfIyobnrL/7QfBRD5WGjQjN1JE4FMCdu8oT3iZLp8wXdpnzinHRPkCPLHumeTfhI3h
-         wc/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHyLqoLt4HvgyhqGpNP7/DC5g6rSC9OILz/4Cl7TPmoH4JBH2vkQIO20HR5kE1Weg8rfsMP/ERmHwgXv7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoOJlSZSJgLCVeBSMTlepzVTUZZLA8nLbeQY8K+Ch8m2ieWNNC
-	ebBI6kLLQNeMn7KlE7J605tqKZHNKgQAQ0eX49b+11H4TCzPbtXcrzXytvBuI+cVXw==
-X-Gm-Gg: AZFdTZdhBWw8864tcKsQiiAx8476zH7ecRj3MwDG4wgjb5SMQHHyaYnHqo+oxGJObNk
-	7awCHCv8KNuCJFk+4mo5IoO1teffUcivVuPFPWSliVGX2zljZMjb4qpYceVBdZj6XNrWwaOR9hX
-	b87nj3X+mvz3mGyuWo9XojT2TbYIIjbLqium6cVLmLkyRWHWk6+vZLLnJQXyI0X8CzMKAP4jbFP
-	QZI1I60RU2FP5dbSBx0n2nbk3vJz4gKOzSdbJopPZLLnY5VAwSOF1iTBagoWIMtgBl7PSkSVqio
-	w/vN9HA2j9YW77mRerKQdGoH0GiVjqToJAB/cdtx7coZIplcf/T+tcDXUBAg4IbbbSFCSEKRrfX
-	P3ePffPTX5rr9JdIzEhPFB8uNnXfQPBb5AyJuRpzANQIsTTJ7WlPVcR2DWPqsvs7m1rJHUJVTdR
-	qBxhtHfjskZqRxkfk6CMsY2/nnN5EVSsezXIQVrvhVEtW7h3Xm03Yv1R2kQ6nX5lo/EYZjE6uyX
-	Yfc9/o/N6y0YUAD+MsPARZOkIMDFirE603HQg8uszQpHqSjKrwxky2JkrhcxGtq8HUprr25AHp6
-	s0Ss4WxfJR5W2ThDelpouhwInbNlKnNQ5uQgI7HgIj+e7+IpejhmIAt5BXelDPjuqEQiKlVaAVO
-	lwXJWQeZrjW7OZ9kAVr+5WPZHXohXUo880XPpWRKEFs9FRH/ZLQPNqaGJd432YmPLhjlIpzoYIF
-	nljDF/6t5xrqEMWO6h5y4lwFcAevYfryxQPtssj9e/NK5GVOTejEE0f2mOe0wKGuCArny/cfL36
-	6CZS6TwVR+S1bZwINT/n2fZltSU19k+DVqVce3GqLGPNuamyyuxPNxom+zRZb/WrllQexOTVVie
-	H2I5ElqEsvGEXnLxYbY7DCs1r5sCJ+9I4bY=
-X-Received: by 2002:a05:6402:cd82:b0:6bb:579a:c506 with SMTP id 4fb4d7f45d1cf-6cdb08dacc1mr197909a12.2.1797609023376;
-        Fri, 18 Dec 2026 07:50:23 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8fe82325asm3317506a12.13.2026.12.18.07.50.21
+        d=1e100.net; s=20260707; t=1797609097; x=1798213897;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JHti6nmaJMcfmLbIo65+1uMs0Hhv9FLbHqu5NWUS0HM=;
+        b=ubsClDgtrNx9l43F0uVMNpTSPMYOClgrEnHiCtivE3E9y3q4gMzEsiVm15hH3ojHqr
+         Q5JnMAtz1p57Xmd1l+oRkXrytF8C7Zuikg7VwK+L6TL5QB5GJyKUFKxwwqm3NrfTijjm
+         iDBpogOqe12MdUmfMWUW7CvFYAo3JS6isIsZi1r6Vegsmof+oInEByNAXY6OxGRizpPk
+         v//CL/sZKsIGFWBEGz16bbEvYuPcm6jMXxM2N3cDKCZ8wqXCy84Qi3MH7VwiP0KFNlZJ
+         47C0RrtAY/qjqklpxqOiTLlvSrLu8I8RfbT3jqLnGv0itg4GYrmNf2FBHM+yvhhKBSTY
+         PG+w==
+X-Forwarded-Encrypted: i=1; AL+hErFn9iMC9VGN4zfzIdAcx4L5YQDEwJyAakZQPlK5QQ7RW6wp/TccwrQeYPBEP13xZ7nu82wCS3w2bNEKkJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFE6GgiZnOG+rfrdfSgU6NXGucuGSRXBv3asHQ/U0yCh/dihpQz
+	9i15GmuQaTasZsHhqczAS1Wx2ZwM0zeOvYx2zDPJbQncC7VoHkDDjj5n5TPJHCG7LLA=
+X-Gm-Gg: AZFdTZc2gx/z6m305KRY1FU2liCp4FHmVO7NEs8WLzL/yikFEGgHMzIzS6I3ndBQG0g
+	dtg5mUlTt2XQqM2x7559icZ3TNg+myb5H/6aIf2cCvOW9vxAKjDGknx+BbPilIYl4cvVzCboSme
+	PJL9otjV0kvrXJ2JirOOjMfitPasIqjiInsUA9RlRaVyF0+veeUQMFMGrqR4e8/fPnBvTFAsJJT
+	PlSzzm9mF+olAZJV3XKiyNs1K1Z9JmSOllv+8T+nhjKwFmBemNyE3+rLwQYcSFnIpaHqY4sA25u
+	eyz2RT0ocslrDZZyibBt5PhkY+9wf12KRFctPRC4Ee0Xz34FWnCdFpvywKeschRRhBzHcPzAYFl
+	xjCs6raUOdd0LOV+FopYshiNQNVsd9fSqeGxXBFz5eYrdEBX1HPXRpt75W/GMdkhQbYpVrIYx5f
+	kATZQJV56oQg3esVgl3qv8kH7A/Lj6Ayzxf2reFkJgeeh/vey5CggWHqVqVjaUTDb0XzAlt97ke
+	3RU8K2uGzwiFGQvkJmssMCGc0N1kLOyfWfvSDJ+qVxq/2DZVNpiKQFqByUNji+t+c67q9KCDNBt
+	IeU6H1Y8Ot+h7DaMBaJQNiiF2uMzexiBxAb8siWyiy9kkQ9eVn78dQ==
+X-Received: by 2002:a17:90b:5112:b0:3b9:53ac:c603 with SMTP id 98e67ed59e1d1-3b98f6bf32emr2081860a91.45.1797609096233;
+        Fri, 18 Dec 2026 07:51:36 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:34e4:bd70:3581:42ba])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b23d1esm137802a91.9.2026.12.18.07.51.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:50:22 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org,
-	linux-hyperv@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] hv_netvsc: fall back to one queue when a sub channel fails to open
-Date: Fri, 18 Dec 2026 16:50:18 +0100
-Message-ID: <20261218155018.993217-3-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218155018.993217-1-julius@bairaktaris.de>
-References: <20261218155018.993217-1-julius@bairaktaris.de>
+        Fri, 18 Dec 2026 07:51:35 -0800 (PST)
+Date: Fri, 18 Dec 2026 09:51:32 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Arnaud POULIQUEN <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v24 4/6] remoteproc: Add TEE support
+Message-ID: <ayVWhMZf_WBgkRZX@p14s>
+References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
+ <20261211-rproc_tee_v23-b4-v24-4-d447103b16aa@foss.st.com>
+ <ayFhesJ3wl-nGzuI@p14s>
+ <8d195f23-c002-4d04-acfe-777ee62429de@foss.st.com>
+ <ayQSUHcux-_pezRY@p14s>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,342 +109,1141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayQSUHcux-_pezRY@p14s>
 
-netvsc_sc_open() counts a sub channel in open_chn even when vmbus_open()
-fails, for example when the order-8 ring buffer allocation fails in a
-guest with fragmented memory. The channel stays in chan_table with no
-ring buffer and a disabled NAPI, and rndis_set_subchannel() goes on as if
-it had opened.
+On Thu, Dec 17, 2026 at 10:48:16AM -0600, Mathieu Poirier wrote:
+> On Wed, Dec 16, 2026 at 04:39:02PM +0100, Arnaud POULIQUEN wrote:
+> > On 12/15/26 16:49, Mathieu Poirier wrote:
+> > > On Fri, Dec 11, 2026 at 02:51:54PM +0100, Arnaud Pouliquen wrote:
+> > > > Add a remoteproc TEE (Trusted Execution Environment) driver that will be
+> > > > probed by the TEE bus. If the associated Trusted application is supported
+> > > > on the secure part, this driver offers a client interface to load firmware
+> > > > by the secure part.
+> > > > This firmware could be authenticated by the secure trusted application.
+> > > > 
+> > > > A specificity of the implementation is that the firmware has to be
+> > > > authenticated and optionally decrypted to access the resource table.
+> > > > 
+> > > > Consequently, the boot sequence is:
+> > > > 
+> > > > 1) rproc_parse_fw --> rproc_tee_parse_fw
+> > > >     remoteproc TEE:
+> > > >     - Requests the TEE application to authenticate and load the firmware
+> > > >       in the remote processor memories.
+> > > >     - Requests the TEE application for the address of the resource table.
+> > > >     - Creates a copy of the resource table stored in rproc->cached_table.
+> > > > 
+> > > > 2) rproc_load_segments --> rproc_tee_load_fw
+> > > >     remoteproc TEE:
+> > > >     - Requests the TEE application to load the firmware. Nothing is done
+> > > >       at the TEE application as the firmware is already loaded.
+> > > >     - In case of recovery, the TEE application has to reload the firmware.
+> > > > 
+> > > > 3) rproc_tee_find_loaded_rsc_table
+> > > >     remoteproc TEE requests the TEE application for the address of the
+> > > >     resource table.
+> > > > 
+> > > > 4) rproc_start --> rproc_tee_start
+> > > >     - Requests the TEE application to start the remote processor.
+> > > > 
+> > > > The shutdown sequence is:
+> > > > 
+> > > > 5) rproc_stop --> rproc_tee_stop
+> > > >     - Requests the TEE application to stop the remote processor.
+> > > > 
+> > > > 6) rproc_tee_release_fw
+> > > >     This function is used to request the TEE application to perform actions
+> > > >     to return to the initial state on stop or on error during the boot
+> > > >     sequence.
+> > > > 
+> > > > Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> > > > ---
+> > > > Version 23 updates:
+> > > > - Drop the TA-UUID compatible node: the TA is discovered on the TEE bus
+> > > >    by UUID only, and st,rproc-tee now references the linaro,optee-tz node.
+> > > >    rproc_tee_register() checks the phandle target compatible instead of
+> > > >    comparing it with an of_node attached to the TEE client device.
+> > > > - Remove uuid_to_str(), of_find_compatible_node() and
+> > > >    device_add_of_node()/device_remove_of_node().
+> > > > - rproc_add() is now called without ctx_lock (deadlock with auto-boot)
+> > > > - teardown paths use mutex_lock()
+> > > > - rproc_tee_unregister() always calls rproc_del()
+> > > > - backend removal under ctx_lock, with sessions closed the resource-table
+> > > >    address and size are checked
+> > > > - REMOTEPROC_TEE is now tristate
+> > > > - rproc_tee_pa_to_da() is removed (no more used since v22).
+> > > > 
+> > > > Version 22 updates:
+> > > > - Revert to version 19, as the st,stm32-rproc-tee compatible has been
+> > > >    rejected. As a consequence, we cannot have a rproc_stm32-tee.c driver
+> > > >    and must reuse the rproc_stm32.c driver.
+> > > > - Protect rproc_to_trproc() with lockdep_assert_held().
+> > > > 
+> > > > Version 21 updates:
+> > > > - introduce uuid_to_str() to comput the compatible from the TEE UUID
+> > > > - update rproc_tee_register() to provide phandle referenced in the
+> > > >    remoteproc driver client.
+> > > > - use device_link_add() to link the remoteproc driver client.
+> > > > 
+> > > > Version 20 updates:
+> > > > - rework probe. the remoteproc-tee now probe the remoteproc devices
+> > > >    defined in device tree as child.
+> > > >    - creation of rproc-service-80a4c275-0a47-4905-8285-1486a9771a08 compatible
+> > > >    - use of of_find_compatible_node() to find node in DT
+> > > >    - use of of_platform_populate() to probe remoteproc devices
+> > > > - remove device_link_add() as now managed by of_platform_populate)
+> > > > - add "auto_boot" parameter in rproc_tee_register()
+> > > > - rename TA_RPROC_FW_CMD_* TEE CMD in  TA_RPROC_CMD_* command
+> > > > - use of DEFINE_MUTEX
+> > > > 
+> > > > Version 19 updates:
+> > > > - rework/fix function headers
+> > > > - use memremap instead of ioremap for the resource table.
+> > > > - realign comments to 80 chars limit, with few exceptions for readability
+> > > > - replace spinlock by mutex and and protect APIs from concurrent access
+> > > > - add support of 64-bit address in rproc_tee_get_loaded_rsc_table()
+> > > > - update copyright year
+> > > > 
+> > > > Version 18 updates
+> > > > Fix warning:
+> > > > warning: EXPORT_SYMBOL() is used, but #include <linux/export.h> is missing
+> > > > ---
+> > > >   drivers/remoteproc/Kconfig          |  11 +
+> > > >   drivers/remoteproc/Makefile         |   1 +
+> > > >   drivers/remoteproc/remoteproc_tee.c | 773 ++++++++++++++++++++++++++++++++++++
+> > > >   include/linux/remoteproc_tee.h      |  88 ++++
+> > > >   4 files changed, 873 insertions(+)
+> > > > 
+> > > > diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+> > > > index 70dec8c3fe4e..dfab4fb2c5ee 100644
+> > > > --- a/drivers/remoteproc/Kconfig
+> > > > +++ b/drivers/remoteproc/Kconfig
+> > > > @@ -32,6 +32,16 @@ config AMD_MBV_BRAM_REMOTEPROC
+> > > >   	  If unsure, say N.
+> > > > +config REMOTEPROC_TEE
+> > > > +	tristate "Remoteproc support by a TEE application"
+> > > 
+> > > "Remoteproc lifecycle handled by a TEE application"
+> > > 
+> > > > +	depends on OPTEE
+> > > > +	help
+> > > > +	  Support a remote processor that is managed by an application running in a Trusted
+> > > 
+> > > "Support for a remote..."
+> > > 
+> > > > +	  Execution Environment (TEE). This application is responsible for loading the remote
+> > > > +	  processor firmware image and managing its lifecycle.
+> > > > +
+> > > > +	  It's safe to say N if the remote processor is not managed by a TEE.
+> > > > +
+> > > >   config IMX_REMOTEPROC
+> > > >   	tristate "i.MX remoteproc support"
+> > > >   	depends on ARCH_MXC
+> > > > @@ -326,6 +336,7 @@ config ST_SLIM_REMOTEPROC
+> > > >   config STM32_RPROC
+> > > >   	tristate "STM32 remoteproc support"
+> > > >   	depends on ARCH_STM32 || COMPILE_TEST
+> > > > +	depends on REMOTEPROC_TEE || !REMOTEPROC_TEE
+> > > >   	select MAILBOX
+> > > >   	help
+> > > >   	  Say y here to support STM32 MCU processors via the
+> > > > diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
+> > > > index 689686de0d41..fb72038d0274 100644
+> > > > --- a/drivers/remoteproc/Makefile
+> > > > +++ b/drivers/remoteproc/Makefile
+> > > > @@ -11,6 +11,7 @@ remoteproc-y				+= remoteproc_sysfs.o
+> > > >   remoteproc-y				+= remoteproc_virtio.o
+> > > >   remoteproc-y				+= remoteproc_elf_loader.o
+> > > >   obj-$(CONFIG_REMOTEPROC_CDEV)		+= remoteproc_cdev.o
+> > > > +obj-$(CONFIG_REMOTEPROC_TEE)		+= remoteproc_tee.o
+> > > >   obj-$(CONFIG_AMD_MBV_BRAM_REMOTEPROC)	+= amd_mbv_bram_rproc.o
+> > > >   obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
+> > > >   obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
+> > > > diff --git a/drivers/remoteproc/remoteproc_tee.c b/drivers/remoteproc/remoteproc_tee.c
+> > > > new file mode 100644
+> > > > index 000000000000..a9e9cdb7f657
+> > > > --- /dev/null
+> > > > +++ b/drivers/remoteproc/remoteproc_tee.c
+> > > > @@ -0,0 +1,773 @@
+> > > > +// SPDX-License-Identifier: GPL-2.0-or-later
+> > > > +/*
+> > > > + * Copyright (C) STMicroelectronics 2025
+> > > > + * Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> > > > + */
+> > > > +
+> > > > +#include <linux/firmware.h>
+> > > > +#include <linux/io.h>
+> > > > +#include <linux/module.h>
+> > > > +#include <linux/of.h>
+> > > > +#include <linux/mutex.h>
+> > > > +#include <linux/remoteproc.h>
+> > > > +#include <linux/remoteproc_tee.h>
+> > > > +#include <linux/slab.h>
+> > > > +#include <linux/tee_drv.h>
+> > > > +
+> > > > +#include "remoteproc_internal.h"
+> > > > +
+> > > > +#define MAX_TEE_PARAM_ARRAY_MEMBER	4
+> > > > +
+> > > > +/*
+> > > > + * Authentication and load of the firmware image in the remote processor
+> > > > + * memories by the TEE. After this step the firmware is installed in destination
+> > > > + * memories, which can then be locked to prevent access by Linux.
+> > > > + *
+> > > > + * [in]  params[0].value.a: remote processor identifier
+> > > > + * [in]  params[1].memref:  buffer containing a temporary copy of the signed
+> > > > + *			    image to load.
+> > > > + */
+> > > > +#define TA_RPROC_CMD_LOAD_FW		1
+> > > > +
+> > > > +/*
+> > > > + * Start the remote processor by the TEE
+> > > > + *
+> > > > + * [in]  params[0].value.a: remote processor identifier
+> > > > + */
+> > > > +#define TA_RPROC_CMD_START		2
+> > > > +
+> > > > +/*
+> > > > + * Stop the remote processor by the TEE
+> > > > + *
+> > > > + * [in]  params[0].value.a: remote processor identifier
+> > > > + */
+> > > > +#define TA_RPROC_CMD_STOP		3
+> > > > +
+> > > > +/*
+> > > > + * Return the address of the resource table, or 0 if not found.
+> > > > + *
+> > > > + * [in]  params[0].value.a: remote processor identifier
+> > > > + * [out] params[1].value.a: 32bit LSB resource table memory address
+> > > > + * [out] params[1].value.b: 32bit MSB resource table memory address
+> > > > + * [out] params[2].value.a: 32bit LSB resource table memory size
+> > > > + * [out] params[2].value.b: 32bit MSB resource table memory size
+> > > > + */
+> > > > +#define TA_RPROC_CMD_GET_RSC_TABLE	4
+> > > > +
+> > > > +/*
+> > > > + * Release remote processor firmware images and associated resources.
+> > > > + * This command should be used in case an error occurs between the loading of
+> > > > + * the firmware images (TA_RPROC_CMD_LOAD_FW) and the starting of the remote
+> > > > + * processor (TA_RPROC_CMD_START) or after stopping the remote processor
+> > > > + * to release associated resources (TA_RPROC_CMD_STOP).
+> > > > + *
+> > > > + * [in]  params[0].value.a: remote processor identifier
+> > > > + */
+> > > > +#define TA_RPROC_CMD_RELEASE_FW		6
+> > > > +
+> > > > +/**
+> > > > + * struct rproc_tee_context - Global TEE backend context
+> > > > + * @rproc_list: List of registered TEE-backed remoteprocs
+> > > > + * @tee_ctx:    TEE context handle
+> > > > + * @dev:        TEE client device
+> > > > + */
+> > > > +struct rproc_tee_context {
+> > > > +	struct list_head	rproc_list;
+> > > > +	struct tee_context	*tee_ctx;
+> > > > +	struct device		*dev;
+> > > > +};
+> > > > +
+> > > > +/**
+> > > > + * struct rproc_tee - TEE remoteproc structure
+> > > > + * @node:       Reference in global list
+> > > > + * @rproc:      Remoteproc reference
+> > > > + * @rproc_id:   remote processor identifier
+> > > > + * @session_id: TEE session identifier
+> > > > + * @session_open: true until the TEE session is closed
+> > > > + */
+> > > > +struct rproc_tee {
+> > > > +	struct list_head node;
+> > > > +	struct rproc *rproc;
+> > > > +	u32 rproc_id;
+> > > > +	u32 session_id;
+> > > > +	bool session_open;
+> > > > +};
+> > > 
+> > > This structure needs to be renamed to "rproc_tee_interface" and added as a
+> > > pointer to struct rproc.  Something like:
+> > > 
+> > > struct rproc {
+> > >          ...
+> > >          rproc_tee_interface *tee_interface;
+> > >          ...
+> > >          ...
+> > > };
+> > 
+> > This was the design up to v15: struct rproc had a pointer to the
+> > TEE context.
+> > 
+> > Bjorn asked for it to be removed in his v15 review [1]:
+> > 
+> >   "TEE is just one specific remoteproc implementation, why does it need
+> >    to infest the core data structure? Do you want a stm32_rproc here as
+> >    well?"
+> > 
+> > So since v16 [2], struct rproc has had no TEE-specific field, and the
+> > per-rproc TEE context (including the TEE phandle and remote processor
+> > identifier) is private to remoteproc_tee.c.
+> >
+> 
+> Thanks for the background information.
+>  
+> > 
+> > I am aligned with Bjorn here; we should avoid this dependency.
+> > 
+> > Do you see any blocker to keeping it this way?
+> > 
+> 
+> No
+> 
+> > If we do not change that, is the "rproc_tee_interface" renaming still
+> > valid?”
+> > 
+> 
+> To me this whole file is about "interfacing" with the TEE world.  @rproc_id,
+> @session_id and @session_open are needed to interface with the TEE world.  It is
+> not mandatory to rename the structure but I think it would add clarity.  
+> 
+> And now that I'm taking a second look at the structure, is @session_open needed?
+> Could a @session_id different than '0' acheive the same result?
+> 
+> > 
+> > [1] https://lore.kernel.org/linux-remoteproc/6fufphs3ajlc7htj74qus6gifdd4yd64l5yjn2zyjrtdezoe4f@cqbbzg63acv4/
+> > [2] https://lore.kernel.org/linux-remoteproc/yvax326sikpqkaygfldunjpziwwlwccfzmi6r5ikaqoyvfvama@w7kifjv5yt47/
+> > 
+> > > 
+> > > Moreover, I suggest moving tee_phandle from stm32_rproc to struct
+> > > rproc_tee_interface.
+> > 
+> > i'm not sure that it make sense here. The remoteproc_tee driver does
+> > not need it, and the structure is private so the rproc_stm32 driver
+> > has no access to the structure.
+> > What I propose for v25 is to replace tee_phandle in stm32_rproc by a bolean
+> > such as "tee_mode".
+> > 
+> > Does is seems ok to you?
+> 
+> The reason behind suggesting the above, and the integration of struct
+> rproc_tee_interface into struct rproc, was to get rid of rproc_tee_register().
+> I really don't like how a platform driver has to call rproc_add() when dealing
+> with a non-secure lifecycle and rproc_tee_register() otherwise.  My goal was to
+> call rproc_add() and let the core deal with the specifics.
+> 
+> I'm also fine with not proceeding that way.  But I would like to see rproc_add()
+> coming out of rproc_tee_register(), simply call both from the platform driver.
+> And since rproc_tee_register() opens a session with the TEE, I suggest renaming
+> it rproc_tee_open_session().
 
-The next netvsc_detach() or netvsc_close() then hangs in
-netvsc_wait_until_empty(), with RTNL held: napi_synchronize() waits for
-NAPI_STATE_SCHED to clear, and a disabled NAPI keeps it set.
+And thinking about this further, the comment in rproc_fw_boot() [1] is very
+enlightening, i.e, "Prepare rproc for firmware loading if needed".  If we call
+rproc_tee_open_session() from stm32_rproc_tee_prepare(), we don't have to call
+it before rproc_add().  That way we get rid of a clumsy first step and the extra
+steps associated with interfacing with a TEE naturally integrate to the current
+remote processor flow.
 
-  hv_netvsc ... eth0: sub channel open failed: -12
-  task:GnsEngine state:D
-   msleep+0x38/0x60
-   netvsc_wait_until_empty+0x49/0x100
-   netvsc_detach+0x135/0x1b0
-   netvsc_change_mtu+0xb9/0x120
+[1]. https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/remoteproc/remoteproc_core.c#L1399
 
-netvsc_device_remove() would also call napi_disable() on it a second
-time, which never returns either.
 
-Record in netvsc_sc_open() which sub channels opened, and fall back to
-one queue unless all of them did. A sub channel that opened cannot be
-closed on its own; vmbus_close() closes it together with the primary
-channel. So when one opened, both callers set the device up again with
-one channel, as netvsc_set_channels() does: netvsc_attach() removes and
-adds the device, and netvsc_subchan_work(), where the device may already
-be up, detaches and attaches it. When none opened, they only drop to one
-channel. Either way the device keeps the channel maximum the host
-offers, so ethtool -L can raise the count again, and its indirection
-table points at the one queue. netvsc_subchan_work() takes the device
-info it needs for this before it asks for the sub channels.
-
-netvsc_attach() now sets the real queue counts to 1 whenever the device
-ends up with one channel, which also covers ethtool -L combined 1; that
-kept the previous counts before. netvsc_subchan_work() runs only after
-probe, which set them to 1.
-
-If adding the device again fails, it is left without a netvsc_device, as
-after a channel or MTU change whose restore fails: netvsc_attach()
-returns the error to its caller, and netvsc_subchan_work() logs it.
-
-Fixes: 7b2ee50c0cd5 ("hv_netvsc: common detach logic")
-Link: https://github.com/microsoft/WSL/issues/41622
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2:
-- record which sub channels opened in netvsc_sc_open() instead of reading
-  the vmbus channel state (Sashiko: use-after-free, false match on the
-  primary channel)
-- when a sub channel opened, set the device up again with one channel;
-  keep the host's channel maximum; one-queue indirection table (Sashiko:
-  ethtool -L, stale indirection table, opened sub channels left open)
-- set the real queue counts to 1 whenever the device ends up with one
-  channel
-v1: https://lore.kernel.org/netdev/20261114220358.5429-1-julius@bairaktaris.de/
-
- drivers/net/hyperv/hyperv_net.h   |  4 ++
- drivers/net/hyperv/netvsc.c       | 32 ++++++++----
- drivers/net/hyperv/netvsc_drv.c   | 86 ++++++++++++++++++++++++++++---
- drivers/net/hyperv/rndis_filter.c | 32 +++++++++++-
- 4 files changed, 134 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index c6033c4a8fb64..92c7d9424503c 100644
---- a/drivers/net/hyperv/hyperv_net.h
-+++ b/drivers/net/hyperv/hyperv_net.h
-@@ -227,6 +227,9 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
- int netvsc_alloc_recv_comp_ring(struct netvsc_device *net_device, u32 q_idx);
- void netvsc_device_remove(struct hv_device *device);
- void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn);
-+bool netvsc_subchan_opened(const struct netvsc_device *nvdev);
-+void netvsc_subchan_setup(struct net_device *ndev,
-+			  struct netvsc_device *nvdev);
- int netvsc_send(struct net_device *net,
- 		struct hv_netvsc_packet *packet,
- 		struct rndis_message *rndis_msg,
-@@ -1145,6 +1148,7 @@ struct netvsc_channel {
- 	struct bpf_prog __rcu *bpf_prog;
- 	struct xdp_rxq_info xdp_rxq;
- 	bool xdp_flush;
-+	bool opened;	/* sub channel opened by netvsc_sc_open() */
- 
- 	struct netvsc_stats_tx tx_stats;
- 	struct netvsc_stats_rx rx_stats;
-diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index a9d7afce4a753..a830018ee4ab5 100644
---- a/drivers/net/hyperv/netvsc.c
-+++ b/drivers/net/hyperv/netvsc.c
-@@ -112,6 +112,25 @@ void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
- 	nvdev->num_chn = num_chn;
- }
- 
-+/**
-+ * netvsc_subchan_opened - check whether a sub channel of a device opened
-+ * @nvdev: the netvsc device
-+ *
-+ * Return: true if netvsc_sc_open() opened one of the sub channels below
-+ * @nvdev->num_chn.
-+ */
-+bool netvsc_subchan_opened(const struct netvsc_device *nvdev)
-+{
-+	u32 i;
-+
-+	for (i = 1; i < nvdev->num_chn; i++) {
-+		if (nvdev->chan_table[i].opened)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- /* Worker to setup sub channels on initial setup
-  * Initial hotplug event occurs in softirq context
-  * and can't wait for channels.
-@@ -121,7 +140,6 @@ static void netvsc_subchan_work(struct work_struct *w)
- 	struct netvsc_device *nvdev =
- 		container_of(w, struct netvsc_device, subchan_work);
- 	struct rndis_device *rdev;
--	int ret;
- 
- 	/* Avoid deadlock with device removal already under RTNL */
- 	if (!rtnl_trylock()) {
-@@ -130,16 +148,8 @@ static void netvsc_subchan_work(struct work_struct *w)
- 	}
- 
- 	rdev = nvdev->extension;
--	if (rdev) {
--		ret = rndis_set_subchannel(rdev->ndev, nvdev, NULL);
--		if (ret == 0) {
--			netif_device_attach(rdev->ndev);
--		} else {
--			/* fallback to only primary channel */
--			netvsc_drop_channels(nvdev, 1);
--			nvdev->max_chn = 1;
--		}
--	}
-+	if (rdev)
-+		netvsc_subchan_setup(rdev->ndev, nvdev);
- 
- 	rtnl_unlock();
- }
-diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index beaa67c0c9194..ff30a9f2969c7 100644
---- a/drivers/net/hyperv/netvsc_drv.c
-+++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -976,17 +976,13 @@ static void netvsc_devinfo_put(struct netvsc_device_info *dev_info)
- 	kfree(dev_info);
- }
- 
--static int netvsc_detach(struct net_device *ndev,
--			 struct netvsc_device *nvdev)
-+static int __netvsc_detach(struct net_device *ndev,
-+			   struct netvsc_device *nvdev)
- {
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hdev = ndev_ctx->device_ctx;
- 	int ret;
- 
--	/* Don't try continuing to try and setup sub channels */
--	if (cancel_work_sync(&nvdev->subchan_work))
--		netvsc_drop_channels(nvdev, 1);
--
- 	netvsc_xdp_set(ndev, NULL, NULL, nvdev);
- 
- 	/* If device was up (receiving) then shutdown */
-@@ -1015,14 +1011,26 @@ static int netvsc_detach(struct net_device *ndev,
- 	return 0;
- }
- 
-+static int netvsc_detach(struct net_device *ndev,
-+			 struct netvsc_device *nvdev)
-+{
-+	/* Don't try continuing to try and setup sub channels */
-+	if (cancel_work_sync(&nvdev->subchan_work))
-+		netvsc_drop_channels(nvdev, 1);
-+
-+	return __netvsc_detach(ndev, nvdev);
-+}
-+
- static int netvsc_attach(struct net_device *ndev,
- 			 struct netvsc_device_info *dev_info)
- {
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hdev = ndev_ctx->device_ctx;
-+	struct netvsc_device_info one_chn;
- 	struct netvsc_device *nvdev;
- 	struct rndis_device *rdev;
- 	struct bpf_prog *prog;
-+	bool reopen;
- 	int ret = 0;
- 
- 	nvdev = rndis_filter_device_add(hdev, dev_info);
-@@ -1032,13 +1040,31 @@ static int netvsc_attach(struct net_device *ndev,
- 	if (nvdev->num_chn > 1) {
- 		ret = rndis_set_subchannel(ndev, nvdev, dev_info);
- 
--		/* if unavailable, just proceed with one queue */
-+		/*
-+		 * If unavailable, proceed with one queue. A sub channel that
-+		 * opened is closed only together with the primary channel, so
-+		 * then set the device up again with one channel.
-+		 */
- 		if (ret) {
-+			reopen = netvsc_subchan_opened(nvdev);
- 			netvsc_drop_channels(nvdev, 1);
--			nvdev->max_chn = 1;
-+			if (reopen) {
-+				rndis_filter_device_remove(hdev, nvdev);
-+
-+				one_chn = *dev_info;
-+				one_chn.num_chn = 1;
-+				nvdev = rndis_filter_device_add(hdev, &one_chn);
-+				if (IS_ERR(nvdev))
-+					return PTR_ERR(nvdev);
-+			}
- 		}
- 	}
- 
-+	if (nvdev->num_chn == 1) {
-+		netif_set_real_num_tx_queues(ndev, 1);
-+		netif_set_real_num_rx_queues(ndev, 1);
-+	}
-+
- 	prog = dev_info->bprog;
- 	if (prog) {
- 		bpf_prog_inc(prog);
-@@ -1077,6 +1103,50 @@ static int netvsc_attach(struct net_device *ndev,
- 	return ret;
- }
- 
-+/**
-+ * netvsc_subchan_setup - open the sub channels of a device after probe
-+ * @ndev: the network device
-+ * @nvdev: its netvsc device
-+ *
-+ * For netvsc_subchan_work(), with RTNL held. If a sub channel fails to open,
-+ * fall back to one channel. A sub channel that opened is closed only together
-+ * with the primary channel, so then set the device up again with one channel.
-+ */
-+void netvsc_subchan_setup(struct net_device *ndev, struct netvsc_device *nvdev)
-+{
-+	struct netvsc_device_info *dev_info;
-+	bool reopen;
-+	int ret;
-+
-+	/* Taken before a sub channel opens: the fallback needs it */
-+	dev_info = netvsc_devinfo_get(nvdev);
-+	if (!dev_info) {
-+		netvsc_drop_channels(nvdev, 1);
-+		return;
-+	}
-+
-+	ret = rndis_set_subchannel(ndev, nvdev, NULL);
-+	if (ret == 0) {
-+		netif_device_attach(ndev);
-+		goto out;
-+	}
-+
-+	/* fallback to only primary channel */
-+	reopen = netvsc_subchan_opened(nvdev);
-+	netvsc_drop_channels(nvdev, 1);
-+	if (reopen) {
-+		dev_info->num_chn = 1;
-+		ret = __netvsc_detach(ndev, nvdev);
-+		if (!ret)
-+			ret = netvsc_attach(ndev, dev_info);
-+		if (ret)
-+			netdev_err(ndev, "unable to set up one channel: %d\n",
-+				   ret);
-+	}
-+out:
-+	netvsc_devinfo_put(dev_info);
-+}
-+
- static int netvsc_set_channels(struct net_device *net,
- 			       struct ethtool_channels *channels)
- {
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index b42eaf44188c8..48f0381a1f349 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1272,6 +1272,8 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
- 		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
- 				     NULL);
- 		napi_disable(&nvchan->napi);
-+	} else {
-+		nvchan->opened = true;
- 	}
- 
- 	if (atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn)
-@@ -1290,7 +1292,7 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	struct net_device_context *ndev_ctx = netdev_priv(ndev);
- 	struct hv_device *hv_dev = ndev_ctx->device_ctx;
- 	struct rndis_device *rdev = nvdev->extension;
--	u32 num_subchn;
-+	u32 num_subchn, opened = 0;
- 	int i, ret;
- 
- 	ASSERT_RTNL();
-@@ -1330,6 +1332,34 @@ int rndis_set_subchannel(struct net_device *ndev,
- 	wait_event(nvdev->subchan_open,
- 		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
- 
-+	/* Pairs with atomic_inc_return() in netvsc_sc_open() */
-+	smp_rmb();
-+
-+	/*
-+	 * open_chn also counts the sub channels that failed to open. They
-+	 * have no ring buffer and a disabled NAPI, so fall back to one queue:
-+	 * disable the NAPI of those that opened, and let the caller close them.
-+	 */
-+	for (i = 1; i < nvdev->num_chn; i++) {
-+		if (nvdev->chan_table[i].opened)
-+			opened++;
-+	}
-+	if (opened != nvdev->num_chn - 1) {
-+		netdev_warn(ndev, "%u of %u sub channels opened, using one queue\n",
-+			    opened, nvdev->num_chn - 1);
-+		for (i = 1; i < nvdev->num_chn; i++) {
-+			if (!nvdev->chan_table[i].opened)
-+				continue;
-+
-+			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_TX,
-+					     NULL);
-+			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_RX,
-+					     NULL);
-+			napi_disable(&nvdev->chan_table[i].napi);
-+		}
-+		return -EIO;
-+	}
-+
- 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
- 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
- 
--- 
-2.53.0
-
+> 
+> Enacting the above, along with proper cleanup, is a noble goal for v25. 
+> 
+> > 
+> > Thanks,
+> > Arnaud
+> > > 
+> > > > +
+> > > > +static struct rproc_tee_context rproc_tee_ctx = {
+> > > > +	.rproc_list = LIST_HEAD_INIT(rproc_tee_ctx.rproc_list),
+> > > > +};
+> > > > +
+> > > > +static DEFINE_MUTEX(ctx_lock); /* Protects concurrent manipulations of the rproc_tee_ctx*/
+> > > > +
+> > > > +static struct rproc_tee *rproc_to_trproc(struct rproc *rproc)
+> > > > +{
+> > > > +	struct rproc_tee *trproc;
+> > > > +
+> > > > +	lockdep_assert_held(&ctx_lock);
+> > > > +
+> > > > +	list_for_each_entry(trproc, &rproc_tee_ctx.rproc_list, node) {
+> > > > +		if (trproc->rproc == rproc)
+> > > > +			return trproc;
+> > > > +	}
+> > > > +
+> > > > +	return NULL;
+> > > > +}
+> > > > +
+> > > > +static void rproc_tee_prepare_args(struct rproc_tee *trproc, int cmd,
+> > > > +				   struct tee_ioctl_invoke_arg *arg,
+> > > > +				   struct tee_param *param,
+> > > > +				   unsigned int num_params)
+> > > > +{
+> > > > +	memset(arg, 0, sizeof(*arg));
+> > > > +	memset(param, 0, MAX_TEE_PARAM_ARRAY_MEMBER * sizeof(*param));
+> > > > +
+> > > > +	arg->func = cmd;
+> > > > +	arg->session = trproc->session_id;
+> > > > +	arg->num_params = num_params + 1;
+> > > > +
+> > > > +	param[0] = (struct tee_param) {
+> > > > +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> > > > +		.u.value.a = trproc->rproc_id,
+> > > > +	};
+> > > > +}
+> > > > +
+> > > > +static int rproc_tee_sanity_check(struct device_node *tee_np)
+> > > > +{
+> > > > +	/* Only OP-TEE implements the remoteproc TA today */
+> > > > +	if (!of_device_is_compatible(tee_np, "linaro,optee-tz"))
+> > > > +		return -EINVAL;
+> > > > +
+> > > > +	/* Backend not probed yet */
+> > > > +	if (!rproc_tee_ctx.dev)
+> > > > +		return -EPROBE_DEFER;
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_release_fw() - Release the firmware for a TEE-based remote processor
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + *
+> > > > + * This function invokes the TA_RPROC_CMD_RELEASE_FW TEE client function to
+> > > > + * release the firmware. It should only be called when the remoteproc state is
+> > > > + * RPROC_OFFLINE or RPROC_DETACHED. The function requests the TEE remoteproc
+> > > > + * application to release the firmware loaded by rproc_tee_load_fw().
+> > > > + * If the firmware release is skipped, the TA would keep the previous firmware
+> > > > + * loaded.
+> > > > + *
+> > > > + * The request is ignored if the rproc state is RPROC_DETACHED as the remote
+> > > > + * processor is still running.
+> > > > + */
+> > > > +void rproc_tee_release_fw(struct rproc *rproc)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	struct rproc_tee *trproc;
+> > > > +	struct tee_ioctl_invoke_arg arg;
+> > > > +	int ret;
+> > > > +
+> > > > +	mutex_lock(&ctx_lock);
+> > > > +	if (!rproc_tee_ctx.dev) {
+> > > > +		dev_err(&rproc->dev, "no device available\n");
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		dev_err(rproc_tee_ctx.dev, "no trproc available\n");
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	/*
+> > > > +	 * If the remote processor state is RPROC_DETACHED, just ignore the
+> > > > +	 * request, as the remote processor is still running.
+> > > > +	 */
+> > > > +	if (rproc->state == RPROC_DETACHED)
+> > > > +		goto out;
+> > > > +
+> > > > +	if (rproc->state != RPROC_OFFLINE) {
+> > > > +		dev_err(rproc_tee_ctx.dev, "unexpected rproc state: %d\n", rproc->state);
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_RELEASE_FW, &arg, param, 0);
+> > > > +
+> > > > +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> > > > +	if (ret < 0 || arg.ret != 0) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"TA_RPROC_CMD_RELEASE_FW invoke failed TEE err: %#x, ret:%d\n",
+> > > > +			arg.ret, ret);
+> > > > +	}
+> > > > +
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_release_fw);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_load_fw() - Load firmware from TEE application
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + * @fw: Pointer to the firmware structure containing the firmware data and size
+> > > > + *
+> > > > + * This function invokes the TA_RPROC_CMD_LOAD_FW TEE client function to load
+> > > > + * the firmware. It registers the fw->data as a shared memory region with the
+> > > > + * TEE, and requests the TEE to load the firmware. This function can be called
+> > > > + * twice during the remote processor boot: first by rproc_tee_parse_fw() to
+> > > > + * access the resource table, then through the rproc load() operation. The
+> > > > + * TEE application ignores the second request if the firmware is already
+> > > > + * loaded.
+> > > > + *
+> > > > + * Return: 0 on success, or an error code on failure
+> > > > + */
+> > > > +int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	struct rproc_tee *trproc;
+> > > > +	struct tee_ioctl_invoke_arg arg;
+> > > > +	struct tee_shm *fw_shm;
+> > > > +	int ret;
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	if (!rproc_tee_ctx.dev) {
+> > > > +		ret = -ENODEV;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -EINVAL;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	fw_shm = tee_shm_register_kernel_buf(rproc_tee_ctx.tee_ctx, (void *)fw->data, fw->size);
+> > > > +	if (IS_ERR(fw_shm)) {
+> > > > +		ret = PTR_ERR(fw_shm);
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_LOAD_FW, &arg, param, 1);
+> > > > +
+> > > > +	/* Provide the address of the firmware image */
+> > > > +	param[1] = (struct tee_param) {
+> > > > +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT,
+> > > > +		.u.memref = {
+> > > > +			.shm = fw_shm,
+> > > > +			.size = fw->size,
+> > > > +			.shm_offs = 0,
+> > > > +		},
+> > > > +	};
+> > > > +
+> > > > +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> > > > +	if (ret < 0 || arg.ret != 0) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"TA_RPROC_CMD_LOAD_FW invoke failed TEE err: %#x, ret:%d\n",
+> > > > +			arg.ret, ret);
+> > > > +		if (!ret)
+> > > > +			ret = -EIO;
+> > > > +	}
+> > > > +
+> > > > +	tee_shm_free(fw_shm);
+> > > > +
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_load_fw);
+> > > > +
+> > > > +static int rproc_tee_get_loaded_rsc_table(struct rproc *rproc, phys_addr_t *rsc_pa,
+> > > > +					  size_t *table_sz)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	struct rproc_tee *trproc;
+> > > > +	struct tee_ioctl_invoke_arg arg;
+> > > > +	u64 pa, size;
+> > > > +	int ret;
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	if (!rproc_tee_ctx.dev) {
+> > > > +		ret = -ENODEV;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -EINVAL;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_GET_RSC_TABLE, &arg, param, 2);
+> > > > +
+> > > > +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+> > > > +	param[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+> > > > +
+> > > > +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> > > > +	if (ret < 0 || arg.ret != 0) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"TA_RPROC_CMD_GET_RSC_TABLE invoke failed TEE err: %#x, ret:%d\n",
+> > > > +			arg.ret, ret);
+> > > > +		if (!ret)
+> > > > +			ret = -EIO;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	/* The TA returns each value as two 32-bit words (LSB in a, MSB in b) */
+> > > > +	pa = (param[1].u.value.b << 32) | lower_32_bits(param[1].u.value.a);
+> > > > +	size = (param[2].u.value.b << 32) | lower_32_bits(param[2].u.value.a);
+> > > > +
+> > > > +	if (!size) {
+> > > > +		*rsc_pa = 0;
+> > > > +		*table_sz = 0;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	/* Reject values the kernel cannot represent instead of truncating them */
+> > > > +	if (!rproc_u64_fit_in_size_t(size) || pa > PHYS_ADDR_MAX) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"invalid resource table %#llx+%#llx\n", pa, size);
+> > > > +		ret = -EINVAL;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	*rsc_pa = pa;
+> > > > +	*table_sz = size;
+> > > > +
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_parse_fw() - Get the resource table from TEE application
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + * @fw: Pointer to the firmware structure containing the firmware data and size
+> > > > + *
+> > > > + * This function retrieves the loaded resource table and creates a cached_table
+> > > > + * copy. Since the firmware image is signed and potentially encrypted, the
+> > > > + * firmware must be loaded first to access the loaded resource table.
+> > > > + *
+> > > > + * Return: 0 on success, or an error code on failure
+> > > > + */
+> > > > +int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw)
+> > > > +{
+> > > > +	phys_addr_t rsc_table;
+> > > > +	void *rsc_va;
+> > > > +	size_t table_sz;
+> > > > +	int ret;
+> > > > +
+> > > > +	if (!rproc)
+> > > > +		return -EINVAL;
+> > > > +
+> > > > +	/* We need first to Load the firmware, to be able to get the resource table. */
+> > > > +	ret = rproc_tee_load_fw(rproc, fw);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	ret = rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> > > > +	if (ret)
+> > > > +		goto release_fw;
+> > > > +
+> > > > +	/* A missing resource table is valid for some firmware images. */
+> > > > +	if (!table_sz) {
+> > > > +		rproc->table_ptr = NULL;
+> > > > +		rproc->table_sz = 0;
+> > > > +		return 0;
+> > > > +	}
+> > > > +
+> > > > +	/*
+> > > > +	 * We assume here that the memory mapping is the same between the TEE
+> > > > +	 * and Linux kernel contexts. Else a new TEE remoteproc service could be
+> > > > +	 * needed to get a copy of the resource table.
+> > > > +	 */
+> > > > +	rsc_va = memremap(rsc_table, table_sz, MEMREMAP_WC);
+> > > > +	if (!rsc_va) {
+> > > > +		dev_err(rproc_tee_ctx.dev, "Unable to map memory region: %pa+%zx\n",
+> > > > +			&rsc_table, table_sz);
+> > > > +		ret = -ENOMEM;
+> > > > +		goto release_fw;
+> > > > +	}
+> > > > +
+> > > > +	/*
+> > > > +	 * Create a copy of the resource table to have the same behavior as the
+> > > > +	 * ELF loader. This cached table will be used by the remoteproc core
+> > > > +	 * after the remoteproc stops to free resources and for crash recovery
+> > > > +	 * to reapply the settings.
+> > > > +	 * The cached table will be freed by the remoteproc core.
+> > > > +	 */
+> > > > +	rproc->cached_table = kmemdup(rsc_va, table_sz, GFP_KERNEL);
+> > > > +	memunmap(rsc_va);
+> > > > +
+> > > > +	if (!rproc->cached_table) {
+> > > > +		ret = -ENOMEM;
+> > > > +		goto release_fw;
+> > > > +	}
+> > > > +
+> > > > +	rproc->table_ptr = rproc->cached_table;
+> > > > +	rproc->table_sz = table_sz;
+> > > > +
+> > > > +	return 0;
+> > > > +
+> > > > +release_fw:
+> > > > +	rproc_tee_release_fw(rproc);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_parse_fw);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_find_loaded_rsc_table() - Find the loaded resource table loaded by
+> > > > + *				       the TEE application
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + * @fw: Pointer to the firmware structure containing the firmware data and size
+> > > > + *
+> > > > + * This function retrieves the physical address and size of the resource table
+> > > > + * loaded by the TEE application.
+> > > > + *
+> > > > + * Return: pointer to the resource table if found, or NULL if not found or size
+> > > > + * is 0
+> > > > + */
+> > > > +struct resource_table *rproc_tee_find_loaded_rsc_table(struct rproc *rproc,
+> > > > +						       const struct firmware *fw)
+> > > > +{
+> > > > +	phys_addr_t rsc_table;
+> > > > +	size_t table_sz;
+> > > > +	int ret;
+> > > > +
+> > > > +	ret = rproc_tee_get_loaded_rsc_table(rproc, &rsc_table, &table_sz);
+> > > > +	if (ret)
+> > > > +		return NULL;
+> > > > +
+> > > > +	rproc->table_sz = table_sz;
+> > > > +	if (!table_sz)
+> > > > +		return NULL;
+> > > > +
+> > > > +	/*
+> > > > +	 * At this step the memory area that contains the resource table should
+> > > > +	 * have been registered by the remote proc platform driver and allocated
+> > > > +	 * by rproc_alloc_registered_carveouts().
+> > > > +	 */
+> > > > +	return rproc_pa_to_va(rproc, rsc_table, table_sz, NULL);
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_find_loaded_rsc_table);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_start() - Request the TEE application to start the remote processor
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + *
+> > > > + * This function invokes the TA_RPROC_CMD_START command to start the remote
+> > > > + * processor.
+> > > > + *
+> > > > + * Return: 0 on success, negative errno on failure
+> > > > + */
+> > > > +int rproc_tee_start(struct rproc *rproc)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	struct rproc_tee *trproc;
+> > > > +	struct tee_ioctl_invoke_arg arg;
+> > > > +	int ret;
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	if (!rproc_tee_ctx.dev) {
+> > > > +		ret = -ENODEV;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -EINVAL;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_START, &arg, param, 0);
+> > > > +
+> > > > +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> > > > +	if (ret < 0 || arg.ret != 0) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"TA_RPROC_CMD_START invoke failed TEE err: %#x, ret:%d\n", arg.ret, ret);
+> > > > +		if (!ret)
+> > > > +			ret = -EIO;
+> > > > +	}
+> > > > +
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_start);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_stop() - Request the TEE application to stop the remote processor
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + *
+> > > > + * This function invokes the TA_RPROC_CMD_STOP command to stop the remote
+> > > > + * processor.
+> > > > + *
+> > > > + * Return: 0 on success, negative errno on failure
+> > > > + */
+> > > > +int rproc_tee_stop(struct rproc *rproc)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	struct rproc_tee *trproc;
+> > > > +	struct tee_ioctl_invoke_arg arg;
+> > > > +	int ret;
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	if (!rproc_tee_ctx.dev) {
+> > > > +		ret = -ENODEV;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -EINVAL;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	rproc_tee_prepare_args(trproc, TA_RPROC_CMD_STOP, &arg, param, 0);
+> > > > +
+> > > > +	ret = tee_client_invoke_func(rproc_tee_ctx.tee_ctx, &arg, param);
+> > > > +	if (ret < 0 || arg.ret != 0) {
+> > > > +		dev_err(rproc_tee_ctx.dev,
+> > > > +			"TA_RPROC_CMD_STOP invoke failed TEE err: %#x, ret:%d\n", arg.ret, ret);
+> > > > +		if (!ret)
+> > > > +			ret = -EIO;
+> > > > +	}
+> > > > +
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_stop);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_register() - Register a remote processor controlled by the TEE application
+> > > > + * @dev: Client rproc device
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + * @tee_phandle: Backend phandle args (np + 1 cell: rproc_id)
+> > > > + *
+> > > > + * The phandle must point to the TEE firmware node.
+> > > > + *
+> > > > + * Return: 0 on success or a negative error code.
+> > > > + */
+> > > > +int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> > > > +		       const struct of_phandle_args *tee_phandle)
+> > > > +{
+> > > > +	struct tee_param param[MAX_TEE_PARAM_ARRAY_MEMBER];
+> > > > +	unsigned int rproc_id;
+> > > > +	struct device_node *tee_np;
+> > > > +	struct tee_ioctl_open_session_arg sess_arg;
+> > > > +	struct tee_client_device *tee_device;
+> > > > +	struct device_link *link;
+> > > > +	struct rproc_tee *trproc;
+> > > > +	int ret;
+> > > > +
+> > > > +	if (!tee_phandle || !tee_phandle->np || tee_phandle->args_count < 1)
+> > > > +		return -EINVAL;
+> > > > +
+> > > > +	rproc_id = tee_phandle->args[0];
+> > > > +	tee_np = tee_phandle->np;
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		return ret;
+> > > > +
+> > > > +	ret = rproc_tee_sanity_check(tee_np);
+> > > > +	if (ret)
+> > > > +		goto out;
+> > > > +
+> > > > +	trproc = kzalloc_obj(*trproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -ENOMEM;
+> > > > +		goto out;
+> > > > +	}
+> > > > +
+> > > > +	tee_device = to_tee_client_device(rproc_tee_ctx.dev);
+> > > > +	memset(&sess_arg, 0, sizeof(sess_arg));
+> > > > +	memcpy(sess_arg.uuid, tee_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
+> > > > +
+> > > > +	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
+> > > > +	sess_arg.num_params = 1;
+> > > > +
+> > > > +	param[0] = (struct tee_param) {
+> > > > +		.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+> > > > +		.u.value.a = rproc_id,
+> > > > +	};
+> > > > +
+> > > > +	ret = tee_client_open_session(rproc_tee_ctx.tee_ctx, &sess_arg, param);
+> > > > +	if (ret < 0 || sess_arg.ret != 0) {
+> > > > +		dev_err(dev, "tee_client_open_session failed, err: %#x\n",
+> > > > +			sess_arg.ret);
+> > > > +		if (!ret)
+> > > > +			ret = -EINVAL;
+> > > > +		goto free_trproc;
+> > > > +	}
+> > > > +
+> > > > +	trproc->rproc_id = rproc_id;
+> > > > +	trproc->session_id = sess_arg.session;
+> > > > +	trproc->session_open = true;
+> > > > +	trproc->rproc = rproc;
+> > > > +
+> > > > +	/* Create device link between the rproc device and the TEE device */
+> > > > +	link = device_link_add(dev, rproc_tee_ctx.dev,
+> > > > +			       DL_FLAG_AUTOREMOVE_CONSUMER);
+> > > > +	if (!link) {
+> > > > +		ret = -ENOMEM;
+> > > > +		goto close_tee;
+> > > > +	}
+> > > > +
+> > > > +	list_add(&trproc->node, &rproc_tee_ctx.rproc_list);
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +
+> > > 
+> > > 1) Add a new function to rproc_ops called "find_tee_phandle()" or something like
+> > > that.
+> > > 2) Allocate your specific function to rproc_ops::find_tee_phandle in
+> > > stm32_rproc.c
+> > > 3) Rename rproc_tee_register() to rproc_tee_open_session().
+> > > 4) In rproc_add(), if rproc_ops::find_tee_phandle is implemented and a valid
+> > > node is returned, allocate memory for rproc::tee_interface, and call
+> > > rproc_tee_open_session().
+> > > 5) Rename rproc_tee_unregister() to rproc_tee_close_session().
+> > > 6) In rproc_resource_cleanup(), if rproc->tee_interface is valid then call
+> > > rproc_tee_unregister().  I'm also thinking that releasing of the fw image on the
+> > > TEE side should happen in rproc_tee_unregister().
+> > > 
+> > > There might be more modifications needed but starting with the above should
+> > > help.
+> > > 
+> > > > +	ret = rproc_add(rproc);
+> > > > +	if (ret)
+> > > > +		goto del_trproc;
+> > > > +
+> > > > +	return 0;
+> > > > +
+> > > > +del_trproc:
+> > > > +	mutex_lock(&ctx_lock);
+> > > > +	list_del(&trproc->node);
+> > > > +close_tee:
+> > > > +	/* The backend may have been removed while ctx_lock was released */
+> > > > +	if (trproc->session_open &&
+> > > > +	    tee_client_close_session(rproc_tee_ctx.tee_ctx, trproc->session_id))
+> > > > +		dev_err(dev, "tee_client_close_session failed\n");
+> > > > +free_trproc:
+> > > > +	kfree(trproc);
+> > > > +out:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_register);
+> > > > +
+> > > > +/**
+> > > > + * rproc_tee_unregister - Unregister a remote processor controlled by the TEE
+> > > > + *                        application.
+> > > > + * @dev: Pointer to client rproc device
+> > > > + * @rproc: Pointer to the struct rproc representing the remote processor
+> > > > + *
+> > > > + * This function unregisters a remote processor previously registered by the
+> > > > + * rproc_tee_register() function.
+> > > > + *
+> > > > + * Return: Returns 0 on success, or an error code on failure
+> > > > + */
+> > > > +int rproc_tee_unregister(struct device *dev, struct rproc *rproc)
+> > > > +{
+> > > > +	struct rproc_tee *trproc;
+> > > > +	int ret = 0;
+> > > > +
+> > > > +	/*
+> > > > +	 * Always unregister the rproc: the caller frees it afterwards. ctx_lock
+> > > > +	 * must not be held, stopping the remote processor calls the TEE ops.
+> > > > +	 */
+> > > > +	rproc_del(rproc);
+> > > > +
+> > > > +	mutex_lock(&ctx_lock);
+> > > > +
+> > > > +	trproc = rproc_to_trproc(rproc);
+> > > > +	if (!trproc) {
+> > > > +		ret = -EINVAL;
+> > > > +		goto out_unlock;
+> > > > +	}
+> > > > +
+> > > > +	/* The backend may have been removed while ctx_lock was released */
+> > > > +	if (trproc->session_open) {
+> > > > +		ret = tee_client_close_session(rproc_tee_ctx.tee_ctx,
+> > > > +					       trproc->session_id);
+> > > > +		if (ret < 0)
+> > > > +			dev_err(dev, "tee_client_close_session failed, err: %d\n",
+> > > > +				ret);
+> > > > +	}
+> > > > +
+> > > > +	list_del(&trproc->node);
+> > > > +	kfree(trproc);
+> > > > +
+> > > > +out_unlock:
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +	return ret;
+> > > > +}
+> > > > +EXPORT_SYMBOL_GPL(rproc_tee_unregister);
+> > > > +
+> > > > +static int rproc_tee_ctx_match(struct tee_ioctl_version_data *ver,
+> > > > +			       const void *data)
+> > > > +{
+> > > > +	/* Today we support only OP-TEE; could be extended to other TEEs */
+> > > > +	return ver->impl_id == TEE_IMPL_ID_OPTEE;
+> > > > +}
+> > > > +
+> > > > +static const struct tee_client_device_id rproc_tee_id_table[] = {
+> > > > +	{UUID_INIT(0x80a4c275, 0x0a47, 0x4905, 0x82, 0x85, 0x14, 0x86, 0xa9, 0x77, 0x1a, 0x08)},
+> > > > +	{ /* sentinel */ }
+> > > > +};
+> > > > +MODULE_DEVICE_TABLE(tee, rproc_tee_id_table);
+> > > > +
+> > > > +static int rproc_tee_probe(struct tee_client_device *tee_dev)
+> > > > +{
+> > > > +	struct device *dev = &tee_dev->dev;
+> > > > +	struct tee_context *tee_ctx;
+> > > > +	int ret;
+> > > > +
+> > > > +	/* Open context with TEE driver */
+> > > > +	tee_ctx = tee_client_open_context(NULL, rproc_tee_ctx_match, NULL, NULL);
+> > > > +	if (IS_ERR(tee_ctx))
+> > > > +		return PTR_ERR(tee_ctx);
+> > > > +
+> > > > +	ret = mutex_lock_interruptible(&ctx_lock);
+> > > > +	if (ret)
+> > > > +		goto close_ctx;
+> > > > +
+> > > > +	rproc_tee_ctx.dev = dev;
+> > > > +	rproc_tee_ctx.tee_ctx = tee_ctx;
+> > > > +
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +
+> > > > +	return 0;
+> > > > +
+> > > > +close_ctx:
+> > > > +	tee_client_close_context(tee_ctx);
+> > > > +	return ret;
+> > > > +}
+> > > > +
+> > > > +static void rproc_tee_remove(struct tee_client_device *tee_dev)
+> > > > +{
+> > > > +	struct rproc_tee *trproc;
+> > > > +
+> > > > +	mutex_lock(&ctx_lock);
+> > > > +	/*
+> > > > +	 * Remote processors still registered keep their entry, freed by
+> > > > +	 * rproc_tee_unregister(), but their session must be closed before
+> > > > +	 * the TEE context.
+> > > > +	 */
+> > > > +	list_for_each_entry(trproc, &rproc_tee_ctx.rproc_list, node) {
+> > > > +		if (!trproc->session_open)
+> > > > +			continue;
+> > > > +		tee_client_close_session(rproc_tee_ctx.tee_ctx, trproc->session_id);
+> > > > +		trproc->session_open = false;
+> > > > +	}
+> > > > +	rproc_tee_ctx.dev = NULL;
+> > > > +	tee_client_close_context(rproc_tee_ctx.tee_ctx);
+> > > > +	rproc_tee_ctx.tee_ctx = NULL;
+> > > > +	mutex_unlock(&ctx_lock);
+> > > > +}
+> > > > +
+> > > > +static struct tee_client_driver rproc_tee_fw_driver = {
+> > > > +	.id_table	= rproc_tee_id_table,
+> > > > +	.probe		= rproc_tee_probe,
+> > > > +	.remove		= rproc_tee_remove,
+> > > > +	.driver		= {
+> > > > +		.name		= KBUILD_MODNAME,
+> > > > +	},
+> > > > +};
+> > > > +
+> > > > +module_tee_client_driver(rproc_tee_fw_driver);
+> > > > +
+> > > > +MODULE_DESCRIPTION("remote processor TEE module");
+> > > > +MODULE_LICENSE("GPL");
+> > > > diff --git a/include/linux/remoteproc_tee.h b/include/linux/remoteproc_tee.h
+> > > > new file mode 100644
+> > > > index 000000000000..4d8e7df8f15e
+> > > > --- /dev/null
+> > > > +++ b/include/linux/remoteproc_tee.h
+> > > > @@ -0,0 +1,88 @@
+> > > > +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> > > > +/*
+> > > > + * Copyright(c) 2025 STMicroelectronics
+> > > > + */
+> > > > +
+> > > > +#ifndef REMOTEPROC_TEE_H
+> > > > +#define REMOTEPROC_TEE_H
+> > > > +
+> > > > +#include <linux/tee_drv.h>
+> > > > +#include <linux/firmware.h>
+> > > > +#include <linux/remoteproc.h>
+> > > > +
+> > > > +#if IS_ENABLED(CONFIG_REMOTEPROC_TEE)
+> > > > +
+> > > > +int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> > > > +		       const struct of_phandle_args *tee_phandle);
+> > > > +int rproc_tee_unregister(struct device *dev, struct rproc *rproc);
+> > > > +int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw);
+> > > > +int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw);
+> > > > +void rproc_tee_release_fw(struct rproc *rproc);
+> > > > +struct resource_table *rproc_tee_find_loaded_rsc_table(struct rproc *rproc,
+> > > > +						       const struct firmware *fw);
+> > > > +int rproc_tee_start(struct rproc *rproc);
+> > > > +int rproc_tee_stop(struct rproc *rproc);
+> > > > +#else
+> > > > +
+> > > > +static inline int rproc_tee_register(struct device *dev, struct rproc *rproc,
+> > > > +				     const struct of_phandle_args *tee_phandle)
+> > > > +{
+> > > > +	return -ENODEV;
+> > > > +}
+> > > > +
+> > > > +static inline int rproc_tee_parse_fw(struct rproc *rproc, const struct firmware *fw)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +static inline int rproc_tee_unregister(struct device *dev, struct rproc *rproc)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +static inline int rproc_tee_load_fw(struct rproc *rproc, const struct firmware *fw)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +static inline int rproc_tee_start(struct rproc *rproc)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +static inline int rproc_tee_stop(struct rproc *rproc)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return 0;
+> > > > +}
+> > > > +
+> > > > +static inline void rproc_tee_release_fw(struct rproc *rproc)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +}
+> > > > +
+> > > > +static inline struct resource_table *
+> > > > +rproc_tee_find_loaded_rsc_table(struct rproc *rproc, const struct firmware *fw)
+> > > > +{
+> > > > +	/* This shouldn't be possible */
+> > > > +	WARN_ON(1);
+> > > > +
+> > > > +	return NULL;
+> > > > +}
+> > > > +#endif /* CONFIG_REMOTEPROC_TEE */
+> > > > +#endif /* REMOTEPROC_TEE_H */
+> > > > 
+> > > > -- 
+> > > > 2.43.0
+> > > > 
+> > 
