@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614213;
-	b=HEiw86HGv2fyKYWwMTjMz8zLm1snwsv10JbxGhtFXOr9RjuAQ3kIE7Hf91jqPOI7Og2y
-	 MaDHdZ6v+vMftuUcT24mf/HdvfF/8Iu7y5M+99xgYe966whTMvI+5mB6LAiVV2v3zv6B7
-	 tIjlVHf2Xy6P1XdFDqluFIJRYwNqZ6yOnQXlpsyAdHgCwkQJfqMTlvo9Pe4uuXfwVXC52
-	 ClmQHhGisUMgINdatarc3ZrNiP24FGQGVFWPXhe3tiT/3HbfYcHOPcU6+hkDvOiAa/Iy0
-	 uRYiHpzMOadMi80QC3AjOWmij7PWg7VV79t+Nql6fgxpdpOcUTlzzJX1ug83iPzQndw==
+	t=1797614211;
+	b=MWW63IDPfs4LgWz85LNPonG+0r1rvZHJvzEIrFMu59u0zvdNr10QEv+iVuVzYwaunaOq
+	 amHLywLYIS1XmITxQyTgsTlrE1HUTRelNDVtzXAFHjN5+7r7vI4f+zIoo34FpxAmE37Ux
+	 ARJQ4LOUzFvvFwM7Bopt8YEkuV0jiptGqKvFsNvoqhzfBgoxFnp/Nm/VvlIemjfwS/0Tz
+	 jgmvRtHmSspqLkagSwl3//LVzFxXvrJR4V+idxdP+ytB1pwchaym+f6UsrkKSIwv8YY+q
+	 E09f7yKdUj4jMPZzNr+v1yCFUDgwjDSJIiLFJ6hKcYe1wVuAa4oaVW4Zg0FjafQ7fuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614211;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
-	b=pAKV1ELyCbCF7eCDSLRfGOScLk+R7p6/KqVmdunXFQIpI7MwSLVRWNKNCLucWowTgUvm
-	 X34CsMc4mSKbKZHym1c9Ej1/HA5n0TnuSIFGh7Bt/7BHJURMMe5ABqONDDkpEamVbTb4F
-	 1CjV3iPXWt+y+h3EIOxXzX5vRs8NNT4B3ilh2CYQc+lg52CLADCDOe3ufHSSI5TcyjoE1
-	 z7F/T+udAlzAFYrCzV4oK3dgQIGJvgPSqv0zCjuJGx34a1vYfgDFNxXSidK8OhYQNUFSo
-	 8cjtzOLG7PKKZKAJHT3AQURo6avlo2d4dmhsK5uJK193tRx5R4gncLX9kwzCp35PmMg==
+	bh=j3PX07uOdKQnE/f5F1FZ9msqHY9TqJ+v9INwDCO8DWY=;
+	b=uWvFMz2/49b9YD8kU1AHQQe7TFVvbmZP7+CMirVdj5W9usm2FwTGuicjRA3gfxl3lqiy
+	 p2SkG9git1Uc33FwLv4VWn8q7+Lvz4nD+/C8rMSxUb1PVn3XygHf4BnPX0nNcwOU39RQj
+	 dW/wk68bUOyKieHFrTVqIDJ3TvFPIxnEMGzexV7FsfsBQe3wLtsJtuMuwpkXXVxBNk1oq
+	 s7aRvhhj8bvdqbHKGTdeU1+eu/BD4wz5ETk+mM2Ks8+5rVQ6ZPb1BtaOdchuaaxAJIDiw
+	 wwHa++S1ZUvO+IHhEWQK3Db18cgF6dkTi8q5FMh3WTxe0ERV/UGxjTD2kUxFii29RLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gslW+rcn;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B063160A380A;
-	Fri, 18 Dec 2026 17:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B063160A380A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D9560A2604
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D9560A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=dVeCrjxl
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gslW+rcn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614211;
-	bh=lj0m1KYJYWvuRXZpL/PaH31JdzXMhnXSu8mB81V9u8M=;
+	s=smtpout1; t=1797614209;
+	bh=j3PX07uOdKQnE/f5F1FZ9msqHY9TqJ+v9INwDCO8DWY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dVeCrjxlWgkEC1nEhW9+k+8X+M0MoUgUyiqLNtF7eA9LzhW7I3me4RZgIowU9MjQj
-	 43cvq1aBaNuIQBBiuUTBhkWRBcLj6QxOnIS/cLt5YB2pLJC0ePC2u1ILD/5y40sh2S
-	 W3sxN6VTzrdWNOdBIpE+RBhuMM6dc4ZjbaVpa7o0tron7tYmv98LO0P+3QTTR8Md1o
-	 foTNZpLdGIOHfIs6Rbs2I8619W/vn2a5FBvoYAqBrLt+gxaJLz1gL3V07aXCNOE+DK
-	 2zl572GBXGiUaPPHYJ2QLOO1/g23F+MQCn8IWI3uk8nvW/CXjMPbuMuUMkP1AFt82l
-	 ZVXM2PYdCQbFA==
+	b=gslW+rcnPk0ESZPrcffMlsUvG2aqw3rK8mjxNMPS1iBCqycMHlYe8optSEPlYDUr/
+	 Hfyd/bUnu0ddYM3WUcXfSOOOmJGlTTUqFe/A4o4IrzYKnknbiMP38ZlVnz5uMEDdfD
+	 7wvBVjjqdJsk6+vaZHV38TfVmiKmxerkyr/fk7Y/8EmULgF1bc/qmHuNnITuEqWOz1
+	 shpexf4D7P/18FZTYOsrO/G2B4nRH1HkwKpqEV+Qu/4FBtJFSnE1it5+7J9zuYpHEw
+	 PiovYOOvIPQGAbKgdzRJUkcmuQRzeF4oj3FRRVgw5q8pWGTeVpJSYkUfFnYI9HxDQ+
+	 0fvg59AGJNFpA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ833R64zjHT;
-	Fri, 18 Dec 2026 12:16:51 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ806tX4zhv9;
+	Fri, 18 Dec 2026 12:16:48 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v17 49/51] selftests/sched: Share the helpers of the deadline tests
-Date: Fri, 18 Dec 2026 12:16:41 -0500
-Message-ID: <2ce87890aecd3d97e291465f3b14d82cbb9c4a7d.1797611987.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v17 27/51] sched/deadline: Keep a task in the root domain that counts its bandwidth
+Date: Fri, 18 Dec 2026 12:16:19 -0500
+Message-ID: <9646ad996a859d59c93901b91d5c704e26b55a5e.1797611987.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -70,478 +68,524 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-deadline_bw_test, deadline_rebuild_test and deadline_switch_test have
-copies of the same helpers. Move these to deadline_util.h:
-- now_ns(), thread_time_ns() and sleep_ns();
-- report();
-- read_file(), write_file() and enter().
+Admission control of SCHED_DEADLINE works per root domain. The root
+domain that admits a task counts its bandwidth.
 
-deadline_rebuild_test uses thread_time_ns() in place of its own
-cpu_time_ns(). The other helpers stay in each test. The Makefile adds
-the header to LOCAL_HDRS, so that lib.mk rebuilds the tests when the
-header changes.
+Commit 332ac17ef5bf ("sched/deadline: Add bandwidth management for
+SCHED_DEADLINE tasks") made sched_setattr() and sched_setaffinity()
+require the mask of a deadline task to equal its root domain. Any CPU
+picked from the mask was then in that root domain. Commit e4099a5e9294
+("sched/deadline: Fix up the smp-affinity mask tests") later relaxed the
+test: the root domain only has to be a subset of the mask. A move to
+another cpuset has never tested the mask.
 
-The Sashiko AI review of this series asked for this. No case changes.
+So the mask can hold CPUs of two root domains. With isolcpus=domain, a
+cpuset that is not a partition root can hold isolated CPUs next to
+housekeeping CPUs. The isolated CPUs are in the default root domain. A
+wakeup, a change of mask or an offline can then move the task to the
+other root domain. It does so even when its own root domain has an
+allowed CPU. The other root domain then runs more deadline load than
+it admitted, and its tasks would miss their deadlines. A task admitted
+on housekeeping CPUs can also run on an isolated CPU.
 
+Fix this with dl_task_bw_span(), which returns the CPUs of the root
+domain that counts a task. Wherever a CPU is picked for the task, try
+those CPUs first. Two cases need more:
+
+ - At the offline of the last CPU of its cpuset, the mask can have no
+   active CPU in that root domain. The task then runs on the CPUs of
+   its root domain, outside its cpuset, until the cpuset update. This
+   breaks the cpuset rule for a short time. Otherwise the task would
+   run in a root domain that never admitted its bandwidth. Later in
+   this series, "sched/deadline: Refuse an offline that moves a task
+   to another root domain" refuses such an offline, except during a
+   suspend or with admission control off. One more case stays. The
+   user affinity of a task of the top cpuset can hold only the CPU that
+   goes offline, while its root domain keeps an active CPU. The task got
+   that affinity while its root domain held only that CPU. The root
+   domain grew later, for example when a partition gave back CPUs.
+   cpuset never updates the mask of such a task. So the task gets the
+   CPUs of the top cpuset, or else the fallback mask, as its new mask.
+   This drops its user affinity. The task runs on a CPU of its root
+   domain. Before, dl_task_offline_migration() warned there.
+
+ - During a rebuild of the sched domains, a housekeeping CPU can be in
+   the default root domain for a while. Its span would send a
+   housekeeping task to an isolated CPU. So dl_task_bw_span() returns
+   NULL, and the CPU is picked as before. By reading, the wakeup that
+   picked that CPU can come after the walk of the task list. So can a
+   later migration. It then moves the bandwidth to the other root
+   domain, with no test for room.
+
+dl_task_offline_migration() moves a throttled task off a CPU that goes
+offline. When no CPU of the mask of the task is active, "sched/deadline:
+Give a task moved off an offline CPU an active mask" gives it the CPUs
+of its cpuset, or else the fallback mask. Keep the task in its root
+domain too, as select_fallback_rq() now does. Pick a CPU of the new mask
+in that root domain. If the new mask has none there, give the task the
+CPUs of its root domain. Skip this if the root domain does not hold the
+CPU picked, or holds a CPU on which the task cannot run.
+
+"selftests/sched: Test the root domain of a task in deadline_bw_test"
+adds these cases. They failed in each run without this patch, and pass
+with it:
+ - hotplug_fallback_running
+ - hotplug_keeps_root_domain
+ - hotplug_spinner_keeps
+ - hotplug_waking_keeps
+ - rebuild_record_taken
+The guests had 7 CPUs and booted with isolcpus=domain,0,1. They ran an
+earlier version of this series and of that test, on an older base.
+
+Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEADLINE tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- .../testing/selftests/sched/deadline/Makefile |   2 +
- .../sched/deadline/deadline_bw_test.c         |  86 +-------------
- .../sched/deadline/deadline_rebuild_test.c    |  94 +---------------
- .../sched/deadline/deadline_switch_test.c     |  36 +-----
- .../selftests/sched/deadline/deadline_util.h  | 106 ++++++++++++++++++
- 5 files changed, 116 insertions(+), 208 deletions(-)
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_util.h
+ kernel/sched/core.c     |  89 ++++++++++++++++++
+ kernel/sched/deadline.c | 201 ++++++++++++++++++++++++++++++++++++++--
+ kernel/sched/sched.h    |   3 +
+ 3 files changed, 285 insertions(+), 8 deletions(-)
 
-diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
-index 15f1e96a21e6..a81aa97c6cc6 100644
---- a/tools/testing/selftests/sched/deadline/Makefile
-+++ b/tools/testing/selftests/sched/deadline/Makefile
-@@ -5,4 +5,6 @@ LDLIBS += -lpthread
- 
- TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
- 
-+LOCAL_HDRS += deadline_util.h
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 474b2ab37e2f..9ec9b070fb39 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3280,6 +3280,34 @@ static int __set_cpus_allowed_ptr_locked(struct task_struct *p,
+ 			dest_cpu = ctx->dl_bw_cpu;
+ 		if (!task_on_rq_queued(p))
+ 			p->wake_cpu = dest_cpu;
++	} else {
++		const struct cpumask *span = dl_task_bw_span(p);
++		unsigned int cpu = nr_cpu_ids;
 +
- include ../../lib.mk
-diff --git a/tools/testing/selftests/sched/deadline/deadline_bw_test.c b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-index 7e2d621f9733..bf90c96a7340 100644
---- a/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_bw_test.c
-@@ -96,6 +96,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- /* The threads of probe() and hold() do nothing: a small stack will do. */
- #define THREAD_STACK	(64 * 1024 > PTHREAD_STACK_MIN ? 64 * 1024 : PTHREAD_STACK_MIN)
- 
-@@ -127,34 +129,6 @@ static int top_cpu(int n)
- 	return online[ncpus - n];
- }
- 
--/*
-- * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-- * clocks are always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void spin_ns(uint64_t ns)
- {
- 	uint64_t end = thread_time_ns() + ns;
-@@ -308,52 +282,6 @@ static int set_other(pid_t tid)
- 	return syscall(SYS_sched_setattr, tid, &attr, 0) ? -errno : 0;
- }
- 
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Return whether @list, words separated by blanks, holds the word @w. */
- static int has_word(const char *list, const char *w)
- {
-@@ -13806,16 +13734,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- /* sched_setaffinity() against sched_setattr(), with no P */
- 
- /*
-diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-index d3eeb3a940e3..4fdf1763d928 100644
---- a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-@@ -53,6 +53,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
- 
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -88,26 +90,6 @@ static int set_other(pid_t pid)
- 	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
- }
- 
--/*
-- * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
-- * clock is always supported, and the pointer is valid.
-- */
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void reap(pid_t pid)
- {
- 	int status;
-@@ -132,52 +114,6 @@ static void reap(pid_t pid)
++		/*
++		 * Keep @p in the root domain that counts its bandwidth, if
++		 * the new mask holds one of its CPUs. The caller made no
++		 * room for @p on a CPU of the new mask.
++		 *
++		 * Make a sleeping @p wake up there too, unless its wakeup
++		 * CPU is in that root domain and still allowed. If the
++		 * wakeup comes during a rebuild of the sched domains,
++		 * dl_task_bw_span() returns NULL, so select_task_rq_dl()
++		 * cannot correct the wakeup CPU.
++		 */
++		if (span && cpumask_test_cpu(dest_cpu, span))
++			cpu = dest_cpu;
++		else if (span)
++			cpu = cpumask_first_and_and(cpu_valid_mask,
++						    ctx->new_mask, span);
++		if (cpu < nr_cpu_ids) {
++			dest_cpu = cpu;
++			if (!task_on_rq_queued(p) &&
++			    !(cpumask_test_cpu(p->wake_cpu, cpu_valid_mask) &&
++			      cpumask_test_cpu(p->wake_cpu, ctx->new_mask) &&
++			      cpumask_test_cpu(p->wake_cpu, span)))
++				p->wake_cpu = dest_cpu;
++		}
  	}
- }
  
--static int write_file(const char *dir, const char *name, const char *val)
--{
--	char path[PATH_MAX];
--	int fd, err = 0;
--	ssize_t n;
--
--	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
--		return -ENAMETOOLONG;
--	fd = open(path, O_WRONLY);
--	if (fd < 0)
--		return -errno;
--	n = write(fd, val, strlen(val));
--	if (n < 0)
--		err = -errno;
--	else if (n != (ssize_t)strlen(val))
--		err = -EIO;
--	if (close(fd) && !err)
--		err = -errno;
--	return err;
--}
--
--static int read_file(const char *path, char *buf, size_t len)
--{
--	int fd = open(path, O_RDONLY);
--	ssize_t n;
--
--	if (fd < 0)
--		return -1;
--	do {
--		n = read(fd, buf, len - 1);
--	} while (n < 0 && errno == EINTR);
--	close(fd);
--	if (n < 0)
--		return -1;
--	buf[n] = 0;
--	return 0;
--}
--
--static int enter(const char *cg, pid_t pid)
--{
--	char buf[16];
--
--	snprintf(buf, sizeof(buf), "%d", pid);
--	return write_file(cg, "cgroup.procs", buf);
--}
--
- /* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
- static int make_partition(const char *cg, int cpu)
- {
-@@ -214,18 +150,6 @@ static void remove_partition(const char *cg)
+ 	do_set_cpus_allowed(p, ctx);
+@@ -3685,8 +3713,29 @@ static int __select_fallback_rq(int cpu, struct task_struct *p)
+ 	int nid = cpu_to_node(cpu);
+ 	const struct cpumask *nodemask = NULL;
+ 	enum { cpuset, possible, fail } state = cpuset;
++	const struct cpumask *span;
++	bool span_forced = false;
+ 	int dest_cpu;
+ 
++	/*
++	 * Keep a deadline task in the root domain that counts its
++	 * bandwidth, if one of its CPUs is allowed and online.
++	 */
++	span = dl_task_bw_span(p);
++	if (span) {
++		/* Prefer the node of @cpu, as below. */
++		if (nid != -1) {
++			for_each_cpu_and(dest_cpu, span, cpumask_of_node(nid)) {
++				if (is_cpu_allowed(p, dest_cpu))
++					return dest_cpu;
++			}
++		}
++		for_each_cpu_and(dest_cpu, span, p->cpus_ptr) {
++			if (is_cpu_allowed(p, dest_cpu))
++				return dest_cpu;
++		}
++	}
++
+ 	/*
+ 	 * If the node that the CPU is on has been offlined, cpu_to_node()
+ 	 * will return -1. There is no CPU on the node, and we should
+@@ -3703,6 +3752,37 @@ static int __select_fallback_rq(int cpu, struct task_struct *p)
  	}
+ 
+ 	for (;;) {
++		/* The mask is wider now: look again in that root domain. */
++		if (span && state != cpuset) {
++			for_each_cpu_and(dest_cpu, span, p->cpus_ptr) {
++				if (is_cpu_allowed(p, dest_cpu))
++					goto out;
++			}
++			/*
++			 * The wider mask has no active CPU in that root
++			 * domain. Allow the CPUs of the root domain instead,
++			 * even outside the cpuset. At an offline, the cpuset
++			 * update that comes next sets the real mask. During a
++			 * suspend, that update comes at the resume. Without
++			 * cpusets, the mask stays, as the fallback mask does.
++			 * A task of the top cpuset does not get here: its
++			 * fallback mask holds every CPU of the span. Give @p
++			 * a copy of the span: a rebuild can change the span
++			 * itself.
++			 */
++			if (!span_forced) {
++				struct cpumask *msk = dl_fallback_mask();
++
++				span_forced = true;
++				if (dl_task_bw_span_copy(p, msk) &&
++				    cpumask_intersects(msk, cpu_active_mask) &&
++				    cpumask_subset(msk, task_cpu_possible_mask(p))) {
++					__set_cpus_allowed_force(p, msk);
++					continue;
++				}
++			}
++		}
++
+ 		/* Any allowed, online CPU? */
+ 		for_each_cpu(dest_cpu, p->cpus_ptr) {
+ 			if (!is_cpu_allowed(p, dest_cpu))
+@@ -3724,6 +3804,15 @@ static int __select_fallback_rq(int cpu, struct task_struct *p)
+ 			state = fail;
+ 			break;
+ 		case fail:
++			/*
++			 * The span replaced the fallback mask, and has no
++			 * allowed CPU. Try the fallback mask before giving up.
++			 */
++			if (span_forced && span) {
++				span = NULL;
++				__set_cpus_allowed_force(p, task_cpu_fallback_mask(p));
++				break;
++			}
+ 			BUG();
+ 			break;
+ 		}
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index f0f26b670df0..dd11c6e16b61 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -282,8 +282,8 @@ static unsigned int dl_bw_gen;
+  * domain also holds the CPUs isolated by isolcpus="domain". The new root
+  * domains count no task yet.
+  *
+- * Changed under dl_departed_lock. dl_task_bw_elsewhere() reads it
+- * without the lock.
++ * Changed under dl_departed_lock. dl_task_bw_rd(), dl_bw_rebuild_since()
++ * and dl_task_bw_elsewhere() read it without the lock.
+  */
+ static unsigned int dl_bw_rebuild_seq;
+ 
+@@ -387,6 +387,14 @@ void dl_bw_rebuild_begin(void)
+ 			dl_record_bw_cpu(dl_se, other);
+ 	}
+ 	WRITE_ONCE(dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
++	/*
++	 * Make the odd value visible before rq_attach_root() clears a CPU
++	 * from the span of its old root domain. That clear_bit() gives no
++	 * ordering. The write of rq->rd is a release already. Pairs with
++	 * the smp_rmb() in dl_bw_rebuild_since(): see
++	 * dl_task_bw_span_copy().
++	 */
++	smp_wmb();
  }
  
--/*
-- * Return the CPU time of the calling thread in ns. clock_gettime() cannot
-- * fail: the clock is always supported, and the pointer is valid.
-- */
--static uint64_t cpu_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- enum depart { DIES, SWITCHED_OUT };
- 
- /*
-@@ -271,8 +195,8 @@ static pid_t departing(const char *cg, enum depart how, int fd[2])
- 			_exit(REFUSED);
- 		if (err)
- 			_exit(3);
--		t0 = cpu_time_ns();
--		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
-+		t0 = thread_time_ns();
-+		while (thread_time_ns() - t0 < 380 * NSEC_PER_MSEC)
- 			;
- 		if (how == DIES)
- 			_exit(0);
-@@ -651,16 +575,6 @@ static int find_cgroup2(void)
- 	return found ? 0 : -1;
- }
- 
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
+ /* End the walk of the task list that dl_clear_root_domains() started. */
+@@ -1029,16 +1037,31 @@ static struct rq *find_lock_later_rq(struct task_struct *task, struct rq *rq);
+  * active CPU in the mask of @p, and picked @cpu. Return @cpu if the new mask
+  * holds it, else an active CPU of the new mask.
+  *
++ * Keep @p in the root domain that counts its bandwidth, as select_fallback_rq()
++ * does. This rule comes before the one above, when that root domain holds @cpu
++ * and @p can run on all its CPUs. Then return an active CPU of the new mask in
++ * that root domain. If the new mask has none, give @p the CPUs of that root
++ * domain, and return @cpu.
++ *
+  * The new mask drops the affinity the user set. The caller holds the
+- * pi_lock of @p and the lock of its rq.
++ * pi_lock of @p and the lock of its rq, with interrupts off.
+  */
+ static int dl_task_offline_mask(struct task_struct *p, int cpu)
  {
- 	char buf[256], path[PATH_MAX + 32];
-diff --git a/tools/testing/selftests/sched/deadline/deadline_switch_test.c b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-index 40c7c6bafc2b..a544bee5af5a 100644
---- a/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-+++ b/tools/testing/selftests/sched/deadline/deadline_switch_test.c
-@@ -51,6 +51,8 @@
- #define NSEC_PER_MSEC	1000000ULL
- #define NSEC_PER_SEC	1000000000ULL
++	struct cpumask *msk = dl_fallback_mask();
+ 	int fb;
  
-+#include "deadline_util.h"
-+
- struct dl_attr {
- 	uint32_t size;
- 	uint32_t sched_policy;
-@@ -70,22 +72,6 @@ struct shared {
- 	uint64_t sleeps;	/* sleeps begun */
- };
+ 	if (!cpuset_cpus_allowed_fallback(p) ||
+ 	    !cpumask_intersects(&p->cpus_mask, cpu_active_mask))
+ 		__set_cpus_allowed_force(p, task_cpu_fallback_mask(p));
++	if (dl_task_bw_span_copy(p, msk) && cpumask_test_cpu(cpu, msk) &&
++	    cpumask_subset(msk, task_cpu_possible_mask(p))) {
++		fb = cpumask_first_and_and(cpu_active_mask, &p->cpus_mask, msk);
++		if (fb < nr_cpu_ids)
++			return fb;
++		__set_cpus_allowed_force(p, msk);
++		return cpu;
++	}
+ 	if (cpumask_test_cpu(cpu, &p->cpus_mask))
+ 		return cpu;
+ 	fb = cpumask_any_and(cpu_active_mask, &p->cpus_mask);
+@@ -1047,18 +1070,46 @@ static int dl_task_offline_mask(struct task_struct *p, int cpu)
  
--static uint64_t now_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_MONOTONIC, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
--static void sleep_ns(uint64_t ns)
--{
--	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
--
--	while (nanosleep(&ts, &ts) && errno == EINTR)
--		;
--}
--
- static void sleep_until(uint64_t t)
+ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p)
  {
- 	struct timespec ts = { .tv_sec = t / NSEC_PER_SEC, .tv_nsec = t % NSEC_PER_SEC };
-@@ -518,14 +504,6 @@ static sem_t owner_locked, owner_go;
- static pid_t owner_tid;
- static int owner_ms;		/* the owner's CPU time in its first period */
++	const struct cpumask *span;
+ 	struct rq *later_rq = NULL;
+ 	struct dl_bw *dl_b;
  
--static uint64_t thread_time_ns(void)
--{
--	struct timespec ts;
--
--	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
--	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
--}
--
- /*
-  * Wait on @s for at most @ms, retrying on signals. Return 0, or -1 on a
-  * timeout or an error.
-@@ -1081,16 +1059,6 @@ static int test_sysrq_running_owner(int normalized)
- 	return ret;
- }
+ 	later_rq = find_lock_later_rq(p, rq);
++	/*
++	 * Do not take @p out of the root domain that counts it while its
++	 * mask has an active CPU there. find_lock_later_rq() looks in the
++	 * root domain of @rq. Once @rq is offline, a rebuild attaches it to
++	 * def_root_domain. That root domain may not count @p.
++	 */
++	span = dl_task_bw_span(p);
++	if (later_rq && span && !cpumask_test_cpu(later_rq->cpu, span) &&
++	    cpumask_first_and_and(cpu_active_mask, p->cpus_ptr, span) < nr_cpu_ids) {
++		double_unlock_balance(rq, later_rq);
++		later_rq = NULL;
++	}
+ 	if (!later_rq) {
+ 		int cpu;
  
--static void report(const char *name, int ret)
--{
--	if (ret == KSFT_PASS)
--		ksft_test_result_pass("%s\n", name);
--	else if (ret == KSFT_SKIP)
--		ksft_test_result_skip("%s\n", name);
--	else
--		ksft_test_result_fail("%s\n", name);
--}
--
- int main(void)
+ 		/*
+ 		 * If we cannot preempt any rq, fall back to pick any
+-		 * online CPU:
++		 * online CPU. Try the root domain that counts @p first.
+ 		 */
+-		cpu = cpumask_any_and(cpu_active_mask, p->cpus_ptr);
++		cpu = nr_cpu_ids;
++		if (span)
++			cpu = cpumask_first_and_and(cpu_active_mask,
++						    p->cpus_ptr, span);
++		if (cpu >= nr_cpu_ids)
++			cpu = cpumask_any_and(cpu_active_mask, p->cpus_ptr);
++		/*
++		 * If no CPU of its mask is active, and the root domain that
++		 * counts the task has an active CPU, keep the task there.
++		 * This happens when the CPU goes offline before cpuset
++		 * updates the mask, and to a task of the top cpuset whose
++		 * user affinity holds only that CPU: cpuset does not change
++		 * its mask.
++		 */
++		if (cpu >= nr_cpu_ids && span)
++			cpu = cpumask_first_and(cpu_active_mask, span);
+ 		if (cpu >= nr_cpu_ids) {
+ 			/*
+ 			 * Failed to find any suitable CPU.
+@@ -1112,7 +1163,8 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
+ 	 *
+ 	 * Move nothing while the sched domains are rebuilt, or before the
+ 	 * walk that follows has counted @p, as dl_task_move_bw() does. The
+-	 * walk counts @p: see dl_task_rebuild_cpu().
++	 * CPU picked above then had no span to prefer. The walk counts @p:
++	 * see dl_task_rebuild_cpu().
+ 	 */
+ 	scoped_guard (raw_spinlock, &dl_departed_lock) {
+ 		if (dl_bw_move_blocked(p))
+@@ -3139,6 +3191,7 @@ static int
+ select_task_rq_dl(struct task_struct *p, int cpu, int flags)
  {
- 	int ret;
-diff --git a/tools/testing/selftests/sched/deadline/deadline_util.h b/tools/testing/selftests/sched/deadline/deadline_util.h
-new file mode 100644
-index 000000000000..489233a32cbd
---- /dev/null
-+++ b/tools/testing/selftests/sched/deadline/deadline_util.h
-@@ -0,0 +1,106 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Helpers that the deadline selftests share. */
-+#ifndef DEADLINE_UTIL_H
-+#define DEADLINE_UTIL_H
+ 	struct task_struct *curr, *donor;
++	const struct cpumask *span;
+ 	bool select_rq;
+ 	struct rq *rq;
+ 
+@@ -3179,6 +3232,20 @@ select_task_rq_dl(struct task_struct *p, int cpu, int flags)
+ 		    dl_task_is_earliest_deadline(p, cpu_rq(target)))
+ 			cpu = target;
+ 	}
 +
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/types.h>
-+#include <time.h>
-+#include <unistd.h>
++	/*
++	 * Keep @p in the root domain that counts its bandwidth. Its mask
++	 * can hold CPUs of another root domain, with isolcpus="domain",
++	 * and @p can sleep on one of them.
++	 */
++	span = dl_task_bw_span(p);
++	if (span && !cpumask_test_cpu(cpu, span)) {
++		unsigned int in_span;
 +
-+#include "../../kselftest.h"
-+
-+#ifndef NSEC_PER_SEC
-+#define NSEC_PER_SEC	1000000000ULL
-+#endif
++		in_span = cpumask_first_and_and(span, p->cpus_ptr, cpu_active_mask);
++		if (in_span < nr_cpu_ids)
++			cpu = in_span;
++	}
+ 	rcu_read_unlock();
+ 
+ 	return cpu;
+@@ -3544,6 +3611,17 @@ static struct task_struct *pick_earliest_pushable_dl_task(struct rq *rq, int cpu
+ 
+ /* Access rule: must be called on local CPU with preemption disabled */
+ static DEFINE_PER_CPU(cpumask_var_t, local_cpu_mask_dl);
++static DEFINE_PER_CPU(cpumask_var_t, dl_fallback_mask_pcpu);
 +
 +/*
-+ * clock_gettime() cannot fail in now_ns() and thread_time_ns(). Both
-+ * clocks are always supported, and the pointer is valid.
++ * Return a per-CPU scratch mask for select_fallback_rq() and
++ * dl_task_offline_migration(). The caller must keep interrupts off while it
++ * uses the mask.
 + */
-+static inline uint64_t now_ns(void)
++struct cpumask *dl_fallback_mask(void)
 +{
-+	struct timespec ts;
++	return this_cpu_cpumask_var_ptr(dl_fallback_mask_pcpu);
++}
+ 
+ static int find_later_rq(struct task_struct *task)
+ {
+@@ -4001,6 +4079,106 @@ static unsigned int dl_task_admit_cpu(struct task_struct *p)
+ 	return cpu;
+ }
+ 
++/*
++ * Return the root domain that counts the bandwidth of @p, or NULL if none
++ * does. Set *@seq to the value of dl_bw_rebuild_seq it was found under.
++ * The mask of @p can hold CPUs of another root domain, with
++ * isolcpus="domain". Where a CPU is picked for @p, a CPU of this root
++ * domain comes first: no other root domain admitted @p.
++ *
++ * Return NULL while the sched domains are rebuilt. The CPU recorded can
++ * then be in def_root_domain for a while, before it joins its new root
++ * domain. Meanwhile, the span of def_root_domain holds the isolated CPUs
++ * and only some housekeeping CPUs. A caller could send a housekeeping
++ * task to an isolated CPU.
++ *
++ * Return NULL also for a task that the walk of the task list after the
++ * rebuild has not reached yet. Its dl_bw_gen is not current.
++ *
++ * Test the class of @p, not its policy. A task that left the class keeps its
++ * bandwidth until its 0-lag time. A boost can bring it back into the class
++ * before then, while its policy is not SCHED_DEADLINE. Its moves then move
++ * that bandwidth, so keep such a task in this root domain too.
++ *
++ * The caller holds the pi_lock or the rq lock of @p. With interrupts
++ * off, the root domain is not freed.
++ */
++static struct root_domain *dl_task_bw_rd(struct task_struct *p, unsigned int *seq)
++{
++	struct root_domain *rd;
++	int cpu;
 +
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++	/* Pairs with the release in dl_clear_root_domains(). */
++	*seq = smp_load_acquire(&dl_bw_rebuild_seq);
++	if (!dl_task(p) || dl_entity_is_special(&p->dl) ||
++	    !p->dl.dl_bw || (*seq & 1))
++		return NULL;
++	cpu = READ_ONCE(p->dl.dl_bw_cpu);
++	if (cpu < 0 || READ_ONCE(p->dl.dl_bw_gen) != READ_ONCE(dl_bw_gen))
++		return NULL;
++	/*
++	 * Return NULL if the CPU recorded is inactive and a rebuild has
++	 * attached it to def_root_domain: def_root_domain does not count @p
++	 * then. A CPU going offline keeps its root domain until the rebuild
++	 * attaches it to def_root_domain. Until then, the root domain of the
++	 * CPU recorded still counts @p. The walk after the rebuild records
++	 * an active CPU with @p, or leaves @p out.
++	 *
++	 * dl_bw_def tells this case apart from a task that def_root_domain
++	 * counts. The CPUs that isolcpus="domain" isolates are in
++	 * def_root_domain, and so are the CPUs of an isolated partition. A
++	 * task recorded on such a CPU has dl_bw_def set.
++	 */
++	rd = rcu_dereference_root_domain(cpu_rq(cpu)->rd);
++	if (!cpu_active(cpu) && rd == &def_root_domain && !READ_ONCE(p->dl.dl_bw_def))
++		return NULL;
++	return rd;
 +}
 +
-+static inline uint64_t thread_time_ns(void)
++/*
++ * Return true if a rebuild of the sched domains started since @seq was
++ * read. A rebuild writes rq->rd, and the spans, after it makes
++ * dl_bw_rebuild_seq odd.
++ */
++static inline bool dl_bw_rebuild_since(unsigned int seq)
 +{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
++	/* Pairs with the smp_wmb() in dl_bw_rebuild_begin(). */
++	smp_rmb();
++	return READ_ONCE(dl_bw_rebuild_seq) != seq;
 +}
 +
-+static inline void sleep_ns(uint64_t ns)
++/*
++ * Return the CPUs of the root domain that counts the bandwidth of @p, or
++ * NULL: see dl_task_bw_rd(). The mask is not a copy: a rebuild that
++ * starts after the return can change it. Test bits of it only. To give
++ * the mask to @p, use dl_task_bw_span_copy().
++ */
++const struct cpumask *dl_task_bw_span(struct task_struct *p)
 +{
-+	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
++	unsigned int seq;
++	struct root_domain *rd = dl_task_bw_rd(p, &seq);
 +
-+	while (nanosleep(&ts, &ts) && errno == EINTR)
-+		;
++	if (!rd || dl_bw_rebuild_since(seq))
++		return NULL;
++	return rd->span;
 +}
 +
-+static inline void report(const char *name, int ret)
++/*
++ * Copy into @dst the CPUs of the root domain that counts the bandwidth of
++ * @p: see dl_task_bw_rd(). Return false if none does, or if a rebuild of
++ * the sched domains started before the copy ended.
++ */
++bool dl_task_bw_span_copy(struct task_struct *p, struct cpumask *dst)
 +{
-+	if (ret == KSFT_PASS)
-+		ksft_test_result_pass("%s\n", name);
-+	else if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s\n", name);
++	unsigned int seq;
++	struct root_domain *rd = dl_task_bw_rd(p, &seq);
++
++	if (!rd)
++		return false;
++	cpumask_copy(dst, rd->span);
++	return !dl_bw_rebuild_since(seq);
 +}
 +
-+static inline int read_file(const char *path, char *buf, size_t len)
-+{
-+	int fd = open(path, O_RDONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	do {
-+		n = read(fd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(fd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = 0;
-+	return 0;
-+}
-+
-+static inline int write_file(const char *dir, const char *name, const char *val)
-+{
-+	char path[PATH_MAX];
-+	int fd, err = 0;
-+	ssize_t n;
-+
-+	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
-+		return -ENAMETOOLONG;
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+	n = write(fd, val, strlen(val));
-+	if (n < 0)
-+		err = -errno;
-+	else if (n != (ssize_t)strlen(val))
-+		err = -EIO;
-+	if (close(fd) && !err)
-+		err = -errno;
-+	return err;
-+}
-+
-+static inline int enter(const char *cg, pid_t pid)
-+{
-+	char buf[16];
-+
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	return write_file(cg, "cgroup.procs", buf);
-+}
-+
-+#endif /* DEADLINE_UTIL_H */
+ static void set_cpus_allowed_dl(struct task_struct *p,
+ 				struct affinity_context *ctx)
+ {
+@@ -4190,9 +4368,12 @@ void __init init_sched_dl_class(void)
+ {
+ 	unsigned int i;
+ 
+-	for_each_possible_cpu(i)
++	for_each_possible_cpu(i) {
+ 		zalloc_cpumask_var_node(&per_cpu(local_cpu_mask_dl, i),
+ 					GFP_KERNEL, cpu_to_node(i));
++		zalloc_cpumask_var_node(&per_cpu(dl_fallback_mask_pcpu, i),
++					GFP_KERNEL, cpu_to_node(i));
++	}
+ }
+ 
+ /*
+@@ -4570,7 +4751,11 @@ static void dl_clear_root_domains(void)
+ 	 * and start the walk of the task list (see dl_bw_move_blocked()).
+ 	 */
+ 	WARN_ON_ONCE(!(dl_bw_rebuild_seq & 1));
+-	WRITE_ONCE(dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
++	/*
++	 * Order the writes of rq->rd and of dl_bw_gen before the even
++	 * value. Pairs with the acquire in dl_task_bw_rd().
++	 */
++	smp_store_release(&dl_bw_rebuild_seq, dl_bw_rebuild_seq + 1);
+ 	WRITE_ONCE(dl_bw_walking, true);
+ 	for_each_possible_cpu(cpu) {
+ 		if (!dl_bw_visited(cpu, cookie))
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 65d6566e6e04..c9111f7d1341 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -446,6 +446,9 @@ extern bool __checkparam_dl(const struct sched_attr *attr);
+ extern bool dl_param_changed(struct task_struct *p, const struct sched_attr *attr);
+ extern int  dl_cpuset_cpumask_can_shrink(const struct cpumask *cur, const struct cpumask *trial);
+ extern int  dl_bw_deactivate(int cpu);
++extern const struct cpumask *dl_task_bw_span(struct task_struct *p);
++extern bool dl_task_bw_span_copy(struct task_struct *p, struct cpumask *dst);
++extern struct cpumask *dl_fallback_mask(void);
+ extern s64 dl_scaled_delta_exec(struct rq *rq, struct sched_dl_entity *dl_se, s64 delta_exec);
+ /*
+  * SCHED_DEADLINE supports servers (nested scheduling) with the following
 -- 
 2.47.3
 
