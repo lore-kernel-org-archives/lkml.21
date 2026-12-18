@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562435;
-	b=U58zmM/mKyBkOi6sSw+yrLHlHhZAl7angHPgnXVfkxkSG22Lj+RXL+JluosOmAuEFmm0
-	 pkJm+z395/tkFM4G6K7HzMV8S20SKj6iPmpoJWjHIlmVTdzfXymvutG1UeCQIaul4qm6m
-	 vA8llaEbHRBTZfl9hyqcwW1cf0QNfRQVNbqYd/hk/s4KzdaXvFZN4xBtMBNUwj1Lcw0W5
-	 PHboSbXrvPkdDOquFdA0vKL8SHsdntUUmptqNB5+Lafpi+eJZhf+sxaJWNG4OUrjXZx2t
-	 1KFMGjFLI5chmjDmsZZ/16T4YgFcowdH/The1pdCjsx7COfocmP7aJ59sDoNzy7PyzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-	b=X4HeaygHCb+zbxmE6cbitJxo0RLyTypeGUG/ezAmisuPIB4M17Zmdp/OIpx4KcG3jlA+
-	 5Ah09BPgNt3kK6AsQJ9wXaJg5ToC0qY6QnjmXQ7F3mjSy0l1DaS15NMUQHyAd90pZ9pmd
-	 YR0dRmQ0v6ldKCPeEZZoA+h4ahYLvIcmb/fCmqLK8NwojWPtl+jVeocBAvWrlx2unQD0Y
-	 YmkQY4KMsHYuyPk7FL9kMMcqLcGEH+Mw9ACcnTTvH++bU/ZjeR6Ah1nuXwqv9YNMBlbjd
-	 /xhRGvROx+HniTwY+zJwAI97PVoiF3xNgNcU396lT5LAOkskniqYcoUKwUOa52hSf5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797562500;
+	b=G6tcLXbUTKw+U/WfLy0xxkIgizDy1EYjAEK3no1da7ylXf0Uq0Cjm/TaAxA8j0WiRsTJ
+	 DPr35HXeCbylSQupZ4YLPWB5octyrEMPYjVOcGYfxDjel2KgFfri3nLL5VDWJlu1+D2XX
+	 mTA2e3bccZANRmDRC7KWrYPoWctv4EAal6wiHN+F8c9Kw4tUmfK8S3kWbkL2ZcZ8Zz0yt
+	 6EHsMra09dhfwhJjEfEHchu1CSp5wUXGQc2laiKpIr6yWyED8zQbTEbEiiS5fV/A4+/q/
+	 G8zK8bE6Cq20KmqHHKXO5tXwZkifxPBIMqUcr6s8W1DzpAzDJuCdNRRGzkSnGd0RqoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562500;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=;
+	b=ZNgjApU9G+1P7Hye83s0pYdlt6kcY09el8cnszEm2Y79ceMZw/JRpZT7emkpB03bWuV9
+	 zqG30MHSlj+qCI0F1HcjWKrZOTl4bhN9rgmstNXlayOiO24fwUWfwMhK1FYLHQH74dKzV
+	 +daO1216o5ynIEec0XT3Q5F6L0d+SdZpzOSnKQWGlft7EFmf7x6jOJP53vs8jtxpq96MH
+	 Bcdo1Z8jLOplhGrFrG+HwZrx8Vx++FJdN+XboSwqf0XA6dCoorpaSFHSE1z7zAwpLd+eE
+	 oO4LIx70vJq22m635qgKN20RveuseEG7no8jpbqchNY7tjxn8DqpelDslpDI5C7QBxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIwqgDLh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862EB606A32E;
+	Fri, 18 Dec 2026 02:55:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIwqgDLh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797562500;
+	b=TDLGQ44T/WCF1XCLk9n7RHaHfEij587tamR7kZBTq/WAruo9/Cg4379XptAdXBRnKzoy
+	 aLbp4tnqvGBJZVRbamhFgQxneZAF1pkK8UapvLhWDTancBmYlrxxuW8Z5xtOnSesL6efU
+	 ZKXZMp6QoXw3+IpACPG29dQKQJtHHL2y3k9s8Kc12crAepNc5AVwa1i8KBrodQHmNA4+u
+	 t/4htAyeIvTMv7XSM68UzKDeMQv/EWzq/xeM0G4on6lQAuBqXi12Y4kGvQuDDF21Qd8mr
+	 e4IDO1EVXBImdyFJKjEuZxhJsLAs0KcGDJ1/DpSYDCIuGuMSClZ57La2IF93Sax7lDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797562500;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=;
+	b=XmZWfFHyWET/XrWI/cf0XQm55u1ohIWIroYYiwa7cZKKWUnf7w1zlrFhplAID0lOTmJT
+	 SQ1fT15AonKl08dg+FHdqDATfVmHKdH6TqTk4w0IzwkGFqQ0aJfJSyvkqlzY937eIGBYO
+	 PyniIO875WKKxGE9+aUiDoqiLn/mcTP3gMmJCMXNoMkMrHZvJjxtEzLMekbWJT6/vjw1A
+	 kGQ/Q2M947gdSaj6F4xFsdoDQLixVIWiuNfnEk46VP6IJ2STjBrUPjqAvqCh9DZUY4ft+
+	 Mt9eLIkzoA9kLclWW5lNzngrFmYgJOUSiOKK3my4kDAunKojseHSPzQ43M/NHSZOO0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78005606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78005606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86588998470so919531a34.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:53:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797562433; x=1798167233; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=HsgTrfqKPGZyOKQpOj3HCm5YvfS13WhOigC3NDlc9aay+whm9k+9UJ26do+EMI8E9H
-         EQ/aajrBTvT6MHNl/NWR/HsQzGIy4BcAmTODY2gI9qyJorEzhPilk5oYqLqHbe4jruJf
-         ogszX38uL57Ro50xoj+QoZ51UhINTEmObLM6kflxHgxNZzGcET5VkYjyU608eXLzN1aM
-         ygracdJkSzSNFJpJsAWVELxGDmGfIrLsiUWVSI4jBTT69y8ioqJfFnC0yxjDL1M8fwim
-         mIdYxJU2dN4sdd6G9XfbUOAUBErP72A9eYwfa9KbUssmpduC7zuOzulYInGQf2H8v2Iz
-         VZHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797562433; x=1798167233;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=PDvc+DLxSBWaQEsozK9MmmwoqkKyYlW0mr03kaVjrdpmjxEFZdo8cGFXZT8XxC6qIs
-         ZtKArpHoE51l2iGM9RqzLnjCzkKL6tHlbi84J0GqOHE6tVu9bkvEeV01jg9+SzSnKMvj
-         LqcxzM+GyIImH593r4Ck+mvz2y/B0P2D2Guw0+aiicPtOBD7BNLj/qIrq4GUIgp7W/9W
-         mXj6Qswaif0VzPo4Hy3lbBFPuhxBGEKoHh5BnEc3bmUxiPRNdDpn47vQQsoFPVO29ZCQ
-         aunii8k0K01OyfLeAsOEBSjpJLds9asBYRcR6Mu9Qh73CzaLvRxwDleIXT5HSSj0AcJT
-         joCw==
-X-Forwarded-Encrypted: i=1; AL+hErFyif7ifrd4fXAc6zOiZ2GDvbGOORVGxyJDBkE8t4LM2/a3SJXEk6b01RtQBsOImKpia5LKd64Kewgl0ME=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxiWkZsBFiXLdx3pcbAOfW1vi29OU4WWU4oPxUXcMGfumPqOKp
-	9vk5nsHBjZrMfqCnGiC2nEryih4QgV8tLiL/rIlHl1Iv3It9cVUHqibWas5sBg+hwQU=
-X-Gm-Gg: AZFdTZcjKMXeSZEq339kVXXMw1D1iVnupuk57Ip1ryIgYvXq9v9stMybFxmYkniCoCf
-	in+uhG71yk1tPryNcYBsBqwUC5f6SbAOIrSZU2TT6ujvuSel1XB0grRazY18NZpUYxLkEps6p6y
-	iUOv2No+/k3HE+XxOljHY7mlkreDrEfALbX4B02b8gghdv3d/UmVqug8Oe166/xzfU3rGiF4pw/
-	5wAuilZ4v7euaXnyjtVKEIW4jENNf0T9movHW9lOFAGej7IhWJIfdtGjSkqcNx7CW6FuQ4TkgpZ
-	2zJQi35SQKU3E7qiWoG5oA/PjzfGhC4J89UBsRzD0EAb8r9hgxGH70O4kR2X+7BXtpNKTTYQBRF
-	VD3poF0EkrGX5Jb7FTrA99OAmdX0qJz7WrkyqjK10UmUC6uV40KUHlcNf4jeYlT3QDRBMc25I2t
-	yE+tWmdF7C9LmBw8BO6Cm+2FiOOm7bb4yt8B6ydDU2Jp6o+7ldpgeJBdzs1svBJyAcuDC9dne7e
-	uwdth218FC7bRXxLlmHXGOZ4RH0PlYOI5APPaTVkgrqwOQKtEVRqhFnMc9LjrCmIKDZMzUPnMtB
-	odDHUEcIK2AonLr76Ws6dzGM5GNICe57rU/tfbmab5rxgCqs4GteDg==
-X-Received: by 2002:a05:6830:4c0c:b0:864:3d56:9f4c with SMTP id 46e09a7af769-8663e9cb188mr522790a34.1.1797562433322;
-        Thu, 17 Dec 2026 18:53:53 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm10772354a34.22.2026.12.17.18.53.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 18:53:52 -0800 (PST)
-Message-ID: <d6c2a362-6a43-4936-99d0-cda284d89157@riscstar.com>
-Date: Thu, 17 Dec 2026 20:53:51 -0600
+	by smtp.kernel.org (Postfix) with ESMTPS id 96CE11F000DA;
+	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797562500;
+	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=RIwqgDLhVqvsxzLnjGVxIHGXasppKND5hg59Sw2q3XAS1N0JDBM50CtjFJ01kSdr0
+	 LXQtGdHqizc7GDrYRoD9QzN/UNtx0ipvOK950KsVmXah/Gn1GpqZfrdYjjLjKZC1ug
+	 IlYujzFquhgHdBTMHmjv+JKz32uGcoyM/evucCNHkpLBbEb+ijmsr+/6/SbOKFvToL
+	 IXecE9jKTROwbOi0BkKzG4qQ5pcFk8Wa/FbdUoVUBqh9lSUUPZZHm16kbVTEU/gnSL
+	 5Qn+fUa70ZK+mTfSKcO/b+P1kHSXDYXTy8JCZ95A2PPFTT6j/qZKB5KyjCojC8BT27
+	 zzNkN+Rxf1j9Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2121C422B9;
+	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
+From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 11:54:59 +0900
+Subject: [PATCH v2 1/3] pinctrl: mediatek: mt7623: Fix pull settings of
+ some MSDC pins
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,212 +83,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 5/5] net: stmmac: support the TC9564 SoC
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
- richardcochran@gmail.com, p.zabel@pengutronix.de, peppe.cavallaro@st.com,
- joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-6-elder@riscstar.com>
- <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-mt7623-sort-pull-tables-v2-1-c82592633af8@gmail.com>
+References: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
+In-Reply-To: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
+To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=5535;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=j8OyEXJv9r9nYj/55vj8bLWjkKggys2TNIEqXexBb9Y=;
+ b=vXkkUMThFhU6AEkXDV8PsDU7zZ1BW/f+B2awSL+uog8f/KbCmbwqPM+tXW46OtE7drDHoMWGU
+ kX5hY2/6vlLCZhoBkjhwIqaJK5EFRZ1KEhCN5mbNlmJq+Nf9x3uxWUd
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
+ auth_id=1884
+X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Reply-To: nemu1.2500.o.o@gmail.com
 Content-Transfer-Encoding: 7bit
 
-On 10/19/26 2:52 AM, Maxime Chevallier wrote:
-> Hi Alex,
-> 
-> On 10/19/26 05:01, Alex Elder wrote:
->> From: Daniel Thompson <daniel@riscstar.com>
->>
->> Add support for the Ethernet XGMAC functionality present in the
->> Toshiba TC9564 SoC.
->>
->> The TC9564 is a fairly complex chip that attaches to a host via
->> the upstream port of a PCIe switch it implements.  That switch
->> has three downstream ports, and one of those has an embedded PCI
->> endpoint.  The PCI endpoint implements two PCI functions, and a
->> 10 Gbps-capable XGMAC interface is attached to each.
->>
->> The TC9564 implements additional peripherals, and access to them
->> is provided by a PCI endpoint bus associated with BAR 4 of the
->> first PCI function.  A PCI driver sets up the PCI function for
->> use, and peripherals using the bus use platform drivers, matched
->> by compatible string.
->>
->> We use the pci-ep-bus approach for the stmmac driver as well, with
->> each PCI function exposing access to its BAR 4 via an endpoint bus.
->> The XGMAC device is defined within a pci-ep-bus node, and is bound
->> to the platform driver based on its compatible string.
->>
->> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->> Co-developed-by: Alex Elder <elder@riscstar.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   MAINTAINERS                                   |   1 +
->>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 +
->>   drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
->>   .../ethernet/stmicro/stmmac/dwmac-tc9564.c    | 590 ++++++++++++++++++
->>   4 files changed, 603 insertions(+)
->>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-. . .
+Some entries of the PUPD, R1 and R0 tables point to the bits of another
+pin or to another register:
 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
->> new file mode 100644
->> index 0000000000000..21098f91e3bbf
->> --- /dev/null
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
+- Pin 110 (MSDC1_DAT3) uses register 0xc60 instead of 0xd60.
+- Pin 108 (MSDC1_DAT1) uses the bits of pin 109, with PUPD and R0
+  swapped, and pin 109 (MSDC1_DAT2) uses the bits of pin 108.
+- Pins 88 and 89 (MSDC2_DAT1 and DAT2) have the same problem in
+  register 0xdc0.
+- The R0 bit of pin 257 (MSDC0E_DAT0) is 5, which is the R1 bit of
+  pin 256. It should be 2.
 
-. . .
+Each of these pins has its PUPD, R1 and R0 bits next to each other,
+followed by its SMT bit. The SMT table of this driver has these
+positions for the pins above, for example bits 7, 11 and 15 of 0xd60
+for pins 108 to 110, and so does the datasheet, where MSDC0E is called
+MSDC3. Correct the entries to match.
 
->> +/**
->> + * tc9564_pma_init() - Initialize PMA
->> + * @td:	bsp_priv pointer
->> + *
->> + * Initialize (or re-initialize) the PMA, configure the clocks and wait for the
->> + * eMAC to be ready.
->> + */
->> +static void tc9564_pma_init(struct tc9564_data *td)
->> +{
->> +	struct reset_control *rstc = td->resets[RESET_ID_PMA].rstc;
->> +	struct regmap *regmap = td->config_regmap;
->> +	void __iomem *pmatop;
->> +	u32 val;
->> +	int ret;
->> +	u32 i;
->> +
->> +	/*
->> +	 * When we re-initialize the PMA then the reset will already have
->> +	 * been deasserted. We must make sure the PMA reset is asserted
->> +	 * before we change the clock settings.
->> +	 */
->> +	WARN_ON(reset_control_assert(rstc));
->> +
->> +	pmatop = td->res.addr + DWMAC_PMATOP_OFFSET;
->> +
->> +	/* Power on CML buffer (0 = normal mode, 1 = power down) */
->> +	writel(0, pmatop + PMA_CML_GL_PM_CFG0);
->> +
->> +	/* This value switches clock from C0_REFCK to CLK_REF_I */
->> +	val = u32_encode_bits(WRITE_MASK_VALUE, COMM_CFG_WRITE_MASK_MASK);
->> +	val |= COMM_CFG_ENABLE;
->> +	val |= u32_encode_bits(WRITE_DATA_VALUE, COMM_CFG_WRITE_DATA_MASK);
->> +
->> +	for (i = 0; i < PMA_REG_COUNT; i++) {
->> +		u32 offset =  i * PMA_HWT_REFCK_STRIDE;
->> +
->> +		/* Disable C0_REFCK and 100 ohm termination */
->> +		writel(0, pmatop + PMA_HWT_REFCK_R_EN + offset);
->> +		writel(0, pmatop + PMA_HWT_REFCK_TERM_EN + offset);
->> +
->> +		/* Switch clock from C0_REFCK to CLK_REF_I */
->> +		offset =  i * PMA_COMM_CFG_0_1_STRIDE;
->> +		writel(val, pmatop + PMA_COMM_CFG_0_1 + offset);
->> +	}
->> +
->> +	WARN_ON(reset_control_deassert(rstc));
->> +
->> +	ret = regmap_read_poll_timeout(regmap, td->emac_ctl_offset,
->> +				       val, val & EMAC_INIT_DONE, 50, 1000000);
->> +	WARN(ret, "timeout waiting for MAC init done\n");
-> 
-> This is too many WARN_ON / WARN, there's 3 just in this function. At least use
-> WARN_ON_ONCE, or maybe better 	print a log with pr_warn / dev_warn ?
+The entries of pins 88, 89 and 257 are used by the lookup today, so a
+pull setting on one of these pins changes the bits of its neighbour.
+The entries of pins 108 to 110 cannot be found by the lookup at the
+moment, because the tables are not sorted by pin number. Fix them
+before the tables are sorted, so that the sort does not make the wrong
+bits take effect. The Sashiko AI review of an earlier version of the
+sort pointed out the wrong register of pin 110.
 
-OK.  I'll evaluate each of these again and if any seem "very
-bad" I'll use some form of WARN(), but will use dev_warn()
-otherwise.  We could actually have this function return
-an error too, but either way, I'll review and update this.
+No device tree in the kernel uses this driver, as mt7623.dtsi binds to
+the MT2701 driver. The bug was not seen on a real board.
 
-> 
->> +}
->> +
->> +static int tc9564_mac_speed_select(struct tc9564_data *td,
->> +				   phy_interface_t interface, int speed)
->> +{
->> +	int i;
->> +
->> +	for (i = 0; i < ARRAY_SIZE(mac_speed); i++) {
->> +		if (mac_speed[i].phy_interface != interface)
->> +			continue;
->> +
->> +		if (speed == mac_speed[i].speed || speed == SPEED_UNKNOWN)
->> +			return mac_speed[i].sp_sel;
->> +	}
->> +	dev_err(td->dev, "%s/%d unsupported\n", phy_modes(interface), speed);
-> 
-> Is that "mac_speed" lookup table actually needed ? maybe a simpler switch/case
-> based on the speed alone would be enough, or do we really need to validate
-> the phy_interface_t each time ?
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Only compile tested.
 
-There are only four entries in that table, and I agree that
-a switch statement would do the trick pretty cleanly, so I'll
-rework this.  When we add 10 Gbps support (soon) we can
-reconsider whether the table works better, but I suspect not.
+Fixes: e7507f57a93a ("pinctrl: mediatek: add MT7623 pinctrl driver based on generic pinctrl binding")
+Link: https://sashiko.dev/#/patchset/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com?part=1
+Link: https://cdn.hackaday.io/files/1598986841076032/MT7623N_Public_Datasheet_for_Development_Board_v1.1.pdf # MT7623N datasheet, pages 208, 212 and 220
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+ drivers/pinctrl/mediatek/pinctrl-mt7623.c | 32 +++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-> 
->> +
->> +	return -EOPNOTSUPP;
->> +}
->> +
->> +static void tc9564_mac_configure(struct tc9564_data *td,
->> +				 phy_interface_t interface, int speed)
->> +{
->> +	struct regmap *regmap = td->config_regmap;
->> +	u32 offset = td->emac_ctl_offset;
->> +	int sp_sel;
->> +	u32 val;
->> +
->> +	sp_sel = tc9564_mac_speed_select(td, interface, speed);
->> +	if (sp_sel < 0)
->> +		return;
->> +
->> +	/* No error checking needed for MMIO regmap */
->> +	regmap_read(regmap, offset, &val);
->> +	val |= EMAC_LPIHWCLKEN;
->> +	val &= ~EMAC_INV_SGM_SIG_DET;
->> +	val = u32_replace_bits(val, PCS_CLK_PHY, EMAC_PHY_INF_SEL_MASK);
->> +	val = u32_replace_bits(val, sp_sel, EMAC_SP_SEL_MASK);
->> +	regmap_write(regmap, offset, val);
->> +}
->> +
->> +static void tc9564_mac_enable(struct tc9564_data *td)
->> +{
->> +	WARN_ON(clk_bulk_prepare_enable(td->clock_count, td->clocks));
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_MAC].rstc));
->> +
->> +	tc9564_mac_configure(td, td->plat->phy_interface, SPEED_UNKNOWN);
->> +	tc9564_pma_init(td);
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_XPCS].rstc));
-> 
-> Too many warns :)
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mt7623.c b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
+index 26fa489db..bb8abefd6 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mt7623.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
+@@ -288,15 +288,15 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
+ 	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
+ 	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
+ 	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 10, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 4, 1),
+-	PIN_FIELD16(110, 110, 0xc60, 0x10, 12, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 4, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 8, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 12, 1),
+ 	/* MSDC1 */
+ 	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
+ 	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
+ 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 10, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 4, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 4, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 8, 1),
+ 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 0, 1),
+@@ -330,15 +330,15 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
+ 	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
+ 	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
+ 	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 9, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 5, 1),
+-	PIN_FIELD16(110, 110, 0xc60, 0x10, 13, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 5, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 9, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 13, 1),
+ 	/* MSDC2 */
+ 	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
+ 	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
+ 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 9, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 5, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 5, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 9, 1),
+ 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 1, 1),
+@@ -372,15 +372,15 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
+ 	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
+ 	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
+ 	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
+-	PIN_FIELD16(108, 108, 0xd60, 0x10, 8, 1),
+-	PIN_FIELD16(109, 109, 0xd60, 0x10, 6, 1),
+-	PIN_FIELD16(110, 110, 0xc60, 0x10, 14, 1),
++	PIN_FIELD16(108, 108, 0xd60, 0x10, 6, 1),
++	PIN_FIELD16(109, 109, 0xd60, 0x10, 10, 1),
++	PIN_FIELD16(110, 110, 0xd60, 0x10, 14, 1),
+ 	/* MSDC2 */
+ 	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
+ 	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
+ 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
+-	PIN_FIELD16(88, 88, 0xdc0, 0x10, 8, 1),
+-	PIN_FIELD16(89, 89, 0xdc0, 0x10, 6, 1),
++	PIN_FIELD16(88, 88, 0xdc0, 0x10, 6, 1),
++	PIN_FIELD16(89, 89, 0xdc0, 0x10, 10, 1),
+ 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
+ 	/* MSDC0E */
+ 	PIN_FIELD16(249, 249, 0x140, 0x10, 2, 1),
+@@ -391,7 +391,7 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
+ 	PIN_FIELD16(254, 254, 0xf40, 0x10, 14, 1),
+ 	PIN_FIELD16(255, 255, 0xf40, 0x10, 10, 1),
+ 	PIN_FIELD16(256, 256, 0xf40, 0x10, 6, 1),
+-	PIN_FIELD16(257, 257, 0xf40, 0x10, 5, 1),
++	PIN_FIELD16(257, 257, 0xf40, 0x10, 2, 1),
+ 	PIN_FIELD16(258, 258, 0xcb0, 0x10, 10, 1),
+ 	PIN_FIELD16(259, 259, 0xc90, 0x10, 10, 1),
+ 	PIN_FIELD16(261, 261, 0x140, 0x10, 10, 1),
 
-I'll address this throughout the file.
+-- 
+2.53.0
 
->> +}
->> +
->> +static void tc9564_mac_disable(struct tc9564_data *td)
->> +{
->> +	WARN_ON(reset_control_bulk_assert(ARRAY_SIZE(td->resets), td->resets));
-> 
-> same
-
-Thank you for the review.  I'll update these things for version 2,
-which I'll begin preparing tomorrow.
-
-					-Alex
-> 
-> Maxime
 
