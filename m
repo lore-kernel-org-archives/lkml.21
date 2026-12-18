@@ -1,60 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626698;
-	b=QURTLC1qVPuU7A60wW0pQv/LVKab1D5HyT1d3a3GnmzoIJNPaN1pXI4wlvnLqdo3nJZx
-	 W3ruactiuo/3lkdiVPC8bFee6ljDXCoJuBDetaVG0ScNUgEySSzeZ5CUpjnVJo7aJZE8q
-	 D9lYrzXnlnJP3vnbZ8BMnSNooTxrC+5Rr4P1OPQj1U3Fl/MVDO+Vq7TXsGn0YKTlduwCr
-	 UnI4ic2fOk/70Zjv7o0VHinCpmtVJf8lhehHrNI6i60Il70w5zivPDDY1tmF8FH8YrPFu
-	 RFD1vrSjFd8JfiHtHYuSOE34ivh/HSHXfX/kCTs8PJLLlLdg1iBN4/1VV0GbNDXaGrw==
+	t=1797626701;
+	b=p36mURX/vTN1oAjOosK2SzmxdmWHyowyGW3ei9+fq+u3zap/hA52sSC2TrrKiEu3RI0i
+	 XdcNorKSHG2opbTGzu5dj9obqAfdxmWpbjJ4qf26Cxo/52ZHpjH7pWnbJE3Xrdr1uPZNQ
+	 +xkUSvkn2dEJ2O9hiaC3kJzaOpaWb+ro66piNyqAD0yFak7jq7y4xfNCNx2eYmFXcHwdh
+	 qW+F9T/8dWb1F+XLpUcvkTPJsfI2+DYeHrXs5/8wDN3rhR1vdCfHApSr3roInWZSY++Ip
+	 5kiReUi3vhj/FO8RiDNy8xXCLkn/ZN48N1vYqZLLwHuU9uPXn1cABZJLa4XHmCPrnuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626698;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=Vqd/Yy4TDKEmP7xDOw+fSA0h424l0gI/bGwOVrMMsl0=;
-	b=KskMUsJF/EpFRYdxPkiA2WSPdqZSvRlfR3vDEwevSXyQlbCxFmclGYMiaRR3kgLS6/DY
-	 pByn0hYc8hiDCU36AP6na1IsU+FdEQr5ABUWMO80XDCFk+4eaft6T5Sk1hNHgqWVAsMtx
-	 EKGchBwFUHbqJGGvrNox/OOPJls/8hp2N6eIZ/PPOeOyOJccVO+HRKFvgA5uXryBmWNpY
-	 042X8zzWMuPPdMG/RJ/Mh7/G4hBuV6NFFFCiB/Y6C36ZrQ9K0g5TuQllXV8h8UcuqgCVJ
-	 2Iez5mdF/NrpYxN4VrARwT514Tk1j0fVk/TXF3c1ZoLyMz6+JtDIlCzHV8AvN4Q7kYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626701;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=edLx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=;
+	b=cyaLB2q+lrKnY8DH0ou1drahG7KnYsNhjoZhd0gQfZVwK8yHN9qrfaZHh0ZFLfZhKbAC
+	 L4nPgZvfrZHsuzR8qxJxFJFjJRhygevGPftNz0zIfXaTsLWmd32U5c8mTeqIU/KhDM272
+	 X0RViTzxSX0XrkNcbX7WmQfcgDhmKI13jUpAnvXirJgJmZltakLonNioxdDzS4DwHcO4L
+	 pNezQOlYEoqXhSomHxyJ6Upqonrie3xsaB1WwDEpLBokeJR+cBoAMSD+dZUVwFEZMfhdd
+	 FkDvmqymHnqJZ2PkMEBOXpdKFr+2/Xwra9pnRyAgqY+Npp0iuAB+SVdRWHQyL8Trdig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yvELEefW;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0664E606A33B
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0664E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF1D606A69F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF1D606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yvELEefW
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B24A21A1B3E;
-	Fri, 18 Dec 2026 20:44:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7F58E6044E;
-	Fri, 18 Dec 2026 20:44:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D354D103C1AF3;
-	Fri, 18 Dec 2026 21:44:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626693; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Vqd/Yy4TDKEmP7xDOw+fSA0h424l0gI/bGwOVrMMsl0=;
-	b=yvELEefWW8vLYh6wfc1jggnIK9+n0z/W2gX4gbUEMPgwIdfq6j0lqUJteHDdFLytA7UdWj
-	xt3fajwuXGi2NMHoUWGnq9y5wRCijnQDABD8rkdjGTa5Hf4r27Hp4+XX2eOnmvL5i6LeXP
-	8dz/btZ8sMBmisKrDg/ItcdWHYKqoMlIh1d+nwEjCIfDVa9gmYtCh2kdFcbpYcCGUGJVta
-	LsKGpy07aHRxn8sIyJrDscahu62NIOrAGwdLmJlnn7QgkmQLZVx6L42scM3b0MDknv9O8I
-	Osr9T5Qjkx1jHuAj9iCw3WuHbQa023DxaVPBPEIeo8ahrWqFyy7Ph9+KWVFQ7Q==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:43:01 +0100
-Subject: [PATCH 09/21] MIPS: Loongson2EF: lemote-2f: make the EC locks raw
- spinlocks
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=ARigwOsB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CvaXOq+r
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 56E2813808A4
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:44:59 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 15:44:59 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797626699; x=1797630299; bh=ed
+	Lx7lGGe14qpXVuK5PEdCHX4uLR1UMG7uiWOf/YRqc=; b=ARigwOsBvjtfT36RR9
+	yeSqGJAcg70tdBmLhhqepypLX3LbvdQSVUUUCJeQfDw3ailn1UGwUuyH6y9V0Kgm
+	CKpXtl97LiSblxAgf/UmKxGsg+UORTo8Kx9lrOqJDGRilyLHTaceUpmsd/5aoe6g
+	Gu6uqeFzPC4ll5WrL9LTLWgbX0VNMeU04s+t1g4YFUz9mqM/WqAhsA6DT5Dgx2pf
+	ZkWxTG+zqWzaWX6qLjUGCVgRlpWAf2yqXlaPR9T5beLK4XL41rmC07Gz/gxeIf9G
+	xfGUUPFjzbMmux9Ne1Q2/gW82TIgwsryoFKh5dSx8mADJGC7xABKu9JiYhQccSaC
+	p+kg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797626699; x=1797630299; bh=edLx7lGGe14qpXVuK5PEdCHX4uLR
+	1UMG7uiWOf/YRqc=; b=CvaXOq+rf/4yO2hmULSSH0IN7XaACE3dDrSALpAiDkwU
+	A0q1nXw+RK6fnCyoZsyZwp+Fh3VORgLzVvsQXjCmiPUB+OUK6SO1AqPxAfyJEEww
+	dajy9Xmo+U6SNGIlphi/DgzBxv/4B4fBWVggyJ4GvrZPdy+7pvKA5YBeG1bqrOPR
+	p+G55TiOnx+6G2d0/YHp9Hy71GeGXLbdte3bno4vNSHIGubRB3CcsMtRs/O3dYkz
+	XF6JUC2hNdIdETUDrs3U8VXGEHEVbjind+zn8I4yqX9HwN3kXpAowuM30hmFDMPi
+	6EImCKaKp+ZSlwy4yaV1YLlSRP4iQ0J+eYCvo7sa1A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797626699; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:CkhCZeXlBAv24m6NNcai8b/r1+nNmOrXtuFfevVXQ4O2YiR
+	syPy6kY9X7kZK9FjpOY9uBH1+S9t6a7VNxVT8z1Na6ggu2co9ialvZk2ACn4peeF
+	eCRNwKa+1T7KRdVsG+1dnbbB4OswZYvXJkyUBMepBPunau2Lj3jx8R5KsKY5CEpE
+	FjRDwwOH4tuxC0NubNJxLT/1nQK9lxPwCdEuWXgtvIGjD2bHr2o4q0y6n6DM+Kg4
+	DJs2EiS6XQgGD8ZRJnaIOj4oBSnNX/f16nND/FVoGV4sM/q8aq707QjfI6MJW0Hs
+	gNOCnRDcxThbvwnAq+phB0sTQf4L7Ut9eOEClgQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:XywpT55aVdp2rhl/CeC6+lDVkhde5RDKKwpy9KZz5sg=:T48FjPt7eq6sKQ71A9W7ssuLm4qLDDvNNnXJG5c/ZGM=;
+X-ME-Sender: <xms:Spsla6e-uAavOb7zrH02lB3Zc53BDnqN9WGXkZ--Hu3APT5_AjMnDA>
+    <xme:Spsla-4PjY71HAZ139wO0m409-P3nt8LfEKEuR8DB5Uc6dvtUdPltRlswCT1ZhXXT
+    AydeYBrgVXzdMZOleRKgk23VsoNz3oFTLxkjXfV89NKCrrVB8ajlyHO>
+X-ME-Received: <xmr:SpslayJPh467UMBtVQTo3t0KpkSw4vs32qyAtanVY9c7vl6j6qGkIL0ln2HabY_IgXy1gs2H>
+X-ME-Proxy-Cause: dmFkZTGPkjAYD8hjcO7VKh2CJnAtW2j2KTOCfmYwT0N9LCkzv+ZYwE/LY2TFsX32uZWSDh
+    OZ1tha+T6eDy1NOfHHIvVtZ49MWDd1+BWQXWhqSr2XwjzLtNxR5tM9pja2ozv7LC/p4HTe
+    rxjHJGaydGCztNlTMLH5+Qf4TiDpjJQH9fzyzzV1EJqBqBHlm4xrrGXMECf9Q8w9DSTUU2
+    6BCKXYm+Xc3/7TAXD8Vpv7jpqZy2LWlGZ6p+3JKavamr+ZX18bCahtr0jgzvIT4xf7Ta5A
+    Sb7RGinCsID7Y+fxxfhEpG8pZvUVO7L2bGUGhHYGlOMcoLXKq+ohj65KTkyCGFuHzxdflZ
+    PS8fIIYi20cKWSn4mRzHZTxJuDMiS2DdUs8WvY9IonRn0TfpxyI8e4xae4SI/jm+IcQ3LN
+    JqGrfXANYGhOyfag8qdXV++Dq88T4BF0HYJ6ijeuvPd8LeAsQAjJiDDK/2ahLTixmWxgRM
+    8uCjt8LGxyzHkRzAjri9XUzJtdmoxTCyggBsGbg8gxJhfYbLZUfxSoUoBoEHWNgdz40cxt
+    bZGclt20T9LkfPDQ6XwLY8VuYdNFVOoT7ZlpQJqJjHUMyRwP4TMxwa5VT4CsNZ9TJF/Fwg
+    vjx64XgytPsuImYsuI+tWh0RKmrTo1fxJJSGdWOO0nHac+CrUNI3WZOSNo5w
+X-ME-Proxy: <xmx:Spslay7ZNU1vDiurSuEhROq0wGPn25tYIyFv_6NfsmPF2dk6LjzOFw>
+    <xmx:SpslaxbsE6aRO63i9VIWIj7YfFjJoHEUD8wxpNfhYZ1hxFuOOrg7Yw>
+    <xmx:Spsla5zg-bY69RDDj_8wa_rSaawEIfFoVOIx_aiRpKPnrVquhOLgcQ>
+    <xmx:Spsla9OJt1vCDsbSKOX8ISrieoskIMccySIfLnRwOlpyYJGVTBx05A>
+    <xmx:S5sla30tLSu-U4QYfIBqhl0BOFPaeP7cp00xlUtziR2E2d9WfPA5L1WB>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 15:44:57 -0500 (EST)
+From: Josef Bacik <josef@bacik.io>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@lst.de>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>, linux-block@vger.kernel.org,
+ dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen" <mkp@kernel.org>, target-devel@vger.kernel.org,
+ linux-scsi@vger.kernel.org, Song Liu <song@kernel.org>,
+ Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>,
+ Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org
+Subject: [PATCH 0/3] block: don't report FUA if a stacked disk doesn't support it
+Date: Fri, 18 Dec 2026 15:44:57 -0500
+Message-ID: <20261218-b4-block-fua-v1-0-32ee5a629b93@bacik.io>
+X-Change-ID: 20261218-b4-block-fua-3fd02455a1ec
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,125 +130,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-9-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
 
-index_access_lock and port_access_lock serialise accesses to the
-KB3310B embedded controller, acquired from ec_{read,write}() and
-ec_query_seq(). They get called from wakeup_loongson() which runs
-with irqs off while system is off.
+Hello,
 
-On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using raw spinlocks.
+If a dm device says that it supports FUA although one of its disks doesn't, the
+block layer flushes the cache of that disk after every FUA write.  The file
+system doesn't know about these flushes.  If one fails, the disk may have
+dropped everything in its cache, but only that one write gets the error, and the
+next flush from the file system succeeds.
 
-Note one critical section is not negligible: ec_query_seq() can spin for
-up to 2048 ms on timeout. This is fine: it can only occur during
-system-wide suspend or at restart, on a single-CPU platform.
+I'm changing XFS so that it looks at the result of every flush before it writes
+to its log [1].  That only works if it sends all of the flushes itself, so it
+goes by bdev_fua(), and that has to be right.  Patch 3 does that for dm.  The
+downside is that an O_DSYNC direct write on such a device now flushes all of its
+disks, and not only the ones that it wrote to.
 
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+The other two are for places where that would make things worse.  The iblock
+target drops the FUA bit if bdev_fua() is false.  That's a bug today too, on any
+disk with a volatile cache and no FUA, so you may want to take patch 1 by
+itself.  And md doesn't return an error if a flush fails, so patch 2 leaves it
+the way it is.
+
+bcache always says that it supports FUA as well.  It sends its own flushes with
+the journal, so I left that alone.
+
+I checked dm-linear, dm-striped, dm-raid and md on disks with and without a
+cache and FUA, in all combinations.
+
+This is against for-next.  Thanks,
+
+Josef
+
+[1] https://lore.kernel.org/all/20261218-b4-xfs-flush-v1-0-3456d4e0e42e@bacik.io/
+
 ---
- arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Josef Bacik (3):
+      scsi: target: iblock: always pass on the FUA bit
+      md: keep reporting FUA if a disk doesn't support it
+      block: don't report FUA if a stacked disk doesn't support it
 
-diff --git a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-index d138220e96a2..f0a20ea75e5b 100644
---- a/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-+++ b/arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c
-@@ -13,19 +13,19 @@
- 
- #include "ec_kb3310b.h"
- 
--static DEFINE_SPINLOCK(index_access_lock);
--static DEFINE_SPINLOCK(port_access_lock);
-+static DEFINE_RAW_SPINLOCK(index_access_lock);
-+static DEFINE_RAW_SPINLOCK(port_access_lock);
- 
- unsigned char ec_read(unsigned short addr)
- {
- 	unsigned char value;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	value = inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- 
- 	return value;
- }
-@@ -35,13 +35,13 @@ void ec_write(unsigned short addr, unsigned char val)
- {
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&index_access_lock, flags);
-+	raw_spin_lock_irqsave(&index_access_lock, flags);
- 	outb((addr & 0xff00) >> 8, EC_IO_PORT_HIGH);
- 	outb((addr & 0x00ff), EC_IO_PORT_LOW);
- 	outb(val, EC_IO_PORT_DATA);
- 	/*  flush the write action */
- 	inb(EC_IO_PORT_DATA);
--	spin_unlock_irqrestore(&index_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&index_access_lock, flags);
- }
- EXPORT_SYMBOL_GPL(ec_write);
- 
-@@ -55,7 +55,7 @@ int ec_query_seq(unsigned char cmd)
- 	unsigned long flags;
- 	int ret = 0;
- 
--	spin_lock_irqsave(&port_access_lock, flags);
-+	raw_spin_lock_irqsave(&port_access_lock, flags);
- 
- 	/* make chip goto reset mode */
- 	udelay(EC_REG_DELAY);
-@@ -70,7 +70,7 @@ int ec_query_seq(unsigned char cmd)
- 		udelay(EC_REG_DELAY);
- 	}
- 
--	spin_unlock_irqrestore(&port_access_lock, flags);
-+	raw_spin_unlock_irqrestore(&port_access_lock, flags);
- 
- 	if (timeout <= 0) {
- 		printk(KERN_ERR "%s: deadable error : timeout...\n", __func__);
-
--- 
-2.56.1
-
+ block/blk-settings.c                | 14 ++++++++++++++
+ drivers/md/dm-raid.c                |  3 +++
+ drivers/md/dm-table.c               |  4 +++-
+ drivers/md/md.c                     | 19 +++++++++++++++----
+ drivers/md/md.h                     |  2 ++
+ drivers/md/raid5.c                  |  4 ++--
+ drivers/target/target_core_iblock.c | 10 ++++------
+ 7 files changed, 43 insertions(+), 13 deletions(-)
+---
+base-commit: c94765da19fccd60a0c823f59de15c9582b643cb
+change-id: 20261218-b4-block-fua-3fd02455a1ec
