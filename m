@@ -1,82 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797564724;
-	b=ahj2yh+2cCXHYKFBzcWj0Pw/ah0HS6UwifGkmV/BqHjvEVy6lTq2vLEbKAU42FirJdap
-	 WX4yjwULwS9T0yacdT48uuUQt0wAGiR4byJ2TacUs8mDr8wRgYqQZ073Wr+ur69/Acogu
-	 HbH0PmNbKF2GJvNl9C110fFZ0J+/H2h4pgXCl9myP4DW388kf1syT+YfWASekhA066vpj
-	 nAH4Vo5FNZ4hb+MzkAxfyBhZTosocpKq5sI18J2sO+lZZT2NUuYWbzeM+3AMoKIVq6GcG
-	 uS9JmRTyzJPHm3e7K7ampUL35WJtN4LI1onsABFaHPlFdSbKrgYxRum2cg0k816Yasg==
+	t=1797564787;
+	b=O2suXYEmwuZVw7maoQtJ8eiLe5MRHLD+pvK+Xxiwr/TuOZTZxJ2aeNHdd4nRqba78Nw2
+	 +GMfTQV9liyqtg13pdDa3Np6NIOT7V2GOQGcL+uPeflSYaziWl8GwoO+AjOgN/9IeVI8F
+	 abn6EbEwVzmpL/GRfYqgEdY1XXxjGNxTA8spcfEqEGocaajpWHXIMI99fdmtG3Z05DsTO
+	 xDPjmny5e/6Rix0DZnZk9Oa2rfOrehqLaNJjmLnxpAzC/xCFDhmjGygcKdddvl9bhmrub
+	 0Rfztz2egbJc35Etb12QugUUNpJQ/PctsSR4ElXawZt13QPQtaR8oJ+UcjvRyDm8UKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564724;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=QtXnCAXrHugM2y6VS0/nP6z3SbhrKQ3OS9P6Moeri1QXmuiSdMaLg2Dd/4idNgFc0Hzl
-	 5mkpMcaLoVQtAMakcZ1Rjs+3inyv1t3y5h3jwUM79z2W12FRuhAt2CskifsOVt1wZn7V3
-	 arAB/JWWF+BGn4zRFqnj3wGODgcNrxG/ogoR2lDWXEC85iBvsFqM/OIKsk8qD+IHZnLkb
-	 eRI+rp5YigE6Xwo6sSLP2gNQbrcCVKX/Eszmx3Oc/GOodiUD6ANPB9z3HKKhCvKn8u0fH
-	 M5YH6SB9ceSEEttlDMXB4JtVsnMEbySUeo6xrcu1D0Gz0aHAQlLvLCFuswWOfw6PoEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564787;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=q4IZ928we4/paX0QjeHXo/0lgHLHY5uKZ8R2VEr7vl0=;
+	b=SGv3TyVRvtvxTaSI9GQa0snAqqriQpW2FVb6QZ2pej/JGd0iz3Pf2UizVVhVazo4X+Zy
+	 ttgvgYeRxWgPb3TbR3LOVyqqC64EHT20r+bo07gYemF2O/swdSLsQNXonPBPEDY30RYgt
+	 GIP6Am5GxxHRqKSlETPLD782nHOvkrogRACZg7o9pkuQhofSTr+CO1Ti6TsUOC1u5U302
+	 K05aY4Po/hqy5Vgib3ZV9dxCeJ2q/okTOBjR/QQUPX0PyNufJSPIyDN+Ej6zcZi/3ooue
+	 SRVsqBA1yZUWdpjJ0l4C/SHUsbsjpB5ksmnyMGy8CzIsAHaBrSfd6CGUm40BDbT0VfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD337606A32D;
-	Fri, 18 Dec 2026 03:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD337606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oGKHLydO;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xNu4U3i6
-Date: Fri, 18 Dec 2026 04:31:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797564721;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=oGKHLydOqatp/irGyPlvVMP9FCxs7N1PrkyPTUSbGO48hMi7NT8BLYkhlap2XkgpAJPIBl
-	yuTjl6v9Ew+1WwE0T7gI36cK9h0VHQdEadK+vAxzGBK1xG9DBD8esvevQ8IRk/pXH1mE6F
-	rGy+ZtkHFV6cLXNCP6wwady+SO52/q7ReBJX4wVczNVkQu69M3J9+jL9JpeRJNsq7TojrG
-	VzWT561uAzHIFpOsbJSj1GAlrwM+AWaknNyI8bXaMijRZH3sSsk3AUx9gSzFo+5B0KnMzI
-	uaagMylabc6OxCmEvj0GkWCDaNeYdf5Hx9BXZR3ValzVii42Cuy8aR3qbiLR7A==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797564721;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+l5WY+kEMnxqFFY2BofbcwetpmdEGtxpZmej+3UgtgQ=;
-	b=xNu4U3i6kotJDod3ls5im/t4If3DeeQwUQwMXx7NrcxBpSuTwuoYBwlmkZ6025FIenHhBZ
-	VfG4uN2eOWxjkzAQ==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 07/11] kconfig-audit: Add support for policy overlays
-Message-ID: <aySpLhHm6ja_f9kS@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-8-darwi@linutronix.de>
- <sashiko-outbox-250779@kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA3D2606A32C;
+	Fri, 18 Dec 2026 03:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3D2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8AxXdBpqSRrG9EpAA--.21207S3;
+	Fri, 18 Dec 2026 11:32:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxRs1mqSRrypE+AA--.43884S2;
+	Fri, 18 Dec 2026 11:32:55 +0800 (CST)
+Subject: Re: [PATCH v4 3/6] LoongArch: BPF: Add support for exceptions
+To: Huacai Chen <chenhuacai@kernel.org>, Nathan Chancellor <nathan@kernel.org>
+Cc: dongtai.guo@linux.dev, hengqi.chen@gmail.com, guodongtai@kylinos.cn,
+ bpf@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, ast@kernel.org, memxor@gmail.com
+References: <20261201095106.468000-1-dongtai.guo@linux.dev>
+ <20261201095106.468000-4-dongtai.guo@linux.dev>
+ <20261217190121.GA603259@ax162>
+ <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+Message-ID: <a03be6df-7083-a993-9785-8ff613ddefdf@loongson.cn>
+Date: Fri, 18 Dec 2026 11:32:54 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,19 +57,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250779@kernel.org>
+In-Reply-To: <CAAhV-H4rHKRxs935GRRw340GLh4QZRH=AZA5US8DDHVYiAEDbA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxRs1mqSRrypE+AA--.43884S2
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj9xXoW7Jr1DGr4rKF13ArWruFyfAFc_yoWfCrb_Gr
+	43CryxGw1UWrWUCa4vg3Wjv34DKa43Z3WUtrWktr9rZ3s8JFWkCFsrua47X34rWFyxArsa
+	kwnFqayrAry2vosvyTuYvTs0mTUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUj1kv1TuYvT
+	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
+	cSsGvfJTRUUUbDkYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
+	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	W8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+	JVW8Jr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2
+	x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1D
+	McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7
+	I2V7IY0VAS07AlzVAYIcxG8wCY1x0262kKe7AKxVWUAVWUtwCF04k20xvY0x0EwIxGrwCF
+	x2IqxVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r
+	1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij
+	64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr
+	0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF
+	0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8HKZJUUUUU==
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> - [Medium] kconfig-audit: PolicyOverlayFile and Overlayer silently drop
->   pattern_prio
+On 12/18/26 10:37 AM, Huacai Chen wrote:
+> On Fri, Dec 18, 2026 at 3:01 AM Nathan Chancellor <nathan@kernel.org> wrote:
+>>
+>> Hi Huacai,
+>>
+>> + bpf folks from 0af9879da4c0 as an FYI
 
-Now fixed in v3.
+...
 
-> - [Low] kconfig-audit: Overlayer._update_rule() ignores empty rationale
->   overrides
+>> I think this change as commit 051542e6c760 ("LoongArch: BPF: Add support
+>> for exceptions") in -next should be dropped/reverted, as it conflicts
+>> with commit 0af9879da4c0 ("bpf: Remove the stack walk of bpf_throw()"),
+>> which appears to make this patch unnecessary?
+> Hi, Tiezhu and George,
+> 
+> What's your opinion? If there are no objections I will drop this patch.
 
-Empty rationale strings, in general, are no longer allowed by the schema in
-v3.  This minimizes code complexity.
+Agreed, this patch should be dropped,
+because bpf_jit_supports_exceptions()
+has been removed in commit 0af9879da4c0
+("bpf: Remove the stack walk of bpf_throw()").
+
+Note that the remaining patches in this series
+(especially patches 4-6) may need a minor rebase
+or context adjustment after dropping patch 3.
+
+Thanks,
+Tiezhu
+
