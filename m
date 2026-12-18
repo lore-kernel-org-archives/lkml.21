@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797554441;
-	b=BpsDgOaNsE2X8ElbOTh95t+ZOALJ2JCqjqFnzhWOridqKMJCLQzO1kZ31jMyLUJVqUvS
-	 dmLQaa4AQmK9loKDpQgp7Iz+r4GQoIF8cfWmWzz8mau6u9R0eaACAzH4iT38J9MBYOfLi
-	 sVWY05Y307qrMPeSmCLg+P8WWuURwENrsPMDuxjJGB6hvuf4RoW/5ozhPgZKgMsltb4fv
-	 OWVOmO+C83O4N8pil3WQrSp2m8irZvfKuoVLunk0ikOCmxmlS5elcS7ILtp0GW1tjOlX4
-	 Re6GUX6HGhC/8ccDjKLx2SuwNj+kjR7wnFmum0Ap068M3uqXrdHGzR2P2gDMQBpGqpQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554441;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797554544;
+	b=ucCkfRGGpiXi25ON9DkLJoqh4Fku6LF88zwQsVQujUgMGngfylilWG5BTV48fFkiX7Kr
+	 cMRvdglmApYX3mN7ETu7IIvgBI8tgS98twuCC6r0w4f6Y8Q9U53CbPusY3w1+TUjNyCY0
+	 ZlMn1GjpCm+W8B/exray9d5U1BbNpLx/QV8Anzqh9xxChvjHije7IEGnWhonBVX+3YHSR
+	 mEwdn3j0pooKk33USfmtSQipFtTnBasGl4GkJe14PR8n+OFabsvcz0nuYnVC+y8+u1hvs
+	 JgD/rVwB8jrc2Cova4ESvUTudJMr7ugWEYZ142E2KjHE/ZteCK18UtABCQ3gwjEkT9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
-	b=XaWjrx1zBOApI4Xkv6O7DgVx+w/GWVX+A+EN5d1dO8BMQpU+E3SdZzIERMrj57cajY7X
-	 M8TTFtNihr+fONOufS99HWLemjC1Rk7LGFJNfydts4b47R0K8mSoZcfAjs6C42l8Mza39
-	 48xJT4lrOOvGIlTWGpLXFHyy8EHvmkUk05vZkoYbF6N+Blyt7BpPTV/Urv10HTaY3xf5m
-	 GKT+9fDaz6BE3WRNgBLnJhRYAVfe2ySyoP7XJyidbhjviDK2BAXuDvCavZd+X5TvtKkAG
-	 mclSBfbuwsHzarOC9n3uUkmxfQ6qqkYxk6ehlnJHtffZ74BSEWKIBU5Lp/QFITY39iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iLyautss;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
+	 Mime-Version:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
+	b=029URF9+j2jpJ7qLoUm0zAKpl5pavrTf63/Uoh6X4e5NcpsrF6sWV+ZXsarA+YdGr8sl
+	 G0luK0pouMt6czw5EPY0bWtK1OXYVgBZM3gzfundep/ULxyzKZxNTkEmfSGKDxYauvQ2K
+	 I/nWBqMPopTmjVoy4M4cA4KkU6M7HnhkbGM0QqvG/Z1csQRTIs7R3K52RjXNRAwAkYHYE
+	 JXq7oziXnA7yNULVL92SaNCvX8OKYGkPB6/P8deDDOqc+lTgfP5jj0Szuv1FfbLNsBYnq
+	 heEtLTkQCTDj1pDs3yX4Yks9JHuabW+h8p6kcPH1kg7i6kfbxloMetI8doaBOjpJwUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A689B606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A689B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CBD606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99CBD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iLyautss
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso615951a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:40:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797554440; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Zgg4kJJ47sx5TGIkDe9SuaXFFM8SZeSFuMMY0ZnkVG13sGMXVhDRxyBvo+ScMk0jDO
-         it/YLbQAaEbulzJwXTegWy36CDhZzNpWZx5coEdYwPzR4PA6ggM8Un/SohEVTQb1xXdV
-         TBtt2LXJ+CPfoDW2qu1Ja7mCTSHhy/n5nAr/6FaT+JxRSRM39lRDxhxSyxTeg07ETsF2
-         tiuklhVw2FVHL8+LtqiEdLLo8KgwuHS3i3vdotH/GqIr+neCxizZGWG/GteJ+M5SBC7X
-         TZSXeVxI9/Z1owQoiOIdPOmf2j+mpn6tWxCmUGaVb6HVuVMgU7XFNwjx1xhZ+lrn704a
-         gEaA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
-        fh=M0/ikKLat0u/9tLB7wVqwtZRyt+LrGjJ346Q+wykOpg=;
-        b=piBOqv3RkUScruCf86tFtYwtpZehu42QJVgIWsEHrGMfij0A8VfhW4ntqkGxWsHoZD
-         aJNRCnw4FzBicn4O5HdNcObwtDNl5ujUwBeV011UICmS2TwQPeB/reG6suOfMqZ5j0uU
-         oaZwfd9rBhV/uYbFwDUVYMmXkeoaWizZ/oZ6QdkZpSVnKILQQgs1YNfrZ7yS8FCDQK6z
-         2ICVrPufZsAssfhhVj1DrxBf2Y32sJAFuG1Zv+hDB6BylVChIiLCU+b08GwShomeVGF2
-         ru2VFKIV0GMhtqC9trkjrQYm2QzqMCp5oUjUifDfIPTkh22ypyg7TK4ePibqjMIaFJUQ
-         1eew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0717e54b0so11378045ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 16:42:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797554440; x=1798159240; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
-        b=iLyautssvP2ly9owkw7VNWffar8tg5dIXM1P0T5OTLKeTD0YkwNm6BAGBwY0QHPaAH
-         7fCl0Hliavh48ruW8bCu8GYxTkSHjLxGGW4OOADqYEReiqxUlM+2XVIxp2G0RxFTCkgz
-         gx5mhKb11DCmZbEFkMt2nn3401H83UhzfbhiwJjt83kflXabiqBIPTr1gp6Osbq8zgeP
-         Ezz8KW5CknNYIaNV3ORHudzQJCjJ6T7rAVbxX4p5QJY7BtomCx5DJgV7b5ObGfczUekC
-         RhKiUFUHh9Cf87Rlo4ZNYzrYsRYq0f9D8xzz6jYstjmU3sv/EVkbmyRg/8L1w3hXh44W
-         wRUQ==
+        d=google.com; s=20260707; t=1797554543; x=1798159343; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
+        b=d8xgNm7JSgzVPG9P49LqYQ5Atvu7/Ky9hOdMkQFsl+XtSx9NNhlDXSTlNPw68+LrhQ
+         EfemvCi9UIMRzYgpezVL/J/PYSQEcNMJ4IvsZRjo4TKXT+kmBVEOPnatFDxUMWcO76Jp
+         nQjWJ/3xNxPTtXwqFuJeCK1ZmBgoKceMdlmjEwG07A/w91aV1q5tsVuF7mXF6SzcHBXo
+         uMlFhS36BgSi9iedwpiyF9CO2xYBw4mzhl7wYdrDU3QrAjECWRLkCRTEbvtVvtuj7KaN
+         Boug3z4rDZ5e6zRFfGPbOTOVycUXlTrpgUNay4paG2eOm3en77hsEox/RShpSNPlRUuw
+         Hc4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554440; x=1798159240;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=x9ZdzkhkydtggFiNMIzDTHL7lZawBddvFEXdjmbneBE=;
-        b=J36Eb3VdqSIuO3scR+83af6IEqzXN6tP0+4OX02OGOZuKkalqOG4D3oJmmborYrKDN
-         nJV8t2rQHUv5K3SI0K/NOD9pi2BaUvSPtbR6mOIn1o9QrjsRsia/wxnX+m2gvRWHBnNi
-         aIrryF1DPeKl3fEkSuqZWSVDL8QINbtTVYHdWHGBimEzaRoietA1ZNcsHAFuwnsVlspn
-         XT1OMW99kXNNbBbTstAwu6dpyj+Ya8E27vPxj3XA/xDcXuCwmIfzuOD9zp01eRDl9SS/
-         FHJ2DYimc0g0LYD7WJuFFsX18Y+a1H1y+CuR+vBP0JZFdJwzQm+2Bic4OtrMpi4zjiKB
-         uTlA==
-X-Forwarded-Encrypted: i=1; AL+hErGJlJXhsTaPHYuvw67T7yIOImm7uRY08JtiwyPBMmdJIO6hwMWo+m6YDVQ2K9ayT5oKlrN+NcP3dgaHYpA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+5U4oBpCzrj082BZ158BV2jk8V+EuUB26HFcpuS/5Sg4W6GID
-	njv8+X6GPIBStCl5rg6RAPGoAE8yZ64Rd/QgtXLuXUG2DG/J1fdzOHx+5rCjCrW0FosQ4a4NtvZ
-	VmN69Lf1mcWK4vupOzkCeqM7fDBHdXuFLXIPhVCdUkg==
-X-Gm-Gg: AZFdTZeOqOi65Qdz34x3vOtVeUHHZgAg2mtgKcahfdRzym0xJg/+RQAHco+44Ao6TJM
-	TIiZLwiov6X0RNFfAZ2qrGb8f1OBpMd8DNpRRLEQzbxbgMJeuMgoC1bTDEHT9rfySLDNxRSX1J2
-	ZEIoQM0nWzLfPHoygnrQ10+zDA0oOOS1+IoPwp+xvOfJ9SJFgzQ0UCHNp47uyIjx6vl8miXR2Uk
-	QdVw+jVmeIxEu7xeZLPfJweXGODyGiLQKIzxDF+JoN/dWKsDVtraVOKOOfQAJn37D1Q9rva6Sj4
-	4l+1XW96Y6EdU7lFCheCWl47NtdPRJtxY+RBN1imFeVX6rv3haJhRpD2eEcf7YEQNrTOY779e9A
-	+tEDUCAq7y+fQ7KvTLOQFHLaQeNJ81t8yt0hUg9jcnjkUxTz8rgN9DPdzdoU7B2QXqwt1byPXGc
-	VTqg==
-X-Received: by 2002:a17:90b:4fc4:b0:3b9:47df:639 with SMTP id
- 98e67ed59e1d1-3b97013dd36mr2915084a91.11.1797554439803; Thu, 17 Dec 2026
- 16:40:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797554543; x=1798159343;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
+        b=i8he3shygZaQ9Kl4pKhJLyBJmSTsSvYuQS9n+mW76b4ACq/zbVtZj4HZLp9+IQ2KK7
+         hbjjjZf8vGW2fEkBz3iHCXdmBvxkyS+qdGhKnCT2gmfmprN15IMj+tuftKyGAzfY1YBk
+         3193D9HSkWkbP5g12zacQ24eFRTMsqKjo8SekhFtB0veFqEr/SAM6rC7/x8dAQEIQQ+a
+         m5o1CPDl3on+rdSwpbAR05gmjdjkblqf1QSHa5rCw4bPq495YFPkLfMa1vzXnbs7Nxq3
+         kn0aYjEpZ7ufoA74VN7QLwJCHsq8ZUmao6IAIGAck9c1EefBzB6tSm5p72e5QQO/ecDO
+         orgA==
+X-Forwarded-Encrypted: i=1; AL+hErEjmasOtFsBXlo++fg7Fc48Kb6ZOnDf18MVw9aQniqlGOAOu5aeH8AZHU+nymrzx3w1MApGGdds+0ZXhts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/TWdUZSmgU+0DjzRWv32IJ93Rum2RbKbX0FZ4WhICWqli9p3d
+	0Y+TOQkdYUJ7ApetUjIM00CIpH5BoR6rsjJ9sARbeiUxzi3bI6HKkXAbQl8xQE6cMVf3VybbLR7
+	gcpRjUQ==
+X-Received: from pjzg21.prod.google.com ([2002:a17:90a:e595:b0:3b4:51c7:396f])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2685:b0:3b3:b36e:8c40
+ with SMTP id 98e67ed59e1d1-3b9701f3965mr2516729a91.62.1797554542751; Thu, 17
+ Dec 2026 16:42:22 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Thu, 17 Dec 2026 16:41:44 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,67 +76,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261217-mt8196-smmu-wrapper-v2-0-d96223b83c43@baylibre.com>
- <20261217-mt8196-smmu-wrapper-v2-2-d96223b83c43@baylibre.com> <sashiko-outbox-276411@kernel.org>
-In-Reply-To: <sashiko-outbox-276411@kernel.org>
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Fri, 18 Dec 2026 01:40:26 +0100
-X-Gm-Features: Aa3M54oz9Yo8uJRnOc-nkGtDWV181SUz7P3eKDFwgq-rFRgd5zV_kQA_GK_DvO0
-Message-ID: <CAFGrd9p8GNWs=-_5mZszRfm4QX_FrwQ9GAbQEDAPDOihAnOg=Q@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] irqchip: Add MediaTek SMMU wrapper driver
-To: sashiko-bot@kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218004144.10618-1-seanjc@google.com>
+Subject: [PATCH] KVM: selftests: Finalize vCPUs in the pre-fault dirty ring testcase
+From: Sean Christopherson <seanjc@google.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Mark Brown <broonie@kernel.org>, Oliver Upton <oupton@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Finalize vCPUs in the pre-fault memory test's dirty ring testcase to fix
+a collision with an in-flight bug fix on arm64[*] (and for good hygiene).
+Once KVM arm64 requires vCPUs to be initialized when pre-faulting, trying
+to pre-fault will fail with -EBUSY if the test doesn't init the VM's vGIC.
 
-On Thu, Dec 17 2026 at 23:49, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can the posted writel_relaxed() to MTK_SMMU_WP_IRQ_DIS in
-> mtk_smmu_wp_irq_unmask() drop an early SMMU interrupt?
->
-> wp->base is Device-nGnRE on arm64, so writes are posted relative to
-> smmu->base.  arm_smmu_setup_irqs() unmasks the wrapper IRQ and immediately
-> enables SMMU interrupts via arm_smmu_write_reg_sync(); if an interrupt
-> arrives before the posted unmask lands, IRQ_DIS drops it before latching.
+  ==== Test Assertion Failure ====
+    pre_fault_memory_test.c:334: !ret
+    pid=23429 tid=23429 errno=16 - Device or resource busy
+       1	0x400977: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 20)
+       2	 (inlined by) main at pre_fault_memory_test.c:424
+       3	0x416987: __libc_start_call_main at libc-start.o:0
+       4	0x416dfb: __libc_start_main at ??:0
+       5	0x400faf: _start at ??:0
+    KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy)
 
-Right. The unmask done by request_irq() is followed by the IRQ_CTRL
-write to the SMMU, which can reach the SMMU first, and a source that
-fires while it is masked is lost. v3 reads IRQ_DIS back after the
-write in irq_mask() and irq_unmask(), as the driver already does for
-IRQ_ACK.
+Link: https://lore.kernel.org/all/20261207142851.3709151-3-justin.he@arm.com [*]
+Fixes: 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring")
+Reported-by: Mark Brown <broonie@kernel.org>
+Closes: https://lore.kernel.org/all/05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk
+Cc: Oliver Upton <oupton@kernel.org>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+---
 
-> [Severity: Medium]
-> Should this fallback path also mask BIT(src) in MTK_SMMU_WP_IRQ_DIS before
-> acknowledging the unmapped source?
+I'm going to chuck this on top of kvm-x86/next as soon as the lore link is
+viable so that linux-next stops failing, but I'll ask Paolo to grab it
+directly for the "official" commit.
 
-No change here. The probe masks every source, and the core unmasks only
-the sources that are requested, so a source without a mapping stays
-masked and is never latched. It can only fire if IRQ_DIS is back at its
-reset value after a power-off of the wrapper, which is the next point.
+ tools/testing/selftests/kvm/pre_fault_memory_test.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> [Severity: High]
-> Will wrapper state be lost across system suspend when the required
-> MT8196_POWER_DOMAIN_MM_INFRA1 power domain powers off?
+diff --git a/tools/testing/selftests/kvm/pre_fault_memory_test.c b/tools/testing/selftests/kvm/pre_fault_memory_test.c
+index 9588781fc540..1f4a7eedc916 100644
+--- a/tools/testing/selftests/kvm/pre_fault_memory_test.c
++++ b/tools/testing/selftests/kvm/pre_fault_memory_test.c
+@@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
+ 	vm = vm_create(1);
+ 	vm_enable_dirty_ring(vm, TEST_RING_SIZE);
+ 	vcpu = vm_vcpu_add(vm, 0, NULL);
++	kvm_arch_vm_finalize_vcpus(vm);
++
+ 	gfns = vcpu_map_dirty_ring(vcpu);
+ 
+ 	/* A ring entry is a host page. */
 
-This is known and stated in the cover letter. On the board I test with,
-the boot firmware holds a vote that keeps MM_INFRA1 on, and the wrapper
-and SMMU registers are unchanged after s2idle. If the domain did go
-off, the SMMU would lose its configuration too: arm-smmu-v3 has no
-suspend support yet, so restoring the wrapper alone would not bring the
-interrupts back. For the same reason, runtime PM in the wrapper would
-not let the domain go off while the SMMU in it has none.
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
-A resume_noirq callback that restores the wrapper registers belongs
-with the arm-smmu-v3 sleep support [1].
-
-[1] https://lore.kernel.org/all/20260929034510.2023173-1-praan@google.com/
-
-Thanks,
-Alexandre
