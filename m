@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607368;
-	b=wt/5F22jAtatu90aN7QUntGaye7Maxkydy1RtHHfOSXAp8puo4HfIYl0Zj8yc2tgYrYx
-	 caq99PgzmnzIZ4xoVqpqbc0tWFv/jiVrtk4/Y+RNapxVbwcvy7VVN3mHvoulbM/Koirj9
-	 unXnMdq97fVt5uvw+g8/oBFgamWYyRmoop6OIE2ut5qU56w/VZs0Z9ASOKFefUYPXeswP
-	 3GaRIJinLPl3gweCPE00sWZbgUoXbYrt4iKGlkE6sqpR/ttZEVbsss3MpnQEEdO4AiBvm
-	 KiQSSjhjfHFwCcyYfctEpAQX0rNfEha0ocJuo97MvGp+LruHkXwfypU3vi9nrKMqMYA==
+	t=1797607365;
+	b=HyKS9ciSBicwZdNs7wKWEIR+X9aezhB6qTHDLPMO04s/SnXG+kwb8xeFFZ9yAnCUr8kJ
+	 2c1gobEoGoT31CoY4YJgWrZ6HHJXauZ95RPoFK3SZ37h9hYHRtUdQ6XxYI7VaAN0Ebs0w
+	 0l0aC8F+tQjuxJixtKfBJX8bv4PRpfcUA2lohgrcHDSdEjymrDwAGG25loSKGfauDSx1P
+	 c821s3hnPJjeIrDUfA9eMReLfLyMhYunNYmUIh8GHq3LkoqIhKhhPYC4cHNv4V6rx6wBV
+	 z4i53uZcc2yTDWi2szr/SSGwT2cfVsOhKvy5VjDGb/0KD036j8w4mGieqpjB5+hOkiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607365;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nz/uUrnZCrqCl0qHpO0IhX3TnBjzSP0tXdhcANOqu1A=;
-	b=iIn4/VaOB3Vz4ZNq814YW678wKLoEkjwW/8YogZMVbnHpqj7fRxFHPb/LEXb2zNVxDr1
-	 s9uZEeh+wTpnqwTqPpZu3axrH9tSY/J88Wuk6+oFs+nl/PTQIOt2Ct09/kHzMhnLijjNq
-	 R55gBKX6BEYoHR3BaouyfKoFpTelwl3BFnI3rn5m/mbeO2GwynQKGU9u8T+AKvIzqgnpr
-	 HZedIHgdxTHYZuwy3SvH1wJAjqaAabhaFPdY7oDf0HlgKGSNyYTd9a+imiK/kWla2cWGn
-	 d9Y/3RqUqoH2+3tPyd9YNYD70NRy0SBDGGe5BlU6faU6/RWxFcx2+4aVayq8QA88z3g==
+	bh=35kbfsYlXjf+NCxu9Ca2owJIuX785ZytDy6/EMAhFL8=;
+	b=1t7Ay7JHnnkzSa14OsKNsVIwsr7YAAOHxidV475z15cKIbPKxwoG0opgdY7ik/paO7Tf
+	 pw82cfZ9v6kdC18FmQH3bYP44AvQMT2Lz5f8PuYLyp34EAGLgQGy9Dj97P74KMV+Kn3ce
+	 cAfXpvEMOtpZa8rN6XOS9kVxk1tok0p0DTDVzBSCW6ziWASBuauppqTWytg4pt9YN4SHd
+	 EbX5wvLFhIjoPIHmEQSGC8evAKREGEiC/w01dce1//a2b0/eYtvMcyBsfiuwP+q44Upid
+	 I4+1TsnfquacgKjsFX2mbaKvMuZNvqKnGWLv1Jx6HlDtsfbiUWH1CU/4L8qkNiA6Zbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=R4oGyojQ;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="PEj/haQc";
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C220D606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F3F606A338;
 	Fri, 18 Dec 2026 15:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C220D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F3F606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=R4oGyojQ
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jrWcN2CmFzlfhPN;
-	Fri, 18 Dec 2026 15:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797607361; x=1800199362; bh=nz/uUrnZCrqCl0qHpO0IhX3T
-	nBjzSP0tXdhcANOqu1A=; b=R4oGyojQdwsVlTHAjJ1aMtxfvcraicF5CagvZvnb
-	5P0Tn+267TBuP6O5qWSPVT5F4HC9Zozqem9E/Fz6+wpXkQJU7eRCpMki2jrrbfWs
-	sp8scrAC3IBiJyVg6hW7ziG/POWOuJ8feydLoSYsWUoi3kEXhET95aemg8AI3vD4
-	dSMTkJZSxmCDaWvbMQyihg86+15mF9ySHLZO24CBLI2gPMKKs9Y3+kBESDkzB/3Q
-	csFWol5pEigfgWJzk1tguv9SzqHY3uNSgG50nuom97d77qBdKbKfMa8OgSdmdZRQ
-	V7FwV7jTBPPA4fCHnm3Q4gtaiQM/yIgwwAV6cN4F48Bnmw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id GF2Jgac2L48r; Fri, 18 Dec 2026 15:22:41 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jrWcK0yvvzlfpMf;
-	Fri, 18 Dec 2026 15:22:41 +0000 (UTC)
-Message-ID: <61dc38c2-e085-4770-aeb9-e41656da594d@acm.org>
-Date: Fri, 18 Dec 2026 07:22:38 -0800
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=PEj/haQc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=35kbfsYlXjf+NCxu9Ca2owJIuX785ZytDy6/EMAhFL8=; t=1797607363; x=1798816963; 
+	b=PEj/haQcBGh6FRve3HOpea8gj6RQ+ZNhSJexIfNWd6nQnNp6+J7rksAhMJQxdxGucYsVj6iAdRU
+	IJ+ltu0sbNoN9lZ27vhn2TtgDOauCKaz2znve8eQG5HJ38mOvdQDsWNT9Yfo1kt7TlkaK1inBdC9Z
+	zMjBYpc7OZwynQHxM5YodCykXHbFjzogfuX4Mah/6UEALpQ3NZhBDgwe6G+Sn2y3tmaoxz5Vzplbb
+	cMR7lX6p7GUztZHG9HwrhInR1eVdxKJLr16T/X+30JGyZisVBZRJk584CNAk5SPDleNiF4DApr9+4
+	hL6lxW7h9aiTzj0GVHpvCLtgbNF51St29KHg==;
+Date: Fri, 18 Dec 2026 16:22:38 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Michiel van Beers via B4 Relay
+ <devnull+michielvanbeers.gmail.com@kernel.org>
+Cc: michielvanbeers@gmail.com, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Guenter
+ Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, Pablo Mazzini
+ <pmazzini@gmail.com>
+Subject: Re: [PATCH v3 1/3] regulator: dt-bindings: Add Maxim MAX17135
+Message-ID: <20261218162238.765007e8@kemnade.info>
+In-Reply-To: <20261218-max17135-v3-1-812e15abee9d@gmail.com>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+	<20261218-max17135-v3-1-812e15abee9d@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,42 +69,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] block, bfq: serialize debug stats with scheduler lock
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>, yukuai@fygo.io,
- axboe@kernel.dk
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- lucmiccio@gmail.com, paolo.valente@linaro.org,
- syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
- 25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
-References: <20261218083910.590780-1-26031212468@stu.xidian.edu.cn>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261218083910.590780-1-26031212468@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/18/26 12:39 AM, Haoli Zhang wrote:
- > -	spin_lock_irq(&q->queue_lock);
- > +	/* bfqd->lock protects the group association and timing state used 
-here. */
- >  	if (idle_timer_disabled)
- >  		/*
- >  		 * Since the idle timer has been disabled,
+On Fri, 18 Dec 2026 11:22:03 +0100
+Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org> wrote:
 
-Please also remove the comment under "if (idle_timer_disabled)" in
-bfq_update_dispatch_stats(). Its last sentence ("Thus in_serv_queue ==
-bfqq, and is therefore guaranteed to exist because of the above
-arguments.") now refers to the comment block that this patch deletes,
-and the lifetime justification is no longer needed once
-bfq_update_dispatch_stats() runs under bfqd->lock while
-in_serv_queue == bfqd->in_service_queue.
+[...]
+> +      vcom:
+> +        type: object
+> +        $ref: /schemas/regulator/regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description:
+> +          The VCOM output. The voltage is negative; it is given as a
+> +          positive magnitude from 500000 to 3050000 microvolts. If no
+> +          voltage is given, the value preset in the non-volatile memory is
+> +          used.
+> +
+> +        properties:
+> +          vposneg-supply:
+> +            description:
+> +              The vposneg regulator of this chip.
 
-Otherwise this looks good to me. With that stale comment removed, feel
-free to add:
+it is hardwired internally, what about just adding .desc.supply_name
+to the driver?
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-
-Thanks,
-
-Bart.
+Regards,
+Andreas
