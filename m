@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606174;
-	b=O/upr5d1tnMT306sXD/fOgYIC+fxtNFQiNZT99qpaYTOafsLuXvfvgKofG5dM5i3uDLR
-	 /Y0w9jDSFx78XNRoz4DpJjcC9qN0E0TYYutKJAnL/+Qz/9htHKiXzwVNZXunF7Ed3sTRL
-	 cklNjoPahJItbK1y14KnuHSL89ipQWnsFA9LshH0WKcikKEUMOZaTQAFqZ0ZFm+lRmEi5
-	 M22a9zuEYmy7EH9h+lCtLND6ee4UeczujDP0WXBkvp3sFym2lAgS1jJwiRc/A8EFwJd7F
-	 b1bafcqufEy7aJdRD0y+SZaw8pdNrG0fftSzejJOZPvP0OTLaYt9F1ZyS0ILJ2RrE8g==
+	t=1797606202;
+	b=XbiqaOJtTbh1r/IEZg1pzcem+kLfXCMIwe6q+PrZ0ALNVkL3uRwlEn8ZHc37oBhh7Slp
+	 K6IIJesw5khIdt0FGyihgxRqllf7DjmoTqKsQb1zz6ro5BzWnP96LtP/DyDHHwMBB3Fs3
+	 Fmnh61QlRbPWplILGkH1dFQFSO6bVlDTiSUVXUHZCAZWXMqrx+JTFH3tacV8eu6K6EpXP
+	 EpLfhKzNjR7HoK0T2sm9DtbwFUedSnt1QLyPRxjLModei/lY8CQy7rsEL4MwmtTJF7UhT
+	 nP/tWpLJyKaVQ74lQnhWWwd9b7N0HWB6w/2E4pCe1+Jq8FYz1HIz6CzgT/nBj1PvBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606174;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=aaXhEwGRx8yoJ5Kbs52f8UZjfCIWNGZqdIRWYwytFKg=;
-	b=ZZSBVdAV0AlZl/lOZkaF6b7D2k8aNJVw3/qy2YvDVskDnNzYDxxlB9gIuxK7t+qp6sER
-	 Jo3r3If+ycNl6OqtmYAb6Oo0llOVKqOa1WL5kwItCxqgoDeMqSwf2QSI0J0xtZEHbH1Dy
-	 RV8d1vaIMAJeogRwQOK4RAbxzQIlcuSwAbbzujRbtFKX3hCa80rxYwFHahP1JiVXNhoY1
-	 SrCOCzjkuA21ct1LLEbR/bUMvZHaL9XBa5mOJ/qBMOSZqIY38vofYYXFWJaNrCpRSWhYj
-	 zN/QsH6k/FQDRGlJtvBBZIgo+u+4CwnnCMfRm4anMtiB5+EON04f9LA1HRi4EfTyGoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606202;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DVxRtN/Vp7K3yR9SXbXtLn2T8yPJo3miBxG8WKlLAyE=;
+	b=2UHVr218spaGaprnwOQ9ZBUP6NZQVtsQIq0VhpaW8Gj6ZkquHF9C3KxOST734hRuoVwN
+	 aHVI7ZA9xVXfFSyXNhY3p1Bq12ZPMm08Vy6FDoXUAoxo5aR8na+9PO19Jg3ZjOOpEYm5n
+	 eGFFu5NnD2quxoTih5arPHjOBMmiq+JCMEB0BhVbXoiWbl0WF8aLfe06QFgzpICkpwU+y
+	 YRaPcF1n8ZKEsfq+BLhXsr3eUb1XS5NHPUPN0U4B44wFYj9X4WFU9mPhmWjx93U7kP5tF
+	 xRIISGxQRgS8dy2fj+HCqRoSIaFgfnV8/aIH/SY6c7e/bRjjWZaXF5RSGk8biadAE8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="LewIR7/W";
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2GaBb6cQ;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F28606A32E;
-	Fri, 18 Dec 2026 15:02:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7F28606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dHkr7zj6;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA24E606A32F;
+	Fri, 18 Dec 2026 15:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA24E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=LewIR7/W;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2GaBb6cQ
-Date: Fri, 18 Dec 2026 16:02:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797606171;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aaXhEwGRx8yoJ5Kbs52f8UZjfCIWNGZqdIRWYwytFKg=;
-	b=LewIR7/W/09P2cUmB0H/yukfkGwYu0YSgVXiY7DT9Sl4pkOPHk7sFwP+hZE18i9V8+petK
-	L+uMj7Ctoycgv21MYVwpdiWcQ8VKVKfh6ZuBVMG1ATnMHWVNLOkrOGW2o36J0UZ/c6+HaU
-	CrBaEhEkMO4KIhRZ9Ro4VFKdXcml10e8aiV6w+3SA5I+8el8VU5Yo0ZqfQii37W6xM3J1y
-	9zP7/rBNYTKmvr1JSXg8Is22DwpR0yr83jW5J41J2W0HfzD6SBJjxXSn4SZr9778/ZXY0G
-	iwc3QGhCMn1PQamipz2vKZL74pNW+D6LBKtBDGO3lnJpFK07Yx+u1lXdTnSDTA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797606171;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aaXhEwGRx8yoJ5Kbs52f8UZjfCIWNGZqdIRWYwytFKg=;
-	b=2GaBb6cQ5f3FIB8/DwBQvuCA6N98Tpr6562nNNkwwLsOhdpZE0M5B+9WuoZm9bzDoDjGbe
-	TsjZFeP4nMhR6kDQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com,
-	will@kernel.org, boqun@kernel.org, longman@redhat.com,
-	rostedt@goodmis.org, clrkwllms@kernel.org, dvhart@infradead.org,
-	dave@stgolabs.net, andrealmeid@igalia.com, shuah@kernel.org,
-	juri.lelli@redhat.com, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 1/8] locking/rtmutex: Stop spinning on the owner when
- the waiter is woken
-Message-ID: <20261218150249.jBh7NvQt@linutronix.de>
-References: <20261217184253.949709-1-mathieu.desnoyers@efficios.com>
- <20261217184253.949709-2-mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dHkr7zj6
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1D0541476;
+	Fri, 18 Dec 2026 07:03:18 -0800 (PST)
+Received: from [192.168.178.6] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5371B3F86F;
+	Fri, 18 Dec 2026 07:03:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797606200; bh=mB5y807rb/P9Yjg66c8uL/MN+S8DrS7VXzK7iIhpW0A=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=dHkr7zj6P/BXNUgeJFKs/s+BAqT7gtT1n2W4wGl1VOL5Dlyke9qsWcaEVaTIAgIPO
+	 riLlVqkY9Hd71BeldVrnxZtYiaO0+6ISWEAVedLLzaoRkXO4rpLftOg9pZLkFQoG4L
+	 WwzwS6WudvuzWVE5HRJMfuA+MLU/Ycc6YtXzrCfQ=
+Message-ID: <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
+Date: Fri, 18 Dec 2026 16:03:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,28 +53,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217184253.949709-2-mathieu.desnoyers@efficios.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+From: Dietmar Eggemann <dietmar.eggemann@arm.com>
+To: Lukasz Luba <lukasz.luba@arm.com>, rafael@kernel.org, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org
+Cc: rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+Content-Language: en-US
+In-Reply-To: <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-17 13:42:44 [-0500], Mathieu Desnoyers wrote:
-> --- a/kernel/locking/rtmutex.c
-> +++ b/kernel/locking/rtmutex.c
-> @@ -1510,6 +1511,11 @@ static bool rtmutex_spin_on_owner(struct rt_mutex_base *lock,
->  		 * the rcu_read_lock() ensures the memory stays valid.
->  		 */
->  		barrier();
-> +		/* If became running, trylock again or abort (signal/
-> +		 * timeout)
-> +		 */
+On 18.12.26 12:39, Dietmar Eggemann wrote:
+> On 15.12.26 16:05, Lukasz Luba wrote:
 
-If you are going to repost it, you could think about making it a single
-line or a proper multi line comment.
+[...]
 
-> +		if (check_wakeup && task_is_running(current))
-> +			break;
->  		/*
->  		 * Stop spinning when:
->  		 *  - the lock owner has been scheduled out
+> But we will still have an issue since we do this over multiple PDs (i.e.
+> we have multiple em_table).
+> 
+> 
+> Did some tests on JUNO (6 CPUs, 2 PDs) where I switch the EM every 100ms
+>  and have rt-app with 20 small tasks.
+> 
+> ...
+>      kworker/1:1-50      [001] .....  8039.180981:
+> eas_placements_report: eas_placements: cpu0=609584 cpu1=1321872
+> cpu2=1320086 cpu3=709332 cpu4=706965 cpu5=669404 total=5337243 fail=0
+> cur_err=308 prev_err=230 em_mismatch=709
+> 
+> 5.3 million EAS wakeups and <1000 em_mismatches (inter PD). Will have to
+> add test code to count possible intra PD mismatches ...
 
-Sebastian
+Looks like there are more inter compared to intra PD mismatches, which
+makes sense (same test setup):
+
+kworker/3:1-94      [003] .....  1987.610460: eas_placements_report:
+eas_placements: cpu0=190865 cpu1=322543 cpu2=318813 cpu3=196287
+cpu4=199012 cpu5=204957 total=1432477 fail=0 cur_err=253 prev_err=161
+em_mismatch_inter_pd=204 em_mismatch_intra_pd=45
