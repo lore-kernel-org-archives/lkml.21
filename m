@@ -1,100 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590996;
-	b=i/8FUlpINmAbYRTniwGF3ZLYC8iO0f4/ys0UFiiRf2B6ui/+4dwqzkZnsQrH0+YztCBs
-	 y7q4NIYVyhPxMt1IWyQlnZAjJF2zNe01TPdAxsszExzQryq474yyx3WTazb5QWRBeiEqs
-	 bXHxQcL9A0PgTFwVk6n1E1CMBxeTdTEF4p8sn0zheicvWR5Ihj3dnJI8gYyob2+EMErO9
-	 Bg7PUUjqH/HfRWG6tYKanPVnYShVarrTeYXHy5CNVG7QhZhuRD5yoO/NwhQhLwPtqgUCE
-	 FL9VE5v6r4zmzt4Ksm937/5XdMo1TxyqAMO0Zp7uJ6VcVUxOFcuY+1isiPlrEfq5wMA==
+	t=1797591004;
+	b=atvayn/gUF5I7/ILN7HMH1Ya8QOSYXH9bAaYZnq7XjKc/KPR55R1obiNRZR0qFKRJMm9
+	 ZzNAk8jshGp5OAJGSFLqFbLfl0LtjLtRd11qUEgxBT/aicecnhUzoIH8JIGDCd+zNfXl7
+	 xBChZhbQpq1UZ48XYzTg9dCZ8EYkB4OWaDO3kaslm8t8+pi36oUjpJwtb4QszzhmDMadq
+	 srem2tRSRYMY19ra7QBlDb0+nb6vpMVFJi3xcZPOZEubzo9bEN4dwZsq5p2HtYwdRXLuc
+	 H6KlCR+POgBzs4xYZr9hqkn4uRqrnhKlmQKaXkxxoLs6Y7+8iE6QHfG2zRkR2lKq4UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590996;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=V2EJMeFiDcNNRuZ5A9ieVpCcm+Y9kan7AUf66JcQwZk=;
-	b=dnlZVLwCA+apBQTbJy7cmY2+X/pNle1IsDm6NG9burokIaMCWVrl+xDeTYdsNb1TtmL4
-	 LtE22PAfAomWtkFGXFqbekmtzFuBRYOi4b0Thxtxu0G7B2GV5//deD9f6wjeInu9lSWGs
-	 nbqdyqDSywhQawR7g2kRzJyyZcrhyEPbnpBT4wpIG1dBtlHQXGc6jt0RVPI0QgTOAK/LO
-	 23dPwMy4gsIOKScD27OAb5Rn0V8hr4YwOOJOT300xrWXOAeU95on3CSIeSiHLG0FUaBo1
-	 gl2ONxj9fiwDH7juj0ezg0l3P0B6063OgHrloW3KUYt92olBm8fbTIyWseNV4eEQXeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591004;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=DmS7FdYMp5UGchZsaVt9uX6m0xLY7jiaKfCuTyPICYE=;
+	b=aS2BAOeEkSHH9ukOnGldEfv9T2Q3NZUrLPTnaG4FwXpKD8tjCP5ma63B4lC2UnE1V0P+
+	 9SPP3tt/Vq/RTKL8o/HSVAhEjw/zBgzGUhjSJZrauAy0oMhZe96dFOzgW9jcMhuC+jb9E
+	 I2mogiS+rKQGz4Bc4AihU3RytASJciSb82CA2ape6MB6Vn/Ek6/C3dss+chRl3VGuWHI3
+	 uKAJr/jNiqyraaVMzg0Ysgl6mOt5qsPdfxXSdUrzTlKsLnE4I3sFS1pAqxqGGvq8DOX3c
+	 Gr7R2JqJgkX20AW/0qEn1CtV8kt695wAfJozHzprEi8BcrtYu0+bHCo15f3KZS7Y9YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xKUZoFi6;
-	arc=none smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=aatRw2Uf;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF118606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:49:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF118606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A1C606A32D;
+	Fri, 18 Dec 2026 10:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A1C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xKUZoFi6
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c51a145899so506633e87.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:49:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797590994; x=1798195794; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V2EJMeFiDcNNRuZ5A9ieVpCcm+Y9kan7AUf66JcQwZk=;
-        b=xKUZoFi6mZi5DH1/P3wZtisKdUZylsDO9YgklYZMdFd9rgHSoh4najdCfuHbGodGmD
-         h5T2WdWer+Dqzf6BpPxaJ7QChz6RN10c5liuvPoB3UC0SUTqUaoQ+3MBRjCGMAUxrhYK
-         T5r+KV9fLmZOTQ8rotS/Om4JLwIrGwR0XYjoeCbxym+gScCIq/zkFuu9cnBiCRPmXDPX
-         X/flLmBANs6zUu7x7kdUpZuyB3cM9Dg8sg13Mxp0RA9cQ3HviDs7TSbPH7dyop1ZOCE4
-         lLVd9Os560SHmmOX3FwO8unu9jOubQr3ujmmvmFf5hBENeRmJ3DwLOJW961+ws7yCBXJ
-         W82A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590994; x=1798195794;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V2EJMeFiDcNNRuZ5A9ieVpCcm+Y9kan7AUf66JcQwZk=;
-        b=11KBuEg/CmjB2tBncB4zdTLomgeJHk8SVSex9pwrYEA4QIX8uK+/tJtToChKrdFyci
-         MkHhQr5qZea1zyyDfCAXpjJ29a5/UimLe4IPHkf/YstRHlzEywFgASy1H6mYBie7N2WA
-         7q87SXSxcl5DWNsUooemmLM4vd0KxITqld4CEbxfpFlKKOY75g+57qFXaZ+XSuD+r2mf
-         FNph4geHYpKL/z+mwNwacjVPYeEHn++4MMC/LBwZQ10Hv/vpWKYWy/Z1s3shjT3eky+1
-         ewvgJPb7Ljx6Do9HARTodg0Rv+VWoiGZ035aPryZDv4Fcdt15EmYOsvqNAGkyki51S0h
-         Pg3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFsY2cixJowzCvuc3sgj3/ZNUuoXvKi+QyaRQxQHJPumbKeqf1GzGE2VdH9CvbJCyteiStlaiuUY7S5KXQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHus3ZuuuZcjImhzOJc3jQPAHHGX0zWrYLyasj0q9Wb8TosMOdT
-	NVUaHsjDzvD3HyePDwyy8kPqPoXEh7FTp7YAmPeu9YEYq5mShBeVJFG+
-X-Gm-Gg: AZFdTZc96M8sCd41yyqrwGe9XZr+nfQXQDdnSuN8YZrdBlIlt5CfpHPSWt34yXAgMtY
-	adk62hZgqcbNpjG4gypb9e791vyRHABDpLxSExd2xyZ+yyLFZqnquHdbH6cvryfD1pJLoxEohkP
-	20GAGDiV7/0yGx8sgB0cGKWggwsqe+NNTPmU5mwEbx8c1M63BLTWWqZEywhVB6gm6GYY7IwSkUz
-	zaZa+uPlOGSeryz61obtZVeu/LDXEzdCtVHmgFS2/bPXQgrF8p8gXtPpL/h/Y5ArMiJ47FBXS0i
-	VuoH2YzrWOxRqq2UzioMwWcK2wzLe5ifEXBp8MB6ZIITQZ3HzL8lBS+TPsZsvJqS39W20hbE9xe
-	9OvzMMTrI3Hxtc6CV2r5gtrg/669eeyZo9fHJBtr7k6cX3owideNCn1nB1Z787OCH0gw7FYuWMi
-	8GAIgyndt1WgNxmQPQpL/Yq/l+LFbdEif/F+a4otHXNK3v2Op9IB6kH0qt8E3NjAtpCCSma/++l
-	HVU2I/lU4fADl2fk3g8VjF4SMxMdG1toGWE0qYlCD3HO3FGfQReSyi27WMpWw9xoHBzNsrxj8r0
-	zw8CPsOhJw/Bgh6YS+8l6gNyrrn/kFRCT5cy5JFHbtAlDxs08Cxt4C+TdeEiQJlxDBDpMzkDB7b
-	3MqcwhmFmsAo5n2Iym9Y=
-X-Received: by 2002:a05:6512:12c6:b0:5c5:4fe7:f470 with SMTP id 2adb3069b0e04-5c55ac3bdaamr1111819e87.2.1797590993886;
-        Fri, 18 Dec 2026 02:49:53 -0800 (PST)
-Received: from gmail.com (78-71-189-157-no2450.tbcn.telia.com. [78.71.189.157])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2085sm2388543e87.16.2026.12.18.02.49.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:49:53 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:49:51 +0100
-From: Marcus Folkesson <marcus.folkesson@gmail.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Michael Hennerich <michael.hennerich@analog.com>,
-	Bartosz Golaszewski <brgl@bgdev.pl>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
-Message-ID: <ayUPzwC-HyvIcDFu@gmail.com>
-References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
- <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
- <ayGwnoIZA94appxy@shikoro>
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=aatRw2Uf
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xeVXE-0007WV-2w; Fri, 18 Dec 2026 05:50:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
+	references; bh=DmS7FdYMp5UGchZsaVt9uX6m0xLY7jiaKfCuTyPICYE=; b=aatRw2Uf2GQU0K
+	b47zloTKMjh1vIUos5+yd7X8lk3fWMwjCdiGjhPF3SWl2F2HuhoatOYa15lkeZboJZuR/c6Ke6tM8
+	UY5GWRDWjVUOmVJknTuQVRHgZB8FYTcY/SKGnndtHaE8GMTNFUMzu5Tlu+k30a7oJJc3mcZV0lzW0
+	IOsHaDAt5n5xou2EzoxkL17ichkYaifaV7gIan8NSHZDmaEDeUVSbCyCQFAfgMo5JtV3XzHxLPNrh
+	dU5pVuNCIk1lmSmY9wmwtz5h89fZiDJ9LkCeTJXRx+6qCDzv+RGPxv7Z086cbdth3cKoGNZqGyM51
+	F8KnMhNG/RKY/vmpW7Qg==;
+From: Anush Veeranala <j@gnu.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+    Maxime Ripard <mripard@kernel.org>,
+    Thomas Zimmermann <tzimmermann@suse.de>,
+    Helge Deller <deller@gmx.de>
+Cc: David Airlie <airlied@gmail.com>,
+    Simona Vetter <simona@ffwll.ch>,
+    Rob Clark <robin.clark@oss.qualcomm.com>,
+    Scott Wells <gscottwells@protonmail.com>,
+    dri-devel@lists.freedesktop.org,
+    linux-fbdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/3] drm/fb-helper: Keep blanked outputs off across
+ restores and pans
+Date: Fri, 18 Dec 2026 16:13:19 +0530
+Message-ID: <cover.1797587418.git.j@gnu.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,64 +70,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="W4Ej2PT8noXFfLCq"
-Content-Disposition: inline
-In-Reply-To: <ayGwnoIZA94appxy@shikoro>
+Content-Type: text/plain
+
+A blanked fbdev's outputs come back on without fbcon knowing when the
+DRM device's last user closes it, on a hotplug, and on a pan, so a
+blanked console's display stays lit until a key is pressed. Patch 2
+keeps them off across restores, patch 3 across pans.
+
+Patch 1 fixes fbcon, which can leave a framebuffer blanked under an
+unblanked console. Until now a restore or a pan happened to light such
+a framebuffer; with patches 2 and 3 alone it would stay dark.
+
+Scott Wells hit the restore case on an NVIDIA GTX 1060 with nvidia-drm's
+fbdev, blanked through sysfs:
+https://lore.kernel.org/r/jxSZB-mm5RDRBSJ5T_QZQ8fpytL0-9CGfU5YvGulxWrGAzaMem1KF_NacZXs49bsxONzoAZYNecuH4CEno9hFmQ3iqXnT1CCN4gs0vVUv_Q=@protonmail.com
+
+Changes in v5:
+- Add the fbcon patch.
+- Split the rest into restores and pans, with shorter descriptions, as
+  Thomas asked.
+- Check oops_in_progress before a hotplug's restore, as
+  drm_fb_helper_set_par() did, which v4 dropped.
+- End drm_fb_helper_set_par()'s kernel-doc at "when registering the
+  driver", as Sashiko's review of v4 found.
+- Name 1edf0269f02d, which added atomic pans, in the pans' Fixes: tag.
+
+v4: https://lore.kernel.org/r/87y0a1vbsx.fsf@gnu.org
+v3: https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org
+v2: https://lore.kernel.org/r/87fqwbit6c.fsf@gnu.org
+v1: https://lore.kernel.org/r/875wx7rfwp.fsf@gnu.org
+
+I tested each patch on drm-misc-next, at the base-commit below, in QEMU
+with qxl and PROVE_LOCKING, reading each CRTC's active from debugfs.
+Closing the device, a hotplug, a switch between text consoles, and a
+pan or a mode set of /dev/fb0 light a blanked console's CRTCs in
+drm-misc-next and leave them off with the series. With consoles on two
+qxl devices, or across a suspend and resume, drm-misc-next can leave
+fb0 lit after a blank, and the series turns it off. With the series, a
+blank through sysfs of a framebuffer no console is on, as in Scott's
+report, lasts across a close too. Not tested: legacy drivers and real
+hardware.
+
+One visible change: when a program holding the device blanks /dev/fb0
+with FBIOBLANK and dies in graphics mode under VT_PROCESS, the series
+turns the display off at its exit, where drm-misc-next leaves it lit.
+On both, fbcon then draws nothing there until a newly allocated VT
+comes to the front, as reset_vc() doesn't unblank; that vt bug is left
+alone here.
+
+To reproduce, from a serial console or SSH once the console has blanked
+(a key press on the console would unblank it):
+
+  s=/sys/kernel/debug/dri/0/state
+  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=0
+  : <> /dev/dri/card0                          # open and close it
+  grep -E '^[[:space:]]*(enable|active)=' $s   # enable=1, active=1
+
+Claude Code also helped me write this cover letter and the program
+I used for testing.
+
+Anush Veeranala (3):
+  fbcon: Keep a framebuffer's blank state in step with the console
+  drm/fb-helper: Keep blanked outputs off across restores
+  drm/fb-helper: Keep blanked outputs off across pans
+
+ drivers/gpu/drm/clients/drm_fbdev_helper.c | 54 ++++++++++++++++++++--
+ drivers/video/fbdev/core/fbcon.c           | 12 +++++
+ include/drm/clients/drm_fbdev_helper.h     | 12 +++++
+ 3 files changed, 73 insertions(+), 5 deletions(-)
 
 
---W4Ej2PT8noXFfLCq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+base-commit: bc1673beace7c40712458c6811c2a44363e57333
+-- 
+2.47.3
 
-On Tue, Dec 15, 2026 at 10:26:54PM +0100, Wolfram Sang wrote:
-> > +	u32 clock_Hz;			/* bus clock speed */
->=20
-> If the comment needs to explain the variable, then the variable name can
-> probably be improved. I think this is the case here. 'clock' can mean a
-> lot of things, what about 'bus_speed_hz'? I know that DT uses
-> 'clock-frequency' but I was never happy with that name. It sadly was
-> already defined back then. I also understand that this rename will be
-> quite intrusive to your patches because some local variables later are
-> also named "clock". But I think it will make maintenance in the future
-> easier.
-
-Just to be sure before I start with the renaming;
-Is bus_speed_Hz with capital H is okay for this subsystem or do you prefer
-_hz?
-
-Previous feedback from Andy [1]:
-
-"While at it, I would dare to suggest _Hz as we started doing in IIO (id est
-we start following more closely the SI units in the suffixes of constant
-definitions and variables to be case sensitive)."
-
-
-[1] https://lore.kernel.org/all/ak6lWKWDM8XwqLgw@ashevche-desk.local/
-
-
-Thanks,
-Marcus
-
---W4Ej2PT8noXFfLCq
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEBVGi6LZstU1kwSxliIBOb1ldUjIFAmslD8kACgkQiIBOb1ld
-UjJfBhAApKFbu6EM37awgrNMINJBqdV1KB+fI3qufMxW4OkJINT0Z7QQN3rgLG4g
-tPXHHqmG+r3cUwdhr+EIdyVd2nSBhQvBgEJWZu54xNHqFRHOJbNlVGdgJ+mvvS28
-2TxPARNcASDb0hPa5Ao4Yhre9yBWtE13UjGAyskd5DelfQ9V/KvgXJpSPpu1vKxG
-ln6GnTXxxPNekcTxr0IgU/bZgKRnzgLdTfuRawfnVOZ4M2Q9tD65brc55wrx6rVc
-fNgtqOuXIrRjQYx8KK8GDGPTNpzxvcjIfvnvx4rMW1A0AhklA2yyGrsD6oIEAFc4
-YySTI09HShVBPcihX0tqQik/j/vKsvzXWCKVQ0c049bSxnC2vih4kZk4FdEd2gcr
-c/0Mm4jpT3KTM/BeO3tKooRU9xBWEyj1qWTK1jr4QMIbuOV3Die6V4M5TVPdjmsi
-PBiyP6gSiulGQiaYjF3HZuRR31lyGS07PDgTXgdzb/7CD73BHsJcjs1p7cuSPNN8
-JQjS5jtKTciYVMmkzWEV8jZVz9vK/HoBxDppLWlgdczeqdD37ADumCvZ4I7TU2TT
-TOd+hBCqbL31lU0K7T6bUkShSN/YOKv4oMEKvbKNAtwQbXMbDJ0uDlTI7DJQ20hI
-wfFT76qwis5Ar3BFJKtapPdYuuDIcPWCn4+lcZm8X0QLDgaIEsc=
-=E4DG
------END PGP SIGNATURE-----
-
---W4Ej2PT8noXFfLCq--
