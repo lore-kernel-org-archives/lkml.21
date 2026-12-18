@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797628945;
-	b=Bbek2z/ErNrdvGM+a4eSBMhXx5pXKA3KfltiNgPksv4KFJd/gFao7RlyOUij41mNghEg
-	 aCh/26aiepHGzGo1x9nqk9+zmasM2OLafN3ci/EHfFf8SPeT/V+BEAk0PejCZVA8GMwWw
-	 VnybRKS3SB1tQ0CqObq5wAEg24yD493QpKUDAta5fPY8DSdz+XKl3BO06AptxsbITbDbl
-	 GuSKTTqb5v6xM8Yp70zplmgiiMXP8Q76UQ8US7J/ug6n+qi8KApaI4Lj/rR87ufeIt4jU
-	 OKsnakS4cEQdh6pWzw81ppA+tRnD+n9YPoSfGjlffPFvE3NRGplox1oFt2NT7iGZT/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797628945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-	b=zk7zrQdeSWlCQJg7F27mPuFLUGxj7f0G+U1ke35dDbPEVpER6d0LBmSH/Cr4cYcOTG29
-	 gBWuLEqnx6URMQesPJmnT++yktan+JROKZDfsVp9IxdAMlKM5Wkl/ZfNskfgO3W8bXQCe
-	 DQBKHcX2ioeXYMQ6Jo1PJSNLFWFCSWPKW24U65qc0aiPujrFm9h9+Jcpo1QRsoLJtNrw1
-	 OR/3uusCZbcYmnTIm8ifmBNdiAuxVO/gotnQIDTBgcVrV0UNpH3PdS9dqG+ccOxZFWTBi
-	 QfQUhsdS5dUlmrtt+qwZxk14Ix+WFH+xUjjrDX3/q52b/6Tu5mLRHbjXY0A6u4DZEAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b="QKc7BjA/";
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797629033;
+	b=u05V1cO/nlC1aac3IWJWwjW6T6VjriJok5ct2S+EI5cdnupupo5Jfdb8QCenr8C71XiA
+	 GbirhXSRATbxjl2uGJGjHeltvwevqHTJ3UxA907tKGFpwKj0Pwv9jlVhsylPbx16yW4lz
+	 YJLjkrr5Bz5jfltwtnd1l0VJekHmWrhBuaJThbmk0V97Fig+/ltIX4AcRYMymVuFRmEz6
+	 yvdnE7P3ZwCSUL+XM9R2MIcp9LqsafWLhaWyhOSQ23Vith9BRGvWcB4DAU7UwR3gK+QkG
+	 W3E2792RnIEFjz+97mZCPdw8iId7Wxqky6P40kSIQF03uLnVr4z/mWN4A6XmGstVzOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629033;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
+	b=Im6dM8aDd/5+qLLPkmQdCZxsUG3K6gld/vHvjsEf7eedJafZ7r4zG1MVsRghhv0JYMbY
+	 f7FrgG4JjFOJKwh4IdiJow6bTsvkIV50gU1fXh3CoB/Wx4yRR4fHJnt7x/VsPaEP1KaXZ
+	 crJmrioXkSCiGA7ePTG675X55yO8f4CsdR4d1V38735K320IbBthldwUZ+3r/eAjOEn7t
+	 ItkW6KVVALtD9OGrlW9u65WrH31eoVJherplgCUVETh5eUxtdyrRq8YB1qtmu+CON0IPo
+	 +WxShtzFosZE/uIDpNCW6DBIismLZX+ConCKGT1uPfT/68AbzwawIeLxkywl1ZBfM8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHoBSBIE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011065.outbound.protection.outlook.com [52.101.62.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942A4606A32E
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 942A4606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D85D606A32D;
+	Fri, 18 Dec 2026 21:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D85D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=QKc7BjA/
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eafee7931so33532961cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:22:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797628943; x=1798233743; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-        b=QKc7BjA/HSoSZwnNtQSNrGKwa+scJlMVEKROiCB7V/NSxo5zctEyWoNTH5cB5anlMV
-         L9wqOhg3OlQfOQ9X2iUCDn29bLjVJxIAes9TNRjVHvxqrf14c0uY1WmHgjSvKM9VfUFw
-         JCEvYQqRpXZM1PLXAP5qNBPYuwOl9e3bkByN7y7UqDgRDrwcBylwrxUARxSpmx09famQ
-         FSL8XpB+9vAFG/9KiZKOiE8Tj7ndhG/Vf2c0Y8xz3/EcWsPCrbaOg2AHm5Is0SAJfEtg
-         +Yc4n4nWzILnVxvlTS5qlvvqHH8DIPUKu8nNYitC8q03SV+bosvJRUHYJlu4Cxis2+jj
-         kvAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797628943; x=1798233743;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lXGceNFoni9OKNDNrvq75mTgbJRW/m6a/DIcDI1OMEE=;
-        b=bbzjdsIVFH7vLWDhOFWvmQIUCAxtAOTVoX0iMb0FS/CmXIdSxML7qwEEu1LNwU/6vx
-         9mffm8sd75at+HQE6aJUNkyC4LssGo9SKb884bCE3SSjgI/lWZuRrk20V9ZWjfZQjqVD
-         O2yzGe+BLJTytYGiPGEhcSDglryXCW1p17BK9r/YhCL8gJDjvmdhXMYxwnLs3Dnwfwaj
-         leVJeP9hHhS1DwEMADSe2C2iSePapfyP8jHymy8fD1/aWJUZEI9ldWZJBLJ/DKVEICdV
-         u3VZAYsNo0mfNIZXshqC86zh5K3pkYz8lxnzhJnUWk6z/WSOO/nX5pQLTRmnhZNP3XlJ
-         odpA==
-X-Forwarded-Encrypted: i=1; AL+hErHfj/e5fLtoRy14dOBEDlRDiv9zMBl6c/pb86novyi0Zc1vkPHPfWluj3cd45/q8tkmfHezYZAPw6jx3ZE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdbPurOXLuA4NCv5Pnn/Dk7HSmnQavGjLXmy7fJELrl6PVC4Cf
-	tWMnol4bZLk6L4trcews7tmNk9XkzSpwaxkImakingJN1x9tGewvzDUtHV8RFA6Ulg==
-X-Gm-Gg: AZFdTZfaJQLcDraLoETY3TF4mTh0lVDAPIkoirNZTC3/I5UlZUuerrFn4IWmbbO/y6k
-	wiHWXopi9x9mLEg5rGP7dnW7lc1EshUW8NA09kbGJYXy2QDkkfBX3CQiX6cS4BHDPyQzX4P6E0r
-	FpDwGrbusn+ilQBk101+cCQrQzV13pjacQEXvtH9gfhz8EKt9ifOK18aJlPlc815b2KBQj/j6Zs
-	ps3NaGG7j5ERoN9HrNDg0feczCzFBbmOriDdrjYQyxDZY6nIdxh9atuNSIpb+x7P6sg7gDMG/Df
-	WFTNB0z8EN+y2Zz3XB01ZDBCLtZO/usS+iqHCE3ut7nZbcdoGL1S3o99iVs/NW2UaPYIAOzvOtu
-	NyL80wx7GvTAXU4ea8DMdnUYP7hSzcDWPZ/mJTQVOVeNLSg23PKZ3HKuKSC9Cc+ituIdifW9upK
-	W9OcH+ZOWzzRTt1RB250+YdBE21F3g3m7HGiskxy3Y1tI3lBDpaTQsKJc7qzDnSs0uaSs6cwHSl
-	af6tuRie0K8C4ixoTHGLmNmAjEo3TvQAuK7L2NguOFkwBgsDjHmuXC6C/J9fS87ea6p0LHgjFjB
-	l1RepdfWdQBtVlkyitG/ds0mmE+w1IOPEvpt/j6RxGQpq4JbMJc=
-X-Received: by 2002:a05:622a:8d05:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-56050b4a5bcmr99467421cf.67.1797628943260;
-        Fri, 18 Dec 2026 13:22:23 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8060sm79232151cf.3.2026.12.18.13.22.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:22:22 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:22:19 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 1/6] usb: gadget: gadgetfs: fix ep0 request lifetime
- on unbind
-Message-ID: <8bcbbeae-e2f5-4523-9bd3-f618d2ef3157@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHoBSBIE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V+sHkyeXOj2SNSoFhrlTJlO6IJSPPNp+9wSrZq6mQddQVTh3AQHtMGQob6V2RCloOoffxEGhvFPTHNIgCjRtfLcENe1flPZxH97uM1b7g9eu+t1rE8HopGRVNY7BC9Ooeh52zpYAq9fF5i6dgwEkrt97KP1ZprCJvsyRSVDYDjUszpVVvU/gKcQst/Kvc9XWqx7AqAeWnBYVbjhzEV3LY+hsEgJw7taFjMtfto8HmUAch5RDBkmNYI8FhmkIMtrfRmIKiZibfY5l1j2eO405bMrlEA6hTkQXht00ImzxhgNCb6BTl1bTUpBxre0y0LACIKa3q/AQw/EfOvIVohlK3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
+ b=yefhFmg1E+vZmh2kgvxX/g6PpX2JZbIc2HUe4w8xTz/bDGj6OZSiK8q3BssO1SzyQEiYbPOPUmzr8MR2TwZrVFhPMujwH2dORTer7vxAhJtUa+U8B4oj6DZslLG+xh4nP6liE6BLQrmPzD82OOyJldmxVv4qgD+fTE0TGDycsnF+DUOtrSnVFP/gDa3oJzpM1gtorbfc4TGuSdUTOJwDop0hgJ3vGT8SLZm0EhmWGV6I690fw76OhB26SYzNWU0sXvlXg57wbwoQi495eyDigv35f299exqb6YGJdPkm8XKec7lAolEtD3LZgx0p3ucGcprukYNgQ7e+TR9RROjdJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
+ b=XHoBSBIEzSjHygrU0D+Vh3OjJDrpvVvok6RoiAIbz/MRTczeSaWyezjjhucP3tfABCI1YMlvP/vEwvXSRXT027rMz5zU88dtWv7v2qjxbEPjI/hNGTvSfD9LNxesUIDI9mvDXA9qr8Qe993Ev4JjSMda1UTu0WsdJZk2Rlg509meYQfzu8r0aTDBXY5UUeKhq0qszT6HGjvREBi8pbFAsZljk+KITkSWhthW2YxFmHfyG64cs5wT5Eqp+PteCUKEXUC0CB8zIKrTv2LVTl8Nb8OVsa0kR1/74ewbwleHh99/8aBPA6HdS02uRTFYiWPvR9UfSeWMW/F1XcqneLAvsg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by CH3PR12MB8212.namprd12.prod.outlook.com (2603:10b6:610:120::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 21:23:49 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
+ 21:23:49 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ACPI: TAD: Check for a missing _GRT return object
+Date: Fri, 18 Dec 2026 13:23:43 -0800
+Message-ID: <20261218212345.1998996-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218182809.2255707-1-rathodpriyank@google.com>
+References: <20261208000205.1191421-1-dcemin@nvidia.com> <20261218182809.2255707-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SJ0PR05CA0116.namprd05.prod.outlook.com
+ (2603:10b6:a03:334::31) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,296 +99,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-1-a3b194680dd5@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|CH3PR12MB8212:EE_
+X-MS-Office365-Filtering-Correlation-Id: 69b6ff4e-077a-4c23-05d1-08df5d4d34cf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|56012099006|4143699003|11063799006|18002099003|22082099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	GAnbdywtniGP1eEPXvdLSoxYiUy25CwC/FVg5CVn8J64W4r72zgHO4tBXkeXPUpLnWYNA875IvDHopkWTuMOjU4xilTIHnOwh+zuT1MYZ49UTNPUvBe5rhzhqoXiOLfmSRFDXSpkAYWXnrrTtOgFZO0mDjuizJfsMZtTF7qyJ0gXpO2eI/SM0BBGjGrISZamPAOxilv8leQrvMRPxWgwidB5TarjVkJum++8JfVlGSIPAAeHUlbT0zXY4AKTtYyoCtlqaZoSqJLjHU/WICVOGikjEHCfjENN0vzILlX1o+jB+heKyh1wTeRgPKRAlV8NlSwxH3t0VuwNT+WEXUkaYpzP4xfxRSBpFLuVXyW92v+CCr0c8IojS1cXaNX+FRnavPQU/WbTwGQaiM+zL6sGkWv6/22opVhwmhHeF3MyCRozyUjayRpfZnjIGHXaWx6uJMnQssRpn2sXCghbQnM8OFWufRTrV5A4M6JmRKiBq8njlQY17dUcvcpDdXbUN2vzboscizkpc+O3RXN/xSppeTuQeu/snvdiBCRvfwWiYneCWFqLH8NQaK4UXK2A2cmYTLLUVi8vlDcxFNd8Q/siRyL14f2RgsgOXwbLad8kDWxL72nT3XzL31D6MGrj09plFJDHIlO5vnBHxchafxjwu2E8h4mszwBF8XUn7wVuUNU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZHNjaThzcHVxa01XUlNhbGlYWGg5U3pwTVgxQ1dYZFNHY1I5NDNqUlVDbXQ1?=
+ =?utf-8?B?RVFHaWtTMWtFQ3N6M2F4RVhGWERobm1uTkhZUXpSRlB1TlY1NXJaTURRL0Zu?=
+ =?utf-8?B?VnpXQ09iUUE2cEVZV21iOWVWcEtXRVlTQlh5TWdXNjdwZWtkOGN0MnBrL3pY?=
+ =?utf-8?B?SGJRVzdNQzlzZUFoMFRnUGxDamYrY2t6OFRQSG5taW5DRWdWckY0dmdKZmZD?=
+ =?utf-8?B?SkRvTXlpb3EveklNblNrOE9WOE9zZ2h4TU1SeWduUjdrRXZFVnZpUHZqeHEx?=
+ =?utf-8?B?Nm9mS2pndzhtMllIVjhGVDdBZnRvNVpKMjNGdnRBWkhxVFcxMXFleTlIQm9q?=
+ =?utf-8?B?ZWduRys2dmR4ZDNUSWlCbU5XalFNc1V1T1oxWGl0WFYvNERTWWNiNytqWWJO?=
+ =?utf-8?B?ZFludHNVQkUvQ3VJU21KRzFpakdUdTM1NFk1NXRSdkpSTTRMR0RwSG96SGNx?=
+ =?utf-8?B?ZXFpTm5DSWFhOXlsNWtOUDI1R2o2VXREZ2VJMkRGRzhMbEYwTiswNWNqTEdh?=
+ =?utf-8?B?aEZxSlczVUFJNFl4MW9Ub29scWQyOWtjQ3hKU0RpaGtERkNTTnYrU0JiMXFS?=
+ =?utf-8?B?OTd5Z3NQQ2tZcXoyUHJkSTdvaGQ3cWVVbFVEQU5FTXBiek5mMGdaajZDUWxw?=
+ =?utf-8?B?cUJZc0QzTUZEVFZoY3g3bk0yUHpnblA1MEZaRExvVSthWExtWHZOS3grZTAr?=
+ =?utf-8?B?bURUbzZBTlZkT1dOOHNnOHRJQ0UxcHZWV1I2ZTJNSzBUN2poTFJEc3VmM09Z?=
+ =?utf-8?B?Vmk4Q1hOMDVhSXVrdXdMS1dwcGo2MGZZcDhMaUlUbjlsYWE1dWlLYjJSazJl?=
+ =?utf-8?B?REtEQzFJTXlaR0dDSlBwNC9CU25rVVZORjA3UExPZTdtclduOXZCR0tQS3V3?=
+ =?utf-8?B?WXMrZVoxU0VOYVdEcXhkVHIrQWNVcWJhVjZTMHFCNmlaN3FkTnJWM2pkSkVw?=
+ =?utf-8?B?SU9yNWxsZ0RWMzlhYzgvR3ZFWER6TjE3N0kySXkrNU1RM3FFQjMvMkJUNHRp?=
+ =?utf-8?B?M0xidGREV0FGRDBqSmM5REFDK3pUNit3ckkzVVVTMW1tTEIveFJVeFB1eFlM?=
+ =?utf-8?B?Smt1Yko5TnNmRG43WVZ6d3FRbXFRanRyeFlpejZyVGhQMWRVMFNWeDhIdi9i?=
+ =?utf-8?B?RG5JRmZGTG9DTGRiQ0loeTlsem1XaFFKSmRidU9qS1ZzNzl2Yy9WVWNsL2xJ?=
+ =?utf-8?B?QTluM0tVVUIvMEF3bkdybUZoZ3Q1aGdXNzhxMkNwMm5CdkxucTM5VDdrMzhK?=
+ =?utf-8?B?NmlWTTZuaWNXTUFwbi9VZUJyZTdjbGlTQU5maEY2R3VRbmtiNmljcEprTjlx?=
+ =?utf-8?B?Um1Fd0U2K0pIUWE2aTZ6a0R3TnlGWGdDeUNLTnQ0Y3VmVXlhRGU4T3M3c2g4?=
+ =?utf-8?B?QlFCYUxKZDdQOFc1K1ZMQTAxN1BpL2JwSVcvY0N5WmtTWkZQWFBIVzltY1E3?=
+ =?utf-8?B?Slg5ZHBzelUxQzlsTkxmSTl4RWN3bFA4MWQ5Q0NQVHJqS2FQY1RjZ0R1Rm8x?=
+ =?utf-8?B?dVduUllub1NqM25SVmQ5TzI4Q3hyZWhRSzM4di9nVnhMemZhekZFTDBsMWFR?=
+ =?utf-8?B?emVFbTNON29LdjMrZjIyR1psU3krbFVlZVFIT041eUVvQ01QSXp6VG1YSlh2?=
+ =?utf-8?B?Qm9ML0NhWTI5VzdvbmRNZ05pWitjSVdoOFdsMXIwaGRvU2xmZU4xcVNBb2k1?=
+ =?utf-8?B?WHVNUzhiRWVFT3JDektkUnhHckhqN01QSGQ0MCtXOEtLZDBBTytBTm10bTQw?=
+ =?utf-8?B?RVlVMk92OVBmRnVjTWU1RnBGNFMxRHo0b1lMT3VCL1J6R0sxNlhYY1N1ODlJ?=
+ =?utf-8?B?MlpXNGd6a3ZXRUxYanYwNDZadGxJSEM4VThOZHdMZG02RE16Wi9XUGNWT25V?=
+ =?utf-8?B?ZENGSDFrTXR6VVNnNURHdjg2K3VwcVN6MW11cTMvYTZ4ZVUrdUxzaHNNRTEz?=
+ =?utf-8?B?YnNzOWw1SVI3RXFJdGY0N1pNWklqVEROdHVWeWhDdEE5MmlKb3RhMnplL3E0?=
+ =?utf-8?B?K3FDdkRTYnllWS82T245SGxacWZzNElqQjYyTzliOUwycXJHTVFpUkhlSjRK?=
+ =?utf-8?B?b3ozcTFkbHE4WXk1anRzQmQzYU5kNDJnSUJqbFptSWtZenZSVHF1NVFQWW8v?=
+ =?utf-8?B?ejVWU0tKK0VWNi9OREZmcXlGeTlyY21yb1Qyc0JGL1RWOGZ5c3F4bWkwQnpa?=
+ =?utf-8?B?RysrcWQ5VFVUaStRNXVoc3lJVWJmc3NaTEZXOUhvWEl1Q0Y0a3ZFNlFVWWdY?=
+ =?utf-8?B?MXJGWVJ5eFZjQ2E3VlhER3BXZmpYdzdrdjF1L3lwUlFXVWFXcnNCR0NkYmlm?=
+ =?utf-8?B?SUdsSnBDbFZ2Y3IyV2ltcVF0TDRzckxTZXQzaWxuMWpObHJvSUo1UT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 69b6ff4e-077a-4c23-05d1-08df5d4d34cf
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:23:49.1744
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9fgGOEmtjg18xYRxB7zH6eWBS2cm0uJNhtu67NPth4gdWADLOqw9dv7RZMVHF8ANUqG/yKCE+aB8clzvP5t/qA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8212
 
-On Sat, Dec 12, 2026 at 11:41:15PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
-> 
-> gadgetfs_unbind() frees the preallocated ep0 request after disconnecting
-> the gadget, assuming that no I/O remains active.
-> 
-> With controllers such as dummy_hcd, disconnecting does not necessarily
-> drain ep0, so a delayed userspace response can leave dev->req queued
-> when it is freed.  This triggers the warning in dummy_free_request() and
-> a use-after-free when dummy_udc_stop() subsequently drains the endpoint
-> queue.
-> 
-> Complete all ep0 requests through ep0_complete(), using
-> dev->setup_out_pending to distinguish delegated control-OUT data stages,
-> and submit them through a shared queue_ep0_req() helper that tracks
-> dev->ep0_req_queued under dev->lock and wakes dev->wait whenever the
-> flag clears.  Track dynamically allocated ep0 buffers separately in
-> dev->ep0_req_buf so clean_req() never frees descriptor storage inside
-> dev->buf.
-> 
-> In gadgetfs_unbind(), tear down non-ep0 endpoints first, then dequeue
-> any active ep0 request and wait under dev->lock with
-> wait_event_lock_irq() for completion to finish before freeing dev->req.
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=c73e1942197af9f54ca3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
-> ---
+Hi Priyank,
 
-Here are my reactions to the patch, plus comments on the Sashiko review.  
-Overall it looks like relatively little remains to be done.
+On Fri, 18 Dec 2026 18:28:09 +0000, Priyank Rathod wrote:
+> The fix itself looks right to me, just one nit on the Fixes tag:
+> commit 95c513ec84f7 ("ACPI: Add Time and Alarm Device (TAD) driver")
+> didn't include _GRT yet — acpi_tad_evaluate_grt() was introduced in
+> commit 3230b2b3c1ab ("ACPI: TAD: Add low-level support for real time
+> capability").
 
-Perhaps the most disturbing comment Sashiko made was that some UDC 
-drivers don't ever call the completion routine for certain 0-length ep0 
-requests (the ones signalling the delayed-status stage for a 0-length 
-OUT transfer).  This certainly should be considered a bug in those 
-drivers, but we have to live with it for now.  This means we can't rely 
-on ep0_complete() being called for these requests, nor clean_req().
+Thanks for checking. You are right, and it is already fixed: v2 has the
+corrected tag (3230b2b3c1ab) and is the version Rafael applied.
 
-The simplest way to make this work seems to be this: Have clean_req() do 
-nothing but deallocate the transfer buffer.  In particular, don't touch 
-setup_out_pending or setup_out_ready.  Those flags will have to be 
-handled somewhere else.  Then it won't matter that clean_req() isn't 
-called, because 0-length requests don't use a separately allocated 
-buffer.
+v2: https://lore.kernel.org/r/20261208213637.147503-1-dcemin@nvidia.com
 
-Similarly, ep0_complete() won't be able to handle setup_out_pending, 
-setup_out_ready, or ep0_req_queued.  Nor will it be able to call 
-ep0_readable() or wake_up().  I don't think we need to worry about 
-setup_out_pending and setup_out_ready; since the request length is 0 
-these flags don't need to be set at all.  Likewise, there's no reason to 
-call ep0_readable() after one of these transfers completes, because the 
-final result of the status stage request doesn't get sent to the user 
-program anyway.
-
-As for ep0_req_queued, its purpose is to prevent the driver from 
-deallocating a request buffer while it is still in use.  That doesn't 
-matter in this case, since 0-length transfers don't have a buffer to 
-deallocate.  So it doesn't need to get set; queue_ep0_req() can set 
-ep0_req_queued to 0 whenever req->length == 0 (and there should be a 
-comment explaining why this is done).
-
-Finally, the wake_up() call matters only during unbinding.  As discussed 
-below, this isn't critical because (for other reasons) the wait added to 
-gadgetfs_unbind() has to have a timeout.
-
->  drivers/usb/gadget/legacy/inode.c | 181 ++++++++++++++++++++++++--------------
->  1 file changed, 117 insertions(+), 64 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index cc059a6ee..f2047e9c0 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -135,11 +135,14 @@ struct dev_data {
->  	unsigned			usermode_setup : 1,
->  					setup_in : 1,
->  					setup_can_stall : 1,
-> +					setup_out_pending : 1,
->  					setup_out_ready : 1,
->  					setup_out_error : 1,
->  					setup_abort : 1,
-> -					gadget_registered : 1;
-> +					gadget_registered : 1,
-> +					ep0_req_queued : 1;
->  	unsigned			setup_wLength;
-> +	void				*ep0_req_buf;
-
-Sashiko's observation that gadget_registered is written without holding 
-the spinlock is a good point, even though the problem is in the original 
-code and not in the patch.  There are two obvious ways to fix it: 
-acquire the spinlock in the two places where gadget_registered is 
-written, or move the flag to its own word in the structure.  The first 
-seems safer.
-
->  static void ep0_complete (struct usb_ep *ep, struct usb_request *req)
->  {
-> -	struct dev_data		*dev = ep->driver_data;
-> +	struct dev_data		*dev = req->context;
->  	unsigned long		flags;
-> -	int			free = 1;
->  
->  	/* for control OUT, data must still get to userspace */
->  	spin_lock_irqsave(&dev->lock, flags);
-> -	if (!dev->setup_in) {
-> +	if (dev->setup_out_pending) {
->  		dev->setup_out_error = (req->status != 0);
-> -		if (!dev->setup_out_error)
-> -			free = 0;
-> +		if (dev->setup_out_error)
-> +			clean_req(req);
-> +		else
-> +			dev->setup_out_pending = 0;
->  		dev->setup_out_ready = 1;
->  		ep0_readable (dev);
-> +	} else {
-> +		clean_req(req);
->  	}
-> -
-> -	/* clean up as appropriate */
-> -	if (free && req->buf != &dev->rbuf)
-> -		clean_req (ep, req);
-> -	req->complete = epio_complete;
-> +	dev->ep0_req_queued = 0;
-> +	wake_up(&dev->wait);
->  	spin_unlock_irqrestore(&dev->lock, flags);
->  }
-
-As Sashiko pointed out, ep0_readable() already calls wake_up() so you 
-don't need to call it again.  This region could be rearranged to be 
-cleaner.  For example:
-
-	dev->ep0_req_queued = 0;
-	if (dev->setup_out_pending) {
-		if (req->status == 0) {
-			dev->setup_out_error = 0;
-		} else {
-			dev->setup_out_error = 1;
-			clean_req(req);
-		}
-		dev->setup_out_pending = 0;
-		dev->setup_out_ready = 1;
-		ep0_readable (dev);
-	} else {
-		clean_req(req);
-		wake_up(&dev->wait);
-	}
-
-> @@ -1072,14 +1108,10 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
->  			struct usb_ep		*ep = dev->gadget->ep0;
->  			struct usb_request	*req = dev->req;
->  
-> -			if ((retval = setup_req (ep, req, 0)) == 0) {
-> -				++dev->udc_usage;
-> -				spin_unlock_irq (&dev->lock);
-> -				retval = usb_ep_queue (ep, req, GFP_KERNEL);
-> -				spin_lock_irq (&dev->lock);
-> -				--dev->udc_usage;
-> -			}
-> +			retval = setup_req(ep, req, 0);
->  			dev->state = STATE_DEV_CONNECTED;
-> +			if (retval == 0)
-> +				retval = queue_ep0_req(dev, true);
-
-It would be better to put this call before the change to dev->state, so 
-as to maintain the ordering in the original code.
-
-> @@ -1483,6 +1513,15 @@ gadgetfs_setup (struct usb_gadget *gadget, 
-const >struct usb_ctrlrequest *ctrl)
->  	}
-> 
->  	spin_lock (&dev->lock);
-> +	if (dev->ep0_req_queued) {
-> +		/*
-> +		 * An earlier ep0 request is still being submitted or
-> +		 * completing; leave ep0 unqueued so the controller NAKs
-> +		 * rather than reusing dev->req or halting the endpoint.
-> +		 */
-> +		spin_unlock(&dev->lock);
-> +		return w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
-> +	}
-
-What if dev->setup_out_ready is set?  You need to return early in that 
-case too.
-
-Also, it's notable that this routine doesn't call setup_req() in the 
-non-delegated pathway.  (In fact, it was by comparing the code here with 
-the code in setup_req() that I noticed the missing test.)  You might 
-want to add such a call at the start of the routine (assume the length 
-is 0).
-
-> @@ -1509,7 +1548,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
->  		dev->setup_abort = 1;
->  
->  	req->buf = dev->rbuf;
-> -	req->context = NULL;
->  	switch (ctrl->bRequest) {
-
-Here and below there won't be any need to set req->buf if you add a call 
-to setup_req().
-
-> @@ -1664,20 +1696,17 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
-
-The line just preceding this hunk is:
-
-	if (value >= 0 && dev->state != STATE_DEV_SETUP) {
-
-Is the second part of that test really needed?  If dev->state is 
-STATE_DEV_SETUP at this point, it means the user has already read the 
-setup information for an old control transfer but the data hasn't been 
-written or transferred yet, and so dev->setup_abort must have gotten 
-set.  In this situation, don't we want to go ahead and send the response 
-for the current control transfer?
-
->  		req->length = value;
->  		req->zero = value < w_length;
->  
-> -		++dev->udc_usage;
-> -		spin_unlock (&dev->lock);
-> -		value = usb_ep_queue (gadget->ep0, req, GFP_KERNEL);
-> -		spin_lock(&dev->lock);
-> -		--dev->udc_usage;
-> -		spin_unlock(&dev->lock);
-> +		value = queue_ep0_req(dev, false);
->  		if (value < 0) {
->  			DBG (dev, "ep_queue --> %d\n", value);
->  			req->status = 0;
->  		}
-> +		spin_unlock(&dev->lock);
->  		return value;
->  	}
->  
->  	/* device stalls when value < 0 */
-> +	req->buf = dev->rbuf;
-
-Should be unnecessary.
-
-> @@ -1784,12 +1814,32 @@ gadgetfs_unbind (struct usb_gadget *gadget)
->  	spin_unlock_irq (&dev->lock);
->  
->  	destroy_ep_files (dev);
-> +
-> +	spin_lock_irq(&dev->lock);
-> +	req = dev->req;
-> +	dev->req = NULL;
-> +	if (req) {
-> +		if (dev->ep0_req_queued) {
-> +			spin_unlock_irq(&dev->lock);
-> +			usb_ep_dequeue(gadget->ep0, req);
-> +			spin_lock_irq(&dev->lock);
-> +			/*
-> +			 * usb_ep_dequeue() may return before the completion
-> +			 * routine runs; wait until completion finishes.
-> +			 */
-> +			wait_event_lock_irq(dev->wait, !dev->ep0_req_queued,
-> +					    dev->lock);
-
-Sashiko mentioned that some UDC drivers won't dequeue requests on ep0.  
-IMO that behavior is a bug, but you can work around it here easily 
-enough.  Just add a 1-second timeout to the wait.
-
-> +		}
-> +		clean_req(req);
-> +	}
-> +	spin_unlock_irq(&dev->lock);
-> +
-> +	if (req)
-> +		usb_ep_free_request(gadget->ep0, req);
-> +
->  	gadget->ep0->driver_data = NULL;
->  	set_gadget_data (gadget, NULL);
->  
-> -	/* we've already been disconnected ... no i/o is active */
-> -	if (dev->req)
-> -		usb_ep_free_request (gadget->ep0, dev->req);
->  	DBG (dev, "%s done\n", __func__);
->  	put_dev (dev);
->  }
-
-Sashiko mentioned two other things.  The matter of setup packets getting 
-dropped should be addressed in one of the later patches in the series, 
-so we can ignore it for now.
-
-The other was the matter of unnecessary wake_up() calls.  Sashiko's 
-suggestion that the new calls be made only when dev->state is 
-STATE_DEV_UNBOUND sounds like a good solution.
-
-Alan Stern
+Thanks,
+David
