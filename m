@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797570144;
-	b=eQQ34vughghWTo2Sd+txIEYaDrL51zazdb8zeUjrpxWjex/tM5t8NF0qNWl6X3fxtzMi
-	 1k5JJ1X6KavzJKi6/jNHgo3caq8jiSmk2KOUKeLE6L74jYjt65ej/9XarYgDwyghFjRkD
-	 PSCegfSXCPijsAsSe8K2RnXP3maXlEQQfcxHfVaRDJZXJ7DQZDOtGLRnI5lZArv+2n6vE
-	 iUIOszX4h3vW8xoLaZuqEezbKDcQbmQanLYKZRuA8B4KzKYJ40BIcTxC811S+2fjVrp/r
-	 9XcfZYHppQiYq7JO2441y3Elx+o+8iqSqkBUV8X5MofG2DOhQn5GmEWY2mrKg9I06KQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570144;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Cej1uLZbbNpXRfqPHa05kiil1I0lfP5nW7/VXJUB7Go=;
-	b=MlMAMNjoulf7GIBaGS+4a+bxHId59alscIKV6K33zp7XTFqZzZA/qmAe+pFzJJfLaHNa
-	 IYv6G+IuXa06vrLTe6/ZHCK1V6qZBP+7fUQbCfWMf1ghNRzHvEfGbQfgwFdTYZ16bzphp
-	 RUA6oHb6mhgm8jfb3km5V1CuWLFLf2l2HPFH+KfZl9rhxfxt57UsxttCOsURHQzTBZwkJ
-	 1NRyA12XsUkM3wRhdvaUZw8YiHj9/CNMl+O5eh8c6W9f9hi0wtzmYSodC2PatNjDvGP6r
-	 Rg9jxGibRuC139689NwtjXFDWWvyKmBT0NCmymVe1IbcDNJJBlIqmGe8qLJwQBjrDaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+kerIH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF717606A681;
-	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md+kerIH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797570143;
-	b=FVLlD6Ox/ZzSo/sr2+Xuuh720ikmSOYEvOGasqNad1/mIO/yHleta6ylJ6b8olDB3SM/
-	 BJGXyk9mlxS0SEvTLun2Rjc9Hgw+jN+fIrJ4fHREfyPpk18EN5DRhDgxLsb+xYNYJ/q9a
-	 5Rk5zzfKOzUpPfXmaJ+Ayksq6jt5L1K5mD6f/gM9Jgf0KPmk91E4NdVajfQfLJepH7W6r
-	 r7E3gAPOqPfdMyUsF80zNeLE68P5GmVsfdgpNonUI90VphXvQxwNrcE7iPm3iHH2UhtJY
-	 foabTFZdEr30yvgi3tzCwDYTdiealtxmCLINkVuYi5vzKekfRpZKu4zY6yH/m/WnOqQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797570143;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Cej1uLZbbNpXRfqPHa05kiil1I0lfP5nW7/VXJUB7Go=;
-	b=ZAh3rSvcD6hmKpcyKIkV/0pTV7gfap13PjP2K80Ynz1K3AW2x6bB+DdgMTrqjNKtlGko
-	 ftZiXVQdhbU2oGmcC5mc2yk1dqdjxbQfHNzT3hQXycLUpUKWJqQelk5LR6GnAXDs5OguV
-	 27fOe3NPgSC+KHqvAJhlkQW1kn6ACGdJxREB6ciLDLy5qL118gwWrbZsDp6HTRSvxR6Kw
-	 CiPvFUaLAPtZ7EHixi+lQwUUxMBzNqmBs9cVscUv3A9hLtb4Ny7K3Ith9BfBJIxe8IJSy
-	 Ae//Dh3GwJa21as7ACjz6KhM+GIiafea4EF3NP24DSOxuAgr1fBtX48TqNGImsloRrg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797570238;
+	b=1xqHXvhsrfbON8ZCgCLxVYU+5s+fyfuOMklTdLsg36bHkwdRz6qtChb3V6tfCe83d2gf
+	 G8Z+tmAh0wQGNXa6Q4RhCBGTvAramusb+e0YJxD1VohET0KkbX5xIby21/4dObzGEYV8f
+	 vONc9WyDNL6nM2wLoNNZ1xdIkpC/7hK7ZBF60q+W5gLsM+azWsEbv46T86AJH0dl86xEx
+	 8KsYB03xmg/h+ILci47gXDswVWiaAYuXWC3589OZWDfyA2yv/q2q2auDvAZnFICTfD7OH
+	 xR7rBx7bB7QJIVL5LTVTw0cqfYHn64S2Q0/Cc67uWGi2vCPOsIW+SbFLTMKsqLKJ6hQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570238;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kEYY4BtTcZtjWJ1RqnAdtz/q2h/yWHwjE0U55FpPVkY=;
+	b=2ye0LTeof2kJgrOOdXH7+Dr+8QTvlExI+4UyJ+WWIyBV/1Vk1zrgBhXH1SfOtQNx62FQ
+	 mLKszI32e9XSDaaGqyXMOKuRT1/y5MlY/DnHXbYPiGix/VeU77JNleR+v+p9rFBXNGCC9
+	 mA5pktyRjNY68vN+IEBKBIXMOdrr3Ou7wG6g5azwM+rio1QsKp375jZrOa71YK5O2+J9V
+	 fYQbB3GpsgvLW7kpo7CvPVWTrEfDmVug8j4uSGh7J2TbAONl9nXoV9ZdSs1E0xOFpvt3v
+	 W2CrK/4vBX/KexIjRnQAfMVg8uGgOSsl9DkoY3bdYNwY2Q5Hp7H3JngN34LQFnXUHig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="H/lrOp/7";
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9CC4F1F000DB;
-	Fri, 18 Dec 2026 05:02:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570143;
-	bh=Cej1uLZbbNpXRfqPHa05kiil1I0lfP5nW7/VXJUB7Go=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Md+kerIHyEDSYXunnKoFhxK7FdD0VtG4P0LtGZWeLLfVRBLxT4yaB0M9ilHDnGHfe
-	 oOeOCXjDcj3WmvCugRDtQ/w/WgXOLEsirCGVoCJ+fqdhJSpOZfkwn/y5ABzgbBevZ1
-	 IXCnyryQ0fwBIc7MKKqwcMDTOszG8VJqqwn82Y4B3v+9k9V3EErqltcmFk7gbS19EN
-	 170hZS8HtaBOfYGZCE5r9FOq3R0LtOk7uoMXwKkG2gNLuW2ykUcZPZ3/9IvzF44a5+
-	 ZWZNRyklvMM1Ye2fEf+d1Un1goj6NUQkz0Q8XPOSOBqCn7eRnvPeKBodCL4BhgSRc5
-	 30yhnBmnDC3Ow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 28BA1495E3;
-	Fri, 18 Dec 2026 05:02:22 +0000 (UTC)
-From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 00:02:08 -0500
-Subject: [PATCH 2/6] dt-bindings: watchdog: mediatek,mtk-wdt: add MT6835
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41231606A31D;
+	Fri, 18 Dec 2026 05:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41231606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=H/lrOp/7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797570236; x=1797829436;
+	bh=kEYY4BtTcZtjWJ1RqnAdtz/q2h/yWHwjE0U55FpPVkY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=H/lrOp/7QFKoMdEjW/6xhP1iX21/LmTGMl1Hs45dorrgwWRnE6JwBM3SgDlMwXWPC
+	 +icbUmfgfFzZxRNT6C8PtFIJGO3CgArXr7NQ3fsJE3CrU80V/GQK0XEyX6BdoeQrJV
+	 MG5Y9ZG01gkGeKr6PE6qZXsFJXk1F+HBCIOS8LujF6Z3gK6bsi4D3jCIXP3vp4kWSK
+	 VbatKEFgzXmVr84NENT+fgRUWFQl3nVeFJzQF9PhIgNuhhSiCSdt8JaRuEV3UNtsIH
+	 hgrD397WxmI8uZz0awOI8WSMwArifTGq8JCxw7/tVQB/zFBsNifbNwo7imZVYsrsNx
+	 OLiW280GXi2dw==
+Date: Fri, 18 Dec 2026 05:03:49 +0000
+To: =?utf-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, Nikita Dubrovskih <testname142@gmail.com>, Jonathan Corbet <corbet@lwn.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, "mfthesun@vivaldi.net" <mfthesun@vivaldi.net>
+Subject: Re: [PATCH 1/2] hwmon: (honor-fmi) Pass a four-byte buffer to \GFNS
+Message-ID: <A6he5oQYLLwWJLHB_FcidqcFP-36ST0V57ifnL4yDaF2lrF5SvxGpdz3dgktCFyiRR8dxbMIiUQiC5M2BD1w9P9kq5_QdQdl4TySSjfLnYA=@protonmail.com>
+In-Reply-To: <20261217194316.20917-2-christophm30@gmail.com>
+References: <20261217194316.20917-1-christophm30@gmail.com> <20261217194316.20917-2-christophm30@gmail.com>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: 87fab63f8b5be68a4210e90152de579f75474f0d
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,64 +64,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-watchdog@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=1066;
- i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=gPJ5Pn+1071L5aQC4r2o+3U60hSv+LYzxIxYMvgSg6Q=;
- b=vqgcUop+WIgaGyJYogwPMn86YEMz7GrkLM+8oQ9RxogA/X/aH1TMuSiWEJNfFvzOfPOrP2u0o
- hok3JUp6pfgCegwdOrgWLOvzmsbMXxGTgN1x7aff+1kUK5AO2dVT6Uc
-X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
- pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
-X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
- auth_id=1164
-X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
-Reply-To: jimmie.lin@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Tested on the MateBook 16 (CREM-WXX9, BIOS 2.32)  and 7.3.8, plus a
+local DMI entry for it. With the four-byte argument both fans match
+the EC fan registers read directly, about 2960/2870 RPM idle and
+3270/3150 RPM under load, and there were no ACPI errors during the
+test.
 
-Add a standalone compatible string for the MediaTek MT6835 (Dimensity
-6300) TOPRGU watchdog.
-
-MediaTek's downstream kernel does not define a TOPRGU reset table for
-MT6835, so we do not fall back to mediatek,mt6589-wdt because that
-compatible implies MT6589's TOPRGU reset lines.
-
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
----
- Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-index f9b725592c27..7673d9b4346a 100644
---- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
-@@ -24,6 +24,7 @@ properties:
-           - mediatek,mt6589-wdt
-           - mediatek,mt6735-wdt
-           - mediatek,mt6795-wdt
-+          - mediatek,mt6835-wdt
-           - mediatek,mt7986-wdt
-           - mediatek,mt7988-wdt
-           - mediatek,mt8167-wdt
-
--- 
-2.56.1
-
+Tested-by: Eren =C3=96zen <erenozen@protonmail.com>
 
