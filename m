@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618444;
-	b=CRt4hH4/3RcHIeOquGQ3zHf3kBGR43hvRrU5pdm3aFs/f0rrv3GZl1NUisI0dUISFodO
-	 dJNApSS0A3gcTmY+dFrMbAVGRdstIqF1Lm7P2psJ4bj/hs3wQvRMccdom2f5j9u7ZxZQR
-	 S2LKnFQ9k0sMyQ8oV/kNRXkK3eDqtm1V7ezznn2vKvjcVTyuFQvmA4FZz1n6r2021DubT
-	 q03krBr8gpAo9MzIfX7QIObpRfK/EG8Umq8f4jx2kheZg5rpFaao2jp7wR29PYOMIIMxO
-	 lx7QLz5phfgmEkoZb5ISjTXH8irqu7U7rrcxrR3/V+WeDRh4i2zA9aaPxa1ineyBLSw==
+	t=1797618464;
+	b=jGsBgwPNnnFovr5vIFeeA45d6MXsl6FforEKUxETPeFOmLEnC8k7XRo4aLYi0lBES1vG
+	 jLZ0uu4x1j2NS45zKNqnQjstxWcTIdpnGheb3XpZt9Amr3mJuguXoRFqTQrSr2TW6dCqe
+	 8SoV5RqyNBVrEHJbkAqZ/TCeY+CF4fv8VXzkvb3adpCep35GANdtrrYW1MO5yI8QwyMOg
+	 YzdSJCJhFTSwkHB6gAnVgXKYNo+bfj3C2u4Z9O6+Wp3h2WUAxg6s8/00fXGTjuI3yOs6Q
+	 D01AT7UBKBE5pdK15LxUJU64en6lqG7Zc3+b+hD5xuuPZDVPrJ99i7pFM9iBggwbfbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618464;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
-	b=L0MeeOeauwYieJcyKVyNjXatmJ4zv8oaTy7ykbB/Jg0zybRGxciP5l7LkEliRjD8PUNf
-	 cjgy42NY7JwJFT94yLUlU6WogfuGFWXDgTV0jmTv3FCmCn02g1IoUZZ7Cn7GYFgtChmsO
-	 rR9KfHnZnpCg1UiEYkAhWx89mZhSLIBliEOYxmUUTfZioLtU4Gs+cGk6BP6TCmMBx6rtw
-	 YcpLNeC42cV/Do0ml0uEx+9N6VUTD2KUOffymeiUCInFnX9yyLYQwFtQzVnxjRiD3Q0X5
-	 dhoEI8o/PQqhDtNYfTob8ciQCiVFuPMY+JFYPrKqb6S21grDbhbH5mBjC0YA+uC8smg==
+	bh=8lkrFEo2qPdToFU4i46gQS+sqTVJynl4Daww5u+cWhk=;
+	b=YdSbRVK5nH+E8pu7DO46KuWA9LUWftRQ/VKw6hWm7dE5Pz5WDPOrjCfM/RDset22LFF5
+	 l/lCZbpFu1jd2iao0qJ38QG16EmHfF1eBXdbBq0THvujpgEWPb0iXl8agLHrl7wpBQH+D
+	 oLWI/zqTL7mhWssA9/SNhykQTVaw86/+y3cqvTswTDyrm07cxBYTbZuuiSyMp1aaekUiv
+	 vSSSCD5IQJgwDrW1Gsqux9iuapHzvokzQF5TZGw2Gl/NajInNfJeshTJJLE4aDu1RuX5V
+	 J89kVw3fw0WrtXQMuaITWnoSjFVC05gaNhw7pSPUScdPIuRSKriNHmtlGPV3WNzFEkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9T2aLz5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3F0606A32D;
-	Fri, 18 Dec 2026 18:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A9C606A32D;
+	Fri, 18 Dec 2026 18:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1B1F000DA;
-	Fri, 18 Dec 2026 18:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9T2aLz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FBC1F000D9;
+	Fri, 18 Dec 2026 18:27:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618444;
-	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
+	s=k20260515; t=1797618464;
+	bh=8lkrFEo2qPdToFU4i46gQS+sqTVJynl4Daww5u+cWhk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gCslQqgkdUMCjE69YFj/rhKs4YvEGER6TSx0QxNDSEdhOrnZbg+Z3D6JvzDObRV7w
-	 9G/HFYYcViXIoMbprZ/9cY4mUuGJatxex+yohe/VHdPF2I7HZffCLkmJs3OVNvFdjN
-	 jmXiyCviOMEsm9LlBWCtj3/uDj/P+xVtzXa5GxPptRT6A6mu9zeSr9IaftBm62J93D
-	 lOT5j2zcRpwj8xpII81d8GKj5VrE7roCvVexs1QNC9vWSKgqyK9perjj1sWOt7ZsZL
-	 9Jw1gX3Ar7oWb5oR70vczxmzyYDIXSnZKvOyiz6bMjnCV2luohpiUDTKau1JaMY56b
-	 GZ1cyyga/nHaA==
-Date: Fri, 18 Dec 2026 18:27:20 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261218-elephant-scribing-a7eee8b9452a@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+	b=N9T2aLz50TkxJl/b29gE6WZb/ESKfQvtm/IqVivvrJcYovSH1buFxx7Ku1xjZFrGB
+	 uMo14bRonpMnfbKX1k4cxkXJOO9fPRZvwGTpzUMotBnbM2mmu415Y/F228pcTN8Ey0
+	 V5CDJcIL8CP1CwyX+hzGZ3RLJLgp9jnNYeKrrugU48J7VFI//9RbhD0B1VyeJLulH4
+	 sbDu94R8XPjFnz4YqnfvMz3gK3tb6OTpu+Y6FMme+EqPg0+Nz9ZCaz2W7u6gfM4mJs
+	 JdVgGSCdqqgeNA751ULx257cq0+l6Chi4ODSUWJ6x6lbwAUXeb/jS6ddfnuVLrNs/Q
+	 /DwA6n8qGccqw==
+Date: Fri, 18 Dec 2026 10:27:43 -0800
+From: Kees Cook <kees@kernel.org>
+To: Partha Satapathy <partha.satapathy@oracle.com>
+Cc: linux-mm@kvack.org, x86@kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	dave.hansen@linux.intel.com, luto@kernel.org, peterz@infradead.org
+Subject: Re: Question: can normal mmap placement leave a small grow-down
+ stack gap?
+Message-ID: <1797502807.8af8a46f8b4c23db@kernel.org>
+References: <20260818105655.798233-1-partha.satapathy@oracle.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,70 +58,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xuNOvYrHD9SW7Gds"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+In-Reply-To: <20260818105655.798233-1-partha.satapathy@oracle.com>
 
---xuNOvYrHD9SW7Gds
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, Aug 18, 2026 at 10:56:55AM +0000, Partha Satapathy wrote:
+>   1. With the settings above, should the ordinary mmap(NULL, ...) /
+>      get_unmapped_area() path exclude the effective guard-gap region below a
+>      VM_GROWSDOWN main-stack VMA?
 
-On Thu, Dec 17, 2026 at 12:52:59PM +0000, Arthur Saylor wrote:
-> On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
-> > I _think_ this could also be one of these cases, where just an existing
-> > thing was copied.
->=20
-> Hi Heiko,
->=20
-> Thanks, that's a fair point.
->=20
-> I looked a bit further into the history of the board. XiGuaPi appears
-> to be a community-driven DIY hardware project in China, originally
-> offered through small group buys [1]. There may not be a conventional
-> company or commercial brand behind it.
->=20
-> One possible explanation for the name is that the organizer's online
-> handle contains "=E5=8A=AA=E5=8A=9B" (Nu Li in Mandarin), whose initials =
-are "NL".
-> The same name also appears in the project's official QQ group (a
-> Chinese messaging platform), where the firmware repository [2] was
-> shared as the official source.
->=20
-> This is only a possible explanation, though, and I haven't been able
-> to confirm the origin of the name directly.
->=20
-> The NLnet name dates back to the original board support in April 2023
-> [3]. I'd prefer to retain the existing compatible for consistency with
-> downstream users, provided the prefix is appropriate.
->=20
-> Given the community-driven nature of this project, how would you
-> suggest we handle the vendor prefix in this case?
+Yes. The top-down search and its bottom-up fallback both stay below
+vm_start_gap(), and an address hint has to, too. v5.15 did the same.
 
-To be quite honest, I don't know. Geert suggested using the Mandarin
-characters when I mentioned this on the dt irc channel but I dunno
-about that precedent. Maybe just use "nuli"?
+>   2. Are there known mmap-layout, exec, ELF-loader, or personality paths that
+>      could produce a library VMA substantially less than the 1 MiB guard gap
+>      below [stack] without an explicit fixed mapping or address hint?
 
+I don't know of any, and your addresses look like a fixed mapping to me.
+With a 32 MiB stack limit, the top-down search can't go above
+0x7ffbfdf00000. That's TASK_SIZE minus the limit, the 16 GiB of stack
+randomization, and the guard gap (see mmap_base()). Your librt ends at
+0x7ffc2e5fb000, 775 MiB higher. MAP_FIXED, MAP_FIXED_NOREPLACE, and
+mremap() with MREMAP_FIXED don't look at the guard gap, so I'd search for
+whatever uses one of those.
 
->=20
-> Thanks,
-> Arthur
->=20
-> [1] https://www.right.com.cn/forum/thread-8302811-1-1.html
-> [2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
-> [3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
-9aabd02922
+And yes, that's why the stack can't grow there: expand_downwards() keeps
+the guard gap free, too.
 
---xuNOvYrHD9SW7Gds
-Content-Type: application/pgp-signature; name=signature.asc
+>   3. Can you suggest a small self-contained testcase that repeatedly execs a
+>      dynamically linked program with RLIMIT_STACK=32 MiB and detects whether
+>      normal loader/library mappings can be placed unusually close to [stack]?
 
------BEGIN PGP SIGNATURE-----
+This prints the start of [stack] and the end of the mapping below it, for
+a new process each time:
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7CAAKCRB4tDGHoIJi
-0kftAQDcsvTknYQrk24sVbhNdEzKi3GmWDYPpA3M4IVXdtcXFwEA9U4oBlRwEyeL
-ANQ0B7tzg3mOcsO7PzbMWGM2YgBJjAI=
-=maMn
------END PGP SIGNATURE-----
+  ulimit -s 32768
+  while :; do
+    awk '/\[stack\]/ { split($1, a, "-"); print a[1], prev }
+         { split($1, b, "-"); prev = b[2] }' /proc/self/maps
+  done
 
---xuNOvYrHD9SW7Gds--
+In 20,000 runs on a v7.3 kernel, the two were never closer than 1.5 GiB.
+
+-Kees
+
+-- 
+Kees Cook
