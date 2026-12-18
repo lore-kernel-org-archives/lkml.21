@@ -1,82 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597958;
-	b=BOkzKzH2VHr1Yw7+HAoX/ftzjorhX2MWyz3nYxmFcvQqTUsHmoCVAwZLXukYzdLMkiS1
-	 140fmun1s/BbDO3yqhmJaGhTuWqcqVwpF+M4D1DvWHlo5qmzRr0UKyCo6pHyIZJVNwk4U
-	 exBU0gA/d2fyrH5GrhZmtWNyBNSM32meQZddKQff8m+qti/T+f8s12OJ+BYUUDYi4GfdM
-	 2nAP5RBynBTJyNj21B9MLyYnUbC/jFf2xo+Wazbv1DNeo9ikjQor3kk/kDHjYn2MRXRYo
-	 SqSsOVNL1wzT1CyofVuekx7ctGC6WCxMdjKad0hEpVk201qcKw81z4xlvuOuNWQPLig==
+	t=1797597979;
+	b=r9BDyfSqq7ViPGJ33POXS7prdsezmBdnqAnpdBDRjedBRB9HSVZhAWQm4pl1182DLplQ
+	 rTqpwGOtVk2GVkuI2ierrxvlfE3PeDD17ibWrXtVFw4IFUnIzVdhZf40gCj4byT2rK20z
+	 kZMC6714NfoebU3depF2sWPuzTD+FWI7uNGJFCZ0vnOdWpZPTyL1eP09b5RhACmNfcSsP
+	 Q5YMNmMaJSzFOTtEoqEA203ZIKQh2Yr0/LFnPeHBd38hkR/Jibg8d5XUSfAMU606jhfW9
+	 WnpzIdit4k6q+voTZI7DGBqF1T8l13/QhX0+8kAjCb8rc0svY12gyEi2eh2Yo5yRgBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597958;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=awa2CKwGgD+zfFuWMM8T/LUzUs0Sx8IrqxYm05I43Eg=;
-	b=bxv7VnGIuNYjLjhEFETO+db0I60CXFwF9zDmd8DavTb0Fri3XL8fWEhC3uYYl/Trbu3W
-	 Sa4BzNKnqG3miB94UN6SGy3sW91VQzIWe8jXkx6x9dGteKKPyIt6tiMrJAF0SsZwsNMN6
-	 YrDMgjr06Cv8jXQUP7b5gfc2DF66YYizx7wxbMyTXjHm8tuEiUPQhQoMdKESPrDhNDdia
-	 UUHK3c/OSdGZZFd424mXXrue+L3hWpBOtFomXu+673GWEjkYgdJ/4wBWRr5+o95m9ZqHq
-	 MWwZZ+WF3lf2ZVJR+zbkSaL4Z9FUZuvHZd/831lQzPk9fLb7Ozo9gxwHlUMZ9pmA8nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597979;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=A/IoiArhCaatY1fZfn8chemhcuN/TD0FYliBQI0Ea6g=;
+	b=gh0yVnCRMjYBzKWvj3VlCAPWlQR4+Cqdb32hKJplXrfYROlaKQ/G7IwDMWsfqWbGAWm4
+	 jE0qrJnZJs4/kCns4WE35MrgaS9zhLQ+/ybJzk6ATVxpwszgo/yz6aQlDgsYjL8g8C6V/
+	 2hmKcFjqjMUtCey4Hd69F2oAlmKRfGja3Uq9YjgalIKv+DOk6NUhOYE3MUsN97V+pt74O
+	 SSldyGJpmcxOi8r4EjinEjOOdCVZgZ5nhVrXjTNFB+slBJCtExps1xNPDDXdAVgDLpOpq
+	 w+zMQoELMtaSWPOhQp8wSYqCTBFTQOvFcWTLtq65Cxo42lIysPz1cImgxCQCdGwfrdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jKMSKL7q;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=LYYxbbYS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=A6H9ilhL;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A081B606A68F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:45:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A081B606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9C4606A6B1
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 12:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D9C4606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jKMSKL7q
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIC0I031232421;
-	Fri, 18 Dec 2026 12:45:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=awa2CK
-	wGgD+zfFuWMM8T/LUzUs0Sx8IrqxYm05I43Eg=; b=jKMSKL7qnnecgDC81WN8rX
-	wnQKZ2npv31y5oQ0BTc+AllJda7qsJ9wE5QLlX059jn+OrxBJ5n1h0muH5aNiN0G
-	PWbt+ddXGyIgv4SxH0IxMpqPSMCeURb+FUT0Tv3C6pTnWL7hR1GOieIXAl7K39MR
-	WV4oOWxJcWTomEOS51GboUlmxtKFbuKUNA4+U5jUdhHkPyPYpp2sCyxKByt4/Mzl
-	/5dEaj6LkKXfnIpi7aAyn9Y5Lh5grukCrl/PUwjNplLptNUBA5aXkvYGjuRmaBWB
-	6WKcEPbiSrZLeQFXLO8JSTB1SK188y91ibhN+mj22JSpowi+mVdWuuapdGrgSKSA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwrqp7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 12:45:20 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBnTuB2881219;
-	Fri, 18 Dec 2026 12:45:19 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqvyqu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 12:45:19 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BICjHIn15925770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 12:45:18 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9C17558060;
-	Fri, 18 Dec 2026 12:45:17 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DBD7658056;
-	Fri, 18 Dec 2026 12:45:11 +0000 (GMT)
-Received: from [9.123.5.193] (unknown [9.123.5.193])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 12:45:11 +0000 (GMT)
-Message-ID: <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
-Date: Fri, 18 Dec 2026 18:15:10 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=LYYxbbYS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=A6H9ilhL
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 415D81380716
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 07:46:16 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 07:46:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797597966;
+	 x=1797601566; bh=A/IoiArhCaatY1fZfn8chemhcuN/TD0FYliBQI0Ea6g=; b=
+	LYYxbbYSPjhiAfog2XCvVQpSQ7TRjIpsA/jFi/M2la7oFMsZoNt/CJoAEnYO2WkT
+	7PCmy7ZFv2fmQgARR7gQYtxuFZO9Yf4CzpUYmpqoJtaenDsb5khSLp/Iy2yTpLIk
+	1lNPojwPeyusRLn5rI4wQaCuy5bnJSUhF2/R4y8aQuFp59y4tzWc4PF2tL3z5HtB
+	Ku1BEzpYfyVuz1Yden7mEk6lZFhTiUWk2Bs2tk0WTmNFIOHi9fz0Ck3mtbEA/Mgb
+	b7PuSPbg6Del6lLpOb5RbqKpvxDIuJNoCVWD0dqNSCKMN21YpjkjRDpcsK8SxnU+
+	za0Y1d0cXqG26mN03gZrUQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797597966; x=
+	1797601566; bh=A/IoiArhCaatY1fZfn8chemhcuN/TD0FYliBQI0Ea6g=; b=A
+	6H9ilhLfigXssqDXBJofHWZHKD1B3Z8fXrublitIEck9pu5ryxGqgLmBj9/77ZSX
+	z10HdVpgaRdxmm9xdzEe6Z2UAFZuejwWSZSfYs2nC9Pd4gVwJ9Mvd2Vr87RKhckr
+	43vhnnpJHYKEfo6SUHQQV+QljHWtC/EFe1imZcJ+4k3AVITJOMVSmNI1SW00C0ET
+	pJ3MbpYFasU1rtV8218n/SmgPY2rtosJQBVgVfULN40EaLpEA3Y5r7jxttHKHxI/
+	Gzdwcvn2kf0QdyI5Jg1bl60GqqtZqxn8FV67HpuHN1p+6HMl4LM3EHyg7MtVWL5G
+	wgpz0q/aQMLMYm2BbTLoQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797597966; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Vh9JvYn0AGwwcRGZZTNMwDO3BBzlv7IxqxVsoBkgD9BjKrq
+	6kmAkAWR36Va4g54ydOFNfXeIvQ48qx8ZxBwhDyWZVKQqg1N1hqwVcT4vTt2WpT3
+	w8wOTq7Rm3RNPBYAJ9fVrbuBa0AfkmeqyPcADniA5Op8e3wNcUw1fEPQp8pz2yTF
+	p4EuDmw0ftjCWYN4DL6Ig6ktPqa7oPMser6bEa3bxnqqPIy/mvxcliCZKgQt+Q2E
+	/EqzfxWJEhOBd3N7qamu/irUZiyapz7V4QAEL0XL/nPy4GhyXEB8PNYZ+ty4wlTs
+	pzVFiEVGpCsBjJG55p+Wj9gKQ1HinGqPbhWL/lA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:YkuvFf9N9djFA5XMLrtVLHhH3454J+Td6QdtUhVXOXw=:EV3vIaOdx4S+YRCKCbluVLaZAM+dXMZ6CarLLo2LSa8=;
+X-ME-Sender: <xms:CCslawaKy2--ePYkx58ZtPT__j9wXxFD4WH1iVqPv-m9TFhsTxhWsw>
+    <xme:CCsla2P8wcRnP5l7Hu1DzVzBR47D-OYKPGLavAuL7RgA6jjIPLKqlf1xpmdvSnuvK
+    -AqR123pZSSPdw2ZYVQ6qFu0DSavFS1W9kgMW1hTKSmk8Itk2PDNCOi>
+X-ME-Proxy-Cause: dmFkZTEl/QKVi4prsC+4G78q07dDRfrjKCexLsi3GMB3bjBnFKF3TPU8FPw/EHLy/Jw0+/
+    ePe4gTUzz05GhhQdmNi0Yih/G5V6wExdrMnw3jPCYVzefCkQK7ijfTVFBD1p+7JgpxOXO5
+    yAyldL5nBpbCWp97WoZcrAE7LMExGUgnSO3gMdNAwM5f3xcsFk7jy3pHbAEne18l6c/vSd
+    /wI31oY+5AyGDfHjf99rUuFwCdZ4YC+I1fpTqZhf4rsPCO+nukohxLxirK5hxn3L35BkfK
+    6sD8pz/rE27311TM1rLMNTwowCEmCOAoCupeNdiV3zS8lQYfBsICZ0vOIk4jDhvyryHMeQ
+    z+MICsYN7jcoeq9mkjSzuIwLCa5qp/TjYplQcjik8bRBH6IDsUxmG0H4lH4owbzwPdn15o
+    6RPzHl+SXzKtc484GSCmFgpzPDuHeW5e80zR2VMz6Hv1nn7oA+eP4SfzLEAMEUxYiu9vzi
+    uN94BZUv4fGshnfluFXDsd2Ajr2qy9PagX1rxMrzx/9sVmPUOHm/OwrpWlA1CKuLctk1uN
+    sXShV0dh06zjB44YGUm0kvXrfbfLvchSUzK9JX5DYkDDWGQte/vf/N49q2n+2Hu6HezhH6
+    gZxkFnXdsWs9DRJ9XE8jK3JvP7Q2T3YC1okHz6PH0cgn4XmUDA/PSlF9OKsw
+X-ME-Proxy: <xmx:Cysla6LU9qpYgK6EIjKAcNuvQInHNBEnfduoDzyt0RKa_LPWSB-E-w>
+    <xmx:Cyslaync5io65k65v8TdWcK0J-gbaaMbLGFrZmHjXPSkc4Xa_ghq4g>
+    <xmx:CyslawLXogZn1wgmM8o--UJWhRvpN2--2iUGaaidSCykWEGXLmpW3w>
+    <xmx:Cysla9WukShfbBajpiCb2z6Fea1JzPfh7nPGo2slFbZ9W1f_GEG4mA>
+    <xmx:Disla9nHoopypEaP7S-ID15NuuJYR2uVMRR859F_A1uGggjlgtAZ8odY>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 37232F800A5; Fri, 18 Dec 2026 07:46:00 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,211 +115,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/5] powerpc/kexec: Preserve /cpus node ordering on
- kexec and CPU hotplug
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Baoquan He
- <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
-        Pasha Tatashin <pasha.tatashin@soleen.com>,
-        Pratyush Yadav <pratyush@kernel.org>,
-        Dave Young <ruirui.yang@linux.dev>,
-        Hari Bathini <hbathini@linux.ibm.com>,
-        Sourabh Jain <sourabhjain@linux.ibm.com>
-Cc: Anushree Mathur <anushree.mathur@linux.ibm.com>,
-        Shivang Upadhyay <shivangu@linux.ibm.com>,
-        Jinjie Ruan <ruanjinjie@huawei.com>, linux-kernel@vger.kernel.org,
-        kexec@lists.infradead.org
-References: <20261218044203.685330-7-srikar@linux.ibm.com>
-Content-Language: en-US
-From: samir <samir@linux.ibm.com>
-In-Reply-To: <20261218044203.685330-7-srikar@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: AFdIBjG3OH4F
+Date: Fri, 18 Dec 2026 13:45:40 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>, "Rob Herring" <robh@kernel.org>,
+ "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <7a9d976c-a753-4dac-b9ea-eb65395b5f83@app.fastmail.com>
+In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b252ae1 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=NEAV23lmAAAA:8 a=060d9TOY1SXMByKx1JsA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: bBGO-rraTpsnZLf8Ds6yNigHzV66Euse
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX2FILJS8HCqua
- /xZNWcovG5DWEbU5BWRyy3OUn3Lul633XG3ExovBtJ9n4VeIxG5rqf2116M1AdEqJgot4Pys5BE
- ZWY2w2WEr6cP4VtYPtFZSW5/ld79BJw=
-X-Proofpoint-GUID: bVH496Q3xh1irBm0dVW-YZp665Fkns55
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXw+7nmUfJ0mYl
- AMuBgxpgtp11poSXgbNiqeWzg5mHXwcujGEwmJbbXEcyZIzQ/4G//2JsRtWR5kdHvmk83uGUI+d
- CYMjfx+CLTZaKXLytSRY56r9+eDiJ73kCTpjSbDKxX3IgiyGzUfhdPBjNTacSQdPuLTkeZfLCt5
- TzMl5zP9VX+qsBNU5vKvoOaYZH9tlravvRl4N7vmsT4lMyahk6Y8pTJ2RznyypCf4J2kDKPxjOs
- y2zOmfgJSypgtPTFSH94aCUI967jLmPtQEK+vsLegHnhgvvR4ud5nMuhsr3d5SOaNW6+XFcxwzp
- h/mGuhkcbTOJ7s8JRp/ifJxE8fktq+R6zhLYxgZ5YC1cNMcuszfuK7EQDrWy+iGbROrHCKYrX++
- SQJFwZcPrduhz1225rRBhTyZdCqEHwe+qHtVcHeHaaSs+tWPtvgHVNJkv7s1dz1q9EDOd2+/8y+
- impQ9uU8qqdk9C5MOSw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180049
 
-Hi Srikar,
+On Tue, Dec 15, 2026, at 19:46, Marek Vasut wrote:
+> Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
+> This is a multiplexing PHY block with inputs from five IPs, and outputs
+> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+> The inputs can be multiplexed to the four IO blocks as needed.
+>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-On 18/12/26 10:12 am, Srikar Dronamraju wrote:
-> On 64-bit PowerPC platforms (both pseries and PowerNV), building and
-> updating the kexec/kdump Flattened Device Tree (FDT) currently ends up
-> reversing the order of CPU subnodes under /cpus. During kexec_file_load
-> (kexec -s), update_cpus_node() deletes every CPU subnode under /cpus and
-> re-adds them sequentially from the live device tree. Because
-> fdt_add_subnode() inserts each new subnode at the head of the parent's
-> child list, rebuilding /cpus this way reverses the order of all CPU nodes
-> in the FDT. Furthermore, DLPAR CPU add/remove operations prepend newly
-> attached CPU nodes to the head of the live /cpus child list.
->
-> On both PowerVM (pseries) and OPAL (PowerNV), firmware populates /cpus
-> subnodes in ascending hardware CPU ID order at boot, and
-> smp_setup_cpu_maps() assigns logical CPU numbers by walking /cpus in
-> device-tree order. When the kexec or kdump kernel subsequently boots from
-> a reversed or reordered FDT, logical CPU numbering and NUMA node
-> mappings end up inverted or shifted.
->
-> For example, on a 12-core (96-CPU) system across 3 NUMA nodes:
->
-> At initial boot (and with this series):
->    # lscpu | grep NUMA
->    NUMA node(s):                            3
->    NUMA node0 CPU(s):                       0-55
->    NUMA node2 CPU(s):                       56-63
->    NUMA node3 CPU(s):                       64-95
->
-> With kexec -s before this series:
->    # lscpu | grep NUMA
->    NUMA node(s):                            3
->    NUMA node0 CPU(s):                       40-95
->    NUMA node2 CPU(s):                       32-39
->    NUMA node3 CPU(s):                       0-31
->
-> Additionally, update_crash_fdt() in crash.c was previously triggered from
-> arch_crash_handle_hotplug_event() on KEXEC_CRASH_HP_ADD_CPU /
-> KEXEC_CRASH_HP_REMOVE_CPU notifications. Those generic notifications
-> fire on logical CPU online/offline transitions, which do not alter the
-> /cpus entries in the device tree. FDT /cpus nodes only change when CPU
-> cores are added to or removed from the partition via DLPAR
-> (pseries_add_processor() and pseries_remove_processor()).
->
-> This series fixes both issues by:
-> 1. Adding a generic crash_update_hotplug() helper and ppc_crash_update_fdt()
->     hook in crash_core under crash_hotplug_lock() and kexec_trylock().
-> 2. Implementing incremental per-CPU FDT node addition/removal helpers
->     (add_cpu_node_fdt() / remove_cpu_node_fdt()) and
->     ppc_crash_update_fdt() in arch/powerpc/kexec/core_64.c.
-> 3. Invoking crash_update_hotplug() from pseries_add_processor() and
->     pseries_remove_processor() on DLPAR CPU core add/remove events.
-> 4. Removing the obsolete update_crash_fdt() path from crash.c and making
->     logical CPU online/offline events a no-op for the crash FDT.
-> 5. Updating update_cpus_node() (used during kexec_file_load FDT setup on
->     both pseries and PowerNV) to sort the live /cpus CPU nodes by base
->     hardware CPU ID in descending order before inserting them via
->     add_cpu_node_fdt(), ensuring fdt_add_subnode() places them in
->     ascending order matching initial boot.
->
-> Changes since v3:
-> v3: https://lore.kernel.org/all/20261214042153.1520534-7-srikar@linux.ibm.com
-> - Documented caller preconditions and locking expectations on
->    ppc_crash_update_fdt() in arch/powerpc/kexec/core_64.c.
-> - Guarded update_cpus_node() with CONFIG_KEXEC_FILE instead of
->    CONFIG_KEXEC_FILE || CONFIG_CRASH_DUMP, and placed add_node_props()
->    under CONFIG_KEXEC_FILE || CONFIG_CRASH_HOTPLUG.
-> - Rebased to powerpc/next to handle a recent merge.
->
-> Changes since v2:
-> v2: https://lore.kernel.org/all/20261209092837.707973-7-srikar@linux.ibm.com
-> - Replaced the FDT-specific crash_update_fdt() / arch_crash_update_fdt()
->    hook with a generic callback runner crash_update_hotplug() in
->    kernel/crash_core.c and ppc_crash_update_fdt() in arch/powerpc,
->    releasing crash_hotplug_lock() between bounded kexec_trylock()
->    retries to avoid lock-order inversions with CPU hotplug.
-> - Dropped the duplicate linux/crash_core.h include in
->    arch/powerpc/platforms/pseries/hotplug-cpu.c to fix CONFIG_KEXEC_CORE=n
->    builds.
->
-> Changes since v1:
-> v1: https://lore.kernel.org/all/20261208062522.536576-7-srikar@linux.ibm.com
-> - Retried kexec_trylock() in crash_update_fdt() while !kexec_in_progress
->    so concurrent kexec_load, kexec_file_load, or memory size queries do
->    not drop FDT updates, simplified the hotplug check to
->    !image->hotplug_support, and added kernel-doc comments on
->    crash_update_fdt() and arch_crash_update_fdt().
-> - Added a static inline crash_update_fdt() stub to the !CONFIG_KEXEC_CORE
->    section of include/linux/kexec.h and placed the declaration/stub
->    outside #ifdef CONFIG_CRASH_DUMP in include/linux/crash_core.h.
-> - Validated FDT segment bounds (sizeof(struct fdt_header) and
->    fdt_totalsize()) in get_fdt_index(), checked specifically for
->    -FDT_ERR_NOTFOUND in add_cpu_node_fdt() and remove_cpu_node_fdt(),
->    and wrapped the in-place FDT update in arch_crash_update_fdt() with
->    xchg(&kexec_crash_image, NULL) / xchg(&kexec_crash_image, image) to
->    protect lockless panic-path readers.
-> - Included <linux/kexec.h> before <linux/crash_core.h> (alongside
->    <asm/kexec.h>) in hotplug-cpu.c, and moved crash_update_fdt(&arg)
->    before cpu_maps_update_done() in pseries_remove_processor().
-> - Dropped the unused <linux/libfdt.h> include and added an inline
->    comment explaining why CPU hotplug actions are skipped in
->    arch_crash_handle_hotplug_event().
-> - Minimized unrelated line rewraps and declaration diffs in
->    update_cpus_node(), and documented reusing add_cpu_node_fdt().
->
-> Srikar Dronamraju (5):
->    crash: Add crash_update_hotplug() helper for arch specific image
->      updates
->    powerpc/kexec: Implement ppc_crash_update_fdt() with per-CPU FDT
->      helpers
->    powerpc/pseries: Update crash FDT on DLPAR CPU add/remove
->    powerpc/crash: Remove obsolete update_crash_fdt()
->    powerpc/kexec: Avoid reversing /cpus nodes in update_cpus_node()
->
->   arch/powerpc/include/asm/kexec.h             |  15 +-
->   arch/powerpc/kexec/core_64.c                 | 252 +++++++++++++++++--
->   arch/powerpc/kexec/crash.c                   |  75 +-----
->   arch/powerpc/platforms/pseries/hotplug-cpu.c |   9 +
->   include/linux/crash_core.h                   |   6 +
->   include/linux/kexec.h                        |   1 +
->   kernel/crash_core.c                          |  48 ++++
->   7 files changed, 315 insertions(+), 91 deletions(-)
->
->
-> base-commit: 315f9a1cfc2b526fd48209ca7d1bea4cdc8e2398
+> V4: - Rename and reorder power domains and resets
+>     - Describe two clock, the module stop is now handled via power domains
+>     - Update example to match hardware
 
-I verified the patch with the configuration and tests below. No issues 
-are observed.
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-*Repository:* https://github.com/linuxppc/linux.git (powerpc-next)
+Gr{oetje,eeting}s,
 
+                                                Geert
 
-Test configuration
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-  * Architecture: ppc64le
-  * Cores: 10
-  * Processor mode: Dedicated
-  * Kernel: 7.4.0-rc4+
-
-Tests performed
-
-  * DLPAR operations combined with SMT on/off.
-  * kexec boot of the installed kernel, both before and after DLPAR
-    operations.
-  * Manually triggered kdump, both before and after DLPAR operations.
-
-No call traces or other warnings in dmesg during testing. All tests passed.
-
-Regards,
-Samir
-
-
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
