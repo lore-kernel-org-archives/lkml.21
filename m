@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797571798;
-	b=L3Gs1YXnwQb18Khj5f3XZX9e8o5BmoQS66JYykuCGZRgTACaECu7WjkKNzCw9B7UMee7
-	 YdXg+LPb9MWNzXIKp1jsUmJseolsL6J3vSyHORkMvrDwQyDan5ppQStlcTFXwyLUXsDhL
-	 zGb7vfv8Ag2DMOWY2JrFf9FrVCA9w6+6Oec+pB8YFh4wSYJzwgGQ2GQjP4CpDHhe7JHtJ
-	 sVWR2lmuvoRXR5zOTkqiUns1ZoA7IGrJfXlP1dzq5SFlMm3xWO+qddSakmO4EXx86ztlK
-	 AxK2vviWJN/mT63OVLCCcsIydyuDkAD7PuBD3XT+mBl6CwSG7bXBQNh12ydtqKj3jfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571798;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KNJ0IxnybmDiausfcSUUzQkrerooDEwEDNfPPK9fTGM=;
-	b=QmS07r+GfZkTBnJ5QGEqOkdiHcpnfEZB85nYMPyeEKIjpWokjYBJUzYJ4kd5khJGranU
-	 ozTLJ9EKRH6UOtfjIgMIpF4XLDbtmrugX8q2nRmrpO6fjFf90WKqFqrnlbNscSGBC1obI
-	 SEycDWCjoVXYOGCQbeVGk6K8cjte58Ko0WM31fE/f6dYtbVMitHwzS5r5zyOodcgBmyht
-	 YEzK3Xkp/A1wJQK/w1auaiYekEZaMwc9lV0kGKpZipQo7ln6Omu9PKQ1LKCpJHloH5B1X
-	 4z41fBP5FbebOVWG2oSurRGyHzJLkJMXUz2AwDVfV8EcH6UF8B1mv4WzOoVv0Ta6wdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ltiQ5PKn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.17
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011017.outbound.protection.outlook.com [52.101.70.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797571851;
+	b=d4g0ebgcYsDsCVWjakqFfWdVKbgbiA91MFCac1o2wBE2cmqdNsz9i33vjAOPVRM7t0Xa
+	 EvYTub7WlAE7Q1aIPo0p7VWKWVjy+Xd9uyV5PrM7TT7R1lB1KlkUaCFShdNm/VG58Rxfo
+	 CGxfh0T/s0OqTqXvJyGE0wMnjaYB4ISsygABtyJj2HRrQoBXNiAg/1egQb9pnoB7hJwRq
+	 szq9Z7vnLtTKy3od/JP73CKacdnXEpf94MA2ynPwdoE7/aMA6nCz0ykNAujoEhisyLsYL
+	 r1G+2SwRW0r/aioTAi+9CqrxDsYa7T83wCACawuUXkLRDM3Mtr3kpYUO5UcJNj+VdTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject;
+	bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
+	b=s6j4Tvh5hg+3zw1CZh4q/ULBv6hd1PDY5v7wFHKV+rsfT/5hEIrMbNs9RS96ipMDvkc3
+	 i/PpnRva6J5EQJOWcHV/r4MmX33vziRQmK6Sf6AfzyW2orImUhDF3Z8S9pbWZyGfqJPdI
+	 n+iQMc0SL5q01cx0N5bxitWe4NNewk6UpGkj5g6y+Yb8wHQnI1yA3zquQHlMCAHSuE6kJ
+	 g3kMcx0FotI0H4/laSEv2wDwfffJx6duIp2p4CdhIWYcr3R8cUP9zjAbUBCyxlLWlXMP2
+	 X9dw/AuqlnbBfdbhSrpM/Yht1aeFxzFXH2K1Ey5yqktpUHGCNaw5ZiIyO6ppb4vJivQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F7D606A31D;
-	Fri, 18 Dec 2026 05:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F7D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7114F606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7114F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ltiQ5PKn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=owE/A6vCAogbMJLbtNeDIYtzaR7kau9txk+5CYHbZFcLJog8TRfkkIuk/FlULiG9Ox4lwp+mnx2uVxjoqTcU9NybRFpN3tkr3qDZW/1ga3+AYcblx532ltoeUUS7IygVJYjwiuqVTjqr/2Qjd2glRdVJCi1UVeRyPXJyW0VpxHtlwZGsgL+N2INQWiF3qve4QfMf4dtVV8gcaNRq+r/w5UIPC4sGL1BjS1JPWaM7+H5dN86xAZdMDW9RbNs8bTq40ZDTYhK5yB/lhdTK+wcge2HGEfaJbMdfIssFl+bcVQT8h08Q+yRP9QvkevQyf9y0JJpmxPN7wt2z02uuPZHQBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KNJ0IxnybmDiausfcSUUzQkrerooDEwEDNfPPK9fTGM=;
- b=BHV2mMR2CEhh0xd6w66jxb0AYlSnOoXVBZ9AYV6mBNVFC78vW1PkApMYqHvuo+9yjZI5adAh65fLRLH0o0GAyDs4OcKC19WSexHCkrJHsVlSEThjIeY/g/GdGogsBM+Y5nbaR+QDpYUSrI8Kqzu+goc/JRKQyrZaQKq+l8rHgIf6eTSp6I7lR5tuT+5MmDwbNk/GuAyLuq4QC8xXRzKea0LsGyoMliP5Dm/P7sZyS0j6IwqxI3Hu7UEpjNaQ5JG9/h0GbWMa+GX124LWDsY42EHoQTp8+4iDAw/hlwxS29mi++v6EITfZED8/e5glNQuJzagi8CtNVZJ+PNWUOCUEA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KNJ0IxnybmDiausfcSUUzQkrerooDEwEDNfPPK9fTGM=;
- b=ltiQ5PKn2XnYof6CFDb5VWxBF8ghohop+q6NbpSQJo7GUKZD46iAzny0wDdbqSLJ9YzkCpGSaXhA1mzaRaGvKmebseMVQEVRsnSHl0eXUvB6Ulssn5XDK/WOXyRmcPZGKBOU1BBDfbKfgbblFwYWlD3TzChfA2fmEe6BLXuz/bJNxIvHIPquUolDDgDiGe67o2NEPuByZCJ/pVNE8PRxUvl7p90GiqcLjyA+GJ85Y2PcMT8lIe/AoiJRYuX3J2ekj/zy3KK60PeOLumA9dQw4IIKeSe/Q1NHrgTieIcFjl/DPHicEtjwFTog1/KWKA64Hs/FfrJVbSxTnzdnUKeVcw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by VI0PR04MB10591.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 05:29:54 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 05:29:53 +0000
-Date: Fri, 18 Dec 2026 13:26:34 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Peter Chen <peter.chen@oss.qualcomm.com>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
-	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>, "Frank.Li@nxp.com" <Frank.Li@nxp.com>, 
-	"s.hauer@pengutronix.de" <s.hauer@pengutronix.de>, "kernel@pengutronix.de" <kernel@pengutronix.de>, 
-	"festevam@gmail.com" <festevam@gmail.com>, "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"jun.li@nxp.com" <jun.li@nxp.com>, "advaitd@mechasystems.com" <advaitd@mechasystems.com>
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Message-ID: <hror6dprmssoxjiqwzri377cxxl4t2ghkvqwyzjzd4ee6wxjen@be2xaztlcvgm>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
- <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
- <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
- <aySWMp653s5Pm9Kh@hu-petche-lv.qualcomm.com>
- <aySaHgoSU8lkr-cz@vbox>
- <ayS4hLRyk2pFNQ-s@hu-petche-lv.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayS4hLRyk2pFNQ-s@hu-petche-lv.qualcomm.com>
-X-ClientProxiedBy: FR4P281CA0447.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c6::13) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=SgZjFcnp
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94f7bb4890dso135242185a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:30:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797571850; x=1798176650; darn=vger.kernel.org;
+        h=subject:cc:to:from:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
+        b=SgZjFcnp4A051vC5m8tHJ2VbeIz0p+uJSEo7+zfBnzSAkLeZ4w8TlTwsocLqL8cfSj
+         uNdmUAUrXMRSRhq3UOXKrNbzw7dwsvinxL0tcaWdTGVnKTuit8t9rJfKkNZG8pmCAdTT
+         21F5fAMok0uWD9FYn7qSnJgtcLcJT+f3APLsVn8svvELh5KnuSOHstRB0j9JlmvvGy8Y
+         loyqyZouE4pHoiSxcks5oUgQh6qm4+5s6P6bC7nIe7SQuGzVV60ySv+IJCbrskB+41T1
+         YC/O6VaGvtXBt5PPSdKL+ZCuzNZg/Ljpf6hwKJfsiMdduptVQzluhjKGyUU2OC4/hz39
+         BWFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797571850; x=1798176650;
+        h=subject:cc:to:from:message-id:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mdPDz/cJXcS5WfoynxgNwLo91ZKMjAk7ZIUsChTN1CA=;
+        b=tPMj4sOyAVHMZkzSS6+/oCSbZkYFeNbOd40T5uCsEoCcqCJYIeWCU1oneXL2NmsPH8
+         vdOaFkZYMITwkvZekXU6DdnSgA7k8c6nkbQlBOmk8DlOTECubQzb+8k2YkgbYl5mToDA
+         BuFnP7oqPweCBgEdKjQLuVKq1B5vzidU/uZpWPYpYd3n3Vf1tqBLZ2Rmjn3SNguYPL2n
+         VZAnF5C7hI8Q3rTdS2kwJOUPbVAs0zVHh3Rl4iDVJusXB7QmeIfmr2b16jadh5eMIEEJ
+         /Izq9jG/NVK+112sTyyrTQfQzEpeYVDZpLbNtW0IEnwzv5cBc3H6zBdoyQigamRpDe1D
+         76zg==
+X-Forwarded-Encrypted: i=1; AL+hErGimElsH6US+9SHq3hlp4tmHfEZeSXQ8qs6SONxhkDD6InFP7vppEW769g+XLmZWARST84xaem0G9V5pbw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGis1mdjJIqjABIXKaK154jTp5Rc1lX4z1Co1hwTUrdzhefjwA4
+	KO15K5Ogz695P74m/A15wCweLQGHc0Um0eS7y4dijhqwO+sfrd1gIXx3vq9fQh19k76pSHYaOtH
+	4zgx8uA==
+X-Gm-Gg: AZFdTZcHIXRWfAiEsNAVOV7SI49zPlKnbV+ylanQGDS1pmnN8EXZPAC9K5NdBzmNsQn
+	xjBS3mR/6ZoPxHK4UMef3xAsIZQnKOEyhvzDqM2EOzilWIt3eCSZFxylwO/dNYGKvAb5Yv3OCI+
+	Q2LU6OzUUAWf2dp3TGyEAcFuB2KcDk8haGamNduzjP7UjeiLcXsoa7EjAu/1fJmHrwGDqZyxKfE
+	0Ab3wZlThSpBYq70dknV6yBrmcsmCxVIVXhqFFZYfCLqZZU6tzx8nIOIVR6YE7ne4XEyMZenhaY
+	ESvcqHQtc23pHmFrQGrRrn8M3QFTSB/W56VoFuLSbxuem438SXJqR9JODh0DLHO7iinOJyRJdnR
+	oPKSLT21//v77hTc8uzONRDNanOWyDLu4ejgZCsnY11ti7KtL4oTPMyee1Q2YpFUPzPYWShvXCM
+	sqeyUfu1S0QdVDU4uP86eHsBxpsgFbOJZXB1thxqCf5ZajD8LBhziKEEOmEpuJXnfLX2gSWpmbs
+	5BMWEP+TSZ9eZNJMbdOvUUTEUgZmv+W8R8Pxk/XPyOMUUaoSLmRUluEbsJzloNdLUfbNaJMiBwa
+	wUEj5WmPiiMEwSC9560nmFG9PIwo2bYw3Tj7T0bQ2Gh44EdWNqRxIvgbi+sxwCeVoFuRgUJrvUM
+	gxUC4aVAbKV7VYbN1dp07nWCVTbO3lA3qsHs+06xf++vuL3Muk9FVvfRrcvLuiH+AFiTV4U56pZ
+	Frb+HVr/JtLPs=
+X-Received: by 2002:a05:620a:c44:b0:94d:3f5a:f95 with SMTP id af79cd13be357-94f12ba03b1mr771788985a.53.1797571850320;
+        Thu, 17 Dec 2026 21:30:50 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3aa7f91dsm576469385a.2.2026.12.17.21.30.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 21:30:48 -0800 (PST)
+Date: Fri, 18 Dec 2026 00:30:48 -0500
+Message-ID: <6952721a2cfdebaaf667caab7f19dc82@paul-moore.com>
+From: Paul Moore <paul@paul-moore.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: audit@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] audit/audit-pr-20261217
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,163 +92,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|VI0PR04MB10591:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b2dcc3fa-01b8-4fe3-80bb-4aa13a853a2c
-request-id: b14b94b2-24ed-4a5c-295c-08df5cc7f1ba
-X-MS-Office365-Filtering-Correlation-Id: b14b94b2-24ed-4a5c-295c-08df5cc7f1ba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|19092799006|7416014|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261102123227099003|261022105027099003|261021123027099003|261026140227099003|261009223027099003|261026121527099003|261021121427099003|6133799003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	WGI9l+zCaumZ5NOaKETA1+tLYp8IEtuG2In5jJ4KSW+kMgloNRR9nLZTTIGbR/NtnTtytRoys5gUqhR2B6lXpYjzIBkWdVve+1K4imfIfbCJpFwfKswDocZ55gwOh2i19E2pnn0CDatMnHltScz2I65f1/gu1frYmudnt1K0F+5htj3o6zpgyWv88jWCFwlP6sO+nOlqTB+uOQRnYpc9Uqa12HQei8EzpxYV2/H9Rn/Z4YzOaPhZnRBboSPKxKlYgkwzF17cbdW3r0SsR7danQgJ1rm0zpqwMFHG51K7HgJEFjzS8dkUsFyrP9KMifPCKcRoc+hoSrscD63dX094Tl7wnUbB9j/CseoM11WSjnTscq68tDBsqIT4upSScvCTaK8UAZ2w0icmj4hGJOosh6SdPxBNwP+6koL1F4GNnKEMO5oqz5YD4SyIiW/Cht4bo2EqN8LyyxiwxkJwH18VoNNKWEYNZlBGdJHtxd6nS3gP0VbczR0EGvBNRvqFCuFPo+UVp61CPq4E4/J5y0rdBUsqj1ygyhGzJKnq7KhDDKVzQivpLKQhUPQ9OJ7wWPAhoUI8CCy2PfQ2KeRwI0h/oiGR7ZEedxDKw/MN+QGqjWIwNBbFzDMChpnsL67gvFVG4bFeANHjcKgrdABGPN+dUYyKwo4hC9EzazG4Go9BZso=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(19092799006)(7416014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261026140227099003)(261009223027099003)(261026121527099003)(261021121427099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?1O75wBmM59I9BuBgumH7F7IADfYUgoAPfhGrdZsKmwdYcKtfm2kKMMrmj3/Y?=
- =?us-ascii?Q?gfYnETR9V0+ajcUfGhdpZpEkjNYP9SFDV6otnrn/h0nOd4q5BJwK/c3z5hwJ?=
- =?us-ascii?Q?W6T5Tq8dqxmlTpNdx6wYcA+zRaWHFMeWenBAE62dWv/DFVONl8s24QC5u5Hl?=
- =?us-ascii?Q?VkaPvCQa8KtmwjMHpG8mcmgbwSxU+qxqo3WAelvaL28pqkvVqBcXG+4HTttK?=
- =?us-ascii?Q?nJ0RJlyTZBz3jcReHnr+QZ/jV4xX5WfR1BMmoWeqiu7DTWUWf7TXqvEDM1jl?=
- =?us-ascii?Q?jcTTmbT+LB9kjEP31aai3Yh6TOM2U2xqUCNFtkNVIT7tAWoyzVIqR+Yj9hps?=
- =?us-ascii?Q?1/Bt06UXNl4R6ugSITwBRPHHGxkogBpK91hExsmhvXDmsTVQsciTxQuo3QDB?=
- =?us-ascii?Q?GG+nlCZl1Kk9um/gGauQMn8+PEB2JOj/6ORMIedZvgtxumz+vOaDYcAzorUG?=
- =?us-ascii?Q?16BYCztBdyQoO07i8GPEegYmc7JGOlEWok1moxDUE0NvDZYVZvi1gvqPsDb/?=
- =?us-ascii?Q?1gy+43zMp8o1aYnHqzeTxFremGDGQdxig0mwnCZ+8UiOTulSafOTcWZt/EHj?=
- =?us-ascii?Q?/RIFLetj9K1uK7FhLV02TnJ5YV3kDcrhtxbeDJ914cwoYsGthQpVcUswwjiY?=
- =?us-ascii?Q?W1GGHtoxHGnWAk4NTuo0LHdXUIUcwSXooQo5HZ9o54BrhQBBT7KsvVtf3GDS?=
- =?us-ascii?Q?V/P+5GWU0y9QtzANEwuyDZB86aMpwDO9HPLb7P6UNvVeIib9qDijHWChBdkr?=
- =?us-ascii?Q?Fyf5+h6jZSBCeFUsymKu4m5+IrrBp6WlcIwQ9Q2gocO+Wdx0WtNMkIdvtlMx?=
- =?us-ascii?Q?JSSO0oECXj1MeR/TAYA1sFBoENnbCDtmDlrvqZ3myEblUe4HLqBb2uNt51tn?=
- =?us-ascii?Q?yiMuRQ3sPHVp46mL0sd4EvaCWmMoTXe1hNJF8j5JVL94tCtLzm7p38eMAFm5?=
- =?us-ascii?Q?eozG+juf6fA8q651dI/wq6KAKyOPB0T/YL0wfyKJZGpiK/quW0vMp16wnIdg?=
- =?us-ascii?Q?d9Im4xJogvNt5IZCn9a95t8F2zBukcJhVvlEgQpM72rQPxmrNjFAAREJZs00?=
- =?us-ascii?Q?MnyRCAVEu57FReKaWNaivrdHAZxV8VcgIeqHm8n7CMaPtX2x+mG9mVIQ76v+?=
- =?us-ascii?Q?/IIFOs0WgiuXrgQGB+GlcTiTyrkq/sk2q8L9m/2RkwY6Vy6D+lIqOjrdVFMv?=
- =?us-ascii?Q?CeXUGcp2fRVugLg/C9ZV9ofie/IkmtCkXUr69Vx5+a3b5io0iudthdrxgIAv?=
- =?us-ascii?Q?DAh+Yxsfsvr6puu/cICgNZwbGYeN/mfpV16QivTJs9V0MhYysFHqw1x1uIkC?=
- =?us-ascii?Q?dkkZRCnT4DliZO6DsWgTHdymZo12gi7R2hjUlap/8Yi5+lKwNIHmu6+FA77p?=
- =?us-ascii?Q?fqx9oRxh6kaUNte35H7VbF+7ehbG+ucWMgnts5B6B6pV+mMpVr9XuQlWGsX0?=
- =?us-ascii?Q?1gOokygl60bsEgdg5GFYpQMCZjam99I9aSmcWE32yy8o1ATcyhYRgZDSxqth?=
- =?us-ascii?Q?EfCMJxXQn1aAV7YJokWRUHHwjq24TFCvqJ5KyRvzIbWe52TdXYmY4UsMQR6F?=
- =?us-ascii?Q?xKSy8k4QYQiR+XTY0Gg2kQCxLx4fKtYJIrgtulcAE3sUIs+1NgfP5c0YdAM0?=
- =?us-ascii?Q?zQvLiXvPjUkof2upzqTxZNTCumZqwd+fSEmsEulp612xjSw8Y9HmJMsKwKcf?=
- =?us-ascii?Q?YWOqfn8t41YS2aG89B+/BJs620LVa0TJPALxvZsCpH+ZrfEJWRjvuskAySKq?=
- =?us-ascii?Q?BKoPmgLvVGBpOIMwpCK9SzB+kr2AE2lqf7GGVQ/DPzqLzvcgpXJE?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b14b94b2-24ed-4a5c-295c-08df5cc7f1ba
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:29:53.6633
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lMUF1SrDSnZs854ehXi6QwV6+jX2YgarnK+KSUVsa3ThrN8qZJKq+phz1Jrd04w3fOXo1lCctdliPcFqhR83ueWqWRps+LcFFkh9YSHzhEpEobvvyhfsJE/t3/eOqLlz
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10591
 
-On Thu, Dec 17, 2026 at 08:37:24PM -0800, Peter Chen wrote:
-> On 26-12-18 02:37:57, Thinh Nguyen wrote:
-> > > > 
-> > > > After restoring PRTCAPDIR to host mode, I observed that the port remained
-> > > > in the Disconnected (RxDetect) state instead of transitioning to Polling
-> > > > within 2 ms, even though HCRST and RUN_STOP had been set to 1.
-> > > 
-> > > It is strange that the xHCI register bits HCRST & RUN_STOP are 1 without
-> > > software intervention, especially it is from power loss. I dumped the
-> > > related registers at qcom platform for power loss situation:
-> > > 
-> > > [before fsleep] USBCMD=0x00000004 HCRST=0 RUN_STOP=0 USBSTS=0x00000011 HCH=1 CNR=0
-> > 
-> > The xhci_resume() sets them. The problem is that it does so while the
-> > port is still in RxDetect.
-> 
-> Yang, after you add 2ms delay, when you see the PLS changes to polling?
-> Just after 2ms delay before xhci_resume() or after set RUN_STOP=1 at xhci_resume()?
-> I had thought before xhci_resume is called, so was I wrong?
+Linus,
 
-The PLS transitions from RxDetect to Polling during fsleep(). Then xhci_resume() starts
-to run.
+Six audit patches for the Linux v7.5 merge window:
 
-> 
-> > > > If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
-> > > > will not exit the suspended state because it expects either a GoToU0 or
-> > > > a Warm Reset.
-> > > 
-> > > I suspect imx8/imx9's controller and phy's power are not really lost,
-> > > otherwise the link should be at disconnection state during system suspend.
-> > 
-> > The device stays powered by vbus and remains in U3 either way. If HCRST
-> > lands while the host port is still in RxDetect, no Warm Reset is issued,
-> > so the device stays stuck.
-> > 
-> 
-> If both of controller and phy are powered off, who powers rx/tx, how could link
-> is at U3?
+- Retain file paths for descriptor PATH records
 
-On i.MX8/9 SoCs, the PHY analog circuitry remains powered during system suspend,
-while the controller and PHY digital circuitry are powered down. An isolation
-module between the controller and PHY preserves certain signal states before they
-are powered down.
+The fchown() syscall and other audit_file() callers did not record the
+pathname even though file->f_path was available.  Fix this by taking a
+refrence to the pathname when it is passed into the audit code, dropping
+it once the pathname has been logged into the audit record.
 
-> 
-> > > > Yes, it will apply to all. The issue is timing-dependent and not always reproducible
-> > > > due to the relatively short ~2 ms window. It is easily reproducible on i.MX8MP, but
-> > > > on i.MX95, I can only reproduce it by deliberately adjusting the timing.
-> > > > 
-> > > > Based on my discussion with Synopsys support, it seems that the same behavior applies
-> > > > to other DWC3 controllers. However, I'm fine with limiting the change to i.MX SoCs if
-> > > > needed.
-> > > > 
-> > 
-> > I don't think the window is platform specific. After a reset, the
-> > controller only starts Rx detection once the phy clock is stable. That
-> > time depends on the phy, so other platforms may just not hit it.
-> > 
-> 
-> Do we need such delay at initialization?
+- Compact the audit_names and audit_context structures
 
-I think it's not required. 
+Reorder fields in the audit_names and audit_context structs, and change
+the file capabilities version from an integer to a s16 to reduce alignment
+padding.  This shrinks audit_context from 928 to 880 bytes on x86_64 with
+SELinux enabled, keeping it within the 1kb kmalloc class.  Even after
+adding struct path to audit_names (see above), the audit_context struct
+still fits into the 1kb class.
 
-> 
-> > > 
-> > > Like above, I still suspect it is i.mx USB specific power state requires
-> > > this timing, besides, if there is no device on the port, you may not need
-> > > this delay.
-> > 
-> > We can't know whether a device is attached until Rx detection has run.
-> > 
-> > I'm fine with keeping this generic. But we should move the delay to
-> > dwc3_resume_common() right after PRTCAPDIR is restored to host, since
-> > that's where the window starts. Also skip it if there's no usb3 port.
-> 
-> If the delay is for waiting PHY stable, we may need it after PHY is active,
-> after below code at dwc3_resume_common().
-> 
-> 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
-> 		for (i = 0; i < dwc->num_usb2_ports; i++) {
-> 			reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
-> 			if (dwc->dis_u2_susphy_quirk)
-> 				reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
-> 
-> 			if (dwc->dis_enblslpm_quirk)
-> 				reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
-> 
-> 			dwc3_writel(dwc, DWC3_GUSB2PHYCFG(i), reg);
-> 		}
-> 
-> 		for (i = 0; i < dwc->num_usb2_ports; i++)
-> 			phy_pm_runtime_get_sync(dwc->usb2_generic_phy[i]);
-> 		for (i = 0; i < dwc->num_usb3_ports; i++)
-> 			phy_pm_runtime_get_sync(dwc->usb3_generic_phy[i]);
-> 		break;
+- Add missing syscalls to the audit signal syscall class
 
-In power lost case, the dwc3_resume_common() won't go to above code.
-And dwc3_core_init_for_resume() has already completed necessary PHY setup before
-restore PRTCAPDIR to host.
+Include pidfd_send_signal(), rt_sigqueueinfo(), and rt_tgsigqueueinfo()
+in the syscall signal class so target process information is properly logged
+for audit rules matching on the signal syscall class.
 
-Thanks,
-Xu Yang
+- Use rcu_access_pointer() to for fsnotice NULL pointer checks
+
+Use rcu_access_pointer() to silence a KCSAN error when checking an inode's
+i_fsnotify_marks field in handle_one() and handle_path().
+
+- Annotate the lockless read of the audit control lock owner
+
+Use READ_ONCE() and WRITE_ONCE() to quite KCSAN warnings when accessing
+the audit control lock owner information.
+
+Paul
+
+--
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
+
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/pcmoore/audit.git
+    tags/audit-pr-20261217
+
+for you to fetch changes up to ab8541ae9f34ad9254bad4cc9b7d611efe550e60:
+
+  audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
+    (2026-12-08 22:08:48 -0500)
+
+----------------------------------------------------------------
+audit/stable-7.5 PR 20261217
+----------------------------------------------------------------
+
+Babanpreet Singh (1):
+      audit: annotate the lockless read of the audit control lock owner
+
+Christian Göttsche (3):
+      audit: compact name entries and context fields
+      audit: return the collected entry from __audit_inode()
+      audit: retain file paths for descriptor PATH records
+
+Jeffrey Bencteux (1):
+      audit: add missing syscalls to signal class
+
+Jiayi Zhang (1):
+      audit: use rcu_access_pointer() to test inode->i_fsnotify_marks
+
+ include/asm-generic/audit_signal.h |    3 ++
+ include/linux/audit.h              |    6 +++--
+ kernel/audit.c                     |    6 ++---
+ kernel/audit.h                     |   16 ++++++-------
+ kernel/auditsc.c                   |   34 +++++++++++++++++++++--------
+ 5 files changed, 43 insertions(+), 22 deletions(-)
+
+--
+paul-moore.com
