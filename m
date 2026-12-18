@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593331;
-	b=5f1srBk/OGtmuglHwkSyg/u2PNN2vfS7rV7Ada/bPJ0BYudXSlnGUaKaO0+36/eiLylh
-	 ewyrS7goP2u0GQKdNkje8e9whjdMJwTMWNAxnSFWqY1vATlANLL3aqEDeZ2AZZi8Hbub/
-	 eRxIGN4HIRXfnMsRqRebxY3jDIM5ro1Otd+G568MZTg31t5rTTzjDLLMyDPRfZMVMKzwA
-	 /IXZToON8IWt8ceoDXVV4NmDhDEteEWKZDD3DutopcwRT4dLVjmoLGfhr7kBUpb8UDQRa
-	 d9GSuxq3zPvCOgjuK4OdhBMw2rn02aKT3wABYpMolf1tTAIN3ZKhQLV4EdzpPGTruKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593331;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=EZjuXza/GbYUnZtLe7Nk0zrRSMmxWdRcaLSCiav5AME=;
-	b=aLmjvZN7/osyFh/LpTRNltOMOgzqwJfuurzmhcHLMffg7J2tzOrrNszBAIY0P6pj/+XK
-	 13B9H2re1Z8u0eXnxifyAV5dndcuZ1Y0sNiuhjCgHnxycaDMnGQubiHCV22TCPLd2B6HK
-	 A+GjjXPUG+14IodC+215MpXoiNLyIdzanUetkqv7+blPHbu5SrRv38KTslYSIX7C0zdw0
-	 TZY6D+hI224PhtFxO+isr9wlhr70sB4RAPtFk733snzMIE5GGaFzT8slR6PrH9Bigdx5M
-	 k2PqTAHdXQjpH/TjWiqWo4Dq5NYkcSb6dvWvcxMZUNOZ8zJtQbx5UQFG5YTxFmhaAtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52989606A32D;
-	Fri, 18 Dec 2026 11:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52989606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.193
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797593371;
+	b=imuEutl6R/ibBCUO57ECuklTWlP73sPeMxpAYWt1oti4kFfUoa0i8NWFzcWcpJbh1gPH
+	 DABsyAA4bHDCwOYMX0S0uRmE1Ohvix+qIobL2r5EQPKhRzQmy5uE6zomQuTSUxv20SXfE
+	 vLSQ9jlN21qG0Z1LG1V1vFn6rDwcNAGmeDKaYFunWoxBIZ2Ak1Ow+FEdMP24OCYL4bl7o
+	 tF4NkEkbqD47l2jfPHeenkiggq8ZVscAlYhuneeJzUrAdGp2z9Y+8M9NMgEVmwDpAhBzn
+	 O8G4nRKSD7ASf+dTDybnUI5cGpVEfR1DrxR8FbllxAA7HIHd4/UREy2ZmjyaOj8ahYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593371;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aGLeCYw+97n2JDCDmU7jN/H9zeyPJkl7eRucxCDkTR0=;
+	b=l2gDob92rxqfBGxXvyWY1fAMtEJJmaxy/npmTMCVFoE/XPSi2Wg6OXh27bl9Geq3AOnH
+	 WdmU8Aq1kLqfcW+6NEDfyy9AQUgmaj1IdGB9l68we5E7hQXQXaVS5eYcigtZFdLp7uylC
+	 S5G7P+ZLj6vSeE4mQTOkQ194aVpQXryw9tUlrXJjTcHZZ7fYi1tmwRDOskQAfru9RpInO
+	 XOuSbB6G/zkV4uw+gB8N7TZl+esg6aFRFoqGHpynbMK4OWagwxX1fcvuNun2MQrFRqInJ
+	 rH16pnzHlQWYuly6va+702sLe7UkZ0DkBRN8Iwi3EB9nSBYbHkRDRm3mHeDzUYm5bDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ixsJ5TvA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.193
+Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8972D606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:29:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8972D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1000143D;
-	Fri, 18 Dec 2026 03:28:40 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43A1C3F632;
-	Fri, 18 Dec 2026 03:28:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797593323; bh=RocN15QCzx66f9wPpZJJEXoR7/r1a3J2QWH96Lngclc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=N81mHxbQdQJ4bmnKYRZ0/9zX0PPaU8STw47FcYDcFNRUA5iyAPZyn2mNpMol6Z27y
-	 7YuLKYzGktLcCCrraiGP8GYzBxjgkytlWOlysK+puo26GAMn/wXaBGp97QxxBZoGUX
-	 oWLUVi/QZE6+gUvz8E8FI9NZANAXuC6CDkX0A0pM=
-Date: Fri, 18 Dec 2026 11:28:35 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Lucas Tanure <tanure@linux.com>,
-	arm-scmi@vger.kernel.org, linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and
- RK3568 since next-20261126
-Message-ID: <ayUY49nfszyvFZlX@pluto>
-References: <20261213173925.1577264-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ixsJ5TvA
+Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so590042b6e.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:29:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797593370; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h0BEtrFEPSFdkwqandMHP4tSEueQlnwzV2+O5SApSbYgTy4hD9+fp72TSTGaxd5Kdh
+         Fy334mz06+X/NnWmNWSL5gApwHG64QtuhUP66x3pza2jKuMqPQ2CNRY94/aOfXFmqiJD
+         3yhK96UF5OuxiMcyt6BJigh0uQ1P+ro9Hzdo0wnzB16ChjKXMbR3KO5Jygt/1mflh+87
+         lnMrwgcELgnLV73lf4dz66v1VtfhOeyxrAWivlMoOgDnu94HZsCbtQg8kyydgPPjDxQq
+         Sh9Wq6skTV5h6jrRRqblw7kc+QBgpg27JKgDHlv2LX1aGD+bOMz2GxTp+AOo0Y0Q8c3x
+         LOzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aGLeCYw+97n2JDCDmU7jN/H9zeyPJkl7eRucxCDkTR0=;
+        fh=9IHgzGudg1cguo4rkx44ITpVq1Mtg01v3GwaGGdW1oc=;
+        b=p6O9JeCpmXXeVHH2+aDk1LgVCItIVvbx6Nr2N1LFI/TViyAlSFfttD9ZHN+M5eUHsi
+         MNp/rsZDgnXBDGSsukzXD8xdLPSU0XBms+zHGZBB/qzn/KUV+6Ez5089P6jY9PqSV8sM
+         z5ffLTaUzmvn1BtL6udE8Brgo9CF1e6+JLSDUpgbDXXs4A0rM9My6Fs4ZH6f7f9kfSdX
+         OP2av0psIRB/N08zJsG3S4f1czjrS7ZTrhoy4pZj7khBAsuO3Zas6SdFUpeFoBWKpwXB
+         NnE4f//FKBltL5uAQuQuBOfkTixEbvumIbgszRfuG8p+VZG46+Hvhv9lB9ZFQbPNXiGd
+         efOA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797593370; x=1798198170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aGLeCYw+97n2JDCDmU7jN/H9zeyPJkl7eRucxCDkTR0=;
+        b=ixsJ5TvAHq5CkPloXTJmcSsn7QrgjBRTr/pLkExGAc6R6+aFaLSC31d2f+RfpPHEbP
+         ta9hb35AMBOoycD6LMpSAvfxt11CmxxbRiv8AztUxWF3UJd2eC3w/4dvG9fMR+zZotqf
+         RVkYdU8V6SleMxMYviIV6tzwY0K8xSyeVIKObnvANVn4V6kNwax3fdXZ1ifGtDIM0ih4
+         fngtk0XrlQzGt/OkzDDx7gW66jZmFHEzGO6wPKjwCbeuqcInUwrQNCMT03buaG44d9wk
+         LtM/Rb+qbeZKWnF7Jh7M42pTw5vw/IAM10gNoraagNxYKkAEG1DfO4Jh3WKlXp8TkTOW
+         gzkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797593370; x=1798198170;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aGLeCYw+97n2JDCDmU7jN/H9zeyPJkl7eRucxCDkTR0=;
+        b=ngkchtbtFM4vj6CZdZlkjyzUlBpaz3Rm3lwR6yHoY2a46dpyG8KA2J6OXTJpqRgKLp
+         GhlW+Fhv/vJchjLSqhlksvqA4oMDMs9Oe6mA95/l42vMDAvgOLTHgItBTFFvB6KSM/bx
+         X7Uza5c3U3DOHfv6tMpCT5sA9uvzK6xh3IC7rGFUVmsfDe5B5v0Libxu0ZNPwCGXwLOP
+         s32ElnCmkLo3HnhSiUD/Fiyq3X30VZmIr5ZsrvCGkFlsAOCycT0q2pBUtVHml+dH9ATU
+         KCNSIL0Y2mNjNh2gSjm1quxUQ8iAHHSvmXEaVXLXfEq5JmFPr5wT4JsGn6RabvGQc5lR
+         VppA==
+X-Forwarded-Encrypted: i=1; AL+hErHwFBX73US49v2mHkfYsGH7IvaN+H+BxoMqhfDQT/xKRQIbrEoNCPeIwvuxZKjC8tFjqxJbTxBmty6/Zyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE0zXuhpPLSDdygwSzHrMrahbDbEZTNkW2CBHm8B7Z4gUy9c9E
+	L+sjCgM52aISxfdx9mnox7NE6AGM5tnyc7x8k3u9jgPy9cbmz4gWiaX6e4xdKlTNGo2DhA/MF7R
+	7mvRUjuYJkrUXTe3/FFBUTHRUtQ7LxJk=
+X-Gm-Gg: AZFdTZcLXcpKk/CQCSextp9YJ8EpyU4I7Y+DY3dkkg5Q5OW6DFPuk9aSlj+a0CK/ODF
+	5xbnPns4P/b2NmAlBlpMS5zNn786t43Q3qesAVY4w7FhLA9kDwkK+LXUN407WYcGjzm+duDrJQP
+	pO5pwYSsT1aJy8WE1ZdqIlJIKGCsdCxw1k8bEGU4TL+q3psWNaMIX1QmB5R9fHsU3buIn3jSdWo
+	KnqWoLfFL8hNCBZZ+CzO1NViasIYijqMPxxNtLhjFxUdK3EoxQKgZwXqYGgYCoMVAVNKw4A7wvO
+	RKYq8Yv4Xyshax4qu9T/4dPlmLmWgGN/7CL9LSFNshH6ilUFuOr/MugAW3jch1GGPnpaDJGJnhK
+	FL6HiYyMCFOVqR4r4us9f8cm5BJj9KfHXNMr89X5www39zq5LOdkqxA50uuYiAZU7fPz1rfaqBT
+	lKSiHW9G6YmGZBrUik+VBx/rUCt/6aCrM2FO/BZ7nDzhq3YAPG8PjRhIOJfvUdUaz/XlQsd0PR
+X-Received: by 2002:a05:6808:1522:b0:572:d0fb:ae57 with SMTP id
+ 5614622812f47-583c00d8405mr1367402b6e.28.1797593370515; Fri, 18 Dec 2026
+ 03:29:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,88 +105,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213173925.1577264-1-sashal@kernel.org>
+References: <20261120085135.40368-1-dennylin0707@gmail.com>
+In-Reply-To: <20261120085135.40368-1-dennylin0707@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 18 Dec 2026 03:29:19 -0800
+X-Gm-Features: Aa3M54pGdWdys9CELva5w9c73IXGg1sfTRkGrcFWxWUcrW2N9a7uo8BZWNbzFQQ
+Message-ID: <CAGEkeHfD3Wh3ZacCKA0zWN2XD14MByV-KRQh0W343My7pLnvpw@mail.gmail.com>
+Subject: Re: [PATCH v2] sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace
+To: hannes@cmpxchg.org
+Cc: surenb@google.com, peterz@infradead.org, mingo@redhat.com, 
+	juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, cerasuolodomenico@gmail.com, mic@digikod.net, 
+	gnoack3000@gmail.com, didtldms2525@jnu.ac.kr, 
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 12:39:25PM -0500, Sasha Levin wrote:
-> Hi Cristian, Sudeep,
+On Fri, Nov 20, 2026 at 12:51 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
+> Unlike capable(), cap_raised() does not check against the initial user
+> namespace and does not go through the LSM capable hook. A task that
+> creates a user namespace has a full effective set inside it, so an
+> unprivileged user gets privileged triggers on /proc/pressure/* and on
+> delegated cgroup pressure files: windows that are not a multiple of 2s,
+> served by the SCHED_FIFO psimon kthread, which the N*2s rule was meant
+> to keep from unprivileged users. LSM policies that deny CAP_SYS_RESOURCE
+> are not consulted either.
 
-Hi Sasha,
+Johannes, Suren, gentle ping. This has Micka=C3=ABl's Reviewed-by, and it
+still applies to next-20261217.
 
-just spotted this mail of yours now somehow...
+Could this be picked up?
 
-> 
-> Since next-20261126 cpufreq does not register on two of the Rockchip
-> boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
-> 
->   cpufreq: cpufreq_policy_online: ->get() failed
->   [once per CPU]
->   cpufreq-dt cpufreq-dt: failed register driver: -19
-> 
-> On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
-> it was 594000000. next-20261125 and mainline are fine on both boards,
-> and so is rk3588-rock-5b, which runs BL31 v2.15.0.
-> 
-> This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
-> reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
-> has no clock_enable_latency:
-> 
->   #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
-> 
->   struct scmi_clock_attributes_p2a {
->   	int32_t status;
->   	uint32_t attributes;
->   	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
->   };
-> 
-> v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
-> scmi: Add centralized detection of truncated replies") a 20 byte reply
-> to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
-> clock, clk-scmi registers none of them and the consumers get a NULL clk.
-> 37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
-> missing latency") only matches "AMLOGIC", and the vendor here is:
-> 
->   arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
-
-Yes that was the fear a bunch of vendors using a buggy and unversioned
-FW (0x0) notr only AMLOGIC...
-
-> 
-> I don't have the boards, so I have not seen the "Truncated reply" line
-> itself, and I can't tell what the rk3568 firmware is built from. This is
-> from the KernelCI logs and the TF-A source.
-> 
-> Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
-> the first module probes.
-
-I may have some rockchip to try, I'll give it a try next days...
-
-> 
-> As this is the upstream scmi-msg code, other firmware built on TF-A
-> v2.13 or older should reply the same way, whatever vendor string it has.
-> 
-
-The problem in all of this is that the FW is NOT versioned in a way that
-is visible to the SCMI stack, so we can only apply Quirks by Vendor string...
-...or just use a catch all NULL vendor string for anybody, that would mean,
-though that the quirk itself is meaningless and we allow any current and
-future FW to just be out of spec...(unless we consider now 0x0 the buggy
-version for these vendors and believe future FW release will fix the bug and
-the versioning...based on experience I am not so much of a believer regarding
-FW matters :P)
-
-> next-20261211, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
-> mainline, rk3576-rock-4d:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
-> next-20261211, rk3568-rock3a:
-> https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
-> next-20261211, rk3588-rock-5b:
-> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
-> 
-> [1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> 
-
-Thanks for the report,
-Cristian
+Thanks,
+Hungyu
