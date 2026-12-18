@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797635269;
-	b=jYN0LQMM9VmtiI4cCzfVsmZY6KV9Fl/CG1Ww+/0ZU6LefB/3z1yzpgztxyIxz1ifvZ58
-	 QfvFIjS3gQIclP78Fa35x30/6p5Ml3kD16dyVVP35qJPsAhTXzC5OD+hbsrW//seSMJ2U
-	 l8pXJCU2aqZxp8kIs3mqjxJOrmc1biwOZjFACACx3UiIjPFBtpM9OCIwn0A449p8IZV4o
-	 Qo+fNL4XWoqMpmYCQgpk6WkkhEQhPGvH5as+GpQNlDxO6TEhxh51isRbWlYlP/qgbO2cm
-	 kEXkP8COWvS++9T9Uz5KrfSkpc1svvG1VSSnmPQfv/YeH7aduMmi1+GCJKmkGvBmSvg==
+	t=1797635271;
+	b=RxsMhlnTn1gqDPR4ytvImQxBSLoPX1LCjUEWbsXrVLE7InMxXBd+YOwQv2/0BrMVUGHX
+	 Im2m5zpkDIOYwXeljA3Ex/K1Vvjld65QrneVrDuqQz67y86Y2LveL1U3K5Hbn9Ttn42Iz
+	 k43Axz+qZnUMLwjo/eUp8BeQge6HwGZpAyldMJJDflnIwfMwX9w7LSlbhWFh2Ktq5ysjP
+	 2AX8kdkmzW7R8OqnRwZIamCoiWB8zg42txp1qZ18CwX/J9jG+hT5aMl98COEJMEP/phDY
+	 cJKZPwiKME88HP95eR1EA5mqKKac9FPcHeR3UTL2gNuaUM0qKBpnK6kKoXgpex1HR0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635271;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Ne301Im/Hb/QEXXYaXyQ8RF8+hqLmikPum7lUQVMDIE=;
-	b=QsWGQgtGP6TJQn7L39X3DTYEg87QRc/bMwAKoi4dQWJPIwug6Q/yTdGEvUVQfTLNv3Ci
-	 /WSaORggWmGx3MXvQLI0C8FiEwHbMnPUwuF7mxkFGKqZt0cMDlI82iALD6puyOwdbh6Sq
-	 +DIrIXE2I1dwfBCZLMN0M3OkEWa3Sv3iJaewxRdSoMbNFI8Fi643AQ+z3pdbrAJTuLk7k
-	 epQrZ12+bI9X6ocvEZiR57DXADczOtAHqDrGBgnkpGnioO6jYt3xkevUcxg8JO4BGBQg/
-	 zegK+rKmJYQts7Cp3VQv3VhxJ7+WJ+t+OGl2l//huqc69LeduQdTYRXt0wC23QaMdbQ==
+	bh=v1Z1nPRjjSKr00BhsmQO43PEuzTgxCmwwilDy2jE9Gw=;
+	b=ZfQJlnicHh6U3kYnpUV9ORMkXNnFmY4xNJbb/A/lwr5XfmwCUm7VX300bLi2SdwHhgDx
+	 +EWy3k+s5XzdNZhQGJkZjXbvREAh6IZbpVYp8Q+G8/nufG4MbpoATXKZCpAxoSypjOrrL
+	 RHbCxmWevr7KMFh8in+x1f3FADL/kdn1w+E7mbAuiWORutz7zuSIvQ84HmO3DJtNJzo0a
+	 rlUef1mMGTs1DqWyAj/dis7/l8+T2lLE33+yTfedwqRF5Omz33kK3LS1tyCmqMPRzo15g
+	 3vPYLcdVyS1HjvD3BlasUboj+drPKbyM+1Xq8VYKEW1ln0b+m97xOQbEjOQz1FAlj0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TthcdL1Q;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QlUi4fnt;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hmdorfHD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eb7+tvA0;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CDB260A5BCC
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CDB260A5BCC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A273606A693
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A273606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TthcdL1Q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QlUi4fnt
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hmdorfHD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eb7+tvA0
 Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQpSD2589301
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:48 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQpSE2589301
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ne301Im/Hb/QEXXYaXyQ8RF8+hqLmikPum7lUQVMDIE=; b=TthcdL1QPMLLaFEd
-	K9ixzosaHQT199Y8gvzm+RkfI8tR6ijqxSby6yA+m2irKkP/uUDC0GiFoWd2RbTu
-	eqErJhjd3d1Bv3SQaqsP82fQgdN0oIrFfGc1qCupTa+uUJDkHB/8evb2xhuVlxq1
-	0H6GAhZ3M2hpe5XynyZ7bOucS8BJ2Q1Fx6+mQyI8QToLAvugJCN0aq9UNVzpkhBM
-	mENr47HjZe2WGvmmwYspN7R+1t8C8/X/yq5/cSAaT3UZY9fD0URkOPyKaG9jzdql
-	sWfh7SCQKDLHq3Gboc9vXo0MxsZno6jpZNsVx/vHZWjNzf03kV6lkvKrvvaUzUIX
-	zKtQpQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3t90j-1
+	v1Z1nPRjjSKr00BhsmQO43PEuzTgxCmwwilDy2jE9Gw=; b=hmdorfHDuahlzm/X
+	2ZVng2U0MyflRriD4WDIMS5pnb2UGUjlfmkExMLeV/4hYPchixjg8nV7gVOazU4v
+	QQcYUxgieWPjy7ZE4DL2hbbmYBQvoO3Btjqaay8PnzUzP3kauuJFetVwA0i76UOY
+	nrJ/Syzkl5pD+N3iFt+F/NHWll+Jo4VlzDBBcKltPhgmsBbfBZke6Lfz/PWsugty
+	RCsHaGs2PT3fyuL8xhmH8QKLR6Ll/98qMcI9ZiFAiLDnLQUKIuanRk/vEX4HWaFp
+	YL3TE/P98TZL3kpJfD+dr4K4+yZO+Jk/6HVamzpckBzgLSReHTnad1nlY6wQalB6
+	jPF9XQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn4v3t90u-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:48 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55eac9b7e31so38936921cf.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:07:47 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:07:50 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5363b06bcb2so44370601cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:07:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797635266; x=1798240066; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797635269; x=1798240069; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ne301Im/Hb/QEXXYaXyQ8RF8+hqLmikPum7lUQVMDIE=;
-        b=QlUi4fntNKRF8otFmGtIqxCrBixBAYYUKJyMgyyWCtXKyvir/XUcwJxIG/R851mI+J
-         jFOBned30fnGe1Sde+fskM/EOZVwWyTcs2myfxvDsipeZQO+90qmvdq88BhxrCHqpmvZ
-         U12bZmqA7eA6lZulKJlY4TqjhNNtJMals2ew8h8Okedn7mG3YByWWPlm2xCPrlVZE7Yx
-         Xl5r3xhKHC4L8ym94TnJ6Gl80Sw7mKdFG2UMXo9y3ymV186tVDGdQZ9hk/VUoxtmRPki
-         ONXtpIESbMOoEJ3bQ4Bgo/+Twy4Hn2xUDFZeKYibwmjyO+5FgOZfVDv6y33n3UnE/wwh
-         U5yQ==
+        bh=v1Z1nPRjjSKr00BhsmQO43PEuzTgxCmwwilDy2jE9Gw=;
+        b=eb7+tvA0E5dVnHtSzp2J5hv+FirfwA71e5ZCUjnm+L0Hwbtun/TJmrfTFm08of52qO
+         R6vtB1vBhgXu0cVmDD0lL6oWU+jL3qr9adN6W2yroDTf7PWXDmd1FUT3VaZczjZVGz/r
+         huSI7OcoqTtWsjqPuTSHpEQFpDsw6SPF9r/OClr4NyrthEtyg9zPg0XocYXCQNIZ/l7S
+         4ddDezY8hMDRH7jGT4tFpfc5Q/yGs6RtZ5JMqM7jKkwC8zqdvkBvv3P+V+WROpxrOXgD
+         zqrHqy4GXKuTKQNCrg02rsYaBZHkjtxC2QTb59wInAtmTeI8j/uxuMPldqZd+RxnXrUa
+         NFlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797635266; x=1798240066;
+        d=1e100.net; s=20260707; t=1797635269; x=1798240069;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ne301Im/Hb/QEXXYaXyQ8RF8+hqLmikPum7lUQVMDIE=;
-        b=G5GVHv3SQJf6Rm473RLFjegehhZKq91NL7BKMleGkd76TxIE5Il1DUe2rYHb/a8YR/
-         wnBjEIB8cL6agkKXnDl+RlSWte62V8MBHfAuRF87uKk9ktm+ZjCCKFqUrmt92mr0Icyk
-         pPRfBu56cfHMkx+ryMuL+CeYWX6J6bweme2wS5EKbj0aIh2LMEhvSnf/iHyOTFN5lxPM
-         vnQRtXu41AMAM132F85xH9kC7zT7cP81nVtRc+PtW7SkimUrSJe6MgLgt4vL6eG0ShFf
-         tSBprkUJZbUrT+vLRJg7O1xJv0E/e2+sTtfbJ18YFGlRjK+GfuD+PndHT1//howQzxMQ
-         voOg==
-X-Forwarded-Encrypted: i=1; AL+hErF1qfjqQgWPVxJLuJQSk7HNnUUfYCo/mcykP8ICeD8b8igb2nmdcyrFNIFoiO4Fwd3MfPACIHCXcf+Wc3w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF55WwB+ltFZWI4Szhsqs9mMgeqBwUw1JojUUIaKzGtjYp46cYz
-	gt5eMmJlLyDwLmLPLD/JNX2VtAI6Csx8yNvEIp4cwnn8YUr74MAPOK6ZtIixw5j6g/PK8uFaxuf
-	qD9twsr6jOjUaXzkCki0Rfeiwamznisb05cFyoxeiT5GeOqZQiKUiHfSsqLi8zWaozSc=
-X-Gm-Gg: AZFdTZe5xh3nYQJCIM/OZy3Bqgyu7Z6EEQP4z8I66bkEo9bxEk/iTb+nauI7Q5gWiRe
-	eB3bc8HTvaOaualDVJwh1wfYP2+Od5G6A7AOgemqJSphX4PwIQ7NTndTyvKR23Dmcn2sucRCb2U
-	kl0h7z/LwqNY5cQBwkoDEaxh8H1xir094kLtREPd99e9vPqiyipSW2dC7B750Du923x0JpML7rp
-	/kve2NMH/Vm/DLrHMcOs2q529akXFyWF37k6puMTgZSd8Zp+5MsbB5NRnihirv/FweTyqY9uDLP
-	Vgi8APfqX2h4ELzRI9Z4tp6l6uPFzCgta75sqbNhSwn3+CEWyOt64+3E2kp9SCL26TZPnJh9ES7
-	P4MjEdn1aEb68aiqWf97m9MaCoFm462q7B/UAAkbR96SeMdDiJGarnvYLXYLzVleRDQmfjErW2U
-	kjxHS8NLNAtvK9t6U6PkM5Sai2OrMWMm86d9IkpH3TqGL4ESJ0UqFL9NrJykORQVLuCRZc4O1k
-X-Received: by 2002:a05:622a:50e:b0:560:3d47:68bc with SMTP id d75a77b69052e-5606a51c6c0mr1019011cf.42.1797635265939;
-        Fri, 18 Dec 2026 15:07:45 -0800 (PST)
-X-Received: by 2002:a05:622a:50e:b0:560:3d47:68bc with SMTP id d75a77b69052e-5606a51c6c0mr1018231cf.42.1797635265457;
-        Fri, 18 Dec 2026 15:07:45 -0800 (PST)
+        bh=v1Z1nPRjjSKr00BhsmQO43PEuzTgxCmwwilDy2jE9Gw=;
+        b=wJ7Z7+ea2BxVaxjSRApEiI0myB0uo1BUZHdAtQm2uROpSGBi54sHbCku2iJ/3N2tvk
+         0HDReDTLQfYsI/+madzxlgjHhYFCVhYXAvIP9BCPWzguNCVozU1KBQXNlQmoDxMCvMTz
+         FC23hoQ7zB5hZtXVNLgJqdL3V9yq7mlVpJbe93dG7hxfw5HeLjHU0PqS4APqFmR/cNf7
+         3mnOQKzBY+vYBCiW8ozfdSMDzeXD3bBzhV2LvSMd5jQgYGNWpAQYKTIvGaLGNeRlFLcQ
+         E/lmD1nV9Kfpjc8gs/j9vdWpsVgiaiCpExaUOXCYBuEJZZF1Alk4nnQQl6/uis4f3s7I
+         Y/dA==
+X-Forwarded-Encrypted: i=1; AL+hErHxw+vLomuUbM+srlAcBDigUv03vyTNpMpiuo5++u27jDcGWiJPAh45xsxW+9UQlvPYQdQj7vg47miFBW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaSUGwFIzD3bt7tS5R+mU4rg1N9vMBTPWUarK60TIDFRt8zMqi
+	RkuhPgFA4hs1Srr24t0BGLwFVd3mvY7ccanzyUdhmLozPZ5afAM05xSitycIRlPMuNndqjKx5jM
+	XLec+Abdbec+2NZHJeVshpM2kqN4FtCkd1kNNaKvPrk2Gn/5nL4B7hlQowBhf0fKeKUBvXTi0u2
+	E=
+X-Gm-Gg: AZFdTZforYjtp9iz+RKVD7pT0+XFwA/AF1tHuYrz/wOtCRgQ/OSqLObB0ID78LVgPbW
+	5Yv/FldlguvzAoDMmc9d4SWU4YVY5xKJrUd3mUqd9w3hm7QfC02tzPX1+pVfUp1WC6VRe7xqdwm
+	aXGhi03uSFm+5MmaCyiaXxhK+a0ski0WSyRhpJ/9zF0wwMeCZuiOi5eFGsAtRE/mq4LqC3Meld/
+	ruooho8w7IdkxOgnzGF0DiPBE/6K8X8XmOWVak+KHOWagwtz4czxJDneHVpo2qwt2vNYTqOmj3V
+	dexKIaz1VI2HQAF49wZfwAb+w/fi5b/TUJw1sEiXkHFNRL+8pTIx+cdgfkOLj+3ClBKN36CSL7n
+	Kn9vBOcgpB1IJWJkBDw55WSKdHbZmd+UI+UbLcpi0jhx2Vl+4nZZC0ZTJ1Sq0a/acWQd4vaBnZa
+	isla/xtfxRdemYC+mKwuVK+g0WKam+vpLtf3oOsJgeli2DoIY8fKpOBezY9rf6VoxdbenVBKCa
+X-Received: by 2002:ac8:46d2:0:b0:560:3093:d7b with SMTP id d75a77b69052e-5606a51ad33mr745191cf.42.1797635269205;
+        Fri, 18 Dec 2026 15:07:49 -0800 (PST)
+X-Received: by 2002:ac8:46d2:0:b0:560:3093:d7b with SMTP id d75a77b69052e-5606a51ad33mr744261cf.42.1797635268496;
+        Fri, 18 Dec 2026 15:07:48 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.43
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b867fsm15498e87.21.2026.12.18.15.07.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:07:44 -0800 (PST)
+        Fri, 18 Dec 2026 15:07:45 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 01:05:24 +0200
-Subject: [PATCH v16 40/70] pmdomain: qcom: cpr3-gfx: interpolate the
- MSM8996 open-loop voltages
+Date: Sat, 19 Dec 2026 01:05:25 +0200
+Subject: [PATCH v16 41/70] pmdomain: qcom: add the SDM630 GFX CPR4 driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-40-1c47a84870e3@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-41-1c47a84870e3@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-1c47a84870e3@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
@@ -157,36 +157,36 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         mfd@lists.linux.dev, linux-clk@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2308;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6794;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ZHpuTdWUEWSvOTssEkaLAtYdDobOrYVB/S56gkGcxQk=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJbw0L7ZhR1odl7oBXzgL9/qt+fvS1eEyzycz4
- jdfX34pOQeJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW8NAAKCRCLPIo+Aiko
- 1aXSB/0a69KMG+Ct9vOzh5dnlv+ZED/4zQhfCdHlv1CGUq6iReZki2iWjuSSbdWakOqHzyRdiZ6
- Qoee2ji7QqyjT78fD/v9IQDIz3CkJ+1Fg1Hyt4rzesYmewu2gduq/aLqiJlwFiWwLmVIU1uezWc
- k2YpM1Dh6F2frELp9Tz/3XvxbRB0j2nvXhtzPSlfOhRG9PrNEh8sq+3HcV6zuu98OKEEC+HxuSi
- BMSWfGTMlQ60h/qUE87ukBJPGrCd/VbjhNPAX7ZFvK7+oQKs9VjxJO1XmpcauKx1RAmqS+8v/qX
- l4PFIQmz4TQ71M9tZ5noba64ivDR33fEMX7QdGRLmfsrnnMv
+ bh=QisbfguSU9okE8ptZpCvRjV4D0szoIqQRWMZNcADVto=;
+ b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7bqHpOHp96td9qeuGPzy71/ngTJ/E5wvXhv6yY5ndXn+
+ yQ3rxfP62Q0ZmFg5GKQFVNk8SlomRqzKTnsw46p9TCDWJlApjBwcQrARBrOsP8zfpDpblJ8/bXO
+ oaj+izs/SnXF+cYlql2ewDF7xptco9Nv9itObqn9G7vCw9G5669Kq9otlVhll8mRuae6V9g5/42
+ pqa4PYwjhl7Q10zUQ+Jz/ZnkeT2X/8l07xaUKD3g2dqwq+Wg3b6N1SnOw3vX3gQW3OeZ+NHxaZf
+ 84iPVP2MWJjhrLS4QOTDJu8nrb8uNoG0NMnWxPTcN5Htf4rS8Sk5Y3v1aUrjTr6zJZmriGU7NyS
+ WZ+h9WJFK4JvcGeSp69bWZeNhNWhKdVb3UJPTW3PUbs0CXT5/Iey15/VLKxsqhk8nw/e4/vN82V
+ os01/O9X/9h1/+/ZqaX/xVfMtDd2n1izycB61s4znKovAQ==
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-ORIG-GUID: bPUUdY53whS39qC-bzYi03Glwn7N35It
-X-Proofpoint-GUID: bPUUdY53whS39qC-bzYi03Glwn7N35It
-X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b25bcc4 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: NhnsPMZByje9l7wht_2kjXapZ9RHz8kh
+X-Proofpoint-GUID: NhnsPMZByje9l7wht_2kjXapZ9RHz8kh
+X-Authority-Analysis: v=2.4 cv=dZYVTnXe c=1 sm=1 tr=0 ts=6b25bcc6 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=OPWHjpX3Lb4__j16PEoA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfXyVbE+RaHtcl0
- zNC0ymiVsJzO3jOOOyVfMGWR3x/eHyYG1umJpxscNpB/LxDE7Us/f6ccRMbaPy0a1xojCfrLH1L
- dDdNIuBm/eCN3PBSBmxLE/6jtjeZZ22HAgWTcFtXl1u2ETEjiuderKyFTUsqnIYSyUidaYcG19u
- BfRojUhw6N7zhgWY+SgeGm1plD6eCI1lxiEWY3C4ARlLvz+iKrlaD4n6F/cTYT2PCPprHtvDgAO
- jZxcJjnVefcpLgjHUvif/trLiHWiwC1PqyRNfwMmUIlChE3sPOPYkdmNoRjC2YF8BoUX2JjGlyk
- LpzW5fXwPhygG2Vp2A4FOxgWn3QphFQzR+HBwUEpXA376FrLPKLZEBR0oScCLHkQumJt3r79Tb/
- JIRelxLUJq1dhil4528bu3XVckOlBFURKcAaItjg0ZmZORJvBmt8GI6XW0loiEp5yqogZmnJlpf
- j7OgPCML03X4RmRBYaQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX4tXF76TzVYRf
- 1qusEz2QXTZDQaUkw2KE1q68HqGaXjWobpOIrniVquWue2b7OnOSf+bFnGCcqOmW83KP175bwIp
- kTelinbpB2f+RNZpwGjVdKxSgWOc1cc=
+ a=Mujjh0LLWPmugvqZsaEA:9 a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX/cCYZJxNtSnX
+ QmxXEOQSpzOzl5/w45yNOjWdI/i4wqyDgH028MWmjmfcqYZci9bVVFjT8NFlNclWeyKB3DgkxGR
+ hP5XDa7Brc/TFOYyZE1ED2zjSnMWx7T+Db/alDG9Lc9rH4M+ywpvvoMAqKoulKW99lAkLkCE9Km
+ ZrGIP3f9hGDuTpaIldkYvjvOSHdnNmMYPFIns4vW42iV2l7BAEY7iCzrL7skYlg91vR1utABWTn
+ UZOaP4VwbEcf2WVNbss1GPAKH2o58AniK7vtpykUZvBX1r+xQRyDh/D2r4j6eqjdtloGFhUPnCj
+ So73f8brxxfM2WONMm8eRn5NvyO9PBnu7mOcXRr26kIym/yERu1ssMVUZZRB8oGOKEhYdIUnW1X
+ e4+req4ppldRJwhmWzG8MvELhqgL4i3bme8VZAKlTFoeJSXC6JgKQF7GnMVr5u5iO0HFuoD46d7
+ MKVU9Iu89hfmMM3NgUw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA5MiBTYWx0ZWRfX0ie7b5lfEfdk
+ 4XZubaZGseqZAe84B8wtC6QZcFxy1FvhrI/j1oAZVjCYIx+hEUiFKYaBLGrVAOsPCLgfvUP81iA
+ sIo1rJngF+Y3f0+QnHexXvWXQN/YuAQ=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
@@ -196,63 +196,209 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180092
 
-MSM8996 and MSM8996Pro run every corner at the open-loop voltage of the
-highest corner of its fuse corner, with the fuse corner limit as the
-ceiling. The corners below the top of a fuse corner run too high: at
-214 MHz the voltage may reach 745 mV, where the vendor kernel never
-goes above 670 mV.
+On SDM630 and SDM660 the GPU has no separate rail. It runs from
+VDD_CX, and at the lowest GPU levels its memories need the low-voltage
+accelerator setting. The vendor kernel switches this setting from the
+GFX CPR driver around each voltage change. With the GPU voting CX
+directly, nothing switches it.
 
-The vendor kernel interpolates the open-loop voltages between the fuse
-corners on both, and caps each corner with its own ceiling, the same as
-on MSM8998. Do the same, with the vendor ceilings.
+Add a driver for the GFX CPR4 controller: a power domain whose parent
+is CX. Its performance levels require CX levels through the OPP table,
+and on the way it switches the selector bit in the TCSR. genpd raises
+the parent before calling the child when the level goes up, and lowers
+it after the child when the level goes down, which is the order the
+setting needs. A dropped vote leaves the setting alone, since nothing
+runs from the rail then. The controller itself is not touched, because
+the vendor kernel runs it open loop while the GPU runs from the head
+switch.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/pmdomain/qcom/cpr3-gfx.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/pmdomain/qcom/Kconfig    |  16 +++++
+ drivers/pmdomain/qcom/Makefile   |   1 +
+ drivers/pmdomain/qcom/cpr4-gfx.c | 136 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 153 insertions(+)
 
-diff --git a/drivers/pmdomain/qcom/cpr3-gfx.c b/drivers/pmdomain/qcom/cpr3-gfx.c
-index d0322ac87121..e45c3fed4984 100644
---- a/drivers/pmdomain/qcom/cpr3-gfx.c
-+++ b/drivers/pmdomain/qcom/cpr3-gfx.c
-@@ -928,6 +928,17 @@ static const int msm8996_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
- 	{ -70000,      0,      0,      0 },
- };
+diff --git a/drivers/pmdomain/qcom/Kconfig b/drivers/pmdomain/qcom/Kconfig
+index a2b6d8ba24d5..da1669f05725 100644
+--- a/drivers/pmdomain/qcom/Kconfig
++++ b/drivers/pmdomain/qcom/Kconfig
+@@ -39,6 +39,22 @@ config QCOM_CPR3_GFX
+ 	  in step with it, and lowers it further in closed loop when the
+ 	  controller clocks and interrupt are described.
  
-+/* One row per fusing revision group */
-+static const int msm8996_gfx_ceiling[] = {
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000,
++config QCOM_CPR4_GFX
++	tristate "Qualcomm Core Power Reduction v4 (GFX) driver"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on HAS_IOMEM
++	default SDM_GPUCC_660
++	select MFD_SYSCON
++	select PM_GENERIC_DOMAINS
++	select PM_GENERIC_DOMAINS_OF
++	select PM_OPP
++	help
++	  Say Y here to enable support for the CPR4 driver for the GPU power
++	  rail on SDM630/SDM660-family SoCs. There the GPU runs from VDD_CX
++	  and the GFX memories need a different accelerator setting at low
++	  and high voltage levels; the driver votes the level on VDD_CX and
++	  switches the setting around the voltage change.
++
+ config QCOM_CPRH
+ 	tristate "Qualcomm Core Power Reduction Hardened (CPRh) support"
+ 	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM
+diff --git a/drivers/pmdomain/qcom/Makefile b/drivers/pmdomain/qcom/Makefile
+index 91a5576b1fde..7b0f5d38da09 100644
+--- a/drivers/pmdomain/qcom/Makefile
++++ b/drivers/pmdomain/qcom/Makefile
+@@ -3,5 +3,6 @@ obj-$(CONFIG_QCOM_CPR_COMMON)	+= cpr-common.o
+ obj-$(CONFIG_QCOM_CPR)		+= cpr.o
+ obj-$(CONFIG_QCOM_CPR3_GFX)	+= cpr3-gfx.o
+ obj-$(CONFIG_QCOM_CPRH)		+= cprh.o
++obj-$(CONFIG_QCOM_CPR4_GFX)	+= cpr4-gfx.o
+ obj-$(CONFIG_QCOM_RPMPD)	+= rpmpd.o
+ obj-$(CONFIG_QCOM_RPMHPD)	+= rpmhpd.o
+diff --git a/drivers/pmdomain/qcom/cpr4-gfx.c b/drivers/pmdomain/qcom/cpr4-gfx.c
+new file mode 100644
+index 000000000000..b88c6538c683
+--- /dev/null
++++ b/drivers/pmdomain/qcom/cpr4-gfx.c
+@@ -0,0 +1,136 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/mfd/syscon.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_domain.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++
++#define GFX_MEM_ACC_SEL_LOW_VOLTAGE	BIT(0)
++
++/**
++ * struct gfx_mem_acc_desc - SoC specific memory accelerator settings
++ * @reg:         offset of the selector in the TCSR
++ * @low_voltage: per performance state, starting from 1: whether the GFX
++ *               memories need the low voltage setting
++ * @num_levels:  number of entries in @low_voltage
++ */
++struct gfx_mem_acc_desc {
++	unsigned int reg;
++	const bool *low_voltage;
++	unsigned int num_levels;
 +};
 +
-+static const int msm8996pro_gfx_ceiling[] = {
-+	670000, 670000, 745000, 825000, 905000, 960000, 1015000, 1065000,
++struct gfx_mem_acc {
++	struct generic_pm_domain pd;
++	struct regmap *tcsr;
++	const struct gfx_mem_acc_desc *desc;
 +};
 +
- static const int msm8996pro_gfx_oloop_adjust[][CPR_GFX_NUM_FUSE_CORNERS] = {
- 	{ -85000, -15000, -15000, -40000 },
- };
-@@ -1098,6 +1109,9 @@ static const struct cpr_desc msm8996_gfx_cpr_desc = {
- 	.vreg_step_fixed = 5000,
- 	.oloop_adjust = msm8996_gfx_oloop_adjust,
- 	.rev_group = { 0, 1, 1, 2, 2, 2, 2, 2 },
-+	.num_corners = ARRAY_SIZE(msm8996_gfx_level_fuse_corner),
-+	.ceiling = msm8996_gfx_ceiling,
-+	.interpolate = true,
- 	.cl = &msm8996_gfx_cl_desc,
- 	.aging = {
- 		.sensor = {
-@@ -1202,6 +1216,9 @@ static const struct cpr_desc msm8996pro_gfx_cpr_desc = {
- 	.cpr_max_voltage = 1065000,
- 	.vreg_step_fixed = 5000,
- 	.oloop_adjust = msm8996pro_gfx_oloop_adjust,
-+	.num_corners = ARRAY_SIZE(msm8996pro_gfx_level_fuse_corner),
-+	.ceiling = msm8996pro_gfx_ceiling,
-+	.interpolate = true,
- 	.cl = &msm8996pro_gfx_cl_desc,
- 	.aging = {
- 		.sensor = {
++static int gfx_mem_acc_set_performance_state(struct generic_pm_domain *pd,
++					     unsigned int state)
++{
++	struct gfx_mem_acc *acc = container_of(pd, struct gfx_mem_acc, pd);
++
++	/* Nothing runs from the rail without a vote, keep the last setting */
++	if (!state)
++		return 0;
++
++	if (state > acc->desc->num_levels)
++		return -EINVAL;
++
++	return regmap_assign_bits(acc->tcsr, acc->desc->reg,
++				  GFX_MEM_ACC_SEL_LOW_VOLTAGE,
++				  acc->desc->low_voltage[state - 1]);
++}
++
++static int gfx_mem_acc_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct gfx_mem_acc *acc;
++	int ret;
++
++	/* The rail is the parent domain, the levels are voted on it */
++	if (!dev->pm_domain)
++		return dev_err_probe(dev, -ENODEV, "no parent power domain\n");
++
++	acc = devm_kzalloc(dev, sizeof(*acc), GFP_KERNEL);
++	if (!acc)
++		return -ENOMEM;
++
++	acc->desc = of_device_get_match_data(dev);
++	if (!acc->desc)
++		return -EINVAL;
++
++	acc->tcsr = syscon_regmap_lookup_by_phandle(dev->of_node, "acc-syscon");
++	if (IS_ERR(acc->tcsr))
++		return dev_err_probe(dev, PTR_ERR(acc->tcsr),
++				     "failed to get the TCSR regmap\n");
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	acc->pd.name = dev_name(dev);
++	acc->pd.set_performance_state = gfx_mem_acc_set_performance_state;
++
++	ret = pm_genpd_init(&acc->pd, NULL, true);
++	if (ret)
++		return ret;
++
++	ret = pm_genpd_add_subdomain(pd_to_genpd(dev->pm_domain), &acc->pd);
++	if (ret)
++		goto err_remove_genpd;
++
++	ret = of_genpd_add_provider_simple(dev->of_node, &acc->pd);
++	if (ret)
++		goto err_remove_subdomain;
++
++	return 0;
++
++err_remove_subdomain:
++	pm_genpd_remove_subdomain(pd_to_genpd(dev->pm_domain), &acc->pd);
++err_remove_genpd:
++	pm_genpd_remove(&acc->pd);
++
++	return ret;
++}
++
++static const bool sdm630_gfx_mem_acc_low_voltage[] = {
++	true, true, true, false, false, false, false,
++};
++
++static const struct gfx_mem_acc_desc sdm630_gfx_mem_acc = {
++	.reg = 0xf004,
++	.low_voltage = sdm630_gfx_mem_acc_low_voltage,
++	.num_levels = ARRAY_SIZE(sdm630_gfx_mem_acc_low_voltage),
++};
++
++static const struct of_device_id gfx_mem_acc_match[] = {
++	{ .compatible = "qcom,sdm630-cpr4-gfx", .data = &sdm630_gfx_mem_acc },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, gfx_mem_acc_match);
++
++static struct platform_driver gfx_mem_acc_driver = {
++	.probe = gfx_mem_acc_probe,
++	.driver = {
++		.name = "qcom-cpr4-gfx",
++		.of_match_table = gfx_mem_acc_match,
++		.suppress_bind_attrs = true,
++	},
++};
++
++static int __init gfx_mem_acc_init(void)
++{
++	return platform_driver_register(&gfx_mem_acc_driver);
++}
++module_init(gfx_mem_acc_init);
++
++MODULE_DESCRIPTION("SDM630/SDM660 GFX Core Power Reduction (CPR4) driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.47.3
