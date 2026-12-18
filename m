@@ -1,89 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797575123;
-	b=f9KhLJXQGGB+ptQZQ5LwkMw8Ktgs2ay0wNvdeGQxjmByP07hqVo+6OxZhSzK0n1nTX/x
-	 kX3AYVouSz+v+ouQLOus5xXGSy+s4WRv4QLIC/cP0i0oDfdIt4V9zdglDzX66BkmAg0AN
-	 YTW6FUoMcODvBGbRuQSxcSMLXLWYPXpbAV7gOkt93nZreennHzQO9aOQlGs+o4G+O0SY9
-	 r2ZABW6NK27HuSSmPSV2XBzQJfnkkoXvgK0KGuIUYmwF2++tFZaiLjSRWEMQfKcJE+oNp
-	 YZF5fAr1AycZ0Jp+ZPQyHMW7hr8ScnN3ct1f8oKvL2vLottlb79Tz8XrXAr1HQTY56w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575123;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
-	b=dI7Ens7B+3Xrx++PqNqCMvv0qNbtCgfIpvG1XJs0YFLMMITvbrSp8R1W6DEX//vBRhyU
-	 qGl1T4Jrr7eBikAc8eQaventTDTCmEGskH6XPjtJL1hxxZbhKpzg/XlKh1kj/4MUMWcnQ
-	 R8+/m/z6PkSHDMqJVLDM4Egv6F08+u7IqKE2mbAUTTfw0yBmBm939ZeTA5sDjA1KdrkIU
-	 xYVnwxRuSyA3jjZ4ygoWT71vVjxpmr7aAnwnoUCdfHr9O/jroRQx11VR2e9AUtoW9pkBD
-	 uSGp88UD5Ol4apo6lyGy5BC5IlfSIjHcZpfN6WKTnhN+8NKmLvOmR671jFxo7g3J8Bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKi3Ouj5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD3D606A337;
-	Fri, 18 Dec 2026 06:25:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKi3Ouj5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797575123;
-	b=dga8mc1ZuoXml8+UoDn34SZRiAusQFdo8VvDpNX314qp7iLRPQN1HXMcshu8VDIVglWu
-	 pk0hoSjcqNs0aipXJA6Ax2akH5VyzxMRSLekvRs7tfR00EQWsrcJhO8Rrj+iGwR74hjJX
-	 DCTRIur+6lY2AARiPCnpYNkv4iWZB+YjoAdUQ8OBANIvGMZJfs5FB1dN/ftD6YqKLXwpa
-	 RIR+f2ExgS6xD5eNwyD1aTTxYniPhiHFw+/SaBq3XOZ0LHiBcwv7JW1AYhR1o7COeDTv+
-	 OWoR/ScJLuXKNQUUxjux5CpBYHCWV7WMmtfvdHTLKRqzm6bvQ1LzQ5LefCw1cBgUGNA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797575123;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
-	b=V2hvOGAkdnj7Hvs3Z2jCvjJa85RWahjgqt2ZyLdNsylCSglRUUNqwNbfu4bL29bzEmyu
-	 YSCQQX2FOzrxzTs04AGGzjFeyNb6CrvqAFUd15WpSobevchM6oOORRu3P9rPoCV7Dtd5d
-	 /KH/qXPOZZQhZWuLrPB5dA42eGGGLYaHYooTmtGfSqi32cDEldE1bwoStk8rzOSRKW7IX
-	 uW2WKzbDQXie34ZTR2+RHUBrdYFvReHCSQjzVdijHzOLi7/S98rp0MXD0mpf9hs1L7oJQ
-	 mEnOdXR4SOMAATdDkkGh6ztWm/6kmBGZMob899zuyWMG0C3MVugJ9rGpcFWKM9LaSjw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797575161;
+	b=dD5I+F74tLFiCuSrhKHlclxaZft3IUk6UWfHFbWGm/EBs5isvM/nJpnnqToSYFQABkJz
+	 Y/boBV7ODdcJf27UDrWKUiMpmZwsHgzgCuzqI3oGPaSfKXaGv1c68HD8/fL4GpkAXbGO1
+	 SGT310Iy5CRmF4EqIjpH6K1nIQhKbpvsULeLA7HNq6hmv2UscZrkUrnqUT6tFbM9Mv4Yr
+	 6bZgFabSsyNsoE+B/cMQWUf+EXod0lpguFSpRr4lRxT2D9O4RlBU61YEt43fRlWNAfOgn
+	 RwUkEaMS7tHts9ZoaBD0SMAs0d2q23Ge9a5jeIJEklLl4yqOZVbuw+NTrw2JMEH0rTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w23kxnyml25IkaO99cF3ZMYg4z4uN0RKNWGyNi9vpVA=;
+	b=JKIxnNNmUmZ2txUpjO+M2Eow4/Pfez/YfRIH/g16djWqVAXVKKqsG+7VdS1GMuKHty/z
+	 YrEY1/Z2THrGfwK0VSs3opzCpRqYtLxi3A/ZSes3L6hhRfrD5tWfBuUAMdzxF+aI1w1Qv
+	 7i8XN76Wwfzmh+nG3Bx9B6T7T9i+bIWVLSecOqvCD0mbZbcYGdSPIhfrbUHcj5FOwuKx5
+	 45wJ9qukAyn0q+dKPaRCsnTlIx7Ei+O8C0cqbXwG9VOfPghMoX5UhW5mw+g5nvk4x1Th9
+	 7cu9BsJmtk7AFhbfHKbq8X2QDDezifHBleydlzbTsG+ZJRp7aYBV34U5Mpz1vLPNQ2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHaMCPb4;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 697AA1F000DB;
-	Fri, 18 Dec 2026 06:25:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575123;
-	bh=4uPexbdd/7DjpeODlyqpOhHqn3ZRKUNvW7K3dW6dzpA=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=mKi3Ouj5vwwBLbdoZu6YEfIE/6fCaHal5oWn3ab0uofOw1jbDlXVe/swHECfofRp0
-	 UYBWj3Do4OjYJigiMk8RyYZ/mGOBjqz8IDE4YesTow6dCzmxPWWHgUiTM+a62Q6ABp
-	 iU/xM+005UWduTgIpLF1Tl87A4FUPHLvPgH1TpWarDen+71UNZDNacvtppUH702WG5
-	 2uKbUNR+ffbsv3nK7aK8ZXSEc+tf9xX7FRH6/8+Fj+g3U0YY2AtoUOGyMwPUJe8dx3
-	 1/BFygOXithaYTJshamvg0MZDIt8Ird2NuExZRCl8XvJv6B3WrQ1A73KtUl9/uCpw5
-	 dAhV9rzoSXFhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA45549628;
-	Fri, 18 Dec 2026 06:25:21 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v3] dma-buf/udmabuf: serialize sg_table init and map
- bidirectionally
-Date: Fri, 18 Dec 2026 14:25:21 +0800
-Message-ID: <20261218062521.515-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAA2606A31D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAA2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HHaMCPb4
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f52b18e736so10736985ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:26:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797575160; x=1798179960; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w23kxnyml25IkaO99cF3ZMYg4z4uN0RKNWGyNi9vpVA=;
+        b=HHaMCPb4xtxL5GhR5Mj6cCIJZMMT7IkQ5Rdw891poOw/NK5fNoi1LfCQ9mGXZFC3AV
+         7TePal/fAPksxbh8bM1KWlqpVrDI055LGeUbD+GHjO3zxPI+2VCv5K162lEjjN6tRZ03
+         q3fMGgUM+AjJ4R1iUgSFxJi4tnjDZ79s92zTeYKXxID1pFBl5e747Nbao95/Kmcqgv+p
+         UTbWBzhdCVhisY3ib0hesnGPp59lvjQ6/GtHpEplQBdzuB67Yo+aF1j+shGV+YSB7Aac
+         5tnPDyUUkT+U5j0bxarW4PSC9P8ZVhcjulw59Bi+d79XYFomSWMREylLMA5ee+VQtpkF
+         jreg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797575160; x=1798179960;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w23kxnyml25IkaO99cF3ZMYg4z4uN0RKNWGyNi9vpVA=;
+        b=s908jVWqdIw0IZAVKB/vuDc5Xz6yetbeCjevhQfMW5I4LWfMRj753WpQ5nDaQDoUoQ
+         fbabg7ogZdAxFn6ld83FHYaxXFZlilmeAAc4lsTn2fvvvNpHCy91XCQfs0r5IZFSTdwG
+         Yi0Z4U1n5X/qm90wN54ZvJfSwP7g+KZLTdB2dV795nb3zVjQqgGg+ZV8lxgVBu7g+h0E
+         NAT/ZWLna1Rxweo8jA/lIQEUUWZ2hJC8Hk/TlsAEmQBBI4tR1/rq0Wa2BPg9fNcNS2yI
+         WFIm375gPlUiEmejtcS/tbzJEObsivFuf4GRgYHk3WQRHeyGkxpfilxqGfm8bs7vAT2f
+         fdAw==
+X-Forwarded-Encrypted: i=1; AL+hErFuwGoEtcEpHUP7uAtC0SxYPXxYXSfls41haFQty7/Qrtl71oGHT29UnHqzqRapACJhZs5CeE1ew6t3ThM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+qryXcDRWcLxgEA5Zk+ELNEXWVGoqFGf6d/tT65cSsn2/U92f
+	cePceXa0/B9r12gyGLDRwTIu3lCSIFDPfHml8ctT1UXrEpmCh1gwGln1bI170dK3
+X-Gm-Gg: AZFdTZc9AHgWIlbqXeUfm5O6ldOMMoBUJK8yEW5upQ5NRpTqcE11Yb0G+OYnEcbdiuG
+	2/fyj9db558BDbO+4uU/Kpfd4Tpks1AeeNWgyI7QBL9nE9rVM8RCAytKl072HrmZUBah1ILjkMH
+	znCvoVKlHmNuzFkZe4Eyl/f17cZLwmQ9QcNb+Orc6ju0YjJehAsM1b5TDLehYshy0c7wrsEanfo
+	nFjl+EsrJHr5ZMd7fE+VxdF7IUsye+mNUgKLGFtzVHiCb4Zo9Vo3jJikhMgD0QSPfD1h3lSB5nn
+	kfGF375POZDk182uSxWV3NDJguM617bq2Q320SXT0Y5fRCa+SznGvKGUx+RIiWdSKg5cs+4Bh3V
+	VjRkhsClYh2rhHpN3LXDTAjJ7cV8iCS27CF1pf/v3XwInAz4zjvK4fPohsjFMGzfV5vE1w4TDa1
+	us4CiRNmFznS+p6PR7wuI6HxzLrCSgottyGYUOTNn4+U1U+tKALx52tiE40cvLmh8TaA3JpC03g
+	6GnMgec5HsrQQnoxHj6m3xwyAAaKEERpRmRtYHEnVe1gLro0jRQ9z65bReLzsu+3RYS91hMVuqu
+	dxBH90SQn1wpSX6UJmCV9GsbBVavxvNF/wIPNzYyyynJZP3e336KNwM=
+X-Received: by 2002:a17:903:240b:b0:2f5:33c2:7d92 with SMTP id d9443c01a7336-2f548cc5073mr39918445ad.34.1797575159786;
+        Thu, 17 Dec 2026 22:25:59 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f516ea1829sm77701265ad.1.2026.12.17.22.25.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:25:58 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: Ben Horgan <ben.horgan@arm.com>
+Cc: Ping Li <leeonion.muyu@gmail.com>,
+	James Morse <james.morse@arm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Fenghua Yu <fenghuay@nvidia.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] arm_mpam: register native MB_L3_MAX control for the MB resource
+Date: Fri, 18 Dec 2026 14:25:53 +0800
+Message-Id: <20261218062553.2576568-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <b2ad23ed-ab06-4bfb-a916-1454e927fdd4@arm.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,157 +100,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797575121; l=4832;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=iAQiSMT+C3N3VaIHP7U8vj81F8ckEt2TsfqP4e3d4Io=;
- b=tZrCLlFv1UQjcHZND0Lc/bn8eNI31eVfxKxiWxTd/sP+sB7fIcskb8+XUIvTezyecEnLbd1wq
- O9IRIqUMTULC7jaNe8R0wltM1eJTu03u7Y0Z+wLkWd425bOiAykxVmu
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+Hi Ben,
 
-dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
-exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
-holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
-DMA-maps ubuf->sg without synchronization, causing three issues:
+On 16/12/2026 11:01, Ben Horgan wrote:
+> The resolution should be dependent on what the hardware on the
+> particular platform supports rather than the finest granularity that
+> the architecture permits.
 
-1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
-   udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
-   The overlapping writes to ubuf->sg leak both the displaced sg_table
-   allocations and their active DMA mappings, and trigger overlapping
-   cacheline warnings under CONFIG_DMA_API_DEBUG=y:
+Agreed. Your prototype derives it from cmax_wd; for MBW_MAX the
+equivalent would be 1 << cprops->bwa_wd. My side should drop
+MPAMCFG_MBW_MAX_MAX + 1 and follow that instead.
 
-   DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
-   WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
-    debug_dma_map_sg+0x51b/0xcb0
-    dma_map_sgtable+0x6a/0xe0
-    get_sg_table.isra.0+0xcc/0x150
-    begin_cpu_udmabuf+0x161/0x230
+> The native MB_<>_MAX control can be handled much the same as the
+> cache maximum control which I have a prototype of here [1]. (Based
+> on Reinette's previous rfc) I'll have a look at rebasing but please
+> let me know if you have any comments or concerns with this approach.
+>
+> [1] https://gitlab.arm.com/linux-arm/linux-bh/-/commit/01eeb5f752e8026dcd8e6b8ecd7c9b7fcaed0de0
 
-2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
-   transiently exposes an ERR_PTR() in ubuf->sg to concurrent
-   begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
+Thanks, I went through the prototype. The approach looks good to me.
+One small issue in the code: when registering both CMAX and CMIN,
+RESCTRL_SCALAR_FLAG_LINEAR is set on mpam_ctrl->r_ctrl.scalar.flags.
+Should these be cmax_ctrl and cmin_ctrl respectively?
 
-3. Mapping the cached buffer-wide ubuf->sg with the first caller's
-   unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
-   direction-mismatch warning as soon as a subsequent sync uses a
-   different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
+Registering the cache controls directly in r->controls also looks
+simpler than my emulated_by approach. In the RFC version my patches
+are based on, native mode is offered when a legacy control has backing
+controls in emulated_by. With MAX/MIN directly in r->controls, how is
+that relationship established so that native mode is still offered? If
+your rebase handles this, the extra backing-control domain handling in
+my patch 2 can be dropped.
 
-   DMA-API: misc udmabuf: device driver syncs DMA memory with different
-   direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
-   WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
-    end_cpu_udmabuf+0x13e/0x1a0
+Finally, the prototype currently covers CMAX/CMIN, but not MBW_MAX or
+the corresponding conversion helpers based on bwa_wd. Does your rebase
+also cover MB_<>_MAX? If so, I'm happy to drop both of my patches and
+help review and test your version instead. If not, I can provide the
+MB_MAX part following your cache approach.
 
-Serialize begin_cpu_udmabuf() and end_cpu_udmabuf() with the existing
-dma_resv lock (buf->resv), storing ubuf->sg only after get_sg_table()
-succeeds.  Map and unmap the cached ubuf->sg with DMA_BIDIRECTIONAL
-(keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so each sync still
-performs only the caller-requested direction).
-
-Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
-Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v3:
-- Drop the custom ubuf->lock mutex and smp_load_acquire()/smp_store_release()
-  fast path; use the existing dma_resv lock (buf->resv) directly in
-  begin_cpu_udmabuf() and end_cpu_udmabuf() (suggested by Christian K��nig).
-- Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
-  regression with CONFIG_PROVE_LOCKING=y and CONFIG_DMA_API_DEBUG=y
-  (delta=0, zero lockdep/KASAN/DMA-API warnings).
-
-Changes in v2:
-- Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
-  fast path (dropped in v3).
- drivers/dma-buf/udmabuf.c | 36 +++++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index df6dd00..71b202e 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -40,7 +40,6 @@ struct udmabuf {
- 	struct folio **pinned_folios;
- 
- 	struct sg_table *sg;
--	enum dma_data_direction sg_dir;
- 	struct miscdevice *device;
- };
- 
-@@ -213,7 +212,7 @@ static void release_udmabuf(struct dma_buf *buf)
- 	struct device *dev = ubuf->device->this_device;
- 
- 	if (ubuf->sg)
--		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
-+		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
- 
- 	deinit_udmabuf(ubuf);
- 	kfree(ubuf);
-@@ -224,22 +223,24 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
- {
- 	struct udmabuf *ubuf = buf->priv;
- 	struct device *dev = ubuf->device->this_device;
-+	int ret = 0;
-+
-+	dma_resv_lock(buf->resv, NULL);
- 
- 	if (!ubuf->sg) {
--		ubuf->sg = get_sg_table(dev, buf, direction);
--		if (IS_ERR(ubuf->sg)) {
--			int ret;
--
--			ret = PTR_ERR(ubuf->sg);
--			ubuf->sg = NULL;
--			return ret;
--		} else {
--			ubuf->sg_dir = direction;
-+		struct sg_table *sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
-+
-+		if (IS_ERR(sg)) {
-+			ret = PTR_ERR(sg);
-+			goto out;
- 		}
-+		ubuf->sg = sg;
- 	}
- 
- 	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
--	return 0;
-+out:
-+	dma_resv_unlock(buf->resv);
-+	return ret;
- }
- 
- static int end_cpu_udmabuf(struct dma_buf *buf,
-@@ -247,12 +248,17 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
- {
- 	struct udmabuf *ubuf = buf->priv;
- 	struct device *dev = ubuf->device->this_device;
-+	int ret = 0;
-+
-+	dma_resv_lock(buf->resv, NULL);
- 
- 	if (!ubuf->sg)
--		return -EINVAL;
-+		ret = -EINVAL;
-+	else
-+		dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
- 
--	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
--	return 0;
-+	dma_resv_unlock(buf->resv);
-+	return ret;
- }
- 
- static const struct dma_buf_ops udmabuf_ops = {
--- 
-2.43.0
-
-
-
+Thanks,
+Ping
