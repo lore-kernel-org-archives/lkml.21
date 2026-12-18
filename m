@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575894;
-	b=i0/s4EqQDWik1IKJukbtz+vYU7CFxj2SkCig1meNFClOcOdooaK6zPSi4WEdcqbLosjj
-	 JEhcx2o1PkERfQVtLNRGBHWPGeDMxloWmbquOxDlpniATjBK6msgHxRAQ/RvmvBhLLQ5c
-	 NmBF8rESjCGrYvHIIUc/TRcYpjH/BGT58Nx6uIM84s539ac77y2WiuAInMtbdVQoZviJN
-	 zLtmlFGtJ9FFS+xKtQHsFsbVDqZLMaKkiFfzRavkle0COqXFp4bhIqbQqAqK3LU0qYoBX
-	 IcqxDdurg1Ah+cA/XzVKkNxi/7jT0kaBG6i18PddWpcoLc4LbNp3nY8fpTZqAgLZKYg==
+	t=1797576051;
+	b=WphWAGULx1poydO7YDAFEziexDPybu6Ju55Y1l20ayRjecRDw72qGsBlK8jgF9P2EWPW
+	 2PWejR3GvfoslZUc97YzTO2pQcnPT/4X/AYSRd7HqeR92S079advNQ4loGfKeXwLVzixI
+	 gMK/5AmLaXrbYPjRGSU/6RrlgIM+tTFcdUSNmUUR2/Kxpo4AuzOc/3W3wxYVggG1z9NmB
+	 +7DKbx+ahQlyX21kRXSwpBTP+AWvW1gqHk/AzW/SGkX1nzvHKPrJzuBE15IjBmmrtpYdu
+	 YnFThbFcrwy8zDyPDDAtujK16AZkUqxGxHQPVT9X2fCV4/7S+os3qRmTfmqoG/cz3Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575894;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=QC8I1kSD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=;
-	b=fVOUOZVFgBphARacu0TCHNYFU5VX1V2igBdZaYi7//GgDzv5bII9eVRtopUHWCwPdO9T
-	 ursxAA5AywsNjbUTAauJ46kU82bml5PJlEEz7avL/B/miNei7gdpeEidBRyrmwNejW8Qj
-	 gxRRNWSmaS/+EO/3E6y7HtXz6JVrAm1hNcIw4PMVuPBhe8A6qRijqVEgBbc47Xs3lKk+T
-	 e6QaAmSSjlBpiI/wcLBZenET08GZdktrYNBZ8tN9gnpd0tOvXbcSvP5zMpcdiJm6ZCy5c
-	 GvVbgKMZbUI6Lh1BSALjnaj5yfRI169wYID8sgSB2fjSk17aXUT6bxAGFAEe/5h0Xvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WXGNWN/If4L6N1vTP2ifMhu1spixsLqaZPLP6YSITSc=;
+	b=huR3uhvg+IFgcoYDJeRBwQrFXR3LMoJRK/8nkHsi6NMW6ixiYHBvulLNRc3kn2+YJ3JA
+	 /v73FEAHSMVnF9XDSHF7vjbRUqUnKQWkfxYGAcEGrSwCUa22/7YH7HYaiiZz1ShtqvwIp
+	 XxBENsaYyhQzjaKnXCoFKk7mhSHkAhhNg0b1ZRuJV2RiNoIyJ3Dwsu8WLtT8WYCQ4qLPI
+	 3GpKBN7uSPxUBjXRMW6phgjyHyqrwhjy+sChA3ZEnyl/9jykKhacfTAEnBd4YthIHAD9P
+	 CYx09BRvFEVrUMlMXTT3o4xadopU2XlBNiX0iTzr+oZul1dIwuwWbDr/ynONwks/m5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNMj6p6V;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A17606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A17606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125CF606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 06:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 125CF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lG4FOsj5
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI40IqK2791176;
-	Fri, 18 Dec 2026 06:38:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=QC8I1k
-	SD4hJfVs7akoMuPL0Ikheq4tK1WrneHWRU7dY=; b=lG4FOsj5GSJ8/7LUt9dUWZ
-	IeIYKifHCcJWv/q2ZkrPWI+GWE5XqMfO16yOJ3rrs6G2AnAAh/DSK+cbMD/u60k+
-	Wweh0iSHurIIuipSdT1tTlJY6Aydj5nauzdTLXKIHxukVN2nElZKBPq13/uU8AYW
-	Un2s51mSLkrYylwM6E3dakcfx5W+RucFi+BhJrapL/vub18/y4G0kaYOzZjnCTrw
-	1DUtDK7X8O7IxQbUvrbcSKbakC0pbjmsdcGzA8InDN5zw4cgmlR3xsZhYNTTWl3v
-	sqrimNiPXBWMt2jajCYbbhRxjINFQhzbmMsFrfakzkYdphH0H1iEVHUO+cIiy8sA
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemygjb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:38:02 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3nVTk3951224;
-	Fri, 18 Dec 2026 06:38:02 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmdg63yde-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 06:38:01 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI6bvSH39387432
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 06:37:57 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8B2332004E;
-	Fri, 18 Dec 2026 06:37:57 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6C60320040;
-	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
-Received: from [9.124.209.187] (unknown [9.124.209.187])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 06:37:44 +0000 (GMT)
-Message-ID: <eacc7d19-e3cd-4596-99de-1ff8d628491c@linux.ibm.com>
-Date: Fri, 18 Dec 2026 12:07:43 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TNMj6p6V
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-86448194350so963678a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 22:40:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797576050; x=1798180850; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WXGNWN/If4L6N1vTP2ifMhu1spixsLqaZPLP6YSITSc=;
+        b=TNMj6p6VsJe88YMIRzJHgQL3CP5ZWMim/56V1LqMNv01xNx1DDST/UBBPw1Aeume2J
+         OSDsKO1EkWSHLkvIDokbuO6SEivwFxZFKorlOV3tKu6ncyNZYy2E1ZLK4Ng2ebp0eIU9
+         tsRZ1h7+XLbC3WFVXRg1nRGLXAIplWrGi2oQ9Q/XbkN7hXLM+ydcnlVRoZn40Gtz5qoU
+         dXrA91q3ONE0pfIku0y6u3sZwUalskK6fbeY4zEQCGBWPf4WgSgKohDOAdQwCMS/0SOP
+         E3SLs4DjAkhs3lfiJd0sG2fCAX/9Qpvq6BdnP/YiEQRHIO9dyeb8IeLCu9glCGzYg+1n
+         xJhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797576050; x=1798180850;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WXGNWN/If4L6N1vTP2ifMhu1spixsLqaZPLP6YSITSc=;
+        b=cHMFH5tUqdFU7E7HfXfdi5fIye8HcXCaE2I8UFKxvClpbEHCjrZ+t6wuKFCkmbVSDS
+         N9IK1FQzFq3SKLdzHiBr9yWVaO+cIpNUy4SRo5kw/Uta/ElhEOE+8GfnLRVQ1ZZSEg51
+         dskQcR861prm6yUgI/w1GzTfnClPz+IrQ40ulqKVOs36VZWvH40WhlogeT3hXTRaUKhJ
+         js8c9h7xf9FHV7wq0+V4AnoRu1fLsrQeJaDpsDymgkcWqR8HcK6tkdYlwkWEH6Y+7vfC
+         m0yhxCenHYOj0zGw0XIYI2oNxPMEHRZCR9zJYA9pjm3pHSK+RL4bM5lEr9BRqzoTIe2B
+         Cfbw==
+X-Forwarded-Encrypted: i=1; AL+hErEcx0RwpRaS1GYHOQkPQW2DRZyvtPib40XIOu01LKtr3M2tPvkX8J4SoZ2O39m6Rc5GiRHofEQ430p5reA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0WOmRaSffqL6phkB4LLeifTtGCGYVkrrk80z2tpMmLpW63fA/
+	trb6Ls7pfaC2nwZl6UzDU1rRGOtmH685ujA46e+5/6Hgt872nXHWdbY6
+X-Gm-Gg: AZFdTZfi2YrKKyueeCZiGc1cm/dYXMRsxGMm5XfC3oKAzW9aFfJnknEGf+aQ+nz6jgN
+	Pf2aIaKbsWiW7YyLP6ZRHeqYx4QOEaVKi5p5XFNb36KaJw49IMvhoahUIWc3XQvcO+DjGM+VrmL
+	mHKiHHz+FMWPL4h+08iv8VRIqgxopyOO2hoces5qUMTr9Fs0K9MJHpYxsXx7BLyoTuOQNMP1F4M
+	uIkyTmpKE5it0L0KuDV//x5en4jrzPzcsPMiX8cLlx+d/vmLkj+VaRgij19wQvYAlYigSsS3dW5
+	AfQGWIpCHlzY4jdY9jfhnQJ5LbbDjWgEwy/Myop/dxIPiXiW1DTiVgZbo6FmfH0vzvHyU1JHwBd
+	LFYbbwNVaSvjl+/hvcLyuyGOKpotKfVNYxAaCPF4/jcGxy5bbDymFEYJ8xQBcGfOdvOpyIY3T/5
+	3+QlyOkDK9eygdeuzMGtIhP3Eyv97oLzTsh/+jc30BH8AZuyjrS0g7O+bHfBkJBuYVKVlbxXMkt
+	kQhtxniyxjAFulXvA8TIfcBSlV3CsFRjjeQP++/nzAfKl6b5kti6UNEZlS4IMmus4FGB9zJIK7/
+	NvKjuuqbAZLeSeSW+yMzAvZE3sq8SI6692eHd3AN8pcJ0j+UJ0ckGT5p00VMecJ9qKX2NzVIIwU
+	0neLQ+G0pFATBUaWdVAIA+rXVqN14
+X-Received: by 2002:a05:6830:2641:b0:862:8364:7962 with SMTP id 46e09a7af769-866304c123cmr3505815a34.23.1797576049893;
+        Thu, 17 Dec 2026 22:40:49 -0800 (PST)
+Received: from ?IPV6:2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8? ([2600:8800:1aa1:b100:e4cf:20ee:96b6:8ea8])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614673bsm10821745a34.6.2026.12.17.22.40.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 22:40:48 -0800 (PST)
+Message-ID: <00e941be-1610-4357-92e9-4f481da0f603@gmail.com>
+Date: Thu, 17 Dec 2026 23:40:46 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,157 +94,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
-        Samir Mulani <samir@linux.ibm.com>, linux-kernel@vger.kernel.org
-References: <20261218054322.698886-2-srikar@linux.ibm.com>
+Subject: Re: [PATCH v4 0/2] drm/vkms: give every composer user its own switch
+To: Oarora Etimis <oaroraetimis@gmail.com>,
+ Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Liviu Dudau <liviu.dudau@arm.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261119-composer-v4-0-5973fc9296ee@gmail.com>
 Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <20261218054322.698886-2-srikar@linux.ibm.com>
+From: Sidharth Saha <ssaha2000@gmail.com>
+In-Reply-To: <20261119-composer-v4-0-5973fc9296ee@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX00sz/cOwok6L
- 846bH4LwybS0TtQc2YjJsJADxospnWPWLYMMo2Qt/MGqDL73dWqX0B9VOhL8wv0BgY5CxMU5afp
- Oc3xYIP1UMe6mdl3K7bLMLQ5w6jynCg=
-X-Proofpoint-GUID: hOKMCROCtN2Ijut96tqezmrE3MFenOEi
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24d4cb cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=w5RGuL5ujWUV93xDrRAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: GnopxVCpci8vZURp6VlbpZWmWJHxvAd2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyNSBTYWx0ZWRfX962EX1VajQF9
- 2PMKLRkkSgYvomLkYeAQlg9nTWNMUdwgNUr+ThUP3l9zvoDjM6Va99ryyXZYGIYd+c6IPtTuap+
- SCuerBKmqtYlBxwKmJkv8OZJcYrvMjrhxOKoMcQ65+FNfhyEtDub2E8Wvrs55VBIEYAQ46Mn6JH
- yBG0bkiZ2945toMHkxyQLan7CvcNYj+J0hoFTo9JwLslehxbanAbrs/LFHXmVxsf8AD31VPYsbE
- +TMT4rmAi3r2n3paLja5iHdTxaHE1Vd9vQpsn+5tGJwJMllZNsfHw/oBTzfjBPJGJqMgJUocoJL
- +4iiK8MtvmmZ/FKa3kwGVlrg2gZU2wwMAXJmgzb84Ippv2qlKzZhY5bfPRrSRy/KNtaK+8O519N
- D5AOIZz5d5e7POu4yducurpd4WwwAEGZLUtBCYql/73Psa69PIhb8qmb/semT6GL/CWgeDuwAro
- WuS/IPoYVXRmnIoKI9w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180025
 
+Hi Oarora,
 
+On Thu, Nov 19, 2026 at 03:49:06PM +0100, Oarora Etimis wrote:
+ > The composer has one switch, shared by the CRC reader and the writeback
+ > jobs, so either of them turns it off for the other.
 
-On 12/18/26 11:13 AM, Srikar Dronamraju wrote:
-> In pseries DLPAR CPU add and remove paths, finds the logical CPU
-> corresponding to each interrupt server by walking cpu_present_mask.
-> Currently, the lookup starts from the beginning of the mask for every
-> thread.
-> 
-> Avoid repeatedly searching from the beginning of cpu_present_mask.
-> Remember the previously matched CPU and use it as the starting point
-> for the next lookup. Use for_each_cpu_wrap() so that the entire
-> cpu_present_mask is still searched if necessary.
-> 
+Thanks for pointing me to this series. It also fixes the bug I reported
+in the other thread: kms_writeback@writeback-check-output timing out
+when writeback-fb-id ran before it in the same IGT process. There, the
+previous job's deferred cleanup turns the composer off while the next
+job is pending; with a count per job, that can't happen anymore.
 
-I had seen this code path recently, as i said in this series,
-https://lore.kernel.org/all/20261214104354.200832-1-sshegde@linux.ibm.com/
+Reproducer, on a freshly loaded vkms:
 
+   kms_writeback --run-subtest writeback-fb-id,writeback-check-output
 
-3. powerpc method of finding present CPUs for DLPAR Add/Remove is inefficient.
-    It has cost of O(num_present_cpus * nr_smt_threads), instead it could
-    be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
-    After finding the first cpu, it is always going to range of
-    [first_cpu, first_cpu+nr_smt_threads-1]
+I tested on drm-misc-next (e46572d1a0d2) in an x86_64 VirtualBox VM
+with IGT 45b7aef25, loading a fresh vkms for each test, with and
+without the series:
 
+                                          stock      with v4
+   reproducer (3 fresh loads)             fail 3/3   pass 3/3
+   check-output again, same load          fail 3/3   pass 3/3
+   full kms_writeback x3, one load        check-output fails every run;
+                                          with v4 all 4 runnable subtests
+                                          pass (2 XRGB2101010 skips)
+   kms_pipe_crc_basic, then kms_writeback, then kms_pipe_crc_basic again:
+                                          with v4 writeback passes and
+                                          CRC still works afterwards
+   rmmod right after writeback-fb-id x3   ok         ok
 
-1. Introduce a new wrapper to get the first_cpu.
-2. Use the [first_cpu, first_cpu+nr_smt_threads-1] for the loop.
+No warnings in dmesg. This also means the
+kms_writeback@writeback-check-output entry in
+drivers/gpu/drm/ci/xfails/vkms-none-fails.txt can go once this lands.
 
-I think this will simplify the code as well as provide the optimization.
-what do you think?
+One note: the series no longer applies cleanly to drm-misc-next. The
+kernel-doc of struct vkms_output in vkms_drv.h conflicts with
+9c01914eee08 ("drm/vkms: precompute the gamma LUT for every channel
+value"). git am -3 resolves it automatically, so it's only context.
 
-> This reduces repeated traversal of cpu_present_mask while preserving
-> the existing lookup semantics.
-> 
-> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
-> ---
->   arch/powerpc/platforms/pseries/hotplug-cpu.c | 13 ++++++++++---
->   1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> index 640f52b799ab..c9a35c10f4ab 100644
-> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> @@ -300,6 +300,7 @@ static void pseries_remove_processor(struct device_node *np)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -310,9 +311,11 @@ static void pseries_remove_processor(struct device_node *np)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
-> +
-> +			start_cpu = cpu + 1;
->   			BUG_ON(cpu_online(cpu));
->   			set_cpu_present(cpu, false);
->   			set_hard_smp_processor_id(cpu, -1);
-> @@ -334,6 +337,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -344,10 +348,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!cpu_online(cpu))
->   				break;
->   
-> @@ -390,6 +395,7 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -400,10 +406,11 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!topology_is_primary_thread(cpu)) {
->   				if (cpu_smt_control != CPU_SMT_ENABLED)
->   					break;
-> 
-> base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+I ran the same tests on Aditya's patch for the same TODO item, with the
+same results:
+https://lore.kernel.org/dri-devel/20261129210542.53757-1-tipreaditya@gmail.com/
 
+An AI assistant (Claude Code) helped me investigate the bug and write
+the test script; I ran the tests myself.
+
+Tested-by: Sidharth Saha <ssaha2000@gmail.com>
+
+Thanks,
+Sidharth
