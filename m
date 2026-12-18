@@ -1,109 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.40
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797593564;
-	b=DS0xoQjySi01Nh/zUbeFePANs0tIwtmGicZP+bu/EMtMHOoRHOWZRmG0ct1veauo1fUH
-	 3qPLY8w1Jis+r5Z08jc+yisGJeFW5oq3iEd3gj1v5iCJ57gQ94ab/UF+rJ86TWgkpx49w
-	 ZInQOkh0DDDGX+pp2X917h1aqKAbIySiDP/P7noTTrYxgE8T6AGN+h4mNVLB7YcPWiXnZ
-	 s22w6OqVAIAzmz2O2LA1kfmtVGe/LI52EKQlbXBqVsrc8GB6uDDgFtjEsMgld+vTK/UQp
-	 tKtIUsK7Zr+7ds7N9EN4YEZW1EIWlRVTv/fdmRFPa8AtgqPBTEm9FK/oboxgaPLi3XA==
+	t=1797593566;
+	b=24DYKOnf/QCgOoI0IuVk7rInaBnI+yyREZjFu4lnDO/w6vMLeN3EKfV8WaCazWjUqkvy
+	 JLZzTw3enIfQQHJxWOwh3CILWWgg1Bb834WDj4Q/dU9OW/8iB0wczLW7XholY/kfhRm7B
+	 LKfthoG9v4+P5HvgsJajQD1PljwL+l6nQ9PqhCurfxLM5jjVxwvjHf5DPGWs9mHIImRt3
+	 dabr0l4M+3xg9CXlk6lxdqOfLAqXMdc1yOJmaHgdG4qpbIU27BUWBZqIItasvTxXwTMfn
+	 Xyv8FXGjQuiV9HSzEwmj1bJtmPOr0xc0WuOnwWX7ozA5OTMaJlyD+FhmHaF/Qu3MWXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593564;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593566;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=igmgdKLKFpoZ73wF1qvnAWq2gVlR+FknuVSHr0wNa8E=;
-	b=NvQreLXbcm0hFpKKVIM7zygkc5Bw+I4PpPjaZQWFM5ZE1vv5s9RZlUlJZqjvwXhBri5X
-	 ZQQG/x4ATfEanrZjW4DPG+KZoW2RV8ITjWrd5z+kXwIxlGqytassTzk0wPUQXULHTwRz8
-	 zVHDUZ/fvsxHWNiwFhtH+dg/qX90zGB/xo8h9WuOo2JNGMWINsrXhV3n8viRZKUTPT6+u
-	 rGjV+2GwAVnrO5ufCIlIrLB/IpK/UN8j+yz3bgSbIek4x6lb+p92k2AG10sFI0ug8K2cY
-	 XxUmzfY5tV+lBssyNunSV9RZKLQC7kpw1UXwHCQclDCqNM7c4fXv0U40+aQN0TKUDrA==
+	bh=jPCkWBbRyYKlM2zXr2xpeyL9EnYeTKrS7oM44Yb9VNs=;
+	b=VWG68n8mtytBzkEor0C/5n7SSHaOzazN0asvR2qUGdrg8NWgEtl+IyVI4AVcjmV1kF/v
+	 0rYOkGM1Lm2em4cRxGYN0n/s9LMa+LF8ErBrg9YtX75fn5ZbdS70exu07ANy0DtxjQAFV
+	 mcCyh4D43SBA07wTwfdjPPrR3wy9RzY4rOlLPkfrLcxQFnVTq4WDTNXw0nxA0VP5u8rAs
+	 /S9DKMwXvGa9c0KoGq2tlccYC4e6AU3Eiv1DwCliokjbfFU5Tawsyc7MczT35IzjFd/Il
+	 CMKeOCoJl4KMj3oovoYMyiXgodSqduWVGY6vu+r0yujSh/n/uBdvzgLx3GujdtqMlPA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GU80nu84;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.47
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011047.outbound.protection.outlook.com [40.107.74.47])
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZmPiEkOX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.40
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011040.outbound.protection.outlook.com [40.107.74.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8FB606A32D;
-	Fri, 18 Dec 2026 11:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8FB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE72D606A685;
+	Fri, 18 Dec 2026 11:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE72D606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GU80nu84
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZmPiEkOX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ctjFAkPzKuSN82hlR27d3bXK/fvZ9edT+KFZvuhDuKtaLA2/7Q5h/mq/uDruu42YMiRQyfeofq/k2KziiRnwN1J8ap2OD4yR30XiU5F8RflUrs3yhFDwC275s/7ObZ9j6vgahRQsUQgomWlR1j5ggh92ruNvzR9d9mPT1Y84a2ngNDrzLLLurABKwViFz+DCcLx8KquTTECDO6WoJktqHIKOZf7rZURDXLwmlsAzjhoAjQBghvKtLhH75e0TSOtKzcN4iGrqRVzLhfdWkEt8FCDYwL/rCAu140TQzMJrMm1eo9MNEHA3lJS+rDoUkCmuCuaIXxPGoaisCP0F29WnEg==
+ b=Jw0ZSwWqxp1Z/cDL05+2NwCGdn1Dftssd1d7Gl0uoSbIXHef/DG1+rEOln6U3pkReU+TDEpu4N0Jav4dPcGHQNu78EhoTVrFJTtYqxq0DiPh9BHmA2POOPFsJJ4iXg90MTnqqyhq8I0fuOLOyNhoBmb5btsQvNCQcC1FlGJknmfoC2GwmM/iIcKpUs1pAGuaVSXaZGWA5xPLN0HdJX3M4JfNz/Fy2cbjQ/vfJ8BKvsge9wyOPRWAqFjnZhm9HxFTrKAdux4tA0BRfAxtyTMAmqWzSdnD1KUNv8npmJ6BcASU21hswYMEQ/uPP/dOFztPpYXUouhvPH1ZqqxzCTjGXQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=igmgdKLKFpoZ73wF1qvnAWq2gVlR+FknuVSHr0wNa8E=;
- b=jlDkamrAEXd+cbnBo24BJ8/vW9gL3RvBHTPxmpzvVqBxLqINNVEBigIKXbhojHlUQdDBwlOdC0iJ5vwyo2aep0+pEQmSLPf64iWk2yvkfOS4Gu1th+ZWqSCDPsyu8vA5NwcU7eCyLDFy8t/5bPoMIzZuxsTuhYzJGaTJDjQNKB3Hm9Hq2+wlDAx+3TR0WSPzt5FIHKQ+9bRLU+XtXih6Bu2WWhmaY0vyD8uA3yA+FSssG17u8XtB0eEeiTwTQvWB9gba5ppEBYCyA7AooU/6UgPEFJi4HB5FSLQNyOhZqNY+TMUhyW1mqmb9/oOgG4CkPJh1Th0Z+1+HKGEuXCOkIw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ bh=jPCkWBbRyYKlM2zXr2xpeyL9EnYeTKrS7oM44Yb9VNs=;
+ b=gyEuUy5brO3cSOkQOsl5iw91qnouFhyskNsF95OUEydofMsCGa4I+nD98upc678Yt0np+MXXGfDO9JrhF5gaIDeL5e+hwcvrfPEmINWZgizcB3gSvj+ViVqhWYRrYtvhP1jarPLZAaOni6wSfQ3ynQZkGtMaPtmv5jppxzwZNi67E9qiP2aktbLafrv4duJ7bFz9N+KAjw3UC4C35EIXYJJ7AEQ8EpApAHELpLlDxJY/arf7M3ImkzUN5GXtcIWnw6uI9krgnhIFp+epTHaFT89aZNds2kd6Ww3m58sTyLC/mjnqDxOvrMJX1EOnzh3QP/xN2gen1c/eCWd9Tv9qJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=igmgdKLKFpoZ73wF1qvnAWq2gVlR+FknuVSHr0wNa8E=;
- b=GU80nu84DWxYIHggMl+kyZATxTguDaskv7MesslyVlZJqqwBdjyNaXXBmrv61YJ/X3V8Li51KcL5D1c84jCG3wKASuKatjrieSpPWTDAD/edGA75+SSKyaxiaaDxPsGAMDGN+mxNlKbL+eL75T1J0YF82RVYwAEllAqdXXgJof4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TY4PR01MB14449.jpnprd01.prod.outlook.com
- (2603:1096:405:235::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 11:32:41 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 11:32:41 +0000
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: tomm.merciai@gmail.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com
-Cc: linux-renesas-soc@vger.kernel.org,
-	biju.das.jz@bp.renesas.com,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU instances in one DRM device
-Date: Fri, 18 Dec 2026 12:30:25 +0100
-Message-ID: <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PAZP264CA0240.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:102:238::15) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+ bh=jPCkWBbRyYKlM2zXr2xpeyL9EnYeTKrS7oM44Yb9VNs=;
+ b=ZmPiEkOXHl+uG6ldrf8nr0n32Ipzxe+tGUAkgeVQoHwi05rb2dlEhc6TVzNuUE+OHrYuc7iIlCEZwHi69jKT8DTsWJ+8QscNOjHY0lwSCftxG203OJ0Cwbp2OFvmsapqwrl6G/bWytpFyqWhj9GX2ANsvdWftC7Az02sV3Xcucs=
+Received: from TYCP286CA0268.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:455::13)
+ by OSCPR01MB12705.jpnprd01.prod.outlook.com (2603:1096:604:33e::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 11:32:42 +0000
+Received: from TY2PEPF00005623.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:455:cafe::a4) by TYCP286CA0268.outlook.office365.com
+ (2603:1096:400:455::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 11:32:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ TY2PEPF00005623.mail.protection.outlook.com (10.167.240.54) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
+ via Frontend Transport; Fri, 18 Dec 2026 11:32:41 +0000
+Received: from [192.168.1.82] (DEU-5CG2248KKH.adwin.renesas.com [10.226.92.98])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 9A0663000231;
+	Fri, 18 Dec 2026 20:32:39 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Subject: [PATCH 0/2] serial: sh-sci: Fix TX during suspend and flow control
+Date: Fri, 18 Dec 2026 11:32:35 +0000
+Message-Id: <20261218-divo-ssgrlpcsrc-2996-rsci-fixes-delta-p1-v1-0-4c53c57f2a4d@renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,327 +100,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2OywrCMBAAf6Xk7EKS2rTpr4iHdnejkb7MVhFK/
+ 934OA4Mw2xKOEUW1RabSvyMEucpgzkUCq/ddGGIlFlZbZ2xpgGKzxlELmlYUBKC9d5BEowQ4os
+ FiIe1g8VAwNCVwWqsyKmcWxJ/jVw7nX8sj/7GuH76fyPx/ZEf1p+m+k4YcB7HuLaFrpqefI3a2
+ N4fiajihppjXZIOunYlOWdr77w67/sb8qeXxNgAAAA=
+X-Change-ID: 20261218-divo-ssgrlpcsrc-2996-rsci-fixes-delta-p1-fcfa3f20c5d6
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Biju Das <biju.das.jz@bp.renesas.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593558; l=2429;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=OMjMRJUyJq9+0rM+EP1iRTESouA85RjQ8qXWqRQqWRU=;
+ b=GTmdMFHUeppLW1oJRDfFEgZ90/rQeKLI6oXYCDMtHEoP3LX3rmGs0jE9c+CET1uSrD14B3Jk0
+ ZQZsttGTIZMCn36+agRIKg9JOBgFnddQ8csSMZsY8F2eDLdhVHUp/PA
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TY4PR01MB14449:EE_
-X-MS-Office365-Filtering-Correlation-Id: f57b58e6-a931-4dc2-d207-08df5cfaa03c
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-TrafficTypeDiagnostic: TY2PEPF00005623:EE_|OSCPR01MB12705:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7abc342-5a15-4fc6-8ec5-08df5cfaa0d9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|52116014|7416014|1800799024|376014|38350700014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261022105027099003|261009223327099003|261028144727099003|261026140227099003|261022075727099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|56012099006|11063799006|3023799007;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|56012099006|11063799006|261009223027099003|13003099007|18002099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	Zzn8CFXho5BMRrGl4pE2LCn5V40M06mH0vkXaZKRcpTa3ZfEFAxTtPOudf9cgEAOg62cUwPOgitdP2Brg4NYv8nQqeM62/80mNJYR4zJSFbKrjFEbGV10gKRbo2maiOcUFG7WZAn+4m48W2IIrPrejl1gWimebyz6M95EDSbnNLW3CqtNJ0iW4CpBIJX8ExFUSCThVozerU28p76zFeU7JmDQsMvpVKd86hBjdX7KAsHNkSgSnUJzjkgyTsRw/40hIz609N+DoSnRx2aKAQta6U1shpf7b8C9XGwU1AxBM9nPzSiHPWlHQHO8zPTEZKz3hs7yhNbMmCycCmJyQr34VmmC6ubUWHfhoenmCWMxF5y3Hu85R3YhkL19T3Al/O8B3lO3zKYTpr82jrg2YSxdwxEk+K2eN3c9rCL5Rc/Nxb9XVy//hN5ySziB8BlcyQzmeuMNqvCLL87JuLNPDViec0sNBUOrS0mMvwqKiH0/KYNv0BnmQfEbnXjQFvjLDnbJ4UHk/yUzytTAumPwtn6F632aEe2bl1DLWyPqGG2HwStQdysIlqKHNEgFyl2BCF1tKdEpttKrqPMQS23MJliNqG2ok4CthvvqG0Z9J/vSUhZfbIUSRgVvUAI1IyNOwdZMEHMStouJntAkOS/l82l9XUI7RIZRSOFgsyQN+4JSX+3388kaIjYAEwymizDhm6zKkLC6KeWJfCXm82ZxbL2gO6U3Wt+H+aYi0gYtMYDehs=
+	N8YL065TpZSPHVJ1cjCUoiqeSW36CHl2shhUPKdDwaG4GDspRxpLRBCOqbMd3k48OWDX0/RLc5582ZZfKj/agac9W+bH5GVHuehTNRAuPBeZ1uI03apoAi2LStTi4KLH2MtUl2P7AiQV0Pvg/2XaBczW7env3GM3jATB03VOlzgjEn4lXp3ljiaJEwZveBPhRKiJHx0CLtyMP2lvNrTyHxy+CPSeh9f/f1GKiJhAd9ld1S6PgXj8FhZ5LJaj/Pqnc5Xra+VE5Wyalun4zsdgBx3o5XH3tmhX2+jSQ5i5FOqCdO2pFOtXVIIXbx/gpQF1+Q7pknT4Q+OR0FSz8HoUgqSpcfmodps9rc2tDQeIUUunL9WyQVkpnoNnnLEeNx4rrVdosuPU+JZPthaHuCMXk2cT6krRx0Er+Hj2tqZFKISKMAasfZHZ1S3zjMcWlRWr2R1B7XSxT7O1aMMDWbqYqJpdTaCJzdw65KyPZrlDdx3oPYdQbLSZrmW9PFUZFzNWbLmL1dRBnnw/0xTNSnz1h1GjYiE7zyDORKeMUtNTV2dneoJX3luSK4sfzd/7B6OMk9R1rrNxpEtwdsXE5Udhpe2YeQGm6RTWz2gIU1IwT51Jc4kvoXfxPbJNk5A5UbGBjPoyszrPyYGJJ5qGwzCAJAvARrsjtvHtK54A4oU6RGs=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(52116014)(7416014)(1800799024)(376014)(38350700014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261022105027099003)(261009223327099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(13003099007)(18002099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?9MrptzZJmOKD8WRTXpxA92vPVcPHLGFilzNX86aXcWTMdAst6Pf+GrD7mpG+?=
- =?us-ascii?Q?g2f47zy7HA/OQW7iyhIStFgnstMm/r/1kI8wOluwzpL6sQ7DIQyXOXMzb9n4?=
- =?us-ascii?Q?xk1t6jdjnJe3m26vlMHOU+pMublYgzVwKD5yPPUiOaXdtQRJszFib+NBYaqB?=
- =?us-ascii?Q?tn6Bb54lF0S6kYf3SMOnXVja6G/dA3uzK0ux8TvdgMzsUT7I33Nhy3vXWYkK?=
- =?us-ascii?Q?NIqfAzHlSavV9fZgXl0G/VftdAGQUu1W2EGJYME2af2sNtUUHXrFURoIHKE8?=
- =?us-ascii?Q?InvsLHIn29t+5EEnOKiDum5iE3JYN9VL0U1M7K1W11LXEPrrl1NXcYZSUAZp?=
- =?us-ascii?Q?MjoJ6OOYj1pf5GDwB0+zhUugybK6K03+jyPnG2WEE/SCLsytuj8KTquxmtTx?=
- =?us-ascii?Q?GM2SR9WPkFFhVh2bzFPQ3glGCxk1zI+mjt/0Rn32aNpFU9jvQvpJ4jP+Axys?=
- =?us-ascii?Q?g32A19VMryDDWmvKnz9xfh04EpTGfkjao2ng6w/81MHLEEv1VlpgJjkwa9Ns?=
- =?us-ascii?Q?wNqsVpHye6G05A2hygyI7+7g0tIE8t+vhKNdjB3Incd2BTRBTiPvJNYpvJc2?=
- =?us-ascii?Q?aUoNWNGKFr0tzv00BGeHlmGl+khiOOv/61Y0SjBy+au2nXbVa9RKPEMM1iDe?=
- =?us-ascii?Q?TNWKy+ez6Wlg/FCpONSGR00M8lfrBonVU7STjvIuTimFTPYvRTuoJ/1jGMR1?=
- =?us-ascii?Q?36xXlh0qfmrsfbrFZWsTqXbTwW23GAMxbQLIrs/X0SPrhv01klbXvMkEaGiK?=
- =?us-ascii?Q?Nf4vhE/9jFqZPdLavjEx6xB0Vgx4y2vjYKoDFp9JhScL8Pgx6LZgRk78AGSG?=
- =?us-ascii?Q?if2J+8gmzz0u/XLVgE08wgzomACzUIzTBg7xJltClTchcpkpjPEh2EldjOmW?=
- =?us-ascii?Q?IuXz61VVbjJe1gOKgxypO2qFHorRR507G1xb7rialSJtphc+AgDbeCNwBylB?=
- =?us-ascii?Q?WHxr/J7BjT2krnJhOp5v3Z66K9Q/tF2zZuN7gi/qPfV973Ygr9uLquw2La5f?=
- =?us-ascii?Q?rf4t+cR2A6aAxEV5kt7K/78UVYJx7cgA/cgllP3HQ/WDTsSKIEUuEZH9qhLS?=
- =?us-ascii?Q?x/QoiLZdopNeIl/STzhfKjGFryuBVWt/2LL0L8jyr0AIT9lgQwWLvG0Wgf29?=
- =?us-ascii?Q?O0NrFfdo/0VWwI8EVV8VjUPQ4O+qfl97Qk2hTUbGYpnSQqi35bKTv62GfXmk?=
- =?us-ascii?Q?0m4gWmz/IVy2QWF0HJmaY9w6Nnv0dPSLIi20f29NA3V45Y9d3VafeHNzzMXG?=
- =?us-ascii?Q?sJRjFnYH9XMamW80hB/Tr3xVWpQjwt8DN/EI5CvZQ0jfNE0rN/T3cJITlm7R?=
- =?us-ascii?Q?+fvuQ3DPmv1fHs3j74cVuY2koKqRlkYYdmNHvYegFa+NABOu8O/5ZWR1zFFc?=
- =?us-ascii?Q?s67aOWV7DS1We7OXoYhBjeu9kf+6E+5++PUbpuaRT9O+xo45OJP3MSUb/a/Y?=
- =?us-ascii?Q?MX5Fwh1q8OrgcLzCPS6tYWVvoFmOUZVwDGoIIrVniw2CI4JFu6EdFJAwOf89?=
- =?us-ascii?Q?YcT/nP5gEEJQWDClQNCkHcMcAzBW2iGWq9hOX6i+0WRuSNDvAK+TLliSD8W4?=
- =?us-ascii?Q?Kglu1iu+t7lqmsumV6j+vqg7c42aGdOjmGG+YF7IX2PJ/7p+0Vj0s8EWLsYq?=
- =?us-ascii?Q?TNGOsG58AhsUfnnuHpKIi7de6jyUSnMUGXjxqM0JsfXID8er3K3qq4H7sWEZ?=
- =?us-ascii?Q?KVj9uGBChNp8EpEqLzCfcQzbxjFD7/0R8ziip5s5R9BN2VZ17K6CiG1n7tCx?=
- =?us-ascii?Q?bRmulWxiikn5/+Wa5i1NJoQEy9JMLO+oL81B14GhcWmjIcKSWBe5?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f57b58e6-a931-4dc2-d207-08df5cfaa03c
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:32:41.2579
+	cJ3XXAUWwwLacI9MLqIEfUj2Q6WJ0cRbw5z0y7y9pYv8XDvkfIHelJ11IPg/8QvbSPrYFhhFGuceg5C0yfulHOSOVNei8bj7t3mYwcFWavIW6jOeGxVZ0jwtCQDOtuc8U8Sm+LbQ4N69+P0sNaljQmWK9kVpCL2QD4tTvL17IHosf6sjci2u3FavIxZyhT889A5RbSIKfZXHYURageDpiLXIVapQ6xtTMdhgDipFap4oekIHsVkm0+CGFCVp5l4077uLq6iWfMX0RthFJcUkyQAFwa/stv9Ak0nfAlIXriC4rYolwWNJLcAmNPQZIf7SF7DvT7/NATQxBOmWkod01w8xUbdq5DzoKrlih3DKaco4TAboIPq1JHzikupzku5mKJ9p97JaAbFcxtn8/3oXJutbIZI+g+ucSJpRkwoFKj/7rI5b0JFHbdNt+44n5h7e
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 11:32:41.9539
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7abc342-5a15-4fc6-8ec5-08df5cfaa0d9
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lkLvEr9I12gyqgkayMsHXAJn/B9LgJOxrIwTJwq4G2Zyb0S7O1y5AiJG6SjM9Z8u6icn+0SegoVXodCwRQqOS/ur4bKVBc9Q01oC1B8o3spVpXMhLh1sVqeyRk5Q1naj
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB14449
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TY2PEPF00005623.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB12705
 
-RZ/G3E has two DU instances that share a single DRM device.
+Hi Greg, Jiri,
 
-Add an RZG2L_DU_FEATURE_COMPONENT flag and use the component framework
-for it. The first available DU instance is the master and creates the
-DRM device, the other one binds to it as a component.
+These two patches fix transmit problems in sh-sci.
 
-If only one DU instance is available, it creates the DRM device directly
-at probe time, as on SoCs without the flag.
+The first patch prevents the transmit-end interrupt handler from
+restarting TX during suspend. The serial core is waiting for the
+bytes already in flight to finish but the handler can start sending
+more queued data. That can cause the drain to time out and the port
+to shut down mid-character. This behaviour was introduced in commit
+268871f4dcd1 ("serial: sh-sci: Keep TX enabled on TEI while data is
+pending"), currently queued in tty-next.
 
-Set the index of each instance to the number of CRTCs already created.
+The second patch fixes an interrupt storm I observed on an RZ/G3L
+SCIF port. A stopped port can still send an XON/XOFF character but
+if ordinary data is still queued the driver leaves TX interrupts
+enabled. The hardware then keeps asking for data the driver cannot
+send until transmission resumes. This problem has existed since the
+initial Git import of Linux, and the reason for me to send it now is
+the simplicity to reproduce it. On an idle port, the sequence
 
-Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+    tcflow(fd, TCOOFF);
+    write(fd, buf, sizeof(buf)); /* buf can be any data/size */
+    tcflow(fd, TCIOFF);
+
+reproduces the problem and renders the system unresponsive. Commit
+268871f4dcd1 ("serial: sh-sci: Keep TX enabled on TEI while data is
+pending") attempted to address this bug but fell short of a complete
+solution.
+
+These two patches cover a part of the delta between v3 [1] and v5 [2]
+of a previous series addressing various problems in sh-sci and RSCI.
+I will send out patches covering the rest of the delta in the next
+cycle, when the timing is more appropriate. Please do let me know if you
+consider any of the patches too late in the cycle and I will happily send
+them at a later time.
+
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+
+[1]: https://lore.kernel.org/linux-renesas-soc/20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com/
+[2]: https://lore.kernel.org/linux-renesas-soc/20261117-g2ul_sci-v5-0-30b58ea18923@renesas.com/
+
 ---
-v10->v11:
- - Dropped is_master from rzg2l_du_device. Added rzg2l_du_is_master()
-   to check from DT whether the instance is the master, on probe and
-   remove.
- - Stop adding component matches on drm_of_component_match_add()
-   failure.
- - rzg2l_du_instance_probe() and rzg2l_du_instance_remove() now take
-   the struct device, rzg2l_du_instance_bind() passes it to
-   rzg2l_du_instance_init().
- - Check the DRM device in driver data instead of du->ddev, and clear it
-   with dev_set_drvdata(dev, NULL) in rzg2l_du_drm_fini().
- - Check info->features directly instead of rzg2l_du_has().
+Diogo Ivo (2):
+      serial: sh-sci: Prevent TEI from restarting TX during suspend
+      serial: sh-sci: Disable TX interrupts after x_char on a stopped port
 
-v9->v10:
- - New patch.
+ drivers/tty/serial/sh-sci.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+---
+base-commit: 058bd97c012b94ddd5e8d8473d0f0763d6627969
+change-id: 20261218-divo-ssgrlpcsrc-2996-rsci-fixes-delta-p1-fcfa3f20c5d6
 
- drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c | 134 ++++++++++++++++++-
- drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h |   1 +
- 2 files changed, 130 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-index 1cc1fc9d0bec..68f30aaf2f35 100644
---- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-+++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
-@@ -7,6 +7,7 @@
-  * Based on rcar_du_drv.c
-  */
- 
-+#include <linux/component.h>
- #include <linux/dma-mapping.h>
- #include <linux/module.h>
- #include <linux/of.h>
-@@ -14,10 +15,12 @@
- 
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_crtc.h>
- #include <drm/drm_drv.h>
- #include <drm/drm_fbdev_dma.h>
- #include <drm/drm_gem_dma_helper.h>
- #include <drm/drm_managed.h>
-+#include <drm/drm_of.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -165,6 +168,7 @@ static DEFINE_SIMPLE_DEV_PM_OPS(rzg2l_du_pm_ops,
- static int rzg2l_du_instance_init(struct device *dev, struct drm_device *ddev)
- {
- 	struct rzg2l_du_device *rcdu;
-+	int ret;
- 
- 	rcdu = drmm_kzalloc(ddev, sizeof(*rcdu), GFP_KERNEL);
- 	if (!rcdu)
-@@ -178,9 +182,28 @@ static int rzg2l_du_instance_init(struct device *dev, struct drm_device *ddev)
- 	if (IS_ERR(rcdu->mmio))
- 		return PTR_ERR(rcdu->mmio);
- 
--	return rzg2l_du_modeset_init_du(rcdu);
-+	rcdu->index = ddev->mode_config.num_crtc;
-+
-+	ret = rzg2l_du_modeset_init_du(rcdu);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (WARN_ON(drm_crtc_index(&rcdu->crtcs[0].crtc) != rcdu->index))
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
-+static int rzg2l_du_instance_bind(struct device *dev, struct device *master,
-+				  void *data)
-+{
-+	return rzg2l_du_instance_init(dev, data);
-+}
-+
-+static const struct component_ops rzg2l_du_instance_ops = {
-+	.bind = rzg2l_du_instance_bind,
-+};
-+
- /* -----------------------------------------------------------------------------
-  * DRM device
-  */
-@@ -189,7 +212,7 @@ struct rzg2l_du_drm {
- 	struct drm_device ddev;
- };
- 
--static int rzg2l_du_drm_init(struct device *dev)
-+static int rzg2l_du_drm_init(struct device *dev, bool has_components)
- {
- 	struct rzg2l_du_drm *rzgdrm;
- 	struct drm_device *ddev;
-@@ -210,6 +233,12 @@ static int rzg2l_du_drm_init(struct device *dev)
- 	if (ret < 0)
- 		goto error;
- 
-+	if (has_components) {
-+		ret = component_bind_all(dev, ddev);
-+		if (ret < 0)
-+			goto error;
-+	}
-+
- 	ret = rzg2l_du_modeset_init_finish(ddev);
- 	if (ret < 0)
- 		goto error_fini;
-@@ -232,6 +261,8 @@ static int rzg2l_du_drm_init(struct device *dev)
- 
- error_fini:
- 	drm_kms_helper_poll_fini(ddev);
-+	if (has_components)
-+		component_unbind_all(dev, ddev);
- error:
- 	/*
- 	 * Don't use dev_err_probe(), as it would overwrite the probe deferral
-@@ -243,13 +274,106 @@ static int rzg2l_du_drm_init(struct device *dev)
- 	return ret;
- }
- 
--static void rzg2l_du_drm_fini(struct device *dev)
-+static void rzg2l_du_drm_fini(struct device *dev, bool has_components)
- {
- 	struct drm_device *ddev = dev_get_drvdata(dev);
- 
- 	drm_dev_unregister(ddev);
- 	drm_atomic_helper_shutdown(ddev);
- 	drm_kms_helper_poll_fini(ddev);
-+
-+	if (has_components)
-+		component_unbind_all(dev, ddev);
-+
-+	dev_set_drvdata(dev, NULL);
-+}
-+
-+/* -----------------------------------------------------------------------------
-+ * Component master
-+ */
-+
-+static int rzg2l_du_master_bind(struct device *dev)
-+{
-+	return rzg2l_du_drm_init(dev, true);
-+}
-+
-+static void rzg2l_du_master_unbind(struct device *dev)
-+{
-+	rzg2l_du_drm_fini(dev, true);
-+}
-+
-+static const struct component_master_ops rzg2l_du_master_ops = {
-+	.bind = rzg2l_du_master_bind,
-+	.unbind = rzg2l_du_master_unbind,
-+};
-+
-+static bool rzg2l_du_is_master(struct device *dev,
-+			       struct component_match **match)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+	const struct of_device_id *of_id;
-+	bool is_master = false;
-+
-+	/* first available matching DU instance is the master */
-+	for_each_available_child_of_node_scoped(dev->of_node->parent, np) {
-+		of_id = of_match_node(dev->driver->of_match_table, np);
-+		if (!of_id || of_id->data != info)
-+			continue;
-+
-+		if (!is_master) {
-+			if (np != dev->of_node)
-+				return false;
-+
-+			is_master = true;
-+			if (!match)
-+				break;
-+
-+			continue;
-+		}
-+
-+		drm_of_component_match_add(dev, match, component_compare_of, np);
-+		if (IS_ERR(*match))
-+			break;
-+	}
-+
-+	return is_master;
-+}
-+
-+static int rzg2l_du_instance_probe(struct device *dev)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+	struct component_match *match = NULL;
-+
-+	if (!(info->features & RZG2L_DU_FEATURE_COMPONENT))
-+		return rzg2l_du_drm_init(dev, false);
-+
-+	if (!rzg2l_du_is_master(dev, &match))
-+		return component_add(dev, &rzg2l_du_instance_ops);
-+
-+	if (IS_ERR(match))
-+		return PTR_ERR(match);
-+
-+	if (!match)
-+		return rzg2l_du_drm_init(dev, false);
-+
-+	return component_master_add_with_match(dev, &rzg2l_du_master_ops, match);
-+}
-+
-+static void rzg2l_du_instance_remove(struct device *dev)
-+{
-+	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
-+
-+	if (info->features & RZG2L_DU_FEATURE_COMPONENT) {
-+		if (!rzg2l_du_is_master(dev, NULL)) {
-+			component_del(dev, &rzg2l_du_instance_ops);
-+			return;
-+		}
-+
-+		component_master_del(dev, &rzg2l_du_master_ops);
-+	}
-+
-+	if (dev_get_drvdata(dev))
-+		rzg2l_du_drm_fini(dev, false);
- }
- 
- /* -----------------------------------------------------------------------------
-@@ -258,7 +382,7 @@ static void rzg2l_du_drm_fini(struct device *dev)
- 
- static void rzg2l_du_remove(struct platform_device *pdev)
- {
--	rzg2l_du_drm_fini(&pdev->dev);
-+	rzg2l_du_instance_remove(&pdev->dev);
- }
- 
- static void rzg2l_du_shutdown(struct platform_device *pdev)
-@@ -277,7 +401,7 @@ static int rzg2l_du_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	return rzg2l_du_drm_init(&pdev->dev);
-+	return rzg2l_du_instance_probe(&pdev->dev);
- }
- 
- static struct platform_driver rzg2l_du_platform_driver = {
-diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
-index 2952c9d7348b..a53d96427c0b 100644
---- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
-+++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.h
-@@ -21,6 +21,7 @@ struct device;
- struct drm_property;
- 
- #define RZG2L_DU_FEATURE_DPIO_OE	BIT(0)	/* Has DPIO output enable control */
-+#define RZG2L_DU_FEATURE_COMPONENT	BIT(1)	/* Has several DU instances in one DRM device */
- 
- enum rzg2l_du_output {
- 	RZG2L_DU_OUTPUT_DSI0,
--- 
-2.54.0
+Best regards,
+--  
+Diogo Ivo <diogo.ivo.sx@renesas.com>
 
