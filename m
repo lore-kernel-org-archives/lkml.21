@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586023;
-	b=xecIIcK0KLflMwe5XnlQD7ASAnIlOja41vOVap/66mIZpNjCzRJyS5+x8yu9DWUDn8gk
-	 k0E2a4ZQqXj9jUYueVIc5ihFNg4OmE0YDBMGnQ+6ESD7jvogBdGkYw/x0d+EBcRwAyTz7
-	 oZDIrTgmGtIMY2Sr1BLo1+CSCt6Rh7eT0ZCJ/Byb1eLzTbS0s3/CTEMuvk1H85v2q7mIn
-	 GB3jSbrBFkY5ziylNmKIcNnjo7sBUZUCIVWmjJR2F3ZMYW1p7IW1UaNlNrgZVkIR2a8BZ
-	 N3yIXGhlMW5ZhhiqznBlWJv7SQMoJ+dlrdiZiS6GtJLMZab1OArALjdNnl2BPMS1aeA==
+	t=1797586041;
+	b=p38sTIkO+y1NDOLwcxPD1gpdzvSLEeDIJ5GEic9fwztas8OvUpOswoRnU4OKbycKYo/c
+	 3yAy4WYBTO1b8J4KuaG+rxf6Utd8qqCxTASnB9ApTkTnkuzpWL0hKllmc3IoeRzm6sV9G
+	 7b7E2GnajT+L1TTiIPS5A07AzxvO9U/JWcU/IOtxf950kF/qNi0dKy+6Ei/zmErSqLQ/l
+	 nawcXjB2JAkx4LBh5DvaZ/7QY+nlgzgkRFLuOnQek4nkQZi8VeYi8vvee8ntMAUPbkHpr
+	 krc+etBiM1beG2OQSqi7dpvIUglmYt1/v7r6DvPB+WSN+StMElbT8WdYwHWWfPiB+CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586023;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
-	b=nontkd3LDYrLtCdindpFsm+fsm5s7S0qOOAxdawiKQbb5ANjpxjxlI4cf3+5FQ7uuqhT
-	 NHBZKAcwnpgyqaA7XldDVaM30J/P2Lhku7umDhfhfr0Dn4zIBNImMQVLRVRynXQJf6EYq
-	 jZEG9v/Dn0hMemQ5HFGqCdp0zDJPRbT88d0JuvBS9ALS+gAoWlrLnYiGfO/wPcxK5sPXf
-	 tOibEFVAHeQwangJq4TqTT4h8LW5fiGcxVQIQNzA/3F9NKvdBfvKKCzfZPvOX3+z3Vwie
-	 1uT/cOsIRdu3e9eKJ+0tn8GANHUrLV0B5ySsXowPL219HWk6Hf6pu/7qm8hcR0I0UNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586041;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WiNv+XFXHaoSsPmZkfxIa90RroFVXWYf/h8PcPRaZNE=;
+	b=GtHnf1XkXdD8a8kxAP8Gprv6qf+FX6WL1i9OsTl2rBiXCCdAPNrHwJTbsgvDb6KmgYMH
+	 mLwd7TDxBvDPcIn+cfjO9tMn+Vo4iAC8Tjg3MQjCB3ZIunwIvOOIW8aHp/lq1p9n1XQe4
+	 esmnFEcUxSEA/EuD2ELNt8GrJjcN4crSe8vuRQAlkpLgeZxqDrbXVTEnMZWxNza6LxkpT
+	 /Tx3h8GaQpzeS2yY+vENv4g7Uf7QM1rMGVlX+Un9ICD1vH1yl81DpaFCCr6m0zRdqwRK2
+	 scNKannOkvB4zWcQw4yD5XT+abHIMDNNuKY/CUZ3gdCoAXX7SKG9svOKKy6pye6hdyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kwiboo.se;
-	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMDyFU5x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4F9606A32D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4F9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F54606A32D;
+	Fri, 18 Dec 2026 09:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
- t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
- b=cRvpflEJ1fkb6RPYDjrEwRqwwojVjZmrd1XuoX7LF56dHlyIRlVrZq3AS64otODB+TRH4JSN8
- Blj4etQ0uhouTjMvHvkc3P9E1b10MktgClAEyjJHtrjNPfEWO1bGk8OmXzUB0t66Vrvx5pcg6e9
- zcn80nUzlvI5yFX3WFQa5b1w+pHWsm/efj5uDx/yuLeYxARCMa5JWHgeCpkfHFeWrySH21pV4tm
- f+0W18Ct5RDaKEVyjUvL6gAuzxBeB0VEPtZDh4GoG1PSSFoZvKEj9N9s8/WKDK8KhLRPtMhUBC8
- tz0JCWNrQRVI/fwU2DcmjW9HCtD4oWiLuwusK9O8qyJw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
- b=LI0pH0crwDOkIZqabnW7X+YsRiRZnxHxFpCg97Ei4ejVPIr8/xPxC+JVgsGukOXxciVnWNZRW
- np4MY7Lmtq1mqY+9VWPS0pY5PdAD8j28LSzD5tRkVpRD9bkYXYf5Nc8wxhDoECtm52RhdUrxKtN
- FrU46nyODqnzxMuTANk9VTc=
-CFBL-Feedback-ID: 6b24fc59683c95212928beb6:ded536d64ad2593630f0bb370a1e3045
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b24fc59683c95212928beb6
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
-Date: Fri, 18 Dec 2026 10:26:45 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fMDyFU5x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827071F000D9;
+	Fri, 18 Dec 2026 09:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586041;
+	bh=WiNv+XFXHaoSsPmZkfxIa90RroFVXWYf/h8PcPRaZNE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fMDyFU5x4dC8tTFn0dRX58k3lfcHSwOA0IvCbxii+Kshq8riP3ZMYWrv/Vrp32Zbt
+	 leGDNgJ7nh0uuHL1QFkoIl2jwmnjtm8XaeRWciWaZl4BVkYaXNfJGT8Iat3ZepYA9q
+	 CrVxrJUjY0fOzH6XHzJSIBXK3qSJPmY2B6UanabHlvalQ/aLNzACUHC0urC2CX463P
+	 x636+sj7CetgQ94lB4BJybb58sVQ+4DIyR7jnd25WJ0wvIAmoEl2TRLeYW9K5+SZOL
+	 hJ9wlqA8e+LKKnh49en389k8FQEGEtNTR8GcD72UMxSk7wXrIlhstctPqU8xRziRiU
+	 d4nJ9v9y9w8tg==
+Subject:
+ Re: [PATCH] net: marvell: prestera: Destroy the software FIB cache only once
+From: netdev-bot+sashiko@kernel.org
+To: 23159100078@stu.xidian.edu.cn
+Cc: eladv6@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org,
+ byu@xidian.edu.cn, 26031212453@stu.xidian.edu.cn
+Date: Fri, 18 Dec 2026 09:27:20 +0000
+Message-ID: <179758604004.3147.11835137083749827914@kernel.org>
+In-Reply-To: <20261216062550.2959-1-23159100078@stu.xidian.edu.cn>
+References: <20261216062550.2959-1-23159100078@stu.xidian.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,114 +64,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
-Content-Language: en-US
-From: Jonas Karlman <jonas@kwiboo.se>
-In-Reply-To: <20261217001735.3242899-14-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Midgy,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 12/17/2026 1:17 AM, Midgy BALON wrote:
-> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
-> bus, so the page tables themselves must live below 4 GiB; with the
-> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
-> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
-> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
-> allocation and the DMA mask need constraining.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-Is this correct?, I recall [1] that rk356x incorporate two IOMMU
-revisions. One that does not have this limitation (i.e. VOP) and a
-different revision that have this limitation (i.e. NPU).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-If I recall correctly there was no issues to use DTE/PT in >4 GiB for
-VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
+- [High] The fix is incomplete.
 
-The rockchip,rk3568-iommu compatible is for the revision that support
-40-bit DTE/PT. What you likely want is to add a new compatible to
-describe the iommu revision that has the limitation you describe here.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the
+  `prestera_router_init()` error path frees `sw->router` without…
 
-[1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+--
 
-Regards,
-Jonas
+net: marvell: prestera: Destroy the software FIB cache only once
 
-> 
-> Select the ops through the match table instead of overriding them in
-> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
-> fallback compatible, so an of_device_is_compatible() check in probe
-> would downgrade those SoCs to the RK3568 ops as well.  List
-> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
-> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
-> a 32-bit DMA mask): of_match_device() picks the highest-specificity
-> compatible, so each SoC gets the right ops.  Matching on the IOMMU
-> node's own compatible also covers RK3566 boards, which share the
-> rk356x device tree nodes.
-> 
-> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->  1 file changed, 27 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-> index 1fa3110b1..53f74fbec 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->  	.gfp_flags = 0,
->  };
+This patch removes the second rhashtable_destroy() of kern_fib_cache_ht
+from prestera_router_fini(). prestera_k_arb_abort() already frees the
+entries and destroys that table. The patch addresses a KASAN
+use-after-free reported during QEMU fuzzing.
+
+Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
+
+> diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router.c b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+> index 44c9c1fa31891..2cb734c6ef228 100644
+> --- a/drivers/net/ethernet/marvell/prestera/prestera_router.c
+> +++ b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+> @@ -1634,7 +1634,6 @@ void prestera_router_fini(struct prestera_switch *sw)
+>  	prestera_k_arb_abort(sw);
 >  
-> +/*
-> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
-> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
-> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
-> + * still carry a 40-bit PA (see rk_mk_pte_v2).
-> + */
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-> +	.pt_address = &rk_dte_pt_address_v2,
-> +	.mk_dtentries = &rk_mk_dte_v2,
-> +	.mk_ptentries = &rk_mk_pte_v2,
-> +	.dma_bit_mask = DMA_BIT_MASK(32),
-> +	.gfp_flags = GFP_DMA32,
-> +};
-> +
->  static const struct of_device_id rk_iommu_dt_ids[] = {
->  	{	.compatible = "rockchip,iommu",
->  		.data = &iommu_data_ops_v1,
->  	},
-> -	{	.compatible = "rockchip,rk3568-iommu",
-> +	/*
-> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
-> +	 * compatible.  of_match_device() picks the highest-specificity
-> +	 * match, so listing the SoC-specific compatibles explicitly keeps
-> +	 * them on the plain v2 ops.
-> +	 */
-> +	{	.compatible = "rockchip,rk3576-iommu",
->  		.data = &iommu_data_ops_v2,
->  	},
-> +	{	.compatible = "rockchip,rk3588-iommu",
-> +		.data = &iommu_data_ops_v2,
-> +	},
-> +	{	.compatible = "rockchip,rk3568-iommu",
-> +		.data = &iommu_data_ops_v2_rk3568,
-> +	},
->  	{ /* sentinel */ }
->  };
->  
+>  	kfree(sw->router->nhgrp_hw_state_cache);
+> -	rhashtable_destroy(&sw->router->kern_fib_cache_ht);
+>  	prestera_router_hw_fini(sw);
 
+[Severity: High]
+With this line gone, does teardown still hit the same double destroy one
+call later, in prestera_router_hw_fini()?
+
+drivers/net/ethernet/marvell/prestera/prestera_router_hw.c:prestera_router_hw_fini() {
+	rhashtable_free_and_destroy(&sw->router->fib_ht,
+				    prestera_fib_node_destroy_ht_cb, sw);
+	WARN_ON(!list_empty(&sw->router->vr_list));
+	WARN_ON(!list_empty(&sw->router->rif_entry_list));
+	rhashtable_destroy(&sw->router->fib_ht);
+	...
+}
+
+rhashtable_destroy() is just rhashtable_free_and_destroy(ht, NULL, NULL).
+The first call frees the bucket table through bucket_table_free() and
+leaves ht->tbl unchanged. The second call would then read tbl->future_tbl
+and tbl->nest from freed memory and kvfree() the same table again.
+
+KASAN stops at the first report, so the kern_fib_cache_ht splat may have
+been hiding this one. Would the same fuzzing scenario now report a
+use-after-free and double free of fib_ht in prestera_router_hw_fini()?
+
+The prestera_router_init() error path reaches this too. Every label from
+err_register_fib_notifier down to err_kern_fib_cache_ht_init falls through
+to prestera_router_hw_fini().
+
+The extra destroy seems to date back to commit 1e7313e83ef7 ("net:
+marvell: prestera: Add cleanup of allocated fib_nodes"). That commit added
+the rhashtable_free_and_destroy() call but kept the older
+rhashtable_destroy().
+
+Should the redundant rhashtable_destroy(&sw->router->fib_ht) in
+prestera_router_hw_fini() be removed as part of this fix?
+
+>  	kfree(sw->router);
+>  	sw->router = NULL;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+commit message says the prestera_router_init() cleanup can stay as it is.
+Is that error path safe against work the notifiers have already queued?
+
+register_netevent_notifier() succeeds before register_fib_notifier() runs.
+register_fib_notifier() replays the whole IPv4 FIB through
+__prestera_router_fib_event() before it can fail. Each replayed entry
+queues a work item that holds sw on the global prestera_owq:
+
+	fib_work->sw = router->sw;
+	INIT_WORK(&fib_work->work, __prestera_router_fib_event_work);
+	prestera_queue_work(&fib_work->work);
+
+The registration can still fail after that in two ways:
+
+  - a later GFP_ATOMIC allocation fails and the callback returns
+    NOTIFY_BAD
+  - the dump is inconsistent FIB_DUMP_MAX_RETRIES times, which gives
+    -EBUSY
+
+The unwind then does:
+
+err_register_fib_notifier:
+	unregister_netevent_notifier(&router->netevent_nb);
+	[ ... ]
+err_kern_neigh_cache_ht_init:
+	rhashtable_destroy(&router->kern_fib_cache_ht);
+err_kern_fib_cache_ht_init:
+	prestera_router_hw_fini(sw);
+err_router_lib_init:
+	kfree(sw->router);
+	return err;
+
+Unlike prestera_router_fini(), this path never calls
+prestera_queue_drain(). Can the queued work then reach the freed router?
+
+__prestera_router_fib_event_work()
+  prestera_k_arb_fib_evt(sw, ...)
+    prestera_kern_fib_cache_find()
+      rhashtable_lookup_fast(&sw->router->kern_fib_cache_ht, ...)
+
+prestera_router_neigh_event_work() items queued by the netevent notifier
+in the same window look like they have the same problem.
+
+Some work may run before the failure and insert prestera_kern_fib_cache
+entries. This path uses plain rhashtable_destroy() with no free_fn, so are
+those entries leaked, along with their fib_info references and HW objects?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216062550.2959-1-23159100078%40stu.xidian.edu.cn
