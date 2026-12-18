@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591039;
-	b=0ReQcyj0zcXbWAsS3GvkCwbSSYp62/fcVhcs+zoh45e9yTfEPqlzH8eg5IMq8JsusfYe
-	 xRZxK3P7HyoGTVXir5Z/Bfb4mE3DwrIw3KSPkoRM2n/Avn/TnEPeG8MfE1fFmUuswLWnj
-	 5BI2hPfg9BphnZm0yH0St8BXHiyHp0T+BXwnp+BRe51Sq9LCHmqQvP21JFlPjigWnxAO+
-	 mzziJ3hESiIeuHHXbYgt/ckBuUQONYnqZYEEvLx5hqSP0S7oo7NzeDrX3Z4ItVWhvnSW9
-	 Yd6dvQ8uTmiP4xsiJKwdFRXqQyEWg2epTa4zvwazvwEsbl9lEvjkzRjyXVYrVI0Q6Dg==
+	t=1797591097;
+	b=knfvMu6+bmyA3EXSLNx+eu2E6nEu1gLu0RL9fY5twGaGnIXNnhg6O9hys+LY2K5qRMch
+	 lldv5IPdx1fZNuYs5tzuuo74hm1V+viYBs9VzCXI7NBtYbMyg5DcHnxlOQvUlcDqynKD1
+	 +ftZXBJD9A975xOcSfY9jOviwRmHZptFevwaNOXYIv560uVM1WyXNoSY4oGXQXmHV5OmR
+	 FvSlZDKKErndZfh5RuxDsZyOAPZkrzENC6QcHSYlP47SbzTypFm3nWdaEaLEICZrg6QVb
+	 xqIfpCCecWuftniIZ3aS9g8FB4E3P+eX6rSnBeND1ZS4YMdMmub8fnZgP2KXc3qSCuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591039;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
-	bh=HzanHd8rMOqkNGG7itv7aYyyANKIwqGl30/ugq/eDPA=;
-	b=y7tYjkAl9Muey6gM988rEjQtCDZ99pi6Id4J2UdYvPDQPoFehrmCYXwo3zCFqYLnFrzi
-	 qUWQtdpXNr6rreA9yLPkczECW7F6Pt+aSSMsIReAxk48PllGWQGNQHeYbHXu9nosv8+g9
-	 ejfj4JlMnCRGBxTzdejDsU/8vbLWbTpcQ/EG/7fRlwgXXjCfuL4Nn8smYuzDiTLYri0SL
-	 jdOltAWzrVoZsntXXfn+NSY552kkx8Dr3nexESdrv1OD126PeAZRonvXLN3MPqy4ExuLF
-	 ISa7XTcpjY9y2KnX3XcixNv/Mg6MYLg0CpP9nT5OCALf8wRZ6qHeCxzPb7XkNEvpo0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2t8zFhNbMbeqSn8ZkGtrbHErCkv0HIfbx+MSwn96L0g=;
+	b=el2/1GzvaYSzAYjTo+eevS8nYCHJ+vsjeo30n88u7qDEWHOJZ/1t3nD5ws6mXSMwiu9a
+	 LjQNt6sUPsQyWbl62J1kissN7H2fQBWuQa7ALjGMhJuTSPZCjNsiumvOx1YxVKN4Sg8Q1
+	 bE7ASIiZaPeC0uhXSZXwXwbAjmunxzkvrTNtMcHTQtAOTVKdArFI0DAkOQLYAb2UiGbgs
+	 +f3SXg5jfo+u2wPhStXmXuCRtDQEM+cEboJ5CKx62FfIdU6iwkSQrxNamy/jLdXY0A1k8
+	 etJnvWOrrQU9pOTeNMa2thIuX9fV7C9fsII0vqcqrm4wXgwWOvWDNgIYxQWaushvh9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=MD78uyrY;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E1D606A333;
-	Fri, 18 Dec 2026 10:50:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E1D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XikBZmCp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5120D606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5120D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=MD78uyrY
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xeVXp-0001ac-Ql; Fri, 18 Dec 2026 05:50:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=HzanHd8rMOqkNGG7itv7aYyyANKIwqGl30/ugq/eDPA=; b=MD78uyrYnzqNDazn0vk/
-	Kibl7wAqDiJj3OXLFReueEON8SX48ik7iQ2ZJv1yUu+Y+TRBtMfV80Nqr6OPgY1fC4ylAo0BDVOFW
-	K5M+TtN1QQrInt/JBPDqHR4/ev4IDa7dqrgNnP+RUpMx+IWKXy4k2FE85UFolayz9xK4QzgDuFmmC
-	ySKJx0ovUHAKj1QJD4/ehCQh5aw75XHirzn/FXqWKVcntuy402ZlggKyDTcvwrWhPQXsFLE61jHx5
-	RqUiE5C1pO+B9LBh4hKaKhAediZd6u1Xt+epzc9JOAQO7UGlYy33VIY4iwzOAnqZXn5aQHijleEIL
-	x1oURHXN7IkLVg==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    Helge Deller <deller@gmx.de>
-Cc: David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Rob Clark <robin.clark@oss.qualcomm.com>,
-    Scott Wells <gscottwells@protonmail.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-fbdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH v5 3/3] drm/fb-helper: Keep blanked outputs off across pans
-In-Reply-To: <cover.1797587418.git.j@gnu.org>
-Date: Fri, 18 Dec 2026 16:18:25 +0530
-Message-ID: <c962204d5f4efd2f319dc244edf6e29231373ebd.1797587418.git.j@gnu.org>
-References: <cover.1797587418.git.j@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XikBZmCp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE0F1143D;
+	Fri, 18 Dec 2026 02:51:33 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.81.85])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8C90D3F86F;
+	Fri, 18 Dec 2026 02:51:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797591096; bh=gR39s1zVHql4WVyY2geN+GaoP44jShmJRLT9TAN19jw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XikBZmCp8P4FuB5BZKlXlFmQWtH+WRcrfCU+CgcNLywkygPpp26MUsjcEJPr77C/H
+	 QA/Uhj8GPoDdQd9rbHBnbKXihYiI7t8Ev0HmrvnyHgtGzEL4Q+N3HDuKf5/rvaw3L8
+	 6R+ZAXK7X31SILKqUJbcLTi8uBxk0WhEdtr6XXOg=
+Message-ID: <1b90cff4-7d70-43ea-b9dc-abc5a34a06af@arm.com>
+Date: Fri, 18 Dec 2026 10:51:33 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,82 +53,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH 1/2] arm_mpam: register native MB_L3_MAX control for the
+ MB resource
+To: Ping Li <leeonion.muyu@gmail.com>
+Cc: James Morse <james.morse@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org
+References: <20261218062553.2576568-1-leeonion.muyu@gmail.com>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261218062553.2576568-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On atomic drivers, a pan commits the fbdev client's modeset with the
-CRTCs active, which lights a blanked fbdev's outputs without telling
-fbcon. fbcon pans on a switch between text consoles, which doesn't
-unblank the console, and fb_set_var() pans after each mode set, so
-running chvt is enough to light a blanked display until a key is
-pressed.
+Hi Ping,
 
-While fb_helper->dpms_mode isn't on, check the new offsets with
-drm_client_modeset_check(), so that offsets a CRTC can't show are still
-refused, and skip the commit, leaving the offsets stored in the
-client's modesets. Committing them with the CRTCs inactive would need a
-drm_client_modeset_dpms() for callers that hold the master lock, as
-drm_fb_helper_pan_display() does.
+On 18/12/2026 06:25, Ping Li wrote:
+> Hi Ben,
+> 
+> On 16/12/2026 11:01, Ben Horgan wrote:
+>> The resolution should be dependent on what the hardware on the
+>> particular platform supports rather than the finest granularity that
+>> the architecture permits.
+> 
+> Agreed. Your prototype derives it from cmax_wd; for MBW_MAX the
+> equivalent would be 1 << cprops->bwa_wd. My side should drop
+> MPAMCFG_MBW_MAX_MAX + 1 and follow that instead.
+> 
+>> The native MB_<>_MAX control can be handled much the same as the
+>> cache maximum control which I have a prototype of here [1]. (Based
+>> on Reinette's previous rfc) I'll have a look at rebasing but please
+>> let me know if you have any comments or concerns with this approach.
+>>
+>> [1] https://gitlab.arm.com/linux-arm/linux-bh/-/commit/01eeb5f752e8026dcd8e6b8ecd7c9b7fcaed0de0
+> 
+> Thanks, I went through the prototype. The approach looks good to me.
+> One small issue in the code: when registering both CMAX and CMIN,
+> RESCTRL_SCALAR_FLAG_LINEAR is set on mpam_ctrl->r_ctrl.scalar.flags.
+> Should these be cmax_ctrl and cmin_ctrl respectively?
 
-Claude Code (Claude Opus 5.5) helped me identify the cause and write
-this patch and its description, in a session I started to find out why
-a blanked laptop panel stayed lit.
+Ah yes, thanks for pointing that out.
 
-Fixes: 1edf0269f02d ("drm/fb-helper: atomic pan_display()..")
-Signed-off-by: Anush Veeranala <j@gnu.org>
----
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 14 +++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     |  6 +++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+> 
+> Registering the cache controls directly in r->controls also looks
+> simpler than my emulated_by approach. In the RFC version my patches
+> are based on, native mode is offered when a legacy control has backing
+> controls in emulated_by. With MAX/MIN directly in r->controls, how is
+> that relationship established so that native mode is still offered? 
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 63bc96cff..7b9d2ee54 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -1275,7 +1275,16 @@ static int pan_display_atomic(struct fb_var_screeninfo *var,
- 	dy = var->yoffset - info->var.yoffset;
- 	pan_set(fb_helper, dx, dy);
- 
--	ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	/*
-+	 * Keep blanked outputs off, leaving the new offsets stored in the
-+	 * client's modesets. Check them now, so that offsets a CRTC can't show
-+	 * are refused here, as a commit refuses them, rather than making the
-+	 * unblank's commit fail and leaving the outputs off.
-+	 */
-+	if (fb_helper->dpms_mode == DRM_MODE_DPMS_ON)
-+		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	else
-+		ret = drm_client_modeset_check(&fb_helper->client);
- 	if (!ret) {
- 		info->var.xoffset = var->xoffset;
- 		info->var.yoffset = var->yoffset;
-@@ -1317,6 +1326,9 @@ static int pan_display_legacy(struct fb_var_screeninfo *var,
-  * drm_fb_helper_pan_display - implementation for &fb_ops.fb_pan_display
-  * @var: updated screen information
-  * @info: fbdev registered by the helper
-+ *
-+ * On atomic drivers, the outputs of a blanked fbdev stay off, and the new
-+ * offsets are stored without a commit.
-  */
- int drm_fb_helper_pan_display(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 7f598d9d2..95349ee4c 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -191,9 +191,9 @@ struct drm_fb_helper {
- 	 * @dpms_mode:
- 	 *
- 	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
--	 * forced restore. On atomic drivers, restores that aren't forced keep
--	 * the outputs in this mode, as nothing tells fbcon that they turned
--	 * them on.
-+	 * forced restore. On atomic drivers, pans and restores that aren't
-+	 * forced keep the outputs in this mode, as nothing tells fbcon that
-+	 * they turned them on.
- 	 *
- 	 * Protected by @lock.
- 	 */
--- 
-2.47.3
+Hmmm, for MPAM the only control that needs emulating is MB by a MB_L3_MAX which is what you've done. For CMIN/CMAX these
+are new controls and don't have any existing to emulate and so I just added them directly. In effect new controls should
+always be in native mode. Does that cause any problems? For MB_L3_MAX (native version of MB) using emulated_by seems the
+way to go.
+
+If
+> your rebase handles this, the extra backing-control domain handling in
+> my patch 2 can be dropped.
+> 
+> Finally, the prototype currently covers CMAX/CMIN, but not MBW_MAX or
+> the corresponding conversion helpers based on bwa_wd. Does your rebase
+> also cover MB_<>_MAX? 
+
+No.
+
+If so, I'm happy to drop both of my patches and
+> help review and test your version instead. If not, I can provide the
+> MB_MAX part following your cache approach.
+
+If you have the MB_L3_MAX part that would be good.
+
+Thanks,
+
+Ben
+> 
+> Thanks,
+> Ping
 
