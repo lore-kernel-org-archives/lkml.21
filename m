@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571633;
-	b=iub5if6z20VKfQjD6xArZa6fDmx7B2bs/TChecPufzK3tWIalj2OIe4P5xILhCZLRhrV
-	 bqRghiOBo6TKkT8I0LjHcd3rdVGSCK0+EpJ3B/g75+AfhFd3UxIT33+9aUiMhPNmIFGdY
-	 V47uF6xNKtWtwLouYZsrMVQ3fS4zX8qf7kj1k86IPqi+2xeBY7bfVVTX84mdmf8I8+IWM
-	 7WMsrcbdzki12sDYo+oVHr/RchKMifof96X6qEnC0jQJBDue4rXYs+jnH8XGuGj3eE8mN
-	 DplkcF34MGOknX3+FTa8tOQvKuxXgBPchubVfqSYpS/B5ZNo6/pLsmBeqbsJiJ3HhcQ==
+	t=1797571767;
+	b=XfDcHG09ygDfgsF5k0BJRlfpVO6s+K36W24hgB2R2oar0GYbCWs5mRuhiSHEx7/X1dDN
+	 dY1AAFNLFbaH8Y7hyy4sxcu7g1LIc8RsGXzWxKBJrDN3TLRrFZzpmp/TJFrUdVYazWV1P
+	 C9nBu0dnNhR0YMNW4ZTpx9toREOaScmy/2uI+VhpCzXjdPaRH3jQw+dp2DYTThckH83xC
+	 /6jwEDnzvflJ60E7bFPNrLP73+Y5BwHYi2XNVqlyZEtwKnkJjyLVdZP/N7S2DTOE6l8oS
+	 ibNlSEBiEi/rIdzjh0Q8jVyMCPeBMGIX0DhYKiFwuOQkw6rd1w1BOqwNE+UKAErKrkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571633;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=7n5NAaaGp5b2mJsBlWzSpafVKIR7xegqWl1fX5JFczk=;
-	b=4UgTj+k4FRmcGhLcopOM89loLRCMTEvjAsRMQAFudKz5WgZsqa0XU/NPtG6yPzwGrYQG
-	 OCLeh44RQuPvwOzen1sCSVBih0FgEOX/WX0srJMwJt/zb8ifVJKYQXwiqqXlbYRj43cvf
-	 itxie1AJ21DS9hw2AvIOUvqb25MUjHabSIWbEq15TLTWp2UlZ5kM3/2xa+orsBVV/si2U
-	 C7B4XNP+m1vLMKcebAy301F78uPcMJAVbga/CrJXUUck8Psid2e0e4Bfm6MFOdMpVZPIY
-	 qMvjz7bGCyqlNGIpDx0ZElcoZ7NbltAFCh0UBn4mgIM9oZ6UWc3Gk3rCO8tnik2Pu5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
+	b=kluSuQpEz+UmJdZnvE0Yri4gnApxtOl/1oqO8+uR74YDFNYWXA3JmbhuyYUfzFFh1eQZ
+	 f7Rjxrjz2cUr/WLxsHRd2HGoP9QvWshy3DdN6pxKTkUJsaWNv1FZgty7MubVGDeyHv2no
+	 YRJk72Or4KJ0sC6hHAN+BgKImtsGzbiu8k2/lvNkprmIFpDwwevXwH7gQFgKfLw3v7TeS
+	 Fk2XkuW9SUmDGKJt9oZfTUrFo09jzlU+Dy8uO5kUic+xYkwCKBY2IJjBO7Gne8M7Wg/Wu
+	 mPVfi1Wy5ZRBEgTiU20QUVKi+amRaoJwgk1c3ukxI6cfbC5zIK+CGbf/udLhx+8DLMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lxHt3HBY;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB0DC606A31D
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0DC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2B1606A31D;
+	Fri, 18 Dec 2026 05:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=lxHt3HBY
-Received: from localhost (unknown [4.194.122.136])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 689F020B716C;
-	Thu, 17 Dec 2026 21:27:07 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 689F020B716C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797571631;
-	bh=7n5NAaaGp5b2mJsBlWzSpafVKIR7xegqWl1fX5JFczk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=lxHt3HBYsT6d7OUEuMfqSrOI3lUdXlZ1OBCfU8YSK7PSZdyAJk4JmVAMS1CYPUISo
-	 jPaxvODy+ysAA0gFlkcOtTuMgr7+EX+u/NwyHIovPW9OvNOGIi9o3CWeEJeMZkpsvU
-	 8NMm4pmI+hGOMNQTpEjIEpjR1LQE8jeIAR/vFjDY=
-Date: Thu, 17 Dec 2026 21:27:02 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: John Garry <john.garry@arm.com>
-Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
- linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
- Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Jason Gunthorpe
- <jgg@nvidia.com>, jroedel@suse.de, mrathor@linux.microsoft.com, Zhang Yu
- <zhangyu1@linux.microsoft.com>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
- transition
-Message-ID: <20261217212702.00001695@linux.microsoft.com>
-In-Reply-To: <8b743f47-180f-4d0d-8402-46a3cba2d586@arm.com>
-References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
-	<8b743f47-180f-4d0d-8402-46a3cba2d586@arm.com>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730071F000DA;
+	Fri, 18 Dec 2026 05:29:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797571767;
+	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ONRWIdFeGVbC5l006gLZBuL8ecWzDsAUGb/ybDBmpOo+QT+GT+liBEPwd+MKU9X1r
+	 1Ahyv6VkXUrikVizyxVDc9ad3h/BZDDKj4IFQHOToh4Ke1j6QNoLPE36vW8vixSBpi
+	 ne892O/VQWdwZ2loNFuXQbjsiUc3+lhUdXSUy3vPfn3wfAS5je3uzD/DfWXkjpnJ/9
+	 ySe007fQTs4JJz7N1gQwJ+eifa+LldL/jp83rzVGHutociebK1gO+BLpwxk47c/4E7
+	 TyJiE4ZlBHrxfCUONo4WVgmdQVtBhi8bGaGlLCUiOyJ3WuwHuEMW6nx82OwttVoIeF
+	 q0ETpvYQx7AbQ==
+Date: Fri, 18 Dec 2026 06:29:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] dt-bindings: media: qcom,nord-camss: Add Nord
+ CAMSS
+Message-ID: <20261218-bald-sincere-muskox-599a0f@quoll>
+References: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
+ <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,47 +63,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
 
-Hi John,
-
-On Wed, 16 Dec 2026 08:08:59 +0000
-John Garry <john.garry@arm.com> wrote:
-
-> On 12/14/26 21:58, Jacob Pan wrote:
-> >   	return -EINVAL;
-> >   }
-> > diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> > index b486b8bbd1fc..15fb580609ad 100644
-> > --- a/drivers/iommu/iommu.c
-> > +++ b/drivers/iommu/iommu.c
-> > @@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct
-> > iommu_group *group, /* We can bring up a flush queue without
-> > tearing down the domain. */ if (req_type == IOMMU_DOMAIN_DMA_FQ &&
-> >   	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
-> > -		ret = iommu_dma_init_fq(group->default_domain);
-> > +		gdev = list_first_entry(&group->devices,
-> > +					struct group_device,
-> > list);  
+On Tue, Dec 15, 2026 at 06:06:49PM +0800, Wenmeng Liu wrote:
+> Add bindings for the Camera Subsystem (CAMSS) on the Qualcomm Nord
+> platform.
 > 
-> There is a later check for no devices in the group when we don't do
-> this special transistion:
+> The Nord platform provides:
+> - 5 x CSIPHY
+> - 3 x TPG
+> - 3 x CSID
+> - 10 x CSID Lite
+> - 3 x VFE
+> - 10 x VFE Lite
 > 
-> /* Otherwise, ensure that device exists and no driver is bound. */
-> if (list_empty(&group->devices) || group->owner_cnt) {
+> The CSIPHYs are separate CSI2 PHY devices that carry the PHY supplies,
+> so CAMSS itself has no supplies.
 > 
-> Please check that.
-I am not following. The check above for the shortcut transition is
-reached only if the list is not empty. Because under the same group
-mutex, default_domain gets cleared when the list is empty.
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/media/qcom,nord-camss.yaml | 394 +++++++++++++++++++++
+>  1 file changed, 394 insertions(+)
 
-Maybe I missed your point?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> 
-> > +		ret = iommu_dma_init_fq(group->default_domain,
-> > gdev->dev); if (ret)
-> >   			goto out_unlock;
-> >   
-> > --   
+Best regards,
+Krzysztof
 
