@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797602388;
-	b=aML21D+bnQaDG3Zbj7CW96DrvhzSYJ6If4CQ+78pYwXaomxYHtbAIxwhQNjFesSthwx+
-	 QVLGtM1xS0rEZUZebE7oV1apxoOU0f32KRVOjA4IgncdIjcqd74u77dSpQ49woJlQhKTy
-	 nTDb06mB4+/X9HCRhcRdd0ijSnjmt0GwyBnGQCktkaeXd6hvxFOyclfMJrg9VfewF9XPT
-	 APwbkom1RHR37ZIxDk81LWbjl+75bVR6tFaIe4zH2RpQ5eHamXBLTdqp8e68zOoNmhzp8
-	 LKfa+pKX1uuEGBXxbJzmAcKMYeCURfUY0rA+/TwEFn+f287nTHd0lqTXf/HwWWPKgfg==
+	t=1797602400;
+	b=YsP8ux/IN9i0UTvQL4na/pHea3nTi8GAPqQpmfnJeC6ILoR2VeALYeb3tQ834TASl5W/
+	 Gab0IIn4NHn4v7okRBr1AmRR7eI5MRR7tZTLrtKHU9WOM3l8wRrz4nG0M6fx0KfIgEA5+
+	 Z/73f6zXQc1y/au1GiJ4PEzyG544EqIeTbuf9qSMNkJVws2I//LmRnQhJG0A7DGr/w8Jm
+	 AFpSNl0G7wxIgskTJ+wtUPFnAmCQNk4hYptfEnTb1ltCwlFFlqdFXmh8yuvZSwVqvWOJN
+	 z+ZuKguv2mB97My3VIrX8cMVvbT/kvweEx19Vot2xRW/bE84+B01Es/DuIhpJWJLj0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
-	b=KAiiMJMA/TKDG8Y+LGAWQNTxDtZssW6uS3nylIvv7wmf7RzWEnuKmp105OGPvFBw7k3F
-	 xhRpUa1hcJi0KH59YAudkYoLUPbLN4FBTYigzRme43xnEpj8IT33zIZmy2C1fce+iA57B
-	 iBcUTxoEjd4dG411M8dnY/efJNpc6g19WoBgrVOnIsem12KaLaXhcsJztCsG56YQaAZdo
-	 vuxAO5+shVwpYIbSin4Z6bcOu8+omdANsrTGujK1rDm1CpXhPE1n4bBG5fWBi3mxd3gik
-	 gqq2W2mzaxe2IKQJpliNf7KcGxWfY9GT9+EXYHONQVfXSYuxlWr7Kk2CgvT/lGJBpxQ==
+	bh=ZKweFneTP6Pak3qQkeBFwRsRBWmhegxAfiFOigPcvJc=;
+	b=fkn1UTpGdAfYOCAXxlqw234aW6lk/yntvwBD/JoLr/5v01OqeQeiw84JkxQkGWz+gkvS
+	 btzbwORj7MTcz54W+7nStEFSBay7cj+QZpNbxiDKgL0Rwp9nFDiPn1UAZne0G1xam2MUw
+	 PAcXrqVE7oIwYg0gQMAHOZg5BmY20wKQb3WQWqXKp1czSktLqR2cK0968vKu0CuLmOC1x
+	 UYnfFjr0AoqJM9yQcXaWt/Yzp3W/asrUjXfujRz7RahuiGi5BPnu3QqcBQPVSItEVzq5b
+	 m4PdBfns7begLnXteNmELpJhuYOMjn3VkoCfrcyv8XgP5wtETmTE2AQYQAA1NPoBEgg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYA7h6Mw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HL8ZP7x9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E22B606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E22B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145E7606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 145E7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYA7h6Mw
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2577703c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:59:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797602387; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HL8ZP7x9
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2577964c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:59:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797602399; cv=none;
         d=google.com; s=arc-20260327;
-        b=ZZE3xlcIaDlRJ0uFLunaNFyY5pakGZGDr7hglg1TxJx2VlBNV38znlsiagXII+aNim
-         RI0Dyh/O8ueBTEQeEFyILGy/h0vf91z9AwWUKhSfqnjUM4DH2gR+GY76lfOyDDROZsni
-         WvwN9uTx+mrE1c3OhFGHgQ69vrV4RhZovfI9Cd5T+djdXu63a5cL9KtdfqXiJnMwZn1N
-         kSgIAPf/4gUWj4JWrnc+jeOa3k+l1S119tMXU67z4vQlIr2i8wefgACNjQLmtqqcRsct
-         Nj1SvUGSqcVmZ2N3o1EsckxBZViYRghzuS3R4SFL3FLn0hakmezDu2VdYl1QuDMS+Ubt
-         m+UQ==
+        b=MLMWX0AkEb0xoN5UqkKfTv+v6HpR6UWWpDQ525wRN3DVtT+zLeLJFR8HGBnpJLDpBe
+         Htg2RTHtwAuhlnqxuJoEXnrXohbgIV9BZdfB4n/OqCeN4IMGC1ds9m1anwb3b8MvuaR0
+         UBKgP9gGQaFezYPtKC60zzPt3XFNBURX4u/vJD1mFUNfXDeuKtwaWA/kKa4WxpXCmuP3
+         /mJVeMLumovrMLsmlUz47trX1LX1WKe2K0LnQfaaES6LMoRxA62k6NUaZx4qvSNfJFfR
+         GzzPDchde/W0KEDalJN1vnUjFiXxCn28VhiKyPnMuvQYyQqp4Txsikj+1tM9RWamhnYw
+         BpMw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
-        fh=lPB6uYeLhxcub2N3HdaYEmDs6RG4Qns1vjMflDFBMf0=;
-        b=LJl7bYl3/oKqFcCVNdFsQHUrny4bP/vuohsu2hYIbqe03purC+S70syeBtUdpM+VAZ
-         brYWyrYR7+8enGscVVWSQ4PBVvHPdsbf3VQC9u1hCClbi87Nu6hmkdcL/GHbtxlcQzNP
-         sKkILAu8s0uEy7MKbj8mgrdd5JrdThY+RAB6QPjj+twQILu2oOBvpXW0QFh6PRbsancE
-         5h3zyjc4p8hEDqF6tK7bruAQ6fGoS6pIqJ09Idh/eenXLfZVxY40aa3geWLKwCmZ9jub
-         qJBRU3mUjsvgA++TVp/RuTFMscUWj+hC8wZwJXgaayC9RLSkQYUFNp9oksD2dy9+Hggr
-         /ZpQ==;
+        bh=ZKweFneTP6Pak3qQkeBFwRsRBWmhegxAfiFOigPcvJc=;
+        fh=7oP133L4ITo63CjhtBCt+AKuy4Lllpb8OivV+bR6HWc=;
+        b=Q5uTzh/vrYwESz17XgTY6G004kMwHfKPWC4cJJ52XWy8cCh6AQAgHdHWkzegcmFzS8
+         ktAWvsWsBCrJFnsltdnwR/1z79KBweTnkClwDDG19394QyM4Mnja/sopogW5sVffVNaG
+         3YWhqQDixW1SrgRB5cj7MEytINz8IMJdklQoqxX2MHEla9FQt842U1LqYRKnfr5CrLcV
+         OGLwO0T/8xHWhHEK/lJA+FYlAXrujCMSoohXQwSMJx/chcvfTWX2ocHA/9RoFHO8gPCc
+         RDap1bBWkC5mZdR3lnYFFEV8Gd49rJn1ZL977qXjGT4zosDyCziUsHe6PYTPVAhymX28
+         lgpw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602387; x=1798207187; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797602399; x=1798207199; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
-        b=jYA7h6Mw0DNWGBrHuT2rEKWV+WrB3lj8gREsdeka4dPCuPpHmpGJMlOn3eypJBU8bj
-         8eShYvHxWiqGZX8u3Xg9v7b07NYLEpUeSJDcKsw28/BGPp3B4FI+TGMX6dXM+/20lSgY
-         zmVFIes9+K3F2nopSVC8bkYWoyZGhweRJNXRWxMBKgLVrBQ38Jqa2ZmmbTqmg9jH5/Xl
-         W7TDKKiI5vIuqk3VaZvMkEtTgbNF5amjymEpaOJUxQE6Hbwv9XxjgmzidMHUSEis3/vy
-         WTmXOghbAC1bvSWNApyyiglZdtHnUhHloH643KOS3g3fufOgg95qyzs4OVw17cd67ueR
-         2mjw==
+        bh=ZKweFneTP6Pak3qQkeBFwRsRBWmhegxAfiFOigPcvJc=;
+        b=HL8ZP7x9XhmFX/xQRKIN5AlnW7GrGLfYVcRq3l06TB2r4PUxJqcqIZGXBV9pCVGnMo
+         dyxT8r022HSQuwUnSMUTG9bDmzuUnLBL2OBc2jyCDEzIuWCvSMX9yFDB4rKLyDy1KvYx
+         Uzwvv5fUXE6ox+wu3lKGXTvZCJYWad21BgrWdqXTFPDZPuT8q7kIyI6P97Qz5W1w0VyH
+         4ci2Q6VWYPCW3m3HlDXF08huPtVKsedzVIZidSGKdWPhiUp33WsWeI7la/8IK3z2CvBZ
+         s2lgG5oO1j1IzCKwBYbvuMn0JpXkLnCy1N5o5fdX6spwVujgVAcJFmoamgoBDIggTnvd
+         GC9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602387; x=1798207187;
+        d=1e100.net; s=20260707; t=1797602399; x=1798207199;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6yRX8vQWRmWh88/EIiSo4ZxGAqZs/WXCOh+/tyhy2dg=;
-        b=eVTumeMPOdGVzcWuapx4sn/KYhlP3XrbQ8mKVkNjEycLtWyT9d+mXLmbr+2cjQxTZG
-         Qd79swjMTDPoIHUjhVtDYTUeBIcpEWRDl4doanh/hm5ladOuP1eVo7XYDPICqkirQwUH
-         +wvZjNmbBr73RVmcJXruIXjgSbr5fvTD/1oSQ+VmJe79/RBFiMX4lUGsgwbwqWF0CsCW
-         lVz3HHHzXyqji7QZx5ZkNLBDW/HOi59e07D9M+YoWYBmu8Iv3CJe5Vr/JDSeFJohD+Gi
-         GQLGFfwBtzWifbEloOkRo1FOoev+DscmDio+D7IAzlGp3diHogGhpcAq0D+PDjykAfuK
-         GQLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFX69QRv0F40jJzpR+lJh0JSyoIX95b+YBTyAIA727Gfpgop2LmtJ4pdcRRFBRRzhBDsWWOqxyEevRB/p4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8sy8zeu3csCzh4ZZSgjLOZAqV0goCLHxTdRaZROnw5wJH1Ub2
-	b8Y2CudcgS+QqYrwDRKYKwqLTXBzcRYqkOJbbzBOPuqWI+AeySYiRNvcv+8LQafg+Bf75vF/B6X
-	nyfH4rtpjisNhBsaat39qTrJQaQG1iXQ=
-X-Gm-Gg: AZFdTZfXRR1CWL20mMSmnhzBBMPV5MvOWRYnu1SNMemUij8DQPDGFnXy4M8DQHL2KIn
-	lkgE1nE3h01gtSU/4QyS3HVLKgBHpKR5ufa3xXP7jsXjy1wehbdX72CGl/R9GL1APll1ZtOuUeP
-	wDHUD+nsckcjSbehdIEZbTYzvBWRnLAS4UfViY+7AwIUdBR99Dk8LypmzN8ukswbYKAT0ymNAKW
-	zvtUUCGgEidBEKXSSU4VpbHl3QXPyrmJ6bE9pNP/qKFEAyZMg2PM3eI3ibW3LHAZKgTpWBmphh8
-	E37o/YjDZknLBBncZfY5fT47kVuPW8k+EDyWqXyEX7vT9+01i1i8i+KT+iop4TcpayTfSecNkOg
-	JT/SWeAs+l0oZlwf86sjH8AZLQX6NczdPa8a227J2fj6zACeR9JtNEBhieo2LVNmHwLUT/YDJZ/
-	YjW+xq0J2jU+3K/hLGgbTjOy/7xqFPyhH9qJDqr+x9U38/I5Bn3BR2pQW0HcUOmIc+Y4vvsCA=
-X-Received: by 2002:a05:701a:cc05:10b0:1b3:ac53:da84 with SMTP id
- a92af1059eb24-1bc09c51a0emr5083966c88.32.1797602387168; Fri, 18 Dec 2026
- 05:59:47 -0800 (PST)
+        bh=ZKweFneTP6Pak3qQkeBFwRsRBWmhegxAfiFOigPcvJc=;
+        b=nJQDWptlLPb7/GsHOtuDJIeaItxWqt9TYx7blOymuD9B5Z9xbt8AwV2e5KMkvAQHkp
+         qaTx9O7G7AcO7uv3aubzg4+vf6A+Pxb7QexNZz3naXGhNkqHUUKIw0CFsBW9k9JmCCBG
+         znESQh4VLt7ddybdKj6p2Wk3Z0IyPrGZWPwRrPaU8GJM0C6Q2K4gLrwPtYIPZIhOi9cU
+         sBwMmyTIvhFv2Awp5KoSrVQfN5H2ePVSp2ymXCpJ3XvL/hMZP/tKSEGkL4mLFTIhyULC
+         L3YkZnlizxofxursbkg0AQ2GN/i2/YroQ8zp3LZOuqaCCsK/i6Scc/OGW3vrawvpef2G
+         oNBg==
+X-Forwarded-Encrypted: i=1; AL+hErEM2SeNivj+Bs+uJzdyykJ0N25H01dRauo2evnOBrw4jhjziS4tQFSLR+3xs1Fp6DV9uTC3Ybcxs6QyBes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH++B5ywr2n8HhuCEukSVaNQ9rV72C67ekEzj8YWS7CWQuNoF43
+	UQG1tSnKrzbeMebNSKW/Oj5FKyn+eSmBwPRcW+UcL/uYmxgpL2yahTZBelberLwrx++OBy6pniL
+	HqReYo6Pcyl/HD9Mm+1P9cbNP8Nh9UeH6aSNyYBqo
+X-Gm-Gg: AZFdTZe+CMojBiZOwnz5ZRNBMFQRSije1hydHyNK2GZt6MmD91W2GE7QmQzaCHQiPS2
+	BJg0e3Tu804LCb2EpTB/SkzIDqFR1JxMf6rWNDaYXaqqfOPbUZyP3yeAg14dHltv3YJtbeOhm0q
+	WL+YQ5gWrsEZYkbWijFNEz5KXNI8j7lBZOy4r8LDMPpbSVFx0tRm9QJp6SVgIOJrL7BWxZPsYzp
+	Cl/KRdOTqoB/ubYHRPchBwQxZvpELnPY9H0N3N6BtEzYF32AN3vAQRy2feu+mr3gJUCcrr4GPYw
+	RCQ4ClwSIad4AFnYvhcL3ZI7hFNFa98x8dmSkB6MPKv9TAkytZmALuk83gyG1LCDvi5DrjaHrd6
+	iOI+s7XON5b3Vhwa6tzgtGPEjdGdyIF11pjqVrZPby9KtzYPKp3bSpCvquMDvddcit5qLveHe0/
+	SRthQ36ue2lKFK
+X-Received: by 2002:a05:7022:29c:10b0:1b2:42db:8a1d with SMTP id
+ a92af1059eb24-1bc09c5014dmr4380278c88.29.1797602398341; Fri, 18 Dec 2026
+ 05:59:58 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,278 +105,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211192621.1056520-1-bradley.morgan@linux.dev>
- <81349221-730a-4528-a2cb-5fe0b3851539@kernel.dk> <EE77A77B-139F-48D4-93C2-A40959445937@linux.dev>
- <20261215-eiern-banken-stark-433308821f35@brauner> <g7juigdr42bkw26hlrybt3lu5tnz5zi2v4os2gv6epg3wqxhsv@pk3o6go2ziyf>
- <fdb86316-28a0-4be9-a92f-20b75eaad1d1@kernel.dk> <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
-In-Reply-To: <ead78f46-f868-4d1c-8f07-ec8060c3e400@kernel.dk>
-From: Mateusz Guzik <mjguzik@gmail.com>
-Date: Fri, 18 Dec 2026 14:59:34 +0100
-X-Gm-Features: Aa3M54oqAq87A-OhdQz7_nw6ewGGa1mciLushnxVCVUPoAF3sSNoAfkguR-FplA
-Message-ID: <CAGudoHFf5ed7R=t7XR1-BLB0DUYkv5d4_Hj=DFRxTWz7S9nj7A@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/8] exit: Add NANA - Notification Aggregator for
- Nested Activity
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Christian Brauner <brauner@kernel.org>, Bradley Morgan <bradley.morgan@linux.dev>, 
-	linux-api@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, oleg@redhat.com
+References: <20261107131710.89264-1-kmehltretter@gmail.com>
+In-Reply-To: <20261107131710.89264-1-kmehltretter@gmail.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Fri, 18 Dec 2026 14:59:21 +0100
+X-Gm-Features: Aa3M54p8La6JEEIuPSpe476gDO4GSz2Kg9LbavNN57K5_3VNFeiQHPI3oN_40DU
+Message-ID: <CAG_fn=VvPuEEK+QPX85MGnb9rvpYF_zJ4id36nE2n2R+8xGQAA@mail.gmail.com>
+Subject: Re: [PATCH v5 0/6] kcov: Keep timer and scheduler noise out of task coverage
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Andrey Konovalov <andreyknvl@gmail.com>, 
+	Dmitry Vyukov <dvyukov@google.com>, Marco Elver <elver@google.com>, 
+	Bradley Morgan <brads@mainlining.org>, Anna-Maria Behnsen <anna-maria@linutronix.de>, 
+	Frederic Weisbecker <frederic@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	linux-rt-devel@lists.linux.dev, kasan-dev@googlegroups.com, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 12:29=E2=80=AFAM Jens Axboe <axboe@kernel.dk> wrote=
-:
+On Sat, Nov 7, 2026 at 2:17=E2=80=AFPM Karl Mehltretter <kmehltretter@gmail=
+.com> wrote:
 >
-> On 12/17/26 8:58 AM, Jens Axboe wrote:
-> > On 12/16/26 7:48 AM, Mateusz Guzik wrote:
-> >> On Tue, Dec 15, 2026 at 08:18:34PM +0100, Christian Brauner wrote:
-> >>> On Tue, Dec 15, 2026 at 10:19:52AM +0000, Bradley Morgan wrote:
-> >>>> On 15 December 2026 01:49:47 GMT, Jens Axboe <axboe@kernel.dk> wrote=
-:
-> >>>>> So yes, I do think io_uring is the right interface for this, and yo=
-ur
-> >>>>> refactoring is certainly useful for the last few io_uring optimizat=
-ions.
-> >>>>> Not strictly needed, but they do get us further.
-> >>>
-> >>> I don't think it has to be one or the other. Multishot waitid makes a
-> >>> lot of sense for anything that already runs a ring.
-> >>>
-> >>> So I'm fine with having both. Both can easily sit on top of the same
-> >>> code and report the same thing. IOW, the claim/finish split goes in o=
-nce
-> >>> and the system call and multishot waitid are just two ways to get at =
-it.
-> >>> That's how sys_waitid() and IORING_OP_WAITID work today.
-> >>>
-> >>>> Thank you, so so so sooo much for trying my series and deciding io_u=
-ring
-> >>>> should be the home, I have one short question tho, what about rusage=
-? Have
-> >>>> you tested/accounted for that? Since it seems you've got a better ri=
-g(s)
-> >>>> then me :)
-> >>>
-> >>> waitid_batch() always collects rusage for every child and there's no =
-way
-> >>> to turn it off. Rusage needs to be opt-in in both.
-> >>>
-> >>> For the system call it can just follow the model where the array size=
- is
-> >>> determined by userspace and we have a reasonable cap in the kernel.
-> >>
-> >> I don't know if there are real programs where this helps and I'm not
-> >> going to argue otherwise.
-> >>
-> >> I'm going to argue that the first order of business is removal of read
-> >> locking in the waitpid path and whatever further work should build on
-> >> top of it. Note this would also help the new machinery. Worst case,
-> >> whatever new code must make sure to not get in the way of removing sai=
-d
-> >> lock acquire.
-> >>
-> >> Everyone's favourite workload of building stuff does have the followin=
-g
-> >> characteristic: first call to waitid & co after fork finds there is
-> >> nothing to reap. If the call is blocking, the wakeup finds someone to
-> >> reap. This can happen on all CPUs in parallel leading to quite a bit o=
-f
-> >> contention on tasklist_lock when paired with fork and exit paths.
-> >>
-> >> The first iteration which typically does not find eligible processes
-> >> justifies taking tasklist_lock for reading. Even then, actual reaping
-> >> requires a write lock.
-> >>
-> >> While the fact that the lock is global puts a ceiling in scalability,
-> >> the read -> write usage pattern exacerbates the problem.
-> >>
-> >> I have not seriously looked into this in the Linux kernel and it may b=
-e
-> >> there is nasty stuff making it complicated.
-> >>
-> >> However, chances are decent this is solvable with a per-process (not
-> >> task!) sequence counter updated on every reaping, reparenting and
-> >> whatnot in lists the caller would look at. The fast path should be abl=
-e
-> >> to reliably walk the list and "consider" all threads without resorting
-> >> to taking the tasklist_lock at all as long as the counter did not
-> >> change.
-> >>
-> >> This is my $0,03. I am not signing up to doing any work here.
-> >
-> > Promising idea imho, I'll take a look at that.
+> This series reduces the executions syzkaller spends on rechecking
+> spurious timer and scheduler coverage. On a Raspberry Pi 400 with
+> PREEMPT_RT, triage dropped from 26-34% of all executions to 10%, and
+> 20-minute runs ended with a 26-82% larger corpus at equal execution
+> counts.
 >
-> OK, so I did that, and ran some testing too. One interesting fallout is
-> that the mutex of the percpu allocator in mm_init() is the limiting
-> factor for a plain fork(). That's kind of sad, honestly. Taking a look
-> at that separately, not included in the below, just worked around it
-> with vfork()/exec
+> Documentation/dev-tools/kcov.rst says that KCOV aims at stable coverage
+> that is a function of syscall inputs, and that it does not collect
+> coverage from non-deterministic parts of the kernel such as the
+> scheduler. kernel/sched/ is built without KCOV instrumentation, but code
+> that it calls is instrumented, for example sched_clock() and the CPU
+> capacity helpers. Deferred hrtimer rearm runs instrumented code in task
+> context on interrupt return. All of that is recorded for whichever task
+> is in the kernel at that moment. Identical syscalls then report
+> different coverage, and the fuzzer re-runs programs to tell the spurious
+> part from real new coverage.
 >
+> The code involved also runs on behalf of real syscalls, for example the
+> hrtimer and timekeeping ones, so building it without KCOV would lose
+> wanted coverage. Add a nestable KCOV_PAUSED bit and a kcov_pause guard
+> instead. Take the guard with kcov_pause_scope() in deferred hrtimer
+> rearm, __schedule(), try_to_wake_up() and wake_up_new_task(). With
+> KCOV=3Dn the pause calls expand to no-ops.
+>
+> Measurements from v4 on mainline 551c722f4080 (before commits
+> feb5c9a2447a ("softirq: Preserve interrupt context on return from
+> interrupt") and a9cd14bfb0c1 ("arm64: irq: exclude the softirq stack
+> switch from KCOV")), with syzkaller 29fd395f4ab6, every run from an
+> empty corpus. Each row summarizes three pairs of runs, except the last,
+> which summarizes five. Ranges show the minimum and maximum across pairs.
+> Corpus size and coverage (covered PCs) are compared at the execution
+> count of the kernel that executed fewer programs. The triage column is
+> the relative change in the share of executions spent on triage, for
+> example from 13.5% to 6% in the third row.
+>
+>                             executions corpus    coverage  triage
+>   Pi 400 native, RT, 20 min 37-81k     +26..82%  +18..45%  -71..-63%
+>   Pi 500+ KVM, RT, 20 min   126-189k   +11..12%  +4..8%    -59..-52%
+>   Pi 500+ KVM, RT, 60 min   391-455k   +5..10%   -1..+1%   -58..-53%
+>   Pi 500+ KVM, 60 min       339-470k   +0..2%    -3..+4%   -25..-16%
+>   x86-64 QEMU, RT, 3 h      6-32k      +40..81%  +15..21%  -71..-59%
+>   x86-64 QEMU, 3 h          15-52k     +29..74%  +8..20%   -75..-68%
+>
+> The gain is largest early in a run and narrows as coverage saturates.
+> After one hour on the Pi 500+ with PREEMPT_RT the number of covered PCs
+> is within -1% to +1%, the corpus is 5-10% larger and the share of
+> executions spent on triage is still roughly halved.
+>
+> The Pi rows are real hardware. "Native" means that the board fuzzes its
+> own kernel, without a hypervisor. arm64 has no deferred hrtimer rearm,
+> so the Pi rows measure patches 4-6 only. The x86-64 rows are emulated
+> with QEMU TCG and -icount shift=3D0, at HZ=3D100. x86-64 fuzzing has not
+> been measured at real speed.
+>
+> The effect also shows without a fuzzer. Of 1,000 identical fork() calls
+> on the Pi 400 with PREEMPT_RT (v4 on 551c722f4080), 218-233 still
+> produce new syzkaller signal on the base kernel and 45-53 with this
+> series. On the v5 base (d48723711bae) under x86-64 KVM, 10,000 pipe
+> wakeup round-trips produce new signal 11-12 times on the base kernel
+> (17 with PREEMPT_RT) and 4 times with this series (9 with PREEMPT_RT).
+>
+> The spurious coverage also breaks KCOV_SELFTEST. On the v5 base
+> (d48723711bae) with KCOV_SELFTEST=3Dy on x86-64 and arm64 defconfig, with
+> and without PREEMPT_RT, the base kernel failed the selftest in 5/5 boots
+> per configuration under QEMU TCG (4/5 on arm64 without PREEMPT_RT) and
+> 10/10 under x86-64 KVM. With v5 it passed in 10/10 boots per
+> configuration under TCG and 20/20 under KVM.
+>
+> Known limits:
+>  - Without PREEMPT_RT, arm64 showed no clear corpus improvement in the
+>    v4 runs above, which predated commits feb5c9a2447a and a9cd14bfb0c1.
+>  - RISC-V showed no clear improvement from this series alone, because
+>    its trap entry code records into task coverage on every interrupt,
+>    and KCOV_SELFTEST still fails there. A prototype fix looks promising.
+>    I will post it separately after more testing.
+>
+> Changes in v5:
+>  - Move DEFINE_LOCK_GUARD_0(kcov_pause, ...) inside #ifdef CONFIG_KCOV
+>    behind a kcov_pause_scope() macro, and map
+>    hrtimer_rearm_deferred_kcov_paused() directly to
+>    __hrtimer_rearm_deferred() when CONFIG_KCOV=3Dn, so non-KCOV builds do
+>    not emit guard types, constructors or cleanup variables in
+>    preprocessed output (Andrew Morton).
+>  - Update patch 5's commit message for commit feb5c9a2447a.
+>  - Drop the removed Assisted-by tag from the commits (commit
+>    1e035297ffda).
+>  - Rebase onto current mainline (d48723711bae).
 
-That's a known problem I ranted about at length. It has some
-experimental solutions, but the work has stalled.
-
-See https://lore.kernel.org/all/CAGudoHHeqvtK83ub1FPuc4JYk4XMxPM+Es=3DPp3V0=
-Zq-EKGBs5A@mail.gmail.com/
-
-You can probably add this to get rid of the bottleneck for the
-benchmark purposes.
-
-> Find the mix of patches here:
->
-> https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git/log/?h=3D=
-io_uring-waitid-ms
->
-> A wait takes tasklist_lock for reading to look at its children. Each
-> fork, exit and reap takes it for writing. With many CPUs, a workload
-> that makes and reaps tasks spends most of its time on that one lock.
->
-> This series has two parts. The first part removes tasklist_lock from
-> the wait path. The second part lets io_uring reap many children at a
-> time.
->
-
-The seqcount idea did not work out?
-
-Adding a per-process lock to protect reaping is certainly a legitimate
-option. For the nerds out there, DragonflyBSD did that several years
-ago, but I never benchmarked how it pans out in that kernel.
-
-That said, thanks for looking into it. I don't have the time to review
-right now, but have an immediate feedback anyway: all the acquires of
-the new lock should land in one commit. It is very much an
-all-or-nothing kind of deal with it.
-
-> The kernels
-> -----------
-> A is mainline at 7.4-rc7 and later, commit d74658b96e25.
->
-> B is A, plus for-7.5/io_uring, plus patches 1-13:
->
->   1      Add signal->wait_lock, a spinlock for each process.
->   2-9    Take that lock where a child or a tracee changes: fork,
->          exit, release, reparent, ptrace attach and detach, and
->          exec. The lock that is taken is that of the parent and of
->          the tracer.
->   10     A wait holds ->wait_lock of its own process. It does not
->          take tasklist_lock for reading.
->   11-12  Preparation: pidfs_exit() can run with interrupts off, and
->          release_task() is split into a locked and an unlocked part.
->   13     A task that nobody waits for releases itself when it exits.
->          It did that with two write acquisitions of tasklist_lock,
->          now it is one. This applies to threads and to children of
->          a parent that ignores SIGCHLD.
->
-> C is B plus patches 14-21:
->
->   14-15  Helpers: free a batch of pids, and get the CPU time of a
->          thread group once for accounting and rusage.
->   16-17  Split release_task() and the wait helpers into a claim
->          step and a finish step.
->   18     Add __do_wait_batch(). It claims many children in one
->          scan and releases them with one write acquisition of
->          tasklist_lock.
->   19-20  io_uring helpers for the next patch.
->   21     io_uring multishot waitid reaps in batches.
->
-> Setup
-> -----
-> AMD EPYC 9754, 2 sockets with 128 cores each. The test runs in a KVM
-> guest with 128 vCPUs and 32G of memory. Each vCPU is pinned to its
-> own core on one socket. Guest memory is bound to that socket. The
-> guest uses 3.2G at most and has no swap.
->
-> Each kernel ran 8 times, in the order A B C. Each data point is a
-> 10 second run. The tables show the mean of the 8 runs.
->
-> "k/sec" is thousands of operations per second. "sys" is system time
-> of the full guest for one operation, in microseconds.
->
-> The children share the mm of the parent. Thus the tests measure the
-> cost to make, end and reap a task, and not the cost of an mm.
->
-> Syscall results
-> ---------------
->                               k/sec               sys
->                           A     B     C      A      B      C
-> vfork + waitpid(pid)
->    16 procs             218   255   254    73.3   59.3   59.6
->    64 procs             190   231   230   302.7  226.0  224.6
->   128 procs             235   293   290   301.2  236.5  238.1
->
-> 16 children per proc, wait for any
->    16 procs             240   282   282    94.8   84.7   85.7
->    64 procs             213   258   257   293.5  242.8  243.3
->
-> thread create + join
->    16 procs             372   372   373    35.4   35.1   35.2
->    64 procs             302   413   424   190.8  132.5  127.8
->   128 procs             310   427   429   202.4  142.7  141.7
->
-> vfork, parent ignores SIGCHLD
->    16 procs             342   358   356    54.2   44.7   45.1
->    64 procs             269   322   322   223.5  159.7  159.8
->   128 procs             315   396   385   228.0  170.8  172.2
->
-> Job server results
-> ------------------
-> 32 procs. Each proc keeps 64 short lived children in work and reaps
-> them. "idle" adds 2000 children per proc that never exit. Mainline
-> has no multishot waitid.
->
->                               k/sec               sys
->                           A     B     C      A      B      C
-> no idle children
->   waitpid(-1)           212   251   252   229.3  201.7  200.7
->   io_uring waitid       218   259   264   225.5  197.4  185.5
->   io_uring multishot      -   241   240       -  213.6  212.0
->
-> 2000 idle children per proc
->   waitpid(-1)            24   104   104  1773.2  450.7  458.3
->   io_uring waitid        25   106   105  1653.5  438.1  447.5
->   io_uring multishot      -   211   226       -  240.6  224.7
->
-> Summary
-> -------
-> B against A:
->
-> - A parent that waits is 17% to 24% faster.
-> - Thread exit is 37% to 38% faster at 64 procs and more.
-> - Children of a parent that ignores SIGCHLD are 20% to 26% faster
->   at 64 procs and more.
-> - System time for one operation is 10% to 30% lower.
-> - With 2000 idle children per proc, a wait for any child is 4 times
->   faster. That wait looks at all children. In A, all procs do that
->   with tasklist_lock held. In B, each proc holds its own lock.
-> - 16 procs that only make threads do not change.
->
-> C against B:
->
-> - The syscall results are the same. The claim and finish split has
->   no cost there.
-> - Multishot waitid with idle children is 7% faster.
-> - The other results are less than one standard deviation apart.
-> - In this job server the children exit 20 usec apart, so one wakeup
->   finds few children to reap. A load with bursts of exits shows more
->   from the batching.
->
-> The standard deviation is 1% to 6% of the mean at 16 and 64 procs,
-> and 10% to 16% at 128 procs.
->
-> Testing
-> -------
-> - A stress test of wait4 and waitid against fork, exit, reparent,
->   ptrace, stop and continue, process groups, exec from a thread,
->   and ignored SIGCHLD. It ran for 180 seconds on a kernel with KASAN
->   and lockdep. It passes, and dmesg is clean.
-> - The pidfd, clone3 and ptrace selftests give the same results as
->   mainline.
-> - The liburing waitid and waitid-mshot tests pass.
->
-> All done in a 128 cpu vm, no bare metal testing done just yet.
->
-> Known change in behavior: a wait holds ->wait_lock with interrupts
-> off while it looks at its children. Before, it held tasklist_lock
-> for reading with interrupts on.
->
-> --
-> Jens Axboe
+Tested-by: Alexander Potapenko <glider@google.com>
