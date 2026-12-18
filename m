@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618269;
-	b=aRhycNRLXAo7EyFu7jHQv/SCd0Tw5p57qivHXtDtIjJAFq1ZDyFddQmb5b3z4cdLgHCs
-	 h5W4BwetVN0iEnRRLT2tbj60r/1vm9icMI4IFByha4DuxkhtHFQ6s8/GJ9L7lsEq2vFSf
-	 7YpjYW91ZasUqQTfnSVM5hsgKMBbtzGGQaIn5DRXyjBGv5U3xo6o1oOXMBfDceRY8OBLh
-	 MVmQGI2kLy5K/L0LKswY2oGB5tcdB+H7aeu/o1MgF0/DPlzqxyc/vAmjyIHGddr8Jgq9g
-	 JE8bwlIaPC6WXil+shddZFJ4uvyXc1rewUNSmoPTMx6LR8iVNIkq3nIhge6Wlxik9ZQ==
+	t=1797618270;
+	b=uw7lVdksaANJUPGwzV2PhDtlmhYRTsal4oFtt9N7i+3LwtlGd+JGaBlIUwUZv6a9yyuc
+	 DDmWc7NdnVg51sVemZrUD8Ld93Xg7lc0AmHO1yuBidvBrIp/xJfFfgFXB7S0xAFk+ykjM
+	 DtXmhXkCrGt+ZTvxn21d5EfbHmm59AQoQt4r9NijOWXyPAtQmRq4kVgTmaJHEqtdhRYm2
+	 ZLJi9lh3iwXROQq0kHY8IqOOMdXnPp4O4JiHXagMxjwnmNRgn9kliDDbqBruMcAIEklKN
+	 A9tZEGF05TYTx1/r0GUUljL9Ccjv6v/goQ6sWU7jsw5yfOcHgEPVtPzuCnW2Vzjl7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618270;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SoCJqcGY2JgbqQhIfhAJ78s6i8ASe1dbkUaTUny4+qw=;
-	b=l5ao3t2xVa1VHLRO5B2qsNljv2LCH49scuznks1qv5qF1/+hzdlMKkDz9mX1+EqQN+BL
-	 3g5pZ+5F+dWCNaZYDSr9OEPi8NLnY7gdIm+ZKmmZHA17sWd+gPwomYcp2Hf8kKYbx9/4N
-	 YOOzut2D6nE/mS7xk52vSc7c7w1mwPewdPT3TJ/Wnm20FKss9igpdLsoi+ZtHUAO3RDuZ
-	 RsKY7585QeAk/KP7P8MaCSx8TgQ3KX10JyoPbrM7zNNZCIkOznNNpQw3WDrKRcvtQEUCb
-	 1VQlcI12Q6k60qIBv1KMl2jLQG8LMLROHbSEL+bJlW6XvARri5wcYiQnts0629NW2JQ==
+	bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
+	b=0uMIQvuIJ18dtVaZotwMOLeNNYULMaHDpW8kTcKarRpOFow0RsZ9qSuxXm2iykHJT36G
+	 7l4+3f98gdIhfWlDZ052xe0mDFi7BPXxZqOeLqauySPPs63Zb417KYL9Gf++i4MLh2sO1
+	 xGx9cO1VQW+AmtiQy8C2xriIv7U5f+jYfVIHLWB14xnWVX0nPJoGrIAZdcq9g51csfHqA
+	 c2qnWg0+twbfLY9ZkIvTmZX4ZBiC6bSTJHBD42yU3uNn0KcjjImCPHhyP/pQd1EHPyd+x
+	 HznZoViMJQCcmhEJJjRKD7oQ03W/yh/cESxHOEG2pdav6jpeJtMdSwmiLOSJ4R55xUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yuzi.co;
 	spf=pass smtp.mailfrom=yuzifovich.name;
-	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=V5RXOAh5;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=Ff0KZ+R8;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A83606A684
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A83606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12827606A696
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:24:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12827606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yuzi.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yuzifovich.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=V5RXOAh5
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so22279605e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=yuzi.co header.i=@yuzi.co header.a=rsa-sha256 header.s=google header.b=Ff0KZ+R8
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492690dd5daso1714326f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:24:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=yuzi.co; s=google; t=1797618267; x=1798223067; darn=vger.kernel.org;
+        d=yuzi.co; s=google; t=1797618268; x=1798223068; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SoCJqcGY2JgbqQhIfhAJ78s6i8ASe1dbkUaTUny4+qw=;
-        b=V5RXOAh59wom6WeicYhKnNYwhZmxtzafnf4lfc8oT6CBEbJOfgxtqXQdv8cb5Heiov
-         XIv3Qqx+6rLCEiqUhkybOGh9lHftZj5XUH8+EodAJht0F8qqMfRo0VAvVtHqL/A+G8Q9
-         /N4SAN5oaGWuT+GrCnsJ0YFZHGZxa8ArVdLq4=
+        bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
+        b=Ff0KZ+R8eHjEP1SASU0FSUsp3GsswtNDi5YNlh6TUn/pCT7ZzSnXt31dRGJBLJRjWg
+         aTmgdf4Afi0hSk4DoWiQumzTo/xJPSDfvFWtepNjQx4ueUDocLRcJfyvvXU3nid/biiS
+         T6Vi2HkeDOwaJpnwJ/M5i0yNCJFyU+0Bs5Shk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618267; x=1798223067;
+        d=1e100.net; s=20260707; t=1797618268; x=1798223068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SoCJqcGY2JgbqQhIfhAJ78s6i8ASe1dbkUaTUny4+qw=;
-        b=Yli3IWmozodvIE9WyRQqYWDpIKDbPecTvQ0Gn1Yx6Wo4+AojB/PguUGRzUga/3QQ/o
-         2zn0mEccCu81wZq78L/wbSF8lGBqpCslQCBL9rVm+p6pRPHyAjDfwg9mQJYXAG2X2Pnc
-         n1c8YLFk1clDn+PFWGbf3WAd3/dmmZl15NWGY07xA/Vl2SzLan7j+tPY5uQ5dJBlcl/g
-         XPIWsww66dW6c53kYlBRWUhMTan3KlGurbvgSLV4VZfjpMk5Xm7PyfLnQrNJfwXvR16j
-         7ydAeHhDnI7ZtXhe2l7ElH56OUid2BJ4XoT4BKhHp1Fo1C4caKRpZqP3YS3sqR4dP4nr
-         N97w==
-X-Forwarded-Encrypted: i=1; AL+hErEe8IlY5JKQJLDw6nsGuGkRuLcxCmPjJDxTiKKwT2sL3j8xAMU+tFCNeT4s1NFmbjKh+PYOB01tLlIcP5g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4oCs730ri6Os7YwmtQ46TR7mD5rQHfely/t3jNGj7f+JphJ5c
-	U8xYBt7jqkw8L2FQYPNMm9lNt/grFUWIRjWN9VXl1UQKIUuGB+wsXPDTXVET6o20zLE=
-X-Gm-Gg: AZFdTZfBxNPDlNnyP3ijN27uGmwTRs07tFG8AyC+2oTpbctLBHpAO60Himg/jPYbtQo
-	dOvpJRNy194fXYRz07bqOfU1wWuT6nJSi953AZHQzygIsIFO+Ec+S+Z4DQ5bQlF4DT9Alx8ni7T
-	WoXW1c8oMg7KARRtGqePACjOLcfJi2WsFTyWbVhIu+NH/QMDqzVtNpGeuC4RlDkj8zyczbjewSC
-	nygVZnimw6LZvJqtbK/LhzdaeGtNSoAryHNCWi38rFJXEfa17vxTLO0ASm1n/uua3BHNc9Tfi1X
-	v3Or3SJ6YsVoAjrT5xM2hA/fA0adFC12pVEdLpRdAPaSQYgSlAQO+Y9J9/X3ZQ++XoEgFHAQzWu
-	VNuOup1W+JcOkCwmJVhzzjKioASQNKvYR0ZJQIWykr3hnPrw86V9nGgh2DBeDGIf+zIFxyHirrC
-	LcB2o+wqlmg/edftsFXFtYMJ/flI89lQSICopavNk1J04oMk55KPKJofQGqogXq5YVTFbSypM9Y
-	mtMQlDZSlGK8crM8XZZ59o/OrXAJZfkFAm2ENnaYmgEJBSrU0q0aQJqVhvHtgheL+wDdRtrtadt
-	4cS22LxOz9RXpUgccon2lHgT0QfxV7qPpMSv15VESEGZ4qDOeMlEu/lppS1EOAWPT59AeIyVgeJ
-	XSHsY0XNSNBzM/V8FKCK8AW51QG55Jqb8LoUNxTnwmlUXTFarrht28zfKimi8QZ8lOF+XlNpd6c
-	vVAQHKPo1I839J8T5+/6meUzBa/2c/v0C9xzM7lSUBsUQ=
-X-Received: by 2002:a05:600c:3509:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bd9e0cea12mr116925475e9.20.1797618267376;
-        Fri, 18 Dec 2026 10:24:27 -0800 (PST)
+        bh=V14QB5JcHfrmfRjmFI7cINsklFQu962JtutVVH7B9jQ=;
+        b=bFOUDpnnmQP/HD67cjDKksy28flcMMoPdNTLRTFmtlAQJYoYDSpe+GDjY6+e7+J5nN
+         CaXM2M9Al+D6i/grB3Iu1WO381ecTv7keUjooKpbuUC3JscXYQSUVeRW9y6vz6gPPgB+
+         wH3wkOIX5zTwmZ/UDbUAI4xLDXhbhN3KH/r7bJFajFvksZinTfbFnW4jkzYh+S5ZK6XS
+         3/I5vL/7yRET2x6cFRFTBtGikuTdPhQy4A6eAGDbF43hfpOA3bBqAStVc8cTa6niRBD1
+         akYHot9PnNraU+tGZzGHlG3WW6AoubAbnFm4oIQToZ3V/t5oCiEH33ztTLz6rxn1usXk
+         N+Pw==
+X-Forwarded-Encrypted: i=1; AL+hErFJPDa5eQmIORYOYrEAQ974goxbr9C+IgciMe6Oqtg6woM7ZHQ8IoINCCKNwtaNVrZHk7LoImZif2T1Gsc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0Ot/iq/nvXlVnsxuQSLQbsxIreSCkv5kdHGYNStmSUSqxZb9C
+	wEl0eFHgXrJ5Gm24QmHVE/exc/KVYWK0GsrooR54ZqYlpsPW9nFYH+iDDV+ViOo1eAE=
+X-Gm-Gg: AZFdTZfx3+nwHtx+VSGzT/BsNj0lm9uGLCH63ZgZJvv7dsh6FD9320a6a7cVOe8bGY3
+	zkrnWmTg1moQlj9U2jkJPKU6JmCwHs2bkaijRaV/lpWo5aFsB+MYBiFpx0U1VIMZy98pj6Bm6wg
+	vly+mXpNFnlDpVdE6U57XDKKqlWFbVo0y7jNNG0K2nzKx3njtjMdvpgQy64QNfmyl3bb6JEbJ6Y
+	G0GYtBdX/T+omuHt5YsdJKNPnrvzPrlbVoTUBcv+1FHcPkcsvjwSPb37cGg3YEL658GDJi03FZI
+	yfNK4VlsFEug1S4E6+tl8Wxm3dTvHywaNhthHjduo9UF7LRJXqaVcqrRHSOfeA9ooEwMsNwxJ2f
+	PoNugfWr0EwAlyfmQ9cPnPL9MpL9qq1fZ5i1iPMv6IwUM3ySOTwaEjPe/unWxns5YxyDm5BgfjZ
+	EArxROt2R/Zu4MlIQwbg6ITFWqeOp+i4N1H7BfSKvuZkaMMl2NTdLBSZ9i7kUNd2IFfFNOx5nNl
+	W2DtyDWW2bT1tUQLPeNKkIiaRVzCYnL5F3SIvO4qDvc7ZtJxAIa8v4OCAaO/waViYGrqlOF6vVJ
+	46XN1wMJp0je02mRDM9xqmEi5d/j0W/bswjWrmfEyYOW936zOfGJo8ntZ5j2notmNiZxr5QZe2+
+	ZdqOjg0BZFLg+2z4aCnWEjN5MpbxXybRl//VVKMB1J6R4IoMHRr91osWyhkIfE+aDdbsWh8anQk
+	1nwkpu18WbVrfr0YBt01Y4mBd4xbayRCWVpw+hY6u7G18=
+X-Received: by 2002:a05:600c:630f:b0:4bd:993d:39e7 with SMTP id 5b1f17b1804b1-4bd9e0aea58mr123800525e9.9.1797618268528;
+        Fri, 18 Dec 2026 10:24:28 -0800 (PST)
 Received: from terra ([78.83.170.221])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c30f5sm11211275e9.11.2026.12.18.10.24.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:24:26 -0800 (PST)
+        Fri, 18 Dec 2026 10:24:28 -0800 (PST)
 From: Vadim Yuzifovich <vadim@yuzi.co>
 To: Thinh.Nguyen@synopsys.com,
 	gregkh@linuxfoundation.org
@@ -85,9 +85,9 @@ Cc: linux-usb@vger.kernel.org,
 	chenyou910331@gmail.com,
 	inochiama@gmail.com,
 	sophgo@lists.linux.dev
-Subject: [PATCH v5 2/5] usb: dwc2: gadget: skip per-frame completion on EPDISBLD for DDMA isoc OUT
-Date: Fri, 18 Dec 2026 20:24:18 +0200
-Message-ID: <20261218182422.49650-3-vadim@yuzi.co>
+Subject: [PATCH v5 3/5] usb: dwc2: gadget: mark completed isoc OUT descriptors host busy
+Date: Fri, 18 Dec 2026 20:24:19 +0200
+Message-ID: <20261218182422.49650-4-vadim@yuzi.co>
 X-Mailer: git-send-email 2.56.1.windows.1
 In-Reply-To: <20261218182422.49650-1-vadim@yuzi.co>
 References: <20261218182422.49650-1-vadim@yuzi.co>
@@ -102,47 +102,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the core meets a descriptor that is not ready (BNA), it disables an
-isochronous OUT endpoint and can raise EPDISBLD for it. The
-endpoint-disabled handler then completes the requests at the head of the
-queue with -ENODATA, one per frame, and advances target_frame.
+dwc2_gadget_complete_isoc_request_ddma() walks the ring from
+compl_desc while descriptors read DMA done, and leaves them that way.
+A descriptor is written again only when a request is queued into it, so
+after a lap of the ring the loop can reach a descriptor still marked
+done from the previous lap. Today that happens when the queue has run
+empty, and the loop stops with "ISOC EP queue empty". Once a request
+can be queued while the chain is stopped, as the next patch does for a
+BNA restart, the loop would give that request back with the status of
+an old packet.
 
-That loop belongs to buffer DMA mode. In descriptor DMA mode the queued
-requests are in the descriptor chain, and the OUT token handler,
-dwc2_gadget_handle_out_token_ep_disabled(), takes a target_frame other
-than TARGET_FRAME_INITIAL to mean that a chain runs. After the loop it
-no longer starts the endpoint, which stays disabled, and requests queued
-later go into a chain that never runs again.
+Mark an OUT descriptor host busy before its request is given back.
+Isochronous IN is left as it is.
 
-Return early for a descriptor DMA isochronous OUT endpoint.
-
-Fixes: 729cac693eec ("usb: dwc2: Change ISOC DDMA flow")
 Signed-off-by: Vadim Yuzifovich <vadim@yuzi.co>
 ---
  drivers/usb/dwc2/gadget.c | 10 ++++++++++
  1 file changed, 10 insertions(+)
 
 diff --git a/drivers/usb/dwc2/gadget.c b/drivers/usb/dwc2/gadget.c
-index 2f71a7a24419..4440dc4542f6 100644
+index 4440dc4542f6..970e98e0865d 100644
 --- a/drivers/usb/dwc2/gadget.c
 +++ b/drivers/usb/dwc2/gadget.c
-@@ -2905,6 +2905,16 @@ static void dwc2_gadget_handle_ep_disabled(struct dwc2_hsotg_ep *hs_ep)
- 	if (!hs_ep->isochronous)
- 		return;
+@@ -2253,6 +2253,16 @@ static void dwc2_gadget_complete_isoc_request_ddma(struct dwc2_hsotg_ep *hs_ep)
+ 				DEV_DMA_ISOC_FRNUM_SHIFT;
+ 		}
  
-+	/*
-+	 * In descriptor DMA the requests of an OUT endpoint are in the
-+	 * descriptor chain, not one per frame: completing them here would
-+	 * take requests the chain holds and move target_frame off
-+	 * TARGET_FRAME_INITIAL, after which the OUT token handler never
-+	 * starts the endpoint again.
-+	 */
-+	if (using_desc_dma(hsotg) && !dir_in)
-+		return;
++		/*
++		 * Left as DMA done, an OUT descriptor would be taken for a
++		 * completion once more when the loop reaches it on the next
++		 * lap of the ring before it is filled again.
++		 */
++		if (!hs_ep->dir_in)
++			WRITE_ONCE(hs_ep->desc_list[hs_ep->compl_desc].status,
++				   DEV_DMA_BUFF_STS_HBUSY <<
++				   DEV_DMA_BUFF_STS_SHIFT);
 +
- 	if (list_empty(&hs_ep->queue)) {
- 		dev_dbg(hsotg->dev, "%s: complete_ep 0x%p, ep->queue empty!\n",
- 			__func__, hs_ep);
+ 		dwc2_hsotg_complete_request(hsotg, hs_ep, hs_req, 0);
+ 
+ 		hs_ep->compl_desc++;
 -- 
 2.56.1.windows.1
 
