@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797632963;
-	b=DdvT36QUvJ/4UoaguD6/HO19GQU0MPgflsnbfMye9mm6KE1BLDhObwY5N54KAkxl/7V1
-	 AcVTyG1V1InJ7id/V82++qLWac+KtfdghOhRp+eaHjJNR4WcB1EpZLmbxW8q7w+s9/4Zk
-	 hrqL8UWJxo/a9Bor+rD9dcduKVfKwSw1EvIZGGyit8P/xUSg4hVVhOkkbmmghOpEAr99G
-	 WvcSg22GVfzQUCAjthQRc10utihNsEX6PoM/9xW1IyFueRKfZcBUyQYnQ7fxi8jt01DJv
-	 rLL8ogZ1khjbiXXccUAPDJUf0ppeoPqOpDCuNvXIDBDtpqAS7j63KN9+/nx28GovNQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797632963;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
-	b=c1bmbaPhOoi/UMRvsW4yIQlmrJDDMioNuj5+WKlF2zzf78Hev89TYTw5WKxwbuFBtJRn
-	 6ArXwxMtd/RpYnBU18AT4cZmHzkJmeien0HF4YdvtMtW3zHijywOyn/7pdpFcujWNg4L1
-	 UUfw8vl39ARZntFzv2Ya1SLVLMkfn40iQllekWmERqjVWA0xBa1D5aywXsM00kMYH9uap
-	 y9e1dztccH5qZXDhVDaBRM0hIIe+QhgV9B3hLeJAnAsc/IUzGqU6eL2T4Y3nd9M9R97Cv
-	 oP4QnKvpXxvssgQIeeRKwbpG8uRhgFDIMeCRNUHAtVXRQgm2JvJ6tVtXounbdi0VzyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797633051;
+	b=Z+SW2eGHFnl9dA527hTULvzJs7s6LmroAxZjksxiXEdogxHqGAukt3/5b8UqVucc3XV7
+	 V1XHKW2LBfwldGN6ClA51R7KD+Xi+mgewcPxcbki5ta8b9rHXefqwRs14IyFFpRo2kuBD
+	 HkCM1E3hRfk1ITlUAwRER4Stnt1cdnkcbo48/GSRFNxYAU8goLZXCSLpa1kcWT4tBswKh
+	 bss9t3IByDda7jUBZl00QyQQ9wXtisA1JuWd/8IZO1EWfpu0LHqW2mpFWqI1DVj3BGK5G
+	 T6Uzv/vzaoKUYRzT2jfqTxxywTnzBmZd4w0IITYpag0r4xjwnC2dkArA2sMdR+jxXWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
+	b=HRbVpNiZxc3Kbb/ak20Qgehaq3DDVtqYS3xHf8KOC7bZRZKxbuXvDMXQe35nxWU/y7Ku
+	 S/3GIP2J2nJwF1z8he1wJVLIzXNNhM1i8DHOdoGXDt35EnyMEGKjc0rNCQkV8nY9GQX8e
+	 mPsGiXlGlWByN9v95w8YHI4nN2UzYD38ieMoMeGkYtGjp/z1AYeWD2/03yhfHjhbIfPQO
+	 eIyiFpqH+0KCJRy3dpOzi6OdMWXWIZZSOoOFmGBb4rnnSMhyzZYCLiDyaePabGuXZsB0l
+	 bi/d7nNn63n1O2jomnsB9YbTh372X2IOZbskY39nW8m/qXFDr7BEL4OuSbZJMbMe4kA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAY8fqBi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F62606A32E;
-	Fri, 18 Dec 2026 22:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F62606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAB6606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAB6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RbDuqe5p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAY8fqBi
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c567aacc198so419096366b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 14:30:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797633050; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sDM6yUvnhmlEhhvRGtfNKucb2AUT1epnTQ7peGyAG/uV2o2wlQmk3RzH626PQwJofd
+         TweZRgFn5tFzJgqpDrb2+v8j/t5DF7+4kySDcmJrhqP4s7vpy4qnZrhepyyalxYB+8EH
+         CpGj56pyeUrlqmuWywhKUZeYwQzAE68K/QVX9/AABhmcjYd0AqE1N1Y8OaFUxtFC562C
+         LXFfl0ZXBKTxReR1+znqpgOd/XIEKHFAWSAxdjCH6xG9UQDs4vUxsOs6RNg+F3dQx9dt
+         V8aGWyYxa7dGlszzaBy8U60zM3LPXRe/c3P2uaA+BBxHeC6QOjgFbk8md4880MCJ4i7g
+         zvAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
+        fh=xrzXvNdp2CXJj3hMDZLyqGAIjTyl+QyzLPIMOfw5jDA=;
+        b=Hh5VpowtbAx7bku2FDlNewTlDfJD99Cfg26pEcUNrSIxZYJgvPHwXH3fb7pk+pMAVg
+         7ACjLainVJ4skX9GG3pyO8IH2JaTSzCFY0OagLBkrXYwZB21OwsgihrlZAPVEGdx+Bvz
+         /cvlC0B0RliGbNRI+UONJlBPMHGT7Ur/UT6vPgXzOLBgYU2QzuxARe2psX7Hcjw6aegx
+         sHkVmUQhiUQ+bHnkAnO/i1p063WNea4f8A9pQ24UIU9l8bFHQvkXcdLyMLmyYSYOsA0l
+         TKEOxhRfC276OcnNvAh10S96/HvDRqlthysC6aYvSLHAVNFwinldF1G3UTPvhi4u7lZQ
+         +8pA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797632963; x=1829168963;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
-  b=RbDuqe5pNGhhNhyU7IvvZuElniOEWOCjzBztcsnf2VI6APOK0+CrXRYA
-   dl4qOUJGpy9CQQMJUiv/udr1frR2wpbm2QAN9zEZvsqdlsctP6UL4oBSh
-   OJij2VjhElrTucsNJ5RuIJPmGYxfYCfHz77kkWexFpkB/2nQFJa1vpFpL
-   EWeCz0Yao2aVvDnHvaSSiIrUHBZEFJG728EbvCxFc6zm8NuuB3Ed6HVXd
-   YIOxDS1k9cjf0uD5LPADKKND6YZZv/MRJxmRKz8IHyvj+Pl288JsO6J5w
-   Ze40PHjQke8C5LiACbynOIFL+AVAL4Hi6UiXcgQytdNEOIgPL3b4VfVEC
-   g==;
-X-CSE-ConnectionGUID: lmBiSYGWRrCqqGn6KRUeyQ==
-X-CSE-MsgGUID: AxSb+b1NQPmc39Bw9cfY0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6818989"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6818989"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:16 -0800
-X-CSE-ConnectionGUID: jvsP97W+Qv6BksXfwEbpbA==
-X-CSE-MsgGUID: hLvKXZ9BQLeD2GoAkFUFEA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18142815"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:11 -0800
-Date: Sat, 19 Dec 2026 00:29:04 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 06/18] iio: adc: add Samsung S2MPG10 power meter driver
-Message-ID: <ayWzsNSw3ZC36dxa@ashevche-desk.local>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+        d=gmail.com; s=20260707; t=1797633050; x=1798237850; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
+        b=TAY8fqBiMBsFSkpNjIKVPK4Zv4rPVy1+mtrQtYGmwuNzARNDMSikFOPquskcxmn+EE
+         FFH9Jka9HrzUjXVYmB4nUntapN2LltSumFiOgK3PARPxAtKWzCWDO/qZ0P8KQjV24vxS
+         9lL1Yt+5hFOldTKh+6tRt2LloXIOwCC7pOZnDyxGEDdttn3S6kHhNNJQJfxriyVAACb/
+         bqIMu7neIe5amEjuWc5kyaWZJ7iHlfTEzsRjnI2MUdzF5A0eIX6B/b0WRKAdzrcCplIW
+         Vn9XEZXeKoMPBYpcrRNG0e0JC5eNzQJwQQiv493TMKbuxxx70ufFqyBdxzk6aKAjx+Qm
+         b4nA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797633050; x=1798237850;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
+        b=sThtNxxyL8NemuU3NivjuFu5kthXnd/eFc/8rsGyOmCV34omq1hCovAxVuoqXGpqQj
+         QluLO0C6IERobpxXS5KxbiviR7EJM8yLwYcmXL9wNTJXWN/zBZfJCjv6isR6ak7MbcnG
+         VSoRUBM9SkmyrI31y6u2HshTqQm2g9GMZLyJrzJacDS5oa9zh8lIZMPf3g7VdZeXbbu4
+         8E5KfTareraLOGVLUiBvoVWWtJBve+v/2LBQ6zjItzpFG62mBSqNmHWtGscyWoCtnbBC
+         1zH6T3ToNmXdNdlRPgYaUTqSLrEOycOt+bb+fw4IE8lOjqvbxbJBjpStNpJiJfT0Wa82
+         EVSQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5FjVbtZhXk9OQA50Y0zhQEjiuNbBx6tMGT3clQ8PNTB6WXmDckNykMLP+ORW/kpzYuIew88Ylex0EDHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDoihjMQ/A4LVC4gtFiJxFOyzOFtKujB8Xp+byGOC+6BGYk7o3
+	+QI8tYbPtCoHU72PiCMFQtKplhtUtT1DZcOW2XQvb/jzojciKibR/EMUFIS9Ot0/MBLZJKNpKJh
+	HQTEwBOzUaC7sj5J1aq72Oso1OjPsUxg=
+X-Gm-Gg: AZFdTZeT0XgvzxpzMSkL/H87IvZMUysfIlm/7UPUfkSFB/qR220biz5lnVD3+PF36Na
+	me7MlibGgmmTn0si3V2j6l1+qHKfAft4BozwyB0pIpapa6tqrPxuIAp6hju4XED2m2V+oehDzxo
+	7R50XEMtFXaMmzAXItyQ+FZIVF1uYTHXmzgHFlVnqcQwAP3y8zXfJ2VAf9RI9Gw1WtS7spVxpRA
+	S5TkW068wXBrWCefrfVAnUcWeTN6986HtHxcnUWKPa+eLB3gBPlxIFZ1KE2lDGBwIIgab2FfaDe
+	Z1xDqTpROuyABeyF9Y7SwYVkLQ7FK0D4dA8oKuiDYaPimkEuTSu5KeFKM9PfHKwnlH9Z4P9dkAB
+	vHsdG4e+MNRUn78BUpY5eJdzzRoVUcFjfFT3AOTZUthHiFF1Jr8Vl9OK5w8QyiPG5bK363UxDhV
+	5oWwEo2Crr6IWFZTm1GS+YZ0jZ5nNjvi1xFHZa7yJZv+yFFOIr3R4QyuxXJ/EBGFaYwJ4N
+X-Received: by 2002:a17:906:c102:b0:c31:8cfe:9a25 with SMTP id
+ a640c23a62f3a-c56a35a26eemr500007166b.9.1797633049412; Fri, 18 Dec 2026
+ 14:30:49 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 14:30:47 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,339 +104,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: tokenjunkielabs@gmail.com
+Date: Fri, 18 Dec 2026 14:30:47 -0800
+X-Gm-Features: Aa3M54pWPT3h34cUcZsOTtYkMiBUtc6mh3_6rq3ICK_go4b1TmEr_Om76z18KRU
+Message-ID: <CAJdSjCwDoSRVo0zFYCURt6yABmnOgcGeTV1zd248-iGO8zzXdw@mail.gmail.com>
+Subject: [PATCH v2] dt: dt-extract-compatibles: prune all hidden directories
+To: robh@kernel.org, saravanak@kernel.org
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 10:34:07PM +0000, André Draszik wrote:
-> Add an initial IIO driver for the Samsung S2MPG10 PMIC power meter.
-> 
-> This initial version supports single-shot power and current readings
-> for all S2MPG10 buck converter and LDO outputs, as well as the battery
-> voltage (VBAT), using slot 0 and stopping the meter while idle.
-> Optional devicetree channel nodes can override rail labels, and
-> fwnode_xlate exposes the channels to in-kernel consumers such as
-> iio-hwmon.
+From: Bryce Muhlnickel <tokenjunkielabs@gmail.com>
 
-...
+The extractor removes hidden directories from the os.walk() directory
+list while iterating over it. When two hidden directories are adjacent,
+removing the first skips the second. The extractor can then report stale
+compatible strings from the skipped directory.
 
-> +#include <linux/array_size.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +#include <linux/build_bug.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
+Filter the list in place so os.walk() prunes all hidden directories.
+Explicit file arguments and the existing symlink behavior are unchanged.
 
-> +#include <linux/device-id/of.h>
+Tested with CPython 3.12.16 and the in-tree leds-gpio.c from f9a8dc781b30.
+Two recursive CLI cases failed on stock; all five checks passed with the
+patch. The controls cover visible recursion, explicit file input, and
+directory symlinks. Python compilation and git apply --check also passed.
 
-No, this should come with bus header (platform_device.h in this case).
+Fixes: 8f51593cdcab ("dt: dt-extract-compatibles: Don't follow
+symlinks when walking tree")
+Signed-off-by: Bryce Muhlnickel <tokenjunkielabs@gmail.com>
+---
+Changes in v2:
+- Correct author identity and add sign-off.
+- Resubmit as a clean inline patch. No code changes.
 
-> +#include <linux/errno.h>
-> +#include <linux/lockdep.h>
-> +#include <linux/math64.h>
+ scripts/dtc/dt-extract-compatibles | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-> +#include <linux/mfd/samsung/s2mpg10.h>
-
-It's not generic either (since you grouped the rest, makes sense to place it
-after iio but before DT).
-
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +#include <linux/units.h>
-
-> +#include <asm/byteorder.h>
-> +
-> +#include <linux/iio/iio.h>
-> +
-> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
-
-...
-
-> +#define S2MPG10_METER_VBUS_FS_UV		5400000
-
-_uV
-
-...
-
-> +struct s2mpg10_meter {
-> +	struct device *dev;
-> +	struct regmap *regmap;
-
-So, are the duplicates? Otherwise add a comment explaining why 'dev' is here.
-
-> +	struct s2mpg10_meter_rail *rails;
-> +	unsigned int num_rails;
-> +	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
-> +	unsigned int num_volts;
-> +	/* Protects hardware register sequences and @shutdown */
-> +	struct mutex lock;
-> +	bool shutdown;
-> +};
-
-...
-
-> +static int s2mpg10_meter_start(struct s2mpg10_meter *st,
-> +			       const struct s2mpg10_meter_slot *slots,
-> +			       unsigned int num_slots)
-> +{
-> +	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
-> +	unsigned int ctrl1;
-> +	__le16 bucken_le;
-> +	u8 lpf_mode = 0;
-> +	u16 bucken = 0;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&st->lock);
-
-Also use __must_hold(). Entire IIO has it enabled.
-Ditto for other locked functions.
-
-> +	for (unsigned int s = 0; s < num_slots; s++) {
-> +		u8 muxsel = slots[s].muxsel;
-> +
-> +		mux[s] = muxsel;
-> +		if (slots[s].lpf_current)
-> +			lpf_mode |= BIT(s);
-> +
-> +		if (muxsel >= S2MPG10_METER_MUXSEL_BUCK_FIRST &&
-> +		    muxsel <= S2MPG10_METER_MUXSEL_BUCK_LAST)
-> +			bucken |= BIT(muxsel - S2MPG10_METER_MUXSEL_BUCK_FIRST);
-> +	}
-> +
-> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0, mux,
-> +				sizeof(mux));
-
-Wrap on logical borders
-
-	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0,
-				mux, sizeof(mux));
-
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL4, lpf_mode);
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	bucken_le = cpu_to_le16(bucken);
-> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1,
-> +				&bucken_le, sizeof(bucken_le));
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	/* Never write CTRL1 whole: preserve NTC_SAMP_RATE bits */
-> +	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
-> +			   S2MPG10_METER_INT_RATE_DEFAULT) |
-> +		S2MPG10_METER_CTRL1_METER_EN;
-> +	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
-> +				 S2MPG10_METER_CTRL1_INT_SAMP_RATE |
-> +				 S2MPG10_METER_CTRL1_METER_EN, ctrl1);
-> +	if (ret)
-> +		goto err_stop;
-> +
-> +	fsleep(S2MPG10_METER_INT_SETTLE_DEFAULT_US);
-> +	return 0;
-> +
-> +err_stop:
-> +	s2mpg10_meter_stop(st);
-> +	return ret;
-> +}
-
-...
-
-> +static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
-> +				     struct iio_chan_spec const *chan, int *val)
-> +{
-> +	struct s2mpg10_meter_slot slot = {
-> +		.muxsel = chan->type == IIO_VOLTAGE ?
-> +			  st->volts[chan->address].muxsel :
-> +			  st->rails[chan->address].muxsel,
-> +		.lpf_current = chan->type != IIO_POWER,
-
-Not sure if this is anyhow better than plain assignments done separately
-(before calling guard()() below).
-
-> +	};
-> +	u8 buf[S2MPG10_METER_LPF_BYTES];
-> +	int ret, stop_ret;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	if (st->shutdown)
-> +		return -ESHUTDOWN;
-> +
-> +	ret = s2mpg10_meter_start(st, &slot, 1);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
-> +			       buf, sizeof(buf));
-> +	if (!ret)
-> +		*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
-> +
-> +	stop_ret = s2mpg10_meter_stop(st);
-> +
-> +	return ret ?: stop_ret;
-
-I would refactor this as
-
-	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
-			       buf, sizeof(buf));
-	if (ret) {
-		s2mpg10_meter_stop(st);
-		return ret;
-	}
-
-	*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
-	return s2mpg10_meter_stop(st);
-
-> +}
-
-...
-
-> +static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
-> +				  struct iio_chan_spec const *chan,
-> +				  int *val, int *val2, long mask)
-> +{
-> +	struct s2mpg10_meter *st = iio_priv(indio_dev);
-> +	const struct s2mpg10_meter_rail *r;
-> +	u32 rem;
-> +	int ret;
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW:
-> +		ret = s2mpg10_meter_read_single(st, chan, val);
-> +		return ret ?: IIO_VAL_INT;
-
-Spell if normally.
-
-> +	case IIO_CHAN_INFO_SCALE:
-> +		switch (chan->type) {
-> +		case IIO_VOLTAGE:
-> +			*val = S2MPG10_METER_VOLTAGE_FS_MV;
-> +			*val2 = S2MPG10_METER_ADC_MAX;
-> +			return IIO_VAL_FRACTIONAL;
-> +		case IIO_POWER:
-> +			r = &st->rails[chan->address];
-> +			*val = div_u64_rem(r->power_lsb_pw, NANO, &rem);
-> +			*val2 = rem;
-> +			return IIO_VAL_INT_PLUS_NANO;
-> +		case IIO_CURRENT:
-> +			r = &st->rails[chan->address];
-> +			*val = div_u64_rem(r->current_lsb_pa, NANO, &rem);
-> +			*val2 = rem;
-> +			return IIO_VAL_INT_PLUS_NANO;
-> +		default:
-> +			return -EINVAL;
-> +		}
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-
-...
-
-> +	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
-> +		const struct iio_chan_spec *chan = &indio_dev->channels[i];
-> +
-> +		if (chan->type == type && chan->channel >= 0 &&
-> +		    (u64)chan->channel == iiospec->args[1])
-
-Why casting?
-
-> +			return i;
-> +	}
-> +
-> +	return -EINVAL;
-> +}
-
-...
-
-> +	st->rails = devm_kzalloc_objs(dev, *st->rails,
-> +				      ARRAY_SIZE(s2mpg10_meter_inputs));
-> +	if (!st->rails)
-> +		return -ENOMEM;
-> +
-> +	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
-> +		st->rails[i] = (struct s2mpg10_meter_rail) {
-> +			.label = s2mpg10_meter_inputs[i].name,
-> +			.current_lsb_pa = s2mpg10_meter_inputs[i].current_lsb_pa,
-> +			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
-> +			.id = s2mpg10_meter_inputs[i].id,
-> +			.muxsel = s2mpg10_meter_inputs[i].muxsel,
-> +		};
-> +	}
-> +	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
-
-Can you assign this first and
-
-	st->rails = devm_kzalloc_objs(dev, *st->rails, st->num_rails);
-
-?
-
-...
-
-> +	device_for_each_child_node_scoped(dev, child) {
-> +		struct s2mpg10_meter_rail *r;
-> +		int idx, ret;
-> +		u32 reg;
-> +
-> +		ret = fwnode_property_read_u32(child, "reg", &reg);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to read channel reg\n");
-> +
-> +		idx = s2mpg10_meter_find_input_idx(reg);
-> +		if (idx < 0)
-> +			return dev_err_probe(dev, -EINVAL,
-
-I tend to use ECHRNG here.
-
-> +					     "invalid input %#x\n", reg);
-
-> +		if (seen_int & BIT_ULL(idx))
-
-You wanted test_and_set_bit() from bitops.h.
-
-> +			return dev_err_probe(dev, -EINVAL,
-
-EEXIST
-
-> +					     "duplicate channel %#x\n", reg);
-> +		seen_int |= BIT_ULL(idx);
-> +
-> +		r = &st->rails[idx];
-> +		if (fwnode_property_present(child, "label")) {
-> +			ret = fwnode_property_read_string(child, "label",
-> +							  &r->label);
-> +			if (ret)
-> +				return dev_err_probe(dev, ret,
-> +						     "invalid label for channel %#x\n",
-> +						     reg);
-> +		}
-> +	}
-
-...
-
-> +	st->dev = dev;
-
-So, 'dev' is a dup. You can derive it from regmap.
-
-> +	st->regmap = regmap;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+diff --git a/scripts/dtc/dt-extract-compatibles
+b/scripts/dtc/dt-extract-compatibles
+index 87999d7..abc3fb4 100755
+--- a/scripts/dtc/dt-extract-compatibles
++++ b/scripts/dtc/dt-extract-compatibles
+@@ -98,9 +98,7 @@ def print_compat(filename, compatibles):
+ def glob_without_symlinks(root, glob):
+ 	for path, dirs, files in os.walk(root):
+ 		# Ignore hidden directories
+-		for d in dirs:
+-			if fnmatch.fnmatch(d, ".*"):
+-				dirs.remove(d)
++		dirs[:] = [d for d in dirs if not d.startswith(".")]
+ 		for f in files:
+ 			if fnmatch.fnmatch(f, glob):
+ 				yield os.path.join(path, f)
