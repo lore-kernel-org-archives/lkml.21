@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635573;
-	b=HTfUau7XrSSifiu/Td//3bwoTEFhZRqH/T/PzdaTyQV25Gh749VUlkbBxPoD97n0aSRP
-	 DpPiM1tlyahAOM5gmjrOLSEdpaR/I7OxLnTD4LGQoYEROII6dSuJhUHD5+C0e3UUMgRDH
-	 CgDq82ZgugZTRZK6lPRZnf7gY0+741fhXcmHXu+hUGqZVsxOUsrGZhHDKfC91JzJWqylY
-	 fM7VDwRcnyxlhWu3jygrYV9kMEq8gT6QbSnj9KXS+3NH9EQKBQNWxP153AJ8mGfXsY0iV
-	 Nss+njtAGqx30Z2djzi3xBZC9+COjh4QD/bQ/6h1Lcit1mCaWEWshFb01eQjvTf4HqQ==
+	t=1797635585;
+	b=BDxGvrug4w081A1wDOLjv+VngDWX3KZjz9n3kgGoJcwzNRzAPGeGPq/p5YwDDZWZN4ZU
+	 47hyGuIgbZam1SJX+GTOblS3oEhZu3onMGiXuoXdKMJXocMzDYCCSVDsULXzZNTIVFHik
+	 PFDdvHzyQJVbCcLmQDL5TmXSb+R19W/SXBXsama2501lK51yhCZl+pjbYzxsbV9wNPQcs
+	 wlpAhQdKiRPPdDOsV2v6PTRk/4kiLZcuwX0C63BPNNPfAAq/EFQ/SQ/9CkWG89xp378TV
+	 S+4b9kt6m24dOarrR773Nz/ypKOCMvWVSrOZ29FT0f1H4Ahafp4FUBO4lGFbWwi+Omg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635585;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
-	b=uoL2uQADIJmI63laHuWeLV4UK/cWPWXNAuKfWEMMgJEVkzxchTsV2vn/X7UXHRebYZ/F
-	 J5hj5AUs73PZCfg+reDjg4ttC6azX4zRZ6bHd09lK/nRjMzSr2JkvaWPRlSdLZ1cjZVZ0
-	 5jrQ6WBd4CbO4HnNXfqzG5BAobB15UHoyPANDXCSjTmAF3JgPJPGTlxCqQZ+wfs5khWlY
-	 tqx7b966XFTQNvyZIf7v28Zj5kqO4NkGZyWXmdee8KVxE8/4/5FFbli67U22FUX0lmL7W
-	 D3svfgjFHDtj7wHPfxgn1AB1bqhkH4abTPfpdpN1aDyyDGJOKUx1loAqMNEeA+nzn1w==
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
+	b=yoMdJlOSa8RoT9BtsTbUv4s8YvzSJCph4U70moIOnWmZV05kc0nMUs7FxVEDxawpn9Sr
+	 lkWxKnQ3I9vYfs9K+Y+zfS04JYPobZjz8zytUPh+gQSJUHNfswZYrtenMoakBYcGvIicB
+	 v9eMM3O5ub9qW9n52Blkd6PFNLp9oiHTRJzVlVf1fV2GzDRWBC3v+WHSLlDJjz7/MYGLD
+	 p9NOe+MjI8rHMUg6tSXqw3dvjX/5lpNNRVG9dKQBwdlZ8uqxtiozTy5v+UMNLP49ArR2O
+	 SR43u4YmfGqNzfhVzyj7mOeHmUl7FgKKOXglN5q3bYx5Me5m1PDZzJ7FgvCWOt5GhPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ee26asQ6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WCv/Sb0u";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1336070642;
-	Fri, 18 Dec 2026 23:12:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD01360A380E;
+	Fri, 18 Dec 2026 23:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ee26asQ6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCv/Sb0u
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635572;
-	b=wn3T7OWxl44vmuMk3wiD6P3g29IoiMDO8VxUUG4lY0ZHfToAOGQboAzvd7bFyhFy34U0
-	 W25wFRb7yVU677VYx7328lrq7qAi4no6U4M9ujYD1zB7zmuY+QCR8Shc7j3okK0Qua0ox
-	 xclgwTfryBFUK3TrEuEtROf7cSnKzBJZXV78jCAi0Zj+48PjCKWAEFYR73a+733KVPyYo
-	 3tUovxrQzw/HAJ7mmqb6+ceA68pC5PvSE9NwmsYKJAlLfIcyJjPO0FditBWlUzgDrJRQc
-	 bhEQmASMb7NujvF/tgMujnOX3PWTKQdyZPd/LdwCbgjvciIjmM1cdQCS5E8/Rb4K/gQ==
+	t=1797635585;
+	b=EVerdrTQqoa1WQKUZ2pHrfPrpz1bCMoanlfY4D03o5/m6xOwp7JIYHDBPH7bm0aWVNY7
+	 mjVGF6fMqRfnw/sbyFIMnF7jWzJ4lYv0PSsbRsATUm39nKFcFGlllChXwDz8LA7eJNLH+
+	 by9Glv18C8oOzJbZQ3SmQnHs+KSN89AAAO8S+5nE7lSskEuqFCuhwYo5dOT1LrpmTTpLP
+	 oE84JuA2X/hWjA+i+T20ETlivZw5AGkTdYzt/6Fp+W/fyLwwreGASN8CVuK2NXRjqp/rT
+	 0OFTAcqmV6gTRPFP1tjMeXmumssUY0wWVSPj0y9vca7AMR13HqqXQRwRFD1ZWio8RUQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635572;
+	c=relaxed/relaxed; t=1797635585;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
-	b=FZrkNA94nVQBmQRwG24zNAlRkuEuHG8iyv9rYK47nqrnL/6a+UTLnMtJhdWWNTAhNdDA
-	 Lod/G8F+wIhGZdVlmqiPKmTb3rfhGdrOAhmkVn9JgW63WL5DQVEvehtnMZTseUsnWme5j
-	 gZsxr4ON88iu/CE61kkvhrkNbC+DpF9FgCqbfk+XROkihJcMr9Bv2bcnA8nvqxeq4c5l+
-	 wxFjF9FZSMbQVyw+HWGvWcQzGdFr3lCI/LborgY2tG4Lth3+2IfTvojLQKhclcTteGspy
-	 0ssbPRkG7GnV8+/xcnZs9xVuK4bHmOcVBbXIYgHfVlkGvJeZY/CO5gEZHbje4W71P3g==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
+	b=FHJgcV4zHhbW6wdfymuzqONtctGC7sP0NO5M4SKn2HBMos1KA+BjTu/wlucu1XFWfWR/
+	 9EkmArDgOzZSi8ajcVSJbOSO0uOuG9F0y8cB9PyaYLyPDUal2UD6BLg++GXAKY32uC+Xi
+	 MWDSoPX7+1RXPLSizuvlEZqGLAhdPvXPgTFM7JSYkmvMncy/thGFF6BWIUSdSlZSkuE/T
+	 YlO/13KdVkBHmueF1E7fW7JY30FylJqZ+hxdMZBA8mSSkgmqa05FtPpD9f0PFdVeDsLlD
+	 4ySv66S4R0miohVYtQm7+PWb9AXNi2ng6Fq5byzL3OLHIV7pJAi5g7OKq4tcTSsJjrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 234661F011F2;
-	Fri, 18 Dec 2026 23:12:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E167E1F008B0;
+	Fri, 18 Dec 2026 23:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635572;
-	bh=69kdqw75F3/Ksi522/hIwO0uRFEt/Ioorai4Y27d1T8=;
+	s=k20260515; t=1797635585;
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ee26asQ6Q6B8kMhPrsDlieM22B74Q92ZUJjlxcrg5rfYUSI6pXNkN3FE5SJK8CJYq
-	 2MPg7zM5S7eww8SyUTvB0XIMmf3TiKLjRMgvmKCMRpcjmh9zz6kabAv1k36d917obb
-	 2/LxTn5hmC7syhM0o7UG/1JFT2qhuLf5W2i8PUQyM6lvCJYEa8bzvMbKaMTP2Ul2R+
-	 CvyjL7VFohcdMDDdhilfloTX3Mork82Gpx5DaERSZnUMAm5487eujdVpZk5lFFA9Tk
-	 /aYv2NQIeNYgUQxhW5+LOlL7vgyp5jW+5DPemKQe3dUR+y3SKpbNz27Sioqh2gY564
-	 Li6b4o8r8kIow==
+	b=WCv/Sb0uz50iaZMJz5v5qMgSkgWw0J3eNDInDgApRIrE41PQR1FhaJKdKEXmKhOhs
+	 I8+UG3uyu/alOGLCR/a9ekfDTsAZ50QiRSk34pLzfUqo0FQQN4n4ZokjLM0fmh6qfI
+	 d8mKdT6kRPwb0vw6OuuUhbCVn5tAORTwtz2xxDOmCzVBWaoK7Rxx3xK5SHrOVIZukV
+	 TZwxPBjwx6RLaEDuBfQJixqigt4Lwur/IN+XO9ecLnzEofMtHBIYXdxumbyzFZd32y
+	 okk/kmrC0V/lXEzyh9C9lUEE3GmCz+cBNHs+vEQly07iGVSGpSCpnfhUbKCJIyUkGq
+	 l3zf9fP5ILuxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 69E35555EA;
-	Fri, 18 Dec 2026 23:12:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 727855560D;
+	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:14 +0200
-Subject: [PATCH v16 48/70] cpufreq: qcom-hw: Add kerneldoc to some
- functions
+Date: Sat, 19 Dec 2026 01:12:23 +0200
+Subject: [PATCH v16 57/70] arm64: dts: qcom: sdm660: use the SDM660 GPU
+ bandwidth
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,8 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-cpr3-gfx-v16-48-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,139 +115,114 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+ linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4124;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2715;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=wQ9rb64se82SWAFVEyZiojJvCj9UtZwNs0ZwnfJCnys=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb29A+F189o3JKwvFPkgFLxseuG94+HXLO1gT
- i/h4ItaQZuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9vQAKCRCLPIo+Aiko
- 1eJmB/94+VOj7BSfibD2SzFfgLw1tEzy7myI8pbAFlQDDbdG8cg8R4YfGtYn6lBAra9C3zQ5NKh
- /2vYKv4IK3WSmksf8gA0lnbbKAxZlpnmIjsf6IIBjjbfDd0VbnqC8G9O62Y2De1bDqNPxYvcvBn
- Nzt2Jjib3HNjGSrf4AQbvB+oBw6/sWmx+O5mxb0Cv1Tiu656h7o7tZ/yDTGnY4sPYS55b6MEEim
- OSz9dXdPNljuK0Q2EQY+BF/1CEueSNIGcH+uWfmFjkqhdcJhe/OFSMmlmQHUuY67zlmEzeVn1fq
- xZXwVz08r4L7IBqYQTSKAo4v3jgjelo8CJJ1ChB53H11XmnX
+ bh=dsst+E1wj1Y4hX9HzY82VNREA0JhKYvqv62SCU1iafc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3C/RVS/L9U2MznYnzuLORjp2c9EDNP5eR00
+ 7PJvi0WDtOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wgAKCRCLPIo+Aiko
+ 1XCCB/4ok3FHF+Mqn7z0VmRDs7w7E5+TLZLDpezcLb8y+fuWJAJ/Xy8HjLmjOxhPOl0JiVkWzBL
+ oiLtvKJtwU8YpxWbFmF8icz8u0+yaGKz3ZF/LpxV9U5bh7DAfgPyDhyKRMk1uOuk5/6fRPsXxGS
+ 4v++cA/lUdZDHmllkN01aKwHkxRuzr0o/xzTqudJ39j0yNo4FiVK3YXYjLCpRYrTTziqDI2EY6U
+ ILPjivwEySJJlEEoq374WGiP6HOoTlZ0czPCVbopT9ce1Jq7j/zQhYwrHh04MBqzlraWAP/TCnQ
+ FG6ttk49wBPcZMKTrz3XWCjhgnas1GiE2RbfYx436uU6u9+j
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Some functions may not be very straightforward to understand:
-add kerneldoc to some ones in order to improve readability.
+The SDM660 GPU OPP table carries the DDR bandwidth of the SDM630 GPU,
+which sits on a slower bus table: at 266 and 160 MHz the vendor kernel
+votes 2.2 and 1.6 GB/s, but the table asks for 1.6 and 1.2 GB/s. The
+commented-out levels above them carry the SDM630 values too, up to
+5.4 GB/s where the vendor top level votes 7.2 GB/s.
 
-Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-[db: document the cpu_dev parameter of qcom_cpufreq_update_opp()]
+Use the bus-max of each level from the vendor SDM660 table, for the
+commented-out levels too.
+
+Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/qcom-cpufreq-hw.c | 55 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm660.dtsi | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-index 2f731ec31774..3f420677f5c2 100644
---- a/drivers/cpufreq/qcom-cpufreq-hw.c
-+++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-@@ -71,6 +71,13 @@ static struct {
- static unsigned long cpu_hw_rate, xo_rate;
- static bool icc_scaling_enabled;
+diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+index c171739c3210..42e6495fbc60 100644
+--- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+@@ -57,7 +57,7 @@ gpu_sdm660_opp_table: opp-table {
+ 		opp-750000000 {
+ 			opp-hz = /bits/ 64 <750000000>;
+ 			opp-level = <RPM_SMD_LEVEL_TURBO>;
+-			opp-peak-kBps = <5412000>;
++			opp-peak-kBps = <7216000>;
+ 			opp-supported-hw = <0xCHECKME>;
+ 		};
  
-+/**
-+ * qcom_cpufreq_set_bw() - Set interconnect bandwidth
-+ * @policy:   CPUFreq policy structure
-+ * @freq_khz: CPU Frequency in KHz
-+ *
-+ * Returns: Zero for success, otherwise negative value on errors
-+ */
- static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
- 			       unsigned long freq_khz)
- {
-@@ -92,6 +99,20 @@ static int qcom_cpufreq_set_bw(struct cpufreq_policy *policy,
- 	return ret;
- }
+@@ -68,35 +68,35 @@ opp-750000000 {
+ 		opp-700000000 {
+ 			opp-hz = /bits/ 64 <700000000>;
+ 			opp-level = <RPM_SMD_LEVEL_TURBO>;
+-			opp-peak-kBps = <5184000>;
++			opp-peak-kBps = <7216000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+/**
-+ * qcom_cpufreq_update_opp() - Update CPU OPP tables
-+ * @cpu_dev:  CPU device
-+ * @freq_khz: CPU Frequency for OPP entry in KHz
-+ * @volt:     CPU Voltage for OPP entry in microvolts
-+ *
-+ * The CPU frequencies and voltages are being read from the Operating
-+ * State Manager (OSM) and the related OPPs, read from DT, need to be
-+ * updated to reflect what the hardware will set for each p-state.
-+ * If there is no OPP table specified in DT, then this function will
-+ * add dynamic ones.
-+ *
-+ * Returns: Zero for success, otherwise negative value on errors
-+ */
- static int qcom_cpufreq_update_opp(struct device *cpu_dev,
- 				   unsigned long freq_khz,
- 				   unsigned long volt)
-@@ -112,6 +133,17 @@ static int qcom_cpufreq_update_opp(struct device *cpu_dev,
- 	return dev_pm_opp_enable(cpu_dev, freq_hz);
- }
+ 		opp-647000000 {
+ 			opp-hz = /bits/ 64 <647000000>;
+ 			opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
+-			opp-peak-kBps = <4068000>;
++			opp-peak-kBps = <6220000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+/**
-+ * qcom_cpufreq_hw_target_index() - Set frequency/voltage
-+ * @policy:   CPUFreq policy structure
-+ * @index:    Performance state index to be set
-+ *
-+ * This function sends a request to the Operating State Manager
-+ * to set a Performance State index, so, to set frequency and
-+ * voltage for the target CPU/cluster.
-+ *
-+ * Returns: Always zero
-+ */
- static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
- 					unsigned int index)
- {
-@@ -163,6 +195,13 @@ static unsigned int qcom_cpufreq_get_freq(struct cpufreq_policy *policy)
- 	return policy->freq_table[index].frequency;
- }
+ 		opp-588000000 {
+ 			opp-hz = /bits/ 64 <588000000>;
+ 			opp-level = <RPM_SMD_LEVEL_NOM>;
+-			opp-peak-kBps = <3072000>;
++			opp-peak-kBps = <6220000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+/**
-+ * __qcom_cpufreq_hw_get() - Get current Performance State from OSM
-+ *                           (after throttling, if supported)
-+ * @policy:   cpufreq policy of the CPU/cluster to query
-+ *
-+ * Returns: Current CPU/Cluster frequency or zero
-+ */
- static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
- {
- 	struct qcom_cpufreq_data *data;
-@@ -201,6 +240,17 @@ static unsigned int qcom_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
- 	return policy->freq_table[index].frequency;
- }
+ 		opp-465000000 {
+ 			opp-hz = /bits/ 64 <465000000>;
+ 			opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
+-			opp-peak-kBps = <2724000>;
++			opp-peak-kBps = <5412000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+/**
-+ * qcom_cpufreq_hw_read_lut() - Read Lookup Table from the OSM
-+ * @cpu_dev:   CPU device
-+ * @policy:    CPUFreq policy structure
-+ *
-+ * The Operating State Manager Lookup Table can always be read, even
-+ * in case it was pre-programmed by the bootloader or by TrustZone.
-+ * Read the LUT from it in order to build OPPs containing DVFS info.
-+ *
-+ * Returns: Zero for success, otherwise negative number on errors.
-+ */
- static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
- 				    struct cpufreq_policy *policy)
- {
-@@ -302,6 +352,11 @@ static int qcom_cpufreq_hw_read_lut(struct device *cpu_dev,
- 	return 0;
- }
+ 		opp-370000000 {
+ 			opp-hz = /bits/ 64 <370000000>;
+ 			opp-level = <RPM_SMD_LEVEL_SVS>;
+-			opp-peak-kBps = <2188000>;
++			opp-peak-kBps = <4068000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 		*/
+@@ -104,14 +104,14 @@ opp-370000000 {
+ 		opp-266000000 {
+ 			opp-hz = /bits/ 64 <266000000>;
+ 			opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
+-			opp-peak-kBps = <1648000>;
++			opp-peak-kBps = <2188000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+/*
-+ * qcom_get_related_cpus - Get mask of CPUs in the same frequency domain
-+ * @index: CPU number
-+ * @m:     Returned CPU mask
-+ */
- static void qcom_get_related_cpus(int index, struct cpumask *m)
- {
- 	struct device_node *cpu_np;
+ 		opp-160000000 {
+ 			opp-hz = /bits/ 64 <160000000>;
+ 			opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
+-			opp-peak-kBps = <1200000>;
++			opp-peak-kBps = <1648000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 	};
 
 -- 
 2.47.3
