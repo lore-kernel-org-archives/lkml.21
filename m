@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606816;
-	b=WI3zc3JgPe15HgKZ6Ny0YV4s4HDUIRSJDigz6wN8ceq6sYZK1jfl259zAS3pijFnIYBt
-	 pbKJ2e1qQGqSpkjx+1rUTju+oLmpyZEhNWdP4tbzZMu7OWu4tUe5jUQWfK5vjVPHCACQb
-	 5hfKNYwmu6YmNlkfLbbkWJK/ctkf5rt0JA1x2j91CjdJ3+Cyh3UfEYSwDlUJTW+MtSwEh
-	 flCI7xQn05M2tXz6fAkSR9zkk/Dahg9cMd+LR1JjKpF1IussUvyzX5Sdd0boYdgMKL7qF
-	 yEwbRXiWT6+pk5Qe/OJSFuvOjI2oulc/CHsG9aPQUB+hXPJPJAPtUCPTiB6bmO8AxEA==
+	t=1797606829;
+	b=mVtuxXlQYbJtf0XcxpKWTWNsS567ZxyZE3YCOEnaBOKAVkWA5pzf2LTtR0OHSwx3N6+0
+	 gge7Scaii5+KDaJIC5ZaLczhBTMhRTdVesUO8aUXh8cCui6bWqrLBd6KYtBoqLT4HxQlU
+	 FuFWswWT2uPxbwSlkEqJpA11QNLYUbrcx1JLiTKw4KUUG4vUiqY3A4ouprIJXlmzPs+Dx
+	 4RL5OaMBkmo64Tacq5cwfcEqzQl+mZpmMsMJo63IMB1T8sVGvXV7lgmptjRRldgXG+gYd
+	 lYrXupJIm+Qy9hsFf77YArY9bkMNBPoSS3TI/Khbysn8YL9H49m5KL8YPS3eJEmaDlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606816;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YHs7fkHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=;
-	b=2VWXdMWtksWSeXrXncSEVgNSj3lYq0xVMr2YDJeRRO2L2w+CmWe47tTze1VVck7m+odn
-	 39hm5vmpFBDKoU5LWInutKgzFmJT5HFL1CPYoPThpsJS3AOdwGZ+5pSQwMEIn0FopiAVL
-	 Hg7gn/AeFAzODTOea3S01fjQqma5ljWQGoa4ycEuhdU8VpdTNMnrUp/gCLip/M8dn7tQM
-	 VdL+HXgYncOj7PsQRMZdE5H3fly2Kbn0CwTQtyN6nh8/so9RLGC9TqkqBdrsssBDtu9CO
-	 c/zXWZdi7dr5vJcujq0lG3BUyMaUSCPebwKSc00bzDiaoo2BBESoVKpQj9wV40N9gHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606829;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Al1TU7zZHZR93nAa0s5+EUZ6M4yeyTT8C7tYfehIBsY=;
+	b=ylWHvYdR8D/jnNxCvSxnMNvFu4iMeN3EZMqLQFY0bmCg8TAg4fmTXYZDfJ3/nP8CrfQL
+	 kSF7wNZw/oW+7cHfG1WT0lKyX/JjMimS7fHCxmZv/Z/fZ1a/zI3Bb7cx56oa8zDkzXv97
+	 7v/CcdW0QRZY/yf5+sLrgTJDfgoPIbnFlDSO3qZfojLmnSitZze0GNALKUN5RGEeUexBW
+	 cd608p8wpXaeKYz3paLzpzJzNRcvS5zfLXjTVj6yv1jaRkKTACf2SKAlxnu/JOMCJooUw
+	 A82Zvr1qgZXM0fqA7y1LfPZ9KWxGrRvoWuSU8119/WXlxZtuxIn/HEiopotoSEYhV5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XEY8pgFH;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rZNRMnGF;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="Gbh59l/d";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PC10Qzd9;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5BA606B12F;
-	Fri, 18 Dec 2026 15:13:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5BA606B12F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F05606B104
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 15:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F05606B104
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=XEY8pgFH;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=rZNRMnGF
-Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
-	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEfc0K3322535;
-	Fri, 18 Dec 2026 10:13:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=YHs7fkHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=; b=XEY8pgF
-	HMkR8Vutq2vtc1R8GZJaKLRI071E9NSGnMoXVIisGwBV3PxanZ3PV9pzl1wOYtud
-	0Zv+BiNTt2fg3fhH5xBDrt7Rd58lse863oEyfZLaxGQyXhAmgSNjfbgJlGEXjjml
-	4BcpbtQMsPiIWyj61hZyBXUts1oGca67nas+1Hsjb0Es9IU77SAc/f1UBQ70c6Xs
-	g/a/llvRHllyDi4un9nnSJKqYDFP/tuqUNsAa9AdYXfYX3MWThhaDulGfxmASci5
-	M42irwxUEUweje4cSRFv0txf2EU+nc5XnVfZ84Gk5whTKUtlEbA4t6bGZ+nhOkw1
-	yuWpfEJ4BhdfODQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=YHs7f
-	kHoWRpHch7k0qgdfmOn522sU/khnE4oX74bdto=; b=rZNRMnGFrE+ip5Jc4UbrH
-	Q/g4eTZ9GIIJzIB591Km8FbF3Ai5f5VVpmRQckXNUfKSYKYt8xAhPxP/WSU7x896
-	T0J9USrZgvj+kpjhgxj5F25efFWMvELlsgX87f4r5ZrV/YNdEaKIp/b7LgNcTbma
-	0PIxSlgQnov7xDaI5N0bwUvdVB0EOOQ3BpzYMob1/mDrDdPv3spgfWtR0StiyoEe
-	np48OLKS9Qx9MCqnYelqCG3QNkcRLLPa0eqi4ZEPhcr76o6nTTBCTYrmDUAC/A7o
-	oJlB5MSIs4HOHqY+0YNIy1+Ji16UiY/2STjrCXC9co6a574M5wdvRZ50oJEuX5LG
-	w==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jm5pp2gfs-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:13:31 -0500 (EST)
-Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFDTEj032835
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 10:13:30 -0500
-Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
- ASHBMBX8.ad.analog.com (10.64.17.5) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:13:29 -0500
-Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
- ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:13:28 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 18 Dec 2026 10:13:28 -0500
-Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFDEW5011135;
-	Fri, 18 Dec 2026 10:13:17 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Date: Fri, 18 Dec 2026 16:10:31 +0100
-Subject: [PATCH v3 11/21] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Gbh59l/d;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PC10Qzd9
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 7361E13007A8
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:13:40 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 10:13:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797606815;
+	 x=1797610415; bh=Al1TU7zZHZR93nAa0s5+EUZ6M4yeyTT8C7tYfehIBsY=; b=
+	Gbh59l/dj2ZwPc3rDrJMxh/hlH4wzitWe8tBtB6cz6P/tQhZQNrEI/EmLa46bpLJ
+	A6ayX3Kbf0dwRV+1wBCgwZsPh8vAk5gfDek9ipB82Dtx5fiIAZBmR1exKBJxhNEX
+	6v0qDQRb2SlbVNErc0D6AdnQ5/k5Io62urhV2mLYP/QKh2KKlqizypioaj/7KBUt
+	lM5U2x7CeJ1ZLKFvkF2ThVeRB8PHyiNJJtWnthnkCSSuH3padyplz2xs4lVOViRD
+	DSIDQQqv4C1TsfHWLSHtAeEmGZ1WYKHilg8vsOmI6tAFhjaWZihIS9BJDjGSJ0BG
+	W30KzzoqS65DvYAMV16zbQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797606815; x=
+	1797610415; bh=Al1TU7zZHZR93nAa0s5+EUZ6M4yeyTT8C7tYfehIBsY=; b=P
+	C10Qzd9fcG52MBvzGaZ6Q5NG5a4zrMbhQKwXJ5423TGpIdaujsWOD6s+B72igMEI
+	iDa7H9AMqD7WKbpHR8hCY+fO7JgpVjKwqakn3V7tNatd+DqzSnOS4nnIF+HCjRKD
+	anfTd3SxbUx4B+cG6uvyRC1PR4CnAHS47PyeNUzbO9H+FSz7JcoUgrlk89h7jBOD
+	rJJN4eGtmKnfS+jsS4FVKqbx+zKfacIl9+Ajbuo5GOywqGvRSh1kv7EQO1YauDjN
+	zuQQTvnAoDHluygiULc9Q3+2RQBOwdKcWVCI+AKSBNvnFY/+A1mKzz+sWu9RNGuH
+	2IfLG9Nt2dA/uZOWW5Ctg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797606815; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:WvZhUhLxE57vHbMOIG6KBUDOJOSogwrtDHcys6tWq5G7XSh
+	8zABtDYRQcqP+9vL4X1VGcFgq6rq0yceztzKYJHpmVAAuwbDL3jA9qHyYwtgqLbS
+	8loEFE6GnAN4gkb1z0ZywcG6/AXyUOv1o5bTL8r3TolJt5e5WvopSuOuPEoq5WOD
+	290QP1MCc5EpBKYlNTdO27HUzTg8JZ7y8LHY8+CbzT/K71RClC7ZVgXEBw61Ync7
+	mPxY+05eH7gVlooXvax/2eU+DPKgOR0LPUUcLLHFKezB8AJr5MaBPlaGKuRn+5So
+	/BC6mGOJjCY62kQHT9fRdhFHsPNJlImNAO1DkBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mg5VxZRVseJPIfCfF0YwtndxOdB8clKUEi2rDDMMdrQ=:XIJm8xviVcb6nNG11/jj703Ef4KsFq3FV1LGhVzgqyk=;
+X-ME-Sender: <xms:nk0laxnEmt9NTQWHez8UQ-XTCUtZyllmFqSq7XwznMLOf8h7mbN2_A>
+    <xme:nk0la3rIrpEJGGaDWKlW_W3e3ssRWD6jrO0yrSisbKoZT8loLPV50osLKQGHY3neU
+    NutbPf0tp43Ni9c20kgh8JCMYg0sMlYelVpM689NJsOBfpWv966-Wbv>
+X-ME-Proxy-Cause: dmFkZTF0iZYuWEcJDEw5URKkbpVfiTmeZCw6sBrGOpUFAmrEKiDNiztDcM7AGGfU3wlpXC
+    REFIwtfk9dZ6VofpETqyHtKR5LxuBui7kzdgVloAEzHfSupfNksg96hDmLWfl7hPnvVwx1
+    svBZ2PfJGhe4jTCGjG4IiqqseoYH/XQlK4l9GUu5p8JS/WbzXFAsekzpAUgtfBIWnv5d7v
+    ACDXwBPrLcg9Bs32YQV83EQfnAKWRd6qfD+J00PIqddTs0FCqpn7/nnkZiHF13fntg6XLH
+    cSdurSCG7iQNpL9XfOPK0OlFG8bFuwPylcPsBaFuNjVdu7kff83zWt186P/ez3kyfQeJSd
+    vXr2AonaQZiDdsSUTFZzKTIQXZR6m/Sd0kh3HTW30GiNnvFcdliyUNeqsdmGfTMuZXZrgs
+    RinssqYexFzkHm0+gVSU8l5kd+3u8U49w7/WfRP2gMxz1leWkx8srO/fqqyn3Qt4U0Uf+5
+    TeXx8N06rix3pa+S6pT4Hyc8b1gneo0rRt7+7Q3BStoGJr+Dc9ulQSLlQx5Iw02Ks/YX+g
+    Nloza4hm1HJSPM9aEXy3CsGrpzYYaIzPXY0j1SOJbm3g6KSYrDzS5MoGsCeDXhPwXkJzZg
+    8rkljZQqyXuySAVdJZorJz7lbdFyhOIFUosQKf+JLsG1m0OKvxDlXWEbAqqQ
+X-ME-Proxy: <xmx:nk0la7fOlX24RECOam4Pckg8F-wLlcTyr9KtXqEke6-sv8lt1LtR3g>
+    <xmx:nk0la3i2nua57Bv0h0TpCbYn3AtxQNy1g8RrHD-jzRAp6I6-VkGkDw>
+    <xmx:nk0la6j2rwFErdxZJIqjpe5H1WLo4JqfcJJ4GsDWqaFAcsBNTerdCQ>
+    <xmx:nk0la6SWY0GWPMPnJ2y37YUygPZBPbsqoHeU2vjFJVaYfNBwCLPzUQ>
+    <xmx:n00la9qKl9AHJ75cwbMW2PBu0A_Mw_p_TdNkzoiSrFzTzM_-J6nUMylb>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B0D8FB6006E; Fri, 18 Dec 2026 10:13:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,102 +115,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: A_jicILu1-_c
+Date: Fri, 18 Dec 2026 10:13:14 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
+ "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
+ "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
+ "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
+ "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
+ linux-security-module@vger.kernel.org, keyrings@vger.kernel.org,
+ netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <20261218-b4-ofd-seals-v3-10-93593b025d9b@bacik.io>
+In-Reply-To: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+References: <20261218-b4-ofd-seals-v3-0-93593b025d9b@bacik.io>
+Subject: [PATCH RFC v3 10/15] net: add F_OFD_SEAL_ADDR
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-ad419x-release-v3-11-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        =?utf-8?q?Nuno_S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
-CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=2002;
- i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=cdII2Yqwnx0/adx0ixzAgKqcdI1rEURs82Tk2Zfjuyg=;
- b=YKMqCfASkqELpc9TFRzzBpNYYrz2QaK+RYOwsCmTpBMneLu75z1R7WjcWF8lCfidINZXzE61s
- DnX5DoiOWi7Drv+ZuFebXs8zJZZqPp96ZQip9KkLUVgbtN5zWWtEVw5
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX8FkGxfCEl0zu
- U/v/sbu3LctcZRWcBPg3lyAYRn0BlbcOhXkJj+Y/vuPibElQOLmX6w+CgK2kw2wDhhM7NzsyAep
- wFw8a5UAAgOcmAsDxVsAg2L4MIE6fM5qTB0du2R5ZcQQpy1VQoAg
-X-Authority-Analysis: v=2.4 cv=BsYIUoX5 c=1 sm=1 tr=0 ts=6b254d9b cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
- a=5RUI1PEf0YgR6Tk9f0kA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: A1eZ-vwl9vHfWpb-c_xLoCzP_Zbu32JR
-X-Proofpoint-ORIG-GUID: A1eZ-vwl9vHfWpb-c_xLoCzP_Zbu32JR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfXxIKNA306CwS/
- kFpLQ9u6Nzn8BqzKwS1urdvUUfVUfgyvFr/Fu7w6hlhaGQ7Lipia22l6acktsvJExZI3c1xAgTJ
- vmCroWp9/OhfLa6ey1/xsta0HN15mKNVtJMQa8VwmARFPVVJcO9RgzyLUwivm6SNSKXrRsbGbMW
- OnDQaHBKPSbhYp8whDuPczkwXYlVKMQDSnK7+dDiHF5shpCpWght1WChjiQb4MZ9S/QICLeV6qH
- /Sare9gRvP0XJ4DmTKXxDrDO3gzWynHE2soCJNSu3khSdp44sNihvCPqmcjET+5olAXZJLeHsi4
- CIl/2f5UTc4Trt975qD0uyRqg7MvaB/dyQp01C+Xfro0DQ//8+3YM84slWsTG+3D1aV7LQCAWcu
- IKl4Bm0uCX6GgjgdVto3KnZejkmwWR+NqK99LHzbcN2izPJabgBuqF5WHEJXfo9dmO7muyi5zFB
- waZ0/l8uH2neQPZ1DbA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 bulkscore=0 adultscore=0 priorityscore=1501 phishscore=0
- suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180060
 
-ad4170_fill_sps_tbl() uses mult_frac() to convert the division
-remainder to millionths of a sample per second. MICRO is 1000000UL,
-so the multiplication takes place in unsigned long. On 32-bit kernels
-the product wraps when the remainder exceeds 4294. With a 16 MHz clock
-and FILTER_FS set to 65532, the driver reports 7.001085 Hz instead of
-7.629860 Hz.
+A task that gets a socket can use it to talk to somebody else.  It can bind
+or connect it, or pass an address to sendto().  That's also possible with a
+connected TCP socket, because connect() with AF_UNSPEC disconnects it.
 
-Widen the remainder to u64 before multiplying by MICRO and use
-div_u64() to divide by the 32-bit filter divisor.
+Add F_OFD_SEAL_ADDR, which makes bind(), connect(), listen() and sending to
+an address fail with EPERM.  So does shutdown() on a listening socket,
+because it would stop listening for everybody.
 
-Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+The sockets that accept() returns get the seal too, otherwise they could be
+disconnected and connected to something else.
+
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
- drivers/iio/adc/ad4170-4.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/ofd_seals.h  |  2 +-
+ include/uapi/linux/fcntl.h |  1 +
+ net/socket.c               | 38 ++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 38 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-index 7a8009da2b99..7d2b77c904d7 100644
---- a/drivers/iio/adc/ad4170-4.c
-+++ b/drivers/iio/adc/ad4170-4.c
-@@ -492,7 +492,7 @@ static void ad4170_fill_sps_tbl(struct ad4170_state *st)
- 	for (i = 0; i < ARRAY_SIZE(ad4170_sinc3_filt_fs_tbl); i++) {
- 		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
- 				   &tmp1);
--		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
-+		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
- 		/* Fill sinc5+avg filter SPS table */
- 		st->sps_tbl[AD4170_SINC5_AVG][i][0] = tmp0; /* Integer part */
- 		st->sps_tbl[AD4170_SINC5_AVG][i][1] = tmp1; /* Fractional part */
-@@ -504,7 +504,7 @@ static void ad4170_fill_sps_tbl(struct ad4170_state *st)
- 	/* Sinc5 filter ODR doesn't use all FILTER_FS bits */
- 	for (i = 0; i < st->chip->sinc5_filt_fs_tbl_size; i++) {
- 		tmp0 = div_u64_rem(st->mclk_hz, 32 * fs_tbl[i], &tmp1);
--		tmp1 = mult_frac(tmp1, MICRO, 32 * fs_tbl[i]);
-+		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * fs_tbl[i]);
- 		/* Fill sinc5 filter SPS table */
- 		st->sps_tbl[AD4170_SINC5][i][0] = tmp0; /* Integer part */
- 		st->sps_tbl[AD4170_SINC5][i][1] = tmp1; /* Fractional part */
-
--- 
-2.43.0
+diff --git a/include/linux/ofd_seals.h b/include/linux/ofd_seals.h
+index 5009331e9db45..4cfb1b220aaa6 100644
+--- a/include/linux/ofd_seals.h
++++ b/include/linux/ofd_seals.h
+@@ -15,7 +15,7 @@
+ 				 F_OFD_SEAL_IOCTL | F_OFD_SEAL_META)
+ #define OFD_SEALS_DIR		(F_OFD_SEAL_FLAGS | F_OFD_SEAL_IOCTL | \
+ 				 F_OFD_SEAL_BENEATH)
+-#define OFD_SEALS_SOCK		OFD_SEALS_FILE
++#define OFD_SEALS_SOCK		(OFD_SEALS_FILE | F_OFD_SEAL_ADDR)
+ 
+ /**
+  * file_sealed - check if an open file has a seal
+diff --git a/include/uapi/linux/fcntl.h b/include/uapi/linux/fcntl.h
+index 96d7a424d9665..2f68942bfc8f0 100644
+--- a/include/uapi/linux/fcntl.h
++++ b/include/uapi/linux/fcntl.h
+@@ -103,6 +103,7 @@ struct delegation {
+ #define F_OFD_SEAL_META		0x0004	/* prevent changes of the inode */
+ #define F_OFD_SEAL_IOCTL	0x0008	/* prevent most ioctls */
+ #define F_OFD_SEAL_BENEATH	0x0010	/* prevent leaving the directory */
++#define F_OFD_SEAL_ADDR		0x0020	/* prevent bind() and connect() */
+ 
+ /*
+  * Types of directory notifications that may be requested.
+diff --git a/net/socket.c b/net/socket.c
+index 8691e9e83f4bf..ce15f75497498 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -671,6 +671,14 @@ static ssize_t sockfs_listxattr(struct dentry *dentry, char *buffer,
+ 	return used;
+ }
+ 
++/* sock->file is NULL for the kernel's own sockets */
++static bool sock_sealed(const struct socket *sock, unsigned int seals)
++{
++	const struct file *file = READ_ONCE(sock->file);
++
++	return file && file_sealed(file, seals);
++}
++
+ static int sockfs_setattr(const struct mnt_idmap *idmap,
+ 			  struct dentry *dentry, struct iattr *iattr)
+ {
+@@ -813,8 +821,13 @@ static inline int sock_sendmsg_nosec(struct socket *sock, struct msghdr *msg)
+ 
+ static int __sock_sendmsg(struct socket *sock, struct msghdr *msg)
+ {
+-	int err = security_socket_sendmsg(sock, msg,
+-					  msg_data_left(msg));
++	int err;
++
++	if (msg->msg_name && msg->msg_namelen &&
++	    sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
++	err = security_socket_sendmsg(sock, msg, msg_data_left(msg));
+ 
+ 	return err ?: sock_sendmsg_nosec(sock, msg);
+ }
+@@ -1945,6 +1958,9 @@ int __sys_bind_socket(struct socket *sock, struct sockaddr_storage *address,
+ {
+ 	int err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	err = security_socket_bind(sock, (struct sockaddr *)address,
+ 				   addrlen);
+ 	if (!err)
+@@ -1996,6 +2012,9 @@ int __sys_listen_socket(struct socket *sock, int backlog)
+ {
+ 	int somaxconn, err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	somaxconn = READ_ONCE(sock_net(sock->sk)->core.sysctl_somaxconn);
+ 	if ((unsigned int)backlog > somaxconn)
+ 		backlog = somaxconn;
+@@ -2066,6 +2085,13 @@ struct file *do_accept(struct file *file, struct proto_accept_arg *arg,
+ 	if (err < 0)
+ 		goto out_fd;
+ 
++	/* Or it could be disconnected and connected to something else. */
++	if (file_sealed(file, F_OFD_SEAL_ADDR)) {
++		err = file_add_seals(newfile, F_OFD_SEAL_ADDR);
++		if (err)
++			goto out_fd;
++	}
++
+ 	if (upeer_sockaddr) {
+ 		len = ops->getname(newsock, (struct sockaddr *)&address, 2);
+ 		if (len < 0) {
+@@ -2139,6 +2165,9 @@ int connect_socket(struct socket *sock, struct sockaddr_storage *address,
+ {
+ 	int err;
+ 
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR))
++		return -EPERM;
++
+ 	err = security_socket_connect(sock, (struct sockaddr *)address,
+ 				      addrlen);
+ 	if (err)
+@@ -2555,6 +2584,11 @@ int __sys_shutdown_sock(struct socket *sock, int how)
+ {
+ 	int err;
+ 
++	/* This would make the socket stop listening for everybody. */
++	if (sock_sealed(sock, F_OFD_SEAL_ADDR) &&
++	    READ_ONCE(sock->sk->sk_state) == TCP_LISTEN)
++		return -EPERM;
++
+ 	err = security_socket_shutdown(sock, how);
+ 	if (!err)
+ 		err = READ_ONCE(sock->ops)->shutdown(sock, how);
 
