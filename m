@@ -1,72 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617582;
-	b=iVmX8QCHqu7RU/1xUaSJ8WfthLgdu/Si6bfzl2pLkSAUM/DcUi2jpLDJZrzPEChBQWgQ
-	 pqD9SjbUiLQkA9q58PuCjf4/mBIGKHJvwOtzk7SoAE140op+/eztB4HAyWf45+gd6EgCl
-	 99rmRSOcYj+AtiS43CYjWYICYLwWdMn+stg9UvVjOSILw98KemlSSIjnmsNTreDJ4UBC/
-	 w6KOR3Hr/1FtFYi/WVruTsFlrb49Lwuv4kSn0lAdwdpDa0eGOuZOAZdMdNNum/w306KDM
-	 18kNGgpknzr8YFqg5tzD6J+DOmLzOkuizBJ8BlSakjKyKhzNxAgcPgE/KiVmLrIM95A==
+	t=1797617607;
+	b=WGsZL1qhrbwrR+09uNY7ZVdKeoTPmGTK97FrSyLYbspEINC/cwsVwn+BHJZKHegN+fXJ
+	 v2XLTnmVQVZcycnUqzf6Jb3h39L8vsGY0LRRnUncgKaXyQOWljJBlfhRTWyITXNitNim+
+	 fFCOXDsc8absAsabTc7PynV//bx9iQRNwAGlV9lEXtDfyKUnRatVvM3y8iT8kYqpoYwIa
+	 Ulc5OHj0rMOmzeDfIOOH7/qtdq3oPGbl7aT4FKEsDzzNBC1f6cBJERyWQpBqNqXh4NMGs
+	 S7v1++lSkoIR29e7AeokdlW7uRVOkkDgP9YWf3ATubod9NSw8hTdBvVLUluRMsYmW0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617582;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=AhieM/dHjlM0P4KWK8uCY0Fvx5cavvjWbrgyJ5rdpSc=;
-	b=eOtWeTygUZL+9fQJVPa/5Y6reAVovg6HXc36oq6MlXnAx9eW+QoKPy22Ric3FmqQIdp+
-	 O5bNtvEGGRkQErtRy/BjfIPmV800EERt9F2MplAF18dDSQPvxZXSii8FDZD6tcTUFovr1
-	 9PF58nvP+JVsnYKWVUOADrRHd900WzMs8CM+/K6uCyQ8tqKfpVa2/9pgwyoFpD/n6qBHb
-	 h1D5UEKXQd9a+bS3WjuRCqE5C7SR4g4FYgf4vKf3bVWsr8IRryf5evgYurgeEONDuHgda
-	 N67EWQU5fdetwFZJZMznsBOR3Sd6izTgHdicvCvgh0UsbwU8h5g7+k0zT9XhXkglmcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617607;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F+SdVSMyht/c3KCLoQe9WMY9byIepNoJbSKMVEjh5rk=;
+	b=jQImHTqcdqOx8C0pUNugXjkcB4F6CW05oTnmoSxZP53upsF+o6UACaSaYSlMPmzXZb1y
+	 wqVk8FPJ+3elnZgMQjk2BbPzkp3fGAeXr4wASOsZP69Y8QIlz8+IP1Lv7kQ8B1Kdnt0/e
+	 nhvUdBZ4gNCdZuxWh2w1+gbgzxTS+ChO6HnZS1lJdQ5rzE6ljTMR0NSAtLiI6PWJxbeSW
+	 55/tajltJHTdm86KDDQ+Qr5TdgWbYVtzH70Z76jQMxi54Z9sFYVt/HgPGde7A0xNYSf8w
+	 ywxcPx/+PYJKXGNl/CInjNb+djvbNuPGABbRistGC69QVvDXKrq+mrYWPvYuwJa11wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F5OxRbc/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="cLzeq/Sa";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BQwfnLu9;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AC2606A32D;
-	Fri, 18 Dec 2026 18:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497C4606A333;
+	Fri, 18 Dec 2026 18:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497C4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5OxRbc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A941F000D9;
-	Fri, 18 Dec 2026 18:13:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617582;
-	bh=AhieM/dHjlM0P4KWK8uCY0Fvx5cavvjWbrgyJ5rdpSc=;
-	h=Date:From:To:Cc:Subject;
-	b=F5OxRbc/DoR2oNoPrg8o1C8rXh/A2dWPYTNqvLmoo4ikuegOUkKaOhXdZW+yyQGqP
-	 lQqBws58XjUvNAcd2c5RhwfxzKkrdYgwbefBvLmCrRBxghEW77MTxAjbWXzWKI0Pew
-	 HwnRk/OKPTU8P0dg+duMjFFns24M9ErxwXXtf9ZvF63i7/AdIO6YTahQgxHuidQaBs
-	 kG66vf7lGaOi2gpXu+aZ4Vg0zEKbrPm1M0DDNKS7SHQEyvDzckw3et81MDlwe1mbZ6
-	 QRYdPruBwm1kramX/2eY0c927nN4XCBSY/xXdjJVDaZCSraHp34FK1IJNinuR/JN/I
-	 ni6/Pt60xJLiA==
-Date: Fri, 18 Dec 2026 10:13:01 -0800
-From: Kees Cook <kees@kernel.org>
-To: Marco Elver <elver@google.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=cLzeq/Sa;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BQwfnLu9
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797617604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F+SdVSMyht/c3KCLoQe9WMY9byIepNoJbSKMVEjh5rk=;
+	b=cLzeq/SaJYoGwhbSMh/uKBDFk6WUHClEp+Y+uWb/LmpcZOX32GWmMwjm4dLw4qVjlcuI7o
+	SoHFlBX6OuY1awR2vLzpdpIMBqf2YbJlHEDgFPBssPe4hobPBvWsAvwZEUT1hXA62eYxSd
+	c04rS3N6uqFrU53+QzSWPtq7hBPEukxj3Pt07xNVZAbJzbRCZnh8PzMGbNoE454hDTqpLv
+	0DnmCbCPAIOLr/8kRbMv4od0WrpFWf/qh7RuWdTMBSqJhtJgKxZw2uvYw6r+qQ+LU07xOO
+	10XGQxN/rYPUIepZFUuv3AF/jtXFZiRT0SpLjhjx1nJ58WJG+6lfwGUEJ5cU/g==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797617604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F+SdVSMyht/c3KCLoQe9WMY9byIepNoJbSKMVEjh5rk=;
+	b=BQwfnLu9nz0BCax3apW4efrDMOsnknEzW03Y1YvjvPC6SaDJ3mSvpSA5Ifx6bc2pV9djXH
+	cDhLWBd28NQWjuBg==
+To: linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org
-Subject: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is enabled
-Message-ID: <20261217110524.2799846-1-kees@kernel.org>
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Matteo Martelli <matteo.martelli@codethink.co.uk>
+Subject: [PATCH v9 1/6] sched: Mark RT_GROUP_SCHED broken
+Date: Fri, 18 Dec 2026 19:13:12 +0100
+Message-ID: <20261218-sched_dl-v9-1-df55d88fc581@linutronix.de>
+In-Reply-To: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
+References: <20261218-sched_dl-v9-0-df55d88fc581@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,287 +109,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
-out-of-bounds array accesses to trap therefore has to either trap on
-every other sanitizer too, or give up their warnings by disabling them.
-Bit-shift overflows, for example, are often harmless, but are still
-worth knowing about.
+The RT_GROUP_SCHED is broken beyond repair and it is best to not enable
+it during compile. If enabled it is recommended to disable it at boot
+time with the rt_group_sched=3D option.
+With it enabled it is not possible to set the policy of a task to
+SCHED_{FIFO|RR} because its cgroup has no runtime assigned. The runtime
+can not be assigned with cgroup v2. The root group has however has all
+the runtime assigned meaning the global sysctl runtime parameter
+(sched_rt_runtime_us) can not be reduced because the new bandwidth will
+be less than what is current available.
+It is possible to schedule SCHED_DEADLINE tasks but the admission
+control is stuck and can only be disabled via -1 (same sysctl
+parameter).
 
-Add UBSAN_BOUNDS_WARN, UBSAN_SHIFT_WARN, UBSAN_DIV_ZERO_WARN,
-UBSAN_BOOL_WARN, and UBSAN_ENUM_WARN, which make these sanitizers warn
-instead of trap. They default to off, so UBSAN_TRAP keeps trapping on
-everything unless asked otherwise. hardening.config keeps array bounds
-trapping, and LKDTM expects its array bounds tests to survive with
-UBSAN_BOUNDS_WARN.
+As a result all major distros (Debian, Open Suse, Fedora, Archlinux)
+have it disabled.
 
-Build the reporting functions whenever at least one sanitizer warns.
-KVM's hypervisor code at EL2 on arm64 can't call them, so have it trap
-on every enabled sanitizer. UBSAN_BOUNDS_WARN disables
-UBSAN_LOCAL_BOUNDS there as well.
+There is work on Hierarchical constant bandwidth server (HCBS) which aim
+to group multiple real-time tasks within one deadline configuration.
 
-Tested on x86 with Clang 23 and GCC 13: in QEMU, lib/test_ubsan.c and
-LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS warn or trap as
-configured. On arm64, only built with Clang 23: the EL2 object traps and
-calls no reporting function.
+Mark CONFIG_RT_GROUP_SCHED broken. Move code which is not under
+RT_GROUP_SCHED but only used by it within its IFDEF section. This
+includes also RT_RUNTIME_SHARE.
+Update the documentation, to state that it is not related to real-time
+tasks in general but only to RT-group scheduling. While at it, also
+update the current defaults.
 
-Written with an LLM's help.
-
-Signed-off-by: Kees Cook <kees@kernel.org>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
-The other sanitizers get no such option: nothing can go on after
-UBSAN_UNREACHABLE, UBSAN_ALIGNMENT already excludes UBSAN_TRAP, and
-UBSAN_INTEGER_WRAP is still marked BROKEN.
+ Documentation/scheduler/sched-rt-group.rst | 20 ++++++++++++--------
+ init/Kconfig                               |  2 +-
+ kernel/sched/features.h                    |  2 ++
+ kernel/sched/rt.c                          |  6 ------
+ kernel/sched/sched.h                       | 19 +++++++++++--------
+ 5 files changed, 26 insertions(+), 23 deletions(-)
 
- arch/arm64/kvm/hyp/nvhe/Makefile |  1 +
- drivers/misc/lkdtm/bugs.c        | 24 ++++++++------
- include/linux/sched.h            |  2 +-
- kernel/configs/hardening.config  |  1 +
- lib/Kconfig.ubsan                | 56 +++++++++++++++++++++++++++++++-
- lib/ubsan.c                      |  4 +--
- scripts/Makefile.ubsan           |  7 ++++
- 7 files changed, 81 insertions(+), 14 deletions(-)
-
-diff --git a/arch/arm64/kvm/hyp/nvhe/Makefile b/arch/arm64/kvm/hyp/nvhe/Makefile
-index 56a7e2c05f73a..b0258761602c6 100644
---- a/arch/arm64/kvm/hyp/nvhe/Makefile
-+++ b/arch/arm64/kvm/hyp/nvhe/Makefile
-@@ -110,4 +110,5 @@ ifeq ($(CONFIG_UBSAN_KVM_EL2),y)
- UBSAN_SANITIZE := y
- # Always use brk and not hooks
- ccflags-y += $(CFLAGS_UBSAN_TRAP)
-+CFLAGS_UBSAN := $(filter-out -fno-sanitize-trap=%, $(CFLAGS_UBSAN))
- endif
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 2761685cf4f87..4eec17168cd41 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
- 	ignored = value;
+diff --git a/Documentation/scheduler/sched-rt-group.rst b/Documentation/sch=
+eduler/sched-rt-group.rst
+index ab464335d3204..af78bb9226efe 100644
+--- a/Documentation/scheduler/sched-rt-group.rst
++++ b/Documentation/scheduler/sched-rt-group.rst
+@@ -18,6 +18,11 @@ Real-Time group scheduling
+ 0. WARNING
+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=20
++ This document applies to RT group scheduling provided by CONFIG_RT_GROUP_=
+SCHED.
++ If you don't use RT-group scheduling, schedule real-time tasks and experi=
+ence
++ throttling issues please look into Documentation/scheduler/sched-deadline=
+.rst
++ for the fair_server.
++
+  Fiddling with these settings can result in an unstable system, the knobs =
+are
+  root only and assumes root knows what he is doing.
+=20
+@@ -102,19 +107,18 @@ lack an EDF scheduler to make non-uniform periods usa=
+ble.
+   * sched_rt_period_us takes values from 1 to INT_MAX.
+   * sched_rt_runtime_us takes values from -1 to sched_rt_period_us.
+   * A run time of -1 specifies runtime =3D=3D period, ie. no limit.
+-  * sched_rt_runtime_us/sched_rt_period_us > 0.05 inorder to preserve
+-    bandwidth for fair dl_server. For accurate value check average of
+-    runtime/period in /sys/kernel/debug/sched/fair_server/cpuX/
+-
+=20
+ 2.2 Default behaviour
+ ---------------------
+=20
+ The default values for sched_rt_period_us (1000000 or 1s) and
+-sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
+-SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
+-real-time tasks will not lock up the machine but leave a little time to re=
+cover
+-it.  By setting runtime to -1 you'd get the old behaviour back.
++sched_rt_runtime_us (1000000 or 1s) don't throttle RT tasks at the group l=
+evel.
++Starvation of SCHED_OTHER tasks is prevented by the fair server, which res=
+erves
++5% of each CPU for them by default, see
++Documentation/scheduler/sched-deadline.rst.
++
++Setting sched_rt_runtime_us to -1 disables RT group throttling and
++SCHED_DEADLINE admission control. The fair server is not affected.
+=20
+ By default all bandwidth is assigned to the root group and new groups get =
+the
+ period from /proc/sys/kernel/sched_rt_period_us and a run time of 0. If you
+diff --git a/init/Kconfig b/init/Kconfig
+index c4ef0d354c7d0..a20825e8ef628 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -982,7 +982,7 @@ config CFS_BANDWIDTH
+=20
+ config RT_GROUP_SCHED
+ 	bool "Group scheduling for SCHED_RR/FIFO"
+-	depends on CGROUP_SCHED
++	depends on CGROUP_SCHED && BROKEN
+ 	default n
+ 	help
+ 	  This feature lets you explicitly allocate real CPU bandwidth
+diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+index 8f0dee8fc4755..acc1c3fdfe2a2 100644
+--- a/kernel/sched/features.h
++++ b/kernel/sched/features.h
+@@ -122,7 +122,9 @@ SCHED_FEAT(RT_PUSH_IPI, false)
+ # endif
+ #endif
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ SCHED_FEAT(RT_RUNTIME_SHARE, false)
++#endif
+ SCHED_FEAT(LB_MIN, false)
+ SCHED_FEAT(ATTACH_AGE_LOAD, true)
+=20
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094a..6320d095e0c38 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -950,12 +950,6 @@ static inline const struct cpumask *sched_rt_period_ma=
+sk(void)
+ 	return cpu_online_mask;
  }
- 
-+static void pr_expected_bounds_config(void)
+=20
+-static inline
+-struct rt_rq *sched_rt_period_rt_rq(struct rt_bandwidth *rt_b, int cpu)
+-{
+-	return &cpu_rq(cpu)->rt;
+-}
+-
+ static void __enable_runtime(struct rq *rq) { }
+ static void __disable_runtime(struct rq *rq) { }
+=20
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c6337416d03d7..8503dcf25cb99 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -313,6 +313,7 @@ struct rt_prio_array {
+ 	struct list_head queue[MAX_RT_PRIO];
+ };
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ struct rt_bandwidth {
+ 	/* nests inside the rq lock: */
+ 	raw_spinlock_t		rt_runtime_lock;
+@@ -321,6 +322,7 @@ struct rt_bandwidth {
+ 	struct hrtimer		rt_period_timer;
+ 	unsigned int		rt_period_active;
+ };
++#endif
+=20
+ static inline int dl_bandwidth_enabled(void)
+ {
+@@ -581,6 +583,7 @@ extern void start_cfs_bandwidth(struct cfs_bandwidth *c=
+fs_b);
+ extern void unthrottle_cfs_rq(struct cfs_rq *cfs_rq);
+ extern bool cfs_task_bw_constrained(struct task_struct *p);
+=20
++#ifdef CONFIG_RT_GROUP_SCHED
+ extern void init_tg_rt_entry(struct task_group *tg, struct rt_rq *rt_rq,
+ 		struct sched_rt_entity *rt_se, int cpu,
+ 		struct sched_rt_entity *parent);
+@@ -589,6 +592,14 @@ extern int sched_group_set_rt_period(struct task_group=
+ *tg, u64 rt_period_us);
+ extern long sched_group_rt_runtime(struct task_group *tg);
+ extern long sched_group_rt_period(struct task_group *tg);
+ extern int sched_rt_can_attach(struct task_group *tg, struct task_struct *=
+tsk);
++extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
+untime);
++extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
++
++static inline int rt_bandwidth_enabled(void)
 +{
-+	if (IS_ENABLED(CONFIG_UBSAN_BOUNDS_WARN))
-+		pr_warn("This is expected, since this %s was built with CONFIG_UBSAN_BOUNDS_WARN=y\n",
-+			lkdtm_kernel_info);
-+	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-+		pr_expected_config(CONFIG_UBSAN_TRAP);
-+	else
-+		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++	return sysctl_sched_rt_runtime >=3D 0;
 +}
-+
- /* Intentionally using unannotated flex array definition. */
- struct array_bounds_flex_array {
- 	int one;
-@@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
- 	kfree(not_checked);
- 	kfree(checked);
- 	pr_err("FAIL: survived array bounds overflow!\n");
--	if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
--		pr_expected_config(CONFIG_UBSAN_TRAP);
--	else
--		pr_expected_config(CONFIG_UBSAN_BOUNDS);
-+	pr_expected_bounds_config();
- }
- 
- struct lkdtm_cb_fam {
-@@ -500,10 +508,8 @@ static void lkdtm_FAM_BOUNDS(void)
- 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
- 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
- 			lkdtm_kernel_info);
--	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
--		pr_expected_config(CONFIG_UBSAN_TRAP);
- 	else
--		pr_expected_config(CONFIG_UBSAN_BOUNDS);
-+		pr_expected_bounds_config();
- }
- 
- struct lkdtm_extra {
-@@ -573,10 +579,8 @@ static void lkdtm_PTR_BOUNDS(void)
- 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
- 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
- 			lkdtm_kernel_info);
--	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
--		pr_expected_config(CONFIG_UBSAN_TRAP);
- 	else
--		pr_expected_config(CONFIG_UBSAN_BOUNDS);
-+		pr_expected_bounds_config();
- }
- 
- static void lkdtm_CORRUPT_LIST_ADD(void)
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index adde12445b41d..f51d24d2003c8 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1309,7 +1309,7 @@ struct task_struct {
- 	struct held_lock		held_locks[MAX_LOCK_DEPTH];
- #endif
- 
--#if defined(CONFIG_UBSAN) && !defined(CONFIG_UBSAN_TRAP)
-+#ifdef CONFIG_UBSAN_WARN
- 	unsigned int			in_ubsan;
- #endif
- 
-diff --git a/kernel/configs/hardening.config b/kernel/configs/hardening.config
-index 26831a2a57392..35ff657f6221c 100644
---- a/kernel/configs/hardening.config
-+++ b/kernel/configs/hardening.config
-@@ -43,6 +43,7 @@ CONFIG_FORTIFY_SOURCE=y
- CONFIG_UBSAN=y
- CONFIG_UBSAN_TRAP=y
- CONFIG_UBSAN_BOUNDS=y
-+# CONFIG_UBSAN_BOUNDS_WARN is not set
- # CONFIG_UBSAN_SHIFT is not set
- # CONFIG_UBSAN_DIV_ZERO is not set
- # CONFIG_UBSAN_UNREACHABLE is not set
-diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-index 1ecaae7064d2a..c36bd64d11687 100644
---- a/lib/Kconfig.ubsan
-+++ b/lib/Kconfig.ubsan
-@@ -35,6 +35,14 @@ config UBSAN_TRAP
- 	  out the details of a UBSAN violation. It makes the kernel log
- 	  output less useful for bug reports.
- 
-+	  Sanitizers that should only warn can be chosen one by one with
-+	  their UBSAN_*_WARN options.
-+
-+config UBSAN_WARN
-+	def_bool !UBSAN_TRAP
-+	help
-+	  At least one sanitizer warns instead of trapping.
-+
- config CC_HAS_UBSAN_BOUNDS_STRICT
- 	def_bool $(cc-option,-fsanitize=bounds-strict)
- 	help
-@@ -65,6 +73,16 @@ config UBSAN_BOUNDS
- 	  to the {str,mem}*cpy() family of functions (that is addressed
- 	  by CONFIG_FORTIFY_SOURCE).
- 
-+config UBSAN_BOUNDS_WARN
-+	bool "Warn about array index overflows instead of trapping"
-+	depends on UBSAN_BOUNDS && UBSAN_TRAP
-+	depends on $(cc-option,-fno-sanitize-trap=bounds)
-+	select UBSAN_WARN
-+	help
-+	  Log array index overflows and let the code continue, even though
-+	  CONFIG_UBSAN_TRAP is enabled. This leaves out
-+	  CONFIG_UBSAN_LOCAL_BOUNDS, which can only trap.
-+
- config UBSAN_BOUNDS_STRICT
- 	def_bool UBSAN_BOUNDS && CC_HAS_UBSAN_BOUNDS_STRICT
- 	help
-@@ -78,7 +96,7 @@ config UBSAN_ARRAY_BOUNDS
- 	  the correct options in Makefile.ubsan.
- 
- config UBSAN_LOCAL_BOUNDS
--	def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
-+	def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP && !UBSAN_BOUNDS_WARN
- 	help
- 	  This option enables Clang's -fsanitize=local-bounds which traps
- 	  when an access through a pointer that is derived from an object
-@@ -94,6 +112,15 @@ config UBSAN_SHIFT
- 	  operations that overflow to the left or go switch to negative
- 	  for signed types.
- 
-+config UBSAN_SHIFT_WARN
-+	bool "Warn about bit-shift overflows instead of trapping"
-+	depends on UBSAN_SHIFT && UBSAN_TRAP
-+	depends on $(cc-option,-fno-sanitize-trap=shift)
-+	select UBSAN_WARN
-+	help
-+	  Log bit-shift overflows and let the code continue, even though
-+	  CONFIG_UBSAN_TRAP is enabled.
-+
- config UBSAN_DIV_ZERO
- 	bool "Perform checking for integer divide-by-zero"
- 	depends on $(cc-option,-fsanitize=integer-divide-by-zero)
-@@ -106,6 +133,15 @@ config UBSAN_DIV_ZERO
- 	  kernel's existing exception handling, though it can provide greater
- 	  debugging information.
- 
-+config UBSAN_DIV_ZERO_WARN
-+	bool "Warn about integer divide-by-zero instead of trapping"
-+	depends on UBSAN_DIV_ZERO && UBSAN_TRAP
-+	depends on $(cc-option,-fno-sanitize-trap=integer-divide-by-zero)
-+	select UBSAN_WARN
-+	help
-+	  Log integer divide-by-zero and let the code continue, even though
-+	  CONFIG_UBSAN_TRAP is enabled.
-+
- config UBSAN_UNREACHABLE
- 	bool "Perform checking for unreachable code"
- 	# objtool already handles unreachable checking and gets angry about
-@@ -142,6 +178,15 @@ config UBSAN_BOOL
- 	  This option enables -fsanitize=bool which checks for boolean values being
- 	  loaded that are neither 0 nor 1.
- 
-+config UBSAN_BOOL_WARN
-+	bool "Warn about non-boolean values instead of trapping"
-+	depends on UBSAN_BOOL && UBSAN_TRAP
-+	depends on $(cc-option,-fno-sanitize-trap=bool)
-+	select UBSAN_WARN
-+	help
-+	  Log non-boolean values and let the code continue, even though
-+	  CONFIG_UBSAN_TRAP is enabled.
-+
- config UBSAN_ENUM
- 	bool "Perform checking for out of bounds enum values"
- 	default UBSAN
-@@ -150,6 +195,15 @@ config UBSAN_ENUM
- 	  This option enables -fsanitize=enum which checks for values being loaded
- 	  into an enum that are outside the range of given values for the given enum.
- 
-+config UBSAN_ENUM_WARN
-+	bool "Warn about out of bounds enum values instead of trapping"
-+	depends on UBSAN_ENUM && UBSAN_TRAP
-+	depends on $(cc-option,-fno-sanitize-trap=enum)
-+	select UBSAN_WARN
-+	help
-+	  Log out of bounds enum values and let the code continue, even though
-+	  CONFIG_UBSAN_TRAP is enabled.
-+
- config UBSAN_ALIGNMENT
- 	bool "Perform checking for misaligned pointer usage"
- 	default !HAVE_EFFICIENT_UNALIGNED_ACCESS
-diff --git a/lib/ubsan.c b/lib/ubsan.c
-index 456e3dd8f4ea8..9604809165384 100644
---- a/lib/ubsan.c
-+++ b/lib/ubsan.c
-@@ -99,7 +99,7 @@ const char *report_ubsan_failure(u32 check_type)
- 
- #endif
- 
--#ifndef CONFIG_UBSAN_TRAP
-+#ifdef CONFIG_UBSAN_WARN
- static const char * const type_check_kinds[] = {
- 	"load of",
- 	"store to",
-@@ -558,4 +558,4 @@ void __ubsan_handle_alignment_assumption(void *_data, unsigned long ptr,
- }
- EXPORT_SYMBOL(__ubsan_handle_alignment_assumption);
- 
--#endif /* !CONFIG_UBSAN_TRAP */
-+#endif /* CONFIG_UBSAN_WARN */
-diff --git a/scripts/Makefile.ubsan b/scripts/Makefile.ubsan
-index 734a102e6b561..3d95cbb69ad44 100644
---- a/scripts/Makefile.ubsan
-+++ b/scripts/Makefile.ubsan
-@@ -15,6 +15,13 @@ ubsan-cflags-$(CONFIG_UBSAN_BOOL)		+= -fsanitize=bool
- ubsan-cflags-$(CONFIG_UBSAN_ENUM)		+= -fsanitize=enum
- ubsan-cflags-$(CONFIG_UBSAN_TRAP)		+= $(CFLAGS_UBSAN_TRAP)
- 
-+# Sanitizers that warn under UBSAN_TRAP. These must follow CFLAGS_UBSAN_TRAP.
-+ubsan-cflags-$(CONFIG_UBSAN_BOUNDS_WARN)	+= -fno-sanitize-trap=bounds
-+ubsan-cflags-$(CONFIG_UBSAN_SHIFT_WARN)		+= -fno-sanitize-trap=shift
-+ubsan-cflags-$(CONFIG_UBSAN_DIV_ZERO_WARN)	+= -fno-sanitize-trap=integer-divide-by-zero
-+ubsan-cflags-$(CONFIG_UBSAN_BOOL_WARN)		+= -fno-sanitize-trap=bool
-+ubsan-cflags-$(CONFIG_UBSAN_ENUM_WARN)		+= -fno-sanitize-trap=enum
-+
- export CFLAGS_UBSAN := $(ubsan-cflags-y)
- 
- ubsan-integer-wrap-cflags-$(CONFIG_UBSAN_INTEGER_WRAP)     +=	\
++#endif
+=20
+ extern struct task_group *sched_create_group(struct task_group *parent);
+ extern void sched_online_group(struct task_group *tg,
+@@ -889,11 +900,6 @@ struct scx_rq {
+ };
+ #endif /* CONFIG_SCHED_CLASS_EXT */
+=20
+-static inline int rt_bandwidth_enabled(void)
+-{
+-	return sysctl_sched_rt_runtime >=3D 0;
+-}
+-
+ /* RT IPI pull logic requires IRQ_WORK */
+ #if defined(CONFIG_IRQ_WORK) && defined(CONFIG_SMP)
+ # define HAVE_RT_PUSH_IPI
+@@ -3107,9 +3113,6 @@ extern void resched_curr(struct rq *rq);
+ extern void resched_curr_lazy(struct rq *rq);
+ extern void resched_cpu(int cpu);
+=20
+-extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
+untime);
+-extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
+-
+ extern void init_dl_entity(struct sched_dl_entity *dl_se);
+=20
+ extern void init_cfs_throttle_work(struct task_struct *p);
 
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+--=20
+2.55.0
+
