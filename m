@@ -1,78 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613184;
-	b=Y1n5VECzkSNraa0otSaP6g6ruEGe2ttgD7oAbk4SgWV+AGEWH18hUtDpZWW0xFIwPMRO
-	 9DNk7a55967fIVKnjlf0yzrriNENAf+fhROwdkmizQ+V8YLU7zeSlDPAzsgwoCODUF2as
-	 zG45onZiUskglZRKZHhVvSYPkDED6l7o+O7ZNPkLEHBygV5MevZVPpfO36FTD5Dd6L6+7
-	 38rSbmrgv7C0n7dhzKvmFbu45aLzxJxV8fkOg3PVmE1xmKxDX2fkgOJUDS/q8YsFUQywK
-	 Lq+rlHdeuAIiWYfENR7M6Idw0tojNxCoQmTrDmWKK6sHZ8MpwzUeAFHs6FbNbIneKLg==
+	t=1797613202;
+	b=vVSHQs/tHg0SuU6XoqzLhpUf94b17Ucl9nKpGvYbcNprgnbnh22412QyiRWiDcFbRUgy
+	 X8/vXzV3VGvS7TzugwYy+B+ELHml18hI3QsNENN2dY+shPwLg2Ykp07CDnIQ8W3LRhAqn
+	 W9eiI8ZvLuamUmytlmGwdiwPBlmKLrhggvgWLZPT9blSrcrtel02GEoUiahmu5P3ZOVEi
+	 yx+w+C/Z9mz0puAIkNqdsC6Gyu9VEsTTJXrV6xA4nsQDxkPops02MVcHKKxVzRht7LjBw
+	 lC9otT9MU5xNlKfzTVzar2ITt5eDxNQzvtz+WcVubKB3u83iwCHgCZr+OhuZMBwAR8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613202;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=tzKN3ysSksSdNpk6bED7odu2lFqoS2AfBntjr41b4qU=;
-	b=wgIjPe1svU6fp1SFBF9ifCsdakzvFOfj08L8/dmyhSnMOb6aKRQK9l0/k5+YSTubnnrG
-	 c/AwhXt/4K+lI4Gvj49MyV2bfueG7jLIro0IUSJUr9j/pRyZXMWuBA5PNtoy8hgMmXQ4W
-	 zGKiWDsQ97xKzjZtzfVNsrm7jwKEDZPRPvbDx53arJMt+MgSMwpOkhe5tt+U+0stwrjGq
-	 n8eCGRV/XHNqKeL+OwtGN1pWbUZ6xmGPD63WHvyDmQewoliBKo9BRjtDUTR38LLWsx7sE
-	 a/Pgq+F35R8uB4x/SvnLlB4Ki49A2RlSNTbIdRqwUyjObN2ZbmIsieEXzg3gEd4Dfdw==
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dosQhPIPc//vg6f3rfbjzSQPiJVbaCKVZYfOGwgH2NA=;
+	b=pZi5UP3af4JL1CSPsCCOPU12TkDRFiLo1/zmi6xsfyE9JjDjOx0CdGuAYF1eHizuOF9s
+	 mKRKIk9o2LTnID0Gtjv/ScXSzrkfPIYBB2jBqCxjVVgl3De2abmtQ2QkUxLLe/zgQ/Gln
+	 uY3dmxejjbxEI5KraIuMXAWj3jDas6x/757MXXLVriGLZbGTyISQnDaeMkr7lB7SooV6U
+	 tLPd3jbb3j5S8DY1eXS7TU4Nyl28+eZcx1YiFsSAiG2YpMs8EX0uZS+SFpVYfPG2/3q79
+	 gY0swmsz6BawTtTp3Q4cWcjQdvlmhirMUJ7888DeLCDhWts0wRzE1xizcFBatuKCQ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KBsgxoJw;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=nUSKFCNp;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B71606A32D;
-	Fri, 18 Dec 2026 16:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B71606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CD3606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CD3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KBsgxoJw
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=nUSKFCNp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797613184; x=1829149184;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=tzKN3ysSksSdNpk6bED7odu2lFqoS2AfBntjr41b4qU=;
-  b=KBsgxoJwzUfBtd5vWfG+Bpi5/6lnXqz7GSq5UkdEBW5J5aj55R+qZYAJ
-   0HH90AAIv2G2zWO6jV3w/tN408hNhzIB6lREJttk0GK3/jW6bx6xmnxCV
-   QAVX4imX4QGoaO73gXNyQn8B0fIubvr2ixTYYGUWNU7FVC+t2yfTN/W3J
-   IT1leIikXOYxAYqrNV37DZMblUtR1HJ+9Wd1rNKqpBlKBWqCPYfrvYaiG
-   km4MPs9LtXMZacvoF4eamk3tSBEROQaOdNPd1tQ5hoM9xGaHH0s996ung
-   eHkErAB0czM7ZoXc6RVtBnx4Q6oUAlj2rRM+FzakmbWcvwiuIwDPdSgQe
-   w==;
-X-CSE-ConnectionGUID: 3WnoyYYSTkO2lIgxjaM2ZA==
-X-CSE-MsgGUID: 4M7Z7fxtQl2BqOKleMgGIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6784784"
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="6784784"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:59:43 -0800
-X-CSE-ConnectionGUID: 8N+Vr3plTC+8xc+nhnUUIw==
-X-CSE-MsgGUID: HcBbNdUVT9K9ZK2UrqvMYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
-   d="scan'208";a="17950561"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:59:41 -0800
-Date: Fri, 18 Dec 2026 18:59:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH net-next] netconsole: enable context analysis
-Message-ID: <ayVmec_h6on43eQo@ashevche-desk.local>
-References: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=dosQhPIPc//vg6f3rfbjzSQPiJVbaCKVZYfOGwgH2NA=;
+  b=nUSKFCNpOm3Jdh2TzuX8lZ2YiO9LkgAXZiuJ4nBbHIjZffsBctirfJgN
+   J55YJcbq+LVz8BWyLHcC5esepT6VpsV5ufegdmXMb9M0AIOe2UChqTZ1u
+   FVzac3FGXcRTdDR656Z2+WLlcuLJvNKDWdIyFCDc2KssJjGQUqg22DALP
+   c=;
+X-CSE-ConnectionGUID: xeIEXyHLRte7VdelDj/IXA==
+X-CSE-MsgGUID: oJ3zd3GMT9+rFkr/wI6EDA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,113,1794870000"; 
+   d="scan'208";a="311257639"
+Received: from nr-lil-536.grid5000.fr (HELO gros-8.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 17:59:50 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Valentin Schneider <vschneid@redhat.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: [PATCH v2 1/2] sched/topology: Preserve shared claims for single-CPU domains
+Date: Fri, 18 Dec 2026 17:59:35 +0100
+Message-Id: <20261218165937.235056-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,32 +74,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <80a1d42412778066627ab80928e6d89fe3f51321.1797538398.git.chris@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 08:14:32PM +0000, Chris Down wrote:
-> Andy asked in review whether __must_hold() would let the compiler catch
-> locking mistakes in netconsole [0]. It only does that in files built
-> with Clang's context analysis, so let's enable it for netconsole.
-> 
-> With Clang 23 netconsole.o builds without warnings at W=1, with and
-> without CONFIG_NETCONSOLE_DYNAMIC.
+A single-CPU domain may temporarily use an already claimed
+sched_domain_shared object because the domain degenerates later. If it
+overwrites alloc_flags, subsequent CPUs in the span of the original
+domain can skip that object and claim a second one for the same span.
 
-Nice!
+Consider the following topology after offlining CPU 1.
 
-...
+  CPU                        0      1      2      3
+  Capacity                  512    512    1024   1024
+  LLC (hardware)          [------------][------------]
+  LLC domain              [-----]       [------------]
+  Asym capacity domain    [---------x----------------]
+  Asym shared (current)    SDS[0]   -    SDS[2] SDS[2]
+  Asym shared (patch)      SDS[0]   -    SDS[0] SDS[0]
 
-> +static struct list_head target_cleanup_list
-> +	__guarded_by(&target_cleanup_list_lock) =
+The current code assigns shared objects in CPU order.
 
-It's fine to have slightly longer line in this case. It will also be consistent
-with the other lock you updated in this patch with __guarded_by().
+  1. CPU 0's asymmetric domain claims SDS[0] with SD_ASYM_CPUCAPACITY.
+  2. CPU 0's single-CPU LLC domain reuses SDS[0] and overwrites
+     alloc_flags with SD_SHARE_LLC.
+  3. CPU 2's asymmetric domain skips SDS[0] because the flag no longer
+     matches and claims SDS[2]. CPU 3 also uses SDS[2].
 
+Keep the existing claim when a single-CPU domain temporarily uses a
+sched_domain_shared object.
+
+This issue was found through random testing. I used coding agents to
+help write this patch.
+
+Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+v2:
+- Add a figure and its explanation  in the commit message.
+---
+ kernel/sched/topology.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+index 528897a58aff..c9f91da1462b 100644
+--- a/kernel/sched/topology.c
++++ b/kernel/sched/topology.c
+@@ -2977,12 +2977,16 @@ init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
+ 		sds = *per_cpu_ptr(d->sds, cpu);
+ 
+ 		if (!sds->alloc_flags ||
+-		    sd->span_weight == 1 ||
+ 		    sds->alloc_flags == flags) {
+ 			sds->alloc_flags = flags;
+ 			sd->shared = sds;
+ 			break;
+ 		}
++
++		if (sd->span_weight == 1) {
++			sd->shared = sds;
++			break;
++		}
+ 	}
+ 
+ 	/*
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.34.1
 
