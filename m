@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563225;
-	b=ic8g4xHLk2PDa8u+/y7kFGP6n+m1bjnlvA3WxfX7NHx+f7n6BRtipwBbpLHWPmd70XLy
-	 oCTHJ39Sx24MDe7IPRDwoc2gpWAT1gSwIX8yODbjGeVN0peKKfBHj98pYD7wVQTTiSGNg
-	 EUA8PVYk0+PWXuZ9eN/K8ybKP+I4eq1Yy+7fyomC5bzhRaOHhW+IM7fUvXEPnlBWeHfUE
-	 vjDF72IVue5jsxtFwr7CvmlSzVAWPc05VPXIIEggWvXnnWFVOuYGW1SsNqOm4YD9UPKrM
-	 De8y67WDbL5oYtvS0Rp1DDRgAnI/In/T8XaPJZF16p6mp9BP95Q29RTOZ0/S9qYmmxA==
+	t=1797563442;
+	b=QZ5UhsQDiPWPkA+WZQ15wQhw5xIfqPQC0KQq+p292fVNzSqDuDM+hAfdGmfHC5D8AEZD
+	 fzpclwaCBQB3PLR/akyo3mIqjbKlaPqIhmCURC2tiHAIQIUPMHA4Ug/kDzx/G7EwTi0lA
+	 H8TwrkGkye6SeeCgmmHLKc571F5nXIoDdUca5dQes7fXCnyMZoIJS7Zl2OJrrDkKK41ou
+	 Bzm65rTMpnrk+GDbjLw+0QFgcU1+6PcvaGpoM5pvQNPm7U1+pOAjvJjk7eIyv7gru1VAm
+	 /EbkMtNkESJMiVBRYvdZMzU73aMXKq8524WmEJTbhIsnjlgs2ccM2BHAal6+Z6CRogQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563225;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
-	b=pnw4yBUDJUm3G0uRw/BJIQzjK+5A6o+dcNF9nM4rCWqfP7JcI3ShYP+7Zgbd+fshxHcJ
-	 A7xmvCs/CXzq9uWG6XToXZQRdHVIISOpGbr/KJFgJG+CCEAfSAv81r6e+y+y1IvSqbluW
-	 zAbBc0uILRCe1VqmSPvZ5/2XDNtX9/h+f7MMcyTzc4971OblSmbfjlRBFS2Pr6PKtGMbD
-	 5ufDUP5TmYhxiXqYKjf01Jq4fpqS/ikg7x8/5Es99dcWK4UnGSP04OGYE+dKkniy0RW5T
-	 DN8iuCo4Qscxk0zEDboXpJxuqa19BgcnfmFhyTVmqdF+tJl5CxrnRUXARH8pgCkQpsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563442;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mKf0FlUS6hZjrexp7jPyoujLwdIyHCiSvlUjwx1M2Jk=;
+	b=rkF4rI4Rp0mY4pBVJYqPGIkqDRuLyMRjH+cxnVkkSqE/K9tKYcUsU9D3XKp/iZ7wn9HY
+	 9mw3U+oA11IvAWl0/ppIs+eSxdEZfophNErwX85auoEsPSrmeebk+SYKFcJ1HWecoROMf
+	 Z9clTgwEzfZhX1UbvaRoFJS/+Myw/jucXPLLgW/PDB9U1GdE5bZ+Q0+2g5/qDR+4fb/FK
+	 UDN4pZsMBdgjvtHozXSyv8LFX4i1btd4ds/xZNnQRXNzzdGK9nNcawd2c351gEWXraEKy
+	 GeR5Dm/VrkUVelMuvSHoqf3Deh3FGZt31uCzVB9ZbWnDJRn/EGwEhSTiRPR6WIo4RDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KEQlyDtO;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B3606A681;
-	Fri, 18 Dec 2026 03:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF509606A31D;
+	Fri, 18 Dec 2026 03:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF509606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uw2SqQFB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203FB1F000D9;
-	Fri, 18 Dec 2026 03:07:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797563225;
-	bh=GklGbxRyUa/lw4S35/+zmY2nc2GQtysBenruLyBExOA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uw2SqQFB0dfE6FJrdKlLsbq4Z7UHHsUKLORiY9lcUt8tt64h75WT2EF/Nvf42Tqri
-	 9dbDZeSm2O6T8VN3DbrsKQRkQy2e85r54CogoaDzh3pLmi8wHYywXJAoQ2XEplDCp4
-	 AW4eDc+y8JgxqCdDzza9I4OwVkQlNVbkmP68dRAG9e6DLlwOexUdQsvutlZcHPHVSf
-	 0cNCKIoKiN8YyXco62uLdSvBSZYMGsyMfDvV3qqsyDHBOZrs1Rqve1IoRh1oNUYywy
-	 nl7g6pe856m7IVkb4ZDna1UZOvb2WH9q1mtzTKSixhAqs0Z86Huw/BNI3ZyCkpssDm
-	 8QY9O3JeXO9Zw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Jinwoo Park <jinwoopark2202@gmail.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing/syscalls: Zero the padding of perf syscall event records
-Date: Fri, 18 Dec 2026 12:07:02 +0900
-Message-ID: <undine-1797563222458515422-9a64cbcf4973c2a7@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261216033348.1971-1-jinwoopark2202@gmail.com>
-References: <20261216033348.1971-1-jinwoopark2202@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KEQlyDtO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797563443; x=1829099443;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=mKf0FlUS6hZjrexp7jPyoujLwdIyHCiSvlUjwx1M2Jk=;
+  b=KEQlyDtOdHwF1OBEi6/Ikz0pJianfIHnd11hr4c31V2bQe53RmFk/8PX
+   4JNsBXmTidnRsnzB7CiWSbT2nXMv74hG47pHzNCveWGqWFXLlXGb2RBY7
+   rad+RwP0UF7tIDVO6qf4M4pRRxSI8crRKTEsiSKnO2eSm8OnZEPN56t68
+   KKiqyjkz94XarsAF5nEmN+4AiH14/vJ5+c1gHLHanvw3X7MfJ6JcDutr3
+   tYww/SXVGMcndrRKrsTJBrgoLfrsCcqsNlLwwLSz/58DKxN8PA5Gq7fyx
+   xFlI96zDmbEVZkaBNlLkCQNmrZDHyI6DqGhyaXfkHwb30XCOpY6w4zLpm
+   A==;
+X-CSE-ConnectionGUID: Xb5wfT9xSP+PaYftxFvebA==
+X-CSE-MsgGUID: COkKAmONRluTYSbnbEzAWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6845426"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6845426"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:33 -0800
+X-CSE-ConnectionGUID: Zb9nmGW0SCOXEGkLdo/7FQ==
+X-CSE-MsgGUID: 7HrdahE7Rs+739Qje0IjMA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18627752"
+Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 19:10:32 -0800
+From: Zide Chen <zide.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH 00/23] perf/x86/intel/uncore: Assorted fixes and Lunar Lake cNCU
+Date: Thu, 17 Dec 2026 19:58:16 -0700
+Message-ID: <20261218025839.6536-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,102 +88,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 12:33:48 +0900, Jinwoo Park <jinwoopark2202@gmail.com> wrote:
-> perf_syscall_enter() and perf_syscall_exit() build their record in the
-> per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
-> by the perf handlers of all tracepoints and is not cleared between uses:
-> perf_trace_buf_alloc() only zeroes the trailing u64.
-> 
-> On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
-> a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
-> writes it, so the record keeps whatever an earlier tracepoint record left
-> at that offset, for example the upper half of a kernel pointer.
-> 
-> Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
-> task bound event use PERF_SAMPLE_RAW on them, and the raw record is
-> copied to the ring buffer as is. The stale bytes therefore reach user
-> space.
+This series fixes a batch of miscellaneous bugs that are identified
+through code review (of course with helps from AI tools), followed by
+the addition of cNCU fixed counter PMU support for Lunar Lake.
 
-Thanks for reporting! I confirmed this can be reproduced on the latest
-x86 kernel.
+Every patch is designed to be small enough, and logically grouped for
+easy review.
 
-> 
-> Clear the fixed part of the record before filling it in.
+Overview of Changes by Group
+============================
 
-OK, this can introduce a bit overhead but more robust and safer.
+Group 1 (patch 1-9): Control register layout and manipulation
+  - SNB-EP/IVB-EP/HSW-EP/BDX-EP: Fix incorrect occ_edge and threshold
+    format.
+  - SKX/CLX: Fix PCU threshold format issue.
+  - NHM-EX/IVB-EP/SNB-EP/SKX: Fix signed shifts into bit 31.
+  - SKX/SNR/ICX: Fix CHA TID filter configuration.
+  - SNR/ICX/SPR: Fix shared filter register configurations.
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Group 2 (patch 10-12): Register Offsets and Freerunning Bounds
+  - DMR: Fix swapped IMC fixed counter registers and safeguard
+    freerunning box bounds.
+  - SPR/GNR/DMR: Make uncore_type_max_boxes() more robust.
 
-( from the performance optimization view, we can introduce an explicit
-padding field in the struct syscall_trace_enter/exit only for 64bit but
-that is not good for stable backporting nor robust for future compiler
-behavior.)
+Group 3 (patch 13-19): Topology, Discovery, and Sysfs
+  - Multi-die/offline: Fix pci2phy bus propagation and skip offline
+    dies in discovery.
+  - Multi-die: Bound hardware die IDs against uncore_max_dies().
+  - IIO topology: Hide sysfs attributes for unpopulated stacks.
 
-> 
-> The problem was found with the help of an AI coding assistant during a
-> review of the perf tracepoint code and confirmed with a reproducer.
-> 
-> Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
-> Cc: stable@vger.kernel.org
-> Assisted-by: ClaudeCode:claude-mythos-5-2
+Group 4 (patch 20-23): Client uncore, fixed counters, and Lunar Lake cNCU
+  - Reject generic events on fixed-only PMUs.
+  - Client uncore: Register global control PMUs first and clean up
+    PTL CBOX ops.
+  - Lunar Lake: Add missing cNCU fixed clock PMU.
 
-nit: Assisted-by tag is obsoleted.
+Tests
+=====
 
-Thanks,
+Tested on DMR, SPR, GNR, ICX, CLX, HSW, SNR, SRF, and ADL hardware,
+confirming bug fixes and observing zero regressions.
 
-> Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
-> ---
-> Notes (not part of the commit message):
-> 
-> Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
-> without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
-> taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
-> at offset 12..15 of the record; with the patch they stay zero. The build
-> is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
-> 741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
-> (e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
-> 
-> A reproducer exists. It is not posted here; I will send it to the
-> maintainers separately.
-> 
-> An alternative would be to clear the whole record in
-> perf_trace_buf_alloc(). I kept the change local to the two events whose
-> raw data an unprivileged user can read.
-> 
->  kernel/trace/trace_syscalls.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
-> index d9190fdc030d92..f1adcde8235bc8 100644
-> --- a/kernel/trace/trace_syscalls.c
-> +++ b/kernel/trace/trace_syscalls.c
-> @@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
->  	if (!rec)
->  		return;
->  
-> +	/*
-> +	 * The per-CPU buffer is shared with every other perf tracepoint
-> +	 * handler and is not cleared between uses. Clear the fixed part of
-> +	 * the record so that the padding between ->nr and ->args does not
-> +	 * hand stale data from an unrelated event to user space.
-> +	 */
-> +	memset(rec, 0, sizeof(*rec));
->  	rec->nr = syscall_nr;
->  	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
->  
-> @@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
->  	if (!rec)
->  		return;
->  
-> +	/* See perf_syscall_enter(): do not leak the padding after ->nr */
-> +	memset(rec, 0, sizeof(*rec));
->  	rec->nr = syscall_nr;
->  	rec->ret = syscall_get_return_value(current, regs);
->  
->
+(Note: The >8 NUMA nodes code path in pci2phy_map (Patch 13) was not
+empirically tested as a machine with >8 nodes was not available.)
+
+Some representative verification cases:
+
+1. HSW/BDX PCU occ_edge format & occ_edge_det alias (Patch 01):
+   # perf stat -a -e uncore_pcu/event=0x80,occ_edge_det=1/ -- sleep 1
+   Exposes config:31 format and counts edge transitions without syntax
+   error.
+
+2. SKX/SNR/ICX/CLX PCU threshold narrowing (Patch 02):
+   # perf stat -a -e uncore_pcu/event=0x80,umask=0x40,thresh=64/ -- sleep 1
+   Strictly rejects invalid threshold > 63.
+
+3. SNR/ICX CHA filter_tid 9-bit format narrowing (Patch 05):
+   # perf stat -a -e uncore_cha_0/event=0x50,tid_en=1,filter_tid=0x200/ -- sleep 1
+   Strictly rejects invalid filter_tid > 0x1ff.
+
+4. SPR/EMR CHA shared FILTER0 preservation (Patch 09):
+   # perf stat -a -e uncore_cha_0/event=0x50,umask=0x01,tid_en=1,filter_tid=0x1/ -- sleep 2 &
+   # perf stat -a -e uncore_cha_0/event=0x50,umask=0x01,tid_en=1,filter_tid=0x1/ -- sleep 4 &
+   When the first session exits at 2s, preserves shared BOX_FILTER0 for the
+   active sibling event instead of zeroing the hardware filter MSR.
+
+5. DMR IMC fixed counter register offsets (Patch 10):
+   # perf stat -a -e uncore_imc_0/event=0xff/ -- sleep 1
+   Counts active clockticks (~1.00B cycles/s) instead of reading zero.
+
+6. Skip offline dies in topology discovery (Patch 16):
+   # cat /sys/bus/event_source/devices/uncore_upi_0/die0
+   With Socket 1 offline, displays the active socket's mapping instead
+   of reporting "No such file or directory".
+
+Notes
+=====
+
+There are more Intel uncore fixes in the pipeline:
+- Another miscellaneous bug fixes series.
+- Memory leak and device lifecycle fixes.
+- Code cleanup series expected to cut ~300 LOC.
+
+base-commit: 8d651c434340e0b101276e0f9b7a72fe7598be2f
+
+Zide Chen (23):
+  perf/x86/intel/uncore: Fix PCU occ_edge format and add occ_edge_det
+  perf/x86/intel/uncore: Fix SKX PCU threshold format and event mask
+  perf/x86/intel/uncore: Avoid signed shifts into bit 31
+  perf/x86/intel/uncore: Fix SKX CHA TID filter domain index
+  perf/x86/intel/uncore: Fix SNR and ICX CHA filter_tid format
+  perf/x86/intel/uncore: Program SNR CHA FILTER0 only on tid_en
+  perf/x86/intel/uncore: Consolidate ICX CHA ops onto SNR CHA ops
+  perf/x86/intel/uncore: Fix SNR and ICX CHA shared reg constraints
+  perf/x86/intel/uncore: Do not clobber SPR CHA shared filter
+  perf/x86/intel/uncore: Fix DMR IMC fixed counter register offsets
+  perf/x86/intel/uncore: Fix DMR freerunning box bounds check
+  perf/x86/intel/uncore: Fix uncore_type_max_boxes() calculation
+  perf/x86/intel/uncore: Fix pci2phy_map for offline dies
+  perf/x86/intel/uncore: Bound die IDs against uncore_max_dies()
+  perf/x86/intel/uncore: Use uncore_die_is_valid() helper
+  perf/x86/intel/uncore: Skip offline dies in topology discovery
+  perf/x86/intel/uncore: Hide unpopulated IIO topology attributes
+  perf/x86/intel/uncore: Fix pmu_alloc_topology() cleanup
+  perf/x86/intel/uncore: Fix untyped topology allocation size
+  perf/x86/intel/uncore: Reject generic events on fixed-only PMUs
+  perf/x86/intel/uncore: Initialize global control PMUs first
+  perf/x86/intel/uncore: Drop redundant CBOX ops for Panther Lake
+  perf/x86/intel/uncore: Add cNCU fixed clock PMU for Lunar Lake
+
+ arch/x86/events/intel/uncore.c           |  18 +--
+ arch/x86/events/intel/uncore.h           |   5 +
+ arch/x86/events/intel/uncore_discovery.c |   6 +-
+ arch/x86/events/intel/uncore_discovery.h |   2 +
+ arch/x86/events/intel/uncore_nhmex.c     |   4 +-
+ arch/x86/events/intel/uncore_snb.c       |  36 ++----
+ arch/x86/events/intel/uncore_snbep.c     | 151 +++++++++++------------
+ 7 files changed, 108 insertions(+), 114 deletions(-)
 
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.56.1
