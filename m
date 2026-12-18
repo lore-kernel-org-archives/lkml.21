@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599629;
-	b=WwDGF5pUdKM64EM5nj0otYy/C9R42xzuVK7T6jv6RbOR0MrrWiXAPV7srdVYOfBGpaIB
-	 eK9SwivZenoiS0tolNF/a/yAw09nbbuP4hO8ugcya4BgT0EWJxM8w/y0L2/uPNN7Xgclq
-	 9Z2cLjXq/Uf6XkqekzVnpXHaa1xwmwZhdfLnMbP6rkjQnkt0joDq6iWhPzs9cwEwFtFoy
-	 HXIM8MgO2/x7IHfPc5nAYhVf9+Q/XZGjiSl/Xdz46YsKUQYxibs6/Enk/gtlpOuXcLdlC
-	 l8P6srYSjFnnX3ks4UDs3PGIa9QL3quUMK1YgUZNGXX6esubr3GJFLfhUhtg7i3l32g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599629;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4UVVuUmAh/ou0db1BkXHjGDb7cHpLNgfgbbuc2f5JAI=;
-	b=u/kMtInqd/fHLRNCosKY+NvZEvYDgDrUBPZxoaeYOLPfMkRjajwWMjXUXX5vpOVhGMlg
-	 0fnj6XaivtXTphcV5cE7z1Pwn190AlkcXrRxFP7gJfvZd+epDuBIOzt9+1YzJrdRRPT6i
-	 vPjIXtyNOdvR6mCMORkaaiztLCQxldJMtD85hceyd9NZNkMeHFDYdB6XDrGH03wUiDr3q
-	 9razqosgQ1kaE5w/cmWJJUXhexbt4phQQyh77S96bBK77K3lqQKvNl0gcTCeUTX4xNl+B
-	 B0facxPj8Uo0G7ly5ZEpdkfzEFtJG1kYaZ4rJPklHmCPulr20ZMzf4hJZ/tL3Sa7E1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61BC2606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61BC2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797599672;
+	b=vzrJ2hdvcZLqvbzrvPzonnN0iqG/xjSqM/Uime2oXNatde3JVnP0y5MDaeoStn+AHF+6
+	 kctFXycGGghAP9syI6B3Hyl8KGlwVHZQyKBV/eBBpkzv1t2aGubV9bXDghiZiyq5uRuYg
+	 VO1HI7kVCB0CU6uxR0SXdKmpvwYY8XTIlYQ4vuvwOfuYBaZ6L7MhXA4AK78r/jQIQ8ZBM
+	 iXvwDnsXDVgQvX6n4DnqUhTkpJcC+Xg3hy0FtNj86phaidoj2dpyqeknLxxq/HiK67gu3
+	 2yMfttKITNwvDso+OizTH0TAJd4IGt7hQjKseJ3Gn4iK6VY46laCFwwuZWtcpGzfJug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599672;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pSbz5fWHr+HG0pWVXdhp+jFeN9VvlrQXO9y/fWBUq1Y=;
+	b=1AT/cyGZPD+3UPiTk9Vxu9bGc7pYqBH4YtZdpJqYWuyEEydX2wTAXzNuW0pUEfnPONab
+	 5BcEGxf+QKV2bkL261YiVzQ91uPoxj0qhfNKifA20lWtQHgMvGVF/gVVQ5jGYsn1Gjwyo
+	 n88XiKC6HmpOiAzUBmwwqUrKF5rUHaz2x88+h5QLX+Kx3L3oHnQjkQF73He8TmhSttMf5
+	 5ECRLQQSpiDaN73Z5zLklCpOx4MggI96mMrLP2nSmIeSEEKTTkrlZYTeIQhfyN9n4mG8H
+	 a5zhG6ooZk71FYLzi1WgE7yKCwRD7rIlwpeoGhPgSAQHkZ0AVXYD7gNcFq44/b3lnnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=POYiZ2yk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.54
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010054.outbound.protection.outlook.com [52.101.69.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95745606A32E;
+	Fri, 18 Dec 2026 13:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95745606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L3mfSuzJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB3F41476;
-	Fri, 18 Dec 2026 05:13:44 -0800 (PST)
-Received: from [10.57.34.167] (unknown [10.57.34.167])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B41233F632;
-	Fri, 18 Dec 2026 05:13:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797599627; bh=A2GzcOcvFd0NPwSrldseGFZkFyTgljTelH8dVBohlvY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=L3mfSuzJyFNXhPuFgNFSaDQ5SPnCm/owNR7OBGN4AR7WPqEqkDr5EQegYCxOkP7VY
-	 srwJAs6L7/6h4ENEt0jXp2c85WA+7vmetphTxaVE1jhrgo9hLdWRb3v2M5hAMBlgoJ
-	 AjsM2q9MjtSstkD5NyRA8+gT85YVvC9VZ9TwbpAg=
-Message-ID: <1cd58bdd-88f1-4838-b78c-37972f8b5624@arm.com>
-Date: Fri, 18 Dec 2026 13:13:44 +0000
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=POYiZ2yk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Cdf0FNh+UkCqEbNpQDtE7ywvUjKJWFbSWMOjgVrOu/qc4oShQyDeatJAv34IOYEkYqYo63z60ZDF5LMM8nZVPF9clXYCw6yaBEEMke5WZIV8drLFk44paB/lqOZsMgqxbcteOAi64B36ZQSB3WuIPhi5cKWM4txIsfcAR96dpiJ7xKcW4snIG9VuYLB26R1Qv9ntX7Kt6aNchzBmoudv1Pl/ioyZxkTE4T/cvn33lgR9KgFY7nNhBosbH+l2cSLetc8FgRRcoDZXTdDtgzXz4nScrGvWasEyUmjnCELJe+IVSEqQAC+4DuA8LjVrOWMv8mPh61UrMponiHEYQaQAOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pSbz5fWHr+HG0pWVXdhp+jFeN9VvlrQXO9y/fWBUq1Y=;
+ b=njNvXZpof6jd33yPwBsTil0CcU2V8yqu3RN8PYCJwc1BEhW5M4a9W55q7VDkha6LC0OZ117eMJDg+fHD1ULHuS+pkDcTdYL5BB1bZqC4Wj3qyYmEOdvTIKZddnpc6XWNvYgXarzmrGsyZKeGPGM8WPz4SSrcnaQwiJsLdEBHv/Ev+TAS4TnMfXEOsQkchnI6IYrDg4WTwiRWaLgh3gbMK7PZafvCORGYgQmwFFBlBizFxowVoe1pwtcWBbplWU/6Ckv/++NwzxOfT4llSHm5cSLza+rh6M39tY5vJMzg5/S80qWfkPKVSyA7dRPbOONS0lwUUdV7XF7Dfq9kZ3VbPg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pSbz5fWHr+HG0pWVXdhp+jFeN9VvlrQXO9y/fWBUq1Y=;
+ b=POYiZ2ykx8fwgWYvYb+8FR4b8/6Z8F48D2WfU3G75wMk/3HyEgtw/GW0+FVl6b7eplxEZ6Lokjvf+g1dd4L/4M9cJtvE/T4NlY/XHbV2Ev08jcuRlCb2tk6B9bgTlfKulH9JwUG3skcen8vX1YYfsfWOyJV8RBXF1IhN2MeEGFE4CuNkPe7WsPEGtUxYEXP3MGUY51mx6809CeS5RtWMMFklxePQTkdae6XPicRGRZR5tPTSH06A36ClfR8E/H0Nk+fqmnkgQK+HaO7kCME01679pOuDOeV5TjWmchK95k/WVg2ygoJctsE4LdQMVQn/5Fc7N13cbz5PuHhfFQ4JLw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB6991.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 13:14:28 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 13:14:28 +0000
+Date: Fri, 18 Dec 2026 07:14:18 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ming Qian <ming.qian@oss.nxp.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
+	linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/6] media: amphion: Avoid waking cores for debugfs
+Message-ID: <ayUxqsYjrgtPvHsE@SMW015318>
+References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
+ <20261218-amphion-pm-v1-4-280413ab07de@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-amphion-pm-v1-4-280413ab07de@oss.nxp.com>
+X-ClientProxiedBy: PH8P221CA0030.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d8::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,162 +98,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/dma: honor lazy TLB invalidation in
- dma_iova_destroy()
-To: Roman Stingler <roman.stingler@gmail.com>, Joerg Roedel
- <joro@8bytes.org>, iommu@lists.linux.dev
-Cc: Will Deacon <will@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261217212441.12268-1-roman.stingler@gmail.com_quarantine>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB6991:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 6590cf39-5dbc-47a1-9672-6fa5d161e270
+request-id: 8f736a04-1f9a-48c0-34ed-08df5d08d844
+X-MS-Office365-Filtering-Correlation-Id: 8f736a04-1f9a-48c0-34ed-08df5d08d844
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|19092799006|22082099003|18002099003|261022105027099003|261102123227099003|10067099003|261009223027099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	ltJALdMGCq7DaiQ2VTQIz3yd2xN3ZYLGIMTIgRW+PEUNVWIfCU0CEJcIIQsCR/jWWWtvMOdjzPHmLUAKUV3B1sDwfrVBx/HEcI+49L7n7nLH1p1ajBJxW5dFfuWXvFazrM8/0uoHFyvU5+MJY7D3nYZqcBTCKc7JaU9n5PXKep112YokcIXWz/aEd0WYEtaUWrqEq+I6spnDPiv9rhVU/6C8W8S9w8/NLps4HjNLZkzrTeq39hWIhkF2Us3M/RojmwQ7xiIwYy9MtcWDlSOORnLjZsH6lVU/Yo4FFsrSh/gsMzZAnySNSfTiAujyT1+Vn7V7u9tr+dec4ThbhbfCUK7ZTs5/7+SlvzjnjN4c2PeR4xv/SjJviBXkLa4zOWsSeaF/lWa/ahgjEOWIYvqgxC5CV8wOlXT/zBWzhbByf7OfHh8feFITQP9+8Jzel62cMzPQgHu6QZqScZ+lDOihQzQvKKmlkI16DvhLSSKVrdHlO+j5VM3lwYvQWuWe0sDj9Q7Ois37FnnGIdltdfEyuAt3DrQYjznD0BZ5MTYhqwzxaVx12tamzrrTOyeYipZKMICSvMEJqSQFbbAWTLDcvADkobp8Heugj6ETqhz05W1OCQ2WtRqTG13iImmZzyXSZASuSr+c/8ZBlZ9CvlbuZhlLIt5wJvtj9LRLlWXICAs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(19092799006)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(10067099003)(261009223027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?36YbVO3CG8XLSFkSC4AEbZcp7V6sxpYyCYOG+Bzz9cPx2GY+xgIkbaygi80m?=
+ =?us-ascii?Q?rSmsw0MbyRkKttlr4005pdBSxPQrq1CCPse34rc5XwHX7AMHUdHS1HDaIoaG?=
+ =?us-ascii?Q?tcATdEJHiaick08myfvtEjgtZGuo1uMGMAmHIfLdTZzkSwTZpMMn8Jq97RTo?=
+ =?us-ascii?Q?liN6G6TZkmBoZ+bCURWVUpJRB+uoUVVjBBP62bfJC9HQPU9zcSofY9Q+46U0?=
+ =?us-ascii?Q?i/0VI0nJcq7PkIawhtdsjsy2z+6x2Rh6rEnu358+CR/Fg+8ddy2ZTywFELyK?=
+ =?us-ascii?Q?0LWryxHMyjrKTmzwe3n3F1uVi3LRiVylZfgdv4QKLEFa/8b6O8LNXEWBo/0z?=
+ =?us-ascii?Q?VcY/+wRZXZ+VWdpVrrcQeJDS5UdNO7UGlOK1wapg+8PetuDAOw3EltEJPHRx?=
+ =?us-ascii?Q?lpLAlCZ+ou/xG8OCmJ3I8fPbAYUKFDbXKGJhJ3sbkjfcQSoKDZ4gOEyKlYfz?=
+ =?us-ascii?Q?Zy2qhA4O3piUNjYcsQya8kgUYQA+2O5w8X6bPIa2dwmmkLhMw0vrOHCpLdnY?=
+ =?us-ascii?Q?OZ2DYSPXbOiJ2KdvR8qMvxnc2JPG3PYJo3Nex4iCjWNlyXLqU3uw7IXHdarb?=
+ =?us-ascii?Q?qYUh3zb8XS7IJQrDDa2Z/mOeGiKQo+3Ejj+iYiKW7Sb5QnvU3e4yGEotR4iv?=
+ =?us-ascii?Q?g3Ld09q09fZPLRCM+UaH8IHfd8ORewPAx66N0QXZ4Bxo+1GrPkBo3k7gUKLj?=
+ =?us-ascii?Q?RaoOWOrcPsu9dq76kBeHkTtFMrasIo3jwzdfGNb/ZZ24uW96+19MuRhbG8qc?=
+ =?us-ascii?Q?qZ5iNqfAZ4Poq5AlsXX8VPLUd7dDK2h1WQXMvTlGNq/Ua3jKYpqzZoUo/1sW?=
+ =?us-ascii?Q?lq7YFhILAZ6zL+nuMK/8i2M//fJGAufpU3gD3fiJaWqhMWGHD2Etyo/RrGqI?=
+ =?us-ascii?Q?QDlGsREuwwgzmoD+8AZ92hpZQY46sdZJc46MAEF6MCWPU2ZhzTNeSxs9upUr?=
+ =?us-ascii?Q?1rrZFTaPH3cjdUDNIKWyok4xv5X6v8VHKflV72CiW12JFERq2OjjqAHbldpb?=
+ =?us-ascii?Q?9SJyplJgXAURWfGXIExlPfn8IJqExRtMapsNd9poBXx28IyjbRSBrF8c5FH4?=
+ =?us-ascii?Q?JroV5JtV3uszgyj1H9Kvh0ecKPyqfTgX3BJ457himUyRCYPQFJGPnHYuGbOU?=
+ =?us-ascii?Q?q0UroFV0WT/C1IRODgOBWkAbbGPqKdG3i1Kt6cU0KPK2vrJwo68ca6AuP0Cp?=
+ =?us-ascii?Q?s8nYIHWg59n3uWXff1FNVpCjLEb731wFxii8orbS3xa/MJijrSyhjVEhyzSb?=
+ =?us-ascii?Q?3mtXQ9uh+A4tGgkdIHOW3Wx93qyIZVfo3yIeuNduprR96M7J7L71LFpJ/AQ8?=
+ =?us-ascii?Q?b2vwk2GfwXGBgntQhQXbNidBIfW/3yCbqSMYR8cFbmPh9ANQlacD0LdapMkc?=
+ =?us-ascii?Q?1AQ0Iimmc3hgTIkkEugraGcFLheOLRMmo5F9taAouK9anYci8BaihxYdpiSX?=
+ =?us-ascii?Q?N2QfrXbs569cj+lGGh0EgsQjUNJDR69o9z41YAuonhA1jEsT4GNq9aBqbW0J?=
+ =?us-ascii?Q?PPYwVEirCZel2QpwdGCRSIVZvbIJQ57jxZDp/w8k8Pdh1biJC8DriabaIU4M?=
+ =?us-ascii?Q?PvOr7Xv/PUmx7cD+dAfIHq23lHAsdfRrtt+q/YOXfAncPoPykjr7ZtrFHHQP?=
+ =?us-ascii?Q?MXsiQV1Mkn4f90zuUfrqBYTE2lEg/Fk+b2znJV2X8BSw3wMjc0oxGvsI38oq?=
+ =?us-ascii?Q?0dWXmyLhA8Be0Vyg+Vs5CJTt9+TXrJ+HbkCzBeeS4QrGf30fARTA9px42Lhp?=
+ =?us-ascii?Q?pL63vIc7Dsf8n6UgYuxXtaqs3LWEHsnteqzqwbD0Ix2bJcNkd0Uy?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f736a04-1f9a-48c0-34ed-08df5d08d844
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:14:28.1415
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tq/I94vwc0V/jcxTzb6/sqBcvQfYBoMlMRoq9gEqcZnzv2IZvd/0mW0szl+wqGSPQ3qdN50XUmwQGVNPR3XOdj203HdBWrP6Ua+0bhCqcuF3oNA5+G6akhba7ea5g3iI
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6991
 
-On 2026-12-17 9:24 pm, Roman Stingler wrote:
-> The dma_iova_state API always does a synchronous iommu_iotlb_sync() in
-> dma_iova_unlink(), even when the domain is using DMA-FQ (lazy)
-> invalidation.  Unlike __iommu_dma_unmap(), which sets
-> iotlb_gather.queued from cookie->fq_domain and hands the range and its
-> freelist to queue_iova(), the dma_iova_state path never reaches the
-> flush queue.
-> 
-> Every dma_iova_destroy() on a DMA-FQ domain therefore still pays a
-> synchronous TLBI.  On arm-smmu-v3 with a slow CMD_SYNC this is
-> measurable: a 128 KiB NVMe read at QD1 spent ~170 us per I/O in the
-> completion handler, in dma_iova_destroy() -> arm_smmu_iotlb_sync() ->
-> arm_smmu_cmdq_issue_cmdlist(), limiting throughput to ~480 MiB/s while
-> the same device reaches ~4.4 GiB/s once the invalidation is deferred.
-> 
-> Make dma_iova_destroy() use the same path as __iommu_dma_unmap() when
-> the domain is DMA-FQ: set iotlb_gather.queued, skip the synchronous
-> sync, and pass the gather into iommu_dma_free_iova() so queue_iova()
-> defers the invalidation, the IOVA reuse and the freed page-table pages
-> together.  Standalone dma_iova_unlink() stays synchronous because the
-> IOVA remains owned by the caller and cannot be queued there.
-> 
-> Strict-mode behaviour is unchanged.
-> 
-> Tested on a Snapdragon X2 Elite laptop (arm-smmu-v3, PCIe Gen5 NVMe):
-> 128 KiB QD1 read 478 -> 4352 MiB/s, clat median 194 -> 20 us, and a
-> full kernel compile stays AER-clean in DMA-FQ mode.
-
-This is already fixed by a0aa8306adbb ("iommu/dma: restore flush queue 
-use in dma_iova_destroy()") in linux-next.
-
-Thanks,
-Robin.
-
-> Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+On Fri, Dec 18, 2026 at 04:27:09PM +0900, Ming Qian wrote:
+> The debugfs status file reads CPUWAIT without a runtime PM reference.
+> The read can fault if the core has lost power. Waking a suspended
+> core just for this read would request and free its mailbox channels.
+>
+> Take a runtime PM reference only if the core is already active, then
+> read CPUWAIT. If the reference cannot be acquired, report the power
+> state as unknown.
+>
+> Fixes: 0202a665bf17 ("media: amphion: fix a bug that vpu core may not resume after suspend")
+> Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
 > ---
->   drivers/iommu/dma-iommu.c | 51 ++++++++++++++++++++++++++++++---------
->   1 file changed, 39 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
-> index 78742aeba932..c86d9e7dc79c 100644
-> --- a/drivers/iommu/dma-iommu.c
-> +++ b/drivers/iommu/dma-iommu.c
-> @@ -1869,7 +1869,8 @@ EXPORT_SYMBOL_GPL(dma_iova_try_alloc);
->    * which unlinks all ranges and frees the IOVA space in a single efficient
->    * operation.
->    */
-> -void dma_iova_free(struct device *dev, struct dma_iova_state *state)
-> +static void __dma_iova_free(struct device *dev, struct dma_iova_state *state,
-> +		struct iommu_iotlb_gather *gather)
->   {
->   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
->   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
-> @@ -1878,7 +1879,12 @@ void dma_iova_free(struct device *dev, struct dma_iova_state *state)
->   	size_t size = dma_iova_size(state);
->   
->   	iommu_dma_free_iova(domain, state->addr - iova_start_pad,
-> -			iova_align(iovad, size + iova_start_pad), NULL);
-> +			iova_align(iovad, size + iova_start_pad), gather);
-> +}
-> +
-> +void dma_iova_free(struct device *dev, struct dma_iova_state *state)
-> +{
-> +	__dma_iova_free(dev, state, NULL);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_free);
->   
-> @@ -2108,16 +2114,16 @@ static void iommu_dma_iova_unlink_range_slow(struct device *dev,
->    *
->    * Unlink a range of IOVA space for the given IOVA state.
->    */
-> -void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
-> +static void __dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
->   		size_t offset, size_t size, enum dma_data_direction dir,
-> -		unsigned long attrs)
-> +		unsigned long attrs, bool defer,
-> +		struct iommu_iotlb_gather *iotlb_gather)
->   {
->   	struct iommu_domain *domain = iommu_get_dma_domain(dev);
->   	struct iommu_dma_cookie *cookie = domain->iova_cookie;
->   	struct iova_domain *iovad = &cookie->iovad;
->   	dma_addr_t addr = state->addr + offset;
->   	size_t iova_start_pad = iova_offset(iovad, addr);
-> -	struct iommu_iotlb_gather iotlb_gather;
->   	size_t unmapped;
->   
->   	if ((state->__size & DMA_IOVA_USE_SWIOTLB) ||
-> @@ -2125,14 +2131,27 @@ void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
->   	     !(attrs & (DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_MMIO))))
->   		iommu_dma_iova_unlink_range_slow(dev, addr, size, dir, attrs);
->   
-> -	iommu_iotlb_gather_init(&iotlb_gather);
-> +	iommu_iotlb_gather_init(iotlb_gather);
-> +	if (defer)
-> +		iotlb_gather->queued = READ_ONCE(cookie->fq_domain);
->   
->   	size = iova_align(iovad, size + iova_start_pad);
->   	addr -= iova_start_pad;
-> -	unmapped = iommu_unmap_fast(domain, addr, size, &iotlb_gather);
-> +	unmapped = iommu_unmap_fast(domain, addr, size, iotlb_gather);
->   	WARN_ON(unmapped != size);
->   
-> -	iommu_iotlb_sync(domain, &iotlb_gather);
-> +	if (!iotlb_gather->queued)
-> +		iommu_iotlb_sync(domain, iotlb_gather);
-> +}
-> +
-> +void dma_iova_unlink(struct device *dev, struct dma_iova_state *state,
-> +		size_t offset, size_t size, enum dma_data_direction dir,
-> +		unsigned long attrs)
-> +{
-> +	struct iommu_iotlb_gather iotlb_gather;
-> +
-> +	__dma_iova_unlink(dev, state, offset, size, dir, attrs, false,
-> +			  &iotlb_gather);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_unlink);
->   
-> @@ -2152,14 +2171,22 @@ void dma_iova_destroy(struct device *dev, struct dma_iova_state *state,
->   		size_t mapped_len, enum dma_data_direction dir,
->   		unsigned long attrs)
->   {
-> +	struct iommu_iotlb_gather iotlb_gather;
-> +
->   	if (mapped_len)
-> -		dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs);
-> +		__dma_iova_unlink(dev, state, 0, mapped_len, dir, attrs, true,
-> +				  &iotlb_gather);
-> +	else
-> +		iommu_iotlb_gather_init(&iotlb_gather);
->   
->   	/*
-> -	 * We can be here if the first call to dma_iova_link() failed and
-> -	 * there is nothing to unlink, so let's be more clear.
-> +	 * With DMA-FQ (lazy) invalidation the unmapped range, the freed page
-> +	 * table pages in @iotlb_gather.freelist and the IOVA range itself are
-> +	 * handed to the flush queue, so none of them can be reused before the
-> +	 * deferred invalidation is flushed.  In strict mode @queued is false
-> +	 * and the IOVA is freed immediately.
->   	 */
-> -	dma_iova_free(dev, state);
-> +	__dma_iova_free(dev, state, &iotlb_gather);
->   }
->   EXPORT_SYMBOL_GPL(dma_iova_destroy);
->   
 
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+>  drivers/media/platform/amphion/vpu_dbg.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/media/platform/amphion/vpu_dbg.c b/drivers/media/platform/amphion/vpu_dbg.c
+> index fff4df4f450c..5e7a3c087e81 100644
+> --- a/drivers/media/platform/amphion/vpu_dbg.c
+> +++ b/drivers/media/platform/amphion/vpu_dbg.c
+> @@ -248,8 +248,10 @@ static int vpu_dbg_core(struct seq_file *s, void *data)
+>  {
+>  	struct vpu_core *core = s->private;
+>  	struct vpu_shared_addr *iface = core->iface;
+> +	const char *power = "unknown";
+>  	char str[128];
+>  	int num;
+> +	int ret;
+>
+>  	num = scnprintf(str, sizeof(str), "[%s]\n", vpu_core_type_desc(core->type));
+>  	if (seq_write(s, str, num))
+> @@ -268,8 +270,13 @@ static int vpu_dbg_core(struct seq_file *s, void *data)
+>  	if (seq_write(s, str, num))
+>  		return 0;
+>
+> -	num = scnprintf(str, sizeof(str), "power %s\n",
+> -			vpu_iface_get_power_state(core) ? "on" : "off");
+> +	ret = pm_runtime_get_if_active(core->dev);
+> +	if (ret > 0) {
+> +		power = vpu_iface_get_power_state(core) ? "on" : "off";
+> +		pm_runtime_put(core->dev);
+> +	}
+> +
+> +	num = scnprintf(str, sizeof(str), "power %s\n", power);
+>  	if (seq_write(s, str, num))
+>  		return 0;
+>  	num = scnprintf(str, sizeof(str), "state = %d\n", core->state);
+>
+> --
+> 2.54.0
+>
+>
