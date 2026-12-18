@@ -1,83 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621548;
-	b=4HT5TQs/Kaelzwe5cgLgq7H+byZCz6kEykHaj47oQxo6lb8XHu2i+2LBc1BXiRW5C6xj
-	 x9p7zCt8veBhjRhzL8wTpP8oDvNdHOlUB8Gk85ugZpdQvysPEPurtFjEGIzkPEUDdPB/k
-	 R5VhEQoXRF1zaPO+S1bH1ApcGXgB/C2lvXeURaMu0gIfhkcjseAV1s9LEiImMMgic42fI
-	 Q75UCNQcwbPBpZrhz9rJiKEMCJcu1GffehWAy0vFDATQQo+1qYe5Nbjr4GPacz0iiziLu
-	 PVcuA1reMW913jr1M/zFEsax095VITzoRXKgiGVy0hZFR38toH57KNtGk5oUXYrTatg==
+	t=1797621556;
+	b=WmgdDvYAd+OUSLk1xJ1rERfZhtAEmEvKzRBelJSu/5HtaU2IQGwSwLy7+A4Q8+MUCnEW
+	 ZhtJwXMD079BKmuJZJ9TV0OLby6DYbR7SIWxc4nDyRqhi5SlSzGnd/GRiFghcukKyevku
+	 eTDUH3nPaZeP7JzRaTWPgMC3jh3Bkqb+Wie7XdnmXv7vJDtWmzLGCDQzxz4MoZxESIZCE
+	 BvGvYUgNWkydwfKinw4Ek6Q4mmvWvPIYDHct1G/Oq2SRjVsU3JT4F3bJw/VisCnO9hlIy
+	 8EsZqe+lSXI6igOIjVddkhPG0KeCjjaS6aN1FzHWVRMQbhJgJDQO+7d6ZSrwX/95y/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621548;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lVoqKUYvRqFfmxP0fBECU8R9C99AjonwHKHUjgcCnyI=;
-	b=CJl3AkSDnmUVpOWPZvGe9lG2qwI5Xqrs8rIvS5aHj997tMqKQAGX6EC+DE+DUhV7lkgj
-	 1hkllObwZQ9I5b5VH/NXodkwAZWGnfqPpe50nQxbdwAgC/5VbaYhOt9xKwEFEsggiOKhx
-	 gdFU23dOI3wphPbzGnkUXc3VaGg70zJQiFd15SdWfZqMeVkSzMQmm//CARJ9USL0Lvrf7
-	 O+e5ob8h+39PFEJbtzh8mSGGyf2f58iKigjj7Km/nRne8z1oJVMSuVtdskugGm4K4U8Eh
-	 Z694w0cU9gI4vf7bIm0W85+npaIiVzKqCmNph4PLaZ1xoEcsAaWuLxuYKshpSdTfnlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621556;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
+	b=0oI1ZCjiUzfVuyRSIjlDU9OfAKmwb+LPed4MV8PegdTqVKQTfbnCEL+OCYAj2FdfJNdh
+	 IWFTkou/gcpBosRPIoN7+z1s85M8AAbauxXQ07Vlf3gQsv1myZ+7mwO5ocgQqXgTSaGZB
+	 NKTyNoLQuXfNsnsHJr/BUHLW58jom2K3j1AF7gNq2Byd7slj0v0OGyYDsPz04GKvwjTve
+	 1D65K3y35rTdXxwsS/Dy4ZFI7yu9D4/nCqBHe7cPcU/HJrt1Kr9JthDXs+TUZUiN7FTDp
+	 WcecrJSOzcVlB4AcMjlfA7ejEXAT6HgWbydCeY3Gkd8aa/Ys2+FMm5JeP/T6CRdlpTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EzpRT7Jh;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A179B606A32D;
-	Fri, 18 Dec 2026 19:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A179B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B78D606A337;
+	Fri, 18 Dec 2026 19:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EzpRT7Jh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797621547; x=1829157547;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lVoqKUYvRqFfmxP0fBECU8R9C99AjonwHKHUjgcCnyI=;
-  b=EzpRT7JhNsqm8GtxGHlre49GWNxiVsZvP44mrvAaA4pDgGu9bjuCadW2
-   kE6zO+k1UntEU2v5TheiPFdc/ii/T6KC62LK8rRg1n5cJzxyhmX9nBZoU
-   81RK2Wo53JgvXNW9uidir1PXTJVH4BzxiRAn82k8/Y7kKeeVWkK3nl+Cf
-   JHUur819j1kOGIjXDnj+DYa6ni+NBa7/tjBsA9tA4E0B34wkcL4WbZILL
-   VADtgGP5uhRG4DS1xHnYj/NDIaKmHNZq8dTMzlOzzyY2WQFsrsEho/Y1S
-   sITPjsnkLvBqhQ56QAd7YVzTpTvFzsj5Eh8AGiuZMaf8x9O+/3/9mj6Ho
-   w==;
-X-CSE-ConnectionGUID: x6IDFgCcSIan0SyFqNKn+Q==
-X-CSE-MsgGUID: Gdg5AUbRQUmmKA1jT0Et0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6787915"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6787915"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 11:19:07 -0800
-X-CSE-ConnectionGUID: 6ze00zphSMKo1LDcWj2UWA==
-X-CSE-MsgGUID: L9dZfgN9TYqfct9t9SzotA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18822455"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 18 Dec 2026 11:19:06 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xedTr-000000004gT-0qOg;
-	Fri, 18 Dec 2026 19:19:03 +0000
-Date: Fri, 18 Dec 2026 20:18:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Arec Kao <arec.kao@intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: Re: [PATCH v2 1/2] media: i2c: ov13b10: implement get_selection pad
- op
-Message-ID: <20261218201050.TBGoKGFg-lkp@intel.com>
-References: <20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC8C1F000DA;
+	Fri, 18 Dec 2026 19:19:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797621556;
+	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=VkJ71Ql+e+wP2GsVBSrd6inv5mMgaOMXBvLTGWUM4GurJzTzSdtxyVRR/1PZ4vS4W
+	 S9Vz0+zU4y1GrbxF7hSgFjQPoJC2QBOnIuSzPXUknIgkcwSA+ybBP4zdbZVXHh38w3
+	 sG+JQ2ApBxlDKsXUMZ2612IIvpXRUZ/7/jJIAzYd09in7DtKc8EwpP3m49TfKNioUg
+	 921tQpg6xPeOXP00jDq2oKgtSQoL6CI7QKCipMxHaOADlsno0WrbwVLm9VuDjt4Lpz
+	 vvaJHRT/GnylHkprn4h/Y3JNrSehTUV14r/A0r4GAtv63dPEnscmbWJScaD5xVslZk
+	 fOWpiwzOGGJEw==
+From: Christian Brauner <brauner@kernel.org>
+Date: Fri, 18 Dec 2026 20:15:59 +0100
+Subject: [PATCH RFC 01/83] net/smc: don't look at the buffers of a
+ connection that was freed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,50 +53,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
+ Jeff Layton <jlayton@kernel.org>, Chris Mason <mason@kernel.org>, 
+ Josef Bacik <josef@toxicpanda.com>, David Hildenbrand <david@kernel.org>, 
+ linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+ netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Jan Kara <jack@suse.cz>, fuse-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-unionfs@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, bpf@vger.kernel.org, linux-mm@kvack.org, 
+ Jens Axboe <axboe@kernel.dk>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-61706
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5229; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=matwArYUoB+rxUphU6ZuQd6Fk7X+kRKC4MV6jwtXsyo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaf1JERmveBfkyZvEFgamSWQ4vYvkzfOcaHd
+ yE2t83THhCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGnwAKCRCOsFbVPuyx
+ LcuZD/4nuNhB+/KjVHrwH/aydZW376Pfrs5US7x0tvXr69PRTSvqv/5Ybw18tAeFzOF5h3HY7Ep
+ QoK64gLpDkO25SjR9uH+TlGJmG71XBkyVt515te0MiUfHGWP3uyj5yGLDd8A4Is3Cp50X0AeK8a
+ 8xfBdZaNmf4Sf+LYqHLsWl09/fVS15RhDJYfzqpl1J/dkttKCwWvSVewiD7dv+W6g1FhCADeStb
+ 8gjiRVmqLOkfzF0PZEz6MMHpomu3GQCPg71Aop+RJsW4ER67jxX5x8G9ilqd//jugMSykP4z4ko
+ /3Sex+TWcYd2C1GKhQby2mFM40POIie6bM8ZOz6Dh6Ln1R0YDEscmmU3JlzT68iyp8EVzjOzGAL
+ a3DcJHiA3dcCRftAoZizdrN/Y6VmDyqAhJHvJNNFkye+hHCIPG42QCId/EUfEUQSPyfnN0WO0pC
+ UuOk0Lbvng+DV1gXepK/KxpmL4y9fFLkw0TLTdGGGniZH2Z4BrKMiTv+eDNICQNV2+8W+ggYGlQ
+ 40/MBFyCMRdSCHAIY3tTWSksQF90brOXVvS0IIQzb2G16WgZy0szpqbWAOqIdAsOtllnZZuyHW0
+ l/yk8uQ3IVjWmViXdV7hCo+SUZB00q3K5DMivPIToxRouig7DRBMrRZI+ln8jBzCi/2ja3ZUvtv
+ 4FwgAwqmvS/814A==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hi Jialin,
+smc_conn_free() gives the buffers of a connection back to the link group
+or frees them if their registration failed. It is called with the socket
+lock held. Two readers of conn->rmb_desc don't take the socket lock:
 
-kernel test robot noticed the following build errors:
+- smc_cdc_msg_recv() processes a CDC message of the peer with only the
+  spinlock of the socket held. This doesn't protect against a task that
+  holds the socket lock. If a CDC message for the connection comes in
+  while it is freed smc_cdc_msg_recv_action() still reads the length of
+  the receive buffer and the urgent byte through conn->rmb_desc.
+- __smc_diag_dump() walks the sockets with the lock of the hash table
+  held and reads the sizes of both buffers and the token of the receive
+  buffer for a netlink dump.
 
-[auto build test ERROR on fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa]
+Both can end up with a descriptor that was freed or with a buffer that
+already belongs to the next connection.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jialin-Yang-via-B4-Relay/media-i2c-ov13b10-implement-get_selection-pad-op/20261218-182121
-base:   fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-patch link:    https://lore.kernel.org/r/20261218-ov13b10-ov8856-get-selection-v2-1-c137ffb247a5%40gmail.com
-patch subject: [PATCH v2 1/2] media: i2c: ov13b10: implement get_selection pad op
-config: mips-randconfig-2200-20261218 (https://download.01.org/0day-ci/archive/20261218/20261218201050.TBGoKGFg-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218201050.TBGoKGFg-lkp@intel.com/reproduce)
+Set conn->freed with the spinlock of the socket held before any buffer
+is given back and let both readers check it under that spinlock. A
+reader that got the spinlock first is done before smc_conn_free() goes
+on and any later one doesn't look at the buffers anymore. We can't
+sleep with the lock of the hash table held so the dump couldn't take the
+socket lock anyway.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218201050.TBGoKGFg-lkp@intel.com/
+We don't need more than that for the tasklet of SMC-D. smc_conn_free()
+prevents the device from scheduling it and waits for it with
+tasklet_kill() before it gives the buffers back.
 
-All errors (new ones prefixed by >>):
+I noticed this while looking at what happens to a receive buffer when
+its connection is freed. I don't have a reproducer for it as it takes a
+message of the peer or a dump in a window of a few instructions.
 
->> drivers/media/i2c/ov13b10.c:1434:19: error: incompatible function pointer types initializing 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' with an expression of type 'int (struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_selection *)' [-Wincompatible-function-pointer-types]
-    1434 |         .get_selection = ov13b10_get_selection,
-         |                          ^~~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+Fixes: 69cb7dc0218b ("net/smc: add common buffer size in send and receive buffer descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ net/smc/smc_cdc.c  |  4 +++-
+ net/smc/smc_core.c |  8 ++++++++
+ net/smc/smc_diag.c | 18 ++++++++++++++----
+ 3 files changed, 25 insertions(+), 5 deletions(-)
 
-
-vim +1434 drivers/media/i2c/ov13b10.c
-
-  1429	
-  1430	static const struct v4l2_subdev_pad_ops ov13b10_pad_ops = {
-  1431		.enum_mbus_code = ov13b10_enum_mbus_code,
-  1432		.get_fmt = ov13b10_get_pad_format,
-  1433		.set_fmt = ov13b10_set_pad_format,
-> 1434		.get_selection = ov13b10_get_selection,
-  1435		.enum_frame_size = ov13b10_enum_frame_size,
-  1436	};
-  1437	
+diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+index 32d6d03df321..9f9bd51fdea2 100644
+--- a/net/smc/smc_cdc.c
++++ b/net/smc/smc_cdc.c
+@@ -428,7 +428,9 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
+ {
+ 	sock_hold(&smc->sk);
+ 	bh_lock_sock(&smc->sk);
+-	smc_cdc_msg_recv_action(smc, cdc);
++	/* the buffers of a freed connection may be gone or in use again */
++	if (!smc->conn.freed)
++		smc_cdc_msg_recv_action(smc, cdc);
+ 	bh_unlock_sock(&smc->sk);
+ 	sock_put(&smc->sk); /* no free sk in softirq-context */
+ }
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index a3164201c142..ce2d96d7bdef 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1276,6 +1276,7 @@ static void smc_buf_unuse(struct smc_connection *conn,
+ /* remove a finished connection from its link group */
+ void smc_conn_free(struct smc_connection *conn)
+ {
++	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
+ 	struct smc_link_group *lgr = conn->lgr;
+ 
+ 	if (!lgr || conn->freed)
+@@ -1284,7 +1285,14 @@ void smc_conn_free(struct smc_connection *conn)
+ 		 */
+ 		return;
+ 
++	/*
++	 * smc_cdc_msg_recv() processes a CDC message under this lock. A message
++	 * that came first is done now and any later one is ignored so nothing
++	 * looks at the buffers when they are given back below.
++	 */
++	spin_lock_bh(&smc->sk.sk_lock.slock);
+ 	conn->freed = 1;
++	spin_unlock_bh(&smc->sk.sk_lock.slock);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+ 		 * link group.
+diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
+index 15485a08d9a0..8203cde0dba1 100644
+--- a/net/smc/smc_diag.c
++++ b/net/smc/smc_diag.c
+@@ -112,9 +112,6 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 		struct smc_connection *conn = &smc->conn;
+ 		struct smc_diag_conninfo cinfo = {
+ 			.token = conn->alert_token_local,
+-			.sndbuf_size = conn->sndbuf_desc ?
+-				conn->sndbuf_desc->len : 0,
+-			.rmbe_size = conn->rmb_desc ? conn->rmb_desc->len : 0,
+ 			.peer_rmbe_size = conn->peer_rmbe_size,
+ 
+ 			.rx_prod.wrap = conn->local_rx_ctrl.prod.wrap,
+@@ -143,6 +140,16 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 			.tx_fin.count = conn->tx_curs_fin.count,
+ 		};
+ 
++		/* smc_conn_free() gives the buffers back or frees them */
++		spin_lock_bh(&sk->sk_lock.slock);
++		if (!conn->freed) {
++			if (conn->sndbuf_desc)
++				cinfo.sndbuf_size = conn->sndbuf_desc->len;
++			if (conn->rmb_desc)
++				cinfo.rmbe_size = conn->rmb_desc->len;
++		}
++		spin_unlock_bh(&sk->sk_lock.slock);
++
+ 		if (nla_put(skb, SMC_DIAG_CONNINFO, sizeof(cinfo), &cinfo) < 0)
+ 			goto errout;
+ 	}
+@@ -181,7 +188,10 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
+ 		copy_to_smcdgid(&smcd_gid, &smcd->dibs->gid);
+ 		dinfo.my_gid = smcd_gid.gid;
+ 		dinfo.my_gid_ext = smcd_gid.gid_ext;
+-		dinfo.token = conn->rmb_desc->token;
++		spin_lock_bh(&sk->sk_lock.slock);
++		if (!conn->freed)
++			dinfo.token = conn->rmb_desc->token;
++		spin_unlock_bh(&sk->sk_lock.slock);
+ 		dinfo.peer_token = conn->peer_token;
+ 
+ 		if (nla_put(skb, SMC_DIAG_DMBINFO, sizeof(dinfo), &dinfo) < 0)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
