@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797614209;
-	b=TfqSBaZmY5TxxrDOidVOS2GseN5AVLDsNCMAyXxpYXrUvWbwsxvoeDoQ5RoQiMXyRC/a
-	 BzxmB8gw/qR3a/NOeLlTjsSzyYAHN1rKnniv6PdvHXTnlSB1qFAon2Bn0RWJm1XFuEBfG
-	 JW8AMT0NOMs77K2kWvZCxjYt6maufiE1Ssbpx5Gi5MMMMg59vhLVC5PHZkkQm6BO3471J
-	 bhL5GBGZ0k3shStwaBdUogB2BAZCtfWKoL0ZQqmuSpr5Ave/YL6HSIrBFugIRamqkDLZj
-	 IkeZglNExxXcYPZxym+mgSMvftsexzM0yKM0WYl+YF8WjFQhE0baRa3HusQOk3Zc6lA==
+	b=3v1PF5M8O6Ua1mOrIgxQe1xhjJ8fDwWPLmZb7evWsXtz9WDMg3/xXucosdykKf2kH+dm
+	 uv3jClbF5XoAuWkLIDaaTEcyUZIEveklMJmPlQXxFBpewAXtdfppX/dzwty6+0qzZ4AoP
+	 UKzzRGtg8wPCBRGKnu00IK2Fu660p/o8uBXPvX0JFakDSqHaLvxZVOLunIhFFqMxwNDNz
+	 pccoXIggCqUOX1R+sqrCIc/OHtAEw79iOQoNSKD7r5slb8+OVdzsOH1CMCwVWpF7W0XiN
+	 5/Vk4PPBIM8w85/x2F55NrOv7ftExWHt3vPIWR1asz6DY7kDz/2EHioZih71XkLt4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797614209;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cStjxRVCXP+uN/jxUYL+zsnnWcng23QH9B3LUYPWe6o=;
-	b=3eihIXkd+Nl392m94495a1ThO4rBbSDL+Ghio/C5OV4lJ4mkGwqnJXvxNlBs2rIaX50s
-	 dcXChtk2QRmd5QqZui16gGktNYoCHWfnk940MfHnFJ4Gtj4B/1r/Q5tb4KEhKitb3RVyO
-	 iEv76+jElDGx3qu2t2/ge/ax5EdsgQ7tWVUPq/0cSnlRdyK/MAjV5cK960/dPI3kxhhLH
-	 CWX3dkFFENjn7wlb3kuGueiBxGAhqgDwDeSQQHJbL19kPL9Qjnn5sW6knAVGoFVHMc3tF
-	 eGLzh49cRXkld4XZO4wihHEqucU1dx1JF2FrY96uCdrCNzrmpwXxeKuxv1Fy7uij79w==
+	bh=kg0pRGzCIOUv5Y2tvPiItuaeDFPcemda7538MtRVV20=;
+	b=Cd4P2DU0dQmqcQ4zR3BfqaYwayMc4JX938aGQKMAESjj/zDKzBwFq93etjA6HeC61A49
+	 bknpWb003GVt4pQDjjmRoIJBthwD8WA7qxMt/sFwwpwIYG4reIxvqX8+EKbM6RozkhSam
+	 2Gt/W+J1dh/Zi3xd97BcwlIKpUEBuob5WeU7xhKDKNPD750HOCwWfmj351osllgqRZWdd
+	 5iGhVLVOiE92z61op3YxcDojs0oN6J2qcdx6mAUwZb23+gis/JSM7755NHYmhWpgKVVxo
+	 FTpKeHokfsQHY7TNfguGIyqZCT0a4ogjE1ejvGqAGqeatIYv8PDyz7qQhVOsOtwq8wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nPiptLc0;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RaoM5oKC;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A1E606A68F;
-	Fri, 18 Dec 2026 17:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A1E606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B029606A68C
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B029606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=nPiptLc0
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=RaoM5oKC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797614207;
-	bh=cStjxRVCXP+uN/jxUYL+zsnnWcng23QH9B3LUYPWe6o=;
+	s=smtpout1; t=1797614206;
+	bh=kg0pRGzCIOUv5Y2tvPiItuaeDFPcemda7538MtRVV20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nPiptLc0Eg1710tRm8sZ7xsYvzedVUE9Oghpoy1apfxswnAigSsYe8T+g/HzzoVLp
-	 04J5bbB0WtdYQLBo0e064n0Uk0rYcaIyE+UG2Q+6MeOnNpspYsNuoSZlsT9ROklzOQ
-	 mNPVj3fGBRroNhEykTh5DctvIDQnvScKxovCjqF4NEgTPkGI6vm1tb6PfSWA6pHXSa
-	 EH/KkKAy1h9nSmPDj5BubTqvbDHe8sherkawg/CipQ7b6Bkim5wuZB483xClqtipk2
-	 qoQNqKY4KOsvscmRazqlktlq8sG3h0cY6e+h43iYZwbiqx2tDBWdgtzwuibftHasNO
-	 oyIam61VdlNIA==
+	b=RaoM5oKCZ0bAqnVf53gPcwrbLFEFun0ANsQLypcM+zgL2iOa0LnnQFYr+o9NJpJJC
+	 Ez2FWJdBqqFCuxjA6zYOgtWJNA6aQ9JDX1Fzgj3xinPkw+pGGRDs/V5T0Q+gExpeZl
+	 BA7OJSNRyq7U6bVxGtsHOXvlZ1AtHvffEqaJ57fauaHkZiokulLrPOVnaqKOwpxW5E
+	 +W/tI4GyuHm0vhQHFXDNUoBcBMzA6eQKLM2U7asRlAlYmoxi7pq/bjEkHXZGFgkldh
+	 Qh1GPs02zY31rjarkK0tFMOMGgK0FbSKFmXIW7lBI/I+O3mOyOOcUtlIaMQAjTLqNf
+	 RIUziDDH1uEdg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ7y6TqKzhtx;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jrZ7y4wwSzhtv;
 	Fri, 18 Dec 2026 12:16:46 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
 	peterz@infradead.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v17 10/51] selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
-Date: Fri, 18 Dec 2026 12:16:02 -0500
-Message-ID: <d2ea8ad56f925ea29a52c534f59f38381ebf7f94.1797611986.git.mathieu.desnoyers@efficios.com>
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v17 08/51] sched/deadline: Admit a sleeping task in the root domain it runs in
+Date: Fri, 18 Dec 2026 12:16:00 -0500
+Message-ID: <458eb15929bbc6190e1e5c407aa919cff2f0dd6a.1797611986.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
 References: <cover.1797611986.git.mathieu.desnoyers@efficios.com>
@@ -70,794 +68,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A task that leaves SCHED_DEADLINE, or dies, keeps its bandwidth in
-total_bw until its 0-lag time. Then inactive_task_timer() removes it.
-No selftest checks this when a rebuild of the accounting, or a move
-into another root domain, comes before that time.
+Admission control works per root domain. sched_setattr() and
+sched_setaffinity() test the root domain of the CPU a task is on. The
+affinity mask of a deadline task must hold every CPU of it. For a task
+that enters the class, sched_setattr() also wants room there. This
+assumes that the task runs there. But a sleeping task stays on the CPU
+it last ran on. After a cpuset move or a CPU offline, that CPU can be
+out of the mask, or offline.
 
-Add deadline_rebuild_test. The test makes P, a partition root of one
-CPU. In each case, a deadline task of 400ms every second runs 380ms.
-Then it dies or leaves SCHED_DEADLINE. Its 0-lag time is then about
-570ms ahead. Before that time:
-- dies_before_rebuild: the task exits in P. Then the test makes Q, a
-  second partition root of one CPU. This rebuilds the accounting of
-  every root domain.
-- switched_out_before_rebuild: the same, but the task switches to
-  SCHED_OTHER and sleeps in P.
-- moved_after_switch_out: the task switches to SCHED_OTHER outside P.
-  Then the test moves it into P and kills it there.
+These calls then fail until the task wakes up:
+ - sched_setattr() returns EPERM for a deadline or fair task moved into
+   a partition while it sleeps.
+ - sched_setaffinity() would return EBUSY for a deadline task moved
+   into a partition while it sleeps, whatever the mask. The cpuset
+   limits the mask to the partition.
+ - sched_setattr() returns EBUSY for a fair task asleep on an offline
+   CPU. Without isolcpus=domain, the default root domain of that CPU
+   has no active CPU.
 
-After the 0-lag time, P must admit one task of 600ms every second, and
-refuse a second one with EBUSY. Before this series, the timer removes
-the bandwidth from the root domain of the task's CPU, here P's. But the
-rebuild dropped it already (first two cases), or P never had it (third
-case). total_bw of P's root domain then wraps below 0: it is 400ms
-every second too low. Two tasks of 600ms every second then fit, and P
-admits both.
+Fix this by testing the root domain in which the task will run. For a
+deadline task, that is the root domain which counts its bandwidth.
+Since commit 7f51412a415d ("sched/deadline: Fix bandwidth check/update
+when migrating tasks between exclusive cpusets"), a cpuset attach moves
+the bandwidth there. It does so when the destination cpuset is one root
+domain. Later in this series, "cgroup/cpuset: Reserve the bandwidth in
+the root domain a task moves to" covers the other cases. For other
+tasks, it is the root domain of an active CPU of the task's mask.
 
-The test sets its affinity to the online CPUs that are not isolated, as
-deadline_bw_test does. The task of the third case is then admitted in
-the housekeeping root domain, with or without isolcpus=domain.
+sched_setattr() now succeeds in these cases if that root domain has
+room. sched_setaffinity() accepts a mask that holds the CPUs of the
+partition. Nothing changes for a task on an active CPU of its mask, in
+the root domain that counts it.
 
-The three cases fail on tip sched/core, in 3 guests of 3, each of 8
-CPUs. "sched/deadline: Keep departing bandwidth across a root domain
-rebuild" fixes them. With the whole series, the three cases pass, with
-and without PREEMPT_RT.
+Test cases added later in this series reproduce the sched_setattr()
+cases. They fail without this patch, and pass with it when no CPU is
+isolated. The sched_setaffinity() case was found by reading.
 
+Fixes: 332ac17ef5bf ("sched/deadline: Add bandwidth management for SCHED_DEADLINE tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- .../selftests/sched/deadline/.gitignore       |   1 +
- .../testing/selftests/sched/deadline/Makefile |   2 +-
- .../sched/deadline/deadline_rebuild_test.c    | 720 ++++++++++++++++++
- 3 files changed, 722 insertions(+), 1 deletion(-)
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
+ kernel/sched/deadline.c | 47 ++++++++++++++++++++++++++++++-----------
+ kernel/sched/sched.h    |  3 ++-
+ kernel/sched/syscalls.c | 27 +++++++++++++++++++----
+ 3 files changed, 60 insertions(+), 17 deletions(-)
 
-diff --git a/tools/testing/selftests/sched/deadline/.gitignore b/tools/testing/selftests/sched/deadline/.gitignore
-index 5a572318e1ba..42f6b2945e96 100644
---- a/tools/testing/selftests/sched/deadline/.gitignore
-+++ b/tools/testing/selftests/sched/deadline/.gitignore
-@@ -1,2 +1,3 @@
- deadline_switch_test
-+deadline_rebuild_test
- deadline_bw_test
-diff --git a/tools/testing/selftests/sched/deadline/Makefile b/tools/testing/selftests/sched/deadline/Makefile
-index c3156059bdcf..15f1e96a21e6 100644
---- a/tools/testing/selftests/sched/deadline/Makefile
-+++ b/tools/testing/selftests/sched/deadline/Makefile
-@@ -3,6 +3,6 @@
- CFLAGS += -O2 -Wall -g -I./ $(KHDR_INCLUDES)
- LDLIBS += -lpthread
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index 862597aea4aa..47a0cfedb8eb 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -3750,19 +3750,39 @@ static unsigned int dl_task_root_domain_cpu(struct task_struct *p)
+ }
  
--TEST_GEN_PROGS := deadline_switch_test deadline_bw_test
-+TEST_GEN_PROGS := deadline_switch_test deadline_rebuild_test deadline_bw_test
+ /*
+- * Return a CPU of the root domain that admits new parameters for @p, in
+- * sched_dl_overflow(). It is the CPU recorded with the bandwidth of a
+- * deadline task, if that bandwidth is counted and not 0. Else it is the
+- * CPU @p is on. The caller holds the rq lock of @p. It also holds
+- * cpuset_mutex, or dl_accounting_mutex without cpusets. So no rebuild
+- * writes the record meanwhile.
++ * Return a CPU of the root domain in which @p will run, to admit new
++ * parameters or a new mask for @p. A sleeping task can still be on a CPU
++ * out of its mask, or offline. So for a deadline task whose bandwidth is
++ * counted and not 0, return the CPU recorded with it. Else return the CPU
++ * of @p if it is active and in its mask. Else return an active CPU of
++ * that mask, or the CPU of @p if the mask has none.
++ *
++ * Read the record once: some callers do not keep all its writers out.
++ *  - sched_setattr() holds the rq lock of @p. It also holds cpuset_mutex,
++ *    or dl_accounting_mutex without cpusets. So no rebuild writes the
++ *    record meanwhile.
++ *  - sched_setaffinity() holds the rq lock of @p, and may hold neither
++ *    mutex. A rebuild can then write the record while it is read, but a
++ *    rebuild writes only valid CPUs.
++ *  - On arm64, compat_elf_check_arch() holds no lock at all. A policy
++ *    change or a release of the bandwidth can then write -1 meanwhile.
+  */
+ static unsigned int dl_task_admit_cpu(struct task_struct *p)
+ {
+-	if (task_has_dl_policy(p) && p->dl.dl_bw && p->dl.dl_bw_cpu >= 0 &&
+-	    p->dl.dl_bw_gen == dl_bw_gen)
+-		return p->dl.dl_bw_cpu;
+-	return task_cpu(p);
++	int rec = READ_ONCE(p->dl.dl_bw_cpu);
++	unsigned int cpu;
++
++	if (task_has_dl_policy(p) && READ_ONCE(p->dl.dl_bw) && rec >= 0 &&
++	    READ_ONCE(p->dl.dl_bw_gen) == READ_ONCE(dl_bw_gen))
++		return rec;
++	cpu = task_cpu(p);
++	if (!cpumask_test_cpu(cpu, &p->cpus_mask) || !cpu_active(cpu)) {
++		unsigned int other = cpumask_first_and(cpu_active_mask, &p->cpus_mask);
++
++		if (other < nr_cpu_ids)
++			cpu = other;
++	}
++	return cpu;
+ }
  
- include ../../lib.mk
-diff --git a/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-new file mode 100644
-index 000000000000..d3eeb3a940e3
---- /dev/null
-+++ b/tools/testing/selftests/sched/deadline/deadline_rebuild_test.c
-@@ -0,0 +1,720 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test the bandwidth of a SCHED_DEADLINE task that leaves the policy, or
-+ * dies, before its 0-lag time. The bandwidth stays in the task's root
-+ * domain until the inactive timer removes it. It must be removed once,
-+ * from the root domain that holds it.
+ static void set_cpus_allowed_dl(struct task_struct *p,
+@@ -4441,9 +4461,12 @@ void sched_dl_do_global(void)
+  * allocated bandwidth to reflect the new situation.
+  *
+  * This function is called while holding p's rq->lock.
 + *
-+ * P is a partition root of one CPU. In each case the task is a deadline
-+ * task of 400ms every second, which first runs 380ms. The cases are:
-+ * - dies_before_rebuild: the task is in P and exits. Before its 0-lag
-+ *   time, the test makes a second partition root, Q. This rebuilds the
-+ *   accounting of every root domain.
-+ * - switched_out_before_rebuild: the same, but the task switches to
-+ *   SCHED_OTHER and sleeps instead of exiting.
-+ * - moved_after_switch_out: the task is outside P. It switches to
-+ *   SCHED_OTHER and sleeps. Before its 0-lag time, the test moves it into
-+ *   P and kills it there.
-+ *
-+ * Once the inactive timer has fired, P must admit one task of 600ms
-+ * every second, and refuse a second one with EBUSY. A kernel with the
-+ * bug removes the bandwidth from P's root domain after the rebuild
-+ * dropped it, or when P never had it. total_bw of that root domain then
-+ * wraps around, and P admits both tasks.
-+ *
-+ * P and Q take the two highest online CPUs that are not isolated. The
-+ * test needs root, 3 such CPUs, the cgroup v2 cpuset controller and
-+ * deadline admission control. P's CPU must have room for a task of 600ms
-+ * every second.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <limits.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/prctl.h>
-+#include <sys/stat.h>
-+#include <sys/syscall.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
++ * @admit_cpu is the CPU whose root domain the span check of
++ * __sched_setscheduler() tested, or nr_cpu_ids if it tested none.
+  */
+ int sched_dl_overflow(struct task_struct *p, int policy,
+-		      const struct sched_attr *attr)
++		      const struct sched_attr *attr, unsigned int admit_cpu)
+ {
+ 	u64 period = attr->sched_period ?: attr->sched_deadline;
+ 	u64 runtime = attr->sched_runtime;
+@@ -4475,7 +4498,7 @@ int sched_dl_overflow(struct task_struct *p, int policy,
+ 	 */
+ 	counted = task_has_dl_policy(p) && p->dl.dl_bw_cpu >= 0 &&
+ 		  p->dl.dl_bw_gen == dl_bw_gen;
+-	cpu = dl_task_admit_cpu(p);
++	cpu = admit_cpu < nr_cpu_ids ? admit_cpu : dl_task_admit_cpu(p);
+ 	dl_b = dl_bw_of(cpu);
+ 
+ 	/*
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index fba3a6127866..08580fff7449 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -354,7 +354,8 @@ struct dl_bw {
+ extern void init_dl_bw(struct dl_bw *dl_b);
+ extern int  sched_dl_global_validate(void);
+ extern void sched_dl_do_global(void);
+-extern int  sched_dl_overflow(struct task_struct *p, int policy, const struct sched_attr *attr);
++extern int  sched_dl_overflow(struct task_struct *p, int policy, const struct sched_attr *attr,
++			      unsigned int admit_cpu);
+ extern void __setparam_dl(struct task_struct *p, const struct sched_attr *attr);
+ #ifdef CONFIG_RT_MUTEXES
+ /*
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 1ffa7b9b2976..019b931f1325 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -556,6 +556,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 	int queue_flags = DEQUEUE_SAVE | DEQUEUE_MOVE | DEQUEUE_NOCLOCK;
+ 	struct rq *rq;
+ 	bool dl_locked = false;
++	unsigned int dl_cpu;
+ 
+ 	/* The pi code expects interrupts enabled */
+ 	BUG_ON(pi && in_interrupt());
+@@ -670,6 +671,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 		goto unlock;
+ 	}
+ change:
++	dl_cpu = nr_cpu_ids;
+ 
+ 	if (user) {
+ #ifdef CONFIG_RT_GROUP_SCHED
+@@ -687,7 +689,18 @@ int __sched_setscheduler(struct task_struct *p,
+ #endif /* CONFIG_RT_GROUP_SCHED */
+ 		if (dl_bandwidth_enabled() && dl_policy(policy) &&
+ 				!(attr->sched_flags & SCHED_FLAG_SUGOV)) {
+-			struct root_domain *rd = rcu_dereference_root_domain(rq->rd);
++			struct root_domain *rd;
 +
-+#include "../../kselftest.h"
++			/*
++			 * Test the root domain in which @p will run. A
++			 * sleeping task can still be on a CPU of another
++			 * root domain. Pass the CPU to sched_dl_overflow(),
++			 * so that it admits @p in the same root domain. CPU
++			 * hotplug changes cpu_active() without the rq lock. A
++			 * second call could pick another CPU.
++			 */
++			dl_cpu = dl_task_admit_cpu(p);
++			rd = rcu_dereference_root_domain(cpu_rq(dl_cpu)->rd);
+ 
+ 			/*
+ 			 * Don't allow tasks with an affinity mask smaller than
+@@ -696,7 +709,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 			 * fail if there's no bandwidth available.
+ 			 */
+ 			if (!dl_rd_active_subset(rd, &p->cpus_mask) ||
+-			    rq->rd->dl_bw.bw == 0) {
++			    rd->dl_bw.bw == 0) {
+ 				retval = -EPERM;
+ 				goto unlock;
+ 			}
+@@ -790,7 +803,7 @@ int __sched_setscheduler(struct task_struct *p,
+ 	 */
+ 	if (!(attr->sched_flags & SCHED_FLAG_KEEP_PARAMS) &&
+ 	    (dl_policy(policy) || task_has_dl_policy(p)) &&
+-	    sched_dl_overflow(p, policy, attr)) {
++	    sched_dl_overflow(p, policy, attr, dl_cpu)) {
+ 		retval = -EBUSY;
+ 		goto unlock;
+ 	}
+@@ -1233,6 +1246,8 @@ SYSCALL_DEFINE4(sched_getattr, pid_t, pid, struct sched_attr __user *, uattr,
+ 
+ int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
+ {
++	unsigned int cpu;
 +
-+#ifndef SCHED_DEADLINE
-+#define SCHED_DEADLINE	6
-+#endif
-+
-+#define NSEC_PER_MSEC	1000000ULL
-+#define NSEC_PER_SEC	1000000000ULL
-+
-+struct dl_attr {
-+	uint32_t size;
-+	uint32_t sched_policy;
-+	uint64_t sched_flags;
-+	int32_t sched_nice;
-+	uint32_t sched_priority;
-+	uint64_t sched_runtime;
-+	uint64_t sched_deadline;
-+	uint64_t sched_period;
-+};
-+
-+static char root[PATH_MAX], cg_p[PATH_MAX], cg_q[PATH_MAX];
-+static int cpu_p, cpu_q;
-+static pid_t test_pid;
-+
-+static int set_deadline(pid_t pid, uint64_t runtime)
-+{
-+	struct dl_attr attr = {
-+		.size = sizeof(attr),
-+		.sched_policy = SCHED_DEADLINE,
-+		.sched_runtime = runtime,
-+		.sched_deadline = NSEC_PER_SEC,
-+		.sched_period = NSEC_PER_SEC,
-+	};
-+
-+	return syscall(__NR_sched_setattr, pid, &attr, 0) ? -errno : 0;
-+}
-+
-+static int set_other(pid_t pid)
-+{
-+	struct sched_param sp = { .sched_priority = 0 };
-+
-+	return sched_setscheduler(pid, SCHED_OTHER, &sp) ? -errno : 0;
-+}
-+
-+/*
-+ * Return the CLOCK_MONOTONIC time in ns. clock_gettime() cannot fail: the
-+ * clock is always supported, and the pointer is valid.
-+ */
-+static uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+static void sleep_ns(uint64_t ns)
-+{
-+	struct timespec ts = { .tv_sec = ns / NSEC_PER_SEC, .tv_nsec = ns % NSEC_PER_SEC };
-+
-+	while (nanosleep(&ts, &ts) && errno == EINTR)
-+		;
-+}
-+
-+static void reap(pid_t pid)
-+{
-+	int status;
-+
-+	if (pid <= 0)
-+		return;
-+	/*
-+	 * Switch the task to SCHED_OTHER before the kill. A deadline task
-+	 * that has slept since it entered the class has no period yet. So
-+	 * it gives back its bandwidth at once. If it is killed first, it
-+	 * wakes up and starts a period. It then keeps its bandwidth until
-+	 * its 0-lag time. Ignore the result: the task may be dead already.
-+	 */
-+	set_other(pid);
-+	if (kill(pid, SIGKILL) && errno != ESRCH)
-+		ksft_print_msg("kill %d: %s\n", pid, strerror(errno));
-+	while (waitpid(pid, &status, 0) != pid) {
-+		if (errno == EINTR)
-+			continue;
-+		ksft_print_msg("waitpid %d: %s\n", pid, strerror(errno));
-+		break;
-+	}
-+}
-+
-+static int write_file(const char *dir, const char *name, const char *val)
-+{
-+	char path[PATH_MAX];
-+	int fd, err = 0;
-+	ssize_t n;
-+
-+	if (snprintf(path, sizeof(path), "%s/%s", dir, name) >= (int)sizeof(path))
-+		return -ENAMETOOLONG;
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+	n = write(fd, val, strlen(val));
-+	if (n < 0)
-+		err = -errno;
-+	else if (n != (ssize_t)strlen(val))
-+		err = -EIO;
-+	if (close(fd) && !err)
-+		err = -errno;
-+	return err;
-+}
-+
-+static int read_file(const char *path, char *buf, size_t len)
-+{
-+	int fd = open(path, O_RDONLY);
-+	ssize_t n;
-+
-+	if (fd < 0)
-+		return -1;
-+	do {
-+		n = read(fd, buf, len - 1);
-+	} while (n < 0 && errno == EINTR);
-+	close(fd);
-+	if (n < 0)
-+		return -1;
-+	buf[n] = 0;
-+	return 0;
-+}
-+
-+static int enter(const char *cg, pid_t pid)
-+{
-+	char buf[16];
-+
-+	snprintf(buf, sizeof(buf), "%d", pid);
-+	return write_file(cg, "cgroup.procs", buf);
-+}
-+
-+/* Make @cg a partition root of CPU @cpu alone. Return 0, or -1 on error. */
-+static int make_partition(const char *cg, int cpu)
-+{
-+	char path[PATH_MAX + 32], buf[32];
-+
-+	if (mkdir(cg, 0755) && errno != EEXIST)
-+		return -1;
-+	snprintf(buf, sizeof(buf), "%d", cpu);
-+	if (write_file(cg, "cpuset.cpus", buf) || write_file(cg, "cpuset.cpus.partition", "root"))
-+		return -1;
-+	snprintf(path, sizeof(path), "%s/cpuset.cpus.partition", cg);
-+	if (read_file(path, buf, sizeof(buf)) || strcmp(buf, "root\n"))
-+		return -1;
-+	return 0;
-+}
-+
-+static void remove_partition(const char *cg)
-+{
-+	int err = write_file(cg, "cpuset.cpus.partition", "member");
-+	uint64_t end;
-+
-+	if (err && err != -ENOENT)
-+		ksft_print_msg("%s back to a member: %s\n", cg, strerror(-err));
-+	/* A cgroup whose last task just died takes a moment to empty. */
-+	end = now_ns() + NSEC_PER_SEC;
-+	while (rmdir(cg)) {
-+		if (errno == ENOENT)
-+			return;
-+		if (errno != EBUSY || now_ns() > end) {
-+			ksft_print_msg("rmdir %s: %s\n", cg, strerror(errno));
-+			return;
-+		}
-+		sleep_ns(10 * NSEC_PER_MSEC);
-+	}
-+}
-+
-+/*
-+ * Return the CPU time of the calling thread in ns. clock_gettime() cannot
-+ * fail: the clock is always supported, and the pointer is valid.
-+ */
-+static uint64_t cpu_time_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
-+	return ts.tv_sec * NSEC_PER_SEC + ts.tv_nsec;
-+}
-+
-+enum depart { DIES, SWITCHED_OUT };
-+
-+/*
-+ * The exit status of the child of departing() when SCHED_DEADLINE
-+ * is refused.
-+ */
-+#define REFUSED	5
-+
-+/* Kill the calling child if the test exits, so that no deadline task stays. */
-+static void die_with_parent(void)
-+{
-+	if (prctl(PR_SET_PDEATHSIG, SIGKILL) || getppid() != test_pid)
-+		_exit(1);
-+}
-+
-+/*
-+ * Fork a child that dies or leaves SCHED_DEADLINE about 570ms before its
-+ * 0-lag time. The child enters @cg, if given, then SCHED_DEADLINE at
-+ * 400ms every second. It runs 380ms of its runtime. Then it dies if @how
-+ * is DIES. Otherwise it switches to SCHED_OTHER, writes a byte to @fd and
-+ * sleeps. If the root domain of the child refuses SCHED_DEADLINE (EBUSY
-+ * or EPERM), the child exits with REFUSED.
-+ *
-+ * Only the read end of @fd stays open in the caller. Return the pid of
-+ * the child, or -1.
-+ */
-+static pid_t departing(const char *cg, enum depart how, int fd[2])
-+{
-+	pid_t pid = fork();
-+
-+	if (pid < 0)
-+		ksft_print_msg("fork: %s\n", strerror(errno));
-+	if (!pid) {
-+		uint64_t t0;
-+		int err;
-+
-+		die_with_parent();
-+		close(fd[0]);
-+		if (cg && enter(cg, getpid()))
-+			_exit(2);
-+		err = set_deadline(0, 400 * NSEC_PER_MSEC);
-+		if (err == -EBUSY || err == -EPERM)
-+			_exit(REFUSED);
-+		if (err)
-+			_exit(3);
-+		t0 = cpu_time_ns();
-+		while (cpu_time_ns() - t0 < 380 * NSEC_PER_MSEC)
-+			;
-+		if (how == DIES)
-+			_exit(0);
-+		if (set_other(0) || write(fd[1], "x", 1) != 1)
-+			_exit(4);
-+		for (;;)
-+			pause();
-+	}
-+	close(fd[1]);
-+	fd[1] = -1;
-+	return pid;
-+}
-+
-+/*
-+ * Wait until the child is out of SCHED_DEADLINE: dead or switched out.
-+ * Return 0 on success. If the child failed, return its exit status, or
-+ * -1. Set *@pid to -1 once the child is reaped.
-+ */
-+static int departed(pid_t *pid, enum depart how, int fd)
-+{
-+	int status;
-+	char c;
-+
-+	if (*pid < 0)
-+		return -1;
-+	/*
-+	 * A child that switches out sends a byte. Without the byte, the
-+	 * child died or failed, and its exit status tells which.
-+	 */
-+	if (how == SWITCHED_OUT) {
-+		ssize_t n;
-+
-+		do {
-+			n = read(fd, &c, 1);
-+		} while (n < 0 && errno == EINTR);
-+		if (n == 1)
-+			return 0;
-+	}
-+	if (waitpid(*pid, &status, 0) != *pid)
-+		return -1;
-+	*pid = -1;
-+	return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
-+}
-+
-+/*
-+ * Return whether @pid sleeps off its runqueue. A task shows S in
-+ * /proc/<pid>/stat from the time it sets its state, before schedule()
-+ * takes it off its runqueue. The kernel gives a wait channel only for a
-+ * task off its runqueue, so read /proc/<pid>/wchan too. Without that
-+ * file, trust the state.
-+ */
-+static int asleep(pid_t pid)
-+{
-+	char path[64], buf[1024], *p;
-+
-+	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-+	if (read_file(path, buf, sizeof(buf)))
-+		return 0;
-+	p = strrchr(buf, ')');
-+	if (!p || p[1] != ' ' || p[2] != 'S')
-+		return 0;
-+	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-+	if (read_file(path, buf, sizeof(buf)))
-+		return 1;
-+	return strcmp(buf, "0") != 0;
-+}
-+
-+/*
-+ * Fork a child that enters @cg and sleeps there. The child moves itself,
-+ * so that it last ran on a CPU of @cg. Wait until it is there, and until
-+ * it sleeps off its runqueue. A queued task which the caller makes a
-+ * deadline task would start a period, and keep its bandwidth until its
-+ * 0-lag time after reap(). Return its pid, or -1.
-+ */
-+static pid_t sleeper(const char *cg)
-+{
-+	int fd[2];
-+	pid_t pid;
-+	char c;
-+
-+	if (pipe(fd))
-+		return -1;
-+	pid = fork();
-+	if (pid < 0)
-+		ksft_print_msg("fork: %s\n", strerror(errno));
-+	if (!pid) {
-+		die_with_parent();
-+		close(fd[0]);
-+		if (enter(cg, getpid()) || write(fd[1], "x", 1) != 1)
-+			_exit(1);
-+		for (;;)
-+			pause();
-+	}
-+	close(fd[1]);
-+	if (pid > 0 && read(fd[0], &c, 1) != 1) {
-+		reap(pid);
-+		pid = -1;
-+	}
-+	close(fd[0]);
-+	if (pid > 0) {
-+		uint64_t end = now_ns() + NSEC_PER_SEC;
-+		int ok;
-+
-+		while (!(ok = asleep(pid)) && now_ns() < end)
-+			sleep_ns(NSEC_PER_MSEC / 10);
-+		if (!ok) {
-+			ksft_print_msg("the sleeper does not sleep\n");
-+			reap(pid);
-+			pid = -1;
-+		}
-+	}
-+	return pid;
-+}
-+
-+/*
-+ * Check that P admits one task of 600ms every second, but not two. The
-+ * caller must wait until every inactive timer has fired.
-+ */
-+static int check_p(void)
-+{
-+	pid_t a = sleeper(cg_p), b = sleeper(cg_p);
-+	int ret = KSFT_FAIL, e1, e2;
-+
-+	if (a < 0 || b < 0) {
-+		ksft_print_msg("no task could enter P\n");
-+		goto out;
-+	}
-+	e1 = set_deadline(a, 600 * NSEC_PER_MSEC);
-+	e2 = set_deadline(b, 600 * NSEC_PER_MSEC);
-+	if (e1)
-+		ksft_print_msg("a first task refused in P: %s\n", strerror(-e1));
-+	else if (!e2)
-+		ksft_print_msg("1.2 CPUs of deadline tasks admitted in a partition of one CPU\n");
-+	else if (e2 != -EBUSY)
-+		ksft_print_msg("the second task refused with %s, not EBUSY\n", strerror(-e2));
-+	else
-+		ret = KSFT_PASS;
-+out:
-+	reap(a);
-+	reap(b);
-+	return ret;
-+}
-+
-+/*
-+ * Check that P has room for one task of 600ms every second, which the
-+ * cases need. A CPU of low capacity, or a low sched_rt_runtime_us, leaves
-+ * less room. Make P, try to admit the task in it, then remove P. Return 0
-+ * if P refuses the task: with EBUSY, or with EPERM when
-+ * sched_rt_runtime_us is 0. Return 1 otherwise.
-+ */
-+static int p_has_room(void)
-+{
-+	pid_t pid;
-+	int err = 0;
-+
-+	/* If P cannot be made, let each case report it. */
-+	if (!make_partition(cg_p, cpu_p)) {
-+		pid = sleeper(cg_p);
-+		if (pid > 0)
-+			err = set_deadline(pid, 600 * NSEC_PER_MSEC);
-+		reap(pid);
-+	}
-+	remove_partition(cg_p);
-+	if (err == -EBUSY || err == -EPERM) {
-+		ksft_print_msg("a task of 600ms every second refused in P: %s\n",
-+			       strerror(-err));
-+		return 0;
-+	}
-+	return 1;
-+}
-+
-+/*
-+ * Have a task of P die or switch out, as @how says. Make Q before its
-+ * 0-lag time, then check P.
-+ */
-+static int test_rebuild(enum depart how)
-+{
-+	int ret = KSFT_FAIL, fd[2], err, ran = 0;
-+	pid_t pid = -1;
-+
-+	if (pipe(fd))
-+		return KSFT_FAIL;
-+	if (make_partition(cg_p, cpu_p)) {
-+		ksft_print_msg("no partition root on CPU %d\n", cpu_p);
-+		ret = KSFT_SKIP;
-+		goto out;
-+	}
-+	pid = departing(cg_p, how, fd);
-+	err = departed(&pid, how, fd[0]);
-+	if (err) {
-+		ksft_print_msg("the deadline task failed (%d)\n", err);
-+		goto out;
-+	}
-+	ran = 1;
-+	if (make_partition(cg_q, cpu_q)) {
-+		ksft_print_msg("no partition root on CPU %d\n", cpu_q);
-+		ret = KSFT_SKIP;
-+		goto out;
-+	}
-+	/*
-+	 * Wait past the 0-lag time. In the SWITCHED_OUT case the task is still
-+	 * alive then: it sleeps in P as a SCHED_OTHER task.
-+	 */
-+	sleep_ns(1500 * NSEC_PER_MSEC);
-+	ran = 0;
-+	ret = check_p();
-+out:
-+	reap(pid);
-+	/* Let the next case start after the 0-lag time of the task. */
-+	if (ran)
-+		sleep_ns(1500 * NSEC_PER_MSEC);
-+	remove_partition(cg_q);
-+	remove_partition(cg_p);
-+	close(fd[0]);
-+	if (fd[1] >= 0)
-+		close(fd[1]);
-+	return ret;
-+}
-+
-+/*
-+ * Have a task outside P switch to SCHED_OTHER and sleep. Before its 0-lag
-+ * time, move it into P and kill it. Then check P.
-+ */
-+static int test_move(void)
-+{
-+	int ret = KSFT_FAIL, fd[2], err, ran = 0;
-+	pid_t pid = -1;
-+
-+	if (pipe(fd))
-+		return KSFT_FAIL;
-+	if (make_partition(cg_p, cpu_p)) {
-+		ksft_print_msg("no partition root on CPU %d\n", cpu_p);
-+		ret = KSFT_SKIP;
-+		goto out;
-+	}
-+	pid = departing(NULL, SWITCHED_OUT, fd);
-+	err = departed(&pid, SWITCHED_OUT, fd[0]);
-+	/* p_has_room() checks P only. The other CPUs may lack room. */
-+	if (err == REFUSED) {
-+		ksft_print_msg("the housekeeping root domain refuses a task of 400ms every second\n");
-+		ret = KSFT_SKIP;
-+		goto out;
-+	}
-+	if (err) {
-+		ksft_print_msg("the deadline task failed (%d)\n", err);
-+		goto out;
-+	}
-+	ran = 1;
-+	if (enter(cg_p, pid)) {
-+		ksft_print_msg("the task cannot move into P\n");
-+		goto out;
-+	}
-+	/* The task wakes up and dies on P's CPU, before its 0-lag time. */
-+	reap(pid);
-+	pid = -1;
-+	sleep_ns(1500 * NSEC_PER_MSEC);
-+	ran = 0;
-+	ret = check_p();
-+out:
-+	reap(pid);
-+	/* Let the next case start after the 0-lag time of the task. */
-+	if (ran)
-+		sleep_ns(1500 * NSEC_PER_MSEC);
-+	remove_partition(cg_p);
-+	close(fd[0]);
-+	if (fd[1] >= 0)
-+		close(fd[1]);
-+	return ret;
-+}
-+
-+/*
-+ * Mark in @set the CPUs of @list. The list has the sysfs form "0-2,5".
-+ * @set has room for @n CPUs.
-+ */
-+static void parse_cpulist(const char *list, char *set, int n)
-+{
-+	const char *s = list;
-+	char *end;
-+	long a, b;
-+
-+	while (*s && *s != '\n') {
-+		a = strtol(s, &end, 10);
-+		if (end == s)
-+			return;
-+		b = a;
-+		s = end;
-+		if (*s == '-') {
-+			b = strtol(s + 1, &end, 10);
-+			s = end;
-+		}
-+		for (; a <= b && a < n; a++)
-+			if (a >= 0)
-+				set[a] = 1;
-+		if (*s == ',')
-+			s++;
-+	}
-+}
-+
-+/*
-+ * The online CPUs that are not isolated. The set is sized for the highest
-+ * online CPU: a cpu_set_t holds only CPU_SETSIZE (1024) CPUs.
-+ */
-+static cpu_set_t *hk_set;
-+static size_t hk_size;
-+
-+/* @list has the sysfs form "0-2,5". Return its highest CPU, or -1. */
-+static int last_cpu(const char *list)
-+{
-+	const char *s = list + strlen(list);
-+
-+	while (s > list && (s[-1] < '0' || s[-1] > '9'))
-+		s--;
-+	if (s == list)
-+		return -1;
-+	while (s > list && s[-1] >= '0' && s[-1] <= '9')
-+		s--;
-+	return atoi(s);
-+}
-+
-+/*
-+ * Pick the two highest online CPUs that are not isolated, for P and Q.
-+ * Put every online CPU that is not isolated in hk_set. Return the
-+ * number of such CPUs.
-+ */
-+static int pick_cpus(void)
-+{
-+	char buf[4096], *online, *isol;
-+	int cpu, nr, n = 0;
-+
-+	if (read_file("/sys/devices/system/cpu/online", buf, sizeof(buf)))
-+		return 0;
-+	nr = last_cpu(buf) + 1;
-+	if (nr <= 0)
-+		return 0;
-+	online = calloc(nr, 1);
-+	isol = calloc(nr, 1);
-+	hk_set = CPU_ALLOC(nr);
-+	if (!online || !isol || !hk_set)
-+		return 0;
-+	hk_size = CPU_ALLOC_SIZE(nr);
-+	parse_cpulist(buf, online, nr);
-+	if (!read_file("/sys/devices/system/cpu/isolated", buf, sizeof(buf)))
-+		parse_cpulist(buf, isol, nr);
-+	cpu_p = cpu_q = -1;
-+	CPU_ZERO_S(hk_size, hk_set);
-+	for (cpu = nr - 1; cpu >= 0; cpu--) {
-+		if (!online[cpu] || isol[cpu])
-+			continue;
-+		CPU_SET_S(cpu, hk_size, hk_set);
-+		if (cpu_p < 0)
-+			cpu_p = cpu;
-+		else if (cpu_q < 0)
-+			cpu_q = cpu;
-+		n++;
-+	}
-+	free(online);
-+	free(isol);
-+	return n;
-+}
-+
-+static int find_cgroup2(void)
-+{
-+	char line[PATH_MAX + 64], dev[64], dir[PATH_MAX], type[64];
-+	FILE *f = fopen("/proc/self/mounts", "r");
-+	int found = 0;
-+
-+	while (f && !found && fgets(line, sizeof(line), f)) {
-+		if (sscanf(line, "%63s %4095s %63s", dev, dir, type) == 3 &&
-+		    !strcmp(type, "cgroup2")) {
-+			snprintf(root, sizeof(root), "%s", dir);
-+			found = 1;
-+		}
-+	}
-+	if (f)
-+		fclose(f);
-+	return found ? 0 : -1;
-+}
-+
-+static void report(const char *name, int ret)
-+{
-+	if (ret == KSFT_PASS)
-+		ksft_test_result_pass("%s\n", name);
-+	else if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("%s\n", name);
-+	else
-+		ksft_test_result_fail("%s\n", name);
-+}
-+
-+int main(void)
-+{
-+	char buf[256], path[PATH_MAX + 32];
-+	int added;
-+
-+	ksft_print_header();
-+	test_pid = getpid();
-+	if (geteuid())
-+		ksft_exit_skip("needs root\n");
-+	if (pick_cpus() < 3)
-+		ksft_exit_skip("needs 3 online CPUs that are not isolated\n");
-+	/*
-+	 * Keep the tasks of the test in the housekeeping root domain, with
-+	 * or without isolcpus=domain. A change of partitions lets a task of
-+	 * the root cgroup run on any CPU outside the partitions, an isolated
-+	 * one too. But the kernel keeps the task within an affinity set by
-+	 * sched_setaffinity(), so set one.
-+	 */
-+	if (sched_setaffinity(0, hk_size, hk_set))
-+		ksft_exit_skip("cannot run on the CPUs that are not isolated\n");
-+	if (read_file("/proc/sys/kernel/sched_rt_runtime_us", buf, sizeof(buf)) || atol(buf) < 0)
-+		ksft_exit_skip("no deadline admission control\n");
-+	if (find_cgroup2())
-+		ksft_exit_skip("cgroup v2 is not mounted\n");
-+	if (snprintf(cg_p, sizeof(cg_p), "%s/deadline_rebuild_p", root) >= (int)sizeof(cg_p) ||
-+	    snprintf(cg_q, sizeof(cg_q), "%s/deadline_rebuild_q", root) >= (int)sizeof(cg_q))
-+		ksft_exit_skip("cgroup v2 mount path too long\n");
-+	/*
-+	 * Enable the cpuset controller for the root's children, if it is
-+	 * off. It is turned off again at the end.
-+	 */
-+	snprintf(path, sizeof(path), "%s/cgroup.subtree_control", root);
-+	if (read_file(path, buf, sizeof(buf)))
-+		ksft_exit_skip("no cgroup.subtree_control\n");
-+	added = !strstr(buf, "cpuset");
-+	if (added && write_file(root, "cgroup.subtree_control", "+cpuset"))
-+		ksft_exit_skip("no cpuset controller\n");
-+	/*
-+	 * An interrupted run can leave P and Q behind. Making them again
-+	 * would then change nothing, and the rebuild would not happen.
-+	 */
-+	remove_partition(cg_q);
-+	remove_partition(cg_p);
-+	if (!p_has_room()) {
-+		if (added)
-+			write_file(root, "cgroup.subtree_control", "-cpuset");
-+		ksft_exit_skip("no room in P for the cases\n");
-+	}
-+
-+	ksft_set_plan(3);
-+	report("dies_before_rebuild", test_rebuild(DIES));
-+	report("switched_out_before_rebuild", test_rebuild(SWITCHED_OUT));
-+	report("moved_after_switch_out", test_move());
-+	if (added && write_file(root, "cgroup.subtree_control", "-cpuset"))
-+		ksft_print_msg("the cpuset controller stays enabled\n");
-+	ksft_finished();
-+}
+ 	/*
+ 	 * If the task isn't a deadline task or admission control is
+ 	 * disabled then we don't care about affinity changes.
+@@ -1252,9 +1267,13 @@ int dl_task_check_affinity(struct task_struct *p, const struct cpumask *mask)
+ 	 * if admission test is enabled, we only admit -deadline
+ 	 * tasks allowed to run on all the active and offline
+ 	 * isolated CPUs in the task's root_domain.
++	 *
++	 * That is the root domain in which @p will run. dl_task_admit_cpu()
++	 * gives a CPU of it, as for sched_setattr().
+ 	 */
++	cpu = dl_task_admit_cpu(p);
+ 	guard(rcu)();
+-	if (!dl_rd_active_subset(rcu_dereference_root_domain(task_rq(p)->rd), mask))
++	if (!dl_rd_active_subset(rcu_dereference_root_domain(cpu_rq(cpu)->rd), mask))
+ 		return -EBUSY;
+ 
+ 	return 0;
 -- 
 2.47.3
 
