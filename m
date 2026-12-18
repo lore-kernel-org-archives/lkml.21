@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620808;
-	b=02FThjzexYMgpSwMv6VvHndfDeyAv4zSBrYrNpBRBmIcTsdLkDCgBBWp/X7oT8mFIcdv
-	 GmpULY7CkvoVObs9Uj95b0Ssffd1q+Q9VyTKmOYIAhaaZYD5pY1n0WIzQp32faDhsloIX
-	 q6ignMk9SW1M1CgbvXKsGEINYu5TIYsURygKWKrgfmORoenYZaFfCg4EkFx/e/Jfkklp8
-	 uQDaRtWOsl0MUudCvmJuh/rnAlFA9dt1ok8wUFdtF8cDR2h3o3FOrek+3YdWtvexcUeDM
-	 gsIZqWAKlVhud5ZWXCO2M5aWs4zglo1j7VJmgIeXUrBIDuAWnxRLg+nPf0XTb2Tsu8w==
+	t=1797620810;
+	b=PWcF3KbFgx/y+D52w0iNsU9gfvja+tA89ycT1OtwBaGpoKV8Il6MUYoSueL1yDUSApJS
+	 JZKVAVcMIg5GCN44NHoroXWDOBsy9eYTNzcESlpxj0yvmoXXYe5cCCe8CcFiCJDKk+j82
+	 4GEWSQAz8twfip7S/V2rTbTWoh3BAWjTD4oHvzRP3fcNgLbcq+kgH5ZQ08RppSRC/M0Vw
+	 oXSwYPCuEl0+DYVgZrQkOCyqXmlGexlSr/0bJRFX+xGq2xvjGVJc5++X9gbb+4zkRsZyc
+	 uucEhEzsYv0iC6pIaVPoteLIgaX5MQmKJIvoyM/vSnTE4yM9o6c+AJKIa9xlMpkSZSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620808;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xd439gTwzb+ynX55merT5lTW1E6mTrTHTulJVaF8nL8=;
-	b=In80dOWIC+MZakKFwfsEr+rVBHuFDz3mapiPtAQabGLyvDfanRuONkfcELRlZLXTEvDI
-	 VZpS8lrBwFWYLaE0yx0BxN7gZQC+fb0DbU1iqEm0sUOSYaszhnA2BcekcARROpk4sg9TN
-	 gR2wQMAIdgCXnBa2D/LHqRUgwDcHZFjaHDj1SiY/hoBAgwrk0h5Sg/BUEKnHT22xRHiob
-	 WGVQ+aNd831Q1UQ1nFcg29UvK6ZN5PSJuTxIuWfZrO6fp221tDkloFIMGJ93GSpENcmBY
-	 8XR8VjtyE4L5I3PkgOV/nDLgrGj297MxPTtm5wSzfAMq2yx6ehT7TZNMuKY1sbrWquw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620810;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=TkryQBMP1v8lkCKfx6XocyjXeH58bNiaRmLgeFEqltg=;
+	b=PhLhgeyvoR52+suifWEH42F2QzEA+Q0Cy5fLubgU48mj5uqJoKg/EsDDsAsFToCtXnO0
+	 E+Cl/MxPHy+7ySuVsPnKWZGtLTtQMho8cy0ya1CV42OVchIXaOCMYntEc/ErSIBpnTq7N
+	 qUHaJDWA1P5+zk6H+FS2tRJCYaScC3qDTD1uAtyPgzL8cXL1njFkuYdA8Z9cXIGLHJEvA
+	 OhCgg79C5E0Kl0zyXp48retMK+PcnblENsiFJphYHrhVUV7p/Q02t+f3enbomAxZ513nO
+	 OVVLdhMEe6OPR+tHSwqsElmdoM8SpR3x6sr4AhYo92SunqUUJRpnSya7evrTL/ZjsUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVOO1o+t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="iHT/zRv7";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52341606A32D;
-	Fri, 18 Dec 2026 19:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACC6606A681;
+	Fri, 18 Dec 2026 19:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ACC6606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVOO1o+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEDA1F000DA;
-	Fri, 18 Dec 2026 19:06:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620807;
-	bh=Xd439gTwzb+ynX55merT5lTW1E6mTrTHTulJVaF8nL8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=fVOO1o+tJVN+OKtHcNbHT2XEZGuRNQDdo23a9FlgzYFHZDOBbHsDGIeBhRWD4OZX3
-	 FjrhuSzhoW7joLIpVjLVhozJVlXLMV5nsf7EC4bgGuAL4IWUglqN8m+IgL9BX5MWTT
-	 n5Tu5mxdVLqsCQ0++IF7HvSaSWzLu15TjqgyzJHmlpBna9Nq4lRyQ563Vzl4XXGckE
-	 OUd5Y/h3k6yuMUnAyjSuc5TqpG1r5fAC8sBaMaUnwFjUbB7/q3xfx66t0OSEkfcF9c
-	 YDq0gvtX3qXNhrT0g3cpxjhl88lQ3fa3A4eZC+DjqyclymI1rRwcoKb946b+iGbJXJ
-	 Xse51hXcRWutA==
-Date: Fri, 18 Dec 2026 13:06:46 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: qcom: Mask PARF_INT_ALL_3 events on Nord
-Message-ID: <20261218190646.GA3027310@bhelgaas>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=iHT/zRv7
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A480B40E0149;
+	Fri, 18 Dec 2026 19:06:46 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id SrWIQOzIV8D9; Fri, 18 Dec 2026 19:06:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797620802; bh=TkryQBMP1v8lkCKfx6XocyjXeH58bNiaRmLgeFEqltg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=iHT/zRv73z+X+8j0fSV6lzDA56H5A8pqB0LhwzrrAQjNskP8LRhBE5POrIDX+YS+N
+	 b0t7Sqi07u7trAAu4IcM7dSKz9Mkk4Pwok29bZ36HpfdReLirpgLdZjE8dD/UWPSOd
+	 55DAcEsmPIqN6PLQl9mInIOvCWsJv5boyukROtFSRJ+tPTqkGXrXhb9ESJuDNRHi8l
+	 L0gWXxeKVEWHNgiVs7blpwke/tUFMQ3M8EJpZb6k0NsHagcfQk/CzioDw8az/CEuLD
+	 fjVV4BwNL8+/Ao+ELtcmQKOUEAbQ/NFfes08FhswgPhBnrNraV8mTVxoPZ4bejgHs6
+	 PCSSpAHgUNQ9NpvQEMelUBIlaoNwtzrZ8S8vLlqYILy7Z87J2wC/8MQkVemwdEqi2K
+	 qIHEbSwKnt3c53bRkKlE6pstiuhHUiii185kPzrPlHFFsV4MuHmRG/Mm9IaodApj0N
+	 B/zPvlUtko84am/FfWnGG5wZLIfHURn2m9NAl4qqqr4w5gNzowBqr45RD3pJDOI1XE
+	 4b8ZJqO0FKhcYMod1xhY+eF0eBdI53/JUd7+NAttOrPRlZ9WFB706VeK1+Zised84i
+	 J7W663jeKhldo7A17fAEVhlhNGTP96PTRICfmA3150/cTtwNNvz4T6cTJ1cqNba2bP
+	 3ZMOfWZ6LYhuO5kUP0bgXtwE=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 1B63440E00C2;
+	Fri, 18 Dec 2026 19:06:18 +0000 (UTC)
+Date: Fri, 18 Dec 2026 11:06:16 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: jim.cromie@gmail.com
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <shuah@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v4 0/7] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+Message-ID: <20261218190616.GHayWEKMxYhem9ecDE@fat_crate.local>
+References: <20261218-tracepoint-batch-v4-0-332f72c47853@gmail.com>
+ <20261218183506.GFayV82mJx8YAZyVKJ@fat_crate.local>
+ <CAJfuBxwpXGTEF-TzRhyEmu-4dxfbzsqhZ7_O2S1nj3J2Kx+Xsw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,105 +93,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210082249.828845-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <CAJfuBxwpXGTEF-TzRhyEmu-4dxfbzsqhZ7_O2S1nj3J2Kx+Xsw@mail.gmail.com>
 
-On Thu, Dec 10, 2026 at 04:22:49PM +0800, Shawn Guo wrote:
-> On Nord, the PARF_INT_ALL_3 interrupt group is unmasked out of reset
-> (PARF_INT_ALL_3_MASK reads 0x43fff), and its events are routed to the
-> same 'global' IRQ as PARF_INT_ALL. The driver neither handles nor clears
-> any of them, and the global IRQ handler only looks at
-> PARF_INT_ALL_STATUS.
-> 
-> Some endpoints send a Device Readiness Status (DRS) message after link
-> up, e.g. the SK hynix HFS001TFM9X186N NVMe drive (1c5c:1069). This
-> latches DRS_MSG_RECEIVED (bit 12) in PARF_INT_ALL_3_STATUS and keeps
-> the level triggered global IRQ asserted. The threaded handler then runs
-> in a tight loop with PARF_INT_ALL_STATUS reading 0, starving other work
-> and stalling the boot (RCU/SRCU stall warnings).
-> 
-> Mask all PARF_INT_ALL_3 events and clear any latched status on Nord in
-> qcom_pcie_host_init(), after ops->post_init() and before PERST# is
-> deasserted, so the mask is in place before the endpoint can send DRS.
-> PARF_INT_ALL_3_MASK is reset along with the controller core, so doing
-> it in qcom_pcie_host_init() covers every path that resets the core:
-> probe (before the global IRQ is requested), qcom_pcie_reset_root_port(),
-> and system resume through dw_pcie_resume_noirq().
-> 
-> Fixes: f75d2d64fff1 ("PCI: qcom: Add Nord PCIe controller support")
+On Fri, Dec 18, 2026 at 11:59:49AM -0700, jim.cromie@gmail.com wrote:
+> PeterZ had replied asking for a single text_poke_array instead
+> of sc_poke_array, so I reworked and tested that,
+> and replied with a new revision.
 
-Since f75d2d64fff1 is still queued and hasn't been merged upstream
-yet, would you object to squashing this fix into that commit, so
-there's no bisection hole, nobody will trip over this tight loop, and
-it's one less thing to backport?
+And? That doesn't mean you should spam within two days again!
 
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
-> Changes in v2:
-> - Mask and clear PARF_INT_ALL_3 in qcom_pcie_host_init() rather than in
->   probe and qcom_pcie_reset_root_port(), so that system resume is covered
->   too (PARF_INT_ALL_3_MASK reads back 0x43fff after s2idle on Nord RRD)
-> - Drop the qcom_pcie_enable_global_irq_events() helper and keep both
->   PARF_INT_ALL_MASK writes where they were, so the global IRQ events are
->   not unmasked before the handler is registered (Mani)
-> - Drop the code comment and reword the @mask_int_all_3 kernel-doc (Mani)
-> - Add Fixes tag (Mani)
-> - Link to v1: https://lore.kernel.org/all/20261114084700.907031-1-shengchao.guo@oss.qualcomm.com/
-> 
->  drivers/pci/controller/dwc/pcie-qcom.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
-> index a890acd3ddb1..37a279c9f12d 100644
-> --- a/drivers/pci/controller/dwc/pcie-qcom.c
-> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
-> @@ -73,6 +73,8 @@
->  #define PARF_DEVICE_TYPE			0x1000
->  #define PARF_BDF_TO_SID_TABLE_N			0x2000
->  #define PARF_BDF_TO_SID_CFG			0x2c00
-> +#define PARF_INT_ALL_3_MASK			0x2d8c
-> +#define PARF_INT_ALL_3_CLEAR			0x2d90
->  
->  /*
->   * Outbound blocker range registers. The blocked range has a write pair
-> @@ -294,6 +296,8 @@ struct qcom_pcie_ops {
->    * @override_no_snoop: Override NO_SNOOP attribute in TLP to enable cache
->    * snooping
->    * @firmware_managed: Set if the Root Complex is firmware managed
-> +  * @mask_int_all_3: Mask PARF_INT_ALL_3 events, which are unmasked by default
-> +  * and are not handled by the driver
->    */
->  struct qcom_pcie_cfg {
->  	const struct qcom_pcie_ops *ops;
-> @@ -301,6 +305,7 @@ struct qcom_pcie_cfg {
->  	bool firmware_managed;
->  	bool no_l0s;
->  	bool disable_cgc;
-> +	bool mask_int_all_3;
->  };
->  
->  struct qcom_pcie_perst {
-> @@ -1522,6 +1527,11 @@ static int qcom_pcie_host_init(struct dw_pcie_rp *pp)
->  			goto err_pwrctrl_power_off;
->  	}
->  
-> +	if (pcie->cfg->mask_int_all_3) {
-> +		writel_relaxed(0, pcie->parf + PARF_INT_ALL_3_MASK);
-> +		writel_relaxed(~0U, pcie->parf + PARF_INT_ALL_3_CLEAR);
-> +	}
-> +
->  	qcom_pcie_clear_aspm_l0s(pcie->pci);
->  	dw_pcie_remove_capability(pcie->pci, PCI_CAP_ID_MSIX);
->  	dw_pcie_remove_ext_capability(pcie->pci, PCI_EXT_CAP_ID_DPC);
-> @@ -1741,6 +1751,7 @@ static const struct qcom_pcie_cfg cfg_nord = {
->  	.override_no_snoop = true,
->  	.no_l0s = true,
->  	.disable_cgc = true,
-> +	.mask_int_all_3 = true,
->  };
->  
->  static const struct qcom_pcie_cfg cfg_sc8280xp = {
-> -- 
-> 2.43.0
-> 
+> I'll wait for further feedback.
+
+While you're waiting, do me a favor, please, and read that section from
+Documentation/process/submitting-patches.rst I keep pasting to you and others
+so that you can understand how this whole kernel development flow thing should
+work.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
