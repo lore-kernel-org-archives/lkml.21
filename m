@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797594185;
-	b=SjZLuWldQTmQx9b6YFgTiWlVhhHJlh1nFA4I6JnWo/cZMLNlQ3IQH+o/Sp3vRz7rxMhq
-	 tHZzmS27mOa0qKKwbB6AWpXw70wiIR5PRgYQzOJKnOEEwh2ho2wHAqfbgDVQCitB755g5
-	 5c3/y5bmdLI8OANdy4LTa7hlNh1RhVmIvRwGp9N2VqhAU387p8sYCZKHFeU1OdtRHfYy2
-	 J8RXQwxzFQDCd+5aLnkC1JJFgvNh074nEgCX+OfbVmmopr2OPoPsvlcig/qpw0qT/drzl
-	 rJBtfjApCSYUs9kvaOP1bqffVRnfBc9sojjhHIeVoWnCsKDlmWRuBl8A60Ut7CCTh8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594185;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LfxLDRwXHATGdg+FGaWXX/EXWV1G+Clq5KZLoTwiDrc=;
-	b=4nyUz5JN/Tym1CE02ZOX9qKV+AC5vVIvuosD14+UBkwe+TK8i1IWWitM2FoWKU1ENh98
-	 XDHdg8Xnca0M3TcijUDpkBp3JEnWzMKUJa2iwdYtNWID/1wntWDGTp2B6ygk3jY5hCzrn
-	 ieh5OC09/ZOd2nwEzCqg5YshX5VfkGTQO5b7P++Ywlc95nEBA3YViRlnGSWEpLOnoYYPm
-	 BHRlg1EL2HOg7QOnYt2/CbGogppLXAzt4HDbMg3hALXEzPwv6tCRJqgLCCDXdOrH+6iGk
-	 zPiC6RnSn9u1r5oozcA6PNYVMjB6Pjaoc0o/uwOUzt+cejXu4CYQT07TqlEFW3RoQXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6O3hTzD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E06606A32D;
-	Fri, 18 Dec 2026 11:43:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6O3hTzD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797594185;
-	b=fiVjhrEfvvOVgTX1LXLSU8zpBsidS85AxKClDFgXlhQRMpuWp4CDMz4kcx/h28fmWoLL
-	 mhO/adbTjZZP6C6fARs+N5pONYzmRwAQeaobVtjkrhjedV8KpsfxbeZlNNY/ehrORABge
-	 j1tE6V1SV4PPK9nhFjGHyYAPO9szwE2zJV/QjoXPibfjeryaGFJvMorrUv2rGRRKFwNy2
-	 M87QCDV97d3chPqk+wVQNxZNOEdu6r7cS76EbWzLkOcIt2qenVMDuN5KiTs6O19iox8mV
-	 EikCWjS/CetQTSYTJZayGSVwqmL5eLKt3eJqEaunROhyL8L+K+lrLoyX41ek86IZT6w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797594185;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LfxLDRwXHATGdg+FGaWXX/EXWV1G+Clq5KZLoTwiDrc=;
-	b=sDxXS70ANOUepZBBUaSIha6HLW4Zbfkc4HmluUgURWH1NVk5SuR0vN3Sm9M5cMNAQmoF
-	 hx7UtybqS7lWBmhakc3e7xi7yYArGPfwJGvWh1Bsu0cOGrOtuO/kjOVCvi4gEciNMJ+uy
-	 uxw3C2KhqXMWkcA6ZjS2nI8g4wscvvTt1Lpbf58Jg1+gCvizhjDP0bJBnT79WhI7IVOSG
-	 6wx3skPKTrOKWkcpU3jsVBzxd1M8nTZrPUW3TZWZKldU3bOmY+M+MvTOMn19wBFhDAjtb
-	 CFy/ug075yS8cfkNOVw5mXY39hcPXtbMYOEGCryFnLOJLe9Kq0YwuqcR5txazN31+7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797594227;
+	b=C/6/qQIM45MozcGd4tJIp1Ba8angRsjMC60UbZ7UrxXb6F7v2aZc1Kie6udGHwqNedMb
+	 5OZYSFJV/v1WhDn5GJtjmlHixi7sB+2dKioSwK1uq2h1QhPzWPg17qg6MiSz50J0jxLOY
+	 WYhb0vVMpST0/utCWq47+7p0qvgV4lq4sP4eKyXA5YPSuQwmxMoG3F0WHxY82Z4Ki3wjx
+	 N1Hk20TnTCk8t67uBVrMb01rrMkDohdewtNrTI7zViK18kXPL0w/Hn9F5C0JVcOWH+NoF
+	 6Ls9x68p+f/RLUP1ucI16bqrAO63tlXM8cvqq2qbFlZEyp9/Mk7QhGv/+mntLBE9gGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+	b=hx7+1mgtHwQSH8A2NS/FjTN2EfJr2CgDUkyA/d+YNoolPSYVQdKsYJWGBxEhaSwdNpej
+	 EMUwDBh+ZE+KoaMhKMdxXsiD78JDm+NDZW4L2FU163p45jFBdFHaawlWJxtzzM94ywg8g
+	 fC4uMHtEAk6rMkHyyuVV4AJlsdpog/uq0+pGo5EttNsH370dwGNn8sGu7r4PQN8ueIwOo
+	 8I4Oqlz1arDjgFRHthINWWY1ojtEC+EnEO2CiuRzktPjUgljXvYsZzyPvbKZ5obs0AqDp
+	 z0DJhR6FGtfEz7ZRRRsfp5JeU4Ed1vTZVilc8AohIs9eE5l70NA5OF/biFmdMXRk1pA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=acTB+gGH;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0C2E21F000D9;
-	Fri, 18 Dec 2026 11:43:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797594185;
-	bh=LfxLDRwXHATGdg+FGaWXX/EXWV1G+Clq5KZLoTwiDrc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B6O3hTzDnHiy0KzhsdOQ0PCVq2UURac7QEClU1z55t4Q7yjWSTK945jHyejalhhN1
-	 xvm3sL1jEQ67Jkkwy/opGfT10PKa8ccLp0gf3OXdav4B+Ysx/xD1fHJBQJOJU3IPer
-	 8HDBHpTL25jUyjUynHEv8lhelsbVr1rCumExEJJQdvCIEY2WxlUGiYUi1Z8qtndxG4
-	 LxGLIuL15mH4HU+VQbIwzmmdMyfHjKSuN2MYybiaBgZ1kJz3TZ85xt1tLtDnaISIMf
-	 8ytU5quS6j+Rt3oLdoaYjWFSmPNZTokHodAKY6mGUBGgDmzeYDlMutdjnhzLxLGPMT
-	 GY8urecYu9FFA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 60A985528F;
-	Fri, 18 Dec 2026 11:43:03 +0000 (UTC)
-From: Andreas Claesson via B4 Relay <devnull+andreas.aclaesson.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:43:01 +0000
-Subject: [PATCH v7] ksmbd: build a response when the connection state stops
- a request
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCA9606A32F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 11:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCA9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=acTB+gGH
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso1908030a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 03:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797594225; x=1798199025; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+        b=acTB+gGHFOqFQsAlnI0Wq5qSCVcI4KIvMymOKNdSPDT97vno6TeXReqF39PavOnr/K
+         Q0JfOZnEDTkhr73xCDFD5K9TLKHd6XpKFYuH/brs6xJTjLb6l/A1AnbLA+lFCICSWxvh
+         DZAAT7lDKdGnF13g0GaAKZcDcz52NDQJyvalJ3gI/43TgXbNnwFxjihFAiBBfH41anMD
+         pyTopEhpnXtRtdastHPJ2aAYASqKUYnLAh9tLtX5dUCFiocj2/MXml/6bpvNxQ8T7IKH
+         TRt74l6MFiBFH72Q7C741/biUD8lYpMNFNe3+piIsHie6DInDRrrn+h32SBrCyLreIkg
+         2B2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797594225; x=1798199025;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+        b=Qczsi6pnOEypnBfyRveiezjq4Q10LTUTsWx9VFm8iRprsZvzY0Dwuzec24VMAoJPvC
+         shC48bv/2OB7kdioaas3fskwP6PRU9pJoWdv+GNejPeRAKs7vNPqIVUKOGNVxVhn+ZKs
+         qww5fXh1yHomwtN8D7eWCzthqmCJm+ae/DNMeUN2bx6PaRbsjqTomFwzPLoB9TWPkMJ9
+         1QCRT3timpFp4koEPzFU+5jhiNodm6s0zBCMst9/OqHbbAb2GLDG41Vy2pFwIpmH7YA9
+         Kv+QAN+cnOef9dmTFO3nZ+Rw51Vm8f/SUPJdptIMcwNts1Jfra5+MxMrkydChajJL5V0
+         4XqA==
+X-Forwarded-Encrypted: i=1; AL+hErECujrnP4dTdMMO+zPSvQBBl5tMCxazFP3XBROKMdc0gBYIDB0F18WOFgu2LYMQgfvgT+TtSXIWoSjWHtM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0tS8jeTknBuMb3hXMPY4Ss4+407WVKWSE5obj0ZusCCKpRRQ0
+	0k8VjwbBnD+g/20mTELWDT+2oUXO/9VoPfUO8ywq7Sqs6FEGvwM/afvraABn+Cowhn0=
+X-Gm-Gg: AZFdTZcSfJFRPOMq0O5PcbdhfDjCtWEitqdWZWIjriQAP8mbPCWEVVv1aVkdf+D72CU
+	Z+erYXuFQgOkyJ8j7+hmoffn6anBvTOaFvnLM7CuBeA9EoNk71LpG/AmRnph0dNlqTHFXo4vJR+
+	tQafYywRLZVmkVNTCByA6vhlOJoQr8i+LodqQjflpywsd/dCY//YlAtpQA5lcaiyIGJsxIaxMtL
+	6hlqzlHevWhbGqb3YjB+Tbp8Xjwa81OXutq8RFcB3GKXnmZnRRP7DQLGAzcBbGxHAjup0XrxAl1
+	H4WyRAjiM5Ie3B+WzUrxnS/Qjsa0+qUaM+DPYeJCIenujTTtLSNN38qXib9VReDeTclZrOgLsJy
+	QUo7B8zlfcbunxtr3Z97uqkD4aYoMVzqazaRzU6wXOSg5LowOZaXmfLSB6HJF/dVZuHGHGnBRU5
+	TFizs554r7UgWv7L1ZPbobprICEIBL5/oGa+eYmJCXSu+BNOTAvt2nIp5QIkjAd0ZCr+5ELn4ok
+	MYWCCVPVdIhBhNX4zlEqb7WOwbv28K5df30/XQaAbN7R1NnC2yJSogFMzYt9+cCPdL2V6gS1NYN
+	DK+AZ1Qmrq4aDIchi892mkpY3dqJnhbhkHPSMv2tMFCbkgy0bJD0TRox2tbOqEPOAU3/RKjk2Ib
+	D6Zue9iPfRMZ9iNboxTpzBUIpcixHMzq8aM0mEx+cG3Fz/cyfesGITlNRLKHVO1ltzNMC+MqHdR
+	E4K5Nhw2Ug247puZZRvupD2kAE3jW8
+X-Received: by 2002:a05:6402:3643:b0:6c7:5de1:b7a5 with SMTP id 4fb4d7f45d1cf-6cb358665a2mr2932099a12.15.1797594224702;
+        Fri, 18 Dec 2026 03:43:44 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm10768264b3a.15.2026.12.18.03.43.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:43:43 -0800 (PST)
+Message-ID: <669692c5-bf80-4731-851a-d6d04ed7cbc4@clyso.com>
+Date: Fri, 18 Dec 2026 12:43:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,469 +94,273 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-ksmbd-conn-state-rsp-v7-1-a1773b3e0479@aclaesson.com>
-X-B4-Tracking: v=1; b=H4sIAEQcJWsC/4XQQU7DMBAF0KtUXmNkz9gZtyvugVg49oQaqFPFI
- QJVuTtO2UQoEcsv/XlfmpsoPCQu4nS4iYGnVFKfa6CHgwhnn19ZplizAAWNBqXle7m0UYY+Z1l
- GP7IcylUiQRedbcizEvX0OnCXvu7s88tvLp/tG4dxsZbGOZWxH77vu5Neev9MTFpqefTooiXfq
- miffPjwXEqfH0N/EcvMBGsIdiCokLKWIxwBTYxbEK4hswNhhVqFjMFpMrgJmTVEO5CpUBfIAWB
- Q1jdbkF1DbgeyFTJE0JJRnQm4BTUrSO89u6mQjoCoCNhF/Rea5/kHwh0omDsCAAA=
-X-Change-ID: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, linux-cifs@vger.kernel.org, 
- Tom Talpey <tom@talpey.com>, Ian Bridges <icb@fastmail.org>, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797594182; l=18267;
- i=andreas@aclaesson.com; s=20261109; h=from:subject:message-id;
- bh=FwJ7zxB8h5j/KKfhbSBEbx3BvGbE6imyymfUTp25RO4=;
- b=uHjSRs1LQMP9BsUooILztntx3e4rJ6Wj3/EveY1aYvqT+EaiaZwElkxmo0QdxLgEtOx9dh5Xl
- dU4/m1wRkwDBHCU9XZuG2UuzaEY/VrTgevK51JRyflELh1a88+7qPna
-X-Developer-Key: i=andreas@aclaesson.com; a=ed25519;
- pk=oC+38UX0rqcrEjNMgnKAF1zmrTUMbQ2aH/P5Z4TZOIQ=
-X-Endpoint-Received: by B4 Relay for andreas@aclaesson.com/20261109 with
- auth_id=1465
-X-Original-From: Andreas Claesson <andreas@aclaesson.com>
-Reply-To: andreas@aclaesson.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ceph: validate split array counts in snap messages
+To: Shirong Zhao <shxzhaosr@163.com>, Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218045013.18-1-shxzhaosr@163.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218045013.18-1-shxzhaosr@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Andreas Claesson <andreas@aclaesson.com>
+Hi Shirong,
 
-__process_request() does not run a request when the connection is
-exiting or needs to reconnect. check_conn_state() then writes
-STATUS_CONNECTION_DISCONNECTED at the start of the response buffer,
-through a struct smb_hdr, which is the SMB1 header, and
-__process_request() returns SERVER_HANDLER_CONTINUE, so
-__handle_ksmbd_work() goes on to set the credits and to decide whether
-to sign the response.
+Thanks for the patch.
 
-Since commit e2b76ab8b5c9 ("ksmbd: add support for read compound") a
-response is only sent if it is pinned with ksmbd_iov_pin_rsp(), and
-check_conn_state() does not pin one.
+This bug is already fixed in the ceph-client testing branch by
 
-For a single request nothing is sent. On a session that does not
-require signing nothing is signed either, because the command value
-that is passed to is_sign_req() has not been read yet and is still
-zero, which smb2_is_sign_req() takes for a NEGOTIATE.
+   d43fcb0d6bac ("ceph: bound the split lists in a snap message before 
+skipping them")
 
-For a later command of a compound, that value is still the one of the
-previous command, so a signed compound is signed. The status is not in
-the response of that command either: with the SMB1 layout it overwrites
-part of StructureSize, CreditCharge and the low byte of Status in the
-header of the first response. The signing code then does not find the
-response it is asked to sign:
+and v2 does not apply on top of it, so I don't think we need this one.
 
-  WARNING: fs/smb/server/smb2pdu.c:13151 at smb2_get_sign_rsp_iov+0x13d/0x260
-  Workqueue: ksmbd-io handle_ksmbd_work
-  Call Trace:
-   smb3_set_sign_rsp+0x2ba/0x510
-   handle_ksmbd_work+0x10a2/0x27a0
+For the record, I tested v2 on its base with a KASAN kernel by forging
+num_split_inos/num_split_realms in real SNAP messages.  On the unpatched
+base, negative or opposite-signed counts give an oops (UPDATE,
+0x80000000) or KASAN out-of-bounds reads (UPDATE and SPLIT).  With v2,
+UPDATE is fenced and the SPLIT message is dropped, exactly as with
+d43fcb0d6bac.
 
-A client with a session can trigger this. One connection sends a signed
-compound of a LOCK that blocks and a NEGOTIATE. A second connection
-then sends a SESSION_SETUP with the PreviousSessionId of that session.
-destroy_previous_session() marks the first connection as
-KSMBD_SESS_NEED_RECONNECT and wakes the blocked LOCK, and the NEGOTIATE
-that follows it is stopped by check_conn_state(). A second NEGOTIATE on
-the connection of the compound, which sets it exiting, has the same
-effect on the command after the blocked LOCK.
+Two small notes on the changelog:
 
-Build the response with the set_rsp_status() operation, which writes
-the status into the response of the current command and pins an error
-response, and return SERVER_HANDLER_ABORT, as the other early error
-paths of __process_request() do. This skips the credit and signing
-steps of __handle_ksmbd_work(), which must not run for a request whose
-MessageId, CreditCharge and signature have not been checked.
+- The non-SPLIT rewind came in with 4cafd0400bcb ("ceph: force updating
+   the msg pointer in non-split case"), so it should also be in Fixes:.
+- The opposite-signed case (N and -N), where the split_inos[] loop reads
+   past the message, is not mentioned, though v2 does handle it.
 
-If the request is signed or encrypted, validate it, and check the
-signature of a signed one, against its session, which must be valid and
-the one named in the request. Validation uses the MessageId, so such a
-request is charged and granted credits like any other, and its response
-is signed, or encrypted with the key of the session.
+Thanks,
+Xiubo
 
-Any other request is not validated or charged, and its response is not
-signed. It carries the credits that the earlier commands of a compound
-were granted.
 
-A single request that is signed or encrypted, or whose session requires
-signing or encryption, gets no response if it could not be verified.
-That includes a signed or encrypted SESSION_SETUP, which has no session
-at this point.
-If such a request was validated, its charge is taken off the total, so
-that the total stays in step with the sequence window. A later command
-of a compound is still answered: the previous response already points
-to it.
-
-Move the handling of the last response of a compound out of
-is_chained_smb2_message() into smb2_end_compound_rsp(), so that it can
-be used here before signing.
-
-Fixes: e2b76ab8b5c9 ("ksmbd: add support for read compound")
-Signed-off-by: Andreas Claesson <andreas@aclaesson.com>
----
-Found with syzkaller, using local descriptions for ksmbd. The analysis,
-the patch and the tests were done with the assistance of an LLM (Claude,
-claude-mythos-5-2).
-
-Tested on ksmbd-for-next (63882ae69339) in QEMU with KASAN, with the
-reproducer from the commit message and variants of it.
-
-Without the patch: the warning above, and only the LOCK response is
-sent, with status 0xc00000c0 instead of 0xc000007e.
-
-With the patch: no warning. The LOCK response (0xc000007e) is followed
-by one STATUS_CONNECTION_DISCONNECTED response:
-
-- NEGOTIATE, also with a wrong signature or a CreditCharge of 65535:
-  not signed, 64 credits (those of the LOCK)
-- ECHO with a valid signature: signed, the signature verifies, 128
-  credits (those of the LOCK and its own)
-- ECHO with a wrong signature: not signed, 64 credits
-- encrypted compound with an ECHO: both responses are encrypted, 128
-  credits
-
-A single request only gets here if it is already queued when the state
-changes, so it was tested with a kernel that delays every ECHO and
-every signed or encrypted SESSION_SETUP by 1.5 s in
-__handle_ksmbd_work() (test only):
-
-- signed ECHO: signed, the signature verifies, 64 credits
-- ECHO with a wrong signature: no response
-- unsigned ECHO: not signed, 0 credits
-- unsigned ECHO on a session that requires signing: no response
-- signed ECHO on that session: signed, the signature verifies
-- encrypted ECHO: encrypted, 64 credits
-- unsigned ECHO on a session that requires signing and has encryption
-  negotiated: no response
-- signed ECHO on that session: signed, the signature verifies
-- encrypted ECHO on that session: encrypted, 64 credits
-- signed SESSION_SETUP: no response
-- encrypted SESSION_SETUP: no response
-
-A failure to pin the error response and a failure to set the credits
-were forced with a test-only change. A single request then gets no
-response. After a credit failure a later command of a compound is
-answered unsigned, and after a pin failure the compound gets no
-response. In all cases above, total_credits was equal to the number of
-sequence numbers left in the window after the request, and
-outstanding_credits was 0.
-
-Not tested: a signed request on a session that is still in progress,
-and a server that requires encryption for all sessions.
-
-As in v4, a later command of a compound that cannot be verified is
-still answered, unsigned.
----
-Changes in v7:
-- Send no response to a single unprotected request when the session
-  requires signing and has encryption negotiated, or when the server
-  requires encryption. Session setup clears sess->sign in that case, so
-  v6 answered it unsigned. Use smb2_sess_needs_protection() for the
-  check (Sashiko).
-- Rebase onto the current ksmbd-for-next and rerun the tests there.
-- Link to v6: https://patch.msgid.link/20261211-ksmbd-conn-state-rsp-v6-1-1d233072e8d1@aclaesson.com
-
-Changes in v6:
-- Stop counting the charge as outstanding under the same lock that
-  takes it off total_credits. In v5 it stayed outstanding until the
-  send path, so it was counted twice for a moment (Sashiko).
-- Drop the Assisted-by tag (ChenXiaoSong).
-- Rebase onto the current ksmbd-for-next and rerun the tests there.
-- Link to v5: https://patch.msgid.link/20261208-ksmbd-conn-state-rsp-v5-1-4772b740f4c3@aclaesson.com
-
-Changes in v5:
-- Send no response to a single signed or encrypted SESSION_SETUP, which
-  has no session here. v4 answered it unsigned or in plaintext (Ian
-  Bridges, Sashiko).
-- Validate and charge an encrypted request like a signed one (Sashiko).
-- Send no response to a single verified request whose credits cannot
-  be set, instead of an unsigned one (Sashiko).
-- Take the charge of a validated request off total_credits when it is
-  not answered through smb2_set_rsp_credits() (Sashiko).
-- Read the session state with smp_load_acquire() (Sashiko).
-- Link to v4: https://patch.msgid.link/20261207-ksmbd-conn-state-rsp-v4-1-fc78223c05a6@aclaesson.com
-
-Changes in v4 (all from the Sashiko review of v3):
-- Charge a validated request and grant its credits as usual. Validation
-  uses its MessageId, so v3 left total_credits out of step with the
-  sequence window.
-- Sign only for a valid session that is the one named in the request.
-- Stop when the error response could not be pinned.
-- Link to v3: https://patch.msgid.link/20261204-ksmbd-conn-state-rsp-v3-1-b03e3c81743d@aclaesson.com
-
-Changes in v3:
-- Do not charge the stopped request, and return the credits that the
-  earlier commands of a compound were granted in its response (Namjae).
-- Sign the response if the request is signed, after the request has
-  been validated and its signature checked. Send no response to a
-  single request that cannot be authenticated (Namjae).
-- Move the handling of the last response of a compound from
-  is_chained_smb2_message() into smb2_end_compound_rsp(), and use it
-  for the response to the stopped request.
-- Link to v2: https://patch.msgid.link/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com
-
-Changes in v2:
-- Stop processing the work after the error response is built, so that
-  the credit and signing steps do not run for a request that was not
-  verified. v1 signed the response to a stopped command without checking
-  its signature, and pinned the error response twice when the credit
-  step failed. Both were found by the Sashiko review and confirmed by
-  Ian Bridges.
-- Link to v1: https://patch.msgid.link/20261201-ksmbd-conn-state-rsp-v1-1-9a38d57ab0d5@aclaesson.com
----
- fs/smb/server/server.c  | 120 +++++++++++++++++++++++++++++++++++++++++++-----
- fs/smb/server/smb2pdu.c |  47 +++++++++++--------
- fs/smb/server/smb2pdu.h |   2 +
- 3 files changed, 140 insertions(+), 29 deletions(-)
-
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index b2108aecbafa..353b496f0565 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -105,15 +105,8 @@ char *ksmbd_work_group(void)
-  */
- static inline int check_conn_state(struct ksmbd_work *work)
- {
--	struct smb_hdr *rsp_hdr;
--
--	if (ksmbd_conn_exiting(work->conn) ||
--	    ksmbd_conn_need_reconnect(work->conn)) {
--		rsp_hdr = smb_get_msg(work->response_buf);
--		rsp_hdr->Status.CifsError = STATUS_CONNECTION_DISCONNECTED;
--		return 1;
--	}
--	return 0;
-+	return ksmbd_conn_exiting(work->conn) ||
-+	       ksmbd_conn_need_reconnect(work->conn);
- }
- 
- /*
-@@ -176,6 +169,109 @@ static int ksmbd_set_failed_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
-+/*
-+ * A request that was validated has used its MessageId. If it is not
-+ * answered through smb2_set_rsp_credits(), take its credits off the total
-+ * here, so that the total stays in step with the sequence window. As there,
-+ * the charge stops being outstanding under the same lock.
-+ */
-+static void ksmbd_charge_req_credits(struct ksmbd_work *work)
-+{
-+	struct smb2_hdr *hdr = ksmbd_req_buf_next(work);
-+	struct ksmbd_conn *conn = work->conn;
-+	unsigned short charge;
-+
-+	if (hdr->Command == SMB2_CANCEL)
-+		return;
-+
-+	charge = max_t(unsigned short, le16_to_cpu(hdr->CreditCharge), 1);
-+	spin_lock(&conn->credits_lock);
-+	if (charge <= conn->total_credits)
-+		conn->total_credits -= charge;
-+	conn->outstanding_credits -= work->credit_charge;
-+	work->credit_charge = 0;
-+	spin_unlock(&conn->credits_lock);
-+}
-+
-+/*
-+ * The connection state stops this request before it is validated. Answer
-+ * it with STATUS_CONNECTION_DISCONNECTED.
-+ *
-+ * A request that is signed or encrypted is validated, and a signed one has
-+ * its signature checked, against its session, which must be valid and the
-+ * one named in the request. Then the request has used its MessageId, so it
-+ * is charged and granted credits like any other request, and the response
-+ * is signed, or encrypted by the caller.
-+ *
-+ * Any other request is not validated and not charged, and its response is
-+ * not signed. The response ends the work, so it carries the credits that
-+ * the earlier commands of a compound were granted.
-+ *
-+ * A single request that is signed or encrypted, or whose session requires
-+ * signing or encryption, gets no response if it could not be verified. This includes a
-+ * SESSION_SETUP, which has no session here. A later command of a compound
-+ * is still answered: the previous response already points to a next one,
-+ * and dropping the message would also drop the responses to the commands
-+ * before it.
-+ */
-+static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
-+{
-+	struct ksmbd_conn *conn = work->conn;
-+	struct ksmbd_session *sess = work->sess;
-+	bool signed_req = false, charged = false, verified = false;
-+	struct smb2_hdr *hdr;
-+
-+	if (conn->ops->is_sign_req)
-+		signed_req = conn->ops->is_sign_req(work,
-+						    conn->ops->get_cmd_val(work));
-+
-+	/*
-+	 * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
-+	 * set before the session becomes valid.
-+	 */
-+	if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
-+	    (work->encrypted ? sess->enc : signed_req)) {
-+		u64 sess_id;
-+
-+		hdr = ksmbd_req_buf_next(work);
-+		sess_id = le64_to_cpu(hdr->SessionId);
-+		if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
-+		    !ksmbd_verify_smb_message(work)) {
-+			charged = true;
-+			verified = work->encrypted ||
-+				   conn->ops->check_sign_req(work);
-+		}
-+	}
-+
-+	if (!verified && !work->next_smb2_rcv_hdr_off &&
-+	    (signed_req || work->encrypted ||
-+	     (sess && smb2_sess_needs_protection(sess))))
-+		work->send_no_response = 1;
-+	else
-+		conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
-+
-+	if (verified && !work->send_no_response) {
-+		if (!ksmbd_set_failed_rsp_credits(work)) {
-+			charged = false;
-+		} else {
-+			verified = false;
-+			if (!work->next_smb2_rcv_hdr_off)
-+				work->send_no_response = 1;
-+		}
-+	}
-+	if (charged)
-+		ksmbd_charge_req_credits(work);
-+
-+	if (work->send_no_response || !conn->ops->set_rsp_credits)
-+		return;
-+
-+	smb2_end_compound_rsp(work);
-+	hdr = ksmbd_resp_buf_curr(work);
-+	hdr->CreditRequest = cpu_to_le16(work->credits_granted);
-+	if (verified && !work->encrypted)
-+		conn->ops->set_sign_rsp(work);
-+}
-+
- #define SERVER_HANDLER_CONTINUE		0
- #define SERVER_HANDLER_ABORT		1
- 
-@@ -187,8 +283,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 	bool signed_req;
- 	int ret;
- 
--	if (check_conn_state(work))
--		return SERVER_HANDLER_CONTINUE;
-+	if (check_conn_state(work)) {
-+		ksmbd_conn_state_rsp(work);
-+		return SERVER_HANDLER_ABORT;
-+	}
- 
- 	if (ksmbd_verify_smb_message(work)) {
- 		conn->ops->set_rsp_status(work, STATUS_INVALID_PARAMETER);
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index da42fab68feb..ab055ea7cff5 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -717,6 +717,32 @@ static size_t smb2_min_rsp_size(const struct smb_version_values *vals, __le16 cm
- 	return MAX_CIFS_SMALL_BUFFER_SIZE;
- }
- 
-+/**
-+ * smb2_end_compound_rsp() - finish the last response of a compound
-+ * @work:	smb work containing the response buffer
-+ *
-+ * The response that was built last is the last one of a compound, also when
-+ * the compound ends early. Align it to 8 bytes and make it the current
-+ * response, which is the one the caller signs. A single response is left as
-+ * it is.
-+ */
-+void smb2_end_compound_rsp(struct ksmbd_work *work)
-+{
-+	unsigned int len;
-+
-+	if (!work->next_smb2_rcv_hdr_off)
-+		return;
-+
-+	len = ALIGN(get_rfc1002_len(work->response_buf), 8);
-+	len = len - get_rfc1002_len(work->response_buf);
-+	if (len) {
-+		ksmbd_debug(SMB, "padding len %u\n", len);
-+		work->iov[work->iov_idx].iov_len += len;
-+		inc_rfc1001_len(work->response_buf, len);
-+	}
-+	work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
-+}
-+
- /**
-  * is_chained_smb2_message() - check for chained command
-  * @work:	smb work containing smb request buffer
-@@ -726,7 +752,7 @@ static size_t smb2_min_rsp_size(const struct smb_version_values *vals, __le16 cm
- bool is_chained_smb2_message(struct ksmbd_work *work)
- {
- 	struct smb2_hdr *hdr = smb_get_msg(work->request_buf);
--	unsigned int len, next_cmd;
-+	unsigned int next_cmd;
- 
- 	if (hdr->ProtocolId != SMB2_PROTO_NUMBER)
- 		return false;
-@@ -760,22 +786,7 @@ bool is_chained_smb2_message(struct ksmbd_work *work)
- 	}
- 
- last_rsp:
--	if (work->next_smb2_rcv_hdr_off) {
--		/*
--		 * This is the last response of a compound, also when the
--		 * compound ends early because the next command does not fit.
--		 * Align it to 8 bytes and make it the current response, which
--		 * is the one the caller signs.
--		 */
--		len = ALIGN(get_rfc1002_len(work->response_buf), 8);
--		len = len - get_rfc1002_len(work->response_buf);
--		if (len) {
--			ksmbd_debug(SMB, "padding len %u\n", len);
--			work->iov[work->iov_idx].iov_len += len;
--			inc_rfc1001_len(work->response_buf, len);
--		}
--		work->curr_smb2_rsp_hdr_off = work->next_smb2_rsp_hdr_off;
--	}
-+	smb2_end_compound_rsp(work);
- 	return false;
- }
- 
-@@ -2745,7 +2756,7 @@ static bool smb2_check_sess_setup_sign_req(struct ksmbd_work *work,
-  * negotiated encryption does not count: clients such as the Linux one always
-  * offer it, and then legitimately send unsigned, unencrypted requests.
-  */
--static bool smb2_sess_needs_protection(struct ksmbd_session *sess)
-+bool smb2_sess_needs_protection(struct ksmbd_session *sess)
- {
- 	if (sess->sign)
- 		return true;
-diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
-index 3edd7747b96f..91d9dc0b6198 100644
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -386,9 +386,11 @@ int init_smb2_rsp_hdr(struct ksmbd_work *work);
- bool smb2_check_compound_fid(struct ksmbd_work *work);
- int smb2_allocate_rsp_buf(struct ksmbd_work *work);
- bool is_chained_smb2_message(struct ksmbd_work *work);
-+void smb2_end_compound_rsp(struct ksmbd_work *work);
- int init_smb2_neg_rsp(struct ksmbd_work *work);
- void smb2_set_err_rsp(struct ksmbd_work *work);
- int smb2_check_user_session(struct ksmbd_work *work);
-+bool smb2_sess_needs_protection(struct ksmbd_session *sess);
- int smb2_get_ksmbd_tcon(struct ksmbd_work *work);
- bool smb2_is_sign_req(struct ksmbd_work *work, unsigned int command);
- int smb2_check_sign_req(struct ksmbd_work *work);
-
----
-base-commit: 63882ae693398cf44d7f347929777aca846ef9dc
-change-id: 20261201-ksmbd-conn-state-rsp-372fd8567ae0
-
-Best regards,
---  
-Andreas Claesson <andreas@aclaesson.com>
-
+On 12/18/26 5:50 AM, Shirong Zhao wrote:
+> struct ceph_mds_snap_head carries num_split_inos and num_split_realms
+> followed by two arrays of __le64.  ceph_handle_snap() reads both counts
+> into signed ints:
+> 
+> 	int num_split_inos, num_split_realms;
+> 
+> 	num_split_inos = le32_to_cpu(h->num_split_inos);
+> 	num_split_realms = le32_to_cpu(h->num_split_realms);
+> 
+> and both the SPLIT and the non-SPLIT branch skip the arrays with
+> 
+> 	p += sizeof(u64) * num_split_inos;
+> 	p += sizeof(u64) * num_split_realms;
+> 
+> before validating anything.  sizeof(u64) has type size_t, so on 64-bit
+> a count with the top bit set, e.g. 0x80000000, is converted to
+> 0xffffffff80000000 before the multiplication.  The product is computed
+> modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
+> back 16 GiB instead of forward.  On 32-bit builds the size_t
+> multiplication can wrap as well; for example 0x20000000 * sizeof(u64)
+> becomes 0 and p does not advance over the arrays at all.
+> 
+> ceph_has_room() only checks end >= p and n <= end - p, so a pointer
+> below the message passes: end - p is then a large positive value and
+> ceph_update_snap_trace() decodes the first snap realm from
+> front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
+> this faults, or silently decodes unrelated kernel memory as realm
+> state and perturbs the client's snapshot bookkeeping.
+> 
+> A malicious or compromised MDS can trigger this with a 24-byte
+> unsolicited CEPH_MSG_CLIENT_SNAP (any op; split and trace_len are
+> irrelevant) against any client that has a session with it.  The
+> client does not need to do anything.
+> 
+> Compute the combined size of both arrays with size_mul()/size_add(),
+> which saturate on overflow, so negative counts and the 32-bit size_t
+> multiplication wrap are rejected, and check it against the message
+> before p is advanced.  This is the same style as the size_add()/
+> size_mul() fix for the snapid array counts in ceph_update_snap_trace().
+> 
+> Keep the existing error semantics of each branch:
+> 
+> - SPLIT: arrays that do not fit already ended up at ceph_handle_snap()'s
+>    bad label through the ceph_decode_need() for the realm info, so the
+>    new check goes there too.  It runs before the split realm is looked
+>    up, so no realm reference has to be dropped.
+> 
+> - non-SPLIT: arrays that run past the end of the message used to make
+>    ceph_update_snap_trace() fail on the first realm, which fences I/O,
+>    tries to blocklist the client and makes ceph_handle_snap() close the
+>    sessions.  Simply dropping the message here would let writes continue
+>    with a possibly stale snapshot context.  Factor the fence/blocklist
+>    code out of ceph_update_snap_trace() into ceph_snap_trace_fence_io()
+>    and use it for this case as well, then set close_sessions so that the
+>    existing cleanup closes the sessions after snap_rwsem and the stopping
+>    blocker have been dropped.
+> 
+> Verified by code inspection and by a standalone program that
+> reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
+> runtime reproduction was performed.
+> 
+> Fixes: 963b61eb041e ("ceph: snapshot management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+> ---
+> 
+> Changes in v2:
+> - Non-SPLIT: a split array overrun now fences I/O, tries to blocklist
+>    the client and closes the sessions, as a corrupted snap trace did
+>    before, instead of only dropping the message (Alex Markuze).
+> - Factor the fence/blocklist code out of ceph_update_snap_trace() so
+>    both paths share it.
+> - Do the bounds check in each branch, before p is advanced.
+> - Add the 32-bit wrap example (0x20000000) to the commit message.
+> 
+> v1: https://lore.kernel.org/r/20261210040643.20-1-shxzhaosr@163.com
+> 
+>   fs/ceph/snap.c | 82 ++++++++++++++++++++++++++++++++++----------------
+>   1 file changed, 56 insertions(+), 26 deletions(-)
+> 
+> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+> index 895968a..a73ffa2 100644
+> --- a/fs/ceph/snap.c
+> +++ b/fs/ceph/snap.c
+> @@ -769,6 +769,40 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+>   	doutc(cl, "%p %llx done\n", realm, realm->ino);
+>   }
+>   
+> +/*
+> + * When receiving a corrupted snap trace we don't know what
+> + * exactly has happened in MDS side. And we shouldn't continue
+> + * writing to OSD, which may corrupt the snapshot contents.
+> + *
+> + * Just try to blocklist this kclient and then this kclient
+> + * must be remounted to continue after the corrupted metadata
+> + * fixed in the MDS side.
+> + *
+> + * Called with snap_rwsem held for write.  The caller is responsible
+> + * for closing the MDS sessions once snap_rwsem has been released,
+> + * since ceph_mdsc_close_sessions() takes snap_rwsem itself.
+> + */
+> +static void ceph_snap_trace_fence_io(struct ceph_mds_client *mdsc,
+> +				     const char *caller, int err)
+> +{
+> +	struct ceph_client *client = mdsc->fsc->client;
+> +	int ret;
+> +
+> +	lockdep_assert_held_write(&mdsc->snap_rwsem);
+> +
+> +	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+> +	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+> +	if (ret)
+> +		pr_err_client(client, "failed to blocklist %s: %d\n",
+> +			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+> +
+> +	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+> +	     client->monc.auth->global_id, caller,
+> +	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+> +	     ret ? "" : " was blocklisted, ",
+> +	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+> +}
+> +
+>   /*
+>    * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+>    * the snap realm parameters from a given realm and all of its ancestors,
+> @@ -787,11 +821,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+>   	struct ceph_snap_realm *realm;
+>   	struct ceph_snap_realm *first_realm = NULL;
+>   	struct ceph_snap_realm *realm_to_rebuild = NULL;
+> -	struct ceph_client *client = mdsc->fsc->client;
+>   	size_t snaps_len;
+>   	int rebuild_snapcs;
+>   	int err = -ENOMEM;
+> -	int ret;
+>   	LIST_HEAD(dirty_realms);
+>   
+>   	lockdep_assert_held_write(&mdsc->snap_rwsem);
+> @@ -911,27 +943,7 @@ fail:
+>   		ceph_put_snap_realm(mdsc, first_realm);
+>   	pr_err_client(cl, "error %d\n", err);
+>   
+> -	/*
+> -	 * When receiving a corrupted snap trace we don't know what
+> -	 * exactly has happened in MDS side. And we shouldn't continue
+> -	 * writing to OSD, which may corrupt the snapshot contents.
+> -	 *
+> -	 * Just try to blocklist this kclient and then this kclient
+> -	 * must be remounted to continue after the corrupted metadata
+> -	 * fixed in the MDS side.
+> -	 */
+> -	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+> -	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+> -	if (ret)
+> -		pr_err_client(cl, "failed to blocklist %s: %d\n",
+> -			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+> -
+> -	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+> -	     client->monc.auth->global_id, __func__,
+> -	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+> -	     ret ? "" : " was blocklisted, ",
+> -	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+> -
+> +	ceph_snap_trace_fence_io(mdsc, __func__, err);
+>   	return err;
+>   }
+>   
+> @@ -1031,6 +1043,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   	void *e = p + msg->front.iov_len;
+>   	struct ceph_mds_snap_head *h;
+>   	int num_split_inos, num_split_realms;
+> +	size_t split_len;
+>   	__le64 *split_inos = NULL, *split_realms = NULL;
+>   	int i;
+>   	int locked_rwsem = 0;
+> @@ -1054,6 +1067,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+>   	      ceph_snap_op_name(op), split, trace_len);
+>   
+> +	/*
+> +	 * The split inode and realm arrays follow the header.  The counts
+> +	 * are signed ints, so a value with the top bit set would move p
+> +	 * backwards when the arrays are skipped and defeat the end of
+> +	 * message checks in ceph_update_snap_trace().  size_mul() and
+> +	 * size_add() saturate on overflow, which also catches negative
+> +	 * counts.  Both branches below check this before advancing p.
+> +	 */
+> +	split_len = size_add(size_mul(num_split_inos, sizeof(u64)),
+> +			     size_mul(num_split_realms, sizeof(u64)));
+> +
+>   	down_write(&mdsc->snap_rwsem);
+>   	locked_rwsem = 1;
+>   
+> @@ -1066,6 +1090,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   		 * (with caps) and child realms that belong to the new
+>   		 * child.
+>   		 */
+> +		ceph_decode_need(&p, e, split_len, bad);
+>   		split_inos = p;
+>   		p += sizeof(u64) * num_split_inos;
+>   		split_realms = p;
+> @@ -1145,10 +1170,11 @@ skip_inode:
+>   		 *
+>   		 * Skip both lists just in case to ensure that 'p' is
+>   		 * positioned at the start of realm info, as expected by
+> -		 * ceph_update_snap_trace().
+> +		 * ceph_update_snap_trace().  If the lists run past the end
+> +		 * of the message, treat it like a corrupted snap trace.
+>   		 */
+> -		p += sizeof(u64) * num_split_inos;
+> -		p += sizeof(u64) * num_split_realms;
+> +		ceph_decode_need(&p, e, split_len, bad_trace);
+> +		p += split_len;
+>   	}
+>   
+>   	/*
+> @@ -1174,6 +1200,10 @@ skip_inode:
+>   	ceph_dec_mds_stopping_blocker(mdsc);
+>   	return;
+>   
+> +bad_trace:
+> +	/* same handling as a corrupted trace in ceph_update_snap_trace() */
+> +	ceph_snap_trace_fence_io(mdsc, __func__, -EIO);
+> +	close_sessions = true;
+>   bad:
+>   	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
+>   	ceph_msg_dump(msg);
 
