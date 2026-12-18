@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561520;
-	b=moBut2qcvcEKgA9lTRv9jX+DsCjsQftCpFI0fpNossFERSc80XlLwsOYtmdPBVMoQll0
-	 4Z7ViQYXcO++mMOe3amn7GxkrlJjxzIoI+7NhEyV1tU6msqufXXziNyFTS+grEmUMS1PP
-	 3eRiG1rwlQRddnhULtCF635UALBtBS8cyp5CwWTdMC8R170lxHDTzULFtiKwnyJEUb3NT
-	 OUOVBKZwZAXrMXtomhqWi6Ewhr57lWE5maZRez82nnr19vft3wIMp0JJRRbjnXhsz32oh
-	 vyURX6asBJEooYFlWK6eYIXnNPxxRY9siAiboMVSYCHsdp2D1tN35AfXL5srVwektEQ==
+	t=1797561521;
+	b=VB2LWkD1Ew0T+qdUe7Ah6Cryk1io3EiEWOjf/jxe2U2NJ/pz1+DxBy/9FWBVUQ9iPFyS
+	 TyfhGeEfGXhguJrUsTGsVnRr2ISZOjOq0uivD5wHT7Q4oXKS7ozmZM44huRZVXWU/WOHp
+	 u10QLgD50kfXL/objSS3NYz46SOjUUZ617m5eaLHp2iraqNNF9u1OXa9vHtEhiRJjtRQt
+	 U9ydXt6o959gt+Oa7X+6dwjb+vsLFMyKEpnvQtKpE/dxqN0Sqpzx4gT60Pcx6wUAYL/FW
+	 U8IQlcDejW01H0A+6W21Ux9SyqCR5dwdTHF3Y66RX18uesCLoRwPwx7Hmheyr3dgsPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561520;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-	b=XLs0x9AnedICqUuVzKjY/uHkGoavObrH25+0z8r8pi0Gv5YQ+LqPM24mDdcRGRdkzOVN
-	 Agt0PKxYVyVGmYTwhWoH3VqLCRxX6O6hGiQ+Heq+U67Om7GbE39+NrDHgdgLxjMH2mMlW
-	 qVC7QiSGZKw96dSonRBR19iTO+KMld9lXTw1k+D4nSdpMLtHW40ey94SiOs5kAEn7QZoB
-	 a1VTUOyTzELeC2H5kpyCAe/+s3kwP2BL5ULRJ1tR7JDCaggXep1Z3Y/ahpN6WJrnsvwor
-	 EMo61Oy7lAJjRiEy2kJny1bxOOHtUu9H6/YXiaV/nOG0pBymOyrmrHAVzXxbNDUQ/Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561521;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Y1Ofui+3TAYDyCz6jew6Nu3C+uThoK0nkLgg7uCtP20=;
+	b=e65ArXCMeQdCPgJVXdMNgM4uwcN2aMlpSogiiWi8WCVkgHmaNgzYUYrZjg+JuoP3tgcT
+	 Sj78rH3lY16Cmto198orDjmz1hKLuzLwDtldglgjnFQqpDg4VWRC0rWlqOQsF1WnTN6a9
+	 mzws2hGrdOxMo3remaGO8QtUJ1jLsYSyKSS+ZF2CUMVfBZ8fZigd3Y+en4CXz7IU57MKm
+	 NAQ4ZdnEoxKTQtyawICoJNblWFxWsg9dG7IsNqgfnNThTCpFK8jB2EVwKPc1eeIDUxg8P
+	 qRA6ACPhAENj9fwXJobG+Lq+/oNf8FfH30RyIqPC5sREUqkIME/VsVX4M9j5OlbT3Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K6L6yfL;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FvEyI8/G";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A264606A331
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A264606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1308606A68C;
+	Fri, 18 Dec 2026 02:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0K6L6yfL
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-92446832f5cso11899516d6.3
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 18:38:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797561518; x=1798166318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-        b=0K6L6yfLPwHUT0oUwFy9fmSpo7IEsL0XL1usrIeQlWiAiVVBnPMy7VE3D0/bUuc5UJ
-         20W5wLyRVitY4Cb2xGoGglKY3E6F4BK7aYq22nFBasHg9hBc/e9W2gJO0gteBuVnm3J8
-         sPtBz6zv9Rg8tIgRFULAppLU02V0tEhJOgIG3SmiiicwDFcNgwl2Wl8Ae8UagC+Wx+nu
-         6bkzUSoPnOmv+ZICioZuUHUfY3bTwGIgr6P+M+yWQb9q6aTCvVOG8W5mV1HRsU6iLBI1
-         9YUaml1uM/rbd5ZGuh0y0mzLnStjZf7Rh9A0Yrbej0yCOvEXAUwy9M/FMyJkQZVtPHQF
-         Asrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561518; x=1798166318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IsEmaSVDVQ7d3PcTYuFIeYXrKMkLD38L8Bq7HnbbG/E=;
-        b=U7vk1ILEjoPDqcY2r3UMe+b+tq3CxP0JHX92fwRcMLbCnRSYJpmDgLwCIePHdAKL0x
-         VzqkJmw4kYFrg35INfBi2X/LqEkJx/dYRGcIW3bl/Btk7Ktc+pGN206OXrjZNqx7vQin
-         QBXKqzXJ1mz0o5HOO8FjlRCZ2mlnTXoEUiUqyzJrbUtirQSZIg/3ZR6FCRq3ISu7VjaX
-         4nR/f8r7jiZPLX9+CMJYfWB9bMl8mpGEzP5ac0hlFXfl5dr/t1ecPa6Qw2xs6aODFBji
-         upv9VKKPpEPmWV757ejH/Tw6tPhe75qD8bWNUrgbEWuwgGLV67wTeSQ8Y3dLrTmPDYK0
-         eHPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbKBd15Z1oPeIJS5Br4bWKKih2uCelMev7YcAl9GjgusdD9jBb633nm8Jn+TvvUcvVVyd6ntntGISNenE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvl99prX2yNygVvl6RsS7B3pVPOzu+1E4zq0lLUuHOauCOXZtv
-	tEp/h9MmGs76vErDWViv90+7/iTEc3hKx7b0nybGuHKjMwXEvHTxFWxp
-X-Gm-Gg: AZFdTZd+xRnfJ8FNgwBTKKCYmU2xURxu3TYsknZxamzfRyi2iYZHuWKwBo8aASUPDxj
-	B/WCwDbcovFEv3yQm7pPi9x1EXd8bzql2TUcVx0nn4oEoMUOxquBxmSihAcYKwQM8P4ARso1FAX
-	WGj2bS/P6fMqIOVVkCGYfIJqckTMfOtzheT2sm4OsR+H8GgOZipbexORNFE72u+aGqPu0FUVacr
-	TfTfQ//2N1tsF3hpqj8sdUU1VAIwENbrxKiPfhfDRaR2PVqTqN9QRAttRNGTvRUmmYGDL4c8HUz
-	Tu9ZDR1lmUHZA5BQTDPnbjpA7sENB8KmdjdWAfXueIwLEnDfUcs94kPIk7eg79wCdorxMMEBstl
-	4br3uN4iUMn7Wiha7DVpuuM7LyTY9Mnhkk4gTGFb4Y6KWHBw6WNX01fMMHIrkJGmlPHwLccfjvk
-	Lv9b2uq760SP6sUHtdVGI6gw/b0RUcCs+7h0kc8pRaQ6hqiiyAqoofL8B9UjYGV8b9ccJE39P7h
-	YzDESHBKN72Xgz8/ADsDfDRZWguyw6SKcbzLfRybqjGKRkU1qdM+cD9WNqMOCIW27PHsfVYgWza
-	M4+fBplBnnDWysPbIv/zLBHSp8J2SfnvZBYNqnbP9ycscbWxvve9ziPGhOCoA2SXXmm5upccWTD
-	J2NbBB6aI+K8mk6yuI+XG8AyjMdI=
-X-Received: by 2002:a05:6214:5183:b0:91c:6d30:7c2c with SMTP id 6a1803df08f44-924533a5a08mr81983896d6.52.1797561517911;
-        Thu, 17 Dec 2026 18:38:37 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa368sm60176526d6.17.2026.12.17.18.38.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:38:37 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Thomas Graf <tgraf@suug.ch>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rhashtable: Serialize table publication with walker registration
-Date: Fri, 18 Dec 2026 10:38:26 +0800
-Message-Id: <20261218023826.81764-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvEyI8/G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735D31F00AC4;
+	Fri, 18 Dec 2026 02:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561521;
+	bh=Y1Ofui+3TAYDyCz6jew6Nu3C+uThoK0nkLgg7uCtP20=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FvEyI8/Gi2m7F5ZZpkXPhW/QcXAM3Z9LUDwrE+dZ6RvlEE8YiCLjjqmrUdKIrHaRx
+	 zMOl2Mk4MYJ8/rJNoVzBdiNBufxULgieKRcqCMfeO3amdwhrYewGPoExTOxTaDPaxg
+	 pn8yk5He5Qvs88LIoZhJb4TcK0bD59HvVNiNqypgCsUFYfWVLZdJgChJfsnfmr076P
+	 y/wZQCXXCvjYhYM6b70dPKTy3XTE2fjtWfP8cvt0O4LXeDSHoCNu551m7B7UnLs8oX
+	 nSBKNtilFj4uTeA292OHaPZ4I+mK7PRsbOOwEaN94AsRYZkK2Ql93pzTYeRhB7EfrP
+	 RY2w5sepc72bQ==
+Subject: Re: [PATCH net 4/5] octeontx2-pf: size the RQ buffers to the XSK
+ frame for zero-copy queues
+From: netdev-bot+sashiko@kernel.org
+To: nshettyj@marvell.com
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, sgoutham@marvell.com,
+ gakula@marvell.com, rkannoth@marvell.com, sbhatta@marvell.com,
+ bbhushan2@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, sumang@marvell.com
+Date: Fri, 18 Dec 2026 02:38:40 +0000
+Message-ID: <179756152005.3147.10363784904370496010@kernel.org>
+In-Reply-To: <20261214233809.55946-5-nshettyj@marvell.com>
+References: <20261214233809.55946-5-nshettyj@marvell.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,70 +66,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-KCSAN reported a data race between rhashtable_walk_enter() and
-rht_deferred_worker() while dumping an nf_tables set during a resize:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-  BUG: KCSAN: data-race in rhashtable_walk_enter / rht_deferred_worker
-  write (marked) to 0xffff888006df14f0 of 8 bytes by task 11 on cpu 0:
-   rht_deferred_worker+0x1289/0x1860
-  read to 0xffff888006df14f0 of 8 bytes by task 64 on cpu 3:
-   rhashtable_walk_enter+0xa7/0x1b0
-   nft_rhash_walk+0x152/0x630
-   nf_tables_dump_set+0x7fe/0xbe0
+Critical: 0 · High: 2 · Medium: 1 · Low: 0
 
-rhashtable_walk_enter() reads ht->tbl using rcu_dereference_protected()
-under ht->lock and adds the walker to the selected table's walker list.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-However, rhashtable_rehash_table() publishes the new table before
-acquiring ht->lock. This allows the pointer load in
-rhashtable_walk_enter() to race with publication of the new table.
+- [High] The fix is incomplete for unaligned UMEM pools, and correct
+  aligned-mode behaviour depends on a recent helper change that the…
+- [High] On OcteonTX2 (CN9K) silicon, otx2_init_hw_ops() picks
+  otx2_hw_ops because CN10K_LMTST is not set.
+- [Medium] Before this patch the LPB size for XSK RQs was
+  DMA_BUFFER_LEN(rbsize), normally 1920 bytes.
 
-Move the publication into the existing ht->lock critical section that
-invalidates walkers on the old table and queues its RCU callback. This
-keeps ht->tbl stable while rhashtable_walk_enter() registers a walker,
-while preserving RCU publication for lockless readers.
+--
 
-Tested in a 4-vCPU QEMU/KVM guest with KCSAN enabled:
-CONFIG_TEST_RHASHTABLE (4 concurrent threads) passed, and 3/3 isolated
-runs of 1,200 nf_tables set resize cycles with concurrent dumps (~173k
-dumps total) triggered 0 rhashtable KCSAN reports (vs. 4/4 baseline
-runs reproducing the race).
+octeontx2-pf: size the RQ buffers to the XSK frame for zero-copy queues
 
-Fixes: c6ff5268293e ("rhashtable: Fix walker list corruption")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
-Note for net-next: netdev/net-next additionally sets old_tbl->dying = true
-under ht->lock. When merging, keep that assignment immediately after the
-new table publication inside the critical section.
+For RQs that have an XSK pool, this patch takes the RQ lpb_sizem1 from
+xsk_pool_get_rx_frame_size() instead of the page pool buffer size. It
+also clamps the value to the maximum of the 12 bit field. The intent is
+to stop the NIX from writing a received frame past the end of a UMEM
+chunk.
 
-The new rhashtable_flush_and_free() helper in net-next (4a8e2951642b) has
-two similar publications outside ht->lock that will be addressed in a
-separate net-next follow-up patch.
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> index a8d4848595369..b476c86792658 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+> @@ -887,9 +887,18 @@ void otx2_sqb_flush(struct otx2_nic *pfvf)
+>  
+>  int otx2_rq_init(struct otx2_nic *pfvf, u16 qidx, u16 lpb_aura)
+>  {
+> +	u32 lpb_sizem1 = (DMA_BUFFER_LEN(pfvf->rbsize) / 8) - 1;
+> +	struct otx2_pool *pool = &pfvf->qset.pool[lpb_aura];
+>  	struct otx2_qset *qset = &pfvf->qset;
+>  	struct nix_aq_enq_req *aq;
+>  
+> +	if (pool->xsk_pool) {
+> +		u32 frame_sizem1 = xsk_pool_get_rx_frame_size(pool->xsk_pool) / 8 - 1;
 
- lib/rhashtable.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Severity: High]
 
-diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 500c45cd1..0713c6c67 100644
---- a/lib/rhashtable.c
-+++ b/lib/rhashtable.c
-@@ -346,10 +346,10 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
- 		cond_resched();
- 	}
- 
--	/* Publish the new table pointer. */
--	rcu_assign_pointer(ht->tbl, new_tbl);
--
- 	spin_lock(&ht->lock);
-+
-+	/* Serialize publication with rhashtable_walk_enter(). */
-+	rcu_assign_pointer(ht->tbl, new_tbl);
- 	list_for_each_entry(walker, &old_tbl->walkers, list)
- 		walker->tbl = NULL;
- 
+Can this size still overrun the chunk for a UMEM registered with
+XDP_UMEM_UNALIGNED_CHUNK_FLAG?
+
+xsk_pool_get_rx_frame_size() measures the frame from the XSK data
+start. The address given to the NIX is rounded up first:
+
+otx2_xsk.c:otx2_xsk_pool_alloc_buf() {
+    ...
+	*dma = OTX2_DATA_ALIGN(xsk_buff_xdp_get_dma(xdp));
+	/* Adjust xdp->data for unaligned addresses */
+	delta = *dma - xsk_buff_xdp_get_dma(xdp);
+	xdp->data += delta;
+    ...
+}
+
+otx2_aura_init_ptrs() posts XSK buffers without OTX2_HEAD_ROOM, and the
+RQ has first_skip of 0. So the NIX starts writing at the rounded address,
+and only frame_size - delta bytes are left in the chunk. lpb_sizem1 does
+not subtract delta.
+
+In aligned mode, xsk_pool_get_rx_frame_size() returns
+ALIGN_DOWN(frame_size, 128), which comes out equal to frame_size - delta.
+In unaligned mode, xp_init_xskb_dma() does:
+
+	xskb->dma = xskb->frame_dma + pool->headroom + XDP_PACKET_HEADROOM;
+
+Here frame_dma comes from an arbitrary fill address, so delta (0..127)
+has nothing to do with the frame size.
+
+Take 2048 byte chunks, UMEM headroom 256, and (addr + 512) % 128 == 1.
+lpb is programmed as 1536 bytes, but only 1409 bytes are left after the
+rounded pointer. A 1514 byte frame would then be written 105 bytes past
+the end of the chunk. It would land in the next UMEM chunk, or past the
+end of the UMEM for the last chunk.
+
+Nothing in otx2_xsk_pool_enable() rejects unaligned pools. Could the
+worst case shift (OTX2_ALIGN - 1) be subtracted for unaligned pools? The
+pointer rounding could also be dropped, or unaligned pools rejected.
+
+Aligned mode is only correct because of the ALIGN_DOWN(frame_size, 128)
+in xsk_pool_get_rx_frame_size(). That was added by commit 1ee1605138fc
+("xsk: respect tailroom for ZC setups"), which came after efabce290151
+in the Fixes tag. Without 1ee1605138fc, the helper returns
+chunk - 256 - headroom.
+
+Take a stable tree without that commit, aligned mode and headroom 300.
+lpb would be 1488 bytes, the pointer would move from chunk+556 to
+chunk+640, and only 1408 bytes would be left. The NIX could then write
+80 bytes into the next chunk.
+
+Should this dependency be noted for stable, or handled in the driver?
+
+> +
+> +		/* lpb_sizem1 is a 12 bit field */
+> +		lpb_sizem1 = min_t(u32, frame_sizem1, GENMASK(11, 0));
+> +	}
+
+[Severity: High]
+
+On CN9K silicon, is the NIX still told about more space than the chunk
+holds once XSK buffers are refilled?
+
+otx2_init_hw_ops() picks otx2_hw_ops when CN10K_LMTST is not set. Its
+refill callback always adds OTX2_HEAD_ROOM, including for buffers that
+come from otx2_xsk_pool_alloc_buf():
+
+otx2_txrx.c:otx2_refill_pool_ptrs() {
+    ...
+	while (cq->pool_ptrs) {
+		if (otx2_alloc_buffer(pfvf, cq, &bufptr))
+			break;
+		otx2_aura_freeptr(pfvf, cq->cq_idx, bufptr + OTX2_HEAD_ROOM);
+		cq->pool_ptrs--;
+	}
+    ...
+}
+
+cn10k_refill_pool_ptrs() and otx2_aura_init_ptrs() both skip the
+headroom for XSK pools:
+
+	ptrs[num_ptrs] = pool->xsk_pool ?
+			 (u64)bufptr : (u64)bufptr + OTX2_HEAD_ROOM;
+
+The new lpb_sizem1 assumes the NIX writes from the aligned frame start.
+Take 2048 byte aligned chunks with UMEM headroom 256. lpb is 1536 bytes,
+but a refilled pointer sits at chunk+640, which leaves 1408 bytes. A
+frame of up to 1538 bytes could then be written up to 128 bytes into
+the next UMEM chunk.
+
+The XSK RX path also reads from xsk_buff->data and not from
+cqe->sg.seg_addr. On CN9K, these refilled buffers would therefore
+deliver data at the wrong offset.
+
+The mismatch in otx2_refill_pool_ptrs() is older than this patch. Since
+this patch aims to close the chunk overrun, should
+otx2_refill_pool_ptrs() be changed to match cn10k_refill_pool_ptrs() as
+part of the fix?
+
+[Severity: Medium]
+
+The LPB size can now be smaller than the NIX maximum receive length.
+Does that make the hardware split packets across buffers on XSK RQs?
+
+Before, the XSK RQ LPB size was DMA_BUFFER_LEN(rbsize), normally 1920
+bytes. That is always above maxlen while XDP is attached:
+
+otx2_common.c:otx2_hw_set_mtu() {
+    ...
+	req->maxlen = mtu + OTX2_ETH_HLEN + OTX2_HW_TIMESTAMP_LEN;
+    ...
+}
+
+With MAX_XDP_MTU, maxlen is at most 1538. With 2048 byte chunks and a
+UMEM headroom of 512, the new LPB size is 1280 bytes. A standard 1514
+byte frame would then be split over more than one LPB buffer from the
+same aura.
+
+The XSK branch of otx2_xdp_rcv_pkt_handler() assumes one buffer per
+packet:
+
+	if (pool->xsk_pool) {
+		xsk_buff = pool->xdp[--cq->rbpool->xdp_top];
+		if (!xsk_buff)
+			return false;
+
+		xsk_buff->data_end = xsk_buff->data + cqe->sg.seg_size;
+		act = bpf_prog_run_xdp(prog, xsk_buff);
+		goto handle_xdp_verdict;
+	}
+
+When a packet is split, this code would:
+
+- deliver only the first segment to the AF_XDP application.
+
+- pop one xdp[] entry and increment cq->pool_ptrs once. The aura would
+  lose a buffer for each extra segment, and RX would eventually stall.
+
+- let the pool->xdp[] LIFO drift away from the buffers the NPA aura
+  hands out. Later CQEs would then map to the wrong xdp_buff.
+
+otx2_xsk_pool_enable() never compares xsk_pool_get_rx_frame_size() with
+the programmed maxlen. Should pools whose RX frame size is below maxlen
+be rejected there? The other option is for the XSK RX path to handle
+multi-segment CQEs.
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233809.55946-1-nshettyj%40marvell.com
