@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578265;
-	b=LvfX9+Y43AMXQWSnoFTHE7Noalo4z+jOzsZJofTFJPszNTwpmwOXK7eD3RZGZy7pwcGJ
-	 7FyuhLCZSoEsGs0s/w9bCgAIRlXaCJQMaWCqZemnAa2X7yTov/DFUqttRQidy9t+IS0Jj
-	 t6fq4AoPURI8yrvCTqLzQ3GX8PwXn3bst1aGCjRMQTMK6l07FlzZclADPFBud9je5wLtj
-	 wGsbUqpakSIhW/hHkvqNFz5GOjCuVkJk/sHE/7CfSf+D+zd3GZHv8wLeBmrtlMcVfzZhs
-	 /mB3vUQdl2bwU2pO3/bT7QT4yk8rFEq3NE+1tH3ve3pgJYjf5R0/GnQQXViNw0+8NaQ==
+	t=1797578294;
+	b=nUskh8RjF1iqQdZMPgizO4UL+iwKq3ztgMvydvebibv1kpVXhceRMGPIjdVECOGFkJq5
+	 /ldEeVU6CIG9Os47N+AxRK3nkCYtu2mTzkxBA9CNO/gjqWmHRb7G+oe21M0x1IoCjoB7M
+	 bFsrN6W5fiP57I0qcAPe1JUhHEVUKdVxvZlooa/gYQMNLBO17DT3oMvDCBbTl8oo/9C8r
+	 AWqrXywxgjD1N89WLiD+gjWruklu1LlONErFWyu0DHDTwyT+cv9OSObLGdUMmJ7SeTaGN
+	 vwJge7ymIOcHiSXvAxv4eUzD2nDFm29mtv5c8iRF6dDm5o4LSYCa507nSJGPCoT8DQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578265;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YIVBCqsB0cxPYBog1pMPwL40evCfZrMn+NVyGx8HtBg=;
-	b=qPJYWVwxJAGYY5ubaRpkGUxF1lHG9CL6edqkkBfqaOcyVF5fgkuXWIIcF6fPoRK7L3hN
-	 h/C96qqFl/0BsfQ0DDoyd05QRDDfJBRTSn7l4IJr5lgzAB6jGQEVgDGBINkDfLbn3kK/y
-	 ritWyV6T/ZZ8/ksiO9N3TB+8Rq04B93k1+FQWYCQxTQY5P94zsQJ5uYiigwqJw6ZIj/Kv
-	 rovXAomFUo+AL0xT3p5pjJX9oowxWd6nfA2XworL7H/sIqRR6aGU95gmfDbJNemSubLek
-	 DXs7deDnhXTH8MSHrNXrt8UPTdFvtg/ElqXa5cJCUQAW2s6Llt0uS5t2fO2zMPlUhNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578294;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
+	b=1E+JnwmZVqC7zJ2v7+MfyD9yZTNSOuR2ZhblxQJ8Fvd3PDYRdmh4DmepOH97QcRjuaO6
+	 nGHRFih134ITJ4/WeEpVAwLQnH2BkgBVPA2QeNmekeOmjeY/x/503jYP7JoF61Dyl88Ca
+	 jFDmKAB0PijDDG4X6J8eB9QbHD4Ma8vD31Ce3h9NMU7449d2fbJtqUw5/QZw0e9M7VNZb
+	 V7uoWSMmzjGysjWYZMPlwKhvMxhD0g2p0rgkVCho98M7xpr1PTfStgHmZ+nJZ5EywK68j
+	 rF1emSSxKFuq9QUdInGAOLZkshFXzlrP3HSSn6BycR6ZeFtdzc1CpiRcZlbSokl5aPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg+zEk9u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE4606A32D;
-	Fri, 18 Dec 2026 07:17:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3A6606A32E;
+	Fri, 18 Dec 2026 07:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg+zEk9u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68EE61F000D9;
-	Fri, 18 Dec 2026 07:17:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94631F000DA;
+	Fri, 18 Dec 2026 07:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578265;
-	bh=YIVBCqsB0cxPYBog1pMPwL40evCfZrMn+NVyGx8HtBg=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Dg+zEk9u/4UtRrX9jhN1l6953bP9xo3yzfIzmDze4TL2dP8SHMpM6qpVqyVmprxIf
-	 ItRV7+PZLqdNK9Y6kObEUboBZjRuPbkb6OHs8YJJYn5dPqIzQX7QSZ/Z0ijexik7Y0
-	 6lgvHO19Eyc6qhLxgmFOifhriqaA/POXgWoAM9nqmE1fS1IGqrkn+9iSb0Qxw5c49V
-	 Ai+mmSk9199bFjF5tu65VaEwVMlOomiQWk+/aHGOvTihfpKujj0U4V2m3suWWmYB8l
-	 ZVfk7KgkPlD0kJHrhxMUJg1oIRboLIt3hmOx5W+SqQwdYoc2erfL7MGCMEe9TuAljs
-	 FB0/mblKfuvCA==
+	s=k20260515; t=1797578294;
+	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HhH1g2dRpcJdvcCQE+3I16KgzySYSC/RJzG2akWvMxPFUSsvWFVcV0eFeYno2OtUO
+	 TNmaFhwquYrd9p7omzW0p2tKFs2Zctf2VqV0vlbtI77b3a47u2nQ1slHvFsw3YvAcL
+	 ts3YuoetiNqlV7r+haeTFn0hLepfZOvm7zq/fSfDGnEfcSHbKIRVrEhIQyrGTX0eSI
+	 yQ8q5WrOtvjQ4MAlWzNjAfi9P42o/sNv00VnV+RYk4OoQh6cS4VR7UnkKi4frgterx
+	 6ZV85rpEIC0M9exOPM5nfDMY3DHfgrfVD/mTDbqtk2EzcO6yKRhcWQJhdNWyeWXQTx
+	 wVta9pgAn+qpQ==
+Date: Fri, 18 Dec 2026 08:18:11 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org, 
+	Paul Boddie <paul@boddie.org.uk>
+Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
+Message-ID: <20261218-bald-antelope-of-conversion-eb9a8b@quoll>
+References: <cover.1796976210.git.hns@goldelico.com>
+ <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,390 +60,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 2/3] tpm: Introduce Qualcomm TPM driver
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, 
- Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>, 
- Jason Gunthorpe <jgg@ziepe.ca>, linux-arm-msm@vger.kernel.org, 
- op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, 
- linux-integrity@vger.kernel.org
-In-Reply-To: <20261120-tpm_qcom_driver-v5-2-3d9321ace107@oss.qualcomm.com>
-References: <20261120-tpm_qcom_driver-v5-0-3d9321ace107@oss.qualcomm.com>
- <20261120-tpm_qcom_driver-v5-2-3d9321ace107@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 12:47:33 +0530
-Message-Id: <179757825319.126338.2950667791858631824.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=11781;
- i=sumit.garg@kernel.org; h=from:subject:message-id;
- bh=skKARkakNwIptwh9THCQHlbAbjh4fXE2vKNSJVf8U/c=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJV7glo+k9huuKw2y561v+2wlUq/68863XcluT+f07XX
- NunZrdDO0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAiRz4yMlybu/Bq38GkjfxX
- 3L8tXn1HzXqN7rzTdq/Ej9VYCrabrNjP8L9k5TK9L/8XzncWNMnfrMfd92/D+x1Cmfuf3ToyqTw
- z/RQrAA==
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
 
-> Add a TPM chip driver for platforms where a TPM 2.0 instance is
-> implemented by a Trusted Application (TA) running in Qualcomm's Trusted
-> Execution Environment (QTEE), reachable over the QCOMTEE object-IPC
-> transport.
+On Fri, Dec 11, 2026 at 09:03:27AM +0100, H. Nikolaus Schaller wrote:
+>  .../bindings/clock/ingenic,cgu.yaml           | 52 +++++++++++---
+>  include/dt-bindings/clock/ingenic,x1600-cgu.h | 71 +++++++++++++++++++
+>  2 files changed, 115 insertions(+), 8 deletions(-)
+>  create mode 100644 include/dt-bindings/clock/ingenic,x1600-cgu.h
 > 
-> The driver discovers the qcom.tz.tpm TEE-bus device, opens a session
-> with the TPM TA, and register with tpm interface. This exposes the TA
-> through the standard /dev/tpm interface and the existing tpm2 command
-> layer. OS need not be aware underlying TPM instance is dTPM or fTPM.
-> 
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
->
-> diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-> index 5f672f2c01b0..05d704ed3632 100644
-> --- a/drivers/char/tpm/Kconfig
-> +++ b/drivers/char/tpm/Kconfig
-> @@ -243,6 +243,15 @@ config TCG_FTPM_TEE
->  	help
->  	  This driver proxies for firmware TPM running in TEE.
+> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> index 509df06b9c9d8..4babab0d06321 100644
+> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> @@ -28,10 +28,49 @@ select:
+>            - ingenic,jz4770-cgu
+>            - ingenic,jz4780-cgu
+>            - ingenic,x1000-cgu
+> +          - ingenic,x1600-cgu
+>            - ingenic,x1830-cgu
+>    required:
+>      - compatible
 >  
-> +config TCG_QCOM
-> +	tristate "Qualcomm TEE based TPM Interface"
-> +	depends on QCOMTEE
-> +	help
-> +	  This driver provides interface to run TPM instances with Trustzone
-> +	  having Qualcomm TPM TA running in Qualcomm TEE.
-> +	  The mechanism uses the object-IPC based transport provided by
-> +	  QCOMTEE.
-> +
->  config TCG_SVSM
->  	tristate "SNP SVSM vTPM interface"
->  	depends on AMD_MEM_ENCRYPT
-> diff --git a/drivers/char/tpm/Makefile b/drivers/char/tpm/Makefile
-> index 5b5cdc0d32e4..471cbf49afd2 100644
-> --- a/drivers/char/tpm/Makefile
-> +++ b/drivers/char/tpm/Makefile
-> @@ -45,5 +45,6 @@ obj-$(CONFIG_TCG_CRB) += tpm_crb.o
->  obj-$(CONFIG_TCG_ARM_CRB_FFA) += tpm_crb_ffa.o
->  obj-$(CONFIG_TCG_VTPM_PROXY) += tpm_vtpm_proxy.o
->  obj-$(CONFIG_TCG_FTPM_TEE) += tpm_ftpm_tee.o
-> +obj-$(CONFIG_TCG_QCOM) += tpm_qcom.o
->  obj-$(CONFIG_TCG_SVSM) += tpm_svsm.o
->  obj-$(CONFIG_TCG_LOONGSON) += tpm_loongson.o
-> diff --git a/drivers/char/tpm/tpm_qcom.c b/drivers/char/tpm/tpm_qcom.c
-> new file mode 100644
-> index 000000000000..4be939134ea1
-> --- /dev/null
-> +++ b/drivers/char/tpm/tpm_qcom.c
-> @@ -0,0 +1,410 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + *
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/sizes.h>
-> +#include <linux/slab.h>
-> +#include <linux/tee.h>
-> +#include <linux/tee_drv.h>
-> +#include <linux/tpm.h>
-> +#include <linux/uuid.h>
-> +
-> +#include "tpm.h"
-> +
-> +#define QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS	5
-> +#define QCOMTEE_OP_CLIENT_ENV_OPEN		0
-> +#define QCOMTEE_MSG_OBJECT_OP_RELEASE		GENMASK(15, 0)
-> +
-> +#define QCOMTEE_TPM_OP_SEND_COMMAND	0
-> +
-> +/* UID of the "qcom.tz.tpm" service */
-> +#define QCOMTEE_TPM_UID			81
-> +
-> +/* Max buffer size supported by TPM TA */
-> +#define TPM_QCOM_REQ_RSP_SIZE		SZ_4K
-> +
-> +#define QCOMTEE_TPM_GET_TA_VERSION_ID	0x1000U
-> +#define QCOMTEE_TPM_TA_VERSION_MAJOR	GENMASK(31, 16)
-> +#define QCOMTEE_TPM_TA_VERSION_MINOR	GENMASK(15, 0)
-> +
-> +struct tpm_qcom_ta_version_req {
-> +	u32 command_id;
-> +} __packed;
-> +
-> +struct tpm_qcom_ta_version_resp {
-> +	u32 status;
-> +	u32 command_id;
-> +	u32 version_num;
-> +} __packed;
-> +
-> +#define QCOMTEE_TPM_TYPE_ID		0x80000U
-> +#define QCOMTEE_TPM_TYPE_DTPM		0x6454504dU
-> +#define QCOMTEE_TPM_TYPE_FTPM		0x6654504dU
-> +
-> +struct tpm_qcom_type_req {
-> +	u32 command_id;
-> +} __packed;
-> +
-> +struct tpm_qcom_type_resp {
-> +	u32 command_id;
-> +	u32 status;
-> +	u32 tpm_type;
-> +} __packed;
-> +
-> +/*
-> + * dTPM SPI transfer optimization:
-> + * TRANSFER_START before a burst of commands, TRANSFER_END once done.
-> + */
-> +#define QCOMTEE_TPM_TRANSFER_ID		0x2U
-> +#define QCOMTEE_TPM_TRANSFER_END	0
-> +#define QCOMTEE_TPM_TRANSFER_START	1
-> +
-> +struct tpm_qcom_transfer_req {
-> +	u32 command_id;
-> +	u32 transfer_state;
-> +} __packed;
-> +
-> +struct tpm_qcom_transfer_resp {
-> +	u32 command_id;
-> +	u32 status;
-> +} __packed;
-> +
-> +struct tpm_qcom_private {
-> +	struct tpm_chip *chip;
-> +	struct device *dev;
-> +	struct tee_context *ctx;
-> +	struct tee_param_objref tpm_svc_obj;
-> +	bool is_dtpm;
-> +};
-> +
-> +/* UUID of the QTEE-bus device representing the TPM TA. */
-> +static const uuid_t tpm_qcom_uuid =
-> +	UUID_INIT(0xaabcb593, 0x7083, 0x5536,
-> +		  0xac, 0x27, 0x3d, 0x2d, 0x89, 0x41, 0x9d, 0xdb);
-> +
-> +static void tpm_qcom_release_object(struct tee_context *ctx,
-> +				    struct tee_param_objref object)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +
-> +	inv_arg.id = object.id;
-> +	inv_arg.op = QCOMTEE_MSG_OBJECT_OP_RELEASE;
-> +	inv_arg.num_params = 0;
-> +
-> +	tee_client_object_invoke_func(ctx, &inv_arg, NULL);
-> +}
-> +
-> +static int tpm_qcom_get_client_env_obj(struct device *dev,
-> +				       struct tee_context *ctx,
-> +				       struct tee_param_objref *client_env_obj)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[2] = {};
-> +	int ret;
-> +
-> +	inv_arg.id = TEE_OBJREF_NULL;
-> +	inv_arg.op = QCOMTEE_ROOT_OP_REG_WITH_CREDENTIALS;
-> +	inv_arg.num_params = 2;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_INPUT;
-> +	param[0].u.objref.id = TEE_OBJREF_NULL;
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT;
-> +
-> +	ret = tee_client_object_invoke_func(ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev, "get client env obj failed: ret=%d, invoke_ret=0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EIO;
-> +	}
-> +
-> +	*client_env_obj = param[1].u.objref;
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_get_svc_obj(struct device *dev,
-> +				struct tee_context *ctx,
-> +				struct tee_param_objref client_env_obj,
-> +				struct tee_param_objref *tpm_svc_obj)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[2] = {};
-> +	u32 tpm_uid = QCOMTEE_TPM_UID;
-> +	int ret;
-> +
-> +	inv_arg.id = client_env_obj.id;
-> +	inv_arg.op = QCOMTEE_OP_CLIENT_ENV_OPEN;
-> +	inv_arg.num_params = 2;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[0].u.ubuf = (struct tee_param_ubuf){ .addr = &tpm_uid,
-> +						    .size = sizeof(tpm_uid) };
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_OBJREF_OUTPUT;
-> +
-> +	ret = tee_client_object_invoke_func(ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(dev, "get TPM service obj failed: ret=%d, invoke_ret=0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EIO;
-> +	}
-> +
-> +	*tpm_svc_obj = param[1].u.objref;
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_send_command(struct tpm_qcom_private *pvt_data,
-> +				 void *req, size_t req_len, void *resp,
-> +				 size_t *resp_len)
-> +{
-> +	struct tee_ioctl_object_invoke_arg inv_arg = {};
-> +	struct tee_param param[3] = {};
-> +	u8 locality_arg = 0;
-> +	int ret;
-> +
-> +	inv_arg.id = pvt_data->tpm_svc_obj.id;
-> +	inv_arg.op = QCOMTEE_TPM_OP_SEND_COMMAND;
-> +	inv_arg.num_params = 3;
-> +
-> +	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[0].u.ubuf = (struct tee_param_ubuf){ .addr = &locality_arg,
-> +						   .size = sizeof(locality_arg) };
-> +	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_INPUT;
-> +	param[1].u.ubuf = (struct tee_param_ubuf){ .addr = req, .size = req_len };
-> +	param[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_UBUF_OUTPUT;
-> +	param[2].u.ubuf = (struct tee_param_ubuf){ .addr = resp, .size = *resp_len };
-> +
-> +	ret = tee_client_object_invoke_func(pvt_data->ctx, &inv_arg, param);
-> +	if (ret < 0 || inv_arg.ret != 0) {
-> +		dev_err(pvt_data->dev,
-> +			"send_command invoke ret: %d, err: 0x%x\n",
-> +			ret, inv_arg.ret);
-> +		return ret ?: -EINVAL;
-> +	}
-> +
-> +	*resp_len = param[2].u.ubuf.size;
-> +
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_get_ta_details(struct tpm_qcom_private *pvt_data)
-> +{
-> +	struct tpm_qcom_ta_version_req ver_req = {
-> +		.command_id = QCOMTEE_TPM_GET_TA_VERSION_ID,
-> +	};
-> +	struct tpm_qcom_ta_version_resp ver_resp;
-> +	size_t resp_len = sizeof(ver_resp);
-> +	struct tpm_qcom_type_req type_req = {
-> +		.command_id = QCOMTEE_TPM_TYPE_ID,
-> +	};
-> +	struct tpm_qcom_type_resp type_resp;
-> +	int ret;
-> +
-> +	ret = tpm_qcom_send_command(pvt_data, &ver_req, sizeof(ver_req),
-> +				    &ver_resp, &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(ver_resp) || ver_resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	dev_info(pvt_data->dev, "TPM TA version %lu.%lu\n",
-> +		 FIELD_GET(QCOMTEE_TPM_TA_VERSION_MAJOR, ver_resp.version_num),
-> +		 FIELD_GET(QCOMTEE_TPM_TA_VERSION_MINOR, ver_resp.version_num));
-> +
-> +	resp_len = sizeof(type_resp);
-> +	ret = tpm_qcom_send_command(pvt_data, &type_req, sizeof(type_req),
-> +				    &type_resp, &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(type_resp) || type_resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	switch (type_resp.tpm_type) {
-> +	case QCOMTEE_TPM_TYPE_FTPM:
-> +		dev_info(pvt_data->dev, "TPM type: fTPM\n");
-> +		pvt_data->is_dtpm = false;
-> +		break;
-> +	case QCOMTEE_TPM_TYPE_DTPM:
-> +		dev_info(pvt_data->dev, "TPM type: dTPM\n");
-> +		pvt_data->is_dtpm = true;
-> +		break;
-> +	default:
-> +		dev_err(pvt_data->dev, "unsupported TPM type: 0x%08x\n",
-> +			type_resp.tpm_type);
-> +		return -EIO;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/* fTPM does not implement this command and to be invoked via dtpm only. */
-> +static int tpm_qcom_transfer(struct tpm_qcom_private *pvt_data,
-> +			     u32 transfer_state)
-> +{
-> +	struct tpm_qcom_transfer_req req = {
-> +		.command_id = QCOMTEE_TPM_TRANSFER_ID,
-> +		.transfer_state = transfer_state,
-> +	};
-> +	struct tpm_qcom_transfer_resp resp;
-> +	size_t resp_len = sizeof(resp);
-> +	int ret;
-> +
-> +	ret = tpm_qcom_send_command(pvt_data, &req, sizeof(req), &resp,
-> +				    &resp_len);
-> +	if (ret < 0 || resp_len < sizeof(resp) || resp.status != 0)
-> +		return ret ?: -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +static int tpm_qcom_cmd_ready(struct tpm_chip *chip)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +
-> +	if (!pvt_data->is_dtpm)
-> +		return 0;
-> +
-> +	return tpm_qcom_transfer(pvt_data, QCOMTEE_TPM_TRANSFER_START);
+> +allOf:
 
-As per your reply to Amir on v2, TRANSFER_START is only an optimization hint
-for the dTPM SPI transfer. Do we really want to fail every TPM command if
-it fails? tpm_try_transmit() aborts the command on a cmd_ready() error,
-while the go_idle() return value is ignored anyway.
+allOf goes to the end, before additionalProps.
 
-> +}
-> +
-> +static int tpm_qcom_go_idle(struct tpm_chip *chip)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +
-> +	if (!pvt_data->is_dtpm)
-> +		return 0;
-> +
-> +	return tpm_qcom_transfer(pvt_data, QCOMTEE_TPM_TRANSFER_END);
-> +}
-> +
-> +/*
-> + * The raw TPM2 command in @buf is sent directly as send_command's UBUF-in
-> + * param and the raw TPM2 response is read back from its UBUF-out param.
-> + */
-> +static int tpm_qcom_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
-> +			 size_t cmd_len)
-> +{
-> +	struct tpm_qcom_private *pvt_data = dev_get_drvdata(chip->dev.parent);
-> +	struct tpm_header *header = (struct tpm_header *)buf;
-> +	size_t resp_len = min_t(size_t, bufsiz, TPM_QCOM_REQ_RSP_SIZE);
-> +	int ret;
-> +
-> +	if (cmd_len > TPM_QCOM_REQ_RSP_SIZE)
-> +		return -EIO;
-> +
-> +	u8 *response __free(kfree) = kzalloc(resp_len, GFP_KERNEL);
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: ingenic,x1600-cgu
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: External oscillator clock
+> +            - description: 32 kHz RTC clock
+> +            - description: 12 MHz USB PHY reference clock
+> +        clock-names:
+> +          items:
+> +            - const: ext
+> +            - const: rtc
+> +            - const: clk12m
 
-This bounce buffer isn't needed. qcomtee copies the input UBUF into its message
-before the invocation and copies the output UBUF back only after it
-completes, so you can rather pass @buf directly for both:
+"phyref" for example. The frequency does not matter, it's the input
+name.
 
-	ret = tpm_qcom_send_command(pvt_data, buf, cmd_len, buf, &resp_len);
 
-and drop the kzalloc() and memcpy() below.
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              enum:
+> +                - ingenic,x1600-cgu
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: External oscillator clock
+> +            - description: Internal 32 kHz RTC clock
+> +        clock-names:
+> +          items:
+> +            - const: ext
+> +            - enum:
+> +                - rtc
+> +                - osc32k
+> +
+>  properties:
+>    $nodename:
+>      pattern: "^clock-controller@[0-9a-f]+$"
+> @@ -58,6 +97,7 @@ properties:
+>            - ingenic,jz4770-cgu
+>            - ingenic,jz4780-cgu
+>            - ingenic,x1000-cgu
+> +          - ingenic,x1600-cgu
+>            - ingenic,x1830-cgu
+>        - const: simple-mfd
+>      minItems: 1
+> @@ -66,16 +106,12 @@ properties:
+>      maxItems: 1
+>  
+>    clocks:
+> -    items:
+> -      - description: External oscillator clock
+> -      - description: Internal 32 kHz RTC clock
+> +    minItems: 1
+> +    maxItems: 5
 
--Sumit
+I don't get why 5. Your devices have either 2 or 3.
 
--- 
-Sumit Garg <sumit.garg@kernel.org>
+>  
+>    clock-names:
+> -    items:
+> -      - const: ext
+> -      - enum:
+> -          - rtc
+> -          - osc32k # Different name, same clock
+> +    minItems: 1
+> +    maxItems: 5
+
+Best regards,
+Krzysztof
+
