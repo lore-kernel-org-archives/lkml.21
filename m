@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797560650;
-	b=U71IsjqyaAc6tLvLdLA1NIk6Fzisj23OUjolq0aYULyEd/8q2gCKkrdH/fNufzfLsUPg
-	 DrANXJNqVJNbX5qjEvQ4xk7/fOgLRIw5E06tvC6XK65BONeqbhaEUMEjHq6LDyG5b5/6o
-	 /SK8AsYRzahYYZbMapcyQ0IxcSIeSCVQgCU8cxRgp+eLBd8S9oMm3zashdvQL2D7+1zVI
-	 JJOGGd9meCEnDgd/yAVntubLZAgtwbyVSySBAL6VIclce/33N7jK9aFi6BP7ZMq0Y05wl
-	 h7MAk6g/x+ltFOjoR1+dD6gZwqP3cv3TQhrzs+GXwkKtbvkANSbfoNlk3Uu++XsPBkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560650;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
-	b=OM7LuHkRGw/yFleZcLWXL2lhDBeQ9qnljgeQ23SdSyI0saV2vyrJmHrp3virbadUv+jQ
-	 JIha4fPbGdbu65qNWMlVtTMy57j4yDAyEMbP+kpcVuTiIonMi7mP30HI8FMrZaTr4jlWZ
-	 Yc0iHmMPtvNgLmzXj8od0aK5dm7vW3lllZP+S1l8nD5rFYO2cvM1hZvcgIortcb00bJMK
-	 FxsLEkxjriLkyk/yUbUzZRiUvBK/XMN0rvsow1TPM6F+xUELn1OFr7tY+OmB+Jl/c+D5E
-	 PEbHUk2xUU5CiLln6Tg6XG1Zq5XH406CcuqfLS3fqauxc6OphgWdWniXAism9gfTUUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aEOas/vG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39496606A32F;
-	Fri, 18 Dec 2026 02:24:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEOas/vG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797560649;
-	b=lFLQtftTbUv19DEGM7iSIKrYeiH/T1gNlVaDYowS9UgHSuUhZLbprspjTmbxQ1nKDEvV
-	 vqKE64nSmDQfN/ULG3G4l/Z5+CJLXNFQqcQ7GXlfeGR1GDNdopuor0685GP6++j+TaiEz
-	 H//r26k2UWjIoC2AC3FP1bXDVMhZ1T5OoQWnv4sg9MGWR45o+oD7B2Ai7q5m5n94z1A8T
-	 BGqZl7SjY+ANf7vQOFXUDaVvi6pAHx/bYPvMAxO6a1J5vuktel01ZTbQhUeAmhGtErSoQ
-	 eTZGQYX8jteERW9obCSFNF5dJ/xr4zHYdUclDLoCNOkOVglSpIkA86owP3qUl6zeFcw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797560649;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
-	b=JqEDMNao7f4rQVHLw7BUL7Zb3Dc7eWRPocPJkMdCcnYu2qFlwdJ6UT3y4Q+10OFuX/6Z
-	 RCQb8mfWgaM96PZ1eP3pGns+xZmJZ/Z+KaoYlucoe33GuwD8wKN0D7yB1O58OKcS/2Z7c
-	 JeOLi0aF0eQwTV/7Z+gNVeIAOnvvdB5h0QUF9huVPHYNT0Yrm4bY2lUL0EZ2XkYgVIFwJ
-	 aQsw7/rKEAAmA36MF2uuYObwNm1ksR0u+CXudxwO01XNlPb2tahb9nz9OAPd9hCiUVIfc
-	 5NBpbDa6n3TZpb43c0u6WC6QRL95Ld5qcrPqlgNKy+saB797Ppk5qtR4wU1Lu8qEtNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797560655;
+	b=2kwNTBrjhAP3GIbpyw6VNGx6ljBfkfi8VQXa7WNYw76hcVPR9Vhhm1B0P2eA2bLSDUTS
+	 V2ymZDmZ6LJFCzHaDQBjp5H0hlnMG4CV6NOalpwhl9u48vUeupEjVDVTC33eND0X7KlMr
+	 P+nrHL+IJDI57zfsBFF3ZsQcEr2o5dWFG5W/iNqc3xLRhzcFVg7OxTrT84vnwR9XvC/MO
+	 rGUHUBido1CCFAzVT782arAi6e4gOMBDRFSge0t9kZhMn+Z6uvizyvXhFV/zYgADRPhzE
+	 oD3X2oHmdHQiGv2WKkRV6Fc7xhNLqLkNduUhxK3325b5UVBIy4pFCSKiurKcWy/v0/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560655;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MMJ2f9WCPY670OLLwCn0naSD6KDKdA44KkmkiFSUEIE=;
+	b=DrYfomY+QMSDb0GcPBnEB7uZ9lrD0156+LL+mWH7Mi+ergLbAnkTPArWIcp+wautRpST
+	 7ufvf5AMixXs+f0oJQduF+rSJKcqxIIhYzNSj8iK5+Z4uPoc8x4IHca8KiLUEpv0touDv
+	 3ywCJv0T7NIV5t0xoMzOwUukVKI/qjct3qcX1wZ38fYZNxmR+pLEg/rAtJV7ZyHP4xx/z
+	 YyqlEx5zK9niHumtGgxsjKPSSud1sO5DUxJ54haveLLxGJ1r+TfVR/Exsy1J5cmo+vU+Q
+	 3xZC4de9OqXPHCkRZhzc0WV65i7U7fBIx0K8+jHbzfqW8hDGNW5GPWOSJTv7lqnfpzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=KOM6eksz;
+	arc=none smtp.remote-ip=115.124.28.2
+Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 159C81F000DB;
-	Fri, 18 Dec 2026 02:24:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560649;
-	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aEOas/vGyLtW32yQ21EeInIhZHr/buLYBZlzHHW1j/hVTmA4vLy/+eDBDPSO7Yzo9
-	 YBXSinlyfnm8f7nDDfPAT8nAmZPQN3+b3RcHpwru5P/XtCkhZei9hbdJ4VXAE4ilt2
-	 0LEE7W2kJPFPAgvl6PpqN6HCJo2uDJL3oO52/JuP2hyj77I1vabjTV6v3xXAf8XVnM
-	 9ZpPY7mbw+sVX3YMb4p4Vj8yJMrLXGhpm9v85hlJGJ2hn59U8hzHLzHzoonHsNRVUB
-	 nOz4PvOMWzX5Txfjj6QxuBnc/n9sSZHIhd6IeYxZiuqNh5F7aC3C/LvVm3RPLZaxu7
-	 ygveX+HEZG0eg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 933F44228E;
-	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 02:24:04 +0000
-Subject: [PATCH v6 1/2] dt-bindings: thermal: amlogic: Add A9 thermal
- bindings
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED85606A334;
+	Fri, 18 Dec 2026 02:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED85606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=KOM6eksz
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797560646; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=MMJ2f9WCPY670OLLwCn0naSD6KDKdA44KkmkiFSUEIE=;
+	b=KOM6eksz7d0bxRMd+ClXKCq7aDdEh/0IRceEwBdNBsWVQQyrW5B70jHxc5gpzb5IDJEDObJc0Hru+CpnN5XdNZm7Nn9aH84A3vGs6uG0wgK/3g0xOmpVt1+mWqFbQ8Y/tl8soFD4ORQWI9zLlP7+TVtewNCzM+MCagbuRB63zmc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436351|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0141607-0.00371255-0.982127;FP=16097666468026019822|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQdrWzr_1797560645;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQdrWzr_1797560645 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:24:06 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: slicoss: make the firmware size checks match what the loader reads
+Date: Fri, 18 Dec 2026 10:24:05 +0800
+Message-ID: <20261218022405.136461-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,69 +65,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-a9-thermal-v6-1-7e7896eff6c7@amlogic.com>
-References: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
-In-Reply-To: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797560646; l=1127;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=Y8e9QwMEkNm+I8Ugx+tdktreJd/FPjVjHhzjpv82ZBc=;
- b=XtIBWUGmkqufnqzEdQOajTv7gjSsIfHeYMMIPiwTBGxlNzzIwinEYZx/pgXi52vxV3k3u+V1R
- PaSJewLwFbcA9gWKudAnHJ7JfWgFxHkRjGcIfJi83NjaCSAndD4df4z
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Both firmware loaders read more bytes than the size check they perform
+allows.
 
-Document the thermal controller compatibles for the Amlogic A9 SoC.
+slic_load_rcvseq_firmware() reads one 4-byte instruction word and one
+instruction data byte per sequencer instruction, that is five bytes per
+iteration, after having read the instruction count itself:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+        4 + 5 * codelen
+
+but it only rejects firmware whose size is smaller than codelen + 4.
+
+slic_load_firmware() sums the section headers and the contents into
+datalen, while the code area it reads is longer than that: one instruction
+word is read before the first pass, and the second pass reads an
+instruction word before each section, in addition to the section contents
+again, so it reads
+
+        datalen + 4 * numsects
+
+bytes.  The sum in datalen is also 32 bit wide, so section sizes taken
+from the image can wrap it and pass the check.
+
+Compare the required bytes against the image size without wrapping, and
+leave room for the extra instruction words.
+
+A userspace copy of the two loaders, given a 64-byte sequencer image with
+codelen = 60 (the loader reads 304 bytes), a 68-byte main image with one
+56-byte section (the loader reads 72 bytes) and an 80-byte image with
+three 16-byte sections (the loader reads 88 bytes), is reported by
+AddressSanitizer:
+
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  READ of size 4
+  0 bytes to the right of 64-byte region
+
+Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
- Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/alacritech/slicoss.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-index e72cb39ac635..11f00c4e34fa 100644
---- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-@@ -23,6 +23,7 @@ properties:
-           - const: amlogic,g12a-thermal
-       - enum:
-           - amlogic,a1-cpu-thermal
-+          - amlogic,a9-thermal
-           - amlogic,t7-thermal
+diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+index c1949ca060ca..238d839c0b84 100644
+--- a/drivers/net/ethernet/alacritech/slicoss.c
++++ b/drivers/net/ethernet/alacritech/slicoss.c
+@@ -1070,7 +1070,7 @@ static int slic_load_rcvseq_firmware(struct slic_device *sdev)
+ 	codelen = slic_read_dword_from_firmware(fw, &idx);
  
-   reg:
-@@ -84,7 +85,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: amlogic,t7-thermal
-+            enum:
-+              - amlogic,a9-thermal
-+              - amlogic,t7-thermal
-     then:
-       properties:
-         clocks:
-
+ 	/* do another sanity check against firmware size */
+-	if ((codelen + 4) > fw->size) {
++	if (codelen > (fw->size - 4) / 5) {
+ 		dev_err(&sdev->pdev->dev,
+ 			"invalid rcv-sequencer firmware size %zu\n", fw->size);
+ 		err = -EINVAL;
+@@ -1111,7 +1111,7 @@ static int slic_load_firmware(struct slic_device *sdev)
+ 	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
+ 	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
+ 	const struct firmware *fw;
+-	unsigned int datalen;
++	size_t datalen;
+ 	const char *file;
+ 	int code_start;
+ 	unsigned int i;
+@@ -1156,10 +1156,11 @@ static int slic_load_firmware(struct slic_device *sdev)
+ 	}
+ 
+ 	/* do another sanity check against firmware size */
+-	if (datalen > fw->size) {
++	if (datalen > fw->size ||
++	    fw->size - datalen < 4 * numsects) {
+ 		dev_err(&sdev->pdev->dev,
+-			"invalid firmware size %zu (expected >= %u)\n",
+-			fw->size, datalen);
++			"invalid firmware size %zu (expected >= %zu)\n",
++			fw->size, datalen + 4 * numsects);
+ 		err = -EINVAL;
+ 		goto release;
+ 	}
 -- 
-2.52.0
-
+2.50.1
 
