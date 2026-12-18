@@ -1,104 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582738;
-	b=lvMCrAuXRJBfIMbny46tAqEeo8xmLBzpj6SIRhFQ/VLP0OyoAsdrzawRod9XMHN7vED+
-	 +Ww5fae+S4UzaGevD0YN4aU6YUShe22ybVpCQmCUAR7Xv0eF/S72tshmw9Wq+uBlIRB0S
-	 RHkFp1EhY7LIGF4kG4cBqjN9XSznibTfREfQKcgmmPMxPGSKCAoUB1SJycgNI4zARLzS1
-	 ZmJcbg7HGjH5jZ41ROTV5nwV9D2dchyHHdaSWwhG6yd99EUC1UntkyUK2cuJoVNh2tr5g
-	 N8RDTdk9xBWJDG3hTBO8F6YrayGqTdaxgenph3gjwCrO+uo2TOx+TFfc7wi8r2KOPXw==
+	t=1797582736;
+	b=RdEb6/hVDHFkGaoSbQ0xzegRe0+cQRohiO34Ky5OJ3JqBd4E37DZAiCyypr91GEbhBgi
+	 3JmeDsr9LlEs3O+8riOpO8SGLOabeI8mzXkoij/xA3Q88wmsUSD3mhRlQdvPtiQAqoRTj
+	 fgmA0naROyJflsXUT1Y+uWUydNe7RnP1RaldV4h1tFbyN4tttZwVEwi7QZ0ZftVwI4P90
+	 84U1QnqsvdUe6TQBHPTbTZ8XD5LDuSZVr8y1JREb651MBLJDAdhnezWBW6JYa+9MkIwMY
+	 LdGMC9IHbsMSuBiGcbcJF6xWUZoTCsXHxiW96r4tVEMVyJq9nt78uXmx2cwrQHIJDNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582736;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
-	b=Pro1E+JnvZBbtLdA+VGCSryTMvV4Vw6K8jcwqqeSlJJ26Y6mqHVPCZ0u3rZC6bNj8Xr8
-	 iIbYOe6eXgMCaEecWr+L5jfseI2+4+bYojUjywM+Ay2gKdCv5d0OGwKQnCM49aQSpcwXc
-	 wsEWM7Sco2TGNfI4uT50WmIuuksB/fQx5iiU3lDpLvr7p+FOoq9Ei8q/tgrQsNvzSb9j2
-	 TSVPZHTtE2Dyxjb2NkBk+PeQB8zbqtl5y+rTOPWy8QSi7C5BaMDjJLQ07tnzbT4ERD1St
-	 VGzNzdSEXGRWQDq8F7Stbtxi9USWjJeWrGW3pMDQZzxx93/6l3TrF/cf45h4oXKU4JQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
+	b=Ahkq+lzNDiFn1ihcBpS67X8npBbY3aVioYTVzUAwd/ZG9r3XcLypgMLaiO3mZo+fvHbP
+	 d0SR8kXfpA0hcPbS5RqwR9ijYRlj7nCvwlo9bYY26s1VX558wn4KnoZ6PntOsSHnV4EuO
+	 SQ3muhYSnTRJDZuswDPcaqb1sVr9AtOG5KB9Hz9uV69F1akqN/iyF5kCwz5vHCa9/VJLj
+	 59zBn6BfhoO9N0cNQJ3EDoO+B2v61An+tARWG7RIccekATIP3daS/mUs8VI56EWYJATId
+	 VGiYE/kS/+1r93vci0XXDgBRGnkaBduyVU/8GRd86jlW2gDwmSwSlkQYCOKkoAvmPGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUUo6F0k;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaoPSyw3;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CA8606A680
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CA8606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17C3606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17C3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUUo6F0k
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so235677f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XaoPSyw3
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1658005a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582736; x=1798187536; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
-        b=aUUo6F0kAzNICEtea4YIDgMFVlXf9/yHaQcLiHSwKXWR6YBcZLiC/Hl+7xmfsPD+x7
-         Qqn7VrapKVgZIZSPwIN9Blx4zRr68WLBxxvyLV3eM+fGV7uwKwsfwNksOyPHoKZ5pphH
-         Y6rMrqLgccfK5kUyAw2WPdS9Jafp0bljri2wQM31punQXAX0Lf/cB/FQjKu13S9j5j/u
-         Dy9zX6d0O6vz3HwfoXXnmrbL+vF4Kixp0rR926tXia+8MQZtqT2jOz+Ct1Orjd0EvEI1
-         +HXICSBmrsmxaml/Goi6Zvh56G+vB9QoT6QBgHTJCRQNe/JzD503DI7GRA6+gtNyETX4
-         LOcQ==
+        d=gmail.com; s=20260707; t=1797582735; x=1798187535; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
+        b=XaoPSyw3fioIwsF9rMTQqJ6+a8dwCQsnngjuFtibRi/mFCkzxT3eRh0FHZk/tIncq8
+         2SuM72Tl+zWnHo5MsRy9XzDkvF4M37n+fLLYcL98AJTZebftawc0FEN2uVLoXJNgFo/q
+         2VnNr1L+wcAnQWY2NLByfF6idyuKe9RWa6eSvOdtlzPvubKUM42guZobBZifwA3kl9RV
+         o+GFVvoza5oOQiXpC2vjKKQ4kTH7ibwFpaAo9p9MUoQ7C65b8rCd5D3AqtcQuaw8CFKI
+         ZBzwoz+TFhBWAvPsf+yqMdNgc7p+d/tI0k6s/L9YNT5IulrDsZDAppRPKpO9kfD3o7Gl
+         ecKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582736; x=1798187536;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
-        b=eSIlOr2/Ds5QWQrq+ZenSNqsfhw8ZgM/NFirGTdQAwbDj0jT8WKWlHDChKmB1/jI6c
-         +JLN4oTxeC9TxXNCj7KZ2NTdPbbuyCTzT8vbIh82x0Z6jUYj8CnOv0thMal1eFLv/PWP
-         Sqfj5dpqVcJ9EMk6KCkaDmDH+qZp+LN7j5m4Jg/r9CoZB7Qu3Srye2fuGVeC2BKPe9Uw
-         wKgoBSeQKXdjGNI3C4jFmEL/S/+mKGuaefGJrky04tOky7eQdQnmjRMe5FJ+0OVRIrYP
-         Nvph6r9xcy7xHyCi853M4w6kpwLb0bHRAuP4oX01ASUh5Y+S2Zr6S2Roa2Ib6e9WtjZQ
-         naQw==
-X-Forwarded-Encrypted: i=1; AL+hErFjvYUz5EiO2yND+GiyT1RJyMRHqjsRjFWtiZDFR6bQYLo9d7RFv3zS/gNMEOqoWW8RHQBvXxGmuVFQ8OM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRifI7tpn+qMgEzg28RxVPYUcUwAbRf9wCjBc3RWgsABCwNwe3
-	TlXwpiwTfgsby5TQ3RpBk1RfRCQsKvzyhYMg2bmDrF1KJ9KxMZOE1vBO
-X-Gm-Gg: AZFdTZdwzT1IwuZy8aQ2zaZtcgdxxdFhkc76sjdaDqo0MwWgUKd4xyxG+jwqpdI1aMn
-	dpP7wgbnRQ0+VwJLdZhmVcQCdqJUr2wAVSgOv3KaJC14M76icvggLHxuP/8nRw2JldNDX0xVBF8
-	mHb6WxA8Fu3rLZ8lD9yASZSC4Nebsrj2H6fpgY9TvnOjAhxeI4JLTjObjW+spDGMy0Z+1ZZZXTR
-	hhIyNItfTBOqCxy9LMaGT4KNnWsm20tuPjq+kXw9cZV43HB6GrxHLW0uKNc3i9hAuLl+wPhvXLg
-	4A4qETnF3Yc/riiIx+5i+W9z11FpCrNIyQZ7hvtdR1I4HUioTrLLRsXrOsk6i1HdJHCsZGSWKFb
-	BNIysbXAE5r9sdsZPm2Cst0dz/57Zcb/eMhFSPTCNUI79LbaIo80seRXLCddmxQJAdKc/odTcn/
-	W7ZyD5baD6goxL0qR3LKskh3IG4qJOblLFaGEYCGWSNPMVz9HEVbM04AwNE3UdSJznIZcMT0umt
-	1lro32s0VDk+PwzL/WRgE/pxZ3oWLJlv0Nvvjv604NivGLnVeQ7EUHYlzvltCQa9pQViNe4d4cy
-	6OcE/w2sD+qEXTstY6x2P3SY8s83byc7gWXnvcXSBqUHgvKgGWxh/PvisPowwO7KsuO/m4Ev
-X-Received: by 2002:a05:6000:2dc9:b0:4b5:7aed:6812 with SMTP id ffacd0b85a97d-4ec1d0dd3a7mr8511347f8f.4.1797582736228;
-        Fri, 18 Dec 2026 00:32:16 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm19556541f8f.14.2026.12.18.00.32.14
+        d=1e100.net; s=20260707; t=1797582735; x=1798187535;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tn3FVqKe/yKIhv5/FqLZTILdsmjosLVe5Z0M3qQD2pc=;
+        b=fDO/3dZsIH+rQC3kNufByDYyajvUac4JU2gM5CfMrqW6bZWyCKtkyz85o/U91SBrOU
+         okS4aWW19zXGRFyMEXLxt2hNvFljaXdQq5LkJF1Xw9f6ahttYr+KzdUOOaLvg68i79LN
+         V6bcR0SbqEqYM7pRVKAf+/7BaYkblOIZ+K7lx5toEeXOUcI1pg8PJP1cm72UEOIRfHIA
+         Bm5oiZS+X4a8jj2F6MiQiCuQRQsBsn+uFsyeRwACBkURmaJnc7nch7lZEsVnjE9lGX7+
+         JrVRC+M3aei/GCTfZFGf4vCtf9+WVSwbYo4VC9KBEWJTr9Fxek7g0vgCvlAa1r56qo6v
+         koBA==
+X-Forwarded-Encrypted: i=1; AL+hErEnl0Ei65JfUV/M+Ui8A5wEfeNkJQ2374gyEccgPGFj6dCnKTP4LVmgVyA6+wINmAh3oDtLZbjaGAiV7ow=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGec7j9Quv4RH0lDvYdlSTapGgvU+dbENqxWHj3cHQPRlGIuw8m
+	pIkCwBsm5PZO53C5wVoEwANK1mmGJ1BCc8TyvbjcbRspr1cryGNREHg3
+X-Gm-Gg: AZFdTZfgLaJFYd5nDIwjZ0pW6bGBHG0j7mdBgeiVuluC5AK/JUO2+HlQlSTutfMRLMJ
+	6k6WscLVtzwUMUtBVyhjHv1fo4glsOZYeb5s42gdsoEyqTvRF0Lda2/UvxFZyIcUzFoqpqj5Xi0
+	GWqMGLvGleutT0eBnM58kyw4002MBgexVQNT22/olulCi8w7PceLYIxSp4D4cpcSYBBT/WPhJ1+
+	v0mPNUsEQYlIQxobW8U+4YVBp7W7dXv2MWTFmaSOeSn8cxljZ68Taj7kY49/H1fey7ZPK0KHXe1
+	SR97uJm+0s3AxVdNH2UgBI7Eky9+UL33gWeSZqGVKiN80hyB1LqglZYKBwu2DW5cbHVKEwNdq9/
+	N4xl8gC00pWj8t2eDHxcdHlHw270Cwe8wNem5MGp/ODyDKBIR405X+Mls3MaBLdXsLh5jZxD7g8
+	Q84w+sb543YWWV5qvVq09+A6d1YRjKAa8KKic4KkmCo3UMeUrJuVJyZup3Tn5aJLSk7e5JODvP7
+	oteQ7LbsZNQJq4FzKNJJ0qOJW4TS3pniKzsl+6kmV6yuDo7cOG355uruEGCzkaSeqMzpnmnwgKo
+	pA/Avjjx4xkhqrdsVJCGGVxn64TnxbFUSp57C17xDDocI5nEy6pkqFaH84FOxhpqVNt0FoDFE0o
+	8MAx+fz3E0aWi0WERo/sZ1gFdpiy6zDuF3uxTYlDZ5fYzenY=
+X-Received: by 2002:a17:90a:f16:b0:3b9:85c5:9ad9 with SMTP id 98e67ed59e1d1-3b985c59b2bmr1736510a91.25.1797582734710;
+        Fri, 18 Dec 2026 00:32:14 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm20085767a91.3.2026.12.18.00.31.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:32:15 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	devicetree@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
+        Fri, 18 Dec 2026 00:32:14 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>
+Cc: Matt Gilbride <mattgilbride@google.com>,
 	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3] riscv: dts: allwinner: d1s-t113: Add UART compatible
-Date: Fri, 18 Dec 2026 09:32:13 +0100
-Message-ID: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 3/3] rust_binder: report EPROTO for transaction-stack protocol errors
+Date: Fri, 18 Dec 2026 16:29:36 +0800
+Message-ID: <20261218-binder-batch3-2-functional-v1-20261212-v3-3-512a2b726c6b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
+References: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,92 +120,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
-"snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
-of each UART from its FIFO Clock Control register: 64 bytes on UART0,
-256 bytes on the others.
+Rust Binder reports EINVAL when a reply has no matching transaction or
+when a synchronous transaction encounters an inconsistent transaction
+stack. C Binder reports EPROTO for these protocol violations, which is
+visible through BINDER_GET_EXTENDED_ERROR.
 
-The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
+Use EPROTO for the corresponding stack checks in
+pop_transaction_to_reply(), top_of_transaction_stack(),
+transaction_inner() and reply_inner().
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Cc: stable@vger.kernel.org
+Acked-by: Carlos Llamas <cmllamas@google.com>
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-The compatible is documented in tty-testing by commit 1a0defaa83220
-("dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1"). The
-driver change is commit 031a3d6de3fb2 ("serial: 8250_dw: configure the
-Allwinner D1 UARTs"). With that binding, dtbs_check of the T113 and D1
-boards is clean.
+ drivers/android/binder/thread.rs | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Changes in v3:
-- Sent alone, for the sunxi tree [Krzysztof Kozlowski].
-- The binding and the driver change now come from James Hilliard's
-  series, so patches 1 and 2 of v2 are dropped.
-- Link to v2: https://lore.kernel.org/r/20261217100130.2445917-4-angelo.compagnucci@gmail.com
+diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
+index 71cad241acb4..141a65a11856 100644
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -367,10 +367,10 @@ fn push_work_deferred(&mut self, work: DLArc<dyn DeliverToRead>) {
+     ///
+     /// The `thread` parameter should be the thread containing this `ThreadInner`.
+     fn pop_transaction_to_reply(&mut self, thread: &Thread) -> Result<DArc<Transaction>> {
+-        let transaction = self.current_transaction.take().ok_or(EINVAL)?;
++        let transaction = self.current_transaction.take().ok_or(EPROTO)?;
+         if core::ptr::eq(thread, transaction.from.as_ref()) {
+             self.current_transaction = Some(transaction);
+-            return Err(EINVAL);
++            return Err(EPROTO);
+         }
+         // Find a new current transaction for this thread.
+         self.current_transaction = transaction.find_from(thread).cloned();
+@@ -1271,7 +1271,7 @@ fn top_of_transaction_stack(&self) -> Result<Option<DArc<Transaction>>> {
+         if let Some(cur) = &inner.current_transaction {
+             if core::ptr::eq(self, cur.from.as_ref()) {
+                 pr_warn_ratelimited!("got new transaction with bad transaction stack\n");
+-                return Err(EINVAL);
++                return Err(EPROTO);
+             }
+             Ok(Some(cur.clone()))
+         } else {
+@@ -1405,7 +1405,7 @@ fn transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResu
+             let mut inner = self.inner.lock();
+             if !transaction.is_stacked_on(&inner.current_transaction) {
+                 binder_debug!(UserError, "got new transaction with bad transaction stack");
+-                return Err(EINVAL.into());
++                return Err(EPROTO.into());
+             }
+             inner.current_transaction = Some(transaction.clone_arc());
+             // We push the completion as a deferred work so that we wait for the reply before
+@@ -1439,7 +1439,7 @@ fn reply_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> BinderResult {
+                 UserError,
+                 "got reply transaction with bad transaction stack"
+             );
+-            return Err(EINVAL.into());
++            return Err(EPROTO.into());
+         }
+ 
+         info.to_tid = orig.from.id;
 
- arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-index 13b1e57166040..ab023fd1b26f8 100644
---- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-+++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-@@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
- 		};
- 
- 		uart0: serial@2500000 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2500000 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-@@ -334,7 +334,7 @@ uart0: serial@2500000 {
- 		};
- 
- 		uart1: serial@2500400 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2500400 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-@@ -347,7 +347,7 @@ uart1: serial@2500400 {
- 		};
- 
- 		uart2: serial@2500800 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2500800 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-@@ -360,7 +360,7 @@ uart2: serial@2500800 {
- 		};
- 
- 		uart3: serial@2500c00 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2500c00 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-@@ -373,7 +373,7 @@ uart3: serial@2500c00 {
- 		};
- 
- 		uart4: serial@2501000 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2501000 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-@@ -386,7 +386,7 @@ uart4: serial@2501000 {
- 		};
- 
- 		uart5: serial@2501400 {
--			compatible = "snps,dw-apb-uart";
-+			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
- 			reg = <0x2501400 0x400>;
- 			reg-io-width = <4>;
- 			reg-shift = <2>;
-
-base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
 -- 
-2.53.0
+2.43.0
 
