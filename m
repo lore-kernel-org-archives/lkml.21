@@ -1,66 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621982;
-	b=H7Y4Khf+f2vP5u4624X8HKJrDLQzs6mPISazqIFddLGoVXw3dI6XZ3elTpNIvrGzKPu9
-	 PTt5n/vrjtQWN6n7pUICsoqGeBEKbKv5fH4miGWi2vH/I5ur5K+6xrfd4tFB0/IjH9niJ
-	 +rIroFj4Mq4vetesdewJiU5un5PDl09fJB11r9zRMXkkV00NREAHzpnZgTiTXIt7eQ07p
-	 IqF3bmraot9GAoyyFPpNGMcK4Aavd8UOJ8tHmmCUdZdbmi2SSkAgnEwJNEi+tMQw+ezpO
-	 X21zKgJSiEgTTINn2GUkwm1O3hNrM0d+dcpso5ecKKzawIqW2LwfGkNlXoQS68uCYEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621982;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tY2XyvKPe4vLQ+UtwMKfCw8ticwog4f8ey7nZ72inzM=;
-	b=BUjPMcXFPio5YSJSbXRwcDKeUeMUOIc/I+k52ZcoQo5f3r5HM987PJ0mxT8Y+PUq99UW
-	 CiQo6trNOMwcT49qUCccCHdKcPWyzXVAb43daEUYjDTtuYdcGr91iZYQAQJa+d8rzjCT5
-	 mgMLO4kvd18gmLeLmxzeTMLAonPON83EvSi+fogAhe2sVKsiaV11DCVdFJ36eu1sRvBA2
-	 ayd9h44YqqpDrQ0WZURuvcyLIvqHwmLXR1VvuOyDCaxi7F/oQLrpQ0hI6BZUAYZRKg1tn
-	 Pg7+mVFmBvCTOifPLOv03CXqyLjjRHXUlZRoW6dxT0p4dHzhaiBD+aJ5w0FbnCG0p/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Jh4LVvFZ;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797622027;
+	b=VdM6q6Fv2o1jnFQfKQD4zrpArCxBhP42yA2Kq+R1q0u/TTHgDuYB8LNssyta+scLP4/Z
+	 1CrBT3Rl+/hdAPtZOIaMgfVdpPV0+cY6feJh8r6zgzR/6t4ZH+nGbejRJETu1lgSmofsX
+	 n+u8oOc5BJv6nPfgwBNPDom3dlfgoPmjVyojBkQzx96QC7MNJy8jgLKgm4N8kJaqUoYfP
+	 ko3a/Opl3Y0sDrck+dg19epKP9bEszSKORmwG1w2nVkYKQoqKu+KsJYy/YNFGHfK7IOs/
+	 +VnKkOFIcNqlqkkV9qIjxAlFiIvsayMZdeZZx3SEWlgAxXSEVLzkEikJZmbAos0sqdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622027;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 Content-Type:Content-Disposition:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ZtWsGSvKybxL04Yji5fGfESLZZkmfZ3vuZV0s+vwacU=;
+	b=4BkSHZhlk7hNUUlMyhs6OSn+BY6sc72O5wDaI61pVkl4h72QLBpkqkvaHwMX6Cpfgt4T
+	 WHct87LSKl4sD0JCLEE5li7U3M6W3jryd4te9lkndd0Hbfd3tgdQs/HjM0W98y9gcrh9j
+	 0MpsRuI434qeBFNCDGTrPVyWw7+L1OklkU3GiReec6di2W6IoLP2P2LfCqWf3KZvs2cDa
+	 3ZMSDwDb9UdOr8upa0LIx0VFZocpKFtq30qUxl7jafpMVX7p1Abupje4JXiYm+l58+az0
+	 1FbNQ9fb5dMBp+oxqT8h+MbB/D/sl0JTp/lIZLBha6EiwE/aTznFw061IgYAnA/yk0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zu5DOFuJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF41F606A680;
-	Fri, 18 Dec 2026 19:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF41F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B119B606A680
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:27:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B119B606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Jh4LVvFZ
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jrd1T2Btxzlfvpw;
-	Fri, 18 Dec 2026 19:26:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797621978; x=1800213979; bh=tY2XyvKPe4vLQ+UtwMKfCw8t
-	icwog4f8ey7nZ72inzM=; b=Jh4LVvFZ2ur3NUj8BqDi84f8dVaJ6yt3ZbHHXe95
-	l+yPP/AzJzlFFV+27UsyfzRetO59zHmWMfePBFSHlsKygUuofIbGCG60hMldvFKA
-	Lbbhj5Vo6ygEpM6FW3Oi9Y1v+1Y4G7p7y8QKpoJWxW9StapcqAlUKMDMkHhQgD9o
-	LohaOY/+eGub5Wb7iLIS//x9yY9gLB0ttHIC3Jm7Ht1iDBK1HB5ylCDY3HIwhbUk
-	eitYRSB7iC/bO9h88NmxzHBztIJxql6zCHhyTiAxPrXhyDoTMTCq580d5ScAjPOy
-	FEFyd7Zwyhz5lWQ0f2g4GxX3ON5EMpoc+uStGkfnhR9GRg==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id UiVqLCmyOQB7; Fri, 18 Dec 2026 19:26:18 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jrd1Q0GMYzlfvpM;
-	Fri, 18 Dec 2026 19:26:18 +0000 (UTC)
-Message-ID: <41193ca1-d362-4b5b-baf7-5ada6a51deea@acm.org>
-Date: Fri, 18 Dec 2026 11:26:16 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zu5DOFuJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797622026; x=1829158026;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=wKw1cY23OAO/P7qPt7o8jlkxzC7oezumbY2o1kUIips=;
+  b=Zu5DOFuJPEtxAoLZfPpyQYmgD2gQQqKpkt+dxQrbazBc4ez2xONzCNJw
+   xLDDhiKiYBQJFlXvwU8x1qLT/h132h8Je3CXwO4V6TXjspNNqYsdRYHwF
+   q5Gfp9yekMbFd8eSp4VWgHxshMcil6ODvM8N8YJEHcnVBSXi5mtLexiTb
+   OFj6m/1EBGayTckw13y+KOhSs1CF+NQ2MFyJXYwNTgbyMjuEC+Droxh6M
+   X6+KOxBGqjvWMSKV/cV9kpZS39L7RmskzWpGlM2cVs5DZ3i20d6ip1BBR
+   papghX+IK5NCMXCylh2k6ulH49+2RdLl7kajI3F56qb4Vq2vxVgN5eANS
+   w==;
+X-CSE-ConnectionGUID: cYZLS3xIRZ2gYQN9EkaMjA==
+X-CSE-MsgGUID: TmQ1ih/CTMe32EbUs6FhQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="189866"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="189866"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 11:27:05 -0800
+X-CSE-ConnectionGUID: 0tlEbdrYRpGDyoLhloTR3Q==
+X-CSE-MsgGUID: DBsHIdc/SX+izLbpOt52Gg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="9625188"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 11:27:04 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 11:27:04 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 11:27:04 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.12) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 18 Dec 2026 11:27:03 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Nb64aRodjbVEEoM92Z6InL9doFJZUUC/G4VnaG3MYapa8jsmb9vRDI2BHW/5gTfjeOfTj5KWSoF5NyO2iJRmFXv+3AMdK5EaOvPUJbRYJpHgGB6qGohg40oV1mz0iMzPRJJrPlvk9aHsMpfUXIHB8SlX0hYn05Y2FbAI7JX3RNyaUhBec09rEWN6hXMfEhysil2TXaz30MOxY8jVdpabkJs3FoCeHj/egTSMl23YTMy9/2KP7sdKQOAwI12b9YLPjfaJswb2v1WYEGhwSUIuDHnSIcTT73RyopZgc4Z+UzE6vusYaYmKOq26VlExr2auHEPWPRoptd4xlotWJMZQlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZtWsGSvKybxL04Yji5fGfESLZZkmfZ3vuZV0s+vwacU=;
+ b=FuvELlqn6u5j8GKIsZ/BPkdn2DTJBS8zKS/9k4Uhc9Wka0MZcv66LaiScyEyfocllqDpFZ4AYF6RRxXpaFDxOktjJ+Y2XkKQdBr+7rTTjQE0vcxDYqIykmPqODOPrwYKwjLvRy1JN2mzWWPE1f3WBoTt+MtP7YRfb4oQz+29NtgPND7XoGKBPhFvEAVDZHrtRy67Nu368PJ3MOsW+8Tkb25uMyK3u76sAAIjyOz9YLWtinCc+UcD7wWI3YWGfe6oXPuYXYsHefzrH8VuqtYYb3uNaxcvAdOLPqd2jvPKZRGIRFB373QSyvfboLrJiHjWzK4PiU7jErEBmNfeirAAZw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by IA4PR11MB9033.namprd11.prod.outlook.com (2603:10b6:208:566::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 19:27:02 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::f57:a372:5509:48c3%7]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 19:27:02 +0000
+Date: Fri, 18 Dec 2026 11:26:58 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+CC: <dave.jiang@intel.com>, <linux-kernel@vger.kernel.org>,
+	<nvdimm@lists.linux.dev>, <vishal.l.verma@intel.com>
+Subject: [GIT PULL] NVDIMM and DAX for 7.5
+Message-ID: <ayWJAsZuB-KQ7kTx@aschofie-mobl2.lan>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-ClientProxiedBy: MW4PR04CA0101.namprd04.prod.outlook.com
+ (2603:10b6:303:83::16) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,103 +127,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: core: Gate HS200 on 4/8-bit hosts and reject 1-bit
- fallback
-To: Mo Elbadry <elbadrym@google.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Ivan Semenov <ivan@semenov.dev>, Alex Hu <alexyh@google.com>,
- linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <1797533676.series_3_mmc_hs200.00.elbadrym@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|IA4PR11MB9033:EE_
+X-MS-Office365-Filtering-Correlation-Id: 56519cf8-3ca0-433c-e7c1-08df5d3ce43d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: 7WZV8VDltqgPPGRdsT1gyBISliuN+J+t6Sf6UACbqd6b8i5dk1tXSBv0CzX3NI8iWjy0xFjljVXbnO9nLXlQx5XmhtjarIx+hWBd0GEYN+VLkfMDZQjXqWRALiL8NMNin6b7kYTdCxPHAwZtmI0LzO/X92EzrQ9rGIqemjDQKKIpDNKyc8HwNucrDYcHxjCzdcwohY7R8TnRqJfS976HQEqZK/fjhE9+oLAOKaYyrGnCEQEGYWSiwvOi6Kbixuax7Ohbwv/w08cAVy/Q4lvM9uolPDHf514bm1p220NprizU2o6GV/3IgunwSxFeutlXktdzwyXTTNyaKq9e/go6JqQ7D8OOg61RjqPfx6LmXZkUHcQDptueXLekL0VpK9R+fkaRSwbpGz/tFfv6jM1Fv+0x3CZ+0P2wyYWw1vWIvkh0X3luBqvcV6Thp3AnhMOxLgIJU//jUXNfuSU4q5of/RlgHzM2hL/eEPKexh8rfLdkub0P7KNofaPNPIbuopjMV8ivi/0hl+VdaOYtYkRyies4TiLs+46g+tyn/qUWtAjGWMznEAdsF3+XniLalQs72AcrQURUyEgkN+tqDZHuJ4pU9L2LvAWOpP5AKFSTaPWgrtMFm+dO+lRlhkD8qm1PRPqs27n70xksGFAWHkGX3JwMz52TAOuaQgfjFy6ouQM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?nRpe0kNo3EQnss/O1sQ0Mzc+5W075zuLMynoD0+rLuFzaX1Vyj7XU8z2SBb+?=
+ =?us-ascii?Q?MQBIFowpBXOyw9mZaxQFlcyIgmvJNUUMxITkAk7ILMZo32caTY1on0aXBlau?=
+ =?us-ascii?Q?93fS8tlCaxjjSBih04ITFXf8jHxe6D/5ByqyRiDnHpPGl8Ld15eoAYwlZYcw?=
+ =?us-ascii?Q?n6De9Kt6pXBIfACC1s2RF1CY6oHwWNWF6znVhxUg09CMpTWltRooQ5gffwrC?=
+ =?us-ascii?Q?bmSfAH1p9FNs/d5CTmshziZ+JafgwjHUUoWwuEK4Uuja22I8zTRAVXvs6oKB?=
+ =?us-ascii?Q?XQ+ygIlSkRIS5PV7MJvjYgUHILnxDm89m0Qa5cV1JSqbJgy8EtAp9f3GnhKg?=
+ =?us-ascii?Q?cqZI51L1nt2oiOG1jo9IsJ/yHN/Kva1XTuYzj0TtIPe6r1XMKQprQ8jeJBQC?=
+ =?us-ascii?Q?SD7GFfK/fCSz4gz5qNF53k95NU/YZNc0mqtS5b2ObhcFdIC2f2gycRASHWjq?=
+ =?us-ascii?Q?1aUc7bBCFiEbIK95GFsk9Amq+pTa2oGSmYHpziBdkPhAVmW/xHbJmLYdOlZY?=
+ =?us-ascii?Q?bUqnuS33AFeokHOdDAErQl2vesPR0cOBD+EVKp+bqbaDwwxJqQzVVm/+8s5r?=
+ =?us-ascii?Q?YyvGcIgD5hT+auCN3CiqS1YbXikRbzH5oc8S77J4rMkifYtCIw2bmOEXuXqu?=
+ =?us-ascii?Q?GiKl+6Hxuxt1wUCy90nw0OVTNPMoDxnutIwJnMdkSlxASScTiYq8V+R2aT7Q?=
+ =?us-ascii?Q?2l3ClgELTf7QRwx8zUj5bJP9TcbkPU82Crw3/f32SJYMKG7gBb3ec9Wq2zWQ?=
+ =?us-ascii?Q?UdVR2NTqW8pLkQhs8t9wxOHcmaU2TWmh/JkbvVgpppNhbY3cNCnpFWgLkCYq?=
+ =?us-ascii?Q?9NJFnOESEWUHLMxNXEmuPp390wFIIAJ/hbey/2RHPA/U67q03kgjS+bfTGGn?=
+ =?us-ascii?Q?nBdE6PaeejV2+PQcelMF3ifHQ/d8zVbsOwBVwZ2jGsdgDkcG7xvpJDhhWIBC?=
+ =?us-ascii?Q?THPC3ebBLkCWhYz+m/biaV+DbbaLMoX5Tn1i3BrvkTOIZDxOhSIQ8wFkdXbq?=
+ =?us-ascii?Q?FAglwE5ILbNF8q2OIYY2i7f+aGK3Ye8yL6uGpjZyUntUqU3At3CwYDEfCwGO?=
+ =?us-ascii?Q?1uISIi6rGAHYVBbdFHj37TG3UJVjKcs+bcMBBH8ldJbZ9uhRDDChsj6XQ6iL?=
+ =?us-ascii?Q?GiLeOGjK9Z41ZiXKA3ZMdM+12oZ1NTWRtjhAKH4zMq7FSbS+CIjSpHXirIoU?=
+ =?us-ascii?Q?0yiieCrxPqFG3ZcGGKAwLPNnuA9LYX9thq9w3ypNRCuK7/QMoyoVp5aLjhzf?=
+ =?us-ascii?Q?Oo1CTXCM1j2YgcOnbDqVVG76dZdI571kQ3BcfAkCxvZv7AyGKInV72HlAMbn?=
+ =?us-ascii?Q?VTBKwT6gly3aEnykGaUBio5Y8d8+h5jdapr0qeOpS2gNGvuQBQ+BCi63td2j?=
+ =?us-ascii?Q?NztYWiswyXIaQb6phdiR1wIrqeYB/yBJL/eTSYZ/EqMKqj1X9DLXiPcUOcj+?=
+ =?us-ascii?Q?8SyBune52wSFjY0xX4wjw+Noiuc5fg0+cBz89U/r+Ze+ifOkpEiArOxAjBdl?=
+ =?us-ascii?Q?MsDGuvJdouUo8v3+do0kR1ieHkq0RAl2V5YwJWKh71VvsTK0LVF9+l0v8hSn?=
+ =?us-ascii?Q?iBUTA6zZvkvtZcdhH00F6Bwtr1fPfpsDDAp2mAdRwUpCV4zHY86jybYNKS6D?=
+ =?us-ascii?Q?X6OMVUmTlDB2uHDqXSKHY6a7s36n8TYX8qManPszXBt8YRVB29WqWvWIwtli?=
+ =?us-ascii?Q?sjF4JFCLFnQbgxnRNsuISpg3ia4fgekbBAw7HK1v7OL/7+MXhHxmtEp8HrQ/?=
+ =?us-ascii?Q?J8hWsXUVvB2R2VydHMu6fN1rgW7PyfE=3D?=
+X-Exchange-RoutingPolicyChecked: krW0N8Np2UmJtRx1+wXrSS3i3+G9UpTlBbQLTjqsif/B3/nGO51et8r+CQ6prNFyIRAiOru+9oZHmJHsMVcVzJjD3D4S/LhUCur1s+/l2/ogbPwwqnxu4a87sFAWFxeMZ/yE9H3fWYr9v/XCw+Zk+LX9El87Nyts+N0bIb/rlSHipOmOF5Is1odFCeIIPfx8PHXYtmMM5L7OrkqHS9YPWjHOMr3JK2jXykfBNPutbBN9VMjRlV9SjwCnSy6RVgOPE7+MQZ3CN2wHxIzHVtAPPw1A4kw8ktXb+Ku8AszvQSp1NmIfVaWO9fXa/N5g25vnaAIyrZVnHkzVArr8r3eCIw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56519cf8-3ca0-433c-e7c1-08df5d3ce43d
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 19:27:02.1410
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2QUAuKwj+a3JV7Y7Mr+xMzuSkTvohiq6cvm/++QCOFUP+r0aK4y6dyQDPZpvbh3P71Cq4X6QQJ4aZnK//JDH7AKIF8HNJibd3fXfmh46WFo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9033
+X-OriginatorOrg: intel.com
 
-On 12/17/26 10:54 AM, Mo Elbadry wrote:
- > JEDEC eMMC HS200 requires a 4-bit or 8-bit data bus, but
- > mmc_select_timing() invokes mmc_select_hs200() even on 1-bit-only hosts,
- > and mmc_select_hs200() treats a 0 return from mmc_select_bus_width()
- > (1-bit fallback after 8-bit and 4-bit tests fail) as success. When that
- > happens, mmc_select_hs200() returns 0 without restoring the previous
- > signal voltage, and mmc_select_timing() skips clearing
- > EXT_CSD_CARD_TYPE_HS200 and skips falling back to mmc_select_hs().
+Hi Linus,
 
-The claim about 1-bit-only hosts is no longer true on mainline: commit
-e98f926e5a2d ("mmc: core: Validate UHS/DDR/HS200 timing selection for
-1-bit bus width") added a check to mmc_validate_host_caps() (called from
-mmc_add_host() before mmc_start_host()) that clears MMC_CAP2_HS200
-whenever neither MMC_CAP_4_BIT_DATA nor MMC_CAP_8_BIT_DATA is set.
-Furthermore, the early "return 0" in mmc_select_bus_width() for
-1-bit-only hosts predates commit ff3206d2186d.
+Please pull to receive NVDIMM and DAX changes for 7.5:
 
-The remaining issue -- mmc_select_bus_width() returning MMC_BUS_WIDTH_1
-(0) on a 4- or 8-bit-capable host after falling back to 1-bit mode --
-does look like a real regression from commit ff3206d2186d. Please narrow
-the subject and commit description to that case (and drop the second
-hunk; see below).
+    git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm.git tags/libnvdimm-for-7.5
 
- > Fixes: ff3206d2186d ("mmc: core: Fix eMMC initialization with 1-bit 
-bus connection")
+This is a small set of fixes: locking and alignment corrections in the
+DAX bus and pmem code, error handling fixes in libnvdimm security and
+pmem, and some housekeeping that moves Vishal Verma to reviewer and
+updates his mailmap entry.
 
-If this fix is intended for stable kernels (v6.8+), please consider
-adding Cc: stable@vger.kernel.org.
+These have all appeared in -next for 5 days or more with no reported
+issues.
 
- > Runtime testing on a 1-bit-only eMMC host has not been performed yet.
+Thank-you,
+Alison
 
-For the remaining bug, the relevant test configuration is a 4- or
-8-bit-capable host with MMC_CAP2_HS200 set and an eMMC wired for 1-bit
-mode (or otherwise failing 4- and 8-bit bus-width selection), not a
-1-bit-only host.
+---
 
- > Disclosure: An AI coding assistant (Gemini) assisted with drafting and
- > compile verification; the patch was reviewed by the author.
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-If Gemini also identified the bug, Documentation/process/
-generated-content.rst recommends noting that in the commit message
-itself (above the "---" line) rather than only in the changelog notes.
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
- >  	err = mmc_select_bus_width(card);
- > +	if (err == 0)
- > +		err = -EBADMSG;
- >  	if (err > 0) {
+are available in the Git repository at:
 
-Please consider writing this as an "else if (err == MMC_BUS_WIDTH_1)"
-branch after the "if (err > 0)" block instead of checking "err == 0"
-separately and relying on MMC_BUS_WIDTH_1 being 0.
+  git://git.kernel.org/pub/scm/linux/kernel/git/nvdimm/nvdimm.git tags/libnvdimm-for-7.5
 
-Also, in drivers/mmc/core/mmc_ops.c -EBADMSG specifically represents
-R1_SWITCH_ERROR from CMD6, so pr_err() below will report error -74 even
-though no switch error occurred. Reusing -EBADMSG to trigger the
-existing fallback path in mmc_select_timing() avoids changing the
-caller, but please add a brief comment explaining why MMC_BUS_WIDTH_1 is
-mapped to -EBADMSG (or consider returning -EOPNOTSUPP and handling it in
-mmc_select_timing()).
+for you to fetch changes up to 01cd4a8c05a0be2830f0fb95d31b3bd0ed238319:
 
-(As a minor pre-existing note: mmc_select_driver_type() is called before
-mmc_select_bus_width() in mmc_select_hs200(), and host->ios.drv_type is
-not restored on the error path; unlike mmc_select_hs400es(), which calls
-mmc_select_driver_type() after selecting the bus width.)
+  dax/bus: Fix Device DAX range alignment validation (2026-12-11 12:56:11 -0800)
 
- > -	if (card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) {
- > +	if ((card->mmc_avail_type & EXT_CSD_CARD_TYPE_HS200) &&
- > +	    (card->host->caps & (MMC_CAP_4_BIT_DATA | MMC_CAP_8_BIT_DATA))) {
- >  		err = mmc_select_hs200(card);
+----------------------------------------------------------------
+NVDIMM and DAX for v7.5
 
-Please drop this hunk. Commit e98f926e5a2d already enforces this in
-mmc_validate_host_caps(), and its companion commit ca43d891b6da ("mmc:
-core: Remove checking MMC_CAP_4_BIT_DATA from mmc_host_can_uhs()")
-specifically removed a redundant bus-width capability check so
-mmc_validate_host_caps() stays the single validation point.
+DAX fixes:
+dax/bus: Fix Device DAX range alignment validation
+dax/pmem: fix unaligned compound devmap initialization
+dax/bus: Fix size_store() error path locking
 
-The only way to reach this with 4/8-bit caps cleared and MMC_CAP2_HS200
-still set is by mutating caps/caps2 via debugfs (mmc_caps_set() /
-mmc_caps2_set()). Even then, the first hunk already handles the 0 return
-from mmc_select_bus_width(), and gating only HS200 here still leaves
-HS400ES and UHS unchecked. If debugfs consistency matters, it should be
-handled in mmc_caps_set()/mmc_caps2_set() (or mmc_select_card_type())
-instead.
+NVDIMM fixes:
+libnvdimm/security: Reject malformed security commands
+nvdimm/pmem: Propagate devm_init_badblocks() error code
 
-Thanks,
+Maintainers and mailmap:
+MAINTAINERS: Move Vishal Verma to reviewer for CXL, DAX and LIBNVDIMM
+mailmap: Update Vishal Verma's email address
 
-Bart.
+----------------------------------------------------------------
+Bart Van Assche (1):
+      dax/bus: Fix size_store() error path locking
+
+Christophe JAILLET (1):
+      nvdimm/pmem: Propagate devm_init_badblocks() error code
+
+Muchun Song (2):
+      dax/pmem: fix unaligned compound devmap initialization
+      dax/bus: Fix Device DAX range alignment validation
+
+Vishal Verma (2):
+      mailmap: Update Vishal Verma's email address
+      MAINTAINERS: Move Vishal Verma to reviewer for CXL, DAX and LIBNVDIMM
+
+Zijie Zhao (1):
+      libnvdimm/security: Reject malformed security commands
+
+ .mailmap                  |   2 +
+ MAINTAINERS               |  10 +-
+ drivers/dax/bus.c         | 207 ++++++++++++++++++++++++++------------
+ drivers/dax/pmem.c        |   6 ++
+ drivers/nvdimm/pmem.c     |   5 +-
+ drivers/nvdimm/security.c |  39 ++++---
+ 6 files changed, 174 insertions(+), 95 deletions(-)
