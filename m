@@ -1,86 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600381;
-	b=C5T6K0fV9cWfr2WjyrTiVQD7ug+aTTOFZyrDAq62lLlzK9QKXZ1N4cFliHUsEBaSAwrt
-	 JQpa/jawz9hdSd6CKjvYguCpq+4haaxfh0ghX07a9SfYiB9D9i+GyhPThqXYuzB2t1mJd
-	 xZSJjMnU/ZquDDSRcOpjTiOc+Kd3TgLjzzKzcTuqd7f4d3H1CkF5uQHoDxPPtZBMk7l5L
-	 2xXiQ5mS4NnJsuhh4GGzMEG0DjkwsJqCOqG32iOKYFSyACi3gtZWTh+bv3V5xC3lM1Pb6
-	 77C2y7adIf06bOmT5HHCz9stF/GJgUDCvKcGbmnKSa5bJOe0swAsa63ND8SQxO1gnxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=v0ufro9YyxHFxn/69kKDLJykhDukDvCbUMJCLrpk1OQ=;
-	b=L2HnTdUKulpV+aCYEM13JEmvg1jpE4BhNTn58BUZvVvVYqVmUuY2865ZHXQ5rd5QI5M1
-	 5dV1qlBnqtIMbSbo/sNeX4onyT8+vpOm3Bs3KeVm9Rqx+lXQqPgy/1S10DDRurqEoR2ls
-	 QHIFUxnc04OowLxnhRGg7TAFd06smoC6T+Y48LleSZ69hfdksFjBsP4DpLqiGuYH09cJd
-	 FG8MdCjl8PPmmQoVTYPW7PTGAihyHo2GQS95+o+kAqKsnOMtSFUGYxi/MeE5bx4BITvik
-	 ZWEWjtihxNLommcWA+qKxFsAuop0vMPbD3fv4bktAyuhb++DCXMbl3I3aVT1gf91JrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o0NLPT7n;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797600415;
+	b=t7FmAfuSukACWIdTOqqMOWbK54ZWL3DNK9+60e0rT02FVMjC2dEj/Iv6Oq6aZ0yc5rd0
+	 sxXK10daTFD2T2D0NdrRnWLN3o1oFRydfTNLkQsrkrf9FkpIai1ZoRktY0LonfY5orzjj
+	 u5NGemisTX6Ag2ZBFPbT0Z8UeWFdQkK6ilz/mNW3lY1dXm84rL/78pF10+98BFxGZnk/r
+	 7+SNrh9vxYhMkMswA6GrF8SQkFnBFtY2VN8ss6d3HTKlFzMxPKm29Ggp1IkoVN5LR33ZV
+	 AkGDwNnAJgssljOamRT+wKCLO2xFC3c9eMBRASBA1LIwD88Hr0nsmphuvKa/ykJJZJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600415;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
+	b=g5b25HBD+EUOoodrvGvOl34bZMInksKW2DDZErALumRopiR89y0hqJnwj1i9YlSFbRz+
+	 gghos9dFbOGyepaxqNXFd+RBmkp1UrHd6diSEks7SUWLuvEBBvjDM0q+bXSXQf9cAvvm6
+	 sww46uWiCBPbBmMZvuC8DL3j5l1ARmKwvJrhLe+YVMPcAwGjUQS2FGonDxpk7d0oy5JSt
+	 mSlwczb6BDqMAHHJRZUfC+dS//+H7OshbV0apOfveQ8Ax25lEgSeIjdgRD8p0y1/8Kzew
+	 BIHcVojwtxvsIKB+D8Uuujc8pq8hIZq9/1gFpZiC7RB7Dw4JLpP0nG/uybGZhtNJuoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RgHxEt+V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.6
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013006.outbound.protection.outlook.com [52.101.72.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC7C606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 13:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC7C606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF55A606A32F;
+	Fri, 18 Dec 2026 13:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF55A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o0NLPT7n
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so421550f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:26:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797600380; x=1798205180; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=v0ufro9YyxHFxn/69kKDLJykhDukDvCbUMJCLrpk1OQ=;
-        b=o0NLPT7nYZb68QQtLl/ADxQdjiyyls1xSb+Q0UjkPfP39HAzxax2JrO9KaPTMg1WyL
-         ddFptaXDPzgs6rFYTiwNMNpdGf0KbIpizC7kKpqkZX0da7uBE/UEEvY2egaXp0+NeQBn
-         C32kQt2bCVN9cXXYpsSWxKK/kfpUAkzXE6GcsPoMemlT7iAvFB/JVryhC5xFVwyYB8e1
-         LJejZOIUBTl9WckKszWAZXY1E0o/Gt+DoT0IV48znWjqLihXxrIrTvfFoX6KlyY4ugr7
-         63nh3rMe9If79RB15/6k6L12zsRSSr4ZejrTRXb2UMz5+fxhaiAyC18w1tBm/YGwfIk0
-         q4/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600380; x=1798205180;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=v0ufro9YyxHFxn/69kKDLJykhDukDvCbUMJCLrpk1OQ=;
-        b=bhatqeWYrWGp3xjK8TiHVTv/Zc2MiSEoTOMystOwf/2gFHYBOD/siDf8fly/Fvd7Ss
-         ajlirZ5KAWgOKFmZjqibSPaXzuk+j3Vwhsr34qO+oOGp0vC+bq+HlZDtNHbCT4VyGYbS
-         a/3wenAbr+tKSVpmo8zvjZfeb87wgjJJ6uJWCHER+XzddiZcv7RRJlBIMiJxiQVwu53x
-         vSY6tyOQp4t8OwG2NBHUSa3SXkzSwTZdnLl+2JeflRG+Y1pUG6VPyr6gJP9HohhEOrqL
-         YiryqNRzO7wK57K7B1TkvBV6Je2q38GEFkwdqjxgs7HPlEy/J/UP0OWtxd7HbLe1RQwL
-         Y4Bw==
-X-Forwarded-Encrypted: i=1; AL+hErHZPplcHa9y7xxZ7/WJitNbn6zn1wn6FjsucuOxHjWDp1nLnYVW/DmscBk+HkgUbpqrJxrJR1wjXErEYBg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEspbCIbOiAzZZ03yrIptczNsMtQVDKJiCDFnNL6xlUEbGPWKjN
-	clxg2CW+ibFQYoqrQ56+/cfnzYJfIJccyfSQqIu1gJInSHD1n/7VBr/E
-X-Gm-Gg: AZFdTZfWgJaS9/WmzdD3SEgYwCcks6UpegElppfAwTBWLE5Z6ywAbE4jft1Lk2ll0S3
-	dcAtv8nI8Iqwzn+mnqSQe2msxoCThHS0QgGMjDkpbCFe7Fd5J9nLNHJXRKedS0E/wjvaHOVzrg+
-	VWMeXlpzC8bVf/xromNQSmUZ3UDR70GWnnXeYYlLWX86Q5AkGLOcCcn5X0qXiH2p5uhK3wiBvfj
-	yfj8UZVkTxbaVTvW7ErW0ZPdqQyz9bJ/EVxid7o77Qvt8irF0SFw0TW8utoj2i0jwYkAkhDG7OP
-	TNfCwzqQ+/S6qXhgFPffs2CZWMENjIEWl1ai4R19i1JYMtWsK6Dn43PY0cZ8ZWQQsDEw5PqqQgQ
-	SJTx8ukpddhApLAHjvS77db6DVYvTmDcReJEM/fvGGL1o02xJIWmGfVZmY9iPgTaL388P1c2fPJ
-	FIVkGayyl9PhPjvPe5cf3C4AmycSVv3urmQWV8VHpq9uX6/Lmxu15fwRVqNtOZhSP8nfucAb53q
-	aQYqKypXQ6zR6UsvQ2b6VB3DLpi6S9Rv/Fl5R/KP+mxDC2ZPXve3fXXVZFrkIS3aEJrzrNFBxta
-	ApnLsIgygeJes8C+vrrqqVwzxtsuJYyKBqObSEOrohcKQTl15ak8fSouSmI=
-X-Received: by 2002:a05:600c:3492:b0:4bd:9727:14a3 with SMTP id 5b1f17b1804b1-4bd9e0bb97cmr87954495e9.15.1797600379371;
-        Fri, 18 Dec 2026 05:26:19 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm20395300f8f.35.2026.12.18.05.26.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:26:18 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Fri, 18 Dec 2026 14:26:06 +0100
-Subject: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two CRTCs
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RgHxEt+V
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kcLsnUl42Svxz7TwE4iU309w5kRoLlGSNBY2bouyD80Jxi5yD4y04SIJipaMPvPhL25DZy9mFzBUQsQREnl1dkCDIspqU4XAQskEk2xQGTxLnvi1gvlg8QDQYU5PEbz5yRb2Pp15gFzC5EXbgI0mMRSZUazhZwMeJ0QZZIVyIFMNjwBdjw+NqVjbRoC2SfzwzzSNgSYFhZ2qAQCztoBFlSCUTP9Lwjuke3lzUSbNwLDmytOC08WMPnv/zdvhEBypFel7K0tVP+TfiKleoSqimnegx+7Ysq1lZbxIJv6d4N6djG7jaJZWfmsxDBTI9iietLLlK8wUkBKf8Bg8tUsFgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
+ b=OXx05uHvm5a73UEO2vZba7fj1sU4TQWLEiik3jEbxgeaO4lBVjXzKHwp+oOam/PaSIRB/OrJ7Pi3rEr4fsyLbA8vdqud3ns4pnMhU3+75YVuquwPNrwE/RuVRFgY3amSZtIq7yFPTyv5aBhQuUHurzBJm9jGlAjmV9uXL/hdICM5jNvxYAr1R1NIUBzgagrPm/KS/L2Q1Re/HkSgiZuyf4z5nHYsMrztEa3SJavk4F0sK89qvmnJgnzfvz4z+zBrm4RVp1YansSRtr47bKFK/ghZz5JKvb5nNQ/uMEgo4TQoyYM8KjVwYOjJUTdwmhfx7UOvTulvYRqX3RND1ogHzA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o2BGFWwW1KmdTaoIrVPFYpWlIgIi55aSZ1KwyJGizGU=;
+ b=RgHxEt+VfAAGcN4vw/jiMITeH44tf1IgRmr5DH8GVx3zVdh5vXB/yWyb2LpsMXUqsxey56gibfGEziU7gt22Bj756OQJxLo6c73wDUEQ/Ux2q1pDT0d366wZ8HD6gn+TScomYh4XDerLAbE50+Z3SwvLGA9dvbG1ABxOXUMe3zNDaF6V4/4maDnMZP8X8IxrNiXrApcZg3cD71eD5Uu4lIgEPFAibB4D3lvnKRSRoxwPcqeGZTRZgDm/qhdPzocoOU4+0FnfdO5l7eW/5sWkCf2MX9bp8tIVu/hESZlKMdMUH309501NcgrfnqCLLcu/+Q/sRmwelOagqmSgbV+XfQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV4PR04MB11822.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 13:26:48 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 13:26:47 +0000
+Date: Fri, 18 Dec 2026 07:26:38 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ming Qian <ming.qian@oss.nxp.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Frank Li <Frank.Li@nxp.com>, Zhou Peng <eagle.zhou@nxp.com>,
+	linux-imx@nxp.com, imx@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6/6] media: amphion: Restore VPU setup after power loss
+Message-ID: <ayU0T5yy7gcjdIb9@SMW015318>
+References: <20261218-amphion-pm-v1-0-280413ab07de@oss.nxp.com>
+ <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-amphion-pm-v1-6-280413ab07de@oss.nxp.com>
+X-ClientProxiedBy: PH0PR07CA0112.namprd07.prod.outlook.com
+ (2603:10b6:510:4::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,104 +98,273 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TVsISCe/A/DAesWVoSSFhsN4
- d8tePb4MjNvFvDshD2ckwUcB/FixwjqkIDumrFllHtkUKkqSNEJQz94fFrdo9d2YixLU+ZGZRR
- TiKvJsZH3brzWP/av24P1vGm2Rid+tu6zXwbaev/tgZDQpJRVaVHlDalLOzTyPGo7QL2u6xePk
- rFQwAAAAA==
-X-Change-ID: 20261218-vkms-lock-scope-77f74f231121
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
- Harry Wentland <harry.wentland@amd.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>, 
- Oarora Etimis <oaroraetimis@gmail.com>
-X-Mailer: b4 0.15.2
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB11822:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 36486502-2572-49fc-9fa8-405ba50c2da5
+request-id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
+X-MS-Office365-Filtering-Correlation-Id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|19092799006|56012099006|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	RpUSsbtEFGcdDrl4pm1AyeEkEpCH1SEuAN4bWA7/6E+Hf/geI0zWESfHFVaJc1pR9Rbo7M6T5sgs/rRUUObuLaE99LtvAlhyVxKUyKROhqAd47NJC1yuonVBa58oqWba2b5wjx8L+dZD6SuxstAeYFF8xGjPV7/cpS/j7e8IA3pOFEcoriO2RWSD0Wl1UcOfbDNSiYLw4Mofm1KzAh5mIFnLre8MjjUpY5Gst8rzPCtZv8HBPXOjpNPRGJbiQwoC8cU9pM42QXHeNRpCY8K6MkLdFiKzv5jVYt8y5ujApr6mTrTMK3pO+MXrII8hlYG5FSsQ1MbhqBwQt0V4L+XQgN9Ud8pwyWfOW+EwE5T5vIYdjtJ9rqRjvgbYFMFLhOdNrSUX85T5rbgdL6T0SlQFmbJh6asBaHTXbdUVAk68ctQevFlBhS1MLREKkUb2mwtObN6Mz64Jt+KGW1lwAsMzY9Swf25ZckKuvtL6FeveFTO0l0hNk2MRNaezXi46jhml5QVnQqAfbpyhvIMEElo/9XKyn0XlFyTHWtvYhNNDkNs/tlEmItKo4yRolyl2K9VdB/5w4tPxVKhvek2dMQz79F56F6rMhrkWxJUD4JTY3+qmb/E7pxQSPt3g/z+ReAGyHxl0QnWXHKed3VuHhrI3b4eZ7+YvVwR3w9blt+V9gqs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(19092799006)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?yfMjNu9u6vq8b7yzf5dngaXDpDHB2HWWWwvREj2cbYIN3MlUFng2OaN41xFi?=
+ =?us-ascii?Q?Svhd61BKfIQ+LCOnZRB4uaif8WTQmH7llNSyiFqPpUR/f3ubidlSLtp6qW0V?=
+ =?us-ascii?Q?HfhDr0tJpVQHQWswyhXJLGzn3ROBGUFjFKPgGCReD35JcvZWFAdfeu0w9Yo2?=
+ =?us-ascii?Q?znqEj9GCod1LMVmnHhRVkTVQvhluw76nsKaRQRlaTrifoCm6KzQPxyVvlFbV?=
+ =?us-ascii?Q?PnPgQmt9U5jaqYJBrl+UtFAPNFTu5nHOpjuRM9Ybe/YkiAUTyzi2m96z32T1?=
+ =?us-ascii?Q?0YGI7UtFQvJs+Efozd+Ig7g+38KfufceF7/oxlsYkivMzO7ad1oMmSvwTdyc?=
+ =?us-ascii?Q?uu8W+0WrYB65bu8fQv4vgib0AjRdnLJc1VmLjuQAgLA3p/NofD+Vthm1zxBO?=
+ =?us-ascii?Q?74XFkpofne8OzRicoXZ+v/rQvR783mnKRHZWaS7Pvl15XtJG4K7icr0l020e?=
+ =?us-ascii?Q?BARPmarjbhxxbtkAsZR8gqMztMgslykkWTH0jqAsexy/1ymmIxgvAqN70epI?=
+ =?us-ascii?Q?N8uKxLqSGzev0/0YmtHVCNqUK00fgxP9tcJeyJztMrp1AhXw69TIaZZ9Ppwn?=
+ =?us-ascii?Q?qPob6rzR6EbeHNAy+g4OrcAbk71JbgrAnVH/9eY+E63Mu6VSNxpLefsq0T8a?=
+ =?us-ascii?Q?igqTQcvyMDSQYyA6R4wiADQihZ1eyPL9C+UNSP/scxH+RR9O0+0XJmkjGj+1?=
+ =?us-ascii?Q?pYDxAbNLEER+0gxK6975aA0zScW9H8VQtkV3odVco3dnoSMKkcUQHbALVoPM?=
+ =?us-ascii?Q?IrXrmYqP2svpVj1RRbdvKVPT3GVV3bwvWpzLrZ4m+GYV7AwYB2ka1msCB3Ql?=
+ =?us-ascii?Q?go6H1wo6HgMmY0qLPoqaJaLYzldT4CsZpGeK5FKiqlAI/CDnMAcfD4BeQ/yD?=
+ =?us-ascii?Q?xT60a0lX3svjzGKQsCumYS1l5GiZFihTkjU6iM8yfgHBnsFG4GhSYePXJISR?=
+ =?us-ascii?Q?fMOXYkhHsfJkM04+J3y3K6nwn3aVnO78U2KwDYw/PkPCImXtYKx0AmjQxzov?=
+ =?us-ascii?Q?47SSkGPpUYwWBt2jZuGQY39kUQnjkB1xvk1yMoe1XBzOKyB3Bxs9XIRncevG?=
+ =?us-ascii?Q?TrR5Od/1GYkW5r+zd/I8bPaBR9QL2HD1DJloyQ61CgFw/4yJzajxOh4YzX1l?=
+ =?us-ascii?Q?TuByPHYPLdrF1/eFqNjPUlTUXPshkaqZLzuI1oD1aydK1f5sY3tVdEKemk3y?=
+ =?us-ascii?Q?QNphxK4T6FxrESx7Lq7Va0OE6R8JDQJGT4IzoQ3uIDxuDAK4EiracVf7wH7+?=
+ =?us-ascii?Q?cEJCDKBbKNkQ3abSzJ4O/pY49e+Rlc8YjB0TOPr1hkLQQ/FaedyDd/9S90H2?=
+ =?us-ascii?Q?dFrvOOyz5kSYg7PptQCge8xLjzuSFNn6pDKi+BAdoEtdBCQCuurUS7g9957s?=
+ =?us-ascii?Q?wD+yXdpaFoLcjuaxM1ktJvSGhEIzbjYETKznXu9cTU+9pbqSZLvjxRaMUeK3?=
+ =?us-ascii?Q?EwLGw/cW47AoY5hLUYa2iDm+yXjeXOh5hvlbYMkCZTKY1PNWzaIubkCe+44o?=
+ =?us-ascii?Q?dPn7SjF1EEightBA3BPTrNHHfTRXrW7SwY56xzPQF/c+N/YrIyVAiqCxcu03?=
+ =?us-ascii?Q?XLm2GG+NJW76FT9e34RsWbNwRRX/KsK4W9PynmZh3Q4SF63pILg9NXCgoDgN?=
+ =?us-ascii?Q?A6tPqwRkBivZc4Q/t4CRRynd5Wwf4OITfgyqGshyPZGrokWNEt1oukNzHPdB?=
+ =?us-ascii?Q?F1o3yelxE0Q5fLSCgdKkYpTpDAcspkXKVkX2lrcYSr3hVqJG6GMg22hJbFa7?=
+ =?us-ascii?Q?r7yXwBPhpe3xVX6Hb3VylUKQG18uaIq8Yc7oD1cwqhPOuBpwQCqF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05d9a779-85c6-46a4-e7d4-08df5d0a9128
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 13:26:47.8623
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iUw41O6p76RONXR98wfzAiHPzhFWAOb+WINXzMdQjYOQYTMBmH61mNG/AJ4CXf2X1TAVb/2sfl4zUfrpr2cTcw/Ks3OPk+rgQLHh8Scv10f7bqbM6D4s9VrBoE+JPZRS
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB11822
 
-Hold vkms_output->lock across event handling and the composer_state
-update in vkms_crtc_atomic_flush(), drop the now empty
-vkms_crtc_atomic_begin() hook, and keep event_lock under the output
-lock.  With two CRTCs in one commit this avoids the old begin/flush
-split re-enabling interrupts while the second output lock was held and
-deadlocking the vblank hrtimer.
+On Fri, Dec 18, 2026 at 04:27:11PM +0900, Ming Qian wrote:
+> The driver keeps its hardware setup references across runtime suspend.
+> If the VPU loses power, it loses its hardware configuration, but the
+> driver still treats it as initialized. The firmware can restart, but
+> the decoder produces no frames until the hardware is set up again.
+>
+> Release the setup references on runtime suspend and reacquire them
+> on resume. Serialize hardware setup so no core starts its firmware
+> before shared setup is complete. Keep mailbox channels allocated for
+> runtime-active cores across system sleep and restore their hardware
+> setup before re-enabling runtime PM.
+>
+> Fixes: 9f599f351e86 ("media: amphion: add vpu core driver")
+> Signed-off-by: Ming Qian <ming.qian@oss.nxp.com>
+> ---
+>  drivers/media/platform/amphion/vpu.h      |  1 +
+>  drivers/media/platform/amphion/vpu_core.c | 67 ++++++++++++++++++++++---------
+>  drivers/media/platform/amphion/vpu_drv.c  |  3 ++
+>  3 files changed, 53 insertions(+), 18 deletions(-)
+>
+> diff --git a/drivers/media/platform/amphion/vpu.h b/drivers/media/platform/amphion/vpu.h
+> index bfd171a3ded4..bf6415195609 100644
+> --- a/drivers/media/platform/amphion/vpu.h
+> +++ b/drivers/media/platform/amphion/vpu.h
+> @@ -61,6 +61,7 @@ struct vpu_dev {
+>  	struct platform_device *pdev;
+>  	struct device *dev;
+>  	struct mutex lock; /* protect vpu device */
+> +	struct mutex setup_lock; /* Protect hardware setup and its references */
+>  	const struct vpu_resources *res;
+>  	struct list_head cores;
+>
+> diff --git a/drivers/media/platform/amphion/vpu_core.c b/drivers/media/platform/amphion/vpu_core.c
+> index 0734d731480d..e0c3ae311694 100644
+> --- a/drivers/media/platform/amphion/vpu_core.c
+> +++ b/drivers/media/platform/amphion/vpu_core.c
+> @@ -250,11 +250,15 @@ static bool vpu_core_is_exist(struct vpu_dev *vpu, struct vpu_core *core)
+>
+>  static void vpu_core_get_vpu(struct vpu_core *core)
+>  {
+> -	core->vpu->get_vpu(core->vpu);
+> +	struct vpu_dev *vpu = core->vpu;
 
-Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
-Cc: stable@vger.kernel.org # v6.19+
-Reported-by: Joel Winarske <joel.winarske@gmail.com>
-Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
----
-Joel's configfs two-CRTC reproducer triggers lockdep on
-vkms_output->lock, or a CPU stall in the vblank hrtimer without lockdep.
+This type code cleanup use prepare patch or cleanup patch after add
+setup_lock.
 
-Stable backport note: v6.19 uses struct drm_atomic_state * in
-atomic_flush(), so context adaptation is needed there.
----
-Changes in v2:
-- Also hold vkms_output->lock across event handling in atomic_flush(),
-  keeping event_lock under it.
-- Link to v1: https://patch.msgid.link/20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com
----
- drivers/gpu/drm/vkms/vkms_crtc.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+> +
+> +	mutex_lock(&vpu->setup_lock);
+> +	vpu->get_vpu(vpu);
+>  	if (core->type == VPU_CORE_TYPE_ENC)
+> -		core->vpu->get_enc(core->vpu);
+> -	if (core->type == VPU_CORE_TYPE_DEC)
+> -		core->vpu->get_dec(core->vpu);
+> +		vpu->get_enc(vpu);
+> +	else if (core->type == VPU_CORE_TYPE_DEC)
+> +		vpu->get_dec(vpu);
+> +	mutex_unlock(&vpu->setup_lock);
+>  }
+>
+>  static int vpu_core_register(struct device *dev, struct vpu_core *core)
+> @@ -288,7 +292,6 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
+>  	}
+>
+>  	list_add_tail(&core->list, &vpu->cores);
+> -	vpu_core_get_vpu(core);
+>
+>  	return 0;
+>  error:
+> @@ -303,11 +306,27 @@ static int vpu_core_register(struct device *dev, struct vpu_core *core)
+>
+>  static void vpu_core_put_vpu(struct vpu_core *core)
+>  {
+> +	struct vpu_dev *vpu = core->vpu;
 
-diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
-index ab8ef23d93c4..42c278760f4b 100644
---- a/drivers/gpu/drm/vkms/vkms_crtc.c
-+++ b/drivers/gpu/drm/vkms/vkms_crtc.c
-@@ -159,23 +159,13 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
- 	return 0;
- }
- 
--static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
-+static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
- 				   struct drm_atomic_commit *state)
--	__acquires(&vkms_output->lock)
- {
- 	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
- 
--	/* This lock is held across the atomic commit to block vblank timer
--	 * from scheduling vkms_composer_worker until the composer is updated
--	 */
-+	/* Keep event handling and composer_state update atomic for vblank. */
- 	spin_lock_irq(&vkms_output->lock);
--}
--
--static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
--				   struct drm_atomic_commit *state)
--	__releases(&vkms_output->lock)
--{
--	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
- 
- 	if (crtc->state->event) {
- 		spin_lock(&crtc->dev->event_lock);
-@@ -191,13 +181,11 @@ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
- 	}
- 
- 	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
--
- 	spin_unlock_irq(&vkms_output->lock);
- }
- 
- static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
- 	.atomic_check	= vkms_crtc_atomic_check,
--	.atomic_begin	= vkms_crtc_atomic_begin,
- 	.atomic_flush	= vkms_crtc_atomic_flush,
- 	.atomic_enable	= drm_crtc_vblank_atomic_enable,
- 	.atomic_disable	= drm_crtc_vblank_atomic_disable,
+the same here.
 
----
-base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
-change-id: 20261218-vkms-lock-scope-77f74f231121
+> +
+> +	mutex_lock(&vpu->setup_lock);
+>  	if (core->type == VPU_CORE_TYPE_ENC)
+> -		core->vpu->put_enc(core->vpu);
+> -	if (core->type == VPU_CORE_TYPE_DEC)
+> -		core->vpu->put_dec(core->vpu);
+> -	core->vpu->put_vpu(core->vpu);
+> +		vpu->put_enc(vpu);
+> +	else if (core->type == VPU_CORE_TYPE_DEC)
+> +		vpu->put_dec(vpu);
+> +	vpu->put_vpu(vpu);
+> +	mutex_unlock(&vpu->setup_lock);
+> +}
+> +
+> +static void vpu_core_release_runtime_resources(struct vpu_core *core)
+> +{
+> +	vpu_mbox_free(core);
+> +	vpu_core_put_vpu(core);
+> +}
+> +
+> +static void vpu_core_release_active_resources(struct vpu_core *core)
+> +{
+> +	if (!pm_runtime_status_suspended(core->dev))
+> +		vpu_core_release_runtime_resources(core);
+>  }
+>
+>  static void vpu_core_cancel_work(struct vpu_core *core);
+> @@ -322,7 +341,6 @@ static int vpu_core_unregister(struct device *dev, struct vpu_core *core)
+>  		core->workqueue = NULL;
+>  	}
+>
+> -	vpu_core_put_vpu(core);
+>  	core->vpu = NULL;
+>  	kfree(core->msg_buffer);
+>  	core->msg_buffer = NULL;
+> @@ -708,6 +726,7 @@ static int vpu_core_probe(struct platform_device *pdev)
+>  	pm_runtime_put_sync(dev);
+>  err_runtime_disable:
+>  	pm_runtime_disable(dev);
+> +	vpu_core_release_active_resources(core);
+>
+>  	return ret;
+>  }
+> @@ -721,6 +740,7 @@ static void vpu_core_remove(struct platform_device *pdev)
+>
+>  	vpu_core_remove_dbgfs_file(core);
+>  	pm_runtime_disable(dev);
+> +	vpu_core_release_active_resources(core);
+>
+>  	vpu_core_unregister(core->parent, core);
+>  	memunmap(core->fw.virt);
+> @@ -732,15 +752,21 @@ static void vpu_core_remove(struct platform_device *pdev)
+>  static int __maybe_unused vpu_core_runtime_resume(struct device *dev)
+>  {
+>  	struct vpu_core *core = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	vpu_core_get_vpu(core);
+> +	ret = vpu_mbox_request(core);
+> +	if (ret)
+> +		vpu_core_put_vpu(core);
+>
+> -	return vpu_mbox_request(core);
+> +	return ret;
+>  }
+>
+>  static int __maybe_unused vpu_core_runtime_suspend(struct device *dev)
+>  {
+>  	struct vpu_core *core = dev_get_drvdata(dev);
+>
+> -	vpu_mbox_free(core);
+> +	vpu_core_release_runtime_resources(core);
+>  	return 0;
+>  }
+>
+> @@ -774,7 +800,11 @@ static void vpu_core_resume_work(struct vpu_core *core)
+>  static int __maybe_unused vpu_core_resume(struct device *dev)
+>  {
+>  	struct vpu_core *core = dev_get_drvdata(dev);
+> -	int ret = 0;
+> +	int ret;
+> +
+> +	if (!pm_runtime_status_suspended(dev))
+> +		vpu_core_get_vpu(core);
+> +	pm_runtime_enable(dev);
 
-Best regards,
---  
-Oarora Etimis <oaroraetimis@gmail.com>
+why enable runtime pm at resume function?
 
+Frank
+
+>
+>  	mutex_lock(&core->lock);
+>  	ret = pm_runtime_resume_and_get(dev);
+> @@ -782,7 +812,6 @@ static int __maybe_unused vpu_core_resume(struct device *dev)
+>  		mutex_unlock(&core->lock);
+>  		return ret;
+>  	}
+> -	vpu_core_get_vpu(core);
+>
+>  	if (core->request_count) {
+>  		if (!vpu_iface_get_power_state(core))
+> @@ -816,10 +845,12 @@ static int __maybe_unused vpu_core_suspend(struct device *dev)
+>
+>  	vpu_core_cancel_work(core);
+>
+> -	mutex_lock(&core->lock);
+> -	vpu_core_put_vpu(core);
+> -	mutex_unlock(&core->lock);
+> -	return ret;
+> +	/* Keep mailbox channels allocated for open sessions. */
+> +	pm_runtime_disable(dev);
+> +	if (!pm_runtime_status_suspended(dev))
+> +		vpu_core_put_vpu(core);
+> +
+> +	return 0;
+>  }
+>
+>  static const struct dev_pm_ops vpu_core_pm_ops = {
+> diff --git a/drivers/media/platform/amphion/vpu_drv.c b/drivers/media/platform/amphion/vpu_drv.c
+> index 9c6f32c5eae9..e63147da4876 100644
+> --- a/drivers/media/platform/amphion/vpu_drv.c
+> +++ b/drivers/media/platform/amphion/vpu_drv.c
+> @@ -96,6 +96,9 @@ static int vpu_probe(struct platform_device *pdev)
+>
+>  	vpu->pdev = pdev;
+>  	vpu->dev = dev;
+> +	ret = devm_mutex_init(dev, &vpu->setup_lock);
+> +	if (ret)
+> +		return ret;
+>  	mutex_init(&vpu->lock);
+>  	INIT_LIST_HEAD(&vpu->cores);
+>  	platform_set_drvdata(pdev, vpu);
+>
+> --
+> 2.54.0
+>
+>
