@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572312;
-	b=NKtk0VmNYzrTUOTMWfNiXqmieVeR0UiK832ArSjIif5PBNm94qtSMFXuiVUktvZP7Gg/
-	 AWQPlBZwzFYxt47IigjDgGf7z+vtToGV6sDxYtm63h5cONUZdet9CZfA100n9vUrRSzxg
-	 /liKMEohixF3yYVzDEFS1n6rDBSg73t0+MXrN/+cCFAxtZuDCAcElYrxqR1HMQ5Lddp68
-	 L91KlQSCU3lGUnOvuN/ALVJvK3k3ZwbmbBhYo98KYSkBILWXRN8ugjQboDOSxGoWQhyQ8
-	 l6HDDr4naqfBuoyQMAvTMqOnDokHOq3TCA/4Qb1Bg0Brk0fEPb/c12E77zGqRQSRVIQ==
+	t=1797572310;
+	b=rGrX+U1aPKZTLDd2GOBrRubVvm5pIonc7yy4YczJhPjA5AZWbpXZwAUa8E7mkk6MysHM
+	 /dRfGmS1XjiT/VWpWI1jpS0AZ9vi2EgE7IyokGrqMCpjmzBhM0L7E4Ca+wQ0c3I0VZSsk
+	 aaADXlMc26Kj2Cik1y4tLsDTF0HuLTQunEZlTA0+wKhTZUyzipkb8DURprT2RjFhmTaHX
+	 +aaAAxA1cQdG/8P92K2T6TkKw14QDFlqzXmFC5GceolcoFc/X5mNtRrUnrXbHvhwVLgbq
+	 0q8ca+deC7krPNkfWrIxFI3xbkvjbLJW41h74/0WqUG/KEwwKn5ZF4zkEY63V2iUddw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572310;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type;
-	bh=6yEti6r8YyZ2mXlo8vCcD/s1O7OnYDPZLow7LleFRPY=;
-	b=LRjJDn1ISPN2u4pJBe3qYlRFsL/yYXXTVNefIUoDrY7SICwQFgCRy5pa0pHemaT11jBT
-	 CNHG7h9CRzDILfNMlokI0guX+qVju5nxpBDs+6JnzjD2SsG3wvgbP5PKsBPsTcRztIvYm
-	 UFcqRTOUMQCvU+FaoFdYTB+6BWBGB0erTRNT/tRmqf1V/9JUow6w+OP8Ki/rkFg8CZlKN
-	 AqP58+ksiBRj77WJ2aQ3Y58j545Y8kWSbYJcbB9rJqQ/HEb+yEfo3vULDT9Iz+Ngw5WQV
-	 p4yfqiKDnBitASZ2mGUrbV+93zHIB56QxKRamqYrNahLakq424j0WV3L0+zHBj4c0Ng==
+	bh=w+414SjGCEgpunw0FhlqSVD8ubsFXGrL1dDxOoIedqc=;
+	b=Zf3e2/Lv/exSa6DQps4MkqBQ4VTptlpMc8sxpWCZFHnzLVCz/Uk6IVo3d8vb85Rrq+0U
+	 1QqtAFhrAdMNHieqhAZgpwcet1FGR0RxIxevrY1/SRJB0N6n1MBJ3EP9gm3bi6/cc15tT
+	 ffKCSYUwM5vn6VsuxuyJt/A2UXdk0mKGdriqXKUDnNrMmD5gGlQUja0bYFJpeji+RqNl2
+	 llW+oYltO0ffYPuRxas5i3SQjuctU1y67h6zLbdGHmzEqB5SWn1Jukm6jOR/7PGSR6/8P
+	 fvUCG3IhGgTzFS+KaNSC99nTlGh8eTUa7LGyVMULyzY5oYvRjz74KnmmQ2HoQgAkPXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=hB+OsGXe;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Q1zbJnuf;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A2A60A3806;
-	Fri, 18 Dec 2026 05:38:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A2A60A3806
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7EB606A32E;
+	Fri, 18 Dec 2026 05:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7EB606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=hB+OsGXe
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5btUP32271127, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Q1zbJnuf
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BI5brYpB2271114, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797572275; bh=6yEti6r8YyZ2mXlo8vCcD/s1O7OnYDPZLow7LleFRPY=;
+	t=1797572273; bh=w+414SjGCEgpunw0FhlqSVD8ubsFXGrL1dDxOoIedqc=;
 	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	b=hB+OsGXeLzTc4Z2bnt0TjAkIjwjj0GtpYvMakJboG4KJH2Jl6SlEfMunl99VVkuk3
-	 Do/tvH7DLari6/jHUHvNQuTva8USIlWm/hGNK7ll+hCp6JMD/AWH+x6wIbHFhYRb71
-	 DGESC9yFNCXIzPSYVHiLaXZMAmk2BriZjGSD0cfmTu6hfT4PjvrVd1ua2rwq6g34rd
-	 ZDps3fv4da607QK/gvdsbAkFeYL5mdQoz39gYLrRt0p+bjFhGFd7xhkST9mCymQSZU
-	 VHLlu3aX8i4kGVlOfKamSCY1feFapKOKfiQ6RU3E3+QQRP8PrfgEYib4gO0Wpl28qZ
-	 UlQYmUGFynyrA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5btUP32271127
+	b=Q1zbJnuf8pIWn0Twoj4hHe6pRqigbfcK7uh2XTLbjqipmN5HWS+d4zFdj45KzTNQ/
+	 96/hsuvUbc9tVS0ZDpC9mCYwnHr6k0HuYH/SQ0mFedddoJxjD43kmDDRxdxBBOaeS8
+	 fDSSB4SdSwKFGZ/C2X1Wr/5yztPoJrv42+N8dMJHJ/pjzn1zgkAgKb8Yu/b6LQJE18
+	 iLcvrabcY7ppW0SzUXHU8ICv748e6ZFxCXUW8MFCsHEyAe/kJBPBg65prAaWJiKqYk
+	 IYJEPryJpMD9ncYK2HX5mSMyNNToJC50eQHeXVnRckptdp2OyB10ZSIzc649BO073q
+	 ZK2uiP0pSahjA==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BI5brYpB2271114
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 13:37:55 +0800
+	Fri, 18 Dec 2026 13:37:53 +0800
 Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:55 +0800
+ 15.2.2562.58; Fri, 18 Dec 2026 13:37:53 +0800
 Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
  RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 13:37:55 +0800
+ 15.2.2562.58; Fri, 18 Dec 2026 13:37:52 +0800
 Received: from fc44.realtek.com.tw (172.22.241.7) by
  RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:55 +0800
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 13:37:52 +0800
 From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 To: <davem@davemloft.net>, <kuba@kernel.org>
 CC: <netdev@vger.kernel.org>, <nic_swsd@realtek.com>,
 	<linux-kernel@vger.kernel.org>, <linux-usb@vger.kernel.org>,
 	<edumazet@google.com>, <bjorn@mork.no>, <pabeni@redhat.com>,
 	<hsu.chih.kai@realtek.com>, <andrew+netdev@lunn.ch>, <mail@birger-koblitz.de>
-Subject: [PATCH net-next v12 10/12] r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
-Date: Fri, 18 Dec 2026 13:37:47 +0800
-Message-ID: <20261218053749.45769-11-nic_swsd@realtek.com>
+Subject: [PATCH net-next v12 07/12] r8152: accept PLA and USB firmware blocks for RTL8157 and RTL8159
+Date: Fri, 18 Dec 2026 13:37:44 +0800
+Message-ID: <20261218053749.45769-8-nic_swsd@realtek.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261218053749.45769-1-nic_swsd@realtek.com>
 References: <20261218053749.45769-1-nic_swsd@realtek.com>
@@ -84,334 +84,42 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-r8157_hw_phy_cfg() served both RTL8157 (VER_16) and RTL8159
-(VER_17_QFN68/QFN100) via a tp->version switch inside a single
-function, but per the datasheet RTL8159's PHY tuning differs from
-RTL8157's in more than the per-version blocks already captured.
+rtl8152_is_fw_mac_ok() has no RTL_VER_16 or RTL_VER_17 case, so any
+RTL_FW_PLA or RTL_FW_USB block in the firmware for these chips fails
+the check and the whole image is rejected with "check PLA firmware
+failed" or "check USB firmware failed".
 
-Split it into r8157_hw_phy_cfg() (VER_16 only) and a new
-r8159_hw_phy_cfg() (VER_17_QFN68/QFN100), each with its own copy of
-the shared prologue/epilogue. rtl_ops_init() assigns each one to its
-own chips only. Per the datasheet, RTL8159 diverges from RTL8157 in
-this split in several ways:
+Add both versions with the same layout as RTL_VER_14: 16 break points
+and USB_BP2_EN as the enable register.
 
-- RTL8159 doesn't need EEE disabled before reprogramming PHY
-  parameters, so r8159_hw_phy_cfg() drops the rtl_eee_enable(tp,
-  false) call that r8157_hw_phy_cfg() keeps.
-- Since EEE isn't forced off up front, r8159_hw_phy_cfg() ends with
-  rtl_eee_enable(tp, tp->eee_en) instead of only enabling EEE when
-  eee_en is set, so the configured state is applied in both
-  directions.
-- RTL8159's EEE clock-divider and 0xa5ea encoding differ from
-  RTL8157's: r8159_hw_phy_cfg() clears EN_10M_CLKDIV (ups_info.
-  _10m_ckdiv = false) instead of setting it, and clears an extra bit
-  (BIT(2)) of 0xa5ea.
-- "Disable bypass_turn_off_clk_in_aldps" (0xd3c8 BIT(0)) is needed by
-  both chips, so it moves from the VER_17-only switch case into the
-  shared prologue and now also runs for RTL8157.
-
-Newly added PHY tuning parameters for RTL8159:
-- shorten CLKS latency
-- CMP_Timer on MP_Timer=333
-- spdchg_pga1_lpf_cap
-- ENET PLL jitter improvement
-
-Moreover, change sram2 0x8ffe[15:0] = 0xf450 to 0xf4ff.
-
-Along the way, add sram2_set_bits()/sram2_clr_bits() helpers
-mirroring the existing sram_set_bits()/sram_clr_bits(), and use the
-named OCP_POWER_CFG/EN_10M_PLLOFF/EN_ALDPS_PLLOFF macros in place of
-the raw "ocp_reg_set_bits(tp, 0xa430, BIT(0) | BIT(1))".
-
+Fixes: a51e171e176c ("r8152: Add firmware upload capability for RTL8157/RTL8159")
 Signed-off-by: Chih Kai Hsu <hsu.chih.kai@realtek.com>
 ---
- drivers/net/usb/r8152.c | 168 ++++++++++++++++++++++++++++++++--------
- 1 file changed, 137 insertions(+), 31 deletions(-)
+ drivers/net/usb/r8152.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index 34825d38daf6f..c00168f7145af 100644
+index b2c41dd04629e..4da26472af9ac 100644
 --- a/drivers/net/usb/r8152.c
 +++ b/drivers/net/usb/r8152.c
-@@ -660,6 +660,7 @@ enum spd_duplex {
- /* OCP_POWER_CFG */
- #define EEE_CLKDIV_EN		0x8000
- #define EN_ALDPS		0x0004
-+#define EN_ALDPS_PLLOFF		0x0002
- #define EN_10M_PLLOFF		0x0001
- 
- /* OCP_EEE_CONFIG1 */
-@@ -1970,6 +1971,16 @@ static void sram2_write_w0w1(struct r8152 *tp, u16 addr, u16 clear, u16 set)
- 	ocp_reg_write(tp, OCP_SRAM2_DATA, data);
- }
- 
-+static void sram2_set_bits(struct r8152 *tp, u16 addr, u16 set)
-+{
-+	sram2_write_w0w1(tp, addr, 0, set);
-+}
-+
-+static void sram2_clr_bits(struct r8152 *tp, u16 addr, u16 clear)
-+{
-+	sram2_write_w0w1(tp, addr, clear, 0);
-+}
-+
- static void r8152_mdio_clr_bit(struct r8152 *tp, u16 addr, u16 clear)
- {
- 	int data;
-@@ -8234,11 +8245,14 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_PHY_PWR, PFM_PWM_SWITCH);
- 
- 	/* Advanced Power Saving parameter */
--	ocp_reg_set_bits(tp, 0xa430, BIT(0) | BIT(1));
-+	ocp_reg_set_bits(tp, OCP_POWER_CFG, EN_10M_PLLOFF | EN_ALDPS_PLLOFF);
- 
- 	/* Disable ALDPS force mode */
- 	ocp_reg_clr_bits(tp, 0xa44a, BIT(2));
- 
-+	/* Disable bypass_turn_off_clk_in_aldps */
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, 0xd3c8, BIT(0));
-+
- 	switch (tp->version) {
- 	case RTL_VER_16:
- 		/* XG_INRX parameter */
-@@ -8254,7 +8268,7 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write_w0w1(tp, 0x8078, 0xff00, 0x3000);
- 
- 		/* green mode */
--		sram2_write_w0w1(tp, 0x89e9, 0xff00, 0);
-+		sram2_clr_bits(tp, 0x89e9, 0xff00);
- 		sram2_write_w0w1(tp, 0x8ffd, 0xff00, 0x0100);
- 		sram2_write_w0w1(tp, 0x8ffe, 0xff00, 0x0200);
- 		sram2_write_w0w1(tp, 0x8fff, 0xff00, 0x0400);
-@@ -8360,12 +8374,85 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write_w0w1(tp, 0x807c, 0xff00, 0x5000);
- 		sram2_write_w0w1(tp, 0x809d, 0xff00, 0x5000);
- 		break;
-+	default:
-+		break;
-+	}
-+
-+	if (rtl_phy_patch_request(tp, true, true))
-+		return;
-+
-+	ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, EEE_SPDWN_EN);
-+
-+	ocp_reg_w0w1(tp, OCP_DOWN_SPEED, EN_EEE_100 | EN_EEE_1000, EN_10M_CLKDIV);
-+
-+	tp->ups_info._10m_ckdiv = true;
-+	tp->ups_info.eee_plloff_100 = false;
-+	tp->ups_info.eee_plloff_giga = false;
-+
-+	ocp_reg_set_bits(tp, OCP_POWER_CFG, EEE_CLKDIV_EN);
-+	tp->ups_info.eee_ckdiv = true;
-+
-+	rtl_phy_patch_request(tp, false, true);
-+
-+	rtl_green_en(tp, test_bit(GREEN_ETHERNET, &tp->flags));
-+
-+	ocp_reg_clr_bits(tp, 0xa428, BIT(9));
-+	ocp_reg_clr_bits(tp, 0xa5ea, BIT(0) | BIT(1));
-+	tp->ups_info.lite_mode = 0;
-+
-+	if (tp->eee_en)
-+		rtl_eee_enable(tp, true);
-+
-+	r8153_aldps_en(tp, true);
-+	r8152b_enable_fc(tp);
-+
-+	set_bit(PHY_RESET, &tp->flags);
-+}
-+
-+static void r8159_hw_phy_cfg(struct r8152 *tp)
-+{
-+	u16 data;
-+
-+	r8156b_wait_loading_flash(tp);
-+
-+	ocp_word_test_and_clr_bits(tp, MCU_TYPE_USB, USB_MISC_0, PCUT_STATUS);
-+
-+	data = r8153_phy_status(tp, 0);
-+	switch (data) {
-+	case PHY_STAT_EXT_INIT:
-+		rtl8152_apply_firmware(tp, true);
-+		ocp_reg_clr_bits(tp, 0xa466, BIT(0));
-+		ocp_reg_clr_bits(tp, 0xa468, BIT(3) | BIT(1));
-+		break;
-+	case PHY_STAT_LAN_ON:
-+	case PHY_STAT_PWRDN:
-+	default:
-+		rtl8152_apply_firmware(tp, false);
-+		break;
-+	}
-+
-+	r8152_mdio_test_and_clr_bit(tp, MII_BMCR, BMCR_PDOWN);
-+
-+	r8153_aldps_en(tp, false);
-+
-+	data = r8153_phy_status(tp, PHY_STAT_LAN_ON);
-+	WARN_ON_ONCE(data != PHY_STAT_LAN_ON);
- 
-+	/* PFM mode */
-+	ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_PHY_PWR, PFM_PWM_SWITCH);
-+
-+	/* Advanced Power Saving parameter */
-+	ocp_reg_set_bits(tp, OCP_POWER_CFG, EN_10M_PLLOFF | EN_ALDPS_PLLOFF);
-+
-+	/* Disable ALDPS force mode */
-+	ocp_reg_clr_bits(tp, 0xa44a, BIT(2));
-+
-+	/* Disable bypass_turn_off_clk_in_aldps */
-+	ocp_byte_clr_bits(tp, MCU_TYPE_PLA, 0xd3c8, BIT(0));
-+
-+	switch (tp->version) {
- 	case RTL_VER_17_QFN68:
- 	case RTL_VER_17_QFN100:
--		/* Disable bypass turn off clk in ALDPS */
--		ocp_byte_clr_bits(tp, MCU_TYPE_PLA, 0xd3c8, BIT(0));
--
- 		/* Power level tuning
- 		 * test mode power level
- 		 */
-@@ -8375,22 +8462,35 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram_write_w0w1(tp, 0x81ae, 0xff00, 0x0f00);
- 		sram_write_w0w1(tp, 0x81b9, 0xff00, 0xb900);
- 		/* normal link TX filter */
--		sram2_write_w0w1(tp, 0x83b0, 0x0e00, 0);
--		sram2_write_w0w1(tp, 0x83c5, 0x0e00, 0);
--		sram2_write_w0w1(tp, 0x83da, 0x0e00, 0);
--		sram2_write_w0w1(tp, 0x83ef, 0x0e00, 0);
-+		sram2_clr_bits(tp, 0x83b0, 0x0e00);
-+		sram2_clr_bits(tp, 0x83c5, 0x0e00);
-+		sram2_clr_bits(tp, 0x83da, 0x0e00);
-+		sram2_clr_bits(tp, 0x83ef, 0x0e00);
-+
-+		ocp_reg_w0w1(tp, 0xbf38, 0x01f0, 0x0160);
-+		ocp_reg_w0w1(tp, 0xbf3a, 0x001f, 0x0014);
-+		/* shorten CLKS latency */
-+		ocp_reg_clr_bits(tp, 0xbf28, BIT(14) | BIT(13));
-+		ocp_reg_clr_bits(tp, 0xbf2c, BIT(15) | BIT(14));
-+		/* CMP_Timer on MP_Timer=333
-+		 * GPHY OCP 0xbf28 bit[0] = 0x1
-+		 * GPHY OCP 0xbf28 bit[6:1] = 0x3
-+		 * GPHY OCP 0xbf28 bit[12:7] = 0x3
-+		 */
-+		ocp_reg_w0w1(tp, 0xbf28, 0x1fff, 0x0187);
-+		ocp_reg_w0w1(tp, 0xbf2a, 0x3f, 0x03);
- 
- 		/* AFE power saving for 2.5G & 5G */
- 		sram_write(tp, 0x8173, 0x8620);
- 		sram_write(tp, 0x8175, 0x8671);
- 
--		sram_write_w0w1(tp, 0x817c, 0, BIT(13));
--		sram_write_w0w1(tp, 0x8187, 0, BIT(13));
--		sram_write_w0w1(tp, 0x8192, 0, BIT(13));
--		sram_write_w0w1(tp, 0x819d, 0, BIT(13));
--		sram_write_w0w1(tp, 0x81a8, BIT(13), 0);
--		sram_write_w0w1(tp, 0x81b3, BIT(13), 0);
--		sram_write_w0w1(tp, 0x81be, 0, BIT(13));
-+		sram_set_bits(tp, 0x817c, BIT(13));
-+		sram_set_bits(tp, 0x8187, BIT(13));
-+		sram_set_bits(tp, 0x8192, BIT(13));
-+		sram_set_bits(tp, 0x819d, BIT(13));
-+		sram_clr_bits(tp, 0x81a8, BIT(13));
-+		sram_clr_bits(tp, 0x81b3, BIT(13));
-+		sram_set_bits(tp, 0x81be, BIT(13));
- 
- 		sram_write_w0w1(tp, 0x817d, 0xff00, 0xa600);
- 		sram_write_w0w1(tp, 0x8188, 0xff00, 0xa600);
-@@ -8454,10 +8554,10 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write_w0w1(tp, 0x84b2, 0xff00, 0x6000);
- 		/* Training AAGC PAR (with uc2 patch) */
- 		sram2_write(tp, 0x8ffc, 0x6008);
--		sram2_write(tp, 0x8ffe, 0xf450);
-+		sram2_write(tp, 0x8ffe, 0xf4ff);
- 		/* DAC BGK */
--		sram2_write_w0w1(tp, 0x8015, 0, BIT(9));
--		sram2_write_w0w1(tp, 0x8016, 0, BIT(11));
-+		sram2_set_bits(tp, 0x8015, BIT(9));
-+		sram2_set_bits(tp, 0x8016, BIT(11));
- 		sram2_write_w0w1(tp, 0x8fe6, 0xff00, 0x0800);
- 		sram2_write(tp, 0x8fe4, 0x2114);
- 		/* 10G PBO table */
-@@ -8466,14 +8566,14 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write_w0w1(tp, 0x864b, 0xff00, 0xdc00);
- 		/* 2.5G ado power window size */
- 		sram2_write_w0w1(tp, 0x8154, 0xc000, 0x4000);
--		sram2_write_w0w1(tp, 0x8158, 0xc000, 0);
-+		sram2_clr_bits(tp, 0x8158, 0xc000);
- 		/* 10G lock far */
- 		sram2_write(tp, 0x826c, 0xffff);
- 		sram2_write(tp, 0x826e, 0xffff);
- 		/* XG INRX parameter */
- 		sram2_write_w0w1(tp, 0x8872, 0xff00, 0x0e00);
--		sram_write_w0w1(tp, 0x8012, 0, BIT(11));
--		sram_write_w0w1(tp, 0x8012, 0, BIT(14));
-+		sram_set_bits(tp, 0x8012, BIT(11));
-+		sram_set_bits(tp, 0x8012, BIT(14));
- 		ocp_reg_set_bits(tp, 0xb576, BIT(0));
- 		sram_write_w0w1(tp, 0x834a, 0xff00, 0x0700);
- 		sram2_write_w0w1(tp, 0x8217, 0x3f00, 0x2a00);
-@@ -8484,7 +8584,7 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		/* improve UBE */
- 		ocp_reg_set_bits(tp, 0xbf0c, 0x7 << 11);
- 		/* close Sparse NEC, improve connect 5EUU cable performance */
--		sram2_write_w0w1(tp, 0x88de, 0xff00, 0);
-+		sram2_clr_bits(tp, 0x88de, 0xff00);
- 		/* 5G slave compatibility issue */
- 		sram2_write(tp, 0x80b4, 0x5195);
- 
-@@ -8543,8 +8643,15 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 		sram2_write(tp, 0x8ff8, 0xaa5a);
- 
- 		sram2_write_w0w1(tp, 0x88d5, 0xff00, 0x0200);
--		break;
- 
-+		/* spdchg_pga1_lpf_cap */
-+		sram_write_w0w1(tp, 0x84bb, 0xff00, 0x0a00);
-+		sram_write_w0w1(tp, 0x84c0, 0xff00, 0x1600);
-+
-+		/* ENET PLL jitter improvement */
-+		ocp_reg_w0w1(tp, 0xbf8a, 0xfc00, 0x2000);
-+		ocp_reg_set_bits(tp, 0xbf88, BIT(2));
-+		break;
- 	default:
- 		break;
- 	}
-@@ -8554,9 +8661,9 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 
- 	ocp_word_set_bits(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL4, EEE_SPDWN_EN);
- 
--	ocp_reg_w0w1(tp, OCP_DOWN_SPEED, EN_EEE_100 | EN_EEE_1000, EN_10M_CLKDIV);
--
--	tp->ups_info._10m_ckdiv = true;
-+	ocp_reg_clr_bits(tp, OCP_DOWN_SPEED,
-+			 EN_EEE_100 | EN_EEE_1000 | EN_10M_CLKDIV);
-+	tp->ups_info._10m_ckdiv = false;
- 	tp->ups_info.eee_plloff_100 = false;
- 	tp->ups_info.eee_plloff_giga = false;
- 
-@@ -8568,11 +8675,10 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
- 	rtl_green_en(tp, test_bit(GREEN_ETHERNET, &tp->flags));
- 
- 	ocp_reg_clr_bits(tp, 0xa428, BIT(9));
--	ocp_reg_clr_bits(tp, 0xa5ea, BIT(0) | BIT(1));
-+	ocp_reg_clr_bits(tp, 0xa5ea, BIT(0) | BIT(1) | BIT(2));
- 	tp->ups_info.lite_mode = 0;
- 
--	if (tp->eee_en)
--		rtl_eee_enable(tp, true);
-+	rtl_eee_enable(tp, tp->eee_en);
- 
- 	r8153_aldps_en(tp, true);
- 	r8152b_enable_fc(tp);
-@@ -10255,7 +10361,7 @@ static int rtl_ops_init(struct r8152 *tp)
- 		ops->eee_get		= r8153_get_eee;
- 		ops->eee_set		= r8152_set_eee;
- 		ops->in_nway		= rtl8153_in_nway;
--		ops->hw_phy_cfg		= r8157_hw_phy_cfg;
-+		ops->hw_phy_cfg		= r8159_hw_phy_cfg;
- 		ops->autosuspend_en	= rtl8157_runtime_enable;
- 		ops->change_mtu		= rtl8157_change_mtu;
- 		tp->rx_buf_sz		= 48 * 1024;
+@@ -4905,6 +4905,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
+ 			max_bp = 8;
+ 			break;
+ 		case RTL_VER_14:
++		case RTL_VER_16:
++		case RTL_VER_17:
+ 			fw_reg = 0xf800;
+ 			bp_ba_addr = PLA_BP_BA;
+ 			bp_en_addr = USB_BP2_EN;
+@@ -4933,6 +4935,8 @@ static bool rtl8152_is_fw_mac_ok(struct r8152 *tp, struct fw_mac *mac)
+ 		case RTL_VER_13:
+ 		case RTL_VER_14:
+ 		case RTL_VER_15:
++		case RTL_VER_16:
++		case RTL_VER_17:
+ 			fw_reg = 0xe600;
+ 			bp_ba_addr = USB_BP_BA;
+ 			bp_en_addr = USB_BP2_EN;
 -- 
 2.34.1
 
