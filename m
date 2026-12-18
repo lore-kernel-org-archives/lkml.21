@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561086;
-	b=Ks+lXtPHzGSV8F4pjn3RsZWpD4KDPNRKswscJVJuwQtIsErC8BeMoQaT6hwTyn9IY+fm
-	 UQj/TyR9MMjpLcRZLUEZXYrVcPkivdqseUgIp1RuHUdHImz0SO5ONWZ1+VTj0BhUddn8+
-	 A+HmYWe1BKmKvpsGj0pDF9zQ0f0iDaC5XL3Mb0AGywnW+gRBfRxCjDct3R1dUkjdJze00
-	 Pp19s0S6VRUeRVeTTN0wg9rsiWjKotWzzSuk1Uw9wdq4t7sBH530SPOsY+sfBNfU72/Tc
-	 1WGstRdHUnZ2A5b7JZhLNYY2NJ0/YSiU9Nhmod9TVzyejaWGPtCE31qMltkC//X5Rfg==
+	t=1797561111;
+	b=DorIyZ6hQGO6/ozTcqVP58P3L43v9i/PPTEVoeEys1peVNFpzzjkOBWEBvSp83n/EkNE
+	 x4AVEi8Md4Qe80Zt4YWUFYgW4euBnE1s69Unk46awPLei+L6lICrAkfqCK4KxTlVqtBvo
+	 QlzYVgNgC4LnTqs7cpiyg1bbYV3APPN6Kuv1kA3RYQUC5TEpBsG4vz3rcBf7xvBF9zYTq
+	 PykVGXuuzYTLtfwVEzLTZ9aa3fCIlS62lniu+rEQsspgymCuU4UPlT50y3WgiJG5pSEYq
+	 vu2oOg8a9aO/I3dEqUeBBKn24Mdjop85IUKiHACttYIGqIyhePnjfywu5LkE0I6LaVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561086;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=w3NAg8oRIv79t0CU4PQNbfjj14SXsdAkRc5Cd6NSG3A=;
-	b=X12MmH3JZB+Ep7P/CA23GYTbYyqQaq2g0Lq/vKm9Wq0cdHMn5LtEf6EjRJxc88Scn5T8
-	 ZxQRcfUunRSjrjMuKzKq1VLc77zBTwD7eDFPkfWt9v+ueSXwCT/RWU2XtLyMSYozWzz3U
-	 rTIk+ECqSpqZrow7czOjqkNnJsrbUDbvMAO5MSDo8f5/7Eah8oh5yB5RYaJDgt88QyNyf
-	 H2+AaQYSJ8o936P3iTcbXvC+imqTDZl0rDf/J3w1flcxP5CY4PUcZ+oj7Z0QYoKMa/ffn
-	 c3m84bpkGBz4uoqbFCYBmtYMObkFTjj7ttM4aRP1PpY8nWggieaDy+jKDsiX3ZVDNrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561111;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WzAcCyrG/JSVZyBIbQd4251QaGiq/C6x8gd98Fnf/lA=;
+	b=VkmXagPWkukJQUoVMey19vej36CkEC5VPrfF3xfZNCmZTrJ/fSz+RqHPqscnFhSK1TTM
+	 GA9TySwm8kXv7+6argEB42LtQagZgyftPPeEdwBdy8NRbVLZAg7ejWIkieJClAL4dp1J4
+	 kHDTt2mmPyJ1u5OJT5r+mIU401CZv0kVZGCv5VlRmgKks3eQO8WKvMaaFu/ZajBtJ/J2a
+	 KRdP6FEnXIhpCWwcaonipC2f+dGKNCCHiiLycFAuoazLt/xlwtVH4D78CcN6jxpRaCubt
+	 wli2wn9OiGxN9tYZHUNWPgB2UkHrHi5j3a2RZI6aYHXR1KVMsjRcwETfub6WBzIGGDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Fjyc/2O+";
-	arc=none smtp.remote-ip=95.215.58.158
-Received: from mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfU0pwzc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02507606A32C
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02507606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4D9606A31D;
+	Fri, 18 Dec 2026 02:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fjyc/2O+
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=fYrj/4Rrnsuhi+xqKSx/74k0jKsP57VXKXZgbOI6Y8I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797561083; v=1; x=1798165883;
- b=Fjyc/2O+WrobwTive+ZG7k/lb9Kf2U6EwlJWK+TSls8KAWZZko0f7ZRjf920eITKCTuhhk+S
- KR5g+mpdc9JQM8zAxPmRkvrLKGpe+USB7SOSqREaSJlidOUQ+J+w45YDfC+zsRv0CeRc1HRCC0T
- yBzggEdZpmuxEguyk20TKP9A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f33f2ec763d50b80;
-	Fri, 18 Dec 2026 02:31:22 +0000
-X-Mizu-Trace-ID: f33f2ec763d50b80
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a28f1c25-9b69-4024-bd95-b10ee1a98d0f@linux.dev>
-Date: Fri, 18 Dec 2026 10:31:19 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfU0pwzc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A85A1F000D9;
+	Fri, 18 Dec 2026 02:31:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797561110;
+	bh=WzAcCyrG/JSVZyBIbQd4251QaGiq/C6x8gd98Fnf/lA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZfU0pwzc4GpD7O9GR5Ybz8qFl7KHmPZ3scj8Z4vPpvh5LUmNUg3vUYNUKas2/qqym
+	 bLSlyBHfYf6lrjSs70irCNJB79zxKSCa+mH1ehSD3OhFBiVz7VoHvKT296hOQnvdtN
+	 yi9KFBe0DHnJOarp/4mznVTZbhP1tKfJ622umv+pR/EQaRAoAC7rFoMwvE+H5QPZk/
+	 oKctidNc7g69/5SDTPsd3t2M2SWzTLtM8oCwqgr5akSXbNFaT842Xn1nCS6kKCEcpy
+	 2WD+x0ZdTPB836YKRhJUqYy9fv6C+zBDApVpORCWqGRRMIjw+bSnqLfCYhGoPxLT1u
+	 v+LSQs4d0Hf8Q==
+Date: Fri, 18 Dec 2026 10:10:28 +0800
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH v5 0/4] pinctrl: berlin: add Synaptics SL2610 support
+Message-ID: <aySWFDwWCvt8QAw9@xhacker>
+References: <20261216135207.18344-1-jszhang@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,79 +58,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/percpu: allocate obj_exts only if memory profiling
- is supported
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: david@kernel.org, dennis@kernel.org, abhishekbapat@google.com,
- souravpanda@google.com, tatashin@google.com, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, akpm@linux-foundation.org
-References: <20261217164853.3671152-1-surenb@google.com>
- <20261217164853.3671152-3-surenb@google.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <20261217164853.3671152-3-surenb@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216135207.18344-1-jszhang@kernel.org>
 
-Hi Suren
-
-On 2026/12/18 00:48, Suren Baghdasaryan wrote:
-> need_pcpuobj_ext() returns true whenever CONFIG_MEM_ALLOC_PROFILING is
-> enabled, so every percpu chunk gets an obj_exts vector even when memory
-> allocation profiling cannot be used at runtime. This includes:
-> - when it was disabled with sysctl.vm.mem_profiling=never;
-> - when it is not enabled by default and was not requested on the kernel
->   command line;
-> - when it was shut down due to an initialization failure.
+On Wed, Dec 16, 2026 at 09:52:02PM +0800, Jisheng Zhang wrote:
+> This series adds Synaptics SL2610 pinctrl support. It is a subset of
+> the thread "arm64: add Synaptics SL2610 SoCs and RDK boards".
 > 
-> If kmem accounting is disabled as well, this vector is never used and
-> its memory is wasted.
+> Hi Rob, Krzysztof, Conor,
 > 
-> Use !mem_alloc_profiling_permanently_disabled() in need_pcpuobj_ext()
-> instead of the compile-time check. The early parameter is parsed before
-> the first chunk is allocated with pcpu_alloc_chunk(), and support can't
-> be turned back on after boot, so profiling can never get enabled for a
-> chunk that was allocated without obj_exts. If support is shut down later,
-> chunks allocated afterwards have no obj_exts, which percpu allocation
-> and free hooks already handle by checking chunk->obj_exts.
+> Due to MFD_CELL_NAME() usage, this series doesn't rely on dt-binding
+> ABIs, IMHO, even the compatbile string is for the mfd driver rather
+> than pinctrl driver.
+> However, I still want to get your ack to see whether we still have
+> chance to let the pinctrl driver in 7.4-rc.
 > 
-> Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> ---
->  mm/percpu.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> Could you plz review?
+
+Hi Linus,
+
+It seems DT maintainers ack won't be gotten for this series. Then,
+could you please merge subset of this series, I.E patch1, patch2 and
+patch3? They don't rely on DT bindings. I would continue SL2610 pinctrl
+driver upstreaming once 7.5-rc1 is out.
+
+Thanks in advance,
+Jisheng
 > 
-> diff --git a/mm/percpu.c b/mm/percpu.c
-> index 3a42265a79bf..60439d34040a 100644
-> --- a/mm/percpu.c
-> +++ b/mm/percpu.c
-> @@ -68,6 +68,7 @@
->  
->  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->  
-> +#include <linux/alloc_tag.h>
->  #include <linux/bitmap.h>
->  #include <linux/cpumask.h>
->  #include <linux/memblock.h>
-> @@ -1304,7 +1305,7 @@ static void pcpu_init_md_blocks(struct pcpu_chunk *chunk)
->  #ifdef NEED_PCPUOBJ_EXT
->  static inline bool need_pcpuobj_ext(void)
->  {
-> -	if (IS_ENABLED(CONFIG_MEM_ALLOC_PROFILING))
-> +	if (!mem_alloc_profiling_permanently_disabled())
->  		return true;
->  	if (!mem_cgroup_kmem_disabled())
->  		return true;
-
-Maybe we can push this a bit further. That way when profiling is shut down,
-we don't allocate the codetag_ref memory at all.
-
-That said, this is a separate topic.
-
-For this patch:
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
-
-Thanks
-Best Regards
-Hao
-
+> Thanks
+> 
+> NOTE: the dt node will look like below, it follows Conor's one "gbl"
+> node for clock, reset and pinctrl suggestion:
+> 
+> 
+>      syscon@f7e10000 {
+>          compatible = "syna,sl2610-soc-syscon", "syscon";
+>          reg = <0xf7e10000 0x10000>;
+>          #clock-cells = <1>;
+>          #reset-cells = <1>;
+>          clocks = <&osc>;
+> 
+>          i2c2-pmux {
+>              function = "tw2";
+>              groups = "GPIO23", "GPIO24";
+>              bias-pull-up;
+>          };
+> 
+> 
+> since v4:
+>  - make berlin_pinconf_group_get()'s PIN_CONFIG_SLEW_RATE set
+>    enabled = true unconditionally
+> 
+> since v3:
+>  - make PIN_CONFIG_SLEW_RATE reject arg > 1 with -EINVAL
+>  - pass dev_fwnode(dev->parent) through struct pinctrl_desc.fwnode
+>  - check platform_get_device_id() return value
+> 
+> since v2:
+>  - add comments to describe DS/IE/PE/PD/PU/SPU/PS/SL/ST meaning
+>  - convert the 8 bit form to the 10 bit
+>  - Rebased onto pinctrl/for-next (which includes "pinctrl: berlin: use
+>    u16 instead of u8 for the offset")
+> 
+> since v1:
+>  - remove "pinctrl: berlin: use u16 instead of u8 for the offset" since
+>    it's merged now.
+>  - remove link_consumers patch
+>  - add suppress_bind_attrs patch to address the unbind issue per Linus
+>    Walleij suggestion
+>  - fix sashiko issues of v1
+>  - check 'enabled' before updating *configs
+>  - address David's comments about PIN_CONFIG_DRIVE_STRENGTH_UA
+>    implementation.
+>  - swap drive_strengths_ua and num_drive_strengths to reduce padding
+> 
+> Since the v4 of the above thread:
+>  - split as Linus Walleij suggested
+>  - address sashiko reported issues which are related with pinctrl
+> 
+> 
+> Jisheng Zhang (4):
+>   pinctrl: berlin: enable module build support
+>   pinctrl: berlin: add optional pinconf support
+>   pinctrl: berlin: suppress sysfs bind and unbind
+>   pinctrl: berlin: add Synaptics SL2610 pin controller support
+> 
+>  drivers/pinctrl/berlin/Kconfig          |  18 +-
+>  drivers/pinctrl/berlin/Makefile         |   3 +-
+>  drivers/pinctrl/berlin/berlin-bg2.c     |   1 +
+>  drivers/pinctrl/berlin/berlin-bg2cd.c   |   1 +
+>  drivers/pinctrl/berlin/berlin-bg2q.c    |   1 +
+>  drivers/pinctrl/berlin/berlin-bg4ct.c   |   3 +-
+>  drivers/pinctrl/berlin/berlin.c         | 317 +++++++---
+>  drivers/pinctrl/berlin/berlin.h         |  23 +-
+>  drivers/pinctrl/berlin/pinctrl-as370.c  |   3 +-
+>  drivers/pinctrl/berlin/pinctrl-sl2610.c | 769 ++++++++++++++++++++++++
+>  10 files changed, 1065 insertions(+), 74 deletions(-)
+>  create mode 100644 drivers/pinctrl/berlin/pinctrl-sl2610.c
+> 
+> 
+> base-commit: a0987aa7885d85c73e85e509507f029d971af1c1
+> -- 
+> 2.55.0
+> 
