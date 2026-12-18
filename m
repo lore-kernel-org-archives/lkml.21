@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797586448;
-	b=lutqeq44BzxgXiIlUZlBrIjUphYNhnGEJ2lwM+m3CAMC1kCO1ZEcxvDkZ5F84KxZnGQO
-	 MQt4f8xiPVmgCTK23knnidfd6KHz/TwqM3lcbYkMw9wTIA3pILF+1E0U1tCUr8BhK19l6
-	 LSGIqM+2cNO2Paa+nsGPqGqUnn+pc6yzETVj1Vf8kFjdCePql9oQHfMsusZRS7mJ9hfyx
-	 s3a6J8M7LJ9NLqwnZWWrfxzySmZFYOdZ+mETWic4oU/y6m28rW/s1xYO04OreN3ojSRKY
-	 SuPPEdots1pf66RD1exH4rZBgF1+iWC5ejyap13MgakxwJX6wqOnJ6QCZKXEL4WrDLQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586448;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=WHOqQ3MPF04ba0yxSRqursBX2PNzzezmKV/2BD70KcU=;
-	b=FjYcBZHYaFTTBz4ozijsE/9rtQGeEY11YkZVuasDQzT3ANZTRCImw6FqxxsAzQTT+f+n
-	 iQdeLGmCH/nTjmgVKHuznBo3kXekZDdpvtkuXPICD38QmeQkDXxf/weHarsPOKUot+sOs
-	 NfhCreNeohK2eWCkkbIavzNkwWZccYvTc3xpeCG3dg4l8YjjI7vsskPsrZ6MX+iU+C4IB
-	 OeVKTxjcv7HsnGDnrEkUR8oDUlmdjOf0swIBXZKKZogrOBsmBVeCn1P0+PuQjwBQXp3aa
-	 T66om7eamPHZuT9ZD0VI1DPVCPpG/eowztd7ZRtpma3RuSKNsPwqPrTphvEhrDdqDOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmR4yaOm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797586474;
+	b=zQ7iDFFmqx8vcs2lZUFzGRICh5QIV8A2I1aNAb69yyo20/thUMq9oUgodc3ONRvnh7ZK
+	 UdOoBofvhqosaMORtfdaBWEgrkNJ/VsJydFhw9rCGc5TpLVaYPQoGPY7VgOTaeZJT2Tmi
+	 ztH56tZbROEUVx1deADbYYpeFM/pRefki5NZ8Ba+2TEfiByA5I4YrScBq2a5Ou9H7fLxC
+	 nCKTeESt1A7aLy4jlFS1nTX56nR0Az32GPLRD/0C4ywWONDlEqlTNZ1JZnVNfPZbQztMc
+	 ytJL8LP6gjYhxF31RwIl0iReQ3EMbBVkR0CIn3e41AAe9lqcZEotvKeU0Z5FK033wnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586474;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=;
+	b=5kUE38gsbZatIQxWzZLzuhNnK0kdxY7jg1zDxYMgCRicoKPixr7YXc3sVUuMKb3V5G9v
+	 uiYZhRp1MEtqsvJ1Qpnsr/ghjFz77WnhU7cRrjFFeGPSffVLXUBRxS7KB+zBhWrIFx2ES
+	 0XwyGuBr8jtmRK6waU7J/QYXzEK2DVdbzt7JnVulf0WnZ6VONVoyyCWMTuYp80/x5+IO1
+	 aDAGk2MTTR8xoOVARKZFA+FLf1rxoTpTVV1qIVUuMLSr2oKsKPcOLLSsUg3YWAz8oT9qz
+	 JS34g4y55umedV9GqqgOPNmapZ8G/p57K7+wC4hjd+iSpnKBa6FgefNQI1xNy+zyASQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cz57CAMX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IKcwcXnE;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B2E606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:34:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B2E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A88606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:34:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A88606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmR4yaOm
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b03815c0f9so17190651fa.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:34:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797586447; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fTOLB6fxjTDFTXzR1LyWAKf4Iz9gAJ9LBWqKHQGtrwzsAbJfEhIzRbe3vcCrLa46c3
-         4EZtdzHQYgecsPp115lPWG4RqDGWIhEUYAIISQh/HaZBJqo4cVcNjmydSWVzGUZQ5rIW
-         5DiOWNVw8PQgM+KfRmxQVzvz+15hzxLPxMwhLv8cGeO2D/OnnIMA+znTMm4vhwbkF7E8
-         kA34PfPvcQG1Nc4SWyw+MtsDYCqxELrZoS6kU7k9c99CffawTAO8WpvMMwKkUK0GuNky
-         wgvSDiSWvMiwnl+DJTkC8XqyMH3G+ZE4oG34iS+7dk9d+/1lmj2G6+I+OMseW6LGM6gX
-         GoYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WHOqQ3MPF04ba0yxSRqursBX2PNzzezmKV/2BD70KcU=;
-        fh=VMOu24ouKeTXnMEiA0genPIIuD9tcDqCKvUNrVaN/lc=;
-        b=MNvr9/Q9094DM9Jk9v/6inflo87glOh4jq9LbgBDS2QXyor844LqWxfgK78ydnjxhA
-         jTIRxoWPhklksa+vj1zoag9V7R7e9GkK7YGH/MtbbK2qtMqoI0R8HIHdxvYbzBPmf0qW
-         0sQfM/kcRC7U5StROiAAhHzyWYxp+LxViQ467dKt4NCY5Xk6alqsHYBhHtNWZJl+rfSN
-         SVzLjxmVd4OagTwQI8HI307pHd5k8DWbKLahzpJ71iT6R3W/XSKluvRrvp6NYzdSHMwh
-         idZqC/YydFQYSfAuJmXm6QnpvEzE/03KUU32qQyNM0xHKHRGkOMZZFQCIFui4/eJevKP
-         wLsw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cz57CAMX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IKcwcXnE
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PvbH1470314
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:34:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=; b=cz57CAMXl0RMor1U
+	g0BS+LOT79pGYais1unXh9fMeZB//RuFdBnjmgiIxCpfJeXtXVTV6BwZjofYaYgO
+	8NrMlyqKVZgwSwaPwJB/V/7IVaLaPMHBHuNQaSHUNP/QQfLVYCu7W3q53imiwR5D
+	ncq2aghpAerw4CogN6N01PqM2SemvIgWDzwZirncTBDniuZLJNa+s3Jg+2V3gwFU
+	uXx81XfHiDnlmsH427XsEso1eWIZbd2sBCfJA37ylDwuwN/bLQxzzj+4akxBXL8Q
+	N6FPS4NbMe3ElsIY+RhZHCUjFrw1r8bOv4y3rt/XDjREI8i0E8UlZNWaH/Dod+U8
+	1hb+xg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum59ktd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 09:34:32 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94e8dbc494bso43162385a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 01:34:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797586447; x=1798191247; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WHOqQ3MPF04ba0yxSRqursBX2PNzzezmKV/2BD70KcU=;
-        b=XmR4yaOmF1Lgv0ALPZXpFkh+1/sR/VEABZQp4auKkT4+EzMl+iGjHYFMEihN57n09T
-         g8dFU5cd9/IYDONxuPBAmZqz5zlVtL52c6EK+Qyfcza6JphGVjCWI/msmEybceP7/gNo
-         h6OmwAkEn9yicTl3f+g/Y8j2VtSns/U5sM28deMKt0BW4soTPu+Q4/zHEeXvZxmMKwIh
-         hXuWvvfI7OJRx9EN0zX7l5sUxvrU13tljYikuYjvVCiXbQaTq1sEqQifWdM8+muN5TLX
-         Jv6D8lyBBBpmWUAcKVoqkn8TmCEP8mjg/MmMN3j/gDr7WugJEd828+lOgdd3RIZ9mwu3
-         tBxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586447; x=1798191247;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797586472; x=1798191272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WHOqQ3MPF04ba0yxSRqursBX2PNzzezmKV/2BD70KcU=;
-        b=o/zk2eDKegSYt5kLfZJyuH7S8ABbHthwY3sJuOiGuWRTf250QmEeAdVyWxwiJ6ZOda
-         Ikm98WNhnaIXuN+kVrNTrnySzir5cBOXFywNtVK736DwWu8nqlbruGeNYSqNW669PLn1
-         +WqrPL96XT638jGlgAI/DnDte8pDxkmAuiFYJji0p5WEjV5XyN+hVTn6Q/WC4gX5m+li
-         avNOLaDn2bYYVYVJ9Y07ycpF2VMnUvNAVu45mIEXresK+P6aE5pQeclAAeuq1adBqeI1
-         w+UdP6oekWpyar+9h2OtVdSdo4qAYX1s0vm0jZKNlBfBp0MaFistnvV0hyDjBB/paMC4
-         I5Qg==
-X-Forwarded-Encrypted: i=1; AL+hErHROq9yPckrLy3Po4AJPkvHXTMZXZO0IbSwHxbNxdKvmFdzED4GXw4nUXRbAa5npYZIln4/0APfk4SlQ9k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH75OYf+DDSg7cCBKNK/bZpJjz2LN+PMhxvxjQA3kaFjVsK68MH
-	Mgszn0u5ZY60QCIPyJFDHrcncjL4qBcUeJQT8noOnGuVHKlwigOvSr9Fa5Qqd/k2KZAQoGjuQPk
-	8A87zr8GwL0YBiHqdqyoDAZcVhW6NwxvnKZ27LlyiFQ==
-X-Gm-Gg: AZFdTZcMcLX1gNXdNF5yhmE8HzInkPFQnyk2KneX3zdPRvODpNmI4mDYe8e5/GDIKGL
-	tEh+fCR8x+WmPcfNlHZdg9z/x2mGIgz/qSU+iQn7To/BbK49L+rGBpPRtJBCGzXIdAVYo9wu2Cx
-	3k7SxxTmZXL8jIrbC/gEsyox4QdIz51GftKRkzyIM4xFUSGcbmJfTlPpfI/EC4LxPWtZmjLXX9Q
-	oQx97+STjTMT+8eOriDWhCd5//ZjolppuMS3pf7b4vi9Czl5br8vb4xNoeJyl8lNxpt3+hucyGK
-	wh8Tw7F7YbeLLm3ZzMj356Q12VDgJJynN8sz0mR1GVtxBQ11DB5SyMmZ6cw7v9sbByMLcjh3dgm
-	j705bUcPr1AqTH20QKEHl8P6VSGDBGMEXrocIrV/7FcrZ4gYgqOwFRvN8BB07swjncTeKR8yp4n
-	iwIubE5emgGQkWL1LNpebkxy29wS/Nh9WgINbevKeJsRB9+fVey/MqnTESFiMH/k56xnGGXyDYA
-	Ac2KOLg
-X-Received: by 2002:a05:651c:1506:b0:3ae:25db:67c9 with SMTP id
- 38308e7fff4ca-3bcdf5a954fmr4007001fa.14.1797586446458; Fri, 18 Dec 2026
- 01:34:06 -0800 (PST)
+        bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=;
+        b=IKcwcXnEdhUc4sFuW38g6FyVvGXUaF/AO3UVIyu+ultafjE1fa3cPu0UOdpXlSH+hE
+         3ygO2LgFXQSAV73ctmp0LnAJVEPe6nixnAuMbkhMeHUbBl5+o4hKo9I89vpdN/CpqqF9
+         iP3SGoMeAv/dS5vsjXAmg90N+GddUN/H3hKXv1wjqN+c6a9N+ltUBkKHaDQQVnMC9kgt
+         Ma+M/i7Bot8vZ8jQGB/IunT6clo+swYbAEi3c+G18TC7f+Uwzsqhs0YdhZa0TGGVANna
+         TRrxzV8jFn40f20tkpzKh0q2gaeOXynwrV/GD7MTENX1KzaeKVIE9lj1FzOF+y8ewsj/
+         0ntg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797586472; x=1798191272;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZZFxd4s8Ihp+YZ8LlUfcNEKEs1D2hZKYHGOdG+6OkRA=;
+        b=Nj/7X8H8F3h/cIXW6sdwMgbX2vGs6HAUsvPAxH8ze3gxJEtIJ/mhl7Vi46y40p34HD
+         eH+HDupi6i9879y4XUGyczMC9BJXxUx/MG6ulDF4t7QJpGnXsi3PABJgetBaKuTrrurN
+         E7xWrhQLo2JPhNkFZlDBNlZ2FsBtoBmn/hf10bTJBodAGHdp5Qvy51bENsZWA4Z5YCsY
+         njOjpW/vfHIO5Cp6+MYZl1KSMJ0dF4Tl4uBMXYTSodgQdPRYOsjojFSePmmtiI8Aa6VM
+         YJ68VW7Q3I5B9Hoq7Bk0vPDGI8ui62U9T/z/euDYKHasfNpEZ+6h2W9Jg/QogyDTT+F8
+         M0/w==
+X-Forwarded-Encrypted: i=1; AL+hErHMY5mzHnSqeHdyHM1PR58NUzNwMqiayQgjIxTiF9eLxQlVnhLAHHzczwV6NFhnWJbkfxolyrE+gCRVKU0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2DDIdXPbex+NlznwG4N6Jgg3ljZPg02bKqboE9Ng+ZubM9D6Z
+	D6EkVMyplR0xTjaevbliMykD+k/M4jn1fe8knY0R5r4f6n4/Li1H4nrEpalOBa3zEsBa6M9ot5o
+	Nh0Q+sr5nGuS73RnmrIUf7sTqJcg0K6q+3HjSkQdp/uLfrvwFxyM8RAkxxHmoD8XRnQQ=
+X-Gm-Gg: AZFdTZc3/23UqqnZAQMg84pKks8WohtAtblL2eq1FpRnTi1w66uZWSOxTV0ugPkWRcf
+	gho7zR8aMhFXx4RS5Dxl6MWzMvBz+8wRZ2e72ZIgv0aRon/s2vjVAg7QFzwxmDKv9lS0FDyjrZO
+	ycbWxWLQpgTxbxnI3qDy4HzezKZYOoKlLkMrFC1T8IpiCNwuG7vmCGTpknCfTztAwkl8p955Twv
+	cTFN30kimLa/wnTfd3bncaJ9sDUqBNc/zFEjHHyNgqTAQpONEsKoZapXVYtD9pkaGJmNhbDSXpC
+	708ig/T7rxc06IQD1xmmwx71V3oKnRqZ0BJgIS/UQ7dT6Rtgaa4QQrXMlAxTeoryPctHSFTFWRF
+	zVqvmV8wBQEH9omcnm0zP4lRT8BiRFKNIM0Tgp0oAudyTdFXhg8++ZFaUtocNbdfQ7byd5J9+ph
+	WtLRr70A==
+X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr849226385a.3.1797586471882;
+        Fri, 18 Dec 2026 01:34:31 -0800 (PST)
+X-Received: by 2002:a05:620a:2149:b0:94e:49e3:b32e with SMTP id af79cd13be357-94f11d0f3b6mr849220785a.3.1797586471002;
+        Fri, 18 Dec 2026 01:34:31 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c77fb58esm28804966b.47.2026.12.18.01.34.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:34:30 -0800 (PST)
+Message-ID: <3d3f0b68-47b1-47eb-8021-20d9853f9553@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 10:34:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,186 +116,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-charge-mode-fix-cref-v1-1-a9f322259551@protonmail.com>
-In-Reply-To: <20261217-charge-mode-fix-cref-v1-1-a9f322259551@protonmail.com>
-From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-Date: Fri, 18 Dec 2026 10:33:54 +0100
-X-Gm-Features: Aa3M54qWZc_T-ODdRxp8QDKgsLxT1GXIzAIZQx4BnpAeHWj8zrEq4PXxSI04TqI
-Message-ID: <CAHB2gtRsFQ2LE2LYcPwaHrrE2u33PCtPr=NkT1LBLYLxp_E2qQ@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: huawei-wmi: Fix charge thresholds on the
- MateBook 16s
-To: erenozen@protonmail.com
-Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Fuwei Xie <12313607@mail.sustech.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 04/11] thunderbolt: Walk router subtree for
+ rpm_complete
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261218061406.2269472-1-chunfeng.yun@mediatek.com>
+ <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218061406.2269472-5-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX4g8o7VPIWVes
+ nmeGeNuMgJGih4cPL7EvHAYG/0X8Jy8hZeouaq6EVH0At2wLSrrZ1KuEVIPWEwxqUA6I4BvxpBR
+ ZE98MtO9JZpX05yTTHunDqAkyleJ2VvAgXSr4uly/CacSx6senWBYy0e9VODM0HTsM6jSX/XZKP
+ hCzE2a8BlxyiU0XUoFjf3scVvcQuILPW4m8g+AH5ms44M4PfBul5ARmhERloPowuSfIRAueuHgO
+ mkRBYXY9BpAHHXsMKjkVDW7TwMdbriTp+h1Zkzj4fjqTE3b96PljzlGQbwajedIWufrIPq2qsa9
+ ClHmN1H1N5xz7KKCja2a393RBeOPTsSHrmblnsgXa2Ogc+V87s/Qsc7j2eztcMxTaJJ9/+A6S9t
+ d/WtU3Wvi44mGBVZBT57/NAHgbAXMZEMquOeeZorJa/l5kCAJknQt6HlsjJB+y/iT0woH45YkLU
+ uzJYRm3NwjnbILUxRXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX5SagxNuN9UqP
+ VRMAML1/Ur3JELKcmaYaPO42t9jPdayQD/OssDmm7DQ0iTyiDOUYOQpLgldW9fB7xlmJ8OBAgfN
+ K8U40aS5OhFmYFs5syetukejxicoBUc=
+X-Proofpoint-ORIG-GUID: 9sPX5fYl6lPe2fNp037OXWK9eZj9R6cC
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24fe28 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=PQ7mStBXhqnSbPZw6d8A:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-GUID: 9sPX5fYl6lPe2fNp037OXWK9eZj9R6cC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
+ clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180037
 
-On Thu, Dec 17, 2026 at 5:30=E2=80=AFAM Eren =C3=96zen via B4 Relay
-<devnull+erenozen.protonmail.com@kernel.org> wrote:
->
-> From: Eren =C3=96zen <erenozen@protonmail.com>
->
-> Christoph tested commit bc1e05a16227 ("platform/x86: huawei-wmi: Set
-> battery charge thresholds through \SBCM") on a MateBook 16s (CREF-XX),
-> which also has \GBCM and \SBCM, and found two problems.
->
-> The driver writes 0/100 as 0/0 through \SBCM. That turns the limit off
-> on the MateBook 16 (CREM-WXX9), but not on the CREF-XX, where the
-> battery kept discharging on AC after 60/80. With 0/100 in charge mode 1,
-> both machines charge again, so write it as is and turn an end of 0 into
-> 100.
->
-> On the CREF-XX, \GBCM reports mode 4 while the EC enforces the
-> thresholds set through \SBTT, so after the in-tree driver had set 60/80,
-> the driver reported 0/100. Read the thresholds only from \GBTT again.
-> This brings back stale values in one case: after an older kernel has
-> turned the limit off through \SBTT, both machines report the old
-> thresholds until the next write. The CREM-WXX9 is then in mode 4, which
-> ignores them.
-
-Hi Eren,
-
-I tested this on the CREF-XX (BIOS 1.25): huawei-wmi.c from
-review-ilpo-next with this patch, built as a module for 7.4.0-rc5.
-On AC at 63 %:
-
-- "38 48": not charging after 2 s, reads back as 38 48 (3 of 3).
-- "0 100": charging again after 2 to 4 s, reads back as 0 100 (3 of 3).
-  This is what failed with commit bc1e05a16227.
-- "0 0" reads back as 0 100 and "40 0" as 40 100, and the battery
-  charges in both cases.
-- A limit that the driver without your patches has set through \SBTT is
-  read back correctly and stays enforced. "0 100" turns it off.
-- After that driver has turned the limit off, the old thresholds are
-  shown until the next write, as you described.
-- The limit is kept over suspend, and the BAT0 attributes show the same
-  values.
-
-Tested-by: Christoph M=C3=BCllner <christophm30@gmail.com> # CREF-XX
-
-Thanks,
-Christoph
-
-
->
-> Fixes: bc1e05a16227 ("platform/x86: huawei-wmi: Set battery charge thresh=
-olds through \SBCM")
-> Reported-by: Christoph M=C3=BCllner <christophm30@gmail.com>
-> Closes: https://lore.kernel.org/all/CAHB2gtQC9WCuFS621_8c4HW=3DKqFS9xP827=
-kmDz0O-FGFVhnk-A@mail.gmail.com/
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Eren =C3=96zen <erenozen@protonmail.com>
+On 12/18/26 7:13 AM, Chunfeng Yun wrote:
+> Currently, remove_unplugged_switch() in icm.c traverses all devices on
+> the bus using bus_for_each_dev(&tb_bus_type, ...) to signal rpm_complete
+> before calling tb_switch_remove().
+> 
+> This global bus walk has two drawbacks:
+> 1. It traverses all devices registered after the switch on the bus rather
+>    than specifically targeting the child routers in the subtree being
+>    removed.
+> 2. It creates a direct dependency on struct bus_type tb_bus_type in
+>    icm.c, which would require exporting tb_bus_type when icm.c is
+>    modularized into a separate driver.
+> 
+> Update complete_rpm() in icm.c to recursively traverse child routers
+> directly via tb_switch_for_each_port() and tb_port_has_remote(), matching
+> the pattern used by icm_unplug_children() and tb_switch_remove().
+> 
+> This eliminates the bus traversal and drops the tb_bus_type dependency
+> from icm.c. In addition, since tb_bus_type is now strictly private to
+> the driver, move its declaration from the public
+> include/linux/thunderbolt.h to the private tb.h header.
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 > ---
-> Ilpo, this fixes bc1e05a16227 in review-ilpo-next. Folding it into that
-> commit is fine with me.
->
-> Tested on the MateBook 16 (CREM-WXX9, BIOS 2.32) with the module built
-> for Fedora's 7.3.8, charger connected: 0/40 stopped charging at 61%,
-> and 0/100 made it charge again, also after \SBTT 0/0 had put the EC in
-> mode 4. "0 0" and "40 0" are written with an end of 100. After a reload
-> in mode 4, writes still go through \SBCM.
->
-> Christoph, could you test it on the CREF-XX?
-> ---
->  drivers/platform/x86/huawei-wmi.c | 38 ++++++++++-----------------------=
------
->  1 file changed, 10 insertions(+), 28 deletions(-)
->
-> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/hua=
-wei-wmi.c
-> index b1be08c94604..3bb2ccc62c91 100644
-> --- a/drivers/platform/x86/huawei-wmi.c
-> +++ b/drivers/platform/x86/huawei-wmi.c
-> @@ -400,15 +400,14 @@ static void huawei_wmi_kbd_backlight_setup(struct d=
-evice *dev)
->   * returns the charge mode, a parameter of unknown meaning and the two
->   * thresholds in bytes 1 to 4, and \SBCM takes them in bytes 2 to 5.
->   *
-> - * On the MateBook 16 (CREM-WXX9), the EC only enforces the end threshol=
-d
-> - * from \GBTT in charge modes 1 to 3, and 0/0 means no limit. \GBTT also
-> - * returns thresholds set through \SBCM, but not the other way round.
-> - * \SBTT 0/0 switches the EC to mode 4 ("smart charge"), which ignores t=
-he
-> - * thresholds, and a later \SBTT write does not always switch it back, s=
-o
-> - * write through \SBCM in mode 1 instead.
-> + * On the MateBook 16 (CREM-WXX9), \SBTT 0/0 switches the EC to charge m=
-ode
-> + * 4 ("smart charge"), which ignores the thresholds, and a later \SBTT w=
-rite
-> + * does not always switch it back, so write through \SBCM in mode 1 inst=
-ead.
-> + * \GBTT also returns thresholds set through \SBCM, so keep reading them=
- from
-> + * there. Don't use the mode for reading: the MateBook 16s (CREF-XX) rep=
-orts
-> + * mode 4 while the EC enforces the thresholds set through \SBTT.
->   */
->  #define HWMI_CHARGE_MODE_THRESHOLDS    1
-> -#define HWMI_CHARGE_MODE_PRESET_LAST   3
->
->  struct hwmi_charge_mode {
->         u8 mode;
-> @@ -450,8 +449,9 @@ static int huawei_wmi_charge_mode_set(int start, int =
-end)
->         if (err)
->                 return err;
->
-> -       if (start =3D=3D 0 && end =3D=3D 100)
-> -               end =3D 0;
-> +       /* 0/0 keeps the old limit on the MateBook 16s, so write an end o=
-f 100. */
-> +       if (!end)
-> +               end =3D 100;
->
->         arg.values.mode =3D HWMI_CHARGE_MODE_THRESHOLDS;
->         arg.values.start =3D start;
-> @@ -465,24 +465,6 @@ static int huawei_wmi_battery_get(int *start, int *e=
-nd)
->         u8 ret[HWMI_BUF_SIZE];
->         int err, i, s, e;
->
-> -       if (huawei_wmi->charge_mode_available) {
-> -               struct hwmi_charge_mode values;
-> -
-> -               err =3D huawei_wmi_charge_mode_get(&values);
-> -               if (err)
-> -                       return err;
-> -
-> -               /* The thresholds are not used in the other charge modes.=
- */
-> -               if (values.mode < HWMI_CHARGE_MODE_THRESHOLDS ||
-> -                   values.mode > HWMI_CHARGE_MODE_PRESET_LAST) {
-> -                       if (start)
-> -                               *start =3D 0;
-> -                       if (end)
-> -                               *end =3D 100;
-> -                       return 0;
-> -               }
-> -       }
-> -
->         err =3D huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
->         if (err)
->                 return err;
-> @@ -494,7 +476,7 @@ static int huawei_wmi_battery_get(int *start, int *en=
-d)
->                 e =3D ret[i];
->         } while (i > 2 && !ret[i--]);
->
-> -       /* A 0/0 pair means that charging is not limited. */
-> +       /* 0/0 is returned when no limit has been set. */
->         if (huawei_wmi->charge_mode_available && !s && !e)
->                 e =3D 100;
->
->
-> ---
-> base-commit: 14d4d49ed486d30fc4f54c22d04ec50f249d58e8
-> change-id: 20261217-charge-mode-fix-cref-0d1ddeb715f4
->
-> Best regards,
-> --
-> Eren =C3=96zen <erenozen@protonmail.com>
->
->
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+Konrad
