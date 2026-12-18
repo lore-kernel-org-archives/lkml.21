@@ -1,80 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589426;
-	b=VKGHXtxY0a2U/ARjWi+nlMHjWlW53arriFcRcVR5HZ80TJkS0EkmA80/ke4cWBZycKyI
-	 TRLNvdrr8+J64eTD94KcrdP639FJfw8cC1gJsMemJO0sbLOBLa2OTYE7hzPKqj+MR8Sgq
-	 I2CVjzINUIjd2MTnGBPVQDtXtL4dcnUXNMwDThShQ7J3xxjDo9xbz21K9SjSKI0IuZmqH
-	 GwVjBMy0lX01xbg8Dd9gs+R7SSk37m/QQw12JUGgagiH6Bi9jw8J6/HrxxFscm9eaXsdi
-	 tUg2HW/gNN9APeFFuWQBVW1eG9PWm80SxQJrHPJaPLa/fSg4UtlJgK0DCkCP2UY+bTw==
+	t=1797589438;
+	b=08gSfcrFcxLAsxX5nEyhEBtX5gCnCoNdwixtptQGsC4hoBxiDERFwt3VfnTRwN8KBhpu
+	 lEN/tWaynXBhx5lc99seM3zG+AUav2xw8w5Y6kxvIsd8DxOWhIL0gV3xt7tbCbaifFQCw
+	 lsEmbaUDaWMOmbaPkhvIXv94YG1FU5/C+wUTpU1jU5yjjv93nde155Hh+YhQ1Hz2V9bfs
+	 kqzh5tXKJBDNc4Os2mt9coefgJF7VLWh046tT+NNmaxb5dyJzhqUI2WkkvhGDrGyqw+e2
+	 0qGrFT51AR2RNPvELCICcmr0M3dK16ZWl1Fu/MW6AzoIzIhAYbE4QYvrRXSklsftfmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589426;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iR5NzGyZg7oZ7WoD0ToNfe9LwJfk4gKYLXnyTYbbxRU=;
-	b=0ydCekVjM6u+SZDb+6y8Vn1MMFd2FZtUTkJYnfoHISte3YhBX00NJeMzMiNdqpGYUZWA
-	 OXDZ5Px9Nff4cxrxE+j6LHIVH29usdTTI8j5PIiDDrjtox8fMmQLA9MzfO8I2YofKh6f7
-	 iouHGOUobrSt7mxmXjDG1eRdOVV1JI5YmaOQ7qcC4wtHZId571wy7wdl4XS/mbG7K3Gdp
-	 pMGRx8mLOa5f3CSK2m6tSHT9Fr8ESWK6+nGlJY+1plYdk7tElS6DGEfceyhp9u19PqDKq
-	 7VGVRVmgzS2x6bHIgyQ6VA8jIejPfs2i7GivFAtq4bS0rq1EUwd/nTf+y7FT/5BtMjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589438;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=EIj59AGVXe5rLNdW+F/AJGq5Ad7mIb+SRrYg4QXRxUk=;
+	b=GqzfnMrwbbvh0zx0DmavkOdOsBRjxUfRW49qNZHSeCeIUEfCx9M+s+zAobnNdKf0HO5f
+	 LZGrYtMS2mGV4hrNw5iOzDg3MY7qZCEyvNYsXCqOeCZUinMfavYB0ckXV2d54Re353oh9
+	 qmonPNCiumXKmw5TMuwJrw2vPtc8bkqsy9ltL70pKBOdTIoPmj8tWg0aovgz1JkGGZ53B
+	 m6vxHRHPJr9CBuTi/87okaJG6z6Ag46uTYDwYGgivRSF22QSBIuclEMGO8SB6v530zNOB
+	 WzLrOSMWblES1NYO3OT/z4IuPekIoVF6oRfm2L3xIlKSYdKBrlFca9tP6S1ik+a0IUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vFbIyyRV;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D141606A32E;
-	Fri, 18 Dec 2026 10:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D141606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rsy3kf9m;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 802FB606A32D
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 10:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802FB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vFbIyyRV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=vFbIyyRVv1AeTrMOUyI6VslduC0Ffbw2oPW4rxZbuLNemaW53N0ZvuuQmiAeliTWpCX7zRz0jxQWe
-	 FVXRbVc1OKzmaAIPsgMOMzeKt77KcZcnR9TQgAt/1EQVEK89u8hJO8JEyZoyNf6YAgoRcPEV3iouo8
-	 ZzpjtViel7Jb1IhQ=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b2509a93b9-f36b8;
-	Fri, 18 Dec 2026 18:23:38 +0800 (CST)
-X-RM-TRANSID:2ee36b2509a93b9-f36b8
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2509a1412-28c55;
-	Fri, 18 Dec 2026 18:23:38 +0800 (CST)
-X-RM-TRANSID:2ee26b2509a1412-28c55
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
-Date: Fri, 18 Dec 2026 02:23:29 -0800
-Message-ID: <20261218102330.5429-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179750676860.3147.16196737272102296217@kernel.org>
-References: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com> <179750676860.3147.16196737272102296217@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rsy3kf9m
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1964F1476
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:23:54 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 89E843F86F
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 02:23:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797589436; bh=5fXVouJf1OEO8NPSlYCKxNYdeASMQiEo2r6302aPas8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rsy3kf9mMnA3Jydr7gF2RKcVmtL4XEESGLmBMZsHih2yAS/ukvydA8X08PkG5vwYY
+	 G4DY8iiRRe8ezLA0O1Ws5TG4WT06nb0XM+mLYFcrfR5jEjMzHCpmewL7HXjIxK1/Ha
+	 Zrd9Q+/PriGfdhuedqsoAasuM+bDH35RmuSWhxnk=
+Date: Fri, 18 Dec 2026 10:23:46 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Laura Nao <laura.nao@collabora.com>,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] drm/panthor: Don't disclose the fault physical
+ address.
+Message-ID: <ayUJsvsPPle4Xc0j@e142607>
+References: <20261215153339.509670-1-liviu.dudau@arm.com>
+ <20261215171920.746a0ccc@fedora-25.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,46 +67,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215171920.746a0ccc@fedora-25.home>
 
-Both Medium issues need an XDP ndo_bpf command to run while the device
-is frozen, which the review itself notes is only possible with
-CONFIG_SUSPEND_FREEZER=n (powerpc). On every other configuration user
-space is frozen for the whole of freeze/restore, so neither window is
-reachable.
+On Tue, Dec 15, 2026 at 05:19:20PM +0100, Boris Brezillon wrote:
+> On Tue, 15 Dec 2026 15:33:39 +0000
+> Liviu Dudau <liviu.dudau@arm.com> wrote:
+> 
+> > GPU_FAULTADDRESS register contains the physical address of
+> > the instruction that caused a global fault. Printing that
+> > in the kernel log is a security issue.
+> > 
+> > In addition, on GPUs before v15 the information reported when
+> > a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
+> > should not be trusted.
+> > 
+> > Fix for CVE-2025-14818.
+> > 
+> > Fixes: 5cd894e258c4 ("drm/panthor: Add the GPU logical block")
+> > Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
+> > ---
+> > Changes in v3:
+> > - Use a switch instead of bit mask, as pointed out by sashiko.
+> > - Link to v2: https://lore.kernel.org/dri-devel/20261215141602.489845-1-liviu.dudau@arm.com
+> > 
+> > Changes in v2:
+> > - Don't read the address at all, printing it is a security issue anyway
+> 
+> Ah, yeah, I was confusing the trace we have in panthor_mmu.c with this
+> one. Indeed, there's no good reason for printing the address here.
+> 
+> > - Add a mask with the expected types of faults, print a warning if
+> >   we see other types.
+> > - Link to v1: https://lore.kernel.org/dri-devel/20261211174144.259762-1-liviu.dudau@arm.com
+> > 
+> > ---
+> >  drivers/gpu/drm/panthor/panthor_gpu.c | 19 ++++++++++++++-----
+> >  1 file changed, 14 insertions(+), 5 deletions(-)
+> > 
+> > diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> > index 2e1b00e86cdea..ea9cb9b53e1e7 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> > @@ -102,11 +102,20 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
+> >  
+> >  	if (status & GPU_IRQ_FAULT) {
+> >  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
+> > -		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+> > -
+> > -		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
+> > -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
+> > -			 address);
+> > +		u32 exception_type = fault_status & 0xFF;
+> > +
+> > +		switch (exception_type) {
+> > +		case DRM_PANTHOR_EXCEPTION_GPU_BUS_FAULT:
+> > +		case DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT:
+> > +		case DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT:
+> > +		case DRM_PANTHOR_EXCEPTION_SYS_SHAREABILITY_FAULT:
+> > +			drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s)\n",
+> > +				 fault_status, panthor_exception_name(ptdev, exception_type));
+> > +			break;
+> > +		default:
+> > +			drm_warn(&ptdev->base, "Unexpected GPU Fault 0x%08x (%s)\n",
+> > +				 fault_status, panthor_exception_name(ptdev, exception_type));
+> 
+> Let's add a break here, for consistency.
+> 
+> Other than that, this is
+> 
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 
-> [Medium] The new 'suspended' guard in virtnet_xdp_set() tests
-> vi->frozen_xdp_prog, not whether the queues exist. Are there states
-> where the queues are freed but frozen_xdp_prog is NULL?
+Pushed to drm-misc-next.
 
-The frozen-window cases need the config above. The remaining one is a
-failed restore, and that use-after-free is pre-existing: before this
-patch virtnet_xdp_set() had no suspended guard at all, and a failed
-restore already leaves the device unusable (virtnet_open() failed and
-the queues are torn down). This patch does not add a new reachable
-state here. A dedicated "queues torn down" flag that is cleared only
-after a successful restore would close the pre-existing failed-restore
-path too, but that is a separate hardening change, not part of the
-suspend/resume regression this patch fixes.
+Best regards,
+Liviu
 
-> [Medium] virtnet_freeze() snapshots the program in one rtnl section
-> and remove_vq_common() drops it in another. Could an XDP_SETUP_PROG
-> arrive in between?
+> 
+> > +		}
+> >  	}
+> >  	if (status & GPU_IRQ_PROTM_FAULT)
+> >  		drm_warn(&ptdev->base, "GPU Fault in protected mode\n");
+> 
 
-Only with CONFIG_SUSPEND_FREEZER=n, as above. Taking the snapshot and
-remove_vq_common() under one rtnl section would be a clean improvement,
-but freeze_down() between them calls virtnet_close() and other paths
-that take rtnl, so it is not a trivial move. I would rather not widen a
--net fix to cover a powerpc-only window; it can follow as a separate
-patch if the maintainers want it closed.
-
-The three High items are all marked pre-existing by the review and are
-not introduced here, so I would keep them out of this fix as well.
-
-So no change for v3 unless the maintainers prefer a respin.
-
-Thanks,
-Haishuang
-
-
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
