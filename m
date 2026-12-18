@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582753;
-	b=Jnz4Dl3rPr1qGh1xszXnLqNTWE/WToSeIGCaocjeo8zw8NFFUqB/+6GHNUH2Nw0hbh40
-	 1KUfqkHkSj8q2PdMwqd+uaXoKkY077o8lJX88dwDWn3XA4BOF0+mB8sPIVJZCVIk+LS24
-	 mxQfiBOcN2iEn5QuUQmvYwT1ah2/DpXMK8X81BiCWuVMnjX5Uz5ZEsfX3hJEkKmftQjyj
-	 3uqkcmllf4Uod0cdp/FdbPIYIxIZvPklLbWTZTL/A8ZIVce14glsolf3fj0c/Ir5fnh+/
-	 Ry+Fcoo+jr4v+T63zBEHOE8FWiUMmGPZQW0LLEsiBTQ9unCEdhkfHIZM0MdfbiIMfaQ==
+	t=1797582761;
+	b=OlFdueeyUyKCo7GRRDEmaLukJ3rFpIvGokMfAcjsHGLPVQBcxXi/EJO1JWNRixjp6lJr
+	 a/3USMgsC4tOf6Jf623M2ZWZz4LudbZbfF+nsCtm43gaq9Xr7lBR7MfPyTtctzYzrYUAX
+	 REv5h1ZVIbLhBI4aLV0D55vtR08pVHKLqUeiSpP4W5m2owSt2xUXnNEoe/eun7Cl+nIZW
+	 wh4I9+bu4BnPrcAab6KKsOQV7eDeTBcfSktkffXbiWbF/xsrav0lHgERwq5gmfD/Kd+/B
+	 5ErroL1M6NMBG5f/g1sldW2Tw3zK2rfPkUobpf9WmjQ4sBvWkMLtL4eUdtJ8wkKnJQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582761;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X/WkWMSf5yhobUjATr3Tx0VY7sYpQzqkqXyTDVn6Pq8=;
-	b=l6OtYAFeIVz1ofiyvCPpArAxFdnkNGSMmSxF2steOHGjAn4GUd6CU/Sex1t3HW09XpFm
-	 ENmC8KwKHZJEYm93kgVAw3CKQ7fX7XhChMzO43E1jHKoypIg4coMKvAOrY3AMLx3vrroS
-	 0YYkockwlT1maBu1BCrBW6vV83b7b5DXUJTAW7WazAWsAy1RWT3bJzm4w8Qi7F6eb2nVZ
-	 TPldlUvpXe/MEb7yOvvE/zKes/R/QJPxLbZEThicGlvUge0YKU2gQVvGqm0/TqI3liFq2
-	 p7V6juDXttcHmwc22k17xNRdIU6i/+yzRypLzEHJt86BB+4Sx9NT7Mf9AZmjNlp3DIA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YHdlGvw2vo9mPdmBCefVrOXifkKGgxXrTQ+9hCOtfMY=;
+	b=cLo0EL804SnotYYcNj6NtoFUE8bVMSvkzODl5NFOy1JzpXi38RghYhCPYs8mxv6IazSV
+	 4UgKk31io/Uh72c2rczGwfFu4R/gdnKGWMKWoxkIJOjlTR3KIqv/1noJcV/MRe/4Da9Os
+	 oxMbFoxOJ25fAFthlw5w6TvWIWruvlfNFRHx7QMzfvbH5epAbPoSmQtBftPVXCE/jDlc+
+	 0OgGRD/gWV1QnI0KnJaCnbT8qYj89YvRbZhq6JBc3p/82IzcheSLebb6/0s9mvYH5rhkI
+	 iYaLyJbBg864cFzXnd3Oy+W/4tFB31E5PxJWSUwDaHC2hXTt9cFjuFPLkq3YMcLaUAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrlfA1hr;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPdgAMSF;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2702606A32F
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2702606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F88606A32E
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 08:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F88606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrlfA1hr
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so8478445e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPdgAMSF
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so710296b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 00:32:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582751; x=1798187551; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X/WkWMSf5yhobUjATr3Tx0VY7sYpQzqkqXyTDVn6Pq8=;
-        b=CrlfA1hrmPfg1cmVrPEe7VERaANHRH2P1xrzPPOq8m2qy0T04B5GPaD8uw/9dpNfb2
-         LIhDAgeHfuMCTBYxRy+HWBbGLjJpcvuHDdVYLbjGnZMRDt34VU7ogNO27Rs+dWDo1IB+
-         TYQxPSUA2pyiJddjqWavOvDQMLl6GgwsKRfQPRZm9gyecBzVT1B3z7GVf5CNMdpjxoKR
-         KMK6FqQrboIs8wWc73eCMZppFXvccNsCoz5uQ2log+1KK24xAPFCYldJngty5XX6woRZ
-         1sLoN+EQNA19/huLH07ukcWEcsUJkmjJV5agNzUz1zLvjXrKYJOGWozcHh/cT9Sx2Hge
-         xwTw==
+        d=gmail.com; s=20260707; t=1797582760; x=1798187560; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YHdlGvw2vo9mPdmBCefVrOXifkKGgxXrTQ+9hCOtfMY=;
+        b=VPdgAMSFuXLlgcEkWsuXaDlo7goVSslahR2STIpgcoJKRehPSQ0+MdaBugKJ7pOOub
+         RDbWgfT+SkzGeXs2csFQhuxAPSIMGhHkuJVt+Y89H8nV6dxzHwbVh20Ng8dCYJgAL0Kh
+         Yv2H0hejjg/3aSnglJ0SStXNrFHODxbcotBUj2px5/s+rNceV0r3TfBnrRs7Rb9y6oUp
+         Hpp7F/IusuwBNrbUqg7MkQFDZXCJcPzfxwYUCTfaEoSJitKUblA359L52OhF7+HonEzF
+         7hPH6Bb7zaqGDmvXXWzjVxWVgiQ/ud/ozSYEBfOiTlRz4jEMgW9IvZeJh0eMAdloUo57
+         FY8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582751; x=1798187551;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X/WkWMSf5yhobUjATr3Tx0VY7sYpQzqkqXyTDVn6Pq8=;
-        b=p/XGjhvHR6LYAUFBGw1zzhWwNQ8dLKaosbZijKHG0oMShOqZMX71eWBS3Yo2BP+tD5
-         k82vuqITU0nDc/PAIZjCtGLjeXczO2SSPWqI1vbZDpDMmzsQ2NjVHF+EbCk3YrwQXfp4
-         Q98gMCZZE6msXB10cGKy1FoufIE7vpYfj8PQw1oB/UTWcpexNTUHyqRitCShvaA938IW
-         3V5iIDxsg7t452DxkhjcqUKsTveEV+7E1/xRzOckyFu2DtwoYSDwSdt5jKbw99lWOc8f
-         rsWflc5T3j3Myk3YwuJcqdeGYI4kL2c6ECDMFZ8YdX1TDy5kFhxbjxzbjydXvkVGzkhJ
-         g2iA==
-X-Forwarded-Encrypted: i=1; AL+hErGK5SvhjX1tN9V3LUPZ3UyqeLkns4rlDlCh7pJAmSCaa6aVqMfkE4eNecNyVcEKdvddk294dqJ8DNBpdtc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjQYUr5gUgSCToRqObTFS7O1bMKaytGu04wY4/8/SOvwl4OEHG
-	FHo3AclldjDcye4ZsHK/MHGIfqTuLgytIBpmQNK7z/0RcyiHrfhr6+Z/
-X-Gm-Gg: AZFdTZfbRty3mYDnPEKw0RC1uiE6wAgMOHuG/TYhUH9B02gFopHFwGJTRMJ/ZHnTRTQ
-	Ub0MKfL2IAoTusi0mARHFIp8K3rDT6l2Azy7pmanNeJXH06wAKf1PVjq/EsNJCbGD13e8wCnfgY
-	egPSCXort4+kC+4Ttn37Aju2b8JoAo4eqK1QRhHZoMKQos6uOnHaAYj70Q8fpsFbeNy8XiconKD
-	/KEHqq8tuZ+6IwAP5TVVQK4RR5sDCNh1kOCa9dkbRc3EKcidwS5vSI7io5I+vzybNi6XEBeFSgJ
-	/7MT40iwfPXCwGu5oB9nW29Xt21X3blVwYxe3+jIiLYIiP5x026H/GaKJvzN1Ywrf+SKO16hKeQ
-	0ucix6OC/XfEEBqysQ/9MF8ZjwIiT/xopIIxXu0YMntlPBg5XDm8rsGD37ylgxlEH2W1OLbqKSB
-	IjiMzLPYC1ZkcaqjzFOjunr3vFH3rWAUiLPV4f6by8HO5e51iugUM+XNdgfcH3sQKVqUVCMkFAd
-	za8s0g6hG63G3Zx+5tZNTlIj/jYTqm1a8oDSaOQLV5ATUsRID1ZM6uEx/m3NSjtBtc+Mh78R7em
-	EOE8j8pP8xF/GV5zGjs2snCiU06ZZ9rmOJA63d8fkM+Oems83fxBhhepAedhhYiGmedyTEnR
-X-Received: by 2002:a05:600c:4e08:b0:4bd:a137:ec20 with SMTP id 5b1f17b1804b1-4bda5f6a0f7mr18375125e9.26.1797582750933;
-        Fri, 18 Dec 2026 00:32:30 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm31147615e9.1.2026.12.18.00.32.29
+        d=1e100.net; s=20260707; t=1797582760; x=1798187560;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YHdlGvw2vo9mPdmBCefVrOXifkKGgxXrTQ+9hCOtfMY=;
+        b=uVzu3My6RCvE0JFTHOIlFa3cy6aiWVmQI0ATw0IC3GyR5qUYqktEU+E8yfeEWYU39A
+         8LNdoFY3IWp4fGKwWRVWV7cBh4cnIqVnIN2WwVUmjxt+zMTQ6zvYFyStU7Uji1qh2VzQ
+         Wk39oLpfrn3JvGbCX35N1AxCiMZclpcaLbTIW1R0UoH9ZmKGw3H9Ij3mS+NGnQNP2tcq
+         +iOq5BIeZ54XKsMlf14uNYLMBo2TCT5rcz7DGPnljs46ohokz1l6eGTyWjofqT/aVk8c
+         PIyDYH6hEMxfSdQvlcnk05Q+I/avuqeUK+kOrtHUZr04NxL05nnPWsxOXM6HuBhrBPKm
+         TYNg==
+X-Gm-Message-State: AB4q+uGLG/MT+uMl8uwxClVlbw3CNlsUavtHu2pTkHmzjyy3JYlpw0rF
+	Es7RArBTM3XisBxNUKwClT9TSb+18qb960e9NVw4DLbc07lNSvFQMOEVcnOFUokKfhI=
+X-Gm-Gg: AZFdTZfi4FJWmSsQj0rQsR4VIoZjIKLBUbuq0eBeKULNdkSCEaL6eWcKOCn/VEJ3Mvo
+	bmtZmLU8r1hTBPH/qB0tWEkX/F9QP7lggQ3snblknkkiDlzRINSGA+WpLZZSwZzwA+BbFgsCg8K
+	NuK05uR/2r7gDOAuJB5S7juJWfzv7bVD2Pyvxor/8liEghDWVuZnLtDLhKiSlI0Yma6atCQQ5Ru
+	IWBUl+x1FfJ2/UaACf4lVpFAws2C/OXtN62hKIX8QHcxV5K7ES5oVJGge8/6OtI4oM2/Wkxr0pf
+	WKXxW74QDRbP6PiKpvey40V/4ZkHInQ+ABgRv6XNExWsNVxwS/oGGq8NTfpO7b52LXhNao3exMm
+	Z4yiVUT1a0t9x94sMRwPpTNJtdLSEpzTXAQOJ2FDLkvDxrEnai/tjHQZk0gDgKbI93yQAD0F1z1
+	oWPoXeM6/OwrMXEHUBbREwJq642ywp3zSk+LSVFeYUi6dUgSMLgiv5moCQDgQ0qrKM10vEqnVLj
+	DcmhrqiWGXCEUx3Yf4axq8C5va5/+8Ry3y/vCraMbPMIb09vnmGmSViHqvhQ+VYfWIpMPezTCw/
+	r5BZjP19hEXt1n29d5BdBw7p8hsOZBjWDjNEZTILvvax+nO2D7nEPt11rXVUsulp
+X-Received: by 2002:a05:6a00:1825:b0:8e2:1ff5:130f with SMTP id d2e1a72fcca58-8f210ee75abmr3659600b3a.32.1797582759792;
+        Fri, 18 Dec 2026 00:32:39 -0800 (PST)
+Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5a0b12sm10718065b3a.50.2026.12.18.00.32.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:32:30 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
-Date: Fri, 18 Dec 2026 09:32:28 +0100
-Message-ID: <20261218083228.1748816-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2ba04577-fe7d-4f9d-b859-b3417d3c708a@kernel.org>
-References: <20261217100130.2445917-1-angelo.compagnucci@gmail.com> <20261217100130.2445917-4-angelo.compagnucci@gmail.com> <2ba04577-fe7d-4f9d-b859-b3417d3c708a@kernel.org>
+        Fri, 18 Dec 2026 00:32:39 -0800 (PST)
+From: Jiaming Zhang <r772577952@gmail.com>
+To: Andreas Gruenbacher <agruenba@redhat.com>,
+	gfs2@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org,
+	Jiaming Zhang <r772577952@gmail.com>
+Subject: [PATCH v4 0/2] gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
+Date: Fri, 18 Dec 2026 16:32:30 +0800
+Message-ID: <20261218083232.251194-1-r772577952@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,17 +95,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 14:57, Krzysztof Kozlowski wrote:
-> DTS cannot be combined in this patchset and must be split. Don't mix
-> patches from independent subsystems when you send something explicitly
-> targeting only one subsystem.
+This series fixes infinite -EBUSY retries in gfs2_create_inode() on
+inode hash collisions:
 
-I sent this patch again alone, as v3, for the sunxi tree:
-https://lore.kernel.org/r/20261218083213.1748415-1-angelo.compagnucci@gmail.com
+- Patch 1 checks the inode hash table locklessly with find_inode_rcu()
+  inside gfs2_alloc_blocks() before modifying a resource group bitmap,
+  catching corrupt bitmaps that mark a live dinode block as
+  GFS2_BLKST_FREE without touching the bitmap, and defers
+  gfs2_cancel_delete_work(io_gl) and io_gl->gl_no_formal_ino assignment
+  until after insert_inode_locked4() succeeds.
+- Patch 2 checks no_formal_ino inside gfs2_inode_lookup()'s DT_UNKNOWN
+  instantiation path before unlock_new_inode(), so a stale lookup
+  discards mismatched I_NEW inodes via iget_failed() instead of leaving
+  them hashed on the LRU.
 
-Patches 1 and 2 are replaced by James Hilliard's v15, now in
-tty-testing:
-1a0defaa83220 ("dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1")
-031a3d6de3fb2 ("serial: 8250_dw: configure the Allwinner D1 UARTs")
+Changes in v4:
+- Patch 1: Switch gfs2_inode_in_cache() from find_inode_nowait() to
+  lockless find_inode_rcu() under rcu_read_lock(), checking
+  !inode_unhashed(inode) with i_state under inode->i_lock to stay safe
+  against concurrent iget_failed().
+- Patch 2: Narrow the commit message to clarify that it only avoids
+  retaining mismatched I_NEW inodes in gfs2_inode_lookup().
+- v3: https://lore.kernel.org/lkml/20261218054520.84792-1-r772577952@gmail.com/
 
-So this series can be dropped.
+Changes in v3:
+- Split into a 2-patch series.
+- Patch 1: Detect live cached dinodes in gfs2_alloc_blocks() before
+  gfs2_alloc_extent() modifies the bitmap, failing via rgrp_error (-EIO)
+  instead of checking after allocation.
+- Patch 1: Drop ilookup5(), the 5-second timeout, -EBUSY create
+  failures, and deferred ip->i_gl assignment in gfs2_create_inode().
+- Patch 1: Defer gfs2_cancel_delete_work(io_gl) until after
+  insert_inode_locked4() succeeds and add cond_resched() on retry.
+- Patch 2: Discard mismatched I_NEW inodes in gfs2_inode_lookup() before
+  unlock_new_inode().
+- v2: https://lore.kernel.org/lkml/20261217181651.3636178-1-r772577952@gmail.com/
+
+Changes in v2:
+- Keep insert_inode_locked4() and inspect collisions via ilookup5().
+- Unwind transient SIGKILL (-EINTR) and 5-second timeout (-EBUSY) via
+  fail_gunlock2 without withdrawing the filesystem.
+- Defer ip->i_gl assignment until after gfs2_trans_begin().
+- Use a boolean retry flag and sample the deadline before each attempt.
+- Report corruption on GFS2_I(old) instead of dip.
+- v1: https://lore.kernel.org/lkml/20261206115601.482515-1-r772577952@gmail.com/
+
+Jiaming Zhang (2):
+  gfs2: avoid infinite retry on inode hash collision in
+    gfs2_create_inode
+  gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
+
+ fs/gfs2/inode.c | 16 +++++++++++++---
+ fs/gfs2/rgrp.c  | 36 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 48 insertions(+), 4 deletions(-)
+
+
+base-commit: 14f0bcf3021bd53d58a5a0edaa37c64521f9c6f0
+-- 
+2.43.0
+
