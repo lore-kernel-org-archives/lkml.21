@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573268;
-	b=BnNwftFGeAlzN6ZYU+87Pa6+4buClVWuwBCnERJpPe2IAHpEkHncwZMfqcgKqJlCwE6x
-	 h1kx+Igy+kGCpluhNQGZRi9ZCK0iIg+Cn5EpfS0nr9OwIOFYsuI0d2S04iJ+8ROEbpHCO
-	 jAqvdIMP47Odsn6k/jMqeMUVMv0LFG+FYDpB60OmOhqhyM1goJImEWdm95CPq745FM+Ar
-	 JOSss3kmFadJsIUAwTL+ytbHJg1FEwghDerwnwRWOgjEo1jO4a6xMpmlGFYeEJ2g0D5SJ
-	 ITUmr7Ji+TLdaQIj7V2OxYVkvsH8WeLRxhSmSD7w6pAsQklQN57DjrTf8l5TJzgdR7Q==
+	t=1797573274;
+	b=GqWELTG2VmsP4viHjiFwkcq1EACwwsNmllu4NeZtxI5VcGfgQnLem1s5y0KyoEFav42u
+	 8Bp8Cmhc00ptDCGewCrvjkepsPqj4WRHjk6GlxyOMLnQlOE5+DzP06dAJ2S1hQ/2AgOqj
+	 3FrKZbFTQlrdqgBNnjlGEGtNcUCYyKKWVsi/amrjlxjC0rjJc5jUACHNsjOUJk51go0wf
+	 h4xnBG21kVBexSwMpg+IIaPyN1mdJRG6LLHZpxPc7Xi0MzMr69I8aEz+Hv1dBFRJFA5g9
+	 g89wadxqk6NalKUXy1dq1Xm8dv57Ag+OGo98mfEDmp2ioMu+wIFCGBOJVL2+83TZgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573268;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-	b=1ABGW7oMU/LqMwtRaUMxSKICwlAGbVx1TPn9gKc6+N9Vmt0i/IuaSQ3N2m0jcaiuAtTn
-	 mLFad8Yp5CCFd5vsZa8QTLraL83CAahM76qYDPRh8IWgYb+qE2o+f+Rc+7VGwufNWwZ+5
-	 CPmKWemurNiMCM/D53Ho3NoTr4/ED1Jq4XyGgea1EilXky/CC+aiC58U2D8bZ2wz3wBHg
-	 bfDy4XbmdWdWklPOoqEzkKx5V4vXYF+grryVMy27K+cPlV9/Han1LOai6DRVBi9UeoQqh
-	 XBZULT921pFMopmOBgZWczpNtbnMqli9ACaLVFRw/d55Bb0Joxncz6i253oRAQc/Giw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573274;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=TdtF/RGcu4u+CamlfX5O6c3wkAIbJLzFTmLOL1WjL44=;
+	b=5q6q0jhTwqsuVvomuVNrYaSsA2LVnhphTUmGgG9gxuftrT5A5iY4G7aSstX7FTzj7GTr
+	 L9xHwTxeIUqWi1COF0h2oqXvNYM9LhWIEOgA1Lm4nuE/sMuXUgE+EpRqkh4hzUJ8Ii7HW
+	 wYzXw8DGtq8vLTDSLfs8mKoet8MBBVZnTIKUskZQo3CAgURrSUwLUYiZn5Te9ufoKJCFk
+	 ACkhbqEt3Z874qYmC7OrhGelxsvcCSfhKYPklXyvjOY71f8fQNREkk4u3R1eJWitpH5Vi
+	 r8qc769c37mSFVv/uahGRq9qNHp5yXJrZ9nzqurOM1RDof9NQ5BLSVxCtt+jRaAleSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HEQvlZto;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Xb5Bzc29;
+	arc=none smtp.remote-ip=203.205.221.239
+Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD747606A337
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 05:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD747606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC33606A32D;
+	Fri, 18 Dec 2026 05:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC33606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HEQvlZto
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f429e7f22eso36725ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 17 Dec 2026 21:54:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797573267; x=1798178067; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-        b=HEQvlZtoo7m1BneqNdmHs7D4QJMjGXQno+nBTEVID8DSwmDyJ1Nr91sQRSc3gqGNxm
-         oc6a1wRQtX/sMzcGM3hZW2e5Epqj7jh0cXvDn8r2bzXpbj3Ap39SalM5/zcrgSJOkzqC
-         RTIw9s/4PmxOMJ+kQhHhcLpcpBt2C11zCfYOqvQEEbJkwBR5FAEgiYLxwqzqmiA8UE/8
-         bx2JyFQYA7vW3eo1xwpAPx9YwKv7RVgEno/PcdVk0oZ1f6LyGjK2MgzmZv0AsGzWXk7z
-         iDep6lqsF7BYj8hSE2xJZSLWPku+Zl1XbtwrwGU1zmnT/6u4MuEKB2x/iA9MJtS1eVRT
-         QxzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573267; x=1798178067;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-        b=UF7UV8xXO8AHPUevE4XRuDZjMgFV5l73WmHtsfrrbauBGYXtoPP2yzRezDPByDRvhV
-         dZzey1bBWtX2LCceT+vshUMaWcigxnPZncmxVa3MqPTIv2af26LNC1Yc/b6nCScRlmXd
-         ItiTOOArwCJu2Z2+z8PmJquYe1qCZALeX4R8ygDrtMZea9JyC7+izAJYvPU1/3NP0m8H
-         Q+orixO1fCwgrXTz22b8GIWdJSAxuWbOwmg7a+GnsJBZPxxHLuIzw6WX7ozsd7I/i5JM
-         oOhLWTBIvWdwHGaqscGZmzDqRpK+r8960kv+HBXTmZLmIvpQOVWZ2T41M+QNA2ZcZxML
-         Fd/A==
-X-Gm-Message-State: AB4q+uF8t1txLghD41ZuzZPCykgFtiL71xAxw58KNaFxjtadxLid2bnh
-	Y24mGaOwz/TJKvDH3BCoDvR/DFbmouQ62Cnb7/Ajr6CLwtTPlu/H7NQabF8wNW8XTA==
-X-Gm-Gg: AZFdTZfNRWMo36kifHccgM2HnYtYGt/LGb7NVgS04V1HSUUNv2PIXdIvFPtGdJXeh1U
-	p+Y0O59WFGR+1z18dTif3DbmYsR77M/+d0MQ9ul5n8tAZnQf2fQY/+w7J57HAG7afdzOU0VhEXe
-	21efn0p/3I4xu4xlb2JOh+x3hOiL1WzWDqNfrQblX9gs5tMzZS/C2yAe93OHDoAzEzV3CR5XxI7
-	jL1BeOnK/kJYTlGgr0FfvqtDshAUyusvt8rtggoIgEojznO10TbQmjqxrzPO9bEK6FbLYZT28zJ
-	UuHYExOlOzfhINWg1njkTU3P1Fa1tjmyueGtsWrIPrFP+Y37/6kbeGm0DA5r51pt/uHr6obqzFj
-	2FCKoJqasbParUTviAOZ4oq4g8R5hWucptfo9yB+IPqZMPwDPq2do1y+3duVixDwemmglIGNpqD
-	kzeOP4MRM82slA7noJOdNvakZWSSVfFJ0ewCPHqcgKIVf6VJiDxx43ZDpc4KxXbnYEoEDH+9aef
-	ospdegjmbomObJ00GgqzAsCQapLCPE69Pyl0NvW1vVnUpBoN+kWOfWJV8YGdv2P4Onx/UZEQu0o
-	o2BNAVAsKc91W5iGXsgQ+mILf8GTlTeaQZRbrLaEgCdDcsbpq9dGUAUuRasMqrBggLOTQWt7LCQ
-	Cf3LJ9QNSyM5i
-X-Received: by 2002:a17:903:19ec:b0:2f5:3ac7:deca with SMTP id d9443c01a7336-2f567620a46mr1980525ad.13.1797573266831;
-        Thu, 17 Dec 2026 21:54:26 -0800 (PST)
-Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm90515155ad.9.2026.12.17.21.54.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:54:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 05:54:18 +0000
-From: Pranjal Shrivastava <praan@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jordan Richards <jordanrichards@google.com>,
-	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Parav Pandit <parav@nvidia.com>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 06/18] selftests/liveupdate: Support test definitions
- in vmtest.sh
-Message-ID: <ayTKiqFnLVqoKygA@google.com>
-References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-7-dmatlack@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Xb5Bzc29
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797573261; bh=TdtF/RGcu4u+CamlfX5O6c3wkAIbJLzFTmLOL1WjL44=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=Xb5Bzc29pTOYc4VWdtLqQRl9xAbmj7a842VCsn48gOhz/URSOLuV5/8W5EfTq9FYI
+	 7ZU+CjDjrxZGIv3yGQnZiflEgcjZpbHL8OWH/zCJ2VxcvHF05QitkkCqrLVg5u/DeY
+	 0cCcD/46SUfhPK0Pz7Ygz39u6e9WZQifKj7bLBOY=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-XMAILINFO: NirymN0fup0HQQbkUdFgeW5FDv01dSBRzTrf7y+3ABgvWTGp0833AmEekZ4tdo
+	 K4EI8cYRaDcqcLcQA/iD+P1egOTnYIBDC1k5NKRZOvSi5JIINHO12zz1qsZhr2M9w0KJfV5HpcA1T
+	 SuaIfBNPX3cQNpvv+d/C8xnmP2XsK6YWqw1xWIABSUkI6XUKThP4Kdf0rA/PIV4Y/jl8V+aLXp6O6
+	 qJ1413PMc+QYteRZnkRh3wv6jX0lqUumlsy6TxiEx1aqBLRcfWYBkGS6inrMphdgyNgexU6mpCDNH
+	 8puTLo6/2zBQqGNfnvH9mgQFY1JjIkXrOKWBFMXG2psSdeb4uYGJ0HHAbQaMiAoh4AmBdT+HFRbyM
+	 G37qvGO8YDqUx15Vls6F0XZrWkFdJWEK3L0Zmw42uXWmNYQVXjVxlMrpZq2PiK+FXbXJEog55Ip0j
+	 i8lvPTn3yPucwQovdoOU3Kx2Q7EmMbq5KmYgPlQhHN8SFo/qa9964l+KGID2uuYp3CxLiUgbDtNkp
+	 aYsmEKsNaVF8DvnC/zP0VrXS6dPFnnHPxAtcfQIwTMq2HXrmV8RTb3gMJQNWu92AKW+DfK7dmwWQn
+	 Hm4K8cT882iiE+SLVJ8U/QpxRYn+JdNhiYdFl+r7BWQ3KPp/zX7Wsqt2gkH2rmv691DaC0YrPWm84
+	 m4iuYGpbUDxA/zqnkubN+M4ai0AXuDdJppujCUquSN/pp4XqHLl6qXgQwTTpHoqiPPsZaFJEHOdQZ
+	 s7Ve/PE5QhzgJZlbHqZQp+kqGlhqqhxwpa9wryLP0TaH3ZNP1FA9a4S1Ne1xdtFMSIrhULbX6IChp
+	 BE2DPNvo+uuWlWMpgD7Mf3LfkyjQhU9Z2TmJcRwf2hlIkNE4CEpX6RgKxfS1XobArHqtEU8adLCyb
+	 fwJtvtoiUB+FvndGbibv9jWwxxr8ZNBrW8mMhSYedrDbXOWFr04ixk44yzGkcuuQIYRfRPkvpn8/P
+	 dLJCqoRkoKHDopVikkHWwqo5jaaHefePC/dZaLAkjFvux8Cm2SHG0FuwhVPoQ93WeowOUPPxhREvi
+	 9CHdOaBSYPWTKSEnghF3RPxGRgA==
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?bmV0ZGV2LWJvdCtzYXNoaWtv?=" <netdev-bot+sashiko@kernel.org>
+Cc: "=?utf-8?B?bWts?=" <mkl@pengutronix.de>, "=?utf-8?B?a2VybmVs?=" <kernel@pengutronix.de>, "=?utf-8?B?bWFpbGhvbA==?=" <mailhol@kernel.org>, "=?utf-8?B?aGVpa28=?=" <heiko@sntech.de>, "=?utf-8?B?c29ja2V0Y2Fu?=" <socketcan@hartkopp.net>, "=?utf-8?B?ZGF2ZW0=?=" <davem@davemloft.net>, "=?utf-8?B?ZWR1bWF6ZXQ=?=" <edumazet@kernel.org>, "=?utf-8?B?a3ViYQ==?=" <kuba@kernel.org>, "=?utf-8?B?cGFiZW5p?=" <pabeni@redhat.com>, "=?utf-8?B?aG9ybXM=?=" <horms@kernel.org>, "=?utf-8?B?Y29yYmV0?=" <corbet@lwn.net>, "=?utf-8?B?c2toYW4=?=" <skhan@linuxfoundation.org>, "=?utf-8?B?cmR1bmxhcA==?=" <rdunlap@infradead.org>, "=?utf-8?B?d2c=?=" <wg@grandegger.com>, "=?utf-8?B?bGludXgtY2Fu?=" <linux-can@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bGludXgtZG9j?=" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH RESEND net v10 05/10] can: rockchip_canfd: cancel bus-off restart before closing the device
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,27 +68,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-7-dmatlack@google.com>
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Fri, 18 Dec 2026 13:54:18 +0800
+X-Priority: 3
+Message-ID: <tencent_B76424808F2C05EC200AF8993581D01CCA0A@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
+	<179753141057.3144.3651399345083771000@kernel.org>
+In-Reply-To: <179753141057.3144.3651399345083771000@kernel.org>
+X-QQ-mid: xmsezb41-0t1797573258tzm9i1ve8
 
-On Mon, Dec 14, 2026 at 06:29:25PM +0000, David Matlack wrote:
-> Allow a test to be described by a <test>.vmtest.sh file, which
-> vmtest.sh sources. A test definition can set the test binary to run and
-> the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-> a host-side check to run after the test passes in the VM. vmtest.sh
-> writes the arguments to /test_args in the initrds, and init passes them
-> to the test binary in both stages.
-> 
-> This lets tests that need more than the default VM, e.g. a specific PCI
-> topology, keep their setup out of vmtest.sh. Test definitions can also
-> live in subdirectories, e.g. "vmtest.sh -T pci/root_port".
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+SGksCgo+IFtTZXZlcml0eTogSGlnaF0KPiBUaGlzIGlzIGEgcHJlLWV4aXN0aW5nIGlzc3Vl
+IGFuZCB3YXMgbm90IGludHJvZHVjZWQgYnkgdGhpcyBwYXRjaC4gSXQKPiBzaG93ZWQgdXAg
+d2hpbGUgbG9va2luZyBhdCB0aGUgcmVzdGFydCBwYXRoLiBDYW4gdGhlIGJ1cy1vZmYgcmVz
+dGFydAo+IHJlLWluaXRpYWxpc2UgdGhlIHRpbWVzdGFtcCBkZWxheWVkX3dvcmsgd2hpbGUg
+aXQgaXMgc3RpbGwgYXJtZWQ/CgpZZXMsIGF0IDA1LzEwIGEgcnVubmluZyB0aW1lc3RhbXAg
+d29ya2VyIGNhbiByZWFybSBpdHNlbGYgYWZ0ZXIKY2FuY2VsX2RlbGF5ZWRfd29yaygpIHJl
+dHVybnMuIEEgcmVzdGFydCBjYW4gdGhlbiByZWluaXRpYWxpemUgd29yawp0aGF0IGlzIHN0
+aWxsIHBlbmRpbmcuCgowNy8xMCBtb3ZlcyBJTklUX0RFTEFZRURfV09SSygpIHRvIHByb2Jl
+IGFuZCBkcmFpbnMgdGhlIHdvcmtlciBiZWZvcmUKcmVzdGFydCByZWluaXRpYWxpemVzIHRo
+ZSB0aW1lY291bnRlci4gMDkvMTAgY2xlYXJzIHRpbWVzdGFtcF9hY3RpdmUKdW5kZXIgdGhl
+IHNhbWUgbG9jayB0aGUgd29ya2VyIHRha2VzIHRvIHJlYWQgdGhlIGNvdW50ZXIuIEl0IHRo
+ZW4KY2FsbHMgZGlzYWJsZV9kZWxheWVkX3dvcmsoKSB0byBwcmV2ZW50IHRoZSB3b3JrZXIg
+ZnJvbSByZWFybWluZwppdHNlbGYgYWNyb3NzIGJ1cy1vZmYuCgpUaGF0IGNvdmVycyB0aGUg
+cmVzdGFydCByYWNlIGluIHRoZSBmdWxsIHNlcmllcy4KCkJlc3QgcmVnYXJkcywKQ3VuaGFv
+IEx1
 
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-
-Thanks,
-Praan
