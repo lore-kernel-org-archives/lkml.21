@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614446;
-	b=3cR8YwfCp1LJ4CpmHLIsHnrPefPF7Y31cH6aSm89kMHP6pQXmybTScjMAfrbWGp2z3sy
-	 xR97QGY/0lyxA/ooHwuSlBL2JGGAgEUJfgdcWijUzzncjQo5aBFGnYNWrBBPPpal1kJBZ
-	 BY6yxl9j6vWg7GEvvrqMW+fmjT63nLDieV0bdsopmDyBmNigbSJ0AQZ7gfLJcxCxpw6RF
-	 CgYrbljhKkE++AmbCKStHPG6WqMLSefck4EvvrY+M8g4xnmfkXAfJ0AwkSiwzqIKJWvSj
-	 KFOqfdn2dnxJIAnr4WmRATddKfYVWbTeDXJPBev1/DiHuWqlSl9CPso7zV/HMgz3gOg==
+	t=1797614449;
+	b=mcpLPr0DqNwrsf13pHK6KCDKmpMxwR4UWTjOLG24K8Cbu6zduUY/uR4h376s9kGrAnfg
+	 iLmwH4SQrLLOARWmT1FE7fvrA0+DOu0O8/F/IpZRJTBRBs6PNTMCqo35+pr8QhPhRZXum
+	 Of6Bkw4NlkaK5TxaMURTJI0n276MT8bw+wuHFN1xNgba05MA5PWv9DyTsrmA3vN/dKUDM
+	 t3gbTfZBz81ZnruFPBrxxbMwjhPjaP/+hozqRTniepzhxAu1XBGTiz9fRxCFaXAxt9kpE
+	 bqm9jVm8VopgLd4HbbcTyA5oEQITiqHbETycEUl5+ed6S6iIRcrcjmVKiTykNSGVYHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614449;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=jjRZBwAXmjVrM5rOAa5u/+go2+FQPzwOzzOx3GMeI14=;
-	b=JKnQHIyJZt0o6P6r8NmNqA4I5v6LY0/BH4utNAn+bx/i0wzB+R09Os/jidvj99dvzyqR
-	 mfOYYw2qamd2NOwqx2SYGN6YAycjHhFLLoZid8FPkKx9+UKfdB1f3HU/LB65uPsGJ68Wa
-	 JjAfGEMoSCHjeX9gOE5mqbbEDJOBMlEwqLTFtqL8p1UO8ZC/4PA/CqLdyBZ8pTGfZjgk1
-	 zwhq9ZY90t09W6GpytOF2w6HA93PDcCvgDjGH4hO8DxsvY8TbhQ1Uya8fN1xiYOrnoDvE
-	 E7ipg4nyQpvm7XloHq2cCSX9fAnfjmpOjzjMPL7ChK/WtykHsJHwmb1bqh9O71Xx2Dg==
+	 X-Developer-Key:Content-Type:Content-Transfer-Encoding;
+	bh=QBQXCKwRtPbJyo6ZXPAyiUbatR2x8M94U/KruZh+y1M=;
+	b=AQiKlXmBq6RWjLYgzsxa2di4SIAOJq1vD0XnLX9jGnwPzPS55NO7o7Ry9MI8LA24PNKS
+	 Fqmq6a4UkuA62ssoVZmS/acAXQu2GuLkii9goZtjT+dZ3kvkoX19O9G/IEzUc5NODNZee
+	 ahKGC+KXGDZw4izc0U8/bLdFqspd84ivSHDO3Tamc8Aq79qcg+4nG4guSrSjQaMzuOIVD
+	 VO5S7++0gov1H07gIog4S793ni7AQWeZCBQLyidme8+ZvDN9dzLdpweVZG1BXhBAlo7mC
+	 7KvowxIxSkONA+11tvGzAnQSI1g77SH9Jf7Wsk2QPr29gHC43ivui4jpCufBMJM8Bwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aS5Da5ro;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLi2Qb+o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F2E360A5BC6;
-	Fri, 18 Dec 2026 17:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8A760A6F52;
+	Fri, 18 Dec 2026 17:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aS5Da5ro
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05EE71F00AF3;
-	Fri, 18 Dec 2026 17:20:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLi2Qb+o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395441F00AE9;
+	Fri, 18 Dec 2026 17:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614446;
-	bh=jjRZBwAXmjVrM5rOAa5u/+go2+FQPzwOzzOx3GMeI14=;
+	s=k20260515; t=1797614449;
+	bh=QBQXCKwRtPbJyo6ZXPAyiUbatR2x8M94U/KruZh+y1M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aS5Da5roacens4Grs2XQgFuNp3BP5v5Y/BBIS0CVWzwnGz2NG+y/rDjAL7ka3YT+l
-	 HCTVBWU6Yc/t/hsWKKq8lmaOY8CmEwceyV3jSgiPywReMb3iabgOMfWpyD7lKuuJ2S
-	 OJorz3taM2sbHaBoBMgjK6XXeW4Nd51FtCpFvCwE08SB3ef5/PanrnsM8iDDnVYchy
-	 aeeY1oZQ/oPBOBRf/uHUw0dWvnF0LYELufQldobSuEm1Bqx5G/G/q9al/anzZ85Ff1
-	 rdlpDENvJsnyQfVxHZL515Bxn3tGz317EamfFOM4ID+FCHCwf9rgVacLRtEj8woDA1
-	 9VcjXzWYoCs9w==
+	b=fLi2Qb+oFkZVbFOUijHJphZ8N2R/zGBFRUHwRRRIb75OdWGp/TOaQxQsccMVOlR/D
+	 vDwyQJ03kaGVOeAsfeQzcCCzzz7ttUhBTj6x39tBlNLpls9bMMdvXOZuhcqGRyghWS
+	 iqWTeeHXi934n0lIm6KS7Di2lsfl8LLqtHb9ugf5ySYe+TONznEFtRX1hGN77XOShv
+	 lLXZbzJxhnv2ufeoKQO4n6voISat0XIN9CL2RvbDU+lDBEK9ViyC7IWSeittC2I1LF
+	 YAjft3r5DKQWObwAynCON1wc+/Wro0FUpkMZzTQjI1JPedRSTKPntJ5NN/diB+2/yZ
+	 iNRmpJvUb4SgQ==
 From: Christian Brauner <brauner@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Christian Brauner <brauner@kernel.org>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 14/21 for v7.5] vfs netfs
-Date: Fri, 18 Dec 2026 18:18:58 +0100
-Message-ID: <20261218-vfs-7.5-rc1.netfs-47fb4f1e044c@brauner>
+Subject: [GIT PULL 16/21 for v7.5] vfs pidfd
+Date: Fri, 18 Dec 2026 18:19:00 +0100
+Message-ID: <20261218-vfs-7.5-rc1.pidfd-65e2e1152631@brauner>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
 References: <20261218-vfs-v75-0b0253d279f9@brauner>
@@ -60,80 +60,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10249; i=brauner@kernel.org; h=from:subject:message-id; bh=Kd4zDmT2IPnMR/3sLkGiW5FJEOZQm2CxHr4WH/2E7Lk=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWshcsv0GTIdemIg/Fga4W/yqSn74SMxDq0IO IeaPUjk82uJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrIQAKCRCOsFbVPuyx LTl3D/0azaObP17UrqXyDqXJABQ1/NYLrgfVI8RtP2OukjOxBIiBj9tIw+RXDxQfUlAfPcJmzvz hzsWZ1NEcjFeC+Bp8VcSJEmYef59neDKOdPixJhaM2EbrmYBVEAiIe6/z5crCpQQ2HYAKG1BxE2 y4BHCk8K4wERlPzY+h15DZNbO1JMLjJ5uS2PDftn+DKnBy223AHfTCNUGSl5XC2e3HRTzvOOa3/ 76qvTGTAk7paYzu1ZfV4Xd2WLxwKe6q8AVJdYzbpnSfkFxIW+OyO/gWTAPrvXFYwqS+mxUJdQZL /U241VfUFAk5aCepUyzOkCRpH+dRHuzdWCkAnf76hKSA7fX8O/qQfW83e7vnFVPjFouKqYOc0HH gk4ZdrQDmJS16FqlAnRoAMt8RJ3QGCI+glPPaW+r/nUQqmyBlrik/zZHUUL+3qcJk6Pp3LgmEtd 9SMyNGGwIszaDN1s3MZfTRCZ9ecMwkKmgV68EOer5U2NmZ1gSUhIzeGLl06Ftny9z/uXavR2vBW 2sB6BrSqDl83n1J6lk31QR9g5y8L2zA+q1kG3rv6OGe8Y4goDzEvIjWJ6olI6TlsgszAtkI6A5b TVxA6OUF0b2Qtr3j0Wj0upcjc9lj7H1JBJw+iwqKjjWJ5Je4btivqbUMgD/6CCXgBJqhDNOXtDg g20KggWt2
- Imf7XQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7072; i=brauner@kernel.org; h=from:subject:message-id; bh=/cNRrK/I1Pi045Mqv9n8UJoUi1gxeA17Jn3ed69aijs=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJWsl5jUR0ja17rbVBoo6pObKmwnfvnteORC2c 1lt3C+QZYqJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayVrJQAKCRCOsFbVPuyx LUbCEACZYx0kjCuiOJ566S580EpXeApa+vSpXg2ayrEhCvPrgHK1wEsNZCZJYGUAA2qXbS+TJP2 KKz22guVANGJZeUTLCFvorHB4bkUl77SDvzVPly+nENrIO36sBFGbQ/Pmbfx1lucCi4E2ztTkdh wGT02pep9zhP5myRAf4wGU0GaO92pDE+DNnpojrAaFppPkZU4C83nxFbQdlfzjcO39ecZoiCCLi idAqshw6xTC8Jt+1bx8dieb1HK95z90g86MFkN6lE/GQ52bywDN4VjSfL5akzSvkCualq1SQSS8 +GBwYGL87FQkwKOTYJ/9BPXzZOL1+j3W9o/qF7NmOQX6emKfm+R2g+DTJnV1VH9Ibbo1/jGxtSA fjblXMXeWDBDs+KfHCcVpMjClXs+9QawbZx9pb2l0z6iP4quzVwdkt+c1LDYCiHF4CHDNJM71aZ 84pJlvPIgsl5BKMhQG6WRcrgtHYl7LQm3T7HpO1LRkIa25RyP3/0CCKCHpPKn48Nopywprg/dP+ RVXXY4/vuEzCZ0ZflcBifV/NhCw8H6OeInBCzy/bHbyZDvat8XMMAxttqKRqNvmnkX+BvadeOvn cvc65Bt7G+KYEI0wQiepnY9sZIfd10cN2M0S94safsLKjIkZMkTRY/iA/alAtJvi239mJ9mbYF5 ZGkB6kf4VA
+ 6StZQ==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Hey Linus,
 
 /* Summary */
 
-This contains the netfs updates for this cycle:
+This contains the pidfd updates for this cycle:
 
-- Use a chain of bio_vec arrays instead of folio_queue
+Features:
 
-  This adds struct bvecq which points to a bounded array of bio_vecs and
-  records how the memory they point to needs to be cleaned up. Multiple
-  bvecqs can be linked into a chain and the new ITER_BVECQ iterator type
-  walks such a chain. Netfslib, afs, cifs and smbdirect are switched
-  over to it and struct folio_queue and ITER_FOLIOQ are removed. A kunit
-  test and API documentation for bvecq are included.
+- Add PIDFD_GET_EXE, PIDFD_GET_CWD and PIDFD_GET_ROOT ioctls.
 
-  This is meant as a more flexible replacement for folio_queue which can
-  only point to whole folios and not to partial pages like the ones
-  direct or unbuffered I/O gets from an ITER_IOVEC or ITER_UBUF
-  iterator.
+  Currently, the executable, the working directory and the root of a
+  task can only be retrieved through /proc/<pid>/{exe,cwd,root}. The new
+  ioctls return an O_PATH file descriptor with FD_CLOEXEC set for them
+  without requiring procfs to be mounted or visible.
 
-- Fix cifs strict cache writes and byte-range lock tracking
+- Add PIDFD_GETFD_NO_SHARED_FILES for pidfd_getfd().
 
-  Send cifs writes with cache=strict and without an oplock or lease
-  straight to the server again through netfs_unbuffered_write_iter()
-  like we did before the switch to netfslib in v6.10. Since that switch
-  such writes went through the page cache and got written back as larger
-  ranges that overlap regions locked through other handles. The server
-  rejects these writes so pwrite() and fsync() fail with EIO or EACCES
-  and the dirty data is lost.
+  pidfd_getfd() on a task that shares the caller's file descriptor table
+  just duplicates one of the caller's own file descriptors behind the
+  back of whatever code owns it. With PIDFD_GETFD_NO_SHARED_FILES
+  pidfd_getfd() fails with ELOOP for such a target: the caller itself,
+  its threads and any CLONE_FILES task that hasn't unshared its file
+  descriptor table. That's the only thing that keeps the Rust standard
+  library from exposing pidfd_getfd() as a safe function.
 
-  This relies on a set of netfs fixes for unbuffered writes that also
-  matter for cache=none and O_DIRECT on cifs, 9p and afs:
+Cleanups:
 
-  * Advance the iterator by what a synchronous unbuffered write sent so
-    the rest of a short write can be retried.
+- Add static assertions for the historical versions of struct
+  pidfd_info so new fields can only ever be added at the end. Commit
+  701f7f4fbabb ("pidfds: add coredump_code field to pidfd_info") broke
+  that before and with it the supported_mask field.
 
-  * Flush and invalidate the range an O_APPEND write actually lands in
-    instead of the file position the caller passed in.
+- Correct the uapi comments for PIDFD_INFO_COREDUMP_SIGNAL and
+  PIDFD_INFO_COREDUMP_CODE. They're only returned if a coredump was
+  actually recorded.
 
-  * Serialize unbuffered O_APPEND writes. Otherwise they race on the
-    file size and overwrite each other.
+Fixes:
 
-  * Count every unbuffered write as direct I/O before dispatching it so
-    buffered I/O waits for unbuffered writes that haven't completed yet.
+- Require the target to be visible in the caller's pid namespace for
+  pidfd_getfd(), process_madvise() and process_mrelease().
 
-  * Invalidate the page cache after every unbuffered write and not just
-    for O_DIRECT so mmap doesn't keep showing old data.
+  A task can receive a pidfd for a process that it can't see in its own
+  pid namespace, e.g., via SCM_RIGHTS, SO_PEERPIDFD or because it
+  inherited it. The rule is that anything that hands out resources of
+  the target requires the target to be visible in the caller's pid
+  namespace. PIDFD_GET_INFO and the namespace ioctls already fail with
+  EREMOTE otherwise. The latter since commit ee8323fdc827 ("pidfd:
+  restrict task access ioctls to the caller's pid namespace") in
+  v7.4-rc3 which this branch is based on.
 
-  cifs now also copies the data of signed unbuffered writes before
-  signing it so the caller can't change it between signing and sending.
+  Now pidfd_getfd() and pidfd_get_task() fail with EREMOTE too. The
+  latter is used by process_madvise() and process_mrelease() which
+  operate on the target's address space. Until now all three worked on
+  processes the caller can't even name in its own pid namespace. All of
+  the pidfd api also uses pid_in_current_pidns() for that check now
+  instead of three open-coded variants.
 
-  The byte-range lock tracking now matches unlocks by lock owner instead
-  of tgid. So a close from another task doesn't leave a lock entry
-  behind anymore that blocks later lock requests forever (generic/478
-  hangs). And conflict checks now compare lock owners because different
-  opens may share a single SMB handle since deferred close was
-  introduced.
+  Note that this doesn't turn pid namespaces into a security boundary.
+  It just makes the pidfd api consistent.
 
-- Take freeze protection around all namespace operations in cachefiles.
-  So far only its xattr updates took it so cachefiles could modify a
-  frozen cache filesystem. On ext4 that triggers the WARN_ON() in
-  ext4_journal_check_start().
+- Require that the caller of process_mrelease() may SIGKILL the target.
 
-- Don't mark the iov_iter kunit test functions __init. They get
-  discarded once the module is loaded but the tests can still be run
-  through debugfs.
+  Waiters on a robust futex can block forever if process_mrelease()
+  releases the memory of the owner while the owner exits. The exiting
+  owner can't walk its robust list anymore and the waiters are never
+  woken. The waiters can belong to other processes but
+  process_mrelease() only checked that the target is dying. It now
+  requires that the caller may send SIGKILL to the target and to every
+  other process that shares its mm, using the same checks as
+  pidfd_send_signal().
 
-- Convert the cachefiles percentage commands from simple_strtoul() to
-  kstrtoul().
+- Various fixes for the pidfd selftests.
 
 /* Testing */
 
@@ -149,147 +153,87 @@ No known conflicts.
 Merge conflicts with other trees
 ================================
 
-[1]: https://lore.kernel.org/linux-next/axgOhllFmMLhPlyz@sirena.org.uk
+No known conflicts.
 
-This conflicts with the tpmdd-keys tree:
+The following changes since commit ee8323fdc827c580425644db605a4be776cace57:
 
-diff --cc Documentation/core-api/index.rst
---- a/Documentation/core-api/index.rst
-+++ b/Documentation/core-api/index.rst
-@@@ -38,8 -38,7 +38,7 @@@ Library functionality that is used thro
-     kobject
-     kref
-     cleanup
--    assoc_array
- -   folio_queue
- +   bvecq
-     xarray
-     maple_tree
-     idr
-
-The following changes since commit aebb7274476403040d582c61478df8f4a7bf9cd3:
-
-  Linux 7.4-rc3 (2026-11-15 14:30:11 -0800)
+  pidfd: restrict task access ioctls to the caller's pid namespace (2026-11-05 18:22:03 +0100)
 
 are available in the Git repository at:
 
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.netfs
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.pidfd
 
-for you to fetch changes up to 2ff314a784daed2e44223defc5072de98e847809:
+for you to fetch changes up to a510f96a21dde3cea7e6e0cc11e9686654338a48:
 
-  cachefiles: Fix missing freeze protection on namespace operations (2026-12-15 23:51:51 +0100)
+  Merge patch series "pidfs: Add assertions about historical versions of struct pidfd_info" (2026-12-15 23:11:52 +0100)
 
 ----------------------------------------------------------------
-vfs-7.5-rc1.netfs
+vfs-7.5-rc1.pidfd
 
-Please consider pulling these changes from the signed vfs-7.5-rc1.netfs tag.
+Please consider pulling these changes from the signed vfs-7.5-rc1.pidfd tag.
 
 Thanks!
 Christian
 
 ----------------------------------------------------------------
-Christian Brauner (2):
-      Merge patch series "smb: client: byte-range lock and strict write fixes"
-      Merge patch series "netfs, iov_iter: Use a chain of bio_vec arrays instead of folio_queue"
+Chen Linxuan (3):
+      fs: Introduce task path helpers
+      pidfd: Use scoped cleanup for task access
+      pidfd: Add task path ioctls
 
-David Howells (17):
-      iov_iter: Fix kunit test to remove __init and __refdata marks
-      block: Add a function to kmap one page of a multipage bio_vec
-      iov_iter: Add a segmented queue of bio_vec[]
-      netfs: Add some tools for managing bvecq chains
-      iov_iter: Add an API document for the bvecq structure
-      iov_iter: Add a bvecq kunit test
-      afs: Fix an inconsistency in the symlink code
-      netfs: Explicitly pass tail padding to netfs_writeback_single()
-      netfs: Change netfs_writeback_single() to not look inside the iterator
-      netfs: Pass the write length to request creation where appropriate
-      afs: Use a bvecq to hold dir content rather than folioq
-      cifs: Use a bvecq for buffering instead of a folioq
-      smbdirect: Support ITER_BVECQ in smbdirect_map_sges_from_iter()
-      netfs: Switch folioq to bvecq
-      smbdirect: Remove support for ITER_FOLIOQ from smbdirect_map_sges_from_iter()
-      iov_iter: Remove ITER_FOLIOQ
-      netfs: Remove folio_queue
+Chris Mason (1):
+      mm/oom_kill: check permission in process_mrelease()
 
-Drif Abdelmalek Mohamed Said (2):
-      cachefiles: convert deprecated simple_strtoul() to kstrtoul() in percentage command handlers
-      cachefiles: Fix missing freeze protection on namespace operations
+Christian Brauner (8):
+      Merge patch series "pidfd: Add task path ioctls"
+      pid: move pid_in_current_pidns() into kernel/pid.c
+      pidfd: convert remaining visibility checks to pid_in_current_pidns()
+      pidfd: restrict pidfd_get_task() to the caller's pid namespace
+      Merge patch series "pidfd: use one helper for pid namespace visibility checks"
+      Merge patch series "pidfd: add PIDFD_GETFD_NO_SHARED_FILES"
+      Merge patch "uapi/pidfd: correct the coredump signal and code comments"
+      Merge patch series "pidfs: Add assertions about historical versions of struct pidfd_info"
 
-Paulo Alcantara (9):
-      netfs: Advance the iterator by what a synchronous unbuffered write sent
-      netfs: Fix the range flushed and invalidated by unbuffered O_APPEND writes
-      netfs: Serialise unbuffered O_APPEND writes
-      netfs: Count unbuffered writes as direct I/O before dispatching them
-      netfs: Invalidate the pagecache after unbuffered writes too
-      smb: client: copy signed unbuffered writes before sending them
-      smb: client: send non-cached strict writes directly to the server
-      smb: client: match byte-range unlocks by lock owner
-      smb: client: compare lock owners in byte-range lock conflict checks
+David Carlier (2):
+      pidfd: add PIDFD_GETFD_NO_SHARED_FILES to pidfd_getfd()
+      selftests/pidfd: test PIDFD_GETFD_NO_SHARED_FILES
 
-Randy Dunlap (1):
-      iov_iter: fix bvecq documentation warnings
+Ezra George (1):
+      selftests: pidfd: declare pidfd_poll_test TAP plan
 
- Documentation/core-api/bvecq.rst            | 259 ++++++++++++
- Documentation/core-api/folio_queue.rst      | 209 ----------
- Documentation/core-api/index.rst            |   2 +-
- Documentation/filesystems/netfs_library.rst |  47 ++-
- MAINTAINERS                                 |   3 +
- fs/afs/dir.c                                |  60 ++-
- fs/afs/dir_edit.c                           |  44 +-
- fs/afs/dir_search.c                         |  35 +-
- fs/afs/inode.c                              |   2 +-
- fs/afs/internal.h                           |   6 +-
- fs/afs/symlink.c                            |  69 +++-
- fs/cachefiles/daemon.c                      |  78 +++-
- fs/cachefiles/interface.c                   |  13 +-
- fs/cachefiles/namei.c                       |  73 +++-
- fs/cachefiles/volume.c                      |   5 +
- fs/netfs/Makefile                           |   1 +
- fs/netfs/buffered_read.c                    |  49 ++-
- fs/netfs/bvecq.c                            | 443 ++++++++++++++++++++
- fs/netfs/direct_write.c                     |  40 +-
- fs/netfs/internal.h                         |  18 +-
- fs/netfs/iterator.c                         |  42 +-
- fs/netfs/locking.c                          |  38 ++
- fs/netfs/main.c                             |  50 ++-
- fs/netfs/misc.c                             |  96 -----
- fs/netfs/objects.c                          |   6 +-
- fs/netfs/read_collect.c                     |  48 +--
- fs/netfs/read_pgpriv2.c                     |  45 ++-
- fs/netfs/read_retry.c                       |  53 ++-
- fs/netfs/rolling_buffer.c                   | 198 +++------
- fs/netfs/stats.c                            |   8 +-
- fs/netfs/write_collect.c                    |  44 +-
- fs/netfs/write_issue.c                      | 228 ++++-------
- fs/netfs/write_retry.c                      |  15 +-
- fs/smb/client/cifsglob.h                    |   5 +-
- fs/smb/client/cifsproto.h                   |   5 +-
- fs/smb/client/cifssmb.c                     |   6 +
- fs/smb/client/file.c                        | 110 ++++-
- fs/smb/client/inode.c                       |   6 +
- fs/smb/client/smb2file.c                    |  11 +-
- fs/smb/client/smb2ops.c                     | 102 +++--
- fs/smb/client/smb2pdu.c                     |   7 +
- fs/smb/smbdirect/connection.c               | 138 +++----
- include/linux/bvec.h                        |  18 +
- include/linux/bvecq.h                       | 197 +++++++++
- include/linux/folio_queue.h                 | 282 -------------
- include/linux/iov_iter.h                    |  94 +++--
- include/linux/netfs.h                       |  19 +-
- include/linux/rolling_buffer.h              |  42 +-
- include/linux/uio.h                         |  17 +-
- include/trace/events/netfs.h                |  37 +-
- kernel/bpf/btf.c                            |   2 -
- lib/Kconfig.debug                           |  13 +
- lib/iov_iter.c                              | 510 ++++++++++++++++-------
- lib/scatterlist.c                           |  72 ++--
- lib/tests/Makefile                          |   1 +
- lib/tests/kunit_bvecq.c                     | 603 ++++++++++++++++++++++++++++
- lib/tests/kunit_iov_iter.c                  | 208 +++++-----
- 57 files changed, 3121 insertions(+), 1711 deletions(-)
- create mode 100644 Documentation/core-api/bvecq.rst
- delete mode 100644 Documentation/core-api/folio_queue.rst
- create mode 100644 fs/netfs/bvecq.c
- create mode 100644 include/linux/bvecq.h
- delete mode 100644 include/linux/folio_queue.h
- create mode 100644 lib/tests/kunit_bvecq.c
+Jiwoo Kim (1):
+      pidfd: restrict pidfd_getfd() to the caller's pid namespace
+
+Li Chen (1):
+      selftests/pidfd: match pidfd_info padding to the UAPI
+
+Nikolai Dokutovich (1):
+      uapi/pidfd: correct the coredump signal and code comments
+
+Thomas Weißschuh (2):
+      pidfs: Move the struct pidfd_info assertion to the toplevel
+      pidfs: Add assertions about historical versions of struct pidfd_info
+
+fujo (1):
+      selftests/pidfd: wait for POLLHUP before reading exit info
+
+ fs/fs_struct.c                                     |  44 +++++
+ fs/internal.h                                      |   1 +
+ fs/open.c                                          |  30 ++++
+ fs/pidfs.c                                         | 177 +++++++++++++-------
+ fs/proc/base.c                                     |  34 +---
+ include/linux/fs_struct.h                          |   3 +
+ include/linux/mm.h                                 |   1 +
+ include/linux/pid.h                                |   1 +
+ include/linux/signal.h                             |   1 +
+ include/uapi/linux/pidfd.h                         |  14 +-
+ kernel/fork.c                                      |  22 +++
+ kernel/pid.c                                       |  72 +++++++--
+ kernel/signal.c                                    |  38 +++--
+ mm/oom_kill.c                                      |  41 +++++
+ security/apparmor/task.c                           |  12 +-
+ tools/testing/selftests/pidfd/pidfd.h              |   5 +
+ .../testing/selftests/pidfd/pidfd_autoreap_test.c  |  34 ++--
+ tools/testing/selftests/pidfd/pidfd_getfd_test.c   | 180 ++++++++++++++++++++-
+ tools/testing/selftests/pidfd/pidfd_poll_test.c    |   3 +
+ 19 files changed, 566 insertions(+), 147 deletions(-)
