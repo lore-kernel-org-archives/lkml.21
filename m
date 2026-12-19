@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712481;
-	b=uS2LlR4OwFWrGYtXWM/jASpId/F8FZtoI3diGo0gdg5wHNqcf8QaFEo8F6WVeL6uJJDS
-	 y6DCYGllc0dkkBk8+VffrBn/4sAwYfv5uGeW/yHQvhKqyVYjKNxsiBsMj2nzR+fkDhiW/
-	 /7IePKfhdLkJAFP87gsVEfrea5Cxh/7Veb9jCdCNzWMOEB1zoOh8SiJzyqC4bA0HUuDls
-	 26xfKdfRLm4i79Qa1big3f8dJo+2m7PZza4V3CW/rwh4iN0B6eTBPZZsX/9E0Mj+JsJ8K
-	 TLJx2AVGprWoXMU9/zT8PB/8NYywmUB3MHWxVJ3NHvMn4ni6QQViqIpXMzwtirKD25g==
+	t=1797712669;
+	b=mFciCotkl78kavJvoG4/XzKhSbHvC2HuIOBnt5Zscun9EA4kBHVXS+drySztcol6W+4G
+	 IJQcDAK8omguQDBTLrj55GhRMuogQzDoG9UuMBG/XggdD8mPSn0aHoUn0JnWQIv3W3tmj
+	 khXuqe2p9I940Fjbj2Nf3WBCcKNlIquEnQx6AJT1IaUS8SR5ydPQW6q3Na6mFFRcjA265
+	 9gImdBctFtcZJ5MJi5uujFTrp3GwrO+n24nBi3itKFyfjS3vtFuy3GGv3c8P9u8TlsJV0
+	 PPDhVYVgVmm2LvTq7AE8ZNaays7w+d7T1/4wMg6suo7e1LbqmedMhashue5UQmEwz4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712481;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vnYxTyMwqBHQk4MF/2GGI4DOjV1yWRbpE7f1wtwGfnY=;
-	b=2K8yuHgKHk8Hn9QQok8I3kXU/sWJEVHvpEvHUvTXTCfiO8VoaLXKeqvqSRlqVrN4ed7r
-	 zEo6RABjLnT1AAzMSK8Pb5uiKyoR3PQSMImwHudbHoUyNhR25h7mJ4PGVNGVNzS8a2Zs3
-	 0m+uydLKAkB98SgOIyMPZXI/H1BH43X7hJth1ptD5NRW4kYFi8CeFbd6twSPKzXcUulb7
-	 +R2kvRbRXg4QiA1L39zZHxqDGED3Yq1aCnjNO1xiW7g0KV7EH5ZRFPR+Ktt2FpWOyz6SV
-	 eNgbS0VeZtQUdgkS70JMZUSGpoj2oS2yESBIdYMNgCCnFocvxaGiMAQJ0MhYm5Yr5PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712669;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sxWG0lQpLhe3Nycw+CLqkFsazQmpDvB1ktqfgvz9Ct0=;
+	b=3lcaN4rfnlcb9AHuDz9xczVtxhLA9DSR613PC/GdH9YSrkwlscQtj+DwSyPNZ3k/Vlur
+	 SnKaSVOKYDqt0ZmsG4QghCd6EBEMGOhHAUjywLSPQ8NO0a8MvrQxlbs6hkoNZgkzrvsSw
+	 5ZNKXkpw5JkD/wgRHgzVTs51r2/hKwe3XFGoetrJUihh+SkuVcwyEdlIS+NanOO2ji2e6
+	 UDSZEb5nnkEZ7htSeH7eQXGjROcpXh7DWCtQwJYzTTmk9SiB5yK66WOoop1v1dqxWu+PN
+	 uYF/YsnxH1iGrtXl4Dzq5qfQErTP8fJf6ZV/QKFSp6HxjTOcuwDePUlgbOgG/Rg/cWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="L/eDjhIT";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngh6QFGn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195ED606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195ED606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AE0606A32F;
+	Sat, 19 Dec 2026 20:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=L/eDjhIT
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C172040E015B;
-	Sat, 19 Dec 2026 20:34:38 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id EzGrxdsr1IsB; Sat, 19 Dec 2026 20:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797712475; bh=vnYxTyMwqBHQk4MF/2GGI4DOjV1yWRbpE7f1wtwGfnY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=L/eDjhITmts+9h+Qf373Karw0LkquT5y51kIto8jIpXQFSvDVr6jit3Ll0m8VI9c5
-	 swd0Zr/YuBzlyPafhNtGw4Or3blWqYZjVYqhp+zqGidesE3a1kUIC/fOGNbNZb1IDz
-	 /lRvc+t9kHAegzeu0XMoj1+BT+ylc0V++Z+Ce2mdUF4GUkJaj21dVrvNrSho0dJVLi
-	 nYxHyzvsOH919nlEAoRLfLqC9njVb5OlOxAei9Jx9R+jSC8di6YWaDR2pdrO0BeASx
-	 9MOO+nVHnDYHJ/JvlREvjtwxJji5iBNRa3kS0qKFj8/DK5FyCTehAiYGy1/OUrdXAx
-	 rWBTKUaGH0ceuSvRL6UIJAcY+K2z7F3WIsYMn3yRrCZNj7EzuF93EuFaaohwhWUFCl
-	 p04JBjG5Jz8dk05xKZn+lPmbqEVvGNNo9eNuIK2KnduQ4q6IrTL8MINu5yNPiVZ40H
-	 zJaJK/6kmg2yaf8NYI/C1k/Q0Axf/NeIftJS70CF/XjZhp3jFwP1D1USVo0oHyiE4z
-	 HD5fiReXH+X9msTTNJUmCSqQ4DOnOjTu/qkPkFeQmWf7AkO29o/ToTh+cTWaPNAwpR
-	 1rCvSL5z1GAcs9Sy8jGBIrrMp6hxLH0xQufTpzmC47hW2RaJ24X15MvGb5eSRNwQvb
-	 Skro8GNdX59zS0UhVsvtZrDY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 12D7840E00C2;
-	Sat, 19 Dec 2026 20:34:27 +0000 (UTC)
-Date: Sat, 19 Dec 2026 12:34:24 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ingo Molnar <mingo@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	linux-kernel@vger.kernel.org,
-	the arch/x86 maintainers <x86@kernel.org>,
-	Peter Zijlstra <a.p.zijlstra@chello.nl>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Juergen Gross <jgross@suse.com>
-Subject: Re: [GIT PULL] MSR API updates for v7.5
-Message-ID: <20261219203424.GAaybqUHkemXYCnt9j@fat_crate.local>
-References: <ayZOiyz0sN1rZINK@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngh6QFGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 719481F000DA;
+	Sat, 19 Dec 2026 20:37:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797712668;
+	bh=sxWG0lQpLhe3Nycw+CLqkFsazQmpDvB1ktqfgvz9Ct0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ngh6QFGnh3AXduAywJt0IwNdS33IK9eN61uXCCzwF8WibIv5mxEgpLZVqxy+xMgxZ
+	 Hu0XtIDgV5q0GaXyqCsKduXV7GA5/1Dxfzev/e4RhbetNYc2KdPTGOmi+keMGK0KmL
+	 a4K+C+E28E9oatG3xS6DFYjx565Uf4Ua9HX+xuqMCh+NDAzzQpnB7DNo2h9PyydmB3
+	 1bBpdiPczyEG1qxttvZK6s6hbbkk3dyzxaAkysvZJ9wAFu4vOHV7DhkuGCJqgCDVYp
+	 5lX9UOht+qLkmSJbLluehsTzximp4tj+/L3wBqdGiUAVgTTCE8YMrhOxNzV2iFZgoc
+	 bMjFnPx0p6Dvg==
+Date: Sat, 19 Dec 2026 12:37:47 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Cc: filipp.dunsky@gmail.com, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, Markus Elfring <Markus.Elfring@web.de>, Willem de
+ Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v11 0/3] Add Cortina Systems CS7542 MDIO
+ controller support
+Message-ID: <20261219123747.029f045d@kernel.org>
+In-Reply-To: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
+References: <20261213-b4-cs7542-mdio-v11-0-bf2c61c09dd7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,34 +65,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ayZOiyz0sN1rZINK@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 10:29:47AM +0100, Ingo Molnar wrote:
-> Which is due to the introduction of a new rdmsrq() use in linux-pm.
-> The fix patch should be picked up when pulling the second one of
-> the linux-pm and this tree.
+On Sun, 13 Dec 2026 20:51:54 +0300 Fil Dunsky via B4 Relay wrote:
+> This series adds a Clause 22 MDIO controller with an APB input clock.
+> It uses bounded, sleepable polling. The driver accepts an optional
+> MDC frequency limit and preserves a nonzero firmware divider when the
+> board omits that limit.
 
-There's also a conflict with x86/cache which is also easy:
-
-diff --cc arch/x86/kernel/cpu/resctrl/rdtgroup.c
-index 581a489d3e24,37f0b1f7fe4f..000000000000
---- a/arch/x86/kernel/cpu/resctrl/rdtgroup.c
-+++ b/arch/x86/kernel/cpu/resctrl/rdtgroup.c
-@@@ -96,7 -96,7 +96,7 @@@ void resctrl_arch_mon_event_config_read
-                pr_warn_once("Invalid event id %d\n", config_info->evtid);
-                return;
-        }
--       rdmsrq(MSR_AMD64_EVT_CFG_BASE + index, msrval);
- -      msrval = rdmsrq(MSR_IA32_EVT_CFG_BASE + index);
-++      msrval = rdmsrq(MSR_AMD64_EVT_CFG_BASE + index);
-  
-        /* Report only the valid event configuration bits */
-        config_info->mon_config = msrval & MAX_EVT_CONFIG_BITS;
-
+Bindings are missing an ack and it's a bit late in the cycle to add
+new drivers. Please repost after new year
 -- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+pw-bot: defer
