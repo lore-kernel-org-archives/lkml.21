@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797688292;
-	b=VPNVCZ8y2sWSnLmZsChj0Kq9aM+kj19+0510wHEHp9zqXe4rj3l9OZj4uv8nU92GmaxY
-	 JDkyaVMQpyepnwnkvts7GtMbR85nSNOywNZ1XeMkbiHKdce//o+wdzdwI6+iL7irccePN
-	 SRqGKAsjx2WgVKGWoc4I/KBPJDPTP6MzcMMQcZwbGlrQ7avtpyzyceIKOvzkiOtsWCUTc
-	 jVNJlEBmkE30pVQVkOaXxl9b3abfopx6CL9Ws0QxlAeOdyDY8+OrHNKwjb86mncb/7zzu
-	 ac6bMYQpglOOvDjR9bN27Zx4swUyaIZNQwPIt4yyub1IEPNCUGgBdpGkhS/z92qEDgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
-	b=F6NgMHKI4hW+SRNUswd1dHfChtxdeXfT8a5LtTNHLRUyAb7/WUEzYJFIY4FvKjEvuyo5
-	 sQXTSrkSUXmIYKKzJyWf0zKTp6L/0JITSbu2s21qCGibbRAeGiMqZz/QrFqsT5u+QxV8E
-	 3ANS2SI4FmSbLJ6Y9krl/BOZ6WF0wQN7Ox56QIUCTxA/rJ7rFu2igUja/bZyp5CNLC+vb
-	 6FF7d73rvHaLGDztNBHCO10cgEtbTJXXF0CKBag9m5rEFes4ivBeA1BJi7zdVHv9hbzdB
-	 TWUjy8laOz2vLRcNc6fPgG9Ex7BPZkLTOM2DrMD7PzN8bGmihzhzDlvGkoFGSlKtn2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XawlO2qX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797688881;
+	b=uSg/IycocSEVczmNpBVruyU72o/WKFsscudImD4/8L/3pKMVQzG4vN0QZWrK74uT59TK
+	 QxwtEIWEV95HNH2Jx635+erc8nzfvUgZ7EVQMHhzrVWerS8N0A1foF0mQEBljpXGYcZAz
+	 qP4v7EvM09/ZHQEQDIGq33eGRGNsZ5peT0+GNsyHk27uDOMGEz+2n9zEqmIiwgciTLR8v
+	 iSIyhCbGKSoi41xXPwkWIn9C07Rrp7QW1MwVsozuecub5F7vXOEiLP63LAJLfdfHOlGm7
+	 t4XRKtlq2HLcYlWjwTndMjcgisQdjVYde1srN9B27dpQ2QEBbWJ2ukmiM5BvK6P0JAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688881;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bmy0Qqg/140Safb5vHlPUiRrQUdjN0SQtaeSSB1gzdo=;
+	b=t1vdXcuFiGbg42T6WHvwM18jDI/SSXGrvwqHcfWhcPrUz9kjmyCON7Zpab8Os3VOvFo/
+	 NCdHU/bUuDQ9KeJyKCsoAPP7vfAt9PCifbO2lwIjR0inNe9XLbofeFHlzJ+6BUK0yinaH
+	 Pi8hR2WRORX06jgpBEzrr9GkicRUIFdZGvltB/gl3rGdTvv0sAknTaPebGIDbu33y9CAw
+	 85a2U7yGgDNu5zy0DSZjNAKEVBf35XsWH+XnXnzRbpdlVUFdsyhX0XVqhyyHodAGeNums
+	 NB/lk7LjDbIwEKrTdWx1va/vjDRRwgHi9AKP3SbTLdzhQOTIuuTzSFRKdZmiRKAbsLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q8HW3fLT;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF81606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF81606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECC7606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ECC7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XawlO2qX
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67da62357acso2643264d50.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:51:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797688291; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SPsqijufQQMNlAgs7PkI06VEvNNYrhok60iu3iqIQWhRkg+u9zLA75a0YCB4JZCQaq
-         JE96UAXxHgP3awFFjJSQALdhlNkVkQnXrV69y/7ZX9PfmV9N+9yhqUMbvvNy+aKggjW4
-         x1GMKG+AZ/ZtJLWc02PWsjchsd8BelJCFj5D4b6zm8Y0UCOfX1JShf8tS8QEHOFQWtFz
-         dRoePAvtDTXQq1jEsMNzU4ZTkxzpLuxwNSgPo/0wHhqXoiM86QDO6jFQh1yrHFQYtyY8
-         FkqsBNbaRfYuNAKmngpiD5XOsKj3ijOXHNjmkaNe28kvGFh2oft98gHw6UubdL9Jxo2W
-         vJnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
-        fh=niVqJ2d/etoAaRIyHuqRPtqc9AqqYkDvjV2fOPnwWIM=;
-        b=IJSYPy548nz2sQ6FRN7A2BeFlm03Dxy0ntyn6TJ3vO+w1eHH+XeXFfBbZvfwLCBRte
-         oRIbZlzZsxf4cLr/ne9p/XdRB//BWXEvEeasQWci4Hpna+uROyqISpKq8C0CyRbnROc0
-         xDBZfc7+I+FKLBf8P8nLS1uYQyRgJ3PXbS+bRtXl4eN/AtSODcoYvVUBd3P1hgW/vMwa
-         /EbkRE9vyimDvaUXp3wryv5Hyl/vlndNzmz5n36XIZWrhz3aU701kwjK6CS1WPwYCES6
-         RWaP+8q0dg2zm7XulM1/CZU+e7J3pN4IpNE2LjkDK4CvMuWT8udjy3bpfz+U/Hxr6iOx
-         XNmQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797688291; x=1798293091; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
-        b=XawlO2qXq5VOtU95SUbMVLOkLUHn6AvVEEv21HoGWy3eB0h9pj2frBR+5QkvQnMsVk
-         /AS8DQLHVzSFXpxEV9ae2s628pgak5b70JhEDHtgD4zMWykIqT7Or5Du4XDpjvGjjsFe
-         9+M/PnKAju1DTsmTMlTDAfQaS/Hq4L84DgwrzbXdNOngp7e/SRmAdaIf0X2ct7jg/L51
-         lsQj6oZjk9s7UFS4SiDIFvHH3I5CEsmNnV7hQlj8Dvo4u4io5WZru1G//WTKQT5IXHfv
-         kfeFwNxHULutjs4IVpx2wyTDGhDhQVYgoFvlpEexokgYp89HFjb3M8TTKiAUzazHORkN
-         pFRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797688291; x=1798293091;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1o98b/aG05HdDtpSJIaHrkoD58ZEmAK3c6H9+w1fBwk=;
-        b=0ZDRBmt40lGJIepGE8tDSVLZsoalM1aej8kD9VSC6dUpnQv2k5D+QbiQRI00PR8yZY
-         xUk+wFjXErSjPe74TzJhmbVzizbcjwf6Urhrac1Exd2AhuhdVGbm6Zto+UJEv+qnHoOI
-         +FWjXhVqg14DHS4iQhRjZyPOc32IdxX4kgLQxKdhkVZVHjBf4Bd25vtUFkEElvwvmJpQ
-         jvM3VtmFoPclc+NC36XcMuQ/a/LemPQmeDFH05fEgeZZFZXX1F0o8h+XQtNJ7nWZFtHs
-         dV4h+xlUXcvmbDOy/JBoFbQSyUeYQhAri166CgxcTiJXjxnUG5uFKlPepFzMmV4q1pAk
-         UHog==
-X-Forwarded-Encrypted: i=1; AL+hErEQ5aNkR+NT7N68NDakE+QHq8/HCxT0Ked131jvbiG0k84QCKcw27w3Jsv8dcf9Ix5dpHFGKmJlmFMPqU4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3ADmonZYi4RzgmFYhZTaP7xZSc/emWwMLFM6LVfLpEQuWwmns
-	0Miy3nLBhV65oFtMP/eyxdatVltI1/o8e+IlGadbm+i+LEA7cfb5Sn8QK7wo1tW1Kyp6A652xse
-	FzPOA4oCyJnfvKjFol+IZDL0kC0aRnAI=
-X-Gm-Gg: AZFdTZe2FcoSJ5QTe2Lsmsny9Y6lrcJRHxzkiBsDkavfMUhdU3yFNzYLzliPhVVBJsY
-	9wtt0WOCTvYkYVDmuB8icF4Cwc5ytJ844BgY1Ig5OdaCdlhu1ar0eRdikXkRdS4b+10qeMyHC2R
-	c7TbXOU0vF9aZE3iXv8Kt7sp6l66UnyyZV/iha3qyFSYvQrXUjh9GDpDvZDtOqCKHYpUXSFUDgQ
-	R+TnE5G9JHqEqGVXZhpNt/OClJxIij5EGi5HqUrmq8BIh1IkBtdmLcnrSItQ1Dd4T2kpy86oNjv
-	lzBA3meWDd7TK5i+inNCwgAla3itm6C8FHCuIXUM2yo9KPIvhMTpiD0YWmkGpsI7Y6LejB6s8Pz
-	JfCOHDIS/qPmoQUNJdLYM9F+NuZRBYCQBiIP9DmxGc6MGBNf55NHD+/s2vMps
-X-Received: by 2002:a05:690e:b8e:b0:67c:cab:bd76 with SMTP id
- 956f58d0204a3-681da8faa27mr578696d50.72.1797688290328; Sat, 19 Dec 2026
- 05:51:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q8HW3fLT
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797688876; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=bmy0Qqg/140Safb5vHlPUiRrQUdjN0SQtaeSSB1gzdo=;
+	b=Q8HW3fLTBY1od1GQ36lF8LvbED8LqOcn8gwNjz7rRioc6NEieCENQjAkSpXeAV2vMKqhjXt0LvEo53Ae0m/mgxnmFQn13o3ubxcswB3Bmb15mlNhJFDdBd2b+Zlo+lZSTcnp9i96/nSl1y6wTywxfO/cYRTsqceA0SqIwwJZfmo=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XHgqD1m_1797688875;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgqD1m_1797688875 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 22:01:16 +0800
+Message-ID: <4131da60-1997-4782-ab97-ab1423b4d31e@linux.alibaba.com>
+Date: Sat, 19 Dec 2026 22:01:15 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,46 +53,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
-In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 22:51:19 +0900
-X-Gm-Features: Aa3M54piMkOV2HzCUOwsNBC-ifYuXnpXIVbFMaUjTsgzjyL5u4XHpB2paSq4OwY
-Message-ID: <CAKbEznu0o=ffG_0x=_zaf4LJpwHkSqoEzgJDcsU93fmTG2-yZQ@mail.gmail.com>
-Subject: Re: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
-To: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
-	Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
-	Jiwoo Kim <arpe1618@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] ocfs2: out-of-bounds read in ocfs2_dx_dir_lookup_rec()
+To: =?UTF-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <D269140E-1A6C-422A-B028-D44735895233@m.fudan.edu.cn>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <D269140E-1A6C-422A-B028-D44735895233@m.fudan.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi all,
 
-This series stands on its own: it does not depend on the asynchronous
-VM_BIND series that will follow, and can be reviewed and merged
-independently.
 
-- The four map/unmap paths each order allocation, application and
-  release in their own way, and the bugs this series fixes (three UAFs,
-  the pvr_vm_unmap_all() hang, and others) all come from those
-  differences.
-- Patches 1-6 fix these bugs, and patch 7 routes every path through a
-  single create -> apply -> fini sequence, so that the same kind of bug
-  cannot come back.
+On 12/19/26 9:05 PM, 胡焜 wrote:
+> Hi Mark, Joel, Joseph, and Heming,
+> 
+> Looking up an entry in a corrupted indexed directory on ocfs2 hits a
+> 4-byte out-of-bounds read in ocfs2_dx_dir_lookup_rec() on next-20261217
+> (4ec6bc80cce1), even with the recent ocfs2_validate_dx_root() checks
+> present.
+> 
+> In ocfs2_dx_dir_lookup_rec() (fs/ocfs2/dir.c:950-953), the loop starts
+> at i = le16_to_cpu(el->l_next_free_rec) - 1 and reads rec->e_cpos from
+> el->l_recs[i]. With an out-of-range l_next_free_rec, the read walks
+> past the extent block buffer into an adjacent freed page (KASAN labels
+> this "use-after-free" because the target physical page has refcount 0,
+> though the access itself is an out-of-bounds read on el->l_recs[i]).
+> 
+> Tested on:
+>   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+>   x86_64 QEMU, gcc 11.5.0
+> 
+> Config & reproducer:
+>   https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
+>   https://raw.githubusercontent.com/pghk13/poc/main/ocfs2-ocfs2_dx_dir_lookup_rec/repro.c
+> 
 
-The issues Sashiko reported all need only local changes and should not
-affect the structure. So rather than sending v2 right away, I would
-like to hear your thoughts first. Any feedback on the structure or the
-direction is very welcome.
+ocfs2_dx_dir_lookup_rec() does trust l_next_free_rec without a runtime bound,
+but the read-time validators already bound it, and I found no concrete path
+that bypasses them.
 
--- 
+BTW, it seems I can't wget the reproducer.
+
 Thanks,
-Gyeyoung
+Joseph
+
+>   gcc -O2 -pthread repro.c -o repro && ./repro
+> 
+> KASAN report:
+> 
+> BUG: KASAN: use-after-free in ocfs2_dx_dir_lookup_rec (fs/ocfs2/dir.c:953)
+> Read of size 4 at addr ff110000116590b0 by task poc/248
+> 
+> CPU: 0 UID: 0 PID: 248 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 PREEMPT(lazy)
+> Call Trace:
+> <TASK>
+> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+> print_address_description.constprop.0 (mm/kasan/report.c:378)
+> print_report (mm/kasan/report.c:482)
+> kasan_report (mm/kasan/report.c:595)
+> __asan_report_load4_noabort (mm/kasan/report_generic.c:380)
+> ocfs2_dx_dir_lookup_rec (fs/ocfs2/dir.c:953)
+> ocfs2_dx_dir_lookup (fs/ocfs2/dir.c:1007)
+> __ocfs2_dx_dir_search (fs/ocfs2/dir.c:1065)
+> ocfs2_find_entry_dx (fs/ocfs2/dir.c:1164 fs/ocfs2/dir.c:1217)
+> ocfs2_find_entry (fs/ocfs2/dir.c:1254)
+> ocfs2_find_files_on_disk (fs/ocfs2/dir.c:2191)
+> ocfs2_lookup_ino_from_name (fs/ocfs2/dir.c:2213)
+> ocfs2_lookup (fs/ocfs2/namei.c:123)
+> lookup_open (fs/namei.c:1941 fs/namei.c:1933 fs/namei.c:4660)
+> open_last_lookups (fs/namei.c:4896)
+> path_openat (fs/namei.c:5135 (discriminator 1))
+> do_file_open (fs/namei.c:5167)
+> do_sys_openat2 (fs/open.c:1501 (discriminator 1))
+> __x64_sys_openat (fs/open.c:1507 fs/open.c:1523 fs/open.c:1518 fs/open.c:1518)
+> </TASK>
+> 
+> The buggy address belongs to the physical page:
+> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffffffffffffffff pfn:0x11659
+> 
+> Memory state around the buggy address:
+>  ff11000011658f80: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>  ff11000011659000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>> ff11000011659080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>                                      ^
+>  ff11000011659100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>  ff11000011659180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+> 
+> Thanks,
+> Kun Hu
+
