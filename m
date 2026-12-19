@@ -1,69 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797677032;
-	b=Oz/OQywAQuKUATFMMvj5AyJVRsjCXpGgefc3vXHUTDrpcve7xcdsO8AaAQi/iecvV8li
-	 ZnMuuZUVG094RXCutZVFOx/6PfCY126p5UF06xcQavZ2GiVkkYqttJVr9c+VmmAQPAajt
-	 rudsUgDx9zhvhUCq6qpg0GPyMR7XNEXCADCEHqZf7ukAQw4Bg6SVrQBNZJ3Qf6UfXlGwW
-	 sapg81ALY5lFIhO80CN9AdtfEk5H9Bk2NyNHEifZF/qQitqRn4X7l3dO9jPjC+rUSPS5K
-	 ukH9zfAG00VCsRLmntqMGmE91LibGGe8ExHkfJGlDCo4gwvPr28DyQh2lZzggB16xig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797677032;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=S10GXpAJQ1rCP7cINMqJGLd8EmZjktdEW/GyrdPbtdHpLBMy4voGMBzG4tko/UaNiLoW
-	 NbvP/Zhp1P8MUtHsqQIB/XJjek5hT/gwgfNeSpJtZqtRDiTNZJ6+Idok01kDzXJ1y/oid
-	 FCPCrvbSZ5jKdA71EmVVDOBfdEiEp9HpTyHBYHfG2cOULXFK2BphVodZJEKJctZ/Vsrj7
-	 pOD7duNNtzV2sRCNkN4Sx7gtFV++DOsA3K4mjBDAEZZICflDFEfNRLVgV++3dIIN/qwZO
-	 xkxxXS0CqAjRuSxPdKkZYAFKIQ1ZYOIgGXZhlChIkCluRczZgPo/DxnoLw1zMhy9iuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1kZmfrmZ;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797677104;
+	b=Pm1G0gbED2vtp4LSmJtOpVTEZiftOoYr5gwC0HKSOdnspG8pOljGM/OPwAuaPpErWeKY
+	 nQwXvNCNm2ZViNagm6R6tKM8Sn0z6+Wwz0HAVz0MH06TsJ1p0aS6MsMW8GUX4JIUoKIkH
+	 /eDp89D/N4+YVKU9vl/z8ZP9+bWL1xuF0TcG9oIbuEYg4ySJUxWanRUoaSfA6FEFrinhl
+	 YFPs3BhBCgxV1WKm0OtssuOGjr+iFTd8kxNf3iqy0KaIsUfTRIE93gnyDb+1PJdoCad8C
+	 03905cwklq2GYy2YLFAKxzCogzlgUc4ebPhLwiD0MK3Kud0ifirNcU6cFb+v8nQUU9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797677104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qX/hNYDuUsEXtArcNxAjycm6H76rHcEdwZktEV4RygU=;
+	b=Pu18U4f/IF2BsVVlkR/KkDO4WjNrDJiUqoVcQwEWcK60H7h9fO2NP4+k3PKUTD8oZqX+
+	 mJ0AM3UI1LGEYoZsz6gbJIlMvS/9CeMxZN6Jtut1LJO3cJZ9f/Wk7clLPc5pcdiXVYbG5
+	 ryO6v+fZfSwmM1ecJH53qMbi55Pt7vdctzwcVWkkAsB+Yvrkg39zuL3vRgvgzut9As1bJ
+	 zbkbQGnONtRSMLIDyeRql9wgVk+D3Oa8ehsSxZ9Jak21dZkC7lRbs5lQ6nggG2MfQbnnL
+	 gCH/gdrRP3XS0YgmEhB5+uP0hWiLy0n0uEIPtQzMzmmC4fr1bsFn1aCK/+sRMpYSLJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miDAdxee;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7396C606A337;
-	Sat, 19 Dec 2026 10:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7396C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B715606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B715606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1kZmfrmZ
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=QoE/vZk34DItOCmuWAH9FCiGT5C0dDbKrzh7hPsZU8E=;
-	b=1kZmfrmZhB5UaMuMNBk3bW2+r296aYRcINrUjPv+ub49Uwy3AWXWjOoNhqRvARSLz2Gxf5S/r
-	TlMKGh3KEo2WJbclZgMxLQBm3Ry629qxx+p3TUTT9smw4CDQORZrBSH9J++155hrtM9dt7YOsTJ
-	39zbm8EHXh/yWzGs0MnX+oI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4js1Kn66qDzcb16;
-	Sat, 19 Dec 2026 18:41:49 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id BAFA6203C1;
-	Sat, 19 Dec 2026 18:43:39 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 18:43:31 +0800
-From: Long Wei <longwei27@huawei.com>
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-CC: Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Shuah Khan <shuah@kernel.org>,
-	<linux-mm@kvack.org>, <kexec@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<hewenliang4@huawei.com>, Long Wei <longwei27@huawei.com>
-Subject: [PATCH v4 0/2] mm: memfd_luo: reject seal additions while the memfd is preserved
-Date: Sat, 19 Dec 2026 18:40:37 +0800
-Message-ID: <20261219104039.40070-1-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=miDAdxee
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso3842152a12.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:45:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797677102; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gwezuLbVrLAo89pZpGOou5hZUSvjOzx4rfrdQjcFOoZMvzae3dijUY38oZtpj1Bfuj
+         4RSjFvj62+tvIHr2EHw+QGsh2YJsDAjOaIBZn2pdaeTFgxDYQSWLHFRRnjeyCRc++JOf
+         fH9r5DmhBVBchCzPGHT8cBkbfe8gEBUFk0PAGNVQE4V2Id7fY0FoljTUjYDrTezQqOEi
+         jW0d66bdNUTjzZ+BCZ6g7fIzNmiCBdHkTIa/uP+Ct4tCOvgpQCLssD6ATtu9y+LPWtdE
+         82oti6RHbU5z6C4eKQm/xvFYPn8BDJqgv0n6+EMkBMbAC+w0FeedHwqhR6IKiFX/5Dqg
+         7g/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=qX/hNYDuUsEXtArcNxAjycm6H76rHcEdwZktEV4RygU=;
+        fh=tXkKW4zhJadXQiNowvS5JoaKbPODZ4OSJYMdQAWjyho=;
+        b=UAuairtJu2F06C5tgeatl0xF+y4gMGy0QWGnUXKUi6lC9FwbLE8rokTrgdUYatSWuD
+         4g/avim0xbDu3WWl+Y8jpqKtYkeI3JiMPIi5GO8rZBkJMEWkUhqdiWC0swM7MsXxLVwo
+         BEupqLUnJGAdRUoeA3tJepIWPUsbN+Mk6dBYe/OWcumZQl/QdWSH2crXxEsdbc/w8xjP
+         ZuEftD+mBt+mjG9y0Q7p12eCv0Orsz+YvD1UsXzj7rlHkCeXvYpVRJv3h0Yg3SyKCbAL
+         zg51PcH7Pzc8YJhwap3fJCTYUlGUj1bAtzXE7iwFL6/YiWc3uJx7z4uAabQAGe1/3pXp
+         sU3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797677102; x=1798281902; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qX/hNYDuUsEXtArcNxAjycm6H76rHcEdwZktEV4RygU=;
+        b=miDAdxeec7Ku9Fv81VND64u7RxX963f+G3X18qa0/AT8H3nMLU9+9NRlqdu8HVf/Vg
+         bKTMuiCqt7vfTDmI38lXaV3X31VSh0P1G1QjPbr6qqD1Lm12+FH3GPIqKpWb8C1bk3pB
+         C5Ve6mwLSvBHXSZ6+lDjLtHfz7QJ/VpYSGRrAM4wIcEqdOq1Bl/NgUHym8B0FAC4kUcp
+         7SmvpUurNdgHSvY+5LlxB7fUaiYsgJX0C3WnbGr0LZyji0Q82c8udJZcUNYYBpRAVgNB
+         +/1z0jrzN/VqUOB3N3kCCfcFOwH5Ow91UnTWSG4g5uSBYTSgBAvMk5S0/XCzsz70IMo0
+         JCtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797677102; x=1798281902;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qX/hNYDuUsEXtArcNxAjycm6H76rHcEdwZktEV4RygU=;
+        b=LTKR1Oz+ld9b5HsF9yy/f8Sh9EmwXe+nWQBNL4+ARc8UrHuDdekSva18Jv6UXgV9gr
+         z+8EYrC8TsnSHmlZJ7xndlyaV44JK/o6fxD5CEDQowb7o3gTFvX1SylAhCdFSw5dT3WO
+         bUOc/1PPQYY4SLY3iq7Bxb5f1MtD+6gw6G8Tok5/1/L5mE5SfuerYnZoDajuINJ96XA7
+         V+UlFfmJ48lZ4tgxo6Erufd+Ymq/imZeP66dcJllrayXWuc8pI/qG3TBoRX4PuN0sF4w
+         HAkS81uaXaW06nXb17y9xDpaoAk0kwPawpn9gSY+j964Lk0tP9obIbqjhVFucvqqdlY6
+         Mk1A==
+X-Forwarded-Encrypted: i=1; AL+hErFqRPE4ao8pYNrEXnG9qEHfhwpLqHzTaWFeoU9L/Vv2RypSyHlVrAYnPXu48aVRvfVQF1eTqy0cKNjcZEw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPlWHggh/i5dvm795VtPc2CE0O+0mFD2ZYHy+OG3Gwhezs+DR2
+	pRPizVnmM84qIyvwV1BX+7p8ULehM6PNUos7fmvdVd/j6lFq4+ArZ/2832T5AtNHRqPZQpvNsJ3
+	LeJDpodRllUEOGmDGSy3OBJViPpiSe+OmF2eHcz4=
+X-Gm-Gg: AZFdTZe0Kkyx1b9WkvnrpqWYC4WQhPDAonPbWcZ2AT6PDzNm/KlcoDjHDQVW7JjhYHe
+	VoUDYyz7pyL/ZywZTKySn3EmBU/m8B5sQPxD07uIvKFzxhtaPbTSUMRgmvwAWMVJyU+u+VbLs1C
+	WGOuuK4nnKA8k1I1uGrVibBVUk+9dzROHr0jkgnA1LmHZKIerkBmOdeL7Jai+XTy6pIgOtLsmku
+	lWAvvwItwrVe2APZ++CtC1+FNibO36ktSZLUL6PxA9ybir4tkAZkspr1EOP+jmqGPRoXyg12ta9
+	PjSnvnEmV7VbwGw+bTtJBHea1EPd3myDL9uCBb/PRgTyYT6qgfIJMytRdpetj2A2QROjUTaPbC0
+	En5FzPzwPvEsI7Lh0JgPK9JGBILw9Atc2gX91iB5vA5pebOnHpuyTu+N0B9qAEKgSjbhP/ga4qf
+	73Ut+6JwCKQS2RajIZ
+X-Received: by 2002:a05:6402:c511:10b0:6c2:a9a0:a69d with SMTP id
+ 4fb4d7f45d1cf-6ce638d4e7emr347019a12.19.1797677101705; Sat, 19 Dec 2026
+ 02:45:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,72 +105,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-1-96b0ddbee4fc@bacik.io>
+In-Reply-To: <20261217-b4-ovl-fixes-v1-1-96b0ddbee4fc@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 19 Dec 2026 11:44:50 +0100
+X-Gm-Features: Aa3M54ophDRhXFE3YhVjesD3nYPGoNoWTHYcYqAS1lOM4i4qFqol6gzu4nLjobo
+Message-ID: <CAOQ4uxg3Z-ZRcjpVfP6z8MtpujrNPj6Bq8byfGF-ghug2bEDuA@mail.gmail.com>
+Subject: Re: [PATCH 1/5] ovl: keep the file handle constant during copy up
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-v2 tried to paper over the loss by resampling the seals at freeze time.
-Following Pasha's suggestion, the fix drops that approach and instead
-makes the preserved state consistent: memfd_add_seals() now rejects seal
-additions with -EBUSY whenever the shmem mapping is frozen and the call
-would add new seal bits, the same mechanism that already rejects
-ftruncate, fallocate and past-EOF writes while a memfd is preserved.
+On Thu, Dec 17, 2026 at 9:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> With nfs_export=3Don a file can get a second file handle while it's being
+> copied up.  To an NFS client that's another file.
+>
+> The handle normally comes from the lower file, so that copy up doesn't
+> change it.  Only files that were copied up before nfs_export got turned o=
+n
+> have no index, and for those ovl_check_encode_origin() takes the upper
+> file.
+>
+> Copy up publishes the upper dentry before it sets OVL_INDEX, and
+> ovl_check_encode_origin() looks at both without a lock.  In between, it
+> takes the file for one without an index.
+>
+> Fix by looking at OVL_CONST_INO instead of OVL_INDEX.  With nfs_export=3D=
+on
+> ovl_get_inode() sets that for every lower file that has an index or gets
+> one on copy up, and it never changes.
+>
+> Fixes: b305e8443f3a ("ovl: encode non-indexed upper file handles")
+> Signed-off-by: Josef Bacik <josef@bacik.io>
 
-The interval matches the existing restrictions: from preserve() until
-unpreserve(), and after retrieve() until finish().  Seals that are
-already present stay addable as a no-op; in-range content writes remain
-allowed too, as the folios are preserved in place, so writes to them
-carry over naturally up to the kexec.
+Nice catch!
 
-Patch 2 replaces the v2 kexec round-trip selftest binary with a
-non-kexec case in liveupdate.c, per Pasha's suggestion: while a memfd is
-preserved, adding a new seal must fail with -EBUSY, re-adding an
-existing seal must succeed, a memfd that already has F_SEAL_SEAL must
-fail with -EPERM, and sealing must work again once the session is closed
-and the memfd unpreserved.
+Applied in my tree.
 
-This series applies on the current next branch of liveupdate.git, at
-commit 175f2dcb87f9 ("Merge branch 'luo-internal-api' into next").
+Thanks,
+Amir.
 
-Changes in v4:
-- Only reject seal additions that would add new seal bits: re-adding
-  a seal the memfd already has stays a successful no-op, consistent
-  with memfd_add_seals()'s idempotency and with shmem_setattr(),
-  which allows the same-size no-op truncate while the mapping is
-  frozen.
-- Reject in the right order: the permanent F_SEAL_SEAL -EPERM takes
-  precedence over the temporary frozen -EBUSY.
-- Extend the selftest to cover the idempotent no-op and the
-  F_SEAL_SEAL precedence.
-
-Changes in v3:
-- Rework the fix per Pasha's direction: reject seal additions in
-  memfd_add_seals() via the shmem frozen flag instead of resampling
-  the seals at freeze time. The -EBUSY errno keeps the condition
-  reversible, as it goes away when the live update completes, is
-  cancelled, or the session finishes (Pasha Tatashin).
-- Drop the kexec round-trip selftest binary and the syscall fallback
-  macros Mike reviewed; add a non-kexec case directly to the
-  liveupdate.c test suite, built on the existing liveupdate test
-  framework and helpers (Pasha Tatashin, Mike Rapoport).
-
-Changes in v2:
-- Add an __NR_fcntl64 fallback to LUO_FCNTL_NR in the selftest so it also
-  builds on 32-bit architectures using the generic syscall table (riscv32,
-  csky, nios2), where __NR_fcntl does not exist.
-
-
-Long Wei (2):
-  mm/memfd: reject seal additions while the mapping is frozen
-  selftests/liveupdate: verify seals cannot be added while preserved
-
- include/linux/shmem_fs.h                      |  6 ++
- mm/memfd.c                                    | 13 ++++
- mm/memfd_luo.c                                |  5 +-
- .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
- 4 files changed, 82 insertions(+), 4 deletions(-)
-
--- 
-2.43.0
-
+> ---
+>  fs/overlayfs/export.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/overlayfs/export.c b/fs/overlayfs/export.c
+> index bd998a3d8b95c..2a6b3c3fade55 100644
+> --- a/fs/overlayfs/export.c
+> +++ b/fs/overlayfs/export.c
+> @@ -203,10 +203,13 @@ static int ovl_check_encode_origin(struct inode *in=
+ode)
+>                 return 0;
+>
+>         /*
+> -        * Upper decodable file handle for non-indexed upper.
+> +        * Upper decodable file handle for non-indexed upper.  Copy up se=
+ts
+> +        * OVL_INDEX after it publishes the upper dentry, so test OVL_CON=
+ST_INO:
+> +        * with NFS export, ovl_get_inode() leaves it clear here only for=
+ an
+> +        * inode that was found with an upper and no index.
+>          */
+>         if (ovl_inode_upper(inode) && decodable &&
+> -           !ovl_test_flag(OVL_INDEX, inode))
+> +           !ovl_test_flag(OVL_CONST_INO, inode))
+>                 return 0;
+>
+>         /*
+>
