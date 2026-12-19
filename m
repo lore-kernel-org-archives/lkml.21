@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797647272;
-	b=yNYhlc57vtamc5DMJyZ3ZmAnW71MNOZZ1ErXOSpMI9dP+L23o/dnspI+hH00SyoCnXdK
-	 R2MPpzXVamsvSal/Fws//tH2KKuhLk5E5Lw3OK4f7yjq6j2gbSGdiMBXqDjSaSx8zkr+q
-	 8CM5DohMpjvE0Nx1oeAyIiKGqlr8A1cxl3UhSXAt1YmHdD8P0NAFH8m24TPeOyOXSMTlV
-	 viJl5YzPGKx5Da0BiqhTsuFZvgEuPBVdM7OYoSnSXuC4Jo+AP05fXyOWdxCMxePvJ5kTe
-	 tkra0pggyiIAqLO2nLPYb/EDv2/h6wLhvGohKNcA1uf3PEfkCXJdT4TNDkxfOL4P7OQ==
+	t=1797647274;
+	b=IKmnaPGxeUmKofR2p6U/n4jqCbnI2S4I/xFXuEOHVKGlRSJN9CcfczNu5rDsShQyYJ+T
+	 hdQZcAkzzCT2ztOBqHTM0/OhCdr4alWzjVSLAD5yBj9lQvAEzc95mczA2ykCtDoU9Uroi
+	 2exmA0wgPWyeDyqnl8Yu+ErcgVBoK1/JG21HPVOVFwbh0Ku9IpnZBtQE07yodKcsO3a50
+	 eNeTt17IkZdEfK46NGAaJsnu8qcGJwvoIGFM65o5jDcF9UDutq+BC4lkFNycweGpyk9f0
+	 Nrj/gIGq2t6VJjvL6WDeTKFq/CdxjCNMC5CWb0QMw57ARWn/al5J6gjzV576hcH9Kmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797647272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=84o33JhNKW9V+Tdv2vNF5Mcr4+JukdxTYJiH6YLWLTw=;
-	b=CJNauy1XC87hVnz+yNAlQZlTwURssEorVMlL1BmJsP52cckK9+pxmsl+0ZSd25IPAPQi
-	 zsNZS3MAuBcwfj8gmD9GBIWVE5/PTEx1NS0srkFCxWsj4AggSH/h61sj7N6k7bOdWMRk2
-	 IH4Ue3qdc+2cCuj23UUUFKQhjJ7YFdrHZcQm/YovmBZzXSZv9XZsclrwoT+4YuUHg1DnN
-	 rM1uaFq8mwEdR9su0q+7umve+56MxDCcErnzrc9CLNKhBWQKxEKxbxPlLAo+G7Y84/v6d
-	 XTm4Vf/IuJaiH68JMb+jnAIYBgtbQ7OF9/lCcoVRS7eooLFb+U2vGR26rs56ecv+QBA==
+	bh=ONmasTieQhrPv+rXsdcEjArArfklSIId9gsXnpp6xLE=;
+	b=MkuNq8iLqs3Qm+v+DyRHi4mfW/ncBCa52c7deYPH3bSMdxMDkee5nUP+8oK0cGVpkrXZ
+	 HQiJLLIASX3j3lYYvtMA5udsCHaNnoULUhrcua8cbwmfOHnLyOkW09oPL9UJrAVIhX1tc
+	 XbbNLWSd9ZrGQDSa/j7/finy7pjBiqVFYjXnuMydIaMaZZywfPqj993mg2oZBwS/i66qy
+	 i7HehX/YR3icTALxAop+aEffY6YpGJeZMzov5gfsIHqOMBkv9CeX5CZdMBUKKc7C7+3Fq
+	 IDyH4aJqzX7k++rr/WTdDE3AyfWT8m7C+shwJrk/AmwepYUd6lrU65r0/jsIknQNozQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRHaEzuR;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGSrXnfb;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BA7606A336
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:27:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BA7606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6713606A333
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6713606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRHaEzuR
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f066274caeso14710355ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:27:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGSrXnfb
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f49f3fe7fbso14839865ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:27:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797647270; x=1798252070; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797647273; x=1798252073; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=84o33JhNKW9V+Tdv2vNF5Mcr4+JukdxTYJiH6YLWLTw=;
-        b=SRHaEzuRiJ6UC3v5Afhh3VXIfodQ/lM3Es7h4TKuuU0aTlOWR2E2pJaYAvpb/PWw4Q
-         sbPr5fOwhaFIlbBZcbTvp9mTQvcwIFFG0+9cqgk/58X1ACsAN8QHHfN+AuOs3EPZnJZq
-         fkR5bPDdQL5B4HODw7Fg+o9tGl0aZsEESZfr1tT0ww3s1YU0BbjOEjy8ZuxApl4xqF7R
-         l2WXCy2XRaNrDR+YfgbIVWbzWx8S3nSjd9PwfOU9lb1EKIcReNZu4fLdw8fYXuYndCqA
-         s0XOJjwjUZ6hIRqWuhK/Fx3GXUAHFoqlSuyGsa5PX2vc3OnahPgZ5yaztsCcM5UzbxDa
-         dgvg==
+        bh=ONmasTieQhrPv+rXsdcEjArArfklSIId9gsXnpp6xLE=;
+        b=jGSrXnfbmvVI6SafC5s5SyWBOe2uELOjUH8dNMgSdDh8cmzEt2KvYHn1XB3QmuuxAE
+         WTUoHCz+yGqQRDvPFcvzDbkX3HT+IqogLBKfbq97qdbK7KuxdFtpBrPwGV4ru57It4Sc
+         EGH8pn+0+78nZgrxHZ0krc/Z9sbjRISZrHD+jOwkQYs8wh7/NVgUyUVRY+M8mOjdiacH
+         /2CvMc5cThRUCVv04USDxuPzlIilQQnWSXob/d1Xk7kOZ3Ou7TSvUW5t0klGyLeRTyRe
+         KIQ+3FE+TLjTc4JDJbxMmQp+L3TjJRJ4DSs72Xtgj9TOP9YhjykuD/ptHyR9XFOa13qV
+         Ukvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797647270; x=1798252070;
+        d=1e100.net; s=20260707; t=1797647273; x=1798252073;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=84o33JhNKW9V+Tdv2vNF5Mcr4+JukdxTYJiH6YLWLTw=;
-        b=LI+kOcnF90ZsMKhrX1vekOky78cGLO/k7M9ivzj3qiIaITaPfN6UZ0dWh03H7yCIv3
-         1xD2AYXeYkaZp0clny960vyIdnh3LwHxyRXA/qMZJz4Eix1h8KFuMF4wokCHo33fS/JQ
-         oQ7B3OuK7x4I1nw3ip3ohlOpFmoTU3+bgya0Es5DmOliTb7nquC98c9jWgVhzPOAI+Ll
-         4VxqQilxRcXirk4AniUrOGoEYzwxjJq/zAMoI1XzeIiYfE9Zh5JwW73D9yofevUNUAk/
-         sBHxr1Iy8I+pkY/LnEnjCiZBQ8BHCTQ4RQzv9nLp9o/wf1w6aM8O5DFLPrQpsC0DxWZx
-         UI8g==
-X-Forwarded-Encrypted: i=1; AL+hErGmNYHvBNUA7r2YoZmEPkQrMcn64oiHlAXlfjgSUBocnqCu9WY0pib1R9tH8Q9sQ2YY9hftZCAsBfRLRHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG69b8naHttx8H4ZzkPvVtK7Urovsl7HwXOoLWacRBXXIg/7W0v
-	8+iyu1qCvZNq7aj8P1vaoJ5CeyS5ucZr9Pl/CqjBmFUnUsXCfIuxF5Az
-X-Gm-Gg: AZFdTZdsMrgbGAb5meiJVwyRmhTiq4fMn+sYpH6AjUbkCx+iMdQGjcGaOTuV8U8mDsl
-	qGJWB+EVJTJcc3pFHgaYeK5fFLmIBf7iafB7ZYCQK26inf/wN0qiGdAUHjuSX0lTazOhKMnqZch
-	wtQrxwzFed4s5KkQqd1jcVBmFHVXxFRPHLzcKX2134ZjRoKkYlZMapZT0okeipfTVKOrGGYsLEM
-	HRQwmcIIXi7wxOTmIUie1Tr8iSYE1Gg0IMWdV7+9AHE5etud0mG7YRzZs015/ZFaZwkW010beXd
-	NC+im0CDkne1qFJdrITLqdvBgpklqaYiYHIQrdmzNsqewBJsGtQ+e5f2uUMecY9kllGA0bcLKO+
-	fUYw5CgLsi7dxokmSk+ySRrSgqmWOlbolF/Wl00keS7Scvr2qt/ThdELO8xCcrP6CVIVJ1tjNWn
-	Dicd5d5fQD5BMpthDoIiw7jimJXeP/InVQ4tURuFBngTMQjHw6QpJrVPOl94LrGPCcgbC5mXMM1
-	lMbIGQ3/9MeqxYUrDHC6uODKiFWQuddMTb9qgUz0x2j0EvCDrDBC/fJorETmCshbnDncvpEXWxN
-	/dsnQ7QMyHt5VE5HA+WGl1NVA2diJ/uVlF74SC29qQ==
-X-Received: by 2002:a17:902:cec8:b0:2f5:7fd7:29a4 with SMTP id d9443c01a7336-2f590ecc3famr1890765ad.52.1797647270226;
-        Fri, 18 Dec 2026 18:27:50 -0800 (PST)
+        bh=ONmasTieQhrPv+rXsdcEjArArfklSIId9gsXnpp6xLE=;
+        b=XX3wtYtmEYVRRs3n+pC/14aBuieZS0kP1CI9EKx9d12/gxaz+gA3UDKkmv7E3vAKoZ
+         XsS/WYr8ahZ1gyLiIc7ZbHoazaw+RUyD4PyqRjgsFNDN14skur7iA6lnnwmKBufXGtxS
+         UDvu7uN9f0r3VkcSoPEPsJxD6iXsiNeOyA56t+YddJ5PU+cQGa1CHVXcVTlGzGoVWWJl
+         L++2/HCAgm0e5QwdU5AXdOFgs8+ZPTcTFmFdDitTIoxpUEaYTaVJWQDx9LWZx6xmX6H9
+         FbhsBNF/jLdhRdhXdN47tt5AkE30YmCM2A5lsu0YIBesqfg8tIo1ClXG7P+JWymKuR/2
+         Fwew==
+X-Forwarded-Encrypted: i=1; AL+hErGpEU7UQa1y1KUjINCD7+PvUIc61wClxOpSa1DT2uMdfZiUSdrEK5VdD3Mvjc+dOFs+1RuxUOxPoK9cqLk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrQLQdvQ2Dg1YV0uZhFA1E6DTtOTvycYZzG7vbpDqAvm+O8RfI
+	QPlzc77SGgefs33JRyjaS6MT9VGCe9DXhXx7kt08HITD2zd9AYBNABJz
+X-Gm-Gg: AZFdTZcfiMzPkQeDV73zjBdpqPLZ+CMpzdL/Ba7bX5OKcKBbH+8sa5sGnOkfromJyG/
+	iYY6hzF2btPCeENc3MMNcxTZja+unmXDwdh0fo+PZvA3noEpVDlrWCfcqKjgdkc+jC+x+w4I28a
+	tj9sdUqTdgPA29dVvj1u8iNelSvsPKYbH2pIkt2ojHKLRom/7Q6xtSSp4i057peE4MZdxEllSHY
+	wVaXCGZq2+PYxiDNkfZnfzBMBqkjCN2DKwHKwZjyjolOvky5LBkC53U0X7V5cbS2a0tGPOqBmEM
+	e4nfyH7eh0gOyJ0OcVA4Rc66WV41TWBt3uEFTXju8gQwLCxBXSqKvPnJrk0G48ts3v3MolcZKxC
+	Y+/+6KCc8nZEf/DJmbkC6Cfw2G8zYg7ppH3yZnfuPbxEh0JHa5yDjenfpDt4ro1DoWvHqvIpBqY
+	7chKgp8Y7nF9CY/KzNE4rLfOLP3EMDhAIjKrLyM+rteRAkoivR/j1ySlAB3ebe8fj60Q1oS6YYV
+	KDgzJAkE41wUTqfEC960H6kh5lmjAginO9Ev2HuVJygzEUPN26yL1KXpPlxScOUkYfy6Xc2hYCg
+	1sgjutCp4IJdQ3RwCRWwOCz7vObhYbJUZRCa569Vtw==
+X-Received: by 2002:a17:903:1a2c:b0:2e9:5829:9b48 with SMTP id d9443c01a7336-2f590d9342emr1947975ad.20.1797647272925;
+        Fri, 18 Dec 2026 18:27:52 -0800 (PST)
 Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff5d3sm2138395ad.28.2026.12.18.18.27.47
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff5d3sm2138395ad.28.2026.12.18.18.27.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:27:49 -0800 (PST)
+        Fri, 18 Dec 2026 18:27:52 -0800 (PST)
 From: TAKANO Mitsuhiro <takano32@gmail.com>
 To: linux-perf-users@vger.kernel.org,
 	Arnaldo Carvalho de Melo <acme@kernel.org>,
@@ -93,9 +93,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	James Clark <james.clark@linaro.org>,
 	linux-kernel@vger.kernel.org,
 	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v32 1/3] perf evsel: Handle a group leader without a descriptor
-Date: Sat, 19 Dec 2026 11:27:40 +0900
-Message-ID: <20261219022742.2399117-2-takano32@gmail.com>
+Subject: [PATCH v32 2/3] perf record: Avoid looping on a weak group that was reset
+Date: Sat, 19 Dec 2026 11:27:41 +0900
+Message-ID: <20261219022742.2399117-3-takano32@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219022742.2399117-1-takano32@gmail.com>
 References: <20261218181712.1685747-1-takano32@gmail.com>
@@ -111,63 +111,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-get_group_fd() required the leader to be already open and asserted
-BUG_ON(!leader->core.fd).  A tool event keeps at most a procfs
-descriptor, hwmon keeps a sysfs one and drm keeps none, and a
-retire-latency event keeps none either: none of them is opened with
-perf_event_open(), so such a leader has no group fd to hand to the
-members.
+record__open() retries a weak group when a member fails with EINVAL or
+EBADF: it calls evlist__reset_weak_group() and goes back to the start
+of that group.  Two ways through that retry loop are wrong:
 
-Return -2 for a leader perf does not open, and for a leader whose
-descriptor array is NULL, as the open loop expects.  Report EINVAL for
-a leader that was supported and so has no group fd to give, and the
-error the leader failed with otherwise.  To carry that error across
-calls that clobber errno (evsel__open_strerror() reads sysfs, and a
--EINVAL from evsel__tool_pmu_open() does not set errno at all), record
-it in evsel->open_err from the error evsel__open_cpu() returned and
-hand it back on the -2 paths.  tpebs_send_record_cmd() now reports an
-unexpected ack as -EIO instead of the strcmp() value, and the
-retire-latency call site normalises the remaining non-errno returns of
-evsel__tpebs_open() (the -1 of a failed pipe() or pthread_create(), and
--ERR_RUN_COMMAND_* from start_command()) to -EIO.  Return the same error
-from the group_fd == -2 path of evsel__open_cpu() as -errno instead of a
-hardcoded -EINVAL, and do not mark the thread as bad in out_close when the
-failure is the group leader's, clearing threads->err_thread instead, as an
-earlier event may have left it set: __run_perf_stat() would otherwise
-remove a healthy thread for --per-thread and retry until no thread is
-left.  Preserve errno across the debug message that reports -2, as
-pr_debug() may clobber it.
-Set errno to -err on the out path of evsel__open_cpu() too: callers such
-as __run_perf_stat() and record__open() inspect errno for weak-group
-splitting, evsel__fallback() and evsel__open_strerror(), and a negative
-error returned from evsel__tool_pmu_open() or __evsel__prepare_open()
-used to leave errno unset.  Clear threads->err_thread on entry to
-evsel__open_cpu() when threads is not NULL: an early goto out path, such
-as a retire-latency open failure, would otherwise let stat_handle_error()
-see a stale err_thread left by an EINVAL skip and remove a healthy thread.
+- A member that cannot be taken out of the group, because
+  arch_evsel__must_be_in_group() holds it, fails again and is reset
+  again without end.  Require !pos->reset_group; the reset sets it on
+  every member of the group it walks, including one that
+  evsel__remove_from_group() leaves in the group.
 
-evsel__enable*() and evsel__disable*() walk the members of a mixed PMU
-group in userspace.  A member that was never opened, or whose open
-failed and freed its descriptor array, has nothing to enable or disable.
-Treat an event without a descriptor array as a successful no-op in
-these four functions, checked before the tool PMU branch so a tool
-event without a descriptor has nothing to enable either; the check
-covers a leader and its members alike instead of repeating it in each
-member loop.  For the
-member walk to run at all when the leader has no descriptor, drop the
-core.fd check from __evlist__enable() and __evlist__disable(): they
-skipped such entries before calling evsel__enable_cpu() or
-evsel__disable_cpu().
+- evlist__reset_weak_group() returned the group leader.  The CPU map
+  propagation can unlink a leader whose CPU map is empty, as on a
+  hybrid machine under -C, leaving its node self-linked; putting that
+  leader back into evlist__for_each_entry() walks its node forever.
+  Return the first former member of the group instead when the
+  leader's node is empty, so the members before the one that failed
+  are reopened as well.
 
-evlist__is_enabled() skipped every entry without a descriptor array too;
-consider a supported evsel with a descriptor array, or a supported retire-
-latency event, open there and a failed evsel closed, so disabling one
-event through --control does not mark an evlist that still has an enabled
-retire-latency event as disabled.  It also looks at the members of a
-leader that failed to open: a retire-latency member does not go through
-get_group_fd() and can be open and enabled under it.
+Stopping the retry also sends a skipped member of such a group down the
+skippable path, where evlist__remove() unlinked it without taking it out
+of the group: leader->core.nr_members stayed high and write_group_desc()
+recorded the count in HEADER_GROUP_DESC.  Take the event out of its group
+when it leaves the evlist, as evsel__remove_from_group() does, even when
+arch_evsel__must_be_in_group() holds it, so the leader is left with the
+count of the members it still has.
 
-Fixes: 0b18bced5444 ("perf tool_pmu: Make tool PMU events respect enable/disable")
+Fixes: ee27476fa300 ("perf record: Skip don't fail for events that don't open")
+Fixes: d98079c05b5a ("perf evlist: Keep topdown counters in weak group")
+Fixes: f7e36d02d771 ("libperf: evlist: Fix --cpu argument on hybrid platform")
 Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
 v32: Address the Sashiko review of v31 and a four-way review of the first v32.
@@ -175,348 +147,87 @@ v32: Address the Sashiko review of v31 and a four-way review of the first v32.
      Check open group members under a failed leader in evlist__is_enabled(),
      and clear threads->err_thread on entry to evsel__open_cpu().
 
- tools/perf/util/evlist.c      |  49 ++++++++++-----
- tools/perf/util/evsel.c       | 110 ++++++++++++++++++++++++++++++----
- tools/perf/util/evsel.h       |   1 +
- tools/perf/util/intel-tpebs.c |  13 +++-
- 4 files changed, 144 insertions(+), 29 deletions(-)
+ tools/perf/builtin-record.c | 18 +++++++++++++++++-
+ tools/perf/util/evlist.c    | 16 +++++++++++++++-
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index 085d3648a30a..d13c2de951ae 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -1384,7 +1384,7 @@ static int record__open(struct record *rec)
+ 			}
+ 			if ((errno == EINVAL || errno == EBADF) &&
+ 			    pos->core.leader != &pos->core &&
+-			    pos->weak_group) {
++			    pos->weak_group && !pos->reset_group) {
+ 			        pos = evlist__reset_weak_group(evlist, pos, true);
+ 				goto try_again;
+ 			}
+@@ -1429,6 +1429,22 @@ static int record__open(struct record *rec)
+ 		/* Remove evsels that failed to open and update indices. */
+ 		evlist__for_each_entry_safe(evlist, tmp, pos) {
+ 			if (pos->skippable) {
++				struct evsel *leader = evsel__leader(pos);
++
++				/*
++				 * The event is leaving the evlist, so it
++				 * leaves its group too.  Do not let
++				 * arch_evsel__must_be_in_group() keep it in
++				 * the group, or the leader would carry a
++				 * count of a member that is not there any
++				 * more and write_group_desc() would record
++				 * it in HEADER_GROUP_DESC.
++				 */
++				if (leader != pos) {
++					evsel__set_leader(pos, pos);
++					pos->core.nr_members = 0;
++					leader->core.nr_members--;
++				}
+ 				evlist__remove(evlist, pos);
+ 				continue;
+ 			}
 diff --git a/tools/perf/util/evlist.c b/tools/perf/util/evlist.c
-index c2402e4791b6..cf243e15e76e 100644
+index cf243e15e76e..b5319b641293 100644
 --- a/tools/perf/util/evlist.c
 +++ b/tools/perf/util/evlist.c
-@@ -748,18 +748,39 @@ static int evsel__strcmp(struct evsel *pos, char *evsel_name)
- 	return !evsel__name_is(pos, evsel_name);
- }
+@@ -2238,7 +2238,7 @@ void evlist__force_leader(struct evlist *evlist)
  
-+/*
-+ * An evsel is open when it is supported and has a descriptor array, or
-+ * when it is a supported retire-latency event: perf reads that one itself
-+ * and it has no descriptor array.
-+ */
-+static bool evsel__has_open_state(struct evsel *evsel)
-+{
-+	if (!evsel->supported)
-+		return false;
-+	if (evsel->core.fd)
-+		return true;
-+	return evsel__is_retire_lat(evsel);
-+}
+ struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *evsel, bool close)
+ {
+-	struct evsel *c2, *leader;
++	struct evsel *c2, *leader, *first = NULL;
+ 	bool is_open = true;
+ 
+ 	leader = evsel__leader(evsel);
+@@ -2254,6 +2254,8 @@ struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *
+ 		if (c2 == evsel)
+ 			is_open = false;
+ 		if (evsel__has_leader(c2, leader)) {
++			if (!first)
++				first = c2;
+ 			if (is_open && close)
+ 				perf_evsel__close(&c2->core);
+ 			/*
+@@ -2273,6 +2275,18 @@ struct evsel *evlist__reset_weak_group(struct evlist *evsel_list, struct evsel *
+ 	/* Reset the leader count if all entries were removed. */
+ 	if (leader->core.nr_members == 1)
+ 		leader->core.nr_members = 0;
 +
- static bool evlist__is_enabled(struct evlist *evlist)
- {
--	struct evsel *pos;
-+	struct evsel *pos, *member;
- 
- 	evlist__for_each_entry(evlist, pos) {
--		if (!pos->core.fd)
--			continue;
- 		if (!evsel__is_group_leader(pos) && !pos->merged_hybrid_group)
- 			continue;
- 		/* If at least one event is enabled, evlist is enabled. */
--		if (!pos->disabled)
-+		if (evsel__has_open_state(pos) && !pos->disabled)
- 			return true;
-+		/*
-+		 * A member can be open and enabled when its leader failed
-+		 * to open, as a retire-latency event does not go through
-+		 * get_group_fd().
-+		 */
-+		for_each_group_member(member, pos) {
-+			if (evsel__has_open_state(member) && !member->disabled)
-+				return true;
-+		}
- 	}
- 	return false;
- }
-@@ -781,7 +802,7 @@ static void __evlist__disable(struct evlist *evlist, char *evsel_name, bool excl
- 			if (!match)
- 				continue;
- 			if (pos->disabled || (!evsel__is_group_leader(pos) &&
--					      !pos->merged_hybrid_group) || !pos->core.fd)
-+					      !pos->merged_hybrid_group))
- 				continue;
- 			if (excl_dummy && evsel__is_dummy_event(pos))
- 				continue;
-@@ -801,14 +822,14 @@ static void __evlist__disable(struct evlist *evlist, char *evsel_name, bool excl
- 			match = !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos->core.fd)
--			continue;
--		if (excl_dummy && evsel__is_dummy_event(pos))
--			continue;
--		pos->disabled = true;
-+		if (evsel__is_group_leader(pos) || pos->merged_hybrid_group) {
-+			if (excl_dummy && evsel__is_dummy_event(pos))
-+				continue;
-+			pos->disabled = true;
- 
--		for_each_group_member(member, pos)
--			member->disabled = true;
-+			for_each_group_member(member, pos)
-+				member->disabled = true;
-+		}
- 	}
- 
- 	/*
-@@ -846,7 +867,7 @@ static void __evlist__enable(struct evlist *evlist, char *evsel_name, bool excl_
- 			match = !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos->core.fd)
-+		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group))
- 			continue;
- 		if (excl_dummy && evsel__is_dummy_event(pos))
- 			continue;
-@@ -858,7 +879,7 @@ static void __evlist__enable(struct evlist *evlist, char *evsel_name, bool excl_
- 			match = !evsel__strcmp(evsel__leader(pos), evsel_name);
- 		if (!match)
- 			continue;
--		if ((!evsel__is_group_leader(pos) && !pos->merged_hybrid_group) || !pos->core.fd)
-+		if (!evsel__is_group_leader(pos) && !pos->merged_hybrid_group)
- 			continue;
- 		if (excl_dummy && evsel__is_dummy_event(pos))
- 			continue;
-diff --git a/tools/perf/util/evsel.c b/tools/perf/util/evsel.c
-index d060fca8090f..f380db6a2cfd 100644
---- a/tools/perf/util/evsel.c
-+++ b/tools/perf/util/evsel.c
-@@ -1904,7 +1904,9 @@ int evsel__enable_cpu(struct evsel *evsel, int cpu_map_idx)
- {
- 	int err;
- 
--	if (evsel__is_tool(evsel))
-+	if (!evsel->core.fd)
-+		err = 0;
-+	else if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_enable_cpu(evsel, cpu_map_idx);
- 	else
- 		err = perf_evsel__enable_cpu(&evsel->core, cpu_map_idx);
-@@ -1936,7 +1938,9 @@ int evsel__enable(struct evsel *evsel)
- {
- 	int err;
- 
--	if (evsel__is_tool(evsel))
-+	if (!evsel->core.fd)
-+		err = 0;
-+	else if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_enable(evsel);
- 	else
- 		err = perf_evsel__enable(&evsel->core);
-@@ -1974,7 +1978,9 @@ int evsel__disable_cpu(struct evsel *evsel, int cpu_map_idx)
- {
- 	int err;
- 
--	if (evsel__is_tool(evsel))
-+	if (!evsel->core.fd)
-+		err = 0;
-+	else if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_disable_cpu(evsel, cpu_map_idx);
- 	else
- 		err = perf_evsel__disable_cpu(&evsel->core, cpu_map_idx);
-@@ -2005,7 +2011,9 @@ int evsel__disable(struct evsel *evsel)
- {
- 	int err;
- 
--	if (evsel__is_tool(evsel))
-+	if (!evsel->core.fd)
-+		err = 0;
-+	else if (evsel__is_tool(evsel))
- 		err = evsel__tool_pmu_disable(evsel);
- 	else
- 		err = perf_evsel__disable(&evsel->core);
-@@ -2365,16 +2373,47 @@ static int evsel__hybrid_group_cpu_map_idx(struct evsel *evsel, int cpu_map_idx)
- static int get_group_fd(struct evsel *evsel, int cpu_map_idx, int thread)
- {
- 	struct evsel *leader = evsel__leader(evsel);
-+	int leader_err = leader->open_err ? leader->open_err : EINVAL;
- 	int fd;
- 
- 	if (!evsel->supported || evsel__is_group_leader(evsel))
- 		return -1;
- 
- 	/*
--	 * Leader must be already processed/open,
--	 * if not it's a bug.
-+	 * Leader must already be processed/open, unless it is one of the
-+	 * events perf reads itself: a tool event keeps a procfs descriptor
-+	 * or none, and a retire-latency event keeps none.  Both are refused
-+	 * below rather than treated as a bug.
-+	 *
-+	 * errno is not a reliable carrier here: evsel__open_strerror() can
-+	 * read sysfs files before a member is opened, and a failure like
-+	 * evsel__tool_pmu_open() returning -EINVAL does not set it.  Use
-+	 * the error the leader's open recorded instead, and EINVAL for a
-+	 * leader that was supported and so has no group fd to give.
- 	 */
--	BUG_ON(!leader->core.fd);
-+	if (evsel__is_non_perf_event_open_pmu(leader)) {
-+		/*
-+		 * A tool event has no perf_event_open() descriptor, or has
-+		 * only a procfs one (user_time, system_time); hwmon keeps a
-+		 * sysfs one and drm keeps none.  None of them can be a group
-+		 * fd for the members.  builtin-stat.c decides on the weak
-+		 * group split from errno.
-+		 */
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
 +	/*
-+	 * A leader that was never opened, or whose open freed its
-+	 * descriptor, has no group fd to hand out.  A retire-latency
-+	 * leader is read by the TPEBS reader rather than opened, and a
-+	 * weak group keeps it, so report it the way the open loop
-+	 * expects instead of reading the NULL array.  A leader that
-+	 * failed to open reports the error it failed with.
++	 * A leader whose CPU map ends up empty is unlinked from the evlist
++	 * by the CPU map propagation, as on a hybrid machine under -C, so
++	 * its node is self-linked.  record__open() feeds the return value
++	 * back into evlist__for_each_entry(), which would walk that node
++	 * forever.  Start again from the first member the group had, so the
++	 * members that come before the event passed in are reopened too.
 +	 */
-+	if (!leader->core.fd) {
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
- 
- 	cpu_map_idx = evsel__hybrid_group_cpu_map_idx(evsel, cpu_map_idx);
- 	if (cpu_map_idx == -1)
-@@ -2385,9 +2424,17 @@ static int get_group_fd(struct evsel *evsel, int cpu_map_idx, int thread)
- 
- 	/*
- 	 * When the leader has been skipped, return -2 to distinguish from no
--	 * group leader case.
-+	 * group leader case.  Report the error the leader failed with: a
-+	 * strong group that failed with EACCES has to keep reporting the
-+	 * perf_event_paranoid diagnostic, and a weak group whose leader was
-+	 * skipped is not split by an open that never ran.
- 	 */
--	return fd == -1 ? -2 : fd;
-+	if (fd == -1) {
-+		errno = leader->supported ? EINVAL : leader_err;
-+		return -2;
-+	}
++	if (list_empty(&leader->core.node))
++		return first ? first : evsel;
 +
-+	return fd;
+ 	return leader;
  }
  
- static void evsel__remove_fd(struct evsel *pos, int nr_cpus, int nr_threads, int thread_idx)
-@@ -3024,6 +3071,7 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- {
- 	int idx, thread, nthreads;
- 	int pid = -1, err, old_errno;
-+	bool group_err = false;
- 	enum rlimit_action set_rlimit = NO_CHANGE;
- 	struct perf_cpu cpu;
- 
-@@ -3033,8 +3081,24 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 	 */
- 	evsel->supported = true;
- 
-+	/*
-+	 * An earlier event that skipped with EINVAL can leave err_thread
-+	 * set through an early goto out; do not let a failure here make
-+	 * stat_handle_error() drop a healthy thread.
-+	 */
-+	if (threads)
-+		threads->err_thread = -1;
-+
- 	if (evsel__is_retire_lat(evsel)) {
- 		err = evsel__tpebs_open(evsel);
-+		/*
-+		 * evsel__tpebs_open() returns -1 on a failed pipe() or
-+		 * pthread_create(), and -ERR_RUN_COMMAND_* from
-+		 * start_command(); neither is an errno.  Report such a
-+		 * failure as -EIO.
-+		 */
-+		if (err == -1 || err < -4095)
-+			err = -EIO;
- 		goto out;
- 	}
- 
-@@ -3093,8 +3157,17 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 			group_fd = get_group_fd(evsel, idx, thread);
- 
- 			if (group_fd == -2) {
-+				int saved_errno = errno;
-+
- 				pr_debug("broken group leader for %s\n", evsel->name);
--				err = -EINVAL;
-+				/* pr_debug() may clobber errno the caller needs */
-+				errno = saved_errno;
-+				err = -errno;
-+				/*
-+				 * The leader failed, not this thread, so do
-+				 * not let out_close mark the thread as bad.
-+				 */
-+				group_err = true;
- 				goto out_close;
- 			}
- 
-@@ -3176,15 +3249,28 @@ static int evsel__open_cpu(struct evsel *evsel, struct perf_cpu_map *cpus,
- 		goto retry_open;
- 
- out_close:
--	if (err)
-+	/*
-+	 * A failed group leader is not this thread's fault, so do not
-+	 * mark it bad; also clear a stale err_thread left by an earlier
-+	 * event, or stat_handle_error() would drop a healthy thread.
-+	 */
-+	if (group_err)
-+		threads->err_thread = -1;
-+	else if (err)
- 		threads->err_thread = thread;
- 
- 	old_errno = errno;
- 	evsel__close_fds(evsel, start_cpu_map_idx, idx, thread, nthreads);
- 	errno = old_errno;
- out:
--	if (err)
-+	if (err) {
- 		evsel->supported = false;
-+		evsel->open_err = -err;
-+		if (err < 0)
-+			errno = -err;
-+	} else {
-+		evsel->open_err = 0;
-+	}
- 	return err;
- }
- 
-diff --git a/tools/perf/util/evsel.h b/tools/perf/util/evsel.h
-index 53f3641b66e1..92ef674d861f 100644
---- a/tools/perf/util/evsel.h
-+++ b/tools/perf/util/evsel.h
-@@ -137,6 +137,7 @@ struct evsel {
- 	u8			probe_type:3;
- 	struct hashmap		*per_pkg_mask;
- 	int			err;
-+	int			open_err;
- 	int			script_output_type;
- 	struct {
- 		evsel__sb_cb_t	*cb;
-diff --git a/tools/perf/util/intel-tpebs.c b/tools/perf/util/intel-tpebs.c
-index b41171b5df77..12ffd060af76 100644
---- a/tools/perf/util/intel-tpebs.c
-+++ b/tools/perf/util/intel-tpebs.c
-@@ -308,10 +308,17 @@ static int tpebs_send_record_cmd(const char *msg) EXCLUSIVE_LOCKS_REQUIRED(tpebs
- 	}
- 
- 	ret = read(ack_fd[0], ack_buf, sizeof(ack_buf));
--	if (ret > 0)
--		ret = strcmp(ack_buf, EVLIST_CTL_CMD_ACK_TAG);
--	else
-+	if (ret > 0) {
-+		if (strcmp(ack_buf, EVLIST_CTL_CMD_ACK_TAG)) {
-+			pr_err("tpebs: unexpected perf record control ack\n");
-+			ret = -EIO;
-+		} else {
-+			ret = 0;
-+		}
-+	} else {
- 		pr_err("tpebs: perf record control ack failed\n");
-+		ret = -EIO;
-+	}
- out:
- 	/* Re-take lock as expected by caller. */
- 	mutex_lock(tpebs_mtx_get());
 -- 
 2.53.0
 
