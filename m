@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695167;
-	b=Aoc1m48RoZstQ5KQSaTPhyjbQeOYsRgrLCC4qhPkeZFItiStGITu7jq8gDArlL9sB6wK
-	 oLCrXJ07ClEAmHOkDql1qB/EujxS4R8nkjAcc8HA3PAgZugzaCzVjs70hssINqCvsRdp/
-	 wsiJFOgiXTr3CvjKmkIs5dRcptYaqwVCejShyinJ9Bvn67nC+Y/bev/euNI5YrKIstsdA
-	 Tb8I2DpIZQR+PuJJHiPAMoBD++Z5OLjMRcnKNCR9J3Wvc8UFB3evu9PYnyhkjVlNr4QjU
-	 BNZZ9PftQzTpFZWSgwZ9S4UYGGr/vXphzYu62X1oELOIBkwsCIjMMTm4zXnOPTOQ/oA==
+	t=1797695169;
+	b=xwNAMMp3lvHnQaJEppFMjmsVqyDfZTgvAc0S9NVfwpRyCN0/m6NCkZoJvhzA6ZIw1pvL
+	 nFoPmw0TLBlGYxhEkc1r43p1o9VE8a2PQk8xYo5bDMr4R5CPf0Vo0NPR5UtmZusYRBX4s
+	 GsAT3Ua0AaE2qhzwdB1EZ/jsg3EqHvl4puvys/Q3jZCIzo0GerdmHB8jNCHj8GNSmtJUI
+	 rSCmvmou0c3W0ijDbykhN/IqakzQ/6nEm1RsuUXdLL37PIRe33BEJKO6+Cg1p/cDVGFlu
+	 2/Dr40QWM+HE8hCJ8huwGGjI02Th0yQLpghUqPdtTgbKXgM2rZhoy8TH7+esq6Rgrig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695167;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=hu9Ha9FPcY1opdi1LrlH/nkfWIaNG6T5vQu2QQG0IAs=;
-	b=Z0mtMfq7tRvbHQot9awMclf/3xNKtC+rFGqxioSpbDpgo4nawQKsHhd1jrux/0aqrerC
-	 zAzTidaPE82p6GauPmv854TWYhCGDT6bIZX25V5EMK9ZukAYlrOZIFK/tMTdjjJR2Uaad
-	 xcjQrMQ2zXq5MAj0gNYwuNwCwTti3dh1yELL6+yt53HoJIBI+jg9VHPYDHalbPghIPVDX
-	 wy6o4yzU0LNC6yNzGC5OeQv1YUSyoVWcX4V9uB52XwS0EQUljjKzp81rpz8Rx6pMAeKPc
-	 6SToatEvzGffW7gncZrr1T0ViQesAEeTQFI5n6vCdpu+5okvC4htJ/Y4hV7xDSdLqow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695169;
+	h=DMARC-Filter:DKIM-Signature:In-Reply-To:Mime-Version:References:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-Original-From:From:
+	 Date:Message-Id:X-Lms-Return-Path:To:Cc:Subject;
+	bh=pPU/Mwapr2l6bJDI5O21c04YwswjwzbQc5CjrctOuNo=;
+	b=EtreeOyMW1g1afzJs4i6d6iavwarwqf+qzlRIJJDO4ceV29p/0WDtuxAI4WbCPmn7Jez
+	 Cor5AEXS2v87hHRFAHDETamTG02tuehPQEsOvBuPgF8jSwiiic4P+zNgUyE+mO8KsHXHm
+	 1va+hKAvAr8L37o28dHH7T0mE6w7KYjMnkHnHNKdAThGP/FCiTiJciRQonE4aulFKCVSr
+	 DdybQdz+5AOzKRvijnOFSxDB2ITkWTpFb+PZ7fQ7MaLYCRBbfmxXnH5ASbXuUdWMxZKkX
+	 Cl9R/l7jaEzm+5IAdspwV3IFRpXQN7zZdsXObXqLtgFWdwQVtvwtH+5WBffVsDnlM8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b="EG1Z2I/I";
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="ee/VCINd";
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90CF606A338;
-	Sat, 19 Dec 2026 15:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B90CF606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51023606A6AB
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51023606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=EG1Z2I/I
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=hu9Ha9FPcY1opdi1LrlH/nkfWIaNG6T5vQu2QQG0IAs=; b=EG1Z2I/IjGb2DQAQxlDPQSICZU
-	jg3mSMXS+LFyk4QFUjzPi88w2ovmrKo6kAs9yoNcTMlzSlPC2Es7+BLpxpW6aq61lw1T2YwAgVAdr
-	KM9dJaVOFBgXl7D+ycJO1qc3WyIWAGRjbz1eRkIQsvUrz3DXZYDQRDDSPWeBHUIxFj8I/7sTLp9Hq
-	aLqq8M7/qKBFbPkuuZX3l3iwanBXMJblCEeNvc19Ky4Qjmf7x/KQEc5NeMVwBYvaJYLKjXU5CWeBK
-	q9hRQxgbqCCkkSIS/iKr8deyWlgR/M31RTBmrDTDN9O9xJrs5dxMLeqmzKhDaFlswI4saVvwD0xaI
-	BZ4a0Law==;
-Received: from mailer.gwdg.de ([134.76.10.26]:53080)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xewdJ-007ZDj-0V;
-	Sat, 19 Dec 2026 16:46:05 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xewdJ-000000002Bu-0QFp;
-	Sat, 19 Dec 2026 16:46:05 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sat, 19 Dec
- 2026 16:46:04 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
-	<amirmohammadeftekhar@gmail.com>
-Subject: [PATCH 1/2] KVM: x86: Don't process INIT/SIPI in KVM_GET_MP_STATE while userspace I/O is pending
-Date: Sat, 19 Dec 2026 16:45:53 +0100
-Message-ID: <20261219154554.4082373-2-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219154554.4082373-1-amirmohammad.eftekhar@cispa.de>
-References: <20261219154554.4082373-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ee/VCINd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797695163; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=pPU/Mwapr2l6bJDI5O21c04YwswjwzbQc5CjrctOuNo=;
+ b=ee/VCINdmJ0Z+Iwu3mQbmPY3hoNibclMBV1WgHqd2rRndLtfd8XUslmwctgxgkezz3NXfg
+ 4NaOPcfYBhp8x/VsKWUjEN/k/Bys0Us7rV/loR+hQF/aT7rAxzNIS1EpOOTahDl1iJ97it
+ tMUyj3xpw/xkjBtYiSEhK10QWpMQXgTh2augKRzHzOPuNMRk7ISrgPYTxA2qQhFfOnrJnt
+ gFAOjrVrwa3RZVvUTuBOo8WHrfvAiugQdZ4g9RWO/78EIkV/7w1S+yEpmzxAmjDzrXtLzx
+ v3BhE6q5cqqVrw9nAIMC3LwzifqTrFK8JBEHUacIPM2Xv6lTZQuw7gAIXf5OXQ==
+In-Reply-To: <179759216201.453210.8816161408135261612.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,60 +52,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mbx19-fmz-01.um.gwdg.de (10.108.142.52) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
+Mime-Version: 1.0
+References: <20261216084713.3037720-1-liuxiang.277@bytedance.com> <20261216084713.3037720-3-liuxiang.277@bytedance.com> <179759216201.453210.8816161408135261612.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Date: Sat, 19 Dec 2026 23:45:43 +0800
+Message-Id: <20261219154543.3493735-1-liuxiang.277@bytedance.com>
+X-Lms-Return-Path: <lba+26b26a6b9+a76045+vger.kernel.org+liuxiang.277@bytedance.com>
+To: "Aveline Noir" <jm5905938@gmail.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Barry Song" <baohua@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	"Sashiko" <sashiko-bot@kernel.org>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 2/2] mm/mglru: cap priority in lruvec_is_reclaimable()
 
-KVM_GET_MP_STATE calls kvm_apic_accept_events(), which calls
-kvm_check_nested_events() if INIT or SIPI is pending while the vCPU is
-in guest mode, and so can synthesize a nested VM-Exit.  If the vCPU
-exited to userspace in the middle of an L2 instruction, e.g. for PIO,
-the instruction is completed by vcpu->arch.complete_userspace_io at the
-start of the next KVM_RUN, which is then after the nested VM-Exit, i.e.
-against L1.  complete_emulated_pio() replays L2's emulation context,
-writing the data through L1's MMU and setting L1's RIP and RFLAGS to
-L2's, and complete_fast_pio_in() writes L1's RAX.
+Hi Aveline,
 
-Don't process INIT/SIPI in KVM_GET_MP_STATE while a userspace completion
-is pending.  KVM_RUN processes them after the completion, and a latched
-INIT is reported by KVM_GET_VCPU_EVENTS in the meantime.
+On Fri, 18 Dec 2026 22:09:22 +1100 Aveline Noir wrote:
+> v2 2/3 had Fixes: 30d77b7eef01 before it was squashed into this
+> patch. Should it be kept here too?
 
-Fixes: 1c96dcceaeb3 ("KVM: x86: fix apic_accept_events vs check_nested_events")
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
----
- arch/x86/kvm/x86.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+Thanks for the review and the Reviewed-by tags on both patches!
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 8633f92d4d64..75c71c28c5d6 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -9070,9 +9070,18 @@ int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu,
- 	vcpu_load(vcpu);
- 	kvm_vcpu_srcu_read_lock(vcpu);
- 
--	r = kvm_apic_accept_events(vcpu);
--	if (r < 0)
--		goto out;
-+	/*
-+	 * Don't process INIT/SIPI while an instruction is waiting for userspace
-+	 * to complete it: doing so can synthesize a nested VM-Exit, and the
-+	 * completion, which runs first thing on the next KVM_RUN, would then run
-+	 * in L1's context instead of L2's.  KVM_RUN processes the events after
-+	 * the completion, and a latched INIT is reported by KVM_GET_VCPU_EVENTS.
-+	 */
-+	if (!vcpu->arch.complete_userspace_io) {
-+		r = kvm_apic_accept_events(vcpu);
-+		if (r < 0)
-+			goto out;
-+	}
- 	r = 0;
- 
- 	if ((vcpu->arch.mp_state == KVM_MP_STATE_HALTED ||
--- 
-2.34.1
+7348cc91821b is the earliest root-cause commit (and an ancestor of
+30d77b7eef01), so keeping Fixes: 7348cc91821b alone should already cover
+it.  That said, since this patch also removes the ineffective
+set_initial_priority() call added by 30d77b7eef01, I'm also fine with
+including Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection
+calculation") if Andrew prefers when applying.
 
+Thanks,
+Xiang
