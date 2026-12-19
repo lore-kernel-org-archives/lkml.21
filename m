@@ -1,89 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797658374;
-	b=Dp+u0VRCE0sukcfevxm/bxxNBBsLUaKkLU3t4lzmoW4/akzDqYo9z8LSmKqIhCHcpeeS
-	 KiFGPFkWmllAm2sUzrEHNG723zjgnoHqaRoz86SAoTXyefUApmNQlSJumSvZfenS30xi6
-	 6MAhu4EEPL9PVzO1U33W1yzzjpLJaAMQqcPEQIlSDgRTXOb5zoOjZ/CyaU1pNjOkmawdK
-	 cCa+1GEvvuxyW9rlBt5mTWhsrELL3aWfgztSadbqAJ0jzM7XtxaeUTxz8PJ0GgvzvJI/Y
-	 I80YolVcW7zMnRbVIBNN+uQx3YC5Vga7D+3AAD/Ts6lbjr1qnbsfViO9kIq2lcuvs0A==
+	t=1797658504;
+	b=sDjUpOmdVumPsajzCxWaSctS6d/X6EV8jiCAeivew9c3EfmzbWjWSfNlZw/jDkQRLik3
+	 5O4YSdOVvleUnQOFk0KaxblNt5UtfDS/D7SxSHH1mzhPXyZUJFC71K7CQAL80FB48SFnu
+	 u+cRNgnxM9y6xuxmGXoZ1UbmiJFCc6r9nODrVsGwMwglv1cvqxLoXhpBnmTwoEIalsdU5
+	 re9AqlM7H20kkFHW9HUOqpRdWXzOO6yCIYT6N0LoidSSSWrJmVAD4S4OMIK+wVxv342cI
+	 X6R0r3CphwnjguO28xcaa8Z5UILRgl3GrUcefliwTmwOMqQaqYoZ7Vcu69YAP4iHFZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797658374;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=vg/iPz02gVgYQUFvMW8nRXjUWE6uEaSLMOHH0OCbmk8=;
-	b=i1EIAXUdUgB5BrKKMhQw4BqFcjuVpsJAxAZ5caVpv/aLDSNEcZWuXyrL2muL7dFt++wp
-	 mviF826CpH76hGRcvflXT37vwO4qthmbBslGFmNA+r18saeoWJ3P0PTY5BIgVUDPTipTI
-	 o9WCt3NzR4r37wom/KvIsDgiXd8+VTgWB6d7Ru2NUmcv8LfYZoCXltVZdoK3E59ZVYPir
-	 JWjpZVYbjIiZU2lxTF70TCsYKEXIi6Hla4DtQ+mUd13vaeDheLSouw7WQZXiModsEgHZu
-	 EWmv8aS4CFpfSFuuWzlUeTMVMiBjKspKUVB4DwJvgYWiwSxsAqpOabOhsdKt7NW8TLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658504;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Dc9cSDvzP6q9/lZ8AaRJ8DDmnh6RuYuRFY+bFtkyYrw=;
+	b=2gMhtxWnNifDH7FTcZrec6RvLWMYFe0Kxc6QWSX3UeffD+lyXwVNS6F1Wl933ByIyjwp
+	 BfVhrEpiW/sc41Rzgr8rzgj4EBaM4kznFjNpZLhrSjheEHKNx+u4sS914ZGVBp5nJKp0g
+	 p/aPMPKcKIUvYuO0B7cOPSlfYRrLomBGMdrUKQDNC8ds3mXztHiItPTl8hNqpadmF2PE4
+	 VxKJZZqPasVjMbh11HW7zlfo3cKX+0IpxcNWpqwL3HHw1ugyx1NanAunkjUApanT5JwZD
+	 oofktkPKCgUH7B9tq4ldoGl8F6DWB9NH5hllRn9gsq+U8UfktZCPfx2ZWu9gVZ/ak8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3Fpak9d;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="FZOe6/eA";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H0GMYthR;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC1E606A338
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC1E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA626606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA626606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u3Fpak9d
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-539edfadfa9so572641b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:32:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FZOe6/eA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H0GMYthR
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2l7ke263213
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:35:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Dc9cSDvzP6q9/lZ8AaRJ8DDmnh6RuYuRFY+bFtkyYrw=; b=FZOe6/eAfvRRgY0/
+	yaRiSIxwPQp5RXI8SSOOSxZsAV5iHGKz/1kPeKO64BTm3y/u43x29nvkYqIn1Ch/
+	rhPkN9CEBfKRMdG4BAOIDXNmnGjkQkt7XpCN6cSymwpiXpexJBHgaP/06L/eK/3b
+	U/YEFP6EKzRkYV/ENO14giQLmg+eIz4ca/gbnc1F7qu7woFX0hF3Ip8uNoLI8/hL
+	g+K0+/gjnajbxal2oiRLUhC7j1o0cQ82Of9Ba87UnEajVsy2kvB1F+FH84lTMAad
+	Z04wxkOPLtXSUNEtqsrXdcbhxKYtHbyZ8iLyn+Zc66eLJa+k6V8hBzu5soaxFZbK
+	NGt5NQ==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnfmerksv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:35:02 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b3b7d66416so41384287b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:35:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797658372; x=1798263172; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vg/iPz02gVgYQUFvMW8nRXjUWE6uEaSLMOHH0OCbmk8=;
-        b=u3Fpak9dNyV8FOYbrivyTo9hFUEIq6EWjOdwXj7+BaDzh2MtcaeBCVNKqUWD6aKQmJ
-         DZz2okGk9lkwHpjPjw+jn/S4hb51CeGT2L9x2l8J2LfVnoExT8t6AWC8QeFZz22bVGVo
-         S+Ry1DhIJaf68fKdkee9tBodrFno/FjcyPI4e8FvvAhH6+LDtalvHlHP4Zviqb2mUntI
-         5kTjLwcDciWsZ0Dg2d36EoZ8WZ4DiewMNzIGXhLhDghkkI7pQzAIEzOEZg4+mhWGvR0o
-         WMybMjfgjPQyC818kohYk8VAx0JJqn0wCuj7j7NaRcVeRMaNP6aVtQzFjEzXT+DqZgRV
-         52xA==
+        d=oss.qualcomm.com; s=google; t=1797658502; x=1798263302; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dc9cSDvzP6q9/lZ8AaRJ8DDmnh6RuYuRFY+bFtkyYrw=;
+        b=H0GMYthR/uMZJwhLnwtD/WZl1WBkpYxO9w5vdSiz+c27CV6AjpxCQ3dSALLDpTBeIV
+         shKt4ZEy7Ky7Xcwvul6gXM+5oX+bFLLmPh5FfQTQrcDQv3MHf0LW4sRsaKl33zg4VSXj
+         8l2Feoz4u74Ba+8B7FiIkeGm44y1qPJhhGIOp9QyQc1exdeFD6ZFOpcRJWO27/EdcYTx
+         MGCGfXFEMx1rCY6YA3GvWXdlESh79h1r1nLZ+cMfTCS0/4j6d+9hHkrPpdmd4P0IIXgz
+         HMGhqlkU5hGqUmn7uYFgRCybGhPvLaQvfmiYMxEuN3ec7onYguxIeAYk2j9GnlMUahyw
+         OtVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797658372; x=1798263172;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797658502; x=1798263302;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vg/iPz02gVgYQUFvMW8nRXjUWE6uEaSLMOHH0OCbmk8=;
-        b=m/PZ27ITgrSYuEqsYvhMdwdPwPnV9m6gHeiHhJnCnL+ZR4FrMWhkHcSbPAhOjQJPzB
-         xTE978piVB/NjXq0Ulg80LaJmmRS4K20ZBX4lPugFDu955Io7pQzNqyCJGLlLrZFWhZ4
-         zzrR609o0c3OQN8MEuSvl37ertMUJDjXD6O05lmn6izHQgOEpOuPeWlof5ns38lgWcy2
-         /DBb3UReVJDz82Y2fU2kn4DL9OpFjE85gkpy53sOHULHMEAk0tMaDYPEROzzeTVRB1cR
-         Cea1/ty74akRds6+M5clm72GNHcwDRoWtzeneytq6KCT+aKIcb/qEMlZiaYMEc8dvv4w
-         MbwA==
-X-Forwarded-Encrypted: i=1; AL+hErHGVJtScw4zSFO+sFEDnOU7n50kvVvMapeF7g24Vh2ost/GwzDS/IPMlL80VrXIIa0pr66kUlmsSNOI6G4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF98281bf/IXTme6buUvthu2K9Dl6U//4JkA5wCY/b4a60IGsiX
-	afNBWNRfgKoDxJveGfofD7Hu5OiMIvZ8GGXrH0/NhvmzsV1kNFtsXiI2
-X-Gm-Gg: AZFdTZencA7L80i+zOGMh+dXHFNFUoQrNGSE6j+rMeMNjplFm5GjsyBxj2zdWNxHVol
-	lO4fRr51WuglA0ulr2o+wokAAjLgqzYsZe+sVxHs1jBaT+HKAJNi8aZX+PsstkyhPn4vnYQREHT
-	MVAcQqaYnJ8usrA0dGowoYLYm1m/AUJR3CetXS1gt7BEIH8H9L9tu7sMM0xOGvqqd+oP5Dbc9tV
-	SjNe5FQ5mRJBHOMQd25SmtFqS7pMqZoZUG/T9M86JdV2kW5umzKjg5PMQfdJspQHGyCOe4iTywL
-	9WFoDzwldwRo4jKnKsa9h4Crzn/P1kP2PFzDCTpctRgIR7LMsPazYhA1XMv5MLRTb92Na+Y31yN
-	prBMHBGvEPMh0U4xn8ByXHHy86x6zbViKyt3ac6thOqcZ0+P16nHOekHAp4+rAlEgtZin+zTKhC
-	+PnkqbTrFS0wPFjhsqe8wX/O1a8HIgJJkLCWM44cnDGqd1LVwDMcPlPwV7cZvHFgMFzn+CTOPrU
-	GaDzBdl1TQqGQOrQCrIPD9TIlFYdFiUt1/duxLSIQ3ArrTSH8v+4k3KvaKMwXo14Gr4arU54BhI
-	nrYCa4F5FFplxPAKeZJjmeICJeG8VmSeaEjLoIY1yzhIC6k=
-X-Received: by 2002:a05:6808:1b90:b0:4d6:9283:1dec with SMTP id 5614622812f47-5856de4c21amr389839b6e.58.1797658371840;
-        Fri, 18 Dec 2026 21:32:51 -0800 (PST)
-Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.49
+        bh=Dc9cSDvzP6q9/lZ8AaRJ8DDmnh6RuYuRFY+bFtkyYrw=;
+        b=Tq3/chhi5AWpRoIqAnFr3DIHPf2ZlVxrJ1cc+52vuk/ssi+auoxJV2LIUvnCWRYP7y
+         HQy8QP06EWlKqKjR9YYaV36dUkf6E0uvQ5ABXWDTtJFS/HvvkNhT/nrZ+IomCB4lZC/j
+         6gF8CAoCPP57b91KkoOH1YKD4UxUOsvLctzFEunYXGQGkyaMP8sAthtJJXlErFDaH+K3
+         vqAaht21GS2ZpXjLQ9R0dBBI5S9EinEN/F/p1l2IpPF6QzVQ5CXsBYdVovpzu3pYCqIp
+         alAcG45ORPU/G9HlRlRsk0BcjUczOJvlIsCOv16uDxlMtDbCjLGUkLiRbJL9S5I5H8K4
+         X56A==
+X-Forwarded-Encrypted: i=1; AL+hErEVCvNwCm8/ZDTCQFKgJC8/dHjEJ6AL+3vzkRuC+ZeCKlazwj9D3gRvdFr4h2OzHT9PjDhmsUNzyzIod6w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSSb2iuxcDNTjXgMCIGkx+UXlfqJpdrXoutsAOocy9Hc8qjYMw
+	36FnlxKL/UW6kLAdIocJrEt5VJqptt9KAkUDad3UpVNvv7qHPPhWw/fEdNf/8PkEqMNk80kPzcO
+	Sz1BfXIC8FSqFK+ESmxbSx6Fhy3pdeYZeYJJzf9boD30MSjEX5HWprPWkG4dcIeXVU0U=
+X-Gm-Gg: AZFdTZfJWDLrnD+qtt7n2o7kF02GN/z9EM/a4YmTLgfx/rIDlBed0/WIrt6xHlm1n5B
+	91/Hml5TiKCRs+dqmwHEr521lGOprlh/k+7JKpLHkGjwACO2LX2CpWftkDhW98Es1VQBiJDoGqd
+	sBqpGRAus5/zpr+xms3YO0qojiC1ebOwpDm0Pxht/R6578XB4gcWsUuyrADxpiQrAfPLFl2zrhx
+	QTA4yLHBOHNpija4RoOojz5WPR0Co4iZZUUbkNcQultEbvUdcF+HNQaNfYmk8iydtxxIozQGq+h
+	MdfcGLkDT8pgmuFkiwrefAEnX3SdMGoG5RcfyuFfU17aF4TPUpRpvmuhE1u4rRfdStmYyR37Y25
+	4lPJDCetEa0Tz/diOJNz6hodS2yOB3KGuoVLA0w0VnQEH7m/HJzkw4ECAojPlVvIBXYhklw4mMZ
+	SlpoysNMrzKETCtKEyEGz1EMeVOMy+VxfR1/zb8aehLmaOF/UrSrJA40Q=
+X-Received: by 2002:a05:690c:dc1:b0:8b0:d646:95ae with SMTP id 00721157ae682-8b8e4d86135mr2368817b3.18.1797658501783;
+        Fri, 18 Dec 2026 21:35:01 -0800 (PST)
+X-Received: by 2002:a05:690c:dc1:b0:8b0:d646:95ae with SMTP id 00721157ae682-8b8e4d86135mr2368697b3.18.1797658501234;
+        Fri, 18 Dec 2026 21:35:01 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fdcesm4886087b3.4.2026.12.18.21.34.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:32:51 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:32:40 -0600
-Subject: [PATCH v2 4/4] drm/imagination: Do the FW-requested soft reset
- outside the IRQ thread
+        Fri, 18 Dec 2026 21:35:00 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Elson Serrao <elson.serrao@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+        linux-phy@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject:
+ Re: [PATCH] phy: qcom: qmp-combo: Fix AON toggle register presence check
+Date: Sat, 19 Dec 2026 00:34:58 -0500
+Message-ID: <179765849852.99107.5765493967594283929@oss.qualcomm.com>
+In-Reply-To: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
+References: <20261202044831.3528405-1-elson.serrao@oss.qualcomm.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,134 +127,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-4-eb74ddfaa7a7@gmail.com>
-References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sarah Walker <sarah.walker@imgtec.com>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- Donald Robson <donald.robson@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=4080;
- i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=f0s/glbJmjN+feuKhb9AY+C9jNIXEV2NQe7F3xHPH5M=;
- b=cq+2wy81MJfhEkQZnTT1H77kfAg6ztGCXX0B5bQ5niamJj+ej5CNQDbrR04mt2ssMDUtO8CSN
- 9go5fd+jFY1DqV56Nx5l36+gouaX5LnVdkFwQ/0Mn+KchBiIyA0Ligj
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
+X-Proofpoint-GUID: QdVpvyAsFbl_9EJYDsSS3sd66sg9hwjo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAxOSBTYWx0ZWRfX7/xHRBJZX3B4
+ jA0CEbhoC5/SzkTvyJ220SvtJaGP5JN0ck2q25vRri6nPsI8HrHNl04IHor9iWyPiBQsNxpxGKF
+ 1GbpIpEan2/1dVkmYpjssNLXkt031nGE6LY79jCwCzchOCTNoO+1CzFVRI95cbqjpGoQJRwtTk2
+ eVIqFUskP+mxOQo4tV9xN4fmldNaSMnXA0E30rS7a2UAMrZjZtny02cocebUv9mp+fcs9kWh7gC
+ 4iOcjE7p9B8Vacv2LfX2xUVAkWJ4cNaZRvyljNZJ/sJJl6uTWRwpYJDXPclgGE5a5Xjwi3UXfvF
+ lmjrFKF9aX+eMQ481922uIT7PThimT3MwGjmsr525rwUaOOzAToH0cIAkhbc8dPCEYi04X+Iy9F
+ 3ODL2JNbXbphhUT9UPPgE+07b+gvbnbTMRl0Ca55VZ4vZTjxEt1DgdD0MYQOFgGfP90oXz6tKDL
+ hozziBsPlMIlbFbbXHQ==
+X-Authority-Analysis: v=2.4 cv=V9noQuni c=1 sm=1 tr=0 ts=6b261786 cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=3D7MTVxNr7XaWXFEu6YA:9 a=CjuIK1q_8ugA:10
+ a=MFSWADHSvvjO3QEy5MdX:22
+X-Proofpoint-ORIG-GUID: QdVpvyAsFbl_9EJYDsSS3sd66sg9hwjo
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAxOSBTYWx0ZWRfX419N0ejdEKcd
+ kKY18+0/2vfKzWmL4DC+MEQxlMVhHyIm/Io291nRfnNPXQp6pg7ZMjpPtQsdZpoqkcxLgo+jicy
+ 8MyBDi5JJ1psea1tidW9COEC1CQmGsI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190019
 
-The threaded IRQ handler runs the soft reset the firmware asks for, which
-takes reset_sem. A hard reset holds reset_sem while disable_irq() waits
-for that handler, so the two can deadlock. Run the soft reset from a work
-item, where it can wait for the handler.
+On Tue, Dec 01, 2026 at 08:48:31PM -0800, Elson Serrao wrote:
+> The driver decides whether to clear the AON toggle enable bits by using
+> the USB AON toggle enable register offset as a presence indicator. On V10
+> PHYs, that register resides at offset 0x00 in the COM AON register space,
+> causing the check to evaluate false. As a result, the AON toggle bits are
+> never cleared.
 
-Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
- drivers/gpu/drm/imagination/pvr_ccb.c    |  3 ++-
- drivers/gpu/drm/imagination/pvr_device.c | 12 ++++++++++++
- drivers/gpu/drm/imagination/pvr_device.h |  3 +++
- drivers/gpu/drm/imagination/pvr_power.c  | 11 +----------
- 4 files changed, 18 insertions(+), 11 deletions(-)
+Tested in USB device mode (reverse orientation) on Hawi MTP. Without
+this patch USB3 stays stuck in Rx.Detect and falls back to high-speed;
+with it applied a configfs gadget enumerates at SuperSpeedPlus.
 
-diff --git a/drivers/gpu/drm/imagination/pvr_ccb.c b/drivers/gpu/drm/imagination/pvr_ccb.c
-index e408df74853d..67b6e39645cc 100644
---- a/drivers/gpu/drm/imagination/pvr_ccb.c
-+++ b/drivers/gpu/drm/imagination/pvr_ccb.c
-@@ -143,7 +143,8 @@ process_fwccb_command(struct pvr_device *pvr_dev, struct rogue_fwif_fwccb_cmd *c
- 
- 	switch (cmd->cmd_type) {
- 	case ROGUE_FWIF_FWCCB_CMD_REQUEST_GPU_RESTART:
--		pvr_power_reset(pvr_dev, false);
-+		/* A hard reset waits for this handler with reset_sem held. */
-+		queue_work(pvr_dev->sched_wq, &pvr_dev->fw_restart_work);
- 		break;
- 
- 	case ROGUE_FWIF_FWCCB_CMD_FREELISTS_RECONSTRUCTION:
-diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
-index 35eaa54f75ed..d54189e357bb 100644
---- a/drivers/gpu/drm/imagination/pvr_device.c
-+++ b/drivers/gpu/drm/imagination/pvr_device.c
-@@ -272,6 +272,14 @@ static void pvr_device_safety_irq_init(struct pvr_device *pvr_dev)
- 		num_ecc_rams > 0 || PVR_HAS_FEATURE(pvr_dev, watchdog_timer);
- }
- 
-+static void
-+pvr_fw_restart_worker(struct work_struct *work)
-+{
-+	struct pvr_device *pvr_dev = container_of(work, struct pvr_device, fw_restart_work);
-+
-+	pvr_power_reset(pvr_dev, false);
-+}
-+
- /**
-  * pvr_device_irq_init() - Initialise IRQ required by a PowerVR device
-  * @pvr_dev: Target PowerVR device.
-@@ -288,6 +296,7 @@ pvr_device_irq_init(struct pvr_device *pvr_dev)
- 	struct platform_device *plat_dev = to_platform_device(drm_dev->dev);
- 
- 	init_waitqueue_head(&pvr_dev->kccb.rtn_q);
-+	INIT_WORK(&pvr_dev->fw_restart_work, pvr_fw_restart_worker);
- 
- 	pvr_device_safety_irq_init(pvr_dev);
- 
-@@ -317,6 +326,9 @@ pvr_device_irq_init(struct pvr_device *pvr_dev)
- static void
- pvr_device_irq_fini(struct pvr_device *pvr_dev)
- {
-+	/* The IRQ handler queues fw_restart_work, so stop it first. */
-+	disable_irq(pvr_dev->irq);
-+	cancel_work_sync(&pvr_dev->fw_restart_work);
- 	free_irq(pvr_dev->irq, pvr_dev);
- }
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
-index 80a112944028..c117a9936bb0 100644
---- a/drivers/gpu/drm/imagination/pvr_device.h
-+++ b/drivers/gpu/drm/imagination/pvr_device.h
-@@ -337,6 +337,9 @@ struct pvr_device {
- 	/** @sched_wq: Workqueue for schedulers. */
- 	struct workqueue_struct *sched_wq;
- 
-+	/** @fw_restart_work: Work item for the soft reset requested by the FW. */
-+	struct work_struct fw_restart_work;
-+
- 	/**
- 	 * @ctx_list_lock: Lock to be held when accessing the context list in
- 	 *  struct pvr_file.
-diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index c7c160913d7c..594302bfcef7 100644
---- a/drivers/gpu/drm/imagination/pvr_power.c
-+++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -529,16 +529,7 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
- 	}
- 
- 	/* Disable IRQs for the duration of the reset. */
--	if (hard_reset) {
--		disable_irq(pvr_dev->irq);
--	} else {
--		/*
--		 * Soft reset is triggered as a response to a FW command to the Host and is
--		 * processed from the threaded IRQ handler. This code cannot (nor needs to)
--		 * wait for any IRQ processing to complete.
--		 */
--		disable_irq_nosync(pvr_dev->irq);
--	}
-+	disable_irq(pvr_dev->irq);
- 
- 	do {
- 		if (hard_reset) {
-
--- 
-2.56.1
-
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Hawi MTP
