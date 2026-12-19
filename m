@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797705430;
-	b=yHLJxJvnHwEwippUwttcWeeg53HouYhgiIYTlL7SUlBrtOXPxVFpHO3AOgZDjcnGiMX+
-	 a9uOc/WfM/yQ/rsJZqA8+kbS7F3KR7hkSf7xuRSppaQ/sosRcK4zsluIWCXbW3h1Li/lV
-	 d4e4hiAfntH3qVnuClPoVDxk7qMJACOPOG4RXTlHfrfOxJL1lGjUW8qS+jpP41J8ViBFT
-	 rB2MpPcT3o8ubi78x7RFsCzbWQEEijGjF5j5GtLXdrqfZhdYdPfPgJuABAUn9oz7eMDoG
-	 aoR6gGQu2/ZUHf26+cpMh2TxR/6VxcJNovB8Jj4Wu0huJjLA8l4P/TxgslXvt/8dQGg==
+	t=1797705606;
+	b=ywUKReCuLt26On/kLi8qZ2NPVZYf/ZgSYjLNSuXjbe6WZa+Sdl7bDiE0UWjxCHXeMZFO
+	 RHPGTdoXZ3S+nsYfgWNfPVwk/7hDz4xlxuzGVH2n9+o5FLAjp5okMbtkERfmAF8J8o29W
+	 BgGvfP6LEONkRL8kV374H6otlGnOri6zStfIXjc8B5VTiTJgu0ToBpt33MTojlRZjkVlP
+	 WxU9NKE5dl9iFX7ds+aCTuROQXKO4FzTlTbcP5V0xqsKMFRh9eZf2Eq63IiSm02u0L9VY
+	 uv2ZShubzIVE7vVB5YqGp+ccXeHxLhhBhyaMX9HcM5S0qL3Ta11l6bho3WKebZde7hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797705430;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p+pAm/h4ihS/2P+flXeQQ6+yGdlForAlcDmmXEKByNY=;
-	b=GuM9zzETPtCMvwt2qGJoUUdBuG55uCHnFN4Y3KDKvKUZ8yvEHm1kbnBkn4UqtBfNIrr9
-	 I9eOO3LqsqH03blw2sv0iAq5/G/GmzNuqbqTM1t16xWiUDeeSEaBYjmgAogueQyLJpJ4n
-	 9j3rihdIgRf1nyIQwjQtzBjKxesgJB2FI6qVMRp1yx+AgTr962p3KAdljo1xBOKV1ViSa
-	 PPiJjQj/+3VCwbyl2IqAjZXert7wEG54SkoQZQLcK0btFClO7WjofDmLgsJ20/dzthpPc
-	 8dc6v6NfmDwmZIX48RVBxAw8RGM0Yb9BDAO6XH9jDrpXwoJUodaDg/X2yOphZ6LQdcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797705606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=bJxumCpEuT49mvXU9RQ9JNALxOmPJ6OjVroMNujlLVE=;
+	b=bCl4p3hEMigfKuNwD2AqD28BucD+Od5BATduJB++Vb1ezg1q+Iwfiq6OKKzsuSnZsGed
+	 rjN90ojzeMh0yRHH1xdztghzq9Jl2UIv2Qn+sXzxhSZYd7hqPBDmnByCtxaC2PWRPNoaD
+	 omLAIwWV+RKgFJLcmYoDyfzLbP3fFh19AdsUslNgCr80eitKK/g6z9n9HfhGCX5S58Vep
+	 E6+v9IAsm18keiqM5+cPNBJbfnKcKaHe7KBajiyC4lYV5tQQ1qfUCvizQ3skgEGMK1bOi
+	 dmNJjEW9V7FioySzceG/uqacywixv3F+k1ys+52He6zO8HwjuX8m3Ae2h6ggJltRO2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhiHD69r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD1PLVNt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B2A606A32F;
-	Sat, 19 Dec 2026 18:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 448B4606A32F;
+	Sat, 19 Dec 2026 18:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhiHD69r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ED541F000D9;
-	Sat, 19 Dec 2026 18:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD1PLVNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009361F000D9;
+	Sat, 19 Dec 2026 18:40:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797705429;
-	bh=p+pAm/h4ihS/2P+flXeQQ6+yGdlForAlcDmmXEKByNY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LhiHD69rgQS6GC3oJWlO1yJu0NSgtpred5IlMUE33wunt9p5+fuGV+jkE9MGjBrSF
-	 0xPcOV3L/UsusqiJURzEhhJgDiTs60q9Ir17nTRWyRahMBHYZW94jYv/j91+zRe5iS
-	 /xAnbF928sXuL4uZmZUkNuB5qM1oFN+zzbTmItze6T6K5MvBtKvpas/gyObwwrf488
-	 Vzp6QuuHan8y+7CcQYqHDMroshF+UzxJU0MEltSAX7OlZdFtpGRGEwscd9KzhSr1iX
-	 opKWhiEGwbddwCjUhE+4BdKz0+0IFkm0WycHK0Q4bHkTCvlhiPJY0i3WQXnnApEzxP
-	 oX2udM5dlcGpw==
-Date: Sat, 19 Dec 2026 10:37:08 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>
-Subject: Re: [PATCH net] net: natsemi: fix slab-out-of-bounds in
- dspcfg_workaround
-Message-ID: <20261219103708.12bda462@kernel.org>
-In-Reply-To: <20261214084320.519512-1-26031212453@stu.xidian.edu.cn>
-References: <20261214084320.519512-1-26031212453@stu.xidian.edu.cn>
+	s=k20260515; t=1797705606;
+	bh=bJxumCpEuT49mvXU9RQ9JNALxOmPJ6OjVroMNujlLVE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=WD1PLVNtKHUM0N2DEI+e/9q1rQryj6CKwZZRgPEu7rOjRpRWtAHu4bpVvbHlTw5kD
+	 BYV2yhjo13eY9clFoTyoRBoA9h/Quq69yq3trta3m421uVNhPoGU0OrSw/SrcPGWPv
+	 9IN57T7vGfxtx7jk78XOUCdIBV6N8C7mc7SYOJH64+Yp29GkERpfkiiN2ZWeOdAnNt
+	 WSZgVElsUOtAo2s5TCJIF1n1EvOwzvdkvMqFz3VwXJDsigULeoodnZo9au5jUfVcq4
+	 wj0+D3CgLOsBignItcVDrKj1tUcuaDBMzV8kGKQn2x0wNoMgOZwKlx4yykzZyivc0R
+	 V86FPBWFl1+FA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CFB39D0C3A;
+	Sat, 19 Dec 2026 18:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,42 +53,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] ieee802154: read the socket state under the socket
+ lock
+ in dgram_sendmsg()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770560475.2433626.892526652362558343.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 18:40:04 +0000
+References: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261216064849.1146964-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: alex.aring@gmail.com, stefan@datenfreihafen.org,
+ miquel.raynal@bootlin.com, kaixuan.li@ntu.edu.sg, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-wpan@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+ea5147c96f50d27d3f96@syzkaller.appspotmail.com,
+ syzkaller-bugs@googlegroups.com
 
-On Mon, 14 Dec 2026 16:43:20 +0800 Xincheng Wang wrote:
-> The dspcfg_workaround sysfs attribute is attached to the PCI device via
-> NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
-> passed to natsemi_show_dspcfg_workaround() and
-> natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
-> Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
-> struct pci_dev as a struct net_device and triggering KASAN
-> slab-out-of-bounds accesses:
-> 
->   BUG: KASAN: slab-out-of-bounds in natsemi_show_dspcfg_workaround+0x86/0x90
->   Read of size 4 at addr ffff88800d32cdf8
->   Call Trace:
->    natsemi_show_dspcfg_workaround+0x86/0x90 [natsemi]
->    dev_attr_show+0x5b/0xe0
->    sysfs_kf_seq_show+0x1fa/0x410
-> 
->   BUG: KASAN: slab-out-of-bounds in _raw_spin_lock_irqsave+0x4b/0x70
->   Read of size 1 at addr ffff88800d0f8e20
->   Call Trace:
->    _raw_spin_lock_irqsave+0x4b/0x70
->    natsemi_set_dspcfg_workaround+0x8d/0x150 [natsemi]
->    dev_attr_store+0x5c/0x90
-> 
-> Use dev_get_drvdata(dev) to retrieve the struct net_device stored via
-> pci_set_drvdata() in natsemi_probe1() before calling netdev_priv().
-> 
-> Observed via KASAN reports on reading and writing dspcfg_workaround and
-> confirmed by code inspection; compile-tested (W=1) without physical
-> hardware.
-> 
-> Fixes: 1a1478096088 ("Subject: natsemi: Allow users to disable workaround for DspCfg reset")
+Hello:
 
-Looks like the feature is completely broken then, and always has been.
-Please delete it instead.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Wed, 16 Dec 2026 06:48:49 +0000 you wrote:
+> dgram_bind(), dgram_connect(), dgram_disconnect() and
+> dgram_setsockopt() change the state of a datagram socket under
+> lock_sock(), but dgram_sendmsg() reads it without the lock. KCSAN
+> reports the race with dgram_bind():
+> 
+>   BUG: KCSAN: data-race in dgram_bind / dgram_sendmsg
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] ieee802154: read the socket state under the socket lock in dgram_sendmsg()
+    https://git.kernel.org/netdev/net/c/7c790c7d8869
+
+You are awesome, thank you!
 -- 
-pw-bot: cr
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
