@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648196;
-	b=FWs7/QqZRgGK4YHW5WLDf/pfwGAIuLRP1Ba+tpMpAGQbKMWJNTQUD+CFm3ZdPmduu6X8
-	 YYXJnTnBu8W5IezPjcW2Slw4B2xPWitkODJumYeMLLzhgppXHNK3k1StQnOlwJMkJNoJh
-	 +M/yzs8RK8hgkbcgAX3QuXhu0KkqasA+fnUM5O+qrKzAqTiKSJ4QvnxPvBpxZuTlW37DW
-	 xX80QSSwmFbpFmQ6eFJ52XPG8vo+kwnj1Y7C03NiaQp7BbE1AesaEc6OH+TA34ch46CG5
-	 dah1kfNQo1Jg80TDJwsgOklstCr8Yz3vnsH9WHmEMXfieYESHez7x5rnVbezDM5nCzQ==
+	t=1797648230;
+	b=GP5gGaJC1VKUJMPoz8qKuOKsWL0JISuYWgWjFVosWePjU5761Ye4sxfoFP6/Phet3NO5
+	 nWK03cDHlpo4t1E/hWwZ0H0uWFPqcJYNq96g2FekMTNNExHs5G+Jax4/jFImHrREzlTVw
+	 RtInqBywdCvMY3nUrf2pAN3/zYrT6pjoatOUyMkUGbKvmX4UQNKq7B+23NspvSzmTTwem
+	 g25ahXCJiOIRVbGXBhPTs89B8Q6EiDZRX/6WS9Cf8VhRAX9cIwbElauFZciCI6QVYe4tM
+	 Klv6DewOMCO0w2BGeZ3UdgrrjdrjyEKPgYtUqyllYlcJf3Et2/5WXaYxQSwxcvxdUkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648196;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648230;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lSf8HM+2SKICNe/tjB2bmZG3B1Hpglfq3IeRiYXSHjE=;
-	b=Pxmn+ibkaxgCHjGWQXHKf8Uoe2W4VFfx6WP5UxtRUE6p9265kb7LHNo+vCcfbcT0d2VW
-	 qT2wr0+MAJSVt8lGkA6rQzPo36L9NcHfM+1/fO/BP3ESPf7i90Rk2P9JH7UYQmw+cv4R/
-	 tQILVHRBQ1iOfYm1V6FBGFHvy0EbM3V27nLS0fHDQdNVtGTv572YugzWPyLlRy9gSO5UU
-	 1NPjUn+Q134TmTHauXQJQT0UeWu4WXMFtFxUdrWw5tuB6g35Y5AuHXz6exxgvNulGuf8n
-	 tYFPRuyICTefdldXC+6wowy3FWpDrl4ok4dF+s2csN2jtOX4cZqoMorVGA20BE58YMQ==
+	bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+	b=UuzrRSDb5HOvw7X/+Avc9QO7lLHeBZc1YJVoDW846V4mAptEAuOSsF+HzZgDynC0Efyd
+	 V5vJAJPMPQAyuRb0roC3YmYShfjvTr0fIiwQzNjLZiBMgd+Xmiy+U72gZGarNvNeCYRXc
+	 7znBv40Ncp7sxMA+jHDhAE1t6XovWkEV5XhmZfRTL8BO+/NrMAQ0Q8ax/L5hwqIeZb9ZH
+	 64513UAvMjO+wNXGz4NwllBwEFyCutC5+ymW7y5C+KfNTNFl5rxIj+ezHJ1aZbTkjPhN6
+	 svaA06ky7reA1wxH04UuyTpL4wlqyPOq3ISmJnFsyxrmCs8wpVrPpq3jsWfOi41qq+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SvEkMNDM;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14C8606A32D;
-	Sat, 19 Dec 2026 02:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14C8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F889606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:43:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F889606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SvEkMNDM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797648186; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=lSf8HM+2SKICNe/tjB2bmZG3B1Hpglfq3IeRiYXSHjE=;
-	b=SvEkMNDMAK0p2hDX2rt4987ZbWAfWmlPbGMj5QXoldmEU7yKonB4C2sE1KAaovSGYvbdIqcHRLwBf8LdAFOyVF77UJnPz7p9VllvS92unyxiGANIXvvgBky7wiw4zVOWhX4dkbnAD+6ojmB9lqM/RfIn1qI3xUqJTGPx+i8zgsc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHflqtf_1797648185;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHflqtf_1797648185 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 10:43:05 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	linux-ext4@vger.kernel.org,
-	ocfs2-devel@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1194900b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:43:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797648229; x=1798253029; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+        b=yVrkhtvl7jK0s3MQhnxAaTq2afIWH/naNWGtYziMNrUn3eXiQiQu6TLu+J62WwkVtk
+         y6tGdNwXlCwmX9puuirwT6JaEYnWFSdYaHU1dlaHVMLHQzATZZgd2Qud/iY+Fapmwbb9
+         GpwLq7ounS87SNOC/f18k98fDyYPXm6tT4E63o9BKG/ZVQak6iXTXYHJ/1LpK+Jepi/p
+         zCt9GEnANXCLKWPseivMrhjbSDAhQsfbkhCeO8fgGavhfFvaUCA3hiXEEIGrPYZVgSeq
+         OxrTt/fEr4wLd5fRS1cEaTR77RGGqJIe2Wav9zDCqgGCBzckvNLD2P+Es/HG11kZ4959
+         PgoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797648229; x=1798253029;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+        b=cu4Z95A3pPqrWMAESUa4CqNOcXxEiRCL8Q76xS6XxiSIljbmFc37J6Y0VrQXtIVKdu
+         E4Cx61OJ5XjI9z9E6M9ODd6lcWXNq7a3LAC28ZN5GfEtdpLHFFN/yYBAsPnw7YXPIczF
+         2i1NhmvCBQi9l8sSCaX4/sMAEnxF+8MoubCBKBOWBVkP0DURsZGpqNcLXjiag9H1e5ES
+         aIod8aM1wT/cCiLtn6jZ9W7eD/GkC6UApfWe3sIg1jaPM1LYIhIf7P08R3GswdBMl8vD
+         cyh9EAQlYWLjhITysDlnCzPFqPX3UbcbpcZYmCiYDGMpKwDLjDBfsGtpnxjzcpLbYTDk
+         7xaQ==
+X-Forwarded-Encrypted: i=1; AL+hErE319DOJoyERhEFKnE4RYUz03SIFpTpFeSHTXsTIyifQ9h7wCiJPjVF1AgxzfQsxbYZrFG9f8lEE8uJ4CU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtzuWqpJxLsP/2VXleoKcxFcWh0mrFsYa5dGhDrCWTBNIuI6Sq
+	QkAVoku2JCeYTag5PyGQdn/M8yU4bxim+BTpKfGPzggf2I8uz8Ht/jfo
+X-Gm-Gg: AZFdTZeoQj9IcHo+ae4P3ioOM6d4nuMYO922scIVY/ekrAQkjr3B8bjfTJ4+npwC1GG
+	DqnrhWUzL6OGRqrnw0VVUcmUye/0/9wW6lGs0qeW6sWup6wWdS198zGuOf6PwDbEURVg6/vlkPR
+	hnLQ2HJlg0aTMAMlsiwEUWcbk1GHJYwTfSfjCmu3oz5Twf+Dy2bP/NU+CFKDhKi5zTBbWG10jyA
+	qwc4GsxNDtflPuU78RXwFMpHLJnNaD5BoqdXsE68a/AojC+p1XIUPX5AGmkc49x4uPMAdUdMIIu
+	fIzxxpBC6aIgWyqF3yszZo9cbS6w3F8zgNRwU34/AJcc5HfmsI8ppGfCif+cs2ZE7OmCnnkFrpb
+	kfmWuu7DbIzsJ1g9rIVrQ/qIePWGYbtocuYYb709qXAQoaD/8m9DfN/g/aDyEMH1Cyseg8ePiZp
+	1YEU/JTg7Qwl/hMDhtAL0+Hhgb571MYdDT+qSlErkipCJImqJVAR5euZeWRSi4otjlFaxAWHUfH
+	zwJD02AIyrkYrL118n2+kRuPnDWrEcHFaY3J3Ea150wjLT9pA1f42iF3S95vqv9CHHArJxdquxT
+	Nln6Q5c7wEKpnwhciyDmjtUJ/KR7CY+xL95HYCxhP6JoEsr8vynqRF8axpQAEmgyrQ//DpteK+O
+	KEcxojOLMhYypolDAcTjFDUzQj7Tg8DSPnZY=
+X-Received: by 2002:a17:90b:440b:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b9b38902ddmr441485a91.2.1797648228690;
+        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net (n058152046078.netvigator.com. [58.152.46.78])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm3667419a91.3.2026.12.18.18.43.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>
+Cc: Dawei Feng <dawei.feng@seu.edu.cn>,
+	bcm-kernel-feedback-list@broadcom.com,
+	linux-media@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Kun Hu <huk23@m.fudan.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-Date: Sat, 19 Dec 2026 10:42:56 +0800
-Message-Id: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+Subject: [PATCH v2 1/2] media: bcm2835-unicam: Fix refcount underflow in unicam_async_complete()
+Date: Sat, 19 Dec 2026 10:43:39 +0800
+Message-ID: <20261219024340.2243100-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,56 +107,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-journal_fail_superblock() clears journal->j_sb_buffer when the journal
-superblock cannot be validated or reset, so that jbd2_journal_destroy()
-will not write back a bogus superblock.  jbd2_journal_destroy() guards
-j_sb_buffer before writing the superblock, but it first calls
-jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-writeback error, and jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
-dereferences j_sb_buffer unconditionally:
+unicam_probe() acquires the baseline reference on struct unicam_device,
+which is released on probe failure or in unicam_remove(). Each call to
+unicam_register_node() acquires its own reference via unicam_get() and
+assigns unicam_node_release() as vdev->release. If registration fails
+before video_register_device() succeeds, unicam_register_node() drops
+that reference on its err_unicam_put path; once video_register_device()
+succeeds and node->registered is true, unicam_unregister_nodes() calls
+vb2_video_unregister_device(), which invokes unicam_node_release() and
+calls unicam_put(node->dev).
 
-  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
-  Write of size 8 at addr 0000000000000000
-  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
-  jbd2_journal_abort (fs/jbd2/journal.c:2628)
-  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+Because unicam_async_complete() does not take a reference of its own,
+calling unicam_put(unicam) at its unregister label drops the baseline
+reference held by unicam_probe() while the async notifier and platform
+device are still active, leading to slab-use-after-free accesses in
+async unbind and unicam_remove():
 
-This is reachable when mounting a corrupted ocfs2 image: ocfs2_journal_init()
-marks the journal loaded, then jbd2_journal_load() -> journal_reset() fails
-with "Journal too short" and NULLs j_sb_buffer; the mount error path destroys
-the journal and, if a fs-dev writeback error is recorded, aborts it and
-dereferences the NULL j_sb_buffer.
+  BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+  Read of size 8
+  Call Trace:
+   __v4l2_async_register_subdev
+   v4l2_async_nf_try_complete
 
-Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-there is no superblock buffer to update in that case.  This also covers the
-ext4 caller.
-
-Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- fs/jbd2/journal.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes in v2:
+- Split the dummy_buf_cpu_addr DMA double-free fix into patch 2/2 and drop
+  the redundant change summary, per Dave Stevenson's review.
+- Clarify why unicam_unregister_nodes() does not need an additional
+  unicam_put() when node->registered is true: vb2_video_unregister_device()
+  invokes vdev->release (unicam_node_release()), which calls
+  unicam_put(node->dev). Verified in QEMU/KASAN when UNICAM_METADATA_NODE
+  fails after UNICAM_IMAGE_NODE registers: unicam_node_release() runs for
+  unicam-image during unwind and unicam_release() runs once per removal
+  (10/10 iterations) with no refcount leak and no UAF.
+- v1: https://lore.kernel.org/linux-media/20261214171834.68328-1-0xbeac@gmail.com/
+ drivers/media/platform/broadcom/bcm2835-unicam.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index a1d87655dde4..9d4efa824793 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
- 	journal_superblock_t *sb = journal->j_superblock;
- 	int errcode;
+diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+index e7c708c..6cb284b 100644
+--- a/drivers/media/platform/broadcom/bcm2835-unicam.c
++++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+@@ -2510,7 +2510,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
  
-+	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-+	if (!journal->j_sb_buffer)
-+		return;
-+
- 	lock_buffer(journal->j_sb_buffer);
- 	errcode = journal->j_errno;
- 	if (errcode == -ESHUTDOWN)
+ unregister:
+ 	unicam_unregister_nodes(unicam);
+-	unicam_put(unicam);
+ 
+ 	return ret;
+ }
 -- 
-2.39.3
+2.53.0
 
