@@ -1,97 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642664;
-	b=Xt+tt7wQAVmfyzpGbin4TuCPDiEQIriRxGfHRzWxDmconcCexoMGvUFNw/uVTL48dgVa
-	 PPbLcL97pofqp1HatydoUauck5QvDSJzajLxOXhBgJs1zQAahXfLJNWXLY0jwTLE5HTMQ
-	 3VJpgS0Onj0ASsokVnVtx7Bm3dd+APqQmIaE64p3TrG56lHZznRqgqlp2Cqr5PCi80eWm
-	 fXCohbIER0SoqqwU4HdrgU2G5z/QDcwg26KfBfYmp/7h+FR2jyFxSyyWl/ZwtF4tCnswa
-	 jeHB+jWb+LYHvGpTc05foxj2IUx0U1wmW4fHxsxmP7ThvvhThdlEa7qHAnxrOKCDNfw==
+	t=1797642819;
+	b=qapVUsl09XIzIe7VEqFQmiRwmk1jylbH0kxxuUGtnP5FdZrWp23ZZHSfBvL8gCVAqaKH
+	 Zd+wgUF1piMuSVu4XGd7ApqY4rXzSeDJJ4XzoWIN1vKWIFyGPZ0D2mR3wgSHeBnDWo/Mt
+	 Yfsoco7HUhfp6HMj1haNOtvVEOUuf5xZ0bSB2O5hkGLJgNt+nLLSDiWoDHbxWKVkxpb/i
+	 mG3qFiFTVzwozCjPbZk9rfJjHHabsgqbMF8rfYzyy/rlK2chwLH67WJOmhT6SNSTNSNv8
+	 ku0C9qAxP2oAoupup7wN8J3gmBgmInMVEMmwveNAMO2EblVDnPaQhzH2PIXoloZyJ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
-	b=ESn434bpoy7tVGIha4VRWhlXNk4EiyZl4m5FfgA58r4EcGsPH9NrdJVObi7zgZif8n7P
-	 1lAHrkL69ysZLkP6t4x8mMHFLtKcD30+UDDXlNO16v+FaB/a6rK6J2Af5u5+j7AigfGl2
-	 cxCVZ9fZOixNjFScGXA0BeDEIhqAFEPdqCQLrwA6oeUfKp8187tgJ8uEwfOT+EWGZOKVU
-	 3rV2F8Akta5pIady/4tCC7A63Tcx5dQ3/oXhJPAgwr/estGM6FUcKZrFRPJjlSPr4I0Fh
-	 JMgEMDqwwH0Z9lcG1OyP58ZEXW4UB/boDgTpmaEOQn7F94mtPNZdaxzz0s2Pfmp22LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642819;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=hCuCfWre7eSytQ+gm1k/ifAPKv53LQkSrprV5J7zzeA=;
+	b=w6zxBpwGWExJm4wYTGIhOEnIUndvO8gaURzSsR913M2+MCTrjOQq5eKRWu3fdHBBNb78
+	 CFa/BFhUZjrfytx7xPJWv80nfEcqkun40FyYh49B9ZN+YU1k6g4SVhYc6VNpNvjeKZs2n
+	 TG+nhQI+6ivsRejSCnVIF94Xl94W2X2W8IPN7p+ynE23TEUn9vjdd08SjyFtuzKK7ORmw
+	 irBXoIGeHNBgwLilMyLfUmvKvbC5/X3KKl+UN+8SzdZ7MTAgQnejyeKrVY7f/j+w+87/o
+	 jI7U2XhIVJ1ErfFCZnpcs2DEEPgFKCGGYHOkJbFqHS+2MuavvURuGVsB+YEQBhdc3pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7NTTLET;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gzx8TwOi;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CYCy7Z7D;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6585606A681
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6585606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB768606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:13:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB768606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7NTTLET
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so21990025e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:11:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gzx8TwOi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CYCy7Z7D
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINQnoZ3676507
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:13:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=hCuCfWre7eSytQ+gm1k/ifAPKv53LQkSrpr
+	V5J7zzeA=; b=gzx8TwOienT9R7CJi2IMd/1yyPEQjsljXYA4Zu+Qq/X/nFnEdGj
+	9xsJVApMkG4EXa1foeZ0pjIloBKm9R1RHK5VkIW3ll6VaUe9MoGAFJgtJjnNFkC9
+	70gx2A6mteEgs7GYg3SkpatuS5hrr9KF3fF7prq+v9M9kWeDx4CpfjYva9ddzywA
+	W9Qh4NKXNA4FURhNDTozxv26+cITnnnzeQleo9rNH1fh5YHrS1AsjtCV8X/F4RpE
+	Qj+2bCG4Nf/222XN8W0RUcjksVFe51OImRfREBsDHE/eCY4K93D/VIyKEpRYFfZ/
+	Y8HmOAWxgWk8P77H50ATz12P0ZLax1Oxytw==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnb3c8x3f-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:13:38 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-68039e1fcceso1726545d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:13:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797642662; x=1798247462; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797642817; x=1798247617; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
-        b=L7NTTLETHBxqIi/pFcWt5kV3R9d34V+sTwuNfV+kuaq8Rw0y3KTZQoWiSDLQmVpKsF
-         /NwIfN+mRtJhhnViiPuVlR837Df9MPZ3FFqH1NhOUtP+se+9kZ1vEmz7Sj4UTmkvv+hk
-         9g3IiWJQRBlNonHhzqu0hKfFOFXhbxXH8/stlbQfC8Vzf99J7x9v8T4b6dOCDHfRH8oC
-         NDQCfk3Aq9z12Hi5Y0LxTEGqVxyLlAaQfk+UXs1/ruClhs1/yszfKgRiNMNXJGh8Ak4i
-         WJ6wA3RhLPNCchL+0/0UgodEov6a5Rcm5v4h5v6hQV68YEVLUI+/05tuV0+Fg1lRNO7J
-         /kag==
+        bh=hCuCfWre7eSytQ+gm1k/ifAPKv53LQkSrprV5J7zzeA=;
+        b=CYCy7Z7DBgIHW3adCvViLCkIk1AMFGD9DVX0lsMRFv3KUE0wGdl9us2gbglBEeiDz2
+         VlX+YP3hnOo/vjuciKOEs0f5j2rwKJeB+V5QQ/qh70mXxAOLZe+/UNNy5ifbiBdLuLlI
+         uYqdaxp2VLB4rHIG8B0mw8nYrL2sWAK0ZcWKMzchyXfLnu139jSkh5lDaiKE8+UOQMnX
+         FRxBhZBkn7sAWAFJydPLguveLEENix9zFgIywRoGHJEUtQQL7k4UgJ+24CWPPYjtcGZ1
+         PO6eFXzFPfaPa1JuEDjshvVAFdaSmPjM9O7reis8hkUN2Y/YN8SEf5TMJLYWPhGWxX/C
+         pVBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797642662; x=1798247462;
+        d=1e100.net; s=20260707; t=1797642817; x=1798247617;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
-        b=lWiEvg8VzJSpMjXdvLcHOPPX4MfPAE0gvGCbr2IO+5OUQDewS5+sKAy7RKi0Z7HM/3
-         81KFGPf+2EBjDt09NlHHeQ6YGnHItpCjVdrqF7dB9H87y3PmnpRVjVU/dB7Hh7jc6Buh
-         Yn6gn7eNqyVKJ9g5URhTx6zQ3yoY726m+W9Zlc6+KCvzSRwPCZsipk191tWD7cprKaKE
-         iWNsnSNAxg7CaslMdASfZejr4YRRKi3TSCEQbrSzJRyppMykceLvZCcbGjlyRc1idZ3q
-         3o5KKS4pa8lmsywo89TY5JNhlAoDCQNbCr4F+t+89UCR+gGE1lgrVCucOo9UsnvMStCP
-         bWww==
-X-Forwarded-Encrypted: i=1; AL+hErHPPPerBVKDDxQqkSjONKQfAm2topmSwqqyaZmJkO+Ra1GwYNA4cvL8va2MeVjjhtbaKRhqqbRGJ0jc3h4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMXyaqiedMjBLMGzwB9MeyqftCpdB3KLGMP70TFl2bpDUodxee
-	18BgZmnkXNic8jIz651S1laMETj1qL6+jqRFT52FXnUfaVJylTUPIsNb
-X-Gm-Gg: AZFdTZehypD8kBW0397WXRNSM5axJawBA1ft3zzjh/HAPUgJbER5S5kwTZN8xY1oYpy
-	9IOAn8zHtifJz4zJswVjsfthrUqpMCqSXJZNYDdKBEisrMbaco/nc80Lvv/xkXXKKxQ7xJV52CS
-	hCI5JrD+IOtBzzmbvRRgeDwzJU2dCtGmn+6im1FD0YGwjBYdFy+GzhCJ3VMt3+frtDsNPhAOlef
-	xC9I5d3R6mC0i6wkVraonJnQjcuI8J6C0LA/othKc38ftGu3SExebd2ep79ZBT6eNabljtPFGyp
-	IDwjrS4zpHCHBHJiomq/hpN/Dw6M7AY6JFFB/LCdU39YL1Vz86mZ2hoignGQacJxeOwvb154rSy
-	duHLevPm0oWT+HL76Ma9ABb5Ev1iOWdGeFiB6F4tqXgEAjMss0/qZ522QpobO7vmT7ZTH64mWhg
-	gWkIRFEABhZXpQr7S05ytTCjBHWJMNG4yEWAUgrAlskI1jERnSx/TQwNn1SHs1VpIDOo2KYbZlX
-	Qlc8O2mRq2JlnjPQKJLWrNkny5qFRzFmjtoOGCFm1Ku+RmZNKkLfF7ZoX+JaSmnh4hisIvW+Kay
-	JAAl6nfpV2/rp6Q6qIBKsHYCJGQ3wmZ/va4EJhp8xiI2CbO7MnyRf7InqBsjUgwlb+gr2HNtUaI
-	Bna4NRx4yQv5H5WL20kxFSG1te5DTqmSuN8OLB6HtMq7vclxn4AngHDwhUL4TFu+QwQXc4vqr3w
-	YxkxWkDzg=
-X-Received: by 2002:a05:600c:698d:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdb2565f7bmr785235e9.28.1797642662095;
-        Fri, 18 Dec 2026 17:11:02 -0800 (PST)
-Received: from fre3dom.speedport.ip (p200300e37f167ad328c929402e3bbe82.dip0.t-ipconnect.de. [2003:e3:7f16:7ad3:28c9:2940:2e3b:be82])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm328363f8f.9.2026.12.18.17.11.00
+        bh=hCuCfWre7eSytQ+gm1k/ifAPKv53LQkSrprV5J7zzeA=;
+        b=WD13uJizGCMDrHtmqOZ3wQvnxK9FScXvVuPsb2ysZZuNlCVGds1tOw+JrJXr5Fz9kk
+         yIWyYjx3dbt2ZiveY1ET5O5+4J5NmrdZ06+m0kdpC6hzjvIn9c1X1oaeI1yLhGFKrW3Q
+         oU3j3YZnD6JraFcvHvME8jtyoFtPg2eqIIviibWcyxeG1U5tn+yJsAqhoqBb4ruCcMwD
+         LWl6XGndGdix+HwFqg81g3Tq6Pm+Q9QrgaX0CEDem+/EdPnFapoWDgEYz3YRkBO8DIlJ
+         kn8/9teUPoIRTpzgvXKG18cJsahfqxx7cyPDSnV0AMhlHliPwU3iUCleLMECcUaB22Bl
+         HPNw==
+X-Forwarded-Encrypted: i=1; AL+hErF6RlUMu3KKZe4qIt+0G0G3vEmOKAzb1z7rm9w1K5RXhdrM7nV4v6s4HmpVWiu9koxzgF9euM/TzxeXnI8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/jzNVrzQNFNEd58aTOgnsKA6Sx1cMYONcm6CKF0KsoZxDG6qz
+	AMS+sMdkFLslAlgQwuofJegjHKVtjIIW+ev3xVeoxBM2c0884uG1n1M/wuNQqAA3VGHI2+VQOT1
+	j0dBhLK4mSjNX2frKEFHEv+kLLM3VeJvhGC8KzLSob17OJmO6KM+GmBeQjas1+1/THz8=
+X-Gm-Gg: AZFdTZeIUjaMjTUUW33QsIIHwOUAjsmtVDk3cgWkUQ8ZAK0O8eJIOAMGHKge0AYe+cI
+	YHI8fA021jwqLHmrJ/hRexNyzT0vpjWvuUyjAHX839lvCrUq/75ZDVy3cmsQYmcH7/b4W3EHNV7
+	ViwU8LZKl/JYkie0gQGsDzIXiMs0SJyWn43P71DOananM0HinvdMn0cHmR6R/FRiT3/Igiyl8ur
+	TjROg0E0gjHHbvI2bNfojA9LkU8WFb/yau37u73dznWtRLP5l4Mw5K63AreqmBEtfNewzWZHSw7
+	syLi+vVmA/oh3RqnwmKiV4wMbjsiy7m72QGhB9gQ+p+gQfuulXBbioB0TzvvWm3XNTprGG5OZk8
+	+5cB1Iq0G+ZlI7KnfTUUbkXKldIniFLtT/k5TQ4pcDfdQWzQfKcWOlPxxv23qaZvjM8T5YWA3g7
+	gfzSv0i317hgbwkpbKCilZVsTOM6r0ZLalgBdwG2llw5zG
+X-Received: by 2002:a05:690e:4586:10b0:67d:a565:a57f with SMTP id 956f58d0204a3-681d26984famr412905d50.6.1797642817164;
+        Fri, 18 Dec 2026 17:13:37 -0800 (PST)
+X-Received: by 2002:a05:690e:4586:10b0:67d:a565:a57f with SMTP id 956f58d0204a3-681d26984famr412887d50.6.1797642816262;
+        Fri, 18 Dec 2026 17:13:36 -0800 (PST)
+Received: from x2e.lan (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94a6004sm70961d50.5.2026.12.18.17.13.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 17:11:01 -0800 (PST)
-From: Javid Rzayev <javid.rzyv@gmail.com>
-To: karol.wachowski@linux.intel.com,
-	andrzej.kacprowski@linux.intel.com,
-	dawid.osuchowski@linux.intel.com
-Cc: ogabbay@kernel.org,
-	jacek.lawrynowicz@linux.intel.com,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Javid Rzayev <javid.rzyv@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] accel/ivpu: Add PCI shutdown callback
-Date: Sat, 19 Dec 2026 02:10:55 +0100
-Message-ID: <20261219011055.6522-1-javid.rzyv@gmail.com>
+        Fri, 18 Dec 2026 17:13:35 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH] pinctrl: qcom: hawi: add the I2C strong pull-up bit
+Date: Fri, 18 Dec 2026 20:13:32 -0500
+Message-ID: <20261219011332.67049-1-tyler.baker@oss.qualcomm.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,79 +122,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: ntkN-ctcoUemz8I6kS6kAxwSokpo_fwx
+X-Authority-Analysis: v=2.4 cv=Sa9i5fRu c=1 sm=1 tr=0 ts=6b25da42 cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=6jbKIeu7AAAA:8
+ a=EUspDBNiAAAA:8 a=SL5EZmYx16Mg-Ehg0wcA:9 a=yHXA93iunegOHmWoMUFd:22
+ a=-0VUF4iAjVmhXKmeMUOz:22
+X-Proofpoint-GUID: ntkN-ctcoUemz8I6kS6kAxwSokpo_fwx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwNCBTYWx0ZWRfXzPT/84RngyRl
+ cSEh+GJign5psS7S7hz+0F/3uuIwFVwKDT+bM9MQxkzTeGzC9F0hSGSqTjP6w1cqn0KgzTYjtEx
+ 3cAJv5YfrGu21c0OxKjirXR+cVoppy0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwNCBTYWx0ZWRfX41hsYQ/FKic+
+ h52kO0SGGoOfEdAdWFIsy2gseGIdx8lwETEfijdM/yp6ZMMxATRSxZMalfcL3+oKKJuU9I/ZDg0
+ lx/csL2EhbjA97P+KfjNvz6ptf0on7AISCUpcgGFlb2TJeBnbqb5KGBl0nCsmsAwVdFwOoGZ0YQ
+ 8mQEkg58Zfb1FNcdhY+E/K7RYxOJ22zujg12lC/A1u4XPa/IjV6id3xNsZg+L5ZXJ/lUMo3fo6N
+ k+9Tlu9h/pRGxsKoIPa5LhSzf2p3w4NpdRw+IRHoH58R1aZucKHQwxQHdPaijoQBabhT0YA9U3U
+ hyNg5EXAJb4rqd6MFuRaq19bvaJLjbDo6aNxmO5PuVwG3Ym7fiTXCUg4g5/j+aNIkjxjIH6okNW
+ RbyDHsvd32gzozl5h4zmm2qc0ri8Omr1tLFd3D0YdZ/RDXr8A+wRsyRMKZ8muKun/jE7iDaLDR9
+ gvea4FBELp7beawLRjg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 spamscore=0 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 suspectscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190004
 
-The driver has no shutdown callback so
-when system shuts down or reboots NPU
-stays running and PCI core even wakes it first.
-So when NPU attached in to VM, after virsh
-shutdown or a clean poweroff inside the VM,
-the host's FLR on the NPU freezes the whole host.
+The Hawi TLMM has the I2C strong pull-up control in bit 13 of the pin
+config register, as on SM8550 and later, but the driver does not
+describe it, so "bias-pull-up = <2200>" silently falls back to the
+normal pull-up. On the Hawi MTP that leaves the camera sensor's 1 MHz
+i2c9 bus too weak for its firmware bursts.
 
-Add a new PCI shutdown with the same
-stopping steps like ivpu_dev_fini, without freeing
-memory. First aborting current jobs, disabling PM
-recovery, disabling PM, preparing for reset,
-and doing shutdown.
+Describe the bit. As on the other SoCs, a plain "bias-pull-up" now
+clears it instead of keeping what the boot firmware set.
 
-Fixes: 35b137630f08 ("accel/ivpu: Introduce a new DRM driver for Intel VPU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Javid Rzayev <javid.rzyv@gmail.com>
+Fixes: 90700e10d2ad ("pinctrl: qcom: Add Hawi pinctrl driver")
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 ---
-During the testing tool which I created for monitoring
-in kubernetes NPU usage in my local Hardware Arrow Lake
-NPU 8086:ad1d, host kernel 7.4-rc7 I noticed when KVM guest
-shuts down or poweroff it hangs host itself which only
-I can restore with hard reset. I tried to check logs
-including dmesg but it was not give much info and only way
-I found to catch when it happening was video recording.
-I did almost 15-20 tests but here exactly last tests with all logs
-where with the same kernel without this patch (base bc1673beace7),
-the host hangs; with the patch, alive 6 out of 6
-(4 with poweroff, 2 with virsh shutdown).
+Base: next-20261218 (1c7085b7b1c1)
+Without: https://lava.infra.foundries.io/scheduler/job/731485#L2024
+         https://lava.infra.foundries.io/scheduler/job/731485#L2043
+With:    https://lava.infra.foundries.io/scheduler/job/731486#L2034
+         https://lava.infra.foundries.io/scheduler/job/731486#L2069
 
-Before writing this I checked how other drivers do shutdown.
-habanalabs and qaic call their full remove, i915 and xe have a
-separate lighter shutdown. I followed i915/xe and used only the
-stopping steps from ivpu_dev_fini, without freeing memory.
-If you prefer to call ivpu_remove instead, I can send v2.
+ drivers/pinctrl/qcom/pinctrl-hawi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-How to reproduce: the NPU passed to a KVM guest, then in
-the guest npuload (a small program that opens /dev/accel/accel0
-and creates buffers in a loop) followed by poweroff right away.
+diff --git a/drivers/pinctrl/qcom/pinctrl-hawi.c b/drivers/pinctrl/qcom/pinctrl-hawi.c
+index 91a17a1cc1..edc5b32394 100644
+--- a/drivers/pinctrl/qcom/pinctrl-hawi.c
++++ b/drivers/pinctrl/qcom/pinctrl-hawi.c
+@@ -37,6 +37,7 @@
+ 		.mux_bit = 2,				\
+ 		.pull_bit = 0,				\
+ 		.drv_bit = 6,				\
++		.i2c_pull_bit = 13,			\
+ 		.egpio_enable = 12,			\
+ 		.egpio_present = 11,			\
+ 		.oe_bit = 9,				\
 
- drivers/accel/ivpu/ivpu_drv.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-index 2c761a6aa6ca..571855922ff6 100644
---- a/drivers/accel/ivpu/ivpu_drv.c
-+++ b/drivers/accel/ivpu/ivpu_drv.c
-@@ -954,11 +954,23 @@ static const struct pci_error_handlers ivpu_drv_pci_err = {
- 	.reset_done = ivpu_pm_reset_done_cb,
- };
- 
-+static void ivpu_pci_shutdown(struct pci_dev *pdev)
-+{
-+	struct ivpu_device *vdev = pci_get_drvdata(pdev);
-+
-+	ivpu_jobs_abort_all(vdev);
-+	ivpu_pm_disable_recovery(vdev);
-+	ivpu_pm_disable(vdev);
-+	ivpu_prepare_for_reset(vdev);
-+	ivpu_shutdown(vdev);
-+}
-+
- static struct pci_driver ivpu_pci_driver = {
- 	.name = KBUILD_MODNAME,
- 	.id_table = ivpu_pci_ids,
- 	.probe = ivpu_probe,
- 	.remove = ivpu_remove,
-+	.shutdown = ivpu_pci_shutdown,
- 	.driver = {
- 		.pm = &ivpu_drv_pci_pm,
- 	},
-
-base-commit: bc1673beace7c40712458c6811c2a44363e57333
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.47.3
+2.43.0
 
