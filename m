@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698423;
-	b=g8W8jYoCfTOf5mDgCYtdK/Cc7zLJZly0mAALGvbe5wkkabhFZUM338UAf3vIzBIpzPLz
-	 qmnhPqheC+vUd61T+u97JzIHpD13b074ntj4NTsQXzTPswUEkYEqXeTr5Yr/hAaZtcqdf
-	 f+izLlKinXDycGZfdC+aCu0Fr20uEUt76bZtLRg+zRkevWesSuI3a4f+wiWM49RWdER92
-	 gp2/hLuLOnT5PhtND9MCGUZ1EE55eRWRQqfzX93jjmpJCanD3DJpGGmTpvxuNQj+XSjOV
-	 JB0wZjaWT6kDmm4nrv06S4KV13idkdo/F+fyghMmlBK+9h6Iow/v/GqHdKb40Fw23xw==
+	t=1797698434;
+	b=R9uzCRSaCHzWHp9uOSTdenm06MJ4DQq3pCE1pno2wdiDLWJrLDJsjAKzxEECkZgNPk9X
+	 YB8GeY1J3wuGyz3TfKltXuo6SRQ5hwL2hj9c2lyGa2rZbWegRHuVfPGYCnL/1fAfC2TnR
+	 6QCNhOANor/xY2Jp1Wuf6Iby2mcddiPaBPYrqkjkZoEEr8WUUcBYLTlsae5qSzMj/PRim
+	 iHESIT0xKsOzOaybjb0q/pPAk5yzZ7PYqFtwydZUUYW4knRTUP4J9xeGlzgj4NEjL8jVh
+	 9kEoprhYJzQFYylm1JWZj2WMpsWt8hRuRQm0MefleMM7ufTeFEeUk+XiGD0/DsJazNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-	b=G7qPf/L2AjzjtNLAPgandHccnFwOfc8r1xRa+maVSjvaw49hyjvsItHs9l6RwGj7Di1s
-	 dNCEYCAgtQu9QAWdfFBuP4E3g4TTAWcBVXa3v9+x7oqhenwVhWgOhM9QPNXWe8YAaswqu
-	 Iu1RW6jthZMr68O2mixSAEaDrUGwku99IqSLjCBGSjJfxpwGI9xEt5CPGOMIEaI9xBo4u
-	 /xnOtyRZwfqMO9gf4xsHjjuHbLCXr0/DheJ+z9qYQoiSDhQj1Gd5e41tgEpMk6kXvdxfj
-	 +cjbG4yAxDfcgJT+oUau3T61vVdpDbJwEaSVrGUJjEv1+Xsqcgo5TL9p4JrdGZ2UYDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698434;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=HjKVDCmWHUxAmxJCJDj/nCZTV1h92BdiTXvzEKzIrVU=;
+	b=fC+32IxLDBlfl9yd29Rd5eHWrGnfe+5tF1RFPun/V69cVUqtFyHrvhc7JuUVZqloNitD
+	 6LuYa27ULmTSb/Nfs59AYSXz9Z2cLUZVC59a4hfyKcoA3u4z3Jv1ktW+y96gxZtjInN2U
+	 WFQ91X51nPxpcq/JCYk2tSFmgKHfZEkVLWjc+RDgLDNsy1V75qaOLJU0NuRi4Xbs3vij9
+	 bYsPnFs2Dmb2iV2S2h20X7d0uZCdMKZ3IpfpHhiL+R67ui2hP8VZXal0L7wGzf9KwWM75
+	 wjNrAyvxHSNLcok0kMaeop325v8YGCwUjfRQiAuJfmWJduRoaT/Ivd/0ZL9wnikqyGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTQorBlQ;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ynh7wo/Y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C05B606A69C
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C05B606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA134606A33C;
+	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vTQorBlQ
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so1249686a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:40:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698423; x=1798303223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-        b=vTQorBlQIYsauo9UJCMX8Xyh2oxgGB7kAOoaw6Jrx54u0oH1sCcvqqc8A55nL4P9N0
-         XTX9/FIj8sPYCYm/vzrmuK/kZzMCWePgJKkNVJRKI01zZqkikU0Qg2YNaQ3Xr3tdeuYm
-         /d9V+WEkPTUnGfkjlwDRfJi4QY2c7qZwJvZZ6OTx8ZMcIXwrjO4pSmhvf3Zf151bIGxY
-         cv2Wmj8xZZfpm7e2CLFrGTM30ODcihUZ6AZIFB9j//U5H7eCA44NEANbpbFgtSxsc6sH
-         er7jRzEmIbwNIqwOomnAItVpTp34sVU76qZA+JpVObs8lVYIJhrlOE+EntG0uSoeTJAw
-         95OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698423; x=1798303223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hI6zR279gv03ss+I5IVfSJ5hQ6UfE4rFm8iVxyKh0f0=;
-        b=NgrO2h0x7i3v3r70+DToTk/BbKyA2p+D5nk2z6JTYDlwDdqBM/03SS41EsWYACtLWI
-         xWiryYD6+qWoI35x0W6G0xYSW1LSjF1pdIGOtfbuLBUjN1qPwFy9z0SU3vdGyeCXsXFM
-         XrQNItcfxH8Zha3Zrjsz48IylhLFEMZ4BlXlrCPV6A0WNpeDdLxeyrG+NgPHL6Lq2c5M
-         NwnGUZ5X9hXqDnpF4NkG+/KMA9CixzOKggdPC3kz2BaJnqxwSlOW4gzbDAEHN/BoYQD2
-         +8a87PORQGeswVf2VWIoav1YoOemZDBAkaiURupCAd6cTC2br1GvKfrY0v8TXAcYzGu5
-         FLMA==
-X-Forwarded-Encrypted: i=1; AL+hErHeli/c3epA3z8Iu23urajswxFQ3+AGDGnBVENR3IrLTEIxkVJs/mukVC4nOpOq7tzDvfq6stjIpUZxM5A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcp5yIpz3VjzZkXFEIpUgES2MH7nFVCXv6iyTHo+H+UXZOK+Id
-	IAB31m0pcIooBS6CAfoV3Dffyab/UQWlQZPqkJdvjIblPJe8wq2CN3mV
-X-Gm-Gg: AZFdTZfdBQGHbd5PxqyVE4x6l1fVAWQofpk9u0TYXFgCqpQ7oRT369aV9WhhfyAEAkF
-	hsvX9Z8i8idtAPGLn7DZVhcprvEjLUFxoz4Sm1BgULSAUceap5f0Ty9R4nEnPNrnvWAn57gUuVi
-	Oi3xrXjEIsh8qxQaMW+4RDpli5KRnX4PPModFN3fFT2SkZHrktJwHYiNddqkz7YJQCdgzxMskO1
-	kwLqzf1eScazNXfpNsL5V+8UJTpYwsz7ystGiIut2cO/ss85DGg4a3nvKi2BnEbGx+sNB6XL+1I
-	vAnBWsfr0XOvzPwT9ks9rFmIor3Wi9oD27rTAq+fa3aHKjG4fk7VQQwKiclnoBOoTRpZWN1o8De
-	/b0e/rt2xySYKkf0Uju2eo2wXwZyEivHMM6m3egJPEBXUVCyexj2A4h27lgXTgSayZXpz+JHEtM
-	seQ+YcAaF0b8cWJdfrvup7Or49iGYc8M/vKoLrrSUrdvSa3mOcc9yXy63bJfnlf+CnaUo87NysA
-	ODzMFR6XsYZWlxNs2uS6CSRUrZlvKw60eVBxQAVcCpnZmWC98LLEu7SvQsZZIUsheGzW8i40MD8
-	5BnyyckwQMp3kcL4zqB2+XKiyRNG4UyjIB2cqXOv4xUCUObT77iJopC+kvQPVvN7eWKO8XZ2Oow
-	=
-X-Received: by 2002:a05:6372:45b3:b0:425:18ab:c430 with SMTP id adf61e73a8af0-42cb3a8eea0mr1895371637.10.1797698422899;
-        Sat, 19 Dec 2026 08:40:22 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm1918204a12.0.2026.12.19.08.40.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:40:22 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-afs@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 2/2] afs: check afs_sleep_and_retry() return value in afs_select_fileserver()
-Date: Sun, 20 Dec 2026 00:40:12 +0800
-Message-ID: <2f43cad2a65d89993ec77a85c8a221fb4476735f.1797697006.git.zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <cover.1797697006.git.zong.carry@gmail.com>
-References: <cover.1797697006.git.zong.carry@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ynh7wo/Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774271F000D9;
+	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797698434;
+	bh=HjKVDCmWHUxAmxJCJDj/nCZTV1h92BdiTXvzEKzIrVU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Ynh7wo/Yg5GC9t13IpDTzYBBkk3HUBwlRrdm+4qzImItcQgWghZ99gcQIopBcWTXB
+	 1IbKaJqhgyzz2OEVPz/vuDeNC42Wqte0GkHwm5098ziQCCcnag43BmSeaVkbFicovz
+	 nTCHBYUSivKoaosG4hm9jGsLaVfxknWJoJV6IV/15MvJEN0VxnqrSAk5ZvtbTzJucc
+	 r4zWWX4QOJz93NwqJ9zJCuKD5GkY+kfZBq7hoNtcDiMT8F4+cKNhrMEVIONp0r9agC
+	 0GCf/x0nYIgbNtaJXjdcSoit7DtMNcMBBpBHoXBNWGtcukLWuGvpYFCh3H0nhNV39q
+	 WfwASd97jaLoQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB6539D0C2D;
+	Sat, 19 Dec 2026 16:40:34 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,60 +54,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2 0/5] net: ipa: QSB_MAX_READS fix and IPA v4.1
+ post-review cleanups
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179769843304.2390732.8210905861016843701.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 16:40:33 +0000
+References: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+In-Reply-To: <20261214-qcom-ipa-sc8180x-qsb-v2-0-7d2f24402a73@gmail.com>
+To: Robert Ijtsma <robertijtsma@gmail.com>
+Cc: elder@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, konrad.dybcio@oss.qualcomm.com, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
 
-afs_sleep_and_retry() records -ERESTARTSYS and returns false when an
-interruptible retry sleep is cut short by a signal.  One caller in
-afs_select_fileserver() checks the return value and jumps to failed:,
-but the other two callers (the RO-volume update retry after
-afs_update_volume_state() returns 1, and the no_more_servers
-AFS_OPERATION_VBUSY retry) discard the return value and jump straight
-to restart_from_beginning:.
+Hello:
 
-Although rxrpc normally rejects the subsequent call with -ERESTARTSYS
-once a signal is pending, discarding the return value causes the
-rotation loop to tear down server state, start another iteration, and
-occasionally emit an extra RPC on the wire before aborting.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Check the return value of afs_sleep_and_retry() at both sites and jump
-to failed: when it returns false, matching the existing third call
-site.
+On Mon, 14 Dec 2026 22:35:43 +0100 you wrote:
+> Fix a register-encoding bug in ipa_hardware_config_qsb() uncovered during
+> review of v1, and address the remaining post-review comments from Alex
+> Elder on the SC8180X (IPA v4.1) series (commits 46cc04db0cb0 ..
+> 294cb48bac47):
+> 
+> 1. Preserve the DDR master's GEN_QMB_0_MAX_READS and
+>    GEN_QMB_0_MAX_READS_BEATS fields in QSB_MAX_READS by OR-ing ('|=')
+>    rather than assigning ('=') GEN_QMB_1_MAX_READS when data->qsb_count > 1.
+> 2. Set .max_reads_beats = 120 on IPA_QSB_MASTER_DDR in ipa_data-v4.1.c.
+> 3. Drop the unused group 2 (IPA_RSRC_GROUP_SRC_UNUSED_2) HPS_DMARS limit
+>    in ipa_data-v4.1.c in its own commit.
+> 4. Expand ipa_mem_local_data[] to the multi-line struct initializer style
+>    used across drivers/net/ipa/data/ and drop the AP_HEADER comment.
+> 5. Align copyright, field indentation, reserved-bit comments, and
+>    register-offset ordering in ipa_reg-v4.1.c with drivers/net/ipa/reg/.
+> 
+> [...]
 
-Verified on v7.4-rc5+ (d14d00a5fea1, with CONFIG_AF_RXRPC_IPV6=y) by
-sending SIGKILL during a VBUSY retry sleep; compile-tested on afs-fixes
-(d748d741920f) with KASAN and -Werror.
+Here is the summary with links:
+  - [net-next,v2,1/5] net: ipa: preserve DDR QSB_MAX_READS fields when configuring PCIe
+    https://git.kernel.org/netdev/net-next/c/28180aece46c
+  - [net-next,v2,2/5] net: ipa: set DDR max_reads_beats to 120 for IPA v4.1
+    https://git.kernel.org/netdev/net-next/c/a2684fdc565e
+  - [net-next,v2,3/5] net: ipa: drop unused group 2 HPS_DMARS limit for IPA v4.1
+    https://git.kernel.org/netdev/net-next/c/28bce8e1b31d
+  - [net-next,v2,4/5] net: ipa: clean up IPA v4.1 configuration data style
+    https://git.kernel.org/netdev/net-next/c/3693413e2a71
+  - [net-next,v2,5/5] net: ipa: clean up IPA v4.1 register definition formatting
+    https://git.kernel.org/netdev/net-next/c/44e10c9c7a05
 
-Fixes: 495f2ae9e355 ("afs: Fix fileserver rotation")
-Fixes: 453924de6212 ("afs: Overhaul invalidation handling to better support RO volumes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- fs/afs/rotate.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/fs/afs/rotate.c b/fs/afs/rotate.c
-index 32c8fd1568c5..012ab5fdf81b 100644
---- a/fs/afs/rotate.c
-+++ b/fs/afs/rotate.c
-@@ -197,7 +197,8 @@ bool afs_select_fileserver(struct afs_operation *op)
- 		error = afs_update_volume_state(op);
- 		if (error != 0) {
- 			if (error == 1) {
--				afs_sleep_and_retry(op);
-+				if (!afs_sleep_and_retry(op))
-+					goto failed;
- 				goto restart_from_beginning;
- 			}
- 			afs_op_set_error(op, error);
-@@ -685,7 +686,8 @@ bool afs_select_fileserver(struct afs_operation *op)
- 	 */
- 	trace_afs_rotate(op, afs_rotate_trace_no_more_servers, 0);
- 	if (op->flags & AFS_OPERATION_VBUSY) {
--		afs_sleep_and_retry(op);
-+		if (!afs_sleep_and_retry(op))
-+			goto failed;
- 		op->flags &= ~AFS_OPERATION_VBUSY;
- 		goto restart_from_beginning;
- 	}
+You are awesome, thank you!
 -- 
-2.49.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
