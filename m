@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722003;
-	b=CiS7X6jXYK3nl9DHISmmDW5EAaSEduikqCfrPNozChJEwl3RzYxF5ftIbePLtGLfMr8Y
-	 MAKLmpy5qsNS6ygfTS9Rnou3FCfVbuNat/55e2ZHSwLTne+GcME9i7M2YAyk23ccUf3bt
-	 Hq0/CioN1Rnhs76VEwdOLNMjQGJdeRkgixV4AP33rFg8fkLlAs85VFEMY5o5c+ii219Ot
-	 hWz8ZU99oqicfQ72hWt22SqSwNlrh54r/hRadBOtHhydEJFFVVyVSRkyk9gXhG3nVJD8e
-	 7wzu+azFZpIEPx2C/qovdtsc36uGnkNDcrLP+hj4avZueIjJ8dzp2ROA6qotXs9OZcA==
+	t=1797722033;
+	b=b4pQOW3o2CtupzGkLFTUEFWTZ15oJi3RJE4EyjngfGgmmgWdvYm9jIkywMwFpAChIn6R
+	 yhP+z6pypyftOeH+GotsJDuKVMvNBNZZFr2lGC2l9Ca8odiQDW9pvWfNDOMbcLSzaQhhe
+	 N4IZFpB4oPBOw6mdp9Ss0cxSeu0TOD3ShHye6uQ3xfThcu/6oGp/+ZboFN+DtLY3VWwe+
+	 1ZqIIBvqq2dATtwl7IZF08f3YHwuZqMWni9zCk0osaY5bvVRZlepXx++ROcifTqWtzrIy
+	 uoPkwHBlZy3KAh5mc8CxFc0zDSFmBfUlnL+AtazHjrT756UJglneo8fjp0aHem7KFrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722003;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MqdCTlrJu4cd7BgQPozgrzUBnah6PwBRRIC40QvOFAY=;
-	b=AUQrGYRp+CGXU7Ae660GIBR0z3kK7g6KnMIp37TCm9Km4uxG/XZlLWyNytobO3ieoMaE
-	 o8yFunoKB6tXDBQditq9glnK0hD4qpDi6DZX2IulM1i0rRERVxnnhRkpEIk1qg+db+S2Z
-	 gh2DoXnRDNvkIz1ollQ1l8z08vXjH49CunZOARUt9y2yjb0jxnMGPkyXfzIEosUz+hUNP
-	 kAR8rXe5ZBCNDkYu4IEtyk3q6rjoSUxFNVKh0aPxLkGv98MGgMnoLQA3tChVihX4RcqaK
-	 6CrFGEnG6txuK/ziC54DlilJwBQCdpGKdkIqxDzJAIqcBODqYCmUBbZ2q6mAarnJ7hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F+OC8VXgoJ6iUCwYvjPv0g83acJlI5qGBS6l12WCj88=;
+	b=LmxTF2M12fF3ldC1fJhq67vOCqr4t51mEMfgFEd1ytkOKtnadCrhIDbldXN8Gp+lPwRs
+	 b1F5i/rUkgQmQlNRhY4xZ5HOOZoLCKKA7CK3cR3AMrVp5befxwhe+u9gnM6nO4IFxM2nk
+	 t370bUJlkg0mCA6MpurrQyzqrk89wUGJPMPeUofB5qsiQKCkNGmXJ3l0dSSaToKkDJBb9
+	 b8IyRBo2AcAv05obbDZNCaSlxyM/DRtfQjWdLHbBmwoOCoy1b/sXwu23Osoav9jbHqcy5
+	 RZYCqGRepqBf4/Yqj17JvgxmqXuC8RPk7IdH6TNtkfJ7IvrM174LkAe96sNbCAp6SRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=U0DMomE3;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNQXzjlv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A74A606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A74A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6B0606A32F;
+	Sat, 19 Dec 2026 23:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=U0DMomE3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797722000; bh=MqdCTlrJu4cd7BgQPozgrzUBnah6PwBRRIC40QvOFAY=;
-	h=From:Message-ID:From;
-	b=U0DMomE313xA0IMpXxYgcpKc1cgOcnFH+j5wN+KRzGSnCyk4ATN4BUhZPaojFybeu
-	 qt4L7OA4pqpBfcyF7ivosnGv8gqNh1ejocojIEnmQdqDAL1bzkVuPTH3Ajy7l0G1dj
-	 0JE/fOGhYbtpEXMEtZ8NIklpgikuP3/UElyNg9u8=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 78D55C06AB;
-	Sun, 20 Dec 2026 00:13:20 +0100 (CET)
-Date: Sun, 20 Dec 2026 00:13:20 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] selftests/nolibc/test_malloc: always free array3
-Message-ID: <aycPkJCAJNgfbvPu@1wt.eu>
-References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
- <20261219-nolibc-test-resource-leaks-v1-1-8152e297c9ab@weissschuh.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNQXzjlv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CFAD1F000D9;
+	Sat, 19 Dec 2026 23:13:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797722033;
+	bh=F+OC8VXgoJ6iUCwYvjPv0g83acJlI5qGBS6l12WCj88=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=NNQXzjlvfNxj9xQ/No1nVHvsFlLe0kLDfZK2okZl+pcBlIEMtCNP7eS00tqoZdLsk
+	 vMB7BKzU2/4/ss0ROYCcpzvZekJQDRo4xowq04WfIBTHtrsCNVyfLWDeTEwxmTs2Vj
+	 La68BSj8lhMN2TfNgJ/YuCU3LsJFlWDCqgLsfc1AGclQ9BwjkYofVlsD8SYDL/RZ0G
+	 W8GUBdsdghYbR7j3KabFF6zMsbXA24Hb5rRZhzJEBP3JFjSl/Jl5IotT78E51MVYaH
+	 U8vk7NZsV4dCLv3Cm3RgeHmtLocHZE3EfhjTuiPdvBtqv80G5L9om8bHVWLUaB2o9g
+	 H0OWQlSBzMxyA==
+Date: Sat, 19 Dec 2026 15:13:52 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Cc: vjardin@free.fr, Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Donald Hunter <donald.hunter@gmail.com>, Nicolas
+ Dichtel <nicolas.dichtel@6wind.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ =?UTF-8?B?QXNiasO4cm4=?= Sloth =?UTF-8?B?VMO4bm5lc2Vu?= <ast@fiberby.net>,
+ Danielle Ratson <danieller@nvidia.com>, Willem de Bruijn
+ <willemb@google.com>
+Subject: Re: [PATCH net-next v6 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
+Message-ID: <20261219151352.1a56920c@kernel.org>
+In-Reply-To: <20261219151215.0591f141@kernel.org>
+References: <20261216-for-upstream-lisp-v1-v6-0-93df2392ef17@free.fr>
+	<20261216-for-upstream-lisp-v1-v6-1-93df2392ef17@free.fr>
+	<20261219151215.0591f141@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +70,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-1-8152e297c9ab@weissschuh.net>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 11:28:02PM +0100, Thomas Weiﬂschuh wrote:
-> One error path missed freeing the array3 allocation.
+On Sat, 19 Dec 2026 15:12:15 -0800 Jakub Kicinski wrote:
+> > +LISP DATA PLANE DRIVER
+> > +M:	Vincent Jardin <vjardin@free.fr>
+> > +L:	netdev@vger.kernel.org
+> > +S:	Maintained
+> > +F:	drivers/net/lisp.c  
 > 
-> Fix this.
-> 
-> Fixes: e70a7bb57559 ("selftests/nolibc: test the memory allocator")
-> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
-> ---
->  tools/testing/selftests/nolibc/nolibc-test.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> index a924d53260fd..249a4e210cb7 100644
-> --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> @@ -1990,9 +1990,12 @@ int test_malloc(void)
->  	free(array2);
->  
->  	/* The contents must be contiguous now. */
-> -	for (idx = 0; idx < sz_array3; idx++)
-> -		if (array3[idx] != (int)idx)
-> +	for (idx = 0; idx < sz_array3; idx++) {
-> +		if (array3[idx] != (int)idx) {
-> +			free(array3);
->  			return 6;
-> +		}
-> +	}
->  
->  	free(array3);
->  	return 0;
+> All the files you create are yours. At a glance you missed
+> selftests and docs.
 
-Indeed. While leaks in a test program are no big deal, it's better to
-address them if they trip on reviews, and it also helps contributors
-figure whether they added the leak themselves or if it was already
-there.
-
-Reviewed-by: Willy Tarreau <w@1wt.eu>
- 
-thanks!
-willy
+Ignore, your LLM added it in each patch, sigh.
