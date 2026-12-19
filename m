@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644033;
-	b=X7xEJokXql+jU+ibCSM+FMUmNUxcV/ehJ28cyGAgQYhbgz/VvyZI1El9U9M2QLOJ3D0j
-	 k8hXX0FACzcTHJskjIuhRpsqPi5CteuTDwges2Uu07UyBL7JnrGmDZ2TN7ZDDKSIsQevE
-	 JNV8UPPcVRBdYdiIjHXeEmyp3JVCeMLPYPjiPyXjvhCAyE5E/Kz8OPo1nMwJturRH8oxz
-	 LFuGecP8bcBHXjtcypkG83hRVWMm9OAeV9mK5DnX5uTfnd+2RGiKs8ytEIpR0Jje0HB93
-	 6RwPQu2UjeWamM/G+1xlaagxVQQG5aos8x/Clj/o9q+W8HycIzniVlxkP9Y+bXkxHDQ==
+	t=1797645248;
+	b=N/OO4Q4ITVwyZkgVbnKDwc/2Nk525KaBROI3ZqnEF4jlUzseDC1EbrSpipQHa0PvakLK
+	 j/VPByzgWHYAuiiWQeDm7LaAgNLyy+hwMZHMVvAh/HVcxUxRG0yJzFzdN0zbUyUhsvca2
+	 n3Nik6cphnQs6eo/fqXldrP4x12jbubNXSh42QVo4tlDwIyRvrcF0r9m0E6wtPArUnBYd
+	 aPEDiro9ulx8LntVV1BPXePv3rqq/OSpnrJqZeCsrsaK3WMs6IMN1V1nFbxn7OB9MLaeH
+	 7kyN2MH/yhxnx/95mkIfxeTifOasCDjArYkm5ZI3+f8hOK79wpHVUwfpD4h4Q5y72TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644033;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=+m176GANoq7AFRFZF3UNz6R0RfKw524nx8qHKQf9550=;
-	b=wkQSVFDflJQgR0eVFJOXJD0EiYYx4eCmvSPngXrVf5sPl6PPbQJdCocb7tagPJSReW7J
-	 +k46xBnAFfUnBa5pM16RoLNFYwHY4K/kqAxUG8zqPXen8NBRGztVRD8xs0lI9Ud8/IRct
-	 4Q+xXp/RZmM85AIz+J8sJJzWPzGXX0UHPasATvZQ2FqFTnK2PZM9DA822BGQVnhU3musy
-	 y7NI3+Do7+5abU3AH/tyZJOlCieNC5CbMyJE7YvV20/EWvVezLMI1/JkvnrHCBkqyih5y
-	 2AP4Wy5UEH2iFZldOkipLDugzT581vCkWNIuGe8t9iGy1QmKsQTxtQgIiZsJdfrNGgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797645248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
+	b=E4xVPFGiqs/u3GvjwKXNq3iuxDMZeFvnXtuR2IBt8blsm6WT/hEE4GqZ7Wyf/h29cc0I
+	 uy2U4Eq0+I2lsZbtlmFNcg1DHEAEJNQloiH5t2DEuQrXLcoqRLCc72GEDdntXSDgt2Lpy
+	 Gp3TE5RkNSfJR6Unjr5rC1bJrpNZL4zBUTWAlaLJqybaSTtRTwhpfQdGyyLd51pFRoRNJ
+	 79oSTy3Pzr/I60Dv4V4AreawGgaIuPpCaCCtQeRPV6ozYWWdNk2lajtuSW067f4thSxvX
+	 EVR6T0PRrWSP34ckIL9j0ueKv8T91nyV/4Ruz3BUe7yYOLQhLH7BlGCaWQpoMndk0CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Q1xQ03;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jJKh+2gI;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C0E606A32D;
-	Sat, 19 Dec 2026 01:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6DF606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6DF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+Q1xQ03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763E51F000D9;
-	Sat, 19 Dec 2026 01:33:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797644033;
-	bh=+m176GANoq7AFRFZF3UNz6R0RfKw524nx8qHKQf9550=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=N+Q1xQ03pvAxMHxbdzPTpruI7scoA2c9BJLCjz/RRbeMHCXRdYR+h0dsLf6g5lw9k
-	 2l8HVBdg3fa4nuN4e3HntbujpBhMLhzXjyjo77c0EAeDGwtNQUF/qlZ+f0HlOTRDv+
-	 +q7vzs+y9Mdn8rNaMCWG+uopXgSn9vUPIuOdmLyM12DaYTq/i+MJI7S/U3hIvR8YbL
-	 LiZlH+njBTm4zxqYvFIfrDiqUTwSqzxEp6NuFZ8FBUPyAA4s25xxc9d8+gdtUjpVKV
-	 xhjbbvrrelafLEuNnBi/pGq8wTi00uA/Ma/GDP68GxSGTjMun/mM28YWPH2PUUkK8c
-	 QB8xFHSiU/Taw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 3A9EECE0503; Fri, 18 Dec 2026 17:33:53 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:33:53 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Zhouyi Zhou <zhouzhouyi@gmail.com>
-Cc: rostedt@goodmis.org, Masami Hiramatsu <mhiramat@kernel.org>,
-	lance@osuosl.org, rcu@vger.kernel.org,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Prevent Tasks RCU stalls during trace event
- updates
-Message-ID: <d6e78fe8-d12c-4223-b272-de7dbd262504@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jJKh+2gI
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b60129a46eso2538112b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:54:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797645248; x=1798250048; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
+        b=jJKh+2gIqL0B3/dPqdO8lJSLnTNSU7TTj9K6PaOuZfa0xW+6uan/ws1som+q9lZ4qJ
+         YDc38Ek3nyP8DDBJOBDuflJj7z4mpmdZmxBJm63TPOp494PfbLyND70JxXsXtZ/EWa+s
+         TyCgzOBRLwZrEvNqxy4QS1MV8ZZ/9PlSOpXMUT9mp5PAIqtk0M96p61fywYJz+/jCnMF
+         Tr7kzn/aS9UbWSU+HR5ORwFkqDCrJ4BVsSFzqXEf0hNm+IEB6et3VeJHiAV6fe89XIXg
+         A0CoQ3tgf0xrPZYp8vpoObp1VCRv2+pL3cyI0ka9eJFD6HDwO6lCtfcDTG3y8w7+q1bT
+         yDtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797645248; x=1798250048;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
+        b=stkOahAlCwbYLW3K1vabPwtAxa36AfAhJGxsdZKxLOqqulj8iwFrHL74gEk7+s5Ayc
+         +1Ms4/SlFBcx0YFUMRCFaK8u+ZxJFm1adtszhIr4qo9G85bzfptSR0uQogOikQRBGGWf
+         HkXI2EpJJF3Uc3NxxL1Uc4HlSWs7JE+NjdzHMZJnKkaGD+1DXv8Z8x7Kx4/Vhw1Cxk6C
+         7C0B3UaMtfRsCoq7au7K7lNts45ai5R3VQDofG50dGpkw4RAG7Uy5v+WRf3+JlKQJbWo
+         gYzGJjU0oZGNuznNTCUC1WlCeuCrgmvfv4CFn+p/kuEioCFGuM2XwKN7y7+1no8pTgQX
+         2JqQ==
+X-Gm-Message-State: AB4q+uFcxSFaLVaXVF3YdGErVJyjs3COxldK7H0te/ArFRtRGUkBkhK+
+	5FjHlX2m6dsR8GViqxSEVTSzVLF0Im4ERq7w7NGzKGXER8tAUUPdupZH6Qh81IydQQg1O5P7M0s
+	3lCyjADS43U/63t2znz1YXokadf23+FqgplnZLrO+sgfc6DnjS8M/teIs3LkFLmO+qGLCcxgD2U
+	ar52D4PJo+IVpKO3biasVKw+c5D1lnT4tUDdJxMJfoVC4k3yN9
+X-Received: from pfbgq27.prod.google.com ([2002:a05:6a00:3bdb:b0:8f2:3cde:4f53])
+ (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:4fc9:b0:89a:8a44:5db5
+ with SMTP id d2e1a72fcca58-8f2461277cfmr196958b3a.44.1797645247298; Fri, 18
+ Dec 2026 17:54:07 -0800 (PST)
+Date: Sat, 19 Dec 2026 01:52:39 +0000
+In-Reply-To: <ayTduu5ftLA6KXVt@gpd4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,59 +77,189 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218021005.3859623-1-zhouzhouyi@gmail.com>
+Mime-Version: 1.0
+References: <ayTduu5ftLA6KXVt@gpd4>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261219015402.2067499-1-jstultz@google.com>
+Subject: [RFC][PATCH] sched/proxy: Replace proxy_reset_donor() with proxy_reset_idle_donor()
+From: John Stultz <jstultz@google.com>
+To: LKML <linux-kernel@vger.kernel.org>
+Cc: John Stultz <jstultz@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Andrea Righi <arighi@nvidia.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>, 
+	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev, kernel-team@android.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 18, 2026 at 02:10:05AM +0000, Zhouyi Zhou wrote:
-> While running RCU torture.sh (QEMU without -enable-kvm) on PowerPC VM
-> at Oregon State University's Open Source Lab, I observed a Tasks RCU
-> stall. The kernel under test had KASAN and full preemption enabled.
-> 
->   tools/testing/selftests/rcutorture/res/2026.11.25-01.47.53-torture/results-rcutorture-kasan/TREE01/console.log:
->   [   33.880621][   T85] INFO: rcu_tasks detected stalls on tasks:
->   [   33.884442][   T85] 000000000305f20d: .. nvcsw: 2/2 holdout: 1 idle_cpu: -1/0
->   [   33.888292][   T85] task:kworker/u34:1   state:R  running task     stack:26784 pid:91    tgid:91    ppid:2      task_flags:0x4208060 flags:0x00000000
->   [   33.898029][   T85] Workqueue: trace_init_wq eval_map_work_func
->   [   33.903505][   T85] Call Trace:
->   [   33.905300][   T85] [c000000007ca75c0] [c00000000031c7ac] nohz_balance_exit_idle+0x58/0x1e0 (unreliable)
->   [   33.908446][   T85] [c000000007ca7610] [c0000000002aea3c] wq_worker_tick+0xac/0x418
->   [   33.913225][   T85] [c000000007ca7690] [0000000000000000] 0x0
-> 
-> The eval map worker can spend several minutes walking the event list
-> in trace_event_update_all(). With CONFIG_PREEMPTION=y, cond_resched()
-> does not schedule. Preempting the worker does not count as a Tasks
-> RCU quiescent state, so a grace period can wait for the worker to
-> finish the entire list.
-> 
-> Use cond_resched_tasks_rcu_qs() after processing each event to report
-> a Tasks RCU quiescent state even when the worker does not voluntarily
-> switch out. 
-> 
-> Tested on PPC VM of the Open Source Lab
-> of Oregon State University.
-> 
-> Signed-off-by: Zhouyi Zhou <zhouzhouyi@gmail.com>
+Again, I'm headi1ng out until Jan, so not expecting anyone
+to look at this, but wanted to share while I had it.
 
-Acked-by: Paul E. McKenney <paulmck@kernel.org>
+This is against tip/sched/urgent only to not collide with
+Tejun's fix there (not as an actual signal for urgency).
 
-> ---
->  kernel/trace/trace_events.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 49d135bc2fbf..876d40f86064 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-> @@ -3770,7 +3770,7 @@ void trace_event_update_all(struct trace_eval_map **map, int len, struct module
->  		/* If not updated yet, update field for sanitizing. */
->  		if (!updated)
->  			update_event_fields(call, NULL);
-> -		cond_resched();
-> +		cond_resched_tasks_rcu_qs();
->  	}
->  	up_write(&trace_event_sem);
->  	mutex_unlock(&event_mutex);
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+thanks
+-john
+
+
+I've recently been getting AI review issues raised around
+complications caused by proxy_reset_donor().
+
+proxy_reset_donor() tries to handle the case where a blocked
+rq->donor wakes up, and might be return-migrated to another
+cpu. That means it can't continue donating to the current
+running process, so we need to replace rq->donor with something
+else.
+
+Early in the proxy-exec series, we swapped it to idle, because
+that matched what we do in the find_proxy_task() logic called
+under __schedule().
+
+But K Prateek noted this was non-optimal since we might as
+well swap rq->curr's scheduler context to be the same task.
+So proxy_reset_donor() currently sets rq->donor = rq->curr,
+which seemed very sensible.
+
+However, this straightforward approach ends up opening a lot of
+complications in the class schedulers. This all fundamentally
+stems from the fact that we're setting the scheduling context to
+a task that was never returned from pick_next_task().
+
+For example, a fair task (while holding a lock) might be
+throttled, and on the throttled_limbo_list. With proxy we can
+run that fair task on behalf of a lock waiter, but if the donor
+wakes and stops donating, calling set_next_task() on rq->curr
+means it will be re-added to the rq->cfs_tasks. So when the task
+gets unthrottled, it will hit a double list_add.
+
+With sched_ext I'm told we also can get into trouble since we're
+bypassing dispatch_one() and calling ops_dequeue() and
+ops.running() without calling ops.cpu_acquire().
+
+And similar trouble seems possible with throttled DL tasks.
+
+We could maybe try to add something to reproduce the class'
+pick_next_task() eligibility checks, but I feel like the
+simpler fix at this time is to just go back to switching
+rq->donor = rq->idle and setting resched.
+
+We do need to re-add the yield protection, we had earlier
+since the idle class doesn't support yeild.
+
+And as Andrea pointed out in discussions, this does mean
+we effecively charge idle for the time between the switch
+and when the rq's cpu actually gets back into __schedule()
+
+Signed-off-by: John Stultz <jstultz@google.com>
+---
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Ben Segall <bsegall@google.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Andrea Righi <arighi@nvidia.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: David Vernet <void@manifault.com>
+Cc: Changwoo Min <changwoo@igalia.com>
+Cc: Tao Cui <cuitao@kylinos.cn>
+Cc: Peng Huang <penghuang@google.com>
+Cc: sched-ext@lists.linux.dev
+Cc: kernel-team@android.com
+---
+ kernel/sched/core.c     | 30 ++++++++++++------------------
+ kernel/sched/syscalls.c |  3 ++-
+ 2 files changed, 14 insertions(+), 19 deletions(-)
+
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 4fa1c4b37a67d..7014393fdb716 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -3831,21 +3831,15 @@ void update_rq_avg_idle(struct rq *rq)
+ }
+ 
+ #ifdef CONFIG_SCHED_PROXY_EXEC
+-static void zap_balance_callbacks(struct rq *rq);
+-
+-static inline void proxy_reset_donor(struct rq *rq)
++static inline void __proxy_reset_idle_donor(struct rq *rq)
+ {
+-	WARN_ON_ONCE(rq->donor == rq->curr);
++	put_prev_set_next_task(rq, rq->donor, rq->idle);
++	rq_set_donor(rq, rq->idle);
++}
+ 
+-	put_prev_set_next_task(rq, rq->donor, rq->curr);
+-	/*
+-	 * A pick that dropped the rq lock checks next_class after relocking to
+-	 * catch a higher class wakeup, see rq_modified_above(). Don't lower it.
+-	 */
+-	if (sched_class_above(rq->curr->sched_class, rq->next_class))
+-		rq->next_class = rq->curr->sched_class;
+-	rq_set_donor(rq, rq->curr);
+-	zap_balance_callbacks(rq);
++static inline void proxy_reset_idle_donor(struct rq *rq)
++{
++	__proxy_reset_idle_donor(rq);
+ 	resched_curr(rq);
+ }
+ 
+@@ -3890,12 +3884,13 @@ static inline bool proxy_needs_return(struct rq *rq, struct task_struct *p)
+ 	 * Dequeue @p from its scheduling class before resetting rq->donor.
+ 	 * In particular, sched_ext needs to end the donor's running session
+ 	 * and clear SCX_TASK_QUEUED before put_prev_task_scx() is called by
+-	 * proxy_reset_donor(); otherwise it would reenqueue the blocked donor.
++	 * proxy_reset_idle_donor(); otherwise it would reenqueue the blocked
++	 * donor.
+ 	 *
+ 	 * Keep on_rq set until all donor references have been replaced.
+ 	 */
+ 	if (task_current_donor(rq, p))
+-		proxy_reset_donor(rq);
++		proxy_reset_idle_donor(rq);
+ 
+ 	if (dequeued)
+ 		__block_task(rq, p);
+@@ -6891,9 +6886,8 @@ static inline void proxy_set_task_cpu(struct task_struct *p, int cpu)
+ 
+ static inline struct task_struct *proxy_resched_idle(struct rq *rq)
+ {
+-	put_prev_set_next_task(rq, rq->donor, rq->idle);
++	__proxy_reset_idle_donor(rq);
+ 	rq->next_class = &idle_sched_class;
+-	rq_set_donor(rq, rq->idle);
+ 	set_tsk_need_resched(rq->idle);
+ 	return rq->idle;
+ }
+@@ -6937,7 +6931,7 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
+ 		return;
+ 
+ 	if (task_current_donor(rq, p))
+-		proxy_reset_donor(rq);
++		proxy_reset_idle_donor(rq);
+ 
+ 	if (!p->se.sched_delayed)
+ 		block_task(rq, p, state);
+diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
+index 0ec401af80d12..fc91305b81c0f 100644
+--- a/kernel/sched/syscalls.c
++++ b/kernel/sched/syscalls.c
+@@ -1344,7 +1344,8 @@ static void do_sched_yield(void)
+ 	rq = this_rq_lock_irq(&rf);
+ 
+ 	schedstat_inc(rq->yld_count);
+-	rq->donor->sched_class->yield_task(rq);
++	if (rq->donor->sched_class->yield_task)
++		rq->donor->sched_class->yield_task(rq);
+ 
+ 	preempt_disable();
+ 	rq_unlock_irq(rq, &rf);
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
