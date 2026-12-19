@@ -1,93 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797664257;
-	b=xNtpG3W/8sWolGE3sjrQGKIfLFgClpnqyaGaLdA0nGuUXlAKvzJxJTbopJHk3Z06ZdZu
-	 1xzN9U66Wy1CCvIbChlOKTd54RgnKSX35NfjJqH6BF0UQ5qCdBO7zUs/Ym0Y/Y4ut9YWi
-	 L540CQL0wHEAXqyfH7OoEznoWo9ppOwGRv76us2eEMjmzGSt436qYwXs8/1jHsUmSdLwU
-	 wmU/xLyUWVbwZN0ogjPHyTjIXLUvKhQ3YDp3GziXH/Y0+nBbdGfauksOJ1R0xf8ORrzXS
-	 x0x6Q16Ij7ZGc1AcJMFRGIiVVDznTW8pnarEhn54plxKoXEEO7xrVcTnCmeRHD8FTSQ==
+	t=1797664626;
+	b=wYa/txVxKnZslgmcm6xzSW9ofeiD52N4Wb5DOvI+QMSTFNNsgBB/7kYboWomK1okWbBi
+	 AxPUA60jac/GScIHeid+XzmVEYlvnPTmwzfHe3Xvhx2T+URuZJGaXUj7h9OJ8QP/gRc3k
+	 F7efhVIJN4oPO4/+pDsC4sUZyMRChrCcGmJ8v3fyGyJkPEl5wg16gNGWI/hTVgic8dval
+	 FN1yQHxIe0Gk0LGkVNcXCbzjouekx5EUUZMzZ1M7A0AFpX4DQOEeQdT5IFiD8jyjG9991
+	 mjEDG3mr8DwcqqkoKY3YwBzyh+PvBpGGoV6hdhLJsqJdGEolGtOhUrImX/vSvAwYMoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797664626;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=R29GozejCQEX9Ubs1hOE7nwbU2vtuU6tB4bgsUAlKoo=;
-	b=5Wm25JNj5X89wPs10IaeKeVAISqvNxBfaAwSfc7REryfHyFtlhKI3hKI7WxRiZVvhFPj
-	 B5k50XACq1rP06BrVjWaNZZK4eTwK/JVv0kK64l4FWZAXyRUeNW9I9SZ/2akMBLLgf2pf
-	 1rjDdBiNUuyiln9CO3MiwAAZr7b9P39fMfyxa8Z8XQ1wOUlE3IitVDQsSLAD4teDSG2lJ
-	 qEzI5b5nbg/C14z+y5oysw26xS79cO5vRelFA+Fo/osW+vpQdCXSYDXe90vOXVnM3uLuN
-	 Da+V7VXnBkgIpccjp01NjulNQGake7XxQifhVzlktkpkf2P0BYbGujMF3J6+NnrVxcQ==
+	bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
+	b=OPd52yZXyM4DtUp9jb2WVcpdxOMiOyBWyQQjWh96ZYOG91GpK1OyfZQLW9/54SDvG44V
+	 VSwkpurzxK/5nLOrA5/DgkU2CFcItz0IH9CHp2vTQAewxim302iHHxBbL1JpPxAjzKBXC
+	 DN4yJspSysWQQaa3kgkquHv+XLBTNgN409F8IEedYzvR5N68scEFwLWFxOmL1BE+ENYRe
+	 CkU6kMei2lmRdIfmSwT9whk/1QOK1nSOBIZj2l/JGBEhijQ5BSZ700uyZL9NVLt3bFrOn
+	 10bgPJtCUYXOp1xx1Gs80oH9LMVKZgd8IiK2fkni7AKkMOaENMJTEdLR7h1DBfdY3pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X6V+/eJe";
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="cGG8ns/F";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D385606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:10:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D385606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC62606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC62606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6V+/eJe
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1121031a91.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:10:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cGG8ns/F
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ed8035aad4so746008f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:17:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797664256; x=1798269056; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R29GozejCQEX9Ubs1hOE7nwbU2vtuU6tB4bgsUAlKoo=;
-        b=X6V+/eJeRrFg/w2vnZlBq/LKRq3YvMN5is9goh87xRQIpfYhXN/pRJceyIAJjvVyM4
-         EpSeCrmhnkOWz52zsZFMEIQYDxC9VbL8ee40g5NomlngJGiqArXuFbKhdIOQ0JIsziXE
-         tQlK82F0jVayxTobynoxj3WQGgOidLuaqMnn0UNSo+rFOKfXQkkgNSaHb1iHODuRpv8X
-         1qJtj2Lbu/RMx5tAxKpGZPJrkuIIxshQh1c5ROPdVren9VgY2y6R1U7wNAwXWptBg4GR
-         m6Q67O67NqNTMk160Ca1C2XQE/GWap66tWrHyPDz+dYcO3JbRFyfDJ4wxKuk/FjvqyOn
-         5+fA==
+        d=linaro.org; s=google; t=1797664623; x=1798269423; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
+        b=cGG8ns/FUX3EohCrLpoWAbGVGkZm7ZHm7lG4FySDgbriz7mYMJK3ovg5M/NvXMnb6u
+         Dv/Q0rHfCrTD7ET8FQkHHcNauXPYnc1920MzPQjFFV1nTGt1eq1qCjBrZpAax+4ibSmh
+         2d2i4/nyIbOvWnHbu0wC0gtHanmfKI4ukLUkk0JRMZ0UKHDxdhv2xHf2GxIwRm8dpXYn
+         g4hv0F0LtpHYw+9+PFsBCoqw4ySTRVXuHsnr26nvUMi2hTlm9pLgrb09aPSEi6bTj7dQ
+         uSC8uBI1xdHd3pRYcxSdo8jiz5N3ZL6JzgJ/DNYKCHH73nHlIQblyzOxD7FgUwgCNBI/
+         1HXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797664256; x=1798269056;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797664623; x=1798269423;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R29GozejCQEX9Ubs1hOE7nwbU2vtuU6tB4bgsUAlKoo=;
-        b=wEag6Gj/r9i+jLfPOWaDKiwowOIav7CCXhho7gdg/yJlTcJiLAubBTDbLcRJfAHqW0
-         I/6KCcqrmGDTBJka4RpVr5oCHIysZNV3Hm/jPbmuk4kbZ1+qaer63sKUDes8cUYcdCiM
-         pURfXctHa2x/+tYI8tngETPy98vHuAWtuODj+QVXC0lNx+RtIdijL1yfjVybwPxLJ+R3
-         e/1D6rTRKEVy4b+YU1h0sF/Koi25sTEN6oHp7Az7Ka8Bqxd3YHYo4E373gCzfEQ6XcHr
-         jzJiXwaNm2JyXo/ha/+da83+STteE7/AaJWDB9PbeNDD14i9+m5vDYn50HnEJ/xuFQRt
-         zcBg==
-X-Forwarded-Encrypted: i=1; AL+hErEmdoOuYIsZ7DmU0Vi/TfElBZsSYpyU7peCjuSbZpqNRCWtq/Xfgii4BzZWEZdLCtAiy39qv9S61bsFMQg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuyO1/tNx1tWJ71s4Sp+ys5o91teWlcF8uCdE/AaflpmEtrshW
-	ZZfOTauHnnN7NkUgvv8Gai66ubGlC2/Ze7aM+6L+ZkHuJVrPhyeCyM5l
-X-Gm-Gg: AZFdTZcTeO+POvCrlrufgS2hS6kLG1CEYnkZmr+K68ohM5Gh0zE0p06FjcZ3n8xtgNI
-	OGwZTf7xmI3RyveI+Q53I1wGJUkOuRF+aLpWvy9sxrQvwhAK9K0jKtFu5KRLG4Y7AdBPThdFNSG
-	z3Pl4UJuY5hSbGVitmsriLgVLHewcdehZl3f9AOBTd580PQFyAVFM4nKa0PB8nb6cr5EzXrj6AS
-	C+V2eFJJYKer+UV9mZmOyYUVWgDO9Ch/lARxgvB06Re/WqiqexOm8QWn5Fw0X6/5vyuzCg0x50k
-	RKVbz1otoHUQIvw0wsTvZOtEk8jxwYrxOVnlMPe+qO1+yryzUP8GSKHIWCQlvByvW1WCRKq5g0n
-	czk3d0JxCI3MAoL5/ZEM4Ip0++d/cD9QywU7UfqHn2tsP1y/KpSR+SrBGSTldIs7sChRcUH66GE
-	8qfcc8JubhVPc18C3DRn3jXAXqNJI4S19TwMZsPTqtSiZJL6xXqsYcUJDflvNNXX7+qFFF1p/CS
-	Zx+YFlMyfUcXTNRTM5YE9r8/SiYYH9QsHJX7s4+f+QoQHxL+y4EhJx7eZgbxi+F52wWTV+7Dw31
-	HbuGydlRfOaahBve/FJXivB9soeR5/aJ/zoGo4V0y+pREAxEzv/RlA==
-X-Received: by 2002:a17:90a:a88:b0:3b9:b44f:b797 with SMTP id 98e67ed59e1d1-3b9b44fbb3cmr574057a91.19.1797664255638;
-        Fri, 18 Dec 2026 23:10:55 -0800 (PST)
-Received: from localhost ([2602:feda:f39f:a729:2149:e0d6:f628:e5e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm2631325a91.12.2026.12.18.23.10.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:10:55 -0800 (PST)
-From: Jiaming Liu <jimmy233lau@gmail.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Nidhish A N <nidhish.a.n@intel.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: iwlwifi: mvm: fix VHT NSS encoding for injected frames
-Date: Sat, 19 Dec 2026 15:10:52 +0800
-Message-ID: <20261219071052.77041-1-jimmy233lau@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
+        b=fmTtjua3pMOAioAs2K/LYaPU6RK9AWt0sNqzgfrnwTKiuQLXzW51hLwEV4ZRGIr/yK
+         8zFgzv3Fw+te+MH0t77dz3SxOVl/X/wFHor50F2BGpYOnvUgQjxloBImorQe4wDZz2gK
+         u2VZj6RTetRm/7c2g+DTuhL117ehBQ+BW+Y7c51wS3ktDRAeReahUE0cpQClY2XiucZf
+         ++ChNP/hYiNgLxwzP9mpvs2Gp2956GaBJXS/nnwxJT/E0UxArBAa3sLICly+ULWUnfBt
+         eFSnPaNhNr8zTYpY4cA/HzdbXjA11Q4+cuehkKP4T1GQ8IfVipeNdJKnA1ln89pXLWEH
+         TkqA==
+X-Forwarded-Encrypted: i=1; AL+hErHr55p3Wy+MX3YMmfMkpxP60OlzzYMJXi9BLW372362n5y8/c4miI9o3StAvqF+faLnHG9t/g0aOMOjshM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdcV2JUQkfn1JaBVQG4TAc3OyvGwFmDyHIO8QUJtOPwlhmStLP
+	5KrbcRZCSzCi7p/44XMcIZ+PZmszYN12CpMMumo2iQ6Scf2STnh13Hlo9trcYZ8cY1Y=
+X-Gm-Gg: AZFdTZeRoiqdCq705lZ3s9CaaESoaHcHhTevzEWd6RY6GPGN3szWWNfpsZB4+lNGKkj
+	5PSxrbbVFtlXtJRannlrLBuAaB4mBRtczeyZqFh8tTYzl0UWELh2G6w9uHTwtD+cqyKXuuvcXeE
+	n5g5d7D3kE3mK30uvFgbNL3tvlbIf0gckVuWWO62mMCFn3xCl5Rb5Ho3N3nHWxI0OD1VKYAAAff
+	lGwRgyg/o0mtTfbSCdKKCkRu93LD73Hw7wRUcV389JmWQJf/RXzgARbgB5FF1R9yO9BX5gJobvh
+	NQTLqyo6Z2Ix73bgUwVx1gVh+GhfN2pnnyqdRHp0E28ngpOPAwBqorB7shC6oNOX4PD0j7IN8Yy
+	FbCCaoN/ExgNJFEskNaPjaqDfOWAoGFhYP6V8vyFIWxhNREzlXStnKPtrysz1qIVBnqPL5Qz6TU
+	HwO6Mnb8QVLvXryzQhQYjzkYc9Yrm3BETvSonpcHRTejBqbWY2s8ho4RNw8TV9VhhFLMOCyVaaC
+	wygEvt2gkgmNk/SeIbkNIHkPg8BNtpXF2OvoX5cT+M34pbQdKdDvxH9ySRt8Bx0K6Ma08tPXLBI
+	lRbvHRuGtzckVU13y1eDfIICppoOH2mmxraHouaT6nmE1lPiscgRow4VjBAt
+X-Received: by 2002:a05:6000:3106:b0:4a6:d298:832c with SMTP id ffacd0b85a97d-4eef6cd2beemr1020972f8f.31.1797664623159;
+        Fri, 18 Dec 2026 23:17:03 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm1476730f8f.23.2026.12.18.23.17.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 23:17:02 -0800 (PST)
+Message-ID: <b05d854c-7238-44e8-9352-5fab3ce94599@linaro.org>
+Date: Sat, 19 Dec 2026 09:17:01 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,59 +92,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
+To: Brian Norris <briannorris@chromium.org>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>,
+ kernel-team@android.com, google-soc@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+ <ayVn_tMn2vUQ8Z0C@google.com>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <ayVn_tMn2vUQ8Z0C@google.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In iwl_mvm_get_inject_tx_rate(), ieee80211_rate_get_vht_nss() returns a
-1-based spatial stream count (1..8), whereas RATE_MCS_NSS_MSK (bit 5 in
-v3, bit 4 in v2) is a 1-bit 0-based indicator (0 = 1SS, 1 = 2SS).
 
-Passing `nss` directly to u32_encode_bits(nss, RATE_MCS_NSS_MSK) inverts
-1SS and 2SS in the firmware TX command on Intel AX201 (5 GHz 80 MHz):
-VHT 1SS MCS 7 was encoded with the 2SS bit set (0x5317 v2), while VHT
-2SS MCS 7 overflowed the 1-bit field and wrapped to 1SS (0x9307).
 
-Set RATE_MCS_NSS_MSK only when nss > 1 so VHT 1SS clears the NSS bit and
-VHT 2SS sets it cleanly.
+On 12/18/26 7:06 PM, Brian Norris wrote:
+> On Fri, Dec 18, 2026 at 03:46:45PM +0000, André Draszik wrote:
+>> A dedicated mailing list for Google Tensor SoC development is now
+>> available at google-soc@lists.linux.dev, archived at
+>> https://lore.kernel.org/google-soc.
+>>
+>> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
+>> alongside the existing lists.
+>>
+>> Signed-off-by: André Draszik <andre.draszik@linaro.org>
+>> ---
+>>  MAINTAINERS | 1 +
+>>  1 file changed, 1 insertion(+)
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 08f70fe7acaa..409e4e1b0fe7 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
+>>  M:	Peter Griffin <peter.griffin@linaro.org>
+>>  R:	André Draszik <andre.draszik@linaro.org>
+>>  R:	Tudor Ambarus <tudor.ambarus@linaro.org>
+>> +L:	google-soc@lists.linux.dev
+>>  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+>>  L:	linux-samsung-soc@vger.kernel.org
+> 
+> Since we'll have two soc lists (Samsung and Google), does that mean it
+> doesn't really matter if Google SoC stuff all goes to both, even though
+> there's a pretty distinct line between "Tensor built on Samsung designs"
+> and "Tensor built on Google designs" SoCs (and therefore drivers, DTs,
+> etc)?
+> 
+> As a developer of "Google SoC" stuff, I don't care -- I probably want to
+> see both. But I wonder if a developer/maintainer of "Samsung SoC" stuff
+> would think differently about the non-Samsung-Tensor work.
+> 
+> Or maybe I'm thinking too hard. Information overload is the default, and
+> everyone always has to apply their own filtering (manual or automated)
+> regardless.
+> 
+> If we did care though, I suppose we'd want to split the MAINTAINERS
+> entries.
++1 for the split, otherwise one ml entry is enough. The idea for a
+dedicated google-soc list was to not pollute the linux-samsung-soc
+list. Keeping both under the same MAINTAINERS entry defies that.
 
-Fixes: f9f5cc864533 ("wifi: iwlwifi: mvm: support injection rate control")
-Signed-off-by: Jiaming Liu <jimmy233lau@gmail.com>
----
-Tested on ThinkPad X1 Nano Gen 1 with Intel AX201 (8086:a0f0,
-QuZ-a0-hr-b0-77.ucode, 7.3.8-arch1-1, TX/RX masks 0x3/0x3, with a local
-lar_disable=1 change applied identically to base and patched builds to
-permit 5 GHz 80 MHz monitor TX in CN regdom): probing
-iwl_mvm_set_tx_params() v2 TX commands (n=3 per case) showed VHT 1SS
-MCS 7 changing from 0x5317 to 0x5307, VHT 2SS MCS 7 from 0x9307 to
-0x9317 (SGI 0x105307 to 0x105317), and patched VHT 2SS with explicit
-radiotap ANT_AB encoding 0xd317 (same-window v3 initial_rate in
-iwl_mvm_hwrate_to_tx_rate() matched; no independent OTA capture or
-base explicit-ANT_AB re-test was performed).
-
-With this fix alone, default-antenna VHT 2SS frames still receive a
-single TX antenna bit from iwl_mvm_get_tx_ant() (matching existing HT
-2SS behavior), and these probes only verify TX command encoding and
-firmware completion initial_rate rather than over-the-air delivery.
-
-Note: iwl_mld_get_inject_tx_rate() in iwlmld (mld/tx.c) has the same VHT
-NSS bug; left out here since I only have AX201 (iwlmvm) hardware to test.
-
- drivers/net/wireless/intel/iwlwifi/mvm/tx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index d3c2fe8..5a4823e 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -305,7 +305,8 @@ static u32 iwl_mvm_get_inject_tx_rate(struct iwl_mvm *mvm,
- 
- 		result = RATE_MCS_MOD_TYPE_VHT;
- 		result |= u32_encode_bits(mcs, RATE_VHT_MCS_RATE_CODE_MSK);
--		result |= u32_encode_bits(nss, RATE_MCS_NSS_MSK);
-+		if (nss > 1)
-+			result |= RATE_MCS_NSS_MSK;
- 		if (rate->flags & IEEE80211_TX_RC_SHORT_GI)
- 			result |= RATE_MCS_SGI_MSK;
- 		if (rate->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
--- 
-2.50.1
+Also, google-soc is not a subpart of linux-samsung-soc, like
+linux-samsung-soc is for linux-arm-kernel.
 
