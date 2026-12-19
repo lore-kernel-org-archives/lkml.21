@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668270;
-	b=taO3S/rsUmQVPtKBlhX7E4AFY+fZZl0SXvmV6KUCLAnkPWYVcor35hsSMN2bZayGFImw
-	 +qBkeftK6LqkguKVCt/4IEoKyzNkFcRg9BRFr7hVFSqPahzHf0xEhwdjbN9E9ucvBsdVD
-	 sJDSqXElaerAU7dWvw7+85/XnuQ2oee88aCul1PEKXn2GfxfRwi239wMslp4C266c8Y+f
-	 x/E1wCWQZNcHfVLdUCFKinx4a1c4JflHnM9hK4KeCIMfuwfg0HcVSjuLISxi11JNfUsTl
-	 HfBoScdTfGIGSUNV95eNRT9kZz7gQdER0aBODBFnC0C5JP/oPYS7/WwntarF8U79egg==
+	t=1797668280;
+	b=ftAm811gh/fkhtujIsXrvzE1Vm73qLJQ5V87UQ7gHR7xs/UmUZsWeYZgpO0mTpC/KAbB
+	 7/PX+pn3dG4ZmVnnIfrab8/bpPnmo4lmhWy7D/JzyK1j47JEVCmkRSO4DWSGV/R/R1rKT
+	 4aQzlBdBZ5nZW51cOblDBj5PATZObpoWCTF/RGT+i6stLrIxGx3pBMxx+um/Q+R8fUw9m
+	 2h46fDcIGdc3RI0YIlZjTBTYNWzizPn3sNkDkKyKK1sfdoDD62Lhzj9lcwoxlj6XdTB+N
+	 24dqQoIOv32jKs0NOu1fBJPa01qaBuVLXR8S2AquOvMDTzKjMfZNmUa24V0vqX+itrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668280;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Bjnic24A4IvKCrRR0rrrKLRmhq+x9Gi0UZ1izWOdIZ0=;
-	b=fEGy7/CufswsxiqRIbnjOd59X08FiJIqxdEbTkleIcAZ07xG3RG2DhuESTAtD0Vnj+Z8
-	 xuW2TOAHeo9KE8/m7yOyW1dBwV+VzWCKfotjlTFPM7jtXKGd4L4cEyvmxiFiL6QMbMeSg
-	 xQ8x1sLeTbNvDW4SIossMg+erp4m/A29ioqmZ9FN7W/LeWECmTAieJ/QQWbLYI6DFbK7E
-	 lCkcCfEHaVYnyNK1V81cn7rMqM86mqK1sbFav94uWCKMDm2wBcJ5FYjpzHzzSEjTWPOOY
-	 kwZjWmw5WJqU9EHa7ewGDFwcvc1g11ckGnMxi90gVcPmvRYlJzdWLhbWwzRWxxyQLVg==
+	bh=RxU4kaIS1/lU3mXObZUQSH25VoXkVFd1CJAZWoCTsyY=;
+	b=Ner6s0t1s66zzwa+VqwEUHghAY3Sh2/9zhLa+LwTUw7zLlW47r/Hd1OKXn6rxzKKqA53
+	 ZlV390moQjY27XSIGl8+YZNR+qqwOPIze7y9wvCr5qDy/+YmOYvRazvj1jl91pWqgct/p
+	 +YXKgzkYIQNxSzT6Q50jEEpepL6NTFEYfKd0jM2e5KYGdZMRprytPbBv55w1JPh1oAsiF
+	 fQLk2cq9JkHeM8uNLZsHsakZmIzClKRyPry6s7NMpaa30osLTReWxHvWlTbJJaWJqOPsV
+	 v+6wQHS/JDqYkwEU8Hf5R4PZGDvV3932/3GwCTawdEQ/aeDOH2auIcvOOD/HYwAhyUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="AETJr/I2";
-	arc=none smtp.remote-ip=109.224.244.116
-Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Bl0cGp2w;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAF1606A333
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAF1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A837606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A837606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=AETJr/I2
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Bl0cGp2w
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797668268; x=1797927468;
-	bh=Bjnic24A4IvKCrRR0rrrKLRmhq+x9Gi0UZ1izWOdIZ0=;
+	s=protonmail2; t=1797668277; x=1797927477;
+	bh=RxU4kaIS1/lU3mXObZUQSH25VoXkVFd1CJAZWoCTsyY=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=AETJr/I2HwdJ9ui0wwGhKhf0r9a1yRPkxKynjyOs64ie6lXLWaQTbY2zSekmGG8tD
-	 yClVF6zmZAB745s0eRTfAK8STfvHThM4V7ct+ZcUhzLzTfNLq3z6joJHY8Epj+g/xA
-	 fW6piA8hQnjCpxnEamitDVcWSSPn/WyHMAHuQGRYLX56wR1sFmqDL0UBQwdUR8uxA+
-	 14hRsWRmMIBPfYVbJdvTMeJsUfk8Kojy1eJf0MmfXaFH+CSZPU7mTf/+HZPodGbo0N
-	 AwsUNOzfgJapBo3mu2ZqpxnlXnsS7LkhVWs+HV7DoMfUaY/HGiEXNbQFMWFs6J34XC
-	 rctK0ulZ00JIQ==
-Date: Sat, 19 Dec 2026 08:17:43 +0000
-To: netdev-bot+sashiko@kernel.org
+	b=Bl0cGp2wQj5qkjhGzHMMLHnBydSv93Uw163m89VUlZF7cJj/4rZUjJWDeb/hPTeBo
+	 VwjwUItecDSRfyWHeboq6HXbxfQDTgJROKnz6cMM0RReN0Lzq6wV9MESSxvKhcfg+w
+	 huT6uqt9+ygfN/VQ+b4Nty1+3zDjSd8AHSbePdl9WadsEHePadrekyTrca08MqJXPJ
+	 k0fyCL7gTlRJIybCXMHVraEh0LN5SQwC8eg5lkDvaastJEzoB2gl2RPyBDhQ/yfMcm
+	 jv2JnrLrJZbzy2nTYmuSRsWz5MKn5PKfWQLSLCrW71XMgpFclUNw/4Go2atTj/ugij
+	 xv3tzd4Ilb4bg==
+Date: Sat, 19 Dec 2026 08:17:51 +0000
+To: Jakub Kicinski <kuba@kernel.org>
 From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Thorsten Winkler <twinkler@linux.ibm.com>, "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Alexandra Winter <wintera@linux.ibm.com>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-s390@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v2 2/2] net/iucv: do not count the SHT frame against the receive window
-Message-ID: <20261219081738.3814385-1-hexlabsecurity@proton.me>
-In-Reply-To: <179359485562.3131.14348679558796943829@kernel.org>
-References: <20261028-b4-disp-dd3e4ebb-v2-2-3747658d59bd@proton.me> <179359485562.3131.14348679558796943829@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Alexandra Winter <wintera@linux.ibm.com>, Thorsten Winkler <twinkler@linux.ibm.com>, Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, linux-s390@vger.kernel.org
+Subject: Re: [PATCH net] net/iucv: reconcile the socket state when connect() severs the path
+Message-ID: <20261219081747.3814417-1-hexlabsecurity@proton.me>
+In-Reply-To: <20260820193752.1074271-2-kuba@kernel.org>
+References: <20260815-b4-disp-e1faf4b7-v1-1-2a8a143a0055@proton.me> <20260820193752.1074271-2-kuba@kernel.org>
 Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: c5e49c0d68c751412ac8c92734192dcc40ff0fff
+X-Pm-Message-ID: d9521e21dd42ab90813708776a48078bb1f01837
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,44 +67,68 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 02 Nov 2026 04:47:35 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is this state check serialized against the over-window close?
-[...]
-> Would taking lock_sock(sk) around the state test and iucv_send_ctrl()
-> close this? message_q.lock is already released at this point, and
-> __iucv_sock_close() already calls iucv_send_ctrl() under lock_sock.
+Sorry for the slow reply.
 
-It isn't, and the race is older than the patch, as you say: net sends
-the update with no check at all. The check is for the read that comes
-after the close, with one reader. Measured on QEMU TCG with an
-emulated HiperSockets adapter, not on hardware: for that read v1 made
-one attempt after the close and sent nothing out of the adapter; v2
-makes none.
+On Thu, 20 Aug 2026 12:37:53 -0700 Jakub Kicinski wrote:
+> [Severity: Critical]
+> This isn't a bug introduced by this patch, but it should probably be
+> fixed at the same time. Does the same CONNECTED-with-NULL-path state
+> remain reachable from the HiperSockets receive path, so that the NULL
+> dereference described in the changelog survives?
 
-I ran your two-reader case with v2 on net, with a test-only delay that
-holds reader A between the check and the send. A does read hs_dev as
-NULL, but the error is -ECONNRESET, not -ENODEV: the close left sk_err
-set, and sock_alloc_send_skb() returns it before afiucv_hs_send(). A
-gets -ENODEV if B reads SO_ERROR first. Nothing goes out, and
-recvmsg() sets IUCV_DISCONN on the closed socket. net is the same,
-plus the WARN.
+Not since commit 80230a18c164 ("net/iucv: filter frames in
+afiucv_hs_rcv() by ingress device"), in net since 24 Aug. The lookup in
+afiucv_hs_rcv() now skips any socket whose hs_dev is not the device the
+frame came in on. hs_dev is set only by a bind() to a HiperSockets
+device and for the child of a HiperSockets listener, so the lookup never
+finds a classic socket. I ran this for a bound classic socket: on net, a
+SYN|ACK aimed at it leaves it IUCV_BOUND. With that check taken out, the
+same frame makes it IUCV_CONNECTED with no path. By inspection, a
+HiperSockets socket never has iucv->path, and every dereference of
+iucv->path is on an AF_IUCV_TRANS_IUCV branch or behind a NULL check.
 
-lock_sock() around the check and the send would close the race on net,
-by inspection. But 4/10 of the locking series [1] takes lock_sock()
-for all of recvmsg(), and on v5 the same two-reader run shows no race;
-an inner lock_sock() would have to come out there again. Alexandra's
-iucv_sock_kill() form from 1/2 keeps hs_dev set: no NULL, but the
-update still runs after the close. Details in my reply to Alexandra on
-this patch.
+> The changelog says:
+>
+>     The sever is a barrier against a later connack: iucv_path_sever()
+>     clears the path from iucv_path_table[] under the lock the tasklet
+>     holds across dispatch.
+>
+> Is that statement complete? It holds for the classic iucv tasklet,
+> where iucv_tasklet_fn() holds iucv_table_lock across dispatch, but
+> the HiperSockets callbacks run from the netdev RX softirq under
+> bh_lock_sock() only, and are not excluded by iucv_table_lock.
 
-The pre-existing ones:
-- backlog_skb_q: unbounded on net and with the locking series, by
-  inspection; not touched here;
-- msglimit lowered after the SYN: 1/10 of the locking series refuses
-  SO_MSGLIMIT once the SYN is out.
+On v1's base it was not. v2 [1] limits the sentence to the iucv
+tasklet: once the sever has returned, the tasklet runs no callback for
+the path. By inspection, with 80230a18c164 in, that tasklet is the only
+thing left that can set IUCV_CONNECTED on a classic socket that called
+connect().
 
-[1] https://lore.kernel.org/netdev/20261203-b4-disp-8029c32d-v5-0-0bce531e2=
-0d0@proton.me/
+> Would it make sense to also check iucv->transport (and iucv->hs_dev)
+> in the afiucv_hs_rcv() socket lookup or in
+> afiucv_hs_callback_synack(), and/or to have iucv_below_msglim() and
+> iucv_sock_sendmsg() test iucv->path before dereferencing it?
+
+The hs_dev check is the one 80230a18c164 added. I left the NULL checks
+out of v2. With this patch, connect() no longer leaves a socket
+IUCV_CONNECTED with a NULL path. By inspection, a reader can still see
+IUCV_CONNECTED and a NULL path while a sever runs. One case is a poll()
+on another thread during the sever in connect(). The other is sendmsg()
+in the race Sashiko reported on v1: iucv_callback_connrej() severs and
+frees the path under bh_lock_sock() while sendmsg() owns the socket. In
+both, the reader can load the path before the sever clears it and use
+it after the free, so a NULL check would narrow those windows but not
+close them.
+
+Since then I have run the race this patch fixes and the bound case on
+s390x under QEMU TCG, with a model of the z/VM side of IUCV, two
+emulated HiperSockets devices and test-only delays; not on z/VM or
+hardware. Without the patch the socket ends IUCV_CONNECTED with no
+path; with it, IUCV_DISCONN, even with the connack held in the
+tasklet. Details are in the v2 notes [1].
+
+[1] https://lore.kernel.org/all/20261219-b4-disp-2c508754-v2-1-7895d7e943a4=
+@proton.me/
 
 Thanks,
 Bryam
