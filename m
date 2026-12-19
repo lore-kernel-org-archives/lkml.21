@@ -1,98 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721753;
-	b=WUkN9QfoSHidXZ0y0ZtDAT3qqqRElOjgn2aewSiUDAbiXhVvN7TFZvyGHuIM2Fly6saJ
-	 EzuvqwekTTRhM5Vgwnd5h0OIWlWmiQ6DBZDwqyx5eLEha5uZv1tj6q9TGfrERUBEkK6f/
-	 yDI3/Jbd2X5B/cqDssMMxnASb+rVNUOUFPHtZvI/tuHFao/Q/Z2z7LS2UjNdOgg5fT8v6
-	 OiOPJlvox20dUaHGIuXD/LRzGHmbYjQChLA4LY+25ZtaCU0BHqo/P+8K+a5Xnv2XpM3xo
-	 v5vNt37EQLZfbD8FiZNSXpzATA8G9U4HgdF8zK/bdKX+xhtgMaeA6qrTG6DhzPkO0Ig==
+	t=1797721799;
+	b=SnWLfDKJ7Af7c/JbWFO9cGPjm0Vis/coLfEff4bD4ugRCutG3eDBJ4qMsvlqEYeGCDch
+	 dDKxAxRYw20l6e7tw8QfdcLDyszOYm2FKSgmSgm29baCGp5tVuigPKVcWcD6xH/tPQuux
+	 oJ+BG4eKVTTtcxGhoNYW4yjAJngNWlDxeW2RmIoK6YZ0p8AqAN2VATJ3kkUOsNDBWslpt
+	 w88PbXUcjQKUFac+G5xfdIm2soKjL1i21wqlyRytjcLQhZb0GL8mI2IXGv08RefQ2hvuE
+	 +fhT0gcHGzo+6jgqgodWG1UqqNKXzQYYUfabuVdbd9KpZaJsbs6bnJoXn7lJ6qe3y2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721799;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-	b=49LaWQ2Ywc1cIZDyFyeEARpvHNOEnONDFb+fTzXT7jxYz95mePeObRUYrAyYduDtzUiF
-	 FSDpS2PAApePPKO/zTQIH0aZOIUZ0+wfIh8fr1ruzMAUYtWabeDA6LlGaAxONL9Rd5C4A
-	 7wSfjdnJHqgiXRyRvc8MKt0q5u9wRtQqOV0Rc0/4Gz4M1Ma315QcU0ALb0ls/NNynNLYk
-	 jAzvvVw0X/43zQVABeWMf8QCEDS6zwiD/BmbQv4AuWDHWC060kBkdml/4O+Hf+zahhK2w
-	 dW4e0hmIvzsAF6umLu83hZRgU8pGfs4ASO/zRXsOXsPBsPEfmVTe9PjmE8U2Kn+po5Q==
+	bh=Ovov4jcsjctdr3ubNXaulyZTkxcA2bT2tFjoRGN+DFc=;
+	b=geiGPsdKNEQ00q4gwwINXDaIvhvxSJOQKRyiqtmx6eL42KmvGCUMB+1itje7t7CdqsJw
+	 6uBtmOiHIyneN37otATLKZ7/7PYKHfynLeOPvouJuLe1EPZ3lCUbkOdGEpQkbyOMVbk/j
+	 seJeGcGdaakDQo8Y2Z+dqTe89SDHZiAuojfCaB3DB/KCLD67Qt17ikbPpg/U2bkl7Xd/R
+	 1v0AtaSrJoGoFsNH/WdWNQ/GffiKqafjp7I+JjxCa7dfNc8ugW3M2rj5gb/hXWqmtgSX7
+	 XfRwhy9SVbFncJwZ3d//WWtIKBXWeE2b/8171fkfAGPvbutxBLob4a/u0q5aHgEPWQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dmarc=pass header.from=yahoo.pl;
+	spf=pass smtp.mailfrom=yahoo.pl;
+	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=rvKa7n5r;
+	arc=none smtp.remote-ip=34.2.82.16
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E01606A333
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E01606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F09F2606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:09:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F09F2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-6804a308d57so2777060d50.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:09:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797721752; x=1798326552; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=WkydVtrskULoRKlE4iZHjBxilxfWlqISY8njVhOyuB72wpZycO+GWSScFxzJSEu76k
-         8fp7P2x6J47pAx6muA/ZYto7Q08U3U2Q+78nPjvv2pzVi176FWQ33hZ46akMLL5zCByu
-         TKGMz4WlkbPRGKlF4gOo3BDNeGR4fTl15oX+I7/eyTbNJ/IMQDpXCNo5b3etFzD2RbkR
-         EHRG8Aex+iFmHbDptde9wAtXMxpPTY4P1uIEqMczM0pFm0ytn9WIJEfNRNxhtVNEiXBW
-         j90UutjPVDrXRm9qHuInC8gtAOTtMZrG4IBlzSoP+RLv7V2rmAXYPQ2/Sv/WTONz6uwR
-         Al/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797721752; x=1798326552;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
-        b=uR6qt09urd4wC0/vykBPAzrYVaahh/MGdNFxDTIcqBHt74u8V9PBeneRg23zsWsZel
-         jfjCx1TSVUvPgaFbQgoMXkEdd/goQpiB5hkls8OIdNjX7a2RMemw+Z72OxerlSFkGp+h
-         hb85Cp7OKXgKhrn2YJZ4cXNpJCcTsS54yQrOzmV8XF3Rnx/fyID1Trf/dBdOLIKaY6qU
-         eHA59PFcOIMyFdqmfky7I9N/PivZq957CE6c76wMB0CXcgbTLkkl1XGx8W0auXXJYm4V
-         wLuW+Aady9/cgL0nj7JK++WtWW24LC7ZhEmizE7Otr1HJFKysV0FUjkYVkhx0L2JU7eG
-         MRLQ==
-X-Forwarded-Encrypted: i=1; AL+hErElaGhBtN8ji1ONDoA7L/TiPMGC/31J2jo26v1dlSL9cdNpmdclmYpdByu20dfW0mlzxyAGY6BU+b/dXZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiMm/cygncuAgEMaBtEIu7hYJIDtkjhLQ3nNFEGzMiKOJ94u6a
-	0JPKHHa6YbrFSeA1eNzgjI12zJSDknCi/p5xm3OFN+NP1T9UVSjCxXCc
-X-Gm-Gg: AZFdTZeVMcTZhE4RcBA9tyxF9FWPpMIJEq82rcbvlwU1rIOSk01YhPdnmQy1zg+e/zH
-	O3K7kkcGD//BxByzOpaAwFOpnltyLxON/GD/YLmBxkFpwdnWoKdONVyKtZPlISYVsvOi+zbDGzJ
-	zrNqF1db1AEEjKjRxjOH92RB2AfDxYQahhDVucWwQsrvAFntF2EXpzQXnMxW4ShCr7k9xLt7col
-	9QmQOrgrT5VL6JnX3k7JyVa+wn4OwC9BF7AdRZ/4ZDOjqZV0HlMWO7NK1Qwfex3L+Yrc741yaMN
-	pgILGR7X6z3tYKY0U8AOqOTtXVcUcQeq3du6Gos4BOaJ3R43hIav+SY+0AB1nR7gBR2pNTg+mWF
-	H1NuxESpUCVHaE47mO5dgWMbVi652ASOcwJ551XFTzIEtVMQfKS4gajUK/dU2LHPOLwjTIcKgZ9
-	IPoXj7G78nSgWKzde6cI37xH7G2WabaA+dCuMbIsHVEE1xbZEd4Fpd1P3Ffd+M8oNVfaEJ7P7G9
-	xRbUu6Bmti7JsM8yW2Anwa8zMhcE330hjaeAI8+ntdoiLaneEANdmLmgbf1XuZSTjLa4MP8I+pl
-	CCkTSlRaaX17D/7jEppfbCbSQORwJ6LctdAu1+KpcNTslWlZkxHpQ277cMTfm3++u8s7
-X-Received: by 2002:a05:690e:1202:b0:67c:11c9:2d10 with SMTP id 956f58d0204a3-681d9e7003emr1117755d50.89.1797721752071;
-        Sat, 19 Dec 2026 15:09:12 -0800 (PST)
-Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1069388d50.13.2026.12.19.15.09.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 15:09:11 -0800 (PST)
-From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	Mikael Pettersson <mikpelinux@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
-	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
-Date: Sat, 19 Dec 2026 18:08:45 -0500
-Message-ID: <20261219230845.568664-1-frankvmacbride@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=rvKa7n5r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048;
+ t=1797721797; bh=Ovov4jcsjctdr3ubNXaulyZTkxcA2bT2tFjoRGN+DFc=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=rvKa7n5rrItpUL/7JFs0dSHibGuDg16jilMcTlDY/f0pQcJCBbTuIK9tBKaUedPVmHd23p4XYL4
+ 0szh0Pv1s+4pfq0EdKambjK8+sy+N1e10XkU6tsvTwZUFqzI2/DWOjcDNZVu0ePJ+3ZLKnr3eh8pC
+ INUaTYKFY++Az2gQ6SrYCVq4quQ82A9l+hp9zCMG0WEoL9RLQsb9Na0OlLF0XUcetfOSHOqYbMSa5
+ tnlfkkuZZm3VK5SLndkJ8TLqDwhexJq5Kl3lCqDMjbCyUYRtXU2vo2T6X1i8k6/LEvIx9otFemVbR
+ qwzqqPGIFYvwtPdJ5X0jfKSIqjzQEllEJOCg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797721797; bh=hdcwKtYYw/jDTf29Zclxn/hKVlvS8fkb2cgD33FHBsZ=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CpSVf7Pj86I6a3us1s7OOfcGHVH
+ hz0TZL4YrykUkPT2gurgRaFuSMN93rdvzxb4/KRr/wMNezNf1vekj7yI1Rcy4AmIvPig0YJCfPvKO
+ voPMUGkuJI/CfXA5n0QReHv+MsmH6eK06h2MjyDdwFc6T+4sk8MAGbxNWJNmFkmgQkQPy8uMUUsZm
+ ZegYsL1SUs5JA/Dq1smIQEwU7sKBkjbqxO28RZVcKREIOnZmyrp+qR+PEIpo7GxoTxjxp1+z4UWpb
+ BGB9BtZhZCJWoWzBON1UE0gsslssqezUdvR3wfu1gL6V/u+9ZnL3NuJ/V1OYNNPQEXn8zsJcRCmGK
+ gKWpWlg==
+X-YMail-OSG: BWnSuFwVM1l2RpD4yfI_V8965__ZFH4F.Av.VsdOscobU7Y6Ms84.2_Z_Euneea
+ ViQigrwCY8_4sWhKCWg6nhuOgCcIbxA3Hhs9bAYb87oijbWtfJJYbGEXwP7aKZr1uAfeS8JUyvsf
+ fQY6270QnvexYqeltedXFmzOlgIv8yBfJSKSoIjwTDJtJvi4q8qvMpF6J_DYI8yz1j6UN_UO9hvf
+ obekn6sEX_ONXQ9Y1CgkwArNgDmTYKxt2SlvJjuBgUfpI2yMxshpGOkGy1howSrWDbnufhbJ612U
+ JlMwhLn8HkvNKK5WdG37sk4w4AZ.6aTsHP1WyGfscu..oR6VH1TBZjENbBQlYD23UNHy.jMLr1fu
+ TIul5WBX8YwsHNNPVxIbFyKub_qzwGRQxCWVfciXZSa6V7W8dkWKVO6B4c9khglv46OcgUlwLWaF
+ jRfnKQiGfnk7FAOjkDQaNH7tex_xOGY.TipXOJsAh4GEUfxNwCoXUWHwZ39HCNOIKGcFrfa2jMzj
+ ieESNDvAoL6OBTEzafYioSkJklMhwmjZOsy3v3ZuPWa.rXX.eGnEHs.nfIX.lF18WZ5FDXcN2c24
+ ijuHT2dE0jFuIhRADFkTX5ONqxfV_DWiscyx_b0Tq7dQQsCKYmFmMUfIr1.BZQm.Bno2ik2.1uS3
+ 7GPC5IbNprkMPXe6_MCMeGBSFtVHd3yOA5waFqfUCUDsW8xeNsIHR59TN4Qxh0wBRQftqh.1UIPh
+ PDB89ORrMr1bClz5fH24qecKUOZowV5l7438nxIsXYio.tN_RBNYwmelHn3ZtuB7i2Ro2.rrtAmt
+ 3tkhePKrX7UE.qN85k5k8WX0HlDxIruliBBXMMfXiVqE0sNjBOoR_JJIM6Fg_y_Cg_lt_mZxmuEl
+ oUZoLdV6jtX1uzZietMr0y95zLj5pFUMoyuQZ1K7zsRCfvbuAVGMy8HPdk9PwaGnSUCQzTQ845KG
+ KVool1z0sb6ZCrzcalmrPgkHLc8IxoyXm_HSQBFiqEluNpPulw_OhxuSwa4bre9CXRJE_hdkFCYN
+ IVT2V5muACkqU66MF7dAaqt9nq7HXk_qQ71lEB1pQq7gloWJhAgSeBlBEP_hLwtFgmzaBfG0qUEm
+ NCSEOpSTwLpj07rs5SPlA6eg2oD65rIlV6j7mhcpAcNurIzvoivK87dzCRcUK3WnGdDkztEjuI_N
+ 8IncNrUTPRx1WIDeqhXj86H5UIo9vv4tjhK9a3rGxKJOQUiu1T0cM5a0XY5KzweohEFast9PoTGz
+ XiT46OVYh_aK1NECcfrobOBn4Q10cEkbdxvRFN_vbZOVnbxu.HAtNHY4ieTdCw4Qq8ygDWOIUSIS
+ tBmhv8ZBw9xnh_0VI_73FVrHsGo2wsuv38KtPiuk1CTfQ4VVFFhUo8MRov.ETMEFFaDzF3W56pOJ
+ HSb8pEkMyobyvI5qjdTclj0tc3g3Ujjl6v0mPvKZTeShnrZ33UHdrQTMmBlZz7pJGcvzV03uMT9k
+ 63knCYnQY8NPoJ1Y8uN3.9d7F5ityNsXEddIa92W3OOCHXq2aRIFjD4T9FTlT8YHMnkeIbTtIVkZ
+ L_pVjaLBGDj34FQyHTwVhW1EEuC4yTuWjFgosp6gx30eXwtMfokQdpD4VCOHivTG6HsxBKbAH83U
+ 9hGWXv7BKq17Ki4TTO38N31oQyjEzpC4sCu3B7EqRcoxDCO5Ke416zUiVoeumZjEuq6ADDAxcqu2
+ CvKglrKkl5K69d46CxVcUK5NoAsanzC1Y3g7o2rO2WZNqz0LJf4LYL4qTslCpDXUtrezWebajkPH
+ 9s5XTem5cLvoxoOkXPEztxGfxG2HgjtjsyYdRSuJ3OZppFdHp8Vo8vwXBybRKtHBgWVZDaD.6kX2
+ 1xjAV6HZzmKV55aeBebnKBAA_3wgeSQovmoPLI1t9UBlnldOv1QACCjIxSFIzPYji5ZyHceAtN0U
+ 44XbZkO2Oo1eJqC9_cyF6EikyEZcwTJHyHVktcFv0NcD20TZ82Z6WyciYelfZPtr6gV_OQcpryl1
+ 8RknPkbsNpPKtRW8cJiUR
+X-Sonic-MF: <tomasz.unger@yahoo.pl>
+X-Sonic-ID: b980b002-97d5-4ac4-ab16-42cada558a10
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-105 with HTTP; Sat, 19 Dec 2026 23:09:57 +0000
+Received: from dip109.lsn.ir2.yahoo.com ([87.248.99.118])
+          by hello (SMTP) with SMTP ID 933fd49440e12c88c22408b76dff2636;
+          Sat, 19 Dec 2026 23:09:51 +0000 (UTC)
+From: Tomasz Unger <tomasz.unger@yahoo.pl>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Stefan Wahren <wahrenst@gmx.net>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Umang Jain <uajain@igalia.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] platform/raspberrypi: vchiq: Stop kthreads on vchiq_platform_init() failure
+Date: Sun, 20 Dec 2026 00:09:48 +0100
+Message-ID: <20261219230948.41655-1-tomasz.unger@yahoo.pl>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
+References: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,74 +111,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Bits 24 to 31 of ap->flags are reserved for flags that are private to
-the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
-that libsas creates, is defined as bit 24. Three drivers use that bit
-for a flag of their own:
+Hi Florian, Stefan,
 
-  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
-  sata_promise  PDC_FLAG_GEN_II          second generation controllers
-  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
+Gentle ping on this one. It fixes a use-after-free when
+vchiq_platform_init() fails during probe.
 
-libata therefore treats the ports of these controllers as SAS ports
-instead of regular ATA ports.
+v2 uses a forward declaration instead of moving the functions, as
+Stefan suggested on v1. It still applies cleanly to the current
+stblinux drivers/next.
 
-Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
-3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
-flags where they are. libsas sets the flag and libata tests it by name
-only, so nothing changes for SAS ports.
+Florian, could you pick it up if it looks good to you? I am happy to
+send a new version if anything needs changing.
 
-The collision was found with an LLM-based coding assistant (Claude
-Code).
-
-Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
-Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
-Cc: stable@vger.kernel.org
-Reviewed-by: John Garry <john.garry@linux.dev>
-Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
----
-
-Notes:
-    Changes in v2:
-    - Shortened the commit message as Damien asked. No change to the code.
-    - Added John's Reviewed-by.
-    
-    Thank you both for the quick review.
-    
-    Understood. I erred on the side of detail because it is a one-line
-    change to a shared header; the full description stays in v1 for anyone
-    who wants it.
-    
-    v1, which has the description of the failure (NCQ tag collisions and no
-    hotplug on sata_sil24 with SiI3726 port multipliers), the test results
-    and how the coding assistant was used:
-    https://lore.kernel.org/linux-ide/20261219034111.2047470-1-frankvmacbride@gmail.com/
-
- include/linux/libata.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c195..14ded0369f12 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -229,6 +229,7 @@ enum {
- 					    /* (doesn't imply presence) */
- 	ATA_FLAG_SATA		= (1 << 1),
- 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
-+	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
- 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
- 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
- 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
-@@ -251,7 +252,6 @@ enum {
- 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
- 					      * led */
- 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
--	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
- 
- 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
- 
-
-base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
--- 
-2.53.0
-
+Thanks,
+Tomasz
