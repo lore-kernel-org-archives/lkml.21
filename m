@@ -1,90 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697256;
-	b=fu/9ckl85asnrZzlfT16qo6F8uIgewaByt6TYNZHKz7mWKx055PEA3SC5Uz2f7ETFKY8
-	 WHeNw5hk4GbAkyY+qSpAxojnWAB/HpCiVRv51EQm/vXBHSGRGwGq9Ov4D8HLfg4nzolX0
-	 6rX5Y0iGqYoejtMmerYKzqfEY84iW0jeh0H8Rvr8FgCNt3FIycYuSjMsKLXTValI/faM0
-	 hoHIUYYN1lvswnw64XIh/jd/j2SliinE4E87RxOCzpiABsRrC2QdASokopGAfof9w4E4N
-	 dwirQ3AwPOnEOrgV0MSOctO02uUM/xcgzIT3eLeKDbh0PY4nJqqZUnk8NjDTfS7qCgQ==
+	t=1797697265;
+	b=cjTYxjGZMaTorGjr3bU8dZkFpL3TqIH6JAVPOuPwXXF+iNrJ3poa2161vbKnvd0rtmDi
+	 qSQ55aGrswaG2YY9lxr4omGaTQNsSEK1hBHOq7LzdF69Si7/lfq4RVxxHrtgC/fS0g3o7
+	 Wh0/zH0LMDyJp9Y0u0aWvEPk7T6g2/8GbobhP38R8bY7cq5JgNv3Ck5Ds1uzrRquFlYRu
+	 w1GOQ69uK5S/oihXAteXQ3wQwzPYjrfNJpN4YuPKVetvDZhGuvvKqC80ENB4zd2cYChmF
+	 ak34oPPcQLWDZDU2gCb6Q95aSBYuP0tLtvH+0rMZtOoS8u4yXCZ7DHkK5vDRAtPwLPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697256;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Sh7I1HzyZ/sTZopKfBMtasxkiN8IUKZK0u3pjmfONPY=;
-	b=iXGL8+DS4U3xj6Fg6/I2x+0BWfv9y2ARmCvxrgop4jIxo46gV7d+PvacL6f3lASo6C5G
-	 7qOV5J0LzXt8KO4xVZsmuaVMwHgAvxKcvSgXAswYYfLyWBNuJZ6YTbVyehgSV/E02vTVq
-	 8oDGlrsm81xvZOw0C/9SuoqqimbNWLVjQ9te0/qwMZUodb/j3UB266v/6EiacHkOrud04
-	 JcKGilyhXf1jaETPBX5M2AtjSa5/yEhBRa2AtmTf7jj1fUYD8vATcaFQ+VM+47lWV33rk
-	 IeENc+Hr/R72L0gFow98hvqo/F1/jgk7uPTn54X64RliJY4YKpeKkHrTcvEoJfRMy5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697265;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S6JXfvPTQEnELnWpO2b6Qi/Ab3YeNHIXzUoQSdQTtBk=;
+	b=cEiwBVGWWJ6R2EQYRE9mEKJhuCnk2uj64X1rvwwGBY21MmLAEzPoOAaaXQQ4vxwx2H6O
+	 ockZAnK+n0igkSkkekvmYCeMLdBaX/4CZt4bc5R3J8Hlc1/c2wFgsab3c2tS4G4ufJk3w
+	 NtSz9k//eN3Pf+Mt6h0i9ilJKjnn//uRSaiwYZPU15TMUerGUxgUtANKodo7xh6/QzGby
+	 a3SXlWkYIHmYl8Bagra479N4wQgCWyAc8HtqVwGZJakTKpymaUjyXPG1DjCRZYJEGqGH2
+	 vmo2Ovnt6DKUsZkZBlE557PLCk+evSkHt+rvM89/XrFZRhtSbGppm5qmlo/3HlzX0eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=dTj0tvUq;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eI98QLzu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9267606A333
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9267606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF69F606A32F;
+	Sat, 19 Dec 2026 16:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=dTj0tvUq
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5690bc00e9so496713266b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:20:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797697254; x=1798302054; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Sh7I1HzyZ/sTZopKfBMtasxkiN8IUKZK0u3pjmfONPY=;
-        b=dTj0tvUqqmZLMxrSFpRV5iXO4jbPm6hhyucHg5KsMyfj4ylXE4TO0BN3uPs03batTv
-         pDkHxrmib/XhQi9wH0xfGlW/qsOk85WBY4cl8V32dY3VH2vN9LYCkv7gSTXFHLE1CN2B
-         DP3lhgJXmiJQxgxFz0oZtYIqpFoLKIcFZsakw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797697254; x=1798302054;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Sh7I1HzyZ/sTZopKfBMtasxkiN8IUKZK0u3pjmfONPY=;
-        b=D59PTCpzLvt3wexVVQ5pPEY2P5qtxrP/ls5X9bIjxjMkU8oNDuoJq1xzmbddAYnBm1
-         320FoQC/IB+KvMYAO7mOYLU46C4DggEKrXkTPqXy+UC068V18a+z74XeXAe4fnt2iUmX
-         l8xcvJLzOvKd0KpcQ7UVDc+As1WmAdCh1PLa4AuHdJtVLtpTRATQVx4HQACzbiV2fdJp
-         P9sqce8Ot4aM/T4QmSAOR4pZzuN4te4nZss0uEa6jdeR9fYAsL0EFPiW5FYPPKyvq5yU
-         ACAf+81LGpUSo6+4WxoZ7s6bPZIY8m+CCNfeuEuhinwFSmIbc87xrsoRBjRuLX8kFV3F
-         PpfA==
-X-Forwarded-Encrypted: i=1; AL+hErH9IYPQHFxZ8riv0p7QlGHpB1tCpfPMltQQ4pWvCzxVgpGi80nw8aBWM2/QW4RgxKQAng/sdt2fbLovjVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEApBvVUpb4kd9AXJZQVnkYhCrr45knzPjEGpTpWmq23fE3jXpO
-	EdqE2w5yzxMDxyz8Eg19wNB6qV+voLnP8OKe5LxAXf7JjBIMGxJ4/Ihictx2I+Z+09PONfPqU3e
-	MgM7vqTd3lQ==
-X-Gm-Gg: AZFdTZegclaGsX9K0EyNACu8nh1j4FqHADyhdD0XjheBNdMh32ldlSNHAjFqYZzLfHa
-	HKI6GigV2ExGF2t8HAR+nQkw+RyOiFh4fIoVJjO4cwZOrWJvFmkDqxpe+KAmRr5E1klPPLLDL3y
-	Pj7KH6JlJh7hIcoG1ZvWYleC9CXKBhUDWz72nMtbvITxST1Bpyv1CDRYRb3cfUO73J9b4bNbO9G
-	06ODFM7IMVF2KYqQyKq8sy/QeKjVEgDvhrf3yR1fLJBWdMYXY0y1O/pz+0vhbI8nqhZY5IdH+GA
-	viuqJAwP4DU2Ox+h2SY2qonKT9HMiNoibtZG1N1mroTBcH4XWYMMNkgOOcZ3tmIpJzy7UJ0hPCH
-	up3qe+3sQnKvxv0+VPuFLetcASlFO7cuxcJ0qSCH2qDxIJNSCoVXvIaIFBpOacAkizB4MzOjVPe
-	c0U5cUTo+Pv86B402Qkx0bLtARYM6ELYekD6ncjFJrjx27L3ts5afcyLwkgUGlIu+D68qGBMfeU
-	WRhkkFRfLKHYcpmwcsN4/5d/8ajKBQKLobheChIWZHihjFx8hLErd1kJ/MCdH892s67GmrJIxCB
-	tl6pQos+O6DG12bo+zHTzi/bEg/gS0gv/1r/Lj+CfHKTH+NujynaUKMjtdfB5NJpGu1HYonpc28
-	iQtMLqzJ+xq6AKod0dI8YJqSP
-X-Received: by 2002:a17:907:86a5:b0:c4d:906:e979 with SMTP id a640c23a62f3a-c599c200897mr114053666b.3.1797697254217;
-        Sat, 19 Dec 2026 08:20:54 -0800 (PST)
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com. [209.85.208.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm48896766b.50.2026.12.19.08.20.53
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 08:20:53 -0800 (PST)
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so3680153a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:20:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHlOpeboHkJkamWIyFZcgo3yDr4DAtFXWqyBteB6rJ2U2193TxJKOL5ifXTZm1GMlr8TTCD+t7pbF000jU=@vger.kernel.org
-X-Received: by 2002:a05:6402:3647:b0:6c9:ad16:72ee with SMTP id
- 4fb4d7f45d1cf-6ce6439ce73mr865532a12.35.1797697253298; Sat, 19 Dec 2026
- 08:20:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eI98QLzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4312E1F000D9;
+	Sat, 19 Dec 2026 16:21:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797697265;
+	bh=S6JXfvPTQEnELnWpO2b6Qi/Ab3YeNHIXzUoQSdQTtBk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eI98QLzuyjHDDvSH37el8IoGmmusx2PdHc7gCh9xagy9AqNvu+h7eNyzU4Yj9ZcD1
+	 Xg49YGcdayIhw9dkjBL5tjxF5065ZPDODNfOzaPhJqE4vP7+pvnqAZxUv0VP93ANpB
+	 Lc1TYira6QId1XZzH+D6PMuoQ/mcgIovkKPqgEb+Xg1K5iK33IiuBXToStlxym0FrE
+	 b3SabExdljKQwduji26dg1flo8tM5dG6oIw4UQWpy6s1OjYKavWDq9htmkLpHTkEWE
+	 cZTDaeOquA9JqxPWEjlYAd5mmGPPSec/T6ch++8qWY/kdc4j5faNBEGhzSDWFLT9iy
+	 GTc9aAC2Z9sTQ==
+Date: Sat, 19 Dec 2026 06:21:04 -1000
+Message-ID: <ba9ed5345e8417fb01e8247af0187029@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Andrea Righi <arighi@nvidia.com>
+Cc: David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 sched_ext/for-7.4-fixes] sched_ext: Keep the PM bypass balanced across root replacement
+In-Reply-To: <20261216232109.2625703-1-arighi@nvidia.com>
+References: <20261216232109.2625703-1-arighi@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,27 +57,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <c18c2bfd-3a97-4abe-a098-c8bf105e9c7a@leemhuis.info>
- <2026121910-collapse-unbeaten-104d@gregkh> <2026121915-grant-food-0328@gregkh>
-In-Reply-To: <2026121915-grant-food-0328@gregkh>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Sat, 19 Dec 2026 08:20:36 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whvDhvJD0Okn+yrf_shZd3xJ4pwuKrXRUxN4Lj+vXXuZA@mail.gmail.com>
-X-Gm-Features: Aa3M54pfbApsuM2enrWMP8avIC4BUSdpmKmGRtyMHzpHAXCGvSl64sErYQfmx5I
-Message-ID: <CAHk-=whvDhvJD0Okn+yrf_shZd3xJ4pwuKrXRUxN4Lj+vXXuZA@mail.gmail.com>
-Subject: Re: [PATCH] Revert "usb: pci-quirks: always assert xHCI OS ownership"
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Linux kernel regressions list <regressions@lists.linux.dev>, LKML <linux-kernel@vger.kernel.org>, 
-	linux-usb@vger.kernel.org, Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Philipp Plocke <philipp.plocke@delta4.net>, Augusto Caringi <acaringi@redhat.com>, 
-	Mario Limonciello <mario.limonciello@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 at 00:16, Greg KH <gregkh@linuxfoundation.org> wrote:
+Hello, Andrea.
+
+On Thu, Dec 17, 2026 at 12:21:09AM +0100, Andrea Righi wrote:
+> @@ -7792,6 +7803,18 @@ static void scx_root_disable(struct scx_sched *sch)
 >
-> Linus, can you take this directly for 7.4-final, it fixes a reported
-> regression
+>  	WARN_ON_ONCE(scx_set_enable_state(SCX_DISABLED) != SCX_DISABLING);
+>  done:
+> +	/*
+> +	 * @sch is no longer visible to scx_pm_handler(), so a POST can't release
+> +	 * the PM bypass @sch holds. Release it here, or @sch would stay bypassed
+> +	 * with its bypass LB timer running until it's freed.
+> +	 */
+> +	scoped_guard (mutex, &scx_pm_mutex) {
+> +		if (sch->pm_bypassed) {
+> +			sch->pm_bypassed = false;
+> +			scx_bypass(sch, false);
+> +		}
+> +	}
 
-Done. Thanks,
+Is this necessary? A disabled root staying bypassed until it's freed doesn't
+seem harmful and AFAICS already happens when enable fails after turning on
+bypass.
 
-                 Linus
+> @@ -8951,6 +8974,18 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+>  	 */
+>  	scx_bypass(sch, true);
+>
+> +	/*
+> +	 * If a PM cycle is in progress, the PREPARE bypass was taken on the
+> +	 * previous root, if any. Take it on @sch unless scx_pm_handler() did
+> +	 * already after @sch was published, so that POST stays balanced.
+> +	 */
+> +	scoped_guard (mutex, &scx_pm_mutex) {
+> +		if (scx_pm_depth && !sch->pm_bypassed) {
+> +			scx_bypass(sch, true);
+> +			sch->pm_bypassed = true;
+> +		}
+> +	}
+
+Wouldn't it be simpler to take the PM bypass where scx_root is published, in
+the same scx_pm_mutex section? Then a published root holds the PM bypass iff
+scx_pm_depth is non-zero, ->pm_bypassed isn't needed and scx_pm_handler()
+only has to act on the first PREPARE and the last POST. Something like:
+
+  scoped_guard (mutex, &scx_pm_mutex) {
+  	rcu_assign_pointer(scx_root, sch);
+  	if (scx_pm_depth)
+  		scx_bypass(sch, true);
+  }
+
+and in scx_pm_handler(), under scx_pm_mutex:
+
+  case PM_RESTORE_PREPARE:
+  	if (!scx_pm_depth++ && sch)
+  		scx_bypass(sch, true);
+  	break;
+  ...
+  case PM_POST_RESTORE:
+  	if (!--scx_pm_depth && sch)
+  		scx_bypass(sch, false);
+  	break;
+
+Thanks.
+
+--
+tejun
