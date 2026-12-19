@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797658368;
-	b=diJpo1mj29dh9s4nPZhSXpxZBYTmY4whX8VZXD51u7SaabuswpdFdg0zqeOF/SVsCmYP
-	 n16NWo3eR4bk0+FHMDBkLogwoIq/FeymXRLQLFoFMiiRNa3kI9GwJDeW12bZ2zy0hAsf4
-	 F1J4lyVesfXMerIVsNWKYEgYZPZKbyDdkHPtCF33wiKzpnwEtmpU9k987zHuZmvaj3wXg
-	 2MFA9TYmr3xoCz6Hbno5O+L/ufl+80z9DYyu0RhTBwJfDcLpVDKapbS+nDGyIPLz+EYv4
-	 Jzww9Psuqli0GBZs216fSMlvk+IjF9BbM33RAD9YDNH/MKvWryu4okxg/ofVmLIfskg==
+	t=1797658371;
+	b=PBuPYd97MOejwOJ6l6OI2zgYXVrmMNoJnOWP8jQQOpiIKtPQpC6x0gtfzp5sX1gjcuUJ
+	 hDi6BrFvadAzjA7qm+CZstsCz3CZiS6Kw54p9Yj7QEaI7GWb3VwzXEdz4Xzuw7LGwcxwy
+	 YAh6M1eRQ4YwgxlqpQqCEFfLQzYni7iNv0yrUs649uACkyAXMj+tGBQNDa2I+JjPBmS3I
+	 WCmlOTn/cXhJKHqol310l9SdirdGXURcQ44u2A79oPWqpC04ikaR9is9sXqTnUxj7Sc5T
+	 bDHIkeDG5YFvhQkCK+w+eO6MBEZRyIAwISJ5RJ3qg9hjwvG5y/T5qX+pyws49kdG0cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797658368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=wtNggigqPscmBjLAueVC8IbTijUcorYP77blO+vp1jY=;
-	b=EufSBZSWf3iJ9qTVlqrdvxECaSbK1ZutxTzyXxJ92sZe6xpQ6Y3vmlwazgrjuvTEyd1Z
-	 CK4Yac1UA7Lx9gjrqdaEIOKpSropA7Toa6sOzqnnTmIw5dl7hY8kKaxa+64p9KfeaAx2E
-	 yjaPfEhL2Y5srByKqVpoCsBh5ErTeUVV4WH9HDi+qUV+Q/V1b93h6+R4p/qZSm/RLnnkN
-	 mXMeSTHsxx35kJG/TjDpvAiy0Vkee3WrnO8H1X3MYH+OeB62trefxSQu81hyywV3PAcVN
-	 vUOdXl7yB+4518i1g8lcfBaAiS6zBhhhvseLLGq2ZTvINFfvM06uwaEhbVIRXGxpV6w==
+	bh=DOxwO276dHmRJaBvYrZm36QFJpGur+w5BtsN17qyOeA=;
+	b=zZl0xOW3/9gVv4lPSm+KPw/jqvZ7MjShXWPOv/LeshMEADAoOAgQQarJ3aogMLpfQPpn
+	 MDUBoGl/lVuN4KpenZbRRYtR8KCfG4i40WOtBC0qkMFzLfgHL6MM8yopcpre7vpLL88rI
+	 dgss+laf901Kzmaoh+zeoXRQ2iGHEi5QJJvixI6/4G+ki6ev0XxP7quFRtBwmbOti8x5U
+	 0uPgisEOeiUvFRC9erMLBEWPdmifaCX9+x74aehxO90of8/I7Lg9qAOQmw99b2DV/Vbs9
+	 1u1ie02dgJdk6No/t1Kb7FYDafd4fwErThcY0WGnu3RkM5q7xiY5YAWzPdi77NAPd1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItTzvb1X;
-	arc=none smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Umou3j1E;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78CB606A33D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A78CB606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2696606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:32:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2696606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItTzvb1X
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4e177dcdbceso885764fac.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:32:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Umou3j1E
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-6f9b24c99b6so885885eaf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:32:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797658366; x=1798263166; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797658370; x=1798263170; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wtNggigqPscmBjLAueVC8IbTijUcorYP77blO+vp1jY=;
-        b=ItTzvb1X0S8tlerAWIzGVypE+fktqzdm8UrmQvPkjNmWyozQHaleZxIUFUsRPHDepD
-         D2OkbrgApPFLYxJf4Kxp9r0cy2JnDw+JlTWE6m8KI4u0X/PuoA2y8XODXqvoWrY3LoGf
-         4TP3kuDnPUmWxULioByjizqJUaPkQ34/tvkAaDFa4wcBf6oouIpqLsVNxFDgZltqarfD
-         HyYSF5ssb3LsPxJukI7ke1d4YuCopbzd3dJCW6l9Mr+iwIkLsBmpKwWjh9vVukkSIaIt
-         0GaBfMTTxEONAPFxz+DyQXLKto5ZsM4qWTIdHOS4UjL+2tcGy0uq97h1in7MVKJQoloF
-         osUA==
+        bh=DOxwO276dHmRJaBvYrZm36QFJpGur+w5BtsN17qyOeA=;
+        b=Umou3j1Etere8sn5Y0jAS5rp4M6HgeGybnjt9R2962QnIMgiVFGfhBWcBxapiWETuI
+         hqO+PuTGrpwHqXRxEtzIO1Dc+7OGhu7jUIOiqL6hTV6vHbIk32mHmclxwPljV1qHQOLt
+         8yTKC7Z9cQuz865DBXuC5Q43CGBYgkkFzKU6GfSWecmLw0dU4etBvnC2E2qQzzBugW1b
+         HCAOAx+7YSQOVLkMUFbDDXd7Mh9N4+sJhMhhfh7s4BWjo8tbgMoSlvq3Jf22lZ9ub37p
+         c/vRA/VumH/Re/uAcpEj+kK9BDcE0wkE0sBX2XK6r3ZLd6v0TkyW74ykXZkVb+3dG94h
+         EDXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797658366; x=1798263166;
+        d=1e100.net; s=20260707; t=1797658370; x=1798263170;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wtNggigqPscmBjLAueVC8IbTijUcorYP77blO+vp1jY=;
-        b=utViXtt6wGHzp+87aX+CHVHpK9efatO5K+6LREly5XiMFN7vu4ixF1Yehr5pMWvWeW
-         6UDEUZqYCOUyRSx/MCrUNosV1Iq/E66wJu4jvpFi2wWHIu2FmofWeoSIlzAjU1I2LnaG
-         wLeKfxvUlt1/7jon86u/UXEyuMIFvkeLLpDe2dD7aDnRSh2xTs/p64GBZZYog1NoRqVJ
-         tGP/a4RgYLaUzMdZB41qf4XYxIn518pQ2zne5mG7n4+oADZ40Y1iRqk8HnlNQarvrPb+
-         c9GZQh07FhwRqjixWQABOSc6gG0vi+oDLpXhpySWVLV7JwlgMI99BG9+GHbn0P8MJL1s
-         jQ/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGlvbp/NRC4yAjF8iSFaur+rWD8zX1m4qiG0lnkoU+rhjnuFg0n6jDEoGcKd1xZtpItJ0DZAoW8hfTsF+U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/SeO8Fk6toy42W7aDI0QDeYbOLkJlSEV6CIuh3ngmamFwsN7s
-	/3NMXLZtsxFY/BEdJazfzLHhlaCeHq8mTVgU+KvT7kjAEPzmUEWDJsBl
-X-Gm-Gg: AZFdTZdrCeiV2GpilYRmX/zrDUtTVqQ/rCcDEBFHFR52jrsPFPz2+Fn4NDmTHBlyRl4
-	UtWg6ofUNndNpR50k1CRdA5Fe753dC18M/6k41iKZNVt77rMKSjI/91rcBzVMJS9QCkMp+/goDv
-	u5+VMbu28hkhBKwKfv3xSxS8pqzXHPzSlz/s15Fqgae4IdtbNiVnD4f2BAcv5sHbR5RNKFfilNe
-	eEAsD8OWNF2In8XkjbKTb19WEEoXznGaPdb40+LtK/TrquAthpirzoWijJOroOzq91+1N4pWE+v
-	rgmO2RIZViLmpZvXunNkKVMtoPhvs1oRH59K0sqsHW0Xgv0N8VEvD5ttpUEWhq9kpnwN+F0Vgct
-	iEFRaDQQXV2Ymi1ET5rSAUmqGG1xD1gTjSYZVHKBi/Cx42+Wqr5Lw0lQYNdGI/mdq+hMbOV213l
-	KTV1QCzdncPsXNfkBIdpzy2wbHxpsOBz5cYNimRAucgrjE6+Qd3beln5vxE1cRrcLcCnmocNLqk
-	cwvzmaBKLkmwYB7bok2SWp2JMTPeoCdKi+6OYv2c69yM+43nVX/8uFfF3kHrfa+NaNCeUEDfy5V
-	De0Rbnk6vXJy7cfU1m5uXERp9vispqYL3IhNHbYW4oy4VkEMigYgVF2mMSXw3MnbI2M=
-X-Received: by 2002:a05:6871:4410:b0:475:e066:7714 with SMTP id 586e51a60fabf-5121f6e6615mr566762fac.27.1797658366512;
-        Fri, 18 Dec 2026 21:32:46 -0800 (PST)
+        bh=DOxwO276dHmRJaBvYrZm36QFJpGur+w5BtsN17qyOeA=;
+        b=IwPGCnxl5VNt6bc7wdufsq2fjslY2Tl+/cgVKKOYA0neVlT06XZnGjVRPUX/hAEVrI
+         tcZpgK+3JW3Rcj76UEWXcdVXO13JRBWf1J9h5puLwhGdeYDUvWDHB3ydnWf/GXvXvgtP
+         knlD0VAAa8H5cJBnc2PIEsT1/bcdgtv80SK0v9hF4hx95OlglB8SRPq2DPiPk1ySVVbP
+         Y8KCaC7c/U1KIXfwmrh6sOkFNVUwFhcqaWl6Uql0IDh4GarOvj8pJpJCYLd6K8h8Jb8z
+         xAmWv5TOYVqFF6gs6Pyvi90zG5GLLURt/yrEjxG4vi+nmZnqVmAudqoSUD69bhJIy2hi
+         6s8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHUbjR8TXJBfrE5EtkaWcs6GjG93gYb+bkH232OInN5EY9LSaazE18RT+Ly2KIxpSlAj/6RRBVQGPINUPk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9RliVSJUX/A4KVKSAc4Bb4cMPnbt0CxAl1AswWv1KDEUeTjeZ
+	ZNy4Rx/Q/8bOQrHXn6QGfJnDB42Bl5ZNuPDEDDrOOQlHdoxeJ00MLLx8
+X-Gm-Gg: AZFdTZfML3yno99x9yiW9RrRrRXqHfB5lV0TFxa3WiskYTESPVrX6NjN0/pRJVvsHr/
+	KvsqtYGTTfIDzU0umZmGVaiyVWgwQQvIxcqUodyJ0MVf1PSPDUgL74woVexzh2RCT2r0IY7lDWL
+	Sy+AnpEqAu/A+mcKGK8VGauDcO9DW9qz58wsDQzJuDTULnMf8/IAfgG6VfLfNYCqaWbaASwnKeQ
+	WKsAWGQI+ZEfPyIb0J+6UMcfkWixUayg+QX63rTyNMBfRkIjV84HsE0XDz57n4jpiYCpYmmsxX/
+	76fZjlZ+oj94gD8EY7bt3nJA/aLt9Znf3/N8gDeB4GWq5U+Q55ZvlN6GgZLv9097Ef9seezKsau
+	apneVkgAHaWRxtOaAXUVP2icUy3BfZY1wpqAV+O8GGRDypzHF1+1q5XsUjv8dGcBTpSilUTznC5
+	25yfDfS2QiN0ImGxOGLXIW4C5PP3NPAnT2Jh2C353Cs3RlfCcoA2eCH6H1l9lDS9K+2mI+ZGP6h
+	ea/XOj7nsibUGWyF5yazpKUg3bISRX2kHKZx5PMjEpKtCNJHeF54ZtOaYLN7+35pajnmae0TUH0
+	yde0e/8dyAcE6tNASWbICWnVVcbcuwH0lPf23dPfgGjVhGPrYGpUX1df84GCtCsQ4mM=
+X-Received: by 2002:a05:6820:1354:b0:71a:fa06:4dd7 with SMTP id 006d021491bc7-72ec55dae93mr351160eaf.28.1797658369671;
+        Fri, 18 Dec 2026 21:32:49 -0800 (PST)
 Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.43
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b71c487sm873293fac.15.2026.12.18.21.32.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:32:45 -0800 (PST)
+        Fri, 18 Dec 2026 21:32:48 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:32:38 -0600
-Subject: [PATCH v2 2/4] drm/imagination: Serialise the job timeout handler
- with hard resets
+Date: Fri, 18 Dec 2026 23:32:39 -0600
+Subject: [PATCH v2 3/4] drm/imagination: Don't hold queues.lock across
+ drm_sched_stop() on reset
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-2-eb74ddfaa7a7@gmail.com>
+Message-Id: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-3-eb74ddfaa7a7@gmail.com>
 References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
 In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
 To: Alessio Belle <alessio.belle@imgtec.com>, 
@@ -108,119 +108,154 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
  Donald Robson <donald.robson@imgtec.com>
 Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
- stable@vger.kernel.org
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=4038;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658358; l=5026;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=GB2Yg9gRBVUG9vgTijQjn8fo7rUMAGrSeYm1pTZs1vo=;
- b=W6df+Zg3duYJapfx0+pDvPGXNKQmJixTbedR7H8dG/ql+bOLtnNmQD5yPRV4D7xtVmnzhpiej
- prtuMoHhtV4CllIbcMZKhfvgB5uMNS8uPdB2q9jb7i4wb40eOO2uOzR
+ bh=NxOKEdHI0M0Do1AawaWiF5y+NqV4bALGGaF3coJxWOk=;
+ b=uQersnoZFFoKfnQcUJlxN/dwTAqnAgEFS5ilV3aziRb/cbkvtGYDFIp/5ccn1CBlYcx6uBKIV
+ X+4wwi3VTxsAxW/MpZ2YDcN1Rtbqwn4huvAabpHjVaoO8zJdBLhEcfd
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-The job timeout handler and a hard reset can stop and restart the same
-queue at once, and both walk the scheduler's pending_list without a lock.
-Take reset_sem for reading in the handler. If a reset ran before it got
-the semaphore, the job is lost, so just fail it.
+pvr_queue_device_pre_reset() calls drm_sched_stop() with queues.lock
+held. That waits for the run_job work, which takes queues.lock, so a hard
+reset during a job submission can deadlock. Stop the queues after
+dropping the lock, and take reset_sem in pvr_queue_destroy() so that none
+is freed meanwhile.
 
 Fixes: eaf01ee5ba28 ("drm/imagination: Implement job submission and scheduling")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/20260630095216.498D61F000E9@smtp.kernel.org
 Cc: stable@vger.kernel.org
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/gpu/drm/imagination/pvr_device.h |  3 +++
- drivers/gpu/drm/imagination/pvr_job.h    |  3 +++
- drivers/gpu/drm/imagination/pvr_queue.c  | 22 ++++++++++++++++++++++
- 3 files changed, 28 insertions(+)
+ drivers/gpu/drm/imagination/pvr_device.h |  6 +++++
+ drivers/gpu/drm/imagination/pvr_queue.c  | 40 ++++++++++++++++++++++++--------
+ drivers/gpu/drm/imagination/pvr_queue.h  |  3 +++
+ 3 files changed, 39 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
-index d51c57cf9332..86de00658cda 100644
+index 86de00658cda..80a112944028 100644
 --- a/drivers/gpu/drm/imagination/pvr_device.h
 +++ b/drivers/gpu/drm/imagination/pvr_device.h
-@@ -325,6 +325,9 @@ struct pvr_device {
- 	 */
- 	struct rw_semaphore reset_sem;
- 
-+	/** @reset_count: Number of hard resets. Only changes with all queues stopped. */
-+	unsigned int reset_count;
+@@ -236,6 +236,12 @@ struct pvr_device {
+ 		/** @queues.lock: Lock protecting access to the active/idle
+ 		 *  lists. */
+ 		struct mutex lock;
 +
- 	/** @sched_wq: Workqueue for schedulers. */
- 	struct workqueue_struct *sched_wq;
++		/**
++		 * @queues.resetting: Queues stopped by a hard reset. Protected
++		 *  by @reset_sem, held for writing.
++		 */
++		struct list_head resetting;
+ 	} queues;
  
-diff --git a/drivers/gpu/drm/imagination/pvr_job.h b/drivers/gpu/drm/imagination/pvr_job.h
-index 3f237d4f47d9..9d7e00eddf84 100644
---- a/drivers/gpu/drm/imagination/pvr_job.h
-+++ b/drivers/gpu/drm/imagination/pvr_job.h
-@@ -35,6 +35,9 @@ struct pvr_job {
- 	/** @ref_count: Refcount for job. */
- 	struct kref ref_count;
- 
-+	/** @reset_count: Value of &pvr_device.reset_count when the FW got the job. */
-+	unsigned int reset_count;
-+
- 	/** @release_work: Work item releasing the job. */
- 	struct work_struct release_work;
- 
+ 	/**
 diff --git a/drivers/gpu/drm/imagination/pvr_queue.c b/drivers/gpu/drm/imagination/pvr_queue.c
-index 15eb42326fd5..6cf8081e2a1b 100644
+index 6cf8081e2a1b..09ec3692f6ff 100644
 --- a/drivers/gpu/drm/imagination/pvr_queue.c
 +++ b/drivers/gpu/drm/imagination/pvr_queue.c
-@@ -674,6 +674,7 @@ static void pvr_queue_submit_job_to_cccb(struct pvr_job *job)
- 	 */
- 	atomic_inc(&queue->in_flight_job_count);
- 	pvr_queue_update_active_state(queue);
-+	job->reset_count = job->pvr_dev->reset_count;
+@@ -1395,6 +1395,8 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
+ 	if (err)
+ 		goto err_sched_fini;
  
- 	xa_for_each(&job->base.dependencies, index, fence) {
- 		jfence = to_pvr_queue_job_fence(fence);
-@@ -866,6 +867,7 @@ pvr_queue_timedout_job(struct drm_sched_job *s_job)
- {
- 	struct drm_gpu_scheduler *sched = s_job->sched;
- 	struct pvr_queue *queue = container_of(sched, struct pvr_queue, scheduler);
-+	struct pvr_job *bad_job = container_of(s_job, struct pvr_job, base);
- 	struct pvr_device *pvr_dev = queue->ctx->pvr_dev;
- 	struct pvr_job *job;
- 	u32 job_count = 0;
-@@ -875,6 +877,22 @@ pvr_queue_timedout_job(struct drm_sched_job *s_job)
- 
- 	dev_err(sched->dev, "Job timeout\n");
- 
-+	/* Keep a hard reset from stopping or starting the queue meanwhile. */
-+	down_read(&pvr_dev->reset_sem);
++	INIT_LIST_HEAD(&queue->reset_node);
 +
-+	if (bad_job->reset_count != pvr_dev->reset_count) {
-+		/*
-+		 * The job is lost, but the reset didn't see it: the scheduler
-+		 * had already taken it off pending_list.
-+		 */
-+		atomic_set(&queue->ctx->faulty, 1);
-+		dma_fence_set_error(bad_job->done_fence, -ECANCELED);
-+		dma_fence_signal(bad_job->done_fence);
-+		up_read(&pvr_dev->reset_sem);
-+
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
-+	}
-+
- 	/* Before we stop the scheduler, make sure the queue is out of any list, so
- 	 * any call to pvr_queue_update_active_state_locked() that might happen
- 	 * until the scheduler is really stopped doesn't end up re-inserting the
-@@ -913,6 +931,8 @@ pvr_queue_timedout_job(struct drm_sched_job *s_job)
- 
- 	drm_sched_start(sched, 0);
- 
-+	up_read(&pvr_dev->reset_sem);
-+
- 	return DRM_GPU_SCHED_STAT_RESET;
- }
- 
-@@ -1410,6 +1430,8 @@ void pvr_queue_device_pre_reset(struct pvr_device *pvr_dev)
- 	list_for_each_entry(queue, &pvr_dev->queues.active, node)
- 		pvr_queue_stop(queue, NULL);
+ 	mutex_lock(&pvr_dev->queues.lock);
+ 	list_add_tail(&queue->node, &pvr_dev->queues.idle);
  	mutex_unlock(&pvr_dev->queues.lock);
+@@ -1422,28 +1424,38 @@ struct pvr_queue *pvr_queue_create(struct pvr_context *ctx,
+ 
+ void pvr_queue_device_pre_reset(struct pvr_device *pvr_dev)
+ {
++	struct list_head *resetting = &pvr_dev->queues.resetting;
+ 	struct pvr_queue *queue;
+ 
++	lockdep_assert_held_write(&pvr_dev->reset_sem);
 +
-+	pvr_dev->reset_count++;
++	/*
++	 * drm_sched_stop() waits for the run_job work, which takes
++	 * queues.lock, so only collect the queues here.
++	 */
+ 	mutex_lock(&pvr_dev->queues.lock);
+ 	list_for_each_entry(queue, &pvr_dev->queues.idle, node)
+-		pvr_queue_stop(queue, NULL);
++		list_add_tail(&queue->reset_node, resetting);
+ 	list_for_each_entry(queue, &pvr_dev->queues.active, node)
+-		pvr_queue_stop(queue, NULL);
++		list_add_tail(&queue->reset_node, resetting);
+ 	mutex_unlock(&pvr_dev->queues.lock);
+ 
++	list_for_each_entry(queue, resetting, reset_node)
++		pvr_queue_stop(queue, NULL);
++
+ 	pvr_dev->reset_count++;
  }
  
  void pvr_queue_device_post_reset(struct pvr_device *pvr_dev)
+ {
+-	struct pvr_queue *queue;
++	struct pvr_queue *queue, *tmp;
+ 
+-	mutex_lock(&pvr_dev->queues.lock);
+-	list_for_each_entry(queue, &pvr_dev->queues.active, node)
+-		pvr_queue_start(queue);
+-	list_for_each_entry(queue, &pvr_dev->queues.idle, node)
++	lockdep_assert_held_write(&pvr_dev->reset_sem);
++
++	list_for_each_entry_safe(queue, tmp, &pvr_dev->queues.resetting, reset_node) {
+ 		pvr_queue_start(queue);
+-	mutex_unlock(&pvr_dev->queues.lock);
++		list_del_init(&queue->reset_node);
++	}
+ }
+ 
+ /**
+@@ -1472,12 +1484,19 @@ void pvr_queue_kill(struct pvr_queue *queue)
+  */
+ void pvr_queue_destroy(struct pvr_queue *queue, bool cleanup_queue_entity)
+ {
++	struct pvr_device *pvr_dev;
++
+ 	if (!queue)
+ 		return;
+ 
+-	mutex_lock(&queue->ctx->pvr_dev->queues.lock);
++	pvr_dev = queue->ctx->pvr_dev;
++
++	/* A hard reset uses the queue without queues.lock held. */
++	down_read(&pvr_dev->reset_sem);
++	mutex_lock(&pvr_dev->queues.lock);
+ 	list_del_init(&queue->node);
+-	mutex_unlock(&queue->ctx->pvr_dev->queues.lock);
++	mutex_unlock(&pvr_dev->queues.lock);
++	up_read(&pvr_dev->reset_sem);
+ 
+ 	drm_sched_fini(&queue->scheduler);
+ 	if (cleanup_queue_entity)
+@@ -1516,6 +1535,7 @@ int pvr_queue_device_init(struct pvr_device *pvr_dev)
+ 
+ 	INIT_LIST_HEAD(&pvr_dev->queues.active);
+ 	INIT_LIST_HEAD(&pvr_dev->queues.idle);
++	INIT_LIST_HEAD(&pvr_dev->queues.resetting);
+ 	err = drmm_mutex_init(from_pvr_device(pvr_dev), &pvr_dev->queues.lock);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/imagination/pvr_queue.h b/drivers/gpu/drm/imagination/pvr_queue.h
+index 149cc6d124bf..67f1dfcf7fd3 100644
+--- a/drivers/gpu/drm/imagination/pvr_queue.h
++++ b/drivers/gpu/drm/imagination/pvr_queue.h
+@@ -90,6 +90,9 @@ struct pvr_queue {
+ 	/** @node: Used to add the queue to the active/idle queue list. */
+ 	struct list_head node;
+ 
++	/** @reset_node: Used to add the queue to the resetting queue list. */
++	struct list_head reset_node;
++
+ 	/**
+ 	 * @in_flight_job_count: Number of jobs submitted to the CCCB that
+ 	 * have not been processed yet.
 
 -- 
 2.56.1
