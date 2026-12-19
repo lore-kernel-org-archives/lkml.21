@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680264;
-	b=0IUopDSTDqjOcnb9u6SxUDXijZXZolvI+6yxWqIIh0L5POyq5dgRoGTLWR3QFQ1KHbyp
-	 qbyvZy9rwrQXHi/tQIljxuglQvi5gfT/70JeGdi5F2/nOMe2OiGlqsIz9oGktqaU8G5M2
-	 rOUStVXbO53yXZxc84SmAN5B43L8z7OTRidTjCL0EAeC1oN1GcSSd7cUZR5tvnMzGeRRY
-	 OB7F6/lvOECnIZUKAWzSmy18zHLswh4NMTtAxJBLdfzhr2kkHDf7KuplusjmFKuoBeWbf
-	 Rq82Zr8jvA77P5wHrTo8EXIniT2UT1kUHjpr5UPsiGbLkBB54aRNOxAnC6hjU9DPpPA==
+	t=1797680667;
+	b=VM9gjlXZBFGHEz0dLiM5ZLQRpZQZRnoUjaF14dsWRzPX95O7ObhE2Mi6daU9WsGmnQJn
+	 yJPllupowW45z+ro6WyZoZr62D8A1+9PeJ/+Pougj15G5mNUdi3SBdlRcLoVkzjLhz65e
+	 qkbKYp11C+rHCmHZ8c352BOkYFfC5swI8Z+TUEgF8JledV4Md9WhGyLaC8wG1EjSlFg6v
+	 RxO++oMubKcq2q4aBUnn5EQ311TRDCMZBWUKpsX1ZxltxO14vNnPDqh+xGWbMviWlE3E0
+	 4yNyV7aoP4SaAzlBKt9AH1AkuQ4G2UuvW2hcpxdlTdBZQVGYLtcxooda7Ru5HfDY6fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680667;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4GyDOTUUGqORmIp/dP4UY0veFo7LcRcB4ObwmjCgcqU=;
-	b=5I3Wfy+P/4i9WfZvLBaii8/lG+FxWithv7cMmoCZXrGG3W3EPv7R4KKiv0F2tVQiBxR7
-	 6IW463ugsE8YeXukQ9LrBmWOweGM2OlpZzcMDMcOeSNc80vatJ3FM3e2q8pVwVlTM3jUd
-	 tUHgI0EeDapzU536WtFS43S6DxQnWuW5tQqPXoX1cqJBh80LaGK9pANVEXoO0fSqOU+JP
-	 9QNO/JpVuYEA0J9mShj+Bv1udrI+VjlXmpbstnWp5YcCS2hvbblmZznXJbgdaW/osCTvq
-	 2byJ5JFYvmTNun89XE8VZs1Wt7b4Tfx0TMgq3sytfIPMAA2k3uuOOAMknSEFtcfZQXw==
+	bh=jCvCV6U04o1vHdikM9wPpDcZodt7bWptVYk7B5pFdug=;
+	b=1zRrWyyvnunQ8SdWrZQDZPy0+4cGmH9WhPkKunRXAekJ3xJZZxHdvfMzrStvtzzqv4v/
+	 8QQHgtPHIkhBM2dAl7jeCHg9GxML1BNmC5SOcTv12PzCOyA0hTY+aLG4I5t2wD0m3tjdJ
+	 ckFanXYT2C53WrYViF+6eL1db6996FcY4t855Qk3T1wTmEuPD9iGHL0ZGRTTi2VFrDbNX
+	 2D4Mvq5P7DhD7JH94trdCHNRkI3DoWfVF81t29NX3jZFTWNmsE9IZdRuxAubEHEaAHaqO
+	 DO6JJULb5rSMi65Qw6XxzyLKOjcShyH5U4aDSQ631hfC8x99htQg+sXQtuci+744VEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+NRNCQZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSsRq3JJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4A60C606A32F;
-	Sat, 19 Dec 2026 11:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E04C606A32F;
+	Sat, 19 Dec 2026 11:44:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+NRNCQZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB00E1F000DA;
-	Sat, 19 Dec 2026 11:37:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797680263;
-	bh=4GyDOTUUGqORmIp/dP4UY0veFo7LcRcB4ObwmjCgcqU=;
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSsRq3JJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0943E1F000D9;
+	Sat, 19 Dec 2026 11:44:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797680666;
+	bh=jCvCV6U04o1vHdikM9wPpDcZodt7bWptVYk7B5pFdug=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K+NRNCQZtFB+vGdZgIMQ0iZeSRGTRdnwdas2IaqSWELSyZOWOPpiYutJUP+3BT25J
-	 i6vTjxX9TZJclpj0QoaASROm6ZDiOniFI1AoGVAARwVGbmI7sNC1KKFQMKXlKn6pv1
-	 jojIVFfujdk2TK79OAey/L6xsLikxbjgeiVnT6HLjwalct8UJEfGvEYiwVRDwN9LDw
-	 T7Wed8MO9xBw315oBM0xDFe/EPsMySS4tbnXYXFekqmFX9VjCyv4mT8jQdllPwrR2Q
-	 HoRi9GFDYkdJl1y6q51U3tteiCoPIcGcJrohCXA79I5HimoRN4I8IrmvO/7o0IKPTd
-	 ijXTw4GxV1lBA==
-Date: Sat, 19 Dec 2026 06:37:42 -0500
-From: Joel Fernandes <jfern@kernel.org>
-To: paulmck@kernel.org
-Cc: Zqiang <qiang.zhang@linux.dev>, frederic@kernel.org,
-	neeraj.upadhyay@kernel.org, boqun@kernel.org, urezki@gmail.com,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] rcutorture: Wait for in-flight ->deferred_free()
- before final cb_barrier()
-Message-ID: <20261219113742.GA4165027@joelbox>
-References: <20261210030021.127695-1-qiang.zhang@linux.dev>
- <e3cf99de-6318-4599-b078-bee267bcb17f@paulmck-laptop>
+	b=bSsRq3JJDsS4GW+Mpndx4HH2rx9cQwdky+6BQW9j8QUMOWgOAbj0eVmxkaddr9n0N
+	 /y8roRd4rLrh+JbTjQQr3yredjeuseGNA2HnFRjleO/j+nzSvlUigMHFF3PjMP7J+O
+	 tL2B8NYEyteqwKGuH4fw+dcil8pevz81KruMcuo0=
+Date: Sat, 19 Dec 2026 12:40:15 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] usb: phy: twl6030-usb: disable usb3v3 before
+ releasing it
+Message-ID: <2026121918-clutch-setback-7f9a@gregkh>
+References: <179767240621.12124.2249534024608629775@mail.zgclab.edu.cn>
+ <179767994211.20068.17367957203254547627@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,84 +56,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e3cf99de-6318-4599-b078-bee267bcb17f@paulmck-laptop>
+In-Reply-To: <179767994211.20068.17367957203254547627@mail.zgclab.edu.cn>
 
-On 12/18, "Paul E. McKenney" <paulmck@kernel.org> wrote:
-> On Thu, Dec 10, 2026 at 11:00:21AM +0800, Zqiang wrote:
-> > The deferred_free callback that has passed the torture_must_stop_irq()
-> > check inside rcu_torture_cb() but not yet reached cur_ops->deferred_free()
-> > can be interrupted or preempted(on PREEMPT_RT) across the entire cleanup
-> > sequence. it late re-queue itself behind cb_barrier()'s own callback,
-> > so the barrier missed it:
-> > 
-> >       CPU0                                         CPU1
-> >                                       rcu_torture_cb()
-> >                                         torture_must_stop_irq() == false
-> > 
-> > rmmod rcutorture:
-> > rcu_torture_cleanup()
-> >   torture_cleanup_begin()
-> >   stop all kthreads
-> >   cur_ops->barrier()
-> > 
-> >                                          cur_ops->deferred_free()
-> >                                          "insert this callback after
-> >                                           barrier's callback"
-> >                                        rcu_torture_cb() return
-> > 
-> >   ->barrier() return
-> > 
-> >   cur_ops->cleanup()
-> >   "for srcu the WARN may happen"
-> > 
-> >   module text freed
-> > 
-> >                                          fires into freed module text
-> >                                          when the rcu_torture_cb() is
-> >                                          invoked again
-> > 
-> > This commit inserts a synchronize_rcu() before the final cb_barrier().
-> > not just rcu, the srcu and rcu-tasks all invoke callbacks under
-> > local_bh_disable(), so this wait should be synchronize_rcu() and not
-> > cur_ops->sync(), because an srcu or rcu-tasks grace period would not
-> > wait for these bh-wrapped readers. its wait any in-flight callbacks
-> > to complete and ensured that must_stop_irq is visible after the
-> > synchronize_rcu() return.
-> > 
-> > Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+On Sat, Dec 19, 2026 at 07:32:22PM +0800, Haoran Wang wrote:
+> The VBUS and ID interrupt handlers enable usb3v3 and record the state in
+> twl->asleep, but both remove and the probe error path only call
+> regulator_put(), which warns on the still-held enable count and leaves the
+> LDO powered. Unbinding with a cable connected therefore leaks the enabled
+> rail and pollutes dmesg with the enable_count warning.
 > 
-> Tested-by: Paul E. McKenney <paulmck@kernel.org>
-> Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+> Make twl->asleep track the enable state accurately and disable usb3v3 on
+> teardown when it was enabled. Guard the enable with !twl->asleep, set
+> twl->asleep only after regulator_enable() succeeds, and serialize the
+> asleep and usb3v3 transitions with a mutex, since twl6030_status_work()
+> and the threaded IRQ handlers can run concurrently while
+> regulator_enable() and regulator_disable() sleep across I2C.
 > 
-> Over to Joel and Boqun.
+> Fixes: 6dc2503b81a0 ("usb: otg: enable regulator only on cable/device connect")
+> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+> ---
+> Changes in v3:
 
-applied to rcu dev branch for consideration by Boqun for 7.6.
+Please slow down, at most, do a new patch every few days.  These are
+going on the back of the review list, and might be looked at in the new
+year, IF you can prove this is a real issue by testing on real hardware.
+If you can, please resend then with that information as to how it was
+tested and verified.
 
-Thanks.
+thanks,
 
-
-> 
-> 							Thanx, Paul
-> 
-> > ---
-> >  kernel/rcu/rcutorture.c | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> > 
-> > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > index 68565d2ba6a0..e1bc604e6e51 100644
-> > --- a/kernel/rcu/rcutorture.c
-> > +++ b/kernel/rcu/rcutorture.c
-> > @@ -4730,6 +4730,10 @@ rcu_torture_cleanup(void)
-> >  	if (rcu_torture_can_boost() && rcutor_hp >= 0)
-> >  		cpuhp_remove_state(rcutor_hp);
-> >  
-> > +	// Wait for running cur_ops->deferred_free() callbacks.
-> > +	if (cur_ops->deferred_free)
-> > +		synchronize_rcu();
-> > +
-> >  	/*
-> >  	 * Wait for all RCU callbacks to fire, then do torture-type-specific
-> >  	 * cleanup operations.
-> > -- 
-> > 2.48.1
-> > 
+greg k-h
