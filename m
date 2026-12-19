@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665624;
-	b=pQ7ohww9zKR2H7y6Mqa1Ur6d29szq3PUhr+8oX77d1yLBniCZXcu7PILnGJsYqmkQRL0
-	 MuIQZ98XAdG3l7uuQ5/TCFxE8WpgEIqr19UtDi5o7xff6o8PgqSUDYqzKiFd7u0JS6uPr
-	 oLbkFCoZTMVftg1CdCEpVI0DH2m8Cvbcwn7dRhALrwjUBFPu/2HczJAMxmb//YFimmeVd
-	 8K8zvCza1uhOlg5KTzyeiu0CgS77W2QiHuwppMx40EPdarTmyo3Owl3mHXitOySiZ3Ny6
-	 EK64zoOlp29jLBobreATwv1W+z6dm0ySkCz01QXmfps3/J3Cni5dk5iDsgp3tq7Ibog==
+	t=1797665629;
+	b=J7qBv8dfEIn/Op71R3bt/FuxWLdYYv/EXx3qcpYPfJdTXOYx7yNGgIPVeXWj+Rt9iNLK
+	 GZRxE3YyQMPLmt03A2qQlTDq7q1POyb2G8LiLdDBl2SRWQvW/cVxaXT5drPYcv0FPrASr
+	 loA6e84F4UGSLYoZPTLkz6rIRJUq7LPQUiboaWTN3nIu4KpMNt3DVuyySkQavrC8Kzy24
+	 lI+TWztVUuyRle/Aj2qRcPy7BacYr1tg/GF6z0Q8Pp2b71vI7Bgd4oQE5eK5eBo4h0j49
+	 5JUalPbFxLuyJEKqOAKDHJK3CXTMVCJ/yT+RdNbxxeRKU2E9eyavnfZf8HKBftVLHCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665629;
 	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
 	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
 	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=+kBPSpnbw2Ve2cLbMTaJV78grfnABneGKpCee2UPmlo=;
-	b=ADqZHNRcluArhiAqevjbVL2jgyWiOCP2TvR6+SK8HZssETM7nXLru5jxwZDtUDZwtm9p
-	 3xMOgwQqWLrOLP9ym7rFXLsUcBq6fln/OTE7CCYxMOrmdwFW7O+BbG7vO8DQPLauLO3Im
-	 lbXMbfWG4HnSPxDxebCOGOVgsECJgRNdqA3ZAqTXIfwV68Gou9YNLCNT61XjF2vkTU9em
-	 hmyDP+P1BBkVE0uW/ziBPHJF9RbdrgBFWO2pJlAWoUbVfZJxLMN5db/Xr5PPT4fClPkVn
-	 wP9dSy9+QI3ppKUUojfoqzJRbzzaTt/l77tP1tDgB+jDXqyV8aa72FIz+OK5rZlWimg==
+	bh=PdkfIY1kMlqwsgLUslO0/HgNiMX14nCHDfnEmmHeoxU=;
+	b=h6rL59qnitrpvhA5pJGr84+l4wxuB5LkXWaNPYPnKdLtGpASM+gCPC1i2ZVOsKEKPd9r
+	 nldFmxBQt2D0LmyhYMAtqzE+lMGBgiVEK/SHA+oW3tBiuipvSeff2PtmPD11ZbMeP1SrQ
+	 ONe+bwLOEfRfy8YqssPalas38loulGBNtDCJsduFZpXJ9J9bLvWPh28EFq4vulI30+aNC
+	 5nBTX6nHctQynrsCixM4webd2S4gl4OXFR5H4iM6ofWKcKGWnhk88VHKzJs/0mFX4fRT/
+	 rMfUGNOLypWd8RrgdzCfsvF0//Usrc1VMYOHMVa8YdDVIEUmC1xxIrWDCzjZN3XyMlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=airkyi.com;
 	spf=pass smtp.mailfrom=airkyi.com;
-	dkim=pass header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=pkZ2uSKR;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	dkim=pass header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=TTtAIJ11;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD8C606A33F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD8C606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B6A606A333
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B6A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=airkyi.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airkyi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=pkZ2uSKR
+	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=TTtAIJ11
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
-	s=altu2504; t=1797665615;
-	bh=+kBPSpnbw2Ve2cLbMTaJV78grfnABneGKpCee2UPmlo=;
+	s=altu2504; t=1797665619;
+	bh=PdkfIY1kMlqwsgLUslO0/HgNiMX14nCHDfnEmmHeoxU=;
 	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=pkZ2uSKRaCOEN/GM+fH28sVQ02DlcwXer4dGXp3lZ1qEGjvW7QUkqB23DaUsiXQ+J
-	 DUOHh7t7YyoW9GoQ+bBjuEw5eiPKq417lPCLpSkXfck8xb8nldAcitS3ZNnpUR/IQJ
-	 BrCCCMHRpZ+H/eezpjYyKC0mdH6NFWkkwkJbxDeM=
-X-QQ-mid: esmtpgz14t1797665613t85104d22
-X-QQ-Originating-IP: WT+0qSWUrINjyRcNnGaGO/IMNVA5yoghTojiW7z1IMQ=
+	b=TTtAIJ11kh8fdO7dVZJdmQWf+X8gchI9URI4jMg0qviJN+Q+cF/EpTV3fEtFNHwrY
+	 CyVIZsSt9OGYlwFE8iJezh5PQjTMGndiTd8dBqfesBb696BQiaiXymHkPUClLJss2w
+	 90pS3FFzm4hTUN2gdyLKHEULpXqSgulfEvm6nA4M=
+X-QQ-mid: esmtpgz14t1797665618t453c0d11
+X-QQ-Originating-IP: GP+j4eBuccTMy91WAn4wUi/rZ0Ky5BEgJltpJdmM+FY=
 Received: from [127.0.1.1] ( [61.154.14.86])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 15:33:30 +0800 (CST)
+	id ; Sat, 19 Dec 2026 15:33:35 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9703988708329390815
+X-BIZMAIL-ID: 107725859893002837
 From: Chaoyi Chen <kernel@airkyi.com>
-Date: Sat, 19 Dec 2026 15:33:19 +0800
-Subject: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
+Date: Sat, 19 Dec 2026 15:33:20 +0800
+Subject: [PATCH v2 2/3] drm/rockchip: vop2: Extract HDMI PHY PLL parent
+ selection helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+Message-Id: <20261219-vop2-check-dclk-v2-2-9b60655e3cd6@rock-chips.com>
 References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
 In-Reply-To: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
 To: Sandy Huang <hjc@rock-chips.com>, 
@@ -78,134 +79,96 @@ Cc: Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org,
 X-Mailer: b4 0.16.0
 X-QQ-SENDSIZE: 520
 Feedback-ID: esmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: Np+AlqyfvJHVa/1JQ07wThn+wtFJPVfWMbeglxRVGXgCC8WscUJ4zHWo
-	6bpStY+e/rbXqu05oGHDYNlSliZt+8lPbfzFgslexOlhtkEdUnmziV6gSPfbGcmz4anu9I0
-	4F6Ry+kv3ALyvG9iC1tcONlaOSH65UEDIqo5+yaNVwcRUJFzkfURZTGbCJEvKvW0w58yAnp
-	ACUvmSBRvr4gFz3Eg2BQyFRdmrS+jk/D8QRSninIvfJ1tZdDCVtNiGbawc9WfYDQOzfGkrj
-	/DzPuL4JBBRH43xd1J5FcDXJEM+VQLYpRPcgeuoJWLLm9ymN+vmNkJ0tQQZSD/LKAbVesjQ
-	ln6L2EKXwMOWtQpCGNhFEOKgGxW7tqsKi2pmR3cIbJ/v3z03MvXHPAaPbiLjpS4pXIU4Uh0
-	loGD1OYpADb8uqAgJcUphVomPtuRQ3PHrMrda1UG+h+FLDI++7AzhssUWEIoRvgUSLjqF3d
-	81uYRHKkwoIcXal2ZgljO51ubmsOyhb/nUt5WufY9SeVsKpvYL469TwwaOaT8+mwSEv8hWU
-	5YQfm+r8CzznUUwO1OfHYi0Rq+PL+AaiWie4mE4OPjFPj4b8prvqLBoLSmifA2KDxRdSvoi
-	uvTH5cgNwcnidTxUoJ6eNuz6vVDIRnbQzb0bVOD1Ce6sgRsWS4ut4nu+UCVn2VtVn/zJvpC
-	9CNkXlpzh/rPFebhruhOLlCaASjvz1zfe+X1J3KYoVBs9kGQvM27efcykyL+h7byYRh8N7D
-	6nt0o6YSFB5FPELpNkpGAQsJrg26G4NeST1EVnmD8tdys9X0nsxuGG4lZZKfN/+2wrO4PiY
-	+QqVq5vYwmbCYnr9FRQPwEtpjLefiqhCsbDNbdVpEvEJTQDw3EKDRrov8Z5AJRb05K7PeKs
-	YonHasf7KZHi1z2wApadQLG7fXm2+0zrqdjvQ24XbPwbJkw6MMRaw+/nAaOKCC1farKXgFg
-	rgZkTFx5hLEtExiyHgnWl+VJNwln04rCLFlE=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: OXWhkXa0b/rw8kqEAolct1JPksZ4MP3vbOIveg0zx1JZsEPJr1NaaJM7
+	Pjs7RAu7x7AbiE/Q0qt4ZkhbiJK4upGpuNUX30+mtmxsLYftdNKB1ZeBBE2YZQNu3FUqrTL
+	Gsm2ssC/QNLzmyUhp+vEtAfOt5hWKPIOeoV5tke+q6LIx+V2+8+L+H9Jg0RMuR0yjoFAMwd
+	r9KejPwE0lANV06q+XFk3/DtM/Y2mWrAVXphGS+YdpGe/WrhrzVeba5dFx8+QHZc24POJ5+
+	PCNKFv0N52pu5+9fP94k1jOXH1mkbFyxTY5xXSY4ytVVOWEL2yd7NT4W/7s4wws51q0d7j5
+	JtxS0MD8A1dFFnwjR6iyqUenkZ1vS7KseXzxPXHUxGmaHpEp51Q3Qug/Fb329m3MzQ8+xh5
+	X+Q0FSqNu6+sQIE0TjvHxChB5pM+zi4K+MRLkjPjNuelG1OxUkwr+U1jVrl/A44TrS/c1d7
+	F6esvZHq4ggmj9U4BF8ATlKXgMuqaQI6wMdCV65zM2H/Wm3TKlZSJqJMdHpkzFjVzRDqrbD
+	kCr7xFx165u75r8IYWestitbgUGUMyu7kAhDV3Ip8Hdge2bhiEx+OkMS/cQm6Ed1QqiU2Xx
+	8j+zFxISvD7iXP6uUgDvI9odqFGsAd5X48/VP+0yLIO4p350HSKAmzN+h+txC+c2GZpg+zu
+	JuELzrzJWKnrRqZOJsXy4JtY9mApTCyEiolPYvDX20Acrm9YnuexMAD+cXpUoj3VRIG+0bZ
+	NF8ntHDz1873wivugnLf7bOEI8HODRWkxX4zg6PuWJHH0IcJVU0m/W5MOo1R9unNsEafifg
+	V/67n6WCaJV6Qqkvh4KVoRwP2+rX/OaK2am7lX3sxlp3Tum5UpwNSLLhpSMopa867frXHDC
+	bjz1VMYQyiGG0MSCaqB/fKji1Dygh/49rKXN/DluSNVxjWlg4TPA3CCNccwO8k3UGRhdXe/
+	2hWDruCvRvz8+YKg4KK1VuXD5nYDvXjCdBIK4qL/bTwwPu+mTnkmlMFl8YOvaKxDhi6c=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
 X-QQ-RECHKSPAM: 0
 
 From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Add a get_dclk_rate() operation so each VOP2 variant can calculate
-its dclk rate separately from setup_intf_mux().
+Move the HDMI PHY PLL parent selection out of vop2_crtc_atomic_enable()
+into a helper for reuse.
 
 Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 ---
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  2 ++
- drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 44 ++++++++++++++++++++++++----
- 2 files changed, 41 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 44 ++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-index 1c2d7d97a6c2..a2909896ab28 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-@@ -270,6 +270,8 @@ struct vop2_video_port {
-  * implement the proper behaviour of different variants.
-  */
- struct vop2_ops {
-+	unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int ep_id,
-+				       struct drm_crtc_state *crtc_state);
- 	unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, int ep_id, u32 polflags);
- 	void (*setup_bg_dly)(struct vop2_video_port *vp);
- 	void (*setup_overlay)(struct vop2_video_port *vp);
-diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-index c44648e1bc0d..d17bfa54b516 100644
---- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-@@ -1564,13 +1564,13 @@ static unsigned long rk3588_calc_dclk(unsigned long child_clk, unsigned long max
-  * DSI: mipi_pixclk <= dclk_out <= dclk_core
-  */
- static unsigned long rk3588_calc_cru_cfg(struct vop2_video_port *vp, int id,
-+					 struct drm_crtc_state *crtc_state,
- 					 int *dclk_core_div, int *dclk_out_div,
- 					 int *if_pixclk_div, int *if_dclk_div)
- {
- 	struct vop2 *vop2 = vp->vop2;
--	struct drm_crtc *crtc = &vp->crtc;
--	struct drm_display_mode *adjusted_mode = &crtc->state->adjusted_mode;
--	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc->state);
-+	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
-+	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
- 	int output_mode = vcstate->output_mode;
- 	unsigned long v_pixclk = adjusted_mode->crtc_clock * 1000LL; /* video timing pixclk */
- 	unsigned long dclk_core_rate = v_pixclk >> 2;
-@@ -1692,8 +1692,8 @@ static unsigned long rk3588_set_intf_mux(struct vop2_video_port *vp, int id, u32
- 	unsigned long clock;
- 	u32 die, dip, div, vp_clk_div, val;
- 
--	clock = rk3588_calc_cru_cfg(vp, id, &dclk_core_div, &dclk_out_div,
--				    &if_pixclk_div, &if_dclk_div);
-+	clock = rk3588_calc_cru_cfg(vp, id, vp->crtc.state, &dclk_core_div,
-+				    &dclk_out_div, &if_pixclk_div, &if_dclk_div);
- 	if (!clock)
- 		return 0;
- 
-@@ -2483,19 +2483,53 @@ static void rk3576_vop2_setup_bg_dly(struct vop2_video_port *vp)
- 	vop2_vp_write(vp, RK3568_VP_PRE_SCAN_HTIMING, pre_scan_dly);
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..c7e68981707d 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -1816,6 +1816,33 @@ static bool vop2_hdmi_phy_pll_usable(struct drm_atomic_commit *state,
+ 	return rate && rate <= HDMI_2_0_TMDS_CHAR_RATE_MAX_HZ;
  }
  
-+static unsigned long rk3568_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
-+					  struct drm_crtc_state *crtc_state)
++static inline struct clk *vop2_hdmi_phy_get_parent(struct vop2 *vop2,
++						   struct drm_crtc *crtc,
++						   struct drm_atomic_commit *state,
++						   struct drm_crtc_state *crtc_state)
 +{
-+	return crtc_state->adjusted_mode.crtc_clock * 1000LL;
++	struct clk *pll_hdmiphy = NULL;
++	struct drm_encoder *encoder;
++
++	drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
++		struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
++
++		if (rkencoder->crtc_endpoint_id == ROCKCHIP_VOP2_EP_HDMI0)
++			pll_hdmiphy = vop2->pll_hdmiphy0;
++		else if (rkencoder->crtc_endpoint_id == ROCKCHIP_VOP2_EP_HDMI1)
++			pll_hdmiphy = vop2->pll_hdmiphy1;
++		else
++			continue;
++
++		if (pll_hdmiphy && !vop2_hdmi_phy_pll_usable(state, encoder))
++			pll_hdmiphy = NULL;
++
++		break;
++	}
++
++	return pll_hdmiphy;
 +}
 +
-+static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
-+					  struct drm_crtc_state *crtc_state)
-+{
-+	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
-+	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
-+	int dclk_div;
-+
-+	if (vcstate->output_mode == ROCKCHIP_OUT_MODE_YUV420 ||
-+	    adjusted_mode->crtc_clock > 600000)
-+		dclk_div = 2;
-+	else
-+		dclk_div = 1;
-+
-+	return adjusted_mode->crtc_clock / dclk_div * 1000LL;
-+}
-+
-+static unsigned long rk3588_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
-+					  struct drm_crtc_state *crtc_state)
-+{
-+	int dclk_core_div, dclk_out_div, if_pixclk_div, if_dclk_div;
-+
-+	return rk3588_calc_cru_cfg(vp, ep_id, crtc_state, &dclk_core_div,
-+				   &dclk_out_div, &if_pixclk_div, &if_dclk_div);
-+}
-+
- static const struct vop2_ops rk3568_vop_ops = {
-+	.get_dclk_rate = rk3568_get_dclk_rate,
- 	.setup_intf_mux = rk3568_set_intf_mux,
- 	.setup_bg_dly = rk3568_vop2_setup_bg_dly,
- 	.setup_overlay = rk3568_vop2_setup_overlay,
- };
+ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
+ 				    struct drm_atomic_commit *state)
+ {
+@@ -1972,22 +1999,7 @@ static void vop2_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
+ 		struct clk *pll_hdmiphy = NULL;
  
- static const struct vop2_ops rk3576_vop_ops = {
-+	.get_dclk_rate = rk3576_get_dclk_rate,
- 	.setup_intf_mux = rk3576_set_intf_mux,
- 	.setup_bg_dly = rk3576_vop2_setup_bg_dly,
- 	.setup_overlay = rk3576_vop2_setup_overlay,
- };
- 
- static const struct vop2_ops rk3588_vop_ops = {
-+	.get_dclk_rate = rk3588_get_dclk_rate,
- 	.setup_intf_mux = rk3588_set_intf_mux,
- 	.setup_bg_dly = rk3568_vop2_setup_bg_dly,
- 	.setup_overlay = rk3568_vop2_setup_overlay,
+-		drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
+-			struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+-
+-			if (rkencoder->crtc_endpoint_id == ROCKCHIP_VOP2_EP_HDMI0)
+-				pll_hdmiphy = vop2->pll_hdmiphy0;
+-			else if (rkencoder->crtc_endpoint_id == ROCKCHIP_VOP2_EP_HDMI1)
+-				pll_hdmiphy = vop2->pll_hdmiphy1;
+-			else
+-				continue;
+-
+-			if (pll_hdmiphy && !vop2_hdmi_phy_pll_usable(state, encoder))
+-				pll_hdmiphy = NULL;
+-
+-			break;
+-		}
+-
++		pll_hdmiphy = vop2_hdmi_phy_get_parent(vop2, crtc, state, crtc_state);
+ 		if (pll_hdmiphy) {
+ 			ret = clk_set_parent(vp->dclk, pll_hdmiphy);
+ 			if (ret < 0)
 
 -- 
 2.53.0
