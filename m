@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665634;
-	b=k7dixLoXYyt3Y+SPFtA+ho2HVlEeMvNGc+k6srWTCv9667jbpRyrKfPPBhDxym/BLGpf
-	 gaOICnWJBEXlV4UUAXYAd/0k+KRmKOc57GOVGWHzeL+H9R0j4G8vD3YNtUEaHbtAXvENW
-	 49JYSImdMh0wVDRCFgopZby/0b2R+hhbpnQu9SPv5c0biv5OsgKX+zRcs4DNKmK4XQ0Nz
-	 0XEX3EuSD2Cnp66BwAgyfy1EL4/hw3TCdjvaK1V4MlylWAVyo409Gi+FseyEhEhKjuEyu
-	 OjhAvB/U5olt1oWIjo6I0+sZV1VEm4wllk4KD21XmWUnGjRNFNyWQvX2bjQ5QOjHYVw==
+	t=1797665692;
+	b=cM3+ROpucNBDRVNdXVzIDvYxSU5uzgANqr/tRLmYolgMWb+SkXZNSkmPfkV5llLskInh
+	 njHeYq5rqD6wZyKuIFz7EF7p6iYLPw1nOqtL2bFU9my2llJCsY+jv7JvIxd8iOqvXXMMZ
+	 g7XHJuSXo9TKy1yOPCS69D65t0cMoyJnZFhpETeml2RTLK0yfj1GaPCnqGh4xqgRuYmqh
+	 RueWPZqT1MKv4AKkO5ZrHh3t6R6G2uoF4uKY1jg94XJ/44QLrI/R+rgT/wnB0/3S8nCb3
+	 /+SADGSaK7zne65ApRXWGP7CepWhsn10834fzmd8gq9wiGL9XjFu4iB56wFa5Y7CKOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665634;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=uI3wKwqQkTtpgDKPqsK8Wj8gIJsnq7k/OV/KKZHFQRw=;
-	b=i9Z23mkFmHUcXWsNubJWNe9z4AarxL6BM0UQS1RXycARmtuXZMX0lVfxncr6exqPgWR6
-	 9kEF2ZxjupHRrBmeH3/PXxJq0OcQhH3+ER3clCjl2B1qFLilZSB8sIij8amzb9jS6GEGU
-	 yLYp0TT3RkYxjlcwAIzq2YpqHmGOHZs7PNAEkIX73R5Ncx3ZpycWPMCIeTykZS5gsrxnz
-	 FzefDqQQvb2AcC32JfbGEn8ltVfC8q9+qgGkmVsHE7WXKB9FtNlNCJnK3mW+jmdKR5kqM
-	 7LSeZi/RYvQE+L0C2eEtWrywZtfQ+XC/hCef/1mFmJSgeGBGUHTQhvEZAGZmz9T5mbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665692;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TmMWS/J4o/73A7sRhSQlYjAfi7kXMjwoHIPoaL6lXks=;
+	b=ts6qmYnB64e1hmjrSRen9XBbtDjoWnAXIZb9AQRdKxxNecjhgcDZHkQGBrMkfTHRKf+S
+	 4dI66gtJrHt0w9xjBYllsoaOYNDdfctwZYZrpNqngLJ8Nae9zaIls0uTE1xOm47eOkijI
+	 BzALfKZM7zX3SXbnW8hiWZIO6cqq/KkUAfKDTKZG+e/Ns7gqvFl1HB7eLn4oW8Mnh6VP/
+	 cSyF6ESYRoEkXUT+uCpctY+qY7yNbL+5ircBIiG+NxrdEUpRN+nt7EYT9PXpa4BaJn2HM
+	 sAV4H3Jd0cn21ukqAQFjpnMc21Na1NrVN2BcQSdmuKadCe8k4tyPCgLygzm1EziY8mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airkyi.com;
-	spf=pass smtp.mailfrom=airkyi.com;
-	dkim=pass header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=LgIDKber;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=FAzpX0zq;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45904606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:33:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45904606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=airkyi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airkyi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C45606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C45606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=LgIDKber
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
-	s=altu2504; t=1797665623;
-	bh=uI3wKwqQkTtpgDKPqsK8Wj8gIJsnq7k/OV/KKZHFQRw=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=LgIDKber0v2qayEIOo4LXRN+mPKJ66NdZ1RPzQSz9yh/TNXzfTsSf3hzrvDs0+haO
-	 Q6JSWuHWXozENe4ks+Bcsvh8ow69mn/ZfN6qlwzFcYRjEQae1y8bbv5pNX3oOLNARP
-	 GTxuI1CmEOZAut+oDhDnZJuswvrrSM8nwR8DMvDs=
-X-QQ-mid: esmtpgz14t1797665622td214f0a8
-X-QQ-Originating-IP: kyXoeUgfJBrOSjmpWZuw1BR0TVBGEAOgWkDCRC02Aqs=
-Received: from [127.0.1.1] ( [61.154.14.86])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 15:33:39 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3758991930617527627
-From: Chaoyi Chen <kernel@airkyi.com>
-Date: Sat, 19 Dec 2026 15:33:21 +0800
-Subject: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=FAzpX0zq
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c566b9e2899so469939766b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:34:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797665690; x=1798270490; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TmMWS/J4o/73A7sRhSQlYjAfi7kXMjwoHIPoaL6lXks=;
+        b=FAzpX0zqnT7H07flEN8dLjgHmTYnGuliHCv6DvM4y5JBizVpyu0WORJy5nAWON6Y//
+         eST8ZlhfYFr1Y8NGKHuN6st8dUEn/RQ7bE4lFubgdb1ONtSqyVMXpHvvEHUHUJabjUC+
+         b8eAK7wPZAyJBUiXxkAIM7bhNE9L0JcAJ3xWtVkeSBBT6/eV5gsfIlGijO7OyCqUrCUl
+         QRvts8IHzxmEWXtAuVyMkJGLCyJKV18oHNZj1oLuV5hDS5PGQgmXZ7WYE4+hJCY1F4R6
+         BKMrkKxp5heGHbU14RSB06UpsSOyzE0Dk71RFRnqKZYElwcKRh1Of23JzJLcNppPOtfO
+         hkhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797665690; x=1798270490;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TmMWS/J4o/73A7sRhSQlYjAfi7kXMjwoHIPoaL6lXks=;
+        b=JSo8cBO4UQQ8DZIcPM46NDx+FmKPV2B7rpQOClYgJIKGullsgUDqXfJOv479IjVZnF
+         dDnZrV3y0v6vT1vq4OVIMXK5pcHSdcSqC8Jsj3cj5HRlqt+JqOFbId2jWG+mcstDb0+o
+         Ig1rEKLFOFWR7Iw59M2EcXAQr3sRhGTbrwV3gyvMBLN6ojG9W4kpEyK9hZpG09hyIWu0
+         U0mM/uwbcpDmBM60YpIvDXG1WdIRU8OBQUX53tq1JZPj4cxRMxl97d47C91bBzmXyV0v
+         v1FbaW84yX3J8y8jALwtireYtlXHfTSdWzA1JuOfaFQBNjr0fr6KHLG+to/wfQm8AmEc
+         1CaQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNL0iyzvXkCwsA3yX8umnEVF0nUDFRZeS26GtcS9ACQDAHvvqWKHcR4qy4xxjLT+aSGyj/xA2v0jJLk+Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVBnKoAyyl6ajVQpKF/C/3TfwY2tmUxbdOMFC2o9wlrdOLrXZX
+	QUj5GRv28lQ/QYkfry3buUKQ1qoxDdVDzqSxvUn+lbyK0+ptwHAS/WYlUD5m6Ueg44I=
+X-Gm-Gg: AZFdTZe7prr7GAJDgT/NjqS+c8NrCF3forGMDv+VF4wc8puIREUkeKyeMZlEkJlDZt1
+	RMOGR8T01vC8xURNqdvRf6EQEKnA3kBEUzSekpbT5Pi9OdmtrPxWuzbtjEeGYJkugEASYOMAnpp
+	fENry0+izGH5ly9RhF/JfTg/59RpunQi2+rsgdZrezOXSG7g+SWUTZM3OI1u/TP+tZ4YpmKy41N
+	SojLUoL3+x1vZqiW8IZBPP/26ND8edHDuf4FKQwhXo7j24WMEwQfZPRyelNEZHlLGhKXFXQRG4D
+	vbup+/TQvOPqvVUG0MZAWM8Q4sT47rn3Iw9AlsliXa+lscCjwnnpztBQqYiHwkggF0XPItJd4q4
+	+1TAxg+AGE7/aRnRA/He68iXgYo9fZQJSpUmM3OFw5rOczs246wDArBsluq7oKkB5xohEQnmKKR
+	D8P+Tx3HF9FX7JaY8eA2orTnR6l4qu5U4mxRxGW7UevsfyC8cWC4rFvzTd9A1zkWXXJGCF2/LwD
+	0Zi5lte/XD7G+5yLnDpS4/0Y/PwWIuV9QW7uiMZv1BfJiqXh4pY2TuZNF/BWuLG+DDFOTb79Tce
+	g38hSYo/A5w27LcTYHeF3UCB5m+UlZdvMZD5Xtx2mN0Xkv3yB+I7cStx0r/R5+Av+//XRsQ/nJ3
+	VTLJ5PI70J5frjvJJ+Ti299AwSCnFYptGM6Yvz5ffjcs7n6MHUuTMOc89xrLUvhdFeF9GIzPF0w
+	h5QhMVtrY=
+X-Received: by 2002:a17:907:d26:b0:c55:8f9e:ad15 with SMTP id a640c23a62f3a-c599c70735fmr35655966b.43.1797665690554;
+        Fri, 18 Dec 2026 23:34:50 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246287a43sm648277b3a.43.2026.12.18.23.34.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 23:34:49 -0800 (PST)
+Message-ID: <9bcc0551-9cb3-445f-b009-abe2f700967e@clyso.com>
+Date: Sat, 19 Dec 2026 08:34:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,137 +94,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/5] libceph: support pg_upmap_primary (the read
+ balancer)
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
+ <20261218174637.4045100-1-amarkuze@redhat.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218174637.4045100-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
-In-Reply-To: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alexey Charkov <alchark@flipper.net>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Chaoyi Chen <chaoyi.chen@rock-chips.com>
-X-Mailer: b4 0.16.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NTwBb5DfyJ4Q1vYT71J68nD+vV8UDGcCcatwg1dg60KjtNqA35RuC3bP
-	b2kWdCFHfeiV1+DqBnjKokI/RViyOfWgsEUNuHhp7j0f62fDi8PLMCOinz/f4bz0w6V/gpP
-	jwquNH275mahl8ZXowUq1/KJythg1HtW1B6HbSemFHrd6oVvXSa1+9AMnQ5W2ZCC/QT2OPr
-	qh0rRmiUagTBmo+UOaCDVZ301l+s2/X4XYS/kZzykNZ/z5t/scngjqIxeDmo8NJdoAA24UR
-	J1TwCZUDcfSj44kERocRccQR53BUwqIndR9KFa8wx3wj3XBt/VTRSN/tzmkUPurA/uIqKgb
-	vpzLqEjjdkJFRa7aHfXyXtw6LaqXyqUOk/L27hPvoRsORtS1VdMvaU48UehY29drs9u4qXd
-	4HoLq4sLk+J8LXhMaEyhfVoELAZzTxXD0HK+slGpABW6ANTIZkxOMFDHTbnjUzoWjB/1VD3
-	NlB2b8Si0NxVpoAIia1bwInp8DffeyK0aes9apvW6IlbaLYrOmkL4UGrpUB2hkmqmjYHb3o
-	gL5FlFB3nvHWhjnuRUJz2e8yCvikabN2KARCk29XOon9N7pLJFNf2IpkCktyWZNDJphGLC5
-	HtC3LcNE0cuKAM7cOuPmxIoYw7L5AXVrpACk6KQAFXLbd6CPmCZUp2LUktRwi5NM5gskRFQ
-	kjlQSzgZVmaioFTNw2oLSzwRdxW+9Wk4aocwfp0fZgM5eFqO+bcOF464LoUe7DCcGEjUwg/
-	1L63/sCvlvjhIlJ7xcyCFOzhCjj2zE2KpUaBLu7MU8P5sooLEK/LvmK4+iKBXnYxKdeUfF4
-	UW0lUyQqq04oHz2Iq3pii/Ocuz3VO0Rq8B1XqmWJUsWElR/BLgRScq6tLo9thb8KBXzgthI
-	Ph8USWAe6nLZMWVtYvmCTmVOp5NMBTkLw4s3cN0KUBnP0ZP/XsrQzxb94Kxf4en78Ibdjjr
-	s/r5fOdtSyoaALjBpagakVvPiQ2tlsZIuFdvdtRSldQ6GSr3jEXLUXk1/g5uSiFlAkfRSze
-	0CCxr790PgZcltdg9fYfwkXEGSkxU=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
 
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Hi Alex,
 
-HDMI and DP generally require an accurate pixel clock, otherwise it
-may cause display glitches.
+Thanks, that's right, and I could reproduce it.
 
-Let's check it in vop2_crtc_atomic_check().
+ > In 3/5, handle_backoff_unblock() can send a new request that
+ > __submit_request() paused because the map is invalid. The unblock
+ > walks all requests in the range, not just those held by the backoff,
+ > and send_request() clears r_t.paused.
 
-Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
----
-Changes in v2:
-- Relax the frequency tolerance to 0.5%(Alexey).
-- Try to get real frequency of dclk(sashiko).
-- Use drm_dbg() instead of drm_warn()(sashiko).
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+With v4, a krbd image mapped with abort_on_full, its pool over quota,
+a real PG backoff (osd_backoff_on_peering, the replica of the PG
+stopped under nodown, "ceph pg repeer", a direct read plugged by it),
+then an incremental failed at another pool and the full maps failing
+too, then a 4 KiB overwrite into the existing object of that PG:
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index c7e68981707d..75389b190af5 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
- 	return 0;
- }
- 
-+static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
-+				       struct drm_crtc *crtc,
-+				       struct drm_atomic_commit *state,
-+				       struct drm_crtc_state *crtc_state)
-+{
-+	struct vop2 *vop2 = vp->vop2;
-+	struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
-+	struct drm_encoder *encoder;
-+	long request_rate = 0, round_rate;
-+
-+	if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_state))
-+		return 0;
-+
-+	if (vcstate->output_type != DRM_MODE_CONNECTOR_HDMIA &&
-+	    vcstate->output_type != DRM_MODE_CONNECTOR_DisplayPort)
-+		return 0;
-+
-+	/*
-+	 * When the HDMI PLL is available, we assumed that any frequencies can be obtained.
-+	 * Otherwise, use the system CRU and check if the frequency is available.
-+	 */
-+	if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
-+		struct clk *pll_hdmiphy;
-+
-+		pll_hdmiphy = vop2_hdmi_phy_get_parent(vop2, crtc, state, crtc_state);
-+		if (pll_hdmiphy)
-+			return 0;
-+	}
-+
-+	drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
-+		struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
-+
-+		request_rate = vop2->ops->get_dclk_rate(vp, rkencoder->crtc_endpoint_id,
-+							crtc_state);
-+	}
-+
-+	if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
-+		request_rate *= 2;
-+
-+	if (!request_rate)
-+		return -EINVAL;
-+
-+	round_rate = clk_round_rate(vp->dclk, request_rate);
-+	if (round_rate < 0)
-+		return -EINVAL;
-+	if (abs(round_rate - request_rate) > request_rate / 200) {
-+		drm_dbg(vp->vop2->drm,
-+			"round rate %ld differs from request rate %ld by more than 0.5%%\n",
-+			round_rate, request_rate);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 				  struct drm_atomic_commit *state)
- {
-@@ -2074,6 +2129,10 @@ static int vop2_crtc_atomic_check(struct drm_crtc *crtc,
- 	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
- 	int ret;
- 
-+	ret = vop2_crtc_atomic_check_dclk(vp, crtc, state, crtc_state);
-+	if (ret)
-+		return ret;
-+
- 	ret = vop2_crtc_atomic_check_gamma(vp, crtc, state, crtc_state);
- 	if (ret)
- 		return ret;
+   unblock osd1 id 1 tid 220 write paused 1 contained 1 invalid 1
+   send_request tid 220 osd1 write paused 1 invalid 1 e108
 
--- 
-2.53.0
+The write completed and its data was on the OSD (PrimaryLogPG only
+stops a write to a full pool when it adds bytes or objects), while the
+map was still invalid.
 
+In v5 the resend loop skips a paused request, as kick_osd_requests()
+does; the map that unpauses it resends it.  With that, the same write
+stays queued at the unblock, the plugged read is still resent there,
+and the write gets ENOSPC once the full map is installed; the object
+is unchanged.
+
+The loop sent requests paused for other reasons as well, so this also
+covers them.  With "ceph osd pause" before the write, or with the
+write plugged first and the pause set after it, v4 sent the paused
+read and write at the unblock and they completed while the cluster was
+paused; now both wait for "ceph osd unpause".
+
+Linger requests are still resent there as before.  A watch ping
+copies the paused flag of its watch, which is set while the pool is
+full, and every map scan sets it again, but a ping is only ever held
+back by PAUSERD.  Skipping paused pings would have left a ping plugged
+by a backoff queued on the OSD until the pool was no longer full.
+
+Thanks,
+Xiubo
