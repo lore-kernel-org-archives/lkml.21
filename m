@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797660280;
-	b=vwAJ7V+Bt7cyKCuip1+0tIEzZBWUOqSP2CfCLyc5reLeS3ZPyQBI9CKJFJJTnt4SRibt
-	 Xqs4ai8riW1eb6FJbW3prsocobjt6NdXlZz1Vsmg8I5r6slI5wbChGorGiE+66deYIC/H
-	 3i6PH4oJrhG5T4ItP/WxT1p5aN2coIRFyFm+gaylQiUsnlgmY6jvkpCOI4pyEP9ZQ9+I7
-	 32YsGKmv+jJcuOOhlcsGVaSZILh1/xLWQ94AMMOHAazzAgzP/4eQz8xKQXGR6HIpqosgA
-	 VAuf0LI5Z3wv7ZeklZVMcSmlNMKZBLVCOdmZ6CGV/Vm6vK/Ede35lv1565bfGzRQHmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797660280;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
-	b=qKUugfh5X1E1j831TPw5li2bGb3kMcV/c5ObL9oMTw1T535E/YDP00hukoVbYKqvcNcq
-	 /+d9O/tHFc09A/pUOMISvDooec2J/+3tMGArnQ+6agcLTJB3SvktVWUJadQmI1kZJl5lc
-	 ffXt/z+2x8ZIQozSErQ0rM8UeiOQNFCDT154PlM45/C4KOEb2HeInXjo//5XJ6zO74XyM
-	 rwL9pzydH+23mM4durcdZ3gu5zkPTOilBjpQ3w+P4+Eni5uPdoulKmw6uT4qhU28qOf95
-	 FGMqWfY3r4BP6Y4i1oXKK3fA8XWf7YQf+8M5NU3UBpvp/NIZJG0xacHNEzcXvIfUVkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLcchfJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2EF606A32D;
-	Sat, 19 Dec 2026 06:04:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLcchfJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797660279;
-	b=MK9d6eQS88qR8AsP9l2qeBTBFT5HzT8cdWh9xhEj5a8vmj/36Owo0deBMDSmgPw9x4kX
-	 78rBF6HvEaxJj/SlYNLS7CnewWw3JzPUsJN/74YcUuzSZBgQmDhF6bIqlaZxAdRUN7le2
-	 ORTJ0t2Mqh50omeAjt5sfqemcjqscZuohMRoYB01tB+no7xfBnqwfpG7iYl+FDf/iu/eK
-	 0wdMmNwwxqKhF/B5RER6AlLXX7t2Fm07lA5rmySSzezSn1Iq2FKuTa/1WLTwZuIKt6Ubn
-	 9Nu6W9bofI4OUxi4BKwoErAGTXxJM3gEYFq7Ya/0zgqq3XaAa1Qmlf83Fp8ESHo3vfg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797660279;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
-	b=JOjQcFKga9uAQIfIuRt1fu2i9B7NLmjU8jbbiDxZFgp15G3yCtNFRJCyIJ1KI1Gmrxx8
-	 bkqpK+Kp2iD1Nb17if083tq5Y8bo5d7C9Wl2q2lUfkxUzVTJQicdmgD3261Aq9RUxldb1
-	 VcrrggbfsvPvASZr9+p9FZ52KCkCbzRWQ3k5Xy5EmHG7y63MW0poljjdRh+fUFK8dliWL
-	 fHLZ4Supxo6dz3nVt+Hpmo6I3hP/qxQ30bNETlRTBsap7Hs1EfF7TGBi5tdfB7v52Xz0/
-	 IW0sWd9whBIXgqGU9tWl6+aEGAblXzkB5T0lYZnqSbFkkLABqKhyEWQjJz9uowmPdEw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797660611;
+	b=Ml+6kRrvn1ycCogDjP8+rrA3uopEGRdtHqQFxxLE317PVvCM6Nne7/bDQMYTUOWi12ag
+	 gzA6VfX+c6cDqiIzKZIehiC09UC6QqSE4PS+zO73Npjy/HBzNMskzJF2I7eNaBgzM7KXa
+	 /r9Ws6UlsSK25h5mm7atjzqwqF00XbZ/y2K3K3AGlximNZJ8OnaY/JEKR2de9EdMH50YZ
+	 KXa/8X3vXFtN9Q2/JHMN1CmEmuExMNw4k2pfmW1S20paVWTDT0141quRKdSsctvA1t5wW
+	 5ZaZlnXraJ14NP0MLcyXydS1cPZRyDUCpBewpkcqGgYHOKXDUSltmKy95iHmbZbMFYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660611;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=aLYRM+X2tJHzqfDY2j322Dw2Ewacq3VOFaL+3zLA8FI=;
+	b=MUkJAWznxXaS7T2XiiazYUiZaI/WxWO7B5O4Yu3CSu8EFc5vqi6z2j9CKuHQeiiOp1y+
+	 jv6IdyzzYnacV2tNFOJy8SvTUygHvB+/vayc9asXNJFTqYzXZ5rJrUST07IlZb2zaxlDB
+	 LGUJaG60Q3xAaurCNfBoDxwaDZsQZAIj76X5Aoz2jwMKSCK0FjmUTteg77pT0c8OTiJ80
+	 +wUYpT9mQzKyLrkGvWxKSg2CnL3guzWaqr3EnSoDM5CTMTqSsQvSw1aA0cVsJvgUADmBG
+	 FJGVf6nF9WnaiuMexYzmFfAflJaMOMiIHtJmLCowx5KLHjlRnZtxSLgt+pIJPD5Vf8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=s4TPD3y1;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 202861F000D9;
-	Sat, 19 Dec 2026 06:04:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797660279;
-	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QNLcchfJDG8ney0BGtzS9T6RYZaGAlNjfy2fMYc4qC4IyR1Dc+bprrqKamt3qEBDQ
-	 aaSQFDScs9nr3Ykrdt6P2Ep085fW4aUfLtiEUE3SF7fgjBmgIDj3E4XYdl8sM79vcy
-	 UoHHBHKXo/JCPROqn/0Esb6uxxMvjq7AVpW0NvPxJA34IX6zeti8QICP/9x/bs1gJu
-	 e7yVcE9E250au8//eUsftQq3t59pM2LkRwaMyHJkxZlmQtJQD1tH2SZPnJeO6YT3zf
-	 fnCLovpZyXVy1y9Zvs+CFeuADJSdG4Az9hF9svk8Ld4QPWK9yUd67dr+GBfZi7CLqo
-	 CQ1rrNFb9/v3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 751E5556F6;
-	Sat, 19 Dec 2026 06:04:38 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 13:04:37 +0700
-Subject: [PATCH] hwmon: (pwm-fan) Turn the fan supply off on forced power
- off
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36AD606A32D;
+	Sat, 19 Dec 2026 06:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36AD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=s4TPD3y1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=aLYRM+X2tJHzqfDY2j322Dw2Ewacq3VOFaL+3zLA8FI=; b=s4TPD3y1S4CsIKpu85VkcUpMS1
+	KtUhsYpomImPAEPaHqOu0/bKT+mlgPOJa8zSEkfCnaJ64ZaCEe9TPjkAGdeiHxIzxxxP02mFC/yKw
+	yrx//QPFADL4YRgIM1qJ0vRC57I+/iHgUGci9pXsNHJ4+fhYJl6OPqtbEKZpA3seMTlDsvWAkA/Ws
+	gzNbQJ8oMEHbBjtDj2QP1AVmDwlzG6Y8SK5ALaJc7fik/RfoOAgRMkyo1ZOrbN34/wd2lmV2q2u39
+	8lZgx/uuglktQmq7smxQfPblARObTYtERfG0KNd+9DH/YVTwRzK7lVYFtRl89i/hijdR5iVmg0mmS
+	MA+PaxPg==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xendt-00000002OKS-1Tuz;
+	Sat, 19 Dec 2026 06:10:05 +0000
+Date: Sat, 19 Dec 2026 06:10:05 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: l1za0.sec@gmail.com
+Cc: brauner@kernel.org, jack@suse.cz, rostedt@goodmis.org,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] fs: defer filesystem inode freeing after initialization
+ failure
+Message-ID: <20261219061005.GC989762@ZenIV>
+References: <20261219044318.3905191-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,65 +65,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-pwm-fan-suspend-supply-v1-1-2ac258296dd5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMAwA0F8JOS/QVhisvyIe1jbVitbQWHWM/
- ftQj+/yVlRuhRU9rNj4VbQ8KnqwA2C8zPXMVBJ6QGfcaJ2dSN53ynMl7SpcE2kXuS00xZyNSSH
- E8YADoDTO5fOLj6e/tYcrx+d3w23bAfRXQoh6AAAA
-X-Change-ID: 20261219-pwm-fan-suspend-supply-9cff00dbbc63
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Johannes Kirchmair <johannes.kirchmair@skidata.com>, 
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797660277; l=1101;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=J+/0mmT+1VxD3Y9e5j0whKeLfa1pbV/i8GKOz2x2e4g=;
- b=gjdRBuTbiMym+W2m8kFDUfMWu8l3+wWBotFDSIkzH3aBSg2z3VLDabpjO4KluxMvxhDJ+Fumg
- 0qTnDJdnGkwCb/nUee9BgyezhDnx3GNHHP/SNAX5Omt27UXCwR3WDH7
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219044318.3905191-1-l1za0.sec@gmail.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+On Sat, Dec 19, 2026 at 12:43:18PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+> 
+> A filesystem alloc_inode callback can publish its inode on an RCU
+> protected list.
 
-A forced power off disables the PWM but leaves the regulator enabled.
-Across suspend the fan then stays powered with no PWM. On boards where
-a low PWM line means full speed, like the NVIDIA SHIELD Portable, it
-runs flat out until resume.
+Nice catch - normal use of RCU-delayed freeing is for access from VFS data
+structures, but filesystem might, indeed, use it for its private stuff as well.
 
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
- drivers/hwmon/pwm-fan.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
-index f21150a56625..13bb9b51521d 100644
---- a/drivers/hwmon/pwm-fan.c
-+++ b/drivers/hwmon/pwm-fan.c
-@@ -184,8 +184,10 @@ static int pwm_fan_power_off(struct pwm_fan_ctx *ctx, bool force_disable)
- 				    state,
- 				    &enable_regulator);
- 
--	if (force_disable)
-+	if (force_disable) {
- 		state->enabled = false;
-+		enable_regulator = false;
-+	}
- 	state->duty_cycle = 0;
- 	ret = pwm_apply_might_sleep(ctx->pwm, state);
- 	if (ret) {
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261219-pwm-fan-suspend-supply-9cff00dbbc63
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-
+Said that, I'm not sure that making that thing conditional is worth the
+trouble - we are, by definition on a slow path; securite_inode_alloc()
+has just failed on us, so avoiding call_rcu() in that case is of dubious
+use.   And I'd rather avoid breeding slightly differing variants of the
+same logics, especially with ->free_inode checks in the mix.  With unconditional
+call_rcu() it becomes identical to the tail of destroy_inode(); I'm not saying
+that we should factor those into a common helper, but...
