@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661580;
-	b=4WEuCwL5mi51N9hLhwvdjhhpAdkRhwH8tIeIlr73OaGpcsNJ156+67fk7JqSQYD/KyIe
-	 eW4e2NMBlhWMt0vFxJj3yObFhBppLfnFOyy50BnXrJne8uTUXyx6cwR+uWiFkHXcATFOs
-	 iwyRdvJxN+0+KJjtwEZRYP249jE5amD4RwNQwBdALEdjKFCXLDLQv2pcvTglWdGwQLHCU
-	 7TwIr8zrkfqeVTPcDv2bMb2X/GuXS3DpZEROyvnKqFN6ywnkxAv2wx6qKW3J98ZhuyOwb
-	 aGnsWl4KATxi1ab+JXMpKG/C6+Gkrsse23AMb4BVmcoUOmmX79mI+9TuLmWODXTa0bA==
+	t=1797661630;
+	b=bA/dqC1dTEtHFB430p5eyBzl7M/lfuflDjjmZSGeaWXabsXWnvhiXZbpNDlGRx5jg4aZ
+	 8x46By00LI7SVFK0ZzX4bcstqVccrAWS0xASTlv0TkTc+7r7EmjACU2v/pZt19PPI9wbt
+	 DCBqyezx17xIFD4+k+CBvVXHB5XmBqug2j/rdZEM99TceqDgAsKdLaW4mEIMz1M1yWOfM
+	 GoozbASeZsgK0Tt1VZTxyFpe+i4hdYNrkmYVcGHBGp+gzeLg5p+lLaNGFGAzz73IETx8i
+	 K+KEd+n4cwxrzMOk1Jj5hun48hPug60gx8t/6cb5oNj3Syot2IYMt7D/v+xj66rNETQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661630;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sObXLXeGc1GwkKDqQnnUOnxQpElEPVhQqS2sMs70pP0=;
-	b=JPc5TFSZ3wBdNgn5Pkn6JpmkFgtvGiH1Ae/ZAZr8d9OK4gSy/PD95R7ghNYeGSUd1Doy
-	 4urx27f5hIsVFwI2X64E+1R2dWqc+id8UHq7tehwaAv5+lFi8C8hTxFdj213CvuiFuKJ4
-	 miyF8sD8Sm4gsuwWeYWJLFmEYITddWe1bTWvIMEwgj8Be/o6jq4LI9DJ3aVTRcBKIwVza
-	 2mPdSnIyT0BcL/4mPUBPdoR6kgrX2xD7hlA1VbQmlaJzGUoPWMaZmLJFj18WI+TcsAWid
-	 gAj09jp3SujsrjLK6xsB2FlFrJw4cDd2QM28n4ZHxyFHXCd6BbPBBgA9lT71PjL782w==
+	 From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qug7wdJ8/hELsFyuJUVLQ6nP4rKjavoDvhWnPXleBe4=;
+	b=vlEpIpRwyEvu1worFwfj9KPW2typvNIKb10QHx6RdqeeaoRGiOdcPdKOnPYRoNcirTIx
+	 +EsHsnrpjNiXBTTTDqg6FQ8zEy9PoNkTi6L6k7tB8S9t6HlVRAlOBl9xFMUiExa7Qdlou
+	 N9UFRVIOSBDB4rS7ACkc5h6Pcp1b/gaxpnG48/sxALjy6Mj1CgpGdxwwW2rFQLl+K4+yo
+	 Su/GDGqSlgZZD/D/Q1tTEKCFRFZ4wchULH9vaxvLQ/McesigARuWUVJSbgGkepH1Jt/Ic
+	 CncistkWVFqM6nQ1oNy2j6D9+rlzbvbiwaaQS8Dh3RaNzkElOmSGy8hqvemcWnpI9iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq+Jig5e;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ACbfpTR;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F19606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F19606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BBA606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BBA606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eq+Jig5e
-Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b497279c25so1478933a91.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:26:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ACbfpTR
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1839717b3a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:27:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797661579; x=1798266379; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sObXLXeGc1GwkKDqQnnUOnxQpElEPVhQqS2sMs70pP0=;
-        b=Eq+Jig5eGne9hUYTJAu3xrC6QojigjCvAPVD4RVJzHrIcmKj08oa2jvIrz13/4gFsz
-         CyQKyGKGHRbjylEVn36In1FWiBNkerSf4okAIUMXgJoYIu4F0S74TtpKFUM0YCOBllgD
-         lHBeaSBIagRR2gm/YaUfNQXnjGPrrzJ/BKc0lqcKKfP527w1Bq4QAc/MNHU56KskI+XD
-         QAZEfR9R2Lgf6uSsnGE6BT88+8aF+ktHXkudk8bSX4LsZt74DnmslOrZNYGE03Z3+izo
-         T+2DfDpEoAEKaq9GnXr9IdT6dmWBNSFWezgmsmMbTz+mXPB5JbA+2lPzkaesia62Tzi4
-         xmjg==
+        d=gmail.com; s=20260707; t=1797661630; x=1798266430; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qug7wdJ8/hELsFyuJUVLQ6nP4rKjavoDvhWnPXleBe4=;
+        b=0ACbfpTRW5XDWbW2z/gxCNRDtND1pLyU04yt2k5rD3YGw9uSlHWkZkVkjXthydE/JR
+         n0+gkFKpQukZw3Li8Qo3r8Okhvar6kZEowN9GNEtW51N10X5N6RPewDoLownQQmFuWV6
+         rb+QjPtQ63xI96aVj7bpH0ydJiKutkjibDay/nGXwmrKKY2BVZw3d/cYddp6LdtOqKYM
+         3/rzMUu5BaIi1qUyz5apFiU/AVholdqw0yW+rMaqCT9/mPKxXNFddgPI8yvtQyWrAfsb
+         SOTn0FPjI1hCkkZ5VE8VprxS5KYDHqr/V6NZk0lGNRYpfEvURP8hdb1B4lQs5cHtfJFU
+         7i+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661579; x=1798266379;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sObXLXeGc1GwkKDqQnnUOnxQpElEPVhQqS2sMs70pP0=;
-        b=Og4Zc5rsIN/VI04ulBFpamJQdvd+LtSqxbW+c2rYoYnD3Z2PLM4ApA/2vkq6gBnAmh
-         YjNNVctkL0OF2STkyBcH5/KjY1oCxGk/HPu34f4u9Wc528n0qt1MTpj55jhKOeUCkrMn
-         ICZTrARM3jIpGMWc281td3LcrH4ZFV42t+rSCX+mNqm2naQC8TTIPaEH54sDX+KglAd0
-         gZFrRJSzT/EFe63dROXyvYpw25MZ/RCzEPgnq1q8c6rV3DDDHlafVDu0rjVcOqtG5j3v
-         MAiH0GJwZIxf3htbrxUSbM0RRqBpsIAZRQQcGmX+87VfTgubrJvuT+t9awYAlZ2NFIaX
-         OEmA==
-X-Forwarded-Encrypted: i=1; AL+hErFZed0Az+g1+v1d/yGk8yZbtaW3g2OS9m8NAGOx0gHTWap/dpVu0YZZofAIS3UjfLZHNHeBITOD31V5nec=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvDs+HcMrx0CkXZkn+PsYkM2ZZEOAt2Yry+Tn7zYgtGmsMdPPS
-	1R2Ddpwpq3hu5u9CoYhF4MeX8LXYQUPzF36xHOPPJAf6hTklG+ASBZkx
-X-Gm-Gg: AZFdTZfI9CPOyszMSi8W4kdJIC8es8T8DCB/cUKedl9EZw55pSS72DtKhXgT8805tdV
-	L1iacV/QCjRkMQaPciVM/AoAoemPxLVtHb1L0y0uIJE2pqdWP+z/5sqxku8KNeYMn4UcpJo4x/0
-	FBF00qdo+FjSfh5yMAuOe3ZrI6HwWwgO1vKmsZms8S3ziidiYdP2waqg16KORtanLEiPAP3klN3
-	WDIprNh9B4Sz7Yu04re80L1BpUn3eXckZvigKeErxVIY3LBjG98naRVi5Iaxb+20D0GAfMpGxiJ
-	SJbk6hiDUwN/gqpwp7mWWQX0pkPD11A8MQApTePSk5x1TSz/6oh2wpe7mTC0mnYA7KmTN1OHuKa
-	Sj5qxmQ5QK70e+Q2Dmsb+zhczMcR/2vCjsNwNtKEEZ2JbjbN+gZkaeOS5jEro9gvcCXMNuvXdrI
-	0ZjmKRbYEsBc88HLi9gAbjdl62qlPl04R3gX9Z23PzrzWlk/AU3k/I7f85S+HwXPCyCYiBVMqSk
-	JOUZEs2rB/XwnZwU0o0SuZkqVexvoOmwuQvF0FELlKwXciYUGHK4xxREcFM3Xwjugr8zR4bmd61
-	H96kmqQ6E//LVxr/0Rvabm2InfVK4eBpLKQlxaQr68FLoyk8z0jsz7yEZOvG404=
-X-Received: by 2002:a17:90b:4485:b0:3b4:fcba:8f7d with SMTP id 98e67ed59e1d1-3b9b3af6ceamr762203a91.29.1797661579042;
-        Fri, 18 Dec 2026 22:26:19 -0800 (PST)
-Received: from localhost.localdomain ([172.197.201.174])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm2451870a91.12.2026.12.18.22.26.14
+        d=1e100.net; s=20260707; t=1797661630; x=1798266430;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qug7wdJ8/hELsFyuJUVLQ6nP4rKjavoDvhWnPXleBe4=;
+        b=ldjJSulGa6j6FdLfrJowTHw1bzlzc69mLEhvDSLTK/yJDRHqoKDnm0Zb2170D0VkZ0
+         0pJZsZYIBjne2V5+BlkrbUk8oNilsG4jCNpNLS9m5NdTJ/+dAduUcYs27tlUYuPI3YWJ
+         QugqezZeO63nIC32zE7hE+RHxSJG5mSo+TIRCz5ngMGTbTj178Lay1s/M3UYMkVlzR0E
+         y0kNPOryi9TI3WNVE+gQPfLyZbxTLu+0RPBQml8SCzIPHleA/1eyTVPrbUwAUlb88MPK
+         Pzw2t1diqktQkQlrFRgxbLIh3dl0Kx2+TbIayntbRSxVeW0v8B6+n1p8li5zU9kI+a0l
+         Clig==
+X-Forwarded-Encrypted: i=1; AL+hErEYWAWj7ctsYVa/xAQPds7/34L9HokUOMVdZb5Ajl56kJeShd0zTaDle8lKRc3Q8Ks+4gyQCurWfKlxUUY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRR7+qHr8EhYudeIgbTQpiWJIZDp2Uv/CCNkppvFn/yI7yjj5S
+	UiDd5oG75RYf+JX7o+wMEdt5u+Z2+fdS5fyfjdc4/4wq60XqtFh9PJOE3+KiL11LiEY=
+X-Gm-Gg: AZFdTZdDTmC/czevaPXXI7b8YKgw0HJVjdjAphgvFdDhscM2mH02/fdx9Eyx+ntp68w
+	JhCnOtH1r0p5IS5dGGqya19A9YHxMwZcJdqt3loMhiRNvoDlIp2vprNngl6kO1oepp3FJzbv1Gl
+	zWdij/KvgDiIhYjQaRjmL+7Fng9Og48jrij4Qpx0jsYTB6wOCET1+dcxCVEpQYjOaSwgIv4tXoo
+	EevMEMAnqpId5D0xsVFC9SSP8voHNELpdlhj0Sh/OTw+LSH2+Jd0xuhCccFyeBSNnz37ETQo5Y2
+	YpJPLtYWFqO8dB8pSwjmDkAsiw4Zijtbwywn1Mv8l6esdLuNjWmrb14TIGYEDuHXZDYzIUzNTVK
+	b6QhFznygh0BpPKQZdEaV187BKsgTVUS7s6ZHaoXL9NMeEd8zbUEyVO9ilAzPzjd67u24u6fIqY
+	vGHTNVgj1II4mM6aDetTth8XQByNoU3OOzFR/0nw0WfWra8Uh2SIamGug88ozevE7qtwMANhgeB
+	RMXWhHGRHv0ePmjO5E7TEHSyJeLQI4Nx9JOLvGHMEYcyjCZYR3buc9NdwSKzn3VSXAcRts1FixC
+	dDPEKOyiiNpFJrdknVPN5cQBvti8yduGIhU7sWS7YQ0l5iHD3odPOWWvBpL6Fw==
+X-Received: by 2002:a17:90b:180a:b0:3b9:c166:5ca4 with SMTP id 98e67ed59e1d1-3b9c1666316mr56881a91.44.1797661629843;
+        Fri, 18 Dec 2026 22:27:09 -0800 (PST)
+Received: from [127.0.1.1] ([221.130.58.82])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm509965b3a.16.2026.12.18.22.27.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:26:18 -0800 (PST)
-From: nanx95726@gmail.com
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vkuznets@redhat.com
-Subject: [PATCH v3] KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
-Date: Sat, 19 Dec 2026 14:26:10 +0800
-Message-ID: <20261219062610.11094-1-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-279098@kernel.org>
-References: <sashiko-outbox-279098@kernel.org>
+        Fri, 18 Dec 2026 22:27:09 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: linux-trace-kernel@vger.kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v5 1/3] rtla/tests: Verify instance cleanup in check()
+Date: Sat, 19 Dec 2026 14:24:47 +0800
+In-Reply-To: <cover.1797661487.git.chaosheng.qu.linux@gmail.com>
+References: <cover.1797661487.git.chaosheng.qu.linux@gmail.com>
+Message-ID: <ddc365789e5d019dd120eccfc33b1cef8d4f264e.1797661487.git.chaosheng.qu.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,171 +96,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-From: Hang Nan <nanx95726@gmail.com>
+rtla removes the tracefs instance it creates when it exits, but the
+runtime tests only check the exit code and output.  A leaked instance
+can then be removed by reset_osnoise() before the next test, so it goes
+unnoticed.
 
-Wait for vCPUs in READING_SHADOW_PAGE_TABLES before freeing zapped
-shadow pages when an arch remote TLB flush handles the flush without
-waiting for lockless shadow page table walkers.
+After each check(), look for the instances rtla can create and fail the
+test if any of them is still present.  Also remove all of them in
+reset_osnoise(), including osnoise_trace and timerlat_aa used for trace
+output and auto-analysis, so an instance left by an earlier run does not
+make every following test fail.
 
-kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
-its page table modifications and wait for all vCPUs that were walking
-shadow page tables locklessly before it frees the zapped shadow pages.
-On x86, kvm_flush_remote_tlbs() skips the KVM_REQ_TLB_FLUSH request and
-its wait whenever kvm_arch_flush_remote_tlbs() returns success, i.e.
-whenever kvm_x86_ops.flush_remote_tlbs() reports that it performed the
-TLB invalidation.
-
-The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
-L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
-bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
-TLB entries via a hypercall, but it does not synchronize with vCPUs in
-READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
-shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
-sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
-page.  The lockless walker then writes to sp->write_flooding_count in
-the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
-184-byte slab object), i.e. a use-after-free.
-
-Return whether the architecture handled the TLB flush from
-kvm_flush_remote_tlbs() and, when it did, wait for vCPUs that were in
-READING_SHADOW_PAGE_TABLES before kvm_mmu_commit_zap_page() frees the
-shadow pages.  Wait only at the shadow page freeing site, not on every
-arch remote TLB flush, so range and per-SPTE flushes and TDP MMU flushes
-do not pay for lockless shadow page table walkers.  Batch the IPIs for
-all target vCPUs into one smp_call_function_many() wait via
-kvm_make_vcpus_request_mask().
-
-Do not wait for vCPUs in IN_GUEST_MODE; they can only start a lockless
-walk after exiting guest mode, and smp_store_mb() in
-walk_shadow_page_lockless_begin() orders the walk against page table
-modifications.  When kvm_flush_remote_tlbs() falls back to
-KVM_REQ_TLB_FLUSH, its existing wait already provides the required
-synchronization, so skip the extra wait.
-
-Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
+Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 ---
- arch/x86/kvm/mmu/mmu.c   | 47 +++++++++++++++++++++++++++++++++-------
- include/linux/kvm_host.h |  2 +-
- virt/kvm/kvm_main.c      | 15 ++++++++++---
- 3 files changed, 52 insertions(+), 12 deletions(-)
+ tools/tracing/rtla/tests/engine.sh | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 2571dae..9dc3f7b 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -603,6 +603,38 @@ static void walk_shadow_page_lockless_end(struct kvm_vcpu *vcpu)
- 	}
- }
- 
-+/*
-+ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
-+ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
-+ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
-+ * only start a walk after exiting guest mode, and smp_store_mb() in
-+ * walk_shadow_page_lockless_begin() orders the walk against page table
-+ * modifications.
-+ */
-+static void kvm_mmu_wait_for_lockless_walkers(struct kvm *kvm)
-+{
-+	DECLARE_BITMAP(vcpu_bitmap, KVM_MAX_VCPUS);
-+	struct kvm_vcpu *vcpu;
-+	unsigned long i;
+diff --git a/tools/tracing/rtla/tests/engine.sh b/tools/tracing/rtla/tests/engine.sh
+index df98a7d8e..1cbc7b9f0 100644
+--- a/tools/tracing/rtla/tests/engine.sh
++++ b/tools/tracing/rtla/tests/engine.sh
+@@ -1,5 +1,8 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
++# Tracefs instances created by rtla.
++RTLA_INSTANCES="osnoise_top osnoise_hist osnoise_trace timerlat_top timerlat_hist timerlat_aa"
 +
-+	bitmap_zero(vcpu_bitmap, KVM_MAX_VCPUS);
+ test_begin() {
+ 	# Count tests to allow the test harness to double-check if all were
+ 	# included correctly.
+@@ -25,7 +28,7 @@ reset_osnoise() {
+ 	# Remove dangling instances created by previous rtla run
+ 	echo 0 > tracing_thresh
+ 	cd instances
+-	for i in osnoise_top osnoise_hist timerlat_top timerlat_hist
++	for i in $RTLA_INSTANCES
+ 	do
+ 		[ ! -d "$i" ] && continue
+ 		rmdir "$i"
+@@ -71,6 +74,16 @@ check() {
+ 		failbuf=''
+ 		fail=0
+ 
++		# rtla removes its instances when it exits. Make sure none were
++		# left behind, including on error and signal paths.
++		for i in $RTLA_INSTANCES
++		do
++			[ -d "/sys/kernel/tracing/instances/$i" ] || continue
++			fail=1
++			failbuf+=$(printf "# Tracefs instance %s was not removed" "$i")
++			failbuf+=$'\n'
++		done
 +
-+	/* Publish page table modifications before reading vcpu->mode. */
-+	smp_mb();
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		if (READ_ONCE(vcpu->mode) == READING_SHADOW_PAGE_TABLES)
-+			__set_bit(i, vcpu_bitmap);
-+	}
-+
-+	/*
-+	 * Batch the IPIs for all target vCPUs into a single SMP function call,
-+	 * and wait for the walks to finish in parallel.
-+	 */
-+	kvm_make_vcpus_request_mask(kvm, KVM_REQ_OUTSIDE_GUEST_MODE,
-+				    vcpu_bitmap);
-+}
-+
- static int mmu_topup_memory_caches(struct kvm_vcpu *vcpu, bool maybe_indirect)
- {
- 	int r;
-@@ -2881,15 +2913,14 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
- 		return;
- 
- 	/*
--	 * We need to make sure everyone sees our modifications to
--	 * the page tables and see changes to vcpu->mode here. The barrier
--	 * in the kvm_flush_remote_tlbs() achieves this. This pairs
--	 * with vcpu_enter_guest and walk_shadow_page_lockless_begin/end.
--	 *
--	 * In addition, kvm_flush_remote_tlbs waits for all vcpus to exit
--	 * guest mode and/or lockless shadow page table walks.
-+	 * Publish page table modifications and wait for vCPUs that were
-+	 * reading shadow page tables locklessly before freeing the pages.
-+	 * kvm_flush_remote_tlbs() waits when it falls back to a request, but
-+	 * an arch remote TLB flush only invalidates TLB entries and does not
-+	 * wait for lockless walkers.
- 	 */
--	kvm_flush_remote_tlbs(kvm);
-+	if (kvm_flush_remote_tlbs(kvm))
-+		kvm_mmu_wait_for_lockless_walkers(kvm);
- 
- 	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
- 		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
-diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index 0e1cf5c..ecc340e 100644
---- a/include/linux/kvm_host.h
-+++ b/include/linux/kvm_host.h
-@@ -1620,7 +1620,7 @@ static inline void kvm_vcpu_kick(struct kvm_vcpu *vcpu)
- int kvm_vcpu_yield_to(struct kvm_vcpu *target);
- void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
- 
--void kvm_flush_remote_tlbs(struct kvm *kvm);
-+bool kvm_flush_remote_tlbs(struct kvm *kvm);
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
- void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 				   const struct kvm_memory_slot *memslot);
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 88a131b..40f424b 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -317,7 +317,11 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
- 
--void kvm_flush_remote_tlbs(struct kvm *kvm)
-+/*
-+ * Return %true if the architecture handled the remote TLB flush, %false if a
-+ * KVM_REQ_TLB_FLUSH request was sent to vCPUs.
-+ */
-+bool kvm_flush_remote_tlbs(struct kvm *kvm)
- {
- 	++kvm->stat.generic.remote_tlb_flush_requests;
- 
-@@ -332,9 +336,14 @@ void kvm_flush_remote_tlbs(struct kvm *kvm)
- 	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
- 	 * barrier here.
- 	 */
--	if (!kvm_arch_flush_remote_tlbs(kvm)
--	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+	if (!kvm_arch_flush_remote_tlbs(kvm)) {
- 		++kvm->stat.generic.remote_tlb_flush;
-+		return true;
-+	}
-+
-+	if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+		++kvm->stat.generic.remote_tlb_flush;
-+	return false;
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
- 
+ 		# Test if the results matches if requested
+ 		if [ -n "$expected_output" ] && ! grep -qE "$expected_output" <<< "$result"
+ 		then
 -- 
-2.56.1
+2.43.0
+
 
