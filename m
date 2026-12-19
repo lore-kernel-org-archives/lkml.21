@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797716375;
-	b=S7FziZ96zON5U1A3jNNAT82Y2ZKglAFnkvt0Q71u/ZbKsJyYj0xVn7+ySTygFC1xlUYi
-	 EkDmSC5+xZIo3Y28Zb/2PoDDiiLZhkm6Fl+9zUHTKOkt/yHgEckcz5PaNFA8nJPbfTV3/
-	 nhuf0XSsQRA8jJ/9MoHEmeZPKVQamyDI1XahSZOVBhh96FRbhcAXzPAnqKyrn3fiXxOTZ
-	 9eDy94qJsQMD71tj5bp5z6FUAyda4doQypU/c0mWUCaEgqXWJWwfs+XrTAsVXXPkN79Ks
-	 PrndGRrIaUGwKO9ykY1hnKeo1puQTjAYLm2CPrTUISgs2IkE/taRc90SjF3GgNGno0Q==
+	t=1797716370;
+	b=Mjlk0QUPxyS/BG4iRsb8nlA1Ju0IA5LRxxt7b4pA8KEHAQIdmJDJWoXo/BTHFOFtfEZz
+	 nKd0IEXyzgEPwWpH9i5Nww4Q52xgeCxRD3cCuxvUYB3EKHO3clfGrN1QTQvkdAeJWpSow
+	 Q7s/uAUV0LUJ9BNaSKSW7s9LqgidespiyVkCaF8iN+alxhgzhi7gKHzbyGymj7WxVOhKr
+	 KVXVfRjFZ6HBB+sv+/P7JiIwHs6bJy3ISWtkkSphdspPDbOwVSNDkDDxZl/eu4Z5QTOX5
+	 aNIaaAuDZbdu8p9WGgRjh6Fxc8Pslt5Hc0pR3lojou5x352efgXrx/AFzQq6NftA8kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797716375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797716370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=5ZB10U4I/3m4JDglVtd6R022uWYfDrcTFW6qNqAx0k0=;
-	b=VKRgNB05jsMffGBcNuo4vjuuu83zM3zXJS4Fr3JLCngU2m6btHHdwqXTgvJEdlInFzcV
-	 CF5TCluPw3YYej9gQ4f+ut1eN2/Qbz7dtQGijqmfcUqmvp/jChBQwJeNXsmysYCwPxzx4
-	 4ud/tsnkEKHsnhm5rf1EEaIYXKQwdF+x1mwqOXXyamJaw/5roR2yv0aVAEhE8ldCg48GD
-	 9Gy87yn4v8Ar3oJ9tUgc1lgCyHPcwgCH0hMdrZqGnGWxPm7Z/j5RaDV7TPC/xfwPvFA+I
-	 5L8npJTLz1sLkEv+pE/nDQYbdn/pHbRi0kQTuf12NdV2vSaySfBUYdCI8GIR7AwzFYA==
+	bh=HwVMy+BC9A0ziU7H2QL582hTppbebl/gC9eYAZXBX8U=;
+	b=hatajXzLFNOlZDE04YNE22Zi0Y0K7rAYLmjtj0/UzH7I4FgdbED8R8rLsD4akhOFrGqZ
+	 BDc8jayVyAFbqPy6AtPIiBrDdE7xJLfWC5lYpKfYn0Sd81BJfo8ILBeG89w/i6NnXASyg
+	 r65FnmzslcUQDSa1/3TT2hdd5UDs70G71LFT3yARQSF4aRwYngDBCDyHuFuCtZjdjwUQH
+	 zCew/Uwb2n59Q5CAmkIGeH5io9O89t1wrQVJF42/4f6coIh52CJWhZYqV+8hPI2uxP+CK
+	 uMU9lfdYfSnzwR9gyRvIPohrZ2g0biVtWHN2bNh3zXqxS36+HjNwndrMq/Ye3JPs4UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="np/pwWTS";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBdu7AiS;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D317B606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D317B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D3E606A339
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D3E606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=np/pwWTS
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-49412eb1474so1999373f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:39:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBdu7AiS
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so24504285e9.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:39:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797716373; x=1798321173; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797716369; x=1798321169; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5ZB10U4I/3m4JDglVtd6R022uWYfDrcTFW6qNqAx0k0=;
-        b=np/pwWTSzPDTiaX3YlC0+Z72DHdmoZBzG7+YkaEs4JtnvbRgoKPgqzQRTeiBZ/Ka8p
-         E0nP7RWO+z7GGWdoucU+FxUHdnANHusnaMHl098QAPffxtbzjZ9cP8Pzo2VUtxmWruS7
-         BDT8Gne8tf8QtxPDs9+SyfSPjLJjV6WpiVzqBvwjgT+O+bEG0ikfV9AirhEONf9QGmbG
-         rkIQrIsodUVQKRtW4uEEHI14U68TE5u/ZdapwX0Bgd6agNCGuECpmN9qhP8T+75jDUA5
-         rwoamLjBI5maeYUv9j49Z2TzCjsHL7EWrUIQQ1oYTI0c/wCylZYiXQl5iIsMCMRXW3Ne
-         Aazg==
+        bh=HwVMy+BC9A0ziU7H2QL582hTppbebl/gC9eYAZXBX8U=;
+        b=YBdu7AiSi4qIKccUeN5i68aAS4CNrOkoy5ngGC2zrJ4eCoyM2thri6Xn3FLNs8YAiO
+         gsK618jSD+tgPMrsmepwKRN7/7nRHEOQvNuBqJv3QFFSAMMAIgEeTp79JXkwsOe6yB6c
+         L/gwAftrKjQdpdjQ2nr3szalislf8ItH2s9PBS7iTxyZGEamfJ2T6C+qQB1ltTagf60T
+         v9iH05Qj9/839/5chUnmy+TW197RK3JYbBApCVN2Qdy9+7VkjJPsDcGZ7I5rdoGPXFDo
+         oKjUKF/Bhhk7h6xZ4Y9url/gOR4d0Y1SRG8fmBl0S89MxKrP4ISsrXsY0BHxn18xhv1T
+         Apiw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797716373; x=1798321173;
+        d=1e100.net; s=20260707; t=1797716369; x=1798321169;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5ZB10U4I/3m4JDglVtd6R022uWYfDrcTFW6qNqAx0k0=;
-        b=DZNXAd5jnus+sgOVPaGHKRVX8V+C/IR+3UBogtzvKvSrqnvMK1uaIJib4phfUB0+CJ
-         lsYb8tEPXjN+PuQ2FBiuQqJByekNMJC4IVpgdHkHngdXtGq2q/MhSJ38Xh1iui27k3Lb
-         AFpCAF27qTFC9S2+C7q2xmjZj+HvC//LuVkg7zSM20zN13RhD34ZhmdyxcfWAMawhf95
-         alwo7Ddb6/NjUgOebYQIgQE7PwzquMVxXaTV9TwQ635l+a6l1aBTeruR5rv7j9g3omiD
-         boi+/QTgIMY25BQTLjs+qewTiJaV1OVK98owsBdw75NzbkYT4dpFQVFQ9A/Vmsv9k518
-         rwAw==
-X-Forwarded-Encrypted: i=1; AL+hErFn/EfNKX9kyeAYwi6Hb4bv4i+DMfTd6VnpBwH+TTEyjQ7S9GeaRk3DLFpunsMbggn3jXUEUpG58UJS4Fc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlzAf5pff3IguGLvOpq9kZfq0kpqBDiiHTsxi7gDbokj8PLgJZ
-	1ZjGeHCzqRYRhukclurwxltW7a8J48mIk/fFyhWD57vDYyAQYaLY7ivN1akbKL5P
-X-Gm-Gg: AZFdTZfXv439lrTJE2ugMDjtbSwJpI6PwRAaZMwAyujx94NCLObFZR40BbUIhToqqi9
-	TH08sVUPASiu31PTz+0IN1WrpRSZ6pZBP8ur0QKWW0p7uwoZA5+P9Zm3d9wNyP5ZGKu5UugKktE
-	kmX2dFua2960etRk1EQaCZcoS7RdMNPKUWnz+Dxghxjn3CtTJPXKgSpHTjCdXV1nG1MtzWz7i4S
-	65jtSITul2H7FmWYlUN7jxNqjpp+HWfsuWOsXs3QuIty0EjIVo2fe0Bau0G0t+pt0TK0ygknjdh
-	A1LGJXNulGv03e6t0OWoKrTdpjSEaCgncPSPY8LG7Ki80ywxW9Ep2FU++pR3whk2orodJJOm2Tp
-	uXnfCJeT36O1/vqK1uWNjP2+LtXF//L8WlWmKZ0oQinAreHnq2av90oCK7JVo6xyFp8wF0FV7wr
-	fSQxQSPr35OYV0kdvsEvEO+U84V5R0ZjEBgDdUXkGrNSiOn7MZSEFMe+cHSCEMxefO9IwZ+Dgmm
-	m7b75elymjglLG8aUqcUl7VMa/5uj+0yKpnSl71RL2sbzunVCOCcdiIHu1a6XjHNELDgPDvB8Ru
-	9vUeubIiGofjhs6T/Iy5pd1QRzKgzz3mSzR3PehExioH/hnfEELttMatbfwvDH6GbYcTB9Mwe/k
-	Y6/7nHepbOF8TaC5BVOF5bYtaTslm+SxPvjCDWFfQnGd/kJkXp9LwaIliHGRsRoTMHg11N007c9
-	BgAI37kXXOlc+YrLr13g==
-X-Received: by 2002:a05:600c:a47:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bdb248611amr49463305e9.0.1797716373063;
-        Sat, 19 Dec 2026 13:39:33 -0800 (PST)
+        bh=HwVMy+BC9A0ziU7H2QL582hTppbebl/gC9eYAZXBX8U=;
+        b=2frNv45luY2wMmwwfiLHhlr4SS577qMdDQMi08VseN26F3fUpiWqQHQpSzy+Cl/DTY
+         IqcGOOlcKSK3XI6dp/kQqHDiz+59vuG731ToQAUoI9ArwPMcOMqzOccgHLim1lQJHm8c
+         iM6lbkFY0pJJrbOXuXuMWXiKEditOHhMBLk8GRauu9AVXy2d4C7Hk5towJ7ZTtCv1V1+
+         A7CYa5kvam6lQSLf52ZlDvziwhhZkAP4Kgnyp//+8nCv5N1rEov3YDmCuTF7/jd2vbrd
+         IXoXakPVc5Eqq3Ipok2y5Ls722wdJtrvN4NMYF+Bt9FSxsWbQDP8xHJ7lP6N4KUthwRt
+         RcNA==
+X-Forwarded-Encrypted: i=1; AL+hErEY7y1iQsLzBgl0EdPUdRp02377lG+ISltEr2fi8JLBrfIPEZ5xnNPeRgOal22m0rFVmiXpPNo2PUAcaGU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYm/D1hEWMv+vXDP1a3MOqhDY+v5jsF1g2K8aII72oqjYUryhy
+	O0gmkM2T35BXRmVUyIGRntnpvWlWjByKKZkL2EczVIQKpegzkUVPuX6ewQUFOQku
+X-Gm-Gg: AZFdTZfp6jSgTKPgEAr4hkI306MX3BhpqwK/Puglu57OXOVtq82waIgXZEHeePDhUpA
+	ByAmPEC4vqm7nj8a2hYoiRoNIgHFY24FIgCZIf3ODcCIBhKpd6rYSgwh0ixM2fNEf7gQbDy1j0I
+	NTkV377bnSkXUwLJ+b4t9hc/wN385CHZlm+XTeRMHpIKx7EeXIJsNwqdombawAJvN5LAe3hzVHO
+	v3NBvNqU21N/iYbobR+4j448Df/KBkuKx74E/UMgR64k+ZwygCaVFrvVU158FL25dRMwKPDjdNG
+	PsOnhMuiYCTwC5uEQIDCirzXtIPepPE1BBCO//YaK3WLgc+u9shWv98sMp/qfv+u/sNJ/DsROva
+	2yw9NNMtmSP6FIX5LxP7buH3grxUjYoMBuKuZft7hSUQMfwBHzWp2A70dLNb1mkBgBh2D/uCZNf
+	g9xa3Wqo1GtXMkfdzLJDaouQW/bWlvRt7qEK1s61EOaHUvdwihQGdSjrxLF7B1G3mUIjOFesa5P
+	PhfVVNlxey1fhZe1EwVeOZe0y/wBwo4u5ghoM+8WLBfhMlm9tobAzKtKzmp4tqeDemgjH7AVbBr
+	fl1W71xtgc8Em7YZvtT3igELCiMXpDAAo9DLn4f/NNBrUOCPMOlj79rdqMvVFdi0OzjUGcE+Qon
+	U5gMfpcQNONkoVRIkmfOrp6fyaHB2h+A349yR4YWD4xJ1/iRve5nIYsWrikmW02uhamUV2sfC
+X-Received: by 2002:a05:600c:3e1b:b0:4bd:b9c9:550 with SMTP id 5b1f17b1804b1-4bdb9c9092dmr4910335e9.33.1797716368842;
+        Sat, 19 Dec 2026 13:39:28 -0800 (PST)
 Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at. [80.108.121.211])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm85790225e9.10.2026.12.19.13.39.31
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm85790225e9.10.2026.12.19.13.39.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:39:32 -0800 (PST)
+        Sat, 19 Dec 2026 13:39:28 -0800 (PST)
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sat, 19 Dec 2026 22:39:16 +0100
-Subject: [PATCH v2 5/7] drm/etnaviv: Change the GPU clock between jobs
+Date: Sat, 19 Dec 2026 22:39:14 +0100
+Subject: [PATCH v2 3/7] drm/etnaviv: Skip cooling requests that keep the
+ clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-etnaviv-gpu-freq-trace-v2-5-3cbae1b35172@igalia.com>
+Message-Id: <20261219-etnaviv-gpu-freq-trace-v2-3-3cbae1b35172@igalia.com>
 References: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
 In-Reply-To: <20261219-etnaviv-gpu-freq-trace-v2-0-3cbae1b35172@igalia.com>
 To: Lucas Stach <l.stach@pengutronix.de>, 
@@ -106,124 +106,39 @@ To: Lucas Stach <l.stach@pengutronix.de>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
 Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
+ Christian Gmeiner <cgmeiner@igalia.com>
 X-Mailer: b4 0.14.3
 
 From: Christian Gmeiner <cgmeiner@igalia.com>
 
-Thermal throttling changes the core clock while a job is running. This
-can hang the GPU. On a GC7000 rev 6009 I toggled the cooling state
-every 200 ms during glmark2 runs and got 25 hang recoveries in 24 runs.
+The thermal core does not compare a new cooling state with the current
+one. The fair_share governor sets the state on every zone update, and
+the step_wise and bang_bang governors and sysfs can repeat a state as
+well. Return early in this case instead of programming the same clock
+again.
 
-Change the clock of a running GPU in a sync point instead. Like the
-perfmon sync points, it stops the FE once the queued jobs have passed
-the PE, and restarts it after the change. A GPU that is initialized but
-not started changes the clock right away. A faulted GPU gets the new
-clock with the reset of the hang recovery.
-
-The event is allocated without gpu->lock, as event_alloc(..) can wait
-for a sync point or a runtime suspend, which both take the lock.
-The perfmon sync points now drop their own submit reference, so
-sync_point_worker(..) works for events without a submit.
-
-Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
-Cc: stable@vger.kernel.org # 6.6+
 Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+Reviewed-by: Lucas Stach <l.stach@pengutronix.de>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 44 ++++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index eacc497e6b36..505caa3749ea 100644
+index 827673f8758d..3e35516c870e 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -1387,6 +1387,8 @@ static void sync_point_perfmon_sample_pre(struct etnaviv_gpu *gpu,
- 	sync_point_perfmon_sample(gpu, event, ETNA_PM_PROCESS_PRE);
- 
- 	mutex_unlock(&gpu->lock);
-+
-+	etnaviv_submit_put(event->submit);
- }
- 
- static void sync_point_perfmon_sample_post(struct etnaviv_gpu *gpu,
-@@ -1412,6 +1414,8 @@ static void sync_point_perfmon_sample_post(struct etnaviv_gpu *gpu,
- 
- 		*pmr->bo_vma = pmr->sequence;
- 	}
-+
-+	etnaviv_submit_put(event->submit);
- }
- 
- 
-@@ -1490,7 +1494,6 @@ static void sync_point_worker(struct work_struct *work)
- 	u32 addr = gpu_read(gpu, VIVS_FE_DMA_ADDRESS);
- 
- 	event->sync_point(gpu, event);
--	etnaviv_submit_put(event->submit);
- 	event_free(gpu, gpu->sync_point_event);
- 
- 	/* restart FE last to avoid GPU and IRQ racing against this worker */
-@@ -1754,6 +1757,14 @@ static int etnaviv_gpu_hw_resume(struct etnaviv_gpu *gpu)
- 	return 0;
- }
- 
-+static void sync_point_clock_change(struct etnaviv_gpu *gpu,
-+				    struct etnaviv_event *event)
-+{
-+	mutex_lock(&gpu->lock);
-+	etnaviv_gpu_update_clock(gpu);
-+	mutex_unlock(&gpu->lock);
-+}
-+
- static int
- etnaviv_gpu_cooling_get_max_state(struct thermal_cooling_device *cdev,
- 				  unsigned long *state)
-@@ -1779,6 +1790,8 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
- 				  unsigned long state)
- {
+@@ -1778,6 +1778,11 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
  	struct etnaviv_gpu *gpu = cdev->devdata;
-+	unsigned int event;
-+	int ret;
  
  	mutex_lock(&gpu->lock);
- 	if (state == gpu->freq_scale) {
-@@ -1787,9 +1800,34 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
- 	}
- 
- 	gpu->freq_scale = state;
--	/* a suspended or not yet reset GPU picks up freq_scale later */
--	if (gpu->state >= ETNA_GPU_STATE_RESET)
-+
-+	/*
-+	 * A suspended, not yet reset or faulted GPU picks up freq_scale with
-+	 * the next resume or reset. A running GPU changes the clock in a sync
-+	 * point between jobs, as a job that runs across a clock change can
-+	 * hang the GPU.
-+	 */
-+	if (gpu->state == ETNA_GPU_STATE_INITIALIZED)
- 		etnaviv_gpu_update_clock(gpu);
-+	if (gpu->state != ETNA_GPU_STATE_RUNNING) {
++	if (state == gpu->freq_scale) {
 +		mutex_unlock(&gpu->lock);
 +		return 0;
 +	}
-+	mutex_unlock(&gpu->lock);
 +
-+	/* can wait for a sync point or a runtime suspend, both take the lock */
-+	ret = event_alloc(gpu, 1, &event);
-+	if (ret)
-+		return ret;
-+
-+	mutex_lock(&gpu->lock);
-+	if (gpu->state == ETNA_GPU_STATE_RUNNING) {
-+		gpu->event[event].sync_point = &sync_point_clock_change;
-+		etnaviv_sync_point_queue(gpu, event);
-+	} else {
-+		/* a resume or reset since the unlock has applied freq_scale */
-+		event_free(gpu, event);
-+	}
- 	mutex_unlock(&gpu->lock);
- 
- 	return 0;
+ 	gpu->freq_scale = state;
+ 	if (!pm_runtime_suspended(gpu->dev))
+ 		etnaviv_gpu_update_clock(gpu);
 
 -- 
 2.56.1
