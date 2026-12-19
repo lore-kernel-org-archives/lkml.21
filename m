@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797681950;
-	b=v3Cp/mjwywdOpnSPtW3YM3ol/ihrESXC/oMlM1051pAXw0uWGUhyagZXtRtOHbnGi6gv
-	 /lX6oyhO6VvJpvJ57rnQUobCM8bPdnVgkcCcgQQ0DghOJLP+tX/E9RVl3nrvwmtzbUadv
-	 jVFZaJMGSi6NoBROaVgG1TTh7XCfyoOWKtBpCjkGP7qJseL52KiOAP2qCylyzjpO4OIpP
-	 X2BJIrBh/70s7RDNV7jGmXOotPHt5df2aYuM/1Wmp/7thMtSp/RZpMsuqi255hNqTClGn
-	 HiVWD4AebnT8e+UxIuEHyDYOPxLSlNEU5OoCK5P4UuYww8J00gAitsX0Aw5SEAu0Iow==
+	b=fS+FZE/OIRENAlcv0RVLkLsbooN7sjKasFq/EELNnUJLsYB9ebrtgKZMO5cmYD2Hb0ti
+	 a+1/hb64b3rygXkXVy98bYJc3oMbqXfrFW+P/T2ZwEq0oPTjWlY8Rl65b7eTw7fUHH2qR
+	 8N7sFrYj+mYCvMR19FSEfceJroAa5Z6nlg0S1d+TKn3y5sdaYdQ8A3Cu1OuWySZNzfv5v
+	 USTa/HTNsEWIF6F13vZWE3FmYUOkvYgYRMxtY2QCXkEPhxWey6IcIMYngC4VSQkVcsbRn
+	 TctHYuCwJ1s1vhc9oWG8rbHAuVW3cGRE0vYcJwDQ4JKWy5HhvPSMxS1YoTJ5prdcvjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797681950;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=SypEykSA+xYoet7XchkG8fmkaQ+qBWa0xVl9LI/Ip9E=;
-	b=MMRnAydfTsnv5CX8+lTJC/8tPbiUN/2G7bF5CQ6Za06ddwaJCx5urgZ7H/LYnNmsh05d
-	 1kP64kZxMSoq/ht182Uhra3MmpUrNVgDQ6gHv0kwDB/LCfkKa65qF6/jiT5E+3FlH08mL
-	 OvsjRNN0/zP3yjMO/ALkjGdhQB4oBdPqs/Q8aso2/+G0M2QYCQzTz2Xt0g60o56LMDeE2
-	 5GDcr+9MjMu+u9ICIQLfl7es73CwyMzU0mz0ZZ9VUkDuEVj9CvDx1JNpsgwC/yzOPcUN6
-	 OPPCFimoVgRW4O7ZsbiMZJis2FgXvfkcO9eVw70JaQFuoVW+vtyPRUaw9fuDlzPOsZg==
+	bh=laxCzlFL+yhlnY7UeoTEBJCPDByzn81RO01UaQc+sOY=;
+	b=X8xuufUq+Fbri8Vhb4bRarWJ37kHbVMenV7u+JNUBelbGolyfGVHIbwgWm3leb08mhYD
+	 rdRWTt532BJdJN4KVDZ+WLpwie7AEtN2pEVfMzjQ2avQ6ZvmF1enIxhTFs138gotPvDm3
+	 LhRENNU31uF0fBF0WVq24NLJf1pYbc2lZj8F+MI5uzL6/NOPE2cZO80mNFeaADEYF7+b2
+	 qjlxbYRcP9S2Q8e8rk+UyXyYrYRid9Ks5GZFbOtloHhCmnpFVCX8qp3InU9ocP+GC3alr
+	 MJ0lK58H5zYaxxJabM02kUeAC6MSNplet4PQMfJMC7Stl0P6LeNmmX1wVMuiyOoCfZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9UUdbtM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMekMz1W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B90606A680;
-	Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 980ED606A689
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9UUdbtM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E481F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMekMz1W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BE41F000DE;
 	Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797681950;
-	bh=SypEykSA+xYoet7XchkG8fmkaQ+qBWa0xVl9LI/Ip9E=;
+	bh=laxCzlFL+yhlnY7UeoTEBJCPDByzn81RO01UaQc+sOY=;
 	h=Date:From:To:Cc:Subject:References;
-	b=L9UUdbtMAxyQ63dSmc6FHD587MyY/EmJQK4x6AuEZQk8E0+aFzpg9bDN6LSjoS8N7
-	 z/PrMatOQ5UFPopypHPLa4VsC3zuF8PT1zdqVFQyaGUfaHwBcLHEGCkdOlcpp2z/6j
-	 4hLsSpVI0bhFl57s15c0bY3ynIhb/hSIdQyqcY195hRETy9NRf6gKhZZNm7eF+7bYK
-	 sZFECGbHz5vD4cLfygrfp5ozmUFMu7M0bd7iMpbjl3w8uyVyESmDCueKx0DHNUUuCT
-	 /kVA/bNNqwYAymPeQTi7H8IwLLdQ73OnAy2rZ8Qz6eWqNXKMhIsbUe1IohHzLLF1i0
-	 K+sxYcjoD9FZw==
+	b=BMekMz1WDJJIhSPgxZUarEsXKidFE2Ef3h+gyScC3rJ4HaoWGkwP7gbSU7jonx58K
+	 hEFBRs6ZpxBhvbYerpWSo8CM6FEj45SzTvrsvR6Q78D0a95vdDoGexsC7mwG4dxpgW
+	 +DA3c++p1+hcyrMdXehysppgNK/YvGS1VdunzTvekAZ3kiZoqkJV4en9eYbBeW5SVO
+	 Bh8AOGevhDX6Ar2vGaevb9sZwnMZuanZduBuPEE2ny4G5u0HLXe7XuFVEa2J0bfEaM
+	 c/6MSETtiSofQ/vtiHwePlrUjoIjt1MBFajVpyP1IklPy/8yKdsbgf5ZUi9qpIcqke
+	 Kl4vCD3LPw1Vg==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetC9-00000006MjW-2bVB;
+	id 1xetC9-00000006Mk4-3TW3;
 	Sat, 19 Dec 2026 07:05:49 -0500
-Message-ID: <20261219120549.432239027@kernel.org>
+Message-ID: <20261219120549.639739257@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:28 -0500
+Date: Sat, 19 Dec 2026 07:05:29 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>,
- stable@vger.kernel.org
-Subject: [for-next][PATCH 04/16] tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register
- failure
+ David Carlier <devnexen@gmail.com>
+Subject: [for-next][PATCH 05/16] tracing: kdb: Do not truncate trace_flags in ftrace_dump_buf()
 References: <20261219120524.122461600@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -67,83 +66,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+From: David Carlier <devnexen@gmail.com>
 
-In __ftrace_event_enable_disable(), when RECORD_CMD or RECORD_TGID is
-enabled, tracing_start_cmdline_record() / tracing_start_tgid_record() is
-called and EVENT_FILE_FL_RECORDED_CMD_BIT / EVENT_FILE_FL_RECORDED_TGID_BIT
-is set before calling call->class->reg(call, TRACE_REG_REGISTER, file).
-If reg() fails, tracing_stop_cmdline_record() and
-tracing_stop_tgid_record() are called, but the corresponding flag bits
-remain set on file->flags.
+ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
+it back after the dump, clearing every option above bit 31 now that
+trace_flags is 64 bits wide.
 
-If record-cmd or record-tgid is later turned off and the event is
-subsequently enabled and disabled, the stale flag bit triggers an extra
-stop call and underflows the global cmdline/tgid recording refcount
-(sched_cmdline_ref / sched_tgid_ref drops from 0 to -1), preventing
-tracing_sched_register() from running on the next enable.
+Make the local a u64.
 
-Reproducer (using trace-events-sample module to fail register_fprobe()):
-
-  cd /sys/kernel/tracing
-  echo 0 > options/record-cmd
-  echo 0 > options/record-tgid
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  echo 1 > options/record-tgid
-  echo 1 > events/fprobes/testfp/enable   # fails with -ENOENT
-  echo 0 > options/record-tgid
-  modprobe trace-events-sample
-  echo 1 > events/fprobes/testfp/enable
-  echo 0 > events/fprobes/testfp/enable   # underflows sched_tgid_ref
-  echo 1 > options/record-tgid
-  echo 1 > events/fprobes/testfp/enable
-  sleep 1
-  cat saved_tgids
-
-Before:
-  `cat saved_tgids` prints nothing (empty), because sched_tgid_ref only
-  increments from -1 to 0 and tracing_sched_register() is never called.
-
-Expected:
-  `cat saved_tgids` prints recorded "<pid> <tgid>" entries (non-empty).
-
-Clear EVENT_FILE_FL_RECORDED_CMD_BIT and EVENT_FILE_FL_RECORDED_TGID_BIT
-in the registration error path alongside the stop calls.
-
-Cc: stable@vger.kernel.org
-Fixes: e870e9a1240b ("tracing: Allow to disable cmdline recording")
-Fixes: d914ba37d714 ("tracing: Add support for recording tgid of tasks")
-Link: https://patch.msgid.link/20261206215935.55714-2-mhiramat@kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Cc: stable@vger.kernel.org # 6.19+
+Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
+Link: https://patch.msgid.link/20261218211701.130275-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ kernel/trace/trace_kdb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 4722d9a8b222..7703fd1a203a 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -912,10 +912,16 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
+diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
+index b30795f34079..0a872da9bbbf 100644
+--- a/kernel/trace/trace_kdb.c
++++ b/kernel/trace/trace_kdb.c
+@@ -23,7 +23,7 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
+ static void ftrace_dump_buf(int skip_entries, long cpu_file)
+ {
+ 	struct trace_array *tr;
+-	unsigned int old_userobj;
++	u64 old_userobj;
+ 	int cnt = 0, cpu;
  
- 			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
- 			if (ret) {
--				if (cmd)
-+				if (cmd) {
-+					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
-+						  &file->flags);
- 					tracing_stop_cmdline_record();
--				if (tgid)
-+				}
-+				if (tgid) {
-+					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
-+						  &file->flags);
- 					tracing_stop_tgid_record();
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
+ 	tr = iter.tr;
 -- 
 2.53.0
