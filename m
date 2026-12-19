@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663563;
-	b=KQL+b1NP3M4/xogX6ffc6CR/tue4aGh0nCS7Av+2Fd6k5z5Zb/ANdtPYsEu+v7+AeV15
-	 iesUsYGkn8hiu1I+pIPMAv7I3zf5LcasBKiGFFtPLS+IONAvP6tshYNLI3EFkDLHApHCO
-	 loW5j1rcTNpr0bViD8GMHrPBHoGaY60tmdnAM5Hwh4qMsp0eCAJM/d50R7b8z1UFGiZNp
-	 NtvLKgkAzG53sUxKjZ/sUx89FAb9Y7om7MeTBzrJzJp/GSr6vwaevzspydahFMSdKhj5l
-	 CEJuorUPlJy8AvEUAAAIjToasgompcbfT6gE0PwbDtjesO+ZIlH09M3SW4Q40NwvpSA==
+	t=1797663709;
+	b=s68gA2ABe30mcAXLlGXKfZMSLd70VWPDDTU/FJbzflymAOoqAKXMEx/gJ/7ylScQvIav
+	 s3UME75GAzbKcdfAdRoUdwksMAGOikss2TD9cKe6mi/GJnfRo5e5Fgw7bWwnDKwhDD18Y
+	 H2WF801nXOha6zWM7zST9EA3mz6fyVsYJJoKWC5JcDuNuoyhnUNLvNl0AhuNtVlNESeEq
+	 cWV9istmvCpCXCb++ky0R8JPCO5BOH1p5UvEj9GtTGcBuc0biekKe8WyGEbAihHTkoHGs
+	 dT80u+6nJDVBAhqmhSKQkES5E3jB8VPfQvAvGzwqdF5ITL/vE9Prlz6tTVDJ4bUONLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663709;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
-	b=V3GsGGaKf7vyY1r2ixb7qhf7+Ynza+DmwKOxm6o9yKyP2lZJNRb96XiFYXDODechTJM5
-	 /mQgQVBxNqRG3AlboHsJasOq+ayCn14/Gsa1P4mlM2kFSmyK5xresnpHjPS7rH1uH8zGB
-	 FnMp6g+sKl+hKYea+lgOfKUQbOP+HVJdoQ8hnkBPiqPOq8wieEH+f6Hqw++oI5OQsmQJD
-	 TpO/1cu73I6nF7g7LqJ+VErQnaFcDU5WKR0jHpSuINZJuv5C6jWk0CsBmbvUolSBRsVY8
-	 h0hTfGglVnR+5vVYQeGkt1bqt1o0BxmI7/yJCerT9T5TXFDXak1YH0TBkYXmn3YG/NQ==
+	bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+	b=NSYEzHd/57EDNB/mOBvf1oNlfLJyo7neIWpQsyARMHKCkQjcIWS2keP4DAmmI0Tw4TdW
+	 j49YXxjRKT8tyUswi5nv03KrcgDe9K5swHhXQL2YZPSet2h2KyH7yLiRvEmlqPWdpraGR
+	 HJP7+ohLj5xQtxtKb/rDhBSTaT7ctnSJMvXnXh8tkCqf1sOnu+9vVOEjobEbLvCxi3N0e
+	 AiMMtqP3pw6rqXcX4d0vlf17lj73VLWfbPdWxxa+fvioDiKza685wCgXvy7LwtXq516rZ
+	 uAURRzZl0yBZFmmPKRheOyhm8m4MyEJpE2m5/wE/v4kx/lfomKss9gVcCwNGGAtK79A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=gNR7XNnJ;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A5606A32D;
-	Sat, 19 Dec 2026 06:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59208606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59208606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JBpADtJn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42C61F000D9;
-	Sat, 19 Dec 2026 06:59:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=gNR7XNnJ
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f533bc59c2so18125535ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797663562;
-	bh=PX8Cen/V7ZatITEHVN5FhIS2BwHm0tvoGomqSvv7C0w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JBpADtJnePk8YG6pCHf8EB6QwkjUgzY4G2aU5AC7owNQUx+M4VgB+swnQg2O+DaVh
-	 PUnfQ+xH6xgSHZs6FTgcKiVcqM1PlLJC2A84fcxK2TURC33n0bPDDgQze9uZhCjdLK
-	 M548I84RzHi2SD7sVlrdYZdK0PCHu6+nQ2P0r+xA=
-Date: Fri, 18 Dec 2026 22:59:21 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: daejun7.park@samsung.com
-Cc: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>,
- David Hildenbrand <david@kernel.org>, Matthew Wilcox <willy@infradead.org>,
- Zi Yan <ziy@nvidia.com>, Kiryl Shutsemau <kas@kernel.org>, Johannes Weiner
- <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
- Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, Ryan
- Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song
- <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Suren Baghdasaryan <surenb@google.com>, Brendan
- Jackman <brendan.jackman@linux.dev>, cgroups@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
- Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
- allocation
-Message-Id: <20261218225921.a7c116a05875001ca395ddfd@linux-foundation.org>
-In-Reply-To: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-References: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=wkennington.com; s=google; t=1797663709; x=1798268509; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+        b=gNR7XNnJrMmB5ehE9lvgD3UIow1Cfa7KPs2CYpCYP7rAQrTTsUYFX8AN8h4OLAyufm
+         wKgyKLIYERu5Qn0EJIJ2KA46Yo0YTv9TtKIiTO3NXUuUwYdIEWHuBLPcdJ21idYCjOMx
+         V02LJkvgDYatk97YDX/2Si/8slpXs3XU2ObYSh+l196WZIzRtV0Oj/MTzcc10iuAHHWM
+         Mxpio5dvWaAr/EWWIv6IwVeBFFSLC4eQ8s6T1K+cRGHT/OJN6P4OcEdSio4hYHp5rfjJ
+         qPKQ0KtvbEtyjLZv2Yp7zvrbmWK1n012m09/GUHngmXTlX+kXhkKj6uHeSetWYev8W4m
+         Q4FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797663709; x=1798268509;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mNV+0Fs6NeEy1/eZ/xJOQiXC0s3npt2Y78WL2croNSQ=;
+        b=imPSaP8PT3O8LGhhc2+0etwpmLRzl/JBECMieTEsAwkKnHOy/ALT+l28LnF0yrdCxk
+         d/oW9zrW5jfLHaMALuGpo3wZ7pcZDZN6Q+TBexK91X+eWbnOO0XEgXerF5qHdfAJNNx2
+         m0sGfGANp7NrkSENGA+k3dQtbQ/TxDJrrXNJEr4P+kYBLbzvTMu9Ujy2Wz7U6QGkCC9u
+         gJOKcLkPx1za0tOfrr6vKWT/JuscIDlTOaRE2wazVdyv4te06JV2edQF8JxWMHURNfWL
+         u/anqM+qWL/LR1StlpdyDAzh15epCTvyP7WK8s2Ymr52Vosydofh9LzvHlIsl1alXUKm
+         wNAA==
+X-Forwarded-Encrypted: i=1; AL+hErHHO9IaOiIVmFPi0H/yEeBLN8Yy9yMFqV46JJcpEGTMqp/frOjVB06lMS7s14KfEfeguRrJOMIW1PT2nws=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlJdDT/Hoiz3tIwLcxPai/TMaV0oqike4eIJ1X/nht/uwv9wPl
+	cMxtT/+tB3MtYl89VYgw2x7Inh0t5kcS7O6vTE3IvApVyV0BdkhY4fehJJj4E0wggDI=
+X-Gm-Gg: AZFdTZcM91Ha/3/gC7VlkbZgx0Cc3byK2u0/nAfnM0rmZKYlmi1PQ1mtCWO4iJesYLh
+	0BUty2NtGE4+rZ3Y13/Lxux8hEjxbRCH071rt21ZBo3X+xkzDgbjvwS2PUEhR12+XcybgI4IuRT
+	+iPvq7LuylrLKHf5PKFaVm0tzuviXH9pS7HdytmL8qh/6QfdBKcISatHlPXP7h4I0z2smHs1uxU
+	94nnGOo4thrgiEQxFTXcQcIkCA0/FgsUQhFBxwUasjYk0i9uiiiYslQDlEKa8Xl/m/2WI0sRzUy
+	Q+In4MWZIBYgKjFVuT+f8V4HBNReSDdsTuJ4wTtclBDI2ns97vF/nQK7y77jDOLPdORNJLBzqLY
+	UEfhi1wQBLMLxw+RfdgyE8I1ooKYpZk8P9PkvzBVCe7Wvu6CX4oJ2j6UNgO+h8/Krx/6OKOivxC
+	vHwKquE+zcMg14kJn8U2UWxZFuHHHyQLc3V4Pn2yraiBNWZzWihf0m04f0G9rko4vz7hIy0g1qB
+	/yR+0ENdaGQpEaFxeI39l3cbBX11wlmoDNEr7Vz3GbSpfoS15BH26pq/4wG9o2GzxSfzCn1Hmji
+	QPOneTjrXwlSAwjChv6EGR3yPPezHv7xbBDFKhFl7c79sy2GmqCh88IufeI1ZafrrteynNUXCye
+	3dOAUeRGgckL6QqTXrrh8nMR72i2K3VEYYjk=
+X-Received: by 2002:a17:902:ec90:b0:2f5:33eb:ac24 with SMTP id d9443c01a7336-2f58cb3ad33mr7541945ad.2.1797663708523;
+        Fri, 18 Dec 2026 23:01:48 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm1470165ad.1.2026.12.18.23.01.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:01:48 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 00/13] net: ftgmac100: Fix TX SG, reset/locking races, and Aspeed RMII SCU reset
+Date: Sat, 19 Dec 2026 07:01:34 +0000
+Message-ID: <20261219070147.2228631-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,83 +105,94 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 18:47:21 +0900 Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> wrote:
+We have been running similar fixes in production for years across large
+fleets of Aspeed AST2600 and AST2700 systems as these issues surfaced
+under real workloads. Those downstream patches have gone through several
+review and debugging cycles and evolved into this series, verified
+against the Faraday FTGMAC100 and Aspeed AST2400/AST2500/AST2600/AST2700
+datasheets.
 
-> From: Daejun Park <daejun7.park@samsung.com>
-> 
-> Reading /proc/kpagecgroup can oops when a large folio is allocated at
-> the same time. Reading the page_owner debugfs file can oops in the
-> same way. Both need root.
-> 
-> page_cgroup_ino() can see a free page as a folio and then load its
-> memcg_data after prep_compound_page() made it a first tail page. There
-> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> objcg pointer.
-> 
-> A PageTail() recheck after the load misses a page that becomes a tail
-> and stops being one in between. Instead, decode the loaded value in both
-> readers with memcg_data_lockless_objcg(). It returns NULL for every
-> value _nr_pages can take. On 64-bit big endian it also returns NULL for
-> an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
-> For example, s390 maps memory at address 0 by default, so with more
-> than 8 GiB an objcg can sit there. Non-kmem folios charged to that
-> objcg then read as uncharged, and the hwpoison memcg filter skips them.
+Summary of fixes:
+- Hardware register & allocation fixes (patches 1-2): restore AST2600
+  MAC58 (TM) in ftgmac100_init_hw() across SCU resets, and honor the gfp
+  argument in ftgmac100_alloc_rx_buf().
+- Scatter-gather TX & ring fixes (patches 3-7): free TX descriptors in
+  ring order to avoid wrapped SG skb UAF and reset ring pointers cleanly,
+  reload nr_frags after ftgmac100_prep_tx_csum(), validate the IPv4
+  header before reading protocol (with eth_skb_pad() after csum prep),
+  count TX stats once per multi-fragment packet, and reject TX rings
+  smaller than TX_THRESHOLD.
+- Reset, locking, and NC-SI fixes (patches 8-13): remove obsolete
+  ndo_poll_controller, serialize resets against interrupts/NAPI/reset
+  paths without rtnl_lock or phydev->lock violations, preserve symmetric
+  pause frames on NC-SI fixed PHY, guard optional SCU resets (skipping
+  when embedded MDIO shares the reset domain and handling reset failures
+  safely), and restore MAC_MADR/MAC_LADR after probe clock enable.
 
-OK, a root-only thing.
+Changes in v2 (addressing Andrew Lunn's review comments):
+- Patch 10: Dropped all phydev->lock manipulation from the driver,
+  made ftgmac100_set_ringparam() and ftgmac100_set_features() execute
+  __ftgmac100_reset() synchronously under rtnl_lock() instead of punting
+  to reset_task, and reused netif_addr_lock_bh() instead of adding a new
+  driver spinlock.
+- Patch 11: Switched ftgmac100_probe_ncsi() from
+  phy_support_asym_pause() to phy_support_sym_pause() to match
+  .pause = 1, .asym_pause = 0, and documented swphy resolution and
+  ethtool -A behavior.
+- Patch 12: Dropped read_poll_timeout(reset_control_status, ...) from
+  ftgmac100_pulse_scu_reset() in favor of reset_control_deassert()'s
+  contract (fixing the Aspeed clock and reset controllers in companion
+  patches). Replaced netif_device_detach()/attach() on reset failure
+  with a quiesced TX-drop path under __netif_tx_lock_bh(txq) and a
+  delayed_work exponential-backoff retry (1s..30s) without racing phylib
+  carrier state.
 
-> Tested on x86_64 with KASAN (mm-new): six threads read
-> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
-> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
-> of 4. With a test-only udelay(200) before the load, base oopsed
-> after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
-> 120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
-> i386, not run on big endian. The allocation race was run only
-> through /proc/kpagecgroup.
+Hardware verification:
+- Four AST2600 platforms (5.15 backport, including dual-MAC NC-SI and
+  1Gbps RGMII/fixed-link) and one AST2700A2 platform (6.18 backport):
+  verified 128/128 rings, NETIF_F_SG enabled, TM=0x18000000,
+  IER=0x0000019D, 15k-21k zero-copy SG TX packets (1428B) + 16 MiB TCP
+  SG streams, concurrent multicast/synchronous-ring-reset/TX stress
+  races, unbind/rebind MAC preservation, link flaps, and warm reboots
+  with zero errors or dmesg warnings.
+- Compiled against mainline (W=1 KCFLAGS=-Werror, CONFIG_NETPOLL=y/n,
+  CONFIG_NET_NCSI=y/n, arm and arm64).
 
-Which is super-hard to hit.
+Related patches sent separately to their respective trees:
+- clk: "[PATCH v2] clk: aspeed: Add dummy read after reset deassert and
+  clock ungate" (independent)
+- reset: "[PATCH] reset: aspeed: Add dummy read after reset deassert"
+  (independent)
+- net-next: "net: ftgmac100: Segment SoC quirks via match_data flags"
+  (cleanup refactor on top of this series)
+- aspeed/dt: "ARM: dts: aspeed: g6: Add resets to MAC nodes" (depends at
+  runtime on this series landing first)
 
->  include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
->  include/linux/mm_types.h   | 10 ++++++++++
->  mm/huge_memory.c           |  3 ++-
->  mm/memcontrol.c            |  4 +++-
->  mm/page_owner.c            |  2 +-
->  5 files changed, 61 insertions(+), 3 deletions(-)
+v1: https://lore.kernel.org/netdev/20261218085656.3904602-1-william@wkennington.com/
 
-And the fix makes changes all over core code.
+William A. Kennington III (13):
+  net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
+  net: ftgmac100: Honor gfp argument in ftgmac100_alloc_rx_buf()
+  net: ftgmac100: Free TX buffers in ring order and reset pointers on
+    ring init
+  net: ftgmac100: Reload nr_frags after TX checksum preparation
+  net: ftgmac100: Validate IP header before reading protocol in TX csum
+  net: ftgmac100: Count TX stats once per multi-fragment packet
+  net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
+  net: ftgmac100: Remove obsolete ndo_poll_controller
+  net: ftgmac100: Serialize reset against interrupts and NAPI
+  net: ftgmac100: Fix rtnl_lock deadlock and serialize reset paths
+  net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
+  net: ftgmac100: Guard optional SCU reset and handle reset failure
+    safely
+  net: ftgmac100: Restore MAC address after probe clock enable
 
-otoh, the conversion from open-coded reads into
-memcg_data_lockless_objcg() calls looks like an improvement even if
-the patch didn't fix a bug.
+ drivers/net/ethernet/faraday/ftgmac100.c | 544 +++++++++++++++--------
+ 1 file changed, 370 insertions(+), 174 deletions(-)
 
-you-know-what tells me that we can fix the oops with a couple of minor
-changes.  It comes down to whether maintainers think
-memcg_data_lockless_objcg() is desirable (I do!).
-
-(s/unit/ulong/ in the folio looks like a nope, but it doesn't actually
-grow the folio on 32-bit or 64)
-
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ struct folio
--			unsigned int _nr_pages;
-+			unsigned long _nr_pages;
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ folio_memcg_check()
--	if (memcg_data & MEMCG_DATA_OBJEXTS)
-+	/* A PFN walker can find the _nr_pages of a new large folio here */
-+	if ((memcg_data & MEMCG_DATA_OBJEXTS) ||
-+	    memcg_data <= MAX_FOLIO_NR_PAGES)
- 		return NULL;
---- a/mm/page_owner.c
-+++ b/mm/page_owner.c
-@@ print_page_owner_memcg()
--	if (!memcg_data || PageTail(page))
-+	if (memcg_data <= MAX_FOLIO_NR_PAGES || PageTail(page))
- 		goto out_unlock;
-
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
