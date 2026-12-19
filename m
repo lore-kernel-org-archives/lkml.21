@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712761;
-	b=P0yIQSWafJ0mcJM+IV97W1gvvkG8egENzxXZncL9rYSoP5+Bu3D2zo5R65nqL+xwWhhM
-	 dlAwqgQJ2ozdszBtCPW6u4At4Ejoq+2vzwOYIAKx+yHJrC3pFYNRb1TFJpOexP1kWEzpm
-	 biIGwAAy4c0z4/gLn+NSXyqHW22o+SrTmTp71+MTsS1q8m43MG+Crnnrd9h7XDI6v2ONm
-	 Bla2d86xu+glHYGLjOoyU1zD+mwMRRAFiiUTppPaicFwXHb5BiMh1Q0wYH37A6CcFA1Mg
-	 iP5SQI9uWH2tXSD+uusDFS30BRVHSj4EqeV+fMhUudOR2Hivv2SEr8jrS6Irr4OCLlA==
+	t=1797713177;
+	b=qhPNW7MvW8IwL4MVXBhGADUA6Mtz8C6H86lRW2nilozNchINCmE0T1KO9WDLHV8XqEYU
+	 WFWHsqc9l1Td5tLSRoY1ORfj4e2tf8FRz0noKYagzObBsYD0Yrh7D5oIwIrDy6osP68g/
+	 Bg5yZcN4T7GD+qInfJfkW/bJBMEQuCDuS/VBZPPkll9obnOUwwtEbHAbVu76IIJUapHvH
+	 yP+esp2sGcUoqloDjH8p7h//k1JI6XLDeCNcO5pz7z8msuT18n7QytEAMb28IYLdMtqyK
+	 w3Y0BH+dl6vqu7eGTV07B80HgAh/Z1UaJI6SDc/IA7VRwhRZ8WUk+7CUFoLcbqIh4LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712761;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
-	b=x0ACFVzP0JuN6lKGprc1531p3k0lP2MMdyvsV3gLSpfIWuOdau7XrKyj8Gq0V57C2W4D
-	 NSpxOmhyYcHR8Zi9Cgzm9dSnshOED+EaLrBZuXaUxqH52wkwkX7j2YFR++sxLiauSMgvC
-	 W+CF9lhuE41QI7o1YxRzCNgZhA9fVkCo0oaCCc3YSrABOcGDeNxrVExRL2WN12J3+IqjH
-	 UHTSJeoCSdajOl+RhY/iQ3RXVwx5/Smh/AHE/GahsMJPjWaA5YlwfvYSsd7YN5psOyx4k
-	 U/eeMym3kV8XJ2NYwzbn8LMll9CiRR6tntAPVbYP3pMJFkP65ZPvH6i7ogU+qNuL/tQ==
+	bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
+	b=Wq4gq5FathhBYyWbHAeqwWZLFp3dmLWi8mMkYFhRAFa0Wo0sbThpwG6qIOVEEqCderdr
+	 EXdfgmHLKjbmDVKPNx+FbTJW9vi+Iw5Gdv/eVTYwEWB5YcAFY1pCBsVQ8TUNohdi6lUf5
+	 yCZG2RGUqOvkHipJgc67jN8q13K198Y/jdSfJT0LYfriB4BDf4WFZCovgEmcAaetqiY6Y
+	 ctLesloJX3T1Wp5fGngyAFmS76N5YXGnkEuxo5Jy0PWXYIhX1v4hirKRfAcW0ykguW1fM
+	 1H6rL9Wru7OYhFDd0X+qHnpyW8k8++l0Phn6IEWSV8CP7EDf4AdHZDep+L++NU4pUbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAyuvrpW;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937D3606A32F;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AE8606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AE8606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7zL9dVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138F41F000DA;
-	Sat, 19 Dec 2026 20:39:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712761;
-	bh=DSePuqfScQ1hXEg3EGpCXUU40i4OHiLH9ubZbpD9sDg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J7zL9dViFkA7EkXDvxNntn/mUpzHUIptEmYwd0nZ4i0/6g6ieU23bzdBk8LBOaRqO
-	 P2BobDQxNHC1Z2zdE2gqff4KU5itLXRu2J20zZxLCeSjmM1/bk7T9N1/oMHhA+5W8l
-	 7zSO7l3D2iZfL8+/CaGDRBzQzrSkdnUsbbpXBJsj58hECIq07QbnoLdd5jSvE/YG5i
-	 z68XgeCw9AKdJsfwWmTovQ3T/QZJuJBlhyv/DE8wBfN0eRLLtJxeRsVTq20YKKrM7R
-	 G5tTgNv5ZnYUgNU9Br7r5jBXSMsNATUiX+d0YivUmCSaIRu/rdiVhVh86fwZOqrkMg
-	 bUd5FZ53DB0IQ==
-Date: Sat, 19 Dec 2026 12:39:20 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Austin Schuh <austin.linux@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>, Marcelo Ricardo Leitner
- <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, Shuah
- Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/9] sctp: fix abandoned messages, late fragments
- and partial delivery
-Message-ID: <20261219123920.03e7d343@kernel.org>
-In-Reply-To: <20261213211121.1036527-1-austin.linux@gmail.com>
-References: <20261213211121.1036527-1-austin.linux@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sAyuvrpW
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4eb52069387so215153f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:46:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797713175; x=1798317975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
+        b=sAyuvrpWmK7mAaPgmvmwkUScOCRi220muI9t37rY/8hSaQb/W8BcQTsTKlGITIv0uD
+         c/8nkd96ILi2LKvDR7E/UMuQ8mww0EC021nvvw9FtAcwl8tZ9j8DA6+SRjmPhoZ8x93V
+         tCbdJ2JYqEpZT4gTkVYQPOOAHRxYxVasklZKkP3EiLL8wOc93GdZS0HC1kfSinzc/c7o
+         zyJrM+i5dQkk+WtL0EuhfNTIANourTqVkwHhSsgLjjHvqaqn2HGPjysRr9+ZmeMPY+r6
+         Gs6YEjiJvZ3RkX3b5CfxT4lZbF5LfM7aw6EDNvVCCrFhbwLEiFuwN0l9CenrIKeJHoiD
+         d/HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797713175; x=1798317975;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=74+5lmrZTKQ+N+uF5XdcnOW+HDxhif3jttIhqktClQM=;
+        b=Mk4zrN5RSdv/WMVV+zRYVS5RsLQPXHbO/DPfXM+7w3FdJSOT99BuQ6GzGHbXA57Tmb
+         wFoJIP63DkaJ8BgpbBnCBGQHfPQnJBUzdadB7YH06KIkCbBp4lUE/MX+tfPY9QFUWDDi
+         L1J1B0q6cxB5081M9FCnhcwp3tEaUtj6p7/Q/v4/E2xgEeCeDOLk602zuObcCMC1fs7B
+         7NnNAZOZEBRI49/2xab6eUgSthav4/QjoKaIbaGY/dlFB/UkgimmCt0TudBlWH0Xdznn
+         f/F+8zglFteaKxs59lyL6bNWrAB113S9hmoKYf3T88PcmIs1FeApss7YOzyqYhFwZiGg
+         2uOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEp7DA0ZkKcVbtKelDQa2bKJzsxCaWvhR6gLiFs5NO2BiSvHJW7UrqHlq1TFvjPDegiQgJ8YcsrKoqZQ0k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH31+/sOnfyfPHGhJPJJ+8hDlHj0RASqO21uxDuclTn3DChgSv6
+	V5qVVXisWENCfnQ5vx7Iqrgj5QGkHeqSHInC7CWhCZeZ+3YxsPGJnyJR
+X-Gm-Gg: AZFdTZfXyDuj/YUaq4Q2pD5BKri1fFNWnX6+X5p2oRb5i3mqDq09/rBeXzaLP9MD/Xg
+	ESJxhign0AILy4ex5kGwDnL9cy2gl6STRKEitmL4QkcDoVMGXAt0Xelkos8oLHKEjV1ctVkALp8
+	wcUierqHtanec8tEttMf2qvEi2Tcc0y7EBGQMhMNmJT9wKmexjXubFnuCkdMHhkwgdpM0mtgiEq
+	CvSlgtdzR9ltiXTuOuDwBBvUhs963qMUKPwbw1w4rFv68u7lBDW9xUqIbDwcPCSZ2+W5shgJSyE
+	kqOjIczp8WlcBzw48m2ra7G48Vq9Br17LqnI9DXpygCDQtHgJ+B/Cp/1iTX0b+ZrZcafshVUHwj
+	VYmpmzvvP4Lt6MaM9SuGGfTIr0CC5Z3VUgBuPFCZAyLXLz5D2f7VW4jcAzPSwYNDsqJXZLNJoBT
+	5DlxXO2eHRXwpqdP1AMULhVE4YWyS+SAJcCMyLOyx2liAc+Id0Y0R1POBy/Xs7EM/v4TlaI/8jG
+	8EDyip1NDNEnN82MMs2arLgrS9elQb9ZeY8tiJGYM8BYqjCu9JNMW5YFOCtH2erTUQQ7Gd0enos
+	xEfW/gl8brYV3ioUbmCADrtvyOxLUniNXclCPgP7cMiTXfF1tMJej+Q6pWI1kXtCZB4cEfGuV8T
+	wHK9+hSQWKGYHdyG00Xl6joo=
+X-Received: by 2002:a05:600c:21d1:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bdb2540cd5mr31275165e9.2.1797713175308;
+        Sat, 19 Dec 2026 12:46:15 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:cd1:17a6:27a9:261b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm42739525e9.3.2026.12.19.12.46.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 12:46:15 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH] Bluetooth: btusb: restore tx_in_flight on submission failure
+Date: Sat, 19 Dec 2026 23:46:10 +0300
+Message-ID: <20261219204610.88380-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,15 +98,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 13:11:12 -0800 Austin Schuh wrote:
-> This series fixes six problems in the SCTP data path, found while working
-> on our userspace SCTP message bridge application, which uses PR-SCTP,
-> and adds selftests that reproduce each of them on an unmodified kernel.
+submit_or_queue_tx_urb() increments tx_in_flight before submitting the
+URB. If submission fails, btusb_tx_complete() never runs and the
+increment is not undone. The counter remains nonzero, preventing
+runtime autosuspend until the device is disconnected.
 
-I'm going to assume without looking that at least one of the sashiko
-complaints is valid here since this is a v1
+Undo the increment under txlock when submit_tx_urb() fails. Keep this
+in submit_or_queue_tx_urb(), since the isochronous SCO path also calls
+submit_tx_urb() but does not increment tx_in_flight.
+
+Sashiko reported the same issue in nfcmrvl, which was derived from
+btusb. I then checked btusb with the help of Claude Code and found
+the same pattern.
+
+Compile tested with W=1 and sparse. Tested on an Intel adapter
+(8087:0a2b) using temporary error injection in submit_tx_urb().
+Without the fix, the device no longer enters runtime suspend after a
+submission failure. With the fix, runtime suspend continues to work.
+
+Fixes: 7bee549e197c ("Bluetooth: Add USB autosuspend support to btusb driver")
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+---
+ drivers/bluetooth/btusb_main.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 3da24026a4c2..59be807ace09 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -2410,6 +2410,7 @@ static int submit_or_queue_tx_urb(struct hci_dev *hdev, struct urb *urb)
+ 	struct btusb_data *data = hci_get_drvdata(hdev);
+ 	unsigned long flags;
+ 	bool suspending;
++	int err;
+ 
+ 	spin_lock_irqsave(&data->txlock, flags);
+ 	suspending = test_bit(BTUSB_SUSPENDING, &data->flags);
+@@ -2417,8 +2418,15 @@ static int submit_or_queue_tx_urb(struct hci_dev *hdev, struct urb *urb)
+ 		data->tx_in_flight++;
+ 	spin_unlock_irqrestore(&data->txlock, flags);
+ 
+-	if (!suspending)
+-		return submit_tx_urb(hdev, urb);
++	if (!suspending) {
++		err = submit_tx_urb(hdev, urb);
++		if (err < 0) {
++			spin_lock_irqsave(&data->txlock, flags);
++			data->tx_in_flight--;
++			spin_unlock_irqrestore(&data->txlock, flags);
++		}
++		return err;
++	}
+ 
+ 	usb_anchor_urb(urb, &data->deferred);
+ 	schedule_work(&data->waker);
 -- 
-pw-bot: cr
+2.56.0
+
