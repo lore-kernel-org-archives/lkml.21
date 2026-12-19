@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666798;
-	b=yVfxnLw18Wv1N0mraLRMyWO1VicpCmWVTsXbG0dQkNTBAp3K3HymzplYSKG3QOjRHcOT
-	 +Zl+h+rRpcza5HcTmg6wrnCiPy0CzSwF0ZhnqOop/Xdom2y0Z2kJsTqQ3rYQroU/7emDy
-	 dJ5XIm6qNldbmhDCYCiKkr4CXFV4vay62sreIVFVmzFjHw58mBxrRx5OtVPQnQROCf7Wm
-	 +Ght5t2zV3XK40NOwAJRgtWYOo0WI8wHtRe+Ovnz61gXFJXEQ60RA1Yl9r+rrcsYev38U
-	 FY+sgw5jx9SVgLJ7JGUS9ipxbMlPDeuCvq1uCmGNNaqV6P67npCeoXgIjCRpLeEduJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
-	b=g3lUUkqvIQ2qdY+tmvXF1N9KrNs9adcKlHozPhziz/EgJPD2tsXvuuPjyUAfGtjsgzmI
-	 sA08HaWNBOC0BkVeSWaBJxgiyiR2tPd8RPYCk2/9NZpv+jxR8b3/UtzlSbrMFJfGLzoZL
-	 vsqd8Y/uoFfdeE4KTF+TutfKc9mghhXTlf0muPsawkIWzES7umiDAIHskuYSvfCVKn5MX
-	 ie7V5Lkh6qdh0x792H6/4L85t4MMhkiCSNP4E4DZ/03tPH9WmApb82ZFp+FBMEcrfQWS5
-	 RDXFj1H2pXvakRFGOzKF2UplMqmRzUds1jeeMEzmNff//R137dITy3atRzt5AFyNU4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hk/S4Q9W";
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797666850;
+	b=RnIXmA2AVw7ZMbVmmukv9JFRbXt0NDbbHL+DT4pU5P0/1SYaVRTTmKQns1KB+XWqB1Ej
+	 sEHgjLm17HcmfA5PrRWPpzcJUspWBZjhXTwZOopL63xiI27TMSbvJzSwh86rngP3nGqqW
+	 NZiLrCKcuQH/nNnvfCHQHrDV63bfIje7dcj09BEYLFasjX121FOErIyRumHGjM0M7wXe9
+	 t770uyoIRiutExSJRuHBjSIYppRC8hecASrG04xYkNvP5buV5gJC0JoGkiWQwVUt7jbQQ
+	 PLJgA/vyyfb22FlMd+aaJ6Bm6l6y1M4mx84ICojBpQvVTckzgOZtZkdquAuQnOTAUwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666850;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
+	b=ZMwRFMXQlPuVg21tFGPHLEJLRoIeHOJUW9lw6DOOyerZN7vkANnDo3xwEEiByEMy+kSw
+	 VZphbTEnlR7zWJ/931EY+lyoI/9kGD+bqs6xu+7f9vaW6jIlBy0lzvFUC3mpSXJI9lA2S
+	 1Nm10lFwM6KCScSFjPvN5CRTz0WUJ1C/Xm3fDPZPyJQDbgIAUPYZmAi9YZBn+Djh9tbRE
+	 V9NMs0eNokGwGPhxSEWqx6SuoY4/QHsrp4XBc4Eb8COkqUis/TkO9csardy+Tu82/ruuW
+	 e2R6w41YfPHBXf0/IX4viZsjna53tNLsXdKe0GKbvVgsFjEyzcXZHb/4kemar0QxlrQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6B6606A33A;
+	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797666850;
+	b=crqV/KleZ0i3i+IgYmN23g6vuel449cqLHeDN8f66UWLQOAjxLcBzFB/glxV1s7cIjcv
+	 ORMs+40PJEkawVZVCENxbmFLOizeeHjh8XlxBXj8cizJY0wFgSuVsZppFoKlwgkH5fOQe
+	 TwlSDx8p6ooJiSUeBN9Q2T2w0YbCWYSax0RDzGx0jzsMSktaAUCbTfYhuxFqPHSTXVJIb
+	 fPeZ/qg1usPRImCKGSceSD8rt9rvxWXwZeI/XQ8/qrFGpqHZa+4Bw+1atxYgCvBkBo+de
+	 eNK4k9rVKJA0iymL1KOOhDqr96f4WcD7rnAncJFjSurMi1udJsq3siB0xiWNpyRnkAw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797666850;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
+	b=XENNMNnOa8UICPjR2jI9G+ofHLKfDzFEjngF+J6qOz5NNwDee90XCYFYGiCW17tyBRFQ
+	 ue1i/hfSlxiP8mHlGtfkYGLCC2qtvvGl0ixBYCgWJNBIKLboYXS8eBnWQouobAdQ71q8k
+	 VRYGAQuFm69agSlb4A9n5KRWWoflpSvzBJP4OZG54jsLqRPDoq0FfRkedDT8oc2yXxLTw
+	 vsiSeIaDPQ/Eg0FuVn5xTpqvAVdchzcfakjecRE94kQCLCMae7lnuwSA5ubXdCU2XoHQP
+	 rKzY1YyHFopCPBTnUqPcXkypQK4r/AMC4OVtg5V4iWqnpYX0S3DhkbhscB4qllU/+Yg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478C3606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478C3606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hk/S4Q9W
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f5333128f7so8727025ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:53:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797666796; x=1798271596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
-        b=hk/S4Q9WFL4VqVRPaibp0j4WJBUJz4VPgPBp/UOzzxGOfQv6l9H5ZS0FmTgPq5SaOp
-         6HeLKLYdo36QxEPL6AfLNdHWfxlfZDDZr2syX0QMBgfMlMSRWU047zwULBIRjcjWtm3R
-         wdjT52OiLyWmsTkQ23buDgto/mkIX7610ZcyqyEp8Uo1199SC8NtnVYJz5FvaYT09BZq
-         7gjTbfMmPjj09WvKPik1MtnmmWClJQe4TE7/FIYQQLpQbpMmJNecVSKGtYWSrtWzJ125
-         YGkniKksg2Kuq0EykApwIHO1znPeHN2QY1reskbWy0vKSFF+C4lcYCHAcReYPH1vWBaX
-         yp7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797666796; x=1798271596;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jpgz0LEEcwbX91SaM07ebOv6Gg6WkkIoDPMUaLRT61M=;
-        b=m+MgyiCakMtnOIvv6KzkCgXD3gLEx3fwggNOpUdoC3TvTZVBtZ++SqyxRW7rMJas4g
-         BcgAzxdGJmqXV3M6d1U1e8lS2TTK2d6JRkPSSAFrLU9FaePYtJ+aQKeYg9mLzhQFFpup
-         P3SpwytBX0Y66wkigRmFy6zY0BfWXlP5TxhN+jenyuC7AxEdZyC9dI7HiJRiMCAhI+JW
-         H5Sz4CA9tYjlDa25JbJ/mNmh/ULJhvp4y6pb5sxO7GNMwUPYYo9P8e9+xb+coLuNNRyc
-         x44VsDrEfNv6xjtXkZrK9w+YlWPhkyy6rZDILLCWKutet01HD1J4zJhVU/mwZ6WXsP+t
-         QMgA==
-X-Forwarded-Encrypted: i=1; AL+hErHHyT25J251RZvofQlCMVyKQ+furfHHU3wzlSqLvn8jvjX+OC5GJRwr+7wMSByZJveIeKdwka6l5YL5tGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv+gGinKg36E+cxg0KPYt6yXcV9VlGlq0oP0CN9nUPQToigbTR
-	ofprn3tdhRA7ZfsbVmkG/MSI/I5TJ37KuEd18h7iipvveg2tsJVSID9c
-X-Gm-Gg: AZFdTZcZLFvuCINkUVLnzJIs3keJY81+For4pUtPE9QZqgPie2C4LU0ZWXHJ7nl/TkM
-	o0M6WgnhBn9xeuy0XEPedf1Ascl9cOAl+UtZ7yOmfQLTV75ZWc+l7c81Ii9dje9IUGiARk1kgEV
-	Emg7VoL/s2WW5/bJz2fM3iZKugqfrDGq/UDb4FRfAWjYSAweJRq9YrEI2RzJKbdvfopRLnCf7ae
-	WNZJcKsSMSgNMIzf5YVLjBCV8u6blBSkvkh/OYFoJzig6W19YZtXqMBjtmwClB/80LtXiURkwVa
-	ff7mJ51foOIeUh7UlAMEQslaBpVf+1CT4ZkXHZALEG6staFJ9YFFkTLDnnqJqUHiHNbnQabx2Of
-	jZFwqDg1eYicoMR609U5E5/zcR+1u+F3Ow+jckZLTjFdc+zQsWBm705jz/8rJN/7KmQm9MLtP3Z
-	mNpESirexkO0q3N/vl0uNzRj/Vmb48Nrh08pJwG2byXVZG23fu9jwQ+SVUcwh6ZZzBty+J8wuty
-	rio6CJDY3cr9tvpVlhrcoxY5hME0+pKK00JpTFg/j5JtjMm3jYn6N5hoj+HQR9OPPH236btlBQd
-	TwTZmDws7Ejrgt+g069aB6W8AXQOSEFgSDp6szolEu2JwvtczlNRgFq85zDX13I=
-X-Received: by 2002:a17:903:2b0f:b0:2f5:339f:951f with SMTP id d9443c01a7336-2f58cccc63emr9144605ad.45.1797666796375;
-        Fri, 18 Dec 2026 23:53:16 -0800 (PST)
-Received: from localhost.localdomain ([85.211.246.197])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm6665735ad.73.2026.12.18.23.53.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:53:15 -0800 (PST)
-From: nanx95726@gmail.com
-To: seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	vkuznets@redhat.com
-Subject: [PATCH v6] KVM: x86/mmu: Wait for lockless SPTE walkers before freeing shadow pages
-Date: Sat, 19 Dec 2026 15:53:07 +0800
-Message-ID: <20261219075307.34161-1-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-279196@kernel.org>
-References: <sashiko-outbox-279196@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 155C01F000DD;
+	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797666850;
+	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c6+RyMxQ/5+abTf3t/ryq7Ydq9GYYFm5rS9hN2+PvSoOvI689WneRwIriuK8KlyGy
+	 GX+FyzkuAL69e3Ut/otlMU/0fR8XTWcRjf+ixI0Wy5XQQx5txBQcYvgC6N18NO5R7W
+	 Qu31mG/W+VqFYkeX/01+umRhoFz3pq2PWA2IjHI/4+5uQFoFwuKrHd3O5iC8S2O5S0
+	 2ZlB9gqf98lVtc7Cr8oQVL+lClwP1P7gmtsOqPlDgmu2nJsHt9zQt8CwbsjMcQb8Uq
+	 xPIjneqilOgqGk/GZc61l6j1kSe/IshLFw6BT2FtgSjPY0BuGyxzJQGUxiUqJzq8jh
+	 Zp6iorZs+xIUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6953255754;
+	Sat, 19 Dec 2026 07:54:09 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH 0/4] ceph: writeback and page cache fixes
+Date: Sat, 19 Dec 2026 08:53:55 +0100
+Message-Id: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,210 +83,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCUBCE4VeRvW7Bs0RBryJd6Dqbm2By1koQ3
+ 71TXX4M/2wUyI6gS7VRxsvDH1NBOlSkQzvdwN4Xk9RySpLOrJgHfmdf0LU6svmK4BoiZmJJj0Y
+ lnTN+Qymb69/x7O7Q5ftF+/4Bbqsw0HgAAAA=
+X-Change-ID: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=2352;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=cxQ8/RsAZlvazj41HyF5O52Khg5FdVynzk2U0Iqo7ss=;
+ b=0pNFzjkU5j11YFuAP8Btr8+poo3zqG3NkGJkQhoE1NIafGNQpBgEb/Jnjy4i5AZ0dHkqwFHgJ
+ 6bsgKyFwvGJCIAqr9udVyKHx37yhSAA+OUvelc9+Jj7vAZ2JNHe8AJX
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-From: Hang Nan <nanx95726@gmail.com>
+These were found while reviewing "ceph: don't let a mapped write
+overwrite other clients' writes", in code that series does not change,
+and are independent of it:
 
-Wait for vCPUs in READING_SHADOW_PAGE_TABLES before freeing zapped
-shadow pages when an arch remote TLB flush handles the flush without
-waiting for lockless shadow page table walkers.
+Patch 1: fsync() (without datasync) returned 0 after a failed
+writeback, and so did an fsync() restarted after a signal.
 
-kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
-its page table modifications and wait for all vCPUs that were walking
-shadow page tables locklessly before it frees the zapped shadow pages.
-On x86, kvm_flush_remote_tlbs() skips the KVM_REQ_TLB_FLUSH request and
-its wait whenever kvm_arch_flush_remote_tlbs() returns success, i.e.
-whenever kvm_x86_ops.flush_remote_tlbs() reports that it performed the
-TLB invalidation.
+Patch 2: writing a folio of an older snap context from write_begin or
+page_mkwrite oopsed on a NULL wbc when the OSD request could not be
+allocated.
 
-The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
-L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
-bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
-TLB entries via a hypercall, but it does not synchronize with vCPUs in
-READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
-shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
-sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
-page.  The lockless walker then writes to sp->write_flooding_count in
-the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
-184-byte slab object), i.e. a use-after-free.
+Patch 3: an AIO O_DIRECT read into a shared mapping of a ceph file
+dirtied the folio in the messenger worker, waiting for a folio lock that
+writeback held until a reply on the same connection: the connection
+hung.
 
-Add kvm_flush_remote_tlbs_sync() for callers that need the arch remote
-TLB flush path to synchronize with lockless shadow page table walkers.
-When the architecture handles the flush, it waits for vCPUs in
-READING_SHADOW_PAGE_TABLES using the existing per-CPU cpu_kick_mask and
-a single smp_call_function_many() wait; otherwise the existing
-KVM_REQ_TLB_FLUSH wait is used.  Use the new helper only in
-kvm_mmu_commit_zap_page(), so other full flushes and range/per-SPTE
-flushes that do not free shadow pages do not pay this cost; this also
-covers large range flushes that fall back to a full flush, and any
-future arch flush callback.  Do not kick vCPUs in IN_GUEST_MODE: such
-vCPUs can only start a lockless walk after exiting guest mode, and
-smp_store_mb() in walk_shadow_page_lockless_begin() orders the walk
-against page table modifications.
+Patch 4: a folio faulted or read around while the file was in MIX (no
+Fc) stayed cached after the client got Fc and Fb, and a store or
+write() into it wrote the stale rest of the folio over other clients'
+writes.
 
-Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
+Each was reproduced on testing and checked with the fix, on a vstart
+cluster with KASAN + lockdep and release kernels; see the patches.
+
+Not fixed here: when the client loses Fc, writepages_finish() and the
+invalidation for the revoke drop a folio pinned for DMA (an O_DIRECT
+read into a shared mapping), and what is read into it after that is
+lost.  Keeping it in the page cache makes the client never ack the Fc
+revoke while the pin lasts (__ceph_caps_used() counts any cached page
+as Fc in use), so other clients wait for it.  Nor does patch 4 cover
+data read without Fc from the local cache (fsc): netfs reads it without
+asking ceph, so it is not marked.
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- arch/x86/kvm/mmu/mmu.c   | 17 ++++----
- include/linux/kvm_host.h |  1 +
- virt/kvm/kvm_main.c      | 88 +++++++++++++++++++++++++++++++++-------
- 3 files changed, 82 insertions(+), 24 deletions(-)
+Xiubo Li (4):
+      ceph: don't lose the writeback error in fsync()
+      ceph: don't pass a NULL wbc to folio_redirty_for_writepage()
+      ceph: don't dirty the pages of an AIO direct read in the messenger worker
+      ceph: drop a folio read without Fc before a store dirties it
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 2571dae..8db2041 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -575,8 +575,8 @@ static void walk_shadow_page_lockless_begin(struct kvm_vcpu *vcpu)
- 		kvm_tdp_mmu_walk_lockless_begin();
- 	} else {
- 		/*
--		 * Prevent page table teardown by making any free-er wait during
--		 * kvm_flush_remote_tlbs() IPI to all active vcpus.
-+		 * Prevent page table teardown by making the free-er wait via
-+		 * kvm_flush_remote_tlbs_sync() for the lockless walk to end.
- 		 */
- 		local_irq_disable();
- 
-@@ -2881,15 +2881,12 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
- 		return;
- 
- 	/*
--	 * We need to make sure everyone sees our modifications to
--	 * the page tables and see changes to vcpu->mode here. The barrier
--	 * in the kvm_flush_remote_tlbs() achieves this. This pairs
--	 * with vcpu_enter_guest and walk_shadow_page_lockless_begin/end.
--	 *
--	 * In addition, kvm_flush_remote_tlbs waits for all vcpus to exit
--	 * guest mode and/or lockless shadow page table walks.
-+	 * Publish page table modifications and wait for vCPUs that were
-+	 * reading shadow page tables locklessly before freeing the pages.
-+	 * kvm_flush_remote_tlbs_sync() waits when it falls back to a request
-+	 * and also waits for lockless walkers after an arch remote TLB flush.
- 	 */
--	kvm_flush_remote_tlbs(kvm);
-+	kvm_flush_remote_tlbs_sync(kvm);
- 
- 	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
- 		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
-diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-index 0e1cf5c..1168584 100644
---- a/include/linux/kvm_host.h
-+++ b/include/linux/kvm_host.h
-@@ -1621,6 +1621,7 @@ int kvm_vcpu_yield_to(struct kvm_vcpu *target);
- void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool yield_to_kernel_mode);
- 
- void kvm_flush_remote_tlbs(struct kvm *kvm);
-+void kvm_flush_remote_tlbs_sync(struct kvm *kvm);
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
- void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 				   const struct kvm_memory_slot *memslot);
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 88a131b..d8393e7 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -317,27 +317,87 @@ bool kvm_make_all_cpus_request(struct kvm *kvm, unsigned int req)
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_make_all_cpus_request);
- 
--void kvm_flush_remote_tlbs(struct kvm *kvm)
-+/*
-+ * Return %true if the architecture performed the remote TLB flush, %false if
-+ * a KVM_REQ_TLB_FLUSH request is needed.  Callers that modified page tables
-+ * rely on the request's barrier or on the explicit smp_mb() in
-+ * kvm_wait_for_lockless_walkers() before reading vcpu->mode.
-+ */
-+static bool __kvm_flush_remote_tlbs(struct kvm *kvm)
- {
- 	++kvm->stat.generic.remote_tlb_flush_requests;
- 
--	/*
--	 * We want to publish modifications to the page tables before reading
--	 * mode. Pairs with a memory barrier in arch-specific code.
--	 * - x86: smp_mb__after_srcu_read_unlock in vcpu_enter_guest
--	 * and smp_mb in walk_shadow_page_lockless_begin/end.
--	 * - powerpc: smp_mb in kvmppc_prepare_to_enter.
--	 *
--	 * There is already an smp_mb__after_atomic() before
--	 * kvm_make_all_cpus_request() reads vcpu->mode. We reuse that
--	 * barrier here.
--	 */
--	if (!kvm_arch_flush_remote_tlbs(kvm)
--	    || kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+	if (!kvm_arch_flush_remote_tlbs(kvm)) {
-+		++kvm->stat.generic.remote_tlb_flush;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+void kvm_flush_remote_tlbs(struct kvm *kvm)
-+{
-+	if (!__kvm_flush_remote_tlbs(kvm) &&
-+	    kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
- 		++kvm->stat.generic.remote_tlb_flush;
- }
- EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_flush_remote_tlbs);
- 
-+/*
-+ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
-+ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
-+ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
-+ * only start a walk after exiting guest mode, and smp_store_mb() in
-+ * walk_shadow_page_lockless_begin() orders the walk against page table
-+ * modifications.
-+ */
-+static void kvm_wait_for_lockless_walkers(struct kvm *kvm)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct cpumask *cpus;
-+	unsigned long i;
-+	bool found = false;
-+	int me;
-+
-+	me = get_cpu();
-+	cpus = this_cpu_cpumask_var_ptr(cpu_kick_mask);
-+
-+	/* Publish page table modifications before reading vcpu->mode. */
-+	smp_mb();
-+
-+	kvm_for_each_vcpu(i, vcpu, kvm) {
-+		int cpu;
-+
-+		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
-+			continue;
-+
-+		if (!found) {
-+			cpumask_clear(cpus);
-+			found = true;
-+		}
-+
-+		cpu = READ_ONCE(vcpu->cpu);
-+		if (cpu >= 0 && cpu != me && cpu_online(cpu))
-+			__cpumask_set_cpu(cpu, cpus);
-+	}
-+
-+	if (found && !cpumask_empty(cpus))
-+		smp_call_function_many(cpus, ack_kick, NULL, true);
-+
-+	put_cpu();
-+}
-+
-+/*
-+ * Flush remote TLBs and wait for vCPUs that were walking shadow page tables
-+ * locklessly before returning.
-+ */
-+void kvm_flush_remote_tlbs_sync(struct kvm *kvm)
-+{
-+	if (__kvm_flush_remote_tlbs(kvm))
-+		kvm_wait_for_lockless_walkers(kvm);
-+	else if (kvm_make_all_cpus_request(kvm, KVM_REQ_TLB_FLUSH))
-+		++kvm->stat.generic.remote_tlb_flush;
-+}
-+
- void kvm_flush_remote_tlbs_range(struct kvm *kvm, gfn_t gfn, u64 nr_pages)
- {
- 	if (!kvm_arch_flush_remote_tlbs_range(kvm, gfn, nr_pages))
--- 
-2.56.1
+ fs/ceph/addr.c  | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++------
+ fs/ceph/caps.c  |  20 ++++++---
+ fs/ceph/file.c  |  84 ++++++++++++++++++++++++++++++++---
+ fs/ceph/super.c |   7 +++
+ fs/ceph/super.h |   5 +++
+ 5 files changed, 226 insertions(+), 25 deletions(-)
+---
+base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
+change-id: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
