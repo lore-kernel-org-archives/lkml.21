@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797606407;
-	b=N4MIowWxHO1QKx7xEOQ+dvpGyjL+0Q5d95EQ5eLi5TxSD8LSNXBXrWIU0lksMDi06dln
-	 3SxYljwe7ksd8ELNDChRlufN4xuzZOkuig7NXbLJk+COqNPBTacQNOOrm4u65Cbwju8fQ
-	 ImjAaOfhsrIQFOTB3PogCht3WNCtC12k887VQF7OJ2FeWL1ZUNzL+DfXNjX5bLOYFIvHv
-	 Z1dVdN81a9OPYyN29PQyOAqORy51HE0Hc7O9FXF6Y0/rChGxTOUnl6iWZMuzRlILKsTki
-	 3CzCjPG0aW2zURLJUUEY587NzJud8dhrl17Ws4H6eCMSc3odWVWOGyRG7b4/f7wOiFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606407;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
-	b=5LcagB1FlyP3vUytD+joHam3SZ0Abuv4qBrpzXdq5lzkxPdNVAoZpWX5xTwurKAo8yfT
-	 iH24EHMnF/bvNe5D+HZ1RTScwcI0ZATs8+s6ZO9zg1CGdQKBBtXWAk5qYuqxhaaUwnZir
-	 ZiGhTgIxO718ITBohpR5SfpQIFbRnnYfkf9LSEhvvx/dLpifCWbgPzImog88RC25m4l6a
-	 ezQqZtZbq8tnzyxR1NC44ljybOfkn3Z8VtYUuy4E+cUIsiMRdHuPTmwZsBWk21iYrpIna
-	 RfAuO5rkqFjwNG4zZEAaDFq5GbcfPpKJCBEY7/86HmIeQ8txtgZm+Gndp/nJpDJBlDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58ncDBe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797606524;
+	b=mA2Zqmr0NxqlAxWNwW4BxNn4h3dM+teUZzid1ZFmo479QkRsI3tiK3OCWsAHX3msQXPi
+	 H1uNZqgJ+yRmibjIwp+4KXBeWQnC5prZiXbcZQboNbOke9HEVI6JTneXbqoJUizdXANMb
+	 hu0FUXwXUNGPgluqzubN5au5QRDlP179xDc7iB3xKuc4LhQazLT66NwdyzrqfORHJXX4R
+	 D0GsP2OQqaafqkENsrbzabfefBtSLI/Y2Mz8fnETHdS+GzCsb5jZV0Ap0LOcF1FkUeaC3
+	 JDukZTIrCGS3cqW3rnUyQtTjafQWHCAkNtFVMs8O41h8Fi6on26zkV7/g36M7QqrCpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606524;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CQTx4kYHBz1onz/soLsIWQVHSFquIyF7o30/N9ugv8g=;
+	b=yhIg096W2vdZTfNnFLlfqVHiHdHkBRPFV3Ma0y2DtLBxt3b8TlSXtrgrn3NFLJ3PEPiy
+	 a8eufU4t5zzDoIlVDyGeIt4VYRSL325yeX1HPQMsO7OGERV7b88jqaHlS+sMvSZtGbRQ0
+	 V1LIC2eJKWI584QAx6sWoWEl/bWOJXfbfeB/586uxsls8ohwB2mb9t76RM0kM3nvkGXTv
+	 RpqXMcfYKHSHdoXs/m2VE+eR7B2shqVFwbmIFU0MXS0O2CQhEPWT+q4AAaGKv96NAXF89
+	 ZTlcdFBBaGaJY88sG+JfGScKz0Ok6r9wldrm0QV9XKTaLmu7G3ub4RxLKlYRYnvtcKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chelsio.com;
+	spf=pass smtp.mailfrom=chelsio.com;
+	arc=none smtp.remote-ip=12.32.117.8
+Received: from stargate.chelsio.com (unknown [12.32.117.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D3606A32F;
-	Fri, 18 Dec 2026 15:06:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l58ncDBe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797606407;
-	b=ZyVZF+2VuTiNMxTo0+zsrcB0PCPFTFVYlM1g1K2IVb2zK4AcPvuC94Zgk59GbqjFMiOG
-	 bYmp8CA4VgmMzCLh8VGdTmHBrBZCo4DfLLsjKIDUE8uTBSg7YmWwG8ktywBy7vcYVkGx2
-	 HQT+6/cUZSMiV4UFZyG/CsWhjc2lRnP2wIPQVUFVxOatWS4q15FhJsoZpddSWCGjquPZq
-	 xfhwo9DHXqxKX6U5z7WvIQZkCdVYHGkbPpUy3KFz5un2Sg9KNOlREx6Txhpmj9jWzJhNb
-	 h+jMMyWxg6gkCXh4eSpz6TzX6N+fAZ7YWS6zNKaYXn526EvI/7JeCQfjHW5+lHJrPIg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797606407;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
-	b=2MBJcsCgqp9zCwoCE9tdXJ4WPbh0ZKvAlMZjSACf+SX6fu++eNj0scQatxouOP23YidX
-	 B4cfBcsJvCJxye6DnNifBreVXaBmlkkmQ1i6qLPYH4BvCC7dNHX95jX+l5wwsoa3zcNJ8
-	 JSGfh0dPU91+/L4inTXtQ4oLqLmI2ix/wfCu0oubZ0e/gaqNtsNSeuUpQQOxaUKw/jMQA
-	 UKGIXpAN+7+TmVvq9t8LctjEnzap6wtHnlmHet/mFFqlj6T/qeMdDeEe1bQLFwn/qWgkA
-	 Z8ypi6BKud1GF3JIrr8gWeZkCFd8xRlgaV74PJm04JHzISLYB+KXZ8G/4jJA8kxBUVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 991651F000DE;
-	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606407;
-	bh=2gCTwRV57frYXCSTB04y4ZtDJZl5x0q9FFJMFxcq8ro=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=l58ncDBeAeaCUAG0/tltMwmdbqDw7BhEiRtVbrEdGX5659IkYWUCWNMNg4BK0H0r5
-	 fHxxYRhwX5/oBtmodZNl9w31xcwqzXC7IcRI01uho/Fo/AktLwOjHYNkjRtgICm+w0
-	 40Gtc+/plJH17Z0GdhbVpCf5MGWzIGQQcjvcTzR3Y+HmFVqlu/fk38dpN7w0+OgsiX
-	 +FTfagQgfAs30PIVGtP2cIdWTjuU3CjKgvhMg5AVYjIXldO5r417wLU7117PNfUe1H
-	 8BUQCVw/ro1LAVh5oa5XLAM6Y9+bE3gFfb8EreoXUv5lVViDBuj0rvWRmV0IIiphLl
-	 3hYEbxq0QLv2g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2854655375;
-	Fri, 18 Dec 2026 15:06:46 +0000 (UTC)
-From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Subject: [PATCH v3 0/2] clk: qcom: Add SM7250 display clock controller
-Date: Fri, 18 Dec 2026 20:36:30 +0530
-Message-Id: <20261218-dispcc-sm7250-v3-0-c0012a85e5d7@brar.si>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD42606A32E;
+	Fri, 18 Dec 2026 15:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD42606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
+Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqA010982;
+	Fri, 18 Dec 2026 07:08:25 -0800
+From: Potnuri Bharat Teja <bharat@chelsio.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+        pabeni@redhat.com, andrew+netdev@lunn.ch, richardcochran@gmail.com,
+        ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
+        horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
+        harshitha.vr@chelsio.com
+Subject: [PATCH net-next v7 00/15] cxgb4: Add T7 adapter support
+Date: Fri, 18 Dec 2026 19:40:27 -0500
+Message-Id: <20261219004042.1464496-1-bharat@chelsio.com>
+X-Mailer: git-send-email 2.39.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,84 +51,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOywrCMBBFf6VkbSSTPuPK/xAXTTqxI2hr0gal9
- N9Nq1AQXJ7hnntnYh4doWeHZGIOA3nq7hHSXcJMW98vyKmJzKSQBQiZ8oZ8bwz3t1LmgltMASE
- r80xYFp3eoaXn2nc6f9iP+opmWEq+CYePMQ4NW6wlP3TutX4RYLn+GwzABRelbtBqpSoBR+1qt
- /fElp4gN1dC8evK6BqESmlVqLyuNnee5zehFZ1GCwEAAA==
-X-Change-ID: 20261023-dispcc-sm7250-fe31e147540f
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- David Wronek <david@mainlining.org>, Jens Reidel <adrian@travitia.xyz>, 
- Taniya Das <taniya.das@oss.qualcomm.com>, Ishu Brar <patches@brar.si>, 
- Danila Tikhonov <danila@mainlining.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606404; l=2009;
- i=patches@brar.si; h=from:subject:message-id;
- bh=Z+BRrjo6zNraZGVELOwRKYXNg+ujnlnYdKL0Rx3tjKo=;
- b=YYDU6VssCpoISg0coSpCPlp12tHBlhW1rXzLNfItQt2at/LCX8ACbEngmuVIX7mluq07c2S9Q
- he7fQ6ondIJCuzfUYWPLJoESXwhWjUZe7ikEeGnoIis+iqRemcLtPeB
-X-Developer-Key: i=patches@brar.si; a=ed25519;
- pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
-X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
- auth_id=1189
-X-Original-From: Ishu Brar <patches@brar.si>
-Reply-To: patches@brar.si
+Content-Transfer-Encoding: 8bit
 
-Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
-(Snapdragon 765/765G/768G) to the SM7150 schema. It has the same input
-clocks, power domain and clock, reset and GDSC indices as SM7150, so
-the existing header is reused.
+This series adds support for Chelsio T7 adapters to the cxgb4 driver.
 
-The two are not compatible: SM7250 has a Lucid PLL where SM7150 has a
-Fabia PLL, with a different register layout and rate, so it gets its
-own compatible.
+The series extends the driver core to recognize and initialize T7
+devices, adds support for T7-specific hardware resources and firmware
+interfaces, updates PCI initialization and resource management, and
+enables adapter operation through the existing networking stack.
 
-Tested on a OnePlus Nord with next-20261215: the DSI panel works and
-five DPMS off/on cycles leave no clock stuck. DisplayPort and the second
-DSI link are untested (the board has neither).
+In addition, the series updates several auxiliary components to support
+the T7 architecture, including PTP, ethtool, filter management, CUDBG,
+and debugfs. Support is also added for T7 multicore debugging and
+diagnostic infrastructure.
 
-Signed-off-by: Ishu Brar <patches@brar.si>
----
-Changes in v3:
-- Patch 1: reword commit message, register layout is not same as
-  SM7150, PLL differs (Krzysztof)
-- Patch 2: fix list of differences from SM7150 in commit message
-  (sashiko-bot)
-- Collect Reviewed-by from Krzysztof
-- Link to v2: https://patch.msgid.link/20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si
+On T7 adapters with more than one uP core, work requests carrying a
+TID are sent on the control queue of the core group owning the TID
+(patch 15). ULDs are not attached on such adapters yet; the helpers
+and the per-group offload Tx queues they need will come with the ULD
+conversion series.
 
-Changes in v2:
-- Add qcom,sm7250-dispcc to the SM7150 DISPCC schema and reuse its header,
-  instead of adding a copy of both (sashiko-bot)
-- Set CLK_SET_RATE_PARENT on dispcc_mdss_byte0_intf_clk, like byte1 and the
-  other SoCs (sashiko-bot)
-- Rebase on the qcom for-next branch, the GCC dependency is applied
-- Link to v1: https://patch.msgid.link/20261023-dispcc-sm7250-v1-0-07bdefb99801@brar.si
+Testing:
+  1. Each patch compiled individually
+  2. Driver probe and initialization on T7/T6/T5 adapters
+  3. Link bring-up
+  4. ping
+  5. NIC tx and rx traffic (using netperf and iperf)
+  6. Reload the driver multiple times
+
+checkpatch.pl:
+- Patch 7: "missing sentinel in ID array" and "Macros with complex
+  values should be enclosed in parentheses" errors are reported for
+  the macro-generated PCI device ID table. The generated table includes
+  the required terminating entry. Both are false positives.
+- Patch 10: Several "Avoid CamelCase" checks are reported for standard
+  ethtool link mode identifiers (e.g. 1000baseKX_Full,
+  100000baseCR4_Full), which are kernel-defined names and cannot be
+  renamed.
+
+Potnuri Bharat Teja (15):
+  cxgb4: add T7 hardware definitions and firmware interfaces
+  cxgb4: rework the interrupt handling framework
+  cxgb4: classify T4-T6 interrupt causes by their hardware severity
+  cxgb4: add T7 interrupt cause descriptions
+  cxgb4: rework flash layout and memory window access
+  cxgb4: add T7 hardware management support
+  cxgb4: move PCI device management into cxgb4_pci.c and rework driver
+    helpers
+  cxgb4: add T7 support to the main driver
+  cxgb4: update PTP register access for T7
+  cxgb4: extend ethtool support for T7 adapters
+  cxgb4: Add T7 support to the filter infrastructure
+  cxgb4: Add indirect register definitions for T7
+  cxgb4: extend CUDBG support for T7 adapters
+  cxgb4: extend debugfs support for T7 adapters
+  cxgb4: select control queues by TID on T7
 
 ---
-Ishu Brar (2):
-      dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
-      clk: qcom: Add SM7250 display clock controller driver
-
- .../bindings/clock/qcom,sm7150-dispcc.yaml         |    9 +-
- drivers/clk/qcom/Kconfig                           |   10 +
- drivers/clk/qcom/Makefile                          |    1 +
- drivers/clk/qcom/dispcc-sm7250.c                   | 1018 ++++++++++++++++++++
- 4 files changed, 1035 insertions(+), 3 deletions(-)
+v6 -> v7
+- addressed the Sashiko AI review comments on v6 and the review
+  forwarded by Willem de Bruijn on patches 4, 6, 11 and 12 of v6
+- the interrupt handling rework is now patches 2 to 4 and the hardware
+  management patch is now patches 5 and 6
+- the fixes for existing T4-T6 code are no longer part of this series;
+  they will be sent separately for net. This series does not depend
+  on them.
 ---
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-change-id: 20261023-dispcc-sm7250-fe31e147540f
+v5 -> v6
+- addressed all Sashiko AI review comments on v5
+- fixed kdoc warnings
+- kept the huge patches intact as these add HW specific definitions and
+  the patches may remain relatively huge even after splitting, as
+  responded to Simon.
+---
+v4 -> v5
+- fixed the build error reported by the Kernel Test Robot.
+---
+v3 -> v4
+- fixed buildbot errors
+---
+v2 -> v3:
+- rebase the patches to tot
+- add ULD multicore support changes
+---
+v1 -> v2:
+- split the v1 hardware management patch in two; the interrupt
+  handling rework is not T7 specific and now lands first
+- merged the PCI management patch into the one that wires it up, so
+  each commit builds what it adds, then split off the T7 changes
+- fixed per patch build failures reported by the kernel test robot
+- fixed: shared static intr_info structures mutated per adapter;
+  t4_handle_intr() clearing only enabled cause bits; IPv4 address
+  byte order in mk_act_open_req(); cxgb4_read_tpte() sleeping under
+  xa_lock_irq(); missing CAP_NET_ADMIN on the cudbg ioctl read
+  commands; CXGB4_DEV_ENABLED set too late in probe
+- dropped the SYN-only filter field and the unused cxgb4_pci helpers
 
-Best regards,
---  
-Ishu Brar <patches@brar.si>
+ drivers/net/ethernet/chelsio/Kconfig          |    8 +-
+ drivers/net/ethernet/chelsio/cxgb4/Makefile   |    2 +-
+ drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c |   10 +-
+ .../net/ethernet/chelsio/cxgb4/cudbg_entity.h |   99 +-
+ drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h |   23 +-
+ .../ethernet/chelsio/cxgb4/cudbg_indir_reg.h  |   43 +
+ .../chelsio/cxgb4/cudbg_indir_reg_t7.h        | 1113 +++
+ .../net/ethernet/chelsio/cxgb4/cudbg_lib.c    | 1321 ++-
+ .../net/ethernet/chelsio/cxgb4/cudbg_lib.h    |   60 +-
+ .../ethernet/chelsio/cxgb4/cudbg_lib_common.h |    1 +
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  144 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c  |  133 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_dcb.c    |   19 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.c    | 1098 ++-
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.h    |   24 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    |  536 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_filter.c |  256 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   | 1043 ++-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.c    |  351 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.h    |   23 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_ptp.c    |   32 +-
+ .../chelsio/cxgb4/cxgb4_tc_matchall.c         |    2 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c  |    2 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.c    |   86 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.h    |    2 +-
+ drivers/net/ethernet/chelsio/cxgb4/l2t.c      |    7 +-
+ drivers/net/ethernet/chelsio/cxgb4/sge.c      |  159 +-
+ .../net/ethernet/chelsio/cxgb4/t4_chip_type.h |   10 +
+ drivers/net/ethernet/chelsio/cxgb4/t4_hw.c    | 7019 +++++++++++++---
+ drivers/net/ethernet/chelsio/cxgb4/t4_hw.h    |  140 +-
+ drivers/net/ethernet/chelsio/cxgb4/t4_msg.h   |  109 +-
+ .../ethernet/chelsio/cxgb4/t4_pci_id_tbl.h    |   27 +
+ drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  | 7476 ++++++++++++++---
+ drivers/net/ethernet/chelsio/cxgb4/t4_tcb.h   |   13 +-
+ .../net/ethernet/chelsio/cxgb4/t4_values.h    |   11 +
+ drivers/net/ethernet/chelsio/cxgb4/t4fw_api.h |   85 +-
+ .../net/ethernet/chelsio/cxgb4/t4fw_version.h |    9 +
+ .../chelsio/inline_crypto/ch_ktls/chcr_ktls.c |    8 +-
+ 38 files changed, 17860 insertions(+), 3644 deletions(-)
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h
 
+-- 
+2.39.1
 
