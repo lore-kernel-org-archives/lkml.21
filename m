@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692207;
-	b=aWeyLeTyKs44YwdYqBhVogqTnQ1zDeFYmGiEJvu/LuI1j04Tc+J4qYPCRrA5HmJpYBEv
-	 IISEKXwfjpYDAJ3/SKs3vrrklXPLtYBOL6V0+lA7qE3LZ9uDcuJQu7iN+nMluicxIliS4
-	 a5w5hSapdMkotHmPx7FhuHTobOq5N0XYJVKByEg3UF8oq2Y+9vOBt90vo22TQaypsIYZ+
-	 sAkkZvkiA74cBG5i5cBAbRjLDUD8WYiYAQtCkLSdasRC4TGE7jDfhc2/y5VoGTLW8kB1O
-	 uDOKmp85F6LZZfdkcn3zpriBE8EiJUd3c7PbmGZF3LZghyxAXLfaGcu/rDyqSe1Hp8w==
+	t=1797692569;
+	b=X82bfd+uPQHbP8mMijxNbr6WUZAeStVgT58luO9ULEq0Mrz4ktEu5v1oliXyJocVldku
+	 2zx55rO7CLBwGVhT09u5xtU/NRSGn1QC5TycyWUZc8r/qUu48eJF3umBGyCO7eMlpewDJ
+	 iZjbr7KByWASvtagrH4UYcftB5EeywmVHDauJNkLOV/0tXcz/ZfDmbg4OfbLFBswjA45F
+	 lJdXTCdQnriaLXlhqal6+zpxDjQhf0shZ5tsK1VeCHLDfHEGikwMWa6CcmQCetfsJH5S8
+	 8QqRQwfC4kqTwAcc42EFz12Hz0fDLJ2e2PV8oz8at0rxeJr6JM38PdkZRd7RVx0JpOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692207;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=pKGs/zEFC3BuEGx2cViomVKgHxFDRbasoxRbQIWpjaE=;
-	b=X5RAbcnkisgi7svCGqHnrZ1ldfkYXCJjABtTzptBL5LkEWYAcbjXiFSKy8GVtd2BQ3zM
-	 Nv6D4zYhXH3s1G0tfexfx+pkKiyieWObUF/4I8ywiufX4XhGgrPbT/9tmge6MIveITwGi
-	 sPOukRwjm18RzOpe6iS/+32MGH+S68rtE4UJG48gk+IymMXkNB1//k5EKrRulbRkx8UaK
-	 m3+r/e5bLxkWrdUdhRNLfmn5TyhRs6VrbL8tR6iYMYqtyjUa8k9Wu3+z1IevSOGPQNbxC
-	 kiI4DidFDy3Ex2eev+7TJ9tPSyA2Cmj6TmLk6WoHDoP+PV4Yu6Cy9yx8hZYFt+9J86w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692569;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=SLG4Zj63GxQlJCvet4GW2bshNaErQMhx6B+72arrKiA=;
+	b=pbdtsINr8H7twxXEv2pjT2Dvlc3fuzFyhFHnazZ/uUrIBw12ILzNEKKcuI0VTjDl40LM
+	 AJLl66cHlMsUeuB6yp7WwkXFS45ai65O7sroC8o8XdjnSNTHowtG2A5NysWnLiFKzUVg8
+	 7eUzgPtmj/g4yb2HLT9zFscX4TCFxx5jV8x439rzeO3Renw6UJIM4WC3ubbfnoO1EyPOS
+	 e7IyZkxnSSu3sdQr7x5ivLXguTyiL2soF85TDl3Y0YRgl43j9EwEjcYBULzBHg8llsSMM
+	 98UKWbRIbaRjOzOZs6F3FqsHUdwNLIKbF8qR3Yj2uCa7DiU6jHyjuWFWwjzL8vMLFWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lo1ns8NQ;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0A2606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:56:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F0A2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-4f61e12e8e0so349628b6e.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:56:46 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E745B606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E745B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lo1ns8NQ
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so636616eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:02:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797692568; x=1798297368; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SLG4Zj63GxQlJCvet4GW2bshNaErQMhx6B+72arrKiA=;
+        b=Lo1ns8NQwvfPDCKQX2c6Q4Ga5mYFgrECCLZa4sb0stGEf/BCyczXEL/RkyGOnP960I
+         MKjLUnG0iWtPlCWWRZbNs/TFdHHey31l4C17p/U6TfPPTwm1F4R60cpf/Uq0LYcl/aXU
+         WY98v05qu7N8bQgZpJdPvAHkvBb1XiSWT8Wd8tS2qyRbynNKASWY9P4BLZGIPzMvBCeV
+         O9ej6INK2qO/013EutQM/u7nVp/LBatuORRnc+e/HuOZGQPCSEibXMzu7vDe2bbRhB18
+         yggj5WQiHMia5VCfEdYcOb+WaYkMuueTybXf6D8RqSWdMS1lt0Jq5Wo8X1I/raVrhAn5
+         QWnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797692205; x=1798297005;
-        h=content-type:to:from:subject:message-id:date:mime-version
+        d=1e100.net; s=20260707; t=1797692568; x=1798297368;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pKGs/zEFC3BuEGx2cViomVKgHxFDRbasoxRbQIWpjaE=;
-        b=LnQTgvcxRvDDg2X9rJDSjLEg5XI+49kE2gVr89zE81NmznxpUGgFKdbzV7A8itiKWZ
-         vXT6mG5dO6SXGt7rCLeIKmvwnQgiKAPtTZp/rF9eCBThny+pRtDI6RWoWjoF1TacQjaH
-         zUUu1hpPBlYJ7PCTjynHmM4LIqIav1k7fKouC089yhvjHsf1w9/cr/OqVlg7X9lBXQep
-         40BPyEEL2qbFKo7NDZc/qzJTPtUlUDXdk8QfEc8EfpoTptOdQjDygcMGRFHFjiV4L7kT
-         2nmB2Hw+ju1+L6PIKjwO/bKDXGtEAL2UqIGHOFxRJ7sdy4FUs7VqqESrEZNVV3x0BCcQ
-         m3Dg==
-X-Forwarded-Encrypted: i=1; AL+hErEfozLtXg8LDb9VG1ji3t+5gfQ0/BJudfKFxQ9YCvqkCHSNHDC7GSFXW0+N5hqDiXHNCe+wWe7O2wzZvwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDaNqwg9CQtcNhLqJUSt0ZA2WWAMN3vB45DINWal1HwjZc+EW1
-	xfBQqkCmkdFJwM1icqiLgaKPr7JtJ5o1AP9+O0NQCyCyHeai3R2crOQG23w8FhsPpI6avf3m01k
-	YeB+UVYoTbOOd5qIB21J7ZVt9yrbm1RnDFUFs4OpIlsT8z+sSlB3JkZZLWI4=
+        bh=SLG4Zj63GxQlJCvet4GW2bshNaErQMhx6B+72arrKiA=;
+        b=DX0Xqta3GSgJxcJLtZCIgMCAGICL5h2bkhkyrhIURGLIkHvlP4OdBI/q0zCFfEH8ge
+         B7WjxsKemZ0AQ7rWE4c3bQfLHXwxLdO8mrRvRulCS0G+ntfoYG6Bq9J3GSkJnxcbtB/G
+         tRr2645RxV7LTg8w21x2jAT4JhSo10Kukh0adgzCY2QNkh+Y0qvHpz/d1RvuxYqi2TAH
+         RkeatTzhTE74ow/uSPxQm94qeb8/NVYC6Od9QQzzCjccssW+deLmJDo3w8EDIbuFzgOy
+         UrsbtUlMdFjzdclgVbVMNfWb1c0RKDDBSQ4qAkxcEx9jxfUSXYeddcK2Mlgt5wqTA2N5
+         PixQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmFLFxs1JQz7xOG55Bv3LefYJmwbrYksrcgRAXdiTQYtxm9WzGUW6FBGextnnKFyBU61rKaCnnY4mDA8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyAiJ1FhL3j1dXs6vg31TX9fSwSRew/XDrJsPoOsYG1ZQpAw//
+	yyNzJ2q8bjwEwCpM3Gg0B1g1rBHYh54hIYaq7PINajXcZJgS1wU+AoWi
+X-Gm-Gg: AZFdTZcCsvtMSHATWNGJfaEfBoURz0EQ3dqyde11HzuB31gm0DCX0R3B+KnkmdgLAPF
+	V3Yj8PcbHhHAT4TdtbvKI2ykbL54eZS9s7CAELo8yH8lb+CYvEL+HipaSXofpZqRpgJPsCrnMJp
+	yWB1mgcfsePBDVXAU3Rn3fEvSfVcOPt3FRWaDpnebIGsWhB95R8sGCt45M5ugNZ9NY6af9VVRoi
+	YhrtEXnR5BoiSjWI3kTU+FAHf63lEc0I001nfZ5FIiNiPB0p7CcI36T+7MaT8Rdt9kx+yU2aAIC
+	pMIPhoNh3XFcqE97bhy0eiwImRsaDi0mLRnBh6TsTWRw7xhz+T9+AjC8rvbCfyb9RUAO3VIPfcF
+	ukjvg/2NO63KUZeQjj7q6Lm5mwG9B3m5Zd38/riZU0CKhjXzLocuqyXwQjfMQK3uPy4hfytUjFn
+	44GQiQLL8qioiwg6qkxwVWir8u2+fXlY0p09PwPAL1BBJYVW8xpCyFVOudYzKM3cLI6HC/Dy8Pn
+	dqN2e+YNdF9Y0h3sB7etRlyiZ7VFAr/d+H+wX89KGVLKMODJFe9cMJwMayUQw3MaiZLrPmkEG0g
+	ptSaIZc4TZclxjT8SlqAoC568ISdjIZzTfiyZA+RovdlHcwd1AWu71QZuA==
+X-Received: by 2002:a05:7300:7244:b0:386:c960:278 with SMTP id 5a478bee46e88-38a9a3621b1mr2974950eec.17.1797692567679;
+        Sat, 19 Dec 2026 07:02:47 -0800 (PST)
+Received: from [127.0.0.1] (ec2-35-78-125-86.ap-northeast-1.compute.amazonaws.com. [35.78.125.86])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm8408082eec.24.2026.12.19.07.02.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 07:02:47 -0800 (PST)
+Message-ID: <6b269c97.4e338e4d.35c78d.8a07@mx.google.com>
+Date: Sat, 19 Dec 2026 07:02:47 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: kvm@vger.kernel.org
+Cc: seanjc@google.com, pbonzini@redhat.com, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7] KVM: x86/mmu: Wait for lockless SPTE walkers before
+ freeing shadow pages
+In-Reply-To: <sashiko-outbox-279236@kernel.org>
+References: <sashiko-outbox-279236@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,132 +100,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:178e:b0:4f3:e98f:fa19 with SMTP id
- 5614622812f47-5856c22ea88mr1379442b6e.61.1797692205702; Sat, 19 Dec 2026
- 06:56:45 -0800 (PST)
-Date: Sat, 19 Dec 2026 06:56:45 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b269b2d.b189765f.35f1dd.008e.GAE@google.com>
-Subject: [syzbot] [media?] WARNING in media_request_object_unbind
-From: syzbot <syzbot+ce89b1d0cca4a6feb390@syzkaller.appspotmail.com>
-To: hans.verkuil@cisco.com, laurent.pinchart@ideasonboard.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab+samsung@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Thanks for the review.  I intentionally kept the synchronization in
+kvm_mmu_commit_zap_page() via kvm_flush_remote_tlbs_sync() rather than
+moving it into __hv_flush_remote_tlbs_range().
 
-syzbot found the following issue on:
+Moving it into the Hyper-V full-flush path (even gated on !range) would
+also add vCPU scanning and possible IPIs to full flushes that never free
+shadow pages, including large range flushes that fall back to a full flush
+and TDP MMU VMs after shadow_root_allocated is set; that was the over-broad
+wait raised in the earlier v4 review.  kvm_mmu_commit_zap_page() is the only
+path that frees shadow page headers, so the sync helper is scoped there,
+kvm_flush_remote_tlbs() keeps its existing contract and barrier comment
+(referenced by x86.c and powerpc.c), and future arch callbacks get the same
+synchronization.
 
-HEAD commit:    741be8d29b7e Merge tag 'for_linus' of git://git.kernel.org..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=14cea37d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
-dashboard link: https://syzkaller.appspot.com/bug?extid=ce89b1d0cca4a6feb390
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16cea37d580000
+If maintainers prefer keeping the workaround in arch/x86/kvm/kvm_onhyperv.c,
+I'm happy to respin that way; otherwise I'll leave the current version as is.
 
-The issue was bisected by AI to:
-
-commit 6fa6f831f0950bf46934e6c3a9766b258a9ea85f
-Author: Hans Verkuil <hans.verkuil@cisco.com>
-Date:   Mon May 21 08:54:40 2018 +0000
-
-    media: v4l2-ctrls: add core request support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=008c4885-a9c1-46c1-ad52-ab3ded5ec283
-
-AI-generated root cause summary:
-A lifecycle and locking race occurs between closing a V4L2 video device fd
-(`v4l2_ctrl_handler_free()` -> `v4l2_ctrl_handler_free_request()`) and closing
-an associated media request fd (`media_request_release()` ->
-`media_request_clean()`). `v4l2_ctrl_handler_free_request()` iterates
-`hdl->requests` without holding `hdl->lock` and without taking a reference on
-the request control handler objects, calling `media_request_object_unbind()` and
-`media_request_object_put()` concurrently with `media_request_clean()` doing the
-same on the single-kref `req_obj`. Furthermore, `media_request_object_unbind()`
-reads `obj->req` without synchronization, so when the concurrent
-`media_request_clean()` clears `obj->req = NULL` first,
-`v4l2_ctrl_handler_free_request()` triggers `WARN_ON(!req)` and then proceeds to
-double-put/use-after-free the request control handler and/or race with
-`v4l2_ctrl_request_unbind()`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ce89b1d0cca4a6feb390
-
-AI patch candidate, your feedback is welcome:
-media: mc, v4l2: fix request object unbind race on teardown
-https://lore.kernel.org/all/c365569f-8a44-405f-9bf6-855a01f35993@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ce89b1d0cca4a6feb390@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
-
-------------[ cut here ]------------
-!req
-WARNING: drivers/media/mc/mc-request.c:441 at media_request_object_unbind+0x3d6/0x4d0 drivers/media/mc/mc-request.c:441, CPU#0: syz-executor425/6067
-Modules linked in:
-CPU: 0 UID: 0 PID: 6067 Comm: syz-executor425 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
-RIP: 0010:media_request_object_unbind+0x3d6/0x4d0 drivers/media/mc/mc-request.c:441
-Code: 00 00 00 41 c7 46 28 03 00 00 00 49 8d 7e 50 be 01 00 00 00 31 d2 31 c9 e8 e7 fd 01 fa b3 01 e9 de fd ff ff e8 bb 0e 2a fa 90 <0f> 0b 90 e9 36 ff ff ff e8 ad 0e 2a fa 90 0f 0b 90 e9 c0 fd ff ff
-RSP: 0018:ffffc90004a0fae8 EFLAGS: 00010293
-RAX: ffffffff879e10c5 RBX: 0000000000000000 RCX: ffff8880280f3e80
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: dffffc0000000000 R08: ffffffff90f606bf R09: 1ffffffff21ec0d7
-R10: dffffc0000000000 R11: fffffbfff21ec0d8 R12: 1ffff11005c5eea2
-R13: ffff88802ac45e00 R14: ffff88802e2f7510 R15: ffff88802e2f74f8
-FS:  00007fc905f766c0(0000) GS:ffff8881244ef000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00005630c224d950 CR3: 000000002632a000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- v4l2_ctrl_handler_free_request+0x91/0xd0 drivers/media/v4l2-core/v4l2-ctrls-request.c:48
- v4l2_ctrl_handler_free+0x70/0x670 drivers/media/v4l2-core/v4l2-ctrls-core.c:1832
- vim2m_release+0xe3/0x140 drivers/media/test-drivers/vim2m.c:1464
- v4l2_release+0x198/0x350 drivers/media/v4l2-core/v4l2-dev.c:468
- __fput+0x41a/0xa70 fs/file_table.c:512
- fput_close_sync+0x11f/0x240 fs/file_table.c:618
- filp_close_sync+0x6e/0xa0 fs/open.c:1574
- __range_close fs/file.c:919 [inline]
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range+0xa7d/0xef0 fs/file.c:954
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fc905fb1699
-Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d0 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fc905f76188 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 0000000000000513 RCX: 00007fc905fb1699
-RDX: 0000000000000000 RSI: 0000000000000005 RDI: 0000000000000005
-RBP: 0000000000000021 R08: 0000000000000028 R09: 0000000000000028
-R10: 0000000000000028 R11: 0000000000000246 R12: ffffffffffffffd0
-R13: 0000000000000016 R14: 00007ffd07620ae0 R15: 00007ffd07620bc8
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Hang Nan
