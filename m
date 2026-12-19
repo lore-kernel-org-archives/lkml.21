@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655273;
-	b=g43p/wVHzwJA2GQ3sq2ak1S5g57hzn/Fr839KE3GdU5+ielPg55BOv+VPyfCoYqgidd6
-	 V0veQUskPymooruLEkom0lFtibqdm/CzE94Y77Xn/cMqFD//+J3KoLSLn2oI5mHVw2Bvm
-	 sFfi+OPt8kgMMoYbP2t3UmJkiBlsnDsAXQqsCoHEUTrn9xLi7gD/ScvLCBqjJ4Icg8jDL
-	 fH3bpv886Kr6VNFKOXXKN/jXSyPBrvxwqiryJ1rbrDjHnTRdy2Dxm8LvJIkFBTOGnDg67
-	 5/36mIRaZo3mYL0Zx+W4ts4uj6bsGMuj/vRa4Ci4qfHQg4t4XtkPc1NvL7hV7KsaPJQ==
+	t=1797655406;
+	b=BLUdNBvjzwpWsFMnK/0gQafawG6Utt44I4QDtTOSHOMEahuz/LxzjdO3cTawJr37WqNd
+	 yxJZxtHI2/a83uvMdn7YbvXJdP7xbGjnGLqo62S3Rew7JssvRrqwiD3QtzxJS5AsIneMG
+	 du9C7xRqKhP+ujFlV6o7y5C7Afk8SHD2MuxmWO2ZtDFPpUEO7uWvcR7UqgNhftvPOR0fS
+	 p0GO1BQ3gC+RbVufIr0D14IIQNgS78lpnYuV75A0wsIhbuA9Rxud7DaY1iiPSIwJNJfZg
+	 WgRL6bFxugDum/U7nIp5jzp4E3YgLqjy9boo8bi3Yt3uQWlzW7CsQ31TReOMLXhsRNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ocI1bxHx8E/rkHLeTQGTVgA2CMET7FYyKCiegE3cSIU=;
-	b=qiNkeikLDOOQDv/n5y2POC08wQeTHuZ3+rwh+egVgbiSYrYlIviBg7KLSOCjXSdAc8c6
-	 iz+Fqt50S/AcsSUZq5TjgHmkbo6/6kELQW6z6BWnP1IGHPS8kBlIuPfoJ8UCP8Iq7RoPF
-	 7iA03l7iEnpXVeLMZweA2Iq+vzIBYEdI6j5JSiCrnaQ4ilcravRnW4Q22CT0hAv3qzaIO
-	 fII8lbPBoG2a8eDyO1P4Pm0XMPkJjIKsNyDihHd/Fv66LcRlvrdxLvx+KJ524X8Gz6OKk
-	 NHwZrQzvUsE1eL0Xhis6doxOv4zU2k/BrwqWRWN21qOMsDPXVNSq5Jx8XxXLPSHTn1w==
+	bh=mTJii3boyaclI0KP2KiGz1V01XBa55r0uQU5gft6fnw=;
+	b=fl5k2j2jrbQ7QkjHUOy9xhV6dftvZtcuB3JsWfitRRN3V/qO+lbSLQT9WyqF0+cvld55
+	 A0fwo8sISFLqLgAfqUU6zoptxYuMPrIsbGtB8/aRVMsjNjoS7l0+Y20spSx922+eXgePP
+	 dkj03/AmXSv4EHUXgojnv+UB4ZkvkLweHG8kRDHIk1yfvVCuXB2mcz7NHetjKgklQwskq
+	 /W8Z8t1c+QY8CLdINuGcbPHsYnOxnjkrL/oBKU7UexFVyCnOaIStybzNHJjTa18UJbe5d
+	 6Ys9Ymdvx2T9Q4bd2eWPPhRaX4mCULTulYrR/MxwLsZXnYp0AiIVWLOM7CBRDwqjHMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gcaRl/00";
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzmY+h1z;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5C7606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5C7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12C1606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12C1606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gcaRl/00
-Received: by mail-pj2-f10.google.com with SMTP id d9443c01a7336-2f542823243so6640715ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:41:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzmY+h1z
+Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3b4be95e0aeso653902a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:43:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797655272; x=1798260072; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797655405; x=1798260205; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ocI1bxHx8E/rkHLeTQGTVgA2CMET7FYyKCiegE3cSIU=;
-        b=gcaRl/00nKTbqPnOxZ0pgqArEMJOJnO5BFIRHqGakmoGsSiRPy6yPDJ8zMTWQFwL+d
-         o42wyKvMq0+jByK6qiTdFn+HoUbjvFh29hfcV0hT/UmasFD7cazw5ImVRDFhYAjtaz2V
-         rKHPJzkE7MUZskg9DEUvacggDUQTGeJ14PRu8YWbjjlGO7AI5lMDGHAd6FiNRjbbZx62
-         nu2Epxddgc9FDjjsNC0GPSO/zHV8bYtXlj+pyMH1WqVvD37PcmqUMedBfAzTuFbC6Y90
-         gFcwVAakveHFK4RPIpxZeyklXNtPIZVKoCkHq6TML+++7fypf88wUhDuEaBXTUeQxIkZ
-         4ifw==
+        bh=mTJii3boyaclI0KP2KiGz1V01XBa55r0uQU5gft6fnw=;
+        b=YzmY+h1zg1r/FODR3dGi/GBmO9FvI++gJqzS5y1VJlCHGJ8K/tPgwZFZH/Lw9LuRhq
+         Z+k+gEkTQGDdLv8OzFeuq3gZiGK6lu0IFRi6uso4kyqcqG8OZ9F0Ly5HfrOZ1ENWungv
+         5Yil1XeZ07+5+UhzT/DBllnEDzWSdKYCi6x+lDywJNb8/pzfzCPX8hXQohWS5dqEsqxj
+         9GG9Ak4oJ6gddinnxv+wl4CEOw1p3MVXpgYbL2YjF6ZUvw0WG/NsgFIISSnkF6iUoXKu
+         JyO6nEsYNAhtCxnuAUCLOI/rM/2JEjFVC18at+KJymhh+ouPLgaV2P9xfMKcdgcxOr0f
+         S0Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655272; x=1798260072;
+        d=1e100.net; s=20260707; t=1797655405; x=1798260205;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ocI1bxHx8E/rkHLeTQGTVgA2CMET7FYyKCiegE3cSIU=;
-        b=z02e/8epUxjXzLNch8bvIH8syqcpbIeYEFtu6nzYe1oSMmRdYV3UCvQsXcankvAUqM
-         OH0/nYdhfROg6fGTZ1LCQ2Eq69YAUi2w499UojzQjMN7bgzJ+uq8eRW5usY6z4n1snms
-         F7SmWJ707arCbNMk7o/5IMyZiV52mCO4xcqXwk3oe2huuTaKjo9a5GpfZCwj2HvUlN4b
-         4BUfCo2mU6///2Bcfey6l+0WAjbFAzMFNcZSYJZvff77ArUI3thLdepGgNwpw3vHw37g
-         +L8ENBsg91vf1DpwKjE4OdrGBdupzgLmLtdokHXua+nEH1TmwgnDDKjfMwjyLXv8dw6D
-         mTJw==
-X-Forwarded-Encrypted: i=1; AL+hErENsWzb19lZv7s7wrGfFlW8TGPfExNezgvVrhLCMeR1xvfvWufgswSvXcGZs8EK67VTbLFYmWBOznjIphs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxhlSGV7YHLI99JKWAfNEn65FPFNac/zNIJSKq1rsBC2WchfRz
-	7aqHSyuYECHZSmMhb9Rv2HqGyo0U+K49TvcnbZ8OBBboGX3hE/4FROI9
-X-Gm-Gg: AZFdTZeXlp2yB3Fmlc+kFcC1peX3/2bH67aMF0uEUhmYswDDjjtHZSiUhZW4loncYVq
-	qD/l6Wm/xTdoUAt8XLmH5w+qOw9W3YQzGifN2DFiAppDSjIZmHiMBUbU8Ipj8WRAHMU58RVdwKu
-	U9BfjIY8aPmSZmFcG3fonG2aFFV3J8WDEq6Vfs1R0gOAWHFdvvgEuqCAy7HihiH5T7qRhNGRF6W
-	uXtE4dr4blMyVJxb6v8SLIZsikWKiCA5XfPKSRf1ZKvdsZMEJ8v52TxwSm2Tq4Vhgc/0TsCjcgo
-	Ge8a/0/viF7WDj3M5rRMnfg1nQRQxbF/8DXgSUZ267tageYD13gAwLEw2teiDff9fTbwq1MVaQ0
-	DPyuzSdOP4DpU26ZVKwHgzB9D41p/Dg64rZiYdLz8U7M5kfzL2u6c13DZUCHv9t5aenm8+JChzj
-	nWL8OP8TaA/BNMqFiZdhKGwUjMpGCE5G4pqsHl/cV3KurmXnP90ONocM79iDOe4YHK5o5cSvOzL
-	xtLthfCny3usm/Z3pAgubSGe+faqKJ023P3pbptNkP8W62XeYWmGNQno4gLFaXuoSwA9tl1XavG
-	i3ElCZDFhCOYuT8jmwmxfl2L7oz11wepN415+MJMZFqYZ2vLMtvF/7rALog=
-X-Received: by 2002:a17:903:3905:b0:2f1:9311:2da6 with SMTP id d9443c01a7336-2f5910594e5mr3618695ad.59.1797655271538;
-        Fri, 18 Dec 2026 20:41:11 -0800 (PST)
+        bh=mTJii3boyaclI0KP2KiGz1V01XBa55r0uQU5gft6fnw=;
+        b=ruHWALGwKbeDFeLHxsQemJm4ADwCDuuNsJ/IK7DwlN2/inxlDfbYHIy47bl60Mz3he
+         150jqcEuWPCNPSindeyfq6xXFrDjdGyym2CliKzR7okDBKTHReeMRwFb9de44E0BbJ4d
+         e95ldVJaTkOYcl6GeSSbeFHg16VA59ZDvtNBwtc2FQrDYfa5iATd8GSO/SVLaLskf2mQ
+         ZwCJJzU7atoxDNxlZOMw5lIvrUR8AcJd9ZofRraRUPtg9fd6/y2Iyd5ADiIbyhQOe8pb
+         5X9uHXq8gP0YafZBaCS2H21L+/zICnuftrRX6yxtRZovKMV8B0oKpwtUs4QOB9yfSAKY
+         oO5A==
+X-Forwarded-Encrypted: i=1; AL+hErGN9NblBoCgs+eAMx++YyGVZJQ8sK46xSCXMeh9QJVS0GhW7hpnfrBrvw5w3xnvNKSLaFfl3OBd2DiiMEk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9VL3piJ/oWIFckusJuTvxERMJq1NUhVD3790ivVi5IcBcpqKy
+	XwF+IxbzVLax3PyzcRt1GF4OV2JWykUagAmPdZLywl+dbY8rMQdkwyOb
+X-Gm-Gg: AZFdTZedfPDFYWJ0rvSpAbwLXPBzQD2fSyUDMLF0+yyupIKSTmorQHjg4l7dljJAEkQ
+	LmILk5HhbVlXXST5UiFUmFcU8QZM81HGEXz8cI6bsoip3e4PwHbHC/F7CSfd8ImvzRf/d5mWhV6
+	2rBcoxlVHfYPqfUlW6oq5zAiCwQ5FSGxRsTmsT0LP4npg99a63hml8VBLrJY0VcYEJ5/ivsLg2s
+	RSkh1EqqO3uxxLC8ikoDpR+lV6TTxDN/zBUqnAgcnKjOIy9dhofRH2fnhBGkUSq0/9VMprjhe3W
+	LfVvOLyk14aukUMNt+1vd2x7LqlUNZMHVJx0FxImOr+vXLJOTKdX1rs0vowQQ489UafXIOqdJAa
+	UpNnjem1SvpHaBfWZ+oMm76mMNeqI0HtctaWDOnxETHQu9krJq4qWxD6aN8PQlkb/lBCX8wrmr6
+	aldBZYYDCv2ZXUEYecYgXCQNSim/A5LZcaBiC/G3iE+YSVPeaZEKnGy1goKCqWd25I6ZQt5LpeP
+	VJa+SK3L9Mhsnvtpucmk1khvXdGvTxnoC5i8fHzl80P8y0tULqRiRMGhUghvWZJI0zqVqtV11xb
+	4zMoMJkBKCbkzhrUx786TDTkdrZqSDQi+/dhekJkoCEfmI4A/c5HUy9JJuk=
+X-Received: by 2002:a17:90b:3b50:b0:3b5:35eb:5e89 with SMTP id 98e67ed59e1d1-3b9b41e0c5emr599054a91.37.1797655405101;
+        Fri, 18 Dec 2026 20:43:25 -0800 (PST)
 Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f456sm3487325ad.49.2026.12.18.20.41.07
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d363218sm482597a12.29.2026.12.18.20.43.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:41:10 -0800 (PST)
+        Fri, 18 Dec 2026 20:43:24 -0800 (PST)
 From: l1za0.sec@gmail.com
-To: akiyano@amazon.com,
-	darinzon@amazon.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: vadim.fedorenko@linux.dev,
-	horms@kernel.org,
-	itzko@amazon.com,
-	netdev@vger.kernel.org,
+To: viro@zeniv.linux.org.uk,
+	brauner@kernel.org
+Cc: jack@suse.cz,
+	rostedt@goodmis.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Haocheng Yu <l1za0.sec@gmail.com>,
 	Yihe Zhang <l1zao@zju.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] net: ena: report a generic reason for unencodable resets
-Date: Sat, 19 Dec 2026 12:40:56 +0800
-Message-Id: <20261219044056.3893997-1-l1za0.sec@gmail.com>
+Subject: [PATCH] fs: defer filesystem inode freeing after initialization failure
+Date: Sat, 19 Dec 2026 12:43:18 +0800
+Message-Id: <20261219044318.3905191-1-l1za0.sec@gmail.com>
 X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -110,37 +104,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Haocheng Yu <l1za0.sec@gmail.com>
 
-The device control register has only four bits for a reset reason, but
-RX_DESCRIPTOR_MALFORMED is 16. Shifting and masking that value reports a
-normal reset to the device instead of an error.
+A filesystem alloc_inode callback can publish its inode on an RCU
+protected list. If inode_init_always() fails, the current error path
+invokes the filesystem free_inode callback immediately after destroy_inode
+unlinks the object. A concurrent RCU reader can still hold the object.
 
-Map reasons that do not fit the device field to the existing generic
-reset reason. This retains a distinct driver-side reason while avoiding
-an incorrect normal reset report, without inventing a device protocol
-value.
+Defer a filesystem-provided free_inode callback through RCU on the
+initialization failure path, as the normal destroy path already does.
+Keep the direct cleanup for generic inodes.
 
 Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: b37b98a3a0c1 ("net: ena: Add validation for completion descriptors consistency")
+Fixes: 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing freeing")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
+ fs/inode.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-index 9b14cddf4432..9f644f29fe66 100644
---- a/drivers/net/ethernet/amazon/ena/ena_com.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-@@ -2381,6 +2381,11 @@
- 		return -EINVAL;
+diff --git a/fs/inode.c b/fs/inode.c
+index de207f2..fff4fca 100644
+--- a/fs/inode.c
++++ b/fs/inode.c
+@@ -349,7 +349,10 @@ struct inode *alloc_inode(struct super_block *sb)
+ 				return NULL;
+ 		}
+ 		inode->free_inode = ops->free_inode;
+-		i_callback(&inode->i_rcu);
++		if (ops->free_inode)
++			call_rcu(&inode->i_rcu, i_callback);
++		else
++			i_callback(&inode->i_rcu);
+ 		return NULL;
  	}
  
-+	/* The device reset reason field is only four bits wide. */
-+	if (reset_reason > (ENA_REGS_DEV_CTL_RESET_REASON_MASK >>
-+			    ENA_REGS_DEV_CTL_RESET_REASON_SHIFT))
-+		reset_reason = ENA_REGS_RESET_GENERIC;
-+
- 	/* start reset */
- 	reset_val = ENA_REGS_DEV_CTL_DEV_RESET_MASK;
- 	reset_val |= (reset_reason << ENA_REGS_DEV_CTL_RESET_REASON_SHIFT) &
+
 base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
 2.43.0
