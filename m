@@ -1,74 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797695622;
-	b=YclG6Ur1Da+3xCS/8zRN3kAVdOfmgTHxQaelADq9nKgLU+AM6eBKo0Ocl3GZGlGnj1gJ
-	 yHoozSg9oFkC3ILZrQkIi7vOx+zqKhXOQYJ7asd8Kgs00lqUsu/X40QsHKqqU+XuMUcpo
-	 8UW4qy5iBwkSknpXFCiV07p5iVHTStabZbgWbmdeeL9XWNFIyLMOkxC/vInqJgHmmU2L4
-	 1DyjgcNFjhpDSqO2y+lErZqyyRZJzxrPwIWak1uAlACfEvy82rVDJO3g6bRBBMPImV73E
-	 KDk4xquXUYgBXLNbiGjB7zgVMMD4nKabqUCMzRDoiToJ6lbOWpvZP0CzmoC9pikc3fQ==
+	b=k3E97EFEilXvd6iIK1g2Y3q/LAp/AwNj905oMuveVKNBL4UTKKrFOFOHmcSrPBDxX4JF
+	 +tN3PvKkpbIUkIhPM+hQ4zVkLUb3BJsL8s1VunnoBQE6LlE6CYP1si2v2UBIXP38lS0iu
+	 A4z43AvO1ZIVTeKe/i1iCyl1lCsD6gFAvZg/hnbnzznAyDVGgC4560lNZt3IN6JH/UrvO
+	 arG5Zbm6BK3QS3soDA3v0PAauEXvHsSREOAQ8HYQ92VfPheibVgJefaJNSTddPFQUrJsc
+	 tMue9V89u8anAtREmmWvxE5JoktiPZcfVljkCV5rQ5l/GrI7LYBZePADta6+TEYX3jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797695622;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
-	b=pkZi9q73MamIYthYGrBcw6Q26luYjEeW7RBkCrELPGLan3/Yj2eRPAH/nPLhoRiFEHb/
-	 3uuDzm2guOfTNXGvvWsu1Dx89s0UyxL5zFQY3tb5Mjo9SXJXH2JQ6AXRG2q1NERHcm5y4
-	 uI7gmnMzpwBDs7ZENnXJAjdbb8G5mVamMrecZvuDnBSu7l3kVz2/3Sg2ZrW8D4SBtSNAN
-	 5ircNtQ9CIrMzwQfGN7iJpZnRMnnfEkJVs1AsvCHQqiujbsHb6+WUn+bJRgeagJLV/mrr
-	 6lHctIh98o9n23TvLqPwC0aeikdFiZo5kkciYhnjNxzJQP+Rlb5Qe3VbLRCDMzgiXqw==
+	bh=2opnhJzBw278prkIaZa/qG7h1Umh782WmhwGHvKL+Yw=;
+	b=4MT0v+Thz8HQgrhwSWYpMPsjN4B3+gZl92n2ofPvI0nSGHytCO6rfoKvo4CQiLCrVPJF
+	 FKCGy3BNZJ8UQ9DeWgmKcDOsYB7e8HW0kBEO+Rio60vs+rP25+gFDbBlcmKa0BXgcnauH
+	 njc/Z7Uc30/3HAeXF5QSWigcZbC4dVAK2lyAo5C6yVTLWYAvhba2aMKFhgaafX8j8WRen
+	 OfmrPpowXI2sO11zN28w8ErBcCS31AbzDXnRROMCm36zhIuxd186mi2s2nbG0iklptP5C
+	 zAKsQ0lNk+NmQj7po/63PAnh+GCpO83D5AcmwswQP6qku6KfrPCmEx7oovO19Nug7ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Al0b2qud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F8B606A332;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62E1606A33B;
 	Sat, 19 Dec 2026 15:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEf3HKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37C31F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Al0b2qud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F5D1F000DB;
 	Sat, 19 Dec 2026 15:53:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797695622;
-	bh=3xOELdiZh+5pFjx6Esrc1gjrdiarqs5gXodCSfJ8L2s=;
+	bh=2opnhJzBw278prkIaZa/qG7h1Umh782WmhwGHvKL+Yw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KaEf3HKGS1cn85LuAE3/7XtCCEIrSkcWJt96Yd66Z1zAsTSdRsg7EB493lGHReKSx
-	 wFqnTsBywV9Fmwu2IyjjuUp7e4HG0OxXp6jTZOPvPP/PNVefnL7qIOY4W91LpVezbG
-	 8q2EsYKRoEC6ExWcuuRGY6FkgJQKBDnTe4jIlLZesD6J2Yjm8n9l3eBuN3oe4RIG5f
-	 o+oIQkdZD+DHTv3vJPpxFo6ws/F8134NPe5NiX4pnBCo/ANNMIS1/p48I6nMeXp8RD
-	 lcJXzdr4Msh2U5gO2+fTEcVXfhBRz8ME3yh87XahUnKoeGdPf/+jKd/T1dLK7mzqwo
-	 6NeHN6b6nueeg==
+	b=Al0b2qudlMf5GwBor6+7XZYB7u8l4iQ83D2BsqKiwiGtw+O/fM9DSFX5VthGTb8/b
+	 pV0w2nVctoSDCd05hamfhWpj7joenYFYjMtytQtlxsqrjg5B6eclfoVDJuDbocJnCT
+	 7v7H4j41Vsix+qZoXJaBo1f1s1WpENL9NwKHyQsggm0VEgK8AaoHQ3qJGM24GzgwiC
+	 8Ju8qF5diQugIqJBs2Uk+G+EwDZ5DYoFefTGoc4PA+zlfZBFekaG87aaYwdCn+7v73
+	 QLAHpsfTccQpWwktuYJ70O1SuAuxtSkLhT3gw7KBB5OYaOXe3y+x9hi49Fkoc+DdhH
+	 jP8LcBoUyReLQ==
 Date: Sat, 19 Dec 2026 16:53:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Rob Herring <robh@kernel.org>, linux-pm@vger.kernel.org, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Lee Jones <lee@kernel.org>, linux-clk@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Harry Austen <hpausten@protonmail.com>, devicetree@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Ulf Hansson <ulfh@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Jon Hunter <jonathanh@nvidia.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Sean Paul <sean@poorly.run>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	linux-arm-msm@vger.kernel.org, Rob Clark <robin.clark@oss.qualcomm.com>, 
-	David Airlie <airlied@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org, 
-	freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, dri-devel@lists.freedesktop.org, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Robert Marko <robimarko@gmail.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, mfd@lists.linux.dev, 
-	Marijn Suijten <marijn.suijten@somainline.org>
-Subject: Re: [PATCH v16 53/70] dt-bindings: arm: qcom: move the OnePlus 3T to
- the MSM8996 Pro list
-Message-ID: <20261219-efficient-ara-of-champagne-8c924f@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, Conor Dooley <conor+dt@kernel.org>, linux-serial@vger.kernel.org, 
+	devicetree@vger.kernel.org, Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, linux-sunxi@lists.linux.dev, 
+	Samuel Holland <samuel@sholland.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v15 10/12] dt-bindings: serial: snps-dw-apb-uart: add
+ Allwinner D1
+Message-ID: <20261219-vivid-evasive-meerkat-f78f7a@quoll>
+References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
+ <20261217-submit-h616-uart-fifo-v1-v15-10-61903c94db4a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,20 +67,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-53-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261217-submit-h616-uart-fifo-v1-v15-10-61903c94db4a@gmail.com>
 
 
-On Sat, 19 Dec 2026 01:12:19 +0200, Dmitry Baryshkov wrote:
-> The OnePlus 3T is built on the Snapdragon 821, which is MSM8996 Pro
-> (MSM8996SG) silicon, but its compatible is listed with the plain
-> MSM8996 boards, so it cannot carry the qcom,msm8996pro fallback.
+On Thu, 17 Dec 2026 11:58:41 -0700, James Hilliard wrote:
+> Allwinner D1 uses the same receive trigger encoding across its six UARTs,
+> but their FIFO capacities differ: UART0 has 64-byte transmit and receive
+> FIFOs, while UART1 through UART5 have 256-byte FIFOs.
 > 
-> List it with the other MSM8996 Pro devices.
+> Each UART reports its FIFO depth in the FIFO Clock Control register,
+> as on A523. The D1 and T113-S3 register maps omit the A523 RS485
+> control and address match registers at 0xc0 and 0xc4, so sharing the
+> FIFO depth field does not imply compatibility with A523.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Add a compatible for the D1 integration, also used by D1s, T113 and
+> R528, with snps,dw-apb-uart as a fallback.
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
