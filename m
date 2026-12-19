@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687614;
-	b=JCnMOHDs41V2ii3HLtU4niDaENWvwX96Mx38H0T5q//q0W1KdctJgyakg/AnAwozalte
-	 VCfGsG4/6bkCzUYmS78HEqc6lMPbXLCVWEurmY1HRgbxWszSJgb/M6RYiNfk/5pj7UJzj
-	 XVRwMZsU/UFPcxK/ImECWEvzoCf2AKXV8vWoIfkwnvxxQWqzHjlhuKP16CSfcFe94fZ44
-	 6I+2FypE16JPmyrjERsMkaCFjah4WXuNNSmIRWlzGT7q3pG8A0KHpLlpMz05wXP4B/0Ow
-	 JBquQNfzuLPz3xK5Uh4RruDKRUhtaODX4+4aCDkhnw1Zz5g+s+aT5PE0/P71anPXeOQ==
+	t=1797687784;
+	b=YiZQ6a4oxwCCT1TbtR94wSDLF8Cv0+vzrPhy6Vxxopjw2YrPcKcnkHkDmL2lmGgrIXss
+	 3PgWiOwpN+twQE1BvLXEYObDILL0xRmWWf0ZpMDcYQratW13fw+2QKH1hBeu8pmwL2G9A
+	 2WBUbc/gjYlLkeYQ08TeWg2twQVAJx5N4MbY0Yy2UQxH5HgtCA/a5+BCa2pLHZkVX27Ek
+	 JSiaijrtVB7RnNrejWa5cs6fi7puDTAJRp/diMa0x+2RyNQff1S2u/PloE8ZieA1d1/XX
+	 hplrhO+ZYydfMbVBDjAf+p1QNWO3ZErkfYdOMJzuh4IJu4S8a9LI5SiXXu7Xo9zSZTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687614;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
-	b=PIEpjBMhn+vACkIlWGQ1EptRN55yUm/vuUCevGg04Fins9GNx8lkou7tCsD+BPsY7pbO
-	 FoktTisoBWzsiolh7mQrK4jRzjav36JpebZUr5+2cx+3kEtk0DZ0MJZWHdY8g/FK8G/Pl
-	 Bq+9PU6shUN7Uk3t5vAn74m/GaPxFLP42Ks9hwoB2T96hnjK/FggwO6az8q6KzQBxWWKM
-	 LXSkCv/J9fqE7WUgHgnmPAGG9qmJYgeAMk729JEN/ISuc8wQJLlY71O3WoQgMkhAk+uXO
-	 LSaO2N8LiptfQx4YpEig8SE+lzdqWoVY7cwcLUjqxKSeXevgoAIT3503H+p0RnaoepA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687784;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
+	b=K3kRM/g96T8hGRQ3+lirpxfIdnYo8UTfMmBdyUhmaAuUuMbc9RXyG4RMLVx2dkoDfEf8
+	 O2Xs4n6Aq7x2MMzdw7qhxW+brrOFdiOotVaR+mgMIxk6Q4oNq8j27WTKps2Pz2n0y9rqr
+	 JnHyH+gjmIRGDBYFDnkZBmkze90nxUHL0FZotjaGSkW6ldk1SmhWY8p9ENpzAkoXGCdxM
+	 PhSxXhm3SPV1K7k/P1CkZS3eYn3jdcfL9o56L1CqKmvJi7gQMJbezS4BJEYbzoetmYRFg
+	 CuSTUpGJySh6ta/52C/gzuGSalORIVvpmz07yDHHT2YARH8Kc5MNftJ8KKURabUcTtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dmarc=pass header.from=vgpu.io;
+	spf=pass smtp.mailfrom=vgpu.io;
+	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV;
+	arc=none smtp.remote-ip=185.70.43.97
+Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57105606A32F;
-	Sat, 19 Dec 2026 13:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57105606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7346E606A32F;
+	Sat, 19 Dec 2026 13:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7346E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797687603; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
-	b=MHGBKPusWNCTSh5swaZNDMeIeMQfLbcKRVuv3BPGVC5YlpjWit+ZcuAi/7WEQh+XJCm68zXeTzq0gjlE+EsbdC7WfBQ8EeliUtVYHJgTSFagxAAajTalvYMATSoalltHquGcaST6HeB/zTao6jX0Aiogx+K6GyFJyl2/OpR1pbs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHgrFvR_1797687602;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgrFvR_1797687602 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 21:40:03 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Yifan Deng <cucdylandeng@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: reserve extend credits in ocfs2_add_refcount_flag()
-Date: Sat, 19 Dec 2026 21:39:50 +0800
-Message-Id: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+	s=protonmail2; t=1797687780; x=1797946980;
+	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=CrGsgZwVE+M85pFL0XBrnTr40e53DyedGvExg6Ukqw4fCFaWrwF+Y2IQYSMDKxraw
+	 U2Lp6oEmByGi+MdrOlTLGFdK4QX0Xz88w86FPbGyEMGF8TSMh25D2jCvDLsJH7lR01
+	 G9lo5xG+bQkKQxYpFIeBfHoJAkn0HLxoI+akCqqLQNQGdTdI+0OPkKt0oL+y0h4j/L
+	 mA9PGQJOcrmHZPKnzGn/yn5mVraEJlcrOTDXct7MvzC3i6bP/tYupGWWhngvhAO4po
+	 yrBKNOu3RF1+V8mx8BUrOljwJ2hemrFSAaAD+uSIc753h5BWJ0vqvHUtmkgn8SXlzi
+	 kMFnpTFpxlOAg==
+Date: Sat, 19 Dec 2026 13:42:57 +0000
+To: Danilo Krummrich <dakr@kernel.org>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
+In-Reply-To: <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 9a794764b020868426fa3957e33c8cc87922df13
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,70 +64,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4"; charset=utf-8
 
-ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
-split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
-transaction with only credits = 1 plus the refcount-tree credits from
-ocfs2_calc_refcount_meta_credits().  It never adds
-ocfs2_calc_extend_credits() for data_et itself.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
+Content-Type: multipart/mixed;boundary=---------------------3944c88e6c464ec4596995f42be0cdae
 
-ocfs2_mark_extent_refcounted() can split data_et and grow the tree
-(ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
-When the extent list is full, dirtying the root, the edge blocks, the new
-extent block and the suballocator bitmap consumes more credits than were
-reserved, so jbd2_journal_dirty_metadata() hits
-WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
-aborts the journal, forcing the filesystem read-only:
+-----------------------3944c88e6c464ec4596995f42be0cdae
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-  WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
-  ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
-  ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
-  ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
-  ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
-  ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
-  ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
-  ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
-  ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
-  vfs_copy_file_range (fs/read_write.c:1581)
+On Sat Dec 19, 2026 at 1:26 PM CET, Danilo Krummrich wrote:
+> The Nova driver project provides the designated upstream solution for
+> the hardware and features described above.
 
-This is reachable on a clean refcount-enabled volume with no fault
-injection: a file whose inode extent list is full, reflinked in a way
-that splits an extent.
+Hi Danilo,
 
-Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
-instead of 1.  That already accounts for the root_el / dinode update plus
-the suballocator and extent-block updates, matching what
-ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
+Nova's vGPU path (Zhi's vGPU manager and VFIO variant driver on
+nova-core) is SR-IOV based, so it only covers NVIDIA's vGPU-capable
+parts. vgsp targets the GPUs it does not: GeForce and other non-SR-IOV
+parts, running unmodified stock guest drivers.
 
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
-Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
----
- fs/ocfs2/refcounttree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Is mediated sharing of non-SR-IOV GPUs planned for Nova? If so, please
+point me to it and I'll align with it rather than duplicate it.
 
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 44a191f7e352..9aab4de178b3 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
- {
- 	int ret;
- 	handle_t *handle;
--	int credits = 1, ref_blocks = 0;
-+	int credits = 0, ref_blocks = 0;
- 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	struct ocfs2_alloc_context *meta_ac = NULL;
- 
- 	/* We need to be able to handle at least an extent tree split. */
- 	ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
-+	credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
- 
- 	ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
- 					       ref_ci, ref_root_bh,
--- 
-2.39.3
+If the answer is that this should be built on nova-core, I'm open to
+discussing what that would take.
+
+Thanks,
+Arthur
+-----------------------3944c88e6c464ec4596995f42be0cdae--
+
+--------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmsmidMJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmdBwQ6H2CXb8pxvEwt2bodzbi1H2O0K2nuwkdH3
+r9Jk9xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAAefAD/eFwNg7GVaFrC6eWq
+mtINTaSdRQHj0ueKNIEYghVrZ54A/1Q6LueRa2PiS+z+46036bNUWxIAQwN8
+XqgAM6d5B0kD
+=rrMw
+-----END PGP SIGNATURE-----
+
+
+--------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4--
 
