@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653866;
-	b=UqthgfTOAfwITWvLDbHFJ7eoW43R8J9zkch5A54i43a9C264JgnL/3f3/05foL5WRPrd
-	 YCt3z8UAXkTTtwBqz/c1Qs9LAN07PlEHMlq+09H7NjWMLc1MR9rIymVO7MaQdOqFJYxeA
-	 gvNUr8jm0SiebjC3mlO4GALHo9NfFPGGSWPyCKc82mAzFsWPYorUbOJNfwN3OILdmDXFl
-	 ZY8XJ6qISYfL2QNf9caILwO+Tg2CT04N8Uh83dLjJBlrqClgb2mfmGATNasYeTnEWt9gD
-	 Hf3Z6s++c1shXCVhZ0luVpoAcP3aUNG8iGOpKfVqerwJ2YctMzs6qweQZMAfz0Ya8oA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653866;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=CjANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=;
-	b=UUpYuAP8YaV/lG0/QupwpYsGXpUmze/I22lb09m4Pqooc2n5Gg+05o3KVYI1WopTidCw
-	 pyV4MevzvdLc/bzQLjUlz+oG+yHSoi9uGD7KbKYmByE1FI/sE9LaEkxqOHsVDUwpv9VQE
-	 4dyfYAHAC6ok/nVKxCz3cNx1lcIBgCVipdBrfj/hG+5NoGZAjPw0onfOnvajFnOM5Z+M0
-	 qcago5UMKdjLhW1jo4VVHg9Lib7KaHyMW4rJJlio3bcQQRyHLyR2Tzrh149CRmul+w12O
-	 6FNOV48BYHv73wmI5nk024bsGKU+MGPd9Jv9O0eHB82z/IL6i6hmWohjiQAexOT95gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797654112;
+	b=EZaXjYdEceCBofGfFWwSmTopKhm2tReucsUt8sQ/0U/oD0NCR+ZGP83wGxDJDzaBZbYw
+	 NBk67U/ptHoP4zCaUsH9PRnKLYp1psO65aj9YJwcCG7XtxpIWxAKS6D6Wpd7oUaAILHjh
+	 T5mxefzz4PtzbX8CiFyK0XUjo5GCTohHtlspZ4gampYI7tYQht5TvNvYyLSuQzNMhR+HU
+	 jez5DJxgbwleLEIwzgAYWVg0C6A9IYxwy0W9Mnr+RH5+Gdo7sL/3dnh2ZIlBOBWXgtyO8
+	 K/Kybn2Uqhim9rArdTHgERwn7Ka0F3AL38X/E+0MQmGInf4CuFDKTbcjSvsQUVKEsNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654112;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=yPltG+ckNB35HHobCRQDuLhDBWPWMldPTTHCh6T+D7OmHPHKtrKNv8NIDcYWtXw/BHMp
+	 ul+U3fRp64Q6sUpu6kGlBH9ZjcdEX8F8aFI0lTZVl53oRCmyr2GcPZMpCfis95jFE0SlS
+	 s2g0Q+e9exs9r8akkp49EHDmK0p/usTnu2g9/R7GDXjK4SYfwj3WjjfNRFUsAh6uF3CZv
+	 WnMXDXTir2bX1DKjBRiVLGLeItSYPhcBWiDk0WBjH8Cb2vL17ThTu94Mw5K8vaHrK8d58
+	 947yvTOkwyIlAkejhGGakaanLuKwXUPpnCt8pxgk14HRw96UNkSD0Ab4N6PI8UjpXSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDRjukML;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA29606A32D;
+	Sat, 19 Dec 2026 04:21:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDRjukML
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797654112;
+	b=yorZjaqpRQ8fU0wvBi/kh/qjLzk1G7Y0ixIcNCFkiK2P2tqm/ZN7nM26EKs7xRMHEox4
+	 AqZvVSLnUg8gSgJEFb/Ab0nR7OSPDCTnILjKBk702skP2noN9zf6XM4Kc1hUbMusl6O0i
+	 Vo+RwS3cPrqWo/6MIS87bm/TqglD/viUZQ+nZBlL61y+UWCg/M8YSfN5mMoOnYL/xYyNR
+	 SzrRcQiaIvRZREey67jclrvEDE46p2flTcxtOUherteb6iMyRxXiIV8LsmU74PJTNuTO/
+	 qknAJrS/zHPPp5FJ37Hx/PXauMcaIwB8ssWyaKcwmW/3QbcD+0YydiCCesN1jFoFChQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797654112;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=DGgJzBEFa8SFFGDpb7eEGdr0dXg3BQgj5jAHCtN2mFhdchiVOggjD16BKDS93OCQm3yo
+	 1dRVBjk/dhDLSBD4RbwpCbgT9yTfwAyj2/MsL2g5vAGGI0TGwdBU1zGr7Xsy3D9BWJPSk
+	 jCsxi/MwCU1wU0umTeQmfZpeDTQmlrMWTdjZryp/L3gO0WT2cpC9mlGq7Z6eHYCWr7LZP
+	 orOMI5dGMy3ZVXeyz/Q+88Qb1YolH08q6g33ZvvYr/RMPcIvzx0J+Lm6mxG68okbN7jTQ
+	 0Wqo8hoBCk407IgljgoOKOefQbz9RPbO42NM9UgzIsRPxoHPemhYvC5DP9ttUbOCsdw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61443606A32D;
-	Sat, 19 Dec 2026 04:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61443606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Cj
-	ANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=; b=Rmlet1sYIhAlz1isZy
-	1RAl/Y1q46HMQUXkT5rXblBERgvDb9xndyw0UaW8Bza1MAtzFjzb/YU6rTd8FAcl
-	y0Bpp3o8B3HR0sX7+tZ0+WFRb96UrZyNNqPWeVL98MCKGq9ZoSSsycmhdGYLDyQr
-	h362xb0jVpc6GN2oJm3STEERs=
-Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD33wRMBSZrQqw0Qw--.21548S2;
-	Sat, 19 Dec 2026 12:17:19 +0800 (CST)
-From: Ziyue Luo <yyymoon3@163.com>
-To: mamin506@gmail.com,
-	lizhi.hou@amd.com,
-	ogabbay@kernel.org,
-	kees@kernel.org
-Cc: gustavoars@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Ziyue Luo <yyymoon3@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
-Date: Sat, 19 Dec 2026 12:16:44 +0800
-Message-ID: <20261219041644.2148-1-yyymoon3@163.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 593BC1F000D9;
+	Sat, 19 Dec 2026 04:21:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797654111;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kDRjukMLMVL8Hv8xSLTFqikBkM8ISNj//RxdPxb3Sx6YA6t9bggOpkaZy68bIqwkY
+	 oN3gCIkl7+JNbbvWJJKm1vVu0PJHqzdLChl05y/m4syC/LJkUAR8FARJ/O8maWS6tU
+	 1LoTBcs5gee4rNlRg6z6TpGsvhFpH/PaS44/Q8oOu0e7hbfK1lMQQ5tBYQIDnI3lEE
+	 jplkpc7LsTvAfN3w5PEQiJ+NEFTKMPdLI6tOgy51dkzCm6wppgM46AJCRFj6Po/G/R
+	 o7s9wxkcnQvsETzO1cjlFdGwT8+r3yCQjjJv/b8pslDX5IEG/wXegr+WvBonXqepQx
+	 Ecdwpp47skWmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 81F16556B7;
+	Sat, 19 Dec 2026 04:21:50 +0000 (UTC)
+From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
+Subject: [PATCH RFC 0/2] mm: count repeated pageout swap-ins in memory PSI
+ under MGLRU
+Date: Sat, 19 Dec 2026 04:21:39 +0000
+Message-Id: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,229 +84,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33wRMBSZrQqw0Qw--.21548S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW7Jryrtw4UJrW5urWfXwb_yoW3XrWrpF
-	srAry3GrZ8Xa47WF4jqw1kuF4ayFyfK345WwnxXw4a9FyUuFyUury5JryfJFWUKas7ArnF
-	yrZ5KFy5WFyqyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRijjhUUUUU=
-X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9Q+42msmBU+EWgAA3B
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFMGJmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3YLiTDNdowJd02TLVBODRLOklFRDJaDqgqLUtMwKsEnRSkFuzkq
+ xEMHi0qSs1OQSkBlKtbUADAaFC3AAAAA=
+X-Change-ID: 20261219-psi6-2p-5c9e40a6bde1
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>
+Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Yu Zhao <yuzhao@google.com>, 
+ SeongJae Park <sj@kernel.org>, Yuanchu Xie <yuanchu@google.com>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Arijit Desai <arijit.desai@crusoe.ai>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654110; l=3494;
+ i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
+ bh=ZSOysMvL9rfG6L3nRco2RkAufkdBO7ue+irWXc0HAi0=;
+ b=uf56R6Wwqul/qTOMdb4BTpJgaY6YBD7yTICnevJ33StaZZnt953iJFBIkyhDzCoN1JKFV1jQZ
+ IEa+XCqB4O7D2JlqbA8VIROb3cpxfJKsvagoRpQa94gzunKsGrThJ8U
+X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
+ pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
+X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
+ auth_id=1704
+X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
+Reply-To: arijit.desai@crusoe.ai
 
-aie2_hwctx_cu_config() saves the raw userspace CU configuration
-(containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
-resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
-cu->cu_bo).
+When a page is paged out again and again by MADV_PAGEOUT or DAMOS
+pageout, the classic LRU counts its second and later swap-ins in
+memory PSI.  MGLRU counts none of them.  So a DAMOS quota goal on
+some_mem_psi_us never fires under MGLRU, and PSI-based controllers
+do not see the pressure.
 
-While the initial call from aie2_hwctx_cu_config() runs synchronously
-inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
-asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
-worker (aie2_sched_job_timedout()) and from device resume
-(aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
-xdna->dev_lock.
+This series makes MGLRU behave like the classic LRU here: the first
+swap-in is not counted, later ones are.  It is based on mm-unstable
+with MGLRU-FG v9.
 
-When userspace closes the DRM file concurrently, drm_file_free() calls
-drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
-drm_gem_release() walks file->object_idr, drops GEM references, and
-calls idr_destroy(&file->object_idr) without holding file->table_lock,
-and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
-result, aie2_config_cu() can call drm_gem_object_lookup() on a
-client->filp whose object_idr is concurrently being destroyed or has
-already been destroyed, causing a use-after-free.
+  1. mm/damon/paddr: keep the workingset classification on pageout.
+     A fixup for FG v9: DAMOS paddr pageout cleared the workingset
+     bit that MADV_PAGEOUT keeps.  Both now share one helper.
 
-Validate the CU configuration and resolve each CU BO's device address
-synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
-store only the resolved device addresses and CU functions in an internal
-struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
-without accessing client->filp.
+  2. mm/mglru: count repeated pageout swap-ins in memory PSI.
+     A recently refaulted anon folio with no refs gets one ref, much
+     as the classic LRU activates recent refaults; this swap-in is
+     not counted.  At the next pageout, that ref keeps the workingset
+     classification, so the next swap-in is counted.
 
-Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+Results (16-vCPU VMs, 62 GiB RAM, 16 GiB swap file, zswap off)
+
+wsprobe: page out a 256 MiB slice of a 4 GiB working set, touch it
+again, 3 rounds.  PSI coverage = PSI time / swap-in wait time
+(~0.45 means fully counted):
+
+      path            MGLRU base   MGLRU + series   classic
+      madvise         0/0/0        0/.46/.47        0/.47/.49
+      madvise (read)  -            0/.49/.48        -
+      DAMOS vaddr     0/0/0        0/.47/.49        0/.48/.44
+      DAMOS paddr     0/0/0        .48/.48/.49      .48/.44/.41
+      DAMON_RECLAIM   0/0/0        .16/.34/.48      .37/.43/.46
+
+DAMOS paddr counts round 1 on both LRUs because it keeps paging out
+the slice while the workload uses it.
+
+Redis (10 GiB data set, memtier at ~64k ops/s, DAMOS vaddr with a
+quota goal on some_mem_psi_us):
+
+                      MGLRU base   MGLRU + series (2 runs)
+      PSI             0 ms         1.1-1.3 s
+      swap-ins        542k         23k-76k
+      paged out       104 GiB      1.4-3.1 GiB
+      worst p99       0.86 ms      0.47-0.59 ms
+
+Normal reclaim without DAMON (anon sweep in an 8 GiB cgroup, 9 runs
+per kernel): no difference.  Both kernels are bimodal (~1,000 s or
+~1,850 s per run).  A file-backed sweep is unchanged.
+
+Rejected alternatives:
+  - Counting the refaulting swap-in itself: counts the first swap-in.
+  - Keeping workingset only for young folios: a read-only refault
+    lands in the oldest generation, so Redis stayed at PSI ~0.
+  - Crediting only faults that read the page: swap readahead serves
+    about 7 of 8 swap-ins, so almost nothing is counted.
+
+Open questions:
+  - Patch 2 also gives a ref to readahead neighbours the task may
+    never touch.  The classic LRU goes further and activates them.
+    Is one ref acceptable?
+  - If the LRU ages between pageout and refault, neither LRU counts
+    the swap-in.  That is the shared recency rule, not this series.
+
 ---
-v2:
-- Move the MAX_NUM_CUS check before struct_size() in aie2_hwctx_cu_config()
-  and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
-  (Lizhi Hou)
+Arijit Desai (2):
+      mm/damon/paddr: keep the workingset classification on pageout
+      mm/mglru: count repeated pageout swap-ins in memory PSI
 
-Note: This issue was identified during an AI-assisted static code audit.
-The full call chains and preconditions (including drm_file_free() calling
-drm_gem_release() without file->table_lock before postclose,
-amdxdna_drm_close() blocking on xdna->dev_lock held by
-aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
-backing heaps remaining held by client->dev_heap_xa until after
-amdxdna_hwctx_remove_all()) were manually traced and verified against
-drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
-checked with Sparse (C=2); no hardware runtime testing was performed.
+ include/linux/mm_inline.h | 29 +++++++++++++++++++++++++++++
+ mm/damon/paddr.c          | 11 +++++++++--
+ mm/madvise.c              | 18 ++----------------
+ mm/workingset.c           |  7 +++++++
+ 4 files changed, 47 insertions(+), 18 deletions(-)
+---
+base-commit: 0e0e2f5d12322892964a2717c1b63ab239d6ec71
+change-id: 20261219-psi6-2p-5c9e40a6bde1
 
- drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
- drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
- drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
- 3 files changed, 52 insertions(+), 36 deletions(-)
+Best regards,
+--  
+Arijit Desai <arijit.desai@crusoe.ai>
 
-diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
-index 9c6b7353c..84bf9bff9 100644
---- a/drivers/accel/amdxdna/aie2_ctx.c
-+++ b/drivers/accel/amdxdna/aie2_ctx.c
-@@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- {
- 	struct amdxdna_hwctx_param_config_cu *config = buf;
- 	struct amdxdna_dev *xdna = hwctx->client->xdna;
--	u32 total_size;
-+	struct amdxdna_hwctx_cus *cus;
-+	u32 total_size, i;
- 	int ret;
- 
- 	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
-@@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- 		return -EINVAL;
- 	}
- 
-+	if (config->num_cus > MAX_NUM_CUS) {
-+		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
-+		return -EINVAL;
-+	}
-+
- 	total_size = struct_size(config, cu_configs, config->num_cus);
- 	if (total_size > size) {
- 		XDNA_ERR(xdna, "CU config larger than size");
- 		return -EINVAL;
- 	}
- 
--	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
--	if (!hwctx->cus)
-+	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
-+	if (!cus)
- 		return -ENOMEM;
- 
-+	cus->num_cus = config->num_cus;
-+	for (i = 0; i < config->num_cus; i++) {
-+		struct amdxdna_cu_config *cu = &config->cu_configs[i];
-+		struct amdxdna_gem_obj *abo;
-+
-+		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
-+			ret = -EINVAL;
-+			goto free_cus;
-+		}
-+
-+		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
-+		if (!abo) {
-+			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
-+			ret = -EINVAL;
-+			goto free_cus;
-+		}
-+
-+		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
-+		cus->cfgs[i].func = cu->cu_func;
-+		amdxdna_gem_put_obj(abo);
-+	}
-+
-+	hwctx->cus = cus;
- 	ret = amdxdna_pm_resume_get(xdna);
- 	if (ret)
--		goto free_cus;
-+		goto clear_cus;
- 
- 	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
- 	if (ret) {
-@@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- 
- pm_suspend_put:
- 	amdxdna_pm_suspend_put(xdna);
--free_cus:
--	kfree(hwctx->cus);
-+clear_cus:
- 	hwctx->cus = NULL;
-+free_cus:
-+	kfree(cus);
- 	return ret;
- }
- 
-diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
-index 56b919b35..5dc2140d6 100644
---- a/drivers/accel/amdxdna/aie2_message.c
-+++ b/drivers/accel/amdxdna/aie2_message.c
-@@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
- 	u32 shift = xdna->dev_info->dev_mem_buf_shift;
- 	struct config_cu_req req = { 0 };
- 	struct xdna_mailbox_msg msg;
--	struct drm_gem_object *gobj;
--	struct amdxdna_gem_obj *abo;
--	int i;
-+	u32 i;
- 
- 	if (!chann)
- 		return -ENODEV;
-@@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
- 	if (!hwctx->cus)
- 		return 0;
- 
--	if (hwctx->cus->num_cus > MAX_NUM_CUS) {
--		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
--		return -EINVAL;
--	}
--
- 	for (i = 0; i < hwctx->cus->num_cus; i++) {
--		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
--
--		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
--			return -EINVAL;
--
--		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
--		if (!gobj) {
--			XDNA_ERR(xdna, "Lookup GEM object failed");
--			return -EINVAL;
--		}
--		abo = to_xdna_obj(gobj);
--
--		if (abo->type != AMDXDNA_BO_DEV) {
--			drm_gem_object_put(gobj);
--			XDNA_ERR(xdna, "Invalid BO type");
--			return -EINVAL;
--		}
-+		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
- 
- 		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
--					 amdxdna_gem_dev_addr(abo) >> shift);
--		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
-+					 cu->dev_addr >> shift);
-+		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
- 		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
--			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
--		drm_gem_object_put(gobj);
-+			 cu->dev_addr, req.cfgs[i]);
- 	}
- 	req.num_cus = hwctx->cus->num_cus;
- 
-diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
-index 6e78bab8a..0ae1d9693 100644
---- a/drivers/accel/amdxdna/amdxdna_ctx.h
-+++ b/drivers/accel/amdxdna/amdxdna_ctx.h
-@@ -92,6 +92,16 @@ struct amdxdna_cmd {
- 
- #define INVALID_CU_IDX		(~0U)
- 
-+struct amdxdna_cu_cfg {
-+	u64				dev_addr;
-+	u8				func;
-+};
-+
-+struct amdxdna_hwctx_cus {
-+	u32				num_cus;
-+	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
-+};
-+
- struct amdxdna_hwctx {
- 	struct amdxdna_client		*client;
- 	struct amdxdna_hwctx_priv	*priv;
-@@ -112,7 +122,7 @@ struct amdxdna_hwctx {
- 	u32				last_attached_heap;
- 
- 	struct amdxdna_qos_info		     qos;
--	struct amdxdna_hwctx_param_config_cu *cus;
-+	struct amdxdna_hwctx_cus	*cus;
- 	u32				syncobj_hdl;
- 
- 	atomic64_t			job_submit_cnt;
--- 
-2.53.0
 
