@@ -1,62 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797717752;
-	b=bDAYrtDQa6gXX/so4i3w36myIFKALD4BNWficqa7TyViGb3mtEM3Ce+8L/8xL70P/EM1
-	 AkcTlz78hgALxUpEpdAsjidky4dfaJwZ3uRL0Z44qIeeiIUEMwuYmTo4loIJoRLIWWPdm
-	 eMv2DHV84CR0WdhrjFBgYLBaijcDD1GIpYpQs/1EcYWeuSDoLkmbQ+lUxF92OO3PrLuhj
-	 NNvg1eCDHpPFBSF0KknH4lFdhwao5X01jCaG/N35MBCUuq+Fqie9H9s6zal9QwM/NHlfM
-	 lma7CR7eepP8916HnXVejM5L3aT6xvZ8IHpb/LelrgwRJFkUPeGDbwItDP669aoEKUg==
+	t=1797718436;
+	b=P3uIqP/BLYMGmibNSsD5YSHxQXvT2Ubngj53L1RS4ys1NR1nTEo854Vg53IhXE6VSMtj
+	 YAr5OoUlK10rmmh3q5xvA8VbucCljJKpd+pqjZGQELhto3m/T2cgeCSBhmAptHPGbD27P
+	 yetTH3Fo6njS+0AVMWsCSep7XRhwORmX6785DAEXBvEzR2nTgyFOrH+QNIqy7XuEhdK+B
+	 YgYmCQ3XziNC9kHU5TTwi1qUBxU/QWz5rThLgd9qLmp1E5fsz3EnrGTf/0F8Ksuqwtmda
+	 CXybUxmEGFo7VDqqFMW0piMYUAAcNw0beUrVIcSZcs9hYtsHj0Bld73DOc0GnFag5fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797717752;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=xaMljypdht1XmDvL7ryyBIIisWp2XsziHfT93T6iFJ4=;
-	b=zNJC6XgOmypxe+iykDjzrgBLFfgxvyl75+SZHbusiLaXqdlxupMS9EJrhCMlIpHOhp/e
-	 XzyUDmwSIiw275cDmnCbNM7CIOcafekoT2I3RS7BJpoud7IFrQ0eHehL4W+smWb8hA1gB
-	 me4cbxaChvJuyD/Ovhm9mr/7uxySlzpZr6sUcr34Yx5PkliXLPYGrkbqbKP6rqrcZzMrP
-	 BcYIbNFobH1NuVewgSr/BAG4Lcq3RxUW/YQgVjcGxeHhH4owmxXGVEVa6jKX8gWHSogQO
-	 vzKwOanAhjrOB/ihH7I4L945ifQna287SCzYOxW2mLaYsuEixl51Tlhyz2wPNqGkpsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718436;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
+	b=jnewyNtqRsnI7AjJo/ZHwgH49Z6hEzwwwypB/Ki94e483UeT0WImIOiwKDUnhL3+ggKL
+	 OCuRtJbPu075SYVZYHqY0BCrNxfi9uoNbJM0l9VUWWnO0PG6cu0IX2oRCAQ2VVSYchIIw
+	 zuniU2O/9+oTv+VYnczW1rIN5IML3WYlHUhkCjdpygeePlVHPTw8wMlrUHugNFAGmreWr
+	 Fmjn+vTy0Y76vrt0ClbRrwzv6z79I6qHCJRuHFlF7+X4thPXRa5kGIoSjp5eRMqO/v1+Z
+	 xdeHqbQ+vUXGFL8hFHZNSHnG/I6Qj/imOpFrF3GWoeikqibiFKLGUaJQ69YJKwOaq5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jrA0mnVh;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09B1606A32F;
-	Sat, 19 Dec 2026 22:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C09B1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2170606A333
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2170606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jrA0mnVh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=xaMljypdht1XmDvL7ryyBIIisWp2XsziHfT93T6iFJ4=;
-	b=jrA0mnVh9kPWz4aovqT1Fb70U+9h21f5jaoQeJCLZDC26fofThRWpJjGedffrf
-	FNAal35SR1RnAMP47jh7Nz/H/2aKex2SpUKNUQ3KiD5+6e8yJzEre7DCZkv8pDen
-	LXMZBtVBC3VYWREj60pzrKwodqOTBUUs5nMQvGKEvDi9s=
-Received: from Zhou (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgD3sDSy_iZr3ZjWMw--.1030S2;
-	Sun, 20 Dec 2026 06:01:32 +0800 (CST)
-From: Jingyi Zhou <19557001756@163.com>
-To: tglx@kernel.org,
-	mingo@redhat.com,
-	shuah@kernel.org
-Cc: peterz@infradead.org,
-	dvhart@infradead.org,
-	dave@stgolabs.net,
-	andrealmeid@igalia.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CzwzBbaz
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso658685eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:13:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797718435; x=1798323235; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
+        b=CzwzBbazzuShacuLmc4IWCDsW7BKfal/pdIqrEOqmkvRHMwRgKYFCaCYWUC1OEHsb7
+         OMDnSF7P/gzilfAiIoK018UTmQ1LK0FIbObCQiE95wNKIV1oP+5JQGnS+NiD/qC4rk1I
+         Az1+IEpNoc0V4P/KsUhuEfm5TUAFxucavcKnAd1BcZK+uzNwp6/zEwCMbVfSpGMI76Pr
+         z7BnKEGFDYQ14nnBsee+KJKjXWg2ur5AYT+Tt5rIvnVuFbsWEiKTfUqq1shkM47fkguW
+         DLzh6SnOm1iZi3xq+WtaG7P7rIBXRfjSi0t3aM51QB2dgIuOkCU4qhpc3BU/fxVOkZDn
+         US4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797718435; x=1798323235;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sbMt071qnEX9408X0shV1ZtsjPfx6eU2RTDdS6fQbJI=;
+        b=aadzNawodjd3ydPTQ9OUpq9I9npI08ZYEV8mpTwEkveKiT0nFPG7Wmqqw8LBcakSZO
+         NbUlfgaAwGmWqNdgDUyU6gSNp5D01JPBErty1gI1rNRWx0s262cTyA7hMNVTIe9WtmsJ
+         1LccPxpPX6QuGGbK83eqYHTu7CyQ13xw1V9lKwfd6bG6v7MQXDDp1jYeDyXDJ0CIdZ6i
+         SVBSAK07HNXSyQcF1oeL8qd9nIvnaxv65g/IGcH2VmTxrLr+IWsf5TInZEiaIeCsUF8F
+         JBIClyvWSA8hDacA+5mXP3ad/3v6oT1xXkIPewf1NmWZBU/achigC9bckNPOkDdDr+l1
+         Pf4w==
+X-Forwarded-Encrypted: i=1; AL+hErGHcviJKv2m/nL1MVcaaoKBsljZbt4iS4CpLPpGvyw7MPCX3e6vW0sRmH0Hsdm2VACLjFQ6u/6xauEuCbE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvJwmoIqrnCy/OHOceL6gzZs0oEhjXN4n/n3f69LyMYtnyyKHH
+	qUUTBPl+Fyn73oRcreK4qdBfJlG9fBTxMDi5aAyPyo8G5UPgRfzdDNI6
+X-Gm-Gg: AZFdTZdaiOGgEcgxrbBferziI0QqZ4lUH5zuVujdVOOBgmGySiVrRe1mFY2bov/3qpo
+	l4jSvJ3KlAPY13lx7mIj0b+QX+wHNhLfG1tosasDSgYGdQD6IDTosBGwZx2C8QWACJRjevRPybD
+	ndt9JcIQ/8Vkkq+4TjexyjGZjjNPKD3DCiicXB4InqeTiyPGlZSK3Ryar9ifMFR3l/OrJ4UZ4zF
+	gGR7zpaHmPNf0JF9sXfNXI5Pc0dwPm4WoirfHymvSKTE5zbEURThq8hniNBOiQA7l/+VvN5qvIk
+	cRwGDyhmpgt7rdhND/P/nqCVbdrkg+Xf6RJLH0uTKJQJyOE8ZfzF3U0dqi1+LSnhlbTPQ8KTn37
+	rJf0djR6xd2cvIFFG/Vbi+zp54Hb/c558Nsi6Li/k6Mm9eVwBGC9vscPc07iW2U4xYdqW4XPuRw
+	5RwBXQsSRZAy25nN/jynhbP5g3RR/gzin058R8WmLkoKSvse05GvyWXPcWq1ce4urjTqx48qhiM
+	TXoq7m/aXub2BeZ1qTqO0BPYCec9PYdOhrL/Ng5aZX8YeBlLhNSKDktcQHpPMZKTOd1vaUHb+WU
+	tu/piqW/VrgB+9XDt6tbI4Kag5QHsLFiry5JC2z0brgaR7AZ3/rCvRaqQ1DHDUCs/sqVKVl7/D2
+	zi4dqXaqUXvmqvQ==
+X-Received: by 2002:a05:7300:5410:b0:387:4952:474c with SMTP id 5a478bee46e88-38a9a330797mr4107779eec.21.1797718434501;
+        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
+Received: from localhost.localdomain ([2601:645:4500:6ea:f966:5e20:bdec:729b])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm9763527eec.13.2026.12.19.14.13.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 14:13:54 -0800 (PST)
+From: Kyle Stanfield <kylesonfon@gmail.com>
+To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	netdev@vger.kernel.org,
+	rust-for-linux@vger.kernel.org
+Cc: Andrew Lunn <andrew@lunn.ch>,
+	Trevor Gross <tmgross@umich.edu>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
 	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests/futex: Check contended FUTEX_TRYLOCK_PI
-Date: Sun, 20 Dec 2026 06:01:19 +0800
-Message-ID: <20261219220119.1439-1-19557001756@163.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+	Kyle Stanfield <kylesonfon@gmail.com>
+Subject: [PATCH net-next v3] rust: net: phy: mark trivial C wrappers as inline
+Date: Sat, 19 Dec 2026 14:13:29 -0800
+Message-ID: <20261219221329.9943-1-kylesonfon@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,124 +117,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgD3sDSy_iZr3ZjWMw--.1030S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAw1UWF48Ww13CFWDGr18uFg_yoWrXr47pF
-	yDGa9ayF4rJr4xKw17Ca1xZFWrtr4kJF4UGr4fCa48ZwnrJ3W7Xrs7tFyUtF4jqrWfXrs0
-	v3yfWF9xuFsxZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6xRgUUUUU=
-X-CM-SenderInfo: zprzkkyxqqilivw6il2tof0z/xtbC9RxTlWsm-rw6KgAA3w
 
-The PI locking tests exercise FUTEX_LOCK_PI, but they do not cover
-the nonblocking path in futex_lock_pi(). A contended FUTEX_TRYLOCK_PI
-must return EWOULDBLOCK without taking ownership from a live owner.
+When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
+trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
+vmlinux:
 
-Acquire a private PI futex and join a second thread attempting the
-trylock before unlocking. This makes progress independent of any
-assumed scheduling delay. Allow FUTEX_WAITERS to be set, check that
-the owner is unchanged, then unlock and acquire the same futex again
-to check that it can be reused.
+  T <kernel::net::phy::Device>::read_paged
+  T <kernel::net::phy::Device>::resolve_aneg_linkmode
+  T <kernel::net::phy::Device>::genphy_soft_reset
+  T <kernel::net::phy::Device>::init_hw
+  T <kernel::net::phy::Device>::start_aneg
+  T <kernel::net::phy::Device>::genphy_resume
+  T <kernel::net::phy::Device>::genphy_suspend
+  T <kernel::net::phy::Device>::genphy_update_link
+  T <kernel::net::phy::Device>::genphy_read_lpa
+  T <kernel::net::phy::Device>::genphy_read_abilities
+  T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
+  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
+  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
+  T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
+  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
+  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
+  T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
 
-OpenAI Codex helped select the test case, wrote the test and this
-changelog, and designed and ran the validation.
+These methods are simple wrappers around C phylib / mdiobus functions.
+Mark them #[inline] so callers invoke the C function directly.
 
-Signed-off-by: Jingyi Zhou <19557001756@163.com>
+In Rust, each crate is a separate compilation unit. When compiling
+a crate, rustc generates metadata (`.rmeta` files) describing
+the crate's public interface for downstream crates.
+
+Without `#[inline]`, non-generic functions are compiled into
+standalone symbols in vmlinux in case a downstream crate
+calls them without inlining. Marking them `#[inline]` places
+their function bodies in the crate metadata, so callers in
+other crates can inline them directly during compilation,
+without involving the linker or emitting wrapper symbols in
+vmlinux.
+
+For C readers, Rust's `#[inline]` here is analogous to
+defining a `static inline` wrapper in a header file instead
+of a `.c` file with a forward declaration.
+
+After this change, none of these symbols are emitted when running
+`nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://github.com/Rust-for-Linux/linux/issues/1145
+Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+Reviewed-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
 ---
-Tested on x86-64 with GCC 11.4 and Clang 14. The existing two cases
-passed before and after the change. The new case passed 100 times
-per compiler with one allowed CPU and 100 times with all 32 allowed
-on Linux 6.18.58.1 (WSL2).
+Changes in v3:
+- Rebase onto net-next/main (resolve conflict with `genphy_suspend` and
+  `read_paged` safety updates).
+- Add Reviewed-by tags from FUJITA Tomonori, Andrew Lunn, and Andreas Hindborg.
+- Link to v2: https://lore.kernel.org/netdev/20261218003816.72696-1-kylesonfon@gmail.com/
 
-On the mainline base below, booted with lockdep and DEBUG_RT_MUTEXES
-under KVM, ran both versions as uid 65534 ten times per combination
-of 1 or 2 vCPUs and preempt=lazy or full. All cases passed.
+Changes in v2:
+- Clarify in the commit message how Rust's `#[inline]` compares to a
+  C `static inline` header definition, as suggested by Andrew Lunn.
+  Thanks to Andrew, Alice, and Miguel for the review and explanation.
+- Link to v1: https://lore.kernel.org/netdev/20261213001621.353-1-kylesonfon@gmail.com/
 
-Replacing the contender's trylock with a blocking lock in a local
-test copy triggered the harness timeout, shortened to two seconds
-for that control only.
+ rust/kernel/net/phy.rs     | 11 +++++++++++
+ rust/kernel/net/phy/reg.rs |  6 ++++++
+ 2 files changed, 17 insertions(+)
 
-The prompt asked for a standalone upstream locking test, a check for
-overlapping work and reproducible validation. OpenAI Codex compared
-existing PI tests, generated the C code and commit message, and prepared
-the test scripts and this mail.
-
- .../futex/functional/futex_wait_wouldblock.c  | 50 ++++++++++++++++++-
- 1 file changed, 48 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
-index ab039dda3..93a09ca3c 100644
---- a/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
-+++ b/tools/testing/selftests/futex/functional/futex_wait_wouldblock.c
-@@ -4,8 +4,7 @@
-  *   Copyright © International Business Machines  Corp., 2009
-  *
-  * DESCRIPTION
-- *      Test if FUTEX_WAIT op returns -EWOULDBLOCK if the futex value differs
-- *      from the expected one.
-+ *      Test EWOULDBLOCK for mismatched futex waits and contended PI trylocks.
-  *
-  * AUTHOR
-  *      Gowrishankar <gowrishankar.m@in.ibm.com>
-@@ -17,6 +16,7 @@
+diff --git a/rust/kernel/net/phy.rs b/rust/kernel/net/phy.rs
+index 445321a04..428686fc0 100644
+--- a/rust/kernel/net/phy.rs
++++ b/rust/kernel/net/phy.rs
+@@ -214,6 +214,7 @@ pub fn write<R: reg::Register>(&mut self, reg: R, val: u16) -> Result {
+     }
  
- #include <errno.h>
- #include <getopt.h>
-+#include <pthread.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -80,4 +80,50 @@ TEST(futex_waitv_wouldblock)
- 	}
+     /// Reads a paged register.
++    #[inline]
+     pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object, and `phydev->drv` to a valid
+@@ -224,6 +225,7 @@ pub fn read_paged(&mut self, page: u16, regnum: u16) -> Result<u16> {
+     }
+ 
+     /// Resolves the advertisements into PHY settings.
++    #[inline]
+     pub fn resolve_aneg_linkmode(&mut self) {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -232,6 +234,7 @@ pub fn resolve_aneg_linkmode(&mut self) {
+     }
+ 
+     /// Executes software reset the PHY via `BMCR_RESET` bit.
++    #[inline]
+     pub fn genphy_soft_reset(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -240,6 +243,7 @@ pub fn genphy_soft_reset(&mut self) -> Result {
+     }
+ 
+     /// Initializes the PHY.
++    #[inline]
+     pub fn init_hw(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -248,6 +252,7 @@ pub fn init_hw(&mut self) -> Result {
+     }
+ 
+     /// Starts auto-negotiation.
++    #[inline]
+     pub fn start_aneg(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -256,6 +261,7 @@ pub fn start_aneg(&mut self) -> Result {
+     }
+ 
+     /// Resumes the PHY via `BMCR_PDOWN` bit.
++    #[inline]
+     pub fn genphy_resume(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -264,6 +270,7 @@ pub fn genphy_resume(&mut self) -> Result {
+     }
+ 
+     /// Suspends the PHY via `BMCR_PDOWN` bit.
++    #[inline]
+     pub fn genphy_suspend(&self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`. The C
+@@ -277,6 +284,7 @@ pub fn genphy_read_status<R: reg::Register>(&mut self) -> Result<u16> {
+     }
+ 
+     /// Updates the link status.
++    #[inline]
+     pub fn genphy_update_link(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -285,6 +293,7 @@ pub fn genphy_update_link(&mut self) -> Result {
+     }
+ 
+     /// Reads link partner ability.
++    #[inline]
+     pub fn genphy_read_lpa(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -293,6 +302,7 @@ pub fn genphy_read_lpa(&mut self) -> Result {
+     }
+ 
+     /// Reads PHY abilities.
++    #[inline]
+     pub fn genphy_read_abilities(&mut self) -> Result {
+         let phydev = self.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -695,6 +705,7 @@ pub fn register(
  }
  
-+struct trylock_args {
-+	futex_t word;
-+	int ret;
-+};
-+
-+static int trylock_pi(futex_t *word)
-+{
-+	int ret;
-+
-+	ret = futex(word, FUTEX_TRYLOCK_PI, 0, NULL, NULL, 0, FUTEX_PRIVATE_FLAG);
-+	return ret == -1 ? -errno : ret;
-+}
-+
-+static void *contender(void *arg)
-+{
-+	struct trylock_args *args = arg;
-+
-+	args->ret = trylock_pi(&args->word);
-+	return NULL;
-+}
-+
-+TEST(futex_trylock_pi_wouldblock)
-+{
-+	struct trylock_args args = { .word = FUTEX_INITIALIZER };
-+	unsigned int tid = syscall(SYS_gettid);
-+	pthread_t thread;
-+
-+	ASSERT_EQ(trylock_pi(&args.word), 0);
-+	ASSERT_EQ(args.word, tid);
-+
-+	/* The contender must return before the owner releases the lock. */
-+	ASSERT_EQ(pthread_create(&thread, NULL, contender, &args), 0);
-+	ASSERT_EQ(pthread_join(thread, NULL), 0);
-+	EXPECT_EQ(args.ret, -EWOULDBLOCK);
-+
-+	/* A failed trylock may set FUTEX_WAITERS but must preserve the owner. */
-+	EXPECT_EQ(args.word & ~FUTEX_WAITERS, tid);
-+	ASSERT_EQ(futex_unlock_pi(&args.word, FUTEX_PRIVATE_FLAG), 0);
-+	ASSERT_EQ(args.word, 0U);
-+
-+	ASSERT_EQ(trylock_pi(&args.word), 0);
-+	EXPECT_EQ(args.word, tid);
-+	ASSERT_EQ(futex_unlock_pi(&args.word, FUTEX_PRIVATE_FLAG), 0);
-+	EXPECT_EQ(args.word, 0U);
-+}
-+
- TEST_HARNESS_MAIN
-
-base-commit: e457975f8ddb92f7d22a13d6539e5eb6400216d9
+ impl Drop for Registration {
++    #[inline]
+     fn drop(&mut self) {
+         // SAFETY: The type invariants guarantee that `self.drivers` is valid.
+         // So it's just an FFI call.
+diff --git a/rust/kernel/net/phy/reg.rs b/rust/kernel/net/phy/reg.rs
+index 80e22c264..2469e05a8 100644
+--- a/rust/kernel/net/phy/reg.rs
++++ b/rust/kernel/net/phy/reg.rs
+@@ -104,6 +104,7 @@ pub const fn vendor_specific<const N: u8>() -> Self {
+ impl private::Sealed for C22 {}
+ 
+ impl Register for C22 {
++    #[inline]
+     fn read(&self, dev: &mut Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+@@ -116,6 +117,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
+         Ok(ret as u16)
+     }
+ 
++    #[inline]
+     fn write(&self, dev: &mut Device, val: u16) -> Result {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+@@ -126,6 +128,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
+         })
+     }
+ 
++    #[inline]
+     fn read_status(dev: &mut Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+@@ -196,6 +199,7 @@ pub fn new(devad: Mmd, regnum: u16) -> Self {
+ impl private::Sealed for C45 {}
+ 
+ impl Register for C45 {
++    #[inline]
+     fn read(&self, dev: &mut Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+@@ -206,6 +210,7 @@ fn read(&self, dev: &mut Device) -> Result<u16> {
+         Ok(ret as u16)
+     }
+ 
++    #[inline]
+     fn write(&self, dev: &mut Device, val: u16) -> Result {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Device`.
+@@ -215,6 +220,7 @@ fn write(&self, dev: &mut Device, val: u16) -> Result {
+         })
+     }
+ 
++    #[inline]
+     fn read_status(dev: &mut Device) -> Result<u16> {
+         let phydev = dev.0.get();
+         // SAFETY: `phydev` is pointing to a valid object by the type invariant of `Self`.
+-- 
+2.54.0 (Apple Git-157)
 
