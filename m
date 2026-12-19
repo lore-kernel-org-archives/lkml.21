@@ -1,73 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693329;
-	b=FcUq4jDnA/EIXP597SomySmhCUT4+iItZ8SyKMEdLctQ3P4HIiEzgJKYfBQo4GCtWI8Q
-	 +Pht+CXZIfqjAVwqKMf5qyuybM0fmBVLBiyC+9T+eQX/sXgg8/q+3Lsk/XQMoSpxlJSjX
-	 jLGnYtq3kVOMV0N+6JYDBkrraHIdLTZQeXLh9MS72hqW3mUjh69OmHY1jmCgvup7ifhgb
-	 +Z78xRT3vfKg6/kgXCKnaXcHkk75E/8ona2NjNVnZLXrNaoUbrW0dIHeLA04ccGK+7IGx
-	 9McPP/V9IkFJVcAM/L/vlDhDwYgWu4YaA0oxxkbRCqamtFuZFrG4eSCZecpo1rRQS+w==
+	t=1797693365;
+	b=pgTl+iBEc0bcPuZMH+wjP9xiONHWGjCIDKaaJYzluUCvXvziQP5Rh+zQoG5VSZNM3nrW
+	 SNSC3LfvyLIUyieyVEWLoU/Z6vxK9mSp/PZjbLSF+n9KaN7vUhot/ZKe52wUYkY8V1iJT
+	 ShaErf6sWU167LbpDZycAdzZYj83ebn/70/O3U/omwcIaS4Y04HsH7tHCvwEC68eJ6mkw
+	 cjz5jqeLluFKiPsSX/OVt0OHXag/TZPyUle2/U2/1hEj6GkezpF5ui4njVKUeo1iGSqJb
+	 +gN57EBlgbR4ah7CMoN24PdUqjz9pkspb71Gx8bFmHzCRPSbELI1iZyGD1wmQyPScMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693329;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693365;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
-	b=Hx/6WC1++nUXIvTpyIR5OrwOSY9GV2KYloGRlcUVpt7J0zC7qmL3VpQyxXsN8vxORgfK
-	 tySLn1ZfHlqv3wD7lsWrZvxK8oRmSx7bRJVulviRBFHU/wrot7yljX52sCm7MTeOhvoRs
-	 cdxIvBWYgmhmyWvNlobfPxRSTESoNAvzbnMbzyoiuESPOlT6ElIdF9njdBF5zJgYG8kVB
-	 XIVuJaVAWjGkRyfu3XopiZufEP/UPnJpEct1iOHI+hzZJxUFn246ml3sSQSQdp4HvaQ+K
-	 VdfjQMGKBSOIovQOwU+nXIat+XN8MlFwYLWiTqIMSm4gQdVp/U0NMXIvId6hGRTkXvw==
+	bh=y58eRscUjrIpUvhNw93ga7Z7wP0+uWSi121UQwrbosU=;
+	b=0CjbTkKqkLk1mbMuqK7KRPsHOv8ZeH+M2ljwV/QKQXj32n/T91yRBIT82Pi79VxSndbA
+	 /rNImfxZ6SXXIqY0bXvmwu+BDWduavb28O5+S+Bb8m0vTpCgXXun8hIkGBJcEMpz5EvGu
+	 D6zNK5cEZxLytOHzBVLHUtTZ03BGeN5aj4V0iBo9yQ21ozjq9e/jJmdukP7KciPyTn2wt
+	 +rmNoHKAvCE4AW40WVLmSpMamTHD6VQbCjqHErnhmilGtLnTiRSaGWXR1HhR+9LfeTmor
+	 GWMndd+oxn7lG6DscvmSwv7hJgds8JAE7hOm0J+2vIvc9YvYhGPVjDcn/2Dq7Vizxvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nT9Eng/U";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BFF606A336
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BFF606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082EE606A32F;
+	Sat, 19 Dec 2026 15:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1797693326; x=1797952526;
-	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=kfdwiHOt9R/RxmSY1zhVLFDTCw34jXHiyq7NkKvWqg7JfmWxA+0tFWZTeeg/iFpd9
-	 EgG3oPwu65By5zKtTNavRjsFMf81iDEohQQKhMO4YsEUEYNurxmgTPrNk61cvFiVCI
-	 u9QKJ5KoKWCc/HP8zQS+wPGr8d4Zd0L4y8lrb5c06HeVD/st/ClLIo9trVYr1BGy21
-	 PyjFYQ2ltylRJywEpTMYenBFgXgx5lQueP/2vNToXZZpubk9p9q4ofGs9aHN+IHMlW
-	 dIpToN1FPdI42HBnN4e/faCscC7zwkDHphAzdvhlWpmkCWgQg2yuwl/B3oFhLTgjc+
-	 0WDUTzg0Vh3JA==
-X-Pm-Submission-Id: 4js7PP0T7rz2ScNj
-From: "Beat M. Liechti" <beat@softbase.tech>
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
-Date: Sat, 19 Dec 2026 16:15:20 +0100
-Message-ID: <20261219151520.13363-1-beat@softbase.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
-References: <20261211065643.14520-1-beat@softbase.tech> <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nT9Eng/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC6341F000D9;
+	Sat, 19 Dec 2026 15:16:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797693364;
+	bh=y58eRscUjrIpUvhNw93ga7Z7wP0+uWSi121UQwrbosU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nT9Eng/UvpBgSjhyfIvkGHiHx94MFF/8TM+gH4EgziRMJNHBsGdfkrFSrWUXYbax2
+	 tanJGVfwOKYQirWT998WXuq3OL1/2XfQG++W4s8UDNaLByskcATqrwBOwv3DmeVogy
+	 o5PAB3zNrrLz9A/9fEdQK3xj+dhqabEqWpM6ZTqIPtkJOHEXQKYtS8VkTVUUWhCpxi
+	 FfscPeTwlMHNf0igYhsUwC4y2RFSs8jQ+cUA7tCTGeWQZ07kngvRrAiHj1jcZJil+s
+	 dKrooQbFjPA12fzt/qZ/t6fWY3iKB9TTBg60mRMv76fBMZACsmYoaqY0CgVWo8BZTR
+	 woCe1+EQlLWJw==
+Date: Sat, 19 Dec 2026 05:16:03 -1000
+Message-ID: <614350aefe3b6c1aefbc15922dddc029@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Kuba Piecuch <jpiecuch@google.com>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 4/5] sched_ext: Drop the IMMED reenqueue on wakeups from wakeup_preempt_scx()
+In-Reply-To: <20261209164840.1867875-5-jpiecuch@google.com>
+References: <20261209164840.1867875-1-jpiecuch@google.com> <20261209164840.1867875-5-jpiecuch@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,22 +57,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi Vladislav,
+Hello, Kuba.
 
-thank you for testing, and for the detailed report. The CRTC state on
-ctl_0 with the encoder still flushing ctl_1 is the swap this series
-fixes, and it is good to have it confirmed on SM8250.
+On Wed, Dec 09, 2026 at 04:50:31PM +0000, Kuba Piecuch wrote:
+> -	if (p->sched_class == &ext_sched_class) {
+> -		if (sched_proxy_exec() && (wake_flags & WF_TTWU_RQ) &&
+> -		    p->is_blocked) {
+> -			struct scx_sched *sch = scx_task_sched(p);
+> -
+> -			if (sch && (sch->ops.flags & SCX_OPS_ENQ_BLOCKED))
+> -				resched_curr(rq);
+> -		}
+...
+> +	if (p->sched_class != &ext_sched_class) {
+> +		if (rq->scx.nr_immed && task_current_donor(rq, p))
+> +			scx_schedule_reenq_local(rq, 0);
+>  		return;
+>  	}
+...
+> +	if (sched_proxy_exec() && (wake_flags & WF_TTWU_RQ) && p->is_blocked) {
+> +		struct scx_sched *sch = scx_task_sched(p);
+> +
+> +		if (sch && (sch->ops.flags & SCX_OPS_ENQ_BLOCKED))
+> +			resched_curr(rq);
+> +	}
 
-I have just sent v4, with you in Cc:
-https://lore.kernel.org/r/20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech
+Can you keep the two cases in the order they were in? AFAICS the swap
+isn't needed for the change, and it makes the diff harder to read.
 
-It clears stale mixer state on resource assignment and bases the modeset
-check on whether DSPPs are reserved. As that check changed, I carried
-your Tested-by only on the msm_atomic_check() patch. If you have time to
-repeat the test on v4, ideally with Night Light off/on as well, that
-would be very welcome.
+Thanks.
 
-Kind regards,
-Beat
+--
+tejun
