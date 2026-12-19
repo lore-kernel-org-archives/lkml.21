@@ -1,59 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662938;
-	b=jFcvQ0kcne2YK05dQdvN+6PLeTPjUIGMUunZt3ePdZl98TirGTG5579uuM2L/ob4NzpU
-	 mAauZtA5wWUWcOuyxJkIGcVwbNcjCpIe5nUbMxRBmZpXeDgnxasWyWAGCnbX2uQ6G9/x+
-	 oB56Lxy+CQInxIz1yK1uqX33QgQ9IciXMA2OJ12L9gs4MtUdZt+qqBdNx8EbCU+cs6qKq
-	 sE37k70d6UgJWeJ1+COaUrvfy1a50WHCECobr/e3FnXFPjuq9n3Nv9x0iJJW02gXShfFI
-	 p1NBaskOoQOl8sEPPs8tC7zRxWU4ntjT1VDhtPMV2y2kv1iz3ihafS7jlezo9FS6c9A==
+	t=1797662945;
+	b=yVP3dtaGvZpaX5nLSfs227OfdJ5cq0jP7ien98QlS5937ECOFHBNSpLoRyVWuIGM23Gj
+	 KVcgz7nVYCNaJ7JLgpcV0QOCzTps/eQNBZoYieEK3yr1h5eHPwQchQ4N+FLBp4GOUQvNf
+	 wucxP/GSWn4AVE8S5MCVl5PmmTbisabtKOfejuvfsFhWDIeQ7r0dNZk603Q/tm6moI/db
+	 nczMnABaulcojl/poLjBi77CxZ/jJgTjbfRLiSZVD8Gu6/MfwCKmiPU8tBor3qryYIkWy
+	 haLIG9eHbltRmG/2Yj3h6qVC3f31RFlZLfbNEhkkD6a2dm/MQBcwtewlRedEW/jLQPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662938;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
-	b=CeoeXNJoZJ09K4r0TpWxh92LC0H9zC4QWz3sooumwhBZO5oTnmDJvULgUmGxY+XdYy0e
-	 B9CXfDdgyoI72UrSzra9AcmEdD+KdJW3bU6mZxKNzA4BZqubARzSzzB0Rt9qOrCNGz0BH
-	 u8ZADgrV/MU+OXjOxsS7CK3h9TV+y5qgTw3HO+dflrOm+s+Sm5hoLXaSx1wS+uNDige9/
-	 5ObNu4bHM7xsk9oatJt/5/JVQbrnhgp1scPd/F8XPW5ZNI35SphmIcpdxSI13jo58U3C4
-	 lpY2z9OnYdow8i12qdDT46Q5D7vfWDvPEdkEZOVIRR4sgqln6763o5iJfPFE8BmcG8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662945;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=JZbYPTMJ+R7E3zXRTcTE/zXWNTScsq2KVz52eh9hGM4=;
+	b=hBnmpbVdekqhhwBHxEyIKKEMpzWY3E7DNpA1tXselm9lCCXh7s0y4jsQvzv0gA0U72i6
+	 8uD6E4R1rcGXn9pZbTPufNW5EUqIEdIynlyLCLr1AwOd6lI3lQ+Ehfv/Ab/asMKpwNJWl
+	 g+9exSioDrJzPo6D59/OM1kq96bTtc37EKDiFl33XggVS9T10eoOj1gwszGueNkR+TnPi
+	 fXF7b4Fl1hzEFQMd35htwRq++JgcCtoS2kf+GCEIXA6g7Q+oCZT26tgU5TFui4hDxEUR1
+	 C/XcOkI2JHh6zvAzPi0m79Go0Ut9VQ0+6gi+7HlAe0XS00kI2+YBl8yEqwJM9ha7cOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.vnet.ibm.com;
+	spf=none smtp.mailfrom=linux.vnet.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Yy39BaFR;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D0E606A32D;
-	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8BC606A339
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8BC606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.vnet.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.vnet.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B81F000D9;
-	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662938;
-	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mmyYmCAEpkzzcVRzGErIGoKEY/S6/UFEWfwosHRws/RkhmPZW0TdTCIvzWMI2zVzb
-	 YO2rbRlWovQx4Ns194T4oRxw9jjtrzzEY8dSjmXJaka0umr8e9+Ztmm0UiP1PWqvu7
-	 mpjZ85k/jkfJ/k3xZS2pko6SsO3SQCq7B3AuEYkIf5Mg+itK5VjrK3pTebsnB8T+lV
-	 AFFGgrnnYcUlW/RnlbZhTiWSqevxIx5/zRby4gNlPGzhowfW5kJtSfZk1bHTOWHZXW
-	 C6yauj8H7KzUIOqbf5XVoL6TQae1t0rscFYeeXPaDMZrHRyFAAe17sZQmjSjmz+5D8
-	 +UBVh+K3JgDPQ==
-Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound
- causing DMA buffer overwrite
-From: netdev-bot+sashiko@kernel.org
-To: jbt24@mails.tsinghua.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sat, 19 Dec 2026 06:48:57 +0000
-Message-ID: <179766293757.3147.14051044531537545325@kernel.org>
-In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Yy39BaFR
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ5iA6p2123211;
+	Sat, 19 Dec 2026 06:48:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=JZbYPTMJ+R7E3zXRTcTE/
+	zXWNTScsq2KVz52eh9hGM4=; b=Yy39BaFR2SkErhPqNy0YmxlrPxdDVQ8cMrBWq
+	Uwoq6zAHsYyoKX1KdXlyV0QdlJL8nh/jXHplCGqJTQWYOsqCdRvHp+SZJmEhHcnR
+	0GS3N9B3h2r/WEYjRwTelu1cQYEWakJ3DjyqklF2u3ObY8E+sv4Bte7C394j3mE9
+	bunGDI3/m0TSVRL/DMNe830TCbzhbR7yH4zRWDcYpRHirtrtAvHPeMmRsdayo2dP
+	RwxxY4BIVfCGtKOUd1TTAZ3KNQ0SGM9PlW+tOYxDNs9FicHa5wykOnr1wopTl4G8
+	NWaAMm/bkaajX17GwhJ3fSY24zV0iBFa60qlEWlOm2eBG+svA==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkkdr5j0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 19 Dec 2026 06:48:32 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ4xAPF3395337;
+	Sat, 19 Dec 2026 06:48:31 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jnkcmg744-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sat, 19 Dec 2026 06:48:31 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BJ6mUDh53477716
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sat, 19 Dec 2026 06:48:30 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 03EEF58056;
+	Sat, 19 Dec 2026 06:48:30 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D385658052;
+	Sat, 19 Dec 2026 06:48:20 +0000 (GMT)
+Received: from linux.vnet.ibm.com (unknown [9.111.39.95])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with SMTP;
+	Sat, 19 Dec 2026 06:48:20 +0000 (GMT)
+Date: Sat, 19 Dec 2026 12:18:18 +0530
+From: Srikar Dronamraju <srikar@linux.vnet.ibm.com>
+To: samir <samir@linux.ibm.com>
+Cc: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+        Pasha Tatashin <pasha.tatashin@soleen.com>,
+        Pratyush Yadav <pratyush@kernel.org>,
+        Dave Young <ruirui.yang@linux.dev>,
+        Hari Bathini <hbathini@linux.ibm.com>,
+        Sourabh Jain <sourabhjain@linux.ibm.com>,
+        Anushree Mathur <anushree.mathur@linux.ibm.com>,
+        Shivang Upadhyay <shivangu@linux.ibm.com>,
+        Jinjie Ruan <ruanjinjie@huawei.com>, linux-kernel@vger.kernel.org,
+        kexec@lists.infradead.org
+Subject: Re: [PATCH v4 0/5] powerpc/kexec: Preserve /cpus node ordering on
+ kexec and CPU hotplug
+Message-ID: <ayYosrmFaJkzi2x5@linux.vnet.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.vnet.ibm.com>
+References: <20261218044203.685330-7-srikar@linux.ibm.com>
+ <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,130 +108,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <2d9d28a1-96d6-4d00-8fbd-31d995848b5e@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAyNSBTYWx0ZWRfX5Jv/pfW/n7aZ
+ zPpCmZsdhSrWOzVamb0embH9mbZhwalbo6BfKf0r1HVQASMpuTS9+you0PBbX3CeL7R6XWZR10I
+ oYVjCbG5bLa2p/rqcWt8z+6k3XJg4sk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAyNSBTYWx0ZWRfXw4zuzZN91zxa
+ ixhurrV/PUfbnnlphzCREiTB3MwuQVyAYpz3wS77zhcVWkXuIZ0F+MZDdR9Gww3gtdpxwS3vpbm
+ u0hC29CqDjTjJqAorn3aSbx+2FJvg+c1TSdlIigmUEqc2x0R24Q/Snn3z0pPcyD7JOYhgQxwhQY
+ azlbZoHOPvKFNucFSDBYgULmbOOa0GO1Z83CbTsiZus5KqAeYi8GaudQcNlOcDRxf0NKCA/moRF
+ B72TYDtrYxdRRGX9IGUnkg5QeZs8lkf5eBPBB9s5nHHfAakM7SR1+E/cVaS9CVu/T6BnqjzA6Ye
+ sJPsR+2xljy8T0Za8XNvWEUj2HvaGJjE9DEz1gzn83PZXv9xdwYgMRG+rQeSNJ0minwlD9zOEqs
+ inRn1XE8FqW+x7WwPBfRUpABKgk3tDM1Asb9+SsOllvlUeCOU2/nDmJSLWEdrMio7lYgvyTvR4f
+ 5CRNtwDHcTCqQKWrjSA==
+X-Proofpoint-GUID: xLj-IbiGTPiIp7sH4zEt7F24i5SeNLiD
+X-Authority-Analysis: v=2.4 cv=M5fYuCws c=1 sm=1 tr=0 ts=6b2628c0 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=NEAV23lmAAAA:8
+ a=VnNF1IyMAAAA:8 a=wfwYa0RZ3DMHl_iFqh4A:9 a=wPNLvfGTeEIA:10 a=zZCYzV9kfG8A:10
+X-Proofpoint-ORIG-GUID: PzcpMsxEV2u2DOG43XOxKxfJ-72i3PXf
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 clxscore=1011 malwarescore=0 impostorscore=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190025
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+* samir <samir@linux.ibm.com> [2026-12-18 18:15:10]:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> Hi Srikar,
+> 
+> I verified the patch with the configuration and tests below. No issues are
+> observed.
+> 
+> *Repository:* https://github.com/linuxppc/linux.git (powerpc-next)
+> 
+> 
+> Test configuration
+> 
+>  * Architecture: ppc64le
+>  * Cores: 10
+>  * Processor mode: Dedicated
+>  * Kernel: 7.4.0-rc4+
+> 
+> Tests performed
+> 
+>  * DLPAR operations combined with SMT on/off.
+>  * kexec boot of the installed kernel, both before and after DLPAR
+>    operations.
+>  * Manually triggered kdump, both before and after DLPAR operations.
+> 
+> No call traces or other warnings in dmesg during testing. All tests passed.
+> 
+> Regards,
+> Samir
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] A live tx_buf[] can still be overwritten after this patch.
-- [Low] v2 removed the Fixes: and Cc: stable tags and retargeted net-
-  next, even though the commit message describes TX data corruption and…
-
---
-
-net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-
-This patch fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
-256-entry descriptor ring is backed by only 16 TX buffers, and the old
-macro did not account for that. Once tx_new wrapped, it overestimated
-free buffers by 240, so qe_start_xmit() could overwrite tx_buf[] slots
-that the QEC still owned.
-
-> Changes in v2:
-> - Drop Fixes: and Cc: stable tags and target net-next.
-
-[Severity: Low]
-The commit message describes in-flight TX frames being corrupted and
-later packet payload going out under an earlier frame's destination.
-
-TX_BUFFS_AVAIL(), NEXT_TX() and TX_RING_SIZE all appear to date back to
-the initial import, which would make the tag:
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-Was it intended that stable and backport tooling will not pick this up
-without the Fixes: tag? If a maintainer asked for net-next routing,
-please disregard this.
-
-> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-> index 300631e8ac0db..6e7e9dc5aa616 100644
-> --- a/drivers/net/ethernet/sun/sunqe.h
-> +++ b/drivers/net/ethernet/sun/sunqe.h
-> @@ -299,7 +299,7 @@ struct qe_txd {
->  #define TX_BUFFS_AVAIL(qp)                                    \
->          (((qp)->tx_old <= (qp)->tx_new) ?                     \
->  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
-> -			    (qp)->tx_old - (qp)->tx_new - 1)
-> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
-
-[Severity: High]
-With this fix, qe_start_xmit() stops the queue once 15 frames are in
-flight. Can the queue still be woken while the ring is full?
-
-qe_set_multicast() is the .ndo_set_rx_mode callback, and it always ends
-by waking the queue:
-
-drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
-    ...
-	/* Let us get going again. */
-	netif_wake_queue(dev);
-}
-
-qe_start_xmit() copies into the buffer before it checks
-TX_BUFFS_AVAIL():
-
-drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
-    ...
-	entry = qep->tx_new;
-
-	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
-    ...
-	skb_copy_from_linear_data(skb, txbuf, len);
-    ...
-	if (TX_BUFFS_AVAIL(qep) <= 0) {
-		...
-		netif_stop_queue(dev);
-    ...
-}
-
-Consider this sequence while the QEC still owns every posted
-descriptor:
-
-1. qe_start_xmit() posts the 15th frame. avail == 0 and the queue
-   stops.
-
-2. An rx-mode change (multicast join/leave, promisc or allmulti) runs
-   __dev_set_rx_mode()->qe_set_multicast() and wakes the queue.
-
-3. qe_start_xmit() reclaims nothing because TXD_OWN is still set. It
-   posts a 16th frame into slot (tx_old - 1) & 15 and stops the queue
-   at avail == -1.
-
-4. A second rx-mode change wakes the queue again.
-
-5. The 17th frame uses entry tx_old + 16, whose buffer slot is
-   tx_old & 15. qe_txd[tx_old] still has TXD_OWN set and points at that
-   buffer, so skb_copy_from_linear_data() overwrites it.
-
-Each further wake adds another in-flight frame. Once tx_new laps
-tx_old, the ring accounting is lost completely.
-
-Joining a multicast group with IP_ADD_MEMBERSHIP or IPV6_JOIN_GROUP
-does not need any capability, so a local user can trigger these wakes.
-
-The unconditional wake in qe_set_multicast() predates this patch.
-However, the commit message says the fix keeps "in_flight <
-TX_RING_SIZE across wraparound". Does that still hold when
-qe_set_multicast() wakes a full queue?
-
-Should qe_start_xmit() check for free buffers before touching
-tx_buf[]? For example:
-
-	if (TX_BUFFS_AVAIL(qep) <= 0) {
-		netif_stop_queue(dev);
-		spin_unlock_irq(&qep->lock);
-		return NETDEV_TX_BUSY;
-	}
-
-Or should qe_set_multicast() wake the queue only when TX_BUFFS_AVAIL()
-shows free buffers?
+Thanks Samir for testing the patchset. Please confirm if I should add your
+tested-by tag to the patchset?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215003634.725555-1-jbt24%40mails.tsinghua.edu.cn
+Thanks and Regards
+Srikar Dronamraju
