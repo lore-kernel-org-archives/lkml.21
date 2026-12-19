@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712363;
-	b=d5IX9qOR2zjWWRxaiFJsq/KYJN9ML6lmhYdAcJ7tPYhQYMHRhzbolVvHMXhXkcJ4ZeGm
-	 wf3l21z3LRVdh61uPmOzWL1YDT75ZD5cUiVGaFt5w8cWrrL1yHGyYMNGa3FlDaLf6rpzm
-	 Sz+xQwzDOBvaBcpVjCevjDu8LD22rMU4I4YN1qYrFQTyXo74MFbpG0rEi4lba0Ne2rI9P
-	 dlY45ItQ0cSuM6FNXPHwICxoffRqH6uI4JdyFgwNYL1m+JDjD12BvSdRgifv+7yKroCPD
-	 Tsi/yuBQbg9ZTnF2yF0hac/GB7f0rcj4Phe+6P7i3LoiReImyCmU6tbNnt1J9YoQyFw==
+	t=1797712365;
+	b=dYVriGCR4Sh3A6QVPFDxgJzXPdA48Qswxp/tyA+nEwksNqS6Qk7Tc5/Jw1XFX3kof6is
+	 3CSapuaBXkGeV5O6vbo1RteZU8owbW4XyX5uqQW6FQjk5WHgUo4pPiuhQdEnYjeBKqWoG
+	 z6G4I1KxZmqWgEcYEl1Tq3ZQwaF4I7KkMgsGX5qtjh2GydNo0pYzWeBteEKVwjcVEhIi5
+	 qCrr7Xhj0L+dVDENqUv40MIZAIr88FZCZPWJxhjWOEa0aLpYU1w7n2grRGaBQZ1rPN3fu
+	 1P/HzbeeCNhG/0voKltpsluALMYPezq4Jbos7JiNvsIn04BEG2O36Ym9kcUVHBYCPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712365;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CPPtr/l1wlDkbKEXM6nS8CMSz7dIEDjli6FDfFzqG34=;
-	b=BqGtMPoNhy3M5IGe459i68NKAsYusEonrMNjd1EFW7BGOiY6W4oIRC5pI/YRVABuKcL+
-	 j9nI34v0zHSsDJFRYT1hceHwWszzD59gZNmr8WNXMpTBN9zjkIQ1Y61wLpRTXRwFPZIX3
-	 dBig7L/mw91anrT8sNAlDdEsF6BHute0cW3j4zo96ZZfLk6DZbkBOxJLR5Q7reHwIZwfY
-	 KGh9RHd3R0SJ23kHdHbrh46+hIqzLrhny1tj3jgUAjIqkneaXVXIMa+RTETA3OBlQWaCK
-	 suIFcPU5RW4trPvmK9BBf7sGJlcnukOstdcPFR+DeAGKtnzl74Itx3/Uxp45OIlftjA==
+	bh=yPZ0MREKxbIrS8yhhGd3rrEmDFXWZ2pgnv4nrTduD5A=;
+	b=gKi9TuFIEhZlQ8/FNywORuPGmwsDoUL1Bru9m7VVSQ/hiRUitmxcvU6t17Mj93Scy4dS
+	 hKDS5cjJjV7NmlnuQA4ftVA3JXej/qBJT2Ax6XQlHXQyofya9uGiHe5/xGSXopF7JXwFH
+	 TwJUm9vnJGJo+9zfxOmWIhSxj7svKqCXj9wpqGV5k174FHoGZyuh52ONMdMZ+q1g2Iplt
+	 oJ6jUPqa4Y7YNWgr8zUsRPCTWTI6QCRCKTegeKYlWJ5u6kcRVg7uSUNUIo8DmsTMul7B+
+	 6UayMfwzWB7NAZj2xDNJldjvMP3yWHoPGqd5x23fT4ZA3SRUQqB8BY6G2NFlmr95Lyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OhImXaNH;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnElhd1o;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F556606A339
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F556606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8A3606A68D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8A3606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OhImXaNH
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so28101385e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:32:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnElhd1o
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so27496945e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:32:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797712362; x=1798317162; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797712364; x=1798317164; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CPPtr/l1wlDkbKEXM6nS8CMSz7dIEDjli6FDfFzqG34=;
-        b=OhImXaNHxBSpWafQfVAtu/azwrhNhuvTudea3iokRfhjwnlR4WBRzo+0sNK/QVxNh7
-         Rys7zrz3GnCgmEq4aDUEJ/v/qLIu7il/Nx24fO4Z1lkXOjuZJeINCRVTr/QptIbbGId6
-         MyVmSpMSE9JnESRQ+4Hc97YPPI+9vxwUIXTPpif5OZW7dKcDPEVxG3EG/9mFEP1YUaSq
-         JdDBU4hZcFjKTJlwkSyqfp0i7daAXcFu5wcTDyo7ttgcgoQOY5h4Sd+3xq5XOWws0wAk
-         P8ab9QsBFQcZw92WVh6v/yt/joM5Ys/1tELIt+Bw+Qmo9EyGlxi9e2zOkxZd9hRupCOP
-         qEbA==
+        bh=yPZ0MREKxbIrS8yhhGd3rrEmDFXWZ2pgnv4nrTduD5A=;
+        b=dnElhd1o7/p5EibMOtO8zjkaD0qafmh4AZ21Bu7NWETBaAtSPDxOUokZ5yN6IN0gB6
+         0SPixb30GeTLfHObPJB7pOxjOZ/k1vTSuczovjvSKxyOlUdxQiaRUQn0IhljfnxYhjJC
+         HbLo0qIA16aB/NGBkxGgU1cOCTfNP9tU75HCwoWEnkVrGLF6qZ5vi0qAfJpwBsad4b37
+         qDnQYZRFFmEiHKRL6SA1uLJIhdRHJogkyI5YFe5Ufx1TcGxcWyQtyPQCmmxTpYC1wYvX
+         RfcBqdK81jIr6MEhSoaXHKEDexgmQEdNaIwpasqdOy8QOBq2U+d8720Blr26XH87QvfY
+         emqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797712362; x=1798317162;
+        d=1e100.net; s=20260707; t=1797712364; x=1798317164;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CPPtr/l1wlDkbKEXM6nS8CMSz7dIEDjli6FDfFzqG34=;
-        b=PQu0ZIQKI+JFUQO/6F3L7emMk8LwnEbBllreIJYcuby9Ge4lr+u70jXU4DZpyz8YPI
-         xdQRoaUy3jfZoRxXFH6VK1dhM2stoM/avw96SqYkzKXLlIg+cqItFkpF49hfogHx97uZ
-         JLF6AW7rH8J7JR+NzU1GDi23MmocdMatX6Ry+CrCzmSmkLmVlDWXf6ikfV4gdMEOdmI9
-         sdd+WsRQCgI3Vd39gZgzGnA4VC1GGYX8yFXk/LX3D+jcfXCas56+NcobqwlgKh+9PROu
-         yIcIKha+ESYncKZQiiobUvl3+KtBUGnonIu70nIh5RHxkspgrlQ2IfmN45FjIdJ6xP+3
-         NXoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGf454G+tcIOIGLVhzdB/iDZcMKWs6zk8X0LTEbe163RYisgswuelONVEEyHNuiWurnNjQ3bcjraE0pZvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRpgvFAFobj1zz1IWeRXWiher0W1zvNKiC4/MZYBhZE5I5lmAz
-	9G6CbVQP9Ib3+zwgIgsGEAkBlgThrLDWONAvG6qNTWyOO9D8guF83+3k
-X-Gm-Gg: AZFdTZe+OWM06xrFNt12G4nnj38R4rUiIwMUwlLZ5N8SPvbf/H83iZ71l0lJnZ7Qaxi
-	6u82fTorcwhxNI4Ds3+pZ92guWZia2PT5F5spR7pGJrJKkApLI7LBvElNQRiw6PLLTOPk/KDI6J
-	5Jqaa66aIbkK2iDtWesTOp7Az1qxucdOVME225JFcCrM24nF/Jb9ZBFJ634KsHMj9j8YsOGRxCO
-	xxJCm0R81db1UzsJVryg2QFEqgD0faa/X7mmowly+m0Fe9HV4pHvgtjkeBkmE9829o1BAwhob/Y
-	WMySCvQGVs5tIoOs0/oWihGEGKD6wW6oOqqCe2PAVuszrBD3HpoN6a7q7zCuflOShLrNld6jOqS
-	OU/uJ1jr0NIdKvF37X94e9VdxgDWl39qVksAIK61+9g/wDqOrgT4LAitsk50ob3Ezlgf0mntvAa
-	XLnDYUA9seR7PcnjnbZKdcoX1xBJb+sJP8+2pLFU2y393KWSVHyjc0k9nEWhBfLhmUos8o+llhI
-	OIzhIgt17nfSlwNtM5hliJ595EvYnt0yqH2SYGlRkc0m6oWtAODjPkbSMEHTwLnJMTkwaQduEkQ
-	kDWNi29/7aLnRPAHtlY5wkeRFgtK5+vozjy5OnzxskTww6ZSlnLYV6wDpgZyVITImyVQKUqSjcK
-	5imR0cK1GP7l1ackdIO2IfXGX3hlXhN8LCUaSk0mihhZ8+XlkHcbR5XIbzTaVIGtU
-X-Received: by 2002:a05:600c:3f0d:b0:4bd:8348:62b1 with SMTP id 5b1f17b1804b1-4bdb254e0c3mr42628115e9.13.1797712361985;
-        Sat, 19 Dec 2026 12:32:41 -0800 (PST)
+        bh=yPZ0MREKxbIrS8yhhGd3rrEmDFXWZ2pgnv4nrTduD5A=;
+        b=tL/ktn21Z1oHVQMDNMQ6ha89fcxZzZamOxGHWEkbfEynjrd16tRj1zMlSSHDEpT2iw
+         1LL3Ysmg6nSwqAf+9lDpRkjup9LZW0mJI1YHlBNlCk7zZeRB0nNY3uEADggCox6EnZjz
+         L9n2RMwhHn1NeGRTWbSZMg1VQk7h5m0EH0kfr650pmc8At4wbMO+FWBlWwIIa8PWsVwH
+         ZqaDCPdfFj1QjOciTxTZFt9Dmv0u68PxZg9pQZOCk4GVXkEyg6CXZEAVL0wfMBqDNXel
+         lOvHK2tzMknjqgVSbcEONKG9DvzyhtIRHnb5iC7T3iiL5Nm/7KbBUZjg2nWoCnVFJ62r
+         f7PQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrK/ZgmQsEqX/66sLtpQSC3kGROT/l8PJ7yX4UPvAKpMHvrKJjTXNSL1l34S5Mudh/Jct2CQfkzMCrkLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkgUfS5ulXI66mfegmc7izflozRjxx+7PXlC4U0TE6cG5eBRMB
+	Khv6ZoOPD5A2fNZkidHFfaplcBj+ymLwUSWg+cjk2PqO6vykBP/ZztV2O0MUYg==
+X-Gm-Gg: AZFdTZdF1pWIZ/Pweg9AKcG2bUPw2FA4kJSWm9IjtkhxTQJg01kqDotwrdesJdVJDZO
+	lgRIvqJA2RbtUmtQOvhfTuP1/scV3NLS6ZtWHbsBPvQWV95nlaVNH2vkI9osGA1QB1qS4zkc1Fg
+	6jXm/DYOf2zvdgHXSF4mrGzP91suNY7NUn667r32DUvZSoXaasm0/0ae0eDLWySRHolnZj/ggWy
+	YC13U8s1tK6Ib4865QmUWKlxLFHriZG6mGQNyEn99Kc7/C4kKwy/8mCf1T4UwoY9y4usCgTTawL
+	lgS05qIwYSiw4UduyLdCA22ZqDqnJVMr5L4Q8zmUuZPrycKHHW+MaBH20VjIq17AGp+LW4NW4/w
+	rSEShv+nKSg5xPdf6gw5i1kiY8gT7R0a/vvvhn27yFNrU18dnxFLyTmZk+8gW5q26Brtf9+V9uu
+	XJiYfLxg0ApZi5++tqugCD6ryxkh9PWP6YTjVQhx0ezeejdA9V7YNsuf0jnax7L6xtD6n+QWSKJ
+	8n9y+gXY6f3TID/oSob1jVqxgyGRG1SE8uc8QiHlncAuPeBITdArx2Nyj3mTW8Sl1mRCG4v/GRw
+	FOClA71mbZ5eCMzfTaJ9KfBO0xsuCzLzhm64BEtQx+pge+kRp8wdS7tDWHb5z3sg5UR/fhxEoL5
+	75oTGUZatZpl5cMYhNCIGXrhYmOLVD4Ppm2MosoU3OazWIZd48dYIvzuLzHQrq/+H
+X-Received: by 2002:a05:600c:a41:b0:4bc:307f:e98e with SMTP id 5b1f17b1804b1-4bdb25402f3mr44761615e9.10.1797712363625;
+        Sat, 19 Dec 2026 12:32:43 -0800 (PST)
 Received: from localhost.localdomain (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.40
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:32:40 -0800 (PST)
+        Sat, 19 Dec 2026 12:32:42 -0800 (PST)
 From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>
 Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/6] arm64: dts: allwinner: a133: helperboard: Enable audio
-Date: Sat, 19 Dec 2026 21:32:08 +0100
-Message-ID: <20261219203215.343285-6-alexander.sverdlin@gmail.com>
+Subject: [PATCH 6/6] arm64: defconfig: Enable Allwinner A100 audio codec as module
+Date: Sat, 19 Dec 2026 21:32:09 +0100
+Message-ID: <20261219203215.343285-7-alexander.sverdlin@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
 References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
@@ -108,102 +104,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The core module supplies the codec AVCC from ALDO1 and CPVIN from ELDO1.
-
-The carrier board has a headphone jack on HPOUTL/HPOUTR with the headset
-microphone on MIC2 biased by HBIAS, an onboard microphone on MIC1 biased
-by MBIAS, and an LPA4890 speaker amplifier driven by the line output.
-The amplifier sums LINEOUTLP and LINEOUTLN at its inverting input, so
-the line output must stay single-ended. Route both amplifier channels,
-as unrouted pins would keep the amplifier enabled while idle.
-
-In single-ended mode the line out volume and mute controls act on
-LINEOUTLP only, while LINEOUTLN keeps carrying the unattenuated,
-inverted signal. With both pins summed, the line out volume works
-backwards, so the speaker volume has to be set with the DAC volume,
-keeping the line output muted.
-
-Give the sound card the board name. Jack detection through HP-DET is not
-yet supported by the driver.
+The audio codec embedded in the Allwinner A100 and A133 SoCs is used on the
+Baijie HelperBoard A133. Build its driver as a module.
 
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
 ---
- .../sun50i-a133-helperboard-core.dtsi         |  5 +++
- .../dts/allwinner/sun50i-a133-helperboard.dts | 31 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard-core.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard-core.dtsi
-index 545972d2324a9..240a33775d331 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard-core.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard-core.dtsi
-@@ -19,6 +19,11 @@ aliases {
- 	};
- };
- 
-+&codec {
-+	avcc-supply = <&reg_aldo1>;
-+	cpvin-supply = <&reg_eldo1>;
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc2>;
- };
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
-index 694c0cacf9064..d93dcb408f4ca 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
-@@ -26,6 +26,13 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
- 
-+	speaker_amp: audio-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&pio 1 7 GPIO_ACTIVE_HIGH>;	/* PB7 */
-+		VCC-supply = <&reg_vdd5v>;
-+		sound-name-prefix = "Speaker Amp";
-+	};
-+
- 	leds {
- 		compatible = "gpio-leds";
- 
-@@ -50,6 +57,10 @@ &ehci1 {
- 	status = "okay";
- };
- 
-+&codec {
-+	status = "okay";
-+};
-+
- &emac0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rgmii0_pins>;
-@@ -127,6 +138,26 @@ &rgmii0_pins {
- 	drive-strength = <30>;
- };
- 
-+&sound {
-+	simple-audio-card,name = "HelperBoard A133";
-+	simple-audio-card,aux-devs = <&speaker_amp>;
-+	simple-audio-card,widgets = "Headphone", "Headphone Jack",
-+				    "Microphone", "Headset Microphone",
-+				    "Microphone", "Internal Microphone",
-+				    "Speaker", "Internal Speaker";
-+	simple-audio-card,routing = "Headphone Jack", "HPOUTL",
-+				    "Headphone Jack", "HPOUTR",
-+				    "Speaker Amp INL", "LINEOUT",
-+				    "Speaker Amp INR", "LINEOUT",
-+				    "Internal Speaker", "Speaker Amp OUTL",
-+				    "Internal Speaker", "Speaker Amp OUTR",
-+				    "Internal Microphone", "MBIAS",
-+				    "MIC1", "Internal Microphone",
-+				    "Headset Microphone", "HBIAS",
-+				    "MIC2", "Headset Microphone";
-+	status = "okay";
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 7b4985b29b21c..b21a453d6df6e 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1138,6 +1138,7 @@ CONFIG_SND_SOC_STM32_SAI=m
+ CONFIG_SND_SUN8I_CODEC=m
+ CONFIG_SND_SUN8I_CODEC_ANALOG=m
+ CONFIG_SND_SUN50I_CODEC_ANALOG=m
++CONFIG_SND_SUN50I_A100_CODEC=m
+ CONFIG_SND_SUN4I_I2S=m
+ CONFIG_SND_SUN4I_SPDIF=m
+ CONFIG_SND_SOC_TEGRA=m
 -- 
 2.56.1
 
