@@ -1,64 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719608;
-	b=hq0OAhaTiXSt8izxcQ96NMxU8LP3miWYE1H84D0xfnqNu8xj1MDB/ddoNaqYNFhhFDXs
-	 kq+SxvniURYSzAy8tF7v3jUD0Qb977plSieZkePgqfpcHcGQINV/6zLai8xo/E1BvdlJQ
-	 Fg7f8cH4Inby1FdYMIe9LaaNFsiRMQIj1bxdshyr36WMlhNGkkgIsTdHy8oFO2ILmKB9C
-	 WjbiU8UeSqrBaSyZmMQYgneExmEr3ZX80q7+df+GiVbBm8fdKiSogChK2EyqD5K9Am++L
-	 u5gJZ3LNB4L7pWStIQ7UoUiWTDoJLy7T+jttE+3QVEKcUbmCEfLzhex4m4wdgHpbmgg==
+	t=1797719707;
+	b=HY1wzxSpP9lg4WRaWtGJu4/2hQ9EBrAM7aCwHEszuQ01BoHlCTTLgjI206nA5aCRgHCT
+	 9Lj+V1UaHPnulrU4Yxl8h8WJPTCWCPUSWOOy7xlVC+jgfywAbHJPHqmC+cCsIReAs39k+
+	 s+iFybAkYQIkRxwP7c7+lTrt49uBMFsKA5tNvSxkMeZJEODY0G46dWEBQ+LchGAE2PCYa
+	 JG0uCGw+sVfmfz9fVdcpNK5oWDPnFJqE0MyMkBf76XAIe4e4fZ68MMSYQIrsV6ptspUUs
+	 wbDS0f+QjWDVh7AyxZvR1Y0gvkM1w8Jp3kJg+bFXl4FDxuAlVnioisXc2WKzu8RAmCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719608;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Cz6BXvKajBr3gUWIXL9QlLOzemCNBAeCXD+qV9fYazo=;
-	b=XqVOQEzAgrjM+OE1O0NxmRIr+eYREVf+fARqGzY6MN4X/ZFTxXv4qq9UILhHe6366XXZ
-	 YiiTZUz8JXx9NgefcvWZtsjxuQJEtIu6GAN+vBhIAcPcYNYwk5AGj5vlXMqH9lV/WZ9DT
-	 7G8yAANplAM1ZBT3A9yslITFxjYIdRHwiR9tznBQQjFQFWMFS7/KizmL8Qw/7GpoW3BrL
-	 VPcec+o8piUgoaYPIg8Hv8pqOKzb2zS1dKi3IeEKVwzGb/tIGPnARqHyE18JB6i09YzoP
-	 da4FXImSvZmJbbKCQVN2Ag//x2GFIa0x5Lcp/02y10w1e38WEuqHOo3Pwbo84cuesBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719707;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
+	b=2UKNixfXKPcp23cu4uAQx0DgTHX9zXXItFl848qXmuNEpgKrAMPv6637DSOQYOasE3nn
+	 pSS8nUhxLNp3SwtO8kvupNVvB4bP3hQhIDpV9D7emlfbQqCks5u6IDSeVYHaTn8iCkTag
+	 EM7HKm6EwEZZHPLs9d2qSTTIubyw5I2T8gRA369Ke0waW8w9k+2Xr+fNczOyqS4tB63Eo
+	 kgyhRrSbeIav+2wSmKYzQty+KF+6jIPaF9Z2sJfJ+8nQABGAUassfS+wU6wPZ0mFfhSTE
+	 tzKH128V1SHgdllQ6UNxb5EccC2hVzCtuhQZNmwypphu6Am+KEy+yPoG9LtUh44oZkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8RB37of;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7;
+	arc=none smtp.remote-ip=84.16.66.169
+Received: from smtp-42a9.mail.infomaniak.ch (smtp-42a9.mail.infomaniak.ch [84.16.66.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02142606A32F;
-	Sat, 19 Dec 2026 22:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07745606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07745606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8RB37of
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40B421F000D9;
-	Sat, 19 Dec 2026 22:33:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797719607;
-	bh=Cz6BXvKajBr3gUWIXL9QlLOzemCNBAeCXD+qV9fYazo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=E8RB37ofbg7XgxXerxof5PUi5vv8EH1ZnmX/jyu9E1kORciUOVKSM4u/fbsHXNDjf
-	 mj7Pzpfjaf9VdJUz3kP+bUsw86po4xdN6pJawgX+iL28rb/SkhkYELanIe4yI7VpzW
-	 RS5zfXGor3TDr1IHni0WoKMa6ITlhza6pnWeLRQBbvAw3/7XvUljBLgf0EZvy1d/H1
-	 XCOzSZCerd6O/0PP8iUi0cCnKuGqlcEvPVIw2nRu2vWdE1phwZ5oxWdZCNv2r2QHzI
-	 ey2S6T5N+wo5FoACrNvtRB433OLYXE98J7O/b0nXs9Bn504jmPEjvmQF2nE1bB/Ia/
-	 ih82qp5WmHGLw==
-Subject: Re: [PATCH net v5] ipv6: bound routing header recursion
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
- alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, mingo@redhat.com, peterz@infradead.org,
- juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com
-Date: Sat, 19 Dec 2026 22:33:25 +0000
-Message-ID: <179771960579.3147.2562998240319141533@kernel.org>
-In-Reply-To: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-References: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jsK8c4ms4zPQX;
+	Sat, 19 Dec 2026 23:34:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797719696;
+	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pJqMLxh7TyIczp2fa0TXg/16VlrcaR/su9QS0lygKP3Jej+IT2IjdhIdtCd9/cOp8
+	 MypKFcPfKQIZWyJsF+1Xlvny0Tlb/D0eUUbbi6rEeAgBlGUBB9cYnsrnf9VvixpjpV
+	 5ZkvP6PJAf7oxebbCXKSBOal3TiuSDv2ByX83dB4=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jsK8Z46gRzL8b;
+	Sat, 19 Dec 2026 23:34:54 +0100 (CET)
+Date: Sat, 19 Dec 2026 23:34:49 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
+	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
+	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
+	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
+	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
+ guarding an LSM's policy
+Message-ID: <20261219.phepheiYa2ih@digikod.net>
+References: <20261117101845.2523770-1-mic@digikod.net>
+ <20261117101845.2523770-2-mic@digikod.net>
+ <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
+ <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
+ <axwoL9x/q2WJSkvN@hallyn.com>
+ <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,163 +75,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+X-Infomaniak-Routing: alpha
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
+> On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
+> > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
+> > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
+> > > > >
+> > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
+> > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
+> > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
+> > > > > internal check.  They use cap_capable() instead of capable() on purpose:
+> > > > > other stacked LSMs should not have to authorize these capabilities,
+> > > > > which may mean something else for their security model.  This also hides
+> > > > > these capability uses from LSMs that restrict capability use in general:
+> > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
+> > > > > from managing AppArmor policy.
+> > > > >
+> > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
+> > > > > it calls after cap_capable().  Only LSMs that implement this new hook
+> > > > > see these checks, so LSMs that only implement the capable hook are still
+> > > > > not asked about another LSM's policy, and the calling LSM's own capable
+> > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
+> > > > > the capability guards, so that BPF LSM programs can tell these checks
+> > > > > apart, and so that an LSM calling the helper can recognize its own
+> > > > > checks.  Landlock implements this hook in the next commit.
+> > > > >
+> > > > > The new hook changes nothing for current users of the capable hook, and
+> > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
+> > > > > the caller's would not keep this property: BPF LSM programs attached to
+> > > > > the capable hook would start seeing, and could deny, these checks after
+> > > > > a kernel update, and the other MAC LSMs would be asked about another
+> > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
+> > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
+> > > > > explicitly ignore the flagged checks.
+> > > > >
+> > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
+> > > > > Cc: Günther Noack <gnoack@google.com>
+> > > > > Cc: John Johansen <john.johansen@canonical.com>
+> > > > > Cc: KP Singh <kpsingh@kernel.org>
+> > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
+> > > > > Cc: Paul Moore <paul@paul-moore.com>
+> > > > > Cc: Serge Hallyn <serge@hallyn.com>
+> > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> > > > > ---
+> > > > >  include/linux/lsm_hook_defs.h |  2 ++
+> > > > >  include/linux/security.h      |  9 +++++++
+> > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
+> > > > >  3 files changed, 58 insertions(+)
+> > > >
+> > > > My apologies, you had a couple of patchsets in flight with similar
+> > > > names and when I was clearing out my review queue I mistakenly thought
+> > > > this was superseeded by the patchset below (based solely on the name).
+> > > > I'll try to get to this today, this weekend, or early next week.
+> > > >
+> > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
+> > >
+> > > I'm quickly skimming the code and descriptions and I thought I would
+> > > put this out for a quick sanity check: this patchset allows any LSM
+> > > that registers a security_capable_lsm() to enforce policy on other
+> > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
+> >
+> > Yes.
+> >
+> > I was wondering whether there would be objections on those grounds.  But
+> > it's what landmark needs (well, wants).
+> 
+> Yeah, to be honest I'm kinda surprised this was even proposed, but I
+> guess it doesn't hurt to toss an idea out to see if there is any
+> interest.  However, in this particular case I'm not convinced the new
+> security_capable_lsm() hook has much value as it is currently
+> implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
+> behavior in SELinux at this moment (patch 5/6).
+> 
+> Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
+> is being introduced as a way of enforcing a capability check on a
+> specific LSM.  Unfortunately, the only LSM to register a callback in
+> this patchset is Landlock, and it ignores the LSM parameter, removing
+> the only thing that makes this hook unique, effectively turning this
+> into another security_capable() hook.  This is not a very convincing
+> argument for the new hook.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+The reason for the separate hook is to preserve what the existing
+capable hook sees. These call sites deliberately use cap_capable() so
+that existing capable consumers aren't asked to authorize capability
+checks that guard another LSM's policy. Changing the call sites to
+security_capable() would expose these checks to those consumers,
+including existing BPF LSM programs. The separate hook keeps the
+commoncap check and lets interested consumers opt in.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Landlock applies the same restriction in both hooks, but the distinction
+is which consumers are called, not how Landlock decides. Landlock
+doesn't need the LSM ID, and I'd leave it out unless there's a concrete
+use for it.
 
-- [Medium] In net/ipv6/exthdrs.c, ipv6_rthdr_dst_input() limits routing-
-  header re-entry with a separate counter, current->ipv6_rthdr_recursion.
-- [Medium] net: task_struct lookup in lwtunnel_input() hurts cache
-  locality
+> 
+> Even if Landlock incorporated the specified LSM into the capability
+> check, I'm not convinced this is a good idea, or even in keeping with
+> the basic concept of capabilities.  If Landlock wants to enfoce
+> capability restrictions on other LSMs, LSMs that have explicitly
+> avoided this in the past, I think Landlock first needs to convince
+> those other LSMs to use security_capable().
 
---
+Wherever the kernel checks a task's capability to authorize an
+operation, that check should be subject to LSM mediation. That includes
+checks made by SELinux. A direct call to cap_capable() checks the
+capability without invoking the LSM capability hooks, so other stacked
+LSMs cannot deny that capability use at this call site.
 
-ipv6: bound routing header recursion
-
-This patch limits how deeply the SRH and RPL receivers can re-enter
-dst_input(), using a new task-local counter,
-current->ipv6_rthdr_recursion. lwtunnel_input() now checks the sum of
-this counter and dev_recursion_level() against XMIT_RECURSION_LIMIT.
-Routing-header limit drops are counted as input discards.
-
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..fcaa9b5a5844e 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-
-[ ... ]
-
-> @@ -368,6 +369,23 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
->  
-> +#define IPV6_RTHDR_RECURSION_LIMIT (XMIT_RECURSION_LIMIT + 1)
-> +
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >=
-> +		     IPV6_RTHDR_RECURSION_LIMIT)) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
-> +		return;
-> +	}
-> +
-> +	current->ipv6_rthdr_recursion++;
-> +	dst_input(skb);
-> +	current->ipv6_rthdr_recursion--;
-> +}
-
-[Severity: Medium]
-Does this counter belong in struct task_struct?
-
-Before this change, lwtunnel_input() on !CONFIG_PREEMPT_RT checked only
-dev_xmit_recursion(). That reads softnet_data.xmit.recursion, which is
-the same per-CPU cacheline that dev_xmit_recursion_inc() and
-dev_xmit_recursion_dec() touch a few lines later.
-
-With this patch, every packet that enters lwtunnel_input() also loads
-current and reads the bitfield word holding ipv6_rthdr_recursion, deep
-inside task_struct. That includes IPv4 packets and IPv6 packets with no
-routing header at all, so BPF lwt, MPLS, ILA, seg6 and rpl input all
-pay for it.
-
-In NAPI softirq, current is whichever task was interrupted, so that
-task_struct line is likely cold. ipv6_rthdr_dst_input() then does two
-read-modify-write updates on it for every non-loopback segment handoff.
-That word is shared with unrelated per-task bits such as in_thrashing
-and in_nf_duplicate.
-
-Networking already has a home for this kind of BH datapath recursion
-counter: struct netdev_xmit in include/linux/netdevice_xmit.h. On
-!PREEMPT_RT it is softnet_data.xmit, and on PREEMPT_RT it is
-current->net_xmit. That gives the task-local behaviour you want on RT,
-and keeps the counter on the already hot per-CPU line everywhere else.
-The struct already holds recursion and other nesting counters such as
-sched_mirred_nest, and it seems to have spare padding.
-
-Could ipv6_rthdr_recursion live there instead, with small accessors
-next to dev_recursion_level()? Then the combined checks in
-lwtunnel_input() and ipv6_rthdr_dst_input() would read a single
-cacheline on both configs.
-
-The per-packet cost has not been measured, so this is a locality
-concern rather than a confirmed regression.
-
-[Severity: Medium]
-Is the routing-header receive depth left out of the egress recursion
-checks?
-
-Only lwtunnel_input() reads current->ipv6_rthdr_recursion. The egress
-guards look only at the xmit counter:
-
-net/core/lwtunnel.c:lwtunnel_output() and lwtunnel_xmit() {
-    ...
-	if (dev_xmit_recursion()) {
-    ...
-}
-
-net/core/dev.c:__dev_queue_xmit() {
-    ...
-		if (dev_xmit_recursion())
-			goto recursion_alert;
-    ...
-}
-
-net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
-    ...
-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-    ...
-}
-
-The IP_TUNNEL_RECURSION_LIMIT checks in include/net/ip6_tunnel.h work
-the same way.
-
-A remote sender can build an SRH or RPL header whose segments hit
-non-loopback local or anycast routes. That allows the full
-IPV6_RTHDR_RECURSION_LIMIT (9, or 5 with KASAN) of nested frames:
-
-ip6_input()->ip6_input_finish()->ip6_protocol_deliver_rcu()->
-    ipv6_rthdr_rcv()->ipv6_srh_rcv()->ipv6_rthdr_dst_input()->
-        dst_input()
-
-The last segment can then resolve to an ip6_forward route, which is the
-normal SRv6 transit case. Egress then starts with dev_recursion_level()
-equal to 0, so it can use its whole budget on top of those receive
-frames:
-
-  - up to XMIT_RECURSION_LIMIT nested __dev_queue_xmit() levels
-  - lwtunnel output encap
-  - up to IP_TUNNEL_RECURSION_LIMIT tunnel levels
-
-The comment in include/net/ip_tunnels.h notes that tunnel levels use
-much more stack per level.
-
-The commit message says:
-
-  Do not increment transmit recursion for routing-header handoffs,
-  preserving its egress budget and socket output decisions.
-
-It only claims a combined bound for the rthdr and lwtunnel input pair.
-
-Before this patch, the egress budget was only used from a shallow
-receive stack, or under lwtunnel_input() nesting, which already counts
-against the xmit counter. With this patch, the worst case is the rthdr
-receive frames plus a full egress chain, and no single limit covers
-that sum.
-
-Could that combined depth still overflow the kernel stack, which is the
-problem this patch sets out to fix? Per-level stack usage has not been
-measured here. So it is not confirmed that 9 rthdr levels plus the
-deepest egress chain actually exceed the stack size.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318%40certik.com
+In the SELinux case, Landlock would enforce the task's restriction on
+using CAP_MAC_ADMIN, not decide what a security context means or
+whether SELinux policy allows the operation. SELinux would still make
+its own policy decision. I'd keep SELinux in scope for the design
+discussion: the goal is to mediate the task's use of the capability
+without changing what existing capable consumers see or how SELinux
+makes its own policy decision.
