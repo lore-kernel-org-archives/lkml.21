@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797664626;
-	b=wYa/txVxKnZslgmcm6xzSW9ofeiD52N4Wb5DOvI+QMSTFNNsgBB/7kYboWomK1okWbBi
-	 AxPUA60jac/GScIHeid+XzmVEYlvnPTmwzfHe3Xvhx2T+URuZJGaXUj7h9OJ8QP/gRc3k
-	 F7efhVIJN4oPO4/+pDsC4sUZyMRChrCcGmJ8v3fyGyJkPEl5wg16gNGWI/hTVgic8dval
-	 FN1yQHxIe0Gk0LGkVNcXCbzjouekx5EUUZMzZ1M7A0AFpX4DQOEeQdT5IFiD8jyjG9991
-	 mjEDG3mr8DwcqqkoKY3YwBzyh+PvBpGGoV6hdhLJsqJdGEolGtOhUrImX/vSvAwYMoA==
+	t=1797665000;
+	b=uI2j/4Cs527fzuvrOQo9Lz90mowperzuUXrn2sFQvwCBijp0tL3kjJ5WHbBNEEbMp1Ko
+	 G4PD/a7fjfgvXb9r1qz8K/umyvh1OAdnh7q0rM0PuX1qo0Fh6ULIXpLrFWEUEOdBbCqye
+	 w+Gn3hjez/qsE6nyqpJhEVv4XBzcz7AMqOFSlAxe0vkckHNlN/FkNPY5pYB4rvUSTZhW2
+	 Vws+IXT0UaLrNnC21qmUb7lDL46S4ORGV4bSKLP++0h5zUzsLYurYl7Qd5bF+AKRjIw+k
+	 FMvu0SGZiapaA167GGN8nWXPDuuy2Hd0gr6SfVaubRPLpL6hPL0CWWEqf1/lbxcgpBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797664626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665000;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
-	b=OPd52yZXyM4DtUp9jb2WVcpdxOMiOyBWyQQjWh96ZYOG91GpK1OyfZQLW9/54SDvG44V
-	 VSwkpurzxK/5nLOrA5/DgkU2CFcItz0IH9CHp2vTQAewxim302iHHxBbL1JpPxAjzKBXC
-	 DN4yJspSysWQQaa3kgkquHv+XLBTNgN409F8IEedYzvR5N68scEFwLWFxOmL1BE+ENYRe
-	 CkU6kMei2lmRdIfmSwT9whk/1QOK1nSOBIZj2l/JGBEhijQ5BSZ700uyZL9NVLt3bFrOn
-	 10bgPJtCUYXOp1xx1Gs80oH9LMVKZgd8IiK2fkni7AKkMOaENMJTEdLR7h1DBfdY3pg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=;
+	b=K5xzAv6Wo6TORIm5ke1YSOZiJQWAA/L22172nvORR4dgPtqCRrjK+xOVk4guxYXt4BBr
+	 4F243IBnTq6Sa0O0tFKarT1XTxlCabWScBp+YAqqrubTe0NJTSinjDWXQE7vZZrGSyyqy
+	 SU4BKMHzUKifsReePMau1TTaMp4vNgTTVOhLWJ7KD0FzcsU1DX1L5YDzrjtMVVwXCI7Cn
+	 ilpmnCrmiNE/TTW5bQWxYlEcYreUP5Guy1syur3IObOSGGiZssaUVE7pvmsJFz9RzGKLL
+	 KlJ/MuNE9C2i9+vLT9pXqlf++kYtsjp+D//LLsEDB225X3/vkc5Z5/9SwCzllf+1YIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="cGG8ns/F";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7ORfBiP;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC62606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:17:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC62606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDE4606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CDE4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cGG8ns/F
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ed8035aad4so746008f8f.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:17:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7ORfBiP
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8643e92736eso1741367a34.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:23:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797664623; x=1798269423; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
-        b=cGG8ns/FUX3EohCrLpoWAbGVGkZm7ZHm7lG4FySDgbriz7mYMJK3ovg5M/NvXMnb6u
-         Dv/Q0rHfCrTD7ET8FQkHHcNauXPYnc1920MzPQjFFV1nTGt1eq1qCjBrZpAax+4ibSmh
-         2d2i4/nyIbOvWnHbu0wC0gtHanmfKI4ukLUkk0JRMZ0UKHDxdhv2xHf2GxIwRm8dpXYn
-         g4hv0F0LtpHYw+9+PFsBCoqw4ySTRVXuHsnr26nvUMi2hTlm9pLgrb09aPSEi6bTj7dQ
-         uSC8uBI1xdHd3pRYcxSdo8jiz5N3ZL6JzgJ/DNYKCHH73nHlIQblyzOxD7FgUwgCNBI/
-         1HXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797664623; x=1798269423;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797664999; x=1798269799; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VP2d0w+tQnMeXkYO3i4fBqwIuj6/hh5o0A9ODFK4vnU=;
-        b=fmTtjua3pMOAioAs2K/LYaPU6RK9AWt0sNqzgfrnwTKiuQLXzW51hLwEV4ZRGIr/yK
-         8zFgzv3Fw+te+MH0t77dz3SxOVl/X/wFHor50F2BGpYOnvUgQjxloBImorQe4wDZz2gK
-         u2VZj6RTetRm/7c2g+DTuhL117ehBQ+BW+Y7c51wS3ktDRAeReahUE0cpQClY2XiucZf
-         ++ChNP/hYiNgLxwzP9mpvs2Gp2956GaBJXS/nnwxJT/E0UxArBAa3sLICly+ULWUnfBt
-         eFSnPaNhNr8zTYpY4cA/HzdbXjA11Q4+cuehkKP4T1GQ8IfVipeNdJKnA1ln89pXLWEH
-         TkqA==
-X-Forwarded-Encrypted: i=1; AL+hErHr55p3Wy+MX3YMmfMkpxP60OlzzYMJXi9BLW372362n5y8/c4miI9o3StAvqF+faLnHG9t/g0aOMOjshM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdcV2JUQkfn1JaBVQG4TAc3OyvGwFmDyHIO8QUJtOPwlhmStLP
-	5KrbcRZCSzCi7p/44XMcIZ+PZmszYN12CpMMumo2iQ6Scf2STnh13Hlo9trcYZ8cY1Y=
-X-Gm-Gg: AZFdTZeRoiqdCq705lZ3s9CaaESoaHcHhTevzEWd6RY6GPGN3szWWNfpsZB4+lNGKkj
-	5PSxrbbVFtlXtJRannlrLBuAaB4mBRtczeyZqFh8tTYzl0UWELh2G6w9uHTwtD+cqyKXuuvcXeE
-	n5g5d7D3kE3mK30uvFgbNL3tvlbIf0gckVuWWO62mMCFn3xCl5Rb5Ho3N3nHWxI0OD1VKYAAAff
-	lGwRgyg/o0mtTfbSCdKKCkRu93LD73Hw7wRUcV389JmWQJf/RXzgARbgB5FF1R9yO9BX5gJobvh
-	NQTLqyo6Z2Ix73bgUwVx1gVh+GhfN2pnnyqdRHp0E28ngpOPAwBqorB7shC6oNOX4PD0j7IN8Yy
-	FbCCaoN/ExgNJFEskNaPjaqDfOWAoGFhYP6V8vyFIWxhNREzlXStnKPtrysz1qIVBnqPL5Qz6TU
-	HwO6Mnb8QVLvXryzQhQYjzkYc9Yrm3BETvSonpcHRTejBqbWY2s8ho4RNw8TV9VhhFLMOCyVaaC
-	wygEvt2gkgmNk/SeIbkNIHkPg8BNtpXF2OvoX5cT+M34pbQdKdDvxH9ySRt8Bx0K6Ma08tPXLBI
-	lRbvHRuGtzckVU13y1eDfIICppoOH2mmxraHouaT6nmE1lPiscgRow4VjBAt
-X-Received: by 2002:a05:6000:3106:b0:4a6:d298:832c with SMTP id ffacd0b85a97d-4eef6cd2beemr1020972f8f.31.1797664623159;
-        Fri, 18 Dec 2026 23:17:03 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm1476730f8f.23.2026.12.18.23.17.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 23:17:02 -0800 (PST)
-Message-ID: <b05d854c-7238-44e8-9352-5fab3ce94599@linaro.org>
-Date: Sat, 19 Dec 2026 09:17:01 +0200
+        bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=;
+        b=z7ORfBiPUJs9FGO4r2E8mVuOhn0E3TaL+iNOLBDoJU6gzchfDdTzlTR+lDaWmvmOgg
+         SFH6ZB+M94q6C7u2LHWVrFmgqsp+pTzlHBzLr6MYkPl2cYzroiHckorMh9FbpCD/oNCa
+         Pnfbzy0M06mSe6y6eFwncx//cQRBLPLMdrJ7Po94YZ8BF3tanMYKDK3UtKyKAa6UoD/U
+         SP7DthGG71FQbzRH7u0t2Sp6LMUMZ7azFHmbpBzeoxY6z25eN05G+vDcmNu9lsJwAIft
+         US2lRgJvdtHpCWTJwQ+sBR+2Fcudtv7zZ6R4PBbJ+7vaUNXXXVBW6oELudFLxNFmO3BA
+         TgQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797664999; x=1798269799;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=;
+        b=gdsTed6A75b5bkCKV8uCqAzWFjTR8MzOzoStw8MvFsc3+6f5e0iUZN5mj/DS+VGlVL
+         0yvxCZrcJ/7nMCvz+AoYHmC2Nix5TKBbSuc5GasLcD8DmLa5mVeWorqpjilaAUcsfwzW
+         bauAx9oq2neFQHjhhBXi+D4PSwa00MXjUAb3MEJFrX/ngXXtyODZ0E88P1BygiUrwrmm
+         EffeTmHhvMPAuyx6KcJtQFLtESZ7dgoTgrxeUELtEs6I+va7gYS/jNN9EMlswqA8d8C/
+         sjP98Uep9tb7IdxfiugZZergopnnwIpR6P/6h5xQtqCZQhuK8BIgax1SQ0cWdLtzh+4o
+         T/MA==
+X-Forwarded-Encrypted: i=1; AL+hErGoz3gTx6+VR1DEN4TW1RbsGOAjCnFwV+dQ9CDFjzQcF7jcNwVwnSgO741YQTp4isa7H6l4AAtFM64ApqU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWRFTMVV2eaIBsTy89QpMjKlfMlA+c6rI9c41asP3zFp1m3eUr
+	JDd/rY5SUChk7xlMCeve03ccPDoiyv0VWy4uwe038gztjE6qZ1WS7bsA
+X-Gm-Gg: AZFdTZd6G3IYi8IZVKTimUfyUw6JgNeLNetOBTH2i1UUXEV3FNS1WLEZxfsGdy0x+Hk
+	aGJ7R4MvQJmfU0SsF2rpDlhIpQjqXsk/jEeXNTQKtQINy2wfXApzCUUKIdPI3YtxRfHAKp7y6oW
+	NLJhjMsH/2QgjOZk94bpJ03+cHhQXvyGhCxIsmDIi6CsU5LzLX96mWUnu9wdUk1mhw2u/MCIH2k
+	TgWxvub81OUm2a7hFOqTMSWPMmK7JgQZ5Is4ByrBi+9vxxP1wrBERw5F4ON60ThlVBYe/TyKJLp
+	Yq3Xe+kp2YHYs/axMc1lny5k8vWmyuwEsv2dSCevH276uAZw2wCv+tyCSeOooy2GiltkAc1gYFg
+	nM7+Ny/MYuc0hr0ixrRlRcMKN+SU3KaHj/NtjP/52PlgjOlsbfb/DNQhNNSIziYmFggUi7LB34X
+	Ew0O/wuFZlBLbs+j9ciXslHREUTHwOAVCraOcnxIzYVCmSSn4E8iVwnu9a0cEDEAdTPHaJCC3mJ
+	8+4QNwDz46F2bZ3fa3v4ESV5gkTM9UdxXAHbbyttCrbHfT4CBYd+eAOHqDa9C8ASVF9ucNgVniR
+	L1i6bDsTrpOt6gwmlwHV3pqR/DA0BOoml0xUHM0tUgdGU3EC4AM7g33T348ZNUFeEFMcm2MiV7S
+	18kXz3zYLmI6yMU5tzsKaRDXJxg49HSJtLygBkP7RoHnsUuJO3RX2SsUiPZsM+v9W9OlN61uKgy
+	wZR/s/SSa4GMUysAq0OIpThv794IV6IOHrGx6vipPZNjCYmU2mnWfHLeGvCs3765vRlyyV/2PG4
+	22LZm9lfFJh/lCSCD/ezn/h
+X-Received: by 2002:a05:6830:411e:b0:862:a48e:24c5 with SMTP id 46e09a7af769-8664ba646a7mr899814a34.7.1797664999007;
+        Fri, 18 Dec 2026 23:23:19 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664cfffe60sm1055416a34.2.2026.12.18.23.23.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:23:18 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Sat, 19 Dec 2026 00:23:07 -0700
+Subject: [PATCH v5 2/8] dmaengine: sun4i: mark lockless accesses to the
+ physical channel owner
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,72 +95,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
-To: Brian Norris <briannorris@chromium.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>,
- kernel-team@android.com, google-soc@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
- <ayVn_tMn2vUQ8Z0C@google.com>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <ayVn_tMn2vUQ8Z0C@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-2-7f67d9962409@gmail.com>
+References: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com>
+In-Reply-To: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Emilio_L=C3=B3pez?= <emilio@elopez.com.ar>, 
+ Maxime Ripard <mripard@kernel.org>
+Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
+When a physical channel is released or reassigned, the interrupt
+handler can read its owner concurrently with the update. Writers hold
+the device lock, but the handler reads the pointer without that lock.
+The compiler could reload a different pointer after the NULL check.
 
+Use READ_ONCE() to take a single snapshot in the handler and pair it
+with WRITE_ONCE() in the allocation and release paths. The snapshot
+identifies a candidate owner; it does not pin the channel assignment.
 
-On 12/18/26 7:06 PM, Brian Norris wrote:
-> On Fri, Dec 18, 2026 at 03:46:45PM +0000, André Draszik wrote:
->> A dedicated mailing list for Google Tensor SoC development is now
->> available at google-soc@lists.linux.dev, archived at
->> https://lore.kernel.org/google-soc.
->>
->> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
->> alongside the existing lists.
->>
->> Signed-off-by: André Draszik <andre.draszik@linaro.org>
->> ---
->>  MAINTAINERS | 1 +
->>  1 file changed, 1 insertion(+)
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 08f70fe7acaa..409e4e1b0fe7 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
->>  M:	Peter Griffin <peter.griffin@linaro.org>
->>  R:	André Draszik <andre.draszik@linaro.org>
->>  R:	Tudor Ambarus <tudor.ambarus@linaro.org>
->> +L:	google-soc@lists.linux.dev
->>  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
->>  L:	linux-samsung-soc@vger.kernel.org
-> 
-> Since we'll have two soc lists (Samsung and Google), does that mean it
-> doesn't really matter if Google SoC stuff all goes to both, even though
-> there's a pretty distinct line between "Tensor built on Samsung designs"
-> and "Tensor built on Google designs" SoCs (and therefore drivers, DTs,
-> etc)?
-> 
-> As a developer of "Google SoC" stuff, I don't care -- I probably want to
-> see both. But I wonder if a developer/maintainer of "Samsung SoC" stuff
-> would think differently about the non-Samsung-Tensor work.
-> 
-> Or maybe I'm thinking too hard. Information overload is the default, and
-> everyone always has to apply their own filtering (manual or automated)
-> regardless.
-> 
-> If we did care though, I suppose we'd want to split the MAINTAINERS
-> entries.
-+1 for the split, otherwise one ml entry is enough. The idea for a
-dedicated google-soc list was to not pollute the linux-samsung-soc
-list. Keeping both under the same MAINTAINERS entry defies that.
+Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+ drivers/dma/sun4i-dma.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Also, google-soc is not a subpart of linux-samsung-soc, like
-linux-samsung-soc is for linux-arm-kernel.
+diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
+index c877defeddfe..776b3951ea1c 100644
+--- a/drivers/dma/sun4i-dma.c
++++ b/drivers/dma/sun4i-dma.c
+@@ -322,7 +322,7 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
+ 	spin_lock_irqsave(&priv->lock, flags);
+ 	for_each_clear_bit_from(i, priv->pchans_used, max) {
+ 		pchan = &pchans[i];
+-		pchan->vchan = vchan;
++		WRITE_ONCE(pchan->vchan, vchan);
+ 		set_bit(i, priv->pchans_used);
+ 		break;
+ 	}
+@@ -339,7 +339,7 @@ static void release_pchan(struct sun4i_dma_dev *priv,
+ 
+ 	spin_lock_irqsave(&priv->lock, flags);
+ 
+-	pchan->vchan = NULL;
++	WRITE_ONCE(pchan->vchan, NULL);
+ 	clear_bit(nr, priv->pchans_used);
+ 
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+@@ -1128,7 +1128,7 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
+ 
+ 	for_each_set_bit(bit, &pendirq, 32) {
+ 		pchan = &pchans[bit >> 1];
+-		vchan = pchan->vchan;
++		vchan = READ_ONCE(pchan->vchan);
+ 		if (!vchan) /* a terminated channel may still interrupt */
+ 			continue;
+ 		contract = vchan->contract;
+
+-- 
+2.53.0
 
