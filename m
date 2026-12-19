@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606675;
-	b=ivq31Xa/+dSSx4uzaMOlEBqOYc/eL61GZl8t3VLfHGPzmh4l6w89PbhqFrs/GLD72t6E
-	 fHwoXS/KZ/YJ3viZvjL1dNifrbO59T2kWHpux4amRRVX6Vl5Bcw5zxMDVIwQyFSOwlSPi
-	 39Fll2hvWBfP+Xs1NuDZHdj0HEi3LaLo1NGzv45c68NCy+EXPSQ6by080v5gNPQRBCRtj
-	 /aiC+lpsEv1dMw3PRiUcpsPeaWnAY9cq0nEUHO97FTv4Kc4F/AX2NUetKWcOW/JabT3lU
-	 PrEXY3yb15vgwx1mqj0HbKJ1MpV2VhpM9V4UnuaO1ruan7jba3hwlb7spLemlWbJR3A==
+	t=1797606676;
+	b=a+z79SNkKSNRJX/s6LqkJZAyGeWYKvN/hE2ccjaV8y+EjqucTmpRjVMwaxI59uVEDq2c
+	 ezhZzyCWszjxHr5s0/TQ13HHutdLO5xtecLVdODo0Xej9tCHGHbNoZpSQrwAX/iMbN7RW
+	 ijtAtj4f83R8jLxQYGFaJbvqtxSqnKrmH7hzS3ZJM1EZaK4NjcL9W4qbUyAfKmKimfs7K
+	 ix+VoaH8+CA6twmcgjcTJsvCiGCJiFDWBAswon/1l5cNTZ49nzwZ4tvAXrKIxEDMEZrfr
+	 xRgij8bLauGT0heYpfuWOs4uwpq1j48xe+IrBVtiTGt607rBBEHQubTIqCh+JECbKQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606675;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=woy2Anu7YR/hQvxiY2W39xE0KLz6G09Fu6FlgsL6t/4=;
-	b=w//qTtMVW/UcCImo3hPxsjEFIwTZY6AqXSFJxDF+4An0IFyQOsfeQ3DJsMHNC0B4DT9c
-	 iiBytbQ6YONkHUWI6iMQgdRAgtEoi1nSYUo8F7Y2DLPfx82a1DsWpKxW2sij3+cCfF1vu
-	 ttmKnNbsr7EaORwMwXi3LEut07BK0HJqdKSspWn7z1UtKdZgLsqwxuE6o3REmw8r/7U4K
-	 HtXr3omSSO3Zr+Gs5lwaoTZi22X8CPlaWoCacCMUVCYAHHwqa0E6Qp/MADM0rfvauNAez
-	 jNTScHPLV0cOJAP/34eSIdrAYa+jl0U5JP8ozOOPfM0do3Yi+rsG/+uh6MLqm5Nf93A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606676;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=C1Dw6RNhtspEvA4fKIsR07tw4S2KV23Qmz2qUy3YUu8=;
+	b=YicO1o3IRk42OAfWZSrrZxR8IMQKaZ2fRWRD9uVJ8Zy2D3P514iUKDXlM8GutQP9BVUe
+	 L0mYuq+mL+Kd05cTufKQ0/dVaG4rR6HVB9joVInwfYTh/P25uboSxXJUBljqYuKFScvy0
+	 DPcwQ9Pkyr/v6+36vypD45Pq8WRV7MYfohhGC+C8gUF8kh+mmlPm5BCLivPcn1ye2dfsM
+	 CTbt/DGNcpYfZ84vHjIPG1mRe2QSrE4NwFvH+Btk876X99qX9oUK+SH1aKYJsFZdyn+Kl
+	 u7YwuC8HMYuyv+oArqohuJcO+u2uYtY9+FDE5LWqlpC2VlnfEE91FzOcXB+06hPldsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IBHzCEyX;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=kLXk1ptJ;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=chelsio.com;
+	spf=pass smtp.mailfrom=chelsio.com;
+	arc=none smtp.remote-ip=12.32.117.8
+Received: from stargate.chelsio.com (unknown [12.32.117.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8654C606A680;
-	Fri, 18 Dec 2026 15:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8654C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=IBHzCEyX;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=kLXk1ptJ
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEeh9m2520022;
-	Fri, 18 Dec 2026 10:11:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=woy2Anu7YR/hQvxiY2W39xE0KLz6G09Fu6FlgsL6t/4=; b=IBHzCEy
-	XID23rgJUFy3xaWf8478Oe8Ft/gwOJSCKBM4qdFcy9eAiM4GqS0MZOYlNUaBXsuP
-	zZfsrG3wQtTBWJthD6vFg7J0kIDKxq9s7U8uxmBYYcSCFSe3jk6GmOBuVDjOpYR+
-	tEY+MLuUvwHh1DjhQXqFQ0b5bNoN/jj33y2rH4B7NYnbgvKkVfT4LG10i1/MAH22
-	zJv1SZk5To4oGh4qvyh3nd5h1KNP4fxZZ42Fu2bb56eogSbn/gGbwsTIUyHkPS28
-	TJlvtHk8C84Wk8BaI/WN1YmHsNkg44p4dRWYzZCgo3/h1qy+uJsnu63EF74C9vim
-	6QbQZq1dhUuWw0A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=woy2A
-	nu7YR/hQvxiY2W39xE0KLz6G09Fu6FlgsL6t/4=; b=kLXk1ptJoEG6HEOspJRJP
-	zSBi1w5d96GT3otjH/bwACNd/FlMYvZku8XicmmVH2M3vANX1V3RIkRHwWdKfqYI
-	PQyL8uPy0/s1ad3lP2dli3CcqHWmtQ/Mf9X1YFCEODgxmtWydQuSmxbjts+bVXOT
-	8p78ZxAUOTQ54ubItCtn/u3eaBKkfKabSxo/JCrUn2a21Y+IEzbjegPDwTYpq2DN
-	84ZCCkkYeNqnpHLamJ4ve5XuJ8WDa4UrvF1ZTZ/TysAtftjIqZt8soMZiHTsuMW7
-	WtkzOhH4byw05cDLPOx4thgsh0RAKaqh06bosJiLM/kqJyl/c4TSGc6ASTPInk0o
-	g==
-Received: from nwd2mta4.analog.com ([137.71.173.58])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jmc6t0nsr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 10:11:00 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BIFAxP4032683
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 18 Dec 2026 10:10:59 -0500
-Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
- ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:10:59 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by
- ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 10:10:59 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 18 Dec 2026 10:10:58 -0500
-Received: from HYB-e1y2fvUQ3cx ([10.66.6.192])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BIFAhNf011065;
-	Fri, 18 Dec 2026 10:10:45 -0500
-From: Janani Sunil <janani.sunil@analog.com>
-Date: Fri, 18 Dec 2026 16:10:21 +0100
-Subject: [PATCH v3 01/21] dt-bindings: iio: adc: ad4170-4: Restrict
- AD4170-4 only properties
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E205606A6BD;
+	Fri, 18 Dec 2026 15:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E205606A6BD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
+Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqL010982;
+	Fri, 18 Dec 2026 07:10:40 -0800
+From: Potnuri Bharat Teja <bharat@chelsio.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+        pabeni@redhat.com, andrew+netdev@lunn.ch, richardcochran@gmail.com,
+        ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
+        horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
+        harshitha.vr@chelsio.com
+Subject: [PATCH net-next v7 11/15] cxgb4: Add T7 support to the filter infrastructure
+Date: Fri, 18 Dec 2026 19:40:38 -0500
+Message-Id: <20261219004042.1464496-12-bharat@chelsio.com>
+X-Mailer: git-send-email 2.39.1
+In-Reply-To: <20261219004042.1464496-1-bharat@chelsio.com>
+References: <20261219004042.1464496-1-bharat@chelsio.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,189 +53,411 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-ad419x-release-v3-1-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-In-Reply-To: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-        =?utf-8?q?Nuno_S=C3=A1?=
-	<nuno.sa@analog.com>,
-        Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Ana-Maria Cusco" <ana-maria.cusco@analog.com>
-CC: Conor Dooley <conor.dooley@microchip.com>, <linux-iio@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>, Janani Sunil <jananisunil.dev@gmail.com>,
-        Janani Sunil <janani.sunil@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797606622; l=4283;
- i=janani.sunil@analog.com; s=20261203; h=from:subject:message-id;
- bh=BDrtBdq32dRntfwfZSqvWLkK4FNoWGF7QcDPVJvJOlk=;
- b=vBFROkktqza/IIufITyWj6VMTiYlG8TanxDntzhYOUiaS27042SzsHkcIsGXwWyL8059xDTNV
- g4B9eWnfUsADq4IxXx4MqX45EBZQ2cG6s8UrmjlQ5W+zDCgzKQVi4Pv
-X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
- pk=h+uqDH4ldx3bt0zw9RZa0Mu1beWoTg6aZNNxzE7vim4=
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: kCd6ZErBhSiHwGC_v326R93wJiNqjXPA
-X-Authority-Analysis: v=2.4 cv=QKD91QLL c=1 sm=1 tr=0 ts=6b254d04 cx=c_pps
- a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=XYAwZIGsAAAA:8
- a=gAnH3GRIAAAA:8 a=Qyih8GyCSG-s2pXpmdYA:9 a=QEXdDO2ut3YA:10
- a=E8ToXWR_bxluHZ7gmE-Z:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfXwb3RmdcQ8xEm
- ClA1JJVVIkxEyVPkVhRugH5QHrwU1rQWMsr2DAFfiRHQ3HHuiCCvRQt+Zuhf11AtrI4Sg/j2Wr3
- IxnHT+uyuw14Sv5n6N1MvKv/lguuU2Tw7tuRRgjXG+vH3BdKc9MZ8iAwmrvuOROnHgjQPW4YB63
- 3jIL2dw3W3YoSyLY4Dl7mHaN1b9HHLuG2XEsqzqqvgG+bdEWQnBwzYyGssiiGYZe+3ZIdEpIWxC
- qmJAZPXDSg9awnxUEPfDekPWKYxVBUTNu5qoJ+3xH3Vud4Wini2tEkFyI/IaJTdl5/QgArSUG9P
- rIPQNtNdbxTdKZQnP59QGBawSnuf7v4nzrMuzxQCyEA6/ZsoeM6Vtt2GXj3OJ7gRlUIGvnb0Dy8
- HplMeUK+yZpAqkNicTP4bNkCGPC+7M3SvGT7jshrS3A7dqndz9P9cJmv/2tYh+MVL8ONxhAFtwo
- KN1yEktok2F+uvcCzMg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MCBTYWx0ZWRfX1uWKafwbCVPT
- 86+R+cwVJepc9RUn2KpfFeu5S7Iky7OQrZ/PaPgCeydBNO3MjGksKH7A/TbzhbQv2R+T4E9sCgX
- uqHzTFvq0fOdHWH0Dm013jc5/HFAZhlC+FfZ8XdRyDRlYyKw7PAe
-X-Proofpoint-ORIG-GUID: kCd6ZErBhSiHwGC_v326R93wJiNqjXPA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
- phishscore=0 adultscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180060
+Content-Transfer-Encoding: 8bit
 
-The binding also covers AD4190-4 and AD4195-4, which lack the integrated
-DAC, the XTAL1/XTAL2 pins and the third and fourth excitation current
-sources of AD4170-4. Gate all three on the compatible so only AD4170-4
-can select them.
+T7 changes a number of filter related register fields, firmware work
+request formats and CPL definitions.  Update the filter code to use
+the T7 encodings while preserving the existing behaviour on earlier
+adapters.
 
-AD4190-4 and AD4195-4 also cannot AC excite a bridge through their GPIO
-outputs, their CHOP_ADC AC excitation codes being reserved. Require both
-excitation pins and both nonzero excitation currents for AC excited
-bridges on those devices, so that chopping of the IOUT0 and IOUT1
-excitation currents remains the only AC excitation mode.
+  - Use the T7 reply channel and queue number encodings in the
+    CPL_SET_TCB_FIELD requests sent for filters.
+  - Validate filter specifications against the T7 TP filter field
+    bits, which moved by one position in TP_VLAN_PRI_MAP.
+  - Build hash filter CPL_ACT_OPEN_REQ/CPL_ACT_OPEN_REQ6 requests with
+    the T7 CPL layout and T7 filter tuple encoding.  On T7 the Tx and
+    Rx channel are a single channel carried in opt0, set to the TP
+    channel of the filter's ingress port, and the legacy opt2
+    RX_CHANNEL field is left 0.  The egress port of a T7 switch filter
+    is written to TF_PEND_CTL1/2 in the TCB instead.  The requests are
+    zeroed before they are filled in.
+  - The hash filter request skb is sized for the largest request.  It
+    was sized for an IPv4 request, smaller than the IPv6 request built
+    in it.
+  - Treat CLIP handling for IPv6 filters and the hash filter
+    configuration checks as T6 and later rather than T6 only.
+  - cxgb4_create_server_filter() decides whether to match on the
+    ingress port and protocol from the per chip tuple shifts computed
+    in t4_init_tp_params() instead of the T4-T6 TP_VLAN_PRI_MAP bits.
 
-Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 81 ++++++++++++++++++++--
- 1 file changed, 75 insertions(+), 6 deletions(-)
+ .../net/ethernet/chelsio/cxgb4/cxgb4_filter.c | 243 ++++++++++++------
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |   8 +-
+ 2 files changed, 175 insertions(+), 76 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-index da93213d12d4..ef5ca2ed8210 100644
---- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
-@@ -134,17 +134,86 @@ properties:
-       maximum: 8
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
+index 657d96b9e2f6..9d9c780de66f 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
+@@ -66,9 +66,14 @@ static int set_tcb_field(struct adapter *adap, struct filter_entry *f,
  
- allOf:
--  # Some devices don't have integrated DAC
-+  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC output is
-+  # not routed to the multiplexer either, making mux input number 20 reserved.
-   - if:
-       properties:
-         compatible:
--          contains:
--            enum:
--              - adi,ad4190-4
--              - adi,ad4195-4
-+          not:
-+            contains:
-+              const: adi,ad4170-4
-     then:
-       properties:
-         ldac-gpios: false
-+      patternProperties:
-+        "^channel@[0-9a-f]$":
-+          properties:
-+            diff-channels:
-+              items:
-+                anyOf:
-+                  - maximum: 19
-+                  - minimum: 21
-+
-+  # Only AD4170-4 can be clocked by an external crystal. The other devices
-+  # have no XTAL1 and XTAL2 pins.
-+  - if:
-+      properties:
-+        compatible:
-+          not:
-+            contains:
-+              const: adi,ad4170-4
-+    then:
-+      properties:
-+        clock-names:
-+          const: ext-clk
-+
-+  # AD4170-4 has four excitation current sources. The other devices have two.
-+  - if:
-+      properties:
-+        compatible:
-+          not:
-+            contains:
-+              const: adi,ad4170-4
-+    then:
-+      patternProperties:
-+        "^channel@[0-9a-f]$":
-+          properties:
-+            adi,excitation-pin-2: false
-+            adi,excitation-pin-3: false
-+            adi,excitation-current-2-microamp: false
-+            adi,excitation-current-3-microamp: false
-+
-+  # Only AD4170-4 can AC excite a bridge with its GPIO outputs. On the other
-+  # devices, an AC excited bridge needs chopped excitation currents on IOUT0
-+  # and IOUT1, which must be nonzero. The driver also requires them to be equal.
-+  - if:
-+      properties:
-+        compatible:
-+          not:
-+            contains:
-+              const: adi,ad4170-4
-+    then:
-+      patternProperties:
-+        "^channel@[0-9a-f]$":
-+          if:
-+            properties:
-+              adi,sensor-type:
-+                contains:
-+                  const: weighscale
-+            required:
-+              - adi,sensor-type
-+              - adi,excitation-ac
-+          then:
-+            required:
-+              - adi,excitation-pin-0
-+              - adi,excitation-pin-1
-+              - adi,excitation-current-0-microamp
-+              - adi,excitation-current-1-microamp
-+            properties:
-+              adi,excitation-current-0-microamp:
-+                minimum: 1
-+              adi,excitation-current-1-microamp:
-+                minimum: 1
+ 	req = (struct cpl_set_tcb_field *)__skb_put_zero(skb, sizeof(*req));
+ 	INIT_TP_WR_CPL(req, CPL_SET_TCB_FIELD, ftid);
+-	req->reply_ctrl = htons(REPLY_CHAN_V(0) |
+-				QUEUENO_V(adap->sge.fw_evtq.abs_id) |
+-				NO_REPLY_V(no_reply));
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		req->reply_ctrl = htons(T7_REPLY_CHAN_V(0) |
++					T7_QUEUENO_V(adap->sge.fw_evtq.abs_id) |
++					NO_REPLY_V(no_reply));
++	else
++		req->reply_ctrl = htons(REPLY_CHAN_V(0) |
++					QUEUENO_V(adap->sge.fw_evtq.abs_id) |
++					NO_REPLY_V(no_reply));
+ 	req->word_cookie = htons(TCB_WORD_V(word) | TCB_COOKIE_V(ftid));
+ 	req->mask = cpu_to_be64(mask);
+ 	req->val = cpu_to_be64(val);
+@@ -249,32 +254,53 @@ static int validate_filter(struct net_device *dev,
+ 			   struct ch_filter_specification *fs)
+ {
+ 	struct adapter *adapter = netdev2adap(dev);
+-	u32 fconf, iconf;
++	u32 fconf, iconf, chip_ver;
  
-   # Require to specify the interrupt pin when using interrupts
-   - if:
-@@ -198,7 +267,7 @@ patternProperties:
-           17: Internal temperature sensor
-           18: (AVDD-AVSS)/5
-           19: (IOVDD-DGND)/5
--          20: DAC output
-+          20: DAC output (AD4170-4 only)
-           21: ALDO
-           22: DLDO
-           23: AVSS
-
++	chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
+ 	/* Check for unconfigured fields being used. */
+ 	iconf = adapter->params.tp.ingress_config;
+ 	fconf = fs->hash ? adapter->params.tp.filter_mask :
+ 			   adapter->params.tp.vlan_pri_map;
+ 
+-	if (unsupported(fconf, FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
+-	    unsupported(fconf, PORT_F, fs->val.iport, fs->mask.iport) ||
+-	    unsupported(fconf, TOS_F, fs->val.tos, fs->mask.tos) ||
+-	    unsupported(fconf, ETHERTYPE_F, fs->val.ethtype,
+-			fs->mask.ethtype) ||
+-	    unsupported(fconf, MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
+-	    unsupported(fconf, MPSHITTYPE_F, fs->val.matchtype,
+-			fs->mask.matchtype) ||
+-	    unsupported(fconf, FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
+-	    unsupported(fconf, PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
+-	    unsupported(fconf, VNIC_ID_F, fs->val.pfvf_vld,
+-			fs->mask.pfvf_vld) ||
+-	    unsupported(fconf, VNIC_ID_F, fs->val.ovlan_vld,
+-			fs->mask.ovlan_vld) ||
+-	    unsupported(fconf, VNIC_ID_F, fs->val.encap_vld,
+-			fs->mask.encap_vld) ||
+-	    unsupported(fconf, VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
+-		return -EOPNOTSUPP;
+-
++	if (chip_ver >= CHELSIO_T7) {
++		if (unsupported(fconf, T7_FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
++		    unsupported(fconf, T7_PORT_F, fs->val.iport, fs->mask.iport) ||
++		    unsupported(fconf, T7_TOS_F, fs->val.tos, fs->mask.tos) ||
++		    unsupported(fconf, T7_ETHERTYPE_F, fs->val.ethtype,
++				fs->mask.ethtype) ||
++		    unsupported(fconf, T7_MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
++		    unsupported(fconf, T7_MPSHITTYPE_F, fs->val.matchtype,
++				fs->mask.matchtype) ||
++		    unsupported(fconf, T7_FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
++		    unsupported(fconf, T7_PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
++		    unsupported(fconf, T7_VNIC_ID_F, fs->val.pfvf_vld,
++				fs->mask.pfvf_vld) ||
++		    unsupported(fconf, T7_VNIC_ID_F, fs->val.ovlan_vld,
++				fs->mask.ovlan_vld) ||
++		    unsupported(fconf, T7_VNIC_ID_F, fs->val.encap_vld,
++				fs->mask.encap_vld) ||
++		    unsupported(fconf, T7_VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
++			return -EOPNOTSUPP;
++	} else {
++		if (unsupported(fconf, FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
++		    unsupported(fconf, PORT_F, fs->val.iport, fs->mask.iport) ||
++		    unsupported(fconf, TOS_F, fs->val.tos, fs->mask.tos) ||
++		    unsupported(fconf, ETHERTYPE_F, fs->val.ethtype,
++				fs->mask.ethtype) ||
++		    unsupported(fconf, MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
++		    unsupported(fconf, MPSHITTYPE_F, fs->val.matchtype,
++				fs->mask.matchtype) ||
++		    unsupported(fconf, FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
++		    unsupported(fconf, PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
++		    unsupported(fconf, VNIC_ID_F, fs->val.pfvf_vld,
++				fs->mask.pfvf_vld) ||
++		    unsupported(fconf, VNIC_ID_F, fs->val.ovlan_vld,
++				fs->mask.ovlan_vld) ||
++		    unsupported(fconf, VNIC_ID_F, fs->val.encap_vld,
++				fs->mask.encap_vld) ||
++		    unsupported(fconf, VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
++			return -EOPNOTSUPP;
++	}
+ 	/* T4 inconveniently uses the same FT_VNIC_ID_W bits for both the Outer
+ 	 * VLAN Tag and PF/VF/VFvld fields based on VNIC_F being set
+ 	 * in TP_INGRESS_CONFIG.  Hense the somewhat crazy checks
+@@ -993,7 +1019,9 @@ void clear_filter(struct adapter *adap, struct filter_entry *f)
+ 		t4_free_encap_mac_filt(adap, pi->viid,
+ 				       f->fs.val.ovlan & 0x1ff, 0);
+ 
+-	if ((f->fs.hash || is_t6(adap->params.chip)) && f->fs.type)
++	if ((f->fs.hash ||
++	     (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T6)) &&
++	     f->fs.type)
+ 		cxgb4_clip_release(f->dev, (const u32 *)&f->fs.val.lip, 1);
+ 
+ 	/* The zeroing of the filter rule below clears the filter valid,
+@@ -1292,79 +1320,139 @@ static u64 hash_filter_ntuple(struct ch_filter_specification *fs,
+ 	return ntuple;
+ }
+ 
++/* RX channel for the CPL_ACT_OPEN_REQ opt2 RX_CHANNEL field. On T7 the
++ * Tx and Rx channel are a single "Channel" carried in opt0, and the 1 bit
++ * legacy RX_CHANNEL field is deprecated and must be 0. T7 has up to 4
++ * channels, which would also overflow into CCTRL_ECN.
++ */
++static u32 cxgb4_hash_filter_rx_chan(struct adapter *adap, struct filter_entry *f)
++{
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		return 0;
++
++	return cxgb4_port_e2cchan(f->dev);
++}
++
++/* Channel for the CPL_ACT_OPEN_REQ opt0 TX_CHAN field. Before T7 it is the
++ * egress port of a switch filter. On T7 it is the single channel of the
++ * filter, which firmware sets to the ingress port for its own filters;
++ * the egress port of a switch filter goes in TF_PEND_CTL1/2 instead.
++ */
++static u32 cxgb4_hash_filter_tx_chan(struct adapter *adap, struct filter_entry *f)
++{
++	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++		return t4_get_tp_port_chan(adap, f->fs.val.iport);
++
++	return f->fs.eport;
++}
++
+ static void mk_act_open_req6(struct filter_entry *f, struct sk_buff *skb,
+ 			     unsigned int qid_filterid, struct adapter *adap)
+ {
+ 	struct cpl_t6_act_open_req6 *t6req = NULL;
++	struct cpl_t7_act_open_req6 *t7req = NULL;
+ 	struct cpl_act_open_req6 *req = NULL;
++	u32 chip_ver;
++	__be32 opt2;
++	__be64 opt0;
+ 
+-	t6req = (struct cpl_t6_act_open_req6 *)__skb_put(skb, sizeof(*t6req));
+-	INIT_TP_WR(t6req, 0);
+-	req = (struct cpl_act_open_req6 *)t6req;
+-	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ6, qid_filterid));
+-	req->local_port = cpu_to_be16(f->fs.val.lport);
+-	req->peer_port = cpu_to_be16(f->fs.val.fport);
+-	req->local_ip_hi = *(__be64 *)(&f->fs.val.lip);
+-	req->local_ip_lo = *(((__be64 *)&f->fs.val.lip) + 1);
+-	req->peer_ip_hi = *(__be64 *)(&f->fs.val.fip);
+-	req->peer_ip_lo = *(((__be64 *)&f->fs.val.fip) + 1);
+-	req->opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
+-					f->fs.newvlan == VLAN_REWRITE) |
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
++
++	opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
++				   f->fs.newvlan == VLAN_REWRITE) |
+ 				DELACK_V(f->fs.hitcnts) |
+ 				L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
+ 				SMAC_SEL_V((cxgb4_port_viid(f->dev) &
+ 					    0x7F) << 1) |
+-				TX_CHAN_V(f->fs.eport) |
++				TX_CHAN_V(cxgb4_hash_filter_tx_chan(adap, f)) |
+ 				NO_CONG_V(f->fs.rpttid) |
+ 				ULP_MODE_V(f->fs.nat_mode ?
+ 					   ULP_MODE_TCPDDP : ULP_MODE_NONE) |
+ 				TCAM_BYPASS_F | NON_OFFLOAD_F);
+-	t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs,
+-								      f->dev)));
+-	t6req->opt2 = htonl(RSS_QUEUE_VALID_F |
+-			    RSS_QUEUE_V(f->fs.iq) |
+-			    TX_QUEUE_V(f->fs.nat_mode) |
+-			    T5_OPT_2_VALID_F |
+-			    RX_CHANNEL_V(cxgb4_port_e2cchan(f->dev)) |
+-			    PACE_V((f->fs.maskhash) |
++	opt2 = cpu_to_be32(RSS_QUEUE_VALID_F |
++			   RSS_QUEUE_V(f->fs.iq) |
++			   TX_QUEUE_V(f->fs.nat_mode) |
++			   T5_OPT_2_VALID_F |
++			   RX_CHANNEL_V(cxgb4_hash_filter_rx_chan(adap, f)) |
++			   PACE_V((f->fs.maskhash) |
+ 				   ((f->fs.dirsteerhash) << 1)));
++
++	if (chip_ver >= CHELSIO_T7) {
++		t7req = (struct cpl_t7_act_open_req6 *)__skb_put_zero(skb, sizeof(*t7req));
++		INIT_TP_WR(t7req, 0);
++		req = (struct cpl_act_open_req6 *)t7req;
++		t7req->opt0 = opt0;
++		t7req->opt2 = opt2;
++		t7req->params = cpu_to_be64(T7_FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
++	} else {
++		t6req = (struct cpl_t6_act_open_req6 *)__skb_put_zero(skb, sizeof(*t6req));
++		INIT_TP_WR(t6req, 0);
++		req = (struct cpl_act_open_req6 *)t6req;
++		t6req->opt0 = opt0;
++		t6req->opt2 = opt2;
++		t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
++	}
++
++	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ6, qid_filterid));
++	req->local_port = cpu_to_be16(f->fs.val.lport);
++	req->peer_port = cpu_to_be16(f->fs.val.fport);
++	req->local_ip_hi = *(__be64 *)(&f->fs.val.lip);
++	req->local_ip_lo = *(((__be64 *)&f->fs.val.lip) + 1);
++	req->peer_ip_hi = *(__be64 *)(&f->fs.val.fip);
++	req->peer_ip_lo = *(((__be64 *)&f->fs.val.fip) + 1);
+ }
+ 
+ static void mk_act_open_req(struct filter_entry *f, struct sk_buff *skb,
+ 			    unsigned int qid_filterid, struct adapter *adap)
+ {
+ 	struct cpl_t6_act_open_req *t6req = NULL;
++	struct cpl_t7_act_open_req *t7req = NULL;
+ 	struct cpl_act_open_req *req = NULL;
++	u32 chip_ver;
++	__be32 opt2;
++	__be64 opt0;
++
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
++
++	opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
++				   f->fs.newvlan == VLAN_REWRITE) |
++			   DELACK_V(f->fs.hitcnts) |
++			   L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
++			   SMAC_SEL_V((cxgb4_port_viid(f->dev) &
++				       0x7F) << 1) |
++			   TX_CHAN_V(cxgb4_hash_filter_tx_chan(adap, f)) |
++			   NO_CONG_V(f->fs.rpttid) |
++			   ULP_MODE_V(f->fs.nat_mode ?
++				      ULP_MODE_TCPDDP : ULP_MODE_NONE) |
++			   TCAM_BYPASS_F | NON_OFFLOAD_F);
++	opt2 = cpu_to_be32(RSS_QUEUE_VALID_F |
++			   RSS_QUEUE_V(f->fs.iq) |
++			   TX_QUEUE_V(f->fs.nat_mode) |
++			   T5_OPT_2_VALID_F |
++			   RX_CHANNEL_V(cxgb4_hash_filter_rx_chan(adap, f)) |
++			   PACE_V((f->fs.maskhash) |
++				  ((f->fs.dirsteerhash) << 1)));
++	if (chip_ver >= CHELSIO_T7) {
++		t7req = (struct cpl_t7_act_open_req *)__skb_put_zero(skb, sizeof(*t7req));
++		INIT_TP_WR(t7req, 0);
++		req = (struct cpl_act_open_req *)t7req;
++		t7req->opt0 = opt0;
++		t7req->opt2 = opt2;
++		t7req->params = cpu_to_be64(T7_FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
++	} else {
++		t6req = (struct cpl_t6_act_open_req *)__skb_put_zero(skb, sizeof(*t6req));
++		INIT_TP_WR(t6req, 0);
++		req = (struct cpl_act_open_req *)t6req;
++		t6req->opt0 = opt0;
++		t6req->opt2 = opt2;
++		t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
++	}
+ 
+-	t6req = (struct cpl_t6_act_open_req *)__skb_put(skb, sizeof(*t6req));
+-	INIT_TP_WR(t6req, 0);
+-	req = (struct cpl_act_open_req *)t6req;
+ 	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ, qid_filterid));
+ 	req->local_port = cpu_to_be16(f->fs.val.lport);
+ 	req->peer_port = cpu_to_be16(f->fs.val.fport);
+ 	memcpy(&req->local_ip, f->fs.val.lip, 4);
+ 	memcpy(&req->peer_ip, f->fs.val.fip, 4);
+-	req->opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
+-					f->fs.newvlan == VLAN_REWRITE) |
+-				DELACK_V(f->fs.hitcnts) |
+-				L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
+-				SMAC_SEL_V((cxgb4_port_viid(f->dev) &
+-					    0x7F) << 1) |
+-				TX_CHAN_V(f->fs.eport) |
+-				NO_CONG_V(f->fs.rpttid) |
+-				ULP_MODE_V(f->fs.nat_mode ?
+-					   ULP_MODE_TCPDDP : ULP_MODE_NONE) |
+-				TCAM_BYPASS_F | NON_OFFLOAD_F);
+-
+-	t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs,
+-								      f->dev)));
+-	t6req->opt2 = htonl(RSS_QUEUE_VALID_F |
+-			    RSS_QUEUE_V(f->fs.iq) |
+-			    TX_QUEUE_V(f->fs.nat_mode) |
+-			    T5_OPT_2_VALID_F |
+-			    RX_CHANNEL_V(cxgb4_port_e2cchan(f->dev)) |
+-			    PACE_V((f->fs.maskhash) |
+-				   ((f->fs.dirsteerhash) << 1)));
+ }
+ 
+ static int cxgb4_set_hash_filter(struct net_device *dev,
+@@ -1461,7 +1549,8 @@ static int cxgb4_set_hash_filter(struct net_device *dev,
+ 		}
+ 	}
+ 
+-	size = sizeof(struct cpl_t6_act_open_req);
++	/* Large enough for every CPL_ACT_OPEN_REQ variant built below */
++	size = sizeof(struct cpl_t7_act_open_req6);
+ 	if (f->fs.type) {
+ 		ret = cxgb4_clip_get(f->dev, (const u32 *)&f->fs.val.lip, 1);
+ 		if (ret)
+@@ -1663,7 +1752,7 @@ int __cxgb4_set_filter(struct net_device *dev, int ftid,
+ 	if (ret)
+ 		goto free_tid;
+ 
+-	if (is_t6(adapter->params.chip) && fs->type &&
++	if (chip_ver >= CHELSIO_T6 && fs->type &&
+ 	    ipv6_addr_type((const struct in6_addr *)fs->val.lip) !=
+ 	    IPV6_ADDR_ANY) {
+ 		ret = cxgb4_clip_get(dev, (const u32 *)&fs->val.lip, 1);
+@@ -2047,6 +2136,11 @@ void hash_filter_rpl(struct adapter *adap, const struct cpl_act_open_rpl *rpl)
+ 			break;
+ 		case FILTER_SWITCH:
+ 			set_tcb_tflag(adap, f, tid, TF_LPBK_S, 1, 1);
++			if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
++				set_tcb_field(adap, f, tid, TCB_T_FLAGS_W,
++					      TF_PEND_CTL1_V(3ULL),
++					      TF_PEND_CTL1_V((u64)f->fs.eport),
++					      1);
+ 			break;
+ 		}
+ 
+@@ -2140,12 +2234,13 @@ void filter_rpl(struct adapter *adap, const struct cpl_set_tcb_rpl *rpl)
+ 
+ void init_hash_filter(struct adapter *adap)
+ {
+-	u32 reg;
++	u32 reg, chip_ver;
+ 
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
+ 	/* On T6, verify the necessary register configs and warn the user in
+ 	 * case of improper config
+ 	 */
+-	if (is_t6(adap->params.chip)) {
++	if (chip_ver >= CHELSIO_T6) {
+ 		if (is_offload(adap)) {
+ 			if (!(t4_read_reg(adap, TP_GLOBAL_CONFIG_A)
+ 			   & ACTIVEFILTERCOUNTS_F)) {
+@@ -2167,7 +2262,7 @@ void init_hash_filter(struct adapter *adap)
+ 		}
+ 
+ 	} else {
+-		dev_err(adap->pdev_dev, "Hash filter supported only on T6\n");
++		dev_err(adap->pdev_dev, "Hash filter supported only on T6 and later\n");
+ 		return;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+index 4aada6b3b4cb..155d09a4520d 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
+@@ -2939,13 +2939,17 @@ int cxgb4_create_server_filter(const struct net_device *dev, unsigned int stid,
+ 			f->fs.val.lip[i] = val[i];
+ 			f->fs.mask.lip[i] = ~0;
+ 		}
+-		if (adap->params.tp.vlan_pri_map & PORT_F) {
++		/* The *_shift values are computed per chip in
++		 * t4_init_tp_params() and are < 0 when the field is not part
++		 * of the filter tuple.
++		 */
++		if (adap->params.tp.port_shift >= 0) {
+ 			f->fs.val.iport = port;
+ 			f->fs.mask.iport = mask;
+ 		}
+ 	}
+ 
+-	if (adap->params.tp.vlan_pri_map & PROTOCOL_F) {
++	if (adap->params.tp.protocol_shift >= 0) {
+ 		f->fs.val.proto = IPPROTO_TCP;
+ 		f->fs.mask.proto = ~0;
+ 	}
 -- 
-2.43.0
+2.39.1
 
