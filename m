@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649379;
-	b=PwtK1Z33rjr7Qh56xLzA29vMBJ3er+WIHr39jwl9bfzT9l6PtpMYStR2pc5kIk4ltlVW
-	 6zsQ+bJBTf5lpGAmbWLUc/4pNWLULL1d2sf9hHtpECwIcIpiK1GG+qR8yuNW9oMsLb+NL
-	 /8Aup+FtHlG89Sortm6t3TnA/RPn4ZBErNBlr/rzrF6aaD30GGghp3oXMv013pFc7EhYW
-	 YX13wTW0f1VwYq1BtaAHW9gH2NlSZDdsDAxoPyywusZFi4ce9t/h3VoF5LZ4bIhJlYqp+
-	 yVbd9aibL8KlHqI2jO/44p9/GPzvSzNkP9vfqAx+4ZLSBmjcPns/YpIjXp0ElLkR8qg==
+	t=1797649382;
+	b=Q3+CY76Ez0PxQBpDeODeQ/xC8w5M6nH0DZAxcM6COIOy/azirhzaMAp73hcXx7uwzBjs
+	 r6yZLHPzEOg9vKeX7Oj8HObW65YkiROhv7iCJXwUkVQDYrO2NZX4oZnTZcFgFCRqveDiF
+	 CNxUqdYa+hYpSAXQevFerFn8K3g0kzecB2sz+yecdvUzcmdgn0jHN3tFws8T++wxBkRFy
+	 Z2f91k5NgacukyfqsSjtzuVSWX8xHyzR4+NlxQgH1M3tcZhwDMPtAO+ksu7s7pHQXKEZl
+	 XS18v8UBZVbO6fb/HDB1GrMji8VgLu/xpWXFj6e3TqIxSWw3EOocYqh30J3uSXLolQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649382;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wsbv1T7SXbJJM5uyJa8/FTSkw8eF6pOss+BwlsxktHc=;
-	b=u13tqZ/wdIP2pvdsA7KWvcmgvgjqVDFrLJxOaquT3vzp+t60kaPJXeF2OtxbBYH9yUhO
-	 2ihvlg40aHldI9osqcqZOPLogiuVbQYVg3Kzqjt611cDsV2O88UXbY3ulH2vKFssAuMzK
-	 dF/gZvLWtIrhOlCtd1bsJ9NVTdGTmxi2/ypd12oVeSR/5L8tnkO0gQ+rQvBnkKeLAmt6I
-	 vdT799O+8E8At3VoRyqERHyMxN4a02SXJZtwvkBdBr/AVLax0BeQUCe4xOrCUwKZ2HI6Y
-	 1Tbxkl8hhShkdZiUvQ4wlR+LwXJzmgs1rGuGHH4OpGSS1mDC2eC4vYhkFkRVch9kZQg==
+	bh=FDYOungdsRcd41AUqxb59lTPJyJV38gpLta8SUUwOLs=;
+	b=hI8PvH9BoKyUvS+S+IszDjsspr38frErHdrll/2iuaIVlULihH83XuCA7sA7Jf0vKj9g
+	 OZiPbDvSiDwyYmzEAnaiKyxBtrVOg30p9Yf8H8mLk62qQVzZg4ktrdZ6QJw8xgIuIQFsQ
+	 NnYmDupcbBehwKbB2A0oiNWd565FWPT1yiVv5L3tekRgsRrFR9FLbLZnQdl4JR/U5R5Pl
+	 4WNXIeqt40c61IwkTp1PU5Yg1u9w82I7bNBGjxTeo3jER1ReRg8A1YB8hwh5Ks/bAZAIu
+	 FuNU5tF5jund/Poq/Ogc4N80bNA5RxWW2sDmw7iRqH3p/+bsxV4MxUNE8MRFGZ8qESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdwrOxVF;
-	arc=none smtp.remote-ip=74.125.224.42
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOXaZNl2;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1A1606A687
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1A1606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667DF606A33D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667DF606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdwrOxVF
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681d53ff8f8so329693d50.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:02:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOXaZNl2
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b502b9b702so22943817b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:03:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797649378; x=1798254178; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797649380; x=1798254180; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wsbv1T7SXbJJM5uyJa8/FTSkw8eF6pOss+BwlsxktHc=;
-        b=ZdwrOxVFuMqmdrXUe3zI89g8R/c9j/ByQmOJhgM8eNWCJfQ6h78STQ3TuknDizxEZF
-         53tcDtgxKI0OZMZ0kYxmO+goEW1IWUPBI/Rz65/oopLgE8yQ3N7gFYOCF4eBQmkvXcSv
-         7N5r4BGRTHL+nyFtn+fxhFw9KzFVoQ6NRJrgUGWBQDTWHyKZ99nGlZEB51mR5zj02FgK
-         dHqVkZHXGlb40GCAPpVCDsDyH7lZ6C8ijJYAE9oTJul0vSwk4zXey+ygQJJA3GVLckHT
-         hfPb4xKShwt7pOvSmuXwVfzkzOeC++Yfk1KJOblxH8zg93lxa+uYhwF5gU6Yz34UE9+F
-         4g2w==
+        bh=FDYOungdsRcd41AUqxb59lTPJyJV38gpLta8SUUwOLs=;
+        b=lOXaZNl2Og7BwnkY1rjvQlNKkwI7uTxmTeOMpQFhe1PtjMtxCXGiPQaENndToesAiX
+         TS9dhA5ctfp3g1s7OuYhWkkcsMoRH/CjaQZ3Iv66gBZaC4PRvxv92AOXsXgtzlQbbvXa
+         UzB7yUuPrbHkczkd1RIuFencJJjrMoXfpD2/gI/4wNRopglnq8FdDPDqxNxFyp5u4ASe
+         CRXwdX7R2iQTqtLRsSaC9ixJ7svTWoAvwUf09e/MhsYdTq47nb7Dv7zE05vO1D4mQA06
+         muiYb2so0x5CI2Pe7iOmzrOiELt83oUTZLxWNujyQ9RAmnJv67SsJVAfWjKyBvhkxDQy
+         1/Kg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797649378; x=1798254178;
+        d=1e100.net; s=20260707; t=1797649380; x=1798254180;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wsbv1T7SXbJJM5uyJa8/FTSkw8eF6pOss+BwlsxktHc=;
-        b=Rb08ZwpKlBsfwjggOUlCwqrLKXCfs4ctbpKUaOAz/hfx50Gt9qrL/i8TtH7MjIPDJk
-         JaLIi2JuiV2gtErmvAT63ann2z59WcRqwuxZdI1HTVb/JN5PnFLlMEIVZuYXnIZyOUdm
-         bSRBamtuN4LKZJiOtqI6kQS1R9FHY0NwMJwngtb+CsOIAodfgrzMufVUcwaR/+AB8ZrC
-         e0B7FSrTWQleQgVJN6f98w0sDuytFUAYQajqHmvPo/WByLtBpztQCFwshbDGCp1EwfXO
-         U02tC2Os9z3GiNtMcpCldnGDsTwkbpBavscYbrHYWYqjYI3JANZZQD8xlDbYiUchFrc0
-         xmVA==
-X-Forwarded-Encrypted: i=1; AL+hErGyq13/+PeMBXLiDLDe5UAf3B5sCmg2Gmg9VNqVsAPYvKcx8ItD9cnN/lp1MKlGlrijAcNWTi0gDGaOPSQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErI1fh2ZIhVDcTXSnhB85T8wECMhY20IMK3nlK0rq3DTsj7cH/
-	Qt7ts/9lE9d6QbuwxV81Yucf02po1x+y4/R3AfJIPd60SlcIPIhgv1Lo
-X-Gm-Gg: AZFdTZdT9nXpSdh2fLPJ5hY+x14v9d2rEEOk8OSHUGO7496WMrW0QEENwF5U6FeV+Ol
-	akx63iELF+UWxUlz/6eODevDaHB+/yFd8OTpx8fZEUPUfXqWKsCHMaSMvKOOk41scFMfpruP3qt
-	mzBT6e0upq/GlavjOcoZRUGt4f2vucIUUuUt8p6o8s04H4VZFLk6vn0Im8C43+Yb1BL4Al0lCI5
-	yK345wvDMKiQx5IEYf8h8GZbv1nsyxbv6IAmirOPXDXYK8JSwwm71FAVwtimraudae+ZaNnjzDD
-	tjxfyBjcPeeECuwy3cGSFFQv592vadg/OOkNoeRvMVUmPoAO2DGYFAWWLQ5BvmaCRKj13ybE7t6
-	QOrV4beTAk7f0c67oo0x94o+b627ySkLcqtkWRnMLEslt8ziFoy/wdmHrpQx1FH/hEeT+3xbad6
-	pd+9QPArKU5X70CGY7qq6OYnvFxFZlB8dMSd7nz9U2U4mJKZVrFnxrKNNbjVr7fu8zWl+prOuSr
-	ZQUMMeW5hV2TvdPCCybe3460/taWChuAIHqBb+r6B5U+K2MqR/TPIMHzLsGXQeXp8FKSS2VcZEB
-	UkjF6c2jS5mkX9xjZw7HHmE9qqa1sRrMQewzSAOiNWqDWZs+AwB/wk9gPmNx1PEUqsw2Ipbj1v/
-	Q0/hzOh+N10o9BcikIz+e/Pv8DtHOwgSVMIHHkshN/xr55uTOm68OH7jaykUVpT7Df6mfOB1t3F
-	a3tc6IldIyRw==
-X-Received: by 2002:a05:690e:47cb:10b0:67e:58f:5736 with SMTP id 956f58d0204a3-681da78ac29mr38169d50.77.1797649378088;
-        Fri, 18 Dec 2026 19:02:58 -0800 (PST)
+        bh=FDYOungdsRcd41AUqxb59lTPJyJV38gpLta8SUUwOLs=;
+        b=Qm0IoaJ2dbstRtyyzKmoQjr7SRLelJq/wNcbQ36SRDbJ8gCbfB+C3mFDBElwArBaDW
+         INZ0voEfvXzP+H1cO+XtKvB3vMLMm6Z1PA3lL7Qv7NNg/HczXPs+gKzcOlr8J/fqDxD9
+         5F1HUC2J9wMaUvmeniUeZIXGfcBBMaPmE5EZqrzGbCuBSZFl1w1IJcfzFZ4YwWfguo9o
+         AWgXh5lMCvIqRx8N6EbhhnBPXh+Ng8ODylGbrx/s4Nn2I5K70rZ9LxiZowBiFYqGWVdK
+         1R1arDT7MwmQXbWnQiMfRHTuxSsYyPVFXAMDpR2/6nHnGW4OSEJioVbzN/UMFJwMOah8
+         8OMw==
+X-Forwarded-Encrypted: i=1; AL+hErGHsDLmKk6tNIP8suT1zWlXbkoSXxpBBJUpYr6YveZopKC+1p0HPfITcHzBanJ7BaLuFPTWpJxwgt2yaCs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0n0WLAUnIzgqlXOoTstnhvxFot7Fi7PZ/EsAdXN5moEWtDiO9
+	4K/XjywtLqbYPHI4AO8caBnjZc80F/uWvPgkNSNLmGV1Oz1PnwWKk6nB
+X-Gm-Gg: AZFdTZeUFb71f+gGjTXZn05fULGa/97IdBtRLqpB2LNjJPcLSDtKZgB1K2RuJJgiCWB
+	pLPDCulG3uHSu4GFWQ13pO+c5BAHChAqUtXXqehYfBit+d2PHcNiO9VeOq2m3LyGzLNP35RKJWQ
+	D8KbgeYaAsKH9auzFjNpErnJaC0TAkwUKzSYOVbbUQ3guRmGrpcqLmR+93gcdn3TE1SfkhHdI6e
+	ktOmgglJbnF5EbWneHsoWRgwBZ6w05B8v+WtQr6XLyQTcgiCfDwQRTwBhztLdrQ8B9ilb8mbPnE
+	qPiARTtYe4qUIp2AxCoJgr7e8TxiC38awDzsj0Yo1H5PLdfVMPFnGJtZ9pQJNINAdWTfJeJ6iQn
+	oaXbsZLbTVdy5ctO7KYMsAjdjePXHCYykxiLIx6dsB8vt9H+CAT0+yk86vkssfGU490lfGyp3dB
+	WmA58wCHUNOlpdHtELe9jmTiiFDBHXt8sNDJvjVW/dC7MM3vOh1GpSuQ4lonNgcX2qxmIwM3sD1
+	iaohIEFkfVRvnBGTcRSakTwIIQCgDCMpE/cxpbCqRa29944LEIM2HDZoKZ+7X5a/bjU4wdXabF5
+	0stFSimDef7L4VhPi5zx6y8ZEq638VmIp5saqzQk9ePNtP23+NWu8dnF5nMd76rzNVO4zQmpLB2
+	g4NBJOLI4fBizW1BbKNPhV0aoSeAPpzQp9heQ3Rbb68pGUO/xuhmdXe5Bxs3cdI4O
+X-Received: by 2002:a05:690c:c390:b0:8b3:b358:f9fb with SMTP id 00721157ae682-8b8e338501fmr1373387b3.25.1797649380069;
+        Fri, 18 Dec 2026 19:03:00 -0800 (PST)
 Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecb6f3sm3559587b3.29.2026.12.18.19.02.56
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecb6f3sm3559587b3.29.2026.12.18.19.02.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 19:02:57 -0800 (PST)
+        Fri, 18 Dec 2026 19:02:59 -0800 (PST)
 From: Lalit Maganti <lalitmaganti@gmail.com>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>
@@ -95,9 +94,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lalit Maganti <lalitmaganti@gmail.com>
-Subject: [PATCH v4 2/4] perf python: Add clockid attribute to session
-Date: Sat, 19 Dec 2026 03:02:48 +0000
-Message-ID: <20261219030250.741496-3-lalitmaganti@gmail.com>
+Subject: [PATCH v4 3/4] perf python: Add perfetto script to open profiles in the Perfetto UI
+Date: Sat, 19 Dec 2026 03:02:49 +0000
+Message-ID: <20261219030250.741496-4-lalitmaganti@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219030250.741496-1-lalitmaganti@gmail.com>
 References: <20261219030250.741496-1-lalitmaganti@gmail.com>
@@ -112,51 +111,819 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With perf record -k/--clockid, sample times come from the given clock
-instead of the perf clock, and the clock is saved in the perf.data
-header. perf.session doesn't expose it, so a script can't tell which
-clock its timestamps are in.
+Add a script that converts the samples in a perf.data file to a
+Perfetto trace and opens it in the Perfetto UI (https://ui.perfetto.dev):
 
-Add a "clockid" attribute with the clockid_t from the header, or None
-if the default perf clock was used.
+  $ perf record -g -- ./workload
+  $ perf script perfetto
+  Wrote 4496 samples to perf.pftrace
+
+Unlike a flame graph, the trace keeps the time of every sample, so the
+UI can show what each thread was running over time, as well as flame
+graphs for any time range, thread or process.
+
+Samples are written as StackSample packets [1], one stream per perf
+event. Each sample has:
+ - the pid, tid and comm of the thread
+ - the cpu, if recorded, and user or kernel mode
+ - the callchain (symbol, DSO and kernel/user for each frame), or just
+   the sampled symbol if there is no callchain
+ - the period as its weight
+
+Timestamps use the clock from perf record -k if one was given, and the
+perf clock otherwise.
+
+The few protobuf messages needed are encoded by hand, so the script
+doesn't depend on the protobuf package. Strings, frames and callstacks
+are interned as samples are read, so only the interning tables stay in
+memory.
+
+The UI can only fetch traces from http://127.0.0.1:9001, so the script
+serves the trace there, at a random path and only to the UI, until it
+has been fetched. The browser gets that path from a page only the user
+can read, not on its command line, which other users can see. Like
+perf.data, the trace is only readable by its owner.
+-n/--no-open just writes the file.
+
+Also add a shell test that converts a recording of the noploop
+workload and checks the sample count and the strings in the trace.
+
+[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
 
 Signed-off-by: Lalit Maganti <lalitmaganti@gmail.com>
 ---
- tools/perf/python/perf.pyi | 1 +
- tools/perf/util/python.c   | 8 ++++++++
- 2 files changed, 9 insertions(+)
+ tools/perf/python/perfetto.py             | 682 ++++++++++++++++++++++
+ tools/perf/tests/shell/script_perfetto.sh |  72 +++
+ 2 files changed, 754 insertions(+)
+ create mode 100755 tools/perf/python/perfetto.py
+ create mode 100755 tools/perf/tests/shell/script_perfetto.sh
 
-diff --git a/tools/perf/python/perf.pyi b/tools/perf/python/perf.pyi
-index a206501c85d2..0fefeeb9a46e 100644
---- a/tools/perf/python/perf.pyi
-+++ b/tools/perf/python/perf.pyi
-@@ -501,6 +501,7 @@ class session:
-         ...
-     e_machine: int
-     is_64_bit: bool
-+    clockid: Optional[int]
-     def process_events(self) -> None:
-         """Process all events in the session."""
-         ...
-diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-index b37f10a6d894..4807a05661ae 100644
---- a/tools/perf/util/python.c
-+++ b/tools/perf/util/python.c
-@@ -5321,6 +5321,14 @@ static PyObject *pyrf_session__getattro(struct pyrf_session *psession, PyObject
- 			return PyBool_FromLong(sizeof(void *) == 8);
- 		}
- 	}
-+	if (!strcmp(name_str, "clockid")) {
-+		/* The clockid_t of perf record -k, None for the perf clock. */
-+		struct perf_env *env = perf_session__env(psession->session);
+diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.py
+new file mode 100755
+index 000000000000..c4065f19fde5
+--- /dev/null
++++ b/tools/perf/python/perfetto.py
+@@ -0,0 +1,682 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++"""perfetto.py - Convert perf.data samples to a Perfetto trace and open it in the Perfetto UI
 +
-+		if (!env->clock.enabled)
-+			Py_RETURN_NONE;
-+		return PyLong_FromLong(env->clock.clockid);
-+	}
- 	return PyObject_GenericGetAttr((PyObject *) psession, attr_name);
- }
- 
++Samples are written as Perfetto StackSample packets, a stable trace format for
++callstack samples from any profiler:
++https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
++
++The protobuf wire format is simple enough that the few messages needed are
++encoded by hand below, which avoids a dependency on the protobuf package and
++generated bindings. The field numbers in this file are taken from the .proto
++files under protos/perfetto/trace/ in the Perfetto repository and are stable.
++"""
++from __future__ import annotations
++
++import argparse
++import html
++import http
++import http.server
++import os
++import pathlib
++import sys
++import tempfile
++import time
++import urllib.parse
++import uuid
++import webbrowser
++from collections.abc import Hashable
++from dataclasses import dataclass, field
++from enum import IntEnum
++from typing import IO, Dict, Optional, Tuple
++
++import perf
++
++# The only port that the Content Security Policy of ui.perfetto.dev allows
++# fetching traces from.
++UI_FETCH_PORT = 9001
++
++# How much of the trace to read at a time when serving it.
++SERVE_CHUNK_SIZE = 1 << 20
++
++# perf reports these when the sample type lacks PERF_SAMPLE_CPU/TID/TIME.
++# The perf module gives the cpu as unsigned, but the pid and tid as signed.
++NO_CPU = 0xffffffff
++NO_ID = -1
++NO_TIME = 0xffffffffffffffff
++
++# Values of the enums in the Perfetto protos used below.
++
++
++class BuiltinClock(IntEnum):
++    """perfetto.protos.BuiltinClock."""
++    REALTIME = 1
++    MONOTONIC = 3
++    MONOTONIC_RAW = 5
++    BOOTTIME = 6
++    PERF = 10
++
++
++class SequenceFlags(IntEnum):
++    """perfetto.protos.TracePacket.SequenceFlags."""
++    SEQ_INCREMENTAL_STATE_CLEARED = 1
++    SEQ_NEEDS_INCREMENTAL_STATE = 2
++
++
++class FrameKind(IntEnum):
++    """perfetto.protos.Frame.Kind."""
++    KIND_NATIVE = 1
++    KIND_KERNEL = 2
++
++
++class StackSampleMode(IntEnum):
++    """perfetto.protos.StackSample.Mode."""
++    MODE_USER = 1
++    MODE_KERNEL = 2
++
++
++class StackSampleUnit(IntEnum):
++    """perfetto.protos.StackSample.Unit."""
++    UNIT_NANOSECONDS = 1
++    UNIT_CPU_CYCLES = 2
++    UNIT_INSTRUCTIONS = 3
++    UNIT_PAGE_FAULTS = 5
++    UNIT_CACHE_MISSES = 6
++    UNIT_CACHE_REFERENCES = 7
++    UNIT_BRANCH_MISSES = 8
++    UNIT_COUNT = 9
++
++
++# Field numbers of the messages in the Perfetto protos used below.
++
++
++class TraceField(IntEnum):
++    """perfetto.protos.Trace."""
++    PACKET = 1
++
++
++class TracePacketField(IntEnum):
++    """perfetto.protos.TracePacket."""
++    PROCESS_TREE = 2
++    CLOCK_SNAPSHOT = 6
++    TIMESTAMP = 8
++    TRUSTED_PACKET_SEQUENCE_ID = 10
++    INTERNED_DATA = 12
++    SEQUENCE_FLAGS = 13
++    TIMESTAMP_CLOCK_ID = 58
++    TRACE_PACKET_DEFAULTS = 59
++    STACK_SAMPLE = 135
++
++
++class TracePacketDefaultsField(IntEnum):
++    """perfetto.protos.TracePacketDefaults."""
++    TIMESTAMP_CLOCK_ID = 58
++    STACK_SAMPLE_DEFAULTS = 100
++
++
++class ClockSnapshotField(IntEnum):
++    """perfetto.protos.ClockSnapshot."""
++    CLOCKS = 1
++    PRIMARY_TRACE_CLOCK = 2
++
++
++class ClockField(IntEnum):
++    """perfetto.protos.ClockSnapshot.Clock."""
++    CLOCK_ID = 1
++    TIMESTAMP = 2
++
++
++class InternedDataField(IntEnum):
++    """perfetto.protos.InternedData."""
++    FUNCTION_NAMES = 5
++    FRAMES = 6
++    CALLSTACKS = 7
++    MAPPING_PATHS = 17
++    MAPPINGS = 19
++    STACK_SAMPLE_TASK_CONTEXTS = 48
++    STACK_SAMPLE_EXECUTION_CONTEXTS = 49
++
++
++class InternedStringField(IntEnum):
++    """perfetto.protos.InternedString."""
++    IID = 1
++    STR = 2
++
++
++class MappingField(IntEnum):
++    """perfetto.protos.Mapping."""
++    IID = 1
++    PATH_STRING_IDS = 7
++
++
++class FrameField(IntEnum):
++    """perfetto.protos.Frame."""
++    IID = 1
++    FUNCTION_NAME_ID = 2
++    MAPPING_ID = 3
++    KIND = 7
++
++
++class CallstackField(IntEnum):
++    """perfetto.protos.Callstack."""
++    IID = 1
++    FRAME_IDS = 2
++
++
++class TaskContextField(IntEnum):
++    """perfetto.protos.StackSample.TaskContext."""
++    IID = 1
++    PID = 2
++    TID = 3
++
++
++class ExecutionContextField(IntEnum):
++    """perfetto.protos.StackSample.ExecutionContext."""
++    IID = 1
++    CPU = 2
++    MODE = 3
++
++
++class StackSampleField(IntEnum):
++    """perfetto.protos.StackSample."""
++    TASK_CONTEXT_IID = 2
++    EXECUTION_CONTEXT_IID = 4
++    CALLSTACK_IID = 6
++    PRIMARY_WEIGHT = 11
++
++
++class StackSampleDefaultsField(IntEnum):
++    """perfetto.protos.StackSampleDefaults."""
++    SOURCE = 1
++    PRIMARY_DESCRIPTOR = 2
++
++
++class CounterDescriptorField(IntEnum):
++    """perfetto.protos.StackSample.CounterDescriptor."""
++    NAME = 2
++    UNIT = 3
++
++
++class ProcessTreeField(IntEnum):
++    """perfetto.protos.ProcessTree."""
++    PROCESSES = 1
++    THREADS = 2
++
++
++class ProcessField(IntEnum):
++    """perfetto.protos.ProcessTree.Process."""
++    PID = 1
++    CMDLINE = 3
++    CMDLINE_IS_COMM = 9
++
++
++class ThreadField(IntEnum):
++    """perfetto.protos.ProcessTree.Thread."""
++    TID = 1
++    NAME = 2
++    TGID = 3
++
++
++# The BuiltinClock of the clockids that perf record -k accepts.
++CLOCKID_TO_BUILTIN_CLOCK = {
++    time.CLOCK_REALTIME: BuiltinClock.REALTIME,
++    time.CLOCK_MONOTONIC: BuiltinClock.MONOTONIC,
++    time.CLOCK_MONOTONIC_RAW: BuiltinClock.MONOTONIC_RAW,
++    time.CLOCK_BOOTTIME: BuiltinClock.BOOTTIME,
++}
++
++# The unit of the sample period of perf events. The period of events that are
++# not listed is a plain count of the event.
++EVENT_UNITS = {
++    'cpu-clock': StackSampleUnit.UNIT_NANOSECONDS,
++    'task-clock': StackSampleUnit.UNIT_NANOSECONDS,
++    'cycles': StackSampleUnit.UNIT_CPU_CYCLES,
++    'cpu-cycles': StackSampleUnit.UNIT_CPU_CYCLES,
++    'instructions': StackSampleUnit.UNIT_INSTRUCTIONS,
++    'page-faults': StackSampleUnit.UNIT_PAGE_FAULTS,
++    'faults': StackSampleUnit.UNIT_PAGE_FAULTS,
++    'cache-misses': StackSampleUnit.UNIT_CACHE_MISSES,
++    'cache-references': StackSampleUnit.UNIT_CACHE_REFERENCES,
++    'branch-misses': StackSampleUnit.UNIT_BRANCH_MISSES,
++}
++
++
++class WireType(IntEnum):
++    """The protobuf wire types used below."""
++    VARINT = 0
++    LEN = 2
++
++
++# A field's tag is its number shifted above the wire type bits.
++WIRE_TYPE_BITS = 3
++
++# A varint stores 7 bits per byte, with the top bit set on all but the last.
++VARINT_PAYLOAD_BITS = 7
++VARINT_PAYLOAD_MASK = (1 << VARINT_PAYLOAD_BITS) - 1
++VARINT_CONTINUATION = 1 << VARINT_PAYLOAD_BITS
++
++
++def varint(value: int) -> bytes:
++    """Encodes a non-negative integer as a protobuf varint."""
++    out = bytearray()
++    while value > VARINT_PAYLOAD_MASK:
++        out.append((value & VARINT_PAYLOAD_MASK) | VARINT_CONTINUATION)
++        value >>= VARINT_PAYLOAD_BITS
++    out.append(value)
++    return bytes(out)
++
++
++def tag(field_id: int, wire_type: WireType) -> bytes:
++    """Encodes the tag that starts a protobuf field."""
++    return varint((field_id << WIRE_TYPE_BITS) | wire_type)
++
++
++def varint_field(field_id: int, value: int) -> bytes:
++    """Encodes a protobuf field with the varint wire type."""
++    return tag(field_id, WireType.VARINT) + varint(value)
++
++
++def bytes_field(field_id: int, value: bytes) -> bytes:
++    """Encodes a protobuf field with the length-delimited wire type.
++
++    This is the encoding of strings, bytes and nested messages.
++    """
++    return tag(field_id, WireType.LEN) + varint(len(value)) + value
++
++
++def string_field(field_id: int, value: str) -> bytes:
++    """Encodes a protobuf string field."""
++    return bytes_field(field_id, value.encode('utf-8', errors='replace'))
++
++
++def event_unit(event: str) -> int:
++    """Returns the StackSample.Unit of the sample period of a perf event."""
++    # Reduce names such as "cpu_core/cycles/ppp" and "cycles:u" to "cycles".
++    parts = event.split('/')
++    name = parts[1] if len(parts) == 3 else event
++    return EVENT_UNITS.get(name.split(':')[0], StackSampleUnit.UNIT_COUNT)
++
++
++@dataclass
++class Sequence:
++    """The interning state of a Perfetto packet sequence.
++
++    There is one sequence per perf event so that each is its own stream of
++    samples in Perfetto. Messages that repeat between samples are written once
++    in the InternedData of the first packet that needs them and are referred to
++    by their interning id (iid) afterwards.
++    """
++    seq_id: int
++    # The iids of the interned messages of each InternedData field.
++    iids: Dict[int, Dict[Hashable, int]] = field(default_factory=dict)
++    # InternedData that no packet has carried yet.
++    pending: bytearray = field(default_factory=bytearray)
++
++    def _intern(self, field_id: int, key: Hashable) -> Tuple[int, bool]:
++        """Returns the iid of key in an InternedData field and if it is new."""
++        table = self.iids.setdefault(field_id, {})
++        iid = table.get(key)
++        if iid is not None:
++            return iid, False
++        iid = len(table) + 1
++        table[key] = iid
++        return iid, True
++
++    def _add(self, field_id: int, message: bytes) -> None:
++        """Queues an interned message for the next packet."""
++        self.pending += bytes_field(field_id, message)
++
++    def _string(self, field_id: int, value: str) -> int:
++        """Interns an InternedString."""
++        iid, new = self._intern(field_id, value)
++        if new:
++            self._add(field_id, varint_field(InternedStringField.IID, iid) +
++                      string_field(InternedStringField.STR, value))
++        return iid
++
++    def _mapping(self, dso: str, kernel: Optional[bool]) -> int:
++        """Interns a Mapping, the Perfetto equivalent of a DSO."""
++        # Perfetto knows the kernel image by the path "/kernel".
++        path = 'kernel' if kernel and dso == '[kernel.kallsyms]' else dso
++        iid, new = self._intern(InternedDataField.MAPPINGS, path)
++        if new:
++            path_iid = self._string(InternedDataField.MAPPING_PATHS, path)
++            self._add(InternedDataField.MAPPINGS,
++                      varint_field(MappingField.IID, iid) +
++                      varint_field(MappingField.PATH_STRING_IDS, path_iid))
++        return iid
++
++    def frame(self, symbol: str, dso: str, kernel: Optional[bool]) -> int:
++        """Interns a Frame. kernel is None if it is not known."""
++        iid, new = self._intern(InternedDataField.FRAMES, (symbol, dso, kernel))
++        if new:
++            name_iid = self._string(InternedDataField.FUNCTION_NAMES, symbol)
++            frame = (varint_field(FrameField.IID, iid) +
++                     varint_field(FrameField.FUNCTION_NAME_ID, name_iid) +
++                     varint_field(FrameField.MAPPING_ID, self._mapping(dso, kernel)))
++            if kernel is not None:
++                kind = FrameKind.KIND_KERNEL if kernel else FrameKind.KIND_NATIVE
++                frame += varint_field(FrameField.KIND, kind)
++            self._add(InternedDataField.FRAMES, frame)
++        return iid
++
++    def callstack(self, frame_iids: Tuple[int, ...]) -> int:
++        """Interns a Callstack of Frame iids, outermost frame first."""
++        iid, new = self._intern(InternedDataField.CALLSTACKS, frame_iids)
++        if new:
++            callstack = varint_field(CallstackField.IID, iid) + b''.join(
++                varint_field(CallstackField.FRAME_IDS, frame_iid) for frame_iid in frame_iids)
++            self._add(InternedDataField.CALLSTACKS, callstack)
++        return iid
++
++    def task(self, pid: int, tid: int) -> int:
++        """Interns a StackSample.TaskContext."""
++        iid, new = self._intern(InternedDataField.STACK_SAMPLE_TASK_CONTEXTS, (pid, tid))
++        if new:
++            self._add(InternedDataField.STACK_SAMPLE_TASK_CONTEXTS,
++                      varint_field(TaskContextField.IID, iid) +
++                      varint_field(TaskContextField.PID, pid) +
++                      varint_field(TaskContextField.TID, tid))
++        return iid
++
++    def exec(self, cpu: Optional[int], mode: Optional[StackSampleMode]) -> int:
++        """Interns a StackSample.ExecutionContext."""
++        field_id = InternedDataField.STACK_SAMPLE_EXECUTION_CONTEXTS
++        iid, new = self._intern(field_id, (cpu, mode))
++        if new:
++            context = varint_field(ExecutionContextField.IID, iid)
++            if cpu is not None:
++                context += varint_field(ExecutionContextField.CPU, cpu)
++            if mode is not None:
++                context += varint_field(ExecutionContextField.MODE, mode)
++            self._add(field_id, context)
++        return iid
++
++
++class PerfettoWriter:
++    """Writes perf samples to a Perfetto trace file."""
++
++    def __init__(self, out: IO[bytes]) -> None:
++        self.out = out
++        self.session: Optional[perf.session] = None
++        self.sequences: Dict[str, Sequence] = {}
++        # The pid and comm of each tid. Processes are the entries with tid == pid.
++        self.threads: Dict[int, Tuple[int, str]] = {}
++        # The BuiltinClock of sample times and the time of the first sample.
++        self.clock: Optional[Tuple[int, int]] = None
++        self.nr_samples = 0
++        self.nr_skipped = 0
++
++    def _write_packet(self, packet: bytes) -> None:
++        """Writes a TracePacket. A trace is a stream of Trace.packet fields."""
++        self.out.write(bytes_field(TraceField.PACKET, packet))
++
++    def _write_clock(self, first_time: int) -> Tuple[int, int]:
++        """Declares the clock of sample times as the clock of the trace."""
++        assert self.session is not None
++        clockid = self.session.clockid
++        clock = BuiltinClock.PERF
++        if clockid is not None:
++            clock = CLOCKID_TO_BUILTIN_CLOCK.get(clockid, BuiltinClock.PERF)
++        # Perfetto drops packets that are in a clock that no ClockSnapshot
++        # relates to the trace clock, so make the sample clock the trace clock.
++        snapshot = (bytes_field(ClockSnapshotField.CLOCKS,
++                                varint_field(ClockField.CLOCK_ID, clock) +
++                                varint_field(ClockField.TIMESTAMP, first_time)) +
++                    varint_field(ClockSnapshotField.PRIMARY_TRACE_CLOCK, clock))
++        self._write_packet(bytes_field(TracePacketField.CLOCK_SNAPSHOT, snapshot))
++        return clock, first_time
++
++    def _sequence(self, event: str, first_time: int) -> Sequence:
++        """Returns the sequence of a perf event, starting it if it is new."""
++        seq = self.sequences.get(event)
++        if seq is None:
++            seq = Sequence(seq_id=len(self.sequences) + 1)
++            self.sequences[event] = seq
++            if self.clock is None:
++                self.clock = self._write_clock(first_time)
++            descriptor = (string_field(CounterDescriptorField.NAME, event) +
++                          varint_field(CounterDescriptorField.UNIT, event_unit(event)))
++            sample_defaults = (
++                string_field(StackSampleDefaultsField.SOURCE, 'linux.perf') +
++                bytes_field(StackSampleDefaultsField.PRIMARY_DESCRIPTOR, descriptor))
++            defaults = (
++                varint_field(TracePacketDefaultsField.TIMESTAMP_CLOCK_ID, self.clock[0]) +
++                bytes_field(TracePacketDefaultsField.STACK_SAMPLE_DEFAULTS, sample_defaults))
++            self._write_packet(
++                varint_field(TracePacketField.TRUSTED_PACKET_SEQUENCE_ID, seq.seq_id) +
++                varint_field(TracePacketField.SEQUENCE_FLAGS,
++                             SequenceFlags.SEQ_INCREMENTAL_STATE_CLEARED) +
++                bytes_field(TracePacketField.TRACE_PACKET_DEFAULTS, defaults))
++        return seq
++
++    def _update_names(self, pid: int, tid: int) -> None:
++        """Records the latest comm of the sampled thread and its process."""
++        assert self.session is not None
++        for task in (tid,) if tid == pid else (tid, pid):
++            thread = self.session.find_thread(pid, task)
++            comm = thread.comm() if thread is not None else None
++            if comm is not None:
++                self.threads[task] = (pid, comm)
++
++    def process_sample(self, sample: perf.sample_event) -> None:
++        """Writes a perf sample as a StackSample packet."""
++        if sample.sample_time == NO_TIME:
++            self.nr_skipped += 1
++            return
++        self.nr_samples += 1
++        event = str(sample.evsel)
++        if event.startswith('evsel(') and event.endswith(')'):
++            event = event[len('evsel('):-1]
++        seq = self._sequence(event, sample.sample_time)
++
++        stack_sample = b''
++        pid, tid = sample.sample_pid, sample.sample_tid
++        if NO_ID not in (pid, tid):
++            self._update_names(pid, tid)
++            stack_sample += varint_field(StackSampleField.TASK_CONTEXT_IID, seq.task(pid, tid))
++
++        # perf callchains are innermost frame first, Perfetto's are the reverse.
++        leaf_kernel: Optional[bool] = None
++        callchain = sample.callchain
++        if callchain is not None and len(callchain) > 0:
++            leaf_kernel = callchain[0].is_kernel
++            frames = tuple(
++                seq.frame(node.symbol or '[unknown]', node.dso or '[unknown]', node.is_kernel)
++                for node in reversed([callchain[i] for i in range(len(callchain))]))
++        else:
++            frames = (seq.frame(sample.symbol or '[unknown]',
++                                sample.dso or '[unknown]', None),)
++
++        cpu = sample.sample_cpu if sample.sample_cpu != NO_CPU else None
++        mode: Optional[StackSampleMode] = None
++        if leaf_kernel is not None:
++            mode = StackSampleMode.MODE_KERNEL if leaf_kernel else StackSampleMode.MODE_USER
++        if cpu is not None or mode is not None:
++            stack_sample += varint_field(StackSampleField.EXECUTION_CONTEXT_IID,
++                                         seq.exec(cpu, mode))
++
++        stack_sample += varint_field(StackSampleField.CALLSTACK_IID, seq.callstack(frames))
++        stack_sample += varint_field(StackSampleField.PRIMARY_WEIGHT, sample.sample_period)
++
++        packet = (varint_field(TracePacketField.TIMESTAMP, sample.sample_time) +
++                  varint_field(TracePacketField.TRUSTED_PACKET_SEQUENCE_ID, seq.seq_id))
++        if seq.pending:
++            packet += bytes_field(TracePacketField.INTERNED_DATA, bytes(seq.pending))
++            seq.pending.clear()
++        packet += varint_field(TracePacketField.SEQUENCE_FLAGS,
++                               SequenceFlags.SEQ_NEEDS_INCREMENTAL_STATE)
++        packet += bytes_field(TracePacketField.STACK_SAMPLE, stack_sample)
++        self._write_packet(packet)
++
++    def finish(self) -> None:
++        """Writes the names of all sampled processes and threads."""
++        if self.clock is None:
++            return
++        tree = bytearray()
++        for tid, (pid, comm) in self.threads.items():
++            if tid == pid:
++                tree += bytes_field(ProcessTreeField.PROCESSES,
++                                    varint_field(ProcessField.PID, pid) +
++                                    string_field(ProcessField.CMDLINE, comm) +
++                                    varint_field(ProcessField.CMDLINE_IS_COMM, True))
++            tree += bytes_field(ProcessTreeField.THREADS,
++                                varint_field(ThreadField.TID, tid) +
++                                string_field(ThreadField.NAME, comm) +
++                                varint_field(ThreadField.TGID, pid))
++        # The names apply to the whole trace, so timestamp them with its start.
++        clock, first_time = self.clock
++        self._write_packet(bytes_field(TracePacketField.PROCESS_TREE, bytes(tree)) +
++                           varint_field(TracePacketField.TIMESTAMP, first_time) +
++                           varint_field(TracePacketField.TIMESTAMP_CLOCK_ID, clock))
++
++
++def convert(input_path: str, out: IO[bytes]) -> Tuple[int, int]:
++    """Converts a perf.data file to a Perfetto trace written to out.
++
++    Returns the number of samples written and the number skipped."""
++    writer = PerfettoWriter(out)
++    session = perf.session(perf.data(input_path), sample=writer.process_sample)
++    writer.session = session
++    try:
++        session.process_events()
++        writer.finish()
++    finally:
++        # Break the reference cycle through the bound method callback.
++        writer.session = None
++    return writer.nr_samples, writer.nr_skipped
++
++
++class TraceServer(http.server.HTTPServer):
++    """A HTTP server that serves a single trace file to the Perfetto UI."""
++
++    def __init__(self, trace: IO[bytes], trace_name: str, origin: str) -> None:
++        super().__init__(('127.0.0.1', UI_FETCH_PORT), TraceRequestHandler)
++        self.trace = trace
++        # A random path, so that only the browser it is given to can fetch the trace.
++        self.trace_url_path = f'/{uuid.uuid4().hex}/' + urllib.parse.quote(trace_name)
++        self.origin = origin
++        self.served = False
++
++
++class TraceRequestHandler(http.server.BaseHTTPRequestHandler):
++    """Serves the trace of a TraceServer and nothing else."""
++    server: TraceServer
++    # Seconds a connection may stall, so that it cannot block the UI's fetch.
++    timeout = 10
++
++    def do_GET(self) -> None:  # pylint: disable=invalid-name
++        """Serves the trace file if that is what was requested."""
++        if self.path != self.server.trace_url_path:
++            self.send_error(http.HTTPStatus.NOT_FOUND)
++            return
++        trace = self.server.trace
++        trace.seek(0)
++        self.send_response(http.HTTPStatus.OK)
++        self.send_header('Content-Type', 'application/octet-stream')
++        self.send_header('Content-Length', str(os.fstat(trace.fileno()).st_size))
++        self.send_header('Access-Control-Allow-Origin', self.server.origin)
++        self.send_header('Cache-Control', 'no-cache')
++        self.end_headers()
++        while chunk := trace.read(SERVE_CHUNK_SIZE):
++            self.wfile.write(chunk)
++        self.server.served = True
++
++    def log_message(self, format: str, *args: object) -> None:  # pylint: disable=redefined-builtin
++        """Silences the per request logging of the base class."""
++
++
++def open_in_ui(trace: IO[bytes], trace_path: str, origin: str) -> None:
++    """Serves the trace on localhost until the Perfetto UI has fetched it."""
++    TraceServer.allow_reuse_address = True
++    with TraceServer(trace, os.path.basename(trace_path), origin) as server:
++        trace_url = f'http://127.0.0.1:{UI_FETCH_PORT}{server.trace_url_path}'
++        url = f'{origin}/#!/?url={urllib.parse.quote(trace_url, safe="")}'
++        # Open the URL through a page only we can read, as other users can read
++        # the browser's command line. The page is next to the trace rather than
++        # in /tmp, which sandboxed browsers such as snap Firefox cannot read.
++        with tempfile.TemporaryDirectory(prefix='perfetto-',
++                                         dir=os.path.dirname(os.path.abspath(trace_path))) as tmp:
++            launch_path = os.path.join(tmp, 'launch.html')
++            with open(launch_path, 'w', encoding='utf-8') as launch:
++                launch.write('<!DOCTYPE html><meta http-equiv="refresh" '
++                             f'content="0;url={html.escape(url)}">')
++            if not webbrowser.open(pathlib.Path(launch_path).as_uri()):
++                print('No web browser found. If this machine is remote, forward the port with\n'
++                      f'  ssh -L {UI_FETCH_PORT}:127.0.0.1:{UI_FETCH_PORT} <this machine>')
++            print(f'Waiting for the Perfetto UI to fetch the trace, open:\n  {url}')
++            while not server.served:
++                server.handle_request()
++
++
++def write_trace(args: argparse.Namespace, trace: IO[bytes],
++                tmp_path: str) -> bool:
++    """Converts the input to trace and renames it from tmp_path to the output.
++
++    Returns whether that succeeded."""
++    try:
++        nr_samples, nr_skipped = convert(args.input, trace)
++    except (OSError, TypeError, ValueError) as err:
++        # The perf module reports events it cannot handle as TypeError or ValueError.
++        print(f'Failed to convert {args.input}: {err}', file=sys.stderr)
++        return False
++    if nr_skipped:
++        print(f'Skipped {nr_skipped} samples without a time, record with -T', file=sys.stderr)
++    if nr_samples == 0:
++        print(f'No samples in {args.input}', file=sys.stderr)
++        return False
++    try:
++        os.replace(tmp_path, args.output)
++    except OSError as err:
++        print(f'Failed to write {args.output}: {err}', file=sys.stderr)
++        return False
++    print(f'Wrote {nr_samples} samples to {args.output}')
++    return True
++
++
++def main() -> int:
++    """Converts perf.data to a Perfetto trace and opens it in the Perfetto UI."""
++    parser = argparse.ArgumentParser(
++        description='Convert perf.data to a Perfetto trace and open it in the Perfetto UI')
++    parser.add_argument('-i', '--input', default='perf.data',
++                        help='perf.data file to read (default: perf.data)')
++    parser.add_argument('-o', '--output', default='perf.pftrace',
++                        help='Perfetto trace file to write (default: perf.pftrace)')
++    parser.add_argument('-n', '--no-open', action='store_true',
++                        help='only write the trace, do not open it in the Perfetto UI')
++    parser.add_argument('--origin', default='https://ui.perfetto.dev',
++                        help='Perfetto UI to open the trace in (default: https://ui.perfetto.dev)')
++    args = parser.parse_args()
++
++    # Convert to a temporary file next to the output, which replaces the output
++    # only once the conversion has succeeded. Like perf.data, only its owner can
++    # read it.
++    try:
++        fd, tmp_path = tempfile.mkstemp(prefix='.perfetto-',
++                                        dir=os.path.dirname(os.path.abspath(args.output)))
++    except OSError as err:
++        print(f'Failed to write {args.output}: {err}', file=sys.stderr)
++        return 1
++    with open(fd, 'w+b') as trace:
++        written = False
++        try:
++            written = write_trace(args, trace, tmp_path)
++        finally:
++            if not written:
++                os.unlink(tmp_path)
++        if not written:
++            return 1
++        if not args.no_open:
++            try:
++                open_in_ui(trace, args.output, args.origin.rstrip('/'))
++            except OSError as err:
++                print(f'Failed to serve the trace on port {UI_FETCH_PORT}: {err}',
++                      file=sys.stderr)
++                return 1
++            except KeyboardInterrupt:
++                print()
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/tools/perf/tests/shell/script_perfetto.sh b/tools/perf/tests/shell/script_perfetto.sh
+new file mode 100755
+index 000000000000..87797b377922
+--- /dev/null
++++ b/tools/perf/tests/shell/script_perfetto.sh
+@@ -0,0 +1,72 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++# perf script perfetto tests
++
++set -e
++
++shelldir=$(dirname "$0")
++# shellcheck source=lib/setup_python.sh
++. "${shelldir}"/lib/setup_python.sh
++
++# An uninstalled perf has the python module next to it, as in python-use.sh.
++module_dir=$(dirname "$(which perf)")/python
++if [ -d "${module_dir}" ]; then
++  export PYTHONPATH="${module_dir}${PYTHONPATH:+:${PYTHONPATH}}"
++fi
++
++# Find perfetto.py in the install directory or, failing that, the source tree.
++script="${PERF_EXEC_PATH}/python/perfetto.py"
++if [ ! -f "${script}" ]; then
++  script="${shelldir}/../../python/perfetto.py"
++fi
++
++perfdata=$(mktemp /tmp/__perf_test_script_perfetto.perf.data.XXXXX)
++trace=$(mktemp /tmp/__perf_test_script_perfetto.pftrace.XXXXX)
++
++cleanup() {
++  rm -f "${perfdata}" "${trace}"
++  trap - EXIT TERM INT
++}
++
++trap_cleanup() {
++  echo "Unexpected signal in ${FUNCNAME[1]}"
++  cleanup
++  exit 1
++}
++trap trap_cleanup TERM INT
++trap cleanup EXIT
++
++if ! "${PYTHON}" -c "import perf" 2> /dev/null; then
++  echo "perf script perfetto test [Skipped: no perf python module]"
++  exit 2
++fi
++
++if ! perf record -o "${perfdata}" -e cpu-clock -g -- perf test -w noploop > /dev/null 2>&1; then
++  echo "perf script perfetto test [Skipped: failed to record cpu-clock]"
++  exit 2
++fi
++nr_samples=$(perf script -i "${perfdata}" -F tid | wc -l)
++
++echo "Converting ${nr_samples} samples"
++if ! output=$("${PYTHON}" "${script}" --no-open -i "${perfdata}" -o "${trace}"); then
++  echo "perf script perfetto test [Failed: conversion]"
++  exit 1
++fi
++echo "${output}"
++
++if ! echo "${output}" | grep -q "Wrote ${nr_samples} samples"; then
++  echo "perf script perfetto test [Failed: expected ${nr_samples} samples]"
++  exit 1
++fi
++
++# Interned strings are stored as is in the trace, so the source of the samples,
++# the event and the symbol of the workload must all be in there.
++for expected in linux.perf cpu-clock noploop; do
++  if ! grep -q "${expected}" "${trace}"; then
++    echo "perf script perfetto test [Failed: no ${expected} in trace]"
++    exit 1
++  fi
++done
++
++echo "perf script perfetto test [Success]"
++exit 0
 -- 
 2.56.1
 
