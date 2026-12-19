@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693280;
-	b=3k09vxYPfwHgoCkN5IDoQht/MeR6nPpg0nvmI/vLPUpGrti+TUa2Xb3e1cXHc5NspiPd
-	 k19zhsL9SJ2LcUL9Ig0XxRwCjgSQLn2kyP/VTOF3Jhfl+kBUaef2wITbk+K81qIcM6hOi
-	 +ID3uQqqqjKOQnwaFESNDd+Ce6Kj5ncZLnB9JZL6bDVHdlDgJbc2IsbeIlaLSKhOYFlBg
-	 XUJ4nhrcNRQyDaZMw/LdcbOAV1+pNOPKGzNyzbVIQnbFc2XV87v+QPyIrM59yRy1R5o5l
-	 tPMRIhj/ZmEqkbaweriC9+RO9zJ9G5ODzEiAfF+qumVFd8vuqrhtlYDTR9Uct28+6WA==
+	t=1797693329;
+	b=FcUq4jDnA/EIXP597SomySmhCUT4+iItZ8SyKMEdLctQ3P4HIiEzgJKYfBQo4GCtWI8Q
+	 +Pht+CXZIfqjAVwqKMf5qyuybM0fmBVLBiyC+9T+eQX/sXgg8/q+3Lsk/XQMoSpxlJSjX
+	 jLGnYtq3kVOMV0N+6JYDBkrraHIdLTZQeXLh9MS72hqW3mUjh69OmHY1jmCgvup7ifhgb
+	 +Z78xRT3vfKg6/kgXCKnaXcHkk75E/8ona2NjNVnZLXrNaoUbrW0dIHeLA04ccGK+7IGx
+	 9McPP/V9IkFJVcAM/L/vlDhDwYgWu4YaA0oxxkbRCqamtFuZFrG4eSCZecpo1rRQS+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693280;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=LYRwPwSNxkgTCLFp564ER4TElk+lS948BC5XlACHZ7g=;
-	b=QZdXaFEpVLZ2jUGYmxyElJ5zNkKRR02oIRPkZh+xwOkmVQlGL2rH4ezbWMT2fAm8lw2W
-	 dOD1B1TJKVGrhArOd7qC2XPTTTIUAIljj+j/OJeqkir1mEtBGqQqZJciprSbv1C6uvoyO
-	 qst65zbMClricqU+N02bya2McWs4iXQ1ym7kU9qevL1S7HwuSOXS2ZEKR8t0stg07dBu4
-	 4jZdwzx8i61CxM+ZtEKk8GL0ZK/p1eseoHtF8nsW+tYOzre1J09DQg41lTItHln5ic9XR
-	 8eou4PqkBxWO/Hf6iV6sgInL3FlrlDSkWfd0M3U1B/fUkebBq3N+rfehNQ5K+F7eqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693329;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
+	b=Hx/6WC1++nUXIvTpyIR5OrwOSY9GV2KYloGRlcUVpt7J0zC7qmL3VpQyxXsN8vxORgfK
+	 tySLn1ZfHlqv3wD7lsWrZvxK8oRmSx7bRJVulviRBFHU/wrot7yljX52sCm7MTeOhvoRs
+	 cdxIvBWYgmhmyWvNlobfPxRSTESoNAvzbnMbzyoiuESPOlT6ElIdF9njdBF5zJgYG8kVB
+	 XIVuJaVAWjGkRyfu3XopiZufEP/UPnJpEct1iOHI+hzZJxUFn246ml3sSQSQdp4HvaQ+K
+	 VdfjQMGKBSOIovQOwU+nXIat+XN8MlFwYLWiTqIMSm4gQdVp/U0NMXIvId6hGRTkXvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=softbase.tech;
 	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=EM3X1uEO;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt;
+	arc=none smtp.remote-ip=79.135.106.111
+Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94069606A332;
-	Sat, 19 Dec 2026 15:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94069606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BFF606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BFF606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=EM3X1uEO
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=kfdwiHOt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1797693277; x=1797952477;
-	bh=LYRwPwSNxkgTCLFp564ER4TElk+lS948BC5XlACHZ7g=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	s=protonmail; t=1797693326; x=1797952526;
+	bh=RORARrEZjI62H3VBcrcfDr034cl2GzXEMern+J27CQg=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=EM3X1uEO/nwK5XhbZzSWqdJufgrbzMIQdA/cGYU1OGMfAk1XULS70C5DcuUFgYAOz
-	 N8As1brPI7LSbxYhFpJluWClQSZoVyIIjjUjbvnPgZ7GbRhPW7Ckdx6VePj8LNL4w0
-	 8GXpsD/0IRzEJvHWsVczmyHdMPp2/97HJa71Bbu/U4OjBB/ddWFiUk6d93QQvOJxi+
-	 o3S1zlR+SSrUOY6NNR+HafE2BDN6bfCWbyFa5xZRSWe08IJZHI+4CMxgDS//BizJvV
-	 Lrcqp4DZ6tj0YYNFVHQ2nZCrg3VOhLwqcxNxL+X6mQweAdTNT/8FbFPwkajy5olnL8
-	 n8jIw+1ZHmuAw==
-X-Pm-Submission-Id: 4js7NR5bFZz2ScNw
+	b=kfdwiHOt9R/RxmSY1zhVLFDTCw34jXHiyq7NkKvWqg7JfmWxA+0tFWZTeeg/iFpd9
+	 EgG3oPwu65By5zKtTNavRjsFMf81iDEohQQKhMO4YsEUEYNurxmgTPrNk61cvFiVCI
+	 u9QKJ5KoKWCc/HP8zQS+wPGr8d4Zd0L4y8lrb5c06HeVD/st/ClLIo9trVYr1BGy21
+	 PyjFYQ2ltylRJywEpTMYenBFgXgx5lQueP/2vNToXZZpubk9p9q4ofGs9aHN+IHMlW
+	 dIpToN1FPdI42HBnN4e/faCscC7zwkDHphAzdvhlWpmkCWgQg2yuwl/B3oFhLTgjc+
+	 0WDUTzg0Vh3JA==
+X-Pm-Submission-Id: 4js7PP0T7rz2ScNj
 From: "Beat M. Liechti" <beat@softbase.tech>
-Date: Sat, 19 Dec 2026 16:14:21 +0100
-Subject: [PATCH v4 3/3] drm/msm: drop the CTM modeset hack from
- msm_atomic_check()
+To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Federico Amedeo Izzo <federico@izzo.pro>,
+	Zhongyuan Zhang <zhongyuan026@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
+Date: Sat, 19 Dec 2026 16:15:20 +0100
+Message-ID: <20261219151520.13363-1-beat@softbase.tech>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
+References: <20261211065643.14520-1-beat@softbase.tech> <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,79 +77,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-dpu-no-resource-swap-v3-v4-3-bc2ca86ca387@softbase.tech>
-References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
-In-Reply-To: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Federico Amedeo Izzo <federico@izzo.pro>, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>, 
- Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- "Beat M. Liechti" <beat@softbase.tech>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-msm_atomic_check() forces a modeset, and sets allow_modeset on behalf
-of userspace, whenever the CTM property of a CRTC is set or cleared.
-This was added so that DPU could reserve DSPP blocks for the CTM.
+Hi Vladislav,
 
-DPU is the only msm display driver that exposes color management, and
-dpu_crtc_check_mode_changed() now requires a modeset whenever DSPPs
-become necessary, for both CTM and GAMMA_LUT. The generic check is
-therefore redundant. It also forces needless modesets when the CTM is
-cleared, or toggled while a GAMMA_LUT keeps the DSPPs reserved, and it
-overrides the userspace decision about modesets.
+thank you for testing, and for the detailed report. The CRTC state on
+ctl_0 with the encoder still flushing ctl_1 is the swap this series
+fixes, and it is good to have it confirmed on SM8250.
 
-Remove it, as the FIXME suggested. Commits that set the CTM on a CRTC
-without reserved DSPPs and without DRM_MODE_ATOMIC_ALLOW_MODESET now
-fail with -EINVAL instead of silently becoming a modeset.
+I have just sent v4, with you in Cc:
+https://lore.kernel.org/r/20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Tested-by: Zhongyuan Zhang <zhongyuan026@gmail.com> # SM8550 (Xiaomi 13 Ultra), DSI cmd + DP
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # SM8250 (Xiaomi Pad 6), DSI + DP
-Assisted-by: LLM
-Signed-off-by: Beat M. Liechti <beat@softbase.tech>
----
- drivers/gpu/drm/msm/msm_atomic.c | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+It clears stale mixer state on resource assignment and bases the modeset
+check on whether DSPPs are reserved. As that check changed, I carried
+your Tested-by only on the msm_atomic_check() patch. If you have time to
+repeat the test on v4, ideally with Night Light off/on as well, that
+would be very welcome.
 
-diff --git a/drivers/gpu/drm/msm/msm_atomic.c b/drivers/gpu/drm/msm/msm_atomic.c
-index a8babf1db..7b480981b 100644
---- a/drivers/gpu/drm/msm/msm_atomic.c
-+++ b/drivers/gpu/drm/msm/msm_atomic.c
-@@ -185,22 +185,7 @@ int msm_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
- {
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct msm_kms *kms = priv->kms;
--	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
--	struct drm_crtc *crtc;
--	int i, ret = 0;
--
--	/*
--	 * FIXME: stop setting allow_modeset and move this check to the DPU
--	 * driver.
--	 */
--	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
--				      new_crtc_state, i) {
--		if ((old_crtc_state->ctm && !new_crtc_state->ctm) ||
--		    (!old_crtc_state->ctm && new_crtc_state->ctm)) {
--			new_crtc_state->mode_changed = true;
--			state->allow_modeset = true;
--		}
--	}
-+	int ret = 0;
- 
- 	if (kms && kms->funcs && kms->funcs->check_mode_changed)
- 		ret = kms->funcs->check_mode_changed(kms, state);
-
--- 
-2.53.0
-
+Kind regards,
+Beat
