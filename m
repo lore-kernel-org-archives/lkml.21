@@ -1,64 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673463;
-	b=prWOYibksV/b6INcDj1OgZ8WWec3qm1e5KxsljbDyeoNryQ+Vb6CE0cBArjdoEHVl/K9
-	 NTGzucAviIXG9ZJIUrRXsTSD8P50O8aihn8kjmecB+FaemUkov24UEtAoT4+xWx/v0U86
-	 64DyFIkboCzACpDSMeGBdnk858cDQE8F5GcpANSak913cjkxbbCnpktIqn5NBBDhPqeYj
-	 T3chfqBxw3QK5bRKIWsDFkqyplZeU57cTl1a46mvwTJlJxJp/BXZjKN7lcEMysGFbNouD
-	 X+QN3e9DT0zxeyiw+Taifpoq/NXFCfWyxDnZ8mxRf/JeQTZBtsVcUuncigaSxrWwU7Q==
+	t=1797673713;
+	b=l3xHNTTsRSk5CDUver9ZKhXjlqjvuK6OTffnPDqi6sGHyM43YWiuXeY8VzoqUjOASp4n
+	 sTYxqqKrJlXrr91Nzb8Hkyd+zvcmikSyelbCy7Ir53PnBuFfnwUNyS6zLsC7t6EpaF39t
+	 PyvQBkY5LHLdj5uuuPSVBAqzmybGQPmjPu5j/eHrTsWPjEcXitBqNz1spihwHMZFFfH/t
+	 RMNre27F92D5qZT2zHxmSaB2KTW4rGRbvCGRlZJnFsP025QnIK0ezHNHM/eKxo+oOwRu+
+	 F+MgO6DxlobfFKZWJzyP5cHCNw+CptmIjxgPvE/7mnUnNeIXmqJEoC9EF768mWkyjiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673463;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=+KrOWVD9SI2AQ7+IjWGAYd5yEBkoSzyqIVkUTiNhwX0=;
-	b=mrho4jlrdvVZifnOCb0TECJzX1aaxohpev581rsI3/qEchXWQH4XuCfOFSpseKHL/uNQ
-	 TVQpiNckEnRUHmrdio6xfLhjnOmUnj0sWI7JsIlqoTbrPDnupF01/2xY6FxkvDcu9zFY9
-	 JyiHH06GNjOCem8lQfhRVKbiZ6QzWForiIKQjte7JQAVOJuU14gWnzBMSMyUwFfMxfWbu
-	 07Bt1SNKF+xqS5G0WuJ5L0OTldyNrczLIyZv+eCkEcvDPPfDPIyguEWqpRmk2T1z4RHpv
-	 xGoE9PzGQwNORTcMaAav13jAq/g3yYqAZgtTd7kZIfkFsoV5dk1xNQV/L/MAb1COA9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673713;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=P+3qf8lHKLnrDFeyFTtV0Gq5h3ImcETETe2qepHEu/U=;
+	b=aegSXHeT2nt5t2hfm6E/JmmM9wj7naESNX857uQ5Y+jFfQvtuIcLeqEyFtWZqZ1Elz1V
+	 t0Sd3XZF3elSwZ0b0DtEj0PdBw+8Tt8aFSE51zYeWkEF2fV8x4tICKRsJp4PQfxnKgf3i
+	 wu7U9zS7mXOMDMGWzqkFYtH099bZvC1tF7GyI/zslWqzMcYyrRbNb29d19WHQxSwssWjJ
+	 x956jX6S6NyWYDpi4igZwvRXK82/GmpleEDyiTkDg2zNlHAPE6rLHSmnmZbh+/RFzVDIo
+	 qOydWKlX4cyL8X293IplPXuZVkFNMvqf46uSpoKIHRulpgOW5rqsyW2hy85E+6eDYTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwdWpw35;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xcFI3sUr;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYRvKIeQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9836606A32F;
-	Sat, 19 Dec 2026 09:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9836606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9E4606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fwdWpw35;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xcFI3sUr
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797673461;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=+KrOWVD9SI2AQ7+IjWGAYd5yEBkoSzyqIVkUTiNhwX0=;
-	b=fwdWpw353mgua5LNO5mkWCxuDUTwNYYXEhn/Gc+2G0ByQJuwaOUVXnoNftzGUV11VPjC1Q
-	//6PPqY5SsXkXrSkdhWkV8rd5FgFbCIKbjujTO7qB5OPj5FA3Ctb0rZSY2vmMewCfRCRHQ
-	CuUoi1PNAYzY6uCqoyduXmctt1f6AiQhNAYXb+GDdioPpVo1y+EwBTJ6hKzGxEXmyHY9MP
-	i0EFO/JUy+6rT0FkBg0lt5B0htZ85F+9ToNqu/JcVSurMFRVtrLnF3rIz4e6OwxkNEH+dA
-	RaQ1Bj9UIGV9+lVeIoRsWucnIoe+tHFG/5m2F3UIU1kc/4h//y5epPFhHsLvLQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797673461;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=+KrOWVD9SI2AQ7+IjWGAYd5yEBkoSzyqIVkUTiNhwX0=;
-	b=xcFI3sUrwfM3j8BBirkwugo7IazIs1PJ0uqqtpxZJmOEHQSw9CpeTDTtoQCN6FWlxfGNYi
-	CNVQfOY1pPW3F3Dg==
-Date: Sat, 19 Dec 2026 10:44:12 +0100
-Subject: [PATCH v2] timekeeping: Validate the offset for auxiliary clocks
- as timespec64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYRvKIeQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84AF91F000D9;
+	Sat, 19 Dec 2026 09:48:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797673713;
+	bh=P+3qf8lHKLnrDFeyFTtV0Gq5h3ImcETETe2qepHEu/U=;
+	h=Date:From:To:Cc:Subject;
+	b=dYRvKIeQq2dwj+t/1ylgw8Fo4Vji+AY1AszzRMx5Wckx6lKF9K/3/XamuGHTMdLQW
+	 Semyzhsy+eAgKlE/+Pa6fN/bzkEu4zYyuBVu29h1Yp4qcs1mokzLArZNKDEm1KN/3M
+	 giohYkP1B8PZ5BlrGtgiWemILMHyBHh7xTAvQB8JGGwIFz32eB7YQHuLM9MhhEKs8E
+	 nmQtgBLemCgY54wWfMgjR4hoN8qvwV8G3gtmwdKCXXJ5OiBLw1eRpPckZRmx77zFqB
+	 GbZ+7fNVbrM7bvO4WrKycjCjFZJ3dfUQKkwxMWI8hG11Af0HShqnFTSqIH7RjWSSoJ
+	 K9OI7Eayz7j1Q==
+Date: Sat, 19 Dec 2026 10:48:28 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>, Will Deacon <will@kernel.org>,
+	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>
+Subject: [GIT PULL] locking updates for v7.5
+Message-ID: <ayZS7NIwMUKcgbV7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,92 +56,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261219-timekeeping-aux-inject-offset-v2-1-e23ac2911a3c@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OWw6CMBREt0L67TXchij65T4MH9DewvXRkj4Ih
- rB3KW7Az5PMnJlFBPJMQVyLRXiaOLCzG8hDIdTQ2p6A9cZClvKEEmuI/KYn0ci2hzbNwPZBKoI
- zJlCEFqWSWmMtOyU2x+jJ8Lz7782PQ+pyI0tzYuAQnf/sBybMuX+3JgSESiujEavyUp1vL7Ype
- md5PmoSzbquX3eDVIfgAAAA
-X-Change-ID: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: Hungyu Lin <dennylin0707@gmail.com>, Avi Weiss <thnkslprpt@gmail.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797673460; l=2743;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=LAIXTPWgkK5VgzO+1v15uzNKkx5ThKqvrOc+mGbSHjE=;
- b=GbMpA8bY5H/RIepPeDyp0DrNNSqSfUXnVJMLyYWIyP3xL348EUoNhKfrNUJ9IgSiBFVLD7TaI
- xZFNTIH6Da/A67Gw7MMFBOVikKqsEbh/UfvHNOwoyOfevokxj7jTYMf
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The injected offset comes from userspace as 'struct timespec64'.
-ktime_t can not represent all values that 'struct timespec64' can,
-so timespec64_to_ktime() may produce bogus values for corner cases.
+Linus,
 
-Instead of validating the argument as ktime_t, do the full validation
-on the 'struct timespec64' directly and convert to ktime_t afterwards.
-Use similar logic as the non-auxiliary path.
+Please pull the latest locking/core Git tree from:
 
-This also now also validates the new time against TIME_SETTOD_SEC_MAX.
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git locking-core-2026-12-19
 
-Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
-Changes in v2:
-- Drop the incorrect timespec64_compare(&aux_to_monotonic, ts).
-- Link to v1: https://patch.msgid.link/20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de
----
-With this the commit c1b96ba87e3c ("timekeeping: Refresh auxiliary base before
-offset validation") could be dropped from tip/timers/urgent.
+for you to fetch changes up to 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3:
 
-Also supersedes https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
----
- kernel/time/timekeeping.c | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+Locking updates:
 
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index ad8bae9f1dfb..1f28414728a1 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -1775,21 +1775,15 @@ static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespe
- 		tk_xtime_add(tks, ts);
- 		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, *ts));
- 	} else {
--		struct tk_read_base *tkr_mono = &tks->tkr_mono;
--		ktime_t now, offs;
--
--		tk_update_ktime_data(tks);
--		/* Get the current time */
--		now = ktime_add_ns(tkr_mono->base, timekeeping_get_ns(tkr_mono));
--		/* Add the relative offset change */
--		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
--
--		/* Prevent that the resulting time becomes negative */
--		if (ktime_add(now, offs) < 0) {
-+		/* Make sure the proposed value is valid */
-+		tmp = timespec64_add(tk_xtime(tks), tks->monotonic_to_aux);
-+		tmp = timespec64_add(tmp, *ts);
-+		if (!timespec64_valid_settod(&tmp)) {
- 			timekeeping_restore_shadow(tkd);
- 			return -EINVAL;
- 		}
--		tk_update_aux_offs(tks, offs);
-+
-+		tk_update_aux_offs(tks, ktime_add(tks->offs_aux, timespec64_to_ktime(*ts)));
- 	}
- 
- 	timekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
+Implement batched multi-key static branch updates, which improves
+dyn-debug performance significantly:
 
----
-base-commit: c1b96ba87e3caaa701d6dba254e58db7cc3c99be
-change-id: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
+     "Batching multi-key static branch updates cuts dynamic-debug
+      toggle wall-clock times by 5-6x on idle bare-metal desktops
+      (2.5-4.9x under 2x CPU load, 28-62x in a contended VM) while
+      slashing system-wide text-poke CAL IPIs by ~234-253x"
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+By Jim Cromie.
 
+OSQ (Optimistic Spin-Queue) updates:
+
+ - Use smp_store_release() in osq_link_next() (Peter Zijlstra)
+
+ - Save the OSQ CPU number for 'prev', not the node address
+   (David Laight)
+
+ - Set the OSQ prev_cpu=0 instead of locked=1 (David Laight)
+
+ - Refactor and simplify osq_wait_next() (Peter Zijlstra)
+
+ - Remove the osq_wait_unlink_next(.node) argument (Peter Zijlstra)
+
+ - Simplify osq_unlock() (Peter Zijlstra)
+
+ - Use CPU number for 'next' OSQ pointer (David Laight)
+
+rwsem updates:
+
+ - Don't let rwsem readers retain the lock past a queued writer
+   (Lorenzo Stoakes)
+
+Rust integration updates:
+
+ - Export Rust lock::do_unlocked() publicly (Andreas Hindborg)
+
+ - Make Rust `GlobalLockedBy::as_ref` unavailable if T is not Sync
+   (Priya Bala Govindasamy)
+
+Misc cleanups/fixes:
+
+ - Use the new NMI_BITS definition in the BPF self-test (Boqun Feng)
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Andreas Hindborg (1):
+      rust: sync: Export lock::do_unlocked()
+
+Boqun Feng (1):
+      selftests/bpf: Use the new NMI_BITS definition
+
+David Laight (3):
+      locking/osq: Save the CPU number for 'prev', not the node address
+      locking/osq: Set prev_cpu=0 instead of locked=1
+      locking/osq: Use CPU number for 'next' pointer
+
+Jim Cromie (5):
+      x86/alternatives: Keep text-poke batch sorted on insert
+      x86/jump_label: Sync arch_jump_label_transform_queue() with batch limit
+      jump_label: Add static_key_batch API
+      dyndbg: Batch static branch updates across queries
+      dyndbg: Batch classmap param bit-changes
+
+Lorenzo Stoakes (ARM) (1):
+      locking/rwsem: Don't let readers retain the lock past a queued writer
+
+Peter Zijlstra (4):
+      locking/osq: Make osq_link_next() use smp_store_release()
+      locking/osq: Add unlink into osq_wait_next()
+      locking/osq: Remove osq_wait_unlink_next(.node) argument
+      locking/osq: Simplify osq_unlock()
+
+Priya Bala Govindasamy (1):
+      rust: sync: Make `GlobalLockedBy::as_ref` unavailable if T is not Sync
+
+
+ arch/x86/include/asm/text-patching.h           |   1 +
+ arch/x86/kernel/alternative.c                  |  82 ++++--
+ arch/x86/kernel/jump_label.c                   |   6 +-
+ include/linux/jump_label.h                     |  40 ++-
+ kernel/jump_label.c                            | 339 +++++++++++++++++++------
+ kernel/locking/osq_lock.c                      | 171 +++++--------
+ kernel/locking/rwsem.c                         |  50 ++--
+ lib/dynamic_debug.c                            | 140 ++++++----
+ rust/kernel/sync/lock.rs                       |  26 +-
+ rust/kernel/sync/lock/global.rs                |   5 +-
+ tools/testing/selftests/bpf/bpf_experimental.h |   7 +-
+ 11 files changed, 591 insertions(+), 276 deletions(-)
