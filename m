@@ -1,74 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797645248;
-	b=N/OO4Q4ITVwyZkgVbnKDwc/2Nk525KaBROI3ZqnEF4jlUzseDC1EbrSpipQHa0PvakLK
-	 j/VPByzgWHYAuiiWQeDm7LaAgNLyy+hwMZHMVvAh/HVcxUxRG0yJzFzdN0zbUyUhsvca2
-	 n3Nik6cphnQs6eo/fqXldrP4x12jbubNXSh42QVo4tlDwIyRvrcF0r9m0E6wtPArUnBYd
-	 aPEDiro9ulx8LntVV1BPXePv3rqq/OSpnrJqZeCsrsaK3WMs6IMN1V1nFbxn7OB9MLaeH
-	 7kyN2MH/yhxnx/95mkIfxeTifOasCDjArYkm5ZI3+f8hOK79wpHVUwfpD4h4Q5y72TA==
+	t=1797645287;
+	b=qLh4HLbUqqkNvLAGZGaZHRLUmX7jk7IBxQTQrPO1Ha/OdQ4hqCY/+XsfG7qJyM3vGg1X
+	 dO1HDQioZZVyjLNsxhCh94kysDZvJbjGtGXT9fiZ/At2hTFPDgHV2G8/5JbURv+Bh/dTj
+	 WWbTIPz7oRNhChmM6dtyhJh86VL8FmZtCw60D9N8rESUOOYIqhcy7xkTVAxC8KClTWyci
+	 1gyAckcoMOqrlBL13di7c+yQb1MQnhNdtV9jmAUr/6Svrle9XZ9lTOF3hYQ6aEfc7e4v2
+	 +lV6RSzE5jNLHDKjVHDoglzeGhXcfCF2k26Gev5QPU9fMWZ+hk4KFTOh3I6mSlx5cBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797645248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797645287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
-	b=E4xVPFGiqs/u3GvjwKXNq3iuxDMZeFvnXtuR2IBt8blsm6WT/hEE4GqZ7Wyf/h29cc0I
-	 uy2U4Eq0+I2lsZbtlmFNcg1DHEAEJNQloiH5t2DEuQrXLcoqRLCc72GEDdntXSDgt2Lpy
-	 Gp3TE5RkNSfJR6Unjr5rC1bJrpNZL4zBUTWAlaLJqybaSTtRTwhpfQdGyyLd51pFRoRNJ
-	 79oSTy3Pzr/I60Dv4V4AreawGgaIuPpCaCCtQeRPV6ozYWWdNk2lajtuSW067f4thSxvX
-	 EVR6T0PRrWSP34ckIL9j0ueKv8T91nyV/4Ruz3BUe7yYOLQhLH7BlGCaWQpoMndk0CA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kJkfursq7Qor2ujlhe7hJ/qAvZYFXWPHqfpQUJT88Gc=;
+	b=F0Kr3MJR6Rmg9pV90eVjeqcqqgTGcuHHD2SQc5uYYj6XlvTxr+YGJrea+rx9nCBO5zoU
+	 mTtKA0iiCHW2/dWhnURm2kmi+vzSuliGk+ah3vxtMQbfvg5so0I5j/3aP2WodyyzLog/v
+	 JrnwK1aYyeBqc305TKFWSa6/64Ag3dcrYzhWQhtzBR+9nGTDeyd86tw/mbO8HRQb0FjSn
+	 eisfZix0lD/2/NnaQ2isY0fg/6EZGyjBhUQplGlSAK0DlTYNKqTNUbM0q9zdvoV2QvQo7
+	 YOvsK6XwStju4Zg+/SlBx8mJpWB3sjHbSDmfj7QbELkGtpOT8XMQVhnXJNi7f484SuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jJKh+2gI;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="kDpVFcs/";
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6DF606A32E
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6DF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC26606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC26606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jJKh+2gI
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b60129a46eso2538112b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:54:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kDpVFcs/
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1247213a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 17:54:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797645248; x=1798250048; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
-        b=jJKh+2gIqL0B3/dPqdO8lJSLnTNSU7TTj9K6PaOuZfa0xW+6uan/ws1som+q9lZ4qJ
-         YDc38Ek3nyP8DDBJOBDuflJj7z4mpmdZmxBJm63TPOp494PfbLyND70JxXsXtZ/EWa+s
-         TyCgzOBRLwZrEvNqxy4QS1MV8ZZ/9PlSOpXMUT9mp5PAIqtk0M96p61fywYJz+/jCnMF
-         Tr7kzn/aS9UbWSU+HR5ORwFkqDCrJ4BVsSFzqXEf0hNm+IEB6et3VeJHiAV6fe89XIXg
-         A0CoQ3tgf0xrPZYp8vpoObp1VCRv2+pL3cyI0ka9eJFD6HDwO6lCtfcDTG3y8w7+q1bT
-         yDtA==
+        d=gmail.com; s=20260707; t=1797645286; x=1798250086; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kJkfursq7Qor2ujlhe7hJ/qAvZYFXWPHqfpQUJT88Gc=;
+        b=kDpVFcs/LnTrMBVvDzAtSRH8j2b1HALDaGHHcOIkdGkkIkZ0BZvYLIQbRLn4eiepd6
+         zg09z9i2jXyQsvy3AiXfvdU3vCD0DJ/SEZaH+WMeVipKfnC1MzjmGjlCxomKxkpmZL8c
+         VaeDBWPWB3aM1EXq+dwdchtnpq8oMN2wCmklKHGa9XgQBLJ7GFlw66hRO3uZFH18sGQ1
+         cE0pdFNm1mFFl6Hv7OgevRzNueuVwmnqlfBRjb8fP6r9N1m2+gLxJf54G1aZ6xfd30zy
+         l/kH3VAFuFO3NL4XbkiXlymG6SSBc6EBDxeWSuE/tP+RCFlicY1xCwAzdKij7cdOAtZQ
+         CUHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797645248; x=1798250048;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797645286; x=1798250086;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tj6kEYNeLeih4vmreHsnFRo82Ns5q13V9OvPIP0/Ub8=;
-        b=stkOahAlCwbYLW3K1vabPwtAxa36AfAhJGxsdZKxLOqqulj8iwFrHL74gEk7+s5Ayc
-         +1Ms4/SlFBcx0YFUMRCFaK8u+ZxJFm1adtszhIr4qo9G85bzfptSR0uQogOikQRBGGWf
-         HkXI2EpJJF3Uc3NxxL1Uc4HlSWs7JE+NjdzHMZJnKkaGD+1DXv8Z8x7Kx4/Vhw1Cxk6C
-         7C0B3UaMtfRsCoq7au7K7lNts45ai5R3VQDofG50dGpkw4RAG7Uy5v+WRf3+JlKQJbWo
-         gYzGJjU0oZGNuznNTCUC1WlCeuCrgmvfv4CFn+p/kuEioCFGuM2XwKN7y7+1no8pTgQX
-         2JqQ==
-X-Gm-Message-State: AB4q+uFcxSFaLVaXVF3YdGErVJyjs3COxldK7H0te/ArFRtRGUkBkhK+
-	5FjHlX2m6dsR8GViqxSEVTSzVLF0Im4ERq7w7NGzKGXER8tAUUPdupZH6Qh81IydQQg1O5P7M0s
-	3lCyjADS43U/63t2znz1YXokadf23+FqgplnZLrO+sgfc6DnjS8M/teIs3LkFLmO+qGLCcxgD2U
-	ar52D4PJo+IVpKO3biasVKw+c5D1lnT4tUDdJxMJfoVC4k3yN9
-X-Received: from pfbgq27.prod.google.com ([2002:a05:6a00:3bdb:b0:8f2:3cde:4f53])
- (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:4fc9:b0:89a:8a44:5db5
- with SMTP id d2e1a72fcca58-8f2461277cfmr196958b3a.44.1797645247298; Fri, 18
- Dec 2026 17:54:07 -0800 (PST)
-Date: Sat, 19 Dec 2026 01:52:39 +0000
-In-Reply-To: <ayTduu5ftLA6KXVt@gpd4>
+        bh=kJkfursq7Qor2ujlhe7hJ/qAvZYFXWPHqfpQUJT88Gc=;
+        b=MxLEpSVICm9mLBG/vvMZbHHITU7rqzO6vXGn+LKUqYldExpx2M+pvO+bncTC3CwmeK
+         nGxh3vqwoyW7/5wyFv+3JjtbVsvQUswhezJuH95zbg5+OcSiUOSZHfW0Lu77GlnA4ejl
+         7lFI3/crMVFeZKZdf+TcT+naaIrdJMnfohUMQ+nEo8oVdXY0d67oVF0JhrhLq4MQAvDt
+         N185YgEeG2xYb9L59uStNshm91hrL9Hgun7QjVBVtRnv8aLk362deYB8QfYPwb3Iimih
+         PgDZJf5SRKt4NqapT4yMVh3BJkvnPzDbEf99lx06mHhnpK3XLRyWnCCWQfwya5UraQ6B
+         0SAw==
+X-Forwarded-Encrypted: i=1; AL+hErHmMFN+aJmBumCYABeIkbobY4t5YTxbcmeQa+aD1gj+01T/lq0SvzJiHmbWfbzhqYQFtaBt5TiMJjQGqCk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUQKW4cJupGBmfKlTglas3W4t4B7bpuBsZamP+tWE7jgoy4e0Y
+	99DgLLq9Jx3zcaZywFGyD/KVWwZNU++gbAOy5qsuHJcS74ZzlMZsEAX7
+X-Gm-Gg: AZFdTZd9Az6Y5/usASADQxeDBOj5zun3obkWzMepNxTGlb4LpcxDENAExzVEBcua1Kr
+	2kEZsOdwNaOQRAwO6FQwavW6NnhkvyngB/g1RByB4IMA9x+LpP4T8XXSv7lioXIStgOC3npU3fN
+	hkPQ+eG6Qzmro4StUDFQ2N4inASv2zyC338WPKVZUrrobKTKKRF6JAurQK++KpVV5d7lW8l1Ffm
+	InYe+0RQFEhWxObpLXkmq968/mlqTAE0DuXUZeXspLVgnHl4a3cOadz/vntXPg2seuFSuQUKDoz
+	vdplj2d9MSONjpUUmbrvaZ4MqEH6GDdXoE+LJJWn7WIARoLy9B+M14D2MJRFdTg9M9R9tSkK4ka
+	/K5qnPlCl0Z4qop7Xn5YzL6/a/D2PaVRrgA/EQUo2RkYwQX7is7G8tnsrDnpJcWJxtaGnx1SeGf
+	L4Jwo3Uzo9tpbATdIXwSQXcs4Y2KgoC/fOPELz+nLTjowX6QqxFCFo35mMdrEvUGRMuE7KQyojP
+	Wie8Yj+gUglb9QAiA49KF0fP8IBPauUWGM8wV9l46hUnlW6DblTO+uVWm8M11Cg3KstVsR48vxu
+	Tp7FJ899kh0vCSriZFPU9QTVY8XbeI/6SGjMRcG4MSenTema2d3Gpx0ZkErRrgmGmfdW
+X-Received: by 2002:a17:90b:5343:b0:3ab:3437:554f with SMTP id 98e67ed59e1d1-3b9b691616fmr166026a91.29.1797645286379;
+        Fri, 18 Dec 2026 17:54:46 -0800 (PST)
+Received: from MacBookAir.realtek ([175.142.72.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b5f6cfsm1599325a91.17.2026.12.18.17.54.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 17:54:45 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Dracen W <dracen1111@gmail.com>
+Subject: [PATCH] drm/mediatek: gamma: Disable LUT when gamma_lut is NULL
+Date: Sat, 19 Dec 2026 09:53:24 +0800
+Message-ID: <20261219015324.18783-1-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,189 +101,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <ayTduu5ftLA6KXVt@gpd4>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261219015402.2067499-1-jstultz@google.com>
-Subject: [RFC][PATCH] sched/proxy: Replace proxy_reset_donor() with proxy_reset_idle_donor()
-From: John Stultz <jstultz@google.com>
-To: LKML <linux-kernel@vger.kernel.org>
-Cc: John Stultz <jstultz@google.com>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Andrea Righi <arighi@nvidia.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>, 
-	Peng Huang <penghuang@google.com>, sched-ext@lists.linux.dev, kernel-team@android.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Again, I'm headi1ng out until Jan, so not expecting anyone
-to look at this, but wanted to share while I had it.
+When userspace clears the CRTC GAMMA_LUT property (setting state->gamma_lut
+to NULL, e.g. when resetting software dimming or night light back to 100%),
+mtk_gamma_set() currently returns early without updating DISP_GAMMA_CFG.
+As a result, GAMMA_LUT_EN remains set and the previously programmed LUT
+stays active in hardware indefinitely.
 
-This is against tip/sched/urgent only to not collide with
-Tejun's fix there (not as an actual signal for urgency).
+Clear GAMMA_LUT_EN when state->gamma_lut is NULL, and re-enable
+GAMMA_RELAY_MODE unless dithering is active in the same block (MT8173,
+where BIT(2) is GAMMA_DITHERING and setting GAMMA_RELAY_MODE would bypass
+dithering as well). On SoCs without integrated dithering, also clear
+GAMMA_LUT_TYPE so DISP_GAMMA_CFG returns cleanly to relay mode.
 
-thanks
--john
-
-
-I've recently been getting AI review issues raised around
-complications caused by proxy_reset_donor().
-
-proxy_reset_donor() tries to handle the case where a blocked
-rq->donor wakes up, and might be return-migrated to another
-cpu. That means it can't continue donating to the current
-running process, so we need to replace rq->donor with something
-else.
-
-Early in the proxy-exec series, we swapped it to idle, because
-that matched what we do in the find_proxy_task() logic called
-under __schedule().
-
-But K Prateek noted this was non-optimal since we might as
-well swap rq->curr's scheduler context to be the same task.
-So proxy_reset_donor() currently sets rq->donor = rq->curr,
-which seemed very sensible.
-
-However, this straightforward approach ends up opening a lot of
-complications in the class schedulers. This all fundamentally
-stems from the fact that we're setting the scheduling context to
-a task that was never returned from pick_next_task().
-
-For example, a fair task (while holding a lock) might be
-throttled, and on the throttled_limbo_list. With proxy we can
-run that fair task on behalf of a lock waiter, but if the donor
-wakes and stops donating, calling set_next_task() on rq->curr
-means it will be re-added to the rq->cfs_tasks. So when the task
-gets unthrottled, it will hit a double list_add.
-
-With sched_ext I'm told we also can get into trouble since we're
-bypassing dispatch_one() and calling ops_dequeue() and
-ops.running() without calling ops.cpu_acquire().
-
-And similar trouble seems possible with throttled DL tasks.
-
-We could maybe try to add something to reproduce the class'
-pick_next_task() eligibility checks, but I feel like the
-simpler fix at this time is to just go back to switching
-rq->donor = rq->idle and setting resched.
-
-We do need to re-add the yield protection, we had earlier
-since the idle class doesn't support yeild.
-
-And as Andrea pointed out in discussions, this does mean
-we effecively charge idle for the time between the switch
-and when the rq's cpu actually gets back into __schedule()
-
-Signed-off-by: John Stultz <jstultz@google.com>
+Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
+Signed-off-by: Dracen W <dracen1111@gmail.com>
 ---
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Ben Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Andrea Righi <arighi@nvidia.com>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: David Vernet <void@manifault.com>
-Cc: Changwoo Min <changwoo@igalia.com>
-Cc: Tao Cui <cuitao@kylinos.cn>
-Cc: Peng Huang <penghuang@google.com>
-Cc: sched-ext@lists.linux.dev
-Cc: kernel-team@android.com
----
- kernel/sched/core.c     | 30 ++++++++++++------------------
- kernel/sched/syscalls.c |  3 ++-
- 2 files changed, 14 insertions(+), 19 deletions(-)
+Tested on MediaTek MT6768 (compatible = "mediatek,mt8183-disp-gamma",
+!has_dither path): dimming via GAMMA_LUT and resetting back to 100%
+(GAMMA_LUT = 0) now immediately restores full brightness, including
+across DPMS off/on cycles, with no dmesg errors.
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 4fa1c4b37a67d..7014393fdb716 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3831,21 +3831,15 @@ void update_rq_avg_idle(struct rq *rq)
- }
+Note: I do not have MT8173 hardware locally, so the has_dither guard
+preserving GAMMA_DITHERING is based on mtk_gamma_config() /
+mtk_dither_set_common() inspection. mtk_aal_gamma_set() in
+mtk_disp_aal.c appears to have a similar early return when
+state->gamma_lut is NULL, left untouched here as I cannot test it on
+MT8173 hardware.
+
+ drivers/gpu/drm/mediatek/mtk_disp_gamma.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
+index 787f68e..51937b7 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_gamma.c
+@@ -124,9 +124,18 @@ void mtk_gamma_set(struct device *dev, struct drm_crtc_state *state)
+ 	struct drm_color_lut *lut;
+ 	unsigned int i;
  
- #ifdef CONFIG_SCHED_PROXY_EXEC
--static void zap_balance_callbacks(struct rq *rq);
--
--static inline void proxy_reset_donor(struct rq *rq)
-+static inline void __proxy_reset_idle_donor(struct rq *rq)
- {
--	WARN_ON_ONCE(rq->donor == rq->curr);
-+	put_prev_set_next_task(rq, rq->donor, rq->idle);
-+	rq_set_donor(rq, rq->idle);
-+}
- 
--	put_prev_set_next_task(rq, rq->donor, rq->curr);
--	/*
--	 * A pick that dropped the rq lock checks next_class after relocking to
--	 * catch a higher class wakeup, see rq_modified_above(). Don't lower it.
--	 */
--	if (sched_class_above(rq->curr->sched_class, rq->next_class))
--		rq->next_class = rq->curr->sched_class;
--	rq_set_donor(rq, rq->curr);
--	zap_balance_callbacks(rq);
-+static inline void proxy_reset_idle_donor(struct rq *rq)
-+{
-+	__proxy_reset_idle_donor(rq);
- 	resched_curr(rq);
- }
- 
-@@ -3890,12 +3884,13 @@ static inline bool proxy_needs_return(struct rq *rq, struct task_struct *p)
- 	 * Dequeue @p from its scheduling class before resetting rq->donor.
- 	 * In particular, sched_ext needs to end the donor's running session
- 	 * and clear SCX_TASK_QUEUED before put_prev_task_scx() is called by
--	 * proxy_reset_donor(); otherwise it would reenqueue the blocked donor.
-+	 * proxy_reset_idle_donor(); otherwise it would reenqueue the blocked
-+	 * donor.
- 	 *
- 	 * Keep on_rq set until all donor references have been replaced.
- 	 */
- 	if (task_current_donor(rq, p))
--		proxy_reset_donor(rq);
-+		proxy_reset_idle_donor(rq);
- 
- 	if (dequeued)
- 		__block_task(rq, p);
-@@ -6891,9 +6886,8 @@ static inline void proxy_set_task_cpu(struct task_struct *p, int cpu)
- 
- static inline struct task_struct *proxy_resched_idle(struct rq *rq)
- {
--	put_prev_set_next_task(rq, rq->donor, rq->idle);
-+	__proxy_reset_idle_donor(rq);
- 	rq->next_class = &idle_sched_class;
--	rq_set_donor(rq, rq->idle);
- 	set_tsk_need_resched(rq->idle);
- 	return rq->idle;
- }
-@@ -6937,7 +6931,7 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
+-	/* If there's no gamma lut there's nothing to do here. */
+-	if (!state->gamma_lut)
++	if (!state->gamma_lut) {
++		cfg_val = readl(gamma->regs + DISP_GAMMA_CFG);
++		cfg_val &= ~GAMMA_LUT_EN;
++		if (!gamma->data->has_dither) {
++			cfg_val &= ~GAMMA_LUT_TYPE;
++			cfg_val |= GAMMA_RELAY_MODE;
++		} else if (!(cfg_val & GAMMA_DITHERING)) {
++			cfg_val |= GAMMA_RELAY_MODE;
++		}
++		writel(cfg_val, gamma->regs + DISP_GAMMA_CFG);
  		return;
++	}
  
- 	if (task_current_donor(rq, p))
--		proxy_reset_donor(rq);
-+		proxy_reset_idle_donor(rq);
- 
- 	if (!p->se.sched_delayed)
- 		block_task(rq, p, state);
-diff --git a/kernel/sched/syscalls.c b/kernel/sched/syscalls.c
-index 0ec401af80d12..fc91305b81c0f 100644
---- a/kernel/sched/syscalls.c
-+++ b/kernel/sched/syscalls.c
-@@ -1344,7 +1344,8 @@ static void do_sched_yield(void)
- 	rq = this_rq_lock_irq(&rf);
- 
- 	schedstat_inc(rq->yld_count);
--	rq->donor->sched_class->yield_task(rq);
-+	if (rq->donor->sched_class->yield_task)
-+		rq->donor->sched_class->yield_task(rq);
- 
- 	preempt_disable();
- 	rq_unlock_irq(rq, &rf);
+ 	num_lut_banks = gamma->data->lut_size / gamma->data->lut_bank_size;
+ 	lut = (struct drm_color_lut *)state->gamma_lut->data;
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.54.0 (Apple Git-157)
 
