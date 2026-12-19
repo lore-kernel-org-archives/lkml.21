@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797662907;
-	b=Uc3k5xPfVbAEI39gl9IX/llCjXg6TiSU6xmjFRcZ0vaTqUkht5MnntlsJPudGTVKPZYO
-	 6TfC7RqRssI91dhtR3lzt85PeviVtV0OjYfPotnpzt5HvKu6CcV1LV47CP7OplpCBS4CV
-	 mVu2XlJEQWetpjDvVTjHYuOzQa6P10wUJ83D+YRsBEecqaInRn6unbmHe7Td5MVRfUxrD
-	 QOGpkN8lWGwIMOYGgesmg8KXKEm+6Qb8qgPSLtCmpbo+rie04JTXnZw6g1zjXOiYQ5y5E
-	 5tBXKWnm4XYu67E5z+dKxmeIV5osjJLhsZz0VI1gM0zzBUy5f8NyjFkpXfHE+CBPT8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662907;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p3K5Bfs/nipbrssOCTSbCULfzXUAo4nHV53xKpYBbuU=;
-	b=f2tf9n+phe8QKXsoBUJuNGlZI8qoPVNjknFUjFXUe6izgo/WpTB16NO8hgjZ+8tfNZka
-	 wZPbZ8wLE4/Q1pxTa4gD0wShMnj+QyQ29ZBgMqPdfMHwflddLItSv+2foZsW2FX15i47q
-	 v00DEV0Bi+h1FspO8Wn6/mRuUC8BG4C95uDIw4LHxPoUkooCeZkCVvHziH0IUTyXnOspC
-	 C+ZKdtIwhfgRJAOk6EBMXHzz2Z2Ei6h+ihznOQuV/SK0BQpm7+tJDX9QTGYONoIJ9694H
-	 sybUluQ8Xkj17+nrz8LanaXEgm13mUD9S0aI0rhOELYDyRXC0uf7hkTLO7JtIJlOatg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kIJSN32/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797662938;
+	b=jFcvQ0kcne2YK05dQdvN+6PLeTPjUIGMUunZt3ePdZl98TirGTG5579uuM2L/ob4NzpU
+	 mAauZtA5wWUWcOuyxJkIGcVwbNcjCpIe5nUbMxRBmZpXeDgnxasWyWAGCnbX2uQ6G9/x+
+	 oB56Lxy+CQInxIz1yK1uqX33QgQ9IciXMA2OJ12L9gs4MtUdZt+qqBdNx8EbCU+cs6qKq
+	 sE37k70d6UgJWeJ1+COaUrvfy1a50WHCECobr/e3FnXFPjuq9n3Nv9x0iJJW02gXShfFI
+	 p1NBaskOoQOl8sEPPs8tC7zRxWU4ntjT1VDhtPMV2y2kv1iz3ihafS7jlezo9FS6c9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662938;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	b=CeoeXNJoZJ09K4r0TpWxh92LC0H9zC4QWz3sooumwhBZO5oTnmDJvULgUmGxY+XdYy0e
+	 B9CXfDdgyoI72UrSzra9AcmEdD+KdJW3bU6mZxKNzA4BZqubARzSzzB0Rt9qOrCNGz0BH
+	 u8ZADgrV/MU+OXjOxsS7CK3h9TV+y5qgTw3HO+dflrOm+s+Sm5hoLXaSx1wS+uNDige9/
+	 5ObNu4bHM7xsk9oatJt/5/JVQbrnhgp1scPd/F8XPW5ZNI35SphmIcpdxSI13jo58U3C4
+	 lpY2z9OnYdow8i12qdDT46Q5D7vfWDvPEdkEZOVIRR4sgqln6763o5iJfPFE8BmcG8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18C6606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D0E606A32D;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kIJSN32/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797662907;
-	b=RHChf9F/H2/YR2mr4FKUi/VDVybgQ/vw88GRzlL3FrrbGOcR9cPKUvrDSa+7T3/ucbSn
-	 bnkKNzAEfEgl2Nyoy7PcKlEO/nkpz4llMkmDswbl33Qwy4KoBt0fBcqm/wWK3DvirygUo
-	 LA6yZQUe6PzHB3CZL+cICp/FTOEAHyr52W9Gqy6UkKxE1LKyrarn0ZnOuuwGntmIUwpF7
-	 JGUy0vkQsGsvfAF6yxYBBOZ2GOAYAYl7ubU28TWjRRlTXDDR1RCtcXn/gJiHhQCakaqm0
-	 SuyhnRzUcB4xVdlArQSNNzVRm4NcjrosgeLx28ScfBvBPrpj58m/Iz7QwKVTG8tlNSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797662907;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=p3K5Bfs/nipbrssOCTSbCULfzXUAo4nHV53xKpYBbuU=;
-	b=GS+AfZvOz63Wo+Efqi1JB5VBWrXfzeFG8nVlbn+cma/88vezc6rG2GV0NTSNXP0l5vzz
-	 /hS9f6sDLMPGBctHmNxGtFTeIPQ8XeVefdrE8hPbN74BgbQ/VbriYgLmXI/vP4EYdDtph
-	 vkmCEdHHmtstnIv22i6OnsrW7aZaVqCFY5sxzUAGo1G31P+nCEjBWf0dgbllbP/QulQ6G
-	 qdX1dp//V+3YM89khDPstCdCc12cu2Kl3ZhhfPgCADcsQiq7dgEfO3+J0j76zGY3vxRaC
-	 wO7p+2B3IbX1sE6UQeLlMYkKRuDZAGDLCG2tdkQannrYwANWjnPNWGFJZKRB9JJFSiQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 221881F000D9;
-	Sat, 19 Dec 2026 06:48:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B81F000D9;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662907;
-	bh=p3K5Bfs/nipbrssOCTSbCULfzXUAo4nHV53xKpYBbuU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kIJSN32/+HTE5r/2arNziBcHoL7t2ZsBeDkiFSRQLhJFGq4Qnk/XGxqPcuj46X0w+
-	 Vy3vGV7TgG3uowQHOqkdwIwh7+HKU0kV20xrv/rLQ13skGtcHn60CHVcFkNUhqe/pP
-	 uwfsGiFSSAQGrAd5sSnjdOSkugEi0uOteSKWtJphH+HYYvCincG7ejSDS9qidZKb0t
-	 K9rHBsQbg7WucE6jpnplAV3/hXQA7+AM8seFddI9vUCg7MNuZiR5skh4SLffmKeXi0
-	 D6gR6vvniq8stgZieEJnqpCGqr7z7AbkFY+k3Qc2J416hRQOAYVvYbviLbtkTrp1Mc
-	 2wzE6wpgyQGyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7546D55720;
-	Sat, 19 Dec 2026 06:48:26 +0000 (UTC)
-From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
-Date: Fri, 18 Dec 2026 22:48:14 -0800
-Subject: [PATCH v2] pstore: Avoid self-deadlock on nested dump
+	s=k20260515; t=1797662938;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mmyYmCAEpkzzcVRzGErIGoKEY/S6/UFEWfwosHRws/RkhmPZW0TdTCIvzWMI2zVzb
+	 YO2rbRlWovQx4Ns194T4oRxw9jjtrzzEY8dSjmXJaka0umr8e9+Ztmm0UiP1PWqvu7
+	 mpjZ85k/jkfJ/k3xZS2pko6SsO3SQCq7B3AuEYkIf5Mg+itK5VjrK3pTebsnB8T+lV
+	 AFFGgrnnYcUlW/RnlbZhTiWSqevxIx5/zRby4gNlPGzhowfW5kJtSfZk1bHTOWHZXW
+	 C6yauj8H7KzUIOqbf5XVoL6TQae1t0rscFYeeXPaDMZrHRyFAAe17sZQmjSjmz+5D8
+	 +UBVh+K3JgDPQ==
+Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound
+ causing DMA buffer overwrite
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 06:48:57 +0000
+Message-ID: <179766293757.3147.14051044531537545325@kernel.org>
+In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,140 +63,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-pstore_lock-v2-1-608659031835@tesla.com>
-X-B4-Tracking: v=1; b=H4sIAK0oJmsC/22NQQ6CMBBFr0JmbU1bsaIr72GIgWGQKlLSwUZDe
- ncpbl2+5P33Z2DylhhO2QyegmXrhgX0JgPsquFGwjYLg5baKK0OYuTJebr2Dh9iRzk2VDS1lAa
- Wxeipte+1dil/zK/6TjilRDI6m+af9S6o5P0vByWUKPYGc2yP2rTqPBH31RbdE8oY4xca4usYu
- AAAAA==
-X-Change-ID: 20261217-pstore_lock-3e4cde8db006
-To: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
- Catalin Marinas <catalin.marinas@arm.com>
-Cc: linux-kernel@vger.kernel.org, Charlie Jenkins <charjenkins@tesla.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797662906; l=3604;
- i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
- bh=CKMku50W4nXFUQeXPH/fBlDwUDxZHJhm1iH5R7rivQg=;
- b=P8SEsp3XzrOBVSG0BRWG6td6xCsN/svnu8+LMIZqcZzw6rcObgvc2JyjuWCBlhYZRUsJ+SzVB
- H0wOWEg9aEwBNPRW4eYyn+WecCP5RoKn33o+QjE7Jm9aUVa7tdgHYEE
-X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
- pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
-X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
- auth_id=1484
-X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
-Reply-To: charjenkins@tesla.com
-Content-Transfer-Encoding: 7bit
 
-From: Charlie Jenkins <charjenkins@tesla.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-pstore_dump() serializes access to the shared dump buffer with
-psinfo->buf_lock. If the dump itself faults, die() is re-entered on the
-same CPU which in turn lands at the pstore_dump() buf_lock with irqs
-disabled. Always skip the dump if the lock is already held, instead of only
-skipping in NMI, KMSG_DUMP_PANIC, or KMSG_DUMP_EMERG contexts to avoid this
-nested dump deadlock.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-Suggested-by: Kees Cook <kees@kernel.org>
-Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
----
-I had pstore_dump() fail during deflate. To have a rough reproducer, a
-patch like the following can be used:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 0f832421e0ecc..18416725609d3 100644
---- a/fs/pstore/platform.c
-+++ b/fs/pstore/platform.c
-@@ -184,6 +184,8 @@ static int pstore_compress(const void *in, void *out,
- 	};
- 	int ret;
- 
-+	printk("Failing to compress");
-+	*(volatile int *)NULL = 0;
- 	if (!IS_ENABLED(CONFIG_PSTORE_COMPRESS))
- 		return -EINVAL;
+- [High] A live tx_buf[] can still be overwritten after this patch.
+- [Low] v2 removed the Fixes: and Cc: stable tags and retargeted net-
+  next, even though the commit message describes TX data corruption and…
 
-Then trigger an oops:
+--
 
-mount -t debugfs none /sys/kernel/debug
-echo EXCEPTION > /sys/kernel/debug/provoke-crash/DIRECT
+net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
 
-You should see the lkdtm print followed by the pstore oops followed by
-"pstore: dump skipped in Oops path because of concurrent dump". Before this
-patch it should deadlock. On an arm64 system requires [1].
+This patch fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
+256-entry descriptor ring is backed by only 16 TX buffers, and the old
+macro did not account for that. Once tx_new wrapped, it overestimated
+free buffers by 240, so qe_start_xmit() could overwrite tx_buf[] slots
+that the QEC still owned.
 
-[1] https://lore.kernel.org/all/179742541274.3074278.5556568025399535305.b4-ty@kernel.org/
----
-Changes in v2:
-- Drop raw_spin_lock_irqsave() in favor of always using
-  !raw_spin_trylock_irqsave(). This causes concurrent dumps to always be
-  skipped, but prevents deadlocks on other CPUs after one CPU oopses in
-  pstore_dump() (Suggested by Kees)
-- Link to v1: https://patch.msgid.link/20261217-pstore_lock-v1-1-856c4cf926f1@tesla.com
----
- fs/pstore/platform.c | 35 ++++-------------------------------
- 1 file changed, 4 insertions(+), 31 deletions(-)
+> Changes in v2:
+> - Drop Fixes: and Cc: stable tags and target net-next.
 
-diff --git a/fs/pstore/platform.c b/fs/pstore/platform.c
-index 1ad6e40f49529..15a7beab18fcb 100644
---- a/fs/pstore/platform.c
-+++ b/fs/pstore/platform.c
-@@ -147,29 +147,6 @@ static void pstore_timer_kick(void)
- 	mod_timer(&pstore_timer, jiffies + msecs_to_jiffies(pstore_update_ms));
- }
- 
--static bool pstore_cannot_block_path(enum kmsg_dump_reason reason)
--{
--	/*
--	 * In case of NMI path, pstore shouldn't be blocked
--	 * regardless of reason.
--	 */
--	if (in_nmi())
--		return true;
--
--	switch (reason) {
--	/* In panic case, other cpus are stopped by smp_send_stop(). */
--	case KMSG_DUMP_PANIC:
--	/*
--	 * Emergency restart shouldn't be blocked by spinning on
--	 * pstore_info::buf_lock.
--	 */
--	case KMSG_DUMP_EMERG:
--		return true;
--	default:
--		return false;
--	}
--}
--
- static int pstore_compress(const void *in, void *out,
- 			   unsigned int inlen, unsigned int outlen)
- {
-@@ -293,14 +270,10 @@ static void pstore_dump(struct kmsg_dumper *dumper,
- 
- 	why = kmsg_dump_reason_str(detail->reason);
- 
--	if (pstore_cannot_block_path(detail->reason)) {
--		if (!raw_spin_trylock_irqsave(&psinfo->buf_lock, flags)) {
--			pr_err("dump skipped in %s path because of concurrent dump\n",
--					in_nmi() ? "NMI" : why);
--			return;
--		}
--	} else {
--		raw_spin_lock_irqsave(&psinfo->buf_lock, flags);
-+	if (!raw_spin_trylock_irqsave(&psinfo->buf_lock, flags)) {
-+		pr_err("dump skipped in %s path because of concurrent dump\n",
-+				in_nmi() ? "NMI" : why);
-+		return;
- 	}
- 
- 	kmsg_dump_rewind(&iter);
+[Severity: Low]
+The commit message describes in-flight TX frames being corrupted and
+later packet payload going out under an earlier frame's destination.
 
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261217-pstore_lock-3e4cde8db006
+TX_BUFFS_AVAIL(), NEXT_TX() and TX_RING_SIZE all appear to date back to
+the initial import, which would make the tag:
 
-Best regards,
---  
-Charlie Jenkins <charjenkins@tesla.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 
+Was it intended that stable and backport tooling will not pick this up
+without the Fixes: tag? If a maintainer asked for net-next routing,
+please disregard this.
 
+> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+> index 300631e8ac0db..6e7e9dc5aa616 100644
+> --- a/drivers/net/ethernet/sun/sunqe.h
+> +++ b/drivers/net/ethernet/sun/sunqe.h
+> @@ -299,7 +299,7 @@ struct qe_txd {
+>  #define TX_BUFFS_AVAIL(qp)                                    \
+>          (((qp)->tx_old <= (qp)->tx_new) ?                     \
+>  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+> -			    (qp)->tx_old - (qp)->tx_new - 1)
+> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+
+[Severity: High]
+With this fix, qe_start_xmit() stops the queue once 15 frames are in
+flight. Can the queue still be woken while the ring is full?
+
+qe_set_multicast() is the .ndo_set_rx_mode callback, and it always ends
+by waking the queue:
+
+drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
+    ...
+	/* Let us get going again. */
+	netif_wake_queue(dev);
+}
+
+qe_start_xmit() copies into the buffer before it checks
+TX_BUFFS_AVAIL():
+
+drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
+    ...
+	entry = qep->tx_new;
+
+	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
+    ...
+	skb_copy_from_linear_data(skb, txbuf, len);
+    ...
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		...
+		netif_stop_queue(dev);
+    ...
+}
+
+Consider this sequence while the QEC still owns every posted
+descriptor:
+
+1. qe_start_xmit() posts the 15th frame. avail == 0 and the queue
+   stops.
+
+2. An rx-mode change (multicast join/leave, promisc or allmulti) runs
+   __dev_set_rx_mode()->qe_set_multicast() and wakes the queue.
+
+3. qe_start_xmit() reclaims nothing because TXD_OWN is still set. It
+   posts a 16th frame into slot (tx_old - 1) & 15 and stops the queue
+   at avail == -1.
+
+4. A second rx-mode change wakes the queue again.
+
+5. The 17th frame uses entry tx_old + 16, whose buffer slot is
+   tx_old & 15. qe_txd[tx_old] still has TXD_OWN set and points at that
+   buffer, so skb_copy_from_linear_data() overwrites it.
+
+Each further wake adds another in-flight frame. Once tx_new laps
+tx_old, the ring accounting is lost completely.
+
+Joining a multicast group with IP_ADD_MEMBERSHIP or IPV6_JOIN_GROUP
+does not need any capability, so a local user can trigger these wakes.
+
+The unconditional wake in qe_set_multicast() predates this patch.
+However, the commit message says the fix keeps "in_flight <
+TX_RING_SIZE across wraparound". Does that still hold when
+qe_set_multicast() wakes a full queue?
+
+Should qe_start_xmit() check for free buffers before touching
+tx_buf[]? For example:
+
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		netif_stop_queue(dev);
+		spin_unlock_irq(&qep->lock);
+		return NETDEV_TX_BUSY;
+	}
+
+Or should qe_set_multicast() wake the queue only when TX_BUFFS_AVAIL()
+shows free buffers?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215003634.725555-1-jbt24%40mails.tsinghua.edu.cn
