@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682920;
-	b=tSCBd89tWvo6D4V/DPzxbj93fXhZs1aJvv6jOhuRBbsgxCHDj0w/xwHl0sqzd0J/m/S3
-	 7E/Yv8eXiup83nNETDt9lxcb6yZFA1ZeUtTCeAdzC2O9CGDHhQ/EQh1dysgA0i63CcYXO
-	 KLJ1dtCAVuMcvQi+3i9G4Sx95cDL6j/A/EDCa3PM6XMcKS32lWZjgga28BGivYDNLRj9R
-	 0BsnUHcLxXgmie2twlhTkb2bZIe16G6wuRQQ8t04miPzO/qxBiEa8/K8mSBJ0ZXQvTT8u
-	 DMKhu0JmhvESCqKxGmzYX+mYgEwsNCUUxrbuahpTAxvdQv++sNKMHAmweHcsZJ2d7uQ==
+	t=1797682921;
+	b=1/rfcJKcmiW2+WlsuEfsKfAW33G4wSGRx0TXsTbAhgS1xRDcZEJ6QCSJVQa7f9fuO4p3
+	 WU5quqi/Hm9hisAlyEwC9Hcnfv3ZP1XFUFR1ugY8JotveF9CNy5ns6dXtKCTmKeQI9jlp
+	 L/3gF4d4Y2GsNm9JZLgwgYLlzzsiUnJOMogcPh61Izjmpo/jkS92dHnRaD0ur+iwt/pPr
+	 eQD9e8U7sR3w7pgTjXClsG1Sib6sJ9K+pnBEalaRbB8yqs9Y0pLyLr8Dw1kwspgYnUl6N
+	 DmVy8IXE3m4fyEjGbCMdNw+Vb3aRVGylMP7nJkTl9B65qBewj5l6tl1CNDJ7BmrfT1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g1S9tVk6KMc51fnVEYudJRDmmEhIWODUbx50JToXbhw=;
-	b=XFT1MFaE20WXJecI8gmIhlcAnaM6yhZ5+n680aIEP0qWvQ4QRSeVaMPwzoq/e/ebLNLd
-	 jlYo2fANdj1sYLvEAFmkeo5V+Phi4/QeLZt77JtYCo9PItychHKAiRKGzDryoETKnLKq2
-	 dKvA++96yvfFOIRYckiBH9GHeJ2P9qUW7XzukvAl1Tb0bz6dDB7if/srtUTCkhpgZc+B9
-	 9FpFZ4zXUxg5Dh9+1hxCHYagceKj5kQIkkRGJulOddcVK2cAtV4jixbmaH7VuNzGteY5S
-	 UaaQwK6blZJbw+ClpO9HM2CI4mrSf/BJ0YRDU1W4jyE6yUqbVX8HLGwbeLZcrrwopQw==
+	bh=nUAm/Kx7qWU6NWRVBr/rD1Gi872HcBQ3+J6Ed3jyj3s=;
+	b=q2Y8iO5hJ1L5JxEnrxDBe7KrJyOjln5Y7dmYGmqtkTnkXanlLoVOme7o+QDeZI9QYXnd
+	 U0vxec61zgQGCtxiyNAIqyBJ0QZuUhJB6GlYbVH4QNjRY2EfzCd5V7KjmcgGAfdrWQaCM
+	 l43Mfhgqe1wLQ4erJ43PtZfKJHBouC7tn76BW23d7WO6amLbvEr/5Zo6sntC7Bx4/0gev
+	 QXPtk/SPeqBPyHXhtqL2bmPHHjhjjLYKEpGlSiDWtxjzEfaP0Gto5uiBuPHGuAk1EUoIQ
+	 44ceNcOtgnJLbLvWna+KCIrhxwC2uXNMFdLlUqTuxL3B8BRkU046XA9gblMYmdvs0Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfc1jaPQ;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjIiPwvU;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BB1606A69A
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:21:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BB1606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C99606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C99606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mfc1jaPQ
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so14180715e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:21:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KjIiPwvU
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so19907455e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:22:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797682918; x=1798287718; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797682919; x=1798287719; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=g1S9tVk6KMc51fnVEYudJRDmmEhIWODUbx50JToXbhw=;
-        b=Mfc1jaPQJBFRf8M6Jq+xS+lcatZc2wMNRUzrhxEigwi6fHd0g0HqP2/Tb46MrBCz+r
-         scnHQe5J8O5b8KCBjnGcqGc1oU4fxzwJh71MZ7F3SqspSRttL7qsgiWmgI8isPalrihQ
-         7al/iybqHy7V1G139ia2EAVGWXQcImOR5i+Xh69duloFk+6PE2SRV5AcVIrjZ1lgHXVc
-         VOj9SjuY4vgk3cQrABB0b7aSE8s104ox2w3hYp9qE77tdS0OMWVd3l4SZorr5pFNsNOL
-         tz3BH/kiadwoFaqYh9tqlfqxdVKF2WRkN/X4c1YFNxgxUmYvG0VKylEJQZXygc7ZPAUa
-         oXrA==
+        bh=nUAm/Kx7qWU6NWRVBr/rD1Gi872HcBQ3+J6Ed3jyj3s=;
+        b=KjIiPwvUgqdU2YhtXpl06uRwhAK6LGNoaxUCGQVVNs1943yuZg6odXaXty2H2y+ssG
+         cWN8KxqDFLYbthKgaf4yJUrB8mkztxfUOU7E3uUXe15HnKzRmuNpCenhYvLkOT4iTeVP
+         wK/RF+4BOds1ynKkpra8a0yO3AE85ZWat8gKMHVlMZ4arHoLmtvGFsoJpdS0bUA27KKZ
+         zP+x4W8QmaVC/pcpV9nGcYBJdYa8f1PXglKdbEo4pSO0gLvzepuGiH1oop3SsuX2mkFv
+         rcInW2FocjhKH9yQI/xiQg2sboOQHzM0NjP7uaWbrSojG+ZVTL/NIiHtyBw1kXdQmEj5
+         TYSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797682918; x=1798287718;
+        d=1e100.net; s=20260707; t=1797682919; x=1798287719;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g1S9tVk6KMc51fnVEYudJRDmmEhIWODUbx50JToXbhw=;
-        b=ifblf5cOLMHUIrw77KXmpZ/ab+OrI7nf3NfDGVSFMJAg4LL45N4LKApRbblqOiry+M
-         Rw99lyuqx56Zr6ClXgxbNWUV9Vun1aS1sfu1zxIzNPunYgNoQIz9z5wmIodagCrgCod4
-         X/6VBs+nIGeeJwoArOX5v2J2w4VUKdaw51QnHaR0I/mmCfQ5fs6DZ1MR9eLq0W1qyZBJ
-         +kVRv3PIlMJ4hn9xqmJILUNDjVtCY+OVoVc5VAuV+4dHKDDdjD7DDuTsxPo79gXrAj1n
-         mh0v1X74V6zyXRMwPH8k78Y55L0riGXAcohJJFYS4eLt2IPJkPeDc/RW6MIZE/LPiA8s
-         77GA==
-X-Forwarded-Encrypted: i=1; AL+hErEWm9obUb/WAs7SgOFkQ9j8Mn7JQdCe6BSwsjkmAXaWjdpKRl9QvH6IzZt4AE2ldyAEMI3tf4gV0Ujn/A4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNZSrbnMBcs2XVZtsSeRCXU9UoSB/wUZ9kGnXSYUqfCQa6eeNl
-	94cDkHz7rlDX0c6NsIdtlnvec2F0ipN5PVVY71WSHfO3kgkRUbDpTJI=
-X-Gm-Gg: AZFdTZe/oh/bmG7T84zShBls5KDA0dRCZM/mC39IBFsnGUBj3+33VWYjj1Y6Q06Rdym
-	4yDwAOO5WuqR1GLIfGE2YNczQVlhZ0t0lwVOe789ZfPfRC/NjcTsZyySGfZ5J5qnxaVcv5LTnzL
-	Xkz4DAfqtYVH5BIstr+rdm0p+l+B10HkfROa50y3TAYJ6driAysWTn2mnccZmfEXQd/GZ+qgHE9
-	V/ylnRZVGFSmyblZHbpLKkUlR5SGFQ3a4IJhW7T2me2A/IkUsoaRCiEPVQ92vIfSdX//isaDKC8
-	UTzTUenYdBHeyudWjpl4PYg0Kfxx3/YSDl76QxGJBp4EpYwzGwsYkvfXMXqvxq6r/4f2RpLe9C9
-	OEdsBESYTd/ykb0H/lMLU8V6n60WQnyt86t5y734AxobvzBoqS54GsX2MEXoXhQxwqndTrp6gYN
-	e+0mwLFxhM8ayn1CaMAPrTtrvW2wUOVvuzt7Nt3JJOqD/lw4jIi7nzyvWc29C5GsJc0s+ZjUotg
-	jUxgvB4iQj34jH/3Y4amAiZeX7PSzCIAckoQmn8VdGs4YGugJy0xeUsT3InEdsvcVpm44TOBs3e
-	gGSSIQceuTwdgla9OgCIItBaxb72601EAz2SchnjXkA2c9JJOnlmFbp/sXFRSo11qPrRnCLFONL
-	NtANDioIcaFmSZv5/r2VIDcTdCtZQRqhciabuccyW1AJ5C//vcr8hoqZjItcgdG1tVQ==
-X-Received: by 2002:a05:600c:c173:b0:4bd:c5d:7dc1 with SMTP id 5b1f17b1804b1-4bdb2556c0fmr24051565e9.14.1797682918060;
-        Sat, 19 Dec 2026 04:21:58 -0800 (PST)
+        bh=nUAm/Kx7qWU6NWRVBr/rD1Gi872HcBQ3+J6Ed3jyj3s=;
+        b=VKNUt3VQ4F7L418RqJhl1G8RNst3OZjIAcFUcSOPbIM7UQD/+oWJFceHSgcv5w5zgD
+         hAmHAnKNJfkXcYHlmhTf8vaAxOoOEw2+5VDHWXQ3n5rYGLqTT0bcMDlw+5zkPh/mY+ET
+         lMuSGRYFS8gA+K1rdgtuMPrV9AEy4AUprjY7LcJpC3g6pQsNsU6x4aP8ZLnA9fbJ/uoT
+         BHkFTVnplus+5hZzuAFX/wbnslrcrmOYyl3rqCDDfUP0cAeyzlnP4O1e9CYP+QFLBBox
+         6xNqQ2jsQ7pZeGSlMj+xJK/lBa0haSkkfPkzV6asGsBJfuiaLX7jVeNNjc25YNkvW/s2
+         TAHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdrxxGBwkv39YZcKM/B2FbafYJm/UqiAUu2J4n61lipYewFTeAg1msnXkR2R7LihZBZj3uVoNjNeB6uFo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrFBXAkt3euu1GDp/ZlgJ8hWvhf2K2WTAuzWRhy+Xg//uuGYvJ
+	OUs/LTSL28Xnuszl8rpPTGWX98n5yO+z74TumQA6X9+lzorjemApS10=
+X-Gm-Gg: AZFdTZcb6aWp04JkR88zmsHqjPsnuZR6+JTJaHIlmaE6melYa4g91jU4A2AqWps6RWS
+	pJxSAkcM4Xf2a6yApWpxLazdl0U0KR1TBmDW1NZIUHQdhbCEskoVXTNvBCi+0KKRnJjxScK261J
+	VpT5tr2jI85iVrHjTl7+y9PlxiKmyTFB5rWyYrc4vHg4uNbuOZ/vkVdNbPv/KRIqWR5AwTqf4V6
+	xRBpV+OxNx+164pAm6+zsYKEAD/UlG35PTXQcWrXklZZF2e2pzTh2+etSH97doJsJFyTT8YYfin
+	it9NYHRVHVPnhNOfgvE/K2gK+gzXuVyFVDdwguP65yExc33Mob7yjWV10qYGSs2PDdYUxInFDyh
+	zvni8fj2Bo50D+0eEkCBXsa/IyKhh0BJqg0oBW0Pzu6a58tHlZjlnSaPY1TmBxmqJV4avTXqvfI
+	0hulGtfGt83OnAOyYis7pB4tV+8t7DUxdbAPjqBzrSXptGaY2DDnXnp8qQgzDQkJ3oxNeTksgEk
+	bFWCzNBaQHuQ9pgNwtzivVGPIhE0guxaeNxDE4/+TSzmA52c3ROrPhH7rwNQlOey2XW6EWGp7aT
+	81g18hrBjv+bgPd7RKATOUSQlFTK5DyYGYGCf8YlmhBRiQmhcvOjHbpSNXVy3uJpUT9z8Ouxphe
+	rW0sYAYalG+twhBwk5PM2f5/N3Z4VtyZhFoAP2+4zscUqmhh+fpOnvG7/I5ujl0r/Xg==
+X-Received: by 2002:a05:600c:3e8c:b0:4bd:87f3:b2c0 with SMTP id 5b1f17b1804b1-4bdb24eda83mr24313515e9.2.1797682919252;
+        Sat, 19 Dec 2026 04:21:59 -0800 (PST)
 Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 04:21:57 -0800 (PST)
+        Sat, 19 Dec 2026 04:21:58 -0800 (PST)
 Sender: N B <gen.benner@gmail.com>
 From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
@@ -93,9 +93,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Felix Fietkau <nbd@nbd.name>,
 	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
 	stable@vger.kernel.org
-Subject: [PATCH ath-next 3/7] wifi: ath9k_htc: count length-discarded frames in the RX stats
-Date: Sat, 19 Dec 2026 14:21:41 +0200
-Message-ID: <20261219122145.2089392-4-nerijus.bendziunas@gmail.com>
+Subject: [PATCH ath-next 4/7] wifi: ath9k: name the register multi-read limit
+Date: Sat, 19 Dec 2026 14:21:42 +0200
+Message-ID: <20261219122145.2089392-5-nerijus.bendziunas@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
 References: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
@@ -111,65 +111,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ath9k_rx_prepare() drops short and malformed frames with a log message
-only. The recv debugfs file prints rx_len_err, but nothing increments
-it on ath9k_htc.
+ath9k_multi_regread() converts the addresses and the results through
+fixed 8-entry arrays and does not check the count it is given.
 
-Count the three length drops there.
+Define ATH9K_MULTI_READ_MAX, size the arrays with it and use it in
+ath9k_hw_usb_gen_fill_eeprom(). A larger count warns once and fails
+the read instead of writing past the arrays.
 
 Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
 ---
- drivers/net/wireless/ath/ath9k/htc.h          | 2 ++
- drivers/net/wireless/ath/ath9k/htc_drv_txrx.c | 3 +++
- 2 files changed, 5 insertions(+)
+ drivers/net/wireless/ath/ath9k/eeprom.c       | 6 +++---
+ drivers/net/wireless/ath/ath9k/htc_drv_init.c | 7 +++++--
+ drivers/net/wireless/ath/ath9k/hw.h           | 2 ++
+ 3 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/htc.h b/drivers/net/wireless/ath/ath9k/htc.h
-index 6fc681ae3edb..1b8d7c3853f8 100644
---- a/drivers/net/wireless/ath/ath9k/htc.h
-+++ b/drivers/net/wireless/ath/ath9k/htc.h
-@@ -325,6 +325,7 @@ static inline struct ath9k_htc_tx_ctl *HTC_SKB_CB(struct sk_buff *skb)
- #ifdef CONFIG_ATH9K_HTC_DEBUGFS
- #define __STAT_SAFE(hif_dev, expr)	do { ((hif_dev)->htc_handle->drv_priv ? (expr) : 0); } while (0)
- #define CAB_STAT_INC(priv)		do { ((priv)->debug.tx_stats.cab_queued++); } while (0)
-+#define RX_LEN_ERR_INC(priv)		((priv)->debug.rx_stats.rx_len_err++)
- #define TX_QSTAT_INC(priv, q)		do { ((priv)->debug.tx_stats.queue_stats[q]++); } while (0)
+diff --git a/drivers/net/wireless/ath/ath9k/eeprom.c b/drivers/net/wireless/ath/ath9k/eeprom.c
+index 6bf86d017c13..35c34605a5e8 100644
+--- a/drivers/net/wireless/ath/ath9k/eeprom.c
++++ b/drivers/net/wireless/ath/ath9k/eeprom.c
+@@ -80,14 +80,14 @@ bool ath9k_hw_usb_gen_fill_eeprom(struct ath_hw *ah, u16 *eep_data,
+ 				  int eep_start_loc, int size)
+ {
+ 	int i = 0, j, addr;
+-	u32 addrdata[8];
+-	u32 data[8];
++	u32 addrdata[ATH9K_MULTI_READ_MAX];
++	u32 data[ATH9K_MULTI_READ_MAX];
  
- #define TX_STAT_INC(hif_dev, c) \
-@@ -380,6 +381,7 @@ void ath9k_htc_get_et_stats(struct ieee80211_hw *hw,
- #define RX_STAT_ADD(hif_dev, c, a)	do { } while (0)
+ 	for (addr = 0; addr < size; addr++) {
+ 		addrdata[i] = AR5416_EEPROM_OFFSET +
+ 			((addr + eep_start_loc) << AR5416_EEPROM_S);
+ 		i++;
+-		if (i == 8) {
++		if (i == ATH9K_MULTI_READ_MAX) {
+ 			if (REG_READ_MULTI(ah, addrdata, data, i))
+ 				return false;
  
- #define CAB_STAT_INC(priv)
-+#define RX_LEN_ERR_INC(priv)
- #define TX_QSTAT_INC(priv, c)
+diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_init.c b/drivers/net/wireless/ath/ath9k/htc_drv_init.c
+index 500cdc91ad0e..71458fb56380 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_init.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_init.c
+@@ -258,10 +258,13 @@ static int ath9k_multi_regread(void *hw_priv, u32 *addr,
+ 	struct ath_hw *ah = hw_priv;
+ 	struct ath_common *common = ath9k_hw_common(ah);
+ 	struct ath9k_htc_priv *priv = common->priv;
+-	__be32 tmpaddr[8];
+-	__be32 tmpval[8];
++	__be32 tmpaddr[ATH9K_MULTI_READ_MAX];
++	__be32 tmpval[ATH9K_MULTI_READ_MAX];
+ 	int i, ret;
  
- static inline void ath9k_htc_err_stat_rx(struct ath9k_htc_priv *priv,
-diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-index f22a6c1bc417..64875a7567f1 100644
---- a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-@@ -1012,6 +1012,7 @@ static bool ath9k_rx_prepare(struct ath9k_htc_priv *priv,
- 	if (skb->len < HTC_RX_FRAME_HEADER_SIZE) {
- 		ath_err(common, "Corrupted RX frame, dropping (len: %d)\n",
- 			skb->len);
-+		RX_LEN_ERR_INC(priv);
- 		goto rx_next;
++	if (WARN_ON_ONCE(count > ATH9K_MULTI_READ_MAX))
++		return -EINVAL;
++
+ 	for (i = 0; i < count; i++) {
+ 		tmpaddr[i] = cpu_to_be32(addr[i]);
  	}
+diff --git a/drivers/net/wireless/ath/ath9k/hw.h b/drivers/net/wireless/ath/ath9k/hw.h
+index 983146208f26..e70e66407fc4 100644
+--- a/drivers/net/wireless/ath/ath9k/hw.h
++++ b/drivers/net/wireless/ath/ath9k/hw.h
+@@ -83,6 +83,8 @@
+ #define REG_READ(_ah, _reg) \
+ 	(_ah)->reg_ops.read((_ah), (_reg))
  
-@@ -1023,6 +1024,7 @@ static bool ath9k_rx_prepare(struct ath9k_htc_priv *priv,
- 		ath_err(common,
- 			"Corrupted RX data len, dropping (dlen: %d, skblen: %d)\n",
- 			rs_datalen, skb->len);
-+		RX_LEN_ERR_INC(priv);
- 		goto rx_next;
- 	}
- 
-@@ -1035,6 +1037,7 @@ static bool ath9k_rx_prepare(struct ath9k_htc_priv *priv,
- 		ath_dbg(common, ANY,
- 			"Short RX data len, dropping (dlen: %d)\n",
- 			rs_datalen);
-+		RX_LEN_ERR_INC(priv);
- 		goto rx_next;
- 	}
++#define ATH9K_MULTI_READ_MAX	8
++
+ #define REG_READ_MULTI(_ah, _addr, _val, _cnt)		\
+ 	(_ah)->reg_ops.multi_read((_ah), (_addr), (_val), (_cnt))
  
 -- 
 2.56.1
