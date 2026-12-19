@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797678482;
-	b=PSBj5ExQc5oorz8ELlQaU8Ram7QT20I1FmZjYB653hm6AWa3uyg6gK2tqL9PFxtSw/EO
-	 q+nGQPKjEOasMnsmXuRijrEgqR9yDgm52/pXnPF6R+1DwmAOa3NSX2rBQ74nfgU+q6FlE
-	 O+CczhkLLDoOweA0wXAwz0HGG4ZniBQDZsPneeeWXhPSbaK1SgK1KGeNtGRFcEmuuzo2p
-	 CTbrFfG4cRhKwHU1HydiBXSkP54YmnBvq9N7CbN1LcOEr8hXcVLriuo6eoeo4bSPLzvMa
-	 GNxHpYRM1lCEapxhgVzxNcK88zKNgjbp5M6ZXheo+MNm6oz+P5q9GuIf/cPUZgsvWTA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797678490;
+	b=hk7X6LopXUGun7T79jb9Qgl8uFXYXAwITbqrcbsCq+fD4hcQPgMvfZHVdotqdrJBCcTJ
+	 f1JhcGVsscaWjzt/KZrm/MJ9vUSCP+834n4Jp0Td9rSBwtVIqd+OwGoSncsKOEbEWXGwc
+	 76axokRcH+B9vNhnvZrx2V+g51cSSCuGGroifD/ZDc9YtQ9yUU9tMj6h99Zd6fpslUzxY
+	 wXPXB13a6sFW8QvWvbZJBQstRLCI0/8/glxVjfPxjOa36c/mf1Ovh5HLYbtCxyipMbwck
+	 Msgr41xKnsbSOe2OpYuec3BP+AnkBJjR+Drz3n7U/V7zTuTZ1o/7Rv7FkEeY9bigINA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-	b=sMkvHUXEN1DmOPtGE0kExwqYtVroihOxOlQ0K8NanmU9Zn0WkUUebsQsd0JZIVPBQFro
-	 UDvoeDeKknfPM2WcYale22Iuyn5Fy7GRxJHEK1c08F/6FFOh/s3DSshIh+sUx6QEYoB1A
-	 6iYJZUcoYHZqmnUEBgvhAmiwMoZXyYOykNqTYa7XiKuEab2Di+1+fRGYYI7UtdQg73m9+
-	 o/X7lIH/T47kLIsR2vCX+c70pxU6aH8STUVnZq9GPulFxFPvJh/or9FIPTzGSjaUTeWFH
-	 775x4RZ4UEbHmFffeXPB9MMO+M6Qx4TQBvkcIpNjSNHNz+WuGH0u7Kl4kmhBWkQbpvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678490;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	b=Zou9COQTlgZ2RQKNVCKZSNN7eq0rE9HWbQcp0EeM/ix5vta4i2v+nKD75BZvS7S6pEQZ
+	 +bZNZ8TMEZdSh61Mck/iwRxY+RIwL04CvmE2Vs658fdmmeXhR0y8leGgYixeSQpaLUvUy
+	 i+4s+UCeH7lcuIuJXywENBAn6VLy5Zo9/3y4MUKAc5jQZLhMn3HGb3FtLHppNVk5mp6iC
+	 vON0hVbqfap0LRkME3WSgtark4RN7YtdMfQDg6oajzoBeTrD4jAIRmceOnmkamymxsA9s
+	 62KZayR5kVWPzczdSn/guPMRhNnAlicSEzEpn+vTZZEuU5ILdPrzEufj51qHfp69Y6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W22A2wKL;
-	arc=fail smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq07nos7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A59606A333;
+	Sat, 19 Dec 2026 11:08:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq07nos7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797678490;
+	b=dZhQTIkAM8mzy1kT8TTRKCyaXHzyVvDejZykhh1n/2qYa4MbDd05XUwui4h865OgdmSC
+	 Kda9VpWRXQWHzy5oRpnleNgaz8QeyQNdlW7ok/PPr3EaW3soXRxvDGLF+ibdHeh4Yrel8
+	 yPzskGIvldXlAOuSWXfnGk03D/Zd9+P8uv7G11W9gykuV18Ivf1ZLhCq9B2+EYWYVY0oD
+	 yZnO/WUjo4C6eoWq/CED57H/ByXcLxfYxnqX1+Tux54uCvEjIP4uG04ogKpO48k7Z1gZO
+	 bQa5STgeMnz6f0fTlkBmqmQ3odHa53btpFA6S/VlbXOtjGqGJz4x1ZPqL/HfO6rDQsA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797678490;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	b=FsFAuyvOjc8H4YZkyfJVyjql0Ifx2VZA5W6lgAvXL8CCxKc+cOZzGqEmqPrGSgq5i1Jc
+	 uDFjSGC+LwsJQPMJO6BrypIWaDp7B3zBbzki57uzqPV02m7hxoBrXb9PwV5uRaNSotW0o
+	 CllyflF9dh5zBeoMu0lvKDx6tzIXhIHTqNCzeY79JDZ5YGOHNNJ+Lh4a7ZeYwIYmdXogr
+	 dPWA7Nm00YSYX+tARa0Dq+NSJM3mdjoq6+DAEbSBgbM7OcRrOmLkqbdBkiMk4mbkfVqKC
+	 W4I8wtDccqUASLc1OHEwYXbad4SdXEfmPaM7yVXt5AlJvbvO+hy/ujjWbZe+KImqw7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BAF606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:08:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BAF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W22A2wKL
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c56dbc6da9so107785e87.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:08:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797678480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=O5xRjGYrmxP3Wo+y+SFriSpDdAgOW5OKQiQ7rFz05ltkaRZ+IghHqC3DLYNmUYfSlR
-         xCjfifm5idFOYYhBBHOWBUSHkafoACH4AZyr7wq7DdXac6YvHRd2VQthPFK/grojz+ms
-         XznHAQv8MDabJZb4e6Db+Oji+GFfkssWfM603BZ09Oof/3wCpUF899KqgEGrUm3WjCYI
-         PBqQ6iAOsPoK9tgLc1ObpZGdFwYaWV35lR37amKw1nJZExqEUaDvTn4IabWopB/C7b7Z
-         DpvmSmcqcb3smNMF/t+2PeD2HWnH+FftFpykHd2I+abW3ERSvnR/DEkk2JMFXXVlp4TF
-         784Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        fh=dcNli3MEVxixAxrh5dG5W5ufSITFdlcXnpaNJMQSZd0=;
-        b=VX/i1qJscqbU0eUs6vD4zG1k8fBVNHJlClbQArAhg68Yu7T1XwFq6DXWBwowMM7+YO
-         SAdfTRkBDzpE2fDsXGg4Tk//wxyUvgaCOWaEmcX1lFLDPh8B4gBsCppZJrXW1ijiyshM
-         XIJsI329jeFopnl2Ioi+EayS8PJoqRiSvXfsgvUxpey4PbzPHcNxv4KahHPktPtvfJv/
-         jq2PsuNIo22gZZX8Z9UEEDoRZPV829LskonWlM+cZ2oPyPuWlwWXBMAU6r25NGMPta1x
-         Ul2KCCowuT5eBOryy+gGIa3/SvTvDreWX1TCd17EXePakmzpBQ/RLF0J2P/xFuesaBp1
-         LzGQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797678480; x=1798283280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        b=W22A2wKL7IpBHdoA55Nqces+gIxUJqbiJp+EYIOuGVy2KwZD1OFBvX0BfuJlU+Y92k
-         p9qmMN28xjc0ac12bhWHQfM/3rBF+670H7l3xDIiEfV/TWoFcWajVb0axFWKoqTLUka7
-         Dgc/PFcxMHnqz1z4W7uXHoS8+M8rQkWUJGcJWLHT3g8vad4qen8kmY1Y4qoD9v2lW34G
-         LRbPXLx4EnccEW3rIQoC8k+GM8CsL/n6ueTs09otF0riUXZpxv+is0kipA0hNkDqR4Wg
-         13E9QeHOZDdjVjedtc85RB5by6E7emydwSb11xAfQzjkrgEYNqbtPOoMnqHx/fMWQcuQ
-         ZGeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797678480; x=1798283280;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ViiOPB619+0CNi2iISNApj8sdB6Kls9eDiaYYWw1wq4=;
-        b=rFW29NfTpo4k+QJfzdOJc+AUR1uuCOuSpJpGJgJqYJGSz2OhughV7WXZTZKr0+mji1
-         eEZ/wI2TXwW1MttBUfv+ylnDnGECK8enFeaj42NJvtKB7xLFNss1kMzIpdPwLwQgIiJf
-         tCWokmp0Z3ip7pPjyav6X1J/hGyVs2qXfWcjW+NEqO/OiiA0hlIiW7k5+f53lZAaZdRZ
-         vidy3ESDmKfDviWAk6WBq6yS0UVbJVezFSap8DxjTAc8zdtJTvAFRmiJXmSswvImPSML
-         PYKdzZ+CS13vb7Oj30AoeusGWDEckzRmxNnq7pv7w+3gIKUdmYaHaBPpYYJEu3x8shVJ
-         NuVA==
-X-Forwarded-Encrypted: i=1; AL+hErFX7mntrhwL8LeAPn7cmd6yXFROBpKi/2A1VYTEWB8kv6gxl/zCc0Rx7tNTCrWg0MwToRnFVQZ9Z+sks2s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWguOt5Mty+cSrADG4WzgSqb0EKPybdKOKgy+Bi/ZCSUBYnIXV
-	/YsdtJQP80gRkI56ljYY7PN5GxaB5pkaBEOok/S22OTPWhwAAQla07taoV1W35b/Vw4xdD4NePP
-	fSdxP/wVJ9zdh4RQbGbQj1bpzxoNAmWg=
-X-Gm-Gg: AZFdTZclUF27a9p8b4fEmJfGENLNitYyb6s8zafdoLDIAiMZ7qUe/o9xIA8F+Y9uLbi
-	UIkHEg04vAiUOYjTlmd65ONZs7na7HytGxLoGBGXOUxXUT/5IrNZPbStNoRBZAc8+/fMQgTQJ9T
-	fACF4fL+LaI7zoqPxskHPHb+Oq13Dogpb8SAN/+SbPB1lj/tT0okem9m60ggSLhPsd+APXIrr3T
-	YFGoKTiz4FQy5qpWkS/f8CrJkMeswUF6TjiTPZd6DXsX2RNabwNFBNKD7SP9PiC5+Z2JXfQe62s
-	In+IAvMVm3VTMayYyWXRYoiN8IaNQUZpzirbVWDUWdV6DLNT3HchC4VaNlAOsSzafqB1R6k+Bd4
-	LPiAkwyoWO8xnI1BeWogES/Aw4tMkw2Tz1qPkvE+5quYNCr4C4X7cBEc+76Oj8cmtqAnoJK5F9d
-	zdY3b4SSXrPztns0EvdnPJTEHU7KqXOFm4jY1VfN0dPFC4UgBv0ENNiqMDWrAYEHj9DXq7XlGHK
-	FBBaO+isii9PyGjbXTQsESlxzTB213S1v/hMWnmEYsbbExni74Tf8X+WtR6DEpspLghNPgL3Af/
-	wcYvV9LFUgnq3ezem0k=
-X-Received: by 2002:a05:6512:220e:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c5808df110mr329998e87.2.1797678480018; Sat, 19 Dec 2026
- 03:08:00 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 809091F000D9;
+	Sat, 19 Dec 2026 11:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797678490;
+	bh=9/80+lfCgeeZIQR5M4+0GsbXXeBUmYNCsPWvf8huv3k=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Lq07nos7qvP9YwA5nxYl2ZoSRWzyllsFh9GlCs9pTOHS1i80ux0HcNCXZgrxH0Xob
+	 x5B8HE92CAhsXsHMjOFNkQPaaGCaz9yrsaptD2U4sphhzHSIIBUvFL1Q+SaKdH+zGW
+	 T8w7xcmkIttu4eu1Hl+ZW9yd4RsWwmAQCxkNE18k4Wf/hKy907CwJQSrcEcqDMCPWx
+	 mh48NsciD01bdj6w1c/bMQ/nbNyLZ17ERrXI3ixHRVg5bErXvPP8Wvzch0HlLDSs9f
+	 fpqfAoHAPHJLUwTU0uKYea8E/ZElpIWt6CP99eH32K8L4KnsRLsxZoRxWEbqbkVtHG
+	 blYCBdCsfj3Kg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F25205582A;
+	Sat, 19 Dec 2026 11:08:08 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 11:08:08 +0000
+Subject: [PATCH v4] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,54 +83,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
-In-Reply-To: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Sat, 19 Dec 2026 12:07:48 +0100
-X-Gm-Features: Aa3M54pM8kkIlH85s38W04QaSFv41GDOR9tOKNPLUMQx5__c0Ad2DoZoTWU0T_U
-Message-ID: <CANiq72=5qMr=q4vs=sjN_Xg6rwgr4sY2e=RXQG50htpLESJSDw@mail.gmail.com>
-Subject: Re: [PATCH] rust: alloc: align zero-sized allocations to Allocator::MIN_ALIGN
-To: Nicolas Ceron <nicocerond@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-pwm-v4-1-b4b691da5f67@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJdlJmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyTHQUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3YLyXN1U40Sz1CTLREtTkyQloMqCotS0zAqwKdGxEH5xaVJWanI
+ JSKtSbS0ASh1kiWcAAAA=
+X-Change-ID: 20261219-pwm-e3a6eb9a954b
+To: ukleinek@kernel.org, m.wilczynski@samsung.com
+Cc: linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678487; l=3858;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=I+GerU21ksTKGbbdAvkI+VvSgGIuimmnFHopdaR7Zi4=;
+ b=UoRtj2O83XtpmynAhdnWWaavjpub8IVCRuqgdGBnOKVhMk+p0k1k7NClNXGBKbFt3wNJW0F1D
+ soYr8icEcRqDnPWkevieeSAuLZuhfkP5nTalTrBdmIVSJ7jvtWiXi0N
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Sat, Dec 19, 2026 at 6:06=E2=80=AFAM Nicolas Ceron <nicocerond@gmail.com=
-> wrote:
->
-> Fixes: 1b1a946dc2b5 ("rust: alloc: specify the minimum alignment of
-> each allocator")
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1277
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-When fixing an issue reported by someone else in public, please add a
-Reported-by tag if possible:
+__pwm_put() drops the chip reference the consumer took and then reads the
+chip to drop the module reference:
 
-  https://docs.kernel.org/process/submitting-patches.html#using-reported-by=
--tested-by-reviewed-by-suggested-by-and-fixes
+	put_device(&chip->dev);
+	module_put(chip->owner);
 
-e.g.
+If that put_device() drops the last reference, the chip is freed and
+module_put() reads freed memory.
 
-  Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
+Usually it is not the last reference. An open /dev/pwmchipX keeps the
+chip device alive, and a consumer that is linked to the provider with a
+managed device link is unbound before the provider puts the chip.
 
-Also please consider if this would need Cc: stable as well.
+It can be the last one when the provider's probe fails after
+devm_pwmchip_add(). A consumer can get the PWM while the provider is
+still probing, for example through a pwm_lookup table; the device link
+is then created in the consumer-probe state. When the provider's probe
+fails, devres removes the chip and drops the provider's reference, but
+the device link only becomes dormant and the consumer stays bound. When
+the consumer is unbound later, its pwm_put() drops the last reference.
 
-By the way, the patch seems to be wrapped -- I recommend using `git
-send-email` or `b4` for sending the patches to avoid those issues.
+With a test driver that forces this order, KASAN reports:
 
-Finally, please use `git format-patch --base` to specify the base when
-you create the patch.
+  BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+  Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+   __pwm_put+0x21c/0x260
+   devm_pwm_release+0x23/0x40
 
-Thanks!
+Read chip->owner before put_device() and drop the module reference
+afterwards. The module reference has to be dropped last: Rust PWM
+drivers set chip->dev.release to a callback in the provider module, so
+the module must stay loaded until put_device() has returned.
 
-Cheers,
-Miguel
+Found with a static analysis tool and checked by hand.
+
+Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Changes in v4:
+- Go back to the v1 code: read chip->owner into a local before
+  put_device() and call module_put() after it. v2 and v3 called
+  module_put() first, assuming that the chip is always released by
+  pwmchip_release() in the PWM core. That is not true for Rust drivers:
+  rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+  provider module, so the module could go away before the release
+  callback runs (pointed out by the Sashiko review of v3).
+- On Uwe's question on v1 whether the compiler can move the read of
+  chip->owner after put_device(): it can't, as put_device() is an
+  out-of-line call that may free the chip.
+- Change the subject to match.
+
+Changes in v3:
+- Rewrite the commit message to describe the failed provider probe
+  case and add the KASAN report. No code change.
+
+Changes in v2:
+- Call module_put() before put_device() instead of reading chip->owner
+  into a local first (Uwe).
+
+Tested again in QEMU (x86_64, KASAN) with the same test driver that
+adds the chip, lets a consumer get the PWM through a pwm_lookup table,
+and then fails the provider probe. With v4 there is no report.
+
+v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmail.com/
+v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmail.com/
+v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmail.com/
+---
+ drivers/pwm/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+index 4c6d716e5fde..8988a7dbe5b1 100644
+--- a/drivers/pwm/core.c
++++ b/drivers/pwm/core.c
+@@ -2020,6 +2020,7 @@ EXPORT_SYMBOL_GPL(pwm_get);
+ static void __pwm_put(struct pwm_device *pwm)
+ {
+ 	struct pwm_chip *chip = pwm->chip;
++	struct module *owner = chip->owner;
+ 
+ 	/*
+ 	 * Trigger a warning if a consumer called pwm_put() twice.
+@@ -2038,7 +2039,7 @@ static void __pwm_put(struct pwm_device *pwm)
+ 
+ 	put_device(&chip->dev);
+ 
+-	module_put(chip->owner);
++	module_put(owner);
+ }
+ 
+ /**
+
+
+
+
