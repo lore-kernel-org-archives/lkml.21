@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797697411;
-	b=GIsp0PwMKsHNGyAI0jzXflDA5c5q4tqRuDee1rR8Yeo3RkXf+5xJGz0vujNlqbstMuXZ
-	 UcG9/+uoAv8Ua+F+oXZv8glmdUlwvP653UNKHZGMoggbJu8YobA3EREhPGKkN+t+sZJdm
-	 vcOuSC92WgS+ATMZUhh1d86jz9QH+aZJQW9SE44R3ZvSrUWdjGWmALOlGr3c0P1zaMdHY
-	 3lxNLsd+htUjvlnpcRNeUjCxgZzgAMRfgcCuxRkZpln5+FYUqCywFvNTaauiNaR3b46hQ
-	 7SKehwsioO8mI83G5yc9sFijiFbrEMACV3awLVhl9hNUAEaOhQhVBaR+1ljBKg+UhWQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797697638;
+	b=i43NPSPc9ApFDvuR5pouqYoe85ooxdOVtGZE0f+9iYtItzFlwSw8ENTt/Yp/80gihWw3
+	 1uflDZ9IltDfiRWDr3XDRLBeAz+ghoUvR9VRuKVxLl8bsMx03XSd76YXrD/2EVFwWSDwS
+	 6rkfVsZctmX2/0j/M2mOF6UPRaTq/iwBsGC36eF/GZxm+tRVZQqyiRuBVTXlKyw6A3jJ9
+	 BCWihqdsgncZP4ghWeAJGyRG5MDHttyoD2q9/Lt00q14HPO4BbGqEjUI2HEKIFL9xHItX
+	 Zgi+ggUN2r1OOA9+ufZJwqsVIE5rXcrhu8Qv/0cU79d+WhAo+Dww2gv4uXkjvtOETZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HOxpAbpwP5NBNrJC0Pz7jwrbCOG6P8XmGGa63TKYsO0=;
-	b=XIcJ1EyzRAYN6M0Yh84YMg53b7+/jSZiB5FnOBi54XCMGgKLms2ZRm/phTW9h56Ieq6Z
-	 bqLUO0laHpQvhpnUYO0kb0hulKebx/uv4Re97E5dGR0z25OsJUFHUkYCncGoWpQuMywM8
-	 1fYLn/tlfOGRCEYe6UBprLFMtUwgu8XtWitzj0C2xyXHe+1VJvw5awS/l5kXbSI200UMU
-	 CyFSWqRPjLw0ZkLPhhEoIbgUPMspXUA0jviUfcpMrjvhHkPtvK7oQM+wCFO2tzSnNfxJx
-	 59Pb3XR5zQ0scCtM1e30EeAYj4X+aw+gklBNjTU2RtfDzrFDmqLeqHotSJsiHi7QiGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697638;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6NPqSKP+FGH/Ie3eD+jIsrkyzI1LeIxZWEf7zYytII=;
+	b=4lZFUMD6XFzHA8TQY72YqOf4RsHOQZlObyTzhT8t/mon73fwFlUwygfxvQdjo6+7sU32
+	 JhJmOwDYwGC/Rhpk5a1TcHot/gqzsEfxFoWEwlVZH2Kl43pIwWpHUksxIahp/97t0K8f3
+	 rMHxjyjIkBrnD34sbehqzdSIJ+wylAW33j6Krf75gPnlOjRU7riG/b711JbdHVGcTt12Q
+	 7Fm1Z8JJyiitSHjNrbmfrokRkVhLwaRfpEMT344iB7L7Os1nWvPyuW/xG6kWIdvYLXfpA
+	 sfKiuWTZlnHERV4bU+4ubef9T4gghayVzBbpQpKvL2TUXfOtqiAAw2RR3c24dzS815Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANyUBZm;
-	arc=fail smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYLj1NcC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 871B1606A32F;
+	Sat, 19 Dec 2026 16:27:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYLj1NcC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797697638;
+	b=GOmfm4XCs+dznko6jIvUc2SYax/s87dCxoMOL9dK/GOLp4VA/Hbj+GIc8daA7Wry/vIu
+	 dmKdv5SPlZyzkla15ShhvfqAfsCNW6oWLDNjDGuRnR8BdCegCWR6kdNYR5N+8PWLOACL2
+	 g1YVM5Dy7O8SYQ0s26a45PP9d+Vk58RtGSBZNs4g14q51226CqU3PJlpWBL3RV/VsrxbX
+	 qLSa/xOQxQm0peSrqRut+i4QFasYeofaus1a5BND/feyODnlogwk31/iwOo2G+LAbsdXO
+	 HYA3hE3qnYxKz0v1AGRJEL5WoB2IhDb3jkrKNOxbE9MhNKri0DtXLqipJ7wexMcM7RA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797697638;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K6NPqSKP+FGH/Ie3eD+jIsrkyzI1LeIxZWEf7zYytII=;
+	b=cnOmLjvcRJXk3yT7I537+vJ/LeDQ9+FcomtqGbpBm7ZZQxnJr0akIBGQkXZnLvyP+xTk
+	 N3BNtJGCx7zt3BaiFiO0mHnNLm5Hsl1b1PTUTnHjx+UHb9Tqh35poji54ZoEhFsyuC8xE
+	 1BNcdySJYTtplmmjLVnA3JBhTOHQyoHjhds9Ztvb3sloAhWayK6k94vCuKeQYVAtMiLN3
+	 1Hgox8w144hmVAXHzrwwUeRSuhOCZ4ui/0TzWqmLjvJ7VRJRZbFPBS9skpoepR9zOEzcp
+	 k525Of/9qudlNlzemQf+dMteIugaBlXrHsExlHPmq+n5HecuY1YT46Vx5JYrQ4b76pw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D30606A334
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D30606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hANyUBZm
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-5102fa0e0ddso968738fac.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:23:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797697410; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iXRiekMzVLiMGORO2mmBzEDqaCF3odsvfYY0/NyaYyykrWp7cxmiMQd7gz0NFO15xk
-         TmMgj+sBsSFgNaIbtLCsyfJV3cDXleGU7g8qPkiX/SC2t6EBpOnFJPLaC9rW7Q9UB1VM
-         +5DULj3tzfqBVOVaQoCQWBCNT2CNRQGvE0MDnqSBLJrfxZYcq3ricYFx8lof7KCzVEpm
-         E2+TKbeu0ErGh5FmGmbAC26uE7RbkqSeH21W3+mYrdSl3eH5JuLy/0VOnNfTQefpeMM5
-         SvYejv/gm1YBko8jufKKuDeR0l8Lq3CPkPYXWB4sD7KI+5G+ISkCs4jWCkX61oyHGpFo
-         EoTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HOxpAbpwP5NBNrJC0Pz7jwrbCOG6P8XmGGa63TKYsO0=;
-        fh=nrPT8RrP7RzBwf7UldMjvW8+67dOxa6EoX4gteRwDGk=;
-        b=ERSGYoViYcE0YTFN7HdKk6E69iWNF+stSL+9v275MnU+mQYBsKfXRDgkp8az8SAGZk
-         U8nGQvBwzXxq4jWIDWCEkS8QUMR/yNPj7/5YfK2bhWb0iN4AvQIox79MrFyGJt4DQkeK
-         dYIroey+WQcr5BKUvANggR9IRGN8gzg0ZX2GJoALqKz99NeAvCZHlBgryX+n6ho/0RuW
-         b0/QmmJOg2PGP9ghb7Oj26vvgka5/39+AvW8TyER+3K1WLDP2XSsQoDG+sch50i5Iv3Y
-         aDDZ9BiCuNmqNBwSAAznGoIUkITr//YyMfFAPFGy8zFs7nXbApK6Z4csP9abqKSuiwHg
-         AFzw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797697410; x=1798302210; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HOxpAbpwP5NBNrJC0Pz7jwrbCOG6P8XmGGa63TKYsO0=;
-        b=hANyUBZmBxG1zl0XGFMnilWGgobfzWJWM0bYq5VtS6d8J+4GASZISLBIm5Fhd3/ivB
-         gSJHcvulaeF46YNilAkqC8CjDph8sC/W7Zu9h/xZ9EPJeZVyV0ZFHi0IBYQB/KhJGrw0
-         +d8sr/+GW4fKwHYCpljVB+IjX54gegYN3A/u0I8T5G8JwNJ8TKxRAZ382L54+zDYILO7
-         ti4xg3fuChorfPaKwKNEiJCv30HVsszeW9ARyJgfKQOIs+mDKjOXdJUXtqNIpBI/kKDu
-         eLhdX2eKnTJtJ0ilg6g01LtSuwO01deG5/rBKEv46HKPGx9fmS6BQ+o1K5PR3oV2uzwP
-         51vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797697410; x=1798302210;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HOxpAbpwP5NBNrJC0Pz7jwrbCOG6P8XmGGa63TKYsO0=;
-        b=tQEXQlnaTdAsf+Vs+7GW0zbhrWAtdt5W8yCErXV7fQpzpOE3SnoS1sGm3usLC3swLa
-         967s2Fbx9hCtmj+4nkI2q2XWJVZLvRpau6jdHQyd3GTPwsAXkOYvCF+xTk/5ecgFO2sN
-         lksdyOCV14BD582zVeOncX0daVhC+x94ODqMoX2aDqcGunV1rs6b9GcXbhGMR5urSVUS
-         jWKASAwjMzFW3zZ2OqnPPsm7N3qaHqZzIeVsRJijNXj9w0UZnCZhXfEngzTPVu7HviZK
-         adR3+NBJUk9C/tbBV39yzC5Ws3fMDjNOtHzepzRrO/GXn6mmJ/FOdTNYEZnhw8Ic6CNj
-         gYKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZ0y8Numt5JDK1gCzXqFYr7gOchYG0BYvdIhIn56QQCLJjJCk8ydGKxq5ldHx596wbKJ3SoOl1L+jMM2c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuRVwlTsv0XAZKH1Y10mKVwe+s5f83rD/cutAOjf8TYJPaiRel
-	bhbmcfSwZO7iu8dalWlfGZtBSmewtOsgnCi9BAjoaSqGWGMvpe4m9ySFb0LMBJBNz+d1WvQg+4a
-	m5eL8XnNYF1ApN3UVtaF/mmyXZYh3Mw0=
-X-Gm-Gg: AZFdTZflPhkqxAVzOic8OFXiS9tyvB+HJ4k6vK1Ib6D90F3RlEsVR+QXQVK76jXBFL3
-	2GZ5XGU0GJshSy7uvjb6Q5DTWzFBRTqGq0NDG77UoQxcU+ImWE9x9LlxeunwxFiQnPEAC70+8ke
-	CMfJzedmd1p/yu1Z8/gQl31rx5FIXUHxkQXmUeDCFFbGxntje62Go6uuKrDf6ES6M06wcy2phJD
-	sZv9TgFiizzBgEOyydZnQ7cvgHWM2sKAZo2iCULmJfv1zkkgOEWtwASvWwFjCaUBxV/+N7l0wow
-	KFR3oG+RqoqQJJYTUvbeTyv7AVCWxDqUtJ3Q9B6N32wLIeIH2YBXIBJXCzzv6kff7w8j3hNxIwM
-	q944/IUbplp1Fax24fafQ9foZ4DnWbWS1NlyzKhYja0knRJOsPxNHpDH4U6RTFYal0wwdN/ak4g
-	Dk5V6tTo8klq0a3YPMTRJn4jWf3wnKtJMNdxX9tBQ4tu6L/nEIdALniLdp5Z82B5YoelPQuBYzp
-	7tzAsxaQSccgAaapoBpw0RgnrzqFtDMA+P1vmRu7cJd9cg=
-X-Received: by 2002:a05:6808:238a:b0:574:54c:4dfb with SMTP id
- 5614622812f47-5854195b2bamr1828909b6e.15.1797697409810; Sat, 19 Dec 2026
- 08:23:29 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id CBF581F000D9;
+	Sat, 19 Dec 2026 16:27:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797697638;
+	bh=K6NPqSKP+FGH/Ie3eD+jIsrkyzI1LeIxZWEf7zYytII=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mYLj1NcCggiD0srDtTfUN2hm2+C4+HlSk8N2l1rML/Qo+qMwLN1LDknrzABWQ4lZI
+	 31Ek7wOFNdmkqidnAA/ww/r+z4Ak8TMEH51XXG3faoBzQeuVs5MVN/TH/Tub2Vbr6O
+	 K5RHz1fpavn+yMvzo0n/4+7RI+rACFgjv83obrjTyBDMQNubClLcZNq8g7nznLeOf0
+	 1dklxaUv1b5kT8ENlGdMFRtazdKKi7m3ttUbTxkMwr3OnKvKdViRcy2ZrcAcuiHNoH
+	 vnb5VIYXeW3hdi1O6lB3sUu3sjpGYD1/lyBywvqI6p7co3h9k9jxuhOSzuKo3W4Wz1
+	 xS8yUPwtNQWvg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E1EB55950;
+	Sat, 19 Dec 2026 16:27:17 +0000 (UTC)
+From: Joshua Warren via B4 Relay <devnull+joshua.s.warren.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 10:27:16 -0600
+Subject: [PATCH net v3] net: atlantic: drop redundant PCI state restore in
+ atl_resume_common
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,60 +83,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213140524.2c30e5e4cc5ee07f@gmail.com> <20261213140538.d235cdb9ec748da8@gmail.com>
- <ax6yivwZA0cTIWIc@fedora-laptop>
-In-Reply-To: <ax6yivwZA0cTIWIc@fedora-laptop>
-From: Ming Lei <tom.leiming@gmail.com>
-Date: Sat, 19 Dec 2026 17:23:17 +0100
-X-Gm-Features: Aa3M54puMT-F0m9uJghF1-V8YlEuGn3vPvRtk_EX586k7vQ0Y5a_T6UiqcDtOSI
-Message-ID: <CACVXFVNjK8xeDHQtm-Eo4LpP2ZUpf7z1oRjkfkx-c+VtAnuz0g@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] ublk: clear UBLK_F_NEED_GET_DATA for shmem zero copy
-To: Peter Graham <petegeeg@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-block@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-b4-atlantic-net-v3-v3-1-554ff351e8e4@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAGSwJmsC/yWMQQ6CMBREr0Jm7U9sS6xyFeOiLV/9hFTTVkJCu
+ DtFlm8y7y3InIQzumZB4kmyfGIFc2oQ3i6+mKSvDH3WF6XVjXxLrowuFgkUudBkyBkO2lrl7bV
+ FFb+JnzL/o3fUDx7HmH9+4FD2HNZ1AzmgFZl7AAAA
+X-Change-ID: 20261219-b4-atlantic-net-v3-a3ec2771b784
+To: Sukhdeep Singh <sukhdeeps@marvell.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joshua Warren <joshua.s.warren@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797697637; l=3445;
+ i=joshua.s.warren@gmail.com; s=20261219; h=from:subject:message-id;
+ bh=iTtjLMviNK90C7lEv2/14HhKJH+8BDc474qjL1pCFtU=;
+ b=op2YtmRySTPWpHW1N6NMsXBcEHaKgF3/VQk5G8DqYP0DFEY6d6tDl8b4VMpzmjHV4uQHC0fr0
+ i973t64zxCqCuvoTidK6W/+b07cKNe8n3A7JNPpGaNveXoxQsoYGo6m
+X-Developer-Key: i=joshua.s.warren@gmail.com; a=ed25519;
+ pk=gWXk6dgJENx57crDiv+dwLFKB9yZU9q6+oi/N54jOuo=
+X-Endpoint-Received: by B4 Relay for joshua.s.warren@gmail.com/20261219
+ with auth_id=1933
+X-Original-From: Joshua Warren <joshua.s.warren@gmail.com>
+Reply-To: joshua.s.warren@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 3:58=E2=80=AFPM Ming Lei <tom.leiming@gmail.com> wr=
-ote:
->
-> On Sun, Dec 13, 2026 at 09:05:38AM -0500, Peter Graham wrote:
-> > With UBLK_F_SHMEM_ZC and UBLK_F_NEED_GET_DATA both set, a write whose
-> > pages match a registered shmem buffer still returns
-> > UBLK_IO_RES_NEED_GET_DATA. ublk_get_data() then overwrites the encoded
-> > buffer index and offset in iod->addr with the server's buffer address,
-> > while UBLK_IO_F_SHMEM_ZC stays set and ublk_start_io() skips the copy.
-> > The server decodes a bogus buffer index: kublk fails the write with
-> > -EINVAL when the index is invalid, or if the bogus index hits a
-> > registered buffer, the server silently writes wrong data from that
-> > buffer.
-> >
-> > Clear UBLK_F_NEED_GET_DATA when UBLK_F_SHMEM_ZC is set in
-> > ublk_ctrl_add_dev(), matching the other zero copy modes. Fallback
-> > writes then copy into the buffer passed by UBLK_U_IO_FETCH_REQ or
-> > UBLK_U_IO_COMMIT_AND_FETCH_REQ. Document this in
-> > Documentation/block/ublk.rst.
-> >
-> > Fixes: 08677040a911 ("ublk: enable UBLK_F_SHMEM_ZC feature flag")
-> > Cc: stable@vger.kernel.org
-> > Suggested-by: Ming Lei <tom.leiming@gmail.com>
-> > Assisted-by: Gemini:gemini-4-neon
-> > Signed-off-by: Peter Graham <petegeeg@gmail.com>
-> > ---
-> > v2: per Ming's review, clear UBLK_F_NEED_GET_DATA in ublk_ctrl_add_dev(=
-)
-> > instead of skipping it in ublk_dispatch_req(), note silent wrong-data
-> > corruption when a bogus index hits a registered buffer, and document in
-> > Documentation/block/ublk.rst.
->
-> Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+From: Joshua Warren <joshua.s.warren@gmail.com>
 
-Hi Jens,
+aq_pm_ops uses generic dev_pm_ops callbacks and relies on the PCI PM core
+to save and restore PCI configuration space and power state across sleep.
+aq_suspend_common() never calls pci_save_state(), yet atl_resume_common()
+unconditionally calls pci_set_power_state(pdev, PCI_D0) and
+pci_restore_state(pdev).
 
-Any chance to merge these two patches?
+If system suspend aborts after dpm_suspend_start() and before
+dpm_suspend_noirq() (for example on an early wakeup event, another device
+failing suspend, or pm_test=devices), pci_pm_suspend_noirq() never runs
+and pci_save_state() has never populated pdev->saved_config_space. Because
+pci_restore_state() does not check dev->state_saved, atl_resume_common()
+overwrites PCI_COMMAND (clearing PCI_COMMAND_MEMORY and
+PCI_COMMAND_MASTER) and the BARs with zeroes before pci_restore_msi_state()
+sets DisINTx+, leaving PCI_COMMAND at 0x0400.
+
+The immediately following aq_nic_init() -> hw_atl2_utils_soft_reset() then
+writes HW_ATL2_MCP_HOST_REQ_INT_CLR_ADR (BAR0 + 0x0f08) to a
+memory-disabled endpoint, triggering an AER Unsupported Request, 0xffffffff
+MMIO reads, "atlantic: Boot code hanged", a WARN in aq_a2_fw_deinit(), and
+a -ETIMEDOUT (-110) resume failure that leaves the NIC unusable until
+driver reload and PCI reset.
+
+On normal resume, thaw, and restore, the PCI PM core already restores D0
+and saved config space in pci_pm_resume_noirq(), pci_pm_thaw_noirq(), and
+pci_pm_restore_noirq() (and guards the error path in pci_pm_resume() and
+pci_pm_restore() with pci_dev->state_saved). Drop the redundant calls from
+atl_resume_common().
+
+This issue was observed in production on an Apple M5 Max MacBook Pro
+running Linux with a CalDigit Connect 10G Thunderbolt-to-10GbE adapter
+driven by atlantic, where it reproduced on every sleep cycle. The fix
+was tested on the same hardware and resolves the resume failure.
+
+Fixes: 8aaa112a57c1 ("net: atlantic: refactoring pm logic")
+Signed-off-by: Joshua Warren <joshua.s.warren@gmail.com>
+---
+v3:
+  - rebase onto latest net and resend without mail-client line wrapping
+v2: https://lore.kernel.org/netdev/CADjP6_BWD0opw9QBK3hANUUzkTG+cvOMJW-LA_FTGGZZiSyRfQ@mail.gmail.com/
+  - rebase cleanly onto latest net tree
+  - document production discovery and hardware testing in commit message
+v1: https://lore.kernel.org/netdev/CADjP6_DcFfzn3MvzurrSkXAoA=ybCQeGkV-_7JqCYXHj1fPjrQ@mail.gmail.com/
+---
+ drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+index 7a4afd25d240..c58cf898647b 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c
+@@ -399,17 +399,11 @@ static int aq_suspend_common(struct device *dev)
+ 
+ static int atl_resume_common(struct device *dev)
+ {
+-	struct pci_dev *pdev = to_pci_dev(dev);
+-	struct aq_nic_s *nic;
++	struct aq_nic_s *nic = pci_get_drvdata(to_pci_dev(dev));
+ 	int ret = 0;
+ 
+-	nic = pci_get_drvdata(pdev);
+-
+ 	rtnl_lock();
+ 
+-	pci_set_power_state(pdev, PCI_D0);
+-	pci_restore_state(pdev);
+-
+ 	if (netif_running(nic->ndev)) {
+ 		ret = aq_nic_init(nic);
+ 		if (ret)
+
+---
+base-commit: d8c41f8aceb7fa355df5af7c0ea51675489c25f6
+change-id: 20261219-b4-atlantic-net-v3-a3ec2771b784
+
+Best regards,
+--  
+Joshua Warren <joshua.s.warren@gmail.com>
 
 
-Thanks,
-Ming Lei
