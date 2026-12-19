@@ -1,61 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712244;
-	b=D7UeOF1Ru1iO5Zn8xGXxiBHyxewDrVp0kjlgdoeZyQgrKT6JMo4KtRPat/0D5BL3Lx1e
-	 e4XeVdwr0CXDo7sjS2ueP9DjhiMuvanF+kQhHjK5qTf5AXZwgff357LutkSFNB2smbDyR
-	 y12T9fYi/MO1uswNBvRGZPVesO28ow0IaE4LUa13pAykKr+5UYy9bN4qlsKCryzP9a5jp
-	 cp4Vz+m9rAfH5IIcWF5JlQ1aNiVFFpcvS8ijDfBtyaDTB0va392vQHat1QJ6kyxbbrY+S
-	 cmuiZO7Y4fW3BIUTcyvFagpLDRdjfYgstDzN2oAjbRT8Jzz1HuBgYI6aUw/2yMebimw==
+	t=1797712287;
+	b=ck8oSgnDhwBOlRotboQtXWwCUW6Mn6NDhKHaTsdJ7WUBg/+KtrHrYrVLRvDzfXnbcR4j
+	 v9AB1T+dy5oZPxF6NfKk0PInuk9ht45jhs7XArKZLGM4X/kvaak9BaSArD+gE0bIsaafl
+	 G/BEPt8u42pNdUBsKj4Q2N0QAlq8wMSpL++vzqrF38T7Ja+wAjkkMcTcbiDi7R9XYE1sA
+	 B5j/TNCjgB1JkhqrcVTcd3H9v1CNRfeI0F5iOl9NuV3nWGZZO5oOoSaqYS/VmFeAHScaU
+	 HQU6nnFtvlvKIyxN+V4qTwNRv1nJkEyWzC1lZUgce8BtU6dwWz3gIGYVaQUkfOAe6Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712244;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=QX04PNqw5lfn0PIU7kAIqm0z/9Z0MDUoNL6or+kCSKI=;
-	b=eS097Nubt8Xb1ijz67Jg07EB6HiJ+G4plZRt9WkoEh8TUxJ0ZnBqM4r74lh6FXRlSfh3
-	 C05LUAOK7xLoAX8xoCUzpLlzO6QbVV0ZHAxgaLoXA/6+JPvniNtGI6Jd3YaMov8+kYxac
-	 3JHfE348FsNUXYj0a5l5jGE4nYkrRwyckdfgIh8LpTQZV2JNgN1Nt+h/+bXzvsKImk5Lq
-	 bKDA8jbogavJZpeQ4GmUwGYPa1SyoKJ2IjLtBsMGpZGqRVVh4tLSBYIsV5WupGD3D4ZNd
-	 GL7W7UZdDdoPrQtIQni9LBh3IwzUc0eCLCVOz+2kTSnVtlsxQtJ89Z4S2Y3NpQtwSMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712287;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=eoXx+72J7CF4MJl8N0z8bCOUutHvpcEATzX4CKNYHcA=;
+	b=omLgvgqL/oqfJ6jypd3nxpV/yZZJ/jVhOfDL7S4a1ngQFIP3kTsBoFWSd8PiMGDQA8ms
+	 dX/lSw0YrHVkpxO9qMjbVOTW40IxdZBOwhuf/I8m3SZVvruBkBAFejuTDo0Ca4xfjP08Q
+	 XcduYiVWcyeKqXO795/J2Ii82vs/c9H7TQ/RFbl4rNHclqOhTD1Zdja8zD3fTnNgpX/ZE
+	 wIFnMGN8/wSna3BvViUlUMBC1Z0/I0/0cTaozgpXK4koY65lEXI056R67FwzugjELxbY8
+	 EfdIuK3yycoSOq9UY141bb1nmN5FbIYNClGY4WTM1yUdjfioS+6Z17CLr+0qfTyJMzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciEiz1JD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DqCnVA/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EF9606A32F;
-	Sat, 19 Dec 2026 20:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F08B606A336;
+	Sat, 19 Dec 2026 20:31:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciEiz1JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827EC1F000D9;
-	Sat, 19 Dec 2026 20:30:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqCnVA/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7933B1F000D9;
+	Sat, 19 Dec 2026 20:31:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712243;
-	bh=QX04PNqw5lfn0PIU7kAIqm0z/9Z0MDUoNL6or+kCSKI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ciEiz1JDhdt09Av4HAnVbV/vbu3flu1OMVbipQeWgrnEuBoE7w8ErCkkhJcZhKk/T
-	 uMy6zRfS5OFNQ6KaGB7V8wGcyjNlCTBGK3CPkUW91u1gJsuTwAay/s4f62od99sGk9
-	 4LbUaq5HOvPreoDmvbcV7FgmjIf3dkQTvc/6c9leXq/tI1sWw7Q4LUvrCP2UfRZE/V
-	 oBOw39avzy9Csrdf+YjOC41Np9kWRvyR956nJUiVZXpyzj1NSpHhsMlSCsBGshwONG
-	 0PR2TxOyAGa5Cd83xpjrAJKS5aTwYJPSBJCflg7UhW2C4XQm2a3BOlAGPhfLUvGfAH
-	 Mdhlu6GMYwI+A==
-Date: Sat, 19 Dec 2026 12:30:42 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: <subash.a.kasiviswanathan@oss.qualcomm.com>
-Cc: <netdev-bot+sinfo@kernel.org>, <sean.tranchetti@oss.qualcomm.com>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <pabeni@redhat.com>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <horms@kernel.org>, <willemb@google.com>
-Subject: Re: [PATCH net-next v7 0/5] net: qualcomm: rmnet: Update MTU
- handling during format changes
-Message-ID: <20261219123042.36ee0a4e@kernel.org>
-In-Reply-To: <000201dd8ff5$bb27cc50$317764f0$@oss.qualcomm.com>
-References: <20261212063218.630945-1-subash.a.kasiviswanathan@oss.qualcomm.com>
-	<179705745664.3307.12556074402269185082@kernel.org>
-	<000701dd8a04$c353bc50$49fb34f0$@oss.qualcomm.com>
-	<20261219121151.5aa1f7b7@kernel.org>
-	<000201dd8ff5$bb27cc50$317764f0$@oss.qualcomm.com>
+	s=k20260515; t=1797712287;
+	bh=eoXx+72J7CF4MJl8N0z8bCOUutHvpcEATzX4CKNYHcA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=DqCnVA/TmhdedAwxkmFOf64hrH/rnx9D1S8YyVjo3Xuml1sqrZPCUlRJ7Iq3VfVdE
+	 +AtWln4L40TxvJv1tV56kWk5rMmXets6xkfpI+I3PupiHcTVh7fqMKKDAiN5fvm98L
+	 N/PWnGgeluCtcEy2q6GpZquAC+2/B4hrZ3KhhLt7HxSaSwK0OvtYowwHb8iPIJJsZt
+	 A6EiKbvvv5U5gdV/RC0DDo29JJkoPNj+sVpFrhKl5wE+AYJNpGpY6dIOhduUEULxqR
+	 fc38U4L9IUXWpCVo3F2AlNW2NvIm+EhQkL63Hu3oU6VFk1UpnQxVbwkZS1dQ17fwN8
+	 +1WylJ46DqkXg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB8039D0C9C;
+	Sat, 19 Dec 2026 20:31:27 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,23 +53,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: hip04: unregister the netdev before freeing the
+ rings
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179771228609.2465126.9430529910316539011.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 20:31:26 +0000
+References: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
+In-Reply-To: <20261212092817.2752866-1-haojiang@stu.pku.edu.cn>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: shenjian15@huawei.com, shaojijie@huawei.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ yuanfuxie@stu.pku.edu.cn, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Sat, 19 Dec 2026 13:15:45 -0700
-subash.a.kasiviswanathan@oss.qualcomm.com wrote:
-> > > "This patch series addresses the code review comments raised by Sashiko
-> > > as part of the rmnet coalescing series. Changes were tested on QEMU only
-> > > and not on real hardware."  
-> > 
-> > And which part of this quote answers the question "[was] the issue was
-> > actually triggered" ? "Tested" means you checked for regressions, not
-> > that the corner cases fixed by the series were exercised.  
+Hello:
+
+This patch was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sat, 12 Dec 2026 17:28:17 +0800 you wrote:
+> hip04_remove() frees the transmit ring before it unregisters the net device.
+> It calls hip04_free_ring() first (hip04_eth.c:1039), which releases the
+> pending transmit skbs and dma_free_coherent()s priv->tx_desc, and only then
+> calls unregister_netdev() (:1040).  The close path that unregister_netdev()
+> runs reaches hip04_tx_reclaim() through ndo_stop() and through pending NAPI,
+> and hip04_tx_reclaim() reads desc->send_addr out of priv->tx_desc (:461-462),
+> so a transmit that is still pending at unbind time gets reclaimed from a ring
+> that has already been freed.
 > 
-> The patch high level description in the cover level and the individual
-> commit texts list out the issues and corner cases fixed.
+> [...]
 
-The bot is asking per issue whether it was actually triggered / proven
-experimentally or it's just eyeballed / pointed out by an LLM. 
+Here is the summary with links:
+  - [net] net: hip04: unregister the netdev before freeing the rings
+    https://git.kernel.org/netdev/net-next/c/f25ef9fb481c
 
-IDK how I can be any clearer :/
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
