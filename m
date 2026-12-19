@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797691147;
-	b=lZ6mpvcknip5ZqXA6B//F1xJ1adTzQ2mls8ZWS7K+HIzgLhZi7eOHzPrvkaWeAGWBQf3
-	 vKPbbdiw04Y3RfR1r1V4Pz4JqB1nerD/iWBziAWzhDWM9bvjkAcOb3g1g6ojWzcsYZvvK
-	 TupNgt930Wgm0StNHPFEEU+NalHOikeh3PsO13imkLaUCDchRnFAQhnD4zsph9iD6P0Jl
-	 AvdBhFF95k/6lKvzt64BooWcigoBtro+yQfCtd8N7bdPp0KCAlB8WmQujqNP2XKnuR2uL
-	 Orxf8wWiQSrcOR6yy1ddBMB/ilTZIfyUL9PO2jBZ5ST0qc2FbECDJKwePtWUvwrDm4w==
+	b=3QjyQ0ehMv9yJGw/jE+H6sKYDjT4SQQktf7StpuG2CSZNbvFzz00vrcRrHsd8qa/TzvN
+	 MARbcfwAUdMckhjb7lBBP5/Ji0w3ZmzMRac8/5SuCX9Ms2LLazc2ArLuIEEvIANXw8mwj
+	 S9RoqucknYDHQsaSchy234sxktl4v5/sCh3h7iSnTvKTCKcT1Pve7+FIveWZD66ytvCFm
+	 ReYvJxcJgTMqRvWqjOscdqUtlHlt8cdaoIVxIaPyH2AzIxVs22h5LFUtjclzZZeEK7L9f
+	 XvlwtcauOTYM2xsq/5yrFn+7ifsF0PMCmc8xnNLYSTmBKNdXn+SvJ0kraNTD12LQsiA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797691147;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=8htOUBXmFKJjp3kngbjZj02+OUGUQUWw6nKCRmQ5BgI=;
-	b=daaisskAQbKwBOrEsopy7ADep9G267woaBUKQp3qh5lfe6Fuy9OVCU9pYHAMFZsRYQ/C
-	 tk7/ty/Jl92Gm+hXkp+VrWkk/YQ0I/WP5SRm8qDEm849DdpaRKWqQsNh3jFmXFu93vZLK
-	 tttmkdxMOPBp2K1b2OE2643GBruTOvMhmi7F3EjMIGWfuwJv4Fx6n2/+HE/6ww+YMsP/s
-	 7EpcNOYjYZmhdfO2CucvpAHT+IXZNGN82QCYa2oxX5ZEAYgIq4iY3BXZS/eoX2BDGOoJi
-	 9mXE1LZWgt1GpjnmK8WnNNQGXdL6ya0PO9wx3iniBZ6HqcpPjHXRL2T0fNWyeFvjM4A==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/449/DG5CClYF7BM4wL0jpy7t73Swa5E1c9rlpm0YZ0=;
+	b=lGnWvdbaN6PxIuQHoy8HbX+L6LgvOFW9FOP9XnW1rjMLphzlLNQCTJbxXU5XVfoKRFUg
+	 jm2S6/LJkzOjEVvjxSZGYFq6TT4iAwiMcuelLuHnEq4DfwDIjBTogxU2p9e2lJCW78XnM
+	 7kR7dNUN1RhwqkQdFxgv+/7yQcLRf1+HDqctiYwpWytU7lI//3Z8O4XE7Ks/pjUwANJPt
+	 3v8GLAWPC+43zaDC49z8R/u1kIvxLU29dVIs10g33Rntf+cpjh1b5r1DeAT6BY8l5vr7c
+	 kjbcNZrybgHhXfWlYQwcxoSnWemRms8URcz3tjqePvlms6NyuEjXbm6hE7rFzhYENfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4ONZC1K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcsepcT3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820DC606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6DEF606A339;
 	Sat, 19 Dec 2026 14:39:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4ONZC1K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcsepcT3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797691147;
-	b=HMOHEDLWeatbm2HPkfJNcpPjpWd70P538rYpNF8RpURRIq/Hov1vvha3tXr7sh6w3kUB
-	 zegyyorgD9PM5x31q3XRQH7R5YUA3Ey8yfAItXcgCPsq+rAiSz15Ga6qyfom/ODxkb4xt
-	 i/yeo2Xg62HP/+8hGbosLPe1OlE9Le9B8iMhg1VJAHl4Ln5dM7e9WU3K93S/4/YA9llxP
-	 Yyzg3KUmzDr7DtdoGP3any1o/mxMgdaXVQ/n21VQ0qebQ93MpslBbTYFs+6Gwt6aZtgd5
-	 yfbr7tRY9aPkqFYpJ9JAOFfSXU2ls4QH8ZPCBI9alHCmtGC3PT/PtxUx+6fw64U2vBg==
+	b=x8kiopksAek2HBEuXFypBkTa5IhhG+/oyEpLxmOO2m0kHulYnFXMsRlDUkBLwMkfgMDi
+	 RoiTxv3O6UzRJcSedcQSfb89M0/IA0kaBXxj5XudjolnmLjNwNtK9NQmkX/UslMiFtTYC
+	 U3bHuBc1sqYRMCVUg7ob59TUY/Yj0vt5ukD+C7E37D21pgvPbhSpZUFWqWGgzvHhyQZWB
+	 8p6dMkHTKw6HnGPabsu4YTMC/C7dSJjhgWiBI655R3D2S4etSisTgW/UpCLne/6cQU6HR
+	 WmLcQJoMShdt2ZKnV2g8eNtvRoeeqcIcsHrvPrAWdZGZbZ76EQM8oAjG/nvlIXSCyyA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797691147;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=8htOUBXmFKJjp3kngbjZj02+OUGUQUWw6nKCRmQ5BgI=;
-	b=eX+xUshhIa10YxvFmu4z/FHiG5Kz7HCKyCQTHEAttVegf2BNkZ6Td2XtUb+9jYhxJ42G
-	 5MM6eNBaR8VWMfNXS35mc1JvIjxcWE07lyYX6zO0rIhs3Xq02AaLL/JgrUN6zdymVI8iB
-	 fr7JOKAKg2nhBHx7vw7iDGzuwaLkA4Wi9qpwPMQwS4blvvkhSj16MO8q6eZ1uM5acz7ni
-	 SrnjKu5NmDgpYIlKbMeUjaHGSkTAAof6Rec+USIul87NaQGKOpzlB0VWYkNZYCd53B881
-	 6Z1NWpxJxQ0tor9Zg+Gg77eJMfqanyzlwC0pl+qAFrr/6b7PQfH1we1Xd1R8hlIw4Dg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/449/DG5CClYF7BM4wL0jpy7t73Swa5E1c9rlpm0YZ0=;
+	b=r4UvYp4a3wjAIHyhSR0MQan3b4nUPis7Y4mMboZG/6NFPZFm1oLqz/cSVxk+aGp+Y4dn
+	 piWfnYCRU94Z+541x3coYlo4oeeP9/gz4ldDtzsB7lrgg+b+gicQk8eyV5ky0IYl46BNQ
+	 YoQejvkBs5+hPfZPLLasYS/AKlvDrvMwaQms8ATFkphweiRq3tb7JgXg121VUM7Qm/JNe
+	 lijYVEhTGRlQpU4drsvpONhblTvJUcUUvQwALa+tuLHX95kmO2oIf9+Yv5QWLVer6KSPe
+	 ZDrX0+5bpYjEs258lzUymhu7BBDo3rLRPRfTBgZZskUk/gwZGiKwgOQarRpuBmIwszA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E53F1F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id B4BEE1F000DB;
 	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797691147;
-	bh=8htOUBXmFKJjp3kngbjZj02+OUGUQUWw6nKCRmQ5BgI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=S4ONZC1KFcMVJ1ocHMsHQnaMdkv/gayU19vOOxSZEslBHvUaKqiRo279pDjde6Cfa
-	 Pj53Y+3tu6rlwiBiawwGE2FALOc7LCDAXLPHPTh62eCXY22bGwjwFZ5IlNPqG+q9Sq
-	 2zhL+ieNtoUwxX2XIEYnrT75l6OE/KR05vFQKvgsSEfKoE9ADEntT0bXijKO3qmlGp
-	 Lvh6TSmmtDujQJdOU9tYvnBlfKWOg0KIcvjON3DrsdUz1QmejLjWDTmGebZ+YKghdJ
-	 MaVqV5LHTfhMIfSZBAFAcG7Y5bO78hD5St04pOL0pDkFvcObf86v9LLaZCMIoXdJv8
-	 oZZit8MnN34GQ==
+	bh=/449/DG5CClYF7BM4wL0jpy7t73Swa5E1c9rlpm0YZ0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XcsepcT3lAlvvdSHhY5/4uYlAQnmPRg8h+C1DhTakYJtQsOzITE8Urs8s165hHOPU
+	 4iqRoExoEHW10Qbh4GbU69ouCAKGiZQCG4k/5vkqPTTgHu+2De4eEu+OeIoec493rA
+	 ygah+ha7sjMIBucRvB0QwfREqR55VhxL1veyU5P319Nmyte+k4YiTDxgMkxUlFmPGp
+	 4mfEGB3TDvPe7TWivyDUK33FqHXHmBNxyzCH8i1xSrP0qYH+dmmr3rKFiREQAF2QyY
+	 Lj4pwCvIuruH7javx7/qtZGYVY5Ft9Nsg0lXQemN2ibBRdYYXwETzGEbXviQhFF5pf
+	 V/PSYKfTNIXIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B293D558DE;
-	Sat, 19 Dec 2026 14:39:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 42E82558E2;
+	Sat, 19 Dec 2026 14:39:06 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Subject: [PATCH v16 0/7] mtd: rawnand: Add Cortina CS7542 NAND controller
- support
-Date: Sat, 19 Dec 2026 17:39:03 +0300
-Message-Id: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
+Date: Sat, 19 Dec 2026 17:39:05 +0300
+Subject: [PATCH v16 2/7] mtd: rawnand: macronix: serialize OTP access with
+ page I/O
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,16 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XU227jIBAG4FepfL00MwPm0Kt9j1UvOAyNV4lT2
- WnUqsq7F9JKyxrt9hLM98vgH78PKy8Tr8PD3fuw8GVap9NcBqh/3A3PC+fp9fbw1+PneH0Jvzm
- ey8wwlJn9tJ5Py9tNX7CuGwhII5IUQYm4mlGRmP2cxAUFCBMZjYuAyPTz6einw308HYcafqH/c
- yrcJZfBarCjVFsuWz52XBYOQSdUGBGIt1y1XHdcFS4tK2uzzjbglo8tNx0fC1djQO8oJJRpy/U
- fToAd14WzDpBMCS85W25aTh03hVtMkpMsuzdmy23LVcdt4SGAtlqpbDBvuWt5f3SucuPKvpWxg
- eOWI7S+PzssH07EjMwBRjRguwD8JuDWvNFqrbORFH0XQG2A7QNq9wLZRN6CJIYuQH4TUNuXnM/
- KOg0Jxi5AtQGuD6j9U1kRsZcawXUBTQEJ+wpgbSAa6ym4BBr+6v+1JMS9n59YTKle7X9dQmucM
- ywBwLh6/YNfWYTFz3FfWfldrDt/OJ7m9Hx4WXdfb+N2x3MSM7+eh+v1A3A7riJxBAAA
-X-Change-ID: 20261123-b4-cs7542-nand-87997e300079
+Message-Id: <20261219-b4-cs7542-nand-v16-2-76c5fac6bae5@gmail.com>
+References: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
+In-Reply-To: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Arseniy Krasnov <AVKrasnov@sberdevices.ru>, 
@@ -105,77 +97,94 @@ To: Miquel Raynal <miquel.raynal@bootlin.com>,
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=2987;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797691144; l=2910;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=RJuVemvdO1u/yOBIbyBYDWEKBjlDuf+7RJ4igXTUeas=;
- b=gI6tDcY0fyKAvvnjYcfZpgrhPppt9C7/VRxSUAH46lCCHHspnCuJB/YNbjWsahobudoaJJVg3
- dP8no8OEDHdCMvbJMo6L9mCt/EN9KLn1aKdA3oL++fxwLqtB8wvO2xA
+ bh=XpORAXv5jI/H/O+4zW0yWrPPuYwHXNXVsgTh1Nn7hwY=;
+ b=Rtzm/dKo3TqvcaCiP4KMUG2IL5UPRXi6xjQlKw4Ne5NjzxWIgDD9cKmOAxRQZhSd+A0rYkExM
+ hB/VfO+gDFAAtTrUbUjj39j0wAhXCSTnx2b65aJ14qWAJSoUr4Zn+xo
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The CS7542 flash controller supports one 8-bit NAND target on either
-chip select. This series adds programmed I/O and supports the Hamming
-ECC layout used by Almond+ firmware, software ECC and raw transfers.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-The first four patches cover raw NAND page I/O, Macronix OTP locking
-and error handling, and software ECC read errors. The last three add
-the binding, controller driver and MAINTAINERS entry.
+OTP mode affects the whole chip. Keep target selection, mode
+switches and the complete transfer under the same chip and
+controller locks as normal page operations. Otherwise a feature
+command may change mode or clear ECC state during a page read.
 
-Changes since v15
-- Drop the MTD core dependency and the private MTD get/put callbacks.
-  Use managed allocations and call nand_cleanup() after unregister.
-- Serialize register access and Hamming correction with detach.
-- Check ECC strength before scanning a flash-based bad block table.
-- Select the default OOB layout before maximizing software BCH.
-- Check the ECC region before the first flash BBT access.
-- Opt in to monolithic transfers explicitly when ECC is disabled.
-- Serialize Macronix OTP transfers and retain the original I/O error.
-- Stop software ECC on transfer errors and restore read retry mode.
-- Validate SPI NOR and SPI NAND on both chip selects.
+Make the existing lock helpers available within the raw NAND
+core. No new symbol is exported to controller drivers.
 
-I booted these seven patches on an Almond+ from RAM with local board
-support on top. The MTD sources and headers matched this series.
-All 16 partitions were read-only. Two reads of the first 256 KiB of
-the kernel partition matched the SHA-256 digest from Debian. The
-Hamming ECC counters showed no corrections or failures.
-
-This test did not cover writes, erase, software ECC or Macronix OTP.
-The driver does not guarantee that an open file can survive forced
-unbind. I did not test that case on the board.
-
-OpenAI Codex assisted with the changes, review and tests.
-
-Link to v15: https://lore.kernel.org/all/20261212-b4-cs7542-nand-v15-0-178a2b9d060e@gmail.com/
-
+Fixes: e87161321a40 ("mtd: rawnand: macronix: OTP access for MX30LFxG18AC")
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
-Fil Dunsky (7):
-      mtd: rawnand: allow explicit monolithic page I/O without ECC
-      mtd: rawnand: macronix: serialize OTP access with page I/O
-      mtd: rawnand: macronix: preserve OTP errors on mode exit
-      mtd: rawnand: stop software ECC on raw read failure
-      dt-bindings: mtd: Describe the Cortina CS7542 flash controller
-      mtd: rawnand: Add Cortina CS7542 controller support
-      MAINTAINERS: Add Cortina CS7542 NAND controller entry
+ drivers/mtd/nand/raw/internals.h     | 2 ++
+ drivers/mtd/nand/raw/nand_base.c     | 4 ++--
+ drivers/mtd/nand/raw/nand_macronix.c | 2 ++
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
- .../bindings/mtd/cortina,cs7542-flash.yaml         |  336 +++++++
- MAINTAINERS                                        |    7 +
- drivers/mtd/nand/raw/Kconfig                       |   11 +
- drivers/mtd/nand/raw/Makefile                      |    1 +
- drivers/mtd/nand/raw/cs752x_nand.c                 | 1061 ++++++++++++++++++++
- drivers/mtd/nand/raw/internals.h                   |    2 +
- drivers/mtd/nand/raw/nand_base.c                   |   41 +-
- drivers/mtd/nand/raw/nand_macronix.c               |   16 +-
- 8 files changed, 1454 insertions(+), 21 deletions(-)
----
-base-commit: 714477f6119df563d305f4e231a12bda5e812cbb
-change-id: 20261123-b4-cs7542-nand-87997e300079
+diff --git a/drivers/mtd/nand/raw/internals.h b/drivers/mtd/nand/raw/internals.h
+index b8b29341b88cd..2668f527e637b 100644
+--- a/drivers/mtd/nand/raw/internals.h
++++ b/drivers/mtd/nand/raw/internals.h
+@@ -81,6 +81,8 @@ extern const struct nand_manufacturer_ops toshiba_nand_manuf_ops;
+ extern const struct mtd_pairing_scheme dist3_pairing_scheme;
+ 
+ /* Core functions */
++void nand_get_device(struct nand_chip *chip);
++void nand_release_device(struct nand_chip *chip);
+ const struct nand_manufacturer_desc *nand_get_manufacturer_desc(u8 id);
+ int nand_bbm_get_next_page(struct nand_chip *chip, int page);
+ int nand_markbad_bbm(struct nand_chip *chip, loff_t ofs);
+diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
+index 6045a85cf9ff4..c7f866fd934ce 100644
+--- a/drivers/mtd/nand/raw/nand_base.c
++++ b/drivers/mtd/nand/raw/nand_base.c
+@@ -207,7 +207,7 @@ EXPORT_SYMBOL_GPL(nand_deselect_target);
+  *
+  * Release chip lock and wake up anyone waiting on the device.
+  */
+-static void nand_release_device(struct nand_chip *chip)
++void nand_release_device(struct nand_chip *chip)
+ {
+ 	/* Release the controller and the chip */
+ 	mutex_unlock(&chip->controller->lock);
+@@ -336,7 +336,7 @@ static int nand_isbad_bbm(struct nand_chip *chip, loff_t ofs)
+  *
+  * Lock the device and its controller for exclusive access
+  */
+-static void nand_get_device(struct nand_chip *chip)
++void nand_get_device(struct nand_chip *chip)
+ {
+ 	/* Wait until the device is resumed. */
+ 	while (1) {
+diff --git a/drivers/mtd/nand/raw/nand_macronix.c b/drivers/mtd/nand/raw/nand_macronix.c
+index 03237310852cb..4fe7036ae9921 100644
+--- a/drivers/mtd/nand/raw/nand_macronix.c
++++ b/drivers/mtd/nand/raw/nand_macronix.c
+@@ -380,6 +380,7 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
+ 	int ret;
+ 
+ 	nand = mtd_to_nand(mtd);
++	nand_get_device(nand);
+ 	nand_select_target(nand, 0);
+ 
+ 	ret = macronix_30lfxg18ac_otp_enable(nand);
+@@ -426,6 +427,7 @@ static int __macronix_30lfxg18ac_rw_otp(struct mtd_info *mtd,
+ 			write ? "write" : "read");
+ 
+ 	nand_deselect_target(nand);
++	nand_release_device(nand);
+ 
+ 	return ret;
+ }
 
-Best regards,
---  
-Fil Dunsky <filipp.dunsky@gmail.com>
+-- 
+2.53.0
 
 
