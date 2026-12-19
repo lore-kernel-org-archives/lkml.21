@@ -1,110 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711779;
-	b=CabcYT9d+0D4mo9gMccYMI2+CRMab5IHJ6bsoxUmXpCM/TquykVZxiHIWVYhb9uir8qi
-	 dQF8/emr/eibfqRwVLD6IGAVK5t+KO4hElmndSGjR1Un5j9HhpxTpuXlTtrhBLQg+ngeM
-	 t54Fjn6goGPu8wnPPxbljMGuwlwNHn8gpJvE03a/T8z+8yVzwjY9sRfNX3BATrwKWTqtv
-	 EV7LdA4hK2A8VVQjQ9H6QHID7KuvRLQQCTJH3UCxggmp3Dxbb1erqJhd7Pd0eEcMypVZw
-	 Xdhh05/KoYCc9XfiKIfKiTDvPkPuw1RRJD/frv/82OZNBeXiGqelbbncyI9YgXdn0fw==
+	t=1797711848;
+	b=tLdWJNwQ5oxcumeJIE2gZSCPVdyCzp3UzKZo3G0NZVgudRP5vK9nExL7i3u+yQLQwBnS
+	 8fa/59OlLHJ9GZv42IFCp3QLdcP/WnXo1E7vzmzpf/fwvxF/OHbbERC1eEcEZtHA8NQv/
+	 MYwsi3bcn4OqCgBxswVTPLAbOynm4cfMIf5uX9tqeV9E71B9+V1IsICi6c9SFv8CAyDZ1
+	 f+CPmisKa6N/MUUrSXETEIGowvP+/Q2mxzRor+2uAZaCOn0Cmh4bwPAzLVOUk7cE6mD1p
+	 2CSUZGVQ35DlKEd6mrnm+GyCP1LUSqrDA0PQIBCY9SOSFWtttxvBAZG0W54eSu9z+zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711779;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4VP+Y/CBHagLx+UGjbTTwqYzlPKSSPAbEJKKWoC+f6U=;
-	b=0XXyEVT3fddXDhIf2wpn9j9T1XVa1XDzN7l10TQ9v04EINyNC3pUNn+BVviUCJl4Tktx
-	 0A14GnWyyv+WB9ROp/tcQC830jBHSQvyHwWAiCL5YbhRVjhdrxz33siJttMlNtpKZxUfx
-	 UcOgGj6Ht5jiah/RdqroJBpGHD27iT5dJ3Jv7Io8buju96Xux9zIwqKOKFcstjeiCD8eD
-	 AzcyXh5c5kPRl+7pKDHQAUUpBVfpM5nS8VvY9A7zgrTtrE+vt6H0D+e5ShM1dtkVEjHv4
-	 f4ctvAGLOqwslNYTn/BmbX2h9UPn7NQz8+AToQwyFXmM6SA/e893psEmjYAwvXR/FAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711848;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OXOcOe6DSqDS+XnEiJ5rOmjgXdLKoeBpUdNLUxzpTm4=;
+	b=TAJz78hpUDjycyedj6bX/Lz3626o8zcrMBupFwxdRZyu3txa/ivDymemaxDrO+1tLiAY
+	 l8zgXatMMTfTn1+LEqU5Tuc4paWtkZo5Flz3MjNtEmPqELys4uWDSrOzNxZvuWTiKS0wx
+	 lzE3T47jCB24l9dPRmv7svWdI5DdKvozHnvXypNjmmL+zABqJpj8fM6YNcV6NnLla2B/f
+	 FWAE3UklwQ3NjnONtW9AT5OfN/zZIDiYE9jHgQe8odxWkj3u0SD+gGVgHhU7yPPOQ7+UU
+	 WPfYvsI6TgfIDBe2CX8XN9YiwXsTQRuPdKNGc+w/2Lk1RCGfvBLMn9BPfThf97vFu+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=jwUYUkUo;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE345606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE345606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E4A606A32F;
+	Sat, 19 Dec 2026 20:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E4A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=jwUYUkUo
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3869773a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:22:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797711777; x=1798316577; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4VP+Y/CBHagLx+UGjbTTwqYzlPKSSPAbEJKKWoC+f6U=;
-        b=jwUYUkUoVFa9lig6asBHUk5Vq2hQTdnt0p0UjnfEE3IzeFEUnKBw+El4N9ltiRHNHZ
-         aF+tXSy87V+ka2lELrdNnvCi9+tsI5ZTv8g9QkUy5Po2E8pXgcQ1QxDboqrcpMs9Rw52
-         zR7EJi6LJSjS9u2eQZvngsSYMv3lE54qkX+SS/db5uJ1+VBbHFs0ixbxoVXXMHbpf9L8
-         St5TZTJCtFRxw4aniSO5EI+7QqQYmA/KhNAQz+5CtliEzup5Iveph7MEj4ByBood8Cxc
-         JlTSPXrLJJdNPtlUqmQDesRD4sRKlZcWsfkHdxdrfulTPogcz8PmjDLTm3UUSdl8lspV
-         +Slw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711777; x=1798316577;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4VP+Y/CBHagLx+UGjbTTwqYzlPKSSPAbEJKKWoC+f6U=;
-        b=Yu18i4J+IEjFNK5QKgWf0e1Mc803l9EMfhaKYOTszuDdDqTUCiSqkOPfWTynSCSaXZ
-         rx/sK0L3gE+aLTApKqB8FJMCpZ9X8tut6zKnvN8qmzzQJ2w39iDfDFbKELlOumZDyx+f
-         jSn8zlJ0LjwtfLmEdLmdjTVyKsTIoc2lVmwuYXWhrq+DTGJpU7F1MTXSTRoNwR2ivcLU
-         c77Nm/rGDiq/IFVJTceHa55G2yG2EHMqSn/lJwHdpBJA4V6C9m/WAknZMtQ3GGMEGcrT
-         tVGKDMCBjEFyNi7VxAVCJzypN18NvThaTJEo3knGOASgsHuLKUds0Mi/MgT4Ju9aCiYU
-         9uZw==
-X-Forwarded-Encrypted: i=1; AL+hErEuPN34VqFvC+fr/tgUb/0/TVUKuh5UoGFrc3j1C2l0yjUzuWfX8bvAH7XiKcbaefkYnZCCo5E/zt/vcGI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYUCteGmXx1vNZvPRq8aFdSUr4Q95HkoPSfEu/EkQXqHX5FbCo
-	erPt7zU3goZ9SJ2icbQ7E69n3wXR+1coqDOnPKbFX2LIlONczFEijmPOyb4VpVBAOQ==
-X-Gm-Gg: AZFdTZf0Y6l0jJFjx1VCvLMKZ9ZzPvuXRonnP5jl18DzxtE/Y7B1efHOiReIjGqyiDT
-	53/dd3ryEZvaRtmD69pqWV8xKnsby2ELkS7iLRrAoIvUwVwQYfyGAthJ1xAHbf1xpIiZfq0Uaez
-	YyGv8ruCaxKC9hVwPFZ3U6X8MmzxQhNrFLPmzDalSHXIblh8Etz8koI34/0SBtaOMnNDyr4SgUS
-	ODiiqyAuLf5lpRaaDbAXFGDSzHhs9G35rCwzTNn6xLYzdR6djp4cxlfQb/cfKd96QMpHb/RenSK
-	ptPRetGefzb87WXPZo4o8y0pa0b4FwJ2XkI1N7smAUsN62DbqiuTeh7p8Y3Hbv4CIUeFefx6vQG
-	11veZsVa45mYps9nLvzfAzS+S6f27U6FAieLkIlFgKJ6Fp9YpMJvg34gb4FgA29s2BqWeB73qU1
-	NHBRGluS3mKctnALvlsiDfmlt7A3lpo0AE+HaDgiq04Ln/ED+KaRUbtEeE7FNN7IaAJpjN+A0+v
-	F+4BBdrDl/bJ4stX4MCZTOjHqO4mWXOPJrukCt+YsxRkYrz3WjC6LWGNu04bLoxfkcv+1rtGB4L
-	5qU/EiVx54sC/TVdpVQxnIW8pYw/sZE3bghLdmN+imJmrKvODJu7pjenk/L7+8u63bX0IEY+yQH
-	GnRtL5xCpYs7wOWnCk2Ock4NsE7cZ7H777ldZL5rzuJLNQZMtpNnf67Ed/+Ye7AsMh5AjDxDZQs
-	TdjAdL7075RhprxuLR2/DTfl+h+TnShXCUBao3LLfAYn9s/WcZg+jBHroL8KyQsRJLhPKIC7SDp
-	35LU2rtfahGoF7ggxPveRfpnFw5Wuoa9lmKQxnGPXS0YoOrt9f4DzqkaPXvKvmA97AgEJ6jgO03
-	FxmPUQT6qO90p5lNWvdJTbcaCnygNuUVEw==
-X-Received: by 2002:a05:6402:c4c3:10b0:6c8:7f3a:5a09 with SMTP id 4fb4d7f45d1cf-6ce613e50e2mr753977a12.1.1797711777100;
-        Sat, 19 Dec 2026 12:22:57 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce448267e3sm632672a12.22.2026.12.19.12.22.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:22:56 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: gargaditya@linux.microsoft.com
-Cc: netdev@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=tX38N0Hz
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 0B3CA22D4A80;
+	Sat, 19 Dec 2026 21:23:58 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id bHUW4J22B5FU; Sat, 19 Dec 2026 21:23:56 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id 63F0022D4A7A;
+	Sat, 19 Dec 2026 21:23:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1797711836;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BVZEwwf77FYKmJBwHA7+vrURd97WQZYCEb/pDgj9POo=;
+	b=tX38N0Hzi15ZRqDEqWoD+sW+m07M0nMydEe9fJtVGz4Aj2xINgSvoHQCLFTGKpkM/Uas4A
+	HL231/1tRWnGMw0IJ9DEQHI/PbwhdG5L4D87aOYWC7TtooMjgAJhGHKt30pXXLCvJ5U5O2
+	7kFhCiCHy2kNBAw6lFbRyCDYDl7g1aNXJ0v+XraodzrTmX2I+lCNW+7QbpU1U+v35PHoIj
+	bd8ZH1dDXiyP/0SSJVM1gguofWyGfdjHHIGxHm5C5t6kMUkLr7E6bB5jSD2Z3jJOL0elMW
+	nPwC/CnBAKrFIosHO0X5JO2AIPDjO1YsgoXqUTgLPSEszyWo/lObxRGMjQ9oGg==
+From: Olliver Schinagl <oliver+list@schinagl.nl>
+To: Mathias Nyman <mathias.nyman@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Oliver Schinagl <oliver@schinagl.nl>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 1/2] hv_netvsc: delete the NAPIs of the channels a lower count drops
-Date: Sat, 19 Dec 2026 21:22:58 +0100
-Message-ID: <20261219202258.1688717-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com>
-References: <20261218155018.993217-1-julius@bairaktaris.de> <20261218155018.993217-2-julius@bairaktaris.de> <93b9f942-2d5b-414b-82ed-973cbebce681@linux.microsoft.com>
+Subject: [PATCH] usb: xhci-pci: Power off Apple SD card reader across system sleep
+Date: Sat, 19 Dec 2026 21:23:33 +0100
+Message-ID: <20261219202346.20176-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,38 +74,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-On 18-12-2026 21:20, Aditya Garg wrote:
-> 1) cancel_work_sync() can return false here. If netvsc_subchan_work()
->     is already running, it fails rtnl_trylock() because the caller of
->     netvsc_detach() holds RTNL, and if the cancel comes before its
->     schedule_work() requeue, that requeue is dropped and nothing was
->     pending. num_chn then stays at N with the sub channel NAPIs never
->     enabled.
+From: Oliver Schinagl <oliver@schinagl.nl>
 
-Right. v3 drops to one channel when open_chn is below num_chn,
-as you suggest, and names the case in the commit message:
-https://lore.kernel.org/all/20261219201701.1672758-1-julius@bairaktaris.de/
+The internal USB3 SD card reader (05ac:8406) of Broadwell-era MacBooks
+(tested on a MacBookPro12,1) does not survive S3 if it stays powered:
+its root port enters Compliance Mode on resume, a warm reset retrains
+it back into Compliance, and the reader is gone until a power cycle.
 
-> 2) netvsc_xdp_set(ndev, NULL, ...) runs after num_chn is lowered to 1.
->     If an XDP program was attached while subchan_work was still pending,
->     netvsc_xdp_set() took num_chn - 1 extra references and installed it
->     on all N channels, but the detach puts it only once, so N-1
->     references leak.
+The firmware switches the reader's power through the vendor ACPI
+method SPWR on the xHCI device, but only calls it from _PS3/_PS0 when
+_OSI("Darwin") is false. Linux answers _OSI("Darwin") on all Apple
+hardware, so the reader is never powered off.
 
-Right. netvsc_subchan_work() lowers num_chn with the program installed
-too: when the host grants fewer sub channels, and in its fallback to
-one channel. So v3 does not reorder netvsc_detach(); instead
-netvsc_drop_channels(), which every path that lowers num_chn goes
-through, clears and puts the program of each channel it drops. The
-order against netvsc_xdp_set() then no longer matters.
+Call SPWR(0) after the controller is suspended for system sleep, and
+SPWR(1) before it is resumed. The reader then resumes normally.
 
-> 	if (atomic_read(&nvdev->open_chn) < nvdev->num_chn) \
-> 		netvsc_drop_channels(nvdev, 1);
+Restoring from hibernation has the same problem: the boot kernel leaves
+the reader powered when it hands over, and it does not come back after
+the restored kernel resets the controller. Power cycle it there.
 
-v3 uses this check, after cancel_work_sync() and before
-netvsc_xdp_set(), which then puts the one reference left on channel 0.
+Signed-off-by: Oliver Schinagl <oliver@schinagl.nl>
+---
 
-Julius
+For years I was frustrated having to power cycle my MacBook just to get
+the card reader working again. With the help of an AI assistant I was
+finally able to fix this annoyance. The AI assistant fixed it in about
+10 minutes, and in about two days we got further than I would have in
+weeks of research on my own.
+
+I've tested this with various combinations of suspend and hibernate,
+with and without an SD card inserted, and all was well. I haven't tested
+it yet on other MacBooks that suffer from the same, but from what I
+gather this should be more or less auto-detected.
+
+If there's anything else that needs doing, please keep me in CC as I
+don't follow the mailing lists.
+
+Olliver
+
+ drivers/usb/host/xhci-pci.c | 37 +++++++++++++++++++++++++++++++++++++
+ drivers/usb/host/xhci.h     |  1 +
+ 2 files changed, 38 insertions(+)
+
+diff --git a/drivers/usb/host/xhci-pci.c b/drivers/usb/host/xhci-pci.c
+index e278db9..9684165 100644
+--- a/drivers/usb/host/xhci-pci.c
++++ b/drivers/usb/host/xhci-pci.c
+@@ -15,6 +15,7 @@
+ #include <linux/reset.h>
+ #include <linux/suspend.h>
+ #include <linux/bitfield.h>
++#include <linux/platform_data/x86/apple.h>
+
+ #include "xhci.h"
+ #include "xhci-trace.h"
+@@ -252,6 +253,26 @@ static int xhci_pci_reinit(struct xhci_hcd *xhci, st=
+ruct pci_dev *pdev)
+ 	return 0;
+ }
+
++#ifdef CONFIG_ACPI
++static bool xhci_apple_has_sdcard_power(struct pci_dev *pdev)
++{
++	return acpi_has_method(ACPI_HANDLE(&pdev->dev), "SPWR");
++}
++
++static void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on)
++{
++	acpi_status status;
++
++	status =3D acpi_execute_simple_method(ACPI_HANDLE(&pdev->dev), "SPWR", =
+on);
++	if (ACPI_FAILURE(status))
++		dev_warn(&pdev->dev, "failed to switch SD card reader %s\n",
++			 on ? "on" : "off");
++}
++#else
++static inline bool xhci_apple_has_sdcard_power(struct pci_dev *pdev) { r=
+eturn false; }
++static inline void xhci_apple_sdcard_power(struct pci_dev *pdev, bool on=
+) { }
++#endif
++
+ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
+ {
+ 	struct pci_dev                  *pdev =3D to_pci_dev(dev);
+@@ -372,6 +393,11 @@ static void xhci_pci_quirks(struct device *dev, stru=
+ct xhci_hcd *xhci)
+ 		xhci->quirks |=3D XHCI_SPURIOUS_REBOOT;
+ 		xhci->quirks |=3D XHCI_SPURIOUS_WAKEUP;
+ 	}
++	/* Apple internal SD card reader wedges if left powered across S3 */
++	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
++	    x86_apple_machine &&
++	    xhci_apple_has_sdcard_power(pdev))
++		xhci->quirks |=3D XHCI_APPLE_SDCARD_POWER;
+ 	if (pdev->vendor =3D=3D PCI_VENDOR_ID_INTEL &&
+ 		(pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_LP_XHCI ||
+ 		 pdev->device =3D=3D PCI_DEVICE_ID_INTEL_SUNRISEPOINT_H_XHCI ||
+@@ -856,6 +882,10 @@ static int xhci_pci_suspend(struct usb_hcd *hcd, boo=
+l do_wakeup)
+ 	if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
+ 		xhci_ssic_port_unused_quirk(hcd, false);
+
++	if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
++	    pm_suspend_in_progress())
++		xhci_apple_sdcard_power(pdev, false);
++
+ 	return ret;
+ }
+
+@@ -895,6 +925,13 @@ static int xhci_pci_resume(struct usb_hcd *hcd, pm_m=
+essage_t msg)
+ 	if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
+ 		xhci_pme_quirk(hcd);
+
++	if (xhci->quirks & XHCI_APPLE_SDCARD_POWER) {
++		/* Left powered across hibernation, power cycle it */
++		if (power_lost)
++			xhci_apple_sdcard_power(pdev, false);
++		xhci_apple_sdcard_power(pdev, true);
++	}
++
+ 	return xhci_resume(xhci, power_lost, is_auto_resume);
+ }
+
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 6201b6b..68d826a 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1652,6 +1652,7 @@ struct xhci_hcd {
+ #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
+ #define XHCI_ETRON_HOST	BIT_ULL(49)
+ #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
++#define XHCI_APPLE_SDCARD_POWER	BIT_ULL(51)
+
+ 	unsigned int		num_active_eps;
+ 	unsigned int		limit_active_eps;
+
+base-commit: a7074f67f842e58e67310f62c9c6cf7f575798ec
+--
+2.56.1
