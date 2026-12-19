@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685978;
-	b=hkPruc7W6GXkvmHdPSHLhUk+vvB5G2ydA2ft3c3/gb6DIfRNqXDJ1C6bVEYXHS44TApZ
-	 llSF43Evo1lGAp2X9CaWYBACiJHOhKhJfTSR5hWFskm8ayHPkzAtqCw+UXNL+iUYSmGle
-	 xzoVPXuGAApn4IAxFlwMdQ9wfY1a8lPPZoafS2ZflBfGTTjKRjTUAUUcdAN1t1xQHb03k
-	 jRM67fGBxBKNO4Q9+5D35EUY2U1OyoQfAT5VsTQq5TGRUad4VnRNxO+Snrlwh1r+w4yMi
-	 A5HTQ1Ed4147MiQ9Sx7zj05MiUoY6nSsd33fb5KmWZpLkStRcDa7A9wjfXFsdCLa6+A==
+	t=1797686174;
+	b=k48Ir7isYqzgaeVDtppoaR/XpVQjVNW+Afr1s/hXtcT0cJinmKyo1+U6Qgev8QW7LSZ0
+	 jZX0IMWn5zafM7yBM7biTgC/8FCGJ5cdJlc3TXnALb1c9cQPrSPnMuOtraFyzCQ+87/PK
+	 0f9A4EPqJeyRlP38i+Gzn3OkkGMjli6SBajQZw7ZjJgkTMaHQDyS8D0ClNtkdZCnR5Z/n
+	 4m6mljTVeYCbYNTBIxtBm5dFrBphNaVus+ht5KZHspEZgv0Z7TRZg9jtjEaYOXlIJ9XyD
+	 OKEOv+7vy+HQM2woypFzckbF8KZbshTlXTxI3qolIJRX1OSWgb2b7vdRnsM7utIPj/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685978;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=db84c6ejVelLs6PYb9u+/FYmFNxFaUDY2LE7xHqeBk4=;
-	b=4GzxQPUSRqpVCdOd3PvaWVo5dUW5ExIw3/ikmoP7Vkiuti+7xHxWhELkdBigPunho+8N
-	 g4tUTAi1gPcmiCr5aPUn53PFafYexXUVntS7tg+ZWHgMWpc7QG8sTl37yHcPHCL6LjVHd
-	 R2jTpCFqhriinpTTWWiN6htN4UMWI0X2VowpJcWDESQ9bbIuTSYJlW1dK7VD9s0DBHI7v
-	 t9Nbix0L7KWfctqSYYpMT1GI7P9+0AIwxa+SrUCBRFYn7E8HzuSaty0Ot7MDdUCZX4PK3
-	 cE8R2e6MW2X6z18rFRc/yXd/NwmXOW6125HFuCy1LsvWwlXX6B4AzdpAaexP8ug7/rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686174;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=CIIIgRXErnm3PAi5Uqnb37BebvGyPDJ+4OD6eFFY2l0=;
+	b=VRTblYgBWqXKv0+JSfFxWW7STps6k3Q6e72rH103h4FtGZCtiTwgbaVo4fA12c8FPvJ3
+	 44kQ0QiWUEHb4ooq6z56rqhTYZD8khOECvxJ3fXIxVnvw01k/5jmwme/tEKDNUBzCBCfZ
+	 cKGPgGe++c/eDKMTtOJVX8mObfRYtFWkrYD4p1tIxQDJgnEEu/5ucKVEfQyN8zVwt9We8
+	 nKloFxsiUHXH/exdGiXBZSOdGAsMKtwhI2Ud/buuSl56QffkP+Bfxc+TSUrQl9TBJH1Yo
+	 wPk6ILJmb6kUmXDNzVcCoMnGAlX6cSvoE1esTBVBhMNSd/6Uo2Jm+LYO5kujeNVzzyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=TC37W7FU;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xSRvQf9M;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F83606A332;
-	Sat, 19 Dec 2026 13:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F83606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2107606A32F;
+	Sat, 19 Dec 2026 13:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2107606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=TC37W7FU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797685941;
-	bh=db84c6ejVelLs6PYb9u+/FYmFNxFaUDY2LE7xHqeBk4=;
-	h=From:Mime-Version:Subject:Message-Id:Date:To;
-	b=TC37W7FU532d0kPBHmcZcKbItJdupKUoM62loiwNU+urNuAHKTxNUbe0k6hauamrb
-	 TV7RZlaB1hQmB4OmybQGoxJWa+iiR49QI0whW2YBj9uFlj4MHUler2pxmaXIvDBENT
-	 5sgUjYk3hH7jojlz+d9X0pOFSuWns9+SJvb5T61w=
-X-QQ-mid: zesmtpgz4t1797685935t50c77354
-X-QQ-Originating-IP: ZAx14no6NLzZEG1LKjLF5/cjPDSpjIPb5zvjmAEeO8E=
-Received: from smtpclient.apple ( [114.94.184.153])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 21:12:13 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7826021352520421864
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=xSRvQf9M
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id DABE6A789D;
+	Sat, 19 Dec 2026 13:16:10 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id B525E20025;
+	Sat, 19 Dec 2026 13:16:08 +0000 (UTC)
+Date: Sat, 19 Dec 2026 08:16:04 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Weiming Shi <bestswngs@gmail.com>, Mark Rutland <mark.rutland@arm.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update
+ failure
+Message-ID: <20261219081604.539fe748@robin>
+In-Reply-To: <undine-1797682262924155206-2a675b4abeed0efb@undined.local>
+References: <20261218191904.1532531-2-bestswngs@gmail.com>
+	<undine-1797682262924155206-2a675b4abeed0efb@undined.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,109 +62,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: [BUG] ext4: reproducer for KASAN out-of-bounds/UAF read in
- ext4_search_dir()
-Message-Id: <BAA39729-2D97-484A-97E5-F42E822DA4E4@m.fudan.edu.cn>
-Date: Sat, 19 Dec 2026 21:12:02 +0800
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
- Jan Kara <jack@suse.cz>,
- Baokun Li <libaokun@linux.alibaba.com>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>,
- linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: Theodore Ts'o <tytso@mit.edu>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: MzNwb/pqyJTkJosRqqzjTXdizxc5VX3qgQaeMgB2utlZU9vevTMnj1JK
-	ojd9TLTtesUl/8Y7mgjVGKIl1OBNFRpl9zGiDfqzyljwRHpsmZG5MatFlgJTeezqpKm0lNR
-	zNEwea1Z2tv4594sbP6SUdT3syESOvStfjmppI0o6XTa9JAFmrmYgj3HIqN+7uTvnm/xFIm
-	KrfE/pM5UuBhULyoYIEbYmFqxwXUeUDiJKwR1Bk9Wneo18o5jA434f3kNl3k1WZUYFXT6aR
-	04x9y9GixMeaiQGirNk32GEiM3XOkSTS8IADjOMRBBDWG3/f11H47CxsAzWmcQEYBD9Z3xm
-	8UuPHO1DVqN5uUr0gmmskL3zWIoJ3pHtJ091xEUT/6ZcMbNPYEwo40848h2Xkg/fqLPpvKn
-	nnGnk77LdfqcLuE+fZzEmFra8uECnvuYXewGp5zUM38hidwa+eONkwX0290HFgwzoT8/K2r
-	NGbdcWJMcC9Z3dNBcVlJjIJ6U9NfUwwgN9Qx5EKSzUZjFI8BpdkSng3dm49Q9mMIGE8AiAs
-	Uafr92whzfWqNXmh1QAv/1cOO7wR/GmT8uCLWyjzhlobs2mwrGgy9Npjfo0DZ4r75GBt/yW
-	5mshpwPgreNJWOtIlSWHQ84DVF/igxtg0zwTz3NCu6Ahu3qgqd/VA30Um9vfKDzUjJ97Nw3
-	AXjrs+8aRfMHL00lC2QuFCXpxzJQfmXdFDHjbNjjZp1DzHZ4cUGbuBEno46B2dnxBfruCxk
-	QPUb0wPETj+daxgWBvizTUBiqenAookvNe1xFd4X9mGYFiVm10fPfi0gaNHDGZWwywOYjZQ
-	ZxiTfcpHgJBkxT1eW8eiclfhePNX1E+wFxbv/CODuR5dpHn9uzqkuc3yF5jaIB9clMiJtgI
-	mQe99zlNL9j8ZlY+MNsYb94shgEdfdTQDsZX4XVTqo3Gqkm2AJNqKhHiZ1VpPZW6bGmfZQ8
-	zScyvkWRUa1dy2UkIYPnsHI3h22LNCh4dSf6iz8M+8w7e8CwWYBabg9owz7L05rV2IiHuBn
-	WGONY0YHohs8jJjhmIpaP4V7WY5+73evfhnpo7lq852j96/3WSvIXUwADWFrx8i5JCf773/
-	g==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: B525E20025
+X-Stat-Signature: 36bq4hb5gy7uh9f3nwjfokmjweesa63j
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+QM7I431xTm1BTz8ccYZijPhhazMEyKQ0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=CIIIgRXErnm3PAi5Uqnb37BebvGyPDJ+4OD6eFFY2l0=; b=xSRvQf9MJ6qi4vzoRQEJS604ml5UNF1KsBYHV+/qtI6okf1+8EOpC4xGGAQocNjF0GOe1UoHmA/U8+UAsFkVkGyAEbgVk9oMgLHcZGJksW78UGjdAibFMpkuvkZRFEZ170wX5GKt+AOMsAdlRbagtrbINq/7ptZYfRpUSw2dymI=
+X-HE-Tag: 1797686168-859262
+X-HE-Meta: U2FsdGVkX1/PRTgnsVk4t8oPP4qVKLuh2ra5xt8Tp3WFuMTYtUoZM0CAfJ189cgugncF+naXPpj1GlMyg023QaPL0ey5QcvRD9TSmW9YSZzuRUy4z1nj+tdf4tY2nhdxBEbjgMZ+HwzNivaQeRcxwT7+us33YpcVEGqRof7XDsudA7rWsNaSbEe4/Kx+1bbrOVYyfCXpeTxqkiNw7VrwiQaZTGKlvkWwWuXTbV+fW7IA8CNXShUa9IR4AOxQFgw6IAUvb3dfn8/S3Fiit95Ex96h/dhS+UP/XWctcUtJPC6I2lUXK2uXgiYYUk9b5HqqfG7ly9bGRD7hNZw1yJeGjbosiIYowxcDOi6DFAl8HHY2HLEMU+CcC5DR52wrqvUrQ42Gkn699cJVJeVIHhId/g==
 
-Hi ext4 maintainers,
+On Sat, 19 Dec 2026 21:11:02 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-I have a standalone C reproducer for the KASAN 1-byte read in
-ext4_search_dir() via ext4_find_inline_entry() that reproduces reliably
-on next-20261217 (4ec6bc80cce1).
+> Thanks for updating! This looks good to me.
+> 
+> Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-The call stack matches the open syzbot report "KASAN: use-after-free
-Read in ext4_search_dir (3)" (which currently has no reproducer). On
-openat() lookup of an inline directory, ext4_find_inline_entry()
-(fs/ext4/inline.c:1682) calls ext4_search_dir() (fs/ext4/namei.c:1316),
-where reading de->name_len walks past the inline directory buffer into
-an adjacent freed page (refcount:0, reported by KASAN as
-use-after-free).
+Hi Masami,
 
-Tested on:
-  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
-  x86_64 QEMU, gcc 11.5.0
+This depends on changes in your probes branch, so you'll have to take
+it (hopefully you test it well!).
 
-Config & reproducer:
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
-  =
-https://raw.githubusercontent.com/pghk13/poc/main/ext4-ext4_search_dir/rep=
-ro.c
+Acked-by: Steven Rostedt <rostedt@goodmis.org>
 
-  gcc -O2 -pthread repro.c -o repro && ./repro
-
-KASAN report:
-
-BUG: KASAN: use-after-free in ext4_search_dir (fs/ext4/namei.c:1316)
-Read of size 1 at addr ff11000016ca000a by task poc/246
-
-CPU: 1 UID: 0 PID: 246 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
-PREEMPT(lazy)
-Call Trace:
-<TASK>
-dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-print_address_description.constprop.0 (mm/kasan/report.c:378)
-print_report (mm/kasan/report.c:482)
-kasan_report (mm/kasan/report.c:595)
-__asan_report_load1_noabort (mm/kasan/report_generic.c:378)
-ext4_search_dir (fs/ext4/namei.c:1316)
-ext4_find_inline_entry (fs/ext4/inline.c:1682)
-__ext4_find_entry (fs/ext4/namei.c:1392)
-ext4_lookup (fs/ext4/namei.c:1553 fs/ext4/namei.c:1619)
-lookup_open (fs/namei.c:1941 fs/namei.c:1933 fs/namei.c:4660)
-open_last_lookups (fs/namei.c:4896)
-path_openat (fs/namei.c:5135 (discriminator 1))
-do_file_open (fs/namei.c:5167)
-do_sys_openat2 (fs/open.c:1501 (discriminator 1))
-__x64_sys_openat (fs/open.c:1507 fs/open.c:1523 fs/open.c:1518 =
-fs/open.c:1518)
-</TASK>
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x1e =
-pfn:0x16ca0
-
-Memory state around the buggy address:
- ff11000016c9ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
- ff11000016c9ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->ff11000016ca0000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-                      ^
- ff11000016ca0080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
- ff11000016ca0100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-
-Thanks,
-Kun=
+-- Steve
