@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656771;
-	b=ItcFzGIB48os9qjyOmF4blYDP9CptDdBBlzJb62dx/jEANABo5catirMZ7gIe6MeKxsB
-	 3XaEUZf/G6hAX3d5MOrNtzEHO1qD1xanfjxAvUrsCP7gUMEvGxu7xtoqPGog4a6Q+g+3S
-	 AKDvKpAQFO+weYYR/ogPF70fIUlFooG7gcaAP/E7CMKBzh+IpgMZyb226aZHq/y8PyaU5
-	 d+QvoP4anTxSqjUuIjtXptN/oWGMcaFa/sJ3b/06xOltAvDGHzA8TiaPMCTvv1aT+bPb2
-	 ozxxcp42JPYp9Mkb4dxA1NfqlVpU5B1EmU6RN93LS8EXej2hCCUcO1YvsZVWj190h7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656771;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797656775;
+	b=0LC6hB2qz/uvdsR4u13vj6L6/ywcK7/8SQf9/DUGun441CiwX0KiyI4cjiNCK0qWSnST
+	 Ja6VbeOuvNbaSWgiKMUFtRemokzy+Wk+AbZ4IBHCxw84yRV84Y6IFEQHGAKHjGsatGDZn
+	 6m5i6AhPBMoDPYL/MjM5WPOiaEwdkVmULNeCHrn03PS2FBcXG8S1nIqyC5J0zjqTkTMv0
+	 BcrJRqf0URTdqyJE7oUIJ7gyFEmcf+FzUIY1+1VXzx3XwUC4a/7dgighoehDje6YxtAv4
+	 rbGhQiUswMkhnwhLpoBsxA5Ol2ScAOsyj/chfJNQ5R85EfSvRxJsX1GwaeUBUgToMhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-	b=Nrk+6vSHiLdHG0nUurU4O96S47J5XAPz28PAO1D0j4K1A6986TmFBWqfHQWhVpdSQqBF
-	 zaBipJWXzoLEQdGsDcUahi6QAzuwP48IrxycwvDcZNxkjOSuWgi+A9vEA8lVLnFBciZ/e
-	 +fnFaEe9UBhe2R3fEN7lc2L7YvXA256tqKz3Kc2jiAJDUUB3ygFAf2445jX6GJubtBVe/
-	 YGmgWmsnq5pTZEsDfLuSBZu0yoDlNZ8iT6YPrhUTnz36AQ77R11iaQuvt+CzAa53qjnKo
-	 yilx9DcO1WE4pGN3cNiS59UFBQoJigPG1LIjICb8FZurl5i4QhsN0QFRdMf/eMu3yTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=heapracer.io;
-	spf=pass smtp.mailfrom=heapracer.io;
-	dkim=pass header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hxbsS5B+;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+	b=rZbLWzyQd8MSBgj8svBsJsnUrayofTNbup/7ZxePjvTElJ0bVIfkAisE1v/4SHADj4Pl
+	 pnkkvAwu8x/JzKZK911hjqo+03OKANKaKZH07lo6rPnS1PLcG/9ypyi1gJ90JbaCWoZnY
+	 6pSyuyQRrC6zae6piovgu7WRRVt7L/S0wrI4w5NjVkjT7mePsOqUv+AWrcl00+Y1GdF+v
+	 5zb4wtRDDqGhNATZa2mcGE6UnZ1LcHNT0DaJhk1lgLet725nWB6KPrBOvIKQdmG/vTsE+
+	 I3uuizDWKSDavsPwqnYOnrQyFU+sLAQ8q07ufL8F905jVRDZyuRJvKTShxI72neKvfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JnZB1d2m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A57B606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A57B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=heapracer.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heapracer.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5F7606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:06:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5F7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=heapracer-io.20260707.gappssmtp.com header.i=@heapracer-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hxbsS5B+
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-949935f5542so27994485a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:06:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JnZB1d2m
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4e04eda5aso20200197b3.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:06:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797656774; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TVccGaPsc1rH90T+aahvhUK9kEdga+VQJFu/BkGa4Y9jzjak0P+dKSpnDk1xMwrvuZ
+         N0exi3TsnTwsuQtc4T8yFZKgauMu4oZ/I9gJCNLSxKvJPpTCivvOcnzxlA3O2k/uUt89
+         7ChopDjDlF5wGWucdvj3wDOkg2k8r9O1yNCFXbd3EqA5dq9n0xlOspszkhyZhWKTd4eU
+         phOga+211VNNsFgI+C3D/33j8a8lgHafQHeEXqsq1WPr2Rp+bRvfgWSg+51N+UJ59+04
+         LLXNbpBJf0j45uR/8LVykColQNVvtZsgkCp2qJsz723NJOeH6h/sLuoWvDGUeJGrLdJU
+         YoSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        fh=1atnMSOwowfAOcFhB5UWdKYNDOOmYDccAZzwltfugH4=;
+        b=FcAGPwTOtwOGWY2P+dJSjH9jpaXcEItovx/f+3N9RSnoymboqjgEjpgGQKHIm1qZYz
+         T7bvcfh/ibFx78H0jw2kZ3i/ITii2NyYI42hRRWklK2H0ZvhxMFZmDyQBpDR9+f+JU9u
+         9oVq7p40siAL72vzduwqZLhlVwuZ9KrFaPRGS4X4LTNvuTZ1vPkqd+za+XD9QhK3Bjy+
+         LT1HB0qtK5tOV2g6gw+czAC9BLY0nPl32Cetfj704tpMCVeC6aXVpkf3P2Xr0iyXS4or
+         jae0pBLMJ5Y1U8r9q0YHE0CHhO2Re125HTgSR0HOmBEnXHal/EperrD6X2AvPUseWoc4
+         tpZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=heapracer-io.20260707.gappssmtp.com; s=20260707; t=1797656770; x=1798261570; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-        b=hxbsS5B+T1ZqPfx9vlgnmecTL5las+lesmnT6HsIVUKUN1NtQzxaTOQspY5GY77TUP
-         tLAzeY308fDgSzlAWWOS2zbzIm3rPaSF4YLcVIuJ1DCasZfxKmbb1FU5x/Oa670c4dCO
-         xXKVqwtiVEKHBjUPOaHeTEHFwNdZie9bhUx1/Z4gpHMUj0VLCSaRTfU1eI6gjqlrH0ca
-         EktkIa/XW40NUynJNQRnPJQLkss46/WCTnzkq740f0NJBdsAKiWltIRkGpjy61YqQa1+
-         QWADL6vdDOPZpowWncNEYrsSvnQe+Ku2xg8YzeRC8SA1yKD1GExQunHWQDSo2mdq7KXZ
-         dj/A==
+        d=gmail.com; s=20260707; t=1797656774; x=1798261574; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        b=JnZB1d2mwPKgyQW4GkZgiolmtNxouyQASxDtidAfg0MYM2y51tjtc0ZwA76wi+3ap+
+         64dybOeCIezA8UgIXIj8AePvNRf3HouJB7oKTrkkkvlBDgNLeBHIKbBOv+pv9bwxnI+4
+         obLkjt5EK3FntWA+FH7zA1Smz77n6cvJCa7aqYG+oXcPKj13UYJPnsqqho9D22mqDCuV
+         8tWnD6Yfa/tbpqtw3Q8Mszwmw+ql6gN37ltX9BVlPYOvKwrGizisGZM67RzmSWP8MwO0
+         Hb4gPkWNmJ1EsUf1sGB1BaA//b/AtmaI/5RdV1nc9ZWe9ML2Z0y75EgqHlfGdFHsLKxi
+         CztA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797656770; x=1798261570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o7N0IttR84BCvCP/EjkbL/E4C1ofFN3ZBZKmHfY0Otw=;
-        b=0k9Y0T8vU1DG2C+E3+Cf4vccPPpjndGDk9eD3pcBHS4ypD1sy2SWIJ2oQ/lDsOnfAi
-         R8f9aL/BfLFIYkvgkndgwg/IqKdR7VjM24ErT56nQYk88KGV3mfLHE+alagPSeTWlNe/
-         i0BmpBiT22ye8ODtwVnh8m9Tpvu+t0m5yY59EYoS4pXurdhkLURxMtNnz4sH6R3I0U9X
-         xkM5OA8qhuQhTn3nWdKWMnx5vXQ7ZpCicVUbauBU2HkJ6ysljQTAoQGD51oDpcG/txO3
-         0a94jClOvW1zVemfI3f0esSbscRI+Jc6kWt3BGXXsCf1CQ6dY3fsqaO3F6WvVp8xxc6k
-         W6wQ==
-X-Forwarded-Encrypted: i=1; AL+hErFU2MvnHlz71zNrqqpXpNkTAmctc+b+7NyZndbi++7GIGzxg6bn+Fg4Jb/NPDThQRCewwIpAUcqKNYWTy4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVkcfIhb3JDYXahY00h7dZhJH6DpEUEpl6uKEq8GGAFrPdZDgS
-	nBTUVjrNl8vQ1yVcH/oIsMRqC7NNFKXG8QVV/k0IV8nHqID4b8GhCt3mpssF4+S9vfGY
-X-Gm-Gg: AZFdTZfX9MuQzGLneZDPyM6ItzTTmmlh8R3jgREAI9eiN+H6OMmmYdg9SisFBAd1hbl
-	yNTys4bFpQrLaC1sGEH4Q7w/v/xTkOGiZMoUudE9zTZrtKYUX3SiUcE7szUAKEP4eTeg+DdgPcV
-	hxit+lAS6KVecHiYM8gqeXviTvxXgj6re8yPFoNdXxVbcVCxZOmjH636QFX1hKGzEACi9mjfDBU
-	XhD5hOVWppodb56a/+t/BhrX8SMySMd3O1doKVi9LdbzpiWK6ybu6Nad5ilbPIoq3SmuJ6LMS2p
-	LPj5lHAZMr0Yb7pAhM2yyMPESP7GkRBacETwfzSI3TpVyeg9SvoUp8NFK5zIQExw/aXWxcHW4FG
-	jqFt5lVsv4t+ix7Dc+GNIX+DgeZGwOfCPFYmE0hEZbe8ZRLeg0k42i8ih9k+1qBS7lWrL1ClHfO
-	fXqqGDW1f6VhzS5arAEKTMCzbMQFeIF21fu6A1+ThskOWeKemCeF4rpj9icugQt1PvJCB0ccLBm
-	CGECXFDjVO2sXTdceNbteQd5c1/fQW08d7dNDWyD0GgNKkNH4LErmAlgJx2ytLqJTfZgetIaZsk
-	g1zTCNyxb/4XUyefXfkOMnWpO6pr+gd3
-X-Received: by 2002:a05:620a:230c:20b0:949:6e6a:e85c with SMTP id af79cd13be357-951de57cf90mr120280885a.4.1797656769934;
-        Fri, 18 Dec 2026 21:06:09 -0800 (PST)
-Received: from heapracer.io ([152.232.133.162])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm53613485a.25.2026.12.18.21.06.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:06:09 -0800 (PST)
-From: Xin Yi Hsu <xy@heapracer.io>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf/core: Prevent swevent hrtimer cross-CPU overflow
-Date: Sat, 19 Dec 2026 05:06:08 +0000
-Message-ID: <20261219050608.88375-1-xy@heapracer.io>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797656774; x=1798261574;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Xh7wtnoePAH32Vxk4h6IBWqe+MATfDPEnqqxxhXkr8M=;
+        b=x76WiMKsvaiD7G7IWegcY5OkFFSfEwDj6Urmr9ef767U9RpVNS8DWH4lqOCCN0bVla
+         uPxUqSv9NvB8ctqQH2hNIavd2tNy6AOElnASPW49UhE4HnE+VLQQyLgM3gbHBZjBFWkR
+         MaTRjp8nKqKcuAaVlb9Wy2vvn/Gg+d6mQkG8wibxhmPomGsvxHVq9zNmMuKqDwslQUVh
+         zg3VSjgwZNydonCSlvV4nnWt0u77/hi4xLB73d0vKEBeKK5cIYUDxBScdYBEK/0PCyum
+         YLepgUSbkL/oMbUaH9CZkfqAcDNgHwVZ5Ppf368/cRESLQnxFAoF+pJEPnHlA4U6TbMw
+         zmNQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6pfKysMKjZNV1txALMoRIWSRFYjElJfAO3YH7IQdBg/us+8km1p75BdXulPKb7Kku1rfmX1cqhMqebXU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRCB+rER+OPsVkPP8ZiJMsEOjMcIUR3ml59IxJOwHy9xKZprjT
+	gBXZ7WYjDBTUVvsyZBksl/ZClZkunijbEP38SAiJ7isrB6uZWiTa7gugeOQxt+UomC057fzDfKs
+	n/1cN7pG0ptiBCFra22+HezpoUHzW7QY=
+X-Gm-Gg: AZFdTZebT0+XV4iwMMe3Wg+xfarjQ79JLiHh1LTSTGjH8/a/TkWbEaZbomYeFkFfJVB
+	Km7OldxIoIfvjJ4j3I2QQQhPZFPTje12kX4qoHsvklE//LmqjlNuy3dNJImAQzFpndA9vqvJhX2
+	04gZ2NrSaJpKvkHQsKqEVt1+L6Cgxiy7nK/RiOkfECzJe+0jU+xPaoqdbkSWakX7QwLxHnVdKNv
+	qvRiF0bGve5R069ss+AafnzEpudVBNgyxYVyBYwlXc/rntvc1MTWmr2q4ThNYEzi8nmQni2rhn6
+	x4wgbketM0ZCaUvQP35w5yh8Jj4QuEJkxLR7Ap4R2PoYzIqHCQJrgr9atchuk+fe6IPjmFMZOmV
+	DZN8VdjEYp4qIv7Ve91NWAOpSVg6TuB+5AcsagPx+5F2uWIGmsvLBfpe8qBJhrk7uYXdQEAZIwp
+	c4ORR8NdJM/KDYWBvrft3SVhdMUV7ePN0gPenjphsk0ESVeMAysK+aGtgo8Ruq0ud8flEWbzTKj
+	wEzmgNQ6wys7TC9UvGbAK9Dt/999GYaKVArcRAF0QfB+IsKueUBj7+YPAE=
+X-Received: by 2002:a05:690e:4848:b0:67d:c309:5416 with SMTP id
+ 956f58d0204a3-681d9fa3795mr121271d50.105.1797656774125; Fri, 18 Dec 2026
+ 21:06:14 -0800 (PST)
+Received: from 228094395460 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 06:06:13 +0100
+Received: from 228094395460 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 19 Dec 2026 06:06:12 +0100
+From: Nicolas Ceron <nicocerond@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,105 +108,370 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Date: Sat, 19 Dec 2026 06:06:13 +0100
+X-Gm-Features: Aa3M54rvYpObfQZOgikC2sBCgXq_8y1sHnNj_7xj2ijO0GoHOY_DIGE-R1sf1uA
+Message-ID: <CAJF0BdEZmTchOTsEpCeV9T5rh-THy3asRCyHv=Y5jJ-B6B4XBA@mail.gmail.com>
+Subject: [PATCH] rust: alloc: align zero-sized allocations to Allocator::MIN_ALIGN
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Two issues in the software-event hrtimer path allow
-perf_swevent_hrtimer() to invoke perf_event_overflow() on a foreign CPU
-after a task migrates:
+From: Nicolas Ceron <nicocerond@gmail.com>
 
-1. perf_swevent_cancel_hrtimer() skips hrtimer_try_to_cancel() whenever
-   hwc->interrupts == MAX_INTERRUPTS. When a sibling event throttles the
-   perf group (perf_event_throttle() sets hwc->interrupts to
-   MAX_INTERRUPTS before calling event->pmu->stop()), the leader's pinned
-   hrtimer is never cancelled on stop or sched-out and remains armed on
-   the old CPU.
+Currently, `ReallocFunc::call()` handles zero-sized allocations by
+returning `dangling_from_layout(layout)`, which constructs a dangling
+pointer using only `layout.align()`. For a boxed zero-sized type such
+as `KBox<()>` (or `VBox<()>`, `KVBox<()>`), this yields pointer `0x1`,
+violating both `Allocator::MIN_ALIGN` and `ForeignOwnable::FOREIGN_ALIGN`
+(which is `max(align_of::<T>(), A::MIN_ALIGN)`).
 
-2. perf_swevent_hrtimer() checks event->state and PERF_HES_STOPPED, but
-   does not verify that the event is still scheduled on the current CPU
-   (READ_ONCE(event->oncpu) != smp_processor_id()). If the single
-   embedded hwc->hrtimer callback fires or is already executing on the
-   old CPU while the task migrates to another CPU and event_sched_in()
-   unthrottles the event and clears PERF_HES_STOPPED, the callback on the
-   old CPU passes the guard and calls perf_event_overflow() while
-   event->ctx->task is already running on the new CPU.
+In particular, storing a `KBox<()>` in an `XArray` triggers a debug
+assertion or corrupts the entry because `XArray` relies on the low
+alignment bits promised by `FOREIGN_ALIGN`.
 
-Since commit 34dc983cc162 ("perf: Fix sigtrap vs fast-switch"),
-__perf_event_overflow() queues event->pending_task onto event->ctx->task
-before incrementing event->refcount and event->ctx->nr_no_switch_fast.
-That ordering relies on perf_event_overflow() running on the CPU that
-owns the context, so task_work_run() cannot execute until the current IRQ
-handler returns. When perf_swevent_hrtimer() runs on a foreign CPU,
-task_work_add(event->ctx->task, ...) wakes the CPU running the task,
-which can execute perf_pending_task() -> put_event(event) before
-__perf_event_overflow() calls atomic_long_inc_not_zero(&event->refcount).
-This drops the open file descriptor's sole reference (1 -> 0) and frees
-the live perf_event via RCU while it remains installed in ctx and
-referenced by the open fd, causing a slab-use-after-free.
+Fix this by making `dangling_from_layout<A: Allocator>()` align dangling
+pointers to `max(layout.align(), A::MIN_ALIGN)` using
+`core::ptr::without_provenance_mut()`, and passing the allocator type
+from `ReallocFunc::call<A: Allocator>()`.
 
-Fix both defects in the swevent hrtimer path:
+Also update `Box::pin_slice()` to initialize its backing `Vec` with a
+dangling pointer aligned to `max(align_of::<T>(), A::MIN_ALIGN)` when
+`len == 0 || size_of::<T>() == 0`, preserving both the `Box` alignment
+invariant and address stability for pinned ZSTs. Update the safety and
+guarantee documentation on `Allocator` and `Box`, and add a KUnit test
+covering ZST alignment across `KBox`, `VBox`, `KVBox`, `Pin<KBox<()>>`,
+over-aligned ZSTs, `KBox::pin_slice()`, and `XArray<KBox<()>>`.
 
-- In perf_swevent_cancel_hrtimer(), always invoke hrtimer_try_to_cancel()
-  for sampling events even when throttled (hwc->interrupts ==
-  MAX_INTERRUPTS). Commit eb3182ef0405 ("perf/core: Fix system hang
-  caused by cpu-clock usage") already replaced hrtimer_cancel() with
-  non-deadlocking hrtimer_try_to_cancel(), so skipping cancellation when
-  throttled is no longer needed to avoid self-deadlock (keep the
-  MAX_INTERRUPTS guard only around saving period_left).
-
-- In perf_swevent_hrtimer(), return HRTIMER_NORESTART if
-  READ_ONCE(event->oncpu) != smp_processor_id(), and use READ_ONCE() for
-  event->state and event->hw.state. Because migration necessarily runs
-  event_sched_out() (setting oncpu = -1) on the old CPU before
-  event_sched_in() on the new CPU, a callback executing on the old CPU
-  always observes oncpu != smp_processor_id() and aborts before calling
-  perf_event_overflow(). Once overflow is restored to same-CPU execution
-  with hardirqs disabled, __perf_event_overflow() is serialized with
-  perf_pending_task() and event teardown.
-
-This issue was discovered by an AI-assisted code review agent and
-validated on an unmodified v7.4-rc7 (c562ba94045a) KASAN kernel in QEMU
-without kernel modifications or error injection. A standalone reproducer
-is available and shared separately in private with the maintainers. The
-fix was verified against the reproducer on a rebuilt v7.4-rc7 KASAN
-kernel; kernel selftests were not run.
-
-Fixes: eb3182ef0405 ("perf/core: Fix system hang caused by cpu-clock usage")
-Fixes: 34dc983cc162 ("perf: Fix sigtrap vs fast-switch")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xin Yi Hsu <xy@heapracer.io>
+Fixes: 1b1a946dc2b5 ("rust: alloc: specify the minimum alignment of
+each allocator")
+Closes: https://github.com/Rust-for-Linux/linux/issues/1277
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Nicolas Ceron <nicocerond@gmail.com>
 ---
- kernel/events/core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Based on Rust-for-Linux/linux alloc-next (0af3f653e155).
+Tested with arm64 KUnit (rust_allocator, rust_kvec,
+rust_doctests_kernel: 386/386 passed), rustdoc, rustfmt, and
+checkpatch.pl --strict.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..08081907960e 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12482,8 +12482,9 @@
- 
- 	event = container_of(hrtimer, struct perf_event, hw.hrtimer);
- 
--	if (event->state != PERF_EVENT_STATE_ACTIVE ||
--	    event->hw.state & PERF_HES_STOPPED)
-+	if (READ_ONCE(event->state) != PERF_EVENT_STATE_ACTIVE ||
-+	    READ_ONCE(event->hw.state) & PERF_HES_STOPPED ||
-+	    READ_ONCE(event->oncpu) != smp_processor_id())
- 		return HRTIMER_NORESTART;
- 
- 	event->pmu->read(event);
-@@ -12538,10 +12539,12 @@
- 	 * which guarantees that perf_swevent_hrtimer() will stop the
- 	 * hrtimer once it sees the PERF_HES_STOPPED flag.
- 	 */
--	if (is_sampling_event(event) && (hwc->interrupts != MAX_INTERRUPTS)) {
--		ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
--		local64_set(&hwc->period_left, ktime_to_ns(remaining));
-+	if (is_sampling_event(event)) {
-+		if (hwc->interrupts != MAX_INTERRUPTS) {
-+			ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
- 
-+			local64_set(&hwc->period_left, ktime_to_ns(remaining));
-+		}
- 		hrtimer_try_to_cancel(&hwc->hrtimer);
- 	}
+ rust/kernel/alloc.rs           | 16 ++++----
+ rust/kernel/alloc/allocator.rs | 69 ++++++++++++++++++++++++++++++----
+ rust/kernel/alloc/kbox.rs      | 39 ++++++++++++-------
+ 3 files changed, 96 insertions(+), 28 deletions(-)
+
+diff --git a/rust/kernel/alloc.rs b/rust/kernel/alloc.rs
+index 3e149165d..4fbc1bda8 100644
+--- a/rust/kernel/alloc.rs
++++ b/rust/kernel/alloc.rs
+@@ -181,8 +181,9 @@ pub unsafe trait Allocator {
+     ///
+     /// # Guarantees
+     ///
+-    /// Any pointer allocated by this allocator is guaranteed to be
+aligned to `MIN_ALIGN` even if
+-    /// the requested layout has a smaller alignment.
++    /// - `MIN_ALIGN` is a power of two.
++    /// - Any pointer allocated by this allocator, including for
+zero-sized layouts, is guaranteed
++    ///   to be aligned to `MIN_ALIGN` even if the requested layout
+has a smaller alignment.
+     const MIN_ALIGN: usize;
+
+     /// Allocate memory based on `layout`, `flags` and `nid`.
+@@ -197,7 +198,7 @@ pub unsafe trait Allocator {
+     /// When the return value is `Ok(ptr)`, then `ptr` is
+     /// - valid for reads and writes for `layout.size()` bytes, until
+it is passed to
+     ///   [`Allocator::free`] or [`Allocator::realloc`],
+-    /// - aligned to `layout.align()`,
++    /// - aligned to `max(layout.align(), Self::MIN_ALIGN)`,
+     ///
+     /// Additionally, `Flags` are honored as documented in
+     /// <https://docs.kernel.org/core-api/mm-api.html#mm-api-gfp-flags>.
+@@ -280,10 +281,11 @@ unsafe fn free(ptr: NonNull<u8>, layout: Layout) {
+     }
  }
+
+-/// Returns a properly aligned dangling pointer from the given `layout`.
+-pub(crate) fn dangling_from_layout(layout: Layout) -> NonNull<u8> {
+-    let ptr = layout.align() as *mut u8;
++/// Returns a properly aligned dangling pointer from the given
+`layout` for allocator `A`.
++pub(crate) fn dangling_from_layout<A: Allocator>(layout: Layout) ->
+NonNull<u8> {
++    let align = core::cmp::max(layout.align(), A::MIN_ALIGN);
++    let ptr = core::ptr::without_provenance_mut(align);
+
+-    // SAFETY: `layout.align()` (and hence `ptr`) is guaranteed to be non-zero.
++    // SAFETY: `layout.align()` (and hence `align` and `ptr`) is
+guaranteed to be non-zero.
+     unsafe { NonNull::new_unchecked(ptr) }
+ }
+diff --git a/rust/kernel/alloc/allocator.rs b/rust/kernel/alloc/allocator.rs
+index cd4203f27..eaa4f01d1 100644
+--- a/rust/kernel/alloc/allocator.rs
++++ b/rust/kernel/alloc/allocator.rs
+@@ -88,11 +88,12 @@ impl ReallocFunc {
+     ///
+     /// # Guarantees
+     ///
+-    /// This method has the same guarantees as `Allocator::realloc`.
+Additionally
++    /// This method has the same guarantees as [`Allocator::realloc`]
+for allocator `A`.
++    /// Additionally:
+     /// - it accepts any pointer to a valid memory allocation
+allocated by this function.
+     /// - memory allocated by this function remains valid until it is
+passed to this function.
+     #[inline]
+-    unsafe fn call(
++    unsafe fn call<A: Allocator>(
+         &self,
+         ptr: Option<NonNull<u8>>,
+         layout: Layout,
+@@ -126,7 +127,7 @@ unsafe fn call(
+         };
+
+         let ptr = if size == 0 {
+-            crate::alloc::dangling_from_layout(layout)
++            crate::alloc::dangling_from_layout::<A>(layout)
+         } else {
+             NonNull::new(raw_ptr).ok_or(AllocError)?
+         };
+@@ -164,7 +165,7 @@ unsafe fn realloc(
+         let layout = Kmalloc::aligned_layout(layout);
+
+         // SAFETY: `ReallocFunc::call` has the same safety
+requirements as `Allocator::realloc`.
+-        unsafe { ReallocFunc::KREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::KREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -236,7 +237,7 @@ unsafe fn realloc(
+     ) -> Result<NonNull<[u8]>, AllocError> {
+         // SAFETY: If not `None`, `ptr` is guaranteed to point to
+valid memory, which was previously
+         // allocated with this `Allocator`.
+-        unsafe { ReallocFunc::VREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::VREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -261,7 +262,7 @@ unsafe fn realloc(
+
+         // SAFETY: If not `None`, `ptr` is guaranteed to point to
+valid memory, which was previously
+         // allocated with this `Allocator`.
+-        unsafe { ReallocFunc::KVREALLOC.call(ptr, layout, old_layout,
+flags, nid) }
++        unsafe { ReallocFunc::KVREALLOC.call::<Self>(ptr, layout,
+old_layout, flags, nid) }
+     }
+ }
+
+@@ -269,8 +270,18 @@ unsafe fn realloc(
+ #[macros::kunit_tests(rust_allocator)]
+ mod tests {
+     use super::*;
+-    use core::mem::MaybeUninit;
+-    use kernel::prelude::*;
++    use core::{
++        mem::MaybeUninit,
++        pin::Pin, //
++    };
++    use kernel::{
++        prelude::*,
++        types::ForeignOwnable,
++        xarray::{
++            AllocKind,
++            XArray, //
++        }, //
++    };
+
+     #[test]
+     fn test_alignment() -> Result {
+@@ -320,4 +331,46 @@ fn is_aligned_to(&self, align: usize) -> bool {
+
+         Ok(())
+     }
++
++    #[test]
++    fn test_zst_alignment() -> Result {
++        #[repr(align(8192))]
++        struct LargeAlignZst;
++
++        fn check_foreign_align<T: ForeignOwnable>(value: T) {
++            let ptr = value.into_foreign();
++            assert_eq!(ptr as usize % T::FOREIGN_ALIGN, 0);
++
++            // SAFETY: `ptr` was returned by `into_foreign` above and
+has not been reclaimed.
++            unsafe { drop(T::from_foreign(ptr)) };
++        }
++
++        check_foreign_align(KBox::new((), GFP_KERNEL)?);
++        check_foreign_align(VBox::new((), GFP_KERNEL)?);
++        check_foreign_align(KVBox::new((), GFP_KERNEL)?);
++
++        let pinned: Pin<KBox<()>> = KBox::new((), GFP_KERNEL)?.into();
++        check_foreign_align(pinned);
++
++        check_foreign_align(KBox::new(LargeAlignZst, GFP_KERNEL)?);
++        check_foreign_align(VBox::new(LargeAlignZst, GFP_KERNEL)?);
++        check_foreign_align(KVBox::new(LargeAlignZst, GFP_KERNEL)?);
++
++        let empty_slice: Pin<KBox<[u8]>> =
++            KBox::pin_slice::<_, _, Error, _>(|_i| Ok::<u8,
+Error>(0), 0, GFP_KERNEL)?;
++        assert_eq!(empty_slice.as_ptr() as usize % Kmalloc::MIN_ALIGN, 0);
++
++        let zst_slice: Pin<KBox<[()]>> =
++            KBox::pin_slice::<_, _, Error, _>(|_i| Ok::<(),
+Error>(()), 4, GFP_KERNEL)?;
++        assert_eq!(zst_slice.as_ptr() as usize % Kmalloc::MIN_ALIGN, 0);
++
++        let xa =
+KBox::pin_init(XArray::<KBox<()>>::new(AllocKind::Alloc1),
+GFP_KERNEL)?;
++        let mut guard = xa.lock();
++        assert!(guard
++            .store(0, KBox::new((), GFP_KERNEL)?, GFP_KERNEL)
++            .is_ok());
++        assert!(guard.get(0).is_some());
++
++        Ok(())
++    }
+ }
+diff --git a/rust/kernel/alloc/kbox.rs b/rust/kernel/alloc/kbox.rs
+index 2c929eb1c..389125590 100644
+--- a/rust/kernel/alloc/kbox.rs
++++ b/rust/kernel/alloc/kbox.rs
+@@ -97,8 +97,8 @@
+ ///
+ /// # Invariants
+ ///
+-/// `self.0` is always properly aligned and either points to memory
+allocated with `A` or, for
+-/// zero-sized types, is a dangling, well aligned pointer.
++/// `self.0` is always aligned to `A::MIN_ALIGN` as well as `T`, and
+either points to memory
++/// allocated with `A` or, for zero-sized values, is a dangling pointer.
+ #[repr(transparent)]
+ #[derive(core::marker::CoercePointee)]
+ pub struct Box<#[pointee] T: ?Sized, A: Allocator>(NonNull<T>, PhantomData<A>);
+@@ -172,7 +172,8 @@ impl<T, A> Box<T, A>
+     /// aligned for and holds a valid `T`. The caller passes
+ownership of the allocation to the
+     /// `Box`.
+     ///
+-    /// For ZSTs, `raw` must be a dangling, well aligned pointer.
++    /// For ZSTs and empty slices, `raw` must be a dangling pointer
+aligned to both `T` and
++    /// `A::MIN_ALIGN`.
+     #[inline]
+     pub const unsafe fn from_raw(raw: *mut T) -> Self {
+         // INVARIANT: Validity of `raw` is guaranteed by the safety
+preconditions of this function.
+@@ -274,8 +275,9 @@ pub fn new_uninit(flags: Flags) ->
+Result<Box<MaybeUninit<T>, A>, AllocError> {
+         let layout = Layout::new::<MaybeUninit<T>>();
+         let ptr = A::alloc(layout, flags, NumaNode::NO_NODE)?;
+
+-        // INVARIANT: `ptr` is either a dangling pointer or points to
+memory allocated with `A`,
+-        // which is sufficient in size and alignment for storing a `T`.
++        // INVARIANT: By the guarantees of `A::alloc`, `ptr` is
+aligned to `A::MIN_ALIGN` as well
++        // as `T`, and is either a dangling pointer or points to
+memory allocated with `A` of
++        // sufficient size.
+         Ok(Box(ptr.cast(), PhantomData))
+     }
+
+@@ -366,7 +368,16 @@ pub fn pin_slice<Func, Item, E, E2>(
+         E: From<AllocError>,
+         E: From<E2>,
+     {
+-        let mut buffer = super::Vec::<T, A>::with_capacity(len, flags)?;
++        let mut buffer = if len == 0 || core::mem::size_of::<T>() == 0 {
++            let ptr = super::dangling_from_layout::<A>(Layout::new::<T>())
++                .cast()
++                .as_ptr();
++            // SAFETY: For `len == 0` or zero-sized types, `ptr` is a
+dangling, well-aligned
++            // pointer and `length` and `capacity` are zero.
++            unsafe { super::Vec::<T, A>::from_raw_parts(ptr, 0, 0) }
++        } else {
++            super::Vec::<T, A>::with_capacity(len, flags)?
++        };
+         for i in 0..len {
+             let ptr = buffer.spare_capacity_mut().as_mut_ptr().cast();
+             // SAFETY:
+@@ -377,7 +388,7 @@ pub fn pin_slice<Func, Item, E, E2>(
+
+             // SAFETY:
+             // - `i + 1 <= len`, hence we don't exceed the capacity,
+due to the call to
+-            //   `with_capacity()` above.
++            //   `with_capacity()` above (or `usize::MAX` capacity
+for zero-sized types).
+             // - The new value at index buffer.len() + 1 is the only
+element being added here, and
+             //   it has been initialized above by `raw_try_init(ptr, i)`.
+             unsafe { buffer.inc_len(1) };
+@@ -386,8 +397,10 @@ pub fn pin_slice<Func, Item, E, E2>(
+         let (ptr, _, _) = buffer.into_raw_parts();
+         let slice = core::ptr::slice_from_raw_parts_mut(ptr, len);
+
+-        // SAFETY: `slice` points to an allocation allocated with `A`
+(`buffer`) and holds a valid
+-        // `[T]`.
++        // SAFETY:
++        // - For non-empty slices of non-ZSTs, `slice` points to an
+allocation allocated with `A`
++        //   (`buffer`) and holds a valid `[T]`.
++        // - Otherwise, `slice` is a dangling pointer aligned to both
+`T` and `A::MIN_ALIGN`.
+         Ok(Pin::from(unsafe { Box::from_raw(slice) }))
+     }
+
+@@ -503,8 +516,8 @@ fn try_init<E>(init: impl Init<T, E>, flags:
+Flags) -> Result<Self, E>
+     }
+ }
+
+-// SAFETY: The pointer returned by `into_foreign` comes from a well aligned
+-// pointer to `T` allocated by `A`.
++// SAFETY: By the type invariant of `Box`, the pointer returned by
+`into_foreign` is always
++// aligned to `max(align_of::<T>(), A::MIN_ALIGN) == Self::FOREIGN_ALIGN`.
+ unsafe impl<T, A> ForeignOwnable for Box<T, A>
+ where
+     A: Allocator,
+@@ -548,8 +561,8 @@ unsafe fn borrow_mut<'a>(ptr: *mut c_void) -> &'a mut T {
+     }
+ }
+
+-// SAFETY: The pointer returned by `into_foreign` comes from a well aligned
+-// pointer to `T` allocated by `A`.
++// SAFETY: By the type invariant of `Box`, the pointer returned by
+`into_foreign` is always
++// aligned to `max(align_of::<T>(), A::MIN_ALIGN) == Self::FOREIGN_ALIGN`.
+ unsafe impl<T, A> ForeignOwnable for Pin<Box<T, A>>
+ where
+     A: Allocator,
+-- 
+2.47.3
