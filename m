@@ -1,62 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696112;
-	b=oMmXQ0pKYF7WvBkIiakv8MWl5054VKAHKIwVBq8QKvoy9weVxmPmcSmnvBG5cZFKfR/T
-	 lcDUfCQTnL/z11OxoWlck93IiiUBeExmxgGX0sCH3x9aVDIi4NWNZIzXcMdtCHhQv+MeD
-	 bE2c1243cCW02v+gadsW32X/TEjn4uZbiMuKrs8edYXh0/1Zq4AKBTgl/zNwO9wJJIBQI
-	 34Hwm3rAVKIlkuRWcksVJTArTBsY2dlFS7TWqGplokZJaAnaQDLGpxEVdDPeaTEjBtQ51
-	 ooZ1XcTCAizvdq12271IiYA6X/WWjmmCQqeToSEPUC5jMT0w3uBO0RxOGTJ90riKTHQ==
+	t=1797696114;
+	b=b2iGafwPKYdKQpJokeT222eixN0yQ7NhyBdseT2uPAxE5mRMqMPYGFTJrRZggnuNdNHo
+	 UnJwAApiXQE1I3kaPJHIwWwzN/iIkibQs94Bve2D3EKnvYl/WjOB2EsA9wpu5wy5t+rnL
+	 WhM10xMm4oxXmuOdsrHcvc1mc2b8pPPcagthV920QGMGpw/NX3i7BOiorSNcMErH1JdPT
+	 5S83B2s8jWa1kUtxQ40KGdAnYUVa4XWk0ohgpQKZaFWT5Kzc5iFGzxQr+oSiZnpfsXpp1
+	 wOeAyMErOcj/D1vuUFwuxOggWvzLCxen0sNxhqA3DfmicBpFr0qLsnlUxdcGcMm1/AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
 	bh=kJtXp249ZZA82lslunS0oABssh7/r5Ct6+WPBqoYpWU=;
-	b=msfKO4xdjHICtOugwiZzRjAKwC+FgAdUlhAhfCorSQu61tdYE9o6GKvoSXPezccIPgN+
-	 6UbhyE0Q1V0+kCMPq/sSv1X4Az1yLpWq2bP8Smu1egCu5KVBedF1eNmqfwd2VeplQQjzy
-	 pNtLzLOYvmGkAsxXfWmqnr5jtBMPd6w5D9BgL+2aYvaAXr7E6o9yrdwOixp0W9dldwE14
-	 PiYG956SLvLynUuouuw0gEBdUyTeD00xs6Jw4U8xe7t/rYFhrP1AiKrVoedRVKUL6RWsw
-	 rl0eCXj4UV/sHgwo44ePe+bhGfrxGYhowlguPTBAJVtJA+7uKIdZC2pkT8W1CSqVF5Q==
+	b=oOeWpV2inne8yMFxcWGiS1W41K+u3B0OacReZ4VOlMcqhb4vBcjbSKUw3HjQOGVysHKi
+	 CKNAd+cPeUP5FbnuR7Hq9Hs+6oZTLXXngUwsl3iwCzICVZg2Y9cMoGd0iIzgEMC6f92X0
+	 iqTbad+QZGZyplQBNE9MSokuDpIa9s1tAWXXkPDxzBNPFHFNUWIucpH3tGUh1FapFjpxC
+	 w1negwDLGTU9qwJf7ZptKqR3xutCqaHBgg13nb2DGtjewgATXIC5g+20oDcWV6JH0Ew3x
+	 qNksicibznA1UBKwoX8+LQl5O2BqH/WrZZXMJdJgliZEd0v/UnUV3UygzSW13FPyuTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwc7RwkC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfbFyOLv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C1606A336;
-	Sat, 19 Dec 2026 16:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7B1606A680
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwc7RwkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EF51F000D9;
-	Sat, 19 Dec 2026 16:01:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfbFyOLv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE611F000D9;
+	Sat, 19 Dec 2026 16:01:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797696112;
+	s=k20260515; t=1797696113;
 	bh=kJtXp249ZZA82lslunS0oABssh7/r5Ct6+WPBqoYpWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwc7RwkCHVmcupSBQr3iStT9yvkv0+ysOjvsVSJEouCEwe1C5dP4V229YFqwIdJw4
-	 x9/z/Mz/LiJ+dZT8PKdTscFcEEOHUz9mDctQQCmIn6OgjLzjyTVT+Eknf/rSG5D/UW
-	 roKM1AqZRGVNWB2l8xbxPnuqDDpxDvcyRgH1b0H+0ediIKqU0ndCjxN7JO7bf2Wg3N
-	 y40MZYTtK6rOpkC9cXcTgRp0JA+jC5X5heMpUvaoiQqcNL/U7gBQvABd6RHDIkwQ6l
-	 jQBy6rGHVSJWh/aUWS2yAJWgcVmx3tITMyGdwSX5ATsxOzn9cHn54eySG1F/1Mh1j1
-	 vgtHfQRg27oNA==
+	b=DfbFyOLvf56sA4luBGh/nMPFzLPqCqQMBKvzgzMIhK0C+sWWktKbvmdfcem7b771V
+	 ++6enzhBdRd1Ai5DTWaX4LUfd20kjv1aXJjr3jg7lWaQUNNvT+44yeHWZSvU0089YE
+	 0FvMpx1IsbIwaWFFG5BG1/LdnfDXMSFxdCyM5vGYP1mBwFzg4VjU2Qgvtpwnqp2HuY
+	 UyiecqCI4JOI9DbJHUZVac+bbtfkxfm+qH6Tv4MVO455MfG5y/S/tu6/FVEoBINpia
+	 kQHvRXcnnuxW7LCLtGPUKXIlwqAU6l2gefsW0xhPg+Bn53LvWdvVteCIHAYxV0PTZP
+	 QngajeyH5zIcg==
 From: Sasha Levin <sashal@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Willy Tarreau <w@1wt.eu>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Theodore Ts'o <tytso@mit.edu>,
-	David Hildenbrand <david@kernel.org>,
-	workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+To: Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] docs: submitting-patches: ask bug fixes for their user-visible impact
-Date: Sat, 19 Dec 2026 11:01:49 -0500
-Message-ID: <20261219160149.4150280-1-sashal@kernel.org>
+Subject: Re: [PATCH] ARM: allocate the signal page at boot
+Date: Sat, 19 Dec 2026 11:01:52 -0500
+Message-ID: <20261219160152.4152524-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261116200515.352387-1-sashal@kernel.org>
-References: <20261116200515.352387-1-sashal@kernel.org>
+In-Reply-To: <20261116180458.3432038-1-sashal@kernel.org>
+References: <20261116180458.3432038-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
