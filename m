@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722251;
-	b=PhnOGEYFOtnuEmSHmu201BI7DnF3ZmMOeHeB3qQPDOyCzUUfshy0Kb9rhJbarC+sbpZ9
-	 j7vPvEF6i6BM1iEnGn5Z+rsiRbr7cYu6lYgdC2gH//PPnYglw6N+WpP3rqOEvOzkWSGdJ
-	 lHR1hul33fOhGu7YWGTiWThzQdoQSZaf9vL+6kOI3/9YV9dxV5EmOUNmrJVoqVXt20ksY
-	 69BccguPUTYFoJPfLg1Wr8FI9LV8RwHd6jmbXOGFmffmarJW72MCuiJyNvAxRGM5dKKUf
-	 15cW0LE2gIYmzgG1U1+AkqJJRnlw3CnvGc0RHJLPMcUGzqeJA5IpEQI9VZhH4tnh7eA==
+	t=1797722255;
+	b=2GFbisRfJqCh3vp6aroB51EadgghtBNxTkuYLwboKKk5PxVgvw0SdriK86G6VuCas0GQ
+	 Yjdwnot/IthcbrqOBLtC4BY6SBwn7bN6dTdqTr4w+U9PnZrC9XgQMC+ObAMlvFbdPU524
+	 f583Xf3DsZD/1nw3aVCq2G+hDbVotSfzUvQ6wsDo4GIl8HaKq5UK3yrapw8d1oZaPrr7c
+	 4IcctGkhP0ZGWDD3HRHOekp6PipMBfBFDFJuaFnyzj2E8gHQ93T7JdLVuiok4vM/fyxF/
+	 JviChPhF7j2p09HJEds9tOnl6fLB+5Jd/xi55CHQVi4Pt3PZSgGMytH9MbFygtejHCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722255;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Kox0rXpukxl34Lyc8MAPByTz8cpj3LzP86HHi3UpYD0=;
-	b=l9e7fOAeN9pzpT25dG1YuaegOBHnWpKE6utemC4SgO9KRMa6vzZv4Hmb2BJKUeGmZSdO
-	 dxgwdYEv6FkQnl7S4tToMenfvYnvv6ubxqGM2Ym85qASWgD4azSHZ/MDjeMMtERQioRI6
-	 Dldi9/m2vrTi/23VmMAmBhrSDTZvglQKpqllE4P8vjHxgarnmm7M9m6O2NzajuTOjY9AB
-	 g2er46P6QoDhQKL01etMW6muipMmdC/0QLisYY1ZO8grM5Cp20M9bTx/WY9vg55WSzi+r
-	 mI+uG7MTqcs8qM+wyhOmi80vujjw/oxfobrYEGT/YoCBkU9LbqBomzuScsY9Nwes2jg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IVZbhAxX4f+8PCY1WlKK/jzDK/FeDyXWAcaQDicUAno=;
+	b=KxWuMDZ/2Y3BO6yP+9e4vsS0pj+B5/Zrt6tWjqlA4GJAjqY+gqas5V7yklJco+91XhbS
+	 PPeH4yq5u1pMT5lm+hFvBycjqlo01El8L7VDg6qMde/wtAqvVMhaAXi+rf5ku0x5rmW5t
+	 oYgeOUnGp/zjzRSfRpHp5lKSMxW/Yxnl6h7vKWc2bJr5lRNUd3iwIsiESWJGKSrRD8/8G
+	 juuJyJ52Hgr2JgtZWmii9ky1dkkNTCCSbeL1hQHD+Y9KmGYAOU43ND8ociLdv/mH90NFn
+	 KKkNkR/DXtZzNcPa7WYHdxENl9ZQRKiai2C07Gwb1QzREEsdXas27+sXVfN8s7TrcTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bkCdK4CZ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJIBRlrw;
+	arc=none smtp.remote-ip=209.85.222.47
+Received: from mail-ua1-f47.google.com (mail-ua1-f47.google.com [209.85.222.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EB0606A682
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EB0606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1850E606A6A5
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1850E606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bkCdK4CZ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so31364485e9.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:17:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJIBRlrw
+Received: by mail-ua1-f47.google.com with SMTP id a1e0cc1a2514c-990fbae94f5so1782090241.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:17:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797722247; x=1798327047; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kox0rXpukxl34Lyc8MAPByTz8cpj3LzP86HHi3UpYD0=;
-        b=bkCdK4CZ2C48TbHgXd90Df9f+Qgof6138MKKFbYFGxeWPXBODkyTjFI/vj5135B5K7
-         plEo+VheOwAwNlU2Pkivm60cJGs96AFZM8lKKW2Mx/nBxVjg4cAW0hEPKuTvfopk6Obi
-         0sNm0P+ywbmS1RprZ2AiHG8uh2ZUgNQ2b2F84=
+        d=gmail.com; s=20260707; t=1797722254; x=1798327054; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IVZbhAxX4f+8PCY1WlKK/jzDK/FeDyXWAcaQDicUAno=;
+        b=aJIBRlrwfAI4MJvyWsU8lYQvAkb7x17Hs9WRwNn1CzDMJIJxUpjtu8lDSeVs40hFvW
+         NJe+OYL/8gsFYtrNUzqfOjwpk3zUmxYSIl34hqyAdYlYoal0M+BvUYb5lGMPttrehnXW
+         t8uvLqLKW5NwMOXr5fNaBpNK58Tx52e/klNOz6SkdvcxraeLCiFgVuvwj/5uEhPi5pJj
+         X3I0vbELaGmsmj2byCoRlhk4LwasdTLxUGJ++QwDb0fgQtA2sAmRvzt2It1fCP6fUg8f
+         aAxZUCR5Iie2PSP7HSfkvU/JxLxD4qQg9mtQbDFiF2Jl+jRCbhDkAbq3BXRWUKW0Xdny
+         X3SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797722247; x=1798327047;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kox0rXpukxl34Lyc8MAPByTz8cpj3LzP86HHi3UpYD0=;
-        b=P0wtcI7TfpLmskF68iumfgo/uyOFhBu1S0MLlp0/3xiR0S8k2NitZtEZZ0lLr41GBB
-         7FgtYbJxQk280Nqii4LTCEtgsvCyfixRcdpHmBX7CMeUQhDT//AsMqQhrE7R/A/NfktF
-         UGtMaTou37he4VyOlSmfT4Xo3AUa9AP7AIpzTy3mqxoNgolu6k1pmWcfH42MNehfQRkP
-         VG61R1OJL6ad1LbEmiSM3BEJVsJ3rvE7kL0QRQ7JFZIU357Dqn4hUgt98QWp7fv9w7Oh
-         bdxO8UUBPXd48m3QRDO7FLRG5JG8ZaMwsZ8kVnPlK9SAnmJAQL34P2bfs2sZMCo7Rxv7
-         9OUA==
-X-Forwarded-Encrypted: i=1; AL+hErF7+trIhrffRwShQb0oAL+gY2BhNoKuPue6WYSPqQvdVcI+ewnPYdgZNIOFUBpfdhX/IVYApe0mlju+ooM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHd4qGYRGSU0iL+mMlrlLh7M1vasTz7jXihCYqn/EhgkIbDtcjz
-	qhqkfUUPiuz4vtHFFhwGr3K1olqoF9yjILmA/r+Hi75RobjSp1XwVo/XzPfPfwDoxVc=
-X-Gm-Gg: AZFdTZdaJ1ADKqsBq7yjErYXXivxEZYfe8XZdB5TyvmOhlUmRCmSbL384e8zqte3h5K
-	9XrhV3viUkktnO9oKvBbCGtDhXIRnIIMOyVaW313OQEpTV7xw13xdxtFQL0f6CaJg6pAn5Qgcll
-	2zTzL+udU3qIOV7ia+s031Um0zoiaZai3yvw5my5GhpKYzwTHzY6++IABsvY5a+lC4Beu9Y8mwh
-	MmVG8h7omJE1pN9sshpFmguIk6mqu0k7XEND7K0FfFXPvYhVMPA+R0wVi+aO0RyYwgTy3qKwxUc
-	Derjk35NvrweXZocElhwTL55AHf5hzqFBbb+g0pacI3H27vxn8TlpvolHqN6YVkypdZLk+YJnP3
-	qgcW80vAbqvrLNSuB8M6iOJrMvXao2Cz4YGYhKiMFyOFRUxfaEaBu2rDhV9ZDrsE20tfs+HI1xw
-	8Li6Kj/EkwiDIvfAAJr5AszovzQI7hQGV7kH0XPXPuU6OvbiNZNJurbFpzNmkuI1IQ6wb+zmjmP
-	esXLvVhssr60wQVtrp5yZZnQD4eXBiZIgCskm+RtVxFhpUnEs3UHPipUVhRjECLDvWJPojXo3pu
-	6wIxQAIIhCq4BeWAoh0yTALqZoFXh+pF2SIDakizAvSmHCi8HhBeOFD/M+AUlfLtnGWFmiQzseg
-	2VXxXr3h2i2pLtdxutPRfwdmT+hUSGS7ICGpE00oCoTfN5JkM6fLFLSnRNXszNDcR1jmYAMMCSN
-	T/0DG4QxOMJOMF4Kz1uIgLS+8if7PNQhWoRKSfjFN2duWR9ci/XCgfWK9eLI8VeDUqt50IaFlEB
-	FU3Mfptql5J175FrLnrfSLlsqAwOyauDsT2
-X-Received: by 2002:a05:600c:3b95:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bdb28d2bd5mr46763225e9.26.1797722246515;
-        Sat, 19 Dec 2026 15:17:26 -0800 (PST)
-Received: from localhost (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm4631665f8f.21.2026.12.19.15.17.24
+        d=1e100.net; s=20260707; t=1797722254; x=1798327054;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IVZbhAxX4f+8PCY1WlKK/jzDK/FeDyXWAcaQDicUAno=;
+        b=rLUHVW9AjsznMmofG3qfJh1fCPCfZiDZVuwSJFCsN9RsjzZqr10KKKc+v/VgVIwQTe
+         2SPUgappOUVKVt4h1byNwKgGS9vQ7/JUW6N3dpcScJVD3bDRQmuZe3GhSa6nnzaoS2m2
+         DgoLmFQTUvE1g5Xpkb63pMwpU65kBxtQKVKUPNfC7c5nXzC2Wy5Hy7mLf/si9DGZ50FO
+         rF/YaR6h0aVKlLaA+ORfkY3/4u9jPLDWVZhhL6pdGSB1jULT7zkOjdCeiAqC5a7xfRCt
+         O/8fbkADqCfFpFjfIZzZNXDSlrK73G08VmD9v8wlmydPI6loqY+4yFTlPZWAP6lweJTv
+         ozAQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2nd1UZP38ZeKkZf5JAMUlsqljpVWU2EG8QrAMgE/8xhkYrCDBpaHyxyb8OGppOYVEyahA0feGWRPtmbc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNQjp3o+z+zlEtEHBuXyi40alC1bYDM+H089eAQqhg+u0aR0t2
+	2q/2kwDsYRdk2mTGAfNK0k0OxfEYWqD/SSKnUuoV/IFci1DweytJD/5Z
+X-Gm-Gg: AZFdTZf5bZI8xS5noC+NBFRqw4AGvkghHqbOt4NM/6tjDoqaoV2Pu+t0uecgdaQh+l3
+	sNCUkj/D31+BqQCxCgXKahpDMBjM0RsrjH5wANaDw4esg38VvWfhJ4JzZVnLGRF7Kq8ggeXUQQl
+	jxIKELgqqx6btzxa5hBcl8PvqWBEpjK3BgthN8ASlU6PLBMD3YGlXbF6PtdvmecKpoZjirHDiHc
+	H9vzlpVHTUd8P0JK8hnWm890WBG2Oh4wlfKOwN+86z1UC85xya2IqxdF/0rZHQ45jcxeVhBwH8V
+	/dj2RoL3+YdRfT8sTBnElC6i6Uokwn61UauGxEB0TbGM8NDCa2ixLY1RWgvVpoxI3+UWYa55iFy
+	AbftN65F+93mxY0OCyTU9sS6Yn2nqlEUiL52q081ZC+Hmc2jqY+9bYesphPG+VA8o39QKdR6BaN
+	d3aiYxfJwE8tD1C/RMZ7xqlH0/mipt/x+A5BbN+5CWXSSkhjwCJLYNrWhzaIaG5Nvf9R4hXYgw4
+	ueO+LRt+1tPXGU1hLHgZaIDghaM1Ql5z0OboZsRbxlZhi0Y/o9P2/kXm8BipU59CjssI4fdY9hf
+	AjSzGyGZhAJPxmFJ97+RQQ/5Ef5dexMn4vq5nCkZE8JuvrwZSFpDV6M4pnUHfQEHFv0sZhH3MrE
+	kD1mkOv2jU652+wfBFhTcN9soQx5/dk1tSelcrGcybtpZGL7Y/kp5qKLnWB6Eul5pYEdGVLcohq
+	nGNHPXuWLgVFP/4CQaec+l7j4H
+X-Received: by 2002:a05:6102:b10:b0:7db:1c02:a26c with SMTP id ada2fe7eead31-7dd901a3dbamr910138137.0.1797722254059;
+        Sat, 19 Dec 2026 15:17:34 -0800 (PST)
+Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a2c1sm815755137.2.2026.12.19.15.17.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 15:17:25 -0800 (PST)
-Date: Sat, 19 Dec 2026 23:17:21 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- "David Hildenbrand (Arm)" <david@kernel.org>,
- "Liam R. Howlett (Google)" <liam@infradead.org>,
- "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, Paul Moore <paul@paul-moore.com>,
- audit@vger.kernel.org, Kees Cook <kees@kernel.org>,
- Chris Mason <mason@kernel.org>, Willy Tarreau <w@1wt.eu>,
- "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, kernel-team@meta.com
-Subject: Re: [PATCH] mm: unify get_cmdline() and /proc/pid/cmdline
-In-Reply-To: <CALKnwvE_aZmP0jv60aLU1nU55CWOpM82Z5rftnre3vyV3ro6LQ@mail.gmail.com>
-References: <CALKnwvE_aZmP0jv60aLU1nU55CWOpM82Z5rftnre3vyV3ro6LQ@mail.gmail.com>
-Message-ID: <aycQgWsj1dBVaqoo@chrisdown.name>
+        Sat, 19 Dec 2026 15:17:33 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: ioana.ciornei@nxp.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: Re: [PATCH] net: dpaa2-switch: fix error-path port cleanup and NAPI deletion in dpaa2_switch_probe()
+Date: Sat, 19 Dec 2026 23:17:16 +0000
+Message-ID: <20261219231716.32729-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179772118766.382735.4595126804450160223@kernel.org>
+References: <179772118766.382735.4595126804450160223@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,16 +106,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Transfer-Encoding: 8bit
 
-Please ignore this one. I've just moved to gmi [0] as my send agent in Mutt
-and it seems that it for whatever reason ends up inserting random line
-breaks into the patch for no reason whatsoever... great!
+Hi,
 
-I'm going back to SMTP for now and will resend.
+This issue was found via static analysis followed by manual code inspection.
+It has not been triggered at runtime (theoretical based on code review).
+The change was compile-tested only and has not been tested on real hardware.
 
-Sorry for the noise.
-
-[0]: https://github.com/gauteh/lieer
+Thanks,
+David
