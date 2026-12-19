@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797678972;
-	b=jsLLyWDnOYYVT9J2fiHxMrmdQG+rtxTur2rOX31nqdXZGSxiO4TCXN0eoj3A5whHsd1d
-	 SzeGQk/vE7qTP87Y3RkJcpeepZkbZQBmpJh7u0U2c+2lod1aEdRbKiDey9f/KnzrV68Gb
-	 OfnBa0un+Bh45K39tc3LlBtv/IVxd88MGboPWN2RD0Uw0Gh4Jdbo0RhubIi9l/f9Sb1Og
-	 SEX7cUG93HEBSvpeL+085b6IGY2VfSIU4ulxQbira7zI7cC06hGwNhNYlCDaf+MYT/uPh
-	 Jd15gQESX/7EfPZcSEwV510xPP1DtS2ySXZz8PtzDjX7+QnRGG0SYrjDqHuQBCCzQbQ==
+	t=1797678985;
+	b=zR7pEdkLOP4hOFyjE4XetNI95cSq/4/NgtMX7HLldZ7nkuofZteXVMfy7/yDxl9UiF29
+	 3ehJUYl3jIFI+j09i+zUIxjh7Zp7SOK4WjtoonGN06Qdx7zMNegGBtSekVYavPcw8CXBW
+	 sGZJ4Fv6YBMV1KqNRcwlB5PJvt3IYN94UHFBZxCq6HKY5QiY4kIghKGRMNrHGNuU32JG1
+	 UqoU0T7H0Wt0nEAJ6O4AqvomX7XGyGqSmsVHRMFOrPBY3T+ZyD+Y7Chu6zhvh2RJ1s5l6
+	 5avdjrCrn4MZhZlrhvcAxHqKXLtFDhJzw+sX3R/6nLfARa2uQE8DlQClmWBH9gl77Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678972;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=9TuKacXgHD5NpS/9GaBCw3axpzRTCzaAjHxy6pTqoSs=;
-	b=ALXmtE22gR2tiIQCd0U2vu8vYUIWKgRNIFxeijjqHW6PCvhybYR9VrQapKzTh1d6OzoN
-	 KdBto72BYb8OflehqMzbuhEJuLsaAzqZmOCsmuEYBTgICTtt7JVRe+y9QpiWJxSohKk9R
-	 iDMFv6AyziSx74DmhKI8PrKm99omzv2M+DHPT6H79mx1bOUrd4afJpx+IKHZrPDwrLm9p
-	 lV78ZI+xb5RKl+lbiMd9uhCuneiciNuViDdS0xMemiVVN1BtF2umSCZVtOOSIL1+IApyo
-	 iE7lZjHpTumQUg+yBYDViQcdp0BKyP9iDyhlOiFpEjXbThwMHjiqMGGLb6CVS27Fabw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678985;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kkAdnyr1CogkDrPR2+gK+3r/bw4qB0sOXOGihC1fG+o=;
+	b=xJYgG4vMUMQH3SFsUzzRxLweWGpCSeKa2qgWpov+wZftqJVV9Ede4yixWsb2REDsX8oi
+	 GvQjv0fd1pBegcjUdbeO+Y9l/cF5MFT1D3pyyKtY7MVZbx4xpQWucbJz+J0XMbxG83Hbw
+	 mjCBobDK+0jyrPIh43a/RQUXknHKRj+Q2bHRyS3+5iCkBZd+xG6FD2BattV7iJBiEAIZg
+	 4eGEkJIbDCkfjKVa20aiexWhV5h27p/4cXnqReN88u9ZQMLeX082xaFz+4Qw/JnKOyujo
+	 VOVGMB70yfovVX6dIZ+tOmRPu8UBTp+39DCF+m6KZmRVI20Tqqnv65t/9YCujy5YobQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUUAkA86;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaD1Yg43;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2772606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10B8606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E10B8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUUAkA86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C24C1F000D9;
-	Sat, 19 Dec 2026 11:16:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797678972;
-	bh=9TuKacXgHD5NpS/9GaBCw3axpzRTCzaAjHxy6pTqoSs=;
-	h=Date:From:To:Cc:Subject;
-	b=fUUAkA86IB7RyMHt0d7Dl+RVR4WpXKPDVQLJYkt3h44XGr2qSPaKCNgDCTM/TQDwB
-	 /bVXQdj3VIClsrexLkYXvksSjyWMuCQHZl0zfKHwr8J3oo5Zb2w9NTULSSoGd9RYzE
-	 fL5YJwLshknhVW/f6e8AD85CfBdmFCqMG64nxTmJmU7BwD5cYnABWmarvOM8NwDULs
-	 w3Uwt4LkiDP8jYm5HxCNyFpaxeRynduSuGhCxFkje4xk4UN766UkdkSlilGHJ+GKmQ
-	 2dgsjZdgp4beAYABLfug4w98FZQbYbDgpAQw1q8nt4b89NfslOwTabMzETIn7ee7nP
-	 ZL8zyuIv7pURw==
-Date: Sat, 19 Dec 2026 12:16:06 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Mel Gorman <mgorman@suse.de>,
-	Tejun Heo <tj@kernel.org>, Valentin Schneider <vschneid@redhat.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	John Stultz <jstultz@google.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [GIT PULL] Scheduler updates for v7.5
-Message-ID: <ayZndtVZi8E6hwli@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaD1Yg43
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso83836f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797678983; x=1798283783; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kkAdnyr1CogkDrPR2+gK+3r/bw4qB0sOXOGihC1fG+o=;
+        b=iaD1Yg43GvjVybY1Yu7u+XJnWVHCm7j2c3bM29V6SNMO4NQjOc+6XkNft3JikF916L
+         rN0+PivsO5tlDiimIZQAGNE8VeRjA1tWQ+E96yNAe7OMHF28azbMraP9e+i0xJQXN5eT
+         XjWVDNQ/2b84qzabkqxuFogGZ9i68V41ItjfFzMpNLyyIK9Akpiz2P9cBD/Z84+WkLhF
+         W/x4hchaFPPZNpSi/TmzM0fOS2M7rcftKP3dnKyRRfCOes44AGwjKZerdgl+W2r3sxlC
+         cC0UEuIV2d1ga3id/mBQ8MhFrkpK/pmr5/UQPjl5DdqZeypaxMZwYqps75cjYfygAPqb
+         ZB7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797678983; x=1798283783;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kkAdnyr1CogkDrPR2+gK+3r/bw4qB0sOXOGihC1fG+o=;
+        b=UiX7KhYc992OdBr/36TdwZhYlGkJw2sudJERwKmW1LznTtswGA4aXg8J8+rgSj3Ek3
+         dnmfpg8brEffcvuQj2AOFkvQKPuMAHPLaMP9FQNTBNFw55783DGFfiC5IGYHUim59zzL
+         ne1ddo4bPp+qTnQt21b/WmxxS3L8L5eYnHwmNJL5Ss8wWfK5ZXCvfm3RNGCl/Dhoopy7
+         EYfvH21NJQI9QoOh9i+8xJqMkj7B13+TAMXMNAusFNcR0atDjPJx2GAaF3yP/mNp6Ril
+         SndVyfmMC933BsTp06ADCbcQx0l1+RyK2TZIz2Hbpm4bjGSqQMRIwyXpVb/B87LGMQqE
+         x8nQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9PLeEy9IbeCssBg0rSHUSiA3Xwq5yAGRvknoL/8n8kil7cZFWCU/yglUdOckFAY/Mz8XLkl7JXj1vIVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHtDAujLpdXZjzhYl+MMAIjYS0cGxdV2fnvI0SZdFGenaoiRXb
+	nISHdwn2ocBDJwr0tf9TGAYM6iwTKmBMZp0wZWZ1YNYNmmrOvOO+kwgS
+X-Gm-Gg: AZFdTZfICQAjXt3slD+YIa1goqpk2+juEuilumbiNjHgBqhb/6ZSTF5yVKBe3Qu1x+T
+	tY3yYLytca/IYhCKK/rLAh5QrH1iFGIUQnQgnDrrZTdKbms6IfrXj3vXBHTS6/tGQC21rdBgH+e
+	raeuqan302MWua5WJEKrq7fppsbRcnscan7epw8Ue4NcYXY7KTVurJtqXsV3Gyk5PGDpSIDnUKf
+	O4E+esLTOZC9q1N8ndfdcAktTcGwXhDTAA1/rI4zdIiLdwcpLctTD+5NG4Fqjnbeu6vrBL/ENkL
+	U8f9tu+/nE9tln5mspnqGtihzuxnQAUYZC+KnHgMSBmPQ1ruVJgLoiYCM40la0Gtqgba4SP4TFJ
+	IYftrzrocfyoGec9eGnXnl5EG9J0TXGblZ+ou/aLYpvdwQqSbnWOInO72uAYHGBfR8NJs0WcwdK
+	QrPE/MypFiOXZ4Mrd5A8ozENvdWLvALCu4PFKnDyw76IESFVgE6TImayr3UOWhLkH7+geT6ML8U
+	Ct1qtn9poYj8q6ZMy36Ad4o2TbYKoa8je619sDY9LezUTBNlfqsryFeImvzopN48vA7Ivo1ye8P
+	xrCR7sXC7+cfQBvCWY2RV0PVzOMqnoYBvZ1SUCv5EYNEg6/M2dDznvhJFTyOmiy5SGrnESK+Mpk
+	y0yfH6ULlYofLtWmrZnv/yO8XknK+21yllf68QAWmn/8lmKedW+8UboJQZcSw+2xVvuwjBXltaW
+	b/xLwL+SfGClmiSmqhXA8=
+X-Received: by 2002:a05:6000:184b:b0:490:88e5:92d6 with SMTP id ffacd0b85a97d-4eee4b00a69mr2232247f8f.49.1797678983031;
+        Sat, 19 Dec 2026 03:16:23 -0800 (PST)
+Received: from localhost ([2a0d:6fc2:4f8b:e900:ad2e:69e7:ce:7738])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ef405b942dsm1486064f8f.20.2026.12.19.03.16.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 03:16:21 -0800 (PST)
+From: Rani Hod <rani.hod@gmail.com>
+To: Charlie Jenkins <thecharlesjenkins@gmail.com>
+Cc: Rani Hod <rani.hod@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Conor Dooley <conor@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] riscv: Add support for rva23
+Date: Sat, 19 Dec 2026 13:14:08 +0200
+Message-ID: <20261219111556.1126554-1-rani.hod@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <9325a1ab-62e7-e61f-ab55-cc06b582a23a@kernel.org>
+References: <20251210-profiles-v1-0-315a6ff2ca5a@gmail.com>
+ <9325a1ab-62e7-e61f-ab55-cc06b582a23a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,231 +106,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Linus,
-
-Please pull the latest sched/core Git tree from:
-
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched-core-2026-12-19
-
-for you to fetch changes up to 225ee624ae3a8f070d51f99429a895faa3de765c:
-
-Scheduler updates:
-
-RT/DL scheduler updates:
-
- - Deadline scheduler bandwidth accounting fixes, cleanups
-   and tests (Mathieu Desnoyers, with fixes by Juri Lelli
-   and Andrea Parri)
-
-Fair scheduler updates:
-
- - Avoid redundant updates for unchanged default slices (Chengfeng Lin)
-
- - Fix load accounting and improve imbalance calculation
-   (Srikar Dronamra)
-
-NUMA scheduling updates:
-
- - Don't act on stale NUMA placement state (Andrea Righi)
-
-Cache-aware scheduling updates:
-
- - Reduce the overhead of task_cache_work by only scan the visisted cpus
-   (Luo Gengkun)
-
- - Don't use fits_capacity() to compare thread and CPU counts
-   (Zhan Xusheng)
-
-Core facilities updates:
-
- - Check notrace preempt-count updates (Karl Mehltretter, Hongyan Xia)
-
- - Do not touch SMT siblings that have not joined the core yet
-   (Seiji Nishikawa)
-
-Debugging updates:
-
- - Introduce per-CPU debugfs files (Aaron Tomlin)
-
- - Add a self-test for stuck forced idle under core scheduling
-   (Ibrahim Elshahed)
-
-Kconfig updates:
-
- - Decouple PREFERRED_CPU from PARAVIRT (Mete Durlu)
-
-Misc fixes, updates and cleanups by Andrea Parri, Ingo Molnar,
-Kuba Piecuch, Peter Zijlstra, Radu Toader, Shrikanth Hegde,
-Srikar Dronamraju, Vincent Guittot and Yury Norov.
-
- Thanks,
-
-	Ingo
-
------------------->
-Aaron Tomlin (6):
-      sched/debug: Protect lockless rq->curr access in print_cpu()
-      sched/debug: Protect p->mm access in sched_show_numa()
-      sched/fair: Use list_for_each_entry_rcu() in print_cfs_stats()
-      sched/debug: Introduce per-CPU debugfs files
-      sched/core: Annotate rq->rd with __rcu and update lockless readers
-      sched/debug: Protect lockless rq->rd access in print_dl_rq()
-
-Andrea Parri (4):
-      sched/deadline: Fix spurious -EPERM for migration-disabled tasks
-      sched/uclamp: Reject clamp values above SCHED_CAPACITY_SCALE
-      sched: Fix cpuset_mutex double unlock in __sched_setscheduler()
-      sched/deadline: Check SCHED_DEADLINE affinity under the rq lock
-
-Andrea Righi (3):
-      sched/numa: Ignore stale task placement state
-      sched/numa: Don't migrate memory on stale placement state
-      sched/numa: Only pick a fair task as a swap partner
-
-Chengfeng Lin (1):
-      sched/fair: Avoid redundant updates for unchanged default slices
-
-Hongyan Xia (1):
-      arm64: Always inline raw preempt count updates
-
-Ibrahim Elshahed (1):
-      selftests/sched: Add a test for stuck forced idle under core scheduling
-
-Ingo Molnar (2):
-      sched/cpufreq: Fix typos, grammar and a stale function name in the CONFIG_SCHED_HW_PRESSURE help text
-      sched/cpufreq: Improve update_hw_load_avg() comments
-
-Juri Lelli (1):
-      sched/deadline: Reject SCHED_DEADLINE on exited tasks
-
-Karl Mehltretter (2):
-      arm64: Always inline preempt count and reschedule checks
-      sched/preempt: Check preempt counts in notrace helpers
-
-Kuba Piecuch (1):
-      sched/core: Skip empty source rqs in try_steal_cookie()
-
-Luo Gengkun (1):
-      sched/cache: Reduce the overhead of task_cache_work by only scan the visisted cpus
-
-Mathieu Desnoyers (15):
-      sched/core: Refuse SCHED_FLAG_KEEP_PARAMS that would change the policy or the class
-      sched/deadline: Do not admit bandwidth for parameters that are kept
-      sched/deadline: Let a task boosted by a deadline waiter change its policy
-      sched/deadline: Do not divide by zero active CPUs of a root domain
-      sched/deadline: Refuse dl_server debugfs writes while the rq is offline
-      sched/deadline: Take cpuset_mutex for a deadline policy change only with PI
-      sched/deadline: Do not lose a throttled task switched out and back
-      sched/deadline: Do not replenish a boost from cleared parameters
-      sched/deadline: Reset the deadline and the runtime with the parameters
-      sched/deadline: Fix an overflow of the 0-lag time with long periods
-      sched/deadline: Release the bandwidth of a task that leaves the class asleep
-      sched/deadline: Fix this_bw when a task is changed during a remote wakeup
-      sched/debug: Show the deadline bandwidth of each runqueue
-      selftests/sched: Add a test of SCHED_DEADLINE policy round trips
-      selftests/sched: Add a test of SCHED_DEADLINE bandwidth accounting
-
-Mete Durlu (1):
-      sched/config: Decouple PREFERRED_CPU from PARAVIRT
-
-Peter Zijlstra (5):
-      sched/core: Rename/clarify sched_class::task_tick(.queued) argument
-      sched/fair: Fold cfs_rq_of(se) into for_each_sched_entity()
-      sched/fair: Extend for_each_sched_entity() with a back-link
-      sched/fair: Rework/fix task_h_load()
-      sched/fair: Don't let task_tick_fair() IPI isolated CPUs
-
-Radu Toader (1):
-      softirq: Treat an interrupted idle task as idle in tick_irq_exit()
-
-Seiji Nishikawa (1):
-      sched/core: Do not touch SMT siblings that have not joined the core yet
-
-Shrikanth Hegde (2):
-      sched/rt: cpupri_find: Use cpumask_intersects where applicable
-      cpu/hotplug: Use cpumask_intersects where applicable
-
-Srikar Dronamraju (4):
-      sched/hotplug: Remove unused idle_task_exit
-      sched/fair: Exclude delayed-dequeued tasks from sum_nr_running
-      sched/fair: Use runnable task imbalance for asymmetric groups
-      sched/topology: Simplify cache_nice_tries initialization
-
-Vincent Guittot (1):
-      sched/fair: Use task_delayed everywhere in __dequeue_task()
-
-Yury Norov (1):
-      virt: steal_governor: store only the sampling delay
-
-Zhan Xusheng (1):
-      sched/cache: Don't use fits_capacity() to compare thread and CPU counts
-
-
- arch/Kconfig                                       |    8 +
- arch/arm/kernel/smp.c                              |    2 -
- arch/arm64/include/asm/preempt.h                   |   10 +-
- arch/arm64/kernel/smp.c                            |    2 -
- arch/csky/kernel/smp.c                             |    2 -
- arch/loongarch/kernel/smp.c                        |    2 -
- arch/mips/cavium-octeon/smp.c                      |    1 -
- arch/mips/kernel/smp-bmips.c                       |    1 -
- arch/mips/kernel/smp-cps.c                         |    1 -
- arch/mips/loongson64/smp.c                         |    1 -
- arch/parisc/kernel/process.c                       |    2 -
- arch/powerpc/platforms/85xx/smp.c                  |    2 -
- arch/powerpc/platforms/powermac/smp.c              |    2 -
- arch/powerpc/platforms/powernv/smp.c               |    1 -
- arch/powerpc/platforms/pseries/Kconfig             |    1 +
- arch/powerpc/platforms/pseries/hotplug-cpu.c       |    2 -
- arch/powerpc/platforms/pseries/pmem.c              |    1 -
- arch/riscv/kernel/cpu-hotplug.c                    |    2 -
- arch/s390/Kconfig                                  |    1 +
- arch/s390/kernel/smp.c                             |    1 -
- arch/sh/kernel/smp.c                               |    1 -
- arch/sparc/kernel/smp_64.c                         |    2 -
- arch/x86/kernel/smpboot.c                          |    2 -
- arch/xtensa/kernel/smp.c                           |    1 -
- drivers/virt/Kconfig                               |    2 +-
- drivers/virt/steal_governor.c                      |   18 +-
- include/linux/preempt.h                            |   23 +-
- include/linux/sched.h                              |    9 +-
- include/linux/sched/hotplug.h                      |    2 -
- init/Kconfig                                       |    9 +-
- kernel/Kconfig.preempt                             |    2 +-
- kernel/cpu.c                                       |    3 +-
- kernel/sched/core.c                                |   81 +-
- kernel/sched/cpupri.c                              |    2 +-
- kernel/sched/deadline.c                            |  291 +-
- kernel/sched/debug.c                               |  105 +-
- kernel/sched/ext/ext.c                             |    2 +-
- kernel/sched/fair.c                                |  449 +-
- kernel/sched/idle.c                                |    2 +-
- kernel/sched/pelt.c                                |   18 +-
- kernel/sched/pelt.h                                |    7 +
- kernel/sched/rt.c                                  |   66 +-
- kernel/sched/sched.h                               |   63 +-
- kernel/sched/syscalls.c                            |  157 +-
- kernel/sched/topology.c                            |   22 +-
- kernel/softirq.c                                   |   12 +-
- kernel/trace/Kconfig                               |    1 +
- tools/testing/selftests/Makefile                   |    1 +
- tools/testing/selftests/sched/.gitignore           |    1 +
- tools/testing/selftests/sched/Makefile             |    1 +
- tools/testing/selftests/sched/cs_forceidle_test.c  |  471 ++
- tools/testing/selftests/sched/deadline/.gitignore  |    2 +
- tools/testing/selftests/sched/deadline/Makefile    |    8 +
- tools/testing/selftests/sched/deadline/config      |    5 +
- .../selftests/sched/deadline/deadline_bw_test.c    | 4960 ++++++++++++++++++++
- .../sched/deadline/deadline_switch_test.c          | 1115 +++++
- tools/testing/selftests/sched/deadline/settings    |    1 +
- 57 files changed, 7519 insertions(+), 443 deletions(-)
- create mode 100644 tools/testing/selftests/sched/cs_forceidle_test.c
- create mode 100644 tools/testing/selftests/sched/deadline/.gitignore
- create mode 100644 tools/testing/selftests/sched/deadline/Makefile
- create mode 100644 tools/testing/selftests/sched/deadline/config
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_bw_test.c
- create mode 100644 tools/testing/selftests/sched/deadline/deadline_switch_test.c
- create mode 100644 tools/testing/selftests/sched/deadline/settings
+On Wed, 14 Jan 2026, Paul Walmsley wrote:=0D
+> - Continuing that line of thinking, I think we'd want to see some=0D
+>   performance measurements after these patches are applied, on=0D
+>   hardware, for both RVA23-specific kernels and non-RVA23-specific=0D
+>   kernels, and the latter on both non-RVA23 hardware and RVA23 hardware.=
+=0D
+=0D
+Some measurements for the part of this that is about letting the=0D
+compiler emit extensions, from a non-RVA23 core: a Siflower SF21H8898=0D
+(XuanTie C908 cores), where we build the kernel with Zba, Zbb and Zbs=0D
+added to -march.=0D
+=0D
+Kernel 6.18, GCC 15, software crypto in tcrypt at 1 KiB, speed against=0D
+the same kernel with the stock -march:=0D
+=0D
+                   +Zba/Zbb/Zbs   +Zba/Zbb/Zbs and -mtune=3Dthead-c906=0D
+  SHA-224/256          1.41x          1.48x=0D
+  SHA-384/512          1.26x          1.33x=0D
+  MD5                  1.18x          1.45x=0D
+  SHA-1                1.12x          1.17x=0D
+  AES                  1.01x          1.16x to 1.20x=0D
+=0D
+The stock kernel already uses Zbb through alternatives in a few=0D
+hand-written routines, so the gain above is from the compiler's own code=0D
+generation. AES gains nothing from the extensions; its gain comes from=0D
+the tuning alone.=0D
+=0D
+This only covers one of the cases you asked for: a kernel built for the=0D
+hardware it runs on, against a generic kernel on the same hardware. The=0D
+extension kernel does not boot on cores without these extensions, so=0D
+that case does not apply, and I have no RVA23 hardware.=0D
+=0D
+Charlie, the OpenWrt port for this SoC carries a local option for this=0D
+for now (a free-form string appended to -march, under NONPORTABLE); I=0D
+would rather replace it with your framework once it lands, and can test=0D
+a resend on the SF21.=0D
+=0D
+Thanks,=0D
+R.=0D
