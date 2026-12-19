@@ -1,63 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797677654;
-	b=hB3r4yVJ5KDytSxORaYxmJQ7/DxdtZzg4Z6VJjjTLv5obwXT2K9BtRI24rlqIFyb2Zj1
-	 UFkuUMFNmI4+MTDsDwHptpgZiQ3//dmp6rUuppgc+6/dcIZEvNhiVOen+zwHcZirDprk1
-	 KAQhoSWmAYSGkG5c6ejZ/fwC1JOjMqsmc3sTSG+pzGfERVh0LmE+sa+WZdXH7G+rMVE0G
-	 DgvUmscnjNojjqyzlrzH/I23njsYdHFxHHZ0eSw09m9n22atp5RYCMiMswo5J2Z3w47qM
-	 eDQ+XEuaD1PqFLE+N+YsJ/t2CoDOC5bnvdzAnXP2l4Ixnp0CkPnig6kvddCbZ38PKsg==
+	t=1797677848;
+	b=GihkPT0RoEJ9aBGagNFCdpUxE4m5lKdqm9Jpqsh2QwiptwQXAZWCE3ev3JeSSNPafBP8
+	 TqaoOLywAovciYnrSU1BmzXFEl0PoPQ8GfWKGzj1D9gUPRsK5MeMJMZNsL9zziK+CA72V
+	 5uRowYp+QjCcqkNaXcMOxOUMo15Um5psTBchx1qJAmhmS5WRiv+1WKRClRNRq2z4uaVvi
+	 bcvuvj5SbC7V0td63bAyQBKvvZSJmspPJwQ7yXEmtbjlPzfhvvwT2ro9g/V/gzwJnzs/H
+	 AkAjOXgo/rDqZdaHcvDH1GfK+6MZE+ECGBCMRiDMSlDzV5uIF3yW88sRboTl6lOVXEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797677654;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=FNLZkp3VkOtDc4+oJwiSVzwSbYZTBJSj62pmOlI42r8=;
-	b=lrq437x5xc+tiVsNCoFaBmpTIG9QR3Er4iit9+CsUOoMq8LvfP4lsWxgAk3DejukYDfd
-	 Mw5gz8Q8s6YWfhK33HoGGclOpwmyHHn4RuOkvWtEeqMjyBcgZiv2y14m82iLfPJ8QY3N1
-	 husWi8XPJMqjrErXto07bmCI1nzzMalZuKv/M3yu0WRhhLmA6eveEmmy7EZGa++AW9//c
-	 FWjrnS2SB690x7RXsJdn76WTzMt+0+ez2uwKVUyV/OU1AWG94X0LGeUQnbvxSyJgk/8ia
-	 BrvpBUIhc8WsqzOyUsncPO7ouKaRqM5oOpRpHTsgS8uO3C7fj7kdgrPCFyinKjDwP1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797677848;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5VK+Lk3vBztJKSy3s0Dgx8GmqGU63YGKhLSueTFmky4=;
+	b=tbuPlyFNZ53LI+/wfVd/pW0Vu/ObMu/kpkCjVk+8yELa2W2Tw8ptvubqakHYP2GJ1c9b
+	 NU/YRixDVFJprartiKRjqdjjYNGbZ/Thj+k0WVoBwx0G70BEg2ELRrwT+gxvgX+ooMES3
+	 2zNYRRkQ4L/7Sb7e9On/kzC7UVML813pGJLUwtR8zyJGmPjCi8HR04qsaTaSrxTmWQ6aO
+	 7RYpnFt/zhA6EiTCDUnc7NGRTBwu0fqZ8u9OmLUk2AJ6skJDaNRdHykYABnNpae8a5NyM
+	 BEAofBA629uz+BbVA1ijORR7Wl/oSh+b4mQtMTSHDAOwIR5nzLPmj42+N+T95EgxUFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MyN+zCKv;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kA9WNgK6;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95237606A32F;
-	Sat, 19 Dec 2026 10:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95237606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97ED4606A331;
+	Sat, 19 Dec 2026 10:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97ED4606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MyN+zCKv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=FNLZkp3VkOtDc4+oJwiSVzwSbYZTBJSj62pmOlI42r8=; b=MyN+zCKvAbviO4H5sZ30TO2v/V
-	e1qu7AUbDGkZ3e3ClPyjfT1ejpPgLmsAAemAAW0LmtPpMkDOPnq+rgqyhlyPhIO7XCLGXt5qP4zdE
-	PKkOnQnNoOBQ3FtZd097hC3/ZLM8gZj//jq8P9BSn6ybF8lhhFtnD0dywIZMLthoMbtU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xes4a-0063r5-HO; Sat, 19 Dec 2026 11:53:56 +0100
-Date: Sat, 19 Dec 2026 11:53:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Hanyang Zhou <justiceupholdyqm@gmail.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Luke Howard <lukeh@padl.com>
-Subject: Re: [PATCH net-next v2] net: dsa: mv88e6xxx: size ATU snapshot
- buffer and region by num_macs
-Message-ID: <fb150991-fbaf-435f-b4a2-9a8ddcaa9d37@lunn.ch>
-References: <CA+TLk-6LpuYsCkHdUnhPJuL7ZaXKBMGprxWQJU2PgGd61oQkJw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kA9WNgK6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797677847; x=1829213847;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=A9cFn9Ptjol8j88mVWjnpbOsvazshHGjels5oTRppBE=;
+  b=kA9WNgK62X6J+WurYnH74euzuMPGah6e7u+R7AViaKibR3ccoUGR20hr
+   PYmo/kjk6/uzJo/yYORj8++cJfrvanutHRAPydDpLTsoAwLy8zf2VOYFq
+   qf9o/fOYq8TM09lZw2a5AZALkvNgRwx043gCS9IAkrarWQSPQ5OHkpcjt
+   Hdkbh1m2ZAlVLiOEVT1DT97Hh58n3w1mUBMrP/9Cx+fvtlsflQ4XDD8oV
+   ljkCa7iIkqYzHDFSr/UlJYDuIFGF17DjB7vmPMNwYojZrKr0mrFy7wEk3
+   wb7gtBv4Cc3KSVDBbgVTFLP91nbI3CaRCbLdIfH/rzE3u36PWF+1AjAAl
+   Q==;
+X-CSE-ConnectionGUID: pO5x+MpvS76ufXvI07BLqQ==
+X-CSE-MsgGUID: DuCq9x2oTSaJwN8zBjaRgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="892411"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="892411"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 02:57:26 -0800
+X-CSE-ConnectionGUID: BK9M3TxiRpSpw9entJRSnw==
+X-CSE-MsgGUID: yE6qirLNRXqfJBtv3X/q0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18378515"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 19 Dec 2026 02:57:24 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xes7t-000000004wT-2dq0;
+	Sat, 19 Dec 2026 10:57:21 +0000
+Date: Sat, 19 Dec 2026 11:57:12 +0100
+From: kernel test robot <lkp@intel.com>
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>, yukuai@fygo.io,
+	axboe@kernel.dk
+Cc: oe-kbuild-all@lists.linux.dev, linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+1aa50774379f0420d8f9@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
+Subject: Re: [PATCH v2] block, bfq: hold queue refs while updating insert
+ stats
+Message-ID: <20261219114657.uwKs5hLj-lkp@intel.com>
+References: <20261217174955.580554-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,20 +88,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CA+TLk-6LpuYsCkHdUnhPJuL7ZaXKBMGprxWQJU2PgGd61oQkJw@mail.gmail.com>
+In-Reply-To: <20261217174955.580554-1-26031212468@stu.xidian.edu.cn>
 
-On Fri, Dec 18, 2026 at 08:01:23PM -0800, Hanyang Zhou wrote:
-> From: Luke Howard <lukeh@padl.com>
-> 
-> The ATU devlink region and its snapshot buffer are both sized by the
-> number of forwarding databases, but the ATU can hold up to
-> mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
-> 
-> Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
-> Assisted-by: Claude:claude-opus-4-8
-> Signed-off-by: Luke Howard <lukeh@padl.com>
-> Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+Hi Haoli,
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+kernel test robot noticed the following build errors:
 
-    Andrew
+[auto build test ERROR on axboe/for-next]
+[also build test ERROR on linus/master v7.4-rc7 next-20261218]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Haoli-Zhang/block-bfq-hold-queue-refs-while-updating-insert-stats/20261218-014955
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261217174955.580554-1-26031212468%40stu.xidian.edu.cn
+patch subject: [PATCH v2] block, bfq: hold queue refs while updating insert stats
+config: powerpc64-randconfig-r2109-20261218 (https://download.01.org/0day-ci/archive/20261219/20261219114657.uwKs5hLj-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 10.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219114657.uwKs5hLj-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219114657.uwKs5hLj-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+>> ERROR: modpost: block/bfq.ko: symbol '.blk_queue_exit' undefined!
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
