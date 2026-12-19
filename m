@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653512;
-	b=KrHXWibkEKu7IXO4FX3FBqSduNjAKj/1PdWSSIaBHLkMVqaeFU01NgdKHnQFkQ+svsX6
-	 CWriNOsPsfVuOZhRliIUc/1UV8ECd9n/AJDSf/RxYLXeYFiFSs9Ss8twyM3wSmk0Mj78f
-	 4BXyCAwaqNgQR1SDy0mDld4Gm2QDcrAHmagG5QLDRF7vjqevZTtco/qNen/bkvFyLYrui
-	 l35xhdVTOTetZ1zYcdfT4wWghffRRIoUNooQ5svw42UFHP9Lvyv0HFxDS62g+15Ghhdo3
-	 DscsorFv3JwP+os5Ph0pFkQsYkJ8M974EJEY1bXL6uJb06KK76sPh8rEoMaFbH4PLDQ==
+	t=1797653716;
+	b=yA9vJRvw2AghMbNx5BhPawua6uWeg7ybONEsrjGUuL/7/bd2thB07n6a/kCzQaH4Khq+
+	 LN4Rbc8bR/Tr8SpspJrdcHrZO36WaZhy9tDulDbvUGJewFX+adn/LKy+8ZrSyuoXjC9y8
+	 7KB4PR7zKJFVx+YttyJBW3wpJ9egCAyxivufru54xyADu5Npcf+jHSYhkKthXpbPO0MHe
+	 nQg6Q0ugdwgT0ba2yOs5XJauyXFh9pF1g46cLvnHAn6ArHoVpSNwx6cmo3KPy+6CmX1KH
+	 5pwOaHQXCdlrj1pMxPIOyygiiYze94CfIZbs0EfFf/hWkjw0RNt45FKW8fVFWnlCm6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653512;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=JZGrR1fiVle3eFQjiemWf/n8/TtH4N1OBV4rCJ2NWis=;
-	b=M6+4KbOdyOgPfhE1fE+AQJqzEpvqPspspXXz5ObZ/y90+t+2HOp7N4OcrHAeioAzko3t
-	 FBWwqc9Z+/VKws0E0ouebDIop+TTlTT8Ni5nqfZXW899uegoySWAyg3qb3mW1QRxL1Tdf
-	 +hxj5sgarbKBr4gWd/vzA0Rac3WXGZdPfjT0jnrEcm7zL/7507cfPqmEi+yhdV/MlWzJp
-	 1Ogph7+2gMxpYudSxyfZANJcMWBd9dT5ZTad2Bw8NBKvEuQ/6SuszuGp9bSIUt2u32OMt
-	 3hj0W2lxZRpRUc+TjXXq6UB1sLUfkO4rUfC0u/s4x7WPcd7dwHk+iASkHnj38/jEEWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653716;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=eZmOSjKuBdAtYqNjeDvB5XXl/WhYD85K9YQM5Z0bRrs=;
+	b=PJSXGcdi8sw9/2GS6fYYsfuL3NoALN6h/Ph2fa1SOtQ4CkNPLc05YpVH6HhWIKNlNRZp
+	 kNjdUIQlwqRYb53fPCBNIzxS/qHXs14gpACiWaa8afuVPRhC6UJ0Tjph2zvavo3uwya35
+	 LT4c2C2VvFXSY12lF4sYkeQFNsKOREvDZJQLqA37rC0fRzwuV5wddEAJwvGRYIA+iUqzt
+	 vMgXaMDI98P+GFL6Svc/GKw7KZPCat1unEDCOHd74dqn0SXZRTmM2iyAPa1xEyAEZBUpf
+	 rE2hzkbTvMftl1x/X6ymSYFtXv3U22DcLZMmExBOZy3J1PhzBHI37wSv5zp9qFGno1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ABfu3T8e;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A59A606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A59A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ABfu3T8e
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id ed08xFoAQyb4YelnTxQwPo; Sat, 19 Dec 2026 04:11:51 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id elnTxDViZl0cZelnTxerGE; Sat, 19 Dec 2026 04:11:51 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b260407
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=vh4xdrGcpWS3Dzd--FAA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=JZGrR1fiVle3eFQjiemWf/n8/TtH4N1OBV4rCJ2NWis=; b=ABfu3T8eFw5s
-	EOpALzQ+yNnKaQfEuns8R6cvnEJw1geyMtEePNFVsn5MAacGOVSdchiLWTEvz4f5xPSQAJBk6g6lj
-	C5mjljZ1rU9Bq8cuw1wylsPSVCnGfgduQFldnxMIzGRTdJOk69M23sWostnsq4anQOMvYr+K4tPxy
-	BngslUJKjfdUv6C4MMIQwEqhbXsPWarh2WuU7JOapt3viNjUl15EmQYcHlBSiGPRknTqjbm6JNcIg
-	/pSngbIDAefiT/KtZ9Icxkv0vdU6WOB/viH0RjAvoHFGe57TQmt8Ory3HLQ4nVtjzPAe/WurdDraw
-	2uroAuLtpv3RtKosbVHalA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35052)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xelnS-00000001Kel-3MhG;
-	Sat, 19 Dec 2026 09:41:50 +0530
-Message-ID: <8e975f55-b013-459e-9607-2302b9c19133@roeck-us.net>
-Date: Fri, 18 Dec 2026 20:11:49 -0800
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=168.138.187.110
+Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6893606A331;
+	Sat, 19 Dec 2026 04:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6893606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=eZmOSjKuBd
+	AtYqNjeDvB5XXl/WhYD85K9YQM5Z0bRrs=; b=ZtqdhJPJLVhA7DAqVhZJswJBD8
+	PcVhNKVC97TLqP5e9Q3ZKrDcqtbJ8BRXS/HFZwFN/wEAs6d6mtdq8jlUvB/Cz+U4
+	U/XWWks99mYgfOH7jsJP+tRXGMMKS8IhR+/ZywkL209t9d+REGoHIOSNd2x70aGb
+	UaGz+5cCr0lqKHi7I=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAmbyK3BCZrsEADAA--.13931S2;
+	Sat, 19 Dec 2026 12:14:49 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Mark Brown <broonie@kernel.org>,
+	Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] spi: pxa2xx-pci: fix clock leak on unregister
+Date: Sat, 19 Dec 2026 12:14:47 +0800
+Message-Id: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,116 +60,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] hwmon: (pmbus) Select page 0 before reading
- registers on probe
-To: Arthur Korn <akorn@google.com>
-Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1797645133.git.akorn@google.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <cover.1797645133.git.akorn@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xelnS-00000001Kel-3MhG
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35052
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLh36/KEX69xwuJiQMgstjvJPpqOF20WZ4z4+ndquhSwamDIv4yxWJhbuP8gBHLiB3BmTyOCpDLm93OieDF+i7Gx3QPs1ZHEcFnMPwMbsRBVwP6fsKXb
- gY4Lx+5lgtbXSUY1B6kPHyK45AWoiRFnKd9GgWTAsaw8tZW36lYvjnOpOixx200cfipujW8KuRQaq+5zQOnYyXbskCavUjS7d5i6ayniA3W4ee0KWTsKYD8M
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAmbyK3BCZrsEADAA--.13931S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJr4kZry8uFyDCFW3JFy7Jrb_yoW8XFy3pa
+	n3Wa40ya1YqF4j9a1UAa1xWF98K3W7ZFW2ka43t34fWrn5tryFyF4jkFy7tFZ8AFWIkw1U
+	Jw4Y9r1Uua4jvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gryl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUx89NUUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUMBWslSWE3uwABsl
 
-Hi Arthur,
+pxa2xx_spi_pci_clk_register() registers a fixed-rate clock using
+clk_register_fixed_rate(), which allocates a struct clk_fixed_rate.
+However, pxa2xx_spi_pci_clk_unregister() calls clk_unregister(), which
+unregisters the clock without freeing the allocated struct clk_fixed_rate.
 
-On 12/18/26 18:14, Arthur Korn wrote:
-> pmbus_do_probe() initializes data->currpage to -1 and calls
-> pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD
-> (or PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION before
-> pmbus_set_page() is ever called.
-> 
-> Hardware testing on both Delta Q50SN12072R (bound via the generic pmbus
-> driver, which enters pmbus_init_common() with info->pages == 0) and
-> Infineon XDPE1A2G5B shows that when a chip is left on the PMBus
-> broadcast page (PMBUS_PAGE = 0xff):
-> - PMBUS_CAPABILITY returns 0xff without PEC and fails with -EBADMSG
->    with PEC.
-> - PMBUS_STATUS_WORD returns 0xffff, PMBUS_STATUS_BYTE returns 0xff,
->    PMBUS_WRITE_PROTECT returns 0xff, and PEC reads of PMBUS_PAGE itself
->    fail with -EBADMSG.
-> - Binding the generic pmbus driver on Delta Q50SN12072R fails with
->    "PMBus status register not found" (-ENODEV).
-> - On Delta Q50SN12072R, PMBUS_WRITE_PROTECT is also paged (0x80 /
->    PB_WP_ALL on page 0 vs. 0x00 on page 1), so probing from page 1
->    misreads WRITE_PROTECT and exposes limit attributes as writable.
-> 
-> Writing PMBUS_PAGE = 0 without PEC succeeds on both chips and restores
-> valid PMBUS_CAPABILITY (0xb0 / 0xd0), STATUS_WORD, WRITE_PROTECT, and
-> working PEC. Selecting page 0 in pmbus_init_page() right after clearing
-> I2C_CLIENT_PEC and before reading PMBUS_CAPABILITY therefore solves
-> both the probe failure and PEC detection on the first pass, with no PEC
-> retry logic.
-> 
+This leaks a 64-byte struct clk_fixed_rate whenever the device is removed
+or probe fails after clock registration, as reported by kmemleak during
+driver unbind testing in QEMU.
 
-Looks good. I plan to apply the series (likely skipping patch 2) after
-the upcoming commit window closes.
+Use clk_unregister_fixed_rate() in pxa2xx_spi_pci_clk_unregister() to
+properly free the fixed-rate clock structure.
 
-Thanks,
-Guenter
+Compile-tested on x86-64 with W=1 (no physical hardware).
+
+Fixes: afa93c9017fd ("spi/pxa2xx-pci: Add common clock framework support in PCI glue layer")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/spi/spi-pxa2xx-pci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-pxa2xx-pci.c b/drivers/spi/spi-pxa2xx-pci.c
+index cae77ac18..50e58c679 100644
+--- a/drivers/spi/spi-pxa2xx-pci.c
++++ b/drivers/spi/spi-pxa2xx-pci.c
+@@ -61,7 +61,7 @@ static struct dw_dma_slave lpt0_rx_param = { .src_id = 3 };
+ 
+ static void pxa2xx_spi_pci_clk_unregister(void *clk)
+ {
+-	clk_unregister(clk);
++	clk_unregister_fixed_rate(clk);
+ }
+ 
+ static int pxa2xx_spi_pci_clk_register(struct pci_dev *dev, struct ssp_device *ssp,
+-- 
+2.34.1
 
