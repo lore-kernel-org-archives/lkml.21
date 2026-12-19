@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695563;
-	b=L2ok3ze23tCLH3xVMFrRCIPwlv2yOjq1/zjRR9ViuevX2SWyUoiUPZp8yggeRMGv2xrb
-	 TMpxZKE+hRHgoZ5/fsYbIVQKz4+epsBwAY9BMrYbOhO5myfFlht5y5wYraVGbiZDqCD7G
-	 /7PkZMA6YDxY4hryfiQLhX7oACHAxEMyXHuK4NRR7z93QwS/f71Mv1gCjIZcJaD4hjJVn
-	 UJDdt4tHUu75rTegXhyD6Jm9a5XoQ7WxGhAc7p7vo5vpZvMG41usuDEjNbFCfZKP5cezp
-	 m7sT91SSYNj0qub8lw/WRpGPdHszfqhzuT3rhuhpejqpzOJOm9tCO/lgtaOBppXwutA==
+	t=1797695612;
+	b=Ug6JIprc2i/MFhVx1917ioLV8BbRby0vID/J+/V9f2h3IMzBElCO8UUEWyzLdCaUS9kx
+	 s4gLBkR3rXD/slWZylrEaOV9nnwKH7NtmhT/N9keXd1z1FUgIGdiKpNqBClGci07wG/xl
+	 gjbhHJ5SrKUTBueIYqIdNzTbAOsUiFa7yHyfScvTskuj9Fz4h9slWdWtfyUmCOApIPIKZ
+	 duNUP92hAEVqFnIbH2xpEK6vzDTxKXF4FT1OxYzsqzx2TCjaBnEqVOXKku8LLSs0JQ0MQ
+	 OERq/ElorrtkNlY4YmAR5OHwANCeFHXroQNIVEmYDmppGtnuGBLWG04DzNKGPb/8FbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695563;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i9UXlskobrvT9SaDZMFo62pTGwkCKiFbWantx5MJaXc=;
-	b=0gdNI38uwnGY59BNuZ0JLIXuzGxOsRE1YmG0oOhLtk+N61gcygJbZsReqIf55hmneA50
-	 HBsx9JMOVAQ3jw+vQ71YrI6W8y7cpiB22+xIO/Q0vboUDzP/uMdu4Y3sBmXdi1NQoNHVx
-	 wr0gfQMc9D7VChV2xmq6pCD33MN1CCJDFxg7y7vGv7az/Pc2/dyaLVD3meac+n6BGVmH5
-	 d2GxZqZVAsnda3k6eZwxgF6wFTRNpezHfWXvEHYUEskJt66xO7YT7JnpoJTEJlsrUYsW0
-	 XAFpBnVV5FKPwONaIJMDRIAoE2qiGetCRlB1sHE56PkBbW280p5S05Et9GtIYgl8pnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695612;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nlVVRVqVGKmcnmg9Pr1X14UyqcqtCZCY52wIRLkTy0A=;
+	b=iKstRbSp+tkiaNqp7AEbPa0c7bc2j6T42IMv3m0xF6i57P+7TfhuBDPBEXq8usc2zdgk
+	 XtPbyGP/AtJ1TjOpprC3ahME+/0S7hTUEvKsHKLIDaSCPoT/QYCw3haTnz2tY9PeDl8AO
+	 rdjGJEie0+CB9y9Dm+yE+50XxM/TlVezF31wmzrMiyNjgVDBBkZpDmobjM8BiVpgdgD8G
+	 l8Z9pami3YPPv2y+okeRiESdU97zSwFzwQIyxksWeEh+XHAMOzEmndvsgR6clhN2H87AN
+	 kJroG3iaQdXV/a2sxmurZBhb2n2Gupni1uQwsnxpnJQb8+J5M+krxaPR2bI1RaMPhYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn4BoC8v;
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwvFTLIc;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4330060A2630;
-	Sat, 19 Dec 2026 15:52:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4330060A2630
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EDE606A336;
+	Sat, 19 Dec 2026 15:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6EDE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn4BoC8v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695557;
-	bh=i9UXlskobrvT9SaDZMFo62pTGwkCKiFbWantx5MJaXc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=gn4BoC8vs6VFp6OXrWBTWkz9i3UGJvHcRVCCWse/xYFDuFDs0XC2Nufh4OCUnnDsf
-	 vay+ZWTqdAAffZknBQ0FjL/PHXFUzxEsT6ocD4dAqxYxS35KoHiRBvmzYNDUAvKLth
-	 QpO+/tWyfgCjaUtCYSi84jfuM0JcflspB8cF5V6d5A9Ni9sYtsD8dOmU+ZnPuMze59
-	 wywh+XFcWJ7+uvJbboqyEUI/Ciu9Mp/sBRhIiSMmBr+OEZHZm7wU7TkWkVrvtoXaY5
-	 /K2DOq+OOzLLMx0I4zysSWMUW0YE/MF5OJL3rbM7SL3BL/usKeo+v3shVqjqOJJf68
-	 EHqnRenF9Pwaw==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DP3cS0zjH6;
-	Sat, 19 Dec 2026 10:52:37 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: "Paul E . McKenney" <paulmck@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	rcu@vger.kernel.org,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	David Howells <dhowells@redhat.com>,
-	Jade Alglave <j.alglave@ucl.ac.uk>,
-	Luc Maranget <luc.maranget@inria.fr>,
-	Akira Yokosawa <akiyks@gmail.com>,
-	Daniel Lustig <dlustig@nvidia.com>,
-	linux-arch@vger.kernel.org,
-	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
-Date: Sat, 19 Dec 2026 10:52:28 -0500
-Message-ID: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
-References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JwvFTLIc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797695611; x=1829231611;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nlVVRVqVGKmcnmg9Pr1X14UyqcqtCZCY52wIRLkTy0A=;
+  b=JwvFTLIc2/1H2bOvbxZaggy33Lcv/E43+q4IddOPkmUMhQzwT96CuU0g
+   d/Mpyp/6j40djsqouXrtvq7bn2e/3sAnOUrsN+BE8zl5BojXw+VMhjrQO
+   NWkj/xIN0t+qk0OHc59XvHEKpVQ4CzNcD9CRtvv3RjQiqVFs85PoyC5uA
+   h/TqF3vqky1xFZ2+HgBPRadVSg37bEbp8bkHj3kjhcOZj+zDPu+lTty8r
+   bn7mV7l5slIhXIFJnNvtVGT3Lz4Ik5JbkX9Ldtj5yjGtC+7F3auAA709K
+   VanRW+kUe4nSnyDPhP2cKqqvqvslCGpyqm4KSID2qsLC0LIQanQpNgcC5
+   g==;
+X-CSE-ConnectionGUID: H8t/E/E0RcexLSbLoMvECg==
+X-CSE-MsgGUID: 3Y0xPijYRQ6GkOQ3CstG7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6834466"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6834466"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 07:53:31 -0800
+X-CSE-ConnectionGUID: 2WESkoYGSvWQ3o8joTrYtA==
+X-CSE-MsgGUID: otw0Z71xQpCLl7QUbU0Q0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18469410"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 19 Dec 2026 07:53:27 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xewkP-000000004zZ-1LDM;
+	Sat, 19 Dec 2026 15:53:25 +0000
+Date: Sat, 19 Dec 2026 16:53:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: l1za0.sec@gmail.com, rostedt@goodmis.org
+Cc: oe-kbuild-all@lists.linux.dev, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, sh_def@163.com,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>, Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: reject cross-instance named histograms with
+ variables
+Message-ID: <20261219164610.C2V1OYdk-lkp@intel.com>
+References: <20261219083021.772558-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,1001 +86,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219083021.772558-1-l1za0.sec@gmail.com>
 
-Show RCU pseudo-transactions under fine-grained locking.  The sample is
-the cache of the mutex sample, with a spinlock in every entry, every
-bucket and the head of the list.  A writer holds the lock of every node
-whose links its transaction changes, except a new entry, which no other
-writer can reach yet.  So deletions and updates of entries that are not
-neighbours, in a bucket or in the list, run in parallel.  Insertions,
-evictions and second chances still meet at the head of the list.
+Hi,
 
-A writer plans under RCU with no lock held.  It takes the locks of the
-planned nodes in address order.  Then it checks that the plan still
-holds.  If not, it releases the locks and plans again.  The comment at
-the top of samples/rcu_txn/rcu_txn_cache_node_lock.c has these steps in
-full.  It also says how a writer tells that another writer unlinked an
-entry.
+kernel test robot noticed the following build errors:
 
-Each transaction has at most seven records.  So it fits a local
-transaction: it allocates nothing and cannot fail.  A local transaction
-disables preemption, and a spinlock_t can sleep on PREEMPT_RT.  So the
-transaction starts once the locks are held.
+[auto build test ERROR on 9e74372f2d5d53703018ea93805f0f3315399193]
 
-To keep the transactions small, two operations differ from the mutex
-sample:
+url:    https://github.com/intel-lab-lkp/linux/commits/l1za0-sec-gmail-com/tracing-reject-cross-instance-named-histograms-with-variables/20261219-163021
+base:   9e74372f2d5d53703018ea93805f0f3315399193
+patch link:    https://lore.kernel.org/r/20261219083021.772558-1-l1za0.sec%40gmail.com
+patch subject: [PATCH] tracing: reject cross-instance named histograms with variables
+config: i386-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219164610.C2V1OYdk-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219164610.C2V1OYdk-lkp@intel.com/reproduce)
 
-- An insertion into a full cache commits each second chance, the
-  eviction and the link of the new entry on their own.  In between, a
-  reader sees one entry fewer, which is still a valid cache.
-- An update keeps the entry's place in the list.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219164610.C2V1OYdk-lkp@intel.com/
 
-Each commit that links or unlinks an entry still does so in the hash
-table and in the list at once.  That is what readers must see change
-together.  An eviction with the link of the new entry would take up to
-11 records in one commit.  An update that moves the entry to the front
-would take up to 9.  Neither fits RCU_TXN_LOCAL_CAP.  Small transactions
-also hold few locks, for a short time, and plan again less often.  A
-writer that needs such an operation in one commit uses an allocating
-transaction.  It reserves the records before it takes its locks, as the
-mutex sample does.
+All errors (new ones prefixed by >>):
 
-The size is checked with no lock held.  So the cache holds about
-CACHE_SIZE entries, not CACHE_SIZE at most.
+>> kernel/trace/trace_events_hist.c:6568:38: error: use of undeclared identifier 'tr'
+    6568 |                         if (named_hist->event_file->tr != tr &&
+         |                                                           ^~
+>> kernel/trace/trace_events_hist.c:6570:5: error: use of undeclared identifier 'ret'
+    6570 |                                 ret = -EINVAL;
+         |                                 ^~~
+   2 errors generated.
 
-The report has two more counters.  A retry is a plan that did not hold
-under the locks.  A lost race is an insertion or an update that the
-writer dropped, because another writer was first.  The cache is then as
-if the dropped write had come first.  A dropped insertion may already
-have evicted an entry.
 
-The sample was tested as the mutex sample was: as a module on x86_64,
-under QEMU/KVM with 4 CPUs.  The kernel had PROVE_LOCKING and
-DEBUG_RCU_TXN, and was built with and without PREEMPT_RT.  The sample
-ran with its defaults: two lookup threads and four writers.  In both
-builds:
+vim +/tr +6568 kernel/trace/trace_events_hist.c
 
-- no lookup found the value of another key;
-- the hash table and the list held the same entries;
-- the reader of both structures counted no missing and no stale entry;
-- lockdep and DEBUG_RCU_TXN reported nothing.
+  6550	
+  6551	static bool existing_hist_update_only(char *glob,
+  6552					      struct event_trigger_data *data,
+  6553					      struct trace_event_file *file)
+  6554	{
+  6555		struct hist_trigger_data *hist_data = data->private_data;
+  6556		struct event_trigger_data *test, *named_data = NULL;
+  6557		bool updated = false;
+  6558	
+  6559		if (!hist_data->attrs->pause && !hist_data->attrs->cont &&
+  6560		    !hist_data->attrs->clear)
+  6561			goto out;
+  6562	
+  6563		if (hist_data->attrs->name) {
+  6564			named_data = find_named_trigger(hist_data->attrs->name);
+  6565			if (named_data) {
+  6566				struct hist_trigger_data *named_hist = named_data->private_data;
+  6567	
+> 6568				if (named_hist->event_file->tr != tr &&
+  6569				    (named_hist->n_vars || named_hist->n_var_refs)) {
+> 6570					ret = -EINVAL;
+  6571					goto out;
+  6572				}
+  6573				if (!hist_trigger_match(data, named_data, named_data,
+  6574							true))
+  6575					goto out;
+  6576			}
+  6577		}
+  6578	
+  6579		if (hist_data->attrs->name && !named_data)
+  6580			goto out;
+  6581	
+  6582		list_for_each_entry(test, &file->triggers, list) {
+  6583			if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+  6584				if (!hist_trigger_match(data, test, named_data, false))
+  6585					continue;
+  6586				if (hist_data->attrs->pause)
+  6587					test->paused = true;
+  6588				else if (hist_data->attrs->cont)
+  6589					test->paused = false;
+  6590				else if (hist_data->attrs->clear)
+  6591					hist_clear(test);
+  6592				updated = true;
+  6593				goto out;
+  6594			}
+  6595		}
+  6596	 out:
+  6597		return updated;
+  6598	}
+  6599	
 
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- Documentation/RCU/rcu_txn.rst             |  16 +-
- include/linux/rcu_txn_list.h              |   2 +
- samples/rcu_txn/Makefile                  |   2 +-
- samples/rcu_txn/rcu_txn_cache_node_lock.c | 872 ++++++++++++++++++++++
- 4 files changed, 888 insertions(+), 4 deletions(-)
- create mode 100644 samples/rcu_txn/rcu_txn_cache_node_lock.c
-
-diff --git a/Documentation/RCU/rcu_txn.rst b/Documentation/RCU/rcu_txn.rst
-index 20c4bd541168..dd66f3fec4da 100644
---- a/Documentation/RCU/rcu_txn.rst
-+++ b/Documentation/RCU/rcu_txn.rst
-@@ -325,9 +325,19 @@ entries, newest first.  Lookups run under RCU alone, and mark the entries
- they find.  Before an eviction, the marked entries at the tail get a second
- chance: they move to the front.
- 
--Each change is one transaction over both structures.  ``rcu_txn_cache_mutex``
--excludes its writers with a single mutex.  ``CONFIG_SAMPLE_RCU_TXN`` builds
--it.
-+``rcu_txn_cache_mutex`` excludes its writers with a single mutex.  Each
-+change is one transaction over both structures.
-+
-+``rcu_txn_cache_node_lock`` gives every node a spinlock instead.  A writer
-+finds the nodes of its operation under RCU, locks them in address order, and
-+checks that they did not change.  Deletions and updates of entries that are
-+not neighbours then run in parallel.  Insertions still meet at the head of
-+the list.  Each transaction is small enough to be a local one, so it cannot
-+fail.
-+
-+The comment at the top of each file describes the sample.
-+
-+``CONFIG_SAMPLE_RCU_TXN`` builds both.
- 
- Debugging
- =========
-diff --git a/include/linux/rcu_txn_list.h b/include/linux/rcu_txn_list.h
-index 8934f90020e7..b588e81fa5d0 100644
---- a/include/linux/rcu_txn_list.h
-+++ b/include/linux/rcu_txn_list.h
-@@ -174,6 +174,8 @@
-  *   - the node that it is anchored on;
-  *   - the neighbours of both.
-  *
-+ * samples/rcu_txn/rcu_txn_cache_node_lock.c locks this way.
-+ *
-  * Each operation has two forms.  An _rcu form runs in a local transaction:
-  * see rcu_txn_init_local().  It allocates nothing, so it cannot fail for want
-  * of memory, even on a teardown path.  A _prepare form records into a
-diff --git a/samples/rcu_txn/Makefile b/samples/rcu_txn/Makefile
-index 6d7845352afc..1ceee3c6e903 100644
---- a/samples/rcu_txn/Makefile
-+++ b/samples/rcu_txn/Makefile
-@@ -1,2 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0-only
--obj-$(CONFIG_SAMPLE_RCU_TXN) += rcu_txn_cache_mutex.o
-+obj-$(CONFIG_SAMPLE_RCU_TXN) += rcu_txn_cache_mutex.o rcu_txn_cache_node_lock.o
-diff --git a/samples/rcu_txn/rcu_txn_cache_node_lock.c b/samples/rcu_txn/rcu_txn_cache_node_lock.c
-new file mode 100644
-index 000000000000..18f619ef7d86
---- /dev/null
-+++ b/samples/rcu_txn/rcu_txn_cache_node_lock.c
-@@ -0,0 +1,872 @@
-+// SPDX-License-Identifier: LGPL-2.1-or-later
-+/*
-+ * A cache on RCU pseudo-transactions, its writers under a lock per node
-+ *
-+ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+ *
-+ * This is the same cache as rcu_txn_cache_mutex.c.  Its writers exclude each
-+ * other per node instead of under one mutex.  Deletions and updates of entries
-+ * that are not neighbours, in a bucket or in the list, can then run in
-+ * parallel.  Insertions, evictions and second chances still meet at the head
-+ * of the list.  Lookup threads find entries under RCU alone.  They mark the
-+ * entries they find as referenced.  One more thread reads both structures:
-+ * see cache_tail_fn().
-+ *
-+ * Every entry, every bucket and the head of the list has a spinlock.  A writer
-+ * holds the lock of every node whose links its transaction changes.  A new
-+ * entry is the exception: no other writer can reach it before the commit.
-+ * These are the links of each node:
-+ * - an entry: its next and pprev in its bucket, its next and prev in the list
-+ * - a bucket: its first entry
-+ * - the head: the first and the last entry of the list
-+ *
-+ * Three things differ from the mutex sample in what the cache does:
-+ *
-+ * - An insertion into a full cache is several transactions.  Each second
-+ *   chance, the eviction and the link of the new entry commit on their own.
-+ * - An update keeps the entry's place in the list.  The mutex sample moves it
-+ *   to the front.
-+ * - The cache holds about CACHE_SIZE entries, not CACHE_SIZE at most.  An
-+ *   insertion reads the number of entries with no lock held.
-+ *
-+ * The first two are a choice.  A transaction must cover the links that
-+ * readers must see change together.  Here these are the links of one entry
-+ * in the hash table and in the list: an entry is in both, or in neither.
-+ * Each operation keeps this in one commit.  An insertion into a full cache
-+ * needs no more.  Between the eviction and the link of the new entry, a
-+ * reader sees a cache with one entry fewer, which is a valid cache.  The third
-+ * follows from the lack of a lock that covers the whole cache.
-+ *
-+ * Small transactions have two gains:
-+ *
-+ * - Each one fits a local transaction, so it allocates nothing and cannot
-+ *   fail.  An eviction with the link of the new entry would take up to 11
-+ *   records in one commit.  An update that moves the entry to the front
-+ *   would take up to 9.  Neither fits RCU_TXN_LOCAL_CAP.
-+ * - Each one holds few locks, CACHE_LOCKS at most, for a short time.  One
-+ *   commit for a whole insertion would hold the locks of the head, of every
-+ *   moved entry, of the victim and of their neighbours together.  It would
-+ *   start again whenever one of these nodes changed.  An update that moved
-+ *   the entry to the front would take the lock of the head, where the
-+ *   insertions already meet.
-+ *
-+ * A writer that needs such an operation in one commit uses an allocating
-+ * transaction.  It reserves the records before it takes its locks, as the
-+ * mutex sample does.
-+ *
-+ * A writer does each operation in four steps.  The operation is one RCU
-+ * read-side critical section, from the plan to the commit.  The section keeps
-+ * every node the writer finds in it allocated.
-+ *
-+ * 1. Plan, with no lock held.  Find the entry by walking its bucket.  The walk
-+ *    also gives the slot that points to the entry: the first of the bucket, or
-+ *    the next of the entry before it.  Read the other nodes around the entry
-+ *    from the entry's links.  For an insertion, the plan is the first entry of
-+ *    the bucket and the first node of the list: see cache_link().
-+ * 2. Lock these nodes, in the order of the locks' addresses.  So two writers
-+ *    cannot deadlock.  All the locks are of one lockdep class.  A comparison
-+ *    function gives lockdep their order.
-+ * 3. Validate the plan.  Check that no planned entry is dead (unlinked).
-+ *    Check that the planned links are still in place, in the entry and in
-+ *    its neighbours.  If a check fails, release the locks and go back to
-+ *    step 1.  The report counts this as a retry.  A second chance or an
-+ *    eviction acts on one given entry: if that entry is dead, it gives up
-+ *    instead.
-+ * 4. Commit one transaction, then release the locks.
-+ *
-+ * A delete or a replace marks the entry dead.  It sets the pprev of the
-+ * entry's hlist node to NULL, in the commit that also unlinks the entry from
-+ * the list.  cache_dead() tests that pprev, under the lock of the entry.
-+ * rcu_txn_list_unlinked() on the list node of the entry would tell the same,
-+ * from the same commit on.
-+ *
-+ * Each operation fits a local transaction (rcu_txn_init_local()), which holds
-+ * RCU_TXN_LOCAL_CAP records, one per edge.  These are the most edges that
-+ * each one records:
-+ * - an insertion links the new entry into its bucket and at the front of the
-+ *   list: five
-+ * - an update replaces the entry in both: seven
-+ * - a deletion or an eviction unlinks an entry from both: six
-+ * - a second chance moves a referenced entry from the tail of the list to its
-+ *   front: six
-+ * A local transaction disables preemption, and on PREEMPT_RT a spinlock_t can
-+ * sleep.  So the writer starts the transaction of step 4 only once it holds
-+ * its locks.
-+ *
-+ * The sample runs for duration_ms when it is loaded.  Then it checks that the
-+ * hash table and the list hold the same entries, and reports what it did.  A
-+ * failure to allocate an entry stops the writers.
-+ *
-+ * The report also counts lost races.  A lost race is an insertion or an update
-+ * that the writer drops.  An insertion is dropped when another writer inserted
-+ * the key first.  An update is dropped when another writer removed the entry
-+ * first.  The cache is then as if the dropped write had come first.  A dropped
-+ * insertion may already have evicted an entry.
-+ */
-+
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+
-+#include <linux/delay.h>
-+#include <linux/hash.h>
-+#include <linux/kthread.h>
-+#include <linux/module.h>
-+#include <linux/random.h>
-+#include <linux/rcu_txn.h>
-+#include <linux/rcu_txn_hlist.h>
-+#include <linux/rcu_txn_list.h>
-+#include <linux/slab.h>
-+#include <linux/sort.h>
-+#include <linux/spinlock.h>
-+
-+#define CACHE_HASH_BITS	6
-+#define CACHE_KEYS	512	/* keys are 0 to CACHE_KEYS - 1 */
-+#define CACHE_SIZE	128	/* about this many entries held */
-+#define CACHE_CHANCES	4	/* second chances an eviction gives at most */
-+#define CACHE_THREADS	16	/* of each kind, at most */
-+#define CACHE_LOCKS	5	/* locks an operation holds at most */
-+
-+static unsigned int nr_lookups = 2;
-+module_param(nr_lookups, uint, 0444);
-+MODULE_PARM_DESC(nr_lookups, "Lookup threads");
-+
-+static unsigned int nr_writers = 4;
-+module_param(nr_writers, uint, 0444);
-+MODULE_PARM_DESC(nr_writers, "Writer threads");
-+
-+static unsigned int duration_ms = 2000;
-+module_param(duration_ms, uint, 0444);
-+MODULE_PARM_DESC(duration_ms, "How long the threads run, from the load");
-+
-+struct cache_entry {
-+	spinlock_t lock;			/* its links */
-+	unsigned long key;
-+	unsigned long value;			/* key + CACHE_KEYS * version */
-+	struct rcu_txn_hlist_node hnode;	/* in its bucket */
-+	struct rcu_txn_list_node lru;		/* in the list, newest first */
-+	struct rcu_head rcu;
-+	bool referenced;			/* found since it last moved */
-+};
-+
-+struct cache_bucket {
-+	spinlock_t lock;			/* its first entry */
-+	struct rcu_txn_hlist_head head;
-+};
-+
-+static struct cache_bucket cache_hash[1 << CACHE_HASH_BITS];
-+static struct {
-+	spinlock_t lock;			/* the first and last entries */
-+	struct rcu_txn_list_head head;
-+} cache_lru = { .head = RCU_TXN_LIST_HEAD_INIT(cache_lru.head) };
-+static atomic_t cache_count;
-+
-+static atomic_long_t nr_lookup, nr_hit, nr_bad, nr_tail, nr_missing, nr_stale,
-+		     nr_insert, nr_update, nr_delete, nr_evict, nr_chance,
-+		     nr_retry, nr_lost, nr_nomem;
-+
-+/* Set at the first allocation failure, which stops the writers. */
-+static bool cache_failed;
-+
-+static void cache_fail(void)
-+{
-+	atomic_long_inc(&nr_nomem);
-+	WRITE_ONCE(cache_failed, true);
-+}
-+
-+#ifdef CONFIG_PROVE_LOCKING
-+/* The locks of the cache are taken in the order of their addresses. */
-+static int cache_lock_cmp(const struct lockdep_map *a,
-+			  const struct lockdep_map *b)
-+{
-+	return cmp_int((unsigned long)a, (unsigned long)b);
-+}
-+#endif
-+
-+/* Every cache lock is of one lockdep class, ordered by cache_lock_cmp(). */
-+static void cache_lock_init(spinlock_t *lock)
-+{
-+	spin_lock_init(lock);
-+	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
-+}
-+
-+static struct cache_bucket *cache_bucket(unsigned long key)
-+{
-+	return &cache_hash[hash_long(key, CACHE_HASH_BITS)];
-+}
-+
-+static struct cache_entry *hnode_entry(struct rcu_txn_hlist_node *node)
-+{
-+	return node ? container_of(node, struct cache_entry, hnode) : NULL;
-+}
-+
-+/* Return the entry of a list node, or NULL for the head. */
-+static struct cache_entry *lru_entry(struct rcu_txn_list_node *node)
-+{
-+	if (node == &cache_lru.head.node)
-+		return NULL;
-+	return container_of(node, struct cache_entry, lru);
-+}
-+
-+static spinlock_t *lru_lock(struct rcu_txn_list_node *node)
-+{
-+	struct cache_entry *e = lru_entry(node);
-+
-+	return e ? &e->lock : &cache_lru.lock;
-+}
-+
-+/* Return the first entry of @b.  The caller holds the lock of @b. */
-+static struct rcu_txn_hlist_node *bucket_first(struct cache_bucket *b)
-+{
-+	return rcu_txn_hlist_first_check(&b->head, lockdep_is_held(&b->lock));
-+}
-+
-+/* Return the first node of the list.  The caller holds the head's lock. */
-+static struct rcu_txn_list_node *lru_first(void)
-+{
-+	return rcu_txn_list_next_check(&cache_lru.head.node,
-+				       lockdep_is_held(&cache_lru.lock));
-+}
-+
-+/* Find the entry of @key, within an RCU read-side critical section. */
-+static struct cache_entry *cache_find(unsigned long key)
-+{
-+	struct cache_entry *e;
-+
-+	rcu_txn_hlist_for_each_entry_rcu(e, &cache_bucket(key)->head, hnode)
-+		if (e->key == key)
-+			return e;
-+	return NULL;
-+}
-+
-+/* What a writer found under RCU, and the locks it takes. */
-+struct cache_plan {
-+	struct cache_entry *e;			/* the entry it works on */
-+	struct rcu_txn_hlist_node __rcu **pprev; /* the slot pointing to @e */
-+	struct cache_entry *pprev_entry;	/* the slot's entry, or NULL */
-+	spinlock_t *pprev_lock;			/* the slot's lock */
-+	struct rcu_txn_hlist_node *hnext;	/* next in the bucket */
-+	struct rcu_txn_list_node *prev, *next;	/* in the list */
-+	struct rcu_txn_list_node *first;	/* of the list */
-+	spinlock_t *locks[CACHE_LOCKS];		/* taken in address order */
-+	unsigned int nr_locks;
-+};
-+
-+static void cache_want(struct cache_plan *p, spinlock_t *lock)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < p->nr_locks; i++)
-+		if (p->locks[i] == lock)
-+			return;
-+	if (!WARN_ON(p->nr_locks == CACHE_LOCKS))
-+		p->locks[p->nr_locks++] = lock;
-+}
-+
-+/* Take the locks in address order. */
-+static void cache_lock(struct cache_plan *p)
-+{
-+	unsigned int i, j;
-+
-+	for (i = 1; i < p->nr_locks; i++)
-+		for (j = i; j > 0 && p->locks[j - 1] > p->locks[j]; j--)
-+			swap(p->locks[j - 1], p->locks[j]);
-+	for (i = 0; i < p->nr_locks; i++)
-+		spin_lock(p->locks[i]);
-+}
-+
-+static void cache_unlock(struct cache_plan *p)
-+{
-+	while (p->nr_locks)
-+		spin_unlock(p->locks[--p->nr_locks]);
-+}
-+
-+/*
-+ * Find the entry of @key by walking its bucket.  Record in @p the entry and the
-+ * slot that points to it, with the slot's owner and lock.  The slot is the
-+ * bucket's first, or the next of the entry before it.  Return the entry, or
-+ * NULL if there is none.
-+ */
-+static struct cache_entry *cache_find_slot(unsigned long key,
-+					   struct cache_plan *p)
-+{
-+	struct cache_bucket *b = cache_bucket(key);
-+	struct rcu_txn_hlist_node __rcu **slot = &b->head.first;
-+	struct cache_entry *before = NULL;
-+	struct rcu_txn_hlist_node *node;
-+
-+	for (node = rcu_txn_hlist_first_rcu(&b->head); node;
-+	     node = rcu_txn_hlist_next_rcu(node)) {
-+		struct cache_entry *e = hnode_entry(node);
-+
-+		if (e->key == key) {
-+			p->e = e;
-+			p->pprev = slot;
-+			p->pprev_entry = before;
-+			p->pprev_lock = before ? &before->lock : &b->lock;
-+			return e;
-+		}
-+		slot = &node->next;
-+		before = e;
-+	}
-+	return NULL;
-+}
-+
-+/* What an operation on an entry changes besides its list neighbours. */
-+enum cache_mode {
-+	CACHE_UNLINK,	/* also its bucket: a deletion or an update */
-+	CACHE_EVICT,	/* as CACHE_UNLINK, if it is the tail: an eviction */
-+	CACHE_FRONT,	/* also the list's front: a second chance */
-+};
-+
-+/* Return true if @e is unlinked.  @e is NULL for a bucket or the head. */
-+static bool cache_dead(struct cache_entry *e)
-+{
-+	return e && rcu_txn_hlist_unhashed(&e->hnode, lockdep_is_held(&e->lock));
-+}
-+
-+/* Read a slot of a bucket.  The caller holds the lock of its owner. */
-+static struct rcu_txn_hlist_node *
-+hlist_link(struct rcu_txn_hlist_node __rcu **slot, spinlock_t *lock)
-+{
-+	return rcu_txn_dereference_check(*slot, RCU_TXN_HLIST_TAG,
-+					 lockdep_is_held(lock));
-+}
-+
-+/* Read a link of the list.  The caller holds the lock of its node. */
-+static struct rcu_txn_list_node *lru_next(struct rcu_txn_list_node *node)
-+{
-+	return rcu_txn_list_next_check(node, lockdep_is_held(lru_lock(node)));
-+}
-+
-+static struct rcu_txn_list_node *lru_prev(struct rcu_txn_list_node *node)
-+{
-+	return rcu_txn_list_prev_check(node, lockdep_is_held(lru_lock(node)));
-+}
-+
-+/*
-+ * Step 3: return true if the plan in @p holds.  The caller holds the locks of
-+ * @p.  For CACHE_FRONT, check the first node of the list instead of the links
-+ * in the bucket.
-+ */
-+static bool cache_plan_holds(const struct cache_plan *p, enum cache_mode mode)
-+{
-+	struct cache_entry *e = p->e;
-+
-+	if (cache_dead(e) || cache_dead(lru_entry(p->prev)) ||
-+	    cache_dead(lru_entry(p->next)))
-+		return false;
-+	if (lru_prev(&e->lru) != p->prev ||
-+	    lru_next(&e->lru) != p->next ||
-+	    lru_next(p->prev) != &e->lru ||
-+	    lru_prev(p->next) != &e->lru)
-+		return false;
-+
-+	if (mode != CACHE_FRONT) {
-+		struct cache_entry *n = hnode_entry(p->hnext);
-+
-+		if (cache_dead(p->pprev_entry) || cache_dead(n))
-+			return false;
-+		if (rcu_access_pointer(e->hnode.pprev) != p->pprev ||
-+		    hlist_link(p->pprev, p->pprev_lock) != &e->hnode ||
-+		    hlist_link(&e->hnode.next, &e->lock) != p->hnext ||
-+		    (n && rcu_access_pointer(n->hnode.pprev) != &e->hnode.next))
-+			return false;
-+	}
-+	if (mode == CACHE_FRONT)
-+		return !cache_dead(lru_entry(p->first)) &&
-+		       lru_first() == p->first;
-+	return true;
-+}
-+
-+/*
-+ * Run steps 1 to 3 for an operation of @mode on the entry of @key.  Return
-+ * true with the locks held.
-+ *
-+ * Return false, with no lock held, if there is no such entry.  Also return
-+ * false if @want is given and the entry is not @want.  An eviction also
-+ * returns false if the entry is not the tail.  The caller is in an RCU
-+ * read-side critical section.
-+ */
-+static bool cache_lock_entry(struct cache_plan *p, unsigned long key,
-+			     struct cache_entry *want, enum cache_mode mode)
-+{
-+	struct rcu_txn_list_node *head = &cache_lru.head.node;
-+	bool dead;
-+
-+	for (;;) {
-+		p->nr_locks = 0;
-+		if (!cache_find_slot(key, p) || (want && p->e != want))
-+			return false;
-+		p->hnext = rcu_txn_hlist_next_rcu(&p->e->hnode);
-+		/*
-+		 * prev and next are two links of one node.  Load prev with
-+		 * a load-acquire.  If it sees the flip of a commit, the load
-+		 * of next sees that commit too.  Step 3 checks the plan
-+		 * again under the locks, so this only saves a retry.
-+		 */
-+		p->prev = rcu_txn_list_prev_acquire_rcu(&p->e->lru);
-+		p->next = rcu_txn_list_next_rcu(&p->e->lru);
-+		p->first = rcu_txn_list_next_rcu(head);
-+		/*
-+		 * An eviction takes the tail.  If another writer gave the
-+		 * entry a second chance, it is no longer the tail.  The caller
-+		 * then tries the new tail, instead of waiting here.
-+		 */
-+		if (mode == CACHE_EVICT && p->next != head)
-+			return false;
-+
-+		cache_want(p, &p->e->lock);
-+		if (mode != CACHE_FRONT) {
-+			cache_want(p, p->pprev_lock);
-+			if (p->hnext)
-+				cache_want(p, &hnode_entry(p->hnext)->lock);
-+		}
-+		cache_want(p, lru_lock(p->prev));
-+		cache_want(p, lru_lock(p->next));
-+		if (mode == CACHE_FRONT) {
-+			cache_want(p, &cache_lru.lock);
-+			cache_want(p, lru_lock(p->first));
-+		}
-+		cache_lock(p);
-+		if (cache_plan_holds(p, mode))
-+			return true;
-+		dead = cache_dead(p->e);
-+		cache_unlock(p);
-+		if (dead && want)
-+			return false;
-+		atomic_long_inc(&nr_retry);
-+	}
-+}
-+
-+/*
-+ * Unlink the entry of @key from its bucket and from the list.  If @new is
-+ * given, replace the entry with @new in both instead.
-+ *
-+ * If @want is given, act only if the entry is @want.  With @mode CACHE_EVICT,
-+ * act only while the entry is the tail.  Return 0 if it acted, or -ENOENT if
-+ * it did not.  The caller is in the RCU read-side critical section
-+ * where it found @want.
-+ */
-+static int __cache_unlink(unsigned long key, struct cache_entry *want,
-+			  struct cache_entry *new, enum cache_mode mode)
-+{
-+	struct cache_plan p;
-+	struct rcu_txn txn;
-+
-+	if (!cache_lock_entry(&p, key, want, mode))
-+		return -ENOENT;
-+	/* At most seven records, for a replace: they fit, so it cannot fail. */
-+	rcu_txn_init_local(&txn);
-+	if (new) {
-+		rcu_txn_hlist_replace_prepare(&txn, &p.e->hnode, &new->hnode);
-+		rcu_txn_list_replace_prepare(&txn, &p.e->lru, &new->lru);
-+	} else {
-+		rcu_txn_hlist_del_prepare(&txn, &p.e->hnode);
-+		rcu_txn_list_del_prepare(&txn, &p.e->lru);
-+	}
-+	WARN_ON_ONCE(rcu_txn_commit(&txn));
-+	cache_unlock(&p);
-+	kfree_rcu(p.e, rcu);
-+	if (!new)
-+		atomic_dec(&cache_count);
-+	return 0;
-+}
-+
-+/* Unlink the entry of @key, or replace it with @new: see __cache_unlink(). */
-+static int cache_unlink(unsigned long key, struct cache_entry *new)
-+{
-+	int err;
-+
-+	rcu_read_lock();
-+	err = __cache_unlink(key, NULL, new, CACHE_UNLINK);
-+	rcu_read_unlock();
-+	return err;
-+}
-+
-+/*
-+ * Move @e to the front of the list.  Return false if @e left the cache (it
-+ * was deleted, evicted or replaced), or if @e is first already.  If another
-+ * writer moves @e meanwhile, plan again and still move it.  The caller is in
-+ * the RCU read-side critical section where it found @e.
-+ */
-+static bool cache_move_front(struct cache_entry *e)
-+{
-+	struct cache_plan p;
-+	struct rcu_txn txn;
-+	bool moved;
-+
-+	if (!cache_lock_entry(&p, e->key, e, CACHE_FRONT))
-+		return false;
-+	moved = lru_first() != &e->lru;
-+	if (moved) {
-+		/* At most six records: they fit, so it cannot fail. */
-+		rcu_txn_init_local(&txn);
-+		rcu_txn_list_move_after_prepare(&txn, &e->lru,
-+						&cache_lru.head.node);
-+		WARN_ON_ONCE(rcu_txn_commit(&txn));
-+	}
-+	cache_unlock(&p);
-+	return moved;
-+}
-+
-+/*
-+ * Evict the entry at the tail of the list, after at most CACHE_CHANCES second
-+ * chances.  Each second chance is a transaction of its own.
-+ */
-+static void cache_evict(void)
-+{
-+	unsigned int chances = 0, moved = 0;
-+
-+	for (;;) {
-+		bool evicted = false;
-+		struct cache_entry *e;
-+
-+		/* One critical section, from the read of the tail on. */
-+		rcu_read_lock();
-+		e = rcu_txn_list_last_or_null_rcu(&cache_lru.head,
-+						   struct cache_entry, lru);
-+		if (!e) {
-+			rcu_read_unlock();
-+			break;
-+		}
-+		if (chances < CACHE_CHANCES && READ_ONCE(e->referenced)) {
-+			WRITE_ONCE(e->referenced, false);
-+			if (cache_move_front(e))
-+				moved++;
-+			chances++;
-+		} else {
-+			evicted = !__cache_unlink(e->key, e, NULL, CACHE_EVICT);
-+		}
-+		rcu_read_unlock();
-+		if (evicted) {
-+			atomic_long_inc(&nr_evict);
-+			break;
-+		}
-+		/* Another writer moved or unlinked it.  Try the new tail. */
-+	}
-+	atomic_long_add(moved, &nr_chance);
-+}
-+
-+/*
-+ * Link @new into its bucket and at the front of the list.  Return 0 on
-+ * success, or -EEXIST if its key is in the cache already.  The plan of step 1
-+ * is the first entry of the bucket and the first node of the list.
-+ */
-+static int cache_link(struct cache_entry *new)
-+{
-+	struct cache_bucket *b = cache_bucket(new->key);
-+	struct rcu_txn_list_node *head = &cache_lru.head.node;
-+	struct cache_plan p;
-+	struct rcu_txn txn;
-+	bool there;
-+
-+	rcu_read_lock();
-+	for (;;) {
-+		/* The first entries of the bucket and of the list change. */
-+		p.nr_locks = 0;
-+		p.hnext = rcu_txn_hlist_first_rcu(&b->head);
-+		p.first = rcu_txn_list_next_rcu(head);
-+		cache_want(&p, &b->lock);
-+		if (p.hnext)
-+			cache_want(&p, &hnode_entry(p.hnext)->lock);
-+		cache_want(&p, &cache_lru.lock);
-+		cache_want(&p, lru_lock(p.first));
-+		cache_lock(&p);
-+		if (bucket_first(b) == p.hnext && lru_first() == p.first)
-+			break;
-+		cache_unlock(&p);
-+		atomic_long_inc(&nr_retry);
-+	}
-+
-+	/* No other writer inserts into the bucket while its lock is held. */
-+	there = !!cache_find(new->key);
-+	if (!there) {
-+		/* At most five records: they fit, so it cannot fail. */
-+		rcu_txn_init_local(&txn);
-+		rcu_txn_hlist_add_head_prepare(&txn, &new->hnode, &b->head);
-+		rcu_txn_list_add_after_prepare(&txn, &new->lru, head);
-+		WARN_ON_ONCE(rcu_txn_commit(&txn));
-+		atomic_inc(&cache_count);
-+	}
-+	cache_unlock(&p);
-+	rcu_read_unlock();
-+	return there ? -EEXIST : 0;
-+}
-+
-+/* Insert @key, or update it, at version @version. */
-+static void cache_insert(unsigned long key, unsigned long version)
-+{
-+	struct cache_entry *new;
-+	bool old;
-+	int err;
-+
-+	new = kzalloc_obj(*new, GFP_KERNEL);
-+	if (!new) {
-+		cache_fail();
-+		return;
-+	}
-+	cache_lock_init(&new->lock);
-+	new->key = key;
-+	new->value = key + CACHE_KEYS * version;
-+
-+	rcu_read_lock();
-+	old = !!cache_find(key);
-+	rcu_read_unlock();
-+	if (old) {
-+		err = cache_unlink(key, new);
-+		if (!err) {
-+			atomic_long_inc(&nr_update);
-+			return;
-+		}
-+	} else {
-+		if (atomic_read(&cache_count) >= CACHE_SIZE)
-+			cache_evict();
-+		err = cache_link(new);
-+		if (!err) {
-+			atomic_long_inc(&nr_insert);
-+			return;
-+		}
-+	}
-+	atomic_long_inc(&nr_lost);	/* another writer was first */
-+	kfree(new);
-+}
-+
-+static void cache_delete(unsigned long key)
-+{
-+	if (!cache_unlink(key, NULL))
-+		atomic_long_inc(&nr_delete);
-+}
-+
-+static int cache_lookup_fn(void *arg)
-+{
-+	unsigned long lookups = 0, hits = 0, bad = 0;
-+
-+	while (!kthread_should_stop()) {
-+		unsigned long key = get_random_u32_below(CACHE_KEYS);
-+		struct cache_entry *e;
-+
-+		rcu_read_lock();
-+		e = cache_find(key);
-+		if (e) {
-+			hits++;
-+			if (e->value % CACHE_KEYS != key)
-+				bad++;
-+			if (!READ_ONCE(e->referenced))
-+				WRITE_ONCE(e->referenced, true);
-+		}
-+		rcu_read_unlock();
-+		lookups++;
-+		cond_resched();
-+	}
-+	atomic_long_add(lookups, &nr_lookup);
-+	atomic_long_add(hits, &nr_hit);
-+	atomic_long_add(bad, &nr_bad);
-+	return 0;
-+}
-+
-+/*
-+ * Check that a reader finds an entry in both structures or in neither.  One
-+ * commit links an entry into the list and the hash table, and a later commit
-+ * unlinks it from both.  The reader takes the entry at the tail of the list,
-+ * then looks its key up in the hash table.  It checks two things:
-+ *
-+ * - The lookup finds the entry, unless a commit unlinked it meanwhile.  The
-+ *   entry then also shows as unlinked in the list.  An entry that the lookup
-+ *   misses and that is still linked is counted as missing.
-+ * - Once the entry shows as unlinked in the list, a second lookup does not
-+ *   find it.  An entry that it finds is counted as stale.
-+ *
-+ * Each step must see what the step before saw: see "Ordering" in
-+ * <linux/rcu_txn.h>.  The tail is loaded with a load-acquire, which orders
-+ * the loads of the first lookup after it.  smp_rmb() orders each later step
-+ * after the loads of the step before.
-+ */
-+static int cache_tail_fn(void *arg)
-+{
-+	struct rcu_txn_list_node *head = &cache_lru.head.node;
-+	unsigned long tails = 0, missing = 0, stale = 0;
-+
-+	while (!kthread_should_stop()) {
-+		struct rcu_txn_list_node *node;
-+		struct cache_entry *e;
-+		bool found;
-+
-+		rcu_read_lock();
-+		node = rcu_txn_list_prev_acquire_rcu(head);
-+		if (node != head) {
-+			e = container_of(node, struct cache_entry, lru);
-+			tails++;
-+			found = cache_find(e->key) == e;
-+			/* Order the test below after the lookup's loads. */
-+			smp_rmb();
-+			if (rcu_txn_list_unlinked(&e->lru)) {
-+				/* Order the second lookup after that test. */
-+				smp_rmb();
-+				if (cache_find(e->key) == e)
-+					stale++;
-+			} else if (!found) {
-+				missing++;
-+			}
-+		}
-+		rcu_read_unlock();
-+		cond_resched();
-+	}
-+	atomic_long_add(tails, &nr_tail);
-+	atomic_long_add(missing, &nr_missing);
-+	atomic_long_add(stale, &nr_stale);
-+	return 0;
-+}
-+
-+static int cache_writer_fn(void *arg)
-+{
-+	unsigned long version = 0;
-+
-+	while (!kthread_should_stop()) {
-+		unsigned long key = get_random_u32_below(CACHE_KEYS);
-+
-+		/* After an allocation failure, wait to be stopped. */
-+		if (READ_ONCE(cache_failed)) {
-+			msleep(20);
-+			continue;
-+		}
-+		if (get_random_u32_below(8))
-+			cache_insert(key, ++version);
-+		else
-+			cache_delete(key);
-+		cond_resched();
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * Check the cache with the threads stopped.  Every entry of the hash table and
-+ * of the list must be found in its bucket.  The hash table, the list and the
-+ * list walked backward must each hold cache_count entries.
-+ */
-+static bool cache_check(void)
-+{
-+	unsigned int in_hash = 0, in_list = 0, in_reverse = 0, i;
-+	unsigned int count = atomic_read(&cache_count);
-+	struct cache_entry *e;
-+	bool ok = true;
-+
-+	rcu_read_lock();
-+	for (i = 0; i < ARRAY_SIZE(cache_hash); i++) {
-+		rcu_txn_hlist_for_each_entry_rcu(e, &cache_hash[i].head,
-+						 hnode) {
-+			ok &= cache_find(e->key) == e;
-+			in_hash++;
-+		}
-+	}
-+	rcu_txn_list_for_each_entry_rcu(e, &cache_lru.head, lru) {
-+		ok &= cache_find(e->key) == e;
-+		in_list++;
-+	}
-+	rcu_txn_list_for_each_entry_reverse_rcu(e, &cache_lru.head, lru)
-+		in_reverse++;
-+	rcu_read_unlock();
-+	return ok && in_hash == count && in_list == count &&
-+	       in_reverse == count;
-+}
-+
-+/*
-+ * Free every entry without unlinking it.  The threads are stopped, so no reader
-+ * or writer is left.  This allocates nothing, so it cannot fail.
-+ */
-+static void cache_free_all(void)
-+{
-+	struct rcu_txn_list_node *head = &cache_lru.head.node;
-+	struct rcu_txn_list_node *node, *next;
-+	unsigned int i;
-+
-+	for (node = rcu_txn_list_next_check(head, true); node != head;
-+	     node = next) {
-+		next = rcu_txn_list_next_check(node, true);
-+		kfree(lru_entry(node));
-+	}
-+	rcu_txn_list_init(&cache_lru.head);
-+	for (i = 0; i < ARRAY_SIZE(cache_hash); i++)
-+		rcu_txn_hlist_init(&cache_hash[i].head);
-+	atomic_set(&cache_count, 0);
-+}
-+
-+/* Start a thread, or report why not. */
-+static struct task_struct *cache_start(int (*fn)(void *), const char *name,
-+				       unsigned int i)
-+{
-+	struct task_struct *task = kthread_run(fn, NULL, name, i);
-+
-+	if (IS_ERR(task))
-+		pr_err("could not start %s/%u: %ld\n", name, i, PTR_ERR(task));
-+	return task;
-+}
-+
-+static int __init cache_init(void)
-+{
-+	struct task_struct *threads[2 * CACHE_THREADS + 1];
-+	unsigned int i, n = 0;
-+	int err = 0;
-+	bool ok;
-+
-+	for (i = 0; i < ARRAY_SIZE(cache_hash); i++) {
-+		cache_lock_init(&cache_hash[i].lock);
-+		rcu_txn_hlist_init(&cache_hash[i].head);
-+	}
-+	cache_lock_init(&cache_lru.lock);
-+
-+	for (i = 0; !err && i < min(nr_lookups, CACHE_THREADS); i++) {
-+		threads[n] = cache_start(cache_lookup_fn, "rcu_txn_lookup", i);
-+		err = PTR_ERR_OR_ZERO(threads[n]);
-+		n += !err;
-+	}
-+	for (i = 0; !err && i < min(nr_writers, CACHE_THREADS); i++) {
-+		threads[n] = cache_start(cache_writer_fn, "rcu_txn_writer", i);
-+		err = PTR_ERR_OR_ZERO(threads[n]);
-+		n += !err;
-+	}
-+	if (!err) {
-+		threads[n] = cache_start(cache_tail_fn, "rcu_txn_tail", 0);
-+		err = PTR_ERR_OR_ZERO(threads[n]);
-+		n += !err;
-+	}
-+	if (!err)
-+		msleep(duration_ms);
-+	for (i = 0; i < n; i++)
-+		kthread_stop(threads[i]);
-+	if (err) {
-+		cache_free_all();
-+		return err;
-+	}
-+
-+	ok = cache_check();
-+	pr_info("%ld lookups, %ld hits, %ld bad; %ld tails, %ld missing, %ld stale; %ld insertions, %ld updates, %ld deletions, %ld evictions, %ld second chances, %ld retries, %ld lost races, %ld allocation failures; %d entries\n",
-+		atomic_long_read(&nr_lookup), atomic_long_read(&nr_hit),
-+		atomic_long_read(&nr_bad), atomic_long_read(&nr_tail),
-+		atomic_long_read(&nr_missing), atomic_long_read(&nr_stale),
-+		atomic_long_read(&nr_insert),
-+		atomic_long_read(&nr_update), atomic_long_read(&nr_delete),
-+		atomic_long_read(&nr_evict), atomic_long_read(&nr_chance),
-+		atomic_long_read(&nr_retry), atomic_long_read(&nr_lost),
-+		atomic_long_read(&nr_nomem), atomic_read(&cache_count));
-+	if (!ok)
-+		pr_err("the hash table and the list disagree\n");
-+	if (atomic_long_read(&nr_bad))
-+		pr_err("a lookup found an entry whose value is not its key's\n");
-+	if (atomic_long_read(&nr_missing))
-+		pr_err("an entry at the tail of the list was not in the hash table\n");
-+	if (atomic_long_read(&nr_stale))
-+		pr_err("an entry unlinked from the list was still in the hash table\n");
-+	if (READ_ONCE(cache_failed))
-+		pr_warn("an allocation failed, which stopped the writers\n");
-+	cache_free_all();
-+	return 0;
-+}
-+
-+static void __exit cache_exit(void)
-+{
-+}
-+
-+module_init(cache_init);
-+module_exit(cache_exit);
-+
-+MODULE_DESCRIPTION("A cache on RCU pseudo-transactions, its writers under a lock per node");
-+MODULE_LICENSE("GPL");
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
