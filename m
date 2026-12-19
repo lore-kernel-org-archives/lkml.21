@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797681952;
-	b=1z/A8NhrOlNhQBZDY/cRqZxX43kVUA1tDUdTaltkbz7qpDlFdyommXYJveI0tAMNx5g1
-	 c0+vHu5oHJTdW0TdyGxM0/N5DUMRcfCIx5Sdp7q8FQWdm4r63QDR2Jp3XkXwVlVDzkpTS
-	 T+wzytrUvFN5XVyfmaR/JeJoHq9f7fZqjJ9RzYN+VS61/YmSow/9JsSjOmsLi9A9YHxz0
-	 UFPb4PTpXsIWKd+Fl/Mll3iYb7wbzSDN7dwWJhC6pGFStRn1DEVYk8UrGop15/FEpVvKr
-	 AUy2PtHIhmczaYVM1dx1osk5qP6mNhIq08+D2t1PHywjU5T5L7pBTmGyKryrcTAM98Q==
+	t=1797681950;
+	b=UXsuTXS80mzUAxrq72ps0QvCG9kQGid8gDwWFgb/MMqNUCvDH5gAmXOxyyUJuQ3ISyXN
+	 9uOVSTsP6qpwuaLiF8/uTRFtOIa92o0jN8fRLpDsd0NHcPFLD6ttsH1foqO+q5SZtDfVn
+	 I+cXMVg5aKh64So7eEg2pBgZP+fqe0DfDpdwMrpQ0v9ly4KnWm41SJy0AKweUcXgtcfQG
+	 nX/U+zMhAYRjntR8QDxQ0tArz/wJhC81iAbhIFSdHY/H2vfA8x+0lCzlrwHDyB4X4/F1R
+	 pIvz61qb2Zvijsp+bJSjfvQiElJT1dggIEdTj5YGkh/GD7agMGHtdyhEjIZ3pFyLCjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797681952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797681950;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=FeK52dVAnruoSu7tpaFub0Qq9BIIUB5e5bmpZRV190U=;
-	b=apUFdgyRD10HmsKjQereWGLZGLd+ahgGe6MtRBVfFr6wmUvhqRQR0yeqg18c8SLycCZh
-	 R+O1bLZ5KV+bIUpU4DrtWDxIV1ae31EDPCI6pnzCkHq85rXhD47q5GEigjTzN8y0/Cdwy
-	 YvcBidiSF5YLWSkOWuHu7QYjLX0EYMOJbG8XZEpx7msR91EKXG6XepuFBAlSc+YcvuoK3
-	 6Y1FgsJhZcwWxjVhvyk75LtEw9CkWUmjRNPiI2faTpjA/A1m0lzmKDd+KZnQH2/nax9j9
-	 cF1Ug3aFLFexyEaC3QzKTDlZ3Wk1KXXkoiWudG+KWSw03R0NYhBziPrZnw/b8rd/JnA==
+	bh=XU4Mm5/6zf1JDmCuzhlC9rSnUMVjWrHhfmqT8+Y+Aig=;
+	b=YHYsdICJtE7VHk+G65BDd+AvYN8RBChlgjc4Gs/AqG2gJSvMkUqu6NRwTskEHNuaYqtQ
+	 T0WQuOJ/8hBrXcBZFwesDy5qoFS9qt3nL9SSstEP0ZzzGgBObbxb1VKNHMldvhNFqwomm
+	 H7eQenBvmzl2bQ1z4c/3W8Iwoqny5vvUVdtCmY5Rl8KxgqUJIut+FDKhQX+NEeqvRd/zf
+	 8YA3/FHMc0nUAA4E1iPwhzVUW83tLjDQfkKoLuRtlk90dOjxW+zMpOfbKS6IzxOqd6wzo
+	 ohy3Dx5wa45Eeb1g6SdeCaxx2mOqFhH9cllRZ9nsnmy+Y04D4Muzs+75Tc/5uT5hFUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MS6BLfA/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBkDWWKb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFCB60A3819
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4436B606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MS6BLfA/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECDB71F000DD;
-	Sat, 19 Dec 2026 12:05:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBkDWWKb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F971F000DB;
+	Sat, 19 Dec 2026 12:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681952;
-	bh=FeK52dVAnruoSu7tpaFub0Qq9BIIUB5e5bmpZRV190U=;
+	s=k20260515; t=1797681949;
+	bh=XU4Mm5/6zf1JDmCuzhlC9rSnUMVjWrHhfmqT8+Y+Aig=;
 	h=Date:From:To:Cc:Subject:References;
-	b=MS6BLfA/3S9UWUBkxrkgS/XR/qFVO1rMoP1uVNOAL/j1i95Nea+oMLsOXPb82ivvI
-	 10nGkHPjM+/Oy7N4nXYJ5cXG4QlSWKDf7/MOH+UAzi5B+OAz8iN7d9KV0/GQANEztF
-	 QMPUzopp+I+8nF5CEA3iGrzMHvXvlMvzil4xlWtTLrEg3YBgywAhXrMe9jGJrAAKNA
-	 BY0U2Oy9pwxPPl6DYHtxLINZyBYSkBNOjgguZ03r9tEeiw9Qh8iW8wJnRPPrDicofd
-	 dYozXRMXoi3QHtwr6b2P6CSQ9rYm/EGWWRxE1qLHz7HyKyTxfT4ETUSLzywjdbA7VE
-	 TZ6FjKxe3+X5w==
+	b=cBkDWWKblUDt8kgemSultoZE12cFexyaA3BAajh2Oc04db0IKN7qw3cc60EC/FhqQ
+	 3K34I59mASaTvFEftBuqocuDYIpOBG4BcvIvm823p6dM/kqqyX8C/bPkESPM84oPQh
+	 4e1ABJITkPiCrE2EZ3wNNA/VhqqaxaOvo9QAL9XC+t9tgWtzE/dUL9YgVPui7gH2aO
+	 shDM36Ja7pToucALp09uZSl3aSCytesz86umDJKBlWl6cDvuU2dIzaFs0Zm8y8xKO7
+	 P39LqeeKPhYhEoNFQHTQwqw0sgwFde9/T7RzRedXwF+6aN76vBa6gDYYy++eGkBB2d
+	 Q3W1q5Hb2C9Cg==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetCB-00000006Mo3-18X4;
-	Sat, 19 Dec 2026 07:05:51 -0500
-Message-ID: <20261219120551.077151539@kernel.org>
+	id 1xetC9-00000006MiP-0qun;
+	Sat, 19 Dec 2026 07:05:49 -0500
+Message-ID: <20261219120549.009868419@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:36 -0500
+Date: Sat, 19 Dec 2026 07:05:26 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>,
- Liu Zhenlong <dragonliu2018@gmail.com>
-Subject: [for-next][PATCH 12/16] tracing/filter: Avoid redundant strlen() in pointer string filters
+ Kyuwon Cho <kyuwon.cho@skku.edu>
+Subject: [for-next][PATCH 02/16] tracing: Avoid overflow when parsing histogram map size
 References: <20261219120524.122461600@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,110 +66,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: Liu Zhenlong <dragonliu2018@gmail.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-Pointer string filters (char * fields and .ustring) copy the string into
-a per-CPU buffer with strncpy_from_kernel_nofault() or
-strncpy_from_user_nofault(), and then call strlen() on the copy to get
-the length for the regex matcher.
+parse_map_size() rounds the requested size up to a power of two before
+checking the supported bit range. A size above the largest representable
+power of two makes roundup_pow_of_two() shift by the word size.
 
-Both helpers already return the number of bytes copied, including the
-trailing NUL, so it is exactly the length filter_pchar() needs.
-Propagate that value to the matcher and drop the strlen(). This saves one
-linear scan of up to USTRING_BUF_SIZE bytes per predicate evaluation.
+Use order_base_2(), which computes the required order without constructing
+the power-of-two value. The existing range check then rejects the request.
 
-Link: https://patch.msgid.link/20261217080054.7239-1-dragonliu2018@gmail.com
-Signed-off-by: Liu Zhenlong <dragonliu2018@gmail.com>
+Link: https://patch.msgid.link/179620737571.2194197.4195351027285431589@skku.edu
+Fixes: 7ef224d1d0e3 ("tracing: Add 'hist' event trigger command")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events_filter.c | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ kernel/trace/trace_events_hist.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 588215f7252f..a0db7b285831 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -806,7 +806,7 @@ struct ustring_buffer {
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..4ab3baa602ad 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -1435,7 +1435,7 @@ static int parse_map_size(char *str)
+ 		goto out;
+ 	}
  
- static __percpu struct ustring_buffer *ustring_per_cpu;
- 
--static __always_inline char *test_string(char *str)
-+static __always_inline char *test_string(char *str, long *len)
- {
- 	struct ustring_buffer *ubuf;
- 	char *kstr;
-@@ -818,12 +818,13 @@ static __always_inline char *test_string(char *str)
- 	kstr = ubuf->buffer;
- 
- 	/* For safety, do not trust the string pointer */
--	if (strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE) < 0)
-+	*len = strncpy_from_kernel_nofault(kstr, str, USTRING_BUF_SIZE);
-+	if (*len < 0)
- 		return NULL;
- 	return kstr;
- }
- 
--static __always_inline char *test_ustring(char *str)
-+static __always_inline char *test_ustring(char *str, long *len)
- {
- 	struct ustring_buffer *ubuf;
- 	char __user *ustr;
-@@ -837,7 +838,8 @@ static __always_inline char *test_ustring(char *str)
- 
- 	/* user space address? */
- 	ustr = (char __user *)str;
--	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
-+	*len = strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE);
-+	if (*len < 0)
- 		return NULL;
- 
- 	return kstr;
-@@ -856,12 +858,11 @@ static int filter_pred_string(struct filter_pred *pred, void *event)
- 	return match;
- }
- 
--static __always_inline int filter_pchar(struct filter_pred *pred, char *str)
-+static __always_inline int filter_pchar(struct filter_pred *pred, char *str,
-+					int len)
- {
- 	int cmp, match;
--	int len;
- 
--	len = strlen(str) + 1;	/* including tailing '\0' */
- 	cmp = pred->regex->match(str, pred->regex, len);
- 
- 	match = cmp ^ pred->not;
-@@ -873,12 +874,13 @@ static int filter_pred_pchar(struct filter_pred *pred, void *event)
- {
- 	char **addr = (char **)(event + pred->offset);
- 	char *str;
-+	long len;
- 
--	str = test_string(*addr);
-+	str = test_string(*addr, &len);
- 	if (!str)
- 		return 0;
- 
--	return filter_pchar(pred, str);
-+	return filter_pchar(pred, str, len);
- }
- 
- /* Filter predicate for char * pointers in user space*/
-@@ -886,12 +888,13 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
- {
- 	char **addr = (char **)(event + pred->offset);
- 	char *str;
-+	long len;
- 
--	str = test_ustring(*addr);
-+	str = test_ustring(*addr, &len);
- 	if (!str)
- 		return 0;
- 
--	return filter_pchar(pred, str);
-+	return filter_pchar(pred, str, len);
- }
- 
- static __always_inline int filter_dyn_string(struct filter_pred *pred,
+-	map_bits = ilog2(roundup_pow_of_two(size));
++	map_bits = order_base_2(size);
+ 	if (map_bits < TRACING_MAP_BITS_MIN ||
+ 	    map_bits > TRACING_MAP_BITS_MAX)
+ 		ret = -EINVAL;
 -- 
 2.53.0
