@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650071;
-	b=VNrywjHYzKIQo/dlhgciGQrhYfeC19b+/BJn1dAY7MoJA+M3Jh6F/dWM5IIQ7VAvQuBJ
-	 9K6l43mVKmHLIRhrm/VKKkDpnsn0Qbqqmvk2ur3m6A4b+xLwhIvur9NhiuUx0FfHcqmca
-	 VIxzEUswNdVU/kePTSZ8Py7kSCvnxrARRghv2R1yM+LkI8ndpOKRQRI56KN0dTMQ1PZD1
-	 k3WihGsGK72y10kgwxcnLKMNF0k9eB1NWj73ld4qPlOQTeKAKIOU4DcRhiYOQaqH4Le8o
-	 URfM+wevTX7lw5vpC2RDyHUm21hSQGZvSJ7DG7fuBX8pAmEEsnZdKzfNpgZvWSYo66Q==
+	t=1797650236;
+	b=TINRzEomNY/Bp35VAg2tJHga5xU17dqg9p0I2buAXfG9rEaD1BDRrz7uyzPJT5Z/2Has
+	 Z/OdfTaaA+Rr5E3FOiXZRHYjMNPgbrQLI02rZJ9QDSq2AmyW2gGOFlROwjnNqlnugItHT
+	 hjCA56+N/2dxvUyzq4ZcG9VKxZz0oihWE2rrqeRgHLSo7cGqQ33Ld2QVRsJKv35e573kz
+	 uXYbe8smitQZ3o46wDvmOGUzvln6Ldz1qXn1WAUwctcA6Z/mZlydKNKN/jkb8Vtc78waK
+	 UpDShpb9AhqfhvM/FEELKuJvqbXJbXj2TBy03mMyw3DPoSiRdPRKyGWsR/TnNwZoTZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650071;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
-	b=e4ZY3iQ0XfedOw7u+u0kz0/d2O5RpGQ657uz5KyDu2t1TNHfvU8DJOn75kBAu2jeJg+H
-	 qrdMUWZ5dQZnilzBgqxCXR2ZYf0l4Y6l09L5jSFp3n5g1E1g+T5vM+gnfgZcvGPb3gtDI
-	 kgsQsP820QZxXMeCPZ1JBJnWJpa094IsgFzO3Pp0O/yQD5BYp9cjdB9nB4y5/ArASYrng
-	 n+iYx7yzC8A8hp+wPc0vkoNOfQH7q0siJP4Uiq1M3akeWjfvhQdwoalZ21i2bdDxwz26B
-	 YuNqZvx/3RkVNJ/F5U01Uf6v7xbSpK6sJT64TMV+QVTn0ZydRZPK2VOeBsynrHnG04Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650236;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=ttm+GCr8Sq200wMDeI+HvLWasacyUe4FAfecetTum5k=;
+	b=IqY+9XQ2W6pzKkbQePXQbwcWnOPS0HdNrrspSwVeY+n1D12ubTIa4pf1CTYnPWtemwsX
+	 CbGQRZW62p1KSLCUGrC7Fbs8XPj1eqWNV+Mq11tJ8XRD48WcMXzN3usvnYqnrcjs1Xfzg
+	 mkPhyrtxwgHc5EJq2Gy2JE/Rap0naBEc6cIKX+y+LoJl2mevLmTiaXD7Fm9KeftYP3nOh
+	 FMC15dH7HCH93Gn1lOzuuvfuJOkYZ6n3pfFFg3tK9zdrHq7m+TllAQEodlO4mvF6GaTV2
+	 8VITGfkFKka3aI470GOPUkjgq2IA8fJRKt0hqUHLTa35IPAtv56kBP21UeDTj6vlZjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j/KX75qp";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=nnr82dyl;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F3E606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F3E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798A0606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798A0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j/KX75qp
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386ab9ab619so4465438eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:14:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797650071; x=1798254871; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
-        b=j/KX75qpYuIyUhNyx+0GUEBIisFMaV0dUWELk6Di4ZpdHyaaT31OnmnCdfvR8Br76W
-         05fEOtr6kAvOXzSHnn9yXP+iFaBFB4Wl9Fh8GsLlIhgCljyKpl5BbFtuLIrg/eR9C1xC
-         2l1RHGDRuFp3B+hdvbs6RKSuZL5imekLZgYQzlCS97W/gRxaL5ATbB1JVcCNmOvnXjhG
-         /tHe9U8lecoEQj7NgjYm8ZTUi05HvtIxzRyclhdedq8NGLdejPZFS5/wfKqLTaWlB7Ch
-         ItBLe3aBCwT/7jN4aZMNmlYiRcmWXSgu1UNKv+INxocDeNAqLmNC9r6+TzFT7WFtjGjr
-         wmGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797650071; x=1798254871;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VZeniQJ8d6aHe0i2CZp/hU9gJOkkoxVxoA/jBm4Tyjs=;
-        b=wopaZ5KKXCdMfoXiBeIxhnMQ1iEgaBr6u/HF0++1CMlvWkG8dBSNHG9ZAl26McShMb
-         CegzEuTTeKlMOzP3UxHLIEZMslFqRxFew1cktAF+yQ+rhZfkPLc20R8pYscwcCLurQ64
-         QqQr/isCyg4AHgw/m2XP2O+RMiZnxQiIjeU2hBj82PdfUB1ysbreq4saSFgZu9sUMb4V
-         r+zBT7nIfjU38deHd/XLevlZzEMG1xx7YCcC50P+Y+fMd/8adWh6k6bx8UPHHQ9KBuvo
-         9cutZCMpNTele9Qz4qN8RIj+6CMf5Mi0dTOkO8l+qPJco8acrzV8Sin2ANdlD0RMIRl5
-         xJEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdXgm9KedyshJhHqnaGmwXEVwclddXIYvfwR4gQY2Hw4veoJXcOlpHwp71GQ3pp7bSFM9Gen1/PIDweFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGG4EtBQaO3GRhyoXb50aXDHbx6sbFiwykpcH4NtZC7p8br6a/R
-	tf2csjhMhyThLs+0T8eHXQS1ZNw4RKc66cgerNacrq+u4Ai0XJdAJ2ae
-X-Gm-Gg: AZFdTZd4XTymp86EufohPSuOblNln3qOvMbWjPj+7wJm9cpT+0dsJycbafEmPkbJT6S
-	c97ZZPxCPuDkxlMytzKurV9ki25g/gb8gzgqGD4pyoh+N6J07HdPfMWtCVebaeysRDPAAZC+YDh
-	WkhE9g2wuSSNnLiGg7HDAuxxBcGuLQRZDgmfwT3sRChO+GnlWEd0P3ayDFLaH7hOkunKEti1rmq
-	D/1fgl/PnyknGC5tEzxMenadfJXC4qsbR3Xvhpt6A5uo4TcXWPnC395KFiGQKU/i9ySPSN3Bg8G
-	fYSaEW68TAAtlU72utn13WwbAef07KZomQSVe3mtOH4AxGiyBTwi/C0p/DTvDXxRn5y+csiNZNK
-	JEEecZem75p+BuYx6Fn44Oik3XYooOscRkwMVF3Jh36F0wzNoU78YW4I9NbHS+J2ILDjgRoM3Bo
-	xbc27XrYGox09OVW1cNE4BEQAIEz1HqVMdgsu23KH8DFXpi7eyuL7+8VUVfgHpi6U/kR1sH1MrQ
-	J8JAP6TIvGyuooNVp39wx52AbpCVPMICR3k7Cz4K7HGfO9puXZe7HmfzfR/+0QmWHzYY7m/B6FP
-	RnfpdWWdOqg5Dbji8EWFknva0Y8dImjAkVxlZO+XU4Qgs+/HESxBe8lD7IFu4snPX1226r1q9gY
-	Yv6d3PbGTSgf18ryEnJkATTiJO4k=
-X-Received: by 2002:a05:7300:5381:b0:387:4ec4:82ab with SMTP id 5a478bee46e88-38a9cd890d3mr503661eec.3.1797650070486;
-        Fri, 18 Dec 2026 19:14:30 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm1507554eec.2.2026.12.18.19.14.27
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 19:14:29 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ext4: sync pending zeroed EOF block before extending direct I/O
-Date: Sat, 19 Dec 2026 11:14:19 +0800
-Message-Id: <20261219031419.24008-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=nnr82dyl
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id ef3cxOALDAR1iekwex8gZ0; Sat, 19 Dec 2026 03:17:16 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ekwdxzf7b4QrnekwdxLnFH; Sat, 19 Dec 2026 03:17:15 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b25f73b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=QyXUC8HyAAAA:8
+ a=_jlGtV7tAAAA:8 a=PJl8W5u18f7wKe7CS-cA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ttm+GCr8Sq200wMDeI+HvLWasacyUe4FAfecetTum5k=; b=nnr82dyl6Zbp
+	nLjAHuogcXYpfj1757MdRAs8r4B80GXMCYOgcXHHBzxFV64uBjaRgxEC3MtPycBdCn7/Z9Gf6fkbY
+	desiD5sbzRktHkS5fI7Mcv+NZfNGplOG880RiHYR/RFr6z0jp4aY3bxTXEuI4gIdAwGUaPe9CoXug
+	yXGCk3KblZA6w+EKHnrfqGjbo+ePYgnIkByTbepdlCJv9/WYUnieKHZcMEMpCxnhHu/+cULuiu31c
+	xGxNmuiW2OBDWOsz89+etsHlMy0hTHfrrwLBl3lIyPhY8XX1HtHWRqCGrQI36pYESlTZheG4mAPir
+	DJlqQTp8976+AtyTA7L6iQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54744)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xekwc-00000000x4a-3pCc;
+	Sat, 19 Dec 2026 08:47:14 +0530
+Message-ID: <05e3d88d-198b-4b6a-ba0e-596f8bafb52b@roeck-us.net>
+Date: Fri, 18 Dec 2026 19:17:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,81 +76,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] MAINTAINERS: Add Ricardo Neri as coretemp maintainer
+To: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Cc: Aveline Noir <jm5905938@gmail.com>,
+ =?UTF-8?Q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ricardo.neri@intel.com
+References: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xekwc-00000000x4a-3pCc
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:54744
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJuEogiHQr/bnF6wrR4HIxn9163I5B+xHXwv5n3ONYoJ6Hlw9f5RF/P7W1vVjbKVnAp61Ui2AG8ht29Oh3Q5U3sV/mkWFIqt5RWUJrm0eWVGaDYsdXmY
+ HtBViIqsottVsCV4KXGSw5V9N1jYXj51UHCMJH3J39HRnC1G38NlEzeCbo+vyg78Bwty82d5n9qEbYiSBOA9VmHlYCLJHV/9LSIQhMcU9t6unFxLqGRi0gfF
 
-In the iomap buffered I/O path, zeroing an unaligned EOF partial block
-(e.g., during truncate or fallocate) sets
-EXT4_STATE_DISKSIZE_GROW_PENDING so that ext4_update_inode_size() and
-ext4_update_i_disksize() defer advancing i_disksize until the zeroed
-EOF block has been written back.  Operations that create or shift
-written extents past i_disksize (such as collapse_range and
-insert_range) must therefore flush and wait for the pending zeroed EOF
-block first via ext4_iomap_sync_zeroed_eof().
+On 12/18/26 17:29, Ricardo Neri wrote:
+> The coretemp driver supports only Intel processors. I work at Intel
+> and can test coretemp changes on many Intel processors and check the
+> driver against their documentation. I have contributed to x86 since
+> 2014, to the scheduler and Intel thermal management since 2021, and to
+> coretemp since 2024.
+> 
+> Add me as a maintainer alongside Aveline Noir and Asaf Nuri
+> Bertizlioğlu to share the review and testing of coretemp patches, in
+> particular for new processors.
+> 
+> Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
 
-Extending direct I/O in ext4_dio_write_iter() currently misses this
-synchronization.  iomap_dio_rw() only writes back and waits on the DIO
-range [offset, end), so a pending zeroed EOF block outside that range
-is not awaited (even if writeback asynchronously submits it via
-ext4_iomap_wb_submit_zeroed_eof()).  The direct I/O mapping path in
-ext4_iomap_alloc() may allocate initialized extents beyond EOF, or
-ext4_dio_write_end_io() may convert unwritten extents to written.  If
-the pending EOF bio has not yet completed, ext4_handle_inode_extension()
-sees EXT4_STATE_DISKSIZE_GROW_PENDING set, leaves i_disksize unchanged,
-and still removes the inode from the orphan list.
+For my reference:
 
-After a journal commit and crash recovery, the inode has an initialized
-extent beyond i_size (reported by e2fsck as an i_size mismatch), and a
-subsequent extending truncate exposes those bytes instead of zeros.  For
-O_DIRECT|O_SYNC writes, the syscall also returns before i_disksize is
-updated on disk, losing the extended file size across a crash.
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 
-Fix this by calling ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX) in
-ext4_dio_write_iter() when extend is true, before starting the orphan
-transaction.  At that point exclusive inode_lock() is already held, no
-journal handle is active, and IOCB_NOWAIT has already been rejected in
-ext4_dio_write_checks().
+I'll apply this patch after the commit window closes.
 
-Fixes: ee6539fc9eb0 ("ext4: defer i_disksize update while DISKSIZE_GROW_PENDING is set")
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
- fs/ext4/file.c  | 10 ++++++++++
- fs/ext4/inode.c |  2 +-
- 2 files changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fbe55721f..42809646e 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -661,6 +661,16 @@ static ssize_t ext4_dio_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	count = ret;
- 
- 	if (extend) {
-+		/*
-+		 * Persist any pending zeroed EOF block before allocating or
-+		 * converting written extents past i_disksize, so that
-+		 * ext4_handle_inode_extension() can advance i_disksize before
-+		 * removing the inode from the orphan list.
-+		 */
-+		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		if (ret)
-+			goto out;
-+
- 		handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
- 		if (IS_ERR(handle)) {
- 			ret = PTR_ERR(handle);
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d856..1e43d4177 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4973,7 +4973,7 @@ static int ext4_block_zero_range(struct inode *inode,
-  *    Defer the update. The file size will be updated to i_size by the
-  *    end_io handler once the ongoing pending I/O completes.
-  *
-- *  - Insert range and collapse range operations:
-+ *  - Insert range, collapse range, and extending direct I/O operations:
-  *    Wait synchronously for the relevant I/O to complete before updating
-  *    i_disksize.
-  */
--- 
-2.53.0
+Thanks,
+Guenter
 
