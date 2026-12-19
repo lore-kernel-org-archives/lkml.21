@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682196;
-	b=bprO84GkQfg5Z3sQA7AFPJfQJzDggPOguXsK6KTDMsi+CgZLDnNYGghjmm2iLL97Ocqh
-	 jiIzpjBAIq3Hzs4nXzganL8tHrDqRy8Kdp3vnqlHIIhgZgR49X1znnUX0XBjF5GCTwoD3
-	 PMQ1Wxz8BWZMaM7X8ZG27plNz6BW6cWhioD50YNBUIPcBUMt29mdrtmhAitqHV0vPrd08
-	 wnEvtr8cHSkBL2MBvFMXJdQpVzR9kI5vCC2v++/H2jjWBhKRtbXoABjyIsc51Lb2vGsSs
-	 COyqvW/iAj70ypEbq996CicDmf70qbqWxllxrkBg92uZ70l9FVK1FeUT8h2qoUk8wnQ==
+	t=1797682266;
+	b=tzPnPS6dcrNZaY33SyQ+TFKWIap2dvzYWZaKFt5Dot2Vx8CgQ9gv4T62q62vpprFWDm4
+	 dDfC5sN6LxwxFW4ANoOkCMs9TpvSUE0cvwtt9TgMWhmVUMWZGOdTHBBVhLS3CKElkkA+0
+	 fO2p8L9E68MuavQZoonx/3JCNHK2/HZOLGsONxPnxVgj/iE76YTMKaiXvKjIvRd7NlgfM
+	 iFD4Dkk2HaPFjbLdbjNQbCPmohJwF4jGJw/s27KHzoqquzdIhITPqaGLKN1HAgSS/E/Mx
+	 YkWPGbVtWwFXiNe7/1Nn0ehVzpbVZIitAUGv+Gu2mo6sl9avkmJ1O/5IIW/Eihxs55w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682196;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=I4q4fK5SdJsln3APD0b3AEHNiUb/UA1VubKXBVP0tgY=;
-	b=JtBJPkmAU+ADIDSBJDS2jThJjMvyN+LwEXD4nFI0EpTTZJ5JuWn72BMSKQKEaU9sgi6T
-	 treocXSLwIHfkBB8F9XsA6w7ui6PNt4nA/f7PaUN8q1r3qpy10BSt+bv7hW0tG/DtRRYr
-	 GVYYTXf6xQIqt9I2OnUwKC2rmTdn4P16eU4x3gVe29ReA/1uhCQolzBwSuyko2qHh3fh9
-	 fDyJYmCdFDDoHWtI7REmYQG01w4IoAURPEceYxdWhZ2DB74ptOIljuVPlL6KSkaH9C2pu
-	 JwaVwEeGsX9PAdFrNUx9ARLeQ3HBjVrR4tSOc5ozMinvMX0hmOlPoFvWtLTsYCjZItg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682266;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7JeMfsG8RRj+h2jFJMu2sU7sOQcykcUT7pL4U1fGQ5Q=;
+	b=sN5bJq8ye703TXpUStkOqyXnFnVtHGixtGE80KNdJC2UW8vbgyX/02No2LN5LET+t+hy
+	 NivSbzTALvNQw4fbVKLt5cl6JGx9tIM1hs8PLlaVBewxlQKtZhUf02i322rfxFgf4bplG
+	 Q/LV1chyaB+ahnu+F4QBpqizc0Wo9zD/QbbLrmZnbyLjJGGYLI5idFUGlbzd1b261/KHe
+	 tapK3b+hewoQq4Q6rkkTubs8SBWvjuYtDjZt+OMxLOFBMXnxYC69ZHZHf0OTt8SToKvGo
+	 R5+w19b7GFZ7984aVJHQBzNZiDkt+T+B0eJj2Z/HrKDDCD5VEA67gg1opW6oT3YXFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=FDIkZNg2;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHuUpxVU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D5C606A32F;
-	Sat, 19 Dec 2026 12:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9D5C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2EE2606A32F;
+	Sat, 19 Dec 2026 12:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=FDIkZNg2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797682179;
-	bh=I4q4fK5SdJsln3APD0b3AEHNiUb/UA1VubKXBVP0tgY=;
-	h=Mime-Version:Subject:From:Date:Message-Id:To;
-	b=FDIkZNg2OvS/IrMj8azOF4MNhkC+DN6yfcD3ohF3IfGztDotAr0A5DTz5IKvTjNOl
-	 de8jC46j4EA3SixYGjr337KpsKCH4tWmkWkjxCLjil2y5c1G+wEdcc+QiPBSfwILIA
-	 8eYBId7/pPBWUXQ2s5K2LRdwFsKPI+p2RxRG76GQ=
-X-QQ-mid: esmtpsz16t1797682177t9d5d8249
-X-QQ-Originating-IP: nK0BaoOUvNdK5uz5hdDZCI9w5bodgS1f6YgRK/UNUa0=
-Received: from smtpclient.apple ( [114.94.184.153])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 20:09:35 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5487651857071892169
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHuUpxVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE9721F000D9;
+	Sat, 19 Dec 2026 12:11:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797682266;
+	bh=7JeMfsG8RRj+h2jFJMu2sU7sOQcykcUT7pL4U1fGQ5Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VHuUpxVUb1D+0NRDBsChU0Kx/yuXflCfArvDTM6XHnkIZQLZLJmY8m6TPoZ2VKGGh
+	 /yWzvB75lKMe1do5+VaFWNa8czEI/gKFSFWWH2kze4Ye3mL7CWzdM7oHxD0pFcusFx
+	 VZPORgRHV1CzC8YCHj8cmy3TTfF5ls1EsYIGjEVY63reXQlYpD4MN1XTjXqu1SckaV
+	 GjrougiRlofxWGHBgW+kSHKSwh0msopA60qG/ToNVirqNmZ3mnUyqiKbwaA3cx71ot
+	 CRE96WLJ3l2WJGE47zJfN3m56dHQUJcVqr0zFgFUQ+EtddbkyTLWXvKIbwIWnVWglz
+	 Wb/p0SmxBFssQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update failure
+Date: Sat, 19 Dec 2026 21:11:02 +0900
+Message-ID: <undine-1797682262924155206-2a675b4abeed0efb@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261218191904.1532531-2-bestswngs@gmail.com>
+References: <20261218191904.1532531-2-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,171 +57,342 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
-Subject: Re: [BUG] nilfs2: slab-use-after-free of nilfs_root in
- nilfs_permission()
-From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-In-Reply-To: <cb8aa2d85d6d0df06ba0679681663b8185d0bc4a.camel@dubeyko.com>
-Date: Sat, 19 Dec 2026 20:09:25 +0800
-Cc: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
- linux-nilfs@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DB990D98-2B3B-4714-BE8B-339944FD08EA@m.fudan.edu.cn>
-References: <2F6D1D4E-9229-46C8-A1A3-75982002E6EA@m.fudan.edu.cn>
- <cb8aa2d85d6d0df06ba0679681663b8185d0bc4a.camel@dubeyko.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.1)
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: ODRYyT/nCjpGKvj7E07fJMq+ClehVl0HEEab85bJKmvuhMr6sibebUHu
-	jruJ9IudxPMxJ1AT8LTpE6FEzYiqEvKHgRJLA4F+oYfazLXKdnwCWRZ+yUvDh5putsddyUn
-	s6I7HEoAW2Wb8oUgGW+B57tuXLVLQJHSqqKcMCndXDUAsjF2dBDM/c1CsCLnpNaFm3/wpa0
-	68vzcBUgCuc4G6DPaaoy+A906O03j3EcLwRZ2u9LnMsSzUsbN7QjwCNPwnhlY21nTacco4R
-	nSKPffkpTJGZXAtLQsRPIXif+xCgKVZwIXzBNnodm6SS8M/fwreHuFu1P+dkWvZrQidr/co
-	/mCVMQRY5ZcgoSMLnErL7ZDtiIsCgLwqlRqZ2SVvuSz7qc1Bt9HKIvg4c72PM6N1oR3GtRN
-	4LELBMEdHc9sqkEcHghCM79TV4zfoi5gZB9vTHFxRihkNXEg8baUSg7P+CugjccTXvHxmyE
-	F2HXBkkwMHJNm8kxmihRn4p0Eq5v2HhRksgKdH3LN6Yg5TnKE2IlNEHlXk9yxW2S1u+K+XF
-	yCUssBzLSIDwau2TVWWe722R7uuCOsoFb02nNLGuIlJeq6cjn8wHXejU8OkfQb2ImnQDlOq
-	xRYMdeXLqCouxdN4S3a38wnxR8MI8LGMbw/Rxvi664nfdBrDENBllCRja4D1Q5LisKTdnBm
-	FtjBFKr6xUL4wRD40Mg8fcH/6EpvlD6lnGYw1P073EnceIbtLfegp3aS7M3o8/hueyKZRpK
-	mfAJVezYnd5c0HehX0TVmIqvHjuAMVwLgTZcZk1TNalRiP4VCDTZZ4+7GgIZPjPAJvBfwG+
-	qhfvmxYr8sF/JfKwb82grgL0wBOUDcxoqYAaQ45rhMjjqPejy5GhxR8+8pTQZqAmAzfujHO
-	7bii+8bjiUtS0Z3CSf1Iw2fDusjo6Qfs+aiWp8j2/+k4/WHogpp3WtpYUzNcfSXdzjNaazn
-	YUY2ncAIVIF3Hl6Y0kJytJPV2et/8KqDICBzqrZaRZWqA5/iEMOIjIdEhF6S6Q7HlgxHomu
-	mTURjaDf9Tz5PuixlQ1ThdGnVotLLwb5CbNbZijqc0ehJul5TX
-X-QQ-XMRINFO: M/715EihBoGSBx7R9ipLWLNLWHKpnYseTQ==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Slava,
+On Fri, 18 Dec 2026 11:19:05 -0800, Weiming Shi <bestswngs@gmail.com> wrote:
+> An allocation failure during graph unregistration can leave a removed
+> subop marked FTRACE_OPS_FL_ENABLED. For fprobe, this blocks filter
+> cleanup and can crash a later registration.
+> 
+> When another graph user remains, unregister_ftrace_graph() removes the
+> subop from fgraph_array[] and calls ftrace_shutdown_subops() to rebuild
+> the manager hashes. If rebuild_hashes() fails, the subop stays off the
+> manager list. If ftrace_update_ops() fails, it is added back. Either way,
+> FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed pointer stay
+> set.
+> 
+> ftrace_free_filter() then warns and keeps the filter allocated. After the
+> last graph user is removed, enabling the fprobe again follows the stale
+> FTRACE_OPS_FL_SUBOP state and rebuilds the manager hashes for an empty
+> list. rebuild_hashes() leaves both output pointers uninitialized for an
+> empty list, so ops_equal() dereferences one of them and crashes.
+> 
+> Using failslab to fail an allocation in ftrace_shutdown_subops():
+> 
+>   cd /sys/kernel/tracing
+>   echo tcp_v4_connect > set_ftrace_filter
+>   echo function_graph > current_tracer
+>   echo 'f:poc udp_sendmsg%return' >> dynamic_events
+>   echo 1 > events/fprobes/poc/enable
+> 
+>   echo 0 > events/fprobes/poc/enable   # failslab injects -ENOMEM
+> 
+>   echo udp_sendmsg > set_ftrace_filter
+>   echo 1 > events/fprobes/poc/enable   # fails with -EBUSY
+>   echo nop > current_tracer
+>   echo 1 > events/fprobes/poc/enable   # crashes in ops_equal()
+> 
+> Oops: general protection fault, probably for non-canonical address 0xdffffc0000000802: 0000 [#1] SMP KASAN NOPTI
+> KASAN: probably user-memory-access in range [0x0000000000004010-0x0000000000004017]
+> RIP: 0010:ops_equal (kernel/trace/trace.h:1011 kernel/trace/ftrace.c:3416)
+> Call Trace:
+>  ftrace_update_ops (kernel/trace/ftrace.c:3464)
+>  ftrace_hash_move_and_update_subops.isra.0 (kernel/trace/ftrace.c:3795)
+>  ftrace_hash_move_and_update_ops (kernel/trace/ftrace.c:5096)
+>  ftrace_set_hash (kernel/trace/ftrace.c:6007)
+>  ftrace_set_filter_ips (kernel/trace/ftrace.c:6021 kernel/trace/ftrace.c:6770)
+>  register_fprobe_ips (kernel/trace/fprobe.c:290 kernel/trace/fprobe.c:1020)
+>  register_fprobe (kernel/trace/fprobe.c:979)
+>  ...
+> Kernel panic - not syncing: Fatal exception
+> 
+> ftrace_shutdown_subops() now detaches the subop on both failures and
+> clears FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed
+> pointer. rebuild_hashes() initializes both output pointers to EMPTY_HASH,
+> so an empty list is safe. A failed manager update may leave old or
+> partially updated hashes, but they still cover the remaining subops.
+> Direct graph calls stay disabled until a removal succeeds and leaves one
+> user or a new first user registers.
+> 
+> Clearing FTRACE_OPS_FL_ENABLED lets callers free the filter. Graph
+> callbacks access the operation and filter with preemption disabled, so
+> callers must wait with synchronize_rcu() before clearing saved_func or
+> freeing the filter.
+> 
+> unregister_ftrace_graph() is split into start and finish helpers and
+> still calls both synchronously. unregister_fprobe_async() cannot wait for
+> the grace period, so fprobe detaches under fprobe_mutex and queues the
+> finish step and filter cleanup on system_dfl_wq. Graph-backed
+> registration flushes that work outside fprobe_mutex before reusing the
+> shared operation.
+> 
+> Fixes: 0ae6b8ce200d ("ftrace: Fix accounting of subop hashes")
+> Reported-by: <co+bba0c6b49150bef3@bugs.sh>
+> Assisted-by: LLM
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 
-Sure, I looked into the nilfs_root refcounting and just sent a patch
-for review.
+Thanks for updating! This looks good to me.
 
-Regards,
-Kun
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-> 2026=E5=B9=B412=E6=9C=8819=E6=97=A5 06:25=EF=BC=8CViacheslav Dubeyko =
-<slava@dubeyko.com> =E5=86=99=E9=81=93=EF=BC=9A
->=20
-> On Sat, 2026-12-19 at 01:27 +0800, =E8=83=A1=E7=84=9C wrote:
->> Hi Ryusuke and Viacheslav,
->>=20
->> I hit a slab-use-after-free of struct nilfs_root in
->> nilfs_permission()
->> on next-20261217 (4ec6bc80cce1).
->=20
-> Thank you for the report. Would you like to fix the issue?
->=20
-> Thanks,
-> Slava.
->=20
->>=20
->> In the reproducer, a nilfs_root allocated via
->> nilfs_find_or_create_root()
->> on mount gets freed when drop_caches triggers inode eviction
->> (nilfs_evict_inode -> nilfs_clear_inode -> nilfs_put_root at
->> fs/nilfs2/the_nilfs.c:951). A subsequent linkat() call still reaches
->> nilfs_permission() (fs/nilfs2/inode.c:926) on an inode holding that
->> dangling i_root pointer and performs an 8-byte read of root->cno from
->> the freed 192-byte object.
->>=20
->> Tested on:
->>   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
->>   x86_64 QEMU, gcc 11.5.0
->>=20
->> Config & reproducer:
->> =20
->> =
-https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
-217.config
->> =20
->> =
-https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_permission/=
-repro.c
->>=20
->>   gcc -O2 -pthread repro.c -o repro && ./repro
->>=20
->> KASAN report:
->>=20
->> BUG: KASAN: slab-use-after-free in nilfs_permission
->> (fs/nilfs2/inode.c:926)
->> Read of size 8 at addr ffff88800ffa3100 by task poc/247
->>=20
->> CPU: 0 UID: 0 PID: 247 Comm: poc Not tainted 7.4.0-rc7-next-20261217
->> #1 PREEMPT(lazy)
->> Call Trace:
->> <TASK>
->> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->> print_address_description.constprop.0 (mm/kasan/report.c:378)
->> print_report (mm/kasan/report.c:482)
->> kasan_report (mm/kasan/report.c:595)
->> __asan_report_load8_noabort (mm/kasan/report_generic.c:381)
->> nilfs_permission (fs/nilfs2/inode.c:926)
->> inode_permission (fs/namei.c:583 fs/namei.c:654)
->> may_linkat (fs/namei.c:1347 fs/namei.c:1387)
->> filename_linkat (fs/namei.c:6107)
->> __x64_sys_linkat (fs/namei.c:6139 fs/namei.c:6134 fs/namei.c:6134)
->> </TASK>
->>=20
->> Allocated by task 247:
->>  __kasan_kmalloc (mm/kasan/common.c:412 mm/kasan/common.c:429)
->>  __kmalloc_cache_noprof (include/linux/kasan.h:268 mm/slub.c:5750)
->>  nilfs_find_or_create_root (include/linux/slab.h:984 (discriminator
->> 2) include/linux/slab.h:1305 (discriminator 2)
->> fs/nilfs2/the_nilfs.c:886 (discriminator 2))
->>  nilfs_attach_checkpoint (fs/nilfs2/super.c:560)
->>  nilfs_get_tree (fs/nilfs2/super.c:975 fs/nilfs2/super.c:1269)
->>  vfs_get_tree (fs/super.c:2171)
->>  fc_mount (fs/namespace.c:1295)
->>  do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
->>  path_mount (fs/namespace.c:4508)
->>  __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748
->> fs/namespace.c:4725 fs/namespace.c:4725)
->>=20
->> Freed by task 247:
->>  __kasan_slab_free (mm/kasan/common.c:267 mm/kasan/common.c:299)
->>  kfree (include/linux/kasan.h:240 mm/slub.c:2807 mm/slub.c:6704
->> mm/slub.c:7014)
->>  nilfs_put_root (fs/nilfs2/the_nilfs.c:951)
->>  nilfs_clear_inode (fs/nilfs2/inode.c:829)
->>  nilfs_evict_inode (fs/nilfs2/inode.c:843)
->>  evict (fs/inode.c:832)
->>  prune_icache_sb (fs/inode.c:874 fs/inode.c:1035)
->>  super_cache_scan (fs/super.c:312)
->>  do_shrink_slab (mm/shrinker.c:452 (discriminator 12))
->>  shrink_slab_memcg (mm/shrinker.c:569)
->>  shrink_slab (mm/shrinker.c:647)
->>  drop_slab (mm/vmscan.c:374 mm/vmscan.c:392)
->>  drop_caches_sysctl_handler (fs/drop_caches.c:68 fs/drop_caches.c:51)
->>  proc_sys_call_handler (fs/proc/proc_sysctl.c:717)
->>  proc_sys_write (fs/proc/proc_sysctl.c:743)
->>  vfs_write (fs/read_write.c:580 fs/read_write.c:672)
->>  ksys_write (fs/read_write.c:724)
->>  __x64_sys_write (fs/read_write.c:735 fs/read_write.c:732
->> fs/read_write.c:732)
->>=20
->> The buggy address belongs to the object at ffff88800ffa3100
->> which belongs to the cache kmalloc-part-01-192 of size 192
->> The buggy address is located 0 bytes inside of
->> freed 192-byte region [ffff88800ffa3100, ffff88800ffa31c0)
->>=20
->> The buggy address belongs to the physical page:
->> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
->> pfn:0xffa3
->>=20
->> Memory state around the buggy address:
->>  ffff88800ffa3000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->>  ffff88800ffa3080: 00 00 00 00 00 fc fc fc fc fc fc fc fc fc fc fc
->>> ffff88800ffa3100: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->>                    ^
->>  ffff88800ffa3180: fb fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
->>  ffff88800ffa3200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
->>=20
->> Note: this was found using automated testing with LLM assistance=20
->> and manually verified on next-20261217.
->>=20
->> Regards,
->> Kun Hu
->=20
+Thank you,
 
+> ---
+> Changes in v7:
+> - Track pending fprobe graph cleanup with fprobe_graph_cleanup_pending
+>   and fprobe_graph_cleanup_seq under fprobe_mutex instead of work_busy(),
+>   and add a blank line before fprobe_graph_cleanup_workfn().
+> - Rebase 
+> - v6: https://lore.kernel.org/r/20261215164349.2472870-2-bestswngs@gmail.com
+> 
+> Changes in v6:
+> - Keep guard(mutex)(&fprobe_mutex) in register_fprobe_ips() and add
+>   comments noting that fprobe_graph_wait_cleanup() may release
+>   fprobe_mutex.
+> - Drop the extra ftrace_shutdown_subops() comment and simplify its
+>   non-final hash update.
+> - Rebase onto 09a36f3815fa.
+> - v5: https://lore.kernel.org/r/20261206113738.2307040-5-bestswngs@gmail.com
+> 
+> Changes in v5:
+> - Flush fprobe_graph_cleanup_work outside fprobe_mutex in
+>   register_fprobe_ips() and queue it on system_dfl_wq instead of
+>   system_percpu_wq.
+> - v4: https://lore.kernel.org/r/20261203103722.3018885-3-bestswngs@gmail.com
+> 
+> Changes in v4:
+> - Rewrite the commit message for clarity and show the reproducer
+>   commands directly.
+> - Rebase onto 0df89587a56e.
+> - v3: https://lore.kernel.org/r/20261201042523.444837-2-bestswngs@gmail.com
+> 
+> Changes in v3:
+> - Replace the Tasks RCU waits and "RCU not watching" comment in
+>   unregister_ftrace_graph_finish() with synchronize_rcu().
+> - Drop the fprobe_graph_registered check in fprobe_return() and the
+>   WRITE_ONCE()/READ_ONCE() wrappers on fprobe_graph_registered.
+> - State in the changelog that the hash update failure only occurs on
+>   -ENOMEM (triggered with failslab) and drop Cc: stable.
+> - Rebase onto 4dce97c6c265 and refresh the decoded trace.
+> - v2: https://lore.kernel.org/r/20261122155620.319722-1-bestswngs@gmail.com
+> - v2 reproducer: https://lore.kernel.org/r/20261122155620.319722-2-bestswngs@gmail.com
+> 
+> Changes in v2:
+> - Merge the dependent teardown and graph-reader fixes.
+> - Defer the fprobe callback wait and filter release to a worker.
+> - v1: https://lore.kernel.org/r/20261103175832.3374540-2-bestswngs@gmail.com
+> 
+>  kernel/trace/fgraph.c          | 33 ++++++++++++++++++++++------
+>  kernel/trace/fprobe.c          | 40 ++++++++++++++++++++++++++++++++--
+>  kernel/trace/ftrace.c          | 15 +++++--------
+>  kernel/trace/ftrace_internal.h |  2 ++
+>  4 files changed, 72 insertions(+), 18 deletions(-)
+> 
+> diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
+> index d1f79a85ed2e..843dd4023354 100644
+> --- a/kernel/trace/fgraph.c
+> +++ b/kernel/trace/fgraph.c
+> @@ -1407,8 +1407,11 @@ int register_ftrace_graph(struct fgraph_ops *gops)
+>  	gops->ops.flags |= FTRACE_OPS_FL_GRAPH;
+>  
+>  	ret = ftrace_startup_subops(&graph_ops, &gops->ops, command);
+> -	if (!ret)
+> +	if (!ret) {
+>  		fgraph_array[i] = gops;
+> +		if (ftrace_graph_active == 1)
+> +			ftrace_graph_enable_direct(true, gops);
+> +	}
+>  
+>  error:
+>  	if (ret) {
+> @@ -1421,13 +1424,16 @@ int register_ftrace_graph(struct fgraph_ops *gops)
+>  	return ret;
+>  }
+>  
+> -void unregister_ftrace_graph(struct fgraph_ops *gops)
+> +/* Caller must call unregister_ftrace_graph_finish() if this returns true. */
+> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops)
+>  {
+>  	int command = 0;
+> +	int ret = -EINVAL;
+> +	bool removed = false;
+>  
+>  	if (WARN_ONCE(!(gops->ops.flags & FTRACE_OPS_FL_GRAPH),
+>  		      "function graph ops unregistered without registering"))
+> -		return;
+> +		return false;
+>  
+>  	guard(mutex)(&ftrace_lock);
+>  
+> @@ -1441,16 +1447,17 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
+>  	if (fgraph_lru_release_index(gops->idx) < 0)
+>  		goto out;
+>  
+> -	fgraph_array[gops->idx] = &fgraph_stub;
+> +	WRITE_ONCE(fgraph_array[gops->idx], &fgraph_stub);
+> +	removed = true;
+>  
+>  	ftrace_graph_active--;
+>  
+>  	if (!ftrace_graph_active)
+>  		command = FTRACE_STOP_FUNC_RET;
+>  
+> -	ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
+> +	ret = ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
+>  
+> -	if (ftrace_graph_active == 1)
+> +	if (ftrace_graph_active == 1 && !ret)
+>  		ftrace_graph_enable_direct(true, NULL);
+>  	else if (!ftrace_graph_active)
+>  		ftrace_graph_disable_direct(false);
+> @@ -1461,7 +1468,19 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
+>  		unregister_pm_notifier(&ftrace_suspend_notifier);
+>  		unregister_trace_sched_switch(ftrace_graph_probe_sched_switch, NULL);
+>  	}
+> -	gops->saved_func = NULL;
+>   out:
+>  	gops->ops.flags &= ~FTRACE_OPS_FL_GRAPH;
+> +	return removed;
+> +}
+> +
+> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops)
+> +{
+> +	synchronize_rcu();
+> +	gops->saved_func = NULL;
+> +}
+> +
+> +void unregister_ftrace_graph(struct fgraph_ops *gops)
+> +{
+> +	if (unregister_ftrace_graph_start(gops))
+> +		unregister_ftrace_graph_finish(gops);
+>  }
+> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> index 7b34a0fc8e6c..2bb1e34f6794 100644
+> --- a/kernel/trace/fprobe.c
+> +++ b/kernel/trace/fprobe.c
+> @@ -14,7 +14,9 @@
+>  #include <linux/rhashtable.h>
+>  #include <linux/slab.h>
+>  #include <linux/sort.h>
+> +#include <linux/workqueue.h>
+>  
+> +#include "ftrace_internal.h"
+>  #include "trace.h"
+>  
+>  #define FPROBE_IP_HASH_BITS 8
+> @@ -257,6 +259,32 @@ static int nr_fgraph_fprobes;
+>  /* Is fprobe_graph_ops registered? */
+>  static bool fprobe_graph_registered;
+>  
+> +static void fprobe_graph_cleanup_workfn(struct work_struct *work)
+> +{
+> +	unregister_ftrace_graph_finish(&fprobe_graph_ops);
+> +	ftrace_free_filter(&fprobe_graph_ops.ops);
+> +}
+> +
+> +static DECLARE_WORK(fprobe_graph_cleanup_work, fprobe_graph_cleanup_workfn);
+> +static bool fprobe_graph_cleanup_pending;
+> +static unsigned int fprobe_graph_cleanup_seq;
+> +
+> +/* May release and retake fprobe_mutex. */
+> +static void fprobe_graph_wait_cleanup(void)
+> +{
+> +	lockdep_assert_held(&fprobe_mutex);
+> +
+> +	while (fprobe_graph_cleanup_pending) {
+> +		unsigned int seq = fprobe_graph_cleanup_seq;
+> +
+> +		mutex_unlock(&fprobe_mutex);
+> +		flush_work(&fprobe_graph_cleanup_work);
+> +		mutex_lock(&fprobe_mutex);
+> +		if (seq == fprobe_graph_cleanup_seq)
+> +			fprobe_graph_cleanup_pending = false;
+> +	}
+> +}
+> +
+>  /* Add @addrs to the ftrace filter and register fgraph if needed. */
+>  static int fprobe_graph_add_ips(unsigned long *addrs, int num)
+>  {
+> @@ -282,8 +310,11 @@ static int fprobe_graph_add_ips(unsigned long *addrs, int num)
+>  static void __fprobe_graph_unregister(void)
+>  {
+>  	if (fprobe_graph_registered) {
+> -		unregister_ftrace_graph(&fprobe_graph_ops);
+> -		ftrace_free_filter(&fprobe_graph_ops.ops);
+> +		if (unregister_ftrace_graph_start(&fprobe_graph_ops)) {
+> +			fprobe_graph_cleanup_seq++;
+> +			fprobe_graph_cleanup_pending = true;
+> +			queue_work(system_dfl_wq, &fprobe_graph_cleanup_work);
+> +		}
+>  		fprobe_graph_registered = false;
+>  	}
+>  }
+> @@ -985,6 +1016,11 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+>  	int ret, i;
+>  
+>  	guard(mutex)(&fprobe_mutex);
+> +
+> +	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+> +	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
+> +		fprobe_graph_wait_cleanup();
+> +
+>  	if (fprobe_registered(fp))
+>  		return -EEXIST;
+>  
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index 5b161959e701..d9cb11981954 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -3672,6 +3672,8 @@ static int rebuild_hashes(struct ftrace_hash **filter_hash, struct ftrace_hash *
+>  	bool first = true;
+>  	int ret;
+>  
+> +	*filter_hash = EMPTY_HASH;
+> +	*notrace_hash = EMPTY_HASH;
+>  	temp_hash.filter_hash = EMPTY_HASH;
+>  	temp_hash.notrace_hash = EMPTY_HASH;
+>  
+> @@ -3752,16 +3754,11 @@ int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_ops *subops, in
+>  
+>  	/* Rebuild the hashes without subops */
+>  	ret = rebuild_hashes(&filter_hash, &notrace_hash, ops);
+> -	if (ret < 0)
+> -		return ret;
+> +	if (!ret)
+> +		ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
+>  
+> -	ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
+> -	if (ret < 0) {
+> -		list_add(&subops->list, &ops->subop_list);
+> -	} else {
+> -		subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
+> -		subops->managed = NULL;
+> -	}
+> +	subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
+> +	subops->managed = NULL;
+>  	free_ftrace_hash(filter_hash);
+>  	free_ftrace_hash(notrace_hash);
+>  	return ret;
+> diff --git a/kernel/trace/ftrace_internal.h b/kernel/trace/ftrace_internal.h
+> index 3235470e61b3..abb7776a247f 100644
+> --- a/kernel/trace/ftrace_internal.h
+> +++ b/kernel/trace/ftrace_internal.h
+> @@ -52,6 +52,8 @@ static inline int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_o
+>  
+>  #ifdef CONFIG_FUNCTION_GRAPH_TRACER
+>  extern int ftrace_graph_active;
+> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops);
+> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops);
+>  # ifdef CONFIG_DYNAMIC_FTRACE
+>  extern void fgraph_update_pid_func(void);
+>  # else
+> -- 
+> 2.56.1
+> 
+> 
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
