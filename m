@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797654114;
-	b=TjKKunz2ddbjLlBZA5mXPl0JzIAkiLrC7KLUnOzsA5VrPWBp3ntkBplCbSPVD4Ex90qA
-	 l9vthP7PWE9EWzUOrV+W7AH8j/CRs8qgAXF7UEBXalOAhw33VbY33OXGYLZUN6FY28fb8
-	 f2ZFIhi2Bzet/tuQdM5mCb9S/vLLA7u3T06o3Ysch8dGAGVvkWN4Bj23KhXAenDp1Ypi9
-	 F4n2LtHPDetF4CTE7BnzdbSSDxJcA6GNpEgZP/RDJAyURlirWWJD1Ziux4XPUeuBTgD9U
-	 sBQqN9PCHfVvSOlTA8KuDdTF8ZLafEhEeA10ujutpXHzdaVUrQnDiY1eY//QiYNppCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654114;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	b=uLcB8y40Ey70K1e/+fVE8ANAfQcMjnKIO7oU4qNqLWwNEfzB0RjnJwrjJcYQQCzD+nQ5
-	 ZX+g9zTDMXbW7RtjTv/g2NkxHFLADdOu2fxq8i4ny+CaXUGyjGNkOsM5CtUbbcjQkUqFi
-	 BmEZvj7fxFxZcLH6dAvd5HHaUI4YfmsLW4Fy164JzCwjclCN/tjZa7AzZO3xRRLjT4Bfq
-	 l+lS1QHMg4PGWyVlF+1+qKqyYd3jRD3MgB5y/5hrLgkOw+CXkPOnj4kEZHmCmJyrDuQ5G
-	 Em/H8BBwbtWKw1Gm9DX0+ik7gyrzaDSzzNBfWhFtMy9RMvRZhEG6Bqcs6/LpGRb00/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahl8xXJL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797654232;
+	b=m5xwhf3PiaKKGFybW2yXWLzu1N0NlJ3OpSQPXoXMbgX/jPmctDxDVheyv3mKghQjmO9n
+	 I7IC0DXb24zMZKIzIHpc8aGIg+jZFPlEuKNFmbzXGE0ANiNG6FD6hlTRTPDyjwAacYMu4
+	 d78EZjybK3vppIt6AF+kBEOJ8ywYfFduks/RCktfPFGa7rjDMO4IHpfY7BKOmvruWTpB8
+	 yk+NZl/xrFlGaeQI4pznmX0dnemOrzU2QI8FIwkr1TTJ1Q2Lk25GSkh2HriYZ/gJ0OE52
+	 4UKZOoBOWV4O/X2vnhu9rBWtOWOujY0Lo9vjsHsDdU2DrsKdZxXG1FE7agcFwVCHz4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654232;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pBeBJ5UaModZRk3LlKl0EXHbRRwMVWkC8mVH0S8E/4E=;
+	b=chv2dkVahUDxyF943o/rriQ237TVHYEjmUHfjPVeVpfSbaz6V+aNg3/J5dOy0xnK4mgp
+	 9PBlO8KpE1FXrwvTqWxXSGp+DpbKNDwI+lXNqgFCbA7WONoZYx0RWkK56eJnDCdIckwtO
+	 mTqkcO3xuKWiL7MmHB4XkOIQW6rzz1sKXhJZ5CjKMwFLvAxOb42RjZYR5eLiEb/lRQKt+
+	 WpKdvkRDS2hO9O0tbNDkKD0cU4b2wRFAZAylNUhAAPushcGK4XTs34p9iOMMT30KwuYL+
+	 lBuzt7Pm5DNYIeWZiDTLcCwgoHFfsL2cEbeRUPb/hIUKx86WP606jWqz/tXgUUwsKGg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYQ5P1of;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB13606A334;
-	Sat, 19 Dec 2026 04:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF25606A680;
+	Sat, 19 Dec 2026 04:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahl8xXJL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797654114;
-	b=WCMIKoEXehusZ+vlAxdhdZ6zF6JTnGnTWc10e/uLcY4nJAHkNvp7pMatrQRyxnD4QDws
-	 uCGAftLUlvgru1/r2yS/CasfuPfbc2uj+DEoGdWxI4R31VsBYaiW1t+wOybpKIdixl4qE
-	 P+2Z1hwrErqZ8cKhrI/UAu+PeWgcwNQsvNcW6a5TvsAn4tqgU49pWpSb75dDnFRc0qLzm
-	 5MgNb+zCgNFbChL/I9NpZAUcuLF8qXPT+7auMrTklz0Z32tA4Ibvsq8hdBMhfF7MmcVxk
-	 nja7Vzm5GegiNMsSWFRiygLGqEfD+5oPU8kM+IAKP+775Ff5c9h2+1w01lnrbeUUceA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797654114;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	b=nlmotHPp6N4w+c+00jGvx5c+DDQCfTbrfccgRWh1z3ayydrURscuGfiVJ1kG83WgHU6E
-	 t56f/xqNFt0y6mWfT/PZcIY5Q1gFhSgOgkKryHIfbiaFQ/Xv7yr+UW9LsJ4E4qpGfHNC5
-	 k5C396PW1Ndd9Z79hU7KVDmRQjKLQs6RrFIf/adQJ1zM3DhaTese8rzgp5zR2SxnVKIWF
-	 5i+gps2IvU8w3ncymBVTSshlj6Qb80+4gDZkzs2tRWom0l8hcn2DZQjKEp6SxaE45ALsi
-	 +j90lvS8tJsb+RPgTfKYXg80XAgD1pxBvsAmNoApOoueoJIhlyuNcc5vze3EvKx7HLA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 717C51F000DC;
-	Sat, 19 Dec 2026 04:21:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYQ5P1of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70BC1F000DC;
+	Sat, 19 Dec 2026 04:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654113;
-	bh=Umrc37E+PkXWuL5AOF766NDbETByncPXh6taGG0o/G0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ahl8xXJLyquHIB+Ba5mPNy4X/QHijZ0NylHosZB+8qrEs+H119sQGSf/WzgCBpH/K
-	 v7eDKoJyAh7JYMOQlzfZhmtyU+ekDbiX6f9TbIv1rZ7nRWzCWJitZ5NImF92P/lXbn
-	 JcSRXFQMBdlcrowtBDyTUWQhSYSStfkzCut8kn7WfJWG9hJ2KQsrCqWMk9r36FF4sS
-	 CptbpR/duZ858UcGEzSV1VfZLGLgabeHcdzDohQ5L0Fhu+CzyzBa0X0SVBTpyBdzoU
-	 Dsi/Zev19Pff/x1TT+DcI1SL4lowskaHofCz0qexTkHGuPGNK6aEFa193MiSWt3nYT
-	 J+Pn3ias8D0bg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EEFD4556BA;
-	Sat, 19 Dec 2026 04:21:52 +0000 (UTC)
-From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
-Date: Sat, 19 Dec 2026 04:21:41 +0000
-Subject: [PATCH RFC 2/2] mm/mglru: count repeated pageout swap-ins in
- memory PSI
+	s=k20260515; t=1797654231;
+	bh=pBeBJ5UaModZRk3LlKl0EXHbRRwMVWkC8mVH0S8E/4E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CYQ5P1ofvYMOAIstoQp1iVX15ZIIJDtvUjYXT9MIj4F/BqhTET9v2zJ6ExYVNz6Qx
+	 iTciFRR6N5vDJY3uzz+kvLMpRIIQz0LHzP4gVGKNEl/w/onUoJjoFsfQNbnVSPaKT3
+	 baHBw7rCpOoER6g8QLfaiR2X9TQdHqz6dSCXvtVGo5iN88403Vp6coBUbe6ZqcoFWa
+	 RPJf+56cYUFAMJPio+ePviU+m4g6Oz2S+011WcKaH+GZEMMEhpzvYmJipzi4VYt1rZ
+	 7RnOgpsyLYQymlZZwCaZxR3z+bIpxR+e1uCVZ3AS0SjHJQm7NDM6clyRC7UyKzKoEm
+	 cNLBgtWKgvfHg==
+Subject: Re: [PATCH v12 07/15] can: peak_usb: reject records for unset
+ channels in PCAN-USB Pro
+From: netdev-bot+sashiko@kernel.org
+To: s.grosjean@peak-system.fr
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
+ error27@gmail.com, lukas.magel@posteo.net, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
+ stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
+ kuba@kernel.org
+Date: Sat, 19 Dec 2026 04:23:50 +0000
+Message-ID: <179765423042.3144.7173993787796513581@kernel.org>
+In-Reply-To: <20261217-canfd_check_channel_idx-v12-7-adc1da3ca7b8@peak-system.fr>
+References: <20261217-canfd_check_channel_idx-v12-7-adc1da3ca7b8@peak-system.fr>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,110 +65,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-psi6-2p-v1-2-4b87777e7d23@crusoe.ai>
-References: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
-In-Reply-To: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Baoquan He <baoquan.he@linux.dev>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>
-Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, Yu Zhao <yuzhao@google.com>, 
- SeongJae Park <sj@kernel.org>, Yuanchu Xie <yuanchu@google.com>, 
- Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, damon@lists.linux.dev, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Arijit Desai <arijit.desai@crusoe.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654110; l=2644;
- i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
- bh=hMV8BfNmNB1t9dQStQ66C2CUcdPg3prXviskvpY5r5g=;
- b=1u7JYbKnaAk5pUYJAVyY+Fwxz2i30N4lqqeff3BdKDn0L9wwTlqBFCsiMwH/OMPKYb3GkXeNU
- OHdrwcZyFHVCminP9Vb7eTV6QcARwAi50T1hF4vCKAy5/H7Fw99K4Rp
-X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
- pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
-X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
- auth_id=1704
-X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
-Reply-To: arijit.desai@crusoe.ai
-Content-Transfer-Encoding: 7bit
 
-From: Arijit Desai <arijit.desai@crusoe.ai>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-A page that is paged out, faulted back in and paged out again before
-any aging comes back with no refs each time, so none of its swap-ins
-is counted in memory PSI.  The classic LRU avoids this: it activates
-every recent refault, and an active folio keeps its workingset
-classification at pageout.
+Low priority / nit picks for your consideration:
 
-Do the same under MGLRU, more narrowly:
+- [Low] The stable-backport guidance in the commit message states the
+  patch order wrongly and contradicts itself.
 
- - In lru_gen_refault(), give a recently refaulted anon folio with no
-   refs one ref, without activating it.  One ref is not workingset,
-   so this swap-in is not counted.
+Pre-existing issues:
+- [High] Baseline decision: false (resolved later in the series).
+- [High] Baseline decision: false (pre-existing, fixed later in the
+  series).
 
- - In folio_pageout_cap_refs(), keep the workingset classification
-   for an anon folio with any ref, so its next swap-in is counted.
-   File folios keep the MGLRU-FG rule.
+--
 
-There is no generation test at pageout: a read fault keeps the swap
-slot, so the folio is added to the oldest generation, and a young
-test would miss read-only refaults.
+can: peak_usb: reject records for unset channels in PCAN-USB Pro
 
-Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
----
- include/linux/mm_inline.h | 12 ++++++++++--
- mm/workingset.c           |  7 +++++++
- 2 files changed, 17 insertions(+), 2 deletions(-)
+This commit makes the PCAN-USB Pro decoders reject records for a channel
+whose usb_if->dev[] slot is empty, and clears the slot of a channel in
+pcan_usb_pro_free(). Slots are published with smp_store_release() and read
+with READ_ONCE().
 
-diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index ee0088345548..e47ff44a3b1b 100644
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -358,8 +358,16 @@ static inline void folio_pageout_cap_refs(struct folio *folio)
- 		return;
- 
- 	refs = folio_lru_refs(folio);
--	__folio_set_lru_refs(folio, lru_refs_is_workingset(refs) ?
--			     LRU_REFS_WORKINGSET : 0);
-+	/*
-+	 * Keep the workingset classification for an anon folio used since
-+	 * its last pageout.  No generation test: a read fault keeps the
-+	 * swap slot, so the folio is added to the oldest generation.
-+	 */
-+	if (lru_refs_is_workingset(refs) ||
-+	    (!folio_is_file_lru(folio) && refs >= LRU_REFS_REFERENCED))
-+		__folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-+	else
-+		__folio_set_lru_refs(folio, 0);
- }
- 
- #ifdef CONFIG_LRU_GEN
-diff --git a/mm/workingset.c b/mm/workingset.c
-index 79cfaefad772..0532f07aaa3a 100644
---- a/mm/workingset.c
-+++ b/mm/workingset.c
-@@ -335,6 +335,13 @@ static void lru_gen_refault(struct folio *folio, void *shadow)
- 		}
- 		/* Refault is also promotion, cap the refs like folio_inc_lru_refs */
- 		__folio_set_lru_refs(folio, min(refs, LRU_REFS_PROTECTED));
-+	} else if (!refs && !type) {
-+		/*
-+		 * A recent refault is one access, as in the classic LRU,
-+		 * but without activation.  One ref is not workingset, so
-+		 * this swap-in is not counted in PSI; the next one is.
-+		 */
-+		__folio_set_lru_refs(folio, LRU_REFS_REFERENCED);
- 	}
- 
- 	if (lru_refs_is_workingset(refs))
+Link: https://lore.kernel.org/r/179713761751.3133.331873182762176585@kernel.org
+Link: https://lore.kernel.org/r/179748354507.3144.3195060162573549284@kernel.org
+
+> This patch applies on its own, without the rest of the series.
+> Backported alone, it leaves one narrow window: clearing the slot does
+> not wait for a decoder that has already read it. unregister_candev(),
+> called right after dev_free(), waits for it with synchronize_net() when
+> the host controller gives back URBs in interrupt or softirq context, as
+> hardware controllers do, but not with vhci_hcd (USB/IP), which gives
+> them back from a kernel thread. "harden channel handling in PCAN-USB
+> FD", later in this series, closes it by stopping the RX URBs of all the
+> channels before dev_free().
+
+[Severity: Low]
+Is "later in this series" accurate here? "harden channel handling in
+PCAN-USB FD" (d71ac3d00f9e) is already an ancestor of this commit. It is
+the commit that adds the peak_usb_stop_rx() calls this patch depends on:
+
+peak_usb_create_dev() {
+    ...
+adap_dev_free:
+	...
+	peak_usb_stop_rx(dev);
+
+	if (dev->adapter->dev_free)
+		dev->adapter->dev_free(dev);
+    ...
+}
+
+peak_usb_disconnect() {
+    ...
+	/* stop RX on all channels before unregistering and freeing them */
+	peak_usb_stop_rx(usb_get_intfdata(intf));
+    ...
+}
+
+The last paragraph of the message also says the FD decoders handle an
+empty slot this way "since" that commit. That puts the commit earlier,
+which contradicts "later".
+
+The FD commit has no Cc: stable tag. This one has the tag and says it
+applies on its own. Suppose a stable tree takes only this patch. On the
+probe-failure path, pcan_usb_pro_free() could then clear the slot while
+channel 0's RX URBs on the shared endpoint are still live. Could
+pcan_usb_pro_handle_canmsg() or pcan_usb_pro_handle_error() then
+dereference a channel that free_candev() has already freed?
+
+A real unplug or unbind is not affected, because usb_unbind_interface()
+calls usb_disable_interface() before driver->disconnect(). This tree has
+no runtime problem either, since the FD patch is already applied.
+
+Could the message say that the prerequisite comes earlier in the series?
+It could also be listed as a stable dependency.
+
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> index e38aee7834cef..9e2f48683a9d2 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> @@ -543,7 +543,12 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+>  	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
+>  		return -EINVAL;
+>  
+> -	dev = usb_if->dev[ctrl_idx];
+> +	dev = READ_ONCE(usb_if->dev[ctrl_idx]);
+> +
+> +	/* reject records for a channel that is not (or no longer) set up */
+> +	if (!dev)
+> +		return -EINVAL;
+> +
+>  	netdev = dev->netdev;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The new
+check covers an empty slot, but it does not cover usb_if itself being
+NULL.
+
+At this revision, peak_usb_create_dev() calls register_candev() before
+dev_init(). So can0 can be opened while pcan_usb_pro_init() is still
+running its synchronous control transfers. During that time pdev->usb_if
+is still NULL, because alloc_candev() zeroes it. It is only set near the
+end of init:
+
+pcan_usb_pro_init() {
+    ...
+	pdev->usb_if = usb_if;
+	/* publish dev to the decoders */
+	smp_store_release(&usb_if->dev[dev->ctrl_idx], dev);
+    ...
+}
+
+In that window, pcan_usb_pro_decode_buf() takes usb_if without a check
+and passes it to the record handlers:
+
+	struct pcan_usb_pro_interface *usb_if = pcan_usb_pro_dev_if(dev);
+
+pcan_usb_pro_start() also dereferences it directly:
+
+	if (pdev->usb_if->dev_opened_count == 0) {
+
+If can0 is opened during channel 0's own dev_init(), can either of these
+oops on a NULL usb_if?
+
+The later commit "register the netdevs only once all channels are set up"
+in this series fixes this. At the end of the series,
+peak_usb_create_dev() no longer calls register_candev(), and
+peak_usb_probe() registers the netdevs only after every channel's
+dev_init() has set pdev->usb_if.
+
+[ ... ]
+
+> @@ -981,6 +992,9 @@ static void pcan_usb_pro_exit(struct peak_usb_device *dev)
+>   */
+>  static void pcan_usb_pro_free(struct peak_usb_device *dev)
+>  {
+> +	/* clear this channel's slot: dev is going to be freed */
+> +	WRITE_ONCE(pcan_usb_pro_dev_if(dev)->dev[dev->ctrl_idx], NULL);
+> +
+>  	/* last device: can free pcan_usb_pro_interface object now */
+>  	if (!dev->prev_siblings && !dev->next_siblings)
+>  		kfree(pcan_usb_pro_dev_if(dev));
+
+[Severity: High]
+This isn't a bug introduced by this patch. The new WRITE_ONCE() runs
+before the kfree() and is fine. But can the shared usb_if be used after
+it is freed on the probe error path?
+
+In peak_usb_create_dev(), the adap_dev_free path calls dev_free() before
+unregister_candev():
+
+adap_dev_free:
+	...
+	peak_usb_stop_rx(dev);
+
+	if (dev->adapter->dev_free)
+		dev->adapter->dev_free(dev);
+
+lbl_unregister_candev:
+	unregister_candev(netdev);
+
+Channel 0 has no siblings yet, so pcan_usb_pro_free() frees the shared
+usb_if. If can0 was opened meanwhile and dev_set_bus() then fails,
+unregister_candev() closes the open netdev:
+
+unregister_candev()
+  ...
+    peak_usb_ndo_stop()
+      pcan_usb_pro_stop()
+        if (pdev->usb_if->dev_opened_count == 1)
+        ...
+        pdev->usb_if->dev_opened_count--;
+
+Does pcan_usb_pro_stop() then read and write the freed usb_if?
+
+The later commit "register the netdevs only once all channels are set up"
+in this series fixes the ordering. At the end of the series,
+peak_usb_create_dev() never registers a netdev, so the adap_dev_free path
+only runs dev_free() on an unregistered device.
 
 -- 
-2.47.3
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8%40peak-system.fr
