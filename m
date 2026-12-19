@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797678126;
-	b=aP3JApeRGy+uhLjNMNH2ksHUiZoD6r0iXbYAQxPvlZQhtTEadyVZvuG6e+vuBqd59+4k
-	 3PecApwXk5z6jt9BqHxTbQrcknDlkOz2L4XPpRAu6UeOv6lxsQVUMND3ttOi1v7iJzlr9
-	 yju8JNh2gMjFv+AjWA8OHaOPoHil3X27vzgni/5CXbmRPzPKnCTWiHuZYjfC9k7I1+IPY
-	 PaKHnDHijwAT7NulxraUE3jnDPEJAI4G5Ixt1zH9jginyOxUdFNhgjPlBWHtfx6NKmn6P
-	 S6rpy3AQycveKeWgyWUu+LG1IejS0hT0aWeEtA6x8Ta/m2UczNad1myFF7qSus1q86g==
+	t=1797678127;
+	b=LBN50qgWDrts4OuG+kv/HKdwqaCdlNP0bNIv6goPmpS1WyVg64rnd5/sB/nVHJ/t6cAC
+	 rVKrU70N2JmitjHD0VUx/aC59pPndOQxNJeKLFVU1htT1dQgSpF4LP6U3akJrNLyVVvne
+	 G8tMzuXUBcnVIZQCQWXGtXeug9erT0hLVzssZFYI2Flp1750N+ixYsbmR0oJWCrWFuwNa
+	 yXOSHQUSdTBEhnGkx7T1dB3TdvazmE/+TgoScSwKSO/TgyJi/vQGanbnI2Vw4AJgGUfPE
+	 +1p1mZQRWfZJC7U1xo1N0OBx59Ht4cT3KiC6trbpmg8sTltc4EA7/z7l6hj6kUXMj6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678126;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	b=p+VntLHIw+VnIPutymDDidHaOHmPqB7xlFwSAgzg03SCK3TVly0v79uwswEr09+oRlUm
-	 shzAAPy8sgv6VQPoiLPERn6XaZRUyh4W6Z9SeWCEtKI9HaLkvghGr3qAriRUbdzmwOjFX
-	 HiBBR1mzpLZXPVMDWvwZWxKSWs03pzaBhnGjfj6RnWu4QDsMeC37eQophBDoUc71srWz4
-	 B8zTUzeiWtoufiUhp1pPik4WyPF+sHT1NcUkM33/bqjJaOXJThW7B6zc9RxEdiOxInsnT
-	 RG3pD93dwy7SYENdhZGRr2iS8JQ6ngdwTjFJpWmBJYJDh62mHBLjp5Ji9qd34VW6zkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678127;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XzqLsfYVwy6B5daBm9Q7F9h+qUVhTcDwKuzmoHDyZPU=;
+	b=vdljSX9h04aEUu/2V07JLAVKsUFLiDpcuVO6fZGQWhnXh4hVovuhNNvalLSaSnaIDz89
+	 BHeTzjoGHf0IPp3B0BCzk+o5eJdBozmX7AuC7t/tSDfZoYLxYOZwRxNGLnzYvXwbW8oja
+	 d7hboFtCRvORlpsJiX/OkF7uf6Nvno0NcmaUymfuckBDitFRz+ardCKuAmM0vPDPAR/fm
+	 nGUMO2M3jUZQgx9M+MwirSlSqgpb6CrqLN1wEJSeYZnLxuUXvjKNKG4O9Zijv4bZwlQ4/
+	 ntnzz1iMwfK3xw5McIntWhV0fOm1+itEVKSWQgDyV7GJ47MjyBmjkGWdA1iCeoJX7dQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIHbAy5F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTBGAB8s;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2659606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1CE606A337;
 	Sat, 19 Dec 2026 11:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIHbAy5F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTBGAB8s
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797678126;
-	b=qpyT6/+TWaKT6qIZqhZZ7jGgCR6uf589nu23JmtZhnHRe5cWNMGv0Wv0KjAngKU6STdf
-	 SlrL58/6XChN2gSDSjEV652ZfhOnl8bacJH45h21r944+531PPiKWWU312Cw+nQpPRlMM
-	 QU2Dd7T2iCJdJiVZfarDv3sDDLy31y+MTQpFIIXbuKDkQD9Zpvq7enSTHvAU/DidvohFY
-	 WQdoHUVl3CMvPJPlQ15Zx6TxYuLOnfFuiDqRzxnSFxOG8Gk7INF4Q/jjzYLwq/WpBBjqF
-	 EER9ZzIQJNQvelffqALT2RuDQNsGZbKnAsD3VWDcQEyXa+eegf6BHRd2sR/Tz26uctw==
+	b=YhYMEa3oYyBRhgDC6/dPSGTqwtYMCVT7OKCQdbHnhOpwCvoyl88MrbgluovXyJduSXo4
+	 zOzOPANZrL27c4W/xYej7+TimNTJ+q6Mi6mE9iLLqrzRo0IKmmKhs19VXTsQTcbMSzqxI
+	 bnaZn0dM87KevvRfdkZrEDwkC1eryK9seztrhy2K6sRzxZO+CAH8RJwqKMAb6kj3qLgXp
+	 00PbiovHCZmF007VRj1Y+3pFo6a3ZQLiUnA9B87V0eRFPFG1PehHvmDDjlHXu89jCr0ON
+	 qL3WeuujrMrlZUDn1flaFboGMOvgEpmgbQVRSpQOwabWgDJitMxB7e23GgwrB2xKgbg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797678126;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	b=t5dGqW/9wejpC9lTtDz34BzRjdbR9TXzlBhDUn6E3K2dg1gp8bOhS1VKusJ90wLtsNqW
-	 6kfu3iwGMuj4Mr8ENENp4jHWK19LmX2sGZzippHcFV7hSZHPcM1p9h0RKrYcNeDwd16h3
-	 OOmuEs3wwYGlcsYYxLTRMFBlTbkpKfkBvxSsVQokOexiqAK9qwoEw1fJHnp2tPB9Pn1Gr
-	 eRJ6Zy87hef3n5994HgmtIdI9/zDmqBOwvM0deDQDFLtyjJvmYZ+iB4+PhTLp8ZdFuj3o
-	 5/mMxkyEV1ur0gio6CYRh0d1yQS9f8SNuYrxc6dLYeFF+Ox4THiegOdkMRzgb4JHpig==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XzqLsfYVwy6B5daBm9Q7F9h+qUVhTcDwKuzmoHDyZPU=;
+	b=H58alPVAgPa4YeBk3yde6IiGD52KnDApRY0TQJeVk1unoF6Pf49vIHxKn1UTopzzFALj
+	 2WHA5aey5sXkhbiskfdC6zroVqvHiJbrp8IqyzL+EKNsgvtFtohWTqcTVZMSt95NmTL2b
+	 ce8s5+KAyvg5Z6pScGyLvml7e7tkim+CjHQ/M+4Q2qstAz6SYIabDA5dIhSvoBWQ5fqPt
+	 BUeHwdGb9AjVfPI6b+XTDCoEwoLBeaYm/wV7dXo4yDgPY1ytnURpzz4qFnapaGzafMRaB
+	 2L187w6Xu9Ku0/+Err8ptr+mVPyrTymWxRPm8I9+2lJtgiamx+Dp+E3uPXcdnd6JSEQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F1A9B1F000D9;
-	Sat, 19 Dec 2026 11:02:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 28F961F000DA;
+	Sat, 19 Dec 2026 11:02:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797678126;
-	bh=6LuLRb9YJeq+Sz2uGLsLrRwWZXVySuM+R1S4MLrcgC8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GIHbAy5Fqc0fZGMv8Fxi63pzOkbUqCiM2mrkQeb6uOX+B5xCKkxk3vml2pMzwEES5
-	 0v30HfPFj5uIxOrGUbVwTrqPxJCY4j8VEl47zSiCZ65u/MyBQp5G/MM3+7EzXc7ceR
-	 kvXXb4azukeLLaVFrhH4vjJmKq6Kgch+2Rjx+3qKeCV4nnMlI3bMi4R+n8T/f676uU
-	 psFhm45V1qlLpU4w5+TC3ZVRjybHkxsxLyjWBUoBmddswBJWqoCYbiDe2ETcgg4d0T
-	 0t27GITeL8faQ2bdjGNXldJKUel6BA1/vahReY3CpMBy9nvwIWrQ95rlPLbOQ7x16T
-	 79Hmy2GhqCCgw==
+	bh=XzqLsfYVwy6B5daBm9Q7F9h+qUVhTcDwKuzmoHDyZPU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jTBGAB8s+A19e0L2UXqVePyTtWSJ/hV9fJhqKrJtgxUD9DTp71AM+Z73GN7hVWow1
+	 54A0v6sQKfIWZ8TSv/N85kymiY4B6s/JKmLjT/FScr0S4BPt/sHoJOENA922aS876H
+	 uaVbzrQ951EKj6Y/7UA8AnzvShVz7rZI+Af5Q+pc+4ef8SUhwu4MYeAA6DKeVVp8zl
+	 sCec31sy3iHgdaMLsqJObZdhomU9K8nDBedPrPfMu9siCWMYfyuy3DpPmDEbaaptda
+	 ayYYx2a2/cbWBFIvXXtpe6b/O4u5oNW/kOwsMT5WmV+kk/ZNh3MW6VXc9oFJ5iGYx4
+	 abqAX/D1V6m7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 70FA35582E;
+	by lkml.kernel.org (Postfix) with ESMTP id AB5B455832;
 	Sat, 19 Dec 2026 11:02:05 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Subject: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
-Date: Sat, 19 Dec 2026 11:02:04 +0000
-Message-Id: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+Date: Sat, 19 Dec 2026 11:02:05 +0000
+Subject: [PATCH 1/2] dt-bindings: clock: amlogic: Add SC2 PLL and
+ peripherals clock controllers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACxkJmsC/y2MQQrCMBBFr1Jm7YCJJUGvIi6S6cSOSpRMlULp3
- U2qy/d5/y2gXIQVTt0ChT+i8swVzK4DGkO+MspQGezeOmPNEZUs0uOOdCDjhuScTx6q/SqcZN5
- K58uP9R1vTFO7NyMGZYwlZBrb1EKxx8zzhP+6h3X9AkoKiqCSAAAA
-X-Change-ID: 20261219-sc2-clk-c3c16df667f7
+Message-Id: <20261219-sc2-clk-v1-1-89127d2e7feb@gmail.com>
+References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+In-Reply-To: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
  Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
@@ -100,53 +98,64 @@ Cc: Kevin Hilman <khilman@baylibre.com>,
  linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678126; l=1478;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678126; l=1644;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=qDgUqLZY63hRiMpBXr86Z/oxTveOFFjsTi/E48sxVl4=;
- b=AM1mKR8IQJmDoa0s8SaNiaJZRM8N2llSTekEDLnpKqQ2x/6SNJCFX1GK6EnrABXNt1pWOGOSE
- sWN3ZzVb+jkC5EC5ywnkoN8rv14YRm8OtNOneyxcCm5waV6ltDY+htp
+ bh=ZFMOOiZ4Ft0+Ycg11/zv252Ps54hhPYUKND6K7srhBA=;
+ b=jg4ddVvZ3XZX5REosToZnZf9KHOrk8wqJ+aJeQJPinbwXMbPLpfi84+1O4Egs/1ZLsddJ+Umt
+ MME10+Smt0fCaGKpfGIfGizHLewgpc6nLFNoELyztrP0XULuPnXkOIq
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
  auth_id=1898
 X-Original-From: Mayank Raut <msingh2127@gmail.com>
 Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Amlogic SC2 (S905X4) shares the S4 clock register layout, but the
-Amlogic 5.4 vendor register map for SC2 lacks CLKCTRL_DEMOD_CLK_CTRL
-(0x200). Both the demodulator core and the external ADC clock use
-this register on S4.
+From: Mayank Raut <msingh2127@gmail.com>
 
-Reuse the S4 PLL provider and clock IDs. A separate SC2 peripheral
-clock table omits both clock paths and the demodulator bus gate while
-preserving the IDs of the remaining clocks.
+The Amlogic SC2 (S905X4) clock controllers have the S4 register layout:
+all SC2 clock and PLL registers are at the S4 offsets. S4 additionally
+has the demodulator and ADC PLL clocks. Reuse the S4 bindings and clock
+indices for SC2.
 
-These two patches apply independently of the other SC2 series.
-
-Testing: Booted next-20261217 with the combined SC2 and thermal patches
-on a Jio JMSC200A (S905X4) into Debian 13.
-eMMC ran at 50 MHz and SDIO enumerated in SDR104 mode. The clock
-list contained neither demodulator nor ADC external clocks.
-
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-builds, hardware tests and drafting these notes.
-
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
-Mayank Raut (2):
-      dt-bindings: clock: amlogic: Add SC2 PLL and peripherals clock controllers
-      clk: meson: s4: Add SC2 support
+ .../devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml        | 4 +++-
+ Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml      | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
- .../clock/amlogic,s4-peripherals-clkc.yaml         |   4 +-
- .../bindings/clock/amlogic,s4-pll-clkc.yaml        |   4 +-
- drivers/clk/meson/s4-peripherals.c                 | 243 +++++++++++++++++++++
- drivers/clk/meson/s4-pll.c                         |   4 +
- 4 files changed, 253 insertions(+), 2 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261219-sc2-clk-c3c16df667f7
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
+index c229e4f0c1d9..cef864420fc6 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,s4-peripherals-clkc.yaml
+@@ -12,7 +12,9 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    const: amlogic,s4-peripherals-clkc
++    enum:
++      - amlogic,s4-peripherals-clkc
++      - amlogic,sc2-peripherals-clkc
+ 
+   reg:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
+index d8932ec26ca8..4f5c6ff63b54 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,s4-pll-clkc.yaml
+@@ -12,7 +12,9 @@ maintainers:
+ 
+ properties:
+   compatible:
+-    const: amlogic,s4-pll-clkc
++    enum:
++      - amlogic,s4-pll-clkc
++      - amlogic,sc2-pll-clkc
+ 
+   reg:
+     maxItems: 1
 
-Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
+-- 
+2.43.0
 
 
