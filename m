@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797676003;
-	b=KkhbVgSiLkA9fogaEPj5JVwKEfeN3YUW06D1blNZ+Bfz6iGIGEduNzinYDVx8eeWxjrS
-	 K7a/Ompim5FjzNA45y/1o2sIK/NpQU7ouLKvOSiiiQcSePmfmCo6vj4UuWpvamBXnNyuz
-	 x2JR+eygUPhscaxSGlrSviSr8k04Tz27GW1wi5rGOD6rKORdgqEcVnJAtmEXuTpD/EG+S
-	 ztxZidkRhJW+Y4oYBOddevItAssiDqr3lJSvJB2PUBEU4kX55cyuVMihiIoTwcULcVJTv
-	 jhwbXb+AjR7zv1he7dv+5Y5LMbS0aXc1SpQbaToCLognVQdD0jEyTSTvBcUJnuJODzw==
+	t=1797676006;
+	b=YYxzmC3g515ohHZLQEmsTJXhNxNnNBbxj83avuRPhCC/prGEVSb9WhkyGptZflVbhiqi
+	 VgS8Ry8bMrisjs0K2E+hvVCMWJU/9T9YjLD/aiHT2jKtyVziHr/tHdYfonhGMvwsMQ7wn
+	 497HYrL5JamFQi6hAZHJlmbUZ7nqRyj/Q9aU4rHo+qPOJQORMoo0iSPqKci6/9p4/RgR1
+	 V1mNoNHJgdC85phkjJt2+gNBdRFVe3MbVCG8vkMSj1gac8XpO/18auiCE+6NRlGEbgaYh
+	 xBI0mILtQHojybxRnxs+BovbnM46OjatHrYD2sUd6Zqj7+3Zy5XH4DHyFomtHVtAyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676006;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
-	b=cvUyFqjIb/JT8HvPPUGttTG9z42T1A/sDC5mg7LHvqF3bdaipi8irD72RJUdpDDW9DW0
-	 lCubwMJyPn5kiLIoMGv9iNFWKOvHNzzzkYJKfjNlKnBYq2DTt6w+ali98TE7BBLDFKRHU
-	 VruV3h48UADzm7mJatGe4MBBLALIOTfMNuN4ZZ/dvh1iSz9IMvi6oV4YGHz3oEOX+rh/h
-	 ZTPVdg7HT+SPR7yegBCPC6pqBuczr9uJgfwnogTABMvEcTQgif+DW+bZ2INXI0h9ICVw/
-	 dIYVCFMpLFPPxXw8xtbw3yuOpWEfnJWkqiYksYN9snarufEIO+vRS//iClCsxan0CkQ==
+	bh=3fqCqZulj5Q5v2pnYUWU6EI7OU4xbj6PMLK9daKL5TE=;
+	b=wMScdITsaQyhRK+Xjnt4VZlSH8jbWcyV3WUNT3S9en1K8A+RRn7Qx3Oiawo8SeKIJ7Lg
+	 UwivV3RvmVitXPwL6YOxmbjvRSb236YLzNJEna2sI/DGoP+He7xCBjn5KZNqb1gltMQQP
+	 aM8DvRKMvpJGnwjGHqmRxX41YwivsZk9kQmbaufkvt1P9hikOjoBGy+icardZ04JxM5ey
+	 sGxmusSaOhRG0J1tV4sU6mxuUCC/Kpl8MKCU9sIhYTJnyikuz5n5qoLbfJZYnCDXIodcX
+	 k5r/DN9KtYWcFLl+Gs2xVotEamI33ZQxkqoDt9/Wr2uK2nHn8O50JDG0NYg0fdw0YXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MO1eBE+d;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6366606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6366606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7254606A33B
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7254606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so45569a91.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:26:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MO1eBE+d
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1923782a91.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:26:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797676002; x=1798280802; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797676005; x=1798280805; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
-        b=pSENJx1ZmpZCNwQgsY+a34Gp+cuGOMiMvOBT8UfxnJ/4ffOv7K1mbBwvsCvWjAMXsH
-         akJJTQT4P24kCg9kJF5WmTFRQnZxCJqQ5UWaU3QVibqKjN1mtjYkZ7MT6VvBEwhjQLtN
-         0LmsgU7JYHL0xHMLXNV9QrjS6VACcXel4GXEG2Io0toDMVWFXTJq6ZXfYhk8Qzvf9vPT
-         N4RMIbUhqqdp7sgv3hvIEWba2VzrB8Jxg02diFgMcMIXOpwGKsI2c/cNoDiQThcbbTCn
-         GZk3dFXYzMr9IVyj+rPXmlRxgw1WKKNLGE/HHkAW5iWhy2M9K+oBAoFbyNStPYqyX+vK
-         dAVA==
+        bh=3fqCqZulj5Q5v2pnYUWU6EI7OU4xbj6PMLK9daKL5TE=;
+        b=MO1eBE+dYssR1tQVPGpqFIaEhDnu2pnFbDhmaxlbysNg8Sq4NTRDCgTprVt6RoChP+
+         GD/IatKTddY3bknARguWHFBQ9t2kq86CiWZ7EHyizUI3YQ1m8CHloQ4eoiTZ1imuL5Oi
+         sPP6S2cq6xSEJL8NX88nM4zRYRkriIQpGZbyQXVB2ZCI72fIEDF3y1uDeCq2Yqq/1coX
+         kxosfOI2dFtcZ1rKhFX8pGtIBcOGNUaKvR6rhuWF3JEzwF328R5awMVwcQoh3YnqgCko
+         XHbBsmN72rwDZZPkW0EZHmJhdst/lz5huvk422dpcppEfOYKYxcR77IE1tztzhTNNrBp
+         Puug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797676002; x=1798280802;
+        d=1e100.net; s=20260707; t=1797676005; x=1798280805;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
-        b=ifPBj7iu+xlFKcaNCjIN4DEwhbFGKDl5yzRSAGF2995W+3RMwQE3QDqKeI5Q5CKzST
-         wvm+acOZD+h4Vfgp+GtCVuCpd0r6byhib/KrOgiTjonacMlWnHCz4zMcTFAL6MljG8pt
-         rlVZrp1HzpktzzzrU9wX8GdR4Zzyx6R8GgNlFhAem8mvVzaQBqLubrdDsHmQwcVAN7b1
-         mF1jo789eGtWQPslFCqIigjo8/AzYH/l0fJZ/qcaJ/DgdfAFCya9Fge87doJq9CyJaHS
-         dwZwC1XP0gFHahOyjCMF5yZN3dEdR6YI3TlXFI13wsRsxq98IM7i2G2IXpe5lYDvImHZ
-         5OCg==
-X-Forwarded-Encrypted: i=1; AL+hErFuClnAang923n6N2jCgVRwHk0IyjLuvufk00disHbEfzqpm5nWxKQwXmet+FZpcaB/F1ybGjBAF0SAWec=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFChmX9Z0LwntDS67VPYjtzt7CR3Do4bZ9iX1RJmiYqewwL0iTj
-	BlwU+P5gYOUTjhTeT4jTSrHbhM1mQO1eYHC60nlPvS9QAZ0krW2lMupSkXHz3A==
-X-Gm-Gg: AZFdTZcn/b4iyy6HvPrWw8oRpdWssPKAJixPMDUzpUzJ8yGf27ZAR1jWizTAPwkAcim
-	qYZdm4CgNuFQ6jVdmqdJHv6g0oe0YyKAXyYwzgt2/xgGWE7YtDbgMRFq9VAEf1Ky1tMiu2Ih9Vq
-	WLrygrOv2cCRBsdMAZpy67RByYpY4W+7I651QJPRPyQWgILyIQQ6LMyF6PmDuKWDqJxNTWd66zU
-	9nWJQKsxaZZgk3E8pIBV+AmFEvvcSs/DhB/icMDeHhJ2aJ+FUsKlrR3vBhvBtFG7vX9HSh2Cq7r
-	92o0raojCwXg5aFsUdhn9KnYMZROaF2MXhcoyuQGWr9yp/wsHLVPFjCuOSLTVGlskbfeglq2vGi
-	aqAgAVQVURywWfXYTPAuEZ+gpDM8cZY5QB/SVOazM/YvjFRVC+9BrteDEEPrUCpWCk8uSJ9+o+D
-	faA90RgrI/hXDPhXqu2huXo4WSCBEb9Rhnm/rPi7IReaF2vHwFEab5uxJzzNiAuCkMMLrYrEKn8
-	7nE7auR8KEMBKHhVzSfuh7YxPIBxI1IkrgGedSovuHyqSjNxY39cACkVld1uFFGqKmH4oRBewAR
-	sg2+ybVCC9eSZDcxK2KpWyojD4K62W2vZa01DnWigL2AoDk/dXbnqTR5LLUTEm2SLBnQw9ewFh4
-	tNQh+OtguibUerd7zZkNaNYnQo4o46sOxoEMtEsUa5c04AK12sYbbAkA1ySvGK7UBwBPpEzsRN0
-	ahwg01/sgZ7lwQcts68wMC
-X-Received: by 2002:a17:90b:1b0d:b0:3b3:b71e:b2f3 with SMTP id 98e67ed59e1d1-3b9b69620a5mr1127830a91.45.1797676002234;
-        Sat, 19 Dec 2026 02:26:42 -0800 (PST)
+        bh=3fqCqZulj5Q5v2pnYUWU6EI7OU4xbj6PMLK9daKL5TE=;
+        b=VLiZwSDCJELHV3VyPq9OWYiPbtigvQGpir1kncrQRUa6PANVu1o/nBWoMi6fT2lCKt
+         kELq80QpXkjLYqpVtsuW+eJhndq+lTs7irK4ERi6JrRnxmGoCKTYjgUhq2bySvtDtA0H
+         fk8Y2L9AAnwKOBgiHf0Hw4jGHomwGStlY1mlBbJHPB1m7GHQ50ZWPvaRaXaK4VQOwm7S
+         azdOxvUByzvxkC6inmkJ37ltdUQLuG4YzUCCVvRd+JMxHR2CiDqN8AT7Kc2m60uMHctJ
+         2CYYIcKKZVwo81az4ulDVc7C1YvkLvwT5tJYsmdJsFAYfkzzIkN771B+Jprgtnww6b3l
+         KZWA==
+X-Forwarded-Encrypted: i=1; AL+hErHQ/Z5Icrq8ziz1U7U3wPa4TUAIrkrsWHzaeTfMCc3keHXtBSpIAZIRZVwLCAoea0MzKO4dUF28FiSy/fQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd87Eg529v/6RQZKQdsIaSOEhGGzJwe/pn1DlMM721nUNmX6r1
+	UnhGxMA+enwzUzWDzxr/QwQ/OM5ULINPPaWhtDCf1uze/MqDg17EFG2K
+X-Gm-Gg: AZFdTZdBWQtAV2lsGf46M2hhQ2qBC08fXZv94xPVrt6nOWYYGDAMhCYJdCr/jNl6lqH
+	ibNm9C/l9rGSfEelwz2HvrMbTprLmLS8EoQV5ZFVtvM1dDRBz19Fa7eY9cSi0YJN7BD3DsC3I8x
+	pZe18OythPGSSQRDHZ21ZKOs9Ed18rD1UU0OXcT9/kWxLyYnDUjhC5MQ4pEr5Z752WHG7prWUih
+	4UmenfUB4SJz8yzheI8ZVntF8z+V+QrIf8DSXcEFZC6Rk3fl9Wd7W7RkSiXRR2Q1bmUTHMkFkVW
+	+sfTLeQ/Y1NHbnBJAlUPlsiy63Y/2v6pJ0oYa4v/FdEqvGCzh0ZLBTyZh6v6/0fx9hBCwRoBQp8
+	Sa+lZzRT4neV9r3EQ8LwM+9/0dQRvAogktrZbd59sjcaz/1DyhQkMSq32R+9lVQ4ZMUPkO6pPw7
+	jAeWwxFrDl8euBznp5vTPsR9yqx0vwkmD15h5lwnckTk+WcpDdW4UZSN8P4U/pX5eJ+Jq6gOUA1
+	JO9de/oYB5XiW34xdqLykdz6muY4+XQfvWrQYn56v/5xJelHXLuixQW/NILrujGoS8O2w9OMuAW
+	0FmL9oGyBmZAGV3F1ILzpZdCPFWLW5qlZ6GHYHSxr5qTDFxKmTvDclpl8G3J0Ia+4Dpx8TFglEb
+	DBFtUMH4B33/Dz7COoIpc5sxzMAhS+C/WO8EtLEA4Omvz6AHhfShqG8w2UBAyo0BbCPGyia2RjQ
+	s=
+X-Received: by 2002:a17:90b:3c8e:b0:3ad:a462:f07f with SMTP id 98e67ed59e1d1-3b9b424852bmr1059139a91.45.1797676005036;
+        Sat, 19 Dec 2026 02:26:45 -0800 (PST)
 Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:26:41 -0800 (PST)
+        Sat, 19 Dec 2026 02:26:44 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
@@ -87,9 +87,9 @@ Cc: linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jun Yan <jerrysteve1101@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/4] leds: is31fl32xx: Fix missing brightness_steps for is31fl3236
-Date: Sat, 19 Dec 2026 18:26:29 +0800
-Message-ID: <20261219102632.120327-2-jerrysteve1101@gmail.com>
+Subject: [PATCH v2 2/4] leds: is31fl32xx: Fix undefined register write on is31fl3293 with 22khz-pwm
+Date: Sat, 19 Dec 2026 18:26:30 +0800
+Message-ID: <20261219102632.120327-3-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219102632.120327-1-jerrysteve1101@gmail.com>
 References: <20261219102632.120327-1-jerrysteve1101@gmail.com>
@@ -104,31 +104,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-is31fl3236_cdef missed brightness_steps, so it stayed 0 instead of 256.
-This set max_brightness to -1 and made is31fl32xx_brightness_set() skip
-the PWM register write, leaving brightness uncontrollable.
+is31fl3293_cdef left output_frequency_setting_reg uninitialized, so it
+became 0x00 instead of IS31FL32XX_REG_NONE (0xFF). With issi,22khz-pwm in
+the device tree, is31fl32xx_parse_dt() passed the REG_NONE check and wrote
+the 22 kHz setting to undefined register 0x00.
 
-Set brightness_steps to 256.
+Set output_frequency_setting_reg to IS31FL32XX_REG_NONE until output
+frequency adjustment is implemented for this chip.
 
 Fixes: a18983b95a61 ("leds: is31f132xx: Add support for is31fl3293")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
 ---
- drivers/leds/leds-is31fl32xx.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/leds/leds-is31fl32xx.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/leds/leds-is31fl32xx.c b/drivers/leds/leds-is31fl32xx.c
-index 513ada8445b4..a07f853c3b0f 100644
+index a07f853c3b0f..934028925cbb 100644
 --- a/drivers/leds/leds-is31fl32xx.c
 +++ b/drivers/leds/leds-is31fl32xx.c
-@@ -490,6 +490,7 @@ static const struct is31fl32xx_chipdef is31fl3236_cdef = {
- 	.pwm_register_base			= 0x01,
- 	.led_control_register_base		= 0x26,
- 	.enable_bits_per_led_control_register	= 1,
-+	.brightness_steps			= 256,
- };
- 
- static const struct is31fl32xx_chipdef is31fl3236a_cdef = {
+@@ -555,6 +555,8 @@ static const struct is31fl32xx_chipdef is31fl3293_cdef = {
+ 	.pwm_update_value			= 0xc5,
+ 	.global_control_reg			= IS31FL32XX_REG_NONE,
+ 	.reset_reg				= IS31FL32XX_REG_NONE,
++	/* Output frequency adjustment is not implemented for IS31FL3293 yet */
++	.output_frequency_setting_reg		= IS31FL32XX_REG_NONE,
+ 	.pwm_register_base			= 0x19,
+ 	.led_control_register_base		= IS31FL32XX_REG_NONE,
+ 	.brightness_steps			= 4096,
 -- 
 2.56.1
 
