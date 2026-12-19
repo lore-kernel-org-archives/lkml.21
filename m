@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672409;
-	b=oFFFX61TMUiMfO9FQdD8CxDwLkf4Je2MRB6Y+AzD85/2YWxHNubOuhpMpgu8E5tHNrSf
-	 s0hEHFppeV9X1YhQrW9dBBMD9ieYG4GmLx0yFlPJ0JpMSnAbdRQe0uFtVM7FgLD9E04Kc
-	 BXUy9+GhszM7Gpp6eViVrsE0SipFlIuKKSmqJnrxgkMqlSTTw3PfsOSEMoe10XVK6nS3R
-	 93J/gt6Vi53W5zi03xCe38F9pwTOKnB+OPtfJvMAWZ68YycM7+RednKKGSvzEZbN3krxK
-	 Zj0G2m88YuLwzepTg1WcZy4iX9GRP0c/fkWzLx9B6Uxx7KKZuel96GoPEH8nlxY88jw==
+	t=1797672592;
+	b=uEk5C5n/1RwBXA5HK61UaIdz426ejoystzVcP5AdlZhFMosEEdDpziIqtk7qmQyYUHkS
+	 9BtFmndNDfwPNliQmRNw7tYjZMv59A7e6indeCFPJh+5hDBY9UqFQdbFDNBjRqPMwrC/h
+	 16w1wQcmAHdmvwip5YJ1KyHYijwPiFU+sNbkUeYSuovBm4bW9tMOkqU+SdGyTKZnAsbBy
+	 MOjpi/kUL17k3rkYxR3wrFKnIK6ojnr4tufS6yGtAqHW9FNYgsvdmJGEpj0geK3KbifyU
+	 zegApIL/S7GKncrqJBewNvgwXciaN/Opx+p0w/BnXMUEJFmD/O/RrqNk46Mc5y2LuWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672409;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=SLHfmD7yjAXobZQvB5BURoAPYgwqKIOBlw33VZ+xF7M=;
-	b=JOX5BuRzou5VJdU4I75G3DAd49lxTIa9jqdfwjfXzlroy5YWXOQpvTo/eqSBwmQPvQlm
-	 oQrrZukXDAEFZJFLC9aoEPKGSn/xe9HP0knhg8wpwlAZy2Xhwt1XYAYFI6bVWPzwP8gMs
-	 NXNr+W+REpyVV0qPZsupj9+GWU63vbeMGklarAqZoTKhAiqiVJ6Xbk9vGy/CE8G8Reof8
-	 +T29wM9pTDr8fjhmkgaFmVTjSmTvVFkrTkxjysp+s2r2q+//dBft1arlVrsjg7j7HW2ZI
-	 6Dz682ExfDka4W5iPhViONuSOgIfDNOEPcDxlLnDjAfaBfZVm5CHlihB5w8XA+Xzmkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672592;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=s9m4u3fEr+1e3IGNhdmERY0wCxjWCiEcVkXkqZqVoRk=;
+	b=f+C7BhUzxZLM56bDyToFbZCzwwxyzcApROlyrHgiDqti8M+El0bge9td1S53RQx415l+
+	 W88K/9LekRjoEkIXysosaJ08XL4VcJ2JWpGKrjY4pmJYfY8Lw7jjcMvH+0aSJ3peVI3X7
+	 vxqbQZZyKpaE40bsC2ZxWvatUv35VwrrM0q4ThXn+yoOVEIUMiV+gFWv3JWinc5BOLRMC
+	 F3+kkUlkJC0MulllqUC07x39jOx41sVxWG+BAPKFZykEDisFLFMTbiUkLhsOoflzxU4f1
+	 LKBGRdXNvSYGr03tcK0MAsDqQMb5jFYd3SsWdxbVaIZWbZHh26DtnmqRqhKtlamxlZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bnblCLLG;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9604A606A32F;
-	Sat, 19 Dec 2026 09:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9604A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCDVHXii;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DF6606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=bnblCLLG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=SLHfmD7yjAXobZQvB5BURoAPYgwqKIOBlw
-	33VZ+xF7M=; b=bnblCLLGCabgxWeowR9TaGrMjlAEsayfhq2IwS96PWBTbJ1PRY
-	f+3GF0lz0AgXFcInRCl4gUP12f2E/hO+Guh1KsR5sMl6lSmxfTaR2iCRwzzBPNCc
-	Vr/sQt642dyAb8LWAXT/l0uoanr7CNm4iI7857/3D3LjbLZmkIRwS3T4M=
-Received: from [58.206.202.11] (unknown [58.206.202.11])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQB3Sz_TTSZrtfEBAA--.5260S2;
-	Sat, 19 Dec 2026 17:26:43 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: phy: twl6030-usb: disable usb3v3 before releasing it
-Date: Sat, 19 Dec 2026 17:26:46 +0800
-Message-ID: <179767240621.12124.2249534024608629775@mail.zgclab.edu.cn>
-In-Reply-To: <1795076108884-14-6a4060a6@mail.zgclab.edu.cn>
-References: <1795076108884-14-6a4060a6@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCDVHXii
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52DC81F000D9;
+	Sat, 19 Dec 2026 09:29:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797672592;
+	bh=s9m4u3fEr+1e3IGNhdmERY0wCxjWCiEcVkXkqZqVoRk=;
+	h=Date:From:To:Cc:Subject;
+	b=KCDVHXiilqgvaIn76M5El6KWCWD9C0PbZuSKIwQftdOtz6Fnp/v2vwz5cp3RtWCT/
+	 mujrOE6yGqnf9EMhwy7+vQReNHTdWzKhs7KImsNayzOUIAqZrIdVlIPRFwkftK0ZOY
+	 qxnt0tzkmabp0UPUWhJCOuYQ0b/yJci++t/+VDY0g82+FK19OsJ6l2C/zhpFL6+98B
+	 ebHgY3EdXF8ytLAKqq6Qm2IGNrmzoRjiar2cs4JHyghOLMu016jn5YtOimOsNX3GGz
+	 tD9RJgB7S27JGAiOnlZG/3+ziiEu+uXY3y66iArf3FpJ5uuSL5Pqg790LKRZhPPSTw
+	 N9zGDf6ZeGRHQ==
+Date: Sat, 19 Dec 2026 10:29:47 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, the arch/x86 maintainers <x86@kernel.org>,
+	Peter Zijlstra <a.p.zijlstra@chello.nl>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Juergen Gross <jgross@suse.com>
+Subject: [GIT PULL] MSR API updates for v7.5
+Message-ID: <ayZOiyz0sN1rZINK@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,116 +57,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQB3Sz_TTSZrtfEBAA--.5260S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFWxAr4DGrWDtr1xGFWDtwb_yoW5tF1Dpa
-	yDWanYyryvgr93K3yxCF4xt3WrCrZ7t343CFZ7G3y5X3W5Z3ZFg34kAryFvF48XF95XrnF
-	yrW3uFWxGF4DGF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xS
-	Y4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWU
-	AwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
-	LvKUUUUUU==
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQMGD2slr-53EwAAsw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The VBUS and ID interrupt handlers enable usb3v3 and record the state in
-twl->asleep, but both remove and the probe error path only call
-regulator_put(), which warns on the still-held enable count and leaves the
-LDO powered. Unbinding with a cable connected therefore leaks the enabled
-rail and pollutes dmesg with the enable_count warning.
+Linus,
 
-Disable usb3v3 on teardown when twl->asleep indicates it was enabled, and
-make twl->asleep track the enable state accurately: only enable the
-regulator when it is not already enabled, and set asleep only after
-regulator_enable() succeeds. This keeps the enable count balanced when the
-interrupt fires repeatedly or the enable fails.
+Please pull the latest core/msr Git tree from:
 
-Fixes: c33fad0c3748 ("usb: otg: Adding twl6030-usb transceiver driver for OMAP4430")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v2:
-- Guard regulator_enable() with !twl->asleep and set twl->asleep only on
-  success, so the teardown regulator_disable() stays balanced when the
-  interrupt fires more than once or regulator_enable() fails (Sashiko AI
-  review).
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git core-msr-2026-12-19
 
- drivers/usb/phy/phy-twl6030-usb.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+for you to fetch changes up to 88f56177794cc5043458a34c59af9988e0bcd2a3:
 
-diff --git a/drivers/usb/phy/phy-twl6030-usb.c b/drivers/usb/phy/phy-twl6030-usb.c
-index 9bfcb2c1dfd0..9c8f63611ab3 100644
---- a/drivers/usb/phy/phy-twl6030-usb.c
-+++ b/drivers/usb/phy/phy-twl6030-usb.c
-@@ -215,11 +215,14 @@ static irqreturn_t twl6030_usb_irq(int irq, void *_twl)
- 						CONTROLLER_STAT1);
- 	if (!(hw_state & STS_USB_ID)) {
- 		if (vbus_state & VBUS_DET) {
--			ret = regulator_enable(twl->usb3v3);
--			if (ret)
--				dev_err(twl->dev, "Failed to enable usb3v3\n");
-+			if (!twl->asleep) {
-+				ret = regulator_enable(twl->usb3v3);
-+				if (ret)
-+					dev_err(twl->dev, "Failed to enable usb3v3\n");
-+				else
-+					twl->asleep = 1;
-+			}
+MSR API refactoring/cleanup/simplification, by Juergen Gross.
 
--			twl->asleep = 1;
- 			status = MUSB_VBUS_VALID;
- 			twl->linkstat = status;
- 			ret = musb_mailbox(status);
-@@ -254,11 +257,14 @@ static irqreturn_t twl6030_usbotg_irq(int irq, void *_twl)
- 	hw_state = twl6030_readb(twl, TWL6030_MODULE_ID0, STS_HW_CONDITIONS);
+Remove the old 32-bit APIs and their residual usages, and modernize
+the 64-bit API.
 
- 	if (hw_state & STS_USB_ID) {
--		ret = regulator_enable(twl->usb3v3);
--		if (ret)
--			dev_err(twl->dev, "Failed to enable usb3v3\n");
-+		if (!twl->asleep) {
-+			ret = regulator_enable(twl->usb3v3);
-+			if (ret)
-+				dev_err(twl->dev, "Failed to enable usb3v3\n");
-+			else
-+				twl->asleep = 1;
-+		}
+The largest change in the 64-bit MSR API is the change to a more
+regular function call syntax:
 
--		twl->asleep = 1;
- 		twl6030_writeb(twl, TWL_MODULE_USB, 0x1, USB_ID_INT_EN_HI_CLR);
- 		twl6030_writeb(twl, TWL_MODULE_USB, 0x10, USB_ID_INT_EN_HI_SET);
- 		status = MUSB_ID_GROUND;
-@@ -403,6 +409,8 @@ static int twl6030_usb_probe(struct platform_device *pdev)
- err_free_irq1:
- 	free_irq(twl->irq1, twl);
- err_put_regulator:
-+	if (twl->asleep)
-+		regulator_disable(twl->usb3v3);
- 	regulator_put(twl->usb3v3);
+  treewide: Convert rdmsrq() from a macro to an inline function
 
- 	return status;
-@@ -419,6 +427,8 @@ static void twl6030_usb_remove(struct platform_device *pdev)
- 			REG_INT_MSK_STS_C);
- 	free_irq(twl->irq1, twl);
- 	free_irq(twl->irq2, twl);
-+	if (twl->asleep)
-+		regulator_disable(twl->usb3v3);
- 	regulator_put(twl->usb3v3);
- 	cancel_work_sync(&twl->set_vbus_work);
- }
+  - rdmsrq(msr,val)
+  + val = rdmsrq(msr)
 
----
+Which we handled as a tree-wide change, as it affects drivers too.
 
-Note: this driver is a TWL6030 PMIC MFD subdevice and the leak is triggered
-by physical cable (ID/VBUS) events, so it cannot be reproduced under QEMU;
-the fix follows directly from the code path above. The vulnerability was
-found by static analysis.
+MERGE NOTES:
 
+A single semantic conflict was found in -next testing, when merging
+with the linux-pm tree:
+
+ https://lore.kernel.org/all/20261124145646.3655959-1-sashal@kernel.org/
+
+Which is due to the introduction of a new rdmsrq() use in linux-pm.
+The fix patch should be picked up when pulling the second one of
+the linux-pm and this tree.
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Juergen Gross (18):
+      x86/cpu: Fix coding style violation
+      x86/msr: Remove unused wrmsr_safe()
+      x86/msr: Remove unused rdmsr_safe()
+      ata: pata_cs553X: Stop using 32-bit MSR interfaces
+      agp/nvidia: Stop using 32-bit MSR interfaces
+      fbdev/geode: Stop using 32-bit MSR interfaces
+      hw_random/via-rng: Stop using 32-bit MSR interfaces
+      drivers/gpio: Stop using 32-bit MSR interfaces
+      x86/msr: Remove unused wrmsr()
+      x86/msr: Remove unused rdmsr()
+      treewide: Convert rdmsrq() from a macro to an inline function
+      x86/msr: Simplify some rdmsrq() use cases
+      x86/msr: Switch users of native_wrmsr() to native_wrmsrq()
+      x86/msr: Remove native_wrmsr()
+      x86/msr: Switch users of native_rdmsr() to native_rdmsrq()
+      x86/msr: Remove native_rdmsr()
+      x86/msr: Switch native_wrmsrq() from macro to inline function
+      msr: Replace rdmsr()/wrmsr() in comments
+
+
+ Documentation/arch/x86/microcode.rst               |  2 +-
+ arch/x86/coco/sev/core.c                           |  2 +-
+ arch/x86/coco/sev/internal.h                       |  7 +--
+ arch/x86/events/amd/brs.c                          |  4 +-
+ arch/x86/events/amd/core.c                         |  8 +---
+ arch/x86/events/amd/ibs.c                          | 32 ++++++-------
+ arch/x86/events/amd/lbr.c                          | 16 ++-----
+ arch/x86/events/amd/power.c                        |  8 ++--
+ arch/x86/events/amd/uncore.c                       |  4 +-
+ arch/x86/events/core.c                             | 20 ++++----
+ arch/x86/events/intel/core.c                       | 17 +++----
+ arch/x86/events/intel/cstate.c                     |  5 +-
+ arch/x86/events/intel/ds.c                         |  2 +-
+ arch/x86/events/intel/knc.c                        | 10 ++--
+ arch/x86/events/intel/lbr.c                        | 31 ++++--------
+ arch/x86/events/intel/p4.c                         |  6 +--
+ arch/x86/events/intel/p6.c                         |  4 +-
+ arch/x86/events/intel/pt.c                         | 12 ++---
+ arch/x86/events/intel/uncore.c                     |  6 +--
+ arch/x86/events/intel/uncore_nhmex.c               |  4 +-
+ arch/x86/events/intel/uncore_snb.c                 |  2 +-
+ arch/x86/events/intel/uncore_snbep.c               |  6 +--
+ arch/x86/events/msr.c                              |  2 +-
+ arch/x86/events/perf_event.h                       |  6 +--
+ arch/x86/events/rapl.c                             |  6 +--
+ arch/x86/events/zhaoxin/core.c                     | 10 ++--
+ arch/x86/hyperv/hv_apic.c                          |  9 ++--
+ arch/x86/hyperv/hv_init.c                          | 26 +++++-----
+ arch/x86/hyperv/hv_spinlock.c                      |  2 +-
+ arch/x86/include/asm/apic.h                        |  7 +--
+ arch/x86/include/asm/debugreg.h                    |  6 +--
+ arch/x86/include/asm/fsgsbase.h                    |  2 +-
+ arch/x86/include/asm/kvm_host.h                    | 10 ----
+ arch/x86/include/asm/microcode.h                   |  6 +--
+ arch/x86/include/asm/msr.h                         | 55 ++++------------------
+ arch/x86/include/asm/paravirt.h                    | 26 +---------
+ arch/x86/include/asm/shared/msr.h                  |  2 +-
+ arch/x86/kernel/apic/apic.c                        | 14 +++---
+ arch/x86/kernel/apic/apic_numachip.c               |  6 +--
+ arch/x86/kernel/cet.c                              |  2 +-
+ arch/x86/kernel/cpu/amd.c                          | 14 +++---
+ arch/x86/kernel/cpu/aperfmperf.c                   |  8 ++--
+ arch/x86/kernel/cpu/bugs.c                         | 12 ++---
+ arch/x86/kernel/cpu/bus_lock.c                     |  8 ++--
+ arch/x86/kernel/cpu/centaur.c                      |  8 ++--
+ arch/x86/kernel/cpu/common.c                       | 12 ++---
+ arch/x86/kernel/cpu/feat_ctl.c                     |  6 +--
+ arch/x86/kernel/cpu/hygon.c                        |  4 +-
+ arch/x86/kernel/cpu/intel.c                        | 12 ++---
+ arch/x86/kernel/cpu/intel_epb.c                    |  4 +-
+ arch/x86/kernel/cpu/mce/amd.c                      |  4 +-
+ arch/x86/kernel/cpu/mce/core.c                     |  8 ++--
+ arch/x86/kernel/cpu/mce/inject.c                   |  2 +-
+ arch/x86/kernel/cpu/mce/intel.c                    | 18 +++----
+ arch/x86/kernel/cpu/mce/p5.c                       |  8 ++--
+ arch/x86/kernel/cpu/mce/winchip.c                  |  2 +-
+ arch/x86/kernel/cpu/microcode/amd.c                |  4 +-
+ arch/x86/kernel/cpu/microcode/core.c               |  4 +-
+ arch/x86/kernel/cpu/microcode/intel.c              |  2 +-
+ arch/x86/kernel/cpu/mshyperv.c                     |  6 +--
+ arch/x86/kernel/cpu/mtrr/amd.c                     |  4 +-
+ arch/x86/kernel/cpu/mtrr/cleanup.c                 |  4 +-
+ arch/x86/kernel/cpu/mtrr/generic.c                 | 32 ++++++-------
+ arch/x86/kernel/cpu/mtrr/mtrr.c                    |  2 +-
+ arch/x86/kernel/cpu/resctrl/core.c                 |  2 +-
+ arch/x86/kernel/cpu/resctrl/monitor.c              |  4 +-
+ arch/x86/kernel/cpu/resctrl/pseudo_lock.c          |  8 ++--
+ arch/x86/kernel/cpu/resctrl/rdtgroup.c             |  2 +-
+ arch/x86/kernel/cpu/topology.c                     |  2 +-
+ arch/x86/kernel/cpu/topology_amd.c                 |  4 +-
+ arch/x86/kernel/cpu/transmeta.c                    |  8 ++--
+ arch/x86/kernel/cpu/tsx.c                          | 10 ++--
+ arch/x86/kernel/cpu/umwait.c                       |  2 +-
+ arch/x86/kernel/cpu/zhaoxin.c                      |  4 +-
+ arch/x86/kernel/fpu/core.c                         |  2 +-
+ arch/x86/kernel/hpet.c                             |  2 +-
+ arch/x86/kernel/kvm.c                              |  2 +-
+ arch/x86/kernel/mmconf-fam10h_64.c                 |  6 +--
+ arch/x86/kernel/process.c                          |  4 +-
+ arch/x86/kernel/process_64.c                       | 14 +++---
+ arch/x86/kernel/shstk.c                            |  8 ++--
+ arch/x86/kernel/traps.c                            |  4 +-
+ arch/x86/kernel/tsc.c                              |  2 +-
+ arch/x86/kernel/tsc_msr.c                          |  6 +--
+ arch/x86/kernel/tsc_sync.c                         |  6 +--
+ arch/x86/kvm/msrs.c                                |  2 +-
+ arch/x86/kvm/svm/pmu.c                             |  4 +-
+ arch/x86/kvm/svm/svm.c                             |  6 +--
+ arch/x86/kvm/vmx/main.c                            |  2 +-
+ arch/x86/kvm/vmx/nested.c                          |  4 +-
+ arch/x86/kvm/vmx/pmu_intel.c                       |  8 ++--
+ arch/x86/kvm/vmx/sgx.c                             |  6 +--
+ arch/x86/kvm/vmx/tdx.c                             |  2 +-
+ arch/x86/kvm/vmx/vmx.c                             | 40 ++++++++--------
+ arch/x86/kvm/x86.c                                 |  6 +--
+ arch/x86/lib/insn-eval.c                           |  6 +--
+ arch/x86/lib/msr-smp.c                             |  2 +-
+ arch/x86/mm/pat/memtype.c                          |  2 +-
+ arch/x86/pci/amd_bus.c                             |  8 ++--
+ arch/x86/platform/olpc/olpc-xo1-rtc.c              |  6 +--
+ arch/x86/platform/olpc/olpc-xo1-sci.c              |  2 +-
+ arch/x86/power/cpu.c                               | 10 ++--
+ arch/x86/realmode/init.c                           |  2 +-
+ arch/x86/virt/hw.c                                 |  8 ++--
+ arch/x86/virt/svm/sev.c                            | 22 ++++-----
+ arch/x86/virt/vmx/tdx/tdx.c                        |  2 +-
+ arch/x86/xen/suspend.c                             |  2 +-
+ drivers/acpi/processor_perflib.c                   |  2 +-
+ drivers/ata/pata_cs5535.c                          | 24 +++++-----
+ drivers/ata/pata_cs5536.c                          | 17 ++++---
+ drivers/char/agp/nvidia-agp.c                      | 32 ++++++-------
+ drivers/char/hw_random/via-rng.c                   | 29 ++++++------
+ drivers/cpufreq/acpi-cpufreq.c                     |  8 ++--
+ drivers/cpufreq/amd-pstate.c                       |  4 +-
+ drivers/cpufreq/e_powersaver.c                     | 20 ++++----
+ drivers/cpufreq/intel_pstate.c                     | 26 +++++-----
+ drivers/cpufreq/longhaul.c                         | 12 ++---
+ drivers/cpufreq/longrun.c                          | 16 +++----
+ drivers/cpufreq/powernow-k7.c                      | 10 ++--
+ drivers/cpufreq/powernow-k8.c                      |  8 ++--
+ drivers/cpufreq/speedstep-centrino.c               |  4 +-
+ drivers/cpufreq/speedstep-lib.c                    | 14 +++---
+ drivers/edac/amd64_edac.c                          |  6 +--
+ drivers/edac/intel-bff.c                           |  4 +-
+ drivers/gpio/gpio-cs5535.c                         | 10 ++--
+ drivers/hv/mshv_vtl_main.c                         |  2 +-
+ drivers/hwmon/hwmon-vid.c                          |  4 +-
+ drivers/idle/intel_idle.c                          | 26 +++++-----
+ drivers/misc/cs5535-mfgpt.c                        |  6 +--
+ drivers/mtd/nand/raw/cs553x_nand.c                 |  6 +--
+ drivers/platform/x86/intel/ifs/load.c              | 15 +++---
+ drivers/platform/x86/intel/ifs/runtest.c           |  8 ++--
+ drivers/platform/x86/intel/pmc/cnp.c               |  2 +-
+ .../x86/intel/speed_select_if/isst_if_mbox_msr.c   |  6 +--
+ .../x86/intel/speed_select_if/isst_tpmi_core.c     |  2 +-
+ drivers/platform/x86/intel_ips.c                   | 20 ++++----
+ drivers/powercap/intel_rapl_msr.c                  |  2 +-
+ drivers/thermal/intel/intel_hfi.c                  |  8 ++--
+ drivers/thermal/intel/therm_throt.c                | 22 ++++-----
+ drivers/thermal/intel/x86_pkg_temp_thermal.c       |  6 +--
+ drivers/video/fbdev/geode/display_gx.c             |  8 ++--
+ drivers/video/fbdev/geode/gxfb_core.c              |  2 +-
+ drivers/video/fbdev/geode/lxfb_ops.c               | 50 ++++++++++----------
+ drivers/video/fbdev/geode/suspend_gx.c             | 24 +++++-----
+ drivers/video/fbdev/geode/video_gx.c               |  8 ++--
+ include/linux/cs5535.h                             | 10 ++--
+ 146 files changed, 598 insertions(+), 732 deletions(-)
