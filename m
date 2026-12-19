@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712362;
-	b=fSP+34O690Y87zPhn+xCf8CnHnuHcpJ5RXkeiKk8LqOw74aC8aAp7pado0WC1Gl2a+qy
-	 86mejXBigOozIQyNTLf/hfFG9/Xdsgh96mh4K1JculN1P0DLM/u3efaT8CXFmFRpX88KE
-	 jpJn+o1i8NSSPVN5BFXFdJOZ2Mn/5r9EkWye+djAzIJnpEt0HzaTAeHe52RuIB3RkAPOs
-	 +HyM5aTL29rTYbwMSG68R2qYfrqksIjCHihR6xYsPAIcjeSaGBynqKmL0B1COdYwysnbC
-	 grr7qDQiLE8QeoaUptQvT+DAWjEyInNJw2Ya8ESedElWZqdMe4CZcqGgvM2vbY8ksBg==
+	t=1797712481;
+	b=uS2LlR4OwFWrGYtXWM/jASpId/F8FZtoI3diGo0gdg5wHNqcf8QaFEo8F6WVeL6uJJDS
+	 y6DCYGllc0dkkBk8+VffrBn/4sAwYfv5uGeW/yHQvhKqyVYjKNxsiBsMj2nzR+fkDhiW/
+	 /7IePKfhdLkJAFP87gsVEfrea5Cxh/7Veb9jCdCNzWMOEB1zoOh8SiJzyqC4bA0HUuDls
+	 26xfKdfRLm4i79Qa1big3f8dJo+2m7PZza4V3CW/rwh4iN0B6eTBPZZsX/9E0Mj+JsJ8K
+	 TLJx2AVGprWoXMU9/zT8PB/8NYywmUB3MHWxVJ3NHvMn4ni6QQViqIpXMzwtirKD25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bzcXNmr4MuoaunYiMev2hmapyuRlZj8Hf/psrqZyoqE=;
-	b=fyJ4w1+0R7ANID/ViXDQLlj55REJsB5PYASwxt32kc9je2Hx9FZuj5l1uItMO3WUmfkS
-	 qsIdQ+3xaLJ+8mAWq/93SSNDmCWhCwburqIHzN0jqDYxCdz2nalrDLTCUtQdw5gLJ7yMS
-	 RWDq3PsRAMZSIfWVyTAHbm6MB68JUtsL/aJLxxLehxMKfd8IxLNsBB1BpavjYElqpqnAD
-	 Ti+AuXZpiGIbn4v3KZEfntKSz8Gna4UZgNvS4fKE3euhCMeXIyJXGiTkvAjR0oXoc4yqM
-	 TmuKLIpltIgR0mlraJ0V1H+EVOn89ySJ6sTVqNqsMnNBX1wyahCK3hlI/VHdRvWhaFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712481;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vnYxTyMwqBHQk4MF/2GGI4DOjV1yWRbpE7f1wtwGfnY=;
+	b=2K8yuHgKHk8Hn9QQok8I3kXU/sWJEVHvpEvHUvTXTCfiO8VoaLXKeqvqSRlqVrN4ed7r
+	 zEo6RABjLnT1AAzMSK8Pb5uiKyoR3PQSMImwHudbHoUyNhR25h7mJ4PGVNGVNzS8a2Zs3
+	 0m+uydLKAkB98SgOIyMPZXI/H1BH43X7hJth1ptD5NRW4kYFi8CeFbd6twSPKzXcUulb7
+	 +R2kvRbRXg4QiA1L39zZHxqDGED3Yq1aCnjNO1xiW7g0KV7EH5ZRFPR+Ktt2FpWOyz6SV
+	 eNgbS0VeZtQUdgkS70JMZUSGpoj2oS2yESBIdYMNgCCnFocvxaGiMAQJ0MhYm5Yr5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/PR4O9i";
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="L/eDjhIT";
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FBA606A687
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2FBA606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195ED606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195ED606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/PR4O9i
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so26497045e9.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797712360; x=1798317160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bzcXNmr4MuoaunYiMev2hmapyuRlZj8Hf/psrqZyoqE=;
-        b=B/PR4O9iGa34ldgcXpzuA7pvHntO2uKLrKzYh90XrMfUjOyZF2yBCKlC8HPxZaQ88C
-         Zgl3LSVIGw6uqaPwCuK6CuJECxCssoN2rk0uliSV2ACRf1YH4ufas7CyO4/gVg3IFUet
-         CEorSvn5QgJCIjlKxNkZ3WB04MQUPDskgtVBvyVMY8UUyxaDBsrLSvkDATtC59iIsMBC
-         H57ipgfzazHcfCCU5bE4JPUoxwl4Jb0IyIJ9oXOE4HhJCRljXzK1M/FiUQjlnlZ1aYrz
-         i6tN2pBbXMqgjMdbFmeLqw+yuiQk2vqpQ5U0KO2IU57sUbAhwLIK/z22l3EsGaJekkXy
-         RnDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797712360; x=1798317160;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bzcXNmr4MuoaunYiMev2hmapyuRlZj8Hf/psrqZyoqE=;
-        b=t7Nh9ASncE0DfmliQabkbIgtwr2UU4lM8CM3i7OsQYjDEiDHzQ1rBqiq0jW6wCpFFK
-         hM3fqTSWQKHYnUeYbWzfKx+EPceg1EpgS5inMR/yp6Is7vXEND9j0tRY1DAZEUzmKoMJ
-         RvFZRZ0JNziImTUWTb8LjelDO7Cddd44zW1/OC78SVwCN3/8Ew9iz1HS8DNuMv/0/jl0
-         f/vFFFiWWQkKKcKZnDC8OyzBK9jRJVJsl+b+5xgIfCPV8WQDaKfuHnhFBTtLFasUaXAk
-         wG+jSrNwEPGYuvfhC6toYKsqqEnYU9fC264Wqkj/Ndy348v8i/ENL3M0OphJpasJ/jfB
-         2a9Q==
-X-Forwarded-Encrypted: i=1; AL+hErEP+VQN9GrwZsKuWzi8nztv0rxdjouU2GaJbCif2FvXETf/OAXU122hLx1+h8aZiKKh4mdXtll5WpJfXCw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv/WA843vtBo5JP7d/pUVdzGRGO0HsEQYdMqvu02xN6E0eUxlC
-	3fhrTP7fo82/ayvUwS6irqIpupV8gB01OJzDbOdX2sgMKBsQNetxR7pV
-X-Gm-Gg: AZFdTZcK2SFGqD/jTOZhwK5bI77z8/N5+W96y7JEJhBmsRgqjKCx1I6U4jrfTa4M2xp
-	rxfEcEnS9VqoqQQo6JXbia7F+WJ3ziMN8fMTFK0b/h3bO5GDNXSysjRFE4ELHBWtGT31oP01non
-	nTenWs7vpDF9XPp1A5nao9m0byK0l4FL1MJkjuSDQBFiskzFIVBEp/e7gDNIjSFF9b2uXMXU8H0
-	F920zBOoqTZ8RZlqUmcJSKwrrJXU3aAvWBJHjn+VGbi7uTUEBJY1/TNAq45BMBJL7/BhkOzp9OL
-	Dt6nTbZBr4VuxDUX801+Q7TCNqBc2Qac7fqa2QWPY6XlEHXFy7ptr751xXo09WSt+wnk0Rxxu5p
-	mWQJLhnpXyW/ppJgTHzgpYfYuAhOgR1Ymy4iQ02aqqBms3viTsHgtE+c+DTL0pZq0tlM+tDzdBP
-	W9S51mZ3GbnZCcD36UsofteBZmFguPzht0qESeD8r9M1fzCy0KkKnllSDriteevXJUOHi2MhxUV
-	kGxEBpb1KN2l0dhuvMKQsM71/XMKcMC40xPuu0ottiWlnLg+B+x6AHIY7Zf2RqDhNWzaUkKNY5+
-	+bmWd/nAVXETXyn0tWH5yL3tPTBLgJ98kbLKcRww6EaFs8rkLeEJnhRiiEHdFP9haszU/sH/6vP
-	eZCx/IbTO6JvNiChm/i+7mjjzZ4i2FGQYlWduZWDXdww=
-X-Received: by 2002:a05:600c:a09:b0:4bd:813f:558a with SMTP id 5b1f17b1804b1-4bdb2552adamr45652055e9.13.1797712360255;
-        Sat, 19 Dec 2026 12:32:40 -0800 (PST)
-Received: from localhost.localdomain (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:32:38 -0800 (PST)
-From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/6] arm64: dts: allwinner: a100: Add audio codec node
-Date: Sat, 19 Dec 2026 21:32:07 +0100
-Message-ID: <20261219203215.343285-5-alexander.sverdlin@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
-References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=L/eDjhIT
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C172040E015B;
+	Sat, 19 Dec 2026 20:34:38 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id EzGrxdsr1IsB; Sat, 19 Dec 2026 20:34:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797712475; bh=vnYxTyMwqBHQk4MF/2GGI4DOjV1yWRbpE7f1wtwGfnY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=L/eDjhITmts+9h+Qf373Karw0LkquT5y51kIto8jIpXQFSvDVr6jit3Ll0m8VI9c5
+	 swd0Zr/YuBzlyPafhNtGw4Or3blWqYZjVYqhp+zqGidesE3a1kUIC/fOGNbNZb1IDz
+	 /lRvc+t9kHAegzeu0XMoj1+BT+ylc0V++Z+Ce2mdUF4GUkJaj21dVrvNrSho0dJVLi
+	 nYxHyzvsOH919nlEAoRLfLqC9njVb5OlOxAei9Jx9R+jSC8di6YWaDR2pdrO0BeASx
+	 9MOO+nVHnDYHJ/JvlREvjtwxJji5iBNRa3kS0qKFj8/DK5FyCTehAiYGy1/OUrdXAx
+	 rWBTKUaGH0ceuSvRL6UIJAcY+K2z7F3WIsYMn3yRrCZNj7EzuF93EuFaaohwhWUFCl
+	 p04JBjG5Jz8dk05xKZn+lPmbqEVvGNNo9eNuIK2KnduQ4q6IrTL8MINu5yNPiVZ40H
+	 zJaJK/6kmg2yaf8NYI/C1k/Q0Axf/NeIftJS70CF/XjZhp3jFwP1D1USVo0oHyiE4z
+	 HD5fiReXH+X9msTTNJUmCSqQ4DOnOjTu/qkPkFeQmWf7AkO29o/ToTh+cTWaPNAwpR
+	 1rCvSL5z1GAcs9Sy8jGBIrrMp6hxLH0xQufTpzmC47hW2RaJ24X15MvGb5eSRNwQvb
+	 Skro8GNdX59zS0UhVsvtZrDY=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 12D7840E00C2;
+	Sat, 19 Dec 2026 20:34:27 +0000 (UTC)
+Date: Sat, 19 Dec 2026 12:34:24 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ingo Molnar <mingo@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	linux-kernel@vger.kernel.org,
+	the arch/x86 maintainers <x86@kernel.org>,
+	Peter Zijlstra <a.p.zijlstra@chello.nl>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Juergen Gross <jgross@suse.com>
+Subject: Re: [GIT PULL] MSR API updates for v7.5
+Message-ID: <20261219203424.GAaybqUHkemXYCnt9j@fat_crate.local>
+References: <ayZOiyz0sN1rZINK@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,63 +83,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayZOiyz0sN1rZINK@gmail.com>
 
-Add the audio codec node and a disabled simple-audio-card linking the
-codec's FIFO DAI to its analog DAI.
+On Sat, Dec 19, 2026 at 10:29:47AM +0100, Ingo Molnar wrote:
+> Which is due to the introduction of a new rdmsrq() use in linux-pm.
+> The fix patch should be picked up when pulling the second one of
+> the linux-pm and this tree.
 
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
----
- .../arm64/boot/dts/allwinner/sun50i-a100.dtsi | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
+There's also a conflict with x86/cache which is also easy:
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-index ba6020989ce97..6e62f2e8981cf 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
-@@ -65,6 +65,20 @@ psci {
- 		method = "smc";
- 	};
- 
-+	sound: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "sun50i-a100-audio";
-+		status = "disabled";
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&codec 0>;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&codec 1>;
-+		};
-+	};
-+
- 	dcxo24M: dcxo24M-clk {
- 		compatible = "fixed-clock";
- 		clock-frequency = <24000000>;
-@@ -476,6 +490,21 @@ lradc: lradc@5070800 {
- 			status = "disabled";
- 		};
- 
-+		codec: codec@5096000 {
-+			compatible = "allwinner,sun50i-a100-codec";
-+			reg = <0x05096000 0x330>;
-+			interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&ccu CLK_BUS_AUDIO_CODEC>,
-+				 <&ccu CLK_AUDIO_DAC>,
-+				 <&ccu CLK_AUDIO_ADC>;
-+			clock-names = "bus", "dac", "adc";
-+			resets = <&ccu RST_BUS_AUDIO_CODEC>;
-+			dmas = <&dma 7>, <&dma 7>;
-+			dma-names = "rx", "tx";
-+			#sound-dai-cells = <1>;
-+			status = "disabled";
-+		};
-+
- 		usb_otg: usb@5100000 {
- 			compatible = "allwinner,sun50i-a100-musb",
- 				     "allwinner,sun8i-a33-musb";
+diff --cc arch/x86/kernel/cpu/resctrl/rdtgroup.c
+index 581a489d3e24,37f0b1f7fe4f..000000000000
+--- a/arch/x86/kernel/cpu/resctrl/rdtgroup.c
++++ b/arch/x86/kernel/cpu/resctrl/rdtgroup.c
+@@@ -96,7 -96,7 +96,7 @@@ void resctrl_arch_mon_event_config_read
+                pr_warn_once("Invalid event id %d\n", config_info->evtid);
+                return;
+        }
+-       rdmsrq(MSR_AMD64_EVT_CFG_BASE + index, msrval);
+ -      msrval = rdmsrq(MSR_IA32_EVT_CFG_BASE + index);
+++      msrval = rdmsrq(MSR_AMD64_EVT_CFG_BASE + index);
+  
+        /* Report only the valid event configuration bits */
+        config_info->mon_config = msrval & MAX_EVT_CONFIG_BITS;
+
 -- 
-2.56.1
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
