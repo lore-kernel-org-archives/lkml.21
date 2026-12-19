@@ -1,74 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638771;
-	b=bSVbWkxJLBvjEr51yDIV4kDxdccNcyqgR2tGAQyTKZ6NP2ENkhB9WGBwaoZUzkZKVzIj
-	 FMZuOb5OWOX4go8dAhzgUahAMFKeEFQV+U1nQDE2/zKrYCklhXAmFMfrl1xMQKNjEs6lx
-	 KkUdzCKrJhkkgyJcdeYhvl8p5sro6dQkDNEgqCk2a3lBrtuLUhHRuI+qGJ1jWf2EF78b2
-	 Uw3jISMhsP2IDCq3Tusdk074u4gMr2gz/5MZsw5tzYTPpRlIFxqVSxZkkYkjyeetbKIOc
-	 1OSbDwmxWWfbO0N3VOeAft8OsC/AyvlZLvY9dI8zipbE8KscH1rLdC3epQp08zJ3ZAg==
+	t=1797638807;
+	b=ZOc/8W4phmxcmLLvxxGvJ/LPjEao7OUAd1vVjRT64R7uDGP6fdRFESLhNamZ6tvYGAAb
+	 F859CIQoUhPrS8ZeFk4qWPKG1lhdOhrtILLPSAbdQ77W+iWLydMteydoM17r90lB2sDLF
+	 nIG5Vu15Y17QO7ff0cSADuGUlo45NxcvwD3IImMR9xVXY2naWaKM4RA5nx2dA4kJGOaWn
+	 2DcSYEOkRkc/UNY8rM/R4q/s7z7C0EY5kQS94yrhpa8woOZgbqSEbn7RN74SJiLM4L7BJ
+	 BkU8G2+3RINS5akcqq+2d0ZKAT6mgkDgd5iTx+nMWMkcHuvmrj+D+mz0wxofa5AvQoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
-	b=1hmdz9QwXNqU+Ny9j0CBOhiWzMV11cGJN6DBQ5PIuP8CJZZwr7oUMwjdW+QzH3G+0OzB
-	 2rfwkErMjltx/1PW7/NyKGqV/hSc+cPvUHOJV2Jf1LiM678q0PoWLivwu536WJYCsRL/D
-	 BMxCNFCosV25gAOoqJOkA2SAol5w97l27DVDSdLOKJzRrRxZ22C4M2f+HD8C+KuxT7+da
-	 M5IpypwHDEMiZkxrHPFFMwFAfBJhedBYR8cH4OtqF4fl4BrQmm5zuHRgIZpfTT1TeerNg
-	 mQi22NdzRsvrmkgSBV9CuDbZoZkgjtxWggz3a2OqfsZKlhNSmnNpPWr1dReQ1MmH1xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
+	b=vIHRZT1x+CPQIiNEcE5H+addlGeZ6k0vQ8/vz9F/XsYWNKCfx8hPIgBJRMQZqApRsSth
+	 eSxCWy7yMwm4eOcVVkgJHNnxa+YWFr7/nEr49O4DuoiBojk1W2z/4nBUFrLGGTHUEhI7E
+	 z1ovp1KpY+CCoS26yYJ6QFtM4FXY36hjDpr3YZscXX1wNkclGsUIODuLNDjBmKKJ/Wg6S
+	 E/VmgaSlsyrHDaK3E5O4nQgREwd3OYEMxYIekSl1mLJLnMHaCuGflsyi1H0HJsQ+2NZUO
+	 nHVKjQyC3HaaRouMuZW99fnXKg0WJnaKTrinxvNUPrwvz+9M3m5nO+17qEi441s+sIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb3RREUL;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE118606A32D;
-	Sat, 19 Dec 2026 00:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D100606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:06:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D100606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC41F000D9;
-	Sat, 19 Dec 2026 00:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638770;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LiANH9JInQpMmxEVQ+FkOsTphZWBSzxf+QKtMpGVfyCkcouGayEKrX3VVZl/08Aop
-	 MGTifJkODORG5GgjeO5hggwn59an1QKc/+FQvSgIVaSgsywADa7VEdYZ5wEpnXWtpD
-	 JVMd15rkxMuVXv/X2F52PnFf07WU5e6zOjgvHrhxYZ6TYIzP8h7Jon+dGqOHSgadIy
-	 1CSfkQCk5TmzTbLsRefZ4cEcYVYXiYRVebBfNaA5T/321vBV6s4Ulq0aH535asGdMl
-	 PMATWBA83Bk5lI4NdGLCeRFJH7GHG/yYNejwQ4/UKnPwndF/k71hkjQTs3fhkVBBgU
-	 qtS3+d73CL2Qg==
-Date: Fri, 18 Dec 2026 17:06:02 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Marco Elver <elver@google.com>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
- enabled
-Message-ID: <20261219000602.GB1622007@ax162>
-References: <20261217110524.2799846-1-kees@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb3RREUL
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f048bc09d7so30195ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:06:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797638807; x=1798243607; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
+        b=fb3RREULf8LziXUsMRJzazGKPTy6QrtZDcwH3NVsd+6+gEsG1t5nYt0ML4CU4LkJ03
+         o2FIRI9QEClvtsnTulGYxe4kg3qvlVMQZqN4AH5Sb4TdQl27NEcWVOyIOESivZUgzW7+
+         o56VMQ4g8P4szPIY3GT47q4KTG6veT917AM2lNo8XlGRZXeFeYPbYtgZrOTNyHX/Q4Q1
+         Eu4akoxJoqBUXb7sNRk/C01YqQgFRwhzQObLY+RK+XJw9uUnGYQk+bLr5e54ErIyegkA
+         39CUsfUSEAuJlAljNN7IX4tiw/4IE2ZXqaJlxGhkRv84OkVPEcVR8tu/w7ficlB+O/Z1
+         upzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797638807; x=1798243607;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
+        b=U7GbF8XhFkpyHO+Z9H2nCKLdsFJx4gR4NtuVkS33ShT7wH7sWXsTkeQ/ovVKpJ7zop
+         V58OQLVB+SXDFHFJdIO6ILEgWDlo2iS7q+T72MGIphXD2Cfml5NaMV9OKzL7EsXhcNM9
+         lfhGv5ENrfBmvZDp6aJVEJHZSu4cVUvOGsxEKlxEQgw5hUYtLvBDbE7aYI7P+Qre658Y
+         0T71HqeZPttTBVQned2f7VfJQv/SnpZmSaKhSNd2REKmkg91uj99Ekv+J7ZYYQ/y8Dmw
+         7O/KsWa/ejwvUxa9q2aSY3aCxlZ4F28nINF4fQIefGsoDiOHAM5x2ucPJ+Iwvo5/oNNW
+         0o8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFzeL8HbnpbxbycDoR3NpQLFSA6G9MQhurKlU4P0rtaC+A4FO7fPQz6kg2EaTeJpVRgwP4PhbiNfvA3SUk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9RVJyWiQUFZ/Ig69HkSukZ1g9Y0tY+CvoqAkUkCyPfA6lLp1w
+	vV2bCuWigXBFU+o2cAQNgW3deCChJuBl5aSGt2irWxNdqusMuUhC9mg0N8GPLkXwIw==
+X-Gm-Gg: AZFdTZezsJ44XjNa3yzjagjpJ6KlUjZAu5uUgldF3TrMmih2N/N6h5PYAp3zixiCsTz
+	xHaaIymNruh3PIKwfCZycgpXxVsAn6o6Ygdp9i9HrV8CbJZATKRPNeOnGTcZSvl69GRIRDlxa4I
+	yoKt5IcbAruUdPRNr92+mIq9iBKcb7NJPVTaoXN3st8Nrnud/F30jqUIiwsyU/VlyfZjiUF1l0H
+	vkIluwRs2spuJSeFh0C1+0NCvZ+cBopSUv9S0a9m5tLmohZnwd2ChZTxodVOyCd3U1YHBAMiukN
+	mhzCKtGLkM/SsSM4WJLsySL80qaAOf81WxrxYiISPs2qdzGyBJIF27mpNuMtCbjX39QD16aHlrx
+	FxDVhdSrdugmgWPcvARIzRYDwFmdYvo5+aL+isJUBfHbmkQR7qZ9GH0M0G6+bPzNSd2eVm1h/GS
+	ToxhSn26G5w2w/GqJ5gQEgq9hl5OXzlen2Y+0YSAc53ByGNNq1ylgWpib/4YouNLTrqpd0VVbSc
+	DLe3hkHzvwV8Ui3EoVKBQMb4jPESd/C3ITjDeFPWFd6pIgUO4MDbWNwymo0rBsyvuPHNrA8GNVi
+	B+pUgrKeX4ASqyLmACEzREt3JuuS7xBhfmRZK6zAMizi/VVtzmEzxL138yauE1z1HZgL9ZDthY2
+	cSj6udvlLPjbM
+X-Received: by 2002:a17:902:ef09:b0:2f1:b88d:c4a7 with SMTP id d9443c01a7336-2f5858606a3mr943815ad.33.1797638805966;
+        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
+Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm337062a91.7.2026.12.18.16.06.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:06:42 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
+	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
+	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
+	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
+Subject: Re: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
+ restore config space
+Message-ID: <20261219000622.GA2160699.vipinsh@google.com>
+References: <20261215215406.985352-1-dmatlack@google.com>
+ <20261215215406.985352-4-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,79 +114,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217110524.2799846-1-kees@kernel.org>
+In-Reply-To: <20261215215406.985352-4-dmatlack@google.com>
 
-Hi Kees,
+On Tue, 15 Dec 2026 21:53:49 +0000, David Matlack wrote:
+> Read the configuration space header saved by the PCI core with
+> pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
+> instead of reading pci_dev.saved_config_space[] directly.
+>
+> The PCI core is changing how it stores a device's saved configuration
+> space, and saved_config_space[] is going away.
+>
+> No functional change intended.
+>
+> Signed-off-by: David Matlack <dmatlack@google.com>
 
-On Fri, Dec 18, 2026 at 10:13:01AM -0800, Kees Cook wrote:
-> UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
-> out-of-bounds array accesses to trap therefore has to either trap on
-> every other sanitizer too, or give up their warnings by disabling them.
-> Bit-shift overflows, for example, are often harmless, but are still
-> worth knowing about.
-
-I am just curious, is this something that people have actually
-requested? I find the position a little odd but I guess I can see the
-value in being able to treat some sanitizers as errors and others as
-warnings.
-
-I wonder if it would be better/more intuitive to add separate trapping
-symbols than ones that downgrade to warning. As it stands, this is sort
-of the equivalent of
-
-  -Wall -Werror -Wno-error=... -Wno-error=...
-
-to default to errors but turn certain diagnostics back into warnings,
-which seems like a riskier/less maintainable scheme vs.
-
-  -Wall -Werror=... -Werror=...
-
-Because then you could just recommend people turn on
-CONFIG_UBSAN_BOUNDS_TRAP than having to turn on CONFIG_UBSAN_TRAP then
-enable all the other WARN options for whatever other sanitizers they
-have enabled. I see it more like the global CONFIG_WERROR vs.
-CONFIG_DRM_WERROR. CONFIG_DRM_I915_WERROR, CONFIG_DRM_AMDGPU_WERROR,
-etc.
-
-If that does not work for some reason, it should probably be called out
-somewhere.
-
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..c36bd64d11687 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -35,6 +35,14 @@ config UBSAN_TRAP
->  	  out the details of a UBSAN violation. It makes the kernel log
->  	  output less useful for bug reports.
->  
-> +	  Sanitizers that should only warn can be chosen one by one with
-> +	  their UBSAN_*_WARN options.
-> +
-> +config UBSAN_WARN
-> +	def_bool !UBSAN_TRAP
-> +	help
-> +	  At least one sanitizer warns instead of trapping.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->  	def_bool $(cc-option,-fsanitize=bounds-strict)
->  	help
-> @@ -65,6 +73,16 @@ config UBSAN_BOUNDS
->  	  to the {str,mem}*cpy() family of functions (that is addressed
->  	  by CONFIG_FORTIFY_SOURCE).
->  
-> +config UBSAN_BOUNDS_WARN
-> +	bool "Warn about array index overflows instead of trapping"
-> +	depends on UBSAN_BOUNDS && UBSAN_TRAP
-
-All of the WARN symbols depend on UBSAN_TRAP. Placing them under an
-
-  if UBSAN_TRAP
-  ...
-  endif
-
-section would help clean that up, although I do realize that would
-change the order of the items (but maybe that's still okay?)
-
--- 
-Cheers,
-Nathan
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
