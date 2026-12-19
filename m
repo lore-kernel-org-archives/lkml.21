@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720015;
-	b=1mQXTsng5m1Va4cXW5J+CpdzbD6/XJeugGBkKQaz9M6NLl0DPwd7j1i5hSCVIXVC85er
-	 m1kE400u5b1RGFkUuLK/30kENHny9zde5WXB9/GcxuTG0A+OErBvnfboNlWk0HCaVPGBV
-	 hsOzCCxqlyR1p2fevs5bZB7hCE9me8mj+TYK9baozYlhOFbFN7JU3auplYzxrtAMpO27r
-	 3PL+WubrWT16waeKBhfu2taE8QN5ehp1gUb7FhB1gbXwVcafjeGyZpJyc/R4yQWKdiolT
-	 kCd/9CtmVTHiZ9mmHIBunQ0wS9YJ2P+IAcOuqcEWryCfTE7OdG4FFriBlM5qFs7UDwQ==
+	t=1797720016;
+	b=Pzlmed+zJvguLQL7ERJAVI2OgVe/BjrkYRkJRksn0V8bRZ6aPVEOFRQpLEtE4RMMn2gg
+	 IAXShLof9utHq9Xa6AM7xWzZyEEaNRnZ6GYmYM2FodWKDBWjnHKmTfA2UBih1O4XN0C+S
+	 idwt/qbf7u7zrulJ4WEJWU70QKWCfH1nvYM5/fD+tXpQAMaqQogzkoTrs9TPI6jhaoL+o
+	 zESYATcEqpqDhW6WtM0wSGAaSapbuiLXQl05gy+9n/i6DZu9mpKzsyYcCjVahiXcy75ku
+	 3o8N7PUZlZnBrAH+ozlg4/xtgI1gM22UWyAZuFY1BLo1DiRA7V7zKVzBMwX9DLS+Pow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720016;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=GhEi443twH+IgeeOD8xQeLU//CaSVv7Av4BG3yY1Zj0=;
-	b=pCABoYompVj1rflSZO9eDP1yWXTD6ECREIb3pd8hZSG+cogBYpZRHgbhjz04nnpdLow6
-	 5pbfdUw103EJp1VoU3lfumIBivIGurg+yj7g/uBx4akehKHNQS9JH2wtWVj31Ba/4TiED
-	 pZVQE5T2qAYTtHJB7zDr0Ba6jA/9NwBP+B/Jk06gqTtLhJmv8gPEUlPsM04OTpo6fAaYj
-	 MvfyPjtlOxhzK7W/65WW4i8XN/AUDdK8XGspR0XhBwMlXLw7O7is0lGsizCLKOKAk3Edj
-	 wPM5DhgIUvCdwn6AN51jomTsmHVHWMNZwWUycp9ZG78ecHyqo2SyNbiQcu/D23OBXHQ==
+	bh=jvBczjE/9Z27k9cue0N1PwTNTeD8WqCtqKvcCIt48fw=;
+	b=rjAI/D1zXefBA0AOXjhusqFCwOM3Kaj07J3uPWTK1CrzZ39xjFDX4WxfS3mJsNaRwFnI
+	 fGd1Ys0rtr5Z/lMOFIXjVDuzixseVpPuFeciwyUP4/mBwqPNCxi/sBp1p/N61w7oRw+7Y
+	 Zgbq3EyxyEFOhY+OFl/+ReC5020ZxLO/pbSXdXYMUxLgnUITb5FpU934Zd82BZczWku6C
+	 rMDiphoxzdP0B4vgi/P3LGT5/vKdT6/13OH4NPZDKlJ3khjVKW3lx8Ognb6ykbhRa1BZl
+	 yQC/iRhRcJ/4MGe0efB3owOBX+LLeeASc5xmLLhLxeJxQFyNaPEE1DRcpd9lhqojudQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S03z2cqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwWTwc1E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A280606A334;
-	Sat, 19 Dec 2026 22:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD22606A337;
+	Sat, 19 Dec 2026 22:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S03z2cqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36CD1F000DA;
-	Sat, 19 Dec 2026 22:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kwWTwc1E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8A91F000DA;
+	Sat, 19 Dec 2026 22:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797720015;
-	bh=GhEi443twH+IgeeOD8xQeLU//CaSVv7Av4BG3yY1Zj0=;
+	s=k20260515; t=1797720016;
+	bh=jvBczjE/9Z27k9cue0N1PwTNTeD8WqCtqKvcCIt48fw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=S03z2cqtyCfvqWFFWtwZpccMw7fMJCfh3iROpWUMcg7Fs2AA/59BTiZybLF7o8/sC
-	 myFftyMlgRWqvdWicnycLnS/MuD3utrWO2GDuIU8cXKTnXNAZ7mTmrhYdFIJ8keoDK
-	 bo4OchSZ4CZSNI3akQ9onmicqTc3CtEVdI+Ac/3vl8izVQ2j/Bq3DoBBSYfT7evyug
-	 oJiqZ88xubzagc3nNQFMrY557PGhuijsiNhftEzizVmOEsAKygrWKUMUOENRPcae8R
-	 3KxV+B3yZUvyVmIYzHg9zzmalifsrdnOkkxYByw7pVy7YtEk7NwZGzYEu5RT5dvIJB
-	 TKtGXwIa7921A==
+	b=kwWTwc1EjN0nP9XdJsd9G2f2puCCembyMPim1ZqVTtGMeUW3ZXbQiWzIH1B4ovsj5
+	 LGzPqD94dxzunEwnLZ8VLdibvSWIh0+JTN/p856j1Z+ix8T1b2cssghSpt73Nc+JJ4
+	 1h42ecYqQcDAmfpt/BghVMS5cEF2yWYlcWNXkjqkV0SmmNdvwr8DSHcNDgguXemcuQ
+	 kvhb/8UqoQmZvpJvQ5tcd7Gxxkb2UOGAckTL4ffQuLMHB7ZQSnqnt5r7BfQPNmKF5u
+	 NvViC8MlaJX384ce8jf14TNQdt/TA52AyHz0q8p2j6K2VpZPLsBKGvsDkLUzk6vEZJ
+	 CbJgty5cNT8Cg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C3939D237B;
-	Sat, 19 Dec 2026 22:40:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB5839D237B;
+	Sat, 19 Dec 2026 22:40:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,63 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 00/11] selftests: drv-net: Test tc-flower
- police
- offload
+Subject: Re: [PATCH net-next v3 0/2] net: mctp: undo mctp_add_dev() when
+ netdev
+ registration fails
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179772001350.2503627.8162210201383141086.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 22:40:13 +0000
-References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
-In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
-To: Mohsin Bashir <mohsin.bashr@gmail.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- juanlu@fastmail.com, bobbyeshleman@meta.com, dw@davidwei.uk,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179772001500.2503627.16054008472917167676.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 22:40:15 +0000
+References: <20261214-net-mctp-core-v3-0-377c7b0b4c54@microsoft.com>
+In-Reply-To: <20261214-net-mctp-core-v3-0-377c7b0b4c54@microsoft.com>
+To: Felix Marti <felixmarti@microsoft.com>
+Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bugs@stellman-greene.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 15 Dec 2026 15:41:25 -0800 you wrote:
-> From: Mohsin Bashir <hmohsin@meta.com>
+On Mon, 14 Dec 2026 17:53:09 +0100 you wrote:
+> If register_netdevice() fails before the NETDEV_REGISTER notifiers run,
+> mctp_register_netdevice() leaves behind the mctp_dev and the netdev
+> reference that mctp_add_dev() took. Patch 1 releases them. Patch 2 adds
+> an mctp-device KUnit suite with a test that registers a duplicate name
+> to trigger the failure.
 > 
-> At Meta, we intend to use tc-flower ingress rate limiting to limit the
-> ingress rate of containers. Each container has its own IPv6 address,
-> and a tc-flower rule on that destination address with a police action
-> limits the traffic the NIC delivers to it. This series adds
-> tc_flower_police.py, a drv-net test that covers this use case on any
-> device that offloads it. The existing police tests either need a switch
-> topology, only cover the software action, or are tied to a single
-> driver.
+> The leak was found by an AI-assisted code audit (GitHub Copilot), which
+> also drafted both patches. Sashiko had already reported the same leak
+> while reviewing an unrelated patch; patch 1 links to that report.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3,01/11] selftests: drv-net: Iperf3Runner: Support UDP and server side results
-    https://git.kernel.org/netdev/net-next/c/17c7ca066d14
-  - [net-next,v3,02/11] selftests: drv-net: Add tc-flower police offload test
-    https://git.kernel.org/netdev/net-next/c/1607d7f74f64
-  - [net-next,v3,03/11] selftests: drv-net: tc_flower_police: Test that rules do not leak
-    https://git.kernel.org/netdev/net-next/c/aec84ab30893
-  - [net-next,v3,04/11] selftests: drv-net: tc_flower_police: Test the policed rate and its scope
-    https://git.kernel.org/netdev/net-next/c/a6035bff08c1
-  - [net-next,v3,05/11] selftests: drv-net: tc_flower_police: Test destination prefix rules
-    https://git.kernel.org/netdev/net-next/c/efab5a327afb
-  - [net-next,v3,06/11] selftests: drv-net: tc_flower_police: Test police parameters
-    https://git.kernel.org/netdev/net-next/c/d5417d79f906
-  - [net-next,v3,07/11] selftests: drv-net: tc_flower_police: Test multiple policers
-    https://git.kernel.org/netdev/net-next/c/565d11c0a7cf
-  - [net-next,v3,08/11] selftests: drv-net: tc_flower_police: Test rule removal
-    https://git.kernel.org/netdev/net-next/c/e84debd8d661
-  - [net-next,v3,09/11] selftests: drv-net: tc_flower_police: Test policing across reconfiguration
-    https://git.kernel.org/netdev/net-next/c/b77a7755f078
-  - [net-next,v3,10/11] selftests: drv-net: tc_flower_police: Test policing with ntuple steering
-    https://git.kernel.org/netdev/net-next/c/6ddf1645819b
-  - [net-next,v3,11/11] selftests: drv-net: tc_flower_police: Test policing with RSS contexts
-    https://git.kernel.org/netdev/net-next/c/f10381721b6b
+  - [net-next,v3,1/2] net: mctp: clean up mctp_dev when register_netdevice() fails
+    https://git.kernel.org/netdev/net-next/c/f0b503f0a9b8
+  - [net-next,v3,2/2] net: mctp: test: add KUnit test for mctp_register_netdevice() rollback
+    https://git.kernel.org/netdev/net-next/c/5ba3dc47c095
 
 You are awesome, thank you!
 -- 
