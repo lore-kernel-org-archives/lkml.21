@@ -1,91 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720125;
-	b=RUD3yjIoVRZ5wNBIQo/pRM7V7iLhIOX1SIWTkezfF1EOr6Y4UXeATwZFQdTSGW3VDDdT
-	 wRd44UaT/5gsiODS4uegEcAgpJ+MehtuIVTUd/t37z7Z1yEdrbRzgWhhV373tAa9M+KFT
-	 uJl8CKM1mOZfPOJwG8dksWvE1zOwWIszP3j1kLVPm5LPuzfCHUTCmNPykHDbgxB3Eyey1
-	 voYyiHM/cEZUcXWrEaiW7YLEQf45w0tK3JM2JTH7G4JAEgyMBVicvBj0WDN9ZMtj3eDth
-	 c6MkbMs2c2tptLUQNTxEr7gzKe+IbaCZd8v94SSWqltxynBwxgD6oVchpLn4jZkOWGw==
+	t=1797720136;
+	b=vMme2YwlpqYQ964cuJk2TlYIz2mCKxm0TX31gczNW6A2SrTxb8qvQV598G9i/krnKdkE
+	 FBc7yFHoGPsCm94b77bCcrOuazo6l4jSPdXVoySQ3tu048q7mt8sqoWeCWAUbNPcDvI88
+	 iSuMfh7T06zGeB/RfHaQEg81dVjnySfLIfc5/vCTXEGdbhQEPDesO8vDf1fo0ODtcbIeN
+	 3rMrRHrEa/70nifpi2osN3obJQ1vABCmGuOuTCkTC1TfQ+ebuXfoxIB0wyoHZQssS0xIt
+	 48Ceuh4ZFBlL4kl+hbEqve202x3NfnX18t8e59wtkTEVaUZkA2wlfS+zM/aMD7CJd6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720136;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-	b=SdXBkF6gx1m3n/2P9AeeKqirsZbfAABDLXF/QoNaPLRa2J2NdQJbP7S07/TBYG9WTXWF
-	 otk96lbSYLTQgj+6yk19sJQuIor5z3tpztIW/4P2DKUa9dxT22h7lR+anA3sNXZi2oSdA
-	 6IV9f0aQcPT5WjpxVHxm+aJJC8heMi1PEsPiJAVCxMpv9/WYPsBeoUwh50DGqJ6RZnLgR
-	 PnM5jiUrOQ+LvyHyMOHUNbRwampcbeRqEqxnkd54QcRGHPNPbOTGbEHvaeEfSdFHkJ+a9
-	 bX/RyufXpcs0P6+mUO+fZihEuGS2dikbME/Jkthfjs3WmR9sXgMzmB4O8Qrjub0RyYw==
+	bh=2PtdY0yn6pTGiXgq4YYqtk4P5QwFOFeraJxHDe94sKQ=;
+	b=NUy8bx006PLiUCUuz19BNXRZ/2ykcKpOVtzNom1CJaEE3p0ghr7Fu644Rr6u4+XnVKbZ
+	 MPfbZGLlLEFfJI9FV0OBWp+IaOgdKz12mb9mbrOrMuLpFMjYvvcMsJwuWzXI67f/szsgZ
+	 ASF/82t5FUooXwaPr1FZh/w7qs6URQcphCq9nb2hL6id6ZMTCFbVHKfmaxfGExczU4vAu
+	 f0m3TMpv4ZDthSlvphxQGuMv1VzbIAXy0iQysQYRQsfICOARKwfV5w7KYWgJKaO5SZqfE
+	 n5r10hXN76I2TwZBvi/pjiHVUB6ZkehPUsV2ACRaJqDBb/G/Xw2UljTI8dkfOsCe4rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZxJhNAB;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdj+LQ2d;
 	arc=none smtp.remote-ip=209.85.160.44
 Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857A7606A6AD
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857A7606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A765560A380C
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A765560A380C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZxJhNAB
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-451a49abd8aso1902252fac.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:42:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kdj+LQ2d
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-50bc4276797so1226717fac.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:42:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720124; x=1798324924; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797720134; x=1798324934; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=ZZxJhNABZ9XfFWK6wewLbGjLpXT7W0Fu5FpDtOFkMt0tk534h+LaQegGQKMzkZuLVL
-         e6CN0NfHaTWSEU0SklCXchmPe6/fypSia5Hvs+9+5RSQUC6NQcTgH5cAnA2ZInb9squd
-         Q7QqmZv2UXQ3mjSXDyiQuhtv0oJS01N1XQIgcqdYh/zG7/mue/1j40Y+CJEdQi9GdHgj
-         jwv5tuFkwaO46rcD8PaVMMCHVIhaRJiZwedr1ofknnIzos4AA0y3ufyEcVhjNC0/JO3l
-         zg+qhpJRzTpW1yKJ5/xzrnjijy+PDBeKXjdWEQJnuRZ0Y+qc/Lu6Yefk/v8UX/vG38w6
-         Awcg==
+        bh=2PtdY0yn6pTGiXgq4YYqtk4P5QwFOFeraJxHDe94sKQ=;
+        b=Kdj+LQ2d2wCgZVM0Wtf/qlAT8tF1JrPDSWLYp1bvnnxgHYns3V1JJG6krbh4iwGSix
+         5P5urTzzJdXX81+tvg7e0cE8XyjKiBVRr3eOzGmKcXtU0bDFR/5Wg+9dJ6A/JtXgevfP
+         Dcu5uEHH8kTtJoEbGvWVnKrD/qZeDFCGimVGRy1a1iSx7rCC6aQT/qwFgcEE71STUhLK
+         oO0waIQTwzJMEC0eHVmlTt9YYV6u7GqE3lWXwwpmOXcnTyqHgnoKSGRutxpa4v7+2Ddj
+         sBTxKplpSQkiX0sGD8HK7bBMEXifxznN3LmLUI9oi5wfioESLNsvaavuomu+sPv/fstl
+         NqyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720124; x=1798324924;
+        d=1e100.net; s=20260707; t=1797720134; x=1798324934;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=dyRc1zrRvuszWDzF2ZPfABgSgv4L8gM90Ewu/gquGlc5QQNZ+aoQmehnzgCQ9vEMJY
-         Pzx3AFSNH2QcWt91ttlbxEO32WsovEE6AuolTEXsszwV7sQE4StanJmMdyKLWyPOInIs
-         bDDGBbPfeH6ft06bZOssCkSgT7L8d7D4pC7/vn/H3sHR5UK0/GvWO2WZ/mvsYn98wJP5
-         3Mogx8dEsYAq4U8pJTo4vp6j5LYbQa0e1G9+z6eCmOR9BsEFr4x2BuGZ/q+b+mCaKPy0
-         V9w28PwRq+Pf4mj/+KXXfv6EFcJaLgD/tPvktCYHLN/gS3QiSvHsgdzqxiUUOip466IE
-         0hfw==
-X-Forwarded-Encrypted: i=1; AL+hErEXwXkUax+s35ox3HZG9TZMWSWXnjWVDCW778wdFCpF/nhO9nSRspr37jB4e9+8zU/9F02vpBV51uiZelg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7B9C99lq/fZRWE1ZRrfXx0U8ayqrFUxCYmicnWw2BtitYZfBb
-	AS8bTnUpe273e1LB2evQJsjQM7JQ/8nKA5LgAQNbx59McJFbn6KNBPiC
-X-Gm-Gg: AZFdTZfIa7DqwjV/vOStGtk1pXA5TRAlKUNZsVur9ipmjJ1P4GG7iI21A95tu5cD5HF
-	o4lRd+9SdWkqpnCnGYhc151NP/bA6mhxcmJeR3yF7la6o4Cq1PPhKXhrv2iM/aa+wxva9177YMv
-	JMoTcYgCsSgii468C46CiNeHk+qEaRAy+xPNNay5XRIrp/buZg2vTnRjZnoZjaWbpSHNs5ydhWY
-	jtt5lRAXUu6a9BLn7esTywvM0v8GBhyRipeZwx39q5BUykkQ3bNjk8WuAsRuDoUbDxlo70N1/ZR
-	uI0p8E5Go9mxf6XgB8kjIOp47iiNvhjkhfjLSxd6tVXessMxzX88js3LFtXpLe+2gFK8E2c4OxJ
-	0KTvGw5oTO//omfzAmkMGoXX+ceYBGfwQUzMtw8rv/3ZQU3SjoDU94A+mcMZFtvKL/+TzEZyFdv
-	C/DXE6V3S3xNTtWTc3x9IJZEa+Y20rJKRjJkjiQA3u81h/t47MHDRO/bvlKpKCSPzngjTIzhrvD
-	ZMtZhOv+uBqtlTjIssHw25RcsDgN5HbOfAF/TGfznsexsXof/ofA3z4/Y8Xd8/LQggLT9dH3eWP
-	PEKqEV3fZIPacCyuZr3n1JCwZLoLE1FQhdaBWlTzzwHiSGzTnyl0QPazw8n26FTA+Pyq1ncHoBy
-	4jqV95oTBUB7nh9D8M7EZs4DGfbvZ/s4zrIDehNMQKMXNW+4zYdsam6jqnrjfww2Jv36T9OM5QX
-	GV6j9qvRreKiOhZ5ArIIoDHnwpdkGkDC8MRHEr+ND7oJSL+equOi5mJE1oQlhY1a2Yv8uGGNe9D
-	5vA
-X-Received: by 2002:a05:6870:2895:b0:4a2:47f6:3cbf with SMTP id 586e51a60fabf-51219dd7867mr2339717fac.8.1797720123363;
-        Sat, 19 Dec 2026 14:42:03 -0800 (PST)
+        bh=2PtdY0yn6pTGiXgq4YYqtk4P5QwFOFeraJxHDe94sKQ=;
+        b=OQ30GTm3VhPhcEqKkIvjsx+xUjD/imTgNeNPF6ieKFYuqsWO8nVD2FNcCCIrhMaFXo
+         YjRMcRyJkQGckriOG+0M0y7rizr3XmtzWV4Sz5zFRkA8bFuvzz7csXMiZpkY2yn69HtW
+         8WPloWNYd3gO9IN0Q6grYfDBnUJmPUn+PribM3MyqaIR1BPMh4LJmbYe9n+Hd7vkj5Ha
+         Fbucz4wI68I1epX0tfx6chIKVzerMyXhpbpa2ih0cwbHI/KlV/T/rcXwSTURNzMZK2iX
+         wD/7PyiBsH+n7HyhA2tGM1MCAYgJpzYKs8G2Z3H9Cq02xg8ddsih0gYI+efBZjt5GAPu
+         gGfw==
+X-Forwarded-Encrypted: i=1; AL+hErGB0vtqQvxmhurSaa9BppSwkuD1jZJ5sAqUL0l3XH7wc3iHA+iG1VEpNWmNF/efWIgRqUG+n9Qy42qz6jc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQNvvyYkZEll9B9Ah4KHIoei4hIpUu+ctSbsQYCIFUcAF0y2YD
+	2qXmYlyeK2YyBU5vkAbr++5YlqW1KUD9Fc9mppBsmFfz1czdngYd2PWa
+X-Gm-Gg: AZFdTZe6+ekkGmPDBCJG3tmfwds44AlulXD9h+jAOTFgyLn2XFMBuePAXVhAdqbGVB0
+	nwZ6bWiHD06vuIOD/8rn3GefDP41WhoHOkEi+wRgWyoYi6zh47+EWbN0u0TAPOTES6SY3n9Gd2t
+	gYbbtC0QWAL9iqWMZwILrxLMUgg1E00pHSxBAUOACN/pDpF7JV/VydFnN4/VzcIDCOCSPlq/vr1
+	Pkh/99U8YK+jlK6LdtPFefOZyNevtzjudE3ufxEnBJhRw8jxd4DtFQqggMEJSo21JK6sCOnGNdY
+	pDawoOxRK4i/wZhEnmODWOQirTFmBIlxrLphNqKGCuHPhPwcpWdVxC0UoDanuSptkWMv5p3Okuo
+	D4JgY30yBHVNCt11nKCBztJbAagpIOUhAz82Lni0flRutRC4G6Y5D1Ksx192u1Acn3/EVNrf9VC
+	plQ+f1jZGpHliQu1+2WKBRqB6dQzUeGWiylRYWyPZUKE7UVX7waRyFlEe2Ngq/0NA3jXS1HWg+R
+	oExe0RRLbdqwv+ZqAqmxlTfr6Hbbf7AxgcJrsn77tShaxi92WSfMEIwJoA9JvQrxLhO2bVKzOpn
+	MrtjaEaxTt5diM68J5NAJCDY9hpfyZrYbzdGnu81QOI1VjF3yK1XoOBxVv48ciAVT96bY2M801f
+	BZ10mwPxFnSnVToE06m7W5Qk5aVbtswGsgOHMb9AicEhkv8YBYz5DSecOyXdjinW9NIoDOOwQIw
+	LIuO2VanPU7MXp2pRRVQbxRgkxmmbTnwGb6J+iYOXvBx5BRvLH6GhfYl44iThMhDc7OQhkLqbzL
+	cYc
+X-Received: by 2002:a05:6871:e80a:b0:48f:e0f6:c467 with SMTP id 586e51a60fabf-5126f6ba035mr1787603fac.53.1797720134555;
+        Sat, 19 Dec 2026 14:42:14 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.42.02
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.42.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:42:02 -0800 (PST)
+        Sat, 19 Dec 2026 14:42:13 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 15:41:45 -0700
-Subject: [PATCH v5 14/25] memory: tegra: Restore Tegra20 EMC timings only
- after preparation
+Date: Sat, 19 Dec 2026 15:41:54 -0700
+Subject: [PATCH v5 23/25] clk: Keep notifier chains on the clock they
+ monitor
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,94 +97,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-clk-parent-abort-v1-v5-14-7134c0b13e45@gmail.com>
+Message-Id: <20261219-submit-clk-parent-abort-v1-v5-23-7134c0b13e45@gmail.com>
 References: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
 In-Reply-To: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-tegra@vger.kernel.org
+ Russell King <linux@armlinux.org.uk>
 X-Mailer: b4 0.17-dev
 
-If an earlier clock notifier vetoes a rate change, or if the EMC has
-no timing for the proposed rate, the Tegra20 EMC can rewrite its shadow
-registers and force a timing update even though it staged nothing.
+Each PRE, POST or ABORT walks the global list of notifier chains under
+the prepare lock, including chains registered for unrelated clocks.
+Aborting a change repeats that scan for every clock reached by PRE.
 
-ABORT starts at the head of the notifier chain. Reserve the guard
-before programming the shadow registers and release it on a failed
-lookup. Restore the old timings only for a matching preparation.
+Keep a list on each clock core instead. Use an hlist so the head costs
+one pointer per clock. Continue to insert new handles at the head and
+keep each handle's own SRCU chain, callback argument and priority
+ordering.
 
-Keep waiting for the EMC handshake on POST. The timing helpers already
-log failures, so let other notifiers finish even on a lookup error
-during rollback or a handshake timeout.
+Move the notifier and lifetime counts into alignment holes to keep
+struct clk_core in the 256-byte allocation class on 64-bit systems
+without debugfs.
 
-Fixes: 96e5da7c8424 ("memory: tegra: Introduce Tegra20 EMC driver")
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter De Schrijver <pdeschrijver@nvidia.com>
-Cc: linux-tegra@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/memory/tegra/tegra20-emc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/clk/clk.c   | 41 ++++++++++++++++++++---------------------
+ include/linux/clk.h |  6 +++---
+ 2 files changed, 23 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra20-emc.c b/drivers/memory/tegra/tegra20-emc.c
-index 5a6af74d5384..39e395150e43 100644
---- a/drivers/memory/tegra/tegra20-emc.c
-+++ b/drivers/memory/tegra/tegra20-emc.c
-@@ -188,6 +188,7 @@ struct tegra_emc {
- 	struct tegra_mc *mc;
- 	struct icc_provider provider;
- 	struct notifier_block clk_nb;
-+	struct clk_notifier_guard clk_guard;
- 	struct clk *clk;
- 	void __iomem *regs;
- 	unsigned int dram_bus_width;
-@@ -312,26 +313,32 @@ static int tegra20_emc_clk_change_notify(struct notifier_block *nb,
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 97e77c2ad388..6df360d99436 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -42,7 +42,6 @@ static DEFINE_HASHTABLE(clk_hashtable, CLK_HASH_BITS);
  
- 	switch (msg) {
- 	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&emc->clk_guard, cnd))
-+			return NOTIFY_BAD;
+ static HLIST_HEAD(clk_root_list);
+ static HLIST_HEAD(clk_orphan_list);
+-static LIST_HEAD(clk_notifier_list);
+ 
+ /* List of registered clks that use runtime PM */
+ static HLIST_HEAD(clk_rpm_list);
+@@ -88,6 +87,7 @@ struct clk_notifier_change {
+  * @parents:           Array of possible parents (for muxes/selectable parents).
+  * @num_parents:       Number of possible parents.
+  * @new_parent_index:  Index of the new parent during parent change operations.
++ * @notifier_count:    Number of notifiers registered for this clk.
+  * @rate:              Current cached clock rate (Hz).
+  * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+  *                     initialized to clk_core->rate. It's also updated to
+@@ -110,15 +110,15 @@ struct clk_notifier_change {
+  * @accuracy:          Accuracy of the clock rate (parts per billion).
+  * @phase:             Current phase (degrees).
+  * @duty:              Current duty cycle configuration (as ratio: num/den).
++ * @ref:               Reference count for structure lifetime management.
+  * @children:          All of the children of this clk.
+  * @child_node:        Node for linking as a child in the parent's list.
+  * @hashtable_node:    Node for hash table that allows fast clk lookup by name.
+  * @clks:              All of the clk consumers registered.
++ * @notifiers:         Notifier chains for this clock's consumer handles.
+  * @notifier_change:   Saved rates for the innermost PRE notification.
+- * @notifier_count:    Number of notifiers registered for this clk.
+  * @dentry:            DebugFS entry for this clk.
+  * @debug_node:        DebugFS node for this clk.
+- * @ref:               Reference count for structure lifetime management.
+  *
+  * Managed by the clk framework. Clk providers and consumers do not interact
+  * with this structure directly. Instead, clk operations flow through the
+@@ -138,6 +138,7 @@ struct clk_core {
+ 	struct clk_parent_map	*parents;
+ 	u8			num_parents;
+ 	u8			new_parent_index;
++	unsigned int		notifier_count;
+ 	unsigned long		rate;
+ 	unsigned long		req_rate;
+ 	unsigned long		new_rate;
+@@ -154,17 +155,17 @@ struct clk_core {
+ 	unsigned long		accuracy;
+ 	int			phase;
+ 	struct clk_duty		duty;
++	struct kref		ref;
+ 	struct hlist_head	children;
+ 	struct hlist_node	child_node;
+ 	struct hlist_node	hashtable_node;
+ 	struct hlist_head	clks;
++	struct hlist_head	notifiers;
+ 	struct clk_notifier_change *notifier_change;
+-	unsigned int		notifier_count;
+ #ifdef CONFIG_DEBUG_FS
+ 	struct dentry		*dentry;
+ 	struct hlist_node	debug_node;
+ #endif
+-	struct kref		ref;
+ };
+ 
+ #define CREATE_TRACE_POINTS
+@@ -1993,19 +1994,16 @@ static int __clk_notify(struct clk_core *core, unsigned long msg,
+ 	cnd.new_rate = new_rate;
+ 	cnd.context = clk_active_change;
+ 
+-	list_for_each_entry(cn, &clk_notifier_list, node) {
+-		if (cn->clk->core == core) {
+-			cnd.clk = cn->clk;
+-			if (msg != PRE_RATE_CHANGE) {
+-				srcu_notifier_call_chain_all(&cn->notifier_head, msg, &cnd);
+-				continue;
+-			}
+-
+-			ret = srcu_notifier_call_chain(&cn->notifier_head, msg,
+-					&cnd);
+-			if (ret & NOTIFY_STOP_MASK)
+-				return ret;
++	hlist_for_each_entry(cn, &core->notifiers, node) {
++		cnd.clk = cn->clk;
++		if (msg != PRE_RATE_CHANGE) {
++			srcu_notifier_call_chain_all(&cn->notifier_head, msg, &cnd);
++			continue;
+ 		}
 +
- 		err = emc_prepare_timing_change(emc, cnd->new_rate);
--		break;
-+		if (err)
-+			clk_notifier_complete(&emc->clk_guard, cnd);
-+		return notifier_from_errno(err);
- 
- 	case ABORT_RATE_CHANGE:
--		err = emc_prepare_timing_change(emc, cnd->old_rate);
--		if (err)
--			break;
-+		if (!clk_notifier_complete(&emc->clk_guard, cnd))
-+			return NOTIFY_DONE;
- 
--		err = emc_complete_timing_change(emc, true);
-+		if (!emc_prepare_timing_change(emc, cnd->old_rate))
-+			emc_complete_timing_change(emc, true);
- 		break;
- 
- 	case POST_RATE_CHANGE:
--		err = emc_complete_timing_change(emc, false);
-+		clk_notifier_complete(&emc->clk_guard, cnd);
-+		emc_complete_timing_change(emc, false);
- 		break;
- 
- 	default:
- 		return NOTIFY_DONE;
++		ret = srcu_notifier_call_chain(&cn->notifier_head, msg, &cnd);
++		if (ret & NOTIFY_STOP_MASK)
++			return ret;
  	}
  
--	return notifier_from_errno(err);
-+	return NOTIFY_OK;
- }
+ 	return ret;
+@@ -4739,6 +4737,7 @@ __clk_register(struct device *dev, struct device_node *np, struct clk_hw *hw)
+ 		goto fail_parents;
  
- static int load_one_timing_from_dt(struct tegra_emc *emc,
+ 	INIT_HLIST_HEAD(&core->clks);
++	INIT_HLIST_HEAD(&core->notifiers);
+ 
+ 	/*
+ 	 * Don't call clk_hw_create_clk() here because it would systematically
+@@ -5185,7 +5184,7 @@ int clk_notifier_register(struct clk *clk, struct notifier_block *nb)
+ 	clk_prepare_lock();
+ 
+ 	/* search the list of notifiers for this clk */
+-	list_for_each_entry(cn, &clk_notifier_list, node)
++	hlist_for_each_entry(cn, &clk->core->notifiers, node)
+ 		if (cn->clk == clk)
+ 			goto found;
+ 
+@@ -5206,7 +5205,7 @@ int clk_notifier_register(struct clk *clk, struct notifier_block *nb)
+ 	cn->clk = clk;
+ 	srcu_init_notifier_head(&cn->notifier_head);
+ 
+-	list_add(&cn->node, &clk_notifier_list);
++	hlist_add_head(&cn->node, &clk->core->notifiers);
+ 
+ found:
+ 	ret = srcu_notifier_chain_register(&cn->notifier_head, nb);
+@@ -5241,7 +5240,7 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
+ 
+ 	clk_prepare_lock();
+ 
+-	list_for_each_entry(cn, &clk_notifier_list, node) {
++	hlist_for_each_entry(cn, &clk->core->notifiers, node) {
+ 		if (cn->clk == clk) {
+ 			ret = srcu_notifier_chain_unregister(&cn->notifier_head, nb);
+ 
+@@ -5250,7 +5249,7 @@ int clk_notifier_unregister(struct clk *clk, struct notifier_block *nb)
+ 			/* XXX the notifier code should handle this better */
+ 			if (!cn->notifier_head.head) {
+ 				srcu_cleanup_notifier_head(&cn->notifier_head);
+-				list_del(&cn->node);
++				hlist_del(&cn->node);
+ 				kfree(cn);
+ 			}
+ 			break;
+diff --git a/include/linux/clk.h b/include/linux/clk.h
+index 8f62204a5a58..b14cab1d9997 100644
+--- a/include/linux/clk.h
++++ b/include/linux/clk.h
+@@ -45,8 +45,8 @@ struct of_phandle_args;
+ /**
+  * struct clk_notifier - associate a clk with a notifier
+  * @clk: struct clk * to associate the notifier with
+- * @notifier_head: a blocking_notifier_head for this clk
+- * @node: linked list pointers
++ * @notifier_head: SRCU notifier chain for this handle
++ * @node: link in the clock core's list of notifier chains
+  *
+  * A list of struct clk_notifier is maintained by the notifier code.
+  * An entry is created whenever code registers the first notifier on a
+@@ -56,7 +56,7 @@ struct of_phandle_args;
+ struct clk_notifier {
+ 	struct clk			*clk;
+ 	struct srcu_notifier_head	notifier_head;
+-	struct list_head		node;
++	struct hlist_node		node;
+ };
+ 
+ /**
 
 -- 
 2.53.0
