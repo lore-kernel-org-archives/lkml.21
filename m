@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797658227;
-	b=i0PTdlhsbctG9wy57KHQmRljVFiLS7geJXfHB8TnM/LWMaNoBlbGNaNVC31GL298fxn8
-	 /Jbq1IugBoGcmdUhrHFHhgyt4+QjoYSHA5Ya1se9bf2h5ae7hbjBUFM7qBuwvF2bf70n6
-	 xpA7C+iHbDJowbgv7kaZnjc869ZR23d4t4/Kmu9Qtx7sn7SO9WdxklHx6DdQLzy/rzv7J
-	 0v7OWU8ZIQribseWHxUAAbKIVV3AJPaKadmjXfmKHe/a4g1CBHEr3ue7avmIot5nV8RiN
-	 Lfqe+jBvJAI23HDCrcg6uE5gx1pyBPAg/TO2qpimvRRvSVb3HLmk1Fzgm6HdWMwvAnQ==
+	t=1797658261;
+	b=Sa8hOj7CVhF4ljVMBdu6lBVsUzO9/kniKFnrPW8g3TBTgi46NW5HVEd22RawwKF7+fCe
+	 GRYgWD8dSb2bKQl5uDSIvbZk4YRU6eRmqZItDtuN6ZbvRjrWZA4+Qo0xAIjKaeHyq2bwa
+	 OmyQUIPBK10ahr3TmHlnF8rdMH0ruapZD7uBp1TC9myv/3qin0hentVf9n1B2R535kaLo
+	 sG4E7UzLQ65GjJ2LRIwIJzFg3KC+G+4Mv0tKo0MJAM+k6N8Ui3KsOfljEDLsVc9jgTwox
+	 sPL9S8+by7HnnxTc5UW0XQxLVPvpePkg8YzsY8iqcb83bCfrVc0SFM2NYvhR/WlbLDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797658227;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=uFPgDlLQBKFhInNO5ok/xcNOaarT98IstU3rXKi7c7M=;
-	b=0WVxAk8dKJlyOPOB/ADursWWDDR/ejQtgx8ZXpHJwVROyAEBfgZi2bcXMVKLdwXECbr2
-	 ExdhQsgTN1KUqD48vWba9LOtZvZ4YA6YjSHbnoS+aD7w0PW3JICMvOT7CAFvVaBpMNYJ/
-	 DJl2zj6eJ0POdgZFW78PA4t0YMTKdshbbE3jqF+k3lphhzSqKHrjLTk/6m5Wbu10RaF6o
-	 zBT2lZeh2TaVK5+GRTukJ5tibWwQN+7isAZt/eobrKGoFAHZ+j7WarD61DaHrn8zfWWpA
-	 XYIIQIs0upbG20Y/tlJ2DBRXx1kX9h1hMH7Dy+PWQSdXneUYGWmo/Q8OR958SJ0+vyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658261;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=TF9+Klb9UkAboRrvxVIxGhdc0m2Ug+VHZTGEqDfPsDY=;
+	b=ab9JXZX5FxkBG4wR0qpTwhqWdlBMOTaMD6+RXn/OAm3R7GEMiYBCS8jjRvDKoMVHvBae
+	 PDearZi6ZPgJc0Cwu2YUOxrsfTd79Vssn1SfmajLIZn8CyVV0/ZX+2vWvKGWm6tzxGHYh
+	 gpHa/u9UNLeaRiuarLK2OzL/nR8IHGb4RyaV/asiPfBO/xlXqbOOqdTUoj4DCEpTPHYtG
+	 0hKWy+RoaSGph2Pt7HL2clpqXZC58Enek03B/nANc8/53rioQ+z6YqO+V+557p1417ucx
+	 ALaYoR8Gzbgb57LvohIhF5T++t0/tKY51yNPJfXgXKfTCWRrWGu7m9GFUBzU4UT0uBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjG1Dq5K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Qxb8iRR5;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAF1606A32D;
-	Sat, 19 Dec 2026 05:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199BE606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:30:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 199BE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjG1Dq5K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E751F000DB;
-	Sat, 19 Dec 2026 05:30:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797658227;
-	bh=uFPgDlLQBKFhInNO5ok/xcNOaarT98IstU3rXKi7c7M=;
-	h=Date:From:To:Cc:Subject;
-	b=gjG1Dq5KvJLGUOgOO1gwTYLK6qUnzLd0jlzml5r6VZAmA7yBt8CoEkD9pnjYdGB7S
-	 8y4WBUzs14uXgGs+rxqwQ+jBjiXF0k8YPHQ8c4LRAv8nmQ9Dq71z5w5pkMHvKmsbud
-	 JrSL2KFl5FfMMrcZbd2P+yIyiks0MLouKaUASSZJ2RHXfJWZzTL+0HQFovD/LPyhmj
-	 R1vG4YK2ABktkq8XQg32aBOHkO1fwfotPXfePH8G4sccnFPATMK+WPA9RrQLpAw914
-	 c9X21bYr/HkCcf7mudnNaqYfJkc+BUh8w9OHuH5lMoMJV2SkyrRIyLUtuH4TLB1/FR
-	 HO8bl3IlOG96g==
-Date: Fri, 18 Dec 2026 21:30:27 -0800
-From: Kees Cook <kees@kernel.org>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-hardening@vger.kernel.org,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: [PATCH v2] ksmbd: Avoid a false FORTIFY_SOURCE panic with Clang 23
-Message-ID: <202612182128.E5969EB378@keescook>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Qxb8iRR5
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 465F440E015F;
+	Sat, 19 Dec 2026 05:30:58 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id P1ync5Vspdu8; Sat, 19 Dec 2026 05:30:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797658254; bh=TF9+Klb9UkAboRrvxVIxGhdc0m2Ug+VHZTGEqDfPsDY=;
+	h=Date:From:To:Cc:Subject:From;
+	b=Qxb8iRR5PRVwt3pgzxyO7goIk/TZPIYS9tsWbZeJbq9o8VRFMjVJwSDIb0VsOE/6B
+	 z/PwjV7RlMsrMmkwFVaxex4w/XrShHIxc106lN4BA2QXT07cC5ElcBCQJYFxj8D9DJ
+	 gY7OdMl65EEjlcTSBod4fK5/HWFNQoSK37ee5k7eSDk3HE6zcUdg4L5etIbZIrjsKf
+	 hGnIucZCAwYeaHkXMKcs64ZD9V6WCTafblZuLOt3bz+PYzitBNOrSlJ4+RTE+TTMNz
+	 2WN8YbcGOo+NhYuHSLmK9BAIuLIpvBfWlyZ2cHFY38PMEFtppM+bEqldGh4u56SEFl
+	 E7QY2x5ty1TznWEfqttJuA9q9k9hz1aAulOdDwZT99/iMhNf7xilcRGJ4PX3yfKs4G
+	 zl/FHw+3IkEXchSBlyk0lp1khzxocZzaK+FDjUj0McmvwxARCDIOE4esNxAkYWHrfB
+	 aLUEOjX6xoSBVKqTtSAi2XR7Sh+oMLfSsUKjT2tuql2chKuCQ7GpHer5LCcRjIgGkD
+	 g/W4/1ItaNeE/3BY9+6xLfIFZ/jyB3HpPiT6/4xlXsPC3eTviVnJ8KtcsuUe7/YP9q
+	 igAJB2WAUZucDSUZYXl7EErpzuf0GE6oid0ewopo53CM/9SbEam5aJU+xzpvExNOKM
+	 e6vz5G9VEjXp+Hy+wJcSos4Q=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 163E640E00C2;
+	Sat, 19 Dec 2026 05:30:50 +0000 (UTC)
+Date: Fri, 18 Dec 2026 21:30:47 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: x86-ml <x86@kernel.org>, lkml <linux-kernel@vger.kernel.org>
+Subject: [GIT PULL] x86/cache for v7.5-rc1
+Message-ID: <20261219053047.GAayYWh2dY9xpab8Su@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,53 +77,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 
-struct sd_parsed has several members of type struct sd_in, whose pointer
-has __counted_by_ptr(len). For such a pointer in a struct variable,
-Clang 23 takes the counter from the first member of that type. So in
-ksmbd_sd_decode(), it checks the read from parsed.sacl.p against
-parsed.owner.len, and three of the ksmbd_secdesc KUnit tests die with
-CONFIG_FORTIFY_SOURCE:
+Hi Linus,
 
-  memcpy: detected buffer overflow: 48 byte read of buffer size 28
+please pull the x86/cache lineup for v7.5-rc1.
 
-The code is correct, and Clang 22 doesn't have this bug. Access the
-member through a pointer, for which Clang 23 uses the right counter.
+Thx.
 
-Tested on x86_64 with Clang 23.1.7: all of ksmbd's KUnit tests now pass.
-
-Found and fixed with an LLM's help, while testing a fix for Clang.
-
-Fixes: 217d4249c651 ("ksmbd: add a security descriptor decoder and encoder")
-Signed-off-by: Kees Cook <kees@kernel.org>
 ---
-v2: I lost my SoB. :P
 
- fs/smb/server/secdesc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-diff --git a/fs/smb/server/secdesc.c b/fs/smb/server/secdesc.c
-index d4a292adf074a..621b6db8c4821 100644
---- a/fs/smb/server/secdesc.c
-+++ b/fs/smb/server/secdesc.c
-@@ -522,9 +522,11 @@ int ksmbd_sd_decode(const u8 *buf, size_t len, struct ksmbd_sd **out)
- 	}
- 	kept += wire.len;
- 	if (parsed.sacl.len) {
--		struct sd_in copy = { .len = parsed.sacl.len, .p = kept };
-+		/* Clang 23 would bound parsed.sacl.p by parsed.owner.len. */
-+		const struct sd_in *sacl = &parsed.sacl;
-+		struct sd_in copy = { .len = sacl->len, .p = kept };
- 
--		memcpy(kept, parsed.sacl.p, parsed.sacl.len);
-+		memcpy(kept, sacl->p, sacl->len);
- 		if (sd_check_acl(&copy)) {
- 			sd->sacl = KSMBD_ACL_ABSENT;
- 			sd->part_dropped = true;
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-base-commit: 63882ae693398cf44d7f347929777aca846ef9dc
+are available in the Git repository at:
+
+  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/tip/tip.git tags/x86_cache_for_v7.5_rc1
+
+for you to fetch changes up to 4eda883fd24d2c663211d61c23f9daa8fc8ef98f:
+
+  x86/cpuid: Define Intel RDT enumeration leaves (2026-12-11 19:54:04 -0800)
+
+----------------------------------------------------------------
+- Cleanup CPUID features handling related to resource control. Centralize and
+  concentrate the enumeration into the resctrl code and remove the bits from
+  core x86 cpuinfo machinery
+
+- Preparatory work to support multiple controls per resource
+
+- Cleanups and fixlets
+
+----------------------------------------------------------------
+Babu Moger (2):
+      x86,fs/resctrl: Rename AMD resctrl MSR defines to use MSR_AMD64_ prefix
+      x86,fs/resctrl: Use a consistent log prefix
+
+Nirmoy Das (1):
+      fs/resctrl: Report unknown schemata domains
+
+Reinette Chatre (5):
+      x86,fs/resctrl: Remove unused non-linear bandwidth delay mapping
+      x86,fs/resctrl: Remove unnecessary non-linear MBA configuration check
+      x86,fs/resctrl: Move MSR_IA32_L{2,3}_QOS_CFG scope property to x86 resource
+      fs/resctrl: Drop unnecessary is_mba_linear() helper
+      fs/resctrl: Drop unnecessary parameter from resctrl_io_alloc_parse_line()
+
+Tony Luck (6):
+      x86/cpufeatures: Add missing CQM feature dependency
+      x86/resctrl: Check if monitoring features are supported
+      x86/resctrl: Centralize monitoring feature enumeration
+      x86/resctrl: Apply MBM quirk during feature enumeration
+      x86/resctrl: Delete resctrl_cpu_detect()
+      x86/cpuid: Define Intel RDT enumeration leaves
+
+ arch/x86/include/asm/cpuid/types.h        |   2 +
+ arch/x86/include/asm/msr-index.h          |  10 +--
+ arch/x86/include/asm/processor.h          |   4 -
+ arch/x86/include/asm/resctrl.h            |  12 +--
+ arch/x86/kernel/cpu/amd.c                 |   3 -
+ arch/x86/kernel/cpu/cpuid-deps.c          |   1 +
+ arch/x86/kernel/cpu/hygon.c               |   3 -
+ arch/x86/kernel/cpu/intel.c               |   7 --
+ arch/x86/kernel/cpu/resctrl/core.c        | 132 ++++++++----------------------
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c |   8 +-
+ arch/x86/kernel/cpu/resctrl/intel_aet.c   |   2 +-
+ arch/x86/kernel/cpu/resctrl/internal.h    |  14 ++--
+ arch/x86/kernel/cpu/resctrl/monitor.c     |  80 +++++++++++++-----
+ arch/x86/kernel/cpu/resctrl/pseudo_lock.c |   2 +-
+ arch/x86/kernel/cpu/resctrl/rdtgroup.c    |  10 ++-
+ fs/resctrl/ctrlmondata.c                  |  18 ++--
+ fs/resctrl/pseudo_lock.c                  |   2 +-
+ fs/resctrl/rdtgroup.c                     |  13 +--
+ include/linux/resctrl.h                   |   7 --
+ tools/arch/x86/include/asm/msr-index.h    |  10 +--
+ 20 files changed, 141 insertions(+), 199 deletions(-)
+
 
 -- 
-Kees Cook
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
