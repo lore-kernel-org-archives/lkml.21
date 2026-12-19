@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797666850;
-	b=RnIXmA2AVw7ZMbVmmukv9JFRbXt0NDbbHL+DT4pU5P0/1SYaVRTTmKQns1KB+XWqB1Ej
-	 sEHgjLm17HcmfA5PrRWPpzcJUspWBZjhXTwZOopL63xiI27TMSbvJzSwh86rngP3nGqqW
-	 NZiLrCKcuQH/nNnvfCHQHrDV63bfIje7dcj09BEYLFasjX121FOErIyRumHGjM0M7wXe9
-	 t770uyoIRiutExSJRuHBjSIYppRC8hecASrG04xYkNvP5buV5gJC0JoGkiWQwVUt7jbQQ
-	 PLJgA/vyyfb22FlMd+aaJ6Bm6l6y1M4mx84ICojBpQvVTckzgOZtZkdquAuQnOTAUwQ==
+	b=xfdO1A8fZBy46p/1rgeP+1ylkBkS3b4CCeViOv0/APUJwFoLHmx+6LNaMv6F0+OokRGm
+	 xQ+3iOVGlaYrxr1bxG+OPbBRDGg8Z4eSPg0DLvfphK+SazDWnGpDKHkTo5esk6zz7Z6rI
+	 WgH6oDeSR70H8klmpMWFhRE9tyg6F0FIY9P1xuWbjhtvSk8F7Nku6uVpcQBdDmgDcXSCD
+	 m1UoY/RF/q4VYYdD1jZEjBxBbi9mWabUcHNmkrZ7HzNT8W55CaHekmZ7I/Myy4RE9ZKQs
+	 Qf6CW40xHWNUKoERNMJVTTNzcfPK7i7sEgD7ExAUQLVqjupynBYwivREo2iEvSwqNFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797666850;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	b=ZMwRFMXQlPuVg21tFGPHLEJLRoIeHOJUW9lw6DOOyerZN7vkANnDo3xwEEiByEMy+kSw
-	 VZphbTEnlR7zWJ/931EY+lyoI/9kGD+bqs6xu+7f9vaW6jIlBy0lzvFUC3mpSXJI9lA2S
-	 1Nm10lFwM6KCScSFjPvN5CRTz0WUJ1C/Xm3fDPZPyJQDbgIAUPYZmAi9YZBn+Djh9tbRE
-	 V9NMs0eNokGwGPhxSEWqx6SuoY4/QHsrp4XBc4Eb8COkqUis/TkO9csardy+Tu82/ruuW
-	 e2R6w41YfPHBXf0/IX4viZsjna53tNLsXdKe0GKbvVgsFjEyzcXZHb/4kemar0QxlrQ==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3lFCvwkOb4Yf1iQi+EipOFAiC2Q1CpgrQ0PERuIARaY=;
+	b=QeXZOdI/zmoN2rklTjrWHLr6rf/fExN+yuEPeGyS2ohjHu7Sw8ILpnqsz4RTpXd/hDgp
+	 jIZ8kv01oQuF88yIERzm7WiMLLHSQTiipWp9AHoM1wbAB0Sn44ouEUk2AboZlEB4DC2Y2
+	 lyMl/Ht66bPqtGQLXzJbj2Nt8wz5JecO6TdrLvzllS6Uu5IsGjnQhIacpd0+AI8vwxY58
+	 Uhn//pqBmvYMhNszBf1ySJBhpKX3RnPfXPK6Z7nTpkhy9jzgzywUbmFactRLvNOLwFVKS
+	 CZhVD0YGcnjYlS7ImAWb2f9AinmtfV+A6mzig0FGqHyZKWcDieZrZ2nIT/6Qe5PKfkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luuwKVwe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6B6606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3855606A33C;
 	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luuwKVwe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797666850;
-	b=crqV/KleZ0i3i+IgYmN23g6vuel449cqLHeDN8f66UWLQOAjxLcBzFB/glxV1s7cIjcv
-	 ORMs+40PJEkawVZVCENxbmFLOizeeHjh8XlxBXj8cizJY0wFgSuVsZppFoKlwgkH5fOQe
-	 TwlSDx8p6ooJiSUeBN9Q2T2w0YbCWYSax0RDzGx0jzsMSktaAUCbTfYhuxFqPHSTXVJIb
-	 fPeZ/qg1usPRImCKGSceSD8rt9rvxWXwZeI/XQ8/qrFGpqHZa+4Bw+1atxYgCvBkBo+de
-	 eNK4k9rVKJA0iymL1KOOhDqr96f4WcD7rnAncJFjSurMi1udJsq3siB0xiWNpyRnkAw==
+	b=qkDvGxqqWJwZu3PYE0YijzNX/pw1YU5/RF2e4GSpk8tUuOX40X2gafQMsc/yYsL0x4DN
+	 6oqIbZpaceNp1Q5jQAzZaRBHMuubIHJChEO6PtIUgA1lek47fLp4/kkAK/Beri2Uq4xIT
+	 l3DhPRaIk4WAqo1gI88Ng7aawWJqaUDAMtnFKBTf3BAM1hBVsgFMz53Q39lFy0wvLl5EV
+	 PzVoI2JdvL3KbmCGIml3IyzAbyYG3Jjm+puForWwuOf13dttYQICl18TaALx+WircHPS1
+	 DXfuz7unTm9PU3touS3GDAPG7lpDXrF8xkyfFGeI3A75qxQ+YYyxJrMHPyLBNDaTjxA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797666850;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	b=XENNMNnOa8UICPjR2jI9G+ofHLKfDzFEjngF+J6qOz5NNwDee90XCYFYGiCW17tyBRFQ
-	 ue1i/hfSlxiP8mHlGtfkYGLCC2qtvvGl0ixBYCgWJNBIKLboYXS8eBnWQouobAdQ71q8k
-	 VRYGAQuFm69agSlb4A9n5KRWWoflpSvzBJP4OZG54jsLqRPDoq0FfRkedDT8oc2yXxLTw
-	 vsiSeIaDPQ/Eg0FuVn5xTpqvAVdchzcfakjecRE94kQCLCMae7lnuwSA5ubXdCU2XoHQP
-	 rKzY1YyHFopCPBTnUqPcXkypQK4r/AMC4OVtg5V4iWqnpYX0S3DhkbhscB4qllU/+Yg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3lFCvwkOb4Yf1iQi+EipOFAiC2Q1CpgrQ0PERuIARaY=;
+	b=XDitcwPdyf//nW/2RmiSAJadUHHJY/KbA2eKZgKrMR/11cMCNcZnfPFuuh/JHuxQ05fp
+	 V960nCMahtrjYmQco4aBEaKu4gHXG+AXLnC1h9NFAGkPwKsqCUSvDXQ9dv//SJQRyaEaB
+	 hStniupolYZfSzyQCTXikUQGktrXr7f1Nlv1U9q7oNFeIeCcC+sPVrdfEFq5CUrkzI5Lw
+	 8ofKqxSTPWoX9IRc8FqaXK3nR3x+yDBe+PJqTMG692ybXdVGeYfWrS+c8G+tUw883LCdc
+	 +nR8w4N9fvvs2hUBzb+hCHWKhvHawNYrLQ9b+TWamJT9PtGFn9iqfAZMnFcUo7aI9qg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 155C01F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2F3D31F000DB;
 	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797666850;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c6+RyMxQ/5+abTf3t/ryq7Ydq9GYYFm5rS9hN2+PvSoOvI689WneRwIriuK8KlyGy
-	 GX+FyzkuAL69e3Ut/otlMU/0fR8XTWcRjf+ixI0Wy5XQQx5txBQcYvgC6N18NO5R7W
-	 Qu31mG/W+VqFYkeX/01+umRhoFz3pq2PWA2IjHI/4+5uQFoFwuKrHd3O5iC8S2O5S0
-	 2ZlB9gqf98lVtc7Cr8oQVL+lClwP1P7gmtsOqPlDgmu2nJsHt9zQt8CwbsjMcQb8Uq
-	 xPIjneqilOgqGk/GZc61l6j1kSe/IshLFw6BT2FtgSjPY0BuGyxzJQGUxiUqJzq8jh
-	 Zp6iorZs+xIUQ==
+	bh=3lFCvwkOb4Yf1iQi+EipOFAiC2Q1CpgrQ0PERuIARaY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=luuwKVweZzNfkEzPJsp0nA1QnhpnQqQMunn2qEvTT4c4Kdeg16H5U5PSocasJD7Hy
+	 mycjRDHDOiH2WpwKFwPgwgpgXY0F+sweQHqs0qNRNOOqECKfMQyjEWs0UVLQ3Mozu8
+	 U1RSJrxujOYsNaBJMXl/jMpQTyMnyRJb/s+TqZ5QqlCv7ikB0E47tn6Rz5AjOqBG2E
+	 5lQTJG2VeWFC/AyHr+eeR6K2ybuLASqrWHlqCn3j30CjjLDJsyWjsjUigrl1Wuoyl7
+	 NuBb02VOUVcrcb+lY3eD2VFNH7afJwRjVeaUv/i5/MTf50+cPzobAE0LzByXm1bIOe
+	 78ANgmRESwxxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6953255754;
+	by lkml.kernel.org (Postfix) with ESMTP id AD9BB55747;
 	Sat, 19 Dec 2026 07:54:09 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH 0/4] ceph: writeback and page cache fixes
-Date: Sat, 19 Dec 2026 08:53:55 +0100
-Message-Id: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+Date: Sat, 19 Dec 2026 08:53:56 +0100
+Subject: [PATCH 1/4] ceph: don't lose the writeback error in fsync()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,81 +83,119 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCUBCE4VeRvW7Bs0RBryJd6Dqbm2By1koQ3
- 71TXX4M/2wUyI6gS7VRxsvDH1NBOlSkQzvdwN4Xk9RySpLOrJgHfmdf0LU6svmK4BoiZmJJj0Y
- lnTN+Qymb69/x7O7Q5ftF+/4Bbqsw0HgAAAA=
-X-Change-ID: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+Message-Id: <20261219-ceph-writeback-fixes-v1-1-8acecdbadf26@clyso.com>
+References: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+In-Reply-To: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=2352;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=3346;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=cxQ8/RsAZlvazj41HyF5O52Khg5FdVynzk2U0Iqo7ss=;
- b=0pNFzjkU5j11YFuAP8Btr8+poo3zqG3NkGJkQhoE1NIafGNQpBgEb/Jnjy4i5AZ0dHkqwFHgJ
- 6bsgKyFwvGJCIAqr9udVyKHx37yhSAA+OUvelc9+Jj7vAZ2JNHe8AJX
+ bh=LD4S+PbcnQjJePm6JidomLLNlPjecdAZv/hWyOwcbjo=;
+ b=enA4KK6KxVQkahwr706OWEAVssFlIJUmFqkYw67Suv2K0Lc0XLZPluVYSEf9zipnCcCVr/W6K
+ UPvrm3qLXQTD+YeiySR4iZYMw4YUioJvv2Om5906xgQFxVYrssQC1tM
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-These were found while reviewing "ceph: don't let a mapped write
-overwrite other clients' writes", in code that series does not change,
-and are independent of it:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Patch 1: fsync() (without datasync) returned 0 after a failed
-writeback, and so did an fsync() restarted after a signal.
+file_write_and_wait_range() reports a writeback error and advances the
+file's errseq cursor past it.  ceph_fsync() then stores the result of
+ceph_wait_on_async_create() over it, so unless fsync() was asked for
+datasync, a failed writeback is reported as success: the error has
+been consumed and the file_check_and_advance_wb_err() at the end finds
+nothing.
 
-Patch 2: writing a folio of an older snap context from write_begin or
-page_mkwrite oopsed on a NULL wbc when the OSD request could not be
-allocated.
+The same happens later in the function: a signal in the wait for the
+cap flush stores -ERESTARTSYS over the writeback error, and the
+restarted fsync() returns 0.
 
-Patch 3: an AIO O_DIRECT read into a shared mapping of a ceph file
-dirtied the folio in the messenger worker, waiting for a folio lock that
-writeback held until a reply on the same connection: the connection
-hung.
+Report a writeback error over any other error: the one of
+file_write_and_wait_range() if there is one, otherwise the one that
+file_check_and_advance_wb_err() finds at the end, which may come from
+a writeback that failed while fsync() waited.
 
-Patch 4: a folio faulted or read around while the file was in MIX (no
-Fc) stayed cached after the client got Fc and Fb, and a store or
-write() into it wrote the stale rest of the folio over other clients'
-writes.
+Tested on a vstart cluster (testing on a KASAN kernel, this patch on
+KASAN and release kernels): write a page into each of two files, set a
+quota of 1 byte on the data pool, mount option abort_on_full so the
+writeback fails with -ENOSPC:
 
-Each was reproduced on testing and checked with the fix, on a vstart
-cluster with KASAN + lockdep and release kernels; see the patches.
+                   fsync()   fdatasync()   signal 1   signal 2
+  testing          0         -ENOSPC       0          -ENOSPC
+  with this patch  -ENOSPC   -ENOSPC       -ENOSPC    -ENOSPC
 
-Not fixed here: when the client loses Fc, writepages_finish() and the
-invalidation for the revoke drop a folio pinned for DMA (an O_DIRECT
-read into a shared mapping), and what is read into it after that is
-lost.  Keeping it in the page cache makes the client never ack the Fc
-revoke while the pin lasts (__ceph_caps_used() counts any cached page
-as Fc in use), so other clients wait for it.  Nor does patch 4 cover
-data read without Fc from the local cache (fsc): netfs reads it without
-asking ceph, so it is not marked.
+signal 1 and 2: fsync() of a chmod()ed file waits for the cap flush,
+the MDS being stopped, and gets a signal there; the MDS is resumed and
+fsync() restarted.  In 1 the file is dirty, in 2 it is clean and is
+written to through another fd while fsync() waits, and that writeback
+fails before the signal.
 
+Fixes: f4b97866223b ("ceph: track and report error of async metadata operation")
+Fixes: 891f3f5a6a06 ("ceph: add infrastructure for waiting for async create to complete")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Xiubo Li (4):
-      ceph: don't lose the writeback error in fsync()
-      ceph: don't pass a NULL wbc to folio_redirty_for_writepage()
-      ceph: don't dirty the pages of an AIO direct read in the messenger worker
-      ceph: drop a folio read without Fc before a store dirties it
+ fs/ceph/caps.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
- fs/ceph/addr.c  | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++------
- fs/ceph/caps.c  |  20 ++++++---
- fs/ceph/file.c  |  84 ++++++++++++++++++++++++++++++++---
- fs/ceph/super.c |   7 +++
- fs/ceph/super.h |   5 +++
- 5 files changed, 226 insertions(+), 25 deletions(-)
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6d27d5..08c885419e42 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -2695,19 +2695,27 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ 	struct ceph_inode_info *ci = ceph_inode(inode);
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+ 	u64 flush_tid;
+-	int ret, err;
++	int ret, err, wb_err;
+ 	int dirty;
+ 
+ 	doutc(cl, "%p %llx.%llx%s\n", inode, ceph_vinop(inode),
+ 	      datasync ? " datasync" : "");
+ 
+-	ret = file_write_and_wait_range(file, start, end);
++	/*
++	 * A writeback error is consumed when it is returned: report it
++	 * over any other error, or a restart after a signal returns 0.
++	 */
++	wb_err = file_write_and_wait_range(file, start, end);
++	ret = wb_err;
+ 	if (datasync)
+ 		goto out;
+ 
+-	ret = ceph_wait_on_async_create(inode);
+-	if (ret)
++	err = ceph_wait_on_async_create(inode);
++	if (err) {
++		if (!ret)
++			ret = err;
+ 		goto out;
++	}
+ 
+ 	dirty = try_flush_caps(inode, &flush_tid);
+ 	doutc(cl, "dirty caps are %s\n", ceph_cap_string(dirty));
+@@ -2724,11 +2732,11 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ 					caps_are_flushed(inode, flush_tid));
+ 	}
+ 
+-	if (err < 0)
++	if (err < 0 && !ret)
+ 		ret = err;
+ 
+ 	err = file_check_and_advance_wb_err(file);
+-	if (err < 0)
++	if (err < 0 && !wb_err)
+ 		ret = err;
+ out:
+ 	doutc(cl, "%p %llx.%llx%s result=%d\n", inode, ceph_vinop(inode),
 
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
