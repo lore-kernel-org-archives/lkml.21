@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654651;
-	b=wwwuDWyLJi9m6+Vz4le9NrG1zwfyINIGxXYzTC7x8+4DB6R7XMEjDVEwYU0oXt191EL+
-	 4kMGjjM6R+1MEH3pbzr/UdfTtvDVpyqJGbLEQVR3wigCVkmsUamD16Ih+foKSj4CJDvbm
-	 LUoutXQN/zSIQoWevElxnt9G6UxOuSkU997j/EsZhIv4biq/vrq5caWau01hfT4WcDaER
-	 0LrtT9sHDUDWq4Fvz6/EGkoqXbVz0LopTPlb9pnvZrIYsFk/6mKeiG8xOXnX5f5xa8UIl
-	 qLJa/HVUhsjHB6FBoXnxAypHtU0X72G80rMTAQ8/5EBrS6WhLXue7qQ4sO8cT1OFXHg==
+	t=1797654654;
+	b=wDyIWdjTgwsrQUWhDZxOi8XLvsIqQnJdo8k3Xq0qwhlKPtWKRo3ZlAywzpPDbL6WNrE9
+	 tu9TpHifrxlxPILEFlLhTlcEMIjyqhHQCUvqY+mJx3b8dHgKRxJRVJh68hKVIUGm6KFhO
+	 rO6/7A2eDKr8eiFZ4IqnPviTHA97cEmM0TY8vmD6fzVveso9/XDukYRBNdCBqwUKjba9/
+	 wYx2Ib5KWNYDu/sekf4FKy39Rz95uJ3r2ShywmhwBasDMNJu5xb7z4MI7MVBh8C2Brp7W
+	 ImF8IgstemmEf6H9+BMsShjObBV+DwRqUf6iGgW37MPG4F4oJ1pBhbPHz4Ga7W0lZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654654;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
-	b=zw6bXUEpzX212v2+6hW5UNN52TI9GoFgVy/H6ILlmKMKkMjZTLSlXcPpPic5+THUrd0b
-	 /gRnsjsPSyxKT3PxtbaQpi3EQzEyBkfHwf/pH1K0ai6i0aDhujvnUIhae8fUulh27mq2T
-	 UHzoErcxHa1lUMFFB/HHdUNz8UUkVhq3+kJd9hWQriGOpHuL/lUAZ2NEn//zVika6GR9E
-	 Dxn+Tt0fEzEBzTWqlVGp6h4xZWDaW/u1aEkYRXJkpt9byG8lfS9o+TCxAgQJUnft1hkli
-	 lBpE/amtGfUYWZoUtsNDKjZxcnHKV+rv6x0pMmF+Wao5DlzkUxHhDrKXzRwBGaMd04g==
+	bh=zmnygsToDPbduxPoKMpUifRpR1MstHlh0C3UtpMv/zI=;
+	b=m2UX9SBV7gVuo17bOUQtBGX2K4F2bf1y+JLacH18ftFP/X4oStR1xnaxqGgh3j0p8p3a
+	 LOOaS3GfquYGsfemc4b/lbtmokWql7MwkBN+l7Nq7ylRfqUOSHwDKqG49ZkqbB0ub1qr+
+	 BdN17/T+QzV7i2vrp9VqhDnVe2RgVFLJ8IwNwbvH8q38jaSoY4eBN8YUvnLaQIfV+I5Ws
+	 Qgh5HRCk40rUTDedxrTrCf5rb1fHrgBB8CLR5fIUSarn91eIgKr9Rgj4OLzsnC+0ORW9I
+	 ToSNPajCwnfF5JgNp80i16xjfSd+K9xNC+apatJOEb3UV8D9K80qua90IBKu64lkznA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVyrOXGd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E33B606A691;
-	Sat, 19 Dec 2026 04:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57BB60A260E;
+	Sat, 19 Dec 2026 04:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AAA1F000DC;
-	Sat, 19 Dec 2026 04:30:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVyrOXGd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB83D1F000E4;
+	Sat, 19 Dec 2026 04:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654650;
-	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
+	s=k20260515; t=1797654653;
+	bh=zmnygsToDPbduxPoKMpUifRpR1MstHlh0C3UtpMv/zI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CiV6Xc22cNt2cmirKAo8xTfvZ+4HWpj/S+mMSx3LeCdfco9Q87jT4x6xsH2SrMT7/
-	 6ZepVInCEg6C9VpppyqTYoGCzi5WEe9GaRmZYdqJCOWAlWNKQM7OP5IZoEhDT4gl94
-	 Sqy5yPuTJQ1Be7Rb3j++UyIJO6AJOMzbW/slhp/37Sc1VuFvMu0udhrSVzYlWd2rMk
-	 V0DQilTABfQgeIBL9uAl7uKojCLYZ6gcDgsK6UDpEnY3yYj9qbDZtboCQymg6hEmiF
-	 XblDCBWRJ3zzm2zx1clS2ptwHcS1Vpk3xOuJdlaO5wzXOAp6xX3dLEeuDuMfK0ypeL
-	 35SD9RpzBnTow==
-Subject: Re: [PATCH net-next v7 06/12] amt: size the encapsulation headroom by
- the outer IP version
+	b=WVyrOXGdT5q94iNry1v1/RRC5YQH84vXT+sL4OsDLUNuMP8hpHIYoSV8pDFV6jiC+
+	 PuvJoSYotwNPSUr8OsRgRGRN/i3Ig2vYhAunIP+3RiuotyV3yCJryXcAoRe6rLaOwi
+	 UnRlU0+28c4647rTZgqe2+qeuuHCaNGbob758Nm9extUckbwzV7N/4z794aeNEg2Tt
+	 vNIQY9JJ8uMCowRkXnvqxGMbDrqBtI5ZcKfGeP9weo4u2bnoZZJa3V5ekuEKrO5g3u
+	 OvVyfcr7wZsCm9hzpMfweHMRBuyjcStv3CK8rAf2Pz0SGtWvRcCbbn7FteFcNoTpFM
+	 3gzlf45Bxj0MQ==
+Subject: Re: [PATCH net-next v7 11/12] selftests: net: add amt_v6.sh for an
+ IPv6 outer transport
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,10 +49,10 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Sat, 19 Dec 2026 04:30:49 +0000
-Message-ID: <179765464952.3147.18005481906712870401@kernel.org>
-In-Reply-To: <20261214233455.666983-7-omar@blockcast.net>
-References: <20261214233455.666983-7-omar@blockcast.net>
+Date: Sat, 19 Dec 2026 04:30:52 +0000
+Message-ID: <179765465231.3147.142082428073053141@kernel.org>
+In-Reply-To: <20261214233455.666983-12-omar@blockcast.net>
+References: <20261214233455.666983-12-omar@blockcast.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,46 +72,85 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] amt: duplicate headroom and MTU setup across mode branches in
-  amt_newlink()
+- [Low] In test_frag4() (tools/testing/selftests/net/amt_v6.sh, line
+  337), the comment "13 bytes that repeat: 1328 data bytes fit the first…
 
 --
 
-> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> --- a/drivers/net/amt.c
-> +++ b/drivers/net/amt.c
-> @@ -3993,10 +4000,10 @@ static int amt_newlink(struct net_device *dev,
->  		amt->qrv = READ_ONCE(amt->net->ipv4.sysctl_igmp_qrv);
->  		amt->qri = 10;
->  		dev->needed_headroom = amt->stream_dev->needed_headroom +
-> -				       AMT_RELAY_HLEN;
-> -		dev->mtu = amt->stream_dev->mtu - AMT_RELAY_HLEN;
-> +				       amt_hlen(amt);
-> +		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
->  		dev->max_mtu = dev->mtu;
-> -		dev->min_mtu = ETH_MIN_MTU + AMT_RELAY_HLEN;
-> +		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
->  	} else {
->  		if (!data[IFLA_AMT_DISCOVERY_IP]) {
->  			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+selftests: net: add amt_v6.sh for an IPv6 outer transport
+
+This adds amt_v6.sh, a variant of amt.sh in which the gateway<->relay
+link uses IPv6, with a second gateway on that link. It covers relay
+discovery, IPv4 and IPv6 multicast forwarding, per-/64 tunnel caps,
+tunnel MTU handling for IPv6 and IPv4 payloads, and filtering of
+Discovery messages by source and destination. The script is added to
+TEST_PROGS.
+
+> diff --git a/tools/testing/selftests/net/amt_v6.sh b/tools/testing/selftests/net/amt_v6.sh
+> new file mode 100755
+> index 0000000000000..d1aee76e8a69d
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/amt_v6.sh
+> @@ -0,0 +1,806 @@
+
+[ ... ]
+
+> +# An IPv4 datagram above the tunnel MTU. With DF clear the relay fragments it
+> +# to the tunnel MTU before encapsulating (RFC 7450 s5.3.3.6.2.1), so the whole
+> +# datagram arrives, and the AMT datagrams stay within the MTU. With DF set it
+> +# is dropped. The route MTU of 1400 gives a tunnel MTU of 1350, below the 1408
+> +# byte packet, which fits the 1440 byte MTU of amtr.
+> +# test_frag4 <clear|set> <description>
+> +test_frag4()
+> +{
+> +	local df=$1 desc=$2 len=1380 tries=5
+> +	local out want pid drop frag fragfail msgs
+> +
+> +	RET=0
+> +	ip -n "$RELAY" -6 route add "$GW6/128" dev br_gw mtu 1400
+> +	out=$(mktemp)
+> +	# 13 bytes that repeat: 1328 data bytes fit the first fragment, so the
+> +	# second one starts off the period, and a misplaced one shows.
 
 [Severity: Low]
-amt_hlen() now switches on amt->mode itself, so two blocks in
-amt_newlink() have become identical: the needed_headroom, mtu,
-max_mtu and min_mtu assignments in the AMT_MODE_RELAY branch, and the
-same four at the end of the gateway branch.
+This isn't a bug, but is the 1328 in this comment off by the UDP header?
 
-Neither branch changes amt->mode, amt->local_ipv6 or amt->stream_dev
-before those lines. Nothing reads the dev fields until the if/else
-has finished. The gateway paths that jump to err earlier don't care
-about dev->mtu either.
+With the 1400 byte route MTU, amt_tmtu() gives 1350. Then
+amt_send_frags4() passes tmtu - hlen = 1330 as the fragment limit:
 
-So the four assignments could be done once after the if/else, with
-amt_hlen() stored in a local hlen instead of being called three times
-per branch.
+drivers/net/amt.c:amt_send_frags4() {
+    ...
+	ip_frag_init(skb, hlen, amt_ip_hlen(amt) + sizeof(struct udphdr) +
+		     sizeof(struct amt_header_mcast_data), tmtu - hlen, false,
+		     &state);
+    ...
+}
 
-This is not a functional problem, just one less place to keep in sync
-when the v6 bits land. Could you fold that into this patch?
+ip_frag_next() rounds a non-final fragment down to a multiple of 8,
+which gives 1328 bytes:
+
+net/ipv4/ip_output.c:ip_frag_next() {
+    ...
+	if (len > state->mtu)
+		len = state->mtu;
+	if (len < state->left)	{
+		len &= ~7;
+	}
+    ...
+}
+
+That is 1328 bytes of IPv4 payload, and the first 8 bytes are the UDP
+header that nc adds. So the first fragment carries 1320 bytes of the
+pattern, and the second fragment starts at pattern offset 1320, not 1328.
+
+The check still works, since 1320 is not a multiple of 13 either. Could
+the comment say 1320, so that later changes to len or the MTU are
+not based on the wrong offset?
+
+> +	want=$(mktemp)
+> +	yes 0123456789abc | tr -d '\n' | head -c "$len" > "$want"
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233455.666983-1-omar%40blockcast.net
