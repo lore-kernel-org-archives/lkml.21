@@ -1,65 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649255;
-	b=xUGBYOh1A+S4bsQf6T9D70xFTdbsNIH8Jhl6FcFZM6E4Sm24PxP584jH9A1UAyoN6RkS
-	 M3PorJRWpgOZGjC1zK0ORCgZY+m1lOhCURX8DQEknmeTzfVoCBrwMNy0uEMRyowHEOMlK
-	 1QL3ImKLmuWvueowVxsv3xVfB7iYWp74y16aeIWksqS0AklzHK6O4aBZREt+BGJZmzsc+
-	 tcV0aFNdgp2Z2WuNnNwVXtpFNooQHMkoHp4bWN620sBWRJGxSpBNCzyNkzkLPE2FWMULq
-	 DlIczYLnENU4iq9CmRTvhcPXOznX+xHCeXYTNs50E7CbFga6SYXCs3ql+XIyvRbPKhQ==
+	t=1797649376;
+	b=Qmxy5rp3UK0y+DjlZxCgj2Qa3Yglwa0rdZAJKQijMakMXU7yjBbyc58EFQYsAn0CVa2d
+	 gq3YUG/GOFQayM2XYeH5FxA+HTJ0yDOEtzgKZPOV0yxQQ+Yq1/WehiTr6iVwi1omhcDks
+	 z39nNTVBhc6FueeLD7JwB841PNdB3+7/FRAbm/PBUA5ClkmQJp60E9NYhEat5S9e/pobh
+	 57LjxmQW5MXbnMTpT04MSp9ACbwAdhRAsAwRg5cagZoHrYMQ1CrU0f9CZKD3x5z26stiN
+	 Rt8jY4Pekhfdzli++h7CkPNy5LynvJnN/a1GRp0GwyYklfHINd78UaJwCr20PqfXBtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649255;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=I/3X7n7y9sJicpcFNf7mvXtTnTOU1X3dM4uNUtTiZKs=;
-	b=vXvew2+aMkiLMoW2Ou/kLiI9gO4lnRk7648PI4B3Dy1eTey7HbZhbVayQ+xyo7GARU81
-	 t+NQbRlr8C9U34HbqHQQY/WoT5dMxVfS1vst5Qn29aFhva/5TzdxOFs8l7x1ABuA211rc
-	 Z7YK6jFFAaVbcN9Ywyj03WwEMO3Mp3z+Xn8KXSZmQV+YudeU+Ko8zt1pSm2H7QK7Fn/A6
-	 W1wuRbFI0hk1cl8vWhABcVqDp1pfpVEJaFZlrRUs+M4feTCX1TgBNtB2PF6vG/uP2ax9X
-	 3KVp2PLfbV+9GS9No96Y/uVpBXVotgFoBo26J/JNercfCQo8hkoyf3dktmSH1BvFvGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649376;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Eh4KCHXfrClStQKemp4sj0VtcbKkuS6OyMvNs2/joI8=;
+	b=GzYC4oeZyKzRfDcIP2Xuwe0NPd9067R2XBtlL/ScXydibQpbKOk9DmBntCvyc2VtG4p2
+	 WLq6jQ7+2jG/EqKpBNfdB618xKQahlps431gw/jTMvUfq1kM9JWr45mufy8iDJcmDiH2o
+	 aPDUWqv4pxX2tsbcDzj8W9Go7gYEage7H7+zsgA83PlSyeR2czCGqq5m89Wh8t/bzoTTa
+	 OwARVGIw9LwhdSZw3L3pDjyDAoaP3Jh+xyg8qiNJ1oKF3zQwJWKRYtlsxJJk+F67xBz3+
+	 c+uF3TL3i8v75dEItfPGeYxAeRoXZzyjpH3AHmBInymS6WLizeH5vWBdG6bBHgdHqFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LSub9N+D;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 177C0606A32D;
-	Sat, 19 Dec 2026 03:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177C0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODmDTKl+;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CA1606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:02:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CA1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LSub9N+D
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODmDTKl+
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b7bec38038so23647367b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:02:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=I/3X7n7y9sJicpcFNf7mvXtTnTOU1X3dM4
-	uNUtTiZKs=; b=LSub9N+DGV2anOSPNdQDg1sio1XrPcTgX2sHHOsufRsVaeVro1
-	EwV9n44XtTbOw5fT3tU6lS2gYzklyW0KWwKdT8DQLvErbrAwtwY/z0VCEvfK81uE
-	XNwLahkqQ52GUS566RfojD3jqw63Yyki9pVZEU7XxpupZzfWdvyQ8QsiI=
-Received: from jbt.. (unknown [124.127.74.153])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQBXKz9G8yVrJdQAAA--.2005S2;
-	Sat, 19 Dec 2026 11:00:33 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1797649375; x=1798254175; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eh4KCHXfrClStQKemp4sj0VtcbKkuS6OyMvNs2/joI8=;
+        b=ODmDTKl+/IwCoPpF2r6HPBCj1QcjMA3ElKVeCCK7IZ/z3TJPuxZwNmY5JQcxRuho8f
+         HXPITWTQ3z5K3jsCDUM1/MGDddPZawqiHbIUTirZnoTmSmrNvGWIMr4qrbZNuQNAzZX9
+         bB9kDNMywSlkIMx8ARwWHeDG0AxuA7pHKqeYp9a89tucxKfZxkSiZwZVZvnC601nr9Xc
+         VLyubbQ/fOUUBLWzTZ1IOTBu4MdXesEPtvqWtiIsyKlYrts5VMUnMlDh/in8K+eJVA2a
+         pE+FslOF3mUU0xOq+LTrI48U9r8dueUGdqNFXaeMIwpkJET66KBS8sKYvO11HwYZJzzB
+         Xqdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797649375; x=1798254175;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eh4KCHXfrClStQKemp4sj0VtcbKkuS6OyMvNs2/joI8=;
+        b=giPDqxff3jMahVRomoP7bc8EBiWX5bBTVAVpoM5V5hWU6dy7T9fH2hcbRc5hUMykhY
+         SWQYwye4Of9dm38Y7W4xPiErKT0upLvnzNDlunnIKKdpZPeXbQQi0UrccjCfmrvPSAgV
+         98PM+UQtUbIf8r24Y7pNPaMs0WrbfUmZnX05AQy7rn8F5q43hUlGDH7xgrISVxrA1IGs
+         +sWL8cXjeEZdvo0CTDuZMk2QsT3x00V3Atg8lU/uSzZPRgHXho66EN3S4YpePv24Nx+s
+         3dLiDLn4Xs7sujpzo4mTCroLlayuQdzCMuyYO32ZqaRyuMWmADI/T+jqKNnpUtAvl186
+         uErw==
+X-Forwarded-Encrypted: i=1; AL+hErFEPtcm7Vmg3ys+TowM/L76ny1uH63aWUGLzjT+1L95hiqeXj1f51S2z/LPpmNdaRBjvYG/67JicX23SGU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHqlYE41KJJ5XIS4PZ1MvEEkgs47uuBWRYXb+eJOti5FkAs8kL
+	L7ZtcPdN7qr+6pG2c7F/SO99HPpMRP4OJP9/v9IwyPRjUfVQIkYCJoEc
+X-Gm-Gg: AZFdTZcOEyDlV7K8xNZ3iPbMtn51T3PuPNtqGBaHvWsel6mHuJ9UMszKuVJoLSmNbSe
+	0rljkqUGsnJohN0PqYsGpTqBmpWLxaoJhQ8CZV/GvVdstPPqARWB4RiRhyqsDd4/kjCHmESuV+u
+	0GsugBGI3FNaeJvUXamaPBtMyaMlhzAvEPd8QIaALeYpWqPeajcwFK9MgI5lJUnQIR7QLYJiJc4
+	ttkHr8M28gKU8ufrF0MFi/W03i6vCvemfY4EohdFALunxpwuEGa7xozfbbA/6tQkIckQ/K7YQqW
+	N6wrlNVs7Eot1cXhrCSJKGQ2awzed6vf7weX3W8tMKFcycP+Hrpl4rPlSsmqDGcWOJhApPC9xfh
+	STyex+mmtWlZQj4knqpLEaun1zFJmrQtle7dFSrbN2QEJE7AUmxPB7BRKyjRL8BuRLdwhtHS4zy
+	97JfYxjWRhXBvrIJc8xN5F/QZmbniKtAb5hK8U705dRH0ZplEh6/lDQKbkW1EDcHMvW7fdieN2o
+	DRR+bjKXLg9ZNBOY2fO0F+wy8VVuou6kGfhH0Kgws5fK3vFxARrog0gD2NYaS2m/nt7cvyMmQW2
+	M2vb7KygRXH7PMKSStPEWB8m1IWTzPBdWrI00wp0yXo8f9/qtP4PnPG52Om8in5DzKODcvKR7/O
+	evOsgG2HAzecePjnSSAzyJT+BJoJHml+CPPrh4m4QIllvs5Tarj1U6AZlR1Hpfhab
+X-Received: by 2002:a05:690c:580c:b0:8b7:dfc8:d318 with SMTP id 00721157ae682-8b8e4e07396mr1027697b3.39.1797649374727;
+        Fri, 18 Dec 2026 19:02:54 -0800 (PST)
+Received: from codey.elf-ladon.ts.net ([2600:1700:22f5:3930::a])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecb6f3sm3559587b3.29.2026.12.18.19.02.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 19:02:54 -0800 (PST)
+From: Lalit Maganti <lalitmaganti@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Samuel Wu <wusamuel@google.com>,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: Re: [PATCH net-next] net/sched: etf: update parent backlog on expired drops
-Date: Sat, 19 Dec 2026 11:00:18 +0800
-Message-ID: <20261219030018.65618-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261216213921.569679-1-jbt24@mails.tsinghua.edu.cn>
+	Lalit Maganti <lalitmaganti@gmail.com>
+Subject: [PATCH v4 0/4] perf python: Add a script to open profiles in the Perfetto UI
+Date: Sat, 19 Dec 2026 03:02:46 +0000
+Message-ID: <20261219030250.741496-1-lalitmaganti@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,48 +107,98 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQBXKz9G8yVrJdQAAA--.2005S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtw17XFW5KFyUZF1rAFy8Grg_yoWDXrg_W3
-	W5JrykKa15Jryqga15J3WfXFZYgFWUtFnaqa10gFWfuFn5WwsxWan8Gr97ZF1fG3yxtrn8
-	KF45Xw13GFW3ujkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbDAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
-	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
-	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_
-	Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
-	1j6rxdM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
-	0VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwV
-	AFwVW8GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
-	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
-	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
-	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
-	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUg4SrU
-	UUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQMGDGslr-4wmwAAs8
 
-Please drop this patch.
+This series adds a perf script that converts the samples in a perf.data
+file to a Perfetto trace and opens it in the Perfetto UI
+(https://ui.perfetto.dev):
 
-I missed an earlier equivalent submission [1] that was withdrawn after
-review. Two main issues were raised against calling
-qdisc_tree_reduce_backlog() from timesortedlist_drop() inside ETF's
-->dequeue():
+  $ perf record -g -- ./workload
+  $ perf script perfetto
 
-1. An infinite loop in htb_dequeue_tree() when htb_qlen_notify()
-   deactivates the scan start class while HTB is walking the row.
-2. Parent qfq_dequeue() state corruption (qlen / in_serv_agg) when
-   re-entered mid-dequeue (e.g., under QFQ -> QFQ -> ETF or
-   QFQ -> TBF -> ETF), leading to a NULL dereference in qfq_peek_skb().
+Unlike a flame graph, the trace keeps the time of every sample, so you
+can see what each thread was running over time, get a flame graph for
+any time range, thread or process, and query the samples with SQL.
 
-Although the first issue has since been fixed in net-next by commit
-23f91f156659 ("net/sched: htb: keep dequeue start in the active row"),
-the second still remains. Moreover, as concluded in the earlier
-discussion, ETF should not notify parent qdiscs from inside its
-->dequeue() path in the first place.
+The samples are written as Perfetto StackSample packets [1]. The few
+protobuf messages needed are encoded by hand, so the script only needs
+the Python standard library.
 
-Sorry for the noise.
+ - Patches 1 and 2 add what the script needs from the perf module:
+   whether a frame is in the kernel, and the clock from perf record -k.
+ - Patch 3 adds the script and a shell test.
+ - Patch 4 compresses the trace (zstd, or gzip on Python < 3.14), which
+   makes it 3-4x smaller.
 
-[1] https://lore.kernel.org/r/20261104135707.725-1-me@riley.kitchen
+I compared the output with perf report and perf script --no-inline
+(the perf module doesn't expand inlined frames). The samples, their
+periods and their callchains match for:
+ - cpu-clock, cycles and {cycles,instructions} groups
+ - recordings with and without callchains
+ - perf record -k CLOCK_MONOTONIC and CLOCK_BOOTTIME
+ - pipe mode (perf record -o - | perf script perfetto -i -)
+ - system-wide recordings
+ - --call-graph dwarf recordings, with and without pipe mode
+v1 was tested on x86 and arm64, v2 to v4 again on x86.
 
-pw-bot: reject
+Changes in v4, from sashiko's review of v3:
+ - Type the output file as IO[bytes] and serve the trace with a read
+   and write loop instead of shutil.copyfileobj(). v3 failed to type
+   check with older mypy versions, which the build runs if installed:
+   1.0 (Debian 12) and 1.9 (Ubuntu 24.04).
+ - Close the compressor even if opening the perf.data file fails
+ - Open the UI through a launch page in a private directory, as gecko.py
+   does, so the random path is not on the browser's command line
+ - Write the trace to a temporary file next to the output, only readable
+   by its owner like perf.data, and rename it into place. This replaces
+   the copy from /tmp, and the server sends the trace from that open
+   file instead of opening the output again by name.
+ - Time out stalled connections to the server after 10 seconds
+
+Changes in v3, all from sashiko's review of v2:
+ - Convert to a temporary file and only write the output once that has
+   succeeded. A failed conversion no longer deletes an existing file, and
+   a recording without samples leaves no empty file behind.
+ - Serve the trace at a random path, as gecko.py does, and stream it
+   instead of reading it into memory
+ - Update the process and thread names on every sample, so a process
+   that renames itself or a reused pid gets the latest name
+ - Print an error instead of a traceback when port 9001 is in use or on
+   Ctrl-C
+ - Build the process tree in a bytearray
+ - Test: check that the trace has the compression asked for, and
+   decompress it to a file instead of piping it into grep -q, which can
+   make Python fail with BrokenPipeError
+ - Rebase on perf-tools-next, which now has the DWARF fix
+
+Changes in v2:
+ - Rename the new callchain_node attribute to is_kernel (Namhyung)
+ - Treat a pid or tid of -1 as missing: the perf module reports them as
+   signed, so the 0xffffffff check never matched (sashiko)
+ - Drop the Assisted-by tags (Namhyung)
+ - Rebase on perf-tools-next
+
+v3: https://lore.kernel.org/linux-perf-users/20261216044632.519985-1-lalitmaganti@gmail.com/
+v2: https://lore.kernel.org/linux-perf-users/20261207161601.1483420-1-lalitmaganti@gmail.com/
+v1: https://lore.kernel.org/linux-perf-users/20261115003916.1873857-1-lalitmaganti@gmail.com/
+
+[1] https://github.com/google/perfetto/blob/main/protos/perfetto/trace/profiling/stack_sample.proto
+
+Lalit Maganti (4):
+  perf python: Add is_kernel attribute to callchain_node
+  perf python: Add clockid attribute to session
+  perf python: Add perfetto script to open profiles in the Perfetto UI
+  perf python: Compress the traces of the perfetto script
+
+ tools/perf/python/perf.pyi                |   2 +
+ tools/perf/python/perfetto.py             | 741 ++++++++++++++++++++++
+ tools/perf/tests/shell/script_perfetto.sh | 116 ++++
+ tools/perf/util/python.c                  |  17 +
+ 4 files changed, 876 insertions(+)
+ create mode 100755 tools/perf/python/perfetto.py
+ create mode 100755 tools/perf/tests/shell/script_perfetto.sh
+
+
+base-commit: 8b2841121e9c8b4a69d4e2c2527a287c95ee7453
+-- 
+2.56.1
 
