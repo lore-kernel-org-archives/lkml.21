@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646370;
-	b=Arz5rAntMAsNolCUV3crEbIw9ZKzbridnPrY27/49SbjjSlzNhVQkXLqYpab6sMiLHOh
-	 kv6RbumijUIY15NG+X73EdzR+/MKZmRxCelhMqz3e7zfViB71YkzaNbGMhysiQ5SUjasZ
-	 8hYicc/NwG8psNPE64HAk2VhleUN31/xnUN2nZNvWCb4ogFr+/hJQJdx3+o4tBifSOI14
-	 hSUyhx5StEW2uf7BLBYxdpdRN8DF7YQRbQBHivvlbLEUqWdjYaanu71bCgz8JvAcVEBvD
-	 WU7A95KfkYKjAg4Kejq0MP6y8gK88DQ1p3aDi/DdfHzbXzWNufv4BVbuSx7gFHKpJ6A==
+	t=1797646478;
+	b=vcGDb5VDeKeJeaCjKEcEXCr1jKSu2NDlhaJ6z9+ME4CKwGLrOWAzZgoooW1Wyhq9tb56
+	 IbsVsVNGVyLozo/zQ0RT7dwVdbGXj1iojyEmZM4NOCf/bSMe/BfZ9Nn2n64tz8ahts8dn
+	 WrkTGA1+0m1PW9ajyaFDx3zf0m0CNtVX0ovQ2HK+zadNemZjpGZSHlkXVkfmbL1nDA2nC
+	 uSEIMte+UoNBZ+f6soS2et9SDT0KMrVI9tgLXNYz2P6EtU73spxGnzsLLM4gg4Mysv+ii
+	 ralQceME3dlebCXDUq7DRXLG/kLM/CBwkB+Va1P5rM/NNOEZAFYuCjlY2YV+gM9g2Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646370;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=3h7V9tCRlR70TPwn03cDMCyDLK6xOUbi/u7F/YoIS0o=;
-	b=IOIzdy2FFr8L+iqrxZ1SQTY0y1rNOlZZDkkFjgoJgFd+Hfkx8LSMpwn785DQZoEJe9rq
-	 7IR8PPXx86vAxH665/Bbexnq5ffRdqMFJoGXGzI4Ef11Fuzf0PSUh9aPirw8l6NaStpza
-	 ocUk9zJMiINn5wHzcBvELjGOnnuo+4Ro++1fbLF6oGpckcAzqZSd84y7zDVJku9/Q09UP
-	 efi3CSpykZQ8cVLroLFxh0YkMHuwZKbkBiV8AY1Fu5bDlsehBtCDTQfjS90G5GryV3aYU
-	 SBmhiBL3fB4p64XpBTIFJ5X4LYJs4MbkLN1J6srIKnb8RXRC7fdWV6mqkg67bKkdF/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+	b=Jjv5oK8L4Tey0ddFsHEUCn/ox7mVmYe/n2dPLMCSp/UTNtGH270lW0HkjpDYM89B0YSH
+	 ZrsFYjHI3GuSUDom0gFKymX1eU/ZvvTLVmRrur7Ab6eeThq/5mMDscPmq4hNPtdRDdVAE
+	 xL8uGPw912Nk1rpQAv5OOM8VsA7UutgUm6EN4h23FN2yNGWcx8KmlatXpauYaU0FJLkZ0
+	 Vg7L4er7O+gzd4up5FVA01OaHUP9zzU0KplhedVX3aTQWFPz+LB5B2x10aTH5wn1HfCHA
+	 1zELrUKt3sASBRTbhxKcBacScrpWDVpVv5+9DCoU/SewddlXPLhXATpucHPUgMJeFiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=mKqmkIiM;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--akorn.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=URQocINB;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9742A606A32F;
-	Sat, 19 Dec 2026 02:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9742A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F375606A32E
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F375606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--akorn.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=mKqmkIiM
-X-UUID: ab8611a4fb5111f1a7aecdb2598be72c-20261219
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=3h7V9tCRlR70TPwn03cDMCyDLK6xOUbi/u7F/YoIS0o=;
-	b=mKqmkIiM4i7F01AUHgHX9744DgnDMa9/mnwGA8yvGQI0ieGHKyWD1VSnWzzI19TlltF9TwDbKMzcZ/4AuF2zwXyMKpCg3BcgoGGjyGRZ6jQEtgzL/8+VbWC50X0By8KoLJWIYFXhZpWu/Y0vYgq90EYVjCYhcZ8nT5TjTsK/qmo=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:035b7bb3-5962-4f8a-83f1-b26adf8f93f1,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:f5b8945d-015b-4567-a751-877975c3a545,B
-	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
-	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ab8611a4fb5111f1a7aecdb2598be72c-20261219
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <chris.lu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1399673114; Sat, 19 Dec 2026 10:12:41 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 10:12:40 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 10:12:40 +0800
-From: Chris Lu <chris.lu@mediatek.com>
-To: Marcel Holtmann <marcel@holtmann.org>, Johan Hedberg
-	<johan.hedberg@gmail.com>, Luiz Von Dentz <luiz.dentz@gmail.com>
-CC: Sean Wang <sean.wang@mediatek.com>, Will Lee <will-cy.Lee@mediatek.com>,
-	SS Wu <ss.wu@mediatek.com>, linux-bluetooth
-	<linux-bluetooth@vger.kernel.org>, linux-kernel
-	<linux-kernel@vger.kernel.org>, linux-mediatek
-	<linux-mediatek@lists.infradead.org>, Chris Lu <chris.lu@mediatek.com>
-Subject: [PATCH v4 0/2] Bluetooth: btmtk: Faster firmware download over USB bulk
-Date: Sat, 19 Dec 2026 10:12:37 +0800
-Message-ID: <20261219021239.2253-1-chris.lu@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=URQocINB
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b9586deea1so1150799a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797646478; x=1798251278; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+        b=URQocINBHyEiLhCSZqKzr+9BUjMD4ekBN/M8jxbO/xMnlvKRcwgsq9l/BRWypOLdwX
+         n1DTcq/SB2clHYG9r86Y1lRCxy+uMbTAOaDuz4JZbxHFRkl9GE5afBUoi9fl8v/GFnez
+         kAN7ylOEb3+akCSEBo/n7JeJ8l3j2/VzwtalBlNMKKM0aq3b9SebqJrPu8HsVJB+fDPR
+         NN7XoEFMnqgtYmO88E2uiixE/d0teZCMJVgeR6UA8urfRxW0kRpOGrfyJvY6sQ43LMZ/
+         UmMd6S3LIhKiJHtisQmkaDPJ2Ko1h3RLW2sFgsXrNQN91+5uUVdt/qm0DfP0fc3sUSOd
+         gZ7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797646478; x=1798251278;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+        b=JoIST4cCw6oBSI2vGg15DWYo5FcVH6fx2weh5LncqmHSDHt0Rt95NSl6r6WXrkGZm7
+         ZGNdaPpg9exlU56JK2eD911plnk/fXU0QGRcLnrBG1HPPxX/yTPD4Q6mwjiChTuB7PW/
+         G1AbHkJKZs06RWfJDCBgiCflhL8zE/tCvmSIe1iUG4JTDsq/yfD9dUp3KOrjdfBHEdL/
+         CV1UrNrK3WiM1/dMkdgEHU6q1z/A8fCvQ+aRylrVyLhqR0XmeMW57/f7B1CWvKrZGHv0
+         r4+r6aH2zmvRHnGn5hyqA3CUJ7EWOyz1H8se3Idq5cpTeiYjeozsPy+ViMMfWNdNmqV7
+         YB0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGKoZk5nxSXp/obdwP+Z8hUaY3ocaEHX0kcSWpP1p3yb4xFJlY15IVjGEaJ8yBqwBW8hXTzAdzRe/NAZ9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/0PRXjiAGm3Z4BCFcGAhmphU7hC1kmaV8Xq2lYFYhnkfLjypN
+	aR0HEr8rXGCf2QnDRJ4fv3BcpDhP3K9DNjRIm5fJVH1PyLjHyhNEJ+Y1K3eXRy0hqmerTLXHH1E
+	yDw==
+X-Received: from pjzp16.prod.google.com ([2002:a17:90b:110:b0:3b3:87bf:2187])
+ (user=akorn job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:fc46:b0:3b0:9bfa:72ac
+ with SMTP id 98e67ed59e1d1-3b9b417fd6bmr266634a91.21.1797646477502; Fri, 18
+ Dec 2026 18:14:37 -0800 (PST)
+Date: Sat, 19 Dec 2026 02:14:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,46 +77,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <cover.1797645133.git.akorn@google.com>
+Subject: [PATCH v2 0/4] hwmon: (pmbus) Select page 0 before reading registers
+ on probe
+From: Arthur Korn <akorn@google.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: "=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, linux-hwmon@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Arthur Korn <akorn@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Download the MediaTek ROM patch sections that are marked as bulk mode over the
-bulk OUT endpoint instead of 250-byte WMT commands, which roughly halves the
-device setup time on MT7922.
+pmbus_do_probe() initializes data->currpage to -1 and calls
+pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD
+(or PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION before
+pmbus_set_page() is ever called.
 
-Changes in v4:
- - Drop the second patch of v3 and go back to the two patches of v2, which
-   v4 is based on
- - Handle a system suspend that races with the setup inside the bulk download
-   patch: the bulk transfers and the control transfers that poll the DMA
-   engine go through a helper that keeps them on btusb's tx_anchor and
-   refuses them while BTUSB_SUSPENDING is set, so that btusb_suspend() can
-   kill them
- - Kill each URB once it has completed, so that tx_anchor is not used
-   after the helper returns
- - Do not reset the controller when a system suspend cut the download
-   short
+Hardware testing on both Delta Q50SN12072R (bound via the generic pmbus
+driver, which enters pmbus_init_common() with info->pages =3D=3D 0) and
+Infineon XDPE1A2G5B shows that when a chip is left on the PMBus
+broadcast page (PMBUS_PAGE =3D 0xff):
+- PMBUS_CAPABILITY returns 0xff without PEC and fails with -EBADMSG
+  with PEC.
+- PMBUS_STATUS_WORD returns 0xffff, PMBUS_STATUS_BYTE returns 0xff,
+  PMBUS_WRITE_PROTECT returns 0xff, and PEC reads of PMBUS_PAGE itself
+  fail with -EBADMSG.
+- Binding the generic pmbus driver on Delta Q50SN12072R fails with
+  "PMBus status register not found" (-ENODEV).
+- On Delta Q50SN12072R, PMBUS_WRITE_PROTECT is also paged (0x80 /
+  PB_WP_ALL on page 0 vs. 0x00 on page 1), so probing from page 1
+  misreads WRITE_PROTECT and exposes limit attributes as writable.
 
-Changes in v3:
- - Add a patch for the suspend handling, in reply to the review of v2
- - Reword the suspend note in the bulk download patch
+Writing PMBUS_PAGE =3D 0 without PEC succeeds on both chips and restores
+valid PMBUS_CAPABILITY (0xb0 / 0xd0), STATUS_WORD, WRITE_PROTECT, and
+working PEC. Selecting page 0 in pmbus_init_page() right after clearing
+I2C_CLIENT_PEC and before reading PMBUS_CAPABILITY therefore solves
+both the probe failure and PEC detection on the first pass, with no PEC
+retry logic.
 
-Changes in v2:
- - Hold a runtime PM reference during bulk download
- - Check the WMT END status
+Series overview:
+- Patch 1 marks max20826 pages as virtual in direct addressing mode
+  (where Rail B uses a separate I2C client and PMBUS_PAGE is unused).
+- Patch 2 marks fsp-3y pages as virtual so pmbus_init_page() does not
+  issue raw, undelayed PMBUS_PAGE writes behind fsp3y_data->page.
+- Patch 3 ignores 0xff when reading PMBUS_CAPABILITY.
+- Patch 4 adds pmbus_init_page() and runs it before PMBUS_CAPABILITY.
 
-Chris Lu (2):
-  Bluetooth: btmtk: Move the UHW register helpers up
-  Bluetooth: btmtk: Download firmware sections over the USB bulk
-    endpoint
+Changes since v1 (<cover.1797575971.git.akorn@google.com>):
+- Patch 1 (max20826): Picked up Reviewed-by from Nuno S=C3=A1.
+- Patch 2 (fsp-3y): Dropped the four speculative write/block-read
+  wrappers and -ENODATA translation per Guenter's feedback; kept only
+  PMBUS_PAGE_VIRTUAL to avoid bypassing fsp-3y's 20-30 ms settling
+  delay and page cache during probe. Moved Fixes: below the AI note.
+- Patch 3 (pmbus/core): Split PMBUS_CAPABILITY !=3D 0xff out into its own
+  patch per Guenter's review, with Fixes: tag.
+- Patch 4 (pmbus/core):
+  - Moved page-0 selection before PMBUS_CAPABILITY (while
+    I2C_CLIENT_PEC is cleared) and dropped the v1 PEC retry logic.
+  - Restricted scope to !(info->func[0] & PMBUS_PAGE_VIRTUAL) &&
+    (!info->pages || info->pages > 1 ||
+     (data->flags & PMBUS_FORCE_PAGE_CHANGE)), preserving generic pmbus
+    auto-detection (info->pages =3D=3D 0) while leaving explicit
+    single-page drivers untouched.
+  - Read PMBUS_PAGE first and only write 0 when the read returns > 0
+    (caching data->currpage =3D 0 with zero writes when already on 0).
+  - Added real-hardware repro and verification results (Delta
+    Q50SN12072R, Infineon XDPE1A2G5B, Renesas RAA228234, TI TPS546B25W).
 
- drivers/bluetooth/btmtk.c      | 369 ++++++++++++++++++++++++++++-----
- drivers/bluetooth/btmtk.h      |  73 +++++++
- drivers/bluetooth/btmtksdio.c  |   3 +-
- drivers/bluetooth/btusb_main.c |  95 +++++++++
- 4 files changed, 486 insertions(+), 54 deletions(-)
+Based on groeck/linux-staging hwmon-next (cc857992480e,
+hwmon-for-v7.5-rc1).
 
--- 
-2.45.2
+Testing:
+- Compile-tested with W=3D1 (ARCH=3Dum) under both CONFIG_PM=3Dy and
+  CONFIG_PM=3Dn with CONFIG_PMBUS=3Dy, CONFIG_SENSORS_PMBUS=3Dy,
+  CONFIG_SENSORS_MAX20826=3Dy, CONFIG_SENSORS_MAX20826_REGULATOR=3Dy,
+  CONFIG_SENSORS_FSP_3Y=3Dy, CONFIG_REGULATOR=3Dy, and CONFIG_DEBUG_FS=3Dy.
+- Runtime-tested (backported to 6.12 on arm64) on Delta Q50SN12072R
+  (pmbus), Renesas RAA228234 (isl68137), TI TPS546B25W (pmbus), and
+  Infineon XDPE1A2G5B.
+
+These patches and this cover letter were drafted with assistance from
+Gemini.
+
+Arthur Korn (4):
+  hwmon: (max20826) Mark pages as virtual in direct addressing mode
+  hwmon: (fsp-3y) Mark pages as virtual
+  hwmon: (pmbus/core) Ignore 0xff when reading PMBUS_CAPABILITY
+  hwmon: (pmbus/core) Select page 0 before reading registers on probe
+
+ drivers/hwmon/pmbus/fsp-3y.c     | 11 ++++----
+ drivers/hwmon/pmbus/max20826.c   |  6 +++++
+ drivers/hwmon/pmbus/pmbus_core.c | 45 +++++++++++++++++++++++++++++---
+ 3 files changed, 54 insertions(+), 8 deletions(-)
+
+
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
+--=20
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
