@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668504;
-	b=oj/+BTr7mSiOm7q3O2vURsOSUac78YG4g76IuJ0ShUSG1wvwK1+qKmyw2qCzJiR1Ffr0
-	 +VROTal+Io8Alvjc2K75BaqTp1Q9eZdzzqs9k44VsS/6o/NfAdkwuoFeAurbgmV6aA1Bg
-	 +69gcPaNH/fULnZhJxKmwE4x5IompBzaxof3Bns5glXEj/wn5mE8FwDmgL/c35ii5uLHR
-	 p3/l1ZOx+TWESqCpT5fyipCdEH+bc4iMmaQQu34mrUtLNNEoXOs8o03ujvSxbJaboYrLe
-	 d6WCDswwxktK+Ms1rOAHLHLgsRFkfNYo89yK+MlejZHxwW12REGw+awpA/qgeSwE0Cw==
+	t=1797668544;
+	b=wKf8a7uak9J6VBDdE+CL01BXbZtM5lu19UlWfi8lAE+ERK7wqYDoJ2MNL38PashhCaZ4
+	 W1kxtP3fCCxLvzrV0tBtZdrhLzz5M7ftRnzjTToTHhNMHsurSolfx0eZIJ7w/Z0SihEAt
+	 8KOd1y1AK0ilJriUls5WC22dI0/7dp5TMcMYoP7hT9rBgbV6+sxdOPT44FRVxlhexOufm
+	 sGXhw4w8TmqyDImI4JDAcNLWvysT1sj5nZfAzCKdv9rL6Y/YuEjWpyF1FCVRzmO782NnY
+	 JF4KtDgRQaCcgAylyUxPhWD6Mgos7+TFqK9qz5w81bTa9VGBeysxl+q/+2Mio/Ju8EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-	b=3DtFds4tXUSvo8fx9SgeZa9KkGk3LpDJ0BuUQUrP5MrKIiSj28lFO/KtrqiNShaDiMJl
-	 vpMron1Uj9i3xbAOnDKVpfz9pBROATgmvb+8IGrv1vl1piSSUOznzyhVvCK30PyZsYZvP
-	 1N6Zj4nl7yEX7Ryudf9GCp8CssROVi3+UcGSplf4YYmhRFtWYWSeWH/Z4NXNxWZPj7VWz
-	 TjXZ76HxK7fEsos5WLX45G/agKYQXt3aQBIWMnqMOyhhXafm/r/qWP+0qQmST9x5Y2Mfq
-	 EeQGmWa5I8Clfc5Yak4casM/pCyGCZcmn8OMmV6oVJMk3ddGO6pgwqXvzkX1uv6ALfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668544;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9CO97efttgy57Gf1w/cyEU6Q/9qAzoRM7RQsCrOHwVQ=;
+	b=0JXtMyMVfdhcszRtT/FFO5neLUMFu+Bk8ExOhVtEhGAd8lORb80jBPAEIhl2QFf1yIdD
+	 XqKrUqzTiguwie8N37V+KjM/2pPu0NND/S8BrOzryszKqKx1WhhNr9xwHwkarqQi6JzUo
+	 /iv1HuSi1MQU3x1q0fy3fIuZjS9EmINspK/HExHfH/HoUaeQh3Hl7GxNWq1Re5GwFetZZ
+	 jPF61uT6AfpgbvXvWOxYAyLTDHKAAfU6f9E7faRxPsQyWlpey3NtAUTTQD6E0I7wcaggw
+	 IUGzGvKFu9b46TkJfPAe/MSwSafI7+bnGiQ+se604JOezn33m6qgzchv2IaYopGw87Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdiCgsky;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn+2ep74;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDE7606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBDE7606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0A1606A32F;
+	Sat, 19 Dec 2026 08:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdiCgsky
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f59daa6f98so323625ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:21:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668503; x=1798273303; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-        b=TdiCgsky6QY0s0RKTvSIzc2odpeweCXnrHCKRfMc4HO3hnRTYF9mg5Hadp9/iW/+va
-         xDEUxOUYjkCNPU77YVD2HcWKO+D0kIFA12+dbo2AHR86jckxfn3a/eQZSEJqBzGN58G+
-         V2RQlWy12UfWCkRi+NtshmYBVQX4BrkJt2I16xQp4xRYuT20h0jMV8UEJMx94r//wYI/
-         M9B+atKEP59XI6lLBhbQwwVELIERc9CSSRCE1K3mfsuDnBja+X3s+5viHsyqpNq3vZ1e
-         KPex31YA7MIKcrFdIbjjmEdszq+83uWBq4CrYw73qoSK2s8y+HqIy6MDNd/MJLzt1/ZT
-         f94Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668503; x=1798273303;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-        b=zXbFeTxRG9ieQGJZYLMvTSXNBdHeBiDsgmDir/hUVmdILnfwRWVy9fW2idpDFdYbZX
-         44FHsNyNmdV24v5ic4OrPY4PU4sBi/5emH79n1gaRzwx+3E3dvugVDN9QYrYeKmEpvJi
-         BNFglQlYse1/MuRH3MsG/ExpoLQuoBbJenR/7q1XCeaaPkN/d0QjlpVWWSAqmu+jtY+s
-         GSjqVYCDH398GLL7lHMaA1iiwL2SpRotDvCQWYQKpb1/wKS8ISq5dHT8WiTqLpuN283a
-         B3qbondvHha/4HbBxZO+DuXN8xgjJ/R4nEgnw2BgrZLPegiNjxTgudN5AGSofdEdTwcM
-         Nvnw==
-X-Forwarded-Encrypted: i=1; AL+hErG9n1d9oIFleh7vA9vkkIIq2qCp2RWu77Kp7/7cy7Pr3NFqZvCxDBT1AUvHQINYc+g+KYmCnHfXSCXcVrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFT4G8kthCO7VlRhIKkQcc7rjGIC+QYD0srCYHsEn2vToJGBbH2
-	9iP46f9Tui6ZmFXvjvGhfEJeim03qLDYc8HzlRqkMZ5n2/Y7EH5yC2Zm
-X-Gm-Gg: AZFdTZfkjyGhfmPFce+Z7aTI4Y5yiYrtPdQ40yvsUeqfNO09jMHGk3no0yhuLnH57fB
-	kb4Z/+7s577FmnKgUfsuU6KQopYZ7qziYWekXTTJJ2nuPIjl2K1QAEJ6vA2tj1lViWaJpfZkeDH
-	oW4INbPZR71C2VDHbLDHYazXno4YKqwZXzeOYpSqv5Cg9WPeLFFeuZrsBHoWjaoJZK+pZpnyl+J
-	EjRGOUn8eU58q36Oo7qxlF6C+4CnyIF2vXXtItmOKzSysjIoTbDGnEagsRnhXvRi3RQmCZHFl6I
-	upx5V4IBtnX2znDT6XTww72FfmibDaEbr1e34OE7FZM9lIYqwSXMDGQn/e9/H9dDSCxN6hRBIvI
-	RQGQ/RJx+nKGRETEdz5wO4p08uqkm/VYJAXVUelcEtTCj/857ZC9Gbp9XciLa6yNM4PxG96e4rU
-	GVqk6/TbYKlRcvg9ZoonVoiskpiOYCkadJKrqDgl/nU/uXd3BRk/GRjaYCvjWBxfz7O55TNJUnh
-	GYsILVg8yDOtHg1u5VnTkl/oXfADU1T/bDNfly5R+AQxmruqDAKNd2cz0Cztj6FDMVtZNEpn3Ai
-	Zyh6ErzvZ5We4UXUogK9L9D5koB5VLJ1tRnoUn08XCSaLAp2wCfOJiRtNvg=
-X-Received: by 2002:a17:902:d503:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f590d8ad89mr8452145ad.38.1797668502940;
-        Sat, 19 Dec 2026 00:21:42 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm6967465ad.55.2026.12.19.00.21.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:21:42 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: srinivas.pandruvada@linux.intel.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: ISST: validate CLOS only when setting association
-Date: Sat, 19 Dec 2026 16:21:19 +0800
-Message-Id: <20261219082119.729292-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hn+2ep74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9026E1F000D9;
+	Sat, 19 Dec 2026 08:22:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797668544;
+	bh=9CO97efttgy57Gf1w/cyEU6Q/9qAzoRM7RQsCrOHwVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hn+2ep74MQeAjs+B8iFgtNqbMCKSSghPVFc7YcZtg0B8Ly0Q5Vddjt65sfGwpgeBa
+	 HphqY44EkZ65/cin49+iUrB17Jxu3ts8DOfYnYSxqyqxDd2G8VsAYhXM3zyC1VQ98I
+	 YUA6B2OfDY0VKu2zTUM/tcsecs7SFLrTx23X/cmzwnnBsEo0VRQNWf5yLkVI6Ny8fR
+	 7xaLegK9/sX7UH4IT4+4i2EmpyFKzlOOyE0RTvqSoc82gcpKah9aORMIMEeX8sfRLm
+	 GcYsQNJy2R/V9XhjAKWlxAMg6FLwT7aV7+lVI9H5l9NiyFovVlq9fH78CQa66p2rlk
+	 NaBE54tvB3r5Q==
+Date: Sat, 19 Dec 2026 00:22:20 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>,
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v32 0/3] perf stat: Refuse a group mixing tool and kernel
+ events
+Message-ID: <ayY-vHSsbZ9rlx0R@google.com>
+References: <20261218181712.1685747-1-takano32@gmail.com>
+ <20261219022742.2399117-1-takano32@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,32 +66,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261219022742.2399117-1-takano32@gmail.com>
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Hello,
 
-The CLOS field is output for get-association requests. Checking its
-incoming value rejects callers that leave the output field uninitialized.
-Restrict this validation to set requests.
+On Sat, Dec 19, 2026 at 11:27:39AM +0900, TAKANO Mitsuhiro wrote:
+> perf stat: Refuse a group mixing tool and kernel events
+> 
+> A tool event such as user_time or duration_time has no event in the
+> kernel: perf reads it itself.  hwmon reads a sysfs file and drm reads
+> /proc/<pid>/fdinfo, so none of them is opened with perf_event_open().
+> A strong group that mixes one of them with an event perf opens cannot
+> be counted, but perf stat printed the events and left part of the group
+> uncounted; it stays a refusal now.  A weak group (:W) that mixes them
+> is split so the events are counted separately.
+> 
+> This is a small series: the first patch lets get_group_fd() and the
+> enable/disable paths handle an event without a descriptor, the second
+> fixes a retry loop in perf record when a weak group leader was
+> unlinked, and the third adds the perf stat check, its documentation
+> and the shell test.
+> 
+> The text was written with the help of an LLM assistant (Hermes Agent);
+> I reviewed it and am responsible for it.
+> 
+> v27 addresses the Sashiko review of v26: the perf stat check runs
+> before evlist__create_maps() as well, so -C cannot drop an event before
+> the check sees it; the group-fd helper sets EINVAL only for a leader
+> that was supported; and perf record takes a skipped event out of its
+> group so leader->nr_members stays right in HEADER_GROUP_DESC.
+> 
+> v28 addresses the Sashiko review of v27 and a four-way review of the
+> first v28: the open error of a group leader is recorded in its evsel
+> and handed back on the group_fd == -2 path, so a weak split no longer
+> depends on ambient errno (the -1 of evsel__tpebs_open() is recorded as
+> EIO), and the shell test guards its cpu probe from set -e.
+> 
+> Related work: Hang Zhengyang's "perf stat: Count kernel events in a
+> group led by a tool" opens the members with group_fd = -1 under a tool
+> leader, while this series refuses or splits such a group before the
+> open loop; Ian Rogers' tool PMU changes touch the same code.
+> 
+> v29 addresses the Sashiko review of v28 and a four-way review of the
+> first v29: __evlist__enable() and __evlist__disable() no longer skip
+> entries without core.fd so the member walk runs for a leader without a
+> descriptor, an event without a descriptor is a no-op before the tool PMU
+> branch, the non-errno returns of evsel__tpebs_open() are normalised to
+> -EIO (and tpebs_send_record_cmd() reports an unexpected ack as -EIO),
+> and a failed group leader no longer marks the thread as bad in
+> out_close.
+> 
+> v30 addresses the Sashiko review of v29: a failed group leader clears
+> threads->err_thread in out_close instead of leaving a stale one behind,
+> and the perf record commit names the commit that introduced the
+> skippable removal path (Fixes: ee27476fa300).
+> 
+> v31 addresses the Sashiko review of v30 and a four-way review of the
+> first v31: evsel__open_cpu() sets errno to -err when it returns a
+> negative error, evlist__is_enabled() treats a supported retire-latency
+> event without a descriptor array as open, and perf-stat.txt notes that
+> the event parser already splits a group whose members resolve to
+> different PMUs.
+> 
+> v32 addresses the Sashiko review of v31 and a four-way review of the
+> first v32: evlist__is_enabled() also looks at the members of a leader
+> that failed to open, and evsel__open_cpu() clears a stale
+> threads->err_thread on entry.
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 124e2dbabe46 ("platform/x86: ISST: Validate logical CPU id and clos id")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
-diff --git a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
---- a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-+++ b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-@@ -762,7 +762,7 @@
- 		if (copy_from_user(&clos_assoc, ptr, sizeof(clos_assoc)))
- 			return -EFAULT;
- 
--		if (clos_assoc.clos > SST_MAX_CLOS)
-+		if (assoc_cmds.get_set && clos_assoc.clos > SST_MAX_CLOS)
- 			return -EINVAL;
- 
- 		if (clos_assoc.socket_id >= topology_max_packages())
+Thanks a lot for your persistence.  But unfortunately it doesn't apply
+to the latest perf-tools-next.  Can you please rebase?
 
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.43.0
+  Applying: perf evsel: Handle a group leader without a descriptor
+  Patch failed at 0001 perf evsel: Handle a group leader without a descriptor
+  error: patch failed: tools/perf/util/intel-tpebs.c:308
+  error: tools/perf/util/intel-tpebs.c: patch does not apply
+
+Thanks,
+Namhyung
+
+> 
+> TAKANO Mitsuhiro (3):
+>   perf evsel: Handle a group leader without a descriptor
+>   perf record: Avoid looping on a weak group that was reset
+>   perf stat: Refuse a group mixing tool and kernel events
+> 
+>  tools/perf/Documentation/perf-stat.txt    |  12 ++
+>  tools/perf/builtin-record.c               |  18 +-
+>  tools/perf/builtin-stat.c                 | 195 ++++++++++++++++++++++
+>  tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
+>  tools/perf/util/evlist.c                  |  65 ++++++--
+>  tools/perf/util/evsel.c                   | 110 ++++++++++--
+>  tools/perf/util/evsel.h                   |   1 +
+>  tools/perf/util/intel-tpebs.c             |  13 +-
+>  8 files changed, 545 insertions(+), 31 deletions(-)
+>  create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
+> 
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> -- 
+> 2.53.0
+> 
