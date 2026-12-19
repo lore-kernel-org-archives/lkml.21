@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702967;
-	b=ftz3umHVzR76PpBqfazXX8zPe9zOKlL2mMaRlq3qn4Yq9P83UX0HvqEJuGfUXOnHEQCi
-	 ijzSyqCPg+vMgy8iLwMZHe+/xdFj5QMftTJ7AC2owZb/sjA4RFqrZoz41exM4u/GyW4pu
-	 ED+XHXa8GVmlkQ9Nd21tZnJNu7imDuoFXSmufax7cXBbhQbqG7OW6qE34hU7IIaKOkXcU
-	 xP0RwzDmxgOdiymzSYrkIS/QS/LgbA4+qUJRy+pjzdYZW3MjfVbSzPsSr9SZQH2E5hC6u
-	 NA4/fvQCOZ0hPs3IauRLhAgPorFUFFJE+CevI3TvjbthEmeP6uwtO076wffNM/GTkaQ==
+	t=1797702968;
+	b=PglJfzLQuQ4Zlwf/iXmK36hV9WDds5rUArsoX9cknCWTX0L6rfdT4wr24qKI3lRfXTTn
+	 LBTqZ/Xw3yJdZFGFx1ziG3qKmF6gZ+kHv8+pBVpsFLAVsHmk+QesaZEF2Ihe8sf9w6HeH
+	 KWCt9KkKckFgEZyMy/vZ67zIYb3CIHjWhQLsnOVyEws2N/OBL/xeaKRyr3rdr/HxZPEg9
+	 vFtOc7Y0xdl7Xrtz6Fqtz3VXkB5dgH3/5LnM8sXeN+WNkTlB/XuYPxucjDrdfAh8M2vJd
+	 eaZDoM3Md6ZOHilDkNGRKQZ78xrrdVKKnxQEnLUfpQyTPszrcWWLpKkJxbzmrKH5Erg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702968;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M+aeIh3HnJzciwevou+FcUsaHcSJX729lht6S8SVzyQ=;
-	b=4w+i3B7nQht3hkv+ovnVJ0rO7DHYO3cEEoxis673TW5BfkYQhDiG7AcVeAeaxvmccIrG
-	 JbNFn7+3ngw08jY0d9G4IMtpci7BlnO/jtguEUY0nABtlhQAyGmkwLQbt2THsE3e6qILc
-	 vW7Pohw0Fp7QkEOImLUVKvIEyDC+9Q9fXDmKaZCV3fsUL0DhPwMqvNnaUsms8mzU/Bkam
-	 JlaUd3Vu/d0I8dzrb1+4DP9NG2VsMsfzrwipw6yrg/YOrzg9eH/WGOi+R6MS8zmRE64eg
-	 q+I6+lN/PLZ2H7cLw0joxUQM5+pcqi74n5TJKHNqlDZrB1+BO+IEo55LaDiEH6K/e5Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WvJ7WtBWSQZ5tKTdrOlezv6FkcsSTgn7YmNVifV4TjE=;
+	b=M2OfR/Y1ItiUN7z6B6ANoabPqZ6/OYgNW5QmrlAl8/LtNTGwaOIsQRsaYZJvbC88fqAf
+	 ykkxO66fJNKEzBfHRvYMYmUBymmxR77yaN446ana1vL3aKXb9mozKpl79+/lAbBayuMIg
+	 JUlKnrcvJTDWZJ4ff7QV2+clUAROuNOSd2uEfOkIzFfJ1blbgrQDBsvKz3zTdIgqiDaks
+	 bOiQCGOfnZu25aEfTsLxWEvFk6rxSA5L375jjAjtWkNpsYh+yDxPiOHfs4XFgATY3IuWT
+	 BBTKiFzatmARo/HFrokwXsfJpms5MvA/rl/wqUA3NbuDg8wn/VrebO99e8maLf6C4Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjJQl00X;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4l5+LKl;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85793606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85793606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76621606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76621606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjJQl00X
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566eb60272so501566766b.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:56:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4l5+LKl
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56ac34384bso423466966b.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:56:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797702966; x=1798307766; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M+aeIh3HnJzciwevou+FcUsaHcSJX729lht6S8SVzyQ=;
-        b=zjJQl00XVlP3PienOywbOezaqd7Ee7Cx42LsyhF26zeTwyKW/WgdDpmtFyZDhQ+OAp
-         k5I4WNcFaKw8B0c3IoXwsO36J6GKidGRzJ1CjLjunI3HMsr84mES1ehl5U7XIdV5ClzH
-         5bIhQE2MOVKtT5ayKeTazaQkFQJO8+o1Qwj91yYtrPHBeANSBhFTd4TV8Nwz+jXR/0Gf
-         jytLG1j42WMngPa0b4R8b1vSdeMxkiaqMXduDkPZGj6VVyen34w503JdHzebT6I3/BSZ
-         7p9AlEIiNwx77hvZp7lPl54WSZ7FTDEmA71RTcxV7c+dLoSKk6OYvfVRCb5kelG7blB0
-         BtQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702966; x=1798307766;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797702967; x=1798307767; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=M+aeIh3HnJzciwevou+FcUsaHcSJX729lht6S8SVzyQ=;
-        b=fYwFY/pmBTHtlVT1MrG2erxxMZccU1mWjBKPc+JO360wiksuwhObh7b4TeW6O9c9hW
-         Uir+GyQtHXTRIa+jIU+DcNMm7DWKUoVY+3Cy2x5793FEXUVC3PcXWSEKNkyUHzV7XGw3
-         C7CRy8uSPiMU336mvoc0jH9TCJbDX5/OxAGbJgiLAQ9WymRolVJocVHizp/JW8L2JOvY
-         x2G/XylbosaN7jzJqnQiuGmnR4bgMbSgcAo/cGKdj5gQWFiSw05U0vd2B41ROvMxEEFC
-         K50hNFlRKsIdxJq8VJL1s/N+4W6lUTJbx3WsNwsdu1Wm6oQHp2+cS6EfrY0Mvt3SImqT
-         q1WQ==
-X-Forwarded-Encrypted: i=1; AL+hErGx6Ia8GXw0FZB1NpdvQZwaevqX1e4lqmocIVibwu91d1Iib5SP7kOaPXhOKJqSEGLj0M6Z6it/Y6Wjbug=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfySzKE3s2OJM17RD778aA4VGs4XlKYllKH64B5nESzGI/EvMh
-	5W4GfqlkLq0MwLQyPsYQb45fOxZeIP5x72JLBHxAJeMcxV2Z8FscHSid
-X-Gm-Gg: AZFdTZcxR91XtYiERPdGUj4VUc0KLJ5hivtGxgjL5vPD6HCAxkkfaZGcHfwscs1c/r+
-	ehns2Jye+Spv6OlR9hXgEskXPjWBKmD1C+Umd+pWwXXepfRRo+L8txIsS8TMEkDEodyR/SsBpRS
-	YjAz8RKonAKxB0Rmce5ALTWq223fJPvbgvn0tGCC7XWsYowBpWORahszClpB/TUiCH37GBIsMC2
-	5WFiKUoX4SJEydGiGld0LbPJ5gCQfq7hAw1btQ8ddZ4GVEnU1jndX1N1Zw6GjB+1lJK/TellINP
-	Bw2gX2oOo6DmbpYG2z1Qb4cx0bwhWhBgx2ezUc1fgG2Pn4parBWSSZ1wX5D9WkOvZL5LWYkZXgb
-	rfXQooW7BrXcKZXQRXO05OdpIixcUogjD8XYTKIDkhoNHxfNbqtWygFd4w9Q7/Sk/FuNBJ8rUOS
-	vmp/uv2cBw5Z116ToDIhkI0X9hHpA4tr5MZAH/+ZgoOGcnN3v0HBXlHtlJpul1DUdV4oihhkUYr
-	oI6W7BT/EYuWo3UBIBN4sua29G1wZrWRUFF5RNuFZlsFCT3oJ+3NyMlS9e2/wunveLE1VJxgAwp
-	xmE26prQ+4oYib53s/UfAxdiVcc5uzkNVHAD4J9LxTs51zd3J5f/asKKZyBpI8mPrJdRK0KAbHB
-	JG63ZQ541rdxLmVzKEWAa4tXsOW+M+Q==
-X-Received: by 2002:a17:907:608a:b0:c55:6530:eff0 with SMTP id a640c23a62f3a-c599c736661mr131560266b.47.1797702965945;
-        Sat, 19 Dec 2026 09:56:05 -0800 (PST)
+        bh=WvJ7WtBWSQZ5tKTdrOlezv6FkcsSTgn7YmNVifV4TjE=;
+        b=F4l5+LKlWQG5gpX6B4eE42ZactvuqCQN3onme75ZgR4G8lHDJRdWKrVHe8HhXbZy9y
+         zy9yTJ8tFJEsh5vOsXOINQkvG7EMgaLtLItxDhaqyLokx6Jw5RFfVuqPybGvFHGv+GcP
+         H9IKu/oNJtlSVqnDGPEMeMY/WMdYH64rRGY8iZ8RIS7+AZ50I1KSIriMAfFY4RW6e8k9
+         25t2J33rZkfPdgq2k1kOHNPGFk0GOM4fkPEi18d2GqDO/ouMq4Jk1Kv47z1Un4c0jqGq
+         VGr0IXHG00tyIBOpZweBAJ1F2Lj4ZxAtW3QOCKfnDF3rnI2qD2/dy22tiEQOdSj50DQY
+         WQMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797702967; x=1798307767;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WvJ7WtBWSQZ5tKTdrOlezv6FkcsSTgn7YmNVifV4TjE=;
+        b=WltOTzAbbgceYF1xUM7ZXRHq9atUV9Cvgl7YU2ztzGbfqYES1K4xKTaIDlueW8isQ9
+         8c+4Fs6AeTrU813EPvT29TjvRE+sNA1asXHt2ufxguS+c90KWdLpvu5Fxbf5zQKdxKkO
+         5cJPNUJ9xivVBvkRvsGomY97BBQHGZyCcfROFHlQm9/ke61zRurjT2Ir9thqUEzMX14z
+         14ByZbb6Ja5YW7AGQdYhBKvLFdHYoLoee2aVdEyd5A+XBfK5u8bekHJdUdeCpwJmGmcS
+         pfITGRLd4oy+sRIn53LBQyZ9QY2z+C/jb3Vm54aEugh4uYe6361/zMAv6+oGFso/GS1t
+         ZAfw==
+X-Forwarded-Encrypted: i=1; AL+hErHb/uJqDNt6XwLI9EpyOd5R3O4XiDpvIVQ0m+nMKnzDEknX8jXxNQwZlSbm0gNZ182kRF2JgC5h6JoOdC8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBrobuRw6PDcrihdI3jkUEhAy436lwaA4fQV7bk1gjb7JAGyMm
+	MKLHGFplDZGx3Eh/BZB/G7394cbUHEvrY/3sxzyB5C57di4Y9rP0d6fR
+X-Gm-Gg: AZFdTZd8QI5WMd0hc6qYRy1/cqhLfrdWDOiTCEbj8gMTc++gfdw0TYM7QzvinWkxeu2
+	+faCsLTlsu7QnXC9aIrjjHpf+9OWLdfpfTE//xRPKfzm6pktadlgUXqDBX25q9er8LoQkwMBZ95
+	ZrxrRgeBOFoB8ZW8jE/FLf/g6FQVQwCT4MabEvSupyQtolt7QePkX0QwF3zeChw5q9Sn4sE4fgg
+	3e0FAcSfwBN3h1ruCpff2VvYL/7TPp1wScq6sqAKrrpoAverOH/t3PMbdk9SSB22whkROZt4lok
+	vu++4cJxRXgVDf53A/vLehTwe2uoC5ZvSdffZtAyZzy9TuaLGeYk0hgktfVVzSDFDx6PQrhu+oM
+	1CD08uhN2KbhGyQLpcGCQ9mD1plxm1AIsCoXQlYPtvGnB7Esd5gohvbxyRZmUHWJ41OaO/U3gLW
+	SQt6279IHe3x5lSdOg0r062c7C+/uEDTU1YMopa1lzqeOM+6Dy3yYlMth8vnTQKa53TlVbpF5WU
+	YsQIk6j90Ok49d+sOe0rK9LhwMKLNH+3o77E6qty85wcfhJ2BAIS997an3784PesRf89uomELz5
+	Ztageble8s7EkB2Q3d49sS7jRAJ5wA8tiq3v0RfoRIuPZqYLig7us4Mqm/E2ky+97AbIvbKESjK
+	FLonYjad350iOxVGYJKKxKDr/U9inTQ==
+X-Received: by 2002:a17:907:a289:b0:c56:40cf:dbf0 with SMTP id a640c23a62f3a-c599c20dddamr121833666b.7.1797702966929;
+        Sat, 19 Dec 2026 09:56:06 -0800 (PST)
 Received: from desktop.home ([46.205.206.71])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a773964sm53490266b.85.2026.12.19.09.56.05
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a773964sm53490266b.85.2026.12.19.09.56.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:56:05 -0800 (PST)
+        Sat, 19 Dec 2026 09:56:06 -0800 (PST)
 From: =?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: Harry Wentland <harry.wentland@amd.com>,
@@ -94,10 +95,12 @@ Cc: Harry Wentland <harry.wentland@amd.com>,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
-Subject: [PATCH v3 0/2] drm/amd/display: HDMI FRL training fixes for a Samsung TV
-Date: Sat, 19 Dec 2026 18:56:02 +0100
-Message-ID: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
+Subject: [PATCH v3 1/2] drm/amd/display: Apply requested TxFFE level right away in FRL training
+Date: Sat, 19 Dec 2026 18:56:03 +0100
+Message-ID: <20261219175604.404346-2-andrzej.piatyszek@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
+References: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,81 +113,74 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An RX 9070 XT mostly trains a Samsung QE65Q80T (2020) at 6 Gbps x 3,
-where 4K 120 Hz needs DSC. Windows on the same machine trains it at
-10 Gbps x 4.
+When the sink requests the next TxFFE level (LTP request 0xE) in LTS:3,
+hdmi_frl_perform_link_training() increments current_FFE, but the next
+poll programs a non-zero level only if FLT_update is set again by then.
+The driver has just cleared FLT_update, so the PHY mostly stays at
+level 0 while the sink keeps asking and current_FFE keeps advancing.
 
-Patch 1 makes LTS:3 program the TxFFE level that the sink requests, as
-hdmi_frl_poll_status_flag() already does.
+A Samsung QE65Q80T (2020) needs one TxFFE step at 10 Gbps x 4, so its
+link mostly ends up at 6 Gbps x 3.
 
-Patch 2 handles the TV's slow wake-up. The TV raises HPD, but it can
-stay silent in link training for several more seconds. Since
-c953b39f9487 every hotplug runs the destructive link verification,
-which lowers the rate after each timeout. For this TV, the hotplug
-handler now runs dc_link_detect() again after 1 s pauses with dc_lock
-released, until the link trains at the advertised rate or 15 s have
-passed (3 s at boot). Userspace hears about the TV only after the last
-check. Patch 2 doesn't wait while the TV leaves SCDC silent, as it does
-in standby. hdmi_hpd_debounce_delay_ms can't replace the wait: the TV
-answered up to 8.2 s after dropping HPD, past the option's 5000 ms
-maximum.
+Program the requested level as soon as the request is read, as
+hdmi_frl_poll_status_flag() already does, and drop the deferred
+programming.
 
-Other sinks may have the same problem (#5709, #5749, #5780 and #6161 on
-gitlab.freedesktop.org/drm/amd), but patch 2 limits the wait to the TV
-it was tested on. With a cable that can't carry the advertised rate,
-the first wake-up waits the full 15 s before it falls back, and later
-ones don't wait until the link reaches that rate again. I based the
-wait on the existing quirk for the Gigabyte GBT 0x3215, where the same
-handler sleeps 10 s each time it finds that monitor.
+Fixes: cbb8e2044b9e ("drm/amd/display: Add DC link support for FRL")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Andrzej Piątyszek <andrzej.piatyszek@gmail.com>
+---
+ .../display/dc/link/protocols/link_hdmi_frl.c | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-Tested on 7.3 with a backport of the same code, from 18 to 19 December:
-all 17 link-ups, after 2 boots and 15 TV wake-ups, reached 10 Gbps x 4.
-Eight wake-ups needed the wait, for 1.3 to 6.5 s, and the GPU stayed
-awake through each of them. The series builds with W=1 on
-amd-staging-drm-next, and the amdgpu_dm KUnit tests pass.
-
-Changes in v3:
-- Patch 2: the hotplug handler decides about the wait while it still
-  holds dc_lock, and the wait takes dc_lock only with mutex_trylock(),
-  so a GPU reset can't deadlock with it. The wait also stops at a
-  shutdown, looks for FRL streams on other links instead of their sinks,
-  doesn't start when the FRL rate is forced, and doesn't start a check
-  after its timeout.
-- Patch 2: after a hotplug wait runs out, the next hotplugs don't wait
-  until the link reaches the advertised rate.
-- Patch 2: the wait holds a runtime PM reference. In testing, the GPU
-  runtime suspended during a 6 s wait, because userspace still saw the
-  TV as disconnected, and DDC stayed silent until a reboot.
-- Patch 2: the KUnit tests no longer register their fake DDC adapter.
-- Patch 1: unchanged.
-
-Changes in v2:
-- Dropped v1 patch 2, which raised the LTS:3 timeout past the spec
-  limit.
-- Replaced v1 patch 3, which retried the same rate for every sink
-  inside link verification, with dc_lock held.
-- Patch 1: same code, reworded comment and commit message.
-
-v2: https://lore.kernel.org/r/20261217193842.1626986-1-andrzej.piatyszek@gmail.com
-v1: https://lore.kernel.org/r/20261110130956.160024-1-andrzej.piatyszek@gmail.com
-
-Andrzej Piątyszek (2):
-  drm/amd/display: Apply requested TxFFE level right away in FRL
-    training
-  drm/amd/display: Check the FRL link again while a Samsung TV wakes up
-
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 186 +++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  12 +
- .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  11 +
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c |   4 +
- .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  |  21 +
- .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 459 ++++++++++++++++++
- drivers/gpu/drm/amd/display/dc/dc_types.h     |   1 +
- .../display/dc/link/protocols/link_hdmi_frl.c |  30 +-
- 8 files changed, 704 insertions(+), 20 deletions(-)
-
-
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+index 235588174..e9f002f51 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
++++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+@@ -640,26 +640,6 @@ static enum link_result hdmi_frl_perform_link_training(struct ddc_service *ddc_s
+ 				prev_flt_update = scdc_update.fields.FLT_UPDATE;
+ 			}
+ 
+-			/*Set TxFFE = TxFFE0*/
+-			/*Program FFE_Levels - scdc_config has this field at 0 */
+-			if (override_FFE) {
+-				if (current_FFE == 0)
+-					dio_link_enc->funcs->prog_eq_setting(dio_link_enc, current_FFE,
+-							test_req.fields.TXFFE_DEEMPHASIS,
+-							test_req.fields.TXFFE_PRESHOOT,
+-							test_req.fields.TXFFE_NOFFE,
+-							link_settings);
+-				else {
+-					if (scdc_update.fields.FLT_UPDATE)
+-						dio_link_enc->funcs->prog_eq_setting(dio_link_enc, current_FFE,
+-								test_req.fields.TXFFE_DEEMPHASIS,
+-								test_req.fields.TXFFE_PRESHOOT,
+-								test_req.fields.TXFFE_NOFFE,
+-								link_settings);
+-				}
+-				FRL_INFO("FRL LINK TRAINING:  TxFFE = %d.\n", current_FFE);
+-				override_FFE = false;
+-			}
+ 			if (scdc_update.fields.FLT_UPDATE) {
+ 				offset = HDMI_SCDC_LTP_REQ;
+ 				link_query_ddc_data(ddc_service, slave_address,
+@@ -749,6 +729,16 @@ static enum link_result hdmi_frl_perform_link_training(struct ddc_service *ddc_s
+ 					ln1_pattern = pre_ln1_pattern;
+ 					ln2_pattern = pre_ln2_pattern;
+ 					ln3_pattern = pre_ln3_pattern;
++
++					/* Program the requested level now */
++					dio_link_enc->funcs->prog_eq_setting(
++						dio_link_enc, current_FFE,
++						test_req.fields.TXFFE_DEEMPHASIS,
++						test_req.fields.TXFFE_PRESHOOT,
++						test_req.fields.TXFFE_NOFFE,
++						link_settings);
++					FRL_INFO("FRL LINK TRAINING:  TxFFE = %d.\n", current_FFE);
++					override_FFE = false;
+ 				}
+ 
+ 				FRL_INFO("FRL LINK TRAINING:  Setting Training Pattern [ln0,ln1,ln2,ln3] = [%d,%d,%d,%d].\n",
 -- 
 2.56.1
 
