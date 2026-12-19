@@ -1,60 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652114;
-	b=yYlPGcUtyCbrUc92NcZh/Z3WgKzEHGaPWpS9pIKMoSG0wyJRNT1RC9huQIS6GILl5gPW
-	 0amxMY59kbg3lA+JAIgy5ISaTHz6RbWuagB4hopZo3B45qRmOnyi8ky7UQz5/xIBT8HRZ
-	 iZAVZxZC0SmIl77ecajXm64Gg+slQPUrKLTnVi0XmGbg5iyp16bdIJYTxKQpUkL8XLW0U
-	 0vUdyxIPasjipF4D6oVpTk1FSEqMTrdU/URU/QH8/X+nAblPKOj2qmzWNs//4yi2TkB3W
-	 8A23SwiOYdhdmp/pD1A481USWmm2kqYx9QGYdbY5S7OHbuwVEI2HaNAXI2nvvpIjrqw==
+	t=1797652130;
+	b=1PmzqvD0qBcxVLZtszhtZTH6sR5NVU8dJLCKMZ8RAikxFX0krOqRglPS51AgZFes2x2Y
+	 S82OMKPGBvy3y5t49xVsx6eu34UOA7aSlhrOAptQ0LnVhl6eZh6a0GqTLibG3G5eO1ZW2
+	 47DpLM3EPhLclWAX1y/AViUm3IIvsYZ7pHORPJV/IN00U7XlGq0Vqg6ySKd4E0jLmw2Wk
+	 xjy4d1NNqycRbPM+yquXqGX+cyS2afqVdB3V9kuwZy8Vtu6LpXLyUKBbGDfW0ORuEpZ42
+	 g0oR1V6XMiq4FD/mEfSb2UoWviG5gnk/80B5/2o13Gy69o665gin1+Lj6iWYuV+Bd6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652114;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	b=g7MFceuPAvw4BJfTXp+dTR6A8LWK4MWnqTijXh/PDmX73js6p5bUMm77GSW/ZqRIhmKd
-	 pgsJmRQz103g1unktjwaDUshUWsMtNURKDOPOP6ENREYrAACzd2O3/0XOb5AAFIHhQP1x
-	 zkhCMdzi/8c9ZKjah25ITWzeji72UchzHZZKQqbE0y6Uum/PVYm4bNR+CGtBZQr6tJaAx
-	 /0YIciVwcHmER7tJv3KAXAFAp+Nyg0VZLTWFPQvskyRFLPQBOIQ12Sbfiq1rzdQf0+xJs
-	 6RoEuXtMGprQQGIjcxo2BCozmAdNe7jSoY/qHhbo4Aa1dLIdIO3xXqkuM2uYCIr0DOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797652130;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=UAXNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=;
+	b=Pwv3oZ9jP3sHtKE4snU/yM8B2Wfa/udyiagtUDaikJ7BZuIpgVP/RngkZ3mZsfWgIg+h
+	 YiA0QsenKJ98CsvxC9HrO9MG6vW8gQeDj1MN3bjx2frI1ArA6ZIgsl9FCvTKO+cVe0Y32
+	 2JKmEQ65U4lvFIxf/5CweBRfBwzFqyg9tDTEYaLDRQWabJjvYgr0Vm0LCB9vYYnQ2Cq5f
+	 3HCATrO7q2vvPTUhPbSQQwiPpF4tyh/R8ISdvz9T3baSo7OxN+/Qj6ZhasGtdz0Xh3xGj
+	 H7dXd1xS3yJOU5/POMIsy3G6TimzKdRofLfAetZUo0BVAbQ43y0Ts3NEczXbza0xEjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr;
-	arc=none smtp.remote-ip=79.135.106.27
-Received: from mail-10627.protonmail.ch (mail-10627.protonmail.ch [79.135.106.27])
+	dmarc=pass header.from=lvkasz.us;
+	spf=pass smtp.mailfrom=lvkasz.us;
+	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9F3606A32D;
-	Sat, 19 Dec 2026 03:48:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA9F3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61C2606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61C2606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Ro8mt0Jr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797652111; x=1797911311;
-	bh=vfz/FzcAROIBFR2Io0yHfztWbf+bHIoOTs8HwImyIhw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Ro8mt0JrpCbau+q3mSoQnKi3XJxBOa7y7YRfG4Qwu3D7CwlCc14Y2WRsjXWnf9Xpo
-	 /RHTd342ZQaHMnoapSZCVu2i/yyYyFOP4vfU2BiqeMyrg+v0V2msKknEc2j96VAXyb
-	 5KtSIBPYbAAyvhLyxVeK8RyDqafqPe8OBZwlRWXwF9awPNt5uVC9KE+BtqQbq2U0JB
-	 1l0RoqTozdvVGHIEQcYTVEkws3PP3ssSWsd9tOUWCmi3ozDtrd5zCcnxZ2+9Ua+dJV
-	 HKn6ygGcF91Zn1miieNbYtcQtNf/jSTS4vpeJxJRbh9LQg3ebUMiuo4pj08K8W7W0F
-	 KYv0YRHHy7Upw==
-Date: Sat, 19 Dec 2026 03:48:26 +0000
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, io-uring@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] io_uring: defer fput for bpf_link files
-Message-ID: <20261219034738.2729132-4-arsenova@a7snv.com>
-In-Reply-To: <20261219034738.2729132-1-arsenova@a7snv.com>
-References: <20261219034738.2729132-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: b5eecbf552b82563779f6b6429fccfb4fa1e7f0e
+	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 5E6E61300467
+	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:48:49 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 22:48:49 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797652128; x=1797655728; bh=UA
+	XNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=; b=CWmkiu9oSA8GbL2LkD
+	gNH2y2f4nz3ahUM81lflnuIsBBUW/wd1xSM5+pMTTAJ+W2VLreUS9A7hcypKCGvW
+	XzgupLg2cbAptH57BsBwVMRM5IYBzPGC5W6C77U/w1J1i91y33ASOrA5SVwJbcPi
+	WdMUegO14u4H9vcXT9SQwSaUP28Hjvrc1oiqMZH/sReELysz8kVDvwTNkdW5hZoa
+	83oUivjLa7+TAda0on44Byvr3FX8mhPudouCjOKNA+S8nZFqxqiVtP8zogv2/t/h
+	iTImzjwqV1/c5Vt/U7sJtNyv7tjjgu6k633RGC5BVr/D/Gkm+6ZlMSWLrqPOqONA
+	Smeg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797652128; x=1797655728; bh=UAXNDRAf/hCI1p8st5CTsEQbN1bF
+	bbJTrd5xd4XILeQ=; b=MuHKvgZBHRwWYEh3ZiCjU+dz/mgeX0B1m76L+zvRQZNF
+	nh6NTRAagNqpfdGHn9Ud+4JbwcljZteZPN8KTs45sq2JZHSYvFCCd3U5+f0kF+KI
+	UmogG9YpRlAQySKdtGMjkA+leOZkVtK6Ne/ZKp+k1qfkoolmtG9WcL323w245fcb
+	IxpyP3rhzI9yy4vyByVU9x17gWe1Y+Yu/u8xoVOOK1laeM6BNp1651l6TfefTlrz
+	GU1ggzNN3ZjQO5OqV11ff09+UtsDPhh1PoU9tBQZrD5CP+1pUbRHvpaNN3QME2jK
+	BxDEZ2jDhDyQ+w8EPDCpUMn71GKwPKERYl7VTvkq+g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=lvkasz.us a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797652128; d=lvkasz.us;
+	mf=PGtlcm5lbEBsdmthc3oudXM+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:VBYwtYFANOv7uaxGFjgbApSWe2bfJUh8SVUQdif9NQvbGM7
+	akmQjIBgNRRmD7eCP3Lu6lNU//wpuBsUwS1+7riqftv9lV3jbrP5P11tCwLKzKRa
+	3FknU+n77b8MSzVgtSVqhq0HzjwCh42WfxuH3b0Fe8hZpWN9BzKfZ2sgdYFVF7j3
+	zuEfF1qINiEZn5E39GJnf+Fz24MHA52YHvsUbOzS5wD6ONFxR7AdjxBOnVX4YJcf
+	0tKskVLTrqpBJdir0NIcqLlXA5ZmV8ohN+49HtPRYEeSPWmvUIMxvzATmp7KFfj3
+	F7T79VHvqqZ/NjRcKCS2rD6gieZDqahp5VX7Agg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:7ZGFVTAo8yiACfqwU+QXa0hjyanHg+rFuddOOaTHwd8=:/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
+X-ME-Sender: <xms:n_4la2noVFGUgSV3O2fBS4llnCYE7Am4x03m9iJTph8mCnWoSRhKiQ>
+    <xme:n_4la36qDosEIZSsUCj2LQEc4T83AzbnTIFZZ1PaajG7PtE-ta_G--jNF7EFUhOVs
+    pxR_V6eAp4OECL7myLk3y8jSa3y7C0V-l77k-HaMkUGMFppswsEWec>
+X-ME-Received: <xmr:n_4la0gnbkYNOha47K2CAWMc3otl7J78MDPnr7_inY-8nj3_pAkX4G5JyjAqQIFJjvPCEYq92sp_a7h6gPKlaOmYEi6fIN4W>
+X-ME-Proxy-Cause: dmFkZTEKtCxzwrPJwm89rXuNtTQcacTOcO2Hs3mLcWMtiXRjiGeTOowZRJeqtMIglHjyfL
+    5HW/zXgUj/+bLUk1disQkznaJudBu2DfJ8hEZDZLat/RLeFWPj1xhzc2UzfhIkEoYhIusN
+    4ihEc6nP34zlL2hdi3AZ+i9bCwjqgquTXrBqBDAkGu26UKJbCB0O87kmL7jcRolb9m7nP4
+    /arUKqpiLXmq1s35zi6F1uN5kB/YkQoWMdR7LcVgKyy/J8UmiMSTKsigEGUG8zm5X2wdur
+    Coog/J5HIqUlsycpGKyLPABNhUDJ9UdU+aP+BgNgcgWvDMSHF4oy6987jGqhbHpNs3ejgf
+    eclEIyPtZp0AxkeJ9/of8Rs8qVYuhi+6DTVuV9mLGvg68Xw6cm8f5hWkdrAopCqgAaPsqG
+    XlGePlBw+MAMf/ecZkPCVM6Q6opwhJi0UMmRb9+uNB7IrXuIV0/8iG5uasx5KOMzELfuiu
+    /d864w/khq+rJaRFAIPD1sfj3qOu3QuMEDnBO09JWJU8CXp4rv5iBzsngvafEQ5cqEsGDq
+    iDGXmKlfXhr837UkHb72IpfWx6l2o6KSKcVa20Yn/9tSSKN9g80MaaUfx66DX46mfONlBt
+    osZ5TI2g8dBpKu3riM6/PiM9oQxYyA3kCkmH0QfjYblBT7n4oga2WJL8Ygtg
+X-ME-Proxy: <xmx:n_4la8Fk-ih0GmLy3HIFErMJFfK0HA8t9DTZF5RvQVlaQiq-as114A>
+    <xmx:n_4layQKmzxCxQNpN9abA-pyO1njWWMS1fotGqmSYu7wvnBAv6TjcA>
+    <xmx:n_4laxzHOB88jAX7KUMxNB_6KarPDu_xApYpxOUtgIhpcuBT2ORyRA>
+    <xmx:n_4la2d9Hkx24Em3-47-Frd0GEFnFZyuZ4sq2YUQtOQC0LMxEe42Yw>
+    <xmx:oP4lazbqtkCBuLfKS06JN2Ajy9y-IP5jk9IgHhoi2HTIIhTq-iTqLJyv>
+Feedback-ID: id3904a92:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 22:48:46 -0500 (EST)
+From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Date: Sat, 19 Dec 2026 04:48:24 +0100
+Subject: [PATCH v2] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M
+ is supported
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,106 +119,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-bt-phy-fix-v2-1-20db968bfe01@lvkasz.us>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBBEf4Xs2TVsCQU8+R+GQ4EiVQOkWxqR8
+ O+2ePX4JjNvNmBtjWa4JBtY7Q2baQwgTgm0gxrvGk0XGEQqJAkS2DichxV788ZClRmlVAnKCwi
+ D2eoQH7Jb/WNemoduXTTExmDYTXY93jzF3l+xJyTsy0LKNGvyjqrryz8Vf84LQ73v+xdbN9Ent
+ gAAAA==
+X-Change-ID: 20261212-bt-phy-fix-7a8310192157
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+ stable@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797652126; l=2927;
+ i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
+ bh=/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
+ b=e7NXasGUNxAxf+MYbeYS5+OUuhCR+lQoSUifebefsZiljVfy8XJhVNhx26VsSTZ+J+XvMJl8O
+ ufX4Jmriao9CYqQ1zaTyURqP8v3fzCHVTS+zXYbcvX7mG5oVMSB2a0Q
+X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
+ pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
 
-Commit aa001b5a2660 ("io_uring: put request files before posting the
-completions") changed __io_submit_flush_completions() to drop normal
-(non-fixed) request files of non-shared, non-reissued requests with
-__fput_sync() while holding ctx->uring_lock, keeping io_uring files
-deferred because releasing one takes its uring_lock.
+hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
+controller lists the command as supported, even if the controller has
+none of the LE 2M, LE Coded or LE HDT PHYs. All it could set then is
+1M, which already is the default.
 
-Releasing a BPF_LINK_TYPE_STRUCT_OPS link attached to an io_uring
-context has the same problem. In io_uring/bpf-ops.c, the established
-lock ordering is io_bpf_ctrl_mutex -> ctx->uring_lock (enforced by
-bpf_io_reg(), bpf_io_unreg(), and io_unregister_bpf_ops()). When
-io_req_put_file(req, true) drops the last reference to such a bpf_link
-file under ctx->uring_lock, __fput_sync() synchronously runs:
+The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
+but rejects it with Invalid HCI Command Parameters (0x12), even for a
+plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
+features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
+PHY. The init fails with -EINVAL as soon as the controller is
+configured, and the controller is closed.
 
-  bpf_link_release()
-    bpf_link_put_direct()
-      bpf_link_free()
-        bpf_link_dealloc()
-          bpf_struct_ops_map_link_dealloc()
-            bpf_io_unreg()
-              mutex_lock(&io_bpf_ctrl_mutex)
-              io_eject_bpf(target_ctx)
-                mutex_lock(&target_ctx->uring_lock)
+If the controller has none of the 2M, Coded or HDT PHYs, skip the
+command the same way it is already skipped when the controller does not
+list it as supported.
 
-This inverts the lock order to ctx->uring_lock -> io_bpf_ctrl_mutex ->
-target_ctx->uring_lock:
-- On a single ring inside io_run_loop(), submitting a batch that drops
-  the last reference to the ring's own bpf_link fd immediately
-  self-deadlocks on ctx->uring_lock while holding the global
-  io_bpf_ctrl_mutex. Because io_bpf_ctrl_mutex is never released, any
-  subsequent bpf_io_reg(), bpf_io_unreg(), or teardown of another ring
-  with bpf_ops attached (io_ring_ctx_free() -> io_unregister_bpf_ops()
-  running on a kworker) also blocks permanently in D-state.
-- Across two rings, it triggers an AB-BA lock inversion and same-class
-  uring_lock nesting against concurrent bpf_io_reg()/bpf_io_unreg()/
-  io_unregister_bpf_ops().
+Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
+powered with a configured address, and scanning finds both BR/EDR and LE
+devices.
 
-This was found while experimenting with io_uring BPF ops: closing a
-bpf_link fd with IORING_OP_CLOSE while another request still held a
-reference to it made lockdep report a deadlock. The reproducers for
-the cases above were then written with the help of an LLM.
-
-When CONFIG_IO_URING_BPF_OPS is enabled, also release bpf_link files
-with fput() as is already done for io_uring files, so ____fput() runs
-from task_work after ctx->uring_lock has been dropped and loop_step()
-has returned.
-
-Deferring the eject inside bpf_io_unreg() instead doesn't work: its
-callers treat the ops as detached once ->unreg() returns. Both
-bpf_struct_ops_map_link_dealloc() and bpf_struct_ops_map_link_detach()
-(BPF_LINK_DETACH) put the map immediately afterwards, and the latter
-then wakes up pollers of the link fd with EPOLLHUP. With a deferred
-eject, user space would be told the link is detached while the ring may
-still run its programs.
-
-This defers every bpf_link file, not just io_uring_bpf_ops links.
-Telling those apart would mean inspecting file->private_data, and the
-others only go back to the deferred release they had in 7.3; bpf_link
-files can't be executed, so the ETXTBSY problem that the synchronous
-put was added for doesn't apply to them.
-
-Fixes: aa001b5a2660 ("io_uring: put request files before posting the comple=
-tions")
-Assisted-by: DeepSeek:deepseek-v4.1-flash-1214
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Fixes: d0b137062b2d ("Bluetooth: hci_sync: Rework init stages")
+Cc: stable@vger.kernel.org
+Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
 ---
- io_uring/io_uring.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
+mainline. Without it the BCM4345C5 controller fails to initialize, so
+hci0 is closed and scanning does not work.
+---
+Changes in v2:
+- Also check the LE HDT PHY via hdt_capable(), as pointed out by Luiz
+- Add Fixes and Cc stable tags
+- Behaviour on BCM4345C5 is unchanged from v1 (no HDT bit). Not tested on a
+  controller with LE HDT support
+- Link to v1: https://patch.msgid.link/20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e04c8690157a..e1f984b6d97b 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -60,6 +60,7 @@
- #include <linux/security.h>
- #include <linux/jump_label.h>
- #include <linux/kcov.h>
-+#include <linux/bpf.h>
-=20
- #define CREATE_TRACE_POINTS
- #include <trace/events/io_uring.h>
-@@ -990,8 +991,12 @@ static void io_req_put_file(struct io_kiocb *req, bool=
- sync)
- =09=09return;
-=20
- =09WRITE_ONCE(req->file, NULL);
--=09/* releasing a ring may wait on other rings, keep that deferred */
--=09if (sync && !io_is_uring_fops(file))
-+=09/*
-+=09 * Releasing a ring or a bpf link may acquire uring_lock on this or
-+=09 * another ring, keep that deferred.
-+=09 */
-+=09if (sync && !io_is_uring_fops(file) &&
-+=09    !(IS_ENABLED(CONFIG_IO_URING_BPF_OPS) && is_bpf_link_file(file)))
- =09=09__fput_sync(file);
- =09else
- =09=09fput(file);
---=20
-2.56.1
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+---
+ net/bluetooth/hci_sync.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 1213df28abd8..094cba336259 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5743,9 +5743,12 @@ static int hci_le_set_default_phy_sync(struct hci_dev *hdev)
+ {
+ 	struct hci_cp_le_set_default_phy cp;
+ 
+-	if (!(hdev->commands[35] & 0x20)) {
+-		/* If the command is not supported it means only 1M PHY is
+-		 * supported.
++	if (!(hdev->commands[35] & 0x20) ||
++	    !(le_2m_capable(hdev) || le_coded_capable(hdev) ||
++	      hdt_capable(hdev))) {
++		/* If the command is not supported, or none of the 2M, Coded
++		 * and HDT PHYs is, it means only 1M PHY is supported and
++		 * there is nothing to set.
+ 		 */
+ 		hdev->le_tx_def_phys = HCI_LE_SET_PHY_1M;
+ 		hdev->le_rx_def_phys = HCI_LE_SET_PHY_1M;
+
+---
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+change-id: 20261212-bt-phy-fix-7a8310192157
+
+Best regards,
+--  
+Łukasz Lebiedziński <kernel@lvkasz.us>
 
