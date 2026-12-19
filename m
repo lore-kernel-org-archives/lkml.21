@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707407;
-	b=dwSmKG+G228XlbROVnNDAACiOaBQDPtSm5i0mXSxFfpuhZbWr2R0YjBAVUpjIhgpHqxp
-	 GWqoKvRRVEBE0h0gJpbB+5ST5y9fmTywiaIo15+H1VGKiGdVz7NBX/Xb8oZWhB2ycFwoj
-	 X6SuoRO5Cvs9nJUDbJg1Q0Bd78hrPfyxvhqdCD/9PrNjiy/ADvgh6alBaDvbpx9n62CmQ
-	 qUcpMeJ+s1P/ljHo/SQRDydF1bBSXF93TFpiAmPHrBouehRqX7ROr3s6ht2S/MVSWYd8I
-	 7bndMS1R8BiHywBJpTCaYb/PD29Dd2zJDVyh9TT7oX51I7uigDyPn+rkjfJFV2UVdKQ==
+	t=1797707417;
+	b=YQ9TGfTU0BmA3HvFSbneKrMvwYcfrw58lCRfEm40Hmx0Cepq2yRkcuC3hgTeCI34+pw8
+	 wzyIM8FWKJ9IxlbqI579moFkcsYyp3/pbviYsNN/65sg2WGepUNSIsRToXh9wsLMvURmg
+	 jTJKPdKlzJmgSpwpct2RrUJzbvbgJc7YQeq+isO/UsPbi34C9x36susp7ECuqGIAkhJ1s
+	 NP8r/47sOwCVeycnSQpuZrbF1A/I6XRHbldlTBn5tUnL7jDNvkYZc3kHwiMog9BNdtuJ5
+	 smWy0soJe5nrbPsGubjCoUz9KaPn/kHdl9JvQAhTTCdr5rOcWB75YIBEqV9ekLTXjbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707417;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=osRo7sTgfcAzuGGZPJwEU3pgchv3maRY+XXE3snanY0=;
-	b=OPmKyI/uQ7pxX6xwvbFnVbrg/9wJW3Mskj9uHvC5fjOxp3zBWnFZylDDXOdGIQf+2Kbv
-	 ycKlvr+IG43+W26hOZPLmiMqUBov8NPovvL8KZ/F+40Q0vIhJKeEbop0MSRIt226CdyHW
-	 WqENMUtXXF5oMuww0Lu4P+zanVQlGXbYW78R09kYqCHlQc5HxxPcg7Hv/pbb/6HJgmy/T
-	 Hg4N8HrCZQtUEngLFhik52l0/YzUrBxFLOQpH7jn6ZgTr7VSWm3Nr07+Czk2sEySbip4l
-	 J2DpRM8lLeLoeFWRe9H9iTybrzBWDGd1LOEcN97Go9119eH/EKVmu9Qn53FWY3oPikw==
+	bh=GJUPzWkRWprhBatUEJFkmbH2FdFGxWeYs9qGkaeyCa0=;
+	b=zOqtDeaG/zCB4t+dDv3Cuq7OgKNbh10pgoRtgx/KTZB8+qIFVt5cifPYBmSyHzqtavrI
+	 KzIVBGZBCglBEeSZXhMWQcmO2JeP73f6LE6I7OpClmuf7x1OrZvHnN1hcJ8PuI2OXmrNR
+	 B5VziZ+GwuAXOnfJPdjEgWkV79tozzJnR6oVVET8qrps+aeYGwIIoJnQOgkVYpOShVOnh
+	 SCQmQAt0Ek33HppPwvFd/ZyfBqzCaHipWib4vh1UfFA+0CD8rc0nnERKXAVQEod1pND85
+	 boJC4Dft0g/z4fl9isgS3PfaqogQJ5s2I+pzDAtIan8GIMIETpV9goLKjzllWG+uoXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3cBhP0P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9eAwBrG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC54606A332;
-	Sat, 19 Dec 2026 19:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565DB606A337;
+	Sat, 19 Dec 2026 19:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3cBhP0P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 792891F000D9;
-	Sat, 19 Dec 2026 19:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9eAwBrG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1C141F000D9;
+	Sat, 19 Dec 2026 19:10:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707407;
-	bh=osRo7sTgfcAzuGGZPJwEU3pgchv3maRY+XXE3snanY0=;
+	s=k20260515; t=1797707417;
+	bh=GJUPzWkRWprhBatUEJFkmbH2FdFGxWeYs9qGkaeyCa0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=n3cBhP0PsduyjY8RmOtcaltcK3Mas3mokbLtlJY19L2K7yZILkV+bsG/CvJOLJIPL
-	 TtScXkMaScCQxjLQrBMQU+A6cJJbEKgy7UVO7M1O/WifUR+5od+nB3XHYMD8X2FW5V
-	 En5Ii6llHFKKCLCbQxTRnBR7u6tSdyiNzYNoHZFiKfe391gchcWwRgEq7SKNcB4+Nm
-	 AgLtDzabGM2rqOSApoMW5j3MALk9UGWd4OfmUSEia14boVLOTsEzh5SI01LGGJnNE6
-	 qHs1b996u6+r502P5lEAzTUWXRJe0wEBEloccNMuauQ8kuMBJOo5GaCeE/+BO5Knol
-	 lol7Y+CGFsjvQ==
+	b=U9eAwBrG0cBVg7Ud9XRrdOBlsTPJ6aFV1mSK6tNfoCPyuj8jlXnvV9a7U9OM6bPbA
+	 EpCan+go+o5fB43bXDD8ysjSdK2o+72+YbxHM5ERZ95rfvmg7MEdlMh/xaaK1THyZu
+	 DARyNOIsBYTqLb3Whay1y90VIM89vjeucK+mQyPwyZxCb1rIq0ZOy1F9xeRi2Iy0+5
+	 MZImTH3npUuRues9iDkXntfpBjoU9pPCjm4KtIT9AoSxnxLpZ6mEGC2oHhsqaXnGHg
+	 jML3UXa++07A0D80TJYVtZ9FugXOfhC7SlV3uYl7NGg8GAQrLpv2/MeJ/Fqw1ke+Yi
+	 FK6A453VIKDzQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB9E39D0C3A;
-	Sat, 19 Dec 2026 19:10:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C6F39D0C3A;
+	Sat, 19 Dec 2026 19:10:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] MAINTAINERS: Update Stefano Garzarella's email
- address
+Subject: Re: [PATCH net] net: ksz884x: remove __init from netdev_init()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179770740602.2441635.219246574743746592.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 19:10:06 +0000
-References: <20261217154354.757047-1-sgarzare@redhat.com>
-In-Reply-To: <20261217154354.757047-1-sgarzare@redhat.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: netdev@vger.kernel.org, pabeni@redhat.com, davem@davemloft.net,
- edumazet@kernel.org, mst@redhat.com, kuba@kernel.org, willemb@google.com,
- linux-kernel@vger.kernel.org, sgarzare@osdev.it
+ <179770741549.2441635.12625849050513470711.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 19:10:15 +0000
+References: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
+In-Reply-To: <20261214084303.519437-1-26031212453@stu.xidian.edu.cn>
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, byu@xidian.edu.cn
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 17 Dec 2026 16:43:46 +0100 you wrote:
-> From: Stefano Garzarella <sgarzare@redhat.com>
+On Mon, 14 Dec 2026 16:43:03 +0800 you wrote:
+> netdev_init() is assigned to netdev_ops.ndo_init and invoked from
+> pcidev_init() via register_netdev(). Because it is marked __init, its
+> code is discarded once module initialization completes. A subsequent
+> PCI rescan, hotplug, or driver rebind then jumps into freed .init.text,
+> triggering an Oops:
 > 
-> Switch to a personal email account.
+>   Oops: int3: 0000 [#1] SMP KASAN PTI
+>   RIP: 0010:0xffffffffa0020051
+>   Call Trace:
+>    register_netdevice+0x635/0x2370
+>    register_netdev+0x3b/0x60
+>    pcidev_init+0x2fd5/0x46a0 [ksz884x]
+>    local_pci_probe+0xde/0x1b0
+>    pci_rescan_bus+0x31/0x40
+>    rescan_store+0xf9/0x130
 > 
-> Signed-off-by: Stefano Garzarella <sgarzare@redhat.com>
-> ---
->  .mailmap    | 1 +
->  MAINTAINERS | 4 ++--
->  2 files changed, 3 insertions(+), 2 deletions(-)
+> [...]
 
 Here is the summary with links:
-  - [net] MAINTAINERS: Update Stefano Garzarella's email address
-    https://git.kernel.org/netdev/net/c/8873630a6911
+  - [net] net: ksz884x: remove __init from netdev_init()
+    https://git.kernel.org/netdev/net-next/c/63b34f2a078b
 
 You are awesome, thank you!
 -- 
