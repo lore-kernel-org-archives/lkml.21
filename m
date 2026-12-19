@@ -1,115 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652130;
-	b=1PmzqvD0qBcxVLZtszhtZTH6sR5NVU8dJLCKMZ8RAikxFX0krOqRglPS51AgZFes2x2Y
-	 S82OMKPGBvy3y5t49xVsx6eu34UOA7aSlhrOAptQ0LnVhl6eZh6a0GqTLibG3G5eO1ZW2
-	 47DpLM3EPhLclWAX1y/AViUm3IIvsYZ7pHORPJV/IN00U7XlGq0Vqg6ySKd4E0jLmw2Wk
-	 xjy4d1NNqycRbPM+yquXqGX+cyS2afqVdB3V9kuwZy8Vtu6LpXLyUKBbGDfW0ORuEpZ42
-	 g0oR1V6XMiq4FD/mEfSb2UoWviG5gnk/80B5/2o13Gy69o665gin1+Lj6iWYuV+Bd6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652130;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UAXNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=;
-	b=Pwv3oZ9jP3sHtKE4snU/yM8B2Wfa/udyiagtUDaikJ7BZuIpgVP/RngkZ3mZsfWgIg+h
-	 YiA0QsenKJ98CsvxC9HrO9MG6vW8gQeDj1MN3bjx2frI1ArA6ZIgsl9FCvTKO+cVe0Y32
-	 2JKmEQ65U4lvFIxf/5CweBRfBwzFqyg9tDTEYaLDRQWabJjvYgr0Vm0LCB9vYYnQ2Cq5f
-	 3HCATrO7q2vvPTUhPbSQQwiPpF4tyh/R8ISdvz9T3baSo7OxN+/Qj6ZhasGtdz0Xh3xGj
-	 H7dXd1xS3yJOU5/POMIsy3G6TimzKdRofLfAetZUo0BVAbQ43y0Ts3NEczXbza0xEjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797652136;
+	b=XJTuK1v72xKYfLDZO9u1UmjUpRkfuk918sgzav4YrfVFnzVeHpnEXyANRxZBCHYL6TQs
+	 9zlDI4AorKda2YZAQ6rsXHuZs0e3oioC5FldSvoYNiS7Hs7s7GamE+SoAYQVu6UAIYab4
+	 auHnR3tArBNDdZKyqWvAUSDJxq/IBvFFgMHkFUpZWqKa4AYkfTKA8+AObn8fv/oD5Cp/6
+	 Fe2VzeLeN0iVOMXJZYagvZdCOOPpiJIhfSVR/xNcvVr9g/uB0QcZbnAqFr2CSHpmZvsUx
+	 EAgJsUmEwGp8aBw9IQypNUynDMruUccrfi83CczxABPs/DIquy77/d0pJSXCzkgSbBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797652136;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Mlr/k/TmWojQJ0nZd87S1YTuJbga7oIzwLn5JiQ793o=;
+	b=ankMDUnwtEn3JiiPSlAJRJnU/2CiBjA7x6GYCt7arg8rFa+G1D8e+wV7ZW2kiuf7oXu4
+	 DNUY2PBw6G/OK6KFH4N9VBd1NoTY35mQfsYlbiObQs+VxL7SPYu1N8upoXyOYB1yxXm44
+	 TMfFj7dIX5zUC+Jn6ezmWN5w1Dxpvms9iW1MdQLIOMdbEzBXVUCP87iEDw+pxlDSDT/em
+	 Cf2JJ6sr8lZPCKebSaQBL/tMW+Lbhd1qzlkTlNwOVl4qVHNp1bFXultBO4H2xBlbjEF/j
+	 jl09gm+vrN7kMxlYQzEJkoyA2orQZacCL9Q8hNoT/2qwUY0YXeA7kkW0lTi8oU6BpVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IyNmjA9E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.57
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011057.outbound.protection.outlook.com [40.93.194.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D61C2606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D61C2606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CB5606A337;
+	Sat, 19 Dec 2026 03:48:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CB5606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 5E6E61300467
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:48:49 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 22:48:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797652128; x=1797655728; bh=UA
-	XNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=; b=CWmkiu9oSA8GbL2LkD
-	gNH2y2f4nz3ahUM81lflnuIsBBUW/wd1xSM5+pMTTAJ+W2VLreUS9A7hcypKCGvW
-	XzgupLg2cbAptH57BsBwVMRM5IYBzPGC5W6C77U/w1J1i91y33ASOrA5SVwJbcPi
-	WdMUegO14u4H9vcXT9SQwSaUP28Hjvrc1oiqMZH/sReELysz8kVDvwTNkdW5hZoa
-	83oUivjLa7+TAda0on44Byvr3FX8mhPudouCjOKNA+S8nZFqxqiVtP8zogv2/t/h
-	iTImzjwqV1/c5Vt/U7sJtNyv7tjjgu6k633RGC5BVr/D/Gkm+6ZlMSWLrqPOqONA
-	Smeg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797652128; x=1797655728; bh=UAXNDRAf/hCI1p8st5CTsEQbN1bF
-	bbJTrd5xd4XILeQ=; b=MuHKvgZBHRwWYEh3ZiCjU+dz/mgeX0B1m76L+zvRQZNF
-	nh6NTRAagNqpfdGHn9Ud+4JbwcljZteZPN8KTs45sq2JZHSYvFCCd3U5+f0kF+KI
-	UmogG9YpRlAQySKdtGMjkA+leOZkVtK6Ne/ZKp+k1qfkoolmtG9WcL323w245fcb
-	IxpyP3rhzI9yy4vyByVU9x17gWe1Y+Yu/u8xoVOOK1laeM6BNp1651l6TfefTlrz
-	GU1ggzNN3ZjQO5OqV11ff09+UtsDPhh1PoU9tBQZrD5CP+1pUbRHvpaNN3QME2jK
-	BxDEZ2jDhDyQ+w8EPDCpUMn71GKwPKERYl7VTvkq+g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797652128; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:VBYwtYFANOv7uaxGFjgbApSWe2bfJUh8SVUQdif9NQvbGM7
-	akmQjIBgNRRmD7eCP3Lu6lNU//wpuBsUwS1+7riqftv9lV3jbrP5P11tCwLKzKRa
-	3FknU+n77b8MSzVgtSVqhq0HzjwCh42WfxuH3b0Fe8hZpWN9BzKfZ2sgdYFVF7j3
-	zuEfF1qINiEZn5E39GJnf+Fz24MHA52YHvsUbOzS5wD6ONFxR7AdjxBOnVX4YJcf
-	0tKskVLTrqpBJdir0NIcqLlXA5ZmV8ohN+49HtPRYEeSPWmvUIMxvzATmp7KFfj3
-	F7T79VHvqqZ/NjRcKCS2rD6gieZDqahp5VX7Agg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:7ZGFVTAo8yiACfqwU+QXa0hjyanHg+rFuddOOaTHwd8=:/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
-X-ME-Sender: <xms:n_4la2noVFGUgSV3O2fBS4llnCYE7Am4x03m9iJTph8mCnWoSRhKiQ>
-    <xme:n_4la36qDosEIZSsUCj2LQEc4T83AzbnTIFZZ1PaajG7PtE-ta_G--jNF7EFUhOVs
-    pxR_V6eAp4OECL7myLk3y8jSa3y7C0V-l77k-HaMkUGMFppswsEWec>
-X-ME-Received: <xmr:n_4la0gnbkYNOha47K2CAWMc3otl7J78MDPnr7_inY-8nj3_pAkX4G5JyjAqQIFJjvPCEYq92sp_a7h6gPKlaOmYEi6fIN4W>
-X-ME-Proxy-Cause: dmFkZTEKtCxzwrPJwm89rXuNtTQcacTOcO2Hs3mLcWMtiXRjiGeTOowZRJeqtMIglHjyfL
-    5HW/zXgUj/+bLUk1disQkznaJudBu2DfJ8hEZDZLat/RLeFWPj1xhzc2UzfhIkEoYhIusN
-    4ihEc6nP34zlL2hdi3AZ+i9bCwjqgquTXrBqBDAkGu26UKJbCB0O87kmL7jcRolb9m7nP4
-    /arUKqpiLXmq1s35zi6F1uN5kB/YkQoWMdR7LcVgKyy/J8UmiMSTKsigEGUG8zm5X2wdur
-    Coog/J5HIqUlsycpGKyLPABNhUDJ9UdU+aP+BgNgcgWvDMSHF4oy6987jGqhbHpNs3ejgf
-    eclEIyPtZp0AxkeJ9/of8Rs8qVYuhi+6DTVuV9mLGvg68Xw6cm8f5hWkdrAopCqgAaPsqG
-    XlGePlBw+MAMf/ecZkPCVM6Q6opwhJi0UMmRb9+uNB7IrXuIV0/8iG5uasx5KOMzELfuiu
-    /d864w/khq+rJaRFAIPD1sfj3qOu3QuMEDnBO09JWJU8CXp4rv5iBzsngvafEQ5cqEsGDq
-    iDGXmKlfXhr837UkHb72IpfWx6l2o6KSKcVa20Yn/9tSSKN9g80MaaUfx66DX46mfONlBt
-    osZ5TI2g8dBpKu3riM6/PiM9oQxYyA3kCkmH0QfjYblBT7n4oga2WJL8Ygtg
-X-ME-Proxy: <xmx:n_4la8Fk-ih0GmLy3HIFErMJFfK0HA8t9DTZF5RvQVlaQiq-as114A>
-    <xmx:n_4layQKmzxCxQNpN9abA-pyO1njWWMS1fotGqmSYu7wvnBAv6TjcA>
-    <xmx:n_4laxzHOB88jAX7KUMxNB_6KarPDu_xApYpxOUtgIhpcuBT2ORyRA>
-    <xmx:n_4la2d9Hkx24Em3-47-Frd0GEFnFZyuZ4sq2YUQtOQC0LMxEe42Yw>
-    <xmx:oP4lazbqtkCBuLfKS06JN2Ajy9y-IP5jk9IgHhoi2HTIIhTq-iTqLJyv>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 22:48:46 -0500 (EST)
-From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Date: Sat, 19 Dec 2026 04:48:24 +0100
-Subject: [PATCH v2] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M
- is supported
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IyNmjA9E
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DDCjWP58utiKihRJXBKYQ7/ut7K0hBH7QcKxDo/a/BaLhxAUIhO8PjYCAm9KQQiSdr+j61uaHLuVZmm0wHdho1lQao2gZ5hWFtWjvcLYmA7QkZdVrHKGrFDoVgmhSKdhPAtNt2D6EIwVi0YF9mRpKUdGJOSuYcFnAqWg4ObySBTIHP9S73gcBzTow8vOnRqLlgMjnUPjNG2u1AB9hQZsXTOTYBQzPDkpi3NpencZh3mr+Z03Nu0/1FZTcQD91bgTnEmrRXBYPTO7p6s+GOshzLeUlKqw2dZtthcEMHg36pYSFrEZJHlnhRYHUgj/Ps3vZLKGWu4ygKBQsh2O3tuNCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Mlr/k/TmWojQJ0nZd87S1YTuJbga7oIzwLn5JiQ793o=;
+ b=fTJz80Tl7F40y3nY5W0duxVXpmNLu5bzJi9CARN6AI1uof4dlvcR1Gq6FqtEcyKGB0FsbZfSTaF0Uh0cnkJIzx97Zk+VI1mGYZLIuIGJYlOW0dJ43CAqiHN7Eznbm1nrFG68M1eJHNwbgnkN1VgwOy+OExlrsfndNVGd5lQY66zurEcOoGoElo74NBuQvMtgXyMbg3KswnDdKv9SbKy16WgFusveltqUru8wwUj3Dp6KBZXIEbYJIY1TyuEdf03ybApZCygKyHCjZawdtxlRjqFzKSw12QiG1akGhQCfmcNa1Em2dW2ZURCig0INAThGefH2wYPuFMWfEwQ0ZHKTCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Mlr/k/TmWojQJ0nZd87S1YTuJbga7oIzwLn5JiQ793o=;
+ b=IyNmjA9E/iDfunEG7nkZpogyrXmLR/D/TjIun+FdZpt/F1WRAOM74dvrXP72poLCLUMWgaKRYwTtPx7JIAbBLwqJ65jKJ+tou8HPEIBQvyNaQ1xn23OKraKvChjipUzL9+nBjAU3gScAS1GQhyMcHvheIGUISVcRVtc/h9nrbS63XcQZuPU7sxmBUYtDhWomfyqZRBOrgP5iUDZa9ExLRhPT3Kv0iirtlJHMd2GhI0pg+w39zYhWR0z+7jw1ouegAaTErYig6SmEmIe7o4Zo2VYyaNyAGAPLjS38K0a0hkmn/YoRC4Vy+tgZiz3lnh44H8/MWMaxewQty6Q+yHYMUg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by DSVPR12MB502102.namprd12.prod.outlook.com (2603:10b6:8:3eb::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sat, 19 Dec
+ 2026 03:48:53 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
+ 03:48:52 +0000
+Message-ID: <1e4513f3-b64c-4ec5-b5e3-9a3852db2977@nvidia.com>
+Date: Fri, 18 Dec 2026 19:48:51 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/8] gpu: nova-core: tag firmware-dependent constants
+ with TODO[TLV]
+To: Alexandre Courbot <acourbot@nvidia.com>,
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
+Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
+ <20261218-r000-followups-v2-2-208594460e07@nvidia.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261218-r000-followups-v2-2-208594460e07@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0097.namprd03.prod.outlook.com
+ (2603:10b6:a03:333::12) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,99 +104,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261219-bt-phy-fix-v2-1-20db968bfe01@lvkasz.us>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBBEf4Xs2TVsCQU8+R+GQ4EiVQOkWxqR8
- O+2ePX4JjNvNmBtjWa4JBtY7Q2baQwgTgm0gxrvGk0XGEQqJAkS2DichxV788ZClRmlVAnKCwi
- D2eoQH7Jb/WNemoduXTTExmDYTXY93jzF3l+xJyTsy0LKNGvyjqrryz8Vf84LQ73v+xdbN9Ent
- gAAAA==
-X-Change-ID: 20261212-bt-phy-fix-7a8310192157
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
- stable@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797652126; l=2927;
- i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
- bh=/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
- b=e7NXasGUNxAxf+MYbeYS5+OUuhCR+lQoSUifebefsZiljVfy8XJhVNhx26VsSTZ+J+XvMJl8O
- ufX4Jmriao9CYqQ1zaTyURqP8v3fzCHVTS+zXYbcvX7mG5oVMSB2a0Q
-X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
- pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|DSVPR12MB502102:EE_
+X-MS-Office365-Filtering-Correlation-Id: d957adeb-e6c8-4896-21a7-08df5d82ffac
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|4143699003|11063799006|261021123027099003|261021121427099003|261022105027099003|261026121527099003|3023799007|261026140227099003|22082099003|18002099003|261028144727099003|56012099006|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	aI4iCdURHvJ9gArMQuQhZiiZLXvW5MKqvtYXZz9ixGEj5VP+1ksis19Fa/0pv3/T6lnQ5dqldhHI9m4o5u1PC2PRFiQyzF83prs8rt9SYAx8ys+t8SX3t+tYup/jot7WRs9pSfCGW7wtKUGgrhgjt/LaWPLzFpvRSlE/M2oepFuc/PhoQNBgX2gVdtAM04nTfxDxQt/gZ5cjqQ7vKAe9b/qK56CDFIRp5aK8ClT320/UOjKF0zgkhNGfc0mrihrd/IlAmDR0KqXBWs2dyiS+NRbL7o45Iu2rkepCxvaBFTe4OEQVcuFBpUjq+koWmKT1U9bR6RrykAH9Z+gkokNSBvd+Sx65Xkct/yKUOnrMknHNCcTSR1tCNPJpwYYVDD4tGR7RbfrWDT+TqgbvOKchOF3LKQifOxdk4/h+h2Ui4fuMCLt2+izZTf3ZoqxKVOzLzDdULLeIubs0IoxflQ1hdZUH84T+NyGAofRTYgS68yzGqqyw/gJIzKBpwJI3zCFZO7wkzR5neYHGPhD/PKP7mdFN+irEl4tJ3baAU5bas4vhw22wvJIP1sN/YLdaCyeCp45G+YbY1RQ7ZQcuBmFdFBKwCrQfcokOK4ZmM7KIw9NYCH7u4qVjQGCw0hreOQfpx9MDP7pGhPu21gjQKT0ZacuDckC6tEHcNsYYMo2b3Vc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(3023799007)(261026140227099003)(22082099003)(18002099003)(261028144727099003)(56012099006)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b0xqaUZjUmpDVEJMUkw3My9haG9FNFhBeEpueGpIOXZLZkhBaFVURXkyRlB1?=
+ =?utf-8?B?NnNVQTR5Uy8rNDMyeW5xZjBlU3NVM0xkT0pINkM4a3VkR0U3WUJ0WkozRHZ3?=
+ =?utf-8?B?UWtqSEhFcE92MDhYNkJuZ2VDN0lmUTFYMUdSa0JhZ25tZlpuRzdRRTZ1M3lG?=
+ =?utf-8?B?NWlQd0pNaHRBT0VUaGFOOUltRTM3ak5lSW1FTDFjQlVsNTk2bWE3WjB0Qkc2?=
+ =?utf-8?B?KzludmdxVXZKVFA4dEE3WnhhQi82c2tnL0ExWHJmSlNKNUtMRGZ4WklMRGhy?=
+ =?utf-8?B?a1ZuekZ2YVdhQ3VqdVQ1SHlLM2libDJlTTl1bUwxdW5VNUN5d3JqNnNtVkd1?=
+ =?utf-8?B?WEVyTXZHZzc2WjhZRmdwMkplTEFSRE5CRzd5V1lxSVR5Y0ltTHQwTHYzNlcw?=
+ =?utf-8?B?dk50TFl1dk9LM0FPMW5UTlI4WG9Sc3lJSjFvWldBR2liUTNDdWFGMUdPckx4?=
+ =?utf-8?B?bEtHamJPanZLVFlGeUsrNERTUHdJU3ZDbHZjZUVwLzFrZDBmM0JPNEF4Smdn?=
+ =?utf-8?B?ejRrU3N3TnhKanVMclBxbjRCcGhQKzdnNEZ6YUs0Wkw4aTNXb3h2VkJRQ2Z6?=
+ =?utf-8?B?VkRHcmhaKzYyYXJQNTkxTUx4bWlLMk1udjhWZ25jeGJ6c3JpbzN5Um1xVnNT?=
+ =?utf-8?B?MjJoOW1iNFlHaGR0TWRsK0tYQWllWWtNdkdSdi9zbXZ6ZktLbGlMRlB2eG1X?=
+ =?utf-8?B?L0hqVHFSd2tqSERlRGY3ajlxZklrNlJOUlhSMStBcXFkcURBbUdKOHhzeFNh?=
+ =?utf-8?B?Tkx6WVF6aGo2OEFCNHo1ZEs4YnNOb3I0cmF3WjBYUHAxYjJJTXlPdjMzcFpk?=
+ =?utf-8?B?TFBUVFJtWXQyc1A3VkNVT2FCNEtyL28xaFFsc2ZCYkRTZm9jV0dIZlpQQmR0?=
+ =?utf-8?B?ZWFiYkdQa0xSVXVzY1dKeUFoSFJ0bUhQNVRYdXBNVU5CY0NwdGR5Q05pZk5s?=
+ =?utf-8?B?ZDNCOGRzNGxmeVRyYzhLVmRQbCtEZUpVRUFBZHRrcEZmdkFhV0dPTnVxVjRt?=
+ =?utf-8?B?NGxUcU83Zmtyd3VHb1FGZ3l0cFZZc1RicGt2VGNrNW1USHA0UnRsVituUGFD?=
+ =?utf-8?B?bEMxdUUxNmVJbUliN1pFK21HeEZENytBUWE2cEp4MEdmbWxGa25nN2ttaVlM?=
+ =?utf-8?B?K2VUMzBKYlZTdE1CMkNkWVNqMVAyTWMrNk5jLzZHbEVmblcxUGFXa0U1TzFD?=
+ =?utf-8?B?cUhkVG1jQ3RSVEV6aDJPbldWTmdveGI1K0hZMUczMDByRXFUWWVtNkFzQkMv?=
+ =?utf-8?B?QUkvUi9VMlJZV3dpU3cvL3ArYjk3Ni9ldjR3dHFlMHFXMXJqNEFqaWlIWS9x?=
+ =?utf-8?B?WVdUcU91Z3oxS3luODZMamFPOGV4RTV1TzJsY3ZrMk80R25sdU5iRDAyVWtH?=
+ =?utf-8?B?L1ZmS25Ta2tYU3JQRE9RdG9CclJFemthZ2N5VWxZaVFUNTF1aVJUcGNOeG1Z?=
+ =?utf-8?B?eXlhQm9aUEw1YTJDemxaVTdRcjhTRnhtK0REVXRQcEJ6b2YyVktBWUdLWUtN?=
+ =?utf-8?B?dVZmcWVmcVZySkU4SDVOTjVSenU0NUtPMklDNHVLOWxMU3EvREEyU28xOGtO?=
+ =?utf-8?B?OXVnNzBxUWNIckxDKzJldTdIUEt5UnJiTlBYYkZZSUdZZHhEeTAyTE5NWUZM?=
+ =?utf-8?B?VzltR3Mzb1piYk0xZC9pbGpnYmNacHArV2ZqKzZpNzlIaGUzYjhsSDRQNXNk?=
+ =?utf-8?B?ekZuU2EvaVZjTUlWYStoejVOODZXazA1a0ZhaDFLVDVJMnVMcmdHVnNhUGtv?=
+ =?utf-8?B?V0RId3ZIRkdQWU5GNE1ydnJtU3BpaVdDeHdmZ2swdDJmRkZpZkFPTUZSaGw2?=
+ =?utf-8?B?S25QRjZ2QWpXSHRmM3dQUHBpMUhnbWlnbmRSQzZNMGlSbkxlTnkzSitLeU02?=
+ =?utf-8?B?ekpPNDRQWHo2Yk0rZ2dWSWh4S0RTeUxjc3lKNTZjdE9TbzR5UTFNZ2dTSmdw?=
+ =?utf-8?B?SFhHa0VpNEFCTE5qMmhJWjk0K3VkMTBqblI4dW5LYWl0b0dScEVMdmlwWlVp?=
+ =?utf-8?B?azJHVm5TVm5HRjRaUnFqa0grQWVQQWhhM0VWSnJ5YVphdVdaVE9DbTdOblB3?=
+ =?utf-8?B?OXNFTWNXZXVTNThMYldycHhMZit4Y092dG9Kb3ZsT2lOK0JMTWVjK0F4cXQx?=
+ =?utf-8?B?cVFjRFppajNKZEM0b1diWGVwZEc1NVFMYVlCUVBjL01zclJVa1poQzV2QU8x?=
+ =?utf-8?B?Mkt4aWZ2NnN6YkNzT0hCL1dVNkxLcnJMWTU1RGgrVDlhdVNlSVVhNnBsaSsr?=
+ =?utf-8?B?bmRISGpTVVNqazdlK05sRWhKVlZkWVFuaGwxbk9lVk9ONmNtUW0xdHZsSVdX?=
+ =?utf-8?B?N3NCY3RDVmxuM0ZpanJxVUJYcVpLK2lORGlOWndjY05FRW8yU0t2UT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d957adeb-e6c8-4896-21a7-08df5d82ffac
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 03:48:52.7999
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cZBjuRh4C54hJ3Rtr/j17a7DZ7AGkNinh98xoFHd5ZaRWIyicItGFIpDl1/kj1aGPHi2vRDgITeTBItUbuHSCA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB502102
 
-hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
-controller lists the command as supported, even if the controller has
-none of the LE 2M, LE Coded or LE HDT PHYs. All it could set then is
-1M, which already is the default.
+On 12/18/26 4:37 AM, Alexandre Courbot wrote:
+> Several values that nova-core uses to lay out the framebuffer
+> depend on the GSP firmware version, and should eventually
+> come from the TLV metadata of the firmware files.
+> 
+> Tag them with `TODO[TLV]` and document the tag in the task list.
+> 
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  Documentation/gpu/nova/core/todo.rst | 11 +++++++++++
+>  drivers/gpu/nova-core/fsp.rs         |  1 +
+>  drivers/gpu/nova-core/fsp/hal.rs     |  2 +-
+>  drivers/gpu/nova-core/gsp/fw.rs      |  1 +
+>  4 files changed, 14 insertions(+), 1 deletion(-)
 
-The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
-but rejects it with Invalid HCI Command Parameters (0x12), even for a
-plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
-features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
-PHY. The init fails with -EINVAL as soon as the controller is
-configured, and the controller is closed.
+Reviewed-by: John Hubbard <jhubbard@nvidia.com>
 
-If the controller has none of the 2M, Coded or HDT PHYs, skip the
-command the same way it is already skipped when the controller does not
-list it as supported.
+thanks,
+-- 
+John Hubbard
 
-Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
-powered with a configured address, and scanning finds both BR/EDR and LE
-devices.
+> 
+> diff --git a/Documentation/gpu/nova/core/todo.rst b/Documentation/gpu/nova/core/todo.rst
+> index 28fc7329d56b..34ddcad07307 100644
+> --- a/Documentation/gpu/nova/core/todo.rst
+> +++ b/Documentation/gpu/nova/core/todo.rst
+> @@ -168,6 +168,17 @@ by other drivers as well.
+>  
+>  | Complexity: Expert
+>  
+> +Firmware-dependent constants [TLV]
+> +----------------------------------
+> +
+> +Nova-core still hardcodes some GSP firmware-dependent constants.
+> +
+> +Read them from the TLV metadata of the firmware files instead, so the driver
+> +remains usable with newer firmware versions that may use different values.
+> +
+> +| Complexity: Advanced
+> +| Contact: Timur Tabi
+> +
+>  GSP message queue
+>  -----------------
+>  
+> diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+> index f4581eaca36f..c85975b0d67e 100644
+> --- a/drivers/gpu/nova-core/fsp.rs
+> +++ b/drivers/gpu/nova-core/fsp.rs
+> @@ -259,6 +259,7 @@ fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info: &FbSizes) -> Result<u64> {
+>          if fb_info.pmu_reserved_size != 0 {
+>              offset = (offset + u64::from(fb_info.pmu_reserved_size))
+>                  // Must be aligned to WPR granularity (128 KiB); 2 MiB satisfies that.
+> +                // TODO[TLV]: move this alignment into the firmware TLV metadata.
+>                  .align_up(Alignment::SZ_2M)
+>                  .ok_or(EINVAL)?;
+>          }
+> diff --git a/drivers/gpu/nova-core/fsp/hal.rs b/drivers/gpu/nova-core/fsp/hal.rs
+> index f2de7cc296ce..babd2996ada9 100644
+> --- a/drivers/gpu/nova-core/fsp/hal.rs
+> +++ b/drivers/gpu/nova-core/fsp/hal.rs
+> @@ -20,7 +20,7 @@ pub(super) trait FspHal: Sync {
+>      /// Returns the FSP Chain of Trust protocol version this chipset advertises.
+>      fn cot_version(&self) -> u16;
+>  
+> -    // TODO: consider moving this into the TLV firmware metadata when ready
+> +    // TODO[TLV]: move this into the firmware TLV metadata.
+>      /// Returns the size reserved at the end of the framebuffer, in bytes.
+>      fn fb_end_reserved_size(&self) -> u64;
+>  
+> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+> index c95e4a16e7a5..5872d24604d4 100644
+> --- a/drivers/gpu/nova-core/gsp/fw.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw.rs
+> @@ -192,6 +192,7 @@ pub(crate) fn from_sizes<'a>(
+>          gsp_firmware: &'a GspFirmware<'_>,
+>          sizes: &'a FbSizes,
+>      ) -> impl Init<Self> + 'a {
+> +        // TODO[TLV]: move this into the firmware TLV metadata.
+>          /// VGA workspace size to reserve at the end of the framebuffer, in bytes.
+>          const VGA_WORKSPACE_SIZE: u64 = u64::SZ_128K;
+>  
+> 
 
-Fixes: d0b137062b2d ("Bluetooth: hci_sync: Rework init stages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
----
-This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
-mainline. Without it the BCM4345C5 controller fails to initialize, so
-hci0 is closed and scanning does not work.
----
-Changes in v2:
-- Also check the LE HDT PHY via hdt_capable(), as pointed out by Luiz
-- Add Fixes and Cc stable tags
-- Behaviour on BCM4345C5 is unchanged from v1 (no HDT bit). Not tested on a
-  controller with LE HDT support
-- Link to v1: https://patch.msgid.link/20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us
-
-To: Marcel Holtmann <marcel@holtmann.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Cc: linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- net/bluetooth/hci_sync.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df28abd8..094cba336259 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5743,9 +5743,12 @@ static int hci_le_set_default_phy_sync(struct hci_dev *hdev)
- {
- 	struct hci_cp_le_set_default_phy cp;
- 
--	if (!(hdev->commands[35] & 0x20)) {
--		/* If the command is not supported it means only 1M PHY is
--		 * supported.
-+	if (!(hdev->commands[35] & 0x20) ||
-+	    !(le_2m_capable(hdev) || le_coded_capable(hdev) ||
-+	      hdt_capable(hdev))) {
-+		/* If the command is not supported, or none of the 2M, Coded
-+		 * and HDT PHYs is, it means only 1M PHY is supported and
-+		 * there is nothing to set.
- 		 */
- 		hdev->le_tx_def_phys = HCI_LE_SET_PHY_1M;
- 		hdev->le_rx_def_phys = HCI_LE_SET_PHY_1M;
-
----
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
-change-id: 20261212-bt-phy-fix-7a8310192157
-
-Best regards,
---  
-Łukasz Lebiedziński <kernel@lvkasz.us>
 
