@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687375;
-	b=FXtPkf1GEXPWSadUUutuSNMXArwpFIR/Nhv653wi271wJVEKrrubY9Nv1rthrAzyDxZw
-	 VwdB9KcZGiW82kdHNRU9aJLH9PCmxwJYRHlv3VPE+N1UABYJnBHQCk/VbOr1iw8xatq6e
-	 TLRgIJ099maDAOHbntA+rGwiIJmv42N/ROni/sFXDGNs7dsv7XRr3D+0nAQ46FhmuLRUz
-	 RSQpo0oZPJ8xyrbF1+8hLKb8ydcshcHLIYUCi/J4q9+2uWiDWIXSpRofv//etF5bzC5HD
-	 uoPxk1gOQFaW208zVNMt6MisSpOp+EFdl8jyeSFb3RP37asQhANAHtifvDcvwP4pL8w==
+	t=1797687449;
+	b=Ol0+AlLKDeVYqEhD0N5aKSsR9PT8ntJviTFIlfq90GUx88KPTEDke7dB/ouP7xTAel8/
+	 gMH7NxXqf5Me1aRWGMl9SZOrHSTGwgXCMdr/sA1tobPfZuEstU7nYX+vzhPCm1kxy/y2U
+	 0nENLLzPziwirDJeeLG4pCWQfKplQD5J+bmkln1rvQD5YhK17qJmmywIOhIvx3+3sb7MA
+	 E5mONopnculzO3MOclk3F1qe7KgDMQWTBun/e/Ax0Cg2W//PxyYIyGw0vNykhmFBa4+Uo
+	 b0iFM4mQyDuVDdFwuoFcQj15TXYRZbOedvqt5D+aZ1ZhLHYJd+3ymdpymFEUvU8OLaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687375;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687449;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=iV/EsN951nGgXDbqkBlYnNy23UbhMVcnxuoDKkNar8g=;
-	b=EsGHJPlSmr6NJkAjWAPDz53KmgWo6+Qlk3z8kJullhhaFvTvfwl1FmQqZvSdawWpe6qp
-	 rw/gXdJKmf96uwVsARm9gRE47bVmlb8Iq65L+N3tfPv41Mzu0mtaV8t+SuvQAmmAD81BW
-	 fjNaLSGPjm9y0YAmaDt2CpEqJa1P7aflOcxviKvm64ciK5ttmJn6e/IONhSv2NL+BfoBm
-	 fU+wdt/2tRh2VkUy7ECh9QYYqSLikrDwb/HJVSAgzZz2Wr0gy5b9UCMlF/0uAVEBffdS5
-	 j2mvrhemmog+SaS6TgTIy9SWfBoPUxSfgMaNrjjdo3ivnUdw3AUlbtEPg4HFUfNTQwQ==
+	bh=kCqpZgjSIEbC1iFMmCnc59BUDoeF5zCzF+xgF3+4DRI=;
+	b=vUHTPNfpFPcnJ/sEw+WefLu1lW0JSJONZoaV7C95WVqfeZ7x1UhM6NSaK8F1ehdq4GJw
+	 8f+0COUJCGI/OaaBxBnOuZ3OtAnURM2k7nPzhoEqqnfnkTd3sw2afNnY4Fl3MeoFCSg5q
+	 3znff7jmipeZM905fkMOXS4Ey7dck3wqBHN/pdD5zM2rBcbPR1PMWPmGdJOu/mWkauGUW
+	 yGbPkHshpO1gnxqi7W6oMUfdSA0K+DRmBpZNaOMlaxxbMOqGpZfaJguEY5H+zG0vZeIAa
+	 cbgIs4UlKsJbtK3DL9JoERnQ2I4POewTtGOFB+OwY947UU9d4Y7i1j/HPaMmjckH8XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6R6Pm04;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ9W1ria;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E02606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E02606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE441606A32F;
+	Sat, 19 Dec 2026 13:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6R6Pm04
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so3870552a12.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:36:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687373; x=1798292173; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iV/EsN951nGgXDbqkBlYnNy23UbhMVcnxuoDKkNar8g=;
-        b=i6R6Pm04XdNHEV77OAiVWH/mlYlWhTZAcb3Oaqmm3tFqhETfLfPT/9kzHKMxZz1zz/
-         VfC4Ok9b0bK7sRGdCeQAI3+6/INC3otFzKkfnU0E+n1chMVqvPSIHr/Jjvz7IFadwgiE
-         YwScWa6WzEbHLt6TySqyzEIhDFt7TEYtGccaHlnxUoz3fh1AB3K4x8DsNN148gAniCwq
-         2aXjstK00kaQO64OWsQhzQ6ixDq2/Na266VzkNhNOl3GRIE4z6HEQiSCVXVG+unzKFoO
-         udBh4Ir+1BBm9pCFV3YhF0mc6ccSTTgWmIJeazETKyjn/tKXAuDM0F0izL8/x9hBDO9x
-         BsNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687373; x=1798292173;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iV/EsN951nGgXDbqkBlYnNy23UbhMVcnxuoDKkNar8g=;
-        b=umysEWPDI4FaqPIDPrivCXhhizr6d9fgdpxozr/ml7YTkIpgv3pi8fuGG/FBAP7G9g
-         AXNkpisFyM6glz9DzC+qTXxp/98iZR8mrPWz8DytyLHe3ypobRJHYgXlu/JXc9rhc1v3
-         E5Mf+DXOc8s3IMcwy0QYFw7BWpirpX6S4+G9icEb6h1AyWTxE+QIlIhkYEcO8dr/hND/
-         Wo4FdpomlACVRwNalpljh0hPnAopAbb7q/I5cJJxc5hV2fDcvc4PUgWGjiKdZj64G6EG
-         i60HL3wj9TB08fO4vPAX3ahsobF2Lq5wOCu8LrzeGKcF388SIYDIF7mvEkunIP5uf0Qw
-         eS/w==
-X-Forwarded-Encrypted: i=1; AL+hErEGaUHVcB5m0fKPlMrpGWkr8ZjpLmQPczj0s83H3MbeNftoSYdrxlCDmLLQlo5DZirBmGtwWTC11QYlzwY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7yc2L3/yTNLcuEIaZee3+XfY0hMVEAx8xgw0+NcFRmUs+KtL+
-	CcFyt47D1KXn+ADF/56u6ES2G/9Yj/igIQAXg6qxQPLvWoYp5iWYnkBG
-X-Gm-Gg: AZFdTZcywl0txtPj/bnDGS8gqLVluzmTo/KDC7mpygoojCjBDkpzQclj4mY2p0oI5FZ
-	Zn/7w5v2MYEonvKQ0IUZFi7hxB9K+g7Pm/sK5SL5UBx84egpRY/LAVU1u4xDO7uOXefRuIUq5ek
-	k89EbZA/WS2xrNdqQJ0YpUwAtwT7UghyqyvU7JXUxpf8FmWIE2mupaV1Zlc37kxhmkSFSrqVgP+
-	JLz4k977Uaee9CLvcPTKqX55UrupmmAI3H6iTKpEs1FrNdGF4UDDmGC8/lBoHdf1qcqE5fZGyem
-	/LOAJswEGiVQ5us3Jw8PrlKLk938AdNN0tygDAFiWhdIkHOJMkdtFs3x41Kcv0h9CiBuBXLxO+m
-	89/GdICaeVC0EU/BnqVXqkboV3sKBJ6UVsalO6I/+p/mV1khJ/4W+9hw2yndFkk9+k0nz6NUbR4
-	uDW2q2LImHtN85nMAtQeS6BncNHSwOZD8qgElayMijUyBBWknXFJ3JtLta2szyNVMDmXqYNsPm6
-	coWJJ7XQFh2IiOR/ZnFoja7SqB90aHRTKuzraNa0BKHJMxBe00++4t4/NDb56ZqjtAR2dUuHpA8
-	wTUX5u0pleJmVOAW6Q9Besg0d1MZq1QZdJLLJ01mwW8RolQAeSR6PQX2VA==
-X-Received: by 2002:a05:6402:50cf:b0:6c5:6fb5:8829 with SMTP id 4fb4d7f45d1cf-6ce64493efamr591618a12.9.1797687373496;
-        Sat, 19 Dec 2026 05:36:13 -0800 (PST)
-Received: from debian13.wyjok.lan ([185.12.23.230])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f608b1sm438887a12.13.2026.12.19.05.36.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:36:13 -0800 (PST)
-From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu
-Cc: alex@ghiti.fr,
-	guoren@kernel.org,
-	qingfang.deng@linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] riscv: errata: use the T-Head cache operations on the C908
-Date: Sat, 19 Dec 2026 13:36:01 +0000
-Message-ID: <20261219133601.1600094-1-matjss3346@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ9W1ria
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CABB61F000D9;
+	Sat, 19 Dec 2026 13:37:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797687448;
+	bh=kCqpZgjSIEbC1iFMmCnc59BUDoeF5zCzF+xgF3+4DRI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hQ9W1riambQ3JcA0/e8aZV3g51/JJPyLZOoVWUeE3Hu90DVIJnHBc4U2aoTdQcDkp
+	 AQ86ySf9OruVWmvyJ9tFQny3VoWmQXqTbYlDbBTr1HJEcceDUfgqh3FS9XnJ/KEa3r
+	 JYYBpJBXbpYLSDFUKF8GwlUt/xUAK9upHvHfzNMZjRE6T+vjqNzz/0OhjGZ3vnYtuh
+	 KY5QaC995zF72d03INMzFCssMohsc0s+YbawSr6UR4X5i0BMYbkPYvCVupUErjZIJg
+	 obc98PnJbTtg22WHdQbbv5xedOymMJz56nXAiyYH4TzHDjkumDgwwi/v6qT51RPUT1
+	 sL9gkkwSERIGQ==
+Date: Sat, 19 Dec 2026 14:37:23 +0100
+From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: corbet@lwn.net, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mchehab@kernel.org, Randy Dunlap <rdunlap@infradead.org>,
+ patches@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ skhan@linuxfoundation.org
+Subject: Re: [PATCH v3 08/13] docs: maintainers_include: add a filtering
+ javascript
+Message-ID: <20261219143723.1b5d49f6@foz.lan>
+In-Reply-To: <20261218231904.92344-1-ojeda@kernel.org>
+References: <6f87c233351595358fddba11d42171be464f0a65.1778309595.git.mchehab+huawei@kernel.org>
+	<20261218231904.92344-1-ojeda@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,81 +63,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The C908 implements Zicbom, so the kernel uses cbo.clean and friends for
-devices that do not snoop the caches. But on this core the data of a
-clean can still be on its way to the memory after a fence, and even
-after the write to a device register that follows it. The device then
-reads what was in the memory before.
+On Sat, 19 Dec 2026 00:19:04 +0100
+Miguel Ojeda <ojeda@kernel.org> wrote:
 
-On a Siflower SF21H8898 about one of 140,000 packets sent by the CPU
-left the Ethernet port with 16 to 200 bytes of old memory contents.
+> On Sat, 09 May 2026 08:56:41 +0200 Mauro Carvalho Chehab <mchehab+huawei@kernel.org> wrote:
 
-In floods of 200-byte packets, with this between dma_map_single() and
-the write of the descriptor:
+Why are you replying today to a patch wrote back in May? You should probably
+just send this as a separate patch mentioning the previous commit.
 
-  nothing     23 bad packets of 3.4 million
-  dma_wmb()   13 of 1.4 million
-  mb()         8 of 1.4 million
-  th.sync.s    0 of 2.0 million
+> >
+> > -            output += "\n" + name + "\n"
+> > -            output += "~" * len(name) + "\n"
+> > -
+> > +            output += f"  * - {name}\n"  
+> 
+> The entries used to be sections, and thus each of them had an anchor,
+> which were quite useful to point people to a particular entry, e.g.:
+> 
+>   https://docs.kernel.org/process/maintainers.html#rust
+> 
+> Was there a reason to drop them, or could we add them back? I used them
+> in e.g. https://rust-for-linux.com
+> 
+> My LLM proposes the patch below, which seems reasonable, but I don't
+> know if there are other constraints here or e.g. if this hurts the other
+> rendering formats.
 
-The cache operations for the older T-Head cores end with th.sync.s. The
-C908 has the same instructions, so use these operations there too. They
-take precedence over the Zicbom ones. With this patch there was no bad
-packet in 3.5 million.
+Please ask it to generate a spartan concise description... Otherwise
+I'll need to ask my LLM to read it ;-)
 
-An AI assistant (Claude) helped to find the bug, write the patch and
-test it.
+Otherwise, adding a reference for each maintainer's entry makes sense to
+me. It used to be like that, so if this is now broken, it is likely a
+regression, so a fixes tag may make sense.
 
-Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
-Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
----
-v2:
-- use the existing T-Head cache operations instead of a new erratum that
-  adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
-- v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss3346@gmail.com/
+> 
+> Thanks!
+> 
+> Cheers,
+> Miguel
+> 
+> -- >8 --  
+> From: Miguel Ojeda <ojeda@kernel.org>
+> Date: Fri, 18 Dec 2026 16:23:08 +0000
+> Subject: [RFC PATCH] docs: maintainers_include: restore the anchors of the
+>  entries
+> 
+> Before commit 11bb115dd5b0 ("docs: maintainers_include: add a filtering
+> javascript"), each entry of the `MAINTAINERS` file was rendered as a
+> section, and thus one could link to a particular entry, for instance:
+> 
+>     https://docs.kernel.org/process/maintainers.html#rust
+> 
+> Since that commit, each entry is rendered as a row of a table instead.
+> Rows do not get an ID, and thus those links do not lead to their entry
+> anymore.
+> 
+> Thus restore the anchors by making the name of each entry an implicit
+> hyperlink target, like the ones that section titles generate, through
+> a small role. This way, the IDs are generated in the same way they
+> were: applying this change on top of that commit gives every one of its
+> 3258 entries the same ID it had before it (in a `SPHINXDIRS=process`
+> build).
+> 
+> For instance, the name of the entry above is now rendered as:
+> 
+>     <td><p><span id="rust">RUST</span></p></td>
+> 
+> Implicit targets are used rather than explicit ones (e.g. inline
+> internal targets, which would not need a role) since Sphinx registers
+> the explicit ones as labels for the entire documentation, i.e. the
+> names of the entries would be mixed with the labels that `:ref:` uses.
+> For instance, `switchdev` and `vga_switcheroo` are labels elsewhere
+> already.
+> 
+> The node is a generic inline one rather than a `target` one, since the
+> latter adds a label per entry to the LaTeX output and makes the text
+> builder of Sphinx drop the names. This way, the generated LaTeX and
+> Texinfo files are the same as before.
+> 
+> Finally, backslashes and backquotes in the names are escaped, since
+> otherwise a backquote could end the role early and a backslash could
+> escape its closing delimiter.
+> 
+> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> ---
+> The link that was shown when hovering over the title of an entry was
+> also useful to notice and copy the URLs, but this does not add it.
+> 
+>  Documentation/sphinx/maintainers_include.py | 17 +++++++++++++++--
+>  1 file changed, 15 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/sphinx/maintainers_include.py b/Documentation/sphinx/maintainers_include.py
+> index 7ffe19b5ed58..336032192d38 100755
+> --- a/Documentation/sphinx/maintainers_include.py
+> +++ b/Documentation/sphinx/maintainers_include.py
+> @@ -19,7 +19,7 @@ import re
+> 
+>  from glob import glob
+> 
+> -from docutils import statemachine
+> +from docutils import nodes, statemachine, utils
+>  from docutils.parsers.rst.directives.misc import Include
+> 
+>  #
+> @@ -265,6 +265,17 @@ class MaintainersParser:
+>          self.field_prev = field
+> 
+> 
+> +def subsystem_role(name, rawtext, text, lineno, inliner, options=None, content=None):
+> +    """Make a subsystem name an implicit hyperlink target, to give it an ID"""
+> +    # pylint: disable=R0913, R0917, W0613
+> +
+> +    node = nodes.inline(rawtext, text)
+> +    node["names"].append(nodes.fully_normalize_name(utils.unescape(text)))
+> +    inliner.document.note_implicit_target(node)
+> +
+> +    return [node], []
+> +
+> +
+>  class MaintainersInclude(Include):
+>      """MaintainersInclude (``maintainers-include``) directive"""
+> 
+> @@ -290,7 +301,8 @@ class MaintainersInclude(Include):
+> 
+>          for name in entries:
+>              fields = maint_parser.maint_entries[name]
+> -            output += f"  * - {name}\n"
+> +            escaped = name.replace("\\", "\\\\").replace("`", "\\`")
+> +            output += f"  * - :maintainers-subsystem:`{escaped}`\n"
+>              tag = "-"
+>              for field, lines in fields.items():
+>                  field_name = maint_parser.fields.get(field, field)
+> @@ -408,6 +420,7 @@ def setup(app):
+> 
+>      app.add_directive("maintainers-include", MaintainersInclude)
+>      app.add_directive("maintainers-profile-toc", MaintainersProfile)
+> +    app.add_role("maintainers-subsystem", subsystem_role)
+> 
+>      app.connect("html-page-context", add_filter_script)
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> --
+> 2.56.1
 
-I found this with IPsec: the bad packets failed the integrity check, and
-a capture showed old plaintext, or parts of older packets, where the
-ciphertext should be.
 
-Tested on 6.18.68 on a Banana Pi BPI-RV2, with CONFIG_RISCV_ISA_ZICBOM
-enabled too. The speed of NAT and IPsec did not change. On for-next I
-only built it, because the SoC is not supported in mainline. I have no
-other board with a C908 (such as the K230) and no errata document from
-T-Head, so the description is based on the tests.
 
- arch/riscv/errata/thead/errata.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
-index 6f1c683f0ec0..9b28e8f7a3a2 100644
---- a/arch/riscv/errata/thead/errata.c
-+++ b/arch/riscv/errata/thead/errata.c
-@@ -24,6 +24,8 @@
- #define CSR_TH_SXSTATUS		0x5c0
- #define SXSTATUS_MAEE		_AC(0x200000, UL)
- 
-+#define THEAD_C908_ARCH_ID	0x8000000009140d00UL
-+
- static bool errata_probe_mae(unsigned int stage,
- 			     unsigned long arch_id, unsigned long impid)
- {
-@@ -112,7 +114,11 @@ static bool errata_probe_cmo(unsigned int stage,
- 	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
- 		return false;
- 
--	if (arch_id != 0 || impid != 0)
-+	/*
-+	 * The C908 also has Zicbom, but a fence does not wait until the data
-+	 * of a cache clean has reached the memory. th.sync.s does.
-+	 */
-+	if (arch_id != THEAD_C908_ARCH_ID && (arch_id != 0 || impid != 0))
- 		return false;
- 
- 	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
--- 
-2.47.3
-
+Thanks,
+Mauro
