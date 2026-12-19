@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665954;
-	b=tub1j8gKSoZvVhOHXDEdlMtt8QOMQ3aml5T4aQDVOI9x5nN7U5M5Ek3UAFeflJMIj+ja
-	 GPwFNfiD/VU+0kwU4OkctlwdlRmBbZw2JiOOqdl25jkyc7vlKhkIAlqoxCUi7Kh/VohjU
-	 fwhYwmffCPIEyxaPnQ3bGqo4OQjk6TP1rBffb0DM7HxkijgZig3PeEAeOuWH8S2gAU/Dm
-	 oD1yxezw1zypYKvCnwWnqBt2J5E8+AjMq9C+rqZIiTsAvAYH7moLBcpWteSzV16ibZLGJ
-	 UyLUusy2dBIgymyRZeJt3d9gDUr3QdUQ+Nm3wk71A1YdeZ7FRvxuD4etroX27PrSTwQ==
+	t=1797665961;
+	b=A3Nscw+v0cqzBI9nPGkanAtt0SLbCp8HbeG8NfqEMR9B3hMs1fwR+UkuRk5z+Z0eY2VH
+	 N5u6/wtz8tT2SzuhdCmPFV1SWDgs5Z0OEMbUllC+CoTHhb8PUKP985Bk3p22dRLlPMrlo
+	 yGPdqOiO/F7YJN+6bLHnWHcR0CUSpGzGoazUvbeaLCiZ/E/r389/YoGlDazd6894fM3Cl
+	 7VELZM11RdxnhzN0IoGaFIA8qxm7G5Wi7aSt4Pj5AAmwEuuwSRnYFR3iTBJuYVwdStrYJ
+	 TVEBN2bgJgG4+PxRizyTzRqaNOlCNvg0gNFU2iE6CvuIRHASfVOQyuf7/bRiUUaOE9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797665961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
-	b=4zoMGMz2mUJ6rj9qyXk0oRurwhKyGu0r48rsFGNghd5fYQgcskkfebNp1vHfUygLyZMp
-	 924y8Ch1wzApyFP3Sx13SiM8Z4d/7AvYCsNgLr/6rHTdsCHh7eh9H0NakGL0ruZvTHbT5
-	 DZ34mMzzE64fRqZc1nRq+/sNDsQ7rQyaimDvHFBCWEfdbqEcjQebvdV8aHL5ikAS4aKhU
-	 StqRNLGTiQOy6mg+EiUmABH0y92RXzBkib2CIgVCWSUodD7WWSrfauseInlEkFoXtwVrj
-	 lMyHqKdkjNAmVB7O5CtrI6ldaPU3QqGOjbsOjfbjK3NVLLVdcAlwRL2PWjWSkgWwc0Q==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=TKd/XP/YuIQXp6859XoegDPc4Bay2cllMRfxkg7865E=;
+	b=O4vJYIG9q9u5yt+Ke2JDNt+Qq+fZDjB/6vbh+5iSBf2C+tUkxLPfMdh3KuTxI9fdX7yv
+	 psR0f3gCxQMoMtXOyviTHydZC/mq5B48AHJJTiqqHt1l97gH7H6eNKqROQy0lT5+YXdWm
+	 3Iig/I9cjwqu/HtGNBAuz1Db6HrUhA1KKzPDkIySt3Prw8olGeYtMRe8Xl2W82QfvuY3n
+	 DYIaTK3VJ4yS9tnRD6619Yb9XBRI0GWX4z/R10Z9i5uviDhotIgTpuUm7psC5IT6zh1hX
+	 mA3YNy0Dcwy3tb8l2dIxgHglelh8a8fVF5efnbG1Jkwa4tHwInU68PFfp4WuXst0y8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS7yiQ6J;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mf7ToQQk;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF993606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:39:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF993606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C3F606A687
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C3F606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS7yiQ6J
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f05bc71e01so15963105ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:39:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mf7ToQQk
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f1a4443407so14004465ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797665953; x=1798270753; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
-        b=MS7yiQ6J3n/8y+q/4gwOcYXJ//p8K7kkJPupySe2W2t++q+quKbQOUezD3rHcgxGB9
-         7eRyjVorFBHQfu0ilxM/kkitV/YkOsi+/mEXS89x01l03+27CBQ1X3Vlr4XbAImwTovW
-         AC92oiTCubz/SG+ZoMHmKjQ9mg0HSP0TnqVHFs2XyWhVaw30kso+8uvTttktus4zwpZ/
-         EmwL0O9MgMBl25tFhrPa6NUcWaEx/gavvgLxkxGKxkpTnNZPW2/sVIdKTxgVTYB5WnzX
-         T9F5QVcK56giMZI806Qu9Rts+mI3sUyiXrWX51d2iPuSU2XN8PAnW1B1N7uVxzaPA2Lp
-         xvCg==
+        d=gmail.com; s=20260707; t=1797665961; x=1798270761; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TKd/XP/YuIQXp6859XoegDPc4Bay2cllMRfxkg7865E=;
+        b=mf7ToQQkBVMAN8t89n9znTP9iSVD/SDumW9cgXDJg74QnuJt4k9PLsx0X6aiu0Gp7o
+         ECS6VrMV64y5iUPBJvVtA5C7hHMhDjXiwQkyBpiq8bFicRt4vVwwsmtwk5/htSvQ2Aov
+         K61WCZwN5wjTVAK19heRDJC4VljtIVqphO3P9t0n/lWCIKQ7dLkLUUaLp9Jtnp9bPu6R
+         ZWH3sCXyZ6XivC6DF0fPAuV0UbHwqWQLoREdZj8DKm8v9Gt92EdLXgndePQgYJgMaXaI
+         QYo6YcVSJNM1se3XD7KkpPhEKV17NZxtadGLS3qKd8BFlbP9dZ0OFuboJxERHg6wVvOn
+         4ehw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797665953; x=1798270753;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kKnKwhRyYEXf2GNlyo+miRXcwUirSBDvwIXN9ln2Sks=;
-        b=b9oAPm+OZ5UDofPS/5P6rcPNmwXkLNXvWS/YAoZWUaKtLf4ZDMIymIK1eU/24VwRBe
-         2JikRD6W87Fgp6pKvt9Sopn+LqVsVfV5UYA2ZKkX4ctMTF4ODFzgs5FV5vzXeObm15hT
-         NTP11nyqCfhuXZllubC2CNF3sv/jwYYvUNcGxUMtXykyGMLfn6DHn++72X1W/zkUSKVf
-         36p3veLT5SgzhBcNw8rpjbadbLaVAItJeo5etSlZCfLSG3c8thZ7Ij5e7gTLGBzUklWQ
-         GtT2AGeXDrfzqzc/OAPMcvuKLZat61oECWEAfJUZp1Pf0S9hK743eO+n+ZKi/Z9LkHgv
-         BS3g==
-X-Forwarded-Encrypted: i=1; AL+hErF/r0Xxum1R+qCW4WAgUMtiZDeHb2nAOE97yOQKXcF4r+r/NCixDyV8H0RR9bfVy0R8a2cT4TzQhMDibSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8z7hwlZ2zxxU2MrEhSxTIahwUY2tbhSvAOselQTGZKisAASv6
-	inqRaiQ8CklJ51pTJ2ae8QSXRNVcQE/i6JxVKAccWw7upipqIlr92Zdc
-X-Gm-Gg: AZFdTZcRItL2Yv8kfA1OpvDrDPRjV+x3x19T9r5fda0+TtFubnxaUIdx3U31xNIu5gc
-	2SZJlXYx98QsVMFafQK7xPv/hVAxdvngZdJhBi0ibJHQbMEWB/87OL0MCOYPr+gjiTjjOuNssOL
-	vOGABa3OssZAja+h/NzjcN7l11v0YGlC4GHN2jz5EZKXPtNl4m/POYgS4UfpzQDPOytfwumYwpP
-	K1Q8BlCAtoqoncZTn9bO43icVSZgnfaCMzm189q0Smzdr6UurYnzYNqEbH/ajrhXxg6l1rP94PJ
-	6cU+EWwFP37JVDEqvEaBYskG+ddfk7dT1tGF4IF4gSlkha8MSwTQhCPH8Uwfa+B4Bl3M5fo8XN4
-	pMuQs4qqAqW4itlHDURdxskX+af4cD2RbdVZ4prvGtmidNhpBNAmjbJJBTm1OrH+cfaVB9hOLlr
-	0VPfGKH3hKA4WuYef4HDO5WqwMLKmq7B3jrsRfXOpS9DZz8iJesjhOfjsoad9f2QAfH4KDgZn63
-	j+LsyN3C3xx6X6/DAuWljfLMb4t4vbbpZ2GflRhe3wgP7or14ju5/EI2NX4tZrMskYbgc8LfXdd
-	J3F46Gxz+WlSve7z/2REbqlz3OOCe61UiUYOy4ovRN5o0Uk=
-X-Received: by 2002:a17:902:ecca:b0:2f5:96ef:d09 with SMTP id d9443c01a7336-2f596ef0e16mr4208685ad.4.1797665953254;
-        Fri, 18 Dec 2026 23:39:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797665961; x=1798270761;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TKd/XP/YuIQXp6859XoegDPc4Bay2cllMRfxkg7865E=;
+        b=sSrMEuTcveVJeRn2iSgpFBUaD+yg+PZSSbcbOQJXq5677dic3h7hrP+p/TRLAjUqf/
+         7I33w4aPi7hmF7swcVHlto5urBOrGWYQynqgjTb4ItMLBsK5qbuvFABcBNG1th/tUsz6
+         tC3kgr0IpxAkCFczY5qaSoZ33cPSRIr1pp/nL8piUIMd5WFCSc3njBxv7GFWEJlQv3uT
+         VzZeKehxa2SmLC9iSjov/YNfYuI2Wb94ne3+6D7EVw+wkcZLm6choe9idcW9ERT3Dc91
+         F4dzwie8q4oCNIR6kDWbFeUKbCmVZ6Yr7dBaYJTSjhBH4yn702UAlJMplosZbISYSWR8
+         Q9WA==
+X-Forwarded-Encrypted: i=1; AL+hErHsqjvkptu62a/4DqGOSyFRLHOA7ZtYH1abdbwKUMRFP9QrXgaNGeFt7WAKpw4WnB0ZjChqIbNyfQKDrMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEC03HR++2SHJ9IOsDGXht81csqUc4sOZ+BHvveOAzy4PdI/Ow2
+	UJou894k2ewnx9THrjsyLQ8kUQMHg7e4ecq/E09IyYOEhIBDf7TkJTyPeQPfcA==
+X-Gm-Gg: AZFdTZfuQa7ZdgY7lxEF6mobHddosDBrGlg2qH1MOc2Uk6SPGaK5Xr6KpV8jHhXbRRU
+	Vl/zGRgKhkrjVh5R7FfRxy6SJ5FrLiIB0eMb42FmFV9q2JUZ1cPu/vdybXiozMCD0qOY4qe0Fyu
+	ShkxZA3ziZj2lzv8/wLkbCzb4wDPbKIqGmSAJTcTz5rwVM7vVLSTyLmGt5T5a+2ormJ6cmoE6kC
+	hv2uvp/5Zsf+PY6TRFJMyO5lJs6nfEfRSDI4VtnaiR4xjeWivaNprO7Kf6W8LwRL0CoBjMfIZAX
+	BGkF8Qxp05kradVxAvWN//tjUeyGs1Cx0fBbKdWRQdkz91j3RuSiQyHKRYNAQJ/ogEukWPdsd7N
+	rkvWYoP1XlI7vsosSzbI1mvFDGF9SKMQeerxpX3voDv7a9DV/RJPoiwHE2Su1z8gJOgD2BivpeE
+	jJVka9zix34yN+hJOlksl0t+RksqofoXdAXUw26f1umNzFsd4PkyArEtjQTTNLhKPatzZOB5aZ4
+	lpR7M2qj9LkAYE2XM766m7R2tR8p2ES4JjF0gD04Vlgr2HF82e7LhRyPfBAZsXiLPrvVA8eMyYt
+	5KnyXweFacDMzCk+AAy24rkRgCYqGFBOLm84RFRUanbuIAc=
+X-Received: by 2002:a17:903:1a6f:b0:2ed:eb27:6c5f with SMTP id d9443c01a7336-2f590db08d4mr7891985ad.45.1797665960707;
+        Fri, 18 Dec 2026 23:39:20 -0800 (PST)
 Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.09
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm4256515ad.30.2026.12.18.23.39.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:39:12 -0800 (PST)
+        Fri, 18 Dec 2026 23:39:20 -0800 (PST)
 From: Gyeyoung Baek <gye976@gmail.com>
-Subject: [PATCH 0/7] drm/imagination: Fix and consolidate the VM bind paths
-Date: Sat, 19 Dec 2026 16:36:05 +0900
-Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+Date: Sat, 19 Dec 2026 16:36:07 +0900
+Subject: [PATCH 2/7] drm/imagination: Switch the GPUVM to immediate mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,10 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOUzJmsC/zWMwQrCMBBEf6Xs2UWTQor+injIJlu7QmJJ2lAo/
- XcTxdu8YebtkDkJZ7h1OyQukuUdK6hTB26y8ckovjLoizZKqyvOJWEJSBI9lh7nxDPSYMiPgzK
- 98lCftRxl+1rvjx/nlV7slqZqC7KZkZKNbmqVTwGDZHf+B4y8LXAcHxpSP4WgAAAA
-X-Change-ID: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+Message-Id: <20261219-pvr-vm-bind-v3-prep-v1-2-fc2a400f9e83@gmail.com>
+References: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
+In-Reply-To: <20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com>
 To: Alessio Belle <alessio.belle@imgtec.com>, 
  Luigi Santivetti <luigi.santivetti@imgtec.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -109,94 +108,198 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
  Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
 Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Sashiko <sashiko-bot@kernel.org>, 
- Gyeyoung Baek <gye976@gmail.com>, Jiwoo Kim <arpe1618@gmail.com>
+ linaro-mm-sig@lists.linaro.org, Gyeyoung Baek <gye976@gmail.com>
 X-Mailer: b4 0.15.1
 
-The current bind paths do not separate allocation, application and
-release; the three are mixed together. This causes the following
-problems:
+Use DRM_GPUVM_IMMEDIATE_MODE so that each GEM's GPUVA list is protected
+by its gpuva.lock instead of its dma_resv. This prepares for
+asynchronous VM_BIND, whose run_job() will update the GPUVA lists
+before signalling its fence. That section imposes three rules:
 
-- Bugs:
-  - pvr_vm_unmap_all() endless loop (hang): it allocates on a path that
-    cannot fail, so an allocation failure makes the unmap fail. The same
-    VA is then found again, and the loop never terminates.
-  - Three UAFs: a page table sync outside the lock, an MMU flush after
-    release, and a VA unlink before the flush. The GPU can reach freed
-    pages through its TLB.
-  - Others: a missing flush for maps that overwrite existing mappings,
-    and an unlocked GPUVA list update when a map fails.
-- No asynchronous VM_BIND: its upcoming run_job() is in the fence
-  signalling path, so it cannot allocate, release or take a dma_resv,
-  but the current apply stage is mixed with all of these.
+1. No dma_resv: another thread may hold it while waiting for the job's
+   fence, directly or through a dependency.
+   -> Protect the lists with gpuva.lock, and take it around
+      drm_gpuva_link().
 
-This series moves allocation to the front and release to the end,
-leaving only the application itself in the apply stage:
-- create: does all the allocation up front.
-- apply: only updates the page tables, syncs them and flushes the MMU.
-- fini: only releases, after the flush.
+2. No allocation under a lock run_job() takes: reclaim may wait for a
+   fence that depends on the job.
+   -> Allocate the vm_bo before taking gpuva.lock:
+      drm_gpuvm_bo_obtain_locked() becomes drm_gpuvm_bo_create() +
+      drm_gpuvm_bo_obtain_prealloc().
 
-Patches 1-6 separate the mixed parts on each path, fixing the bugs
-above, and patch 7 routes every path through a single pvr_vm_bind()
-with these three stages.
+3. No freeing of GEM objects: that takes their dma_resv, and under
+   gpuva.lock would free the held lock too.
+   -> Defer it: drm_gpuva_unlink() and drm_gpuvm_bo_put() become
+      drm_gpuva_unlink_defer() and drm_gpuvm_bo_put_deferred(), and
+      drm_gpuvm_bo_deferred_cleanup() frees once the locks are dropped.
 
-- Patch 1 separates the sync and the flush from the release and moves
-  them under the lock. (two UAFs)
-- Patches 2-3 switch the GPUVM to immediate mode, so that map and unmap
-  no longer take a dma_resv. This also fixes the unlocked GPUVA list
-  update. They are taken unchanged from [2].
-- Patch 4 defers unlinking removed VAs until after the flush (UAF), and
-  flushes maps that overwrite existing mappings right away as well.
-- Patch 5 splits MMU op context init and fini from allocation.
-  (no functional change)
-- Patch 6 turns pvr_vm_unmap_all() into a single op that does not
-  allocate. (endless loop; supersedes [3])
-- Patch 7 routes every bind path through pvr_vm_bind().
-  The only userspace-visible change: VM_UNMAP returns -EINVAL instead
-  of -ENOENT for an invalid address or size.
+This also fixes an unlocked GPUVA list update: when a map fails,
+pvr_vm_bind_op_fini() drops the last vm_bo reference without holding
+the object's dma_resv.
 
-The VM_BIND ioctl, the asynchronous mode and sparse mappings will be
-sent separately on top.
+Failing VM_MAP allocations with fail-nth shows
+it on a lockdep kernel (real allocation failures under memory pressure
+take the same path):
 
-[1] https://lore.kernel.org/r/20261108-pvr-vm-bind-v2-0-730103d2cc9a@gmail.com
-[2] https://lore.kernel.org/r/20261011-pvr-gpuvm-immediate-v2-0-744ddc6644c3@gmail.com
-[3] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com
+  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_put+0x2ec/0x660 [drm_gpuvm]
+  Call trace:
+   drm_gpuvm_bo_put
+   pvr_vm_bind_op_fini
+   pvr_vm_map
+   pvr_ioctl_vm_map
 
+Fixes: ff5f643de0bf ("drm/imagination: Add GEM and VM related code")
+Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+Reviewed-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
 ---
-Changes since VM_BIND v2 [1]:
-- Drop the VM_BIND ioctl, async and sparse patches (v2 4-6/6); keep
-  only the preparatory patches.
-- New patches 1 and 4: fix the bugs Sashiko reported on v2.
-- New patches 5-6: fix the pvr_vm_unmap_all() endless loop (5 is
-  preparation); supersede [3].
-- Patch 7 (v2 3/6):
-  - Move the sync and the flush into the apply stage, under the lock.
-  - Route pvr_vm_unmap_all() through the same apply and fini too.
-  - Drop cond_resched() from the op creation loop.
-- Patches 2-3: rebased only; no logic changes; Reviewed-by tags kept.
+ drivers/gpu/drm/imagination/pvr_vm.c | 39 +++++++++++++++++++++++++++---------
+ 1 file changed, 30 insertions(+), 9 deletions(-)
 
----
-Gyeyoung Baek (7):
-      drm/imagination: Sync and flush the MMU before releasing bind resources
-      drm/imagination: Switch the GPUVM to immediate mode
-      drm/imagination: Stop locking reservations around map and unmap
-      drm/imagination: Fix UAF of removed VAs before the MMU flush
-      drm/imagination: Split MMU op context init and fini from allocation
-      drm/imagination: Fix pvr_vm_unmap_all() hang on unmap failure
-      drm/imagination: Route map and unmap through pvr_vm_bind()
+diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
+index 7640867ed276a..cc7789a580661 100644
+--- a/drivers/gpu/drm/imagination/pvr_vm.c
++++ b/drivers/gpu/drm/imagination/pvr_vm.c
+@@ -223,7 +223,7 @@ static void pvr_vm_bind_op_sync(struct pvr_vm_bind_op *op)
+ 
+ static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
+ {
+-	drm_gpuvm_bo_put(bind_op->gpuvm_bo);
++	drm_gpuvm_bo_put_deferred(bind_op->gpuvm_bo);
+ 
+ 	kfree(bind_op->new_va);
+ 	kfree(bind_op->prev_va);
+@@ -264,11 +264,11 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
+ 
+ 	bind_op->type = PVR_VM_BIND_TYPE_MAP;
+ 
+-	dma_resv_lock(obj->resv, NULL);
+-	bind_op->gpuvm_bo = drm_gpuvm_bo_obtain_locked(&vm_ctx->gpuvm_mgr, obj);
+-	dma_resv_unlock(obj->resv);
+-	if (IS_ERR(bind_op->gpuvm_bo))
+-		return PTR_ERR(bind_op->gpuvm_bo);
++	bind_op->gpuvm_bo = drm_gpuvm_bo_create(&vm_ctx->gpuvm_mgr, obj);
++	if (!bind_op->gpuvm_bo)
++		return -ENOMEM;
++
++	bind_op->gpuvm_bo = drm_gpuvm_bo_obtain_prealloc(bind_op->gpuvm_bo);
+ 
+ 	bind_op->new_va = kzalloc_obj(*bind_op->new_va);
+ 	bind_op->prev_va = kzalloc_obj(*bind_op->prev_va);
+@@ -302,6 +302,8 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
+ 
+ err_bind_op_fini:
+ 	pvr_vm_bind_op_fini(bind_op);
++	/* Drain what fini() deferred. */
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
+ 
+ 	return err;
+ }
+@@ -375,7 +377,11 @@ pvr_vm_gpuva_map(struct drm_gpuva_op *op, void *op_ctx)
+ 		return err;
+ 
+ 	drm_gpuva_map(&ctx->vm_ctx->gpuvm_mgr, &ctx->new_va->base, &op->map);
++
++	mutex_lock(&op->map.gem.obj->gpuva.lock);
+ 	drm_gpuva_link(&ctx->new_va->base, ctx->gpuvm_bo);
++	mutex_unlock(&op->map.gem.obj->gpuva.lock);
++
+ 	ctx->new_va = NULL;
+ 
+ 	return 0;
+@@ -405,7 +411,7 @@ pvr_vm_gpuva_unmap(struct drm_gpuva_op *op, void *op_ctx)
+ 		return err;
+ 
+ 	drm_gpuva_unmap(&op->unmap);
+-	drm_gpuva_unlink(op->unmap.va);
++	drm_gpuva_unlink_defer(op->unmap.va);
+ 	kfree(to_pvr_vm_gpuva(op->unmap.va));
+ 
+ 	return 0;
+@@ -427,6 +433,7 @@ pvr_vm_gpuva_unmap(struct drm_gpuva_op *op, void *op_ctx)
+ static int
+ pvr_vm_gpuva_remap(struct drm_gpuva_op *op, void *op_ctx)
+ {
++	struct drm_gem_object *obj = op->remap.unmap->va->gem.obj;
+ 	/* The split parts belong to the object of the mapping being split. */
+ 	struct drm_gpuvm_bo *vm_bo = op->remap.unmap->va->vm_bo;
+ 	struct pvr_vm_bind_op *ctx = op_ctx;
+@@ -444,16 +451,20 @@ pvr_vm_gpuva_remap(struct drm_gpuva_op *op, void *op_ctx)
+ 	drm_gpuva_remap(&ctx->prev_va->base, &ctx->next_va->base, &op->remap);
+ 
+ 	if (op->remap.prev) {
++		mutex_lock(&obj->gpuva.lock);
+ 		drm_gpuva_link(&ctx->prev_va->base, vm_bo);
++		mutex_unlock(&obj->gpuva.lock);
+ 		ctx->prev_va = NULL;
+ 	}
+ 
+ 	if (op->remap.next) {
++		mutex_lock(&obj->gpuva.lock);
+ 		drm_gpuva_link(&ctx->next_va->base, vm_bo);
++		mutex_unlock(&obj->gpuva.lock);
+ 		ctx->next_va = NULL;
+ 	}
+ 
+-	drm_gpuva_unlink(op->remap.unmap->va);
++	drm_gpuva_unlink_defer(op->remap.unmap->va);
+ 	kfree(to_pvr_vm_gpuva(op->remap.unmap->va));
+ 
+ 	return 0;
+@@ -577,7 +588,8 @@ pvr_vm_create_context(struct pvr_device *pvr_dev, bool is_userspace_context)
+ 	drm_gem_private_object_init(&pvr_dev->base, &vm_ctx->dummy_gem, 0);
+ 	drm_gpuvm_init(&vm_ctx->gpuvm_mgr,
+ 		       is_userspace_context ? "PowerVR-user-VM" : "PowerVR-FW-VM",
+-		       0, &pvr_dev->base, &vm_ctx->dummy_gem,
++		       DRM_GPUVM_IMMEDIATE_MODE, &pvr_dev->base,
++		       &vm_ctx->dummy_gem,
+ 		       0, PVR_PAGE_TABLE_ADDR_SPACE_SIZE, 0, 0, &pvr_vm_gpuva_ops);
+ 
+ 	mutex_init(&vm_ctx->lock);
+@@ -611,6 +623,7 @@ pvr_vm_context_release(struct kref *ref_count)
+ 		pvr_fw_object_destroy(vm_ctx->fw_mem_ctx_obj);
+ 
+ 	pvr_vm_unmap_all(vm_ctx);
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
+ 
+ 	pvr_mmu_context_destroy(vm_ctx->mmu_ctx);
+ 	drm_gem_private_object_fini(&vm_ctx->dummy_gem);
+@@ -750,6 +763,8 @@ pvr_vm_map(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
+ 	mutex_unlock(&vm_ctx->lock);
+ 	pvr_vm_bind_op_fini(&bind_op);
+ 
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
++
+ 	return err;
+ }
+ 
+@@ -831,6 +846,8 @@ pvr_vm_unmap_obj(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
+ 	err = pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj, device_addr, size);
+ 	mutex_unlock(&vm_ctx->lock);
+ 
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
++
+ 	return err;
+ }
+ 
+@@ -865,6 +882,8 @@ pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size)
+ 
+ 	mutex_unlock(&vm_ctx->lock);
+ 
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
++
+ 	return err;
+ }
+ 
+@@ -897,6 +916,8 @@ pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
+ 	}
+ 
+ 	mutex_unlock(&vm_ctx->lock);
++
++	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
+ }
+ 
+ /* Static data areas are determined by firmware. */
 
- drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
- drivers/gpu/drm/imagination/pvr_mmu.c      | 165 +++--------
- drivers/gpu/drm/imagination/pvr_mmu.h      | 123 +++++++-
- drivers/gpu/drm/imagination/pvr_vm.c       | 447 ++++++++++++++++-------------
- drivers/gpu/drm/imagination/pvr_vm.h       |  46 ++-
- 6 files changed, 455 insertions(+), 338 deletions(-)
----
-base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
-change-id: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
-
-Best regards,
---  
-Gyeyoung Baek <gye976@gmail.com>
+-- 
+2.43.0
 
