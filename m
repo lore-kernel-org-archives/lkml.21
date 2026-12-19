@@ -1,95 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715866;
-	b=LP9GuupivzQ2ZKNYuUfE/18Wzma0q/5NXKjYnRje8EOPWHedSb0sWfupKtj+kG9ESqAn
-	 G4vMcqszZ9FFNyXug47ZM8WyvtNHsstoitrBrEYRSI6JShws9qVlrinbioplNo+WTeI71
-	 NMGZzccNaWweZQ6hjQp6CcgdaJxgs+MmD0oduYFTxTC/HCd0ujz6UHp7Y6uoVCegwgzti
-	 3VE0E4CDQ2qx6hWb/uY0JNlSoyNKq+tSxP6i5mvOyU0WRM50ibBN6QQr2yuYqBEWeN0xr
-	 huagLJb3aTWhKYa3Je/bR5gXqjgQ7agQ/7R2z1LBSww51RJ6yCyBFeDos/bCflIXjRQ==
+	t=1797715873;
+	b=hjrmZiIQWaNfUzclxEkNZbPtPamiIadiawXg1yl23epsOFPXXRZt6WJFM3mlzPDGHeIp
+	 KZQh/9ucTCkFvg+Qu0VN34FyQKh4iFvJnKzHNITcdNk4p/vkI62WmbdtYjRQOt2v1YPHT
+	 ihjgDHL4CZ77rywaJM5cewgi1BE9nX7ZO/KPfcbxKTSIDd7dToEKirVbrFh0DsJnCWwrS
+	 HwxRXmOWgqxVfSz77smCkSU6GUq9xZaYgATSdOHHU4MYKwWG0SyXUvA/GauMiKOyh/Rho
+	 LSCH73KVVI5PcuSXhKezIDzs6trD3qxKtEEVGmjMPekBBJU0hqwjevL+iaE0nXRE0KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-	b=yHDoIRSzoWVgYHANQ74nUgd1kYde9FVV8+neiuWiTG5OiyLfIH8UZVu3fxswBCJ7K/Rf
-	 wzpPzeyuBKrGhwTQ4IL6ChR6pQ4nZPf0dHrUUtqV0iaVAuJOqmzeqm2o7VCgOkIvbqDaz
-	 9h5i5UIar5XD5zuH3Q1LkaM5LD2YlD80mzNADTwkzrDt9RnlWjs+r0pqF0yY4VSojAcb+
-	 yklX6tWRL07sqgar6MdOQ9We7tIJlpJ2XBCr7yLd7n8SvcHbnFQJKm0p83BnCmytA80Xc
-	 zQtkxgws0SHg3ZGWVk+AQe6tP5Xaf+Vz/bAmFAJquYKK11MJCHpdRCKrDCQEO7vB4Ew==
+	bh=AuTmp1w9yzmNCjTZMV6sSdFT9lvWxcruGDesB1df4WU=;
+	b=YvVzgf9Qvu2RDf9VMO+QcejyJw7Vr5USbQIQtgY+T6Nq1THPKl0Sr7MXvEajNz5Fc3m2
+	 PNNtV3aMQPSVB980lbHlzSluEjN30cv408jS0LgSVov/bakViaOylMkrmWGURS2gM0mZS
+	 n/VBIF6Gshn97NyxMDFshWC/58ujoK6op4q7XoETrzvfhvLItOdsrdz0CYOb+BzzftS6w
+	 wH0A3WTXOhy+3Ir0f6AWzVP886ly4Hqep7SSM6KUgn17T1GmvcmVTCju0GTmH/kDSBgfT
+	 Yzotqw/xoevkZuhe0l0ZC0IKx+lCpViGONnGzPS/XZc9BQwjzXWSxTPfcAGG3OW58Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hhPEeP/O";
-	arc=none smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMihpD8D;
+	arc=none smtp.remote-ip=209.85.217.45
+Received: from mail-vs1-f45.google.com (mail-vs1-f45.google.com [209.85.217.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8257F606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8257F606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0AB606A338
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0AB606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhPEeP/O
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7dd8fa8e291so229951137.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:31:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMihpD8D
+Received: by mail-vs1-f45.google.com with SMTP id ada2fe7eead31-77bf892b496so810482137.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:31:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797715865; x=1798320665; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797715872; x=1798320672; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-        b=hhPEeP/OloeZGjbWqe8swPUThYDz5kMjvib4RaJcs9E4jzO/q6VYawqeyA47jA4/Im
-         10xQpI5IeJqMNib0AiwO0biyB8jHeM4ryVzBPgtaaiTFNrRLgBwNZlcRbeeN+rIjYOAM
-         t/HEwGvMHoR437o494NC4dp5Qe0qRpgAd71hPLzgu+emMEv/WJxvhbwOrhallAO+wwi7
-         RSFAX4Tz+Zh+LNjBQND2Q/Z9icrgpJv2kMkMxyQK7RPucoEs7YY6zC4JOMyjsBERwhZV
-         S+ffuV4YUh+NWw5NOsffz3dGUn2PhxU0CgYjoBv5j3BTrcRND3Cv3fHiIZ+LCXy9Z5cz
-         2lUw==
+        bh=AuTmp1w9yzmNCjTZMV6sSdFT9lvWxcruGDesB1df4WU=;
+        b=gMihpD8DzBDC08ZK3k2Al5YIx3ERxqQjfpK0VSh0wktKRPSuPw6mE/VdBGUlDBNe7s
+         IBWpGGyPi76+MHAK+/joJVGNbZ/XUKRsESY7Mpczpm5RQbFn+VZLm8Qa0WA+m+E0/QTa
+         JVwKZhtD86Xh1U6VNCKVlg8mCd2qof6e7IvN+omQyulYCNDvkN+lB3gtQMk/ZBopoalu
+         jOaO0/FVayew0G467Wbjw3xZK40rt5pLPnr6kGbJ360s2wX4nRKPQHwezrSNTz/KiOzf
+         kNcNYInGN6YX84uIkk9QyUi9qop8Qkgl6MFYPB2giOuBvuwzkrBo6Ah4MzRjukkTAd2R
+         2b3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715865; x=1798320665;
+        d=1e100.net; s=20260707; t=1797715872; x=1798320672;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-        b=APqk48g64ceeYhmKPHX0/+SknwmuGRz87S8f9IST3S3i3qo720jlu36Bd3SBqyIY94
-         UhJqIx5bJiDqMnjHBqroeBi7Df3Be7xAHIWEoJm5myK25rZGsMIf4OLKbNsytO3sq52b
-         WzNw8R2GSRaPh7B9fMrpFE00xC4LlZ5KQA5cxW4d2Zv/odppn6gaZ7K2+TjhqurOxkMS
-         dL8rHAVQupDuj4Ar7SMcJROKYFTR3FaX9W6tmvFlFomIkl3Dn7Qguut/bYiIFZf512Do
-         43muGQlobjccDqKge2zBB9/PAB1RukqqazEnIp3r0D0ZHQN9E314thOR8xY++LiXxW1x
-         jtNw==
-X-Forwarded-Encrypted: i=1; AL+hErGAWuFMQ5jLfmP0KTzZfHWGlIdJPRsknQu7jA1wbb+YIZ5JIJSKY6nF4lbdwFDasSKhNiMnV3G0MV7EICM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGS0mIizgoU+pMvu9YOm7U3VgBArl0atpMdc3b/Du1rTJTIX4dt
-	YoP0+sQJbJam7EWl2fL5s0BxV6Hw2A5ikcrducj9qKQpG7Du2WcXtXvI
-X-Gm-Gg: AZFdTZe3QVKwesXJjArhLF3dM51sfERkF3VQpnORTv+/NXvjUeskBZy111Qy+rVShlm
-	/oluYD1ID5xorhy8CZpf5z1nTla8DiLGC0tI5mDb0/5ycoS9psxQ/p4XFoNxCY2je6dy+m89J0z
-	1Oj+yMsKnnRwM1J85iH56ZHo2Yu7vI4lwFw4JKplJw7exajhknWZPr6G3p+2k+CCmkB233+Z72t
-	kfF2QkkJVqGpKkHiAEloIf+iFI6OpsIcpKGJglGMF2BzyrPHo4lur/8PxKnB/ahxcxAFWVcFO5o
-	oxdt9MKXaLILi9gSAC9k967a5ofLVzd3xYDx2B72r34jYbr6El4i5AnBcftVHFAwNiOxRuYXxii
-	pljP/N/RLmFeWIr+f/A06CElOpdvdt3dwOvSLYVHaS5xhtlyc8knX89F/GlkAlFT2nsA8QjcP4u
-	y2Z5t0IPogFp0TrdiAQLONqqL5JmxLcCa9FvRhFXtd+5ItXIkOS6m8Ta7ykcUlZo/CH1AS+ar+1
-	Ivd/dMRRsUd9qP1/8vcfbBJJqVLVw0hKdllGWtUaeM1H0HTbSKvffjcDMbWzhZ86CfkFK9RcJ+b
-	66u92DzgCOFLoSdvbo2Jzo2+9Dzu7LNMGSqPlBmrRP+g3WqLwuqC8UFgzMG5Fbe+3EMEPXN233n
-	h0uEq6kMXqrYGPEg9nMQ6t5uEZRW7XD9MrT9APohuquieWBNG8CK2a6zjed2skMvBDqIZis/O1W
-	da1Q==
-X-Received: by 2002:a05:6102:41a5:b0:7db:30d6:defc with SMTP id ada2fe7eead31-7dd930bdb55mr595910137.31.1797715865449;
-        Sat, 19 Dec 2026 13:31:05 -0800 (PST)
+        bh=AuTmp1w9yzmNCjTZMV6sSdFT9lvWxcruGDesB1df4WU=;
+        b=elmwtSXQoenUa0yFaj36HskNSB9v7S3epUJaj3cfvkLlOdk1zFrIVAOk0xzVn8z7ct
+         t5EuT/hkTU8gHaFDPzACFUyL7JZoLUNeS0l2GQFsHaPVfIiRoTXaahFK22kPflJMyafn
+         wbVZ3l8A7GSn2kEGVLEOVIuCSpvOODWpojauNWmxUaR4pc+ck0DCIZmJF9z70Pzx7lB+
+         YVqqV9YIy4jNAXlfp4kgMcJp7yKEhTY2Opgm8uuL7rQttdTxfJhttHrVzNKWSx/Jhgwn
+         PiMsM8Xo09C1daIWyRCIy7K0vStkTGB67PIFN4qdMx3+0lSGunQxYFe9XxstiiabJW89
+         Vnag==
+X-Forwarded-Encrypted: i=1; AL+hErF8jVgv+KQ5akOrGfkH+raZttBauDhiKkY+SdcOzXRwZ75A1AJ7Lz/8kV4SOlzgzOs6T3AVy4j4l0N68as=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXguERjBF2dE7ihBxeXtdH3cVsGCL2rouAgcWSq2hW3cjGRTOV
+	kesH+iw+rCbpHWMP18sihzrz8QR5yMJSitsXnU/KBQb2utj35eznLFEu
+X-Gm-Gg: AZFdTZdLr51Qd60vZHlLqU+s9PZ5/klH/IiYPZQctkVfZ+LyylT8ExykWXKSmoM6Zqs
+	XywgAYpTmJMAGB2ouliha+A8bXvXwF16XRq3gjV1k5C1nC7dLRukv6unb/eKRiUVF0ZeGoQuXZC
+	mtdOtCPWZx2Dajw0GEREkj7vue7sUi05mursZ1/qtQkDE77yn0BfimE6EhHxqDnO4pz/3xzMpr0
+	SuPNPSqTLI7AISvAfnMwax+CocWpysHHQnAGnplDhUHGrub0B3H2zg4v+bGjLaFGGmZadR647Z0
+	z8fSC57xgQsl+Q1RDchpDnYA0qd/3wXMNFONGzTW23vW71GeON/G/O4y5z0LO3m49vNkXaL41OX
+	KtgNRi6B0hPB7tZd1bwCCkzVGwjjA+NmCkVo08XpZjbsCerukJDNdmxQsQo4Fi6QCXN+tmRMtRE
+	2fudbwJTyv2FKZ019uLXvgT7y6iFA65Hrfg6A2JRIPNE86ElHHdm0fgoxPP8sqrBkWFXupTmHdW
+	CddCNEnj/byAWm4dvJy3IxMK+mMpqHoDnf+03D9aOnjuZ/xp/Ve6lfwpNoi0oK108fz45rgvYVy
+	mzRWMKZC4lR74UgJnB5AJeT3hZrYVKyt4tIA0GjxRLSuKeQP7XWPW9b8QNb8VCaw5UW/ntqXfGk
+	gYlqUv/+cv52W3JxBtbEcIqvE10ZS3RakEoxB0wj2Km2tLI1WV3tupr5af31wA8oO8Xv4FVZz3i
+	zTisooRT2WsxgIFxmiAd/cmmU=
+X-Received: by 2002:a05:6102:1499:b0:7dd:76d0:3a9b with SMTP id ada2fe7eead31-7dd909517c0mr664587137.29.1797715872513;
+        Sat, 19 Dec 2026 13:31:12 -0800 (PST)
 Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm800238137.9.2026.12.19.13.31.05
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9037a2c1sm762237137.2.2026.12.19.13.31.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:31:05 -0800 (PST)
+        Sat, 19 Dec 2026 13:31:12 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH] libceph: allocate osd_primary_affinity before updating osdmap
-Date: Sat, 19 Dec 2026 21:30:53 +0000
-Message-ID: <20261219213053.21970-1-davemadmaxxx@gmail.com>
+Subject: [PATCH] serial: pic32: avoid freeing unregistered IRQs on startup error
+Date: Sat, 19 Dec 2026 21:31:05 +0000
+Message-ID: <20261219213105.21991-1-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,70 +100,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In osdmap_set_max_osd(), if map->osd_primary_affinity is non-NULL and the
-kvmalloc() for the resized affinity array fails, the function returns
--ENOMEM after having already freed and replaced map->osd_state,
-map->osd_weight, and map->osd_addr with arrays of size max, without
-updating map->max_osd.
+In pic32_uart_startup(), if any of the three request_irq() calls fails,
+the error path jumps to a label that calls free_irq() on the IRQ whose
+registration just failed (e.g., request_irq(sport->irq_fault) failing
+jumps to out_f and calls free_irq(sport->irq_fault, port)), triggering
+a WARN for freeing an already-free IRQ.
 
-When called from osdmap_apply_incremental(), this leaves the live
-ceph_osdmap in an inconsistent state where those arrays do not match
-map->max_osd (and are smaller than map->max_osd if max < map->max_osd).
-
-Allocate the new affinity array up front alongside state, weight, and
-addr before mutating or freeing any fields of map.
+Add separate labels for freeing the kasprintf()-allocated IRQ name
+buffers so that request_irq() failures only free the name buffer and
+previously registered IRQs, while kasprintf() failures still unwind
+all previously registered IRQs.
 
 Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
 Found by static analysis; compile-tested only.
 
- net/ceph/osdmap.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ drivers/tty/serial/pic32_uart.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 619e61ae..46cbc5b8 100644
---- a/net/ceph/osdmap.c
-+++ b/net/ceph/osdmap.c
-@@ -1212,6 +1212,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- {
- 	u32 *state;
- 	u32 *weight;
-+	u32 *affinity = NULL;
- 	struct ceph_entity_addr *addr;
- 	u32 to_copy;
- 	int i;
-@@ -1223,10 +1224,15 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- 	state = kvmalloc(array_size(max, sizeof(*state)), GFP_NOFS);
- 	weight = kvmalloc(array_size(max, sizeof(*weight)), GFP_NOFS);
- 	addr = kvmalloc(array_size(max, sizeof(*addr)), GFP_NOFS);
--	if (!state || !weight || !addr) {
-+	if (map->osd_primary_affinity)
-+		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
-+				    GFP_NOFS);
-+	if (!state || !weight || !addr ||
-+	    (map->osd_primary_affinity && !affinity)) {
- 		kvfree(state);
- 		kvfree(weight);
- 		kvfree(addr);
-+		kvfree(affinity);
- 		return -ENOMEM;
+diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
+index a645b646..e3bf6bae 100644
+--- a/drivers/tty/serial/pic32_uart.c
++++ b/drivers/tty/serial/pic32_uart.c
+@@ -498,7 +498,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_fault, ret,
+ 			pic32_uart_type(port));
+-		goto out_f;
++		goto out_free_fault_name;
  	}
  
-@@ -1249,14 +1255,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- 		memset(map->osd_addr + i, 0, sizeof(*map->osd_addr));
+ 	sport->irq_rx_name = kasprintf(GFP_KERNEL, "%s%d-rx",
+@@ -516,7 +516,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_rx, ret,
+ 			pic32_uart_type(port));
+-		goto out_r;
++		goto out_free_rx_name;
  	}
  
--	if (map->osd_primary_affinity) {
--		u32 *affinity;
--
--		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
--					 GFP_NOFS);
--		if (!affinity)
--			return -ENOMEM;
--
-+	if (affinity) {
- 		memcpy(affinity, map->osd_primary_affinity,
- 		       to_copy * sizeof(*affinity));
- 		kvfree(map->osd_primary_affinity);
+ 	sport->irq_tx_name = kasprintf(GFP_KERNEL, "%s%d-tx",
+@@ -534,7 +534,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_tx, ret,
+ 			pic32_uart_type(port));
+-		goto out_t;
++		goto out_free_tx_name;
+ 	}
+ 
+ 	local_irq_save(flags);
+@@ -556,14 +556,15 @@ static int pic32_uart_startup(struct uart_port *port)
+ 
+ 	return 0;
+ 
+-out_t:
+-	free_irq(sport->irq_tx, port);
++out_free_tx_name:
+ 	kfree(sport->irq_tx_name);
+ out_r:
+ 	free_irq(sport->irq_rx, port);
++out_free_rx_name:
+ 	kfree(sport->irq_rx_name);
+ out_f:
+ 	free_irq(sport->irq_fault, port);
++out_free_fault_name:
+ 	kfree(sport->irq_fault_name);
+ out_disable_clk:
+ 	clk_disable_unprepare(sport->clk);
 -- 
 2.39.5
