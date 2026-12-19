@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797711602;
-	b=IJInx3LU7Zvaav1cIOThva3eF5HLW9vMcsRRcbLUraa3/9aOmyyBVFfD2S6VNGzqxA6n
-	 fYSvJG7njeQ6IIiwSxt2B5mJQfP9J1aFqEQIfZtQhYqb06eP7pZSIzbkVI2WTk54AKJxW
-	 GE224VnKp2Q9ZexMFyeL4/N/tmv8Rjqnle4/R6SvQWoIeX4/UFAAe1UdRl/jYL1NS1ByE
-	 VXNzPvJ4tnZ4i56adaN3gohVu5pGqPv61nOGwmnBa0D79fZolGHBwRWBkgFaeTDClZ08O
-	 aA3tVBOti/foizXzK/YnkuWhD7587fiXNWnzedrQvwjO/gN56Qmg019u0RqoPTnbvKg==
+	t=1797711606;
+	b=rtjM4MMBhUbRwzaxdbXVKN0/CJhOumB7Va8iNi5GH6WrJTc1CCSMAFlV24Sk2Sgym2wl
+	 88oqdtpgo3zXaeiyRhap9mBWujvWH4ViKXqJef96p4dU4demYpoheQTHY4DnrL6kdK0Rc
+	 ZQ1aJujTzs5tlQh/PTHvIA1DGw/FYWKZYgeBpDYFHvwapaLLEx7UGDZXfU/pM5AIVv72S
+	 EYJ9Xmc1pUPQHWiHU5iY4lN4Y2URBKuXxV076xLovkqCezCILAOnoNRhmDInDFow4KQAl
+	 soZSnYQZZLXezQQTeW42QRqAK3tBHf1xyfdLYt8PCtoGrwX/AvKgAlxdVZMaAb2BFCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797711602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=tw7FZ/hOCnn+hv3ZbNUo9YJIRNpIA8iNWB9AVDhf4DQ=;
-	b=iX14ZwM7bUoQ+Kzv7ge6buSN1VFCAjR+Qr1sX4LlJU5+9eiLqdNT2twoARcKxsopTIcu
-	 H0PJXoTV2cBaq836KvAQzlAjUtDKsyb4TxA9ge1f94mjdOCnWhPUsraYJ9HM+92o0RESJ
-	 kT9khMvfLV9At8ADIPxDB/tIAhbxDHGByzTLzmlhGc4A6UY2FA+vW9Pom+IB6IO2IQhb3
-	 3THaQjZxW3XoQy6i322sqytIqInzxsKzaJHwx/ADLhlZKB6H9J8wbweETgblHzS7bSECK
-	 aTxORnhQ0vkTsmXTTBfQB36q5utfIFPh/wrrWald17wtoTDpX9N/TjS3FNVudJe1MHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797711606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=EKHVA16KoiCJ7FLmq9066R4Yy/gEXMHivjQsWIqbW6s=;
+	b=SzvQZ7Dd9WBdI/z5LE7c+iSoTL71yst69/lv88UWRO/7ojib33yBPtqD3uXZ3NsEEEXv
+	 6vGkHiHX0DHkCBLsq0OHhKkAlfwpPftEsFu/oN2t6A9LFTLTRABJOW/CVYHpIOwg1bFwq
+	 eEFOf1tHDro3xxIl+i5vV+pMoFfbYba8Yq206cWuoxI74AWsDrHDsklwmh0p91qIuEnzj
+	 RnAWNPu1/0nMpvEo/hN0bas0BHXAlRjrnv1zKQV6s6XHUNgaKupkxa5M5ho/QTFyRzPP+
+	 4oDo6ZaTXNb0/Y+KlFNeFAuzAzEY/sSCMitrHqnlDzyUyPuUapcI5zLD42aDj1O37ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E+TqxcY0;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BclvsXK2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F23606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F23606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA8B606A332;
+	Sat, 19 Dec 2026 20:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E+TqxcY0
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b028238edfso4375831fa.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:20:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797711600; x=1798316400; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tw7FZ/hOCnn+hv3ZbNUo9YJIRNpIA8iNWB9AVDhf4DQ=;
-        b=E+TqxcY0LUCGH7QxPGLVPjMP7CBsrbFzBbSHMRk5TZiwPdNLIsW4FGoAdd/oG1z7pF
-         H3sE4mULqOolXTkLRv84SGmmVblNAxt+sZ2yjyHL2jp0Uf5qMNuZmRTg3xkPhw2CHoSc
-         HvhEo4iidduYYQZ+JTF9D2pK3fiZiFR5EeFgpNNUTxFPdkNXZuEDl5M2fV/0+bAMhG+q
-         149fnmqwu4Z0iF/DUKzLUKzPCU4eEBd9+sN89ntnETxJo/3NREneM+0pxHsH7gwsJ92y
-         mj6NDVJ0/FMcPlFwrjO+h3mfBY2EVPsqYz5x4InNkfvL+Q+KzVxDZlfyfeCWArT3GPUn
-         AtlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797711600; x=1798316400;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tw7FZ/hOCnn+hv3ZbNUo9YJIRNpIA8iNWB9AVDhf4DQ=;
-        b=pG7ikXvWd1wfcTclcBX1Wyuui99vE52owDQWEGqz76zAWjK7UxxKFbn2u2m9vJr0fr
-         zeb3HN3pKAt7Yb6XfQjZEkr5JqGoc0UuE9fl3d13/V1PElPZSChsdXO7uU2D8aPGV19Y
-         +ZRzAUrsftemVVPuc6ce6SM1HuEdKZ+rxO0OSy5aNCDsAU6NfSg5RsvzeVoqf3FnsZoB
-         nrtJTzk6ZfxZ5WtI9VNVcAU2pvLg4JsmJz7ri4Unx7er6F4SYwAcSQ0ZOJhSOqXShgHB
-         XFNwe4D2jZS1XQZMpnR43xRevAX6rNjFj3mugi1ixJ7WaTIpUw3gKVePOEDZxRM4mBSM
-         QN1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHIOv+6u2jeTcxjAXlFm8+3gi5iWwaj3VNRwtDB5gen6l4UD8ZT5QaPbpYBUBT0D4Mxu9w2SBVeM8Q2Mtk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxCJae1jYu89nWJLslTB/AcAelLPc8+JGL643Mp72OXyRmGXpZ
-	gas2SkfrXekqwm3/VaN14YOsSGTdiTa+yzBvCMLYfbAq2txDVzkJVv/7qNWoe+WEZZk=
-X-Gm-Gg: AZFdTZe07md2WXWgxhE7r80NlnrFIJ+iOAfJFyon+HufxO1Y+0weVwHfIEIgu0sRNE6
-	SKbUAbt3PkjPdWboVNit60/nHHwK/SP+tJr0yCAD+xcMYTt0qRViGW7QMUjbTefTl01TnOuJuCM
-	dpEqTp9W6cRJmyjMG3+aqRbWaSQepP9OxEijbfPZygR2QVGx4u9oYYHcuEO6lRpTTsByWo6VCpk
-	/X5G68HIKfn1AoU/Pc6sRmAlJ//xZ4q4/x1JDfi9v/VXXlaoBdhKYGuZNpPjKsni5rbDp6mPEXB
-	rXo2IHo1FCWJTQ7IZv1GHKc8Hjfpf+G3zttO8z57yvHe7TorR/X1I9023MQjZGGq+NQxO5Yj4FV
-	8W46x2YTFrYkwQ/ShAJpSAvC2M8rEmrYgX6WPnfUlwC4Bek2zMXAyT2YvfmVY/gCXlFjufee9Mr
-	euOC08pMRRW0xH//V6sljvKWfXj3KsEt4BNvufwKa81TdvPj9bH6cC1ULU3X27Pt+ejTAzS3V1S
-	/BeLl6iaq+v2wIM8AuMYA5VQSGnlPECccizpmDF5dRh3vZx541jCypQ5oIhOGS2CBhGb7gOWKGu
-	8QxrGNNFsbBvo24wK0nagToEbwTE0kjPyegbUC8HdbyhWtnKUgh/Brxb69Os3DKM+UnJGzYhwqW
-	QLTluVtYoEI4Z8Bef2YDjLubRlJvd
-X-Received: by 2002:a05:6512:86dc:b0:5c5:834b:9044 with SMTP id 2adb3069b0e04-5c5834b9331mr455036e87.2.1797711599922;
-        Sat, 19 Dec 2026 12:19:59 -0800 (PST)
-Received: from [192.168.1.102] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea0922fsm533023e87.48.2026.12.19.12.19.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 12:19:59 -0800 (PST)
-Message-ID: <c6dd0eca-3a18-42c4-a9ed-9cf01b13ff33@linaro.org>
-Date: Sat, 19 Dec 2026 22:19:44 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BclvsXK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F7A1F000D9;
+	Sat, 19 Dec 2026 20:20:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797711606;
+	bh=EKHVA16KoiCJ7FLmq9066R4Yy/gEXMHivjQsWIqbW6s=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=BclvsXK2ccXuE3iTopB+C2NE5bU/Ru/6WgxViNaq6u1LPdVeP8KkAtiaHh4mzrDU5
+	 TOXZCfmeEtfGicgyY+EpwuYoElQqkzztszV/nY0uw3Slbl0xW/VllN1Du0WdSzBNcA
+	 Rh932qvLg479d5pWW8nGY4ky7Zgzkw1e8fvX7in7/yiB4uBytC8dMeooPjKYQibbl3
+	 hqMh0tmj9HZwLRbKaax10ArJlD7fQSVk8tMrLWlUtYVoj74H39Z5ptfjqeGQz79hs1
+	 YCztIpuJqRJ+J1N3Aak5Wgi3pP+9asrUzXEu+M/ZG4bFJcDS5buNSgbk3myYEYIcI4
+	 V+hm2oq574biA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D2039D0C9C;
+	Sat, 19 Dec 2026 20:20:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,61 +53,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem
- for Hawi MTP
-To: Tyler Baker <tyler.baker@oss.qualcomm.com>,
- Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
- Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com>
- <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
- <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v10 0/7] net: macb: implement ethtool set
+ channels
+ count operation
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179771160475.2462438.6459459948826899417.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 20:20:04 +0000
+References: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+In-Reply-To: <20261211-macb-set-channels-v10-0-c64d63c6c722@bootlin.com>
+To: =?utf-8?q?Th=C3=A9o_Lebrun_=3Ctheo=2Elebrun=40bootlin=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: conor.dooley@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, horms@kernel.org, haokexin@gmail.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, nb@tipi-net.de, pvalerio@redhat.com,
+ vladimir.kondratiev@mobileye.com, gregory.clement@bootlin.com,
+ benoit.monin@bootlin.com, tawfik.bayouk@mobileye.com,
+ thomas.petazzoni@bootlin.com, vineeth.karumanchi@amd.com,
+ stable+noautosel@kernel.org
 
-On 12/19/26 03:16, Tyler Baker wrote:
-> On Tue, Dec 15, 2026, Nihal Kumar Gupta wrote:
->> Enable the camera subsystem on the Hawi MTP along with the S5KJN5 sensor
->> connected to CSIPHY2 through I2C0 CCI1. Add the camera master clock and
-> 
-> The S5KJN5 on the Hawi MTP is not on CCI, so it fails to probe here.
-> It sits on QUP i2c9 (gpio4/gpio5).
-> 
->> +&cci0_i2c1 {
->> +	camera@10 {
-> 
-> This wants to move under &i2c9. At 1 MHz the bus also needs the TLMM
-> strong pull-up, "bias-pull-up = <2200>" on the i2c9 data pins, which
-> pinctrl-hawi does not describe yet:
-> 
-> https://lore.kernel.org/r/20261219011332.67049-1-tyler.baker@oss.qualcomm.com
-> 
-> With both, the sensor probes and streams RAW10 4096x3072 on
-> next-20261218.
-> 
->> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
-> 
-> Outside streaming, runtime resume of the sensor fails with MCLK2
-> stuck off. The MCLK branches need TITAN_TOP powered, but the
-> cambistmclkcc node only votes for MMCX and MX. Should it also take
-> the camcc TITAN_TOP GDSC as a power domain?
-> 
+Hello:
 
-This is a well known problem, the working solutions has been already
-presented with no further progress or discussion:
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-https://lore.kernel.org/linux-clk/20260331140142.892579-1-vladimir.zapolskiy@linaro.org/
+On Fri, 11 Dec 2026 18:12:26 +0100 you wrote:
+> Add support for changing the active number of queues.
+> Tested on Mobileye EyeQ5.
+> 
+> If the interface is running, use context swapping to realloc rings on
+> the fly. To avoid introducing bugs with stale ENST config, we first fix
+> how ENST config gets applied.
+> 
+> [...]
 
-Like in the series add ".cc_gdsc = &cam_cc_titan_top_gdsc," to the wanted
-camera clock controller.
+Here is the summary with links:
+  - [net-next,v10,1/7] net: macb: move macb_tx_complete() ahead
+    https://git.kernel.org/netdev/net-next/c/a9e24bbf309b
+  - [net-next,v10,2/7] net: macb: reclaim Tx frames before shuffles
+    (no matching commit)
+  - [net-next,v10,3/7] net: macb: shuffle empty Tx rings
+    (no matching commit)
+  - [net-next,v10,4/7] net: macb: trigger transmit at link-up
+    (no matching commit)
+  - [net-next,v10,5/7] net: macb: cache ENST config across link down/up
+    (no matching commit)
+  - [net-next,v10,6/7] net: macb: implement ethtool_ops.get|set_channels()
+    (no matching commit)
+  - [net-next,v10,7/7] net: macb: distribute evenly Tx SRAM segments
+    (no matching commit)
 
+You are awesome, thank you!
 -- 
-Best wishes,
-Vladimir
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
