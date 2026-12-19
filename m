@@ -1,80 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797683377;
-	b=1Eod89kwHDGm4NBFAH7HkYhTFqhaKr8AnVAjknsW+5gc2TK2LPm9/Eg2YppHbZa8XlgY
-	 3wHWtvsa0RMagITVAmzO3Sw2FnmPumsFANlrZKrUX9gaW12WudHmGNCpeifyj8SEkUQKX
-	 RCQuFZ8BwfoCavnHa85NRmRJQtUopYkOvBIrINdHAmatqHIsy6trUyHXeW76chSYVXY4S
-	 S2aUv6aclD8SyAiLwL4i7smvEKghxJRsU9vgXyFgopBb6HXrUKQyZzcZt4nARV/YAgcDk
-	 fVy0hCcR3/OCQmz7Islhb85ruQyoPmFSCYRIrNQEoe8AJWUqquhnf0hsclWUUSMSxog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797683377;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=z/e7iyMOzDwlSy53ugaga+c7OkMzSF1ws/+HAqCbv5w=;
-	b=WAy4N5HZhYbQHHyo2H/3v4wyoJlZv/SCVXjMeGg48Fy6nmOcq6QJebUa6GWNPI5H8fQd
-	 NZKK8FdeKiFMh4SbcVutLImVk9ZKCFJ4EHCAkNIhsJ39tryy4Y3HvYWDdZAM4GKes7VSA
-	 Os2FTrn7BxSPZR5a/1yvuj/4JKdkqKkEsBlY8TlGAvkeFSmG6D+Zw5jjyIRvnnjhO37eS
-	 DFSZCKhq3KJg4ulLxVuoKOK45V6z7+w70MZwqISu0jQJgaRvdeTbpIURnHo5MYgJognYZ
-	 5zEyHN37w3kPiXPC+WrlEkm/fJsoGDQve2TxGdehvhERSGXBwTUZdJZLYXu60I4I85A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRWhMKub;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797683913;
+	b=brfHnuUjxPGe1i18LBbF1uxoxJPQ6MeedpMbo7NbnUJToBebQFb3geD7Z8vhYxD2HuhC
+	 4yGIFrJmtLZTdr7ooVfGe76lIuZJk8Zpi53NEbuPoCWj5tJd8zYicg3y5Znma4v0CtM1o
+	 6hIrsIOuc7pLvZubvsmnbI0mTOeJACHyVCqEjP8SUMEGidhSd2xDhl9ulmwVLKIo9P9en
+	 DC+M07r7TK7935z8r3SXZFNC7gjh6lVKri7aXMDZksJ3IkJd5suhir2s4HHN0I+BMF7d3
+	 Eza4aPS4EfQQQnaTjXDrAsG8b1qQcVeTkKF9OuZV5G8+D2y05Kkco7eMFb1mcgyHUVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683913;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
+	b=wspEHByYSSd7x43ZXUrt5cdGkqjFTlbKNMXVPJiqy7HrVQ/8rC5QvdORO67Ipb59UxKz
+	 ZyR3nbLT5df5WtUyQc78zT83xj1w2quJizJblVNIozQbCWnI2ByASJbwcbqmtq4HLvQxL
+	 SqT6O6mQvDM3pO7RxPINFZpOkgjLEUJ0igSHF3/mPJS2pDsuN6PgE3ssVW7aVpCneaXbU
+	 Vnwfi1jw6w5+pfJGVCIuYOuztBUB+40hTL1r9tra0d1T0cYeDbPuqtjpHIdihxtKxEOqb
+	 9rUPrPVeppnK+lUXPAHeF8le6soBfmtTU9ZRfKTSBU9lHGvdjIJ7TUC4TcJGZds7zgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF263606A32F;
-	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCF2606A32F;
+	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRWhMKub
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797683376;
-	b=T3WC/A/1OORKMm1BCl5pwFoGMhiSnmWWFr8VdtwH/sSWJWdx3dI00ERaFVBiCHzBvpvU
-	 JzCbfEE0jmkjwhs+J0IiDhEJGLzI1WOsF7gN6S0/ZhWrExSB/ag9wrmnuB8pLitEQBkSb
-	 ZltvrkANNjJrMPIrUlN6i1tB8qXZJg0lOTwMLf6X4/SoPykhKA2tHduYaXgNznrkJukr4
-	 kKhwy6MQU5z5zs15f2IJpO3RU/DK+Ns/A9olDccPwEIRLtdLDHh6O1C09ROoLm0C3Bxta
-	 2P/BXQKdOoyMJDIjwANMVdujAOO5boxLMDH0mTocAE9yDF1ownS+Thw3f/cAFdnVeSA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797683376;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=z/e7iyMOzDwlSy53ugaga+c7OkMzSF1ws/+HAqCbv5w=;
-	b=xN5Ktnb3IFjqeTqCjALnFwtKaZ5BmhCwglXFLeYr28brO2k/og3eC6NPYz43SibrhqVK
-	 Kq6Sk8MVRL94gif3EDUZjQ3mr/qLQ7sDr/kChkYP0NuSyAZE+e0VLuXw42TEUonyddNrZ
-	 fA7EbYuOMY2sy/UcXwtlpMWuI2K9Aef03r3fAFCB1cZka9bxe4U5Pid0Tf56Nia92mx7r
-	 XlPvVMoF5j/RdX4mcGlG3Bc3wPktkk9DjKgFUjIAvG87lXqYZxagDcd3tnaeIN6GSrCcU
-	 +/dgnOwSuQEsFHQGPPaN1tN/q9nnxvpcGVPcrI5liU0QS6+vw+5UuGemzBdhm8mvzyg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A6D41F000D9;
-	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5969A1F000D9;
+	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797683376;
-	bh=z/e7iyMOzDwlSy53ugaga+c7OkMzSF1ws/+HAqCbv5w=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=eRWhMKub8BYI2hjbEisipcNZjA2+j6vWtkuD+zLnTDEwHJC76prbQi4hIp6mAz7/N
-	 F2UQY4Xm9lGZCGldoYNa/tc/9fPM9DjzpuTy7fhkzvJ3WpQ0XyooBp/gToyu8YQyIZ
-	 3VIsoEVmu8ntd+cUn/usKg6xF5aUVHUo3vpuo4VUxPu3DHP7IYU2k3yGvjgg5SBm3T
-	 ceVCnrdxSDzdGg6DYO7Xk6p9sfIp9ZAwBvRit2MVvEcCaf7jRkudjKc9gh9TlNOJ9e
-	 9Z0hkRNnVVoyPTlINKPaM7Sl6IqSCWCB12lxBbC82ztKPZgxVwkE+vinhhw4ajIKRo
-	 9q3vDsbQ/QoUQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F8B95588B;
-	Sat, 19 Dec 2026 12:29:35 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH RFC nf-next v4 0/2] netfilter: flowtable: expire stale
- direct source MACs
-Date: Sat, 19 Dec 2026 12:29:32 +0000
-Message-Id: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-0-2a13a3149ca8@gmail.com>
+	s=k20260515; t=1797683912;
+	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=k7Mggy3nK7jfF1zsKZ1r4w/MXCMwgnYZV676eceVGDrguGH+4ZqjbPKTRwch2H1N6
+	 w90yc1rqGPRNGqiIZLbIfWI7TOTle+tFpbtjT3sbSiFw1RWvmATFmCuo0nFiWJGtkt
+	 POy/jPsu9fdL8EhAFn9AjHEbLeIiObANzPxVLBj/jXC1TYtltSd9BA0yZwCmlFSuk9
+	 jWscHK8RP+qntCjf3E0s/DKwsGvYVLBMfN4sXxMvsnn4ghhrPwV75oQITW6bAsxfja
+	 9I5PmNLYqoQosWJ1amsEPFOyD3k/Mpl985slLZtDZpcU+V8m1LBM8hZ3N8NjoGuqa0
+	 8BoVgIdJxkcYg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xethm-0000000DVRS-1O3o;
+	Sat, 19 Dec 2026 12:38:30 +0000
+Date: Sat, 19 Dec 2026 12:42:27 +0000
+Message-ID: <87y09lmogc.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Kajetan Puchalski <kajetan.puchalski@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
+In-Reply-To: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
+References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,107 +77,202 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XPzU7EIBAH8FfZcHa0DBVaTyab+ABejQegQ8ump
- ZuCdc2m7y6tHhpP63E++M2fK4s0eYrs6XBlE80++jHkorw7MNvp0BL4JtcMC5QciwqGpCQWEBy
- 4fvxM2vQEg7YQP8zgE/zu1VBiWQkkFFJplrXzRM5ftktv7PXluPYyEuiS2PvPPBMnsmk9t06Nj
- gRm0sF2a2t0zluv+4f8KukWOPJ6Xet8TOP0tf1g5hv/77AzBw7SWvFITskc/bkdtO/v7Ths4Wb
- cuVze7iIUUDWIVNXONJb+umLvqttdkV0UyihhRFkpuXeXZfkGEOerUNcBAAA=
-X-Change-ID: 20261208-mt7620-nf-flowtable-mac-submit-20261209-424832e2367a
-To: netfilter-devel@vger.kernel.org, 
- Pablo Neira Ayuso <pablo@netfilter.org>, 
- Willem de Bruijn <willemb@google.com>
-Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- syzbot@syzkaller.appspotmail.com, Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797683374; l=3547;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=ziyqD5yw0S+0KAzLEydbpTiI43TM+2UJA/y3vQodtBg=;
- b=GepeOW7CJeMqpH4HDTu3W4Zy9qiHyTR95GGwaS8EvdIq20daLtnbYtFKbFZRKBN4TX0U4Q0pl
- 7F26/dJDM34CtSkpSffIi8PxYg88sIpEVpZbfHgj2c460KaSYVHEcDk
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-When a bridge changes its MAC address, an offloaded flow can keep
-sending frames with the old source even after the peer updates its
-neighbour entry. The same cached source goes into hardware rewrite
-actions.
+On Fri, 18 Dec 2026 16:16:20 +0000,
+Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+> 
+> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
+> guest writing to a field which should be RES0 due to a particular
+> feature not being exposed by the host can observe the write taking
+> effect as if the feature was exposed. Specifically, on a system with
+> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
+> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
+> instead of receiving injected undefined register exceptions.
+> 
+> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
+> depending on the VHE layout, and apply the masks in the
+> vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
+> 
+> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
+> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> ---
+> 
+> Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
+> 
+> * Reworked RES mask construction to use the proper FEAT_MAP machinery
+> * Included applying the mask in vcpu_read_sys_reg
+> 
+> ---
+>  arch/arm64/include/asm/kvm_arm.h  |  1 +
+>  arch/arm64/include/asm/kvm_host.h |  2 +-
+>  arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
+>  arch/arm64/kvm/nested.c           |  4 ++++
+>  arch/arm64/kvm/sys_regs.c         |  4 +++-
+>  5 files changed, 44 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
+> index ba0062849be9..6eea4da2ccd5 100644
+> --- a/arch/arm64/include/asm/kvm_arm.h
+> +++ b/arch/arm64/include/asm/kvm_arm.h
+> @@ -218,6 +218,7 @@
+>  				 GENMASK(19, 14) |	\
+>  				 BIT(11))
+>  
+> +#define CPTR_VHE_EL2_RES1	0
+>  #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
+>  				 GENMASK(27, 26) |	\
+>  				 GENMASK(23, 22) |	\
 
-Patch 1 records the device that supplied the source address. A per-net
-generation avoids device lookups during stable GC passes. V4 places
-the generation in the portion of struct net used for mutable fields,
-filters notifier events to Ethernet devices while flowtables are
-active, skips non-direct flows and samples the generation once per GC
-pass. These changes address the medium and low findings from Sashiko.
+Ah, I should have been clearer: what needs to happen is that you
+replace all this hardcoded crap with a proper definition of the
+register in arch/arm64/tools/sysreg, and propagate all the changes
+everywhere. It would obviously be a prefix to this patch.
 
-Patch 2 adds the regression to nft_flowtable.sh and checks offload
-using the forward-chain counter. It does not need a separate selftest
-file or conntrack userspace command. The new check fails on the base
-kernel and passes with patch 1.
+Again, TCR_EL2 is a reasonable model for this.
 
-The source can remain stale until the next GC pass and hardware
-teardown. This delay is part of the current asynchronous design.
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 97332ffcb130..9e403a65246f 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -596,7 +596,6 @@ enum vcpu_sysreg {
+>  
+>  	/* EL2 registers */
+>  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
+> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
+>  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
+>  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
+> @@ -624,6 +623,7 @@ enum vcpu_sysreg {
+>  
+>  	/* Anything from this can be RES0/RES1 sanitised */
+>  	MARKER(__SANITISED_REG_START__),
+> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
+>  	SCTLR_EL2,	/* System Control Register (EL2) */
+>  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
+>  	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
+> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
+> index adaf26ab93b8..f7a07119e481 100644
+> --- a/arch/arm64/kvm/config.c
+> +++ b/arch/arm64/kvm/config.c
+> @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
+>  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
+>  			      mdcr_el2_feat_map, FEAT_AA64EL2);
+>  
+> +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
+> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
+> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
+> +	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
+> +	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
+> +	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
+> +	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
+> +	FORCE_RES0(CPTR_VHE_EL2_RES0),
+> +	FORCE_RES1(CPTR_VHE_EL2_RES1),
+> +};
+> +
+> +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
+> +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
+> +
+> +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
+> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
+> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
+> +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
+> +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
+> +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
+> +	FORCE_RES0(CPTR_NVHE_EL2_RES0),
+> +	FORCE_RES1(CPTR_NVHE_EL2_RES1),
+> +};
+> +
+> +static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
+> +			      cptr_el2_feat_map, FEAT_AA64EL2);
+> +
+>  static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
+>  	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
+>  	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
+> @@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
+>  	check_reg_desc(&sctlr_el1_desc);
+>  	check_reg_desc(&sctlr_el2_desc);
+>  	check_reg_desc(&mdcr_el2_desc);
+> +	check_reg_desc(&vhe_cptr_el2_desc);
+> +	check_reg_desc(&cptr_el2_desc);
+>  	check_reg_desc(&vtcr_el2_desc);
+>  	check_reg_desc(&ich_hfgrtr_desc);
+>  	check_reg_desc(&ich_hfgwtr_desc);
+> @@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
+>  	case ICH_HFGITR_EL2:
+>  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
+>  		break;
+> +	case CPTR_EL2:
+> +		if (kvm_has_feat(kvm, FEAT_E2H0))
+> +			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
+> +		else
+> +			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
+> +		break;
+>  	default:
+>  		WARN_ON_ONCE(1);
+>  		resx = (typeof(resx)){};
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 4d83281a7a28..12c8b81e3f58 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
+>  	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
+>  	set_sysreg_masks(kvm, MDCR_EL2, resx);
+>  
+> +	/* CPTR_EL2 */
+> +	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
+> +	set_sysreg_masks(kvm, CPTR_EL2, resx);
+> +
+>  	/* CNTHCTL_EL2 */
+>  	resx.res0 = GENMASK(63, 20);
+>  	resx.res1 = 0;
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index c7d91138a6d4..93cddbd8166f 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
+>  			return val;
+>  		case CPTR_EL2:
+>  			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
+> -				return read_sysreg_el1(SYS_CPACR);
+> +				return kvm_vcpu_apply_reg_masks(
+> +					vcpu, reg, read_sysreg_el1(SYS_CPACR));
 
-The changes are based on nf-next-26-12-19 (d0d3b08e29cb). Julius
-Bairaktaris's RFC v12 L2 roaming series is based on the same tag plus
-Pablo Neira Ayuso's v15 patch 3/4. The v4 source selection preserves
-the bridge path handling used by Julius. A local combination with his
-three patches needs one mechanical GC condition merge to retain both
-source MAC and destination FDB checks. The combined kernel compiled.
+Huh. Splitting lines like this is unreadable. If you find this is too
+long, use an intermediate variable. Something like this:
 
-The selftest failed on the base kernel and passed with v4 in x86-64
-QEMU. The existing flowtable tests, UDP, VLAN, bonding, tunnel, PPP
-and cross-namespace cases also passed. WE826-T2 tests covered RAM
-boot, source MAC replacement, IPv4 NAT, routed IPv6, hardware PPE
-bindings, and restoration of the stock system. IPv4 had four of four
-PPE directions bound in both final runs. IPv6 forwarded traffic with the
-new source address, but only three of four PPE directions bound in those
-runs; a hardware hash collision remains possible. The board used local
-MT7620 DSA and PPE development drivers, which are outside this series.
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index 205657f4ba0e5..3a76347555897 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -344,10 +344,12 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
+ 			}
+ 			return val;
+ 		case CPTR_EL2:
+-			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
+-				return read_sysreg_el1(SYS_CPACR);
+-			else
+-				return __vcpu_sys_reg(vcpu, reg);
++			if (cpus_have_final_cap(ARM64_HAS_NV2P1)) {
++				val = read_sysreg_el1(SYS_CPACR);
++				return kvm_vcpu_apply_reg_masks(vcpu, reg, val);
++			}
++
++			return __vcpu_sys_reg(vcpu, reg);
+ 		default:
+ 			WARN_ON_ONCE(1);
+ 		}
 
-OpenAI Codex (GPT-6) assisted with the revisions, tests and this
-changelog.
+which I find far mode readable.
 
-Changes in v4:
-- Place the generation beside mutable net namespace fields.
-- Count active flowtables and filter irrelevant netdev events.
-- Sample the generation once per GC walk; skip non-direct flows.
-- Put the regression in nft_flowtable.sh without conntrack userspace.
-- Preserve bridge path source handling alongside Julius v12.
-- Link to v3: https://lore.kernel.org/r/20261217-mt7620-nf-flowtable-mac-submit-20261209-v3-0-237b73b34876@gmail.com
+Thanks,
 
----
-Gleb Pesin (2):
-      netfilter: flowtable: expire direct flows with a stale source MAC
-      selftests: netfilter: check source MAC changes on a bridged flow
+	M.
 
- include/net/net_namespace.h                        |   3 +
- include/net/netfilter/nf_flow_table.h              |   4 +-
- include/net/netns/flow_table.h                     |   3 +
- net/netfilter/nf_flow_table_core.c                 |  48 +++++++-
- net/netfilter/nf_flow_table_path.c                 |  20 +++-
- net/netfilter/nf_tables_api.c                      |  10 ++
- net/netfilter/nft_flow_offload.c                   |   7 ++
- .../selftests/net/netfilter/nft_flowtable.sh       | 128 +++++++++++++++++++++
- 8 files changed, 214 insertions(+), 9 deletions(-)
----
-base-commit: d0d3b08e29cba02a8816d3e1e6091d80ac2aa244
-change-id: 20261208-mt7620-nf-flowtable-mac-submit-20261209-424832e2367a
-
-Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
-
-
+-- 
+Jazz isn't dead. It just smells funny.
