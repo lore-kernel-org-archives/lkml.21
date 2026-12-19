@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712357;
-	b=YRkXppuMK5wpB9qhr5euzX+iQ4dfjswzIQfYG00NlmPsb3Yf2wRO/qRVkFZ92XFluYaz
-	 2fKYQT5foVq2dyXIi+iEGTIYiPg3DJU26ek8sJk8Xz4VdBi+lJnI1206061jeNCJGSwxp
-	 fMvJyvTg6unupGHr8tdbXDOgZC0rER8Sc4F8Y1mtIEMOCcRnlGBOrjGAJUnKG+zeZRfDc
-	 cv/D9yzLgWb+ZeSECt+tbtrrkKZt6hLn8FIvp/yuYoTpckvI7w3BQPev3nLLMZcmhsI04
-	 NgAAWuoXAB7zTcaHwOh2mdVw99ZYzl2sQ1X+qdeu2SyWH6i3NFq1UmAyVwWHX7AveYA==
+	t=1797712358;
+	b=O9DzOseWscF58GrnDqb9fB6UmNiwbNbH0xVrqZ8bxrRaQ6UnCneV51q1WNSvPxIGJBzv
+	 J05wxnGf75+YscyxFUEEGwtFtSQ4/SDeYkQepoNOhB8FiVd3WTdoXTtzcZhBOVQT6pK24
+	 Bt7nL4zvrrJb8ADRD6bZkF/UBIzinL0PEWREERy4eJafnQVbQnWBvhDw3twHLCFNbQSNI
+	 RCffJYLATyM70FnghsUNI/nQLAagU5ueloJMTFQPmh5R7VbfN0oXyJ2D6z43FmBLlDyRV
+	 kkUjq5brc8clUkGPlXQ1H32STq5D6Ib+l5D2cCkNobXM/QS/CxG+G/QaVHhXmhK1Nig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712358;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ckiWQwSQu+QALILDlK/SAGhPGsUB9/3xqvlT2RAzZxE=;
-	b=TRtliD8bk0MzXrn6cIdpKhxSBwQxyuP/0BRup3UZ/yUpyr/u8hLURbO9t70amVqpHFFP
-	 rIWjDMe7KT3IMMPhzSEd+Ni6xzG1VtMQd3QBt1Zm/8iLOK1dubAAM3jTgLysj3/KU80VT
-	 ixlgzeA8qvxOcMfbp9IV3LD4XZjz6lYK383MOgtbM2xL4bePOs8WvGprVQo966LjfGyP4
-	 X4F2wffzPrKhZ+wSJ4+ZvMJt9YOTERqFo1vzuSIUTB8fiSHkEL/UsXyGB0I7hBQ7gvvqk
-	 qH4yhznvDnwJpcma11lgJe/mcGUctuJTeXg7ZoBrnF5kKswjp6XWLKxgFnNfdJ/JY2Q==
+	bh=L7Egy2HP4qPv4UtxGtVsi35Sbg5YCDoX54BFiIFUi4I=;
+	b=Xsv9mp7yx/4m95FMmpo6fJjzPUL1t8L0kixjp+VOTdb5X4tlYvjClCgpjELMHZ8PrF5D
+	 2/yoCXBMXeAiRx4fASFdMmrPduMRlL+0UEjJJAJszaUBBdyQGNiLbW+SsJJP0ofm9AUl+
+	 G4FO/4nMffiMqLcZ9FUkMqRi6c44kAHKcUmxG/RaAi8gBGbPXoY1EL4gbiDFL668YYz5C
+	 AP8/c89kbnnT44G1W3St/rLG1NinbLRF09ktLkIXLGrbATA+7Mjqpe7acQvzN5kehCBIv
+	 rss2Wtmv9qUQLRN05jIiEgGvWVHhCur1JGDQhG27nACfBzwq8OxCFCy0Szm/MAdpLZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=epIZUygG;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dLZWb/Mr";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4FB606A33E
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4FB606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E471606A33F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 20:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E471606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=epIZUygG
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so25534975e9.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:32:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLZWb/Mr
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso27843915e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:32:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797712355; x=1798317155; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797712357; x=1798317157; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ckiWQwSQu+QALILDlK/SAGhPGsUB9/3xqvlT2RAzZxE=;
-        b=epIZUygGl5NZ3OSGsE53ZxXhXchlEXzyVgwngkYRLsXGdLqA+1aVS5rXvY+JVHKq+v
-         NzwYtHq8wabQIQfglk4Oiv07/2gn2PT1AhrLTXDH7s1IpGuhXo/2guYksaIbTP50R1h2
-         bCYwGc6mc9XpA90hIyS2blipsnrFRlD0xv6aTuu2MjZsCO02RyeT40f/FmcHj4j6cpuw
-         Rp6fHn8WXwetNcR/llCbgc8MF8OT1Z70ILiA2tYIoR9pJYiQBjq/txPCbIfA3WVuylkW
-         luzTJp4Xn+qYFZdn4KYxP7ODrYrfLN9aRCO4KqbTz0uEwI4SPxhxkdhe3h1cQGdEEzGN
-         PW5A==
+        bh=L7Egy2HP4qPv4UtxGtVsi35Sbg5YCDoX54BFiIFUi4I=;
+        b=dLZWb/MrQbaeoK86OxjukH9jNRpjr49ZUK14WSUYLfTGKujq8AQHjo5O+fdisMWrGm
+         3l4eeUHY5kcZPqirAQErrda3u8XeVTNWQ+0ob5RiFvgzRp0zTMaLf/4zhGspIBiYga00
+         rZOLMPlzfCCYKlTwJv97L3Q71CW6OO6RGX44t4XgRC8uRd2x+RYkXi5ep1ous5tg0azt
+         HW23VA7GLD+pkoan7C+6Niio5dzr+Hw8DOJzvM3edHPeXd7TPnIa0WqvroNPMxfj2D0q
+         oZ4nVH6T0XQBEB37eSZc8Qt3Kk35dc3ZY+ZsfsMvX5rxH3Kbj4cZbFOhP9XbgJpxXoQY
+         X1Tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797712355; x=1798317155;
+        d=1e100.net; s=20260707; t=1797712357; x=1798317157;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ckiWQwSQu+QALILDlK/SAGhPGsUB9/3xqvlT2RAzZxE=;
-        b=cCLN6xfcCkmN1hIGdMnhXtPq10GsMdJrU9qJIGNxIPNLpl2Od+cFqI1LfH9NFn+jxv
-         RJjJipZDNlnOO7VjKGx83CQlZsAaGc/XRRwbPb8Jrp8pUGLlAdj9R7yWdnhVd5/fiUqp
-         jUnHs6YLUaTdb8N0zOdXRjkLVi/QMFRXP6XpaOlnrMl+Cn2N9UL16qJZpIZRI6IOSmq/
-         oP2eytETz/1F2zHuZqDaMUWqoJ1sEPFiUkQ987iU6oJIcVD+M3uHU/qC3ubhTc6C7gtv
-         AXUXzTCp2zs9Vn0BpyE5U41xW05Y8C2wmqG1R+Twyr5y9MEPq7tNDwdZWV18zYhmv1YO
-         9vgg==
-X-Forwarded-Encrypted: i=1; AL+hErF8TqLJLv4px4AaWSBzPRI6JhJGT5rChQ/0jxx+xD3kgndCQRgDjSc7l6KWT87cpDR0EfXd7GWqHDOV6MM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHK+dISr6nWSgIH7G8B4Sck8QXNUk5puBR9rNXtwLg0Y0Wr7lU0
-	mdtW6mhzRtFyinc3JFmu/Ut5eLbkNhyKIjgBx1Rl+9d8e8m9qWDML55A
-X-Gm-Gg: AZFdTZcIqhXzHHTf63ppJyFe+E/jnFG111Zua6FM/XHbL00NoGNbsYMxY5XmYjF9/iI
-	4BScPoowrCElMX7b22CWbBUNAfuhv6F2evC7tmZyBSv3XTFFpoVXVyiRPfym9ws0P9PGwsz02Kb
-	TL2SbVvLkj7nbUpl0sOachnzefFJXaN1fcvd2exw5Kex6vVpncKT+CB8aGzmqJAWbMM7GDo5Y+b
-	BP9ykIRyD/Lw+kxS14zloSGXnB/dJMcNw5hqnLMoCWjkp3Yg5E2CHT0KLFs4PWJfnAg0UhHy2Ww
-	1+2G0M2t06MIz4C+2QfqEH77Tu8yjA4T+pXFBa4SgiNF1z2ATi2iMZwtb0UCDe99wof2d1qqIvI
-	30iqUdwmlbVN59cLx3ZSIbU0L7PqTEbYBzz/r/KCWvTJH0s4g/WpTnVmFrMbcuAo4Qt3ZwOOGYt
-	QCMM0soTa4BUH97wGVSPH8NSeqx86OThAL8h6A1VhcM0PV2T/ZOeWDdHKJN4Z0G9tAS8bm9nzQc
-	hANHQUh8EBvndfovm0xsD2hgdMG3QXlywnNR+TY9dgmTcMhd4Im2qz4LJeMWpI2uIDyOSRqbt8W
-	NZIdSBRZhmq0s66lPc3zyj6tI8iY/BUxVJW3xrMFzBuNso6vNFfrhzv/Ve64rP+kg0wT+8SH7tn
-	agL+n7MV0VYo0a/2f0Shwuv92BRni9EYZzojYq33QFi8=
-X-Received: by 2002:a05:600c:474e:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bdb254e359mr48938425e9.17.1797712354882;
-        Sat, 19 Dec 2026 12:32:34 -0800 (PST)
+        bh=L7Egy2HP4qPv4UtxGtVsi35Sbg5YCDoX54BFiIFUi4I=;
+        b=d7RY6CamUjXn4CfPDeMwQAMiSSglG6sBiIOs9rIUoA5p3wSjHpGSaYSbm5k7+2W8Cc
+         6MyhShPA+kxlrFcrI/R4XfQPcWEf3eGzgj87cm2lKUkf3VU9hMf6NiFszszCes56IqSb
+         n5mv3KUAtQCCCoAYulnABG3Hf6GcYmbbspn6MSalvMxNuPH2smjbcm/1DdjZg6Gms3M+
+         8k8FypQ7c6yAaMKNudRAfHd3IsNu/gOmAeYYjOIlVNyBL9Tg0TU4HO4NOIdD1gc1HTu6
+         Ho2ISkc4l5vgCC+hprNSWff3+RfrQfWyCFNv4jhPlQr7f6w0e9WKp4YdyRueFQzme+4b
+         2VTw==
+X-Forwarded-Encrypted: i=1; AL+hErGdKPToltdA3ZTOLnh7+IX7qTXvt+l9GQKXSBI8gb+UcZfCiPzSV5y4ZW8Vtio48KxnjEXxZuegCENlEJU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZJSSBWZbj3GKG9AWaIYLV66mWVmwB3hRUl/lCmoTPzcNayT7i
+	1G8S+6OcMnNFTREP4KIEOJ9ATTG0Is1Tb90YC3d4tyi7oZ4jfm3QyOci
+X-Gm-Gg: AZFdTZd9OKzz77w1SAEoFFuXy0QXrX2vViQbEhlvnTMcgeKIno5sx49Dhmqj74w0M+m
+	tyskuPa1jIni6gPKk4XX2KaMCLhE/HJHGOwrb4KyT5gslKlJ9hekhC9vx8asrnZdkzk8HhJ/6U9
+	1Ufx6ktiDat34DLBgE+k4O23JgysPZcQbPy9cwIMD7H1bAoZrVL7dliI3zolGHFQP+XECO+RNcA
+	EE94jfzSsepLDHr2u5iN1fW8aHzW28/FEqW9p4VbUM8YTJGGZLEvWRqGxdSMvj7h6N7B9Df7hoq
+	Y39cOxUFMA57xvNZ3cL3fNGBRtRcTEGJyD1qX6k1pxC4Cy2xWuOOotBcgL3vUnpqh/5z6TbewbB
+	/mei18vQhyUuVarbgG3PNrbwPQIdfmVMFXDEViDHuGwfDa+ikEp9ATgCqMOrqJfKmZRDBQO2ORf
+	8l2WE64B2IeK03+WzaG0CXssJ5f3BV0eqO0dfiKWAKwT+sskToHM+OCF5HTuHgH6uHv2eQtL1z/
+	Z7pbplEOaS1yjs5O6hw2bHKz6LzBoCqMY9Dliu4H6FSgaTGpehDKeRuGmKGIAE49NJEKgIIYq5C
+	2wZ1+6qHtZoAVm/XinPZO13Bklxj6unvDygSsKautD9lwOnl9vCkYXHrQ5UuhkSWqFR+2QMd5Uw
+	Fq0s/tFRb24eKKx3MOKScfhojIeKKYSkdLn4AB+bzpC0=
+X-Received: by 2002:a05:600c:e551:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdb2590182mr35274105e9.27.1797712356634;
+        Sat, 19 Dec 2026 12:32:36 -0800 (PST)
 Received: from localhost.localdomain (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:32:33 -0800 (PST)
+        Sat, 19 Dec 2026 12:32:35 -0800 (PST)
 From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
+To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Samuel Holland <samuel@sholland.org>
+Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-clk@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
-Date: Sat, 19 Dec 2026 21:32:04 +0100
-Message-ID: <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+Subject: [PATCH 2/6] clk: sunxi-ng: a100: Allow audio codec clocks to set parent rate
+Date: Sat, 19 Dec 2026 21:32:05 +0100
+Message-ID: <20261219203215.343285-3-alexander.sverdlin@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
 References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
@@ -111,152 +108,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The audio codec embedded in the Allwinner A100 and A133 SoCs contains its
-own playback and capture FIFOs, serviced by the DMA controller, two DACs
-feeding a stereo headphone amplifier and a mono line output, and two ADCs
-with differential microphone inputs.
+The audio codec needs 24.576 MHz on its DAC and ADC module clocks for the
+48 kHz family of sample rates and 22.5792 MHz for the 44.1 kHz family.
 
-Expose the FIFO interface as DAI 0 and the analog codec as DAI 1. The line
-output can be wired single-ended or as a differential pair, which is
-described by a property.
+Set CLK_SET_RATE_PARENT on both clocks, as already done for the I2S module
+clocks of this SoC.
 
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
 ---
- .../sound/allwinner,sun50i-a100-codec.yaml    | 125 ++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec.yaml
+ drivers/clk/sunxi-ng/ccu-sun50i-a100.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec.yaml
-new file mode 100644
-index 0000000000000..a4e0aa56a3eb5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec.yaml
-@@ -0,0 +1,125 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/sound/allwinner,sun50i-a100-codec.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Allwinner A100 Audio Codec
-+
-+maintainers:
-+  - Alexander Sverdlin <alexander.sverdlin@gmail.com>
-+
-+description:
-+  The audio codec embedded in the Allwinner A100 and A133 SoCs. It contains
-+  the playback and capture FIFOs as well as two DACs, two ADCs, a headphone
-+  amplifier, a line output and two microphone inputs.
-+
-+allOf:
-+  - $ref: dai-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: allwinner,sun50i-a100-codec
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: Bus clock
-+      - description: DAC module clock
-+      - description: ADC module clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: dac
-+      - const: adc
-+
-+  resets:
-+    maxItems: 1
-+
-+  dmas:
-+    items:
-+      - description: RX DMA channel
-+      - description: TX DMA channel
-+
-+  dma-names:
-+    items:
-+      - const: rx
-+      - const: tx
-+
-+  "#sound-dai-cells":
-+    const: 1
-+    description:
-+      The cell selects the DAI, 0 for the FIFO interface and 1 for the
-+      analog codec.
-+
-+  avcc-supply:
-+    description: Analog supply
-+
-+  cpvin-supply:
-+    description: Headphone amplifier charge pump supply
-+
-+  allwinner,lineout-differential:
-+    type: boolean
-+    description:
-+      The line output is wired as a differential pair (LINEOUTLP and
-+      LINEOUTLN) instead of single-ended.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - clock-names
-+  - resets
-+  - dmas
-+  - dma-names
-+  - "#sound-dai-cells"
-+  - avcc-supply
-+  - cpvin-supply
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/sun50i-a100-ccu.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/sun50i-a100-ccu.h>
-+
-+    codec: codec@5096000 {
-+        compatible = "allwinner,sun50i-a100-codec";
-+        reg = <0x05096000 0x330>;
-+        interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-+        clocks = <&ccu CLK_BUS_AUDIO_CODEC>,
-+                 <&ccu CLK_AUDIO_DAC>,
-+                 <&ccu CLK_AUDIO_ADC>;
-+        clock-names = "bus", "dac", "adc";
-+        resets = <&ccu RST_BUS_AUDIO_CODEC>;
-+        dmas = <&dma 7>, <&dma 7>;
-+        dma-names = "rx", "tx";
-+        #sound-dai-cells = <1>;
-+        avcc-supply = <&reg_aldo1>;
-+        cpvin-supply = <&reg_eldo1>;
-+    };
-+
-+    sound {
-+        compatible = "simple-audio-card";
-+        simple-audio-card,name = "sun50i-a100-audio";
-+        simple-audio-card,widgets = "Headphone", "Headphone Jack";
-+        simple-audio-card,routing = "Headphone Jack", "HPOUTL",
-+                                    "Headphone Jack", "HPOUTR";
-+
-+        simple-audio-card,cpu {
-+            sound-dai = <&codec 0>;
-+        };
-+
-+        simple-audio-card,codec {
-+            sound-dai = <&codec 1>;
-+        };
-+    };
-+...
+diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-a100.c b/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
+index 1f81c7ac41af4..1883b2508d65b 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
++++ b/drivers/clk/sunxi-ng/ccu-sun50i-a100.c
+@@ -616,14 +616,14 @@ static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_dac_clk, "audio-codec-dac",
+ 				 0, 4,		/* M */
+ 				 24, 2,		/* mux */
+ 				 BIT(31),	/* gate */
+-				 0);
++				 CLK_SET_RATE_PARENT);
+ 
+ static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_adc_clk, "audio-codec-adc",
+ 				 audio_parents, 0xa54,
+ 				 0, 4,		/* M */
+ 				 24, 2,		/* mux */
+ 				 BIT(31),	/* gate */
+-				 0);
++				 CLK_SET_RATE_PARENT);
+ 
+ static SUNXI_CCU_M_WITH_MUX_GATE(audio_codec_4x_clk, "audio-codec-4x",
+ 				 audio_parents, 0xa58,
 -- 
 2.56.1
 
