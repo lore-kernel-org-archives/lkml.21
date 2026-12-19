@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674792;
-	b=L35ogI0KB8UdybNYQJGbfLXasW6ep5VeftRHaIniWHIIyn5IGKseacgpwLz8Ein1ZL09
-	 FRXOKUW4yCFGzI7mUp2CgAZ3R3I+YoI2H0oGNdcNa2xeZvxCrD1Dx5soR9k8ChKh4kqhg
-	 9UuInjKTG3ahF/r4OUnlmAv29lNYfk/DhZisMEBEx0lXoSjoSwdqUbqp5N2JaQw859Nd1
-	 ySFBVVv5Ok3PPfEVWfCNGx17ll1f2APv1Wgrmprrm/BvPNrXgIXoWfaZSIH3K6J3OWIHF
-	 pt8zO66h2m3SKLNg6LHrX8eLMOo86orWfIJdiyshu5n/0+ca5PoqVvQB6IB9VyaKNiQ==
+	t=1797675007;
+	b=XnB1E1u3MwaNB5wTg7ktkX4FKg6+nQ6M1S69lzOy9CUYZih6yhCLT/206AUbzN+Uz/cf
+	 AglmFcF7+WRnL88bds+B/hx8LyY6adkNxfoPc0UB939+ThxdkjYRTj8Ss0AuSHT/ySIdj
+	 ZE9pnCnhNOnyGRif6SfnBBlVTF5QX6traaRldH8HsCMEb5ztYVi4R966U+4VuGBdV6cLb
+	 kFkkZe0R7AEQ6LjHo+iPyBGDoapv3IgIfFZ86pGKLPG1+hVTDwgJNn7gdr7eK9aXMacl5
+	 3JAI0Sc+yKY16ys3QDDuVCs50045W7UaCrCoLibPXFRY3z1G+1fs3jUcAR2mXxsL17w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674792;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=JuifjkD5xUNOPhXQI49CcnFBXn0DXiEEfgtuihn7ODY=;
-	b=SSXeXuiDiQyxPzU2NGqwpg7ggoxErT1WeeaTGxNfq8w+CqTgKKEiOCp2uqT7UVLp11YU
-	 If3SaC2MUDwGFVXWuZ++3kjyqQCoMF1YKHvxif9mF0j/GWT3jKdV62pg/rLeyBwKaGdsD
-	 VomU//6li/e+tm5U8Iv/xlWv6ORl4wqhDdYJB3ejKW5YYMpzzAr7ghD/7gmJyM1tzIXKS
-	 hGnfEtHgdKf85qBl7nkdCnvJZSkChdkdV+yboPis9M+nmZ6sfdfel1FsF80MZQPOnrONo
-	 /31Fs+6daeVyP7kPiNkoSindiGV8YbfXU95aV04tdAbNuy8j7HxsSrcNnwXhf2mTBmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=S0Bkpc13/Vk0SdeAUdt53EId82E0weVJQMJ4dfzg7mc=;
+	b=Ptf/86P2yCL6tzDn+UxVyKUKO9/+QotRgq9zF9+g0v3iOyuAe2FcEXhNpGGD7eFNNfTJ
+	 MDT3UEWEvQDtD+9HYWPLV2dzC2pv9k1WEtS9Vu9Dg3/CUBzZulFETLLa/LzwaIcteHF3m
+	 m8ONp7w40xyzuArHBmCi2R5X3mcgVrOg51DU93m+RWNjfrm1Ns4ADgWTGeSvW+b61Cr7o
+	 Bk4CF9g+1z/Z3J4cQYjfm586Y+ote+OHxqCQgWRwjk1JVTBWevAO1VCC5syz49Y5sRp/9
+	 kI3frPmWk6Aq8G4mfXI/5DQlU9CZFnSGtdSS2jRbayjxERfjU2/EBugZj48p1Bx/aHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeu2m2KV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP2+Hiao;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849D4606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD51606A32F;
+	Sat, 19 Dec 2026 10:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeu2m2KV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FF6A1F000D9;
-	Sat, 19 Dec 2026 10:06:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oP2+Hiao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE11E1F000D9;
+	Sat, 19 Dec 2026 10:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797674792;
-	bh=JuifjkD5xUNOPhXQI49CcnFBXn0DXiEEfgtuihn7ODY=;
-	h=Date:From:To:Cc:Subject;
-	b=aeu2m2KVc2m8rhUh5Lyyniu6TvpIRvbhsBEILljnpZNzqjY5Se9krSFp8Kj88aZ5L
-	 tPBR8R6vLToRVLnZU1GWPLsVFrjC90PS6teOx3sXBXgIzsfJwpmF3u8QAbqYBcZJyR
-	 fQkMiQU7FFRRVIMTvipfMUSdl9HfEcTcF/XtLAfUap5uJswNWjWVqSXjO0tx9c/GCa
-	 wv+4hMBMmfJ0Y66dAa2kJLj1I7YIV9+FccGYtyPiVFDPw7dQVtT6WdUnRi3nZb9PYl
-	 gmA1VFMYsegk+ka7zMK7GQ68fbJ1ldaBlJNSwqFKUPczW3WWgtAgUm9bb1+1JolBWb
-	 xZ6G++/YafXeA==
-Date: Sat, 19 Dec 2026 11:06:27 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <a.p.zijlstra@chello.nl>,
-	Josh Poimboeuf <jpoimboe@redhat.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Joe Lawrence <joe.lawrence@redhat.com>
-Subject: [GIT PULL] objtool updates for v7.5
-Message-ID: <ayZXIwNiDYT4VKyw@gmail.com>
+	s=k20260515; t=1797675007;
+	bh=S0Bkpc13/Vk0SdeAUdt53EId82E0weVJQMJ4dfzg7mc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=oP2+HiaoJU+iFQOxuPWiCiB5OEOHdbQ/3S7pkJx8dlmTp5fb5Z8NrjCfLhlcHr7jt
+	 mBrJXRIFlIdEXWMr8sxVYAGLJLSMRkfzIs8YhMqY/KUm1BCrWqVTbDCey/DPWz4a/Q
+	 3fP8FPY58XTJYXuaAxxu+2mSUxtu9ggr4kp1qPFzcF71IckZkhnv3CPzQLeN0eSZLn
+	 n3q/e53NjJzfn/Xcv+s04k807y9fjy8L7wuhYjkhIPWLA3gNY+N5YQ08CtGCN9s9Hv
+	 FNOfhDDjkG6nSO4uq/SAajqlfmbKab/n3afZ11PMr5n1+h3djLcak9cN2ebMxTNObN
+	 CDvnZBRFWuQpQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E20D13930B20;
+	Sat, 19 Dec 2026 10:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,97 +53,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next] net: phy: mediatek: add LED polarity support for
+ MT7988
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179767500551.2248921.3858803677768247393.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 10:10:05 +0000
+References: 
+ <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+In-Reply-To: 
+ <gf65re3MhJh6eIAiPTwnrURhbPOcakgfN3eBmqb6I6zzulF2Efjj8xQzbnjpy3HJhUfjCn_16eE5vI6Sp0S8x-L9JsvXACyQdm2F5d0oUjY=@proton.me>
+To: John <therealgraysky@proton.me>
+Cc: netdev@vger.kernel.org, daniel@makrotopia.org, dqfext@gmail.com,
+ SkyLake.Huang@mediatek.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
-Linus,
+Hello:
 
-Please pull the latest objtool/core Git tree from:
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git objtool-core-2026-12-19
+On Sat, 12 Dec 2026 16:07:42 +0000 you wrote:
+> From: John Audia <therealgraysky@proton.me>
+> The MT7988 built-in GbE PHY driver sets each LED's polarity at probe
+> time: LED0 from the bootstrap value of its pin and LED1 from a fixed
+> mask. Boards whose LED wiring doesn't match end up with LEDs lit while
+> the link is down, e.g. when a strap level is set by a resistor rather
+> than by the LED on that pin. The generic DT "active-low" and
+> "active-high" properties can't correct this, because the driver has
+> no .led_polarity_set and of_phy_led() then fails the PHY probe.
+> 
+> [...]
 
-for you to fetch changes up to b99a5337da3c847db216476d645b69acd714c3ba:
+Here is the summary with links:
+  - [net-next] net: phy: mediatek: add LED polarity support for MT7988
+    https://git.kernel.org/netdev/net-next/c/2948500d2b3f
 
-Objtool updates:
-
-Fix various UBSan-discovered bugs, by Leizhen Zhang:
-
- - Fix misaligned load of the alternative feature word
- - Move the LoongArch cfi->regs access after the NULL check
- - Move the cfi->regs access after the NULL check
-
-KLP updates:
-
- - Allow klp-build passing options to make via '--'
-   (Dylan Hatch)
-
- - Build test fixtures with ftrace (Puranjay Mohan)
-
- - Reject changed functions without an ftrace call site (Puranjay Mohan)
-
- - Add test for changed functions without an ftrace call site
-   (Puranjay Mohan)
-
- - Use kzalloc_objs() for object and function arrays in klp-build
-   (Hungyu Lin)
-
- - Fix klp-build memory leak in livepatch module init error path
-   (Yafang Shao)
-
-Misc fixes/cleanups:
-
- - Remove redundant hash_init() of the instruction hash (Armaan Sandhu)
-
- - Fix signal handler stack size calculation (Alexander Moch)
-
- Thanks,
-
-	Ingo
-
------------------->
-Alexander Moch (1):
-      objtool: Fix signal handler stack size calculation
-
-Armaan Sandhu (1):
-      objtool: Remove redundant hash_init() of the instruction hash
-
-Dylan Hatch (1):
-      klp-build: Allow passing options to make via '--'
-
-Hungyu Lin (1):
-      klp-build: Use kzalloc_objs() for object and function arrays
-
-Leizhen Zhang (3):
-      objtool/x86: Move the cfi->regs access after the NULL check
-      objtool/LoongArch: Move the cfi->regs access after the NULL check
-      objtool: Fix misaligned load of the alternative feature word
-
-Puranjay Mohan (3):
-      objtool/klp: Build test fixtures with ftrace
-      objtool/klp: Reject changed functions without an ftrace call site
-      objtool/klp: Add test for changed functions without an ftrace call site
-
-Yafang Shao (1):
-      klp-build: Fix memory leak in livepatch module init error path
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
- scripts/livepatch/init.c                           | 13 ++--
- scripts/livepatch/klp-build                        | 29 ++++++---
- tools/objtool/Documentation/klp-write-tests.txt    |  9 ++-
- tools/objtool/arch/loongarch/orc.c                 |  6 +-
- tools/objtool/arch/x86/orc.c                       |  4 +-
- tools/objtool/include/objtool/elf.h                |  1 +
- tools/objtool/klp-diff.c                           | 44 +++++++++++++
- tools/objtool/objtool.c                            |  1 -
- tools/objtool/signal.c                             | 12 +++-
- tools/objtool/special.c                            |  4 +-
- .../tests/generic/test-thinlto-ambiguity.sh        |  3 +-
- tools/objtool/tests/generic/test-thinlto-local.sh  |  5 +-
- tools/objtool/tests/lib.sh                         | 42 +++++++++++-
- tools/objtool/tests/x86/fixtures/notrace_target.c  | 71 +++++++++++++++++++++
- tools/objtool/tests/x86/test-checksum-alt.sh       |  4 --
- tools/objtool/tests/x86/test-notrace-target.sh     | 74 ++++++++++++++++++++++
- tools/objtool/tests/x86/test-special-sections.sh   | 12 +++-
- 17 files changed, 299 insertions(+), 35 deletions(-)
- create mode 100644 tools/objtool/tests/x86/fixtures/notrace_target.c
- create mode 100755 tools/objtool/tests/x86/test-notrace-target.sh
