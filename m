@@ -1,53 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672592;
-	b=uEk5C5n/1RwBXA5HK61UaIdz426ejoystzVcP5AdlZhFMosEEdDpziIqtk7qmQyYUHkS
-	 9BtFmndNDfwPNliQmRNw7tYjZMv59A7e6indeCFPJh+5hDBY9UqFQdbFDNBjRqPMwrC/h
-	 16w1wQcmAHdmvwip5YJ1KyHYijwPiFU+sNbkUeYSuovBm4bW9tMOkqU+SdGyTKZnAsbBy
-	 MOjpi/kUL17k3rkYxR3wrFKnIK6ojnr4tufS6yGtAqHW9FNYgsvdmJGEpj0geK3KbifyU
-	 zegApIL/S7GKncrqJBewNvgwXciaN/Opx+p0w/BnXMUEJFmD/O/RrqNk46Mc5y2LuWQ==
+	t=1797672600;
+	b=sCJaAste6v6MSr8ICrtb1ObMdS3ztgz8w0xgnPulvYufI/GLYhGPhqinrJpcvUIELCep
+	 JY/krtdITwDhgDdN8prjK2HqTJ6L8XxEQqz8clv0h6MVzzsItIMr57w0jhpCGvKngBySq
+	 pW0G7kS0/kL4Ol+woMImTj21TezFO/K1JoJ/A4yrcglVQS+n5EHv63BH79W77gcObLQvH
+	 JVzTWjJdb4sYxF0nZq6a2WLYn2Ef94kNaRuuodHO4ySyGTDPA/tQbRUSbtMdlEyzYinuI
+	 +B90qliOObDqed09aLeFMkSZpJr8fVjkmgVjX8hrNOEVpYwfQhASLEiPObGTa2JTqEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672592;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=s9m4u3fEr+1e3IGNhdmERY0wCxjWCiEcVkXkqZqVoRk=;
-	b=f+C7BhUzxZLM56bDyToFbZCzwwxyzcApROlyrHgiDqti8M+El0bge9td1S53RQx415l+
-	 W88K/9LekRjoEkIXysosaJ08XL4VcJ2JWpGKrjY4pmJYfY8Lw7jjcMvH+0aSJ3peVI3X7
-	 vxqbQZZyKpaE40bsC2ZxWvatUv35VwrrM0q4ThXn+yoOVEIUMiV+gFWv3JWinc5BOLRMC
-	 F3+kkUlkJC0MulllqUC07x39jOx41sVxWG+BAPKFZykEDisFLFMTbiUkLhsOoflzxU4f1
-	 LKBGRdXNvSYGr03tcK0MAsDqQMb5jFYd3SsWdxbVaIZWbZHh26DtnmqRqhKtlamxlZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672600;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UA8FkxdgjWvM1KVaOTUKbcBEtY5RYeS7KgbHAgt4458=;
+	b=tkCRQDqsZFBXs5wmaQFUjEoCzM3qBit3Bl5oiifDplHkWgTxqC6FKCc9N/JRElBd+bnD
+	 HzdKYJqOidvoX0xnLk87Ew5Wl3YjuSa1wzTCF85zkaLU4kJCNduFWhfhBgpsYtN5uZo3+
+	 6rJcUdkH8S8f0NLMpipz53fQM3WcQmUc2Hpnt2Q1QWWfGkQzOllXF00NjIJN/d3vLi8tU
+	 dK5oTt6JT+we7vxruXpcDs20UY/OnucP8e8Qc6X77CcCBj6mUf4+7wZ4AZyg/DKCXnrx3
+	 vAm3ngNrzSAyUB6dsdBSYviksFtiStGMyXy6Q2AUIMmojU6Q2Os/DFcyAS6Y/xgiZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCDVHXii;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DF6606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:29:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCDVHXii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52DC81F000D9;
-	Sat, 19 Dec 2026 09:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797672592;
-	bh=s9m4u3fEr+1e3IGNhdmERY0wCxjWCiEcVkXkqZqVoRk=;
-	h=Date:From:To:Cc:Subject;
-	b=KCDVHXiilqgvaIn76M5El6KWCWD9C0PbZuSKIwQftdOtz6Fnp/v2vwz5cp3RtWCT/
-	 mujrOE6yGqnf9EMhwy7+vQReNHTdWzKhs7KImsNayzOUIAqZrIdVlIPRFwkftK0ZOY
-	 qxnt0tzkmabp0UPUWhJCOuYQ0b/yJci++t/+VDY0g82+FK19OsJ6l2C/zhpFL6+98B
-	 ebHgY3EdXF8ytLAKqq6Qm2IGNrmzoRjiar2cs4JHyghOLMu016jn5YtOimOsNX3GGz
-	 tD9RJgB7S27JGAiOnlZG/3+ziiEu+uXY3y66iArf3FpJ5uuSL5Pqg790LKRZhPPSTw
-	 N9zGDf6ZeGRHQ==
-Date: Sat, 19 Dec 2026 10:29:47 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, the arch/x86 maintainers <x86@kernel.org>,
-	Peter Zijlstra <a.p.zijlstra@chello.nl>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Juergen Gross <jgross@suse.com>
-Subject: [GIT PULL] MSR API updates for v7.5
-Message-ID: <ayZOiyz0sN1rZINK@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC5C606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC5C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so970883f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:29:59 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797672598; x=1798277398;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UA8FkxdgjWvM1KVaOTUKbcBEtY5RYeS7KgbHAgt4458=;
+        b=buK+8/9VjSbJV3gA0hOW3xZ4muiN4ZIJYkfZowUJTqZ8UNXrLx77rGJxnQ/BzcXRRZ
+         4cvgNfkajXDow93ZKMMnepgCdzhYLFyL79d06lZqq4SqdQSsLdWjOXfo/+8yZ1wKTPsY
+         nlkv0cGxXvH8vMaB5Sx6HRzM6ozaRl6rrOtNBH6YDUSNZSW6HZuIAt/ry4w2G3hP8kq2
+         tjbxHXpzmYE0fifwuYIS5R8efHMySjbt+qisU9OtIuxx31FXTNAZQ5QggNITxhLGBTQe
+         7Xypnjr3aFA0tPe0e1I9xoBeaHoWT5AzEHsTPBzTaf4+0e43R2PFN5N984giMJKI49u0
+         TSyQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPUKZOwKTMh/50WBvXVmFVKmMSrwB9Bc2p3n+q5ULPCHyD08YmJCB7jaSaKVqGKn77d9iDJ1spuNJpUG0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6+jtVceFUgW9U3DlQc+ddqDNAmKgeIC4unVd0D2xxImE6+HJ6
+	Ru4YOVgc9K3Fu9K3IVFEi9wIRHZvihnweOL3vIh5Ei1Bchte0HR02SKk
+X-Gm-Gg: AZFdTZenzNgR3mvjbc9TL7Ey3zrGN+RmzsfiI+VMWZlYkeCA0eMgge9VITjuSnEJezQ
+	3aw0a55hkHYhhhMBYt9w+/SWsD9EBogakD6uLzUbFnt0ybaDG+TkOzuCmDIkZCVkgSecneP7FQa
+	gO0MlD05F4w88XSNUD/unLki9vJnUxgCYPkHiqsoYkAYWpZ3Dn1T2ynuFDfClqEqSB/F+Z9kCow
+	rmXxq7TEiSGlvRpi13NRe9/iqFsueItv+iTf1tiU9LEydoRQa7jfOTUOyP8Kct1c9Glz0/VYJfK
+	LBrUg9Ycwm7DkiJxh5v/9sCWRE7XkAW1HluwpPZ0RVPy8+oHL0QytLEjxDeIAtj6qfK+vTsDHuO
+	7PoJdUynh1s3nS/PkSVydllGXafL5Tzv7WdcmAEdeNk7byOHZWa8/al0lq5ikrAZ/cI7JPoH/Ld
+	luQSJvXfu9lmZktwTZcOqpyZlPLZNt4lxztllINA0JpNVtfRvoXsQGYn2Jk0qt892wxKquZLA+V
+	/he5uS5x0llsK0Qj3JL5H03Ov74vJkN2dD4yKfiNylooMas3N6u77I5ElntWHl7PgaxjTx2ATYb
+	QPVjITmdhHZw1afpMHJ/XSTN+8Q4J/eXbs3pwUyn5W83lh99UlAe8MJpB4lR8iTjXQ5abtU8Vwj
+	r0nOUOHHz7TR8Y7EOto6EMNX6xy0AI5n4fe5Ll/GT1qSWGw==
+X-Received: by 2002:a5d:5f4e:0:b0:4e0:24a1:6428 with SMTP id ffacd0b85a97d-4ee5383e049mr4904386f8f.26.1797672598331;
+        Sat, 19 Dec 2026 01:29:58 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm2595105f8f.31.2026.12.19.01.29.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 01:29:57 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Chuan Liu <chuan.liu@amlogic.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for vid_pll_div
+Date: Sat, 19 Dec 2026 09:29:54 +0000
+Message-ID: <20261219092954.916158-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
+References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr> <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,213 +94,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Linus,
+Hi Ronald,
 
-Please pull the latest core/msr Git tree from:
+On 17/12/26 19:24, Ronald Claveau wrote:
+> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
+> disabled and its "hdmi_pll" parent is enabled.
 
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git core-msr-2026-12-19
+I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
+Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
+1920x1080@60 (pixel clock 154.19 MHz).
 
-for you to fetch changes up to 88f56177794cc5043458a34c59af9988e0bcd2a3:
+With this patch the screen goes black at boot. It is the High item
+from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
+on vid_pll_div makes the core enable and then disable the hdmi_pll
+chain. The enable does nothing, because the PLL already runs. The
+disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
+in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
 
-MSR API refactoring/cleanup/simplification, by Juergen Gross.
+What I see:
+- One second after the unused clocks are disabled:
+  "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
+  out" every 10 s. User space comes up after about 9 minutes.
+- clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
+- clk_summary: hdmi_pll_dco hardware enable is N.
 
-Remove the old 32-bit APIs and their residual usages, and modernize
-the 64-bit API.
+With clk_ignore_unused, the picture stays. With only
+CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
+stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
 
-The largest change in the 64-bit MSR API is the change to a more
-regular function call syntax:
+I think it depends on the order. Here the DRM driver sets the mode
+before the unused clocks are disabled. If meson-drm is a module, it
+programs the PLL again after that, which may be why it works on your
+VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
+DRM_MESON=y may show the same. I have no GX board to check.
 
-  treewide: Convert rdmsrq() from a macro to an inline function
+vid_pll_div has no gate, so the parent enable/disable during the
+unused walk does nothing useful for it. If the flag is needed for the
+set_rate sequence, maybe the parent can be enabled only there, until
+the DRM driver holds a reference on the clock.
 
-  - rdmsrq(msr,val)
-  + val = rdmsrq(msr)
+Also from sashiko: the commit message says gxbb_vid_pll_div, but this
+patch changes g12a_vid_pll_div.
 
-Which we handled as a tree-wide change, as it affects drivers too.
+About the DRM part you dropped from v3: Neil suggested that my T7
+display series should follow your work. Do you plan to post the
+meson_vclk.c conversion as its own series? I would like to base on it,
+and I can test it on the VIM3.
 
-MERGE NOTES:
-
-A single semantic conflict was found in -next testing, when merging
-with the linux-pm tree:
-
- https://lore.kernel.org/all/20261124145646.3655959-1-sashal@kernel.org/
-
-Which is due to the introduction of a new rdmsrq() use in linux-pm.
-The fix patch should be picked up when pulling the second one of
-the linux-pm and this tree.
-
- Thanks,
-
-	Ingo
-
------------------->
-Juergen Gross (18):
-      x86/cpu: Fix coding style violation
-      x86/msr: Remove unused wrmsr_safe()
-      x86/msr: Remove unused rdmsr_safe()
-      ata: pata_cs553X: Stop using 32-bit MSR interfaces
-      agp/nvidia: Stop using 32-bit MSR interfaces
-      fbdev/geode: Stop using 32-bit MSR interfaces
-      hw_random/via-rng: Stop using 32-bit MSR interfaces
-      drivers/gpio: Stop using 32-bit MSR interfaces
-      x86/msr: Remove unused wrmsr()
-      x86/msr: Remove unused rdmsr()
-      treewide: Convert rdmsrq() from a macro to an inline function
-      x86/msr: Simplify some rdmsrq() use cases
-      x86/msr: Switch users of native_wrmsr() to native_wrmsrq()
-      x86/msr: Remove native_wrmsr()
-      x86/msr: Switch users of native_rdmsr() to native_rdmsrq()
-      x86/msr: Remove native_rdmsr()
-      x86/msr: Switch native_wrmsrq() from macro to inline function
-      msr: Replace rdmsr()/wrmsr() in comments
-
-
- Documentation/arch/x86/microcode.rst               |  2 +-
- arch/x86/coco/sev/core.c                           |  2 +-
- arch/x86/coco/sev/internal.h                       |  7 +--
- arch/x86/events/amd/brs.c                          |  4 +-
- arch/x86/events/amd/core.c                         |  8 +---
- arch/x86/events/amd/ibs.c                          | 32 ++++++-------
- arch/x86/events/amd/lbr.c                          | 16 ++-----
- arch/x86/events/amd/power.c                        |  8 ++--
- arch/x86/events/amd/uncore.c                       |  4 +-
- arch/x86/events/core.c                             | 20 ++++----
- arch/x86/events/intel/core.c                       | 17 +++----
- arch/x86/events/intel/cstate.c                     |  5 +-
- arch/x86/events/intel/ds.c                         |  2 +-
- arch/x86/events/intel/knc.c                        | 10 ++--
- arch/x86/events/intel/lbr.c                        | 31 ++++--------
- arch/x86/events/intel/p4.c                         |  6 +--
- arch/x86/events/intel/p6.c                         |  4 +-
- arch/x86/events/intel/pt.c                         | 12 ++---
- arch/x86/events/intel/uncore.c                     |  6 +--
- arch/x86/events/intel/uncore_nhmex.c               |  4 +-
- arch/x86/events/intel/uncore_snb.c                 |  2 +-
- arch/x86/events/intel/uncore_snbep.c               |  6 +--
- arch/x86/events/msr.c                              |  2 +-
- arch/x86/events/perf_event.h                       |  6 +--
- arch/x86/events/rapl.c                             |  6 +--
- arch/x86/events/zhaoxin/core.c                     | 10 ++--
- arch/x86/hyperv/hv_apic.c                          |  9 ++--
- arch/x86/hyperv/hv_init.c                          | 26 +++++-----
- arch/x86/hyperv/hv_spinlock.c                      |  2 +-
- arch/x86/include/asm/apic.h                        |  7 +--
- arch/x86/include/asm/debugreg.h                    |  6 +--
- arch/x86/include/asm/fsgsbase.h                    |  2 +-
- arch/x86/include/asm/kvm_host.h                    | 10 ----
- arch/x86/include/asm/microcode.h                   |  6 +--
- arch/x86/include/asm/msr.h                         | 55 ++++------------------
- arch/x86/include/asm/paravirt.h                    | 26 +---------
- arch/x86/include/asm/shared/msr.h                  |  2 +-
- arch/x86/kernel/apic/apic.c                        | 14 +++---
- arch/x86/kernel/apic/apic_numachip.c               |  6 +--
- arch/x86/kernel/cet.c                              |  2 +-
- arch/x86/kernel/cpu/amd.c                          | 14 +++---
- arch/x86/kernel/cpu/aperfmperf.c                   |  8 ++--
- arch/x86/kernel/cpu/bugs.c                         | 12 ++---
- arch/x86/kernel/cpu/bus_lock.c                     |  8 ++--
- arch/x86/kernel/cpu/centaur.c                      |  8 ++--
- arch/x86/kernel/cpu/common.c                       | 12 ++---
- arch/x86/kernel/cpu/feat_ctl.c                     |  6 +--
- arch/x86/kernel/cpu/hygon.c                        |  4 +-
- arch/x86/kernel/cpu/intel.c                        | 12 ++---
- arch/x86/kernel/cpu/intel_epb.c                    |  4 +-
- arch/x86/kernel/cpu/mce/amd.c                      |  4 +-
- arch/x86/kernel/cpu/mce/core.c                     |  8 ++--
- arch/x86/kernel/cpu/mce/inject.c                   |  2 +-
- arch/x86/kernel/cpu/mce/intel.c                    | 18 +++----
- arch/x86/kernel/cpu/mce/p5.c                       |  8 ++--
- arch/x86/kernel/cpu/mce/winchip.c                  |  2 +-
- arch/x86/kernel/cpu/microcode/amd.c                |  4 +-
- arch/x86/kernel/cpu/microcode/core.c               |  4 +-
- arch/x86/kernel/cpu/microcode/intel.c              |  2 +-
- arch/x86/kernel/cpu/mshyperv.c                     |  6 +--
- arch/x86/kernel/cpu/mtrr/amd.c                     |  4 +-
- arch/x86/kernel/cpu/mtrr/cleanup.c                 |  4 +-
- arch/x86/kernel/cpu/mtrr/generic.c                 | 32 ++++++-------
- arch/x86/kernel/cpu/mtrr/mtrr.c                    |  2 +-
- arch/x86/kernel/cpu/resctrl/core.c                 |  2 +-
- arch/x86/kernel/cpu/resctrl/monitor.c              |  4 +-
- arch/x86/kernel/cpu/resctrl/pseudo_lock.c          |  8 ++--
- arch/x86/kernel/cpu/resctrl/rdtgroup.c             |  2 +-
- arch/x86/kernel/cpu/topology.c                     |  2 +-
- arch/x86/kernel/cpu/topology_amd.c                 |  4 +-
- arch/x86/kernel/cpu/transmeta.c                    |  8 ++--
- arch/x86/kernel/cpu/tsx.c                          | 10 ++--
- arch/x86/kernel/cpu/umwait.c                       |  2 +-
- arch/x86/kernel/cpu/zhaoxin.c                      |  4 +-
- arch/x86/kernel/fpu/core.c                         |  2 +-
- arch/x86/kernel/hpet.c                             |  2 +-
- arch/x86/kernel/kvm.c                              |  2 +-
- arch/x86/kernel/mmconf-fam10h_64.c                 |  6 +--
- arch/x86/kernel/process.c                          |  4 +-
- arch/x86/kernel/process_64.c                       | 14 +++---
- arch/x86/kernel/shstk.c                            |  8 ++--
- arch/x86/kernel/traps.c                            |  4 +-
- arch/x86/kernel/tsc.c                              |  2 +-
- arch/x86/kernel/tsc_msr.c                          |  6 +--
- arch/x86/kernel/tsc_sync.c                         |  6 +--
- arch/x86/kvm/msrs.c                                |  2 +-
- arch/x86/kvm/svm/pmu.c                             |  4 +-
- arch/x86/kvm/svm/svm.c                             |  6 +--
- arch/x86/kvm/vmx/main.c                            |  2 +-
- arch/x86/kvm/vmx/nested.c                          |  4 +-
- arch/x86/kvm/vmx/pmu_intel.c                       |  8 ++--
- arch/x86/kvm/vmx/sgx.c                             |  6 +--
- arch/x86/kvm/vmx/tdx.c                             |  2 +-
- arch/x86/kvm/vmx/vmx.c                             | 40 ++++++++--------
- arch/x86/kvm/x86.c                                 |  6 +--
- arch/x86/lib/insn-eval.c                           |  6 +--
- arch/x86/lib/msr-smp.c                             |  2 +-
- arch/x86/mm/pat/memtype.c                          |  2 +-
- arch/x86/pci/amd_bus.c                             |  8 ++--
- arch/x86/platform/olpc/olpc-xo1-rtc.c              |  6 +--
- arch/x86/platform/olpc/olpc-xo1-sci.c              |  2 +-
- arch/x86/power/cpu.c                               | 10 ++--
- arch/x86/realmode/init.c                           |  2 +-
- arch/x86/virt/hw.c                                 |  8 ++--
- arch/x86/virt/svm/sev.c                            | 22 ++++-----
- arch/x86/virt/vmx/tdx/tdx.c                        |  2 +-
- arch/x86/xen/suspend.c                             |  2 +-
- drivers/acpi/processor_perflib.c                   |  2 +-
- drivers/ata/pata_cs5535.c                          | 24 +++++-----
- drivers/ata/pata_cs5536.c                          | 17 ++++---
- drivers/char/agp/nvidia-agp.c                      | 32 ++++++-------
- drivers/char/hw_random/via-rng.c                   | 29 ++++++------
- drivers/cpufreq/acpi-cpufreq.c                     |  8 ++--
- drivers/cpufreq/amd-pstate.c                       |  4 +-
- drivers/cpufreq/e_powersaver.c                     | 20 ++++----
- drivers/cpufreq/intel_pstate.c                     | 26 +++++-----
- drivers/cpufreq/longhaul.c                         | 12 ++---
- drivers/cpufreq/longrun.c                          | 16 +++----
- drivers/cpufreq/powernow-k7.c                      | 10 ++--
- drivers/cpufreq/powernow-k8.c                      |  8 ++--
- drivers/cpufreq/speedstep-centrino.c               |  4 +-
- drivers/cpufreq/speedstep-lib.c                    | 14 +++---
- drivers/edac/amd64_edac.c                          |  6 +--
- drivers/edac/intel-bff.c                           |  4 +-
- drivers/gpio/gpio-cs5535.c                         | 10 ++--
- drivers/hv/mshv_vtl_main.c                         |  2 +-
- drivers/hwmon/hwmon-vid.c                          |  4 +-
- drivers/idle/intel_idle.c                          | 26 +++++-----
- drivers/misc/cs5535-mfgpt.c                        |  6 +--
- drivers/mtd/nand/raw/cs553x_nand.c                 |  6 +--
- drivers/platform/x86/intel/ifs/load.c              | 15 +++---
- drivers/platform/x86/intel/ifs/runtest.c           |  8 ++--
- drivers/platform/x86/intel/pmc/cnp.c               |  2 +-
- .../x86/intel/speed_select_if/isst_if_mbox_msr.c   |  6 +--
- .../x86/intel/speed_select_if/isst_tpmi_core.c     |  2 +-
- drivers/platform/x86/intel_ips.c                   | 20 ++++----
- drivers/powercap/intel_rapl_msr.c                  |  2 +-
- drivers/thermal/intel/intel_hfi.c                  |  8 ++--
- drivers/thermal/intel/therm_throt.c                | 22 ++++-----
- drivers/thermal/intel/x86_pkg_temp_thermal.c       |  6 +--
- drivers/video/fbdev/geode/display_gx.c             |  8 ++--
- drivers/video/fbdev/geode/gxfb_core.c              |  2 +-
- drivers/video/fbdev/geode/lxfb_ops.c               | 50 ++++++++++----------
- drivers/video/fbdev/geode/suspend_gx.c             | 24 +++++-----
- drivers/video/fbdev/geode/video_gx.c               |  8 ++--
- include/linux/cs5535.h                             | 10 ++--
- 146 files changed, 598 insertions(+), 732 deletions(-)
+Thanks,
+Lucas
