@@ -1,119 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646157;
-	b=16J8WzKN2ZakcYzkRKQKeCE1MoGiSIJ9tC9DXbLJxaWhJuJE6wK14+FHQCFF3lTCZUOT
-	 X5VFyJzrSZGiiOdyfFZv6HFzt1A2hOREhq9WH2RssXVg995FtiqylTyQsVW2iKe+iA+BA
-	 R51IB+ZlAqmaTliOu5R3LTWLl/3/Efo0vOKr1Nkv9/jnxP8NqSzlR8k36e4KUJ+PBYQuZ
-	 N8aVkJTMRGsnWv/fSluloHX0oq52DaR1q2s6SnsgmE7Ydff4gORnuVaPccr/EwR9Cvx3U
-	 DPEV0u5i3j5SH7hTlce0r9Q/d9N5Vs97b6HRNlTv8TlnXvvPyr+XRcnYA7qoERRHpIA==
+	t=1797646255;
+	b=h4TqEK6XcykFaQ+e5nXlhGyCUfLjJSZkFvHAUM3BGXulVqCiIu1f2Hlkj8QtUJ6lglFV
+	 e80hRLbSkcdqouMXtYp2nLyL58C3ACVeWx8MhMsql1xMq6A551Bl5MyjDCwRttpPxgFx7
+	 EySFC1h3mn6f2LkRtmWRE2yEWylN1RLWxieAVCm6wHmunQXxWhbPgSlOn+PicB8nxESG3
+	 loNcX/AgOFRQbZ0KnK2GfpHLTFSBO+JQeBGg7WUzXat73j+XTfggmfWANkAWMKl2lu4PY
+	 Obos/O+ca80FuBU31FtxxPf2MYUQceJh6e+YCZwrwsd9vh2ZJQwDANfA66wekwapmoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646157;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=ki+gqWsKi09WnElKAwFTCUd/IYBNFgU4XOnlUxn+A3o=;
-	b=P016zBZRR3NB4M19MRSguBCPpaljwvuC/MRJturwJVnUqlb3rFJf0599Uy3eNU+XUZlb
-	 YDFcvtsLYkzSqSooW2fPdWmrqYubvdQeUAxjUWY4Q6V1q5NDAs7/nTp9joUig5zt3+odH
-	 A9/hBu5366C0RxwQSezsNfU0KPkuuwN6mU8LqjwUqzHUg2pj5Fh/vvhKBodUZadN8M2wl
-	 cdO9UkOnvp1OcQeNnHgab7gHh7BMWr3mjHlADJYhT7a09VMAcS6d0vqu5V0JMp1O27AMj
-	 So32M9dlGYSO/gFHVrMvxfLe7pdPtdtDPLwLRReYRvh4qf97HkWFLWnTAvOOgSDnhng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646255;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=OYZeYm3IL/kayWeHyGrANsm+q44RCkPo1Z1eMwaxOCQ=;
+	b=utGHyIEiZaPyfrzcD4wGykXAT0AuGAcGAOdogGjmLmmkK5avzwJWFzDmLDYUVE0puwWb
+	 Paow3DSbHkzDu57ITTcII4XQViLmMJUn2HFdVksF/i5bxr+cLy8VIWcXUa28JFKl8lJaz
+	 kdNnl2RF6IrQvDFg1/QNJH+CsFusiEz6KUv3IxCGb1bOMCr1Gop1p6wFJ4vZhS0ImcdFG
+	 Capc2JW2iSNCocd2IindHT08+Wmke7KHGKvSEqVgvtuaLuTROnkTQ0SzgMsok/Jw+2OPl
+	 XqYi1LcHpzZZkagji810ZldRR/qF28d98SklL2VVQ3tTXgOZVCdQIccoa7cGsNrVzew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b="ni3U/G0r";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TbOydWB7;
-	arc=none smtp.remote-ip=202.12.124.158
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BQd/lpzL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5475F606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:09:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5475F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74A2606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=ni3U/G0r;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TbOydWB7
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 927157A00F2
-	for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 21:09:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 18 Dec 2026 21:09:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1797646155; x=1797732555; bh=ki+gqWsKi09WnElKAwFTC
-	Ud/IYBNFgU4XOnlUxn+A3o=; b=ni3U/G0raB8OxX4GZMAL5ZVV2z0jD+7V1831r
-	Vjd3x6FoZbBMOyT8JLtIJ4IXdD8Sm9vrb0t8OowhZGUq32NuXZiDMvp8Ze4d+hT0
-	XBJdXAMFGQ0M4dxBA5eDtWLeg5DY+xAOTtB3lcgEm29B/FvEQHTWaTO0iz2ZtJ6I
-	+5ZgmMAYONWqBLMTvfFyBaDQ64UYMPx35DmaAAtBk3dkWiLMvGL//vQcldqbcKEv
-	mrtPYtrtUPvbcWe/A6T+4A5F0VWyeeElhwceQW6J7AyHOLClM9tQcR9dEjgDB2A5
-	fG4DjxCJDE1d02AHvz0l8QPVZUAaOBVZ4nreXe0fA3Csl/P1w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:message-id
-	:mime-version:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797646155; x=
-	1797732555; bh=ki+gqWsKi09WnElKAwFTCUd/IYBNFgU4XOnlUxn+A3o=; b=T
-	bOydWB7uChHUQsIF27c3URpb8VtTrZNe5mK0CbZpkgfvSFVoLd5JaYyK2Tguv3Lk
-	yl6Wxrll0P+ELv1pWU3OwodOigbnCp4b1uhzR6VDXG4ieuj0WKxcER5bjERNDf7u
-	j1JiBfwOEyAHs9LE1KQoEMGgouU9eJ63KX9heC2FOBfv+M4Lo5FwUFz9dMhZVdQt
-	xQJwBP/VvDfWbSjqNMeh4Sbpo9gz3QcFYAs4mN4wBNcRQ5FqwuD7dZTA4S16vMlN
-	Dx0Ri8l0F4tyGomvZPSDLeD2jeqwDy4mJ6/WEGh1mG2MqGt2i2XmQz2y52pydCLQ
-	ivIocethJoVQTSl28igLQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797646155; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:DYTVQfzUNveBpxeTTwOIX3bMi3IuqdVdImmYYiY10u6cBmB
-	fPL+td7PnXy6HTOxPrTjp6beaBbkI+mcfNeLtxnz2cnMK5Ds+oWDf7GODwRTulRu
-	WwmxnJ7kwD87Mc+fbrmHgnCfTSnwtOetv2p5eZB2Uz8cF5KDgRg8V1ujikwQGu9c
-	uk0E5LmgPGUvgKigaIcpd90Kvu+z2rH7jzfpNb/WGiJu52II++07QTXdeqoZS59c
-	H8PQpoS5wdT93dqL0z/nPgHVfdmY5xoAKMspH3dOE7hW3+xmZhIIC5vIA/KRc/m0
-	zcHXuajH5A7cD/PnXyfCfByzvCuZUZOwykF/Hlg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	mail-followup-to,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:R910W+0e2nTVRb9ky8/m6yy/Cl6WXxqn6MepYSWol40=://gP2AyBcgEM6tryDjh4zcTtAhb0uhbB9LT8Y06k0d8=;
-X-ME-Sender: <xms:S-cla0CaTrLgm4tm7TokdX1jRw4w8JX-j8BdPpaTGvzcVu6DaFN2KQ>
-    <xme:S-clax97o4vxH5JCpUM-wMbmG7_eDQtZvbj9uAtzaXwJPELzpfW5To9LlHrnZucP0
-    poeBbrAed3ci28PN7mLOg_ee21wW90LzjPJAk6e_ULl_zLsYby7j82J>
-X-ME-Received: <xmr:S-cla7FZuD8v7p6ntXEyYUBS_uSjRE-K9HPnkXzk55rm0iHPIwOA2dzABcgx7q5Hrb9iUdHNkzCZ62S7lzoB_PBHAgsOm4w>
-X-ME-Proxy-Cause: dmFkZTEdDHkF6uFf60ydlqoCiFHdgkad2P/ilB7Ty+lk15L+pmQQmjJqxnQWCakOR7uAkm
-    OdJRpJ+leWfn+DXzziNpYQYk5PMd4Lpd0pFpzKidaBLv/BASOUR7MeScIn/tDcEJIrwvmC
-    KZpxICB9r/UbU6Ypy+YzF1RVXdlNhcYgXANWnfK9WfLSgIQmShndl19MZRO0NyOPJ6o/TU
-    ju2d1wB9BeKbr9UcMI81OXSKvZWqfTYqdoHiZkUbKPb8PP9312FDLTltmq//L593NIZTaZ
-    kf751bMD7VermjaWJV5I+8Mqe14cYdUPxelPuoZPLcDs7QhLGPdVYr+86diZKpSen9EPYP
-    1QD3SfRS8mi29bdZxINXSEKs1BQhN51OELvzvk2mr6zqpcB+8Cd1yshkUyIfkCcyJRWJSr
-    MdrpSo/yMHctajewkNW7+dKkAeZdVpl+WYUP0JUvnKCx3UK+fg01Dp1+1Mgp8/9VHUo5p2
-    D75iINRy8VpL5QxFK3s2D1y/X5Z95NhLvaKRZPpMhiHlAkNWXKkQb/tnuwPTTJwo7PXRDa
-    bHNeBYxViIBBQGz55lp4hN0vzehMNu1mq/RJGZ17hUNazwqJ3X7PzRLy8UMbt9kcEWrQcJ
-    czLDlA3kuGwQvy2i3mE0bXgDHPR/UTfJo9Kbzmg0yfBH9gPW5enj9D9Ujlkw
-X-ME-Proxy: <xmx:S-cla_McbAqno57h18mZ--kbdcJNas57jNxb_qnKJCSmM9IBsQx77A>
-    <xmx:S-cla1c4IZ8Qk8bMWpWU4T9zNKXpNLc3S6yFNrCBRiZbvJaom3UAUQ>
-    <xmx:S-cla0tRmIHV6jRhSf4-4VuolfRgOl4YDm7SAsGYwoHuDdfhrqT2vQ>
-    <xmx:S-cla-m7HTeAjhHnKP4A80987GIesve_TsQ_wu3HoSKCm8r9TbVb0g>
-    <xmx:S-claz9so8lWWrdm_Qq1s8JfbTGIz36dfjFHktDbLJd_YUt9_eNdigIO>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 21:09:13 -0500 (EST)
-Date: Sat, 19 Dec 2026 11:09:11 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: torvalds@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net,
-	linux1394@lists.linux.dev
-Subject: [GIT PULL] firewire fixes for v7.4-final
-Message-ID: <20261219020911.GA243573@sakamocchi.jp>
-Mail-Followup-To: torvalds@linux-foundation.org,
-	linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net,
-	linux1394@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQd/lpzL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F5B1F000D9;
+	Sat, 19 Dec 2026 02:10:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797646255;
+	bh=OYZeYm3IL/kayWeHyGrANsm+q44RCkPo1Z1eMwaxOCQ=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=BQd/lpzLuDeKLjWrCbzR1Z7cgy72bGCITGCFeYiwS+9zK426+wkjUOjW1Mt8UtFjV
+	 Czgb9GrEwzZJnSDP95bTPaWjp7uzN7RV8lZSmFiosi5teOjQb2H4tDK+f3XAgQoskX
+	 Vizsh8dfC+ddjewr/DvZJpcECGZw0UUZkeI58COhzl/i0kntWFd76cck5yhYQy1Rem
+	 OnUrQFkUK6ZiTcZnNKSc2fvJvYV5FqUMK8jGyNpXNhX/O5GsL5QzZWmbO5V525aKmp
+	 63xRbmgT7KyKQyOawdBPLWDy2vNdnDNmC9iPHyB5PsAw94MHk4v6/ji9uLeIFOE7Fn
+	 iZlDfOnjRyxLQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7203A3930210;
+	Sat, 19 Dec 2026 02:10:55 +0000 (UTC)
+Subject: Re: [GIT PULL] RISC-V updates for v7.4-rc8
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <49f47cc9-b6e8-9ab1-e8c3-c077b584e31b@kernel.org>
+References: <49f47cc9-b6e8-9ab1-e8c3-c077b584e31b@kernel.org>
+X-PR-Tracked-List-Id: <linux-riscv.lists.infradead.org>
+X-PR-Tracked-Message-Id: <49f47cc9-b6e8-9ab1-e8c3-c077b584e31b@kernel.org>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux tags/riscv-for-linus-7.4-rc8
+X-PR-Tracked-Commit-Id: f6288ceeb7ead6bd9f528a9e4c7523ece423cd50
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 01501348095533e86c662735e2b45e32950f77a6
+Message-Id: <179764625518.2087866.18004075470966117003.pr-tracker-bot@kernel.org>
+Date: Sat, 19 Dec 2026 02:10:55 +0000
+To: Paul Walmsley <pjw@kernel.org>
+Cc: torvalds@linux-foundation.org, linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,62 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
+The pull request you sent on Fri, 18 Dec 2026 16:48:08 -0700 (MST):
 
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+> git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux tags/riscv-for-linus-7.4-rc8
 
-are available in the Git repository at:
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/01501348095533e86c662735e2b45e32950f77a6
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-final
+Thank you!
 
-for you to fetch changes up to f8aaab592f5d58c013937cb5ae673e4a50b868ef:
-
-  firewire: core: use NOIO section in inbound transaction handling (2026-12-18 23:14:46 +0900)
-
-----------------------------------------------------------------
-firewire fixes for 7.4-final
-
-* Update the linux1394 mailing list address
-linux1394@lists.linux.dev is newly available instead of
-linux139n-devel@lists.sourceforge.net, which has been used for subsystem
-development since Mar 2000 (over 25 years). For details, see:
-https://patch.msgid.link/0c2ace2d-6827-48bc-88c0-7682fe08ceca@app.fastmail.com/
-* Adjust the SBP-2 driver for non-coherent DMA platforms
-Daniel von Mitschke reported that the SBP-2 login operation fails on
-Raspberry Pi 5 (BCM2712) due to corrupted response handling. As a quick
-remedy, consistent DMA mapping is used instead of streaming DMA mapping,
-although a more suitable solution may still be worth discussing.
-* Use a NOIO section when handling inbound transaction requests
-Following a brief discussion of the SBP-2 issue, we recognized the need
-to reliably handle inbound asynchronous transaction requests even during
-memory reclaim. The transaction core function has been slightly modified
-to use a NOIO section to avoid memory reclaim recursion.
-
-----------------------------------------------------------------
-Daniel von Mitschke (1):
-      firewire: sbp2: use coherent DMA for the management ORB login response
-
-Lee Jones (1):
-      firewire: ohci: Cancel isochronous work before freeing context
-
-Takashi Sakamoto (4):
-      Documentation: ABI: update linux1394 mailing list address
-      MAINTAINERS: update linux1394 mailing list address
-      firewire: sbp2: update linux1394 mailing list address
-      firewire: core: use NOIO section in inbound transaction handling
-
- Documentation/ABI/removed/dv1394            |  2 +-
- Documentation/ABI/removed/raw1394           |  2 +-
- Documentation/ABI/removed/video1394         |  2 +-
- Documentation/ABI/stable/firewire-cdev      |  2 +-
- Documentation/ABI/stable/sysfs-bus-firewire | 12 +++++-----
- MAINTAINERS                                 |  6 ++---
- drivers/firewire/core-transaction.c         |  4 ++++
- drivers/firewire/ohci.c                     |  1 +
- drivers/firewire/sbp2.c                     | 36 +++++++++++++++++++----------
- include/linux/firewire.h                    |  3 ++-
- 10 files changed, 44 insertions(+), 26 deletions(-)
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
