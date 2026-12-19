@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698445;
-	b=CJkyeBZpAxlfcrLKNZVhJzVjH4PnQnrIWDJeVYMXuUrSOT+qytpb42zE2t8WNwZWRTYl
-	 Q2EgUxt6TZD4TyJdZWvuXpVuO+Omeumh/JhW7zhoTUek5FkRrybsBc7EfKunCskEYIat/
-	 hBV1eGCVwsTRFCSkwNQoTOUJKl94OLYlxxBxt9IIt1lNmLOkpktTZ0156wRTom2tOiteb
-	 1C31C9uOb4daynVFfLtk9jYYYguxWhY9M4mYFQgkp8M8yHXYmvK/fGpmPuL3vYTAp14uJ
-	 a08Gt1bwXokZIIiyWKp/Z/ggobAS8XbuK+fN7yIgQc+oMziIQoAMo9pmwnZ6dbZI4zA==
+	t=1797698448;
+	b=o4WYNrmHzMQLNkJ4csa5pC65FvlU1dW7harsl8+aFZCDZWOsjdG7/mOXRLVHlnzPyKeK
+	 gNIc5GrI8G/iF1n/AzqyHusaZRT2+ciy/Q20bo/Ss0sIxIwfYkxsmbD+3YLbmvTX04w7O
+	 WEvmJJ3hbTn+TEz2VikCmDQ31vOnmw/w7jRuHWPSYrjG+6mxfy2gnCskeFYloMQh0YkYY
+	 tQZLnoL7alvi2JfJodnW+Igm5UC5C/Vclw7fZQ8M8HONuEKmbEGGMF9EwUMoCfsH6MP9S
+	 5Rsvrht/F7sKApwaheF5YAiSreUo/K9tXSg8NXNq4dcRK4PsrqcL3MRwajlFHtHfYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698448;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=SiD0x0c3mtxx7aQYPbZA3aEkrW4nLN43/6EFcbLkhmc=;
-	b=4wi42XPUMqNjlGfQk4HV96JDfZabS6Pqi410dyp7NObZgQvkQ7mwOET07Bax9LGk8Wj/
-	 0tulhAFeof/Ou57VAjaJHTq81aqEWCZ/lUo9yKA1mVN/gMRNWwYoON49gBHyzMifOvbQH
-	 MuN7OR3//d+RMSCajzsmok/j4+pCSLvQpFlGJKucRuNIZSUKu8+bPfdLn3blOM6GmeBZP
-	 YHwfkjPQnzYYyrxv7ETObYGvikU8UWin1GfjRISOYX4wuZHpmpWEK6Ioqcg5cKpWV8uDl
-	 exlYkzwWmKtfNH1u6DyPXZ5ip2e2xCcKViTd31KvUFIDQjo9moTNDLtxOC2f1VwHhIA==
+	bh=d+4JirOoVpaKfz52HViscXxaZbFEXwcRHtm//JjN2Es=;
+	b=qv/3/BESe4cCVUapKARoPF0meo3NvydntaYBszUc5Ur65iPiUxxH/rK8gNvnbHlNcbbf
+	 BJl7P9diiD4rhlu2hNqaVtFVrKlivYoSO/8qtWS5bCQvgAbVEpzyPMnPdQzlvm+QBp4y3
+	 nEgmxZL0cvH0UdgPy+Q4Cfucwd5c6lu1h3XtS6dCH/g16FrS2iAmhN4jZuh2/b5ZtMM0v
+	 A19T67dHQWKHZdjMkEbAh3fuC0EZgcNtwPZURW4zNRxs9Ryv9wiK27RgUhRnTYvHU6pi0
+	 lQEsAbycioZ6v6iFvmWT+eumU2AF5Ex9GzKNVCIQ+fe7C0E9mEnnWMXTakORqb00EFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS7QVoPX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="irSAmZK/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D1B606A687;
-	Sat, 19 Dec 2026 16:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1CB606A6AD;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS7QVoPX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BD31F000DE;
-	Sat, 19 Dec 2026 16:40:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irSAmZK/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B636A1F000D9;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698445;
-	bh=SiD0x0c3mtxx7aQYPbZA3aEkrW4nLN43/6EFcbLkhmc=;
+	s=k20260515; t=1797698448;
+	bh=d+4JirOoVpaKfz52HViscXxaZbFEXwcRHtm//JjN2Es=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LS7QVoPX+FJWafyI9InBlTjyzGQJ+XERgPIudEG65zh4wY9Wh7A+60V0dB7Df4N7o
-	 WsIB1bS7Hn8FHJc53KpIPhB0Tamro4a7wmAub925+YTN5qMDTgtf04cwzA7D6kZBmL
-	 3dpoaaB2ISenLyn67qRKE3kdMj+qfspPNNHAeUo6jmqGBdNjavlr14cbOXCTVHI5oY
-	 4b6nyVpEnTHp4q3bUHq8YgnSFyGcELijUD4YESBzHPrFPdn86oKNHVsQKL7Yg3K4Kl
-	 qFwdSBEX+Rm3Gkxt5Qzl2SOkbvb2QW2/5mtYADXI7tFB34z3maz2f6Jd0lqCvB5y6c
-	 4qLwZCJQFuZYw==
+	b=irSAmZK/o7RQz7ueMstjuJBIRvFzfz3j/gIZmcCeQw9YKuVSxL6glAcYNwhmxaJpe
+	 SKlAd9pURFJtkzDWofqavLBwQ02uSapwqGS/VPPEO1ARAQrH5PenxgAaXrlWdI5wkm
+	 Ja6DMrUm4/YPjezsAjMPQQPnP1ZBKhjvMhpeVpHETBuW/y9yk+rRBD491r4ykL0XUA
+	 KBN2gs5T9t42pcWWsx2xGikMSTvLQwr8m6CgYxmOdRszTD3I9r3VahCWC+EfL/6/a5
+	 T/NhF9Tcqp/HdXHTQeYPspZOOMsGVgOkK8OA1q6PKP8g62/7374XYLU3MCTSUUaaqN
+	 HeztA88tH8KLw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C6339D0C2D;
-	Sat, 19 Dec 2026 16:40:44 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACB8539D0C2D;
+	Sat, 19 Dec 2026 16:40:48 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,46 +54,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/3] net: mctp: i3c: fix bus removal and
- driver
- unbind races
+Subject: Re: [PATCH net-next] selftests: net: Add missing system defines for
+ mips
+ to bpf.mk
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179769844339.2390732.6189941665168970593.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 16:40:43 +0000
-References: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-In-Reply-To: <20261214-net-mctp-i3c-v3-0-1a2e037c7a35@microsoft.com>
-To: Felix Marti <felixmarti@microsoft.com>
-Cc: jk@codeconstruct.com.au, matt@codeconstruct.com.au, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, samagazaryan@google.com, Frank.Li@nxp.com,
- alexandre.belloni@bootlin.com, linux-i3c@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179769844731.2390732.13994690603761803315.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 16:40:47 +0000
+References: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+In-Reply-To: <20261216151102.623525-1-maxime.chevallier@bootlin.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ willemb@google.com, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, skhan@linuxfoundation.org, tony.ambardar@gmail.com,
+ bjorn@kernel.org, tsbogend@alpha.franken.de, matttbe@kernel.org,
+ paul@crapouillou.net, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ bpf@vger.kernel.org, linux-mips@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 14 Dec 2026 22:56:20 +0100 you wrote:
-> Three fixes for mctp-i3c device and bus removal, on top of Sam
-> Agazaryan's 9e50f59f80d8 ("net: mctp: i3c: fix deadlock on device
-> removal") and Guangshuo Li's 5a3f240e32b2 ("mctp: i3c: Fix potential
-> thread leak on registration failure") in net-next.
+On Wed, 16 Dec 2026 16:11:01 +0100 you wrote:
+> Trying to compile programs such as nk_forward.bpf.c for a MIPS platform
+> fails, as get_sys_includes is missing some MIPS definitions and fails
+> with:
 > 
-> Patch 1 reads the i3c drvdata in mctp_i3c_remove() under busdevs_lock,
-> so a concurrent bus remove notify cannot free mi between the check and
-> its use.
+>  In file included from nk_forward.bpf.c:5:
+>  In file included from usr/include/linux/ipv6.h:9:
+>  usr/include/asm/byteorder.h:17:3: error: "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+>     17 | # error "MIPS, but neither __MIPSEB__, nor __MIPSEL__???"
+>        |   ^
+>  In file included from nk_forward.bpf.c:5:
+>  usr/include/linux/ipv6.h:126:2: error:  "Please fix <asm/byteorder.h>"
+>    126 | #error  "Please fix <asm/byteorder.h>"
+>        |  ^
+>  2 errors generated.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v3,1/3] net: mctp: i3c: read drvdata under busdevs_lock in mctp_i3c_remove()
-    https://git.kernel.org/netdev/net-next/c/3282dbe6cac4
-  - [net-next,v3,2/3] net: mctp: i3c: don't deadlock bus removal against a pending TX
-    https://git.kernel.org/netdev/net-next/c/e28d07dad861
-  - [net-next,v3,3/3] net: mctp: i3c: don't free mi while the TX thread is still unlocking it
-    https://git.kernel.org/netdev/net-next/c/3843051fbfc0
+  - [net-next] selftests: net: Add missing system defines for mips to bpf.mk
+    https://git.kernel.org/netdev/net-next/c/df7950924851
 
 You are awesome, thank you!
 -- 
