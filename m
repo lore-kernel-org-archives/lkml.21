@@ -1,121 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721439;
-	b=RmOVfDGZS8eo0X1UlpjYCf2lYfE/DcAm7ABSL11Vhddf/m+eoiod3ceY1lBb35+5JXU6
-	 yMMHCYGCY2SMG6kvWXeuST0bATNtE73uueQ1Ujn548GTeT159/N0K1RqcNK21Ya2DBB9+
-	 jEs6nLL6/M+KrQ+fvl8kKAYCZN/C0qQepaH51Kn1qKbSuWbxyRSR6f+bthWCaAOQlCCKc
-	 gdThEDqW08Oh9ZQkiOakUh/xIEdNg3ExlRjTt8ra9bp2H7SIYV3tqOvOo8RPizMY9dUxO
-	 NnHYupRirZjirD1j5EE3OzDCrw2ytJkz+eGaljm/S/rKIajJV8f9ythadJullqXTgAw==
+	t=1797721753;
+	b=WUkN9QfoSHidXZ0y0ZtDAT3qqqRElOjgn2aewSiUDAbiXhVvN7TFZvyGHuIM2Fly6saJ
+	 EzuvqwekTTRhM5Vgwnd5h0OIWlWmiQ6DBZDwqyx5eLEha5uZv1tj6q9TGfrERUBEkK6f/
+	 yDI3/Jbd2X5B/cqDssMMxnASb+rVNUOUFPHtZvI/tuHFao/Q/Z2z7LS2UjNdOgg5fT8v6
+	 OiOPJlvox20dUaHGIuXD/LRzGHmbYjQChLA4LY+25ZtaCU0BHqo/P+8K+a5Xnv2XpM3xo
+	 v5vNt37EQLZfbD8FiZNSXpzATA8G9U4HgdF8zK/bdKX+xhtgMaeA6qrTG6DhzPkO0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721439;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721753;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HALGJd04yEPRGPJCb5tX7cpg3BS8I8a+UPV8wAeZp1Y=;
-	b=Z6GpdNUewN/yOZWLpmNEiY0vQ899JYxed5QOOBk8zWJkEkDAyTxnqKam+peHkec5VO2Y
-	 v8VKK0Qn82BcjP1HmHk547A2lybwhlNuRkDv2+f2PrvVzqv105GjbsLgwMGAsoDVFTVjn
-	 msUNDVmaPoHQEkH65DFE6Hz311FiOmpTRgC7LioEmKH6NrpFoKAsZPhw0tic7YXyXPhTk
-	 g4zc5Rj3ubuCjyx3DtqSUBbc1u4yK5kgS2yI7Q1HZPpKyJveCtJFQ3fdlqtLS2GpvYWI8
-	 Mxy9ibRC0d2X/JWa848cCF+uz3dgtgysfkIhHWJJ7gli4W0Db7s4MSznJ+2l1wHGHyg==
+	bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+	b=49LaWQ2Ywc1cIZDyFyeEARpvHNOEnONDFb+fTzXT7jxYz95mePeObRUYrAyYduDtzUiF
+	 FSDpS2PAApePPKO/zTQIH0aZOIUZ0+wfIh8fr1ruzMAUYtWabeDA6LlGaAxONL9Rd5C4A
+	 7wSfjdnJHqgiXRyRvc8MKt0q5u9wRtQqOV0Rc0/4Gz4M1Ma315QcU0ALb0ls/NNynNLYk
+	 jAzvvVw0X/43zQVABeWMf8QCEDS6zwiD/BmbQv4AuWDHWC060kBkdml/4O+Hf+zahhK2w
+	 dW4e0hmIvzsAF6umLu83hZRgU8pGfs4ASO/zRXsOXsPBsPEfmVTe9PjmE8U2Kn+po5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=LEvmkPrK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xEf7g7C6;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs;
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DF5606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DF5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E01606A333
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E01606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=LEvmkPrK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=xEf7g7C6
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E41D814001D7
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:03:56 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Sat, 19 Dec 2026 18:03:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm1; t=1797721436; x=1797807836; bh=HALGJd04yEPRGPJCb5tX7
-	cpg3BS8I8a+UPV8wAeZp1Y=; b=LEvmkPrKAlHVnEVeG6lXu7DL2ZRguWJMig8CN
-	uLUopb2FbuBIH5GxyEC8UC/lpxe+AjcwdtssyC9eC293ENiw8xc2iI8qN58g5xHU
-	rbKjHK2NtTUdFhqhA+YXMPWvYfqvYCHJFDfsuRag6V6gwmWHZZRBos7gdie9pH7z
-	ZUK8KjeTixuCpdRF+zVzV4t8FMY35JJY8T+aJfkWd+Sa+G+QPubQgXuJnVYy31OB
-	/Gwy13ctbjBNKRilhsPcVy++DBRUlQoZiTZxu5Dn5h5Eqcw9bKhODUW/2/il7Icc
-	tAkd77hwlTK6eJ2l0W1Xha4M8hUXdgVbvBLcQXmw7xzV/RsXA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797721436; x=1797807836; bh=HALGJd04yEPRGPJCb5tX7cpg3BS8I8a+UPV
-	8wAeZp1Y=; b=xEf7g7C6gSDFY2x84Oyhl6/refDD0kB9hJzeXnGGghTu0gTIf09
-	LLjOQDjIMlQ98KgJGMOgVtAfO2rpdg0ceF/+6L2whRfI+mVS3P9PpqAaVmHu+I7Y
-	H2bmk2j3CDkG4tQlJngYkI/52IIWnIECNDUXOFn6g/IymQc4qbkZne1QMEQ2aWEU
-	L68/QQp5oOiGAEltP/pr/rNaZvTcs1DUAfKlBC4NRDq5vw4UKHZXTFTv7vIibEIh
-	fN7V0EFizxGSWdQ8ikQ4TAunfaMdDPGi4qmWK1q6dFyx6+cEbZdVquWjfrnBFOzU
-	VFuZLVqiawzcz8UAIvSwIkyu1TKnc5+LlUA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797721436; d=fastmail.com;
-	mf=PGdyZWVuLmtvYWxhMjk3OUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:hZkfMhhRUwpySg0JuDSsHNE5PgyX36ET4EvhtOStMfvL0pK
-	v/Jcmat4f3SSCQ8rD75bnA2KDJT4seWbnjxM3StveToPmmUxx3qF1HBEn1tV00Uq
-	3ZGc0Y5MIwXy15iWTvxC2hGihHmc0sbCdekAwCTkqF0mp/KhrT8e4Qz7S6UvZdgD
-	PxRzvg5aQBxjD+8YkBtYmqCxi1A9OYQj/cl0ecp32V4qNUXQlOv89tpRvz7L6+kH
-	mWNPeH7SdtiBJhmSS5nY/YePLwuOpySge+ftH8utXHzFRM69CvmiyYxX6thi55Xj
-	3gFxWhtaV7plfZGFYRBYv/P6O1dYrhwvJe6L0ag==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:FZZm1+DQgvXj3r5jPivorWHQJPWQIvZ92we9uSGqvfA=:rHY0bRQXESfYkejcWV6jr2T/VsoFIQk3HBkPimHAVgg=;
-X-ME-Sender: <xms:XA0na0O9rXAi8ZrfkFoGGE8HpCBsUBVjGdjGjBMFI8R6gEGeUGF8fg>
-    <xme:XA0na7o1dzRJOtkt4rZd44I-H72-5A3tSZx7aDhTz9eT2YT8XB2V-6fGvF9UVGe_k
-    tbcGJPr5pqpgwBNDMW0AeRJ57mWhAru4hIvEG_lz-0dBenCg5UMUzDs7w>
-X-ME-Received: <xmr:XA0na5fQM4yLCGfJbrDv1OpjVeefiW1o0X7pYwRNS959Ry5cmUItxH3jyR87-2U5CTXVAjxp2SCQyH_a6gE>
-X-ME-Proxy-Cause: dmFkZTGqi6gKDqKQnR8fp2BxDD9HKEG0RMC9rwu/+52Bka5Fiw7xulOWypH8sJr1uD0LSh
-    R7Wv4oWq2M91o9IRtNPRab3eGRK1diI+RqvhkYvA+DVVX2yIIMUS+yyxhFUzw4P8E4uLK4
-    X9G0e/bX8HGZEIJWSAAQaaBSh2QQjdMn1fmc3MS5zsFpJuvy4lEQxQo8Rk1TZtinmbDb2W
-    zsj5UhO/brlCTZM0pJnFyEy7SQyUGCCnedUedue6txLS2zhAUh9mjaAWZLl7rRHKobWfpy
-    EVmB5+ngbn6k9/oS2HpMkH2/TGieVjVMSFrmwKlDI6/kWj4Rig/b/3/gbtTKDk19PCWiqJ
-    /wBFMnSiRTy/v4262UHt8GboBeNc35jP0YhlEo76vVry5ZBoBjnLwBFBp1cqkB2lIfJI5v
-    J1JSkwLB8oUmCIu36YvhbKvGPAR10Bl7AzVAQiPwo/RR+dym/1CXnLTniRWhw1pqNTW6Rg
-    8OAEDrQEw+As6R1LKmxCK8861+LFA6LPrOVTIwJ4X7qxLaKehbwJ3qK8kf9+lSufk10szR
-    hKBfr01uqScq5WsLM3DlZ+b+dA42oviI+YJ/7ySITt+e2QF3UD+PipZLvvXtelYY8IYgK6
-    Uqc5lXB2+W9TSXKusJV8jBgHIuoXBHBk4Td8aR6AczXnSAGCJ693lXjH2PrA
-X-ME-Proxy: <xmx:XA0naxTa-M5eVWjLVWIyxGPD5IgsCpw2t1P8xMgJEBr63195PEtC2g>
-    <xmx:XA0nayYuLYqjAqjgroEp6TLltSU7dUNH6kZBop4QDbDenXMRYOPFIQ>
-    <xmx:XA0na0fFI3pGni7BEC7uBp400Kcy_2JV3chMhl1Sc02dZ4k_hVCOAw>
-    <xmx:XA0nazKHeSf--funEOa90o3hOe1OegahbTIOWQwuoJdDcc9ajAMpcg>
-    <xmx:XA0nawtN52psNjiFa6P8tUreXNoJ3J9bLe96MBGzcBN1KbX652Vb4GhT>
-Feedback-ID: ib51446d9:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 19 Dec 2026 18:03:55 -0500 (EST)
-From: Ana Veto <green.koala2979@fastmail.com>
-To: derekjohn.clark@gmail.com,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Ana Veto <green.koala2979@fastmail.com>,
-	Kenhou Iijima <kenhou@kenhou.net>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7] HID: hid-msi: Send a uevent when the MCU changes the mode by itself
-Date: Sat, 19 Dec 2026 23:03:47 +0000
-Message-ID: <20261219230347.56003-1-green.koala2979@fastmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-6804a308d57so2777060d50.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:09:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797721752; x=1798326552; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+        b=WkydVtrskULoRKlE4iZHjBxilxfWlqISY8njVhOyuB72wpZycO+GWSScFxzJSEu76k
+         8fp7P2x6J47pAx6muA/ZYto7Q08U3U2Q+78nPjvv2pzVi176FWQ33hZ46akMLL5zCByu
+         TKGMz4WlkbPRGKlF4gOo3BDNeGR4fTl15oX+I7/eyTbNJ/IMQDpXCNo5b3etFzD2RbkR
+         EHRG8Aex+iFmHbDptde9wAtXMxpPTY4P1uIEqMczM0pFm0ytn9WIJEfNRNxhtVNEiXBW
+         j90UutjPVDrXRm9qHuInC8gtAOTtMZrG4IBlzSoP+RLv7V2rmAXYPQ2/Sv/WTONz6uwR
+         Al/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797721752; x=1798326552;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+        b=uR6qt09urd4wC0/vykBPAzrYVaahh/MGdNFxDTIcqBHt74u8V9PBeneRg23zsWsZel
+         jfjCx1TSVUvPgaFbQgoMXkEdd/goQpiB5hkls8OIdNjX7a2RMemw+Z72OxerlSFkGp+h
+         hb85Cp7OKXgKhrn2YJZ4cXNpJCcTsS54yQrOzmV8XF3Rnx/fyID1Trf/dBdOLIKaY6qU
+         eHA59PFcOIMyFdqmfky7I9N/PivZq957CE6c76wMB0CXcgbTLkkl1XGx8W0auXXJYm4V
+         wLuW+Aady9/cgL0nj7JK++WtWW24LC7ZhEmizE7Otr1HJFKysV0FUjkYVkhx0L2JU7eG
+         MRLQ==
+X-Forwarded-Encrypted: i=1; AL+hErElaGhBtN8ji1ONDoA7L/TiPMGC/31J2jo26v1dlSL9cdNpmdclmYpdByu20dfW0mlzxyAGY6BU+b/dXZU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiMm/cygncuAgEMaBtEIu7hYJIDtkjhLQ3nNFEGzMiKOJ94u6a
+	0JPKHHa6YbrFSeA1eNzgjI12zJSDknCi/p5xm3OFN+NP1T9UVSjCxXCc
+X-Gm-Gg: AZFdTZeVMcTZhE4RcBA9tyxF9FWPpMIJEq82rcbvlwU1rIOSk01YhPdnmQy1zg+e/zH
+	O3K7kkcGD//BxByzOpaAwFOpnltyLxON/GD/YLmBxkFpwdnWoKdONVyKtZPlISYVsvOi+zbDGzJ
+	zrNqF1db1AEEjKjRxjOH92RB2AfDxYQahhDVucWwQsrvAFntF2EXpzQXnMxW4ShCr7k9xLt7col
+	9QmQOrgrT5VL6JnX3k7JyVa+wn4OwC9BF7AdRZ/4ZDOjqZV0HlMWO7NK1Qwfex3L+Yrc741yaMN
+	pgILGR7X6z3tYKY0U8AOqOTtXVcUcQeq3du6Gos4BOaJ3R43hIav+SY+0AB1nR7gBR2pNTg+mWF
+	H1NuxESpUCVHaE47mO5dgWMbVi652ASOcwJ551XFTzIEtVMQfKS4gajUK/dU2LHPOLwjTIcKgZ9
+	IPoXj7G78nSgWKzde6cI37xH7G2WabaA+dCuMbIsHVEE1xbZEd4Fpd1P3Ffd+M8oNVfaEJ7P7G9
+	xRbUu6Bmti7JsM8yW2Anwa8zMhcE330hjaeAI8+ntdoiLaneEANdmLmgbf1XuZSTjLa4MP8I+pl
+	CCkTSlRaaX17D/7jEppfbCbSQORwJ6LctdAu1+KpcNTslWlZkxHpQ277cMTfm3++u8s7
+X-Received: by 2002:a05:690e:1202:b0:67c:11c9:2d10 with SMTP id 956f58d0204a3-681d9e7003emr1117755d50.89.1797721752071;
+        Sat, 19 Dec 2026 15:09:12 -0800 (PST)
+Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1069388d50.13.2026.12.19.15.09.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 15:09:11 -0800 (PST)
+From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	John Garry <john.garry@linux.dev>,
+	Jason Yan <yanaijie@huawei.com>,
+	Mikael Pettersson <mikpelinux@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
+Date: Sat, 19 Dec 2026 18:08:45 -0500
+Message-ID: <20261219230845.568664-1-frankvmacbride@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,219 +104,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While View+LB is held, the MCU of the MSI Claw changes the M-key
-function by itself every one or two seconds, and the controller can end
-up in desktop mode. The MCU reports each change in an unsolicited
-GAMEPAD_MODE_ACK. The driver stores the new values but does not tell
-userspace, so udev rules that set xinput mode and macro M-keys again
-(for example InputPlumber's) do not run until the next probe.
+Bits 24 to 31 of ap->flags are reserved for flags that are private to
+the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
+that libsas creates, is defined as bit 24. Three drivers use that bit
+for a flag of their own:
 
-Emit KOBJ_CHANGE from delayed work when a report that the MCU sent by
-itself has changed the stored mode or M-key function. Each report that
-the MCU sends by itself starts the 2.1 s delay again, so a held View+LB
-raises one event, after the keys are released. Store the values after a
-successful SWITCH_MODE write, so that the driver's own writes raise no
-event. When a report comes in during the write, read the state back and
-emit the event. Read the state before each write as well, so that the
-field that is not written keeps the MCU's value. A failed read fails the
-write.
+  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
+  sata_promise  PDC_FLAG_GEN_II          second generation controllers
+  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
 
-Tested on an MSI Claw 8 EX AI+ (0db0:1901) with a v7.3.6-based kernel
-and InputPlumber's rules. Mode reports that the MCU sent after
-SWITCH_MODE and query reports written to hidraw, 1 s apart as in a real
-hold and 2 s apart, raised no event while the reports came and one event
-2.13 s and 2.15 s after the last report. Desktop mode set the same way
-raised one event, and the rule wrote xinput. Writes through sysfs raised
-no event.
+libata therefore treats the ports of these controllers as SAS ports
+instead of regular ATA ports.
 
-Fixes: a9517958e828 ("HID: hid-msi: Add MSI Claw configuration driver")
-Co-developed-by: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Signed-off-by: "Derek J. Clark" <derekjohn.clark@gmail.com>
-Signed-off-by: Ana Veto <green.koala2979@fastmail.com>
+Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
+3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
+flags where they are. libsas sets the flag and libata tests it by name
+only, so nothing changes for SAS ports.
+
+The collision was found with an LLM-based coding assistant (Claude
+Code).
+
+Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
+Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
+Cc: stable@vger.kernel.org
+Reviewed-by: John Garry <john.garry@linux.dev>
+Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
 ---
 
 Notes:
-    Based on hid.git for-next with the series "MSI Claw suspend, resume and ROM commit fixes" (v5) and "HID: hid-msi: Guard against delayed 0x06 MCU ACKs" (v7) applied, in this order. This patch depends on the second patch: without it, a second ACK of SWITCH_MODE can complete the read-back after a raced write before the MCU's answer.
-    https://lore.kernel.org/r/cover.1797555152.git.derekjohn.clark@gmail.com
-    https://lore.kernel.org/r/20261219155933.21417-1-kenhou@kenhou.net
+    Changes in v2:
+    - Shortened the commit message as Damien asked. No change to the code.
+    - Added John's Reviewed-by.
     
-    v7: rebased onto the two series above, as Derek J. Clark asked in the v6 review. In claw_remove(), the mode event is cancelled after the removal of the commit attribute group. The series moved the resync check in claw_switch_mode() under mode_lock. That check stays, and the same check before the read of the state returns -EAGAIN during a resync with no query to the MCU, as in v6.
-    https://lore.kernel.org/r/20261215183142.777920-1-derekjohn.clark@gmail.com
+    Thank you both for the quick review.
     
-    v6: emit the event once, 2.1 s after the last report that the MCU sent by itself, as Derek J. Clark proposed in the v5 review. In v5, each report of a held View+LB raised an event, and the rules acted while the keys were still held. A failed read-back after a raced write is logged at debug level. A change that only the answer to the driver's own read shows (at probe or on a read of the attributes) raises no event now, as Kenhou Iijima proposed (in v5, one at once): in the test, no event came after such a read or after the next report of the MCU, which changed nothing. With the race forced in a test build, the read-back got the MCU's mode report, and one event followed 2.11 s later. The commit message is shorter.
-    https://lore.kernel.org/r/20261201012520.2314069-1-derekjohn.clark@gmail.com
-    https://lore.kernel.org/r/20261201164926.12921-1-kenhou@kenhou.net
+    Understood. I erred on the side of detail because it is a one-line
+    change to a shared header; the full description stays in v1 for anyone
+    who wants it.
     
-    v5: read the state from the MCU before each SWITCH_MODE write. In v4, when the read-back after a raced write failed, the stored state stayed the one from before the write, and the next write of the other field sent that old value back (CodeRabbit review of the OGC copy of v4: https://github.com/OpenGamingCollective/linux/pull/137#pullrequestreview-5931619122). Tested on the Claw with the race and a failed read-back forced in a test build: with v4, an M-key function write followed by a gamepad mode write set the old M-key function again; with v5, the written one stayed. The two longer comments are one line each now. The tool trailer of v4 is gone, as the current checkpatch rejects that tag; tool use is in the last paragraph.
-    
-    v4: if a GAMEPAD_MODE_ACK comes in during the SWITCH_MODE write, the driver now reads the state back and emits the uevent. In v3 such a report raised no event when it carried the state from before the write, and the stored state could stay wrong, so a later change by the MCU could go unreported as well (Sashiko review: https://lore.kernel.org/r/sashiko-outbox-215202@kernel.org). Tested on the Claw with the report forced into the write: with v3, no event in 2 of 2 runs; with v4, an event in 4 of 4.
-    v6: https://lore.kernel.org/r/20261214020148.29140-1-green.koala2979@fastmail.com
-    v5: https://lore.kernel.org/r/20261117132448.57489-1-green.koala2979@fastmail.com
-    v4: https://lore.kernel.org/r/20261115142110.65521-1-green.koala2979@fastmail.com
-    v3: https://lore.kernel.org/r/20261115032314.7094-1-green.koala2979@fastmail.com
-    v2: https://lore.kernel.org/r/20261114221440.12580-1-green.koala2979@fastmail.com
-    
-    Claude Code (claude-opus-5-5, effort xhigh) wrote v1 to v5 and the changelog, applied the changes from the v5 review, rebased v7 and ran the tests on the Claw.
+    v1, which has the description of the failure (NCQ tag collisions and no
+    hotplug on sata_sil24 with SiI3726 port multipliers), the test results
+    and how the coding assistant was used:
+    https://lore.kernel.org/linux-ide/20261219034111.2047470-1-frankvmacbride@gmail.com/
 
- drivers/hid/hid-msi.c | 88 ++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 86 insertions(+), 2 deletions(-)
+ include/linux/libata.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 13c9afa..308ccf5 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -378,6 +378,9 @@ struct claw_drvdata {
- 	/* Gamepad Variables */
- 	enum claw_mkeys_function_index mkeys_function;
- 	enum claw_gamepad_mode_index gamepad_mode;
-+	struct delayed_work mode_event; /* uevent when the MCU changes the mode */
-+	bool mode_event_owed; /* Change owed to userspace, guarded by mode_lock */
-+	unsigned int mode_reports; /* Mode reports stored, guarded by mode_lock */
- 	u8 m1_codes[CLAW_KEYS_MAX];
- 	u8 m2_codes[CLAW_KEYS_MAX];
- 	u8 rumble_intensity_right;
-@@ -421,19 +424,57 @@ static int get_endpoint_address(struct hid_device *hdev)
- 	return -ENODEV;
- }
+diff --git a/include/linux/libata.h b/include/linux/libata.h
+index f2fd0899c195..14ded0369f12 100644
+--- a/include/linux/libata.h
++++ b/include/linux/libata.h
+@@ -229,6 +229,7 @@ enum {
+ 					    /* (doesn't imply presence) */
+ 	ATA_FLAG_SATA		= (1 << 1),
+ 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
++	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
+ 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
+ 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
+ 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
+@@ -251,7 +252,6 @@ enum {
+ 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
+ 					      * led */
+ 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
+-	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
  
-+static void claw_mode_event_fn(struct work_struct *work)
-+{
-+	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
-+	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, mode_event);
-+
-+	/* The timer can also run out on reports that changed nothing. */
-+	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
-+		if (!drvdata->mode_event_owed)
-+			return;
-+		drvdata->mode_event_owed = false;
-+	}
-+
-+	kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
-+}
-+
-+static void claw_queue_mode_event(struct claw_drvdata *drvdata)
-+{
-+	guard(spinlock_irqsave)(&drvdata->registration_lock);
-+	/* Pairs with smp_store_release from cfg_setup_fn and claw_remove */
-+	if (smp_load_acquire(&drvdata->gp_registered))
-+		mod_delayed_work(system_dfl_wq, &drvdata->mode_event,
-+				 msecs_to_jiffies(2100));
-+}
-+
- static int claw_gamepad_mode_event(struct claw_drvdata *drvdata,
- 				   struct claw_command_report *cmd_rep)
- {
-+	bool changed;
-+
- 	if (cmd_rep->data[0] >= ARRAY_SIZE(claw_gamepad_mode_text) ||
- 	    !claw_gamepad_mode_text[cmd_rep->data[0]] ||
- 	    cmd_rep->data[1] >= ARRAY_SIZE(claw_mkeys_function_text))
- 		return -EINVAL;
+ 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
  
- 	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
-+		changed = drvdata->gamepad_mode != cmd_rep->data[0] ||
-+			  drvdata->mkeys_function != cmd_rep->data[1];
- 		drvdata->gamepad_mode = cmd_rep->data[0];
- 		drvdata->mkeys_function = cmd_rep->data[1];
-+		drvdata->mode_reports++;
-+		if (changed && drvdata->waiting_cmd != CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE)
-+			drvdata->mode_event_owed = true;
- 	}
- 
-+	/* The MCU also changes the state by itself, e.g. on View+LB. Any report
-+	 * it sends on its own pushes the event back. The caller holds cmd_lock
-+	 * for the waiting_cmd read.
-+	 */
-+	if (drvdata->waiting_cmd != CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE)
-+		claw_queue_mode_event(drvdata);
-+
- 	return 0;
- }
- 
-@@ -944,15 +985,27 @@ static int claw_hw_output_report(struct hid_device *hdev, u8 index, u8 *data,
- static int claw_switch_mode(struct hid_device *hdev, enum claw_mode_field field, u8 val)
- {
- 	struct claw_drvdata *drvdata = hid_get_drvdata(hdev);
-+	unsigned int reports;
-+	bool raced;
- 	u8 data[2];
-+	int ret;
- 
- 	guard(mutex)(&drvdata->cfg_mutex);
- 
-+	/* Pairs with smp_store_release in cfg_setup_fn and claw_resume */
-+	if (smp_load_acquire(&drvdata->resync))
-+		return -EAGAIN;
-+
-+	ret = __claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE, NULL, 0, 25);
-+	if (ret)
-+		return ret;
-+
- 	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
- 		/* Pairs with smp_store_release in cfg_setup_fn and claw_resume */
- 		if (smp_load_acquire(&drvdata->resync))
- 			return -EAGAIN;
- 
-+		reports = drvdata->mode_reports;
- 		switch (field) {
- 		case CLAW_FIELD_GAMEPAD_MODE:
- 			data[0] = val;
-@@ -965,8 +1018,35 @@ static int claw_switch_mode(struct hid_device *hdev, enum claw_mode_field field,
- 		}
- 	}
- 
--	return __claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SWITCH_MODE, data,
--				       ARRAY_SIZE(data), 0);
-+	ret = __claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_SWITCH_MODE, data,
-+				      ARRAY_SIZE(data), 0);
-+	if (ret)
-+		return ret;
-+
-+	/* The driver's own change is no change to report */
-+	scoped_guard(spinlock_irqsave, &drvdata->mode_lock) {
-+		raced = drvdata->mode_reports != reports;
-+		if (!raced) {
-+			drvdata->gamepad_mode = data[0];
-+			drvdata->mkeys_function = data[1];
-+		}
-+	}
-+
-+	/* A report during the transfer can be older or newer than the write */
-+	if (raced) {
-+		ret = __claw_hw_output_report(hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
-+					      NULL, 0, 25);
-+		if (ret)
-+			dev_dbg(&hdev->dev,
-+				"Failed to re-read the mode after a raced write: %d\n", ret);
-+
-+		scoped_guard(spinlock_irqsave, &drvdata->mode_lock)
-+			drvdata->mode_event_owed = true;
-+
-+		claw_queue_mode_event(drvdata);
-+	}
-+
-+	return 0;
- }
- 
- static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *attr,
-@@ -2465,6 +2545,7 @@ static int claw_probe(struct hid_device *hdev, u8 ep)
- 	INIT_DELAYED_WORK(&drvdata->cfg_resume, &cfg_resume_fn);
- 	INIT_DELAYED_WORK(&drvdata->cfg_setup, &cfg_setup_fn);
- 	INIT_DELAYED_WORK(&drvdata->rgb_queue, &claw_rgb_queue_fn);
-+	INIT_DELAYED_WORK(&drvdata->mode_event, &claw_mode_event_fn);
- 
- 	/* For control interface: open the HID transport for sending commands. */
- 	ret = hid_hw_open(hdev);
-@@ -2548,6 +2629,9 @@ static void claw_remove(struct hid_device *hdev)
- 	if (commit_registered)
- 		device_remove_group(&hdev->dev, &claw_commit_attr_group);
- 
-+	/* gp_registered is false now, so no new mode event can be queued */
-+	cancel_delayed_work_sync(&drvdata->mode_event);
-+
- 	if (gp_registered)
- 		device_remove_group(&hdev->dev, &claw_gamepad_attr_group);
- 
+
+base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
 -- 
-2.56.1
+2.53.0
 
