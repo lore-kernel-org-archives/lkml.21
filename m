@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638986;
-	b=UA4uXPbsubc1rlSjSRMf29LqMYTUye0T39UcWqnju8z063qsrPnYHG8a6RXGBIh1EGhU
-	 0UsC6uztahVU0+Jn/MV6PGLlDMmEStf48V73RvwGszOlQHk3MUT7yvaivcULQv3sntB37
-	 oMh1NW0DOOPQRHXgcil1YgaOwZg6swQd9V3JHK9slPB7eJqG6btqjiWGxkAWJD3ujT2ks
-	 y9ROR4RMo/3kHW8Cy4xWJPEubue6flhEatlfsJ/FK21Zi1jDoiHBDQEK9yZKCGdeUrLBB
-	 ouEKeJNBFKDuBCk7zKegRJmcdRw6EEVnxi99VJ371fuceJrwNXok/x3AUcWGGVuusuQ==
+	t=1797639111;
+	b=p58voNhLnzfAscqS2ZXc30ll2dXxlSEtBjY8uh6Bld/Z1HWveU78EAOsL+m0wXOOydnk
+	 HKNYOwCtETSzSQVu2+1Dz0YvAr8vUBmnVv9SlO+HKDIOMOHEMPiA6m2ObAAO9C5SkGaDJ
+	 n59qP+7RI7XVXlL6kEtoU/ppIImCZfIdL3AAsZ7ydnLsv8NYBc+321D2nHsjox7ETjFkm
+	 XZj67a8iC66F0E3WMxNvAxOQpAQjdKfQkrhnV+Y6GTkSRdTW+oHK4kEYw8vSc3MTmhK0h
+	 djy9bssWbElY2GzTX7O5F9U2amcKa6pzox76El5GC7XEKJcI414aJR2omIrLf98cFtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NdiBkK3KpXB/YccnDYBgRmFOuI4ZvgxhDCqCtnu9fZE=;
-	b=cluu2RrVdVkYL3fBlOCZGRw51Rug3ch/nLOSpizAy/zw59+o2jY8fcrs28slgB1tKMpb
-	 oL9NTg8tDVQhFKkPoceQE/skpfRxdE4i6y1T8r1MLyN9Xxvvl+7/CAGq3Sz3+OW2GAiFk
-	 SCcMvncsD75QiOgzr44Fi/UKIEwgfMe/gPPjmcxo5ehkoxAnC3o4xUinfBJrni608n4an
-	 CsEXkW7dOggWZo4DVDxksKynhpf9kIN+pQ7CFSXAVIQhSFPZe53aNCEqOT1ETvxBG7ZAh
-	 yAIT501ul116lPhcMYmPbJO73PftHO62xXVyWw4wI8A4AW++V47tLqznhHRh2HWq3Xw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+	b=lW/xqd17ToReiWErlaA71qKjooYloilzUtnRLTDgC9QK6/vTAZJxrBwEkUJz+mhEaS5A
+	 HwiTjnnMdX1dXx7oWhbOXHs+XX7FJZAp6A4AvKKoe+FfnG3osLbRPLdgpWndhLwIJIosj
+	 0Vq0mJn/WgTD5vTKBMw1PkqdSQ8s708uDyASP765WQ/ExJ2Khr5zdzFevqyIrpcFi1JuS
+	 urFV1kcZyuRCi96JPDuu7ekrgP8iAGlHcZigf0BegWKDbGoK5uVRpS+yXRHkmOBQ7IPTz
+	 yWUKAgfybP/lb1v5l+slO9dcSt2NCwKuQ4C2yX7QfwH1njbHnJ59ESG3U4M2Wya4ToQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZBDdklCi;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtgzdcXp;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2AA606A33B
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2AA606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5DB606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:11:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF5DB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZBDdklCi
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso3384335c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:09:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DtgzdcXp
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5603d476bc8so28006201cf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:11:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797638985; x=1798243785; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NdiBkK3KpXB/YccnDYBgRmFOuI4ZvgxhDCqCtnu9fZE=;
-        b=ZBDdklCiIvRHsYKLQUvfBwQ3pOKZVQ8t3mWIkgu8FjTBRlTPo1p4DHJARRlEOGoFF0
-         Fe3RCWx7jIr6orfSzGRbTDuWoBwd/UPL6mpyvOB8X1p0yYPqaNhOzaUrtFeVZtkUnsRu
-         fTQkdwF92zZMFH0weq8hNERRtPkGKb4v40KhSGU+6BAH/gP5wXxvO1eYI641BYYFIYzA
-         zrXYtcTvfrOQ6fI9vLzSnLl2ssMOJNARn0TsjKEDjtk53IMFWvAMJJZsdGDi1tx2LHBe
-         uyMeOjTAmlPKqF2n1QtdSxljWVGoncRWlTw/TkyQbWOfGPle+yce8+I52d7yXDiJT/n1
-         PmdA==
+        d=gmail.com; s=20260707; t=1797639110; x=1798243910; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=DtgzdcXpQBd1NQ47sx/BCqjjchiNm+ouAKDpx1yACbcZMHf8Gw/jZuOb2KraKefvOa
+         jFYojzn33N+sZBLqMttoUZj9SsuAxuaXVhIg19967PIPbAwJqIv85jO6xX9plQ7bwSzs
+         oSuoH2+EtegTOfod0CJQB/AT/mwe6qSI9zdGcIb2TZr0dmYLWTpDKS2njwIdHBw1IbKy
+         +29xTd3B/++jYIhk/Ytil6v9F1T0Ozw3bdcW3Mupn1rSqMXI9dQZtvSP3YAY5cbkX75c
+         dhaEXuJsV2uvJFcWms1ZKNsIoftbzt9Q4yc2BywbIXA3Dx0ZGTaXimlqCTGTy7ue6lDE
+         N11A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638985; x=1798243785;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NdiBkK3KpXB/YccnDYBgRmFOuI4ZvgxhDCqCtnu9fZE=;
-        b=Vc1gsiP2OI45CTKdvR95E743n7SHod0MJPTEqmDJ1u4ufI9IBL+cNrjYH8friypP6c
-         YH0mTNC3Qhj99gTZdrX4JZiRzW6RkDX+xzs+JwH4YsuvnWv7gq5I2HgT4nvhILn0HhEO
-         A3HjNZbNE8k8plud7xdjovOnWLLNhxqEejbfLBZSgqo7+w4cdUBpteQe/rgwfAJUnVC9
-         kjkk8qfS2jBJt+UyCxf+1/zvNX4/Uxs9MqHKfiBgCNaxRg66k2VQ9QoUr9+hcUesTdq3
-         EV9N4Bz9Kmm+eL96rSj0CEJRqtlvk2RF3u0ZAKNeBfEzgAnNBySJD4RmLtWKKcEkMmVP
-         mkJQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHO0ajbnc0qN54YFGZN3w8xhHmpT2hJypIno33GWTnw/PGs/RcyUhcZ7A1k+dkt/mQ6ZP3kiUV+2KdPPA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJD9xmzAtN+MM48hwa5pXRB6nIvg9QNY3bP2vNAAMS8+6Tbs6b
-	sx4IkpwnbvmSTC8zTDtzDm+RKZ9CGixfpImvZb4tEoEccMYHM2U57xPJ
-X-Gm-Gg: AZFdTZfwfrx/0+PiUe5ru+7kD5uU0u8VXixvmvz8yssIM9rzy1phTBAIDCmEXT4b8jL
-	Xcv4HI7WgtWJSxnmEkvfL2GCJqtrpDm2hfICY9gKdK95WausrUQcfSoZooHqoF3PndPgbGcJaTI
-	ZvaZabVKdkwJJXGj9yNpupG2iUVBmMts/mTNUonhOg2ux/U+lH+/aZI+DKse8HDZ+w7WnTnxjb8
-	RvPqA72vVYc+4XalSL7ZYyE03JX5whWB5UAQpGGFysGQkQ8sweVtWoYUiptfb2905sW/hcm79oE
-	qRpv2iSoGxRJi/cQu/pEkfKbfGnMhCQdPRZ86x20rBcGVwzRRWDgwg6ZrepHAsvWMh3ukCnCoKx
-	8IcGT7xFqu/cAllYL5Dalpvr3sNYzbwXCEmEtnTFAAWlApucpZZMqp57te72rtA4lC1GGWL7HVY
-	yhJ8YZQAg22sEu4CvVLPv6sySV7oyuDZECw2fKZdW5lXMzsw85Z3Kldz0YuRUdlQ8TmnjFrj8OE
-	xMZzPDtWxbO/cUfG/06KSxOnQk+HlpBWOS7ft0NUPBHs+vnjAY6A3GKA+WhVDVFVVTURh0GuDVE
-	SVgtBimiVXSYm/lz15pnG/IuJl/geI1CLmzDA/IiYqBJ19yjXWCy6uCITvIv2XVyLUejnPA93Fb
-	VFAa/VpoDkgU=
-X-Received: by 2002:a05:701a:6949:20b0:196:e2d0:129 with SMTP id a92af1059eb24-1c1498d58f8mr339414c88.2.1797638984748;
-        Fri, 18 Dec 2026 16:09:44 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac0:1000:dd7::198:ee])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm602382c88.9.2026.12.18.16.09.43
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 16:09:44 -0800 (PST)
-From: Clemens Zangl <clemens.zangl@gmail.com>
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Clemens Zangl <clemens.zangl@gmail.com>
-Subject: [PATCH 2/2] fbdev: tdfxfb: Boot unbooted Banshee cards too
-Date: Sat, 19 Dec 2026 09:09:24 +0900
-Message-ID: <20261219000924.53230-3-clemens.zangl@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261219000924.53230-1-clemens.zangl@gmail.com>
-References: <20261219000924.53230-1-clemens.zangl@gmail.com>
+        d=1e100.net; s=20260707; t=1797639110; x=1798243910;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=Ooqa3Vri/N2wnGE4ddBr0HVFAv6yvmjCMdZGig0fVf2BihkYCcaNvL+KjWqXVSisPP
+         VMA0p30Z0AxB+Hvp00PM6FAaBYHOCP9aj6/iWeMor0SqRSWvHBNTFUROueDdUFsVzRuu
+         Cmpjk72bBjFcygFe/y3a1zL7Pbnfjh2ziyWX8kITBlxDrSQ2SDE74RV5Qldc/L1nYoHw
+         WQjXU20x5hotkPRbqM98MFSvy74cfml/Gmw39OBgTt/fUyXkPmdm8FG749lADYMAF+Jd
+         VDBcWvoHW/BPyhFgAoFVQ263BJMWNAl7ACQKge55HGYYTMREeeG+Ha4ZokzVkIkc8m9O
+         MZWw==
+X-Forwarded-Encrypted: i=1; AL+hErEmyI0apL3re+TjtepydIz0i7BvA3I4lNy6/Otk71Gs0GNKNeytLawIiE7YlkyVlVJUTTBSzDuNV/NUOvw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyULRI835BmvJHaBUnxFEesArwAQUoxmYLeZk0XwSAyip8XbBx
+	QsK2AG2M1vh7xI6iPB2cP1NB6hRekk1OO/LzZg2O+/Xc8e3KTx2/jHW3
+X-Gm-Gg: AZFdTZeJjPo21sZu2+KYzGnKNxccZNGxMwgBsTfTJ6Y2L6gl8m1lqnEVkYincovZfAn
+	5z17rIfdSEaFA6bidbFLBC+Pe5TuRywpP0/TEO43C8OC22bKkZjiTmPTB29xwNmHstYyUU+VRp8
+	FV8EX74YQQ60oclwxQi9oMSTBboHXIolEluiOAL6TZIEclu20q3ayGOhgL0KUPDxBVz95ZAZzHM
+	HpWDxrCiuMuM3uuuAVBs1P4c6dBXawx9g734mitRTdiA+uh+v1EuVRJ3AF3mYULq0wg/J4c8/p2
+	rPtSx3nN+hIVK3JJAB4KEG4xP52O2jV9C2/sdiOayp+ui0B4n5NSJvRk3AoPHPUVCCsEaHEUNt5
+	BO7ktjQVwbcKsYVX5hpn7f2QV6zvOfMEpRCfNuV8L+lPa543rdYu9nqGZDgbD8njjZqWjFxRSrx
+	VDt0UieDfIq1uFl6ZfKz3Eeqic/bYVxp14SIYnTjeep3zcA+UwgzSn1ZFRr4bPE7aljWA3DK00y
+	adVMZVBmyVEJnvqa+4R/yPnN4srTrpMN2zYu7p1Zlz7cfixUOgNcFYHEGxWGyYOKjMCsxeat9jj
+	DK84/7l/bDX8/WRGXg7ZjN+g64tQzc8vKjm3iFMhzO3boV9EAdBh2CxGMQXvh+n/HE89K5/NriX
+	oziIw7OL4UFufpGnZCyhhRbcWmRc4S9fuYbISVkw3bWYmI0pAurGfYY5gvVVKTPIOml7k7oLZ1F
+	t5mSrsa6etoUqCFb9C2n7SR6GBpSw37NFtq/Tv8wr2
+X-Received: by 2002:a05:622a:1390:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5606a63cb90mr4014641cf.72.1797639109689;
+        Fri, 18 Dec 2026 16:11:49 -0800 (PST)
+Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm1444861cf.19.2026.12.18.16.11.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 16:11:48 -0800 (PST)
+Message-ID: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
+Date: Fri, 18 Dec 2026 19:11:47 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,42 +94,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto
+ Pad 2026 (sycamore)
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-watchdog@vger.kernel.org
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+ <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The BIOS of the Voodoo Banshee has the same OEM config table as the one
-of the Voodoo 3, at the same place. Use it to boot a Banshee whose BIOS
-didn't run, e.g. on UEFI machines.
+Hi,
 
-Signed-off-by: Clemens Zangl <clemens.zangl@gmail.com>
----
- drivers/video/fbdev/tdfxfb.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+On 12/18/26 2:52 AM, Roman Vivchar wrote:
+> Hi,
+> 
+> On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
+> 
+...
+> ...
+> 
+>> Bootloader notes:
+>> Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
+>> certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
+>> and /product_region). Because those do not describe mainline kernel
+>> hardware, they are kept out of this series and merged at test time with
+>> fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
+>> dtbo partition (details in [5]).
+> 
+> If you want to stop LK from polluting dtb (with, say, their downstream
+> properties or android cmdline parameters) you can replace it or shim
+> with uniLoader or U-Boot. It should provide better experience than dtbo.
 
-diff --git a/drivers/video/fbdev/tdfxfb.c b/drivers/video/fbdev/tdfxfb.c
-index b50a2a4..376be2d 100644
---- a/drivers/video/fbdev/tdfxfb.c
-+++ b/drivers/video/fbdev/tdfxfb.c
-@@ -348,7 +348,7 @@ static u32 tdfx_pll_to_khz(u32 pll)
- 		(((pll >> 2) & 0x3f) + 2)) >> (pll & 3);
- }
- 
--/* Layout of the "OEM config" table in voodoo 3 BIOS */
-+/* Layout of the "OEM config" table in Banshee and Voodoo 3 BIOS */
- struct tdfx_bios_cfg {
- 	__le32 pciinit0;	/* 0x00 */
- 	__le32 miscinit0;	/* 0x04 */
-@@ -372,8 +372,9 @@ static bool tdfxfb_get_bios_cfg(struct pci_dev *pdev,
- 	u8 *image;
- 	u32 khz;
- 
--	/* This only works for the Voodoo 3 for now */
--	if (pdev->device != PCI_DEVICE_ID_3DFX_VOODOO3)
-+	/* This only works for the Banshee and the Voodoo 3 for now */
-+	if (pdev->device != PCI_DEVICE_ID_3DFX_BANSHEE &&
-+	    pdev->device != PCI_DEVICE_ID_3DFX_VOODOO3)
- 		return false;
- 
- 	rom = pci_map_rom(pdev, &romsize);
--- 
-2.56.0
+Thanks for the tip!
+
+> 
+>> Testing:
+>> This tablet has no accessible UART and the minimal series has no USB or
+>> display, so the series was tested headless with a small initramfs that
+>> checks at 50 s uptime that:
+>> - all 8 CPUs are online;
+>> - systimer is the broadcast timer;
+>> - both clusters enter the PSCI idle states;
+>> - cpufreq exposes both cluster policies;
+>> - mtk-wdt is bound;
+>> - both PMUs are registered;
+>> - sysfs cache topology matches the DT.
+>> Then it reboots the (originally Android) tablet into fastboot at 70 s
+>> on pass, or later on failure. It was observed that the tablet rebooted
+>> into fastboot at 70 s confirming all checks passed (and mtk-wdt was
+>> correct or the watchdog set up by LK would have restarted the device at
+>> ~31 s).
+> 
+> That's an interesting way to test things. I wonder if simplefb works
+> for this (unless you have a command mode panel).
+[...]
+
+Thanks for the suggestion. The panel is in video mode so simplefb does
+work, but needs a non-upstreamable patch. LK reserves the framebuffer
+as an ordinary reserved-memory region that arm64 refuses to ioremap(),
+and LK halts if the DTB adds a nomap reserved-memory node overlapping
+its own. So there's a hack early-boot patch to read the range LK passes
+in /chosen (atag,videolfb-*) and mark it no-map before the linear map 
+is built. All of this is of course not needed when there's a display
+driver but that will come as a later series.
+
+The interesting "headless" way to test probably is a remnant from my
+frustration where LK kept halting until a specific set of things were
+in the DTB and so on, so I asked a LLM work it overnight autonomously
+by booting blind and catching the device at preloader to read the LK 
+logs, and flash a new boot image to keep trying.
+
+In hindsight, many of these quirks probably were already known, just
+not to me :-)
+
+Best regards,
+Haipeng
 
