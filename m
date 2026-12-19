@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654655;
-	b=EDipL6UDj/KjMPgZl8/hCWhsVY6OQRZBhJYlrglyhlSmDk4hszcflOMgZJM4e4svpA6u
-	 rImgHBzqeMyVMgtluiEp+kXNQjvOpUYvugAGnhqGLWeciPq1pcMbPFnPNrx4Vcz0j3QQ/
-	 aB3hCnVAyRDR1lNsLYxY9XVRAmIVarD7HS41PymfVkMmNgifqBOimSkZ74cmLKP6VPd1V
-	 Rs6P677c03QaVsMpMaNKqcIh0V0JtuPfacjuImsmhd3OsaGKeXfCxt4nG7gdb5j3KrwOA
-	 t0zX2nrvLFjvg2ZKvv4QRsWnb2nR2KYdTdRpWLi1WLYqQtJdHEVGZao5pDSuhCoy2Ig==
+	t=1797654651;
+	b=wwwuDWyLJi9m6+Vz4le9NrG1zwfyINIGxXYzTC7x8+4DB6R7XMEjDVEwYU0oXt191EL+
+	 4kMGjjM6R+1MEH3pbzr/UdfTtvDVpyqJGbLEQVR3wigCVkmsUamD16Ih+foKSj4CJDvbm
+	 LUoutXQN/zSIQoWevElxnt9G6UxOuSkU997j/EsZhIv4biq/vrq5caWau01hfT4WcDaER
+	 0LrtT9sHDUDWq4Fvz6/EGkoqXbVz0LopTPlb9pnvZrIYsFk/6mKeiG8xOXnX5f5xa8UIl
+	 qLJa/HVUhsjHB6FBoXnxAypHtU0X72G80rMTAQ8/5EBrS6WhLXue7qQ4sO8cT1OFXHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654651;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gDBOtchPAILREikqVD5ZKqDKqmh+HtQcNGkymKuFqRU=;
-	b=U/NY4krEIHR8EVJQ2a+t5/4H6KCi7nUWjfWi/goMKdylgiQz4SmxP5OP47sKnDapfhha
-	 oGrKp5yiCqyxo5PYqovLBQI6nErmduId+WjL26d4n0sMhYHK09sG4/O7zNMemq9SzR4e2
-	 SuPHp7P3fnaduIllLW891DVbY5LfYzYZgnPZ3fHE3K1x4wucCC2yhUZloHCPW4nrrQX3w
-	 44msWRxrkxwrUlANdV7Tpe/ulTyyHbtYze5A+C7BOyc0j5mj2nnIgkSLRrTEPatssyvdr
-	 fh/ItGB8MFh2elpriLE9o75ZHTdarZBDMKyR7vePVXQ7QDZZrDvk5TiRPq4SQ+VPIQA==
+	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
+	b=zw6bXUEpzX212v2+6hW5UNN52TI9GoFgVy/H6ILlmKMKkMjZTLSlXcPpPic5+THUrd0b
+	 /gRnsjsPSyxKT3PxtbaQpi3EQzEyBkfHwf/pH1K0ai6i0aDhujvnUIhae8fUulh27mq2T
+	 UHzoErcxHa1lUMFFB/HHdUNz8UUkVhq3+kJd9hWQriGOpHuL/lUAZ2NEn//zVika6GR9E
+	 Dxn+Tt0fEzEBzTWqlVGp6h4xZWDaW/u1aEkYRXJkpt9byG8lfS9o+TCxAgQJUnft1hkli
+	 lBpE/amtGfUYWZoUtsNDKjZxcnHKV+rv6x0pMmF+Wao5DlzkUxHhDrKXzRwBGaMd04g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="or/TM+Sr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 597D5606A688;
-	Sat, 19 Dec 2026 04:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E33B606A691;
+	Sat, 19 Dec 2026 04:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=or/TM+Sr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6BC1F000E7;
-	Sat, 19 Dec 2026 04:30:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CiV6Xc22
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2AAA1F000DC;
+	Sat, 19 Dec 2026 04:30:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654654;
-	bh=gDBOtchPAILREikqVD5ZKqDKqmh+HtQcNGkymKuFqRU=;
+	s=k20260515; t=1797654650;
+	bh=FCvn0NrVxzdylTk4ODhCylvTsneaWzF7QbB8aQ0c9ZM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=or/TM+SrjzM8vBbo8H2vRjnkHE7SxE7A3GNJrKxxd9oEX+wzkVN62GEJrwRYLCsDl
-	 fYN5M2AUAL9Do9ydz3fgw8llPCMoZGkhr156OYYj7NSeFHRl+haejgdSmTSNccl1do
-	 HxE6cNOSNqdltUnNQeJ+ee+lr5N2huSBi06zPQyKzaVuHJdzYOTWU2D+Lma7UvBR35
-	 Brhf3tqGYw1h7VulBNzCPcOsLJXEdKrjJgtAzoOyQ8CHd0QVU7fkG52uXs+xNTxo33
-	 V7MHAF5ZQL5jQ3v8nz1HJcqAi2u4QrCQ97Ieh5p7KjvaprbVe5hZyZvJ6vc/b4KoAu
-	 GfMf/FZqSCtTQ==
-Subject: Re: [PATCH net-next v7 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
+	b=CiV6Xc22cNt2cmirKAo8xTfvZ+4HWpj/S+mMSx3LeCdfco9Q87jT4x6xsH2SrMT7/
+	 6ZepVInCEg6C9VpppyqTYoGCzi5WEe9GaRmZYdqJCOWAlWNKQM7OP5IZoEhDT4gl94
+	 Sqy5yPuTJQ1Be7Rb3j++UyIJO6AJOMzbW/slhp/37Sc1VuFvMu0udhrSVzYlWd2rMk
+	 V0DQilTABfQgeIBL9uAl7uKojCLYZ6gcDgsK6UDpEnY3yYj9qbDZtboCQymg6hEmiF
+	 XblDCBWRJ3zzm2zx1clS2ptwHcS1Vpk3xOuJdlaO5wzXOAp6xX3dLEeuDuMfK0ypeL
+	 35SD9RpzBnTow==
+Subject: Re: [PATCH net-next v7 06/12] amt: size the encapsulation headroom by
+ the outer IP version
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,11 +49,11 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Sat, 19 Dec 2026 04:30:53 +0000
-Message-ID: <179765465375.3147.14845787350463785452@kernel.org>
-In-Reply-To: <20261214233455.666983-13-omar@blockcast.net>
-References: <20261214233455.666983-13-omar@blockcast.net>
-X-sashiko-severity: Medium
+Date: Sat, 19 Dec 2026 04:30:49 +0000
+Message-ID: <179765464952.3147.18005481906712870401@kernel.org>
+In-Reply-To: <20261214233455.666983-7-omar@blockcast.net>
+References: <20261214233455.666983-7-omar@blockcast.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,115 +66,52 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In tools/testing/selftests/net/amt_gw_v6.sh,
-  probe_v6_gateway() decides to skip the whole file based only on the…
+- [Low] amt: duplicate headroom and MTU setup across mode branches in
+  amt_newlink()
 
 --
 
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+> @@ -3993,10 +4000,10 @@ static int amt_newlink(struct net_device *dev,
+>  		amt->qrv = READ_ONCE(amt->net->ipv4.sysctl_igmp_qrv);
+>  		amt->qri = 10;
+>  		dev->needed_headroom = amt->stream_dev->needed_headroom +
+> -				       AMT_RELAY_HLEN;
+> -		dev->mtu = amt->stream_dev->mtu - AMT_RELAY_HLEN;
+> +				       amt_hlen(amt);
+> +		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
+>  		dev->max_mtu = dev->mtu;
+> -		dev->min_mtu = ETH_MIN_MTU + AMT_RELAY_HLEN;
+> +		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
+>  	} else {
+>  		if (!data[IFLA_AMT_DISCOVERY_IP]) {
+>  			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
 
-This adds a selftest with no data plane. It checks link creation and
-readback for the AMT IPv6 local and discovery attributes, and checks
-that invalid combinations are rejected with the expected extack message.
-A probe at the start skips the whole file when iproute2 or the kernel
-lacks IPv6 AMT support.
+[Severity: Low]
+amt_hlen() now switches on amt->mode itself, so two blocks in
+amt_newlink() have become identical: the needed_headroom, mtu,
+max_mtu and min_mtu assignments in the AMT_MODE_RELAY branch, and the
+same four at the end of the gateway branch.
 
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..e692855850860
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
+Neither branch changes amt->mode, amt->local_ipv6 or amt->stream_dev
+before those lines. Nothing reads the dev fields until the if/else
+has finished. The gateway paths that jump to err earlier don't care
+about dev->mtu either.
 
-[ ... ]
+So the four assignments could be done once after the if/else, with
+amt_hlen() stored in a local hlen instead of being called three times
+per branch.
 
-> +# Probe on the readback, not only the exit code: an iproute2 without the IPv6
-> +# attributes may pack the literal into the 4-byte attribute, which this kernel
-> +# refuses and an older one truncates. Skip only for missing IPv6 AMT support.
-> +probe_v6_gateway()
-> +{
-> +	local got
-> +
-> +	if ! ip link help 2>&1 | grep -q amt; then
-> +		echo "SKIP: missing amt support in iproute2"
-> +		exit "$KSFT_SKIP"
-> +	fi
-> +
-> +	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-> +	     discovery "$V6_DISC"; then
-> +		case "$ADD_ERR" in
-> +		*"binary attribute size out of range"*)
-> +			# An older iproute2: the exact attribute length refused
-> +			# the 16 bytes.
-> +			RET=0
-> +			log_test "16-byte IPv4 address attribute is refused"
-> +			echo "SKIP: iproute2 lacks IPv6 AMT support"
-> +			exit "$KSFT_SKIP"
-
-[Severity: Medium]
-Can this case arm hide a regression in the IPv6 attributes it is meant to
-test?
-
-The extack text it matches is the generic one from lib/nlattr.c:
-
-lib/nlattr.c:nla_validate_range_unsigned() {
-    ...
-		if (binary)
-			NL_SET_ERR_MSG_ATTR_POL(extack, nla, pt,
-						"binary attribute size out of range");
-    ...
-}
-
-All four address attributes in amt_policy in drivers/net/amt.c use the
-same policy:
-
-	[IFLA_AMT_LOCAL_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
-	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
-	[IFLA_AMT_LOCAL_IP6]	= NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
-	[IFLA_AMT_DISCOVERY_IP6] =
-		NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
-
-iproute2 prints only the message text, not which attribute it refers
-to. So this arm cannot tell an older iproute2 putting 16 bytes into
-IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP apart from a length mismatch
-on IFLA_AMT_LOCAL_IP6 or IFLA_AMT_DISCOVERY_IP6.
-
-Two ways the second case could happen: a later kernel change breaks the
-IFLA_AMT_*_IP6 policy length, or an iproute2 that supports IPv6 sends a
-wrongly sized IFLA_AMT_*_IP6.
-
-In both cases the probe would log "16-byte IPv4 address attribute is
-refused" as [ OK ], though nothing confirmed it was the IPv4 attribute.
-It would then exit with KSFT_SKIP and skip every later check, so the
-run reports OK plus SKIP where it should report FAIL.
-
-The comment above the function says "Skip only for missing IPv6 AMT
-support". Could the probe confirm that iproute2 really lacks IPv6 AMT
-support before it skips here? Alternatively, could it treat this
-message as a FAIL without the passing log_test line?
-
-> +			;;
-> +		*"Local attribute is required"*|*"expected rather than"*|\
-> +		*"IPv6 support is disabled"*|*"Unknown device type"*)
-> +			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-> +			exit "$KSFT_SKIP"
-> +			;;
-> +		esac
-> +		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-> +		exit "$KSFT_FAIL"
-> +	fi
-
-[ ... ]
+This is not a functional problem, just one less place to keep in sync
+when the v6 bits land. Could you fold that into this patch?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214233455.666983-1-omar%40blockcast.net
