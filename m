@@ -1,69 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675107;
-	b=1Hshf/MpzRpQ+xZt5QHxwSpohv1PHul8MTQByzQWDAGV0pVDNazyf94bT3x/8Wy9fXJZ
-	 ep9ZAR55M6/ZWtkUEsxCgBCtdOT/6r5BlXFqacwjdEvNWxOMFKd0b86Xgt+I2UKu5xkSJ
-	 G6hpmMLv7ytdAoCEkOT2KqOYyYGfgu35iugB8o3wnlqLoEPOmU7vKAq8m75xQ7lj2D7k9
-	 GEHes+fRx9ikzeHu8TmV7mCHcjKRbKBklmNRrSxN+nlFJij7UTfaTSRpSmvBognAu5+dr
-	 grI8lC6oIr9HWTEw/iVUq1aHSIeERAaE6gX5WH52i/pOwraYTvzNQ1XQXv0bqNR9lbQ==
+	t=1797675184;
+	b=irWXnriRPPSmXK2C8TsWe8lkiUaDirXryHdqgvFM59rOuyOfc3SqAgz/A5OalBXj8bzE
+	 zjnTFCQopUjl5Z/BBoygXdvb6ev8VZN9z5Ygwu1WOaCx5Fr4YqQojBIp1xWrag555kV+F
+	 c7fjXCkjooC5uNjc+BjrA8lGzPApybssi2MjXOuR+E61g7f3B1xrtBV56hYnWx5yZAUvU
+	 YEo+Uw9wez56XFJmUnw5oaoxky+N04Uxsn11NREyZv4NCJ0pzGN3D5qc82g/A42e2y8w6
+	 5lsPKjYd0qxqArv6yRW0LPGgEB1hyMxTysfHi7BNeclu8MGgN3hWeuPLakIQoklGHow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675107;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=4N57TPH0q15rnoPw6diYTEU34t++Jom+hSbhfndRcc4=;
-	b=lCNvjktcCbg+lkCzi7heo5OwciqUCB0RUzGZgL8OiRX8zQuwtdAQFWwTO7vIXcKs4aZA
-	 bO+Ip4wZJULCZUnf4lHCyufJoenV2K4bbPYQbwAsNMw6LPYChfhZfTR2Dde36BIhl8cr8
-	 0L/PH4e+xDvma4Y1/sAW0/g1mR0sV6rXj/ff/DFKTQ2uZnjT6Drqm4+MccBTQucqM4Nf7
-	 qejbKn+q9+V20q21Nppe3j9cesqkxtZBgVhHUlK0FfbLUAZFsGc6UudRbJAcIIfjlrDCT
-	 RwsU3yuPVHT+Zm6CTe286/1zh9pMOKt0UmWeqYM2/UpP6zunq30fqxnFczUY4X0PgbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797675184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=7NpCANxYXT6Dj0Vvdp8xwMFz72+cdC3q9G5MzbQ+Xns=;
+	b=11E5kNJCKbD6RTg9ndFTOonFDG/fLNldx9WPF3y/0T8+uGyn9O+EK2KRzFaUlA8lO6Eh
+	 WZMK/0Z0IBzWd5sTALFhdQye5yb+MS/lqwNOgAMHVsMj/PuQjI8GEVhhTy1EaaSybtqh+
+	 YVU3ZF/+KCnDxLs/LULLjdFvqvBaLtc4eJ8CljOgeldsSXNOzIHdQjeujOVXgxG9v6MvW
+	 pAG1SzU4pOah+1c5zLIbQWEN1ruA3mWcdWF4FPVlBF08KTioGHHzWBqgKB84pFpl0z1g3
+	 0YJMEGWeXWMxf0lGyeMtnDKLUXTVV+liO2awezCP6YMFxHCkW4qmQKxca1nf7LZHy+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=PK8IIMcN;
-	arc=none smtp.remote-ip=62.149.158.116
-Received: from smtpcmd03116.aruba.it (smtpcmd03116.aruba.it [62.149.158.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6xv9aYn;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D391606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D391606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4F8606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:13:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B4F8606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=PK8IIMcN
-Received: from localhost.localdomain ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id erPbxsX9IW4WderPcxMoF1; Sat, 19 Dec 2026 11:11:36 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1797675096; bh=BsUjge22J/awt6pLpHcBbEpsLnQpw8a5c54LUxhS/1c=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=PK8IIMcNkuUICWrpX+6C+Kyghe9N1f2yvB5QgZYQ+GHilq363NBQwz9CmA7e4EjOh
-	 pCIvdiPpSACEyF0zNjMmz5jlzsAVMTzO6nHri80L81bn38OLGTF+2QCrWLDzzmMcZI
-	 06Oe4mwQ0RD8afZKVpKBTiTxsSBdxmuAhMM/J4QLHWIu4+bMjrRv/CY/LrGgyJtjqK
-	 QpXWHqLPlygaFGOGtIM1E4yi7vglxc5sqDmY9FMUQFbpDquWjwqZqhOurioaPVRxf0
-	 Ufz5mYdpp7a39v1QzmRIcUJSNWS6Q24T182UD7/Xq+xngCmT5Mw78yZ+JiRFrL5BI9
-	 8WFaDBvxVJZYA==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Heiko Stuebner <heiko@sntech.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] drm/panfrost: keep the GPU at its lowest OPP while runtime suspended on PX30
-Date: Sat, 19 Dec 2026 11:11:35 +0100
-Message-ID: <20261219101135.348019-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h6xv9aYn
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1766237f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:13:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797675182; x=1798279982; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=7NpCANxYXT6Dj0Vvdp8xwMFz72+cdC3q9G5MzbQ+Xns=;
+        b=h6xv9aYnbZTBhht/w3BwaANHYGIVQT74lQODHazyaWrkRz2fLnGtb5PqrOGjgPJPJC
+         hcvzGseS9jvvqg/789ex+7LF56czIlEXIlKoKHfjWP2k0GAb0I0f0j+u/hV4hGodidTA
+         YEOgepdhMm4Jb9ErDt0irAkiB3jkYl0x4eTdGJ/WT8NWeHBXVgLZnX/owZz6CdJKUx6h
+         qJedPDvbse9NILOfjcP28svrqaaQZrOJc1y2mvNq4wOiRWX7f/SM27tF11tsi0kgdWaj
+         JuE3p+vHC4Ju4jZPASiND0Zg6IefgzPQd6SJpXvYOCFBKJuk7eeoQClQipk15NxMODwX
+         +vrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797675182; x=1798279982;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7NpCANxYXT6Dj0Vvdp8xwMFz72+cdC3q9G5MzbQ+Xns=;
+        b=jY0W9MEcls7GMV2Lyo1XAQ5T/tgS2p6kASa/L+aymSDlAckTvwHm6gYPYTJ4PHa3lB
+         fk8Vr3HyFDGqVF14VRS2VlrCOp0wpu7rO1/19VQmdaNzhI4tnmXCYe+T4g9IQk/XK4Bt
+         IQH5iHGshLpE0WqikyAmx4LWieTYEkA90X8TirJAwgJXz4EcbHOsoGj5tIypujaHuUlN
+         3FmgCzlrQk1LACIum2tlb0HIPvRLZrxRJD0/vB0awfIlyoPSklAnoIYNnn0QZKbno7pv
+         1CWoKBQX3oxgxcbiQk7AeIpG83ZftMkQl2xWTlZrtoLTwtXw/hRjdGKyxPkMk290ZgMP
+         g1oQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6h0yh7o+68yJ8wyeMpIGyEJtNRt1+0pP4q2w+g5aSdX3o4noJEjkImx/lBg8ok3CNoJ6Bzs4Ccv9Ax84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRVccN8UM+IYn+9b1dr1sfqxGcCk4gK8bDoq2rbqLjyRyshjaT
+	f14nJMPlPPfAUMAms9V32GkjORyJXu6x2HNS1LrsPrSgs4KgimASfOA6
+X-Gm-Gg: AZFdTZeboWnvbpDwzQz2aIpNpXzkdxElLDI8kFBr6G+CM85tAEdmDjKD8UYGS2NIeJe
+	Ez5lx4kJzch8DCHkT+wrz3Wq+Eu1sRb3lKgQvuzSa3xPYjpAL0cAU3YkEWYyRJplbOiIkZOVQmf
+	G0T8crmz8MUSkLzGWeC5+1nBvsqYgk8HLwD14VqAo6FuXTn53V4CNSVMs14SJV6SQItWb3g8192
+	eWygaOlpEOt3KGga1ZmQb1RAVKB98Eib+hNlHNLZl9Okg9kherbejTtRCKyq/pNiw1O8uh864lH
+	n+FrYb316tK7Tt6FkW+LT4r1HXDbdOf9r01OxeP4pCkIAEYZ2moIFOe1m2691fsVNuTye1oQUUd
+	ZTKW0HZ8ENx9WVJO0RsLh7pvcCeB6d/XYuPMgy5Li3B5DCYc0hCppMJPfi7GBTAa1fqBdBumt1D
+	LM3cXy8Te23+r7hWFy4LS4cWNYbEVSszENLTzf1cdRfYJ4vOzz9GkiAl4bpWhpxDQ+OoeyoRo7v
+	FUB3KoqfCJjsp4zQVB1Y2FQJnReVn0PKSa4UzYOBJcBRzaNgorL0YyHJDSxVVzZJCKcXenNlCDl
+	DHYBW2mLJIYbm3PZO4Mmd6d3AtIKD58vOhAzqkC5N+xwckaXba7glIF/tmvZuXU5zfaor0tKCSM
+	C6ONM
+X-Received: by 2002:a05:6000:3106:b0:4eb:79c2:7d75 with SMTP id ffacd0b85a97d-4eee17f58f9mr2140315f8f.29.1797675182504;
+        Sat, 19 Dec 2026 02:13:02 -0800 (PST)
+Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4eee19e0307sm2842586f8f.43.2026.12.19.02.13.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 02:13:02 -0800 (PST)
+From: Gabor Juhos <j4g8y7@gmail.com>
+Date: Sat, 19 Dec 2026 11:12:42 +0100
+Subject: [PATCH] Input: rb532_button: don't configure GPIO direction during
+ probe
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,331 +92,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfFqknIq2QWAoZIVUgE1adW+LH/D0iV7PaEqjlqBxGtmAVPEwgpLzwQMKR6/8E3GtgAPxn5duOTtdBLKTAEBl9GffnO66lnDOOIHwISlVU0jftQjfAg2y
- Kx/Trw9A1drhNsn/pS7U4E0ZrJ8fJcvaV7Qpn0cfeswfOLTRz0Am4P3CT+YYVkpm8usHrOS99f07eYGbWhigOuJtjOWTGBFlxSQJyoFQjjqAR/kNLBHYt20v
- qboazdj3FbDHAFXcIZUnzBj4C4NA6/G/RsTcX3uUWxcXa6ZP9zCw5H71lSdBc1mUUEpSVCVk2lxooWzt8RaR/mKlWf5kHa6ZFz42+TJoYdvIscQPFM9Vc7Xa
- 4V36t5qnDyKX1XZUvBoSRsesT+QHP++B1e9oPFicCcj4c2QY45vl9SF09obKRtb6cIcWY09EzGkFwICZh6e2JFKeXHSf0DNe0EIvFVX91tTIsMU1JZIS9EDC
- WCdARR/ZKuj2mAPIUiMEYvsJxIW+H3LHyPiYVTqadlvD0sRdJAsKDQ/hbv7OcsRXEWs1OrlutB3+/zyY603N8nSZbK29R+0GzI+1Hx7oyiPYm2DX++vQmVHa
- ZwzWx8BbE9YQaB9I+oR/2s/jkXzfUiwiC84ZwwtmWvcBOQlkJM6VS7o32x7bLbe+IwsSdWlxgagwen5BLka4R7i30sMGjW0J1e7d7R4TRMtmbKEE8UfU6zbO
- GtXfgfPoqm8=
+Message-Id: <20261219-rb532-button-use-gpio-as-is-v1-1-3fa0c11daa84@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQrDIAwA0F8pOTcwY1dwvzJ6qJq5XLSYtgyk/
+ z7p8V1eA+UqrPAaGlQ+RaXkDjMOEL5rTowSu4EeNBsyDqt/WkJ/7HvJeChj2qTgqiiKIXoi6yY
+ 32wh92Cp/5Hfv7+W6/rsZSKttAAAA
+X-Change-ID: 20261219-rb532-button-use-gpio-as-is-cdb22394963d
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Linus Walleij <linusw@kernel.org>
+Cc: Imre Kaloz <kaloz@kernel.org>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Gabor Juhos <j4g8y7@gmail.com>
+X-Mailer: b4 0.14.3
 
-The power domain of the GPU is switched off and on by the generic power
-domain core around the runtime PM callbacks of panfrost, with the GPU
-clock at its last rate. On the Rockchip PX30, when devfreq keeps the
-clock at the highest operating point (480 MHz, as with the userspace or
-performance governors), powering the domain up fails:
+Since commit 42671e9c1e40 ("MIPS/input: Move RB532 button to GPIO
+descriptors"), console input does not work on the RB532 board. The
+GPIO line used by the button is shared with the UART RX signal,
+however the devm_gpiod_get() call added by the commit uses the
+GPIOD_IN flag which in turn reconfigures the function of the pin
+from UART0_SIN to GPIO and this disconnects the RX signal from the
+UART.
 
-  rockchip-pm-domain ff000000.power-management:power-controller: failed to get ack on domain 'gpu', val=0x41244124
+Use the GPIOD_ASIS flag instead of GPIOD_IN to avoid changing the
+direction of the GPIO line during probe. This restores the previous
+behaviour such as input is working on the serial console, and the
+button still can generate input events.
 
-and the next GPU register access ends with an SError and a kernel panic.
-At 200 MHz the domain powers up fine.
-
-So add a GPU_PM_RT_LOW_OPP power management feature, enabled for the
-PX30: put the GPU at its lowest operating point through the OPP core in
-runtime suspend, only record the rate devfreq asks for while the GPU is
-suspended, and set it at runtime resume, once the power domain is on and
-the clocks are enabled.
-
-Do the same when the driver is unbound or fails to probe, since the
-power domain is switched off then too, and on again at the next bind.
-
-Tested on a Rockchip PX30 EVB (Mali-G31) with glmark2-es2-drm and the
-GPU clock pinned at 480 MHz with the userspace governor: without this
-patch the board panics at the first runtime resume, with it glmark2
-runs repeatedly. Unbinding and binding the driver again at 480 MHz works
-too.
-
-Assisted-by: Claude Fable 5.2
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Fixes: 42671e9c1e40 ("MIPS/input: Move RB532 button to GPIO descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 ---
-V2->V3, addressing the review by sashiko-bot on V2:
-https://lore.kernel.org/all/20261218123807.1359684-1-giulio.benetti@benettiengineering.com/
+Verified on RB532 and RB532A r5 boards:
 
-* also put the GPU at its lowest OPP in panfrost_devfreq_fini(): at
-  unbind panfrost_device_fini() runtime resumes the GPU, raising the
-  rate again, and the power domain is then switched off at the high
-  rate, so that it fails to power up at the next bind. The probe error
-  path, through panfrost_devfreq_fini() too, had the same problem
-* tested unbind and bind at 480 MHz on the PX30 EVB
-
-V1->V2, addressing the review by sashiko-bot and the kernel test robot
-reports on V1:
-https://lore.kernel.org/all/20261217215543.3502753-1-giulio.benetti@benettiengineering.com/
-
-* only for the PX30, through a new GPU_PM_RT_LOW_OPP pm_features flag
-  with its own compatible data, so other SoCs are not affected
-* use the OPP core (dev_pm_opp_set_opp()/dev_pm_opp_set_rate()) instead
-  of clk_set_rate(), so the OPP state and the regulator stay consistent
-  and the voltage is lowered too
-* don't read dev->power.runtime_status, that broke CONFIG_PM=n builds
-  (reported by the kernel test robot on s390 with clang and on alpha
-  with gcc) and was racy: track the runtime suspended state under a new
-  mutex, also taken by panfrost_devfreq_target(), that only records the
-  rate while suspended
-* propagate errors from runtime suspend and resume
-* set the rate at runtime resume after the GPU_PM_RT reset and clock
-  enable, and undo them if that fails
-* tested again on the PX30 EVB as described above
+  # evtest /dev/input/event0
+  Input driver version is 1.0.1
+  Input device ID: bus 0x19 vendor 0x0 product 0x0 version 0x0
+  Input device name: "rb532 button"
+  Supported events:
+    Event type 0 (EV_SYN)
+    Event type 1 (EV_KEY)
+      Event code 256 (BTN_0)
+  Properties:
+  Testing ... (interrupt to exit)
+  Event: time 6625.620273, type 1 (EV_KEY), code 256 (BTN_0), value 1˙
+  Event: time 6625.620273, -------------- SYN_REPORT ------------
+  Event: time 6625.730257, type 1 (EV_KEY), code 256 (BTN_0), value 0
+  Event: time 6625.730257, -------------- SYN_REPORT ------------
+  Event: time 6626.390251, type 1 (EV_KEY), code 256 (BTN_0), value 1˙
+  Event: time 6626.390251, -------------- SYN_REPORT ------------
+  Event: time 6626.500257, type 1 (EV_KEY), code 256 (BTN_0), value 0
+  Event: time 6626.500257, -------------- SYN_REPORT ------------
+  ^C
+  #
 ---
- drivers/gpu/drm/panfrost/panfrost_devfreq.c | 79 ++++++++++++++++++++-
- drivers/gpu/drm/panfrost/panfrost_devfreq.h | 11 +++
- drivers/gpu/drm/panfrost/panfrost_device.c  | 19 +++++
- drivers/gpu/drm/panfrost/panfrost_device.h  |  6 +-
- drivers/gpu/drm/panfrost/panfrost_drv.c     |  8 +++
- 5 files changed, 119 insertions(+), 4 deletions(-)
+ drivers/input/misc/rb532_button.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.c b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-index 0fe81d259274..ef4db0fd5c08 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.c
-@@ -32,17 +32,22 @@ static int panfrost_devfreq_target(struct device *dev, unsigned long *freq,
- 				   u32 flags)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	struct dev_pm_opp *opp;
--	int err;
-+	int err = 0;
+diff --git a/drivers/input/misc/rb532_button.c b/drivers/input/misc/rb532_button.c
+index 63aa1190b806..b6164e5ef07e 100644
+--- a/drivers/input/misc/rb532_button.c
++++ b/drivers/input/misc/rb532_button.c
+@@ -72,7 +72,7 @@ static int rb532_button_probe(struct platform_device *pdev)
+ 	if (!button)
+ 		return -ENOMEM;
  
- 	opp = devfreq_recommended_opp(dev, freq, flags);
- 	if (IS_ERR(opp))
- 		return PTR_ERR(opp);
- 	dev_pm_opp_put(opp);
- 
--	err = dev_pm_opp_set_rate(dev, *freq);
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	/* At the lowest OPP while runtime suspended: set at runtime resume */
-+	if (!pfdevfreq->rt_low_opp)
-+		err = dev_pm_opp_set_rate(dev, *freq);
- 	if (!err)
--		pfdev->pfdevfreq.current_frequency = *freq;
-+		pfdevfreq->current_frequency = *freq;
-+	mutex_unlock(&pfdevfreq->rt_lock);
- 
- 	return err;
- }
-@@ -127,6 +132,10 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
- 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
- 	unsigned long freq = ULONG_MAX;
- 
-+	ret = devm_mutex_init(dev, &pfdevfreq->rt_lock);
-+	if (ret)
-+		return ret;
-+
- 	if (pfdev->comp->num_supplies > 1) {
- 		/*
- 		 * GPUs with more than 1 supply require platform-specific handling:
-@@ -226,11 +235,23 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
- void panfrost_devfreq_fini(struct panfrost_device *pfdev)
- {
- 	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	int ret;
- 
- 	if (pfdevfreq->cooling) {
- 		devfreq_cooling_unregister(pfdevfreq->cooling);
- 		pfdevfreq->cooling = NULL;
- 	}
-+
-+	/*
-+	 * The power domain is switched off after the driver is unbound or
-+	 * fails to probe, and switched on again at the next bind: leave the
-+	 * GPU at its lowest operating point for that too, devfreq only
-+	 * records the rate it asks for from now on.
-+	 */
-+	ret = panfrost_devfreq_runtime_suspend(pfdev);
-+	if (ret)
-+		DRM_DEV_ERROR(pfdev->base.dev,
-+			      "Couldn't set the lowest OPP: %d\n", ret);
- }
- 
- void panfrost_devfreq_resume(struct panfrost_device *pfdev)
-@@ -255,6 +276,58 @@ void panfrost_devfreq_suspend(struct panfrost_device *pfdev)
- 	devfreq_suspend_device(pfdevfreq->devfreq);
- }
- 
-+/*
-+ * The power domain of the GPU is switched off and on around the runtime PM
-+ * callbacks, with the GPU clock at its current rate, and some SoCs fail to
-+ * power the domain up when that rate is high: the Rockchip PX30 reports
-+ * "failed to get ack on domain 'gpu'" and the next GPU register access ends
-+ * with an SError. On them, put the GPU at its lowest operating point while it
-+ * is runtime suspended.
-+ */
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	struct device *dev = pfdev->base.dev;
-+	unsigned long freq = 0;
-+	struct dev_pm_opp *opp;
-+	int ret;
-+
-+	if (!pfdevfreq->devfreq ||
-+	    !(pfdev->comp->pm_features & BIT(GPU_PM_RT_LOW_OPP)))
-+		return 0;
-+
-+	opp = dev_pm_opp_find_freq_ceil(dev, &freq);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	ret = dev_pm_opp_set_opp(dev, opp);
-+	if (!ret)
-+		pfdevfreq->rt_low_opp = true;
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	dev_pm_opp_put(opp);
-+
-+	return ret;
-+}
-+
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev)
-+{
-+	struct panfrost_devfreq *pfdevfreq = &pfdev->pfdevfreq;
-+	int ret = 0;
-+
-+	mutex_lock(&pfdevfreq->rt_lock);
-+	if (pfdevfreq->rt_low_opp) {
-+		ret = dev_pm_opp_set_rate(pfdev->base.dev,
-+					  pfdevfreq->current_frequency);
-+		if (!ret)
-+			pfdevfreq->rt_low_opp = false;
-+	}
-+	mutex_unlock(&pfdevfreq->rt_lock);
-+
-+	return ret;
-+}
-+
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *pfdevfreq)
- {
- 	unsigned long irqflags;
-diff --git a/drivers/gpu/drm/panfrost/panfrost_devfreq.h b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-index 48dbe185f206..a4ccb553657d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_devfreq.h
-@@ -5,6 +5,7 @@
- #define __PANFROST_DEVFREQ_H__
- 
- #include <linux/devfreq.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock.h>
- #include <linux/ktime.h>
- 
-@@ -22,6 +23,14 @@ struct panfrost_devfreq {
- 	unsigned long current_frequency;
- 	unsigned long fast_rate;
- 
-+	/*
-+	 * Protect current_frequency and rt_low_opp: while the GPU is runtime
-+	 * suspended at its lowest operating point (rt_low_opp), the rate
-+	 * requested by devfreq is only recorded, and set at runtime resume.
-+	 */
-+	struct mutex rt_lock;
-+	bool rt_low_opp;
-+
- 	ktime_t busy_time;
- 	ktime_t idle_time;
- 	ktime_t time_last_update;
-@@ -38,6 +47,8 @@ void panfrost_devfreq_fini(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_resume(struct panfrost_device *pfdev);
- void panfrost_devfreq_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_suspend(struct panfrost_device *pfdev);
-+int panfrost_devfreq_runtime_resume(struct panfrost_device *pfdev);
- 
- void panfrost_devfreq_record_busy(struct panfrost_devfreq *devfreq);
- void panfrost_devfreq_record_idle(struct panfrost_devfreq *devfreq);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.c b/drivers/gpu/drm/panfrost/panfrost_device.c
-index 40eda3612f84..99906c8a4f49 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.c
-@@ -540,6 +540,16 @@ static int panfrost_device_runtime_resume(struct device *dev)
- 		}
- 	}
- 
-+	ret = panfrost_devfreq_runtime_resume(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to restore the GPU operating point: %d\n", ret);
-+		if (pfdev->comp->pm_features & BIT(GPU_PM_RT)) {
-+			panfrost_clks_disable(pfdev, true);
-+			reset_control_assert(pfdev->rstc);
-+		}
-+		return ret;
-+	}
-+
- 	panfrost_device_reset(pfdev, true);
- 	panfrost_devfreq_resume(pfdev);
- 
-@@ -549,11 +559,20 @@ static int panfrost_device_runtime_resume(struct device *dev)
- static int panfrost_device_runtime_suspend(struct device *dev)
- {
- 	struct panfrost_device *pfdev = dev_get_drvdata(dev);
-+	int ret;
- 
- 	if (!panfrost_jm_is_idle(pfdev))
- 		return -EBUSY;
- 
- 	panfrost_devfreq_suspend(pfdev);
-+
-+	ret = panfrost_devfreq_runtime_suspend(pfdev);
-+	if (ret) {
-+		dev_err(dev, "Failed to set the GPU suspend operating point: %d\n", ret);
-+		panfrost_devfreq_resume(pfdev);
-+		return ret;
-+	}
-+
- 	panfrost_jm_suspend_irq(pfdev);
- 	panfrost_mmu_suspend_irq(pfdev);
- 	panfrost_gpu_suspend_irq(pfdev);
-diff --git a/drivers/gpu/drm/panfrost/panfrost_device.h b/drivers/gpu/drm/panfrost/panfrost_device.h
-index 63452febb1cf..54209804241d 100644
---- a/drivers/gpu/drm/panfrost/panfrost_device.h
-+++ b/drivers/gpu/drm/panfrost/panfrost_device.h
-@@ -43,11 +43,15 @@ enum panfrost_drv_comp_bits {
-  * @GPU_PM_VREG_OFF: Allow turning off regulators during system suspend
-  * @GPU_PM_RT: Allow disabling clocks and asserting the reset control during
-  *  system runtime suspend
-+ * @GPU_PM_RT_LOW_OPP: Keep the GPU at its lowest operating point while it is
-+ *  runtime suspended, for SoCs that fail to power the GPU domain up when the
-+ *  GPU clock is at a higher one
-  */
- enum panfrost_gpu_pm {
- 	GPU_PM_CLK_DIS,
- 	GPU_PM_VREG_OFF,
--	GPU_PM_RT
-+	GPU_PM_RT,
-+	GPU_PM_RT_LOW_OPP
- };
- 
- /**
-diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
-index 91acfa13ef42..3a5dccab5c64 100644
---- a/drivers/gpu/drm/panfrost/panfrost_drv.c
-+++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
-@@ -908,6 +908,13 @@ static const struct panfrost_compatible default_pm_rt_data = {
- 	.pm_features = BIT(GPU_PM_RT),
- };
- 
-+static const struct panfrost_compatible rockchip_px30_data = {
-+	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
-+	.supply_names = default_supplies,
-+	.num_pm_domains = 1,
-+	.pm_features = BIT(GPU_PM_RT_LOW_OPP),
-+};
-+
- static const struct panfrost_compatible amlogic_data = {
- 	.num_supplies = ARRAY_SIZE(default_supplies) - 1,
- 	.supply_names = default_supplies,
-@@ -983,6 +990,7 @@ static const struct of_device_id dt_match[] = {
- 	  .data = &amlogic_data, },
- 	{ .compatible = "renesas,r9a08g046-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "renesas,r9a09g047-mali", .data = &default_pm_rt_data },
-+	{ .compatible = "rockchip,px30-mali", .data = &rockchip_px30_data },
- 	{ .compatible = "rockchip,rk3399-mali", .data = &default_pm_rt_data },
- 	{ .compatible = "arm,mali-t604", .data = &default_data, },
- 	{ .compatible = "arm,mali-t624", .data = &default_data, },
+-	button->gpio = devm_gpiod_get(&pdev->dev, "button", GPIOD_IN);
++	button->gpio = devm_gpiod_get(&pdev->dev, "button", GPIOD_ASIS);
+ 	if (IS_ERR(button->gpio))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(button->gpio),
+ 				     "error getting button GPIO\n");
 
-base-commit: a6ac56fcde885c92659d3d5061b3eecb5d284af8
+---
+base-commit: 4d9765c05ced135d791044b37822c17e99acfc69
+change-id: 20261219-rb532-button-use-gpio-as-is-cdb22394963d
+
+Best regards,
 -- 
-2.47.3
+Gabor Juhos <j4g8y7@gmail.com>
 
