@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686195;
-	b=Sb3Yg66kqNOaoJy2uHIQbqNSpsO4d/DAnvKc2MmBr/4GPCgZAmSmRpdziIfC+0jmlIsS
-	 7f1CcqoMSCXxUlT0e9/cOFshi4sqke3/w0OZfeBwKUrA39gjT5sz1Q5T9fFJcNpRXVMD5
-	 uhpjeBU6jvcEcLS+mwsmKlySP2XCp4XL7PdO0BOLGylSy4O/2wZIJrsLQNrh/YHPPwXrP
-	 jcz4MDwB+NC6avxXEUaw5tpzj9PYSfcTr0/dxfnDhZU6Oa83gqCz2nKsbO7Z1vaM0KNWr
-	 M3qiiLZYRZ3C6CxxjpJFesLTvt20K6OcXAhosB/Tn9Lj26gZ3paefYh1EfUMc+gDrXA==
+	t=1797686270;
+	b=iUu+PzWlTUBNNtkWmsfWtlralpJ0jidGQr11AEewHqT3CRRu+QG1TfcuE4Oknn1ahKnd
+	 8X9tJ6yY/xurGYcsIJy0GBXaRIhMVDp/X++su6p5cJm8YafPYwnZ4rF81PkLL4K6Fo5GR
+	 whriGIOnKHKd41k0Zm6oZa0zxAVWAHK0jSWC/XX2hZNMQ2KR1JJ3N5pNQGJvqJZQh8Mg5
+	 ryuRoc/5b2Sx2ctuvj5GfTAjXSRseJh0oBo3Gl19cmYhXLLEn+UYjhsTsftnP5iBvgkkU
+	 zSJx0cm3TNaDol7eIqLOVpSXPtaHluvvaNAhF//tfQFQ7ijMvnCew1yOAIwwMEe3H8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686195;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=4bACTNP/dyjHsGAbMXDnpTq7VYMnnKrKZcF8NGS089U=;
-	b=RX1Q9tn8JRtnKrYpeXmUzfxwWHgC/XiHXgyk4aJjLxugmGttUFjdfFvvm81aXPLiPsLX
-	 TxC0AhhfgYe532ihflhRNnhD6ZWesCsLHkkAkdSs79NBgpASdzQMgY4r5cBHXztT0kYMO
-	 799RxADRLwlpRComFmSdAXH2sQYmeBkM3uEVHbm/zJLCOdipc/Z5djbp63Nf0qtjV2D9p
-	 8FQ/MMxWuVWpkwxd2xGiMNCLX3aHTyu/PcldegbXAGktU1KH2UvWEgaMWoR+1GGgIY3VN
-	 5n9O2UnQRDSCRPXnoM2zOP0XJtKb3kloWdH0B506e1On9wbSPbrS0miBb90tisBsAtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686270;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:Cc:From:Subject:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ed24b8UOPqW3z8Vuk3bFrSXOY5t6exSvR8+PprYU8hw=;
+	b=ec21VEvVsAXJ3bYNykeq6FTHxfgJGIbSP0E9sGQxT33zPRJlKEQ2PI2I5ZuuU1ntYqcA
+	 VwdbY8uddmq2NaLQEyXHePJV/cblMQN5DrQWBc4lTMNEo2d3RIc46IRErpReiH2HcQMQ3
+	 b/eM+Pv3M0XjTisQ3pnbQk34OynWWJMK0+xWSe74JX1Q8sggPcSmpUYFcu+FUyNFkFuIi
+	 7Dnhg6ODsoPxTvBKzfYN2o3wsxeNszCJHAecrCstuaFKUPgnN14aVRpoYHn0Ujd+zPWNA
+	 ipLuJ8/HqeM+5HnbRMKZUxkZBrgKrSbnJXVZLa0jK0tvPWwnBlmS557w3Dsvx64f5Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iX6Cklw2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=V9KVKy5w;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E07606A32F;
-	Sat, 19 Dec 2026 13:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9657E606A32F;
+	Sat, 19 Dec 2026 13:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9657E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iX6Cklw2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7291F000D9;
-	Sat, 19 Dec 2026 13:16:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797686195;
-	bh=4bACTNP/dyjHsGAbMXDnpTq7VYMnnKrKZcF8NGS089U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iX6Cklw27Ioa8Py8L9VsC/8fQ+cfj6o8Dfm0Z54JAZ+cFqMbcj/3i0V5oPue2o57A
-	 pPKx92+Uxnn4Kg8eFVxrA+UFFGyquFzWBqjg8M9+iKVLj064nflTZfbSc2FpJCMIVF
-	 dsRDxIb5tjgXV7DkgfQCXm38suh8kRFmwlFvJ9rCP07OA3FfvRibFxsIV02RJUtz/h
-	 nvU2iDkgiUooxXv01xUVYxmTLNEdHn/MuTLtPccPGOKHhAMXKBP7e2CeoE1bmVQef3
-	 e4ZZZ3sBKKoJHbfQ+DwRPNpKUqCzTUYVzX6ynbdHfu3AZXCJGCJVD1q0MltWe94yvc
-	 PIVb/kho7BDwg==
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	Jeff Layton <jlayton@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Jan Kara <jack@suse.cz>,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-unionfs@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	Jens Axboe <axboe@kernel.dk>,
-	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
-Date: Sat, 19 Dec 2026 14:16:24 +0100
-Message-ID: <20261219-kopfhaar-unstimmigkeiten-etikettieren-485bac9c8362@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org> <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org> <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=V9KVKy5w
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 6DB415340A54;
+	Sat, 19 Dec 2026 14:17:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797686265;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:autocrypt:autocrypt;
+	bh=Ed24b8UOPqW3z8Vuk3bFrSXOY5t6exSvR8+PprYU8hw=;
+	b=V9KVKy5wr1nHecerHviAI8OccVlJ/4lb+GFX4NIJrTuJrjNxJO0CrdJqLqnspWIuMCFfDT
+	eFxoXu+Ce8GAS6k08DZBj7xmMlOI+gkzYFLPirntn0pv+OfiBib2KIsTSaAROww7VyHp2H
+	acEEAgK4XoDaYmr5YyFFndrkc+onGRg=
+Message-ID: <30ce6b4d-65fa-4fdd-91a2-334d5500441c@ixit.cz>
+Date: Sat, 19 Dec 2026 14:17:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,31 +59,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=934; i=brauner@kernel.org; h=from:subject:message-id; bh=XSuEBZxPpIrmk8w79oaHJReiePVa3cm1HuTSKAhZVjA=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJoOq7CLvA7yhzvhQv214EI3ruYdzowXP0dfdC KZl7VmZzy6JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayaDqgAKCRCOsFbVPuyx LQOID/9XiL+q90ReXXYemZdxEm7lCguHQweOfiTCSSzvs52PWCKGpmEL3W2VjhR+YfnyKhU97vn 6uvpsJXsVgzuy3oth2JIJdCeLIx1sBUPVMEBoqoy0/Ra8Pbqcn98WmMoW3XIv2ERc7qCUI1jzLk vhxag1NfBc02YoIT1YMQ883jbcVjA2r7nIT6pq+JawCQZ/+bt3G8w6drpWzZ0UNal0PC+UaPslV HCSVe+AIfiLMWAo/dbMi7nxRyqVvaFi6a3AsuF9ONai9kjtN4ESOANk+244cNa/DzACZdQ+I5LT PFMClASq3KOzDjX0vgm41cBC1EICZkL4G11LO3k4TgOaddqZeM0uxa2ywrevKSt7+iDXDm/ir0B SMkLq+gVAqkVksI428bbH9E6tKNHc6za0/42xQo5PXgaa6CkY0EED7hnAjkbty/kFZgivW8J8mf bHc/HOsEknyI4w4X3rUk7Mz81dy3/j3gR30MtBIRko4HemyHfQAmIFbwLwKfrBIV8tunoUghZzG n1G1GaYFFcSNA0oOFOMyDeFdyPj1gTJDlvHXkfn9nZTRL4eNhYioufgsUm6KCELp0KAPSHWjbsl jr4BkG3VV1vHb++bent+9fK6T3OV8lCNJuDkbwwrKpZBt7n4dJJyZNC7Za2DWGmlIJkk5yEJ28h 8LO9dDlspZi
- uu8g==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US, cs-CZ
+To: Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>
+Cc: netdev@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
+ oe-linux-nfc@lists.linux.dev
+From: David Heidelberg <david@ixit.cz>
+Subject: [pull-request] NFC updates for next-next 2026-12-19
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 01:12:04PM -0800, Linus Torvalds wrote:
-> On Fri, 18 Dec 2026 at 11:22, Christian Brauner <brauner@kernel.org> wrote:
-> >
-> > +       unsigned int head = READ_ONCE(pipe->head), tail = pipe->tail;
->
-> This reads really oddly to me.
->
-> If you need to read the pipe head once, then read the pipe tail too,
-> and use the
->
->         union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
->
-> pattern and get that head and tail atomically like they are designed to be.
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-Agreed. The READ_ONCE() is only needed until 68/83 where the watch queue starts
-posting with the pipe locked and then both are plain reads. But I'll use the
-head_tail read here in the meantime.
+   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-I sent out all the replies I collected to all the other reviews in one go.
-So there's a bit of mail unfortunately.
+are available in the Git repository at:
 
-I also reported some odd memcg behavior. That whole codepath is wildy expensive
-on big machines.
+   https://codeberg.org/linux-nfc/linux.git tags/nfc-net-next-20261219
+
+for you to fetch changes up to f705c88a95c3e0240c42228d13a0aa0da3ed6225:
+
+   NFC: digital: fix target leak after Type 1 Tag discovery (2026-12-19 14:11:00 
++0100)
+
+----------------------------------------------------------------
+Small NFC fixes 20261219
+
+  - Convert LLCP getsockopt to getsockopt_iter and widen option value
+    locals to u32
+  - Add optional pvdd-supply support to the s3fwrn5 I2C driver and DT
+    binding
+  - Fix skb leak and tx_in_flight accounting on nfcmrvl USB TX submission
+    errors
+  - Fix target memory leak after Type 1 Tag discovery in the digital core
+  - Use print_hex_dump_debug() in st-nci NDLC_DUMP_SKB()
+  - Clean up a redundant dev_err() in trf7970a and a comment typo in nfc i2c
+    drivers
+
+nfc: llcp: convert to getsockopt_iter
+nfc: llcp: widen getsockopt value locals to u32
+nfc: nfcmrvl: drop tx_in_flight when URB submission fails
+nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
+nfc: s3fwrn5: i2c: Enable the pvdd supply
+nfc: st-nci: Use print_hex_dump_debug() in NDLC_DUMP_SKB()
+NFC: digital: fix target leak after Type 1 Tag discovery
+NFC: fix comment typo in i2c drivers
+NFC: trf7970a: Remove redundant dev_err()
+dt-bindings: net: nfc: samsung,s3fwrn5: Add pvdd-supply
+
+Signed-off-by: David Heidelberg <david@ixit.cz>
+
+----------------------------------------------------------------
+Asdlerto Korry (2):
+       dt-bindings: net: nfc: samsung,s3fwrn5: Add pvdd-supply
+       nfc: s3fwrn5: i2c: Enable the pvdd supply
+
+Bilal Yazıcıoğlu (2):
+       nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
+       nfc: nfcmrvl: drop tx_in_flight when URB submission fails
+
+Breno Leitao (2):
+       nfc: llcp: widen getsockopt value locals to u32
+       nfc: llcp: convert to getsockopt_iter
+
+Luca Weiss (1):
+       nfc: st-nci: Use print_hex_dump_debug() in NDLC_DUMP_SKB()
+
+Pan Chuang (1):
+       NFC: trf7970a: Remove redundant dev_err()
+
+Ruslan Vagner (1):
+       NFC: fix comment typo in i2c drivers
+
+Xia Yan (1):
+       NFC: digital: fix target leak after Type 1 Tag discovery
+
+  .../bindings/net/nfc/samsung,s3fwrn5.yaml           |  5 ++++
+  drivers/nfc/microread/i2c.c                         |  2 +-
+  drivers/nfc/nfcmrvl/usb.c                           | 28 ++++++++++++++++------
+  drivers/nfc/pn544/i2c.c                             |  2 +-
+  drivers/nfc/s3fwrn5/i2c.c                           |  7 ++++++
+  drivers/nfc/st-nci/ndlc.c                           |  2 +-
+  drivers/nfc/st21nfca/i2c.c                          |  2 +-
+  drivers/nfc/trf7970a.c                              |  4 +---
+  net/nfc/digital_technology.c                        | 13 +++++++---
+  net/nfc/llcp_sock.c                                 | 25 ++++++++++---------
+  10 files changed, 60 insertions(+), 30 deletions(-)
