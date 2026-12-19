@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797704255;
-	b=FSZWiVlxdOKERZTc9RN+uX6jhUuGXikyMuF1ncJXYy/T+GSl1wYSiO7S7QBEcig740Ee
-	 0e17OrBzl/fjvku1KkXPxFYm64Rq8i4IIYvANPRXtksAtPvoJbVn7smtWrmy6WzeTS0AC
-	 rBZdDNV6mWYnXaEEco31d6ZMZJbskd8PGzlZxQxpfEcY43CTD+zSqI///tL09Rr+rYHId
-	 brH2IHCc7L+vE1v+R5mr3cJpgEZo1oU94lEC5AC5aRowQUMNKMdIcYw1//aUkfQ3/6gT7
-	 qt6RGMZpjmW/Pf4HHoN1VmvBkUzrr9PPYHHfYdBMCqndpYfYIaHMvNVOR5ai+eA71gg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-	b=Vjr05QThu45jVyrznen34FaisesdAiF6iMOMvUWuqY2BfdWGaAwNoS40Hi/HCqMwzBBH
-	 mdBjJ0kd6gEoNFwLjCchjEN/TbpjOiRz4e1SxZ+ca+VonihgGU1+qNUcM17f1u1u6LZGi
-	 ZMZ0HXQj8BmZP5i4Fc5c7JwPIGcADfRcuDsxPE9d/eEtaI2Ek2dXuW4cY46xKCWdJzI4+
-	 j0MaM2sKuCgtQNihBXspB45lRxkhqWQOhNiguVCb3v3WbdPWoOT8RPWN4cWlBFnRBrY+e
-	 /WwSfLKBDzND5LdsvFgQy49hm/WaMRMlCib2nt+3MFf2Q0+0btc8c0XH8qq3aarMArw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797704407;
+	b=KgWjuaPc65IoMyN7G5ujWOkD3SCR6DLQesWY/y3CxSLSc5RyyKt6qbz/nC9cXhLNjAof
+	 99QxFPaoMymwiXXYhQQOV4er4EEFkSdBvUUC0Dq9SSGJVfaBymSPAFPSKZjxxW4Uha6xR
+	 nfazv7eeGDZm/xwTTLGXMAgVTOiLhkRx3PaBEic0perc00J+qeCFIsBeWBDwbL/IaWUwJ
+	 LJAk8UuSM+4ECbNeYlfM07M0e1emfZLUMjMyLXl5N7WDmNsgBEWbhfLwx7ad6OwqjuOIM
+	 qyHj8xehoOTOQhrqNdhMI6r8lZ787D+MxANLPtTzf7PoYYXD4rMvALbUbUquQcScMIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704407;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mh80al+sfvzxnKXDpChNUubAEorM0Y1FlerRD0vedpo=;
+	b=syLAqgydRRmg3+QyWLvpJPpdeu6DMZNRJXCjuf1XQOClg/IHtVkxAF+RjEtToRozlXGD
+	 EWLsFDr916TTFKJsodXbirb0cS5LtrtWgsbx6Tf5rpVjyXuKVwxCtzgTnpdBbAcZu2kE6
+	 vDAV9ynk+uZ+W6BXqXnoFx5WTMFa8RtC6jitwV4cXe/uWyk+DjUyB+2TanTXBnPLbdZtY
+	 sOGPDpb/IyQRH1x47wigedVjCZuvJGj1wIy4rXr6v6JVKSSRNlYX6spSOOnRN772nQUi6
+	 Qtwci81wfybAnoNqeKgZSrtkFWuP3IdaLqMewIQLZd3F38vkARI0Nfc2h7VAVTTHZuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ms/5aCgO";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7AC606A336
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7AC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636BC606A32F;
+	Sat, 19 Dec 2026 18:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MsInYvi6
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so3457183a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:17:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797704254; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hVJblny4x/rAYDocxJ5GuQdkSgR9wR3IdV5mVTsj4qkJYacMQUYCF96wUlMS12kQtF
-         wcTmJa7h1Y8TViuFbKR5CWzA8eTXGNslmKjXO++jWYKxiau66phZHCQypFcaywFLi4ZO
-         jVPDx2a/w8lAiPi2lpNw6AsoNHJLipZSUzrcEa1+eFwM3tuXBfnHyO+klXUWas1PSPOE
-         ALugm9IkndqJznyMmOkkCK2MoXcT4tBu8LmptkzIKgeeRVa+wzooNbltBUSd8M2Qa6ND
-         N9jN3pf6DQy5e5H50kMBlLsOoitv9K1WoFUFRagjapiHA5jLbMCN5fyD7u2MwL8sPEiZ
-         GXRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        fh=Wbjqy6e9DjY5h7oDUIBErdUh0fMATHfBpa7krCxCo1Y=;
-        b=O80zoOQqxGK3kkdYG03zK0VYy6S5WTQ+eeqzTTm37N7FyF33Ku2Xu2FUM23sOM+0sX
-         qcKhixVZowp1xJHHErDoDl2TRCodaPIola7+fwQEsfbGWWjh42xqrMJ4C4vpxzzG48uM
-         zw4jlXGNymQsJuXVwwtpYeIMHsZg+A6QwG5gdPyCB7jVP4Nz79bd6whiEGCuAoe/Wwid
-         RaRvDpBVAgVI5ZRdc1QIP7uuOj94BbQKhEDsBq5o4zuOOT10mQrf0TVJ9Gb/zkbTrE5g
-         klcoQBrL/egmRUCXguL05Evylu0oB7YdMOBR/ZhNBdk5nGDyRbDQFv8OPZ5Rjqy+K2QO
-         aJTA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797704254; x=1798309054; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        b=MsInYvi67G5AZF/EIOsNhE6IbeGNFs17M4kaRKJThdJyHKK3svFGn0xehB7YvRddP+
-         iJv+P3/NFD10nxWS1pLHU3haUjPqqEpfUE16bO3v8YGAxGv/VPJSDHJbs0TJ8wrtkzlS
-         G6UavSs7RVTfWAX2nBDhzlc/VMiatN8L/Tl4a6xg69GkWKEILotlyEy/WZms4pvLoTlh
-         Th4p5UvBw75tIjTT+VgXkbAWWTNUceZ/b6jMFLMMPnsA/wy2d9g62yxgnbMWAKVMHkos
-         D/VApXHAw1d6jT2nHFkcWvb2TSCsxSA/2buixO25gu6AqYjlVTcejn+d/Kw3gYcg495T
-         v99Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797704254; x=1798309054;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pG9/n/w+CWDSzcfCZ/9VQxUSsclfuxyzGvQED8kcJAU=;
-        b=OjUlWqpK4BZ8Sm6Q9BvemF+WNCWIM/1cdq3iLKVDHSFgm9lAhgW/lW/qCKA6fTo2JH
-         pAJcaFj5Xi7IYmlX9uHDVccCQG8Ik1pnbPIWxFZeG5z1PfQtiEs6yEgjX4eCPrVa92ae
-         Mb6y+qC1GIpb6aHsL3iwmxsArveOpDClv/v6JKgaGA4uxIGQtQB96cfpLOdGWwphebtn
-         XON+4bHqUJAtjfRvY1X9KsYPafqVE5NGqBwnAZJT2biEHXeeySO5dkHSOhOtwl3UkKst
-         t7yESTZZ4q3jOzrPE+aWljzpNumg9hQjzc1o0o9+//b7MdJHtd9NoKCkhGZteqjqAFaI
-         p39g==
-X-Forwarded-Encrypted: i=1; AL+hErHQNle1I8Qhi9lk/ro4M0y7eJr7mIYx5f3tMoD95384Ppmw+LXaMo1T8fzy5JylTu3d8SInYm9VS17xurg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfS2bLPzVgJIUdnjAPbbjsrDDKMhLrYnc1xcfIrSuA1NUhpbsK
-	fvjflYiZlatq5iWNtt5nwIGxO+Igqwnei+cDMdW4gb/WgkEkTAnSf2cgZq/YdhVsD9GXIlb33G6
-	dtxoowzOvzqtjU8LRBCBN9gv5qW0LPVe6MDbNImK9UA==
-X-Gm-Gg: AZFdTZfA4Y+zmkykqD+akTZfbg9l/MMtBAkbjMsm5Gey/bAJ6oBhwH9iV5+jiMljewh
-	gTWehKhBnTNdsd6grKfFOLwDmAZ6dWVgJTjqsTzE70zqPRSWokgnxBoPGhSopcViIlQMLFQ7HR1
-	5FFnU/HRa19uQ5W9iuJDaj1XtOx5P1iajAYoOwQ+LZWg0KFXu3rbi4YCrUg6U9pIxHLgGEiXSzo
-	24MoWIxDwIx//hrLIh5vVCP1kmk6EE8eSL1ELg7+BhXXaCL9E/SqKJP6N354DsXxTxw/I/Vc6Y+
-	qJTG7uA3VVqn3fj6Ub4ppUSuhp5pyL3Z7WnO5ReSB/0NpmCTQUmM7xCLTvvoMCm99BwXqRhqZ7w
-	yx4NvN8hNtFfNh3an2zq47nYQHzMcVnpr6cJQG51HZ4dJSiC6hFkDOtLsBDgoeffv0Bfz69a45r
-	3WzNPl8/TV+9W3xoc=
-X-Received: by 2002:a05:6402:28cd:b0:6bb:b89:8ee1 with SMTP id
- 4fb4d7f45d1cf-6ce6571fa83mr923160a12.41.1797704253610; Sat, 19 Dec 2026
- 10:17:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ms/5aCgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27521F000D9;
+	Sat, 19 Dec 2026 18:20:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797704407;
+	bh=mh80al+sfvzxnKXDpChNUubAEorM0Y1FlerRD0vedpo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ms/5aCgOG7wG9FeW9fIwUdc8ICRq75O6k5ITtqa6noNBCKrWVIJ98toYvVjA+VD+W
+	 eopv+mwLlol/Xb2muJoSrv6/ana3S9KukYrjivBdOs6cT4E9mCOkUJ3+nO/SySMgMl
+	 MYtXLaeL+c7ZtmCUOam4K3Csh07l1CuEKuCpuMhzyB0pfYTFdVYFaXHdtH2JT6qa68
+	 oVR1mkQhvo333iOkQepcB44tRV6CtEBqqm9TVILF/pOsQ7GgeSkjpZJ5b7RoYYw2qt
+	 CSwW/d4P9tBUyBrLsQdBB4O2yDvad32VyJU2YjsSHmYN1PCVsYLZL75U/c1y9+Ks1k
+	 4AkADLqcDZbSg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9C4539D0C3A;
+	Sat, 19 Dec 2026 18:20:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,106 +53,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-b4-ovl-fixes-v1-0-96b0ddbee4fc@bacik.io> <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
-In-Reply-To: <20261217-b4-ovl-fixes-v1-2-96b0ddbee4fc@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Sat, 19 Dec 2026 19:17:22 +0100
-X-Gm-Features: Aa3M54pQE1c6TdD7N8yjXDv_38jM-gOmUeI2YpuRTiEtpVqeO7PoncJiwJgblGQ
-Message-ID: <CAOQ4uxiUO_4Sk7iNBa5hVBPCny4uQLFmaVonbmNHhc0exC-Njg@mail.gmail.com>
-Subject: Re: [PATCH 2/5] ovl: refuse chown to ids the stashed creds do not map
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net_sched: do not defer qdisc_dequeue_drop() when
+ root is
+ not running
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770440552.2427616.14430055887382282963.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 18:20:05 +0000
+References: <20261217142704.839675-1-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <20261217142704.839675-1-jbt24@mails.tsinghua.edu.cn>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, jhs@mojatatu.com, jiri@resnulli.us,
+ horms@kernel.org, fmancera@suse.de, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-On Thu, Dec 17, 2026 at 9:26=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
->
-> With the override_creds mount option, chown() can give a file an owner th=
-at
-> the mount's own credentials don't map.  After that nobody can chmod() or
-> chown() the file through the mount anymore.
->
-> Overlayfs uses its stashed credentials to change files in the upper layer=
-.
-> With override_creds they can come from a child user namespace, which maps
-> fewer ids.  But notify_change() only checks the new owner against the use=
-r
-> namespaces of the file systems, and nothing checks it against the
-> credentials.
->
-> Fix by returning -EOVERFLOW for such a uid or gid, like copy up does for =
-a
-> file that already has one.  Check it before setattr_prepare(), because th=
-at
-> can remove the file's capabilities, and they'd be gone although the chown
-> fails.
->
-> Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
-> Signed-off-by: Josef Bacik <josef@bacik.io>
-> ---
->  fs/overlayfs/inode.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-> index b2cf151b10886..a95746033db45 100644
-> --- a/fs/overlayfs/inode.c
-> +++ b/fs/overlayfs/inode.c
-> @@ -23,9 +23,21 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct =
-dentry *dentry,
->  {
->         int err;
->         struct ovl_fs *ofs =3D OVL_FS(dentry->d_sb);
-> +       struct user_namespace *fs_userns =3D i_user_ns(d_inode(dentry));
-> +       struct user_namespace *cred_userns =3D ovl_creds(dentry->d_sb)->u=
-ser_ns;
->         bool full_copy_up =3D false;
->         struct dentry *upperdentry;
->
-> +       /* "override_creds" can stash creds that map fewer ids than fs_us=
-erns */
-> +       if ((attr->ia_valid & ATTR_UID) &&
-> +           !kuid_has_mapping(cred_userns,
-> +                             from_vfsuid(idmap, fs_userns, attr->ia_vfsu=
-id)))
-> +               return -EOVERFLOW;
-> +       if ((attr->ia_valid & ATTR_GID) &&
-> +           !kgid_has_mapping(cred_userns,
-> +                             from_vfsgid(idmap, fs_userns, attr->ia_vfsg=
-id)))
-> +               return -EOVERFLOW;
-> +
->         err =3D setattr_prepare(idmap, dentry, attr);
->         if (err)
->                 return err;
->
+Hello:
 
-Josef,
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Nice catch! The fix looks correct and important, but sashiko reported
-one more similar family bug report [1] triggered by your patch review
-which suggested that this is a pattern of regressions from
-539a0879de47 ("ovl: allow to specify override credentials").
+On Thu, 17 Dec 2026 22:27:04 +0800 you wrote:
+> Commit a6efc273ab82 ("net_sched: use qdisc_dequeue_drop() in cake,
+> codel, fq_codel") deferred fq_codel dequeue drops via to_free, and
+> commit a6bd339dbb35 ("net_sched: fix skb memory leak in deferred qdisc
+> drops") gated deferral on root->flags & TCQ_F_DEQUEUE_DROPS. Both
+> assumed callers execute between qdisc_run_begin() and qdisc_run_end(),
+> where qdisc_run_end() drains root->to_free.
+> 
+> [...]
 
-I asked Claude to audit this pattern and it found one more bug
-of this pattern.
+Here is the summary with links:
+  - [net] net_sched: do not defer qdisc_dequeue_drop() when root is not running
+    https://git.kernel.org/netdev/net/c/696879db2aba
 
-I kept you patch but re-factored with a helper:
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-+       if (!ovl_creds_has_mapping(dentry->d_sb, attr->ia_valid,
-+                                  from_vfsuid(idmap, fs_userns,
-attr->ia_vfsuid),
-+                                  from_vfsgid(idmap, fs_userns,
-attr->ia_vfsgid)))
-+               return -EOVERFLOW;
-+
 
-And this helper is then used to fix the other sashiko bug and
-3rd bug that Claude found.
-
-I'll send all the fixes and tests once ready.
-
-Thanks,
-Amir.
-
-[1] https://sashiko.dev/#/bug/linux-d948d237-c404-45ea-8a5e-c908c05aa625
