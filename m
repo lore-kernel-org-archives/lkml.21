@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797714844;
-	b=o1x6Hhjav4KQRZZ+9+7C82hkotCWNTNppLGU0cOt9k2seO5hAvi8vRiooZ1s/p49c0gA
-	 zx6mllALEML6pAY4MKYfGK8aONzurYGm+L98Lmeu8D1G+xyFkgMsf9ACwBb42Y3J5OHkU
-	 64oAxf1dzl0cY5TWuKtoDYJeR4aMcaAAVZia+wv/jwlUC4skc/G5X/Fnio6CAbfFF1Lpo
-	 vLmj4p60fqrnacMQ9iUkcBoAvs1Xdsu20N/lOlbKGnlH2TPwLi4hj97FcM4TtBUDDq6VR
-	 Nd4TlR/4Q3p/ylMnjMQ/ot38oKBXv4+kNghP3P/mQ8wm7JQA7eOToM1kDwmw5nPxTIg==
+	t=1797715175;
+	b=JyTfGjTtCMatco+PFnbrYliSDM5Gp0sCiZ7P0Lgxl9p5it6QQGbNR2LDOJfCBFCVlgvz
+	 CpvPzOhKwYemGCx+GJnLTbgpON7Ut12gsvHiyUiQ47I4E4AK2aCpg1wOE7vspOOKHGBKl
+	 ZOxj7K1834igG91KuUZ+G2U8YGXA5C49b3Qi07nwxRbpX1I7rocJaD4GXGrzxx+j03rdg
+	 zzJO6H8/lm/+st+RqZYz4IxKTWXgaGrIM7lO3KwbpdlQarKrEcB1mOr4V+JQvG4SkcLVB
+	 1HKCK1TQm1Mh4wO9rQ6dSD0FnrYt7BqzusbwKaDrIoY5+75l0jkhbHpOVar0LsJ/RKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797714844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715175;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
-	b=gk8gfWtBWg/A2nPjd3r6+S+HE/snwc03r3nSmqJmKaQl/i2dAiSWrBwNZzU+Tg42nKei
-	 BqNyk97ZUDYiOE1wHjJcFBmsy7+8XCtTGcIuSwWvgnpK9KppFApy2CloPxgk3LjmG0u1x
-	 AH637PyeaRfNzj+JhjscWJw93vTsmeLGusTxpIEpBiDl/m+et4s0PAMSQDz9L6Y3UIEF/
-	 lLmG5trkwJlsLMi8PB7dxTc1GSXyoWcaV5psVQMYe3/tqzm3RwhnEJtE26yPQo9GbTU7f
-	 znfiC6lR3JoJESmzVfgMaPDu8QDO5B3kNxEk6b1OAjKj6ZP3ep3DW43vuNVs76MvkRA==
+	bh=a/K0vptZ+SMgkasiYEPri1jbJ+6xadHQ9VCNssMJDl0=;
+	b=no96zFGlbUs15hV3Wlx7iSWGrG3DsQ4TUYkInQxX1yCnzvkuyRRTiJ8qO3MOSt9QfieJ
+	 FJ6j7hFiR9v6QoRI3NPS+US9XlTBe413NC3XHGqd/9n4WDx1pL5Wi1UKgQr7umjnD266E
+	 rNccA+xHajDMPmAvwNw5lyzWJXlbTqCqlQsOwy4DtC7t0RmbropOA0a3vOPf98KBG746Y
+	 NuMhYEl0M178wZe3yJqxnEW7+Z4sM9dfK33rOyUd33z0o4IeBj+80JG9fSrQON53S2cPa
+	 OHX0/1gBVLqTTgbCh8kM7AqvuDWX8Fg8qBE249E2LpbGkt4IW0L5CB6pC1sB2sp5XWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLd0FqYs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5095606A32F;
-	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD5C606A32F;
+	Sat, 19 Dec 2026 21:19:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298081F000D9;
-	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLd0FqYs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99171F000D9;
+	Sat, 19 Dec 2026 21:19:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797714844;
-	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
+	s=k20260515; t=1797715175;
+	bh=a/K0vptZ+SMgkasiYEPri1jbJ+6xadHQ9VCNssMJDl0=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=g5LNdgyYkNId80+xopZ+0kv0qYba9WaI9QRg22t15idvXulyBTLelBIFcfatVnJfs
-	 kUZILrBqHD6bPAfCn6Va1gyKxjx8of7Nh6Zudoj4PTVE/Y39ciIp6JJ/kBXH5DHBPM
-	 8ORiqNhqi6jZeSr3LHl4rPh7DCCw36XCvvzgvZsPMax3ym11QpwT9lQ7oS2wnpI7s+
-	 42wl9/sK64ELyrkwpkl2OKjACxa49slpYD7eKXjNFTSOliV5XJwDsqjhkLtkJnxHQR
-	 Vq/oBe0Ydts60Qv6HJoaXiSy/vQY47MxsSbE7qXAKTuiyTYa72RNfeUPkf5d7XbmEM
-	 4+vUcdEQU9AGQ==
-Date: Sat, 19 Dec 2026 13:14:03 -0800
+	b=jLd0FqYseRPx9DYq0M0tPl/278oVdnV03jSGQBfDA8y6EyB3tl8pZn/s1D2kjwqc6
+	 d7kirfn6oAhhrkUpmoClDOaJm3vsWPKCjMmeCO3MZWbVfQ8BEqimKiZVWmq4b90SeD
+	 Bs8m5cbcO1+x3PA0odXFFNY22sOzOKdP7pHNQmn1XPphq2YOW9ejnCWyy2A0V9xX1W
+	 Tyyq3MTG/J/x5JDvBI8n+LwsFt0+jj56HSxfB6Pk1cwB6RGwE2iBZyqpMg1UTAgSKS
+	 R9EoVnrLkhMfq7fimY8QHRixafWjtB8wl+2mJdDLS/bzVxP3neTHSP9+CI59JYE3OX
+	 2/xT+RoFaarBg==
+Date: Sat, 19 Dec 2026 13:19:34 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: Satish Kharat <satishkh@cisco.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
- <willemb@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Sesidhar Baddela <sebaddel@cisco.com>, Aravind Dhanasekaran
- <aradhana@cisco.com>, Reese Faucette <rfaucett@cisco.com>, Stanislav
- Fomichev <sdf@fomichev.me>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
- MBOX
-Message-ID: <20261219131403.10853f73@kernel.org>
-In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
-References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+To: javen <javen_xu@realsil.com.cn>
+Cc: <andrew@lunn.ch>, <hkallweit1@gmail.com>, <linux@armlinux.org.uk>,
+ <davem@davemloft.net>, <edumazet@google.com>, <pabeni@redhat.com>,
+ <nb@tipi-net.de>, <maxime.chevallier@bootlin.com>,
+ <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <daniel@makrotopia.org>, <vladimir.oltean@nxp.com>
+Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
+ a provider
+Message-ID: <20261219131934.7a36dbf3@kernel.org>
+In-Reply-To: <20261214064136.617-2-javen_xu@realsil.com.cn>
+References: <20261214064136.617-1-javen_xu@realsil.com.cn>
+	<20261214064136.617-2-javen_xu@realsil.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,14 +66,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 08:32:22 -0800 Satish Kharat wrote:
-> An ENIC V2 VF relies on the PF for its station address and receive
-> filters. Add VF mailbox support for the station address, secondary
-> address lists and packet-filter modes. Serialize VF requests around
-> the single expected reply slot and recover the mailbox when the VF
-> can no longer establish the PF's state.
+On Mon, 14 Dec 2026 14:41:33 +0800 javen wrote:
+> A hwtstamp provider can only be selected with ETHTOOL_MSG_TSCONFIG_SET
+> when the device already has an active time stamping source: a MAC
+> implementing ndo_hwtstamp_set(), a PHY flagged as default_timestamp, or
+> a previously selected dev->hwprov.
+> 
+> This patch makes it possible to select a PHY time stamper on a MAC
+> without time stamping support. New phy drivers are expected to rely on
+> dev->hwprov rather than default_timestamp.
 
-no longer applies + same of the sashiko reports look valid
-please note that net-next is closed until Jan 4th
+This lacks context. Why do we have to select anything if there's only
+one option? Cover letter also doesn't explain. Please improve the
+explanation, and answer the unanswered Clashiko reports.
 -- 
 pw-bot: cr
