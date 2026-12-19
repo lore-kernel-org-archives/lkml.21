@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661737;
-	b=hVOeVw5kAkHzZX4Lq/5XcGdwvaP1qBeeiZdMWwBegy4m00GvBSGsEhkRcy4/fOZMYiP1
-	 ARsGXcCv3/sPpnBc5ZkiK7IAm7Qi17Km+jwjphosBw1956usKZDfHfnauShtnNi6SNrEy
-	 BXDPggsyEp64t12Rk48H1iFH3v3X4tgSjTbDWiwRAJMPTgTzqIj1cnYEIXn8K8CM4sOIF
-	 hcIKBbeq0ee9xSePMXAnJ0TKKKbK5hiqNw12WEZGGo3+hQZl8yf9lLkZb65quiXHnEOb0
-	 jwsUilNzXz8GFsL79XUnu88bWpU7J5N7zK2vnhKd4mUxsQkUzBiiaqTttaF2FBzSt6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MKk3aZiJBazlI92OUj8WfRW7IzbPsRPajF8yOCymI8M=;
-	b=KPaQh9TKvwIUaegS0uqgbQlDiOI72awge+KFj/zKGQGWV6j2GpxXwnxXPcKNB3/OVJii
-	 9xPFgBXaPTLCJRfrfGXvoncFimgf8cz01cf/nmFiK3ngvFzVel/l22IsYycu5IRS6WNBX
-	 o6MXxCak2SCbPhrO24to/pWtyvD6M8v1oTfhheKJNjupSKz67NQvpRPmqqQbma+LiqL5l
-	 GAqudBwCmjsT6L28d6AdIAoQNfoELelVDhZI0NCg7dROvbDy9qu/4/QaY12c2G+NO3Obb
-	 PmIX8pqyW1kYilCrgufH7ZaxLD9wB5i+5CY1uNpwjgrB2ldmBWxw0WscpOTCvG90ZyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gom+ssEO;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797661790;
+	b=2ysWOpU7DBuR1B7864ZqKnsIwQghN+26JQQEQROaFPADPq/VcLb+Trn6m7ZpPsNjWzzU
+	 HSTL6QzcAWtFAgymE+B6s40Er2MBZWZB+QLoJZ9fOavdOrDd+lcjMqyZMrh9yDyXnOTPe
+	 Xlkc8kLsitprpxKqsEtD6YXFGLHkyr4mVbdA+1uSEIQt8nN/7Bdi92DWfQmqKD4s4XJTY
+	 oZ6q6f3ouqQ5ll1y9vHl2crkjpv3Il52NbWtgXtnNUxuvgGmEqXOZMvhvtvFCiS8OQbe/
+	 vqmizaGEO9LKG+RS/vbLuuGZkMjO/5djxiMqCZtluSou+sKJ0l23188OLW3/CXnuKBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661790;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=;
+	b=vWG0eOum8lrMD9jdZ5sokE/JkXR88fqAokokLyWtJKlXG5xcvHrNwnYGNKNfyKDmJqav
+	 286+gRNia1tMOtch8VPF3f/a5+wj/GqxpSGjmDDzFZ6nPna49CGyk5+tYrxZW2vcdgq8B
+	 duQm9p2kb6BGaeEWiS5VgycwDD5IdLk7taby15FRHDTmmMWCRfBmtLZAHsFoskYX/isdd
+	 IP+b3AYGgk2o9m5o1nFrAp0qsfuAzfFd/1P1AnmRET1E2cZ3CWyYOryL/uiy6TwoRrX08
+	 /skYYqJfUwmwW1Hsg6l07pYT+AseA6vWVeo47fyfgho5P0GLMTyISDrGGC9eAsvAshg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMjexmqG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE13606A32D;
+	Sat, 19 Dec 2026 06:29:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMjexmqG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797661790;
+	b=jKkMcpRVfw/zC4fTcQMC7ZhlzX2j0u1/Ie32KhaXxfTk/j1BWq0cSl9BeWkxS4fM9fM9
+	 LvjC4a55UkN6MAaaALXVnBmDN9vtj9DhOQUsJn11t9yBo+N0kqHEqBTTMKs3NmGL3rbIm
+	 Y25r1u5wMGzyXkIIPgjy0SyI1SyGk3Ly6S4JJTW0xtIOK1YjwdhN1k1HMLt6gZSJ0Lhmc
+	 yodIeZW5DCRsemDZoWzW1SAvrHrIx0vucbyus5EyF87VqWVkF/519x3PQv9I7w042d+X7
+	 gBo92W/yxtvRFTPYmkUEmo5pwuB/NCldbcPf7QfvJ6wBYAnhAz3piY6245h4+YPaIkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797661790;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=;
+	b=uLvCs/LY4cEwTIawyAfzVDP3QK52mfTuyEORwsM1wVlQ89ebKfU3F/AvmbSzn182sMt7
+	 q4SL2BaFZKCUAI5zsK9K5x1HPeuxHMjs+1TqyiP6ioMusaj81sko7Tg2WRBBiM6l+Q1EM
+	 mn7zOK8/oloh18kxWSEnE3SpKpoIPUUNWGmcCqMLB5YlprqNP2mKIwUlFy23SS8TA9Pbt
+	 B6rMnIXDTf56lMvueDtWr8O6n2m4dQ0G7Xcuy1QywvsBtJQBRrWOyccZuRP3ASIG2iF5c
+	 k8dZMsOdllm9BmkyJghdtxBRjmFMNTY+07A6Nuyco6Os7Qb8ee8H/lLTQQIjRMYcTmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C246C606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C246C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gom+ssEO
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e647b688a3so785075b3a.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:28:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797661736; x=1798266536; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MKk3aZiJBazlI92OUj8WfRW7IzbPsRPajF8yOCymI8M=;
-        b=gom+ssEOErQ56sBqf63j4BlGEXabCB6yFTYvt6C06OZiZKrPJWen7sKV39+4YIRU+z
-         CRR0ujuPtKSlVHRymkAH2KoIzwCCAiSEUQV4B/sasZR2lOM4YM5OTKSemZ1FU/6XfjJG
-         Ihv17U7GOadFh1UMcghygW6MC+hPVCrSO/s7phSFfgcOhHzO6+OYATXTLyg9MFqSq6gt
-         9sVDxBFLu9ig65DLYeB0IUSy7om5SctIETU9/mLP4ghk6mYfoOlR+mciIBwskHXFYw3B
-         nPSu33zahF1ExcNdLOHQlhIEEiHesaF6cP4da3QB8K1JmNOxhZW8ouN6SKDsJczS9/jg
-         kpAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661736; x=1798266536;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MKk3aZiJBazlI92OUj8WfRW7IzbPsRPajF8yOCymI8M=;
-        b=FjbEYnx3GcnjIQLg9+12pnFLU5FlJKqFpeslRATecUnwtkSkIpXPiWYWF5aHeaud74
-         3AdX8SInb/ghDvQNcipHlOseoTN7ukQSLJaCis1Kj7mghp5O5MfJLjhbkd4BYM9rCg9o
-         vPhBX5weR+rOSvDM3r7moTzVqdKkrhY7dCdXPGooMi8H27UKGAzN03VXFlQqMIFI3dZL
-         5TK+MvdhorhCFgGY8Yws+ajn9VCoZaiBFqUNqqyqdeLFVh2mtRYlyS2JF4YBYvQ+a1wo
-         pPuSaAydf+UXejN0Yj4NluvqXQhLlnCCnHiUn6vn5xbWVrfDqD78W3IFGCcT+yqrWWit
-         7XXA==
-X-Forwarded-Encrypted: i=1; AL+hErHwKvFmzS//MKxEcJXh35aRP4eS160qJR+i2GX/HEaAR0H9ph4+eAJmhUKMWprKtpXcbs1OZwHn788MADw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmc48MFLE5158A6+E1ROg/KaVEMQXY/SSZJrF9yewgEcED7q7l
-	XhaObKnQA7IIe3buqLjrq/Ef+uXxkOcpbeflywwBZsUQ0/nbAPC4Coj+
-X-Gm-Gg: AZFdTZcq3CjMrQuozmyWu2JbEDfFFEcZKdFCP6mk0zw0qWlbvW/VNAGjpTUl1Q2aZnC
-	G7WVQ5mH32qU2RvqBHd5YayyhCUnB1Spc7RQp1CMjSCeCwUFQToXBVzsCWgaW5rwJ0+agUw29e7
-	9CcaWZXXIuykAtIwdTYXNKZzwDDrXzw8H+VljmJvf/fjB0hvs/b3Xkx0EEwFzjU6vLf+fDlKJ4A
-	XqJzI5fm9rWyewNnAkueNVZXfJaHPttNU+nXoo9J4YWzS0ToqZizPsp31iwytIxNCI0E+BCsVK/
-	4zZ2D6T0dAZp+xYs4UKG+l6Z7gHDuzyAkQJ04d2z/QFD9qG8GVHvJa0Ns2wJI13YqAWnKXXORHj
-	KPKIGuZ3uOYCr/2r5fWjxYU1Pnk3a9R4NlJ6GfwJ1MtxNPjzRm84agE/zzTk8Xs23btTnvx07Lp
-	ik/t/Hk16eOq6ZSW8AjEAePIu/7jTIJM6/5oM7yulhJ4rxp4K6om5lAH/a7Zh+Ak9IIHST6z0XD
-	EiZvRTG4Yn66TbcPrilnZmGNzemlPix65d9v7RS+tItIdvvblo3/ecr1/WxDHnbTBdG5JI6cbYL
-	uMACGjoqp/2p63ndernG0jq3tGpE3wBEcXJc1iJiNGqlS0nKUoqO230iQiSoGg==
-X-Received: by 2002:a17:902:fc48:b0:2f0:a586:81da with SMTP id d9443c01a7336-2f5805b4ea6mr13863745ad.0.1797661735899;
-        Fri, 18 Dec 2026 22:28:55 -0800 (PST)
-Received: from [127.0.1.1] ([221.130.58.82])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50dc98sm5121185ad.42.2026.12.18.22.28.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:28:55 -0800 (PST)
-From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-To: linux-trace-kernel@vger.kernel.org
-Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v5 3/3] rtla/tests: Test cleanup on SIGINT and SIGTERM
-Date: Sat, 19 Dec 2026 14:24:47 +0800
-In-Reply-To: <cover.1797661487.git.chaosheng.qu.linux@gmail.com>
-References: <cover.1797661487.git.chaosheng.qu.linux@gmail.com>
-Message-ID: <54b7954622ab517f4099b31ab4fd091f5baebcd0.1797661487.git.chaosheng.qu.linux@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 83D471F000D9;
+	Sat, 19 Dec 2026 06:29:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797661790;
+	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=JMjexmqGAcS5xRy9ifDdkpn1QprYNSQaxR0gKoJoOivpEhEdFQeSqaWFNHjDvgO86
+	 XeXHu8nU7BEfIli/VF24zyQrv2cLDPYkdfY4rxuBHaawHVFsPN/+qB+iO3obsnJ5TL
+	 Q7YLYwrVVrvshAV/5FdMr5mt4VU+MN6xuVNLTxRFvX77hadCdvHUsiJFzz67NoZ1oI
+	 N4Ig+TTKTG0pBfQl5h5RqbU0idGkQ1GW08b02zKfCDiRoKZnDtZys4gx0hH3R4iVLI
+	 +anCtbMvqqDY1uCjArOXzyc79hlbaZDYuzNJ4wkNpNT+vUkGIOacKJgoXyeGKr/Lj4
+	 S5vnkBy+3jjZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 16B12556F5;
+	Sat, 19 Dec 2026 06:29:49 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Sat, 19 Dec 2026 06:29:42 +0000
+Subject: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s
+ exit latency
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,80 +84,136 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQ5AMBBA0avIrE2iRamriEXLYBZKOiIScXeN5
+ Vv8/4BQZBLosgciXSy8hwSVZzCuLiyEPCWDLrRRWln0FR4j40ayBww4n4LekitNQ21tLKTwiDT
+ z/U/74X0/NFNKyWQAAAA=
+X-Change-ID: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+To: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3845; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=qqjujkx2gY1HOiWjW3A0vjKQtmUGw5AzKlZnsTQTNNI=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlqKtH3dv75nW4zVfm4xJTMxZ6Rxvvb/ad9Wq8eKzPh4
+ J/tNoeyOkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEtCQZGebOYjv2b7KpUbuW
+ mXSkxdobuXWLVivFaJ3iP5s+Oa3oUSAjw6rEO53d2p95DKYzu5jYXt9u5OaQXRsTzujBUX9/+j9
+ XBgA=
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-timeout sends SIGTERM by default, which rtla now handles by going
-through the cleanup path.  Add tests to osnoise and timerlat that run
-the top tool without a duration and let a 10 second timeout stop it:
-the SIGTERM case uses the default timeout signal, the SIGINT case uses
-a new set_timeout_signal() helper.
+From: Igor Velkov <iav@iav.lv>
 
-In timerlat.t the tests are inside the BPF/tracefs loop, so both modes
-are covered.  timeout exits with 124 when it had to stop the command,
-and the cleanup check in check() verifies that the tracefs instances
-were removed.
+The driver leaves N_FTS, the number of Fast Training Sequences the Root
+Port needs to get out of L0s, at the hardware default of 44.  On
+ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
+drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
+SATA ports, loses the ASM1061 after 2 to 17 rounds, until it gets PERST#.
+Since v6.18 the ASPM core turns both states on by default on devicetree
+platforms if both ends of the link support them.
 
-Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
+round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
+maximum, as pcie-dw-rockchip does.
+
+255 FTS take about 2 us at 5 GT/s, but the Root Port advertises an L0s
+exit latency of 512 ns to 1 us.  Advertise 2 us to 4 us, which is what
+the RK3568 Root Port reports, so that the ASPM core leaves L0s off for an
+endpoint that accepts less.  The ASM1061 accepts at most 1 us, so
+ODROID-HC4 now runs with L1 only.
+
+Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
+Cc: stable@vger.kernel.org # 6.18.x
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- tools/tracing/rtla/tests/engine.sh  | 4 ++++
- tools/tracing/rtla/tests/osnoise.t  | 9 +++++++++
- tools/tracing/rtla/tests/timerlat.t | 9 +++++++++
- 3 files changed, 22 insertions(+)
+This is the N_FTS change that the cover letter of the meson PCIe suspend
+series v3 mentions; it does not depend on that series.
 
-diff --git a/tools/tracing/rtla/tests/engine.sh b/tools/tracing/rtla/tests/engine.sh
-index 1cbc7b9f0..97114ca4a 100644
---- a/tools/tracing/rtla/tests/engine.sh
-+++ b/tools/tracing/rtla/tests/engine.sh
-@@ -179,6 +179,10 @@ set_timeout() {
- 	TIMEOUT="timeout -v -k 15s $1"
+The 1700 rounds with 255 were run with L0s on and the old latency.  With
+this patch L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
+suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
+no loss and no error in AER.
+
+With L0s on, the Root Port logged a Replay Timer Timeout in every round I
+checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
+number rollover too; with L1 alone there was none.  I do not know which
+end of the link is at fault.
+
+Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
+G12B or AXG board to try it on.  If you have one and see a device drop
+off the link with ASPM on, please try this patch.
+
+Yue, which N_FTS does Amlogic recommend for this controller?
+---
+ drivers/pci/controller/dwc/pci-meson.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+index fcfdd032d925..37d3a6780b93 100644
+--- a/drivers/pci/controller/dwc/pci-meson.c
++++ b/drivers/pci/controller/dwc/pci-meson.c
+@@ -287,6 +287,22 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
+ 	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
  }
  
-+set_timeout_signal() {
-+	TIMEOUT="timeout -v -k 15s -s $2 $1"
++static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
++{
++	struct dw_pcie *pci = &mp->pci;
++	u8 offset = dw_pcie_get_pcie_cap(pci);
++	u32 val;
++
++	dw_pcie_dbi_ro_wr_en(pci);
++
++	/* 2us to 4us: 255 FTS take 2us at 5 GT/s */
++	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
++	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, 0x6);
++	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
++
++	dw_pcie_dbi_ro_wr_dis(pci);
 +}
 +
- unset_timeout() {
- 	unset TIMEOUT
+ static int meson_pcie_start_link(struct dw_pcie *pci)
+ {
+ 	struct meson_pcie *mp = to_meson_pcie(pci);
+@@ -346,6 +362,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+ 	pp->bridge->ops = &meson_pci_ops;
+ 
+ 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
++	meson_set_l0s_exit_latency(mp);
+ 
+ 	return 0;
  }
-diff --git a/tools/tracing/rtla/tests/osnoise.t b/tools/tracing/rtla/tests/osnoise.t
-index c7ac5b0a9..3c93bf4cd 100644
---- a/tools/tracing/rtla/tests/osnoise.t
-+++ b/tools/tracing/rtla/tests/osnoise.t
-@@ -112,4 +112,13 @@ check_top_hist "with trace output at end" \
- check_top_q_hist "action with no threshold" \
- 	"osnoise TOOL -d 1s --on-threshold shell,command='echo BAD'" 0 "" "BAD"
+@@ -373,6 +390,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
+ 	pci = &mp->pci;
+ 	pci->dev = dev;
+ 	pci->ops = &dw_pcie_ops;
++	/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
++	pci->n_fts[0] = 255; /* Gen1 */
++	pci->n_fts[1] = 255; /* Gen2 */
+ 	pci->pp.ops = &meson_pcie_host_ops;
+ 	pci->num_lanes = 1;
  
-+# Signal cleanup tests
-+set_timeout 10s
-+check "cleanup on SIGTERM" \
-+	"osnoise top -q -c 0" 124
-+set_timeout_signal 10s INT
-+check "cleanup on SIGINT" \
-+	"osnoise top -q -c 0" 124
-+set_timeout 2m
-+
- test_end
-diff --git a/tools/tracing/rtla/tests/timerlat.t b/tools/tracing/rtla/tests/timerlat.t
-index fe53950ca..c46ca7e92 100644
---- a/tools/tracing/rtla/tests/timerlat.t
-+++ b/tools/tracing/rtla/tests/timerlat.t
-@@ -166,6 +166,15 @@ else
- 		"timerlat TOOL -T 2 --bpf-action $testdir/bpf/bpf_action_map.o" \
- 		1 "BPF actions are not supported in tracefs-only mode"
- fi
-+
-+# Signal cleanup tests
-+set_timeout 10s
-+check "cleanup on SIGTERM" \
-+	"timerlat top -q -c 0" 124
-+set_timeout_signal 10s INT
-+check "cleanup on SIGINT" \
-+	"timerlat top -q -c 0" 124
-+set_timeout 2m
- done
- 
- test_end
+
+---
+base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
+
+Best regards,
 -- 
-2.43.0
+Igor Velkov <iav@iav.lv>
 
 
