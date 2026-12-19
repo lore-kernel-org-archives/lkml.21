@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797641807;
-	b=evpjfhVmUZpknWr2//tbCWBcOYb6w3cWIterAXdjzDiqt1a2b3cUPPkxXJ3PZ0NYLrwM
-	 KabAYaU4+/ho4jGjbZADggDZM64WJl/+vhjPUPAJuYIhGGZsgQD182eBLKeb4SlQB25Cm
-	 5/CjosecI7fJmUZld4OuIPBDLpi7IkxA8TePKVl1ntG+FXTjP9/MF3DbY7ec7u88+9D5/
-	 La8dAykr5koSJruTUtb2tjFyyqgWIvQ/6CFUhOuE/NG74MD1x4R2JtO/o0fkjE6DHTDo8
-	 yQinC6y+7e5YqQ/kRDMbWMmgcFYVTQeSIWdE+KJjrAnGYsS09hg4A76BHsFxpiyEjrA==
+	t=1797641832;
+	b=IMKkLNNLqKAwzwtKUB1tYrpmTaRNz3Ys+mAl+BCVO3mRlEBHwOZPYlRvmeoIT6Rb3AMV
+	 fne0MbFsXZFNwHKYpUj4ssdKTGgUdrtRpLwQDEfMdRSO+PqEIFYnLgHQpauNA19ErATXV
+	 2MxEvU58heQ+o8tSjctatilMHFBqq/vo0Cnxkjwrt5qp6T8IGo/yd7WgdhOiUujXeTn+J
+	 fF5hshgRIZi4WMAnnkp/OLPlYhXtP2fI6UgxgWTFhzFUsvRoADRqsZyYdRtfjvtDsxsRF
+	 ZDI+UHKFNVki0UuYAYE8F69vZCS/o8Ly32oAWlXiXVcg/mLOZ6j17bx1v3lsUu6qmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797641807;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cvr46CsQVfyVWmhsjxrRH7k+f65NHa6XdN8rUbI4zuw=;
-	b=fIExXjZ3SYOHky6xH19EJT11xlIHjqHrKaB/uCUjN2B2Ip+wBOTftSuh2Z0ObTTezru9
-	 gl+pcE9raynxxQcBb9R/UoeeGPRnDPbAYcNFWx5CsyYKEqBeXUa9lOj5nD1fzr0lATP5X
-	 wyTRKr7xg5LAkOHtNw48uzNXYqpDD0YYwNbrkGtOn2EIZLyUB3X5m4WmefE75hvAYv1M4
-	 Yht0zJDKk5y5JtzlFIGMdem/6miWE/Y7Hq9YZePHw41Tgsomv4SXhExfVRXru/10i1MKx
-	 LtNpUd/85dPGnJOt2ThUUkFE59NuyB3/4VcZ+vTtBPnQGYyS+17TE0HUkj9vysKnd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797641832;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
+	b=zf9mu0IaGQlitbx0g+FBi9gdCHWsO8dOMMBs+L8Wu/0ZElL7AprQ3yH012HI/+90rYQN
+	 QGLIXvTSQmedyLNC/un43WO1BRgeECzmTVJLSOpw8XI3x0H50A1GqDSfjbN29qpQrVzNm
+	 uDNGXICbOn6mbBzAah8My4a3lDjO7a8KiFGkG7hRuXQ4tKnj9tZELsxPvMZnc6FxA0h3q
+	 gYYl4ZzASJazHJcdjxsq7pERI370/EyqfO79gim9Gw38eG1HQXa1XvwAWvOKEXlTftg4z
+	 sA2kGUCYYBkgxbsPP7H7RxyIvBCPqzI2qaJ0T6IkPx3BnMCMfhwj/XhnjlQ9/dL7zIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvQskaBi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDA8606A32D;
-	Sat, 19 Dec 2026 00:56:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B09B606A32D;
+	Sat, 19 Dec 2026 00:57:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvQskaBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBBD1F000D9;
-	Sat, 19 Dec 2026 00:56:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCA91F000D9;
+	Sat, 19 Dec 2026 00:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797641806;
-	bh=cvr46CsQVfyVWmhsjxrRH7k+f65NHa6XdN8rUbI4zuw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BvQskaBiDvuHuEbhjSiaQGky5AvTWhAgxGYgQ7U6NI+NGCMvcuYiCJz2OHxFiOaHT
-	 AHzh3Dox8s2kzENPBYQawbcNuy5O1ml8/O/JM96j1WOJBW88SyJ+gj17P9kvGWMvw5
-	 HTOuJG4ZvkaYE6spSd9RsVR6TDDuALNjUGaS9dTUL4T0ikbp6gl3JNj+HJ+QfZN705
-	 IL95uPAZ+gtk0xW95HfcYaRAnZD9QwUoogBzowv90RHyNKDhnN9AN5pkmGo6WEQNEq
-	 P4z6GR7TtOPnlHGHtcxMAJvfzfIB7BIVLq3993zCcW9EF8FNuV9V60vpQatSRjFigE
-	 EZ6mCqRhGenDA==
-Date: Fri, 18 Dec 2026 16:56:45 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: James Hilliard <james.hilliard1@gmail.com>, Heiner Kallweit
- <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, Willem de
- Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon
- Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Oleksij
- Rempel <o.rempel@pengutronix.de>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH net-next v7 2/3] ethtool: document PHY-dependent receive
- counter coverage
-Message-ID: <20261218165645.3d0311dc@kernel.org>
-In-Reply-To: <2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch>
-References: <20261210-submit-acx00-phy-stats-v1-v7-0-d32bb6de5669@gmail.com>
-	<20261210-submit-acx00-phy-stats-v1-v7-2-d32bb6de5669@gmail.com>
-	<2d96ae6c-8e91-43b0-9a20-1d5887273737@lunn.ch>
+	s=k20260515; t=1797641832;
+	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
+	h=From:To:Cc:Subject:Date;
+	b=c0q4JWOG1vadGDPmKlT5HOjpxsAMT6HL9w7ig/eVH6d+n20PXo/XG4/XF6P5UfyEo
+	 TlHIYvMEwNZesjTNFklLLtWx9rIX7SUESLuR0iR7lc2K8vBBgBAVQf/f/X1dBqWZ7E
+	 ocNKAVZqjepWXjiHLAht3h0pQzq7DNqnhnRQeNqDo4WIPLOpamMY199B40PBqk5Oj8
+	 /oyTilZH/UYCS7/QQgnUzb5YdKIB9hszhNJmHtoIConPMfEdAGv7Z4p6jhrV9CNJ0D
+	 ZniU74CPqwgNkfnLoxJySOE/LJ7gr3EE/NMgADwFjJsvghyEu15fK4NG7VU8u+x9B3
+	 EXYq5Jwsp/NCg==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [GIT PULL 0/2] perf tools fixes for v7.4: 2nd batch
+Date: Fri, 18 Dec 2026 21:57:01 -0300
+Message-ID: <20261219005701.21443-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,36 +67,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 14:23:35 +0100 Andrew Lunn wrote:
-> On Thu, Dec 10, 2026 at 05:17:56PM -0700, James Hilliard wrote:
-> > A PHY can count a frame with a bad FCS in its receive frame, byte and
-> > error counters. In particular, a frame error count does not tell us how
-> > many bytes were in the damaged frames. Describing both rx_packets and
-> > rx_bytes as successful traffic implies a guarantee that these hardware
-> > counters cannot provide directly.
-> > 
-> > Document that RxFrames and RxOctets may include errored traffic and that
-> > RxErrors can overlap RxFrames. This also covers PHYs that count only
-> > successful frames, without changing the values their drivers report.
-> > 
-> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>  
-> 
-> Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Hi Linus,
 
-"may or may not" sort of definitions are pretty useless for the
-consumers IMHO. The commit message talks about how hard it
-is to subtract bad bytes, but the documentation now adds:
+	Please consider applying,
 
-  +Do not assume that adding ``RxErrors`` to ``RxFrames`` gives a total.
+Best regards,
 
-So frames.. AFAICT there was some back and forth on this topic (why not
-subtract errors in drivers which need it), but I think we swung too far
-back.
+- Arnaldo
 
-In my mind the definition of "success packets/bytes" should 
-be what was passed to the next layer. If we truly can't do the
-math that's fine, let's add a small asterisk. But let's _try_
-to have consistent definition across the devices.
+The following changes since commit 9e74372f2d5d53703018ea93805f0f3315399193:
+
+  Merge tag 'fsverity-fix-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux (2026-12-15 08:13:42 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools.git tags/perf-tools-fixes-for-v7.4-2-2026-12-18
+
+for you to fetch changes up to 545d727dd1579814da5539be83c1c7009815393a:
+
+  perf build: Do not use the mypy cache (2026-12-15 13:40:10 -0300)
+
+----------------------------------------------------------------
+perf tools fixes for v7.4: 2nd batch
+
+- perf build: disable the mypy cache during type checks to avoid parallel
+  build failures from cache contention.
+
+- Sync the tools/ copy of cpufeatures.h with the kernel sources.
+
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+
+----------------------------------------------------------------
+Arnaldo Carvalho de Melo (1):
+      tools arch x86: Sync the cpufeatures.h copy with the kernel sources
+
+Sasha Levin (1):
+      perf build: Do not use the mypy cache
+
+ tools/arch/x86/include/asm/cpufeatures.h | 1 +
+ tools/perf/Makefile.perf                 | 8 +++++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
