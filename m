@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649049;
-	b=VD184OuDj1dreH791Y8jYKUSc1S2Iag/vj8msvBmAKsZEJf1HnY5HPQ1Zj8GCFdkWo9b
-	 eTLwb5DrAlmlw3BTief+T8SlUxmq32NtZ5Fd21kifJgytIl9s8kS7eduhQZGUBp6H3e/w
-	 q6E1j6588GsdM5OoBpSW/ojtpfl2woXe/NOo/Jc1pHfupqgF0qqIqndRYQk+e+6HrpuyE
-	 fPgknxIQ4CFzBpK0vi/UQjGvfY3Xs2xEvR52VbdigF9mSD0hXahSENM/umLXN1QqCAOZH
-	 QaRnHg7lGmT5K8dzh3r2VqVYJVOtWDEYptKLahCwcxlE9kCeUll6edpm7pnW9oTfe4A==
+	t=1797649162;
+	b=n37DJnbsBjO98R2QDyxY9GpEOCViTNcO86slb62L0DNewuESHqNc04TE0FX9Rb2D5pzY
+	 ch6slnejpBeR0Zi3IgLpVMrBrEsUoyNnhq2fywuzRzucQtpI4f+W8ftw75uzFXFbyg3ww
+	 2OtG76PUgb2QURlOPy6ZkUHHtvOGMfgrqTookCJxnhfhyqWEkG6q1gRaWG3xJE6961Pzi
+	 cFc3M25JG9cLSGE1S/MCIKE7cdKE8CBUD3gtS4XgTNBahHmEtWyJdZmfy6T0NILIoP0hq
+	 UkBevjYpB0GlGT14QHlhBrsMuRSHa8u+0Dm2nVmZ7rvqcYiJozuUk3YD+h67KovOBaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649049;
-	h=DMARC-Filter:DKIM-Signature:Cc:Content-Transfer-Encoding:In-Reply-To:
-	 To:Message-Id:Mime-Version:X-Mailer:References:From:Subject:Date:
-	 X-Original-From:X-Lms-Return-Path:Content-Type;
-	bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
-	b=T0vN3WoW7hoPv5T6heCAc+tLkjJgAs/h17PqhhNKhajjJCrh2V8j6NpaZzn4UIXsSWvr
-	 dog5wcakNoF8ifpm3b14+X7wkdOTH0wxDU3GfnLEkV+0faz4iUugWKGhMXj24QiyRS/WJ
-	 8Vw8db2M2XxKy2DhouQNAS1sRw3I6Nynm+vFIzcsCWIPgta/ckgJZjkd66EG0s7VbbCCS
-	 FK1pyZL2sQvjph/lU7JkyoesE6+AiT9fqQK7ssfe9qF0QgZSiu9HmrxBahz3mz2KmpW9e
-	 Soe8Fsok8fi0WZk37hGNku0rogcnnFq5VEc4S5IzWvK2f6ts6fafIrOXTFlBxVgaoSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649162;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rwZRnfEoi6IkuJSeaY/nx6kHSxmwdoBUiDIPKaB2t0s=;
+	b=fNpr3ogrEpUbCy2wzEKuPUwI8QstxF2zJQY6Nb/6s7oIT+In18v1jooKo0TcOY/Cv2OD
+	 2okd6p1LsRiZZZxU1EH+GSMAw+TbO8tLHtP+mAut/pFtoCg5fTeS9JulAjWjVBq+yJYVO
+	 2uejncq9KzyHOMX4ouwdJOVfZRJvGq1DY3q2refbvPPKdPV+7dQjOaaIGeAwDDOoIhPqF
+	 sWpvBb5e8HUPk4WI1uVaV7n0ngtiIyiG3jWAV6ZxExNODtn+EE2K+ATkVp63c3Lg91dWu
+	 EtRJfYOHVQtK6SUKM/xsXRXxbhTZBGVnU2xvQu2bj8AfU8rSDYxs/KgCfjMWsShJfUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dGiA5lRF;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835EF606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 835EF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DF5606A32D;
+	Sat, 19 Dec 2026 02:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DF5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mWr2VU0P
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797649038; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=fNvnxrPMCR2zae5dD7QXCbiuhGfScrdVn5lKSeIJ//o=;
- b=mWr2VU0PWmC8tc4jqbpc/gHIoPMD9GngeVgfreaxglOOcYgZf5Ph8Z8KdmEU8+N2j2St7I
- H7A4ns/SxYOIIbKD00/F+nKgnEk5m8zOtujX7+yjUqzrysfhIyf7J8mrXgCUQ+0dA40CwH
- c0L1WQCEk/HGjo10Jq2T/gwrPDVwWrr2Ey2keLuSJ2nB8HsQVWkNchC5sbWUtl64oJ2Kn7
- liCZE3yA7CP2tvHJGyhtUVwlUePBQa39UDYf9qds7bshw4m9uK4r5O+XsW4w74XkcwSp7S
- 9TS7LxLnfTBj3dzR/94KACHIp+ue9NIaApKurCozpqeyh7VATdupbVcwgJwkuw==
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Message-Id: <20261219025700.1474945-1-changfengnan@bytedance.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dGiA5lRF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797649162; x=1829185162;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=rwZRnfEoi6IkuJSeaY/nx6kHSxmwdoBUiDIPKaB2t0s=;
+  b=dGiA5lRFqkL7AmLt4ICloSrb/vH2yhcoW7A/y/5kM0VQ+ecV0CRGv8tx
+   BbQg0ozrIkboQVAEt96ffNk6IQy0QoByYUE8CtdhZFfJEwtco+CooV3ry
+   sfTToYkJAdfNnZiw1DFgOJcFMa+5Myl2syMwny2le55pINyfxazE3J917
+   kUWsghojqFAo9O/yArV7NXipHqFvJ38py4JNEcYLguwockx9JbIjUEp7S
+   NPekM/bOEpmFVJOrFYM93I/dm06khMOVmkph/asesBKEfuQVDB42gddkn
+   ptu5rlDWol04uZoM1ilaDixWCkJ2YajwdZ+r6P6xpp/6/eCyYy4P38mwJ
+   A==;
+X-CSE-ConnectionGUID: DSMu+x9QT7+2IJ1M+DPEqw==
+X-CSE-MsgGUID: JOXIWzT0SUKnCaLi6Fl3mw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6832893"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6832893"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 18:59:21 -0800
+X-CSE-ConnectionGUID: ILdxz4T6RP+A973sAgyogg==
+X-CSE-MsgGUID: K3sCxlDqQU+xUlL02o9f0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18311083"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 18 Dec 2026 18:59:16 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xekfA-000000004p7-3HBY;
+	Sat, 19 Dec 2026 02:59:12 +0000
+Date: Sat, 19 Dec 2026 03:58:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Igor Korotin <igor.korotin@linux.dev>
+Cc: oe-kbuild-all@lists.linux.dev, rust-for-linux@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, Albert Esteve <aesteve@redhat.com>,
+	mripard@kernel.org, luca.ceresoli@bootlin.com
+Subject: Re: [PATCH 1/7] rust: of: add Node type
+Message-ID: <20261219035136.u0HmtsJ7-lkp@intel.com>
+References: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,153 +97,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5
-References: <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop> <20261215090414.1567292-1-changfengnan@bytedance.com> <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop> <20261216072454.2659889-1-changfengnan@bytedance.com> <38b31337-edd0-4238-ba81-931d333c09b4@paulmck-laptop> <87655661-0c8f-4783-a71f-3dd1e6e71dd1@paulmck-laptop> <20261218031459.1132752-1-changfengnan@bytedance.com> <99f9a5a5-6359-4705-92d1-2514a733a04d@paulmck-laptop>
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-Date: Sat, 19 Dec 2026 02:57:00 +0000
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b25f28d+07ea10+vger.kernel.org+changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
 
-Hi Paul,
+Hi Albert,
 
-On Fri, Dec 18, 2026 at 10:50:45AM -0800, Paul E. McKenney wrote:
-> On Fri, Dec 18, 2026 at 03:14:59AM +0000, Fengnan Chang wrote:
-> > Thanks for putting this patch together so quickly!  [...]
->
-> Thank you for the speedy testing!  (And if you didn't know better, you
-> might think that I wrote my first line of code back in 1973 or something.
-> Plus this was an easy change.)
+kernel test robot noticed the following build warnings:
 
-To be honest, the fast turnaround is mostly because I'm using AI tools
-to run the builds and tests, and I review and double-check the results
-afterward.
+[auto build test WARNING on d74658b96e25068f71203c4be3d2c2c827f8b10c]
 
-> > -- GCC 8.3.0 (same compiler as my earlier v7.4-rc4 email) --
-[...]
-> Is rcunp paying the price for the sub-word increment and decrement of the
-> preempt_count per-CPU variable?  Or is there some other rcunp penalty,
-> for example, the preempt_enable() macro's testing of scheduler state?
+url:    https://github.com/intel-lab-lkp/linux/commits/Albert-Esteve/rust-of-add-Node-type/20261216-094419
+base:   d74658b96e25068f71203c4be3d2c2c827f8b10c
+patch link:    https://lore.kernel.org/r/20261216-drm_bridge_bindings-v1-1-6d6239c260c0%40redhat.com
+patch subject: [PATCH 1/7] rust: of: add Node type
+config: x86_64-rhel-9.4-rust (https://download.01.org/0day-ci/archive/20261219/20261219035136.u0HmtsJ7-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219035136.u0HmtsJ7-lkp@intel.com/reproduce)
 
-Neither on this x86_64 config (CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS=y):
-checking the rcunp disassembly, rcu_read_lock() compiles to a single
-full-width 64-bit "incq %gs:__preempt_count", and rcu_read_unlock() to
-"decq %gs:__preempt_count; jne ...; call preempt_schedule_thunk" (since
-PREEMPT_NEED_RESCHED is folded inverted into the MSB of __preempt_count,
-there is no separate read of scheduler state).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219035136.u0HmtsJ7-lkp@intel.com/
 
-In fact, rcunp still retired fewer instructions/IO than rcuinline on 8/9
-cases with gcc 8.3 and 9/9 with gcc 12.2.  On gcc 8.3, rcuinline came out
-ahead on IOPS mostly because of code layout / L1i misses (rcunp happened
-to take more L1i misses there, whereas on gcc 12.2 it flipped the other
-way on raw/SMP).
+All warnings (new ones prefixed by >>):
 
-> > *Per-drive numbers on raw-2c2d-irq-qd256 (nonroot, gcc 8.3):
-> >   ssd1 (CPU 30, CPU-bound):  1.519 -> 1.594 (+4.88%) -> 1.572 (+3.48%)
-> >   ssd3 (CPU 31, near cap):   1.717 -> 1.740 (+1.29%) -> 1.739 (+1.24%)
->
-> Just to make sure that I understand this one, on each line, baseline
-> precedes the first "->", rcuinline is between the two instances of "->",
-> and rcunp is after the final "->", correct?  If so, the performance
-> increase is most notable when CPU is the bottleneck, as one would expect.
+>> warning: `as` casting between raw pointers while changing only its constness
+   --> rust/kernel/of.rs:84:9
+   |
+   84 |         self.0.get() as _
+   |         ^^^^^^^^^^^^^^^^^ help: try `pointer::cast_const`, a safer alternative: `self.0.get().cast_const()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#ptr_cast_constness
+   = note: requested on the command line with `-W clippy::ptr-cast-constness`
 
-Yes, exactly: baseline (c0) -> rcuinline -> rcunp.
-
-> >    One more small thing: on gcc 12.2 x86_64, rcu_preempt_read_enter()
-> >    (WRITE_ONCE(..., READ_ONCE(...) + 1)) turns into 3 instructions /
-> >    17 bytes (mov; add; mov), while rcu_preempt_read_exit() folds into
-> >    one 8-byte "subl $1, 0x4fc(%reg)".  Tightening that up might also
-> >    shave off part of the ~160 KiB .text growth.
->
-> Huh.  Saving the intermediate result for the return value results in
-> smaller code???  Not the strangest thing I have seen, but...
->
-> Any specific suggestions for tightening this at the source-code level?
-> Or are you instead suggesting that the compilers more aggressively
-> optimize this case?
-
-I dug into gcc 12.2's RTL dumps (-fdump-rtl-all) to see what was going
-on.  It turns out saving the intermediate variable isn't what makes
-rcu_preempt_read_exit() fold -- without the "== 0" check, exit also
-emits 3 instructions (mov; sub; mov), and every pure-C READ_ONCE/
-WRITE_ONCE variant of enter (temp var, volatile ++, marking only one
-side) emits mov; add; mov.
-
-What actually happens in gcc 12.2:
-1. READ_ONCE()/WRITE_ONCE() lower to volatile mem/v, so gcc's combine
-   pass refuses to fold load+add/sub+store into a memory RMW for both
-   enter and exit.
-2. In __rcu_read_unlock(), the immediately following "== 0" test lets
-   the cmpelim pass attach a CCZ compare to the sub, and x86's
-   peephole2 pass then folds that CC-setting load+sub+store (even on
-   mem/v) into a single "subl $1, 0x4fc(%reg)".
-3. rcu_preempt_read_enter() has no compare on the result, so cmpelim
-   doesn't attach CC output and peephole2 never fires.  (Even on exit,
-   the fold is somewhat fragile: in vmlinux, ~314 of ~3,450 inlined
-   unlock sites still stayed as mov/sub/mov, mostly when gcc
-   rematerialized %gs:current_task into two different registers for the
-   load and store.)
-
-So at the source level, keeping the marked accesses from commit
-5fcb3a5f04ee ("rcu: Mark accesses to ->rcu_read_lock_nesting") rules out
-plain C "++" (or data_race(++)).  The only clean source-level way I
-found to fold enter on x86 without losing single-CPU atomicity /
-tearing protection is an optional arch override using inline asm, e.g.
-on x86 (falling back to READ_ONCE/WRITE_ONCE under KCSAN/KASAN/KMSAN):
-
-    asm_inline volatile("incl %0" : "+m" (current->rcu_read_lock_nesting));
-
-(similar to arch/x86/include/asm/atomic.h's arch_atomic_inc() without
-LOCK_PREFIX, and matching local_inc() / percpu_add_op() using inc).
-
-To see whether it is actually worth the arch glue, I tested it on the
-same v7.4-rc5 gcc 12.2 config (together with dropping
-__no_caller_saved_registers, which is 0 B on .text; 0 compiler/objtool
-warnings):
-
-  vmlinux (gcc 12.2)     .text (bytes)    delta vs c0        vmlinux Total
-  c0                     17,521,544       -                  32,144,589
-  rcuinline              17,685,512       +163,968 (+0.94%)  32,291,943
-  rcuinline + x86 incl   17,656,840       +135,296 (+0.77%)  32,263,103
-
-That saves 28,672 B (-28.0 KiB, ~17.5% of the inline .text growth;
--28.2 KiB total), turning all 2,832 inlined rcu_preempt_read_enter()
-sites in vmlinux from 15-19 B (mov; add; mov, clobbering a scratch reg)
-into a single 6-8 B "incl 0x4fc(%reg)" (e.g., bio_associate_blkg drops
-from 462 B to 428 B vs 390 B baseline, and bio_associate_blkg_from_css
-from 1,261 B to 1,193 B).
-
-Interestingly, trying the same idea on rcu_preempt_read_exit() with
-"decl" + "=@cce" actually made code size worse on an 8-object test
-(-950 B vs -1,676 B for incl-only, with mm/memory.o growing +144 B):
-because the single asm_inline lowered the estimated cost of the unlock
-block in GIMPLE, gcc's jump-threading (threadfull1) duplicated a single
-unlock across incoming paths (e.g., 5 decl copies vs 3 subl copies in
-bio_associate_blkg), and on identical unlock tails the asm volatile also
-inhibits cross-jumping/tail-merging.  So leaving exit in C is better.
-
-Whether ~28 KiB on x86_64 is worth an optional arch hook vs keeping
-rcupdate.h 100% arch-independent (since RISC archs need load-add-store
-anyway) is up to you -- I'm fine either way.
-
-> > 3) static inline vs static __always_inline on __rcu_read_unlock():
-[...]
-> Very well, I am making both __rcu_read_lock() and __rcu_read_unlock()
-> __always_inline.
-
-One catch I noticed when testing this: the outer rcu_read_unlock()
-wrapper in include/linux/rcupdate.h is still plain "static inline"
-(unlike rcu_read_lock(), which is already "static __always_inline").
-With only __rcu_read_unlock() marked __always_inline, gcc 12.2 just
-moved the same 8 duplicate 47 B out-of-line copies up to
-rcu_read_unlock() (still leaving 64 out-of-line calls in vmlinux,
-including hot fault paths like do_wp_page / do_anonymous_page /
-do_swap_page).  So rcu_read_unlock() will need __always_inline too.
-
-Happy to test your updated patch whenever you're ready.  Enjoy your
-holidays, and no rush at all!
-
-Thanks,
-Fengnan
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
