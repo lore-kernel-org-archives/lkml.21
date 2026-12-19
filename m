@@ -1,74 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797683913;
-	b=brfHnuUjxPGe1i18LBbF1uxoxJPQ6MeedpMbo7NbnUJToBebQFb3geD7Z8vhYxD2HuhC
-	 4yGIFrJmtLZTdr7ooVfGe76lIuZJk8Zpi53NEbuPoCWj5tJd8zYicg3y5Znma4v0CtM1o
-	 6hIrsIOuc7pLvZubvsmnbI0mTOeJACHyVCqEjP8SUMEGidhSd2xDhl9ulmwVLKIo9P9en
-	 DC+M07r7TK7935z8r3SXZFNC7gjh6lVKri7aXMDZksJ3IkJd5suhir2s4HHN0I+BMF7d3
-	 Eza4aPS4EfQQQnaTjXDrAsG8b1qQcVeTkKF9OuZV5G8+D2y05Kkco7eMFb1mcgyHUVA==
+	t=1797684050;
+	b=xVH8rLPOqRufbyPgI1qxnb0CWigTX7DgxbRJEnuK3y4ftfR1ppoQVxnWpCPkpnDZkilR
+	 wFbh/iW60RlTRrkzEQqYRPdaKsUgjuQStqyCJIApCP/oK5lhK6lJrbH4XUwuRDzOw69bf
+	 99iVG+7Y2HFCx9vssk1ieCKakEOfHxTpKZXYc+2+nFog+cxQF3wNAQirEHXA8/UC2I9ms
+	 kaIlqVf1jXvqPDfhMxvo07275QMY3AXEaARBOXALKj8FH3+ehQonGH67yGwzdllOwrpK4
+	 w3AL8/ERajeMGmfLH9+liRkP5387boakdo/30m3UIh5ysuQsSS058+Ssw6msiZJ+yGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797683913;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
-	b=wspEHByYSSd7x43ZXUrt5cdGkqjFTlbKNMXVPJiqy7HrVQ/8rC5QvdORO67Ipb59UxKz
-	 ZyR3nbLT5df5WtUyQc78zT83xj1w2quJizJblVNIozQbCWnI2ByASJbwcbqmtq4HLvQxL
-	 SqT6O6mQvDM3pO7RxPINFZpOkgjLEUJ0igSHF3/mPJS2pDsuN6PgE3ssVW7aVpCneaXbU
-	 Vnwfi1jw6w5+pfJGVCIuYOuztBUB+40hTL1r9tra0d1T0cYeDbPuqtjpHIdihxtKxEOqb
-	 9rUPrPVeppnK+lUXPAHeF8le6soBfmtTU9ZRfKTSBU9lHGvdjIJ7TUC4TcJGZds7zgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684050;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=s/pvZA6lTS92IovPflNgt6tmcmq2OIiHtrmcNXMq7AUCiOyNXstAWFO7nv0cus09dWiH
+	 XtEWjgami5oAqhNXGVl0E1tdeDeTqx01WdWzicy4JgWnIpA1w9mS6J4RPWbwcqhCKzVEe
+	 3R02tUBMC3c8b08oq3zZRTTWW3HTgLhxLBAsr0AWRb99BDmgORgJFA0gGHkaDkkDEkwbe
+	 ebux/iMBgB4T/wpbHCFi9NyS4JO4VZCIJ4UI87HEFric8YFskKKurwgSM78OhNrOM6+ng
+	 ZYfSWtJdB0O4Ug9Tq5I2bziXe7rF/XO3FMVe+nexG5/JxnNEZYCTglsfLJwstgGMRNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCF2606A32F;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DED606A32F;
+	Sat, 19 Dec 2026 12:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DED606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5969A1F000D9;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797683912;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=k7Mggy3nK7jfF1zsKZ1r4w/MXCMwgnYZV676eceVGDrguGH+4ZqjbPKTRwch2H1N6
-	 w90yc1rqGPRNGqiIZLbIfWI7TOTle+tFpbtjT3sbSiFw1RWvmATFmCuo0nFiWJGtkt
-	 POy/jPsu9fdL8EhAFn9AjHEbLeIiObANzPxVLBj/jXC1TYtltSd9BA0yZwCmlFSuk9
-	 jWscHK8RP+qntCjf3E0s/DKwsGvYVLBMfN4sXxMvsnn4ghhrPwV75oQITW6bAsxfja
-	 9I5PmNLYqoQosWJ1amsEPFOyD3k/Mpl985slLZtDZpcU+V8m1LBM8hZ3N8NjoGuqa0
-	 8BoVgIdJxkcYg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xethm-0000000DVRS-1O3o;
-	Sat, 19 Dec 2026 12:38:30 +0000
-Date: Sat, 19 Dec 2026 12:42:27 +0000
-Message-ID: <87y09lmogc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
-In-Reply-To: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0032A22253;
+	Sat, 19 Dec 2026 12:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
+	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
+	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797684041;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
+	ioJJEoNc6n1KTmBA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
+	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
+	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797684041;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
+	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
+	ioJJEoNc6n1KTmBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D807E1363A;
+	Sat, 19 Dec 2026 12:40:39 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id s2VIMEd7JmvQUgAAD6G6ig
+	(envelope-from <hare@suse.de>); Sat, 19 Dec 2026 12:40:39 +0000
+Message-ID: <81c98d2a-3f72-43bd-b061-ec21a95fb00c@suse.de>
+Date: Sat, 19 Dec 2026 13:40:39 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,202 +105,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 00/11] nvme-auth: switch to use the kernel keyring
+To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>,
+ Ben Boeckel <mathstuf@gmail.com>, Martin Belanger <martin.nvme.dev@gmail.com>
+References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
+ <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.79
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
+	ARC_NA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[22];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,dell.com,gmail.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-On Fri, 18 Dec 2026 16:16:20 +0000,
-Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
+On 12/18/26 4:54 PM, Jens Axboe wrote:
+> Will you stop respinning ours after spamming with a v11?
 > 
-> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-> guest writing to a field which should be RES0 due to a particular
-> feature not being exposed by the host can observe the write taking
-> effect as if the feature was exposed. Specifically, on a system with
-> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-> instead of receiving injected undefined register exceptions.
-> 
-> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-> depending on the VHE layout, and apply the masks in the
-> vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
-> 
-> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
-> ---
-> 
-> Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
-> 
-> * Reworked RES mask construction to use the proper FEAT_MAP machinery
-> * Included applying the mask in vcpu_read_sys_reg
-> 
-> ---
->  arch/arm64/include/asm/kvm_arm.h  |  1 +
->  arch/arm64/include/asm/kvm_host.h |  2 +-
->  arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
->  arch/arm64/kvm/nested.c           |  4 ++++
->  arch/arm64/kvm/sys_regs.c         |  4 +++-
->  5 files changed, 44 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
-> index ba0062849be9..6eea4da2ccd5 100644
-> --- a/arch/arm64/include/asm/kvm_arm.h
-> +++ b/arch/arm64/include/asm/kvm_arm.h
-> @@ -218,6 +218,7 @@
->  				 GENMASK(19, 14) |	\
->  				 BIT(11))
->  
-> +#define CPTR_VHE_EL2_RES1	0
->  #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
->  				 GENMASK(27, 26) |	\
->  				 GENMASK(23, 22) |	\
+yes, sorry.
 
-Ah, I should have been clearer: what needs to happen is that you
-replace all this hardcoded crap with a proper definition of the
-register in arch/arm64/tools/sysreg, and propagate all the changes
-everywhere. It would obviously be a prefix to this patch.
+Cheers,
 
-Again, TCR_EL2 is a reasonable model for this.
-
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 97332ffcb130..9e403a65246f 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -596,7 +596,6 @@ enum vcpu_sysreg {
->  
->  	/* EL2 registers */
->  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
-> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
->  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
->  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-> @@ -624,6 +623,7 @@ enum vcpu_sysreg {
->  
->  	/* Anything from this can be RES0/RES1 sanitised */
->  	MARKER(__SANITISED_REG_START__),
-> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	SCTLR_EL2,	/* System Control Register (EL2) */
->  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
->  	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
-> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-> index adaf26ab93b8..f7a07119e481 100644
-> --- a/arch/arm64/kvm/config.c
-> +++ b/arch/arm64/kvm/config.c
-> @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
->  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
->  			      mdcr_el2_feat_map, FEAT_AA64EL2);
->  
-> +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
-> +	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
-> +	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
-> +	FORCE_RES0(CPTR_VHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_VHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
-> +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
-> +
-> +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
-> +	FORCE_RES0(CPTR_NVHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_NVHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
-> +			      cptr_el2_feat_map, FEAT_AA64EL2);
-> +
->  static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
->  	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
->  	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
-> @@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
->  	check_reg_desc(&sctlr_el1_desc);
->  	check_reg_desc(&sctlr_el2_desc);
->  	check_reg_desc(&mdcr_el2_desc);
-> +	check_reg_desc(&vhe_cptr_el2_desc);
-> +	check_reg_desc(&cptr_el2_desc);
->  	check_reg_desc(&vtcr_el2_desc);
->  	check_reg_desc(&ich_hfgrtr_desc);
->  	check_reg_desc(&ich_hfgwtr_desc);
-> @@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
->  	case ICH_HFGITR_EL2:
->  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
->  		break;
-> +	case CPTR_EL2:
-> +		if (kvm_has_feat(kvm, FEAT_E2H0))
-> +			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
-> +		else
-> +			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
-> +		break;
->  	default:
->  		WARN_ON_ONCE(1);
->  		resx = (typeof(resx)){};
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..12c8b81e3f58 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
->  	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
->  	set_sysreg_masks(kvm, MDCR_EL2, resx);
->  
-> +	/* CPTR_EL2 */
-> +	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-> +	set_sysreg_masks(kvm, CPTR_EL2, resx);
-> +
->  	/* CNTHCTL_EL2 */
->  	resx.res0 = GENMASK(63, 20);
->  	resx.res1 = 0;
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index c7d91138a6d4..93cddbd8166f 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
->  			return val;
->  		case CPTR_EL2:
->  			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
-> -				return read_sysreg_el1(SYS_CPACR);
-> +				return kvm_vcpu_apply_reg_masks(
-> +					vcpu, reg, read_sysreg_el1(SYS_CPACR));
-
-Huh. Splitting lines like this is unreadable. If you find this is too
-long, use an intermediate variable. Something like this:
-
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 205657f4ba0e5..3a76347555897 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -344,10 +344,12 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
- 			}
- 			return val;
- 		case CPTR_EL2:
--			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
--				return read_sysreg_el1(SYS_CPACR);
--			else
--				return __vcpu_sys_reg(vcpu, reg);
-+			if (cpus_have_final_cap(ARM64_HAS_NV2P1)) {
-+				val = read_sysreg_el1(SYS_CPACR);
-+				return kvm_vcpu_apply_reg_masks(vcpu, reg, val);
-+			}
-+
-+			return __vcpu_sys_reg(vcpu, reg);
- 		default:
- 			WARN_ON_ONCE(1);
- 		}
-
-which I find far mode readable.
-
-Thanks,
-
-	M.
-
+Hannes
 -- 
-Jazz isn't dead. It just smells funny.
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
