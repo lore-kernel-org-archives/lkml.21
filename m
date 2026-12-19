@@ -1,108 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638807;
-	b=ZOc/8W4phmxcmLLvxxGvJ/LPjEao7OUAd1vVjRT64R7uDGP6fdRFESLhNamZ6tvYGAAb
-	 F859CIQoUhPrS8ZeFk4qWPKG1lhdOhrtILLPSAbdQ77W+iWLydMteydoM17r90lB2sDLF
-	 nIG5Vu15Y17QO7ff0cSADuGUlo45NxcvwD3IImMR9xVXY2naWaKM4RA5nx2dA4kJGOaWn
-	 2DcSYEOkRkc/UNY8rM/R4q/s7z7C0EY5kQS94yrhpa8woOZgbqSEbn7RN74SJiLM4L7BJ
-	 BkU8G2+3RINS5akcqq+2d0ZKAT6mgkDgd5iTx+nMWMkcHuvmrj+D+mz0wxofa5AvQoA==
+	t=1797638918;
+	b=NLfiEL6dgtcGHNYyNdIPEnli5rg6o1FqCblBemxD8d4sJX/Jq3Kx5HiMPxW+nSF6633p
+	 nMnCLvtjV8pdxORRSJy452w1Qm1HCIfWE9ccxZDRAXdOBwwco+znS26p4B+VxiBJWv2kE
+	 ajIvCc6gaelCGKDz946NQIL8sMF3LaqVWJoI0V9Mq1XOD/m3i1K0HxwCKFT86yIzdsQlW
+	 VFvXHwWX09ENiesL5BdzZh0f8H9G8zzV+x69jGtU5i+ElsMvZ4rM7CGlRxSVjh5q3LmmH
+	 HpIrkSsO+ZcrHyXW8QhLz9B0ct5/VPhx4lNgOzBM9fO6C0dNegMK+Py8uzQd94X3nfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-	b=vIHRZT1x+CPQIiNEcE5H+addlGeZ6k0vQ8/vz9F/XsYWNKCfx8hPIgBJRMQZqApRsSth
-	 eSxCWy7yMwm4eOcVVkgJHNnxa+YWFr7/nEr49O4DuoiBojk1W2z/4nBUFrLGGTHUEhI7E
-	 z1ovp1KpY+CCoS26yYJ6QFtM4FXY36hjDpr3YZscXX1wNkclGsUIODuLNDjBmKKJ/Wg6S
-	 E/VmgaSlsyrHDaK3E5O4nQgREwd3OYEMxYIekSl1mLJLnMHaCuGflsyi1H0HJsQ+2NZUO
-	 nHVKjQyC3HaaRouMuZW99fnXKg0WJnaKTrinxvNUPrwvz+9M3m5nO+17qEi441s+sIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638918;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=JfqJBbQhOayp3H0o4+XcpzTjmzjD8S9WPVTQxDiI+Pc=;
+	b=dULs7H2NWEZtpcnjIUqnYFBqZ+ZA4o+pHMK+iR6PX30Zu/5pgsVcPOqS4z9+wdjmzcYF
+	 aEw1cRc8RIi2lWmcVn52FI4gWpDY+eQjQU5elATPAyBvblR5ynvkW4vLzFdBeNJXuw/34
+	 cvMUiB9dfzmJLdPzyXgBlUzkBIjGT9S7r8had1EtRolPougFRIvFX8gM8dubJMIG3C+T7
+	 PMVnqG8/O4f8O7PPMwAOaJKuibNXALSfT+5PdFlbza+UiFMpVKVOzcVUciNDOXmux4jeV
+	 vx42CrD5Jzhn1h/E5v55fUrHQrRCtngChfd4+sLfQZoITtXhiW7dYJLnWJE8B5nahaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb3RREUL;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATYBz+SP;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D100606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:06:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D100606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81D5606A32D;
+	Sat, 19 Dec 2026 00:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81D5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fb3RREUL
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f048bc09d7so30195ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:06:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATYBz+SP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797638807; x=1798243607; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=fb3RREULf8LziXUsMRJzazGKPTy6QrtZDcwH3NVsd+6+gEsG1t5nYt0ML4CU4LkJ03
-         o2FIRI9QEClvtsnTulGYxe4kg3qvlVMQZqN4AH5Sb4TdQl27NEcWVOyIOESivZUgzW7+
-         o56VMQ4g8P4szPIY3GT47q4KTG6veT917AM2lNo8XlGRZXeFeYPbYtgZrOTNyHX/Q4Q1
-         Eu4akoxJoqBUXb7sNRk/C01YqQgFRwhzQObLY+RK+XJw9uUnGYQk+bLr5e54ErIyegkA
-         39CUsfUSEAuJlAljNN7IX4tiw/4IE2ZXqaJlxGhkRv84OkVPEcVR8tu/w7ficlB+O/Z1
-         upzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638807; x=1798243607;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7/hjmJ2KMcjSmpgGJov4UNhYOEpLGZivmyLZFUPhoQg=;
-        b=U7GbF8XhFkpyHO+Z9H2nCKLdsFJx4gR4NtuVkS33ShT7wH7sWXsTkeQ/ovVKpJ7zop
-         V58OQLVB+SXDFHFJdIO6ILEgWDlo2iS7q+T72MGIphXD2Cfml5NaMV9OKzL7EsXhcNM9
-         lfhGv5ENrfBmvZDp6aJVEJHZSu4cVUvOGsxEKlxEQgw5hUYtLvBDbE7aYI7P+Qre658Y
-         0T71HqeZPttTBVQned2f7VfJQv/SnpZmSaKhSNd2REKmkg91uj99Ekv+J7ZYYQ/y8Dmw
-         7O/KsWa/ejwvUxa9q2aSY3aCxlZ4F28nINF4fQIefGsoDiOHAM5x2ucPJ+Iwvo5/oNNW
-         0o8Q==
-X-Forwarded-Encrypted: i=1; AL+hErFzeL8HbnpbxbycDoR3NpQLFSA6G9MQhurKlU4P0rtaC+A4FO7fPQz6kg2EaTeJpVRgwP4PhbiNfvA3SUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9RVJyWiQUFZ/Ig69HkSukZ1g9Y0tY+CvoqAkUkCyPfA6lLp1w
-	vV2bCuWigXBFU+o2cAQNgW3deCChJuBl5aSGt2irWxNdqusMuUhC9mg0N8GPLkXwIw==
-X-Gm-Gg: AZFdTZezsJ44XjNa3yzjagjpJ6KlUjZAu5uUgldF3TrMmih2N/N6h5PYAp3zixiCsTz
-	xHaaIymNruh3PIKwfCZycgpXxVsAn6o6Ygdp9i9HrV8CbJZATKRPNeOnGTcZSvl69GRIRDlxa4I
-	yoKt5IcbAruUdPRNr92+mIq9iBKcb7NJPVTaoXN3st8Nrnud/F30jqUIiwsyU/VlyfZjiUF1l0H
-	vkIluwRs2spuJSeFh0C1+0NCvZ+cBopSUv9S0a9m5tLmohZnwd2ChZTxodVOyCd3U1YHBAMiukN
-	mhzCKtGLkM/SsSM4WJLsySL80qaAOf81WxrxYiISPs2qdzGyBJIF27mpNuMtCbjX39QD16aHlrx
-	FxDVhdSrdugmgWPcvARIzRYDwFmdYvo5+aL+isJUBfHbmkQR7qZ9GH0M0G6+bPzNSd2eVm1h/GS
-	ToxhSn26G5w2w/GqJ5gQEgq9hl5OXzlen2Y+0YSAc53ByGNNq1ylgWpib/4YouNLTrqpd0VVbSc
-	DLe3hkHzvwV8Ui3EoVKBQMb4jPESd/C3ITjDeFPWFd6pIgUO4MDbWNwymo0rBsyvuPHNrA8GNVi
-	B+pUgrKeX4ASqyLmACEzREt3JuuS7xBhfmRZK6zAMizi/VVtzmEzxL138yauE1z1HZgL9ZDthY2
-	cSj6udvlLPjbM
-X-Received: by 2002:a17:902:ef09:b0:2f1:b88d:c4a7 with SMTP id d9443c01a7336-2f5858606a3mr943815ad.33.1797638805966;
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com. [34.105.13.176])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm337062a91.7.2026.12.18.16.06.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:06:45 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:06:42 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, linux-scsi@vger.kernel.org, 
-	liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
-	Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
-	Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pasha Tatashin <tatashin@kernel.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
- restore config space
-Message-ID: <20261219000622.GA2160699.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-4-dmatlack@google.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797638918; x=1829174918;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=JfqJBbQhOayp3H0o4+XcpzTjmzjD8S9WPVTQxDiI+Pc=;
+  b=ATYBz+SPJ5WpaxShTMq15fNLqHOlXHB3PFAYeKz/rU9l/7EF04wsVWf1
+   vhl0/X5zBAYya806R3fl1Raxt3m+GIoRqiFtHAUwFFHKaIICBYtmo3zEL
+   JOfBT5vDg8M1fB98EnlPfo275WKLZdSkp4D0E6GL6QMXPkEG6HVnG+bVx
+   /J6hAYXrl5By9XhccCwbW00xdr0pdGnnM8fwViE3aCOa6FkzvgxSmYiIQ
+   4x5eMQ4vJ4MbbPqGELFgEiqi4qETi0WW+oyLKMNJTES1Xodkw83wzhInv
+   sDkE+TLWNZ3x/CF+yevrGSr3RcFbSr1sE6991A2lp+JkQbcJa90gmE9gM
+   A==;
+X-CSE-ConnectionGUID: moKi3NevTO+Ojrrla12B/Q==
+X-CSE-MsgGUID: yYj65+2KS8W1mrAgRkypQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6750469"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6750469"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:37 -0800
+X-CSE-ConnectionGUID: i2ZWX3XxSbS9kTGkat9YiA==
+X-CSE-MsgGUID: luyGBhyyRVexIbdzacDxEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18289054"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:30 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, 
+ Jorge Lopez <jorge.lopez2@hp.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Mario Limonciello <mario.limonciello@amd.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ Muhammad Bilal <meatuni001@gmail.com>, platform-driver-x86@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
+References: <20261216145656.2305738-1-lee@kernel.org>
+Subject: Re: [PATCH v3 00/10] platform/x86: Fix lifetime, bounds, overflow,
+ and IRQ ordering bugs
+Message-Id: <179763890500.7007.328414563207302229.b4-ty@b4>
+Date: Sat, 19 Dec 2026 02:08:25 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,20 +93,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-4-dmatlack@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Tue, 15 Dec 2026 21:53:49 +0000, David Matlack wrote:
-> Read the configuration space header saved by the PCI core with
-> pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
-> instead of reading pci_dev.saved_config_space[] directly.
->
-> The PCI core is changing how it stores a device's saved configuration
-> space, and saved_config_space[] is going away.
->
-> No functional change intended.
->
-> Signed-off-by: David Matlack <dmatlack@google.com>
+On Wed, 16 Dec 2026 14:55:42 +0000, Lee Jones wrote:
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+> These issues were reported by Sashiko.
+> 
+> This v3 resends the full ten-patch series as requested by Ilpo Jarvinen
+> so the entire set can be replaced cleanly with all collected review tags
+> and the latest hp-bioscfg review feedback folded in.
+> 
+> v2 => v3:
+>  - Rebase onto latest linux-next
+>  - Collect all v1 and v2 Reviewed-by tags on unchanged patches (Mario
+>    Limonciello, Rong Zhang, Muhammad Bilal, Hans de Goede, Mark Pearson)
+>  - hp-bioscfg (patch 4): also bound firmware count by LOG_MAX_ENTRIES
+>    (254) per Muhammad Bilal and fix Fixes tag to point to
+>    surestart-attributes; drop prior Reviewed-by tags following rework
+>  - hp-bioscfg (patch 6): express alignment and read width using
+>    sizeof(*integer) and a u32 pointer per Muhammad Bilal; drop prior
+>    Reviewed-by tags following rework
+> 
+> [...]
+
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
+
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
+
+The list of commits applied:
+[01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
+        commit: d26190e4cf056ce2256516338253a443f27613c3
+[02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
+        commit: 29991c4417d29b7c3ececcdc98803951389890fa
+[03/10] platform/x86: hp-bioscfg: Propagate negative instance ID on attribute store
+        commit: 330dc5bf003412dadff81cc2a4e613c9c8b12486
+[04/10] platform/x86: hp-bioscfg: Avoid integer overflow in audit_log_entries_show()
+        commit: 00aa89c91a39495040baeb623cb73a09c883246c
+[05/10] platform/x86: hp-bioscfg: Store sysfs kobj only after sysfs_create_group()
+        commit: cde14f9b4a507a5011290ae605d668f0be59a72d
+[06/10] platform/x86: hp-bioscfg: Account for alignment padding in hp_get_integer_from_buffer()
+        commit: 6e3b7498bbb079a2955cac9b86365bc070ad8c28
+[07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
+        commit: 58c3ecce9f2ef815caf4651fe2a7c20baa4c007d
+[08/10] platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
+        commit: d5097945ff7e7a6046ea718df2ecf10845d7df66
+[09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
+        commit: 967d1e5f2d6143ff936e339d760ed677a8d1d01d
+[10/10] platform/x86: x86-android-tablets: Put local pinctrl on error in Lenovo codec init
+        commit: 4962d79f7da3f4f68fe82d4223544bd28cb3e1fe
+
+--
+ i.
+
