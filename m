@@ -1,103 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797694718;
-	b=EMi+yqgTxAIT7jCfnPohJzZsaSryaerwIcDPEqGvZbcqH1W04y1kGrv2Y5xtUgOWS23E
-	 6kMUgHC1DrHYNisfeYvOVEHtfCEvpEWWP26gyEMm9GUimxA5XTN9NpyzCtzLF0Jfv/E2F
-	 rZqX54/YWI7Wa6YS0F7CCKSg4DPFD9l5mWRLswxomwkZ0Kss+sfSGBq/MWExcJkAFNtdx
-	 l/nqFFR/71ydaH+6y+5UAAvWQZZ9ffW4pJBJYcvghN3xidYtfeAzAp8hrZczyY+s9KRkU
-	 NnEKEKgLihyyIeE2duIjD4lTs/ouXbhC/oeYy0XLWE5/RgVtRdzvJW8Ahj17CP548eA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797694718;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
-	b=2EYX26M1x6FojKp5F5X8AAUL/zp7e5FVmmJVx+2zlycgCu/bWFapldsZjoCABPNMXiYD
-	 CgRSfmFUWZe+GgWCcljF46G01ydZsIRWODgltoRcWsYpQPrMLZCfZmFB2dRVtq6JNX7gQ
-	 A4pZbMp0K28ixlKKBTwmGBcOXTZjdzCF6r0+VKE6I7uSuQgMZ8jKAQ3wMuDyVwbhOHYAK
-	 bjiN/MosAA5FHomr0LqxCH905j2jrUugHUr2SO7Ss6SfotJ2TgBe2MA4mXHxMtgFfLiBq
-	 Ac7SNayEXm8Cn7i7wIHFWEVsW9u6F6i/rmfERvDlMATIysAz/1xGoyaET9mcedraGKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tle.id.au;
-	spf=none smtp.mailfrom=tle.id.au;
-	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=PAeb8vly;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797694784;
+	b=OW1k4HtPp5mzMMHVHU3RSb7GhKqtgXRV6+aTo3nLQBbBFHkiOx5zU50VZjuC/F4177bH
+	 CHaLYCNvVsW9/zCANIHvd/3nvrwTCAp2ibnFN8xfGezSBuz9PKHtUwGLyidvYiBCaUN6k
+	 OXf1bAzsniXPZAFY3p/QuddhHrQrGepKJtOEAWmXiylOgCx9CVlMtZG3QE+oT0+YshCbw
+	 92qDnSoh8Je1GWNmlRzLZ0zfPQXvrtZZtjluE65uaRobQmyQ4RHACH3QVyh3IvuyOPo6D
+	 /QJ0mukIwsh9AbzYacyL4nQdZK39zsRxV7YY+0bi7G2w/XVgZYEBso6HjmaCRmbUPEQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797694784;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	b=L/Dy6E7W1fYhzI6n/f5S200ba2N5C7/WRYwatj81XjldCFKPkbXe9r5twZxFeja3j8bE
+	 lwzwj8DM+COf3PZvPOEdd41LSs3jEBD/P4Ym0A+PvtcVRoFS/7CnFh1Z8RyAnnzJyJAOD
+	 P/2DNxQ89tIn5iRddTuho7mESMeHlPZg+LwsS8CS5cXLwrwkfovPl4QDO0Cmw1J/nfPrf
+	 h1EfMxL+dcM+wGObC2ggTdSomidVl2hybqJc3QbfuU3HE37+EfQpoLSXAtruOKiqNT2AS
+	 +1i1AEg+z7yNpa53A9tbrfyweLxWfNQsoGZ/6xNuD61IFR8IV9Chd1+Ap60qNCaIcUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqyZ8M9U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F31606A32F;
+	Sat, 19 Dec 2026 15:39:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqyZ8M9U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797694784;
+	b=tQD46qkt7RNBX6VCQbPtSMig95ZaCytCusBYV9abQ6DkbJRPCxQrdgnra8LaV5IGtcoq
+	 ZJZTKRYLm9HpsEIIx6ckTkbA9ysXRpTpiBUg7AATkwY2Cs2nogb8jE7Kqi23aUSxCL34Y
+	 95iHpYODTY4EL7V2DNiqIVldBrK3y87aNLDNTj1hdGyh5q7eWGNDWlRmjrfAF5tMP3YXI
+	 u1r4rYHCEsbG2P75dcKt9hIOvwOrUSFcIClE1KZ5erlRKugen2JotiAZnz4HvCD/6n/BU
+	 d0vfd3b/n9X4L3ZzCaIZM9lyRICRTmvc1Hd0VjICliaoSBk+4loqrqo4X1BJHabwsPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797694784;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	b=XPvha4pIUfNs3AtjkCFwqeKlXMir1ISc7mNrWKKZQ20h7CKyYqfWgn0xqyv/e4bgkzW+
+	 GrhBrV8c0fnZ6CRBT3EgVk6/WqF57pUODnP+nPO9txvdZ/UOOdrSlnRvRvr4ISK+8jvgg
+	 YsppE6oBd0hviR9eyZEMmkjO9Kqjvcm3ejelDCDBW+gGVQyctYN816/t0UNUFBt1aZLjj
+	 evrw4HCrVshipjVcApmA5F2Mz8Dt5XkVzKn+kCYkO+whrCtu4y+11C+859i19NU6TiPQE
+	 t1nfo1jzjszzOJ0UBl2hwiJvTQPir5emU7/N+Pzoh7a6qyYK+oD8Z7/1bo8lMMK4M3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAED0606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAED0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=PAeb8vly
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b2f59de176so2091958b3a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:38:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tle.id.au; s=google; t=1797694717; x=1798299517; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
-        b=PAeb8vlyxKzkKSSW5ypwgHI3+CC9STKewnxcfk63hh67SXzAxAAOYPh607sIYoCE3o
-         ar8qXvW49o/kP/KZamYwlVrnM7NEKiIRpW4pARGAvfHTGp/R0Y5BnuttQssecyKLaPeC
-         TRoklOwwYxobfb6g3cohmHmPrJ0S//mC2t5YDuZswo31Wcp2mHX2/0KA31+XUjEbM/wt
-         g6/EY5M5A9v72PiTDmuznbWjmNS0A5tXft9HKYR1CZ8xJWrJqY50jkgmjfRVPVAqyaVa
-         OoJIclOPSCeE1lcbfF+BQ5GbBEHy/VBRQzNIU3ebTRudzCd8MSjFsK74pjHTNg69BCAi
-         rI1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797694717; x=1798299517;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2s1dnkN5d1K5J58K8Xagsvl/jn7SpO0uYyAAZ34Gmx0=;
-        b=tNbGGDyfnBI+2oeDedUPJ6HxmQGU5mVOPFWJ6AuVKL2ZPnYX/0do8D+m91KsLm5vxK
-         IjcGsn3S1gHoGYPYc6JlOyjw79hNk+P38xjJltRZQ0F7Ij5UKfFUMq6LzypPCBo/h/s7
-         tzRMcKAdnYYC3Hy1KBtEPv7EVRYy5S0aIVgsVHRqAaHF/F4gs0yvVrG/bTbss3iWvyx/
-         1QBoz6//EXDuso46oi4PZVdpUD1Hnt3qRb1qQdog+viKBoSJvtb2T/WExoABDZJsfR5A
-         48kX1u1KAg5vmg6gU3DJWL9Q3rP6j9Nk61uMJu28i0+LwBX8R8zyhahJQcqDOXPBcEOG
-         o37A==
-X-Forwarded-Encrypted: i=1; AL+hErEPN5E2MSHqr4N67aDr+TIWigsqKeWPuX3T7hjofO2pbGRlubPSjia4uD+QIzJMcG737b2EGRh4LZRPtko=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5khLdGHKJqK0MCGuRqXxpBSqBnPBWkhiIeCA7YwHDF+4gz/WX
-	kHMzCp2yx2u6QAfPQo4ZvI7MGBjb5pRix1cRvjnrGpIOo+s6uoVUeYm1gxpMuSZMWLQ=
-X-Gm-Gg: AZFdTZea6DhTuIY72xcH48znQ/B31ThblUathXizzqCpm/HsmOxXMGbXxN74bfXBmAl
-	fOpqyYE68h2uBChu+tZqyKJGjPpxJW1+M2ucYZgAjgRjb1NUc8RzinukI3sMQY1ArMBVpt+drRy
-	43ecXIHAMW472mlp5B975XbqKcKxBGI4UHFA7aVPrknDl0+0fzmGZXWPfdhfO3osF9xAt8RGKmp
-	XIJojWamNkBSajCWWZQYCQCcI6tf9GbyfDjS0pKu5takAY336Yz1Npe+8IePsc8gTca4SGbs39k
-	uBBza7yW11bEvpIEdKtQO0TByEfzdQytY1lMJfu6MbSHYnA2AosonSYEtaCr68G0Mm/3j6fZwFV
-	+Hcog2FbBVS7Xqd9pHU5Ytc0CcybizAhTcG63SwLjgttJiFmGvunZ02mStBYzsodQJneFXy0qNi
-	2w9vuKY+NdaA8zQSU0magt2vSIPRRlFYBGEUgulLhaS4MIkTGN7kFxaxBKjna/5ANIqHYqXJWfY
-	mwK8A6/kjo588YgqIlaAfgZuDQX1GDSUngpX6HZB2Bbj+QVlSO9O+Y3U0/RXSP42/a6DGrONBWL
-	e30Qu1vBMp2rvLRJhZHbllmwEYKbZ279rowKqeGznffDzoFPk+jbLL2UDBykSujzRRP9d7N2/ei
-	DSjffSJVNxEInZExJJYdQDEJ0Ij4YkDN9azdHoAavvRGzlXqkDG3x82+rWPoVTOgmNrxKfO+rqN
-	aztxcHM7AGjhrlG6ITB5RUpV12HYUW+utEPKlHxQ==
-X-Received: by 2002:a05:6a00:ac3:b0:8f2:2d2e:e969 with SMTP id d2e1a72fcca58-8f2460cdcf8mr1841259b3a.18.1797694717104;
-        Sat, 19 Dec 2026 07:38:37 -0800 (PST)
-Received: from MacBookPro.lan (2403-4800-34cf-9200-6d56-c0c9-4f18-45ac.sta.dodo.net.au. [2403:4800:34cf:9200:6d56:c0c9:4f18:45ac])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm1512881b3a.7.2026.12.19.07.38.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 07:38:36 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: Dave Airlie <airlied@redhat.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-Subject: [PATCH 2/2] drm/ast: Read EDID and hotplug state from IT66121 HDMI transmitter
-Date: Sun, 20 Dec 2026 02:38:15 +1100
-Message-ID: <20261219153815.78015-3-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261219153815.78015-1-8@tle.id.au>
-References: <20261219153815.78015-1-8@tle.id.au>
+	by smtp.kernel.org (Postfix) with ESMTPS id 6ADE61F000D9;
+	Sat, 19 Dec 2026 15:39:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797694784;
+	bh=WeI+xwAdzXyRcy4Yby4hBX9lHUE/OMPpbbcwuQIEetc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kqyZ8M9Uqn2WEkr1V1bI8J+dkpeJqwvgiZM2/wCeL+Dw9yIxusPeIDc3io+YErrzG
+	 fgckSCwurtD5kwemKVYRt/GWYb/kxdiV+9pVLXSfjT7BXOgWXPaTMEi+DBQ3AOOI1b
+	 lMQg8yjahsxbvY1/93HhGgHZzfy+fiOkhEdCyK/xPTpdO/8voNAcvQQndllxitony3
+	 xAQRY/Lz9X7Q1zEHnEVFld+rF4OaNL4UCGegJzFUhWhAfFR51pPd4cIb0TJFJ9nGG6
+	 1F6Z+eTKUVc/PWdjy5DtmMm9j0NWn5qszVmDKf9fXvVnTMbQeavAxiAJW50aG0VbMm
+	 OPVTpUcPxH9DQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD2C155916;
+	Sat, 19 Dec 2026 15:39:42 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Sat, 19 Dec 2026 16:39:42 +0100
+Subject: [PATCH] rpmsg: qcom_smd: support wakeup interrupt for SMD edges
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,356 +82,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-qcom-smd-wakeup-v1-1-46de1a370dca@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0Jm7RhbFaJXMS7a6SDVUHBG0IRwd
+ 1tdvpf/3wLKElnhXC0gPEeNQ8pgNhVQ59KNMYbMYHe2Ntac8ElDj9oHfLsHTyO25lhbE4hpbyG
+ /RuE2fn7Fy/XPOvk706tkysI7ZfTiEnVFzc32gEINFg/r+gURhdk3kwAAAA==
+X-Change-ID: 20261219-qcom-smd-wakeup-f15621dcec32
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797694781; l=3868;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=jHPfuh2I8f5Q/Z0ugiljjWkvIO7L6I8o0oEErNtqqQ8=;
+ b=XqTxUda/EhXpbma7+RMJfDnJ4c1Dgr07kww9rsLp9WACZ/hMIiXe8q14GEmpFNndxVwgxU7Lh
+ JxvdmXC3eXBD9rEmOmCtvC8izl2v+MVcB3GgpTK6vFEgEK49vmpoM8x
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-The Raptor Blackbird feeds the video output of its AST2500 into an ITE
-IT66121 HDMI transmitter and has an HDMI connector instead of a VGA
-connector. The monitor's DDC lines end at the transmitter. On the bus
-that the driver uses as VGA DDC bus, the transmitter's control interface
-answers at address 0x4c and nothing answers at the EDID address 0x50.
+From: Devon Openheim <devopenm@proton.me>
 
-The driver therefore never finds an EDID. It handles the output like a
-VGA connector without a monitor and offers the default modes with a
-preferred resolution of 1024x768, whatever the attached monitor
-supports.
+Qualcomm SMD edges carry IPC traffic from remote processors such as the
+modem (MPSS), ADSP, WCNSS, and RPM. Currently qcom_smd_parse_edge()
+requests the edge interrupt without registering a wake IRQ or marking
+the edge device wakeup-capable.
 
-Look for the transmitter's ID registers on the DDC bus when setting up
-the VGA output. If the transmitter is there, take the hotplug state from
-its status register and read the EDID through its DDC master. The
-register sequence for the EDID is the one of the ite-it66121 bridge
-driver. That driver cannot be bound here. It needs a device-tree node
-with a reset GPIO and an OF graph, which the host's device tree does not
-have, and it resets and reprograms the transmitter.
+During s2idle suspend, suspend_device_irqs() masks the SMD edge IRQ,
+preventing the modem from waking the application processor when an
+incoming voice call or SMS arrives over QRTR/SMD. The pending call
+indication is only delivered once the system is woken manually by
+another source such as the power button.
 
-The transmitter is already configured when Linux starts. It runs in DVI
-mode with its analog front end set up for pixel clocks above 80 MHz.
-Registers 0x62, 0x64 and 0x68 read 0x88, 0x94 and 0x00, and they stay
-like that across mode changes. The modes of the test monitor, with pixel
-clocks from 25.175 MHz to 148.5 MHz, all produce a picture, so leave the
-configuration alone. The only registers written are those of the DDC
-master.
+Following the same pattern as drivers/soc/qcom/smp2p.c, mark each SMD
+edge device wakeup-capable (disabled by default) and attach its edge
+IRQ via dev_pm_set_wake_irq(), clearing it on error and edge removal.
+Using dev_pm_set_wake_irq() instead of IRQF_NO_SUSPEND lets the PM core
+arm the IRQ as a wakeup interrupt only while wakeup is enabled in sysfs,
+and lets it resume and replay the edge interrupt handler normally after
+s2idle, rather than running handlers with interrupts masked during
+suspend. Keeping wakeup disabled by default avoids regressions or
+spurious wakeups on noisy DSP/RPM edges while allowing userspace to
+enable wakeup selectively on the modem edge, e.g. for incoming calls
+and SMS.
 
-The DDC bus is bit-banged. Retry after failed transfers, like
-drm_do_probe_ddc_edid() does. After a failed EDID read, the
-transmitter's DDC master does not take another command until the failed
-one has been aborted. If the abort arrives while a command is still
-running, the DDC master stays busy. It then takes SCL pulses on the
-monitor's bus and a second abort to get it going again.
-
-Apart from the one probe transfer, outputs without the transmitter
-behave as before.
-
-With this, my Blackbird comes up in 1920x1080 on a 4K monitor instead
-of 1024x768. That monitor has a three-block EDID, so the segment pointer
-gets some exercise as well.
-
-Signed-off-by: Trung Lê <8@tle.id.au>
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- drivers/gpu/drm/ast/ast_drv.h |   3 +
- drivers/gpu/drm/ast/ast_vga.c | 251 +++++++++++++++++++++++++++++++++-
- 2 files changed, 252 insertions(+), 2 deletions(-)
+Mark SMD edge devices wakeup-capable and register their edge IRQ
+with dev_pm_set_wake_irq(), following drivers/soc/qcom/smp2p.c.
+Wakeup stays disabled by default; userspace can enable it per edge
+in sysfs, e.g. on the modem edge so incoming calls/SMS over
+QRTR/SMD wake the AP from s2idle instead of being masked by
+suspend_device_irqs() until a manual wakeup.
 
-diff --git a/drivers/gpu/drm/ast/ast_drv.h b/drivers/gpu/drm/ast/ast_drv.h
-index 4f221b848..68a54b744 100644
---- a/drivers/gpu/drm/ast/ast_drv.h
-+++ b/drivers/gpu/drm/ast/ast_drv.h
-@@ -152,6 +152,9 @@ struct ast_connector {
- 	struct drm_connector base;
+Tested on Motorola Moto G5S (msm8937): compile-checked with
+LLVM=1 ARCH=arm64 W=1 (clean, checkpatch --strict clean).
+On-device, with wakeup enabled only on the modem edge via udev
+(pronto/lpass remain disabled), the phone entered s2idle and an
+incoming cellular call woke it unattended - suspend exit and
+ModemManager 'ringing-in' at the same second, no power-button
+press, no dmesg regressions.
+---
+ drivers/rpmsg/qcom_smd.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 7dbe1c6ef..f9b755f91 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -12,6 +12,7 @@
+ #include <linux/of_irq.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_wakeirq.h>
+ #include <linux/regmap.h>
+ #include <linux/sched.h>
+ #include <linux/sizes.h>
+@@ -1428,6 +1429,20 @@ static int qcom_smd_parse_edge(struct device *dev,
  
- 	enum drm_connector_status physical_status;
-+
-+	/* HDMI transmitter behind the VGA output, on the DDC bus */
-+	bool has_it66121;
- };
+ 	edge->irq = irq;
  
- static inline struct ast_connector *
-diff --git a/drivers/gpu/drm/ast/ast_vga.c b/drivers/gpu/drm/ast/ast_vga.c
-index bc415ec91..5c0984dad 100644
---- a/drivers/gpu/drm/ast/ast_vga.c
-+++ b/drivers/gpu/drm/ast/ast_vga.c
-@@ -6,9 +6,240 @@
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
- 
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/jiffies.h>
-+
- #include "ast_ddc.h"
- #include "ast_drv.h"
- 
-+/*
-+ * ITE IT66121 HDMI transmitter
-+ *
-+ * Some boards, such as the Raptor Blackbird, feed the VGA output into an
-+ * IT66121 and have an HDMI connector instead of a VGA one. The monitor's DDC
-+ * lines then end at the transmitter, and the transmitter's own control
-+ * interface sits on what would be the VGA DDC bus. Firmware sets the
-+ * transmitter up; all that is needed here is to ask it for the hotplug state
-+ * and to read the EDID through its DDC master.
-+ */
-+
-+#define AST_IT66121_I2C_ADDR		0x4c
-+#define AST_IT66121_NUM_TRIES		5
-+#define AST_IT66121_DDC_TIMEOUT_MS	200
-+
-+#define AST_IT66121_REG_VENDOR_ID0	0x00
-+#define AST_IT66121_REG_SYS_STATUS	0x0e
-+#define AST_IT66121_SYS_STATUS_HPD	BIT(6)
-+#define AST_IT66121_REG_MASTER_SEL	0x10
-+#define AST_IT66121_MASTER_SEL_HOST	BIT(0)
-+#define AST_IT66121_REG_DDC_HEADER	0x11
-+#define AST_IT66121_DDC_HEADER_EDID	0xa0
-+#define AST_IT66121_REG_DDC_OFFSET	0x12
-+#define AST_IT66121_REG_DDC_BYTE	0x13
-+#define AST_IT66121_REG_DDC_SEGMENT	0x14
-+#define AST_IT66121_REG_DDC_COMMAND	0x15
-+#define AST_IT66121_DDC_COMMAND_EDID	0x03
-+#define AST_IT66121_DDC_COMMAND_CLR	0x09
-+#define AST_IT66121_DDC_COMMAND_PULSE	0x0a
-+#define AST_IT66121_DDC_COMMAND_ABORT	0x0f
-+#define AST_IT66121_REG_DDC_STATUS	0x16
-+#define AST_IT66121_DDC_STATUS_DONE	BIT(7)
-+#define AST_IT66121_DDC_STATUS_ERROR	(BIT(5) | BIT(4) | BIT(3))
-+#define AST_IT66121_REG_DDC_FIFO	0x17
-+#define AST_IT66121_DDC_FIFO_SIZE	32
-+
-+static int ast_it66121_read(struct i2c_adapter *ddc, u8 reg, u8 *buf, u16 len)
-+{
-+	struct i2c_msg msgs[] = {
-+		{ .addr = AST_IT66121_I2C_ADDR, .len = 1, .buf = &reg },
-+		{ .addr = AST_IT66121_I2C_ADDR, .flags = I2C_M_RD, .len = len, .buf = buf },
-+	};
-+	int ret;
-+
-+	ret = i2c_transfer(ddc, msgs, ARRAY_SIZE(msgs));
-+	if (ret < 0)
-+		return ret;
-+
-+	return ret == ARRAY_SIZE(msgs) ? 0 : -EIO;
-+}
-+
-+static int ast_it66121_write(struct i2c_adapter *ddc, u8 reg, u8 val)
-+{
-+	u8 buf[] = { reg, val };
-+	struct i2c_msg msg = { .addr = AST_IT66121_I2C_ADDR, .len = sizeof(buf), .buf = buf };
-+	int ret;
-+
-+	ret = i2c_transfer(ddc, &msg, 1);
-+	if (ret < 0)
-+		return ret;
-+
-+	return ret == 1 ? 0 : -EIO;
-+}
-+
-+/*
-+ * Bit-banged transfers can fail spuriously on a loaded machine, which is why
-+ * drm_do_probe_ddc_edid() tries several times. Do the same here, unless
-+ * nothing answers at the transmitter's address.
-+ */
-+static int ast_it66121_read_retry(struct i2c_adapter *ddc, u8 reg, u8 *buf, u16 len)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < AST_IT66121_NUM_TRIES; ++i) {
-+		ret = ast_it66121_read(ddc, reg, buf, len);
-+		if (!ret || ret == -ENXIO)
-+			break;
++	/*
++	 * Treat the SMD edge interrupt as a wakeup source, but keep it
++	 * disabled by default so userspace can selectively enable wakeup
++	 * per edge (e.g. modem edge for incoming calls and SMS without
++	 * waking on noisy DSP or RPM edges).
++	 */
++	device_set_wakeup_capable(dev, true);
++	ret = dev_pm_set_wake_irq(dev, irq);
++	if (ret) {
++		dev_err(dev, "failed to set smd wake irq\n");
++		device_set_wakeup_capable(dev, false);
++		goto put_node;
 +	}
 +
-+	return ret;
-+}
-+
-+static bool ast_it66121_probe(struct i2c_adapter *ddc)
-+{
-+	u8 id[4];
-+
-+	if (ast_it66121_read_retry(ddc, AST_IT66121_REG_VENDOR_ID0, id, sizeof(id)))
-+		return false;
-+
-+	/* vendor 0x4954, device 0x612 */
-+	return id[0] == 0x54 && id[1] == 0x49 && id[2] == 0x12 && (id[3] & 0x0f) == 0x06;
-+}
-+
-+static enum drm_connector_status
-+ast_it66121_detect(struct i2c_adapter *ddc, enum drm_connector_status last_status)
-+{
-+	u8 status;
-+
-+	/* Without an answer, there is no reason to assume a change. */
-+	if (ast_it66121_read_retry(ddc, AST_IT66121_REG_SYS_STATUS, &status, 1))
-+		return last_status;
-+
-+	return status & AST_IT66121_SYS_STATUS_HPD ?
-+	       connector_status_connected : connector_status_disconnected;
-+}
-+
-+static int ast_it66121_ddc_wait(struct i2c_adapter *ddc)
-+{
-+	unsigned long timeout = jiffies + msecs_to_jiffies(AST_IT66121_DDC_TIMEOUT_MS);
-+	bool expired;
-+	u8 status;
-+	int ret;
-+
-+	for (;;) {
-+		expired = time_after(jiffies, timeout);
-+
-+		ret = ast_it66121_read_retry(ddc, AST_IT66121_REG_DDC_STATUS, &status, 1);
-+		if (ret)
-+			return ret;
-+		if (status & AST_IT66121_DDC_STATUS_ERROR)
-+			return -EIO;
-+		if (status & AST_IT66121_DDC_STATUS_DONE)
-+			return 0;
-+		if (expired)
-+			return -ETIMEDOUT;
-+
-+		usleep_range(1000, 2000);
-+	}
-+}
-+
-+/*
-+ * Get the DDC master ready for the next command after a failure. It keeps its
-+ * error state, and ignores commands, until the failed command has been aborted.
-+ * An abort that arrives while a command is still running leaves it busy for
-+ * good. Clock pulses on the monitor's bus and another abort end that state.
-+ */
-+static void ast_it66121_ddc_recover(struct i2c_adapter *ddc)
-+{
-+	ast_it66121_ddc_wait(ddc);
-+
-+	ast_it66121_write(ddc, AST_IT66121_REG_MASTER_SEL, AST_IT66121_MASTER_SEL_HOST);
-+	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_ABORT);
-+	if (ast_it66121_ddc_wait(ddc) != -ETIMEDOUT)
-+		return;
-+
-+	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_PULSE);
-+	ast_it66121_ddc_wait(ddc);
-+	ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND, AST_IT66121_DDC_COMMAND_ABORT);
-+	ast_it66121_ddc_wait(ddc);
-+}
-+
-+static int ast_it66121_read_edid_block(struct i2c_adapter *ddc, u8 *buf, unsigned int block,
-+				       size_t len)
-+{
-+	unsigned int offset = (block % 2) * len;
-+	unsigned int segment = block / 2;
-+	size_t remain = len;
-+	size_t cnt;
-+	int ret;
-+
-+	ret = ast_it66121_write(ddc, AST_IT66121_REG_MASTER_SEL, AST_IT66121_MASTER_SEL_HOST);
-+	if (ret)
-+		return ret;
-+	ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_HEADER, AST_IT66121_DDC_HEADER_EDID);
-+	if (ret)
-+		return ret;
-+
-+	while (remain) {
-+		cnt = min_t(size_t, remain, AST_IT66121_DDC_FIFO_SIZE);
-+
-+		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND,
-+					AST_IT66121_DDC_COMMAND_CLR);
-+		if (ret)
-+			return ret;
-+		ret = ast_it66121_ddc_wait(ddc);
-+		if (ret)
-+			return ret;
-+
-+		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_OFFSET, offset);
-+		if (ret)
-+			return ret;
-+		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_BYTE, cnt);
-+		if (ret)
-+			return ret;
-+		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_SEGMENT, segment);
-+		if (ret)
-+			return ret;
-+		ret = ast_it66121_write(ddc, AST_IT66121_REG_DDC_COMMAND,
-+					AST_IT66121_DDC_COMMAND_EDID);
-+		if (ret)
-+			return ret;
-+		ret = ast_it66121_ddc_wait(ddc);
-+		if (ret)
-+			return ret;
-+
-+		/* The FIFO register does not advance the register address. */
-+		ret = ast_it66121_read(ddc, AST_IT66121_REG_DDC_FIFO, buf, cnt);
-+		if (ret)
-+			return ret;
-+
-+		buf += cnt;
-+		offset += cnt;
-+		remain -= cnt;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ast_it66121_get_edid_block(void *context, u8 *buf, unsigned int block, size_t len)
-+{
-+	struct i2c_adapter *ddc = context;
-+	unsigned int i;
-+	int ret;
-+
-+	/* The EDID core does not call again after an error, so retry here. */
-+	for (i = 0; i < AST_IT66121_NUM_TRIES; ++i) {
-+		ret = ast_it66121_read_edid_block(ddc, buf, block, len);
-+		if (!ret || ret == -ENXIO)
-+			break;
-+
-+		ast_it66121_ddc_recover(ddc);
-+	}
-+
-+	return ret;
-+}
-+
- /*
-  * Encoder
-  */
-@@ -26,7 +257,16 @@ static int ast_vga_connector_helper_get_modes(struct drm_connector *connector)
- 	struct ast_connector *ast_connector = to_ast_connector(connector);
- 	int count;
+ 	return 0;
  
--	if (ast_connector->physical_status == connector_status_connected) {
-+	if (ast_connector->physical_status == connector_status_connected &&
-+	    ast_connector->has_it66121) {
-+		const struct drm_edid *drm_edid;
-+
-+		drm_edid = drm_edid_read_custom(connector, ast_it66121_get_edid_block,
-+						connector->ddc);
-+		drm_edid_connector_update(connector, drm_edid);
-+		count = drm_edid_connector_add_modes(connector);
-+		drm_edid_free(drm_edid);
-+	} else if (ast_connector->physical_status == connector_status_connected) {
- 		count = drm_connector_helper_get_modes(connector);
- 	} else {
- 		drm_edid_connector_update(connector, NULL);
-@@ -51,7 +291,10 @@ static int ast_vga_connector_helper_detect_ctx(struct drm_connector *connector,
- 	struct ast_connector *ast_connector = to_ast_connector(connector);
- 	enum drm_connector_status status;
+ put_node:
+@@ -1519,6 +1534,7 @@ struct qcom_smd_edge *qcom_smd_register_edge(struct device *parent,
+ 	return edge;
  
--	status = drm_connector_helper_detect_from_ddc(connector, ctx, force);
-+	if (ast_connector->has_it66121)
-+		status = ast_it66121_detect(connector->ddc, ast_connector->physical_status);
-+	else
-+		status = drm_connector_helper_detect_from_ddc(connector, ctx, force);
+ unregister_dev:
++	dev_pm_clear_wake_irq(&edge->dev);
+ 	if (!IS_ERR_OR_NULL(edge->mbox_chan))
+ 		mbox_free_channel(edge->mbox_chan);
  
- 	if (status != ast_connector->physical_status)
- 		++connector->epoch_counter;
-@@ -118,6 +361,10 @@ int ast_vga_output_init(struct ast_device *ast)
+@@ -1542,6 +1558,7 @@ void qcom_smd_unregister_edge(struct qcom_smd_edge *edge)
+ {
+ 	int ret;
  
- 	ast_connector->physical_status = connector->status;
- 
-+	ast_connector->has_it66121 = ast_it66121_probe(ddc);
-+	if (ast_connector->has_it66121)
-+		drm_info(dev, "Using ITE IT66121 HDMI transmitter on the DDC bus\n");
-+
- 	ret = drm_connector_attach_encoder(connector, encoder);
- 	if (ret)
- 		return ret;
--- 
-2.56.1
++	dev_pm_clear_wake_irq(&edge->dev);
+ 	disable_irq(edge->irq);
+ 	cancel_work_sync(&edge->scan_work);
+ 	cancel_work_sync(&edge->state_work);
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261219-qcom-smd-wakeup-f15621dcec32
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
 
