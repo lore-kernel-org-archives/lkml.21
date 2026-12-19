@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797705979;
-	b=lg9OmMYzxHLNwWxFKTmd6UuZ3QNt8qMhWUHRoYEoUBO1L3KzR6Efi76u9BbtmaFwu//V
-	 0EUUz3502+emtmNJakM/425CYVwgSystjgoJmmNptYHvFqkAJECD9qhWJ505e09ixwnkp
-	 Qj6Kpi3MPDsCuEwqXHt/ZtcrIWRp+W3kOEoy7sJk/qaLwFrHi00YezO2QlKVFRaOp9v9C
-	 oDydPczHhFKu/mV+nj+mbhBVKzKeXxUOemAy7UsaTZlxeDNdeis6hNS0GFTqja05qQ9jB
-	 XXkzarL6c34kgcnR9/mjXRbqmMyjPUencWq6F0fmCCZhDlU+bdZeIS6BlCmEy9KPh9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797705979;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797706204;
+	b=3NGM06yBcd4slixJd3tSg9vx/LJz5le+VyuaXv/EMZ/s6/fxNzgeJa4CQUh6M2Q0x2km
+	 dnkxs8geVgAGB7+jYnPisq3/YbUfPTlECPMv/VFGYiHoYy5JSd3d0xzzYCaLtLz/9F++b
+	 reKNdBHNTt7wJ9jTQDTK+g0zPxi0Ii2JRrj89K6kp8UL2qIQ08lo3+MEmg6HzeBcVAbXE
+	 rvF6sXjnmlklXKpZjpIFyqOTMhfkoMreYpaUl/JKp1h51yG09jV6m1xKi3YFqocA/XQc+
+	 UO24UsRJ6cr+SPY1evgGZkgy1xRa+VmoW6tLM1dGGRd0bIsb2ZHtUZ4nT2sYOv/wpFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706204;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JLZrvK/+A5zUpi3G0VvLJGH4phHpJDP2tNLQnWf79bM=;
-	b=a+JHWPrlnVUW1IHw4h71TuaHEb93oWXTfEgcb/TGYWLUbDEx0/q8Y8iIgXBX3YW5sOdo
-	 kPMSt7JNWJCqowkKaj7IHG59/pm8smVr9tLvsiP3BM1mhSRyRv/rE/HrtRrV2J5TOz7cu
-	 MNpfCD2hplh36Bs3/wzE6Q3HUTrJtCY6gDWeFnHH9RQ6YWgGax9WVmL6uUnzO5UPW3jJq
-	 eomhRszW1rOgYw4j86Dh1N63onUr5fD5bR9V1eeqPT6DDENxuso702WjpTCIIWyg0ReGV
-	 vFClTncMYNvAu4TXxjxVt5pRAY3y3GwBIlWeIzVHTP4/Zoxq3MiblKrsiOpbkLGXaOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Cix/k1zg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+	b=ZmfPAIa7tG1hAcg6TdYR3RtOiAtgIUh+tWZ9OLYDYjCD/gkEOpk8OTb96CkPHsklWBhg
+	 iHaa6nq/3xl7eLmHY+1A48r1+4QsMr8z7IU1I7/aENAw5y3pnADoNIaDaHvPPXcsYa1TB
+	 sehwA76OKPOCauUlNHYYqTVhqn1Ndb2wcl9G6t1T7jrPH8i0+CNQTOzysWO2Tgmlklg5J
+	 M59JySnMC5cuL7nGgMWCw6Pkb1k5FUJOq7RMX95Y6epRpdVxvZUY8hNGaKGAV65I7J/EO
+	 7Kwp+xWz2gfU9JKhExFn3qshN26F5t9Wq5Befdk6QVgDfPXkEVkFkQqrH5dMCvgGO2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bh4lDGM/";
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3DB606A33A
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC3DB606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9502606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 18:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9502606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Cix/k1zg
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a2d841cdso2938588e87.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:46:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797705977; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hrIjXzQF9CzxGm8SVVfBROAYdhOm6iXdXqtl+pEIU5ShYeIpF12G04MZHQ1FwERqTC
-         Dv7qLtg9oDQp/T6JnK47Vv8pT7+m9ZrNf0Y98aYwzo/L4Ws45Xv+jtCGlL/El/0LK+SV
-         5Ig7Njwtj6Mhy3TPnDlJjsGRZVxxdiEU1G1YSz2jXFnj4zAf3S87bwIQRThbyT1XgCqe
-         0JNAej32CCIHw0WoOnAYYvGWXwDlNqs5j+3qsD24KWzTv3eD2T/QJVoWXe3i4Ro/KViu
-         esy/5+zSRO4q7SnD2dsLfH3Kt1BxfXUYG/buJLoYc0wJGPfDz0zxpeCp3u/hHVZsbAx2
-         81cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JLZrvK/+A5zUpi3G0VvLJGH4phHpJDP2tNLQnWf79bM=;
-        fh=FV819AFcouqN+wuDgDpEQqCOf8WHuAQbAsdCh3RjZqg=;
-        b=n4kNe3iHfbUZa9GAOnfVVGtizFvHXLeaXrJs61YfKI+FTf8JSDs8uzArC4de0J+0c9
-         IP4ddwdVcEXkZULMaXjacETL9wWAlI2NoxTvXFCQfdDpd7p1ceb8S9kzfTk5/cJ4lKV4
-         brbmwEmvfntUGFWC+qySTVtBIRD5vdgLjSX42RFrVyY32otDbYtjvBJcO4kroeEN1IPD
-         Pen2iIkk+GPubik4Af/MsBuDOIjmJC/Exg+vNuzizHWwK+6M2+9lKaKcQHCMPjF8ZWWq
-         m6zG1ilvdWMoxUOjW5aQ3aTMB9BWenXtQIK4yuG37xb6MmjsihM5wcWggjTIHr+oJgi7
-         ZA8g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bh4lDGM/
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so1274066a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:50:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1797705977; x=1798310777; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JLZrvK/+A5zUpi3G0VvLJGH4phHpJDP2tNLQnWf79bM=;
-        b=Cix/k1zgZspKgYJ3FdkKh8RiXm0PyaOXou0EGXvFkD6qwjPjcE6vS56EHMp0izWrk5
-         vLgyPdqP0xuUXBKgE+a4XcvDPZ1Tov+Qi2C1jfffi74u3KxlQ7nsgHEI9oKNTMz8NZGZ
-         6wJSrBGu0Cx2qDBq4KuW5Kqs3yePrtUq3s+rqgYhe0VG8kCxPXaNwGLx1ZEX4J+RdhU9
-         oQgQPm3M6PvMBGwj0Eifu1YbAASypR9fpn8JMkwuApUyLys9Dt6/HlQZIVSjatzxT6pw
-         nEShI4jZtwi+9PPmOcEc2UWY6FJ7TNMNsB2m+/fipWCxiHUmeoPgoPUKl1Cb9YBAYKJR
-         lmKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797705977; x=1798310777;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797706203; x=1798311003; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JLZrvK/+A5zUpi3G0VvLJGH4phHpJDP2tNLQnWf79bM=;
-        b=eaA/8HklwRIefnviIdI6mYcMr9Fg4u8prENccU6M242vJYlagJmmMJt9MIs7DWOmm3
-         CLN3ZAWiUP69FxxNnr/v/xpGXbolDiVpyW5Mlj/QHTuJErr+kkAz0UdCztQNaAqRiXpT
-         n6bNm6frDdXnWz+SPDaQvPDepQpcywRpYKXGXTp3sM4hd7r9nFzz8KqUpgxSkMVK2UaX
-         mnwVcZXAX0rhu1VKGQ2TUDyAlD9RGVs5ESPWDTnA3HeSr4kRdd8KXKxwjwVIlFJa0KiB
-         jojLv7EynFdVgg9YFDfaxYWlLnnDrTers4Ddl8cvz9d2VPQd4oUQpiietAydtNzifm9m
-         w0Zw==
-X-Forwarded-Encrypted: i=1; AL+hErEc5zWfGo4flRv6SFFgcxHme4GGsEtkUDOwfZLVJPZ1fmcp0OM2ArFY5LdxTLtuNpWa3osNlhje7axTZJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+aOQKH6waE9yVHQpS22xybBlTnIP+YHceos/j/nytINhwAdku
-	USM9150DMPlSN1mjIRD9j9rNwR58EUcNuoYsCfKVZXTKCdPjdIoO72gSQlCWhJ0iPjCkJS1MX8D
-	RJGjiw7jS72dGw7J040Yqx7YMCLLTag4t1wbbpBbG
-X-Gm-Gg: AZFdTZcf0J+W6MgB3L80wSRmHMdk8MzGXlu8mKmfqIdn8xxfiaq+HmNCqgzB7xBQFGS
-	D7k6SSajzDgSzQ09OUWuBmgFFb2S7KnafU52DdXNFDWbVY9coXp/EVjq+dHiZQYiZSrJ9U4HjPt
-	AzF2yeWMziXMpI12ZqgT30xbsYxNdq0lATEtNMc/XyfexdAJpbXYbfI/OG3FY6cqB3NG7o9Om+e
-	0umraLLjuswmibXhd32xTAq2GScb67CCR3F+cDaFtC+KsuVW0I5dIWzFKb08Jv5sIabg2h8GY+1
-	kbpuzrztxxDfe29Qu9wy5D6yuUsHpdPWk64Idwp+kR5IFouyMtFBXIKSAxkbyoqNVtsucKrdeez
-	q23H8bEjVoGDWJx4Ba1HG/LT6jv79AoubXsBAQgy3Bs2VfFhekzX5qAo=
-X-Received: by 2002:a05:6512:3a87:b0:5c5:5c16:db84 with SMTP id
- 2adb3069b0e04-5c580a0cb2cmr470525e87.10.1797705976594; Sat, 19 Dec 2026
- 10:46:16 -0800 (PST)
+        bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+        b=bh4lDGM/i/MwIMLC8oyN/rXCcuiRgaL8uKtp9YUZjJ0RXRewfFmFox9GbPSGOErTL9
+         O21hWKNLCgSsaI5iXjZYeeEQrR0q5sRgQJTBaGn3e5yIHoYgC+ORIFGChNKLZ0FBsIWu
+         /Mwg1OhsMcXjI9x2+Z8esoPpc4HmFkj/8pPuPvKPFfIwWCSSufHuh9Muf9OguHq38EBw
+         XdOOHAywfIR8VQAG7nkwxTOfNXdNmqBT44GzBUbWBqrAexYrm889HepK4cu6KTfEV+cr
+         wwPAqzvbjjvxlw2pUScrXezCjCOJ+PGvA0323x3gi2MBvqQDjtRsd3UQE7UFZEp/xhgW
+         hreA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797706203; x=1798311003;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+        b=hg9cxKu1aWBqHdPOHzTVXEPpoDqOOpDbp+fdr2UKN0S0eWEdghfTfvm3kvxRsvSyMU
+         taMTfWdsJQAKzLJSF5OoTXb7WBaS2Fatx8j78WF7Su18sERjPNa1VRPntuOGsOMV5rnW
+         uoQyY+5e0rllalz6p0TJ9tqf/DnLOw+tZwXM2uVHgJvVFZQ9lHc4QlPwA5cC015+Fsih
+         V1kvoGms/P+LYmvFgh27MLLjXDEw+sP19aFR9+XvD6q5+ne4Igpo+ZWWbl8w5DR+qHux
+         UtgnOqS55RFf+2Mx8ot/oOioH1RAM9QY0ImbAIel/73xeS3U8k1sjUtZ/HOUx+E/aH3t
+         nfbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEWSTUazwJJOM6DxFSsXqDgq2nZ48dnQJ7HTOLbAmda3OqNrH0nUON8CqwBQMiJ3aIWrzCTIDd1s0TFDpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5mwwv8IUL8XsDD6VvJew8PbtGgMNUt5gsmvLon3z0ONys2Ezk
+	12pWH1MzSkRy85UDNkhj7wTSDtlKk3urFsFosxYswyJqoLknIMYXbmgX
+X-Gm-Gg: AZFdTZeRiM2OYVgfh5YOECOZwtR2pISTk3/HnY/Sy4t7CAEknma79x+NMNvg5Tmrhra
+	nng6t3An1rE2kHe0jzKkwUf6XDkJO89qv5HcgGkfAUTytH9ZVv1P9AtuC98mP3UeEjWXArUgsfw
+	rrEgdEsIRyc9V/DmYcpTlSbKIFPUBMWO5GYPG0nasp/UEYftPDrHjLcpTvcvV+maLvPMhQ8pEHz
+	iVhmAixXiYXtUIcxKOftbQP3KC04SjBBMnVWehXEG/oFy8wg/2qoPqf58e2cj69IVbteKGC7SrL
+	KCzc2pCkz33MMGtlSiv3T1Wi2Fvwk1yLtH0rJ16FwQwe/93HAaMPWcj+2VSFHBlwGk0z/80lRRx
+	95tczM9FjK/ZN50RpTKDwQWs7bovpukdvpHQecdTgdeh0hDZ12q1qmdYezjUCa8Fsp96bOQqzbI
+	aW7ThYeBh2nUSsaqM/7tGj4OIhW/LhimLsKISf7pYBUr/wgKJLAu91uhLxO+xzKsxa1ZaiURNAO
+	laMMG8smHkyKYHqbsR30hG19gTkB6VjZ+rES5FuTxwJ7dLzJesnJAv6VeAPuZJm5bAsr6Kl/t8P
+	zl67GElr/310YrItibTD2cDGOuJD6XNSJuEyZ9srr+Xy+Jd8Jn7lCMnb1Z/kNpm8m0poVWLLcdY
+	q6fMocS2wPP+nwgIkf17m+4UGQZIW
+X-Received: by 2002:a17:90a:d888:b0:3b1:8380:a9a0 with SMTP id 98e67ed59e1d1-3b9b3c28a1fmr1923359a91.46.1797706202968;
+        Sat, 19 Dec 2026 10:50:02 -0800 (PST)
+Received: from localhost.localdomain ([112.158.192.173])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939d534sm5471287a91.0.2026.12.19.10.50.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 10:50:02 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/3] media: rcar-isp: Fix ConfigDMA buffer overflow
+Date: Sun, 20 Dec 2026 03:49:47 +0900
+Message-Id: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,102 +101,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
- <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net> <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
- <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org> <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
- <1797613639.94342a57146408d7@kernel.org> <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
- <1797617882.e1a12170592c97ac@kernel.org>
-In-Reply-To: <1797617882.e1a12170592c97ac@kernel.org>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Sat, 19 Dec 2026 10:46:05 -0800
-X-Gm-Features: Aa3M54oiUfucSXUsPVqN6_WFiFppeSDe_F8zDqjCV5sePv-v2tSkSyHVu-V7w3c
-Message-ID: <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
-Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
- bounding set for user namespaces)
-To: Kees Cook <kees@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>, 
-	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wrote:
->
-> I think you're right about the hooks. NNP needs them because an LSM polic=
-y
-> may rely on it, but nobody can rely on a new flag that's documented to
-> go away with the next user namespace.
->
-> I'd want two things from it:
->
-> - A name and a prctl() of its own, so that nobody takes it for NNP by
->   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
->   would keep reporting only NNP.
-> - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
->   and io_uring.
+Hi,
 
-I think this latter one may almost completely defeat the purpose.
+The bounds check that protects the ConfigDMA buffer of the R-Car ISP
+core does not account for the 8 byte header, so one address/value pair
+can be written past the end of the 16384 byte buffer. The number of
+pairs depends on the parameters buffer queued by userspace on the
+params video node.
 
-I thought about all this yesterday and overnight, and here's a sort of
-philosophical answer in the form of a counterfactual scenario:
+Patch 1/3 fixes the check. Patch 2/3 makes the check in
+risp_core_job_prepare() use the same pair size. Patch 3/3 makes buffer
+preparation fail when the buffer is full, as the result of the write
+callback is not checked by the rppx1 block handlers.
 
-Suppose we we back in time (or had enormous staffing or, um, enormous
-LLM resources) and we designed a spiritually Linux-like system from
-scratch.  And we wanted to get the security model right, remembering
-all the lessons from the last few decades.  I bet we would settle on
-something where exec (or spawn) just starts a process and does nothing
-that that a process couldn't do itself.  The evolution of a task's
-permissions would be strictly downwards except to the extent that
-another service actually hands it a capability.
+How this was found and tested:
 
-IOW the result would look like L4 or Fuscia or even Windows :)
+- Found by reading the callers of the v4l2-isp helpers side by side,
+  with the help of an LLM (Claude). The v2 and v3 changes were also
+  prepared with its help.
+- I do not have R-Car hardware. Checked only in a userspace model that
+  compiles the function bodies of risp_conf_dma_prepare(),
+  rppx1_params(), the CCOR block handler and the v4l2-isp validation
+  helpers, built with AddressSanitizer. The new check in
+  risp_io_params_buffer_prepare() is mirrored by hand in the model.
+  Without the series, 171 header-only, disabled CCOR_POST blocks:
+  heap-buffer-overflow in risp_conf_dma_prepare().
+  With 1/3 only: 2047 pairs stored, rppx1_params() returns 0.
+  With the series: 170 blocks (2041 pairs) return 0; 171 blocks (2053
+  pairs counted) and 756 blocks (9073 pairs counted) return -ENOMEM,
+  no report. Calling the writer directly 2047, 2048 and 100000 times
+  stores 2047 pairs each time.
+- Compile tested for arm64 with W=1 (rppx1 and rcar-isp).
+- Not tested on hardware.
 
-And any task would be able to ptrace its children or seccomp them or
-run them with full syscall interception freely with no interaction
-with the system's security policy at all.  (Okay, if we went back in
-time, the debugging API would not even slightly resemble ptrace.)
+Changes in v3:
+- 1/3: Shorten the comment to "Bounds check" (Niklas).
+- 2/3: Add Reviewed-by from Niklas.
+- 3/3: Increment the count before the bounds check instead of in the
+  condition (Niklas). The check becomes "count > max" as the count now
+  includes the pair being written. Same behaviour as v2: 2047 pairs are
+  stored, -ENOMEM above that. Model and W=1 build rerun.
 
-And the system would have /dev/kvm or something like it, and it could
-run a whole little bubble that runs actual Linux, because we brought
-all of Linux and Github etc through our time machine, and doing this
-is useful.  And, inside the bubble, no_new_privs starts out as zero
-(because that's how Linux works), and ptrace has all of its warts,
-etc.
+Changes in v2:
+- 1/3: Use named defines for the header size, the pair size and the
+  number of pairs that fit (Niklas).
+- 2/3: New. Use the same define in risp_core_job_prepare(); a pair is
+  8 bytes, not 16.
+- 3/3: Drop the overflow flag. Keep counting in the writer, check the
+  count in risp_io_params_buffer_prepare() and change rppx1_reg_write
+  to return void (Niklas).
 
-And it would be really useful to run non-VM containers, even
-containers that work *exactly* like today's Linux, because, again,
-there are terabytes of useful software that want this.  And the outer
-system is enlightened and even formally proven correctly implemented,
-so completely unprivileged outer tasks can run a little bubble inside.
-(Unless their parent turned this off via seccomp or whatever.)
+v1: https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
+v2: https://lore.kernel.org/all/20261218004914.72493-1-hyeonjunhong330@gmail.com/
 
-And here we have a choice to make.  In the outer system, we would have
-a fully strict rule that there is no such thing as privilege elevation
-on exec.  (It wouldn't be controllable -- this hypothetical outer
-system would simply not *have* file caps or setuid bits or even LSM
-labels that are consulted on exec for any purpose than asking for
-permission to read/exec the file in the first place.)  But: to the
-extent that the outer kernel views the inner tasks as tasks at all,
-and to the extent that the outer kernel implements exec for the inner
-tasks, what does the kernel do when an inner task calls exec on a
-setuid root program?
+Hyeonjun Hong (3):
+  media: rcar-isp: Account for the header in the ConfigDMA bounds check
+  media: rcar-isp: Use the ConfigDMA pair size in the job prepare check
+  media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is
+    full
 
-I think the correct answer is that the outer kernel should honor that
-setuid root within the scope of the little bubble it's in.  And that's
-what my patches try to do.  Modulo the obnoxious LSM interaction,
-since we don't actually live in greenfield paradise.
+ .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
+ .../media/platform/renesas/rcar-isp/core.c    |  8 ++-----
+ .../platform/renesas/rcar-isp/risp-core.h     | 12 +++++++++--
+ include/media/rppx1.h                         |  2 +-
+ 4 files changed, 26 insertions(+), 17 deletions(-)
 
---Andy
+
+base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
+-- 
+2.34.1
+
