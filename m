@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797681950;
-	b=gcipanoZsO77HIrN+zJ0UhmuSOPmdIQppfkKJZYv0cy8n4pC0sV1YMF4BGeBpxWPI37W
-	 Ok5jq3JFztUxGHWjKmD4DkabkSZV7h7VqQqM8+3zo3WMAUxDuhUnZaSoxMr+zLtzsxJ7j
-	 Ta9DMbPQ6Qhd4WnhCNXWtqpj2VDousxG/2KOykxA2JulcYBeWzvAWM+cr4AkkQCLI1eRv
-	 27sOkaeffgzWK1S4jKEQgLLUzP77XmLUqCLOAhqmG6DcNPOjzXX7C8fFYmIiRIAY3gvUW
-	 uNT7M8GLDizNEkmtKyYLJYxYlRLG80E51BevgEeoNjkW+Hwu834bcz89zbB93cDsAGg==
+	b=v3Cp/mjwywdOpnSPtW3YM3ol/ihrESXC/oMlM1051pAXw0uWGUhyagZXtRtOHbnGi6gv
+	 /lX6oyhO6VvJpvJ57rnQUobCM8bPdnVgkcCcgQQ0DghOJLP+tX/E9RVl3nrvwmtzbUadv
+	 jVFZaJMGSi6NoBROaVgG1TTh7XCfyoOWKtBpCjkGP7qJseL52KiOAP2qCylyzjpO4OIpP
+	 X2BJIrBh/70s7RDNV7jGmXOotPHt5df2aYuM/1Wmp/7thMtSp/RZpMsuqi255hNqTClGn
+	 HiVWD4AebnT8e+UxIuEHyDYOPxLSlNEU5OoCK5P4UuYww8J00gAitsX0Aw5SEAu0Iow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797681950;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=G6kBKlhWAt3nAWEqjF2UCs094hOdbEfLgtAdlaRcHns=;
-	b=2ziyI/577lHgo+02VBXblrOpT24Lf5HT0m4G4r4UiAXxhtLfQ27NhOilVHBm2NZAWy0j
-	 pdA5EEY1LDDLoFXwXtcftni5GZWGhKAD/h9PIRoVbSStR4TXKDvvXzhUchIFjsab0s321
-	 jgOCnsErQltvv624I6NK2LK7oFwIGvy4DeI2eKdqN1a7sYZ+wujvDhvrsQppLQKnE0M9W
-	 yjb1HVE+kK/ZHa41tX1bU7WvROxJ5v6VGjr2yH3GmhcvDp0ncgHhoDdtIQLRR1da491eZ
-	 sneq02NBaf4wSmLA9eTw3Hx7JvwXSPSTV04jj6NwW3EZ7Jok6RuhOWSN+5mxk65rx6A==
+	bh=SypEykSA+xYoet7XchkG8fmkaQ+qBWa0xVl9LI/Ip9E=;
+	b=MMRnAydfTsnv5CX8+lTJC/8tPbiUN/2G7bF5CQ6Za06ddwaJCx5urgZ7H/LYnNmsh05d
+	 1kP64kZxMSoq/ht182Uhra3MmpUrNVgDQ6gHv0kwDB/LCfkKa65qF6/jiT5E+3FlH08mL
+	 OvsjRNN0/zP3yjMO/ALkjGdhQB4oBdPqs/Q8aso2/+G0M2QYCQzTz2Xt0g60o56LMDeE2
+	 5GDcr+9MjMu+u9ICIQLfl7es73CwyMzU0mz0ZZ9VUkDuEVj9CvDx1JNpsgwC/yzOPcUN6
+	 OPPCFimoVgRW4O7ZsbiMZJis2FgXvfkcO9eVw70JaQFuoVW+vtyPRUaw9fuDlzPOsZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2dcunCh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9UUdbtM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 588DC606A33D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B90606A680;
+	Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2dcunCh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3366F1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9UUdbtM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E481F000D9;
 	Sat, 19 Dec 2026 12:05:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797681950;
-	bh=G6kBKlhWAt3nAWEqjF2UCs094hOdbEfLgtAdlaRcHns=;
+	bh=SypEykSA+xYoet7XchkG8fmkaQ+qBWa0xVl9LI/Ip9E=;
 	h=Date:From:To:Cc:Subject:References;
-	b=g2dcunChZcnwx5wQECETJ3OhkFth85ffP/CgKAk9N/BL3RZXgxgsHu4Wns7ALQM0o
-	 IOmrQXiYFTqsLr4ATmXK8FYW/xKWYuQnH0AfqKw+X2qVO29/QTuuAcNvPL/Nl8ZP/Q
-	 +kKQ04za68oIp4X6dgYz1EbayXc8AKRH7eEX0eKAR+4JMQsrQesAfghebH4uIh+geS
-	 SOoZhBfwgt8QysC9W3iB1J+Pn51fVPLmFNP7qAjvDvTwCM0eCDLSfhD7JhrbtvZnqw
-	 1rJnFtorUnNbbDOr0cVtgpjZMiE1KctAOmshzE4VG2hkU3qOuQ/TsLNRLNn/RfBx+G
-	 OR+fvM2kIfWdA==
+	b=L9UUdbtMAxyQ63dSmc6FHD587MyY/EmJQK4x6AuEZQk8E0+aFzpg9bDN6LSjoS8N7
+	 z/PrMatOQ5UFPopypHPLa4VsC3zuF8PT1zdqVFQyaGUfaHwBcLHEGCkdOlcpp2z/6j
+	 4hLsSpVI0bhFl57s15c0bY3ynIhb/hSIdQyqcY195hRETy9NRf6gKhZZNm7eF+7bYK
+	 sZFECGbHz5vD4cLfygrfp5ozmUFMu7M0bd7iMpbjl3w8uyVyESmDCueKx0DHNUUuCT
+	 /kVA/bNNqwYAymPeQTi7H8IwLLdQ73OnAy2rZ8Qz6eWqNXKMhIsbUe1IohHzLLF1i0
+	 K+sxYcjoD9FZw==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetC9-00000006Miy-1jDA;
+	id 1xetC9-00000006MjW-2bVB;
 	Sat, 19 Dec 2026 07:05:49 -0500
-Message-ID: <20261219120549.224957236@kernel.org>
+Message-ID: <20261219120549.432239027@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:27 -0500
+Date: Sat, 19 Dec 2026 07:05:28 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>,
- Song Liu <song@kernel.org>
-Subject: [for-next][PATCH 03/16] tracing: Make the tracing_gen_ctx helpers __always_inline
+ stable@vger.kernel.org
+Subject: [for-next][PATCH 04/16] tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register
+ failure
 References: <20261219120524.122461600@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,55 +67,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: Song Liu <song@kernel.org>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-tracing_gen_ctx() and tracing_gen_ctx_flags() are called by ftrace
-callbacks before they take any recursion protection, for example
-function_test_events_call() in kernel/trace/trace_events.c, which is
-built with ftrace flags when CONFIG_FUNCTION_SELF_TRACING=y. They are
-plain inline functions, so an out-of-line copy is untraced only because
-inline implies notrace.
+In __ftrace_event_enable_disable(), when RECORD_CMD or RECORD_TGID is
+enabled, tracing_start_cmdline_record() / tracing_start_tgid_record() is
+called and EVENT_FILE_FL_RECORDED_CMD_BIT / EVENT_FILE_FL_RECORDED_TGID_BIT
+is set before calling call->class->reg(call, TRACE_REG_REGISTER, file).
+If reg() fails, tracing_stop_cmdline_record() and
+tracing_stop_tgid_record() are called, but the corresponding flag bits
+remain set on file->flags.
 
-Make them __always_inline, which implies notrace. tracing_gen_ctx_dec()
-is not called that early, but make it __always_inline too, for
-consistency. No functional change.
+If record-cmd or record-tgid is later turned off and the event is
+subsequently enabled and disabled, the stale flag bit triggers an extra
+stop call and underflows the global cmdline/tgid recording refcount
+(sched_cmdline_ref / sched_tgid_ref drops from 0 to -1), preventing
+tracing_sched_register() from running on the next enable.
 
-Link: https://patch.msgid.link/20261208212023.2149318-18-song@kernel.org
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+Reproducer (using trace-events-sample module to fail register_fprobe()):
+
+  cd /sys/kernel/tracing
+  echo 0 > options/record-cmd
+  echo 0 > options/record-tgid
+  modprobe trace-events-sample
+  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
+  rmmod trace-events-sample
+  echo 1 > options/record-tgid
+  echo 1 > events/fprobes/testfp/enable   # fails with -ENOENT
+  echo 0 > options/record-tgid
+  modprobe trace-events-sample
+  echo 1 > events/fprobes/testfp/enable
+  echo 0 > events/fprobes/testfp/enable   # underflows sched_tgid_ref
+  echo 1 > options/record-tgid
+  echo 1 > events/fprobes/testfp/enable
+  sleep 1
+  cat saved_tgids
+
+Before:
+  `cat saved_tgids` prints nothing (empty), because sched_tgid_ref only
+  increments from -1 to 0 and tracing_sched_register() is never called.
+
+Expected:
+  `cat saved_tgids` prints recorded "<pid> <tgid>" entries (non-empty).
+
+Clear EVENT_FILE_FL_RECORDED_CMD_BIT and EVENT_FILE_FL_RECORDED_TGID_BIT
+in the registration error path alongside the stop calls.
+
+Cc: stable@vger.kernel.org
+Fixes: e870e9a1240b ("tracing: Allow to disable cmdline recording")
+Fixes: d914ba37d714 ("tracing: Add support for recording tgid of tasks")
+Link: https://patch.msgid.link/20261206215935.55714-2-mhiramat@kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- include/linux/trace_events.h | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/trace/trace_events.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index 793fc1d7030a..78965b78e5ef 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -204,13 +204,13 @@ enum trace_flag_type {
- 	TRACE_FLAG_BH_OFF		= 0x80,
- };
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 4722d9a8b222..7703fd1a203a 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -912,10 +912,16 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
  
--static inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
-+static __always_inline unsigned int tracing_gen_ctx_flags(unsigned long irqflags)
- {
- 	unsigned int irq_status = irqs_disabled_flags(irqflags) ?
- 		TRACE_FLAG_IRQS_OFF : 0;
- 	return tracing_gen_ctx_irq_test(irq_status);
- }
--static inline unsigned int tracing_gen_ctx(void)
-+static __always_inline unsigned int tracing_gen_ctx(void)
- {
- 	unsigned long irqflags;
- 
-@@ -218,7 +218,7 @@ static inline unsigned int tracing_gen_ctx(void)
- 	return tracing_gen_ctx_flags(irqflags);
- }
- 
--static inline unsigned int tracing_gen_ctx_dec(void)
-+static __always_inline unsigned int tracing_gen_ctx_dec(void)
- {
- 	unsigned int trace_ctx;
- 
+ 			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
+ 			if (ret) {
+-				if (cmd)
++				if (cmd) {
++					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
++						  &file->flags);
+ 					tracing_stop_cmdline_record();
+-				if (tgid)
++				}
++				if (tgid) {
++					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
++						  &file->flags);
+ 					tracing_stop_tgid_record();
++				}
+ 				pr_info("event trace: Could not enable event "
+ 					"%s\n", trace_event_name(call));
+ 				break;
 -- 
 2.53.0
