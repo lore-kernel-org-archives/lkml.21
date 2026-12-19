@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797660001;
-	b=cWr3imFjang5veqfWsCabamoInc5RFD+RuzjiMXRl3D+5slI5eCaDSe2/SRFaTbZq/1G
-	 SHPRwf+rX1T98lYedGh99UL3pbSflPJ+xfC21Kn/26TUlDsMwXKCQLn1t7o4PFVs78nB/
-	 +SuuVcx7/Uca+JMSWIj/3QLNxytr9nInza7sRck2Wc7FAgn0MFOjgMrYB+svMs3W6OiQA
-	 JbhioZW2W48bDM/1datw+DYr5S0iiSjSDlFpqGNJZMQZsN6ylC/7Rf2zDoKwsLUgphklE
-	 5OKjcTJWEPwbDPl1mjq420px9PZgoZ4ynweg6jBYRba37yF0n/veZWm8GN1eINMEVkg==
+	t=1797660004;
+	b=u8JJNRdfC3XoZJ8wV59EAsnCwJyV4Ht4qJjJpgPkaRaJR6e4dRwIzg1UV0WJCU3IOUpE
+	 fkmofzuXbhjgcZATpM0xDPTgTnRtE6kYU1DobFYXruxxYish9Le76bE8oY38UEY4zYoN/
+	 5t8EA7THua3fPAgBRnqktXTd+VKbCkey53XPkJgdklXShzmLWbAwy3L323HoOKFidU5Zl
+	 ToVq1loJOh8D2B3bg6aXKuiFIeBAJ6SR0ynsUFTPHDvu/VwUf/Pp6ZYhDbUg3oCZ566I3
+	 cLKcxgNe4xvpFcvN8nRrMj4pQW0WTprFQy/+ZgOsgJeEAPsiUP4ONFpXAuvxk1bUYmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797660001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660004;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=;
-	b=FmXzsVL7NlmpO/WjYipQcbbi6aKqwbC9QF0gyDCS/XuEkx5+WZknNdriQiCCSg0NtLSu
-	 Hf8oRqbbZ6LniI8cXJlRjGGic9hnxLlrb42+0W4ytK1i+JaTK6XeHLdGNieKjS97qD2QY
-	 GM4YJtfiEOiTlcg+x+Zz9aAFm/UPF9Z5+tK/c6SW9R2hdTtsMHqztSSEMkrq6+3K89QmU
-	 PErlwrRJ7/DSap4w0SCMBtcJhvx+fMWM78ML1W4I8p4MIpK0koQVGGbJkSoHyn5zvQowg
-	 7y088EHXaAtTykn9ju53zqBigB2RgE39r40JwRIN36Ug9kq6GYJ478WZmlhe5kwWMnw==
+	bh=a3/9reCVCHl/puzbIdXraMQOC0RTlKS8GRAm9+NEi/s=;
+	b=m8CsQNnQXBWDcfTpfgb7Zkd2SY10jynw3i6sh0ttMF6+RN5CBdn0Z8S2eOOguOA2FRNk
+	 Z8PVto0Ljkz0eFAjQyGPwYbGJYIOC0W1ghyIrWh3JaiOVwC4qeZxY95I6/mmsFyNP8o0i
+	 cXEendX8wooD+MlvTdMOrSr8hap401is10ZWqF8eKvcRWWoNxMTk/UvKh77BWeyG4e9+q
+	 Q9y2bgoymY8KuOEqNjOxnmFhyJDQ/16hS3e8Op5wc4kV5eOtmsXOFJ1F6nnqeP1n1Ni/k
+	 KuCMQqAsHdA0NnJNEQ44fTY0uHeWpapmzl9d3Dj4fC8PGTcQO4slmLaqMMfwFms0mRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ASKS7yxK;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="N/ovoqPi";
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD12606A338
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD12606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F21D606A33B
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:00:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F21D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ASKS7yxK
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a192844so388601066b.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:00:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=N/ovoqPi
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55abbe80d3so429601566b.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:00:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797660000; x=1798264800; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797660003; x=1798264803; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=;
-        b=ASKS7yxKiO5C8Pab2p/cyP6UyBACZs6vASmzNoZ/ZXCV7qmTqwtc56cus7ipVXxPAs
-         VzHpx/gSY13gpzJ4JvuqGO0NR5Hm+8yFrupk93H0swexgI96lui8cy7Q+Ioh5edQ4btW
-         lsozxmrz8nzo9vbvIQXhe3bGu3e6hLCjkFmOPBHMvjjlBPVUqCjk4W47ksjC3MSAUJlr
-         Sv1qcSXojTHKPWzlC9QanEINroevenv8xJGAA/fYL9n4bF/II2tlHmoNy7uyySJJwjR7
-         Cth7+PDcVOEY+P5HzRSDnXt6F5jGkTgMPfVeqh0CM4CdTUD0PE1Qm+MbPrxJkVcFAvVY
-         TGYw==
+        bh=a3/9reCVCHl/puzbIdXraMQOC0RTlKS8GRAm9+NEi/s=;
+        b=N/ovoqPiwDqhJmcY5jqhqq/6xYnAg3SZyCRrXNRR65/EkOiQTyj7H/AbROhw4/3DXV
+         BHuWu1Xuhfxe976j224vkmTABZz7adoayX8EnUtAga/104k4W1UgK6+yppESR7mgm3EP
+         u6CusHXzK+AtVKApDci0v9qV73p982nalcnMixn64ccd3wzniDDTCQ/VYhlsV/w8y9mr
+         Cb1SMxkFITW6hHVB/hrAsnVSxtff76lbJX/bcxeGU3tGsNWSlX0cY0wH0U0tu+0+Eo1G
+         JUROf5vSqRWT09tJKKuZAhq7cl6r8D7CxSvJNI+uzHeoq0ZlQqoy82tObXddz0g8xqub
+         jssg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797660000; x=1798264800;
+        d=1e100.net; s=20260707; t=1797660003; x=1798264803;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Myxu/QCNlCEwDJ1fSndX45kC9ciT+ICtzBmPgKV8yQ=;
-        b=0Hq/i+bDDbuUxAMd+B6x9QMjnUto8/I5m1YywgqbchGMm/GQjQoZsaxUUBY+/+dXY7
-         7d5sGTHVWXbB7vwawEE4t61kckit7nUl9pYJuX+4FxtGSlRagDlzS83QoktLnej3QN+J
-         ZrDrLnSiGM75T1SJs25xQ40DpBsJnKNzGCovbVDY3oy6Ur2fx320LL8jAHfPPhqGkne/
-         ZaXgZbG3qP4sqwMWqbFFZh/yKQxq4FjkEm2Zz4RRvQffI5xcUCHfOLrz6LKqwVmZufve
-         YCpUsDh1UAGXCMY11Mgo2zipjiwRDZG4IlTfBbu7kwXIQwiwf3JUc/mR6INRDaSFzeCS
-         0x/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFf8GYTDXy3uvANUGOxOHlhewbYeHbGYIbILA3NNjO9Y/U+7TpZT+wmm6oAOz0hF/3AEHKpSCr3UX+bqSQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa/5ARKmIvjYnk9gAK/XeV6wk2I4qyzLsNcPeaR8GluRAUFzip
-	sTQMHTJb3Ij3sSrFscXjVDjpxcmOTsXpkhnODYjRKZnWa0jLQojA5I6SMSxQhuiC5Q==
-X-Gm-Gg: AZFdTZc4Lj5TtX7lQHJjbbsjnmN1ILb91moglYMgnNm3EoZBE179PnAIj/Fo4wsQ3IS
-	hW5UIUqlrVd2yCAVqC2TxD9QxI8bdsxCh29T/eCLhrxgvsvSwDb0o2WJWgTC9nawaZlgD83ym/s
-	Hcn9yufjqLb0XbXreMgBslhac9qe4jVaMUoQfonUWBdLrlkVSOxkuI47NErvGJ6d53OrUgXzlmu
-	AQHLSjQNl8KHrF/CchCH3Dm1X72ZuC8O9HzepBlZizfdGNnVLgphh0sVwHfdwRrF4GwchOKdsPK
-	3cOH8mKDht72EKaeLKq7Q8V1b9T7F6L3M6P8k+rjZw3jufSdcumMWMe7k+ALZbB2THFzd9TKE0v
-	iBcf5QqYL55pGuzNlCIGj3nKVB28FEDesGpRXMJA9RBCfr7/xi4BG6TtielxPe52uREziJ2L3hi
-	djbzSODME45jvLLZ5IF9cxa2ZF+WKkpOU9IujOGzsfWHaGJwUug8XHa7uMl0sGROucSuHe0EiAJ
-	8fpveLQyY8Ln4TgtjA3v/TszGFNQ5fnBUP/SI19c93QKE+cIM3W3LufET1V5tulaKsW6Jp3Ft7o
-	nStmzbFNx0BuFalof6elYKlgQ2uyI+owvNkN3we+LVZNDNbWys3l7Hqn/uNXjAWNjj6hqFp+3eA
-	ier6JCx1ySXWq7vggZLiBNDPLkKjDyzFn4P+QcgkFpgaw6aYlRlBDscG3rA2+ucw+aedd0yxxex
-	SKoWx6+B3mxu7UtfitGMzItDwteeHnzwWAJNIS7cJfu/0vbZ+KfD9nkTKndT/qnQEN8WY1I24p/
-	344DI7MvepMOcvePgJrqreMKSFgUc7KBtOKapOVs61yYYCZ2vEkujoruqBzSVcIfbJf2bus/mvG
-	4G3gUQnFPuCCn2VUl2j3L5FbJXKgqu9fKg==
-X-Received: by 2002:a17:907:9624:b0:c54:e209:58bd with SMTP id a640c23a62f3a-c599c7a5b3emr24863466b.48.1797659999506;
-        Fri, 18 Dec 2026 21:59:59 -0800 (PST)
+        bh=a3/9reCVCHl/puzbIdXraMQOC0RTlKS8GRAm9+NEi/s=;
+        b=vaBPc46ChfqSDrB/Zdt2ORTU7fTB/bANfzisZn+YtuMBoj9GpRbtjgwaWZSAe1VbE6
+         qqm4xucgTm7GIRo3GD8fYbfTmPOC1lkl9JRfD0ytXBt80W2rlETj+PZ8gMPnMS/Hr020
+         7CGHxpEsg1eTXHu/YgMHHWBChyQjoZGdHVBebWEJZgJ8ryBE2NREBQVZLa2WU7WsmViL
+         eHhhMfMWrRxUXAHqd+lK9Gn+FtjejijD+jb1BAgCoQLn1ReC0OyZZ18qpsTiFXSdmos+
+         7vdUVWwq6RJoRKb5MVm/skEvtlxXufeHlYMUvyx+ckL5McdoPXiJtVV89KNditl6FeXw
+         azYg==
+X-Forwarded-Encrypted: i=1; AL+hErFH4dOZ2m9t2JL8+eg9V0xEMonkSE5Qd7QkR49+aWjxsVX9YImxsYWkgS3bI6vHUrYNg3d5Rtrc8fogtZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGoTmQh9DlJ9o/YdvoFiMdUTAVWQOlUOPoW40h9N57rLXd5NoX
+	4Ae1idM+BhyM3kG4KTVHu/WlrcXmE7pKJezA2PrlIgGmDoexLaqChSo1v4cdKJFesA==
+X-Gm-Gg: AZFdTZe4U4h32j6ypqERAgYDxUReYS+4KLyHOJfghZhU4PstmV3YQ8W9b0TBptBhKu6
+	mpLIDorlind01PtC6umwOW/gbQZm4H4S4Y1tDfpOlhJ1s2iErBZ1g/4fyfv9EqkSr+ARD+X+vbo
+	jbAgka2k3L0WqvvaVU4RPRCr+jDxxLhMwG4yItQUoOP/uRT6aEoQP2fjuwAyKy0jvR0ZDXdyVJ0
+	/zmOuRfUfq5KXGKAtPj7sqyXrVPf77QcKZUXEEbfFyJORthjK7WVubhsZfrWxr8NWJSei0fo+kz
+	hgMxrizfbhf60KrgEQ7fxju0Iwg8hGjCfB9mDSs4PjAs31pehVaNxA82NxNmgSFhQlUkopF1GVj
+	TcDurxi0U3vs6o1+AMugY6XtZOWlaD4yVUZbBj8jJq4M+pWibjurBruLuUF6g6XOQd5Nu7aaQld
+	3sfiSjpQbNfDElyphXjIvwITAZIHbB5nFTGrfgWjhM4X5C+uHcrL+ntY0rd6qFSfD6cJRzUAIrD
+	KjZg+qKaIeJOaiRmjm0jzxGhrt10hTh1Gq7i01XV543aeR55zqnzcDvw+GiZiU6VXD6Gp63ZIJ3
+	qfVsb5toS/m2YbecDszM3Gm3psKciVDQorZmEnRjSA0FZbAWpfDXL+QATiwcRB14fqHynYaPkUC
+	cGjJjHw6b8dmwwZexCQHjaM0lRz4N/fG+huiSlkMey/XdntcxOUIDjeF727kreJNd0SQ4j+rFut
+	mOvBtA8bHlEuhjBmMO1A0IHuKicvHisFvpGf7ZwkrAcg+AIJJrq8AfY9GF8QmWj9CC3yJp5junt
+	vcVhA88haQBwpKRvZiz80V03fyGg+N1DtvfpZz1cWA8s8JFiBVM9NkynqhnE8U2HuYGGqWwG0ZW
+	uxin+DQosxHrPwSFQGhdTnJiCOJHQSPmCQ==
+X-Received: by 2002:a17:906:9fc8:b0:c55:45b4:e7b4 with SMTP id a640c23a62f3a-c599c739937mr32377466b.48.1797660002042;
+        Fri, 18 Dec 2026 22:00:02 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.21.59.57
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.21.59.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:59:59 -0800 (PST)
+        Fri, 18 Dec 2026 22:00:00 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -120,9 +120,9 @@ Cc: ath11k@lists.infradead.org,
 	Jouni Malinen <quic_jouni@quicinc.com>,
 	Gaole Zhang <gaole.zhang@oss.qualcomm.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>
-Subject: [PATCH ath-next v2 01/15] wifi: ath11k: free the IRQs requested before a failure in PCI IRQ setup
-Date: Sat, 19 Dec 2026 06:59:42 +0100
-Message-ID: <20261219055956.3803827-2-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 02/15] wifi: ath11k: disable the wake CE interrupt for a firmware recovery
+Date: Sat, 19 Dec 2026 06:59:43 +0100
+Message-ID: <20261219055956.3803827-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219055956.3803827-1-julius@bairaktaris.de>
 References: <20261219055956.3803827-1-julius@bairaktaris.de>
@@ -137,221 +137,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When ath11k_pcic_ext_irq_config() cannot get or request the IRQ of a DP
-group, it frees the dummy netdevs of the groups set up so far but not
-the IRQs it requested for them, and the NAPI it added stays registered
-until free_netdev(). ath11k_pcic_config_irq() returns the error without
-freeing the CE IRQs, and it returns a failure of the CE loop the same
-way. Both callers, ath11k_pci_probe() and ath11k_ahb_probe() for a
-hybrid bus device, then skip ath11k_pcic_free_irq() on their error path,
-so the handlers stay attached to the interrupt lines after the probe has
-failed.
+ath11k_pci_disable_ce_irqs_except_wake_irq() leaves the interrupt of CE
+ATH11K_PCI_CE_WAKE_IRQ enabled so that the firmware can wake a WoW
+suspended host. WCN6750 uses it as its ce_irq_disable hif op, so
+ath11k_core_reconfigure_on_crash() also leaves that interrupt enabled
+when it tears down the CE pipes for a firmware recovery. The recovery
+then starts the hif again, and ath11k_pcic_start() enables the interrupt
+of every CE, which for the wake CE is an enable_irq() at depth 0:
+"Unbalanced enable for IRQ" with a WARN on each recovery. Meanwhile the
+wake CE interrupt stays enabled and its tasklet is not killed while
+ath11k_ce_cleanup_pipes() and ath11k_hal_srng_clear() tear down the
+rings its handler services.
 
-Unwind what was set up, as commit 8ab38bbac022 ("wifi: ath11k: fix
-resource leak on error in ext IRQ setup") did for the AHB IRQ setup:
-free the IRQs and the NAPI of the failing group and of the groups before
-it, with the IRQ count of the failing group cut to the IRQs it
-requested, and the CE IRQs requested before a CE or DP failure.
+Keeping the wake CE armed is what a WoW suspend needs, not what the
+device needs on every CE disable. Give the WoW suspend and resume their
+own hif ops, which fall back to ce_irq_enable/disable, and use the
+except-wake functions only there for WCN6750. Its ce_irq_enable/disable
+become ath11k_pcic_ce_irqs_enable() and
+ath11k_pcic_ce_irq_disable_sync(), as for PCI devices, so the disable of
+a recovery covers every CE and pairs with the enable in
+ath11k_pcic_start().
 
-With a single MSI vector, ath11k_pci_probe() sets the affinity hint of
-that vector before the IRQs are requested, and __free_irq() warns when
-it frees an IRQ whose hint is still set. Apply the CPU0 affinity before
-the IRQs are requested and set the hint once they are. As
-irq_set_affinity_and_hint() did, go on when the MSI controller cannot
-set the affinity: the vector then cannot move to another CPU either.
-
-Fixes: 7f4beda2ba03 ("ath11k: pci: add HAL, CE and core initialisation")
-Fixes: d4ecb90b3857 ("ath11k: enable DP interrupt setup for QCA6390")
+Fixes: d455e805de70 ("wifi: ath11k: rearrange IRQ enable/disable in reset path")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: set the affinity hint only after the IRQs are requested, as
-    __free_irq() warns on an IRQ whose hint is set; reuse one helper to
-    free a DP group (Sashiko). An affinity failure no longer fails probe.
+v2: WoW suspend and resume use hif ops of their own instead of reading
+    ATH11K_FLAG_CRASH_FLUSH, which is set asynchronously; Fixes now
+    d455e805de70, which added the CE IRQ disable of a recovery (Sashiko).
 
- drivers/net/wireless/ath/ath11k/pci.c  | 27 ++++++++------
- drivers/net/wireless/ath/ath11k/pcic.c | 50 ++++++++++++++++----------
- 2 files changed, 48 insertions(+), 29 deletions(-)
+ drivers/net/wireless/ath/ath11k/ahb.c |  6 ++++--
+ drivers/net/wireless/ath/ath11k/hif.h | 19 +++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/wow.c |  4 ++--
+ 3 files changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/pci.c b/drivers/net/wireless/ath/ath11k/pci.c
-index a163168f36176..2668472fda192 100644
---- a/drivers/net/wireless/ath/ath11k/pci.c
-+++ b/drivers/net/wireless/ath/ath11k/pci.c
-@@ -943,7 +943,7 @@ static int ath11k_pci_set_irq_affinity_hint(struct ath11k_pci *ab_pci,
- 	if (test_bit(ATH11K_FLAG_MULTI_MSI_VECTORS, &ab_pci->ab->dev_flags))
- 		return 0;
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
+index 27d01411b6e9c..39505072072c4 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.c
++++ b/drivers/net/wireless/ath/ath11k/ahb.c
+@@ -828,8 +828,10 @@ static const struct ath11k_hif_ops ath11k_ahb_hif_ops_wcn6750 = {
+ 	.power_up = ath11k_ahb_power_up,
+ 	.suspend = ath11k_ahb_hif_suspend,
+ 	.resume = ath11k_ahb_hif_resume,
+-	.ce_irq_enable = ath11k_pci_enable_ce_irqs_except_wake_irq,
+-	.ce_irq_disable = ath11k_pci_disable_ce_irqs_except_wake_irq,
++	.ce_irq_enable = ath11k_pcic_ce_irqs_enable,
++	.ce_irq_disable = ath11k_pcic_ce_irq_disable_sync,
++	.wow_ce_irq_enable = ath11k_pci_enable_ce_irqs_except_wake_irq,
++	.wow_ce_irq_disable = ath11k_pci_disable_ce_irqs_except_wake_irq,
+ };
  
--	return irq_set_affinity_and_hint(ab_pci->pdev->irq, m);
-+	return irq_update_affinity_hint(ab_pci->pdev->irq, m);
+ static int ath11k_core_get_rproc(struct ath11k_base *ab)
+diff --git a/drivers/net/wireless/ath/ath11k/hif.h b/drivers/net/wireless/ath/ath11k/hif.h
+index 017fed1b4bd15..77e6193bf1996 100644
+--- a/drivers/net/wireless/ath/ath11k/hif.h
++++ b/drivers/net/wireless/ath/ath11k/hif.h
+@@ -30,6 +30,8 @@ struct ath11k_hif_ops {
+ 				u32 *msi_addr_hi);
+ 	void (*ce_irq_enable)(struct ath11k_base *ab);
+ 	void (*ce_irq_disable)(struct ath11k_base *ab);
++	void (*wow_ce_irq_enable)(struct ath11k_base *ab);
++	void (*wow_ce_irq_disable)(struct ath11k_base *ab);
+ 	void (*get_ce_msi_idx)(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx);
+ 	void (*coredump_download)(struct ath11k_base *ab);
+ };
+@@ -46,6 +48,23 @@ static inline void ath11k_hif_ce_irq_disable(struct ath11k_base *ab)
+ 		ab->hif.ops->ce_irq_disable(ab);
  }
  
- static int ath11k_pci_probe(struct pci_dev *pdev,
-@@ -1096,16 +1096,20 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto err_pci_disable_msi;
++/* A WoW suspend keeps the CE that wakes the host armed on a bus that has one */
++static inline void ath11k_hif_wow_ce_irq_enable(struct ath11k_base *ab)
++{
++	if (ab->hif.ops->wow_ce_irq_enable)
++		ab->hif.ops->wow_ce_irq_enable(ab);
++	else
++		ath11k_hif_ce_irq_enable(ab);
++}
++
++static inline void ath11k_hif_wow_ce_irq_disable(struct ath11k_base *ab)
++{
++	if (ab->hif.ops->wow_ce_irq_disable)
++		ab->hif.ops->wow_ce_irq_disable(ab);
++	else
++		ath11k_hif_ce_irq_disable(ab);
++}
++
+ static inline int ath11k_hif_start(struct ath11k_base *ab)
+ {
+ 	return ab->hif.ops->start(ab);
+diff --git a/drivers/net/wireless/ath/ath11k/wow.c b/drivers/net/wireless/ath/ath11k/wow.c
+index d6c2725903cc3..04e7a1961fb8a 100644
+--- a/drivers/net/wireless/ath/ath11k/wow.c
++++ b/drivers/net/wireless/ath/ath11k/wow.c
+@@ -747,7 +747,7 @@ int ath11k_wow_op_suspend(struct ieee80211_hw *hw,
+ 	ath11k_dp_stop_shadow_timers(ar->ab);
  
--	ret = ath11k_pci_set_irq_affinity_hint(ab_pci, cpumask_of(0));
--	if (ret) {
--		ath11k_err(ab, "failed to set irq affinity %d\n", ret);
--		goto err_pci_disable_msi;
--	}
-+	/* The single MSI vector goes to CPU0 before request_irq(), see
-+	 * ath11k_pci_config_msi_data() below. Its affinity hint is set once
-+	 * the IRQs are requested, as __free_irq() in their unwind wants none.
-+	 * As with irq_set_affinity_and_hint() before, an MSI controller that
-+	 * cannot set the affinity fails this, and the vector stays where it
-+	 * is: it cannot move to another CPU either.
-+	 */
-+	if (!test_bit(ATH11K_FLAG_MULTI_MSI_VECTORS, &ab->dev_flags))
-+		irq_set_affinity(pdev->irq, cpumask_of(0));
+ 	ath11k_hif_irq_disable(ar->ab);
+-	ath11k_hif_ce_irq_disable(ar->ab);
++	ath11k_hif_wow_ce_irq_disable(ar->ab);
  
- 	ret = ath11k_mhi_register(ab_pci);
+ 	ret = ath11k_hif_suspend(ar->ab);
  	if (ret) {
- 		ath11k_err(ab, "failed to register mhi: %d\n", ret);
--		goto err_irq_affinity_cleanup;
-+		goto err_pci_disable_msi;
+@@ -790,7 +790,7 @@ int ath11k_wow_op_resume(struct ieee80211_hw *hw)
+ 		goto exit;
  	}
  
- 	ret = ath11k_hal_srng_init(ab);
-@@ -1126,6 +1130,12 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
- 		goto err_ce_free;
- 	}
+-	ath11k_hif_ce_irq_enable(ar->ab);
++	ath11k_hif_wow_ce_irq_enable(ar->ab);
+ 	ath11k_hif_irq_enable(ar->ab);
  
-+	ret = ath11k_pci_set_irq_affinity_hint(ab_pci, cpumask_of(0));
-+	if (ret) {
-+		ath11k_err(ab, "failed to set irq affinity hint %d\n", ret);
-+		goto err_free_irq;
-+	}
-+
- 	/* kernel may allocate a dummy vector before request_irq and
- 	 * then allocate a real vector when request_irq is called.
- 	 * So get msi_data here again to avoid spurious interrupt
-@@ -1159,9 +1169,6 @@ static int ath11k_pci_probe(struct pci_dev *pdev,
- err_mhi_unregister:
- 	ath11k_mhi_unregister(ab_pci);
- 
--err_irq_affinity_cleanup:
--	ath11k_pci_set_irq_affinity_hint(ab_pci, NULL);
--
- err_pci_disable_msi:
- 	ath11k_pci_free_msi(ab_pci);
- 
-diff --git a/drivers/net/wireless/ath/ath11k/pcic.c b/drivers/net/wireless/ath/ath11k/pcic.c
-index 2259adc3bbdc6..b3f6bb5d24e67 100644
---- a/drivers/net/wireless/ath/ath11k/pcic.c
-+++ b/drivers/net/wireless/ath/ath11k/pcic.c
-@@ -317,32 +317,41 @@ void ath11k_pcic_get_ce_msi_idx(struct ath11k_base *ab, u32 ce_id, u32 *msi_idx)
- }
- EXPORT_SYMBOL(ath11k_pcic_get_ce_msi_idx);
- 
--static void ath11k_pcic_free_ext_irq(struct ath11k_base *ab)
-+static void ath11k_pcic_free_ext_irq_grp(struct ath11k_base *ab,
-+					 struct ath11k_ext_irq_grp *irq_grp)
- {
--	int i, j;
-+	int j;
- 
--	for (i = 0; i < ATH11K_EXT_IRQ_GRP_NUM_MAX; i++) {
--		struct ath11k_ext_irq_grp *irq_grp = &ab->ext_irq_grp[i];
-+	for (j = 0; j < irq_grp->num_irq; j++)
-+		free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
- 
--		for (j = 0; j < irq_grp->num_irq; j++)
--			free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
-+	netif_napi_del(&irq_grp->napi);
-+	free_netdev(irq_grp->napi_ndev);
-+}
- 
--		netif_napi_del(&irq_grp->napi);
--		free_netdev(irq_grp->napi_ndev);
--	}
-+static void ath11k_pcic_free_ext_irq(struct ath11k_base *ab)
-+{
-+	int i;
-+
-+	for (i = 0; i < ATH11K_EXT_IRQ_GRP_NUM_MAX; i++)
-+		ath11k_pcic_free_ext_irq_grp(ab, &ab->ext_irq_grp[i]);
- }
- 
--void ath11k_pcic_free_irq(struct ath11k_base *ab)
-+static void ath11k_pcic_free_ce_irqs(struct ath11k_base *ab, int max_idx)
- {
- 	int i, irq_idx;
- 
--	for (i = 0; i < ab->hw_params.ce_count; i++) {
-+	for (i = 0; i < max_idx; i++) {
- 		if (ath11k_ce_get_attr_flags(ab, i) & CE_ATTR_DIS_INTR)
- 			continue;
- 		irq_idx = ATH11K_PCI_IRQ_CE0_OFFSET + i;
- 		free_irq(ab->irq_num[irq_idx], &ab->ce.ce_pipe[i]);
- 	}
-+}
- 
-+void ath11k_pcic_free_irq(struct ath11k_base *ab)
-+{
-+	ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
- 	ath11k_pcic_free_ext_irq(ab);
- }
- EXPORT_SYMBOL(ath11k_pcic_free_irq);
-@@ -636,11 +645,7 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
- 			if (ret) {
- 				ath11k_err(ab, "failed request irq %d: %d\n",
- 					   vector, ret);
--				for (n = 0; n <= i; n++) {
--					irq_grp = &ab->ext_irq_grp[n];
--					free_netdev(irq_grp->napi_ndev);
--				}
--				return ret;
-+				goto fail_irq;
- 			}
- 		}
- 		ath11k_pcic_ext_grp_disable(irq_grp);
-@@ -649,11 +654,13 @@ static int ath11k_pcic_ext_irq_config(struct ath11k_base *ab)
- 	return 0;
- fail_irq:
- 	/* i ->napi_ndev was properly allocated. Free it also */
-+	/* the IRQs from j on are not requested */
-+	irq_grp->num_irq = j;
- 	i += 1;
- fail_allocate:
- 	for (n = 0; n < i; n++) {
- 		irq_grp = &ab->ext_irq_grp[n];
--		free_netdev(irq_grp->napi_ndev);
-+		ath11k_pcic_free_ext_irq_grp(ab, irq_grp);
- 	}
- 	return ret;
- }
-@@ -684,8 +691,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
- 
- 		msi_data = (msi_data_idx % msi_data_count) + msi_irq_start;
- 		irq = ath11k_pcic_get_msi_irq(ab, msi_data);
--		if (irq < 0)
-+		if (irq < 0) {
-+			ath11k_pcic_free_ce_irqs(ab, i);
- 			return irq;
-+		}
- 
- 		ce_pipe = &ab->ce.ce_pipe[i];
- 
-@@ -698,6 +707,7 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
- 		if (ret) {
- 			ath11k_err(ab, "failed to request irq %d: %d\n",
- 				   irq_idx, ret);
-+			ath11k_pcic_free_ce_irqs(ab, i);
- 			return ret;
- 		}
- 
-@@ -708,8 +718,10 @@ int ath11k_pcic_config_irq(struct ath11k_base *ab)
- 	}
- 
- 	ret = ath11k_pcic_ext_irq_config(ab);
--	if (ret)
-+	if (ret) {
-+		ath11k_pcic_free_ce_irqs(ab, ab->hw_params.ce_count);
- 		return ret;
-+	}
- 
- 	return 0;
- }
+ 	ret = ath11k_dp_rx_pktlog_start(ar->ab);
 -- 
 2.53.0
 
