@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720770;
-	b=XKSytxzJHTCO8NQ+lO/sl7Mhwg7z+D08GY8ZYRapOr1BxNo0DS95xC7haN4/ugFh2+ep
-	 P11dd488MFAWKcViTDW6EwN14/XE2ET9XgMkWMVJO4bel7FHJzE76GnoytGIGYPGTuK+r
-	 R/4Xk/VpUTU0QqJPNtJmC1THXXhylThcKN/1j4xz025e9puANyvShDNcc8uWm74XW1/eH
-	 62Q5E6y/XXxfgoGH47aAWSAQUtqa+kPwcVpsH2MhG+ca8wRfR4h96krzao6SQLmdi9j0f
-	 vX/Zy7pa50z/44B90Sa5n0Al9nh+f57DlwV1jOLI0HB3oTwFMcGjXyc1XEzmBmQ2BIQ==
+	t=1797720798;
+	b=gnc6n6G4ZEdM5ZjFmB0r1XTAEbEjAVoy1phrtsP2YYpqjNIt0X/Wt8nhV+IQzaN2rGWQ
+	 LuJtMHEmfSjA4J9ulbWmC8ZuWr2Pf+knGIEaw/nwkXHfdQVpWWsk7ZhsRIeKx0apTeZY+
+	 jJBeP4NxmdJ7X36l41D/kAofupT7Oj3RHV/xnAWtdFweVCb8ynSwW3O73JXipJ5Ya58Gu
+	 CNcqIZwYuGebg3uQ1yFye3dumkZ7tggRYAYI1fOZCfRqYXWiQWwdXs+EALWJhiyFlRkB+
+	 p5Zg2pmq9K0neUXA2ProOYxN+23nxq23JP46GqOrAtBxKU57V1ptCrpcwTQWfY+QeTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720770;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=olgFj9AE9TrSFFuz5ALXYpGmX5dJ8x1+B/pHWQTRB6w=;
-	b=kR9xQD6wNAveyKWFcG5WoZx1Pz27ZgSMRhe8wB/IO++Tp5J+UIxSiV8bP3+y1rP64R0k
-	 rXAtNp2fpUBIkm89YTqqz2GkeFeh0Aat9y3fB3wswAFTYJqdd7cfZ0CivJ9V/6hG+TMP1
-	 65c3lymq4w02k3FG2utDjCKzl85B0gEwBdtdpNY/UElctqNB+cP4QAi/iXqXObhBlQyVb
-	 FMxBG//d/fVO0CZFpUdH5T9G2jYCUXEICGp+W31DZgOwm4uCr+IOJNB8fwB2fU7qRCBqn
-	 A+EKnPVwdGJi0Moi97wi/S2rehV9n/5reMsdOb96o381SnkGvYFmXNCbECwYSLpsVvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yDfdn6gdTNlrZ2E9EGZDdu/TKU+lSBxPYeg3iaBpVOA=;
+	b=CnDiA1iUTIrHnecJPRNBXox01KFshIlq/BpcI6rjd/mJSvEkja+X+s/zuwcbbqT871R3
+	 7Z2sAv/y3LmYkGHx8m0XEJVya3w0pC5NK73MJqGlLBadghEddirfuIllSQWLKYK8JTjlm
+	 fzgibd4Fa49p7vat5H+xTbb5wyCzGEJz/HFMUnVSliEXK25lhpFDKik9uu/zsG4ycWvwi
+	 3epKnb+dF6F9PHqzaaiZmJFB+xbD2U50fqV/At4Ehqa6m5DTZVRrxFT0G3TR9ds5+2YiF
+	 oXM4BRJnoXSuWWROyheA1wYI/nWG8GmPlzPK3ORbgE2xW7DOcHKvflbgJ6nmkv6WoFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+W7V5jr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHkX3g1L;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D6C606A32F;
-	Sat, 19 Dec 2026 22:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08550606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08550606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+W7V5jr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0D421F000D9;
-	Sat, 19 Dec 2026 22:52:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797720769;
-	bh=olgFj9AE9TrSFFuz5ALXYpGmX5dJ8x1+B/pHWQTRB6w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V+W7V5jry2rkbWSlLd13mYUtUGhzgb8qOfnk3WreBYcSUXqZbRPhjXfLh5IOz4ByH
-	 1QyW0eBc3WKeGMRYK/TgulL7eXmny0MQAyokSWOI8Nfjdr2rkYPkCAhaAPgIVstjYm
-	 qBvAyM3qLcAbW1dX1+uFzPWbimg+H6nLywNgxKf/P754D65Z2bLFAfZoS766ExkG0l
-	 e2i0ZxdOEyoHph1C5BX4M3oI4q8DOyR3vUvQbtNk+mUpxFAkcoVfmuHKJMBINBi6CP
-	 iJIzuaFFkchF9s5WYZu8NWaXDa/caoRzB0ooRVGvJ8qyGS/Q4isiXGJn2XmkyDUhHt
-	 wsS2Z4z9nHpog==
-Date: Sat, 19 Dec 2026 23:52:44 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Amir Goldstein <amir73il@gmail.com>
-Cc: Josef Bacik <josef@bacik.io>, Christoph Hellwig <hch@infradead.org>, 
-	Miklos Szeredi <miklos@szeredi.hu>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Jan Kara <jack@suse.cz>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
-	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 2/9] ovl: expand fsync mount options
-Message-ID: <20261219-zeltlager-distanz-aussicht-d0de8d1354ae@brauner>
-References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
- <20261211-b4-ovl-containerized-sync-v8-2-38df60ef4bec@bacik.io>
- <ayTp19lVds3Ih1lF@infradead.org>
- <1797586802.7e8df8ff7dcb51c0@bacik.io>
- <CAOQ4uxizP9yS=yitNphPYmWLO4VveRMO6rL3FcvQC5JMyk40Aw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wHkX3g1L
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso3904535e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797720796; x=1798325596; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yDfdn6gdTNlrZ2E9EGZDdu/TKU+lSBxPYeg3iaBpVOA=;
+        b=wHkX3g1LIY8awbr/kx8r1VzZxc1JLLFMMlIsBW5fC31p1LFdc1DC7rUekTb3Vc4jaQ
+         dmR8/Zdfpk/5dS3/iw5p0U7p4NHI79RDTJQCGiHBJyAJ1dCU65Y2o6gJkNTxkga3fzSt
+         K9wGDXS1kcT0BMJfWxS8l407bo2H4T6AEeANcwURAUnw5nfBWbmwu2ffDysnF3BY2oaz
+         cP57IR56tXNLtU5BAqrCsC1lM8ijyOQDtebsxOsL8p4vuNFmwOiG2O/OrH9lEo/65giV
+         2rVDZNwsFclZzA2W/EZijYEsrVpVkD7s42y1YGmEtP6T6fo1dcwUHZK6UHcFHcyalvX0
+         MeLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797720796; x=1798325596;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yDfdn6gdTNlrZ2E9EGZDdu/TKU+lSBxPYeg3iaBpVOA=;
+        b=jg5d/+DlV1vXkC5qmGLJlV2IMPQgFn4EGLZj+lM+rUEaCE+QD/Xqle3RIsq8mYjqbK
+         StTTDPsCzkH1Tyj7F/Up9sNnl1lhnNs4YmBT5CYBzE3FYLGF9N8jOdvYdmkkeiJI5ZO5
+         DN27dWTAH9GHZJ64aYxKYCHXQ2FBdBRq8P/IEB+kDN/lpkJmgWlspiHIs4vzWm7X9xy9
+         p9f+YxPxZkpolvk3fEUgI8jsWDr+g3qqY9iXve2CBWspsz39LCel0g65ocBuGMAtB6C6
+         WKqUK0VcpIKwMJd+C/A2wnf+rssg+v5Bpmb8o134PUI2m2SAJ/2HR1XTVJ/megU4WH6O
+         ufmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1arXy7FGNJX8vg2GfB1/8ovgogmj8fuMSO0HFaRO85oQ42tDL13xFfMoy8a9E6sjqnWvSxqOcVm6ALEI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSKO2z7omOWpOz8jOCwmbgSiQpTEdkp8vhK+xiQoqnZ7jaV4Gj
+	yFWOG3yFQcVJlqRA2mbq/2/wUD94L18qZWkbkcoKqg8m2TMPRouKaxbO
+X-Gm-Gg: AZFdTZcPosKEiOMpS+ndaTJsmVe/nxmmqVnS2us6OynBlFcxUsaCL6ISsPlwjNJmN+y
+	74GmC9pAGKsJ+3IymRnhpvafLE0GIMcrYyP57qzYvy0uiOJJKzszutDr7t5Woqr+606jyc56qzS
+	qJg89YDvpjGqdrbTHh3+l0VrIfJxPz9Y9mKJk/3iN7yX88Eq7SGR6GwgLThKynhsuu2GuvZp0p1
+	l/+Y8nLZeKBEKqttyVzCew2IOQR4t27aXMBGFkWmkTcwMEHPDB0yyNh70JS5DyXpGAdPqxzztJR
+	h96waX4Yh0jspQ0v+vviRilq44O3RrJ0qmvOjCPmbLKFgbh390JTEkcLjRqlFmgW3Uho7xQF5pb
+	Y5Q6eX9YFT6Ni9ebS5sSI1uxvaAUms5uWnDCJd07uBBzzHbfczEEaIfpIgHCjxBuso2CFXX3fmf
+	Ay5wbUGNqCbXnXyUoTF+AY4ugjwEZkMZgas3EM3AGfubr2KPt0WILzsfVNJA51ijzzOqx8uSRjX
+	iSxMvKZ+JRwpVS8R6SRak62knS/zSnC3mG6oDOlYfT9YQs38pMxwYietD+tqGEs2ZyhzKHc95bs
+	Ylw3/U/Hslx1cnxkzdPL81LaajbNwwOa4BFcRtpdNasuEKKDJZ5H6BozJy69y2SCWLr4
+X-Received: by 2002:a05:600c:8519:b0:4bd:b0d0:3926 with SMTP id 5b1f17b1804b1-4bdb24f8046mr47434555e9.4.1797720796247;
+        Sat, 19 Dec 2026 14:53:16 -0800 (PST)
+Received: from [10.31.103.171] ([37.167.135.247])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3704aaasm174692085e9.1.2026.12.19.14.53.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 14:53:15 -0800 (PST)
+Message-ID: <7f201fb2-a4c1-4043-ae4e-0088a75ec0c8@gmail.com>
+Date: Sat, 19 Dec 2026 23:53:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,38 +92,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: i801: Add Dell Latitude E5510 to accelerometer
+ allowlist
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: jdelvare@suse.com, andi.shyti@kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261107222911.36830-1-luc.bertho.kernel@gmail.com>
+ <axswrTeuVHPLjFzF@shikoro> <ayUdM1lltr8CJVOQ@shikoro>
+Content-Language: fr
+From: Luc Bertho <luc.bertho.kernel@gmail.com>
+In-Reply-To: <ayUdM1lltr8CJVOQ@shikoro>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAOQ4uxizP9yS=yitNphPYmWLO4VveRMO6rL3FcvQC5JMyk40Aw@mail.gmail.com>
 
-On Fri, Dec 18, 2026 at 09:01:45PM +0100, Amir Goldstein wrote:
-> On Fri, Dec 18, 2026 at 3:30 PM Josef Bacik <josef@bacik.io> wrote:
-> >
-> > On Fri, Dec 18, 2026 at 12:07:51AM -0800, Christoph Hellwig wrote:
-> > > Leaving the knowlede of file system implementation details that can
-> > > change to the users is a horrible interface.  At very least there
-> > > should be a file_system_type flag that the auto behavior could be keyed
-> > > off on.
-> >
-> 
-> A file_system_type flag would be wrong for example f2fs with checkpoint=disable,
-> whose ->sync_fs() persists nothing, so it needs to be an SB_I_ flag.
-> 
-> > Yeah, we had this conversation a while ago, and sort of ended up with a
-> > "play stupid games, win stupid prizes" thing, since encoding "this
-> > syncfs does this specific thing" felt kinda silly. But I'm happy to wire
-> > that up and we can argue about that first, then come back to this.
-> 
-> Josef,
-> 
-> Your analysis of why ext4 nojournal is eligible vs. why ubifs
-> is not eligible gives the direction for the name of this sb trait.
-> Something like SB_I_SYNCFS_METADATA.
-> 
-> Anyway, if we go that route, which sounds wise, you can
-> have one patch to add the opt-in flag and fs and let this
-> patch use it for auto instead of the RENAME_WHITEOUT
+Hi Wolfram,
 
-I don't like that part of the series as I mentioned on an earlier
-version.
+Please disregard my previous email — I misread the kernel version
+history and got confused about when the file was moved. You are
+of course completely right!
+
+Thank you again for pointing me to dell-lis3lv02d.c. I will send
+the updated patch to the platform-driver-x86 maintainers right away.
+
+Best regards,
+Luc
+
+Le 18/12/2026 à 12:46, Wolfram Sang a écrit :
+> On Fri, Dec 11, 2026 at 12:07:25AM +0100, Wolfram Sang wrote:
+>> On Sat, Nov 07, 2026 at 11:29:11PM +0100, Luc Bertho wrote:
+>>> Add the Dell Latitude E5510 to the i2c-i801 driver's allowlist for the
+>>> LIS3LV02D accelerometer. This model features the same accelerometer setup
+>>> as neighboring Latitude models, enabling proper sensor initialization and
+>>> functionality on kernels ranging from 5.15, 6.1 up to 6.12+.
+>> Useful, but with 6.13 this code has moved to
+>> drivers/platform/x86/dell/dell-lis3lv02d.c. E5510 is still missing, so
+>> adding it there is still a valuable contribution. Do you want to send an
+>> updated patch?
+> But if you prefer, I can also create such a patch adding contribution to
+> you.
+>
