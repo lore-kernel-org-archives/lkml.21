@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695559;
-	b=BD5ycv1xAP+2I8/kaH6WUkXZyH0ytCrtqS4YWowmJX6XtJiu9bVvjoHs7zjt9N50DxCR
-	 4q6es5QAbOVb/QQGP0ZtFharKmAFBXvryTO1WM6lxI8FwdptSlu/J8uOkw5+GQdVxl0sV
-	 Hpw4jT0F4ZEQ+oWubKclSrX84BVopkwLftJ9DjEIPqB76zwOM4MRDjDZT6ZoPIIgsi5GU
-	 /iDqvNUVMlsaa+44afPsW9/aD8dG25XJr8NJFVZpWvsmeFNBOtYYhPyQKpPO7fNMgQUyY
-	 wnoCYghQ8tb62b82p5184flcNfa+tgXjzLt9t6zZDyJE+p01uuOApKwsucfTWPrCoXQ==
+	t=1797695563;
+	b=Mi7rxWbKB8NHaQh2+cKvPql0a00D0l5t1Gk7wupV1YePvMKZSrxd7k1lI+zlsJbPz95H
+	 kXr1h9xPR9HWRA8d8DX/e2C0C6MnoRcQdomISkNw9AotvR8k3IZb4BZ3AJnluuRfa+mjU
+	 DA3iz+2Ax4bww13lkK8bTAKeX9xvh4GfyE3KlOkFK/lrloN2rBtkkMqSyiC2xgoIexI36
+	 TMvGYQ6YNn/6pTqp1huFTTBG9m2HWrDJZ2tduiyWwZ3LcqiDimkKf2sIubv8BfUgtqIYX
+	 FWj8pMOeJ/rPuqk/urueXr5MkQ30Sqb8a+TWECBcZM2IcQz9AC1ZbgTL2JLhJbT/Wkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695563;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XlGIQK29aWj115en/T4y9r0xqJGQMMWp8iakS7ddtvs=;
-	b=1SjxzfqXIYNYOHhX/JI9eZbpuifto/toRDZV7Wms6y+v4VNsY8DC6jkkDjA2eXFjLcgp
-	 RuGyvbaJc71dYPaCDgmXvkJxM96KQzlZbeb3lDXgWiq7wkX+e8aJmgIAAk7HgOac7Xk5t
-	 F7qfpQ0XDYy6ZwWLNsoE4CEDW1pkp0tEUE/SlVypWuiUAhfu+P4OAmX5vS5awfavB15l0
-	 YG50R4sIirRn8hXZ5vdRxFccXse8ypbXRiYxF8X9P3RUcFjyO0C5tZDQjUnkhr0TEVOUD
-	 C6P0HCnjWytzAggxigCrTs0Z24TR1fx0Ch3qHjO6ermEvL4E7SZBt04aQ4Xda2T1Cvw==
+	bh=ahBpHLrCyY7L0RWErhiUcp6mxP2l1Lawtd6yKB9PlYI=;
+	b=hxG0VWCyPKFS3Ll5gWG7wKe0VYXYmZ+eL2R8aux204TPlbcqw5lqj3MDbrIeAKi0Q8Ew
+	 hNIoLq/5WTWOwHnDTBOq1DYFS37kkPT2cOnmqVtCbZDLGtMco5wYy+i9BEWKlNoTRwNmB
+	 qzZGWzHCWIAiw0FnwRELLUIceru8OxiyXevVyeAJUmtVGaO586qEVSXwYOLkzzIu+vLAc
+	 NU3tLD8yUVd1W8vxZxY+VaNALXN/7CL9NhGEYm5bFOgCC0ls068q5BbTnrCydycfGX1LC
+	 MwRJlCZnmA96M4JvZzMdKMak75YNqYII7t2Lirpy8jt5EJJZhLYcWfIF9PE1DTckCAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="q/czmpRq";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=F5MrdCBp;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95127606A337;
-	Sat, 19 Dec 2026 15:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95127606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569FE606A6A1;
+	Sat, 19 Dec 2026 15:52:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 569FE606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=q/czmpRq
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=F5MrdCBp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695552;
-	bh=XlGIQK29aWj115en/T4y9r0xqJGQMMWp8iakS7ddtvs=;
+	s=smtpout1; t=1797695554;
+	bh=ahBpHLrCyY7L0RWErhiUcp6mxP2l1Lawtd6yKB9PlYI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=q/czmpRqAGCe7Gd+YS6wA7iGhnBPEkANxoozI+AmJmtSPFEop/DWxOihcyhjTi1+8
-	 tXVivOFjjizgryEhGjbfLFoSNe/EflA2jUCbxN0wLC2s0PUOOcOsKSxkwBXjjRjn5i
-	 Bnh5xgcmImrjnpenjWMmRTuVDtm6yLFVc5Nq11t03rXP9RKtSxyU9+dWyKNJe3V2RZ
-	 brDqMPDSwoEibK59QeWoQC06JqkYxdc1bpvieXxW5FaqL3IByz2bPH4oQNDc/ZLQY4
-	 bQepXBBlEa3MDVnt4m6JO4fSmdYxBNuKAD0owbEWVL86i2YMSbya1TE5CMX663DJqa
-	 3m3RpeTECpE5A==
+	b=F5MrdCBpgC8wUgNIaXm5knWnpCSK+GfZheEJCWzuFOUotrrzCqO9x1zQnBmub8on/
+	 rAtVnEKVti48CxGxIQen+k+0/zKz76wQKOJfE3UEK7cR545WRsCinK870kEvzz45Qd
+	 yQdX5VYwv04GkcslqwrDmqYZ+vebKWcEi8qgI+ZyNh0Opo0MJ90MLzHGvVRCCperCo
+	 OPlH3tPuDmIKZnaxe0ynt4lJI4R1KkYkgcbT7hTzzeuehKfJmHQ7SSG15/W7X72+HK
+	 Wc1wRA9iV1v8JZAoOhBgDr7MAz9VPQbfFAa4Chf+rGtHroTrSyYknn+yoVag342RmY
+	 fQSxct3J8cPUA==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DH71DnzjLW;
-	Sat, 19 Dec 2026 10:52:31 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DL0Qcdzj9V;
+	Sat, 19 Dec 2026 10:52:34 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 03/15] rcu_txn: Add CONFIG_DEBUG_RCU_TXN
-Date: Sat, 19 Dec 2026 10:52:16 -0500
-Message-ID: <20261219155230.1085431-4-mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v2 07/15] rcu_txn: Test local transactions from several CPUs and from hardirq
+Date: Sat, 19 Dec 2026 10:52:20 -0500
+Message-ID: <20261219155230.1085431-8-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
@@ -101,1082 +101,1955 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A pseudo-transaction relies on its caller to exclude other writers.  It
-cannot notice when the caller does not.  Two writers racing on a slot
-corrupt it silently.  Add an option that checks this contract.
+A CPU's task, softirq and hardirq contexts share one pool of
+descriptors.  Each may hold a local handle, and each may steal.  So a
+hardirq can take or steal descriptors while the task holds one, or while
+the task is within a commit.  Readers may also run in NMI.  The tests of
+local transactions cover none of this.  They steal on one CPU at a time,
+from task context, and none reads from NMI.
 
-The engine does not know how the caller excludes writers.  It has no
-object per data structure in which to record an owner.  So the checks
-use the two objects that exist: the handle and the slot.
+Add twelve tests.  The comment above each test has its steps.
 
-The handle records the task that initialized it.  It also records the
-context level of that call: task, softirq, hardirq or NMI.  Every later
-call on the handle must come from that task, at that level.  The level
-catches an interrupt handler that drives the handle of the task it
-interrupted: current is the same task there.
+These two tests steal on several CPUs at once:
 
-A transaction is part of the work of one thread, or of one interrupt
-handler.  No user needs to hand it over to another context.  The rule
-also keeps the reclaim of descriptors simple.  The per-CPU pools of
-local transactions, later in this series, rely on it.  A local handle
-gives its descriptor back to the pool of its CPU.  Each context level of
-a CPU holds at most one local handle, so a steal finds all the other
-descriptors of the pool.
+ - local_steal_waits_all: a writer on every CPU but one commits twice
+   what its pool holds, so it steals.  The steals overlap.  Each one
+   waits for one resolve section, held open on the remaining CPU.
+ - local_concurrent (slow): local_reuse with a writer bound to each CPU,
+   up to eight.  Four readers read the slots of every writer.
 
-A second writer leaves a trace in the slot.  The option warns when:
+A pool marks a batch queued with interrupts disabled.  It calls
+call_rcu_hurry() on that batch only after it has restored the interrupt
+state.  If its caller ran with interrupts enabled, a hardirq can run
+between the two steps.  That hardirq finds the batch queued, but its
+callback not yet queued.  The IPI storm of local_irq_storm seldom hits
+this window: in one run, a pool queues a batch only a few tens of times.
+So __rcu_txn_local_set_window_hook(), for KUnit only, sets a function
+that the pool calls at that point.  The two window tests use it to run a
+hardirq there each time.  Without CONFIG_KUNIT, the hook adds no code.
+With it, each queued batch costs one load-acquire and one test.
 
- - a slot being recorded or installed to holds a proxy;
- - rcu_txn_load() finds a proxy in a slot that the transaction has not
-   recorded;
- - at install, and at the commit of a single record, a slot no longer
-   holds the recorded old value;
- - at settle, a slot no longer holds the proxy that was installed.
+These six tests run a hardirq on the CPU of a task that uses its pool:
 
-The slot checks are best effort.  A store by another writer between the
-check's load and the commit's own store is not reported.  The option
-does not turn the commit's stores into compare-and-swaps.  A debug build
-would then order them more strongly than a default build, and could hide
-an ordering bug.
+ - local_irq: the task holds a local handle.  A hardirq steals.  The
+   commit of the task then succeeds.
+ - local_irq_storm (slow): the task commits in a burst.  IPIs from
+   another CPU interrupt it, until 50000 of them have run.  Each IPI
+   commits in hardirq context.  This is the only test in which a hardirq
+   commits at an arbitrary point of a commit of the task.  It uses IPIs
+   because, when KUnit runs at boot, hrtimers may still fire only once
+   per tick.
+ - local_window_retire: the task reaches the window from its commit.  In
+   one round, the hardirq steals the descriptors of the queued batch and
+   uses them again.  In the other round, it commits twice, and must
+   queue the other batch.
+ - local_window_take: the same, but the task reaches the window from
+   rcu_txn_init_local().
+ - local_nest: a task, a softirq and a hardirq each hold a local handle
+   on one CPU.  The hardirq steals.  The test is skipped on PREEMPT_RT,
+   where softirq hrtimers run in a thread.
+ - local_wait_irq: a task waits for the resolve sections in a loop.
+   IPIs on its CPU steal, so they wait too, in hardirq context.  Both
+   waits disable interrupts, so an IPI lands between two waits of the
+   task.  An IPI within a wait would spin for ever, and the test would
+   hang.  The sender sends one IPI per wait that the task completed.  So
+   the IPIs do not starve the task in a slow build, such as one with
+   KASAN.
 
-The option also checks how one writer uses the API.  It warns about:
+These three tests check the bounds of a pool:
 
- - a slot recorded twice in one transaction;
- - on a handle declared disjoint, an rcu_txn_load() or an
-   rcu_txn_record_chain() of a slot that is already recorded;
- - an old value given to rcu_txn_record_chain() that is not the pending
-   value of the slot's record.  The caller computed the new value from a
-   stale read;
- - a tag given to rcu_txn_record_chain() that differs from the tag of
-   the slot's record;
- - a value given to rcu_txn_record() or rcu_txn_record_chain() that
-   carries the slot's tag;
- - at install, a tag that is zero or outside RCU_TXN_TAG_MASK;
- - at install, a record whose address has a bit of the tag set.
+ - local_pool_size: the pool of every online CPU holds
+   RCU_TXN_LOCAL_POOL descriptors.
+ - local_exhaust: one more local handle than the pool holds is open.
+   The last one warns, and its commit fails.
+ - local_steal_all: a steal takes back the settled descriptors and those
+   of both batches.  Handles can then hold the whole pool.
 
-Each check reports every occurrence.  A once-only warning would hide the
-violations of every user but the first.  The cost is in the help text:
-two fields per handle, and scans of the records.
+One test reads from NMI:
 
-Each check has a KUnit case that trips it.  One more case runs correct
-transactions and expects no warning.  The cases stage the other writer
-or the other owner by hand, in one task.
+ - nmi_reader: NMIs resolve proxies before the flip and after it.  One
+   NMI also resolves them while it interrupts a resolve section of its
+   CPU.  They must find the old targets before the flip, and the new
+   ones after.  Then they read the slots that their own CPU commits in a
+   burst.  The value of each slot must never go back.  The test needs an
+   x86 local APIC and two CPUs online, and is skipped otherwise.
 
-The KUnit suite has 32 cases at this commit.  It passes on x86_64 under
+Each of these changes to the pool was injected on its own, and the suite
+was run three times.  The kernel had DEBUG_RCU_TXN, without PREEMPT_RT.
+These tests of this patch failed:
+
+ - A commit gives its descriptor back to the pool before it settles its
+   slots: local_irq_storm and local_window_retire, each time.  No other
+   test of the suite failed.
+ - A batch is marked queued only when call_rcu_hurry() is called: both
+   window tests, each time.
+ - A steal leaves a queued batch alone: both window tests, local_exhaust
+   and local_steal_all, each time.
+ - call_rcu_hurry() is skipped for a batch that a steal emptied: both
+   window tests, each time.
+ - A steal does not wait: local_steal_waits_all, each time.  Its reader
+   resolves the proxies to the targets of a later round.
+ - A batch is reused before its callback ran: local_steal_waits_all,
+   because no steal happens.
+
+__rcu_txn_local_count(), for KUnit only, counts the descriptors of the
+CPU's pool that no handle holds.  local_steal, local_atomic and the new
+tests check that the pool holds RCU_TXN_LOCAL_POOL of them at the end.
+A lost descriptor, or one in two lists, would give another count.
+
+The functions that change the lists of a pool now call
+lockdep_assert_irqs_disabled().  The IPI storm alone seldom catches a
+change made with interrupts enabled.  A change is a few instructions
+long, so an IPI seldom lands within one.  With PROVE_LOCKING, the assert
+catches it the first time such a function runs.
+
+The KUnit suite has 58 cases at this commit.  It passes on x86_64 under
 QEMU/KVM with 4 CPUs.  The kernel has PROVE_LOCKING,
 PROVE_RAW_LOCK_NESTING, DEBUG_ATOMIC_SLEEP and DEBUG_RCU_TXN.  It passes
-with and without PREEMPT_RT.  Without DEBUG_RCU_TXN, the 18 new cases
-are skipped.
+with and without PREEMPT_RT.  With PREEMPT_RT, local_nest is skipped.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- include/linux/rcu_txn.h   | 211 ++++++++++++++++-
- lib/Kconfig.debug         |  16 ++
- lib/rcu_txn.c             |   9 +-
- lib/rcu_txn_internal.h    |  82 +++++++
- lib/tests/rcu_txn_kunit.c | 473 ++++++++++++++++++++++++++++++++++++++
- 5 files changed, 784 insertions(+), 7 deletions(-)
+ lib/rcu_txn.c             |   85 ++-
+ lib/rcu_txn_internal.h    |   20 +
+ lib/tests/rcu_txn_kunit.c | 1523 ++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 1593 insertions(+), 35 deletions(-)
 
-diff --git a/include/linux/rcu_txn.h b/include/linux/rcu_txn.h
-index dee16ee74ce2..7540e8f98b38 100644
---- a/include/linux/rcu_txn.h
-+++ b/include/linux/rcu_txn.h
-@@ -132,11 +132,27 @@
- #include <linux/compiler.h>
- #include <linux/errno.h>
- #include <linux/gfp_types.h>
-+#include <linux/preempt.h>
- #include <linux/rcupdate.h>
- #include <linux/stddef.h>
- #include <linux/string.h>
- #include <linux/types.h>
- 
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+#include <asm/current.h>
-+#endif
-+
-+/*
-+ * RCU_TXN_WARN_ON() is a WARN_ON() that is built with CONFIG_DEBUG_RCU_TXN
-+ * only, like the other contract checks below.  It reports every occurrence.  A
-+ * once-only warning would hide the violations of every user but the first.
-+ */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+# define RCU_TXN_WARN_ON(cond)	WARN_ON(cond)
-+#else
-+# define RCU_TXN_WARN_ON(cond)	BUILD_BUG_ON_INVALID(cond)
-+#endif
-+
- /*
-  * First capacity of an unreserved handle.  With its header, such a descriptor
-  * fits a 256-byte allocation.  A transaction that records more should
-@@ -261,6 +277,11 @@ struct rcu_txn {
- 	gfp_t gfp;			/* for the descriptor */
- 	enum rcu_txn_state state;
- 	bool disjoint;			/* declared slot-disjoint */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+	/* Task and context level that initialized and must drive the handle. */
-+	struct task_struct *owner;
-+	unsigned char owner_ctx;	/* an enum rcu_txn_ctx */
-+#endif
- };
- 
- /*
-@@ -286,6 +307,19 @@ static inline bool rcu_txn_is_proxy(const void *v, unsigned long tag)
- 	return ((unsigned long)v & tag) == tag;
- }
- 
-+/*
-+ * Return true if @v, loaded from a slot transacted under @tag, holds an
-+ * installed proxy.  Unlike rcu_txn_is_proxy(), return false under a zero
-+ * tag.  Every value carries all the bits of a zero tag, so no value can
-+ * be told apart as a proxy.  A zero tag is legal on a slot that no proxy
-+ * is installed to, such as the slot of a single-record commit.  The
-+ * checks must not warn there.
-+ */
-+static inline bool __rcu_txn_holds_proxy(const void *v, unsigned long tag)
-+{
-+	return tag && rcu_txn_is_proxy(v, tag);
-+}
-+
- /*
-  * Recover the record's address from a slot value that holds an installed proxy.
-  *
-@@ -451,6 +485,128 @@ static inline void __rcu_txn_record_settle(struct rcu_txn_record *r)
- 	rcu_assign_pointer(*r->slot, r->ptr[1]);
- }
- 
-+/*
-+ * CONFIG_DEBUG_RCU_TXN: checks of the single-writer contract.
-+ *
-+ * Writers must exclude each other.  The commit has no compare-and-swap at
-+ * install, no conflict detection and no abort.  So two writers on one slot
-+ * corrupt it, and a default build does not detect it.  There is also no
-+ * per-structure object in which to record an owner.  So the checks use the
-+ * two objects that exist:
-+ *
-+ *   - the handle.  Its owner is the task and the context level that
-+ *     initialized it.  The levels are task, softirq, hardirq and NMI.
-+ *     Every later call must run in that task, at that level: reserve,
-+ *     record, record_chain, load, commit and cancel.  So an interrupt
-+ *     handler must not drive the handle of the task that it interrupted.
-+ *
-+ *   - the slot.  Another writer shows in what the slot holds.  The comment
-+ *     of each __rcu_txn_excl_slot_*() helper says what the slot must hold
-+ *     at its step.  The helpers of install and settle are in
-+ *     lib/rcu_txn_internal.h.
-+ *
-+ *     The slot checks are best effort.  A check only sees what the slot
-+ *     holds when it loads the slot.  A store by another writer after that
-+ *     load, and before the commit's own store, is not reported.  The option
-+ *     does not turn the commit's stores into compare-and-swaps.  A debug
-+ *     build would then order them more strongly than a default build, and
-+ *     could hide an ordering bug.
-+ *
-+ * A violation warns.  The owner check and most slot checks name the handle
-+ * or the slot in their report.  The other checks are plain WARN_ON()s, which
-+ * give the file and line only.  Without the option there is no check, and
-+ * the handle has no owner fields.
-+ */
-+
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+
-+/* The context levels of a CPU.  Each one can interrupt those before it. */
-+enum rcu_txn_ctx {
-+	RCU_TXN_CTX_TASK,
-+	RCU_TXN_CTX_SOFTIRQ,
-+	RCU_TXN_CTX_HARDIRQ,
-+	RCU_TXN_CTX_NMI,
-+	RCU_TXN_NR_CTX
-+};
-+
-+/* Return the context level of the caller. */
-+static inline enum rcu_txn_ctx __rcu_txn_ctx(void)
-+{
-+	if (in_nmi())
-+		return RCU_TXN_CTX_NMI;
-+	if (in_hardirq())
-+		return RCU_TXN_CTX_HARDIRQ;
-+	if (in_serving_softirq())
-+		return RCU_TXN_CTX_SOFTIRQ;
-+	return RCU_TXN_CTX_TASK;
-+}
-+
-+static inline void __rcu_txn_excl_claim(struct rcu_txn *t)
-+{
-+	t->owner = current;
-+	t->owner_ctx = __rcu_txn_ctx();
-+}
-+
-+static inline void __rcu_txn_excl_owner(const struct rcu_txn *t,
-+					const char *what)
-+{
-+	WARN(t->owner != current || t->owner_ctx != __rcu_txn_ctx(),
-+	     "rcu_txn %p: %s in a task or at a context level other than the one that initialized the handle -- one transaction is driven end to end by one task, at one context level\n",
-+	     t, what);
-+}
-+
-+/*
-+ * @slot must hold no proxy when it is recorded or installed to.  A proxy there
-+ * is another writer's, in the middle of its commit.  At install, it can also
-+ * be this transaction's own: it then recorded the slot twice.
-+ */
-+static inline void __rcu_txn_excl_slot_free(void __rcu **slot,
-+					    unsigned long tag, const char *what)
-+{
-+	void *v = rcu_access_pointer(*slot);
-+
-+	WARN(__rcu_txn_holds_proxy(v, tag),
-+	     "rcu_txn: slot %p already holds an installed proxy (%p) at %s: another writer is mid-transaction on it, or this transaction recorded the slot twice\n",
-+	     slot, v, what);
-+}
-+
-+/*
-+ * @r's slot must still hold the recorded old value.  A single-record commit
-+ * installs no proxy, so this is its only slot check at commit.
-+ */
-+static inline void __rcu_txn_excl_slot_unchanged(struct rcu_txn_record *r,
-+						 const char *what)
-+{
-+	void *v = rcu_access_pointer(*r->slot);
-+
-+	WARN(v != r->ptr[0],
-+	     "rcu_txn: slot %p holds %p at %s, but %p was recorded as its old value: a concurrent writer changed it, or this transaction recorded the slot twice\n",
-+	     r->slot, v, what, r->ptr[0]);
-+}
-+
-+#else	/* !CONFIG_DEBUG_RCU_TXN */
-+
-+static inline void __rcu_txn_excl_claim(struct rcu_txn *t)
-+{
-+}
-+
-+static inline void __rcu_txn_excl_owner(const struct rcu_txn *t,
-+					const char *what)
-+{
-+}
-+
-+static inline void __rcu_txn_excl_slot_free(void __rcu **slot,
-+					    unsigned long tag, const char *what)
-+{
-+}
-+
-+static inline void __rcu_txn_excl_slot_unchanged(struct rcu_txn_record *r,
-+						 const char *what)
-+{
-+}
-+
-+#endif	/* CONFIG_DEBUG_RCU_TXN */
-+
- /*
-  * Writer side
-  * ===========
-@@ -471,6 +627,7 @@ static inline void rcu_txn_init(struct rcu_txn *t, gfp_t gfp)
- 	memset(t, 0, sizeof(*t));
- 	t->state = RCU_TXN_PREPARE;
- 	t->gfp = gfp;
-+	__rcu_txn_excl_claim(t);
- }
- 
- /*
-@@ -510,6 +667,7 @@ static inline bool rcu_txn_reserve(struct rcu_txn *t, unsigned int cap)
- 		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
- 		return false;
- 	}
-+	__rcu_txn_excl_owner(t, "reserve()");
- 	if (t->records && cap <= t->cap)
- 		return true;		/* already large enough */
- 	return __rcu_txn_resize(t, cap);
-@@ -597,7 +755,7 @@ bool __rcu_txn_grow(struct rcu_txn *t);
-  * back from its final target to an intermediate one.  After the flip, the
-  * first settle stores the first record's new target over the second proxy.
-  * If the second record was computed from the committed value, the first edit
-- * is also lost.
-+ * is also lost.  CONFIG_DEBUG_RCU_TXN warns about it at commit.
-  *
-  * Call this before commit().  On a handle in the OOM state it does nothing.
-  *
-@@ -616,6 +774,11 @@ static inline bool rcu_txn_record(struct rcu_txn *t, void __rcu **slot,
- 		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
- 		return false;
- 	}
-+	/* Neither value may look like a proxy under @tag. */
-+	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(old_ptr, tag));
-+	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(new_ptr, tag));
-+	__rcu_txn_excl_owner(t, "record()");
-+	__rcu_txn_excl_slot_free(slot, tag, "record()");
- 	if (unlikely(t->nr == t->cap) && !__rcu_txn_grow(t))
- 		return false;			/* OOM, now sticky */
- 	r = &t->records[t->nr++];
-@@ -670,7 +833,8 @@ static inline bool rcu_txn_record(struct rcu_txn *t, void __rcu **slot,
-  * adjacent nodes of a list does.
-  *
-  * Recording a slot twice on such a handle breaks the rule of rcu_txn_record(),
-- * with the consequence stated there.
-+ * with the consequence stated there.  CONFIG_DEBUG_RCU_TXN warns about it at
-+ * the offending rcu_txn_load() or rcu_txn_record_chain().
-  *
-  * Call after init and before the first record().  On a handle whose reserve()
-  * failed it does nothing: the failure is sticky, and commit() reports it.
-@@ -685,17 +849,41 @@ static inline void rcu_txn_declare_disjoint(struct rcu_txn *t)
- 	t->disjoint = true;
- }
- 
-+/*
-+ * On a handle declared disjoint, warn when a load or a record targets a slot
-+ * that the transaction has already recorded.  The load would return the
-+ * committed value where its caller expects the pending one, and the record
-+ * would install a second proxy on the slot.
-+ */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+static inline void __rcu_txn_disjoint_check(const struct rcu_txn *t,
-+					    void __rcu **slot, const char *what)
-+{
-+	WARN(t->disjoint && __rcu_txn_scan(t, slot),
-+	     "rcu_txn %p: slot %p is already recorded at %s, on a handle declared disjoint\n",
-+	     t, slot, what);
-+}
-+#else
-+static inline void __rcu_txn_disjoint_check(const struct rcu_txn *t,
-+					    void __rcu **slot, const char *what)
-+{
-+}
-+#endif
-+
- /**
-  * rcu_txn_load() - load a slot as the transaction will leave it
-  * @t: the handle
-  * @slot: the slot
-- * @tag: the slot's proxy tag.  Not used: the caller excludes other writers, so
-- *       the slot holds no proxy to recognize.
-+ * @tag: the slot's proxy tag, used by the debug checks only
-  *
-  * Return the pending new value of the transaction's record for @slot, if it
-  * has one.  Otherwise return the slot's current value.  A handle declared
-  * disjoint always returns the current value.
-  *
-+ * CONFIG_DEBUG_RCU_TXN checks that an unrecorded slot holds no proxy under
-+ * @tag.  A proxy there is another writer's.  This writer's earlier
-+ * transactions settled before their commit() returned.
-+ *
-  * Context: The caller excludes other writers of @slot.
-  * Return: the pending or the current value of @slot, as described above.
-  */
-@@ -705,6 +893,7 @@ static inline void *rcu_txn_load(struct rcu_txn *t, void __rcu **slot,
- 	struct rcu_txn_record *r;
- 	void *v;
- 
-+	__rcu_txn_excl_owner(t, "load()");
- 	/* A consumed handle has no record left: it reads committed values. */
- 	WARN_ON_ONCE(t->state == RCU_TXN_DONE);
- 	if (!t->disjoint) {
-@@ -712,7 +901,9 @@ static inline void *rcu_txn_load(struct rcu_txn *t, void __rcu **slot,
- 		if (r)
- 			return r->ptr[1];	/* our own pending write */
- 	}
-+	__rcu_txn_disjoint_check(t, slot, "load()");
- 	v = rcu_dereference_protected(*slot, 1);
-+	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(v, tag));
- 	return v;
- }
- 
-@@ -729,6 +920,11 @@ static inline bool __rcu_txn_chain(struct rcu_txn *t, void __rcu **slot,
- 	r = __rcu_txn_scan(t, slot);
- 	if (!r)
- 		return rcu_txn_record(t, slot, old_ptr, new_ptr, tag);
-+	RCU_TXN_WARN_ON(r->tag != tag);
-+	/* The caller must have read its own write. */
-+	RCU_TXN_WARN_ON(r->ptr[1] != old_ptr);
-+	/* A tagged value would pass for a proxy once committed. */
-+	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(new_ptr, tag));
- 	r->ptr[1] = new_ptr;		/* committed old preserved */
- 	return true;
- }
-@@ -749,7 +945,7 @@ static inline bool __rcu_txn_chain(struct rcu_txn *t, void __rcu **slot,
-  *
-  * When it updates a record, @old_ptr should be that record's pending value.
-  * A different @old_ptr means that the caller computed @new_ptr from a stale
-- * read.
-+ * read.  CONFIG_DEBUG_RCU_TXN warns about it.
-  *
-  * Context: As rcu_txn_record().
-  * Return: As rcu_txn_record().
-@@ -763,7 +959,9 @@ static inline bool rcu_txn_record_chain(struct rcu_txn *t, void __rcu **slot,
- 		WARN_ON_ONCE(t->state != RCU_TXN_OOM);
- 		return false;
- 	}
-+	__rcu_txn_excl_owner(t, "record_chain()");
- 	if (t->disjoint) {		/* no slot repeats: skip the lookup */
-+		__rcu_txn_disjoint_check(t, slot, "record_chain()");
- 		return rcu_txn_record(t, slot, old_ptr, new_ptr, tag);
- 	}
- 	return __rcu_txn_chain(t, slot, old_ptr, new_ptr, tag);
-@@ -801,6 +999,7 @@ static inline bool __rcu_txn_oom(const struct rcu_txn *t)
-  */
- static inline void rcu_txn_cancel(struct rcu_txn *t)
- {
-+	__rcu_txn_excl_owner(t, "cancel()");
- 	/* A consumed handle must be initialized again before reuse. */
- 	if (WARN_ON_ONCE(t->state == RCU_TXN_DONE))
- 		return;
-@@ -838,6 +1037,7 @@ static inline int rcu_txn_commit(struct rcu_txn *t)
- {
- 	const unsigned int nr = t->nr;
- 
-+	__rcu_txn_excl_owner(t, "commit()");
- 	/* A consumed handle must be initialized again before reuse. */
- 	if (WARN_ON_ONCE(t->state == RCU_TXN_DONE))
- 		return -EINVAL;
-@@ -850,6 +1050,7 @@ static inline int rcu_txn_commit(struct rcu_txn *t)
- 			struct rcu_txn_record *r = &t->records[0];
- 
- 			/* One record: its settle store is the whole commit. */
-+			__rcu_txn_excl_slot_unchanged(r, "commit");
- 			__rcu_txn_record_settle(r);
- 		}
- 		__rcu_txn_release_desc(t);
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index e196a385fc66..0a4ec296cff0 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2892,6 +2892,22 @@ config LIST_PRIVATE_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config DEBUG_RCU_TXN
-+	bool "Debug checks for single-writer RCU pseudo-transactions"
-+	depends on DEBUG_KERNEL && RCU_TXN
-+	help
-+	  Check at run time that the users of <linux/rcu_txn.h> follow its
-+	  contract.  A violation warns.  The main checks look for two writers
-+	  on the same slot.  They are best effort: see the CONFIG_DEBUG_RCU_TXN
-+	  comment in that header.
-+
-+	  This adds two owner fields to every transaction handle.  It adds a
-+	  pairwise scan of the records to every commit of two records or more.
-+	  On a handle declared disjoint, it also scans the records at every
-+	  load and record_chain.
-+
-+	  Say N unless you are debugging a user of RCU pseudo-transactions.
-+
- config RCU_TXN_KUNIT_TEST
- 	tristate "KUnit Test for single-writer RCU pseudo-transactions" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
 diff --git a/lib/rcu_txn.c b/lib/rcu_txn.c
-index efb53d75f161..d5cbeca201de 100644
+index 34f67dd19347..b63e909e4ff2 100644
 --- a/lib/rcu_txn.c
 +++ b/lib/rcu_txn.c
-@@ -118,14 +118,19 @@ void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
- 	struct rcu_txn_record *records = desc->records;
+@@ -20,6 +20,7 @@
+ #include <linux/export.h>
+ #include <linux/hardirq.h>
+ #include <linux/irqflags.h>
++#include <linux/lockdep.h>
+ #include <linux/math.h>
+ #include <linux/overflow.h>
+ #include <linux/percpu.h>
+@@ -316,10 +317,17 @@ struct rcu_txn_local_cpu {
+ 
+ static DEFINE_PER_CPU(struct rcu_txn_local_cpu, rcu_txn_local_cpu);
+ 
+-/* Put @ld on top of @list. */
++/*
++ * Put @ld on top of @list.
++ *
++ * The lists of a pool change only on its CPU, with interrupts disabled.  An
++ * interrupt that changed them in the middle of a change would lose a
++ * descriptor, or give it twice.
++ */
+ static void rcu_txn_local_push(struct rcu_txn_local_list *list,
+ 			       struct rcu_txn_local_desc *ld)
+ {
++	lockdep_assert_irqs_disabled();
+ 	if (!list->head)
+ 		list->tail = ld;
+ 	ld->next = list->head;
+@@ -332,6 +340,7 @@ rcu_txn_local_pop(struct rcu_txn_local_list *list)
+ {
+ 	struct rcu_txn_local_desc *ld = list->head;
+ 
++	lockdep_assert_irqs_disabled();
+ 	if (ld)
+ 		list->head = ld->next;
+ 	return ld;
+@@ -344,6 +353,7 @@ rcu_txn_local_pop(struct rcu_txn_local_list *list)
+ static void rcu_txn_local_splice(struct rcu_txn_local_list *to,
+ 				 struct rcu_txn_local_list *from)
+ {
++	lockdep_assert_irqs_disabled();
+ 	if (!from->head)
+ 		return;
+ 	if (!to->head)
+@@ -415,6 +425,7 @@ __rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
+ {
  	unsigned int i;
  
-+	__rcu_txn_assert_distinct_slots(records, nr);
- 	/* Install: readers still resolve to old, the selector being 0. */
--	for (i = 0; i < nr; i++)
-+	for (i = 0; i < nr; i++) {
-+		__rcu_txn_excl_slot_installable(&records[i]);
- 		__rcu_txn_record_install(&desc->group, &records[i]);
++	lockdep_assert_irqs_disabled();
+ 	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++) {
+ 		struct rcu_txn_local_batch *b = &lc->batch[i];
+ 
+@@ -427,6 +438,40 @@ __rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
+ 	return NULL;
+ }
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++/* A KUnit test may set a function to call in rcu_txn_local_call_rcu(). */
++static void (*rcu_txn_local_window_fn)(void *arg);
++static void *rcu_txn_local_window_arg;
++
++/* See rcu_txn_internal.h. */
++void __rcu_txn_local_set_window_hook(void (*fn)(void *arg), void *arg)
++{
++	if (fn) {
++		rcu_txn_local_window_arg = arg;
++		/* Pairs with the load-acquire of rcu_txn_local_window(). */
++		smp_store_release(&rcu_txn_local_window_fn, fn);
++		return;
 +	}
- 	/* Commit: the flip.  Every proxy resolves to new. */
- 	__rcu_txn_group_commit(&desc->group);
- 	/* Settle. */
--	for (i = 0; i < nr; i++)
-+	for (i = 0; i < nr; i++) {
-+		__rcu_txn_excl_slot_ours(&records[i]);
- 		__rcu_txn_record_settle(&records[i]);
-+	}
- 	/* A reader may still hold a proxy, which points into the descriptor. */
- 	kfree_rcu(desc, rcu_head);
- }
-diff --git a/lib/rcu_txn_internal.h b/lib/rcu_txn_internal.h
-index 3f095d49bd7d..d2ea62aded2a 100644
---- a/lib/rcu_txn_internal.h
-+++ b/lib/rcu_txn_internal.h
-@@ -41,9 +41,91 @@ static inline void __rcu_txn_group_commit(struct rcu_txn_group *group)
- static inline void __rcu_txn_record_install(struct rcu_txn_group *group,
- 					    struct rcu_txn_record *r)
- {
-+	/*
-+	 * The tag must be non-zero and within RCU_TXN_TAG_MASK.  Every value
-+	 * matches a zero tag: see __rcu_txn_holds_proxy().  Readers would
-+	 * then resolve plain values as proxies.
-+	 */
-+	RCU_TXN_WARN_ON(!r->tag || (r->tag & ~RCU_TXN_TAG_MASK));
-+	/*
-+	 * No bit of the tag may be set in the record's address.  The OR would
-+	 * leave such a bit as it is.  __rcu_txn_untag() would then subtract
-+	 * to a wrong address.
-+	 */
-+	RCU_TXN_WARN_ON((unsigned long)r & r->tag);
- 	r->group = group;
- 	/* Store-release of slot pairs with rcu_dereference(). */
- 	rcu_assign_pointer(*r->slot, (void *)((unsigned long)r | r->tag));
- }
- 
-+/*
-+ * The install and settle checks of CONFIG_DEBUG_RCU_TXN: see
-+ * <linux/rcu_txn.h>.
-+ */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+
-+/* At settle, @r's slot must still hold the proxy this writer installed. */
-+static inline void __rcu_txn_excl_slot_ours(struct rcu_txn_record *r)
-+{
-+	void *want = (void *)((unsigned long)r | r->tag);
-+	void *v = rcu_access_pointer(*r->slot);
-+
-+	WARN(v != want,
-+	     "rcu_txn: slot %p holds %p at settle, expected our installed proxy %p: a concurrent writer overwrote it, or this transaction recorded the slot twice\n",
-+	     r->slot, v, want);
++	WRITE_ONCE(rcu_txn_local_window_fn, NULL);
++	/* The old function runs with preemption disabled.  Wait for it. */
++	synchronize_rcu();
 +}
++EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_set_window_hook);
 +
-+/*
-+ * At the multi-record install, @r's slot must hold no proxy.  It must also
-+ * still hold the recorded old value.
-+ *
-+ * The value check catches a lost update.  Another writer committed on the
-+ * slot after this transaction's record() and before its install.  It left a
-+ * plain value, so the no-proxy check passes.  Installing would make readers
-+ * see the recorded old value again.  The settle would then overwrite the
-+ * other writer's value.
-+ *
-+ * A correct single-writer program never trips it.  This transaction has not
-+ * written the slot yet.  The writer's earlier transactions settled before
-+ * they returned.  Chaining keeps the committed old value in ptr[0].
-+ */
-+static inline void __rcu_txn_excl_slot_installable(struct rcu_txn_record *r)
++static void rcu_txn_local_window(void)
 +{
-+	__rcu_txn_excl_slot_free(r->slot, r->tag, "install");
-+	__rcu_txn_excl_slot_unchanged(r, "install");
-+}
++	/* Pairs with the store-release of the function above. */
++	void (*fn)(void *arg) = smp_load_acquire(&rcu_txn_local_window_fn);
 +
-+/*
-+ * Records must target pairwise-distinct slots: see rcu_txn_record().  They are
-+ * in record order, not sorted by slot, so check every pair.
-+ */
-+static inline void
-+__rcu_txn_assert_distinct_slots(const struct rcu_txn_record *records,
-+				unsigned int nr)
-+{
-+	unsigned int i, j;
-+
-+	for (i = 1; i < nr; i++)
-+		for (j = 0; j < i; j++)
-+			WARN_ON(records[i].slot == records[j].slot);
-+}
-+
-+#else	/* !CONFIG_DEBUG_RCU_TXN */
-+
-+static inline void __rcu_txn_excl_slot_ours(struct rcu_txn_record *r)
-+{
-+}
-+
-+static inline void __rcu_txn_excl_slot_installable(struct rcu_txn_record *r)
-+{
-+}
-+
-+static inline void
-+__rcu_txn_assert_distinct_slots(const struct rcu_txn_record *records,
-+				unsigned int nr)
-+{
-+}
-+
-+#endif	/* CONFIG_DEBUG_RCU_TXN */
-+
- #endif /* _LIB_RCU_TXN_INTERNAL_H */
-diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
-index 7b8aee2eef9f..652f7ea07a35 100644
---- a/lib/tests/rcu_txn_kunit.c
-+++ b/lib/tests/rcu_txn_kunit.c
-@@ -11,6 +11,7 @@
- #include <linux/cache.h>
- #include <linux/rcu_txn.h>
- #include <linux/rcupdate.h>
-+#include <linux/sched/task.h>
- #include <linux/string.h>
- 
- #include "../rcu_txn_internal.h"	/* the steps of a commit */
-@@ -549,6 +550,460 @@ static void rcu_txn_test_consumed_handle(struct kunit *test)
- 	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slot), T(1));
- }
- 
-+/*
-+ * CONFIG_DEBUG_RCU_TXN
-+ *
-+ * The cases below check that the debug checks report each way to break the
-+ * contract.  They also check that a correct transaction does not warn.
-+ *
-+ * Each violation is staged in one task.  For a writer/writer race, the test
-+ * stores by hand what a real race would leave in the slot: the other
-+ * writer's proxy or its committed value.  For the owner checks, it sets the
-+ * owner fields of the handle by hand.
-+ *
-+ * Three cases trip their checks through rcu_txn_commit():
-+ *
-+ * - debug_single_record_changed: the check of a single-record commit;
-+ * - debug_commit_install_changed: the install check;
-+ * - debug_commit_duplicate_slot: the duplicate-slot, install and settle
-+ *   checks.
-+ *
-+ * The other cases on install, settle and a duplicate slot call the check
-+ * helper of that step directly.  The two tag cases call
-+ * __rcu_txn_record_install() directly.
-+ */
-+
-+static void need_debug(struct kunit *test)
-+{
-+	if (!IS_ENABLED(CONFIG_DEBUG_RCU_TXN))
-+		kunit_skip(test, "CONFIG_DEBUG_RCU_TXN is off");
-+}
-+
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+static void set_owner(struct rcu_txn *t, struct task_struct *task)
-+{
-+	t->owner = task;
-+}
-+
-+/* Set the context level of @t's owner: hardirq, or task. */
-+static void set_owner_ctx(struct rcu_txn *t, bool hardirq)
-+{
-+	t->owner_ctx = hardirq ? RCU_TXN_CTX_HARDIRQ : RCU_TXN_CTX_TASK;
++	if (unlikely(fn))
++		fn(rcu_txn_local_window_arg);
 +}
 +#else
-+static void set_owner(struct rcu_txn *t, struct task_struct *task)
-+{
-+}
-+
-+static void set_owner_ctx(struct rcu_txn *t, bool hardirq)
++static void rcu_txn_local_window(void)
 +{
 +}
 +#endif
 +
+ /*
+  * Call __rcu_txn_local_queue() unless every batch is queued.  In a burst of
+  * commits, every batch is queued for most calls.  This test then saves a
+@@ -468,9 +513,12 @@ rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
+  */
+ static void rcu_txn_local_call_rcu(struct rcu_txn_local_batch *b)
+ {
+-	/* Not lazy: a pool waits for these. */
+-	if (b)
++	if (b) {
++		/* A KUnit test may act here, as an interrupt would. */
++		rcu_txn_local_window();
++		/* Not lazy: a pool waits for these. */
+ 		call_rcu_hurry(&b->rcu, rcu_txn_local_batch_done);
++	}
+ }
+ 
+ /*
+@@ -505,6 +553,7 @@ rcu_txn_local_take(struct rcu_txn_local_cpu *lc,
+ {
+ 	unsigned int i;
+ 
++	lockdep_assert_irqs_disabled();
+ 	*queued = NULL;
+ 	if (unlikely(!lc->ready))
+ 		rcu_txn_local_build(lc);
+@@ -659,6 +708,36 @@ void __rcu_txn_local_retire(struct rcu_txn_desc *desc)
+ }
+ EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_retire);
+ 
++/* Return the length of @list.  Stop counting past a pool's size. */
++static unsigned int rcu_txn_local_len(struct rcu_txn_local_list *list)
++{
++	struct rcu_txn_local_desc *ld;
++	unsigned int n = 0;
++
++	for (ld = list->head; ld && n <= RCU_TXN_LOCAL_POOL; ld = ld->next)
++		n++;
++	return n;
++}
++
++/* See rcu_txn_internal.h. */
++unsigned int __rcu_txn_local_count(void)
++{
++	struct rcu_txn_local_cpu *lc;
++	unsigned long flags;
++	unsigned int n, i;
++
++	local_irq_save(flags);
++	lc = this_cpu_ptr(&rcu_txn_local_cpu);
++	if (unlikely(!lc->ready))
++		rcu_txn_local_build(lc);
++	n = rcu_txn_local_len(&lc->free) + rcu_txn_local_len(&lc->settled);
++	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++)
++		n += rcu_txn_local_len(&lc->batch[i].descs);
++	local_irq_restore(flags);
++	return n;
++}
++EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_count);
++
+ /* The steals of every pool so far. */
+ unsigned long __rcu_txn_local_steals(void)
+ {
+diff --git a/lib/rcu_txn_internal.h b/lib/rcu_txn_internal.h
+index 7c5b1dc9f424..f10f570fd67b 100644
+--- a/lib/rcu_txn_internal.h
++++ b/lib/rcu_txn_internal.h
+@@ -88,9 +88,29 @@ void __rcu_txn_synchronize_resolve(void);
+  */
+ void __rcu_txn_local_retire(struct rcu_txn_desc *desc);
+ 
 +/*
-+ * Install a proxy into @slot by hand, as a writer stopped between its install
-+ * and its flip leaves it.
++ * Count the descriptors of this CPU's pool that no handle holds: free, settled
++ * or in a batch.  Return RCU_TXN_LOCAL_POOL when no handle of this CPU is in
++ * flight.  A lost descriptor, or one in two lists, gives another count.  The
++ * caller must stay on its CPU.
 + */
-+static void install_by_hand(struct rcu_txn_group *group,
-+			    struct rcu_txn_record *rec, void __rcu **slot,
-+			    void *old_ptr, void *new_ptr)
-+{
-+	__rcu_txn_group_init(group);
-+	__rcu_txn_record_set(rec, slot, old_ptr, new_ptr, TAG);
-+	__rcu_txn_record_install(group, rec);
-+}
++unsigned int __rcu_txn_local_count(void);
 +
-+/* A well-formed single-writer transaction trips nothing. */
-+static void rcu_txn_test_debug_control(struct kunit *test)
-+{
-+	void __rcu *a = RCU_INITIALIZER(T(0));
-+	void __rcu *b = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
-+	unsigned int i;
-+
-+	need_debug(test);
-+	kunit_warning_suppress(test) {
-+		for (i = 0; i < 100; i++) {
-+			void *to = T(1 + i), *from = T(i);
-+
-+			rcu_txn_init(&txn, GFP_KERNEL);
-+			rcu_txn_record(&txn, &a, from, to, TAG);
-+			rcu_txn_record_chain(&txn, &b,
-+					     rcu_txn_load(&txn, &b, TAG), to,
-+					     TAG);
-+			KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+		}
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
-+	}
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(a), T(100));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(b), T(100));
-+}
-+
-+/* A handle driven by a task other than the one that initialized it. */
-+static void rcu_txn_test_debug_owner(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	set_owner(&txn, &init_task);	/* as if another task initialized it */
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record(&txn, &slot, T(0), T(1), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	set_owner(&txn, current);
-+	rcu_txn_cancel(&txn);
-+}
-+
+ /* Return the number of steals so far, summed over every CPU. */
+ unsigned long __rcu_txn_local_steals(void);
+ 
 +/*
-+ * A handle driven at a context level other than the one that initialized it.
-+ * The task is the same.
-+ */
-+static void rcu_txn_test_debug_owner_ctx(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	set_owner_ctx(&txn, true);	/* as if a hardirq initialized it */
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record(&txn, &slot, T(0), T(1), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	set_owner_ctx(&txn, false);
-+	rcu_txn_cancel(&txn);
-+}
-+
-+/* Record a slot that holds another writer's proxy. */
-+static void rcu_txn_test_debug_record_over_proxy(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_group group;
-+	struct rcu_txn_record rec;
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	install_by_hand(&group, &rec, &slot, T(0), T(1));
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record(&txn, &slot, T(1), T(2), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
-+}
-+
-+/*
-+ * Install onto a slot that holds another writer's proxy.  The slot was
-+ * recorded before that proxy was installed.  Both install checks warn: the
-+ * slot holds a proxy, and not the recorded old value.
-+ */
-+static void rcu_txn_test_debug_install_over_proxy(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_record rec, other;
-+	struct rcu_txn_group group;
-+
-+	need_debug(test);
-+	__rcu_txn_record_set(&rec, &slot, T(0), T(2), TAG);
-+	install_by_hand(&group, &other, &slot, T(0), T(1));
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_excl_slot_installable(&rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
-+	}
-+}
-+
-+/*
-+ * Another writer committed on the slot between our record() and our install:
-+ * see __rcu_txn_excl_slot_installable().
-+ */
-+static void rcu_txn_test_debug_install_over_settled(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_record rec;
-+
-+	need_debug(test);
-+	__rcu_txn_record_set(&rec, &slot, T(0), T(1), TAG);
-+	rcu_assign_pointer(slot, T(2));	/* another writer committed 0 -> 2 */
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_excl_slot_installable(&rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+}
-+
-+/* Our proxy is gone by the time we settle: another writer overwrote it. */
-+static void rcu_txn_test_debug_settle_clobbered(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_group group;
-+	struct rcu_txn_record rec;
-+
-+	need_debug(test);
-+	/* Stands for our install. */
-+	install_by_hand(&group, &rec, &slot, T(0), T(1));
-+	rcu_assign_pointer(slot, T(2));	/* another writer overwrites it */
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_excl_slot_ours(&rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+}
-+
-+/*
-+ * Another writer changed the slot between our record() and our single-record
-+ * commit: see __rcu_txn_excl_slot_unchanged().
-+ */
-+static void rcu_txn_test_debug_single_record_changed(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record(&txn, &slot, T(0), T(1), TAG);
-+	rcu_assign_pointer(slot, T(2));	/* another writer changed it */
-+	kunit_warning_suppress(test) {
-+		rcu_txn_commit(&txn);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+}
-+
-+/*
-+ * As debug_install_over_settled, but through rcu_txn_commit().  Another writer
-+ * committed on the first of two recorded slots.  The install check warns once.
-+ * The commit still publishes both records.
-+ */
-+static void rcu_txn_test_debug_commit_install_changed(struct kunit *test)
-+{
-+	void __rcu *a = RCU_INITIALIZER(T(0));
-+	void __rcu *b = RCU_INITIALIZER(T(1));
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record(&txn, &a, T(0), T(10), TAG);
-+	rcu_txn_record(&txn, &b, T(1), T(11), TAG);
-+	rcu_assign_pointer(a, T(2));	/* another writer committed 0 -> 2 */
-+	kunit_warning_suppress(test) {
-+		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(a), T(10));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(b), T(11));
-+}
-+
-+/* One slot recorded twice, not adjacently: see rcu_txn_record(). */
-+static void rcu_txn_test_debug_duplicate_slot(struct kunit *test)
-+{
-+	void __rcu *a = RCU_INITIALIZER(T(0));
-+	void __rcu *b = RCU_INITIALIZER(T(1));
-+	struct rcu_txn_record recs[3];
-+
-+	need_debug(test);
-+	__rcu_txn_record_set(&recs[0], &a, T(0), T(10), TAG);
-+	__rcu_txn_record_set(&recs[1], &b, T(1), T(11), TAG);
-+	__rcu_txn_record_set(&recs[2], &a, T(10), T(12), TAG);
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_assert_distinct_slots(recs, ARRAY_SIZE(recs));
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+}
-+
-+/*
-+ * As debug_duplicate_slot, but through rcu_txn_commit().  rcu_txn_record()
-+ * accepts a second record of slot a.  The commit warns five times:
++ * Set a function that every pool calls between marking a batch queued and
++ * calling call_rcu_hurry() on that batch.  A KUnit test uses it to act in
++ * that window, as an interrupt would.  This exists only with CONFIG_KUNIT.
 + *
-+ * - The duplicate-slot check warns once.
-+ * - The install of the second record finds the proxy of the first one.  Both
-+ *   install checks warn.
-+ * - The settle of the first record finds the proxy of the second one.  The
-+ *   settle of the second record finds the new value of the first one.  The
-+ *   settle check warns both times.
-+ *
-+ * The slots are settled in record order, so slot a ends with the new value of
-+ * its second record.
++ * The function gets @arg.  It runs on the pool's CPU, with preemption
++ * disabled, in the context that queued the batch.  Interrupts are as the
++ * caller of the pool had them.  A NULL @fn removes the function, then waits
++ * until no CPU still runs the old one.  So a call with a NULL @fn may sleep.
 + */
-+static void rcu_txn_test_debug_commit_duplicate_slot(struct kunit *test)
-+{
-+	void __rcu *a = RCU_INITIALIZER(T(0));
-+	void __rcu *b = RCU_INITIALIZER(T(1));
-+	struct rcu_txn txn;
++void __rcu_txn_local_set_window_hook(void (*fn)(void *arg), void *arg);
 +
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record(&txn, &a, T(0), T(10), TAG);
-+	rcu_txn_record(&txn, &b, T(1), T(11), TAG);
-+	rcu_txn_record(&txn, &a, T(10), T(12), TAG);
-+	kunit_warning_suppress(test) {
-+		KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 5);
-+	}
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(a), T(12));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(b), T(11));
-+}
+ static inline void __rcu_txn_group_init(struct rcu_txn_group *group)
+ {
+ 	group->selector = 0;
+diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
+index 89a3ab75db89..b7e80ef80129 100644
+--- a/lib/tests/rcu_txn_kunit.c
++++ b/lib/tests/rcu_txn_kunit.c
+@@ -9,9 +9,11 @@
+ #include <linux/align.h>
+ #include <linux/bug.h>
+ #include <linux/cache.h>
++#include <linux/cpu.h>
+ #include <linux/cpumask.h>
+ #include <linux/debug_locks.h>
+ #include <linux/delay.h>
++#include <linux/hrtimer.h>
+ #include <linux/irqflags.h>
+ #include <linux/kthread.h>
+ #include <linux/list_bl.h>
+@@ -22,7 +24,14 @@
+ #include <linux/sched.h>
+ #include <linux/sched/clock.h>
+ #include <linux/sched/task.h>
++#include <linux/smp.h>
+ #include <linux/string.h>
++#include <linux/workqueue.h>
 +
-+/* record() warns about an old or a new value that carries the slot's tag. */
-+static void rcu_txn_test_debug_tagged_value(struct kunit *test)
-+{
-+	void *tagged = (void *)((unsigned long)T(1) | TAG);
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
-+
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record(&txn, &slot, T(0), tagged, TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
-+
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record(&txn, &slot, tagged, T(2), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
-+}
-+
-+/* A proxy cannot be installed under a zero tag: nothing would mark it. */
-+static void rcu_txn_test_debug_install_zero_tag(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_group group;
-+	struct rcu_txn_record rec;
-+
-+	need_debug(test);
-+	__rcu_txn_group_init(&group);
-+	__rcu_txn_record_set(&rec, &slot, T(0), T(1), 0);
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_record_install(&group, &rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+}
-+
++#ifdef CONFIG_X86_LOCAL_APIC
++#include <asm/apic.h>
++#include <asm/nmi.h>	/* register_nmi_handler() */
++#endif
+ 
+ #include "../rcu_txn_internal.h"	/* the steps of a commit */
+ 
+@@ -47,6 +56,20 @@
+ 	KUNIT_EXPECT_LE(test, KUNIT_SUPPRESSED_WARNING_COUNT(), 1)
+ #endif
+ 
 +/*
-+ * A tag must be within RCU_TXN_TAG_MASK.  No bit of it may be set in the
-+ * record's address.
++ * As EXPECT_ONE_WARNING(), with @n more warnings that fire every time.
++ * Without __WARN_FLAGS, the check subtracts @n from the count.  @n is
++ * unsigned, so if fewer than @n warnings fired, the difference wraps and the
++ * check fails.
 + */
-+static void rcu_txn_test_debug_install_bad_tag(struct kunit *test)
++#ifdef __WARN_FLAGS
++# define EXPECT_ONE_WARNING_AND(test, n)				\
++	KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1 + (n))
++#else
++# define EXPECT_ONE_WARNING_AND(test, n)				\
++	KUNIT_EXPECT_LE(test, KUNIT_SUPPRESSED_WARNING_COUNT() - (n), 1U)
++#endif
++
+ /*
+  * Each test is the only writer of the structures it builds.  It reads them
+  * as a writer, outside of any RCU read-side critical section.  It uses
+@@ -1197,6 +1220,17 @@ static void rcu_txn_test_resolve_nest(struct kunit *test)
+ 	KUNIT_EXPECT_PTR_EQ(test, read_slot(&slot), T(1));
+ }
+ 
++/* Sleep until kthread_stop(), once a test's kthread is done. */
++static void park_until_stopped(void)
 +{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_group group;
-+	struct rcu_txn_record rec;
-+	unsigned long addr = (unsigned long)&rec;
-+	unsigned long bit;
-+
-+	need_debug(test);
-+	__rcu_txn_group_init(&group);
-+
-+	/* A bit above the mask, clear in the record's address. */
-+	for (bit = RCU_TXN_TAG_MASK + 1; addr & bit; bit <<= 1)
-+		;
-+	KUNIT_ASSERT_NE(test, bit, 0);
-+	__rcu_txn_record_set(&rec, &slot, T(0), T(1), bit);
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_record_install(&group, &rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	set_current_state(TASK_INTERRUPTIBLE);
++	while (!kthread_should_stop()) {
++		schedule();
++		set_current_state(TASK_INTERRUPTIBLE);
 +	}
++	__set_current_state(TASK_RUNNING);
++}
++
+ /*
+  * A kthread holds @levels nested resolve sections open on another CPU, as an
+  * NMI would nest them.  It leaves them innermost first, each after spinning
+@@ -1233,12 +1267,7 @@ static int park_fn(void *arg)
+ 	}
+ 	local_irq_restore(flags);
+ 
+-	set_current_state(TASK_INTERRUPTIBLE);
+-	while (!kthread_should_stop()) {
+-		schedule();
+-		set_current_state(TASK_INTERRUPTIBLE);
+-	}
+-	__set_current_state(TASK_RUNNING);
++	park_until_stopped();
+ 	return 0;
+ }
+ 
+@@ -1322,41 +1351,48 @@ struct reuse {
+ 	struct rcu_txn_group poison_group;	/* selector 1: reads ptr[1] */
+ };
+ 
++struct local_conc;
++
+ struct reuse_reader {
+ 	struct reuse *reuse;
++	struct local_conc *conc;	/* rcu_txn_test_local_concurrent()'s */
+ 	struct task_struct *task;
+ 	long reads;
+ 	long proxies;		/* loads that found a proxy */
+ 	long violations;
+ };
+ 
++/* Resolve slot @i of @ru as a reader does, and check the target. */
++static void reuse_read(struct reuse_reader *r, struct reuse *ru, int i,
++		       unsigned long *last)
++{
++	unsigned long n;
++	void *v, *t;
++
++	rcu_read_lock();
++	v = rcu_dereference(ru->slot[i]);
++	if (rcu_txn_is_proxy(v, TAG))
++		r->proxies++;
++	t = rcu_txn_resolve(&ru->slot[i], v, TAG);
++	rcu_read_unlock();
++
++	n = ((unsigned long)t >> 8) - 1;	/* T(n) */
++	if (t == REUSE_POISON || (n & 1) != i || n / 2 < *last)
++		r->violations++;
++	else
++		*last = n / 2;
++	r->reads++;
++}
++
+ static int reuse_reader_fn(void *arg)
+ {
+ 	struct reuse_reader *r = arg;
+-	struct reuse *ru = r->reuse;
+ 	unsigned long last[2] = { 0, 0 };
+ 	int i;
+ 
+ 	while (!kthread_should_stop()) {
+-		for (i = 0; i < 2; i++) {
+-			unsigned long n;
+-			void *v, *t;
+-
+-			rcu_read_lock();
+-			v = rcu_dereference(ru->slot[i]);
+-			if (rcu_txn_is_proxy(v, TAG))
+-				r->proxies++;
+-			t = rcu_txn_resolve(&ru->slot[i], v, TAG);
+-			rcu_read_unlock();
+-
+-			n = ((unsigned long)t >> 8) - 1;	/* T(n) */
+-			if (t == REUSE_POISON || (n & 1) != i ||
+-			    n / 2 < last[i])
+-				r->violations++;
+-			else
+-				last[i] = n / 2;
+-			r->reads++;
+-		}
++		for (i = 0; i < 2; i++)
++			reuse_read(r, r->reuse, i, &last[i]);
+ 		if (!(r->reads & 1023))
+ 			cond_resched();
+ 	}
+@@ -1795,6 +1831,7 @@ static void rcu_txn_test_local_order(struct kunit *test)
+ static void rcu_txn_test_local_steal(struct kunit *test)
+ {
+ 	unsigned long k, steals;
++	unsigned int count;
+ 	void __rcu *s[2];
+ 
+ 	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
+@@ -1805,10 +1842,13 @@ static void rcu_txn_test_local_steal(struct kunit *test)
+ 	for (k = 1; k <= 8 * RCU_TXN_LOCAL_POOL; k++)
+ 		local_commit(s, k);
+ 	steals = __rcu_txn_local_steals() - steals;
++	count = __rcu_txn_local_count();
+ 	migrate_enable();
+ 
+ 	kunit_info(test, "%lu steals\n", steals);
+ 	KUNIT_EXPECT_GT(test, steals, 0);
++	/* Every descriptor is back, in one place. */
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
+ 	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]),
+ 			    REUSE_V(0, 8 * RCU_TXN_LOCAL_POOL));
+ 	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]),
+@@ -1881,12 +1921,7 @@ static int steal_park_fn(void *arg)
+ 	__rcu_txn_resolve_exit(idx);
+ 	local_irq_restore(flags);
+ 
+-	set_current_state(TASK_INTERRUPTIBLE);
+-	while (!kthread_should_stop()) {
+-		schedule();
+-		set_current_state(TASK_INTERRUPTIBLE);
+-	}
+-	__set_current_state(TASK_RUNNING);
++	park_until_stopped();
+ 	return 0;
+ }
+ 
+@@ -2017,6 +2052,7 @@ static void rcu_txn_test_local_atomic(struct kunit *test)
+ 	unsigned long k = 0, steals;
+ 	struct hlist_bl_head bucket;
+ 	int locks = debug_locks;
++	unsigned int count[2];
+ 	unsigned long flags;
+ 	void __rcu *s[2];
+ 	int i;
+@@ -2029,20 +2065,1431 @@ static void rcu_txn_test_local_atomic(struct kunit *test)
+ 	raw_spin_lock_irqsave(&raw_lock, flags);
+ 	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
+ 		local_commit(s, ++k);
++	count[0] = __rcu_txn_local_count();
+ 	raw_spin_unlock_irqrestore(&raw_lock, flags);
+ 	expect_no_report(test, tainted, locks);
+ 
+ 	hlist_bl_lock(&bucket);
+ 	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
+ 		local_commit(s, ++k);
++	count[1] = __rcu_txn_local_count();
+ 	hlist_bl_unlock(&bucket);
+ 	expect_no_report(test, tainted, locks);
+ 
+ 	KUNIT_EXPECT_GT(test, __rcu_txn_local_steals() - steals, 0);
++	/* Every descriptor is back, in one place, after each burst. */
++	KUNIT_EXPECT_EQ(test, count[0], RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_EQ(test, count[1], RCU_TXN_LOCAL_POOL);
+ 	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
+ 	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
+ }
+ 
++/*
++ * Concurrent steals
++ * -----------------
++ *
++ * The steals of several writers overlap.  Each one must wait for the one
++ * resolve section of a reader R.  Each proxy must then resolve to the round 1
++ * target of its writer.
++ *
++ * It runs as rcu_txn_test_local_steal_waits(), but with a writer W bound to
++ * every CPU but one.  R runs on the remaining CPU.  The diagram below is the
++ * one of that test, with two changes:
++ *
++ * - The column W shows one writer.  All the writers run it at the same time,
++ *   each on its own pool and its own slots.
++ * - R loads s[0] of every writer, then resolves every proxy, within one
++ *   section.
++ *
++ *   W (each writer)                               R
++ *   rcu_txn_init_local()
++ *   __rcu_txn_record_install()
++ *     s[0] = the proxy of round 1
++ *                                                 __rcu_txn_resolve_enter()
++ *                                                 load s[0] of each W: a proxy
++ *   __rcu_txn_group_commit()
++ *   __rcu_txn_record_settle()
++ *   __rcu_txn_local_retire()
++ *   local_commit(), 2 * RCU_TXN_LOCAL_POOL times
++ *     rcu_txn_local_steal()
++ *       __rcu_txn_synchronize_resolve()
++ *         spins
++ *                                                 __rcu_txn_proxy_resolve()
++ *                                                   of each proxy
++ *                                                 __rcu_txn_resolve_exit()
++ *         returns
++ */
++struct stealer {
++	struct steal_all *all;
++	struct task_struct *task;
++	void __rcu *s[2];
++	void *proxy;		/* round 1's, in s[0] */
++	void *loaded;		/* what the reader loaded from s[0] */
++	void *resolved;		/* and resolved it to */
++	unsigned int count;	/* of its pool, once done */
++	int drained;
++	int installed;		/* round 1's proxies are */
++	int done;
++};
++
++struct steal_all {
++	struct stealer *w;
++	int nr;
++	int go;			/* every pool is drained */
++	int holding;		/* the reader holds every proxy */
++};
++
++static int stealer_fn(void *arg)
++{
++	struct stealer *w = arg;
++	struct rcu_txn txn;
++	unsigned long k;
++	int i;
 +
 +	/*
-+	 * The lowest bit set in the record's address.  A record is aligned,
-+	 * so this bit is above the mask as well: both checks warn.
++	 * Drain before any writer disables preemption.  local_drain() waits
++	 * for grace periods in rcu_barrier(), and those wait for every CPU.
 +	 */
-+	bit = addr & -addr;
-+	__rcu_txn_record_set(&rec, &slot, T(0), T(1), bit);
-+	kunit_warning_suppress(test) {
-+		__rcu_txn_record_install(&group, &rec);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
++	local_drain();
++	/* Pairs with the test's load-acquire. */
++	smp_store_release(&w->drained, 1);
++	/* Pairs with the test's store-release. */
++	while (!smp_load_acquire(&w->all->go))
++		cond_resched();
++
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &w->s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &w->s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
++	w->proxy = rcu_access_pointer(w->s[0]);
++	/* Pairs with the load-acquire of steal_all_park_fn(). */
++	smp_store_release(&w->installed, 1);
++	/* Pairs with the store-release of steal_all_park_fn(). */
++	while (!smp_load_acquire(&w->all->holding))
++		cpu_relax();
++	__rcu_txn_group_commit(&txn.desc->group);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_settle(&txn.records[i]);
++	__rcu_txn_local_retire(txn.desc);
++	__rcu_txn_done(&txn);
++
++	for (k = 2; k < 2 + 2 * RCU_TXN_LOCAL_POOL; k++)
++		local_commit(w->s, k);
++	w->count = __rcu_txn_local_count();
++	/* Pairs with the test's load-acquire. */
++	smp_store_release(&w->done, 1);
++	park_until_stopped();
++	return 0;
++}
++
++static int steal_all_park_fn(void *arg)
++{
++	struct steal_all *all = arg;
++	unsigned long flags;
++	int idx;
++	u64 start;
++	int i;
++
++	for (i = 0; i < all->nr; i++) {
++		/* Pairs with the store-release of stealer_fn(). */
++		while (!smp_load_acquire(&all->w[i].installed))
++			cpu_relax();
++	}
++
++	local_irq_save(flags);
++	idx = __rcu_txn_resolve_enter();
++	for (i = 0; i < all->nr; i++) {
++		void __rcu *v;
++
++		/* A load-acquire, as in __rcu_txn_resolve_slow(). */
++		v = smp_load_acquire(&all->w[i].s[0]);
++		all->w[i].loaded = unrcu_pointer(v);
++	}
++	/* Pairs with the load-acquire of stealer_fn(). */
++	smp_store_release(&all->holding, 1);
++	start = local_clock();
++	while (local_clock() - start < PARK_HOLD_NS)
++		cpu_relax();
++	for (i = 0; i < all->nr; i++) {
++		void *v = all->w[i].loaded;
++
++		if (rcu_txn_is_proxy(v, TAG))
++			v = __rcu_txn_proxy_resolve(__rcu_txn_untag(v, TAG));
++		all->w[i].resolved = v;
++	}
++	__rcu_txn_resolve_exit(idx);
++	local_irq_restore(flags);
++
++	park_until_stopped();
++	return 0;
++}
++
++static void rcu_txn_test_local_steal_waits_all(struct kunit *test)
++{
++	struct steal_all all = { };
++	struct task_struct *parker;
++	unsigned int cpu, park_cpu;
++	unsigned long steals;
++	int i;
++
++	if (num_online_cpus() < 2)
++		kunit_skip(test, "needs two CPUs online");
++	all.w = kunit_kcalloc(test, nr_cpu_ids, sizeof(*all.w), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, all.w);
++
++	park_cpu = cpumask_first(cpu_online_mask);
++	parker = kthread_create(steal_all_park_fn, &all, "rcu_txn_park");
++	KUNIT_ASSERT_FALSE(test, IS_ERR(parker));
++	kthread_bind(parker, park_cpu);
++	for_each_online_cpu(cpu) {
++		struct stealer *w;
++
++		if (cpu == park_cpu)
++			continue;
++		w = &all.w[all.nr];
++		w->all = &all;
++		RCU_INIT_POINTER(w->s[0], REUSE_V(0, 0));
++		RCU_INIT_POINTER(w->s[1], REUSE_V(1, 0));
++		w->task = kthread_create(stealer_fn, w, "rcu_txn_steal/%u", cpu);
++		if (IS_ERR(w->task))
++			break;
++		kthread_bind(w->task, cpu);
++		all.nr++;
++	}
++
++	steals = __rcu_txn_local_steals();
++	for (i = 0; i < all.nr; i++)
++		wake_up_process(all.w[i].task);
++	for (i = 0; i < all.nr; i++) {
++		/* Pairs with the store-release of stealer_fn(). */
++		while (!smp_load_acquire(&all.w[i].drained))
++			schedule_timeout_uninterruptible(1);
++	}
++	/* Pairs with the load-acquire of stealer_fn(). */
++	smp_store_release(&all.go, 1);
++	wake_up_process(parker);
++	for (i = 0; i < all.nr; i++) {
++		/* Pairs with the store-release of stealer_fn(). */
++		while (!smp_load_acquire(&all.w[i].done))
++			schedule_timeout_uninterruptible(1);
++	}
++	kthread_stop(parker);
++	for (i = 0; i < all.nr; i++)
++		kthread_stop(all.w[i].task);
++	steals = __rcu_txn_local_steals() - steals;
++
++	kunit_info(test, "%d writers, %lu steals\n", all.nr, steals);
++	KUNIT_EXPECT_GT(test, all.nr, 0);
++	/* The grace periods wait for the section too: each writer stole. */
++	KUNIT_EXPECT_GE(test, steals, all.nr);
++	for (i = 0; i < all.nr; i++) {
++		struct stealer *w = &all.w[i];
++
++		KUNIT_EXPECT_PTR_EQ(test, w->loaded, w->proxy);
++		/* Round 1's new target, not a later round's. */
++		KUNIT_EXPECT_PTR_EQ_MSG(test, w->resolved, REUSE_V(0, 1),
++					"writer %d", i);
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(w->s[0]),
++				    REUSE_V(0, 1 + 2 * RCU_TXN_LOCAL_POOL));
++		KUNIT_EXPECT_EQ(test, w->count, RCU_TXN_LOCAL_POOL);
 +	}
 +}
 +
 +/*
-+ * record_chain() updates a record.  It warns about a tag other than the
-+ * record's, and about a new value that carries the tag.
++ * Bursts on every CPU at once, against concurrent readers.  This is
++ * rcu_txn_test_local_reuse() with a writer bound to each CPU, up to
++ * LOCAL_CONC_WRITERS.  Steals run concurrently, their waits included.
++ * Meanwhile, the readers resolve the proxies of every writer.
 + */
-+static void rcu_txn_test_debug_chain_tag(struct kunit *test)
++#define LOCAL_CONC_WRITERS	8
++
++struct local_writer {
++	struct reuse *ru;
++	struct task_struct *task;
++	unsigned int count;	/* of its pool, once done */
++	int done;
++};
++
++struct local_conc {
++	struct local_writer w[LOCAL_CONC_WRITERS];
++	int nr;
++};
++
++static int local_writer_fn(void *arg)
 +{
-+	void *tagged = (void *)((unsigned long)T(2) | TAG);
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
++	struct local_writer *w = arg;
++	unsigned long k;
 +
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record_chain(&txn, &slot, T(0), T(1), TAG);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record_chain(&txn, &slot, T(1), T(2), 2UL);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	for (k = 1; k <= REUSE_ROUNDS; k++) {
++		local_round(w->ru, k);
++		if (!(k & 255))
++			cond_resched();
 +	}
-+	rcu_txn_cancel(&txn);
-+
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record_chain(&txn, &slot, T(0), T(1), TAG);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record_chain(&txn, &slot, T(1), tagged, TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
++	w->count = __rcu_txn_local_count();
++	/* Pairs with the test's load-acquire. */
++	smp_store_release(&w->done, 1);
++	park_until_stopped();
++	return 0;
 +}
 +
 +/*
-+ * On a handle declared disjoint, load and record a slot that is already
-+ * recorded.  Both warn: see __rcu_txn_disjoint_check().
++ * Each reader reads the slots of every writer.  A writer keeps preemption
++ * disabled for a whole round.  So a reader runs on a writer's CPU only
++ * between two rounds of that writer, when it has no proxy installed.  If it
++ * read only that writer's slots, it would never see a proxy.
 + */
-+static void rcu_txn_test_debug_disjoint(struct kunit *test)
++static int local_conc_reader_fn(void *arg)
 +{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
++	unsigned long last[LOCAL_CONC_WRITERS][2] = { };
++	struct reuse_reader *r = arg;
++	struct local_conc *c = r->conc;
++	int i, j;
 +
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_declare_disjoint(&txn);
-+	rcu_txn_record_chain(&txn, &slot, T(0), T(1), TAG);
-+	kunit_warning_suppress(test) {
-+		KUNIT_EXPECT_PTR_EQ(test, rcu_txn_load(&txn, &slot, TAG), T(0));
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	while (!kthread_should_stop()) {
++		for (j = 0; j < c->nr; j++)
++			for (i = 0; i < 2; i++)
++				reuse_read(r, c->w[j].ru, i, &last[j][i]);
++		if (!(r->reads & 1023))
++			cond_resched();
 +	}
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record_chain(&txn, &slot, T(0), T(2), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
++	return 0;
 +}
 +
-+/* record_chain() warns about an old value that is not the pending one. */
-+static void rcu_txn_test_debug_stale_chain(struct kunit *test)
++static void rcu_txn_test_local_concurrent(struct kunit *test)
 +{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn txn;
++	long reads = 0, proxies = 0, violations = 0;
++	struct reuse_reader *readers;
++	struct local_conc *c;
++	unsigned long steals;
++	unsigned int cpu;
++	int i;
 +
-+	need_debug(test);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_record_chain(&txn, &slot, T(0), T(1), TAG);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_record_chain(&txn, &slot, T(0), T(2), TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++	if (num_online_cpus() < 2)
++		kunit_skip(test, "needs two CPUs online");
++	c = kunit_kzalloc(test, sizeof(*c), GFP_KERNEL);
++	readers = kunit_kcalloc(test, REUSE_READERS, sizeof(*readers),
++				GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, c);
++	KUNIT_ASSERT_NOT_NULL(test, readers);
++
++	for_each_online_cpu(cpu) {
++		struct local_writer *w = &c->w[c->nr];
++
++		if (c->nr == LOCAL_CONC_WRITERS)
++			break;
++		/* kmalloc() aligns the records as a descriptor's. */
++		w->ru = kunit_kzalloc(test, sizeof(*w->ru), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, w->ru);
++		RCU_INIT_POINTER(w->ru->slot[0], REUSE_V(0, 0));
++		RCU_INIT_POINTER(w->ru->slot[1], REUSE_V(1, 0));
++		w->task = kthread_create(local_writer_fn, w,
++					 "rcu_txn_writer/%u", cpu);
++		if (IS_ERR(w->task))
++			break;
++		kthread_bind(w->task, cpu);
++		c->nr++;
 +	}
-+	rcu_txn_cancel(&txn);
++	KUNIT_ASSERT_GT(test, c->nr, 1);
++
++	for (i = 0; i < REUSE_READERS; i++) {
++		readers[i].conc = c;
++		readers[i].task = kthread_run(local_conc_reader_fn, &readers[i],
++					      "rcu_txn_reuse/%d", i);
++		if (IS_ERR(readers[i].task))
++			readers[i].task = NULL;
++	}
++	steals = __rcu_txn_local_steals();
++	for (i = 0; i < c->nr; i++)
++		wake_up_process(c->w[i].task);
++	for (i = 0; i < c->nr; i++) {
++		/* Pairs with the store-release of local_writer_fn(). */
++		while (!smp_load_acquire(&c->w[i].done))
++			schedule_timeout_uninterruptible(1);
++	}
++	steals = __rcu_txn_local_steals() - steals;
++
++	for (i = 0; i < REUSE_READERS; i++) {
++		if (readers[i].task)
++			kthread_stop(readers[i].task);
++		reads += readers[i].reads;
++		proxies += readers[i].proxies;
++		violations += readers[i].violations;
++	}
++	for (i = 0; i < c->nr; i++)
++		kthread_stop(c->w[i].task);
++
++	kunit_info(test, "%d writers, %ld reads, %ld through a proxy, %lu steals\n",
++		   c->nr, reads, proxies, steals);
++	for (i = 0; i < c->nr; i++) {
++		struct reuse *ru = c->w[i].ru;
++
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(ru->slot[0]),
++				    REUSE_V(0, REUSE_ROUNDS));
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(ru->slot[1]),
++				    REUSE_V(1, REUSE_ROUNDS));
++		KUNIT_EXPECT_EQ(test, c->w[i].count, RCU_TXN_LOCAL_POOL);
++	}
++	KUNIT_EXPECT_GT(test, proxies, 0);
++	KUNIT_EXPECT_GE(test, steals, c->nr);
++	KUNIT_EXPECT_EQ(test, violations, 0);
 +}
 +
-+/* load() finds another writer's proxy in a slot it has not recorded. */
-+static void rcu_txn_test_debug_load_proxy(struct kunit *test)
-+{
-+	void __rcu *slot = RCU_INITIALIZER(T(0));
-+	struct rcu_txn_group group;
-+	struct rcu_txn_record rec;
-+	struct rcu_txn txn;
++/*
++ * Nested contexts
++ * ---------------
++ *
++ * A pool stays whole however its contexts interleave: a held descriptor is in
++ * no list.  A task holds a local handle, so its descriptor is out of the
++ * pool.  An hrtimer then fires in hardirq context on the same CPU.  It
++ * commits twice what the pool holds, so it steals the rest of the pool back.
++ * The task's commit then completes.
++ */
++struct local_irq {
++	struct hrtimer timer;
++	void __rcu *u[2];
++	int cpu;		/* where the hrtimer ran */
++	bool in_hardirq;
++	int fired;
++};
 +
-+	need_debug(test);
-+	install_by_hand(&group, &rec, &slot, T(0), T(1));
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_load(&txn, &slot, TAG);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	rcu_txn_cancel(&txn);
++static enum hrtimer_restart local_irq_fn(struct hrtimer *timer)
++{
++	struct local_irq *li = container_of(timer, struct local_irq, timer);
++	unsigned long k;
++
++	li->cpu = smp_processor_id();
++	li->in_hardirq = in_hardirq();
++	for (k = 1; k <= 2 * RCU_TXN_LOCAL_POOL; k++)
++		local_commit(li->u, k);
++	/* Pairs with the load-acquires of rcu_txn_test_local_irq(). */
++	smp_store_release(&li->fired, 1);
++	return HRTIMER_NORESTART;
 +}
++
++static void rcu_txn_test_local_irq(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	struct local_irq li = { };
++	unsigned long steals;
++	struct rcu_txn txn;
++	unsigned int count;
++	void __rcu *s[2];
++	int cpu, err, fired;
++	u64 start;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++	RCU_INIT_POINTER(li.u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(li.u[1], REUSE_V(1, 0));
++	/* _HARD: in hardirq context, PREEMPT_RT included. */
++	hrtimer_setup_on_stack(&li.timer, local_irq_fn, CLOCK_MONOTONIC,
++			       HRTIMER_MODE_REL_PINNED_HARD);
++
++	migrate_disable();
++	steals = __rcu_txn_local_steals();
++	cpu = smp_processor_id();
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	hrtimer_start(&li.timer, ns_to_ktime(100 * NSEC_PER_USEC),
++		      HRTIMER_MODE_REL_PINNED_HARD);
++	start = local_clock();
++	/* Pairs with the store-release of local_irq_fn(). */
++	while (!smp_load_acquire(&li.fired) &&
++	       local_clock() - start < NSEC_PER_SEC)
++		cpu_relax();
++	err = rcu_txn_commit(&txn);
++	/* Pairs with the store-release of local_irq_fn(). */
++	fired = smp_load_acquire(&li.fired);
++	hrtimer_cancel(&li.timer);
++	steals = __rcu_txn_local_steals() - steals;
++	count = __rcu_txn_local_count();
++	migrate_enable();
++	destroy_hrtimer_on_stack(&li.timer);
++
++	KUNIT_ASSERT_EQ_MSG(test, fired, 1, "the hrtimer did not fire");
++	KUNIT_EXPECT_EQ(test, li.cpu, cpu);
++	KUNIT_EXPECT_TRUE(test, li.in_hardirq);
++	KUNIT_EXPECT_EQ(test, err, 0);
++	KUNIT_EXPECT_GT(test, steals, 0);
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, 1));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, 1));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(li.u[0]),
++			    REUSE_V(0, 2 * RCU_TXN_LOCAL_POOL));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(li.u[1]),
++			    REUSE_V(1, 2 * RCU_TXN_LOCAL_POOL));
++	expect_no_report(test, tainted, locks);
++}
++
++/*
++ * A hardirq may commit at any point of a commit of the task.  It must not get
++ * the descriptor of the task before the task has settled its slots.  That
++ * descriptor is in no list until __rcu_txn_local_retire().  A commit that
++ * gave its descriptor back before the settle would fail this test and
++ * rcu_txn_test_local_window_retire(), and no other.  The hardirq would reuse
++ * the descriptor.  The task would then settle the slots of the hardirq, not
++ * its own.
++ *
++ * This is the only test in which a hardirq commits at an arbitrary point of
++ * a commit of the task.  The other tests run their hardirq at one fixed
++ * point:
++ *
++ * - rcu_txn_test_local_irq(): before the commit of the task;
++ * - rcu_txn_test_local_nest(): between the install and the flip;
++ * - rcu_txn_test_local_window_retire(): before call_rcu_hurry(), in the
++ *   commit;
++ * - rcu_txn_test_local_window_take(): before call_rcu_hurry(), in
++ *   rcu_txn_init_local().
++ *
++ * A task commits in a burst.  Meanwhile, a kthread on another CPU sends it
++ * IPIs back to back.  Each IPI commits a transaction of its own, in hardirq
++ * context.  The IPI takes a descriptor, and steals when the pool has none
++ * free.  The pool must be whole at the end, and each slot at its last round.
++ * The burst lasts at least IPI_ROUNDS commits.  It then goes on until
++ * IPI_RUNS IPIs ran, or for IPI_TIMEOUT_NS at most.  The test fails if the
++ * IPIs did not all run.
++ *
++ * Many IPIs land where the task enables interrupts again, in
++ * rcu_txn_init_local() and in __rcu_txn_local_retire().  An IPI that arrives
++ * while interrupts are disabled waits until then.  In testing, about one IPI
++ * in three landed between the settle and the end of __rcu_txn_local_retire().
++ *
++ * The test seldom reaches the window between rcu_txn_local_queue() and
++ * rcu_txn_local_call_rcu().  A pool queues a batch a few tens of times per
++ * run, and an IPI must arrive at that time.  The two window tests below reach
++ * it each time.
++ *
++ * The storm uses IPIs, not hrtimers.  When KUnit runs at boot, high
++ * resolution timers may not be active yet.  An hrtimer storm would then fire
++ * only once per tick.
++ */
++#define IPI_ROUNDS		20000
++#define IPI_RUNS		50000
++#define IPI_TIMEOUT_NS		(5 * NSEC_PER_SEC)
++
++struct local_ipi {
++	call_single_data_t csd;
++	struct task_struct *task;
++	void __rcu *u[2];
++	unsigned long k;	/* rounds the IPIs committed */
++	unsigned long sent;
++	unsigned long runs;
++	unsigned long waits;	/* waits the task completed */
++	bool paced;		/* send one IPI per completed wait */
++	int target;		/* the task's CPU */
++	int cpu;		/* where the IPIs ran, -1 if elsewhere */
++	bool in_hardirq;
++	int stop;
++};
++
++static void local_ipi_fn(void *arg)
++{
++	struct local_ipi *li = arg;
++
++	if (smp_processor_id() != li->target)
++		li->cpu = -1;
++	if (!in_hardirq())
++		li->in_hardirq = false;
++	local_commit(li->u, ++li->k);
++	/* Pairs with the load-acquire of local_ipi_sender_fn(). */
++	smp_store_release(&li->runs, li->runs + 1);
++}
++
++static int local_ipi_sender_fn(void *arg)
++{
++	struct local_ipi *li = arg;
++	unsigned long waits = 0;
++
++	while (!READ_ONCE(li->stop)) {
++		/*
++		 * Paced: send the next IPI only after the task completed one
++		 * more wait.  The IPIs then cannot starve the task.
++		 */
++		if (li->paced) {
++			if (READ_ONCE(li->waits) == waits) {
++				cpu_relax();
++				continue;
++			}
++			waits = READ_ONCE(li->waits);
++		}
++		/* -EBUSY while the previous one is in flight. */
++		if (!smp_call_function_single_async(li->target, &li->csd))
++			li->sent++;
++		cpu_relax();
++	}
++	/* Pairs with the store-release of local_ipi_fn(). */
++	while (smp_load_acquire(&li->runs) != li->sent)
++		cpu_relax();
++	park_until_stopped();
++	return 0;
++}
++
++static void rcu_txn_test_local_irq_storm(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	struct local_ipi li = { .in_hardirq = true };
++	unsigned long k = 0, steals;
++	unsigned int cpu, count;
++	void __rcu *s[2];
++	u64 start;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++	RCU_INIT_POINTER(li.u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(li.u[1], REUSE_V(1, 0));
++	INIT_CSD(&li.csd, local_ipi_fn, &li);
++
++	/* The task commits on its CPU, the kthread sends from another. */
++	migrate_disable();
++	li.target = smp_processor_id();
++	li.cpu = li.target;
++	cpu = cpumask_any_but(cpu_online_mask, li.target);
++	if (cpu >= nr_cpu_ids) {
++		migrate_enable();
++		kunit_skip(test, "needs two CPUs online");
++	}
++	li.task = kthread_create(local_ipi_sender_fn, &li, "rcu_txn_ipi");
++	if (IS_ERR(li.task)) {
++		migrate_enable();
++		KUNIT_FAIL(test, "cannot create the kthread");
++		return;
++	}
++	kthread_bind(li.task, cpu);
++
++	steals = __rcu_txn_local_steals();
++	wake_up_process(li.task);
++	start = local_clock();
++	while (k < IPI_ROUNDS ||
++	       (READ_ONCE(li.runs) < IPI_RUNS &&
++		local_clock() - start < IPI_TIMEOUT_NS))
++		local_commit(s, ++k);
++	WRITE_ONCE(li.stop, 1);
++	kthread_stop(li.task);		/* once the last IPI ran */
++	steals = __rcu_txn_local_steals() - steals;
++	count = __rcu_txn_local_count();
++	migrate_enable();
++
++	kunit_info(test, "%lu commits, %lu IPIs, %lu steals\n", k, li.runs,
++		   steals);
++	KUNIT_EXPECT_GE(test, li.runs, IPI_RUNS);
++	KUNIT_EXPECT_NE(test, li.cpu, -1);
++	KUNIT_EXPECT_TRUE(test, li.in_hardirq);
++	KUNIT_EXPECT_GT(test, steals, 0);
++	/* Every descriptor is back, in one place. */
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(li.u[0]), REUSE_V(0, li.k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(li.u[1]), REUSE_V(1, li.k));
++	expect_no_report(test, tainted, locks);
++}
++
++/*
++ * The window of a queued batch
++ * ----------------------------
++ *
++ * A pool marks a batch queued with interrupts disabled.  It calls
++ * call_rcu_hurry() on that batch after it restored the interrupt state: see
++ * rcu_txn_local_call_rcu().  The tests below run a hardirq between these two
++ * steps, each time.  The hardirq commits local transactions of its own.  It
++ * must queue one batch, and not the batch of the task again.  After each
++ * round, the pool holds RCU_TXN_LOCAL_POOL descriptors again.
++ *
++ * Each test has two rounds:
++ *
++ * - Steal.  The hardirq commits until its pool steals.  The steal takes back
++ *   the descriptors of the batch that the task marked queued.  The hardirq
++ *   then commits once per free descriptor, so it uses each of them again.  It
++ *   must not steal a second time.  The task then calls call_rcu_hurry() on an
++ *   empty batch.
++ * - Retire.  The hardirq commits twice.  Its first descriptor goes in the
++ *   other batch.  Its second one stays settled, because both batches are
++ *   queued.  So the hardirq queues one batch, and it is not the batch of the
++ *   task.
++ *
++ * The retire round comes last, because it needs both batches.  It fails if
++ * the steal round left the emptied batch queued for ever.
++ *
++ * __rcu_txn_local_set_window_hook() makes the pool call local_window_hook()
++ * in the window.  The hook starts an hrtimer, and spins until it has fired.
++ * The hook also runs when the hardirq queues a batch.  It counts these calls.
++ * Each round expects one.  A hardirq that queued the batch of the task again
++ * would count two.
++ */
++struct local_window {
++	struct hrtimer timer;
++	struct task_struct *task;
++	int cpu;		/* the task's CPU */
++	void __rcu *u[2];	/* the slots of the hardirq */
++	unsigned long k;	/* rounds the hardirq committed */
++	bool steal;		/* the hardirq commits until it steals */
++	bool armed;		/* the next call of the hook starts it */
++	unsigned int entered;	/* times the hook started the hardirq */
++	unsigned int nested;	/* batches the hardirq queued */
++	unsigned long steals;	/* steals of the hardirq */
++	bool irqs_off;		/* in the hook */
++	bool in_hardirq;
++	int fired;
++};
++
++static enum hrtimer_restart local_window_irq_fn(struct hrtimer *timer)
++{
++	struct local_window *w =
++			container_of(timer, struct local_window, timer);
++	unsigned long steals = __rcu_txn_local_steals();
++	unsigned int i, more;
++
++	w->in_hardirq = in_hardirq();
++	if (w->steal) {
++		for (i = 0; i <= RCU_TXN_LOCAL_POOL &&
++		     __rcu_txn_local_steals() == steals; i++)
++			local_commit(w->u, ++w->k);
++		/* The last commit left its descriptor settled. */
++		more = __rcu_txn_local_count() - 1;
++		for (i = 0; i < more; i++)
++			local_commit(w->u, ++w->k);
++	} else {
++		local_commit(w->u, ++w->k);
++		local_commit(w->u, ++w->k);
++	}
++	w->steals = __rcu_txn_local_steals() - steals;
++	/* Pairs with the load-acquire of local_window_hook(). */
++	smp_store_release(&w->fired, 1);
++	return HRTIMER_NORESTART;
++}
++
++/* A pool calls this before call_rcu_hurry(), with preemption disabled. */
++static void local_window_hook(void *arg)
++{
++	struct local_window *w = arg;
++	u64 start;
++
++	if (current != w->task || smp_processor_id() != w->cpu)
++		return;
++	if (!w->armed) {
++		/* The hardirq queued a batch of its own. */
++		if (in_hardirq())
++			w->nested++;
++		return;
++	}
++	w->armed = false;
++	w->entered++;
++	w->irqs_off = irqs_disabled();
++	hrtimer_start(&w->timer, ns_to_ktime(100 * NSEC_PER_USEC),
++		      HRTIMER_MODE_REL_PINNED_HARD);
++	start = local_clock();
++	/* Pairs with the store-release of local_window_irq_fn(). */
++	while (!smp_load_acquire(&w->fired) &&
++	       local_clock() - start < NSEC_PER_SEC)
++		cpu_relax();
++}
++
++/* Set the hook.  The caller keeps to its CPU until local_window_exit(). */
++static void local_window_init(struct local_window *w)
++{
++	RCU_INIT_POINTER(w->u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(w->u[1], REUSE_V(1, 0));
++	/* _HARD: in hardirq context, PREEMPT_RT included. */
++	hrtimer_setup_on_stack(&w->timer, local_window_irq_fn, CLOCK_MONOTONIC,
++			       HRTIMER_MODE_REL_PINNED_HARD);
++	w->task = current;
++	w->cpu = smp_processor_id();
++	__rcu_txn_local_set_window_hook(local_window_hook, w);
++}
++
++static void local_window_exit(struct local_window *w)
++{
++	__rcu_txn_local_set_window_hook(NULL, NULL);
++	hrtimer_cancel(&w->timer);
++	destroy_hrtimer_on_stack(&w->timer);
++}
++
++/* Start a round: the next batch that the task queues starts the hardirq. */
++static void local_window_arm(struct local_window *w, bool steal)
++{
++	w->steal = steal;
++	w->entered = 0;
++	w->nested = 0;
++	w->steals = 0;
++	w->in_hardirq = false;
++	WRITE_ONCE(w->fired, 0);
++	w->armed = true;
++}
++
++/* Check a round, once the task is past the window. */
++static void local_window_check(struct kunit *test, struct local_window *w)
++{
++	/* Pairs with the store-release of local_window_irq_fn(). */
++	int fired = smp_load_acquire(&w->fired);
++
++	w->armed = false;
++	KUNIT_EXPECT_EQ_MSG(test, w->entered, 1, "the task queued no batch");
++	KUNIT_EXPECT_EQ_MSG(test, fired, 1, "the hrtimer did not fire");
++	KUNIT_EXPECT_TRUE(test, w->in_hardirq);
++	KUNIT_EXPECT_FALSE(test, w->irqs_off);
++	KUNIT_EXPECT_EQ(test, w->steals, w->steal ? 1 : 0);
++	KUNIT_EXPECT_EQ(test, w->nested, 1);
++}
++
++/*
++ * The window of __rcu_txn_local_retire().  The commit of the task queues its
++ * own descriptor in a batch.  The hardirq runs before call_rcu_hurry().
++ */
++static void rcu_txn_test_local_window_retire(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	struct local_window w = { };
++	unsigned int count[2];
++	unsigned long k = 0;
++	void __rcu *s[2];
++	int round;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	local_window_init(&w);
++	for (round = 0; round < 2; round++) {
++		local_drain();
++		local_window_arm(&w, !round);
++		local_commit(s, ++k);
++		count[0] = __rcu_txn_local_count();
++		rcu_barrier();
++		count[1] = __rcu_txn_local_count();
++
++		local_window_check(test, &w);
++		KUNIT_EXPECT_EQ(test, count[0], RCU_TXN_LOCAL_POOL);
++		KUNIT_EXPECT_EQ(test, count[1], RCU_TXN_LOCAL_POOL);
++		/* The task settled its own slots. */
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]),
++				    REUSE_V(0, k));
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]),
++				    REUSE_V(1, k));
++	}
++	local_window_exit(&w);
++	migrate_enable();
++
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(w.u[0]), REUSE_V(0, w.k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(w.u[1]), REUSE_V(1, w.k));
++	expect_no_report(test, tainted, locks);
++}
++
++/*
++ * The window of rcu_txn_init_local().  The next handle of the task queues the
++ * settled descriptors in a batch.  The hardirq runs before call_rcu_hurry(),
++ * while the task holds its handle.
++ *
++ * To leave descriptors settled, the task first commits with interrupts
++ * disabled, so that no grace period ends.  Its first two descriptors go in a
++ * batch each, and the others stay settled.  rcu_barrier() then runs both
++ * callbacks.
++ *
++ * In the steal round, the batch of the handle holds all the pool but three
++ * descriptors.  A steal that left this batch alone would take back one
++ * descriptor.  Each later commit of the hardirq would then steal again.
++ */
++static void rcu_txn_test_local_window_take(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	struct local_window w = { };
++	unsigned long flags, k = 0;
++	unsigned int count[3];
++	struct rcu_txn txn;
++	void __rcu *s[2];
++	int round, i, n;
++
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	local_window_init(&w);
++	for (round = 0; round < 2; round++) {
++		n = round ? 3 : RCU_TXN_LOCAL_POOL - 1;
++		local_drain();
++		local_irq_save(flags);
++		for (i = 0; i < n; i++)
++			local_commit(s, ++k);
++		local_irq_restore(flags);
++		rcu_barrier();
++
++		local_window_arm(&w, !round);
++		rcu_txn_init_local(&txn);
++		count[0] = __rcu_txn_local_count();
++		local_commit_open(&txn, s, ++k);
++		count[1] = __rcu_txn_local_count();
++		rcu_barrier();
++		count[2] = __rcu_txn_local_count();
++
++		local_window_check(test, &w);
++		/* The task held one descriptor. */
++		KUNIT_EXPECT_EQ(test, count[0], RCU_TXN_LOCAL_POOL - 1);
++		KUNIT_EXPECT_EQ(test, count[1], RCU_TXN_LOCAL_POOL);
++		KUNIT_EXPECT_EQ(test, count[2], RCU_TXN_LOCAL_POOL);
++		/* The task settled its own slots. */
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]),
++				    REUSE_V(0, k));
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]),
++				    REUSE_V(1, k));
++	}
++	local_window_exit(&w);
++	migrate_enable();
++
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(w.u[0]), REUSE_V(0, w.k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(w.u[1]), REUSE_V(1, w.k));
++	expect_no_report(test, tainted, locks);
++}
++
++static long local_count_fn(void *unused)
++{
++	return __rcu_txn_local_count();
++}
++
++/*
++ * The pool of every online CPU holds RCU_TXN_LOCAL_POOL descriptors.  No
++ * handle is open, so each descriptor is free, settled or in a batch.
++ */
++static void rcu_txn_test_local_pool_size(struct kunit *test)
++{
++	int cpu;
++
++	cpus_read_lock();
++	for_each_online_cpu(cpu)
++		KUNIT_EXPECT_EQ_MSG(test,
++				    work_on_cpu(cpu, local_count_fn, NULL),
++				    RCU_TXN_LOCAL_POOL, "on CPU %d", cpu);
++	cpus_read_unlock();
++}
++
++/*
++ * Open one more local handle than the pool holds.  The last one warns, and
++ * its commit fails.  The others commit, and the pool gets every descriptor
++ * back.
++ *
++ * All these handles are open in the task context.  So with
++ * CONFIG_DEBUG_RCU_TXN, each handle that takes a descriptor warns too, except
++ * the first one.  That is RCU_TXN_LOCAL_POOL - 1 more warnings.
++ */
++static void rcu_txn_test_local_exhaust(struct kunit *test)
++{
++	static struct rcu_txn txns[RCU_TXN_LOCAL_POOL + 1];
++	static void __rcu *s[RCU_TXN_LOCAL_POOL + 1][2];
++	int count = preempt_count(), within, err[RCU_TXN_LOCAL_POOL + 1];
++	unsigned int in_flight, after, second = 0;
++	int i;
++
++	if (IS_ENABLED(CONFIG_DEBUG_RCU_TXN))
++		second = RCU_TXN_LOCAL_POOL - 1;
++	for (i = 0; i <= RCU_TXN_LOCAL_POOL; i++) {
++		RCU_INIT_POINTER(s[i][0], T(0));
++		RCU_INIT_POINTER(s[i][1], T(1));
++	}
++	migrate_disable();
++	kunit_warning_suppress(test) {
++		for (i = 0; i <= RCU_TXN_LOCAL_POOL; i++) {
++			rcu_txn_init_local(&txns[i]);
++			rcu_txn_record(&txns[i], &s[i][0], T(0), T(10), TAG);
++			rcu_txn_record(&txns[i], &s[i][1], T(1), T(11), TAG);
++		}
++		within = preempt_count();
++		in_flight = __rcu_txn_local_count();
++		for (i = RCU_TXN_LOCAL_POOL; i >= 0; i--)
++			err[i] = rcu_txn_commit(&txns[i]);
++		EXPECT_ONE_WARNING_AND(test, second);
++	}
++	after = __rcu_txn_local_count();
++	migrate_enable();
++
++	KUNIT_EXPECT_EQ(test, preempt_count(), count);
++	if (IS_ENABLED(CONFIG_PREEMPT_COUNT))
++		KUNIT_EXPECT_EQ(test, within, count + RCU_TXN_LOCAL_POOL + 1);
++	KUNIT_EXPECT_EQ(test, in_flight, 0);
++	KUNIT_EXPECT_EQ(test, after, RCU_TXN_LOCAL_POOL);
++	for (i = 0; i < RCU_TXN_LOCAL_POOL; i++) {
++		KUNIT_EXPECT_EQ(test, err[i], 0);
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[i][0]), T(10));
++	}
++	KUNIT_EXPECT_EQ(test, err[RCU_TXN_LOCAL_POOL], -ENOMEM);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[RCU_TXN_LOCAL_POOL][0]),
++			    T(0));
++}
++
++/*
++ * A steal takes back the settled descriptors and those of every batch.
++ *
++ * The task commits one local handle per descriptor of the pool, with
++ * interrupts disabled.  No grace period ends meanwhile.  So the first two
++ * descriptors go in a batch each, and the others stay settled.  The task then
++ * opens as many handles again.  The first one steals.  Every handle gets a
++ * descriptor only if that steal took the whole pool back.
++ *
++ * All these handles are open in the task context.  So with
++ * CONFIG_DEBUG_RCU_TXN, each round of handles gives RCU_TXN_LOCAL_POOL - 1
++ * warnings, as in rcu_txn_test_local_exhaust().  The two rounds give twice
++ * that.
++ */
++static void rcu_txn_test_local_steal_all(struct kunit *test)
++{
++	static struct rcu_txn txns[RCU_TXN_LOCAL_POOL];
++	unsigned int count, opened = 0, second = 0;
++	unsigned long flags, steals, k = 0;
++	void __rcu *s[2];
++	int i;
++
++	if (IS_ENABLED(CONFIG_DEBUG_RCU_TXN))
++		second = RCU_TXN_LOCAL_POOL - 1;
++	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
++
++	migrate_disable();
++	local_drain();
++	kunit_warning_suppress(test) {
++		local_irq_save(flags);
++		for (i = 0; i < RCU_TXN_LOCAL_POOL; i++)
++			rcu_txn_init_local(&txns[i]);
++		for (i = 0; i < RCU_TXN_LOCAL_POOL; i++)
++			local_commit_open(&txns[i], s, ++k);
++		steals = __rcu_txn_local_steals();
++		for (i = 0; i < RCU_TXN_LOCAL_POOL; i++) {
++			rcu_txn_init_local(&txns[i]);
++			if (txns[i].desc)
++				opened++;
++		}
++		steals = __rcu_txn_local_steals() - steals;
++		for (i = 0; i < RCU_TXN_LOCAL_POOL; i++)
++			rcu_txn_cancel(&txns[i]);
++		local_irq_restore(flags);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2 * second);
++	}
++	count = __rcu_txn_local_count();
++	migrate_enable();
++
++	KUNIT_EXPECT_EQ(test, opened, RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_EQ(test, steals, 1);
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++}
++
++/*
++ * Task, softirq and hardirq each hold a local handle on one CPU.  The task
++ * installs its proxies, starts a softirq hrtimer and spins.  The softirq
++ * handler takes a handle, starts a hardirq hrtimer and spins too.  The
++ * hardirq handler commits twice what the pool holds, so it steals.  It reads
++ * the slots of the task before and after.  Both reads must resolve to the old
++ * targets: a steal takes no descriptor that a handle holds.  The softirq
++ * handler commits next, then the task.
++ */
++struct local_nest {
++	struct hrtimer soft, hard;
++	void __rcu *s[2];	/* the task's, proxies installed */
++	void __rcu *u[2];	/* the softirq's */
++	void __rcu *h[2];	/* the hardirq's */
++	void *read[4];
++	bool proxy_seen;
++	bool soft_ctx, hard_ctx;
++	unsigned int hard_count;	/* pool count seen in hardirq */
++	int soft_fired, hard_fired;
++};
++
++static enum hrtimer_restart local_nest_hard_fn(struct hrtimer *timer)
++{
++	struct local_nest *n = container_of(timer, struct local_nest, hard);
++	unsigned long k;
++
++	n->hard_ctx = in_hardirq();
++	n->proxy_seen = rcu_txn_is_proxy(rcu_access_pointer(n->s[0]), TAG);
++	n->read[0] = read_slot(&n->s[0]);
++	n->read[1] = read_slot(&n->s[1]);
++	for (k = 1; k <= 2 * RCU_TXN_LOCAL_POOL; k++)
++		local_commit(n->h, k);
++	n->hard_count = __rcu_txn_local_count();
++	n->read[2] = read_slot(&n->s[0]);
++	n->read[3] = read_slot(&n->s[1]);
++	/* Pairs with the load-acquire of local_nest_soft_fn(). */
++	smp_store_release(&n->hard_fired, 1);
++	return HRTIMER_NORESTART;
++}
++
++static enum hrtimer_restart local_nest_soft_fn(struct hrtimer *timer)
++{
++	struct local_nest *n = container_of(timer, struct local_nest, soft);
++	struct rcu_txn txn;
++	u64 start;
++
++	n->soft_ctx = in_serving_softirq() && !in_hardirq();
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &n->u[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &n->u[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	hrtimer_start(&n->hard, ns_to_ktime(100 * NSEC_PER_USEC),
++		      HRTIMER_MODE_REL_PINNED_HARD);
++	start = local_clock();
++	/* Pairs with the store-release of local_nest_hard_fn(). */
++	while (!smp_load_acquire(&n->hard_fired) &&
++	       local_clock() - start < NSEC_PER_SEC)
++		cpu_relax();
++	rcu_txn_commit(&txn);
++	/* Pairs with the load-acquire of rcu_txn_test_local_nest(). */
++	smp_store_release(&n->soft_fired, 1);
++	return HRTIMER_NORESTART;
++}
++
++static void rcu_txn_test_local_nest(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	static struct local_nest n;
++	struct rcu_txn txn;
++	unsigned int count;
++	u64 start;
++	int i;
++
++	if (IS_ENABLED(CONFIG_PREEMPT_RT))
++		kunit_skip(test, "softirq hrtimers run in a thread on PREEMPT_RT");
++	memset(&n, 0, sizeof(n));
++	RCU_INIT_POINTER(n.s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(n.s[1], REUSE_V(1, 0));
++	RCU_INIT_POINTER(n.u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(n.u[1], REUSE_V(1, 0));
++	RCU_INIT_POINTER(n.h[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(n.h[1], REUSE_V(1, 0));
++	hrtimer_setup(&n.soft, local_nest_soft_fn, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL_PINNED_SOFT);
++	hrtimer_setup(&n.hard, local_nest_hard_fn, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL_PINNED_HARD);
++
++	migrate_disable();
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &n.s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &n.s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
++	hrtimer_start(&n.soft, ns_to_ktime(100 * NSEC_PER_USEC),
++		      HRTIMER_MODE_REL_PINNED_SOFT);
++	start = local_clock();
++	/* Pairs with the store-release of local_nest_soft_fn(). */
++	while (!smp_load_acquire(&n.soft_fired) &&
++	       local_clock() - start < 2 * NSEC_PER_SEC)
++		cpu_relax();
++	__rcu_txn_group_commit(&txn.desc->group);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_settle(&txn.records[i]);
++	__rcu_txn_local_retire(txn.desc);
++	__rcu_txn_done(&txn);
++	hrtimer_cancel(&n.soft);
++	hrtimer_cancel(&n.hard);
++	count = __rcu_txn_local_count();
++	migrate_enable();
++
++	KUNIT_ASSERT_EQ(test, n.soft_fired, 1);
++	KUNIT_ASSERT_EQ(test, n.hard_fired, 1);
++	KUNIT_EXPECT_TRUE(test, n.soft_ctx);
++	KUNIT_EXPECT_TRUE(test, n.hard_ctx);
++	KUNIT_EXPECT_TRUE(test, n.proxy_seen);
++	/* Task and softirq each hold one: the hardirq saw the others. */
++	KUNIT_EXPECT_EQ(test, n.hard_count, RCU_TXN_LOCAL_POOL - 2);
++	KUNIT_EXPECT_PTR_EQ(test, n.read[0], REUSE_V(0, 0));
++	KUNIT_EXPECT_PTR_EQ(test, n.read[1], REUSE_V(1, 0));
++	KUNIT_EXPECT_PTR_EQ(test, n.read[2], REUSE_V(0, 0));
++	KUNIT_EXPECT_PTR_EQ(test, n.read[3], REUSE_V(1, 0));
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(n.s[0]), REUSE_V(0, 1));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(n.u[1]), REUSE_V(1, 1));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(n.h[0]),
++			    REUSE_V(0, 2 * RCU_TXN_LOCAL_POOL));
++	expect_no_report(test, tainted, locks);
++}
++
++/*
++ * A steal in hardirq context must not land within a wait of the task for the
++ * resolve sections, on the same CPU.  It would spin for ever: the wait that
++ * it interrupted cannot end.  Both waits disable interrupts, so a steal lands
++ * between two waits of the task, never within one.
++ *
++ * The task waits for the resolve sections, again and again.  Meanwhile, a
++ * kthread on another CPU sends it IPIs, as in rcu_txn_test_local_irq_storm().
++ * Each IPI commits more than a pool's worth, so that it steals.  The steal
++ * waits for the resolve sections too.
++ *
++ * The sender is paced: it sends one IPI for each wait that the task
++ * completed.  Without pacing, the IPIs can take all the time of the CPU in a
++ * slow build, such as one with KASAN.  The task then makes no progress.
++ */
++static void local_steal_ipi_fn(void *arg)
++{
++	struct local_ipi *li = arg;
++	int i;
++
++	for (i = 0; i < RCU_TXN_LOCAL_POOL + 1; i++)
++		local_commit(li->u, ++li->k);
++	/* Pairs with the load-acquire of local_ipi_sender_fn(). */
++	smp_store_release(&li->runs, li->runs + 1);
++}
++
++static void rcu_txn_test_local_wait_irq(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	static struct local_ipi li;
++	unsigned long steals, syncs = 0;
++	unsigned int cpu, count;
++	u64 start;
++
++	memset(&li, 0, sizeof(li));
++	RCU_INIT_POINTER(li.u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(li.u[1], REUSE_V(1, 0));
++	INIT_CSD(&li.csd, local_steal_ipi_fn, &li);
++	li.paced = true;
++
++	migrate_disable();
++	li.target = smp_processor_id();
++	cpu = cpumask_any_but(cpu_online_mask, li.target);
++	if (cpu >= nr_cpu_ids) {
++		migrate_enable();
++		kunit_skip(test, "needs two CPUs online");
++	}
++	li.task = kthread_create(local_ipi_sender_fn, &li, "rcu_txn_ipi");
++	if (IS_ERR(li.task)) {
++		migrate_enable();
++		KUNIT_FAIL(test, "cannot create the kthread");
++		return;
++	}
++	kthread_bind(li.task, cpu);
++	steals = __rcu_txn_local_steals();
++	wake_up_process(li.task);
++	start = local_clock();
++	while (READ_ONCE(li.runs) < 20000 &&
++	       local_clock() - start < IPI_TIMEOUT_NS) {
++		__rcu_txn_synchronize_resolve();
++		WRITE_ONCE(li.waits, ++syncs);
++		cond_resched();
++	}
++	WRITE_ONCE(li.stop, 1);
++	kthread_stop(li.task);
++	steals = __rcu_txn_local_steals() - steals;
++	count = __rcu_txn_local_count();
++	migrate_enable();
++
++	kunit_info(test, "%lu waits, %lu IPIs, %lu steals\n",
++		   syncs, li.runs, steals);
++	KUNIT_EXPECT_GT(test, syncs, 0);
++	KUNIT_EXPECT_GT(test, steals, 0);
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	expect_no_report(test, tainted, locks);
++}
++
++#ifdef CONFIG_X86_LOCAL_APIC
++/*
++ * Readers in NMI, in four phases:
++ *
++ * - Phase 1: every CPU reads from NMI two slots that hold installed proxies,
++ *   before the flip.  They resolve to the old values.
++ * - Phase 2: still before the flip, an NMI reader nests in a resolve section
++ *   of its CPU.  It resolves to the old values too.
++ * - Phase 3: as phase 1, after the flip.  They resolve to the new values.
++ * - Phase 4: NMIs read the slots that their own CPU commits, in a burst of
++ *   local transactions.  They land in commits and in the busy-wait of steals.
++ *   Each slot's values must never go backwards.
++ */
++struct nmi_read {
++	void __rcu *s[2];
++	void __rcu *u[2];
++	int armed;		/* 1: read s[] once per NMI; 2: read u[] */
++	atomic_t hits;
++	void *seen[NR_CPUS][2];
++	bool not_nmi;
++	unsigned long last[2];	/* phase 4: last round seen per slot */
++	unsigned long reads, proxies, violations;
++	int target, stop;
++};
++
++static struct nmi_read pn;
++
++static int nmi_read_handler(unsigned int cmd, struct pt_regs *regs)
++{
++	int armed = READ_ONCE(pn.armed);
++	int cpu = smp_processor_id();
++	int i;
++
++	if (!armed)
++		return NMI_DONE;
++	if (!in_nmi())
++		pn.not_nmi = true;
++	if (armed == 1) {
++		for (i = 0; i < 2; i++)
++			pn.seen[cpu][i] = read_slot(&pn.s[i]);
++		atomic_inc(&pn.hits);
++		return NMI_HANDLED;
++	}
++	if (cpu != pn.target)
++		return NMI_HANDLED;
++	for (i = 0; i < 2; i++) {
++		unsigned long n;
++		void *v, *t;
++
++		rcu_read_lock();
++		v = rcu_dereference(pn.u[i]);
++		if (rcu_txn_is_proxy(v, TAG))
++			pn.proxies++;
++		t = rcu_txn_resolve(&pn.u[i], v, TAG);
++		rcu_read_unlock();
++		n = ((unsigned long)t >> 8) - 1;
++		if ((n & 1) != i || n / 2 < pn.last[i])
++			pn.violations++;
++		else
++			pn.last[i] = n / 2;
++		pn.reads++;
++	}
++	atomic_inc(&pn.hits);
++	return NMI_HANDLED;
++}
++
++static bool nmi_read_all(int want)
++{
++	u64 start = local_clock();
++
++	atomic_set(&pn.hits, 0);
++	__apic_send_IPI_mask(cpu_online_mask, NMI_VECTOR);
++	while (atomic_read(&pn.hits) < want &&
++	       local_clock() - start < NSEC_PER_SEC)
++		cpu_relax();
++	return atomic_read(&pn.hits) >= want;
++}
++
++static int nmi_read_sender_fn(void *arg)
++{
++	while (!READ_ONCE(pn.stop)) {
++		__apic_send_IPI_mask(cpumask_of(pn.target), NMI_VECTOR);
++		udelay(2);
++	}
++	park_until_stopped();
++	return 0;
++}
++
++static void rcu_txn_test_nmi_reader(struct kunit *test)
++{
++	bool tainted = test_taint(TAINT_WARN);
++	int locks = debug_locks;
++	struct task_struct *task;
++	unsigned long flags, k = 0, steals;
++	bool ok[3], old_ok = true, new_ok = true;
++	void *nested[2];
++	struct rcu_txn txn;
++	unsigned int cpu, other, count;
++	int i, idx, online;
++
++	/* Phase 4 sends its NMIs from another CPU. */
++	if (num_online_cpus() < 2)
++		kunit_skip(test, "needs two CPUs online");
++	memset(&pn, 0, sizeof(pn));
++	RCU_INIT_POINTER(pn.s[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(pn.s[1], REUSE_V(1, 0));
++	RCU_INIT_POINTER(pn.u[0], REUSE_V(0, 0));
++	RCU_INIT_POINTER(pn.u[1], REUSE_V(1, 0));
++	KUNIT_ASSERT_EQ(test, 0, register_nmi_handler(NMI_LOCAL,
++			nmi_read_handler, NMI_FLAG_FIRST, "rcu_txn_kunit"));
++
++	cpus_read_lock();
++	migrate_disable();
++	online = num_online_cpus();
++	pn.target = smp_processor_id();
++	other = cpumask_any_but(cpu_online_mask, pn.target);
++
++	rcu_txn_init_local(&txn);
++	rcu_txn_record(&txn, &pn.s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
++	rcu_txn_record(&txn, &pn.s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
++	WRITE_ONCE(pn.armed, 1);
++	/* Phase 1: old everywhere. */
++	ok[0] = nmi_read_all(online);
++	for_each_online_cpu(cpu)
++		if (pn.seen[cpu][0] != REUSE_V(0, 0) ||
++		    pn.seen[cpu][1] != REUSE_V(1, 0))
++			old_ok = false;
++	/* Phase 2: nest an NMI reader in a section of this CPU. */
++	local_irq_save(flags);
++	idx = __rcu_txn_resolve_enter();
++	atomic_set(&pn.hits, 0);
++	__apic_send_IPI_mask(cpumask_of(pn.target), NMI_VECTOR);
++	for (i = 0; i < 1000000 && !atomic_read(&pn.hits); i++)
++		cpu_relax();
++	ok[2] = atomic_read(&pn.hits) > 0;
++	nested[0] = pn.seen[pn.target][0];
++	nested[1] = pn.seen[pn.target][1];
++	__rcu_txn_resolve_exit(idx);
++	local_irq_restore(flags);
++	/* Phase 3: new everywhere. */
++	__rcu_txn_group_commit(&txn.desc->group);
++	ok[1] = nmi_read_all(online);
++	for_each_online_cpu(cpu)
++		if (pn.seen[cpu][0] != REUSE_V(0, 1) ||
++		    pn.seen[cpu][1] != REUSE_V(1, 1))
++			new_ok = false;
++	for (i = 0; i < 2; i++)
++		__rcu_txn_record_settle(&txn.records[i]);
++	__rcu_txn_local_retire(txn.desc);
++	__rcu_txn_done(&txn);
++
++	/* Phase 4: NMIs against a burst of local commits on this CPU. */
++	steals = __rcu_txn_local_steals();
++	if (other < nr_cpu_ids) {
++		task = kthread_create(nmi_read_sender_fn, NULL, "rcu_txn_nmi");
++		if (!IS_ERR(task)) {
++			kthread_bind(task, other);
++			WRITE_ONCE(pn.armed, 2);
++			wake_up_process(task);
++			while (k < 200000) {
++				struct rcu_txn t2;
++
++				/* Commit round k of both slots. */
++				k++;
++				rcu_txn_init_local(&t2);
++				for (i = 0; i < 2; i++)
++					rcu_txn_record(&t2, &pn.u[i],
++						       REUSE_V(i, k - 1),
++						       REUSE_V(i, k), TAG);
++				rcu_txn_commit(&t2);
++			}
++			WRITE_ONCE(pn.stop, 1);
++			kthread_stop(task);
++		}
++	}
++	steals = __rcu_txn_local_steals() - steals;
++	count = __rcu_txn_local_count();
++	WRITE_ONCE(pn.armed, 0);
++	migrate_enable();
++	cpus_read_unlock();
++	unregister_nmi_handler(NMI_LOCAL, "rcu_txn_kunit");
++
++	kunit_info(test, "phase 4: %lu commits, %lu NMI reads, %lu through a proxy, %lu steals\n",
++		   k, pn.reads, pn.proxies, steals);
++	KUNIT_EXPECT_TRUE(test, ok[0]);
++	KUNIT_EXPECT_TRUE(test, ok[1]);
++	KUNIT_EXPECT_TRUE(test, ok[2]);
++	KUNIT_EXPECT_FALSE(test, pn.not_nmi);
++	KUNIT_EXPECT_TRUE(test, old_ok);
++	KUNIT_EXPECT_TRUE(test, new_ok);
++	KUNIT_EXPECT_PTR_EQ(test, nested[0], REUSE_V(0, 0));
++	KUNIT_EXPECT_PTR_EQ(test, nested[1], REUSE_V(1, 0));
++	KUNIT_EXPECT_EQ(test, pn.violations, 0);
++	KUNIT_EXPECT_GT(test, pn.reads, 0);
++	KUNIT_EXPECT_GT(test, steals, 0);
++	KUNIT_EXPECT_EQ(test, count, RCU_TXN_LOCAL_POOL);
++	expect_no_report(test, tainted, locks);
++}
++#else
++static void rcu_txn_test_nmi_reader(struct kunit *test)
++{
++	kunit_skip(test, "needs x86 local APIC");
++}
++#endif
 +
  static struct kunit_case rcu_txn_test_cases[] = {
  	KUNIT_CASE(rcu_txn_test_single_record),
  	KUNIT_CASE(rcu_txn_test_multi_record),
-@@ -564,6 +1019,24 @@ static struct kunit_case rcu_txn_test_cases[] = {
- 	KUNIT_CASE(rcu_txn_test_ryw_chain),
- 	KUNIT_CASE(rcu_txn_test_disjoint),
- 	KUNIT_CASE(rcu_txn_test_consumed_handle),
-+	KUNIT_CASE(rcu_txn_test_debug_control),
-+	KUNIT_CASE(rcu_txn_test_debug_owner),
-+	KUNIT_CASE(rcu_txn_test_debug_owner_ctx),
-+	KUNIT_CASE(rcu_txn_test_debug_record_over_proxy),
-+	KUNIT_CASE(rcu_txn_test_debug_install_over_proxy),
-+	KUNIT_CASE(rcu_txn_test_debug_install_over_settled),
-+	KUNIT_CASE(rcu_txn_test_debug_settle_clobbered),
-+	KUNIT_CASE(rcu_txn_test_debug_single_record_changed),
-+	KUNIT_CASE(rcu_txn_test_debug_commit_install_changed),
-+	KUNIT_CASE(rcu_txn_test_debug_duplicate_slot),
-+	KUNIT_CASE(rcu_txn_test_debug_commit_duplicate_slot),
-+	KUNIT_CASE(rcu_txn_test_debug_tagged_value),
-+	KUNIT_CASE(rcu_txn_test_debug_install_zero_tag),
-+	KUNIT_CASE(rcu_txn_test_debug_install_bad_tag),
-+	KUNIT_CASE(rcu_txn_test_debug_chain_tag),
-+	KUNIT_CASE(rcu_txn_test_debug_disjoint),
-+	KUNIT_CASE(rcu_txn_test_debug_stale_chain),
-+	KUNIT_CASE(rcu_txn_test_debug_load_proxy),
+@@ -2090,6 +3537,18 @@ static struct kunit_case rcu_txn_test_cases[] = {
+ 	KUNIT_CASE(rcu_txn_test_local_steal_waits),
+ 	KUNIT_CASE_SLOW(rcu_txn_test_local_reuse),
+ 	KUNIT_CASE(rcu_txn_test_local_atomic),
++	KUNIT_CASE(rcu_txn_test_local_steal_waits_all),
++	KUNIT_CASE_SLOW(rcu_txn_test_local_concurrent),
++	KUNIT_CASE(rcu_txn_test_local_irq),
++	KUNIT_CASE_SLOW(rcu_txn_test_local_irq_storm),
++	KUNIT_CASE(rcu_txn_test_local_window_retire),
++	KUNIT_CASE(rcu_txn_test_local_window_take),
++	KUNIT_CASE(rcu_txn_test_local_pool_size),
++	KUNIT_CASE(rcu_txn_test_local_exhaust),
++	KUNIT_CASE(rcu_txn_test_local_steal_all),
++	KUNIT_CASE(rcu_txn_test_local_nest),
++	KUNIT_CASE(rcu_txn_test_local_wait_irq),
++	KUNIT_CASE(rcu_txn_test_nmi_reader),
  	{}
  };
  
