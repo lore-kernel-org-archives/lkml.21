@@ -1,67 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650735;
-	b=2L8wXlrbYkbRBg/IwAie+NMrtOQuDGZpKqON5qmUvi038MZu/xl7jwZEDTPf4ITVffTt
-	 XfxVMX3uo0//eooqrwZXp6+Mahbb1PdR6ztBLgl69bpyDzWDk6cbyNX8xB05ddXna8mjZ
-	 wc6A/AnGE2SabKatCHmUkqwNgE8PcUHDcBBNXB3hYLpRWTi7mjCl9J90/fZZGFsWVh/z4
-	 N+w9R360WU5kQGlmybAvH+DbmpxERbNy3jZ/ZQ5MSG19TY/ZNs54rYgS9OBxf/us/mb/J
-	 9PAuxYTDtzibQZ+Cxic5kOAPWKTa80npWvsELECDcHpdLOLcKmFpJVq9HmhOBIziPAA==
+	t=1797650919;
+	b=C9ZXLTopErorINheCC2N4pmLr9xkm8RkM5wRDHd7rPQlHZ/krgme5B4Jy9ldWUwkqC4b
+	 CdS7uX9M0jD3NXJJ12pP2PGUkgkXu7VZiZyER5acGO/sl8i2FXkPoNdBfVV+lW3TCUUCC
+	 278Ah8caBlf7JMOy9zyrECI3NKrf7CI3HD59kntKuaQ5M6me2Biy6L3497aN3cDH3XiFN
+	 BPvjtgjn0i0kC5Xf4CNirZ6bX+t9pXJtmebcTzNNHKj7GY/eXlmuLQxarYbVVA7iWB5bT
+	 Gly0a7zfYv2TTe21t4+8+34hMtjlQsox+TKQpiZzRMpnWUhrCV3qCN2ic08D4TOc+dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650735;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=sazf4uCFgO3hX9QV65P+0Ufbfg0Af8idiFnIMRawHIM=;
-	b=KOjzdEsC6XAa+qE9YfqE46nXPUgg3Uw2cuPSSdpBLqyrxmZM72DktDCzQM7mBnLztFtW
-	 47gq8x3qilARuHmV8aKTihaGfvgLXQxxMb6RbzhdrDr6FAFLuEO2VTkcnPlafeBSF/qJs
-	 glnHBv1++RuSaJsbZYRD4e1/UoVfCmp8C4mpdwqkibpvrwImG5Q9NSnwqCqHMiEuaYQPN
-	 uHzz7dKCbuN5+umigdJkQD8VbT3STsu3WH637D/E+jNjk44Wb5kHpld0NE7QpzwSX2UV5
-	 y1KgM9wsKvkPIeFyo885WVs9ulqbFhpMmkw1Rm1MO8zQSHlBa51v/whydDa31sEE7jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+	b=HIsfTcQZBKEK5BjB8JprysVpvrxmL//FfaZciIMl38V/BGqlYFq8lIdc4XLwsMgx9n4V
+	 oOvSX1zaLDaCqWbLM7NJYzxf9ll5BRjGmV5NdgBCoTnSVZEWkhn6PSL9Eq6X8ZDQkNNsh
+	 LxlHOAD2eywtBLD1bwd0u6zRbLxEiI5sj6HTDUH7mIsxOu+IFvr6pmjZXb8k0I4oaNr7X
+	 LjRxj/tnBgtLqmEkZiXYYP1uQcy7bJll/86VRJFYqSPmvMuMcvOjDW2ScXQXxMqC4TSqj
+	 IOQC80bbRzt2ti+bnZYU9SOGWvdFJZQ69fgBmJA5vYaltfpsBrjpxrk3FvnovdE+XDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=gynszH3S;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=RoZeSPpE;
+	arc=none smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F66606A332;
-	Sat, 19 Dec 2026 03:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F66606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44334606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:28:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44334606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=gynszH3S
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=sazf4uCFgO3hX9QV65P+0Ufbfg0Af8idiFnIMRawHIM=; b=gynszH3SsXrG1e219tQGfNZO2G
-	vWueIKx37qycaKouEabcGEuaoLt/VUqplpTLdOhuLDOmAXis01MeCsFkNzo7xvzq+Of5Tdr5JFuuR
-	8L0Ijyf/dGVPcMjNB3o/sco4jb0qUQwolD+cKKsYQmdCJzFC+M5hVT29DiNIRwVGTN9G+803C6Yyt
-	0twryapDZpjqKvwWDJvxkQLhm1ItctGKHgNWViCqfFQobkQHwdhaUL4iTMLpXX+6jVjoNVa5z8HM4
-	2zitwIvL+Y4wfG3Kxf8FCNksb38ekmsWjP5fHKtS/+VbLzYDEXQx8uiltxTYXceBoV1uY3PLbhMKZ
-	spO8RHGg==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xel4b-000zBP-2x;
-	Sat, 19 Dec 2026 03:25:30 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-	Xinpeng Sun <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v10 2/2] HID: intel-thc-hid: quickspi, quicki2c: Skip empty DMA reads
-Date: Sat, 19 Dec 2026 11:25:08 +0800
-Message-ID: <20261219032508.11-3-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261219032508.11-1-emfox@debian.org>
-References: <20261219032508.11-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=RoZeSPpE
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-50bbc4b1832so1770670fac.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:28:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797650918; x=1798255718; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+        b=RoZeSPpE2y/AgZmnAGBM5FCj6vh8yKFGgR2qx+IoDy+gsN0uTL/FANK5kv4ywWeMrg
+         uYwqSbQyC7OMi78/1n1/9KqdU7Y4LCwlGgXsGE1ycPV6qeZwr9LbE/D02ke9AEdD/C0N
+         4JdDQbfc9W5K4E0HHlFI6b+CC0LaM8hXxeti/De9advlKjNmnPpL09BPp8scQuWw5CYs
+         yKnBtMOwthHzCILqoxaPdwAWGVYlUQGEsUOH2SHvinmyHtCcmIdjnM+V5mNx5JwDdWp9
+         /myU+n0BByP5Y6bCKP+EXJxxzMBerQgyoH4h3djuTF9UproJ/WJW0qSIwzNIQ07tmW0m
+         p5MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797650918; x=1798255718;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dlXykIPQUIP42dh8x1yXhRkOhM1zyXuH6QBnmm2QZZ8=;
+        b=hYYrZwufy6vxOpogA2me0IRba6bJ+3R1I7FH5wFvYc2VqaRCHN/mmcjwpsl2RGVL9X
+         kQ7wRSfA+WmKuQlL0ipaAXk6VQxRinQFO9ZMtt1tj+A52+KgtBWlHYwu5j1vG3007fYJ
+         w2jUDOvSTvRwXfzaMCeUQs/v4B2fmwh5HQzJ3OJLLt1IW5OQvBNYkymjfiKIYNslti1v
+         RTXt630Mw1JVa4XLqmwp8P2ngdpMA/pedbDEFZEV/cLbk916uYPG7dPKlOdqRC+/7z9V
+         34FEUcnIN+69HSWb7GfHEMNSGAVA/ylahY8Nf8SDEIAQFV3fMDfORScMtoOrE2lzMjbG
+         HmDw==
+X-Forwarded-Encrypted: i=1; AL+hErE++nqe9YlpXTbfsMbi6K5TkcWA7y+3b7z3bzJFvGOuL1FhixGKEhQ/7Pq9vdqfg7AwrpXFaDwp4v39W7c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVgGiA4I7fmT1phJWp1bYEPohScWKjCDyxxwt3p8ZoFztxucSW
+	DGQyS78uyvr8Eb96UGW5FRLorTiPFjHGHkimySXqXK/oNafXX+5zHY77UebIGSdoyl8=
+X-Gm-Gg: AZFdTZdleWcKHDX8xZvddIybubUz6gYCRImYKIXrbiarbXn2s+3VaWqzkZC1DUIWc0M
+	DUpD6k2hIxEwAr83R1EWukqgbg2GehRvY3ySWyl/RapFzVGGI0WzsKoRF/PMsVMF/ghkZhMjJ+4
+	1c9MM/tlWlsOjXnR581VYm4cu382cUBsYiwez/37341iUVmXolVug6H7bTRvTb6ju6dewYxn2jf
+	a95DWipq1XrGPRCZ/eBH8ykjxVmOA9Sy/f3GStrKTVQGCfFh1KkBgPYHocreVnbPfwWnJajQEAH
+	k2V72gPAcB117+DUk37QrafXDhNwiSjJZa6b7EFwxz0h4ItzzXMDnNWJeQn86NCO6ay9uldp+s8
+	Fs9j7IVWOgvIdfICBB/4a416OUAAwPHFyBZGH5IFvsYhEzw7ZV+cAWflLpqCx87K8l4G/WSOxKF
+	0gwpuDmJ+Sa4YaJYfmByU7eE7QzEMc26mQMVyxsaBt3Zm4N24lKrC3uClOaQiOHXc+WMhScue5U
+	wXeyx8Fe62O7wzv/eH7vWX1RTAuUYcqNnNZU/hIwPF1WbcPvloXEFLEo8BbZsfEAnAfraAmMNoU
+	lYqagdV1Qp175G7Zy3TWjE+KzAUWLw1/LhabLl4zWT1gAC7nx3CvAnnBIrI+y6M12cUg9On4pyM
+	=
+X-Received: by 2002:a05:6870:82a5:b0:4a7:424b:934 with SMTP id 586e51a60fabf-5121ad9952fmr398949fac.12.1797650918142;
+        Fri, 18 Dec 2026 19:28:38 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b8210d1sm648172fac.17.2026.12.18.19.28.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 19:28:37 -0800 (PST)
+Message-ID: <51e91d97-d6aa-48bf-bc1b-8c35c38e845e@riscstar.com>
+Date: Fri, 18 Dec 2026 21:28:36 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,55 +93,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
+ TC9564
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
+ p.zabel@pengutronix.de, peppe.cavallaro@st.com, joabreu@synopsys.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ daniel@riscstar.com, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261019030129.1470307-1-elder@riscstar.com>
+ <20261019030129.1470307-2-elder@riscstar.com>
+ <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
+ <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+ <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-thc_rxdma_read_safe() can return success without reading a frame,
-reporting a length of zero. Both interrupt handlers currently process
-the buffer even in this case.
+On 12/18/26 4:58 AM, Andrew Lunn wrote:
+>> Anyway, should I simply omit specifying what's supported in *our*
+>> binding and just inherit phy-mode from "snps,dwmac.yaml"?
+> 
+> Seems reasonable. Make the C code fail the probe if an unsupported
+> value is found.
 
-QuickSPI rejects the stale buffer as an invalid frame length, while
-QuickI2C interprets the previous frame again and may resend its
-report.
+I'll do that: inherit whatever values are valid for phy-mode,
+from "snps,dwmac.yaml", and have the code return early with
+an error if an unsupported one is found.
 
-Skip buffer processing when the DMA read length is zero. This still
-allows QuickI2C to handle a reset acknowledgment: its protocol length
-field is zero, but the DMA read contains a frame.
+>   
+>> Otherwise, I think something more like this:
+>>
+>>      phy-mode:
+>>        enum:
+>>          - 10gbase-r
+>>          - usxgmii
+>>          - 2500base-x
+>>          - sgmii
+>>          - rgmii
+>>
+>> (Should the rgmii option be constrained somehow?)
+> 
+> Can your support all four rgmii modes? Or does this MAC have hard
+> coded delays you cannot turn off?
+> 
+> https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
 
-Fixes: 4138f21115ae ("HID: intel-thc-hid: intel-quickspi: Complete THC QuickSPI driver")
-Fixes: 66b59bfce6d9 ("HID: intel-thc-hid: intel-quicki2c: Complete THC QuickI2C driver")
-Signed-off-by: Emfox Zhou <emfox@debian.org>
-Reviewed-by: Even Xu <even.xu@intel.com>
----
- drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c | 3 +++
- drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c | 3 +++
- 2 files changed, 6 insertions(+)
+I was aware that there are different varieties but thank
+you for pointing me at that great resource.
 
-diff --git a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-index 387a2d643a..a91a3bb762 100644
---- a/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-+++ b/drivers/hid/intel-thc-hid/intel-quicki2c/pci-quicki2c.c
-@@ -301,6 +301,9 @@ static int handle_input_report(struct quicki2c_device *qcdev)
- 		if (ret)
- 			return ret;
- 
-+		if (!report_len)
-+			continue;
-+
- 		if (!pkt->len) {
- 			if (qcdev->state == QUICKI2C_RESETING) {
- 				qcdev->reset_ack = true;
-diff --git a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-index 636c8dd791..f7e6fc7f63 100644
---- a/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-+++ b/drivers/hid/intel-thc-hid/intel-quickspi/pci-quickspi.c
-@@ -335,6 +335,9 @@ static irqreturn_t quickspi_irq_thread_handler(int irq, void *dev_id)
- 				goto end;
- 			}
- 
-+			if (!input_len)
-+				continue;
-+
- 			quickspi_handle_input_data(qsdev, input_len);
- 		}
- 	}
+Our board does not use RGMII.  The 10 Gbps PHY is a Marvell
+AQR113C and and its connections are labeled on the schematic
+with "USXGMII".  The 2.5 Gbps PHY is a Qualcomm QEP8121 and
+its connections say "SXGMII".
+
+The binding would allow RGMII but the C code (initially) will not.
+
+Thanks.
+
+					-Alex
+
+>        Andrew
+
