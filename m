@@ -1,83 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797710242;
-	b=Yvt09ncYbFzUT+6lnoew7sdYGEazcgfEPzMU7XSK71dVvmpZqUJj83EqHlCMjQJv2xcr
-	 +lxiejl5Wv36KpET2tmcM2NUz+4+PDJAKOm3e4FiohqiRLzAyRvCH5crhas5lKwHGrqFZ
-	 ODhDZ33mffUt9W0mu/6m/ODgVqKwCPeGni3ozMLpDlaWboqNJr5O3VRhBSrZRZHMGUyAi
-	 te+btK6bY0e9LDRzbRFOsUqLGIkub1mYRG8jTy5vnFJGtQLRwwKctGZSsAGwXVUSG2qVn
-	 eorqp/IJKp0+PWoxFnIdL6oH2NgJhXao9Hwz93mvP0BC3/RyoYKyrS/ivovbTtCZg3g==
+	t=1797710360;
+	b=UYB1Oq42fVe0BQiV1qA3/ifXMorGDKOzCOsKGKV8whejb99luBNH+JmDQpJAe/E3MfZA
+	 vrK+Uxm/4TwCBhSG6QdMW5dRj+ZNfUZS4+IT6LAq6dKpblqp2ATNDvje/yJEIWDjiSu+o
+	 ZKDsQ72sxcfHWtc5XlE5COKg3S7h0v+fgdxeLgus3lfz7OUWc3rlcLeGDl5RV97fX8AzV
+	 YO35D6JWzHrNo4yu/t9R1Vw9OsIs5EMUiZePR1OS0ntqidRs7kM2ZwuG71mJgDhnXdAet
+	 QrfI314WElSK62fxE4noa7Bebi4xD9z2H2tJb+Njrj1oF8RRkbElPtWuJmOah8IZSUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797710242;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=32rKBP/iZM1p8L4U+bihtM1Zrx7z21mcdDsrnL9nCm0=;
-	b=uZSFQEiqHYFp9PPEVx9UApc/vhaMho3njsw5dr73Dr84bQGV6fKXV9ECvF5Yg337ZX03
-	 rh4oOTxSAFrnoTbZwIs3xGQeYhQDXsvgPXfez545LkzR/QbFoj5YgIlD65d4FZu6MW0dL
-	 HslYRCHrIvNpnHIS8X98Qsgmq0J3DImArjPRgRfQ2IZ1lcSj78VoYjOJCIQHCbu4DQJhX
-	 yayKhUa+9lYjk4OzPC/aRvrLz57kwU6OIRUVhOTH+uUfHMz1PMdUrXm4J1VJQqkYag5kt
-	 4WkmmCo5KnW9Ul5BBS/Ewglip0lktnR+ump6Rh9CY1qhJw17MpXOvqmO+LMQCHV851g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710360;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sqykB8my+vl5NmurqgAVfXojbHl2L8vusp+g7yQXMNs=;
+	b=M8eNccI89nuOEOCQkHm0/+k0ZbRrltQVwnWBhac0b368J/3VV2iPphjkfzqF+3oLijdU
+	 G1n7s1+nAjwku7VPVCwr4lByHd/OGMtGrDW3jTi+h7Lsh6A7AVMZ2TW+d/xmOhZVkoa4d
+	 W0c4RAkHxC8vwrCGa86S78kPrKqKTF2oHfa9i0XF+AdOOshkr+x96gqqqRCKCIQx4eIDW
+	 2UVzve/Uzb3A441Ub23RPGvESOBROKU0BtvXtKr7P0T/oqLVwyUjh5x38S5HtO6pFUgoz
+	 LlZ2nZzxDr+8VXu/azeNDdQI//XjqHDZKss1zV71WSwefYR9gKdqNx42VziKEmTdBcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3USxk8F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oKA4nklI;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58D5606A32F;
-	Sat, 19 Dec 2026 19:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B82606A32F;
+	Sat, 19 Dec 2026 19:59:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B82606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3USxk8F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67981F000D9;
-	Sat, 19 Dec 2026 19:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797710242;
-	bh=32rKBP/iZM1p8L4U+bihtM1Zrx7z21mcdDsrnL9nCm0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m3USxk8Fvj4LGNDcFULcIBWUOojGJhlbn9pFSqyM4/ZyPn8XAMwcMqPpsiusImAtY
-	 qo5qsMXbhz8y3ASl8FPprEFEPjdfmGyPtiqP4u6w1ZD9zIRgA0D1WdtxFCQvRqeUoc
-	 pEtcdQcIc41ADudypc9+x3KJBHFsV8PwkV8RZKtDPLUXQ9g6VJZV5yy0vfexn1crZl
-	 q6olTA3x0Ss958mCmQOBdQAN4jQL5vLNtdF2H6QJ/jt/x/uPeffp5/cGLmPBlgEAiw
-	 cTRNaYaIOLj4Az8smt5WrSCB94uv5RoiITogVGSMgUgn5K9nEPSub7CULDYGdqToSK
-	 UYTgPWeGr1Qzw==
-Date: Sat, 19 Dec 2026 11:57:20 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: Sunil V L <sunilvl@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Anup Patel <anup.patel@oss.qualcomm.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Zeng Heng <zengheng@picoheart.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Adrien Ricciardi <aricciardi@baylibre.com>,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Gong Shuai <gsh517@gmail.com>, Weiwei Li <liwei1518@gmail.com>,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Samuel Holland <samuel.holland@sifive.com>, guo.wenjia23@zte.com.cn,
-	liu.qingtao2@zte.com.cn, Dave Martin <Dave.Martin@arm.com>,
-	Babu Moger <babu.moger@amd.com>, Fenghua Yu <fenghuay@nvidia.com>,
-	Peter Newman <peternewman@google.com>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-acpi@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] ACPI: RISC-V: Enumerate CBQRI controllers from the
- RQSC table
-Message-ID: <aybhoC6MfQpqwMP0@x1>
-References: <20261117-acpi-rqsc-v1-0-381ce645751e@kernel.org>
- <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org>
- <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oKA4nklI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797710359; x=1829246359;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=sqykB8my+vl5NmurqgAVfXojbHl2L8vusp+g7yQXMNs=;
+  b=oKA4nklIQaq3fGfmo8dl58Xj/TLhb1/51llmJmcvd2zRWcidQVT6/ds5
+   bi/cNOdWW9q1lbUPmplxmNcOX9P0gOsqy/fS0oes45v9PIX0kcGQDgOYH
+   wvdSWfOPVEQbBKbs1J0EmsfjuHc9uf9hhO8Owlrb3ym1moJE2s+sVunk4
+   7o/ajY/OUP1nfjFmHMACM/VphAWH6PcjrTEPm59ZFbsZqI9Y6wyr0l7Yt
+   nLV5EUBDge0qIs/1CQ1aDolWCEVMMpFbkzq46sdlWe4oSecdDutCmd+Wb
+   3tvSBKa69o5gWMamGv3nANJBWiUH3UhQATdlULcUyl04okLDFdhqmo0jN
+   Q==;
+X-CSE-ConnectionGUID: Xhc2IFh9QZq4g5UllxS4dg==
+X-CSE-MsgGUID: 7koUwe+tQ9meRUgpcISxVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6753795"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6753795"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 11:59:18 -0800
+X-CSE-ConnectionGUID: FOXAwH6DTImk7SIHZlCbtw==
+X-CSE-MsgGUID: aKQQvst6QL+CWrlJDOC6vg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18226530"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa006.jf.intel.com with ESMTP; 19 Dec 2026 11:59:15 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xf0aF-00000000Tsp-0CiE;
+	Sat, 19 Dec 2026 19:59:11 +0000
+Date: Sun, 20 Dec 2026 03:58:14 +0800
+From: kernel test robot <lkp@intel.com>
+To: ShanShanZhang <shanshanzhang711@gmail.com>, gregkh@linuxfoundation.org,
+	jirislaby@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+	rostedt@goodmis.org, andriy.shevchenko@intel.com,
+	hvilleneuve@dimonoff.com, u.kleine-koenig@baylibre.com,
+	ilpo.jarvinen@linux.intel.com, whiteberg@arista.com,
+	john.ogness@linutronix.de, ansuelsmth@gmail.com,
+	wangfushuai@baidu.com, crescentcy.hsieh@moxa.com, matwey@sai.msu.ru,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev
+Cc: oe-kbuild-all@lists.linux.dev, baijiaju1990@gmail.com,
+	ShanShanZhang <shanshanzhang711@gmail.com>
+Subject: Re: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
+Message-ID: <20261220034942.1DJfTBcX-lkp@intel.com>
+References: <20261213030458.123667-1-shanshanzhang711@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,69 +90,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
+In-Reply-To: <20261213030458.123667-1-shanshanzhang711@gmail.com>
 
-On Thu, Dec 03, 2026 at 11:51:12AM +0800, yunhui cui wrote:
-> Hi Drew,
-> 
-> On Wed, Nov 18, 2026 at 6:11 AM Drew Fustini (Tenstorrent)
-> <fustini@kernel.org> wrote:
-> >
-> > Walk the RQSC table at ACPI init and create a platform device for each
-> > CBQRI controller, so one platform driver can serve device tree and ACPI
-> > systems. Nothing selects ACPI_RQSC until the CBQRI driver can bind to
-> > these devices.
-[..]
-> > +static struct platform_device * __init
-> > +rqsc_add_device(unsigned int idx, const struct acpi_rqsc_controller *ctrl,
-> > +               const struct acpi_rqsc_resource *res)
-> > +{
-> > +       bool is_cc = ctrl->type == ACPI_RQSC_CONTROLLER_TYPE_CAPACITY;
-> > +       struct platform_device *pdev __free(platform_device_put) =
-> > +               platform_device_alloc(is_cc ? "cbqri-capacity" : "cbqri-bandwidth",
-> > +                                     idx);
-> > +       phys_addr_t addr = ctrl->address.address;
-> > +       /* The GAS carries no length, so claim up to the end of the page. */
-> > +       struct resource mem = DEFINE_RES_MEM(addr, PAGE_SIZE - offset_in_page(addr));
-> 
-> In the QEMU test shown in the cover letter, the controller base
-> addresses are page-aligned and lie in separate pages, so the resources
-> do not overlap. However, if two non-overlapping 48-byte register blocks
-> are located at 0x4820000 and 0x4820040, their resources would both extend
-> to 0x4820fff, causing one controller's probe to fail with -EBUSY when
-> requesting the MMIO region.
+Hi ShanShanZhang,
 
-Thanks for reviewing and sorry for the delay in my reply. You make a
-good point that it is wrong to claim the remainder of the page.
+kernel test robot noticed the following build errors:
 
-> Since RQSC provides the base address but does not define the MMIO size,
-> could we first request and map the fixed 8-byte cc_capabilities register
-> to read NCBLKS, then release the temporary mapping and reservation,
-> update the platform resource, and request/map the calculated register
-> span?
-> 
-> For a capacity controller, cc_block_mask starts at offset 0x20 and its
-> size is roundup(NCBLKS, 64) / 8 bytes. With cc_cunits following it, the
-> span can be calculated as:
-> 
-> span = 0x20 + roundup(NCBLKS, 64) / 8 + 8;
-> 
-> This would make the MMIO resource follow the CBQRI register layout
-> without depending on the kernel page boundary.
+[auto build test ERROR on tty/tty-linus]
+[also build test ERROR on usb/usb-testing usb/usb-next usb/usb-linus linus/master v7.4-rc7 next-20261218]
+[cannot apply to tty/tty-testing tty/tty-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Your calculation looks correct but I think a fixed size is enough for
-now.
+url:    https://github.com/intel-lab-lkp/linux/commits/ShanShanZhang/serial-8250-Fix-RS485-timer-cancellation-deadlock/20261213-110458
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-linus
+patch link:    https://lore.kernel.org/r/20261213030458.123667-1-shanshanzhang711%40gmail.com
+patch subject: [PATCH] serial: 8250: Fix RS485 timer cancellation deadlock
+config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261220/20261220034942.1DJfTBcX-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261220/20261220034942.1DJfTBcX-lkp@intel.com/reproduce)
 
-cbqri_probe_cc() rejects a capacity controller with NCBLKS > 32 because
-resctrl uses a u32 for the cache bitmask. I think changing that would
-need a separate effort and probably real silicon to justify the changes.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261220034942.1DJfTBcX-lkp@intel.com/
 
-With NCBLKS <= 32, cc_block_mask is 8 bytes, and your formula gives 48.
-I will change rqsc_add_device() to size the resource to 48 bytes for a
-capacity controller and 40 bytes for a bandwidth controller.
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-Thanks,
-Drew
+>> ERROR: modpost: drivers/tty/serial/8250/8250.ko: symbol 'serial8250_em485_destroy_flush' undefined!
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
