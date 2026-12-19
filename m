@@ -1,104 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648502;
-	b=hW9/5PS5IHoubz7MVruEZvrlDg6hPjhC+K3Y0naHoyNqSPw0v0CCVj0psRpM0Qn7nGTx
-	 RpOGw3EAT8sUxAfpmqTLZrVQHAcXrngbhpwCMwdTo1MPoFpnrwxm0vZLU14FHZCC7/VEl
-	 kvQYfsekoMQRbXWvj51sgmwsvueCfjOk+4SMDfMC7COghNVfhmPf0t1Vhz6kWVFn2dj7O
-	 amMkvM1p/r+z3Qhak4bofWix+cb+i+9bYeq8reWF6ybP/GpuzQHqVV+LJzzmk6TmU8hLv
-	 Nyz/bLpS4LWYREH6zFeSotS0KZC6L2yuqJHlZyAcEA5iCCuhPwXU2HBiH7xxav9H1Rg==
+	t=1797648885;
+	b=1BLk4T43SfJKhvCGaibXbka11FDrXkIv7C6BQN7JMPGLRZ+C0X4Z6X2EXGegNHCTHkw3
+	 quVAxaMxof3zXaGCfmqd8wsEMVBDtfpnCcchQxrdhYhjuceankglxgPkYhZWH6vCBgsiY
+	 pZ3S+eXHUBvSQSWUaXg4P0CRcP0UUQSiti/CRDcPLqVec/ockDGMjpgw303RHD9GH1l2S
+	 ibr3W55GlC/kyeqZHc0sS3uCvszP/szzXJQ+FTRNZH66Dw/DcSNGZInDdGDaTOvHK11Th
+	 oM2FEPRhTNrwMLMGpuV4nuVFv+rUEkLhpcFHYdGsKVmHdAsgLHrANq+Wk7ps9EvI2HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648502;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-	b=sLauHGUqFHvodpTkQCqR3N3FTzNNl/D4I+ZNJRFor+9HbYA42nEkGD2+yRiKZgoUxsT9
-	 yT0z32+jhGSPquqcZOTbTPMIAFyXYj+uKiyG8lbRUq+rG7Mm+1WojH3pmGuLeY3hrh2S4
-	 LnyVK0Xq9RHjpz+fdNngDp7QwtfkPC7XM6Z76c51qgJ9pu+0J0EpgggNRFI5FHiP44wcJ
-	 fSLpRxmHjvP1VtUUOXOQqhJe/EHwKF0f5fGTFj3HWF2Xbnq6SbziHuwAXKEUJk8y/fksN
-	 NQ/VEJMXcAAl3cadKQnx1B5dA+/o219PjW6MoyxBgC8yCNjSRTYwHw9SwTlzb9sQ0UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=RnqagAzUnPzcCazLWB1hpeWuBMizqSMYtO/jJSVxMLk=;
+	b=NAklez6vS1Tjr1pmRLQ9rWnCocCl3Aa1v87bjiQiwREhOhAGAuWeE85QK1St89Muihkp
+	 ho/dHIhwhRUu2xTkJ5vQyb/LqY64XgvQeAVI6lRtVoxgIdmzJ1YxqC+DofsBAu6aYtEpq
+	 uNRKdDSjbETLuomxWcrG+lgOzAF9dYu8By8+R6cDecycGfdDaJ33MZX+ZAdZRry8pAKfg
+	 qC9gJlGN9yHY1amWLY//Hpmyj/hqkaBgMPohQaXZuqPhVch4EY65Ecg7owf4pPfdBTrNG
+	 5z9qVZNnTJUkBuVYxrDO+tCJX5t4Mw6r1LVSq9KUQSRqFdz5kng8W9YN74BO7ybuqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIlwHuXr;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95252606A32D;
-	Sat, 19 Dec 2026 02:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95252606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BB3606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:54:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BB3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=k4qxUkl0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lIlwHuXr
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b8b7405d17so775940a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:54:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797648502; x=1829184502;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uCL/ZIVAc61AC4fr/3y13V4MZarMOMhlprOJhYuW4nw=;
-  b=k4qxUkl0ehTnNnoAvrGh7bjFlXTJbG7ReKVtsR53RbO2XVWkUdpHffzm
-   N9Pkg0nX6ngsD4eofnw9rGKIOUDfKhTrzDIHZqdoiAS+5+GCCrvuBW21H
-   DZ06pekwmz1UggNu3H+fMggrYk4z9n7m7jYxPgX+HzJNNMEjRsrA+4glV
-   auRikxCjtEOIbnF+oXldsbT2GLPLTgO1xPYze5JRxao/5xbsPSJHOGa9J
-   7Ygwd6bAaqyX0ZguRqq4r+L41kNfLgOQste3RQJ1xk2QePeUrCT2e959p
-   LaBbo5OJyGLc7SpPfOQ0YpV45BIJQ+Te0BOrzfTSWZL2yfYV6YT9Y19XA
-   g==;
-X-CSE-ConnectionGUID: Kh9XNnDNS0y62Hu8uM/i3Q==
-X-CSE-MsgGUID: Xrn6XMamQMSIYwZBNQCapA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6737627"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6737627"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 18:48:21 -0800
-X-CSE-ConnectionGUID: ygZWdfLxQKizOkn0MyQB4g==
-X-CSE-MsgGUID: V5JFXscRTO6NuO4DCsJmVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="20147601"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 18:48:14 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xekUW-000000004oz-2q8R;
-	Sat, 19 Dec 2026 02:48:12 +0000
-Date: Sat, 19 Dec 2026 03:47:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v9 2/6] sched: Issue a warning for sysctl
- sched_rt_runtime_us on !RT_GROUP_SCHED
-Message-ID: <20261219034518.Z7yezPPw-lkp@intel.com>
-References: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+        d=gmail.com; s=20260707; t=1797648884; x=1798253684; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RnqagAzUnPzcCazLWB1hpeWuBMizqSMYtO/jJSVxMLk=;
+        b=lIlwHuXr/vqJ/wpWyetc/3Kdha7gyDYzAD1lT4S5x4faDTqI4FlQQMpXqYH8kLKFib
+         +/wVQA4nVtk7kIrU4ECzpqHhG+OSTYpx0Zry4zj6sQpYWAfejDfBpZcblRGCjrW0eHXk
+         SEbDOCNG9P3TX/1T6vB80k2tWNzBPy0FuzACFjxPLXDUKa4cspZzl5MYNIl54GBi0RpP
+         Teqaf0MRWfHYTCfzAMOLDidviUZH1bWLpMd97fbDJWkFt3nkJYlTBpwNojSFncVMflkk
+         SVBY55SfpPQOKegqCNYdJJqXDGgL7cp0lq/3USF0Exje29LxdwtNYXdsaa/5UTlKMd2Y
+         QPmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797648884; x=1798253684;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RnqagAzUnPzcCazLWB1hpeWuBMizqSMYtO/jJSVxMLk=;
+        b=2j9Nhja7gGnaxV768QlR9GJ6JyNEqLKUyDBpY26Q9potLGmbrfydUwy7LwEw5RO0DQ
+         /08Ndq/Po59ioD+PEc0hXmsj2uuTModuIip/0NXIs9f5gVMD+TdSp3lskEqft+qF8U1p
+         EBNnWOOCNwranruQULnNEoHUucQfHx2JSZZnQOi1LlH5BtN5p+5DFagSiCY5+21b/Uq2
+         QuSl4SZXw6/x/btY2AJZjDdNX6e+EiuIrsetCBKLUXjhT7/szbKqEhbzyFMJV308hpqJ
+         LcqwjgRzY6bjpCUeGX1uPCngS7LCu70q2WTko4CGZavIJfs/9X8Rc945jwLnOAA4ZHxb
+         0wew==
+X-Forwarded-Encrypted: i=1; AL+hErE3MpUvSjz+M8XS2XfjPscSMmpiwlz6hX0l8qyH+tkYL1DQRO2LPuDt8H8fj70cuVpmu+ckn5D+WQDbckU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHln3w6L8allhpUaIoJvoADSlxT4MTiHsDTKnN89G2kLX5p8SAv
+	vC34d6Ytc+OzGJiF/mXH72DfkVVSiD8+3jJKeVVyLYWMa6+PiuAWmKXR
+X-Gm-Gg: AZFdTZczFoz1zrTDBsbzMY+wvadLeSddOPGxn4wPm4mDb8MJzOT0Kf8lFkxApBiev7Z
+	XYsQ15P911ZkXtvMKcepCmvntgOsga8Q0z5EiKwLGlonvru3g7ZrlDd1oJX2pFubDbKAtzJmBxi
+	ml0JKgPB3VV6nYNlvP+Kuez4CyMGA1QZlVfyJ75g7ab01zxm8z5qQuLB7JmwdKAdvuTBL3kQgEa
+	DaKvOgwp4FFG7c6haQQqRZtRJtYIYpmKmcZqT21rL9HYfK3KJwje2zvtme2awHG21NRKNcqoNNd
+	cnm2f8F1wuVK6ugd4BdAgtuXt7mgjwbcFXpda3HkpVh1h3F5dBdmQOg8o1lcZ8X0a/eeKkBpTfS
+	n4jq+2vXv54kcv5bh+Z1k8ldwXgvSPBrAhhMJQMsftwN1gQ8VkQolBU2+S4UFF0SophZMfzk8dx
+	fsoLzEmtRuRKIemYJ6g2k3qLERfUlC0elotA7c79n9LivvreYfBd+e91q3EFkQRQhDfLV5p1YiK
+	8ZAmnNFqUVL4+UYHmVidccbrLFFQbzfXlkGoNjXmk0LO2cneIEBNM5AgDx2oIpWlFDW0ugN8wOf
+	rNRGFh3ETt0x7VdOBQJ52KWNb5ac8Gqh7kTkyW9uHIrCGEuizcp6AqNovoTB6eM3jBH38uhfbWs
+	Y63xb2bSKBGr8lUuG3LSMp96xFQcw0P11xlbt2xmIYTryGFtsDXI2hkZTxpFHD0lqIW6bKJqDMo
+	Jamb3f7rdKX4wyxmHJYw==
+X-Received: by 2002:a17:90a:e7c5:b0:3b4:a923:a4e1 with SMTP id 98e67ed59e1d1-3b9b41d9a83mr369471a91.54.1797648883597;
+        Fri, 18 Dec 2026 18:54:43 -0800 (PST)
+Received: from [192.168.50.20] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b09339fdsm680893a91.17.2026.12.18.18.54.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 18:54:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,65 +90,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-sched_dl-v9-2-df55d88fc581@linutronix.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] MAINTAINERS: Add Ricardo Neri as coretemp maintainer
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sat, 19 Dec 2026 13:52:24 +1100
+Message-Id: <179764874402.1921380.3011896902956132561.b4-reply@b4>
+To: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, linux-hwmon@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Guenter Roeck <linux@roeck-us.net>, 
+ ricardo.neri@intel.com
+In-Reply-To: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+References: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+X-Mailer: b4 0.16.0
 
-Hi Sebastian,
+Hi Ricardo,
 
-kernel test robot noticed the following build errors:
+On Fri, 18 Dec 2026 17:29:44 -0800 Ricardo Neri wrote:
 
-[auto build test ERROR on 225ee624ae3a8f070d51f99429a895faa3de765c]
+> Add me as a maintainer alongside Aveline Noir and Asaf Nuri
+> Bertizlioğlu to share the review and testing of coretemp patches, in
+> particular for new processors.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261218-191312
-base:   225ee624ae3a8f070d51f99429a895faa3de765c
-patch link:    https://lore.kernel.org/r/20261218-sched_dl-v9-2-df55d88fc581%40linutronix.de
-patch subject: [PATCH v9 2/6] sched: Issue a warning for sysctl sched_rt_runtime_us on !RT_GROUP_SCHED
-config: loongarch-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219034518.Z7yezPPw-lkp@intel.com/reproduce)
+LGTM, happy to have you here :)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261219034518.Z7yezPPw-lkp@intel.com/
+Acked-by: Aveline Noir <jm5905938@gmail.com>
 
-All errors (new ones prefixed by >>):
-
-   In file included from kernel/sched/build_policy.c:52:
->> kernel/sched/rt.c:2864:2: error: expected expression
-    2864 |         pr_warn_once("%s", msg);
-         |         ^
-   include/linux/printk.h:669:2: note: expanded from macro 'pr_warn_once'
-     669 |         printk_once(KERN_WARNING pr_fmt(fmt), ##__VA_ARGS__)
-         |         ^
-   include/linux/printk.h:650:2: note: expanded from macro 'printk_once'
-     650 |         DO_ONCE_LITE(printk, fmt, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:11:2: note: expanded from macro 'DO_ONCE_LITE'
-      11 |         DO_ONCE_LITE_IF(true, func, ##__VA_ARGS__)
-         |         ^
-   include/linux/once_lite.h:29:3: note: expanded from macro 'DO_ONCE_LITE_IF'
-      29 |         ({                                                              \
-         |          ^
-   1 error generated.
-
-
-vim +2864 kernel/sched/rt.c
-
-  2856	
-  2857	#ifdef CONFIG_SYSCTL
-  2858	static void sched_rt_proc_warning(void)
-  2859	{
-  2860		const char *msg =
-  2861			"sched_rt_runtime_us=-1 only disables SCHED_DEADLINE admission control.\n"
-  2862			"RT throttling is done by the fair server, see /sys/kernel/debug/sched/fair_server/cpuX/{runtime,period}\n"
-  2863	
-> 2864		pr_warn_once("%s", msg);
-  2865	}
-  2866	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Aveline Noir
