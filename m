@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797690403;
-	b=cVkoVwf/oouVtMaeLFvjeoBHOr2t+nlpjsmh96O57LlIJXhRYpp734l5IFospp3+fA/E
-	 +t4pci6oHhIy20xgrpcr5bp+jnhrM73bik2NVhNPYyv6aaf3OkFCeNun74XEEByvfYf20
-	 H7WjISPxLKICJM6cJJQ+iXq8ImgEmLkFTI6goSEJ49bKoM69p7b7XMwCGqfTN9oE83KJ5
-	 7hViTmARWBl7Vj8ZGsQ/nzO73DD7VTNIg+HgUp2DOW37eENcdb3C2rQ6C+p+2ykDP98Pb
-	 JgaFJDs59YvcBOVaChx2v3B5j46CEVuOeC8rdJywQfSuiOmn4+jaDA/ObXFsg7s4+gA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797690403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
-	b=VMSSsD1EeSKUGf5RMiR41Hjg6a2MlHX9VUOCb0mg4dVELMpj60p0Npo/I3rhl4Otcik1
-	 8ZHWbgWGjoJ1r+VlxhBSOXnB7bQMLe/BFTu6vmDlew27AqEBuPdx59BymEERnHhFfu93a
-	 E1jITwrUQewB0OBJjFzIWCun7QMq830Xj5kXWcXanDgoFWj+E9jQOZdYNzuHcV0G6eZSE
-	 k1eY+pnJvpKGJ3sTg96Tislv6sPJa9UJbSBsOQUgi1phKW8NlMbRwGFDfMbz73ML69ZEh
-	 adMR2tJL4Wb3xeAw5LBaLxRXLyyj2LFerOBUSF5KFTnfigmJ4g1sAR4SAhAz7I5eQIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYyFw7ws;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797690657;
+	b=jDW6QcYDYRGaLox940PX0sma93dzqkhmEu/DaB8ncGJCklL86lz/2o4PPxdOs5TA3bx+
+	 tLueVuhzlpJYFJdNfqE2cCwRcI4mYD6b0k1I3Wei7wSrtT8oeXkX6QGeHe0X8iGjgXIv5
+	 AgoZkVERA+LofX+9YZCIY3zcj05kY/lTTSOxQbsqGlFyuhb+mMfJQUNbEGXECjDIVyy2z
+	 YxNF4EmAwVlY41CP7XlPdbt6LI+1gG0LCVPknrbVGn1dA3FpHdWtZe26b46Vd8G3h1LgR
+	 gPU+jE8NjGxjBPajiND8H3MoX+egZ5Z4U8pPKjWKojL0I9HdjIYY5waxa95SZ9sdxXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690657;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EE+mP8ufhnwjiE7QhtLDQGtBahHpyf5TTTDxaw27U3w=;
+	b=3z+B5lowzaBz8JE+hm0YwjxvsXh47arRTEZoXVB6GKXAfk86s+uaiEFgQ28sndTFdM88
+	 IiZED9Yea175z9uV3s0EQucKvXXWepZzbnBqtKJMPrVdjkh2Ifvc1ulH8GxpPo/8f5QAN
+	 wTI2/MWBbovGPpIf2yBkyR7vLf8ne3kDH7qnN0hQQIA5g6WMKtQPCja6IwZEAE5srRBUl
+	 For5LIXcyO0ItIJXSEPFCak5av6xxv02UOrwKvTAa+vc9TzCdbX26bwPaPwI2Xvp2HlbJ
+	 79fDc4IiAqnQemJ2zcCrs/8kpKmufDz2D/fGVQ8uuIm1Bui5F105SnRd/OSbsl9PnmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606F8606A336
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606F8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYyFw7ws
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-513bdb69fa2so43207fac.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:26:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797690402; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U+KbCYxtoDJd/IkbN81unEBa20V6hD1oxMT3NxhnWW3kEYCJhFKDJ2nl2vMWrG0Hdx
-         2B5A7zHFmHzC7slnufPvRr7YphIVo1GnzpABAHXfBYwFe+df1NFDD6I3oYT68xHndSFY
-         LjdxKMmY53TyevwwwZun8rSrXPhI1fnHsqzOWkTBJzcblLbFbUYJlNadOXFFz/YPyVZC
-         2rBTkeTOzY9s0+AM4GLZJYOnzdjDCe3oK/AQlZ2fRbypE50eYb0yym4T1TxCahx/nV/9
-         nr0b0tFr++dxQ4vED5N+E9KqW50FyvZsT+4BBZ1uMo/cpZ0h21ukTAW8ayTIZFOyf1j9
-         rjOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
-        fh=6XLCLNUFOqVXSBZmqCExStzsqDYN7Hy2UYE0GDZF2bs=;
-        b=jbLV9tDBdaBkHj+mCyVmFpPx+Y10lB5o5nwY5qbtUjxN6pv3GF/I5+2Qi5LG1qw7k+
-         EluNSYWHAdrwUYtBb3vGffcjlwN3wHndRv3hdyiSwvSRgYBVZsG98ec8gMnM6VZzuelL
-         sEB5ZMq+K5BwOSno4CT7OjpK5uVQGWHV51LdAtvzFvXMLdLcu53v4YDimdVkRFUgjo4C
-         PNsg55Cm9jENYDB1rmQ2ITkFdXVC2ihbk6ERUoE6yuxQeg0ZxQ8SSany2dXT5Gju9e/0
-         ROyqhUNc/w1HG7GuJzlJ96BoGYlKXtPJulFPwN7by1U6vlZ33cJaBCmavLJl599kCdvk
-         chqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797690402; x=1798295202; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
-        b=EYyFw7wsx6OW+ziG5Zu7Np+ZiAGFZN7VkhczDxqD6hmeCf7kR6kvxOtBsZNxegqN0P
-         aC0i747L+5pIIZTbHthAdThCvFQhElnpbqfpdozKGhGCzmvk5Ue58b+B0d7VYTp9x3My
-         LoZfDjZ/vqGfO+V/2Qvr1glLl6E0s7yP7blK+70AP+BYhyKCx5kk7Sn+74EOr073nV7L
-         cLujk9IkFRsUD/D4YJKP1cVnufHQtsuZMUeX7ALiH7ohx5Cvr//rH6CwBNzLmrpyn9cc
-         C/fQQciYtNO7IxT+QZiX9/g69mKbETL6RgMnnRCJ2BJHVImbbIoAd1dvKVQmylU7BvA4
-         vfyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797690402; x=1798295202;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
-        b=p6YVs+yVngW3G+bIzcQsXFGnsZNBfh0pMk1LSCsFKn7ne4Wv0WEKsZ4rVr1dJL6FCl
-         WTnQHnv81/im6VkialEqEFPEnbViOouKNpdG0MmYMc9ZOKynQX0i2Yp0Xj2uzslIfwXj
-         3qrUI4Gpo8aTjrztWuFkoLhG4ZLmyWyprXPOXEeNH8k2WXOpnsEt4HO2o6k4104jyBad
-         ELKz0ADrVJMpYWtLK9a9uncPIzmjSqQfhmJOtMgOnOa5siqRAUltew49LvW/w+TAmJoI
-         DRX3nwYIHMPjXATfE1DY8IIN6q8UAH7bWvRLmXqNYo1QEeSf7PUguEAU6oLb1cW+II44
-         Swrg==
-X-Forwarded-Encrypted: i=1; AL+hErFmOvBJ8EXRfc7GI01Y59YHmyXEMCziY6zv/UwmUTEMWH5wL+Jmdu5Clq5OiHn9jXIBQp9nm2BLPuS+YsE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNRsOv1ISHv6mBbB4gREOrtinER8s+eAIammnGMqlLdbXx21ap
-	ea3ZyNiM2gguYXcoJ+UpYJFrjVcU3wUbhZ1Z/JmCLCKZpXiFYUlHRNwJM8XCFmfjEP9hZnCgovP
-	j61bPIe7G3YesPzJLlNOmClK4P22szpY=
-X-Gm-Gg: AZFdTZcLk0cjnx0+qHa3qY6PbpC12V1gNPmLoLVreBfloc3xuZssIOPVHQZDieccT0e
-	FdzeOq3nNucdyynSpSuCr2BYBgOMi1tob/uQVb4QVhnIAyl9dAvfqHiLAD3ohkFP68zbibvN2WK
-	K4trsQx4dR7lPgxfhm5oeUQqMnBvycuWLyJTrZDQXKtG7HWADV8P6cb3sVQoDJlquvBTZlCOZD1
-	rKudJCMdLhpqiZoLIzFVfulSR5htHVGn4NeA3pfoclvGV63JVm+0+STe7FCUDAG2KuOWeM/dZ4M
-	A941+ZSI8xTLGoiVb/qXQHp9ib5+VkUKuVJEufNO4WNQ+/zs/8vrjZVCUxFekbVkhGa0FRrQhfA
-	eQQNbxcItecqj9OTeDzGVwGwjT6uuAnZJafjUw45MzGvpLj41WPA3lW1BsjUc
-X-Received: by 2002:a05:6809:20c:20b0:57e:78df:c210 with SMTP id
- 5614622812f47-585429f24b7mr1014810b6e.29.1797690402145; Sat, 19 Dec 2026
- 06:26:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56838606A32F;
+	Sat, 19 Dec 2026 14:30:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56838606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: c2b5fc42fbb811f19a56ed5b684f684d-20261219
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
+	IP_UNTRUSTED, SRC_UNTRUSTED, IP_LOWREP, SRC_LOWREP, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, UD_TRUSTED, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
+	GTI_FG_BS, GTI_C_CI, GTI_FG_IT, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:ed27a6a7-f98e-42cb-87d0-3869dba7e19d,IP:10,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:5
+X-CID-INFO: VERSION:1.3.19,REQID:ed27a6a7-f98e-42cb-87d0-3869dba7e19d,IP:10,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:5
+X-CID-META: VersionHash:7db8b62,CLOUDID:90b6f36d2719a8d86ca0c9a1612ea689,BulkI
+	D:261219223042Z1AVLBN2,BulkQuantity:0,SF:17|19|66|78|102|127|153|850|865|8
+	98|915,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:nil,RT:nil,Bul
+	k:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0
+	,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: c2b5fc42fbb811f19a56ed5b684f684d-20261219
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.123.78)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 770323482; Sat, 19 Dec 2026 22:30:38 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: Kees Cook <kees@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Guicai Ma <maguicai@kylinos.cn>,
+	Paul Moore <paul@paul-moore.com>,
+	JunYoung Lee <ljyoung04@gmail.com>,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/yama: test PR_SET_PTRACER across non-leader execve()
+Date: Sat, 19 Dec 2026 09:30:35 -0500
+Message-ID: <20261219143035.916827-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,90 +86,260 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796862702.git.chris@chrisdown.name> <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
-In-Reply-To: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
-From: Andrei Vagin <avagin@gmail.com>
-Date: Sat, 19 Dec 2026 06:26:27 -0800
-X-Gm-Features: Aa3M54oF53VOT94qogUKbY8b1PyMaclSa4TflS0HHn0lBwsuB_TVCv24L1K6SAs
-Message-ID: <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
-Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Kees Cook <kees@kernel.org>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
-	Sven Schnelle <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-mm@kvack.org, linux-hardening@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 4:33=E2=80=AFPM Chris Down <chris@chrisdown.name> wr=
-ote:
->
-> CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-> as the vDSO, when they are created. These are read-only or execute-only
-> mappings which every process trusts, so sealing them means that a memory
-> corruption bug which can pass a bad pointer to mprotect(), mremap() or
-> munmap() can't be used to make them writable, or to move or replace
-> them.
->
-> However, sealing can only be chosen at build time, and it breaks
-> software which moves or modifies these mappings. This is not ideal,
-> since hosts which want sealing and hosts which run such software then
-> can't share a kernel.
->
-> For example, at Meta, we build sealing into the kernel for our VM hosts,
-> and we'd like it on as much of the rest of the fleet as possible. The
-> problem is that the rest of the fleet also runs things which it breaks.
-> As one example among many, Reverie (which our deterministic execution
-> tool, Hermit, is built on) patches the vDSO of the processes it traces
-> by injecting an mprotect() [0]. So right now the hosts which want
-> sealing need their own kernel image, and this option is one of the
-> things which forces that.
->
-> So, to improve this, let's add no_mseal_sys_mappings. That way one
-> kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=3Dy, keep sealing o=
-n
-> by default, and turn it off only on the hosts which need it. Kernels
-> built without the option are unchanged.
->
-> Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-> no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-> default and already documents that it breaks CRIU, so let's drop the
-> dependency. For the same reason, the documentation no longer needs to
-> say that it can't be enabled universally.
+When a granted tracer calls execve() from a non-leader thread,
+de_thread() moves the thread group's struct pid to the exec'ing thread
+and retires the old leader.  With Yama tracking the tracer by struct
+pid, the PR_SET_PTRACER exception stays active even after the old leader
+is freed via RCU.
 
-If CONFIG_MSEAL_SYSTEM_MAPPINGS=3Dy defaults to enabled at boot (with only
-an opt-out via no_mseal_sys_mappings), major distributions will not be
-able to enable it in their kernels, because they can't break existing
-userspace tools (CRIU, gVisor, UML, rr, etc.).
+Add pr_set_ptracer_non_leader_exec to ptracer_test.c.  The granted
+tracer re-execs /proc/self/exe from a non-leader thread and gives the
+old leader's RCU teardown time to run (membarrier(MEMBARRIER_CMD_GLOBAL)
+plus a short sleep so yama_task_free() has run on unfixed kernels), then
+checks that direct and descendant attaches still succeed, an unrelated
+tracer is still denied, and PR_SET_PTRACER(0) revokes the exception.
 
-I think you need to add another config option to specify whether sysmap
-sealing is enabled or disabled by default. The default value of this
-option should be 'n'. In that case, we could even change the default for
-CONFIG_MSEAL_SYSTEM_MAPPINGS to y or remove it completely.
+Move #include <pthread.h> below "kselftest_harness.h" so _GNU_SOURCE is
+defined before system headers in standalone builds.
 
-no_mseal_sys_mapping should be converted to a boolean option
-mseal_sys_mapping=3D[yn].
+Suggested-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+---
+Applies on top of the selftests/yama series [1] and JunYoung Lee's
+struct pid fix [2].  Tested on arm64 KVM (KASAN + lockdep, 10 rounds as
+root and as nobody on SMP=2 and SMP=1):
+pr_set_ptracer_non_leader_exec fails with -EPERM without [2] and passes
+with it, with no kernel warnings.
 
-Thanks,
-Andrei
+[1] https://lore.kernel.org/all/20261125125944.1768182-1-maguicai@kylinos.cn/
+[2] https://lore.kernel.org/all/20261119025918.86247-1-ljyoung04@gmail.com/
+
+ tools/testing/selftests/yama/ptracer_test.c | 166 +++++++++++++++++++-
+ 1 file changed, 158 insertions(+), 8 deletions(-)
+
+diff --git a/tools/testing/selftests/yama/ptracer_test.c b/tools/testing/selftests/yama/ptracer_test.c
+index 25638c9629c44..173b428d18ebe 100644
+--- a/tools/testing/selftests/yama/ptracer_test.c
++++ b/tools/testing/selftests/yama/ptracer_test.c
+@@ -10,11 +10,13 @@
+  * first command, and commands queue in the pipes, so no result depends
+  * on child scheduling.
+  */
+-#include <pthread.h>
+-
+ #include "kselftest_harness.h"
+ #include "common.h"
+ 
++#include <limits.h>
++#include <linux/membarrier.h>
++#include <pthread.h>
++
+ /* Tracee commands: apply PR_SET_PTRACER with @arg, directly or from a
+  * non-leader thread.
+  */
+@@ -23,12 +25,14 @@ enum {
+ 	TRACEE_PTRACER_THREAD,
+ };
+ 
+-/* Tracer commands: attach the tracee directly or through a forked
+- * child, i.e. as a descendant of the tracer.
++/*
++ * Tracer commands: attach the tracee directly, through a forked child,
++ * or after calling execve() from a non-leader thread.
+  */
+ enum {
+ 	TRACER_ATTACH = 1,
+ 	TRACER_ATTACH_VIA_CHILD,
++	TRACER_EXEC_FROM_THREAD,
+ };
+ 
+ struct worker {
+@@ -118,7 +122,65 @@ static void tracee_loop(int go, int res, pid_t target)
+ 
+ /* ---- tracer worker ---- */
+ 
+-/* The tracer: attach the tracee on request. */
++struct exec_thread_arg {
++	int go;
++	int res;
++	pid_t target;
++	int rc;
++};
++
++static void *tracer_exec_thread(void *data)
++{
++	struct exec_thread_arg *a = data;
++	char go_s[16], res_s[16], target_s[16];
++	char *const argv[] = {
++		"/proc/self/exe",
++		"--tracer",
++		go_s,
++		res_s,
++		target_s,
++		NULL,
++	};
++
++	if (syscall(__NR_gettid) == getpid()) {
++		a->rc = -EINVAL;
++		return NULL;
++	}
++
++	snprintf(go_s, sizeof(go_s), "%d", a->go);
++	snprintf(res_s, sizeof(res_s), "%d", a->res);
++	snprintf(target_s, sizeof(target_s), "%d", (int)a->target);
++
++	execve("/proc/self/exe", argv, environ);
++	a->rc = -errno;
++	return NULL;
++}
++
++/*
++ * Re-exec this binary from a non-leader thread so de_thread() moves
++ * the thread group's pid to the exec'ing thread and retires the old
++ * leader.  On success execve() does not return and the new image
++ * reports 0 on @res before re-entering tracer_loop().
++ */
++static int tracer_exec_from_thread(int go, int res, pid_t target)
++{
++	struct exec_thread_arg a = {
++		.go = go,
++		.res = res,
++		.target = target,
++		.rc = -EIO,
++	};
++	pthread_t th;
++	int rc;
++
++	rc = pthread_create(&th, NULL, tracer_exec_thread, &a);
++	if (rc)
++		return -rc;
++	pthread_join(th, NULL);
++	return a.rc;
++}
++
++/* The tracer: attach the tracee or re-exec on request. */
+ static void tracer_loop(int go, int res, pid_t target)
+ {
+ 	unsigned long arg;
+@@ -129,13 +191,47 @@ static void tracer_loop(int go, int res, pid_t target)
+ 		if (read_full(go, &cmd, sizeof(cmd)) < 0 ||
+ 		    read_full(go, &arg, sizeof(arg)) < 0)
+ 			return;
+-		rc = cmd == TRACER_ATTACH_VIA_CHILD ?
+-			attach_via_child(target) : try_attach(target);
++		if (cmd == TRACER_ATTACH)
++			rc = try_attach(target);
++		else if (cmd == TRACER_ATTACH_VIA_CHILD)
++			rc = attach_via_child(target);
++		else if (cmd == TRACER_EXEC_FROM_THREAD)
++			rc = tracer_exec_from_thread(go, res, target);
++		else
++			return;
+ 		if (write_full(res, &rc, sizeof(rc)) < 0)
+ 			return;
+ 	}
+ }
+ 
++static int parse_int(const char *s, int *out)
++{
++	char *end;
++	long val;
++
++	errno = 0;
++	val = strtol(s, &end, 10);
++	if (errno || end == s || *end != '\0' || val < 0 || val > INT_MAX)
++		return -EINVAL;
++	*out = (int)val;
++	return 0;
++}
++
++static int run_exec_tracer(const char *go_s, const char *res_s,
++			   const char *target_s)
++{
++	int go, res, target;
++	int rc = 0;
++
++	if (parse_int(go_s, &go) || parse_int(res_s, &res) ||
++	    parse_int(target_s, &target) || target <= 0)
++		return 1;
++	if (write_full(res, &rc, sizeof(rc)) < 0)
++		return 1;
++	tracer_loop(go, res, (pid_t)target);
++	return 0;
++}
++
+ /* ---- worker spawn and control ---- */
+ 
+ #define MAX_WORKERS 4
+@@ -257,6 +353,12 @@ static int tracer_attach(struct worker *w, bool via_child)
+ 			TRACER_ATTACH, 0);
+ }
+ 
++/* Re-exec the tracer from a non-leader thread. */
++static int tracer_exec_non_leader(struct worker *w)
++{
++	return worker_cmd(w, TRACER_EXEC_FROM_THREAD, 0);
++}
++
+ /* Close every command pipe, then reap all workers. */
+ static void workers_stop(struct worker_set *s)
+ {
+@@ -400,4 +502,52 @@ TEST_F(yama_relational, pr_set_ptracer_non_leader_thread)
+ 	workers_stop(&s);
+ }
+ 
+-TEST_HARNESS_MAIN
++TEST_F(yama_relational, pr_set_ptracer_non_leader_exec)
++{
++	struct worker_set s = {};
++	struct worker *tracee = &s.w[0];
++	struct worker *t1 = &s.w[1];
++	struct worker *t2 = &s.w[2];
++
++	if (self->skip)
++		SKIP(return, "%s", self->skip);
++
++	ASSERT_GE(fork_tracee(&s), 0);
++	ASSERT_GE(fork_tracer(&s, tracee->pid), 0);
++	ASSERT_GE(fork_tracer(&s, tracee->pid), 0);
++
++	/* Grant t1 and confirm it can attach before execve(). */
++	EXPECT_EQ(0, tracee_prctl(tracee, t1->pid, false));
++	EXPECT_EQ(0, tracer_attach(t1, false));
++
++	/*
++	 * Calling execve() from a non-leader thread retires the old
++	 * leader while moving the thread group's pid to the exec'ing
++	 * thread, so the PR_SET_PTRACER exception must stay active even
++	 * after delayed_put_task_struct() frees the old leader via RCU.
++	 *
++	 * MEMBARRIER_CMD_GLOBAL only requests synchronize_rcu() on SMP
++	 * (and is a no-op on UP or fails with nohz_full or without
++	 * CONFIG_MEMBARRIER), so also sleep briefly to give queued RCU
++	 * callbacks time to invoke yama_task_free() on unfixed kernels.
++	 */
++	ASSERT_EQ(0, tracer_exec_non_leader(t1));
++	(void)syscall(__NR_membarrier, MEMBARRIER_CMD_GLOBAL, 0, 0);
++	usleep(100000);
++	EXPECT_EQ(0, tracer_attach(t1, false));
++	EXPECT_EQ(0, tracer_attach(t1, true));
++	EXPECT_EQ(-EPERM, tracer_attach(t2, false));
++
++	/* Clearing revokes the surviving exception. */
++	EXPECT_EQ(0, tracee_prctl(tracee, 0, false));
++	EXPECT_EQ(-EPERM, tracer_attach(t1, false));
++
++	workers_stop(&s);
++}
++
++int main(int argc, char **argv)
++{
++	if (argc == 5 && strcmp(argv[1], "--tracer") == 0)
++		return run_exec_tracer(argv[2], argv[3], argv[4]);
++	return test_harness_run(argc, argv);
++}
+-- 
+2.47.3
+
