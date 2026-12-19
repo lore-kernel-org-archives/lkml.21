@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797640737;
-	b=v565GNp+bLJE8BDcAeeehGI+DxmHxNSrB6yZGyuW/1IuPdehNo5JgIFSaglEGjosGXO3
-	 NTpF5NT5k1hVOHVDOQAAEfpFURURb3/QdB7DXB/Z1vmmzW/ibg8QiSZhYmTBTOAXigayx
-	 wyz9m0j1KkJt5fC/cbMh+czEWzE4XRw9G/KYk7NYt8SSpqZKhrwA6501b04we+RhXUVyq
-	 p7oy8KGSddK+UhCr+FNFBq0cJVeqOCij5xTWpp8FGI0AAio2bh+Y/fK3FY+TbIvCkY6yB
-	 gJ2yGKdXCaZallIsCN4VaPnoIaPLY9uz1yjsfZN4rdQy23iC8rjqbqCLxoKU24vXigw==
+	t=1797640818;
+	b=1i0kgF0DJup4vIBmvac4c+zIRsIZEs2QKrKX1zqvktWNA94KKjfUMrbk76WedQHYkij2
+	 lC8fPv3MmDRafMeeMXFIplwx4UzPKw8PDnxs0Jp9j1+i0OG17htnXVsJ2SStDIzwH3N4Z
+	 CTOEwS97sZqn6a4Ppbp7YOnupEE1V8Vv0OlR+fUBFZzs/Qxu8yT87skZooMHLsGlPT5i3
+	 IfiP1hM48q72fkXscKlx3KRff0HSWZvcD9sfZdNZmJtdQRTmDXFHSrh20oGJ4cWwUW5kh
+	 sDUQvLw1rPqWXVQRH05oq9lsWV6wPTPG8vUveahO8A+sCiYZODNaUbxsSQ3MYl2pRbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797640737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640818;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=h7x0twcKDA7AFZ+J6LqytDIa5JKar20C+v6Gwz4r7dA=;
-	b=1WjZLGhjXR9wOyqY0jSUGhThOr7OrsFNJnEfnK605kvaBHRFUZkfK5ghoZQv7+6xfpN5
-	 BwzxDL9p7rC2GsEa4MtCNySmeAbiChdNuuwp5RDNx57PSTP0kMsHSuhjFCKwc+IAkm5DV
-	 JvFn4dMvWzOXuoAx1qvi55G0FhvU5ME3BORFkgspWUXCYF3DJPhgHLzZa3oxDgkZsFfmJ
-	 NOJCkWo276t7/a4hmK9sDeBRYEEbXV1gE3N45qwyrrWFJnsN+Zz/OWp8eutFS2xoJK7+y
-	 jm0aAjaEHfeacKbyjLQ3ZL7mUjbzfSAZysMGvJRlJMep917zhyPDAmmDnjIMvyXO7Ug==
+	bh=IPOS2HacaHOuRATuBk1wpO4kkgQ7P2km9WikTx85R8c=;
+	b=D1oI8EUBDwzLMcupesAn36bf+wEwWgMcr39xcKeKIwUjtnfjhoZf97UYFIubT8TE7nZI
+	 PwFUjEUff7AzxIsX3zcIcy/pbcA+ehs7qm6vix80q1w9pCqiWhSpnPrTaCja53Svut9VL
+	 W61jWITNxJoowiUqRvIC24HG1G5MZlk0skT/OZU/FHaoR7XiDgSvlow7cetky/e3XC4mZ
+	 WtIH+6TZ18rJCZZ57Yjp6/Gmhn4fgzqkkoZWwnyqmVTyFw/QDz/dXC+K12ya2pAIC851A
+	 HA+4hrqCTCjsR6LC/lgBkCV7UCYjN/NLbeeeBX//Q+0LZL6XIoQah21APFpuMFIC9lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0j0Wnniu;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MrlIn597;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992A0606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:38:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 992A0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9082606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9082606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0j0Wnniu
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MrlIn597
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
 	by cmsmtp with ESMTPS
-	id egCfxGerOyb4YeiTQxQHgN; Sat, 19 Dec 2026 00:38:56 +0000
+	id efM4xPsLbX1kweiUjxKt53; Sat, 19 Dec 2026 00:40:17 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eiTPxk1uwdTimeiTPx6hmp; Sat, 19 Dec 2026 00:38:56 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b25d220
+	id eiUixJtwvuGcDeiUjxu0FB; Sat, 19 Dec 2026 00:40:17 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b25d271
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=SwfifY9ysK_ydtNF-9gA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=tMbimApMe2a-YZgqEVMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
  a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
@@ -53,25 +53,25 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=h7x0twcKDA7AFZ+J6LqytDIa5JKar20C+v6Gwz4r7dA=; b=0j0WnniuTcnH4n6VRsnKEOqtQi
-	pcLZ5HTZPD8vFBb9hy/OxIU+rjzRGX5uxoUKFyy9l5QTFX4gQYMFeoPO0AOHhz2cAhftJitpH1WB/
-	1kpNrCudwBn5AXHGkdAvQetVnC+KQUTkAVg6Hcs/jegwksEdKVH0lbcfqNuuGJOm4Tm1ZFfFibKX9
-	J2Dv6pdEtczbCcWWd3MZYsGDfPtbHw9t/HEvd3zPi2r6YQI2WUQTghVWrGtKpNQkUseuVMPD5U3bV
-	oel6BtGYDLaDJMJQK9HkxsHtXO4YlYhI77xeO9D6Wsv5VesE53jH13YMicHFmoer5DIyugk2r3Z03
-	cQSeEIIw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33536 helo=server.roeck-us.net)
+	bh=IPOS2HacaHOuRATuBk1wpO4kkgQ7P2km9WikTx85R8c=; b=MrlIn597OpEdWrqmFaCksKgQ+c
+	hwkxVSRubk6K9sLwDApEhwoAGl6WALDTN7fi/7iaUBaZmf9yOym+NHpxRIg2ZUKCzeBfcKJ1+OSSM
+	LGRutE0szK0Mpu3s0S+4g1jQo68zsmD4FUCuCddlQa26PrF9pDbpBCoYGu3tlUBuZIVXE1Ic1nZdM
+	RkWyVSMUoWj2EX8+04TsRWUAv8PCdtJrOz2rGvpN9kk2gJTRWdAY7cm5Vq1nl2HEP4cd9dNx1GyfC
+	yXGKtmDphqxlwltF2lXQTVaudYAGX0KkuqQMqAxN4CG1jFzHg3Q7LmeWqGrt0uh2VWPXne04HNHim
+	x3LayZoA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53952 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeiTP-000000047F6-17qN;
-	Sat, 19 Dec 2026 06:08:55 +0530
+	id 1xeiUi-000000047hl-1x5q;
+	Sat, 19 Dec 2026 06:10:16 +0530
 From: Guenter Roeck <linux@roeck-us.net>
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-hwmon@vger.kernel.org,
+Cc: linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] hwmon updates for v7.5-rc1
-Date: Fri, 18 Dec 2026 16:38:50 -0800
-Message-ID: <20261219003854.4015637-1-linux@roeck-us.net>
+Subject: [GIT PULL] watchdog updates for v7.5-rc1
+Date: Fri, 18 Dec 2026 16:40:13 -0800
+Message-ID: <20261219004015.4016037-1-linux@roeck-us.net>
 X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -92,867 +92,280 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeiTP-000000047F6-17qN
+X-Exim-ID: 1xeiUi-000000047hl-1x5q
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33536
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:53952
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
+X-Email-Count: 5
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfORLTznSfR8C6priTslodPrlWYYukdn4CjXjhxjyW24/dnd98IPwbarB5bJk0eNBDqL6hMf0PBXfmMZxYYzxl3WkO485dCyiK+yWf42EIqyanqv137db
- HjE/oQHuEvAavUfmgEiduW6aORlb2XMQ4LR1Y6QuiAbAlNWTA4KpYcmVrcvUrN8rEVlOC491IPmSx0mzdHOE5jY8nSCo/Poct1IvM/yTeaMtgKZEol5ew+EF
+X-CMAE-Envelope: MS4xfMJRJ3c3drO77NS8oks/yoEDShTK7mVgGp5hSWtG4VspPgL86i1z8KlEcc6uVEj/QjN9RnnMl5lsxm7fOhZrBba3FGX3Ehxezt0ylrg/iNf9cpvZGplc
+ fqSWCjeTwjIzYcsOMwN1WR+/GoUM50XaSSs6x6iLIXEtjSwTX8hT1ciFcGUS8DzbpepF6jDhhtXF8A+l22FwDeMcY3k9NLQZyREehkKTzAG3L8fSxINyBJ0N
 
 Hi Linus,
 
-Please pull hwmon updates for Linux v7.5-rc1 from signed tag:
+Please pull watchdog updates for Linux v7.5-rc1 from signed tag:
 
-    git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.5-rc1
-
-Expected minor conflicts:
-
-MAINTAINERS
-	Against commit "media: add driver for StarTech USB3HDCAP"
-	in the v4l-dvb tree
-
-	Against commit ""reset: starfive: Add StarFive JHB100 System-0 reset driver"
-	in the clk tree
-
-	Resolution: Keep all changes
-
-Documentation/hwmon/index.rst
-	Against commit "hwmon: add Raspberry Pi PMIC driver"
-	in the broadcom tree
-
-	Resolution: Keep all changes
+    git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git watchdog-for-v7.5-rc1
 
 Thanks,
 Guenter
 ------
 
-The following changes since commit f6d1bb828be5f391126146200bc99f4b4ad0fee3:
+The following changes since commit 1e8695a6f621a287927d96c57d7a3d5677c7138b:
 
-  Merge tag 'net-7.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net (2026-12-17 13:22:09 -0800)
+  watchdog: booke_wdt: wait for the other CPUs to update the watchdog (2026-12-13 19:23:31 -0800)
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git tags/hwmon-for-v7.5-rc1
+  git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git tags/watchdog-for-v7.5-rc1
 
-for you to fetch changes up to cc857992480e1d4a9a945bbdcc3c63770cac488e:
+for you to fetch changes up to 679a863b3e2f20e25e510d628fc27b610d618517:
 
-  hwmon: (npcm750-pwm-fan) Enable compiler context analysis (2026-12-17 15:48:44 -0800)
-
-----------------------------------------------------------------
-Hardware monitoring updates for v7.5-rc1
-
-Summary of hwmon subsystem updates for the v7.5 merge window:
-
-* New drivers:
-
-  - acer-aspire14-ec: Acer Aspire 14 AI (A14-52M/A14-52MT) EC fan driver.
-
-  - fs1603: TDK FS160x and FS1006 uPOL converter driver.
-
-  - lan969x-fan: Microchip LAN969x fan controller driver.
-
-  - lenovo-shm-sensors: Lenovo shared-memory EC sensor window driver
-    (NCT6801D and NCT6692D on ThinkStation P3 Tower).
-
-  - msi_mystic_light: MSI Mystic Light USB HID controller voltage sensors.
-
-  - pmbus/fs1412: TDK FS1412 and FS1525 uPOL PMBus regulator driver.
-
-  - pmbus/rtq2886b: Richtek RTQ2886B PMBus regulator driver.
-
-  - razer_pwm_pc_fan_controller: Razer PWM PC fan controller driver.
-
-  - simatic-ipc-ec-sensors: Siemens Simatic IPC BX-54A EC sensors driver.
-
-  - starfive-pwm-fan: StarFive JHB100 PWM fan controller driver.
-
-* Removed drivers & legacy platform_data cleanup:
-
-  - Remove unused ds620, f75375s, and max197 drivers.
-
-  - Drop legacy platform_data probing from ads7828, emc2305, g762,
-    gsc-hwmon, ltc4245, mcp3021, and shtc1.
-
-* Subsystem-wide cleanups:
-
-  - Convert 100 timestamp and sampling-interval checks across hwmon drivers
-    from 32-bit jiffies to 64-bit jiffies or ktime.
-
-  - Convert 31 hwmon and PMBus drivers to the 4-argument
-    i2c_smbus_read_block_data() helper.
-
-  - Replace #ifdef CONFIG_PM guards with pm_ptr() / pm_sleep_ptr() and
-    DEFINE_SIMPLE_DEV_PM_OPS() in corsair-psu, jc42, lm75, nct6683,
-    nzxt-kraken3, nzxt-smart2, and w83627hf.
-
-* PMBus core & PMBus driver updates:
-
-  - pmbus_core: support PMBus 1.3 relative VOUT command encoding, keep
-    cached page and phase in sync with the hardware, clear only CML
-    command/data faults at probe, add PMBUS_FORCE_PAGE_CHANGE (used by
-    mp2975), and expose vout<page>_command in debugfs.
-
-  - Chip support & fixes: ltc2978 (LT7170L, LT7171L, LT7175, LT7176P),
-    max20751 (MAX20754 and OF table), max20830 (MAX20810, MAX20815,
-    LTM4739, LTM4740), max16601 (VSA byte writes), max34440 (ADPM12886),
-    mp9945 (MP9946), ucd9000 (UCD90320 monitor types), and xdp710.
-
-* Other driver fixes & enhancements:
-  - npcm750-pwm-fan: fix locking, DT validation, memory leaks, and
-    compiler warnings, add lock annotations, and enable compiler context
-    analysis.
-
-  - nct6683: support MSI NCT6687D/NCT6687D-R fan control and read/write
-    fan curves, restore fan mode on resume/unload, add ASRock customer
-    IDs, and remove the 32 mV voltage scale.
-
-  - nct6775: add NCT5525, NCT5525-S, ASUS PRIME B760M-K, and WS C246 PRO
-    support, and avoid reading nonexistent PWM-mode registers.
-
-  - coretemp: keep core temp_data on a list instead of a fixed IDA-indexed
-    array, drop unused helpers, and document Panther Lake / Wildcat Lake.
-
-  - peci (cputemp, dimmtemp): add Granite Rapids (GNR) support.
-
-  - aquacomputer_d5next: add AMPINEL telemetry, validate incoming reports,
-    skip unknown firmware offsets, and expire the initial cache.
-
-  - asus-ec-sensors, asus_rog_ryujin, dell-smm-hwmon, yogafan: add new
-    mainboard/laptop models, Ryujin III pump pwm1_enable, and multi-fan
-    support.
-
-  - USB/HID PM & concurrency fixes: serialize resume/reset_resume against
-    probe/remove/sysfs in arctic_fan_controller, corsair-psu, nzxt-kraken3,
-    and nzxt-smart2; use IRQ-safe locking in gigabyte_waterforce.
-
-  - Additional chip/property support & fixes: lm75 (NCT7715, MAX31875),
-    it87 (IT8607E, IT8686E), ina2xx (INA236, INA232 docs), tmp401 (channel
-    labels), surface_fan (fan1_min), macsmc (sysfs fan_control check),
-    emc1403 (table name fix), and ltc2947 (self-contained header).
-
-* Device tree bindings & files outside drivers/hwmon/ and Documentation/hwmon/:
-
-  - Documentation/devicetree/bindings/hwmon/: bindings for new drivers and
-    updates for fan-common, jc42, lm75, ina2xx, ltc2978, max20830,
-    mpq8785, pwm-fan, and tmp401.
-
-  - Documentation/devicetree/bindings/vendor-prefixes.yaml and
-    trivial-devices.yaml: TDK Corporation prefix and trivial compatibles
-    (tdk,fs1412/fs1525, maxim,max20754, mps,mp9946), acked by DT
-    maintainers.
-
-  - include/linux/: add PMBUS_FORCE_PAGE_CHANGE to pmbus.h, and remove
-    f75375s.h and 8 now-unused platform_data/*.h headers after driver
-    removals and platform_data cleanups.
-
-  - MAINTAINERS: add entries for new drivers, update coretemp maintainers,
-    drop the explicit orphan MAX6650 entry, and list the hwmon and
-    hwmon-next branches under HARDWARE MONITORING.
+  watchdog: booke_wdt: drop stale header line, load message and alias (2026-12-13 19:23:52 -0800)
 
 ----------------------------------------------------------------
-Abdurrahman Hussain (3):
-      dt-bindings: vendor-prefixes: Add TDK Corporation
-      dt-bindings: trivial-devices: Add TDK FS1412 and FS1525
-      hwmon: (pmbus/fs1412) Add TDK FS1412 and FS1525 driver
+Watchdog changes for v7.5-rc1
 
-Aditya Garg (1):
-      hwmon: (macsmc) Allow enable writing to fan speeds by modifying sysfs
+Summary of watchdog subsystem updates for the v7.5 merge window:
 
-Alexis Czezar Torreno (1):
-      hwmon: (pmbus/max34440): add support for adpm12886
+* Core & pretimeout:
 
-Andrew Davis (1):
-      hwmon: (emc1403) Fix table name to match driver
+  - Protect pretimeout governor access with RCU and call nmi_panic() from
+    pretimeout_panic() when invoked from NMI context.
 
-Anton Lundin (3):
-      hwmon: (nct6775) Avoid reading nonexistent PWM-mode registers
-      hwmon: (nct6775) Add support for NCT5525
-      hwmon: (nct6775) Add support for NCT5525-S
+* New driver & driver migration:
 
-Armin Wolf (1):
-      hwmon: (dell-smm) Add Dell Pro Micro Plus QBM1250 to fan control whitelist
+  - Add arm_twd_wdt driver for ARM11/Cortex-A5/Cortex-A9 MPCore TWD
+    watchdogs.
 
-Arnd Bergmann (5):
-      hwmon: ads7828: remove pdata based probing
-      hwmon: mcp3021: remove platform_data probe support
-      hwmon: shtc1: remove platform_data based probing
-      hwmon: remove unused f75375s
-      hwmon: Remove unused ds620 driver
+  - Convert MIPS Alchemy MTX-1 to gpio_wdt (adding software-node and
+    hw-min-interval-ms support) and remove the obsolete mtx-1_wdt driver.
 
-Arthur Korn (2):
-      hwmon: (pmbus/max16601) Support byte data writes on VSA rail
-      hwmon: (pmbus) Clear only CML command and data faults during probe
+* Driver fixes & enhancements:
 
-Asaf Nuri Bertizlioğlu (4):
-      hwmon: (nct6775) Add ASUS PRIME B760M-K
-      hwmon: (coretemp) Remove unused for_each_sibling() and name_attr
-      MAINTAINERS: Add myself as reviewer of the coretemp driver
-      MAINTAINERS: Change my coretemp entry from reviewer to maintainer
+  - ath79_wdt: convert to the watchdog core, depend on OF, allow COMPILE_TEST.
 
-Aveline Noir (3):
-      hwmon: (coretemp) Keep core temp_data on a list
-      hwmon: (coretemp) Add Panther Lake and Wildcat Lake to the docs
-      MAINTAINERS: Add Aveline Noir as coretemp maintainer
+  - booke_wdt: convert timeouts via time base frequency, report
+    WDIOF_CARDRESET, detect running boot watchdogs, and drop stale metadata.
 
-Bart Van Assche (22):
-      hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
-      hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
-      hwmon: (npcm750-pwm-fan) Serialize fan polling register and state updates
-      hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
-      hwmon: (npcm750-pwm-fan) Parse cooling-levels as 32-bit DT cells
-      hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
-      hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
-      hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is off
-      hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
-      hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in npcm7xx_fan_isr
-      hwmon: (npcm750-pwm-fan) Group per-module fan state in a struct
-      hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
-      hwmon: (npcm750-pwm-fan) Free temporary fan_ch buffer on return
-      hwmon: (npcm750-pwm-fan) Remove write-only cdev array
-      hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
-      hwmon: (npcm750-pwm-fan) Remove unused register and bit macros
-      hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
-      hwmon: (npcm750-pwm-fan) Use dev_info() and %u for probe log
-      hwmon: (npcm750-pwm-fan) Fix identifier typos
-      hwmon: (npcm750-pwm-fan) Clean up header inclusions
-      hwmon: (npcm750-pwm-fan) Add lock context annotations
-      hwmon: (npcm750-pwm-fan) Enable compiler context analysis
+  - octeon-wdt: serialize per-CPU countdown/IRQ state with raw spinlocks
+    and add panic_on_timeout module parameter.
 
-Benedikt Niedermayr (2):
-      hwmon: simatic-ipc-ec-sensors: add BX-54A EC driver
-      docs: hwmon: introduce simatic-ipc-ec-sensors
+  - stm32_iwdg: probe hardware version, detect running watchdogs on older
+    revisions, and support ICR-based pretimeout ack on IWDG v4.0.
 
-Bruno Thomsen (2):
-      dt-bindings: hwmon: ti,tmp401: Add channel nodes with label property
-      hwmon: (tmp401) add channel label support
+  - gpio_wdt: keep GPIO level when taking over a running watchdog with
+    hw-min-interval-ms, and add reset-from-wdt-gpios bootstatus support.
 
-Carlos Jones Jr (2):
-      dt-bindings: hwmon: max20830: Add MAX20810, MAX20815, LTM4739, LTM4740
-      hwmon: (pmbus/max20830) Add support for MAX20810, MAX20815, LTM4739, LTM4740
+  - orion_wdt, sunxi_wdt: stop/restart watchdog across system suspend;
+    orion_wdt also switches to device_get_match_data() and devm APIs.
 
-Changhuang Liang (4):
-      dt-bindings: hwmon: Add starfive,jhb100-pwm-fan
-      hwmon: (starfive-pwm-fan) Add PWM fan driver for StarFive JHB100
-      hwmon: (peci/cputemp) Add support for Granite Rapids (GNR)
-      hwmon: (peci/dimmtemp) Add support for Granite Rapids (GNR)
+  - qcom-wdt: trigger watchdog bite on panic at priority 255 on IPQ SoCs.
 
-ChiYuan Huang (2):
-      dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
-      hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
+  - bcm7038_wdt: add restart callback; max63xx_wdt: add wdi-gpios support;
+    da9062_wdt: add dlg,wdt-sd support; sp5100_tco: HP t630 DMI quirk.
 
-Christopher de Guzman (7):
-      dt-bindings: hwmon: ltc2978: Add support for LT7175 and LT7176P
-      hwmon: (pmbus/ltc2978) Add support for LT7175 and LT7176P
-      hwmon: ltc2978: Document LT7175 and LT7176P support
-      hwmon: ltc2978: Remove LT7170 and LT7171 from curr1 iin documentation
-      dt-bindings: hwmon: ltc2978: Add LT7170L and LT7171L
-      hwmon: (pmbus/ltc2978) Add support for LT7170L and LT7171L
-      hwmon: ltc2978: Document LT7170L and LT7171L support
+  - New SoC/ACPI support in s3c2410_wdt (Exynos8855), mtk_wdt (MT6768,
+    MT6797, MT6833, MT6895, MT7629 resets, MT8163), and intel_oc_wdt
+    (INTC109C); minor cleanups in bcm2835_wdt, rzv2h_wdt, and sp805_wdt.
 
-Darren Horrocks (1):
-      hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+* Device tree bindings & files outside drivers/watchdog/:
 
-Dawid Glazik (2):
-      dt-bindings: trivial-devices: Add MPS MP9946
-      hwmon: (pmbus/mp9945) Add support for MP9946
+  - DT binding additions for Allwinner, Apple, ARM TWD, GPIO, Loongson-7A,
+    Maxim max63xx, MediaTek, Qualcomm, Samsung, and STM32 IWDG watchdogs.
 
-Debjit Ghosh (2):
-      dt-bindings: trivial-devices: add maxim,max20754 compatible
-      hwmon: (max20751): Add OF device ID table
+  - arch/mips/alchemy/ (board-mtx1.c, mtx1_defconfig): acked by the MIPS
+    maintainer for the MTX-1 migration from mtx-1_wdt to gpio_wdt.
 
-Dmitry Torokhov (31):
-      hwmon: (lineage-pem) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (lm93) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pt5161l) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (kb9002) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/acbel-fsg032) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/adm1266) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/aps-379) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/bpa-rs600) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/crps) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/d1u74t) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/dps920ab) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/fsp-3y) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/ibm-cffps) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/inspur-ipsps) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/ir35221) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/lt7182s) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/ltc4286) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/lx1308) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/max15301) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/max16601) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/max20730) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/mp5920) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/pim4328) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/pxe1610) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/q54sj108a2) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/stpddc60) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/tps53679) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/ucd9000) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/ucd9200) use 4-argument i2c_smbus_read_block_data()
-      hwmon: (pmbus/zl6100) use 4-argument i2c_smbus_read_block_data()
+  - include/dt-bindings/reset/: MediaTek TOPRGU reset ID headers acked by
+    DT maintainers alongside the MediaTek watchdog bindings.
 
-Emfox Zhou (1):
-      hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+  - MAINTAINERS: add ARM TWD entry and list watchdog subsystem branches.
 
-Ethan Jimmy (1):
-      hwmon: (acer-aspire14-ec) Add driver for Acer Aspire 14 52MT and 52M fan
+----------------------------------------------------------------
+Adam Banko (1):
+      watchdog: sp5100_tco: Enable the timer on HP t630 Thin Client
 
-Eugene Shalygin (1):
-      hwmon: (asus-ec-sensors) add ROG CROSSHAIR X870E DARK HERO
+Alexander Letuchiy (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add compatible for MT6895
+      watchdog: mediatek: Add support for MT6895
 
-Felix Radensky (3):
-      hwmon: (pmbus/core) Keep cached page and phase in sync with the chip
-      hwmon: (pmbus/core) Add PMBUS_FORCE_PAGE_CHANGE flag
-      hwmon: (pmbus/mp2975) Use PMBUS_FORCE_PAGE_CHANGE
+Alim Akhtar (2):
+      dt-bindings: watchdog: Add Exynos8855 watchdog compatible string
+      watchdog: s3c2410_wdt: Add support for Exynos8855 SoC
 
-Florian Fainelli (1):
-      hwmon: ina2xx: document INA232 support
+Andrej Picej (1):
+      watchdog: da9062: Add support for dlg,wdt-sd property
 
-Georgi Vlaev (1):
-      hwmon: (max20751): Add support for MAX20754
+Antonio Borneo (2):
+      watchdog: stm32_iwdg: add pretimeout support for iwdg v4.0
+      dt-bindings: watchdog: st,stm32-iwdg: add access-controllers property
 
-Guenter Roeck (118):
-      hwmon: (gigabyte_waterforce) Make status_report_request_lock IRQ safe
-      hwmon: (gigabyte_waterforce) Protect status report data with spinlock
-      hwmon: (abituguru) Use 64-bit jiffies for update timestamp
-      hwmon: (abituguru3) Use 64-bit jiffies for update timestamp
-      hwmon: (acpi_power_meter) Use ktime for sensor sampling interval
-      hwmon: (ad7414) Use 64-bit jiffies for update deadline
-      hwmon: (ad7418) Use 64-bit jiffies for update timestamp
-      hwmon: (adc128d818) Use 64-bit jiffies for update timestamp
-      hwmon: (adm1025) Use 64-bit jiffies for update timestamp
-      hwmon: (adm1026) Use 64-bit jiffies for update timestamps
-      hwmon: (adm1029) Use 64-bit jiffies for update timestamp
-      hwmon: (adm1031) Use ktime for sensor update interval
-      hwmon: (adt7411) Use 64-bit jiffies for vref update deadline
-      hwmon: (adt7462) Use 64-bit jiffies for update timestamps
-      hwmon: (adt7470) Use 64-bit jiffies for update timestamps
-      hwmon: (adt7475) Use 64-bit jiffies for measurement timestamp
-      hwmon: (aquacomputer_d5next) Use ktime for status update timestamp
-      hwmon: (asb100) Use 64-bit jiffies for update timestamp
-      hwmon: (asc7621) Use 64-bit jiffies for update timestamps
-      hwmon: (asus_atk0110) Use 64-bit jiffies for sensor cache timestamp
-      hwmon: (asus_rog_ryujin) Use ktime for status validity timestamp
-      hwmon: (asus_wmi_sensors) Use 64-bit jiffies for source cache timestamps
-      hwmon: (atxp1) Use 64-bit jiffies and record update timestamp
-      hwmon: (dme1737) Use 64-bit jiffies for update timestamps
-      hwmon: (ds1621) Use ktime for update timestamp
-      hwmon: (emc2103) Use 64-bit jiffies for update timestamp
-      hwmon: (emc6w201) Use 64-bit jiffies for update timestamp
-      hwmon: (f71805f) Use 64-bit jiffies for update timestamps
-      hwmon: (f71882fg) Use 64-bit jiffies for update timestamps
-      hwmon: (fschmd) Use 64-bit jiffies for update timestamp
-      hwmon: (ftsteutates) Use 64-bit jiffies for update timestamp
-      hwmon: (g760a) Use 64-bit jiffies for update timestamp
-      hwmon: (g762) Use 64-bit jiffies for update timestamp
-      hwmon: (gigabyte_waterforce) Use ktime for status validity timestamp
-      hwmon: (gl518sm) Use 64-bit jiffies for update timestamp
-      hwmon: (gl520sm) Use 64-bit jiffies for update timestamp
-      hwmon: (hih6130) Use 64-bit jiffies for update timestamp
-      hwmon: (hp-wmi-sensors) Use 64-bit jiffies for sensor cache timestamps
-      hwmon: (ibmaem) Use 64-bit jiffies and record update timestamps
-      hwmon: (ibmpex) Use 64-bit jiffies for update timestamp
-      hwmon: (ina209) Use ktime for update timestamp
-      hwmon: (it87) Use 64-bit jiffies for update timestamp
-      hwmon: (kbatt) Use 64-bit jiffies for update deadline
-      hwmon: (lineage-pem) Use 64-bit jiffies for update timestamp
-      hwmon: (lm63) Use ktime for update timestamps
-      hwmon: (lm77) Use 64-bit jiffies for update timestamp
-      hwmon: (lm78) Use 64-bit jiffies for update timestamp
-      hwmon: (lm80) Use 64-bit jiffies for update timestamp
-      hwmon: (lm85) Use 64-bit jiffies for update timestamps
-      hwmon: (lm87) Use 64-bit jiffies for update timestamp
-      hwmon: (lm90) Use ktime for update timestamps
-      hwmon: (lm93) Use 64-bit jiffies for update timestamp
-      hwmon: (lm95241) Use ktime for update timestamp
-      hwmon: (ltc4151) Use ktime for update timestamp
-      hwmon: (ltc4215) Use ktime for update timestamp
-      hwmon: (ltc4245) Use 64-bit jiffies for update timestamp
-      hwmon: (ltc4261) Use ktime for update timestamp
-      hwmon: (max16065) Use 64-bit jiffies for update timestamp
-      hwmon: (max31790) Use 64-bit jiffies for update timestamp
-      hwmon: (max6620) Use 64-bit jiffies for update timestamp
-      hwmon: (max6650) Use 64-bit jiffies for update timestamp
-      hwmon: (menf21bmc_hwmon) Use 64-bit jiffies for update timestamp
-      hwmon: (nct6683) Use 64-bit jiffies for update timestamp
-      hwmon: (nct6775) Use 64-bit jiffies for update timestamp
-      hwmon: (nsa320-hwmon) Use 64-bit jiffies for update timestamp
-      hwmon: (nzxt-kraken2) Use ktime for status report validity timestamp
-      hwmon: (nzxt-kraken3) Use ktime for status report validity timestamp
-      hwmon: (occ) Use 64-bit jiffies for poll and safe-state timestamps
-      hwmon: (pc87360) Use 64-bit jiffies for update timestamp
-      hwmon: (pc87427) Use 64-bit jiffies for update timestamp
-      hwmon: (peci) Use 64-bit jiffies for sensor update timestamps
-      hwmon: (powr1220) Use 64-bit jiffies for ADC update timestamps
-      hwmon: (sch5627) Use 64-bit jiffies for update timestamps
-      hwmon: (sch5636) Use 64-bit jiffies for update timestamp
-      hwmon: (sht15) Use 64-bit jiffies for status and measurement timestamps
-      hwmon: (sht21) Use ktime for measurement update timestamp
-      hwmon: (sht3x) Use ktime for periodic mode update timestamp
-      hwmon: (sht4x) Use 64-bit jiffies for poll timestamp
-      hwmon: (shtc1) Use ktime for measurement update timestamp
-      hwmon: (sis5595) Use 64-bit jiffies for update timestamp
-      hwmon: (smsc47b397) Use 64-bit jiffies for update timestamp
-      hwmon: (smsc47m1) Use 64-bit jiffies for update timestamp
-      hwmon: (smsc47m192) Use 64-bit jiffies for update timestamp
-      hwmon: (stts751) Use ktime for temperature and alert cache timestamps
-      hwmon: (tc654) Use 64-bit jiffies for update timestamp
-      hwmon: (tc74) Use ktime for temperature cache timestamp
-      hwmon: (thmc50) Use ktime for register cache timestamp
-      hwmon: (tmp421) Use ktime for temperature cache timestamp
-      hwmon: (tmp464) Use ktime for fault register cache timestamp
-      hwmon: (via686a) Use 64-bit jiffies for update timestamp
-      hwmon: (vt1211) Use 64-bit jiffies for update timestamp
-      hwmon: (vt8231) Use 64-bit jiffies for update timestamp
-      hwmon: (w83627ehf) Use 64-bit jiffies for update timestamp
-      hwmon: (w83627hf) Use 64-bit jiffies for update timestamp
-      hwmon: (w83781d) Use 64-bit jiffies for update timestamp
-      hwmon: (w83791d) Use 64-bit jiffies for update timestamp
-      hwmon: (w83792d) Use 64-bit jiffies for update timestamp
-      hwmon: (w83793) Use 64-bit jiffies for update timestamps
-      hwmon: (w83795) Use 64-bit jiffies for update timestamp
-      hwmon: (w83l785ts) Use 64-bit jiffies for update timestamp
-      hwmon: (w83l786ng) Use 64-bit jiffies for update timestamp
-      hwmon: (asus_rog_ryujin) Use ktime for pump source change timestamp
-      hwmon: (asus_rog_ryujin) Update cached duty cycle after cooler PWM write
-      hwmon: (msi_mystic_light) Rearrange code to simplify adding per-board read functions
-      hwmon: (msi_mystic_light) Stop calling hid_hw_power()
-      hwmon: (msi_mystic_light) Make sensor read function board specific
-      hwmon: (msi_mystic_light) Add support for additional boards
-      hwmon: (emc2305) Drop platform data support
-      hwmon: (g762) Drop platform data support
-      hwmon: (gsc-hwmon) Drop platform data support
-      hwmon: (ltc4245) Drop platform data support
-      hwmon: (max197) Remove driver
-      MAINTAINERS: List branches associated with the hardware monitoring subsystem
-      MAINTAINERS: Drop explicit entry for MAX6650
-      hwmon: (arctic_fan_controller) Serialize reset_resume against probe/remove
-      hwmon: (corsair-psu) Serialize resume against probe, remove, and hwmon/debugfs
-      hwmon: (nzxt-kraken3) Serialize reset_resume against probe/remove
-      hwmon: (nzxt-smart2) Serialize reset_resume against probe, remove, and hwmon
+Artem Novak (1):
+      watchdog: bcm2835: add newline to dev_info message
 
-Hamza Mahfooz (2):
-      hwmon: (nct6683) Report the duty cycle of NCT6687D-R system fans
-      hwmon: (nct6683) Add fan control support for MSI boards with NCT6687D-R
+Bartosz Golaszewski (1):
+      dt-bindings: watchdog: qcom-wdt: document the Seca watchdog
 
-Henry Burow (1):
-      hwmon: (nct6775) Add WS C246 PRO to ASUS WMI monitoring list
+Ben Grisdale (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add MT8163
+      watchdog: mediatek: Add support for MT8163 TOPRGU/WDT
+
+Carl Smith (1):
+      watchdog: octeon-wdt: Add a panic_on_timeout parameter
+
+Chuanhong Guo (2):
+      dt-bindings: reset: mediatek: add MT7629 TOPRGU reset indices
+      watchdog: mediatek: add MT7629 reset controller support
+
+Clément Le Goffic (2):
+      watchdog: stm32_iwdg: get hardware version during probe
+      watchdog: stm32_iwdg: detect whether the watchdog is running
+
+Ethan Nelson-Moore (1):
+      watchdog: sp805_wdt: remove redundant GPLv2 license header
+
+Fil Dunsky (1):
+      watchdog: Add ARM TWD (MPCore private) watchdog driver
+
+Florian Fainelli (5):
+      watchdog: gpio: Allow devices described by software nodes
+      dt-bindings: watchdog: gpio: Describe minimum heartbeat intervals
+      watchdog: gpio: Support watchdogs with a minimum heartbeat interval
+      MIPS: Alchemy: Use the GPIO watchdog driver on MTX-1
+      watchdog: Remove the MTX-1 watchdog driver
+
+Guenter Roeck (1):
+      MAINTAINERS: List branches associated with the watchdog subsystem
 
 Igor Velkov (1):
-      dt-bindings: hwmon: pwm-fan: Reference the common fan schema
+      watchdog: orion_wdt: stop the watchdog during system suspend
 
-Ismael Ojeda Perez (1):
-      hwmon: (it87) Add support for IT8607E
+Kathiravan Thirumoorthy (1):
+      watchdog: qcom: Trigger the watchdog bite on panic for IPQ SoCs
 
-Ivan Popovych (1):
-      hwmon: (dell-smm) Add Dell XPS 15 9550 to fan control whitelist
+Komal Bajaj (1):
+      dt-bindings: watchdog: qcom-wdt: Document SM8750 watchdog
 
-Jason Luo (1):
-      hwmon: (pmbus/ucd9000) Add monitor types 5, 6, and 7 for UCD90320
+Lad Prabhakar (1):
+      watchdog: rzv2h: Drop WDTRCR_RSTIRQS define
 
-Jiqi Li (4):
-      hwmon: Add driver for the NCT6801D EC sensor window
-      hwmon: Document the lenovo-shm-sensors driver
-      hwmon: (lenovo-shm-sensors) Add support for the NCT6692D
-      hwmon: (lenovo-shm-sensors) Document the NCT6692D
+Lee Jones (1):
+      watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU raw spinlock
 
-Johan Dahlin (4):
-      hwmon: (nct6683) Add customer ID for ASRock B850 Steel Legend WiFi
-      hwmon: (nct6683) Restore automatic fan control on driver removal
-      hwmon: (nct6683) Enable fan control on ASRock B850 Steel Legend WiFi
-      hwmon: (nct6683) Enable fan control on ASRock BC-250
+Linus Walleij (2):
+      watchdog: bcm7038: Add a restart callback
+      dt-bindings: watchdog: arm,twd-wdt: Allow power domains
 
-John Erasmus Mari Geronimo (3):
-      dt-bindings: hwmon: lm75: add MAX31875
-      hwmon: (lm75) add MAX31875 documentation
-      hwmon: (lm75) add MAX31875 support
+Mayank Rungta (2):
+      watchdog: pretimeout: Protect governor access with RCU for NMI safety
+      watchdog: pretimeout_panic: Use nmi_panic() when invoked from NMI context
 
-John Roden (1):
-      hwmon: (asus-ec-sensors) add ROG STRIX X670E-F GAMING WIFI
+Muzaffer Kadir (1):
+      dt-bindings: watchdog: qcom-wdt: Document MSM8952 watchdog
 
-Kevin Jia (2):
-      dt-bindings: hwmon: Add TDK FS160x and FS1006
-      hwmon: (fs1603) Add driver for TDK FS160x and FS1006 uPOL converters
+Neil Armstrong (1):
+      dt-bindings: watchdog: qcom-wdt: Document SM8650 watchdog
 
-Kostiantyn Korn (1):
-      hwmon: (asus-ec-sensors) Add support for PRIME Z590-A
+Nguyen Minh Tien (1):
+      dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string
 
-Kyle Meyer (1):
-      hwmon: (nct6683) Add customer ID for ASRock Z790 PG-ITX/TB4
+Pablo Mazzini (1):
+      dt-bindings: watchdog: sun4i-a10-wdt: add Allwinner B288
 
-LI-JIA-EN (1):
-      hwmon: (yogafan) Add support for Lenovo Yoga 9 2-in-1 14ILL10
+Pali Rohár (2):
+      dt-bindings: watchdog: maxim,max63xx: Add wdi-gpios
+      watchdog: max63xx_wdt: Add support for specifying WDI logic via GPIO
 
-Lars Petter Mostad (1):
-      hwmon: (pmbus_core) Support relative encoding of vout related commands
+Roman Vivchar (4):
+      dt-bindings: watchdog: mediatek,mtk-wdt: fix mt6797 compatible
+      watchdog: mediatek: add mt6797 support
+      dt-bindings: watchdog: mediatek,mtk-wdt: add mt6768
+      watchdog: mediatek: add mt6768
 
-Matt Layher (1):
-      hwmon: (asus-ec-sensors) add CPU_Opt fan for ROG STRIX X570-E GAMING
+Rong Zhang (1):
+      dt-bindings: watchdog: loongson,ls1x-wdt: Add compatible for Loongson-7A
 
-Niloy Meharchandani (1):
-      hwmon: (pmbus/xdp710) Use dev_err_probe()
+Rosen Penev (8):
+      watchdog: ath79_wdt: depend on OF and allow COMPILE_TEST
+      watchdog: ath79_wdt: convert to the watchdog core
+      watchdog: orion: Use device_get_match_data()
+      watchdog: orion: Use devm APIs for clock and watchdog management
+      watchdog: booke_wdt: report resets forced by the watchdog
+      watchdog: booke_wdt: convert the timeout with the time base frequency
+      watchdog: booke_wdt: tell the watchdog core about a running watchdog
+      watchdog: booke_wdt: drop stale header line, load message and alias
 
-Paul Granger (1):
-      hwmon: (dell-smm) Add Dell OptiPlex Micro Plus 7010 to fan control whitelist
+Rui Cao (2):
+      dt-bindings: watchdog: mediatek,mtk-wdt: Add MT6833
+      watchdog: mediatek: Add MT6833
 
-Remy Demangeot (3):
-      hwmon: (asus-ec-sensors) add MAXIMUS IX EXTREME
-      hwmon: (asus-ec-sensors) add EXT_Sensor temperatures for MAXIMUS IX EXTREME
-      hwmon: (asus-ec-sensors) add fan extension card fans for MAXIMUS IX EXTREME
+Steffen Trumtrar (2):
+      dt-bindings: watchdog: add reset-from-wdt-gpios binding
+      watchdog: gpio: add reset-from-wdt support
 
-Robert Marko (3):
-      dt-bindings: hwmon: fan-common: reject zero pulses per revolution
-      dt-bindings: hwmon: add Microchip LAN969x fan controller
-      hwmon: Add Microchip LAN969x fan controller driver
+Sven Ulland (1):
+      watchdog: gpio: Keep GPIO level when taking over a running watchdog
 
-Rosen Penev (2):
-      hwmon: (it87) Add support for IT8686E
-      hwmon: (dell-smm) Add Dell Precision M4800 to fan control whitelist
+Vítor Hugo Silva (1):
+      watchdog: intel_oc_wdt: Add INTC109C ACPI ID
 
-Samuel Herdman (1):
-      hwmon: (nct6683) Add customer ID for ASRock X600DC-ITX
+Yang Siyuan (1):
+      watchdog: sunxi_wdt: stop the watchdog across system suspend
 
-Sergio Melas (2):
-      hwmon: (yogafan) Support more than two fans and add 3rd fan for Legion Pro 7 16AFR10H
-      hwmon: (yogafan) Add support for additional Lenovo laptops
+Yureka Lilian (2):
+      dt-bindings: watchdog: apple,wdt: Add t6041 compatible
+      dt-bindings: watchdog: apple,wdt: Add t8142 compatible
 
-Shady Abu-Hussein (1):
-      hwmon: (dell-smm) Add Dell Pro Precision 7 16 PW716260 to fan control whitelist
-
-Sheng-Yuan Huang (2):
-      dt-bindings: hwmon: lm75: Add Nuvoton NCT7715
-      hwmon: (lm75) Add support for Nuvoton NCT7715
-
-Tomasz Bojanowski (11):
-      hwmon: Add driver for MSI Mystic Light controller voltage sensors
-      hwmon: (nct6683) Remove the 32 mV voltage scale
-      hwmon: (nct6683) Restore manual fan control after resume
-      hwmon: (nct6683) Report the fan curves of MSI boards with NCT6687D-R
-      hwmon: (nct6683) Factor out the NCT6687D-R fan configuration transaction
-      hwmon: (nct6683) Make the fan curves of NCT6687D-R writable
-      hwmon: (nct6683) Make pwmN_auto_channels_temp of NCT6687D-R writable
-      hwmon: (nct6683) Document manual mode on unload and MSI-only fan curves
-      hwmon: (nct6683) Report the step up and step down times of NCT6687D-R fans
-      hwmon: (nct6683) Return -EBUSY if a fan curve is no longer supported
-      hwmon: (nct6683) Keep the manual duty cycle if manual mode is set again
-
-Uwe Kleine-König (1):
-      hwmon: (ltc2947) Make ltc2947.h self-contained
-
-Vas Zayarskiy (4):
-      hwmon: (aquacomputer_d5next) Expire the initial sensor cache
-      hwmon: (aquacomputer_d5next) Validate incoming status reports
-      hwmon: (aquacomputer_d5next) Skip unknown firmware version offsets
-      hwmon: (aquacomputer_d5next) Add AMPINEL telemetry support
-
-Victor Chernyakin (8):
-      hwmon: Add Razer PWM PC Fan Controller driver
-      hwmon: corsair-psu: use pm_ptr() instead of #ifdef CONFIG_PM
-      hwmon: jc42: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
-      hwmon: lm75: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
-      hwmon: nzxt-kraken3: use pm_ptr() instead of #ifdef CONFIG_PM
-      hwmon: nzxt-smart2: use pm_ptr() instead of #ifdef CONFIG_PM
-      hwmon: w83627hf: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
-      hwmon: nct6683: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
-
-Vincent Jardin (3):
-      dt-bindings: hwmon: pmbus: mps,mpq8785: add #thermal-sensor-cells
-      dt-bindings: hwmon: jedec,jc42: add #thermal-sensor-cells
-      hwmon: (pmbus/core) Add a vout_command debugfs entry
-
-Yuval Raviv (2):
-      dt-bindings: hwmon: ina2xx: add ti,ina236 compatible
-      hwmon: ina2xx: add support for TI INA236 power monitor
-
-Zac Lanzon (1):
-      hwmon: (asus_rog_ryujin) Add pwm1_enable for the Ryujin III pump
-
-Zain Aboobacker (1):
-      hwmon: (pmbus/mp2985) fix typos in comments
-
- .../devicetree/bindings/hwmon/fan-common.yaml      |   1 +
- .../devicetree/bindings/hwmon/jedec,jc42.yaml      |   3 +
- .../devicetree/bindings/hwmon/lltc,ltc2978.yaml    |  71 +-
- Documentation/devicetree/bindings/hwmon/lm75.yaml  |   3 +
- .../bindings/hwmon/microchip,lan9691-fan.yaml      |  79 ++
- .../bindings/hwmon/pmbus/adi,max20830.yaml         |   4 +
- .../bindings/hwmon/pmbus/mps,mpq8785.yaml          |   3 +
- .../bindings/hwmon/pmbus/richtek,rtq2886b.yaml     |  60 ++
- .../devicetree/bindings/hwmon/pwm-fan.yaml         |  22 +-
- .../bindings/hwmon/starfive,jhb100-pwm-fan.yaml    |  87 ++
- .../devicetree/bindings/hwmon/tdk,fs1603.yaml      |  53 ++
- .../devicetree/bindings/hwmon/ti,ina2xx.yaml       |   3 +
- .../devicetree/bindings/hwmon/ti,tmp401.yaml       |  47 +
- .../devicetree/bindings/trivial-devices.yaml       |   8 +
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- Documentation/hwmon/acer-aspire14-ec.rst           |  38 +
- Documentation/hwmon/ads7828.rst                    |  21 -
- Documentation/hwmon/aquacomputer_d5next.rst        |  13 +
- Documentation/hwmon/asus_ec_sensors.rst            |   4 +
- Documentation/hwmon/asus_rog_ryujin.rst            |   8 +-
- Documentation/hwmon/coretemp.rst                   |   3 +-
- Documentation/hwmon/ds620.rst                      |  38 -
- Documentation/hwmon/fs1412.rst                     | 124 +++
- Documentation/hwmon/fs1603.rst                     |  75 ++
- Documentation/hwmon/g762.rst                       |   4 +-
- Documentation/hwmon/ina2xx.rst                     |  28 +-
- Documentation/hwmon/index.rst                      |  12 +-
- Documentation/hwmon/it87.rst                       |  33 +-
- Documentation/hwmon/lan969x-fan.rst                |  53 ++
- Documentation/hwmon/lenovo-shm-sensors.rst         |  61 ++
- Documentation/hwmon/lm75.rst                       |  12 +-
- Documentation/hwmon/ltc2978.rst                    |  53 +-
- Documentation/hwmon/ltc4245.rst                    |   6 +-
- Documentation/hwmon/max197.rst                     |  70 --
- Documentation/hwmon/max20751.rst                   |  24 +-
- Documentation/hwmon/max20830.rst                   |  51 +-
- Documentation/hwmon/max34440.rst                   |  26 +-
- Documentation/hwmon/mp9945.rst                     |   6 +-
- Documentation/hwmon/msi_mystic_light.rst           | 111 +++
- Documentation/hwmon/nct6683.rst                    |  76 ++
- Documentation/hwmon/nct6775.rst                    |  10 +-
- Documentation/hwmon/pmbus-core.rst                 |  12 +-
- .../hwmon/razer_pwm_pc_fan_controller.rst          |  45 +
- Documentation/hwmon/rtq2886b.rst                   |  58 ++
- Documentation/hwmon/simatic-ipc-ec-sensors.rst     |  64 ++
- Documentation/hwmon/starfive-pwm-fan.rst           |  45 +
- Documentation/hwmon/surface_fan.rst                |  22 +-
- Documentation/hwmon/yogafan.rst                    |  22 +
- MAINTAINERS                                        |  89 +-
- drivers/hwmon/Kconfig                              | 157 +++-
- drivers/hwmon/Makefile                             |  12 +-
- drivers/hwmon/abituguru.c                          |   8 +-
- drivers/hwmon/abituguru3.c                         |   7 +-
- drivers/hwmon/acer-aspire14-ec.c                   | 255 ++++++
- drivers/hwmon/acpi_power_meter.c                   |  15 +-
- drivers/hwmon/ad7414.c                             |   6 +-
- drivers/hwmon/ad7418.c                             |   8 +-
- drivers/hwmon/adc128d818.c                         |   7 +-
- drivers/hwmon/adm1025.c                            |   7 +-
- drivers/hwmon/adm1026.c                            |  17 +-
- drivers/hwmon/adm1029.c                            |   7 +-
- drivers/hwmon/adm1031.c                            |  14 +-
- drivers/hwmon/ads7828.c                            |  37 +-
- drivers/hwmon/adt7411.c                            |  10 +-
- drivers/hwmon/adt7462.c                            |  19 +-
- drivers/hwmon/adt7470.c                            |  48 +-
- drivers/hwmon/adt7475.c                            |   6 +-
- drivers/hwmon/aquacomputer_d5next.c                | 115 ++-
- drivers/hwmon/arctic_fan_controller.c              |  30 +-
- drivers/hwmon/asb100.c                             |   8 +-
- drivers/hwmon/asc7621.c                            |  14 +-
- drivers/hwmon/asus-ec-sensors.c                    | 126 ++-
- drivers/hwmon/asus_atk0110.c                       |   9 +-
- drivers/hwmon/asus_rog_ryujin.c                    | 131 ++-
- drivers/hwmon/asus_wmi_sensors.c                   |   7 +-
- drivers/hwmon/atxp1.c                              |   6 +-
- drivers/hwmon/coretemp.c                           |  64 +-
- drivers/hwmon/corsair-psu.c                        |  54 +-
- drivers/hwmon/dell-smm-hwmon.c                     |  40 +
- drivers/hwmon/dme1737.c                            |  14 +-
- drivers/hwmon/ds1621.c                             |  10 +-
- drivers/hwmon/ds620.c                              | 255 ------
- drivers/hwmon/emc1403.c                            |   6 +-
- drivers/hwmon/emc2103.c                            |   6 +-
- drivers/hwmon/emc2305.c                            |  44 +-
- drivers/hwmon/emc6w201.c                           |   7 +-
- drivers/hwmon/f71805f.c                            |  12 +-
- drivers/hwmon/f71882fg.c                           |  15 +-
- drivers/hwmon/f75375s.c                            | 901 -------------------
- drivers/hwmon/fs1603.c                             | 498 +++++++++++
- drivers/hwmon/fschmd.c                             |   7 +-
- drivers/hwmon/ftsteutates.c                        |   7 +-
- drivers/hwmon/g760a.c                              |   7 +-
- drivers/hwmon/g762.c                               |  57 +-
- drivers/hwmon/gigabyte_waterforce.c                |  36 +-
- drivers/hwmon/gl518sm.c                            |   6 +-
- drivers/hwmon/gl520sm.c                            |   7 +-
- drivers/hwmon/gsc-hwmon.c                          |  72 +-
- drivers/hwmon/hih6130.c                            |   7 +-
- drivers/hwmon/hp-wmi-sensors.c                     |  12 +-
- drivers/hwmon/ibmaem.c                             |  53 +-
- drivers/hwmon/ibmpex.c                             |   7 +-
- drivers/hwmon/ina209.c                             |  14 +-
- drivers/hwmon/ina2xx.c                             |   5 +
- drivers/hwmon/it87.c                               |  57 +-
- drivers/hwmon/jc42.c                               |  14 +-
- drivers/hwmon/kb9002.c                             |   6 +-
- drivers/hwmon/kbatt.c                              |   8 +-
- drivers/hwmon/lan969x-fan.c                        | 441 ++++++++++
- drivers/hwmon/lenovo-shm-sensors.c                 | 585 +++++++++++++
- drivers/hwmon/lineage-pem.c                        |  24 +-
- drivers/hwmon/lm63.c                               |  20 +-
- drivers/hwmon/lm75.c                               |  62 +-
- drivers/hwmon/lm77.c                               |   6 +-
- drivers/hwmon/lm78.c                               |   6 +-
- drivers/hwmon/lm80.c                               |   7 +-
- drivers/hwmon/lm85.c                               |  14 +-
- drivers/hwmon/lm87.c                               |   7 +-
- drivers/hwmon/lm90.c                               |  20 +-
- drivers/hwmon/lm93.c                               |  21 +-
- drivers/hwmon/lm95241.c                            |  10 +-
- drivers/hwmon/ltc2947.h                            |   2 +
- drivers/hwmon/ltc4151.c                            |  10 +-
- drivers/hwmon/ltc4215.c                            |   9 +-
- drivers/hwmon/ltc4245.c                            |  30 +-
- drivers/hwmon/ltc4261.c                            |   9 +-
- drivers/hwmon/macsmc-hwmon.c                       |   2 +-
- drivers/hwmon/max16065.c                           |   7 +-
- drivers/hwmon/max197.c                             | 341 --------
- drivers/hwmon/max31790.c                           |   7 +-
- drivers/hwmon/max6620.c                            |   7 +-
- drivers/hwmon/max6650.c                            |   7 +-
- drivers/hwmon/mcp3021.c                            |  23 +-
- drivers/hwmon/menf21bmc_hwmon.c                    |  19 +-
- drivers/hwmon/msi_mystic_light.c                   | 450 ++++++++++
- drivers/hwmon/nct6683.c                            | 974 +++++++++++++++++++--
- drivers/hwmon/nct6775-core.c                       | 155 +++-
- drivers/hwmon/nct6775-platform.c                   |  21 +
- drivers/hwmon/nct6775.h                            |   7 +-
- drivers/hwmon/npcm750-pwm-fan.c                    | 439 ++++++----
- drivers/hwmon/nsa320-hwmon.c                       |   7 +-
- drivers/hwmon/nzxt-kraken2.c                       |  37 +-
- drivers/hwmon/nzxt-kraken3.c                       |  68 +-
- drivers/hwmon/nzxt-smart2.c                        |  54 +-
- drivers/hwmon/occ/common.c                         |  12 +-
- drivers/hwmon/occ/common.h                         |   4 +-
- drivers/hwmon/pc87360.c                            |   7 +-
- drivers/hwmon/pc87427.c                            |   8 +-
- drivers/hwmon/peci/common.h                        |  12 +-
- drivers/hwmon/peci/cputemp.c                       |  21 +
- drivers/hwmon/peci/dimmtemp.c                      |  33 +-
- drivers/hwmon/pmbus/Kconfig                        |  46 +-
- drivers/hwmon/pmbus/Makefile                       |   2 +
- drivers/hwmon/pmbus/acbel-fsg032.c                 |  16 +-
- drivers/hwmon/pmbus/adm1266.c                      |  25 +-
- drivers/hwmon/pmbus/aps-379.c                      |   3 +-
- drivers/hwmon/pmbus/bpa-rs600.c                    |   5 +-
- drivers/hwmon/pmbus/crps.c                         |   5 +-
- drivers/hwmon/pmbus/d1u74t.c                       |   8 +-
- drivers/hwmon/pmbus/dps920ab.c                     |   6 +-
- drivers/hwmon/pmbus/fs1412.c                       | 171 ++++
- drivers/hwmon/pmbus/fsp-3y.c                       |   3 +-
- drivers/hwmon/pmbus/ibm-cffps.c                    |   5 +-
- drivers/hwmon/pmbus/inspur-ipsps.c                 |   4 +-
- drivers/hwmon/pmbus/ir35221.c                      |   6 +-
- drivers/hwmon/pmbus/lt7182s.c                      |   6 +-
- drivers/hwmon/pmbus/ltc2978.c                      |  27 +-
- drivers/hwmon/pmbus/ltc4286.c                      |   8 +-
- drivers/hwmon/pmbus/lx1308.c                       |   9 +-
- drivers/hwmon/pmbus/max15301.c                     |   4 +-
- drivers/hwmon/pmbus/max16601.c                     |  26 +-
- drivers/hwmon/pmbus/max20730.c                     |   9 +-
- drivers/hwmon/pmbus/max20751.c                     |  59 +-
- drivers/hwmon/pmbus/max20830.c                     |  10 +-
- drivers/hwmon/pmbus/max34440.c                     |  51 +-
- drivers/hwmon/pmbus/mp2975.c                       |  29 +-
- drivers/hwmon/pmbus/mp2985.c                       |  10 +-
- drivers/hwmon/pmbus/mp5920.c                       |   3 +-
- drivers/hwmon/pmbus/mp9945.c                       |   7 +-
- drivers/hwmon/pmbus/pim4328.c                      |   4 +-
- drivers/hwmon/pmbus/pmbus.c                        |   4 +-
- drivers/hwmon/pmbus/pmbus.h                        |   1 +
- drivers/hwmon/pmbus/pmbus_core.c                   | 261 +++++-
- drivers/hwmon/pmbus/pxe1610.c                      |   2 +-
- drivers/hwmon/pmbus/q54sj108a2.c                   |  27 +-
- drivers/hwmon/pmbus/rtq2886b.c                     | 118 +++
- drivers/hwmon/pmbus/stpddc60.c                     |   4 +-
- drivers/hwmon/pmbus/tps53679.c                     |   9 +-
- drivers/hwmon/pmbus/ucd9000.c                      |  22 +-
- drivers/hwmon/pmbus/ucd9200.c                      |   4 +-
- drivers/hwmon/pmbus/xdp710.c                       |  18 +-
- drivers/hwmon/pmbus/zl6100.c                       |   2 +-
- drivers/hwmon/powr1220.c                           |   6 +-
- drivers/hwmon/pt5161l.c                            |   5 +-
- drivers/hwmon/razer_pwm_pc_fan_controller.c        | 585 +++++++++++++
- drivers/hwmon/sch5627.c                            |  26 +-
- drivers/hwmon/sch5636.c                            |   7 +-
- drivers/hwmon/sht15.c                              |  16 +-
- drivers/hwmon/sht21.c                              |  11 +-
- drivers/hwmon/sht3x.c                              |  13 +-
- drivers/hwmon/sht4x.c                              |   8 +-
- drivers/hwmon/shtc1.c                              |  32 +-
- drivers/hwmon/simatic-ipc-ec-sensors.c             | 578 ++++++++++++
- drivers/hwmon/sis5595.c                            |   6 +-
- drivers/hwmon/smsc47b397.c                         |   7 +-
- drivers/hwmon/smsc47m1.c                           |   7 +-
- drivers/hwmon/smsc47m192.c                         |   8 +-
- drivers/hwmon/starfive-pwm-fan.c                   | 834 ++++++++++++++++++
- drivers/hwmon/stts751.c                            |  24 +-
- drivers/hwmon/surface_fan.c                        | 122 ++-
- drivers/hwmon/tc654.c                              |   7 +-
- drivers/hwmon/tc74.c                               |   8 +-
- drivers/hwmon/thmc50.c                             |  13 +-
- drivers/hwmon/tmp401.c                             |  36 +
- drivers/hwmon/tmp421.c                             |  10 +-
- drivers/hwmon/tmp464.c                             |  11 +-
- drivers/hwmon/via686a.c                            |   6 +-
- drivers/hwmon/vt1211.c                             |   7 +-
- drivers/hwmon/vt8231.c                             |   8 +-
- drivers/hwmon/w83627ehf.c                          |  10 +-
- drivers/hwmon/w83627hf.c                           |  23 +-
- drivers/hwmon/w83781d.c                            |   8 +-
- drivers/hwmon/w83791d.c                            |   8 +-
- drivers/hwmon/w83792d.c                            |   9 +-
- drivers/hwmon/w83793.c                             |  17 +-
- drivers/hwmon/w83795.c                             |   8 +-
- drivers/hwmon/w83l785ts.c                          |   7 +-
- drivers/hwmon/w83l786ng.c                          |   8 +-
- drivers/hwmon/yogafan.c                            | 120 ++-
- include/linux/f75375s.h                            |  21 -
- include/linux/platform_data/ads7828.h              |  26 -
- include/linux/platform_data/ds620.h                |  22 -
- include/linux/platform_data/emc2305.h              |  28 -
- include/linux/platform_data/g762.h                 |  24 -
- include/linux/platform_data/gsc_hwmon.h            |  45 -
- include/linux/platform_data/ltc4245.h              |  17 -
- include/linux/platform_data/max197.h               |  23 -
- include/linux/platform_data/shtc1.h                |  14 -
- include/linux/pmbus.h                              |  11 +
- 239 files changed, 9775 insertions(+), 3276 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/hwmon/microchip,lan9691-fan.yaml
- create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
- create mode 100644 Documentation/devicetree/bindings/hwmon/starfive,jhb100-pwm-fan.yaml
- create mode 100644 Documentation/devicetree/bindings/hwmon/tdk,fs1603.yaml
- create mode 100644 Documentation/hwmon/acer-aspire14-ec.rst
- delete mode 100644 Documentation/hwmon/ds620.rst
- create mode 100644 Documentation/hwmon/fs1412.rst
- create mode 100644 Documentation/hwmon/fs1603.rst
- create mode 100644 Documentation/hwmon/lan969x-fan.rst
- create mode 100644 Documentation/hwmon/lenovo-shm-sensors.rst
- delete mode 100644 Documentation/hwmon/max197.rst
- create mode 100644 Documentation/hwmon/msi_mystic_light.rst
- create mode 100644 Documentation/hwmon/razer_pwm_pc_fan_controller.rst
- create mode 100644 Documentation/hwmon/rtq2886b.rst
- create mode 100644 Documentation/hwmon/simatic-ipc-ec-sensors.rst
- create mode 100644 Documentation/hwmon/starfive-pwm-fan.rst
- create mode 100644 drivers/hwmon/acer-aspire14-ec.c
- delete mode 100644 drivers/hwmon/ds620.c
- delete mode 100644 drivers/hwmon/f75375s.c
- create mode 100644 drivers/hwmon/fs1603.c
- create mode 100644 drivers/hwmon/lan969x-fan.c
- create mode 100644 drivers/hwmon/lenovo-shm-sensors.c
- delete mode 100644 drivers/hwmon/max197.c
- create mode 100644 drivers/hwmon/msi_mystic_light.c
- create mode 100644 drivers/hwmon/pmbus/fs1412.c
- create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
- create mode 100644 drivers/hwmon/razer_pwm_pc_fan_controller.c
- create mode 100644 drivers/hwmon/simatic-ipc-ec-sensors.c
- create mode 100644 drivers/hwmon/starfive-pwm-fan.c
- delete mode 100644 include/linux/f75375s.h
- delete mode 100644 include/linux/platform_data/ads7828.h
- delete mode 100644 include/linux/platform_data/ds620.h
- delete mode 100644 include/linux/platform_data/emc2305.h
- delete mode 100644 include/linux/platform_data/g762.h
- delete mode 100644 include/linux/platform_data/gsc_hwmon.h
- delete mode 100644 include/linux/platform_data/ltc4245.h
- delete mode 100644 include/linux/platform_data/max197.h
- delete mode 100644 include/linux/platform_data/shtc1.h
+ .../bindings/watchdog/allwinner,sun4i-a10-wdt.yaml |   4 +
+ .../devicetree/bindings/watchdog/apple,wdt.yaml    |   2 +
+ .../devicetree/bindings/watchdog/arm,twd-wdt.yaml  |   3 +
+ .../bindings/watchdog/linux,wdt-gpio.yaml          |  16 +-
+ .../bindings/watchdog/loongson,ls1x-wdt.yaml       |  13 +-
+ .../bindings/watchdog/maxim,max63xx.yaml           |   6 +
+ .../bindings/watchdog/mediatek,mtk-wdt.yaml        |  10 +-
+ .../devicetree/bindings/watchdog/qcom-wdt.yaml     |   4 +
+ .../devicetree/bindings/watchdog/samsung-wdt.yaml  |   6 +-
+ .../bindings/watchdog/st,stm32-iwdg.yaml           |   3 +
+ MAINTAINERS                                        |   9 +-
+ arch/mips/alchemy/board-mtx1.c                     |   8 +-
+ arch/mips/configs/mtx1_defconfig                   |   2 +-
+ drivers/watchdog/Kconfig                           |  45 +-
+ drivers/watchdog/Makefile                          |   2 +-
+ drivers/watchdog/arm_twd_wdt.c                     | 692 +++++++++++++++++++++
+ drivers/watchdog/ath79_wdt.c                       | 276 +++-----
+ drivers/watchdog/bcm2835_wdt.c                     |   2 +-
+ drivers/watchdog/bcm7038_wdt.c                     |  30 +
+ drivers/watchdog/booke_wdt.c                       | 244 ++++++--
+ drivers/watchdog/da9062_wdt.c                      |  18 +
+ drivers/watchdog/gpio_wdt.c                        |  59 +-
+ drivers/watchdog/intel_oc_wdt.c                    |   1 +
+ drivers/watchdog/max63xx_wdt.c                     |  24 +-
+ drivers/watchdog/mtk_wdt.c                         |  63 ++
+ drivers/watchdog/mtx-1_wdt.c                       | 245 --------
+ drivers/watchdog/octeon-wdt-main.c                 |  10 +
+ drivers/watchdog/orion_wdt.c                       | 118 ++--
+ drivers/watchdog/pretimeout_panic.c                |   8 +-
+ drivers/watchdog/qcom-wdt.c                        |  26 +
+ drivers/watchdog/rzv2h_wdt.c                       |   2 -
+ drivers/watchdog/s3c2410_wdt.c                     |  27 +
+ drivers/watchdog/sp5100_tco.c                      |  36 +-
+ drivers/watchdog/sp805_wdt.c                       |   6 -
+ drivers/watchdog/stm32_iwdg.c                      |  65 +-
+ drivers/watchdog/sunxi_wdt.c                       |  32 +
+ drivers/watchdog/watchdog_pretimeout.c             |  45 +-
+ include/dt-bindings/reset/mediatek,mt6768-wdt.h    |  19 +
+ include/dt-bindings/reset/mediatek,mt6797-wdt.h    |  25 +
+ include/dt-bindings/reset/mediatek,mt8163-wdt.h    |  23 +
+ include/dt-bindings/reset/mt7629-resets.h          |   9 +
+ include/linux/watchdog.h                           |   2 +-
+ 42 files changed, 1561 insertions(+), 679 deletions(-)
+ create mode 100644 drivers/watchdog/arm_twd_wdt.c
+ delete mode 100644 drivers/watchdog/mtx-1_wdt.c
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6768-wdt.h
+ create mode 100644 include/dt-bindings/reset/mediatek,mt6797-wdt.h
+ create mode 100644 include/dt-bindings/reset/mediatek,mt8163-wdt.h
