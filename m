@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797692762;
-	b=UXhul57C1ofkT+89OKUBJD+QJgwlOliiBMQb1GHN7yKKUvXVbQRUr/NeZ6SV8iWU1tQv
-	 dgGXDiCadoI2j0ZFckNYUuix5N3cdoW7Ik8ZLdQHLzCZT3UP/25PCcDtm6EbX6hUcnFur
-	 mtH2Ij/T4lNIZnIoK7+RaBWyL9L/ZWOsMOrDdRO60RKjLP88OZw+fpfmsmAERcToIXEqF
-	 9MaVk0vfpYqHXryk/lCoGK4BIO0vKo8JTM4DJEhgeCRPCbDlg3PTd/qhc77JqsqL+JKco
-	 IFjjBcSOlfsLt1m9NWdr6UKYRrta7ycmaIXpg5v5W3ZXN94SkqYcxQSww1/C6KS7YVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692762;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=qbXNF4VUdxQ5HXYPchIfIhBlxx5WpaOqTpGCI0w53Z0=;
-	b=owE9vX7vi+QQ8qL/nazSRfdMzhXIN0OwxKZEKSWKj1U6psQn4NDKPRksd8/9SgXOXj8x
-	 oY2uPB+uJGzB1PPU5or2/CRfyEAxi0mGoOsQgNZoors7HooGD4MupyhxtP+rD3GrEfwet
-	 bVySP33dSCjC76mZyBbuyYPgihtak7Zw0fIqNjTkw23rFbtGkTiuCNIRvITugpe6BLrTo
-	 n/L/G+XD5ZPuQ67uou4IncuNthkAX27UT4Qg7r7VX1Nhyg+Xnjb7axGckHlKYGXFcDULA
-	 kZuLfuG0Lhu5UmBxHyr+yZ1XD8gR+nHCSFDcVyIIM80tuS0+IImpzUt7cMPrbywnL/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftk9xILd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B31606A681;
-	Sat, 19 Dec 2026 15:06:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftk9xILd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797692761;
-	b=qs8eLF1K9MDk3xmWJJfLbPJyDK+jeS8ZNPK6cIqEq+0Sy4v78iuv3zX5WH4q6MqkbFpP
-	 el7LJDlDDMKAfLDMZPJNboeKpbAlHV+rbj5n+8pZ2QqiKeQZIADmwo6wgb1AA3/bZGuJy
-	 78Xpw3XbHSH6561Vy59V0HdiAFNw0GOlPq505OM0wsIJuqMHrTjwcw4zUKWxLx2FuK1fP
-	 qL2pSIMgJH3WtfySoMfeiTkt8+FaDQYGkT4ZKFNPuyMLlESiOyc0SMbjKCy5FnkTcpmTV
-	 CSP55yHRW/VE/+2oN8C/aXGvK67ELTielDSHKveOSUdvzSNlYvl6hxkI7Vp85QirMdg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797692761;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=qbXNF4VUdxQ5HXYPchIfIhBlxx5WpaOqTpGCI0w53Z0=;
-	b=qrbNReJ2pH2upkV+bqDGjMkofAc+kJhX+CJ9Vvcek7ytWdsp6aGTGaZy+IB/cQa6+Lni
-	 C00DZxw4n1DUseTSbn57wd0rWdO6xXkaodw6PwLtK7jhFfB5wDuU2L+b9hh4Tqdge36Sq
-	 eP0CLriHBv/e76RoSSwJ/L5uf8tyb9kGNIwf8CCpc2qN5l9Y+Y0itB21T7YQ6d1YsNpHJ
-	 WmJkKBc+L0/YVLBISSxHBvBkJD02ZqFu0NhJrbjAwyEeIwOY6JCVclBy3BCui1jVjw2XE
-	 gw1qt3b9hQi3dhKYp974Ob5OX/HaYdYB/aLW3jocSxU7rt9H91jqv9LlfNNxf7DTi1g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797692785;
+	b=o6FE2Wyi+kLQVV+uUU3jZROTmS8Zg59uvd1OGuDIyJAzBnXrk9HN3KhBgZ8AT02boLTq
+	 0AIPLR3VFRzm0C7fWExOUarn5RA+4jlpEcPHDJS2JHzi7+5T+GgICO0QRJY3x8Nmr0kF7
+	 P5Ln3tMrjEe7GWbVJ4vLa38ej7Y7ogc9f6uioVmTEA96ckvBdXmqSUGsEuvIsXzfiWvzw
+	 LD+3b/3P6aGxQnnYeNSFxRvX2JJ3+CDKUyQxmwUQu2js97olsYN28g0UGldJMIny91DI4
+	 CkjbYMtMuimI8uFG7NcWQac61+DAn8R/FJ1OBTgpP8KtzltwIylQ/OQbpLse691aqSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692785;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+	b=RehdiubLVIwUNhTMw81d5LmIGPQubKxmeX9IIFBoRWr14j9HjX9Rm4n5S7z7Rqw58WvI
+	 w7xReKLYJpQXFKUokWAcxuZH0PaRmsDxcCRp5VFtj0DCV3dOxHLre7fniAqNC5Uj8k0Es
+	 YpTe03S5E7Q+EY4mdyUb45iRTcLjbt8YkSY0+P/ccYtazMRg9o1BU3FpQEiaj5rVPAtTp
+	 6qNfXc7M9KrHsHBtlWyHHF+yzAT/vPHN+tYC/8ES9cAHx4X5Ohs1GZ6o4zyJ86wvTjN7I
+	 G4YmQnO+ddmoIEm2jICCK5nCpJzj1ZlNXcN01+ByMHAM4VID8PgZbWDZXfteUxKmftg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxkjKV0w;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 210E11F000DA;
-	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692761;
-	bh=qbXNF4VUdxQ5HXYPchIfIhBlxx5WpaOqTpGCI0w53Z0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ftk9xILdRSCcCRbd0FTNW68oQNVq+o00b8TKNn/QDyvuoMzhpSTBZAY1Tdylm6QTw
-	 x/s+V7HlPl2ZlfjFwdkExEJS7oJ+Nb14X6uXrOCXLgjTcu93MRErOTKh4fv4meAq7q
-	 Bvj4yDguULhssYsTgG+MW10txqKWggX2mHRL44KvqzROWEUHSxjgOOhFEWZIXqHptL
-	 8fMSnPd1f5k79V2gnfSeJhvZpolkUYgElvLVrxyKnsNq278R7psHk5F+56BXIIw0PO
-	 BWvlAJCDUcvLkYaUBb1XKe3MT9jd2UPrKGcAs/CJuMAxkDMasJPj2H2p1MhYoBhHox
-	 mqhdNhKPVrxVA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FF86558FC;
-	Sat, 19 Dec 2026 15:05:59 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:04:57 +0200
-Subject: [PATCH 1/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add
- support for calibration
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30307606A334
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30307606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxkjKV0w
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so25118935e9.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:06:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797692783; x=1798297583; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+        b=mxkjKV0wV8xdLtw6ajW9Q12nRrZOfl8Y7L6UPL94qz8IUCmdLcjIrAL9aRQAfPThk6
+         4Anu+RdccvzYZTq4tafQrjthxdqcZ9p76IBjPkh4qQYYRkjauJk7lsnUiT7r8F1e89oq
+         dOJqrH7O1cz0hbBTB61TRszqz3qHXgM1QYUFlx3FrBOVwX8whBGqO77OopLQtn3NHjo+
+         wVbbDDErC8jdHSFvXgTkN+UlUCquvo+lPj+6rb2v1FCC0rAJphhy2CBSbov6knqiclnJ
+         hKPlUA3CUOf+OOgpcAe6xTwMoTLcf3HPgct7zbI1o/V9hBbI7dgb54FViq/xN6EJSngv
+         BlMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797692783; x=1798297583;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SGWunzKUTUOJtGajaxXaleA+GgKe2ChRpFWsxcUhBO8=;
+        b=yAn5mxhMJPrjYnzm1RxYNcf4HRmyvHykyPRpW+TmNsN+xix5E10bdy7nKz1eIdFfms
+         rRQCAMWFYzJb2kTTUYScLXNeTXGvR5yVXJBcBoh6g1mjuT01Py4dBPzaJSDP7i3zSZTJ
+         /HR7KkdN4C0LJQK636CcYzhXBP8Ar+56B4GatcinE4pGo1D1DddI7kVSYnFqz263Cvth
+         XZ/rHhxIGHeps4ctZPkZLN2MKz+UkvMd1ozRYarA263kRswy1q7AKjd8Vvrz31tusJTY
+         mrKypWYo1VknZKQzte4J7Rs1W9xsMMeFuiIl4FT/0xLZvCIC668YfO6kzKhvQf9PUFsE
+         5q/g==
+X-Forwarded-Encrypted: i=1; AL+hErH4EP3OdFv8PBjWzfGFtDHuMJ6nGVsbgIysWyllwR/SF+M+ngeVGDkTvcXn4TBpGKb1Jqrq0edNXIs4Yx4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCLPWpp6RJJC9B2NGcWtfCEoRUjCCEcW1juoPXnwmHc0NhVBQj
+	AI45vpdO9C6FlyKszq/M18FCCA91IgypyVo6AbVlRDOhmXGcyDec01zd
+X-Gm-Gg: AZFdTZc1XeLb/hA/4yG8gx6PArteyTuYRUrn02QFnKHmJKGqTEDOeRishRAZd8ATWVg
+	8wwj6NCZLYFomyVlDRzn5E74nlJlNE8ETEh2FJb+Z6RgRz9Qy9efk9K+dJrLe8BDasC7Vpsdz8R
+	Z2Sb91GWdN8UY/fUVx5vHbghyagHWH76N7tPthbqwmeijpwaERBcYUxaJBOMJdK7LLgoiPHAnNg
+	X2SOypTiATJdxbnlhcWsx4Yg747aknz6MfHuH9/ZktxYqVetqzJ2ynDj5vD6kxQgeb32VnKbAVn
+	jOoAvzkN9vFAzmYUlyRyT/rY5/CR6839j0A6KCgKufntH0rF+MEJRXsypgLlLN+8iqw/8/nBY2X
+	mdZfJUkGm0i5JYPZuL9Gv/NDLEgr5BxBlb89BxPFeFPxYcUrjFoXz3URXTRCNO4BTbU7cI4Bwre
+	hXVCjaMAq2+Tg8MHbXYk/36mBT9Ao1rC//6pVGDb5g2y3DwDAu5OlJtW0/l6XBsRh0VXQB5xjqI
+	sxED7Qmk/U0FNLu6NJ+yXCtBgW3/pjZmIuvewvpntR8ivQFBMtUtXEJwjL18Zr5rf2ryJCn1oMI
+	xHYgF2qk6yCTPKxvDIBorwYtSsk5W9KNInIVv4h8pfCMI487Vr6Hf0DnYA0Y3y4RabkpfcNBhTl
+	sjmHQzfBKJZeFdWomnjmrQaTzBb5saQd59qA0RogS5ebFO7pdAqcbxEKQizmKjX1PVkLrE4TTW/
+	N26Av5F0Xu3KS1Lw==
+X-Received: by 2002:a05:600c:8b47:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bdb28e34admr31623785e9.35.1797692783230;
+        Sat, 19 Dec 2026 07:06:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm15047015e9.5.2026.12.19.07.06.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 07:06:22 -0800 (PST)
+Date: Sat, 19 Dec 2026 18:06:18 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Weiming Shi <bestswngs@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: Re: [PATCH v7] ftrace: Finish removing subops after a hash update
+ failure
+Message-ID: <20261219154204.BLuWZhdD-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,87 +103,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-6768-adc-v1-1-6f05e5eb6d37@protonmail.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Zhiyong Tao <zhiyong.tao@mediatek.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>, 
- Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=1448;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=ZUl33UmBp5XUfyD/O4oqcdi0M4mq20frwNYaJlyaXu4=;
- b=xBetmNRlYqQhzQGMskQeiP5HnwM6qWVHLNVEk3Mbw0AvLdHoHTYvmUxNF0UNBLqztWzXuU1rr
- XjBbX618bUPA748IQ7jUyQjDloP7jtGox8HtsUZAI7sD4a+aFXx4/s+
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Reply-To: rva333@protonmail.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218191904.1532531-2-bestswngs@gmail.com>
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+Hi Weiming,
 
-Document nvmem-cells property that provides calibration data on SoCs
-compatible with the mt6765 auxadc.
+kernel test robot noticed the following build warnings:
 
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-[rva333: drop nvmem-cell-names, add nvmem-cells bounds, reword commit]
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
----
- .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml       | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-index 750e1e837fb8..7ca7a8cdce51 100644
---- a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-@@ -60,7 +60,10 @@ properties:
-   "#io-channel-cells":
-     const: 1
- 
--additionalProperties: false
-+  nvmem-cells:
-+    maxItems: 1
-+    description:
-+      Phandle to the NVMEM cell containing the AUXADC calibration data.
- 
- required:
-   - compatible
-@@ -69,6 +72,19 @@ required:
-   - clock-names
-   - "#io-channel-cells"
- 
-+allOf:
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              const: mediatek,mt6765-auxadc
-+    then:
-+      properties:
-+        nvmem-cells: false
-+
-+additionalProperties: false
-+
- examples:
-   - |
-     #include <dt-bindings/clock/mt8183-clk.h>
+url:    https://github.com/intel-lab-lkp/linux/commits/Weiming-Shi/ftrace-Finish-removing-subops-after-a-hash-update-failure/20261218-111905
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace for-next
+patch link:    https://lore.kernel.org/r/20261218191904.1532531-2-bestswngs%40gmail.com
+patch subject: [PATCH v7] ftrace: Finish removing subops after a hash update failure
+config: loongarch-randconfig-2200-20261219 (https://download.01.org/0day-ci/archive/20261219/20261219154204.BLuWZhdD-lkp@intel.com/config)
+compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
+smatch: v0.5.0-9187-g5189e3fb
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261219154204.BLuWZhdD-lkp@intel.com/
+
+smatch warnings:
+kernel/trace/fprobe.c:1031 register_fprobe_ips() error: we previously assumed 'fp' could be null (see line 1021)
+
+vim +/fp +1031 kernel/trace/fprobe.c
+
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1013  int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1014  {
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1015) 	struct fprobe_hlist *hlist_array;
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1016) 	int ret, i;
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1017  
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1018) 	guard(mutex)(&fprobe_mutex);
+944240317711bc Weiming Shi               2026-12-18  1019  
+944240317711bc Weiming Shi               2026-12-18  1020  	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
+944240317711bc Weiming Shi               2026-12-18 @1021  	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
+
+I don't think "fp" can be NULL.  Delete this check.
+
+944240317711bc Weiming Shi               2026-12-18  1022  		fprobe_graph_wait_cleanup();
+944240317711bc Weiming Shi               2026-12-18  1023  
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1024) 	if (fprobe_registered(fp))
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1025) 		return -EEXIST;
+6ad51ada17ed80 Masami Hiramatsu (Google  2026-04-20  1026) 
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1027) 	ret = fprobe_init(fp, addrs, num);
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1028  	if (ret)
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1029  		return ret;
+5b0ab78998e325 Masami Hiramatsu          2022-03-15  1030  
+2c67dc457bc673 Menglong Dong             2025-10-15 @1031  	if (fprobe_is_ftrace(fp))
+
+If it is NULL, we're in trouble.
+
+2c67dc457bc673 Menglong Dong             2025-10-15  1032  		ret = fprobe_ftrace_add_ips(addrs, num);
+2c67dc457bc673 Menglong Dong             2025-10-15  1033  	else
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1034) 		ret = fprobe_graph_add_ips(addrs, num);
+0de4c70d04a46a Menglong Dong             2025-09-25  1035  	if (ret) {
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1036) 		fprobe_fail_cleanup(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1037) 		return ret;
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1038) 	}
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1039  
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1040) 	hlist_array = fp->hlist_array;
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1041) 	ret = add_fprobe_hash(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1042) 	for (i = 0; i < hlist_array->size && !ret; i++)
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1043) 		ret = insert_fprobe_node(&hlist_array->array[i], fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1044) 
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1045) 	if (ret) {
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1046) 		unregister_fprobe_nolock(fp);
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1047) 		/* In error case, wait for clean up safely. */
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1048) 		synchronize_rcu();
+845947aca6814f Masami Hiramatsu (Google  2026-04-20  1049) 	}
+4346ba16040933 Masami Hiramatsu (Google  2024-12-26  1050) 
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1051  	return ret;
+cad9931f64dc7f Masami Hiramatsu          2022-03-15  1052  }
 
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
