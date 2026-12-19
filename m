@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688881;
-	b=uSg/IycocSEVczmNpBVruyU72o/WKFsscudImD4/8L/3pKMVQzG4vN0QZWrK74uT59TK
-	 QxwtEIWEV95HNH2Jx635+erc8nzfvUgZ7EVQMHhzrVWerS8N0A1foF0mQEBljpXGYcZAz
-	 qP4v7EvM09/ZHQEQDIGq33eGRGNsZ5peT0+GNsyHk27uDOMGEz+2n9zEqmIiwgciTLR8v
-	 iSIyhCbGKSoi41xXPwkWIn9C07Rrp7QW1MwVsozuecub5F7vXOEiLP63LAJLfdfHOlGm7
-	 t4XRKtlq2HLcYlWjwTndMjcgisQdjVYde1srN9B27dpQ2QEBbWJ2ukmiM5BvK6P0JAA==
+	t=1797689110;
+	b=PRfrsoKOXJ+nKG4kMcNFp4+yoyxPMPMeoybNoFRCpkaH9LuSG7a0t7i4madiJpmunpEx
+	 nzzcNZtqCyk/XWOJFFxn4Iqa17QIOPZ+4XDZUmSFQToXTIvlCT/QEzIo57WV7m9gr2coc
+	 b+fMO/KL/D27XBA0PY5o2IE/c5Z5YZT37BE45Ppeooy1DFF5i2A/QFBq72k+sbaWSTqwQ
+	 1/QrJBCkGUncpgi9Hx7jx8JE4vLyw0Vg3AzxpvtM4foXcFSHTP5q7x09cipJ06MkiE0Pn
+	 9YyLIFEvHS8rV3ZttRVEl23E5I6rhSzEqoD9icF5ot4nH9M4JA4AbxujkZj2pxMuBRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688881;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bmy0Qqg/140Safb5vHlPUiRrQUdjN0SQtaeSSB1gzdo=;
-	b=t1vdXcuFiGbg42T6WHvwM18jDI/SSXGrvwqHcfWhcPrUz9kjmyCON7Zpab8Os3VOvFo/
-	 NCdHU/bUuDQ9KeJyKCsoAPP7vfAt9PCifbO2lwIjR0inNe9XLbofeFHlzJ+6BUK0yinaH
-	 Pi8hR2WRORX06jgpBEzrr9GkicRUIFdZGvltB/gl3rGdTvv0sAknTaPebGIDbu33y9CAw
-	 85a2U7yGgDNu5zy0DSZjNAKEVBf35XsWH+XnXnzRbpdlVUFdsyhX0XVqhyyHodAGeNums
-	 NB/lk7LjDbIwEKrTdWx1va/vjDRRwgHi9AKP3SbTLdzhQOTIuuTzSFRKdZmiRKAbsLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689110;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yocC6+oQkAZ0bihbwbXWqqx4Qfnp5AO6+iP45a3sKyg=;
+	b=xJe4aqbJ1q0JtH4YALmdinbnr7bsaaPF4hmKP2zWnsPtqD1Ptmrwzp8DwzkahCfF900K
+	 /7Y8rsNxscvc6YvTSrn1KyDb6DEKnhv9ImD8fXSffrCtHeJgFHbxNZ8VFBSu6eUzpYqRV
+	 CzFVelDCa/1VrqW7jdsnZHPb6cY+5sejsxqk5IaJ5EoR2dVn+mHjeSdtjc95Enzc7QbhU
+	 wtYlb3SDpcPaXNepG1KQNrFfTUFv7qUlXa3cou0MQmQ4dvSdQ68oai6KTQ8zKUzzIwckK
+	 VhWKHPfhhVmtY24Uw4FaEMTUK7aW2opOBY6IH5jDOAINTQoKsjmN/hSjCOqZMIIV6LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q8HW3fLT;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=AnQZWs6u;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECC7606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ECC7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 093C6606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 093C6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Q8HW3fLT
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797688876; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=bmy0Qqg/140Safb5vHlPUiRrQUdjN0SQtaeSSB1gzdo=;
-	b=Q8HW3fLTBY1od1GQ36lF8LvbED8LqOcn8gwNjz7rRioc6NEieCENQjAkSpXeAV2vMKqhjXt0LvEo53Ae0m/mgxnmFQn13o3ubxcswB3Bmb15mlNhJFDdBd2b+Zlo+lZSTcnp9i96/nSl1y6wTywxfO/cYRTsqceA0SqIwwJZfmo=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XHgqD1m_1797688875;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgqD1m_1797688875 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 22:01:16 +0800
-Message-ID: <4131da60-1997-4782-ab97-ab1423b4d31e@linux.alibaba.com>
-Date: Sat, 19 Dec 2026 22:01:15 +0800
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=AnQZWs6u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797689107;
+	bh=b35REFe7/4CkfvlrsGiAoqWmN5O/1pcT2jko9YKoBd8=;
+	h=From:Date:Subject:To:Cc:From;
+	b=AnQZWs6ukUzOAVWVFxruJ6oH24NcB7rNkpX8cxJooUmmQ/FOHYSEjx5GrGmvryS+q
+	 S0JZHHo30YsxdSqYHHgtpf7ueUGJDGhBvdnIYyyjCTkFDEm52Nx2NBXuWBNCcwNL3S
+	 v9LSe8+6Fzh4GKmJKZUqRXo69zuKxjXnbgCflGso=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Sat, 19 Dec 2026 15:05:05 +0100
+Subject: [PATCH] tools/nolibc: fix the multiplication overflow check in
+ strol()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,95 +53,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] ocfs2: out-of-bounds read in ocfs2_dx_dir_lookup_rec()
-To: =?UTF-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <D269140E-1A6C-422A-B028-D44735895233@m.fudan.edu.cn>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <D269140E-1A6C-422A-B028-D44735895233@m.fudan.edu.cn>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMAyA4VchPduETRT1VYwH2IrWkNW0E0gI7
+ +7U43f4/xWMlMngUq2gNLGxpAK3qyA8unQn5FgMvvZH590Zk4zcB7SsWRaUiXQYZcbW7w/hFNu
+ mjh2U+KU08PIbX29/27t/UsjfG2zbB7TW3Ht6AAAA
+X-Change-ID: 20261219-nolibc-strtox-overflow-7235c8d740da
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org, 
+ David Laight <david.laight.linux@gmail.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797689107; l=3646;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=b35REFe7/4CkfvlrsGiAoqWmN5O/1pcT2jko9YKoBd8=;
+ b=t6PNWeEUx9HdLjTllEjEAGptR8NR+QnSFVvky3upj0SsSoRcABrKYDIC9JccRA0A22HX734qT
+ Fgt1478+aOaDBETH6S0V7QBn3Uw7mEGZU4imlORuv3FvEimoNIhG56/
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
+The 'val < old_val' overflow check does not properly handle
+multiplication overflows. Depending on the multiplied value, the
+overflowed value can still be larger then the previous one.
 
+Switch to explicit overflow checking functions.
 
-On 12/19/26 9:05 PM, 胡焜 wrote:
-> Hi Mark, Joel, Joseph, and Heming,
-> 
-> Looking up an entry in a corrupted indexed directory on ocfs2 hits a
-> 4-byte out-of-bounds read in ocfs2_dx_dir_lookup_rec() on next-20261217
-> (4ec6bc80cce1), even with the recent ocfs2_validate_dx_root() checks
-> present.
-> 
-> In ocfs2_dx_dir_lookup_rec() (fs/ocfs2/dir.c:950-953), the loop starts
-> at i = le16_to_cpu(el->l_next_free_rec) - 1 and reads rec->e_cpos from
-> el->l_recs[i]. With an out-of-range l_next_free_rec, the read walks
-> past the extent block buffer into an adjacent freed page (KASAN labels
-> this "use-after-free" because the target physical page has refcount 0,
-> though the access itself is an out-of-bounds read on el->l_recs[i]).
-> 
-> Tested on:
->   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
->   x86_64 QEMU, gcc 11.5.0
-> 
-> Config & reproducer:
->   https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
->   https://raw.githubusercontent.com/pghk13/poc/main/ocfs2-ocfs2_dx_dir_lookup_rec/repro.c
-> 
+clang for sparc64 emits a libcall for __builtin_mul_overflow().
+Add a helper performing an explicit multiplication overflow check.
 
-ocfs2_dx_dir_lookup_rec() does trust l_next_free_rec without a runtime bound,
-but the read-time validators already bound it, and I found no concrete path
-that bypasses them.
+Also update the testcase to use such a pathological value.
 
-BTW, it seems I can't wget the reproducer.
+Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+ tools/include/nolibc/stdlib.h                | 28 +++++++++++++++++++++-------
+ tools/testing/selftests/nolibc/nolibc-test.c |  2 +-
+ 2 files changed, 22 insertions(+), 8 deletions(-)
 
-Thanks,
-Joseph
+diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
+index cccb8922bde7..08556ce75151 100644
+--- a/tools/include/nolibc/stdlib.h
++++ b/tools/include/nolibc/stdlib.h
+@@ -438,12 +438,26 @@ char *u64toa(uint64_t in)
+ 	return itoa_buffer;
+ }
+ 
++static __inline__ bool __nolibc_strtox_mul_overflow(uintmax_t val, int base, uintmax_t *res)
++{
++/* Clang emits a __multi3() libcall for __builtin_mul_overflow() here. */
++#if defined(__sparc__) && defined(__arch64__) && defined(__clang__)
++	if ((val >> 32) * base >= 1ULL << 32)
++		return true;
++
++	*res = val * base;
++	return false;
++#else
++	return __builtin_mul_overflow(val, base, res);
++#endif
++}
++
+ static __attribute__((unused))
+ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
+ {
+ 	const char signed_ = lower_limit != 0;
+ 	unsigned char neg = 0, overflow = 0;
+-	uintmax_t val = 0, limit, old_val;
++	uintmax_t val = 0, limit;
+ 	char c;
+ 
+ 	if (base < 0 || base > 36) {
+@@ -493,12 +507,12 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+ 			goto out;
+ 
+ 		nptr++;
+-		old_val = val;
+-		val *= base;
+-		val += c;
+-
+-		if (val > limit || val < old_val)
+-			overflow = 1;
++		if (!overflow)
++			overflow = __nolibc_strtox_mul_overflow(val, base, &val);
++		if (!overflow)
++			overflow = __builtin_add_overflow(val, c, &val);
++		if (!overflow)
++			overflow = val > limit;
+ 	}
+ 
+ out:
+diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+index a924d53260fd..eba074b2cd47 100644
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -2118,7 +2118,7 @@ int run_stdlib(int min, int max)
+ 		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
+ 		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
+ 		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+-		CASE_TEST(strtoul_overflow);        EXPECT_STRTOX(1, strtoul, "0x10000000000000000", 16, ULONG_MAX, -1, ERANGE); break;
++		CASE_TEST(strtoul_overflow);        EXPECT_STRTOX(1, strtoul, "0x33333333333333333", 16, ULONG_MAX, -1, ERANGE); break;
+ 		CASE_TEST(strerror_success);        EXPECT_STREQ(is_nolibc, strerror(0), "errno=0"); break;
+ 		CASE_TEST(strerror_EINVAL);         EXPECT_STREQ(is_nolibc, strerror(EINVAL), "errno=22"); break;
+ 		CASE_TEST(strerror_int_max);        EXPECT_STREQ(is_nolibc, strerror(INT_MAX), "errno=2147483647"); break;
 
->   gcc -O2 -pthread repro.c -o repro && ./repro
-> 
-> KASAN report:
-> 
-> BUG: KASAN: use-after-free in ocfs2_dx_dir_lookup_rec (fs/ocfs2/dir.c:953)
-> Read of size 4 at addr ff110000116590b0 by task poc/248
-> 
-> CPU: 0 UID: 0 PID: 248 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 PREEMPT(lazy)
-> Call Trace:
-> <TASK>
-> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-> print_address_description.constprop.0 (mm/kasan/report.c:378)
-> print_report (mm/kasan/report.c:482)
-> kasan_report (mm/kasan/report.c:595)
-> __asan_report_load4_noabort (mm/kasan/report_generic.c:380)
-> ocfs2_dx_dir_lookup_rec (fs/ocfs2/dir.c:953)
-> ocfs2_dx_dir_lookup (fs/ocfs2/dir.c:1007)
-> __ocfs2_dx_dir_search (fs/ocfs2/dir.c:1065)
-> ocfs2_find_entry_dx (fs/ocfs2/dir.c:1164 fs/ocfs2/dir.c:1217)
-> ocfs2_find_entry (fs/ocfs2/dir.c:1254)
-> ocfs2_find_files_on_disk (fs/ocfs2/dir.c:2191)
-> ocfs2_lookup_ino_from_name (fs/ocfs2/dir.c:2213)
-> ocfs2_lookup (fs/ocfs2/namei.c:123)
-> lookup_open (fs/namei.c:1941 fs/namei.c:1933 fs/namei.c:4660)
-> open_last_lookups (fs/namei.c:4896)
-> path_openat (fs/namei.c:5135 (discriminator 1))
-> do_file_open (fs/namei.c:5167)
-> do_sys_openat2 (fs/open.c:1501 (discriminator 1))
-> __x64_sys_openat (fs/open.c:1507 fs/open.c:1523 fs/open.c:1518 fs/open.c:1518)
-> </TASK>
-> 
-> The buggy address belongs to the physical page:
-> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffffffffffffffff pfn:0x11659
-> 
-> Memory state around the buggy address:
->  ff11000011658f80: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
->  ff11000011659000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
->> ff11000011659080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
->                                      ^
->  ff11000011659100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
->  ff11000011659180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-> 
-> Thanks,
-> Kun Hu
+---
+base-commit: 7f77437e795bbaed6de60fa8b8bf1290eefaa5c9
+change-id: 20261219-nolibc-strtox-overflow-7235c8d740da
+
+Best regards,
+--  
+Thomas Weißschuh <linux@weissschuh.net>
 
