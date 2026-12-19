@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650983;
-	b=ATamOt0dzpL57p/DhRdMqkeeKoSExBXwBE77cOYMGwgcEBruS4CaYRs3kYcILSqVwZya
-	 0qjEdShleuqzCuP6ACxlS3UB153u4tdT6XKSfvRm3c4J5+zUI1u9OF3bl2tNBhZlUbfKe
-	 f7DHZC6KY6mxi2ynHzvTIQl9Tv1G+UDeXfXYmDMHnr6yPsz9RiJDk6y2eQb45JT/Q9kyJ
-	 QLKOqNDG2EJ3Itz6sSOPP0RYk5ueQAjKgJx7QSHS+owXn3ZA7ssX9PSCW7l9LSsuZv/WB
-	 xvXDt/ZihCp8bSdGzKY3W1akyKFlV+9eJx+60ikaDBQrpeVjWoXQK5LBbmv0m4GNrrQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650983;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=lZ+I56UdKr8VMGgoM8R6PDx3zW3+RyD5mFGrxbilhtQ=;
-	b=d5WztkcvDSHKclMUFSRLba1bCT1fYCl9a1kyRPwY35IwemOnu0Wxw2TLXpdhLs2hadpl
-	 xwmV9xqZ1/kgZevI+x3DHcCyHh3eLLp77nFU2uiTazEK4bxyEdftT5p/vmHZaPfaHdfUK
-	 JuycqS4gBYdGTkG814Gf/KdthtPPAB3aeMh+h2/HQRCPBh5A8jI+yp9pTxVq4rGYRBe7J
-	 L+bAuxhEGPA6/vivC67aTYTQiIJaZGpw6g20SbfuaCWPFTloYfFXYZBim2U8J3jxhiZGq
-	 UWhfEDcUVFsEtXpZqeulRmMzkwxB2z/svr9G4WYW1WnmC+pKSs42OdixzhlHypvzP0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=k8ht1YSg;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797651363;
+	b=YmNy/3VEsF2x/EaK4WSvBan/Tbg6rwgYlzdvltVDlIcchU0UBqS8dWI44y9vpyHIKD28
+	 Vghjz18D7d3KBbKtkkkudvTaQoQ4cJMHgdDe9glhJgJZ48RsUY0GBqekPymc7RtyvqRLf
+	 ERbMv6rR8PvbRyPwkPusj0jU95L8m/ZHTYqz6savhltu+KHv96al8SVTJpgHroZZEW23y
+	 bqekPe4s3qVDvHRHu2Dsn/WP/c+h4/jwjh6xVONooRrZW/FJyrHjUt1qxW+yWC3j/qttH
+	 F/CYmR41bWb2QxIrgrSDlBcF8Wlsh2iZIvMUjWoB3Zj+vj0tM1oeTbxrWiCCaEyb9Fg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797651363;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+	b=vNk1smi1vXIJllTqVluxEE2JHKngVj9QtBOOCoq12SmWN/uugocY/UFU0fcFnUUutwnY
+	 I4Eh7fKWqgWW3bLn+nH6nAtMjRlhj1pbBA2YkvOCG/4XVUW4XbERFEW54xPZQzywS+Sjm
+	 VB3gGWv6rg+iU6mBMZjA0RbS0NQuB5NFgmwTIyk3asT/ABEDmUNZZXoEb04sqKmNuaZ4P
+	 Hm1MfqXxPE1pzAp6kujiOM6Rp/V9skWonDS0p4vKDNICVrCvxT3w6sgYSWUBfUImn71QO
+	 Oag5EUpxuikRnwj3DDvLfzfbAxFumsnSe+jnsnc8uJWU0AjA5pDwRQL8Brkmogpb89w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Cofn9VMG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.17
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011017.outbound.protection.outlook.com [52.101.62.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D31606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D31606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7E6606A32D;
+	Sat, 19 Dec 2026 03:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A7E6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=k8ht1YSg
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id ehN6xQQqDX1kwel8gxLPlH; Sat, 19 Dec 2026 03:29:42 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id el8gx73npqJ31el8gxMGS3; Sat, 19 Dec 2026 03:29:42 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b25fa26
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=Aasx55k_nIUFDB-DoA8A:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=lZ+I56UdKr8VMGgoM8R6PDx3zW3+RyD5mFGrxbilhtQ=; b=k8ht1YSgdJpm
-	yyrM2O75+Noop/8+fbBocR9QF7y5OHU356XQ2RyxhdIsv4Xf50laeGReNgBqAoXVgXvu+8Tjix7dM
-	cFf1gwAZbM89nDnILru9nB5O9KlMwq80Qar/q/j7BByzsMJQYLlJ1RUuO5btR7VdGeeEhgpCMSA/3
-	TY/+uW+DHeaVlqPJcGrpMdRqC0nKZe+6VrCYeAzI1mudDtodvvQYBiMXMedD0Dt9372XgE9A3DeFU
-	b881oifh2y7HwSUDo8oWNRm0vipcUxb3WeBn1cZ7/Fo5FKXOX2apODB8eR2eStA6lNKVN5nc/wfIC
-	6ZRAQ6UEUdXsXPaLuHBK+A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58450)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xel8f-000000012dO-3wrF;
-	Sat, 19 Dec 2026 08:59:42 +0530
-Message-ID: <02a968f5-4cc4-4f51-8f9d-654a6f45da75@roeck-us.net>
-Date: Fri, 18 Dec 2026 19:29:34 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Cofn9VMG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OUP0FcsAlYP/zqvp7bHkw9hDBreiRpMqAhrgBcIQCNnULEQr7Bpzo2KEd754egRwg7gCKeSlijuTnVsqmmJQ0y9JIXNuY6jvrzhYv+C1lID6UBBv5g5uBYfEFyRS1YdSY8/gc4FWF0IXZsGN/KbV/Ff7Z2F22e6n1hkhxnDKYyomPJuSLjDIVzuKht6xsNXI/NlfRHavt2/dCmNTax58Ym7R+fYWGpJLYmC0G7KL/Sd1dI8VWxxAOXn8QXDg69L0GsMYXZ89O/ic20nWV3c95317acLgE+4uC48gZaBp5RioYcf6eG3PsE5mU3UxpWOLT1w/vYXREbUlgiOpubwHIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+ b=xy8wFOSj24QaJO7XT5OMc63p4wPKK8Yfd1wpsAIriuPLCRuqf2+V5WfvTsVT4odKxrW39IoZ+QMyqaXCUnv7UaSoO/uDomayrRbn4eVswY1KV9XqYUNpOyX+/4LTiPvqzGztaKyokz2A6TzoDj24zop8G2LLgIpsJQXJUjzwsua3SYipN4WHWAczVmRp89T7ljDWU8vFqs1fWVJMc0BwMX9Ta+IJOpuze/uhjTPjMWWv0z2nNPm/rZsJdsyU0Ks3WyU685FB00d4Bgg9xdFn7T22WIXTmuwG3LZe96CsyeODHnQDYO5nDKdaQgH8phultA/zLEO86qara76NNu+GoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/VVEmQLT+Tr1CbCKEXw6iWY8gwxx5gAOT2zAVhLzVj4=;
+ b=Cofn9VMGETKnZqd9qwgaJwGVpno0+sJMGP2te6BRA9/Sk9CZq8kBmmrpgLCE3JHmbbd62eGuzB1ueJIncEACx8XOaULQxnsYRtF4flMLW7PVVrCpgVm01QMtSqm05ZX98XLfad6bU6DM74o4LK9V5yvAL1hobJcajVcRS1vT0oQ=
+Received: from CH3P220CA0006.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:1e8::34)
+ by MW6PR12MB9017.namprd12.prod.outlook.com (2603:10b6:303:23b::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Sat, 19 Dec
+ 2026 03:35:58 +0000
+Received: from CH2PEPF000166C3.namprd04.prod.outlook.com
+ (2603:10b6:610:1e8:cafe::51) by CH3P220CA0006.outlook.office365.com
+ (2603:10b6:610:1e8::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Sat,
+ 19 Dec 2026 03:35:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH2PEPF000166C3.mail.protection.outlook.com (10.167.244.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Sat, 19 Dec 2026 03:35:57 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 21:35:53 -0600
+From: Vishal Badole <Vishal.Badole@amd.com>
+To: <ray.huang@amd.com>, <mario.limonciello@amd.com>, <rafael@kernel.org>,
+	<viresh.kumar@linaro.org>, <perry.yuan@amd.com>, <kprateek.nayak@amd.com>,
+	<linux-pm@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: <Jagadish.Hadimani@amd.com>, <Rajesh1.Kumar@amd.com>, Vishal Badole
+	<Vishal.Badole@amd.com>
+Subject: [PATCH] cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
+Date: Sat, 19 Dec 2026 09:05:37 +0530
+Message-ID: <20261219033537.2821602-1-Vishal.Badole@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,132 +106,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC/RFT PATCH 3/3] hwmon: (core) Add IIO subsystem registration
- support (HWMON_C_REGISTER_IIO)
-To: linux-hwmon@vger.kernel.org
-Cc: Jonathan Cameron <jic23@kernel.org>,
- Andreas Kemnade <andreas@kemnade.info>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218184630.3957362-1-linux@roeck-us.net>
- <20261218184630.3957362-4-linux@roeck-us.net>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218184630.3957362-4-linux@roeck-us.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xel8f-000000012dO-3wrF
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:58450
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJcVR4sT0HtI+hq3Li0aF0XELA27I/o3bLG01AzYE0igDX2gtWVWIJrfFpQbsbrNUlNv2eBCS6Hb41l+RTKoMHvZOCq6x/rwve2pGZ0HUcUM0L04N4mo
- xRcD/xunkSzR5tpoPnqNyW4g2y/wIU0mfLKys7QOoekY1JW4Wt82BBkYxmwNug38C91Rvn4xnGY/BvZtxvtkRbL+njc59Z8hlVJvrB614dur3/3jjfcPCv80
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C3:EE_|MW6PR12MB9017:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a3834c5-611f-4865-58b2-08df5d8131b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|1800799024|11063799006|56012099006|261009221227099003|261009223027099003|18002099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	0z6soAN424hpvE3eBJVuTxRonUZc/H1uID1oqIXJkzbbOYcG5uuMsqKHqpGnJq/G5zzfR76ANZlu4fuDflPS1TaGgpwb0tJC0DngkxI3p4kX0DYaXtFHdwI02yXqEyBRqR6Lpiyq54WSKWnW96gqGvHoJsO9noTT51QC7Ch01Whp290XEVXtn3wzDHZ6VJ27ih/+eSi3RFG3d3fSSHwcidOIqXuE8FonsKN1CG1+hvWaviZfn3RqAiNixw6s3XKNcT8m8mMWO5jXHIWVDbGulezCuR6Upam2TBL4rngY3YeyjRWxWDIyljuuLqvv77Yi+CkrlJWAVGY6EDfUweRW0vgTN6KoMHiuWle67RCl5YGbHthYvnATWp09wAjjE4dZ+oEDD/vELVB85XoG5eDlg0wkv4L6lAqEypgiIPEGGVktHcd+A9Ut6659Yucb1XYLaLqjC1p8pouBaLHcYfuujHUZVCR3TfHhUdGv8GAcGHOzks4DcT8awz46V0HJmW0sn4SbAAH+oYWqyiSEr9lSLd+mpvu8kyPICQnsaRB9NX5K42AlqigxHrMrgChE1/xVYorD2qBmP0t/BmWCCW15V7TIg7IODqGA++eymC6vrEvSLoXSuF5oZ0K3xZfE+Fr95sW7Dc9R7GykOzLyYdyDP1AbdJHCAHS0685DbbhSd3u7qqhttxMgTEYpWiVqn0Prbjw8TR83xcjCo0s7j6PUUw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(1800799024)(11063799006)(56012099006)(261009221227099003)(261009223027099003)(18002099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	x/lP+G/9blCWss7WmSmEYlnMPqBc2ilMFXRqiY0iOR16O5fnx+iwzjbJvsRGGXmpBxBEtTBR+bEHb8TM+50Br6v5OCECog1Pv1X40ri9T/CUWbdFi7jIObB617PwfwtZvHHTuIMiGUJHsuFl9Iljx5SHqzqndKMrvfPAcJS1G3M+7ZwNo4M16bYm+WbRug8CU7iqc207FCwX8RiMdfwK83FKkXl5pudalcSDMMfJrqBDAp4HRmrh9hnIXYTpyqvma54uuV6GT+5tHrnSx1TMVi9mAPymJl13Agp1hfII8KuhKffk3Q8oDIWXGvEHYvm0oD1gw3sVpZdsxU+DFhqmS6SW+pnbZlv9/HjUyDPNpYnWUGIBKFVkc4MuBfeDyFGk177eo7hYb6BQUoWVJY6mt41r2MQW8X2O4eLWhFlAA9ecLJWoEWQDPmXbMNV7ibfc
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 03:35:57.5347
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a3834c5-611f-4865-58b2-08df5d8131b3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166C3.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB9017
 
-On 12/18/26 10:46, Guenter Roeck wrote:
-> Introduce HWMON_C_REGISTER_IIO and CONFIG_HWMON_IIO to allow hardware
-> monitoring drivers using the with-info API to automatically register
-> with the Industrial I/O (IIO) subsystem, analogous to HWMON_C_REGISTER_TZ
-> for the thermal subsystem.
-> 
-> When CONFIG_HWMON_IIO is enabled (selecting IIO_BUFFER and
-> IIO_TRIGGERED_BUFFER) and a driver sets HWMON_C_REGISTER_IIO in its
-> hwmon_chip configuration, drivers/hwmon/hwmon_iio.c registers a matching
-> IIO device attached to the parent device and tears it down via devm when
-> the hwmon device is unregistered.
-> 
-> Supported functionality includes:
-> - Sensor channels: hwmon_temp (IIO_TEMP), hwmon_in (IIO_VOLTAGE),
->    hwmon_curr (IIO_CURRENT), hwmon_humidity (IIO_HUMIDITYRELATIVE) as
->    processed channels, and hwmon_power (IIO_POWER, uW with 1/1000 scale)
->    and hwmon_energy/hwmon_energy64 (IIO_ENERGY, uJ with 1/1000000 scale,
->    merging split energy/energy64 descriptors) as raw+scale channels.
-> - Channel attributes: input, average (mean_raw), highest/lowest
->    (peak_raw/trough_raw), enable (en), temp*_offset (calibbias),
->    power*_average_interval (integration_time in seconds), and *_label
->    (read_label), plus datasheet_name for in-kernel iio_map consumers.
-> - Chip attributes: update_interval_us / update_interval
->    (sampling_frequency in Hz) and samples / per-type *_samples
->    (oversampling_ratio).
-> - Events and thresholds: rising and falling thresholds with hysteresis
->    converted between absolute hwmon values and relative IIO deltas (or
->    passed through for power*_cap_hyst), plus alarm and fault notifications
->    forwarded from hwmon_notify_event() via iio_push_event().
-> - Triggered buffers: automatic triggered buffer setup with a software
->    timestamp channel whenever at least one channel provides input or
->    average readings.
-> 
-> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+SoC 0x1A/0xDC needs different tuning values than other Zen 6 SoC.
 
-In addition to reporting various issues, Sashiko (in its design mode)
-suggests to implement this as auxiliary driver and place it into
-drivers/iio. That would avoid layering issues (an iio driver should
-really reside in drivers/iio/), it would leave the hwmon code (mostly)
-alone, and it would avoid the awkward
+Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
+---
+ drivers/cpufreq/amd-pstate.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-	depends on IIO=y || IIO=HWMON
-
-dependency (the auxiliary driver could be built as module even with
-HWMON=y).
-
-Jonathan, does that make sense ?
-
-Thanks,
-Guenter
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index 230eeb44958c..acc8419c641c 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -227,11 +227,27 @@ static const struct amd_pstate_epp_soc epp_soc_zen6_client __initconst = {
+ 	},
+ };
+ 
++static const struct amd_pstate_epp_soc epp_soc_zen6_dc __initconst = {
++	.efficiency_core  = {
++				.performance = 64,
++				.balance_performance = 64,
++				.balance_power = 64,
++				.power = 115
++	},
++	.low_power_core  = {
++				.performance = 64,
++				.balance_performance = 64,
++				.balance_power = 115,
++				.power = 115,
++	},
++};
++
+ static const struct x86_cpu_id amd_pstate_epp_soc_ids[] __initconst = {
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x80, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x81, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x84, &epp_soc_zen6_client),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0x85, &epp_soc_zen6_client),
++	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xdc, &epp_soc_zen6_dc),
+ 	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x1A, 0xe0, &epp_soc_zen6_client),
+ 	{}
+ };
+-- 
+2.34.1
 
