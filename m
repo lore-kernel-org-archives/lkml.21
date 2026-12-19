@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797722164;
-	b=mbOZeV8VvbAdP5pk2fF9Cmc6N6xM83kq0iFNtiPXET0AJ0yQ2umto34zznGmXq5cFLXQ
-	 ePKjO1vSmnqczhqxzzdQBL753KlZmKRP6zG6EaCJc5HRQ4XVrqXBf44x6dgNwle+uZZ1c
-	 pmub9mmi+y5TDxp/NZT9G8l6T0kjovL1jFn+1+fO/uj0KBqVcUZJ5G0Ik2hOKoNi4lYlC
-	 jlJFj5FU7QKPu0Bq4hs3tHGm6t3k+SCoVf6bXeDRVqhGvr+laKCwKON2VKEojwEyCSiJO
-	 tW5y3wBierOsjXj4C7IGTIvLE4rykFIEP5XXVq8gt+woi9tzWAfELYbbr+j88iS2txA==
+	t=1797722177;
+	b=gi0hSqMLPhLZ7WbQMZG14tcKi1EIveXeW7Tg6asLMouM+gATn57m7DOc+2XsS+9tyfmM
+	 LokGLIwuFXne9Nwaf5WOH6iiv4Hbc/ya8DVcs3zKi+juaKSZESceNo05i7eMx4eN50drg
+	 SoJzuThB00rooZhwoL3SV5Wcc3DD+Spm30Y4wwdz9TMJxehwP8jhliC488Wh6jpOHsgQt
+	 eg6dIyT6NU4A0UHY2tEqvVHX3zPJXpeHbaLIWiy0TFHnD3ucR6babvInAtJdkVqGi8Vi6
+	 Sza+3XQtG9IZx6TUtusSFC3/7AqxCB0h0Elr0HskkMYQCsPa9qC1aLeCLD3+S+yW1OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797722164;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=2/5Gm/Xer6kXbeYdathyQHCqfDQyOV7rTvKYuAI1X3A=;
-	b=b9ajk5iJU7pq2bJkmMgcJVW0vrAWCQvZKo5gi5qQIUtYaE7LPe9CEFRi9tzfoAIB6Pf8
-	 Ojt1VKXekQYmNe/M/B2BsExIA91UgjO1TH57u5rsctzVLP0xZ1WQaVuzYdYonqyaicJQl
-	 XjbiAkk2qfe9xoH77W8hMel+QZfDTyEtBdE/QknubhgeGSm2HmVQi9xnoGsbJBG+CjEke
-	 u3QXpSssMx7CAeAlKR8+wnCJ6HCtdUSSjBHLehn8zQWyntFzm3uWMu7pyCqNSBig5HfCa
-	 GYrGl5E5pjBdKgL8PGpzRRbFeGs/TlYJORe8xqHJMtqgV9sBnLXcXNDQhPs2qUahvig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797722177;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=ppykGXRxRXqtAYCXGGikiVLiSPHg6sAuEk6laRqX078=;
+	b=BmFlCmI+YL5V4DDYAhHsJmvZEeKl8xtbpQC2zBpS24f/ICixwnxLsyhnlxOQjcZzNpud
+	 LGn0gH8+KZef5Ch4dJ6LhMLTze8s6GR5eLd2Hpy48+5ZCiykCpSo/IfIrBko9eTc3qUWr
+	 tkmCYD1Gnnz9eL67xP5GO+lBcU/j+/xFzB0So/aE9grqLTcpz4L+AbVEaMFPExBGY9MuX
+	 HVSO2LidiUnK4mWbs8wjDMaoYyIXzOW1t5/5y57HRspQeTOPOCg3bg4DcvcK3KdHpJu9e
+	 D56nwbOCAxKlxUUeMZHhK06EvIX4f0CMAX3dmb7spOuoYDbOBaQgljesAmQLegNeSXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b="ra/KSglo";
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Y7p5IXDi;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A63606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:16:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A63606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3A1606A332;
+	Sat, 19 Dec 2026 23:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3A1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ra/KSglo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797722162; bh=2/5Gm/Xer6kXbeYdathyQHCqfDQyOV7rTvKYuAI1X3A=;
-	h=From:Message-ID:From;
-	b=ra/KSgloj3Tm8WYcDyhHXZmMM9OFIW/bM7zT+J14XNcszglt4U40Az2y8/hGBGcmd
-	 223nWhxRvddhD7c2x3Py5mNQ1rw93eTQz7FnfW34kZFBwQ58Q0RFgebZg3f9uauMKt
-	 BMRnQFtp9RdvhOia4OO8386E74/f+6eRctqOeU4M=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 6217DC06AB;
-	Sun, 20 Dec 2026 00:16:02 +0100 (CET)
-Date: Sun, 20 Dec 2026 00:16:02 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/6] selftests/nolibc/test_mmap_munmap: unmap the correct
- mapping on failure
-Message-ID: <aycQMsFqaXHkwhjy@1wt.eu>
-References: <20261219-nolibc-test-resource-leaks-v1-0-8152e297c9ab@weissschuh.net>
- <20261219-nolibc-test-resource-leaks-v1-2-8152e297c9ab@weissschuh.net>
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Y7p5IXDi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:
+	Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=ppykGXRxRXqtAYCXGGikiVLiSPHg6sAuEk6laRqX078=; b=Y7p5IXDiT3WNRwkN3KN1DGCjkl
+	CpKvTR6cQDCpXI/Dx2+C9Bh4AoPTnEbkKM5U/N+nqMJxoGl9DGpzosf2UPr64UErloeRxjl1kSD8O
+	B8PHbQp7n3ww9CpTmBuzqYofDGhYtZENLi0BNP0h4fQ6uRIaH2GaaCq3832z8bhIRCnPRMyVOK873
+	bKPBz9kINzQZ6vEipt6AwR6oDTA+JCQmLVj65tgywH13oyCrazuZ3/u+ImnBd6RSZe78lh1IrQbTm
+	xie8NXh7Wqg64Zi7X0DvSxEGF8BSo9GA5lx1dQ4a3Pak4jWzYRDaNBCdEzNZc3iWtsONy/A/oHXku
+	UMhhDVHw==;
+Received: from mailer.gwdg.de ([134.76.10.26]:42522)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xf3et-007cz2-3C;
+	Sun, 20 Dec 2026 00:16:11 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xf3et-00000000MB0-3ue6;
+	Sun, 20 Dec 2026 00:16:11 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Sun, 20 Dec
+ 2026 00:16:05 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <shuah@kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <amirmohammad.eftekhar@cispa.de>,
+	<amirmohammadeftekhar@gmail.com>
+Subject: [PATCH v2 0/2] KVM: nVMX: Missing VM-Entry checks for the HLT activity state
+Date: Sun, 20 Dec 2026 00:15:52 +0100
+Message-ID: <20261219231554.307810-1-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,71 +81,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219-nolibc-test-resource-leaks-v1-2-8152e297c9ab@weissschuh.net>
+Content-Type: text/plain
+X-ClientProxiedBy: MBX19-GWD-04.um.gwdg.de (10.108.142.57) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-On Sat, Dec 19, 2026 at 11:28:03PM +0100, Thomas Weiﬂschuh wrote:
-> WHen mremap() remains MAP_FAILED to original mapping should be unmapped.
-> Currently the MAP_FAILED is unmapped.
-> 
-> Unmap the correct region.
-> 
-> Fixes: 55175d8659d2 ("tools/nolibc: add mremap()")
-> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
-> ---
->  tools/testing/selftests/nolibc/nolibc-test.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> index 249a4e210cb7..dffc531c09cb 100644
-> --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> @@ -1321,7 +1321,7 @@ int test_uname(void)
->  int test_mmap_munmap(void)
->  {
->  	int ret, fd, i, page_size;
-> -	void *mem;
-> +	void *mem, *mem2;
->  	size_t file_size, length, mem_length;
->  	off_t offset, pa_offset;
->  	struct stat stat_buf;
-> @@ -1370,14 +1370,14 @@ int test_mmap_munmap(void)
->  		goto end;
->  	}
->  
-> -	mem = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
-> -	if (mem == MAP_FAILED) {
-> +	mem2 = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
-> +	if (mem2 == MAP_FAILED) {
->  		munmap(mem, mem_length);
->  		ret = 1;
->  		goto end;
->  	}
->  
-> -	ret = munmap(mem, mem_length * 2);
-> +	ret = munmap(mem2, mem_length * 2);
+Hi,
 
-Here I'd suggest a tiny variation to avoid mistakes if new lines are added,
-because the mem->mem2 dance becomes more difficult to follow. The idea is
-to have mem2 only temporary until the operation is confirmed, and switch
-back to mem whenever the result is OK (it also avoids keeping a dangling
-mem pointer):
+The SDM has two checks on guest non-register state for the HLT activity
+state that nested_check_guest_non_reg_state() doesn't do.  HLT requires
+SS.DPL=0, and the only events that can be injected into HLT are external
+interrupts, NMIs, #DB, #MC and the pending MTF VM-Exit.  KVM accepts
+both entries, while hardware fails them as invalid guest state.
 
-+	mem2 = mremap(mem, mem_length, mem_length * 2, MREMAP_MAYMOVE, 0);
-+	if (mem2 == MAP_FAILED) {
-		munmap(mem, mem_length);
-		ret = 1;
-		goto end;
-	}
-+	mem = mem2;
+This goes on top of my v3 "KVM: nVMX: Add the activity-state
+cross-checks VM-entry requires", which adds the STI/MOV-SS and
+wait-for-SIPI checks to the same function.
 
-	ret = munmap(mem, mem_length * 2);
+v2:
+ - Do the HLT checks only when a nested run is pending.  v1 broke
+   restoring a vCPU that halted in L2 after an injected event: vmcs12
+   then holds HLT next to the already delivered event, and
+   KVM_SET_NESTED_STATE failed with -EINVAL (Sashiko).
+ - Selftest: run every case by default, each in a fresh VM, with TAP
+   output; add a case for the restore above; fail the NMI case if L2
+   stays halted or runs its own code instead of the NMI handler; check
+   KVM_RUN errors; use a repeating timer instead of a one-shot alarm;
+   report guest asserts; use the existing constants (Sashiko).
 
-Otherwise I fully agree to fix this common trap.
+Tested on v7.3.9 on an i7-1355U, with v3 applied.  Without patch 1 the
+two forbidden entries are accepted.  With v1, the entry cases pass but
+the restore case fails (KVM_SET_NESTED_STATE: -EINVAL), 3/3.  With v2
+all four cases pass, 3/3.  The restore case also covers v3's STI/MOV-SS
+check, as L2 halts with STI; HLT.  vmx_invalid_nested_guest_state,
+nested_set_state_test, state_test, vmx_preemption_timer_test,
+nested_exceptions_test and smm_test pass, and the kvm-unit-tests vmx
+results don't change.
 
-Reviewed-by: Willy Tarreau <w@1wt.eu>
+v1: https://lore.kernel.org/all/20261219154622.4082832-1-amirmohammad.eftekhar@cispa.de
 
-thanks,
-Willy
+Thanks,
+Amirmohammad
+
+Amirmohammad Eftekhar (2):
+  KVM: nVMX: Check SS.DPL and the injected event on nested VM-Entry into
+    HLT
+  KVM: selftests: Test nested VM-Entry checks on the HLT activity state
+
+ arch/x86/kvm/vmx/nested.c                     |  35 ++-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/x86/vmx_nested_hlt_entry_test.c       | 213 ++++++++++++++++++
+ 3 files changed, 247 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/vmx_nested_hlt_entry_test.c
+
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+prerequisite-patch-id: 95e800bebf9b6af28ac2c384cfb2f080467a2571
+prerequisite-patch-id: f2d28e0795bef3dd852a0a3895e70f2ab30e8b56
+-- 
+2.34.1
+
