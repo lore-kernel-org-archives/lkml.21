@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652950;
-	b=tqVqbci9XaSG9pj50YNMdn4U1s6P3RpNMuNvumMgESgTimLwiGsdiLVjeS0q4jct1cO9
-	 Bfx7Q0jmfCGFjuquDjMhAsh2JmgPznMDLplDzQjTZqKGJUu88bVNlFtpk686GpjkbwTt2
-	 GzzqCnpORn3V4hO98SdChhJcYYnZ9dYGGbcK5FHdoNZ6aOWB8w+1F4PtErhIPSx7choBi
-	 mD47QNjj9UgEWn8YpljVG7mksWRY5F7NARwO5e8EFiH3EY/sdvLoSicNp9OsfAmyFza6+
-	 EflDY3O1mu4JWsQ1AJ8eoI1cr9CAUZ8EGDnbUpz2p7BH/FvdBIs1BK2CHCQqS9ogCqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652950;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-ID:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IaARq20XKIzSUlYd+cdX0EbHQwYA7ZUuA0BU5KhRrz0=;
-	b=mEgJLV+JpKSKZELpOuB27A2kPTfXd/awpBezJfZtsZvmIzVIbkXJ8EGuE7v2CFsqSjEf
-	 S53ds3bY51KrqUR0OCfxX+blPrENSDhnPj21Xpq9E0MnyKu+jvvy8I0+vQmHZJ9c5YS+C
-	 hZkfTQbCUEySlej+LcPkqDHQXSrfKcjBqkHRDfmhFnFranyvvhdg5qZMGElpBywQnXrlG
-	 l7p5pJeVgd3WLCk4SGCFz6zvKjYWWc4itFSU9HBr2AjDvkZ6Zh3GG7xLRiXkDYvqUubHS
-	 60LbXG4OlUViOeSwfyHTPlyocowP/ep6SG7ltF5GwRyk0F0Cm70BdOkLFjapzxQHpgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhkqN8VA;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797653018;
+	b=ROvMerYFokxbPgJlcMp2FJOTfdfCXtgeFwUr3C6DNtZNb6tfeaicmxRIF3fh0mUoyAJp
+	 ZKZ9wOBNIKAVtZ+N+1YP7espwWvgpw/e+XLpMFW7r2WFoe3Gl45KGQZ9TW13Jnosm7Cu8
+	 zNVYXMwsugto7ZcrhS61MNoV4ir3zs4aIxR0spHvbwpniDKgsOjKqmXQae5FJsNop99ri
+	 LRYsqv0YLdlYyYfKiw3ZCCIJtd/9YDlHeFjTJRF4aoOK7oCw9MC9dDE8hGtqAh4V4nbOT
+	 SOjB4zU/5aaZAD8mr3fLKO5xs4fwSNd2c1FS3Ohs50E9V6xdU9DwPk4doQS6QJmhoZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653018;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cnH2jGkkGy6b09Vmnis2rnsAFq3WgT6heSG0/H5eFvc=;
+	b=jOSdYEZNEnaJFmOYnm/nIQ6DOCf9YfcGKiE2Mt9s88wuw5pziPEnJjc9z7wGH2JoqW7e
+	 /Ask5/4N2VIFyE4fjgdguWU/5ODcX5WM9q+4pBuWOw2cWhPadxrYFJWmqK6qxTeAv+Uw1
+	 F1jGTa/+axtv9mwYnWl7nSyjIJ8acsgPcBmZ1VWZCkD3uSX1ffm27+hBurIHZd7ReLLL+
+	 k4PqdTfOe/nq43b5S0S2f8NRmCV6K7CPbR4rP9ucNhmoaDqPJWuGnnNfdr6TyzeBJWJOF
+	 Wric3yN6l8tBAKbnyweAi/Vc/E2bjTItmzVMyh2vkMk65vCQ9zeV3rx+PBqAlZBcxcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SsvHqIhP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.41
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013041.outbound.protection.outlook.com [40.107.201.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4463606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4463606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E3A606A32F;
+	Sat, 19 Dec 2026 04:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E3A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhkqN8VA
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso3849028eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:02:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797652949; x=1798257749; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IaARq20XKIzSUlYd+cdX0EbHQwYA7ZUuA0BU5KhRrz0=;
-        b=fhkqN8VAetPMzC9k5aAijvnKK4zh8PCcEpD7Cyrw7dV5uK8jTddM0/lJPVekfcxTa7
-         AzZaTcQt3ZhCmVpWVBL3jP9F/F9hJZioAcqIB9tC5YfIS2psxytkkr9VgBh5FtneTlsp
-         d+0h41zeFfIKvDBHgyhptejUp/UpUh2QsyBjWejo8Dof/uAMjOqeyUfpveKjkeJoTOnv
-         dYlx7Ea8I7NiV8CIW+UHTNqyhwVhU6VfjkZBsI+GtlyCOjKrGAILpolKKcfY6qEh7l2x
-         HOUWjpfiPtwz/VaC3UsrTVKdj4LHKKStkO3kdv/JHcyFCzm7vjjCB5Z5WLnHjYljJO7J
-         9QSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797652949; x=1798257749;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IaARq20XKIzSUlYd+cdX0EbHQwYA7ZUuA0BU5KhRrz0=;
-        b=XhlUQX/E489Tp+qK12NXgHiTn2+urM5Iz/BUFkBZAAQYm2Va2emZyjrbZZA5JLz9ML
-         iaczQXwBq3RjX9OE/wdMGx93h2aD3PPnuJCs1BF1qLPw+J9dNP82Pw05EAOAC1MXMrYt
-         knOmDoJwBYbEpAFshdOTIZWHKx2MJXg0RtUv/yeqUpJGpf95ecawCTPNzSh07Y0WExSB
-         YzEM2K89p2fG82My68ikBrxjb0uiXPhSUKTEA+aq+WtjF4k8Wn28Qhhrx853jwmOH5D9
-         JxjzAgWDXMt3wMUqKpm+RUsHdB/fHgadgAP26wnyiCKyqQlKv2rwH7vmrJcmbqzb9wob
-         buWg==
-X-Forwarded-Encrypted: i=1; AL+hErH8/MdWUBoJrnLQbOHUZmmtMTn+CUCxwbkzTgUe11mkD/xZfotJivKrhldtX5GgzydRjPwhUX3RPZFSIkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHX0VIQyOpxVpdC7mZtA8dexEnxg7uNbaob3bjbLJDEXqoBkfcN
-	vA2Hqi/cUTFuggio+FL0tRDLCIaNnnpidHnZyceYq3w70W9WgkY4IEnR
-X-Gm-Gg: AZFdTZepPiOQ5gQFH66IwUWhbsGLIHK1nN65VyYt+5QHnGq5RPHJgKnloYvZpH864qH
-	xrVX+4GsQ+37Nu0Ja4AC10WVkqSPNgqfXliZCy3YJ7mqfZzzLls9yNXbZ+iFn26jtywkmUkO6Ev
-	6AgO5dIUqhYB1GSbrcXsDy2picdZ9Z3cTA8AM62xvLk30srz8U+/p1dcCJgw1G9D6Qve6OkEPVI
-	4WgDl2wPtquo0jRBC332fyDicGKFTaeh/QCU+ODo51Vf6FOt9Of/wHymwf9iuILYMif6OA5HuLX
-	EwdYKXCnmrBk/yjJ+2gzl7rsk3bWjMtF9zeM8sdLWGqp0cuu6A7VHQT8Ik2Px90oLT5Ev/yLu51
-	wCqtxxOY4MaL3jEvbPlKekZmmmISDhOypE3tcvZeo7lYNO99lHPm/kLuH+JwfKExaY+e3Qu7jRs
-	fkWNyawwbOO1NNk6f8Yv3/e1Rjxbnvk0UQ1764dn4L6XO1SRtTZJO3PPE6/0pbcot75+BiukxK9
-	v0U1w9hlXUIn2DcDEjnQ7wrsKKMJXw/qOZVyUOiX9/CGWmOUR9GmWm/COrl36nxYIoHMzAkyo3s
-	EJiTG5v/Up8cVpouUfUHGU0TB3rEV+R88fn3RV/SSIn8a31vqqb8BMCme75JhbLapz71HrOFqCK
-	8tIk1FnpV+UIn4EmWbydzIRxqmo6YOzFnD8eqPaf7ah4HUU14Ki4FgVVwTuI2MiI2uGqX533K5o
-	4KCRrENssxuRVqaBpds6Rq+A0eqgXsUYiUUlv7/pYp1JCwVNf3GuQt56e8TnsunLVy1NWg5TeSV
-	hB3x8RfOpFHrag29f9y5wrnVolqIQ==
-X-Received: by 2002:a05:693c:890d:20b0:389:aca9:1cb8 with SMTP id 5a478bee46e88-38a9d091e05mr350224eec.28.1797652948666;
-        Fri, 18 Dec 2026 20:02:28 -0800 (PST)
-Received: from runnervmee2he.wsxdnmahn4neld2rttikjxsqcc.phxx.internal.cloudapp.net ([20.169.99.134])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm1851417eec.1.2026.12.18.20.02.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:02:28 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject:
- [PATCH v2 net] net/ncsi: fix use-after-free in generic netlink query path
-Date: Sat, 19 Dec 2026 04:02:27 +0000
-Message-ID: <20261219040205.3001-1-ylh440104@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Samuel Mendoza-Jonas <sam@mendozajonas.com>,
- Paul Fertser <fercerpav@gmail.com>, Markus Elfring <Markus.Elfring@web.de>,
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SsvHqIhP
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tOuI6mDj6fwPayWNvNlcXpqHi1nri5WffPnbmYU3G+pj4mDzZVpJFk60U7j6A3npVaAGnjitcYG28zXkfD/tl4e8X0ubZ4+nh5Cfw/EhwbfuNG8qWkBSHcV0JLhdLEn9w0dCFdm1phKcuwlAEN0yZS1JfaJQYCrcLMx22svBIvzjRBelI5SMXTbJ7Muqn+kwc87qFxOURYoygzDif+5DhOr9sJYr4FnMZjuWATsfrqJdTVZEDOcJQUzB9gO5N1+N+uZGM1P5hdGR1UCYsKYSxI2hCxlPU2wkg9nUXocT9Lby8ySkxx4kgv71wsisAeBMwJ4yEDWiKpS75zanHmtAkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cnH2jGkkGy6b09Vmnis2rnsAFq3WgT6heSG0/H5eFvc=;
+ b=TgUfXTQHin/Ps+dQ8RiZdCo/QGvYibvA+0n7xpOjHB51hPM0rBneaqrwyppUrBQzZtwUTAg9jm5FkxY1f4PqjwAzkvDehqK6w5dw3GpJvOdGg+7fRXx409n5LeTko9s9IuajGvYp0mXkBs8VHrCqOt82/wEuydO6T5Em7QVqzyXrPrTBmCqEFf2TXeFEeMhCydLWmQ/Yl9G9AcgCA5tYg82PxCAscujW9L//+CaMliUm6j0a74hUw9EwBIVKobbQyiGuTQ1NNNyIQ/3SP9eV5nxdCfCzToiTNHhMMApPWrW+q502gOtdkJ1BJkLriZ+WZeqTnAhTzIBPeuGduzHLBA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cnH2jGkkGy6b09Vmnis2rnsAFq3WgT6heSG0/H5eFvc=;
+ b=SsvHqIhP//eSGB4nGrgBegz5gpViPzaF54FWrnUhMlHdKvIyjw9hptsfcp8ekdcCUD4ta6KQq7MVLPvNy9k3/Idi75qu9VyZZbu7x6L3HTLKcM6XDxt9pBuj4khyQhYgj0F8NjmU0Z5mcIsDmMj+llP6URWUDB4E3f/K/zPumbC5sZrtDu8fJ5RQA+fzBO3JvOGMCqvgAuKSeNVwVbjwdfC2uwZPd9WEAEvO/9d9FFx6RFmf7QL/sitjdu6gCARqoyl6xkdEh7DsDS7suDeQdokkgNsU0aqkEthxwI7/bv6lgR2pIOC1StRtMwWCkH6PVaNbnHkBgWGnMLU6Qkb4Gg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by CH1PR12MB9574.namprd12.prod.outlook.com (2603:10b6:610:2ae::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
+ 2026 04:03:30 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
+ 04:03:30 +0000
+Message-ID: <f62732ab-341c-4c7a-8f80-df38444b288c@nvidia.com>
+Date: Fri, 18 Dec 2026 20:03:28 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/8] gpu: nova-core: fsp: compute the FRTS offset like
+ OpenRM 615
+To: Alexandre Courbot <acourbot@nvidia.com>,
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
+Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
+ <20261218-r000-followups-v2-3-208594460e07@nvidia.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261218-r000-followups-v2-3-208594460e07@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY1P220CA0026.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:5c3::17) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,383 +104,268 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CH1PR12MB9574:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2614799c-cd84-4351-bf3b-08df5d850a98
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|4143699003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261026140227099003|261102123227099003|261022113327099003|261026121527099003|261022105027099003|261028144727099003|261022115727099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	5I1H3r6WPKBMcQJJ8BzPWVkaCG7aR9XGkV8Uiu78ov01MNLag7RobkPOH2sMHKSJ0FGMkS6PW2nwRoQjmr7PyLBzI4HCKh0HTJwZ6qQu2ZlUL9MIGU5OkLw4YeJzurBY8UW4YZ6zUB7Am8nL+acTaLt9ZfSshjcIP0HHNlEj1zqSHZ7pIhU9VLp/4x0R0mVkDYhJvE3G1sJlBAnUl+89IOhxIMtrlBy3busa4ZyZv1Erl5egOmalbtF+SPhw6blGzVDjgphVqpAA1sVE8Ud7axHSRoC4765dHFSXxwTUBEDFrucoUhIXF5seiMGmP+9HmqC/GN9wrKDBQeX4+McUponlpxrdrf8kaWzoeJdUF7d2Ec5bgIKKbeVET9LaZ9YesOJrwliknAYvBiMpSqwjtpl5T6sZwik8E7oK1nEMf+NHyoNq+4WvPVa0ceoEipQbi+LJ+/SM6U+kZg1JBAsNWSHXJ0jl40gPlHfvvUNFom2zIPrIO7WWt4HGqiDpzurU4PKfR896zV1rrcSrm0ixxICjML9T1b+Ei0RKcK0wGC0r5eX8E0R5Zbs7q5aVYB+WxFaaK2IEhEtkhBfbmE2kF7X/0NZDx1VL5jBh5J7hCrR/wk8UNbQQTR2Uso/JL0+8ryLlAdd5Lr3YbHakwBIw5DmpgZrEFxGWrJd3lLvvgQ8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022113327099003)(261026121527099003)(261022105027099003)(261028144727099003)(261022115727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dHBObWRrOVZrNVVWS3VPL0RGL1kveHIzZC9kSVVZMXdtMm1Sd3VYRDdkbjF1?=
+ =?utf-8?B?cVFnVTZWYW9zYTJSd01hL1B4R2dlRnR4Ykl1UFhYRVFFOG5hcVV3bmFudlZO?=
+ =?utf-8?B?bDBLUUFQZWZnUHZDRndkL1ZwNmNRMktvWEw1eG1oc01yMm9OdmRkY0YwVTlK?=
+ =?utf-8?B?ZFhPdXBhYmlSVUhNS0ZQcjhSc2U0UDlSK1NBUW91UG44bVA0S3IzSUhxZ093?=
+ =?utf-8?B?VzBOV1pET2QyYmZTY2JhOC9TVmlxdUlLWHVsSnNUS1Z5SFlUVllFNjhOOUha?=
+ =?utf-8?B?MHZVREltTGxDS3hKcGV4RnVsU3pHK1ZwWkU1L1JsNEpxK2hsbXZIeFg0UzZu?=
+ =?utf-8?B?V00wSFZxeFZOVzRLSDhJM1pPMWdvSDFmakRUWks2RC9TdHNEdjBLUit6WmNK?=
+ =?utf-8?B?c3I1UmxNWXBBcE5STTFhL29vRzZBYlNkQWphZ0NQTXlGQTBxRCs1SkVQaURW?=
+ =?utf-8?B?Tkh0Z0VBWitkRk9Cclg3QUYwNDFEQ3k3d3c1Y0w4d2wrWnc2Sk4vdW9mNWxR?=
+ =?utf-8?B?Z1VaUFh2KzdNM1Jqc1ZEdUxaREowMXJYeW56dzE5dExNN3JkQytEQmdqUWtF?=
+ =?utf-8?B?S2pIS1A2bHRSYWQ2NS92Z296YVYzeEM3cjNENDdBZndkUTloM3RiMkF3U2Zz?=
+ =?utf-8?B?Z3dYZnRyVDgzbUY3UEIvWVZaZ3Uvd3hHdVlmaFhBNzV6V1F2VytXT29xSyts?=
+ =?utf-8?B?MzZaS1lDaUgremF6VWc0SUxCUnVKQnNYallWTHV6Z0NmWlpSRWtJM0c5TDl3?=
+ =?utf-8?B?dkRpeGFTMVp0RzYzMVYxTnpjTlRSbkJzZGZFSWxYbnpubVhBY0RnVVZtdkF3?=
+ =?utf-8?B?ZEQrZFd2WFRxZTFCbDB4ZjYzcHc3WmJOUzRubVpwMWZOeExINVdTSUNiUWk1?=
+ =?utf-8?B?SWlOS1QyWFN3QnFVN2tlRVdaODc1WEoyNHJMa1lLWlJDcXVORHFVZmR6NTVW?=
+ =?utf-8?B?M3U4eUc2clRJYXloeGxObWxod3VwczUyNk1rNE1TVklLVEduME9ZNXg0RWxE?=
+ =?utf-8?B?dXBURkdYRHRSTTdqSXl3d3N4b0dHNUJtYmVxUGJ6ZWEvWmwzZ2RyOVBMY0k4?=
+ =?utf-8?B?QlZINGVEazAyRzJqWWxNRG1NMk95b0ZrUkZXZ3RtbkdnSDJWYjlaMCs5Q3Rv?=
+ =?utf-8?B?Yk5ydS82S0VpN0NBRk1OTWZpdm8ycnhoMng0NlZRS0RRaFJGdHlFbGNaSXNy?=
+ =?utf-8?B?RkpueGZCSHBEQWg2Z3Z1SmlMQ3Q1Q3NRUkVyZnNmRDRhNjBSS2xqZHM1SjIz?=
+ =?utf-8?B?TEwrdG9uODR2Vk5iditFNzdNVXRsa1g1ZjdFYUN5REc4ZUpkSHhGRzNORDVK?=
+ =?utf-8?B?bjlGc2hQTTU5OThxRXdpVm5LeVpqdnlucFp0eGhqMFAzSjhHY2l4bjdQSjBJ?=
+ =?utf-8?B?T1F1WWFodXp1aXJHNDI2Vno0VkNVV3Zid1Q5SkdQTnYvMUVBNTNIT2FuTTVL?=
+ =?utf-8?B?SWQzZXNCUDZmem5OWjVMd2czL3dmdzM5U1BDUjk0Y0RXYjlhRkJ4dmFVUzhq?=
+ =?utf-8?B?eEpwcEc0TG5kaHhEZk4xTjZ4QW14cTVEK1hHdjljbjUwUkpwQ25JQllyYTlo?=
+ =?utf-8?B?d0hJUTU2T0VIWUxQY2RIOWlyUFdjbmQ5dStTMmZlcHQydW4vWEhncmtsMWli?=
+ =?utf-8?B?L04vZXp2YnM4N3lnbkljcSs5L3B6MWJOaERkZG5zT1l0cnlZL0dWenZMbmlF?=
+ =?utf-8?B?cW9OWGRCaUI0SmNYVHhjVjFFaHVIcWtKc1JiR0pycFZWaXBPNFZ2RkIwTGQ4?=
+ =?utf-8?B?d1lyb1BpZnZzdUU2Zk5xTkNzbEpFMnd5MXJMMUxBdFFBbFJJc1dSZlN2UzJ5?=
+ =?utf-8?B?Q3hVaHc3Ull0NzVSOVNxZnlNR0tvdDJxanJQQi9SUFh2YTJaVXp2SGcrODZW?=
+ =?utf-8?B?NXFJOWlXRndLMU1sUGtRUDNOTVFMTGRyUHBmdjRRUnYvTnMwZUpoODBhWTB4?=
+ =?utf-8?B?YTR4ZXhOU3NZZU0zK2hYZS9pRnlLYzUwU2tPeTcyUUhLUENUTGxsOFc4djZu?=
+ =?utf-8?B?dk5SOHVlQlE4eHVVRkRUQTFjMzZlU0dsTWp5TExiQ0hRQzJRdm9uQXhDSmxB?=
+ =?utf-8?B?RmtCZ2wxVk50S0RPdHZzYkZSdjlqRXN6djZYYzhMb0xiUVlndGQwdUJoelk0?=
+ =?utf-8?B?MFJwRHVkN2VqNnZ5VUhTdU43RXNDeTF5K24xWFN3NWt6WjdUcVpQbWZMVitD?=
+ =?utf-8?B?OVhSR3N3ak03aEVzeGd0N1FRNkVMV0xaOVNqQkYzWEJoOTU0Zk5MUWg2Y1J5?=
+ =?utf-8?B?bFZ4a05IVGtncDFzVVlYY3VSOFJQTGFYeDJSN1NreVZXZkRoa1Y0eDUyTzA4?=
+ =?utf-8?B?T2ZSMG9ZaU8wcTAyT0Jnam05TEVJTlQ1YWRoOEpGUzR2QkhYa0VFdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2614799c-cd84-4351-bf3b-08df5d850a98
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:03:30.1070
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tVuQNPhOPu56DnjKiFQwjrXQjoDoAfwmM1b/5u3feo7pJwEn5R48zDJb5VBVI0AfWPF5RE6XA0YdDTkSBv2f2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9574
 
-The NCSI generic netlink handlers obtain a struct ncsi_dev_priv pointer
-from ndp_from_ifindex(), which drops the net_device reference and returns
-the pointer without taking a reference of its own:
+On 12/18/26 4:37 AM, Alexandre Courbot wrote:
+> The FRTS offset sent to FSP is still computed the r570 way: an estimate
+> of the memory reserved at the end of the framebuffer plus the PMU
+> region, aligned to 2 MiB.
+> 
+> OpenRM 615 (kfspPrepareBootCommands_GH100) starts from the 128 KiB VGA
+> workspace instead, and aligns the result to the 128 KiB WPR granularity.
+> Do the same in Nova.
+> 
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/fb.rs            |  4 ++++
+>  drivers/gpu/nova-core/fsp.rs           | 21 ++++++++-------------
+>  drivers/gpu/nova-core/fsp/hal.rs       |  4 ----
+>  drivers/gpu/nova-core/fsp/hal/gb100.rs |  6 ------
+>  drivers/gpu/nova-core/fsp/hal/gb202.rs |  9 +--------
+>  drivers/gpu/nova-core/fsp/hal/gh100.rs |  9 +--------
+>  drivers/gpu/nova-core/gsp/fw.rs        |  6 +-----
+>  7 files changed, 15 insertions(+), 44 deletions(-)
 
-	dev =3D dev_get_by_index(net, ifindex);
-	...
-	nd =3D ncsi_find_dev(dev);
-	ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-	dev_put(dev);
-	return ndp;
+Reviewed-by: John Hubbard <jhubbard@nvidia.com>
 
-The handlers then use ndp (and the packages/channels behind it) while a
-concurrent ncsi_unregister_dev() can remove the object from ncsi_dev_list
-and free it with kfree(), which leads to a use-after-free read.
+thanks,
+-- 
+John Hubbard
 
-NCSI_CMD_PKG_INFO has .flags =3D 0, so the query can be issued by any local
-user. The teardown comes from a driver removal path (for example
-ftgmac100 remove or probe rollback). With KASAN enabled and a test driver
-that unregisters the NCSI device concurrently, the following is observed:
+> 
+> diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
+> index e815c521c14c..e2243b87a1d6 100644
+> --- a/drivers/gpu/nova-core/fb.rs
+> +++ b/drivers/gpu/nova-core/fb.rs
+> @@ -333,6 +333,10 @@ pub(crate) struct FbSizes {
+>  }
+>  
+>  impl FbSizes {
+> +    // TODO[TLV]: move this into the firmware TLV metadata.
+> +    /// Size of the VGA workspace at the end of the framebuffer, in bytes.
+> +    pub(crate) const VGA_WORKSPACE_SIZE: u64 = u64::SZ_128K;
+> +
+>      /// Computes the framebuffer region sizes for GSP-FMC boot.
+>      pub(crate) fn new(
+>          chipset: Chipset,
+> diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+> index c85975b0d67e..74d66fc00f72 100644
+> --- a/drivers/gpu/nova-core/fsp.rs
+> +++ b/drivers/gpu/nova-core/fsp.rs
+> @@ -253,18 +253,13 @@ struct FspCotMessage {
+>  impl FspCotMessage {
+>      /// Computes the FRTS vidmem offset for the Chain-of-Trust message. It is measured backwards
+>      /// from the end of the framebuffer.
+> -    fn frts_vidmem_offset(hal: &dyn hal::FspHal, fb_info: &FbSizes) -> Result<u64> {
+> -        let mut offset = hal.fb_end_reserved_size();
+> -
+> -        if fb_info.pmu_reserved_size != 0 {
+> -            offset = (offset + u64::from(fb_info.pmu_reserved_size))
+> -                // Must be aligned to WPR granularity (128 KiB); 2 MiB satisfies that.
+> -                // TODO[TLV]: move this alignment into the firmware TLV metadata.
+> -                .align_up(Alignment::SZ_2M)
+> -                .ok_or(EINVAL)?;
+> -        }
+> -
+> -        Ok(offset)
+> +    fn frts_vidmem_offset(fb_info: &FbSizes) -> Result<u64> {
+> +        // As per OpenRM's `kfspPrepareBootCommands_GH100`.
+> +        (FbSizes::VGA_WORKSPACE_SIZE + u64::from(fb_info.pmu_reserved_size))
+> +            // FRTS must start on a WPR boundary.
+> +            // TODO[TLV]: move this alignment into the firmware TLV metadata.
+> +            .align_up(Alignment::SZ_128K)
+> +            .ok_or(EINVAL)
+>      }
+>  
+>      /// Returns an in-place initializer for [`FspCotMessage`].
+> @@ -276,7 +271,7 @@ fn new<'a>(
+>          let hal = hal::fsp_hal(args.chipset).ok_or(ENOTSUPP)?;
+>  
+>          let frts_vidmem_offset = if !args.resume {
+> -            Self::frts_vidmem_offset(hal, fb_info)?
+> +            Self::frts_vidmem_offset(fb_info)?
+>          } else {
+>              0
+>          };
+> diff --git a/drivers/gpu/nova-core/fsp/hal.rs b/drivers/gpu/nova-core/fsp/hal.rs
+> index babd2996ada9..600121770b07 100644
+> --- a/drivers/gpu/nova-core/fsp/hal.rs
+> +++ b/drivers/gpu/nova-core/fsp/hal.rs
+> @@ -20,10 +20,6 @@ pub(super) trait FspHal: Sync {
+>      /// Returns the FSP Chain of Trust protocol version this chipset advertises.
+>      fn cot_version(&self) -> u16;
+>  
+> -    // TODO[TLV]: move this into the firmware TLV metadata.
+> -    /// Returns the size reserved at the end of the framebuffer, in bytes.
+> -    fn fb_end_reserved_size(&self) -> u64;
+> -
+>      /// Return if the bug 3957833 is affected
+>      fn is_bug_3957833_affected(&self, _bar: Bar0<'_>) -> bool {
+>          false
+> diff --git a/drivers/gpu/nova-core/fsp/hal/gb100.rs b/drivers/gpu/nova-core/fsp/hal/gb100.rs
+> index 7cf53aa3d1ff..42f5ecfc6400 100644
+> --- a/drivers/gpu/nova-core/fsp/hal/gb100.rs
+> +++ b/drivers/gpu/nova-core/fsp/hal/gb100.rs
+> @@ -1,8 +1,6 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+>  
+> -use kernel::sizes::SizeConstants;
+> -
+>  use crate::{
+>      driver::Bar0,
+>      fsp::hal::FspHal, //
+> @@ -19,10 +17,6 @@ fn fsp_boot_status(&self, bar: Bar0<'_>) -> u32 {
+>      fn cot_version(&self) -> u16 {
+>          2
+>      }
+> -
+> -    fn fb_end_reserved_size(&self) -> u64 {
+> -        u64::SZ_2M + u64::SZ_128K
+> -    }
+>  }
+>  
+>  const GB100: Gb100 = Gb100;
+> diff --git a/drivers/gpu/nova-core/fsp/hal/gb202.rs b/drivers/gpu/nova-core/fsp/hal/gb202.rs
+> index e380bbc5d58d..1091b169a645 100644
+> --- a/drivers/gpu/nova-core/fsp/hal/gb202.rs
+> +++ b/drivers/gpu/nova-core/fsp/hal/gb202.rs
+> @@ -1,10 +1,7 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+>  
+> -use kernel::{
+> -    io::Io,
+> -    sizes::SizeConstants, //
+> -};
+> +use kernel::io::Io;
+>  
+>  use crate::{
+>      driver::Bar0,
+> @@ -24,10 +21,6 @@ fn fsp_boot_status(&self, bar: Bar0<'_>) -> u32 {
+>      fn cot_version(&self) -> u16 {
+>          2
+>      }
+> -
+> -    fn fb_end_reserved_size(&self) -> u64 {
+> -        u64::SZ_2M + u64::SZ_128K
+> -    }
+>  }
+>  
+>  const GB202: Gb202 = Gb202;
+> diff --git a/drivers/gpu/nova-core/fsp/hal/gh100.rs b/drivers/gpu/nova-core/fsp/hal/gh100.rs
+> index 7f6c8e404f30..f00ca29ca2d1 100644
+> --- a/drivers/gpu/nova-core/fsp/hal/gh100.rs
+> +++ b/drivers/gpu/nova-core/fsp/hal/gh100.rs
+> @@ -1,10 +1,7 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+>  
+> -use kernel::{
+> -    io::Io,
+> -    sizes::SizeConstants, //
+> -};
+> +use kernel::io::Io;
+>  
+>  use crate::{
+>      driver::Bar0,
+> @@ -31,10 +28,6 @@ fn cot_version(&self) -> u16 {
+>          1
+>      }
+>  
+> -    fn fb_end_reserved_size(&self) -> u64 {
+> -        u64::SZ_2M
+> -    }
+> -
+>      fn is_bug_3957833_affected(&self, bar: Bar0<'_>) -> bool {
+>          bar.read(NV_GFW_FSP_UCODE_VERSION).is_bug_3957833_affected()
+>      }
+> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+> index 5872d24604d4..3a70f45090b1 100644
+> --- a/drivers/gpu/nova-core/gsp/fw.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw.rs
+> @@ -192,10 +192,6 @@ pub(crate) fn from_sizes<'a>(
+>          gsp_firmware: &'a GspFirmware<'_>,
+>          sizes: &'a FbSizes,
+>      ) -> impl Init<Self> + 'a {
+> -        // TODO[TLV]: move this into the firmware TLV metadata.
+> -        /// VGA workspace size to reserve at the end of the framebuffer, in bytes.
+> -        const VGA_WORKSPACE_SIZE: u64 = u64::SZ_128K;
+> -
+>          let init_inner = init!(bindings::GspFwWprMeta {
+>              // CAST: we want to store the bits of `GSP_FW_WPR_META_MAGIC` unmodified.
+>              magic: bindings::GSP_FW_WPR_META_MAGIC as u64,
+> @@ -217,7 +213,7 @@ pub(crate) fn from_sizes<'a>(
+>              gspFwHeapSize: sizes.wpr2_heap_size,
+>              frtsSize: sizes.frts_size,
+>              gspFwHeapVfPartitionCount: sizes.vf_partition_count,
+> -            vgaWorkspaceSize: VGA_WORKSPACE_SIZE,
+> +            vgaWorkspaceSize: FbSizes::VGA_WORKSPACE_SIZE,
+>              pmuReservedSize: sizes.pmu_reserved_size,
+>              ..Zeroable::init_zeroed()
+>          });
+> 
 
-  BUG: KASAN: use-after-free in ncsi_write_package_info+0xc62/0xdf0
-  Read of size 4 at addr ffff8881037d80a8 by task ncsi_unpriv_pro/457
-  CPU: 1 UID: 65534 PID: 457 Comm: ncsi_unpriv_pro ...
-  Kernel panic - not syncing: Fatal exception
 
-Fix this by giving struct ncsi_dev_priv a reference count and freeing it
-with kfree_rcu() once the last user is gone:
-
- - ndp_from_ifindex() takes a reference while holding rcu_read_lock() and
-   uses kref_get_unless_zero(), bailing out if unregistration already
-   removed the object;
- - all netlink handlers release the reference on every exit path;
- - ncsi_unregister_dev() sets NCSI_DEV_UNREGISTERED before list_del_rcu()
-   so a handler that still holds a reference cannot re-arm the work or
-   the reset path after unregistration has started;
- - the release path cancels pending request timers, disables the work,
-   removes the packages and finally kfree_rcu()s the object.
-
-Fixes: 955dc68cb9b2 ("net/ncsi: Add generic netlink family")
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
----
-Changes in v2:
- - use goto chains for the reference cleanup in the error paths of
-   ncsi_pkg_info_nl(), ncsi_pkg_info_all_nl(), ncsi_set_interface_nl()
-   and ncsi_set_channel_mask_nl() (suggested by Markus Elfring)
-
- net/ncsi/internal.h      |  7 +++++++
- net/ncsi/ncsi-manage.c   | 37 +++++++++++++++++++++++-------
- net/ncsi/ncsi-netlink.c  | 51 ++++++++++++++++++++++++++-----------
- 3 files changed, 95 insertions(+), 34 deletions(-)
-
---- a/net/ncsi/internal.h
-+++ b/net/ncsi/internal.h
-@@ -6,6 +6,9 @@
- #ifndef __NCSI_INTERNAL_H__
- #define __NCSI_INTERNAL_H__
-=20
-+#include <linux/kref.h>
-+#include <linux/rcupdate.h>
-+
- enum {
- 	NCSI_CAP_BASE		=3D 0,
- 	NCSI_CAP_GENERIC	=3D 0,
-@@ -202,6 +205,7 @@
- };
-=20
- struct ncsi_dev_priv;
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp);
- struct ncsi_package;
-=20
- #define NCSI_PACKAGE_SHIFT	5
-@@ -317,11 +321,14 @@
-=20
- struct ncsi_dev_priv {
- 	struct ncsi_dev     ndev;            /* Associated NCSI device     */
-+	struct kref         ref;             /* Reference count            */
-+	struct rcu_head     rcu;             /* Deferred free              */
- 	unsigned int        flags;           /* NCSI device flags          */
- #define NCSI_DEV_PROBED		1            /* Finalized NCSI topology    */
- #define NCSI_DEV_HWA		2            /* Enabled HW arbitration     */
- #define NCSI_DEV_RESHUFFLE	4
- #define NCSI_DEV_RESET		8            /* Reset state of NC          */
-+#define NCSI_DEV_UNREGISTERED	16           /* Device is being unregistered */
- 	unsigned int        gma_flag;        /* OEM GMA flag               */
- 	struct sockaddr_storage pending_mac; /* MAC address received from GMA */
- 	spinlock_t          lock;            /* Protect the NCSI device    */
---- a/net/ncsi/ncsi-manage.c
-+++ b/net/ncsi/ncsi-manage.c
-@@ -1537,6 +1537,9 @@
- 			struct ncsi_dev_priv, work);
- 	struct ncsi_dev *nd =3D &ndp->ndev;
-=20
-+	if (READ_ONCE(ndp->flags) & NCSI_DEV_UNREGISTERED)
-+		return;
-+
- 	switch (nd->state & ncsi_dev_state_major) {
- 	case ncsi_dev_state_probe:
- 		ncsi_probe_channel(ndp);
-@@ -1772,6 +1775,7 @@
- 		return NULL;
-=20
- 	nd =3D &ndp->ndev;
-+	kref_init(&ndp->ref);
- 	nd->state =3D ncsi_dev_state_registered;
- 	nd->dev =3D dev;
- 	nd->handler =3D handler;
-@@ -1875,6 +1879,10 @@
-=20
- 	spin_lock_irqsave(&ndp->lock, flags);
-=20
-+	if (ndp->flags & NCSI_DEV_UNREGISTERED) {
-+		spin_unlock_irqrestore(&ndp->lock, flags);
-+		return -ENODEV;
-+	}
- 	if (!(ndp->flags & NCSI_DEV_RESET)) {
- 		/* Haven't been called yet, check states */
- 		switch (nd->state & ncsi_dev_state_major) {
-@@ -1952,23 +1960,44 @@
- 	return 0;
- }
-=20
--void ncsi_unregister_dev(struct ncsi_dev *nd)
-+static void ncsi_dev_priv_release(struct kref *ref)
- {
--	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-+	struct ncsi_dev_priv *ndp =3D container_of(ref, struct ncsi_dev_priv, ref);
- 	struct ncsi_package *np, *tmp;
--	unsigned long flags;
--
--	dev_remove_pack(&ndp->ptype);
-+	struct ncsi_request *nr;
-+	int i;
-=20
-+	for (i =3D 0; i < ARRAY_SIZE(ndp->requests); i++) {
-+		nr =3D &ndp->requests[i];
-+		if (nr->enabled) {
-+			nr->enabled =3D false;
-+			timer_delete_sync(&nr->timer);
-+		}
-+	}
-+	disable_work_sync(&ndp->work);
- 	list_for_each_entry_safe(np, tmp, &ndp->packages, node)
- 		ncsi_remove_package(np);
-+	kfree_rcu(ndp, rcu);
-+}
-=20
-+void ncsi_dev_priv_put(struct ncsi_dev_priv *ndp)
-+{
-+	kref_put(&ndp->ref, ncsi_dev_priv_release);
-+}
-+
-+void ncsi_unregister_dev(struct ncsi_dev *nd)
-+{
-+	struct ncsi_dev_priv *ndp =3D TO_NCSI_DEV_PRIV(nd);
-+	unsigned long flags;
-+
-+	dev_remove_pack(&ndp->ptype);
-+	spin_lock_irqsave(&ndp->lock, flags);
-+	ndp->flags |=3D NCSI_DEV_UNREGISTERED;
-+	spin_unlock_irqrestore(&ndp->lock, flags);
- 	spin_lock_irqsave(&ncsi_dev_lock, flags);
- 	list_del_rcu(&ndp->node);
- 	spin_unlock_irqrestore(&ncsi_dev_lock, flags);
--
- 	disable_work_sync(&ndp->work);
--
--	kfree(ndp);
-+	ncsi_dev_priv_put(ndp);
- }
- EXPORT_SYMBOL_GPL(ncsi_unregister_dev);
---- a/net/ncsi/ncsi-netlink.c
-+++ b/net/ncsi/ncsi-netlink.c
-@@ -47,8 +47,12 @@
- 		return NULL;
- 	}
-=20
-+	rcu_read_lock();
- 	nd =3D ncsi_find_dev(dev);
- 	ndp =3D nd ? TO_NCSI_DEV_PRIV(nd) : NULL;
-+	if (ndp && !kref_get_unless_zero(&ndp->ref))
-+		ndp =3D NULL;
-+	rcu_read_unlock();
-=20
- 	dev_put(dev);
- 	return ndp;
-@@ -174,39 +178,41 @@
- 	if (!ndp)
- 		return -ENODEV;
-=20
-+	rc =3D -ENOMEM;
- 	skb =3D genlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
- 	if (!skb)
--		return -ENOMEM;
-+		goto out;
-=20
-+	rc =3D -EMSGSIZE;
- 	hdr =3D genlmsg_put(skb, info->snd_portid, info->snd_seq,
- 			  &ncsi_genl_family, 0, NCSI_CMD_PKG_INFO);
--	if (!hdr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
-+	if (!hdr)
-+		goto out_free;
-=20
- 	package_id =3D nla_get_u32(info->attrs[NCSI_ATTR_PACKAGE_ID]);
-=20
- 	attr =3D nla_nest_start_noflag(skb, NCSI_ATTR_PACKAGE_LIST);
--	if (!attr) {
--		kfree_skb(skb);
--		return -EMSGSIZE;
--	}
--	rc =3D ncsi_write_package_info(skb, ndp, package_id);
-+	if (!attr)
-+		goto out_free;
-=20
-+	rc =3D ncsi_write_package_info(skb, ndp, package_id);
- 	if (rc) {
- 		nla_nest_cancel(skb, attr);
--		goto err;
-+		goto out_free;
- 	}
-=20
- 	nla_nest_end(skb, attr);
-=20
- 	genlmsg_end(skb, hdr);
--	return genlmsg_reply(skb, info);
-+	rc =3D genlmsg_reply(skb, info);
-=20
--err:
--	kfree_skb(skb);
-+out:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
-+
-+out_free:
-+	kfree_skb(skb);
-+	goto out;
- }
-=20
- static int ncsi_pkg_info_all_nl(struct sk_buff *skb,
-@@ -240,9 +246,10 @@
- 		if (np->id =3D=3D package_id)
- 			package =3D np;
-=20
--	if (!package)
--		return 0; /* done */
--
-+	if (!package) {
-+		rc =3D 0;
-+		goto out;
-+	}
- 	hdr =3D genlmsg_put(skb, NETLINK_CB(cb->skb).portid, cb->nlh->nlmsg_seq,
- 			  &ncsi_genl_family, NLM_F_MULTI,  NCSI_CMD_PKG_INFO);
- 	if (!hdr) {
-@@ -265,10 +272,13 @@
- 	genlmsg_end(skb, hdr);
-=20
- 	cb->args[0] =3D package_id + 1;
-+	rc =3D skb->len;
-+	goto out;
-=20
--	return skb->len;
- err:
- 	genlmsg_cancel(skb, hdr);
-+out:
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -279,6 +289,7 @@
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -302,7 +313,8 @@
- 			package =3D np;
- 	if (!package) {
- 		/* The user has set a package that does not exist */
--		return -ERANGE;
-+		rc =3D -ERANGE;
-+		goto out;
- 	}
-=20
- 	channel =3D NULL;
-@@ -317,7 +329,8 @@
- 			netdev_info(ndp->ndev.dev,
- 				    "NCSI: Channel %u does not exist!\n",
- 				    channel_id);
--			return -ERANGE;
-+			rc =3D -ERANGE;
-+			goto out;
- 		}
- 	}
-=20
-@@ -350,7 +363,10 @@
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+out:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static int ncsi_clear_interface_nl(struct sk_buff *msg, struct genl_info *in=
-fo)
-@@ -389,6 +405,7 @@
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return 0;
- }
-=20
-@@ -479,6 +496,7 @@
- 				      info->nlhdr,
- 				      ret);
- 	}
-+	ncsi_dev_priv_put(ndp);
- out:
- 	return ret;
- }
-@@ -639,6 +657,7 @@
- 			ncsi_reset_dev(&ndp->ndev);
- 	}
-=20
-+	ncsi_dev_priv_put(ndp);
- 	return rc;
- }
-=20
-@@ -650,6 +669,7 @@
- 	u32 package_id, channel_id;
- 	struct ncsi_dev_priv *ndp;
- 	unsigned long flags;
-+	int rc;
-=20
- 	if (!info || !info->attrs)
- 		return -EINVAL;
-@@ -675,9 +695,10 @@
- 			package =3D np;
- 			break;
- 		}
--	if (!package)
--		return -ERANGE;
--
-+	if (!package) {
-+		rc =3D -ERANGE;
-+		goto out;
-+	}
- 	spin_lock_irqsave(&package->lock, flags);
-=20
- 	channel =3D NULL;
-@@ -690,7 +711,8 @@
- 			}
- 		if (!channel) {
- 			spin_unlock_irqrestore(&package->lock, flags);
--			return -ERANGE;
-+			rc =3D -ERANGE;
-+			goto out;
- 		}
- 		netdev_dbg(ndp->ndev.dev,
- 			   "NCSI: Channel %u set as preferred channel\n",
-@@ -721,7 +743,10 @@
- 	if (!(ndp->flags & NCSI_DEV_RESET))
- 		ncsi_reset_dev(&ndp->ndev);
-=20
--	return 0;
-+	rc =3D 0;
-+out:
-+	ncsi_dev_priv_put(ndp);
-+	return rc;
- }
-=20
- static const struct genl_small_ops ncsi_ops[] =3D {
