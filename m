@@ -1,131 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797660034;
-	b=H0ipnGkJV5b23qKeeZ+O6iq3Hy7EVSps/3OgN+WiKH0L91hbmi5UfxZtankbdmr0CvSU
-	 mTRXbfebCWaporUmymeDffD6rul2rAnltiqHZ1LfW9+HSa3vaw3ZQUXZlDl7OJxsPS0ai
-	 4xCMi1hGQE9P0eYaYjro3lSQymOmUkzhUCHjotdrgNojsw+Scq+jvQpGffT/c7BuuvbzJ
-	 kNUesNTeRU0zZb7XTD6b9voME/B9sjCPp0cEr1UbwJZT3vizWLJqBVKdr7gqInast/TMH
-	 LGBicxfgsE0+dpX3fxlyG8LiY5ECRakJHojlhiYlUQLlznbDpd2Rs5cykjYszE+O++w==
+	t=1797660234;
+	b=jtvZKmucsKrgtsyJ8hoECuQ5jWuzEHpJ6XjhUiiIy8wd6skgLiDu/jHwPRPgtyt1UzHe
+	 eymYnpFopHowYujJal4x7tP8v1dK13f+X2WlnP2Ldnh4qFjk1FWpxm+P9LsmSL+fNlubU
+	 K1ltglcWT4X0Rb5sAqEZhT7YnsiQUhG3XEfzPYGl1IBbdL1b8KQcPnDIEbjNNrQtU8fai
+	 yvAd8b1Qr41/4H8Ku9MaMeMHLfXoTm/oAATEbS0y4RW1XMudEFxaRtadIxsrJi1ai5lUC
+	 nTJEQFJuANA4PT7PopCw1V3kylMNxdXweKIxvZPyHCLpSiZeWkTLVXUaChj3c59rSuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797660034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660234;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
-	b=Mww7aE/VEwyTLLbcD/BZZH9RJD/zWWeNdB4QPRXK8VuGgF+CZTxKZyLT91NCkg82FAuF
-	 zAx8NTu3lNuUuqo6c9RaUadjvvRZ8Yq2pMHihjJn0kqPIXhFLYT2/EzJvq+ECxlRwI0Am
-	 UHbmpw17hJwQRVCQ0q7jjdBToVgmdLwy9wom73qnpyjBBtigya5q6TYqeOEgi4wcUs+8i
-	 NjkiE48hk7gu38YSIBj2Iecn5R4ujMmxmfLeBukpCLv7bU4TwLu+bmTG31mw9tMz64pBd
-	 A+JI/UNZLJNzOPEYWi2MD+yZ15O0ziLusurxeZbne/swZC7QVREdXCpZFEIky/oq1/g==
+	bh=tcmSF8D/o0pgbH5ixV5xGElfjxnabq5jTg6uSvZPG2c=;
+	b=Xbs5dx5wLNX42JXI7mXZi81NNjh1QiBDq/4qi7PmBsVoqFXNxqnnMhXZ1NWzwlksx6dq
+	 XQLNILi6U5toDV0TYGBuAFSHhJ5CXYnj6adm4uuagJIrEnwA5OpZnvqonfHyZW0U+fFhq
+	 /SVv3qRjnU0YVFTBdI0bcp63fSKaH6xFwV9SUTyBPO5M5LhknqaoCRpYr9xtaDf0WfoBI
+	 IhDlDfJxe2rR2ubWXCXaHJwGlJODO6QbTCYtV+W1+w425FdRg7IJtQEnIYbe0XwCshSMi
+	 0suFZkJ8kSNMUpq3QvWDASKUwkXwkwX3fGJtaXe+mfPOjrYs6WK3hTYHn2Kho2DU+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cktSUAhd;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIC9LHS3;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C76606A331
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C76606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44669606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44669606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cktSUAhd
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4d28f75d62so388720066b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:00:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VIC9LHS3
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-387362aa672so669539eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:03:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797660032; x=1798264832; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797660232; x=1798265032; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
-        b=cktSUAhdxIypqpLBwSOEBX0YHhJBPSni1cX3o/Ab3DbTQHHfus9XnqXbcQpnDCba4V
-         epb1SiHbS/sDmmVfqQajfh05b+FFq6rjILgvnzog8tlV9ZDDnn/pgLrR01AZAMjz0k6n
-         ZvPPloaqp9OeriWDUam4MZ9ziZY6AqKKnZ94BWVjliKqFklw7fmQQoE1IxxKcFLBXGUK
-         eKw2rbMXjzx95eqh4U6sAnJyWY73RebKlDL5D0e3B6h1Nic35ZBXy5Z045BQPduzvZnb
-         ZVQQ3yDMRSNYQ244mw7lGgIvJcIQze4J/Ail/d87vfk3/zFudf2cQXrjD+pWHVI0UOOe
-         RwCg==
+        bh=tcmSF8D/o0pgbH5ixV5xGElfjxnabq5jTg6uSvZPG2c=;
+        b=VIC9LHS3TaHMPkdgljcvflPz9oyCBonFSeiYSF/yeM4XkiVXBMBHt1mLP+uMnojiDy
+         ricvW6+AqY2ydIpt1nSWAE/zVAJ5kwjypP5DvDIuA2wT9a74YQju8KbySeqJZxuD9p8s
+         3C0fdDB4Gp5Za+w/nQEXGBACpCVkl3kFQyYQXkhAq+GC9xUa7hBnVMOy+kmPUo0eycni
+         jRYbex6l0T8Wyfje9QjYhR+zAEcGjjK2KaBvlpYcNKZVdd24k2sKAOIYXaPzETqeAXhx
+         BDrrFlLBi5z1QKFqmbBX4qTpX42Gr/MhO7+qHSZoycsTWc501L5fO1vBsc4hEK29RGKW
+         +q1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797660032; x=1798264832;
+        d=1e100.net; s=20260707; t=1797660232; x=1798265032;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
-        b=XxBWSNWBA8QtT10owv4qsMlLqhd4yM2cIOuAIGOmT9XG3WsyLrxoMYUjMe2hcJIL1+
-         fqKgED81KNq6W9zqeg8m/Oy1uJ7NO3fyCAfJXzjniokf8BZQQEGG5BKF5FYfFKMvEjZi
-         FcKKmTrhj+AlAyvo3rFtauK3Oy1ykkf3PpHMEVJ1R8CRtbnANhZuIzuJQQNCRH9ooeZA
-         eWMnG+a4lrQJarycN1vY+AE38ZoFfE+eLXt0yOteVKyJ/jK7MI86m594tPvArjfclwOO
-         wIIWdlGEWLOth6ZCQVI/CJfompLhfmHv/o7uDoV0BFUC1y+ydf8gG1kT+++clyWdTTqQ
-         OyXA==
-X-Forwarded-Encrypted: i=1; AL+hErFY1PceSglYF0mvREt/1B6Dx663WUnFIUCQJHGtVspU8Jdcyn1cJbXnLwLNNehmLRDtsH9z70wyM70MxDs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeR91YpaxAVsF5SjqRT+agkAPZI5czhGG1EE2+Gr0jhIRyXwmU
-	hL7aj2fBP60pj4CdLXhZjpJIH5Kf1K7TJHAlkc3eSZJiJXyR3+jDLcBWqm8f5HwZ9w==
-X-Gm-Gg: AZFdTZeEDxR+NqioHZWSdmqXGtkOnOv9Mw9o6BLBquSBFFXgIXXl9tp5sqpQk5FzGmr
-	cPSTYvcliv4om+T+iEmVjirslR6tuN10dA6VXCAgAxccHLcR89vYc/Jjt9UA+WmvB84sPXFtqnv
-	Un0MQfzN2XZpiGAZV9n6H2IaeQQ9oRbtgwjSTS3zeDVrMVHG1l6vVbbnM6vrwMEv2k+OXnQMZV9
-	dhi11XJPmiaJ9dHpgPViAJo9aQpf3DrSKdeDwaOBPKQ1R6zFaezqr8f2QbEwEkN6IMToUg3yJcW
-	BLzBmi38GYiHzm8uIngt1K3uOpurjvXAFLnK1kmBEgu1lSyXH50P456OBe+oNZVF+6cOn7SS/pn
-	FYAGuBpFbcqE/a6GzkC1Ug/WjkHfYxTZfir4SuwMRbKGOU3rpdwX5aMWCtW52dQL3hEfSAruAyz
-	JfOnbJCqFjFMMETg1GCj64J+S+6MetUcJkVFb0JL752nxt5ZL6++ALeBsq73JaTPFqDqCmTmpqJ
-	sxSGGY98Y9+zzuLZXf0wqQ36Mjf5pWjCgyE5CN0/CBeVxDP8ztAkm3PhvZvSk3vcBqytU4TCsPK
-	e7Uu1maETB5zo98jJlHXnZ+0iXYOmTNEKVaGaOM/DtBaEpfWzP53d6q3CFIJ7aZfwm9aA/fLTbA
-	PLJtMIeNUDCTJ0lgKKTJpW4v02x9F2L6w5erL7SJwZyvsjlnJe+TtriV018PYkvob1DjDK7ZBiI
-	0gyiFudCcKsMrGCp2hOrqsDIpVQpy0CShhLcRKDorFukGEDiitgaWHWWN1br56pEsj0FFmu2bPd
-	Ghv2sVg88L54/jE5WgJVXxRg5PxmzbICeLWl5W/PuyZswS+iS0n/VRJqAFIrLctDx1KNUNSi0AK
-	9dq50hQuhSq1iWiQnd2bVCt4Lwy0gYQsMw==
-X-Received: by 2002:a17:907:3d8f:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c599c710bcamr27913066b.42.1797660032254;
-        Fri, 18 Dec 2026 22:00:32 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.22.00.30
+        bh=tcmSF8D/o0pgbH5ixV5xGElfjxnabq5jTg6uSvZPG2c=;
+        b=mUu7v4/nwgnoIXcAqv8kvObe88Vxtd8R83wfVfpWo2MGas0SYRtlY80JgH+AAmeSFB
+         KJ67ltuwRy1fvB5nh5S0+XK/KsGJfg2fj5pUd9f2bKJa6IWuMcLlOvjC4NxHCypJoKMX
+         umS16ObK2VIZ2xCAScCZIK0+TC6qeOdks8b3kfl5ucg42L/wacNMgEVlWSs8qQN7MNiK
+         LFCXoQ03uoSSGbG+99zUSQQlhJ1q6GaTW0+ZgHZqmAgeZZ6MiMyW4TzgC14Z1rIjayno
+         RTaeqZq3/f0kvM6KWMRZNlb0nd3VfSqBapIdkalx8lvEBw51pSIdOPIacrP4arwPSNtY
+         B6Gg==
+X-Forwarded-Encrypted: i=1; AL+hErG1rGEq1dOtl6rc0tB1YdnZpUca4l2ktATiSa7vCnOZmMtsZt0rX427PLmZV4njcfN+AR6EPsIhNmggPvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7Wprje/v/hq9V6ZSIBm4K5lbPIU07JvR/WNPsULynQXiYTMwf
+	zNtnIHbjy8293+4xbEvZwOV3JunILJl9xQ5I8nfyEoVwigyRilRg6e4P
+X-Gm-Gg: AZFdTZdeuMEwiCiVd4bmLb/V+w3njCDai3g/J4MsCl2V2Zg5rLRWNvQt5bIjasoyTrM
+	I3GesaP3WxSMGo6K0G8j8afE1H+jwO9myj5zVfiAtWrlld+8vJB2zz3a0aUBOBFaGemOcPMgOAn
+	Oi/VNo2PQORp/mdqTbzWAQuLnvetaBREX5MLgUgUECXc8lKZNEjfBsWogZTa1/xgHGwnriPBSMs
+	NvzcLzLQNyQkP8FPJ8epSR9CQE5zU/RJQkZ4rJEpE+dv8ZgUak3tUUB4niK+6C+OCiPXKbHAF6D
+	RpwM3OkimX5iKTz7WpRdNCoFB+fbLOlCWJb0YyMgI9cn2yI05Mn9fmU1dlEuJsxiXtlSNdccxIE
+	ezohABieuk4IPS2rhzA5CLJkZAIOihMNyJ8iEhHVXkgGO9cAhjEnx5RbYaNywbTkMjDEVxORcTK
+	CUhzlwBv3tpXeOMzLQTiOofgnP3wdYxgZ/LxTUAgGNKKC2XZh6ROldYPBgQzjDMwii8pzcHfvvH
+	RY2tmK2KTF2hqBGZLkfsoTsmZQPShCZ9WgjTtZz/dP0GcNidb7H+JOEU+kNR1ybwALPQra3+Pgx
+	1cqAm3SdArQx0Tbk9jevHziTeuvJqho+kMPT87o1qZwSrWrnXXgKfaGZUMUYiSkJwshGhZTSm+s
+	Cq1kzIhDjbflg/1o+N40NBPHW/uhTRck+f9ne8ghV+xO/v84=
+X-Received: by 2002:a05:7301:1f06:b0:386:5adb:ac25 with SMTP id 5a478bee46e88-38a9a38f3d9mr1285251eec.22.1797660232089;
+        Fri, 18 Dec 2026 22:03:52 -0800 (PST)
+Received: from localhost.localdomain (ec2-18-183-183-32.ap-northeast-1.compute.amazonaws.com. [18.183.183.32])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a338226sm2755617eec.14.2026.12.18.22.03.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:00:31 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
+        Fri, 18 Dec 2026 22:03:51 -0800 (PST)
+From: nanx95726@gmail.com
+To: seanjc@google.com,
+	pbonzini@redhat.com
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Florian Maurer <fmaurer@disroot.org>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	John Crispin <john@phrozen.org>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Jiale Yao <yaojiale02@163.com>,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
-	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
-	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
-	Muna Sinada <quic_msinada@quicinc.com>,
-	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
-	Aishwarya R <aishwarya.r@oss.qualcomm.com>,
-	Shashidhar Lakkavalli <slakkavalli@datto.com>,
-	Carl Huang <quic_cjhuang@quicinc.com>,
-	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
-	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	lkp@intel.com,
-	Harshitha Prem <harshitha.prem@oss.qualcomm.com>,
-	Harsh Kumar Bijlani <harsh.bijlani@oss.qualcomm.com>,
-	Ripan Deuri <quic_rdeuri@quicinc.com>,
-	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
-	Jouni Malinen <quic_jouni@quicinc.com>,
-	Gaole Zhang <gaole.zhang@oss.qualcomm.com>,
-	Govindaraj Saminathan <quic_gsamin@quicinc.com>
-Subject: [PATCH ath-next v2 15/15] wifi: ath12k: remove a station even when one of its links fails
-Date: Sat, 19 Dec 2026 06:59:56 +0100
-Message-ID: <20261219055956.3803827-16-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219055956.3803827-1-julius@bairaktaris.de>
-References: <20261219055956.3803827-1-julius@bairaktaris.de>
+	vkuznets@redhat.com
+Subject: [PATCH v2] KVM: x86/mmu: Wait for lockless SPTE walkers after Hyper-V TLB flush
+Date: Sat, 19 Dec 2026 14:03:45 +0800
+Message-ID: <20261219060345.7706-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
+References: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,58 +108,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 moves a station down its states whatever the driver returns,
-and frees it once drv_sta_state() for NONE to NOTEXIST has returned;
-a failure only triggers a warning. ath12k_mac_op_sta_state() returns at
-the first link whose ath12k_mac_handle_link_sta_state() fails, so for
-NONE to NOTEXIST it skips the remaining links,
-ath12k_mac_ml_station_remove() and ath12k_dp_peer_delete().
+From: Hang Nan <nanx95726@gmail.com>
 
-For an MLO station on a station vdev, ath12k_mac_station_remove()
-returns the error of the vdev stop, for example -ESHUTDOWN while the
-firmware is being recovered, before any peer is removed. The dp_peer
-and its link peers then stay in dp_peers[] with ->sta pointing at the
-station that mac80211 frees. The RX path and the TX completion path
-pass that pointer to ieee80211_rx_napi() and ieee80211_tx_status_ext(),
-and ath12k_mac_dp_peer_cleanup() writes to it through
-ath12k_peer_ml_free() at the next hardware restart. For a non-MLO
-station whose peer delete fails, the dp_peer stays in the peer hash
-with the stale ->sta, and ath12k_dp_peer_create() refuses a later MLO
-station with the same address with -EEXIST.
+Wait for vCPUs that are walking shadow page tables locklessly in the
+Hyper-V guest-mapping flush path, before returning to the caller that may
+free shadow pages.
 
-For a change down the list, log a link that fails and go on with the
-other links and the removal of the station, and return 0, as ath11k
-does. The warnings still say what the firmware failed.
+kvm_mmu_commit_zap_page() relies on kvm_flush_remote_tlbs() to publish
+its page table modifications and wait for all vCPUs that were walking
+shadow page tables locklessly in READING_SHADOW_PAGE_TABLES mode before
+it frees the zapped shadow pages.  On x86, kvm_flush_remote_tlbs() skips
+the KVM_REQ_TLB_FLUSH request and its wait whenever
+kvm_arch_flush_remote_tlbs() returns success, i.e. whenever
+kvm_x86_ops.flush_remote_tlbs() reports that it performed the TLB
+invalidation.
 
-Fixes: 8e6f8bc28603 ("wifi: ath12k: Add MLO station state change handling")
-Fixes: ee16dcf573d5 ("wifi: ath12k: Define ath12k_dp_peer structure & APIs for create & delete")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+The Hyper-V guest-mapping flush used by vmx when KVM runs as a Hyper-V
+L1 guest with nested virtualization (HV_X64_NESTED_GUEST_MAPPING_FLUSH,
+bit 18 of ms_hyperv.nested_features) is such a callback.  It invalidates
+TLB entries via a hypercall, but it does not synchronize with vCPUs in
+READING_SHADOW_PAGE_TABLES.  Consequently another vCPU can still be in
+shadow_page_table_clear_flood() and dereference a kvm_mmu_page through
+sptep_to_sp() after kvm_mmu_track_write() zapped and freed that shadow
+page.  The lockless walker then writes to sp->write_flooding_count in
+the freed kvm_mmu_page_header (a 4-byte write at offset 0x4c of a
+184-byte slab object), i.e. a use-after-free.
+
+Fix this in the Hyper-V flush callback: after a successful flush, if the
+MMU may have shadow pages (kvm_memslots_have_rmaps()), wait for vCPUs in
+READING_SHADOW_PAGE_TABLES.  Do not kick vCPUs in IN_GUEST_MODE, as a
+vCPU can only start a lockless walk after exiting guest mode, and
+smp_store_mb() in walk_shadow_page_lockless_begin() orders the walk
+against page table modifications.  If the hypercall fails, the generic
+kvm_flush_remote_tlbs() fallback to KVM_REQ_TLB_FLUSH already waits for
+lockless walkers.
+
+Fixes: b08660e59dbd ("KVM: x86: Add tlb remote flush callback in kvm_x86_ops.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hang Nan <nanx95726@gmail.com>
 ---
-v2: new in v2.
+ arch/x86/kvm/kvm_onhyperv.c |  5 +++++
+ arch/x86/kvm/mmu.h          |  2 ++
+ arch/x86/kvm/mmu/mmu.c      | 33 +++++++++++++++++++++++++++++++++
+ 3 files changed, 40 insertions(+)
 
- drivers/net/wireless/ath/ath12k/mac.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index ea8c939bdfe15..129b07537e7a6 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -8100,6 +8100,15 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
- 			ath12k_hw_warn(ah, "unable to move link sta %d of sta %pM from state %d to %d",
- 				       link_id, arsta->addr, old_state, new_state);
+diff --git a/arch/x86/kvm/kvm_onhyperv.c b/arch/x86/kvm/kvm_onhyperv.c
+index ee53e75..d86a74d 100644
+--- a/arch/x86/kvm/kvm_onhyperv.c
++++ b/arch/x86/kvm/kvm_onhyperv.c
+@@ -9,6 +9,7 @@
  
-+			/*
-+			 * mac80211 moves the station down whatever is
-+			 * returned, and frees it after NONE -> NOTEXIST.
-+			 * Go on with the other links and the removal of
-+			 * the station below; the warning says what failed.
-+			 */
-+			if (new_state < old_state)
-+				continue;
+ #include "hyperv.h"
+ #include "kvm_onhyperv.h"
++#include "mmu.h"
+ 
+ struct kvm_hv_tlb_range {
+ 	u64 start_gfn;
+@@ -89,6 +90,10 @@ static int __hv_flush_remote_tlbs_range(struct kvm *kvm,
+ 	}
+ 
+ 	spin_unlock(&kvm_arch->hv_root_tdp_lock);
 +
- 			if (old_state == IEEE80211_STA_NOTEXIST &&
- 			    new_state == IEEE80211_STA_NONE)
- 				goto free_unassign_link;
++	if (!ret && kvm_memslots_have_rmaps(kvm))
++		kvm_mmu_wait_for_lockless_walkers(kvm);
++
+ 	return ret;
+ }
+ 
+diff --git a/arch/x86/kvm/mmu.h b/arch/x86/kvm/mmu.h
+index 2f0a6f2..bf7ab57 100644
+--- a/arch/x86/kvm/mmu.h
++++ b/arch/x86/kvm/mmu.h
+@@ -354,6 +354,8 @@ static inline bool kvm_memslots_have_rmaps(struct kvm *kvm)
+ 	return !tdp_mmu_enabled || kvm_shadow_root_allocated(kvm);
+ }
+ 
++void kvm_mmu_wait_for_lockless_walkers(struct kvm *kvm);
++
+ static inline gfn_t gfn_to_index(gfn_t gfn, gfn_t base_gfn, int level)
+ {
+ 	/* KVM_HPAGE_GFN_SHIFT(PG_LEVEL_4K) must be 0. */
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 2571dae..27aaf5b 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -603,6 +603,39 @@ static void walk_shadow_page_lockless_end(struct kvm_vcpu *vcpu)
+ 	}
+ }
+ 
++static void kvm_mmu_ack_kick(void *unused)
++{
++}
++
++/*
++ * Wait for vCPUs that are reading shadow page tables locklessly.  A vCPU
++ * keeps IRQs disabled until the walk ends, so waiting for an IPI on the
++ * vCPU's current CPU waits for the walk to finish.  vCPUs in IN_GUEST_MODE
++ * only start a walk after exiting guest mode, and smp_store_mb() in
++ * walk_shadow_page_lockless_begin() orders the walk against page table
++ * modifications.
++ */
++void kvm_mmu_wait_for_lockless_walkers(struct kvm *kvm)
++{
++	struct kvm_vcpu *vcpu;
++	unsigned long i;
++
++	/* Publish page table modifications before reading vcpu->mode. */
++	smp_mb();
++
++	kvm_for_each_vcpu(i, vcpu, kvm) {
++		int cpu;
++
++		if (READ_ONCE(vcpu->mode) != READING_SHADOW_PAGE_TABLES)
++			continue;
++
++		cpu = READ_ONCE(vcpu->cpu);
++		if (cpu != -1 && cpu != raw_smp_processor_id())
++			smp_call_function_single(cpu, kvm_mmu_ack_kick, NULL,
++						 true);
++	}
++}
++
+ static int mmu_topup_memory_caches(struct kvm_vcpu *vcpu, bool maybe_indirect)
+ {
+ 	int r;
 -- 
-2.53.0
+2.56.1
 
