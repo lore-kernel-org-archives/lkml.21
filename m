@@ -1,75 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646489;
-	b=c7rCNrJg7IsBCTMmYj6CTJzZqJTTtRZXaoUgXL0XNPMnBC9j6pBuATsZ8IYB0dd48dMf
-	 SEc6dpZpkhBpD6VDa0EXTi8Puno+TsH0GMJcTzH09KO3r4qrHtrxkANQMNJgRXsXd84vh
-	 IGmO2WDNEIhPgds5eE9PB0Z4mgOy3uqwQXlNcwqW+iT6dMVkk98WItPpa6oD94DnBUiDs
-	 Zm2hY0n8kXJlSyjYoyAMAFUUHXD/c615dQL4aJ9wBejb1bdbL6DIB9sfw+DucPsRmIltW
-	 ETy11xAhuXPSlbroKYeBbIxpzhT9AEbdncojB2AH7mHc+xiLsGueTFdhe80jYOZUzWw==
+	t=1797646583;
+	b=zltndmKoLDhN2E9BDkjTeBbm+wKtkQ9RNjG9otyjFsBmpE9RL175WRily//8A+jydTuA
+	 lBqGcFy6tKFxEa3tAV7X0V+rn4AJhORyAt58ooCGK3B7zRmHS55rneVDhgmPyP+gT+lkI
+	 5+BC/RlMvZm2UCmI1aM61WNBNFupj17ExxcfbCQ81e9MRvWfQfmzbWHaQjeVxKy8Jd8pK
+	 iFq5Yhf1TqLXujXzlchaHq9v9oway/UOnRUNuP9jiMlTKzqxSI1QjDWHdx541ndH6TX2w
+	 /IbW+3e7ihW+KrXDp+/PdPJdIYfCFKqdB3buScimzKWVFqoRNYRPEy2Kjc4xxsCk3Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=S/KFmURJyesiK682iFa5bZyfvpc4pDlcHNYS3jrYlIs=;
-	b=ZLTilIII1pMXLRxqyDULJHiOHq4Xcr1wEcddh6e8s3n5pNbCLJAkTKzCNVU79E/nPCgF
-	 u7tvYWroIkoQeiN4C7MDZBmmRi8R2Vb1Gl0CBZst3q284SgBwurTlgdJuFCaLr7f6FmY9
-	 tcs0tzMN54kjQHLKYbLuwz+REnZZbHvuLHKOeKMlp/mTJHMNfUQxhsmWMbxDh9Gz/nae3
-	 Z00474pPU2yfqx88qWw0MTdvntBcqWmygWquHTlhWoNjxOnG5Lb12kJlBOpUaLqrAFHOr
-	 Aa5UW5CtmA44ZCb5MtE3YDmhdW4gWsHWQQ5uyeldfvFtCCOtuM+zosgzTrYXVuDfrWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646583;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
+	b=kmzZ15/KzZXRIZpOd1PMY7Wsc5XhoitzBBuS+bkgsLHF6CPzVcVZ56uKkXAIba6pfctO
+	 TTTmmV0eQrIlIHq4hBGG0KsoWKH/xhwnDV85iXo0Eyz5qc7MuRQFwHesiMjyTsH5CSUD2
+	 9SMwg2gDQj8yFcpI6beRFxOWbdOG2P1535kZqYlqakDyseUEX1lkt0U3JZvn+HtTaFbJW
+	 wqH8ZP1NWayFe2jWB2XN4owX1i1lwE3Wpm+kRkS0IP8U8KDtmzTYk42E3jeV2hsxVPutZ
+	 J7YJ1Nsj4YBKDMVTxvU6xJdbJlrDRZu+t3kaaWLUWSOWogc8r2e3wNBMDShGVr6P0Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--akorn.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oPugwZBS;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pyNHcRoj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gj58RUVa;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06737606A333
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06737606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--akorn.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81754606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81754606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oPugwZBS
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1426c0ee8so44518995ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:14:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pyNHcRoj;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gj58RUVa
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2C0hb217506
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:16:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=jCaAEWpa9Bbb5U6+SEXtfN
+	Ch35YaUQ1vepNJh69KEyE=; b=pyNHcRojSL1zeeMQ7U0X6QZASmOYiSgPtwRnyt
+	CROJzT+QNqPr37f+OFkZxlD0NqwiMMI00x27h/GRHT4G3MW0lv2HWUaJGAKTpdUb
+	pp5gg7Z9FtgNW0AXLUMtK8Jwqb3m8gPQbLFfPnU9hba3NLnrKuTUcUKrg+MmXNrF
+	JYlyLDtwHsrtyXho3tcSIhSzA8ErJDQjk9lKDb1wHtX/lCec5W1yBD3ioE5lpWcZ
+	yCsWHzAHcV+iZtqDhmK+tM3YvbTZv0vwFy7mekQzZivnRs8DJBmuDzHwVrFO4LuS
+	lDA0zcgRfKdCNMtrJjJLEXAAj4ed+iHWhBhv6YnKKjXBnyng==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6g087-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:16:21 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0329e57eeso23574155ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:16:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797646488; x=1798251288; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S/KFmURJyesiK682iFa5bZyfvpc4pDlcHNYS3jrYlIs=;
-        b=oPugwZBSImdusxGnJyrtTld+1s7FR4pe9Em0Z4C6V0dXmGOQoJvxXkKV6woAjgFJwF
-         cnMyLg8h/usoGQZR/FhXES/4DVyfLQWBwFRROsC07ci7QW+6gi4ppN75xUroqN0e3Fo7
-         gReAXxe41EMVeiX69rGXjPF1BNS8hEuKLUOcgwTlydj2bH5ae1uQYavKeZ9Im8x3VKR9
-         q+2TGB7NCta2b+ty8yKNuk/xuAm75HUEwS6nhHcB6E6fU+cGP7QC/rM173Akk1pU4O5q
-         WCXfZYA/N39IFxTnz4lidGA8xIRztAh23ALlmtpN19SPDfkVI0gwcFrnbcKA7ZIKRGyo
-         HJ/Q==
+        d=oss.qualcomm.com; s=google; t=1797646580; x=1798251380; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
+        b=Gj58RUVaCtR5iZp5rG/lbt2SHWdhKQqev6gjOpKwgfRFeIRQczTJkWCC6QGeYF3qt6
+         D6+Q/JbfH4GoFagwHxf6dWtHdIfAG05jusYJW82W2bTRq+lAgSIurmVJtOd2x1VMmLwS
+         +FV4pBnQWVI3QXexhVX6l3EZKOd9dtvBAzGUciIkGZ721iENhE8ulZqnhm/mGoyXmZsS
+         hTClejRggo3I/PqOGppJjJikWQwebw6viLC8OGk2K6PrPrevnomrCqNT051PwKNouqhZ
+         eidcLpxi/I6CVt6XsqO4IK6NFU54bfsSDxQbp475Uqd4Rr1/zQfBGhQzrA4HHASZ775O
+         FAzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797646488; x=1798251288;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S/KFmURJyesiK682iFa5bZyfvpc4pDlcHNYS3jrYlIs=;
-        b=zJjLo77OqmbBgFARihi5OYhWEmcZaEqpHuHo4JVd7BIDwXfeyd1lYfl1TnwIlkaLGg
-         WDLvepZETRczbnJ0fgtFUZ79Fu5I3taeB+RWuo1DTv8oKXAplKygg1mC8kVrlwkKsssN
-         4k7BJbIco4tBOlO6n8ayCSeozt/gfFCGWlO4JkoXVcdTQl8ZUq+eMICQts8cnHin2emq
-         XA1plGa5rbagAyn4uHFPYs4GsosTZPMrdoncsCqmA3XyEKb1gzmUOUho+0joPU4u0sAW
-         Hhn+n2xGv6qkSQ9QUjZhZUtTRna+iVglLBbDmJ3qxy+OifDWHtrtTdQ/gW6t4J00YKeK
-         PHGg==
-X-Forwarded-Encrypted: i=1; AL+hErEVgcRuPuQcLQ2RgEYsDb2GBeggaW8hkpFwnjWXiwX9F4wPkQ8aYpGFZ4AepXguwRa3gjLdN1RPP//nwUQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETSRfEzAtXVOrQRPeP6rUZtaKJfrue2QOHu6yrjq17Nj9uGjFr
-	7OYnWTgLrs1wOvRA/jqEZu5hOwAtyFnjXEtGqrmuOYaUszFTvA05KuPByPQcNcTl0H+FgHPrW9f
-	yrw==
-X-Received: from plbkm11.prod.google.com ([2002:a17:903:27cb:b0:2f5:62cd:f50])
- (user=akorn job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:37c6:b0:2ef:f46a:e223
- with SMTP id d9443c01a7336-2f590d85b39mr1874355ad.34.1797646488178; Fri, 18
- Dec 2026 18:14:48 -0800 (PST)
-Date: Sat, 19 Dec 2026 02:14:34 +0000
-In-Reply-To: <cover.1797645133.git.akorn@google.com>
+        d=1e100.net; s=20260707; t=1797646580; x=1798251380;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
+        b=VQF+VXFkmAK395k5BHTRxGImK5D6uLf2K5Hg1MnmRnRuWj9RKM1KeoE/LM3FosCnZc
+         x55P3rK7wu3MFjULHU/vRsGI3Ry1Xph2hjF8s21BNWSC2rwz1RLX/R8UfsL3Gak1/gKn
+         1jFihdPcj4zTYKSluLsRUcA0HBfy4PMA/Z0pDy7uqbJOZdpfFOpmqMlGcduuOGgWcPpV
+         qnvf/sYQ+eP04wiiiIF+bNhtaOuNPEAJLdVyPMwmm2d13VyJhAm/0Wm54vDYpJuhR+Yw
+         G+rxwJVOSWdqjgpDL0oy2Z9MSMA477zgk/om9A+6I94uK7j2EozGzSv6oF0I2D6FPW+m
+         FtOA==
+X-Forwarded-Encrypted: i=1; AL+hErFc31RmoM4Hw5y9yT9541Mkoq8lw+aksjOFTcZBwGpMWSbKGqo9srHxDbVyAauTSSR+kjbDnKuFBpgGucA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHODuCJ9ebem1WgjFfMOOwVRzR3K1DDh6Eig5Mfu6B/qbz1uCHz
+	ffFizDBqqm/0cvaKnYB7j1saSHZVkVU2y3Jnnms8gwfFE7uu+43sF3ICrri+dxsnoG6NHlOBBeG
+	YR3FsfJen15R2Jfmbc8fIOVQJAAMICbGy4k0/ty33j1nOCphZtX/b0lb0BnPRu2P33Nw=
+X-Gm-Gg: AZFdTZfuuFvKIaKqYXz3aHPXwpbft0a1fYhcLLzFBqv6yP7RyJ54pD0xeBd0L6xHYWG
+	Ne9YeLYVIH4hPiE4Yb+EroptIsnuD/GhNod2PCaBIEDltnXL0F/NOPP3jNHG99NFhBzhiAOor1E
+	8j7lI14hM156MkyCvHACnvPgUIdI8qRei6OYGRCifxMf+ekPT6vErrvn1b5XLYvKUwQyh6Cba5g
+	3rS2wQ4RsjYnYeH0QmPSH3NUjMFrVI00lJU5tz2eSt0khLvm3YliqEDIjDDpaUdb0/yr+sUD2jh
+	SCPDZtQyr86zV6x0whSydiaT2PwgvZzvP/1lfwHTXgr8AInI49Z5x8AWqh+0+lzmeQ9Uggzf9/c
+	z8qh4KKAwUN3vWm6xGaDmRbSJmKOoMBKBwkg7mkGkeQZXylA386lM+ptmmfPd3PdIQ/ZuknGof8
+	ZYkD/HbstNNNLmlygZYgs=
+X-Received: by 2002:a17:902:ce09:b0:2ef:e28e:8f17 with SMTP id d9443c01a7336-2f590f2f42bmr1597745ad.49.1797646580092;
+        Fri, 18 Dec 2026 18:16:20 -0800 (PST)
+X-Received: by 2002:a17:902:ce09:b0:2ef:e28e:8f17 with SMTP id d9443c01a7336-2f590f2f42bmr1597315ad.49.1797646579540;
+        Fri, 18 Dec 2026 18:16:19 -0800 (PST)
+Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 18:16:18 -0800 (PST)
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Subject: [PATCH v7 0/8] bus: mhi: host: Add support for mhi bus bw
+Date: Sat, 19 Dec 2026 07:45:56 +0530
+Message-Id: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,155 +114,250 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797645133.git.akorn@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <68ff530429cf224f91f4c36530b7aa944f0f9c13.1797645133.git.akorn@google.com>
-Subject: [PATCH v2 4/4] hwmon: (pmbus/core) Select page 0 before reading
- registers on probe
-From: Arthur Korn <akorn@google.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: "=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Arthur Korn <akorn@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAN7oJWsC/21QS27DIBC9SsS6YxkwYGeVe0RVBXic0PoXsGmjy
+ HcvdqKoUrMZ6Wneb+ZGAnqHgex3N+IxuuCGPgH1tiP2rPsTgqsTJixnMi8pB/MdrG4RCs5VlQs
+ tqRYksUePjfvZnI7vdxxm84l2WuUPhsfLnCKmO410GILeIva7LUDlJYzWgQ5jB8kOIoccpKkVK
+ wRVhcTDF/oe22zwp9Xzn0NBKUzBfkwura69hciAgmyYaBSrSmX4YQghu8y6tUPXZWmQte7ZhWn
+ w1+0PUWztHidXz5OjWMvUqFWlSmm4em0V5VNO6V+5TPJKV1pR0VhTyBfyZVl+AYssl4yTAQAA
+X-Change-ID: 20260813-bwscale-4337905a61a5
+To: Bjorn Helgaas <bhelgaas@google.com>,
+        =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Jingoo Han <jingoohan1@gmail.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>,
+        Bartosz Golaszewski <brgl@bgdev.pl>,
+        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        ath12k@lists.infradead.org, qiang.yu@oss.qualcomm.com,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Val Packett <val@packett.cool>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
+        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=8941;
+ i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
+ bh=NtuZgFQlRPl6hy5hGNO7QYH05/6AsfxCNLk58623PKM=;
+ b=oSU7NmD2EspdSY7px7CxHenc0f65BvKD8BhhMScg34uNyNQ37r45BBX9sHhTq0UPq6tTbszPL
+ ZqP02wUAmDaB5HkGF7rkLu70o3m1wmnxvUe10ibfchIInmPbK2X6lEo
+X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
+ pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfXyWO9MoVSKJIU
+ +a8l11ZhwlDD5PqIIJ4QrGkWIskeuyCcLTRYFVvOdxmZhOPjZ+HhVERnYRttPZogBeOAXudHXez
+ SqewxehNOLYwT2lWX79D2ss5VIcID/bf/xPWdhOoSn8g0F8LSyyNSsyJgl2XGn0IBBzSufH+ujq
+ +Uki3IR2bVm3r55xd9FgYzzA84BJDgcf1goousnzNDZZpimT3l+6EotmTWZVtKSb5ySYANhlVvw
+ atZGL9P4c88mpdiB44Phq6iiEyTb1Dpcqm5kckRqNCVr1yw0V6jqsUoZ3YkvbvO1flPzFcQrZL3
+ IRdiekOowxdM3zLzJHJsW9fQmgtWcWFp2il4N+2AQQdgtdp01rNTQM93y1gPfZV3yTBkGBDd+ny
+ 2mYlG3xdeDVC6BeNcmvwlUyELyLI67Ifu6/aGEan0qqanLj2AKnw/FqQSL+wXn7EUoqZKRO7GfM
+ jEgV+TVUZUEws6qqoKA==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b25e8f5 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=1XWaLZrsAAAA:8
+ a=QyXUC8HyAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8 a=NufY4J3AAAAA:8
+ a=JfrnYn6hAAAA:8 a=oSm90M4pHhn_kxORmmIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
+ a=TPcZfFuj8SYsoCJAFAiX:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-GUID: MHaTJ6rWWSNM8p4XD3ApExeSV83G0Zqp
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX/wySQa9FsA72
+ KGeAKgs76+BLWmyk2KNiZNATd5aekNWFHW6p69Euf66DQQtI+0OZTH3+8ba6oNwRAeSu8xUW9jF
+ 7UfnRtqaWDjl6h3QskA5REsTFL2cOcA=
+X-Proofpoint-ORIG-GUID: MHaTJ6rWWSNM8p4XD3ApExeSV83G0Zqp
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190008
 
-pmbus_do_probe() initializes data->currpage to -1 and calls
-pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD
-(or PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION directly
-before pmbus_set_page() is ever invoked.
+As per MHI spec sec 14, MHI supports bandwidth scaling to reduce power
+consumption. MHI bandwidth scaling is advertised in devices that contain
+the bandwidth scaling capability registers. If enabled, the device
+aggregates bandwidth requirements and sends them to the host in the form
+of an event. After the host performs the bandwidth switch, it sends an
+acknowledgment by ringing a doorbell.
 
-On hardware tested with both Delta Q50SN12072R (generic pmbus driver,
-which enters pmbus_init_common() with info->pages == 0) and Infineon
-XDPE1A2G5B, leaving the device on the PMBus broadcast page
-(PMBUS_PAGE = 0xff) causes PMBUS_CAPABILITY to return 0xff (no PEC) or
--EBADMSG (with PEC), PMBUS_STATUS_WORD to return 0xffff,
-PMBUS_STATUS_BYTE to return 0xff, PMBUS_WRITE_PROTECT to return 0xff,
-and PEC reads of PMBUS_PAGE itself to fail with -EBADMSG. On an
-unpatched kernel, binding the generic pmbus driver to Delta Q50SN12072R
-with PMBUS_PAGE = 0xff fails with "PMBus status register not found"
-(-ENODEV). In addition, PMBUS_WRITE_PROTECT on Delta Q50SN12072R is
-paged (0x80 / PB_WP_ALL on page 0 vs. 0x00 on page 1), so probing while
-left on page 1 misreads WRITE_PROTECT and exposes limit attributes as
-writable instead of read-only.
+if the host supports bandwidth scaling events, then it must set
+BW_CFG.ENABLED bit, set BW_CFG.DB_CHAN_ID to the channel ID to the
+doorbell that will be used by the host to communicate the bandwidth
+scaling status and BW_CFG.ER_INDEX to the index for the event ring
+to which the device should send bandwidth scaling request in the
+bandwidth scaling capability register.
 
-Writing PMBUS_PAGE = 0 without PEC succeeds on both chips and
-immediately restores valid PMBUS_CAPABILITY (0xb0 on Q50SN12072R, 0xd0
-on XDPE1A2G5B), STATUS_WORD, WRITE_PROTECT, and working PEC.
+As part of mmio init check if the bw scale capability is present or not,
+if present advertise host supports bw scale by setting all the required
+fields.
 
-Add pmbus_init_page() and call it in pmbus_init_common() right after
-clearing I2C_CLIENT_PEC and before reading PMBUS_CAPABILITY when page 0
-is not marked PMBUS_PAGE_VIRTUAL and (!info->pages || info->pages > 1
-|| (data->flags & PMBUS_FORCE_PAGE_CHANGE)):
+MHI layer will only forward the bw scaling request to the controller
+driver, it is responsibility of the controller driver to do actual bw
+scaling and then pass status to the MHI. MHI will response back to the
+device based up on the status of the bw scale received.
 
-- Explicit single-page drivers (info->pages == 1 without
-  PMBUS_FORCE_PAGE_CHANGE) are not touched.
-- Drivers with info->pages == 0 (generic pmbus auto-detection) are
-  covered, and any CML invalid-command fault on a non-paging chip is
-  cleared by the existing pmbus_clear_cml_fault(client, -1, true) call
-  later in pmbus_init_common().
-- Running before PMBUS_CAPABILITY while I2C_CLIENT_PEC is cleared
-  ensures PMBUS_CAPABILITY is read from page 0 and enables PEC cleanly
-  on the first pass without any PEC retry logic.
-- PMBUS_PAGE is read first; if it already reads 0, data->currpage is
-  cached as 0 without issuing a write. If it reads < 0, no write is
-  issued. Only when it reads > 0 is 0 written and verified on readback
-  before setting data->currpage = 0. Write errors (for example if
-  PB_WP_ALL blocks writes before pmbus_init_wp() runs) are ignored so
-  probe can continue normally.
+The doorbell used to acknowledge bw scale requests is taken from a new
+doorbell field in mhi_event_config.
 
-Tested (backported to 6.12 on arm64) on Delta Q50SN12072R (pmbus) with
-unbind -> PAGE=0xff -> bind (now succeeds with pec=1 and 0444 limit
-attributes) and unbind -> PAGE=0x01 -> bind (correctly latches Page 0
-PB_WP_ALL and 0444 limit attributes), on Renesas RAA228234 (isl68137)
-with PAGE=0x80 and PAGE=0xff, and on cold boot alongside single-page
-TI TPS546B25W (pmbus) and Infineon XDPE1A2G5B.
+Use workqueue & mutex for the bw scale events as the pci_set_target_speed()
+which will called by the mhi controller driver can sleep.
 
-This patch and commit message were drafted with assistance from Gemini.
+This series depends on the PCI/ASPM patches[1] that are not merged yet. They
+provide pci_force_enable_link_state() and the related ASPM helpers that are
+used to restore ASPM after link retraining. The "Always disable ASPM when
+driver requests it" patch from that series is already merged.
 
-Signed-off-by: Arthur Korn <akorn@google.com>
+This series also depends on the mhi read capability patch[2], this patch
+is not merged as there is no user to use it, we can apply it along with
+this series.
+
+To: Bjorn Helgaas <bhelgaas@google.com>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Jingoo Han <jingoohan1@gmail.com>
+To: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>
+To: Krzysztof Wilczyński <kw@linux.com>
+To: Rob Herring <robh@kernel.org>
+To: Jeff Johnson <jjohnson@kernel.org>
+To: Bartosz Golaszewski <brgl@bgdev.pl>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: mhi@lists.linux.dev
+Cc: linux-wireless@vger.kernel.org
+Cc: ath11k@lists.infradead.org
+Cc: ath12k@lists.infradead.org
+Cc: qiang.yu@oss.qualcomm.com
+
+Link [1]: https://lore.kernel.org/all/20260708-pci-aspm-fix-v3-0-6bd72451746e@kernel.org/
+Link [2]: https://lore.kernel.org/all/20260411-tsc_timesync-v2-1-6f25f72987b3@oss.qualcomm.com/#t
+
+Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 ---
-Changes since v1:
-- Split PMBUS_CAPABILITY != 0xff into Patch 3.
-- Moved page-0 check/selection before PMBUS_CAPABILITY (while
-  I2C_CLIENT_PEC is cleared) and dropped the v1 PEC retry logic, backed
-  by real-hardware measurements on Delta Q50SN12072R and Infineon
-  XDPE1A2G5B showing PMBUS_PAGE = 0xff breaks PMBUS_CAPABILITY and PEC
-  reads until PMBUS_PAGE = 0 is written without PEC.
-- Read PMBUS_PAGE first and write 0 only when the returned value is > 0.
-- Narrowed scope to !(info->func[0] & PMBUS_PAGE_VIRTUAL) &&
-  (!info->pages || info->pages > 1 ||
-   (data->flags & PMBUS_FORCE_PAGE_CHANGE)) so explicit single-page
-  drivers are untouched while generic pmbus auto-detection
-  (info->pages == 0, as used by Delta Q50SN12072R) is covered.
-- Added real-hardware verification results (6.12 backport on arm64).
+Changes in v7:
+- Split the ASPM disable/restore around link retraining out of the OPP
+  patch into its own patch, and describe it as a controller erratum
+  (Bjorn)
+- Fix typo in the disable_aspm_for_retrain comment (Bjorn)
+- Wrap pci_lnkctl2_bus_speed() kernel-doc to 80 columns and fix the TLS
+  range (Bjorn)
+- ath12k: incorporate changes from Yu Zhang to enable the PCIe generation
+  switching capability for WCN7850, to complete MHI bandwidth scaling
+- Link to v6: https://patch.msgid.link/20261119-bwscale-v6-0-9a9a715fcb46@oss.qualcomm.com
 
- drivers/hwmon/pmbus/pmbus_core.c | 43 ++++++++++++++++++++++++++++++--
- 1 file changed, 41 insertions(+), 2 deletions(-)
+Changes in v6:
+- Restore ASPM after link retraining with pci_force_enable_link_state(),
+  as a plain enable does not re-enable states disabled by
+  pci_disable_link_state() (Val)
+- Include link width in the OPP lookup: key is now (per-lane rate * width,
+  LNKCTL2 target link speed).
+- Fix pcie_set_target_speed() using a stale list cursor as the downstream
+  device when the bus has no function 0.
+- Use the unlocked ASPM helpers, as callers do not hold pci_bus_sem.
+- Move the BW scale doorbell into mhi_event_config and drop the
+  get_misc_doorbell() callback (Mani)
+- Add MHI bandwidth scaling support for ath12k (WCN7850).
+- Couple of nits (Mani).
+- Link to v5: https://patch.msgid.link/20260819-bwscale-v5-0-6dea79786b37@oss.qualcomm.com
 
-diff --git a/drivers/hwmon/pmbus/pmbus_core.c b/drivers/hwmon/pmbus/pmbus_core.c
-index 03cbabe..a423a67 100644
---- a/drivers/hwmon/pmbus/pmbus_core.c
-+++ b/drivers/hwmon/pmbus/pmbus_core.c
-@@ -3033,6 +3033,33 @@ static void pmbus_init_wp(struct i2c_client *client, struct pmbus_data *data)
- 	}
- }
- 
-+static void pmbus_init_page(struct i2c_client *client, struct pmbus_data *data)
-+{
-+	int ret;
-+
-+	pmbus_wait(client);
-+	ret = i2c_smbus_read_byte_data(client, PMBUS_PAGE);
-+	pmbus_update_ts(client, 0);
-+	if (ret == 0) {
-+		data->currpage = 0;
-+		return;
-+	}
-+	if (ret < 0)
-+		return;
-+
-+	pmbus_wait(client);
-+	ret = i2c_smbus_write_byte_data(client, PMBUS_PAGE, 0);
-+	pmbus_update_ts(client, PMBUS_OP_WRITE | PMBUS_OP_PAGE_CHANGE);
-+	if (ret < 0)
-+		return;
-+
-+	pmbus_wait(client);
-+	ret = i2c_smbus_read_byte_data(client, PMBUS_PAGE);
-+	pmbus_update_ts(client, 0);
-+	if (ret == 0)
-+		data->currpage = 0;
-+}
-+
- static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
- 			     struct pmbus_driver_info *info)
- {
-@@ -3040,11 +3067,23 @@ static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
- 	int page, ret, vout_mv;
- 
- 	/*
--	 * Figure out if PEC is enabled before accessing any other register.
--	 * Make sure PEC is disabled, will be enabled later if needed.
-+	 * Make sure PEC is disabled until page 0 is selected and
-+	 * PMBUS_CAPABILITY is read.
- 	 */
- 	client->flags &= ~I2C_CLIENT_PEC;
- 
-+	/*
-+	 * Ensure page 0 is selected before reading capability, status,
-+	 * write protect, or revision registers. Devices left on a non-zero
-+	 * or broadcast page (such as PMBUS_PAGE = 0xff) may return 0xff/0xffff
-+	 * for these registers and fail PEC reads, while still accepting a
-+	 * non-PEC PMBUS_PAGE write.
-+	 */
-+	if (!(info->func[0] & PMBUS_PAGE_VIRTUAL) &&
-+	    (!info->pages || info->pages > 1 ||
-+	     (data->flags & PMBUS_FORCE_PAGE_CHANGE)))
-+		pmbus_init_page(client, data);
-+
- 	/* Enable PEC if the controller and bus supports it */
- 	if (!(data->flags & PMBUS_NO_CAPABILITY)) {
- 		pmbus_wait(client);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Changes in v5:
+- remove pre/post_link_speed_change (Bjorn)
+- Use opp directly in pci directly to scale bw votes (Mani).
+- Use disable aspm on link retrain field in host bridge (Mani).
+- In case bw scale failure, remove workqueue etc (Mani).
+- couple of nits in mhi & pci (Mani).
+- Link to v4: https://lore.kernel.org/r/20250609-mhi_bw_up-v4-0-3faa8fe92b05@qti.qualcomm.com
+
+Changes in v4:
+- Remove leftover type case, change the function names to pre/post_link_speed_change(Ilpo Järvinen)
+- Add check's for capability read and convert le32 to cpu (Jeffrey Hugo)
+- Add macros for GENMASK & BIT() (Ilpo Järvinen)
+- Link to v3: https://lore.kernel.org/r/20250519-mhi_bw_up-v3-0-3acd4a17bbb5@oss.qualcomm.com
+
+Changes in v3:
+- Move update speed logic to pwrctrl driver (Mani)
+- Move pre_bus_bw & post_bus_bw to bridge as these are bridge driver specific ops,
+it feels to me we need to add these in the host bridge driver similar to recently
+added one reset_slot.
+- Remove dwc level wrapper (Mani)
+- Enable ASPM only if they are enabled already (Mani)
+- Change the name of mhi_get_capability_offset to mhi_find_capability() (Bjorn)
+- Fix comments in the code, subjects etc (Mani & Bjorn)
+- Link to v2: https://lore.kernel.org/r/20250313-mhi_bw_up-v2-0-869ca32170bf@oss.qualcomm.com
+
+Changes in v2:
+- Update the comments.
+- Split the icc bw patch as sepertate one (Bjorn)
+- update the aspm disablement comment (Bjorn)
+- Use FIELD_GET & FIELD_PREP instead of hard macros and couple of nits
+  suggested by (Ilpo Järvinen)
+- Create a new function to change lnkcntrl2speed to enum pci_bus_speed (Jeff)
+- Link to v1: https://lore.kernel.org/r/20250217-mhi_bw_up-v1-0-9bad1e42bdb1@oss.qualcomm.com
+
+---
+Krishna Chaitanya Chundru (6):
+      PCI/bwctrl: Set host bridge OPP around link retraining
+      PCI/bwctrl: Disable ASPM around link retraining on affected host bridges
+      PCI: Export pci_set_target_speed()
+      PCI: Add pci_lnkctl2_bus_speed() to convert lnkctl2speed to pci_bus_speed
+      bus: mhi: host: Add support for Bandwidth scale
+      PCI: qcom: Enable ASPM disabling during link retraining
+
+Miaoqing Pan (1):
+      wifi: ath11k: Add support for MHI bandwidth scaling
+
+Yu Zhang(Yuriy) (1):
+      wifi: ath12k: Add support for MHI bandwidth scaling
+
+ drivers/bus/mhi/common.h                    |  13 ++++
+ drivers/bus/mhi/host/init.c                 |  90 +++++++++++++++++++++-
+ drivers/bus/mhi/host/internal.h             |   7 +-
+ drivers/bus/mhi/host/main.c                 | 114 +++++++++++++++++++++++++++-
+ drivers/bus/mhi/host/pm.c                   |  10 ++-
+ drivers/bus/mhi/host/trace.h                |   7 ++
+ drivers/net/wireless/ath/ath11k/mhi.c       |  29 +++++++
+ drivers/net/wireless/ath/ath12k/hw.h        |   1 +
+ drivers/net/wireless/ath/ath12k/mhi.c       |  16 ++++
+ drivers/net/wireless/ath/ath12k/mhi.h       |   2 +
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c  |   1 +
+ drivers/net/wireless/ath/ath12k/wifi7/mhi.c |  12 +++
+ drivers/net/wireless/ath/ath12k/wmi.c       |   3 +
+ drivers/net/wireless/ath/ath12k/wmi.h       |   1 +
+ drivers/pci/controller/dwc/pcie-qcom.c      |   2 +
+ drivers/pci/pci.c                           |  16 ++++
+ drivers/pci/pcie/bwctrl.c                   |  66 +++++++++++++++-
+ include/linux/mhi.h                         |  11 +++
+ include/linux/pci.h                         |   2 +
+ 19 files changed, 395 insertions(+), 8 deletions(-)
+---
+base-commit: d270647637bdd5c3b0f1a145f17127483f075b09
+change-id: 20260813-bwscale-4337905a61a5
+prerequisite-message-id: 20260708-pci-aspm-fix-v3-0-6bd72451746e@kernel.org
+prerequisite-patch-id: 88006da4a3c4d94facb6ff3cb8e47269fb3e5636
+prerequisite-patch-id: e9132f8e053568f4259ae33a5f0dfa7d14f6bb43
+prerequisite-patch-id: 034cbc5c4004f7384122e454edaf10118495bb1c
+prerequisite-patch-id: 3f415cab42569c0fd8d88d3de9775a57b719f82e
+prerequisite-patch-id: ba94f33f11b19e08820dee482209dd1ba0d57523
+prerequisite-patch-id: 060f698bfdb0e16c64735abd90e21f699f975ece
+prerequisite-patch-id: 0451e6b0527b17f006d6649158abef8ae9010170
+prerequisite-patch-id: c7e7e403930415790a6075778b9c4851629f54d5
+prerequisite-message-id: 20260411-tsc_timesync-v2-1-6f25f72987b3@oss.qualcomm.com
+prerequisite-patch-id: 898bad65110d5bb8a51ebadebc00d21b0c0eddee
+prerequisite-patch-id: 927a45a5a418489c14481413149cd37840019354
+prerequisite-patch-id: 927b714345dfaeecc74ab17645bd73c62a0ed51d
+prerequisite-patch-id: 607cbbae4ab145955ba10db4c0eb2ec507c476c2
+prerequisite-patch-id: 3eeed070306fd8e1dd9a2edc11eaa91ea3cc9115
+prerequisite-patch-id: 77a89f3deee3b2a415c008fa533f3faab7e709ad
+
+Best regards,
+--  
+Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
