@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661293;
-	b=T9Hn8fUinVHBIuiah3qmYWh0nV4i3GZUt36PRi31GgA7xgIRkvNEzPR+7AxnmwdGCtXD
-	 QMRWn8c88/Bddh3P94skrhXtr/jno05DyoNTFIkB3RFelCrWFUvmXpYBb42SL2/5orzZ/
-	 DJhxXAGhY0OHQeTvAWUgU0ONf2Mky6ILADAeK1xePXQ1nW9N7S72u60ewSfswim+niy4n
-	 sM2k5m9TXEQ6QCJjE/HjEd9E92O8mku5zYA8gHgHctv86+zCZ6zGOe0YA24fRF1tzkBL7
-	 I1j+vv8xXfBEnmeKRfHByan2Gxe1Te6N2ZdwVLok+qnB6TsVIgcVgQz7Gd9OeqyTbjA==
+	t=1797661290;
+	b=y+NvJRhcb619+8XdplqJrul3EZjVH6Gus0v7c0vfUJsygow+eQijzt0K2+ZYVUSk4drZ
+	 TR0YXNX6CT7ttjzk50ZjHuoy4wF+3W8wJnTvWHxBVWM+OpwYekWDNXckge+5QogdXc735
+	 Hfwf69/mnfx+xnZbYFIrCCTNm4Ljrhpjd0zVRYY6HQveYT234D/t7wzTn+bhdK468vjYu
+	 B1fWCvbPxGUlY0zwE24jBGxPfLat7WWEfKDH9gqhrCPGD5NF6G/PD2js9WKMDrJcdQ6xi
+	 fc7BYnX1XuCuUbiTPVQAEocFIp75+c8uftYPLsZFMMhWJ83GoqhjfHjZgaD8FxEMvSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=iaiyvFEtmuOua2ppg1yC2Ygba/CXbrX9UzhNSjTKblI=;
-	b=Ek8RcYgE5wrafTVXdl4Vy8nbzMdkaivvVkkhoVVHgJj4IOUnNlz3yYqfEaTMIXL2s+O/
-	 Bf40Os2i1FYqPqQuk61COA2ElDy14oNyOTr4AoduG+pc5e1etysR0usTDwI6Pzjs1gwe7
-	 M88pfNQj57GhcfvjwoGVRgvWJeocZjJERm6h6PdQSEV4hYFoQUHUymJOOTu1xtd0UIw5x
-	 SiHMMPCGIdHemzRx0vTVOck+po2FO3fLglZNQvElgTYP/e5bp2vPc51TtiN3gNp0XCFZ9
-	 Q4HOq3Zk10/1QQA2Sy/AI50IfT4cG8wAZr32mD2MTVOIFVymHkaAp7xhfJorEgx5D4g==
+	bh=ANQnqLYJ6lwx/Vvls3e8zREVISpmmRaynlBj8G2fGcQ=;
+	b=l+iTIos6AKyOOHZ0SnuWEdiz81i1EJcMcuu49UirBewcUlDmk0o8h2XcaQ7r3Z/nHt6U
+	 fuRiOo0GFXVovpZ3cOB5uRgeMneQWZ4yWqBzJWq8i2j1WLRu1xAnvjLvtrd/oXkjw2Gbb
+	 b1P8uIQ2H1qM8pQRCIeai7aeMVZ5EsRQsVw9BHl5BxU5bB92sOfqjHbS+wIDVpKGqDqjc
+	 elxAZpLJ4uwMpTCgj7Pm1+ATjwtzh25NXjkz7B/DqzhEmitw4+P+YmPvofZyeA0RZSLDN
+	 85ynGuT8XSoW3FAnaDCBTb4h5ayqzhQ5cSZyYhjGHjiwRrjcXs1Sv0ZESwMUa+xs6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hv5eJk6I;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E2wmS+l1;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652C760A2607
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:21:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 652C760A2607
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DC5606A33B
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73DC5606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rdbabiera.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hv5eJk6I
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f03a137f6aso25979495ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:21:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E2wmS+l1
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso3020269a12.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:21:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797661292; x=1798266092; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797661290; x=1798266090; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iaiyvFEtmuOua2ppg1yC2Ygba/CXbrX9UzhNSjTKblI=;
-        b=Hv5eJk6IZFyvSJoXqwpcAW6HfrSJzFEiPU/bvLLPkU9/0ALZ48f+v4zPmBllTAG6be
-         C6TXrjQll7ut7WC7+JSukl3wYBZ9O+9XpN/0dgR/6Ux5kRWE3gPRxGfeWU4kGdk4rptb
-         mzrwf5emW8vSGht5RwC2cL1AgpzXAsJw3kUiBStTbNKp9eOt2zlP2I0diKXe0pL60UwD
-         MLE5mqulan9ppFmGm9+aanOxYAMO46+ByE+Lx+Hm4IdwTfhHYS2QUhbGJX+TdIKv7iu6
-         7zojOMIrujAxDUtsA5yaIYWeddQam8Ygq/Z64WdNUiWs044eIJ2Ht8urG+zPzqMEjG7B
-         eD8g==
+        bh=ANQnqLYJ6lwx/Vvls3e8zREVISpmmRaynlBj8G2fGcQ=;
+        b=E2wmS+l1EtEVCR20bLvx7PqIJC+2yW8D5ZTli6hHw+aWkuqMftzRnZdI+576czeW71
+         74GMfOZ29+eg76YcJZYCSjam58exBObXKeIyI+reGhIIVLDHFF1f6Kc40z6rZ+vG7voI
+         t/t/2FHDQ3mo7Xb+zzUhTnusxYjHwsWRuMBAoKYfsGOwFDImmPBYS0JGxqJDty6RtTgm
+         klY9KDc5fsdO020bnvRBkpGmDvkjio+xVNcfROs/LSu5P+sEnVX6LB1NWECSxcuyn348
+         pfR49zP8HdqGpM5u+3JxXqJ+uTasq66vqefowjdTfU1235CPTSJzFhijZWp+3uelja1k
+         4nbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797661292; x=1798266092;
+        d=1e100.net; s=20260707; t=1797661290; x=1798266090;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iaiyvFEtmuOua2ppg1yC2Ygba/CXbrX9UzhNSjTKblI=;
-        b=1bew22DKWHIweEW7RySkSl0+7m9DmZQNP42CRRmgj0NJUoTc+P5kkSzau61IglnD5Q
-         BPlKsfy+nZeyjif/tccgwa1nSZPr048wz64plciBSDpq9/UI4umrVREDRhuor5ei4naH
-         MTeD7QslGCd+TqUdWvLhiPSqBuuvCtQDDUalUD/g9Mj1SbLj3qVy7RnIUyeIY3Vfxyuc
-         zvwo3setuVYNsTsHMDSfAeBDhrEpBHwg7C+5tYRvMe3SLamZ5ZBuMcFNbVrlcBrEgUxA
-         Ss5mvleFS4HwpsYBig44FQEXjPzKJEWnjxO7D3eRP2bBNm9uF+91vMhR3usyk5r39Mok
-         3wPw==
-X-Forwarded-Encrypted: i=1; AL+hErEHCZm5KBvpmJ6O0bZaKZVD+Em4+tddeuRrDFkn5uJS6zl8r7VIJ+GYTNZPeygDpOxhDkLVjzR17Ohj+EE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqkrmLDFQ6vYqcH8plzdTbzQA95ffmlg/zJrmwVnOUT2ezhzoP
-	HTA59+F2BWgxWweY+ZIcVM1OYyQO29HyyUK/CrlYNQ8Wj6Qndhwfqr9xFdZxgcFkpOlCZ3nGCBn
-	MG/Q2JlCUpYUWfPwUgw==
-X-Received: from plxm11.prod.google.com ([2002:a17:902:db0b:b0:2f5:3bb2:19f3])
+        bh=ANQnqLYJ6lwx/Vvls3e8zREVISpmmRaynlBj8G2fGcQ=;
+        b=ffe6OvkP4G0EcAyKgoCsTy0YKAQjvabViYYUj6/2xYecwgRBSfFUdmKMvTP4lWeBKr
+         pRtHSWFju0zNzh1YrEonCQ8pnsxPasK/cGhfa92H/TWtcKQ8dMzXjlV25CFPl/61D4sr
+         sg/Tp3+7O6p03a1udDXvSwdOnhreBMvK/dw9XLKyM/S8Z581mBQQ5Q+CgUgj9kTZBNfA
+         Fyvlbty+H+nQ5MtbfDo3p3SiI89sYYsow7sYGafNcWovWGq/qUDGuwFmrLFSrM3s1VFJ
+         bnxoetzaCXnxLeJL7HHUuzf9M8HPY5h3enr7vrLVOazRzjFoqMxYZTU4/2AOhx2A7+Cl
+         slQg==
+X-Forwarded-Encrypted: i=1; AL+hErEPibZpKBckyHDdcPihW5+vRgsYK3W/K6Q5lfysYa78y2XMJfDIcWJYvYfLebiqaP4/WVvCBX3aBqIeLiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7RoXJjw4B/BB+csz48rHJlx3V4jJyx41ggGQlxkIv2lQjCfPL
+	ITn6XQ4yrLjQO7I8/ZlkBvEi0jXkE/zINQ/QiNdfvFsh8vZJf4apPCjjiB4Hb6h1iTAkSQaHiIh
+	PGKgbuUCH/22SIwrFlQ==
+X-Received: from pfbi17-n2.prod.google.com ([2002:a05:6a00:a511:20b0:89f:d3bc:a1ad])
  (user=rdbabiera job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:ce10:b0:2f5:837c:f95d with SMTP id d9443c01a7336-2f58cca1a79mr7186235ad.13.1797661291472;
- Fri, 18 Dec 2026 22:21:31 -0800 (PST)
-Date: Sat, 19 Dec 2026 06:21:22 +0000
+ 2002:a05:6a00:28c5:b0:8e2:de49:804d with SMTP id d2e1a72fcca58-8f2460a2d55mr606344b3a.31.1797661289568;
+ Fri, 18 Dec 2026 22:21:29 -0800 (PST)
+Date: Sat, 19 Dec 2026 06:21:20 +0000
 In-Reply-To: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,15 +81,14 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261219062115.3928958-9-rdbabiera@google.com>
 X-Developer-Key: i=rdbabiera@google.com; a=openpgp; fpr=0B74D21BCA57BD40083A73A0DB00FC8CD80B20A1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9722; i=rdbabiera@google.com;
- h=from:subject; bh=ZrDTmTOOYjJCmSUsUiTji7p5iNS3rJLAk+4AYrwVG7Y=;
- b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlOLOXrvcUtQsOveAwATLf+ud4rS8c1MZ5Nd01/84L
- TRD5nl4RykLgxgXg6yYIgt3ySXpU+F7HTisihfAzGFlAhnCwMUpABPxNWNkeN3GWr8uqqE/0blT
- o+Hta7aXJ5/JaG1o/bbNffvSu4vuMzIy/H8ds1nbK/drZYVoqFZEWpS61vUbHo4switVr8Q8M2P iBQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2610; i=rdbabiera@google.com;
+ h=from:subject; bh=/ciwnCP/qKzPz9hSQzP2h8lW2WzVDZPg12N9cbyEbRQ=;
+ b=owGbwMvMwCV2m+FPzw1uhYWMp9WSGLLVlGIDmzNq5B/bbW7gv8fmlSrm+d3FT5H1S0+yq1Pbx
+ IvWF9U6SlkYxLgYZMUUWbhLLkmfCt/rwGFVvABmDisTyBAGLk4BmMjVawz/A3fPCzc+9oi5j7n/
+ oLXRbg9ttwf7qiJfrvOcVnbPzGVlMCPDT/5ZR/bd/W1++I/SAsW99tt43YXEC1PrlDO0zcIjP7p wAwA=
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261219062115.3928958-15-rdbabiera@google.com>
-Subject: [PATCH 6/7] phy: google: Add USB3 API for the STAR 6887553 DWC3 soft
- reset workaround
+Message-ID: <20261219062115.3928958-13-rdbabiera@google.com>
+Subject: [PATCH 4/7] usb: dwc3: Split out and export dwc3_enable_usb3_susphy()
 From: RD Babiera <rdbabiera@google.com>
 To: gregkh@linuxfoundation.org, Thinh.Nguyen@synopsys.com, 
 	mathias.nyman@intel.com, vkoul@kernel.org, peter.griffin@linaro.org
@@ -100,300 +99,88 @@ Cc: andre.draszik@linaro.org, tudor.ambarus@linaro.org,
 	linux-kernel@vger.kernel.org, RD Babiera <rdbabiera@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On DWC_usb31 2.10a and earlier, a controller soft reset can break the
-controller's handshake with the ComboPHY Type-C Assist (TCA) block,
-causing TCA mode switches to fail (Synopsys STAR 6887553).
+From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 
-Map the already-defined "usb3_core" register region and export three
-workaround helpers for the DWC3 glue:
+A glue driver may need to control the usb3 phy suspend without
+touching the usb2 phy, for example to keep the usb3 phy out of suspend
+across a soft reset. Split the usb3 part out of dwc3_enable_susphy()
+and export it.
 
-- google_usb3_phy_mplla_force_off(): force the MPLLA off via its enable
-  override and poll until it turns off.
-- google_usb3_phy_mplla_override_release(): release the override and
-  hand the MPLLA back to the PHY.
-- google_usb3_phy_set_ss_rxdet_disable_override(): enable or disable
-  overriding ss_rxdet_disable to 0 to mask the TCA request.
-
-Enable the ss_rxdet_disable override during USB3 PHY init as well so it
-stays masked until the glue releases it after a reset. The helpers may
-be called from atomic context (under xhci->lock), so they do not sleep
-or take phy_mutex.
-
+Signed-off-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 Signed-off-by: RD Babiera <rdbabiera@google.com>
 ---
- MAINTAINERS                        |   1 +
- drivers/phy/phy-google-usb.c       | 146 +++++++++++++++++++++++++++++
- include/linux/phy/phy-google-usb.h |  38 ++++++++
- 3 files changed, 185 insertions(+)
- create mode 100644 include/linux/phy/phy-google-usb.h
+ drivers/usb/dwc3/core.c | 22 +++++++++++++++++++++-
+ drivers/usb/dwc3/glue.h | 10 ++++++++++
+ 2 files changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3839407e89f7..7d559f6a290c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11434,6 +11434,7 @@ F:	drivers/soc/samsung/gs101-pmu.c
- F:	drivers/phy/samsung/phy-gs101-ufs.c
- F:	drivers/usb/dwc3/dwc3-google.c
- F:	include/dt-bindings/clock/google,gs101*
-+F:	include/linux/phy/phy-google-usb.h
- K:	[gG]oogle.?[tT]ensor
- 
- GPD FAN DRIVER
-diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-index 2acdb2b0e534..d441c4c4a985 100644
---- a/drivers/phy/phy-google-usb.c
-+++ b/drivers/phy/phy-google-usb.c
-@@ -8,6 +8,7 @@
- #include <linux/bitfield.h>
- #include <linux/cleanup.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
- #include <linux/kernel.h>
-@@ -16,6 +17,7 @@
- #include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/phy/phy.h>
-+#include <linux/phy/phy-google-usb.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
-@@ -60,11 +62,25 @@
- #define TCA_CTRLSYNCMODE_CFG1_OFFSET 0x24
- #define TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL GENMASK(19, 0)
- #define TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL_100MS 0x1e85
-+#define TCA_CTRLSYNCMODE_DBG2_OFFSET 0x30
-+#define TCA_CTRLSYNCMODE_DBG2_CTRL_IF_OVRRD_EN GENMASK(11, 0)
-+#define TCA_CTRLSYNCMODE_DBG2_CTRL_IF_OVRRD_VAL GENMASK(27, 16)
-+#define CTRL_IF_OVRRD_SS_RXDET_DISABLE BIT(3)
- #define TCA_PSTATE_0_OFFSET 0x50
- #define TCA_PSTATE_0_UPCS_LANE0_PHYSTATUS BIT(8)
- 
-+/* USB3_CORE */
-+#define SUP_DIG_MPLLA_OVRD_IN_0_OFFSET 0x12
-+#define SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_VAL BIT(0)
-+#define SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_EN BIT(1)
-+
-+#define SUP_DIG_ASIC_OUT_0_OFFSET 0x98
-+#define SUP_DIG_ASIC_OUT_0_MPLLA_STATE BIT(1)
-+
- #define GPHY_TCA_DELAY_US 10
- #define GPHY_TCA_TIMEOUT_US 110000
-+#define GPHY_MPLLA_DELAY_US 10
-+#define GPHY_MPLLA_TIMEOUT_US 10000
- 
- enum google_usb_phy_id {
- 	GOOGLE_USB2_PHY,
-@@ -158,6 +174,7 @@ struct google_usb_phy {
- 	unsigned int usb2_cfg_offset;
- 	void __iomem *usbdp_top_base;
- 	void __iomem *usb3_tca_base;
-+	void __iomem *usb3_core_base;
- 	struct google_usb_phy_instance *insts;
- 	/*
- 	 * Protect phy registers from concurrent access, specifically via
-@@ -225,6 +242,22 @@ static int wait_tca_xa_ack(struct google_usb_phy *gphy)
- 	return ret;
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 504f266f1af4..f9bd11cb851e 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -125,7 +125,7 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
+ 	return 0;
  }
  
-+static void set_ss_rxdet_disable_override(struct google_usb_phy *gphy, bool ovrd_en)
+-static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
++static void __dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable)
+ {
+ 	u32 reg;
+ 	int i;
+@@ -141,6 +141,20 @@ static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+ 
+ 		dwc3_writel(dwc, DWC3_GUSB3PIPECTL(i), reg);
+ 	}
++}
++
++void dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable)
++{
++	guard(spinlock_irqsave)(&dwc->lock);
++
++	__dwc3_enable_usb3_susphy(dwc, enable);
++}
++EXPORT_SYMBOL_GPL(dwc3_enable_usb3_susphy);
++
++static void dwc3_enable_usb2_susphy(struct dwc3 *dwc, bool enable)
 +{
 +	u32 reg;
-+
-+	reg = readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_DBG2_OFFSET);
-+	if (ovrd_en)
-+		reg |= FIELD_PREP(TCA_CTRLSYNCMODE_DBG2_CTRL_IF_OVRRD_EN,
-+				  CTRL_IF_OVRRD_SS_RXDET_DISABLE);
-+	else
-+		reg &= ~FIELD_PREP(TCA_CTRLSYNCMODE_DBG2_CTRL_IF_OVRRD_EN,
-+				   CTRL_IF_OVRRD_SS_RXDET_DISABLE);
-+	reg &= ~FIELD_PREP(TCA_CTRLSYNCMODE_DBG2_CTRL_IF_OVRRD_VAL,
-+			   CTRL_IF_OVRRD_SS_RXDET_DISABLE);
-+	writel(reg, gphy->usb3_tca_base + TCA_CTRLSYNCMODE_DBG2_OFFSET);
++	int i;
+ 
+ 	for (i = 0; i < dwc->num_usb2_ports; i++) {
+ 		reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
+@@ -153,6 +167,12 @@ static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+ 	}
+ }
+ 
++static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
++{
++	__dwc3_enable_usb3_susphy(dwc, enable);
++	dwc3_enable_usb2_susphy(dwc, enable);
 +}
 +
- static int program_tca_locked(struct google_usb_phy *gphy)
- 	   __must_hold(&gphy->phy_mutex)
+ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
  {
-@@ -392,6 +425,12 @@ static int google_usb3_phy_init(struct phy *_phy)
- 	set_pmgt_ref_clk_req_n(gphy, true);
- 	struct google_usb_phy *pmgt_ref_clk_req_dev __free(pmgt_ref_clk_req_n) = gphy;
- 
-+	/*
-+	 * STAR 6887553: mask Type-C requests until the first controller soft
-+	 * reset has completed
-+	 */
-+	set_ss_rxdet_disable_override(gphy, true);
-+
- 	ret = clk_bulk_prepare_enable(inst->num_clks, inst->clks);
- 	if (ret)
- 		return ret;
-@@ -472,6 +511,107 @@ static const struct phy_ops google_usb3_phy_ops = {
- 	.power_on	= google_usb3_phy_power_on,
- };
+ 	guard(spinlock_irqsave)(&dwc->lock);
+diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+index a3c8d339f050..73c60525e74c 100644
+--- a/drivers/usb/dwc3/glue.h
++++ b/drivers/usb/dwc3/glue.h
+@@ -163,6 +163,16 @@ void dwc3_gadget_exit(struct dwc3 *dwc);
+  */
+ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable);
  
 +/**
-+ * google_usb3_phy_set_ss_rxdet_disable_override - control ss_rxdet_disable override
-+ * @_phy: initialized USB3 PHY
-+ * @ovrd_en: true to override ss_rxdet_disable to 0, false to release it
++ * dwc3_enable_usb3_susphy - Control SUSPHY for all USB3 ports
++ * @dwc: Pointer to DWC3 controller context
++ * @enable: True to enable SUSPHY, false to disable
 + *
-+ * Part of the Synopsys STAR 6887553 workaround. Hold enabled across a
-+ * controller soft reset to mask TCA requests.
-+ *
-+ * Context: Any context.
-+ * Return: 0 on success or if @_phy is NULL.
++ * Enables or disables the USB3 PHY SUSPEND for all available ports.
++ * It takes dwc->lock internally.
 + */
-+int google_usb3_phy_set_ss_rxdet_disable_override(struct phy *_phy, bool ovrd_en)
-+{
-+	struct google_usb_phy_instance *inst;
-+	struct google_usb_phy *gphy;
++void dwc3_enable_usb3_susphy(struct dwc3 *dwc, bool enable);
 +
-+	if (!_phy)
-+		return 0;
-+
-+	inst = phy_get_drvdata(_phy);
-+	gphy = inst->parent;
-+
-+	set_ss_rxdet_disable_override(gphy, ovrd_en);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(google_usb3_phy_set_ss_rxdet_disable_override);
-+
-+/**
-+ * google_usb3_phy_mplla_force_off - force the ComboPHY MPLLA off
-+ * @_phy: initialized USB3 PHY
-+ *
-+ * Part of the Synopsys STAR 6887553 workaround. Call before asserting the
-+ * soft reset and undo with google_usb3_phy_mplla_override_release().
-+ *
-+ * Context: Any context.
-+ * Return: 0 on success or if @_phy is NULL, or -ETIMEDOUT on timeout.
-+ */
-+int google_usb3_phy_mplla_force_off(struct phy *_phy)
-+{
-+	struct google_usb_phy_instance *inst;
-+	struct google_usb_phy *gphy;
-+	u16 reg;
-+	int ret;
-+
-+	if (!_phy)
-+		return 0;
-+
-+	inst = phy_get_drvdata(_phy);
-+	gphy = inst->parent;
-+
-+	reg = readw(gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-+	reg &= ~SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_VAL;
-+	reg |= SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_EN;
-+	writew(reg, gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-+
-+	ret = readw_poll_timeout_atomic(gphy->usb3_core_base + SUP_DIG_ASIC_OUT_0_OFFSET,
-+					reg, !(reg & SUP_DIG_ASIC_OUT_0_MPLLA_STATE),
-+					GPHY_MPLLA_DELAY_US, GPHY_MPLLA_TIMEOUT_US);
-+	if (ret) {
-+		dev_err(gphy->dev, "wait for mplla off timed out\n");
-+		return ret;
-+	}
-+
-+	/* Let the MPLLA settle before the controller reset is asserted */
-+	udelay(10);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(google_usb3_phy_mplla_force_off);
-+
-+/**
-+ * google_usb3_phy_mplla_override_release - hand the MPLLA back to the ComboPHY
-+ * @_phy: initialized USB3 PHY
-+ *
-+ * Part of the workaround for Synopsys STAR 6887553. The DWC3 glue calls this
-+ * once the controller soft reset has been initiated.
-+ *
-+ * Context: Any context.
-+ * Return: 0 on success or if @_phy is NULL.
-+ */
-+int google_usb3_phy_mplla_override_release(struct phy *_phy)
-+{
-+	struct google_usb_phy_instance *inst;
-+	struct google_usb_phy *gphy;
-+	u16 reg;
-+
-+	if (!_phy)
-+		return 0;
-+
-+	inst = phy_get_drvdata(_phy);
-+	gphy = inst->parent;
-+
-+	reg = readw(gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-+	reg &= ~SUP_DIG_MPLLA_OVRD_IN_0_MPLLA_EN_OVRD_EN;
-+	writew(reg, gphy->usb3_core_base + SUP_DIG_MPLLA_OVRD_IN_0_OFFSET);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(google_usb3_phy_mplla_override_release);
-+
- static struct phy *google_usb_phy_xlate(struct device *dev,
- 					const struct of_phandle_args *args)
- {
-@@ -570,6 +710,12 @@ static int google_usb_phy_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(gphy->usbdp_top_base),
- 				    "invalid usbdp top\n");
- 
-+	gphy->usb3_core_base = devm_platform_ioremap_resource_byname(pdev,
-+								     "usb3_core");
-+	if (IS_ERR(gphy->usb3_core_base))
-+		return dev_err_probe(dev, PTR_ERR(gphy->usb3_core_base),
-+				    "invalid usb3 core\n");
-+
- 	gphy->usb3_tca_base = devm_platform_ioremap_resource_byname(pdev,
- 								    "usb3_tca");
- 	if (IS_ERR(gphy->usb3_tca_base))
-diff --git a/include/linux/phy/phy-google-usb.h b/include/linux/phy/phy-google-usb.h
-new file mode 100644
-index 000000000000..323616715f6a
---- /dev/null
-+++ b/include/linux/phy/phy-google-usb.h
-@@ -0,0 +1,38 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * phy-google-usb.h - Google USB PHY interface for the Tensor DWC3 glue
-+ *
-+ * Copyright (C) 2026, Google LLC
-+ */
-+
-+#ifndef __PHY_GOOGLE_USB_H
-+#define __PHY_GOOGLE_USB_H
-+
-+#include <linux/errno.h>
-+#include <linux/types.h>
-+
-+struct phy;
-+
-+#if IS_ENABLED(CONFIG_PHY_GOOGLE_USB)
-+int google_usb3_phy_set_ss_rxdet_disable_override(struct phy *phy, bool ovrd_en);
-+int google_usb3_phy_mplla_force_off(struct phy *phy);
-+int google_usb3_phy_mplla_override_release(struct phy *phy);
-+#else
-+static inline int google_usb3_phy_set_ss_rxdet_disable_override(struct phy *phy,
-+								bool ovrd_en)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int google_usb3_phy_mplla_force_off(struct phy *phy)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
-+static inline int google_usb3_phy_mplla_override_release(struct phy *phy)
-+{
-+	return -EOPNOTSUPP;
-+}
-+#endif
-+
-+#endif /* __PHY_GOOGLE_USB_H */
+ /**
+  * dwc3_set_prtcap - Set the USB controller PRTCAP mode
+  * @dwc: Pointer to DWC3 controller context
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
