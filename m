@@ -1,93 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797709061;
-	b=HIP3YtRE4Hlyisg2M06QccU5Bk25XFHsQ3EctPYnAGZkg4YiCg41JtkUFXhVyZiDTM5m
-	 hKOb2miSf0w73oB0H3E/o5002FEZUcUSjn2wmtQlmALlVw2ucF3inil9JQE8oO5h05+J/
-	 MdrIhji0nlLkC2D7ncHKxUh/LwTGCPXilLXaSlC+ahuIiq/Mj3GSPMjjVj+aPmTB5W9vp
-	 uHVF6aCeTQbcUiJiavV3PQbMnSV3vgWeWJCoJ/Ia5FS5XD9+N8vhqSac36BnqQXhcBdQn
-	 mRRbPvOZK+7o8Zv4BNPiqRnwHL69SM/lol6NNbeqi1Eiq4Ov4w+AJDHCYnha8GxCwwg==
+	t=1797709192;
+	b=h01LScG4SBAZEOpCYLfPPvjiQJGtMg7ZpbfWUSIevwCa/fU+zCFPrsdd+UCQAil6gWbq
+	 Wo5qcGXWLwkvSiaYZIoRU2OVU+B+s8qZ8UdIvZ6mumMdZtfRMxU5hgwgWfPsyS3X+Jbqw
+	 D/qItv4p+bRgWoMplPJCrUeGM0E1bdo3oc+JtdwaJBfSSLgpwbR18EfSw84MRD69c7T5m
+	 fW5RXIA2bZeYtimlcyPm5Ap/S4KxTh9EJ1SIsPjUQaOlS70gVsKOtqgYGc0cfVy1OjUj7
+	 LbidLtveb7UL4rMsUWxfMJE4GR1DmVikRT6HIa5XbfgUMVMg0Z0tTDaXXmnSVNFvYng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797709061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797709192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=v24JwFPtfoYa1667VatWlb+2ZtIpTqNu15CbapRkKyc=;
-	b=Atbm6RynBSKCQD97aGbO8/gvPMq+a0wERujNosdQw0sWBoks68G09Er0thuIrytURrjO
-	 +5moXM7CboobHJLcmLGaKX7sUOK8+3rUwSPxKzgKJosQ/TVu4cXM3INv+cOkhqXOMlm0S
-	 3NQ367EQY97yDwFQKLjh7JMxW/lEe2r95/Cj5VzJPBRGD7U/lxBfQ7GZW59u/6UN+nJue
-	 PZOU0E0GxkU25FiB4Ir0iviN8cQeJdmwGCfXIP3BPLSX679loyg01QhQIUzTc5s2+hTvm
-	 3PCMKwBPoTTFgiwW3kZPPdyIOgHpyS6RWQyLQtoaiRMJA/hPMbN/SnTkU+8mkh6YN/A==
+	bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+	b=5HkjaF1r0yWoRlQCH1t1e4vQyWaCASWNUzudZwSXuQxnA2PzaoXwRnCi2FDiStvMYao9
+	 tgYZDS4sJyZTgjR1wyAjgY5h0q8Fry4dvPt/gVLwz0VVJayn7fEDMRrR3T9l/Al3+WBGu
+	 YHMI7k4YJj4neYe76nvC1VPCR98nCq5MA6BtGOHnojtQ1ITIbrtCTt2fTFD29JXuw/Ihh
+	 uSWceDZ0mQLy8//+T8/4DOvJgHBRCApLY+RggomOEZW8IIBqGYbtWixkjrJovDr5jED00
+	 n/QMBVWH8Aq7e36MPOysaGGLpZhGQJMS0r/neyXGwfjtgWAIkZ0gcSMPlhdLVj14m6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRAIgzCc;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVuvHtMo;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E274606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 19:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E274606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A5C606A334
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 19:39:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A5C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CRAIgzCc
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f11b4d6484so4507475ad.3
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:37:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVuvHtMo
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a43c0b706so4931393eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797709061; x=1798313861; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797709190; x=1798313990; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v24JwFPtfoYa1667VatWlb+2ZtIpTqNu15CbapRkKyc=;
-        b=CRAIgzCcR73qa2gR7HtY245ZFL/lowiKNwux4cZvHbVSibbLJZaHKXy7uEEF4sRs9P
-         qLvKIa6hnqYHTwJlB0dtBM6y1ENfb2M/MBwLVuEllNszPZcOyJYKC72RK9duOVpUA8Xs
-         edch9O42g/pUtniek3KtXOALwUm3XDtRI9vw56/x2xswpcibLJrmLLF2omovZ9N/EF28
-         qa9V97il9Xs+BlQ46tnu3WXCWjacZrx7mv5Su7bb2hH1rNFpFPXncUJ/LQqu1HmkTz+J
-         rr1wzfRMx3NPUpqtYqlt9wXDphpq2N/mqTG1hUQmlWrxQ15HoMqBMvSiYgLwPEnNs8ls
-         TRvA==
+        bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+        b=oVuvHtMo2WFYJdPaxYESVAzMIrwbZWxr83OfUXPfhGBQuu3IxyKkWJmlzekscsh86K
+         EtssnM78cqDs54jNVbda2LAPBtWPhw6k8PTIaX+k432utKoblKXPO3PTbTMDuVSHwZ6+
+         GMjiNuF4aqiJMZ0uep/QmwH0blCcWcIGRJw3KzRRhgicJeF8pgjO1Qfz/biWcbMppq0O
+         YWPBPIDtPcALq2YANeB387KOWNa9RgeFIdgdZCNj2ZqF6ggstaLQvky4cRQKRmhGABov
+         dHsad2NAe40grVMBmFe7XQxuDkMVHrfLLmhFuyBmMa3sSccSgImCboJChE3yzAG0aYwN
+         enVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797709061; x=1798313861;
+        d=1e100.net; s=20260707; t=1797709190; x=1798313990;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v24JwFPtfoYa1667VatWlb+2ZtIpTqNu15CbapRkKyc=;
-        b=ZSxFPNZLW2qPcSuWo8rUAQ2jmsmc63QHRyQDANKgeabR+4YOvu/FAdf5g2iP9XKVQ4
-         0t9bFde1XwoNJM6TxG6/SG5QZ8i7PaMHEI8cWM4UfPK2F8n/C+3TY7/U7tBh3yROq8aR
-         5FbcUXGN2ON9vlT8qGQbkoRI5f8pT5YW1b+IaB5/E0SR/7UHGVlCE5GfJGWVwcPMp9Wt
-         LvIvHp1ItSp9W9DaclLrDSgYZVm6BRJcRdK4evhRsUHM95/blVK8cmpU74y2Wrbd/Gip
-         CjppxfOCkF/XkZ6SwjYyshEjiKC4iRnRm+XOnLZqSTXNLZb8FfyePxY7APUb5L7ILXbs
-         1VSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGoo4VjtqtJduxu48GsNnRA+zYcYzQT2HBcWRE8BjLwJDFFUzWYHXfBvt+JD+NEnD/8r3sMOIt9EFzsEFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjme1lBvi4EAskeyIOdjaali6kB2QIphiSKesWzsfhkTLjvaLk
-	d6dB1rQJkCT/mHJ3Z0KBp7CSOEke+KjpSXKk4cJyGJmnzellVXRD1+pQ
-X-Gm-Gg: AZFdTZexzamOY62oSg0UM5bKlIFYHw6woCweXZp44mN7Y0wQ9VR0pgyqxBw0/IAmZNd
-	jrPT7zkFFvUN7NbhToCv609d/WF7yqwd7I5pFNBTlSmFwpNPxQM8GksGj6RSEbvlRjnUw3VXcuX
-	ztX2+tWsL9IYob9Re1zIwN+Y9uQ/pZotBThnk6nqiEALxh+fysuPQ9HjgRypGf7/0O3Kgplo+xu
-	LPvdXpuHPM1uT+FRMSmWAqe9VwirV44bTynfn9zXX/eM3y+Hqc9QWVQegLHMuH3Sg8VQFRr/bMb
-	rO/m8Lgjsbm+Rg4gdkdXb0Or/34aO+XxGbkZAlBLlJKwi/wrwuqhLiJA5ml5846+rV2imjUfHoa
-	8Bvazs2a2CZolfa2iYPpzKDRy4r2RuUbW5ByorLI3KANH514JRTbkNHmhxJoSkyRP+Nd6x2M9VP
-	dVgMw3q6BDFIX37McRV8tHUg2fIYGMscqIyvTEqEvElmuxZuU4ZeCh2LwwR2qfMiuWUF9lH92jL
-	M8j8DtE0L1s121DgLoSabmiDdCq2GyuPcBkymCl/rjQNE/7zFwPm/EtL9oYQbbH0FKVt2NDP+bf
-	WMGy58flId2LEXvn7O1LkFnhBUVVtYYsLPzWxQ8m1kNdCFbb4Q==
-X-Received: by 2002:a17:902:6a86:b0:2f5:9ff9:5c40 with SMTP id d9443c01a7336-2f59ff95da7mr14233165ad.1.1797709060801;
-        Sat, 19 Dec 2026 11:37:40 -0800 (PST)
-Received: from pohao-GE62-6QD ([211.76.56.141])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7f6sm15144725ad.32.2026.12.19.11.37.38
+        bh=M+38eVzIXNMLdyfYOevhJ4AXYWqsNXLC2gCJJCiwF3g=;
+        b=rGaV6PXk+jhmUk3Zbi9mx6Mu+bnHcqNblfB3xytJ5yETXM7LN+vIel1ms5z5oFJKJW
+         tmKiNPF1hW/oeZ1H5POeSi6aQzYKBpix+dqlX/i1iL1AQO0WfUz64SI0r7O9U222j/dn
+         r18V80ZeIpDHslhGwgVl57he2WdQR+p9dohz1HEQi9Cqb3uWrH8kZAs/EqKtxALSDi0F
+         E+aY9Br4zuUhZUU+e7pcEH+CZOyaeeYCGoRjo2tDS6JQVaF7LTcQ0Q3zTFnMgkLnX7rG
+         P/+WtjxYLGI0MDSsad1HpYr8StU/JddnGNiFVDx/K0jQUHFSFw1kgXUFmghxTBRzwJIK
+         KzJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNWAverX5jZX8la10biLw+Cy6zZSxt3yObd99mOOB+pMKn+t+6MSrFVomut5wRniQrwhNOZvLtJRVy2ak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5BPC+ag1ZA2/zpAQbSWSllnFF4w4KcfcumshIaBGmUdmGtzJ7
+	IbVFNyA+Ur3GGkBW5NuRVAKH/9Qv8BjgKXq3djcXSnFzKUEXNI76VVOXCQDpG3fQZmVk0w==
+X-Gm-Gg: AZFdTZe9GwL0dxTtUtroQN4OJ14y1XdfyjF9J/S/vQWBtpYkmIh+ECv+zfx0IvaqteA
+	VSD7F+bTqERtdMyU9PFk535xQhkAxqQVxwh+WkrVRjdrvlC98fQLoffZjf9p3S7DyORdIuJPr3w
+	nCTbFGBHopRgjJLx7F9t6uioK+7SxPmWhewxTpEwazlztH7m/75JJsf+o2xNfSpdcFEh/76MjHj
+	GdLy7moj2dqTYakb/gByvVnA4ejBv+sPZj7tcYV0VHvxUM/h8pP0evj5dJ+jMv2U5VQes76rOeA
+	yMIyJwFlhVhCTGcLz4unRbdmHYQ3izg3oCJ0AY6ZRLWW5v3MUVeDD8N374D+rlKt/4LyRy1GPqe
+	p8HT0rFQZw+TMV+V4R9DGfIrzkEj0f0CuYlLgGlts/qv/vhD/gjTc07seYU8IdaV6sLnYR8yHQp
+	Uj76jguoJR+pg1RcxPQTU1v+bHA4TikmXIh8CfuqXliAURYAnxEo+iwfpWxW54fwm4M6Ll43SgJ
+	+jC+KJm7OpGBeKicL3ZeYpmO3znDGFZDbU3yyPiOJe5LlksKe/PGT9paSk4CEEY12cpH1pGmdm8
+	rJ0e/B0fZDnVlphyZDYmDpHKlCoAp73kue+5GvIuL/IzFtzS/Uq2Wp6dE4IlCJpdbrRD5hvPtex
+	P/3hRnEbvE+Fb6gWSUf6e/M8=
+X-Received: by 2002:a05:7300:4305:b0:386:5adb:ac29 with SMTP id 5a478bee46e88-38a9a0d3c54mr3744631eec.7.1797709190014;
+        Sat, 19 Dec 2026 11:39:50 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade2d5sm8049138c88.2.2026.12.19.11.39.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:37:40 -0800 (PST)
-From: Phineas Su <pohaotw@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: kexec@lists.infradead.org,
+        Sat, 19 Dec 2026 11:39:49 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Phineas Su <pohaotw@gmail.com>
-Subject: [PATCH] kho: use pr_warn() for non-fatal bootmem reservation failures
-Date: Sun, 20 Dec 2026 03:37:34 +0800
-Message-ID: <20261219193734.15999-1-pohaotw@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	co+c4bff1ab7d214997@bugs.sh,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH bpf] bpf, lsm: Reject sk_storage helpers on untrusted hooks
+Date: Sat, 19 Dec 2026 11:29:14 -0800
+Message-ID: <20261219192910.1142731-5-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,87 +120,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT=y, KHO is enabled by default
-and kho_reserve_bootmem() reserves the lowmem, global and per-node
-bootmem areas on every boot.
+sk_clone() runs security_sk_alloc() and security_sk_clone() before
+clearing newsk->sk_bpf_storage or initializing newsk->sk_refcnt, and
+sk_prot_free() runs security_sk_free() after bpf_sk_storage_free().
+bpf_lsm_func_proto() exposes bpf_sk_storage_get() and
+bpf_sk_storage_delete() to all LSM hooks, and
+ARG_PTR_TO_BTF_ID_SOCK_COMMON accepts plain PTR_TO_BTF_ID without
+PTR_TRUSTED, so calling them from those hooks hits uninitialized or
+freed socket state:
 
-If any of these reservations fails, KHO is disabled and boot continues
-normally; the err_disable_kho path reports that with pr_warn(). The
-individual failure messages before it, however, use pr_err(), so the
-fallback of an optional feature shows up as a kernel error (e.g. in
-"journalctl -p err") on every boot of an affected machine.
+  BUG: KASAN: slab-use-after-free in bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+  Read of size 8 at addr ffff88800ee8e500 by task python3/127
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get (net/core/bpf_sk_storage.c:244)
+   bpf_prog_1d4816f59791fee8_check_sk_alloc+0x43/0x60
+   bpf_trampoline_6442563747+0x65/0xfd
+   security_sk_alloc (security/security.c:4577)
+   sk_prot_alloc (net/core/sock.c:2284)
+   sk_clone (net/core/sock.c:2517)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   ...
 
-This was seen on a 16 GiB laptop running a distribution kernel, where
-crashkernel= reserves 512 MiB at 0x40000000-0x5fffffff and the lowmem
-reservation fails (messages from a v7.0-based kernel, before "scratch"
-was renamed to "bootmem"):
+Add bpf_lsm_sk_clone_security alongside sk_alloc_security and
+sk_free_security in untrusted_lsm_hooks, and reject sk_storage helpers
+on untrusted LSM hooks and freplace extensions (prog->aux->dst_prog).
 
-  KHO: Failed to reserve lowmem scratch buffer
-  KHO: Failed to reserve scratch area, disabling kexec handover
-
-Use pr_warn() for all reservation failures in kho_reserve_bootmem() so
-that their severity matches the fallback message.
-
-This problem was found, and the change drafted, with the help of an AI
-coding assistant (Google Antigravity) while auditing the boot log of the
-affected machine.
-
-Signed-off-by: Phineas Su <pohaotw@gmail.com>
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Fixes: c0c852dd1876 ("bpf: Do not mark certain LSM hook arguments as trusted")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 ---
+Context from prior netdev discussion:
+  https://lore.kernel.org/netdev/20261207171102.3101477-1-bestswngs@gmail.com/
 
-Notes:
-    Testing: Built and boot-tested on MSI GE62 6QD (liveupdate/next
-    13278f869c76, 7.4.0-rc4-test-kho+) with kho_bootmem=4G,256M,256M to
-    trigger the lowmem reservation failure path. Confirmed "journalctl -k
-    -b 0 -p err" reports zero KHO errors, while "-p warning..warning" logs
-    both "KHO: Failed to reserve lowmem bootmem" and "KHO: Failed to
-    reserve bootmem, disabling kexec handover" at KERN_WARNING and KHO
-    cleanly falls back to disabled.
+ kernel/bpf/bpf_lsm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
- kernel/liveupdate/kho_core.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 15fb892a4..8408986d2 100644
---- a/kernel/liveupdate/kho_core.c
-+++ b/kernel/liveupdate/kho_core.c
-@@ -899,7 +899,7 @@ static void __init kho_reserve_bootmem(void)
- 	size = max_nr_bootmem * sizeof(*kho_bootmem);
- 	kho_bootmem = memblock_alloc(size, PAGE_SIZE);
- 	if (!kho_bootmem) {
--		pr_err("Failed to reserve bootmem array\n");
-+		pr_warn("Failed to reserve bootmem array\n");
- 		goto err_disable_kho;
- 	}
- 
-@@ -909,14 +909,14 @@ static void __init kho_reserve_bootmem(void)
- 	 */
- 	if (kho_reserve_bootmem_area(bootmem_size_lowmem, ARCH_LOW_ADDRESS_LIMIT,
- 				     NUMA_NO_NODE)) {
--		pr_err("Failed to reserve lowmem bootmem\n");
-+		pr_warn("Failed to reserve lowmem bootmem\n");
- 		goto err_free_bootmem_desc;
- 	}
- 
- 	/* reserve large contiguous area for allocations without nid */
- 	if (kho_reserve_bootmem_area(bootmem_size_global,
- 				     MEMBLOCK_ALLOC_ACCESSIBLE, NUMA_NO_NODE)) {
--		pr_err("Failed to reserve global bootmem\n");
-+		pr_warn("Failed to reserve global bootmem\n");
- 		goto err_free_bootmem_areas;
- 	}
- 
-@@ -927,7 +927,7 @@ static void __init kho_reserve_bootmem(void)
- 	for_each_node_state(nid, N_MEMORY) {
- 		if (kho_reserve_bootmem_area(bootmem_size_node[nid],
- 					     MEMBLOCK_ALLOC_ACCESSIBLE, nid)) {
--			pr_err("Failed to reserve nid %d bootmem\n", nid);
-+			pr_warn("Failed to reserve nid %d bootmem\n", nid);
- 			goto err_free_bootmem_areas;
- 		}
- 	}
-
-base-commit: 13278f869c76f01ab1a6f6c694f718d9f487bd68
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index ae23511fd811..3200f4b342f5 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -262,8 +262,12 @@ bpf_lsm_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_inode_storage_delete_proto;
+ #ifdef CONFIG_NET
+ 	case BPF_FUNC_sk_storage_get:
++		if (prog->aux->dst_prog || !bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_get_proto;
+ 	case BPF_FUNC_sk_storage_delete:
++		if (prog->aux->dst_prog || !bpf_lsm_is_trusted(prog))
++			return NULL;
+ 		return &bpf_sk_storage_delete_proto;
+ #endif /* CONFIG_NET */
+ 	case BPF_FUNC_spin_lock:
+@@ -417,6 +421,7 @@ BTF_ID(func, bpf_lsm_namespace_init)
+ BTF_ID(func, bpf_lsm_namespace_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
++BTF_ID(func, bpf_lsm_sk_clone_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
+ #endif /* CONFIG_SECURITY_NETWORK */
+ BTF_ID(func, bpf_lsm_task_free)
 -- 
-2.53.0
+2.56.1
 
