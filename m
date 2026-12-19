@@ -1,74 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650415;
-	b=s8MErbDyOs+j8byQQ9Pvs80Cc7fX5ah7CnKAgYyMA71l9cy0L2YZ43SpR1ITC4WIf/tK
-	 eegJ/SiIpoodP30mwK1nijB8Ch0y4ZkJpM+meVeSP0Kj3MoUUB7rV56gNvzpayQqnJIjz
-	 2aihvN4d72qGUzyfE0HRmHLxo7k+ewGx6SfNgs/66qX+PudVw+aUqVQsQiiMD6L6TbYcf
-	 Vhikpulv+L26vwKUSO0WjGQgO32KnOikGqa5PUzqv7fpT+YoBzUU7OU3SungHpNp0KdUC
-	 yMxgJ7SB8HhwFbZJKMbdc5bsPp8L5wL9ehAyRGqNrCElIBBifAYSbzDAZH/739fp8WQ==
+	t=1797650417;
+	b=MurOTI3eYl/+C5swCv7opp0fNLU8GbY2/jNRHxDtzhcSuM6hotl3KxpCSs0cMVl6algH
+	 CJSNAXwV6n4mbvL7OMSn1G7h9+smexadHvGMl8jlAdWlP0Kez29rr11OnKEwDQ2UV7h0B
+	 TJxlVZUWMuy5FnDYK3Ls3jsMBReIi9s+9zCwDa9c4vXz7JYQW1Vr0V7FyEDxz4Kp9BP+M
+	 P059jtqHHWxXtXQPE6xWSusZSGP7Yi6nu/atiPggwBHzzXVaqzVmhTelS2LaTbkAq7oOG
+	 oC50BWbhWWvqzaDNDRm0oTl6BAUXFQ5Kr4nG4ysMD2TLlRjljMMwsvIgxKgLlt1bDoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650415;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=035XILCr4TXD4gad6wPkiCU56wL/ZMb0Uk/aJ2ivhOA=;
-	b=T2Rb8PqRtoDyMJtmUfFWMdDIw4xivsmV6ii54Xobm/xc4V+8Tl4cMC4YrS39xZgrvaEn
-	 rW8+Ryhbzhl1trlZjVy3v7w22jCXF9kXXyqDy39serrWOSDRsrNEhNiGvLXEY/OdoWyyq
-	 kXyniw0ARr7tN+1yh0P5YEYvH31wXW9jzCDo8N4JLl63UL5sDR24WUNwUIfApYlcCmHvC
-	 QH1lzKURPrW9SEANd63DcUZ95vND5WeT2L+2DDWO66AwNNKboyDNrdlWSqnh8b6aAcDsS
-	 UhL075niwFCV5gthMzE+sJYE5bfMvzUWXBSUm97G2YcGiWa4R9x2vrlrKYS+ITnVelA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650417;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+	b=km7QF3W+XTP4bkqBoEkm2Lp6zp78IyfJDGf8Nnxaf8VCPW3I8GAoD/ToYG5QuxvAdf2/
+	 y2qHbbSF71K0ZeJ/6xkxMqqzuVmZKaKWvzGgWGUteecG8ODgEH78iVKCGzNeZaRmQAn7S
+	 /8kuvePJcREQMMaiD3havgEt5LP9q/WbJI12o4CbAkaUyKIIWHAHf9xEkpQf0RDesSHpT
+	 m6yGFPpeqFWt86+DyJ+zAGquWNG78mRbvBXx6y+UoV9mRG2pTnOjhWp42SM48yy1mobEX
+	 n2Iy02Y8dbCM1tWZbm7T7vknrbJGf5AhqfXm80CTM+sATvgDg4+cKFR0Aob7NVHzjyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=QmdhzjOG;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClllDAET;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E0D606A32D;
-	Sat, 19 Dec 2026 03:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E0D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C62606A338
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C62606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=QmdhzjOG
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id AD49440E015F;
-	Sat, 19 Dec 2026 03:20:12 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id UstMnLPo8lhE; Sat, 19 Dec 2026 03:20:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797650408; bh=035XILCr4TXD4gad6wPkiCU56wL/ZMb0Uk/aJ2ivhOA=;
-	h=Date:From:To:Cc:Subject:From;
-	b=QmdhzjOGnmceJoYf8p0Gi08WmmYz/DWA+KjWN210Q8tejQf8Kk0vHBZrVL56k688g
-	 /zxrwsfWClBPJDirc7Wm3WpIXkLstjjtoyig2dRGX5+KO+ZRPUdcI+CkbwhOhA3ssr
-	 7kl6zytqUBW6UEf1efBLzu14lA/EWqq0Cd/lvXEBH4EIv2aT1U/+/9Cepl1r80mEh+
-	 U4v2w6cMK5OKQRu/NgIbKEiNCe684PxaD/c6DutnjIxN6hOBjlOX9QRTRdmpTc19G5
-	 7fq65A0Z4AkraIneJF8Cv2JU/GH5en6i1d+X6teEyaQmGn6/2Mlg6w2OOELZmCj0WH
-	 nwbZTkhnJGPV+2KNe1j+iuKYLg/te7nwa9HoPdfu4pdVNpqUoE6Q7zhllNtcRiNCDf
-	 xoU9hpJz8AAEoK++m9TM7EdzGuhlyxjJXP68IEmKofBpSYr3LoeYyRfThe3IAYPKUQ
-	 ZTs/5xfblKbQxD5rf0gDzfxsPH4gxTLNU0ud78yOdFvIQ8CQj88M06Mua5aSG0y+s0
-	 s65l/92HRXoI8ZkF6DY+/edB30rnYprlHSpL8r4NZNlJO0UZctvZZlKsHkZbWF0Zgd
-	 usPYdpAMhu+/Am6zkiNsC59VBp837uaiMJQ7LRdWHTJ3/H+YW9rNLkFXFZShNyvuYF
-	 1lLLhIVBYJVl4TTQF1LH/lgQ=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 632E140E00C2;
-	Sat, 19 Dec 2026 03:20:05 +0000 (UTC)
-Date: Fri, 18 Dec 2026 19:20:02 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-edac <linux-edac@vger.kernel.org>,
-	lkml <linux-kernel@vger.kernel.org>
-Subject: [GIT PULL] EDAC updates for v7.5-rc1
-Message-ID: <20261219032002.GAayX34hh9u4uAZUVj@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClllDAET
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so18262125e9.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 19:20:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797650415; x=1798255215; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+        b=ClllDAETJH7I8GiCYx/rJfOLWu2xGCN6Pk9cgOeuVbh888limRWPiX47QoAiZIFWpK
+         EkqtEujgOxJeztC0gHKDFwmnVHcmzQ7cu/4luUq8qErY0JNTCnhue5vT7OLD1VXlQjQg
+         h7+o1Uc5EbUYyzTkQLoSsVGCJiVzBFbQbIRQBRIgE/AamgJBGzxoe2lU6ozM5YKXLi5H
+         LS4FrysajMS2CKL5J41reDQ7XbgwvdMhiGcFQNFv0qPCK9w8GkzomxJmcm0m/bpZ/mLP
+         HsGzS8IttzYS9T8CqXJR3hMxizPMy1KNNP3Z6eWloHzwYCB73/UDIHOcO863vRNOMxPM
+         StbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797650415; x=1798255215;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WnLs2/y99z9XW6qnRAwKmnOdGTNOddUocB55/0zKQmo=;
+        b=i1UhxQdqOELoY6+q5NO0BnClrIqoiOuwtMLdrfJ/Wbhk/ozwOKyTSZ/e5R/oq2F62C
+         wp7E+sE5s1SldAe9Ko6pWsjbG9wrSfjHBxCOPMWp5QPX4h5AnaVztilLYnfY6Rf0VLR4
+         BlwLs8iJMB7HETr0BPDRHGPSz/EFlI6ELDTi1NxxwrYmx1CopSdP5ZTLlBvgRs88+iNX
+         SeOE0Hjy4Ngmjc6YqgeZIyVWo/kUgTgrJa92J2PrqxE2GoalgRqPoruZaFiVCknWyaQY
+         70/zY2JTYx+akw/HPqrg/IDld4vIdHpUhe0sWDh34eSxezdoTDVS1gnbAQVtv5SrRLt2
+         eK/A==
+X-Forwarded-Encrypted: i=1; AL+hErFQMxC8OR2o2hVqXF3X2k3JeDbGdg4fvFlAq1F9rQZGtp9XYpR63cXDC2bj3KkotMWO0jDdFq+QV577vzo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIZgWZWHrm8Rvszpl+hHaUYMbnLkPe8/uX8hBVvPBr41BugiL5
+	KItBZI2HMChkJN7TQmeaNFxAmtM4TW0PIq6ZAi7BcU9KXZ426bE6MIf8
+X-Gm-Gg: AZFdTZfp+0E2l5EDi+9cXm5dyk6/HJdJIH1Tgrp090c+EZnKuWoychsv+spurZf9pAv
+	Ec/WfM8XUWZMBDuMRRtgP4XiSkwrPgkWflWw7Bcnh9c5tws0mZZExynAjVYyjRb5VkfbsYaVbki
+	LuaDY1Lyo8LlmByXrLIIIKh1ILE5ZFQGd/xeZDOtt2/LrFR/UHAAVt3jVN78/0aBq3QfP4R6M2+
+	GJkzdhKePAyJ+l6m6RZkrU9TCoJrCJJ7jijl6mRGxY7G90KIkB9APebeHei+4kx1/HwYtVPbA5Z
+	NrwCfKtSRBXLIYHDh4VrfqvG1OaVzbxFRuZuXgbmXX+nb3i6n8TyDGlI9nnUot3PW6kGn450R5x
+	ez9cjq+h1uhs8uO3SdQtRIj7lNwAIpezGNwgvLHbnhSOOM91q9zJdNwBMI1lZh4TLUEqrisNM8C
+	h2QIOJvhI04niZEn6ZWF/Air0tG5jTW3lIXySgSKulgO6aj2y+F+jT1D2EGXtV8UmYwGqFXTEfj
+	0SGzhUoMOWVbqKlOoqmnabh9GFQ06JqFhho90mIS8fvGqZrhLsvpn2Bqa1TRUmj1Ozw6blqtjVQ
+	N/czxq4iNmKRSbAuDaLdsGNf0pNKij99gAX39JUI9Scat36Wm/HaO6ErPzrfjgqR+vTuC4GWW9l
+	Gyz0+emWQImbqxz7ZD8C3lwIWpAnaWbIi4EW3tWnoT6yDdYVtbjElRcWUjmvVTnMIWBW4WPe8pF
+	VjgfMqDkYpvf0foAAQ4TIzYHSS5qoiOuQ1pmhHsem5ZyV3nIsQuQGH
+X-Received: by 2002:a05:600c:34d6:b0:4bd:8c55:bca6 with SMTP id 5b1f17b1804b1-4bdb24edcefmr4409445e9.3.1797650414768;
+        Fri, 18 Dec 2026 19:20:14 -0800 (PST)
+Received: from MacBook-Pro-von-Karl (dynamic-2a02-3100-b03a-9601-5141-2186-82cc-84e3.310.pool.telefonica.de. [2a02:3100:b03a:9601:5141:2186:82cc:84e3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm37711565e9.11.2026.12.18.19.20.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 19:20:14 -0800 (PST)
+Date: Sat, 19 Dec 2026 04:20:11 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Andy Lutomirski <luto@kernel.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Wen Yang <wen.yang@linux.dev>, 
+	linux-trace-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v2 0/9] rv: Verify generic IRQ context transitions
+Message-ID: <ayX2H42VSuCT45AQ@gmail.com>
+References: <20261107171252.25090-1-kmehltretter@gmail.com>
+ <9419fa94de8acc8f1ae445004b77d20d0be3e98e.camel@redhat.com>
+ <awq_lh1x7P6NQrx8@gmail.com>
+ <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,133 +112,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <38172c3464dce707eba16c238d05aeb0c7a2655b.camel@redhat.com>
 
-Hi Linus,
+On Mon, Dec 14, 2026 at 09:59:07AM +0100, Gabriele Monaco wrote:
+> > For irqstate, I injected faults on arm64 and x86_64, with and without
+> > lockdep, and went through past IRQ context fixes:
+> 
+> How do you inject faults? Do you change the code to allow some unexpected event
+> ordering? Or simply simulate events in the model?
 
-please pull the EDAC lineup for v7.5-rc1.
+I patched each fault into the kernel code and booted the modified
+kernels in QEMU. The monitor saw the events the patched code emitted.
 
-Thx.
+> So if we see something like this on a real run, do you see a potential kernel
+> bug tied to it? Or only wrong tracepoint reporting?
 
----
+On arm64 I paired irq_enter_rcu() with __irq_exit_raw() on every
+1000th call to the exit wrapper per CPU. That balances the hardirq
+count and annotation but skips the pending softirq check and
+tick_irq_exit(). There was no generic exit to trace.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+irqstate reported a new hardirq entry while still in hardirq context.
+So a caller choosing the wrong helper is enough, without any broken
+tracepoint. A missing exit hook would give the same report, though. I
+haven't found a real instance of that pairing.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> > - A leaked PREEMPT_RT serving-softirq bit was reported first by RCU or
+> >   lockdep, even with lockdep compiled out.
+> 
+> Do you mean even without lockdep, RCU would eventually report it?
 
-are available in the Git repository at:
+Yes, in all four RT runs with lockdep compiled out, two with irqstate
+enabled and two without. I skipped the decrement of
+current->softirq_disable_cnt after the softirq exit event. That also
+skipped migrate_enable() and rcu_read_unlock().
 
-  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/ras/ras.git tags/edac_updates_for_v7.5_rc1
+rcu_note_context_switch() warned on a voluntary switch inside the RCU
+read-side section. In the two monitored runs irqstate later reported
+softirq_suspend from idle.
 
-for you to fetch changes up to 411645b950c2b4477cef07946332083a157c1285:
+> What bugs are you referring to? Can you think of what is the rule that is
+> essentially violated? Would that fit an RV model (e.g. DA/HA or LTL)?
+> 
 
-  Merge branches 'edac-drivers-loongson', 'edac-drivers', 'edac-misc' and 'edac-drivers-aspeed' into edac-updates (2026-12-18 18:58:34 -0800)
+In commit f1a83e652bed ("lockdep: Correctly annotate hardirq context
+in irq_exit()") the rule is that locks taken in tick_irq_exit() still
+need hardirq attribution. I moved lockdep_hardirq_exit() to the start
+of __irq_exit_rcu(). v2 and lockdep's own checks stayed silent. An
+added lockdep_assert_in_irq() caught it, but that needs lockdep.
 
-----------------------------------------------------------------
-- Loongson: Add improvements to support topology of memory controllers spread
-  around multiple nodes and read out memory controller numbers and DIMM sizes
-  from ACPI, along with a fix to handle timeouts when reading registers across
-  nodes and thus not report bogus correctable errors
+So I tried one more arm64 RT build with IRQSOFF_TRACER=y and
+LOCKDEP=n. An extra check in the exit probe found hardirq_context zero
+with hardirq depth one. A local WARN_ON_ONCE() comparing the counts
+after tick_irq_exit() also caught it with irqstate disabled.
 
-- AMD64: Add support for some more family 0x1a models which have ECC
-  capability
+For commit 0a0e0829f990 ("nohz: Fix missing tick reprogram when
+interrupting an inline softirq"), an IRQ interrupting a softirq
+started by local_bh_enable() can't rely on an outer IRQ exit to
+reprogram the tick. We'd need to observe when the tick needs
+reassessment and whether it gets one before return.
 
-- Igen6: Add Intel Wildcat Lake-R SoC support
+Overall, I haven't shown that v2 catches a bug taht otherwise needs
+lockdep to find.
 
-- I5000: Resurrect it from the dead, Andrew Luebke wants to support it
+RV itself might have a use for the entry hook. On x86, sts and nrp
+miss IRQ entry for vectors with neither an irq action nor a vector
+tracepoint, for example the KVM posted-interrupt wakeup vector.
 
-- Aspeed: Dust it off from oblivion, clean it up and refactor it to receive
-  support for a new Aspeed chip - AST2700. All work by Ryan Chen who will take
-  over caring for the driver from the original author Stefan Schaeckeler, who
-  decided to step down
+I forced that vector into the scheduler windows where this matters:
 
-- The usual cleanups and fixlets all over
+  sts/nrp subscribed to                false reports
+  all existing x86 vector tracepoints  18 of 18
+  entry hook + reschedule_entry         0 of 17
 
-----------------------------------------------------------------
-Ahmed Abdelfattah (2):
-      EDAC/ie31200: Give each DIMM two chip selects again
-      EDAC/mc: Convert the poll period to jiffies when it is changed
+For nrp the extra entries also hide a second preemption without
+need_resched (the nested preemption caveat in the docs), so it fits
+sts better.
 
-Andrew Luebke (1):
-      Revert "EDAC/i5000: Mark as BROKEN"
+Lot more details:
 
-Borislav Petkov (AMD) (3):
-      EDAC/loongson: Do some more cleanups
-      MAINTAINERS: Add a common entry for orphaned EDAC drivers
-      Merge branches 'edac-drivers-loongson', 'edac-drivers', 'edac-misc' and 'edac-drivers-aspeed' into edac-updates
+https://github.com/kmehltretter82/linux-rv-lean/blob/766a3b52b6133469067fa68b25c03deafc29104f/formal/upstream-rv-audit/irq-observability/REPORT.md
 
-Dmitry Torokhov (1):
-      EDAC/amd64: Stop allocating ECC settings separately
+Thanks,
+Karl
 
-Ethan Nelson-Moore (1):
-      EDAC: Replace GPLv2 license headers with SPDX-License-Identifier
-
-Haoxiang Li (1):
-      EDAC/igen6: Fix error handler teardown on probe failure
-
-Jie Wang (1):
-      EDAC/igen6: Add Intel Wildcat Lake-R SoC support
-
-Lee Jones (1):
-      EDAC/i10nm: Acquire common PCI munits before DDR and HBM discovery
-
-Qunqin Zhao (2):
-      EDAC/loongson: Rename driver-local symbols
-      EDAC/loongson: Add CS4-7 timeout filter for cross-node access
-
-Ryan Chen (14):
-      EDAC/aspeed: Set the DIMM grain
-      EDAC/aspeed: Free the interrupt before the mem_ctl_info on remove
-      EDAC/aspeed: Clean up whitespace and include ordering
-      EDAC/aspeed: Free the mem_ctl_info unconditionally on remove
-      dt-bindings: EDAC/aspeed: Add AST2700 SDRAM EDAC
-      EDAC/aspeed: Add a driver private struct
-      EDAC/aspeed: Replace regmap with direct register access
-      EDAC/aspeed: Put the differences between chips in a table
-      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
-      EDAC/aspeed: Let each chip provide its own interrupt handling
-      EDAC/aspeed: Support chips with a single error address register
-      EDAC/aspeed: Allow error addresses above 4 GiB
-      EDAC/aspeed: Disable interrupts before requesting the interrupt line
-      EDAC/aspeed: Add AST2700 support
-
-Sherry Sun (1):
-      EDAC/layerscape: Allow building the driver for i.MX9
-
-Stefan M Schaeckeler (1):
-      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
-
-Vishal Badole (2):
-      EDAC/amd64: Consolidate Family 1Ah model setup
-      EDAC/amd64: Add support for Family 1Ah models 0x88-0x8f
-
-Wang Jinwei (2):
-      EDAC/loongson: Encode node and MC info into mc_idx
-      EDAC/loongson: Get DIMM size from ACPI _DSM method
-
- CREDITS                                            |   8 +
- .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   8 +-
- MAINTAINERS                                        |  49 +--
- drivers/edac/Kconfig                               |   3 +-
- drivers/edac/amd64_edac.c                          |  57 +---
- drivers/edac/amd64_edac.h                          |  25 +-
- drivers/edac/aspeed_edac.c                         | 333 ++++++++++++++-------
- drivers/edac/edac_mc.c                             |   6 +-
- drivers/edac/edac_module.c                         |   9 +-
- drivers/edac/edac_module.h                         |   6 +-
- drivers/edac/i10nm_base.c                          |  27 +-
- drivers/edac/ie31200_edac.c                        |   2 +-
- drivers/edac/igen6_edac.c                          |   6 +-
- drivers/edac/layerscape_edac.c                     |   6 +-
- drivers/edac/loongson_edac.c                       | 117 ++++++--
- drivers/edac/mpc85xx_edac.c                        |   8 +-
- drivers/edac/wq.c                                  |   8 +-
- include/linux/edac.h                               |   8 +-
- 18 files changed, 413 insertions(+), 273 deletions(-)
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
