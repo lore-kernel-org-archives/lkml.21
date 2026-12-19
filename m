@@ -1,105 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685431;
-	b=LB3kx/kwvBJslRpKtFLlg1FDI9/A0FIH/45hH/FOvnfXs+RglGNHfevf40XmylMzGTTJ
-	 fCekWcVaSLB25OrhFAtImDQYTi/ZFBaWwc5vo5o1xpI+SUKMMSnM9d7NCGzSth9JQwd9z
-	 m/gB/xgX/7hDwf7GC3Zk5NtetgCQORxYGZOZYSFcy7Oi2IFPNFuehvy6g2POHW1quhCiJ
-	 edCR0quRhm4RxhdVAP8XeQDciSjM69qgEr9DHkRcE4hgklXxJzlfF5lAuQcKXue6jpZoG
-	 gsL8u4wnsH2R4DF2+r6E10SN1FDEK6TxHYd2AymFcfWEH9fOWn1ONgmM4EYKIb+Nx9Q==
+	t=1797685439;
+	b=xu3VTtdnPYe0sRSMxbcpQgZ78oreQMvEpDVx0cXUCid+TFHgTsBFZMJ1Vz3ml9Peo1FB
+	 mShu39fzvq33FNbrFjlgo8AeINw6c0i+P9q94EYOhxPClQ6V6kyVmVn+5Y/fqCl8BGBh2
+	 uEG5v4kjRE6NUL1dfIJDw+wor8xgfvW+VbN/xL9QXcUBbsFvW9wRmytvQmP1hO3HiR1cz
+	 7+cXzHB/hfDY4XtugDicQ/Pwnf9y+TXiAKNAHqoeGm7a6l9DBBhLKJVcuw+v+X08rhlfi
+	 p2aXXwp0+2/aM0hadIVZ0uQoe+00ll9lsKU5i+gq88J9jXQl6ebFEmfcEzcf5cEnTdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kqE7K6cWv2JLh6hQhgik52RvcNCx4iE5nrzchzF1R2g=;
-	b=wzHKN0/Yuo5xAYtvR6/Wng8gKIkSx+I88TkPMg2zEWRxkNBMBj3nvZCul8GAsXwj4x7j
-	 hoPn3g9wMR9f5bls4DEFS0h1tgBoNM7uvvr/Vgc8ouzs2AEU5JgfsyRMZQY5e3o1NNR5G
-	 zaDSsganPPjoKBAA4pxVoCKYkQsPregf3/yHtXkrxOPHpoSQXUP6p6E4XZtiQjIPF+TBO
-	 l45i2cH2d5/a2KKZzLYs30txbyx3Ru/HVjsQAsrUYl+0FzVv+f9GjzFKSER5vA2dABcJh
-	 QqQvVonbU0k02YPhpk2HboVnv5Rf9zVqOr4Wnh6CuKPGZJCnUlmM3CsrnL8A2NQuXOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685439;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G9il4LfvfE8fC+MAB5JevayTgNnP16E1EdBTmsmbI24=;
+	b=4d3fxCsOqJBpIv7tfumixmFUCvusGFem5cXmyit9RdJkFgo0TbIt/8WmjmgykUE0QYK6
+	 eHYTbamkdwAYOqvL+46czeFPR7VZHntNShz8+EAkf4xpwwcz9CpV3swodfwrFASGFGH57
+	 QvCSvIsZlrBY0FKfMW1Lr8DGlCQlwa/KS+NOhOt5gIEHcR9mtCZD9yaC6XS3ePbMu6gGZ
+	 E2+3/POO63syvVmiWBriagghM0HSDvqA9X1oRUdq6PsuwThfgorep8ikykoUJD/AKSP4o
+	 yrOiXTNjk8TGbpvkJFiAKe9I08fn6Dt8ZN7yGoDc6QdwsV0PRGyFKPgKTPrlDzI7b4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e8LJ/1vt";
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=U7lr+FSG;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DAE606A680
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07DAE606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6208606A32F;
+	Sat, 19 Dec 2026 13:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6208606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e8LJ/1vt
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f24950ad78so145948b3a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 05:03:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797685429; x=1798290229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kqE7K6cWv2JLh6hQhgik52RvcNCx4iE5nrzchzF1R2g=;
-        b=e8LJ/1vtLscc1hEz7oYSVj+JMcvq2BDJPKIkD63JEhryf/l0OcjPLJfRouJK7U6lAm
-         MHPquChOUg9oepQgEgXfcRWhTukUoJ08Nst+V55y0C02Yxt6hY2Afg7uvY+llz/LMFcu
-         uSvmpnDs1XHRxPsfpgzMOvUiHXC/rBo+KZg7ecnKlQenu2fHRMNFsIx1ugJFC+JlAOdP
-         3rj2pOnl0kYfPVaAlbmDJ3n/D6SU4Ry+9ErgFxFH0z81AAcibnFX2ovEeElkfB/wggTS
-         QsUKKpqm7XYIZ4PZkotyfRgwm2jF3PhUD93GrACdheliRmveNCduPpR1AUOZmuOvrU62
-         rRZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797685429; x=1798290229;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kqE7K6cWv2JLh6hQhgik52RvcNCx4iE5nrzchzF1R2g=;
-        b=lCULb5SITGz329k+4y+Ez4NEsE7Kof5XpK2NJYn42TDWsKQKP0noF1g7Ixm7ejAL6r
-         xTnLN3R33/sb3wOuxo4Kv2wJPlFCvBzw1INu9siFyiCvYKh7qN8bDzdOVHtSIMoXVqFR
-         TTVp87xybSkT5oPpyJrgpLpChBEednwFUonuufiUAsHVhpmzv+iXFXZDdUawPoOgdQsO
-         RhxcFSSMRHqSix7cYJs4cfvu3ADNCzuJ6ZWpRwVvbtTd0X5AkD++AKY0oFpD2cq3RuaL
-         yhrKQaoQxe9eoRZkFxpfhxss4+b7XCr/Glw9WauOYJBfjLhwc/8kvKTxr/4SQVY1rhie
-         uSmg==
-X-Forwarded-Encrypted: i=1; AL+hErFSer20PhE9jMqHAgCpJLNDDP3UWKQQ273ER1M1oVBsjIIJQ81A1lkNQEP8AEBPe2vSmcBTN8fg5XfDn2A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKlS3RA8wqw7/AEvPEWfBMm4KBEgYscYmuI19J0oIKUMCUp7BS
-	gTuXEeHn+w8FBwL/qMKdqKT1syZ2/xv8CMlCTbwl8HrSJoE8ORVYVcKE
-X-Gm-Gg: AZFdTZdBQOJ5S0ZNDI9Apxis3/4vysd0Z07jxX/IRIgOfx804p/xwaOzMvVGYSIqcR0
-	yLd/QkYxmemT13voRpRf31ZrYvQsWXygU/cRCaDSsvl9sY0AXJ1DIJrkiF8jCoElVM8Er1HDWEC
-	Labfb1B1Oy3NcW/pBbPnSjSgrfnQ3puWHbOBjZLXBhV99ZBKyAwVKRiMwmruvHq8AshcEgsX9oP
-	f+b4klxVsCsNwkV5jmlGQFgPfki7JOtxhL6hQmk2R4dx1dvp8kYcu8Yeg4iDQ00tTtalDbJd7m4
-	Dd5p5OH5XFYEGf339GA6sqralWrWJ76E4PBkwNdZ0X/h/PbMnn5EpBf5cBkp8hamq70D8vl6VaO
-	VQ71pOIBPj3ZaOOQ/XHMvgeoI7gUwSbrENNBQdJ64mTTTylZbkDY1WofaxRKusUDfWN52ER0NIC
-	LubUd8RPyYVNk9wCHy6nV1T2JX8nEhPREGdkPeWl7OO2z4cGfLSHQVSQwsNkJNNGKpCUP9Cr0mm
-	iqTud7FmugK5Wk5NICCBcTCxoECcGsGBekjL6hp75VP1EeGmW6ZrHAfphYNK8g/7CnowBA5sTgi
-	0A2vMmgURYo6u2+a2x85L9PT/HYygPrq+ciObtgAtw==
-X-Received: by 2002:a05:6a00:1816:b0:8f2:4261:375f with SMTP id d2e1a72fcca58-8f2460affd8mr1386872b3a.17.1797685428868;
-        Sat, 19 Dec 2026 05:03:48 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm1311290b3a.26.2026.12.19.05.03.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:03:48 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=U7lr+FSG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797685540;
+	bh=G9il4LfvfE8fC+MAB5JevayTgNnP16E1EdBTmsmbI24=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=U7lr+FSGwLSTQwdKpULGSuIdZZCl2W3orodBCaLnGLKqA+IhogzrTnzHU0hshFQvI
+	 DySKF74r6vVLo3Ylq8BKA5da7lSF7LUE9TvM69YMHtZz9WtnCOV9VYgbm+gCPrAvdP
+	 CJDHZ1spH6Mz0a/vIP/bShuV4b4ny7SZXRfuaP5xSfUyLSDgf94oBkRL5oDZbfG9Ar
+	 0rBnItxRN5CCpTTtRd15J5IqsWGLZNUErn8CAvIm2Mp7xOpTRBpds5Boy2RVnz/wCW
+	 5VoSWK7mQ3M3fzEbUCJ0WxZRmXLY2siPWrbSWnN7SEDL8xsyVfm6A6Et4prZ1BcPM2
+	 YWVtOMpoby0Dw==
+From: Jelly Jia <Jelly.Jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	tglx@kernel.org
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v33 3/3] perf stat: Refuse a group mixing tool and kernel events
-Date: Sat, 19 Dec 2026 22:03:37 +0900
-Message-ID: <20261219130337.3527051-4-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219130337.3527051-1-takano32@gmail.com>
-References: <ayY-vHSsbZ9rlx0R@google.com>
- <20261219130337.3527051-1-takano32@gmail.com>
+	Jelly.Jia@cixtech.com,
+	linux-clk@vger.kernel.org,
+	joakim.zhang@cixtech.com,
+	radu@rendec.net
+Subject: [PATCH v6 6/6] dmaengine: arm-dma350: Honour dma-channel-mask
+Date: Sat, 19 Dec 2026 21:03:36 +0800
+Message-ID: <20261219130336.2909371-1-Jelly.Jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+References: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,467 +80,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A tool event has no event in the kernel: user_time and system_time read
-/proc/stat, or /proc/<pid>/stat for a workload, and duration_time keeps
-its value in perf itself.  perf-list(1) says events from different PMUs
-cannot be grouped except for some software events, and the tool PMU
-counts as software, so a tool event stays in the group the user wrote.
-hwmon and drm events are from PMUs perf does not open with
-perf_event_open() either.  A strong group that mixes one of them with an
-event perf opens cannot be counted: perf stat used to print the events,
-and leave part of the group uncounted, and exit 0.  It now
-refuses the group before the workload starts:
+DMA-350 channels may be reserved for firmware or another processor.
+Read the optional dma-channel-mask property and register only the channels
+whose bits are set. If the property is absent, preserve the existing
+behaviour and expose every hardware channel.
 
-  $ perf stat -e '{user_time,cycles}' -- sleep 0.05
-  A tool event cannot be grouped with kernel events: user_time
-  Put it outside the braces, as in
-  -e '{cycles,instructions},duration_time'.
+Skip masked channels before accessing their channel registers or
+initializing their interrupts and virt-dma state. This avoids clearing
+or configuring channels reserved for firmware or another processor.
 
-A weak group (:W) that mixes them is split instead, whatever the order:
-the whole group is detached before the open loop sees it, so the events
-are opened separately.  A weak group holding a member that cannot be
-taken out of it, such as an Intel topdown counter, is refused like a
-strong one.  A group that holds no event perf opens is accepted, and a
-group the parser already splits because its members resolve to
-different PMUs never reaches the check as a mixed group.
+DMA-350 supports at most eight channels, so a single u32 covers every
+hardware channel without an additional 32-channel guard.
 
-The check runs before the workload is started and before
-evlist__create_maps(), which removes an event whose PMU CPUs do not
-intersect -C, and before evlist__check_cpu_maps(), so -p, -C and -a take
-the same decision and neither map pass takes an event out before the
-check sees it.
-It classifies the members of every group whose leader is still in the
-evlist in a linear pass, checks the leaders in a second pass, and
-detaches the weak groups marked there in a third, so --for-each-cgroup
-clones do not cost O(N^2).
-
-Guard the awk command that reads the online CPUs with || true, so a
-missing file takes the Skip branch under set -e instead of failing the
-test.
-
-perf-stat.txt also notes that the event parser already splits a group
-whose members resolve to different PMUs, as a hwmon or drm event with
-cycles, before the check runs.
-
-Fixes: 6828d6929b76 ("perf evsel: Refactor tool events")
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
-v33: Rebase onto perf-tools-next 05ea09167e4e.
+ drivers/dma/arm-dma350.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-     The tpebs ack handling follows resp_fd and tpebs_mtx, the perf record
-     patch is now only the !pos->reset_group guard because
-     perf_evlist__remove() updates group leader and nr_members itself, and
-     the perf stat comment no longer cites a stale nr_members.
-
- tools/perf/Documentation/perf-stat.txt    |  12 ++
- tools/perf/builtin-stat.c                 | 193 ++++++++++++++++++++++
- tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
- 3 files changed, 367 insertions(+)
- create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
-
-diff --git a/tools/perf/Documentation/perf-stat.txt b/tools/perf/Documentation/perf-stat.txt
-index 8ea17da89976..8b4668709357 100644
---- a/tools/perf/Documentation/perf-stat.txt
-+++ b/tools/perf/Documentation/perf-stat.txt
-@@ -65,6 +65,18 @@ report::
- 	Multiple PMU instances are typical for uncore PMUs, so the prefix
- 	'uncore_' is also ignored when performing this match.
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 421685818d486927bf022505f0460443092b41e9..946c1accf3f0b58a834916eedb44493e5742a4b6 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -20,6 +20,7 @@
+ #include <linux/of_dma.h>
+ #include <linux/overflow.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/reset.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+@@ -1273,9 +1274,10 @@ static int d350_probe(struct platform_device *pdev)
+ 	struct clk *clk;
+ 	struct d350 *dmac;
+ 	void __iomem *base;
++	u32 chan_mask = U32_MAX;
+ 	u32 reg;
+ 	int ret, nchan, dw, aw, r, p;
+-	bool coherent, memset;
++	bool coherent, has_chan_mask, memset;
  
-+	Tool events such as duration_time and user_time are read by perf
-+	stat itself and have no event in the kernel; a hwmon event reads a
-+	sysfs file and a drm event reads /proc/<pid>/fdinfo.  None of them
-+	is opened with perf_event_open().  A strong group that mixes one
-+	of them with an event perf opens with perf_event_open() is
-+	refused, whatever the order, as in -e '{user_time,cycles}' and
-+	-e '{cycles,duration_time}'; a weak group (:W) that mixes them is
-+	split, so the events are counted separately.  A group whose
-+	members resolve to different PMUs, as a hwmon or drm event with
-+	cycles, is already split by the event parser, so the events are
-+	counted separately.  Put the event outside the braces instead, as
-+	in -e '{cycles,instructions},duration_time'.
+ 	clk = devm_clk_get_optional_enabled(dev, NULL);
+ 	if (IS_ERR(clk))
+@@ -1344,6 +1346,15 @@ static int d350_probe(struct platform_device *pdev)
+ 	dmac->dma.device_caps = d350_device_caps;
+ 	INIT_LIST_HEAD(&dmac->dma.channels);
  
- -i::
- --no-inherit::
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 18ae2f6e1fac..e9c5c785eab7 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -2484,6 +2484,193 @@ static int parse_tpebs_mode(const struct option *opt, const char *str,
- }
- #endif // HAVE_ARCH_X86_64_SUPPORT
++	/* Firmware-reserved channels must not be accessed or registered. */
++	has_chan_mask = device_property_present(dev, "dma-channel-mask");
++	if (has_chan_mask) {
++		ret = device_property_read_u32(dev, "dma-channel-mask", &chan_mask);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to read dma-channel-mask\n");
++	}
++
+ 	reg = readl_relaxed(base + DMANSECCTRL + NSEC_CTRL);
+ 	writel_relaxed(reg | INTREN_ANYCHINTR_EN,
+ 		       base + DMANSECCTRL + NSEC_CTRL);
+@@ -1353,6 +1364,9 @@ static int d350_probe(struct platform_device *pdev)
+ 	for (int i = 0; i < nchan; i++) {
+ 		struct d350_chan *dch = &dmac->channels[i];
  
-+/*
-+ * An event perf does not open with perf_event_open has no event in the
-+ * kernel: a tool event like user_time is read from a file such as
-+ * /proc/stat or computed in perf itself, hwmon reads a sysfs file, and
-+ * drm reads /proc/<pid>/fdinfo.  A group that mixes one with an event
-+ * the kernel opens cannot be counted: get_group_fd() has no group fd to
-+ * hand to the members when the leader is such an event, and with a
-+ * kernel event as the leader the members do open but the group read is
-+ * rejected as the kernel knows only the members it opened.  perf stat
-+ * used to leave the rest of the group uncounted in both cases, when the
-+ * CPU maps had not split the group first; refuse the group instead.  A
-+ * group with no event the kernel opens is left alone, as perf reads
-+ * each event in it.  A weak group (:W) says to fall back to opening the
-+ * events separately, so a mixed weak group is split here before the
-+ * open loop sees it.
-+ */
-+struct group_check {
-+	struct evsel *unopened;
-+	struct evsel *leader;
-+	bool has_kernel;
-+	bool weak;
-+	bool must_stay;
-+	bool split;
-+};
-+
-+static int check_unopened_in_group(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+	struct group_check *groups;
-+	int nr_entries = evlist__nr_entries(evlist);
-+	int i;
-+
-+	/*
-+	 * Classify the members of every group whose leader is still in the
-+	 * evlist in a single pass, then check the leaders in a second pass.
-+	 * evlist__expand_cgroup() clones every group once per cgroup, so
-+	 * walking from each leader until nr_members are seen would cost
-+	 * O(N^2); the passes over the evlist below are linear and do not
-+	 * use nr_members as a bound or rely on adjacency.
-+	 *
-+	 * The set of events perf does not open is the members from a PMU
-+	 * that is not opened with perf_event_open(), plus a retire-latency
-+	 * event when it is the leader: the TPEBS reader takes it out of
-+	 * the group read and it takes no group fd, so as a member it sits
-+	 * in the group while as a leader it leaves the members without a
-+	 * descriptor to open with.  The check has to look at every group:
-+	 * the parser keeps a tool event in a group led by an event from a
-+	 * PMU that is not a software PMU, as the member then takes the PMU
-+	 * name of the leader, so a group led by an event perf opens can
-+	 * mix them too.  A strong group is refused as a whole with the
-+	 * name of the first member at fault in evlist order; a weak group
-+	 * (:W) is split instead.
-+	 */
-+	if (nr_entries < 2)
-+		return 0;
-+
-+	groups = calloc(nr_entries, sizeof(*groups));
-+	if (!groups) {
-+		pr_err("Failed to allocate memory for the group check\n");
-+		return -ENOMEM;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		/*
-+		 * __perf_evlist__propagate_maps() keeps core.idx contiguous
-+		 * when it removes an evsel, so a leader still in the evlist
-+		 * has 0 <= core.idx < nr_entries.  A member whose leader was
-+		 * unlinked from the evlist is skipped here; the check only
-+		 * applies to groups whose leader is in the evlist.
-+		 */
-+		if (!leader || leader->core.nr_members < 2)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+
-+		/*
-+		 * A retire-latency event is read by the TPEBS reader and
-+		 * takes no group fd, so as a member it sits in the group
-+		 * like any other; as a leader it leaves its members
-+		 * without a descriptor to open with, which is the case to
-+		 * refuse.
-+		 */
-+		if (evsel__is_non_perf_event_open_pmu(evsel) ||
-+		    (evsel == leader && evsel__is_retire_lat(evsel))) {
-+			if (!g->unopened)
-+				g->unopened = evsel;
-+		} else if (!evsel__is_retire_lat(evsel)) {
-+			g->has_kernel = true;
-+			/*
-+			 * Take the weak flag from the kernel members: the
-+			 * x86 sort keeps a group merged under a metric
-+			 * leader from passing weak_group down to them.
-+			 */
-+			g->weak |= evsel->weak_group;
-+		}
-+
-+		/*
-+		 * evsel__remove_from_group() leaves such a member in the
-+		 * group, so a weak group holding one cannot be split.
-+		 */
-+		if (evsel != leader && arch_evsel__must_be_in_group(evsel))
-+			g->must_stay = true;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct group_check *g;
-+
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members < 2)
-+			continue;
-+		if (evsel->core.idx < 0 || evsel->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[evsel->core.idx];
-+		if (!g->has_kernel || !g->unopened)
++		if (has_chan_mask && !(chan_mask & BIT(i)))
 +			continue;
 +
-+		/*
-+		 * A weak group (:W) says to fall back to opening the
-+		 * events separately when they cannot be grouped.  Split
-+		 * the whole group here, before the open loop sees it, so
-+		 * the first open pass opens every event on its own and no
-+		 * member is left in the middle of the group's span.
-+		 * reset_group is not set, as the group is not being
-+		 * retried.  A member that must stay in the group, such as
-+		 * an Intel topdown counter, cannot be detached, so such
-+		 * a group is refused like a strong one.
-+		 */
-+		if (g->weak && !g->must_stay) {
-+			g->split = true;
-+			g->leader = evsel;
-+			continue;
-+		}
-+
-+		if (g->weak) {
-+			pr_err("A weak group with an event that must stay in it cannot be split: %s\n",
-+			       evsel__name(g->unopened));
-+			pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+			free(groups);
-+			return -EINVAL;
-+		}
-+
-+		if (evsel__is_tool(g->unopened)) {
-+			pr_err("A tool event cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		} else {
-+			pr_err("An event perf does not open cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		}
-+		pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+		free(groups);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Detach every member of the groups marked for splitting in one
-+	 * linear pass over the evlist: the array is indexed by the leader
-+	 * idx, so --for-each-cgroup clones do not turn this into a
-+	 * nested scan.
-+	 */
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		if (!leader || evsel == leader)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+		if (!g->split)
-+			continue;
-+		evsel__remove_from_group(evsel, leader);
-+	}
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		if (groups[i].split)
-+			groups[i].leader->core.nr_members = 0;
-+	}
-+
-+	free(groups);
-+	return 0;
-+}
-+
- int cmd_stat(int argc, const char **argv)
- {
- 	struct opt_aggr_mode opt_mode = {};
-@@ -2947,6 +3134,12 @@ int cmd_stat(int argc, const char **argv)
- 			counter->core.requires_cpu = true;
- 	}
+ 		dch->base = base + DMACH(i);
+ 		writel_relaxed(CH_CMD_CLEAR, dch->base + CH_CMD);
  
-+	err = check_unopened_in_group(evsel_list);
-+	if (err) {
-+		status = err;
-+		goto out;
-+	}
-+
- 	if (evlist__create_maps(evsel_list, &target) < 0) {
- 		if (target__has_task(&target)) {
- 			pr_err("Problems finding threads of monitor\n");
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-new file mode 100755
-index 000000000000..b056865bdc52
---- /dev/null
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -0,0 +1,162 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf stat event groups mixing tool events and kernel events (no_mlock)
-+
-+set -e
-+export LC_ALL=C
-+
-+out=
-+stderr=
-+err=0
-+skipped=0
-+
-+cleanup() {
-+  rm -f "${out}" "${stderr}"
-+
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+
-+# A tool event has no event in the kernel: perf reads it from a file such
-+# as /proc/stat, or computes it in perf itself, so it cannot be counted in
-+# a group that is opened with perf_event_open().  A strong group that
-+# mixes one with an event perf opens is refused, whatever the order; a
-+# weak group (:W) is split and the events are counted separately.
-+
-+counted() {
-+  local name="$1" pattern
-+
-+  pattern="^[[:space:]]*[0-9][0-9,.]*[[:space:]]+([^/ ]+/)?(${name})"
-+  pattern="${pattern}([/:][^ ]*)?([[:space:]]+\\([^)]*%\\))?[[:space:]]*$"
-+  grep -qE "${pattern}" "${out}"
-+}
-+
-+syswide=1
-+if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+  syswide=0
-+fi
-+
-+refused() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat refuses ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 22 ]; then
-+    echo "perf stat did not refuse ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! grep -q "cannot be grouped with kernel events: ${tool}" "${stderr}"; then
-+    echo "perf stat refused ${group} without naming ${tool}  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat refused ${group} without the hint  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+}
-+
-+split() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat splits weak ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 0 ]; then
-+    echo "perf stat failed on weak ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! counted "${tool}"; then
-+    echo "perf stat did not count ${tool} in weak ${group}  [Failed]"
-+    cat "${out}"
-+    err=1
-+  fi
-+}
-+
-+refused '{user_time,cycles}' user_time
-+refused '{cycles,user_time}' user_time
-+refused '{duration_time,cycles}' duration_time
-+refused '{cycles,duration_time}' duration_time
-+
-+split '{user_time,cycles}:W' user_time
-+split '{cycles,user_time}:W' user_time
-+split '{duration_time,cycles}:W' duration_time
-+split '{cycles,duration_time}:W' duration_time
-+
-+cpu=$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu/online 2>/dev/null || true)
-+if [ -n "${cpu}" ]; then
-+  refused '{user_time,cycles}' user_time -C "${cpu}"
-+  split '{user_time,cycles}:W' user_time -C "${cpu}"
-+else
-+  echo "No online CPU, cannot test -C  [Skipped]"
-+  skipped=$((skipped + 1))
-+fi
-+
-+refused '{user_time,cycles}' user_time -p $$
-+
-+if [ "${syswide}" = 0 ]; then
-+  echo "perf stat cannot use -a here  [Skipped]"
-+  skipped=$((skipped + 1))
-+else
-+  refused '{user_time,cycles}' user_time -a
-+  split '{user_time,cycles}:W' user_time -a
-+fi
-+
-+echo "Testing that a tool-only group is accepted"
-+if ! perf stat -e '{user_time,system_time}' -o "${out}" -- true 2> "${stderr}"; then
-+  echo "perf stat rejected a tool-only group  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif ! counted user_time || ! counted system_time; then
-+  echo "perf stat did not count both tool events  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that a tool event on its own is accepted"
-+if ! perf stat -e user_time -o "${out}" -- true; then
-+  echo "perf stat rejected a tool event on its own  [Failed]"
-+  err=1
-+elif ! counted user_time; then
-+  echo "perf stat did not print user_time  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that the default events still work"
-+rc=0
-+perf stat -o "${out}" -- true 2> "${stderr}" || rc=$?
-+if [ "${rc}" != 0 ]; then
-+  echo "perf stat failed on default events (${rc})  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+fi
-+
-+cleanup
-+
-+if [ "${err}" = 0 ] && [ "${skipped}" -gt 0 ]; then
-+  echo "perf stat tool event group test [Success] (${skipped} skipped)"
-+elif [ "${err}" = 0 ]; then
-+  echo "perf stat tool event group test [Success]"
-+else
-+  echo "perf stat tool event group test [Failed]"
-+fi
-+
-+exit "${err}"
 -- 
-2.53.0
+2.54.0
 
