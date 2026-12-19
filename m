@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797714048;
-	b=xCgsA6P9dBMzwbVSm9OuB1WnWKW8btAy3PlNjaX3jk3yg2si/XNr0aNO5wezFD0k5Myp
-	 F30iBGgZxK5QW/J1BnMG0L/chIXmXCDLXbXQO9m/bumfSf/22DtHxQswg2yDc4xAwXaD+
-	 mUc/jax7AJoSafDzencXk6xNdjXKUbU5ZV9QiffGNweZ1y9Q96P2Ll0lFpnY8uBPOYb73
-	 bnSVbMUwhxs9gLS0Yi6Dw1vHukFBygTgHtBndhckWawzrxYD50m3vBImB/kRXO9Uck3C5
-	 HoiZAJ27ftTm71v8Wp9O7SdY1xu7pQq++D3bmbsLwRE8SZTLoe5SuJKJRqrsHVBOOkA==
+	t=1797714116;
+	b=imO7LGxbDEj7zAkyPkepLjzJwmpLUriI+GJfggwwR+duh6JssHvNrqhKkqgqMf5UE+9Q
+	 wQ3l9LzwHec5b1hxmRf2Bkkd9SMHPo3hiB4ddQ5hBgLlzbhanbI526Lzn5j3J19rDAeTD
+	 1vEHS3PjnIu+1eETl8KYLDe+wxf/T0UKGje/S78+bYgwY133YWo9gXsBig9xFtjr/Z2IQ
+	 5NSyJP3vuqm23GrRAkNp78BN6HQhUCxnpJ1m0XW0dZtmdEq0DUyznWgZKK7VCkNB7LvXA
+	 TWXlQo6v+iu2oghhWuGLTI1WPhbYJrcIjhSoP4w5Qr1Tv19c9N7dlQjKTYP+Fm2PLQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797714048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797714116;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EvMy1ujALnfPNOsZwnL2P/uvPaC1gMPik/nCzmn7njM=;
-	b=pX3G6BYtLnfKp5ZWxU6UJsgGDLIZ6EbN5a/Ku7Ro27HRUIxeIlzLeKrU+p3VGlT+5GPL
-	 1VgfKQwoSrNJj3g4nKfxBDImu5EV4mq4K/uB/8/G58JDPuu/OtyDhSvFOJJdi47GmSZVB
-	 2ByLy2tET1HKXpxcsBpwQ668s3SRAPzNwizLvbJw8rhEqC6tco4lSRqUeRG5bLBAk9KOQ
-	 yTj1EFsN9DcY4NFsczj6ump5EBW0V+2h3Fpco5HCqeEnRfuOp8vU+jkvRhBOmNEkCgI/5
-	 rt85TiRfFLqtNS6lAoi7pBuZocfA5gSsEmHGEBPhI5cmkl6RuAtstscNmFVwV15SMRQ==
+	bh=07ZILco2nUYhu6vgTS2NHowOFrmX7bEJ6IoIgDtC0ys=;
+	b=xZSDgX4o9qHZaBOoe2rbO+drYzKpj1OdRs+ZUFiTEanxD4g605rMFIPSZDxNKOOWWnzP
+	 DAxqhJK6Wn8EO5mgtYaILtBl/+yp9XM/Z3qw41az5v4yBB7jPJMn5kwsbHDypNdJgEnei
+	 1+kxDJCSK6VDIhG4GKabs4xCpososhxOpuuhLdz9EeymbikpOLWL22aQmghVj+sIUrGnR
+	 jz5qGL7le6iY4x+gCMUzPE3GmUMneGteevhHlOEla7tXVb1TDZ1SEsP1aUjikdJqzFZvt
+	 uw+MaT4zJ/HnK/4qKWR8IbZjrNFWcwUuT3UeW1Xyshserei1Bs7hIXYjZRyUjyP0NqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DJksjXG2;
-	arc=none smtp.remote-ip=91.218.175.60
-Received: from mta0.migadu.com (out-60.mta0.migadu.com [91.218.175.60])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xo5Eyl5P;
+	arc=none smtp.remote-ip=95.215.58.252
+Received: from mta1.migadu.com (out-252.mta1.migadu.com [95.215.58.252])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934A1606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 934A1606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975B8606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975B8606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DJksjXG2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xo5Eyl5P
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZTEm9/H167YGAdVj6KhB0PyFkqHTcaHpD9xOai4QE9A=;
+DKIM-Signature: a=rsa-sha256; bh=m9bmb68TpJ2/e3DVyI0YOJ4xMXoo0B7wbTHdf5wregw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797714045; v=1; x=1798318845;
- b=DJksjXG2d+MYywOsZdeH5UnZGK0f4WLaOWmHas77ADYc4V1Q4SX4FX6W0yr/40+NcsiE1Kq5
- ibDMfJrkuOPYZnsSk+TPV2F8LcTjSebWopSWnViOfIOe8KLsfyrAJBzpRSPvdPlthMiJ5Q27rUF
- cZeeiDxqYcrxLnInam/KjPow=
+ t=1797714113; v=1; x=1798318913;
+ b=xo5Eyl5PXK/QKZONf/83ifGvh14OXPiHrXJxx8CXaxRaTuHpRqgID8UEJtTwdmJNbrDUEvuo
+ IPVHkWrYPteaAtZDclpgj8cmrq7KKsS8Xssvo323kCvlrtCPVIxofArmI/aJ2jdB8YWQ6ruusak
+ 5ih54rP3GHqqHmi7vFmW7enc=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4fe751be77d8a371;
-	Sat, 19 Dec 2026 21:00:44 +0000
-X-Mizu-Trace-ID: 4fe751be77d8a371
+Received: by smtp.migadu.com with ESMTPS id 98bcedf5ec93e0ca;
+	Sat, 19 Dec 2026 21:01:53 +0000
+X-Mizu-Trace-ID: 98bcedf5ec93e0ca
 X-Migadu-Flow: FLOW_OUT
-Date: Sat, 19 Dec 2026 13:00:41 -0800
+Date: Sat, 19 Dec 2026 13:01:48 -0800
 From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
+To: Chris Down <chris@chrisdown.name>
+Cc: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
 	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
 	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
 	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
@@ -59,9 +59,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v4 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill
  and cgroup.freeze
-Message-ID: <aybdM3gtfFoAthe8@linux.dev>
+Message-ID: <aybwpwJBBXba-8TY@linux.dev>
 References: <20261209165525.3433580-1-shakeel.butt@linux.dev>
- <81ed67f14fffab8813e2755019232079@kernel.org>
+ <axsORlbPDkhOIeNV@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,83 +73,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <81ed67f14fffab8813e2755019232079@kernel.org>
+In-Reply-To: <axsORlbPDkhOIeNV@chrisdown.name>
 
-On Sat, Dec 19, 2026 at 07:03:13AM -1000, Tejun Heo wrote:
-> Hello, Shakeel.
+On Thu, Dec 10, 2026 at 03:40:38PM -0500, Chris Down wrote:
+> Hi Shakeel,
 > 
-> On Wed, Dec 09, 2026 at 08:55:17AM -0800, Shakeel Butt wrote:
-> > Patch 4 tests cgroup.kill in threaded cgroups, which must keep working,
-> > and in invalid domains (bug 2). Patch 5 splits the kernfs active
-> > reference handling out of cgroup_kn_lock_live(). Patch 6 moves
-> > cgroup.kill off cgroup_mutex, patch 7 does the same for cgroup.freeze,
-> > and patch 8 keeps the freezer state in one field under css_set_lock.
+> Thanks, this looks good. I've reproduced the issue and stress tested it
+> under various sanitisers and things seem quite nice.
 > 
-> The kill part generally looks good to me. Some comments:
+> For the series, with the kernel-doc warning from patch 6 fixed:
 > 
-> - 1/8: kill_seq_changed is a bit of a misnomer as it's also set when a
->   walk was already in progress at the time of the sample. Maybe
->   kill_raced?
-
-Ack.
-
+> Reviewed-by: Chris Down <chris@chrisdown.name>
 > 
-> - 6/8: Can you use guard(mutex) for kill_mutex in __cgroup_kill() and
->   scoped_guard(spinlock_irq) for the two short css_set_lock sections in
->   cgroup_kill()?
+> And for patches 2-8:
 > 
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-Ack.
-
-> - 6/8: cgroup_subtree_migrated() sits between cgroup_migrate_execute()
->   and its kernel-doc comment. Can you move it above the comment?
-
-Ack, kernel test bot reporeted the same.
-
-> 
-> - 6/8: Can you add a fatal_signal_pending() test to the re-walk loop?
->   Keeping the loop going by moving new tasks in is user error, so I don't
->   think it needs more than that.
-
-Ack.
-
-> 
-> - 6/8: The walk doesn't reschedule while it goes over unpopulated
->   cgroups. Maybe do what the freeze walk in 7/8 does?
-
-Ack.
-
-> 
-> - Let's use a single space between sentences in the comments.
-
-Ack.
-
-> 
-> I haven't read the freeze part closely yet. The following on 7/8 is from
-> a Claude-generated review. It's fully AI-generated and I haven't vetted
-> the points.
-> 
-> - cgroup_freeze() decides whether to walk a cgroup's tasks with
->   cgroup_is_populated(), which is also true when only descendants have
->   tasks. cgroup_has_tasks() would skip the cgroups which have no tasks
->   of their own.
-
-Yeah, cgroup_do_freeze() walks only the cgroup's own tasks. The check
-runs after the cgroup's state changed under css_set_lock, so a task that
-joins later gets the new state from the fork or the migration path. I'll
-switch to cgroup_has_tasks().
-
-> 
-> - cgroup_freeze_mutex may not be needed for the freeze state. Every step
->   of the walk sets a cgroup or a task from the current state under
->   css_set_lock, so two interleaved walks end in the same state. A model
->   check of two concurrent writers without the mutex found no violation.
->   It didn't cover freeze_seq, the cgroup.events notifications or the
->   order of the writes as seen from userspace. Is the mutex there for one
->   of those?
-
-Yeah, I think cgroup_freeze_mutex is not needed. I will rethink more about this
-and resolve before sending out v5.
-
-Thanks a lot for taking a look.
-Shakeel
+Thanks a lot Chris for the review and testing.
