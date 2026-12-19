@@ -1,80 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797662008;
-	b=YJ0EPIs3b+T+MyhdoOU7mAbPcHJ+pqpZ+VyVVIjsq0UL5W8OFmHrZhonJaJKO7tIoF0z
-	 zTfDl8+V8ktnezayZeTDdCUwLvLu2pVqw2e4/1F6+CxrMyovJkZA+bd8vAsxXNi7CJLgQ
-	 SohN2tdYD1Gn5p9D/jQze7IDIek63qJ7Zhl/8DvJIiShpuk7jaJgpnbCC4hUicZBLPY2J
-	 dgRft6r9U0zwyODuwOQSlQ4GWZDFdzQ1uNnYs0j4uMxNtihQAhW9qdCMLHx9ruA6dnSvh
-	 NIa04EFAZsVE7VbmksQU0dXJ4U5gdm3ITqfI+gIzjcHWjCjyWe0Nb7sRqImhrNiezkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662008;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=o8WutHGpHVtVKXoRANXskvvJTlleMZAkr5YfvUB2p9I=;
-	b=4a1WMDDMrf/aqUiGgpCTiqNkCbA9PqqDwolLlrqNGATJwMxeUF8MrsM8clLg4BUlula+
-	 O0Ym4JIjI4cPajW1ioMFFSeawaHThrcgVjeQrzRUMmfL0w/PBacD1Smah5I47Jew/PJrO
-	 mvVkRRsKBNQjT17FZ4wIvgHhKQUgCQyFXd6v2PiRROJVCdfCUmEWpb8hFdUUiCMsg/pVD
-	 QkCHOEAvUD1/vKCL0k91RPb/3Kajb1xgncCc9luPaBJbxA7xJa1Bzlis5J7AjCsWpMWRg
-	 tB9ec7mNzdxRB+j0ZI5Awn8mLovKH+YTJmi9d28hEckwBqQnd++Y14U0CFM8je/+sRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VruYJn/9";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.135.153.165
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797662125;
+	b=DZ+y73pIZNDSOs7HGc5F/R0efwhkTScQyVN2VlXxXBuRaM0WXIyfweJPpR85mmk0SCPc
+	 MxVyhPUCFaG1PBYMEefLUC73zVRASJ2dqxi6OsNPh0e5o9rF6DprLLQ4JSSf0N2mN8COJ
+	 gUZ1dsu/35h5zqqnpy+NuWIrh7AgpLtDLOFFjukZ99JyRRZsjuIWgZ3JzLcAG7EerVfeu
+	 iNZagZgU8Q9OZ4fNwi7RaobvsqzzzJ4PYIg2k7qJhbdiRFyfFYOQWjLPCfZWsOKOehQaZ
+	 GMowDTIhGyW1ufGCUFtUfGkoN1Trls6dVr6ZUpP4WdZDQ68i54+Kx/gislIRJrdHdyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662125;
+	h=DMARC-Filter:DKIM-Signature:X-SMAIL-HELO:Received:X-Sender:X-Auth-ID:
+	 X-SMAIL-MID:X-SMAIL-UIID:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
+	b=AE2GfNlt0gX6O0yS3PDoNvM0m19Skk+DV+BYY4O7aEjzT8GcwLyZJWWy4zDxq+Lg/ggL
+	 wIIG7J+th07X28uWoOqN5zOvvNYNQqca3MO+Gkjr4inXt8HErX3f4ZaguLjoGqk/Axuqm
+	 nv3iGaaj/zuwngl/XlOd/F7RnvMda4eGlR8Pset94Kcz1cNOVKXPTnCF5+GA5lrRc/uMq
+	 O/2NThq7NOQNZ5kkYmOVkmqP09kuasx0hceGl/hxSGfvd3s8gZBeQqX5M4f0nUCB+Bt5v
+	 hreotx1YaYdTPW4hITltRHgrFGmHq98opJkFRyqyp0t6LHwh5/1/6yYgp8r2Hn7v9AQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sina.com;
+	spf=pass smtp.mailfrom=sina.com;
+	dkim=pass header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4;
+	arc=none smtp.remote-ip=61.135.153.165
+Received: from smtp153-165.sina.com.cn (smtp153-165.sina.com.cn [61.135.153.165])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25902606A32D;
-	Sat, 19 Dec 2026 06:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA25606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA25606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sina.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sina.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VruYJn/9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797662007;
-	b=JElEIDWCo23e6Jzih+ZsCh9/2m7Xf/RJsagrk+4S9Oct/MizK4pHBm6PkhZhwgIAYCK+
-	 icoYku3Ul5dgfWDN3hhMOCZw1HMbasQlWOFvj0xYthcYe8tP8T9aWRhdXE/i/sMivn+bu
-	 jk9G7gX4iotZr0GM8HkQ4qyiMInceTkuQY1Vf2piikvkTkGXjiW1McGVTM90VeUVsP87j
-	 lxDI0b2MojpcwkPxpHEorB5xxcwzVv3VDsSGg14jumzYQAfciHRd9BTfEiKJIsRptzIpQ
-	 730/lnLzQcEvfBu1ZNx3QuwqDqyq5V25jgRRGBe5G1Wg69pXFrvazSZA5lowIwIbdHQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797662007;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=o8WutHGpHVtVKXoRANXskvvJTlleMZAkr5YfvUB2p9I=;
-	b=p/JD9cSYH7f++I98Pr+NDIcVM6KFxxScbP/E97CuLqG9O6qT3MBkdQMpUhyn0MbL5+P1
-	 ufwPezBwSToJZu7gZovw+u6a6c7MV5ag73Kj431Ji3EgJfQxDL6qJPy1dSNv/6Pge/rtw
-	 rfRylnXHNccZ6QASrsfcRDDH6Nwc7WkP3cVVwMqWzrAFYT1qgTl3C6wIp4v9mQrL22yy+
-	 wSmg4gI3DeWrPDSLgVDR9lCSS0uVej2adosvXQ8JitCGh7BS3I/PMHsgrVBFsJRhQ/ood
-	 D83NlS7owyYgTxfcELwitTYdPQknQvtsMCcEmgG+JQAF9q7vuqIN/WZJkxubOqcVJZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 06E8D1F000D9;
-	Sat, 19 Dec 2026 06:33:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662007;
-	bh=o8WutHGpHVtVKXoRANXskvvJTlleMZAkr5YfvUB2p9I=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VruYJn/9p8xZIUiGPGbIKcDR+4pfCigAXsbLLO22150Wd4Ugi8WnO8yj53/vDkVjy
-	 Xl7A5RXegXncxm92fK4UyBouMIsOnlvrO5UysPBawKVSMecZ1LP9UmuU3Zq7v6lLr7
-	 ba06WG451MO8wnS8mjnS0UvnhWDWzPeJxwXjsNcx2ukroWhNNv4p3I0qvMblInaicm
-	 zpCgedZ1M+4Y7fLIB/1Do/PJ/lHWmKDR1S8Iz9mWS/5WNdW+UJfyCIoOhZVZkS4B5u
-	 IgOzscQBnxsgLamyVi9UCbMShOwv3fQvJ9uWJ+FisCGl2dI5ruQG/xgYWvyQerEp4H
-	 xgulxja9q0DXg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B17755714;
-	Sat, 19 Dec 2026 06:33:26 +0000 (UTC)
-From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Subject: [PATCH v3 0/3] mmc: cqe: Improve CQHCI error logging and recovery
- reset handling
-Date: Sat, 19 Dec 2026 06:33:17 +0000
-Message-Id: <20261219-cqe-recovery-fix-v3-0-936ad520277c@chromium.org>
+	dkim=pass (1024-bit key) header.d=sina.com header.i=@sina.com header.a=rsa-sha256 header.s=201208 header.b=lSvNLuo4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sina.com; s=201208; t=1797662121;
+	bh=c+zHGb9tdh/wDf9sFzds1NNokHH1vUquZ7uuxatEqUQ=;
+	h=From:Subject:Date:Message-ID;
+	b=lSvNLuo4mzW//5SCf6SNZUK2F80mmwpBWo0bg4SYsGACRi3WILeHXrE3Qu+1tvqGQ
+	 tmRd/r68mkvjr6G2lSW9NYS7IjZplr9xzNyfGLAcPcWT5ft6I9faXxFw6llDXUzjpj
+	 a2ol1bSOEo0HnDYsKZCdWU6yem7K7/3BN44t6rc8=
+X-SMAIL-HELO: localhost.localdomain
+Received: from unknown (HELO localhost.localdomain)([114.254.1.204])
+	by sina.com (10.54.253.32) with ESMTP
+	id 6B26259B000076E1; Sat, 19 Dec 2026 14:35:10 +0800 (CST)
+X-Sender: hdanton@sina.com
+X-Auth-ID: hdanton@sina.com
+Authentication-Results: sina.com;
+	 spf=none smtp.mailfrom=hdanton@sina.com;
+	 dkim=none header.i=none;
+	 dmarc=none action=none header.from=hdanton@sina.com
+X-SMAIL-MID: 8965714456740
+X-SMAIL-UIID: 3ECA56246BD04519B0E027693266EFE6-20261219-143510-1
+From: Hillf Danton <hdanton@sina.com>
+To: syzbot <syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com>
+Cc: edumazet@google.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	dmitry.torokhov@gmail.com,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
+	netdev@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [syzbot] [net?] possible deadlock in tasklet_action_common (3)
+Date: Sat, 19 Dec 2026 14:35:02 +0800
+Message-ID: <20261219063504.613-1-hdanton@sina.com>
+In-Reply-To: <6b259cc5.630be696.1b3e02.005b.GAE@google.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,109 +74,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAC0lJmsC/33NQQ6CMBCF4auQWVvTlgKNK+9hXJR2gC6gOtVGQ
- ri7hZUxxuX/kvlmgYjkMcKpWIAw+ejDlKM8FGAHM/XIvMsNkstaSC6YvSMjtCEhzazzL9a2TtV
- cqUZzAfnsRpjnnbxccw8+PgLN+4cktvUPlgTjTHHVaifrzll7tgOF0T/HY6AeNi/JT6P5YchsY
- NWhViWvtDFfxrqub94qHjL3AAAA
-X-Change-ID: 20261201-cqe-recovery-fix-bbd460447801
-To: Adrian Hunter <adrian.hunter@intel.com>, 
- Ritesh Harjani <ritesh.list@gmail.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Athira Palliprath <palliprath@chromium.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797662005; l=3938;
- i=palliprath@chromium.org; h=from:subject:message-id;
- bh=Q8FLmvFD5FzzxgLT37gRTMtu9Wb6fTDADv4BVxPLdp4=;
- b=DVGA3oGpYq1DeRMBx5Ate1POTPdNl2h++McsmeE3rfzm8f7SlczYq9NwFzJRm0uOpsWgUGxg3
- VWE0juMgOFGAmUWpMwc4hAyn+rX6m12/1qqyzc/R7CTt0O1w2/jzWjs
-X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
- pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
-X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
- auth_id=1651
-X-Original-From: Athira Palliprath <palliprath@chromium.org>
-Reply-To: palliprath@chromium.org
+Content-Transfer-Encoding: 8bit
 
-This 3-patch series addresses diagnostics and recovery gaps in the eMMC
-CQE / CQHCI error handling path observed in field crash logs:
+> Date: Fri, 18 Dec 2026 12:51:17 -0800	[thread overview]
+> Hello,
+> 
+> syzbot found the following issue on:
+> 
+> HEAD commit:    d74658b96e25 Merge tag 'drm-fixes-2026-12-16' of https://g..
+> git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+> console output: https://syzkaller.appspot.com/x/log.txt?x=10b317d9580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=60a43c1395495820
+> dashboard link: https://syzkaller.appspot.com/bug?extid=96b008441cedac4f8fb4
+> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15644b6d580000
+> 
+> The issue was bisected by AI to:
+> 
+> commit 21664814b89e1268bc48e9f641b813746a7dbaae
+> Author: Eric Dumazet <edumazet@google.com>
+> Date:   Sun Nov 16 20:27:17 2025 +0000
+> 
+>     net: use napi_skb_cache even in process context
+> 
+> reasoning:      https://syzkaller.appspot.com/ai_job?id=3161a2bb-5612-4462-8ef4-b5ea819da3a6
+> 
+> AI-generated root cause summary:
+> On CONFIG_PREEMPT_RT kernels, spin_lock_irqsave() maps to an rt_spin_lock that
+> does not disable hardware interrupts, preemption, or bottom halves. When
+> input_inject_event() holds &dev->event_lock via spin_lock_irqsave() and calls
+> hidp_input_event() -> hidp_send_message() -> alloc_skb(..., GFP_ATOMIC),
+> __alloc_skb() checks `if (!in_hardirq() && !irqs_disabled())`
+> (net/core/skbuff.c:697), which unexpectedly evaluates to true on PREEMPT_RT and
+> invokes local_bh_disable() / local_bh_enable() around napi_skb_cache_get(false).
+> Because preemption and BH were not disabled by &dev->event_lock,
+> local_bh_enable() (__local_bh_enable_ip) runs __do_softirq() inline while
+> &dev->event_lock is held, acquiring tasklet_sync_callback.cb_lock in
+> tasklet_action_common() and creating a circular locking dependency (and real
+> deadlock) with kbd_bh -> input_inject_event(), which acquires those locks in the
+> opposite order.
+> 
+> full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96b008441cedac4f8fb4
+> 
+> IMPORTANT: if you fix the issue, please add the following tag to the commit:
+> Reported-by: syzbot+96b008441cedac4f8fb4@syzkaller.appspotmail.com
+> 
+> The bisection result may be wrong.
+> If you agree with it, please also add:
+> Fixes: 21664814b89e ("net: use napi_skb_cache even in process context")
+> 
+> ======================================================
+> WARNING: possible circular locking dependency detected
+> syzkaller #0 Not tainted
+> ------------------------------------------------------
+> syz-executor289/6035 is trying to acquire lock:
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:934 [inline]
+> ffff8880b8424460 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
+> 
+> but task is already holding lock:
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
+> ffff8880336b0270 (&dev->event_lock){+.+.}-{3:3}, at: input_inject_event+0xcb/0x320 drivers/input/input.c:419
+> 
+> which lock already depends on the new lock.
+> 
+> 
+> the existing dependency chain (in reverse order) is:
+> 
+> -> #1 (&dev->event_lock){+.+.}-{3:3}:
+>        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
+>        spin_lock include/linux/spinlock_rt.h:45 [inline]
+>        class_spinlock_irqsave_constructor include/linux/spinlock.h:643 [inline]
+>        input_inject_event+0xcb/0x320 drivers/input/input.c:419
+>        led_trigger_event+0x13b/0x220 drivers/leds/led-triggers.c:577
+>        kbd_propagate_led_state drivers/tty/vt/keyboard.c:1130 [inline]
+>        kbd_bh+0x1b4/0x2c0 drivers/tty/vt/keyboard.c:1309
+>        tasklet_action_common+0x31c/0x600 kernel/softirq.c:995
+>        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
+>        __do_softirq kernel/softirq.c:703 [inline]
+>        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
+>        local_bh_enable include/linux/bottom_half.h:33 [inline]
+>        irq_forced_thread_fn+0xe9/0x120 kernel/irq/manage.c:1170
+>        irq_thread+0x460/0x6d0 kernel/irq/manage.c:1278
+>        kthread+0x38b/0x470 kernel/kthread.c:436
+>        ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+>        ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+> 
+> -> #0 (tasklet_sync_callback.cb_lock){+...}-{3:3}:
+>        check_prev_add kernel/locking/lockdep.c:3209 [inline]
+>        check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+>        validate_chain kernel/locking/lockdep.c:3952 [inline]
+>        __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+>        lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+>        rt_spin_lock+0x83/0x400 kernel/locking/spinlock_rt.c:56
+>        spin_lock include/linux/spinlock_rt.h:45 [inline]
+>        tasklet_lock_callback kernel/softirq.c:934 [inline]
+>        tasklet_action_common+0xc5/0x600 kernel/softirq.c:984
+>        handle_softirqs+0x1d4/0x6c0 kernel/softirq.c:669
+>        __do_softirq kernel/softirq.c:703 [inline]
+>        __local_bh_enable_ip+0x16f/0x2b0 kernel/softirq.c:325
+>        local_bh_enable include/linux/bottom_half.h:33 [inline]
+>        __alloc_skb+0x1b1/0x7a0 net/core/skbuff.c:700
+>        alloc_skb include/linux/skbuff.h:1391 [inline]
+>        hidp_send_message+0xb5/0x230 net/bluetooth/hidp/core.c:108
+>        hidp_send_intr_message net/bluetooth/hidp/core.c:140 [inline]
+>        hidp_input_event+0x2a4/0x380 net/bluetooth/hidp/core.c:172
+>        input_event_dispose+0xad/0x700 drivers/input/input.c:322
+>        input_inject_event+0x216/0x320 drivers/input/input.c:424
+>        evdev_write+0x328/0x4c0 drivers/input/evdev.c:533
+>        vfs_write+0x29f/0xbb0 fs/read_write.c:665
+>        ksys_write+0x156/0x270 fs/read_write.c:719
+>        do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>        do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+>        entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> 
+> other info that might help us debug this:
+> 
+>  Possible unsafe locking scenario:
+> 
+>        CPU0                    CPU1
+>        ----                    ----
+>   lock(&dev->event_lock);
+>                                lock(tasklet_sync_callback.cb_lock);
+>                                lock(&dev->event_lock);
+>   lock(tasklet_sync_callback.cb_lock);
+> 
+>  *** DEADLOCK ***
 
-1. cqhci_error_irq() currently logs status/cmd_error/data_error/TERRI
-   only at pr_debug() level and never reads CQHCI_CRI or CQHCI_CRA,
-   making bus CRC errors, host timeouts, and card NAND ECC errors
-   indistinguishable in production crash logs.
-2. cqhci_recovery_finish() discards failures from its final cqhci_halt()
-   and cqhci_clear_all_tasks() calls, leaving CQHCI wedged when CMD48
-   succeeds.
-3. Unlike non-CQE recovery, CQE never performs mmc_blk_reset() before a
-   failing data request's final retry as long as CMD48 (which ignores
-   CRC) succeeds.
+A known issue [11]
 
-Patch 1 logs the error IRQ details along with CQHCI_CRI and CQHCI_CRA
-via pr_err_ratelimited() once per recovery trigger.
+[11] Subject: Re: [syzbot] [input?] possible deadlock in tasklet_action_common (2)
+https://lore.kernel.org/lkml/20260522073508.VfBubDl8@linutronix.de/
 
-Patch 2 changes struct mmc_cqe_ops::cqe_recovery_finish() to return int
-so final halt/task-clear failures deactivate CQHCI cleanly and propagate
--EIO to mmc_cqe_recovery().
+But Eric looks innocent if irq thread is preempted.
 
-Patch 3 triggers mmc_blk_reset() before dispatching a failing data
-request's final CQE retry while preserving reset throttling.
+	irq_thread
+	lock(tasklet_sync_callback.cb_lock);
+	
+	preempted
+		lock(&foo->lock);
+		__do_softirq
+		lock(tasklet_sync_callback.cb_lock);
 
-Signed-off-by: Athira Palliprath <palliprath@chromium.org>
----
-Changes in v3:
-- Patch 1: Unchanged; picked up Acked-by from Adrian Hunter.
-- Patch 2: On -EIO in cqhci_recovery_finish(), call __cqhci_disable()
-  and clear/keep CQHCI interrupts masked so legacy commands during
-  _mmc_hw_reset()/mmc_init_card() do not run against an enabled,
-  unhalted CQHCI, and cqhci_request() cleanly re-enables CQHCI even on
-  MMC_CAP_HW_RESET hosts that do not power-cycle.
-- Patch 3:
-  - Only set mq->cqe_reset_needed for data requests (mrq->data != NULL)
-    so a failing REQ_OP_FLUSH DCMD never triggers a reset that could
-    drop volatile write cache and complete with BLK_STS_OK.
-  - Move mmc_blk_reset_success(MMC_BLK_CQE_RECOVERY) out of
-    mmc_blk_cqe_recovery() to successful non-recovery CQE completions
-    (under mq->lock) so reset throttling is preserved.
-  - Pass an explicit `bool in_recovery` parameter to
-    mmc_blk_cqe_complete_rq() to eliminate the race between softirq
-    completions and recovery work on mq->in_recovery/cqe_reset_needed.
-- Link to v2: https://lore.kernel.org/r/20261207-cqe-recovery-fix-v2-0-e5fe843058aa@chromium.org
-
-Changes in v2:
-- Patch 1: Document why debugfs err_stats is not sufficient for panic /
-  pstore crash logs, drop the redundant pr_debug() and CQHCI_IS_RED
-  branch, and inline cqhci_readl() for CQHCI_CRI/CQHCI_CRA into a single
-  pr_err_ratelimited() call (Adrian Hunter).
-- Split v1 patch 2 into separate patches 2 and 3 (Adrian Hunter).
-- Patch 2: Rename local `ret` to `finish_err` and use
-  `return err ?: finish_err;` in mmc_cqe_recovery(); order local
-  declarations by descending line length in cqhci_recovery_finish()
-  (Adrian Hunter).
-- Patch 3: Rename `cqe_recovery_reset` to `cqe_reset_needed` and remove
-  the unnecessary pre-clear before mmc_cqe_recovery() (Adrian Hunter).
-- Drop bouncing address quic_asutoshd@quicinc.com from To:.
-- Link to v1: https://lore.kernel.org/r/20261201-cqe-recovery-fix-v1-0-404b8d26fdcc@chromium.org
-
----
-Athira Palliprath (3):
-      mmc: cqhci: Log error IRQ details and card R1 status on recovery
-      mmc: cqe: Propagate error from cqe_recovery_finish()
-      mmc: block: Reset card before final CQE recovery retry
-
- drivers/mmc/core/block.c      | 22 +++++++++++++++-------
- drivers/mmc/core/core.c       |  8 ++++----
- drivers/mmc/core/queue.h      |  1 +
- drivers/mmc/host/cqhci-core.c | 32 ++++++++++++++++++++++----------
- drivers/mmc/host/mmc_hsq.c    |  4 +++-
- include/linux/mmc/host.h      |  2 +-
- 6 files changed, 46 insertions(+), 23 deletions(-)
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261201-cqe-recovery-fix-bbd460447801
-
-Best regards,
---  
-Athira Palliprath <palliprath@chromium.org>
-
-
+	lock(&foo->lock);
