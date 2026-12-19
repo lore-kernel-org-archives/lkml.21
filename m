@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685935;
-	b=oTLKhUljZR1N1wHI8Lj1zvJqphHORN/yuGHI+H2/NRKtrrVKZBHwNEkO6Yjh/szrPHJN
-	 fboGr0ikneEtGdH1Plvu0Wkgv7YOjIid0Gtj9qQ6CGZWswlKGMDWOwgNnedxOZbf5Af4C
-	 st9TMuM5gkR/gZU6jCSh+9c9Ir8HdHeK89wCfZXUdhfZidO7wyWH/ZYga05VQp5IoTW/A
-	 0AU3Wr8yrxabxuuAwzT4Jxa8qSZmiqq+cMIP0vVhKIopavD88v7bQ4BAOv1mOOOXkwLaI
-	 U8UQzdXhz7LX2+tLsMPQzDADmIV/CfPXkR9nGryaKxTyU155tHKGpHvaAZXM1lPpwmw==
+	t=1797685978;
+	b=hkPruc7W6GXkvmHdPSHLhUk+vvB5G2ydA2ft3c3/gb6DIfRNqXDJ1C6bVEYXHS44TApZ
+	 llSF43Evo1lGAp2X9CaWYBACiJHOhKhJfTSR5hWFskm8ayHPkzAtqCw+UXNL+iUYSmGle
+	 xzoVPXuGAApn4IAxFlwMdQ9wfY1a8lPPZoafS2ZflBfGTTjKRjTUAUUcdAN1t1xQHb03k
+	 jRM67fGBxBKNO4Q9+5D35EUY2U1OyoQfAT5VsTQq5TGRUad4VnRNxO+Snrlwh1r+w4yMi
+	 A5HTQ1Ed4147MiQ9Sx7zj05MiUoY6nSsd33fb5KmWZpLkStRcDa7A9wjfXFsdCLa6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685935;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nQufmuP1thM8nE60sUz4DqeaDcR2bcEploHvGNhvRM4=;
-	b=RnE3Rrk/sztPadpfgUGAvUlaejo1y1bE+XnQUFl1ztib24gJaf2GLoRlkRisWOni7tTj
-	 gVaZGRTtfQv/v7Ctv+2ht2el9pc7T047t5m01qTukmF0NG1apio/CbxJO4OsuuUEmYr/o
-	 dtEhgpwBFH1ZYzNNUQu1iPjWoybk1p+CmyxDaU41W4UVDwJRjOaF3IAFpNNHJpj+A4MIN
-	 WPh7bdBINPVrr2/BOB/Bl8WWcNTN3Trvb70HyqEo4Na3gvt3OA2sTABpevi2qxPD4+Zlf
-	 zmy1MDqhzBOVo/j59qNl9liQZ7AKoJ2zQE0b1PuA+CH6KhDkneu4d4y8MCstXH+8Oxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685978;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=db84c6ejVelLs6PYb9u+/FYmFNxFaUDY2LE7xHqeBk4=;
+	b=4GzxQPUSRqpVCdOd3PvaWVo5dUW5ExIw3/ikmoP7Vkiuti+7xHxWhELkdBigPunho+8N
+	 g4tUTAi1gPcmiCr5aPUn53PFafYexXUVntS7tg+ZWHgMWpc7QG8sTl37yHcPHCL6LjVHd
+	 R2jTpCFqhriinpTTWWiN6htN4UMWI0X2VowpJcWDESQ9bbIuTSYJlW1dK7VD9s0DBHI7v
+	 t9Nbix0L7KWfctqSYYpMT1GI7P9+0AIwxa+SrUCBRFYn7E8HzuSaty0Ot7MDdUCZX4PK3
+	 cE8R2e6MW2X6z18rFRc/yXd/NwmXOW6125HFuCy1LsvWwlXX6B4AzdpAaexP8ug7/rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2mt4fP6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=TC37W7FU;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7621F606A332;
-	Sat, 19 Dec 2026 13:12:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F83606A332;
+	Sat, 19 Dec 2026 13:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F83606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2mt4fP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728AE1F000D9;
-	Sat, 19 Dec 2026 13:12:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797685935;
-	bh=nQufmuP1thM8nE60sUz4DqeaDcR2bcEploHvGNhvRM4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k2mt4fP6N/shprU/v5khBH8PygahGqgBBKGRCkZTVK4LwvIVPbYKu+0LxFu7i8kn3
-	 BP5k6yer1fBnF5gtug7TBtooPPLga0OCSXXOjHnU5naiMvBMyJvhICf2titnVa48pl
-	 wts/nynWR+ZD6z7m7kQo3THO31v+TQ/fSboT6tS++CF1nRVWpQGxxQB5nwBHUmEboK
-	 LMAbAsHQ5DG7Z6LEbWxZ1GEinfYXnOaE0HULp8XwNkS/ZBh/5s/Hi4UVVpic74NlRZ
-	 FiDuK8YI0soQkGEeMhKvKikvjiTfiq+LNF+DAnfFxJ6WFDlHk36IZgiWXcy8kPo6+t
-	 PzOSRCyYIq0fw==
-Date: Sat, 19 Dec 2026 14:12:11 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: shyckless@gmail.com
-Cc: m.wilczynski@samsung.com, linux-kernel@vger.kernel.org, 
-	linux-pwm@vger.kernel.org
-Subject: Re: [PATCH v4] pwm: Don't read the chip after dropping the reference
- in __pwm_put()
-Message-ID: <ayaAF_3CTmYdnZCX@monoceros>
-References: <20261219-pwm-v4-1-b4b691da5f67@gmail.com>
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=TC37W7FU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797685941;
+	bh=db84c6ejVelLs6PYb9u+/FYmFNxFaUDY2LE7xHqeBk4=;
+	h=From:Mime-Version:Subject:Message-Id:Date:To;
+	b=TC37W7FU532d0kPBHmcZcKbItJdupKUoM62loiwNU+urNuAHKTxNUbe0k6hauamrb
+	 TV7RZlaB1hQmB4OmybQGoxJWa+iiR49QI0whW2YBj9uFlj4MHUler2pxmaXIvDBENT
+	 5sgUjYk3hH7jojlz+d9X0pOFSuWns9+SJvb5T61w=
+X-QQ-mid: zesmtpgz4t1797685935t50c77354
+X-QQ-Originating-IP: ZAx14no6NLzZEG1LKjLF5/cjPDSpjIPb5zvjmAEeO8E=
+Received: from smtpclient.apple ( [114.94.184.153])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 19 Dec 2026 21:12:13 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7826021352520421864
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,157 +61,109 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iphjzzer4jera2n5"
-Content-Disposition: inline
-In-Reply-To: <20261219-pwm-v4-1-b4b691da5f67@gmail.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: [BUG] ext4: reproducer for KASAN out-of-bounds/UAF read in
+ ext4_search_dir()
+Message-Id: <BAA39729-2D97-484A-97E5-F42E822DA4E4@m.fudan.edu.cn>
+Date: Sat, 19 Dec 2026 21:12:02 +0800
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+ Jan Kara <jack@suse.cz>,
+ Baokun Li <libaokun@linux.alibaba.com>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>,
+ linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+To: Theodore Ts'o <tytso@mit.edu>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MzNwb/pqyJTkJosRqqzjTXdizxc5VX3qgQaeMgB2utlZU9vevTMnj1JK
+	ojd9TLTtesUl/8Y7mgjVGKIl1OBNFRpl9zGiDfqzyljwRHpsmZG5MatFlgJTeezqpKm0lNR
+	zNEwea1Z2tv4594sbP6SUdT3syESOvStfjmppI0o6XTa9JAFmrmYgj3HIqN+7uTvnm/xFIm
+	KrfE/pM5UuBhULyoYIEbYmFqxwXUeUDiJKwR1Bk9Wneo18o5jA434f3kNl3k1WZUYFXT6aR
+	04x9y9GixMeaiQGirNk32GEiM3XOkSTS8IADjOMRBBDWG3/f11H47CxsAzWmcQEYBD9Z3xm
+	8UuPHO1DVqN5uUr0gmmskL3zWIoJ3pHtJ091xEUT/6ZcMbNPYEwo40848h2Xkg/fqLPpvKn
+	nnGnk77LdfqcLuE+fZzEmFra8uECnvuYXewGp5zUM38hidwa+eONkwX0290HFgwzoT8/K2r
+	NGbdcWJMcC9Z3dNBcVlJjIJ6U9NfUwwgN9Qx5EKSzUZjFI8BpdkSng3dm49Q9mMIGE8AiAs
+	Uafr92whzfWqNXmh1QAv/1cOO7wR/GmT8uCLWyjzhlobs2mwrGgy9Npjfo0DZ4r75GBt/yW
+	5mshpwPgreNJWOtIlSWHQ84DVF/igxtg0zwTz3NCu6Ahu3qgqd/VA30Um9vfKDzUjJ97Nw3
+	AXjrs+8aRfMHL00lC2QuFCXpxzJQfmXdFDHjbNjjZp1DzHZ4cUGbuBEno46B2dnxBfruCxk
+	QPUb0wPETj+daxgWBvizTUBiqenAookvNe1xFd4X9mGYFiVm10fPfi0gaNHDGZWwywOYjZQ
+	ZxiTfcpHgJBkxT1eW8eiclfhePNX1E+wFxbv/CODuR5dpHn9uzqkuc3yF5jaIB9clMiJtgI
+	mQe99zlNL9j8ZlY+MNsYb94shgEdfdTQDsZX4XVTqo3Gqkm2AJNqKhHiZ1VpPZW6bGmfZQ8
+	zScyvkWRUa1dy2UkIYPnsHI3h22LNCh4dSf6iz8M+8w7e8CwWYBabg9owz7L05rV2IiHuBn
+	WGONY0YHohs8jJjhmIpaP4V7WY5+73evfhnpo7lq852j96/3WSvIXUwADWFrx8i5JCf773/
+	g==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
+Hi ext4 maintainers,
 
---iphjzzer4jera2n5
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4] pwm: Don't read the chip after dropping the reference
- in __pwm_put()
-MIME-Version: 1.0
+I have a standalone C reproducer for the KASAN 1-byte read in
+ext4_search_dir() via ext4_find_inline_entry() that reproduces reliably
+on next-20261217 (4ec6bc80cce1).
 
-On Sat, Dec 19, 2026 at 11:08:08AM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
->=20
-> __pwm_put() drops the chip reference the consumer took and then reads the
-> chip to drop the module reference:
->=20
-> 	put_device(&chip->dev);
-> 	module_put(chip->owner);
->=20
-> If that put_device() drops the last reference, the chip is freed and
-> module_put() reads freed memory.
->=20
-> Usually it is not the last reference. An open /dev/pwmchipX keeps the
-> chip device alive, and a consumer that is linked to the provider with a
-> managed device link is unbound before the provider puts the chip.
->=20
-> It can be the last one when the provider's probe fails after
-> devm_pwmchip_add(). A consumer can get the PWM while the provider is
-> still probing, for example through a pwm_lookup table; the device link
-> is then created in the consumer-probe state. When the provider's probe
-> fails, devres removes the chip and drops the provider's reference, but
-> the device link only becomes dormant and the consumer stays bound. When
-> the consumer is unbound later, its pwm_put() drops the last reference.
->=20
-> With a test driver that forces this order, KASAN reports:
->=20
->   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
->   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
->    __pwm_put+0x21c/0x260
->    devm_pwm_release+0x23/0x40
->=20
-> Read chip->owner before put_device() and drop the module reference
-> afterwards. The module reference has to be dropped last: Rust PWM
-> drivers set chip->dev.release to a callback in the provider module, so
-> the module must stay loaded until put_device() has returned.
->=20
-> Found with a static analysis tool and checked by hand.
->=20
-> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Changes in v4:
-> - Go back to the v1 code: read chip->owner into a local before
->   put_device() and call module_put() after it. v2 and v3 called
->   module_put() first, assuming that the chip is always released by
->   pwmchip_release() in the PWM core. That is not true for Rust drivers:
->   rust/kernel/pwm.rs sets chip->dev.release to a callback in the
->   provider module, so the module could go away before the release
->   callback runs (pointed out by the Sashiko review of v3).
+The call stack matches the open syzbot report "KASAN: use-after-free
+Read in ext4_search_dir (3)" (which currently has no reproducer). On
+openat() lookup of an inline directory, ext4_find_inline_entry()
+(fs/ext4/inline.c:1682) calls ext4_search_dir() (fs/ext4/namei.c:1316),
+where reading de->name_len walks past the inline directory buffer into
+an adjacent freed page (refcount:0, reported by KASAN as
+use-after-free).
 
-That is worth a code comment; see below.
+Tested on:
+  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+  x86_64 QEMU, gcc 11.5.0
 
-> - On Uwe's question on v1 whether the compiler can move the read of
->   chip->owner after put_device(): it can't, as put_device() is an
->   out-of-line call that may free the chip.
-> - Change the subject to match.
->=20
-> Changes in v3:
-> - Rewrite the commit message to describe the failed provider probe
->   case and add the KASAN report. No code change.
->=20
-> Changes in v2:
-> - Call module_put() before put_device() instead of reading chip->owner
->   into a local first (Uwe).
->=20
-> Tested again in QEMU (x86_64, KASAN) with the same test driver that
-> adds the chip, lets a consumer get the PWM through a pwm_lookup table,
-> and then fails the provider probe. With v4 there is no report.
->=20
-> v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmai=
-l.com/
-> v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmai=
-l.com/
-> v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmai=
-l.com/
-> ---
->  drivers/pwm/core.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-> index 4c6d716e5fde..8988a7dbe5b1 100644
-> --- a/drivers/pwm/core.c
-> +++ b/drivers/pwm/core.c
-> @@ -2020,6 +2020,7 @@ EXPORT_SYMBOL_GPL(pwm_get);
->  static void __pwm_put(struct pwm_device *pwm)
->  {
->  	struct pwm_chip *chip =3D pwm->chip;
+Config & reproducer:
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
+217.config
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/ext4-ext4_search_dir/rep=
+ro.c
 
-	/*
-	 * This is used only once, still chip must be read before
-	 * chip->dev is passed to put_device() as that might free chip.
-	 */
+  gcc -O2 -pthread repro.c -o repro && ./repro
 
-> +	struct module *owner =3D chip->owner;
-> =20
->  	/*
->  	 * Trigger a warning if a consumer called pwm_put() twice.
-> @@ -2038,7 +2039,7 @@ static void __pwm_put(struct pwm_device *pwm)
-> =20
->  	put_device(&chip->dev);
-> =20
-	/*
-	 * module_put must be done after put_device because
-	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
-	 * provider module, so the module could go away before the release
-	 * callback runs.
-	 */
+KASAN report:
 
-> -	module_put(chip->owner);
-> +	module_put(owner);
->  }
+BUG: KASAN: use-after-free in ext4_search_dir (fs/ext4/namei.c:1316)
+Read of size 1 at addr ff11000016ca000a by task poc/246
 
-I don't think this patch is urgent, so I'd take the patch for the 7.6
-merge window---the pull request for 7.5 is already sent. If you see a
-way to actively exploit that, tell me, then I'll send it to Linus
-earlier.
+CPU: 1 UID: 0 PID: 246 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
+PREEMPT(lazy)
+Call Trace:
+<TASK>
+dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+print_address_description.constprop.0 (mm/kasan/report.c:378)
+print_report (mm/kasan/report.c:482)
+kasan_report (mm/kasan/report.c:595)
+__asan_report_load1_noabort (mm/kasan/report_generic.c:378)
+ext4_search_dir (fs/ext4/namei.c:1316)
+ext4_find_inline_entry (fs/ext4/inline.c:1682)
+__ext4_find_entry (fs/ext4/namei.c:1392)
+ext4_lookup (fs/ext4/namei.c:1553 fs/ext4/namei.c:1619)
+lookup_open (fs/namei.c:1941 fs/namei.c:1933 fs/namei.c:4660)
+open_last_lookups (fs/namei.c:4896)
+path_openat (fs/namei.c:5135 (discriminator 1))
+do_file_open (fs/namei.c:5167)
+do_sys_openat2 (fs/open.c:1501 (discriminator 1))
+__x64_sys_openat (fs/open.c:1507 fs/open.c:1523 fs/open.c:1518 =
+fs/open.c:1518)
+</TASK>
 
-Best regards
-Uwe
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x1e =
+pfn:0x16ca0
 
---iphjzzer4jera2n5
-Content-Type: application/pgp-signature; name="signature.asc"
+Memory state around the buggy address:
+ ff11000016c9ff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ff11000016c9ff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ff11000016ca0000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                      ^
+ ff11000016ca0080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ff11000016ca0100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
 
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsmgqkACgkQj4D7WH0S
-/k5lBgf/SzULuJGWO4C7NU+t4lltGJLKj6rBVW5jHtROk30+P1v/TJCBCLiDfRuK
-EjVz3R+emqwIPjSlKb2+xUeEk+GdeWmzHj7zS3zrbljjVZS6Ubnm+O/22xWwfiOY
-6IjuicBGD+TLYPaFDlddLADkjFchyvHZz4+ZjxfaZUO1CiH0LfRiZv7l28G/C7Ju
-1l09/rwic7J0Q5zG7unxj1+y6rRvcJG9Vt7b9EJsQdJwKAVFSrxVv93XUTe7YWHU
-EGklGrGizF+9FL02NEMF1O0fNHPpbK2Szwua/Uh/DEzkzUnMRQnA/dS6ONa48sCb
-k8flcog/lx5jUkTtzJKq1TarpIC7xQ==
-=nNg6
------END PGP SIGNATURE-----
-
---iphjzzer4jera2n5--
+Thanks,
+Kun=
