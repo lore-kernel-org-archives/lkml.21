@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797676012;
-	b=rYe9fKgMcbQc85YcKE86EGUXFgD2WpxPx8y5eKfHdc2stFQLw2HCDLgRDejfe28ZnSV/
-	 qwJss95vZZP9j89V3T98WNpmVL82NRjIL/zdTWC/UMdjjj6C4acvpctT79tCsab/KBmPu
-	 2h3sstfQgjGrTFbiyf6snR7zJDUppT6MmEvgXpiKj8jStvszvCvXSgoRMABsra8vJ/pC8
-	 LF+MrV0ngzXvGBiG+8BB9IehI32FSOnolAI7X7IkHhMAgZB4K60zTkis0ZQr99lTdcgk8
-	 U66ildvf9XKojSleuJ123TKhz9bdP7fjVw8RQi/7cJIiXSw+R1rcXbskJ4toL8ccBtQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FlhPlylLyrxYGStmW72D4d+0sayOFd+QE4Q/64e9MnE=;
-	b=Ixm26ng2ZsXz3M2vzVsf0G66pzd+kolt6YP8ZWgVaJoaEYWNR+C7t92CWflvZT1863Pq
-	 DoQB3SHtyphE78dmakMXKBw2gLuQr5Fiu79PIOXBxxvvrE1hDQEOen9VZ7S1IKm6k9RPL
-	 YFTwYvT6shb7E+58k3eT/NmApaH0rXxx2AEUiuGL/V7sMyQvhkPWDotaJzBpYktptbiTQ
-	 OTthIOekFcmejT1C/E9u3YES1vzsMpNmUuy3eKpiL1lbIZK/jfl5sVmN/0fYLZWMyfDbv
-	 8u6ngd9nf//oQKdxj3RQh0DzuJTYLFNkCWcP0plKTUXaPShEpB8iBXcMIjtes8+ikVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kodfzIgA;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797676033;
+	b=0PpH5mvkmBNzUrsD9lLRBcM4LRQXzLz9k8lKGtfHb/46LxvUQpzbGQlIJcUc5pwGJNxd
+	 sDMxfuGosUfsy7gOhM9CK/0wweW2hjhf/6NulmHP2yvAQCuKpLllMVFOoXWdbOm0hQQGl
+	 HRK42QiohDN6ulVhnReG94XpLgyUVr5ifVL3JDsmjZEjosPTdSgSDnkvsz/WYDUCS0qTw
+	 PiUmIuAC8xquh3EbKu7ErMncr9LVguTmAF61rU0NlmPJTgd66/FFd8/YXSRLaDUTDNtQ2
+	 zainKxigQxwRmsRSxZOUvMPhYvOBpZJHLbyLfy9SrQMVIDK0blb+U1RhKzBg5Mye00w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676033;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VswPUvomCVO6XfDZA/L8zd1bo5tS7koM7bwgBO44o7Q=;
+	b=diX3QiYcfu6VNN5sd2DORu+exTOvllBwjohbxIP4qn07bLqyaSOHsPBnHfJteI3acNom
+	 e9h0cIgpTFQNGQ8om2Bs3TQfsQIKUnzNUgeDrpYMH91pHOWLzsoOUm7ZdApNXrvduRBda
+	 Ay252f06cANMe6bKKlhZjPogil6ysBMH5jWGpBWAH8evA8DDuhcUJ5PLKWnQtzpMMXLEc
+	 FWuMGuzMcnSNcuLLKxNhB94y4TAB4oR042x5CoALzMCz98ApXF8XKvCORYFW3VsgOkU7U
+	 U1jUzsigELymlk3qk9ZH9mbK3L1w+4405d1Rp7cvJhi/K4QOJCWjKZhQSxMrT6ryBxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9jr1nqp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF889606A334;
+	Sat, 19 Dec 2026 10:27:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9jr1nqp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797676033;
+	b=mrqkidNpG6vXFzWYuFgPwGkCUpQJpOsvHmy5jfIIUFHXqo5ValWrXW6pDo2tPwKycnpJ
+	 IkIx/IFqKuhlWQEupsIqlehzunTnYBOUae5RqVpQ+/WhMR/8dxzeaqV47/Fx/ScC7LKrz
+	 fdC7EhJnYvbyrRMzwEwPq0BjGnIEKoB5R5KQ99I5Tg/MNAqYHidvJYJ04/oXdvvBDvWaN
+	 MNf9cGAcWNlKFcuQpiGIWJcBIYvZnuyai6JfOvZD4GwKp/0u9wfmPIAIbSHO/STSMwL+k
+	 TsTKsdoTP6KjUxl8phrM2PZaZI+O2G147G7+aRxF1mTsDTREzqKjlN9tcVejC7Ub7Tw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797676033;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VswPUvomCVO6XfDZA/L8zd1bo5tS7koM7bwgBO44o7Q=;
+	b=OaxWyzR7SY9Qfxw9F+eXZDbzggq9TK+kLpjd6ocOVxwaFs5x9OymHjB2IYSVcrU4NN3P
+	 JGGopK90IFeIALU8aH90ZYpeVflERro6zCUr1pa4CRqMysGWkqq81cSibJCIyjTh3kBKT
+	 PbGdKb4TbcLRXOOtmXvVoY4B8o3xkOdNUa5rJ66ALfd0RXQ4bo0Dpeshuoe6on/9nhAvB
+	 YjPBJXhXFu30G25W8tp5KOmmfCFwUADRTun5snyS8xCiSSArYj+lCMdOkCUxt/0ZG7+zt
+	 tmY9KKT4BcadFabvbIWuMhFQkHT/y9k0O4AK9goxOHAVLKNN9gGTpwxxRUCiFckiubA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A8D606A33B
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 10:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A8D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kodfzIgA
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f59f770a06so378755ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:26:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797676012; x=1798280812; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FlhPlylLyrxYGStmW72D4d+0sayOFd+QE4Q/64e9MnE=;
-        b=kodfzIgACWtJjYnBEr8m/1OJGupXKqtWaK+yVtVvKQrgTztwNrvn4i/Rayat44jcJb
-         kCkFD1pirPGVMGfUwWds+H42Xh64mjGhsRumitOKYtZqUHiYhkYfuSmGJR7ZFGLoGweA
-         xutavkCubnf8EEO/3clXI8GY/78VmP2r9ZyRzehQ9474z63p4RR/jBUD306+neC7OyW5
-         f4136IJDxK6VbDSX/9ixiGj2xLEws7Bli269lYoT4eDQ1PFuEPyFruRQeXw01S5b1WjA
-         PVQquwUx4JxYUE0mQ/dRZYlKFV4zYfAueu+NkAppFQH7Eej9OtF/qi0cAL9imNxzcL12
-         Agow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797676012; x=1798280812;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FlhPlylLyrxYGStmW72D4d+0sayOFd+QE4Q/64e9MnE=;
-        b=R8ReaBCv5ZDQptoVO/5IYijQG9mooLTdAdH0JQij1FfGFFS0nax6r+vNxjlDUTX9cz
-         xnH3ABbjJl0lQ175o+efhOX+y2P4MOtrVw2PIrvDQElFOmEbOwM53VBnumGK02ZTXZsn
-         VwBEhZFL9xQ0km8cJDt7/ub2MdQz5v113fZgv8LahSP9fkZYbjPi6n2lvFgG0GFe6oeg
-         WQZn13PhwSaZjZif64mYmICiUW3xMkUkata0tiK+VZrdWk9Qi3BH6D/W6Ofck481wTes
-         A2iOGhcHDf0AvdCxPcbLh44USgLE/k56psZ6HkYAYCDIHCdsxnfQ/Ed+0DFAzbM/W+mx
-         uCvw==
-X-Forwarded-Encrypted: i=1; AL+hErHewmqKi8xEzce6m//gHTrmCZmg0am1uRB397AWM8Cdn+E372UuA3yuAyeqxGFheRAA8A6wCjb2GAYXR/Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQfJn7tx3O6cLF98pJEJfxfPofJ3BAuYSjZQff5vORRb55LjIW
-	y7yb9ZxUjYyUctWkVDbbZyrE2QHLjM86DOcsWA9G3ALMvifZ2ZFgppZ5
-X-Gm-Gg: AZFdTZdjUhKT+CkDAVL9vxW7aQi6QnlspFC8KK3w7AoNTBZa265VPUElZPq/z2KnafH
-	qLdolipDV+Ca/Ex0dn2RXhfx2ifpS0iT5fdjiyFwzbscI4ojnmcFha6zrIRdtj00We9oh+ZS/2z
-	oBbwW+3x4HrGjbq3QTa25RrDhCVvjrJfBoQ/ddggGEWYEVd7BXdG8+cZTGgCTqWfH1FckY5+yqj
-	xy1yQZ8um3NZ1nioyr6EqqRgNIwC4WtqoQgt4GeaRM+C/yLc36k0VlnEvgOWP+74iNzD+7JVtS/
-	YowbB1j/JgSmjvNEPr25q3bQLp7sXVmP3oCmd8lVzkKlmmarhxWEQHcP37CbJWS0XgSssraf/gq
-	U8ai5rKIGpOigIe1WaxWTJYOcC5EoHFBvfxpVKOwIV/7l4qkHsMLNkLCGDPuNWD8ImPfVf6lla8
-	JAH4FmwvZapKVAxQoVnw3CbA4ef+nwIXDBDZdp6ZEmGlebXNPneHJNzDK/c1yugNjUToqbSQJGc
-	4Xg33wLhWrU7q6vKyma0sf30FctYbyQTAWLz1eP61D3NlpJueLifsDrVBcb7UIoyZawib5uqQ6y
-	z3icvTHHOp1CfxkGw47sRkzrZc+UDtMcRKzrl8qsqYSisWmuKyUON7pLb1TAAD11/1R9n7vyWLZ
-	DIjCH8d3C9f80m7gtwTKvkIjcV8USRjPsNU+WzMT6LLI4+T/14CHgnKuHIKUg9NbIxpuwgw+quq
-	k=
-X-Received: by 2002:a17:90b:2d84:b0:3b9:73ef:d3e2 with SMTP id 98e67ed59e1d1-3b9b3891b32mr952212a91.5.1797676011660;
-        Sat, 19 Dec 2026 02:26:51 -0800 (PST)
-Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:26:51 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v2 4/4] leds: is31fl32xx: Register LED devices after hardware initialization
-Date: Sat, 19 Dec 2026 18:26:32 +0800
-Message-ID: <20261219102632.120327-5-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219102632.120327-1-jerrysteve1101@gmail.com>
-References: <20261219102632.120327-1-jerrysteve1101@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C49111F000D9;
+	Sat, 19 Dec 2026 10:27:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797676033;
+	bh=VswPUvomCVO6XfDZA/L8zd1bo5tS7koM7bwgBO44o7Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=c9jr1nqpPSEUrmbjUtLHB3DhRRl6XjAVBCgH3slJ+fs7wL2HRmahJvlWz4KWAfQMD
+	 bKwCjIKPx/mMiXHuJUVlh7Cg6B9ESC2rtM82Z5Ie2n9VVRtmDnXJtpS1AO9LbrMjMs
+	 xG+rvHYmAt//saAFs+X5/iXNQpaKMsagcQsZGayrr72khDxJ1Xz1ysQfBaDjx9FJDf
+	 pHjbJt2Ur1aGHBkcFltmpIXkwLJ8E+Uja9fjB3DPbsBQt9XKCKVRLru8YnWDYZj3EN
+	 12wPE8+WgDeGUVeuVh7A5Jq4zG/KofrPw6RCDgSgWrx8nYet3K0GM4PKNx9TrcpWyJ
+	 sig3ti4SKMAog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 22301557B7;
+	Sat, 19 Dec 2026 10:27:12 +0000 (UTC)
+From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay_via_B4_Relay?= <devnull+qaghan.proton.me@kernel.org>
+Date: Sat, 19 Dec 2026 13:26:37 +0300
+Subject: [PATCH] HID: ite: Add support for Acer Predator PHN16-73 keyboard
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,94 +82,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-phn16-73-hid-ite-v1-1-0937b89e834a@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqFIBBA0V+JWTeQGobvVx4tysacFhZaEUT/n
+ tXyLO49IVFkSvArToi0c+I5ZIiyAOu7MBLykA2yklpIYXDxQWhsFHoekFdCR7VWvTWuMQpytkR
+ yfLzLf/s5bf1Edn0+cF032XwGZXQAAAA=
+X-Change-ID: 20261219-phn16-73-hid-ite-fe463bc9f793
+To: Benjamin Tissoires <bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
+ linux-input@vger.kernel.org, 
+ =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4872; i=qaghan@proton.me;
+ h=from:subject:message-id;
+ bh=3F5qknLtaBRZwTGw5HluZFNG/jnMZWdbDMFmGc5LhOo=;
+ b=owGbwMvMwCWm+1L2RKR8znbG02pJDNlq0f/LJ1r/yHjBmyV5LufAN6foPWV826Q/ThTIunybY
+ dbTDWJ3OkpZGMS4GGTFFFmscz6f6kma9a2bZZ8HzBxWJpAhDFycAjCREzqMDL0rcg8XcG1LsC/I
+ eBxYe2TqxttRerYbu5i/h9Z3t9s43GBkOL7nwf4Hp3tnhJrcUtd/e3y2ErvOjTWlntrJz25cZIr
+ YxA8A
+X-Developer-Key: i=qaghan@proton.me; a=openpgp;
+ fpr=3B6CF3CA8C629AF68B04BE482DE91DC8591F6CB7
+X-Endpoint-Received: by B4 Relay for qaghan@proton.me/default with
+ auth_id=1900
+X-Original-From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+Reply-To: qaghan@proton.me
 Content-Transfer-Encoding: 8bit
 
-LED class devices were registered in is31fl32xx_parse_dt() before
-is31fl32xx_init_regs() reset the hardware. A default trigger activated
-during registration may set brightness before the reset, which then
-overwrites it.
+From: Kutluk Kağan Türkay <qaghan@proton.me>
 
-Split registration into is31fl32xx_register_leds() and call it after
-init_regs().
+Add the Acer Predator PHN16-73 I2C-HID keyboard controller (1025:174b)
+to hid-ite so its airplane mode key works via the existing rfkill quirk,
+and cycle the platform profile when the performance mode button is pressed.
 
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Signed-off-by: Kutluk Kağan Türkay <qaghan@proton.me>
 ---
- drivers/leds/leds-is31fl32xx.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ drivers/hid/hid-ids.h |  3 +++
+ drivers/hid/hid-ite.c | 63 ++++++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 60 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/leds/leds-is31fl32xx.c b/drivers/leds/leds-is31fl32xx.c
-index d031a86c66f3..601318bfe30c 100644
---- a/drivers/leds/leds-is31fl32xx.c
-+++ b/drivers/leds/leds-is31fl32xx.c
-@@ -54,6 +54,7 @@ struct is31fl32xx_led_data {
- 	struct led_classdev cdev;
- 	u8 channel; /* 1-based, max priv->cdef->channels */
- 	u32 max_microamp;
-+	struct fwnode_handle *fwnode;
- 	struct is31fl32xx_priv *priv;
- };
+diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
+index 9134e3ef7..cef99eb79 100644
+--- a/drivers/hid/hid-ids.h
++++ b/drivers/hid/hid-ids.h
+@@ -39,6 +39,9 @@
+ #define USB_DEVICE_ID_ACECAD_FLAIR	0x0004
+ #define USB_DEVICE_ID_ACECAD_302	0x0008
  
-@@ -440,7 +441,6 @@ static int is31fl32xx_parse_dt(struct device *dev,
- 	priv->pwm_22khz = device_property_read_bool(dev, "issi,22khz-pwm");
++#define I2C_VENDOR_ID_ACER		0x1025
++#define I2C_DEVICE_ID_ACER_174B		0x174b
++
+ #define USB_VENDOR_ID_ACRUX		0x1a34
  
- 	device_for_each_child_node_scoped(dev, child) {
--		struct led_init_data init_data = {};
- 		struct is31fl32xx_led_data *led_data =
- 			&priv->leds[priv->num_leds];
- 		const struct is31fl32xx_led_data *other_led_data;
-@@ -462,21 +462,37 @@ static int is31fl32xx_parse_dt(struct device *dev,
- 			return -EINVAL;
- 		}
+ #define USB_VENDOR_ID_ACTIONSTAR	0x2101
+diff --git a/drivers/hid/hid-ite.c b/drivers/hid/hid-ite.c
+index 63908f24b..d76a66369 100644
+--- a/drivers/hid/hid-ite.c
++++ b/drivers/hid/hid-ite.c
+@@ -8,16 +8,24 @@
+ #include <linux/input.h>
+ #include <linux/hid.h>
+ #include <linux/module.h>
++#include <linux/platform_profile.h>
++#include <linux/workqueue.h>
  
--		init_data.fwnode = child;
-+		led_data->fwnode = child;
-+		priv->num_leds++;
+ #include "hid-ids.h"
+ 
+ #define QUIRK_TOUCHPAD_ON_OFF_REPORT		BIT(0)
++#define QUIRK_ACER_PROFILE_CYCLE		BIT(1)
++
++struct ite_drvdata {
++	unsigned long quirks;
++	struct work_struct profile_cycle_work;
++};
+ 
+ static const __u8 *ite_report_fixup(struct hid_device *hdev, __u8 *rdesc, unsigned int *rsize)
+ {
+ 
+-	const struct hid_device_id *id = hid_get_drvdata(hdev);
+-	unsigned long quirks = id->driver_data;
++	struct ite_drvdata *drvdata = hid_get_drvdata(hdev);
++	unsigned long quirks = drvdata->quirks;
+ 
+ 	if (quirks & QUIRK_TOUCHPAD_ON_OFF_REPORT) {
+ 		/* For Acer Aspire Switch 10 SW5-012 keyboard-dock */
+@@ -46,8 +54,8 @@ static int ite_input_mapping(struct hid_device *hdev,
+ 		int *max)
+ {
+ 
+-	const struct hid_device_id *id = hid_get_drvdata(hdev);
+-	unsigned long quirks = id->driver_data;
++	struct ite_drvdata *drvdata = hid_get_drvdata(hdev);
++	unsigned long quirks = drvdata->quirks;
+ 
+ 	if ((quirks & QUIRK_TOUCHPAD_ON_OFF_REPORT) &&
+ 	    (usage->hid & HID_USAGE_PAGE) == 0x00880000) {
+@@ -67,6 +75,24 @@ static int ite_input_mapping(struct hid_device *hdev,
+ 	return 0;
+ }
+ 
++static void ite_profile_cycle_work(struct work_struct *work)
++{
++	if (IS_REACHABLE(CONFIG_ACPI_PLATFORM_PROFILE))
++		platform_profile_cycle();
++}
++
++static int ite_raw_event(struct hid_device *hdev, struct hid_report *report,
++			 u8 *data, int size)
++{
++	struct ite_drvdata *drvdata = hid_get_drvdata(hdev);
++
++	if ((drvdata->quirks & QUIRK_ACER_PROFILE_CYCLE) &&
++	    report->id == 0x04 && size >= 2 && data[1] == 0x85)
++		schedule_work(&drvdata->profile_cycle_work);
++
++	return 0;
++}
++
+ static int ite_event(struct hid_device *hdev, struct hid_field *field,
+ 		     struct hid_usage *usage, __s32 value)
+ {
+@@ -95,15 +121,36 @@ static int ite_event(struct hid_device *hdev, struct hid_field *field,
+ 
+ static int ite_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ {
++	struct ite_drvdata *drvdata;
+ 	int ret;
+ 
+-	hid_set_drvdata(hdev, (void *)id);
++	drvdata = devm_kzalloc_obj(&hdev->dev, *drvdata);
++	if (!drvdata)
++		return -ENOMEM;
++
++	drvdata->quirks = id->driver_data;
++	INIT_WORK(&drvdata->profile_cycle_work, ite_profile_cycle_work);
++	hid_set_drvdata(hdev, drvdata);
+ 
+ 	ret = hid_open_report(hdev);
+ 	if (ret)
+ 		return ret;
+ 
+-	return hid_hw_start(hdev, HID_CONNECT_DEFAULT);
++	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
++	if (ret) {
++		cancel_work_sync(&drvdata->profile_cycle_work);
++		return ret;
 +	}
 +
 +	return 0;
 +}
 +
-+static int is31fl32xx_register_leds(struct device *dev,
-+				    struct is31fl32xx_priv *priv)
++static void ite_remove(struct hid_device *hdev)
 +{
-+	int i;
++	struct ite_drvdata *drvdata = hid_get_drvdata(hdev);
 +
-+	for (i = 0; i < priv->num_leds; i++) {
-+		struct is31fl32xx_led_data *led_data = &priv->leds[i];
-+		struct led_init_data init_data = {};
-+		int ret;
-+
-+		init_data.fwnode = led_data->fwnode;
- 
- 		ret = devm_led_classdev_register_ext(dev, &led_data->cdev,
- 						     &init_data);
- 		if (ret) {
- 			dev_err(dev, "Failed to register LED for %pfwP: %d\n",
--				child, ret);
-+				led_data->fwnode, ret);
- 			return ret;
- 		}
--
--		priv->num_leds++;
- 	}
- 
- 	return 0;
- }
-+
- static const struct is31fl32xx_chipdef is31fl3236_cdef = {
- 	.channels				= 36,
- 	.shutdown_reg				= 0x00,
-@@ -621,6 +637,10 @@ static int is31fl32xx_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
-+	ret = is31fl32xx_register_leds(dev, priv);
-+	if (ret)
-+		return ret;
-+
- 	return 0;
++	hid_hw_stop(hdev);
++	cancel_work_sync(&drvdata->profile_cycle_work);
  }
  
--- 
-2.56.1
+ static const struct hid_device_id ite_devices[] = {
+@@ -129,6 +176,8 @@ static const struct hid_device_id ite_devices[] = {
+ 		     USB_VENDOR_ID_SYNAPTICS,
+ 		     USB_DEVICE_ID_SYNAPTICS_ACER_SWITCH5_017),
+ 	  .driver_data = QUIRK_TOUCHPAD_ON_OFF_REPORT },
++	{ HID_I2C_DEVICE(I2C_VENDOR_ID_ACER, I2C_DEVICE_ID_ACER_174B),
++	  .driver_data = QUIRK_ACER_PROFILE_CYCLE },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(hid, ite_devices);
+@@ -137,8 +186,10 @@ static struct hid_driver ite_driver = {
+ 	.name = "itetech",
+ 	.id_table = ite_devices,
+ 	.probe = ite_probe,
++	.remove = ite_remove,
+ 	.report_fixup = ite_report_fixup,
+ 	.input_mapping = ite_input_mapping,
++	.raw_event = ite_raw_event,
+ 	.event = ite_event,
+ };
+ module_hid_driver(ite_driver);
+
+---
+base-commit: 05d8c8475bbbe25471dce23ae7198321c11dc6fc
+change-id: 20261219-phn16-73-hid-ite-fe463bc9f793
+
+Best regards,
+--  
+Kutluk Kağan Türkay <qaghan@proton.me>
+
 
