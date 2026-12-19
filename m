@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672880;
-	b=OkXTirP5Q9We064Kzpyu+hd+jUA9gb9iG3gzlPVOzBNf7KW0nwpX/cibJqpGMw9bgZ7c
-	 3fzjE9navvK2vv5rLqDJmMXmByvj/e0ekYydhZrbC/rrS+1doJ3LXeHooAm1CgBdHalvq
-	 Hwc38qvPNqOZL8r+MF9RrgP/aXhuOlvlmvy6xfxmQF/DpRrI6JRdwD1ni87+Q2Wdz3u2e
-	 /XfEhKIeSk4RoXLzz4cjopL2ohmpeKZ95R42Zsz0F0r0fnnalA1XPdTc4oSmt8yNwvwtM
-	 DbOUIjuJon07tfLz8ZzIdxHZrp4NA5VpuSCRMhFFMXRH5kT7pkvDzjKuRC08q8aHZtA==
+	t=1797672881;
+	b=IieLLwonXW9zWpFy/2ysOdSRRMvqHKiWlIfmqYSdTHpBhgG8kUgO4HpklncM9ziDIWMj
+	 PaWjCyUC7VtFO+T3Wc+f9VLp1VGoSf+XRHHuwy782qN7RpY7P5TRdNOVciAysnq3dkjj3
+	 z4Z3oDYSNTybj6EbDWvmwy1stIBOadrYdt0f7FBN9qclBc+Ttg2uCOGEWyTLGu/3YeObV
+	 1fiXKxp4E2no5WGsravHOfY/SuptU2EX1+lP0lJmPyqgaie3bZ/iviXcW+y+2uJKd3/DL
+	 dfipGHq2P8ad4/WPQ+zVcSNtCrnSlCA6KaD3mJh5xjLC8HKT9HFllYq5mYJW5kiEAJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672880;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=z1WIlpdHfOJpA35HiZMYx+tRnIUR/QxUyvCeV9fEYi8=;
-	b=P1jvUzK+tyJURHcydtEU/MAToZFcDd+T0SrczEBUV/K+DkGZpY4FGi+YmaD3NKFiChAK
-	 gfsaEL+N73AVYYB5ngPeCFwsF7kvYaUEpxvapL1zvbDAFvyRlkyRgfAjz7iLuVBOQNBli
-	 jRBb49u+aYyW21B7A/c9TUvHU3PvVjhPTBwsHLqq59b2yjsZu1DhdMxFVvkHpZUjKUoWT
-	 Mndf8mU87BLMWp6fxObPb+HB4RDxHNXi1ygEZqN8EY/4TefBL1hPbdypRfIxiZsDRlK6Q
-	 wTIx0v+P+OndWu2k9fUFjtTM5gNvMzAS9G98YR2CRRgIE3LAzxgQYydB+tlLO+4Cpmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672881;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
+	b=Z8NkpyUy9mRFdEk5Xj+YP+vDrErNzjQTLq5Uip+co7fuMrEHFNbGBwJ0Lg/M7XHE8Vz4
+	 5tpmuhitd5a2qwX/B6/FmA8q4HwGD1IqvY3C1Iw/CC2lhV2C5Y6ubvVVhgnyMFXk3LDsh
+	 aAYyWvxZf9mei2ZFUj4KIrz2jUHcLFJg0b+mjGZMX764cqwSHOq4VPUTu768i7ZmhjQGX
+	 qIsJMOtL1VLfdnWl+XWoxV6fxHzgjCAHDhFh3BC+8xKGz4qhOHHFiaNcZD3A/PiMh8F7S
+	 wiwwyx0Sjad2/v+ccjD9V3LZiUvq4KwI3E6gOizOE6dOvJZ7Z2ZDMk3aNii0Pd/cNXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=fail reason="signature verification failed" header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Z1p4W7+6;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LXhzCDlg;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LYUrkEf6;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB48606A6A9;
-	Sat, 19 Dec 2026 09:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB48606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FBE606A6B6
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FBE606A6B6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Z1p4W7+6
-X-UUID: 68c2fe5cfb8f11f1a7aecdb2598be72c-20261219
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=HbAdVrWZuaRQtzvPtCyuSlqn9oz6VRIyxfx/CewjylE=;
-	b=Z1p4W7+6iIiOb8CMDN9YK0JmPa8cmMl9wenZo2mEo9U9u3ub9cdAWDaRfxzWEyc5by119PJze8+3QuZWCCF50r+jt0Dje53C5L6Eqk1BKIXS6a6H1eiU1hXDC35CWLFg99U2uTRj9JUiDG5rcPK6iD2/cq4XnvCriary2MgpYys=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:4563aefa-b5d2-4ed2-a359-20b75b83d08d,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:c061a354-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 68c2fe5cfb8f11f1a7aecdb2598be72c-20261219
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <kyrie.wu@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 69816642; Sat, 19 Dec 2026 17:34:38 +0800
-Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 17:34:36 +0800
-Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
- mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:35 +0800
-From: Kyrie Wu <kyrie.wu@mediatek.com>
-To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
-	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
- Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Ricardo Ribalda
-	<ribalda@chromium.org>, Kees Cook <kees@kernel.org>, Hans Verkuil
-	<hverkuil+cisco@kernel.org>, Fei Shao <fshao@chromium.org>, Haoxiang Li
-	<haoxiang_li2024@163.com>, Chen-Yu Tsai <wenst@chromium.org>, Laurent
- Pinchart <laurent.pinchart+renesas@ideasonboard.com>, Tomasz Figa
-	<tfiga@chromium.org>, Philipp Zabel <p.zabel@pengutronix.de>, Benjamin
- Gaignard <benjamin.gaignard@collabora.com>, Qianfeng Rong
-	<rongqianfeng@vivo.com>, Irui Wang <irui.wang@mediatek.com>, Jacopo Mondi
-	<jacopo.mondi@ideasonboard.com>, Fan Wu <fanwu01@zju.edu.cn>,
-	<linux-media@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-mediatek@lists.infradead.org>
-CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH v11 06/14] media: mediatek: vcodec: add debug information
-Date: Sat, 19 Dec 2026 17:34:15 +0800
-Message-ID: <20261219093423.2468448-7-kyrie.wu@mediatek.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
-References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LXhzCDlg;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LYUrkEf6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797672879;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
+	b=LXhzCDlgSMYYPWScQJW/pTN2fZr3J+ksel1y2ZupyRbU5nCXKnfk8/QLbv+098P+yi77+h
+	4Z062S4d0/kQYh5kmP0h0QyDmMEwfcwm+KAmg4IrKJfV+BYpT5mCll7jg54qJpQNn3iAxZ
+	LLKNi39spZgYCKHvTepI49b2Xym39wc=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-90-sLiqEdDxMpuUTjgDSK_pHw-1; Sat, 19 Dec 2026 09:34:37 +0000
+X-MC-Unique: sLiqEdDxMpuUTjgDSK_pHw-1
+X-Mimecast-MFC-AGG-ID: sLiqEdDxMpuUTjgDSK_pHw_1797672876
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4eb3f785deaso940399f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 01:34:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797672876; x=1798277676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
+        b=LYUrkEf6IHh4G4U/H80gVgveeO7EUcojwafr5zjfWHqYI/ivYRBnAWJRNpVHybdP5o
+         HYTOr4yJi5+wjxY1ljl51bKO6mLnHtsvjoZl/twX27eNLWX0z4o1Wgq0ggpQDaRegNha
+         xR04bECpIF4R9fGQpYHAilQ7R9s7JYuwvhj40nnHEvNmIjub05rSlWpq28vmg/diblKw
+         04NX6M/fLOMmHPRt1VgHGMJACirg9ll1XfkMfY9QIO5d0d2Lhqtt83YEL7v+ylMR2TKz
+         tFat7o6p3DF+vqEZ0b2vXFfgslcEfHda6TVpjyd3yb37I+4n9VJd+gxyZuZwgIcwM5K1
+         zSHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797672876; x=1798277676;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PNgE9Gf+4wYrCfp3a8V6INXFQ7GRCKSbEtmzTqLIh5E=;
+        b=YPj6kBRYmrD31fvemqaUIbetWBC2KD05IWUCwcKQLrGKTb+3V8h/Fe1dXls0Dby/UY
+         Yft3BGvO3IeNEX0JQ94VCWsJkNFiLczBbuJWUndFio89KKgR94tb9HEN2Fy5ZbVMLXUy
+         2lFbg4i284U40/IMEPcm8OjteQ44ckAhL9+al96zCzsPhLEIMc2jNtmk9I03PCRYJAB4
+         mlS/QjQCTXo6JGX1E625c45092mSy176X5+jfZBqi7eRH4lPMH0tURpMu6h4L18ep3xP
+         VlIDQC5RCYY68wMWlLlRp+6iFNpS12EjWDCGwjrGJTm8ApBOi32RUmkxtcho3cuQVoBB
+         7UPw==
+X-Forwarded-Encrypted: i=1; AL+hErF/ArDcL654jCrmwzsd0uaKvB1jcQTe2iAgGDh9GkrkUwi7Y4TuqPCexji9+s2efZr5DVDWxCg4Z9RsaZY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpNmod4YUSfj02UPygPXV1N2mDOaaC991QMWzu74yeQsXXLZjJ
+	zVUgkNE6i+Q9UxvNqA8JlCrwH3HvupcGk5FS3wm+1tvZdW2towtlBBSPYv0xAMpdxPFyHxmnTHD
+	I8d/osKbEogUsV5wREjGTvNA5HG1g9AfgOAZDhBI5y6oAwomOwgSCMXpP48vs+w9zNw==
+X-Gm-Gg: AZFdTZfb/GB682LdPrzv9GG6Sy//eAEM/43hXe+4hj5un6Nh0wKjHiX4jIzmoCOYSAC
+	NZdTJ56NwR3861EICiLWvkp5iSra6iCVDleIHFd2AeBYYPNkdiVeS5EHlhxHx1KpdY5XGO3RfaT
+	y7tJCESw3VnizTaQwIXmKJm8H44b9qRec0eeUPbqwCA4LHAnJ5xntIr58DV42leivYIDO6qVC9w
+	fPCe6qcEGyBWrAwtlGa6j2+HV2dUcCtDS1wv3DxxJoekMTSj4jAzDB59K9Jgl5fjmbqKjC0tGno
+	l85M55STOk4aYIIia4KHEWEfTyo6LDYtFRv+028tezTJcVr3tqLL8AxbB9aUlCT5eV/f8b8RHGb
+	gto8RptpiwhUQNo+smR1TQsWTjS81keih+73/1RKNqUuze1tQsqU9SoDoyiceRIVB0KrJpWt3r8
+	eANEW2dmejkMO7ZlcuRd5EodYHeadBsFnCNi14/E2w5C0++A9XikCFWaY=
+X-Received: by 2002:a05:6000:5ca:b0:49b:f7e8:6f3d with SMTP id ffacd0b85a97d-4ee52caea40mr5433091f8f.18.1797672876148;
+        Sat, 19 Dec 2026 01:34:36 -0800 (PST)
+X-Received: by 2002:a05:6000:5ca:b0:49b:f7e8:6f3d with SMTP id ffacd0b85a97d-4ee52caea40mr5433052f8f.18.1797672875733;
+        Sat, 19 Dec 2026 01:34:35 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460f8sm2964828f8f.18.2026.12.19.01.34.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 01:34:35 -0800 (PST)
+Message-ID: <cd05f3d2-1e24-4004-9159-f38e4ffb12f6@redhat.com>
+Date: Sat, 19 Dec 2026 10:34:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,63 +112,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: pse-pd: pd692x0: log a firmware problem
+ only once
+To: Carlo Szelinsky <github@szelinsky.de>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261212204117.2705444-1-github@szelinsky.de>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261212204117.2705444-1-github@szelinsky.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Print hevc/av1 output format and 10bit capture format
-information to debug.
+On 12/12/26 21:41, Carlo Szelinsky wrote:
+> With an old or broken firmware, or during an update, most driver ops
+> log an error on each call. A tool that reads the PSE status in a loop
+> fills the log with the same line.
+> 
+> Log the message only when the error changes. The caller still gets
+> the error code. A failed update does not always log a line, so clear
+> the logged error when an update starts. The next op then logs the
+> state again.
+> 
+> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+> ---
+> Build tested only. I do not have pd692x0 hardware. Kory, can you test
+> it? The AI review of the PSE LED series found this flood:
+> https://lore.kernel.org/r/179677684920.3148.12008346487296489577@kernel.org
+> 
+> The stuck PREPARE state and the race at the start of an update are
+> fixed by my pd692x0 series for net:
+> https://lore.kernel.org/r/20261212203813.2704048-1-github@szelinsky.de
+> 
+>   drivers/net/pse-pd/pd692x0.c | 32 ++++++++++++++++++++++++++------
+>   1 file changed, 26 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+> index 665c1aaea981..2619bb38a5c1 100644
+> --- a/drivers/net/pse-pd/pd692x0.c
+> +++ b/drivers/net/pse-pd/pd692x0.c
+> @@ -100,6 +100,7 @@ struct pd692x0_priv {
+>   	struct device_node *np;
+>   
+>   	enum pd692x0_fw_state fw_state;
+> +	int fw_logged_err;
+>   	struct fw_upload *fwl;
+>   	bool cancel_request;
+>   
+> @@ -398,21 +399,36 @@ static struct pd692x0_priv *to_pd692x0_priv(struct pse_controller_dev *pcdev)
+>   
+>   static int pd692x0_fw_unavailable(struct pd692x0_priv *priv)
+>   {
+> +	int ret;
+> +
+>   	switch (priv->fw_state) {
+>   	case PD692X0_FW_OK:
+> -		return 0;
+> +		ret = 0;
+> +		break;
+>   	case PD692X0_FW_PREPARE:
+>   	case PD692X0_FW_WRITE:
+>   	case PD692X0_FW_COMPLETE:
+> -		dev_err(&priv->client->dev, "Firmware update in progress!\n");
 
-Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
----
- .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+What about dev_level_ratelimited instead?
 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-index 2da11521f..a9e52a320 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-@@ -29,6 +29,14 @@ static void mtk_vdec_dbgfs_get_format_type(struct mtk_vcodec_dec_ctx *ctx, char
- 		curr_len = snprintf(buf + *used, total - *used,
- 				    "\toutput format: vp9 slice\n");
- 		break;
-+	case V4L2_PIX_FMT_HEVC_SLICE:
-+		curr_len = snprintf(buf + *used, total - *used,
-+				    "\toutput format: hevc slice\n");
-+		break;
-+	case V4L2_PIX_FMT_AV1_FRAME:
-+		curr_len = snprintf(buf + *used, total - *used,
-+				    "\toutput format: av1 slice\n");
-+		break;
- 	default:
- 		curr_len = snprintf(buf + *used, total - *used,
- 				    "\tunsupported output format: 0x%x\n",
-@@ -45,6 +53,14 @@ static void mtk_vdec_dbgfs_get_format_type(struct mtk_vcodec_dec_ctx *ctx, char
- 		curr_len = snprintf(buf + *used, total - *used,
- 				    "\tcapture format: MT21C\n");
- 		break;
-+	case V4L2_PIX_FMT_MT2110T:
-+		curr_len = snprintf(buf + *used, total - *used,
-+				    "\tcapture format: MT2110T (10bit tile mode)\n");
-+		break;
-+	case V4L2_PIX_FMT_MT2110R:
-+		curr_len = snprintf(buf + *used, total - *used,
-+				    "\tcapture format: MT2110R (10bit raster mode)\n");
-+		break;
- 	default:
- 		curr_len = snprintf(buf + *used, total - *used,
- 				    "\tunsupported capture format: 0x%x\n",
-@@ -122,9 +138,10 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
- 
- 		if (dbgfs_index[MTK_VDEC_DBGFS_PICINFO]) {
- 			curr_len = snprintf(buf + used_len, total_len - used_len,
--					    "\treal(%dx%d)=>align(%dx%d)\n",
-+					    "\treal(%dx%d)=>align(%dx%d) 10bit(%d)\n",
- 					    ctx->picinfo.pic_w, ctx->picinfo.pic_h,
--					    ctx->picinfo.buf_w, ctx->picinfo.buf_h);
-+					    ctx->picinfo.buf_w, ctx->picinfo.buf_h,
-+					    ctx->is_10bit_bitstream);
- 			used_len += curr_len;
- 		}
- 
+/P
