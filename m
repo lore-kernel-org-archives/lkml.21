@@ -1,112 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679708;
-	b=4JxtJy4fSsRRhXaMwsg3N0LnJnFfIend0Azolo31zuD8jDSP1ALI7TkYXNzEZo08wogS
-	 1/BQPpAKZWRQ7dzVXvvcw3L7HjrfSe2CQ+kb2dMtGNfaw3z3wU1u21tmxVdCCe+cWsrIi
-	 JLIZZhirKe+SQeanPcn9vAZ+zHZexdXNTuXzzGQaFaxSK4TGx4BnXj0FOVpohVX4bH8kA
-	 RtX83UNFrpq2jGpOIClmzMeGV3IIxiYSBmyAIvUUB1CBUVPNPRxsPXVqtcb6X9BqyP9qz
-	 Lf72hoZtttr2dd6URmrfHlTYon22bIwqz8dstFXtk15wq/kiJkUndUHD4h5YWnDLmow==
+	t=1797679705;
+	b=Ha3lYIxBZsaUCQs4OrmARGfNBETtC0qJFzVDX9KmKa/md4Htt0EGvYMyvvrxgwlnlGne
+	 CguOtf8TZsN7sXbxcHMuPYn49MT/Nk9lgs3JrREZ5DIF7oG5puufmX5dbvcOPPjyRs06v
+	 1XOQqlOXlghEjRRjLgA1xIU8N3KVfHwTKDD64K9xx0QMrBhnmNRFoGf405iwkC5Ms9jH3
+	 FdrZpO+Nuqkn8EjRP69rqhrSsxQpCovnBJzRICE6Wi5pm+X9RHZaMdfPSsIt7S6FyVGsl
+	 QFqRZzrS+1ztMuF3VLRuhS7pInMixPApLmY8V8wkfVuVgpxX1izcGljM9WtMJ2V/sfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679708;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=eHuH4YBgbYHtZtx5o6H1t2R+4egENlPcJ0dGjFfPGm4=;
-	b=K41DbNnx4bIihbL8oOuwapPa1By2K3e6vwtTiAo8opqJfPiiozORjgg68+v/g9HPpg70
-	 lrsPwr08VGOcgk42i/qF5Z6KQWF/JKRd3P6rq/RQ2Kf+01qoWyeYSB7Q4eQzgWMb7V+K/
-	 /SgP6i/hWZkBlMQPSDqV9AtAaBTNaKR9EEOR94G5bHT6HJYVPiiu9SKHszH+2xHQfYMsq
-	 S1MmJ1A7WL6kmo2ISm8MMV0tlWmevMkRohjiLa0dl42+JBUSyHAWYBrV9OoGwWafl2HDL
-	 RHDP/cwQdodfO0l/QiHpE8op2NwWdaabMdGgsLZLw+CXEBl40x9W5KaRXtBVUqTuHGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679705;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=iYqNsN1fxupAwmRyapvJx1q6zxGb2Hf+xuEoJPO1T0E=;
+	b=ndcK45QY1MjITggefogvCpX0nk+anuPZRe5CATmAGqFZCyNbtEnDZnVki7D/XMnlAklE
+	 obH6peihx7cSkJEeO9qyLNGC+wumWPAHglCOwXRt49ZaM33ujggDvYI511LFUtRpdX6NU
+	 muK2OAYUPZfj+mQ5AwbHIQLD57izXcb94pfHewpXZhhhbyeUIXwBcC5c2fIJZEkZSLCc0
+	 y2HW2UmHeBcarD4Wsto5X4Dn0REM0qiV77PwfTzXayW5Qxb/2sQpzdUG2CYuCYYSNsU8a
+	 eQP+HowZpy2i7v3J7In2/DbKMBZOJPypiBRqiwTBaJptm7knRRpCx9t//9UKQMcQTXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Ma92/27V";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cUuKUpmG;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RJYXXXcw;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE33606A33D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE33606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE40606A337;
+	Sat, 19 Dec 2026 11:28:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE40606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ma92/27V;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cUuKUpmG
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6tnKW3004136
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:28:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	eHuH4YBgbYHtZtx5o6H1t2R+4egENlPcJ0dGjFfPGm4=; b=Ma92/27V3T47MIwB
-	qR3gZAU2jCBjbg1HrglRpCKpQUG+7lZJ9BqAhRlD4JOIn/2sQjn/f3ti1UU2frnX
-	it5BsxqJZLZCR5e+PurZdat+r7u5xIa3bS19/8uZUCcazCI3VK4g2sghrsTQktPZ
-	rqA28FCn3MYz1j0oaU+raKjFv7ttETJTQbnakgqxFWy0fAv7y0huDr55Q7b1eENX
-	M9Vzyf4dZtQHyA/u54kvrWXI5VJk4g6bEBt0vHck11ez7/HXBOy7fLpDKbKqgfdI
-	nQq/7RU6C/u1wAOb+yG42hgtufsICrvVh7nbNEnC27NtKZaeYII6zIW4Ls3C3jfw
-	iUz/hQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk79rk30-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 11:28:27 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-550b1b21674so5173341cf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 03:28:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797679706; x=1798284506; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eHuH4YBgbYHtZtx5o6H1t2R+4egENlPcJ0dGjFfPGm4=;
-        b=cUuKUpmGRld+gx+hYGklGJHgj4apiBYBQfz4gpOM0ySORjJ/nCgr5JRDD53Y/zzox0
-         yNSuxnCRmRY69xXrCqoquthfjgWGDh4/9Jsm0L0dXLegQrMymC/6GZrGXpbV9Tq3jqjN
-         carwmbNsf7yhqhfRww98Dj2fCuQL+3k+H2uqJhpXRMy8p3ShpljrMlRbufAo9VlRlW6F
-         tptdG1us/4zgqTfExSEBXuDNB6DRbPj5evUfY8GmmKivBAlpS5JL1hkaRYVnExbZ0EnD
-         YI6bvyx6W+NSEjZBaWK5KPjr+V4nPS4dHGLkRWALrsmkI+tkRv/k2bAVccyRXLnVT6mp
-         JwYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797679706; x=1798284506;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eHuH4YBgbYHtZtx5o6H1t2R+4egENlPcJ0dGjFfPGm4=;
-        b=MhM2ERTxFrOcCfajzy41YYvYoCap1uCp9xDxxTEh9NwupyrLXyZ4uyDk7jagexHLRf
-         +6MlE3bQZa+LATqbw9EL36TEWgDZfNHb7HOf9J6QOGfhyLRb196vaq0EVKqkYUOVM1Fx
-         KlsUqcAOYkwkr5jOPcLWj7j828ieyFmxqASgS2vwRdrTjy9YukpAhdkGGME/71gMLiUU
-         1+4SAUJ25upx3+OGLXygSiXABb+9zCLkFfqOr+WNaYhRVL3crN9/iGbAtTZOD58PRcAp
-         YMI8PWI3qXJ+AoQoV85Ks78Sq6fX/8IdN4Ld4lN90ELB+c1drY+fSLUu4QZ3bbkX6JXI
-         nJeg==
-X-Forwarded-Encrypted: i=1; AL+hErGidYOgN6MMHhVktAfishlfZO8jf4OGI/ogr6C47QpXbB/2wh32vbgwbH2ybwhhjfswRWnKef6btOXZesI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+NwE6rU6RsXk3WffCAcfAnHMxurZbUw0ijxoPu4GYhC/L9L0o
-	t9r4yxBNt0qZhKjBki+rvti4HAyzir0w9gHJn1MaOq8kceHgELs/zPihAZJjA6QwNf2BEsmOgSB
-	8RLwiVWjfhAah5PYVVZ8zWhN5mGVsHSCWxcG6XnoJrP8+42Veb2LECgp49PI42ubzucg=
-X-Gm-Gg: AZFdTZfvfR27hqf/INpHelqCHO+DqR0RBWSfNzaaKcAlhgWTn++vGwsuxivKU1H76Qu
-	/f1WkRuArsgzGnZMW9qKM4acF7bZKdg5qmLogNK9MpF3LXx9lSHVvgCyeJS4hgsZ5+JxCPgXu4e
-	k/i4jWjNebasEzs+b2BGnhZ0jDIc+9hKfOZYdrdGGXUN1UQQffDIy+si6mHXdrgs46uokw70N9s
-	oM/s1sfnhjHOnAlnJwM4un+9HQk29WUp0+2r55bfPxT5IaDzaqcmFsVwOF/hDbcFwLHZSRZuGrd
-	TTvDBj73z8EcDFH+dMaYxZJT9GyYk692KQlMHeC60b8f9HB67/2OIlqBLHdrKlGzBSoQ9efMEnF
-	w/vFDp7Y2OuBlWbCENc0gHcSnLJh3JLsrVsJp6qEeE4g8KSTEneLiSPLqnoGZSG75cHXk9NR672
-	FkJRg+Xg==
-X-Received: by 2002:a05:622a:a290:b0:560:370d:1426 with SMTP id d75a77b69052e-56072e3d0d0mr465431cf.3.1797679706066;
-        Sat, 19 Dec 2026 03:28:26 -0800 (PST)
-X-Received: by 2002:a05:622a:a290:b0:560:370d:1426 with SMTP id d75a77b69052e-56072e3d0d0mr465041cf.3.1797679705537;
-        Sat, 19 Dec 2026 03:28:25 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm33612566b.81.2026.12.19.03.28.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 19 Dec 2026 03:28:23 -0800 (PST)
-Message-ID: <e16b5512-6016-4d13-8f60-a76539cd5423@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 12:28:21 +0100
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RJYXXXcw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=iYqNsN1fxupAwmRyapvJx1q6zxGb2Hf+xuEoJPO1T0E=; b=RJYXXXcwCE2d/fbL0asLNJbHvl
+	HAqn/lgJ5Ah5jwbW9ujPtb66pCEB1V/tWYtZHATIfFdE1nbiQzW5ij+Pk5wvVobZoPsWdJHQymCVM
+	sKXXeOS49sTcUUy72Y43HZrH0oOgxX61ReKM8PnO6x+RlT8OSAn2j/ByjmYXhTfZaE8qSc01M8z/p
+	1zd3ILmAY96lVXCMHsYvFUviQGTr5HY/DiAi/1Z7sqLhNtDeqH/U4QEYjvwNbG90/ezzSQcmm76Kp
+	24Kt7LJvbe11jaR3HBoMZQcS/bbzY97tA5hVs+/eB5QtVR/51Z9u6fnw6atpVG5gMB0Hdjq38wCtA
+	z+4LJdJg==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xesbr-001FHk-13;
+	Sat, 19 Dec 2026 11:28:19 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+	Xinpeng Sun <xinpeng.sun@intel.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v13 4/6] HID: intel-thc-hid: intel-ipts: Add the HID device
+Date: Sat, 19 Dec 2026 19:27:39 +0800
+Message-ID: <20261219112741.11-5-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261219112741.11-1-emfox@debian.org>
+References: <20261219112741.11-1-emfox@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,83 +72,375 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/3] arm64: dts: qcom: qcs615-ride: enable ethernet
- node
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Yijie Yang
- <yijie.yang@oss.qualcomm.com>,
-        Yijie Yang <quic_yijiyang@quicinc.com>
-References: <20261218-qcs615_eth-v6-0-540d2af629e1@oss.qualcomm.com>
- <20261218-qcs615_eth-v6-2-540d2af629e1@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-qcs615_eth-v6-2-540d2af629e1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NSBTYWx0ZWRfX+STxECSAoFQn
- nb4WSajEniYBG3s/i6NrKhtLFFGG1t2r8X5NsVBWLVsyIUQqFoQVzJ64sV7dUEUztKzsb6Harsy
- yHTWCAXMSndzUl754Fk0V/QRTjfyb+A=
-X-Proofpoint-GUID: OZEYkDMlup2exEClLL1We2CmuRfpq7ju
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NSBTYWx0ZWRfX07cl9cWxVdzr
- xAnMaFvXC2csQqITxiL9PmbKnjMSv5KHpNxFdPVzN7CDoujz5xx/rAxIzycWJgIFVKIH0vOp89I
- 59BtipLLs3GLi4BzIlZXqhh4qqe6/Lq13IVJeEBhkBfV5pNfCeu9rVVFFiWE8P77MmyijYGB/iV
- x3HTD83b9g9s/3ObUfCJyNylmlDtkCFdSZUEUKvx+Z67RwKBRJeK/c7lL0haP5luHfuJOCXgo2w
- RrUdvYFJ1IRgMoYT/jt0EScWFqB9W79Mzkfu0nOutY+hDQA+t55r3b+4ROf3slCC8k8bmsRu5Yf
- K4UfzvlDHcHiRmWdw7mMBcW29J7HNlC9F+9gUbQHE3siL2EMRWH4H/1reBxeN002Ohx5AzQq5Oq
- ZR0GHkh7vqol2TmHuAFFP2PWdp/nXCPej11jzkvW+D0duKRyajQVP34iPhicehxArP2qAqA1m5C
- ybEKhFzHryuuB+XFbyw==
-X-Authority-Analysis: v=2.4 cv=ULJIjyfy c=1 sm=1 tr=0 ts=6b266a5b cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=huH24_qh7wdzIttrZqgA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-ORIG-GUID: OZEYkDMlup2exEClLL1We2CmuRfpq7ju
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190045
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On 12/18/26 5:52 PM, Mohd Ayaan Anwar wrote:
-> From: Yijie Yang <quic_yijiyang@quicinc.com>
-> 
-> Enable the Ethernet node on the QCS615 Ride board.
-> Configure the RGMII PHY and the board-specific interrupt, reset and PPS
-> pins.
-> 
-> Signed-off-by: Yijie Yang <quic_yijiyang@quicinc.com>
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-> ---
+Register the HID device in probe and implement its callbacks, with the
+descriptor and feature handshakes.
 
-[...]
+port_start() and port_stop() run on every system sleep; adding and removing
+the HID device there wasted work and destroyed the hidraw node each time.
 
-> +&ethernet {
-> +	pinctrl-0 = <&ethernet_default>, <&ethernet_pps>;
-> +	pinctrl-names = "default";
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+---
+ drivers/hid/intel-thc-hid/Makefile            |   1 +
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.c   | 267 ++++++++++++++++++
+ .../hid/intel-thc-hid/intel-ipts/ipts-hid.h   |  10 +
+ .../intel-thc-hid/intel-ipts/ipts-protocol.c  |   4 +
+ .../hid/intel-thc-hid/intel-ipts/pci-ipts.c   |  12 +
+ 5 files changed, 294 insertions(+)
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+ create mode 100644 drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
 
-This can (and should) now live in the SoC DTSI - the PPS pin is
-fixed-function and there's only a single correct assignment for when
-ethernet is enabled, so no board should diverge in my understanding,
-whereas the PHY setup may differ (but it's now contained in the per-
-device PHY subnode)
-
-with that:
-
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
-
+diff --git a/drivers/hid/intel-thc-hid/Makefile b/drivers/hid/intel-thc-hid/Makefile
+index a3d6f8b187..34e8aaeb2f 100644
+--- a/drivers/hid/intel-thc-hid/Makefile
++++ b/drivers/hid/intel-thc-hid/Makefile
+@@ -23,5 +23,6 @@ intel-quicki2c-objs += intel-quicki2c/quicki2c-protocol.o
+ obj-$(CONFIG_INTEL_IPTS) += intel-ipts.o
+ intel-ipts-objs += intel-ipts/pci-ipts.o
+ intel-ipts-objs += intel-ipts/ipts-protocol.o
++intel-ipts-objs += intel-ipts/ipts-hid.o
+ 
+ ccflags-y += -I $(src)/intel-thc
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+new file mode 100644
+index 0000000000..b3df7b4484
+--- /dev/null
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.c
+@@ -0,0 +1,267 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * HID device for THC ports in IPTS mode.
++ */
++
++#include <linux/hid.h>
++#include <linux/string.h>
++
++#include "ipts-hid.h"
++#include "ipts.h"
++
++static bool thc_ipts_idle(const struct thc_ipts *idev)
++{
++	return !test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) &&
++	       !test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) &&
++	       !test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state);
++}
++
++static int thc_ipts_hid_parse(struct hid_device *hdev)
++{
++	unsigned long timeout = msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
++	struct thc_ipts *idev = hdev->driver_data;
++	unsigned int retries = 0;
++	u64 zero = 0;
++	int try = 0;
++	int ret;
++
++	WRITE_ONCE(idev->have_desc, false);
++
++	while (try < THC_IPTS_REQ_TRIES) {
++		/* An answer that landed after a wait expired is taken here. */
++		if (smp_load_acquire(&idev->have_desc))
++			break;
++
++		/* The controller ignores the eight byte argument. */
++		ret = thc_ipts_send(idev, THC_IPTS_TX_GET_DESC, &zero,
++				    sizeof(zero), NULL);
++		if (ret == -EAGAIN || ret == -ETIMEDOUT) {
++			if (++retries > THC_IPTS_REQ_TRIES ||
++			    !wait_event_timeout(idev->wq,
++						thc_ipts_idle(idev), timeout))
++				break;
++			continue;
++		}
++		if (ret)
++			return ret;
++
++		try++;
++		wait_event_timeout(idev->wq, READ_ONCE(idev->have_desc),
++				   timeout);
++	}
++
++	/* Pairs with the release in thc_ipts_descriptor(). */
++	if (smp_load_acquire(&idev->have_desc) && idev->desc_len > 0) {
++		if (idev->desc_len > HID_MAX_DESCRIPTOR_SIZE) {
++			dev_err(idev->dev,
++				"report descriptor of %zu bytes is too large\n",
++				idev->desc_len);
++			return -EINVAL;
++		}
++
++		return hid_parse_report(hdev, idev->desc, idev->desc_len);
++	}
++
++	dev_err(idev->dev, "controller did not return a report descriptor\n");
++
++	return -ETIMEDOUT;
++}
++
++static int thc_ipts_get_feature(struct thc_ipts *idev, unsigned char reportnum,
++				u8 *buf, size_t len)
++{
++	unsigned long timeout = msecs_to_jiffies(THC_IPTS_REQ_TIMEOUT_MS);
++	unsigned int seq = 0;
++	int ret;
++
++	/*
++	 * One request at a time, and the wait happens without the lock: a request
++	 * from the handler thread would wait for itself.
++	 */
++	mutex_lock(&idev->feature_lock);
++
++	/*
++	 * The answer carries only the ID, so a late one cannot be told from the
++	 * next: after a timeout the channel stays shut.
++	 */
++	if (READ_ONCE(idev->feature_state) == THC_IPTS_FEATURE_OFF) {
++		mutex_unlock(&idev->feature_lock);
++		return -EIO;
++	}
++	if (READ_ONCE(idev->feature_state) != THC_IPTS_FEATURE_IDLE) {
++		mutex_unlock(&idev->feature_lock);
++		return -EBUSY;
++	}
++
++	idev->feature_id = reportnum;
++	WRITE_ONCE(idev->feature_state, THC_IPTS_FEATURE_PENDING);
++	mutex_unlock(&idev->feature_lock);
++
++	ret = thc_ipts_send(idev, THC_IPTS_TX_GET_FEATURE, &reportnum, 1, &seq);
++	if (ret) {
++		mutex_lock(&idev->feature_lock);
++		WRITE_ONCE(idev->feature_state,
++			   ret == -ETIMEDOUT ? THC_IPTS_FEATURE_OFF :
++					       THC_IPTS_FEATURE_IDLE);
++		mutex_unlock(&idev->feature_lock);
++
++		if (ret == -ETIMEDOUT)
++			dev_err(idev->dev, "feature report %u not acknowledged\n",
++				reportnum);
++
++		return ret;
++	}
++
++	wait_event_timeout(idev->wq,
++			   READ_ONCE(idev->feature_state) == THC_IPTS_FEATURE_DONE ||
++			   READ_ONCE(idev->recover_seq) != seq ||
++			   test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
++			   test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) ||
++			   test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state),
++			   timeout);
++
++	mutex_lock(&idev->feature_lock);
++	/* An answer that landed while the wait was expiring counts too. */
++	if (READ_ONCE(idev->feature_state) != THC_IPTS_FEATURE_DONE) {
++		if (READ_ONCE(idev->recover_seq) != seq ||
++		    test_bit(THC_IPTS_RECOVER_PENDING, &idev->recover_state) ||
++		    test_bit(THC_IPTS_RECOVER_RUNNING, &idev->recover_state) ||
++		    test_bit(THC_IPTS_RECOVER_STOPPING, &idev->recover_state))
++			ret = -EIO;
++		else
++			ret = -ETIMEDOUT;
++
++		WRITE_ONCE(idev->feature_state,
++			   ret == -ETIMEDOUT ? THC_IPTS_FEATURE_OFF :
++					       THC_IPTS_FEATURE_IDLE);
++		mutex_unlock(&idev->feature_lock);
++
++		if (ret == -ETIMEDOUT)
++			dev_err(idev->dev, "no feature report %u\n", reportnum);
++
++		return ret;
++	}
++
++	len = min(len, idev->feature_len);
++	if (len)
++		memcpy(buf, idev->feature, len);
++	WRITE_ONCE(idev->feature_state, THC_IPTS_FEATURE_IDLE);
++	mutex_unlock(&idev->feature_lock);
++
++	return len ?: -EPROTO;
++}
++
++static int thc_ipts_hid_raw_request(struct hid_device *hdev,
++				    unsigned char reportnum, __u8 *buf,
++				    size_t len, unsigned char rtype,
++				    int reqtype)
++{
++	struct thc_ipts *idev = hdev->driver_data;
++	u32 code;
++	int ret;
++
++	if (!buf || !len)
++		return -EINVAL;
++
++	if (reqtype == HID_REQ_GET_REPORT && rtype == HID_FEATURE_REPORT)
++		return thc_ipts_get_feature(idev, reportnum, buf, len);
++
++	if (reqtype != HID_REQ_SET_REPORT ||
++	    (rtype != HID_OUTPUT_REPORT && rtype != HID_FEATURE_REPORT))
++		return -EOPNOTSUPP;
++
++	code = rtype == HID_OUTPUT_REPORT ? THC_IPTS_TX_OUTPUT :
++					    THC_IPTS_TX_SET_FEATURE;
++
++	ret = thc_ipts_send(idev, code, buf, len, NULL);
++	if (ret)
++		return ret;
++
++	return (int)len;
++}
++
++static int thc_ipts_hid_start(struct hid_device *hdev)
++{
++	return 0;
++}
++
++static void thc_ipts_hid_stop(struct hid_device *hdev)
++{
++}
++
++static int thc_ipts_hid_open(struct hid_device *hdev)
++{
++	return 0;
++}
++
++static void thc_ipts_hid_close(struct hid_device *hdev)
++{
++}
++
++static const struct hid_ll_driver thc_ipts_ll_driver = {
++	.start		= thc_ipts_hid_start,
++	.stop		= thc_ipts_hid_stop,
++	.open		= thc_ipts_hid_open,
++	.close		= thc_ipts_hid_close,
++	.parse		= thc_ipts_hid_parse,
++	.raw_request	= thc_ipts_hid_raw_request,
++};
++
++/**
++ * thc_ipts_hid_remove - Destroy the HID device of the port
++ * @idev: port to remove the HID device from
++ *
++ * The port is torn down before this, so no frame can reach the device while
++ * it goes away.
++ *
++ * Context: Can sleep.
++ */
++void thc_ipts_hid_remove(struct thc_ipts *idev)
++{
++	if (!READ_ONCE(idev->hid))
++		return;
++
++	hid_destroy_device(idev->hid);
++	WRITE_ONCE(idev->hid, NULL);
++}
++
++/**
++ * thc_ipts_hid_add - Register a HID device for the port
++ * @idev: port to add the HID device to
++ *
++ * hid_add_device() asks the controller for its report descriptor, and that
++ * handshake runs over the DMA engines, so the port has to be up already.
++ *
++ * Context: Can sleep.
++ * Return: 0 on success or a negative error code on failure.
++ */
++int thc_ipts_hid_add(struct thc_ipts *idev)
++{
++	struct hid_device *hdev;
++	int ret;
++
++	hdev = hid_allocate_device();
++	if (IS_ERR(hdev))
++		return PTR_ERR(hdev);
++
++	hdev->ll_driver = &thc_ipts_ll_driver;
++	hdev->bus = BUS_PCI;
++	hdev->vendor = idev->vendor;
++	hdev->product = idev->product;
++	hdev->version = le32_to_cpu(idev->cfg.revision) & 0xffff;
++	hdev->dev.parent = idev->dev;
++	hdev->driver_data = idev;
++	snprintf(hdev->name, sizeof(hdev->name), "intel-ipts %04X:%04X",
++		 idev->vendor, idev->product);
++	strscpy(hdev->phys, dev_name(idev->dev), sizeof(hdev->phys));
++
++	ret = hid_add_device(hdev);
++	if (ret) {
++		hid_destroy_device(hdev);
++		return ret;
++	}
++
++	WRITE_ONCE(idev->hid, hdev);
++
++	return 0;
++}
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+new file mode 100644
+index 0000000000..b8944d203d
+--- /dev/null
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-hid.h
+@@ -0,0 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _IPTS_HID_H_
++#define _IPTS_HID_H_
++
++struct thc_ipts;
++
++int thc_ipts_hid_add(struct thc_ipts *idev);
++void thc_ipts_hid_remove(struct thc_ipts *idev);
++
++#endif /* _IPTS_HID_H_ */
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+index f01a626a50..b5f28f4806 100644
+--- a/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
++++ b/drivers/hid/intel-thc-hid/intel-ipts/ipts-protocol.c
+@@ -374,6 +374,10 @@ int thc_ipts_start(struct thc_ipts *idev)
+ 
+ 	thc_interrupt_enable(idev->thc, true);
+ 
++	/* A resume starts the port again, the HID device is still there. */
++	if (READ_ONCE(idev->hid))
++		WRITE_ONCE(idev->state, THC_IPTS_UP);
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+index 0a776291f1..8bcec19acf 100644
+--- a/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
++++ b/drivers/hid/intel-thc-hid/intel-ipts/pci-ipts.c
+@@ -14,6 +14,7 @@
+ #include <linux/workqueue.h>
+ 
+ #include "intel-thc-dev.h"
++#include "ipts-hid.h"
+ #include "ipts.h"
+ 
+ /* One page per PRD entry; a larger frame cannot be received. */
+@@ -462,6 +463,16 @@ static int thc_ipts_probe(struct pci_dev *pci, const struct pci_device_id *id)
+ 		return ret;
+ 	}
+ 
++	/* The descriptor handshake needs the port, so the device goes last. */
++	ret = thc_ipts_hid_add(idev);
++	if (ret) {
++		thc_ipts_stop(idev);
++		thc_ipts_buf_free(idev);
++		devm_free_irq(idev->dev, idev->irq, idev);
++		return ret;
++	}
++	WRITE_ONCE(idev->state, THC_IPTS_UP);
++
+ 	dev_info(idev->dev, "controller %04x:%04x rev %u\n",
+ 		 idev->vendor, idev->product, le32_to_cpu(idev->cfg.revision));
+ 	dev_dbg(idev->dev, "spi cfg 0x%08x, rx %zu tx %zu bytes\n",
+@@ -475,6 +486,7 @@ static void thc_ipts_remove(struct pci_dev *pci)
+ 	struct thc_ipts *idev = pci_get_drvdata(pci);
+ 
+ 	thc_ipts_stop(idev);
++	thc_ipts_hid_remove(idev);
+ 	thc_ipts_buf_free(idev);
+ 
+ 	/* Free the handler before the vector goes. */
