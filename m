@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693151;
-	b=QwbBAhxjbYP5OQ5fa+CFMYKuNZRofxdiBp5HTQ29AqzIw68Um+aomjIOIl8KfWzAssEj
-	 ASQX2e3pRNdB4ATyK1S3JszQqSIW33MLwBYtfT/u/hlR36W8NONisDr/7o+I6Ru6/V0s4
-	 PecnB1+jVVhtF5aM2Z1AGlqmvEyHBwH+a+pHfBYzbQncsQIHD7Z1hk8WYdjTqoluib+M3
-	 gflkGjdbcNqIQ2DkegSl/FdQc0sFa2OPFEEI4FgXUb9fdgGdO7eg+DznT7NGLCeLBdHMx
-	 ihW06YbiuJsY89eEElP/7hQ7h9dCDOoxIv8KZjeiFFuWKp28mAVSPOZ2U05iw3PKcTA==
+	t=1797693268;
+	b=Fkd4Y889sfnJVPds6H56ZPGC5pzpCGFzR0K+4KUvi+/jHQow2tek7VRXfY3xblUj7NSG
+	 h6lkAG2tDUsHR4WQ8/rstSdR+iUOR8bs9s7oT82uXFZP9CsqX/PzF8dL19uqX/M/VHXcQ
+	 TZludr+1BH4Z7i6Yx0MQQWHm1y7DQVIv4NMO2AfR7qK7+Xm+I1hUOu1CXa/oiQo6AgTq4
+	 X0QkbtPw1IPwX+2/w6bzx4IrCijkEPTehc0xnGCYKkn0vMkTeAq0JZCESnIZJ6INWUeAP
+	 UZ8+ZPnP7h80uZONvrKa69bIRx4ny3xgsFpQ9j2hiVy8NnHtpCfUgIOFrtRrwIHZuBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693151;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-QQ-SENDSIZE:
-	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=wQs87iOLVIZyyJHV86OfdfgXgktN3jIoMG79YgE4OPw=;
-	b=uO8S7IM+GJ1+OQiiEWJBLjr3etQUxDgrjq7T4iA+zeCbgIUierGle3VLcTde0MWHQSNl
-	 GX3iefl2luqflIAu/FpeRc7iz92SL0VrVSzELfYzNGDRK0tbr0HJJENVUCfYDB1aQGdSu
-	 dNjsry+W/IoLs9Yfxm6ld/lNZXtigcT2FBbvzhJ1kUolJnerdTm3LYM4dKqV80J3/oDPU
-	 fmyFW5Bm9zRzF7e+GhU3Sjmg1lN57BJtdJ+4cbV0NZqIf9269rFgtpPb8Eayfsh0zUVtJ
-	 /53Cend37K5bjHSlOxBb8Xu0rt6ax2X4JQfZU2nzQzx4DNGY8iD0wzKBKsrtM4sthAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693268;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=BpJSDRDCQFTr2SAoOwrQOkCPAfzg6qOP+hv/SmKiI4k=;
+	b=5opc7qv9Mn6yJSUNxKW3dNhEj3lK2UD7xsEMjXj+s7Q3rqJCZD16nQPxSrrEwRR4rHEq
+	 FDfoZSOUS5jFdmskUPx04vR+ZzDNpWEJT/7YlcR6IYuxBWb6EHk/JBt+KNIE+RCtlWiIk
+	 STOYlZYH6C36cd4rWTQqirjGIrDAe6kju0sE3ndJqzhI35y2Sb+BuJbiIqINhgSbgYCde
+	 sgHghDJW+5IWy9HNFtSWAMkwlrUHKO4A4COHUb95PLDwNug/SMGnDPhYXZ/mlcIdwFdvL
+	 IsYqk04kvS07CtRhFH0N990GzErPiHD2ayRtm8aWpkiqxqaZi0ePF2w6A12+ydchVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=m.fudan.edu.cn;
-	spf=pass smtp.mailfrom=m.fudan.edu.cn;
-	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=mlTpMV2V;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=softbase.tech;
+	spf=pass smtp.mailfrom=softbase.tech;
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=tdgu7AqO;
+	arc=none smtp.remote-ip=109.224.244.107
+Received: from mail-244107.protonmail.ch (mail-244107.protonmail.ch [109.224.244.107])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF8E606A32F;
-	Sat, 19 Dec 2026 15:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF8E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F4A606A332;
+	Sat, 19 Dec 2026 15:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F4A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=mlTpMV2V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
-	s=sorc2401; t=1797693127;
-	bh=wQs87iOLVIZyyJHV86OfdfgXgktN3jIoMG79YgE4OPw=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=mlTpMV2V4dgN+isjj6vddbWtII4DrTwqmO04czhmNIsbnYAOXv4vYyRxTcfJMtPF/
-	 hHi+daqd175capJogzP3y1CEIWM/75jbp4JLWEugzQ3RUC2ZxJ0T5AwLShA/UyNsNt
-	 518SWMlMLcYntVOOtMmHLVyUz0pnBPkQ2AeH6H10=
-X-QQ-mid: zesmtpgz7t1797693126tfd3f69f7
-X-QQ-Originating-IP: avl9eZj3tBiAiYPIWFPPugZ7Vw6aijlpViW/Wuc/kB8=
-Received: from ubuntu2404-4090.lan ( [202.120.234.94])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 19 Dec 2026 23:12:04 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9468513674434433937
-From: Kun Hu <huk23@m.fudan.edu.cn>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: linux-nilfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nilfs2: fix use-after-free of ns_writer on remount failure
-Date: Sat, 19 Dec 2026 23:12:01 +0800
-Message-ID: <CB9247A8165D975F+20261219151202.4027873-1-huk23@m.fudan.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=tdgu7AqO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
+	s=protonmail; t=1797693265; x=1797952465;
+	bh=BpJSDRDCQFTr2SAoOwrQOkCPAfzg6qOP+hv/SmKiI4k=;
+	h=From:Subject:Date:Message-Id:To:Cc:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=tdgu7AqOx8l/+gdeat1cAX3WN3NwNRQQXB2WUcvKfoBiKykHFsYkKgETH4YvN6V4j
+	 mJqfTL+PI5iYnC6bTKrhdxTy0B2pqyrSofgRovbTsW6yaowJ3VrTqFvcik0DTF+Mnd
+	 lsXYmCZep0br+p7wfYBTRGReATj2YhQZIJJIWH4B5YYOmIPoiCcu2XAU/9wxom6bqy
+	 zQFdLr2N0yjL/B2FTME6li5Q4N0lPk0Vz7hkxQif/BpSsJSk0RCb6EO3ekj4jKls53
+	 ArXWB+LoNWe1b800o06yuAAUszpBNlAyvM4RPBxUzKuK42sHvC3B8uZPjk0oPy13TB
+	 ew5/wPLi8VzJw==
+X-Pm-Submission-Id: 4js7ND1tRjz2ScNX
+From: "Beat M. Liechti" <beat@softbase.tech>
+Subject: [PATCH v4 0/3] drm/msm: fix CTL/LM swap on color management
+ changes
+Date: Sat, 19 Dec 2026 16:14:18 +0100
+Message-Id: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,187 +59,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: MKC4yYW2untIwvsr6FVr31KBqgBCi4way3yByQmuhO2edXZM0eaOQ52x
-	2ozfBX+E4wJ192Jw+MBL3y5iCgMf5bO211QtHzOuFtEATRfkSHfzmh9/IIJmYqmGuVkPwgn
-	B8QWeqQzX22s1z66U+xfRyyZudiDIIiqk4tZ03tmyt8toNhSZFkRGnnuV+Tgbhw1+BgNAPY
-	qBKoMRav8Em1e9ENfjPlSS9C5LXjAWakANYjH/5eAZ0SsWJLQLd1AGluq/S63DDmcCnSUz0
-	esdAg8W6Vl/0dAJVy/gl5o143ONU/4TLeeP0FSj/4Tn++wG1Z+OuKGgBQ34CQOiu9RU37Vd
-	6yoOa20kyU2+CoAtWUGnBbT1JJGtk1p31qhjfcZwVH0vuYOkPxIwmImkZOWsIo+Smu2ZAyg
-	CmL19fel77qfGHvjekSizpnNmBWeJImhdRkZBVoi7ylR/MhwSondHD3FuZFnWmHvJt/I9iT
-	m20TMDeaBlyq37i0NFstt6P4llDBEyB8my3py+UkXM7xDKEjmlJLuyzJo8O/RhH3rlEN7Pf
-	cQibStoNptCjgcnjsjOSAJ3cG9Rh0gBVXlyHvWCaBIJkVO1xJ9DxbXr6iRkX540Vy40Cg9+
-	wQTLFGwKprrW6VoLXhR8Mbmnn12MAkix0DOEq7ho9VXqY3OKwA8a3RGeJBaK+Xe7J/Ku7KD
-	Uj4X+vqvPiFnpdLf0Ci80UZ8y1Dnqnm4l0BwDfcP5v3+gHTl0TGyaXTgVURJKlT9wc5K3p4
-	5sFBTFoX/EJ8GGtXPo4+l3qb7uZNdVj57fqSWw373z+Uc5D/Fbe8XJHaGSD1DebsjFnp0FC
-	HmdlZkMIqFARu3jefq3dNCOhZ5ABrs9ahPfMuS/FTv01R3SJ4R/yVcQLc6WXEdhwLGCUpYl
-	Zx04dRWubSyHdThm1wWF1Iv545STq0Lenm4qthj8qcWxX3bzDmn8J8cIQqY581MQk5n13Hb
-	iZehB56ajMn8NAhA/wCWWUBrkTznFUSn70oOehM5ultNXe6IulsiX6AFCc1IZUtTcxL+AQr
-	5SUooR1QNkqE1V68exsVRXd8eWbPhwO4+mjAPqGpr74uDbqGbhziawAJEqiLESJ9lvHX66q
-	MPhzg+yQ+Y/KIvPHN5hZ0ZEnIWUtvVo/7et76eK5/Mj
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NQQ6CMBBFr0K6dggtLQIr72FYlGGQuqCkU1BDu
+ LuAicuXvP/+KpiCIxZ1sopAi2Pnxx30JRE42PFB4LqdhcpUIZWU0E0zjB4CsZ8DEvDLTrDkcNX
+ GYFUiVlSKfT0F6t37LN+bH/PcPgnjkTuMwXH04XNeL/nh/V+ywhQ6T6U2KgMJLdl4Y9/H1jKlk
+ XAQzbZtXyzsYWu9AAAA
+X-Change-ID: 20261211-dpu-no-resource-swap-v3-7455c98cc9e8
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Federico Amedeo Izzo <federico@izzo.pro>, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>, 
+ Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ "Beat M. Liechti" <beat@softbase.tech>, stable@vger.kernel.org, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
 
-Commit 8cccf05fe857 ("nilfs2: fix use-after-free bug of ns_writer on
-remount") kept nilfs->ns_writer attached across read-only remounts so
-that lockless readers such as nilfs_construct_segment(),
-nilfs_construct_dsync_segment(), and nilfs_clean_segments() can use a
-non-NULL ns_writer without holding ns_segctor_sem.
+Closing the lid of an X1E laptop under GNOME with an external display
+attached moves the still active external CRTC to other CTL/LM blocks
+without a modeset, which ends in SMMU faults and a hung display
+pipeline. Zhongyuan Zhang hit the same bug on SM8550 with KWin, and
+Vladislav Poplavskiy hit it on SM8250 with GNOME.
 
-However, a filesystem initially mounted read-only has ns_writer == NULL.
-On a subsequent read-only to read-write remount, nilfs_reconfigure()
-clears SB_RDONLY before calling nilfs_attach_log_writer(), and
-nilfs_attach_log_writer() assigns nilfs->ns_writer = sci before
-kthread_create() creates the segctord thread (while sci->sc_task is
-still NULL and sci->sc_timer is uninitialized).  If kthread_create()
-fails, e.g. with -EINTR when a fatal signal is pending, the error path
-calls nilfs_detach_log_writer() and frees sci while concurrent tasks
-(such as NILFS_IOCTL_SYNC in nilfs_segctor_sync()) that already loaded
-nilfs->ns_writer dereference the freed struct nilfs_sc_info:
+Patch 1 restores the clearing of the CRTC mixer state on resource
+assignment, so that mixers[].hw_dspp no longer points to released
+DSPPs. Patch 2 fixes the CTL/LM swap in DPU and only requires a modeset
+when a CRTC without DSPPs needs them. Patch 3 removes the CTM-only
+allow_modeset hack in msm_atomic_check(), which patch 2 makes
+redundant.
 
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock
-  Write of size 4 at addr ff1100000b607928 by task poc/1025
+Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
+LG 4K60 monitor on the HDMI port (DP to HDMI bridge). Without the
+series every lid close reproduces the corruption and hang. With v4 (on
+the 7.0.0-48 Ubuntu kernel), lid close/open, Night Light toggled with
+the lid open and closed, and switching the color profiles of both
+outputs produced no SMMU faults, vblank timeouts or frame done timeouts,
+and with drm.debug=0x16 no commit was rejected for requiring a modeset.
+Two cold boots with the monitor attached, one of them closing the lid
+right after login, were clean as well. A small libdrm test that clears
+GAMMA_LUT and CTM and sets them again without allowing a modeset passed
+on both outputs. On msm-next the series has been compile tested (W=1, no
+new warnings).
 
-  Call Trace:
-   <TASK>
-   _raw_spin_lock
-   nilfs_segctor_sync
-   nilfs_construct_segment
-   nilfs_ioctl
-   </TASK>
+Setting a LUT or CTM on a CRTC without reserved DSPPs still needs a
+modeset. Zhongyuan saw KWin's TEST_ONLY commits for Night Light rejected
+for this reason on v2 and v3; KWin then applies the color itself.
 
-  Allocated by task 1023:
-   nilfs_segctor_new
-   nilfs_attach_log_writer
-   nilfs_reconfigure
+The root cause analysis, the fixes and the changelogs were developed
+with an AI coding assistant (Claude by Anthropic). I reviewed the
+changes and tested them on the hardware above.
 
-  Freed by task 1023:
-   kfree
-   nilfs_segctor_destroy
-   nilfs_detach_log_writer
-   nilfs_attach_log_writer
-   nilfs_reconfigure
-
-Fix this by creating segctord and initializing sci->sc_task and
-sci->sc_timer before publishing nilfs->ns_writer via smp_store_release()
-under ns_segctor_sem (paired with smp_load_acquire() in lockless
-readers), freeing sci locally if kthread_create() fails, and deferring
-clearing SB_RDONLY in nilfs_reconfigure() until
-nilfs_attach_log_writer() succeeds.
-
-Fixes: d0d51a97063d ("nilfs2: fix leak of nilfs_root in case of writer thread creation failure")
-Fixes: 8cccf05fe857 ("nilfs2: fix use-after-free bug of ns_writer on remount")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kun Hu <huk23@m.fudan.edu.cn>
+Signed-off-by: Beat M. Liechti <beat@softbase.tech>
 ---
-Tested on next-20261218 with KASAN, lockdep, and kmemleak enabled using
-the concurrent remount/NILFS_IOCTL_SYNC reproducer (301 -EINTR thread
-creation failures hit with zero KASAN or lockdep reports) and RO/RW
-remount lifecycle tests.
+Changes in v4:
+- New patch 1: clear stale mixer state in dpu_crtc_assign_resources(),
+  which was lost when the code moved to dpu_crtc.c (Sashiko review)
+- Patch 2: require a modeset when CTM or GAMMA_LUT is set on a CRTC
+  without reserved DSPPs, instead of checking the old CTM/GAMMA_LUT
+  values, so re-enabling them after clearing needs no modeset (Sashiko
+  review)
+- Patch 3: commit message adjusted to patch 2; picked up Tested-by
+  (Vladislav)
+- Patches 1 and 2: Tested-by tags given for v3 (Zhongyuan, Vladislav) not
+  carried over, as patch 1 is new and the check in patch 2 changed
+- Link to v3: https://patch.msgid.link/20261211065643.14520-1-beat@softbase.tech
 
-Reproducer & config:
-  https://raw.githubusercontent.com/pghk13/poc/main/nilfs2-nilfs_segctor_sync/repro.c
-  https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
- fs/nilfs2/segment.c | 24 ++++++++++++++++++------
- fs/nilfs2/super.c   |  8 +++-----
- 2 files changed, 21 insertions(+), 11 deletions(-)
+Changes in v3:
+- Patch 1: require a modeset only when CTM/GAMMA_LUT gets enabled, not
+  when it gets disabled; drop the verbose comments (Dmitry)
+- Patch 1: Zhongyuan's Tested-by not carried over, as the check changed
+- Patch 2: commit message adjusted to the relaxed check in patch 1;
+  picked up Reviewed-by (Dmitry) and Tested-by (Zhongyuan)
+- Link to v2: https://lore.kernel.org/r/20261101122943.8155-2-beat@softbase.tech
 
-diff --git a/fs/nilfs2/segment.c b/fs/nilfs2/segment.c
-index 05c33c978b82..7992a555f0aa 100644
---- a/fs/nilfs2/segment.c
-+++ b/fs/nilfs2/segment.c
-@@ -341,7 +341,8 @@ static void nilfs_transaction_lock(struct super_block *sb,
- {
- 	struct nilfs_transaction_info *cur_ti = current->journal_info;
- 	struct the_nilfs *nilfs = sb->s_fs_info;
--	struct nilfs_sc_info *sci = nilfs->ns_writer;
-+	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
-+	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
- 
- 	WARN_ON(cur_ti);
- 	ti->ti_flags = NILFS_TI_WRITER;
-@@ -2320,7 +2321,8 @@ static void nilfs_segctor_wakeup(struct nilfs_sc_info *sci, int err, bool force)
- int nilfs_construct_segment(struct super_block *sb)
- {
- 	struct the_nilfs *nilfs = sb->s_fs_info;
--	struct nilfs_sc_info *sci = nilfs->ns_writer;
-+	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
-+	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
- 	struct nilfs_transaction_info *ti;
- 
- 	if (sb_rdonly_any(sb) || unlikely(!sci))
-@@ -2351,7 +2353,8 @@ int nilfs_construct_dsync_segment(struct super_block *sb, struct inode *inode,
- 				  loff_t start, loff_t end)
- {
- 	struct the_nilfs *nilfs = sb->s_fs_info;
--	struct nilfs_sc_info *sci = nilfs->ns_writer;
-+	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
-+	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
- 	struct nilfs_inode_info *ii;
- 	struct nilfs_transaction_info ti;
- 	int err = 0;
-@@ -2515,7 +2518,8 @@ int nilfs_clean_segments(struct super_block *sb, struct nilfs_argv *argv,
- 			 void **kbufs)
- {
- 	struct the_nilfs *nilfs = sb->s_fs_info;
--	struct nilfs_sc_info *sci = nilfs->ns_writer;
-+	/* Pairs with smp_store_release() in nilfs_attach_log_writer() */
-+	struct nilfs_sc_info *sci = smp_load_acquire(&nilfs->ns_writer);
- 	struct nilfs_transaction_info ti;
- 	int err;
- 	size_t i, nfreesegs = argv[4].v_nmembs;
-@@ -2881,17 +2885,25 @@ int nilfs_attach_log_writer(struct super_block *sb, struct nilfs_root *root)
- 	if (unlikely(!sci))
- 		return -ENOMEM;
- 
--	nilfs->ns_writer = sci;
- 	t = kthread_create(nilfs_segctor_thread, sci, "segctord");
- 	if (IS_ERR(t)) {
- 		err = PTR_ERR(t);
- 		nilfs_err(sb, "error %d creating segctord thread", err);
--		nilfs_detach_log_writer(sb);
-+		nilfs_put_root(sci->sc_root);
-+		kfree(sci);
- 		return err;
- 	}
- 	sci->sc_task = t;
- 	timer_setup(&sci->sc_timer, nilfs_construction_timeout, 0);
- 
-+	down_write(&nilfs->ns_segctor_sem);
-+	/*
-+	 * Publish a fully initialized writer; pairs with
-+	 * smp_load_acquire() in lockless readers of ns_writer.
-+	 */
-+	smp_store_release(&nilfs->ns_writer, sci);
-+	up_write(&nilfs->ns_segctor_sem);
-+
- 	wake_up_process(sci->sc_task);
- 	return 0;
- }
-diff --git a/fs/nilfs2/super.c b/fs/nilfs2/super.c
-index add1bb8a1664..b86259076e59 100644
---- a/fs/nilfs2/super.c
-+++ b/fs/nilfs2/super.c
-@@ -1180,14 +1180,12 @@ static int nilfs_reconfigure(struct fs_context *fc)
- 			goto ignore_opts;
- 		}
- 
--		sb->s_flags &= ~SB_RDONLY;
--
- 		root = NILFS_I(d_inode(sb->s_root))->i_root;
- 		err = nilfs_attach_log_writer(sb, root);
--		if (err) {
--			sb->s_flags |= SB_RDONLY;
-+		if (err)
- 			goto ignore_opts;
--		}
-+
-+		sb->s_flags &= ~SB_RDONLY;
- 
- 		down_write(&nilfs->ns_sem);
- 		nilfs_setup_super(sb, true);
+Changes in v2:
+- Patch 1: don't set allow_modeset on behalf of userspace (Dmitry)
+- Patch 2: new, drops the legacy CTM check (Sashiko review)
+- Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
+
+---
+Beat M. Liechti (3):
+      drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
+      drm/msm/dpu: don't reassign resources on color management changes
+      drm/msm: drop the CTM modeset hack from msm_atomic_check()
+
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 10 ++++++++--
+ drivers/gpu/drm/msm/msm_atomic.c         | 17 +----------------
+ 2 files changed, 9 insertions(+), 18 deletions(-)
+---
+base-commit: ba970587a0e1203b6a0934b5b9174886b4c4d24c
+change-id: 20261211-dpu-no-resource-swap-v3-7455c98cc9e8
+
+Kind regards,
 -- 
-2.43.0
+Beat M. Liechti <beat@softbase.tech>
 
