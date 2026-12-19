@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797640696;
-	b=OdNGzjaneDGFtvYUINFjjeO7qzC0VYjSwbDc+v0eDARO1DYzG7mb/n9ZNOX/E48/FTaK
-	 MyQgVJ6I1dvWSTbP1Sskk8rOvCBbF0GMJSacEgeVqx3cmH8phkB4AccK3C3YJkJ2739eU
-	 ynHyZrHAg/v78ypGTeoBckGgiUjFc/cRI1WZLM+Xx1YpXAZATJfWs8Lo3UFT+urkMpBlB
-	 T25GH86T84+QwzZ/5rL0xcNYKFC9beUsifnadnCioTnfDvS7TZkyQgPHeOzjU2yljx6ZB
-	 4o5GolQx1ts6xxYRADyHeF4VcICPMeiMHHlTPjoeOrdUlznxzlHm4Mu2u5rO/sNA/jg==
+	t=1797640737;
+	b=v565GNp+bLJE8BDcAeeehGI+DxmHxNSrB6yZGyuW/1IuPdehNo5JgIFSaglEGjosGXO3
+	 NTpF5NT5k1hVOHVDOQAAEfpFURURb3/QdB7DXB/Z1vmmzW/ibg8QiSZhYmTBTOAXigayx
+	 wyz9m0j1KkJt5fC/cbMh+czEWzE4XRw9G/KYk7NYt8SSpqZKhrwA6501b04we+RhXUVyq
+	 p7oy8KGSddK+UhCr+FNFBq0cJVeqOCij5xTWpp8FGI0AAio2bh+Y/fK3FY+TbIvCkY6yB
+	 gJ2yGKdXCaZallIsCN4VaPnoIaPLY9uz1yjsfZN4rdQy23iC8rjqbqCLxoKU24vXigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797640696;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-	b=E5HNZ6KhicPrUhBs3FiS2cuuvcMFlBLb3sXDL7ePz5bXs/8GzVS5tFhuqy2YWBF36lZT
-	 f1Jv1IiNvRnomkrZJgNgzhey6i3iY7AnkJ9yYCmuNdam4rEX0644kqgfgMflkRnQdCEJc
-	 nNXkYvwEO7V03+u+DGvBxxKoKBCFQUR/u//JXK12m7vZvrs+RMWNNR7t4eCNRz409Rg52
-	 j7KsSeBi2pceXtvF6QuKqgtqBOY2uD1Z87KY1lGkWHblt5C/NSN++VcyR2S9gosgdVAWL
-	 ilI4LE9z9VWnpcbZUM7uL2+UwyhjXicdY3XLZbpy0V2DOUBLYtSapXOGjknv+MPk2nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640737;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=h7x0twcKDA7AFZ+J6LqytDIa5JKar20C+v6Gwz4r7dA=;
+	b=1WjZLGhjXR9wOyqY0jSUGhThOr7OrsFNJnEfnK605kvaBHRFUZkfK5ghoZQv7+6xfpN5
+	 BwzxDL9p7rC2GsEa4MtCNySmeAbiChdNuuwp5RDNx57PSTP0kMsHSuhjFCKwc+IAkm5DV
+	 JvFn4dMvWzOXuoAx1qvi55G0FhvU5ME3BORFkgspWUXCYF3DJPhgHLzZa3oxDgkZsFfmJ
+	 NOJCkWo276t7/a4hmK9sDeBRYEEbXV1gE3N45qwyrrWFJnsN+Zz/OWp8eutFS2xoJK7+y
+	 jm0aAjaEHfeacKbyjLQ3ZL7mUjbzfSAZysMGvJRlJMep917zhyPDAmmDnjIMvyXO7Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pTmouU9v;
-	arc=none smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0j0Wnniu;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960A5606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:38:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960A5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 992A0606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:38:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 992A0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pTmouU9v
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-50bbcd8b12fso1577051fac.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:38:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797640693; x=1798245493; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-        b=pTmouU9vHmbkxMkHCgPyQ4ctiTlHE5Xc40FSDJcds1DQ2e9hFqaHa/FudJ2+DaNbzr
-         k9nJUR3VuqeQLNKusRIdbu64FHgfqoYph0LzMsftgthlJko1v7rO8xlx73eDP7tGRVrI
-         3846jUra6w5QrUdmyl0hJlPTVE7PCklDCeYEMIcZ/KP/tqa9PoKRsS/J7AbglSBllnI+
-         JLnTO5ow0U5HAL16ZQVWfm3Md7DzrJvJiUU0H6yc5vvRUr8G1F4tZyFgegofFSxUF+jk
-         BwOLzELKQasnIsgtiTzRvlVllnJHcPrgFuS5kaN7LfTWyhmQ1c/uK5DIdZcqkQfPA303
-         LcjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797640693; x=1798245493;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=I+U9/+m7QjDmrK4nfyZpQv4kUQwe+v3jPgeSZnq8uF4=;
-        b=1AE3mLOvYG/U5yEy+K7idE1OCvVJU5+hhJCmsZ6EAo2xlF+mI1DPv6xq91WC6R5nyb
-         MtkWcx2WCqynGHOMqyGyxfYM7L3Z4cQMvlQBb7xsY1XNqdXqedsFk/FJkO3HFC4+yPFb
-         A1Fl5YP1HJp6QDu7JnNwx9hhizYygCzdBiozw+iU7RIv6idBP3riZ94BDy9FtJX+FVg9
-         w/TJzUl+8Jo2O/2uyYBw9d0otLN0NhIe46osRZJJ/3GQ4aZbD9c2qHX/adfb8/Qxq0I7
-         DCC6DFi0UqtyZyfge1PTTzZwJz0ihAmQ+y9vx0jzPvBEYDYnKVSKRJO9yKLjb4HusROV
-         1ndg==
-X-Forwarded-Encrypted: i=1; AL+hErFG8IrYEAiY6juBDqYt2QX76Zm3PE1+fRGgHVkR9hgNTzApnkxsumdT36YxL+tw2Y2jvZZO2D6n2BzU/lI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEXF2xG+bylvqKbM77J27UU5ap7BeHdiUMM34dWiNQTN3xsJCq
-	t37V7LAd4UNsZYhzv9PHFith8dVKw5wbBu6K1T0+SD/Ysd/MLcKjRmdUqZwty6Y53uw=
-X-Gm-Gg: AZFdTZfHhJwMx3NDJO7gXZdovcmwKUR9UsOcgoTc2Aod4YRtTFnQ8I/lvSCdxE18jtJ
-	payQ6AOU+RQ3g35uk1JiVVGbqdibWd1K4ydGDjgKO1phKh0ID3NzqTG3FIaOL53SC4NpKI9Gv2Y
-	VaS6CYU7fLiY6sJ6bv69IXtfPd7ztQOyxs6wYwxOCHavG4TENu+D98EosTlgk1Q9aeBrjmS5vjw
-	IUSAltfD23dvpwu9gQ9XrDiIh1PXmmUWPHCtPSQ7to7FY5YPNNKynQcUBdaeLRIiE9VSR2lGbI/
-	QphwRbcZ0GROXO32/40xBMeZwzOzUd4vWYdMe3AfSRZL2zi0Za2j+4GaYrs16GN4Nl2DKES2sOp
-	w7YcaFZpQWidEg/m+o6oURGP5uL8/1BRqdMfRC6Wm11hJFJgv5vg2Owv6E6NLFJIfs6NGLZmVGC
-	RgshlfhwhSwCEwxbfB5j0wZTAm1Jq9LAIh+k0WJNaS6o+SFcNmBF7HzgcjLx7SNZatSMG5n/mbn
-	96baOQXn0SXDgnuVRxAFpOzlgJng+8Yht8fTVm/z0ruCOlg4eFHSu9eAEEDBy588F1mFGI367IY
-	090eQFDFPkU/qi4KU67k8Dwq/sxw94yjQhFUwrhaxsv5thV3Wsqz5ZY=
-X-Received: by 2002:a05:6808:4f06:b0:4f5:e12:b47c with SMTP id 5614622812f47-58542f1d9e0mr288744b6e.48.1797640693269;
-        Fri, 18 Dec 2026 16:38:13 -0800 (PST)
-Received: from [127.0.1.1] ([2600:8803:e7e4:500:acae:9385:7eab:d88e])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e1103csm55410b6e.17.2026.12.18.16.38.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:38:11 -0800 (PST)
-From: David Lechner <dlechner@baylibre.com>
-Date: Fri, 18 Dec 2026 18:37:56 -0600
-Subject: [PATCH] platform/x86: intel: wmi: Add NUC LED driver
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0j0Wnniu
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id egCfxGerOyb4YeiTQxQHgN; Sat, 19 Dec 2026 00:38:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eiTPxk1uwdTimeiTPx6hmp; Sat, 19 Dec 2026 00:38:56 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b25d220
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=SwfifY9ysK_ydtNF-9gA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=h7x0twcKDA7AFZ+J6LqytDIa5JKar20C+v6Gwz4r7dA=; b=0j0WnniuTcnH4n6VRsnKEOqtQi
+	pcLZ5HTZPD8vFBb9hy/OxIU+rjzRGX5uxoUKFyy9l5QTFX4gQYMFeoPO0AOHhz2cAhftJitpH1WB/
+	1kpNrCudwBn5AXHGkdAvQetVnC+KQUTkAVg6Hcs/jegwksEdKVH0lbcfqNuuGJOm4Tm1ZFfFibKX9
+	J2Dv6pdEtczbCcWWd3MZYsGDfPtbHw9t/HEvd3zPi2r6YQI2WUQTghVWrGtKpNQkUseuVMPD5U3bV
+	oel6BtGYDLaDJMJQK9HkxsHtXO4YlYhI77xeO9D6Wsv5VesE53jH13YMicHFmoer5DIyugk2r3Z03
+	cQSeEIIw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33536 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeiTP-000000047F6-17qN;
+	Sat, 19 Dec 2026 06:08:55 +0530
+From: Guenter Roeck <linux@roeck-us.net>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] hwmon updates for v7.5-rc1
+Date: Fri, 18 Dec 2026 16:38:50 -0800
+Message-ID: <20261219003854.4015637-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,936 +82,877 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-nuc-led-v1-1-ea49c5eb1174@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSfoEN1eJVqUTjURFloRSO+e1
- fKD/5wAnhyThzoJ4Ohkz6uNUGkCeursSIJNNKDEXKEqhT20WMgINNQVCitZZD3EenM08PU9Ne1
- vf/Qz6f2dw30/VVTHBGsAAAA=
-X-Change-ID: 20261218-nuc-led-2dea7129074b
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, David Lechner <dlechner@baylibre.com>, 
- Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: linux-leds@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=29579;
- i=dlechner@baylibre.com; h=from:subject:message-id;
- bh=juvBlkQ6qfULOSfm28uopaItAna/vPVjtsk7jE1RvJA=;
- b=owEBbQGS/pANAwAKAcLMIAH/AY/AAcsmYgBrJdHshyx+JhUSxlpvb4L228XivxQ6JrC5wxkM1
- gOJ0Lrl/RSJATMEAAEKAB0WIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayXR7AAKCRDCzCAB/wGP
- wNJsB/4rPUbAfOwhC5pspHoQg16sajDGIZ8n3lFP8JqpXkZiCKQTBenTmuDIOucOkgfZweucR4n
- kxzClq5F6pR2I6H9CepKQIprJSooCn4+7kpd9WGPSx1YwCQ3aa5wTs8r1+sxL22KxxVZ3dCRvoF
- GQ8MMCVDpbLxwwLSgcGmufQSuIQ4uut5/K5snVObE4DVcpLXHFdUhBpmvVEcByty2Irerht0byk
- I+5/zgxt/QN75JetUokPf4KanKV/pFXETeJJGOBGUjoRWKalKkdrzMJvUcZTWPjOLzXNBPH+A94
- FtReucxkz++uvfqnJ7VjyyUUTetnYCjouo9GKfLwR5pKQ1oM
-X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
- fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeiTP-000000047F6-17qN
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33536
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfORLTznSfR8C6priTslodPrlWYYukdn4CjXjhxjyW24/dnd98IPwbarB5bJk0eNBDqL6hMf0PBXfmMZxYYzxl3WkO485dCyiK+yWf42EIqyanqv137db
+ HjE/oQHuEvAavUfmgEiduW6aORlb2XMQ4LR1Y6QuiAbAlNWTA4KpYcmVrcvUrN8rEVlOC491IPmSx0mzdHOE5jY8nSCo/Poct1IvM/yTeaMtgKZEol5ew+EF
 
-Add a driver for the power button LED and the ring LED of the Intel NUC
-Kit NUC6CAY, which the firmware lets the OS control through WMI when an
-LED is set to "SW control" in the BIOS setup.
+Hi Linus,
 
-Both LEDs are registered as multicolor LEDs with on/off channels: blue
-and amber for the power button LED, red, green and blue for the ring LED,
-mapped to the colors the firmware can show. The firmware's blink rates
-are used for blink_set, and its fades are offered as a hw_pattern.
+Please pull hwmon updates for Linux v7.5-rc1 from signed tag:
 
-The firmware rejects every command for an LED that isn't in "SW control",
-so only the LEDs that answer at probe are registered. It also keeps each
-LED's setting through reboots and while the system is off, so the driver
-reads the setting at probe and doesn't turn the LEDs off when it is
-removed.
+    git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.5-rc1
 
-Other NUCs use the same WMI GUID with a different interface, and the
-firmware's replies can't tell them apart, so the driver only binds on
-boards matched by DMI.
+Expected minor conflicts:
 
-Signed-off-by: David Lechner <dlechner@baylibre.com>
----
-The Intel NUC6CAY has a power button LED and a ring LED that can be
-controlled via WMI once they are set to "SW control" in the BIOS setup.
-This adds a driver for them using the LED class, including the hardware
-blink and fade modes.
+MAINTAINERS
+	Against commit "media: add driver for StarTech USB3HDCAP"
+	in the v4l-dvb tree
 
-There was an attempt at this back in 2021 [1], but it used a custom sysfs
-interface and wasn't merged. This one starts over and sticks to the
-standard LED ABI.
+	Against commit ""reset: starfive: Add StarFive JHB100 System-0 reset driver"
+	in the clk tree
 
-Tested on a NUC6CAY.
+	Resolution: Keep all changes
 
-[1]: https://lore.kernel.org/all/cover.1621349813.git.mchehab+huawei@kernel.org/
----
- Documentation/leds/index.rst                    |   1 +
- Documentation/leds/leds-intel-wmi-nuc.rst       |  66 +++
- Documentation/wmi/devices/intel-wmi-nuc-led.rst | 142 ++++++
- MAINTAINERS                                     |   9 +
- drivers/platform/x86/intel/wmi/Kconfig          |  13 +
- drivers/platform/x86/intel/wmi/Makefile         |   2 +
- drivers/platform/x86/intel/wmi/nuc-led.c        | 556 ++++++++++++++++++++++++
- 7 files changed, 789 insertions(+)
+Documentation/hwmon/index.rst
+	Against commit "hwmon: add Raspberry Pi PMIC driver"
+	in the broadcom tree
 
-diff --git a/Documentation/leds/index.rst b/Documentation/leds/index.rst
-index 23fa9ff7aaf4b..de72834072d60 100644
---- a/Documentation/leds/index.rst
-+++ b/Documentation/leds/index.rst
-@@ -19,6 +19,7 @@ LEDs
-    leds-blinkm
-    leds-cht-wcove
-    leds-el15203000
-+   leds-intel-wmi-nuc
-    leds-lm3556
-    leds-lp3944
-    leds-lp5521
-diff --git a/Documentation/leds/leds-intel-wmi-nuc.rst b/Documentation/leds/leds-intel-wmi-nuc.rst
-new file mode 100644
-index 0000000000000..f0f76ebef2c78
---- /dev/null
-+++ b/Documentation/leds/leds-intel-wmi-nuc.rst
-@@ -0,0 +1,66 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+====================================
-+Kernel driver for Intel NUC Kit LEDs
-+====================================
-+
-+The intel-wmi-nuc-led driver controls the power button LED and the ring LED
-+of the Intel NUC Kit NUC6CAY. See
-+Documentation/wmi/devices/intel-wmi-nuc-led.rst for the firmware interface.
-+
-+Each LED is registered only if it is set to "SW control" in the BIOS setup
-+(Advanced > Power > Secondary Power Settings). In the other modes the
-+firmware drives the LED itself and rejects commands from the OS.
-+
-+Both LEDs are multicolor LEDs with a brightness from 0 to 100. Each channel
-+is either on or off (``max_intensity`` is 1):
-+
-+- ``multi:power``, the power button LED, has blue and amber channels. It
-+  can't show both at once; if both channels are on, it shows amber.
-+- ``rgb:indicator``, the ring LED, has red, green and blue channels. Every
-+  combination is a color the firmware can show: for example red and blue
-+  together show pink.
-+
-+The firmware keeps an LED's setting through reboots and while the system is
-+off, so the driver reads the current setting at probe and doesn't turn the
-+LEDs off when it is removed. As for any LED, removing the driver while a
-+trigger is set turns that LED off.
-+
-+Blinking
-+--------
-+
-+The firmware can blink an LED at 1, 0.5 or 0.25 Hz, on for half of each
-+period. The LED core uses these for a ``delay_on`` and ``delay_off`` of 500,
-+1000 or 2000 ms, both the same; for any other timing it blinks the LED in
-+software.
-+
-+/sys/class/leds/<led>/hw_pattern
-+--------------------------------
-+
-+The only supported pattern is a fade up to brightness B and back down::
-+
-+    "0 2000 B 2000"
-+
-+	^
-+	|
-+      B-|     ---
-+	|    /   \
-+	|   /     \
-+	|  /       \     /
-+	| /         \   /
-+    Min-|-           ---
-+	|
-+	0------2------4--> time (sec)
-+
-+B is 1 to 100, and the rise and fall times must be the same: 500, 1000 or
-+2000 ms, for fade frequencies of 1, 1/2 and 1/4 Hz. As with blinking, the
-+brightness can be changed by writing the brightness attribute while the LED
-+fades.
-+
-+The firmware's fade is not exact: at the bottom the LED is dim rather than
-+off, and on a NUC6CAY the fade periods measured 6% to 18% longer than
-+nominal.
-+
-+According to Intel, BIOS versions before AY0038 have only 1 Hz and 1/4 Hz
-+blinking and a single fade, with no stated frequency. The driver hasn't been
-+tested with those versions.
-diff --git a/Documentation/wmi/devices/intel-wmi-nuc-led.rst b/Documentation/wmi/devices/intel-wmi-nuc-led.rst
-new file mode 100644
-index 0000000000000..0734acde128b7
---- /dev/null
-+++ b/Documentation/wmi/devices/intel-wmi-nuc-led.rst
-@@ -0,0 +1,142 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+========================================
-+Intel NUC LED driver (intel-wmi-nuc-led)
-+========================================
-+
-+Introduction
-+============
-+
-+The Intel NUC Kits NUC6CAY and NUC7i[x]BN have a power button LED and a
-+ring LED on the front panel. In the BIOS setup (Advanced > Power > Secondary
-+Power Settings), each LED can show the power state, disk activity and other
-+states, or be set to "SW control". In "SW control" the firmware leaves the
-+LED to the OS, which sets it through a WMI interface that Intel documented in
-+its support article 000023426, "Use WMI Explorer to Program the Ring LED and
-+Button LED".
-+
-+The driver registers each LED that is in "SW control" as a multicolor LED;
-+see Documentation/leds/leds-intel-wmi-nuc.rst. It only binds on the NUC6CAY
-+(board NUC6CAYB), the only one tested so far.
-+
-+WMI interface description
-+=========================
-+
-+The WMI interface description can be decoded from the embedded binary MOF (bmof)
-+data using the `bmfdec <https://github.com/pali/bmfdec>`_ utility:
-+
-+::
-+
-+  [WMI, Locale("MS\0x409"),
-+   Description("This class contains the definition of the package used in other classes"),
-+   guid("{53FAF357-C2BE-44f3-AF46-7A7A6AA9ADAE}")]
-+  class CISD_Package {
-+    [WmiDataId(1), read, write, Description("128 bytes of data")] uint8 Bytes[128];
-+  };
-+
-+  [WMI, Dynamic, Provider("WmiProv"), Locale("MS\0x409"), Description("CISD WMI - EC"),
-+   guid("{8C5DA44C-CDC3-46b3-8619-4E26D34390B7}")]
-+  class CISD_WMI {
-+    [key, read] string InstanceName;
-+    [read] boolean Active;
-+
-+    [WmiMethodId(1), Implemented, read, write, Description("Return the contents of a package")]
-+    void GetState([in, Description("Command")] uint32 Cmd,
-+                  [out, Description("Package Data")] CISD_Package Data);
-+
-+    [WmiMethodId(2), Implemented, read, write, Description("Return the contents of a package")]
-+    void SetState([in, Description("Command")] uint32 Cmd,
-+                  [out, Description("Package Data")] CISD_Package Data);
-+  };
-+
-+``GetState`` reads an LED's setting and ``SetState`` changes it. The 4 bytes
-+of ``Cmd`` hold the arguments, and only the first 4 bytes of the returned
-+package are used.
-+
-+GetState
-+--------
-+
-+Input byte 0 selects the LED: 1 for the power button LED, 2 for the ring LED.
-+Bytes 1 to 3 are reserved.
-+
-+The output is ``[status, brightness, behavior, color]``.
-+
-+SetState
-+--------
-+
-+The input is ``[led, brightness, behavior, color]``. The output has a status
-+for each field, ``[brightness status, behavior status, color status, 0]``.
-+The firmware checks and stores each field on its own: if one field is out of
-+range, the other two are still applied.
-+
-+Values
-+------
-+
-+Status:
-+
-+==== ==========================================================
-+0x00 Success
-+0xE1 Function not supported (also returned for an unknown LED)
-+0xE2 Undefined device: the LED isn't set to "SW control"
-+0xE3 The embedded controller doesn't respond
-+0xE4 Invalid parameter
-+0xEF Unexpected error
-+==== ==========================================================
-+
-+Brightness: 0 to 100 (percent).
-+
-+Behavior:
-+
-+==== =================
-+0x01 Blink at 1 Hz
-+0x02 Blink at 0.25 Hz
-+0x03 Fade at 1 Hz
-+0x04 Always on
-+0x05 Blink at 0.5 Hz
-+0x06 Fade at 0.25 Hz
-+0x07 Fade at 0.5 Hz
-+==== =================
-+
-+According to Intel, BIOS versions before AY0038 (NUC6CAY) and BN0043
-+(NUC7i[x]BN) have only behaviors 1 to 4, and behavior 3 is just "Fade".
-+
-+Color, power button LED:
-+
-+==== =======
-+0x00 Off
-+0x01 Blue
-+0x02 Amber
-+==== =======
-+
-+The firmware also accepts 0x03, which shows amber.
-+
-+Color, ring LED:
-+
-+==== =======
-+0x00 Off
-+0x01 Cyan
-+0x02 Pink
-+0x03 Yellow
-+0x04 Blue
-+0x05 Red
-+0x06 Green
-+0x07 White
-+==== =======
-+
-+Behavior 0 is rejected, so an LED is turned off with brightness 0 or color 0.
-+
-+Things to keep in mind
-+======================
-+
-+- Right after an LED is switched to "SW control" in the BIOS setup,
-+  GetState returns 0 for the brightness, behavior and color, which isn't a
-+  valid setting.
-+- Other NUCs use the same GUID: the NUC8 and later for a different
-+  interface, and some (e.g. the NUC6i7KYB) answer with all zeros. Zeros are
-+  also what ``GetState`` returns for an LED that was just switched to
-+  "SW control", so the interface can't be probed, and the driver matches
-+  the board with DMI instead.
-+- The firmware keeps an LED's setting through reboots, through the BIOS setup
-+  and while the system is off (S5).
-+- On the NUC6CAY (BIOS 0076), the ``WMAA`` method only stores the values in
-+  memory shared with the embedded controller. It doesn't call into SMM.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7545efddd014c..65a7a182edc77 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -13895,6 +13895,15 @@ S:	Maintained
- T:	git git://linuxtv.org/media.git
- F:	drivers/media/pci/intel/ivsc/
- 
-+INTEL WMI NUC LED DRIVER
-+M:	David Lechner <dlechner@baylibre.com>
-+L:	linux-leds@vger.kernel.org
-+L:	platform-driver-x86@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/leds/leds-intel-wmi-nuc.rst
-+F:	Documentation/wmi/devices/intel-wmi-nuc-led.rst
-+F:	drivers/platform/x86/intel/wmi/nuc-led.c
-+
- INTEL WMI SLIM BOOTLOADER (SBL) FIRMWARE UPDATE DRIVER
- S:	Orphan
- W:	https://slimbootloader.github.io/security/firmware-update.html
-diff --git a/drivers/platform/x86/intel/wmi/Kconfig b/drivers/platform/x86/intel/wmi/Kconfig
-index 8e159f712179d..149218b68a362 100644
---- a/drivers/platform/x86/intel/wmi/Kconfig
-+++ b/drivers/platform/x86/intel/wmi/Kconfig
-@@ -6,6 +6,19 @@
- config INTEL_WMI
- 	bool
- 
-+config INTEL_WMI_NUC_LED
-+	tristate "Intel NUC LED WMI driver"
-+	depends on ACPI_WMI
-+	depends on LEDS_CLASS_MULTICOLOR
-+	select INTEL_WMI
-+	help
-+	  Say Y here to control the power button LED and the ring LED of the
-+	  Intel NUC Kit NUC6CAY. Each LED must be set to "SW control" in the
-+	  BIOS setup to be controlled by this driver.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called intel-wmi-nuc-led.
-+
- config INTEL_WMI_SBL_FW_UPDATE
- 	tristate "Intel WMI Slim Bootloader firmware update signaling driver"
- 	depends on ACPI_WMI
-diff --git a/drivers/platform/x86/intel/wmi/Makefile b/drivers/platform/x86/intel/wmi/Makefile
-index c2d56d25dea0b..3ab8bd0891878 100644
---- a/drivers/platform/x86/intel/wmi/Makefile
-+++ b/drivers/platform/x86/intel/wmi/Makefile
-@@ -3,6 +3,8 @@
- # Intel x86 Platform Specific Drivers
- #
- 
-+intel-wmi-nuc-led-y					:= nuc-led.o
-+obj-$(CONFIG_INTEL_WMI_NUC_LED)		+= intel-wmi-nuc-led.o
- intel-wmi-sbl-fw-update-y				:= sbl-fw-update.o
- obj-$(CONFIG_INTEL_WMI_SBL_FW_UPDATE)	+= intel-wmi-sbl-fw-update.o
- intel-wmi-thunderbolt-y					:= thunderbolt.o
-diff --git a/drivers/platform/x86/intel/wmi/nuc-led.c b/drivers/platform/x86/intel/wmi/nuc-led.c
-new file mode 100644
-index 0000000000000..2c3c95bd327f8
---- /dev/null
-+++ b/drivers/platform/x86/intel/wmi/nuc-led.c
-@@ -0,0 +1,556 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Intel NUC LED WMI driver
-+ *
-+ * Controls the power button LED and the ring LED of the Intel NUC Kit
-+ * NUC6CAY, using the WMI interface that Intel documented in its support
-+ * article 000023426, "Use WMI Explorer to Program the Ring LED and Button
-+ * LED".
-+ *
-+ * The firmware only accepts commands for an LED that is set to "SW control"
-+ * in the BIOS setup (Advanced > Power > Secondary Power Settings), so only
-+ * those LEDs are registered.
-+ *
-+ * The firmware keeps the last setting of an LED through reboots and while
-+ * the system is off, so this driver reads the LEDs' setting at probe and
-+ * doesn't turn them off when it is removed.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/errno.h>
-+#include <linux/led-class-multicolor.h>
-+#include <linux/leds.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/wmi.h>
-+
-+#define NUC_LED_GUID "8C5DA44C-CDC3-46B3-8619-4E26D34390B7"
-+
-+#define NUC_LED_METHOD_GET_STATE	1
-+#define NUC_LED_METHOD_SET_STATE	2
-+
-+/*
-+ * Both methods take 4 bytes: the LED ID, then for SetState its brightness,
-+ * behavior and color. GetState returns a status code followed by the
-+ * brightness, behavior and color. SetState returns one status code each for
-+ * the brightness, behavior and color; the firmware applies every valid field
-+ * even if another one is rejected.
-+ */
-+#define NUC_LED_ARGS_SIZE		4
-+#define NUC_LED_ARG_ID			0
-+#define NUC_LED_ARG_BRIGHTNESS		1
-+#define NUC_LED_ARG_BEHAVIOR		2
-+#define NUC_LED_ARG_COLOR		3
-+#define NUC_LED_SET_STATUS_COUNT	3
-+
-+#define NUC_LED_STATUS_OK		0x00
-+#define NUC_LED_STATUS_NOT_SUPPORTED	0xe1
-+#define NUC_LED_STATUS_UNDEFINED_DEVICE	0xe2	/* LED not in SW control */
-+#define NUC_LED_STATUS_EC_NO_RESPONSE	0xe3
-+#define NUC_LED_STATUS_INVALID_PARAM	0xe4
-+
-+#define NUC_LED_ID_POWER		1
-+#define NUC_LED_ID_RING			2
-+
-+/* Firmware behaviors: always on, or a hardware blink or fade */
-+enum nuc_led_behavior {
-+	NUC_LED_BLINK_1HZ	= 1,
-+	NUC_LED_BLINK_0_25HZ	= 2,
-+	NUC_LED_FADE_1HZ	= 3,
-+	NUC_LED_ALWAYS_ON	= 4,
-+	NUC_LED_BLINK_0_5HZ	= 5,
-+	NUC_LED_FADE_0_25HZ	= 6,
-+	NUC_LED_FADE_0_5HZ	= 7,
-+};
-+
-+#define NUC_LED_MAX_BRIGHTNESS		100
-+#define NUC_LED_MAX_CHANNELS		3
-+
-+/*
-+ * The firmware selects colors by number. Each LED is a multicolor LED whose
-+ * channels are either on or off; a mask with one bit per channel, in
-+ * channel order, maps to the firmware's color number and back.
-+ */
-+struct nuc_led_desc {
-+	u8 id;
-+	const char *label;
-+	unsigned int num_channels;
-+	unsigned int channels[NUC_LED_MAX_CHANNELS];
-+	/* channel mask -> firmware color, indexed by mask */
-+	const u8 *mask_to_color;
-+	/* firmware color -> channel mask, indexed by color */
-+	const u8 *color_to_mask;
-+	unsigned int num_colors;
-+	/* channel mask to use while the firmware reports the LED as off */
-+	u8 default_mask;
-+};
-+
-+/* Channel mask bits, in the channel order of nuc_led_descs[] */
-+#define NUC_LED_POWER_BLUE		BIT(0)
-+#define NUC_LED_POWER_AMBER		BIT(1)
-+
-+#define NUC_LED_RING_RED		BIT(0)
-+#define NUC_LED_RING_GREEN		BIT(1)
-+#define NUC_LED_RING_BLUE		BIT(2)
-+#define NUC_LED_RING_ALL		(NUC_LED_RING_RED | NUC_LED_RING_GREEN | \
-+					 NUC_LED_RING_BLUE)
-+
-+/*
-+ * Power button LED: blue or amber. The firmware accepts color 3 as well,
-+ * which shows amber like color 2. Blue and amber can't be lit together,
-+ * so amber wins when both channels are on.
-+ */
-+static const u8 nuc_led_power_mask_to_color[] = {
-+	[0] = 0,
-+	[NUC_LED_POWER_BLUE] = 1,
-+	[NUC_LED_POWER_AMBER] = 2,
-+	[NUC_LED_POWER_BLUE | NUC_LED_POWER_AMBER] = 2,
-+};
-+
-+static const u8 nuc_led_power_color_to_mask[] = {
-+	[0] = 0,
-+	[1] = NUC_LED_POWER_BLUE,
-+	[2] = NUC_LED_POWER_AMBER,
-+	[3] = NUC_LED_POWER_AMBER,
-+};
-+
-+static const u8 nuc_led_ring_mask_to_color[] = {
-+	[0] = 0,						/* off */
-+	[NUC_LED_RING_RED] = 5,					/* red */
-+	[NUC_LED_RING_GREEN] = 6,				/* green */
-+	[NUC_LED_RING_RED | NUC_LED_RING_GREEN] = 3,		/* yellow */
-+	[NUC_LED_RING_BLUE] = 4,				/* blue */
-+	[NUC_LED_RING_RED | NUC_LED_RING_BLUE] = 2,		/* pink */
-+	[NUC_LED_RING_GREEN | NUC_LED_RING_BLUE] = 1,		/* cyan */
-+	[NUC_LED_RING_ALL] = 7,					/* white */
-+};
-+
-+static const u8 nuc_led_ring_color_to_mask[] = {
-+	[0] = 0,
-+	[1] = NUC_LED_RING_GREEN | NUC_LED_RING_BLUE,
-+	[2] = NUC_LED_RING_RED | NUC_LED_RING_BLUE,
-+	[3] = NUC_LED_RING_RED | NUC_LED_RING_GREEN,
-+	[4] = NUC_LED_RING_BLUE,
-+	[5] = NUC_LED_RING_RED,
-+	[6] = NUC_LED_RING_GREEN,
-+	[7] = NUC_LED_RING_ALL,
-+};
-+
-+static const struct nuc_led_desc nuc_led_descs[] = {
-+	{
-+		.id = NUC_LED_ID_POWER,
-+		.label = "multi:" LED_FUNCTION_POWER,
-+		.num_channels = 2,
-+		.channels = { LED_COLOR_ID_BLUE, LED_COLOR_ID_AMBER },
-+		.mask_to_color = nuc_led_power_mask_to_color,
-+		.color_to_mask = nuc_led_power_color_to_mask,
-+		.num_colors = ARRAY_SIZE(nuc_led_power_color_to_mask),
-+		.default_mask = NUC_LED_POWER_BLUE,
-+	},
-+	{
-+		.id = NUC_LED_ID_RING,
-+		.label = "rgb:" LED_FUNCTION_INDICATOR,
-+		.num_channels = 3,
-+		.channels = { LED_COLOR_ID_RED, LED_COLOR_ID_GREEN, LED_COLOR_ID_BLUE },
-+		.mask_to_color = nuc_led_ring_mask_to_color,
-+		.color_to_mask = nuc_led_ring_color_to_mask,
-+		.num_colors = ARRAY_SIZE(nuc_led_ring_color_to_mask),
-+		.default_mask = NUC_LED_RING_ALL,
-+	},
-+};
-+
-+struct nuc_led_priv;
-+
-+struct nuc_led {
-+	struct led_classdev_mc mc_cdev;
-+	struct mc_subled subleds[NUC_LED_MAX_CHANNELS];
-+	const struct nuc_led_desc *desc;
-+	struct nuc_led_priv *priv;
-+	/* behavior to use while lit */
-+	enum nuc_led_behavior behavior;
-+};
-+
-+struct nuc_led_priv {
-+	struct wmi_device *wdev;
-+	/* The firmware method uses a single buffer for every call. */
-+	struct mutex lock;
-+	struct nuc_led leds[ARRAY_SIZE(nuc_led_descs)];
-+};
-+
-+static int nuc_led_status_to_errno(u8 status)
-+{
-+	switch (status) {
-+	case NUC_LED_STATUS_OK:
-+		return 0;
-+	case NUC_LED_STATUS_NOT_SUPPORTED:
-+		return -EOPNOTSUPP;
-+	case NUC_LED_STATUS_UNDEFINED_DEVICE:
-+		return -ENODEV;
-+	case NUC_LED_STATUS_EC_NO_RESPONSE:
-+		return -ETIMEDOUT;
-+	case NUC_LED_STATUS_INVALID_PARAM:
-+		return -EINVAL;
-+	default:
-+		return -EIO;
-+	}
-+}
-+
-+static int nuc_led_call(struct nuc_led_priv *priv, u32 method_id,
-+			const u8 in[NUC_LED_ARGS_SIZE], u8 out[NUC_LED_ARGS_SIZE])
-+{
-+	u8 args[NUC_LED_ARGS_SIZE];
-+	const struct wmi_buffer input = { .length = sizeof(args), .data = args };
-+	struct wmi_buffer output;
-+	int ret;
-+
-+	memcpy(args, in, sizeof(args));
-+
-+	scoped_guard(mutex, &priv->lock)
-+		ret = wmidev_invoke_method(priv->wdev, 0, method_id, &input, &output,
-+					   NUC_LED_ARGS_SIZE);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(out, output.data, NUC_LED_ARGS_SIZE);
-+	kfree(output.data);
-+
-+	return 0;
-+}
-+
-+static int nuc_led_get_state(struct nuc_led_priv *priv, u8 id,
-+			     u8 state[NUC_LED_ARGS_SIZE])
-+{
-+	const u8 in[NUC_LED_ARGS_SIZE] = { [NUC_LED_ARG_ID] = id };
-+	int ret;
-+
-+	ret = nuc_led_call(priv, NUC_LED_METHOD_GET_STATE, in, state);
-+	if (ret)
-+		return ret;
-+
-+	return nuc_led_status_to_errno(state[0]);
-+}
-+
-+static int nuc_led_set_state(struct nuc_led *led, u8 brightness,
-+			     enum nuc_led_behavior behavior, u8 color)
-+{
-+	const u8 in[NUC_LED_ARGS_SIZE] = {
-+		[NUC_LED_ARG_ID] = led->desc->id,
-+		[NUC_LED_ARG_BRIGHTNESS] = brightness,
-+		[NUC_LED_ARG_BEHAVIOR] = behavior,
-+		[NUC_LED_ARG_COLOR] = color,
-+	};
-+	u8 out[NUC_LED_ARGS_SIZE];
-+	int i, ret;
-+
-+	ret = nuc_led_call(led->priv, NUC_LED_METHOD_SET_STATE, in, out);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < NUC_LED_SET_STATUS_COUNT; i++) {
-+		ret = nuc_led_status_to_errno(out[i]);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static struct nuc_led *to_nuc_led(struct led_classdev *cdev)
-+{
-+	return container_of(lcdev_to_mccdev(cdev), struct nuc_led, mc_cdev);
-+}
-+
-+/* The firmware color for the channels that are currently on */
-+static u8 nuc_led_color(struct nuc_led *led)
-+{
-+	unsigned int i;
-+	u8 mask = 0;
-+
-+	for (i = 0; i < led->mc_cdev.num_colors; i++)
-+		if (led->subleds[i].intensity)
-+			mask |= BIT(i);
-+
-+	return led->desc->mask_to_color[mask];
-+}
-+
-+static int nuc_led_update(struct nuc_led *led, enum led_brightness brightness)
-+{
-+	u8 color = nuc_led_color(led);
-+
-+	/*
-+	 * Brightness 0 ends any hardware blink or fade, as the LED core
-+	 * expects. With every channel off, the blink or fade resumes once a
-+	 * channel is turned back on.
-+	 */
-+	if (!brightness)
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+
-+	/* The firmware rejects behavior 0, so "off" uses a valid behavior. */
-+	if (!brightness || !color)
-+		return nuc_led_set_state(led, 0, NUC_LED_ALWAYS_ON, 0);
-+
-+	return nuc_led_set_state(led, brightness, led->behavior, color);
-+}
-+
-+static int nuc_led_brightness_set(struct led_classdev *cdev,
-+				  enum led_brightness brightness)
-+{
-+	return nuc_led_update(to_nuc_led(cdev), brightness);
-+}
-+
-+/*
-+ * Hardware blinks are on, then off, for half a period each; hardware fades
-+ * ramp up, then down, for half a period each.
-+ */
-+static const struct {
-+	unsigned long half_period_ms;
-+	enum nuc_led_behavior blink;
-+	enum nuc_led_behavior fade;
-+} nuc_led_rates[] = {
-+	{  500, NUC_LED_BLINK_1HZ, NUC_LED_FADE_1HZ },
-+	{ 1000, NUC_LED_BLINK_0_5HZ, NUC_LED_FADE_0_5HZ },
-+	{ 2000, NUC_LED_BLINK_0_25HZ, NUC_LED_FADE_0_25HZ },
-+};
-+
-+static int nuc_led_find_rate(unsigned long half_period_ms)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(nuc_led_rates); i++)
-+		if (nuc_led_rates[i].half_period_ms == half_period_ms)
-+			return i;
-+
-+	return -EINVAL;
-+}
-+
-+/* Light the LED with a hardware blink or fade. */
-+static int nuc_led_set_behavior(struct nuc_led *led,
-+				enum nuc_led_behavior behavior,
-+				enum led_brightness brightness)
-+{
-+	int ret;
-+
-+	led->behavior = behavior;
-+
-+	ret = nuc_led_update(led, brightness);
-+	if (ret) {
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+		return ret;
-+	}
-+
-+	/*
-+	 * The LED core doesn't record the brightness of a hardware blink or
-+	 * pattern, but reapplies cdev->brightness when the color changes.
-+	 */
-+	led->mc_cdev.led_cdev.brightness = brightness;
-+
-+	return 0;
-+}
-+
-+static int nuc_led_blink_set(struct led_classdev *cdev, unsigned long *delay_on,
-+			     unsigned long *delay_off)
-+{
-+	struct nuc_led *led = to_nuc_led(cdev);
-+	int rate;
-+
-+	if (!*delay_on && !*delay_off)
-+		*delay_on = *delay_off = nuc_led_rates[0].half_period_ms;
-+
-+	/*
-+	 * Only an exact match blinks in hardware. Anything else falls back to
-+	 * the LED core's software blink, which needs the LED steady; the timer
-+	 * trigger sets delay_on and delay_off one at a time, so rounding here
-+	 * would make some rates unreachable.
-+	 */
-+	rate = *delay_on == *delay_off ? nuc_led_find_rate(*delay_on) : -EINVAL;
-+	if (rate < 0 || !nuc_led_color(led)) {
-+		led->behavior = NUC_LED_ALWAYS_ON;
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Coming from a software blink, the brightness is 0 if the blink was
-+	 * stopped while off; the LED core keeps the on level in
-+	 * blink_brightness.
-+	 */
-+	return nuc_led_set_behavior(led, nuc_led_rates[rate].blink,
-+				    cdev->brightness ?: cdev->blink_brightness ?:
-+				    cdev->max_brightness);
-+}
-+
-+/*
-+ * The only hardware pattern is a fade, "0 T B T": up to brightness B in T ms
-+ * and back down in T ms, repeated indefinitely. T is 500, 1000 or 2000. The
-+ * firmware's fade doesn't quite reach off at the bottom.
-+ */
-+static int nuc_led_pattern_set(struct led_classdev *cdev,
-+			       struct led_pattern *pattern, u32 len, int repeat)
-+{
-+	struct nuc_led *led = to_nuc_led(cdev);
-+	int rate;
-+
-+	if (repeat > 0 || len != 2 || pattern[0].brightness != 0 ||
-+	    !pattern[1].brightness ||
-+	    pattern[1].brightness > cdev->max_brightness ||
-+	    pattern[0].delta_t != pattern[1].delta_t)
-+		return -EINVAL;
-+
-+	rate = nuc_led_find_rate(pattern[0].delta_t);
-+	if (rate < 0 || !nuc_led_color(led))
-+		return -EINVAL;
-+
-+	return nuc_led_set_behavior(led, nuc_led_rates[rate].fade,
-+				    pattern[1].brightness);
-+}
-+
-+static int nuc_led_pattern_clear(struct led_classdev *cdev)
-+{
-+	return nuc_led_update(to_nuc_led(cdev), LED_OFF);
-+}
-+
-+static int nuc_led_register(struct nuc_led_priv *priv, struct nuc_led *led,
-+			    const struct nuc_led_desc *desc)
-+{
-+	struct device *dev = &priv->wdev->dev;
-+	struct led_classdev *cdev = &led->mc_cdev.led_cdev;
-+	u8 state[NUC_LED_ARGS_SIZE];
-+	u8 brightness, behavior, color, mask;
-+	unsigned int i;
-+	int ret;
-+
-+	ret = nuc_led_get_state(priv, desc->id, state);
-+	if (ret == -ENODEV) {
-+		dev_dbg(dev, "%s LED is not in SW control\n", desc->label);
-+		return ret;
-+	}
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read the %s LED\n",
-+				     desc->label);
-+
-+	brightness = state[NUC_LED_ARG_BRIGHTNESS];
-+	behavior = state[NUC_LED_ARG_BEHAVIOR];
-+	color = state[NUC_LED_ARG_COLOR];
-+
-+	/*
-+	 * Right after an LED is switched to SW control the firmware reports
-+	 * brightness, behavior and color 0, which isn't a valid setting; treat
-+	 * that and any other invalid state as off.
-+	 */
-+	if (brightness > NUC_LED_MAX_BRIGHTNESS || color >= desc->num_colors ||
-+	    behavior < NUC_LED_BLINK_1HZ || behavior > NUC_LED_FADE_0_5HZ)
-+		brightness = 0;
-+
-+	mask = color < desc->num_colors ? desc->color_to_mask[color] : 0;
-+	if (!brightness || !mask) {
-+		brightness = 0;
-+		mask = desc->default_mask;
-+	}
-+
-+	led->desc = desc;
-+	led->priv = priv;
-+	/*
-+	 * A hardware blink or fade set before the driver was loaded keeps
-+	 * going until the LED is next changed; the LED core can't represent it.
-+	 */
-+	led->behavior = NUC_LED_ALWAYS_ON;
-+
-+	for (i = 0; i < desc->num_channels; i++) {
-+		led->subleds[i].color_index = desc->channels[i];
-+		led->subleds[i].max_intensity = 1;
-+		led->subleds[i].intensity = !!(mask & BIT(i));
-+	}
-+
-+	led->mc_cdev.subled_info = led->subleds;
-+	led->mc_cdev.num_colors = desc->num_channels;
-+
-+	/* The firmware keeps the setting, so don't turn the LED off on removal. */
-+	cdev->name = desc->label;
-+	cdev->flags = LED_RETAIN_AT_SHUTDOWN;
-+	cdev->max_brightness = NUC_LED_MAX_BRIGHTNESS;
-+	cdev->brightness = brightness;
-+	cdev->brightness_set_blocking = nuc_led_brightness_set;
-+	cdev->blink_set = nuc_led_blink_set;
-+	cdev->pattern_set = nuc_led_pattern_set;
-+	cdev->pattern_clear = nuc_led_pattern_clear;
-+
-+	return devm_led_classdev_multicolor_register(dev, &led->mc_cdev);
-+}
-+
-+/*
-+ * Other NUCs use the same GUID: the NUC8 and later for a different interface,
-+ * and some (e.g. the NUC6i7KYB) answer with all zeros. Zeros are also what
-+ * this firmware returns for an LED that was just switched to "SW control",
-+ * so the interface can't be probed. Only bind on boards known to have it.
-+ */
-+static const struct dmi_system_id nuc_led_dmi_table[] = {
-+	{
-+		/* NUC6CAY */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "Intel Corporation"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "NUC6CAYB"),
-+		},
-+	},
-+	{ }
-+};
-+
-+static int nuc_led_probe(struct wmi_device *wdev, const void *context)
-+{
-+	struct device *dev = &wdev->dev;
-+	struct nuc_led_priv *priv;
-+	unsigned int i, registered = 0;
-+	int ret;
-+
-+	if (!dmi_check_system(nuc_led_dmi_table))
-+		return -ENODEV;
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->wdev = wdev;
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(nuc_led_descs); i++) {
-+		ret = nuc_led_register(priv, &priv->leds[i], &nuc_led_descs[i]);
-+		if (ret == -ENODEV)
-+			continue;
-+		if (ret)
-+			return ret;
-+
-+		registered++;
-+	}
-+
-+	return registered ? 0 : -ENODEV;
-+}
-+
-+static const struct wmi_device_id nuc_led_id_table[] = {
-+	{ .guid_string = NUC_LED_GUID },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(wmi, nuc_led_id_table);
-+
-+static struct wmi_driver nuc_led_driver = {
-+	.driver = {
-+		.name = "intel-wmi-nuc-led",
-+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+	},
-+	.id_table = nuc_led_id_table,
-+	.probe = nuc_led_probe,
-+	.no_singleton = true,
-+};
-+module_wmi_driver(nuc_led_driver);
-+
-+MODULE_AUTHOR("David Lechner <dlechner@baylibre.com>");
-+MODULE_DESCRIPTION("Intel NUC LED WMI driver");
-+MODULE_LICENSE("GPL");
+	Resolution: Keep all changes
 
----
-base-commit: 2d2c81b350bf9edbcf74532a842781a7ad8d5271
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/pdx86/platform-drivers-x86.git for-next
-change-id: 20261218-nuc-led-2dea7129074b
+Thanks,
+Guenter
+------
 
-Best regards,
---  
-David Lechner <dlechner@baylibre.com>
+The following changes since commit f6d1bb828be5f391126146200bc99f4b4ad0fee3:
 
+  Merge tag 'net-7.4-rc8' of git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net (2026-12-17 13:22:09 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git tags/hwmon-for-v7.5-rc1
+
+for you to fetch changes up to cc857992480e1d4a9a945bbdcc3c63770cac488e:
+
+  hwmon: (npcm750-pwm-fan) Enable compiler context analysis (2026-12-17 15:48:44 -0800)
+
+----------------------------------------------------------------
+Hardware monitoring updates for v7.5-rc1
+
+Summary of hwmon subsystem updates for the v7.5 merge window:
+
+* New drivers:
+
+  - acer-aspire14-ec: Acer Aspire 14 AI (A14-52M/A14-52MT) EC fan driver.
+
+  - fs1603: TDK FS160x and FS1006 uPOL converter driver.
+
+  - lan969x-fan: Microchip LAN969x fan controller driver.
+
+  - lenovo-shm-sensors: Lenovo shared-memory EC sensor window driver
+    (NCT6801D and NCT6692D on ThinkStation P3 Tower).
+
+  - msi_mystic_light: MSI Mystic Light USB HID controller voltage sensors.
+
+  - pmbus/fs1412: TDK FS1412 and FS1525 uPOL PMBus regulator driver.
+
+  - pmbus/rtq2886b: Richtek RTQ2886B PMBus regulator driver.
+
+  - razer_pwm_pc_fan_controller: Razer PWM PC fan controller driver.
+
+  - simatic-ipc-ec-sensors: Siemens Simatic IPC BX-54A EC sensors driver.
+
+  - starfive-pwm-fan: StarFive JHB100 PWM fan controller driver.
+
+* Removed drivers & legacy platform_data cleanup:
+
+  - Remove unused ds620, f75375s, and max197 drivers.
+
+  - Drop legacy platform_data probing from ads7828, emc2305, g762,
+    gsc-hwmon, ltc4245, mcp3021, and shtc1.
+
+* Subsystem-wide cleanups:
+
+  - Convert 100 timestamp and sampling-interval checks across hwmon drivers
+    from 32-bit jiffies to 64-bit jiffies or ktime.
+
+  - Convert 31 hwmon and PMBus drivers to the 4-argument
+    i2c_smbus_read_block_data() helper.
+
+  - Replace #ifdef CONFIG_PM guards with pm_ptr() / pm_sleep_ptr() and
+    DEFINE_SIMPLE_DEV_PM_OPS() in corsair-psu, jc42, lm75, nct6683,
+    nzxt-kraken3, nzxt-smart2, and w83627hf.
+
+* PMBus core & PMBus driver updates:
+
+  - pmbus_core: support PMBus 1.3 relative VOUT command encoding, keep
+    cached page and phase in sync with the hardware, clear only CML
+    command/data faults at probe, add PMBUS_FORCE_PAGE_CHANGE (used by
+    mp2975), and expose vout<page>_command in debugfs.
+
+  - Chip support & fixes: ltc2978 (LT7170L, LT7171L, LT7175, LT7176P),
+    max20751 (MAX20754 and OF table), max20830 (MAX20810, MAX20815,
+    LTM4739, LTM4740), max16601 (VSA byte writes), max34440 (ADPM12886),
+    mp9945 (MP9946), ucd9000 (UCD90320 monitor types), and xdp710.
+
+* Other driver fixes & enhancements:
+  - npcm750-pwm-fan: fix locking, DT validation, memory leaks, and
+    compiler warnings, add lock annotations, and enable compiler context
+    analysis.
+
+  - nct6683: support MSI NCT6687D/NCT6687D-R fan control and read/write
+    fan curves, restore fan mode on resume/unload, add ASRock customer
+    IDs, and remove the 32 mV voltage scale.
+
+  - nct6775: add NCT5525, NCT5525-S, ASUS PRIME B760M-K, and WS C246 PRO
+    support, and avoid reading nonexistent PWM-mode registers.
+
+  - coretemp: keep core temp_data on a list instead of a fixed IDA-indexed
+    array, drop unused helpers, and document Panther Lake / Wildcat Lake.
+
+  - peci (cputemp, dimmtemp): add Granite Rapids (GNR) support.
+
+  - aquacomputer_d5next: add AMPINEL telemetry, validate incoming reports,
+    skip unknown firmware offsets, and expire the initial cache.
+
+  - asus-ec-sensors, asus_rog_ryujin, dell-smm-hwmon, yogafan: add new
+    mainboard/laptop models, Ryujin III pump pwm1_enable, and multi-fan
+    support.
+
+  - USB/HID PM & concurrency fixes: serialize resume/reset_resume against
+    probe/remove/sysfs in arctic_fan_controller, corsair-psu, nzxt-kraken3,
+    and nzxt-smart2; use IRQ-safe locking in gigabyte_waterforce.
+
+  - Additional chip/property support & fixes: lm75 (NCT7715, MAX31875),
+    it87 (IT8607E, IT8686E), ina2xx (INA236, INA232 docs), tmp401 (channel
+    labels), surface_fan (fan1_min), macsmc (sysfs fan_control check),
+    emc1403 (table name fix), and ltc2947 (self-contained header).
+
+* Device tree bindings & files outside drivers/hwmon/ and Documentation/hwmon/:
+
+  - Documentation/devicetree/bindings/hwmon/: bindings for new drivers and
+    updates for fan-common, jc42, lm75, ina2xx, ltc2978, max20830,
+    mpq8785, pwm-fan, and tmp401.
+
+  - Documentation/devicetree/bindings/vendor-prefixes.yaml and
+    trivial-devices.yaml: TDK Corporation prefix and trivial compatibles
+    (tdk,fs1412/fs1525, maxim,max20754, mps,mp9946), acked by DT
+    maintainers.
+
+  - include/linux/: add PMBUS_FORCE_PAGE_CHANGE to pmbus.h, and remove
+    f75375s.h and 8 now-unused platform_data/*.h headers after driver
+    removals and platform_data cleanups.
+
+  - MAINTAINERS: add entries for new drivers, update coretemp maintainers,
+    drop the explicit orphan MAX6650 entry, and list the hwmon and
+    hwmon-next branches under HARDWARE MONITORING.
+
+----------------------------------------------------------------
+Abdurrahman Hussain (3):
+      dt-bindings: vendor-prefixes: Add TDK Corporation
+      dt-bindings: trivial-devices: Add TDK FS1412 and FS1525
+      hwmon: (pmbus/fs1412) Add TDK FS1412 and FS1525 driver
+
+Aditya Garg (1):
+      hwmon: (macsmc) Allow enable writing to fan speeds by modifying sysfs
+
+Alexis Czezar Torreno (1):
+      hwmon: (pmbus/max34440): add support for adpm12886
+
+Andrew Davis (1):
+      hwmon: (emc1403) Fix table name to match driver
+
+Anton Lundin (3):
+      hwmon: (nct6775) Avoid reading nonexistent PWM-mode registers
+      hwmon: (nct6775) Add support for NCT5525
+      hwmon: (nct6775) Add support for NCT5525-S
+
+Armin Wolf (1):
+      hwmon: (dell-smm) Add Dell Pro Micro Plus QBM1250 to fan control whitelist
+
+Arnd Bergmann (5):
+      hwmon: ads7828: remove pdata based probing
+      hwmon: mcp3021: remove platform_data probe support
+      hwmon: shtc1: remove platform_data based probing
+      hwmon: remove unused f75375s
+      hwmon: Remove unused ds620 driver
+
+Arthur Korn (2):
+      hwmon: (pmbus/max16601) Support byte data writes on VSA rail
+      hwmon: (pmbus) Clear only CML command and data faults during probe
+
+Asaf Nuri Bertizlioğlu (4):
+      hwmon: (nct6775) Add ASUS PRIME B760M-K
+      hwmon: (coretemp) Remove unused for_each_sibling() and name_attr
+      MAINTAINERS: Add myself as reviewer of the coretemp driver
+      MAINTAINERS: Change my coretemp entry from reviewer to maintainer
+
+Aveline Noir (3):
+      hwmon: (coretemp) Keep core temp_data on a list
+      hwmon: (coretemp) Add Panther Lake and Wildcat Lake to the docs
+      MAINTAINERS: Add Aveline Noir as coretemp maintainer
+
+Bart Van Assche (22):
+      hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
+      hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
+      hwmon: (npcm750-pwm-fan) Serialize fan polling register and state updates
+      hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
+      hwmon: (npcm750-pwm-fan) Parse cooling-levels as 32-bit DT cells
+      hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
+      hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
+      hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is off
+      hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
+      hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in npcm7xx_fan_isr
+      hwmon: (npcm750-pwm-fan) Group per-module fan state in a struct
+      hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
+      hwmon: (npcm750-pwm-fan) Free temporary fan_ch buffer on return
+      hwmon: (npcm750-pwm-fan) Remove write-only cdev array
+      hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
+      hwmon: (npcm750-pwm-fan) Remove unused register and bit macros
+      hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
+      hwmon: (npcm750-pwm-fan) Use dev_info() and %u for probe log
+      hwmon: (npcm750-pwm-fan) Fix identifier typos
+      hwmon: (npcm750-pwm-fan) Clean up header inclusions
+      hwmon: (npcm750-pwm-fan) Add lock context annotations
+      hwmon: (npcm750-pwm-fan) Enable compiler context analysis
+
+Benedikt Niedermayr (2):
+      hwmon: simatic-ipc-ec-sensors: add BX-54A EC driver
+      docs: hwmon: introduce simatic-ipc-ec-sensors
+
+Bruno Thomsen (2):
+      dt-bindings: hwmon: ti,tmp401: Add channel nodes with label property
+      hwmon: (tmp401) add channel label support
+
+Carlos Jones Jr (2):
+      dt-bindings: hwmon: max20830: Add MAX20810, MAX20815, LTM4739, LTM4740
+      hwmon: (pmbus/max20830) Add support for MAX20810, MAX20815, LTM4739, LTM4740
+
+Changhuang Liang (4):
+      dt-bindings: hwmon: Add starfive,jhb100-pwm-fan
+      hwmon: (starfive-pwm-fan) Add PWM fan driver for StarFive JHB100
+      hwmon: (peci/cputemp) Add support for Granite Rapids (GNR)
+      hwmon: (peci/dimmtemp) Add support for Granite Rapids (GNR)
+
+ChiYuan Huang (2):
+      dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+      hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
+
+Christopher de Guzman (7):
+      dt-bindings: hwmon: ltc2978: Add support for LT7175 and LT7176P
+      hwmon: (pmbus/ltc2978) Add support for LT7175 and LT7176P
+      hwmon: ltc2978: Document LT7175 and LT7176P support
+      hwmon: ltc2978: Remove LT7170 and LT7171 from curr1 iin documentation
+      dt-bindings: hwmon: ltc2978: Add LT7170L and LT7171L
+      hwmon: (pmbus/ltc2978) Add support for LT7170L and LT7171L
+      hwmon: ltc2978: Document LT7170L and LT7171L support
+
+Darren Horrocks (1):
+      hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+
+Dawid Glazik (2):
+      dt-bindings: trivial-devices: Add MPS MP9946
+      hwmon: (pmbus/mp9945) Add support for MP9946
+
+Debjit Ghosh (2):
+      dt-bindings: trivial-devices: add maxim,max20754 compatible
+      hwmon: (max20751): Add OF device ID table
+
+Dmitry Torokhov (31):
+      hwmon: (lineage-pem) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (lm93) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pt5161l) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (kb9002) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/acbel-fsg032) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/adm1266) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/aps-379) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/bpa-rs600) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/crps) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/d1u74t) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/dps920ab) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/fsp-3y) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/ibm-cffps) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/inspur-ipsps) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/ir35221) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/lt7182s) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/ltc4286) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/lx1308) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/max15301) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/max16601) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/max20730) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/mp5920) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/pim4328) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/pxe1610) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/q54sj108a2) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/stpddc60) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/tps53679) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/ucd9000) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/ucd9200) use 4-argument i2c_smbus_read_block_data()
+      hwmon: (pmbus/zl6100) use 4-argument i2c_smbus_read_block_data()
+
+Emfox Zhou (1):
+      hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+
+Ethan Jimmy (1):
+      hwmon: (acer-aspire14-ec) Add driver for Acer Aspire 14 52MT and 52M fan
+
+Eugene Shalygin (1):
+      hwmon: (asus-ec-sensors) add ROG CROSSHAIR X870E DARK HERO
+
+Felix Radensky (3):
+      hwmon: (pmbus/core) Keep cached page and phase in sync with the chip
+      hwmon: (pmbus/core) Add PMBUS_FORCE_PAGE_CHANGE flag
+      hwmon: (pmbus/mp2975) Use PMBUS_FORCE_PAGE_CHANGE
+
+Florian Fainelli (1):
+      hwmon: ina2xx: document INA232 support
+
+Georgi Vlaev (1):
+      hwmon: (max20751): Add support for MAX20754
+
+Guenter Roeck (118):
+      hwmon: (gigabyte_waterforce) Make status_report_request_lock IRQ safe
+      hwmon: (gigabyte_waterforce) Protect status report data with spinlock
+      hwmon: (abituguru) Use 64-bit jiffies for update timestamp
+      hwmon: (abituguru3) Use 64-bit jiffies for update timestamp
+      hwmon: (acpi_power_meter) Use ktime for sensor sampling interval
+      hwmon: (ad7414) Use 64-bit jiffies for update deadline
+      hwmon: (ad7418) Use 64-bit jiffies for update timestamp
+      hwmon: (adc128d818) Use 64-bit jiffies for update timestamp
+      hwmon: (adm1025) Use 64-bit jiffies for update timestamp
+      hwmon: (adm1026) Use 64-bit jiffies for update timestamps
+      hwmon: (adm1029) Use 64-bit jiffies for update timestamp
+      hwmon: (adm1031) Use ktime for sensor update interval
+      hwmon: (adt7411) Use 64-bit jiffies for vref update deadline
+      hwmon: (adt7462) Use 64-bit jiffies for update timestamps
+      hwmon: (adt7470) Use 64-bit jiffies for update timestamps
+      hwmon: (adt7475) Use 64-bit jiffies for measurement timestamp
+      hwmon: (aquacomputer_d5next) Use ktime for status update timestamp
+      hwmon: (asb100) Use 64-bit jiffies for update timestamp
+      hwmon: (asc7621) Use 64-bit jiffies for update timestamps
+      hwmon: (asus_atk0110) Use 64-bit jiffies for sensor cache timestamp
+      hwmon: (asus_rog_ryujin) Use ktime for status validity timestamp
+      hwmon: (asus_wmi_sensors) Use 64-bit jiffies for source cache timestamps
+      hwmon: (atxp1) Use 64-bit jiffies and record update timestamp
+      hwmon: (dme1737) Use 64-bit jiffies for update timestamps
+      hwmon: (ds1621) Use ktime for update timestamp
+      hwmon: (emc2103) Use 64-bit jiffies for update timestamp
+      hwmon: (emc6w201) Use 64-bit jiffies for update timestamp
+      hwmon: (f71805f) Use 64-bit jiffies for update timestamps
+      hwmon: (f71882fg) Use 64-bit jiffies for update timestamps
+      hwmon: (fschmd) Use 64-bit jiffies for update timestamp
+      hwmon: (ftsteutates) Use 64-bit jiffies for update timestamp
+      hwmon: (g760a) Use 64-bit jiffies for update timestamp
+      hwmon: (g762) Use 64-bit jiffies for update timestamp
+      hwmon: (gigabyte_waterforce) Use ktime for status validity timestamp
+      hwmon: (gl518sm) Use 64-bit jiffies for update timestamp
+      hwmon: (gl520sm) Use 64-bit jiffies for update timestamp
+      hwmon: (hih6130) Use 64-bit jiffies for update timestamp
+      hwmon: (hp-wmi-sensors) Use 64-bit jiffies for sensor cache timestamps
+      hwmon: (ibmaem) Use 64-bit jiffies and record update timestamps
+      hwmon: (ibmpex) Use 64-bit jiffies for update timestamp
+      hwmon: (ina209) Use ktime for update timestamp
+      hwmon: (it87) Use 64-bit jiffies for update timestamp
+      hwmon: (kbatt) Use 64-bit jiffies for update deadline
+      hwmon: (lineage-pem) Use 64-bit jiffies for update timestamp
+      hwmon: (lm63) Use ktime for update timestamps
+      hwmon: (lm77) Use 64-bit jiffies for update timestamp
+      hwmon: (lm78) Use 64-bit jiffies for update timestamp
+      hwmon: (lm80) Use 64-bit jiffies for update timestamp
+      hwmon: (lm85) Use 64-bit jiffies for update timestamps
+      hwmon: (lm87) Use 64-bit jiffies for update timestamp
+      hwmon: (lm90) Use ktime for update timestamps
+      hwmon: (lm93) Use 64-bit jiffies for update timestamp
+      hwmon: (lm95241) Use ktime for update timestamp
+      hwmon: (ltc4151) Use ktime for update timestamp
+      hwmon: (ltc4215) Use ktime for update timestamp
+      hwmon: (ltc4245) Use 64-bit jiffies for update timestamp
+      hwmon: (ltc4261) Use ktime for update timestamp
+      hwmon: (max16065) Use 64-bit jiffies for update timestamp
+      hwmon: (max31790) Use 64-bit jiffies for update timestamp
+      hwmon: (max6620) Use 64-bit jiffies for update timestamp
+      hwmon: (max6650) Use 64-bit jiffies for update timestamp
+      hwmon: (menf21bmc_hwmon) Use 64-bit jiffies for update timestamp
+      hwmon: (nct6683) Use 64-bit jiffies for update timestamp
+      hwmon: (nct6775) Use 64-bit jiffies for update timestamp
+      hwmon: (nsa320-hwmon) Use 64-bit jiffies for update timestamp
+      hwmon: (nzxt-kraken2) Use ktime for status report validity timestamp
+      hwmon: (nzxt-kraken3) Use ktime for status report validity timestamp
+      hwmon: (occ) Use 64-bit jiffies for poll and safe-state timestamps
+      hwmon: (pc87360) Use 64-bit jiffies for update timestamp
+      hwmon: (pc87427) Use 64-bit jiffies for update timestamp
+      hwmon: (peci) Use 64-bit jiffies for sensor update timestamps
+      hwmon: (powr1220) Use 64-bit jiffies for ADC update timestamps
+      hwmon: (sch5627) Use 64-bit jiffies for update timestamps
+      hwmon: (sch5636) Use 64-bit jiffies for update timestamp
+      hwmon: (sht15) Use 64-bit jiffies for status and measurement timestamps
+      hwmon: (sht21) Use ktime for measurement update timestamp
+      hwmon: (sht3x) Use ktime for periodic mode update timestamp
+      hwmon: (sht4x) Use 64-bit jiffies for poll timestamp
+      hwmon: (shtc1) Use ktime for measurement update timestamp
+      hwmon: (sis5595) Use 64-bit jiffies for update timestamp
+      hwmon: (smsc47b397) Use 64-bit jiffies for update timestamp
+      hwmon: (smsc47m1) Use 64-bit jiffies for update timestamp
+      hwmon: (smsc47m192) Use 64-bit jiffies for update timestamp
+      hwmon: (stts751) Use ktime for temperature and alert cache timestamps
+      hwmon: (tc654) Use 64-bit jiffies for update timestamp
+      hwmon: (tc74) Use ktime for temperature cache timestamp
+      hwmon: (thmc50) Use ktime for register cache timestamp
+      hwmon: (tmp421) Use ktime for temperature cache timestamp
+      hwmon: (tmp464) Use ktime for fault register cache timestamp
+      hwmon: (via686a) Use 64-bit jiffies for update timestamp
+      hwmon: (vt1211) Use 64-bit jiffies for update timestamp
+      hwmon: (vt8231) Use 64-bit jiffies for update timestamp
+      hwmon: (w83627ehf) Use 64-bit jiffies for update timestamp
+      hwmon: (w83627hf) Use 64-bit jiffies for update timestamp
+      hwmon: (w83781d) Use 64-bit jiffies for update timestamp
+      hwmon: (w83791d) Use 64-bit jiffies for update timestamp
+      hwmon: (w83792d) Use 64-bit jiffies for update timestamp
+      hwmon: (w83793) Use 64-bit jiffies for update timestamps
+      hwmon: (w83795) Use 64-bit jiffies for update timestamp
+      hwmon: (w83l785ts) Use 64-bit jiffies for update timestamp
+      hwmon: (w83l786ng) Use 64-bit jiffies for update timestamp
+      hwmon: (asus_rog_ryujin) Use ktime for pump source change timestamp
+      hwmon: (asus_rog_ryujin) Update cached duty cycle after cooler PWM write
+      hwmon: (msi_mystic_light) Rearrange code to simplify adding per-board read functions
+      hwmon: (msi_mystic_light) Stop calling hid_hw_power()
+      hwmon: (msi_mystic_light) Make sensor read function board specific
+      hwmon: (msi_mystic_light) Add support for additional boards
+      hwmon: (emc2305) Drop platform data support
+      hwmon: (g762) Drop platform data support
+      hwmon: (gsc-hwmon) Drop platform data support
+      hwmon: (ltc4245) Drop platform data support
+      hwmon: (max197) Remove driver
+      MAINTAINERS: List branches associated with the hardware monitoring subsystem
+      MAINTAINERS: Drop explicit entry for MAX6650
+      hwmon: (arctic_fan_controller) Serialize reset_resume against probe/remove
+      hwmon: (corsair-psu) Serialize resume against probe, remove, and hwmon/debugfs
+      hwmon: (nzxt-kraken3) Serialize reset_resume against probe/remove
+      hwmon: (nzxt-smart2) Serialize reset_resume against probe, remove, and hwmon
+
+Hamza Mahfooz (2):
+      hwmon: (nct6683) Report the duty cycle of NCT6687D-R system fans
+      hwmon: (nct6683) Add fan control support for MSI boards with NCT6687D-R
+
+Henry Burow (1):
+      hwmon: (nct6775) Add WS C246 PRO to ASUS WMI monitoring list
+
+Igor Velkov (1):
+      dt-bindings: hwmon: pwm-fan: Reference the common fan schema
+
+Ismael Ojeda Perez (1):
+      hwmon: (it87) Add support for IT8607E
+
+Ivan Popovych (1):
+      hwmon: (dell-smm) Add Dell XPS 15 9550 to fan control whitelist
+
+Jason Luo (1):
+      hwmon: (pmbus/ucd9000) Add monitor types 5, 6, and 7 for UCD90320
+
+Jiqi Li (4):
+      hwmon: Add driver for the NCT6801D EC sensor window
+      hwmon: Document the lenovo-shm-sensors driver
+      hwmon: (lenovo-shm-sensors) Add support for the NCT6692D
+      hwmon: (lenovo-shm-sensors) Document the NCT6692D
+
+Johan Dahlin (4):
+      hwmon: (nct6683) Add customer ID for ASRock B850 Steel Legend WiFi
+      hwmon: (nct6683) Restore automatic fan control on driver removal
+      hwmon: (nct6683) Enable fan control on ASRock B850 Steel Legend WiFi
+      hwmon: (nct6683) Enable fan control on ASRock BC-250
+
+John Erasmus Mari Geronimo (3):
+      dt-bindings: hwmon: lm75: add MAX31875
+      hwmon: (lm75) add MAX31875 documentation
+      hwmon: (lm75) add MAX31875 support
+
+John Roden (1):
+      hwmon: (asus-ec-sensors) add ROG STRIX X670E-F GAMING WIFI
+
+Kevin Jia (2):
+      dt-bindings: hwmon: Add TDK FS160x and FS1006
+      hwmon: (fs1603) Add driver for TDK FS160x and FS1006 uPOL converters
+
+Kostiantyn Korn (1):
+      hwmon: (asus-ec-sensors) Add support for PRIME Z590-A
+
+Kyle Meyer (1):
+      hwmon: (nct6683) Add customer ID for ASRock Z790 PG-ITX/TB4
+
+LI-JIA-EN (1):
+      hwmon: (yogafan) Add support for Lenovo Yoga 9 2-in-1 14ILL10
+
+Lars Petter Mostad (1):
+      hwmon: (pmbus_core) Support relative encoding of vout related commands
+
+Matt Layher (1):
+      hwmon: (asus-ec-sensors) add CPU_Opt fan for ROG STRIX X570-E GAMING
+
+Niloy Meharchandani (1):
+      hwmon: (pmbus/xdp710) Use dev_err_probe()
+
+Paul Granger (1):
+      hwmon: (dell-smm) Add Dell OptiPlex Micro Plus 7010 to fan control whitelist
+
+Remy Demangeot (3):
+      hwmon: (asus-ec-sensors) add MAXIMUS IX EXTREME
+      hwmon: (asus-ec-sensors) add EXT_Sensor temperatures for MAXIMUS IX EXTREME
+      hwmon: (asus-ec-sensors) add fan extension card fans for MAXIMUS IX EXTREME
+
+Robert Marko (3):
+      dt-bindings: hwmon: fan-common: reject zero pulses per revolution
+      dt-bindings: hwmon: add Microchip LAN969x fan controller
+      hwmon: Add Microchip LAN969x fan controller driver
+
+Rosen Penev (2):
+      hwmon: (it87) Add support for IT8686E
+      hwmon: (dell-smm) Add Dell Precision M4800 to fan control whitelist
+
+Samuel Herdman (1):
+      hwmon: (nct6683) Add customer ID for ASRock X600DC-ITX
+
+Sergio Melas (2):
+      hwmon: (yogafan) Support more than two fans and add 3rd fan for Legion Pro 7 16AFR10H
+      hwmon: (yogafan) Add support for additional Lenovo laptops
+
+Shady Abu-Hussein (1):
+      hwmon: (dell-smm) Add Dell Pro Precision 7 16 PW716260 to fan control whitelist
+
+Sheng-Yuan Huang (2):
+      dt-bindings: hwmon: lm75: Add Nuvoton NCT7715
+      hwmon: (lm75) Add support for Nuvoton NCT7715
+
+Tomasz Bojanowski (11):
+      hwmon: Add driver for MSI Mystic Light controller voltage sensors
+      hwmon: (nct6683) Remove the 32 mV voltage scale
+      hwmon: (nct6683) Restore manual fan control after resume
+      hwmon: (nct6683) Report the fan curves of MSI boards with NCT6687D-R
+      hwmon: (nct6683) Factor out the NCT6687D-R fan configuration transaction
+      hwmon: (nct6683) Make the fan curves of NCT6687D-R writable
+      hwmon: (nct6683) Make pwmN_auto_channels_temp of NCT6687D-R writable
+      hwmon: (nct6683) Document manual mode on unload and MSI-only fan curves
+      hwmon: (nct6683) Report the step up and step down times of NCT6687D-R fans
+      hwmon: (nct6683) Return -EBUSY if a fan curve is no longer supported
+      hwmon: (nct6683) Keep the manual duty cycle if manual mode is set again
+
+Uwe Kleine-König (1):
+      hwmon: (ltc2947) Make ltc2947.h self-contained
+
+Vas Zayarskiy (4):
+      hwmon: (aquacomputer_d5next) Expire the initial sensor cache
+      hwmon: (aquacomputer_d5next) Validate incoming status reports
+      hwmon: (aquacomputer_d5next) Skip unknown firmware version offsets
+      hwmon: (aquacomputer_d5next) Add AMPINEL telemetry support
+
+Victor Chernyakin (8):
+      hwmon: Add Razer PWM PC Fan Controller driver
+      hwmon: corsair-psu: use pm_ptr() instead of #ifdef CONFIG_PM
+      hwmon: jc42: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
+      hwmon: lm75: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
+      hwmon: nzxt-kraken3: use pm_ptr() instead of #ifdef CONFIG_PM
+      hwmon: nzxt-smart2: use pm_ptr() instead of #ifdef CONFIG_PM
+      hwmon: w83627hf: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
+      hwmon: nct6683: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
+
+Vincent Jardin (3):
+      dt-bindings: hwmon: pmbus: mps,mpq8785: add #thermal-sensor-cells
+      dt-bindings: hwmon: jedec,jc42: add #thermal-sensor-cells
+      hwmon: (pmbus/core) Add a vout_command debugfs entry
+
+Yuval Raviv (2):
+      dt-bindings: hwmon: ina2xx: add ti,ina236 compatible
+      hwmon: ina2xx: add support for TI INA236 power monitor
+
+Zac Lanzon (1):
+      hwmon: (asus_rog_ryujin) Add pwm1_enable for the Ryujin III pump
+
+Zain Aboobacker (1):
+      hwmon: (pmbus/mp2985) fix typos in comments
+
+ .../devicetree/bindings/hwmon/fan-common.yaml      |   1 +
+ .../devicetree/bindings/hwmon/jedec,jc42.yaml      |   3 +
+ .../devicetree/bindings/hwmon/lltc,ltc2978.yaml    |  71 +-
+ Documentation/devicetree/bindings/hwmon/lm75.yaml  |   3 +
+ .../bindings/hwmon/microchip,lan9691-fan.yaml      |  79 ++
+ .../bindings/hwmon/pmbus/adi,max20830.yaml         |   4 +
+ .../bindings/hwmon/pmbus/mps,mpq8785.yaml          |   3 +
+ .../bindings/hwmon/pmbus/richtek,rtq2886b.yaml     |  60 ++
+ .../devicetree/bindings/hwmon/pwm-fan.yaml         |  22 +-
+ .../bindings/hwmon/starfive,jhb100-pwm-fan.yaml    |  87 ++
+ .../devicetree/bindings/hwmon/tdk,fs1603.yaml      |  53 ++
+ .../devicetree/bindings/hwmon/ti,ina2xx.yaml       |   3 +
+ .../devicetree/bindings/hwmon/ti,tmp401.yaml       |  47 +
+ .../devicetree/bindings/trivial-devices.yaml       |   8 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ Documentation/hwmon/acer-aspire14-ec.rst           |  38 +
+ Documentation/hwmon/ads7828.rst                    |  21 -
+ Documentation/hwmon/aquacomputer_d5next.rst        |  13 +
+ Documentation/hwmon/asus_ec_sensors.rst            |   4 +
+ Documentation/hwmon/asus_rog_ryujin.rst            |   8 +-
+ Documentation/hwmon/coretemp.rst                   |   3 +-
+ Documentation/hwmon/ds620.rst                      |  38 -
+ Documentation/hwmon/fs1412.rst                     | 124 +++
+ Documentation/hwmon/fs1603.rst                     |  75 ++
+ Documentation/hwmon/g762.rst                       |   4 +-
+ Documentation/hwmon/ina2xx.rst                     |  28 +-
+ Documentation/hwmon/index.rst                      |  12 +-
+ Documentation/hwmon/it87.rst                       |  33 +-
+ Documentation/hwmon/lan969x-fan.rst                |  53 ++
+ Documentation/hwmon/lenovo-shm-sensors.rst         |  61 ++
+ Documentation/hwmon/lm75.rst                       |  12 +-
+ Documentation/hwmon/ltc2978.rst                    |  53 +-
+ Documentation/hwmon/ltc4245.rst                    |   6 +-
+ Documentation/hwmon/max197.rst                     |  70 --
+ Documentation/hwmon/max20751.rst                   |  24 +-
+ Documentation/hwmon/max20830.rst                   |  51 +-
+ Documentation/hwmon/max34440.rst                   |  26 +-
+ Documentation/hwmon/mp9945.rst                     |   6 +-
+ Documentation/hwmon/msi_mystic_light.rst           | 111 +++
+ Documentation/hwmon/nct6683.rst                    |  76 ++
+ Documentation/hwmon/nct6775.rst                    |  10 +-
+ Documentation/hwmon/pmbus-core.rst                 |  12 +-
+ .../hwmon/razer_pwm_pc_fan_controller.rst          |  45 +
+ Documentation/hwmon/rtq2886b.rst                   |  58 ++
+ Documentation/hwmon/simatic-ipc-ec-sensors.rst     |  64 ++
+ Documentation/hwmon/starfive-pwm-fan.rst           |  45 +
+ Documentation/hwmon/surface_fan.rst                |  22 +-
+ Documentation/hwmon/yogafan.rst                    |  22 +
+ MAINTAINERS                                        |  89 +-
+ drivers/hwmon/Kconfig                              | 157 +++-
+ drivers/hwmon/Makefile                             |  12 +-
+ drivers/hwmon/abituguru.c                          |   8 +-
+ drivers/hwmon/abituguru3.c                         |   7 +-
+ drivers/hwmon/acer-aspire14-ec.c                   | 255 ++++++
+ drivers/hwmon/acpi_power_meter.c                   |  15 +-
+ drivers/hwmon/ad7414.c                             |   6 +-
+ drivers/hwmon/ad7418.c                             |   8 +-
+ drivers/hwmon/adc128d818.c                         |   7 +-
+ drivers/hwmon/adm1025.c                            |   7 +-
+ drivers/hwmon/adm1026.c                            |  17 +-
+ drivers/hwmon/adm1029.c                            |   7 +-
+ drivers/hwmon/adm1031.c                            |  14 +-
+ drivers/hwmon/ads7828.c                            |  37 +-
+ drivers/hwmon/adt7411.c                            |  10 +-
+ drivers/hwmon/adt7462.c                            |  19 +-
+ drivers/hwmon/adt7470.c                            |  48 +-
+ drivers/hwmon/adt7475.c                            |   6 +-
+ drivers/hwmon/aquacomputer_d5next.c                | 115 ++-
+ drivers/hwmon/arctic_fan_controller.c              |  30 +-
+ drivers/hwmon/asb100.c                             |   8 +-
+ drivers/hwmon/asc7621.c                            |  14 +-
+ drivers/hwmon/asus-ec-sensors.c                    | 126 ++-
+ drivers/hwmon/asus_atk0110.c                       |   9 +-
+ drivers/hwmon/asus_rog_ryujin.c                    | 131 ++-
+ drivers/hwmon/asus_wmi_sensors.c                   |   7 +-
+ drivers/hwmon/atxp1.c                              |   6 +-
+ drivers/hwmon/coretemp.c                           |  64 +-
+ drivers/hwmon/corsair-psu.c                        |  54 +-
+ drivers/hwmon/dell-smm-hwmon.c                     |  40 +
+ drivers/hwmon/dme1737.c                            |  14 +-
+ drivers/hwmon/ds1621.c                             |  10 +-
+ drivers/hwmon/ds620.c                              | 255 ------
+ drivers/hwmon/emc1403.c                            |   6 +-
+ drivers/hwmon/emc2103.c                            |   6 +-
+ drivers/hwmon/emc2305.c                            |  44 +-
+ drivers/hwmon/emc6w201.c                           |   7 +-
+ drivers/hwmon/f71805f.c                            |  12 +-
+ drivers/hwmon/f71882fg.c                           |  15 +-
+ drivers/hwmon/f75375s.c                            | 901 -------------------
+ drivers/hwmon/fs1603.c                             | 498 +++++++++++
+ drivers/hwmon/fschmd.c                             |   7 +-
+ drivers/hwmon/ftsteutates.c                        |   7 +-
+ drivers/hwmon/g760a.c                              |   7 +-
+ drivers/hwmon/g762.c                               |  57 +-
+ drivers/hwmon/gigabyte_waterforce.c                |  36 +-
+ drivers/hwmon/gl518sm.c                            |   6 +-
+ drivers/hwmon/gl520sm.c                            |   7 +-
+ drivers/hwmon/gsc-hwmon.c                          |  72 +-
+ drivers/hwmon/hih6130.c                            |   7 +-
+ drivers/hwmon/hp-wmi-sensors.c                     |  12 +-
+ drivers/hwmon/ibmaem.c                             |  53 +-
+ drivers/hwmon/ibmpex.c                             |   7 +-
+ drivers/hwmon/ina209.c                             |  14 +-
+ drivers/hwmon/ina2xx.c                             |   5 +
+ drivers/hwmon/it87.c                               |  57 +-
+ drivers/hwmon/jc42.c                               |  14 +-
+ drivers/hwmon/kb9002.c                             |   6 +-
+ drivers/hwmon/kbatt.c                              |   8 +-
+ drivers/hwmon/lan969x-fan.c                        | 441 ++++++++++
+ drivers/hwmon/lenovo-shm-sensors.c                 | 585 +++++++++++++
+ drivers/hwmon/lineage-pem.c                        |  24 +-
+ drivers/hwmon/lm63.c                               |  20 +-
+ drivers/hwmon/lm75.c                               |  62 +-
+ drivers/hwmon/lm77.c                               |   6 +-
+ drivers/hwmon/lm78.c                               |   6 +-
+ drivers/hwmon/lm80.c                               |   7 +-
+ drivers/hwmon/lm85.c                               |  14 +-
+ drivers/hwmon/lm87.c                               |   7 +-
+ drivers/hwmon/lm90.c                               |  20 +-
+ drivers/hwmon/lm93.c                               |  21 +-
+ drivers/hwmon/lm95241.c                            |  10 +-
+ drivers/hwmon/ltc2947.h                            |   2 +
+ drivers/hwmon/ltc4151.c                            |  10 +-
+ drivers/hwmon/ltc4215.c                            |   9 +-
+ drivers/hwmon/ltc4245.c                            |  30 +-
+ drivers/hwmon/ltc4261.c                            |   9 +-
+ drivers/hwmon/macsmc-hwmon.c                       |   2 +-
+ drivers/hwmon/max16065.c                           |   7 +-
+ drivers/hwmon/max197.c                             | 341 --------
+ drivers/hwmon/max31790.c                           |   7 +-
+ drivers/hwmon/max6620.c                            |   7 +-
+ drivers/hwmon/max6650.c                            |   7 +-
+ drivers/hwmon/mcp3021.c                            |  23 +-
+ drivers/hwmon/menf21bmc_hwmon.c                    |  19 +-
+ drivers/hwmon/msi_mystic_light.c                   | 450 ++++++++++
+ drivers/hwmon/nct6683.c                            | 974 +++++++++++++++++++--
+ drivers/hwmon/nct6775-core.c                       | 155 +++-
+ drivers/hwmon/nct6775-platform.c                   |  21 +
+ drivers/hwmon/nct6775.h                            |   7 +-
+ drivers/hwmon/npcm750-pwm-fan.c                    | 439 ++++++----
+ drivers/hwmon/nsa320-hwmon.c                       |   7 +-
+ drivers/hwmon/nzxt-kraken2.c                       |  37 +-
+ drivers/hwmon/nzxt-kraken3.c                       |  68 +-
+ drivers/hwmon/nzxt-smart2.c                        |  54 +-
+ drivers/hwmon/occ/common.c                         |  12 +-
+ drivers/hwmon/occ/common.h                         |   4 +-
+ drivers/hwmon/pc87360.c                            |   7 +-
+ drivers/hwmon/pc87427.c                            |   8 +-
+ drivers/hwmon/peci/common.h                        |  12 +-
+ drivers/hwmon/peci/cputemp.c                       |  21 +
+ drivers/hwmon/peci/dimmtemp.c                      |  33 +-
+ drivers/hwmon/pmbus/Kconfig                        |  46 +-
+ drivers/hwmon/pmbus/Makefile                       |   2 +
+ drivers/hwmon/pmbus/acbel-fsg032.c                 |  16 +-
+ drivers/hwmon/pmbus/adm1266.c                      |  25 +-
+ drivers/hwmon/pmbus/aps-379.c                      |   3 +-
+ drivers/hwmon/pmbus/bpa-rs600.c                    |   5 +-
+ drivers/hwmon/pmbus/crps.c                         |   5 +-
+ drivers/hwmon/pmbus/d1u74t.c                       |   8 +-
+ drivers/hwmon/pmbus/dps920ab.c                     |   6 +-
+ drivers/hwmon/pmbus/fs1412.c                       | 171 ++++
+ drivers/hwmon/pmbus/fsp-3y.c                       |   3 +-
+ drivers/hwmon/pmbus/ibm-cffps.c                    |   5 +-
+ drivers/hwmon/pmbus/inspur-ipsps.c                 |   4 +-
+ drivers/hwmon/pmbus/ir35221.c                      |   6 +-
+ drivers/hwmon/pmbus/lt7182s.c                      |   6 +-
+ drivers/hwmon/pmbus/ltc2978.c                      |  27 +-
+ drivers/hwmon/pmbus/ltc4286.c                      |   8 +-
+ drivers/hwmon/pmbus/lx1308.c                       |   9 +-
+ drivers/hwmon/pmbus/max15301.c                     |   4 +-
+ drivers/hwmon/pmbus/max16601.c                     |  26 +-
+ drivers/hwmon/pmbus/max20730.c                     |   9 +-
+ drivers/hwmon/pmbus/max20751.c                     |  59 +-
+ drivers/hwmon/pmbus/max20830.c                     |  10 +-
+ drivers/hwmon/pmbus/max34440.c                     |  51 +-
+ drivers/hwmon/pmbus/mp2975.c                       |  29 +-
+ drivers/hwmon/pmbus/mp2985.c                       |  10 +-
+ drivers/hwmon/pmbus/mp5920.c                       |   3 +-
+ drivers/hwmon/pmbus/mp9945.c                       |   7 +-
+ drivers/hwmon/pmbus/pim4328.c                      |   4 +-
+ drivers/hwmon/pmbus/pmbus.c                        |   4 +-
+ drivers/hwmon/pmbus/pmbus.h                        |   1 +
+ drivers/hwmon/pmbus/pmbus_core.c                   | 261 +++++-
+ drivers/hwmon/pmbus/pxe1610.c                      |   2 +-
+ drivers/hwmon/pmbus/q54sj108a2.c                   |  27 +-
+ drivers/hwmon/pmbus/rtq2886b.c                     | 118 +++
+ drivers/hwmon/pmbus/stpddc60.c                     |   4 +-
+ drivers/hwmon/pmbus/tps53679.c                     |   9 +-
+ drivers/hwmon/pmbus/ucd9000.c                      |  22 +-
+ drivers/hwmon/pmbus/ucd9200.c                      |   4 +-
+ drivers/hwmon/pmbus/xdp710.c                       |  18 +-
+ drivers/hwmon/pmbus/zl6100.c                       |   2 +-
+ drivers/hwmon/powr1220.c                           |   6 +-
+ drivers/hwmon/pt5161l.c                            |   5 +-
+ drivers/hwmon/razer_pwm_pc_fan_controller.c        | 585 +++++++++++++
+ drivers/hwmon/sch5627.c                            |  26 +-
+ drivers/hwmon/sch5636.c                            |   7 +-
+ drivers/hwmon/sht15.c                              |  16 +-
+ drivers/hwmon/sht21.c                              |  11 +-
+ drivers/hwmon/sht3x.c                              |  13 +-
+ drivers/hwmon/sht4x.c                              |   8 +-
+ drivers/hwmon/shtc1.c                              |  32 +-
+ drivers/hwmon/simatic-ipc-ec-sensors.c             | 578 ++++++++++++
+ drivers/hwmon/sis5595.c                            |   6 +-
+ drivers/hwmon/smsc47b397.c                         |   7 +-
+ drivers/hwmon/smsc47m1.c                           |   7 +-
+ drivers/hwmon/smsc47m192.c                         |   8 +-
+ drivers/hwmon/starfive-pwm-fan.c                   | 834 ++++++++++++++++++
+ drivers/hwmon/stts751.c                            |  24 +-
+ drivers/hwmon/surface_fan.c                        | 122 ++-
+ drivers/hwmon/tc654.c                              |   7 +-
+ drivers/hwmon/tc74.c                               |   8 +-
+ drivers/hwmon/thmc50.c                             |  13 +-
+ drivers/hwmon/tmp401.c                             |  36 +
+ drivers/hwmon/tmp421.c                             |  10 +-
+ drivers/hwmon/tmp464.c                             |  11 +-
+ drivers/hwmon/via686a.c                            |   6 +-
+ drivers/hwmon/vt1211.c                             |   7 +-
+ drivers/hwmon/vt8231.c                             |   8 +-
+ drivers/hwmon/w83627ehf.c                          |  10 +-
+ drivers/hwmon/w83627hf.c                           |  23 +-
+ drivers/hwmon/w83781d.c                            |   8 +-
+ drivers/hwmon/w83791d.c                            |   8 +-
+ drivers/hwmon/w83792d.c                            |   9 +-
+ drivers/hwmon/w83793.c                             |  17 +-
+ drivers/hwmon/w83795.c                             |   8 +-
+ drivers/hwmon/w83l785ts.c                          |   7 +-
+ drivers/hwmon/w83l786ng.c                          |   8 +-
+ drivers/hwmon/yogafan.c                            | 120 ++-
+ include/linux/f75375s.h                            |  21 -
+ include/linux/platform_data/ads7828.h              |  26 -
+ include/linux/platform_data/ds620.h                |  22 -
+ include/linux/platform_data/emc2305.h              |  28 -
+ include/linux/platform_data/g762.h                 |  24 -
+ include/linux/platform_data/gsc_hwmon.h            |  45 -
+ include/linux/platform_data/ltc4245.h              |  17 -
+ include/linux/platform_data/max197.h               |  23 -
+ include/linux/platform_data/shtc1.h                |  14 -
+ include/linux/pmbus.h                              |  11 +
+ 239 files changed, 9775 insertions(+), 3276 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/microchip,lan9691-fan.yaml
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+ create mode 100644 Documentation/devicetree/bindings/hwmon/starfive,jhb100-pwm-fan.yaml
+ create mode 100644 Documentation/devicetree/bindings/hwmon/tdk,fs1603.yaml
+ create mode 100644 Documentation/hwmon/acer-aspire14-ec.rst
+ delete mode 100644 Documentation/hwmon/ds620.rst
+ create mode 100644 Documentation/hwmon/fs1412.rst
+ create mode 100644 Documentation/hwmon/fs1603.rst
+ create mode 100644 Documentation/hwmon/lan969x-fan.rst
+ create mode 100644 Documentation/hwmon/lenovo-shm-sensors.rst
+ delete mode 100644 Documentation/hwmon/max197.rst
+ create mode 100644 Documentation/hwmon/msi_mystic_light.rst
+ create mode 100644 Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+ create mode 100644 Documentation/hwmon/rtq2886b.rst
+ create mode 100644 Documentation/hwmon/simatic-ipc-ec-sensors.rst
+ create mode 100644 Documentation/hwmon/starfive-pwm-fan.rst
+ create mode 100644 drivers/hwmon/acer-aspire14-ec.c
+ delete mode 100644 drivers/hwmon/ds620.c
+ delete mode 100644 drivers/hwmon/f75375s.c
+ create mode 100644 drivers/hwmon/fs1603.c
+ create mode 100644 drivers/hwmon/lan969x-fan.c
+ create mode 100644 drivers/hwmon/lenovo-shm-sensors.c
+ delete mode 100644 drivers/hwmon/max197.c
+ create mode 100644 drivers/hwmon/msi_mystic_light.c
+ create mode 100644 drivers/hwmon/pmbus/fs1412.c
+ create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
+ create mode 100644 drivers/hwmon/razer_pwm_pc_fan_controller.c
+ create mode 100644 drivers/hwmon/simatic-ipc-ec-sensors.c
+ create mode 100644 drivers/hwmon/starfive-pwm-fan.c
+ delete mode 100644 include/linux/f75375s.h
+ delete mode 100644 include/linux/platform_data/ads7828.h
+ delete mode 100644 include/linux/platform_data/ds620.h
+ delete mode 100644 include/linux/platform_data/emc2305.h
+ delete mode 100644 include/linux/platform_data/g762.h
+ delete mode 100644 include/linux/platform_data/gsc_hwmon.h
+ delete mode 100644 include/linux/platform_data/ltc4245.h
+ delete mode 100644 include/linux/platform_data/max197.h
+ delete mode 100644 include/linux/platform_data/shtc1.h
