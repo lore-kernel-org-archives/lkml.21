@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638919;
-	b=HN9OqlOil0qnPq92Mh7OchYpm98jCRlYSfD4vBpKFiRWWxgkihfXS18w0v70CfUVRV+8
-	 7GsYIZx4rWnX/fSjiN0AkixHSUQJQ3zcNNDuR0vpKcm2dTKzhehzjK1007oh1xxm8zTf8
-	 hLbdZZ/ZHTnKLW9IqKxm9MPQlOMrpsnwsWxvm/7YQ0yoNQgrZp1U5c3bf5TRkAVtTZ9wL
-	 qHMw+unzu/sNe+mgVYVPL4sY9Umzy6vQu3F6TlgugADfPURm12/6Meo/t147EDP0E+TMh
-	 fMlQHxVkFiIoFpQdQN3o5B5Ix8ZHtWBs0r+8YWjOLX9dKqJqTHYDoXvsjVYiMHQjlAQ==
+	t=1797638924;
+	b=3qDpqRwoc1iQ0Y7V0nWcCcg03Qq+sISEHgDHmzdKofmE0XENueAICJsJN99FummGd0aA
+	 FKn9pR8nli4YNJ7bX4YXED3yDQSHrh59XHHed0ysjx+vVG/FNYknvrOo3xmqJpVYRCPQS
+	 /NKEgSbuLwa27HssKeV4BQhNU3LVIweuyZWFaMNNaoH4encBJgck9IMgJ4ocq7nhgw8Sn
+	 tZZw7X3aFEpo3Myt/QpKmieAQzB2S7qmmCrOKNALbq2T0RNE7UGXarNlD69fpoDP70Wff
+	 kbMPVKV+1m4SCwDlA208o5fetLN2ID2L6XrN2F5r8/wDRV84PlXpDgLV28dvwQQD8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638919;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9vN+mC6bkG9a1pVhzWv3dATTYZtWYn0MEEkbQHLIEUw=;
-	b=oiKR4A2eIgPO9MReq6lBcrei2l709hy1QX4wRF3KEtTXgyi7xvW7gDQQckLXXq+iOY7a
-	 CngwSyDRF9afVqSEXmhjiV2O2iufWJyysBj0Eq0uFfSOQutSrhGztCZGmlL+0pNMPtOHz
-	 tgDGkpdvMweV5yrs7mH9DDaasfhKnkPeGEqL4eivDOYEshfj8bxyhOYEN9KBJjCthhjry
-	 8Sw+5mjlHO4gzIY/xFVEIk9UI8vg6lSnN61DjZiH/7vMDAVaUkXdGUVjDr7eWipoBYrDC
-	 3TX+lyaWWQFtodyjh3nR5qn+BED51fy5xkj8UD1uGshtBr2v1Noe/D/Keb8IGtigy0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638924;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=biMQzgAs8lRg4yrO5nKqO7DzUIDOQKsvUtyzA9EcMc0=;
+	b=MaE1kvZ8fxCimTcGRXs0n1QWw9Cqi1R7khukjXO+KSles/WymzBe5fDK1ZqMjU8/bMAm
+	 gEZH/XuS+hW7KOQKGcvD0cq45bP0CZ6MQLQPDkxpCqeSXOWCv6alKXL10XkGPSgcbx8fJ
+	 dodMyGPkE+t1KGhLOqI+f0cU8ZlujDqhKgtHPhQB7TmNAIgiZxt0Hs4ZrcmGKE9H4Jr8G
+	 lG8UzaeJBJTy4wzhUpkIgwAn/WCM+SLyE5BA+hWHEfPwAXWOBA9xjOIf0MnrMBmnehS6F
+	 S+9/EFcRHpkl9bCv4/poFH9yCcDLHpJBB+zYSNkyBOBHnCnlQXi4xmtVOk8NijqiHNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6bit.com;
-	spf=pass smtp.mailfrom=6bit.com;
-	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU;
-	arc=none smtp.remote-ip=66.228.49.9
-Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tmz2QRpy;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87060606A32E;
-	Sat, 19 Dec 2026 00:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87060606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5204606A32E;
+	Sat, 19 Dec 2026 00:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5204606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU
-Received: from [10.0.2.178] (unknown [129.222.101.30])
-	by mail.6bit.com (Postfix) with ESMTPSA id 390A194618;
-	Fri, 18 Dec 2026 17:08:31 -0700 (MST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
-	t=1797638911; bh=blOocCMBnRV8moNpmtmYPmBmg1QaknCwrf2txNDzBR4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SjEITrgUhW8zg5kAnuLD/CMAp0RB9BagJ/IGPDARCGroZ95woezB+hLWiWI+P2k1X
-	 OUULtBJyHME65VW42G10h+OEwKKK5iirgOsahIgJMKrnb1uq6w5NqcUFwJgaAS3ZzL
-	 KKEJpDwdot5nH8Hf6Cb5OmJTOvD4zFf9FrngeQI4=
-Message-ID: <23b1423b-539c-4ca0-bd9f-29efb8332f40@6bit.com>
-Date: Fri, 18 Dec 2026 17:08:30 -0700
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tmz2QRpy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797638924; x=1829174924;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=biMQzgAs8lRg4yrO5nKqO7DzUIDOQKsvUtyzA9EcMc0=;
+  b=Tmz2QRpyscpK1zhej04w2DP9qnwl4+5y2W58iEU4Wg797lVPcvPtwiTC
+   DVcJ5vfDrp+v5xvOUdGWTWonQLx1sYZzgDC8f8UITNJsFfrO73vIlYXRS
+   5M1c6yKBu0DGwv0/PbSQzZxObu4jOGgYldsYuOOC6XhuREX+ISj/B3hJq
+   nyGCEYhuKvuhpI79P5SEFV/WLZIv/memO++lkgtIEDtDtX9IgsldHXcxa
+   a9wEZSVWW8AFEEYLdnA30eFiDgQO+zGQcvJWAteYdAwN99O/pC8ioZ2F6
+   Af618UAZoX/2ni3bG1ntthxgEfogi3thN1dS+LcJOE1NxFEZyTyU+Rwc5
+   w==;
+X-CSE-ConnectionGUID: pmOCWubtRiiIVdQU+3VLbQ==
+X-CSE-MsgGUID: ApPxDtX/SIOQZUTJLXpnLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6817858"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6817858"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:44 -0800
+X-CSE-ConnectionGUID: HUd3N9oeQ4ux2tugoWSi3w==
+X-CSE-MsgGUID: E4FZWZWvT8uFQJidquIXSw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18159344"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:41 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: "Lee, Chun-Yi" <jlee@suse.com>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216-phn16-73-quirks-v1-1-e48580262616@proton.me>
+References: <20261216-phn16-73-quirks-v1-1-e48580262616@proton.me>
+Subject: Re: [PATCH] platform/x86: acer-wmi: Add quirk for Predator
+ PHN16-73
+Message-Id: <179763891637.7007.2325533180660976023.b4-ty@b4>
+Date: Sat, 19 Dec 2026 02:08:36 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,34 +80,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217113809.20630-1-josh@6bit.com>
- <ayVtNeVu4jqQHAhr@google.com>
-Content-Language: en-US
-From: Josh Perry <josh@6bit.com>
-In-Reply-To: <ayVtNeVu4jqQHAhr@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-Thanks Dmitry,
+On Wed, 16 Dec 2026 19:09:12 +0300, Kutluk Kağan Türkay wrote:
 
-On 12/18/26 12:54, Dmitry Torokhov wrote:
-> I guess there is already precedent, but by relying on netlink you
-> confine whatever solution you build to only work on devices that report
-> LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
-> some of x86 Chromebooks and Android tablets that report SW_LID through
-> other channels.
+> Add a DMI entry for the Acer Predator PHN16-73 to enable platform profiles,
+> hwmon sensors, and PWM fan control. Reuse quirk_acer_nitro_an515_58
+> since the model does not use the WMI turbo button/LED interface.
+> 
+> Tested on a PHN16-73 (BIOS V1.28) with platform profiles, fan/temp
+> readings, and manual/auto/turbo PWM control.
+> 
+> [...]
 
-I apparently whiffed this one good looking for a way to get this info 
-from an unprivileged user, and it seemed like parity with the power 
-buttons made sense without knowing of devices that ship it outside ACPI. 
-After doing more research I found that logind ships these events on the 
-system bus, so I'll go that way instead.
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-I appreciate your time, please consider this patch withdrawn.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Josh
+The list of commits applied:
+[1/1] platform/x86: acer-wmi: Add quirk for Predator PHN16-73
+      commit: 8eab37709d2ba099efab2f9bf858756d55a45dd6
+
+--
+ i.
+
