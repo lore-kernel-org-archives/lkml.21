@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719707;
-	b=HY1wzxSpP9lg4WRaWtGJu4/2hQ9EBrAM7aCwHEszuQ01BoHlCTTLgjI206nA5aCRgHCT
-	 9Lj+V1UaHPnulrU4Yxl8h8WJPTCWCPUSWOOy7xlVC+jgfywAbHJPHqmC+cCsIReAs39k+
-	 s+iFybAkYQIkRxwP7c7+lTrt49uBMFsKA5tNvSxkMeZJEODY0G46dWEBQ+LchGAE2PCYa
-	 JG0uCGw+sVfmfz9fVdcpNK5oWDPnFJqE0MyMkBf76XAIe4e4fZ68MMSYQIrsV6ptspUUs
-	 wbDS0f+QjWDVh7AyxZvR1Y0gvkM1w8Jp3kJg+bFXl4FDxuAlVnioisXc2WKzu8RAmCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719707;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Infomaniak-Routing;
-	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
-	b=2UKNixfXKPcp23cu4uAQx0DgTHX9zXXItFl848qXmuNEpgKrAMPv6637DSOQYOasE3nn
-	 pSS8nUhxLNp3SwtO8kvupNVvB4bP3hQhIDpV9D7emlfbQqCks5u6IDSeVYHaTn8iCkTag
-	 EM7HKm6EwEZZHPLs9d2qSTTIubyw5I2T8gRA369Ke0waW8w9k+2Xr+fNczOyqS4tB63Eo
-	 kgyhRrSbeIav+2wSmKYzQty+KF+6jIPaF9Z2sJfJ+8nQABGAUassfS+wU6wPZ0mFfhSTE
-	 tzKH128V1SHgdllQ6UNxb5EccC2hVzCtuhQZNmwypphu6Am+KEy+yPoG9LtUh44oZkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=digikod.net;
-	spf=pass smtp.mailfrom=digikod.net;
-	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7;
-	arc=none smtp.remote-ip=84.16.66.169
-Received: from smtp-42a9.mail.infomaniak.ch (smtp-42a9.mail.infomaniak.ch [84.16.66.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797719859;
+	b=s0cETxFUYX/ZFghU9LegGZYpJKxGnfDANGyE2zmdK3i1Plkyz39SLc9YS0lJg1Xk/Z+l
+	 jsKPUGDDX3YFqFv5RKv0bvKwHPlVmoPs5KFzxeCg63fadLhlaLv4ClItcdGcJjn2MCjF/
+	 UndzCtOk4kf2FTQmX4dwBIg04J2GPKP4lB+knASspNJe4bZfqMoHbMdIO1I52DM5KlSRT
+	 AjEUL1i0lHgItQ0rPJWzEy3YlFWyYhrERlSme0KMmFJBsRMBcSb3aI6WvGF0TPzsTFD8u
+	 v9SNeJe+AechmnPjnU5WuILIpPNmfrTTt6z+SmPLj+5OOWNpmbWcSAv7M9YaMJkollg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+	b=eKN4Xwgc/NA+nMvvLbafeUesPPQxdi/OPlkgEidGrfzOvo8xGZVSsUCpb+mJv15n1sNQ
+	 ewlVTLpG55LJ0MXndV7obIrzAV+6BrTsRfmEgITIky30J0fmbRvAZX9BSj442KbCLjclu
+	 N6xRUU9zdC48pSJhIn8wgp+NhnbbZmBFB0oTVueiAFJ9ZMgRep1Mxo6jAwfwwE9Cic0XF
+	 V4j0zcTh/vIrm8g14b6dhzzXwa3QJtLgQ0xPGh9q40RiT2tvYq4jFlXW3+KC0HNp5sAQn
+	 J48Js89cmOuTrHMghZnb85Qvk75D2Wtrlr40brjlnPCPq2zx4hdIKw+hHBziFmfHrOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9W0U+lm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07745606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07745606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7C7606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:37:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E7C7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=pJqMLxh7
-Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
-	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jsK8c4ms4zPQX;
-	Sat, 19 Dec 2026 23:34:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
-	s=20191114; t=1797719696;
-	bh=SKhh5jb5Fcph//jLqrh9R8D7Cat7MnoQ1M0ya9kIUWc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pJqMLxh7TyIczp2fa0TXg/16VlrcaR/su9QS0lygKP3Jej+IT2IjdhIdtCd9/cOp8
-	 MypKFcPfKQIZWyJsF+1Xlvny0Tlb/D0eUUbbi6rEeAgBlGUBB9cYnsrnf9VvixpjpV
-	 5ZkvP6PJAf7oxebbCXKSBOal3TiuSDv2ByX83dB4=
-Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jsK8Z46gRzL8b;
-	Sat, 19 Dec 2026 23:34:54 +0100 (CET)
-Date: Sat, 19 Dec 2026 23:34:49 +0100
-From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
-To: Paul Moore <paul@paul-moore.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, James Morris <jmorris@namei.org>, 
-	John Johansen <john.johansen@canonical.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Christian Brauner <brauner@kernel.org>, 
-	KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, apparmor@lists.ubuntu.com, 
-	bpf@vger.kernel.org, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] lsm: Add a capable_lsm hook for capabilities
- guarding an LSM's policy
-Message-ID: <20261219.phepheiYa2ih@digikod.net>
-References: <20261117101845.2523770-1-mic@digikod.net>
- <20261117101845.2523770-2-mic@digikod.net>
- <CAHC9VhR=nDNKhGs8zJb1aR+7WUXKb+vdcwKAkUxJhRFuiUkCNA@mail.gmail.com>
- <CAHC9VhSAZakZQjppT9ki75fgzMn5RfE+WFh+jREJU28kNa+g_g@mail.gmail.com>
- <axwoL9x/q2WJSkvN@hallyn.com>
- <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9W0U+lm
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso2921958a12.1
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:37:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797719857; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PX81AxEqMsmxMZe/WbZoeBaBLi4QXz4kL9E1crYLUlhX/EW/vBDPcwpC1HmB1SgLJi
+         Q7/ZzOb60U0a78ievWQFIUeRqErydi7gBhMje9XmlZFREkZ+k5YoZkNUOStGn4t5nspd
+         MMt4YtBhGFA/2l6Gk/A+l5og/gTCfbixLs14FkXIMgrQ4uE1ZklVlrZTGkItfAEULzfh
+         vGhlNwMp65KuNpd+S2qp3TrAiaw/WBqt9ZP8Z5QhmKtZErLeRPSXQQbfnpg6IFTMP0bY
+         eUzuA14HEox939ADW3CwH9i60sJZnvNr/E5TXed7tmdA9R9XnhkYTzSamjZXXaWGGUKk
+         tEBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        fh=uNbzMh9z7UOgs0lrDZaRLntAw6ren7r3tTMBXjnyf6A=;
+        b=BC/O3u4w+Qin4R+gHUCmeFQzT0zkvj40SYp0sR0bm6iuJpq5ZEO4n6nF2p+nYWOT6Z
+         CmFhstGxtGp/nI9RymrF2aKuzrpM//xfQNtOvHnxpU9xTa5eKXpbeD19r8aaDvXBuRzT
+         2Q2dwBzXY6NTaqNEC9/ajCB124DDoCdme8ZMVWxPBtIC+0bFbMh+8jItxBkaO28xl0C5
+         dEEPc9fJykkUrJA7V78TRMP+p8wfIH1YIzbwU5p0UeLbY8nbt7gLyqithVh0DgPoU4G9
+         jRXutYbitwZZr2JmwBZPmMKG0hnWgpFqg9ksyQd685jarFJbOuMJsClxRO8BzUawxcFh
+         f0Yg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797719857; x=1798324657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        b=k9W0U+lmKPi1OEKQsiYs5CmvAU22swCCghWXCvuVkhIHXnrocBG08xcjHBkOeGsPCW
+         rJhmhaxm+O5brfFrPv+qUVrjqHmn/YOxj0EKZDz2U4jCV1y3tHrvIBB6JYsD4bvY8y7P
+         9Ua0gpGVxEJWJ45pB8Bb3WTje89qJIfYMvNQzmS9OAvykI1EVWgw+MDlBbS+5TZ8Es40
+         Rp6jmCSmmfu3tjbRSpa3SnacDHK+nik247GyNEzmvRcUexNXY1nx3eFo/cQMkoKg5+cC
+         782ZhAZS9zm8PzPDhIjPx9ckOMdMIZhLiUk4nnPCPaK9C4x1bkz8DF8oQkeJVviPojah
+         KbpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797719857; x=1798324657;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Om/07QjeHFU8pg1A+3ErxVo6eJQ6zXRAPgCs821OyQ=;
+        b=FgD+Vdfb8uLy3TRXFssZqloR6cjhi5slEsfkaovTL+kosSoDExuaTOhblr94HHQBmt
+         Az+7ZJFoikSGL6NyMrbhxBB1bTuuu/4YbGg4Wt7uNZJm9WQQzIJvAJ7lNznFC3bzuZag
+         eWW9CqQmy3e0sKsPeZHLvP5FyKsJFZU8xAR29PsYU+UN7pYzIyrD5CCv2f1YMI43u/S1
+         qxqKsltWWT4k5FReZFgMe9frUibhq8kLMuZUk1WlAJEBotHFR3zU1ALkWGvkFfIGwIAE
+         C0UnztYsgaOoeFnCJmY5vnHSDSckOosI1Txccg1nHWGKIs5uxaLb4Ird28KEmF7VJwDG
+         Kxrg==
+X-Forwarded-Encrypted: i=1; AL+hErG6I4yo+7gEQzqO7U2HTGSJg8buYYTy0IQmMjukiKvg+MdONkGoi0m7shfPiHfX4OCcUCyOFSCYaBSesS0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfDO7T9mMcpKcFrx7R3VUs5J4sGOuqxDLzCPd63SGsVfLZLFet
+	tPEjw5OdEYbYk3ftK/wwm0rmMy+CSUI3VbQICDWG3XMuQbxJr6Xqv0bLNntNGRxmvfq596ex2W4
+	cF2e8dHnKp4+1duY6/lNWDufh0vPmpP4=
+X-Gm-Gg: AZFdTZcdDDCoZYvHrLwlnBr73oMVo4w7LLf22ZY7ZuSOQboSmig7o3b5ZQkMKigEeoF
+	jRM049gwSx/80WLirDQGVsEXQz93VIPNmb2wAh5GDJtEbYxGSMGBSethpF3GX3e1zO6jOXL/wcv
+	8lDFlldXtCmG3nDzmrJ+yDtSFDQJ18pWFz7SEj3od9L8/3ud52HvcvUgFat/ekG9bFPW1YkMiut
+	Wjr1N7o3BZW5Cvgz2BElVzFoT31AZxKC9mqi+DJ7Myw2Qe049oJz0gFj4BnlRbmgL3u/fryswsJ
+	qw3YTmBxZuCflOQ6lxgG+qbW50mOlBVVmBfu0/f4t34y1vcz1Unp6c5KCL036kU9VVpER+Dc9um
+	Zx+2wx+8Sy+bU4pniTRnZjWoMD/y9Ui/IVAXR5JMeLsyA2zvFVi0iiX1lVQPEO5ysoF8ywsvrb+
+	z9ZKrZL82BEVULc5Q=
+X-Received: by 2002:a05:6402:c544:b0:6bd:37e2:d068 with SMTP id
+ 4fb4d7f45d1cf-6ce63ac3f46mr763145a12.8.1797719856796; Sat, 19 Dec 2026
+ 14:37:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,124 +105,182 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhTV=HD4sOb1YhAJ6Q196DLYLYRUW9mc_4uo+1OyTdPFng@mail.gmail.com>
-X-Infomaniak-Routing: alpha
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 19 Dec 2026 23:37:25 +0100
+X-Gm-Features: Aa3M54qmFolti9wSyzb6B1dCw2WjzRoMkM00AQ-3oBx1OAt6qB7hA9kIK6C612s
+Message-ID: <CAOQ4uxj_G=nzpoU24AE7K+5Aw49N7DmdBW3S4mHvb=c-FOLitw@mail.gmail.com>
+Subject: Re: [PATCH v8 0/9] ovl: only sync what was written through the overlay
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
+	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 10:14:05PM -0500, Paul Moore wrote:
-> On Fri, Dec 11, 2026 at 11:43 AM Serge E. Hallyn <serge@hallyn.com> wrote:
-> > On Fri, Dec 11, 2026 at 10:54:39AM -0500, Paul Moore wrote:
-> > > On Fri, Dec 11, 2026 at 10:47 AM Paul Moore <paul@paul-moore.com> wrote:
-> > > > On Tue, Nov 17, 2026 at 5:18 AM Mickaël Salaün <mic@digikod.net> wrote:
-> > > > >
-> > > > > AppArmor, Smack and SELinux check the capabilities that guard their own
-> > > > > policy (e.g. CAP_MAC_ADMIN, CAP_MAC_OVERRIDE, or CAP_SYS_PTRACE for
-> > > > > Smack's ptrace rule) with cap_capable(), usually followed by their own
-> > > > > internal check.  They use cap_capable() instead of capable() on purpose:
-> > > > > other stacked LSMs should not have to authorize these capabilities,
-> > > > > which may mean something else for their security model.  This also hides
-> > > > > these capability uses from LSMs that restrict capability use in general:
-> > > > > a Landlock domain that denies CAP_MAC_ADMIN does not prevent a process
-> > > > > from managing AppArmor policy.
-> > > > >
-> > > > > Add security_capable_lsm() for these checks, and a capable_lsm hook that
-> > > > > it calls after cap_capable().  Only LSMs that implement this new hook
-> > > > > see these checks, so LSMs that only implement the capable hook are still
-> > > > > not asked about another LSM's policy, and the calling LSM's own capable
-> > > > > hook is not called.  The hook gets the LSM_ID_* of the LSM whose policy
-> > > > > the capability guards, so that BPF LSM programs can tell these checks
-> > > > > apart, and so that an LSM calling the helper can recognize its own
-> > > > > checks.  Landlock implements this hook in the next commit.
-> > > > >
-> > > > > The new hook changes nothing for current users of the capable hook, and
-> > > > > only adds a new BPF LSM attach point.  Calling every capable hook except
-> > > > > the caller's would not keep this property: BPF LSM programs attached to
-> > > > > the capable hook would start seeing, and could deny, these checks after
-> > > > > a kernel update, and the other MAC LSMs would be asked about another
-> > > > > LSM's policy again.  A new CAP_OPT_* flag for these checks would have
-> > > > > the same effect on BPF LSM programs, and would require every MAC LSM to
-> > > > > explicitly ignore the flagged checks.
-> > > > >
-> > > > > Cc: Casey Schaufler <casey@schaufler-ca.com>
-> > > > > Cc: Günther Noack <gnoack@google.com>
-> > > > > Cc: John Johansen <john.johansen@canonical.com>
-> > > > > Cc: KP Singh <kpsingh@kernel.org>
-> > > > > Cc: Matt Bobrowski <matt@bobrowski.net>
-> > > > > Cc: Paul Moore <paul@paul-moore.com>
-> > > > > Cc: Serge Hallyn <serge@hallyn.com>
-> > > > > Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> > > > > Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> > > > > ---
-> > > > >  include/linux/lsm_hook_defs.h |  2 ++
-> > > > >  include/linux/security.h      |  9 +++++++
-> > > > >  security/security.c           | 47 +++++++++++++++++++++++++++++++++++
-> > > > >  3 files changed, 58 insertions(+)
-> > > >
-> > > > My apologies, you had a couple of patchsets in flight with similar
-> > > > names and when I was clearing out my review queue I mistakenly thought
-> > > > this was superseeded by the patchset below (based solely on the name).
-> > > > I'll try to get to this today, this weekend, or early next week.
-> > > >
-> > > > https://lore.kernel.org/linux-security-module/20261118145217.2551053-1-mic@digikod.net
-> > >
-> > > I'm quickly skimming the code and descriptions and I thought I would
-> > > put this out for a quick sanity check: this patchset allows any LSM
-> > > that registers a security_capable_lsm() to enforce policy on other
-> > > LSMs when those LSMs call security_capable_lsm()?  Is that correct?
-> >
-> > Yes.
-> >
-> > I was wondering whether there would be objections on those grounds.  But
-> > it's what landmark needs (well, wants).
-> 
-> Yeah, to be honest I'm kinda surprised this was even proposed, but I
-> guess it doesn't hurt to toss an idea out to see if there is any
-> interest.  However, in this particular case I'm not convinced the new
-> security_capable_lsm() hook has much value as it is currently
-> implemented (patch 1/6), and I don't want to change the CAP_MAC_ADMIN
-> behavior in SELinux at this moment (patch 5/6).
-> 
-> Looking at patch 1/6 and patch 2/6, we see that security_capable_lsm()
-> is being introduced as a way of enforcing a capability check on a
-> specific LSM.  Unfortunately, the only LSM to register a callback in
-> this patchset is Landlock, and it ignores the LSM parameter, removing
-> the only thing that makes this hook unique, effectively turning this
-> into another security_capable() hook.  This is not a very convincing
-> argument for the new hook.
+On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> v1: https://lore.kernel.org/all/20261027-b4-ovl-containerized-sync-v1-0-8=
+02e512379a6@toxicpanda.com/
+> v2: https://lore.kernel.org/all/20261029-b4-ovl-containerized-sync-v2-0-4=
+e9f08e4a052@toxicpanda.com/
+> v3: https://lore.kernel.org/all/20261104-b4-ovl-containerized-sync-v3-0-8=
+daa20144f53@toxicpanda.com/
+> v4: https://lore.kernel.org/all/20261106-b4-ovl-containerized-sync-v4-0-6=
+ddde0b7dd8a@toxicpanda.com/
+> v5: https://lore.kernel.org/all/20261107-b4-ovl-containerized-sync-v5-0-d=
+34b4ae57fdf@toxicpanda.com/
+> v6: https://lore.kernel.org/all/20261110-b4-ovl-containerized-sync-v6-0-4=
+3d1be16a4d6@toxicpanda.com/
+> v7: https://lore.kernel.org/all/20261118-b4-ovl-containerized-sync-v7-0-5=
+4f45743fe55@toxicpanda.com/
+>
+> This is the design that Amir picked, a single list of the inodes that
+> were modified and one sync of an overlay at a time. It's on top of
+> vfs.all, and patch 1 fixes something in there and doesn't need the rest.
+>
+> v7->v8:
+> - The xarray is a list now, and an inode is either on it or it isn't.
+>   The list still holds a reference, and the shrinker hooks and the work
+>   item still drop the clean inodes. (Amir)
+> - Syncs of an overlay take turns on s_sync_lock. A fatal signal ends the
+>   wait for that in syncfs(). Unmount and a read-only remount hold
+>   s_umount exclusively, so they never wait, and a signal doesn't make
+>   them skip the sync. (Amir)
+> - A sync holds s_umount of the upper file system, and does nothing if
+>   that's read-only or frozen. That replaces the trylock for every inode
+>   and the fallback to sync_filesystem(). Only SB_FREEZE_COMPLETE counts
+>   as frozen. In SB_FREEZE_WRITE freeze_super() has dropped s_umount, but
+>   it hasn't written anything yet. (Amir)
+> - A sync checks the link count again before it puts an inode back on the
+>   list. (Amir)
+> - ovl_drop_write() and ovl_rename_end() track the inode, which replaces
+>   some of the calls. (Amir)
+> - New patch 9: warn if an inode is evicted that isn't on the list while
+>   its upper inode is dirty, so that we find missing calls. I'm sending a
+>   patch for fstests that catches the warning. (Amir)
+> - New patch 1: in vfs.all, syncfs() on an overlay returns 0 after an
+>   error has made the upper file system read-only. It used to return
+>   EROFS.
+> - What counts is the link count of the upper inode. The one of the
+>   overlay inode can get to 0 too early, and v7 didn't sync the file
+>   then. New patch 6 keeps that one above 0 as well, because an inode on
+>   the list that has no links makes a read-only remount fail.
+> - A sync writes all of its inodes before it waits for any of them. With
+>   a task that keeps rewriting 1000 small files in the overlay, syncfs()
+>   on ext4 took 4.1s with v7. Now it's 0.1s, like without the series.
+> - The walk plugs like the flusher does, so a lot of small files don't
+>   make a sync slower any more on ext4 and xfs. On btrfs 4000 of them take
+>   153ms, and 112ms without the series.
+> - If the upper file system is frozen, the work item still drops the
+>   clean inodes that have a link. In v7 it didn't drop any, and a task in
+>   a small memcg could get OOM killed.
+> - All of the sync code is in sync.c, ovl_sync_fs() too. (Amir)
+> - Dropped the patch that adds write_inode_for_sync(). vfs.all now has
+>   writeback_inode(), which does the same. Its comment warns about file
+>   systems that rely on a later ->sync_fs(), and a sync does call that.
+>
+...
 
-The reason for the separate hook is to preserve what the existing
-capable hook sees. These call sites deliberately use cap_capable() so
-that existing capable consumers aren't asked to authorize capability
-checks that guard another LSM's policy. Changing the call sites to
-security_capable() would expose these checks to those consumers,
-including existing BPF LSM programs. The separate hook keeps the
-commoncap check and lets interested consumers opt in.
+>
+> What it does now:
+>
+> sync_filesystem() writes every inode on a dirty list, calls ->sync_fs()
+> and writes the block device. Only the first step is expensive, because
+> of other people's data. With fsync=3Drelaxed overlayfs does that step onl=
+y
+> for the upper inodes of the overlay inodes on its list, and does the
+> other two steps as they are.
+>
+> Whiteouts and the work directories have no overlay inode, so nobody
+> writes those inodes. That's fine if ->sync_fs() or the block device gets
+> all metadata to disk, which is what relaxed asks of the upper file
+> system.
 
-Landlock applies the same restriction in both hooks, but the distinction
-is which consumers are called, not how Landlock decides. Landlock
-doesn't need the LSM ID, and I'd leave it out unless there's a concrete
-use for it.
+A behavior that we want to mark as SB_I_SYNCFS_METADATA
 
-> 
-> Even if Landlock incorporated the specified LSM into the capability
-> check, I'm not convinced this is a good idea, or even in keeping with
-> the basic concept of capabilities.  If Landlock wants to enfoce
-> capability restrictions on other LSMs, LSMs that have explicitly
-> avoided this in the past, I think Landlock first needs to convince
-> those other LSMs to use security_capable().
+>
+> Things I know about:
+>
+>  - ext4 without a journal supports RENAME_WHITEOUT, so it gets relaxed.
+>    It's fine there, its metadata is in the buffers of the block device,
+>    which we write. I tested it like the others.
 
-Wherever the kernel checks a task's capability to authorize an
-operation, that check should be subject to LSM mediation. That includes
-checks made by SELinux. A direct call to cap_capable() checks the
-capability without invoking the LSM capability hooks, so other stacked
-LSMs cannot deny that capability use at this call site.
+ext4 is always SB_I_SYNCFS_METADATA
 
-In the SELinux case, Landlock would enforce the task's restriction on
-using CAP_MAC_ADMIN, not decide what a security context means or
-whether SELinux policy allows the operation. SELinux would still make
-its own policy decision. I'd keep SELinux in scope for the design
-discussion: the goal is to mediate the task's use of the capability
-without changing what existing capable consumers see or how SELinux
-makes its own policy decision.
+>  - f2fs and ubifs get relaxed as well and I didn't test them. f2fs
+>    writes its dirty inodes in the checkpoint.
+
+so it gets SB_I_SYNCFS_METADATA unless checkpoint=3Ddisabled
+
+> ubifs_sync_fs() doesn't,
+
+so it doesn't get it, and won't be auto relaxed
+
+>    but the only thing overlayfs leaves dirty there on an inode it
+>    doesn't track is the chmod of the work directory to 0 at mount time,
+>    right after creating it with mode 0. fsync=3Don is there for anybody
+>    who needs more.
+>  - A default mount that gets relaxed shows that in /proc/mounts.
+
+I was wondering whether this is going to alarm people.
+Maybe sysadmins don't like to see the word "relaxed" near fsync
+or to learn that the fsync is not "on". If we are going for the official
+sb flag to select what fsync=3Dauto means rather than heuristics,
+then probably /proc/mounts doesn't need to show an option
+that the user did not opt-in for.
+If the user opted-in for relaxed on ubifs or ext2, then yes, it's not
+the default and /proc/mounts will show it.
+...
+or we can call it "fsync=3Dultra" :-D
+
+>  - A tracked overlay inode, its upper inode and the dentry of that can't
+>    be reclaimed while the upper inode is dirty, like a dirty inode of
+>    any file system. After that they stay until a sync or the shrinker
+>    looks. The shrinker only queues a work item that does the looking.
+>    The reference it drops can be the last one to an unlinked upper
+>    inode, and file systems allocate memory under locks that deleting a
+>    file needs.
+
+I think that is already the case with overlayfs and Jan was cracking
+his head over this?
+
+>    Deferred timestamps count as dirty, the work item hands
+>    them to the upper file system.
+>  - When a sync reports an error it marks it as seen in wb_err of the
+>    upper mapping, like an fsync() does. A file that is opened on the
+>    upper inode after that doesn't get it any more.
+>  - syncfs() looks at every inode on the list, also at those that the
+>    upper file system has written by now.
+>  - A file that is open for writing stays on the list, it may be mapped.
+>    That doesn't cover pages pinned through a mapping. A direct read into
+>    one that completes after the last munmap() and close() dirties them
+>    when the inode may have left the list.
+>  - An atime update puts the inode on the list as well.
+>  - A read-only remount of the overlay syncs it, so it now fails once
+>    with the error of writeback that has failed earlier.
+>  - The error reporting has gaps, in all of them syncfs() returns 0 like
+>    it does today. With the upper file system frozen or read-only we
+>    don't look at the inodes, so an error is reported by the next
+>    syncfs() that can. btrfs records an error after it has ended
+>    writeback, which can be after we looked.
+>  - Data that an earlier mount of the same upper directory left behind,
+>    with fsync=3Doff for example, is only written by a syncfs() of a later
+>    mount if that has looked up the file while it was still dirty. Today
+>    it's always written, along with everything else.
+>  - If the origin of a copied up file can't be decoded, like in a user
+>    namespace, a later lookup makes a second overlay inode for the same
+>    upper inode. If the first one is tracked it pins the upper inode
+>    after that was unlinked, until a sync or the shrinker looks.
+>
+
+That's a bug. A fix is in the works.
+https://lore.kernel.org/linux-unionfs/20261214121529.1640-1-rinkairinne2.28=
+@gmail.com/
+
+Thanks,
+Amir.
