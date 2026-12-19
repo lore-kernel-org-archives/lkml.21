@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797663716;
-	b=zGT1+9qfyyK4r4svCPD6hkmsBDiSYFlWC+sidKNs0WbVGQgL+7IzCYw1BJ3Zr+ap51JM
-	 pqPuM7ZanKIlRFuFhUcURdVX6W3tvdo19qcybFs7896SRWwOjLxjbFjOHQtoBkvI31nxN
-	 zKEf4jLhhjW1ke2ZWbJMUBUGfQPFXgjxj1LsOdqpnuflHxL3p0MDY4bcCgYzCiTQXok3v
-	 h1e8E+fK339tp9tC/FL2SZDOIKm8vWUM4KKuNXov3nXs2u8pFou2pP1mkFKTY176Rq7r1
-	 TTILp+KkmKPI0EZc5exnieNNO45ukTvpqJGkgn4MM7Yhq24kv/XssVb3WsWTLpYq3LQ==
+	t=1797663717;
+	b=eOpQZl1njeL0xxVHw79dbPE5tmy7jZBXOechxmlACRvm15Pb0PJNEXmOsPZASMOVGDFQ
+	 fMOyghMXVDppyn6QomISJFdoZEQBZJNwvPf2iz/lWzT0LuVp1OC57RrRMiOTSpZYpbTJp
+	 1Smy3EqQC+vGVO7ojMxX5aG3yBfpK+EUkG7rkQp0/n+YDeC6dIvLHhhVlcqHjXzHLekQv
+	 JQOyV7x95nS1sUVFluzjh5opn3o3H2YFCAc91D+RlKZwnQRhEicA2BWzbADC9s9OnaJrs
+	 gRN6sJJda9hmz+E2JDqvDr50mFo27VIqX0AogyRG+p3x1gGEhBdPAwrW4uVA2+EBx9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797663716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797663717;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
-	b=eck9UUUOR7aqbj5j4/jBkdurtQXJueoXv7GVa9TWeihCJi8qN2kmEA9CeNLCoxuTTlRg
-	 M5cG+nmsyuz/hSsFtWP3dlj6HqdN6FcjZE2FpFPZ3GzQoBn0CcqhuyUdL0ajuOMrvztyx
-	 Y5T67yHUSRp5EOGgEtugnQKB9uhggAESa78Do11w8t9eWynDZG59rPG3paC0w8ynspqZN
-	 jPFufxZXQj/xHw28BgpDIn+VY2k8DsdPtTZ+oYexC683L0TdvL3WDsiu9jLobyrJecJ/0
-	 Q+ewIaYacu7YnpxVtFz+cZKcqyqxMJ8mvT9xnhWPdWGMC7ah0qMAV1VsZp5sTARsMOw==
+	bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
+	b=OS1gM0piNZ1ypYvgxiLiLVxLDuPrWcGm2Sjlbn8qv+Mf/SpDvPua1NvxZIjLsAx0XJSq
+	 oY37bqhLn7YKec3mtpss3oNSjwrR2Om49GrYf71p5SxXT3SVbAFCPB0511UphfxEiV3MH
+	 d1Suh1dzlZSmQYwLQFB4BFE/Cstbd7wsnskyyH1s5Kd/P5N5aZAL3fvfs2cUnADPvA90M
+	 Jez23z6Lxt7FQ0kzJZCt0JyisVyEQSPKL/PkkoC7+F/zy+V18gZAhx2MY9/Ag28xdJ14N
+	 SI8e0LxMsWiow3nM9zmidjVX4DtLAoq6WTS/mhssC8oalNlOzSVKxZD3PT2u71rgDiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wkennington.com;
 	spf=pass smtp.mailfrom=wkennington.com;
-	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b="sb3l/uP/";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=E94guGXF;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA5560A263B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291C0606A6B0
 	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 07:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FA5560A263B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291C0606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=sb3l/uP/
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f052ae3c86so14385885ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:01:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=E94guGXF
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f533bc59c2so18125895ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 23:01:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797663715; x=1798268515; darn=vger.kernel.org;
+        d=wkennington.com; s=google; t=1797663716; x=1798268516; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
-        b=sb3l/uP/nPu0pxYVUNWsJV2VzIuNigSWhwAlQzh3gae2jy+i7qk2cXAHka2ZkYENJs
-         Tz158rf5HyPjJLhFY5MdRvGT0tVmqWayQOwg74gqmJyhWHAP7Sl1nPlfFiRGlai12+VY
-         XtKO5VP85PiPeQ4LU6J1JFGqiwIpXjbk2vTkxox2BbgqH4OTCqemlmF5ihSNlVpx9kPA
-         FlR+nWPcYL1Y1AYjlRTBR+BHiAqcl2oPPbyR9gJIXJgJL5rtdD4nFB3AudQCUNeTt6jp
-         mvpf2yvbSI7KaeoejgiZcM0ipXkNUojOTy30102MIgzF3/Y0moRWJgVNrx60ZlI/TbPk
-         FpWQ==
+        bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
+        b=E94guGXF+GVsJOGoPXCr86ScO0fe5scUswKLTQCzqyR36d14lc+I4RyZVWK79Dvljq
+         9OXRft+sGl5pjQ3IjLB825F+6NFdkbZTDEVcOeI7eOkHN0+IsJMz/C/E7zv1JNAkPfsf
+         E83zaB2nATFt75f2WDW/RuaGMq3GoWETjK45lnmlS54nZd7RNS5skAyoPjD4ULj7ksae
+         UR9Ji3uBKht9HqyGTIFuaUqLTPixu2TfDagTI1hPtuw3Y67NheiMizLV7U1k3o9UWN+C
+         OiQRLw3PGbgMMrxbmA8r9durn7BSKwDuQOxBedi3Qprfc9Cv8QvVjAqaOF4HL77AIkmf
+         KAPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797663715; x=1798268515;
+        d=1e100.net; s=20260707; t=1797663716; x=1798268516;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
-        b=i4MvertyYVs+XYSgi+Mt28+ov3NvdK7ug1t+rcIQl+H/0NHbeds+4sfOgKRI0XQHFd
-         5HmktgpckgfvJZph00BROUSjbzsOmHAN+B7Y7ybhoOtblLxSwsv+LARbXprOGYGcdplI
-         Kx0iOhPwd4rqH+53ZYA2FlDY6RHhUqF0vd7RxZELKXs5cW4Z6DmGkLoiBQapLg2qksDe
-         Wt1ni5d6tbKeCs5djB1s93chl70fOA9nfcwMdQllNOuewCLUoyJ0YPBYq0k1m4soxGtM
-         okG701eG5WM/9gVlILu7aLNYtpT9nBNTmpxH9MD+J/0WJ//VL2WD6OpcBS7g3KUu3Zhj
-         Grug==
-X-Forwarded-Encrypted: i=1; AL+hErELNZJEZlgLZPmkE+uJojM206Tn7cYKGcwVF4u42sDhIHoP64DURisp96qyUkbz5OAco5Z/0tjCEu9WxQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH0iobdRUZs+k80EB7Fih1nxyL1Mb9GloZqIcIpknYzuoKkyWl
-	C5ALHx2pfGNqM7oh8AkNQnVAWPptHo6Zp49mSrjm1fZnkNRe2eDrZChb8auniWtgJV8=
-X-Gm-Gg: AZFdTZemPEybv4QicBVlpfZv11+ZfCdyTq5z4vs/zRd7EEpyPnDDF3mDYmu2I8PPsJU
-	g82c7t8hdjWkOdwGrxvtZd77rSmQVE3Vc9e7rAUscEu7FD4b+hSFev7ZbZCQFKhj+9Qr+/Uv9ud
-	Xm9atwHmHlb4leAfWVIgiah7E0EzOybH5cukj/ufT39X+CKDDkPLkjOWLBAqf7V/iiK0Wd+UBPe
-	OK2E7DX9ubcdaL6pz2TQqvtuaDeli2zIvHUt49Px/ca3RZsmfpBilcov2nb3zZftSUUTiENrQ14
-	mnrcFV7gyHXhfk5EOdQyLGIUi2Q/S767gD+Rg7dR9oyERUGIbzQ0UDh3DGaUBPpzHbvb1f2mlv5
-	YHqQRjOc0+kebaiTXisvOFjHJVUSH4XXCOHRAmepxivDvfrJaMBco8Z8DE8Ut/oTw41we286FlH
-	bzhZNAy+cMuUOIRy4Ix2NSyD1KY9WCrcWCSPY1wwY2l+LHNBE7n+pWfNB9vEQqs9GuK100tmWDo
-	Ac9Xav0s8ASSyWq2egfZ/BUPI3lf70y+dAFZpNa5cyk63pYQxz8caEUNJsztKLJI33zcFEUYq1N
-	iFI0OLjQsgf7MxHUiBQIDWq7luFgEXrizm/WBUgQfESB3jT5CwxaMFW6I1WxbJURnWXiLznzxsX
-	ifRYxut14nKOv2kp1beFC7ftppYSvfW+nub4=
-X-Received: by 2002:a17:902:c950:b0:2ed:29a5:7828 with SMTP id d9443c01a7336-2f590d45354mr6738105ad.11.1797663715462;
-        Fri, 18 Dec 2026 23:01:55 -0800 (PST)
+        bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
+        b=rdkBecs/fIY2Y38kX8F4VexahJ1wciAdsRItvgYYAC5rNBs5VyUK0M70KmIowWV2nL
+         e3UCOczM+k97xr6xMNq4J3LRf6yup4ngWrYZpshoZvbfTQfvnTALoBna4mvhLEEAsxga
+         RQZiUYLxgt3nfJGEkWQhLRW8p1bhLJSHGSrm8BdknOnXbnPd9FblbngHH2RvFpm/lTHC
+         tQ4+mgeKhScSdmFYcYjJ/NXPLZpUr2um88Hz2mDmCOk+hjil4FicGEubC4OcSgywUlnx
+         tZ7iVUBobs8+KeYRcRu3MPImMvcyeKbP6l9xR60jHiAtHulburaGSp5hZ1Usdkg+7JXW
+         qtOw==
+X-Forwarded-Encrypted: i=1; AL+hErGT+5IpyYXyZlNVa7PcwFMxZ4k4vP59uQ5j25bG11pxm4rN8UOWWr3U9/uatSw069YEVyMCgV8Ii834o40=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEouKNZcriKrq0BetwQ3yLDmNvtUVgHcFPQHqHNsiVHq4RkXC4
+	52HVRuKwU/ukFrGLN+GsN5SOUN4Tw4GEHnZ8Nfawmrwq6lVKIR8bVmL7yDhUxu6pG5w=
+X-Gm-Gg: AZFdTZe0Y0q7JPKlC2ivS6tlFjYGPMTpS4IZR5JSq+nUKpDDBvnAov1Yj6R+bFqHBLi
+	UiVZHG7QjLIizl+2cd2EAPfC9ph1B7iFXmTp8ylXzVaKJxt5iVdZVM3BJBPFm5f7WyPjQrHPB0N
+	QTA4yyabc1fjQi5hYd5N0oKjs3IzAwpi/DB3dcQGij344WN3YTilrEsyHkH8q7szx//Iy9387SI
+	/d1FKxO/t1/BjMRkSQ6l3teqPgs7eB6fglbKDSAkHSMq0qCNsPRYS9qAN4BIVHGs6dR5kd03sIG
+	cLX+9GcUg2JZsOuMPVxHIU5yDaHqT5mk7IgHMyknMcpZCjhcZaKH5KrPru3K6oGW7jLk+jW58NW
+	q5cKZQLbIxcch5Su0l1KCgRn4SUwVvfi/LUlfZ+rauQ1pcyrGYtGOqrg3dSlMo6WRsy+g/8dO5y
+	F727mC3fM0ORw1eOa/n3132aWFS/ZmM9F14a5BFTwDWz5IUuhoMFaeqVgrAO3SNI7OzgyupAuGT
+	b6pFGgpNyIJsghbJaenjrBFsyDg3jwxDvKKWkq+3BJqraYlwrexMiTUDW3G55kYFSK1BhKb2BNT
+	2sk5mMOFGHOteE9NvAls4AChVz13XM0qWmaPgr3Ff3ZKt+JKb72aW4HP8GJyE29XA/bTG6X7ED3
+	Of6c8XykB0A521fpOvbKGtjM7F4dsb7ghXNtM
+X-Received: by 2002:a17:903:13cf:b0:2f5:63ca:fd98 with SMTP id d9443c01a7336-2f58cfdad9bmr6264455ad.65.1797663716456;
+        Fri, 18 Dec 2026 23:01:56 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
         by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm1470165ad.1.2026.12.18.23.01.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:01:55 -0800 (PST)
+        Fri, 18 Dec 2026 23:01:56 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -94,9 +94,9 @@ Cc: netdev@vger.kernel.org,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 07/13] net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
-Date: Sat, 19 Dec 2026 07:01:41 +0000
-Message-ID: <20261219070147.2228631-8-william@wkennington.com>
+Subject: [PATCH net v2 08/13] net: ftgmac100: Remove obsolete ndo_poll_controller
+Date: Sat, 19 Dec 2026 07:01:42 +0000
+Message-ID: <20261219070147.2228631-9-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261219070147.2228631-1-william@wkennington.com>
 References: <20261219070147.2228631-1-william@wkennington.com>
@@ -111,38 +111,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftgmac100_tx_buf_avail() reserves one sentinel slot, so an empty TX
-ring has at most (tx_q_entries - 1) available descriptors. Both
-ftgmac100_hard_start_xmit() and ftgmac100_tx_complete() require at
-least TX_THRESHOLD (MAX_SKB_FRAGS + 1) available descriptors to keep
-or wake the TX queue.
+netpoll_poll_dev() already drives all registered NAPI instances via
+poll_napi() (which serializes against napi_disable() through
+NAPI_STATE_NPSVC). Implementing .ndo_poll_controller by calling
+ftgmac100_interrupt() directly is obsolete for NAPI drivers and can
+invoke the interrupt handler outside normal IRQ serialization while
+also ignoring budget == 0 semantics.
 
-When CONFIG_MAX_SKB_FRAGS is configured to 31..45 (TX_THRESHOLD =
-32..46), setting tx_pending to MIN_TX_QUEUE_ENTRIES (32) via ethtool -G
-leaves TX_THRESHOLD >= tx_pending, so the first transmit stops the TX
-queue and ftgmac100_tx_complete() can never wake it again.
+Remove ftgmac100_poll_controller() and .ndo_poll_controller, convert
+the RX loop in ftgmac100_poll() from do-while to while, and guard
+need_mac_restart on budget > 0 so netpoll's budget == 0 calls only
+clean TX completions without polling RX or restarting the MAC.
 
-Reject ering->tx_pending <= TX_THRESHOLD with -EINVAL in
-ftgmac100_set_ringparam().
-
-Fixes: 3948b05950fd ("net: introduce a config option to tweak MAX_SKB_FRAGS")
+Fixes: 030d9828703e ("ftgmac100: Add netpoll support")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/faraday/ftgmac100.c | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index dde3ebe055627..0801fade5ec29 100644
+index 0801fade5ec29..41b6a5e5e4dc6 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -1194,6 +1194,7 @@ ftgmac100_set_ringparam(struct net_device *netdev,
- 	    ering->tx_pending > MAX_TX_QUEUE_ENTRIES ||
- 	    ering->rx_pending < MIN_RX_QUEUE_ENTRIES ||
- 	    ering->tx_pending < MIN_TX_QUEUE_ENTRIES ||
-+	    ering->tx_pending <= TX_THRESHOLD ||
- 	    !is_power_of_2(ering->rx_pending) ||
- 	    !is_power_of_2(ering->tx_pending))
- 		return -EINVAL;
+@@ -1320,15 +1320,17 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
+ 		ftgmac100_tx_complete(priv);
+ 
+ 	/* Handle RX packets */
+-	do {
++	while (work_done < budget) {
+ 		more = ftgmac100_rx_packet(priv, &work_done);
+-	} while (more && work_done < budget);
++		if (!more)
++			break;
++	}
+ 
+ 
+ 	/* The interrupt is telling us to kick the MAC back to life
+ 	 * after an RX overflow
+ 	 */
+-	if (unlikely(priv->need_mac_restart)) {
++	if (budget && unlikely(priv->need_mac_restart)) {
+ 		ftgmac100_start_hw(priv);
+ 		priv->need_mac_restart = false;
+ 
+@@ -1725,17 +1727,6 @@ static int ftgmac100_set_features(struct net_device *netdev,
+ 	return 0;
+ }
+ 
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-static void ftgmac100_poll_controller(struct net_device *netdev)
+-{
+-	unsigned long flags;
+-
+-	local_irq_save(flags);
+-	ftgmac100_interrupt(netdev->irq, netdev);
+-	local_irq_restore(flags);
+-}
+-#endif
+-
+ static const struct net_device_ops ftgmac100_netdev_ops = {
+ 	.ndo_open		= ftgmac100_open,
+ 	.ndo_stop		= ftgmac100_stop,
+@@ -1746,9 +1737,6 @@ static const struct net_device_ops ftgmac100_netdev_ops = {
+ 	.ndo_tx_timeout		= ftgmac100_tx_timeout,
+ 	.ndo_set_rx_mode	= ftgmac100_set_rx_mode,
+ 	.ndo_set_features	= ftgmac100_set_features,
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-	.ndo_poll_controller	= ftgmac100_poll_controller,
+-#endif
+ 	.ndo_vlan_rx_add_vid	= ncsi_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid	= ncsi_vlan_rx_kill_vid,
+ };
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
