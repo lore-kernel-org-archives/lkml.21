@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638918;
-	b=NLfiEL6dgtcGHNYyNdIPEnli5rg6o1FqCblBemxD8d4sJX/Jq3Kx5HiMPxW+nSF6633p
-	 nMnCLvtjV8pdxORRSJy452w1Qm1HCIfWE9ccxZDRAXdOBwwco+znS26p4B+VxiBJWv2kE
-	 ajIvCc6gaelCGKDz946NQIL8sMF3LaqVWJoI0V9Mq1XOD/m3i1K0HxwCKFT86yIzdsQlW
-	 VFvXHwWX09ENiesL5BdzZh0f8H9G8zzV+x69jGtU5i+ElsMvZ4rM7CGlRxSVjh5q3LmmH
-	 HpIrkSsO+ZcrHyXW8QhLz9B0ct5/VPhx4lNgOzBM9fO6C0dNegMK+Py8uzQd94X3nfQ==
+	t=1797638919;
+	b=HN9OqlOil0qnPq92Mh7OchYpm98jCRlYSfD4vBpKFiRWWxgkihfXS18w0v70CfUVRV+8
+	 7GsYIZx4rWnX/fSjiN0AkixHSUQJQ3zcNNDuR0vpKcm2dTKzhehzjK1007oh1xxm8zTf8
+	 hLbdZZ/ZHTnKLW9IqKxm9MPQlOMrpsnwsWxvm/7YQ0yoNQgrZp1U5c3bf5TRkAVtTZ9wL
+	 qHMw+unzu/sNe+mgVYVPL4sY9Umzy6vQu3F6TlgugADfPURm12/6Meo/t147EDP0E+TMh
+	 fMlQHxVkFiIoFpQdQN3o5B5Ix8ZHtWBs0r+8YWjOLX9dKqJqTHYDoXvsjVYiMHQjlAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638918;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=JfqJBbQhOayp3H0o4+XcpzTjmzjD8S9WPVTQxDiI+Pc=;
-	b=dULs7H2NWEZtpcnjIUqnYFBqZ+ZA4o+pHMK+iR6PX30Zu/5pgsVcPOqS4z9+wdjmzcYF
-	 aEw1cRc8RIi2lWmcVn52FI4gWpDY+eQjQU5elATPAyBvblR5ynvkW4vLzFdBeNJXuw/34
-	 cvMUiB9dfzmJLdPzyXgBlUzkBIjGT9S7r8had1EtRolPougFRIvFX8gM8dubJMIG3C+T7
-	 PMVnqG8/O4f8O7PPMwAOaJKuibNXALSfT+5PdFlbza+UiFMpVKVOzcVUciNDOXmux4jeV
-	 vx42CrD5Jzhn1h/E5v55fUrHQrRCtngChfd4+sLfQZoITtXhiW7dYJLnWJE8B5nahaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638919;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9vN+mC6bkG9a1pVhzWv3dATTYZtWYn0MEEkbQHLIEUw=;
+	b=oiKR4A2eIgPO9MReq6lBcrei2l709hy1QX4wRF3KEtTXgyi7xvW7gDQQckLXXq+iOY7a
+	 CngwSyDRF9afVqSEXmhjiV2O2iufWJyysBj0Eq0uFfSOQutSrhGztCZGmlL+0pNMPtOHz
+	 tgDGkpdvMweV5yrs7mH9DDaasfhKnkPeGEqL4eivDOYEshfj8bxyhOYEN9KBJjCthhjry
+	 8Sw+5mjlHO4gzIY/xFVEIk9UI8vg6lSnN61DjZiH/7vMDAVaUkXdGUVjDr7eWipoBYrDC
+	 3TX+lyaWWQFtodyjh3nR5qn+BED51fy5xkj8UD1uGshtBr2v1Noe/D/Keb8IGtigy0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATYBz+SP;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=6bit.com;
+	spf=pass smtp.mailfrom=6bit.com;
+	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU;
+	arc=none smtp.remote-ip=66.228.49.9
+Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81D5606A32D;
-	Sat, 19 Dec 2026 00:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81D5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87060606A32E;
+	Sat, 19 Dec 2026 00:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87060606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATYBz+SP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797638918; x=1829174918;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=JfqJBbQhOayp3H0o4+XcpzTjmzjD8S9WPVTQxDiI+Pc=;
-  b=ATYBz+SPJ5WpaxShTMq15fNLqHOlXHB3PFAYeKz/rU9l/7EF04wsVWf1
-   vhl0/X5zBAYya806R3fl1Raxt3m+GIoRqiFtHAUwFFHKaIICBYtmo3zEL
-   JOfBT5vDg8M1fB98EnlPfo275WKLZdSkp4D0E6GL6QMXPkEG6HVnG+bVx
-   /J6hAYXrl5By9XhccCwbW00xdr0pdGnnM8fwViE3aCOa6FkzvgxSmYiIQ
-   4x5eMQ4vJ4MbbPqGELFgEiqi4qETi0WW+oyLKMNJTES1Xodkw83wzhInv
-   sDkE+TLWNZ3x/CF+yevrGSr3RcFbSr1sE6991A2lp+JkQbcJa90gmE9gM
-   A==;
-X-CSE-ConnectionGUID: moKi3NevTO+Ojrrla12B/Q==
-X-CSE-MsgGUID: yYj65+2KS8W1mrAgRkypQg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6750469"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6750469"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:37 -0800
-X-CSE-ConnectionGUID: i2ZWX3XxSbS9kTGkat9YiA==
-X-CSE-MsgGUID: luyGBhyyRVexIbdzacDxEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18289054"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 16:08:30 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Basavaraj Natikar <Basavaraj.Natikar@amd.com>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, 
- Jorge Lopez <jorge.lopez2@hp.com>, Kees Cook <kees+treewide@kernel.org>, 
- Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Mario Limonciello <mario.limonciello@amd.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- Muhammad Bilal <meatuni001@gmail.com>, platform-driver-x86@vger.kernel.org, 
- Rong Zhang <i@rong.moe>, Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
-Subject: Re: [PATCH v3 00/10] platform/x86: Fix lifetime, bounds, overflow,
- and IRQ ordering bugs
-Message-Id: <179763890500.7007.328414563207302229.b4-ty@b4>
-Date: Sat, 19 Dec 2026 02:08:25 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU
+Received: from [10.0.2.178] (unknown [129.222.101.30])
+	by mail.6bit.com (Postfix) with ESMTPSA id 390A194618;
+	Fri, 18 Dec 2026 17:08:31 -0700 (MST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
+	t=1797638911; bh=blOocCMBnRV8moNpmtmYPmBmg1QaknCwrf2txNDzBR4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SjEITrgUhW8zg5kAnuLD/CMAp0RB9BagJ/IGPDARCGroZ95woezB+hLWiWI+P2k1X
+	 OUULtBJyHME65VW42G10h+OEwKKK5iirgOsahIgJMKrnb1uq6w5NqcUFwJgaAS3ZzL
+	 KKEJpDwdot5nH8Hf6Cb5OmJTOvD4zFf9FrngeQI4=
+Message-ID: <23b1423b-539c-4ca0-bd9f-29efb8332f40@6bit.com>
+Date: Fri, 18 Dec 2026 17:08:30 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,63 +53,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217113809.20630-1-josh@6bit.com>
+ <ayVtNeVu4jqQHAhr@google.com>
+Content-Language: en-US
+From: Josh Perry <josh@6bit.com>
+In-Reply-To: <ayVtNeVu4jqQHAhr@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Wed, 16 Dec 2026 14:55:42 +0000, Lee Jones wrote:
+Thanks Dmitry,
 
-> These issues were reported by Sashiko.
-> 
-> This v3 resends the full ten-patch series as requested by Ilpo Jarvinen
-> so the entire set can be replaced cleanly with all collected review tags
-> and the latest hp-bioscfg review feedback folded in.
-> 
-> v2 => v3:
->  - Rebase onto latest linux-next
->  - Collect all v1 and v2 Reviewed-by tags on unchanged patches (Mario
->    Limonciello, Rong Zhang, Muhammad Bilal, Hans de Goede, Mark Pearson)
->  - hp-bioscfg (patch 4): also bound firmware count by LOG_MAX_ENTRIES
->    (254) per Muhammad Bilal and fix Fixes tag to point to
->    surestart-attributes; drop prior Reviewed-by tags following rework
->  - hp-bioscfg (patch 6): express alignment and read width using
->    sizeof(*integer) and a u32 pointer per Muhammad Bilal; drop prior
->    Reviewed-by tags following rework
-> 
-> [...]
+On 12/18/26 12:54, Dmitry Torokhov wrote:
+> I guess there is already precedent, but by relying on netlink you
+> confine whatever solution you build to only work on devices that report
+> LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
+> some of x86 Chromebooks and Android tablets that report SW_LID through
+> other channels.
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+I apparently whiffed this one good looking for a way to get this info 
+from an unprivileged user, and it seemed like parity with the power 
+buttons made sense without knowing of devices that ship it outside ACPI. 
+After doing more research I found that logind ships these events on the 
+system bus, so I'll go that way instead.
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+I appreciate your time, please consider this patch withdrawn.
 
-The list of commits applied:
-[01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
-        commit: d26190e4cf056ce2256516338253a443f27613c3
-[02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
-        commit: 29991c4417d29b7c3ececcdc98803951389890fa
-[03/10] platform/x86: hp-bioscfg: Propagate negative instance ID on attribute store
-        commit: 330dc5bf003412dadff81cc2a4e613c9c8b12486
-[04/10] platform/x86: hp-bioscfg: Avoid integer overflow in audit_log_entries_show()
-        commit: 00aa89c91a39495040baeb623cb73a09c883246c
-[05/10] platform/x86: hp-bioscfg: Store sysfs kobj only after sysfs_create_group()
-        commit: cde14f9b4a507a5011290ae605d668f0be59a72d
-[06/10] platform/x86: hp-bioscfg: Account for alignment padding in hp_get_integer_from_buffer()
-        commit: 6e3b7498bbb079a2955cac9b86365bc070ad8c28
-[07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
-        commit: 58c3ecce9f2ef815caf4651fe2a7c20baa4c007d
-[08/10] platform/x86: lenovo-yogabook: Request IRQ after yogabook_probe()
-        commit: d5097945ff7e7a6046ea718df2ecf10845d7df66
-[09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
-        commit: 967d1e5f2d6143ff936e339d760ed677a8d1d01d
-[10/10] platform/x86: x86-android-tablets: Put local pinctrl on error in Lenovo codec init
-        commit: 4962d79f7da3f4f68fe82d4223544bd28cb3e1fe
-
---
- i.
-
+Josh
