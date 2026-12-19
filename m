@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797640067;
-	b=eD6oUJ7j+9iVipZacSDUYCgSNhQC8NVgEN8iaBtrxP4ylFaHwyvdz56rK908GLvCtOyS
-	 JDM1NwxEgsrFf+89npAC0+deOe4BK4CtL8x+GgxvCe6I9lzKNkWAVA06Zqxc4gFtcQgG3
-	 Llz6mfsHrOCpZo5BybE5O2nH2Sndj6cjtL8oCadHnw5QW6cQKzAknimx9ISJPunY/zRpg
-	 y50QE/gMQQEL5o1eVeVTXnNUpSvsxiG437OsJ+XOxtLRgN4bcpdc9/71rcDB66d+d0Iy7
-	 WfA6Xt/Kq7C+1uHqJ04Ia4GDOvsr0gvdI/IgkqwnCZAzpJdbmn0n0zDBLp9ZHaP4/3A==
+	t=1797640236;
+	b=Qc9DgQFnSo2XTj4Z/BBpWwam9kBf5KAKgyrgyKGQWhkRFQM8L9XLzAMqdfeZhqv759HY
+	 XmbzwWVkyw92ywQnRHnHY/d6DMkr+XIICKvonkq3BsJAH+OoZVRRRadmcjTn1FDxA3de3
+	 jgptee4H+75OqlH2w08MnZ8DDv2bBgcX6jW/D1NiBZi71Wq54nlUrYA9ew3bKUzKUTQfL
+	 YhDZqJmd79njpBmAZPPJXtBOeF30f7/GBaTxR4xPWEMV44T1gvhSnv31R8IM8B4xwg5YR
+	 6LEGijyLvwt5kehJEjG1I0AyZKFwa04IDhFxYQYKmbFtA/5EW/6jlpd8RcO1VMoL2Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797640067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797640236;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TTzoZYoNbtE2B/Rs49cQCgJCHtlNg9tsJLcTB2nZljM=;
-	b=AxZhQfywlisNm1j7AvVEndRX7X+iBCOe33TIcdl1Fhxytq4/ljShGGe0OxO7bvk69tjo
-	 sgJLBZGjLkpKhxXaeK50XmEBv5xIMiU3gTScCoI6UFD/bELdpxeTXt5YEECI6/5GLWzRr
-	 xeswbs2RX0AARCRW4tIVgeESSkeTVwZZeaQVAzOs5wsT5wx4d97tnHDckp2WMMkUDsR5a
-	 P+cCIVRDl/11cOIMQ+0ydzer+mkLEaQ/dvcDCoBVv4jeU7LV+cJiaT04J10pVfGwDoGQ7
-	 PAobXFD2XpzsChv0Pd1HrXEt7IO/2BLK+oaXI29dSJd3jmvF0uBirAD0Tg5OydWhVKg==
+	bh=urtn0kOX6lIz1xcf0IdbijMPfmrBiNuT+9n6s/l0wu0=;
+	b=2iAYR8P8iKqaSIEDO2+GbLGN0S1H/Zk3joP3x+gSCBW3d9Omr+42bCG2tXZUXRCD3dJV
+	 n0Wwr/bHZnwM+MPKo5MfZoDDeOossIBHLbsSU/wKtfngi1mupt9IhQItJD6840XXHMR5D
+	 QhLOPl3VgZV+AXgz64npJiVVxbd9Jt4RtnLYRA9hmNMn8n6Ww4FrGGR3u8mV7ZhcAI1lG
+	 Q7tawScVvnZDKt044c3Wx4hCdOB2ym3xxV8bM3+zZ1F1gLRQpgdVudmssnM0mj+BESQ5E
+	 p1Dv06m53wqLujjiXnSjFeUm9uKKBYYeP+2tSmZkATl7em7huYnOHsTDEo/mGoKm7cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wxL+32e3;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wU1DLnFH;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526B2606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526B2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC05606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC05606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wxL+32e3
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wU1DLnFH
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797640064; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=TTzoZYoNbtE2B/Rs49cQCgJCHtlNg9tsJLcTB2nZljM=;
-	b=wxL+32e3JB2bwZCxkpZR9OMYh1k/sVL2HF9PoPERqnCCBua+sQM8WYw69fD5rD+MsldhY8cCbT77QZnPsHx34j4L6Cq0Jhcm37hYtn44VcvNi1nhS2ugs+zgPj1jFEQa4+STn4MIE8nCgzhlrqQgiHDceX2Fhjb1sryneRAAEkE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R551e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHfa8HX_1797640062;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHfa8HX_1797640062 cluster:ay36)
+	t=1797640227; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=urtn0kOX6lIz1xcf0IdbijMPfmrBiNuT+9n6s/l0wu0=;
+	b=wU1DLnFHbOTY7rR05NDOAndISoiihjwM/B5D9v5cDhJOSeDXITYQzyO/h5mY2GDUjgyWzoYbrBAEmYEtwuEklw6M/AvsjvUmDxml/iN2pfPTnoYLTt2j60/Lq7fKXJI8u320QAo/ZMtfe3wCmAbzOEEWk12+PeUJ13o4zmUlZec=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHfa9.o_1797640225;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHfa9.o_1797640225 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 08:27:43 +0800
-Message-ID: <656bbbf0-9c98-4862-bd3d-ad5ff9f1459f@linux.alibaba.com>
-Date: Sat, 19 Dec 2026 08:27:42 +0800
+          Sat, 19 Dec 2026 08:30:26 +0800
+Message-ID: <942a5905-90aa-4285-b54b-c75e9d8ad2a5@linux.alibaba.com>
+Date: Sat, 19 Dec 2026 08:30:25 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,127 +54,152 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 04/12] ocfs2: check the layout of cached xattr blocks
+Subject: Re: [PATCH v8 06/12] ocfs2: validate the extent list in external
+ xattr value roots
 To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
  Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
  linux-kernel@vger.kernel.org
 References: <cover.1797582668.git.siddh.raman.pant@oracle.com>
- <18578c063ca3379b67669d8cb1802123348e6ce5.1797582668.git.siddh.raman.pant@oracle.com>
+ <32efe1e2b61fdc8e0b3e48b4e24fa6db1cc778ee.1797582668.git.siddh.raman.pant@oracle.com>
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <18578c063ca3379b67669d8cb1802123348e6ce5.1797582668.git.siddh.raman.pant@oracle.com>
+In-Reply-To: <32efe1e2b61fdc8e0b3e48b4e24fa6db1cc778ee.1797582668.git.siddh.raman.pant@oracle.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/18/26 4:32 PM, Siddh Raman Pant wrote:
-> An inode's metadata cache records disk block numbers. A cache hit
-> skips the read validator, even if the block entered the cache through
-> a different path. In particular, an external xattr value is plain data
-> and reading it does not run a metadata validator.
+> OCFS2 stores a large extended attribute's value in data clusters.
+> After the attribute name it stores the root of an extent tree that
+> locates those clusters. The root has room for one extent record. That
+> record describes a contiguous run of clusters in a leaf root or points
+> to a child block in a deeper tree.
 > 
-> On a corrupt filesystem, an inode can point to its own on-disk inode
-> as its xattr block. Lookup then interprets inode fields as attribute
-> names and values. Another way to reach the same bypass is for an
-> external value and the inode's xattr block to share a disk block.
-> Reading the value first lets subsequent xattr operations use entries
-> that would have failed validation on a disk read. If setxattr()
-> reuses an entry whose value size is zero but whose extent root still
-> claims allocated clusters, resizing can fail. The error path assumes
-> the old size was nonzero and hits BUG_ON(!orig_value_size).
+> The root can fit in its block even when its on-disk counts are wrong.
+> l_count gives the root's capacity and l_next_free_rec gives the number
+> of records in use. If the latter exceeds one, getxattr() can scan past
+> the root looking for a cluster. If one record is in use and l_count
+> is two, the allocator sees a free slot. Growing the value into a
+> second, noncontiguous run can then write an extent record past the
+> root. If the root ends at a block boundary, the write goes beyond the
+> buffer.
 > 
-> Reject a pointer to the inode itself and check the block layout on
-> every xattr block lookup. Keep the layout check in the disk validator
-> too, so a malformed block fails before the read can mark it cached.
-> Keep checksum verification in the disk validator because a dirty
-> buffer can carry its previous checksum until the journal freezes it
-> for writing.
+> Validate both counts before passing the root to the extent code. The
+> single slot is in use when the value owns clusters. Check the depth
+> against the extent path capacity and require an interior root to have
+> a child record and a pointer to the last leaf block. Inode deletion can
+> journal a zero-length external value after freeing its clusters, so
+> accept its empty root with one unused slot.
 > 
-> Fixes: 970e4936d7d1 ("ocfs2: Validate metadata only when it's read from disk.")
+> Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
 > Reported-by: Sashiko AI <sashiko-bot@kernel.org>
 > Link: https://sashiko.dev/#/patchset/cover.1796465362.git.siddh.raman.pant@oracle.com?part=3
-> Link: https://sashiko.dev/#/patchset/cover.1796629656.git.siddh.raman.pant@oracle.com?part=7
 > Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 > ---
->  fs/ocfs2/xattr.c | 38 ++++++++++++++++++++++++++++++++------
->  1 file changed, 32 insertions(+), 6 deletions(-)
+>  fs/ocfs2/xattr.c | 67 ++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 67 insertions(+)
 > 
 > diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-> index d9ce7a79a92f..3b895e26cb2d 100644
+> index 724c6e2a9d4a..2c8a06c6f1bf 100644
 > --- a/fs/ocfs2/xattr.c
 > +++ b/fs/ocfs2/xattr.c
-> @@ -416,6 +416,8 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
->  					     size_t region_size);
->  static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
->  				       u64 blkno);
-> +static int ocfs2_check_xattr_block_layout(struct super_block *sb,
-> +					  struct buffer_head *bh);
->  
->  /* Read the xattr bucket at xb_blkno */
->  static int ocfs2_read_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
-> @@ -497,7 +499,6 @@ static int ocfs2_validate_xattr_block(struct super_block *sb,
->  				      struct buffer_head *bh)
->  {
->  	int rc;
-> -	struct ocfs2_extent_list *el;
->  	struct ocfs2_xattr_block *xb =
->  		(struct ocfs2_xattr_block *)bh->b_data;
->  
-> @@ -514,9 +515,15 @@ static int ocfs2_validate_xattr_block(struct super_block *sb,
->  	if (rc)
->  		return rc;
->  
-> -	/*
-> -	 * Errors after here are fatal
-> -	 */
-> +	return ocfs2_check_xattr_block_layout(sb, bh);
-> +}
-> +
-> +static int ocfs2_check_xattr_block_layout(struct super_block *sb,
-> +					  struct buffer_head *bh)
-> +{
-> +	struct ocfs2_extent_list *el;
-> +	struct ocfs2_xattr_block *xb =
-> +		(struct ocfs2_xattr_block *)bh->b_data;
->  
->  	if (!OCFS2_IS_VALID_XATTR_BLOCK(xb)) {
->  		return ocfs2_error(sb,
-> @@ -613,12 +620,31 @@ static int ocfs2_read_xattr_block(struct inode *inode, u64 xb_blkno,
->  	int rc;
->  	struct buffer_head *tmp = *bh;
->  
-> +	if (xb_blkno == OCFS2_I(inode)->ip_blkno)
-> +		return ocfs2_error(inode->i_sb,
-> +				   "Inode %llu points to itself as its xattr block\n",
-> +				   (unsigned long long)xb_blkno);
-> +
->  	rc = ocfs2_read_block(INODE_CACHE(inode), xb_blkno, &tmp,
->  			      ocfs2_validate_xattr_block);
-> +	if (rc)
-> +		return rc;
->  
-> -	/* If ocfs2_read_block() got us a new bh, pass it up. */
-> -	if (!rc && !*bh)
-> +	/*
-> +	 * A cache hit can return a block previously read as external value
-> +	 * data. Check its layout before interpreting it as xattr metadata.
-> +	 * Only verify ECC on disk reads because the journal updates the
-> +	 * checksum when it freezes the buffer for writing.
-> +	 */
-> +	rc = ocfs2_check_xattr_block_layout(inode->i_sb, tmp);
-> +	if (rc) {
-> +		/* The block may later be allocated to this inode. */
-> +		ocfs2_remove_from_cache(INODE_CACHE(inode), tmp);
-> +		if (!*bh)
-> +			brelse(tmp);
-> +	} else if (!*bh) {
->  		*bh = tmp;
-> +	}
->  
->  	return rc;
+> @@ -265,6 +265,61 @@ static int ocfs2_validate_xattr_entry(struct super_block *sb, u64 blkno,
+>  	return 0;
 >  }
+>  
+> +static int ocfs2_validate_xattr_value_root(struct super_block *sb, u64 blkno,
+> +					   struct ocfs2_xattr_entry *xe,
+> +					   const void *value)
+> +{
+> +	struct ocfs2_xattr_value_root xv;
+> +	u16 count, next_free, depth;
+> +	u32 clusters;
+> +	u64 last_eb_blk;
+> +
+> +	if (ocfs2_xattr_is_local(xe))
+> +		return 0;
+> +
+> +	/* Name/value pairs need not be aligned for 64-bit accesses. */
+> +	memcpy(&xv, value, sizeof(xv));
+> +	count = le16_to_cpu(xv.xr_list.l_count);
+> +	next_free = le16_to_cpu(xv.xr_list.l_next_free_rec);
+> +	depth = le16_to_cpu(xv.xr_list.l_tree_depth);
+> +	clusters = le32_to_cpu(xv.xr_clusters);
+> +	last_eb_blk = le64_to_cpu(xv.xr_last_eb_blk);
+> +
+> +	/*
+> +	 * OCFS2_XATTR_ROOT_SIZE leaves room for one extent record after
+> +	 * the header. An empty root keeps that slot available for growth.
+> +	 * Once clusters are allocated, lookup needs the record to find them.
+> +	 */
+> +	if (count != 1 || next_free != !!clusters)
+> +		return ocfs2_error(sb,
+> +				   "Invalid xattr value root in block %llu: count %u, next free %u, clusters %u\n",
+> +				   (unsigned long long)blkno, count, next_free,
+> +				   clusters);
+> +
+> +	/*
+> +	 * A leaf root maps the data directly. An interior root uses its
+> +	 * record to point to a child and tracks the rightmost leaf in
+> +	 * xr_last_eb_blk. The root itself takes one slot in an ocfs2_path.
+> +	 */
+> +	if (depth >= OCFS2_MAX_PATH_DEPTH || (depth && !next_free) ||
+> +	    !!depth != !!last_eb_blk)
+> +		return ocfs2_error(sb,
+> +				   "Invalid xattr value root in block %llu: depth %u, last extent block %llu\n",
+> +				   (unsigned long long)blkno, depth,
+> +				   (unsigned long long)last_eb_blk);
+> +
+> +	/*
+> +	 * Inode deletion can journal a bucket after truncating an external
+> +	 * value to zero. The entry still has a root at that point, and
+> +	 * truncation has already removed all its data extents.
+> +	 */
+> +	if (!le64_to_cpu(xe->xe_value_size) && clusters)
+> +		return ocfs2_error(sb,
+> +				   "Empty external xattr in block %llu has %u clusters\n",
+> +				   (unsigned long long)blkno, clusters);
+> +
+> +	return 0;
+> +}
+>  
+>  static int ocfs2_xattr_bucket_get_name_value(struct super_block *sb,
+>  					     struct ocfs2_xattr_header *xh,
+> @@ -1180,6 +1235,11 @@ static int ocfs2_validate_xattr_entries_flat(struct super_block *sb, u64 blkno,
+>  			return ocfs2_error(sb,
+>  					   "Invalid xattr in block %llu: entry %d value is out of bounds\n",
+>  					   (unsigned long long)blkno, i);
+> +
+> +		ret = ocfs2_validate_xattr_value_root(sb, blkno, xe,
+> +						      (void *)xh + value_offset);
+> +		if (ret)
+> +			return ret;
+>  	}
+>  
+>  	return 0;
+> @@ -1301,6 +1361,7 @@ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+>  		size_t block_off = name_offset >> sb->s_blocksize_bits;
+>  		size_t block_offset = name_offset % nv_limit;
+>  		size_t value_offset;
+> +		const void *value;
+>  
+>  		ret = ocfs2_validate_xattr_entry(sb, blkno, xe);
+>  		if (ret)
+> @@ -1327,6 +1388,12 @@ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+>  			return ocfs2_error(sb,
+>  					   "Invalid xattr bucket %llu: entry %d value is out of bounds\n",
+>  					   (unsigned long long)blkno, i);
+> +
+> +		value = bucket_block(bucket, block_off) + value_offset;
+> +		ret = ocfs2_validate_xattr_value_root(sb, blkno + block_off,
+> +						      xe, value);
+> +		if (ret)
+> +			return ret;
+>  	}
+>  
+>  	return 0;
 
