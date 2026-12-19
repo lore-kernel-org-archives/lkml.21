@@ -1,106 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797653864;
-	b=EKNo0q28OpC96bGM4624iPOmqd7VcY47OnyHgB6ru+mejeXizXgukSWM3M75bit3iiXE
-	 2uzv0G8j1x9CKUs9olfXG7pW+iNQ/roUNYXU1KXMvyANYvhVuUNPZmHb5XZ2gnZJu9hYu
-	 w9a+iC7TeiJTF4tLENidlmIhVUYodI2qDrwqWsO7YZNBmuFvUQcdgjO2VeAjxwcyUK6Jd
-	 AQkkxN44sJVc+LEYbw7pWExVif/x249m3dv527u7iLYsPvYBk2t6yjXOT4ua0oZ096820
-	 8gGgJc9QJkjIoRyhnZT1LCTYyRKTxeVt0TostCVF/3g5EkWfmGLkXeoocQlKWnDwzxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653864;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
-	b=mLmWYMw0Bk1fQf6W8MbJuQNw8H2/VzAMXsFKsvOB83ssejDvvx+YwyrgMspGIoUKZ1yG
-	 GKsSGOc6+r2deUg+K0jRnleU+0rpzZyYc+MNpsx+fTp1A5EheqqLGetKDc2nBiwC7Q96J
-	 zEYoifcZ5qRGVJVrzAB/Hr1WRaeSc8pyIb10EJTrZi37IPjhXB904N1keCEgyKRiTQgoo
-	 QzHWZjKBTXIg3/8sOH58qfxCR94QyD/zJXtZn2qg+mjwPLZQrtCktKgp7X4HbouXkT7EJ
-	 X3N6F2CKiC0Ab3dfwhcPezsU2Y+P5ugdvZHeGPaAcSJJ92SgZi/gc8HUAqi/6BMXAow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="FBS/t/pi";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797653866;
+	b=UqthgfTOAfwITWvLDbHFJ7eoW43R8J9zkch5A54i43a9C264JgnL/3f3/05foL5WRPrd
+	 YCt3z8UAXkTTtwBqz/c1Qs9LAN07PlEHMlq+09H7NjWMLc1MR9rIymVO7MaQdOqFJYxeA
+	 gvNUr8jm0SiebjC3mlO4GALHo9NfFPGGSWPyCKc82mAzFsWPYorUbOJNfwN3OILdmDXFl
+	 ZY8XJ6qISYfL2QNf9caILwO+Tg2CT04N8Uh83dLjJBlrqClgb2mfmGATNasYeTnEWt9gD
+	 Hf3Z6s++c1shXCVhZ0luVpoAcP3aUNG8iGOpKfVqerwJ2YctMzs6qweQZMAfz0Ya8oA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653866;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=CjANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=;
+	b=UUpYuAP8YaV/lG0/QupwpYsGXpUmze/I22lb09m4Pqooc2n5Gg+05o3KVYI1WopTidCw
+	 pyV4MevzvdLc/bzQLjUlz+oG+yHSoi9uGD7KbKYmByE1FI/sE9LaEkxqOHsVDUwpv9VQE
+	 4dyfYAHAC6ok/nVKxCz3cNx1lcIBgCVipdBrfj/hG+5NoGZAjPw0onfOnvajFnOM5Z+M0
+	 qcago5UMKdjLhW1jo4VVHg9Lib7KaHyMW4rJJlio3bcQQRyHLyR2Tzrh149CRmul+w12O
+	 6FNOV48BYHv73wmI5nk024bsGKU+MGPd9Jv9O0eHB82z/IL6i6hmWohjiQAexOT95gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A893B606A32F;
-	Sat, 19 Dec 2026 04:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A893B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61443606A32D;
+	Sat, 19 Dec 2026 04:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61443606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FBS/t/pi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MATUqGhyBvjA+8mpeNcUQhgoe9GvgrLRFrXwPcTbVmKuIpXe2f7BEB8RiJFiECJ2cofHIn7XhJG0qVEZ3XpFwRgE6We5aav2SWJ1kTn57NqMu2prH4NviCskcZrEvPGKk8KMXgaTqr0kZnmq0bzeN+gPMA2uZQBATWWjl1z+pOFQWULOoxK2RQi9Mf7p8z6CAJ8YzfJGGkKHkNImqsF73QLA0pcgbvZcS+WOBVA2zAQfQ8acpI4Z7XsE8A4aTPPpJ4/YQtVq2x/QvsavJIWHDKlPQNy8MG876rBA9ExUdt58ok9HwtCb4EUvh9OernMbIiljhd2EDU0bcmZgst3RKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
- b=iG3LDDk99fxC6+4JPp2OXZ+w1HsdR8UN01/z5qiU09nD5LiCm9GiWQOEoRvRuImrB/5y641NABk7Y1z/SnuL0K7yMxvA23sg8DyDMZrjAtqErgZzXHOC81FqDrhQOuTDjgjbami8P4dXYJET6BmJZS4JbAb6kYs9Pv9azItGZfrJWYF4YNorikEfTAig6mgFSFgGX0Yu25suPCnkt4UsBCwZmvUOMXvKUySGQINDnOSdNXnWu8rtXzVuN2lFWfwgqOrmGnKlIryRX5+OG4bVkzCRcEqS48apTobWc3ef2uHJK8J++IXh7tcSGubdd5WXXpvj2mm4LRbCspIDu8zATw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qL2EQBe5zfCtgCNRPOb9ruRfCcPT8eUAI8FhiYJdq10=;
- b=FBS/t/piMRVCsaUq6oyQv4C35P5WBgrJiQtPL4/6p2kROhhGJQMkRaOn8kS9VNSwa0p7d6cd1ozslFxqDiz4Q21Er3qkqrShjU1tGdu32QW+0cjkBFpZe7v+fVNzRRxud5fwQEraKtzKPBPga50fKxma4nuaQkYMR4EzNCaxbcCRe17RQziTG5MPXDGZFe9ZvyKa0BnAsH5k9InlAIyum61kiKEKYpG/WF2VjQ7tR8m9JUhkPx1wm9aEUKpZ08Ai3ILj/wx3j77cs617DsCEPyBtmsYUsvECbOnatqkch3RkbJjgF/HrS67Qc9XXKD/yy2UT7NKUL9c2QhEY1xxKJA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY5PR01MB18371.jpnprd01.prod.outlook.com (2603:1096:405:3e3::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Sat, 19 Dec
- 2026 04:17:34 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.010; Sat, 19 Dec 2026
- 04:17:34 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
-	 memory
-Message-ID:
- <OS3PR01MB10251222A3F95BD099CA23FB6E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <graf@amazon.de>
-Cc: <fan.jiaming@hotmail.com>, <jaspwise@amazon.co.uk>, 
-	<mst@redhat.com>, <jasowangio@gmail.com>, 
-	<eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
-	<virtualization@lists.linux.dev>, <nh-open-source@amazon.com>, 
-	<stefanha@redhat.com>, <pbonzini@redhat.com>, 
-	<parav@nvidia.com>, <pasic@linux.ibm.com>, 
-	<linux-kernel@vger.kernel.org>, <airlied@redhat.com>, 
-	<kraxel@redhat.com>, <dmitry.osipenko@collabora.com>, 
-	<gurchetansingh@chromium.org>, <olvaffe@gmail.com>, 
-	<maarten.lankhorst@linux.intel.com>, <mripard@kernel.org>, 
-	<tzimmermann@suse.de>, <simona@ffwll.ch>, 
-	<dri-devel@lists.freedesktop.org>, <axboe@kernel.dk>, 
-	<linux-block@vger.kernel.org>, <pankaj.gupta.linux@gmail.com>, 
-	<nvdimm@lists.linux.dev>, <rusty@rustcorp.com.au>
-In-Reply-To: <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-	<OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
-Date: Sat, 19 Dec 2026 04:17:28 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0002.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:9::11) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <2efe4348-9051-4341-890d-c1942daa7e35@milk.local>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Cj
+	ANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=; b=Rmlet1sYIhAlz1isZy
+	1RAl/Y1q46HMQUXkT5rXblBERgvDb9xndyw0UaW8Bza1MAtzFjzb/YU6rTd8FAcl
+	y0Bpp3o8B3HR0sX7+tZ0+WFRb96UrZyNNqPWeVL98MCKGq9ZoSSsycmhdGYLDyQr
+	h362xb0jVpc6GN2oJm3STEERs=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD33wRMBSZrQqw0Qw--.21548S2;
+	Sat, 19 Dec 2026 12:17:19 +0800 (CST)
+From: Ziyue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org,
+	kees@kernel.org
+Cc: gustavoars@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
+Date: Sat, 19 Dec 2026 12:16:44 +0800
+Message-ID: <20261219041644.2148-1-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,259 +66,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY5PR01MB18371:EE_
-X-MS-Office365-Filtering-Correlation-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|55001999006|51005399006|24021099003|25010399006|8060799015|19110799012|6090799003|15080799012|5072599009|41001999006|22091999003|25031999004|24121999003|23021999003|12091999003|40105399003|1602099012|10035399007|56899033|440099028|3412199025|4302099013|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?cTh2cFZtTjFvSjhlSndOdUtKbGQvN2x3NFJiYXJXV3pvV0MrNXAvaXRORTNk?=
- =?utf-8?B?MmNBYTlNS1V6YzQ2Wng1cVVvSU9CV25CbXlaWk5JLzljMEVmRjZQNHZKditE?=
- =?utf-8?B?WFVkNVhyVHEySDFCaVRwSms5SWdMRUNZM0ZRY0Q2ZDJrSE1XamJacS9ON0dQ?=
- =?utf-8?B?K1A4M3RyaFR3SWxQQkZ1UTFWWWNKUTgzZklFVzNQcjI2cUFuajJ2MWxVT3Mz?=
- =?utf-8?B?cWZiM3h1MmVIeTdOckxOMk1lSXhrM2s1eldreGJMOEF3WUk1TXhlRXBaMS9S?=
- =?utf-8?B?eHNpcy9COEhPb3VnRDA2V3hNL283SUFoejdoSVlHeVY0TXN2V0IyazdUa2Ro?=
- =?utf-8?B?MVpvbXhRUGZ6d3RpNTU1YXhHNVNpZFNaWkxtUEZTZDdKczMrUkR4ZmplTmE4?=
- =?utf-8?B?WFFMM2t1TXFHaWg5aEhBVEhIU3dIYzdYMVJ6cU14U1ZWMkVydUtOWTFxbWZU?=
- =?utf-8?B?aDBVUzAxRmJTaHhLcFBJdXBpakZDQSt2c2hBV3pJaXFGd2w4Qk5XVFUvdjNB?=
- =?utf-8?B?bWd0bEZRcGs4UGFyNUNiZUpMSjhuYWhnaU05Z3B5dVU4bzRHckdzNUF0dFU3?=
- =?utf-8?B?SFBqTkdkWWlFZnMzQlg1U1E4QWZ6dGRXeFZuZTM1S2FiK1NjR3hNbXA2WDJR?=
- =?utf-8?B?M1ZhMWRiVmR1Y2hUYXBkcGNkVzc2T05Qc25NcDZCaWttYmZhRGxQTVZZUEJo?=
- =?utf-8?B?UVo1RHVQUXN6Zk56bWE3VFVYMzZxMWZzN0kwMHJISlhPaFQvZXUzNlRaRHE3?=
- =?utf-8?B?cmdxUStXTEdKaXJuSERHNGFqV1FDK1kvc2dYSjM0WW52SWEva0MramhDYjlY?=
- =?utf-8?B?Q1Btb1YreEZWN3Q4dHVpZFdML083d0c4MElPTlAvSWw3UE1PaFNhdzFZd2gr?=
- =?utf-8?B?bnBCd0xra0pVT0VXSk4wVEFISzltUDJadjI1Zng3ZHpMMzByS1REYk1HTmRj?=
- =?utf-8?B?bzNtNWVVQXhhV3ZGYXZIUzdqY0lzVHVnbS8xUFJKc1B4dllrWGhyNkJvcWxQ?=
- =?utf-8?B?bzZ6eUw3Q3Z1blRIYjlZTFI0L2NoY05vSnpMVHUyR1IzODBveDN1bmVxZW9J?=
- =?utf-8?B?dDRLZE9PU2IzalZKa2N0MG9hdEpibFF6cjFPY2pWQ0tRbnU5clo4bitVTmpp?=
- =?utf-8?B?S1F1RXpzallLdFBkeWFzaHQvcTBoeXFUK1JMVEVWaWZpRW5Oa3JNZWVxczRT?=
- =?utf-8?B?Q0RabndkcnNPVzM4U3pHUndwbzZ0VFAxenloZVRha2lQR1VXQlFteUZCd2tm?=
- =?utf-8?B?STk0SkU0REY5SHVOaTB2a0tnRFAweHYvazZHVmR6OVd3OGNDbjhTczd6dUNF?=
- =?utf-8?B?Q1pTem42RzdIdDZuSUgrWFJsb1N0bFh2eVdNU3lvc3lVOXNHd0NIQVV1UmxB?=
- =?utf-8?B?NWIyTXB5SDk3MmxQOEFsZUpRSkFNcWRQMjNSb3FEaThGRTFJY2lwRG1ZQldZ?=
- =?utf-8?B?ZVJVbUwvaHFNQVh1TElmcUVXbTVrUno3VFdQTTc3UytoLzZBNU1KMmJ6QnVw?=
- =?utf-8?B?N254MW8vanVRcUZlQUR1QzZrRC9xU3Q3dEphd1BERVBzVWhkTHZJdFNMR2dQ?=
- =?utf-8?B?RlpablYrUlUrODJhdTNTdkRxRE9QUHhDQ25USXpnd3BmazVpMzFEV0dDMXF2?=
- =?utf-8?Q?dl0LcEGRXx+ICHwUr+rShc8ORlaJotJYCzFvVp37CoJI=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cnJ5RzNyWllUYTVtVklzQTl1ay9Bdlh0TlR6dVZVNTRCcFUyV3VZd21OZ25h?=
- =?utf-8?B?bDdLMytDZktFbTk1bFhPQ0djWWZLajB1WTg4dVk2Y0lVZjhUQldKTnhHWWlD?=
- =?utf-8?B?Q29GR2tvNUZtOXdiVW0ydFBVOWJXY0UzQmU4dWphM1k0WTNjSjJOWjVEN1gv?=
- =?utf-8?B?WFNudWxBNmpDb0VNekpMU3BrWVVNdlBKQUMrVHFYYTNzNEpjeWZ1ZU1IM1gz?=
- =?utf-8?B?ZEtkQjlBMmtzcG5hZEVCTmJ5SUFBeW8zL01aZHdwRFVtbUpqS1pMVHJzLzdI?=
- =?utf-8?B?ZFdFOXY5WHBWdGFGRktWMUdZMnlWNzh6WjRhdTZCbW1xT1NTNGtxR0Yyekw1?=
- =?utf-8?B?RldDclNPN0ZNd0NValZ1OXNBcjY5OXhOSHVKZ0g0c1RuK2ZZVFRWT29mOFZ6?=
- =?utf-8?B?WWNFN3BBWkMzSC9JZkpaTlYzdzVIRmtHNHlsRGp5S1hhRFhWbHkyTU96U29m?=
- =?utf-8?B?Q2pLUUlmTEdPRWdYT0dwVjM0My9Lai9EOWxJWURjai9EK1J5eXhLOURzY013?=
- =?utf-8?B?V1QwT1V0UmZHdGt0ckJpR2MvNmdFTE9FVktQNU83c2hCNUlwTTBPdW5HMDdz?=
- =?utf-8?B?MzBWMGpoVGwzUWw1d21vTERTcC9KSWxHZkdHMGJ5eXIxTENlcHVSU0M4VmxE?=
- =?utf-8?B?cnhOMkhLOEVtaWNJcU5Ocy9GeDYzOWVtdFJMaTV5NHI4Rm5hUzFENWVZY0Jj?=
- =?utf-8?B?NFR4YlRGdTdwWkJKY2xDRk5xVlRTV0FVbEptOFdPc05NYllqSHptelJYRWVy?=
- =?utf-8?B?c3duU3NoeEpIZnRaV0E1cXMwa0dYQVFIM1BZLzR2OENmNjBEWU8zQnpjTWI4?=
- =?utf-8?B?S1lhbm1VcmpibDNMVkZGT2UyRWpaMFJDbHFSYVpQNE5Xak5neXpGSVJ6c1lv?=
- =?utf-8?B?M3lYQmJOYWEyaVdGQndPY1ZtazJWYTZWVFFLT3Flc1ZzRm1BeGUxb0xXUmJr?=
- =?utf-8?B?aTB6NXNKN1Q5bFMzcDJnZEoyQ1BYcEsyeHhoYWZmRHFER2tHaVk5SXRIZmJt?=
- =?utf-8?B?Y040UnpEcHJmZ0R0eFpxSmozNWNOMkpKN3UrdWZuS0FnVGFZMVgxMS95RTUv?=
- =?utf-8?B?RTdtZE1pUW1KOTNaL3djRmUzUXd1YnhZcXlZQ0JZZU9kTkhjWURwcGJhWHM2?=
- =?utf-8?B?cGUxOUxBeXJRTldYSHhYVGdzd0xHdEZLTG40d3dHcVlsRlpTNnRPRnZGdmVy?=
- =?utf-8?B?RjdHUTYyZHcvTFZzdTZCcmVXaHl1d0xTdnhWTVRKMzUyVmFRd1lhYUxMdUxr?=
- =?utf-8?B?RWt2NWkxc2RJREdCaURPOC82UmoxRWoxWVI0S2k5NjNBbllsenR3SGRHcnYw?=
- =?utf-8?B?b21SVy9rWitiTGE5OTlGK3JTcVlmUng2ek9DS3pYdGZaalNCdGJpVmI0b3hI?=
- =?utf-8?B?aGtuWThZTXk2QkJQdUlDQTNxTTlXd21pZ2NaWDFmdno3QmVubkEyaEIvSXdT?=
- =?utf-8?B?YW9jT0NycmNCa05yd3FxcUhGbUFqY0FsQSsxaDhaUXJvemFPdkpqcitlSzFq?=
- =?utf-8?B?TVYrcVZ0ZllTWm45SHRyUFRJUjhkN1d6cGtlbVY5eWFndWJETm1FRWRqUWRU?=
- =?utf-8?B?MVR4QVh2Sk1JaDRoZHlKaWYzYnlWcUtxSmpNTWdyN0w4a3Y1dmNVS3NqaG13?=
- =?utf-8?B?QVo3c3k2ajVOcW1SZmprZjBWYTdxeHZHbkFQWHFVT1puQWtZenorL3R1c2l1?=
- =?utf-8?B?WXJGbzFKMEd3ZTUxanlnR2ZVemtXeWF1UEQzV3hteDdyRTZGM3ZoOWtXVnBY?=
- =?utf-8?B?VEptMTR0NFZHZ1F6TW83alpaLzhVdDR6bGVMRlNJSURsSFpFRVU4N25OZm83?=
- =?utf-8?B?WkdIR2hQcWs2dU1NeWd0ZWhPQTMxUTA1b3M5eEo0aGI4L2wrMVNZckdCYlBV?=
- =?utf-8?B?bTZ4aSt5QVRrNmVFbzJpZy92dW9qZnlSY29PeHIrNVNpd2c9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: ebeca9de-46ec-4e03-08d3-08df5d8701dc
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:17:34.4924
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB18371
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD33wRMBSZrQqw0Qw--.21548S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW7Jryrtw4UJrW5urWfXwb_yoW3XrWrpF
+	srAry3GrZ8Xa47WF4jqw1kuF4ayFyfK345WwnxXw4a9FyUuFyUury5JryfJFWUKas7ArnF
+	yrZ5KFy5WFyqyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRijjhUUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9Q+42msmBU+EWgAA3B
 
-> Hi Jiaming,
->
-> On 18.12.26 15:53, Jiaming Fan wrote:
-> >> Virtio drivers use guest memory to back virtqueues and their buffers.
-> >> That means a VMM needs to be able to map guest memory. That is ok in t=
-he
-> >> normal virt case. It gets icky with confidential computing (where we u=
-se
-> >> swiotlb as workaround) and it defeats the purpose of isolated vhost-us=
-er
-> >> backing devices, because they end up with full RAM access to the guest=
-.
-> >>
-> >> So instead, this series proposes an extension to virtio which allows i=
-t
-> >> to give each virtio device its own dedicated memory region to communic=
-ate
-> >> with the host, called DMB (Device Memory Buffer). A trusted hypervisor
-> >> can force DMB to be present, which then enables safer, more isolated a=
-nd
-> >> resilient communication between guest and host.
-> >>
-> >> With DMB, the device provides a shared memory region that both parties
-> >> agree is the full memory map both have access to. All memory offsets
-> >> that previously would have been into guest RAM, are then offsets into
-> >> this shared memory buffer region. One nice property of this is that it
-> >> is a generic mechanism in the virtio transport layer, so higher level
-> >> drivers work unmodified.
-> >>
-> >> The one exception is virtio-gpu, which attaches guest pages to a resou=
-rce
-> >> as its backing. v6 of the specification requires that memory to lie in
-> >> the region, so patch 11 has the driver decline the feature.
-> >>
-> >> Swiotlb could be used instead to create individual pools. But that
-> >> approach has multiple downsides:
-> >>
-> >> 1. Swiotlb is an OS primitive which is not available in all Operating
-> >> Systems. DMB however lives in the virtio transport layer, which means =
-we
-> >> can add support for it in any OS independent of generic layers. This
-> >> helps with Windows support.
-> >>
-> >> 2. We munge DMA space together. DMB provides a separate DMA space per
-> >> virtio device. This means we can for example implement a device in
-> >> vhost-user and give the implementing process only visibility to the DM=
-B
-> >> region, not all of guest memory. That reduces the exposure the
-> >> vhost-user provider has, improving security.
-> >>
-> >> 3. Devices can opt-in. A hypervisor can choose to use standard virtio
-> >> semantics for self-implemented devices (e.g. NSM), while requiring DMB
-> >> for devices implemented by less trustworthy providers. The
-> >> non-trustworthy devices do not get any visibility into the trustworthy
-> >> ones, even with DMB in place for both.
-> >>
-> >> Another option is virtio-iommu. To restrict DMA visibility, virtio-iom=
-mu
-> >> allows the guest to open specific windows into guest memory to the
-> >> device, but it comes with its own bag of problems, such as dynamic
-> >> allocations and complicated device <-> iommu connections that need to =
-be
-> >> represented reliably.
-> >>
-> >> =3D=3D Limitations =3D=3D
-> >>
-> >>    - Only PCI is wired up.
-> >>    - Feature bit 44 and the two registers at offsets 0x40 and 0x42 of =
-the
-> >>      PCI common configuration are provisional: the OASIS technical
-> >>      committee has the specification and has allocated none of them.
-> >>
-> >>    https://lore.kernel.org/virtio-comment/20261109143451.60558-1-jaspw=
-ise@amazon.co.uk/
-> >>
-> >> =3D=3D Testing =3D=3D
-> >>
-> >> This was run against devices that offer DMB and not
-> >> VIRTIO_F_ACCESS_PLATFORM, with a 16 MiB region on each device. A kerne=
-l
-> >> without patch 12 finds the region and then hangs with nothing in the l=
-og;
-> >> with it, 1536 MiB of O_DIRECT block reads and 160 MiB of TCP traffic
-> >> between two virtio-net devices go through the regions with no allocati=
-on
-> >> failure.
-> >>
-> >> With patch 11 reverted, virtio-gpu accepts the feature on such a devic=
-e
-> >> and the device then fails every resource command; with it, the driver
-> >> declines the feature.
-> >>
-> >> Patches 1 to 5 do not need the rest of the series. Patch 1 makes
-> >> virtio-pci report the capability length it actually mapped, and patche=
-s 2
-> >> to 5 remove an API no driver calls and a stale worked example in a vdp=
-a
-> >> comment. Patch 1 and patch 5 carry Fixes:; patch 5's are older than th=
-is
-> >> series, a failed mapping arriving from a packed ring as -EIO, which fa=
-ils
-> >> an I/O that on a split ring is only back-pressure.
-> >>
-> >> This series was written with an AI coding assistant, which drafted the
-> >> code, the changelogs and this cover letter. All of it was reviewed and
-> >> reworked, and every commit carries an Assisted-by: trailer.
-> >>
-> >> Jasper
-> >>
-> >> v2: https://lore.kernel.org/all/20260818211425.91009-1-graf@amazon.com=
-/
-> >> v1: https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com=
-/
-> >>
-> >> v2 -> v3:
-> >>
-> >>    - Add Acked-by on patches 2 to 5 (Eugenio)
-> >>    - Drop the Fixes: from the vdpa comment patch (Eugenio)
-> >>    - Report the capability length actually mapped (Sashiko)
-> >>    - Decline VIRTIO_F_DMB in virtio-gpu
-> >>    - Update comments and messages to v6 of the specification
-> >>    - Retitle the DMA quirk patch, v6 making the two features independe=
-nt
-> >>    - Reset the high-water mark to zero, as swiotlb does (Sashiko)
-> >>    - Skip removing dmb/ once the device's debugfs directory is gone
-> >>
-> >> v1 -> v2:
-> >>
-> >>    - Remove the unused map sync API (Michael)
-> >>    - Drop the sync operations from virtio_map_ops (Michael)
-> >>    - Drop the stale mask expansion instead of correcting it (Michael)
-> >>    - Treat VIRTIO_F_DMB as implying VIRTIO_F_ACCESS_PLATFORM
-> >>    - Read the region's memory type and accept only a coherent one
-> >>    - Rewrite the region allocator over gen_pool
-> >>    - Return -ENOMEM instead of -EIO from a failed packed ring mapping
-> >>    - Drop the patch validating premapped addresses through the map
-> >>    - Drop the patch reporting a bounded pool's exhaustion as -ENOSPC
-> >>    - Drop the range withheld for a virtqueue's first descriptor chain
-> >>    - Drop the .rst and describe the region in the headers instead
-> > The v1 cover letter reported a livelock and starvation without these tw=
-o patches.
-> > https://lore.kernel.org/all/20260809182010.32931-1-graf@amazon.com/
-> >
-> > But it seems these two patches were dropped?
-> >
-> > so, what prevents that from happening in v3?
->
->
-> These fixes were only necessary when the DMB region was sized too small,
-> but we then try to prefill more target buffers inside that region than
-> it can hold. The net effect is "device is not functional", with or
-> without the patches. Since they only changed the failure mode, we
-> dropped the patches. (see the "Drop the ..." lines above on v1 -> v2). I
-> expect you should see the same type of behavior with a too small sized
-> SWIOTLB without DMB.
+aie2_hwctx_cu_config() saves the raw userspace CU configuration
+(containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
+resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
+cu->cu_bo).
 
-Ah, I see. I agree that the patches don't solve the underlying problem.
+While the initial call from aie2_hwctx_cu_config() runs synchronously
+inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
+asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
+worker (aie2_sched_job_timedout()) and from device resume
+(aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
+xdna->dev_lock.
 
-DMB adds another reason for allocation failures, but virtio-net still retri=
-es as before.
+When userspace closes the DRM file concurrently, drm_file_free() calls
+drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
+drm_gem_release() walks file->object_idr, drops GEM references, and
+calls idr_destroy(&file->object_idr) without holding file->table_lock,
+and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
+result, aie2_config_cu() can call drm_gem_object_lookup() on a
+client->filp whose object_idr is concurrently being destroyed or has
+already been destroyed, causing a use-after-free.
 
-> There are probably ways to handle this case more gracefully. But I also
-> don't know if this is a real world problem?
+Validate the CU configuration and resolve each CU BO's device address
+synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
+store only the resolved device addresses and CU functions in an internal
+struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
+without accessing client->filp.
 
-Maybe whether this is a real problem depends on the capacity of the DMB?
+Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+---
+v2:
+- Move the MAX_NUM_CUS check before struct_size() in aie2_hwctx_cu_config()
+  and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
+  (Lizhi Hou)
 
-So, how is the device supposed to know how much memory the driver needs?
+Note: This issue was identified during an AI-assisted static code audit.
+The full call chains and preconditions (including drm_file_free() calling
+drm_gem_release() without file->table_lock before postclose,
+amdxdna_drm_close() blocking on xdna->dev_lock held by
+aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
+backing heaps remaining held by client->dev_heap_xa until after
+amdxdna_hwctx_remove_all()) were manually traced and verified against
+drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
+checked with Sparse (C=2); no hardware runtime testing was performed.
 
-It seems this was discussed in V1, but it looks like it=E2=80=99s been remo=
-ved in V2
+ drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
+ drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
+ drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
+ 3 files changed, 52 insertions(+), 36 deletions(-)
 
-The device determines the DMB capacity, but memory requirements depend on t=
-he guest driver=EF=BC=8Cnot device
+diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+index 9c6b7353c..84bf9bff9 100644
+--- a/drivers/accel/amdxdna/aie2_ctx.c
++++ b/drivers/accel/amdxdna/aie2_ctx.c
+@@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ {
+ 	struct amdxdna_hwctx_param_config_cu *config = buf;
+ 	struct amdxdna_dev *xdna = hwctx->client->xdna;
+-	u32 total_size;
++	struct amdxdna_hwctx_cus *cus;
++	u32 total_size, i;
+ 	int ret;
+ 
+ 	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
+@@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ 		return -EINVAL;
+ 	}
+ 
++	if (config->num_cus > MAX_NUM_CUS) {
++		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
++		return -EINVAL;
++	}
++
+ 	total_size = struct_size(config, cu_configs, config->num_cus);
+ 	if (total_size > size) {
+ 		XDNA_ERR(xdna, "CU config larger than size");
+ 		return -EINVAL;
+ 	}
+ 
+-	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
+-	if (!hwctx->cus)
++	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
++	if (!cus)
+ 		return -ENOMEM;
+ 
++	cus->num_cus = config->num_cus;
++	for (i = 0; i < config->num_cus; i++) {
++		struct amdxdna_cu_config *cu = &config->cu_configs[i];
++		struct amdxdna_gem_obj *abo;
++
++		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
++			ret = -EINVAL;
++			goto free_cus;
++		}
++
++		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
++		if (!abo) {
++			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
++			ret = -EINVAL;
++			goto free_cus;
++		}
++
++		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
++		cus->cfgs[i].func = cu->cu_func;
++		amdxdna_gem_put_obj(abo);
++	}
++
++	hwctx->cus = cus;
+ 	ret = amdxdna_pm_resume_get(xdna);
+ 	if (ret)
+-		goto free_cus;
++		goto clear_cus;
+ 
+ 	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
+ 	if (ret) {
+@@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ 
+ pm_suspend_put:
+ 	amdxdna_pm_suspend_put(xdna);
+-free_cus:
+-	kfree(hwctx->cus);
++clear_cus:
+ 	hwctx->cus = NULL;
++free_cus:
++	kfree(cus);
+ 	return ret;
+ }
+ 
+diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
+index 56b919b35..5dc2140d6 100644
+--- a/drivers/accel/amdxdna/aie2_message.c
++++ b/drivers/accel/amdxdna/aie2_message.c
+@@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+ 	u32 shift = xdna->dev_info->dev_mem_buf_shift;
+ 	struct config_cu_req req = { 0 };
+ 	struct xdna_mailbox_msg msg;
+-	struct drm_gem_object *gobj;
+-	struct amdxdna_gem_obj *abo;
+-	int i;
++	u32 i;
+ 
+ 	if (!chann)
+ 		return -ENODEV;
+@@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+ 	if (!hwctx->cus)
+ 		return 0;
+ 
+-	if (hwctx->cus->num_cus > MAX_NUM_CUS) {
+-		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
+-		return -EINVAL;
+-	}
+-
+ 	for (i = 0; i < hwctx->cus->num_cus; i++) {
+-		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
+-
+-		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
+-			return -EINVAL;
+-
+-		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
+-		if (!gobj) {
+-			XDNA_ERR(xdna, "Lookup GEM object failed");
+-			return -EINVAL;
+-		}
+-		abo = to_xdna_obj(gobj);
+-
+-		if (abo->type != AMDXDNA_BO_DEV) {
+-			drm_gem_object_put(gobj);
+-			XDNA_ERR(xdna, "Invalid BO type");
+-			return -EINVAL;
+-		}
++		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
+ 
+ 		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
+-					 amdxdna_gem_dev_addr(abo) >> shift);
+-		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
++					 cu->dev_addr >> shift);
++		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
+ 		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
+-			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
+-		drm_gem_object_put(gobj);
++			 cu->dev_addr, req.cfgs[i]);
+ 	}
+ 	req.num_cus = hwctx->cus->num_cus;
+ 
+diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
+index 6e78bab8a..0ae1d9693 100644
+--- a/drivers/accel/amdxdna/amdxdna_ctx.h
++++ b/drivers/accel/amdxdna/amdxdna_ctx.h
+@@ -92,6 +92,16 @@ struct amdxdna_cmd {
+ 
+ #define INVALID_CU_IDX		(~0U)
+ 
++struct amdxdna_cu_cfg {
++	u64				dev_addr;
++	u8				func;
++};
++
++struct amdxdna_hwctx_cus {
++	u32				num_cus;
++	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
++};
++
+ struct amdxdna_hwctx {
+ 	struct amdxdna_client		*client;
+ 	struct amdxdna_hwctx_priv	*priv;
+@@ -112,7 +122,7 @@ struct amdxdna_hwctx {
+ 	u32				last_attached_heap;
+ 
+ 	struct amdxdna_qos_info		     qos;
+-	struct amdxdna_hwctx_param_config_cu *cus;
++	struct amdxdna_hwctx_cus	*cus;
+ 	u32				syncobj_hdl;
+ 
+ 	atomic64_t			job_submit_cnt;
+-- 
+2.53.0
 
-> Alex
