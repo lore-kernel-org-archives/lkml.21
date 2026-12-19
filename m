@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797670843;
-	b=3274LC27ad0cNpp8B1xaT4X7ddzKTBnYqhok3FwrF+hio8C312/ASCeFbHk/mzJ0Or9r
-	 xlypIObEsniTnSkoYbn6btVbmGzv2ZpfIDKhFgTDPYNPJCNmlHvI5N6UUlFZW8j6VowXx
-	 VAvMNAPd11RgBStLIY8TG6XcNREalmRshW8q/lQi9vLVHH6uDYnsX8kWlIHftNpGTerHC
-	 l3hKw2gaY0gy7dYcVaO3AbvGyw2sr/8A73Ha5pKGgeDCwS5naN2a7atr0YmSkr2Bw+l1s
-	 MI6BmiAmQSn24Q/LzX/+5jdo1mqCGaNL8scOqRcNbHBd3MagMGY71OevYzCHge0hRsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797670843;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RbrAdxmRvkwB9lBdAL7KlRCM40RkIv7ThVVViR+5GWI=;
-	b=P8HRcPzB/lU9NklWRh5zQvRLOs210+4Ox1P5MBg3XEGypKD3VT/YWv7P7YrORc0+VBiB
-	 DeGRPkwhBU8MufMKuXOnLZT8EESewS8q8Oi/DmWPsYaSHxEAgJarzBgsSNInEuq9YIEbh
-	 jIcAscmdt4iYQmSdJRlqe2BCizSccJw/LUP5cOvcvnz4cvp5XF9hAqAhCtKDMkiyiu/k4
-	 HvBio1dCIjm58vrS1dHzbyNfoxtvhp7U2byYlg3qcnCtx1eyiU7LKFeuEJpv1lWOaz3Hm
-	 jmg5C9yR1+ShZDjMG7BsVlOu/sW9/BTL1XMGp3hPQz4ogKYNJyaHydLXXHLK80QRSAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vFF3vk6+;
-	arc=none smtp.remote-ip=95.215.58.152
-Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797670953;
+	b=MpQGILvOxcx1bzUOQaOaqR6LWIdCRfpxB8Q9Hhd4/cU/I9VaXiXP1FgBt+99BqK/DwZy
+	 qy74JIEpYs9VWgge1vXuXGFOQdi2aMYH3PYXZ+bwGMBdWCiUJlrX4uM8WpuNbAlImm5fT
+	 hWgOvT+pGV2gSfdQ2hCwgLbUbEQV1VZymJHWjHvgS0GVXEFQdFHhFqBgvYR0d8x47bGAo
+	 XqP7IoDBj4UtVAZQCe/p34eAjzbS+IlYlCzKGf74cOlmr+HI9DkEvp63CjQEL2A8s2J5V
+	 CMgdJNjwC+sLwe+DRzftnX+vjcE4xwIV57xVhjIT/6uSTvC1E8c+KCaR91FrxSL2WUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670953;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JOvUYO/xR0oODqSzoXDX2PpgtSlF/Z2gCL2Pzr1DKFI=;
+	b=A7YDN3UPV7zUkEDy4EFYG07J/N0QawKzJr9np4s/MIm1fFTcLooVg2TQ6jTcJLB/enCh
+	 r/nuHfkgnegUFt1De9KjJwVD94pYAF4D38nbqn/7nNCeQjqTLd3abKOuRWahtHkxkSBot
+	 rUgY6dedsghJ1sQD/R1k9joFYHvD06UhaJWB70sGAcbLiAj6kusktaCrkaOKFYwYX+Ur2
+	 uJ4erET9WYliBUsW/ciFvksNM7zTl4/Go3OH+TurhZZjfMXrPJqkFFseqn0DPUbtC0vwg
+	 r7m0dk83jextFZJjseWq2arYHJ1EGYmoSmmfHPpVnCzBHJfjuXRkYK60isH//4zbwnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhgrGEM9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805AE606A32F;
+	Sat, 19 Dec 2026 09:02:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhgrGEM9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797670953;
+	b=ZPlEMeLUbfIf0ZYNTXOKD9WokVJ1qd8ih5Kcv67IqTLgJLVUotdwFq4eElDRCcBtZBuU
+	 tzLRPpYzlVvRbUoEf59wXZXZIb1x1MKQMF7ftKH0W/COFKCBGjgdziFsdjmxXIWqk6oSP
+	 Q+0enw1LEN5TyjHnFgrZEzSFMK8nPYQMoWyhND0RL7t5/6MI/DlH6hMiCLwsiEU9szbZW
+	 Axn/BR5tzKqkqJjY0muMgtiVBTQ9kcIIZXbJ+MxsNvoyF4709cUHHzfD4oMo9/7/F2nuV
+	 xAWkGz8xggc7h4TX96buiPERGrxCagHKdRmUL+kH2HMeB0ijSoUAKWN/7QYzWHD9L7A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797670953;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JOvUYO/xR0oODqSzoXDX2PpgtSlF/Z2gCL2Pzr1DKFI=;
+	b=wcXmvtTRRydOmaF/sk3tQolUyOK8LNYGGvEaT6NgN64EUKUvbrCxM0z6IJGsMa0rhKbc
+	 UtMH3/+bEa9vgtYSOWtt8HsyYfgv1jkJhrII4Zp/Cq/YM+bEALR94YfmUdX1JyToCCLuq
+	 qbwRoeqEMamP6DNIQCNwX1R6G5yiWu4l1MNV4KuPNAaQbi2vvCz+MKGrDRVEYXooZ4QGg
+	 2UUiMQyeqBarZ92byZo/fxIZuGmRZla1piz64d2Q84IjGgWU1O0kQLM0g5vQNT0Fu7Tjg
+	 bk1qk54b7uJhFKmANijb5Cxjn+ZQ+ZTd07gnuKgloWTQfk14oJ2YC0We5DIs+ZjDVhw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E00606A333
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E00606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vFF3vk6+
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IWfOKvJmUgeaoPlsi7t4EGt5TKVDRaWPCqcJ0xpSTWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797670839; v=1; x=1798275639;
- b=vFF3vk6+bGnsLRT4DS9a/4ehCtbuSXwsH513M+XrfcSJgLT36SPmHxR2vnQb8EqKkPpU1w31
- hCsOAGMZcphPCOfkUBqxNsTCEH42a9OI5YveALIWHh7JHPw/1U2Pbbq9SLuQrQ9Q31ckKg6MDRj
- tFD6mrR9XBSI3gGgCo/fd5lw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f9c885a457e2a9de;
-	Sat, 19 Dec 2026 09:00:39 +0000
-X-Mizu-Trace-ID: f9c885a457e2a9de
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <3444ce9b-940e-4cc5-9e47-b2d6d1d85192@linux.dev>
-Date: Sat, 19 Dec 2026 09:00:38 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id D92F51F000D9;
+	Sat, 19 Dec 2026 09:02:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797670953;
+	bh=JOvUYO/xR0oODqSzoXDX2PpgtSlF/Z2gCL2Pzr1DKFI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nhgrGEM9u5yQiy469rUl561UJGEq7wZsP42sSfcf+AUGIU1Auxh8mkqFPYVtOW4vH
+	 K2sWN7Z38iBoYjdILOOjy76FXkag6jgLg0ZT5JY/U96+axFaV0RB7FPeNrejf5++UM
+	 ev8BGxhWA4dPuUvajn++7l5FwV1EMacIkbwtV8+kyOH2rN/11XVIc5zSHlcOl8fiZg
+	 8mSjt0eT1yxwbsBoRyT9dgnvkErnLM50UbyNf7cRqhzI7IiM2OiNWEAd7oL2dEdjVP
+	 vKrPF3xtdW2Af+ChjChSDQZna6LTYVpeFz2AiSadI2iVZbGY6r60Y0bMGg0FYfJwtq
+	 oh5f/FRAAjLGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3932255774;
+	Sat, 19 Dec 2026 09:02:32 +0000 (UTC)
+From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay_via_B4_Relay?= <devnull+qaghan.proton.me@kernel.org>
+Date: Sat, 19 Dec 2026 12:02:12 +0300
+Subject: [PATCH] ALSA: hda/realtek: Add quirk for Acer Predator PHN16-73
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,62 +82,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: libsas: Bound the host name copy in manufacturer
- information
-To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Jason Yan <yanaijie@huawei.com>, linux-scsi@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
-References: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-phn16-73-alc245-v1-1-022905ef2be4@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQqDMBBA4avIrB1wYuPfVYqLGMc6RaIkVQTx7
+ o26/BbvHRDYCwdokgM8bxJkdhGUJmBH4z6M0keDylRBimpcRkcFljmayaqXxkpnxEbb0lAPsVo
+ 8D7Lfx3f7OKzdl+3v2sB5/gGhWYNTcwAAAA==
+X-Change-ID: 20261219-phn16-73-alc245-8501ea5c7a1d
+To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+ =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1361; i=qaghan@proton.me;
+ h=from:subject:message-id;
+ bh=CvU6AZM1D7FPeliu4XF5ZvPaHSdu+b+l0uB5WAy++wU=;
+ b=owGbwMvMwCWm+1L2RKR8znbG02pJDNlqHuoVYe9DFv74+dzcjs3eo+7KLNa1e2cJf186VVblY
+ mn836bpHaUsDGJcDLJiiizWOZ9P9STN+tbNss8DZg4rE8gQBi5OAZhIQAIjw68l0eKzd9QZ7/95
+ 3va3weMTYl5+O444L26XWOjYdcLVcDUjw5bCh+waPBsEJr5XeDGXa9uevxGLuC13xSYUCDjPZ69
+ g4QUA
+X-Developer-Key: i=qaghan@proton.me; a=openpgp;
+ fpr=3B6CF3CA8C629AF68B04BE482DE91DC8591F6CB7
+X-Endpoint-Received: by B4 Relay for qaghan@proton.me/default with
+ auth_id=1900
+X-Original-From: =?utf-8?q?Kutluk_Ka=C4=9Fan_T=C3=BCrkay?= <qaghan@proton.me>
+Reply-To: qaghan@proton.me
+Content-Transfer-Encoding: 8bit
 
-On 12/19/26 02:19, XinCheng Wang wrote:
-> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-> from the SCSI host template name. If the name is shorter than the
-> vendor ID field, memcpy() can read past the end of the string, as
-> reported by KASAN.
-> 
-> Limit the copy to the smaller of the name length and the field width.
-> The response buffer is allocated with kzalloc(), so any unused bytes
-> remain zero.
-> 
-> Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+From: Kutluk Kağan Türkay <qaghan@proton.me>
 
-Reviewed-by: John Garry <john.garry@linux.dev>
+Add a PCI quirk for the Acer Predator PHN16-73 (1025:1830) using
+ALC245_FIXUP_ACER_MICMUTE_LED to enable the headset microphone and
+mic-mute LED.
 
-> ---
-> Changes in v2:
-> - Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
->    instead of memcpy_and_pad() since resp_data is already zeroed,
->    as suggested by John Garry.
-> 
-> v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-> 
->   drivers/scsi/libsas/sas_host_smp.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-> index 2ecb8535634c1558b53772423daaec75fe6ee247..a7c3f17980e0bed546a040ecba97cf5236ef4ed9 100644
-> --- a/drivers/scsi/libsas/sas_host_smp.c
-> +++ b/drivers/scsi/libsas/sas_host_smp.c
-> @@ -268,7 +268,7 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
->   	case SMP_REPORT_MANUF_INFO:
->   		resp_data[2] = SMP_RESP_FUNC_ACC;
->   		memcpy(resp_data + 12, shost->hostt->name,
-> -		       SAS_EXPANDER_VENDOR_ID_LEN);
-> +		       min(strlen(shost->hostt->name), SAS_EXPANDER_VENDOR_ID_LEN));
->   		memcpy(resp_data + 20, "libsas virt phy",
->   		       SAS_EXPANDER_PRODUCT_ID_LEN);
->   		reslen = 64;
+Signed-off-by: Kutluk Kağan Türkay <qaghan@proton.me>
+---
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..cfef149eb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7849,6 +7849,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x1758, "Acer Nitro ANV15-41", ALC245_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1826, "Acer Helios ZPC", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1025, 0x182c, "Acer Helios ZPD", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x1025, 0x1830, "Acer Predator PHN16-73", ALC245_FIXUP_ACER_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1844, "Acer Helios ZPS", ALC287_FIXUP_PREDATOR_SPK_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1025, 0x1909, "Acer Nitro ANV16-42", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1028, 0x0470, "Dell M101z", ALC269_FIXUP_DELL_M101Z),
+
+---
+base-commit: e98de5351ed1f153c653cd434b09554201607764
+change-id: 20261219-phn16-73-alc245-8501ea5c7a1d
+
+Best regards,
+--  
+Kutluk Kağan Türkay <qaghan@proton.me>
+
 
