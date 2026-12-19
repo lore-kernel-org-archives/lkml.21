@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695564;
-	b=4g82uD+v5Hu0J/qKtVV3JFyrr5IxWJaFWhu66ovpxxRZfmvkZ2MXmO4jFD6DPjajgQH1
-	 QpjzlLAQYBJZuZqj2IkwZiKFG3Q7tAQ7vOvN8Z0I7cgdq3hPkOlTslIyasnKBLFH1rRB/
-	 z8zkSIzECIdnyacBRkK37VhsVgvHCOZgcR5hHQWujTjrdwQgK/yTkmTpy34CGUWuArv5B
-	 uuq5PMgJmZA3lMW+Pu3UGk9IYs+uy+6Ie3hmz5fHtBNkMJXsYnAlVmv6qyEEvNZ7HntP2
-	 d5dWI5Fjd7OVoeq8yGpbUIONv1ttoB1aNukPuhGaS58oxQtzFZEdNnysXlZZame0w2g==
+	t=1797695563;
+	b=L2ok3ze23tCLH3xVMFrRCIPwlv2yOjq1/zjRR9ViuevX2SWyUoiUPZp8yggeRMGv2xrb
+	 TMpxZKE+hRHgoZ5/fsYbIVQKz4+epsBwAY9BMrYbOhO5myfFlht5y5wYraVGbiZDqCD7G
+	 /7PkZMA6YDxY4hryfiQLhX7oACHAxEMyXHuK4NRR7z93QwS/f71Mv1gCjIZcJaD4hjJVn
+	 UJDdt4tHUu75rTegXhyD6Jm9a5XoQ7WxGhAc7p7vo5vpZvMG41usuDEjNbFCfZKP5cezp
+	 m7sT91SSYNj0qub8lw/WRpGPdHszfqhzuT3rhuhpejqpzOJOm9tCO/lgtaOBppXwutA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695563;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=YVui4Ls5tkLepVYffHe6eQs0SyxeR7L6t1iF6U5OA1E=;
-	b=Q1XHXy9v5Qhy9z7Wvg7+oPdgXWcMlN1GIxIBt6zI2x6OAqjaQBA3FGRhzzshd0zhNqnY
-	 BsSUdDGBzjo+bSeI/BeEGZ2jFYwl3qD609biACNgqKy+c2bVYZv+mP7ppfpqhvTMm1D2S
-	 /QgRrGQVG8uJiuvv/uHqTPPiIQes+Qy16yYiWVKfyfiIvNsGNCBdYooiwz0VvVoHFT8Io
-	 ouaMqiM5CTuJMi8ixQl2KxZ+xd1wv8azSVXr4T2fhnEtwDeMTkUV2eMSkk3crSrnED5uF
-	 Aad3PAGEkQPjth3TBh3iPiaZ3SEnJXZC0syBORS5aRKVbhKmgjPqJhdmprP3ZWAQAPQ==
+	bh=i9UXlskobrvT9SaDZMFo62pTGwkCKiFbWantx5MJaXc=;
+	b=0gdNI38uwnGY59BNuZ0JLIXuzGxOsRE1YmG0oOhLtk+N61gcygJbZsReqIf55hmneA50
+	 HBsx9JMOVAQ3jw+vQ71YrI6W8y7cpiB22+xIO/Q0vboUDzP/uMdu4Y3sBmXdi1NQoNHVx
+	 wr0gfQMc9D7VChV2xmq6pCD33MN1CCJDFxg7y7vGv7az/Pc2/dyaLVD3meac+n6BGVmH5
+	 d2GxZqZVAsnda3k6eZwxgF6wFTRNpezHfWXvEHYUEskJt66xO7YT7JnpoJTEJlsrUYsW0
+	 XAFpBnVV5FKPwONaIJMDRIAoE2qiGetCRlB1sHE56PkBbW280p5S05Et9GtIYgl8pnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hz+sKwvV;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn4BoC8v;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6116A606A6A4;
-	Sat, 19 Dec 2026 15:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6116A606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4330060A2630;
+	Sat, 19 Dec 2026 15:52:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4330060A2630
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hz+sKwvV
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn4BoC8v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695554;
-	bh=YVui4Ls5tkLepVYffHe6eQs0SyxeR7L6t1iF6U5OA1E=;
+	s=smtpout1; t=1797695557;
+	bh=i9UXlskobrvT9SaDZMFo62pTGwkCKiFbWantx5MJaXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hz+sKwvV3xH1oJOOlVKWwmtblVZWS2wealb6B8kWRQv73d588zdIHzPbkDm9jWaB4
-	 2QfqiBjYvxFf296NGgxBDNjHKn5cizz7GcG9CQjwKnNUMByUX6R/PqfkK20hv8A+ee
-	 1ITPomH9+Sxxhu7exGfWC8KLSokITvdi9hMES5yJR9tQR/BifsyHei4n4P+TyceyiE
-	 9OYSLa6X47WrH3EnrtnPoVr3jDDOkVyePunChYVP3bXJYXgUgUlMAWSZM4BiiANKjX
-	 esminnas1SVFiy9SeGjuiGwtJ5d38LvXnYE/MoQjN4iiv6CQ0P7dttipsxlLsBvJ8D
-	 iJxeWh9UOzRUQ==
+	b=gn4BoC8vs6VFp6OXrWBTWkz9i3UGJvHcRVCCWse/xYFDuFDs0XC2Nufh4OCUnnDsf
+	 vay+ZWTqdAAffZknBQ0FjL/PHXFUzxEsT6ocD4dAqxYxS35KoHiRBvmzYNDUAvKLth
+	 QpO+/tWyfgCjaUtCYSi84jfuM0JcflspB8cF5V6d5A9Ni9sYtsD8dOmU+ZnPuMze59
+	 wywh+XFcWJ7+uvJbboqyEUI/Ciu9Mp/sBRhIiSMmBr+OEZHZm7wU7TkWkVrvtoXaY5
+	 /K2DOq+OOzLLMx0I4zysSWMUW0YE/MF5OJL3rbM7SL3BL/usKeo+v3shVqjqOJJf68
+	 EHqnRenF9Pwaw==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DL420Bzjd6;
-	Sat, 19 Dec 2026 10:52:34 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DP3cS0zjH6;
+	Sat, 19 Dec 2026 10:52:37 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 08/15] rcu_txn: Add an hlist edited through transactions
-Date: Sat, 19 Dec 2026 10:52:21 -0500
-Message-ID: <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v2 15/15] samples: Add a cache on RCU pseudo-transactions with a lock per node
+Date: Sat, 19 Dec 2026 10:52:28 -0500
+Message-ID: <20261219155230.1085431-16-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
@@ -101,1385 +101,999 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A hash table keeps each bucket as an hlist, with a head of one pointer.
-An hlist edit publishes one pointer at a time.  So an object that is
-kept in a hash table and in a second structure cannot enter both, or
-leave both, at once for readers.
+Show RCU pseudo-transactions under fine-grained locking.  The sample is
+the cache of the mutex sample, with a spinlock in every entry, every
+bucket and the head of the list.  A writer holds the lock of every node
+whose links its transaction changes, except a new entry, which no other
+writer can reach yet.  So deletions and updates of entries that are not
+neighbours, in a bucket or in the list, run in parallel.  Insertions,
+evictions and second chances still meet at the head of the list.
 
-Add rcu_txn_hlist, an RCU hlist with a single writer.  Its edits are
-recorded into an RCU pseudo-transaction.  So they compose with the
-records of another data structure, and with the edits of other buckets.
-The commit switches all of them with one store.  During a commit, a link
-may hold a tagged proxy.  So readers walk the chain with the iterators
-of this hlist, not with those of hlist.
+A writer plans under RCU with no lock held.  It takes the locks of the
+planned nodes in address order.  Then it checks that the plan still
+holds.  If not, it releases the locks and plans again.  The comment at
+the top of samples/rcu_txn/rcu_txn_cache_node_lock.c has these steps in
+full.  It also says how a writer tells that another writer unlinked an
+entry.
 
-The proxy tag is bit 0 of a link.  hlist_bl keeps its bucket lock in
-that bit.  So a bucket with a bit lock cannot use this hlist as it is:
-it needs a variant that tags another bit.
+Each transaction has at most seven records.  So it fits a local
+transaction: it allocates nothing and cannot fail.  A local transaction
+disables preemption, and a spinlock_t can sleep on PREEMPT_RT.  So the
+transaction starts once the locks are held.
 
-The hlist has no form that moves a node, as no user needs one yet.  An
-add builds the ->next of its new node with a plain store.  This is safe
-only while no reader can reach that node.  So an add cannot take a node
-that is still in a chain.  An entry moves between two buckets through a
-copy instead.  One transaction deletes its node from the old bucket and
-adds the copy to the new one.  A lookup that must not miss the entry
-probes two heads.  It searches the old bucket first, then the new one,
-with smp_rmb() between the two searches.  If the entry moves once during
-the lookup, the lookup finds it, also on a weakly ordered architecture.
-It may find it twice.  This follows from the order in which a reader
-sees the slots of one commit: see "Ordering" in <linux/rcu_txn.h>.  A
-lookup that searches the new bucket first can miss the entry.  "Read
-side" in <linux/rcu_txn_hlist.h> has this rule.
+To keep the transactions small, two operations differ from the mutex
+sample:
 
-Readers walk forward only.  They load pprev only to test
-rcu_txn_hlist_unhashed().  So a single update has one reader-visible
-edge.
+- An insertion into a full cache commits each second chance, the
+  eviction and the link of the new entry on their own.  In between, a
+  reader sees one entry fewer, which is still a valid cache.
+- An update keeps the entry's place in the list.
 
-The _rcu forms make such an update outside of any transaction.  They
-publish that edge with rcu_assign_pointer(), as hlist_add_head_rcu()
-does.  They allocate nothing and cannot fail.  An _rcu form must not run
-on a bucket while a transaction holds records on it.  It does not see
-these records, and the commit would then overwrite its change.
+Each commit that links or unlinks an entry still does so in the hash
+table and in the list at once.  That is what readers must see change
+together.  An eviction with the link of the new entry would take up to
+11 records in one commit.  An update that moves the entry to the front
+would take up to 9.  Neither fits RCU_TXN_LOCAL_CAP.  Small transactions
+also hold few locks, for a short time, and plan again less often.  A
+writer that needs such an operation in one commit uses an allocating
+transaction.  It reserves the records before it takes its locks, as the
+mutex sample does.
 
-The _prepare forms record into a transaction that the caller owns.  They
-also transact pprev, as a slot of its own.  This has two effects:
+The size is checked with no lock held.  So the cache holds about
+CACHE_SIZE entries, not CACHE_SIZE at most.
 
-- A later edit of the transaction loads the pending pprev of its
-  neighbour: the value that the transaction will leave there.  So edits
-  of neighbouring nodes of one bucket compose in one transaction.
-- A transaction that fails or is cancelled leaves every pprev as it was.
+The report has two more counters.  A retry is a plan that did not hold
+under the locks.  A lost race is an insertion or an update that the
+writer dropped, because another writer was first.  The cache is then as
+if the dropped write had come first.  A dropped insertion may already
+have evicted an entry.
 
-The cost is more records: two to four per operation.  A commit of one
-record installs no proxy, but a commit of two or more does.  So a
-_prepare form installs proxies at commit, even alone.
+The sample was tested as the mutex sample was: as a module on x86_64,
+under QEMU/KVM with 4 CPUs.  The kernel had PROVE_LOCKING and
+DEBUG_RCU_TXN, and was built with and without PREEMPT_RT.  The sample
+ran with its defaults: two lookup threads and four writers.  In both
+builds:
 
-A removed node is unhashed: its pprev is NULL, as hlist_unhashed()
-expects.  rcu_txn_hlist_unhashed() tests it, as d_unhashed() does for
-dcache.  A node is unlinked when no slot of the chain points to it any
-more.  A _prepare form unlinks and unhashes the node in one commit.  An
-_rcu form unlinks the node first.  It then stores the NULL pprev, with a
-store-release.  So a reader that finds the node unhashed, then orders
-its next load, finds it unlinked too.  The node keeps its next, so a
-reader standing on it still reaches the chain.
-
-An edit is anchored on the node that gives it its place: @pos of an add,
-the removed node of a delete or a replace.  Two caller bugs are checked:
-
-- An edit anchored on a node in no chain, such as a second delete.  The
-  _prepare and _rcu forms report it through CHECK_DATA_CORRUPTION(), in
-  every build, and skip the edit.  A _prepare form also catches an
-  anchor that an earlier edit of its transaction removed.  The one
-  exception is rcu_txn_hlist_insert_at_slot_prepare(): it takes a slot,
-  not a node, and checks nothing.
-- An add or a replace whose new node is already in a chain.  Only the
-  _prepare forms check it, with CONFIG_DEBUG_RCU_TXN.
-
-A writer that excludes the others can walk a chain outside of an RCU
-read-side critical section.  It passes the iterators a lockdep condition
-for that exclusion, as with hlist_for_each_entry_rcu().
-rcu_txn_hlist_empty() and rcu_txn_hlist_unhashed() take one too.  Add
-__rcu_txn_cond() to <linux/rcu_txn.h> to pick that optional condition.
-
-The 16 new KUnit cases check the forward order and every pprev after
-each edit.  They cover:
-
-- each _rcu form;
-- _prepare edits of neighbouring nodes;
-- a move between two buckets;
-- a cancel, and a commit in the out-of-memory state;
-- an edit anchored on a node in no chain.
-
-The cases of the last item are skipped with
-CONFIG_BUG_ON_DATA_CORRUPTION, as the report is then a BUG.
-
-The KUnit suite has 74 cases at this commit.  It passes on x86_64 under
-QEMU/KVM with 4 CPUs.  The kernel has PROVE_LOCKING,
-PROVE_RAW_LOCK_NESTING, DEBUG_ATOMIC_SLEEP and DEBUG_RCU_TXN.  It passes
-with and without PREEMPT_RT.  With PREEMPT_RT, local_nest is skipped, as
-softirq hrtimers run in a thread there.
+- no lookup found the value of another key;
+- the hash table and the list held the same entries;
+- the reader of both structures counted no missing and no stale entry;
+- lockdep and DEBUG_RCU_TXN reported nothing.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- include/linux/rcu_txn.h       |   8 +
- include/linux/rcu_txn_hlist.h | 671 ++++++++++++++++++++++++++++++++++
- lib/Kconfig.debug             |  12 +-
- lib/tests/rcu_txn_kunit.c     | 522 ++++++++++++++++++++++++++
- 4 files changed, 1208 insertions(+), 5 deletions(-)
- create mode 100644 include/linux/rcu_txn_hlist.h
+ Documentation/RCU/rcu_txn.rst             |  16 +-
+ include/linux/rcu_txn_list.h              |   2 +
+ samples/rcu_txn/Makefile                  |   2 +-
+ samples/rcu_txn/rcu_txn_cache_node_lock.c | 872 ++++++++++++++++++++++
+ 4 files changed, 888 insertions(+), 4 deletions(-)
+ create mode 100644 samples/rcu_txn/rcu_txn_cache_node_lock.c
 
-diff --git a/include/linux/rcu_txn.h b/include/linux/rcu_txn.h
-index e9496ab8decd..ee493259bc97 100644
---- a/include/linux/rcu_txn.h
-+++ b/include/linux/rcu_txn.h
-@@ -489,6 +489,14 @@ static inline void *rcu_txn_resolve(void __rcu **slot, void *v,
- 	(typeof(*(p)) __force __kernel *)__rcu_txn_v;			\
- })
+diff --git a/Documentation/RCU/rcu_txn.rst b/Documentation/RCU/rcu_txn.rst
+index 20c4bd541168..dd66f3fec4da 100644
+--- a/Documentation/RCU/rcu_txn.rst
++++ b/Documentation/RCU/rcu_txn.rst
+@@ -325,9 +325,19 @@ entries, newest first.  Lookups run under RCU alone, and mark the entries
+ they find.  Before an eviction, the marked entries at the tail get a second
+ chance: they move to the front.
  
-+/*
-+ * Pick the optional lockdep condition of an iterator or of an accessor, as
-+ * list_for_each_entry_rcu() does.  Return the condition if one was given,
-+ * else 0.
-+ */
-+#define __rcu_txn_cond(cond...)			___rcu_txn_cond(0, ## cond, 0)
-+#define ___rcu_txn_cond(zero, cond, extra...)	((zero) || (cond))
+-Each change is one transaction over both structures.  ``rcu_txn_cache_mutex``
+-excludes its writers with a single mutex.  ``CONFIG_SAMPLE_RCU_TXN`` builds
+-it.
++``rcu_txn_cache_mutex`` excludes its writers with a single mutex.  Each
++change is one transaction over both structures.
 +
- /**
-  * rcu_txn_slot() - convert the address of an RCU-protected pointer to a slot
-  * @pp: address of an __rcu pointer, of any type
-diff --git a/include/linux/rcu_txn_hlist.h b/include/linux/rcu_txn_hlist.h
++``rcu_txn_cache_node_lock`` gives every node a spinlock instead.  A writer
++finds the nodes of its operation under RCU, locks them in address order, and
++checks that they did not change.  Deletions and updates of entries that are
++not neighbours then run in parallel.  Insertions still meet at the head of
++the list.  Each transaction is small enough to be a local one, so it cannot
++fail.
++
++The comment at the top of each file describes the sample.
++
++``CONFIG_SAMPLE_RCU_TXN`` builds both.
+ 
+ Debugging
+ =========
+diff --git a/include/linux/rcu_txn_list.h b/include/linux/rcu_txn_list.h
+index 8934f90020e7..b588e81fa5d0 100644
+--- a/include/linux/rcu_txn_list.h
++++ b/include/linux/rcu_txn_list.h
+@@ -174,6 +174,8 @@
+  *   - the node that it is anchored on;
+  *   - the neighbours of both.
+  *
++ * samples/rcu_txn/rcu_txn_cache_node_lock.c locks this way.
++ *
+  * Each operation has two forms.  An _rcu form runs in a local transaction:
+  * see rcu_txn_init_local().  It allocates nothing, so it cannot fail for want
+  * of memory, even on a teardown path.  A _prepare form records into a
+diff --git a/samples/rcu_txn/Makefile b/samples/rcu_txn/Makefile
+index 6d7845352afc..1ceee3c6e903 100644
+--- a/samples/rcu_txn/Makefile
++++ b/samples/rcu_txn/Makefile
+@@ -1,2 +1,2 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-obj-$(CONFIG_SAMPLE_RCU_TXN) += rcu_txn_cache_mutex.o
++obj-$(CONFIG_SAMPLE_RCU_TXN) += rcu_txn_cache_mutex.o rcu_txn_cache_node_lock.o
+diff --git a/samples/rcu_txn/rcu_txn_cache_node_lock.c b/samples/rcu_txn/rcu_txn_cache_node_lock.c
 new file mode 100644
-index 000000000000..64ab467357c4
+index 000000000000..18f619ef7d86
 --- /dev/null
-+++ b/include/linux/rcu_txn_hlist.h
-@@ -0,0 +1,671 @@
-+/* SPDX-License-Identifier: LGPL-2.1-or-later */
++++ b/samples/rcu_txn/rcu_txn_cache_node_lock.c
+@@ -0,0 +1,872 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
 +/*
-+ * RCU hlist edited through single-writer RCU pseudo-transactions
++ * A cache on RCU pseudo-transactions, its writers under a lock per node
 + *
 + * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-+ */
-+#ifndef _LINUX_RCU_TXN_HLIST_H
-+#define _LINUX_RCU_TXN_HLIST_H
-+
-+/*
-+ * rcu_txn_hlist: an RCU list with a single-pointer head, shaped like hlist.
 + *
-+ * Its edits are recorded into a transaction of <linux/rcu_txn.h>.  The commit
-+ * switches all of them with one store, on one bucket or on many.  The edits
-+ * also compose with the records of another data structure.  An object that
-+ * is kept in a bucket and in a second structure enters both, or leaves both,
-+ * in one commit.
++ * This is the same cache as rcu_txn_cache_mutex.c.  Its writers exclude each
++ * other per node instead of under one mutex.  Deletions and updates of entries
++ * that are not neighbours, in a bucket or in the list, can then run in
++ * parallel.  Insertions, evictions and second chances still meet at the head
++ * of the list.  Lookup threads find entries under RCU alone.  They mark the
++ * entries they find as referenced.  One more thread reads both structures:
++ * see cache_tail_fn().
 + *
-+ * A walk that crosses the commit can still see an old edge, then a new one:
-+ * see "Ordering" in <linux/rcu_txn.h>.  The writers must be mutually
-+ * excluded, as with hlist_add_head_rcu().
++ * Every entry, every bucket and the head of the list has a spinlock.  A writer
++ * holds the lock of every node whose links its transaction changes.  A new
++ * entry is the exception: no other writer can reach it before the commit.
++ * These are the links of each node:
++ * - an entry: its next and pprev in its bucket, its next and prev in the list
++ * - a bucket: its first entry
++ * - the head: the first and the last entry of the list
 + *
-+ * Forward-only readers, and pprev
-+ * -------------------------------
-+ * A node's backward link points to the slot that points to the node, not to
-+ * a node.  That slot is &prev->next or &head->first.  So no operation needs a
-+ * special case for the head.
++ * Three things differ from the mutex sample in what the cache does:
 + *
-+ *   Node: { struct rcu_txn_hlist_node *next;    (node ptr; reader-visible)
-+ *           struct rcu_txn_hlist_node **pprev;  (slot ptr; not walked) }
++ * - An insertion into a full cache is several transactions.  Each second
++ *   chance, the eviction and the link of the new entry commit on their own.
++ * - An update keeps the entry's place in the list.  The mutex sample moves it
++ *   to the front.
++ * - The cache holds about CACHE_SIZE entries, not CACHE_SIZE at most.  An
++ *   insertion reads the number of entries with no lock held.
 + *
-+ * Readers walk forward only.  They load pprev only to test
-+ * rcu_txn_hlist_unhashed().  So each operation has exactly one
-+ * reader-visible edge: the next slot it re-points.
++ * The first two are a choice.  A transaction must cover the links that
++ * readers must see change together.  Here these are the links of one entry
++ * in the hash table and in the list: an entry is in both, or in neither.
++ * Each operation keeps this in one commit.  An insertion into a full cache
++ * needs no more.  Between the eviction and the link of the new entry, a
++ * reader sees a cache with one entry fewer, which is a valid cache.  The third
++ * follows from the lack of a lock that covers the whole cache.
 + *
-+ * A node in no chain has a NULL pprev, as hlist_unhashed() expects.  This
-+ * holds for a fresh node after rcu_txn_hlist_node_init().  It also holds for
-+ * a node that a delete or a replace removed, from the commit on.
-+ * rcu_txn_hlist_unhashed() tests for it, as d_unhashed() does for dcache.
++ * Small transactions have two gains:
 + *
-+ * A node must be unhashed when it is added.  With CONFIG_DEBUG_RCU_TXN, the
-+ * _prepare forms warn otherwise.  The _rcu forms do not check it.
++ * - Each one fits a local transaction, so it allocates nothing and cannot
++ *   fail.  An eviction with the link of the new entry would take up to 11
++ *   records in one commit.  An update that moves the entry to the front
++ *   would take up to 9.  Neither fits RCU_TXN_LOCAL_CAP.
++ * - Each one holds few locks, CACHE_LOCKS at most, for a short time.  One
++ *   commit for a whole insertion would hold the locks of the head, of every
++ *   moved entry, of the victim and of their neighbours together.  It would
++ *   start again whenever one of these nodes changed.  An update that moved
++ *   the entry to the front would take the lock of the head, where the
++ *   insertions already meet.
 + *
-+ * A removed node keeps its next.  So a reader standing on it still reaches
-+ * the live chain.
++ * A writer that needs such an operation in one commit uses an allocating
++ * transaction.  It reserves the records before it takes its locks, as the
++ * mutex sample does.
 + *
-+ * Single updates and transactions
-+ * -------------------------------
-+ * Each operation has two forms.  An _rcu form makes a single update, outside
-+ * of any transaction.  It allocates nothing and cannot fail, and it is the
-+ * cheapest form.  A _prepare form records into a transaction that the caller
-+ * owns.  That transaction may compose several updates.  It may also fail or
-+ * be cancelled.
++ * A writer does each operation in four steps.  The operation is one RCU
++ * read-side critical section, from the plan to the commit.  The section keeps
++ * every node the writer finds in it allocated.
 + *
-+ * Do not call an _rcu form on a bucket while a transaction holds records on
-+ * that bucket.  The single update does not see these records, and the commit
-+ * would then overwrite its change.
++ * 1. Plan, with no lock held.  Find the entry by walking its bucket.  The walk
++ *    also gives the slot that points to the entry: the first of the bucket, or
++ *    the next of the entry before it.  Read the other nodes around the entry
++ *    from the entry's links.  For an insertion, the plan is the first entry of
++ *    the bucket and the first node of the list: see cache_link().
++ * 2. Lock these nodes, in the order of the locks' addresses.  So two writers
++ *    cannot deadlock.  All the locks are of one lockdep class.  A comparison
++ *    function gives lockdep their order.
++ * 3. Validate the plan.  Check that no planned entry is dead (unlinked).
++ *    Check that the planned links are still in place, in the entry and in
++ *    its neighbours.  If a check fails, release the locks and go back to
++ *    step 1.  The report counts this as a retry.  A second chance or an
++ *    eviction acts on one given entry: if that entry is dead, it gives up
++ *    instead.
++ * 4. Commit one transaction, then release the locks.
 + *
-+ * An operation is anchored on the node that gives it its place: @pos of an
-+ * add, @elem of a delete, @old of a replace.  A single update anchored on an
-+ * unhashed node is a caller bug.  It is reported through
-+ * CHECK_DATA_CORRUPTION() and skipped.
++ * A delete or a replace marks the entry dead.  It sets the pprev of the
++ * entry's hlist node to NULL, in the commit that also unlinks the entry from
++ * the list.  cache_dead() tests that pprev, under the lock of the entry.
++ * rcu_txn_list_unlinked() on the list node of the entry would tell the same,
++ * from the same commit on.
 + *
-+ * The _rcu forms publish their one edge with rcu_assign_pointer(), as
-+ * hlist_add_head_rcu() does.  They build the pprev of a new node before it,
-+ * and write the other pprev slots after it.  For the writers, a plain store
-+ * is enough, for two reasons:
++ * Each operation fits a local transaction (rcu_txn_init_local()), which holds
++ * RCU_TXN_LOCAL_CAP records, one per edge.  These are the most edges that
++ * each one records:
++ * - an insertion links the new entry into its bucket and at the front of the
++ *   list: five
++ * - an update replaces the entry in both: seven
++ * - a deletion or an eviction unlinks an entry from both: six
++ * - a second chance moves a referenced entry from the tail of the list to its
++ *   front: six
++ * A local transaction disables preemption, and on PREEMPT_RT a spinlock_t can
++ * sleep.  So the writer starts the transaction of step 4 only once it holds
++ * its locks.
 + *
-+ *   - The writers are mutually excluded.  So no other writer reads pprev in
-+ *     between.
++ * The sample runs for duration_ms when it is loaded.  Then it checks that the
++ * hash table and the list hold the same entries, and reports what it did.  A
++ * failure to allocate an entry stops the writers.
 + *
-+ *   - Every transaction settles its slots before its commit returns.  So the
-+ *     slots that a single update reads hold no proxy.
-+ *
-+ * A reader may load pprev meanwhile, to test rcu_txn_hlist_unhashed().  For
-+ * it, a delete or a replace stores the NULL pprev of the removed node last,
-+ * with a store-release.  See rcu_txn_hlist_unhashed() for what a reader can
-+ * find.
-+ *
-+ * The _prepare forms transact pprev too, as a slot of its own.  This has two
-+ * effects:
-+ *
-+ *   - A later _prepare of the same transaction loads the pending value of
-+ *     its neighbour's pprev: the value the transaction will leave in the
-+ *     slot.  This makes edits of one bucket compose (see
-+ *     rcu_txn_hlist_del_prepare()).
-+ *
-+ *   - A transaction that fails or is cancelled leaves every pprev as it was.
-+ *
-+ * The cost is more records.  An add makes two or three, as it also hashes
-+ * the new node.  A delete makes two or three, as it unhashes the removed
-+ * node.  A replace makes three or four, as it does both.  So each of them
-+ * installs proxies at commit, even alone.
-+ *
-+ * Composing edits of one hlist
-+ * ----------------------------
-+ * Several _prepare calls may share a transaction, even when they edit
-+ * neighbouring nodes (see the example at rcu_txn_hlist_del_prepare()).  A
-+ * second write to a slot chains onto the first.  The caller must still
-+ * follow two rules:
-+ *
-+ *   - Look up the nodes before editing.  Do not traverse the list in the
-+ *     middle of the transaction.  A walk reads the committed links, not the
-+ *     pending writes of the transaction.  It can thus return a node that an
-+ *     earlier edit removed, or miss one that it added.
-+ *
-+ *   - Every node an operation is anchored on must be in a chain, and no
-+ *     earlier edit of the transaction may have removed it.  A removed anchor
-+ *     has a NULL pending pprev.  An edit anchored on it is a caller bug.
-+ *     The edit is reported through CHECK_DATA_CORRUPTION() and skipped.  The
-+ *     rest of the transaction still commits.
-+ *
-+ *     Example: 1 -> 2 -> 3, del_prepare(2) then add_behind_prepare(9, 2).
-+ *     The add is reported and skipped.  The commit leaves 1 -> 3, and 9
-+ *     unhashed.
-+ *
-+ * Proxy tag
-+ * ---------
-+ * The slots are head->first, node->next and node->pprev.  They are transacted
-+ * under RCU_TXN_HLIST_TAG, bit 0.  No live value of a slot has that bit set.
-+ * A slot holds NULL, the address of a node, or (for pprev) the address of a
-+ * pointer.  hlist_bl keeps its bucket lock in bit 0 of the head.  So a bucket
-+ * with a bit lock needs a variant of this hlist that tags another bit.
-+ *
-+ * Read side
-+ * ---------
-+ * Iterate within an RCU read-side critical section, through
-+ * rcu_txn_hlist_first_rcu() / _next_rcu() or the macros below.  Do not use
-+ * rcu_dereference() on node->next directly.  A slot may hold a tagged proxy
-+ * for a short time.
-+ *
-+ * An entry may move to another bucket while a lookup runs: see "Write side".
-+ * A lookup that must not miss it probes two heads.  It searches the old
-+ * bucket first, then the new one, with smp_rmb() between the two searches.
-+ * If the entry moves once during the lookup, the lookup finds it, also on a
-+ * weakly ordered architecture.  It may find it twice.  If the entry moves
-+ * back before the second search, the lookup can miss it.  A lookup that
-+ * searches the new bucket first can miss the entry.  See "Ordering" in
-+ * <linux/rcu_txn.h>.
-+ *
-+ * Write side
-+ * ----------
-+ * Writers must be mutually excluded.  A lock per bucket does it, if a writer
-+ * holds the lock of every bucket that its transaction edits.  Finer locks do
-+ * too, if a writer holds the locks of every slot that its operation reads or
-+ * writes.  An operation touches only these slots:
-+ *
-+ *   - add_head: head->first, and the pprev of @new and of the first node;
-+ *   - add_behind: the next and pprev of @pos, and the pprev of @new and of
-+ *     the node after @pos;
-+ *   - add_before: the pprev of @pos, the slot that it points to, and the
-+ *     pprev of @new;
-+ *   - del: the next and pprev of the node, the slot that its pprev points to,
-+ *     and the pprev of the next node;
-+ *   - replace: as del, and the pprev of @new.
-+ *
-+ * The caller reclaims a removed node after a grace period, as with
-+ * hlist_del_rcu().
-+ *
-+ * To move an entry to another bucket, delete its node and add the node of a
-+ * copy, in one transaction.  The add forms cannot move a node: they take a
-+ * node that no reader can reach, and build its next with a plain store.
-+ *
-+ * A writer that excludes the others may walk the chain outside of an RCU
-+ * read-side critical section.  It uses the same iterators, and passes them a
-+ * lockdep condition for that exclusion, as with hlist_for_each_entry_rcu().
-+ * An example is lockdep_is_held() of its lock.  rcu_txn_hlist_first_check(),
-+ * _next_check(), rcu_txn_hlist_empty() and rcu_txn_hlist_unhashed() take one
-+ * too.
++ * The report also counts lost races.  A lost race is an insertion or an update
++ * that the writer drops.  An insertion is dropped when another writer inserted
++ * the key first.  An update is dropped when another writer removed the entry
++ * first.  The cache is then as if the dropped write had come first.  A dropped
++ * insertion may already have evicted an entry.
 + */
 +
-+#include <linux/bug.h>
-+#include <linux/build_bug.h>
-+#include <linux/container_of.h>
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++
++#include <linux/delay.h>
++#include <linux/hash.h>
++#include <linux/kthread.h>
++#include <linux/module.h>
++#include <linux/random.h>
 +#include <linux/rcu_txn.h>
-+#include <linux/rcupdate.h>
-+
-+/* Proxy tag of the slots, head->first, node->next and node->pprev. */
-+#define RCU_TXN_HLIST_TAG	1UL
-+
-+/*
-+ * Under a zero tag every plain value would pass for a proxy.  A tag beyond
-+ * RCU_TXN_TAG_MASK would overlap the address of a record.
-+ */
-+static_assert(RCU_TXN_HLIST_TAG != 0 &&
-+	      (RCU_TXN_HLIST_TAG & ~RCU_TXN_TAG_MASK) == 0);
-+
-+struct rcu_txn_hlist_node {
-+	struct rcu_txn_hlist_node __rcu *next;		/* reader-visible */
-+	struct rcu_txn_hlist_node __rcu * __rcu *pprev;	/* not walked */
-+};
-+
-+/* A bucket head is one pointer, like struct hlist_head. */
-+struct rcu_txn_hlist_head {
-+	struct rcu_txn_hlist_node __rcu *first;
-+};
-+
-+#define RCU_TXN_HLIST_HEAD_INIT	{ .first = NULL }
-+
-+static inline void rcu_txn_hlist_init(struct rcu_txn_hlist_head *head)
-+{
-+	RCU_INIT_POINTER(head->first, NULL);
-+}
-+
-+/* Initialize a node in no chain.  It is unhashed until it is added. */
-+static inline void rcu_txn_hlist_node_init(struct rcu_txn_hlist_node *node)
-+{
-+	RCU_INIT_POINTER(node->next, NULL);
-+	RCU_INIT_POINTER(node->pprev, NULL);
-+}
-+
-+/*
-+ * Return the first node, or the next one.  Call these within an RCU
-+ * read-side critical section, or where the lockdep condition @c holds.
-+ */
-+#define rcu_txn_hlist_first_check(head, c)				\
-+	rcu_txn_dereference_check((head)->first, RCU_TXN_HLIST_TAG, c)
-+
-+#define rcu_txn_hlist_next_check(node, c)				\
-+	rcu_txn_dereference_check((node)->next, RCU_TXN_HLIST_TAG, c)
-+
-+/* Return the first node or the next one, within an RCU read-side section. */
-+static inline struct rcu_txn_hlist_node *
-+rcu_txn_hlist_first_rcu(struct rcu_txn_hlist_head *head)
-+{
-+	return rcu_txn_dereference(head->first, RCU_TXN_HLIST_TAG);
-+}
-+
-+static inline struct rcu_txn_hlist_node *
-+rcu_txn_hlist_next_rcu(struct rcu_txn_hlist_node *node)
-+{
-+	return rcu_txn_dereference(node->next, RCU_TXN_HLIST_TAG);
-+}
-+
-+/*
-+ * Return true iff the chain is empty.  Call it within an RCU read-side
-+ * critical section, or where @cond holds.  @cond is an optional lockdep
-+ * condition.
-+ *
-+ * Unlike hlist_empty(), this may have to resolve a proxy.  That reads the
-+ * descriptor of a commit in flight: see "Readers and reclaim" in
-+ * <linux/rcu_txn.h>.  A writer that excludes the others finds no proxy.  It
-+ * passes a lockdep condition for that exclusion as @cond.
-+ */
-+#define rcu_txn_hlist_empty(head, cond...)				\
-+	(!rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)))
-+
-+/*
-+ * Return true iff @node is in no chain.  Either it was never added, or a
-+ * delete or a replace removed it (from the commit on).
-+ *
-+ * A reader that finds the node unhashed finds it unlinked too, if it orders
-+ * its next load as "Ordering" in <linux/rcu_txn.h> says.  A node is unlinked
-+ * when no slot of the chain points to it any more.  A _prepare form unlinks
-+ * the node and unhashes it in one commit.  An _rcu form unlinks the node
-+ * first, then unhashes it with a store-release.  So the reverse does not
-+ * hold: a reader without the writers' lock can find the node unlinked but
-+ * not yet unhashed.
-+ *
-+ * As for rcu_txn_hlist_empty(), call it within an RCU read-side critical
-+ * section or where @cond holds.  pprev is transacted, so it holds a proxy
-+ * while a commit on it is in flight.
-+ */
-+#define rcu_txn_hlist_unhashed(node, cond...)				\
-+	(!rcu_txn_dereference_check((node)->pprev, RCU_TXN_HLIST_TAG,	\
-+				    __rcu_txn_cond(cond)))
-+
-+/*
-+ * Read a head->first or node->next slot on the write side, as the
-+ * transaction will leave it.  The _prepare forms read every forward link
-+ * through it, so that edits compose on one bucket (see
-+ * rcu_txn_hlist_del_prepare()).  Readers use rcu_txn_hlist_first_rcu() /
-+ * _next_rcu() instead.
-+ *
-+ * Return this transaction's pending write to the slot if it recorded one,
-+ * else the slot's committed value.  This is a typed wrapper over
-+ * rcu_txn_load().
-+ */
-+static inline struct rcu_txn_hlist_node *
-+rcu_txn_hlist_pending_next(struct rcu_txn *txn,
-+			   struct rcu_txn_hlist_node __rcu **slot)
-+{
-+	return rcu_txn_load(txn, rcu_txn_slot(slot), RCU_TXN_HLIST_TAG);
-+}
-+
-+/*
-+ * Return @node's pending pprev, or NULL if @node is not in a chain.  A
-+ * _prepare form calls this on the node its operation is anchored on, and
-+ * skips its edit on NULL.  @what names that operation.  The pprev is read
-+ * as rcu_txn_hlist_pending_next() reads a next.
-+ *
-+ * A NULL pending pprev is a caller bug: @node is unhashed, or an earlier
-+ * edit of the transaction removed it.  Report it through
-+ * CHECK_DATA_CORRUPTION(), in every build.  That is a BUG with
-+ * CONFIG_BUG_ON_DATA_CORRUPTION, else a warning.
-+ *
-+ * Once a record of @txn has failed, return NULL without a report.  The later
-+ * records are dropped (see __rcu_txn_oom()), so a node that @txn added after
-+ * the failure still reads as unhashed.  A report would blame the caller for
-+ * the OOM.
-+ */
-+static inline struct rcu_txn_hlist_node __rcu **
-+__rcu_txn_hlist_pending_pprev(struct rcu_txn *txn,
-+			      struct rcu_txn_hlist_node *node,
-+			      const char *what)
-+{
-+	struct rcu_txn_hlist_node __rcu **slot =
-+			rcu_txn_load(txn, rcu_txn_slot(&node->pprev),
-+				     RCU_TXN_HLIST_TAG);
-+
-+	if (unlikely(!slot && __rcu_txn_oom(txn)))
-+		return NULL;
-+	if (CHECK_DATA_CORRUPTION(!slot, NULL,
-+				  "rcu_txn_hlist: %s: node %p is not in a list\n",
-+				  what, node))
-+		return NULL;
-+	return slot;
-+}
-+
-+/*
-+ * Record that @node's pprev becomes @new.  @old is its pending value so far.
-+ */
-+static inline void
-+__rcu_txn_hlist_record_pprev(struct rcu_txn *txn,
-+			     struct rcu_txn_hlist_node *node,
-+			     struct rcu_txn_hlist_node __rcu **old,
-+			     struct rcu_txn_hlist_node __rcu **new)
-+{
-+	rcu_txn_record_chain(txn, rcu_txn_slot(&node->pprev), old, new,
-+			     RCU_TXN_HLIST_TAG);
-+}
-+
-+/*
-+ * Record that @new's pprev becomes @slot.  @new's pending pprev must be NULL:
-+ * CONFIG_DEBUG_RCU_TXN warns otherwise.  A cancel, or a commit that fails,
-+ * leaves @new unhashed.
-+ */
-+static inline void
-+__rcu_txn_hlist_record_hashed(struct rcu_txn *txn,
-+			      struct rcu_txn_hlist_node *new,
-+			      struct rcu_txn_hlist_node __rcu **slot)
-+{
-+	struct rcu_txn_hlist_node __rcu **was =
-+			rcu_txn_load(txn, rcu_txn_slot(&new->pprev),
-+				     RCU_TXN_HLIST_TAG);
-+
-+	RCU_TXN_WARN_ON(was);
-+	__rcu_txn_hlist_record_pprev(txn, new, was, slot);
-+}
-+
-+/**
-+ * rcu_txn_hlist_insert_at_slot_prepare() - record an insertion at a slot
-+ * @txn: the transaction
-+ * @new: the node to insert
-+ * @slot: the address of head->first, to insert at the head, or of the next
-+ *        of a node, to insert behind that node
-+ * @succ: the pending value of @slot: the node it points to, or NULL
-+ *
-+ * Record the edge that makes @slot point to @new, without committing.  @new's
-+ * pprev becomes @slot.  When @succ is non-NULL, its pprev becomes the address
-+ * of new->next.
-+ *
-+ * Read @succ with rcu_txn_hlist_pending_next(), as the add_head and
-+ * add_behind forms below do.  @new is built pointing at it.  This form does
-+ * not check that the node that holds @slot is in a chain.  The caller must
-+ * make sure of it, as rcu_txn_hlist_add_behind_prepare() does.
-+ */
-+static inline void
-+rcu_txn_hlist_insert_at_slot_prepare(struct rcu_txn *txn,
-+				     struct rcu_txn_hlist_node *new,
-+				     struct rcu_txn_hlist_node __rcu **slot,
-+				     struct rcu_txn_hlist_node *succ)
-+{
-+	/* Build the fresh node's next before it becomes reachable. */
-+	RCU_INIT_POINTER(new->next, succ);
-+
-+	rcu_txn_record_chain(txn, rcu_txn_slot(slot), succ, new,
-+			     RCU_TXN_HLIST_TAG);
-+	__rcu_txn_hlist_record_hashed(txn, new, slot);
-+	if (succ)
-+		__rcu_txn_hlist_record_pprev(txn, succ, slot, &new->next);
-+}
-+
-+/**
-+ * rcu_txn_hlist_add_head_prepare() - record an insertion at the head
-+ * @txn: the transaction
-+ * @new: the node to insert
-+ * @head: the list
-+ *
-+ * See rcu_txn_hlist_insert_at_slot_prepare().
-+ */
-+static inline void
-+rcu_txn_hlist_add_head_prepare(struct rcu_txn *txn,
-+			       struct rcu_txn_hlist_node *new,
-+			       struct rcu_txn_hlist_head *head)
-+{
-+	struct rcu_txn_hlist_node *first =
-+			rcu_txn_hlist_pending_next(txn, &head->first);
-+
-+	rcu_txn_hlist_insert_at_slot_prepare(txn, new, &head->first, first);
-+}
-+
-+/**
-+ * rcu_txn_hlist_add_behind_prepare() - record an insertion behind a node
-+ * @txn: the transaction
-+ * @new: the node to insert
-+ * @pos: the node to insert it behind
-+ *
-+ * See rcu_txn_hlist_insert_at_slot_prepare().
-+ */
-+static inline void
-+rcu_txn_hlist_add_behind_prepare(struct rcu_txn *txn,
-+				 struct rcu_txn_hlist_node *new,
-+				 struct rcu_txn_hlist_node *pos)
-+{
-+	struct rcu_txn_hlist_node *next =
-+			rcu_txn_hlist_pending_next(txn, &pos->next);
-+
-+	/* @pos must be in a chain: its pending pprev tells. */
-+	if (!__rcu_txn_hlist_pending_pprev(txn, pos, "add_behind"))
-+		return;
-+	rcu_txn_hlist_insert_at_slot_prepare(txn, new, &pos->next, next);
-+}
-+
-+/**
-+ * rcu_txn_hlist_add_before_prepare() - record an insertion before a node
-+ * @txn: the transaction
-+ * @new: the node to insert
-+ * @pos: the node to insert it before
-+ *
-+ * Record, without committing, the insertion of @new before @pos.  The slot
-+ * that @pos's pending pprev points to will point to @new.  @new's pprev
-+ * becomes that slot, and @pos's pprev becomes &new->next.  @pos must be in a
-+ * chain: see "Composing edits of one hlist" in <linux/rcu_txn_hlist.h>.
-+ */
-+static inline void
-+rcu_txn_hlist_add_before_prepare(struct rcu_txn *txn,
-+				 struct rcu_txn_hlist_node *new,
-+				 struct rcu_txn_hlist_node *pos)
-+{
-+	struct rcu_txn_hlist_node __rcu **slot =
-+			__rcu_txn_hlist_pending_pprev(txn, pos, "add_before");
-+
-+	if (!slot)
-+		return;
-+	RCU_INIT_POINTER(new->next, pos);
-+
-+	rcu_txn_record_chain(txn, rcu_txn_slot(slot), pos, new,
-+			     RCU_TXN_HLIST_TAG);
-+	__rcu_txn_hlist_record_hashed(txn, new, slot);
-+	__rcu_txn_hlist_record_pprev(txn, pos, slot, &new->next);
-+}
-+
-+/**
-+ * rcu_txn_hlist_del_prepare() - record the unlink of a node
-+ * @txn: the transaction
-+ * @elem: the node to unlink
-+ *
-+ * Record, without committing, the unlink of @elem.  @elem becomes a removed
-+ * node at the commit: see "Forward-only readers, and pprev" at the top of
-+ * <linux/rcu_txn_hlist.h>.  The caller frees @elem a grace period after the
-+ * commit.
-+ *
-+ * Edits on one bucket compose because each _prepare form reads the pending
-+ * links, not the committed ones.  Example: delete the adjacent A and B from
-+ * head -> A -> B -> C in one transaction.  {slot: old -> new} is a record.
-+ *
-+ *   - del(A) records {head->first: A -> B}.  It records that B's pprev now
-+ *     points to head->first, and that A's is NULL.
-+ *
-+ *   - del(B) loads B's pending pprev and finds &head->first.  head->first
-+ *     already has a record: A -> B.  So del(B) chains onto that record:
-+ *     {head->first: A -> C}.  It then records that C's pprev points to
-+ *     head->first, and that B's is NULL.
-+ *
-+ * Had del(B) read B->pprev directly, it would have found A->next.  That slot
-+ * is inside the node that del(A) unlinks.  head->first would then still point
-+ * to the deleted B.
-+ */
-+static inline void rcu_txn_hlist_del_prepare(struct rcu_txn *txn,
-+					     struct rcu_txn_hlist_node *elem)
-+{
-+	struct rcu_txn_hlist_node *next =
-+			rcu_txn_hlist_pending_next(txn, &elem->next);
-+	struct rcu_txn_hlist_node __rcu **ppv =
-+			__rcu_txn_hlist_pending_pprev(txn, elem, "del");
-+
-+	if (!ppv)
-+		return;
-+	rcu_txn_record_chain(txn, rcu_txn_slot(ppv), elem, next,
-+			     RCU_TXN_HLIST_TAG);
-+	if (next)
-+		__rcu_txn_hlist_record_pprev(txn, next, &elem->next, ppv);
-+	__rcu_txn_hlist_record_pprev(txn, elem, ppv, NULL);	/* unhashed */
-+}
-+
-+/**
-+ * rcu_txn_hlist_replace_prepare() - record the replacement of a node
-+ * @txn: the transaction
-+ * @old: the node to replace
-+ * @new: the node that replaces it
-+ *
-+ * @new takes @old's slot and successor.  @old becomes a removed node, as for
-+ * rcu_txn_hlist_del_prepare().  The caller frees @old a grace period after the
-+ * commit.  The arguments are (old, new), as for hlist_replace_rcu().
-+ */
-+static inline void rcu_txn_hlist_replace_prepare(struct rcu_txn *txn,
-+						 struct rcu_txn_hlist_node *old,
-+						 struct rcu_txn_hlist_node *new)
-+{
-+	struct rcu_txn_hlist_node *next =
-+			rcu_txn_hlist_pending_next(txn, &old->next);
-+	struct rcu_txn_hlist_node __rcu **ppv =
-+			__rcu_txn_hlist_pending_pprev(txn, old, "replace");
-+
-+	if (!ppv)
-+		return;
-+	RCU_INIT_POINTER(new->next, next);
-+
-+	rcu_txn_record_chain(txn, rcu_txn_slot(ppv), old, new,
-+			     RCU_TXN_HLIST_TAG);
-+	__rcu_txn_hlist_record_hashed(txn, new, ppv);
-+	if (next)
-+		__rcu_txn_hlist_record_pprev(txn, next, &old->next,
-+					     &new->next);
-+	__rcu_txn_hlist_record_pprev(txn, old, ppv, NULL);	/* unhashed */
-+}
-+
-+/*
-+ * Each _rcu form below makes a single update, outside of any transaction.
-+ * See "Single updates and transactions" above.
-+ */
-+
-+/*
-+ * Read a head->first or node->next slot outside of any transaction.
-+ * CONFIG_DEBUG_RCU_TXN warns if it holds a proxy.  Such a proxy would belong
-+ * to another writer in the middle of its commit.
-+ */
-+static inline struct rcu_txn_hlist_node *
-+__rcu_txn_hlist_load(struct rcu_txn_hlist_node __rcu **slot)
-+{
-+	struct rcu_txn_hlist_node *v = rcu_dereference_protected(*slot, 1);
-+
-+	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(v, RCU_TXN_HLIST_TAG));
-+	return v;
-+}
-+
-+/*
-+ * Read a node's pprev outside of any transaction.  Only the writers store to
-+ * it.  @what names the update that is anchored on @node.
-+ *
-+ * A NULL pprev is a caller bug: @node is in no chain.  Report it as
-+ * __rcu_txn_hlist_pending_pprev() does, in every build.  Return NULL then:
-+ * the caller must skip its update.
-+ */
-+static inline struct rcu_txn_hlist_node __rcu **
-+__rcu_txn_hlist_pprev(struct rcu_txn_hlist_node *node, const char *what)
-+{
-+	struct rcu_txn_hlist_node __rcu **slot =
-+			rcu_dereference_protected(node->pprev, 1);
-+
-+	if (CHECK_DATA_CORRUPTION(!slot, NULL,
-+				  "rcu_txn_hlist: %s: node %p is not in a list\n",
-+				  what, node))
-+		return NULL;
-+	return slot;
-+}
-+
-+static inline void
-+__rcu_txn_hlist_insert_at_slot_rcu(struct rcu_txn_hlist_node *new,
-+				   struct rcu_txn_hlist_node __rcu **slot)
-+{
-+	struct rcu_txn_hlist_node *succ = __rcu_txn_hlist_load(slot);
-+
-+	RCU_INIT_POINTER(new->next, succ);
-+	RCU_INIT_POINTER(new->pprev, slot);
-+	rcu_assign_pointer(*slot, new);
-+	if (succ)
-+		RCU_INIT_POINTER(succ->pprev, &new->next);
-+}
-+
-+static inline void rcu_txn_hlist_add_head_rcu(struct rcu_txn_hlist_node *new,
-+					      struct rcu_txn_hlist_head *head)
-+{
-+	__rcu_txn_hlist_insert_at_slot_rcu(new, &head->first);
-+}
-+
-+static inline void rcu_txn_hlist_add_behind_rcu(struct rcu_txn_hlist_node *new,
-+						struct rcu_txn_hlist_node *pos)
-+{
-+	/* @pos must be in a chain: its pprev tells. */
-+	if (!__rcu_txn_hlist_pprev(pos, "add_behind"))
-+		return;
-+	__rcu_txn_hlist_insert_at_slot_rcu(new, &pos->next);
-+}
-+
-+static inline void rcu_txn_hlist_add_before_rcu(struct rcu_txn_hlist_node *new,
-+						struct rcu_txn_hlist_node *pos)
-+{
-+	struct rcu_txn_hlist_node __rcu **slot =
-+			__rcu_txn_hlist_pprev(pos, "add_before");
-+
-+	if (!slot)
-+		return;
-+	RCU_INIT_POINTER(new->next, pos);
-+	RCU_INIT_POINTER(new->pprev, slot);
-+	rcu_assign_pointer(*slot, new);
-+	RCU_INIT_POINTER(pos->pprev, &new->next);
-+}
-+
-+static inline void rcu_txn_hlist_del_rcu(struct rcu_txn_hlist_node *elem)
-+{
-+	struct rcu_txn_hlist_node __rcu **ppv =
-+			__rcu_txn_hlist_pprev(elem, "del");
-+	struct rcu_txn_hlist_node *next = __rcu_txn_hlist_load(&elem->next);
-+
-+	if (!ppv)
-+		return;
-+	rcu_assign_pointer(*ppv, next);
-+	if (next)
-+		RCU_INIT_POINTER(next->pprev, ppv);
-+	smp_store_release(&elem->pprev, NULL);		/* unhashed, last */
-+}
-+
-+static inline void rcu_txn_hlist_replace_rcu(struct rcu_txn_hlist_node *old,
-+					     struct rcu_txn_hlist_node *new)
-+{
-+	struct rcu_txn_hlist_node __rcu **ppv =
-+			__rcu_txn_hlist_pprev(old, "replace");
-+	struct rcu_txn_hlist_node *next = __rcu_txn_hlist_load(&old->next);
-+
-+	if (!ppv)
-+		return;
-+	RCU_INIT_POINTER(new->next, next);
-+	RCU_INIT_POINTER(new->pprev, ppv);
-+	rcu_assign_pointer(*ppv, new);
-+	if (next)
-+		RCU_INIT_POINTER(next->pprev, &new->next);
-+	smp_store_release(&old->pprev, NULL);		/* unhashed, last */
-+}
-+
-+#define rcu_txn_hlist_entry(ptr, type, member)				\
-+	container_of(ptr, type, member)
-+
-+#define rcu_txn_hlist_entry_safe(ptr, type, member)			\
-+({									\
-+	typeof(ptr) ____ptr = (ptr);					\
-+									\
-+	____ptr ? rcu_txn_hlist_entry(____ptr, type, member) : NULL;	\
-+})
-+
-+/*
-+ * Iterate forward over a bucket.  Call it within an RCU read-side critical
-+ * section, or where @cond holds.  @cond is an optional lockdep condition.
-+ */
-+#define rcu_txn_hlist_for_each_rcu(pos, head, cond...)			\
-+	for (pos = rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)); \
-+	     pos;							\
-+	     pos = rcu_txn_hlist_next_check(pos, __rcu_txn_cond(cond)))
-+
-+#define rcu_txn_hlist_for_each_entry_rcu(pos, head, member, cond...)	\
-+	for (pos = rcu_txn_hlist_entry_safe(				\
-+			rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)), \
-+			typeof(*(pos)), member);			\
-+	     pos;							\
-+	     pos = rcu_txn_hlist_entry_safe(				\
-+			rcu_txn_hlist_next_check(&(pos)->member,	\
-+						 __rcu_txn_cond(cond)),	\
-+			typeof(*(pos)), member))
-+
-+#endif /* _LINUX_RCU_TXN_HLIST_H */
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 0930efedaea9..79cc5a2b7025 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2905,7 +2905,8 @@ config DEBUG_RCU_TXN
- 	  pairwise scan of the records to every commit of two records or
- 	  more.  On a handle declared disjoint, it also scans the records at
- 	  every load and record_chain.  It counts the open local handles of
--	  each context on each CPU.
-+	  each context on each CPU.  The edits of rcu_txn_hlist add checks of
-+	  their own nodes.
- 
- 	  Say N unless you are debugging a user of RCU pseudo-transactions.
- 
-@@ -2916,10 +2917,11 @@ config RCU_TXN_KUNIT_TEST
- 	default KUNIT_ALL_TESTS
- 	help
- 	  This builds the KUnit test suite of the single-writer RCU
--	  pseudo-transactions defined in include/linux/rcu_txn.h.  It tests the
--	  commit of a transaction as readers observe it, and the lifecycle of
--	  a transaction handle, including the use of a consumed handle.  Its
--	  slow cases run readers and writers on several CPUs.
-+	  pseudo-transactions defined in include/linux/rcu_txn.h, and of
-+	  rcu_txn_hlist.  It tests the commit of a transaction as readers
-+	  observe it, and the lifecycle of a transaction handle, including the
-+	  use of a consumed handle.  Its slow cases run readers and writers on
-+	  several CPUs.
- 
- 	  If unsure, say N.
- 
-diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
-index b7e80ef80129..b51477885e42 100644
---- a/lib/tests/rcu_txn_kunit.c
-+++ b/lib/tests/rcu_txn_kunit.c
-@@ -20,6 +20,7 @@
- #include <linux/module.h>
- #include <linux/panic.h>
- #include <linux/rcu_txn.h>
 +#include <linux/rcu_txn_hlist.h>
- #include <linux/rcupdate.h>
- #include <linux/sched.h>
- #include <linux/sched/clock.h>
-@@ -1037,6 +1038,511 @@ static void rcu_txn_test_debug_load_proxy(struct kunit *test)
- 	rcu_txn_cancel(&txn);
- }
- 
-+/*
-+ * <linux/rcu_txn_hlist.h>
-+ */
++#include <linux/rcu_txn_list.h>
++#include <linux/slab.h>
++#include <linux/sort.h>
++#include <linux/spinlock.h>
 +
-+struct hn {
-+	struct rcu_txn_hlist_node node;
-+	int key;
++#define CACHE_HASH_BITS	6
++#define CACHE_KEYS	512	/* keys are 0 to CACHE_KEYS - 1 */
++#define CACHE_SIZE	128	/* about this many entries held */
++#define CACHE_CHANCES	4	/* second chances an eviction gives at most */
++#define CACHE_THREADS	16	/* of each kind, at most */
++#define CACHE_LOCKS	5	/* locks an operation holds at most */
++
++static unsigned int nr_lookups = 2;
++module_param(nr_lookups, uint, 0444);
++MODULE_PARM_DESC(nr_lookups, "Lookup threads");
++
++static unsigned int nr_writers = 4;
++module_param(nr_writers, uint, 0444);
++MODULE_PARM_DESC(nr_writers, "Writer threads");
++
++static unsigned int duration_ms = 2000;
++module_param(duration_ms, uint, 0444);
++MODULE_PARM_DESC(duration_ms, "How long the threads run, from the load");
++
++struct cache_entry {
++	spinlock_t lock;			/* its links */
++	unsigned long key;
++	unsigned long value;			/* key + CACHE_KEYS * version */
++	struct rcu_txn_hlist_node hnode;	/* in its bucket */
++	struct rcu_txn_list_node lru;		/* in the list, newest first */
++	struct rcu_head rcu;
++	bool referenced;			/* found since it last moved */
 +};
 +
-+/* Freed with the test: a removed node stays valid for any reader. */
-+static struct rcu_txn_hlist_node *hn_new(struct kunit *test, int key)
-+{
-+	struct hn *n = kunit_kzalloc(test, sizeof(*n), GFP_KERNEL);
++struct cache_bucket {
++	spinlock_t lock;			/* its first entry */
++	struct rcu_txn_hlist_head head;
++};
 +
-+	KUNIT_ASSERT_NOT_NULL(test, n);
-+	n->key = key;
-+	rcu_txn_hlist_node_init(&n->node);
-+	return &n->node;
++static struct cache_bucket cache_hash[1 << CACHE_HASH_BITS];
++static struct {
++	spinlock_t lock;			/* the first and last entries */
++	struct rcu_txn_list_head head;
++} cache_lru = { .head = RCU_TXN_LIST_HEAD_INIT(cache_lru.head) };
++static atomic_t cache_count;
++
++static atomic_long_t nr_lookup, nr_hit, nr_bad, nr_tail, nr_missing, nr_stale,
++		     nr_insert, nr_update, nr_delete, nr_evict, nr_chance,
++		     nr_retry, nr_lost, nr_nomem;
++
++/* Set at the first allocation failure, which stops the writers. */
++static bool cache_failed;
++
++static void cache_fail(void)
++{
++	atomic_long_inc(&nr_nomem);
++	WRITE_ONCE(cache_failed, true);
 +}
 +
-+/* Build the list @keys by prepending in reverse. */
-+static void hlist_build(struct kunit *test, struct rcu_txn_hlist_head *head,
-+			const int *keys, int nr)
++#ifdef CONFIG_PROVE_LOCKING
++/* The locks of the cache are taken in the order of their addresses. */
++static int cache_lock_cmp(const struct lockdep_map *a,
++			  const struct lockdep_map *b)
 +{
-+	int i;
++	return cmp_int((unsigned long)a, (unsigned long)b);
++}
++#endif
 +
-+	for (i = nr - 1; i >= 0; i--)
-+		rcu_txn_hlist_add_head_rcu(hn_new(test, keys[i]), head);
++/* Every cache lock is of one lockdep class, ordered by cache_lock_cmp(). */
++static void cache_lock_init(spinlock_t *lock)
++{
++	spin_lock_init(lock);
++	lock_set_cmp_fn(lock, cache_lock_cmp, NULL);
 +}
 +
-+/* The test is the chain's only writer, and owns every node until it ends. */
-+static struct rcu_txn_hlist_node *hlist_find(struct rcu_txn_hlist_head *head,
-+					     int key)
++static struct cache_bucket *cache_bucket(unsigned long key)
 +{
-+	struct hn *n;
++	return &cache_hash[hash_long(key, CACHE_HASH_BITS)];
++}
 +
-+	rcu_txn_hlist_for_each_entry_rcu(n, head, node, true)
-+		if (n->key == key)
-+			return &n->node;
++static struct cache_entry *hnode_entry(struct rcu_txn_hlist_node *node)
++{
++	return node ? container_of(node, struct cache_entry, hnode) : NULL;
++}
++
++/* Return the entry of a list node, or NULL for the head. */
++static struct cache_entry *lru_entry(struct rcu_txn_list_node *node)
++{
++	if (node == &cache_lru.head.node)
++		return NULL;
++	return container_of(node, struct cache_entry, lru);
++}
++
++static spinlock_t *lru_lock(struct rcu_txn_list_node *node)
++{
++	struct cache_entry *e = lru_entry(node);
++
++	return e ? &e->lock : &cache_lru.lock;
++}
++
++/* Return the first entry of @b.  The caller holds the lock of @b. */
++static struct rcu_txn_hlist_node *bucket_first(struct cache_bucket *b)
++{
++	return rcu_txn_hlist_first_check(&b->head, lockdep_is_held(&b->lock));
++}
++
++/* Return the first node of the list.  The caller holds the head's lock. */
++static struct rcu_txn_list_node *lru_first(void)
++{
++	return rcu_txn_list_next_check(&cache_lru.head.node,
++				       lockdep_is_held(&cache_lru.lock));
++}
++
++/* Find the entry of @key, within an RCU read-side critical section. */
++static struct cache_entry *cache_find(unsigned long key)
++{
++	struct cache_entry *e;
++
++	rcu_txn_hlist_for_each_entry_rcu(e, &cache_bucket(key)->head, hnode)
++		if (e->key == key)
++			return e;
 +	return NULL;
 +}
 +
-+/*
-+ * Check that the forward walk gives @want.  Also check that each node's pprev
-+ * points to the slot that points to the node.  That slot is &head->first for
-+ * the first node, and &prev->next for the others.  The forward walk does not
-+ * see a wrong pprev, but the next edit uses it.  Hence the separate check.
-+ */
-+static void hlist_expect(struct kunit *test, struct rcu_txn_hlist_head *head,
-+			 const int *want, int nr)
-+{
-+	struct rcu_txn_hlist_node __rcu **slot = &head->first;
-+	struct rcu_txn_hlist_node *p;
-+	int i = 0;
++/* What a writer found under RCU, and the locks it takes. */
++struct cache_plan {
++	struct cache_entry *e;			/* the entry it works on */
++	struct rcu_txn_hlist_node __rcu **pprev; /* the slot pointing to @e */
++	struct cache_entry *pprev_entry;	/* the slot's entry, or NULL */
++	spinlock_t *pprev_lock;			/* the slot's lock */
++	struct rcu_txn_hlist_node *hnext;	/* next in the bucket */
++	struct rcu_txn_list_node *prev, *next;	/* in the list */
++	struct rcu_txn_list_node *first;	/* of the list */
++	spinlock_t *locks[CACHE_LOCKS];		/* taken in address order */
++	unsigned int nr_locks;
++};
 +
-+	rcu_txn_hlist_for_each_rcu(p, head, true) {
-+		if (i < nr)
-+			KUNIT_EXPECT_EQ(test,
-+					container_of(p, struct hn, node)->key,
-+					want[i]);
-+		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(p->pprev), slot);
-+		slot = &p->next;
-+		i++;
++static void cache_want(struct cache_plan *p, spinlock_t *lock)
++{
++	unsigned int i;
++
++	for (i = 0; i < p->nr_locks; i++)
++		if (p->locks[i] == lock)
++			return;
++	if (!WARN_ON(p->nr_locks == CACHE_LOCKS))
++		p->locks[p->nr_locks++] = lock;
++}
++
++/* Take the locks in address order. */
++static void cache_lock(struct cache_plan *p)
++{
++	unsigned int i, j;
++
++	for (i = 1; i < p->nr_locks; i++)
++		for (j = i; j > 0 && p->locks[j - 1] > p->locks[j]; j--)
++			swap(p->locks[j - 1], p->locks[j]);
++	for (i = 0; i < p->nr_locks; i++)
++		spin_lock(p->locks[i]);
++}
++
++static void cache_unlock(struct cache_plan *p)
++{
++	while (p->nr_locks)
++		spin_unlock(p->locks[--p->nr_locks]);
++}
++
++/*
++ * Find the entry of @key by walking its bucket.  Record in @p the entry and the
++ * slot that points to it, with the slot's owner and lock.  The slot is the
++ * bucket's first, or the next of the entry before it.  Return the entry, or
++ * NULL if there is none.
++ */
++static struct cache_entry *cache_find_slot(unsigned long key,
++					   struct cache_plan *p)
++{
++	struct cache_bucket *b = cache_bucket(key);
++	struct rcu_txn_hlist_node __rcu **slot = &b->head.first;
++	struct cache_entry *before = NULL;
++	struct rcu_txn_hlist_node *node;
++
++	for (node = rcu_txn_hlist_first_rcu(&b->head); node;
++	     node = rcu_txn_hlist_next_rcu(node)) {
++		struct cache_entry *e = hnode_entry(node);
++
++		if (e->key == key) {
++			p->e = e;
++			p->pprev = slot;
++			p->pprev_entry = before;
++			p->pprev_lock = before ? &before->lock : &b->lock;
++			return e;
++		}
++		slot = &node->next;
++		before = e;
 +	}
-+	KUNIT_EXPECT_EQ(test, i, nr);
++	return NULL;
 +}
 +
-+static void rcu_txn_test_hlist_add(struct kunit *test)
++/* What an operation on an entry changes besides its list neighbours. */
++enum cache_mode {
++	CACHE_UNLINK,	/* also its bucket: a deletion or an update */
++	CACHE_EVICT,	/* as CACHE_UNLINK, if it is the tail: an eviction */
++	CACHE_FRONT,	/* also the list's front: a second chance */
++};
++
++/* Return true if @e is unlinked.  @e is NULL for a bucket or the head. */
++static bool cache_dead(struct cache_entry *e)
 +{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int behind[] = { 1, 2, 9, 3 };
-+	static const int before[] = { 1, 8, 2, 9, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *fresh = hn_new(test, 0);
-+
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_empty(&head, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(fresh, true));
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
-+	fresh = hlist_find(&head, 2);
-+	KUNIT_EXPECT_FALSE(test, rcu_txn_hlist_unhashed(fresh, true));
-+
-+	rcu_txn_hlist_add_behind_rcu(hn_new(test, 9), hlist_find(&head, 2));
-+	hlist_expect(test, &head, behind, ARRAY_SIZE(behind));
-+
-+	rcu_txn_hlist_add_before_rcu(hn_new(test, 8), hlist_find(&head, 2));
-+	hlist_expect(test, &head, before, ARRAY_SIZE(before));
++	return e && rcu_txn_hlist_unhashed(&e->hnode, lockdep_is_held(&e->lock));
 +}
 +
-+static void rcu_txn_test_hlist_del(struct kunit *test)
++/* Read a slot of a bucket.  The caller holds the lock of its owner. */
++static struct rcu_txn_hlist_node *
++hlist_link(struct rcu_txn_hlist_node __rcu **slot, spinlock_t *lock)
 +{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	static const int middle[] = { 1, 2, 4, 5 };
-+	static const int ends[] = { 2, 4 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *removed;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	removed = hlist_find(&head, 3);
-+	rcu_txn_hlist_del_rcu(removed);
-+	hlist_expect(test, &head, middle, ARRAY_SIZE(middle));
-+	/* A reader standing on the removed node still reaches the chain. */
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_txn_hlist_next_check(removed, true),
-+			    hlist_find(&head, 4));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(removed, true));
-+
-+	rcu_txn_hlist_del_rcu(hlist_find(&head, 1));	/* first */
-+	rcu_txn_hlist_del_rcu(hlist_find(&head, 5));	/* last */
-+	hlist_expect(test, &head, ends, ARRAY_SIZE(ends));
++	return rcu_txn_dereference_check(*slot, RCU_TXN_HLIST_TAG,
++					 lockdep_is_held(lock));
 +}
 +
-+static void rcu_txn_test_hlist_replace(struct kunit *test)
++/* Read a link of the list.  The caller holds the lock of its node. */
++static struct rcu_txn_list_node *lru_next(struct rcu_txn_list_node *node)
 +{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 1, 22, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *old;
++	return rcu_txn_list_next_check(node, lockdep_is_held(lru_lock(node)));
++}
 +
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	old = hlist_find(&head, 2);
-+	rcu_txn_hlist_replace_rcu(old, hn_new(test, 22));
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(old, true));
++static struct rcu_txn_list_node *lru_prev(struct rcu_txn_list_node *node)
++{
++	return rcu_txn_list_prev_check(node, lockdep_is_held(lru_lock(node)));
 +}
 +
 +/*
-+ * Compose edits of neighbouring nodes of one bucket.  This is why the
-+ * _prepare forms read their own writes.
++ * Step 3: return true if the plan in @p holds.  The caller holds the locks of
++ * @p.  For CACHE_FRONT, check the first node of the list instead of the links
++ * in the bucket.
 + */
-+
-+/* Delete the adjacent 2 and 3 from 1..5 in one transaction. */
-+static void rcu_txn_test_hlist_compose_adjacent_del(struct kunit *test)
++static bool cache_plan_holds(const struct cache_plan *p, enum cache_mode mode)
 +{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	static const int want[] = { 1, 4, 5 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e2, *e3;
-+	struct rcu_txn txn;
++	struct cache_entry *e = p->e;
 +
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e2 = hlist_find(&head, 2);
-+	e3 = hlist_find(&head, 3);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e2);
-+	rcu_txn_hlist_del_prepare(&txn, e3);	/* the neighbour of e2 */
-+	/* The records: &1->next (chained), and the pprev of 2, 3 and 4. */
-+	KUNIT_EXPECT_EQ(test, txn.nr, 4);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
++	if (cache_dead(e) || cache_dead(lru_entry(p->prev)) ||
++	    cache_dead(lru_entry(p->next)))
++		return false;
++	if (lru_prev(&e->lru) != p->prev ||
++	    lru_next(&e->lru) != p->next ||
++	    lru_next(p->prev) != &e->lru ||
++	    lru_prev(p->next) != &e->lru)
++		return false;
 +
-+/* Delete 2 and insert 9 into the same gap, behind 1, in one transaction. */
-+static void rcu_txn_test_hlist_compose_del_and_add(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 1, 9, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e1, *e2;
-+	struct rcu_txn txn;
++	if (mode != CACHE_FRONT) {
++		struct cache_entry *n = hnode_entry(p->hnext);
 +
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e1 = hlist_find(&head, 1);
-+	e2 = hlist_find(&head, 2);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e2);
-+	rcu_txn_hlist_add_behind_prepare(&txn, hn_new(test, 9), e1);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
-+
-+/* Three consecutive deletes in one transaction: &1->next is chained twice. */
-+static void rcu_txn_test_hlist_compose_triple_del(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	static const int want[] = { 1, 5 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e[3];
-+	struct rcu_txn txn;
-+	int i;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	for (i = 0; i < ARRAY_SIZE(e); i++)
-+		e[i] = hlist_find(&head, i + 2);	/* 2, 3, 4 */
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	for (i = 0; i < ARRAY_SIZE(e); i++)
-+		rcu_txn_hlist_del_prepare(&txn, e[i]);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++		if (cache_dead(p->pprev_entry) || cache_dead(n))
++			return false;
++		if (rcu_access_pointer(e->hnode.pprev) != p->pprev ||
++		    hlist_link(p->pprev, p->pprev_lock) != &e->hnode ||
++		    hlist_link(&e->hnode.next, &e->lock) != p->hnext ||
++		    (n && rcu_access_pointer(n->hnode.pprev) != &e->hnode.next))
++			return false;
++	}
++	if (mode == CACHE_FRONT)
++		return !cache_dead(lru_entry(p->first)) &&
++		       lru_first() == p->first;
++	return true;
 +}
 +
 +/*
-+ * On 1 -> 2 -> 3, insert 9 behind 1, then delete 1.  The fresh node 9
-+ * inherits &1->next as the slot that points to it.  The delete then removes
-+ * the node that holds that slot.  add_behind must have recorded &9->next as
-+ * 2's pprev.  del(1) must then re-point head->first to the pending 9, not to
-+ * the committed 2.  It must also record &head->first as 9's pprev.
++ * Run steps 1 to 3 for an operation of @mode on the entry of @key.  Return
++ * true with the locks held.
 + *
-+ * A wrong pprev for 2 leaves the forward order intact here.  Only the pprev
-+ * check catches it.
++ * Return false, with no lock held, if there is no such entry.  Also return
++ * false if @want is given and the entry is not @want.  An eviction also
++ * returns false if the entry is not the tail.  The caller is in an RCU
++ * read-side critical section.
 + */
-+static void rcu_txn_test_hlist_compose_add_then_del_host(struct kunit *test)
++static bool cache_lock_entry(struct cache_plan *p, unsigned long key,
++			     struct cache_entry *want, enum cache_mode mode)
 +{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 9, 2, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e1;
-+	struct rcu_txn txn;
++	struct rcu_txn_list_node *head = &cache_lru.head.node;
++	bool dead;
 +
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e1 = hlist_find(&head, 1);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_add_behind_prepare(&txn, hn_new(test, 9), e1);
-+	rcu_txn_hlist_del_prepare(&txn, e1);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
++	for (;;) {
++		p->nr_locks = 0;
++		if (!cache_find_slot(key, p) || (want && p->e != want))
++			return false;
++		p->hnext = rcu_txn_hlist_next_rcu(&p->e->hnode);
++		/*
++		 * prev and next are two links of one node.  Load prev with
++		 * a load-acquire.  If it sees the flip of a commit, the load
++		 * of next sees that commit too.  Step 3 checks the plan
++		 * again under the locks, so this only saves a retry.
++		 */
++		p->prev = rcu_txn_list_prev_acquire_rcu(&p->e->lru);
++		p->next = rcu_txn_list_next_rcu(&p->e->lru);
++		p->first = rcu_txn_list_next_rcu(head);
++		/*
++		 * An eviction takes the tail.  If another writer gave the
++		 * entry a second chance, it is no longer the tail.  The caller
++		 * then tries the new tail, instead of waiting here.
++		 */
++		if (mode == CACHE_EVICT && p->next != head)
++			return false;
 +
-+/*
-+ * On 1 -> 2 -> 3, delete 1, then insert 9 before 2.  add_before loads 2's
-+ * pending pprev.  It is &head->first, which del(1) recorded.  Reading 2's
-+ * committed pprev, &1->next, instead would link 9 behind the removed node 1.
-+ * The bucket would then hold 2, 3, without 9.
-+ */
-+static void rcu_txn_test_hlist_compose_del_then_add_before(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 9, 2, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e1, *e2;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e1 = hlist_find(&head, 1);
-+	e2 = hlist_find(&head, 2);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e1);
-+	rcu_txn_hlist_add_before_prepare(&txn, hn_new(test, 9), e2);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
-+
-+/*
-+ * Two buckets in one transaction: a node leaves one bucket and its copy
-+ * enters the other.  One commit switches the edges of both buckets.  This
-+ * test has no reader.  It checks both chains after the commit.  "Read side"
-+ * in <linux/rcu_txn_hlist.h> says how a lookup finds the key during such a
-+ * move.
-+ */
-+static void rcu_txn_test_hlist_move(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int from[] = { 1, 3 };
-+	static const int to[] = { 2 };
-+	struct rcu_txn_hlist_head a = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_head b = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &a, keys, ARRAY_SIZE(keys));
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, hlist_find(&a, 2));
-+	rcu_txn_hlist_add_head_prepare(&txn, hn_new(test, 2), &b);
-+	/* The two forward edges, and the pprev of both 2s and of 3. */
-+	KUNIT_EXPECT_EQ(test, txn.nr, 5);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &a, from, ARRAY_SIZE(from));
-+	hlist_expect(test, &b, to, ARRAY_SIZE(to));
-+}
-+
-+/*
-+ * One _prepare alone.  A delete makes three records: its forward edge, the
-+ * successor's pprev and its own pprev.  Its commit installs proxies.
-+ * The removed node is unhashed from the commit on, not before.
-+ */
-+static void rcu_txn_test_hlist_prepare_alone(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 1, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e2;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e2 = hlist_find(&head, 2);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e2);
-+	KUNIT_EXPECT_EQ(test, txn.nr, 3);
-+	KUNIT_EXPECT_FALSE(test, rcu_txn_hlist_unhashed(e2, true));
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
-+}
-+
-+/*
-+ * Make every kind of edit in one transaction over 1..5:
-+ * del(2), add_behind(9, 1), replace(4, 44) and add_before(8, 5).
-+ * The last one re-points the slot that the replace gave to 5.  That slot is
-+ * inside the fresh node 44.  So add_before loads 5's pending pprev to find it.
-+ */
-+static void hlist_prepare_mixed(struct kunit *test, struct rcu_txn *txn,
-+				struct rcu_txn_hlist_head *head)
-+{
-+	struct rcu_txn_hlist_node *e1 = hlist_find(head, 1);
-+	struct rcu_txn_hlist_node *e2 = hlist_find(head, 2);
-+	struct rcu_txn_hlist_node *e4 = hlist_find(head, 4);
-+	struct rcu_txn_hlist_node *e5 = hlist_find(head, 5);
-+
-+	rcu_txn_hlist_del_prepare(txn, e2);
-+	rcu_txn_hlist_add_behind_prepare(txn, hn_new(test, 9), e1);
-+	rcu_txn_hlist_replace_prepare(txn, e4, hn_new(test, 44));
-+	rcu_txn_hlist_add_before_prepare(txn, hn_new(test, 8), e5);
-+}
-+
-+static void rcu_txn_test_hlist_compose_mixed(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	static const int want[] = { 1, 9, 3, 44, 8, 5 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	hlist_prepare_mixed(test, &txn, &head);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
-+
-+/*
-+ * Cancel the same transaction.  Nothing was written outside it.  So the chain
-+ * and every pprev are as they were.  A later single update then finds the
-+ * pprev it relies on.  The nodes that the adds and the replace would have
-+ * hashed are still unhashed.
-+ */
-+static void rcu_txn_test_hlist_cancel(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	static const int want[] = { 1, 2, 4, 5 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *n7, *n8, *n44;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	hlist_prepare_mixed(test, &txn, &head);
-+	rcu_txn_cancel(&txn);
-+	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
-+
-+	n7 = hn_new(test, 7);
-+	n8 = hn_new(test, 8);
-+	n44 = hn_new(test, 44);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_add_head_prepare(&txn, n7, &head);
-+	rcu_txn_hlist_add_before_prepare(&txn, n8, hlist_find(&head, 5));
-+	rcu_txn_hlist_replace_prepare(&txn, hlist_find(&head, 4), n44);
-+	rcu_txn_cancel(&txn);
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n7, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n8, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n44, true));
-+	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
-+
-+	rcu_txn_hlist_del_rcu(hlist_find(&head, 3));
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+}
-+
-+/*
-+ * Run out of memory after two edits.  The test sets the sticky state by
-+ * hand, as a failed record() leaves it.  commit() reports it and publishes
-+ * nothing.  The edits recorded before the failure change no pprev either:
-+ * the node they would have added stays unhashed.
-+ */
-+static void rcu_txn_test_hlist_oom(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3, 4, 5 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e1, *e2, *e4, *n9, *n44;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e1 = hlist_find(&head, 1);
-+	e2 = hlist_find(&head, 2);
-+	e4 = hlist_find(&head, 4);
-+	n9 = hn_new(test, 9);
-+	n44 = hn_new(test, 44);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e2);
-+	rcu_txn_hlist_add_behind_prepare(&txn, n9, e1);
-+	txn.state = RCU_TXN_OOM;
-+	rcu_txn_hlist_replace_prepare(&txn, e4, n44);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n44, true));
-+	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
-+}
-+
-+/*
-+ * Run out of memory, then anchor edits on a node that the transaction added
-+ * after the failure.  The add recorded nothing, so the node still reads as
-+ * unhashed.  That is not a caller bug: each edit is skipped without a
-+ * warning, and commit() reports -ENOMEM.
-+ */
-+static void rcu_txn_test_hlist_oom_anchor(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *n9, *n10, *n11, *n12;
-+	struct rcu_txn txn;
-+
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	n9 = hn_new(test, 9);
-+	n10 = hn_new(test, 10);
-+	n11 = hn_new(test, 11);
-+	n12 = hn_new(test, 12);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	txn.state = RCU_TXN_OOM;
-+	kunit_warning_suppress(test) {
-+		rcu_txn_hlist_add_head_prepare(&txn, n9, &head);
-+		rcu_txn_hlist_add_behind_prepare(&txn, n10, n9);
-+		rcu_txn_hlist_add_before_prepare(&txn, n11, n9);
-+		rcu_txn_hlist_replace_prepare(&txn, n9, n12);
-+		rcu_txn_hlist_del_prepare(&txn, n9);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
++		cache_want(p, &p->e->lock);
++		if (mode != CACHE_FRONT) {
++			cache_want(p, p->pprev_lock);
++			if (p->hnext)
++				cache_want(p, &hnode_entry(p->hnext)->lock);
++		}
++		cache_want(p, lru_lock(p->prev));
++		cache_want(p, lru_lock(p->next));
++		if (mode == CACHE_FRONT) {
++			cache_want(p, &cache_lru.lock);
++			cache_want(p, lru_lock(p->first));
++		}
++		cache_lock(p);
++		if (cache_plan_holds(p, mode))
++			return true;
++		dead = cache_dead(p->e);
++		cache_unlock(p);
++		if (dead && want)
++			return false;
++		atomic_long_inc(&nr_retry);
 +	}
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n10, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n11, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n12, true));
-+	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
 +}
 +
 +/*
-+ * Single updates anchored on an unhashed node.  Each one warns once and does
-+ * nothing, with or without CONFIG_DEBUG_RCU_TXN.
++ * Unlink the entry of @key from its bucket and from the list.  If @new is
++ * given, replace the entry with @new in both instead.
++ *
++ * If @want is given, act only if the entry is @want.  With @mode CACHE_EVICT,
++ * act only while the entry is the tail.  Return 0 if it acted, or -ENOENT if
++ * it did not.  The caller is in the RCU read-side critical section
++ * where it found @want.
 + */
-+static void rcu_txn_test_hlist_rcu_unhashed(struct kunit *test)
++static int __cache_unlink(unsigned long key, struct cache_entry *want,
++			  struct cache_entry *new, enum cache_mode mode)
 +{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 1, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e2, *n9;
-+
-+	/* CHECK_DATA_CORRUPTION() is then a BUG. */
-+	if (IS_ENABLED(CONFIG_BUG_ON_DATA_CORRUPTION))
-+		kunit_skip(test, "CONFIG_BUG_ON_DATA_CORRUPTION is on");
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e2 = hlist_find(&head, 2);
-+	n9 = hn_new(test, 9);
-+	rcu_txn_hlist_del_rcu(e2);
-+	kunit_warning_suppress(test) {
-+		rcu_txn_hlist_del_rcu(e2);		/* a second delete */
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+		rcu_txn_hlist_replace_rcu(e2, n9);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
-+		rcu_txn_hlist_add_behind_rcu(n9, e2);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 3);
-+		rcu_txn_hlist_add_before_rcu(n9, e2);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 4);
-+	}
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_txn_hlist_next_check(e2, true),
-+			    hlist_find(&head, 3));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
-+	KUNIT_EXPECT_NULL(test, rcu_txn_hlist_next_check(n9, true));
-+}
-+
-+/*
-+ * Edits anchored on a node that the same transaction deleted.  The anchor's
-+ * pending pprev is NULL.  Each edit warns once and records nothing, with or
-+ * without CONFIG_DEBUG_RCU_TXN.  The delete still commits.
-+ */
-+static void rcu_txn_test_hlist_ghost_anchor(struct kunit *test)
-+{
-+	static const int keys[] = { 1, 2, 3 };
-+	static const int want[] = { 1, 3 };
-+	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
-+	struct rcu_txn_hlist_node *e2, *n9;
++	struct cache_plan p;
 +	struct rcu_txn txn;
-+	unsigned int nr;
 +
-+	/* CHECK_DATA_CORRUPTION() is then a BUG. */
-+	if (IS_ENABLED(CONFIG_BUG_ON_DATA_CORRUPTION))
-+		kunit_skip(test, "CONFIG_BUG_ON_DATA_CORRUPTION is on");
-+	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
-+	e2 = hlist_find(&head, 2);
-+	n9 = hn_new(test, 9);
-+	rcu_txn_init(&txn, GFP_KERNEL);
-+	rcu_txn_hlist_del_prepare(&txn, e2);
-+	nr = txn.nr;
-+	kunit_warning_suppress(test) {
-+		rcu_txn_hlist_add_behind_prepare(&txn, n9, e2);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+		rcu_txn_hlist_add_before_prepare(&txn, n9, e2);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
-+		rcu_txn_hlist_replace_prepare(&txn, e2, n9);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 3);
-+		rcu_txn_hlist_del_prepare(&txn, e2);	/* a second delete */
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 4);
++	if (!cache_lock_entry(&p, key, want, mode))
++		return -ENOENT;
++	/* At most seven records, for a replace: they fit, so it cannot fail. */
++	rcu_txn_init_local(&txn);
++	if (new) {
++		rcu_txn_hlist_replace_prepare(&txn, &p.e->hnode, &new->hnode);
++		rcu_txn_list_replace_prepare(&txn, &p.e->lru, &new->lru);
++	} else {
++		rcu_txn_hlist_del_prepare(&txn, &p.e->hnode);
++		rcu_txn_list_del_prepare(&txn, &p.e->lru);
 +	}
-+	KUNIT_EXPECT_EQ(test, txn.nr, nr);
-+	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
-+	hlist_expect(test, &head, want, ARRAY_SIZE(want));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
-+	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
++	WARN_ON_ONCE(rcu_txn_commit(&txn));
++	cache_unlock(&p);
++	kfree_rcu(p.e, rcu);
++	if (!new)
++		atomic_dec(&cache_count);
++	return 0;
 +}
 +
- /*
-  * Expect no new lockdep or might_sleep() report since @tainted and @locks
-  * were sampled.
-@@ -3523,6 +4029,22 @@ static struct kunit_case rcu_txn_test_cases[] = {
- 	KUNIT_CASE(rcu_txn_test_debug_disjoint),
- 	KUNIT_CASE(rcu_txn_test_debug_stale_chain),
- 	KUNIT_CASE(rcu_txn_test_debug_load_proxy),
-+	KUNIT_CASE(rcu_txn_test_hlist_add),
-+	KUNIT_CASE(rcu_txn_test_hlist_del),
-+	KUNIT_CASE(rcu_txn_test_hlist_replace),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_adjacent_del),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_del_and_add),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_triple_del),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_add_then_del_host),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_del_then_add_before),
-+	KUNIT_CASE(rcu_txn_test_hlist_move),
-+	KUNIT_CASE(rcu_txn_test_hlist_prepare_alone),
-+	KUNIT_CASE(rcu_txn_test_hlist_compose_mixed),
-+	KUNIT_CASE(rcu_txn_test_hlist_cancel),
-+	KUNIT_CASE(rcu_txn_test_hlist_oom),
-+	KUNIT_CASE(rcu_txn_test_hlist_oom_anchor),
-+	KUNIT_CASE(rcu_txn_test_hlist_rcu_unhashed),
-+	KUNIT_CASE(rcu_txn_test_hlist_ghost_anchor),
- 	KUNIT_CASE(rcu_txn_test_commit_atomic),
- 	KUNIT_CASE(rcu_txn_test_resolve_nest),
- 	KUNIT_CASE(rcu_txn_test_resolve_wait),
++/* Unlink the entry of @key, or replace it with @new: see __cache_unlink(). */
++static int cache_unlink(unsigned long key, struct cache_entry *new)
++{
++	int err;
++
++	rcu_read_lock();
++	err = __cache_unlink(key, NULL, new, CACHE_UNLINK);
++	rcu_read_unlock();
++	return err;
++}
++
++/*
++ * Move @e to the front of the list.  Return false if @e left the cache (it
++ * was deleted, evicted or replaced), or if @e is first already.  If another
++ * writer moves @e meanwhile, plan again and still move it.  The caller is in
++ * the RCU read-side critical section where it found @e.
++ */
++static bool cache_move_front(struct cache_entry *e)
++{
++	struct cache_plan p;
++	struct rcu_txn txn;
++	bool moved;
++
++	if (!cache_lock_entry(&p, e->key, e, CACHE_FRONT))
++		return false;
++	moved = lru_first() != &e->lru;
++	if (moved) {
++		/* At most six records: they fit, so it cannot fail. */
++		rcu_txn_init_local(&txn);
++		rcu_txn_list_move_after_prepare(&txn, &e->lru,
++						&cache_lru.head.node);
++		WARN_ON_ONCE(rcu_txn_commit(&txn));
++	}
++	cache_unlock(&p);
++	return moved;
++}
++
++/*
++ * Evict the entry at the tail of the list, after at most CACHE_CHANCES second
++ * chances.  Each second chance is a transaction of its own.
++ */
++static void cache_evict(void)
++{
++	unsigned int chances = 0, moved = 0;
++
++	for (;;) {
++		bool evicted = false;
++		struct cache_entry *e;
++
++		/* One critical section, from the read of the tail on. */
++		rcu_read_lock();
++		e = rcu_txn_list_last_or_null_rcu(&cache_lru.head,
++						   struct cache_entry, lru);
++		if (!e) {
++			rcu_read_unlock();
++			break;
++		}
++		if (chances < CACHE_CHANCES && READ_ONCE(e->referenced)) {
++			WRITE_ONCE(e->referenced, false);
++			if (cache_move_front(e))
++				moved++;
++			chances++;
++		} else {
++			evicted = !__cache_unlink(e->key, e, NULL, CACHE_EVICT);
++		}
++		rcu_read_unlock();
++		if (evicted) {
++			atomic_long_inc(&nr_evict);
++			break;
++		}
++		/* Another writer moved or unlinked it.  Try the new tail. */
++	}
++	atomic_long_add(moved, &nr_chance);
++}
++
++/*
++ * Link @new into its bucket and at the front of the list.  Return 0 on
++ * success, or -EEXIST if its key is in the cache already.  The plan of step 1
++ * is the first entry of the bucket and the first node of the list.
++ */
++static int cache_link(struct cache_entry *new)
++{
++	struct cache_bucket *b = cache_bucket(new->key);
++	struct rcu_txn_list_node *head = &cache_lru.head.node;
++	struct cache_plan p;
++	struct rcu_txn txn;
++	bool there;
++
++	rcu_read_lock();
++	for (;;) {
++		/* The first entries of the bucket and of the list change. */
++		p.nr_locks = 0;
++		p.hnext = rcu_txn_hlist_first_rcu(&b->head);
++		p.first = rcu_txn_list_next_rcu(head);
++		cache_want(&p, &b->lock);
++		if (p.hnext)
++			cache_want(&p, &hnode_entry(p.hnext)->lock);
++		cache_want(&p, &cache_lru.lock);
++		cache_want(&p, lru_lock(p.first));
++		cache_lock(&p);
++		if (bucket_first(b) == p.hnext && lru_first() == p.first)
++			break;
++		cache_unlock(&p);
++		atomic_long_inc(&nr_retry);
++	}
++
++	/* No other writer inserts into the bucket while its lock is held. */
++	there = !!cache_find(new->key);
++	if (!there) {
++		/* At most five records: they fit, so it cannot fail. */
++		rcu_txn_init_local(&txn);
++		rcu_txn_hlist_add_head_prepare(&txn, &new->hnode, &b->head);
++		rcu_txn_list_add_after_prepare(&txn, &new->lru, head);
++		WARN_ON_ONCE(rcu_txn_commit(&txn));
++		atomic_inc(&cache_count);
++	}
++	cache_unlock(&p);
++	rcu_read_unlock();
++	return there ? -EEXIST : 0;
++}
++
++/* Insert @key, or update it, at version @version. */
++static void cache_insert(unsigned long key, unsigned long version)
++{
++	struct cache_entry *new;
++	bool old;
++	int err;
++
++	new = kzalloc_obj(*new, GFP_KERNEL);
++	if (!new) {
++		cache_fail();
++		return;
++	}
++	cache_lock_init(&new->lock);
++	new->key = key;
++	new->value = key + CACHE_KEYS * version;
++
++	rcu_read_lock();
++	old = !!cache_find(key);
++	rcu_read_unlock();
++	if (old) {
++		err = cache_unlink(key, new);
++		if (!err) {
++			atomic_long_inc(&nr_update);
++			return;
++		}
++	} else {
++		if (atomic_read(&cache_count) >= CACHE_SIZE)
++			cache_evict();
++		err = cache_link(new);
++		if (!err) {
++			atomic_long_inc(&nr_insert);
++			return;
++		}
++	}
++	atomic_long_inc(&nr_lost);	/* another writer was first */
++	kfree(new);
++}
++
++static void cache_delete(unsigned long key)
++{
++	if (!cache_unlink(key, NULL))
++		atomic_long_inc(&nr_delete);
++}
++
++static int cache_lookup_fn(void *arg)
++{
++	unsigned long lookups = 0, hits = 0, bad = 0;
++
++	while (!kthread_should_stop()) {
++		unsigned long key = get_random_u32_below(CACHE_KEYS);
++		struct cache_entry *e;
++
++		rcu_read_lock();
++		e = cache_find(key);
++		if (e) {
++			hits++;
++			if (e->value % CACHE_KEYS != key)
++				bad++;
++			if (!READ_ONCE(e->referenced))
++				WRITE_ONCE(e->referenced, true);
++		}
++		rcu_read_unlock();
++		lookups++;
++		cond_resched();
++	}
++	atomic_long_add(lookups, &nr_lookup);
++	atomic_long_add(hits, &nr_hit);
++	atomic_long_add(bad, &nr_bad);
++	return 0;
++}
++
++/*
++ * Check that a reader finds an entry in both structures or in neither.  One
++ * commit links an entry into the list and the hash table, and a later commit
++ * unlinks it from both.  The reader takes the entry at the tail of the list,
++ * then looks its key up in the hash table.  It checks two things:
++ *
++ * - The lookup finds the entry, unless a commit unlinked it meanwhile.  The
++ *   entry then also shows as unlinked in the list.  An entry that the lookup
++ *   misses and that is still linked is counted as missing.
++ * - Once the entry shows as unlinked in the list, a second lookup does not
++ *   find it.  An entry that it finds is counted as stale.
++ *
++ * Each step must see what the step before saw: see "Ordering" in
++ * <linux/rcu_txn.h>.  The tail is loaded with a load-acquire, which orders
++ * the loads of the first lookup after it.  smp_rmb() orders each later step
++ * after the loads of the step before.
++ */
++static int cache_tail_fn(void *arg)
++{
++	struct rcu_txn_list_node *head = &cache_lru.head.node;
++	unsigned long tails = 0, missing = 0, stale = 0;
++
++	while (!kthread_should_stop()) {
++		struct rcu_txn_list_node *node;
++		struct cache_entry *e;
++		bool found;
++
++		rcu_read_lock();
++		node = rcu_txn_list_prev_acquire_rcu(head);
++		if (node != head) {
++			e = container_of(node, struct cache_entry, lru);
++			tails++;
++			found = cache_find(e->key) == e;
++			/* Order the test below after the lookup's loads. */
++			smp_rmb();
++			if (rcu_txn_list_unlinked(&e->lru)) {
++				/* Order the second lookup after that test. */
++				smp_rmb();
++				if (cache_find(e->key) == e)
++					stale++;
++			} else if (!found) {
++				missing++;
++			}
++		}
++		rcu_read_unlock();
++		cond_resched();
++	}
++	atomic_long_add(tails, &nr_tail);
++	atomic_long_add(missing, &nr_missing);
++	atomic_long_add(stale, &nr_stale);
++	return 0;
++}
++
++static int cache_writer_fn(void *arg)
++{
++	unsigned long version = 0;
++
++	while (!kthread_should_stop()) {
++		unsigned long key = get_random_u32_below(CACHE_KEYS);
++
++		/* After an allocation failure, wait to be stopped. */
++		if (READ_ONCE(cache_failed)) {
++			msleep(20);
++			continue;
++		}
++		if (get_random_u32_below(8))
++			cache_insert(key, ++version);
++		else
++			cache_delete(key);
++		cond_resched();
++	}
++	return 0;
++}
++
++/*
++ * Check the cache with the threads stopped.  Every entry of the hash table and
++ * of the list must be found in its bucket.  The hash table, the list and the
++ * list walked backward must each hold cache_count entries.
++ */
++static bool cache_check(void)
++{
++	unsigned int in_hash = 0, in_list = 0, in_reverse = 0, i;
++	unsigned int count = atomic_read(&cache_count);
++	struct cache_entry *e;
++	bool ok = true;
++
++	rcu_read_lock();
++	for (i = 0; i < ARRAY_SIZE(cache_hash); i++) {
++		rcu_txn_hlist_for_each_entry_rcu(e, &cache_hash[i].head,
++						 hnode) {
++			ok &= cache_find(e->key) == e;
++			in_hash++;
++		}
++	}
++	rcu_txn_list_for_each_entry_rcu(e, &cache_lru.head, lru) {
++		ok &= cache_find(e->key) == e;
++		in_list++;
++	}
++	rcu_txn_list_for_each_entry_reverse_rcu(e, &cache_lru.head, lru)
++		in_reverse++;
++	rcu_read_unlock();
++	return ok && in_hash == count && in_list == count &&
++	       in_reverse == count;
++}
++
++/*
++ * Free every entry without unlinking it.  The threads are stopped, so no reader
++ * or writer is left.  This allocates nothing, so it cannot fail.
++ */
++static void cache_free_all(void)
++{
++	struct rcu_txn_list_node *head = &cache_lru.head.node;
++	struct rcu_txn_list_node *node, *next;
++	unsigned int i;
++
++	for (node = rcu_txn_list_next_check(head, true); node != head;
++	     node = next) {
++		next = rcu_txn_list_next_check(node, true);
++		kfree(lru_entry(node));
++	}
++	rcu_txn_list_init(&cache_lru.head);
++	for (i = 0; i < ARRAY_SIZE(cache_hash); i++)
++		rcu_txn_hlist_init(&cache_hash[i].head);
++	atomic_set(&cache_count, 0);
++}
++
++/* Start a thread, or report why not. */
++static struct task_struct *cache_start(int (*fn)(void *), const char *name,
++				       unsigned int i)
++{
++	struct task_struct *task = kthread_run(fn, NULL, name, i);
++
++	if (IS_ERR(task))
++		pr_err("could not start %s/%u: %ld\n", name, i, PTR_ERR(task));
++	return task;
++}
++
++static int __init cache_init(void)
++{
++	struct task_struct *threads[2 * CACHE_THREADS + 1];
++	unsigned int i, n = 0;
++	int err = 0;
++	bool ok;
++
++	for (i = 0; i < ARRAY_SIZE(cache_hash); i++) {
++		cache_lock_init(&cache_hash[i].lock);
++		rcu_txn_hlist_init(&cache_hash[i].head);
++	}
++	cache_lock_init(&cache_lru.lock);
++
++	for (i = 0; !err && i < min(nr_lookups, CACHE_THREADS); i++) {
++		threads[n] = cache_start(cache_lookup_fn, "rcu_txn_lookup", i);
++		err = PTR_ERR_OR_ZERO(threads[n]);
++		n += !err;
++	}
++	for (i = 0; !err && i < min(nr_writers, CACHE_THREADS); i++) {
++		threads[n] = cache_start(cache_writer_fn, "rcu_txn_writer", i);
++		err = PTR_ERR_OR_ZERO(threads[n]);
++		n += !err;
++	}
++	if (!err) {
++		threads[n] = cache_start(cache_tail_fn, "rcu_txn_tail", 0);
++		err = PTR_ERR_OR_ZERO(threads[n]);
++		n += !err;
++	}
++	if (!err)
++		msleep(duration_ms);
++	for (i = 0; i < n; i++)
++		kthread_stop(threads[i]);
++	if (err) {
++		cache_free_all();
++		return err;
++	}
++
++	ok = cache_check();
++	pr_info("%ld lookups, %ld hits, %ld bad; %ld tails, %ld missing, %ld stale; %ld insertions, %ld updates, %ld deletions, %ld evictions, %ld second chances, %ld retries, %ld lost races, %ld allocation failures; %d entries\n",
++		atomic_long_read(&nr_lookup), atomic_long_read(&nr_hit),
++		atomic_long_read(&nr_bad), atomic_long_read(&nr_tail),
++		atomic_long_read(&nr_missing), atomic_long_read(&nr_stale),
++		atomic_long_read(&nr_insert),
++		atomic_long_read(&nr_update), atomic_long_read(&nr_delete),
++		atomic_long_read(&nr_evict), atomic_long_read(&nr_chance),
++		atomic_long_read(&nr_retry), atomic_long_read(&nr_lost),
++		atomic_long_read(&nr_nomem), atomic_read(&cache_count));
++	if (!ok)
++		pr_err("the hash table and the list disagree\n");
++	if (atomic_long_read(&nr_bad))
++		pr_err("a lookup found an entry whose value is not its key's\n");
++	if (atomic_long_read(&nr_missing))
++		pr_err("an entry at the tail of the list was not in the hash table\n");
++	if (atomic_long_read(&nr_stale))
++		pr_err("an entry unlinked from the list was still in the hash table\n");
++	if (READ_ONCE(cache_failed))
++		pr_warn("an allocation failed, which stopped the writers\n");
++	cache_free_all();
++	return 0;
++}
++
++static void __exit cache_exit(void)
++{
++}
++
++module_init(cache_init);
++module_exit(cache_exit);
++
++MODULE_DESCRIPTION("A cache on RCU pseudo-transactions, its writers under a lock per node");
++MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
