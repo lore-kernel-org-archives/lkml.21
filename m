@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718683;
-	b=hPI0L1usXGFoci5TYX9KP8Q2H+HvwB1bSvWseSZrQwCfWA9dqzfJtbt6kNmixZ8Huwdw
-	 8pEk2PhAaRoG0/tj3L06v+kxI7fmNL6wN7xG0c8tm55X19G0MPnL0ipJg+1c+SqXh+GI4
-	 0iQ2M7ey+gpj995bvhQ7E6oGjB21S7rgVUtTIE+45P5j01i2opbarqLxwP2kNs5zWkMGc
-	 dMuUFU1uVa6dQvVK5JZnaeg1FLZy0TAEwTO5j4sbPYTdZPQbdAmZaH32trK6jz7gUA58u
-	 oJJwWfAt3NJbWIql49hKAlkgLd8JSpfLsD2BF1Cwne4NgGDJte6C68Wz7CnTe/BhO9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-	b=jFSmqBRLJGjGAL5MdwcR5erpw+9zrHMw6gUsXI+4LZZ4ZdTug7V0+LZa3BKbKCR06ony
-	 nVQsNviNuAOtmYuh+6vSnBAyPnnIZf9c7fCgN/MC2TZkbXt90VhujK8JLbX2RzPwgcq3t
-	 B97pCpbJuH3NMY6+41RUlbFB7V0vSmsv4NDKsYoSgCPitoAppminb9SPyoh4VBPquhXCR
-	 xU26Bi4LH9xeHjeYybsNXRugWjRf8pDLryzAz6XNJtHJ9f0Vly+0Wv35HTFjfxfxz2E9C
-	 G/JGn5rYV041IUKX6gewrjVIWLkD4hI5cQWGnGgNhUN66LBoZkdmQTFyXK0QbMLOsJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH9Z5gKf;
-	arc=none smtp.remote-ip=209.85.222.42
-Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797718700;
+	b=eQ4FqKv72l9lfhnKjrUrqzz6+a8MNIgxNOyZDb48j7H71Ybyn/g94VyH4ca5dJk62f4W
+	 zV+IJrfwTq8Egpa+6ZSmxXLplRyTRVW1kr2dOrN/mthxlWeUOJMgkOne6bTn7msEIh0YP
+	 qnjiL4JgSSAYJEE0MeiF+VV1MQs2ZMhXjgZu4j/N0SGxUusofREHdaynuTbqdgzfBHsh1
+	 l4yW2el4WVbgCdlzrqAnl/5+foaQzrpSnzbeNAALRZ3h8ay8qtpI60P4YILQshczYLX+7
+	 ppVkBnXHVqUbYaAEWYZpyrNmMy5tkKhmNvPM0xyYduwrxFfOZ36T4SGAdPCwaylBBag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718700;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
+	b=hwcOklko85dWZB0mFMWey/NFCZuDB+6CPzsGepWraavnsKFoxdYjxkmudFtzOoFOn/of
+	 /i6sdYUAkq+U29mO801bamwXQ1lx4nR3Kszs7IavTHJI7nKV8DFaCGGXTyQzgot3Ru+2e
+	 59+vO6cfPdc7WF9zuFWWgqg1E++WT4HblUtJhA6dfHhvGd5He1GxVaLuah3Dm+peCbeU9
+	 J7xkqhTtQrpQzLt72UP0oOk8ItT3Pxa3kOZxiFwUtv8qILwhqeqDunCfNQo36Pme8JHGk
+	 uoiABSTEiLBPHiFp+b4gt/8V9/71XoaYC47s6d2z8VviN/ZUGpvqd5tW5jdsEjqv0MQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9v9rrTJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E2606A333;
+	Sat, 19 Dec 2026 22:18:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9v9rrTJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797718700;
+	b=xwQks3WdM+uebyIgqHAun2OfzEOYzY+XwZDhSK4Ju20m0Ih6nVjrwF++uKDb/T6b6xPY
+	 B2Ls+DUTaLk03QIp77zSqVkRJauKpdzxR56k5DKxxuZMUCq4Ht6/O954R5luEhjABQofl
+	 SNp/n4xk0c1H506fQXEe+IEKjF2ar8Ocz/DZcflbzPxE3czjADHDOttrMgobwJXIlTLTV
+	 DqMe2heXSO6p7MW8SMhhO0N5uQZfJT4fSJ9Jmrr/hW8rJjY2DSRerP8C6scPKS4H4md0s
+	 HB0ogLTxkF7CI4dCXX8EWUmB+lIRPFh8F0DsQC67CfaAtVwR6txDP//jWq48fSDENNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797718700;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
+	b=Qwv6BlCSVzuradTlgnvz3hWC3OUZ8C9PYkhT7K/0hdRDnUmHwAlnmbeA8Qmg1cYlZpHW
+	 mJwNo5cHmqwGI3oFkeD7DNuzJ4KC84oVe8Zu8Pr7GFS4p4hrViIke0PLY1QcdkXRHKR+Z
+	 uu179qjYpSgjfh9+5KO+HynxLc2Q85eafYKfN0iyyHh/Cj5IRCo/hHfiWa4bpNrhfDH5I
+	 7xajX6N/HrJ7ZpYS55jnzhaCEv6V4a7N3dMYN2O6as0b7mchtVrhx8V0Uc04mBBxETxfP
+	 g6tGpgGdncXduaP3afflSqBN+Ha+wojlW3MOyOqHWF+jWlRktFK6Pp96VJluE2MpoyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412B0606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412B0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH9Z5gKf
-Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-990703f817fso1637025241.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:18:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797718682; x=1798323482; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-        b=EH9Z5gKfbQRYsrI07F5BM+PZBg25U3XkPGKpHMLycW9EmkuSnTJGpJESvkmzuR5EHS
-         TLcdrWAhlE+Ybs1JKVMg4mCVl3BSYYAthuvVa+Nh/yW+QXRDfW6N0N0mRZGfIQZSm5SR
-         GubaUivef6wWqEzLFU1Nx9DGywdQkymxA4mzY76z02q3nfHXHOkkjWgnO9vJEZS0lStA
-         eI15H7F9WJe8G0lj0JIZornZZLjynFGw652ogqu66MuNhVdJ4ahjJrsm0GMPhRILJ9O7
-         MnIPltdmgoxQMwvyNWbqytC4bFfazsGWAz4/NLdoo6asmlxlVZkHhOqBkPnhoobhr+xK
-         PRbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797718682; x=1798323482;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+DVYnMwbAqEFOjchtkQSYyuIIp/nKynjY4H4yiO+Fzc=;
-        b=RUtlOZnnKJNYU6ji8E+RBoJUJFbyBuZVdHVzXa2+cBxIV1TZU7jt6b0wsHMs1kA5nj
-         KJB9Fr7Xle3BzlHDTQSBXINWdrDzEZlipb/zPN4YlZrQb3IdwdX9XerriuMHgkVOLsPi
-         ZIr1xr2PZ5GvD2qOB31/SdZX7mBOUvvanPTC33O7CSUIy2OKmwXxksByby+YEMRU5SVa
-         VPaoQhctahTrokkh28hoOzPEGnwA7mAWQvVSNagzm39uwUZFk8klVPsDV5w4hXDsYTrr
-         Mrv/99EZYb/kqxTLM3eUFXh2nrE2uXLejy3x88I5f7oFkY+qyDpk5Kgg4jluHW8yYFCv
-         nQmA==
-X-Forwarded-Encrypted: i=1; AL+hErFOSA9HrN6Uno7Lf1/TvdAyI6ngXPCSFRFlTjpV67zz0nmnLJ7M4CjRNyL5hyUi5+IGeR72N7m6kANunqo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqfrgjVsNJeQa/HjioblPDDY4L2CRzOjODaKqXMKYZo89JOEnw
-	Vxq2nFW4cktE4ePN1kmnnt0XIA1abqzQQlVFaOhRJQXTIJjgCSzIRgqm
-X-Gm-Gg: AZFdTZessCZ7C8VErUR7l7O6TzaDOXVSo6cuJ/MPVbeGmHILVEV1UZ+0//nEUN/ryxC
-	zBVJa9SmhOgsDEFpDIiWsi7fyew3PffWE1/XDw1+zaAmw5gB1TKp0NLWC3QQzQFpacQr6Cu8VLW
-	pG02Ca6Ep+ymYfWZ1TYOAicX27NdwzkpvCHfKNXC9YPod3T4ro49mrnococVXQGPR/mNe7xDBlE
-	qPIxN2H9GZ3tGe5POs6M3RitzaRj8We82zt63CS+jK6AGBHAaoY/sLZ5Ox5Bwh6seMx9DjcbjT2
-	/oZJAjeKNwaTETuYVyGND5dX96RtzZAH/L2Cb9anjGtl93DDTheR6lHfhLxxnRervPk49SE5eJ9
-	yw2ocps6ES6Fmdc5xWSaSQL2brUyivNg/MJuwAdU36KZCnK7HXtsPEFnpjr7xF82gejnH+QrkT/
-	ahHrBEG6TW2htgS6qBmDQNq4MxfdytvylW/RkaGvQnL1ZEKsN2eBAl4ayRubZFPkxt3g9mEryAt
-	7J7mLvNW9Yk/a/gNMFWvZ1xU1J8GrArfg9+boM+cqVg48t/BeWxfgYitzHPDB7SVz/s9YZQ6Y0d
-	YxffPb3VHV+XlLnwLVfXjAcHCk1eszUx+R3Q3kOBSiybhbTwlAwaMEs9Am+AhgHUzpWjYJtxwBQ
-	Kt/Xc0WdHNEa0vIYkorJ5O9Hc5t3ifmYjVYnRvQF1iNZ0cCxQ3jjSFY7yTCL7MVfz2/VYj1mJ3c
-	kBJA==
-X-Received: by 2002:a05:6122:f1b:b0:5f0:3964:5bf6 with SMTP id 71dfb90a1353d-5f1d8975a75mr896661e0c.14.1797718681988;
-        Sat, 19 Dec 2026 14:18:01 -0800 (PST)
-Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm662317e0c.10.2026.12.19.14.18.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:18:01 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v3] usb: xhci: sideband: build sg_table per segment and check dma_get_sgtable()
-Date: Sat, 19 Dec 2026 22:17:42 +0000
-Message-ID: <20261219221742.25540-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219215059.23525-1-davemadmaxxx@gmail.com>
-References: <20261219215059.23525-1-davemadmaxxx@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C0DC1F000DD;
+	Sat, 19 Dec 2026 22:18:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797718700;
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=c9v9rrTJqrBjKp5cs14inuriXGuBPanh3CHQGUwfDwroR85JP8d8+3u3j9oplfU8n
+	 WdelFelbuSJ8UHUHAm7zp9eOWtNOdce8IxvujsXfF1ibdKoXCBcqOBQK5C8omM+D87
+	 M0+74xk0LaNcerh1ZE+p9Kfh6KvplywOqAtGzdZiDHcTVrdBlByVzSYfZx9zEy4jqY
+	 L/J46g95uLq0vJd4uYnPB4SZCulFEZiYQfhPuAW1qfxVqJI8+rrkqGdml6sP/cAj5F
+	 SviGdKqIMP5fSI67mqrdwOI2sFn8clJ02EQ+zEeSj2F1GwI44qFpO1Y0U5vQoL0Emt
+	 rPdEys/VZkPYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E9B155A1A;
+	Sat, 19 Dec 2026 22:18:19 +0000 (UTC)
+From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
+Date: Sat, 19 Dec 2026 14:18:10 -0800
+Subject: [PATCH v3 3/5] media: tegra-vde: size the bitstream buffer from
+ the frame size
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,136 +83,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-tegra-vde-fixes-v3-3-4ea951c0f2e2@proton.me>
+References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
+In-Reply-To: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
+To: Dmitry Osipenko <digetx@gmail.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Hans Verkuil <hverkuil@kernel.org>, 
+ Sergey Senozhatsky <senozhatsky@chromium.org>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ linux-media@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+ Jerome Berclaz <jerome.berclaz@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3650;
+ i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
+ bh=kJHoU0CMEe6RC59IG7EbFer7MMg05Zf4/IQYTbO464Y=;
+ b=owGbwMvMwCVmvC9341tRgSLG02pJDNnqTMt1qgSYVF+GaZb0y+jP3567mSH4zvkLqj9YVOUSP
+ KVDubo6SlkYxLgYZMUUWVgbDFPnn2ALKNSfdwhmDisTyBAGLk4BmEh1KyPD7zn+JwN/PvJucli6
+ ZOqynQUb3n52OZjacqFw09aSgIoDtxgZJp/+fiHI698J44BNXraLz/32jtOPXKW66tKecyVL5qm
+ 9ZwUA
+X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
+ fpr=058031659FC80650712F9EC233BE6DB1ED151072
+X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
+ auth_id=1658
+X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
+Reply-To: jerome.berclaz@proton.me
+Content-Transfer-Encoding: 7bit
 
-In xhci_ring_to_sgtable(), the pages array is sized to
-PAGE_ALIGN(ring->num_segs * TRB_SEGMENT_SIZE) >> PAGE_SHIFT entries,
-where TRB_SEGMENT_SIZE is 4096 bytes. On kernels configured with a
-larger PAGE_SIZE (e.g., 16K or 64K) and rings with multiple segments,
-n_pages is smaller than ring->num_segs, causing the loop writing
-pages[i] = sg_page(sgt->sgl) to overflow the allocated pages array.
-Even if pages[] were enlarged, passing an inflated n_pages with a
-smaller byte size to sg_alloc_table_from_pages() can underflow the
-remaining size and lose per-segment page offsets within a larger page.
+From: Jerome Berclaz <jerome.berclaz@proton.me>
 
-In addition, the return value of dma_get_sgtable() is ignored. If it
-fails, sgt->sgl may be NULL and sg_page(sgt->sgl) will dereference it.
+tegra_try_coded_fmt() makes every bitstream (OUTPUT) buffer at least 2 MiB.
+When the decoder sits behind the SMMU, the buffers use vb2_dma_sg_memops,
+i.e. cached pages, and videobuf2 cleans the whole plane for every queued
+buffer (once in dma_buf_end_cpu_access() when user space has written the
+slice data, once more in __buf_prepare()). With 2 MiB per buffer that is
+about 4 MiB of cache maintenance per decoded frame, although a 720p frame
+is typically well below 200 KiB.
 
-Allocate the scatterlist table directly with sg_alloc_table() for
-ring->num_segs entries, check dma_get_sgtable() and seg_sgt.sgl for
-each segment, and populate each entry via sg_set_page() with the
-segment's page, offset_in_page(seg->trbs), and TRB_SEGMENT_SIZE length.
+Use half of a raw 4:2:0 frame as the default minimum instead (704 KiB
+at 1280x720, 1.5 MiB at 1920x1080), still aligned to SXE_BUFFER and never
+below 256 KiB. User space can still ask for more, now up to 8 MiB,
+more than a raw frame at the largest supported size (1920x2032). The old
+code took any request up to 2 GiB, and turned larger ones into 2 MiB
+only because they overflowed the signed comparison with SZ_2M.
 
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+The format set at open is 16x16 and now gets the 256 KiB floor; the
+stateless decoder interface has userspace set the coded format with the
+stream's resolution before it allocates buffers.
+
+The minimum now follows the resolution, so a resolution change with
+OUTPUT buffers allocated (which tegra_s_coded_fmt() allows) keeps the
+sizeimage of those buffers rather than reporting a larger one.
+
+Measured on a Microsoft Surface RT (Tegra 30) with GStreamer
+v4l2slh264dec on a 720p Constrained Baseline file: the v7/l2c210 clean
+and invalidate functions in the decoding thread were about 21% of all CPU
+samples before the change.
+
+Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 ---
-Changes in v3:
-- Pass offset_in_page(seg->trbs) instead of seg_sgt.sgl->offset to
-  sg_set_page(), since dma_get_sgtable() backends hardcode offset to 0
-  and would drop sub-page dma_pool offsets on non-4K PAGE_SIZE kernels
-  (reported by Sashiko AI review).
+ drivers/media/platform/nvidia/tegra-vde/v4l2.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Changes in v2:
-- Replace pages[] + sg_alloc_table_from_pages() with per-segment
-  sg_alloc_table() + sg_set_page() to avoid an unsigned size underflow
-  when PAGE_SIZE > TRB_SEGMENT_SIZE (reported by Sashiko AI review).
-- Add Fixes tag.
-
-Found by static analysis; compile-tested only.
-
- drivers/usb/host/xhci-sideband.c | 60 ++++++++++++++++++++--------------------
- 1 file changed, 30 insertions(+), 30 deletions(-)
-
-diff --git a/drivers/usb/host/xhci-sideband.c b/drivers/usb/host/xhci-sideband.c
-index 6f7712f9..58f21f7e 100644
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -18,48 +18,48 @@ static struct sg_table *
- xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
- {
- 	struct xhci_segment *seg;
--	struct sg_table	*sgt;
--	unsigned int n_pages;
--	struct page **pages;
-+	struct scatterlist *sg;
-+	struct sg_table *sgt;
- 	struct device *dev;
--	size_t sz;
--	int i;
-+	unsigned int i;
+diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+index f2ca1c7ed9ba..934e01a80ffc 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
++++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+@@ -633,8 +633,9 @@ static int tegra_try_coded_fmt(struct file *file, void *priv,
+ 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
+ 	struct tegra_ctx *ctx = file_to_tegra_ctx(file);
+ 	const struct tegra_vde_soc *soc = ctx->vde->soc;
+-	int size = pix_mp->plane_fmt[0].sizeimage;
++	unsigned int size = pix_mp->plane_fmt[0].sizeimage;
+ 	const struct tegra_coded_fmt_desc *desc;
++	unsigned int min_size;
  
--	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
--	sz = ring->num_segs * TRB_SEGMENT_SIZE;
--	n_pages = PAGE_ALIGN(sz) >> PAGE_SHIFT;
--	pages = kvmalloc_objs(struct page *, n_pages);
--	if (!pages)
-+	seg = ring->first_seg;
-+	if (!seg || !ring->num_segs)
- 		return NULL;
+ 	desc = tegra_find_coded_fmt_desc(ctx, pix_mp->pixelformat);
+ 	if (!desc) {
+@@ -646,7 +647,14 @@ static int tegra_try_coded_fmt(struct file *file, void *priv,
+ 				       &pix_mp->height,
+ 				       &desc->frmsize);
  
-+	dev = xhci_to_hcd(sb->xhci)->self.sysdev;
- 	sgt = kzalloc_obj(*sgt);
--	if (!sgt) {
--		kvfree(pages);
-+	if (!sgt)
-+		return NULL;
+-	pix_mp->plane_fmt[0].sizeimage = max(ALIGN(size, SXE_BUFFER), SZ_2M);
++	/* half of a raw 4:2:0 frame by default, never below 256 KiB */
++	min_size = ALIGN(pix_mp->width * pix_mp->height * 3 / 4, SXE_BUFFER);
++	min_size = max_t(unsigned int, min_size, SZ_256K);
 +
-+	if (sg_alloc_table(sgt, ring->num_segs, GFP_KERNEL)) {
-+		kfree(sgt);
- 		return NULL;
- 	}
- 
--	seg = ring->first_seg;
--	if (!seg)
--		goto err;
- 	/*
--	 * Rings can potentially have multiple segments, create an array that
--	 * carries page references to allocated segments.  Utilize the
--	 * sg_alloc_table_from_pages() to create the sg table, and to ensure
--	 * that page links are created.
-+	 * Rings can potentially have multiple segments. Populate one
-+	 * scatterlist entry per segment with its page, sub-page offset, and
-+	 * TRB_SEGMENT_SIZE length so non-4K PAGE_SIZE kernels preserve
-+	 * exact segment boundaries.
- 	 */
--	for (i = 0; i < ring->num_segs; i++) {
--		dma_get_sgtable(dev, sgt, seg->trbs, seg->dma,
--				TRB_SEGMENT_SIZE);
--		pages[i] = sg_page(sgt->sgl);
--		sg_free_table(sgt);
-+	for_each_sgtable_sg(sgt, sg, i) {
-+		struct sg_table seg_sgt = {};
-+		int ret;
++	/* cap requests at 8 MiB, more than a raw frame at 1920x2032 */
++	size = clamp_t(unsigned int, size, min_size, SZ_8M);
 +
-+		ret = dma_get_sgtable(dev, &seg_sgt, seg->trbs, seg->dma,
-+				      TRB_SEGMENT_SIZE);
-+		if (ret || !seg_sgt.sgl) {
-+			if (!ret)
-+				sg_free_table(&seg_sgt);
-+			goto err;
-+		}
-+		sg_set_page(sg, sg_page(seg_sgt.sgl), TRB_SEGMENT_SIZE,
-+			    offset_in_page(seg->trbs));
-+		sg_free_table(&seg_sgt);
- 		seg = seg->next;
- 	}
++	pix_mp->plane_fmt[0].sizeimage = ALIGN(size, SXE_BUFFER);
+ 	pix_mp->field = V4L2_FIELD_NONE;
+ 	pix_mp->num_planes = 1;
  
--	if (sg_alloc_table_from_pages(sgt, pages, n_pages, 0, sz, GFP_KERNEL))
--		goto err;
--
--	kvfree(pages);
--
- 	/*
- 	 * Save first segment dma address to sg dma_address field for the sideband
- 	 * client to have access to the IOVA of the ring.
-@@ -69,7 +69,7 @@ xhci_ring_to_sgtable(struct xhci_sideband *sb, struct xhci_ring *ring)
- 	return sgt;
+@@ -691,6 +699,15 @@ static int tegra_s_coded_fmt(struct file *file, void *priv,
+ 	if (!desc)
+ 		return -EINVAL;
  
- err:
--	kvfree(pages);
-+	sg_free_table(sgt);
- 	kfree(sgt);
++	/*
++	 * OUTPUT buffers that are already allocated keep their size across
++	 * a resolution change, so keep the sizeimage they were allocated
++	 * with.
++	 */
++	if (vb2_is_busy(vq))
++		f->fmt.pix_mp.plane_fmt[0].sizeimage =
++			ctx->coded_fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
++
+ 	ctx->coded_fmt_desc = desc;
+ 	ctx->coded_fmt = *f;
  
- 	return NULL;
+
 -- 
-2.43.0
+2.53.0
+
+
