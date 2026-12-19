@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797671889;
-	b=mIUl9ewlRBvL24Ftjbh2HzciByZaWgRnv3/uPc9fV2J/zKkFGnsNw/j9usjbpIdq31Wi
-	 srcAz3n8VPfxCfioR4cWiKx32fInHGfbYH+klOu4paShkgRSbxC9gNjn3PYF2fi2vnwR1
-	 uVLsfQKa1IEmZwNVIRlgdTwdr6e3PKspS3kKHHpjf9cPOU6IB7cvDuew6mmLePSwzrnR7
-	 eykY2spxzjquES/znmy9tIx1iMww/7ahKcK6IuAolXG+L5M2OMLrSjrvXSAh9qT+GxasQ
-	 BHIrPtOyB4TJ/FKwcHVCYuA1tDN7pVIu3eNzlz8O8nSsOOqTeS0ZNHlzH0kc24M2qlw==
+	t=1797671894;
+	b=qEZYSEwKjgV4AVGcbxYi8SVtKLXmc7y2iABZiRQPmcepWzW3QAbDDBxhmMtPeQ9rmK4u
+	 VXCOA3VjVzvOBLNiiAFs0Mpgt7eG/PoXuU5q5qjSqW3Of56qovt1bi/SlbEm7fepk4huX
+	 8VqMY1J5UrRaBQ4qnfzLiWaJakaX2SUM2VoiWHaF2rMS/MdS2Ztf+J33IJsTxBqMm5iBW
+	 9HR8YtSnXtJWMwUBp0U0X7fxSIK6dllIToG4j5TawcM2crP3iDf6FYALx7sXuIuSLZCI2
+	 7rgeIsDFvCIpfspQwvGKD6OS9VZ9xFGpioby+TK+mGupkG+9fapxm8kPJOHf617Tssg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671889;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=hM1SYCfOMw7C+SSAKwnQZHFvg40lf0knldSyAfhi/88=;
-	b=0VxjH8ZcRkNw4RAulXsGDcfob6v0gIXZlPynAcr1dZA0qcBpYmhEYHzejomFAWkhnXkq
-	 3ATCpHnX5Soc8dAf1nC/9Vj+uD1EUUQ7wwftUwlBlWryof8fOFKKqd3kj26/6qRZWMpfy
-	 nYc3jwyFSSM7innye5ppT9tH4pR0fX1Qdz8RSXyMhX9HpMMpiX6PAj7tDyAeNLkUTvaxh
-	 A1ZdwbI7GcEHRczgJJ4UL9xuK+wyDnBZlgdF4EBuGDfUk7q5MeFC7s1qNxES9w07ilCwh
-	 rQerM2G1UNzy/qCimWCV2ecOTxGYCe/v8fRWolfiaO/PCn7ZFPC9OiossdHPA+jJtTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671894;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=eHv0+hDQstTMrH6/u8DU7ymcxR43PZ9uScvE6fBIAQw=;
+	b=t7kKLXGhDf7bK+6OVFhla7LG+IsIgPHvPmscGBKpqDXaPYFR333tj1fNZIjjrTAUnzBd
+	 9eJEmNnZouvcIS/QD+p7ukxakSim8gPayj8b+tXA2HQ4KeTsBSWDLh00Fv35mtd6OVQqM
+	 Zzlwa7VxXviUqZga+lfeUsyp6OyCcOFV792kHF0r/keHEtB5ydQfi9yNaq0HZVDD9VepA
+	 /bcjKTZ0+QZBKJCNVowLsd12eJ9rfh5UcKoHvZ24dCPGbwouF4Oe1jAfChajZkbv0e1G8
+	 y3WjBHoacgts+v4yNPzGVcdA/6Tzp7xlxVNNWqUBa38TbtP7gwVM/z6Ee4VTKxMFEtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SajKPQz8;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92664606A336;
-	Sat, 19 Dec 2026 09:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92664606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=S3r5JP1F;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDBD606A332;
+	Sat, 19 Dec 2026 09:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BDBD606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SajKPQz8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=hM1SYCfOMw7C+SSAKwnQZHFvg40lf0knld
-	SyAfhi/88=; b=SajKPQz88gxHPW2cnPcCtUgJLo2AWIkYVv6PKjdwVk0GdQEVRV
-	Wf04W8bz5KEkKkN+UYStQgtVhoHVOlTGYWw0E7EWqgL3LD1JV/KUUHIU8srnxRx5
-	azBwJyLsIiL9R0f/CxemxCkzkxsrKCkWmUjIDiVs23Img3REPzwHoTNAo=
-Received: from [58.206.202.11] (unknown [58.206.202.11])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAnsr3ESyZr5WQCAA--.6525S4;
-	Sat, 19 Dec 2026 17:17:57 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] usb: dwc3: meson: g12a: disable vbus on removal
-Date: Sat, 19 Dec 2026 17:17:59 +0800
-Message-ID: <179767187946.6360.8025759292900973377@mail.zgclab.edu.cn>
-In-Reply-To: <179767187900.6360.16732337258896453912@mail.zgclab.edu.cn>
-References: <179767187900.6360.16732337258896453912@mail.zgclab.edu.cn>
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=S3r5JP1F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1797671885;
+	bh=wjR2bemsCrBTaEb+5D7sKOREGkRAiqdjcAvv9ME18aY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=S3r5JP1FzjqO6GwmTJrTqqA+Vl5k2Bb8xZ5VgCsq7L7rfurqCVXY/H+1EbQTVl/b1
+	 rJ3sHdQaenD79fu3i06DkBZovdla17Hs1+RGwSPg0S7OfgJ9EoWTSnk9OV0XR2Gddc
+	 3QOk6/WPs5Lxx8R/6oaSB/xAIh0K6Ce/VVG2lSIo=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Sat, 19 Dec 2026 10:17:39 +0100
+Subject: [PATCH v2 1/5] selftests: vDSO: vdso_test_abi: Split out the alarm
+ clock handling
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,107 +53,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAnsr3ESyZr5WQCAA--.6525S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxZFWUuFyfWF1ftF4UGw4rKrg_yoW5CFyDp3
-	y7Xr95Kw1kZF92va1DCr1UuFyrJwsxKa48KFyxGwn3Ww1akF1UXryIga45ZF95JrZ5t3Wa
-	y390v3Z5Zr4DXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
-	1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
-	xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2
-	jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x
-	02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GFWl42xK82IYc2Ij
-	64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x
-	8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE
-	2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42
-	xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF
-	7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUkvztDUUUU
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2slsS91xAAAso
+Message-Id: <20261219-vdso-selftests-alarmtimer-v2-1-294747da23f0@weissschuh.net>
+References: <20261219-vdso-selftests-alarmtimer-v2-0-294747da23f0@weissschuh.net>
+In-Reply-To: <20261219-vdso-selftests-alarmtimer-v2-0-294747da23f0@weissschuh.net>
+To: Andy Lutomirski <luto@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Mark Brown <broonie@kernel.org>, Andrey Zakharov <dedemorow@gmail.com>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797671884; l=1845;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=wjR2bemsCrBTaEb+5D7sKOREGkRAiqdjcAvv9ME18aY=;
+ b=efKM4yQx4ROalcO2nGZ+1tKpuV3f2NtXVevZ8gKKF5BZvxqYxS00C8I8YeNPr+ttdG+EOOi1e
+ HaJLjpIj/N/Bh6FABfK/t7Y87bIvSr5o/qn9HrqNmJlhobWrW0urk3i
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-The vbus regulator enabled by probe() is never disabled on removal, so
-VBUS stays powered after unbind. Enable it only in host mode and disable it
-in the same condition on removal, matching dwc3_meson_g12a_suspend(). This
-also fixes the peripheral case, where probe() enabled the regulator even
-though a device port must not drive VBUS, and avoids a second disable
-because otg_mode_set() already disables it when switching to device mode.
+It is going to be reused in more places.
 
-Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
-Changes in v4:
-- Drop the inaccurate pm_runtime_disable() claim from the commit message.
-  dwc3_meson_g12a_suspend() is a system-sleep callback never invoked on
-  removal, and the runtime-suspend path disables only the clocks (Sashiko
-  AI review).
-Changes in v3:
-- Enable vbus only in host mode, so the peripheral (USB_DR_MODE_PERIPHERAL)
-  dr_mode case no longer enables it and the remove path's disable matches
-  (Sashiko AI review).
-- Ordered after the free-irq patch, which removes the race between the
-  vbus disable and the OTG ID interrupt handler (Sashiko AI review).
-Changes in v2:
-- Guard the disable with priv->otg_phy_mode == PHY_MODE_USB_HOST, matching
-  dwc3_meson_g12a_suspend(), so remove() does not disable vbus a second
-  time after dwc3_meson_g12a_otg_mode_set() already did when switching to
-  device mode (Sashiko AI review).
-Changes in v1:
-- Disable the vbus regulator unconditionally in the remove path.
+ tools/testing/selftests/vDSO/vdso_test_abi.c | 39 +++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
 
- drivers/usb/dwc3/dwc3-meson-g12a.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index b30c3478e82c..b983b4af7492 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -755,12 +755,6 @@ static int dwc3_meson_g12a_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_rearm;
+diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/selftests/vDSO/vdso_test_abi.c
+index b98ede039151..18073f83ac27 100644
+--- a/tools/testing/selftests/vDSO/vdso_test_abi.c
++++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
+@@ -78,6 +78,26 @@ static void vdso_test_gettimeofday(void)
+ 	}
+ }
  
--	if (priv->vbus) {
--		ret = regulator_enable(priv->vbus);
--		if (ret)
--			goto err_rearm;
--	}
--
- 	/* Get dr_mode */
- 	priv->otg_mode = usb_get_dr_mode(dev);
- 
-@@ -769,6 +763,12 @@ static int dwc3_meson_g12a_probe(struct platform_device *pdev)
- 	else
- 		priv->otg_phy_mode = PHY_MODE_USB_HOST;
- 
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST) {
-+		ret = regulator_enable(priv->vbus);
-+		if (ret)
-+			goto err_rearm;
-+	}
++static void vdso_test_fail_skip(const char *func, clockid_t clk_id, const char *clk_name, int ret)
++{
++	switch (clk_id) {
++	case CLOCK_REALTIME_ALARM:
++	case CLOCK_BOOTTIME_ALARM:
++		/*
++		 * If no RTC device available or disabled in Kconfig
++		 * the syscall fallback returns -EINVAL.
++		 */
++		if (ret == -EINVAL) {
++			ksft_test_result_skip("%s %s\n", func, clk_name);
++			return;
++		}
 +
- 	ret = priv->drvdata->usb_init(priv);
- 	if (ret)
- 		goto err_disable_regulator;
-@@ -819,7 +819,7 @@ static int dwc3_meson_g12a_probe(struct platform_device *pdev)
- 		phy_exit(priv->phys[i]);
- 
- err_disable_regulator:
--	if (priv->vbus)
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
- 		regulator_disable(priv->vbus);
- 
- err_rearm:
-@@ -858,6 +858,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 		phy_exit(priv->phys[i]);
++		/* fallthrough; */
++	default:
++		ksft_test_result_fail("%s %s\n", func, clk_name);
++	}
++}
++
+ static void vdso_test_clock_gettime64(clockid_t clk_id)
+ {
+ 	/* Find clock_gettime64. */
+@@ -129,24 +149,7 @@ static void vdso_test_clock_gettime(clockid_t clk_id)
+ 		return;
  	}
  
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
-+		regulator_disable(priv->vbus);
-+
- 	pm_runtime_disable(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_set_suspended(dev);
+-	switch (clk_id) {
+-	case CLOCK_REALTIME_ALARM:
+-	case CLOCK_BOOTTIME_ALARM:
+-		/*
+-		 * If no RTC device available or disabled in Kconfig
+-		 * the syscall fallback returns -EINVAL.
+-		 */
+-		if (ret == -EINVAL) {
+-			ksft_test_result_skip("%s %s\n", name[1],
+-					      vdso_clock_name[clk_id]);
+-			return;
+-		}
+-
+-		/* fallthrough; */
+-	default:
+-		ksft_test_result_fail("%s %s\n", name[1],
+-				      vdso_clock_name[clk_id]);
+-	}
++	vdso_test_fail_skip(name[1], clk_id, vdso_clock_name[clk_id], ret);
+ }
+ 
+ static void vdso_test_time(void)
+
+-- 
+2.56.1
 
