@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797681949;
-	b=CBBdLRCAYqXA0hOaRK8GTvxpr3kPghuuR5rUHVfMNRvY97HLq86NfUqjDHauWQ5kR28H
-	 9h1DtAaDsRH/nr2iQdD1j2S+r+vm1LJKDwixy528X8YasYI/nrp4dK9OVvt6Xz8o7myXL
-	 MexAkILOQg/TT9TIxNkoShjPSeRvUBh8jshnxMnH2HGko34/tx36L2Arw/FZLIgaKak9q
-	 YT2wDRMnCIdyp6ZHvXC8sOkIVJ4zZFX3NQ8r/CdR4J8LGyT5acitUn4elvgqbrd8UNTeJ
-	 E//akzWTXh5zSpGkcT+A2OOpl3Lpu79bUkatvuMt27PjiIkwmzubq8bOgPueL9LotMQ==
+	t=1797681950;
+	b=StPnMsWNk+Y2C2bFr4NAPrYIKsJ/tGvIUnMKOfroht6HQwvspJdXH9yTXheh31CtdxRa
+	 /JQSlk5ysGAcFdJW0AEvv8E0DJ9q1/c86GZyUI7Q7PMgz9pCA4llYEDI+LiD7el3c+m8b
+	 TyUGiVWCR7KsanNlhwwjMNMmImC9hnW3PTQmZ2//v7VOMT6aILA9iLX1Ibi3kjdmntOHn
+	 LIkDWofN8K5Qu7KcmAAEUPLpp5SWRTAAWTC7kwLIqXXjX/tZSfhYHazmTpx9Ovu/B38jK
+	 kdqBNV9yVWOFy/67UNA2n5NJw37PTrYrKFDaJtCe9hcI4Br1nCE1xnvitS0a1vIhBgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797681949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797681950;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
-	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=cjKVXzTGi3TqXdi5CDeueZzRseHeG+IoM+B4OH1jKvA=;
-	b=Wf6rxGg1b9CoPUCl8NTLLuWGcufxD/VsOebONeLsTh0i+Krpc7hucC6j4X97bPfI+wIC
-	 CySoF31estSm5KLpYEi3Qr+GQPRbhiofn0K4jfmahjlZHXPlzM/RMMziFFvvpQk+iFUSQ
-	 eUq7XQhI+8Ttoxj2RJyK1lpG6looeKIiniFUxyrmEhvoVWLN/Dep8cotcvgA+UiuJTTrG
-	 h9IQMlgr92ioMgcpPTLS+s9jjMmZM3Wi5cxCM8SNlOhAg6FaRpRKJPEq4dXuhZNhSQBsT
-	 yP4m2MGoZTj9wxNhM+IQrKLBfaM/QvyTYTuwmROJgoZbrTU193cWH4l060OTPlswcnQ==
+	 Cc:Subject;
+	bh=zImLz+xXNuyG7FgwVqgu4evmH/wd73B5HOl2AOXtsQo=;
+	b=sJXUQn61vYxwfFOxDk14WGCytwUmCzFqS6CHnvUUDd5gBGMSU6k5uo8llMJi4anqGJag
+	 XegLNhkPB6F/tUH4lFbiCNwb+4kWMamvT2pjbBdj4rqQCbTNOj1wbQL7B88N2RBwp8NUq
+	 JZPyZ0H/dp+Q6iy0fNpByWoOBbdD7A6pKaMQv2AhfNFwt09pbm2gXxvQnCn/VWq0UW6UF
+	 3aykBGMPokvPqcl2zksOgdXlXYDPMuXCujIZrqkn83T+vjQV1wC830UQpZxjGWBeSEyqJ
+	 kYRecIvqHLO7pCmY+6LCR4yZuFrVulLi5Y4y+vSc9oUF8mjTHvWTRJ30vLQOBfyW0xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4fGG4sO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjcXe+Gi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7971606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BA4606A336
 	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4fGG4sO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48721F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KjcXe+Gi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21891F000D9;
 	Sat, 19 Dec 2026 12:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797681949;
-	bh=cjKVXzTGi3TqXdi5CDeueZzRseHeG+IoM+B4OH1jKvA=;
-	h=Date:From:To:Cc:Subject:References;
-	b=C4fGG4sOiS2JzK03qdgfJNv9By2YB+w5Bkmf7zB5YLseiuEPxrP+oemDmYYjmBEYa
-	 TCKLo7Nna6TGlfyX1s8LbkA3mGTqVehunwK65shMgPYLeBnzkycTxEWo2R9ZcUMuS3
-	 PFYwo6V9nhW2CjKyQMRLc7hxj2/gv+BaqeoU9CIVMl14xq3mfo3e7c6I/OBocQsGEA
-	 +JA2o5n/6+mixDnB+oeEDka3HSlIVBLL0Vf1JiNITth4KS89kSTamXUXiQiyvz4oQj
-	 A/tBwxIQMI4GhpyT4L5m4O2YwaaLe8D4uuv7tocbGAWu4RMVmXTWkTsnf8LcCRmOnr
-	 rGRFHXSfl+uhg==
+	bh=zImLz+xXNuyG7FgwVqgu4evmH/wd73B5HOl2AOXtsQo=;
+	h=Date:From:To:Cc:Subject;
+	b=KjcXe+GiEHqRXuAZhtAv3IYjo3aRxxaQWL8ft9b7/7Sy2JONt3hxaqoh2MBanW2d2
+	 e1pZ99XmwpgQlbGnjar7LyrBu/wwk3RvGVWu1gY7xH6dIIuHaR2M0evFpO/9V44O0i
+	 LGF8n09lwi17npmxoIYScN13rFEN+qsq95jti/64ZncXD5Bw8tL/IRIqf+lsxAE4ws
+	 3ZGV1gIGPVknajkbpvwjyDgjGU1z8UoEOtxtz4V4W82MIR/QkWrag3GHLPEal/Wi7D
+	 VKY8ee/MmssBU26L1OH98vHkf/K8EMtfEql6rj3z5li7gAQIlmNzKJ0YY0W5KM2Tts
+	 GjQuJ8fMRMmBg==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetC8-00000006Mhr-49p4;
+	id 1xetC8-00000006MhG-3ERh;
 	Sat, 19 Dec 2026 07:05:48 -0500
-Message-ID: <20261219120548.799122001@kernel.org>
+Message-ID: <20261219120524.122461600@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:25 -0500
+Date: Sat, 19 Dec 2026 07:05:24 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>
-Subject: [for-next][PATCH 01/16] selftests/ftrace: Support multiple error positions in
- ftrace_errlog_check()
-References: <20261219120524.122461600@kernel.org>
+Subject: [for-next][PATCH 00/16] tracing: Updates for v7.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,74 +61,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 
-From: Masami Hiramatsu <mhiramat@kernel.org>
+  git://git.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace.git
+trace/for-next
 
-Update ftrace_errlog_check() to accept multiple '^' error position
-markers in the command string and succeed if the caret position
-reported in error_log matches any one of them.
+Head SHA1: 8adacc632295826572c52e8780d967ad38d6d93f
 
-This is a remedy for the previously submitted filter error position
-fix patch [1], which corrects the reported caret position in the
-kernel filter parser and updates tracing-error-log.tc accordingly.
-Because newer ftracetest suites are also run against older kernels
-that do not have the parser position fix, allowing a test case to
-specify both the new and old caret positions (with a comment
-explaining why) preserves backwards compatibility without weakening
-other tests.
 
-[1] https://lore.kernel.org/linux-trace-kernel/179323794702.740114.679129900715570251.stgit@devnote2/
+David Carlier (1):
+      tracing: kdb: Do not truncate trace_flags in ftrace_dump_buf()
 
-Link: https://patch.msgid.link/179622480672.618733.5201288220652463257.stgit@devnote2
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
----
- .../testing/selftests/ftrace/test.d/functions | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+Dominik Maier (1):
+      tracing: Bound synthetic event dynamic string and stack stores to reserved size
 
-diff --git a/tools/testing/selftests/ftrace/test.d/functions b/tools/testing/selftests/ftrace/test.d/functions
-index 826141e299e5..80c0cf3d5e2d 100644
---- a/tools/testing/selftests/ftrace/test.d/functions
-+++ b/tools/testing/selftests/ftrace/test.d/functions
-@@ -191,9 +191,11 @@ FUNCTION_FORK=`(if grep '\bkernel_clone\b' /proc/kallsyms > /dev/null; then
-                 echo kernel_clone; else echo '_do_fork'; fi)`
- 
- # Since probe event command may include backslash, explicitly use printf "%s"
--# to NOT interpret it.
-+# to NOT interpret it. Multiple '^' markers may be specified when older and
-+# newer kernels report different error positions; matching any one succeeds.
- ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
--    pos=$(printf "%s" "${2%^*}" | wc -c) # error position
-+    local command rest head pos N
-+
-     command=$(printf "%s" "$2" | tr -d ^)
-     echo "Test command: $command"
-     echo > error_log
-@@ -201,7 +203,21 @@ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
-     grep "$1: error:" -A 3 error_log
-     N=$(tail -n 1 error_log | wc -c)
-     # "  Command: " and "^\n" => 13
--    test $(expr 13 + $pos) -eq $N
-+
-+    rest="$2"
-+    pos=0
-+    while true; do
-+        case "$rest" in
-+            *^*) ;;
-+            *) return 1 ;;
-+        esac
-+        head=${rest%%^*}
-+        rest=${rest#*^}
-+        pos=$((pos + ${#head}))
-+        if [ $((13 + pos)) -eq "$N" ]; then
-+            return 0
-+        fi
-+    done
- }
- 
- # Helper to get the tracefs mount point
--- 
-2.53.0
+Florian Fainelli (1):
+      tracing: Batch evaluation maps by trace system
+
+Kyuwon Cho (1):
+      tracing: Avoid overflow when parsing histogram map size
+
+Liu Zhenlong (1):
+      tracing/filter: Avoid redundant strlen() in pointer string filters
+
+Masami Hiramatsu (1):
+      selftests/ftrace: Support multiple error positions in ftrace_errlog_check()
+
+Masami Hiramatsu (Google) (6):
+      tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register failure
+      tracing: Publish trace_buffered_event with release barrier
+      tracing: Roll back soft-mode refs on register failure
+      tracing/trigger: Roll back trigger-mode refs on register failure
+      tracing/hist: Do not call event_trigger_unregister() on hist_trigger_enable() failure
+      tracing/eprobe: Handle trace_event_trigger_enable_disable() failure in enable_eprobe()
+
+Song Liu (1):
+      tracing: Make the tracing_gen_ctx helpers __always_inline
+
+Steven Rostedt (2):
+      tracing: Fix comment and code about the filter prog_entry protection
+      tracing: Disable named histogram triggers
+
+Zhouyi Zhou (1):
+      tracing: Prevent Tasks RCU stalls during trace event updates
+
+----
+ Documentation/trace/boottime-trace.rst             |   3 -
+ Documentation/trace/histogram.rst                  | 273 +--------------------
+ include/linux/trace_events.h                       |   6 +-
+ kernel/trace/trace.c                               |  26 +-
+ kernel/trace/trace_boot.c                          |   5 -
+ kernel/trace/trace_eprobe.c                        |  33 ++-
+ kernel/trace/trace_events.c                        | 121 +++++----
+ kernel/trace/trace_events_filter.c                 |  28 ++-
+ kernel/trace/trace_events_hist.c                   |  44 ++--
+ kernel/trace/trace_events_synth.c                  | 145 +++++++----
+ kernel/trace/trace_events_trigger.c                |   4 +
+ kernel/trace/trace_kdb.c                           |   2 +-
+ kernel/trace/trace_synth.h                         |   1 +
+ tools/bootconfig/scripts/bconf2ftrace.sh           |   3 -
+ tools/testing/selftests/ftrace/test.d/functions    |  22 +-
+ .../ftrace/test.d/trigger/trigger-multihist.tc     |  17 --
+ 16 files changed, 285 insertions(+), 448 deletions(-)
