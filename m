@@ -1,105 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797647277;
-	b=aE0u2tXR8j+oCOA2epVJaj76brbwU4pSnufNAXl6denn0Y6vQ9DTs5/acdAWu4sTXRD4
-	 daRASTloTuYT65C7yEAAv2V+avdh0mkETtBVGlZGLBsaGYy8v3hLHwcFGS/IqMziqEeBN
-	 GiFyHeafwBfmNQivAk7o5nSst6VbdabaMsOEZjvn0oKxcZs2LkIRv1DkXigHVfqPEFDQg
-	 dxkzHBhC9OTvSdIN2Rmo1BsG9nIFSGmjrFcGkqkie4uUYY8bgiU9/+qV7DsG/9s6sW03U
-	 AGQic+h4a11wP7dQIwA+Bw9yJ9WoUTz6prUOhNxrsHb3XVXaGKo8aE24c3cCldOMnGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797647277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7WjzN6DQ7yM7jaPwGHZVpvsf1WkxbLAG9gMHI1sJf1s=;
-	b=JDWwdt2Oh8xdPoZ5YOhLeYK4HKcIUHsS5HRWYnmE1umxJLprYZo4tghrvO6Fn7mgefp3
-	 gGHH17icJvPblGUfTMWqvcenDprE4GAZ5V5ZR4lU8KqAJZwL0SOZzvfrHZYiSoCvibqhT
-	 /Vg20TY0FWl+BJ3zdzHvWVS8SIDJcjVsf8trjh4ZdmrUdAHI2+KC275mQTzRSEQqtyIds
-	 lD1xFrl6YA6HAbUwthfXG7Y9tKk2bpFMJtd9CKDhSMc8xOpOLO1H/yLp4UKJACgjr3klJ
-	 4BY3U8cJ1V4g1Obr+NJfrBALDXepyD/0cPWPbWNJE6ZfWqQ8KNCGv6foozVtxnoeNZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klZA2vCt;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797647482;
+	b=B+FI5WDyQYKI3fCH1EBT3tsyPV+aul06NSKWDKD4H3dAntzIzAVblO/IdF+a2uESmyti
+	 p3Y2EgU59TCTBAWOh4Jt03JVE0E7CXOddZRksoaAJnwFUHkWMRK3DEVJQ6JI9ppTLt+Ks
+	 JM5xLgTPSKg8IDk4prNHBs3+r9rf/5m4u0D6DsmMsqZp8IzfyEFhVSTmAFOVrzwRTgmmA
+	 SYDgJUkhv8PA6k1oXpENVrJ4stdwszdCYdVimkXK7k06hmq5dHN5zp76RqCck/zJ5rF62
+	 iQjn70M6aj37Mwm/yWC/mTowMuOFZIAjSy0bi0j6dq5ESpiq/kGvlV2UenEJdtw5EYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797647482;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=04LjIRdLprrbgpQw7xfTp3usNcGJ8bqSosv2FEz82tA=;
+	b=bhVLuHJv/CdeCYmg6dPbxRl3UyRht49CCva0KNGdWh2Wtlb+4mRiQCuChqDgh+Z6Ukk+
+	 wB1pQ6Nfv9NDuNJqVHO24hoFcsJHTilmnIzc/Puc1l6Y9C2SUd4VNPOS225z1p1siCR5e
+	 cQxxkqEonjbAx3G7tNTQ0p2SLyEtZFhaMnDgxJFMRs0enR3vWQgIqT/T8LaWGs9ykSHoh
+	 PfDE4mgCa2LpxIS5c8OuQ4oDlqLhSOeUy8xronvUW+6PVFoOJMAByleN6YIvIzYEqaVvl
+	 kKSjBb2iDSTKqSTN7ncwadL3GoWyN3Mj4kVtiNA4hRmmMNUbgqXOwOct4ltaKR8/mqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuEJckPp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99465606A32D;
+	Sat, 19 Dec 2026 02:31:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuEJckPp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797647482;
+	b=p3Twhq5X/9r92T8tK2o5amB3KGrHQ/k+T+tRnMxWgB0lh/ApEWmEEcgdWS+07G+TzLdp
+	 H2fU6ApxPwoXFg6KzsJkZIhZ0TJG4QMGOCBSWzW/De0Hm/ZXNx4GXK/Xyc59jNg2v3+NX
+	 Q1SAP2vHVBKyOBeK3OFhqNt6dRUKe2AOUOzI2zbctkbGxdwt/M0PrwkrRnKG9FNJKbBnm
+	 zSbdsAeZoJRaKX6ZVd9Q7YIG65AkSuLJ3bCSBFXk7jnfsHJrgflO7fIIKvlQJ2YHHD1FS
+	 7ZMr5aZKj3Q+OuW+2orK19vw58wcSFhwAGD4RW4TWNNsz6VoRKj+U0Z8xNLdl8bo/gA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797647482;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=04LjIRdLprrbgpQw7xfTp3usNcGJ8bqSosv2FEz82tA=;
+	b=fcZMHWwfUYr3lUpArcBwwDVI2cl2UKGFVbxZ0d7nc4JfvefrBNHH5Fqs726ect51F3tk
+	 f7fUBTuPVGgngyNNj98Z9d63XfLVJnflpwpFsDJg9zIydNC4U1PutRuaQ5l3ue8BEdH6y
+	 UTa8dO6/JNP0cJJ2jsw3UFi2F6km0grAFQ8LpecjqPLKVcR6QetqunHENnxr2zW1cDYy9
+	 34T3ZS3TgW9R8hSEfmNEQ4+wc4vcYOX1Bnf9C4b1dwang5Dn1sgCsGzbE3itHJ/6QBKIc
+	 d/sMqMLwQEQXKcOh4Qc2q44ZGqPODmlciCW5iAgvbEeidM5WWIE2c9xfeIRgPgaVLdA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F39606A339
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 02:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F39606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klZA2vCt
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f557f9bbceso15122545ad.2
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 18:27:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797647276; x=1798252076; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7WjzN6DQ7yM7jaPwGHZVpvsf1WkxbLAG9gMHI1sJf1s=;
-        b=klZA2vCtUSwrGzIZ3KKSUDr1pZzB0t0VWyOk6DY5hKQt/AA6I+6/1ZAnOmx+SnCtma
-         n2m6bcaM/pXMmbFvahFmFmJjqvFND+uoW+q86/90EGG49yBlpEIjwnAbskUkgwTicyw5
-         4Dyoedw8AFCryLHOlgcFWH1mJ9uxn3HFnwNkouzAERb5QcwRi0l/YlylK7QyXpL1S4LH
-         /iEKZlQR4Kt1FAyHP7RwjFlmonYU4sNXviic8jTf+N4iptelIJsWQWpQ/jl6+yd5cFJL
-         tkFdxznuuwMnrBaCohKuKIg5c3P0gskLXojLVCgolbJAo8zwn7dVwVo0OymAdwasbFz0
-         pK7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797647276; x=1798252076;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7WjzN6DQ7yM7jaPwGHZVpvsf1WkxbLAG9gMHI1sJf1s=;
-        b=WqqB0zhdMHxy2ibBSdWRVNjQmbE5PBB88qjOkkJG+oSZ0eaebAj6xCbgfQ12R9oHEj
-         nz8xQdAOZbwHvJCxOIMNIcbZ6OR/gDlOPO5KUL/ltfE8tEPaacy5WeK9ic3n9u75tjSV
-         EdUBgqLsfOlI6a7DbZRNEbytLR2OazVlAdaXZPfQJiN/XPuzOt6FbPXqnlGgROOCtUZI
-         QssOcXSe4diF0fVyBY7OLoquofzt5Urns6WviwxJMG3YWmb9FS3UmAG/NPvp40VSjuEk
-         D4bN+4pJAhave+LNEVLkPzwp7bqbx+bQC16eOWSMDNRlqyEYqhFMJEOq/gpO4ygpBZUH
-         5H8A==
-X-Forwarded-Encrypted: i=1; AL+hErGdZbnX/nz29Nnf9NRCU5mroElhRQlhjBq7xIjxzoe4atm5/NAIrizaPC3drpEOn3NPAzosaLYQHLlMK88=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhZhZwnVFgv8a3hkAn9cRVRc5DFI+PnpnObmHUE+pakVZnoSPh
-	VFqkZ5LRDkVv0/kG86erMpaevsnX7TuOydYDE/ui0UFcaBU/QChjzn++
-X-Gm-Gg: AZFdTZfX5B8vVlg7QATSu4NtPMYd7EcsORJB/BxAuquSzXW/o1KGrHLiqu21izohmyU
-	NKBjiTDIqsS4bOO0n+CZHPBsMnYa4swvmYoNFvqfLLCn5aYcmvdm8hJyzsEOXrB3oOD119e81ds
-	Mk9tUgqnV3x8sMDlwuLLalv2nLwvMJ6wEYngPOXWXj84ahN+tYCug/2J8CVSGRCLfiTzZwQB36k
-	xcWNu2L16tPY1a6EfA3xFzQl0oul8sC8lNulBCNvH5pONsaMtF14J2vbjQcMXg0hSk3JHGvZh+v
-	hR7a6aZQ7EtYsui1oOQrRrcIqQ4ajKWljHpGNXQnemX2B4ViWdVCb21HnNZp4PZpabv7a+cM12d
-	PU44C5lEl3riNh5XQ3NybUpR2P3tXzPlCZuQVZVDjl8hoi+7vquDHojRKjGHhG1m22s9cAD3yF/
-	fj5y/RDfCvrxizu/MjTD9wbrbmOc8xTgyNFIluTypfr03MgoDH4b6m993Hn3tLe90WhWMUf1iIQ
-	3Pe/JakC2pDyKEJaPShJgiGkgPq8HLrtSgDvaab+BURayJCHV9CmN73IU57ythRfNETz1XoKgNg
-	v3uymu6YSb6TrV8drBx4K+BOdcNZjXTkOY+mK4TBuw==
-X-Received: by 2002:a17:902:db0c:b0:2e8:4066:d247 with SMTP id d9443c01a7336-2f590d854b7mr2117795ad.33.1797647275546;
-        Fri, 18 Dec 2026 18:27:55 -0800 (PST)
-Received: from a1-free ([2603:c021:8021:f000:0:1865:8c38:18fc])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff5d3sm2138395ad.28.2026.12.18.18.27.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:27:55 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-kernel@vger.kernel.org,
-	TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: [PATCH v32 3/3] perf stat: Refuse a group mixing tool and kernel events
-Date: Sat, 19 Dec 2026 11:27:42 +0900
-Message-ID: <20261219022742.2399117-4-takano32@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219022742.2399117-1-takano32@gmail.com>
-References: <20261218181712.1685747-1-takano32@gmail.com>
- <20261219022742.2399117-1-takano32@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AFD5A1F000D9;
+	Sat, 19 Dec 2026 02:31:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797647482;
+	bh=04LjIRdLprrbgpQw7xfTp3usNcGJ8bqSosv2FEz82tA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=UuEJckPpvv+AQ9dQ2SLGpvKJlitrr8VrI+js2tNaLO4w9brf8vvj7XYuHT+tExMi1
+	 PAMyHh647jta2dE/OOvBYD4HPnNH0VLJC5kHcpeZZH4dNhZSX/vvu8RcqiqEAugMUl
+	 2EE1cCymvYxkSlm4JtprHhon1udQXduAeOC/Vc5/RxySgxXBtBu/xal69wsXC4QkS3
+	 JQC8aSRfNN/LoOll2Us3NvGm9IBTIyRuKo53bqrDyP2tyar8SQjt1kA5rYte5H3LTG
+	 6kjbbvVWWCJF8xDF+JZKt2IVKlUX32PFI/WSch1Y4z/XAj4LKidg8asGuf7ylWiSuT
+	 UfRZSeR5wnlQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 321DC55688;
+	Sat, 19 Dec 2026 02:31:21 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Subject: [PATCH 0/2] tracing/user_events: Fix status UAF and payload
+ validator bounds
+Date: Sat, 19 Dec 2026 10:31:12 +0800
+Message-Id: <20261219-fix-user-events-p0-v1-0-a79b9532b6e4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,469 +84,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ6CQAwFf4X0bBO2B5blV4wHxIeUw0q2QEwI/
+ 27V4yQzc5ChKIy66qCCXU1f2SFcKhqmPj/B+nAmqaUJEhKP+ubNI8aOvBovNUtMGFMbYy8Nebg
+ UuPWbXm9/tu0+Y1i/JzrPDw3Zfa12AAAA
+X-Change-ID: 20261219-fix-user-events-p0-279ef9877a26
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Beau Belgrave <beaub@linux.microsoft.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797647480; l=2712;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=LyeB0vbbJuPuVlo/ct7/Mdd5AGjrAhcqNfbtcvDWJzs=;
+ b=a7sziBMxtDUSumHEAqPMMvH3Q8hyYY/XBnP/3GZABGWxE4+yjeB7L1N4Ujt7H8FF+2UpIqPuN
+ uElRyIQ7YRDDiBgNzC3eANEiaO1nrUWuc4P0WyED+QOxSVIpKcwRtUD
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
 
-A tool event has no event in the kernel: user_time and system_time read
-/proc/stat, or /proc/<pid>/stat for a workload, and duration_time keeps
-its value in perf itself.  perf-list(1) says events from different PMUs
-cannot be grouped except for some software events, and the tool PMU
-counts as software, so a tool event stays in the group the user wrote.
-hwmon and drm events are from PMUs perf does not open with
-perf_event_open() either.  A strong group that mixes one of them with an
-event perf opens cannot be counted: perf stat used to print the events,
-and leave part of the group uncounted, and exit 0.  It now
-refuses the group before the workload starts:
+This series fixes two bugs in kernel/trace/trace_events_user.c:
 
-  $ perf stat -e '{user_time,cycles}' -- sleep 0.05
-  A tool event cannot be grouped with kernel events: user_time
-  Put it outside the braces, as in
-  -e '{cycles,instructions},duration_time'.
+1. Hold event_mutex instead of group->reg_mutex in user_seq_show() to
+   prevent a slab-use-after-free and hash-list corruption when reading
+   user_events_status concurrently with delayed_destroy_user_event() or
+   user_event_free().
 
-A weak group (:W) that mixes them is split instead, whatever the order:
-the whole group is detached before the open loop sees it, so the events
-are opened separately.  A weak group holding a member that cannot be
-taken out of it, such as an Intel topdown counter, is refused like a
-strong one.  A group that holds no event perf opens is accepted, and a
-group the parser already splits because its members resolve to
-different PMUs never reaches the check as a mixed group.
+2. Reject non-empty non-relative __data_loc fields with offsets below
+   sizeof(struct trace_entry), and require size > 0 before dereferencing
+   *(char *)(pos - 1) under VALIDATOR_ENSURE_NULL in
+   user_event_validate(), fixing a 1-byte underflow read before the
+   event buffer and size-0 null-termination validation bypasses.
 
-The check runs before the workload is started and before
-evlist__create_maps(), which removes an event whose PMU CPUs do not
-intersect -C, and before evlist__check_cpu_maps(), so -p, -C and -a take
-the same decision and neither map pass takes an event out before the
-check sees it.
-It classifies the members of every group whose leader is still in the
-evlist in a linear pass, checks the leaders in a second pass, and
-detaches the weak groups marked there in a third, so --for-each-cgroup
-clones do not cost O(N^2) with a stale nr_members.
+These issues were identified and the patches drafted with an AI coding
+assistant.
 
-Guard the awk command that reads the online CPUs with || true, so a
-missing file takes the Skip branch under set -e instead of failing the
-test.
+Verification (ARM64 QEMU TCG, -M virt -cpu cortex-a57 -smp 4 -m 2G,
+gcc 12.2.0, KASAN_GENERIC + SLUB_DEBUG + PROVE_LOCKING + LOCKDEP):
+- Compile: W=1 kernel/trace/trace_events_user.o passed with 0 warnings.
+- Before fixes (bc0a931e0dbc / trace-v7.4-rc7):
+  - Concurrent status reads vs non-persistent event teardown triggered
+    BUG: KASAN: slab-use-after-free in user_seq_show+0x204/0x23c
+    (allocated in user_event_parse_cmd(), freed in destroy_user_event()
+    via delayed_destroy_user_event()).
+  - Payload validator reproducer failed 5-6/13 cases across runs:
+    ftrace and perf accepted size-0 dynamic char[] payloads and
+    offset = sizeof(struct trace_entry) - 1, size = 1; perf with
+    loc=(0,0) read the byte preceding perf_trace_buf[rctx] (returning
+    Success on one run and -EFAULT on another).
+- After fixes (with CONFIG_ADVISE_SYSCALLS=y):
+  - Payload validator reproducer: 13/13 passed (empty binary __data_loc
+    u32[] with loc=(0,0) remains accepted).
+  - Status-read stress test (20s, 369,888 status reads, 13,184
+    non-persistent register/unregister/close cycles): 0 KASAN reports,
+    0 lockdep warnings.
+  - tools/testing/selftests/user_events: ftrace_test 6/6, dyn_test 4/4,
+    perf_test 2/2, abi_test 6/6.
+- Not tested: x86_64 or full defconfig builds; concurrent
+  user_event_free() deletion via dynamic_events was not directly hit by
+  the stress test (dyn_del=0 in the reproducer script), though it shares
+  the same destroy_user_event() / event_mutex locking path.
 
-perf-stat.txt also notes that the event parser already splits a group
-whose members resolve to different PMUs, as a hwmon or drm event with
-cycles, before the check runs.
-
-Fixes: 6828d6929b76 ("perf evsel: Refactor tool events")
-Suggested-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 ---
-v32: Address the Sashiko review of v31 and a four-way review of the first v32.
+Pavee Zheng (2):
+      tracing/user_events: Hold event_mutex in user_seq_show()
+      tracing/user_events: Fix underflow and bounds checks in user_event_validate()
 
-     Check open group members under a failed leader in evlist__is_enabled(),
-     and clear threads->err_thread on entry to evsel__open_cpu().
+ kernel/trace/trace_events_user.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+---
+base-commit: bc0a931e0dbc577a668a14e7fa02e261e81bb42a
+change-id: 20261219-fix-user-events-p0-279ef9877a26
 
- tools/perf/Documentation/perf-stat.txt    |  12 ++
- tools/perf/builtin-stat.c                 | 195 ++++++++++++++++++++++
- tools/perf/tests/shell/stat+tool_group.sh | 162 ++++++++++++++++++
- 3 files changed, 369 insertions(+)
- create mode 100755 tools/perf/tests/shell/stat+tool_group.sh
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
 
-diff --git a/tools/perf/Documentation/perf-stat.txt b/tools/perf/Documentation/perf-stat.txt
-index 8ea17da89976..8b4668709357 100644
---- a/tools/perf/Documentation/perf-stat.txt
-+++ b/tools/perf/Documentation/perf-stat.txt
-@@ -65,6 +65,18 @@ report::
- 	Multiple PMU instances are typical for uncore PMUs, so the prefix
- 	'uncore_' is also ignored when performing this match.
- 
-+	Tool events such as duration_time and user_time are read by perf
-+	stat itself and have no event in the kernel; a hwmon event reads a
-+	sysfs file and a drm event reads /proc/<pid>/fdinfo.  None of them
-+	is opened with perf_event_open().  A strong group that mixes one
-+	of them with an event perf opens with perf_event_open() is
-+	refused, whatever the order, as in -e '{user_time,cycles}' and
-+	-e '{cycles,duration_time}'; a weak group (:W) that mixes them is
-+	split, so the events are counted separately.  A group whose
-+	members resolve to different PMUs, as a hwmon or drm event with
-+	cycles, is already split by the event parser, so the events are
-+	counted separately.  Put the event outside the braces instead, as
-+	in -e '{cycles,instructions},duration_time'.
- 
- -i::
- --no-inherit::
-diff --git a/tools/perf/builtin-stat.c b/tools/perf/builtin-stat.c
-index 37752d6bfef4..c2edb1ad9ade 100644
---- a/tools/perf/builtin-stat.c
-+++ b/tools/perf/builtin-stat.c
-@@ -2469,6 +2469,195 @@ static int parse_tpebs_mode(const struct option *opt, const char *str,
- }
- #endif // HAVE_ARCH_X86_64_SUPPORT
- 
-+/*
-+ * An event perf does not open with perf_event_open has no event in the
-+ * kernel: a tool event like user_time is read from a file such as
-+ * /proc/stat or computed in perf itself, hwmon reads a sysfs file, and
-+ * drm reads /proc/<pid>/fdinfo.  A group that mixes one with an event
-+ * the kernel opens cannot be counted: get_group_fd() has no group fd to
-+ * hand to the members when the leader is such an event, and with a
-+ * kernel event as the leader the members do open but the group read is
-+ * rejected as the kernel knows only the members it opened.  perf stat
-+ * used to leave the rest of the group uncounted in both cases, when the
-+ * CPU maps had not split the group first; refuse the group instead.  A
-+ * group with no event the kernel opens is left alone, as perf reads
-+ * each event in it.  A weak group (:W) says to fall back to opening the
-+ * events separately, so a mixed weak group is split here before the
-+ * open loop sees it.
-+ */
-+struct group_check {
-+	struct evsel *unopened;
-+	struct evsel *leader;
-+	bool has_kernel;
-+	bool weak;
-+	bool must_stay;
-+	bool split;
-+};
-+
-+static int check_unopened_in_group(struct evlist *evlist)
-+{
-+	struct evsel *evsel;
-+	struct group_check *groups;
-+	int nr_entries = evlist__nr_entries(evlist);
-+	int i;
-+
-+	/*
-+	 * Classify the members of every group whose leader is still in the
-+	 * evlist in a single pass, then check the leaders in a second pass.
-+	 * evlist__expand_cgroup() clones every group once per cgroup, and
-+	 * perf_evlist__remove() can unlink a member without decrementing
-+	 * leader->core.nr_members, so walking from each leader until
-+	 * nr_members are seen would degrade to O(N^2) when a cloned group
-+	 * has a stale count; the passes over the evlist below are linear
-+	 * and do not use nr_members as a bound or rely on adjacency.
-+	 *
-+	 * The set of events perf does not open is the members from a PMU
-+	 * that is not opened with perf_event_open(), plus a retire-latency
-+	 * event when it is the leader: the TPEBS reader takes it out of
-+	 * the group read and it takes no group fd, so as a member it sits
-+	 * in the group while as a leader it leaves the members without a
-+	 * descriptor to open with.  The check has to look at every group:
-+	 * the parser keeps a tool event in a group led by an event from a
-+	 * PMU that is not a software PMU, as the member then takes the PMU
-+	 * name of the leader, so a group led by an event perf opens can
-+	 * mix them too.  A strong group is refused as a whole with the
-+	 * name of the first member at fault in evlist order; a weak group
-+	 * (:W) is split instead.
-+	 */
-+	if (nr_entries < 2)
-+		return 0;
-+
-+	groups = calloc(nr_entries, sizeof(*groups));
-+	if (!groups) {
-+		pr_err("Failed to allocate memory for the group check\n");
-+		return -ENOMEM;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		/*
-+		 * __perf_evlist__propagate_maps() keeps core.idx contiguous
-+		 * when it removes an evsel, so a leader still in the evlist
-+		 * has 0 <= core.idx < nr_entries.  A member whose leader was
-+		 * unlinked from the evlist is skipped here; the check only
-+		 * applies to groups whose leader is in the evlist.
-+		 */
-+		if (!leader || leader->core.nr_members < 2)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+
-+		/*
-+		 * A retire-latency event is read by the TPEBS reader and
-+		 * takes no group fd, so as a member it sits in the group
-+		 * like any other; as a leader it leaves its members
-+		 * without a descriptor to open with, which is the case to
-+		 * refuse.
-+		 */
-+		if (evsel__is_non_perf_event_open_pmu(evsel) ||
-+		    (evsel == leader && evsel__is_retire_lat(evsel))) {
-+			if (!g->unopened)
-+				g->unopened = evsel;
-+		} else if (!evsel__is_retire_lat(evsel)) {
-+			g->has_kernel = true;
-+			/*
-+			 * Take the weak flag from the kernel members: the
-+			 * x86 sort keeps a group merged under a metric
-+			 * leader from passing weak_group down to them.
-+			 */
-+			g->weak |= evsel->weak_group;
-+		}
-+
-+		/*
-+		 * evsel__remove_from_group() leaves such a member in the
-+		 * group, so a weak group holding one cannot be split.
-+		 */
-+		if (evsel != leader && arch_evsel__must_be_in_group(evsel))
-+			g->must_stay = true;
-+	}
-+
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct group_check *g;
-+
-+		if (!evsel__is_group_leader(evsel) || evsel->core.nr_members < 2)
-+			continue;
-+		if (evsel->core.idx < 0 || evsel->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[evsel->core.idx];
-+		if (!g->has_kernel || !g->unopened)
-+			continue;
-+
-+		/*
-+		 * A weak group (:W) says to fall back to opening the
-+		 * events separately when they cannot be grouped.  Split
-+		 * the whole group here, before the open loop sees it, so
-+		 * the first open pass opens every event on its own and no
-+		 * member is left in the middle of the group's span.
-+		 * reset_group is not set, as the group is not being
-+		 * retried.  A member that must stay in the group, such as
-+		 * an Intel topdown counter, cannot be detached, so such
-+		 * a group is refused like a strong one.
-+		 */
-+		if (g->weak && !g->must_stay) {
-+			g->split = true;
-+			g->leader = evsel;
-+			continue;
-+		}
-+
-+		if (g->weak) {
-+			pr_err("A weak group with an event that must stay in it cannot be split: %s\n",
-+			       evsel__name(g->unopened));
-+			pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+			free(groups);
-+			return -EINVAL;
-+		}
-+
-+		if (evsel__is_tool(g->unopened)) {
-+			pr_err("A tool event cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		} else {
-+			pr_err("An event perf does not open cannot be grouped with kernel events: %s\n",
-+			       evsel__name(g->unopened));
-+		}
-+		pr_err("Put it outside the braces, as in -e '{cycles,instructions},duration_time'.\n");
-+		free(groups);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Detach every member of the groups marked for splitting in one
-+	 * linear pass over the evlist: the array is indexed by the leader
-+	 * idx, so --for-each-cgroup clones do not turn this into a
-+	 * nested scan.
-+	 */
-+	evlist__for_each_entry(evlist, evsel) {
-+		struct evsel *leader = evsel__leader(evsel);
-+		struct group_check *g;
-+
-+		if (!leader || evsel == leader)
-+			continue;
-+		if (list_empty(&leader->core.node) ||
-+		    leader->core.idx < 0 || leader->core.idx >= nr_entries)
-+			continue;
-+		g = &groups[leader->core.idx];
-+		if (!g->split)
-+			continue;
-+		evsel__remove_from_group(evsel, leader);
-+	}
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		if (groups[i].split)
-+			groups[i].leader->core.nr_members = 0;
-+	}
-+
-+	free(groups);
-+	return 0;
-+}
-+
- int cmd_stat(int argc, const char **argv)
- {
- 	struct opt_aggr_mode opt_mode = {};
-@@ -2932,6 +3121,12 @@ int cmd_stat(int argc, const char **argv)
- 			counter->core.requires_cpu = true;
- 	}
- 
-+	err = check_unopened_in_group(evsel_list);
-+	if (err) {
-+		status = err;
-+		goto out;
-+	}
-+
- 	if (evlist__create_maps(evsel_list, &target) < 0) {
- 		if (target__has_task(&target)) {
- 			pr_err("Problems finding threads of monitor\n");
-diff --git a/tools/perf/tests/shell/stat+tool_group.sh b/tools/perf/tests/shell/stat+tool_group.sh
-new file mode 100755
-index 000000000000..b056865bdc52
---- /dev/null
-+++ b/tools/perf/tests/shell/stat+tool_group.sh
-@@ -0,0 +1,162 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf stat event groups mixing tool events and kernel events (no_mlock)
-+
-+set -e
-+export LC_ALL=C
-+
-+out=
-+stderr=
-+err=0
-+skipped=0
-+
-+cleanup() {
-+  rm -f "${out}" "${stderr}"
-+
-+  trap - EXIT TERM INT
-+}
-+
-+trap_cleanup() {
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup
-+  exit 1
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+out=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+stderr=$(mktemp /tmp/__perf_test.stat_tool_group.XXXXXX)
-+
-+# A tool event has no event in the kernel: perf reads it from a file such
-+# as /proc/stat, or computes it in perf itself, so it cannot be counted in
-+# a group that is opened with perf_event_open().  A strong group that
-+# mixes one with an event perf opens is refused, whatever the order; a
-+# weak group (:W) is split and the events are counted separately.
-+
-+counted() {
-+  local name="$1" pattern
-+
-+  pattern="^[[:space:]]*[0-9][0-9,.]*[[:space:]]+([^/ ]+/)?(${name})"
-+  pattern="${pattern}([/:][^ ]*)?([[:space:]]+\\([^)]*%\\))?[[:space:]]*$"
-+  grep -qE "${pattern}" "${out}"
-+}
-+
-+syswide=1
-+if ! perf stat -a -e cycles -o /dev/null -- true 2> /dev/null; then
-+  syswide=0
-+fi
-+
-+refused() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat refuses ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 22 ]; then
-+    echo "perf stat did not refuse ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! grep -q "cannot be grouped with kernel events: ${tool}" "${stderr}"; then
-+    echo "perf stat refused ${group} without naming ${tool}  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+  if ! grep -q "Put it outside the braces" "${stderr}"; then
-+    echo "perf stat refused ${group} without the hint  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+  fi
-+}
-+
-+split() {
-+  local group="$1" tool="$2" rc=0
-+  shift 2
-+
-+  echo "Testing that perf stat splits weak ${group}"
-+  perf stat "$@" -e "${group}" -o "${out}" -- true 2> "${stderr}" || rc=$?
-+
-+  if [ "${rc}" != 0 ]; then
-+    echo "perf stat failed on weak ${group} (${rc})  [Failed]"
-+    cat "${stderr}"
-+    err=1
-+    return
-+  fi
-+  if ! counted "${tool}"; then
-+    echo "perf stat did not count ${tool} in weak ${group}  [Failed]"
-+    cat "${out}"
-+    err=1
-+  fi
-+}
-+
-+refused '{user_time,cycles}' user_time
-+refused '{cycles,user_time}' user_time
-+refused '{duration_time,cycles}' duration_time
-+refused '{cycles,duration_time}' duration_time
-+
-+split '{user_time,cycles}:W' user_time
-+split '{cycles,user_time}:W' user_time
-+split '{duration_time,cycles}:W' duration_time
-+split '{cycles,duration_time}:W' duration_time
-+
-+cpu=$(awk -F'[-,]' '{print $1; exit}' /sys/devices/system/cpu/online 2>/dev/null || true)
-+if [ -n "${cpu}" ]; then
-+  refused '{user_time,cycles}' user_time -C "${cpu}"
-+  split '{user_time,cycles}:W' user_time -C "${cpu}"
-+else
-+  echo "No online CPU, cannot test -C  [Skipped]"
-+  skipped=$((skipped + 1))
-+fi
-+
-+refused '{user_time,cycles}' user_time -p $$
-+
-+if [ "${syswide}" = 0 ]; then
-+  echo "perf stat cannot use -a here  [Skipped]"
-+  skipped=$((skipped + 1))
-+else
-+  refused '{user_time,cycles}' user_time -a
-+  split '{user_time,cycles}:W' user_time -a
-+fi
-+
-+echo "Testing that a tool-only group is accepted"
-+if ! perf stat -e '{user_time,system_time}' -o "${out}" -- true 2> "${stderr}"; then
-+  echo "perf stat rejected a tool-only group  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+elif ! counted user_time || ! counted system_time; then
-+  echo "perf stat did not count both tool events  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that a tool event on its own is accepted"
-+if ! perf stat -e user_time -o "${out}" -- true; then
-+  echo "perf stat rejected a tool event on its own  [Failed]"
-+  err=1
-+elif ! counted user_time; then
-+  echo "perf stat did not print user_time  [Failed]"
-+  cat "${out}"
-+  err=1
-+fi
-+
-+echo "Testing that the default events still work"
-+rc=0
-+perf stat -o "${out}" -- true 2> "${stderr}" || rc=$?
-+if [ "${rc}" != 0 ]; then
-+  echo "perf stat failed on default events (${rc})  [Failed]"
-+  cat "${stderr}"
-+  err=1
-+fi
-+
-+cleanup
-+
-+if [ "${err}" = 0 ] && [ "${skipped}" -gt 0 ]; then
-+  echo "perf stat tool event group test [Success] (${skipped} skipped)"
-+elif [ "${err}" = 0 ]; then
-+  echo "perf stat tool event group test [Success]"
-+else
-+  echo "perf stat tool event group test [Failed]"
-+fi
-+
-+exit "${err}"
--- 
-2.53.0
 
