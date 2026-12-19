@@ -1,63 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797641832;
-	b=IMKkLNNLqKAwzwtKUB1tYrpmTaRNz3Ys+mAl+BCVO3mRlEBHwOZPYlRvmeoIT6Rb3AMV
-	 fne0MbFsXZFNwHKYpUj4ssdKTGgUdrtRpLwQDEfMdRSO+PqEIFYnLgHQpauNA19ErATXV
-	 2MxEvU58heQ+o8tSjctatilMHFBqq/vo0Cnxkjwrt5qp6T8IGo/yd7WgdhOiUujXeTn+J
-	 fF5hshgRIZi4WMAnnkp/OLPlYhXtP2fI6UgxgWTFhzFUsvRoADRqsZyYdRtfjvtDsxsRF
-	 ZDI+UHKFNVki0UuYAYE8F69vZCS/o8Ly32oAWlXiXVcg/mLOZ6j17bx1v3lsUu6qmAw==
+	t=1797641907;
+	b=cZ8CVvhAvYOlMPp+bx5pyENHJuzmsbGRJrdxgtfxuRVS7RWLoXy6ctM1d4ZimxicRN69
+	 uyHt/cvvaWX9JVIvaEGmdZCXespxByfUYbWK9wRQrS2mPbQ1GpuosrRlap+v+VVOGvV2t
+	 X1FJE4FYmrvmyVT+r+peQ4+Fhy2ijhPo1d3+SYUFj6WRuNw+rGhavmRRTsHOJmnsCzUFi
+	 MSYAvg/3ZqGLJQR6SEhYFupjnq9TBw8Hbei3BTOEXKIUhnAUXfv2bzDg90XcO7XZ3NC/x
+	 aQZk0Bu5dDICOEENYYK4h+HDfal4usrFnbHJscTdG6NH0DBLK3T/AFBp884ei1I21HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797641832;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797641907;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
-	b=zf9mu0IaGQlitbx0g+FBi9gdCHWsO8dOMMBs+L8Wu/0ZElL7AprQ3yH012HI/+90rYQN
-	 QGLIXvTSQmedyLNC/un43WO1BRgeECzmTVJLSOpw8XI3x0H50A1GqDSfjbN29qpQrVzNm
-	 uDNGXICbOn6mbBzAah8My4a3lDjO7a8KiFGkG7hRuXQ4tKnj9tZELsxPvMZnc6FxA0h3q
-	 gYYl4ZzASJazHJcdjxsq7pERI370/EyqfO79gim9Gw38eG1HQXa1XvwAWvOKEXlTftg4z
-	 sA2kGUCYYBkgxbsPP7H7RxyIvBCPqzI2qaJ0T6IkPx3BnMCMfhwj/XhnjlQ9/dL7zIQ==
+	bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
+	b=RgU/GOPAWUCflrG4prpmVqKLO0qwWFiCEtdmWOuzYechet0taz/eUIXGv0Ani0PIsYo2
+	 MmQCB2Rhy9UrqyXmOovM36kF71L9ImIdwkl8eObuJjGmaEGWIqQu0w46O3tEZfqYHt1gi
+	 ejQ+hAignIgTyVx2d6iyAhV32Hq3k6KPfBgXCaUFzdUCUUu5H7zAPIW0n0Y7vOlpSERnH
+	 /WkAKQRofFDqACNBhn4lBOWBwu475vSD5xpuS8w82jbUpcqgvHYzmtICe06S4GWdcnaMv
+	 CZmqdxbIM7mxDSsAMFIPQw0DnN8G9BNSYjo+Xu6yuRkF7TN6Xe6jm54K7egt8eY0Exg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lnEBM52/";
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B09B606A32D;
-	Sat, 19 Dec 2026 00:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E3E606A32D
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E3E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0q4JWOG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DCA91F000D9;
-	Sat, 19 Dec 2026 00:57:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797641832;
-	bh=z5zfSbI12mrfZ35RSoeaa3NJ7FVSiEk7pahTAVJakcs=;
-	h=From:To:Cc:Subject:Date;
-	b=c0q4JWOG1vadGDPmKlT5HOjpxsAMT6HL9w7ig/eVH6d+n20PXo/XG4/XF6P5UfyEo
-	 TlHIYvMEwNZesjTNFklLLtWx9rIX7SUESLuR0iR7lc2K8vBBgBAVQf/f/X1dBqWZ7E
-	 ocNKAVZqjepWXjiHLAht3h0pQzq7DNqnhnRQeNqDo4WIPLOpamMY199B40PBqk5Oj8
-	 /oyTilZH/UYCS7/QQgnUzb5YdKIB9hszhNJmHtoIConPMfEdAGv7Z4p6jhrV9CNJ0D
-	 ZniU74CPqwgNkfnLoxJySOE/LJ7gr3EE/NMgADwFjJsvghyEu15fK4NG7VU8u+x9B3
-	 EXYq5Jwsp/NCg==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lnEBM52/
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56026665960so33282121cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:58:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797641906; x=1798246706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
+        b=lnEBM52/gBcJLbFxQrzqpvTRewzt5ak8W+P/nT0Mf45V9IoGbPwSGPSfi0jcyav2xY
+         kOG2VS8bu5RBUQ5nnJkai4e84BNTL0cwsUnph/nGrlIbBuHNIb2raRXIKEvZSlJoAN0H
+         wbkLEo9iR1zwi/FzpgUmN8ZlIsnINm/RA+rX5x8GSZy1tzRN2za6PLyEzIpgx2Vgn5ZZ
+         fovCZwQU8egqlk4/NWV7CV7VoGvWkgom2J5hGcHLeIhKtN+kshOqrTDYrNtFwEgq/I+D
+         g3OPG95t4gHLh2kMUj8BJg4ZHBy2kT+GvEypYvZVKDWi1jhGpRFT0xeZaPwXftX4RSaK
+         BIdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797641906; x=1798246706;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1grDxSAXZTa+8jWlArbdLkRyNdLajkzB+pw2iuGVrPI=;
+        b=aDIh0Jxqdvw1C99l39qOXOTcydRUrnC5gGip8eRYSWPe2LicZNa/X3eq7TllwSNSjl
+         4iat707cAhVTeC5mIu+0yQ/6Z2eBBEhTHaZcf7dwfqRmpGXm59zGNMMovIvVmlCfDv+4
+         ql51SFomnPCFBpHTBl6LlUAvaW9dhqGAGBSd30vEh98Mhm1l+azu8nynIG74fkXLsady
+         XpgcuUqixDcmUMqPNti4to4OnqAajN6rZ1+2QMYQilSz0aytdOY5TqVfFa6o5Toyrp4o
+         e0BkDQ3epq+PhOOkJBRgWVn5Vn7Sk1+n+PLeSOI9+Ec5/poNhsSlC0tR77w4cpwJCf3f
+         Golw==
+X-Forwarded-Encrypted: i=1; AL+hErEQZgqn0ycyQeEXe9+faujlwf2vXPmxhwWTd07PQQ706lftCrqeOaDbSC0aObMyISmY0T4iswOagq45RT0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQjmBeh1KkhrfnAOXjfoCq2pDO+rn8aO8QQm2DuBz/vqnjOSue
+	3I+8x7e7LljOtvqW+xjOTsb+MNXunxtpkKoVhdILx98oWT3wXWPDGxQJjck8lG/W
+X-Gm-Gg: AZFdTZf2byw2c6S0L2yh1ZjWhHuWTPySflBApTgi6NzvF6Nz04ulBC6TCEQGuiP2gJJ
+	vZjWZiDbesAhirxpjX6fTS4jKGIdPGqUKUKP3apl9inOm7hSLYTA69Eb1hmi7LLdlS5RXgPhZcm
+	u0Qt5bP8miUtjY3Rz2U+75f+sQ23F30p+JZUDSqK+Lc8t6y2ft/QbRCGyQgdZZwrz9UP/beKoOW
+	OWd75zF2e9LfUx7mIYkqpFm0IujTByv0E9ozwFH3CMtnxNwet8EK51R4DOo0uTc4QFpzeL7PLmp
+	NCCYFlaHQv/zdQ8FFVB9qTC8YhI9sHhKTQbD8AVpMI6aLUlR10G6tYuk/QB5EhZjWKrNmCyl/nS
+	l/Ng8C4t5aWWtNjqp62ucJr3mL8ZLBR7he7+AReBMiAH0jJIvoEv2przTR2jCv08vxSEDQLnKmf
+	osqyaZPnJhh7TR+3RuGzVy+D/AD4ymZB33cl/5ZMj5O6jLJRu52AMEnB7O5DjtFdNjB4EnsnpDq
+	04OiTcle+MpVaqli3xbEQYpexClPKC9CHJflAqr46Xw7U3n1W67/dc17qoC+Kbu8hculXsQ7Wf/
+	iroqO5sAt9xZ0DcC/ylIGg/Uysl94HUSwLMkTvw+k0KdDw7IhwA5K2J2MgE/yra1vGTm4Y90Mck
+	E2QV4c2tAWWt4kpBPEPSdzlpkqzFQpsoga8kpVOzP2DO5ZK+bsy3oQsIX0ZwXoMPXU1R6wzlsKx
+	JlEQ==
+X-Received: by 2002:a05:622a:1a8b:b0:536:e29:e774 with SMTP id d75a77b69052e-5606a6e39cfmr4712031cf.77.1797641905652;
+        Fri, 18 Dec 2026 16:58:25 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a63b11dsm2372961cf.7.2026.12.18.16.58.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 16:58:25 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
 	Jiri Olsa <jolsa@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: [GIT PULL 0/2] perf tools fixes for v7.4: 2nd batch
-Date: Fri, 18 Dec 2026 21:57:01 -0300
-Message-ID: <20261219005701.21443-1-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/fgraph: Fix the unwind hint at the end of return_to_handler()
+Date: Fri, 18 Dec 2026 16:58:19 -0800
+Message-Id: <20261219005819.91310-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261119125309.75c417b7@gandalf.local.home>
+References: <20261118235023.14978-1-evanfengff@gmail.com> <20261119125309.75c417b7@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,43 +113,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+On Thu, 19 Nov 2026 12:53:09 -0500 Steven Rostedt <rostedt@goodmis.org> wrote:
 
-	Please consider applying,
+> Peter, can you take this?
 
-Best regards,
+Hi Peter,
 
-- Arnaldo
+A gentle ping on this one.  It still applies to tip/master
+(bd13f4a87917).
 
-The following changes since commit 9e74372f2d5d53703018ea93805f0f3315399193:
-
-  Merge tag 'fsverity-fix-for-linus' of git://git.kernel.org/pub/scm/fs/fsverity/linux (2026-12-15 08:13:42 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools.git tags/perf-tools-fixes-for-v7.4-2-2026-12-18
-
-for you to fetch changes up to 545d727dd1579814da5539be83c1c7009815393a:
-
-  perf build: Do not use the mypy cache (2026-12-15 13:40:10 -0300)
-
-----------------------------------------------------------------
-perf tools fixes for v7.4: 2nd batch
-
-- perf build: disable the mypy cache during type checks to avoid parallel
-  build failures from cache contention.
-
-- Sync the tools/ copy of cpufeatures.h with the kernel sources.
-
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-
-----------------------------------------------------------------
-Arnaldo Carvalho de Melo (1):
-      tools arch x86: Sync the cpufeatures.h copy with the kernel sources
-
-Sasha Levin (1):
-      perf build: Do not use the mypy cache
-
- tools/arch/x86/include/asm/cpufeatures.h | 1 +
- tools/perf/Makefile.perf                 | 8 +++++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+Thanks,
+Yifan
