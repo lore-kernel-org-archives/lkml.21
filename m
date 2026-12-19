@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689952;
-	b=nYHleWpRVoMf+ScojeCm4bvbZ3mAZPDlQxtiVcpv4mhbilRTLAf+/w/Bjxol43U5oYbl
-	 8cTvb/74ArWFFZK4mxaSYoCMdGzG+8ksEVOOX5tyW2mTg7T4jd0szoaqc0p9XadLpgxqC
-	 JQKbgA8X22crhz9DQ2ikaRLzMQBTSrKs4+naKQsFuTs2Gq3fjCywRGGLvg5LZ0QVJuXsf
-	 htYI3pgKXBFRo/T1kuQH2W9A1vgPakNjbdZCj3fgbu7O5K8SQ0EIWloPh2whGIDhT6k6d
-	 Iu/Y1D67k3YY9nYI+oAZIcKuBfMI0/7ctahi1C8gXgwcxLaUPtaxeCDpG6/rSb+nHUw==
+	t=1797689953;
+	b=mkVoHVOsY7RLY/2dTS+awy9CaxZVHr0x4lTLx3UBcuen0av7aFWCOM8r0qy/5438XvYF
+	 mEepa78Bs81g/xFugMwaSW1P1v3BuK22DZJK1NgkiKRbPl3Lf1CwG7S6H23YDgAe5TwS+
+	 AK8hn7esuDqez2OXm5QBXs8c142lqtp/abWqVNkCq620h/NrVWd7HJI139FhPW6+rWl3k
+	 z/PkRbQGUk1SZCTXdYLGyp3Gr803yMlDqHEtGQryFlwKwv+AKMNTwwB3e1LAeFqWIkm3h
+	 sc7HjVpKqRBIqavuo/VmPqvd1G/L7kux0/Hqy0ZHd22SeWoI1sENoeISKFDS36MK7Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689953;
 	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k28YD1jKtyQtKoS5u6RjNm7qZMsicjPr9QAa+fKL/hg=;
-	b=Zutf5IhW/KcdwUVn1ZsWRypVDMxgttJN5vps0+53CozqIQbAqNzJo21Cn1U8R5jtHYDw
-	 BfW5QraXvIXfJyMGPNKUQbDE8zLJcYYUFqqyrKef77J2DZNFNlUTkzmpUW23rNZPG4l6E
-	 cCwvdoXyz0M2hZvP8MvNRullb+eUvjVw7sJHr+K7QQDGvxOIp8RtVv3mXL2H8KL7o1nfd
-	 5/0ue+1anZNlvrQCYlpYxXQ6OUWVuYbG0GjNp/EQUs94GXGyOQoh7eYnZ5mkVEnTb898S
-	 QHTZbDD5feqL+1hzfpw3VKPsGI/GoW4XgxfN90SdLg9xY/EmupBGTbUJbbN7nDmF6Ng==
+	bh=6H+26dKhyU2O1LdKtBjYTzgINMZkFFZgj2Bdfx3QmWc=;
+	b=kKwNHghfBvKUnvAC0KYWYLmwKBEKffB1lBeGi9ngJrGto5+wPoNBar2WqyzPy+J07moZ
+	 OXdctqFvlR6Oc09wx80ItsmVMdMoz1IxeJkFfeskt9NsI7YupmaaDMserhNWmZTq4760l
+	 whU4T5bEiX/Bzz6Gg38YLMV9bxE4+asLuGxGlMJJ77XK9LjumUNqQAL62rxBKAzmDUyrl
+	 SPXao0E9feruFrFKDxD7usj+XTk2m6rcZHeW2unfHVn+m/qPOVR5hF7gYZj7YA2B95n38
+	 iK1nUSRIje1r9N+nX1XfgJw6ouCigU3DpxGxW3snuMl5SbQPBdNhIYTUEO/B3w5nphg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alpha.franken.de;
 	spf=pass smtp.mailfrom=alpha.franken.de;
@@ -24,28 +24,23 @@ Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514C5606A68E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 514AD606A68D;
 	Sat, 19 Dec 2026 14:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514C5606A68E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 514AD606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
 Received: by elvis.franken.de (Postfix, from userid 10)
-	id 7061A10045A; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
+	id 8AC2F100495; Sat, 19 Dec 2026 15:19:01 +0100 (CET)
 Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 369F4C0EA2; Sat, 19 Dec 2026 15:12:49 +0100 (CET)
-Date: Sat, 19 Dec 2026 15:12:49 +0100
+	id 84075C0710; Sat, 19 Dec 2026 15:12:07 +0100 (CET)
+Date: Sat, 19 Dec 2026 15:12:07 +0100
 From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Imre Kaloz <kaloz@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Mark Brown <broonie@kernel.org>, linux-mips@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-next@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MIPS: PCI: xtalk-bridge: use
- pci_assign_unassigned_bus_resources()
-Message-ID: <ayaQ4fzGSj83y7L-@alpha.franken.de>
-References: <20261208182024.3355014-1-sashal@kernel.org>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] MIPS: SGI-IP27: find the xbow board by midplane class
+Message-ID: <ayaQt8qpEh9fVgfT@alpha.franken.de>
+References: <axwSV8RZ_QdsOyhJ@alpha.franken.de>
+ <20261211202819.6310-1-kaloz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,49 +52,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208182024.3355014-1-sashal@kernel.org>
+In-Reply-To: <20261211202819.6310-1-kaloz@kernel.org>
 
-On Tue, Dec 08, 2026 at 01:20:24PM -0500, Sasha Levin wrote:
-> Commit 2a132cd3f0ca ("PCI: Remove pci_bus_assign_resources()") in the
-> pci tree removes pci_bus_assign_resources(), after converting the
-> callers that tree has. Commit 258a9415889d ("MIPS: PCI: xtalk-bridge:
-> assign slots the PROM leaves unconfigured") added a new caller in the
-> mips tree, so the driver no longer builds once the two trees are merged,
-> as in linux-next:
+On Fri, Dec 11, 2026 at 09:28:19PM +0100, Imre Kaloz wrote:
+> An IP35-family chassis records its crossbar board as
+> KLTYPE_PBRICK_XBOW rather than the KLTYPE_MIDPLANE8 of an Origin
+> 200/2000 midplane, so xbow_probe() found no board record and never set
+> up the crossbar. Both types are in KLCLASS_MIDPLANE; look the board up
+> by class.
 > 
->   arch/mips/pci/pci-xtalk-bridge.c:701:2: error: call to undeclared function 'pci_bus_assign_resources'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-> 
-> Call pci_assign_unassigned_bus_resources() instead, as the pci tree did
-> for ftpci100 and Dino. It also sizes the windows of any bridges on that
-> bus first, which does nothing when there are none.
-> 
-> Fixes: 258a9415889d ("MIPS: PCI: xtalk-bridge: assign slots the PROM leaves unconfigured")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 > ---
-> Build tested only (ip27_defconfig and ip30_defconfig, clang), I have no
-> SGI hardware to boot it on. pci_assign_unassigned_bus_resources() is
-> already in mainline, so this can go in through the mips tree by itself.
+> Changes in v4:
+> - Use find_lboard_class(..., KLCLASS_MIDPLANE) as suggested by Thomas,
+>   drop the fallback and the warning, and retitle the patch to match.
 > 
->  arch/mips/pci/pci-xtalk-bridge.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> v3: https://lore.kernel.org/r/aa381e5f1cdc0c99d15d59657632dbf40ae14757.1796598827.git.kaloz@kernel.org
+> v2: https://lore.kernel.org/r/052c08ad27b1b882b27b3ced51f56194ed670637.1791890466.git.kaloz@kernel.org
+> v1: https://lore.kernel.org/r/ffd72498aac1c0da37e569952ccfb219880d0860.1790857966.git.kaloz@kernel.org
 > 
-> diff --git a/arch/mips/pci/pci-xtalk-bridge.c b/arch/mips/pci/pci-xtalk-bridge.c
-> index 8270073444933..1c5d7b10ff9db 100644
-> --- a/arch/mips/pci/pci-xtalk-bridge.c
-> +++ b/arch/mips/pci/pci-xtalk-bridge.c
-> @@ -698,7 +698,7 @@ static void bridge_setup_ppb(struct pci_dev *ppb,
->  	pci_write_config_dword(ppb, PCI_PREF_BASE_UPPER32, 0);
->  	pci_write_config_dword(ppb, PCI_PREF_LIMIT_UPPER32, 0);
+>  arch/mips/sgi-ip27/ip27-xtalk.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/mips/sgi-ip27/ip27-xtalk.c b/arch/mips/sgi-ip27/ip27-xtalk.c
+> index c215bc7363c3..7d7809c61d07 100644
+> --- a/arch/mips/sgi-ip27/ip27-xtalk.c
+> +++ b/arch/mips/sgi-ip27/ip27-xtalk.c
+> @@ -197,7 +197,8 @@ static int xbow_probe(nasid_t nasid)
+>  	 * found xbow, so may have multiple bridges
+>  	 * need to probe xbow
+>  	 */
+> -	brd = find_lboard((lboard_t *)KL_CONFIG_INFO(nasid), KLTYPE_MIDPLANE8);
+> +	brd = find_lboard_class((lboard_t *)KL_CONFIG_INFO(nasid),
+> +				KLCLASS_MIDPLANE);
+>  	if (!brd)
+>  		return -ENODEV;
 >  
-> -	pci_bus_assign_resources(ppb->subordinate);
-> +	pci_assign_unassigned_bus_resources(ppb->subordinate);
->  }
->  
->  /* Map devio window @win, at its own address, in memory or I/O space. */
 > 
-> base-commit: da9099470a6f50142bdeecec6cd8922e58286fa3
+> base-commit: 6db33d71bbb2f4c6e379c2291ae7640bf58ef09a
 > -- 
-> 2.53.0
+> 2.47.3
 
 applied to mips-next
 
