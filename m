@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797639563;
-	b=1vxH6wRFcBytffCOlIumeBPZE7piGbH3SL+QiUUMbn/7e/um/+KARlMYRkZzIMD272G+
-	 X57u2Y2xQxJllmAPD7Hb4b8uodc3Xnr1zFzk/A5WroLWK3yh4jF3nlHADQOblXcd+Z9eK
-	 xx4TSwX4qtis/LMjzuGyFW/nHJyssq1DMl3QsHGS7K7Z5nibNDRtmBV+hAgpfdv5vnZgz
-	 6kUlwDoFCvgSMwDosxMjlQ/W4PHTA6idcKTTigziM/a3L8E3O3yCg4cqz/41y404K8Pyf
-	 FSgt4VDjK3DMc+zVlqVCkVd8Omjand4CV9Bc33MG2yxTMd7Zx4/DbtrByDX/o+f6+hA==
+	t=1797639569;
+	b=Y/2g3D7I3VdHw3UAyAvJtSQY5bVrRoPhp1k3zEJSycbGTzqmVeUFnuNEpJ2jLhJXzEJ2
+	 PNsYmlMF0YBkLSKSRuuR3V+3Mfkg6IG9NWqiWCHxmLbSd/o6t1trhCF4LQv4Yj6SbcVRu
+	 sEMRl+qm7YpJ4JhrPEZKqc/fAWq2kaQ2+hh6bRkjDk4yIqkIHZHXY+pftPSmBTE6dJebt
+	 LqSRoj8hDqBzCLzUAvw9YHStwn4/A5gyp4RjnVTv0eRTzze07IrK9kZqPUapdkti5WHQG
+	 gZ99UKy/A/iDiZROx/+9HTYG+IbznHl7qpuHWmrnxYianRs997ZYbFl7NAfRwQ9c5hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797639563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639569;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dq2a542d/i/oPg3qdXwqzW9rjltIb/wCj0AtRlWkw9Q=;
-	b=fFPFHUfcsg/KDSUjTSHJ0oHLOhl+HezwIZx7i7ndDyOIUxOqCWs/T+9zuiXgAuA5Ee4r
-	 mZjDmSsnoqMQQysNI7fMElwibjKXkvKzEPZ9KHVqzmWJrvlHW5uh5UGhCKK5r0+qfIDiS
-	 g/i0cTUEmEUiuL9l13QvH/yA0r5RahX+szWj7nNx8uiZJRWnrJXYurJPgo9hPtn0f8Z6p
-	 ZogY2nmqQeDe3y1VIL+sBiqzwa7pXWFrfBan++K6j2GocK0H3pSr9ahncDyeXTYbq0aqT
-	 2DbBh/3NIRIuioqdJ4t4ifZYGGxfuAueLQUC7Vo+nTY6owbWQSUUI3cHz92DvEG+OTg==
+	bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+	b=p2T1nC1+aTw/AwpxW39hI8Qt1mYGjStf+qKJPJHwQpftS0IcDSHW593syPUFO0bSHpKv
+	 bjtoYmbwoYBNGWixffuTVbl9QEl8zwbG6p8B4LYkiW4/5HaOKrCWwE8W25cOErsbpeLPH
+	 XrR7r00renERCbGBigbqmBomT7uL86HAhFV0iQE/B2JFig07D8vMGs7SCpq+kgQRJ8IWi
+	 PjvYNeoN0XMRAb0GlD6kjhs/hrDMZSMEVJegZbgppRH5PKF7Ke11jLVl754CEboZD2EYo
+	 qd5q0rJ25+L5TPHJT27sonT2/3B0hnMQUgZxrESUILFc90Y5bZuGo4WDckkaWagRUqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=iFEfIKLR;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="V/U18zn4";
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F041E606A6A8
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F041E606A6A8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB5B606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB5B606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=iFEfIKLR
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so3188604a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:19:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=V/U18zn4
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1e8so3507834a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 16:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797639561; x=1798244361; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797639567; x=1798244367; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Dq2a542d/i/oPg3qdXwqzW9rjltIb/wCj0AtRlWkw9Q=;
-        b=iFEfIKLRzQfwXs9e6aItmHfy2f79PgBSl9/QR7FWqXtY61cMLdNpVK38dekqzPcI1E
-         z/McYZYCXNT5chr7JgDg52rjCu2ikSMyhxYmjmK41I6t0NT24sX8G+DqGT+N6EskEV4k
-         zHsL1GwRxOt0TAgRWLi2fUu9hLv2sKeoMsF0cvU47DMkpv7rnduvHwLGOqF68rrJjfRH
-         +EEa+0iRn9T8luAbQ6CPn9zyOm15ODM9PLTBaMh6gS9YvefmX076TXO31sOnC58N6vIO
-         rHcLkiuEXjnWMHdzwwpftz5GUKlPts3ji0DpAjNUs66gJBEP93ITPzVWP509jehvWskn
-         MpAw==
+        bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+        b=V/U18zn4c8EEuqYjbKiVzyn06/yTu6HlcGwqBNWxlIEllPQtYqX8IIby7x4K0Zdok1
+         UH2YqDDS3AZxtbELj7B56IpgUVZRl3qLlxH8bNiqL8cWuaI6hTXjTxaHgZKWEYRMZ1d7
+         Ka4hE+t5/CcIqHCn3bzyGguBS0tX/WUbGLvPQWYb+ft+0t24tL8wevVbQm1K1ONLnID5
+         R7JL5dkdMEX75/1T5/bhzjR+FCnkPPuThNE8oSPo0gs5w0/gqLafLk1H+M95s463X8wv
+         gwmAUBvUPoZq3xEru4uhJpDrhDBMcXCLmINl/NAAORwjOjz2m4ybwp+HmJh9erF/ZkY5
+         F6/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639561; x=1798244361;
+        d=1e100.net; s=20260707; t=1797639567; x=1798244367;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dq2a542d/i/oPg3qdXwqzW9rjltIb/wCj0AtRlWkw9Q=;
-        b=BssMukwY94DtxJ2JtylQn0H+j5NXkIIJKnTfI7marZ9yrkRgDqNZE3BiB2zltdHVb7
-         F6IsoqHFwaMZsJC0jPWVyWvHg3g/9b957S+PAEkXN0jbjMLMK5IQ3T38rHeRKDfGw+ek
-         oByLe5S1KMb8YwlcELx7n+xN5g9nX0de2/7jbxwfaLix6PwZjW4soZyUuPyh5oaFHi9m
-         yYeOvwRT+/2g06JNUzZGtdjTzEelR/R72tUJ5Oeo83+dtp8s4LTlnvSRJtTgSOLYdtHR
-         YV5BmmS9ptqzgp803qlVQj7esSX6pYenrnQt38KwPLGZWB6Io/+GId55+qCWfYrFu78f
-         NybQ==
-X-Forwarded-Encrypted: i=1; AL+hErETmOGx3/ndzWcgZlEbsaLjwlGps/9KSrDt8rUsdeNJ6Oh8bKgXQRqQTuZPYb0ZhtG+j3n3qh5523iGaFM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgJfGco413BqxxhIvqFLmlubo0fw4RJs13dwphEjM4xpZNcob0
-	rruDoaU67X6ia3Y6jyCIeOysIumHOzKPQk0Y3kdBgrSWkZ9I9jjHvCzPDgvG9MpISA==
-X-Gm-Gg: AZFdTZepqAYgMMzQZ3rX9yPf6q6qsMG7DF1HF3YYhTuNWLe3NGh7g6vdDX9NTuGsb2u
-	K80YH6uotYDez+GLAHxkgGCiy/06PAOojgv+hNQIwEZ3XJ7Sr+rzXW7rs4b+jneUh0q7Ned9Gpm
-	/lw2CydLMlcaRa+plS9U1zmgWj+ShSmO/yjX++lRDrHBvzpL8OrwFt5FoAQuJ15M1xQ8uJF3hpu
-	ZLsHvi5Zoug02tqcW3zBq61Tdxq77D7FlK3VQXlaa8Vko9oYsBGspInrCPrpZAsEdZL9iLj5s1v
-	kKHGd+hJ+siFPNyW9eS7AdQUtdQWYQa5MQrvotrnbgIKImIlyqcW4BZM/HnKb0EM5BKedNwBx8B
-	El+4GP0P8j7LCknEYITfVKmJaz/Z/iVcC60lEq8oK4Ih1EQ2AwvUnbjLZaUc0ZjqT21d/ietgWs
-	UXFtzT1goJifNKpWLkt/DkE5anyYhtOF17wdLZ27avXFzNOjl2DLTZ7aNwliIcRPcZWAXB4gZ0V
-	SRayz+rW1deCyG7otrYmw7m87gVuUPnZfIs7Gr5H0fV73WcmutcPnUT123ER/aKyM1ptvGk/SAO
-	YcBVYkAf0+1aszAnS+UNVPJLy58sCNCwFJXc5k2CUIISwywa+LCCwXhw2YvNbEsSWCaV8+wFg3F
-	FRtWg3SF8sJxy94zXNDTVUtKAi2A1bl7tt4T70TDtH4kmEJ56aPfTtbRRE1AGLm5fc/NiJyT8Dl
-	yNdHenue0T5pqX1j3dC8RAzOJ2w6RTGUx9Rw379rc9/Reb01aXnnbrFQuZtDyRcu7/ZBhdsy+yb
-	71pR99Y9/jmk4YQ6bmtyN45q1geAX7pfdENAXwDFxy0sC2YlK9jQDI0HLtON+Kt24zIVJfx8QZP
-	nCcepD05R2p3x6APbsfzS5lJrJaNy/aKfGI=
-X-Received: by 2002:a05:6402:c886:10b0:6c5:a534:9ed3 with SMTP id 4fb4d7f45d1cf-6cb35a53906mr3390950a12.20.1797639561261;
-        Fri, 18 Dec 2026 16:19:21 -0800 (PST)
+        bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+        b=gTlVzBzRwsd3klPlpm99X73pB7VtbP9REJkr/TuwcC57OtiBkhdYBAAMB+XAIk/FJW
+         VQdxG6UO5xfIt2TP/hIartQPGL+HdOilQoQ/JK0e3852ZIe84S87pCfqcSGzUaISi9bS
+         Azd04l57DqAmszDHz8l7V90yzcjT2smvrNYkRY8PS8SR8+m9jfx+kdrzDFsetgSrZy9s
+         /JuS37d/EKMGdQpx3msEwdSC7jqEBSSznH+0m9fvPUvDsE1xkj6F5V6dK9TM3JoiYOUT
+         0g7JxQibqEcczSXffr8Y4B3g9eVWl0ZZtZx2fqjcRJ5yslcFkh8hjm9Wr2shxr5WqjpO
+         Z2eA==
+X-Forwarded-Encrypted: i=1; AL+hErFdqunjKCgiXjSNLhKWMffOiGKdOcoL0n/Tk1fZLgV4Zixlgof9NNKZXgLy9A00h9BQTxulmfAqtK39l3Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUOl+bfdns27vfD/wq4yC5GigQwmPpI66Rqm26m+IJBGk99Z3Y
+	QMpW3SYlj/LIlwWJckk2btRXQ+54m/bpSZ0vG5r6BaPXMCmbe+BRntt2RKeo5WUN7g==
+X-Gm-Gg: AZFdTZcHmudNUbTeQYD2HP7cGQwY30UwIT/F7DVXNiujFqNqJ67aaKtrF09RvESPaoi
+	ZCet84J9u5uOi8VK/gedjVy25NC7BJ7mZKcPvBspKfIqqymJuW9dV9ZrdlOTWjcW7TSo5G0EvCk
+	cW053su7yufaRivw8gljSf+PEpW9Z8AUs+0xwvao/1+BpHSamBmEty0oE9gS2jQ8wUAM6OrqgZ0
+	RfRDfKmu21yF1O433b9z7WS8bDEWiQTAetTo/hqCMVbj05QqIseb0hOObP6OAMsiSuYUFSvRK99
+	7MJ3u+1J1rZ4l45LD2whQQEeZ7XpzwtKSr0ftdeHwuzQ+oxuWdsA7y9YQEP8TB1BwfW12CQEB+q
+	fTGIIKtR5v1mEljgj7aSwthNfJLT4VC0Sk/5K86b0N2bT6YoLXjs8vDpyaT9jToNn9kavrh2UWk
+	5dtDC5sDgpYD4TCu+kA9XR3aHmiCrIxdbJO7Mb+MBOH4nSf5QAsDBUDuqKaxe3yM2RQiHHRTBEx
+	Oryod4qxCGRMH9O2SPHJism/d8YiHYFcwBfEf1jwaRFaB8R5bxVtPQ0ygHDsPVPekfR4ztOFUJN
+	euy6gGkj05Vrt5ls+v1ygAxBVOvVC11H1oK/YQuLUiGf8o1qisycjuSm31F/CWTfIMTmn6znvj1
+	hFEaYBoVeN/74dvuohemPR5hrgycEnAfkXzn1Mh9n1W/JCbvgWKWiwnL8hSqh3yt6wkwVl7P/S9
+	XMwRmW2vS55z+sa88bmEvSSPbxsKjgkp/Vc2M66RnOlc4+ezL4482j/iFqvqYW7WLQoSm6K9tUk
+	IpSu70X4dLdUXMDYDVVprMlXp2F4c/TKxyq3hw7+k9kgSjmQzR52OhUIM/Sm13qyiLYsDWIiRH0
+	UOB/D9Pirq/os9FFBwGq9WgWtM7OQ+14R2zSUNVhnfQwrhSTfYiTRsk=
+X-Received: by 2002:a05:6402:354f:b0:6bc:6c5c:c785 with SMTP id 4fb4d7f45d1cf-6ce545c2ac3mr14354a12.7.1797639567422;
+        Fri, 18 Dec 2026 16:19:27 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce41c21a26sm36730a12.4.2026.12.18.16.19.19
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce41c21a26sm36730a12.4.2026.12.18.16.19.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:19:20 -0800 (PST)
+        Fri, 18 Dec 2026 16:19:26 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -94,9 +94,9 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v4 5/8] wifi: mac80211: advertise TSO and SG for encap offloaded frames
-Date: Sat, 19 Dec 2026 01:19:08 +0100
-Message-ID: <20261219001911.4120896-6-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v4 8/8] wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
+Date: Sat, 19 Dec 2026 01:19:11 +0100
+Message-ID: <20261219001911.4120896-9-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219001911.4120896-1-julius@bairaktaris.de>
 References: <20261219001911.4120896-1-julius@bairaktaris.de>
@@ -111,314 +111,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A driver whose hardware segments TCP frames and takes frames with
-fragments on its 802.3 encap path cannot say so. hw->netdev_features
-applies to every netdev of the hw, so a feature set there also reaches
-the frames that go out through the 802.11 path.
-
-Add hw->encap_netdev_features and hw->encap_gso_max_segs. When the hw
-supports encap offload, mac80211 sets the features on each netdev it
-creates, and ieee80211_8023_xmit() passes them to
-ieee80211_tx_skb_fixup(), so a GSO frame reaches the driver whole.
-ieee80211_tx_skb_fixup() segments a frame only when netif_needs_gso()
-says so, as validate_xmit_skb() does, instead of walking the GSO
-callbacks for every GSO frame. A frame the features accept went out
-whole before too, as skb_gso_segment() returned NULL for it; it now
-also goes through the linearize and checksum steps, as in the core.
-
-Whether a netdev sends with encap offload changes with its type, 4addr
-mode, fragmentation threshold and monitor interfaces, and mac80211
-switches its netdev ops when it does. The ops of the 802.11 and monitor
-paths get an ndo_features_check that drops the encap features, so the
-stack segments, linearizes and resolves the checksum first.
-
-AQL charges a frame by tx_time_est, which ieee80211_info_set_tx_time_est()
-caps at 4095 us. A whole GSO frame to a slow station, or to one whose
-rate mac80211 does not know yet, would be charged less than its
-airtime. Segment such a frame in software instead; the segments keep
-scatter-gather. The check uses the rate of the station when the frame
-is queued. A GSO frame without a station, a group addressed one with
-IEEE80211_OFFLOAD_ENCAP_MCAST, is charged at the lowest basic rate and
-is always segmented.
-
-The tx statistics count a TCP GSO frame as gso_segs packets, with the
-headers of every segment in its length. Other segmentation offloads are
-rejected in encap_netdev_features, as the counters do not know them.
+ath12k_dp_rx_deliver_msdu() delivers frames with Ethernet decap as
+RX_FLAG_8023, and mac80211 counted all of them on TID 0. Set
+skb->priority to the TID from the rx descriptor data of the MSDU when
+it is 0 to 7, and to 0 otherwise, as ieee80211_parse_qos() does for a
+frame in 802.11 format. A frame without QoS control has no TID, so add
+the QoS control valid bit of MPDU_START to struct hal_rx_desc_data and
+leave such a frame at 0, whatever the TID field holds.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v4:
-- No change.
+- Set skb->priority to a TID of 0 to 7 and to 0 otherwise, instead of
+  the ieee80211_rx_status field that patch 6 no longer adds.
 
 v3:
-- Segment in ieee80211_tx_skb_fixup() only when netif_needs_gso() says
-  so. Found by the hosted Sashiko review of v2.
-- Pass NUM_NL80211_BANDS to the AQL check when the vif has no channel
-  context, as patch 4 makes the AQL charge do.
-- With AQL, segment a GSO frame that has no station (group addressed,
-  IEEE80211_OFFLOAD_ENCAP_MCAST): AQL charges it once at the lowest
-  basic rate, capped at 4092 us. Found by an LLM review (Claude).
-- Accept only TCP segmentation offload in encap_netdev_features; the tx
-  counters know no other GSO type. Found by an LLM review (Claude).
+- No change.
 
 v2:
-- Take the encap features away per frame in ndo_features_check of the
-  non-encap ops, instead of setting them by interface type when the
-  netdev is created. v1 left them on a netdev changed to mesh point,
-  whose fast path then warned in skb_checksum_help(), and never set
-  them on P2P netdevs. Found by the hosted Sashiko review of v1.
-- The AQL fallback clears only the GSO bits and keeps SG. Found by the
+- Take the TID from rx_info instead of rxcb->tid, which
+  *rx_status = *status overwrote before v1 read it. Found by the
   hosted Sashiko review of v1.
-- Segment a GSO frame for a station with no usable rate, which AQL
-  charges as 4 us. Found by an LLM review (Claude).
-- Say in the kernel-doc that an encap_gso_max_segs of 0 keeps the
-  default of the netdev. Found by an LLM review (Claude).
+- Pass IEEE80211_NUM_TIDS for a frame without QoS control. Found by an
+  LLM review (Claude).
 
- include/net/mac80211.h | 17 ++++++++++
- net/mac80211/iface.c   | 28 ++++++++++++++++
- net/mac80211/main.c    |  8 ++++-
- net/mac80211/tx.c      | 73 ++++++++++++++++++++++++++++++++++++++++--
- 4 files changed, 122 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath12k/dp_rx.c             | 4 ++++
+ drivers/net/wireless/ath/ath12k/hal.h               | 1 +
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c | 8 ++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c | 9 +++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c | 9 +++++++++
+ 5 files changed, 31 insertions(+)
 
-diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index 241fa53a75ce5..b4af72708ef0a 100644
---- a/include/net/mac80211.h
-+++ b/include/net/mac80211.h
-@@ -3271,6 +3271,21 @@ enum ieee80211_hw_flags {
-  * @netdev_features: netdev features to be set in each netdev created
-  *	from this HW. Note that not all features are usable with mac80211,
-  *	other features will be rejected during HW registration.
-+ * @encap_netdev_features: netdev features, in addition to @netdev_features,
-+ *	set in each netdev created from this HW when it supports 802.3
-+ *	encapsulation offload, for the frames that are sent with it (see
-+ *	%IEEE80211_OFFLOAD_ENCAP_ENABLED). A driver sets scatter-gather and
-+ *	TCP segmentation offload (%NETIF_F_ALL_TSO) here when the hardware
-+ *	takes such frames whole; other segmentation offloads are rejected
-+ *	during HW registration. mac80211 hands a driver a frame with these
-+ *	features only with %IEEE80211_TX_CTL_HW_80211_ENCAP, and segments or
-+ *	linearizes it in software on every other path. With AQL it also
-+ *	segments a GSO frame that has no station, and one for a station when
-+ *	the airtime estimate of the whole frame is more than AQL can account
-+ *	to one frame. Such a frame starts with its 802.3 header.
-+ * @encap_gso_max_segs: the most segments of a GSO frame the driver takes
-+ *	whole, when @encap_netdev_features has a segmentation offload; 0
-+ *	keeps the default limit of the netdev.
-  *
-  * @uapsd_queues: This bitmap is included in (re)association frame to indicate
-  *	for each access category if it is uAPSD trigger-enabled and delivery-
-@@ -3330,6 +3345,8 @@ struct ieee80211_hw {
- 		s16 accuracy;
- 	} radiotap_timestamp;
- 	netdev_features_t netdev_features;
-+	netdev_features_t encap_netdev_features;
-+	u16 encap_gso_max_segs;
- 	u8 uapsd_queues;
- 	u8 uapsd_max_sp_len;
- 	u8 max_nan_de_entries;
-diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 7fe0aca2545bf..4902b73ae685c 100644
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -13,6 +13,7 @@
- #include <linux/slab.h>
- #include <linux/kernel.h>
- #include <linux/if_arp.h>
-+#include <linux/if_vlan.h>
- #include <linux/netdevice.h>
- #include <linux/rtnetlink.h>
- #include <linux/kcov.h>
-@@ -994,11 +995,28 @@ static int ieee80211_netdev_setup_tc(struct net_device *dev,
- 	return drv_net_setup_tc(local, sdata, dev, type, type_data);
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
+index 52838ade1b1d5..3fe708be94e9a 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
+@@ -1407,6 +1407,10 @@ void ath12k_dp_rx_deliver_msdu(struct ath12k_pdev_dp *dp_pdev, struct napi_struc
+ 	ath12k_dbg_dump(dp->ab, ATH12K_DBG_DP_RX, NULL, "dp rx msdu: ",
+ 			msdu->data, msdu->len);
+ 
++	/* the TID of a QoS Data frame, as ieee80211_parse_qos() sets it */
++	msdu->priority = rx_info->qos_ctrl_valid &&
++			 rx_info->tid < IEEE80211_NUM_UPS ? rx_info->tid : 0;
++
+ 	rx_status = IEEE80211_SKB_RXCB(msdu);
+ 	*rx_status = *status;
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
+index 89742b2e8fb57..2926b960e3674 100644
+--- a/drivers/net/wireless/ath/ath12k/hal.h
++++ b/drivers/net/wireless/ath/ath12k/hal.h
+@@ -748,6 +748,7 @@ struct hal_rx_desc_data {
+ 	    is_mcbc:1,
+ 	    seq_ctl_valid:1,
+ 	    fc_valid:1,
++	    qos_ctrl_valid:1,
+ 	    is_to_ds:1,
+ 	    is_from_ds:1;
+ 	u16 msdu_len;
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+index bad2b60409d91..3f0dfeedcb31d 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+@@ -260,6 +260,12 @@ static bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(struct hal_rx_desc *des
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
  }
  
-+/* For the netdev ops that send without the 802.3 encap offload: the frame
-+ * is built into an 802.11 frame here, which cannot take what only the encap
-+ * offload path takes, so the stack segments or linearizes it first.
-+ */
-+static netdev_features_t
-+ieee80211_netdev_features_check(struct sk_buff *skb, struct net_device *dev,
-+				netdev_features_t features)
++static bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(struct hal_rx_desc *desc)
 +{
-+	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
-+	struct ieee80211_hw *hw = &sdata->local->hw;
-+
-+	features &= ~(hw->encap_netdev_features & ~hw->netdev_features);
-+
-+	return vlan_features_check(skb, features);
++	return !!le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
 +}
 +
- static const struct net_device_ops ieee80211_dataif_ops = {
- 	.ndo_open		= ieee80211_open,
- 	.ndo_stop		= ieee80211_stop,
- 	.ndo_uninit		= ieee80211_uninit,
- 	.ndo_start_xmit		= ieee80211_subif_start_xmit,
-+	.ndo_features_check	= ieee80211_netdev_features_check,
- 	.ndo_set_rx_mode	= ieee80211_set_multicast_list,
- 	.ndo_set_mac_address 	= ieee80211_change_mac,
- 	.ndo_setup_tc		= ieee80211_netdev_setup_tc,
-@@ -1037,6 +1055,7 @@ static const struct net_device_ops ieee80211_monitorif_ops = {
- 	.ndo_stop		= ieee80211_stop,
- 	.ndo_uninit		= ieee80211_uninit,
- 	.ndo_start_xmit		= ieee80211_monitor_start_xmit,
-+	.ndo_features_check	= ieee80211_netdev_features_check,
- 	.ndo_set_rx_mode	= ieee80211_set_multicast_list,
- 	.ndo_set_mac_address 	= ieee80211_change_mac,
- 	.ndo_select_queue	= ieee80211_monitor_select_queue,
-@@ -2441,6 +2460,15 @@ int ieee80211_if_add(struct ieee80211_local *local, const char *name,
- 			sdata->u.mgd.use_4addr = params->use_4addr;
- 
- 		ndev->features |= local->hw.netdev_features;
-+		/* ieee80211_netdev_features_check() takes the encap features
-+		 * away from every frame sent without the encap offload
-+		 */
-+		if (ieee80211_hw_check(&local->hw, SUPPORTS_TX_ENCAP_OFFLOAD)) {
-+			ndev->features |= local->hw.encap_netdev_features;
-+			if (local->hw.encap_gso_max_segs)
-+				netif_set_tso_max_segs(ndev,
-+						       local->hw.encap_gso_max_segs);
-+		}
- 		ndev->priv_flags |= IFF_LIVE_ADDR_CHANGE;
- 		ndev->hw_features |= ndev->features &
- 					MAC80211_SUPPORTED_FEATURES_TX;
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index e03c2dbf4fb84..054ceb00b3e37 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -1243,7 +1243,13 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
- 	}
- 
- 	/* Only HW csum features are currently compatible with mac80211 */
--	if (WARN_ON(hw->netdev_features & ~MAC80211_SUPPORTED_FEATURES))
-+	if (WARN_ON((hw->netdev_features | hw->encap_netdev_features) &
-+		    ~MAC80211_SUPPORTED_FEATURES))
-+		return -EINVAL;
-+
-+	/* the tx counters of the encap path know TCP segmentation only */
-+	if (WARN_ON(hw->encap_netdev_features & NETIF_F_GSO_MASK &
-+		    ~NETIF_F_ALL_TSO))
- 		return -EINVAL;
- 
- 	if (hw->max_report_rates == 0)
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index ed12ceb05b216..581f34c12bbe1 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -14,6 +14,7 @@
- #include <linux/slab.h>
- #include <linux/skbuff.h>
- #include <linux/if_vlan.h>
-+#include <linux/tcp.h>
- #include <linux/etherdevice.h>
- #include <linux/bitmap.h>
- #include <linux/rcupdate.h>
-@@ -3774,7 +3775,7 @@ ieee80211_sdata_netdev_features(struct ieee80211_sub_if_data *sdata)
- static struct sk_buff *
- ieee80211_tx_skb_fixup(struct sk_buff *skb, netdev_features_t features)
+ static u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(struct hal_rx_desc *desc)
  {
--	if (skb_is_gso(skb)) {
-+	if (netif_needs_gso(skb, features)) {
- 		struct sk_buff *segs;
- 
- 		segs = skb_gso_segment(skb, features);
-@@ -4804,6 +4805,53 @@ static bool ieee80211_tx_8023(struct ieee80211_sub_if_data *sdata,
- 	return ret;
+ 	return le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
+@@ -403,6 +409,8 @@ static void ath12k_hal_extract_rx_desc_data_qcc2072(struct hal_rx_desc_data *rx_
+ 	rx_desc_data->seq_ctl_valid =
+ 				ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcc2072(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(rx_desc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(rx_desc);
+ 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_qcc2072(ldesc);
+ 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_qcc2072(ldesc);
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+index 0f85ae69b5e0c..060e5ea1f7fdf 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+@@ -722,6 +722,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(struct hal_rx_desc *desc)
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
  }
  
-+/* A frame's airtime estimate has 10 bits, in units of 4 us. A GSO frame whose
-+ * estimate would not fit, or that has no estimate because the rate of the
-+ * station is not known, is charged less than it takes, so it is segmented in
-+ * software instead.
-+ */
-+#define IEEE80211_TX_GSO_AIRTIME_MAX	4092
-+
-+static bool ieee80211_8023_gso_fits(struct ieee80211_sub_if_data *sdata,
-+				    struct sta_info *sta, struct sk_buff *skb,
-+				    u16 queue)
++static inline
++bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(struct hal_rx_desc *desc)
 +{
-+	struct ieee80211_local *local = sdata->local;
-+	struct ieee80211_chanctx_conf *conf;
-+	u32 airtime;
-+	u8 band = NUM_NL80211_BANDS;
-+
-+	if (!wiphy_ext_feature_isset(local->hw.wiphy, NL80211_EXT_FEATURE_AQL))
-+		return true;
-+
-+	/* a frame without a station (group addressed, with
-+	 * IEEE80211_OFFLOAD_ENCAP_MCAST) is charged at the lowest basic rate;
-+	 * segment it, so that AQL charges each segment
-+	 */
-+	if (!sta)
-+		return false;
-+
-+	/* AQL charges the vif of the AP, as ieee80211_tx_dequeue() does */
-+	if (sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
-+		sdata = container_of(sdata->bss, struct ieee80211_sub_if_data,
-+				     u.ap);
-+
-+	/* the estimate of ieee80211_calc_expected_tx_airtime(), which charges
-+	 * 4 us when it has no rate to estimate with
-+	 */
-+	conf = rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
-+	if (conf)
-+		band = conf->def.chan->band;
-+
-+	airtime = ieee80211_rate_expected_tx_airtime(&local->hw,
-+						     &sta->deflink.tx_stats.last_rate,
-+						     &sta->deflink.tx_stats.last_rate_info,
-+						     band, queue != IEEE80211_AC_VO,
-+						     skb->len + 38);
-+
-+	return airtime && airtime / 1024 <= IEEE80211_TX_GSO_AIRTIME_MAX;
++	return !!le32_get_bits(desc->u.qcn9274_compact.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
 +}
 +
- static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 				struct net_device *dev, struct sta_info *sta,
- 				struct ieee80211_key *key, struct sk_buff *skb)
-@@ -4814,6 +4862,7 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 	struct tid_ampdu_tx *tid_tx = NULL;
- 	struct sk_buff *seg, *next;
- 	unsigned int skbs = 0, len = 0;
-+	netdev_features_t features;
- 	u16 queue;
- 	u8 tid;
+ static inline
+ u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(struct hal_rx_desc *desc)
+ {
+@@ -1024,6 +1031,8 @@ void ath12k_hal_extract_rx_desc_data_qcn9274(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->seq_ctl_valid =
+ 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcn9274(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(rx_desc);
+ 	rx_desc_data->is_from_ds = ath12k_wifi7_hal_rx_h_from_ds_qcn9274(ldesc);
+ 	rx_desc_data->is_to_ds = ath12k_wifi7_hal_rx_h_to_ds_qcn9274(ldesc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(rx_desc);
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+index 2d66d71d1b9b3..3751bf8589bac 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+@@ -340,6 +340,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(struct hal_rx_desc *desc)
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
+ }
  
-@@ -4842,7 +4891,12 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 			tid_tx->last_tx = jiffies;
- 	}
- 
--	skb = ieee80211_tx_skb_fixup(skb, ieee80211_sdata_netdev_features(sdata));
-+	features = ieee80211_sdata_netdev_features(sdata) |
-+		   local->hw.encap_netdev_features;
-+	if (skb_is_gso(skb) && !ieee80211_8023_gso_fits(sdata, sta, skb, queue))
-+		features &= ~NETIF_F_GSO_MASK;
++static inline
++bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(struct hal_rx_desc *desc)
++{
++	return !!le32_get_bits(desc->u.wcn7850.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
++}
 +
-+	skb = ieee80211_tx_skb_fixup(skb, features);
- 	if (!skb)
- 		return;
- 
-@@ -4872,8 +4926,21 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 		info->control.hw_key = &key->conf;
- 
- 	skb_list_walk_safe(skb, seg, next) {
--		skbs++;
-+		unsigned int segs = 1;
-+
- 		len += seg->len;
-+		/* a GSO frame is one frame of the queues and of the airtime
-+		 * estimate, and as many packets of the counters as it has
-+		 * segments
-+		 */
-+		if (skb_is_gso(seg) &&
-+		    (skb_shinfo(seg)->gso_type &
-+		     (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
-+			segs = max_t(unsigned int, skb_shinfo(seg)->gso_segs, 1);
-+			len += (segs - 1) * (skb_transport_offset(seg) +
-+					     tcp_hdrlen(seg));
-+		}
-+		skbs += segs;
- 		if (seg != skb)
- 			memcpy(IEEE80211_SKB_CB(seg), info, sizeof(*info));
- 	}
+ static inline
+ u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(struct hal_rx_desc *desc)
+ {
+@@ -620,6 +627,8 @@ void ath12k_hal_extract_rx_desc_data_wcn7850(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->seq_ctl_valid =
+ 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_wcn7850(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(rx_desc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(rx_desc);
+ 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_wcn7850(ldesc);
+ 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_wcn7850(ldesc);
 -- 
 2.53.0
 
