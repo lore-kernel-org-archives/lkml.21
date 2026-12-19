@@ -1,108 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700226;
-	b=GwNkOWCtZvkqE0zwBFDnOcF5MSYluIQQIYiHQCs7K5cSWH8utN33abA00p1qKD7TfWpN
-	 vu6FLkB+H6A6IS2MKc+QXGrICVckhEC+QPmCgmx6Ynk5AxbFY2Qyd52L9oUmECZWGcEUU
-	 D0zdkhhb9hM74g/+FF3t9ln8I+neiPGgyW/pezGiiZiLB55K9ER6Mz8CS9zlevBTFoQdp
-	 SgFN6U73Vr+4rVNbT2cJG4NlCrKqEanafTpYptBxN6S082M8ZKiZzIRd9QRiTJOh5gCOE
-	 c35ynRqskUrHK8syPRB0FWPR6W8Pbc0U9YQZfdplvXpaMVUoBFQ3OCDfzlserCb7V8A==
+	t=1797700282;
+	b=zTnPrP0eTLS/ckHHZ3sCx/3LCVvMrobE40ciC0l6IKWxMuXhxuaGfZYJJWn5MHaVEl76
+	 xCxdz9GUR5zXp4Dhhd5hglvzI7tuFSFpxYrpsdQHnwjYyOcbf7rIZiJ3zxZtRD2WTFIq0
+	 v24A30RMXeTdQpdOH0rZEF6bMqZiKSwCtwSJkycicbNiNdUJRZh+kQIXl0RDP3t6scCqv
+	 A9gdh8AuU6i77yO0xxVJ0h4hW75uTZb1FBc3aokSTcQgKK/FiquzCGI7g959q2622+fdR
+	 P4TTwNWhWIernqxCPn13fzI/5sQqch6t4RvtbDb/tOaN2/wuUVOhj3jJ9IJZbrYTPUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700226;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
-	b=CpSP1msAxIWoQzYjGQa3pxjt+h4M1Dc1VZzcLKMhYe7w48KZmB0U/Q7tHe9D7nh/b4sB
-	 hkKdWjamFk+fcnPWdNrlLZ9W9pFZtP2hnQ177TB5LMs6dCnSYpZEYhNup+JkKSZqdkr0y
-	 FrgUkUIeTKEqXlsQ0wd+1XQ0pmuRidNVXa/Mrcd3JBbkR7wzEEhD0m02481IjjqrhpcJn
-	 Jw/0SM7XaoA2pW3GXeOf5ZaEQPbzaITnM3kON+6fxS6irv3h8PZBl6QldtVlHZVqAosM6
-	 LNcivu3W4k+6Z051fotEOnFFtyZMNFLInO4pGkkGcO3qkXgYmFan1MYC2ScPoIFbEmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700282;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
+	b=He8iF/IFItUD7hHfvwawN88jhMC3KuiFMXpNKWre6QS6EAyJ6fpnn8kKyPyD6jUIoasM
+	 jBc8a4xm2b4bR7KlyyDw7Don3s14mWhDI9kqzWqQ3tvSU265kD1BF7ZKVexHzEmSbbjnI
+	 CccdWvPzDvjek+XtDJafDPcF6mpIb6HNy9h+l7oAdsr8d55o4JbDdXB/omrA6gi+Sl2A7
+	 P79wp9yTS0GH7IQcWcWRnAuauvZT8HgljWyDQk82Yw8eZEGRSbQV2dxvj1mqw1qVFGqwC
+	 +BO2lbVaHRGy8Pztc5DxjAO+QrXmO6LM0PqXplKHn44i5yomgtZeGYcnQqES1ty3OEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RT2jnDur;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488B4606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488B4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89857606A336
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RT2jnDur
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a358881793so1896365f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:10:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797700225; x=1798305025; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
-        b=RT2jnDursPkrsxfBVKOPnr/jMypd4AyeLZTkLInbXpYbLR7NX0lYRxxnUhdEwYuAHe
-         GoBvT75cnxO+SLu/cv6Mtpr5+lPrUToykaXBJC6iR9qauejeN6La8Ah6u6X76VCaFB0m
-         aibH1dy3lejLSoDH20kHUZMCYHvNLhzIf3whNxQPop0kLhpG7q3gnWrRMbUnjlZpcWHj
-         YhlEBmlgtK00y2CKEXIrq+GaYVz5DLnLkeQ9jlLCW/uFPVRPaWL+1dAzqSiWs9d/4zcp
-         D4a39GdbDy9Vy4UnWprPbdYSGWrVOkrl+ri4REepA29F/rEE/LvV552HVDJj3ZFm0U0n
-         FCKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797700225; x=1798305025;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
-        b=mgpKIo8dQNRp66oGysbmman/3rEKuRV/aTBgr6R8QMeQDGSeXh2YBIBt7uNYh3MjFK
-         Tj5lDP8AWDfVZFXUTpmF2FvzFuKuhq6oECk6sfWNledw/RRySOcuivD6qqc68Xzt9/GY
-         iZK0SSy/3lrQvTjMJSH50z1yuALJxqtemJ0jtwTC8zkmSotoM3cju6Lp511Co/k2Q9W0
-         DePtIHMwtglIlzb1TuFSjjv9fyyEMfMjczuKuakHrfN/OM3L3O0+DIMldg5VJcxNThmI
-         loA89fymbYcfezAbLrou0pC0xlDf5MBB4SC+ZkYgkANmlLRN6QkmSBtdPdCcwzT/BS5k
-         H6pA==
-X-Forwarded-Encrypted: i=1; AL+hErE6Ol5uCfpKKENlPlW1Dn42E67JPVe2fF6KGufMu47Pb//3i/Tri9p1kZ2bBoRkWALUytedcIJ6bLcy2sA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2BnTe2hRcQtj4itinIj9KJ3E/KAGF5wQrd6pcfDvyKl7h47r4
-	KW8Cqn8hwWKV5s0C7qaMxRYv1MlsgN8lfJGPXXEe0dIeOI+1rTc3baOo
-X-Gm-Gg: AZFdTZdWnXA/4cVvWDUUf6CFTv1d30XgNy3+l8SMY+9BSUOzvnAsf6ScbeDSXXxTmLN
-	RDnH5u5h1mzHYIwUCAEpgOp3277u/IZCTnx5qMFPIVs064YhROImix/Ket3tmkFdVGX4Sex16Xp
-	d0vXv7+zI/tH1FXtKr4Pnky0SPiOw3FlGzOrm6JA9vORnB9q3iDlXuCNYCGG+iJH5PrsKGl9Mg9
-	RYOEbsBaWi+Rx+qjWhKcOozu2xatqYbkVmMsmX8O/R6YXlsUOL8qOXfLREi2XTbhbNJPmuxo7PM
-	9d0mNz+CdSidfx7eMx1BLTxMb785fHYh9K6yI2+JXnotHWCDSt/Ik7TN093T2Yxy3LvkQBC6H1R
-	LzZB2jjfFB4x43EtlIBpHJvFW9ph7M6txNbjYAxPr3xrVbDqsfJqzHbLKhiNKhjfwDq6/uqQWsm
-	qkEpvBMdq2WLzT4ZiPjBwv7pu/oIRQxoe6oDcPPs5SqzmW02XfSZtjvKeikIjXsggpnGSWAwF46
-	ZVVe/KwXYE3HLpif0USMLLR1TlQQYkgNtiT+beRuM3CTUiL+xdKmsidmtAHyhuDiy/cA2ekfr6g
-	doBBVOq816lGBGz0ErAL3DHoDgq/Vy5WRZzb38i3xwdcuQG21v1Ba3zEEKcgXghbaQX3ZvLk
-X-Received: by 2002:a05:6000:25c1:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4eee1ccc6femr3581875f8f.31.1797700224642;
-        Sat, 19 Dec 2026 09:10:24 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:10:23 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Michal Piekos <michal.piekos@mmpsystems.pl>,
-	Alex Studer <alex@studer.dev>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
-Date: Sat, 19 Dec 2026 18:10:15 +0100
-Message-ID: <20261219171015.1332043-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
-References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 479AD1F008B4
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797700282;
+	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jkrUm4e8io79hdaffEs8NBcOWP2tQbwLYcbo0/oes0SlgK51mdJko4JYokGlfwsvy
+	 kfun/nGiqPL0D05l4qLlOgSlHNRoir48oQ7yJkBGnamvBBbnTxZ8l0iuBpMulB/erH
+	 aBp6yHKBOkc8VY2mM9nKqSRbM1JU3urZj2qDYxHlh1YN7cxyitxgNlrtvG0hLSWvS9
+	 HXCxQaYO64he/CgtAToLgVsWR9SXLAZ0CXspGVTSYh88XMsohXkiyq40GsvaPwxe04
+	 ZR0N8XbPwJ6EmferivuJqu5zvE/hKDgwLiKysWNRwT8E4XqKfMHOKWzmasNcu88g1a
+	 /5+Im85cE3plg==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so2600103e87.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 09:11:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE6sVii57MbYFbTViQsL78931IDI/ot/NXG37ovYrPwG+n8i1xnlxwCdsKWPJPSjIkYN7MuU7/eD++qxhU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRdDjomoDcZy8yEkm+RX5cj5kPqUbUhzHrbPzj7J03Ih8G/VmA
+	6bMsHveYBHlG8GJAYRVwsGfVVZkYE++prDk56Xoy5UVeG4JtU3I/o68++dC9TGJn5JmkQb3RC06
+	WvtwiIaAqK0x8Clo0qG+GJShoL7+DKyg=
+X-Received: by 2002:a05:6512:33ca:b0:5c5:2f3c:11c8 with SMTP id
+ 2adb3069b0e04-5c580a76d46mr387163e87.65.1797700280948; Sat, 19 Dec 2026
+ 09:11:20 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,94 +59,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218062003.2728167-1-li.richking@gmail.com> <20261218062003.2728167-2-li.richking@gmail.com>
+In-Reply-To: <20261218062003.2728167-2-li.richking@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 19 Dec 2026 18:11:08 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
+X-Gm-Features: Aa3M54qzoqOQZ3xdaceHCP4r20ATbzcVsog1_uHTMLFE65RCKAtwNko_Vq6i67w
+Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] fixp-arith: Avoid overflow in fixp_linear_interpolate()
+To: Li Ruijian <li.richking@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, linux-pm@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
-does not run, and the thermal zone has nothing to throttle.
+On Fri, Dec 18, 2026 at 7:20=E2=80=AFAM Li Ruijian <li.richking@gmail.com> =
+wrote:
 
-Add an OPP table from 480 MHz to 1104 MHz.
+> In fixp_linear_interpolate(), (y1 - y0) * (x - x0) is evaluated in
+> 32-bit int before dividing by (x1 - x0). Callers passing microvolts,
+> microohms, ohms or millicentigrades can overflow int even when all
+> endpoints and the interpolated result fit well within 32 bits:
+>
+> - drivers/power/supply/power_supply_core.c: power_supply_vbat2ri()
+>   overflows across 31 intervals in the 12 Samsung SDI battery resistance
+>   tables (up to 2.19e10). At 3.775 V on the EB535151VU discharge table,
+>   100000 * 25000 wraps and returns 169101 uOhm between endpoints of
+>   205000 and 305000 uOhm.
+> - drivers/hwmon/ntc_thermistor.c: get_temp_mc() overflows across 14
+>   cold-temperature intervals in four NTC tables (ncpXXwb473, ncpXXwl333,
+>   ncpXXwf104 and ncpXXwm474, up to 6.54e9). At 1715500 Ohm on
+>   ncpXXwb473, (-35000 - -40000) * (1715500 - 2228000) wraps and returns
+>   -36253 mC instead of -39677 mC.
+>
+> Widen the product to s64 and divide with div_s64(), which is already
+> included via <linux/math64.h> and used by fixp_sin32_rad() in the same
+> header.
+>
+> LLM tooling assisted with the treewide caller range audit, KUnit test
+> sweep and patch drafting.
+>
+> Suggested-by: Linus Walleij <linusw@kernel.org>
+> Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
 
-The table stops at 1104 MHz:
+Excellent work Li, exactly like this! :)
 
-- The datasheet gives no maximum CPU frequency.
-- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
-- 1104 MHz is the highest frequency tested: 1 hour of load on
-  both cores at a fixed 0.9 V, with no errors.
-- 1200 MHz is not stable at 0.9 V: the same test gives data
-  errors.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-VDD-CORE also supplies the rest of the SoC. The datasheet gives
-0.85 V to 0.99 V for it, 0.95 V typical. Boards in mainline use a
-fixed 0.88 V or 0.9 V regulator. So each OPP asks for the typical
-0.95 V, but accepts the whole datasheet range. Only the 1104 MHz OPP
-needs at least 0.9 V, the lowest voltage tested at that frequency.
-
-Tested on a T113-S3 board only.
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
-
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-index 3ca0897353bec..766c1b4557dd9 100644
---- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-@@ -21,6 +21,7 @@ cpu0: cpu@0 {
- 			reg = <0>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -30,10 +31,46 @@ cpu1: cpu@1 {
- 			reg = <1>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 	};
- 
-+	cpu_opp_table: opp-table-cpu {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-480000000 {
-+			opp-hz = /bits/ 64 <480000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-720000000 {
-+			opp-hz = /bits/ 64 <720000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-912000000 {
-+			opp-hz = /bits/ 64 <912000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1008000000 {
-+			opp-hz = /bits/ 64 <1008000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1104000000 {
-+			opp-hz = /bits/ 64 <1104000000>;
-+			opp-microvolt = <950000 900000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+	};
-+
- 	gic: interrupt-controller@1c81000 {
- 		compatible = "arm,gic-400";
- 		reg = <0x03021000 0x1000>,
--- 
-2.53.0
-
+Yours,
+Linus Walleij
