@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668857;
-	b=yeZuDXO5ydO/0y9C367MTnNfhuNIj4C3Gch4JLiVfo9spPXZODpa2SdSx8EbrA6p093k
-	 kX1zI/Q7WGsmen/dq8dHe21kwxdTGprLJGmi0E32MNUlKmmZG9Vd6+b/S/jTlUglA4/br
-	 NiwsMRIFl86L1F3xI+TyN3vS+lqwSkosvefGuUU5FiE0NcMr28Uzkpgi/cGebABgi49zY
-	 RhZODo6jZ4/H368ObzzSJ1Bq+6a0Fgevbb79Hw/yq5GfFmZm0ZJKlTmpgEHiRDu2BwJYP
-	 qyKZuCBIUuHbm4wS7QQtYTTfA3Hl9VzgZXIzBIZcsiduwU4+tWbkfycOaWwv6cmOmrg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668857;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
-	b=cErqL/x0aphiEB2XTE9apqsOmQMicJX6+HN8YyR069kpbDN3m9ZijB1RmiPOLrisbo6o
-	 RBXNSr/lHXa61rpNz0e782R++5J+2L/b6PRSNh5EN9iaD/a4D7O03mgREl5+eT6yRjJny
-	 bJ7J8QVYSqCkNLdYsxnrM51K1uk3h8Y0/ADWYpDVGdEgJ5heP1LQ2PTk42ET0hUawZLnT
-	 44ELiQoPjoRRMmGl204Em6L7DV5P6B52buF6fmuIh5z6R3DMT5FL70kck7ChzW3PeEdj4
-	 PNIXubJZUZcSdE/1cqdaTQK3Byu1bdwbrXnv3IFi2u5YDhZi+TCCttLjJ8PcpHjUMMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797668903;
+	b=oYLiifJ7kVKSLKwoAwm3sTocKJ+IyY2/aXfq8km2zExL5rQh8DA0eehchbILQy9p49Q8
+	 rggCj66Ozbq7bCN5qTbb43+Nzm56s9mdPP4C3F7fd7/UINRv2diI7pI/W37rHdnStNjKx
+	 6ba/2wXf91CuMRKEuKmZkM0Y4tPgMhovrD1x/STnP2V+c50Vu9ntZMecIK7AAFktFGHWm
+	 2frimlp2tK1uNLOZt1miJo7jP331HKSAKZNQ5T20vy5Z1lt3sUWegyKDrx6eDINfg/bRT
+	 Z83iyj+pvx9jRi0wNG8Ev+GigV4cQ4A5GafXdZvByobBd+3UjOj+CSGwpAFpOQtN3RQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668903;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
+	b=36W52eyJ0iNU79yclHxq12xjoX4U4E+qMUYT/TU4K/eLv1Yz0WdLv2y4ggeJcOqEGzpI
+	 gReSE1Cw7/rJ3YRaPKiAT8k6NhByCbAvH4SqdhYhn4jtcNuaJUC8YbymcXl7J86JsqBv3
+	 Rhg4VGER8KH7cdbmJHY+MjDR9fxdAJP/QPXPF1kCjDqF5CtfW4NR9dMqJDV8Rm85vC1T2
+	 dgWroEynVNw57hFgRXSvt1epJi67ZWeLpgv3w5UyL625hIMRtMRZPromLm16jVgbZqwCw
+	 DqMHt1Mm+hRgLwBItTVtsdHGVDgc1WXbQma7gUEhPlLTPBRWqFQW4/MLBzOv2Lx+XVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ulL0qi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ED1606A32F;
-	Sat, 19 Dec 2026 08:27:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22ED1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1799606A331
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 08:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1799606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1797668852; x=1797928052;
-	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Xnj63ucZzQotDp7lYzm0XKIKn8CbIMplHgd/+n7+qG9QR5bMQUX4cOnfCqjJ1jDq7
-	 vqirmaP/rUrYSot6RVo8r6Xr7SjBtsDTch9hlHFe3bRklS2Nr333YpFy4/LJDEG30Z
-	 dWik7C6lwzZHf4Hlwtv0d6x489le6VY8CFllgymlcAsFTkwiGXfcvctwm/F3MweiqR
-	 t56n3Arg6LRu8dWQ++lF3d4CCjpDX896lXWS8Bw7c5sgDktEGpqkXBg9qLQ/BsPOVt
-	 QyG418T9E+QkKeCZoDV0VaKyOodrqpHkZtZwWrf4mxINyiksIptUvmHuJl5j9wlat7
-	 x7mQCIJOPz7Jg==
-Date: Sat, 19 Dec 2026 08:27:29 +0000
-To: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "dakr@kernel.org" <dakr@kernel.org>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 479bb146a62227eeb3726bbad76777f45d3ec6a0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ulL0qi
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b5c0d8a835so25711007b3.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 00:28:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797668902; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dA7u/C7Mg1WwQ/36jYU8wIWIgJFu68fbe6LKfc2m1CiiF3Q66NVYKCzqzvp3Gua5EP
+         dzqW0CXXE5K3c+GYo2LmvnShdWELl5pRpQVreak4/vJTiRbLL92CKnAQyCrJn+tyas4E
+         QmgQShiPtLzJoYZtqF4g/loLqj8tm5qX7fdoBJq92LZRPI5Z/4ZigZ/8Oz+cE9q77Bm7
+         IsoL0pyfGnwjIGhHkhpCYo2Wp1iX/pR23DbsHqU0kgRyLcAhZC4BCo+fc3HLcFBUG1Ie
+         NMKV937JoD1G9yK/kZTlvLWK4U64argU7honk3r8+dnSm06Mn+fWFl3PC3X4ALkDbIXw
+         Ql1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
+        fh=+q+Kl4/sirSoXz8sOfpeCpyVp98AyYD4kKCixpf/NqY=;
+        b=OWC+iAFot0aX7XPkdLAPlrNg1QCwcHpoigVZjq7qIcFdS6zexG4H4W8T2BRR/eohJp
+         dnQUZERkkGgJThFEnQh0LB4fqaKT94Eqe8Y9KXlC6h1LXllKdgX9wPOqunFOBfXKZcFU
+         WQkf+mrVhTKuYw28JbThldOuEtoVY2Qx3BJy9T1i8CIHgzmYvvjljCauoHILqPWq33BJ
+         iNXIwFzeNskWDK3E5hjWNOdpEkDE7wNer4ZQNJStyrmilW+FcNYhF5ZDjk5ztClALt3S
+         ONxbsN2tLWotEfv0W0b5xK/ZcaAuTOK0bYI3085zWkfcAeQReApa346W3jfVbarDiHLo
+         fFoA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797668902; x=1798273702; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
+        b=U5ulL0qie8M+iL5RCRNaf0i/h5OspZdYBim8yEEmwYNoJW2V1Brqy8nFlTt5OWL0M/
+         oldGoLb+lOXSVcyPpRX+HvHQreYX8Mh6AeLAZf0bpAEvG06+gZOSnvi0Lt9dJGOfYBDq
+         OImvB9mPO1W15DIB+yEmJxPM3M1VR27qxHCFYOeANjl0cPGd78FIFQbLCZiUvekk9nHS
+         Rcja7x14ozPWU/6LzTRi5WFOJGhCMlzJA6tuWTjWPB/irXPsVO4XB6Ks7htLSGA06Avr
+         obEmF0ZEh5Qtrs3BndxFeeShRX0WnqArudLF3Y7WG8ZiPG3rVTH1alLi0Y26ZnNYzR3o
+         sRBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797668902; x=1798273702;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
+        b=sr595GdLFohwhuu5s/F8igv+CrLisKyw9dH5UEHQJuK35QEb6Dx86u6d6WBqsFfSOI
+         /mPSrZ3B6N6VNnvAkovwqVIDaIflBa3TfZyOzqluN4KaUE6mNauYsZ6AH+wkJSkFjRCX
+         QWirB8PdtQ+Kzwt0gGukwiICPRlQL1jbZqlQkB+D4YNE4LpgVquYtDRtqSw08LptBNbT
+         4uI6C50Wz9XITcL9fjuOBTr17wUIYoxBpNR35HF12WGi8JzuKvFiU/eY4Ji5Uf/dSxOn
+         K8t4DzyY893Q2yYVkU+lP87CZtTq7U1BfssJO+M2kwwfYwv7wm4Xy1o+HCGyx+LxEzYT
+         6Ljw==
+X-Forwarded-Encrypted: i=1; AL+hErFFZnUmWSJb5yg4LTIx+KqUti4Tj0T4h68YAcld+npN+mEQY9zITmhA89pabI6DGkcduaqizuoX+aFzKRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbePoh/RjvhhZmEQAClAMC1w4wV8E8CjgKxa4WKzXJ++TK7bs9
+	7Y5vFg0hv7ZZPUUeCgQvMWEZjT/W14n9GFzLsiS9ykcXnb7tngxpE/cpOY6HOSxxMrZlLHlROpA
+	EPbEqYon7fxCNNezPuJL3ARRQe2fsIkw=
+X-Gm-Gg: AZFdTZcMlptjFWMnJEQ9RWiJBKCc1pzL/pSTt/Ykfq5zxIan8u8eBn7OUKJUkY0gxSr
+	vEHUa5iIIGwiaISNb3zErHWbA1NRJyMvcX+OykBDJwhtpjiiQuJFvHx42FRLbLOLjaATj6Gj0po
+	19lrEVZuxpVHEsm1gwugZMYgkmjnX24ako7o19rf7E3xqaE0COjVxKWE37zLYooF5fpskpnIiE4
+	CPU1SfvsYd9MzEtRdGN7hl0QgwbzxgndwESLqwwUf8EFNDDhL5x5Bzbe376ab1eZatoKtWj+o0b
+	Vu2mQa2dtaBcCgDmGuGP+LDxs54ZQXtagppuqV0z79XQmYs8NwEhBGLuYwFD8lo6WiQEowUcDwJ
+	7VbN0a2D/vkrXF6gYjcZ1j7h41T6irKwLNPetVx8vqCvxfQnt697DiBwdhgRB1/ouhJyZWHO4HW
+	RecJYe7w==
+X-Received: by 2002:a05:690e:47dd:20b0:67d:bd3b:3b63 with SMTP id
+ 956f58d0204a3-681d9e968bbmr229984d50.30.1797668901886; Sat, 19 Dec 2026
+ 00:28:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,204 +105,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b"; charset=utf-8
-
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
-Content-Type: multipart/mixed;boundary=---------------------253c876048c89a37bbab3ecd3d36dfcb
-
------------------------253c876048c89a37bbab3ecd3d36dfcb
+References: <20261114062448.1513-1-arpe1618@gmail.com>
+In-Reply-To: <20261114062448.1513-1-arpe1618@gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 19 Dec 2026 17:28:11 +0900
+X-Gm-Features: Aa3M54oiGD1mv8wRB3H_s-yb0aMN-lswpI7zqzYYraNyP18Xk_2pOlqttVM6GPg
+Message-ID: <CAKbEznuogFvBj1zys3R-DkGP+D3O0N8mTWq_1=f0ptfkSpzzwA@mail.gmail.com>
+Subject: Re: [PATCH] drm/imagination: Flush the MMU caches after unmaps done
+ by a map
+To: Jiwoo Kim <arpe1618@gmail.com>
+Cc: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, Donald Robson <donald.robson@imgtec.com>, 
+	Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
 
-Hi all,
+Hi Jiwoo,
 
-I am writing to gather early architectural feedback before preparing a
-patch series to upstream vgsp, a GPL-2.0 pure-C VFIO mediated device
-(mdev) host driver (proposed at drivers/vfio/pci/vgsp/) for GSP-capable
-NVIDIA GPUs (Turing TU10x and newer).
+On Sat, Nov 14, 2026 at 3:24=E2=80=AFPM Jiwoo Kim <arpe1618@gmail.com> wrot=
+e:
+>
+> pvr_mmu_op_context_destroy() flushes the MMU caches right away for
+> unmap operations, but defers the flush for map operations, which it
+> tells apart by op_ctx->map.sgt being set.
+>
+> A DRM_IOCTL_PVR_VM_MAP over a range that overlaps existing mappings
+> unmaps those through the gpuva unmap and remap callbacks, with the op
+> context of the map operation. The flush for these unmaps is then
+> deferred like for a plain map, although the page tables that the
+> unmaps emptied are freed in pvr_mmu_op_context_destroy(), and a mapping
+> that is replaced entirely no longer holds a reference to its BO. Until
+> the next call to pvr_mmu_flush_exec(), the MMU caches can still refer
+> to the freed page tables and to the pages that were mapped there.
+>
+> Record in the op context that pvr_mmu_unmap() was called with it, and
+> flush the caches right away in that case as well, before the emptied
+> page tables are freed, as is already done for unmap operations and as
+> the comment of pvr_mmu_flush_exec() requires for unmaps.
+>
+> This was found with an AI coding assistant, which also drafted this
+> patch and its changelog. It has not been reproduced, and the change
+> has only been compile-tested.
 
-vgsp allows multiple Linux and Windows KVM guests to share a single
-physical GPU using unmodified stock guest drivers (Linux NVIDIA open/
-proprietary drivers, Windows 10/11 WHQL WDDM drivers, and open-source
-nvdriver) without requiring SR-IOV VFs or proprietary license servers.
+My understanding of the context is:
 
-This RFC proposes upstreaming the standalone pure-C driver currently on
-our master branch (v1.0.6), which loads all NVIDIA GSP and Falcon
-firmware through request_firmware() from standard linux-firmware paths.
-Because upstream nova-core is also being developed for GSP-based NVIDIA
-GPUs, we have additionally prototyped a nova-core auxiliary-bus version
-(linked below) and would appreciate maintainer guidance on the preferred
-upstream path before we split the code into a reviewable [PATCH v1]
-series.
+- Unlike a map, an unmap must be flushed right away. Otherwise, the GPU
+  can reach the freed page tables and pages through stale translations
+  in its MMU caches (UAF).
+- A VM_MAP also unmaps the parts of existing mappings it overlaps.
+  However, the flush condition only checks whether the op is a map
+  (op_ctx->map.sgt), so the flush is deferred in that case.
 
-1. Architecture and Isolation Model
------------------------------------
+So this makes sense to me.
 
-Modern NVIDIA GPUs offload Resource Manager (RM) control to an on-die
-RISC-V GPU System Processor (GSP). vgsp separates mediation from
-execution:
+Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
 
-=C2=A0 a) Mediated control plane (host):
-=C2=A0 =C2=A0 =C2=A0- Each mdev exposes a virtual PCIe function through VF=
-IO (config
-=C2=A0 =C2=A0 =C2=A0 =C2=A0space, BAR0 shadow, MSI-X via eventfd, demand-p=
-aged BAR1 GMMU,
-=C2=A0 =C2=A0 =C2=A0 =C2=A0and a strict per-mdev VRAM quota).
-=C2=A0 =C2=A0 =C2=A0- Guest GSP boot handshakes and GSP-RM message-queue R=
-PCs are
-=C2=A0 =C2=A0 =C2=A0 =C2=A0terminated on the host. vgsp validates guest-su=
-pplied headers,
-=C2=A0 =C2=A0 =C2=A0 =C2=A0handles, sizes, and page-table apertures before=
- allocating
-=C2=A0 =C2=A0 =C2=A0 =C2=A0physical GPU resources via its own physical GSP=
--RM session.
+FYI, patch 4 of my series [1] fixes the same issue while reworking the
+bind paths. If this one lands first, I'll rebase on top of it.
 
-=C2=A0 b) Execution plane (physical silicon):
-=C2=A0 =C2=A0 =C2=A0- Guest channels (GR0, Copy Engine, Compute) and GMMU =
-page tables
-=C2=A0 =C2=A0 =C2=A0 =C2=A0(4-level VER2 on Turing/Ampere; 5-level VER3 wi=
-th 2 MiB huge
-=C2=A0 =C2=A0 =C2=A0 =C2=A0leaves on Blackwell) are mirrored onto disjoint=
- physical VRAM
-=C2=A0 =C2=A0 =C2=A0 =C2=A0slices and hardware runlist channels.
-=C2=A0 =C2=A0 =C2=A0- Teardown runs a mandatory Copy Engine zero-scrub of =
-released
-=C2=A0 =C2=A0 =C2=A0 =C2=A0VRAM (verified leaked_words=3D0) and GPU fault =
-containment; when
-=C2=A0 =C2=A0 =C2=A0 =C2=A0the last mdev is removed, the physical GPU clea=
-nly rebinds back
-=C2=A0 =C2=A0 =C2=A0 =C2=A0to the host driver without a reboot.
+[1] https://lore.kernel.org/r/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e8=
+3@gmail.com
 
-2. Reference Implementations (C Master and Nova-Core Version)
--------------------------------------------------------------
-
-=C2=A0 - Proposed C driver (master branch, v1.0.6):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/tree/mast=
-er/kernel
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/blob/mast=
-er/docs/upstream.md
-
-=C2=A0 - Nova-Core 2nd-level auxiliary-bus version (non-fork prototype,
-=C2=A0 =C2=A0 "nova-core.vgsp" over drivers/gpu/nova-core/ + C ABI proposa=
-l):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/12
-
-=C2=A0 - Stacked optional #![no_std] Rust isolation core prototype
-=C2=A0 =C2=A0 (CONFIG_VFIO_VGSP_RUST for RPC/GMMU/VRAM validation):
-=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/13
-
-=C2=A0 - Design comparison (standalone C vs. nova-core adoption):
-=C2=A0 =C2=A0 =C2=A0 https://open-iov.org/index.php/Nova-Core_Adoption_Deb=
-ate
-
-3. Current Hardware Testing and Build State (master, v1.0.6)
-------------------------------------------------------------
-
-=C2=A0 - Turing TU104 (x86_64, Linux 6.8):
-=C2=A0 =C2=A0 * 2-VM multi-tenant suite: sysfs VRAM quota enforcement, tea=
-rdown
-=C2=A0 =C2=A0 =C2=A0 GDDR6 zero-scrub (leaked_words=3D0), concurrent compu=
-te fairness,
-=C2=A0 =C2=A0 =C2=A0 noisy-neighbor containment, 0 GPU faults, clean host =
-rebind.
-=C2=A0 =C2=A0 * 3-hour simultaneous 3-OS mixed-API soak (Linux host + Wind=
-ows 10
-=C2=A0 =C2=A0 =C2=A0 WHQL 621.47 running D3D11/D3D12/Vulkan/OpenGL/CUDA + =
-Linux guest
-=C2=A0 =C2=A0 =C2=A0 620.85.02 running CUDA/Vulkan/OpenGL): 2.7M GSP RPCs,=
- flat VRAM
-=C2=A0 =C2=A0 =C2=A0 and ioremap accounting, 0 GPU faults, 0 unexpected ke=
-rnel warnings.
-=C2=A0 - Blackwell GB10 (2x DGX Spark, aarch64, Linux 7.0, Secure Boot):
-=C2=A0 =C2=A0 * 2-VM multi-tenant isolation (leaked_words=3D0, 0 faults) a=
-nd
-=C2=A0 =C2=A0 =C2=A0 sustained multi-node TP=3D2 inference soaks over RoCE=
- (0 faults).
-=C2=A0 - Build and firmware hygiene on master:
-=C2=A0 =C2=A0 * All firmware blobs loaded via request_firmware() with
-=C2=A0 =C2=A0 =C2=A0 MODULE_FIRMWARE() declarations (zero embedded firmwar=
-e or registry
-=C2=A0 =C2=A0 =C2=A0 hex arrays).
-=C2=A0 =C2=A0 * W=3D1 clean on x86_64 and aarch64, 0 errors under checkpat=
-ch.pl
-=C2=A0 =C2=A0 =C2=A0 across kernel/, and release builds (CONFIG_VFIO_VGSP_=
-DEBUG=3Dn)
-=C2=A0 =C2=A0 =C2=A0 strip all debugfs and fault-injection hooks.
-
-4. Planned Cleanup Before [PATCH v1]
-------------------------------------
-
-Before posting actual patches against linux-next, we plan to complete
-the remaining readiness items tracked in docs/upstream.md:
-
-=C2=A0 1) Strip all out-of-tree LINUX_VERSION_CODE / mdev_compat shims.
-=C2=A0 2) Run and resolve sparse (C=3D1) endianness and __iomem/__user che=
-cks.
-=C2=A0 3) Decompose the large C compilation units into bisectable patches
-=C2=A0 =C2=A0 =C2=A0(<2,500 lines per patch) for a focused Turing v1 serie=
-s, with
-=C2=A0 =C2=A0 =C2=A0Documentation/driver-api/vfio-vgsp.rst, sysfs ABI docs=
-, and a
-=C2=A0 =C2=A0 =C2=A0MAINTAINERS entry.
-
-5. Questions for Maintainers
-----------------------------
-
-=C2=A0 1) Subsystem placement: Is drivers/vfio/pci/vgsp/ (as a VFIO mdev
-=C2=A0 =C2=A0 =C2=A0parent driver) the right home, or would VFIO/DRM maint=
-ainers
-=C2=A0 =C2=A0 =C2=A0prefer another location?
-
-=C2=A0 2) Standalone C vs. nova-core coordination: We are proposing to
-=C2=A0 =C2=A0 =C2=A0upstream the pure-C driver (master) first so it does n=
-ot block on
-=C2=A0 =C2=A0 =C2=A0upcoming nova-core RM/FIFO/GR/CE APIs and works on non=
--SR-IOV
-=C2=A0 =C2=A0 =C2=A0consumer GPUs. Would maintainers prefer this standalon=
-e C v1 path,
-=C2=A0 =C2=A0 =C2=A0or would DRM/nova-core maintainers prefer that we targ=
-et the
-=C2=A0 =C2=A0 =C2=A02nd-level nova-core auxiliary-bus model prototyped in =
-PR #12
-=C2=A0 =C2=A0 =C2=A0instead?
-
-=C2=A0 3) Recommended [PATCH v1] scope: Would a Turing-only v1 series
-=C2=A0 =C2=A0 =C2=A0covering core VFIO/mdev lifecycle, GSP-RM mediation, G=
-MMU
-=C2=A0 =C2=A0 =C2=A0mirroring, and execution (leaving Ampere/Blackwell/GB1=
-0, VFIO
-=C2=A0 =C2=A0 =C2=A0migration v2, and host-video acceleration for follow-o=
-n series)
-=C2=A0 =C2=A0 =C2=A0be the right initial review unit?
-
-=C2=A0 4) uAPI / sysfs review: Are there specific VFIO mdev type, VRAM
-=C2=A0 =C2=A0 =C2=A0quota sysfs, or security boundary expectations we shou=
-ld design
-=C2=A0 =C2=A0 =C2=A0into v1 from the start?
-
-Thank you for your time and feedback.
-
-Best regards,
-Arthur Hanson Rasmusson <arthur@vgpu.io>
------------------------253c876048c89a37bbab3ecd3d36dfcb--
-
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsmP+EJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcme81gfpXcLalUSrgcIUUIlq50IVeg7mGsk0+6cn
-Chvk+xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABmSwD/ZLLcgbvjfTrAYvGN
-pscin4mP8E7KegXwTwYp97+ohUEBAIoCz8Aqht19Fs1VePMpTIHVrubweFPZ
-vhX00UZw450C
-=icq9
------END PGP SIGNATURE-----
-
-
---------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b--
-
+--=20
+Thanks,
+Gyeyoung
