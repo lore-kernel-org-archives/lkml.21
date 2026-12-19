@@ -1,53 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684969;
-	b=SIMucTwPNR4rUKJS+sLeyelBtsTC9E3q0vjkj3CeL1NDaU8/AU5wOe+QpU8/qUvtUnHY
-	 WXN5haT8/5bbquow6POA+FU/yrNlG8UTyfO6DhzmkZDmC1KFsg+mF9pu34GTWz9NG31AP
-	 No8nqbXW0DKOvnTOvMleH5M3NlAHecRVsD0lI/hC+kJO7Qslv/+lfuyG8kfI6HkghHsGq
-	 PhHIWLbeg5Jav4YvQf9vl3DFKVeodH19WB9lDdF4YzBRPemIl/9V3wDAiwXcDWK4l8WfU
-	 6ypaCrp8heuxAMf1OZGnsVnrfwebF2E39kSB+JaxF0D9qZa/Xv6tEQYIXPbB6DOFPCw==
+	t=1797685252;
+	b=iyWkFhbL4KJoFbT3e3BLscWrr3hEYHDaNsGxDnYudLY0zKsdyybSX58ubWmRpcrM54LS
+	 fupy2NrWW192jD4x0J9wNnx5mMrxDieDIjChiZ3vH0xwhlyJVGtJdk1MOGQSzFwG8fJ/V
+	 p+NbDlJ0R3h0If7h/WVJUlRIz0CpIcjrDRP/BmmF95yr7OXs+aqFFOpD5n0oyJIfX6mVL
+	 vo9ZZ4YqCD2gSch73LiZFYuIsrRiOnnrKnUEMIwINLXfjIvguIHyBDLp2gsoTh71na34B
+	 egZ4BR5dKq1s54gPzgUFlffzT+WWFv3QeQrPjmGAR+VjCSD9t6i9jZTMl/CTxnKgP2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684969;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4Olt/Xd9rVdyX4Ox/5igD6hryr2LzdygpLy+b+ipZ9s=;
-	b=mXWQvVgacRC7sxOeR0DGq7x9M/THA+d8Qo0QCQaMjwGb5xs+bDKr+UQyaPALF/djl9ep
-	 NDo3OmptaCHtJfRV8bL67Arm/GgJgr/gyX4z1rSKp6xhgSU/mkgHZ14VQYillRqUJHqrH
-	 eY19u5wxtLTIonYlhjUER7F3XRh99GIqewecDcDTLpBwfz/pgaUPVdcpC9jdVFLLe1ZGF
-	 C0WarKoO/LL+BfKcQ6OsjMJSYjCZiJRHvgnKJ5mVgaKmfdQ5PmubYxqE4KewY7jAXNVVc
-	 NUwICECM8o2JzesHfHLSj7zM5VDHpP9fU/spqmyp9Q+ElLNNnzH45wCuLNQUqinJ1vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685252;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
+	b=Y0AbSayYTImcbbJgCY9RknLI7voD502jn5Rvf9Q+9vIA8IUsPS+lDwkRn5km1Nh7UXmM
+	 NU/fRNhmwqAmXDx4Q7NKby9WumAKq/vY1TWV9hA9SzvattcoHEeNOR+X6uqVSUCF68xer
+	 0KCgfS2YqhEkmx8Iq0Nn7IS1zy0n0GNfI1gYzawr4a98UyeZgOVUafKDqp4K1go/Q0SSj
+	 zr9HBx/rWBeS8DWocs/ni7ePwQlFovNjwV/m5RKKdTkTTwbMHpxvhWYSwxSfCLDmjK3i7
+	 ecK0cx/1upJJlp8blnUjCzGdaMPL82MuQZ1VxQZS/L4W+TSVRxJabZivSwU6/blCfNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=m.fudan.edu.cn;
+	spf=pass smtp.mailfrom=m.fudan.edu.cn;
+	dkim=pass header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih;
+	arc=none smtp.remote-ip=54.207.22.56
+Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A0606A332;
-	Sat, 19 Dec 2026 12:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22A0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id A88D15340309;
-	Sat, 19 Dec 2026 13:56:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797684960;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4Olt/Xd9rVdyX4Ox/5igD6hryr2LzdygpLy+b+ipZ9s=;
-	b=MMFQ/d12vzafLFTvxDhHqqQeiylBC4tXCsrSTn6DWE41iTtSEhcXlNurflq4jkxxOV12W3
-	hzvq4C37bs2pxrkLQLC+9ahjCgsivGiY25b8az/7SgIO8p+JE9mFux0PZIj9cjoUuJx+bZ
-	c+gsKvmPMfgERol736/DjcE/biF9P+8=
-Message-ID: <814654ec-9c29-4023-9dd4-0415c2f8802c@ixit.cz>
-Date: Sat, 19 Dec 2026 13:56:00 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E25C606A32F;
+	Sat, 19 Dec 2026 13:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E25C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=m.fudan.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=m.fudan.edu.cn header.i=@m.fudan.edu.cn header.a=rsa-sha256 header.s=sorc2401 header.b=VFby8aih
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=m.fudan.edu.cn;
+	s=sorc2401; t=1797685219;
+	bh=qlnB0HyG40o8HkxbS36sUefFaxh+OwuezYEZ7hrMOrM=;
+	h=From:Mime-Version:Subject:Message-Id:Date:To;
+	b=VFby8aih4hOvGSAQMkyBiroeejIvCvMrJK18uqOuMHp5rWwk1pUxwdQKM9ZLXMgZ4
+	 +KB6gm9Lyp9jcVZZ26Z8wVQJACoVfvRqeFiNKz54UTM6CqiyeYgFpRWXKVxpSQ+qSh
+	 vDgegzYxSVPDC361NbZK7eWwtmNBTi9d/0IJ//bo=
+X-QQ-mid: zesmtpgz7t1797685215t0740bb5b
+X-QQ-Originating-IP: RWT/tE+gMVqZOnqN7VLdrIyVim+lGcUnGwuhazxIgNU=
+Received: from smtpclient.apple ( [114.94.184.153])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sat, 19 Dec 2026 21:00:13 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2822924532284824928
+From: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,134 +61,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/6] nfc: s3fwrn5: support the S3NRN4V variant
-To: Adil Tepe <tadilhusrev@gmail.com>,
- Jorijn van der Graaf <jorijnvdgraaf@catcrafts.net>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.1\))
+Subject: [BUG] xfs: slab-out-of-bounds read in xfs_btree_lookup_get_block()
+Message-Id: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
+Date: Sat, 19 Dec 2026 21:00:02 +0800
+Cc: linux-xfs@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20260811220135.472380-1-jorijnvdgraaf@catcrafts.net>
- <20260811220135.472380-6-jorijnvdgraaf@catcrafts.net>
- <20261116062542.275485-1-adil.tepe@basarsoft.com.tr>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261116062542.275485-1-adil.tepe@basarsoft.com.tr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+To: Carlos Maiolino <cem@kernel.org>
+X-Mailer: Apple Mail (2.3864.700.51.1.1)
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:m.fudan.edu.cn:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: NBjdfkqVynM24mYMYJpEoGEqwGfdlhp8bU7MckmveRW4yQognVfsixmt
+	pUkV3Ku4Uamu8qEhMOCS+ICAPRJ3v0HjwKLc23zOcawUdRtvbDdruu4rvw5+ddrnjYLdX0Z
+	/SmPeZz8mKlIICYzRXvHR7IxBrzYjHj9mMnQCLU3cbFgd82P5ixHScz1l+DOE4gmqblVokf
+	9C9PcyBVaxrgwWsOGzJG8RvFWN5VS2LiZC1+Cj9WbQrRZ3VIxJ2zgDmK6dtqiwxwOIlMqSp
+	tsbfpYmGaWMMIaepJlrTYSPezUcZaQSbbv83p0Vo6KsTmRTm47vi90I+6QKjvBBVHMVnqq5
+	mDf3ltqJYgIPAyJ/gyBD8tnAyy7+4kO9tSTs5Mb97ZdVA2AGKWmThu/AUBOS9U0On1XjDOJ
+	f/6nlP+YNqElmDBzQdhwvwK+Rb/hYOMEkjluhLFPAgIL+D4+TZkDpAdwUb+IMyPO1OzPThg
+	P77v62B0xh5ZV4a2pw3zlKdf7C+vp25r19k1JPWW/NdnH9UaPmRabttmTPfebAGRNKCmzs6
+	L6WZXJAe0/0BOIV2BW7bXkEGodorgV9rcv4quFEHNnf7Jb2IHf6OY0Y3JJrO6YOMHu4XD12
+	vt2TUnnFa4Edzstbc+Zi4PP5Z+uqu+aRseq8YaQumMI1vRXk9c3SkPrv4ZQQsg8T4sDAnR7
+	IGE2fEN3TSzPRajEdXcB4p5DCJ+Diz8CsVcABlBhIizy3LjAOkOGcrhowte6JLsitvH+w57
+	Yi3+KeEqZX+3tFZgM43FB9JSDrIRsxygQbG18OyFfBhWekt/+FVW/K5xQhoUQjxl/LNNULX
+	q/0k4akaBmXtMdw6P/kONVUB39rxJh8pdDDI50mmTLAJEwStDczaRY2GU7eaqkLlw8nsDJ5
+	XAwcOPRoumcmf7x5auUO/HMIPINhdb2yUToGNjJzwOQA6Ky/GDquLbs4X/XLlLwuf3HsW9E
+	Zkqo9NNVeE5eX6a+fZ9iW2rexwMlVNspPFosYjE/LDPDse5fr4T/eIYbcCnxAzswvyA3LQz
+	ouXii+jVoZmPLPZ7HD
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-RECHKSPAM: 0
 
-On 16/11/2026 07:25, Adil Tepe wrote:
-> From: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
-> 
-> Hi Jorijn,
-> 
-> I tested this series on a Samsung Galaxy XCover5 (Exynos850), which has
-> an S3NRN4V wired to the same lines, so I could exercise the new variant
-> path with real hardware and a tag. Patches 1-4 are fine here (separate
-> mail). On this patch I hit a hardware-dependent problem with the fixed
-> clock-speed byte.
-> 
->> +/* S3NRN4V single-byte FW_CFG payload; 0x11 selects the 19.2 MHz reference. */
->> +#define NCI_PROP_FW_CFG_CLK_SPEED	0x11
-> [...]
->> +int s3fwrn5_nci_clk_cfg(struct s3fwrn5_info *info)
->> +{
->> +	u8 clk_speed = NCI_PROP_FW_CFG_CLK_SPEED;
->> +
->> +	return nci_prop_cmd(info->ndev, NCI_PROP_FW_CFG, 1, &clk_speed);
->> +}
-> 
-> The XCover5 feeds the S3NRN4V a 26 MHz reference (PMU CLKOUT0 -> TCXO),
-> not 19.2 MHz. With the byte hardcoded to 0x11 the chip ACKs FW_CFG with
-> status 0 -- there is no "failed to configure the reference clock" error --
-> but the RF front end is then off-frequency and the reader never sees a
-> tag. The failure is completely invisible to host-side polling; only a
-> physical tag exposes it.
-> 
-> A/B on the XCover5, same tag held on the antenna, 12 s initiator poll per
-> run (NFC_EVENT_TARGETS_FOUND over the netlink 'events' group):
-> 
->    FW_CFG 0x11 (19.2 MHz, this patch as posted) : no target in 12 s
->    FW_CFG 0x12 (26 MHz, only that byte changed)  : TARGETS_FOUND in ~0.1 s,
->                                                    ISO14443-A, proto 0x10
-> 
-> So the single byte is purely board-dependent: 0x11 is correct for a
-> 19.2 MHz part like the FP6, 0x12 for a 26 MHz board like this one, and a
-> hardcoded value breaks whichever board it does not match.
-> 
-> The driver already holds the reference clock (phy->clk, "failed to get
-> clock" in this same patch), so the byte can be derived instead of fixed.
-> Something like:
-> 
-> 	unsigned long rate = info->phy ? clk_get_rate(phy->clk) : 0;
-> 	u8 clk_speed;
-> 
-> 	switch (rate) {
-> 	case 19200000: clk_speed = 0x11; break;
-> 	case 26000000: clk_speed = 0x12; break;
-> 	default:
-> 		/* keep the posted default when the rate is unknown */
-> 		clk_speed = 0x11;
-> 		break;
-> 	}
-> 
-> (exact plumbing of the clk handle into s3fwrn5_nci_clk_cfg() is yours to
-> decide; the point is the value must follow clk_get_rate(), not a #define).
-> 
-Hello Jorijn,
+Hi Carlos,
 
-Could you please incorporate these changes?
+Mounting a crafted XFS image triggers an 8-byte slab-out-of-bounds read
+in xfs_btree_lookup_get_block() during mount-time CoW leftover recovery
+on next-20261217 (4ec6bc80cce1).
 
-Won't make it into 7.5, but it would be nice to have time to test for 7.6.
+During xfs_mountfs -> xfs_log_mount_finish -> xlog_recover_finish ->
+xfs_reflink_recover_cow -> xfs_refcount_recover_cow_leftovers,
+xfs_refcountbt_init_cursor() allocates a 216-byte cursor from
+xfs_refcbt_cur. When xfs_btree_lookup() descends via
+xfs_btree_lookup_get_block(), reading cur->bc_levels[level].bp at
+fs/xfs/libxfs/xfs_btree.c:1898 accesses 8 bytes right past the end of
+the allocated cursor object.
 
-Thank you
-David
+Tested on:
+  linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+  x86_64 QEMU, gcc 11.5.0
+
+Config & reproducer:
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261=
+217.config
+  =
+https://raw.githubusercontent.com/pghk13/poc/main/xfs-xfs_btree_lookup_get=
+_block/repro.c
+
+  gcc -O2 -pthread repro.c -o repro && ./repro
+
+KASAN report:
+
+BUG: KASAN: slab-out-of-bounds in xfs_btree_lookup_get_block.part.0 =
+(fs/xfs/libxfs/xfs_btree.c:1898)
+Read of size 8 at addr ffff888101f2adf8 by task poc/255
+
+CPU: 0 UID: 0 PID: 255 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 =
+PREEMPT(lazy)
+Call Trace:
+<TASK>
+dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+print_address_description.constprop.0 (mm/kasan/report.c:378)
+print_report (mm/kasan/report.c:482)
+kasan_report (mm/kasan/report.c:595)
+__asan_report_load8_noabort (mm/kasan/report_generic.c:381)
+xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
+xfs_btree_lookup (fs/xfs/libxfs/xfs_btree.c:2058 =
+fs/xfs/libxfs/xfs_btree.c:2018)
+xfs_btree_simple_query_range (fs/xfs/libxfs/xfs_btree.c:5056)
+xfs_btree_query_range (fs/xfs/libxfs/xfs_btree.c:5296)
+xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2049)
+xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+get_tree_bdev_flags (fs/super.c:2111)
+get_tree_bdev (fs/super.c:2134)
+xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+vfs_get_tree (fs/super.c:2171)
+fc_mount (fs/namespace.c:1295)
+do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+path_mount (fs/namespace.c:4508)
+__x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
+fs/namespace.c:4725 fs/namespace.c:4725)
+</TASK>
+
+Allocated by task 255:
+ __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
+ kmem_cache_alloc_noprof (include/linux/kasan.h:258 mm/slub.c:4769 =
+mm/slub.c:5093 mm/slub.c:5107)
+ xfs_refcountbt_init_cursor (fs/xfs/libxfs/xfs_btree.h:688 =
+fs/xfs/libxfs/xfs_refcount_btree.c:366)
+ xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2045)
+ xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+ xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+ xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+ xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+ xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+ get_tree_bdev_flags (fs/super.c:2111)
+ get_tree_bdev (fs/super.c:2134)
+ xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+ vfs_get_tree (fs/super.c:2171)
+ fc_mount (fs/namespace.c:1295)
+ do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+ path_mount (fs/namespace.c:4508)
+ __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 =
+fs/namespace.c:4725 fs/namespace.c:4725)
+
+The buggy address belongs to the object at ffff888101f2ad20
+which belongs to the cache xfs_refcbt_cur of size 216
+The buggy address is located 0 bytes to the right of
+allocated 216-byte region [ffff888101f2ad20, ffff888101f2adf8)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 =
+pfn:0x101f2a
+
+Memory state around the buggy address:
+ ffff888101f2ac80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888101f2ad00: fc fc fc fc 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff888101f2ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+                                                                ^
+ ffff888101f2ae00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888101f2ae80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+
+Thanks,
+Kun=
