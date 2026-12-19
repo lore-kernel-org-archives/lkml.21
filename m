@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797714399;
-	b=aX1kAkM3AF4oU8qb7vtoHi1IK82dNli2iQ1PF9qkH+XB7NWZy+6LsgXKTxfeNAmzwppk
-	 oqBWppn0NaU+LSCbrdYJZ761/0sh5tWSt6UVe2X2kj0MG6PbiAZhBXeRMl/37yxBL1zFx
-	 c+smCOcgx4Hg5ya62bMnQJUy6LTqkJqdIor2twmcj1KLF4N6/7oXK0ojtCh8/rATDBDi4
-	 80mIZ5PYOqtZWF63IkHXejlRNkaFuCWyRFEaPgfLtukZZc00/R9mTOJ5Wf9JOudIZwynp
-	 xpdjxYV03doqtdP40Q2M7N2OcMDhBRl37MgG7STAQdKuQeBgv9THROyqsb7IQKFenRQ==
+	t=1797714844;
+	b=o1x6Hhjav4KQRZZ+9+7C82hkotCWNTNppLGU0cOt9k2seO5hAvi8vRiooZ1s/p49c0gA
+	 zx6mllALEML6pAY4MKYfGK8aONzurYGm+L98Lmeu8D1G+xyFkgMsf9ACwBb42Y3J5OHkU
+	 64oAxf1dzl0cY5TWuKtoDYJeR4aMcaAAVZia+wv/jwlUC4skc/G5X/Fnio6CAbfFF1Lpo
+	 vLmj4p60fqrnacMQ9iUkcBoAvs1Xdsu20N/lOlbKGnlH2TPwLi4hj97FcM4TtBUDDq6VR
+	 Nd4TlR/4Q3p/ylMnjMQ/ot38oKBXv4+kNghP3P/mQ8wm7JQA7eOToM1kDwmw5nPxTIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797714399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-	b=nr9hym7HoWFNEGaBIOG1rVZr3PxrlMIrjGcs0OUP7S4SFHrLMv84r4kVx0aZ9Q/dxjUB
-	 rFELv+xiC6zqJqpPdpKC9g5QOzLzi9FnJZ5bmNmCyhnP1nD1ntKhafcaNxgwShVarsUVQ
-	 /g4h1yKDzjcF0AfSD7yZhPeEPJWr1kgcGLqeL1FEvFN4NzfYw+CdmYEKskSL+aWgTnNbR
-	 uVQgQXZPBfDpz4MGE7UATLQ8rGIfEkAeyYZ+3mHFbREMvbTNHmGfGDEb6QHUROO/daZc5
-	 XuHAFG1ah/Xx7rlesddJNIJylRUTv66lwEaVszVfhbGYrOCGs0oxShzWDylzBhz8dlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797714844;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
+	b=gk8gfWtBWg/A2nPjd3r6+S+HE/snwc03r3nSmqJmKaQl/i2dAiSWrBwNZzU+Tg42nKei
+	 BqNyk97ZUDYiOE1wHjJcFBmsy7+8XCtTGcIuSwWvgnpK9KppFApy2CloPxgk3LjmG0u1x
+	 AH637PyeaRfNzj+JhjscWJw93vTsmeLGusTxpIEpBiDl/m+et4s0PAMSQDz9L6Y3UIEF/
+	 lLmG5trkwJlsLMi8PB7dxTc1GSXyoWcaV5psVQMYe3/tqzm3RwhnEJtE26yPQo9GbTU7f
+	 znfiC6lR3JoJESmzVfgMaPDu8QDO5B3kNxEk6b1OAjKj6ZP3ep3DW43vuNVs76MvkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HdzgwLA1;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B062606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 21:06:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B062606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5095606A32F;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HdzgwLA1
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so861290485a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 13:06:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797714398; x=1798319198; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-        b=HdzgwLA19qbPVQ/dREUmRgdb1ssBu+vy9oXDsx7U0Uu8SQLXa4qlKAAGBX7RWS64ib
-         SjHlOrHZlCWfsSclJ3k/d4br67OFfKcffvPM4TpK04d2AryT0J/1UP8vncHz/T0ijo4S
-         +LRdUcfiS54LTT+458o7p8HoMpfihJAu9/kBhvirK50qQxRwz+/+MWPJ/0Y+/Hv+tP5V
-         PElzv38MtX0NEzZIg22G4ebXeEXve+MLCxpIyb+99jCDaK5FZ2pB76CrriLC8rh85YFi
-         aoxuaWeekvd3h8RYbhFu/VqrmJYJJqSfb+D/jZP1/dezs0pauQN+MwaWsH3EKA8rvMwZ
-         LXJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797714398; x=1798319198;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rqzwwu7+nRIFZbqJoCGjBisd11QAkehcNhUfezffYuk=;
-        b=Bb9GxBm29KWHI+C/GY4HT54cJ044zho44V8TepQVu5Zl1+jxCNT1VxW+0kt4IvoBzK
-         H22EyXsacoFCtEqqQ1M8BzgbO3aNeDfAfXMRSXYxH/Ier7PL8kxK7nYaONCNfCwS0xRd
-         m/W8ItnIxxDjeOoPAySBKi5eAKufSUk428bkUE7PFVZVZOJAQoPLxGshwURLgxPeIg8K
-         KzmccBqGolZwym+OWLg3a1q2n+tNxhSe3OtfdLPdDgVVIaoDItENSIz0exuZLsZOoUfb
-         FGRtUdUhwDaRh3hvZpsOpiRTrpy1COY6P5vrdl4FikEfyvviF0ZFMBgO0vCng9uG7GuY
-         qlVg==
-X-Forwarded-Encrypted: i=1; AL+hErGwwg+fT6vTdVYk0gW0tdjDRu8Ib5Fdwna0D6flIkd4YhRy02J1hUVYV6ToSXCPtZ5RttThpU+twfmbV+w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYKBnD0l6j6aJlZQUXEQEQVrgLxhFeZeQlI2YcBHhZH663pscm
-	YPWqm43dvGuc4LXTbCCUB4KWduv3GMW9TXilTN+PpxDtWfn/OFLdMX7mKkLOyZR6qPDLIOXm3zs
-	yzW4DwtM0xg==
-X-Received: from qknsq22.prod.google.com ([2002:a05:620a:4ad6:b0:952:3d23:56d4])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4081:b0:94c:a8dc:78b9
- with SMTP id af79cd13be357-9520c323416mr409694085a.74.1797714397793; Sat, 19
- Dec 2026 13:06:37 -0800 (PST)
-Date: Sat, 19 Dec 2026 16:06:37 -0500
-In-Reply-To: <20261205081856.2229881-1-x-professor@outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5LNdgyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298081F000D9;
+	Sat, 19 Dec 2026 21:14:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797714844;
+	bh=Xcde/z9+tZm4ROmdnqvXggRrckUFEojBmGZWiaYwrCk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=g5LNdgyYkNId80+xopZ+0kv0qYba9WaI9QRg22t15idvXulyBTLelBIFcfatVnJfs
+	 kUZILrBqHD6bPAfCn6Va1gyKxjx8of7Nh6Zudoj4PTVE/Y39ciIp6JJ/kBXH5DHBPM
+	 8ORiqNhqi6jZeSr3LHl4rPh7DCCw36XCvvzgvZsPMax3ym11QpwT9lQ7oS2wnpI7s+
+	 42wl9/sK64ELyrkwpkl2OKjACxa49slpYD7eKXjNFTSOliV5XJwDsqjhkLtkJnxHQR
+	 Vq/oBe0Ydts60Qv6HJoaXiSy/vQY47MxsSbE7qXAKTuiyTYa72RNfeUPkf5d7XbmEM
+	 4+vUcdEQU9AGQ==
+Date: Sat, 19 Dec 2026 13:14:03 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Satish Kharat <satishkh@cisco.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Sesidhar Baddela <sebaddel@cisco.com>, Aravind Dhanasekaran
+ <aradhana@cisco.com>, Reese Faucette <rfaucett@cisco.com>, Stanislav
+ Fomichev <sdf@fomichev.me>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next v7 00/10] enic: add V2 VF receive control over
+ MBOX
+Message-ID: <20261219131403.10853f73@kernel.org>
+In-Reply-To: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
+References: <20261213-b4-enic-sriov-v2-vf-receive-control-v7-0-242d103cf9dc@cisco.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,128 +64,18 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261205081856.2229881-1-x-professor@outlook.com>
-Message-ID: <willemb.ed32736a645@google.com>
-Subject: Re: [PATCH net-next v2 0/3] net: multicast: account memberships and
- device records to memcg
-From: Willem de Bruijn <willemb@google.com>
-To: Yingjie Wang <x-professor@outlook.com>, 
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Binbin Deng <18983559317@163.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, "cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, 
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Yingjie Wang wrote:
-> Multicast memberships, their source filters and the device records
-> they create are not charged to memory cgroups, so a task can keep a
-> lot of kernel memory outside its memory.max limit.  In a QEMU guest,
-> an unprivileged user with default sysctls joined 58,500 IPv6 groups
-> from 25 sockets on one interface; slab grew by about 40 MiB while the
-> user's cgroup was charged less than 2 MiB.
-> 
-> Patch 1 makes adding a source to a socket filter fail without changing
-> state.  The allocation of the source list can already fail today, when
-> the socket's optmem_max budget is used up, and then leaves the filter
-> in INCLUDE mode with no sources.  Patches 2 and 3 charge the socket
-> and the device allocations.  What a join still leaves uncharged is the
-> link-layer address entry and the two copies of it that the rx mode
-> work keeps; on the dummy device used here, that is about as much again
-> as what is now charged.
-> 
-> Changes in v2:
-> - Rebased on net-next and sent there, without Fixes and stable tags.
->   The EADDRNOTAVAIL fix from v1 patch 1 is already in net-next as
->   commit 2f14be6c9b9e ("ipv4/ipv6: preserve multicast filters after a
->   failed source leave").
-> - Patch 1: allocate the source list first and update the device in one
->   call, instead of switching the mode up front and rolling it back;
->   keep ignoring -ESRCH (Sashiko).
-> - Patch 2: drop the IPV6_2292PKTOPTIONS change.  The copies made for
->   TCP children in softirq context would stay uncharged (Sashiko), so
->   that needs a different fix.
-> - Patch 3: also charge IPv4 group records and deleted group records,
->   and pass the gfp flags to mld_add_delrec(), so that address
->   configuration and link events stay uncharged (Sashiko).
-> v1: https://lore.kernel.org/r/cover.1795102467.git.x-professor@outlook.com
-> 
-> Patch 1 overlaps with the pending "igmp: use copy-on-write RCU updates
-> in ip_mc_source()" [1]; I can rebase on it if it goes in first.
-> 
-> Tested in x86_64 QEMU guests on net-next d5cf954cebe4, with and without
-> this series:
->  - W=1 builds of the kernel, of the affected objects after each patch,
->    and with allmodconfig, i386 and CONFIG_IP_MULTICAST=n;
->  - the optmem_max case from patch 1, as uid 1000: 4/4 -> 0/4 group
->    datagrams on the base, 4/4 -> 4/4 with the series;
->  - slab fault injection on the source list and source entry
->    allocations: the base reports success with the source missing from
->    the device filter, the series returns ENOBUFS and keeps the filter
->    and the membership;
->  - MCAST_BLOCK_SOURCE with gsr_interface 0 while the route for the
->    group uses a different device, normal IPv4 and IPv6 source join/leave
->    sequences, and leaving a source that was never added behave the
->    same on both kernels; so do the IGMPv3 and MLDv2 records sent when
->    an any-source membership becomes INCLUDE {S};
->  - with memory.max at 16 MiB: the IPv6 joins above, IPv4 joins and IPv4
->    source filters in a user and network namespace, and IPv4 and IPv6
->    join/leave loops with a 10 minute report interval ran without a
->    memory.max event on the base, and were stopped by the memcg OOM
->    killer with the series.  The join/leave loops kept up to about 14
->    (IPv4) and 17 (IPv6) MiB of deleted group records at a time; with
->    IGMPv2 or MLDv1, which keep no such records, the same loops stayed
->    below 3 MiB;
->  - 200,000 join/leave cycles in a non-root memory cgroup, in IGMPv2 and
->    MLDv1 mode to leave out deleted records, were not slower with the
->    series (five runs each; a coarse timing that includes namespace
->    setup).
-> No warnings, BUG reports or splats in the guest consoles.  Kernel
-> selftests were not run.
-> 
-> [1] https://lore.kernel.org/r/20261119125112.540125-1-18983559317@163.com
-> 
-> Yingjie Wang (3):
->   net: multicast: keep source filter state when adding a source fails
->   net: multicast: account socket memberships and source lists to memcg
->   net: multicast: account device records created by sockets to memcg
-> 
->  include/net/addrconf.h   |   3 +-
->  net/ipv4/igmp.c          | 120 +++++++++++++++++++++++----------------
->  net/ipv4/ip_sockglue.c   |  33 ++++++-----
->  net/ipv6/addrconf.c      |   2 +-
->  net/ipv6/ipv6_sockglue.c |  11 +++-
->  net/ipv6/mcast.c         |  97 ++++++++++++++++++-------------
->  6 files changed, 159 insertions(+), 107 deletions(-)
-> 
-> 
-> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
-> -- 
-> 2.43.0
-> 
+On Sun, 13 Dec 2026 08:32:22 -0800 Satish Kharat wrote:
+> An ENIC V2 VF relies on the PF for its station address and receive
+> filters. Add VF mailbox support for the station address, secondary
+> address lists and packet-filter modes. Serialize VF requests around
+> the single expected reply slot and recover the mailbox when the VF
+> can no longer establish the PF's state.
 
-The high sashiko findings on 3/3 look legitimate
-
-- blocking GFP_KERNEL_ACCOUNT pre-allocation loop under RTNL in
-  ip_mc_add_src() before checking existing sources, and
-- uncharged device-down tombstones in ip/ipv6_mc_down() bypassing
-  memcg, the issue this series aims to close
-
-On the medium finding, then v2 reply and v3 commit message explain the
-GFP_NOWAIT tradeoff for do_exit() and leave/close, but patch 3/3 also
-downgrades setsockopt source-filter paths and kernel callers
-(VXLAN/TIPC/auto-join) and drops over half of leave reports under
-reclaimable page cache at memory.max.
-
-Please respond to these or address them in v4
-
+no longer applies + same of the sashiko reports look valid
+please note that net-next is closed until Jan 4th
+-- 
 pw-bot: cr
-
-
-
