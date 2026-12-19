@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655117;
-	b=rdrvjcKWJbwSn4qfLuYZU+Y2nSMdV4FjCA98lI3sdunjWXnI6qJVDCK1u4wGzPIMLoYF
-	 n9ouFIFxC+WkKdArX//eqyzGWrDnb41piK5yhSoTwXFcEITqRl3CwV3kzMWwqOoEnr9VC
-	 k2ueWdKu6hJBNdI0kfVLPTjkkZjb/mI5HTv+mT2RCrDdNfcmdmFxR5hxHhxkHkz2i40QJ
-	 Ina+Gmibv1vvlmGf3vJ7QFyIngV2wTMopEuPbYtgdpBH7cqyiuIIx+R7ghrvke7hs227G
-	 rYhr3naKo5zbdauQSS+d0bkhX4zAK5p0LEJ5mqRyTAJugUZCSK1ZcynGJsVe/+p9bZQ==
+	t=1797655122;
+	b=Cb+AWBsj0/oXLIdFYBfCyugpAQm8eqMoXvS3EmdUT0lEhNRiC9c0aLXAeVRyCNbygUOh
+	 Tq+1kj48YBhEq9e8hrwv6iAD+xsG7dNLz+Dy9q6+JbyIUselQZnMfSjjnhwnjH3MEjEFI
+	 PaFr3kh30iNiKPOCoY5Sq0t3X66X28VOVc4Ijo/zAQrSyfDt5nn6vY6RtJJ3tf9LcqVxr
+	 Ch7TRA0Cg4Lg7E4PDO66vdLzW7inrL2L1s5IGzu8nQiuPlD4T7dwPhiIlgIfCvOAg/H0r
+	 PDEDdmHPuo8KZCa7t2GhAgEBZOgWl18MXzDzFc7uOnUDAXirDxYNmsP84Q0MScleGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655122;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6mtrpcJJltotVwP5sOR7ekrb41mwE3z0mtJUnppoEVU=;
-	b=MZJrMSaxyZOYux0cVfjQaq8EVX5ZaRDnxP+bR75yjFYfdfGUdcb9UoeFdzUQVGOpL5BK
-	 5686u1vZdhjfh44JhMUzw8MK75UIW8Tr9PQF4QXF2tuZcs+YkWIj+skRSGhphsq7KlCMn
-	 SAcYZpLKbXVxA/fO0/F6d2pL28BUPL0mxNBGjg3Jnq+KEamLfWkxz8b2om3oPY0fy/8mD
-	 wXdLJwnLTDCRAF/+bsZak4hkKZkLHUoh6CveKZLPG3RlegFtODFtLDormxld+iDV3RiHV
-	 HZ8wgs3+3z9ozaFdZi0GJ8w48KG59AadnyqCkzsyVVRpKWfGUhm1LdM32S3Oo7+qNcA==
+	bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
+	b=I4sRp1v5BD98ICcqwoGYU0HYV4b9DbQbY9tbrSd5XzF+LQmj/fFlAXjGQr+7lRjmTf6Z
+	 JAG3yIrqkqtBi7IjBXBszrzeSIrMmo6/wWU/DCxPC4PeNnb7rjUgABXqI3jHf4F0KVKkA
+	 FLWboyJv1lLmc1NTDLOloQMPn+3tiU16WetTrMIGTan/RKAHFxCulzqHGVutuPWYdE4Ia
+	 1Gu5OCc7Nomdrja3Mdcwgx9rlNhGS9BFcZNq2vdrY+Q9oThJRhZlYA+Gwl9UgAZmPwXh0
+	 0GHicOXF9N1CLhS7cZ8pYn67eyw3Uu2ukWeXPJKamzt4IYJQFYMGsz73Ojz1QyGlmzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XTfbQt6t;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MKydaJBJ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SRhQOkh6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1SomHgs;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44721606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44721606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D413D606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D413D606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XTfbQt6t;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MKydaJBJ
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2kqj74107964
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SRhQOkh6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1SomHgs
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2lCbn1623368
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6mtrpcJJltotVwP5sOR7ekrb41mwE3z0mtJUnppoEVU=; b=XTfbQt6tQCkCQBRC
-	TUyubQxP79vWZCa0ojWWABn+e8RDAcVdAhXrLfd67kEcC0KXCchuMtk+2wbIocAL
-	mslnnZTNyudt8SXH/+PVbaytSdGLzV3fq2zcR4ZPZzsGsp6psVV7pQcA4v9vKJki
-	MLD276FsBx/52yH3UQg5hNIAkaX0wbohwqWs5eTGL8QQc0Xzq9QC3GjLgNq1fkNt
-	Hu9ZJBzDRF7oELkfMTn4C+h42VmhVMsh6NPSRyJpQJWkI2m45zS4tXXFgdoV20hp
-	06dsF1Ryjhc3/isp+tiJmwdEnfG0o76XKrg/Rq7NSewm/CjeZ3WTP0asf0vl9CX8
-	zODl+g==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngvrrap1-1
+	3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=; b=SRhQOkh6cpZzw5Wx
+	Jhz1PnkQoQS+AftI1sHTVSpwVzhrk6BU3rwfpcGKgJ6esmjRXYU+j590jua4NBHC
+	AflFFTU8XzWMRd/0ZMtXhgF0aDJcyJxyUsIQNPwitJeUciSyXMS/y4WlmPtW23KH
+	4WEv44LRR+ev38r/DtDm/2Vk6NI3ZTNtyAWaPCkFD0ZMHnymq6jzHz13XyfqsHME
+	XLZKnaP5RtPyyxn9gPIlS9fv2MQuKjKXhB9CxBOoFBttlphIboOwBKWVpt4baTTw
+	7Nk7GoEtpBMnD+KGcBomPq6auiskKErASXy7fz7MHuoCkE4208BJ4bwPMPd0Ki1A
+	prUYwg==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnf9nrhda-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:36 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-375bac6bd21so1393857eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:38:36 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:38:40 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1c04a487203so2502329c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 20:38:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797655116; x=1798259916; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797655120; x=1798259920; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6mtrpcJJltotVwP5sOR7ekrb41mwE3z0mtJUnppoEVU=;
-        b=MKydaJBJznnk4HnZP7m4xdowkeLkc4oumpIOjvsrUqgjftkX0w8CC6geHAjyGmYBgl
-         4z4OwllHzbFEY0zaQj31SJPaTawDQamAKktX8XFaxccXJAyPuY+aK0qsZc9yw4dyDXkE
-         WchGBUHkdjrNVeE4u0GHq26qxWRWDKQPr6AwO+iu2BaUBOEbLKb7E5/hCKwtN21I3ghR
-         qdRoR79FoSBT6P90grvEW+6/J3d44lzqy+Wp1AQAKHw9MGy3Ty2UhOwUvrOH7bqraIHt
-         UbZWoPoX5OCC9MzSg3406B0LJwgKSPpJXHzCJ737nnoLpCfsrVC6h2PuiCg7K8okUdqi
-         iN6A==
+        bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
+        b=Y1SomHgsDrGxaM2f7ycmAQeNLvA66QjPJjH1Oqst+Tae73nJjhyBRHxO1+dyaVzmDT
+         avK9nht0Jyx4ysM0NJP7ibowATZS40Wnt3AkjSmRP+ylbxXPqGhZqwrm5SvAbL3ru/7+
+         uwn5dBhP8iUuId4kkL5hZJBtw8Km9n4+BJnRQNbOR7UpP/69wZgmPS83Fv5E6J5aWMYe
+         8eh2u9t5ENPesOBStwqWpQ4+rrze+XXsly1sjqy7P3bMVA1Qh4f/w0vbofICXfQb/XMS
+         XyLphPu0D5Q6mEr6RiGZrKFjsftfgWvjCHVpAOVUgnmjI7HTWM6vE1mRoYbxTbUo5rXQ
+         mH2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655116; x=1798259916;
+        d=1e100.net; s=20260707; t=1797655120; x=1798259920;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6mtrpcJJltotVwP5sOR7ekrb41mwE3z0mtJUnppoEVU=;
-        b=Ajxp+O4zdGtO6QDtHRFoL6iU1+SRhBP9TJ7N7WJg/y545eelG/4o15z0nEB++wh/GS
-         pHkSvrp/9Xy1NkPZITNfwF2SQmxD2uoWbZSM0prZ1gi8n1xM29C8Lwjc3ZPsvP7pgrQR
-         kvS9VPK2bJhpFcdp959/llP5rXsSKDuXyFxNcz9MYqgEz/1yK9NYYOxje8nQ3JcKfDgq
-         jf/xPM5T2LW7aOdfMW/cyX3aG1f02RzCq79N1n4ik3SXYhbFQ4TnI8FzltGqVcjj+Pie
-         7hm9iwZsf3FobNNGqbDoYECPAj8aAcMSZP7dXirGJBEizLl4msWUojkiT1QMPFhW5iZw
-         6vCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEd2716jqIHn2npY38ocaLXJZzQaJTZR1EFNGxgFnHwRdey6i/VQy+ARUpYL2Gg3FPWikCgmJD0h1C5Rz8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFeqqenUWxomD7OU43BsteF9ElSY64FfoKqFHqHlb8ubkblkbx
-	NGsaIN+QE3PDcwfcUfXCy8+raPv5ACNraiDYkItDTzjhkxA7fV2Nv9W6uqMCHUPp+IpcIlwxHan
-	BQG0gP07p930N+hRn3gVG16KgHZYQ/NVueYvECX193EkPnkIRqGmx4Zb5aWFKaAzSp1I=
-X-Gm-Gg: AZFdTZfluwGpwBy/nDhu5/glSEeREXOBtTsf4/7kFG1zvVAhLxbKpgDAqfMHGle0koC
-	ojwFACYxxlJcU95w/dKB18bY+XelFUAvuhFxjPBMF4CYL8LycLQ4xdUpvJtC2QZwCR44gkxF7bC
-	uVlPWDhpp+QbaM8r78xtDxmX9c4mCx+wg9gP7XDPCoSqJnkkJUKrV1Zew+Rfrpc+rY3gWgrrdku
-	JypvxdAmyvnMexW6PYY9O43+5JhrE84KZVI2x0n79LET3+u7p1OqhSAXn/fE8O6ntcr9kbNXtTG
-	PTfmhJPJG6zdYNwwq2xp9eZJ3QmvT0gSfgNaB7un09xv+aObDTe6FjmOWTLKoWT28lEAcVWFwDF
-	jHUbv7s8DGCgSEdJvp7YprRo0eU0HjWwkhrLILjnIYhhBdMOM/HMf7GpTHj6DJZnDvAStkdmIYl
-	yCH2nD/qqWtgIqiQBXSscUoiedZ42SHrFOZ1en+8td5jFAA+eANIGPS6Dj6kfvumK3hHKhKf48W
-	88C/heHCl0jSlQ6
-X-Received: by 2002:a05:7300:fb8b:b0:386:1901:d994 with SMTP id 5a478bee46e88-38a9a07c58amr1159023eec.5.1797655115517;
-        Fri, 18 Dec 2026 20:38:35 -0800 (PST)
-X-Received: by 2002:a05:7300:fb8b:b0:386:1901:d994 with SMTP id 5a478bee46e88-38a9a07c58amr1158991eec.5.1797655114976;
-        Fri, 18 Dec 2026 20:38:34 -0800 (PST)
+        bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
+        b=pmZXDGcVjhW0lLX+Mg1AW0TSaKcaJ6aauB65O2wETg4Gnu+L91rfHmTXMjPUFjc0+l
+         0MBmEwyI7UGKSJm+K62fR9Cu0fO4cKcRM7CnpFyadlmYIgYEh+Pz5+IRQ/cmqpS5Txa4
+         cVNFuP0V6h04uJkP8NXnkTzX0mi1Jux5E2n+cn9P9DwZw0th2JFOfaRsXn0xyS3iD/81
+         zs1drF97oPq5fn8TsqPXLZx3rY3Q0GqSSaJtHyQkl7yHHyNO+LjhZH1TKZLahN12gwny
+         rBZ0zeCXHNm4XvNfOnOnWTkEsLiqy/eesu1lw4eHH6mDMfKm7wlxr6H8WESPHgKXotRK
+         jwBw==
+X-Forwarded-Encrypted: i=1; AL+hErEc7w2N/VujewnTJZGxIC72lfSb3pNDYFSjMwVS7OJlvyBelLQeRtFsx92jlbxypFUSKJVvQG7vM4ZLK+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFt8YWFaQ71TDMLmhpYBtdWyzFEd+qutiYJWiQphmzEFDl/3cQs
+	lKIl2ij1iK0usdPx6AnkIrrcgOozOxRy51mQ2n9sDcguPvvCj/+CZXW3adbQRa0aPbY67QnJExq
+	WeMcvLmHvdpqvjjjJbgKA4gEbvqIauo2Dbl+Q9ux8YtNy7ltpublIT8ls1wDuoENto4g=
+X-Gm-Gg: AZFdTZeP6KMn1MwIBX5ii1TciP9UJq8udMdY+85p5orPueojroE2D1FlvGVvJppwNje
+	FlAMN4utXhRHShEAy7tadrYZv8qzwpJEH6MzCbIqydRW+jBE+dZJ47S/q7+gGkEAppNE7QcxU2K
+	DW/QnThq/KzKtQgWqHM0oigRJSOG8JuiFp0ob6aB91xE29GsBG3kZ/8W70SlCvjx3P6aQ7RN7kU
+	lnmt9ptzo06jxIvqKhRQs1uuOvdBudB/bmkx5MdTuw8Sruc8hI2Co37wQ5EW4MJiuVZmBmGekG1
+	bMcOlByF3St1IqkcVqvJjQECqmXLbZst5NDr1DI9cmv0MJlxcVd1EnKHW5ZVQvnqs95JG5uM45X
+	nzdePZKJmdmvRoo1PQo3gslq6a6WpfQm3k2K287is0Ba+YrbAfoLrdMTlW8kq6uHxlCWUKdkcVA
+	UXU2hCz6dd3N+GU8Pqa9QWG0JXMnIacPdTYdlB+6cPY3kNlBaQcMFV1IeDPPet8Lso59gIze3lE
+	W7Iy1V0V2Js3Hj9
+X-Received: by 2002:a05:7300:f692:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38a9a042643mr1143699eec.13.1797655119430;
+        Fri, 18 Dec 2026 20:38:39 -0800 (PST)
+X-Received: by 2002:a05:7300:f692:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38a9a042643mr1143647eec.13.1797655118781;
+        Fri, 18 Dec 2026 20:38:38 -0800 (PST)
 Received: from hu-varada-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm2093311eec.20.2026.12.18.20.38.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm2093311eec.20.2026.12.18.20.38.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:38:34 -0800 (PST)
+        Fri, 18 Dec 2026 20:38:38 -0800 (PST)
 From: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 10:08:11 +0530
-Subject: [PATCH v10 01/12] arm64: dts: qcom: ipq5210: Add nodes for
- multiple peripherals
+Date: Sat, 19 Dec 2026 10:08:12 +0530
+Subject: [PATCH v10 02/12] arm64: dts: qcom: ipq5210: Introduce RDP504
+ common DT file
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-08-dts-v10-1-bb55f6058f9b@oss.qualcomm.com>
+Message-Id: <20261219-08-dts-v10-2-bb55f6058f9b@oss.qualcomm.com>
 References: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
 In-Reply-To: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -129,756 +129,391 @@ To: Bjorn Andersson <andersson@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org,
-        Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+        Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX3i6S8IMU3nf0
- 90A5GDE17zMk5I5kh71DeocF4Wh5cr/HJ4wCuKaSSJnjUi80C0CVpNdpFH/rWPX9G0vaQmfLbD9
- +u+qOQWHOhXWANma6HjZxXIC4Zbx+xBSj53MskRAQA9BZMX7zXr6i0JIZUjKL9AXQJ2YMV1AcbJ
- t0Vv7bDZKCuJTnNnc8/HDfDlEmW4NkHrn5Y7809ONv9khdhVRqo4i1kUulL3AlYYWp5FuPaufJZ
- UXjQVrg9QZAMGwyXPHdaS0TcnIJ7GBhRXTYa+8skeNhkG2FC71n5tLJ3JtjwE3sobsSQU/im/bP
- YK6QmF2RizgkXzd4eoK14HwfmGgt9ftUUbqr9z0tGv+iR4HhoG/vSpAnwqaXwPrh5b3ab7wCPea
- 6qTGHQXQd6wqlCQWKXY8E+7GYGXLpKT7v/9XAAS8L/gqevl/pohWlmjHStqFKGukD42GKBbUQ7w
- JqDRX+j9ATn1+G58txg==
-X-Proofpoint-GUID: B2Ldz2KtUlWuXOzKz217kkKt7fVVX_24
-X-Proofpoint-ORIG-GUID: B2Ldz2KtUlWuXOzKz217kkKt7fVVX_24
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX+naBaEeC0TrC
- nA4wJ9L//v+jpKfKZhRV+jRHqXRQcbd+BR8Q65c/RCmHsI/GvZlmaOSZTT+Mbd+eZAJwaTP87Ot
- fbw3cf24pEa9wQFBwca7wKRwN98/JEg=
-X-Authority-Analysis: v=2.4 cv=FM2OVOos c=1 sm=1 tr=0 ts=6b260a4c cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b260a50 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=L-oS5-zLtgPf8eA3vCsA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=sBhH8NEu279NYU_71NoA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-GUID: x9X9EOEBxgsFmHwZvdudDJ03R4oswlDx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX8WLxq/+jJ6b6
+ Ihy4OLjGQpAIrWbcbpzYY6LnQ1g93I0qRetJB+0RxdQeJF1ijYAZ7lC45GijBXgXzpM4qKp8AYq
+ jrJYJG3zvtzaLbueswilp2EWSvCf1U3F9zC6bJ4kEwhQ69oyIdRHtU/965B68jh+XfwKFVgar4g
+ 6bURVfRcYlMWUjuPiJcQpbwG6OrZnC/YrJJ49EGzYkCuCokhXDkReQTNIzL2WO7cduI9QtUa/PE
+ sHxvHFm2JCj5vXEYIMB6p42DkCv2hxHZulIjOr/jckZpD3D2z2JFJppPN/EYEl4F3eO0P2Bsbsu
+ EauRjT/1Ba5vHsnLNm38TQqmLXLgKCn45VzxEw94K6L/OeHasGDGYqg7V9D7rCyRItnT8v/S/6w
+ dwGlJPk4ccEZ/4Q+kWI6ExPj+qUNnuoRFbk38z6tIbO9nz8rScoLp85BnmPc90Er3bkUt0hu9sf
+ px0KflyMqv/LZ9zfWxA==
+X-Proofpoint-ORIG-GUID: x9X9EOEBxgsFmHwZvdudDJ03R4oswlDx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfXx4g0Cz/uG1MR
+ P16uyI7oG/y4CFNebbNaJEigK5UxhFGGYZGaujEkRRkZDw8wU+pjzG1XgRDyJEVDSwjq/69gTFS
+ +C8B1vUkt8h0tvhY/7eBo7YeCjUiRVM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-19_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0 spamscore=0
- impostorscore=0 phishscore=0 malwarescore=0 clxscore=1015 suspectscore=0
+ clxscore=1015 priorityscore=1501 spamscore=0 bulkscore=0 malwarescore=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 impostorscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190018
 
-Describe common IPQ5210 SoC peripherals in the base DTSI so board DTS files
-can enable the hardware they use.
+RDP504 has USB, PCIe and SPI NAND devices populated. EMMC and NAND
+share the GPIOs. The board has to be reworked to change from EMMC
+to NAND variant. Rename ipq5210-rdp504.dts as ipq5210-rdp504-common.dtsi
+and include it in variant specific DTS file.
 
-Add nodes for USB, PCIe, QPIC NAND/BAM, QFPROM, TSENS and thermal zones.
-Also describe the CPU OPP table and CPU cooling cells needed for CPU
-frequency scaling and thermal throttling.
+Describe the fixed USB regulators, PCIe reset GPIOs, QPIC SPI NAND flash
+and required pinctrl states. Enable QPIC BAM, USB and PCIe for the board.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/ipq5210.dtsi | 612 +++++++++++++++++++++++++++++++++-
- 1 file changed, 606 insertions(+), 6 deletions(-)
+ .../arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi | 231 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts        |  86 +-------
+ 2 files changed, 235 insertions(+), 82 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/ipq5210.dtsi b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-index 0eb8b9159616..4b4546872021 100644
---- a/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-+++ b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-@@ -6,7 +6,10 @@
- #include <dt-bindings/clock/qcom,ipq5210-cmn-pll.h>
- #include <dt-bindings/clock/qcom,ipq5210-gcc.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/clock/qcom,apss-ipq.h>
-+#include <dt-bindings/interconnect/qcom,ipq5210.h>
- #include <dt-bindings/reset/qcom,ipq5210-gcc.h>
-+#include <dt-bindings/thermal/thermal.h>
+diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
+new file mode 100644
+index 000000000000..d8b6a8e412d7
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
+@@ -0,0 +1,231 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include "ipq5210.dtsi"
++
++/ {
++	aliases {
++		serial0 = &uart1;
++	};
++
++	chosen {
++		stdout-path = "serial0";
++	};
++
++	vreg_misc_0p925: regulator-usb-0p925 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "vdd_core_usb";
++		regulator-min-microvolt = <925000>;
++		regulator-max-microvolt = <925000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vreg_misc_1p8: regulator-usb-1p8 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "vdda_1p8_usb";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	vreg_misc_3p3: regulator-usb-3p3 {
++		compatible = "regulator-fixed";
++
++		regulator-name = "usb_hs_vdda_3p3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++};
++
++&pcie0 {
++	pinctrl-0 = <&pcie0_default_state>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie0_phy {
++	status = "okay";
++};
++
++&pcie0_port0 {
++	reset-gpios = <&tlmm 32 GPIO_ACTIVE_LOW>;
++};
++
++&pcie1 {
++	pinctrl-0 = <&pcie1_default_state>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&pcie1_phy {
++	status = "okay";
++};
++
++&pcie1_port0 {
++	reset-gpios = <&tlmm 29 GPIO_ACTIVE_LOW>;
++};
++
++&qpic_nand {
++	pinctrl-0 = <&qpic_snand_default_state>;
++	pinctrl-names = "default";
++
++	flash@0 {
++		compatible = "spi-nand";
++		reg = <0>;
++		#address-cells = <1>;
++		#size-cells = <1>;
++		nand-ecc-engine = <&qpic_nand>;
++		nand-ecc-strength = <4>;
++		nand-ecc-step-size = <512>;
++	};
++};
++
++&qusb_phy_0 {
++	vdd-supply = <&vreg_misc_0p925>;
++	vdda-pll-supply = <&vreg_misc_1p8>;
++	vdda-phy-dpdm-supply = <&vreg_misc_3p3>;
++
++	status = "okay";
++};
++
++/*
++ * The bootstrap pins for the board select the XO clock frequency that
++ * supports 48 MHz, 96 MHz or 192 MHz. This setting automatically
++ * enables the right dividers, to ensure the reference clock output
++ * from WiFi to the CMN PLL is 48 MHz.
++ */
++&ref_48mhz_clk {
++	clock-div = <1>;
++	clock-mult = <1>;
++};
++
++&sdhc {
++	max-frequency = <192000000>;
++	bus-width = <4>;
++	mmc-ddr-1_8v;
++	mmc-hs200-1_8v;
++	pinctrl-0 = <&sdhc_default_state>;
++	pinctrl-names = "default";
++};
++
++&sleep_clk {
++	clock-frequency = <32000>;
++};
++
++&ssphy_0 {
++	vdda-pll-supply = <&vreg_misc_1p8>;
++	vdda-phy-supply = <&vreg_misc_0p925>;
++
++	status = "okay";
++};
++
++&tlmm {
++	pcie1_default_state: pcie1-default-state {
++		pins = "gpio29";
++		function = "gpio";
++		drive-strength = <6>;
++		bias-pull-down;
++	};
++
++	pcie0_default_state: pcie0-default-state {
++		pins = "gpio32";
++		function = "gpio";
++		drive-strength = <6>;
++		bias-pull-down;
++	};
++
++	qpic_snand_default_state: qpic-snand-default-state {
++		data-pins {
++			pins = "gpio0", "gpio1", "gpio2", "gpio3";
++			function = "qspi_data";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		cs-pins {
++			pins = "gpio4";
++			function = "qspi_cs_n";
++			drive-strength = <8>;
++			bias-disable;
++		};
++
++		clock-pins {
++			pins = "gpio5";
++			function = "qspi_clk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++
++	qup_uart1_default_state: qup-uart1-default-state {
++		pins = "gpio38", "gpio39";
++		function = "qup_se1";
++		drive-strength = <6>;
++		bias-pull-down;
++	};
++
++	sdhc_default_state: sdhc-default-state {
++		data-pins {
++			pins = "gpio0", "gpio1", "gpio2", "gpio3";
++			function = "sdc_data";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		cmd-pins {
++			pins = "gpio4";
++			function = "sdc_cmd";
++			drive-strength = <8>;
++			bias-pull-up;
++		};
++
++		clk-pins {
++			pins = "gpio5";
++			function = "sdc_clk";
++			drive-strength = <8>;
++			bias-disable;
++		};
++	};
++};
++
++&uart1 {
++	pinctrl-0 = <&qup_uart1_default_state>;
++	pinctrl-names = "default";
++
++	status = "okay";
++};
++
++&usb3 {
++	dr_mode = "host";
++
++	status = "okay";
++};
++
++/*
++ * The frequency of xo_board is fixed to 24 MHz, which is routed
++ * from WiFi output clock 48 MHz divided by 2.
++ */
++&xo_board {
++	clock-div = <2>;
++	clock-mult = <1>;
++};
++
++&xo_clk {
++	clock-frequency = <48000000>;
++};
+diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
+index 519307c6b61e..7e5d46776219 100644
+--- a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
++++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
+@@ -5,95 +5,17 @@
+ 
+ /dts-v1/;
+ 
+-#include "ipq5210.dtsi"
++#include "ipq5210-rdp504-common.dtsi"
  
  / {
- 	#address-cells = <2>;
-@@ -41,36 +44,48 @@ cpus {
- 		#address-cells = <1>;
- 		#size-cells = <0>;
+-	model = "Qualcomm Technologies, Inc. IPQ5210 RDP504";
++	model = "Qualcomm Technologies, Inc. IPQ5210 RDP504 (eMMC)";
+ 	compatible = "qcom,ipq5210-rdp504", "qcom,ipq5210";
+-
+-	aliases {
+-		serial0 = &uart1;
+-	};
+-
+-	chosen {
+-		stdout-path = "serial0";
+-	};
+ };
  
--		cpu@0 {
-+		cpu0: cpu@0 {
- 			device_type = "cpu";
- 			compatible = "arm,cortex-a53";
- 			reg = <0x0>;
- 			enable-method = "psci";
- 			next-level-cache = <&l2_0>;
-+			#cooling-cells = <2>;
-+			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-+			operating-points-v2 = <&cpu_opp_table>;
- 		};
+-/*
+- * The bootstrap pins for the board select the XO clock frequency that
+- * supports 48 MHz, 96 MHz or 192 MHz. This setting automatically
+- * enables the right dividers, to ensure the reference clock output
+- * from WiFi to the CMN PLL is 48 MHz.
+- */
+-&ref_48mhz_clk {
+-	clock-div = <1>;
+-	clock-mult = <1>;
++&qpic_bam {
++	status = "disabled";
+ };
  
--		cpu@1 {
-+		cpu1: cpu@1 {
- 			device_type = "cpu";
- 			compatible = "arm,cortex-a53";
- 			reg = <0x1>;
- 			enable-method = "psci";
- 			next-level-cache = <&l2_0>;
-+			#cooling-cells = <2>;
-+			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-+			operating-points-v2 = <&cpu_opp_table>;
- 		};
- 
--		cpu@2 {
-+		cpu2: cpu@2 {
- 			device_type = "cpu";
- 			compatible = "arm,cortex-a53";
- 			reg = <0x2>;
- 			enable-method = "psci";
- 			next-level-cache = <&l2_0>;
-+			#cooling-cells = <2>;
-+			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-+			operating-points-v2 = <&cpu_opp_table>;
- 		};
- 
--		cpu@3 {
-+		cpu3: cpu@3 {
- 			device_type = "cpu";
- 			compatible = "arm,cortex-a53";
- 			reg = <0x3>;
- 			enable-method = "psci";
- 			next-level-cache = <&l2_0>;
-+			#cooling-cells = <2>;
-+			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-+			operating-points-v2 = <&cpu_opp_table>;
- 		};
- 
- 		l2_0: l2-cache {
-@@ -97,6 +112,40 @@ memory@80000000 {
- 		reg = <0x0 0x80000000 0x0 0x0>;
- 	};
- 
-+	cpu_opp_table: opp-table-cpu {
-+		compatible = "operating-points-v2-kryo-cpu";
-+		opp-shared;
-+		nvmem-cells = <&cpu_speed_bin>;
-+
-+		opp-816000000 {
-+			opp-hz = /bits/ 64 <816000000>;
-+			opp-supported-hw = <0x3>;
-+			opp-microvolt = <850000>;
-+			clock-latency-ns = <200000>;
-+		};
-+
-+		opp-1008000000 {
-+			opp-hz = /bits/ 64 <1008000000>;
-+			opp-supported-hw = <0x3>;
-+			opp-microvolt = <850000>;
-+			clock-latency-ns = <200000>;
-+		};
-+
-+		opp-1200000000 {
-+			opp-hz = /bits/ 64 <1200000000>;
-+			opp-supported-hw = <0x3>;
-+			opp-microvolt = <850000>;
-+			clock-latency-ns = <200000>;
-+		};
-+
-+		opp-1416000000 {
-+			opp-hz = /bits/ 64 <1416000000>;
-+			opp-supported-hw = <0x1>;
-+			opp-microvolt = <1000000>;
-+			clock-latency-ns = <200000>;
-+		};
-+	};
-+
- 	pmu {
- 		compatible = "arm,cortex-a53-pmu";
- 		interrupts = <GIC_PPI 7 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_HIGH)>;
-@@ -143,6 +192,68 @@ soc@0 {
- 		dma-ranges = <0 0 0 0 0x10 0>;
- 		ranges = <0 0 0 0 0x10 0>;
- 
-+		qusb_phy_0: phy@7b000 {
-+			compatible = "qcom,ipq5210-qusb2-phy", "qcom,ipq6018-qusb2-phy";
-+			reg = <0x0 0x0007b000 0x0 0x180>;
-+			#phy-cells = <0>;
-+
-+			clocks = <&gcc GCC_USB0_PHY_CFG_AHB_CLK>,
-+				 <&xo_board>;
-+			clock-names = "cfg_ahb",
-+				      "ref";
-+
-+			resets = <&gcc GCC_QUSB2_0_PHY_BCR>;
-+			status = "disabled";
-+		};
-+
-+		ssphy_0: phy@7d000 {
-+			compatible = "qcom,ipq5210-qmp-usb3-phy", "qcom,ipq9574-qmp-usb3-phy";
-+			reg = <0x0 0x0007d000 0x0 0xa00>;
-+			#phy-cells = <0>;
-+
-+			clocks = <&gcc GCC_USB0_AUX_CLK>,
-+				 <&xo_board>,
-+				 <&gcc GCC_USB0_PHY_CFG_AHB_CLK>,
-+				 <&gcc GCC_USB0_PIPE_CLK>;
-+			clock-names = "aux",
-+				      "ref",
-+				      "cfg_ahb",
-+				      "pipe";
-+
-+			resets = <&gcc GCC_USB0_PHY_BCR>,
-+				 <&gcc GCC_USB3PHY_0_PHY_BCR>;
-+			reset-names = "phy",
-+				      "phy_phy";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "usb0_pipe_clk";
-+
-+			status = "disabled";
-+		};
-+
-+		pcie0_phy: phy@84000 {
-+			compatible = "qcom,ipq5210-qmp-gen3x1-pcie-phy";
-+			reg = <0x0 0x00084000 0x0 0x1000>;
-+
-+			clocks = <&gcc GCC_PCIE0_AUX_CLK>,
-+				 <&gcc GCC_PCIE0_AHB_CLK>,
-+				 <&gcc GCC_PCIE0_PIPE_CLK>;
-+			clock-names = "aux", "cfg_ahb", "pipe";
-+
-+			assigned-clocks = <&gcc GCC_PCIE0_AUX_CLK>;
-+			assigned-clock-rates = <20000000>;
-+
-+			resets = <&gcc GCC_PCIE0_PHY_BCR>,
-+				 <&gcc GCC_PCIE0PHY_PHY_BCR>;
-+			reset-names = "phy", "common";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "pcie0_pipe_clk";
-+
-+			#phy-cells = <0>;
-+			status = "disabled";
-+		};
-+
- 		cmn_pll: clock-controller@9b000 {
- 			compatible = "qcom,ipq5210-cmn-pll";
- 			reg = <0x0 0x0009b000 0x0 0x800>;
-@@ -155,6 +266,108 @@ cmn_pll: clock-controller@9b000 {
- 			assigned-clock-rates-u64 = /bits/ 64 <12000000000>;
- 		};
- 
-+		efuse@a4000 {
-+			compatible = "qcom,ipq5210-qfprom", "qcom,qfprom";
-+			reg = <0x0 0x000a4000 0x0 0x741>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			cpu_speed_bin: cpu-speed-bin@28 {
-+				reg = <0x28 0x1>;
-+				bits = <0 8>;
-+			};
-+
-+			tsens_sens11_off: s11@3dd {
-+				reg = <0x3dd 0x1>;
-+				bits = <4 4>;
-+			};
-+
-+			tsens_sens12_off: s12@3de {
-+				reg = <0x3de 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			tsens_sens13_off: s13@3de {
-+				reg = <0x3de 0x1>;
-+				bits = <4 4>;
-+			};
-+
-+			tsens_sens14_off: s14@3e5 {
-+				reg = <0x3e5 0x2>;
-+				bits = <7 4>;
-+			};
-+
-+			tsens_sens15_off: s15@3e6 {
-+				reg = <0x3e6 0x1>;
-+				bits = <3 4>;
-+			};
-+
-+			tsens_mode: mode@419 {
-+				reg = <0x419 0x1>;
-+				bits = <0 3>;
-+			};
-+
-+			tsens_base0: base0@419 {
-+				reg = <0x419 0x2>;
-+				bits = <3 10>;
-+			};
-+
-+			tsens_base1: base1@41a {
-+				reg = <0x41a 0x2>;
-+				bits = <5 10>;
-+			};
-+		};
-+
-+		pcie1_phy: phy@f4000 {
-+			compatible = "qcom,ipq5210-qmp-gen3x2-pcie-phy",
-+				     "qcom,ipq9574-qmp-gen3x2-pcie-phy";
-+			reg = <0x0 0x000f4000 0x0 0x2000>;
-+
-+			clocks = <&gcc GCC_PCIE1_AUX_CLK>,
-+				 <&gcc GCC_PCIE1_AHB_CLK>,
-+				 <&gcc GCC_PCIE1_PIPE_CLK>;
-+			clock-names = "aux", "cfg_ahb", "pipe";
-+
-+			assigned-clocks = <&gcc GCC_PCIE1_AUX_CLK>;
-+			assigned-clock-rates = <20000000>;
-+
-+			resets = <&gcc GCC_PCIE1_PHY_BCR>,
-+				 <&gcc GCC_PCIE1PHY_PHY_BCR>;
-+			reset-names = "phy", "common";
-+
-+			#clock-cells = <0>;
-+			clock-output-names = "pcie1_pipe_clk";
-+
-+			#phy-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		tsens: thermal-sensor@4a9000 {
-+			compatible = "qcom,ipq5210-tsens", "qcom,ipq5332-tsens";
-+			reg = <0x0 0x004a9000 0x0 0x1000>,
-+			      <0x0 0x004a8000 0x0 0x1000>;
-+			nvmem-cells = <&tsens_mode>,
-+				      <&tsens_base0>,
-+				      <&tsens_base1>,
-+				      <&tsens_sens11_off>,
-+				      <&tsens_sens12_off>,
-+				      <&tsens_sens13_off>,
-+				      <&tsens_sens14_off>,
-+				      <&tsens_sens15_off>;
-+			nvmem-cell-names = "mode",
-+					   "base0",
-+					   "base1",
-+					   "tsens_sens11_off",
-+					   "tsens_sens12_off",
-+					   "tsens_sens13_off",
-+					   "tsens_sens14_off",
-+					   "tsens_sens15_off";
-+			interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "combined";
-+			#thermal-sensor-cells = <1>;
-+			#qcom,sensors = <5>;
-+		};
-+
- 		tlmm: pinctrl@1000000 {
- 			compatible = "qcom,ipq5210-tlmm";
- 			reg = <0x0 0x01000000 0x0 0x300000>;
-@@ -171,8 +384,8 @@ gcc: clock-controller@1800000 {
- 			reg = <0x0 0x01800000 0x0 0x40000>;
- 			clocks = <&xo_board>,
- 				 <&sleep_clk>,
--				 <0>,
--				 <0>,
-+				 <&pcie0_phy>,
-+				 <&pcie1_phy>,
- 				 <0>,
- 				 <0>;
- 			#clock-cells = <1>;
-@@ -231,6 +444,88 @@ sdhc: mmc@7804000 {
- 			status = "disabled";
- 		};
- 
-+		qpic_bam: dma-controller@7984000 {
-+			compatible = "qcom,bam-v1.7.0";
-+			reg = <0x0 0x07984000 0x0 0x1c000>;
-+			interrupts = <GIC_SPI 56 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&gcc GCC_QPIC_AHB_CLK>;
-+			clock-names = "bam_clk";
-+			#dma-cells = <1>;
-+			qcom,ee = <0>;
-+
-+			status = "okay";
-+		};
-+
-+		qpic_nand: spi@79b0000 {
-+			compatible = "qcom,ipq5210-snand", "qcom,ipq9574-snand";
-+			reg = <0x0 0x079b0000 0x0 0x10000>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			clocks = <&gcc GCC_QPIC_CLK>,
-+				 <&gcc GCC_QPIC_AHB_CLK>,
-+				 <&gcc GCC_QPIC_IO_MACRO_CLK>;
-+			clock-names = "core",
-+				      "aon",
-+				      "iom";
-+
-+			dmas = <&qpic_bam 0>,
-+			       <&qpic_bam 1>,
-+			       <&qpic_bam 2>;
-+			dma-names = "tx",
-+				    "rx",
-+				    "cmd";
-+
-+			status = "disabled";
-+		};
-+
-+		usb3: usb@8a00000 {
-+			compatible = "qcom,ipq5210-dwc3", "qcom,snps-dwc3";
-+			reg = <0x0 0x08a00000 0x0 0x200000>;
-+
-+			clocks = <&gcc GCC_CNOC_USB_CLK>,
-+				 <&gcc GCC_USB0_MASTER_CLK>,
-+				 <&gcc GCC_USB0_PHY_CFG_AHB_CLK>,
-+				 <&gcc GCC_USB0_SLEEP_CLK>,
-+				 <&gcc GCC_USB0_MOCK_UTMI_CLK>;
-+
-+			clock-names = "cfg_noc",
-+				      "core",
-+				      "iface",
-+				      "sleep",
-+				      "mock_utmi";
-+
-+			assigned-clocks = <&gcc GCC_USB0_MASTER_CLK>,
-+					  <&gcc GCC_USB0_MOCK_UTMI_CLK>;
-+			assigned-clock-rates = <200000000>,
-+					       <24000000>;
-+
-+			interrupts-extended = <&intc GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&intc GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&intc GIC_SPI 165 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&intc GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>,
-+					      <&intc GIC_SPI 175 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "dwc_usb3",
-+					  "pwr_event",
-+					  "qusb2_phy",
-+					  "dp_hs_phy_irq",
-+					  "dm_hs_phy_irq";
-+
-+			phys = <&qusb_phy_0>,
-+			       <&ssphy_0>;
-+			phy-names = "usb2-phy",
-+				    "usb3-phy";
-+
-+			resets = <&gcc GCC_USB_BCR>;
-+
-+			tx-fifo-resize;
-+			snps,is-utmi-l1-suspend;
-+			snps,hird-threshold = /bits/ 8 <0x0>;
-+			snps,dis_u2_susphy_quirk;
-+			snps,dis_u3_susphy_quirk;
-+
-+			status = "disabled";
-+		};
-+
- 		intc: interrupt-controller@b000000 {
- 			compatible = "qcom,msm-qgic2";
- 			interrupt-controller;
-@@ -270,6 +565,24 @@ watchdog@b017000 {
- 			clocks = <&sleep_clk>;
- 		};
- 
-+		apcs_glb: mailbox@b111000 {
-+			compatible = "qcom,ipq5210-apcs-apps-global",
-+				     "qcom,ipq6018-apcs-apps-global";
-+			reg = <0x0 0x0b111000 0x0 0x1000>;
-+			#clock-cells = <1>;
-+			clocks = <&a53pll>, <&xo_board>, <&gcc GPLL0>;
-+			clock-names = "pll", "xo", "gpll0";
-+			#mbox-cells = <1>;
-+		};
-+
-+		a53pll: clock@b116000 {
-+			compatible = "qcom,ipq5210-a53pll";
-+			reg = <0x0 0x0b116000 0x0 0x1000>;
-+			#clock-cells = <0>;
-+			clocks = <&xo_board>;
-+			clock-names = "xo";
-+		};
-+
- 		timer@b120000 {
- 			compatible = "arm,armv7-timer-mem";
- 			reg = <0x0 0x0b120000 0x0 0x1000>;
-@@ -333,6 +646,293 @@ frame@b128000 {
- 				status = "disabled";
- 			};
- 		};
-+
-+		pcie1: pcie@50000000 {
-+			compatible = "qcom,pcie-ipq5210", "qcom,pcie-ipq9574";
-+			reg = <0x0 0x50000000 0x0 0xf1c>,
-+			      <0x0 0x50000f20 0x0 0xa8>,
-+			      <0x0 0x50001000 0x0 0x1000>,
-+			      <0x0 0x000f0000 0x0 0x3000>,
-+			      <0x0 0x50100000 0x0 0x1000>,
-+			      <0x0 0x000f6000 0x0 0x1000>;
-+			reg-names = "dbi",
-+				    "elbi",
-+				    "atu",
-+				    "parf",
-+				    "config",
-+				    "mhi";
-+			device_type = "pci";
-+			linux,pci-domain = <1>;
-+			bus-range = <0x00 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+
-+			ranges = <0x01000000 0x0 0x0 0x0 0x50200000 0x0 0x00100000>,
-+				 <0x02000000 0x0 0x50300000 0x0 0x50300000 0x0 0x0fd00000>;
-+
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 0x7>;
-+			interrupt-map = <0 0 0 1 &intc 0 0 GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 2 &intc 0 0 GIC_SPI 201 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 3 &intc 0 0 GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 4 &intc 0 0 GIC_SPI 203 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			interrupts = <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 197 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 198 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 199 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "msi0",
-+					  "msi1",
-+					  "msi2",
-+					  "msi3",
-+					  "msi4",
-+					  "msi5",
-+					  "msi6",
-+					  "msi7",
-+					  "global";
-+
-+			clocks = <&gcc GCC_PCIE1_AXI_M_CLK>,
-+				 <&gcc GCC_PCIE1_AXI_S_CLK>,
-+				 <&gcc GCC_PCIE1_AXI_S_BRIDGE_CLK>,
-+				 <&gcc GCC_PCIE1_RCHNG_CLK>,
-+				 <&gcc GCC_PCIE1_AHB_CLK>,
-+				 <&gcc GCC_PCIE1_AUX_CLK>;
-+			clock-names = "axi_m",
-+				      "axi_s",
-+				      "axi_bridge",
-+				      "rchng",
-+				      "ahb",
-+				      "aux";
-+
-+			assigned-clocks = <&gcc GCC_PCIE1_RCHNG_CLK>;
-+			assigned-clock-rates = <100000000>;
-+
-+			resets = <&gcc GCC_PCIE1_PIPE_ARES>,
-+				 <&gcc GCC_PCIE1_CORE_STICKY_RESET>,
-+				 <&gcc GCC_PCIE1_AXI_S_STICKY_RESET>,
-+				 <&gcc GCC_PCIE1_AXI_S_ARES>,
-+				 <&gcc GCC_PCIE1_AXI_M_STICKY_RESET>,
-+				 <&gcc GCC_PCIE1_AXI_M_ARES>,
-+				 <&gcc GCC_PCIE1_AUX_ARES>,
-+				 <&gcc GCC_PCIE1_AHB_ARES>;
-+			reset-names = "pipe",
-+				      "sticky",
-+				      "axi_s_sticky",
-+				      "axi_s",
-+				      "axi_m_sticky",
-+				      "axi_m",
-+				      "aux",
-+				      "ahb";
-+
-+			interconnects = <&gcc MASTER_CNOC_PCIE1 &gcc SLAVE_CNOC_PCIE1>,
-+					<&gcc MASTER_SNOC_PCIE1 &gcc SLAVE_SNOC_PCIE1>;
-+			interconnect-names = "pcie-mem", "cpu-pcie";
-+
-+			status = "disabled";
-+
-+			pcie1_port0: pcie@0 {
-+				device_type = "pci";
-+				reg = <0x0 0x0 0x0 0x0 0x0>;
-+				bus-range = <0x01 0xff>;
-+
-+				phys = <&pcie1_phy>;
-+
-+				#address-cells = <3>;
-+				#size-cells = <2>;
-+				ranges;
-+			};
-+		};
-+
-+		pcie0: pcie@70000000 {
-+			compatible = "qcom,pcie-ipq5210", "qcom,pcie-ipq9574";
-+			reg = <0x0 0x70000000 0x0 0xf1c>,
-+			      <0x0 0x70000f20 0x0 0xa8>,
-+			      <0x0 0x70001000 0x0 0x1000>,
-+			      <0x0 0x00080000 0x0 0x3000>,
-+			      <0x0 0x70100000 0x0 0x1000>,
-+			      <0x0 0x00086000 0x0 0x1000>;
-+			reg-names = "dbi",
-+				    "elbi",
-+				    "atu",
-+				    "parf",
-+				    "config",
-+				    "mhi";
-+			device_type = "pci";
-+			linux,pci-domain = <0>;
-+			bus-range = <0x00 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+
-+			ranges = <0x01000000 0x0 0x0 0x0 0x70200000 0x0 0x00100000>,
-+				 <0x02000000 0x0 0x70300000 0x0 0x70300000 0x0 0x0fd00000>;
-+
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 0x7>;
-+			interrupt-map = <0 0 0 1 &intc 0 0 GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 2 &intc 0 0 GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 3 &intc 0 0 GIC_SPI 187 IRQ_TYPE_LEVEL_HIGH>,
-+					<0 0 0 4 &intc 0 0 GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			interrupts = <GIC_SPI 176 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 177 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 178 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 179 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 180 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 181 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 182 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "msi0",
-+					  "msi1",
-+					  "msi2",
-+					  "msi3",
-+					  "msi4",
-+					  "msi5",
-+					  "msi6",
-+					  "msi7",
-+					  "global";
-+
-+			clocks = <&gcc GCC_PCIE0_AXI_M_CLK>,
-+				 <&gcc GCC_PCIE0_AXI_S_CLK>,
-+				 <&gcc GCC_PCIE0_AXI_S_BRIDGE_CLK>,
-+				 <&gcc GCC_PCIE0_RCHNG_CLK>,
-+				 <&gcc GCC_PCIE0_AHB_CLK>,
-+				 <&gcc GCC_PCIE0_AUX_CLK>;
-+			clock-names = "axi_m",
-+				      "axi_s",
-+				      "axi_bridge",
-+				      "rchng",
-+				      "ahb",
-+				      "aux";
-+
-+			assigned-clocks = <&gcc GCC_PCIE0_RCHNG_CLK>;
-+			assigned-clock-rates = <100000000>;
-+
-+			resets = <&gcc GCC_PCIE0_PIPE_ARES>,
-+				 <&gcc GCC_PCIE0_CORE_STICKY_RESET>,
-+				 <&gcc GCC_PCIE0_AXI_S_STICKY_RESET>,
-+				 <&gcc GCC_PCIE0_AXI_S_ARES>,
-+				 <&gcc GCC_PCIE0_AXI_M_STICKY_RESET>,
-+				 <&gcc GCC_PCIE0_AXI_M_ARES>,
-+				 <&gcc GCC_PCIE0_AUX_ARES>,
-+				 <&gcc GCC_PCIE0_AHB_ARES>;
-+			reset-names = "pipe",
-+				      "sticky",
-+				      "axi_s_sticky",
-+				      "axi_s",
-+				      "axi_m_sticky",
-+				      "axi_m",
-+				      "aux",
-+				      "ahb";
-+
-+			interconnects = <&gcc MASTER_CNOC_PCIE0 &gcc SLAVE_CNOC_PCIE0>,
-+					<&gcc MASTER_SNOC_PCIE0 &gcc SLAVE_SNOC_PCIE0>;
-+			interconnect-names = "pcie-mem", "cpu-pcie";
-+
-+			status = "disabled";
-+
-+			pcie0_port0: pcie@0 {
-+				device_type = "pci";
-+				reg = <0x0 0x0 0x0 0x0 0x0>;
-+				bus-range = <0x01 0xff>;
-+
-+				phys = <&pcie0_phy>;
-+
-+				#address-cells = <3>;
-+				#size-cells = <2>;
-+				ranges;
-+			};
-+		};
-+	};
-+
-+	thermal_zones: thermal-zones {
-+		ethphy-thermal {
-+			thermal-sensors = <&tsens 11>;
-+
-+			trips {
-+				ethphy-critical {
-+					temperature = <120000>;
-+					hysteresis = <9000>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pon-uniphy-thermal {
-+			thermal-sensors = <&tsens 12>;
-+
-+			trips {
-+				pon-uniphy-critical {
-+					temperature = <120000>;
-+					hysteresis = <9000>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		nss-top-thermal {
-+			thermal-sensors = <&tsens 13>;
-+
-+			trips {
-+				nss-top-critical {
-+					temperature = <120000>;
-+					hysteresis = <9000>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		cpu0-thermal {
-+			thermal-sensors = <&tsens 14>;
-+
-+			trips {
-+				cpu-critical {
-+					temperature = <115000>;
-+					hysteresis = <9000>;
-+					type = "critical";
-+				};
-+
-+				cpu0_thermal_alert: cpu-passive {
-+					temperature = <100000>;
-+					hysteresis = <9000>;
-+					type = "passive";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&cpu0_thermal_alert>;
-+					/* Set maximum frequency as 816 MHz */
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-+							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+
-+		cpu1-thermal {
-+			thermal-sensors = <&tsens 15>;
-+
-+			trips {
-+				cpu-critical {
-+					temperature = <115000>;
-+					hysteresis = <9000>;
-+					type = "critical";
-+				};
-+
-+				cpu-passive {
-+					temperature = <100000>;
-+					hysteresis = <9000>;
-+					type = "passive";
-+				};
-+			};
-+		};
- 	};
- 
- 	timer {
+ &sdhc {
+-	max-frequency = <192000000>;
+-	bus-width = <4>;
+-	mmc-ddr-1_8v;
+-	mmc-hs200-1_8v;
+-	pinctrl-0 = <&sdhc_default_state>;
+-	pinctrl-names = "default";
+-
+ 	status = "okay";
+ };
+-
+-&sleep_clk {
+-	clock-frequency = <32000>;
+-};
+-
+-&tlmm {
+-	qup_uart1_default_state: qup-uart1-default-state {
+-		pins = "gpio38", "gpio39";
+-		function = "qup_se1";
+-		drive-strength = <6>;
+-		bias-pull-down;
+-	};
+-
+-	sdhc_default_state: sdhc-default-state {
+-		clk-pins {
+-			pins = "gpio5";
+-			function = "sdc_clk";
+-			drive-strength = <8>;
+-			bias-disable;
+-		};
+-
+-		cmd-pins {
+-			pins = "gpio4";
+-			function = "sdc_cmd";
+-			drive-strength = <8>;
+-			bias-pull-up;
+-		};
+-
+-		data-pins {
+-			pins = "gpio0", "gpio1", "gpio2", "gpio3";
+-			function = "sdc_data";
+-			drive-strength = <8>;
+-			bias-pull-up;
+-		};
+-	};
+-};
+-
+-&uart1 {
+-	pinctrl-0 = <&qup_uart1_default_state>;
+-	pinctrl-names = "default";
+-
+-	status = "okay";
+-};
+-
+-/*
+- * The frequency of xo_board is fixed to 24 MHz, which is routed
+- * from WiFi output clock 48 MHz divided by 2.
+- */
+-&xo_board {
+-	clock-div = <2>;
+-	clock-mult = <1>;
+-};
+-
+-&xo_clk {
+-	clock-frequency = <48000000>;
+-};
 
 -- 
 2.34.1
