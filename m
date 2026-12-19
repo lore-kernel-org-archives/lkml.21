@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719267;
-	b=bL2GQQcYv9hNB+TgIZ2DP883KxhHno28enmOWKdebD6t5j8a6YyInvr6bsb5uG7HV4+7
-	 jOL1JWHpwubr9lM6w3eWyLZ/YrmfPftHCebwLU6zPtpVwY7ySjVMQMh1Z8SZnRHG9AcgA
-	 pyCuIm7vL0Pa1dm8KDzOjIagX9RzLGPc+rXvqTwQoDcgFs13p6SjwGeFVkb0rcHgZOu93
-	 FMQJ9YOhbRCnKWDExRDrD46Iq24ud0FRG+yvJ/b5q8U3KxFA4YTeu/InLO+hcanOgHVMO
-	 +SYHC8pSB3aLZYwoCzOmvL2yMpxIz3+KEfqwdN5HxXzIGjb9RbBCER2E5WwRNU1Q/gg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719267;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=v0u8R5NXOumWlxlwhRRveIb4j8b6J4IA8e1XtT36Alw=;
-	b=Z6exhQ8AtcXBlU3drbsChVGXCJL9qFpquMYdqK10Ja18kg8SouTrSz17/gwG2hPUJNJT
-	 AgEEX/9VaoBeN+DMWarm6QkBC9toTAefRCckfJXW4n9gmmYzVvhZG1rfOFpPM/Lbj/IKC
-	 VWLLDhMSJ8RpaGyu2y/HEwM3HGVCf6+hv/thUWro3X3kUuRxIYB6ZMPz5DLsP563SZkZT
-	 LxtwNlDD4GGNR6dpA+Afa0aULUPM3SX6iafn/W9h4AY6a5Rt+OPGSwGPhusCzCieVHPD3
-	 wWYjhw7fZvUf4hEcufMZ93fEWZHvcrxJolmEKIyXx6iopq/gsHcE8h26q5yCQmwTTPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797719291;
+	b=FTpXCNxWlStbk/v/qxhPm0bxbX/R86NIfNrP4FARp8Pc/BfIxF4wBgyVq6OHX3drUBN5
+	 uJU8xJXm96VgdioCMPLLpcn4/VZqNcmRQs65fRRQ5kFB9rI1lvEg4eiWt+cZB0D9pc5mn
+	 q63SXDg9+xoxAFG/uRc7tIoU6j/hpa3VJUnNmEVYYzd8ITx9YEQJHO+bzOPEctkdweGXP
+	 3Zqiy/RLPH18E0wTFH4UVD96szAZJvReiCN2PDs3/vnXaIlBGWk4+2WhSGj2BhgvYJyF4
+	 gDuVN2QjPnJBMSCYQgTRGpULPsP/HM804vIuBUqKRA5UJmDrfax/vzX5bYNSTZBSVJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+	b=QzR5evDmAMxW8uO8aK7GNYj3XmlgHG3f1FuMHS68jVg/HNCfUksUdJZ4VgqQtMWDr7Us
+	 4f3NxheTVT1MmQaAEgQIz6JIKVR5TaCouMunS/TazL6yHd+Tz6U7ev/TibHD6lYIN0Jwm
+	 bPvPI+Jlz6GprnoyFMbVkH+QI7ZTqhvk04yLUnlVg0FzkDJHbVJQGQZcr96IAXb2HCGnU
+	 hiyzvo92ycVeV82OZLak+W7lauU3+KMIb3vaaAlPjAxB4KUb1XuMxjdBUXDJAWrUg9b6N
+	 J+zatoybNnBRmMxqbDnhJ2J8iwsFGg4tP6wOq2LGrgngmoaTg1RIrKkIoLWpZjcTUdw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACFF606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACFF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b2862dbeeso891328eaf.1
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:27:46 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8967A606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8967A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b7c5cd6c67so30119867b3.2
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:28:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797719290; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nvg50KwGGVxOCjv49rSys21SEa5pGw4+7IbHzFTx6P4MYZEcLTEeAoCDzy8fKkKrsk
+         BZP4JLfEbXzJDNJBXXLidpYXPmQaWLh4Gs73TDNjvCwF0lltOsEgx93qALrCTQ+bwXkQ
+         ow3Wc+5/fCVNEhCwj/FM9Hbk0JzqvgX7UDbwHpay3MopRzRWqjcQ8oM0zHmAUK1ppH03
+         lyiuxFtGOlng75wnb+XHcu4YIS3eyQGipOUItCGMbRJFZ4Jp3mcti/FmwQwn2tt/pVVX
+         4G+QF/+SsJVQwPGx6wNgiSZdNBP1q6oDXpx0mOp1mNBldG7JwYF7he+pHLPHKHHBtw/h
+         AOpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        fh=UIO+CaP/mv8enOPcbJGE3bw25l8hv75c5NPzObBUyLY=;
+        b=Y9LSLISlb218DjWPe5wb62cCQlFrwNu/TZOC4IZ3mb9PknTIqolL7gob9kmPO7T+zK
+         N6csh3w4F8j6O2aGIss9JGBwbw3lI3Aeq9c/Z4T3Bch7YkyRYnfecr7mgYgr8OI62LcN
+         BAeKQ+rKO/+BYYF98VrtLoMqnFrVFA4oJzaexcTotEisypO9yPH0WAsUTCec8t6jVSuV
+         C66UE6KFaf8HS+yYhenPFAXoUjOmkpIQem1eW52Bc1fKiCLSG+QNuKpJwxcvnzRLRCAq
+         OagDvgyIlLqtim/9JWtwJMGSMvoTxfv4YiD7BgzRKRMgWJx2MMFByxpAobhkZb/v+F7b
+         OumQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797719290; x=1798324090; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        b=Gxkt6qM5ZkEDC4zT0NPNbVsL7W41+yzzf9WTAPYEd8QpMFhNH1Njh933+zp8oh2Hbz
+         3wRBPO6oD+vBOxsNplVtM9YU0FYE758bsut44uHFz5xa72mOjLoaxSUVpbM+Qw+/QHcR
+         IXwxx652nEyjedM2Cs/B41VYMat8VVkHyiX0dE+I4Rw3TEfC15MNoWDxjlXgOkI0E2TN
+         Hzb2xI2R0qMSJ6kmzZhMLhxoKjCeKBHc15c85dwj18Rhxpgy67akNUy0L1KGMXcf7/Kc
+         i8FYnCXLP6hkIO1MNfDmZtINIoQQx4ZnPzeCSxOuexEtPoC0xgc+4XDXWv6it031vPCC
+         ixPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797719266; x=1798324066;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=v0u8R5NXOumWlxlwhRRveIb4j8b6J4IA8e1XtT36Alw=;
-        b=N0RrBSzx7svvAK5+0NzQ08Ao/qsd7584YAtlpYSybvjeEUAwzFoKWCgLeqRSa+w6YU
-         nsKrdq5QSpzpBTv5Nk7wS+hQ1qTfW1XDhuNiLv/kS0FWO1tjWMShfNzG/sG1tPPT0odb
-         TG8ZbBPFAMF+IiWlUXTUHOWJd/k5F0ODDPhEbQJ9nXjh/bqRKnfpmyl2EAqY56eicBqj
-         c6DRg6UkOYFj/zKsM7od6a3yFnxSZVnXuiexDYA0O7cFNtiIu/C5DF7pCHl0TOnYzc/t
-         JAx5cy/oe73/FPSAiDW9dnbkNflO7SV0sIAmQfnsTEB16oATDYq8wULFqrTnlDlDwHmP
-         JiyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFs9cJgEP7OWQO4ZDERFCQHGqMgQXeFjGuEHrpthcc1sfG3QWXOpCYpaWDd8D1nb800jlD6zo8600aWNPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErFRscSWEl8aSQurNat3GyjQtpiWi7AAoXcdYwygGqpWr80z+p
-	ZgysRRt5MXQPjxtho63KTsW963ajL28pDezZmS/GJuxn7DlmuIoMPZtyt4uQGBvGzzFjRRm+4RI
-	Mx8GEAPtP+P5r9IqP8SBkS6OevNpDpjbVbQVntNCoG8GiY3Aq8z4LqSMIN0c=
+        d=1e100.net; s=20260707; t=1797719290; x=1798324090;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        b=TQ8ReVGyAAnNrYmVP8nNmJr8xd5DbcddHO6hNXnAe3ws30KTcivRUvKM3DdixjAPHQ
+         MXGUkj9Qa5jcltYaSlHDmoPYIm5Z/fNut58XuG4WqcDvWnctWviUwuidgYoINnPF1zGA
+         rgRS5YIYkjqJgSYB0Ul8+d2KiEq54bE/wDAOe5rzl5xVFChoxCUBkV51CR39h9utWXsi
+         lBYl1eC3Azwh/h3MQF8N+13M4YWl93XByw3d1/NnQpSqq2aL3hBY7BWCDvZb47CCsc8a
+         H9lSAU781TzWYaUxmDmYN8SNOHLRCWU6wxwyu+R3cV0Y3ZHCgPzmU43zOwsJ7wg3M0XY
+         pGhA==
+X-Forwarded-Encrypted: i=1; AL+hErFGBJOBnqwmaqklcLEMwAmaeByDkOPLmnpt6MdFAL6wodrWie4tpDcSFP7FJuv4P0zPXT6F1ShGB5KORAY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYgtUBIcPkQXH9yxSkdr+c+EvAuutGqeejj6xJPnGxPs+18GO/
+	Dq848qsqP49smS5P3j8P3gSkGtozkLu+OTha6Q3nUTo+ZMStSNC506gpYZOdcK4cjJG184l2ZSl
+	KH3WaJ+aycMbsnHqnC0b/PXIkd3MkgzY=
+X-Gm-Gg: AZFdTZd38QJtkNvShgOAli55P+4xxFiXme/XsL/JmIyTy7kWnYXCnj8GEXFPgxbMCqk
+	jsLqqt2IKXvXE0egey2+e8rSrPsSMEdNzklw+Z330TfF4kAmATXVrxqemdwYmKgFCskuKVrnw2W
+	eXScl3d0V9+36fCUtXyXuH63VRCLjK3xvrMzmOIzbwsgqYzAYcbyZwB5f89hzBYy0kIMakC+63P
+	q399o13eJyK9R8mJHAhhTjHgOFPkKQiFpmDvJEyCK2bJPvskCHbVy2/7+Jde6hUO2IqPzDoyIWk
+	Azw87HC5XCkl7Q0yxSZZGyUhwkhD/2xShLPz+HzRfUfXfktO4eqaY0wq4RwHPXEyM3ka1kRJXQ+
+	T1cjQd5H62t94Rvkx7TstH/PVB19WFDD2kVRZ9itcgzKN9HcjeObWqQDn
+X-Received: by 2002:a05:690e:1385:b0:67d:a511:5e71 with SMTP id
+ 956f58d0204a3-681d9f7e39dmr701031d50.150.1797719290336; Sat, 19 Dec 2026
+ 14:28:10 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,301 +103,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:162a:b0:721:6505:26dd with SMTP id
- 006d021491bc7-72ee1d4b585mr1703919eaf.75.1797719265784; Sat, 19 Dec 2026
- 14:27:45 -0800 (PST)
-Date: Sat, 19 Dec 2026 14:27:45 -0800
-In-Reply-To: <6ae67a19.6552420f.2a0efc.001e.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2704e1.32eedea3.a494a.0002.GAE@google.com>
-Subject: Re: [syzbot] [block?] possible deadlock in wbt_init_enable_default
-From: syzbot <syzbot+e2e1def00b1be94f0a22@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, syzbot@kernel.org, syzbot@lists.linux.dev, 
-	syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com
+References: <20261219023133.45-1-ndokutovich@gmail.com> <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
+In-Reply-To: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
+From: Roman Rus <rus.roman@gmail.com>
+Date: Sat, 19 Dec 2026 17:27:59 -0500
+X-Gm-Features: Aa3M54qhptAZ5WZlCgkLfcOPSfobMYso63eDaVSPfdtEcikc7BjHO7p0ad8Oa0M
+Message-ID: <CABJonzaHQSWPR1fs6Hqi=UgLunxuSds8iJ+LWsmUC3wxMDZTEw@mail.gmail.com>
+Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Hi Nikolai,
 
-HEAD commit:    015013480955 Merge tag 'riscv-for-linus-7.4-rc8' of git://..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12ccfb73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=abbfde96b0c1bdc5
-dashboard link: https://syzkaller.appspot.com/bug?extid=e2e1def00b1be94f0a22
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16fe664b580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11fe664b580000
+I tested your patch against my isolated two-VM CIFS reproducer using
+identical v7.4-rc5 builds (kernel 7.4.0-rc5-cifslab, same .config,
+taint=0, separate fixed-kernel Samba 4.17.12 server VM on 6.1.0-54)
+swapping only the signed netfs.ko module (pre-patch blob 42ca521fcad3,
+patched blob cab03444b9d5).
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-01501348.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/17813d01e0fe/vmlinux-01501348.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/2b787c6fc939/bzImage-01501348.xz
+1. With controlled memcg reclaim pressure and default dirty ratios
+   (MemoryHigh=2500M, MemoryMax=4G, MemorySwapMax=4G,
+    vm.dirty_ratio=20, vm.dirty_background_ratio=10):
+   - Unpatched: FAIL, write() returned -EFAULT at 2,782,920,704 bytes
+     (netfs_perform_write returned -14; source buffer readable and
+     matched; ~4.6 MiB swap; high 166, max 0, oom 0).
+   - Patched: PASS, full 10 GiB (10,737,418,240 bytes) copied, fsync
+     and SHA-256 verified in 292.3s (~4.6 MiB swap; high 31009, max 0,
+     oom 0). A kprobe on the new copy_failed branch recorded 2,432
+     retries (2,445 in kprobe_profile) with zero negative returns from
+     netfs_perform_write across 24,883 calls.
 
-The issue was bisected by AI to:
+2. With my original lab settings (MemoryMax=4G, MemorySwapMax=4G,
+   vm.dirty_ratio=80, vm.dirty_background_ratio=10):
+   - Unpatched: FAIL with -EFAULT at 4,598,005,760 bytes (no OOM).
+   - Patched (2/2 runs): hit copy_failed 36 and 13 times with zero
+     negative returns from netfs_perform_write across 4,403 calls, but
+     then hit a memcg OOM kill at 4,616,880,128 bytes with
+     file_dirty=4,261,412,864 and file_writeback=12,582,912.
+   - Note: this same memcg OOM also occurred earlier on unpatched 6.10
+     when avoiding -EFAULT via mlock (file_dirty=4,276,813,824), so it
+     appears unrelated to your retry patch (just dirty cache exhausting
+     the 4 GiB cgroup once -EFAULT no longer aborts the write early).
 
-commit 6f491a8d4b92d1a840fd9209cba783c84437d0b7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:28 2024 +0000
+With the caveat about the separate dirty_ratio=80 + MemoryMax=4G OOM
+above, your patch fixes the CIFS -EFAULT regression in my tests.
 
-    block: track disk DEAD state automatically for modeling queue freeze lockdep
+Tested-by: Roman Rus <rus.roman@gmail.com>
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=82d66a5a-e099-47cc-8ecb-fc6839973677
-
-AI-generated root cause summary:
-A race between disk registration in dm_setup_md_queue() and concurrent device
-removal (dm_destroy() -> blk_mark_disk_dead()) causes the queue freeze lockdep
-state tracking in block/blk-mq.c and block/blk.h to become inconsistent.
-Although rq_qos_add() freezes and subsequently unfreezes the queue during
-wbt_init_enable_default(), blk_unfreeze_release_lock() skips releasing
-q->io_lockdep_map because the disk was concurrently marked dead/dying. When
-wbt_init_enable_default() immediately proceeds to acquire q->debugfs_mutex,
-lockdep detects an apparent circular locking dependency against the leaked
-lockdep map. In production kernels without CONFIG_LOCKDEP, the queue is properly
-unfrozen and no deadlock or memory corruption occurs.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e2e1def00b1be94f0a22
-
-AI patch candidate, your feedback is welcome:
-block: fix race in queue freeze lockdep tracking
-https://lore.kernel.org/all/26b8e0d5-ee3e-4c15-8a1b-0e76ccecc501@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e2e1def00b1be94f0a22@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz.1.521/8161 is trying to acquire lock:
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: blk_debugfs_lock block/blk.h:830 [inline]
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
-
-but task is already holding lock:
-ffff8880284266d0 (&q->q_usage_counter(io)#565){++++}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #3 (&q->q_usage_counter(io)#565){++++}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       blk_alloc_queue+0x610/0x790 block/blk-core.c:503
-       __blk_alloc_disk+0xa0/0x170 block/genhd.c:1527
-       alloc_dev drivers/md/dm.c:2354 [inline]
-       dm_create+0x5e8/0x1530 drivers/md/dm.c:2568
-       dev_create+0x121/0x2a0 drivers/md/dm-ioctl.c:977
-       ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
-       dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
-       dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
-       __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
-       __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
-       __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #2 (fs_reclaim){+.+.}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
-       fs_reclaim_acquire+0xc4/0x100 mm/page_alloc.c:4402
-       might_alloc include/linux/sched/mm.h:316 [inline]
-       slab_pre_alloc_hook mm/slub.c:4673 [inline]
-       slab_alloc_node mm/slub.c:5011 [inline]
-       kmem_cache_alloc_lru_noprof+0x5f/0x6a0 mm/slub.c:5066
-       __d_alloc+0x34/0xad0 fs/dcache.c:1966
-       d_alloc+0x4a/0x1e0 fs/dcache.c:2052
-       lookup_one_qstr_excl+0x171/0x250 fs/namei.c:1817
-       __start_dirop fs/namei.c:2937 [inline]
-       start_dirop+0x59/0xb0 fs/namei.c:2959
-       simple_start_creating+0xf9/0x110 fs/libfs.c:2281
-       debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:397
-       debugfs_start_creating fs/debugfs/inode.c:371 [inline]
-       debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:575
-       regulator_init+0x97/0x180 drivers/regulator/core.c:6787
-       do_one_initcall+0x11c/0x6f0 init/main.c:1432
-       do_initcall_level init/main.c:1494 [inline]
-       do_initcalls init/main.c:1510 [inline]
-       do_basic_setup init/main.c:1530 [inline]
-       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
-       kernel_init+0x21/0x1e0 init/main.c:1635
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #1 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write_nested+0x8f/0x1f0 kernel/locking/rwsem.c:1757
-       inode_lock_nested include/linux/fs.h:1074 [inline]
-       __start_dirop fs/namei.c:2935 [inline]
-       start_dirop+0x4b/0xb0 fs/namei.c:2959
-       simple_start_creating+0xf9/0x110 fs/libfs.c:2281
-       debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:397
-       debugfs_start_creating fs/debugfs/inode.c:371 [inline]
-       debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:575
-       blk_register_queue+0x199/0x640 block/blk-sysfs.c:968
-       __add_disk+0x7dd/0xf10 block/genhd.c:531
-       add_disk_fwnode+0x279/0x480 block/genhd.c:604
-       add_disk include/linux/blkdev.h:799 [inline]
-       brd_alloc.isra.0+0x5ab/0x820 drivers/block/brd.c:340
-       brd_init+0x167/0x190 drivers/block/brd.c:420
-       do_one_initcall+0x11c/0x6f0 init/main.c:1432
-       do_initcall_level init/main.c:1494 [inline]
-       do_initcalls init/main.c:1510 [inline]
-       do_basic_setup init/main.c:1530 [inline]
-       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
-       kernel_init+0x21/0x1e0 init/main.c:1635
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (&q->debugfs_mutex){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
-       blk_debugfs_lock block/blk.h:830 [inline]
-       wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
-       blk_register_queue+0x4b8/0x640 block/blk-sysfs.c:995
-       __add_disk+0x7dd/0xf10 block/genhd.c:531
-       add_disk_fwnode+0x118/0x480 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       dm_setup_md_queue+0x288/0x640 drivers/md/dm.c:2641
-       table_load+0x4e8/0x7b0 drivers/md/dm-ioctl.c:1661
-       ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
-       dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
-       dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
-       __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
-       __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
-       __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-other info that might help us debug this:
-
-Chain exists of:
-  &q->debugfs_mutex --> fs_reclaim --> &q->q_usage_counter(io)#565
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&q->q_usage_counter(io)#565);
-                               lock(fs_reclaim);
-                               lock(&q->q_usage_counter(io)#565);
-  lock(&q->debugfs_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz.1.521/8161: 6, on CPU#0:
- #0: ffff8880152a2190 (&md->type_lock){+.+.}-{4:4}, at: table_load+0x22d/0x7b0 drivers/md/dm-ioctl.c:1644
- #1: ffff8880152a20e8 (&md->table_devices_lock){+.+.}-{4:4}, at: dm_setup_md_queue+0x25b/0x640 drivers/md/dm.c:2640
- #2: ffff8880151a5dc0 (&set->update_nr_hwq_lock){++++}-{4:4}, at: add_disk_fwnode+0x107/0x480 block/genhd.c:599
- #3: ffff888028426c80 (&q->sysfs_lock){+.+.}-{4:4}, at: blk_register_queue+0x10a/0x640 block/blk-sysfs.c:965
- #4: ffff8880284266d0 (&q->q_usage_counter(io)#565){++++}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
- #5: ffff888028426708 (&q->q_usage_counter(queue)#59){+.+.}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 8161 Comm: syz.1.521 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
- blk_debugfs_lock block/blk.h:830 [inline]
- wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
- blk_register_queue+0x4b8/0x640 block/blk-sysfs.c:995
- __add_disk+0x7dd/0xf10 block/genhd.c:531
- add_disk_fwnode+0x118/0x480 block/genhd.c:600
- add_disk include/linux/blkdev.h:799 [inline]
- dm_setup_md_queue+0x288/0x640 drivers/md/dm.c:2641
- table_load+0x4e8/0x7b0 drivers/md/dm-ioctl.c:1661
- ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
- dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
- dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
- __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
- __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf703efbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000f683550c EFLAGS: 00000292 ORIG_RAX: 0000000000000036
-RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00000000c138fd09
-RDX: 0000000080000900 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000292 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-device-mapper: ioctl: device has been removed from the dev hash table.
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
+On Sat, 19 Dec 2026 at 01:29, Roman Rus <rus.roman@gmail.com> wrote:
+>
+> Hi Nikolai,
+>
+> Sorry, not a kernel dev here :)
+> Tried to run some repeat tests on my proxmox using the same
+> `7.4.0-rc5-cifslab` kernel, with and without your patch:
+>
+> | Result | Unpatched | Patched |
+> | --- | --- | --- |
+> | Data written | 4.28 GiB | 4.30 GiB |
+> | `EFAULT` | Yes | **No** |
+> | Retry branch triggered | N/A | **36 times** |
+> | OOM killed | No | Yes |
+> | Full 10 GiB copy | Failed | Incomplete |
+>
+> Will try to get more details, but Codex is refusing to do anything,
+> considers it cyberthreat
+>
+> On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
+> >
+> > netfs_perform_write() faults in the source iov before grabbing the
+> > destination folio, then copies with copy_folio_from_iter_atomic().  The
+> > faulted-in pages are not pinned and can be reclaimed again between the
+> > fault-in and the atomic copy, for example while waiting for the folio or
+> > under memory pressure.  If that happens, the atomic copy can return zero
+> > and netfs_perform_write() returns -EFAULT when no bytes were written in
+> > the syscall, even though the source buffer is valid; retrying the write
+> > with the same buffer succeeds.
+> >
+> > This was reported for CIFS buffered writes under memory-cgroup pressure,
+> > where the write fails with -EFAULT after several GiB while the mapped
+> > source buffer remains readable afterwards.  The bug was introduced when
+> > netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
+> > path since then, while CIFS only began routing buffered writes through it
+> > in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
+> > the regression appeared.  On the unpatched kernel the same race can also
+> > end the syscall as a short write.  The failure is reproducible on 9p with
+> > concurrent reclaim of the source pages: write() returns -EFAULT and a
+> > retry of the same buffer succeeds, so the same mechanism can explain the
+> > reported CIFS regression.
+> >
+> > Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
+> > drop the folio, reduce the chunk size if allowed, fault the source pages
+> > back in on the next iteration and retry the loop.  Only return -EFAULT
+> > if the source pages cannot be faulted in.
+> >
+> > At the minimum chunk size, retries continue until the source pages stay
+> > resident or the task is interrupted.  Each retry passes through
+> > balance_dirty_pages_ratelimited_flags(); when that does not return an
+> > error, cond_resched() allows the task to reschedule.  Signals are checked
+> > after acquiring the folio.  A genuinely unreadable source still returns
+> > -EFAULT at the loop-top prefault when no bytes were written, and partial
+> > progress is returned as a short write.  On the same base kernel with this
+> > patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
+> > the invalid-buffer, resident-buffer, fsync and readback controls passing.
+> >
+> > Reported-by: Roman Rus <rus.roman@gmail.com>
+> > Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
+> > Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> > ---
+> >
+> > Roman, could you please test this patch against your original CIFS
+> > reproducer? I reproduced the same failure mode on 9p, but have not yet
+> > confirmed the fix with your CIFS workload.
+> >
+> >  fs/netfs/buffered_write.c | 16 ++++++++++++++--
+> >  1 file changed, 14 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
+> > index 42ca521fcad3..cab03444b9d5 100644
+> > --- a/fs/netfs/buffered_write.c
+> > +++ b/fs/netfs/buffered_write.c
+> > @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+> >                         break;
+> >
+> >                 cond_resched();
+> > +               continue;
+> > +
+> > +copy_failed:
+> > +               /*
+> > +                * The source pages can be reclaimed after the fault-in above,
+> > +                * e.g. under memory pressure, in which case the atomic copy
+> > +                * above can return zero.  Drop the folio, fault the source back
+> > +                * in on the next iteration and retry instead of returning
+> > +                * -EFAULT.
+> > +                */
+> > +               folio_unlock(folio);
+> > +               if (max_chunk > PAGE_SIZE)
+> > +                       max_chunk /= 2;
+> > +               goto retry;
+> >         } while (iov_iter_count(iter));
+> >
+> >  out:
+> > @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+> >         _leave(" = %zd [%zd]", written, ret);
+> >         return written ? written : ret;
+> >
+> > -copy_failed:
+> > -       ret = -EFAULT;
+> >  error_folio_unlock:
+> >         folio_unlock(folio);
+> >         folio_put(folio);
+> > --
+> > 2.43.0
+> >
