@@ -1,52 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=165.227.155.160
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682670;
-	b=kjFxV54fc5uYa0Jt76lmO+MEn1iUT28Qwe8YQzcQMAPY3YH2aNC4elTw0xr9SMmVqDBo
-	 1c1n8G6/Tp7q9Nk3pDdkfS0tc62L9sV3imbHW3jwilBcMzLF2bQZom0pEHnVzJCj/k31f
-	 OSDM5QL1ARMZD/SffX6C/0b7SYXObTYtn1U7WCAeVhi+GVPG3nppVrZzJHgPuJRWtd0Q0
-	 HuzGzbrfbfEgk91ycCqhsaxDkcL2J/edwuzCwMDvwY29zD3Uf/YxC8I3SJM8YNqUvRIqD
-	 gS6dyJ9ExOwTWr7qAT4Mw3MHOPfChXuoMUprNzwn52QjU2iWF7lzByU8rQBsNnGomsg==
+	t=1797682917;
+	b=W3tnfm2UkMNXoGQvFmDVh5Me7jAFd5dWhSDGJKDjm3X8ve8YqJa4jqYv32e3pgMcDBCm
+	 3MvtqpKhWjRyK8ssP/Je5FGgg8WkcgAkP+SH3GX+e/+vYjjfGubL6XtjD7VV0NE83QsUP
+	 bRGegvRaAE0PLsMHioFOl3TTK4Ri2ySAJWG8lzmAAIbUE/MVpFO0n13xmW1VyCvv4jKnv
+	 ygDK8dq5/yFELmrIZ9dUl6TkTqIYZ3JzgxWcPEkZXXTPZalCKWj+GtMlPGE+VVBduy2vu
+	 ucKzEYTS1q5bDKSV7QL6d7Yj2zlWJsQtW+boe57oTEPxvAHRKWOxTGzMGbJbqYKyZFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682670;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cQtefHsw7X36/zvUKDSbZsitsSBe1VpnNhyfNVzp2Sc=;
-	b=KOXjG79T05Bv1CkLy8Ank04e4mSbLruG96pKHPOJkZLU/q0JkbnS5j41kpwwX9jJYRzq
-	 eC1MlTqBuhd1PkMPbcvAIMzJhY0NPLaxcQfrdtX9DnhvstGrmhjRXzfFsVp9WI6vVzu4F
-	 EgWVPP7nwWsCTP1tUKzHN5PdozcI3nPXx7XwPr5HsQ1hQ8rxGAzXS3phgnVgZzBHe06sp
-	 H1eSJthp3rqO+uTCZKM1f90uNqDdg/sAG3S0SSxfzoVZ4SxdIIuSH062MfQuL+OGut5ni
-	 uQVU3GiVB9HjIZVDZ8JJ/z8ZDKxYzSvEetNJf9gPVVko92N+rm44JcuiSwdFNL6K0XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682917;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+	b=FiaB0/QXHshyeP1BZqW7wcvq33fg6xSIm9RO0W1DODakWgWGUcQOpvJSY2pnfpHew0Q3
+	 rAEhTkOZN1iCf9NvrJhBAkHJITbr5oeyIme8UaD+uhhbIyTBQo77zuK/KQE2qY8odQs4W
+	 DI2HYsjdFi2gD9zUwbTFVeBoed9ik5vQJL+V4gVq/EDsEFb3AcMjL5mTFwoVcbFXy183t
+	 YI3rcCfRgFuDiEwH184fKv/iZw/fncs1f4PvukpX6lmKH3XQxabyKqP7haNQyyYxY1Dn2
+	 nB6/LFssfPRqu3ZuEtAE7NF9vm5H3pGinxuKdD8igdfEUP41h/OTIpoU/F8usKFLUOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=165.227.155.160
-Received: from zg8tmty1ljiyny4xntuumtyw.icoremail.net (zg8tmty1ljiyny4xntuumtyw.icoremail.net [165.227.155.160])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17269606A32F;
-	Sat, 19 Dec 2026 12:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17269606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNsEdp8y;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADFA606A333
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 12:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ADFA606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNsEdp8y
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so19907175e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 04:21:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=cQtefHsw7X
-	36/zvUKDSbZsitsSBe1VpnNhyfNVzp2Sc=; b=Sj/i9BAMOo2Bsf1UZf0VEucDqX
-	yvmm8RDb/a+kr3jjS+IcXHTtAd4vI+A2NoHYc/OulU06wD0u35agNS+Sn4/QLneG
-	qWxBh/rRYAWlYlJzMCqb88o2iEjMlaov1G0z8ZwXsM2PSnTtRXKvWBh5MY0TTZ47
-	1g57W4h7clKPjoIGg=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkBWnSDYdSZrNKIFAA--.21284S2;
-	Sat, 19 Dec 2026 20:17:29 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Akihiro Tsukada <tskd08@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1797682914; x=1798287714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+        b=SNsEdp8yX8Zr1qcef2aWXWYK7h/WU4Da99mip77stn/Qz3uuC3NEsb1PgsAam3KHFL
+         vaRU0us2iRJchEUOGhiM6DL12r8pKkxBHMLVig5RvLxXbxkMhrkxQK+11mXJXDZBbTuq
+         Q8WFtALBoBu2qAvUdyLIDT8ZKObh53iHQGfxXzmBw9Td/exwDrks0J7hUO1rzglhCLQV
+         3l7ySDCujX8P0wZLaAT0yv5kNUbJD5k6id7zS82snNOxmJWevdfEGW3OJNtGwmAbisM+
+         v2RGShmTnL/cs28B8DnKNfh90cvEnRtK7Q3dysyJDKrg6GUva5z1qnY2kxSaOD9LhUTB
+         oZ2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797682914; x=1798287714;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+        b=sZhr+dadiffIRrvxmWewcwVyNhSOjNkjDCfbaNIAL0U53uevA2mJFvlYQatEEUduzl
+         I/2KUyIYq77j8hnG3g0mpPLRlFHSvZsMZlSJS+gAJ09zCYHCgJsFHvBhlAOdNpsnByTb
+         Xby8giwMiWuQVjLQOwtMcpaUbMp5Sk6gOD1zYOW+beLLZU+Qms94tAeL+sWTSlant+no
+         FCrFjHhLutZJonDlbNdvtaIebrcxqZqJvfq9vtI/2rMg302Cg9KRcao37AtEW7wwSk/p
+         G3romMpn2up2ArzUS0IgrYDEB5o5RbtWGd6QYAjwS6tIkWhnL6ewPKJXvtFLPlSKIrDQ
+         YSjA==
+X-Forwarded-Encrypted: i=1; AL+hErEu395bSCg9HlyvoZ8ru5CJf2yLIuyqudk2BTP6I6SzvtWyGp9ZnM4NcrY0q0l6m6c8b5owgydLNdgkeHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5lwnBQECqbBd17lAjtyDrbh3mahMdsPVqxT4C+CBj0lA6L2gJ
+	U8V6PTwxwqIujhDFEpsSSdz/qHzPsQfSLs48JZRDGd0+fEl/EX2hPNw=
+X-Gm-Gg: AZFdTZccEVHmhSxg6i8oLdibfaXwy69ccFPb17XqwoRB9qJzFAUqn8kq2mYCO8MMZzz
+	JTSCqbOZ9lAp4RG09itzCZdn8lck/GvdkJaW+70DfP7PXtSEN5OoBpX8H9godFDwLx+hFZyVz5e
+	EcSTk4TVSbKexT3RVYGvCAB2hiDDon4OfTUva6aRo0KHIy9oMldfGilKERFbCKJ7Q77sSiQvtwx
+	RruNtpBDQrtVkJ4PsZX6PfuiXBjdzzdDJ+l/F0E4ojC4He6NJj9ImsZazMsviWh02WrgoxrJKE/
+	YzB57AbYOv/la9Gh6/QXwssRRWkfHC0Lw7OeA62hJycsMrXeluC7J6wlGZqfbwMG+iSiKkZkuu8
+	nh5S/m6n/aeuIJ+I42MuUQhQ8V7plit9jW+UUa9+bbCgbZQ+oox6pppQsVRX5FtoyxNPAfgBTyD
+	vXO6KfQ7gBrlL/stGdtr/acfKm3ECVY3ejUdTsn4Zfo9IfLvgEZDzrQeKExg4rSqfeIpFoTF+8h
+	hWiaC5XSQnRKvJ5lt4gR0/0Pb1OvP14axN6P56RM3lyF7+qAvq6Gx2spFFOWvQkoQl77vV9pO2t
+	Sdh9ElT5YksGkNKSUlmyhFv+SfVwXAE68lR/gPTaApS8wzbJZooflkPIGuvmKFJd1stXO6/dhw4
+	fKJnasSVudw+0I1XilM1Y7Zv6MM7KfjqFN9jxVFmntAzb1e/TnUT31sq/8Z9HOzveCg==
+X-Received: by 2002:a05:600c:c173:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bdb257a0e0mr21992515e9.33.1797682914292;
+        Sat, 19 Dec 2026 04:21:54 -0800 (PST)
+Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 04:21:53 -0800 (PST)
+Sender: N B <gen.benner@gmail.com>
+From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] media: pt3: fix I2C command buffer overflow and copy size
-Date: Sat, 19 Dec 2026 20:17:28 +0800
-Message-Id: <20261219121728.307697-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Simon Wunderlich <sw@simonwunderlich.de>,
+	Oleksij Rempel <linux@rempel-privat.de>,
+	Kalle Valo <kvalo@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next 0/7] wifi: ath9k_htc: fix a timer use-after-free and cut WMI round trips
+Date: Sat, 19 Dec 2026 14:21:38 +0200
+Message-ID: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,114 +105,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkBWnSDYdSZrNKIFAA--.21284S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrW7Cr4fWr45AF1rZw18Xwb_yoW5ZF48pF
-	W5u34Y9FyUta48WrsrKw45WF45Can7trZ2k3y3K3ZakrnrKrsYva4FqryYyF13KrW8u347
-	JF40vrZxGF4Iqw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0jQ6PUUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUMBWslSWFiogAAso
 
-struct pt3_i2cbuf holds PT3_I2C_MAX (4091) bytes, with cmdbuf_add()
-packing two 4-bit commands per byte (buf_idx = cbuf->num_cmds / 2) and
-put_end() padding cbuf->num_cmds to an even count. When buf_idx reaches
-ARRAY_SIZE(cbuf->data), cmdbuf_add() stops writing to cbuf->data[] but
-still increments cbuf->num_cmds unconditionally without returning an
-error.
+One fix, two debugfs counters and four patches that remove register
+round trips from a channel change on the USB devices. This is the
+follow-up named in the cover of the previous series. The three groups
+do not depend on each other.
 
-pt3_i2c_master_xfer() then calls memcpy_toio() passing cbuf->num_cmds
-(the 4-bit command count) instead of cbuf->num_cmds / 2 (the byte count),
-and without checking whether the translated command stream fit inside
-cbuf->data[]. This copies twice as many bytes as written on normal
-transfers, and on large transfers (for example via i2c-dev) reads past
-cbuf->data[] and writes past the BAR2 MMIO mapping, causing a kernel
-page fault Oops.
+Patch 1 is a fix and stands alone. A fatal work that waits for
+priv->mutex while ath9k_htc_stop() runs arms the tx cleanup timer again
+after stop has deleted it, and the device is later freed with the timer
+pending. It is a second way to the report fixed by commit 176a947f3d98
+("wifi: ath9k_htc: fix use-after-free of tx cleanup timer after failed
+start") and is still there with that commit applied. The fatal work can
+also be queued after stop has returned, so the timer is shut down at
+teardown instead of reordering stop.
 
-Return -EOPNOTSUPP from translate() if the translated commands exceed
-ARRAY_SIZE(cbuf->data), return 0 early when num == 0, and copy
-cbuf->num_cmds / 2 bytes in memcpy_toio().
+Patches 2 and 3 add counters: WMI commands issued and timed out, and
+frames dropped for their length.
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+Patches 4 to 7 cut WMI round trips on a channel change. 5 needs 4. 7 is
+limited to AR9271, where the skipped reading cannot change the reported
+noise; on the AR7010 devices it can, so they keep it.
 
-Fixes: f5a98f37a535 ("[media] pt3: add support for Earthsoft PT3 ISDB-S/T receiver card")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/media/pci/pt3/pt3_i2c.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Testing, all on AR9271; ath9k (PCI) is build-tested only. The
+measurements ran on the series backported to 7.3, the debug objects
+test on this base.
 
-diff --git a/drivers/media/pci/pt3/pt3_i2c.c b/drivers/media/pci/pt3/pt3_i2c.c
-index b02be789a..dac28a8bf 100644
---- a/drivers/media/pci/pt3/pt3_i2c.c
-+++ b/drivers/media/pci/pt3/pt3_i2c.c
-@@ -101,7 +101,7 @@ static void put_stop(struct pt3_i2cbuf *cbuf)
- 
- 
- /* translates msgs to internal commands for bit-banging */
--static void translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
-+static int translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
- {
- 	int i, j;
- 	bool rd;
-@@ -116,11 +116,16 @@ static void translate(struct pt3_i2cbuf *cbuf, struct i2c_msg *msgs, int num)
- 		else
- 			for (j = 0; j < msgs[i].len; j++)
- 				put_byte_write(cbuf, msgs[i].buf[j]);
-+		if (cbuf->num_cmds / 2 >= ARRAY_SIZE(cbuf->data))
-+			return -EOPNOTSUPP;
- 	}
- 	if (num > 0) {
- 		put_stop(cbuf);
- 		put_end(cbuf);
- 	}
-+	if (cbuf->num_cmds / 2 > ARRAY_SIZE(cbuf->data))
-+		return -EOPNOTSUPP;
-+	return 0;
- }
- 
- static int wait_i2c_result(struct pt3_board *pt3, u32 *result, int max_wait)
-@@ -193,9 +198,12 @@ pt3_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
- {
- 	struct pt3_board *pt3;
- 	struct pt3_i2cbuf *cbuf;
--	int i;
-+	int i, ret;
- 	void __iomem *p;
- 
-+	if (!num)
-+		return 0;
-+
- 	pt3 = i2c_get_adapdata(adap);
- 	cbuf = pt3->i2c_buf;
- 
-@@ -207,9 +215,11 @@ pt3_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
- 			return -EINVAL;
- 		}
- 
--	translate(cbuf, msgs, num);
-+	ret = translate(cbuf, msgs, num);
-+	if (ret < 0)
-+		return ret;
- 	memcpy_toio(pt3->regs[1] + PT3_I2C_BASE + PT3_CMD_ADDR_NORMAL / 2,
--			cbuf->data, cbuf->num_cmds);
-+			cbuf->data, cbuf->num_cmds / 2);
- 
- 	if (send_i2c_cmd(pt3, PT3_CMD_ADDR_NORMAL) < 0)
- 		return -EIO;
+  1: with the fatal work queued inside stop by a test-only debugfs
+     flag, the timer keeps firing on the stopped interface. On a
+     kernel with CONFIG_DEBUG_OBJECTS_TIMERS, unbinding the device
+     then gives the report quoted in the patch; with the patch, or
+     without the flag, there is no report.
+  2: the numbers below are read from this counter.
+  3: with wrong-length frames injected by a test-only flag the counter
+     rose by the injected count (same patch on an earlier base).
+  4-7, patches 1-3 against all seven, two alternated runs each:
+     110 monitor retunes: 187 -> 182 WMI commands per retune, time
+     unchanged. 10 passive scans: 1473 -> 1119 WMI commands per scan
+     (-24 %), 2.16 -> 2.05 s per scan.
+     171,243 WMI commands across the four runs, none timed out.
+  All seven: 20 interface up/down cycles per run and 10 minutes of
+     continuous spectral scanning, 199,680 samples, no kernel message.
+
+The patches were written with the help of an LLM coding assistant
+(Claude).
+
+Nerijus Bendžiūnas (7):
+  wifi: ath9k_htc: shut the tx cleanup timer down before the device is
+    freed
+  wifi: ath9k_htc: count WMI commands and timeouts in debugfs
+  wifi: ath9k_htc: count length-discarded frames in the RX stats
+  wifi: ath9k: name the register multi-read limit
+  wifi: ath9k: check all tx queues with two multi-reads
+  wifi: ath9k: batch the read-modify-writes of a channel change
+  wifi: ath9k: skip the old channel's noise floor on AR9271 fast changes
+
+ drivers/net/wireless/ath/ath9k/ar5008_phy.c   |  2 +
+ drivers/net/wireless/ath/ath9k/calib.c        |  2 +
+ drivers/net/wireless/ath/ath9k/eeprom.c       |  6 +--
+ drivers/net/wireless/ath/ath9k/htc.h          |  2 +
+ .../net/wireless/ath/ath9k/htc_drv_debug.c    | 25 +++++++++++
+ drivers/net/wireless/ath/ath9k/htc_drv_init.c |  7 +++-
+ drivers/net/wireless/ath/ath9k/htc_drv_txrx.c |  5 ++-
+ drivers/net/wireless/ath/ath9k/hw.c           | 41 +++++++++++++++----
+ drivers/net/wireless/ath/ath9k/hw.h           |  2 +
+ drivers/net/wireless/ath/ath9k/wmi.c          |  2 +
+ drivers/net/wireless/ath/ath9k/wmi.h          |  2 +
+ 11 files changed, 82 insertions(+), 14 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.34.1
+2.56.1
 
