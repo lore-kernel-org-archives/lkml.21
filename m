@@ -1,70 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661473;
-	b=jVAQXImNZL3fgp2JvxyUb04hKBxsjQL5eZCkvimaAqk9qON/JKOa6QI1YwSbu7kZPExZ
-	 mzmuzqRZdF4yvhXu7pthOPbFp441a9Vpz5i79KPJtRZNcfIEsTeGL5yMBm5ddTyYOFtWm
-	 4858S/Co5JZ9mae0yEzUk7ER5rxjbXpO8P6W+uywneBj0050X/94yZumoXELpitLbGxDl
-	 +4rsS20A50GVW/94RLYFaQSc9fkQ8GdQmZcoDi5h2wfcx25vapHLE6MpE+oyc84R9G9nG
-	 lnUnl4c7s715Teslv/mpLD1Ad9q8PcfsmleP6GzI1iV/qvgR098cdDxIODOrC8Gza5g==
+	t=1797661577;
+	b=q2Ot09awWFietZgx8JsvhXsapMllyhwnvswV61Ol1+YxHU4D6LUXrJIoCB6BTXcxAMoW
+	 ylunJjmtC0iKBnbz4Cc/93BmMpep8iSmLl/aestKohPmMi10FlcyATAlKywAim3ffALG6
+	 8152l4cyQz0W386hqU2nzgZvkBUy5xJkbEXZBwZqo72yxKG1ENLXpTe0YmkeLOV+Rk7UM
+	 EZ7/iOntupd517JS6/q9+zRFn/zbDBuLzgTScMXCuLIWTQdBXw3GEVPQKEuBZFPyd69JB
+	 L+Ge57fb2pZvarTjvDR8fB+mzLtEzB3slmPoRb3sOpMhVoeL5kr+NSMKka/AjNF+7Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661473;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cNBlt3S1zI8ayf4ykdC+aUWZcD2dTR8lFVmmRJ8LKsI=;
-	b=0WgU1+MZcYlR7wRKKzTU7+mQGDSQSU00i8dXmGCt4lZgB+taj12/DrpI3e9zPT0azNlL
-	 qChWbkiUuKlgpeWBcZPk/HRsRTD/A6WiXnDyBle1DqwCW7ZfY1adZ0CNzVlnKVfOMSjuq
-	 fphfIOIqtO1uQ4UxAD1rKSkyD7dQUIcMeAr/XxNSejoOVMnzL1dMA4rNUJGA7v+7KJnFA
-	 /TfWKu65JEPJAk8a/d8AxQFoYNqJsykQiKli9548wWKzsftm0XO+ur9gV0sAxOtvOgr8E
-	 ZrJc/Ro958Cjg+OV98yIiBRv8J9H1CU9ufbiYU8WY85wCf+7s59qIeyMltYGBG6K5gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661577;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0+NbSZQGfy6WBcLT6cSopmeqCnn1LnLO2CsGDvO4DAs=;
+	b=ukH0bjnkvESpy9z74JE3WKy7FIri7n7HZgDgcw4na6hMuE5FIuDHfxromkTM43utVvaQ
+	 ubKt5kFms/WcDMR8cALHbQ8XR5qLN59y8SrudQR3ONVIa/qmsIAqpxOI/uRUXeMDEbmnC
+	 dgcjtL/mEOw+lflHtK3W8VvHtP974GhMpVqlCZfpQu2gI/zhTEWCyABGWQolHVXqEOTSu
+	 Huvs4nKw1ECCvrymvyNOYluPwEoQtHYK4CVPB9H7SIarAlO59A46kvlzCTzYQtejAOAmB
+	 9gImqWl4Y16la1Tyo9wiHaQQeuafiagR7QbGF1rR5o0X9C20kjPIakyZ7qexilqjMXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=168.138.187.110
-Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6F51606A32D;
-	Sat, 19 Dec 2026 06:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F51606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ZVq7swL;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E25606A32F
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 06:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E25606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ZVq7swL
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1241255b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 18 Dec 2026 22:26:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=cNBlt3S1zI8ayf4ykdC+aUWZcD2dTR8lFVmmRJ8LKsI=;
-	b=Oa00hEtGoFpKfQaM6xxubXxPtTtjwZoN+88a6Rni+dKVgVqus3v7AS1WVKxX+t
-	keQPglL3LS4aD/JwjNuNhsxlr8AsiX64VzaPCOQbvrvTH/qBuvYUY6vpgJ36JwW9
-	jIGBWhbieyvsmUdSOWFsbhBm8bdmCvJcMFQZ8I0A2iu0s=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBW3gAXIyZrK9UDAA--.9632S2;
-	Sat, 19 Dec 2026 14:24:24 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] media: marvell: cafe: Manage the sensor clock lookup with
- devres
-Message-ID: <179764594236.5948.390117952760919402@stu.xidian.edu.cn>
-Date: Sat, 19 Dec 2026 10:05:42 +0800
-X-CM-TRANSID:BrQMCkBW3gAXIyZrK9UDAA--.9632S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrW3ZF1rurWkXr47uryfZwb_yoW5ZF4UpF
-	ZxWa4jkrWUXr4jva1DXa17ZFy5KFs3Kay7CryIywn3uasxCrZYyFW8AF1xXFykJrWkZa1U
-	t3WUt3WUWrWUAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBK14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2jI8I6cxK6x804I0_JrC_JFyl8cAvFVAK0II2c7
-	xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE
-	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjc
-	xK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY
-	6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr
-	I_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxG
-	rwACjI8F5VA0II8E6IAqYI8I648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r
-	47MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjzBT7UUUUU=
-	=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUMCWslR4FJoAABsh
+        d=gmail.com; s=20260707; t=1797661575; x=1798266375; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0+NbSZQGfy6WBcLT6cSopmeqCnn1LnLO2CsGDvO4DAs=;
+        b=0ZVq7swLwXOG+3RqOeHqqEPwfbn4m1pa3bq3ZXqFc0OePbCoHWAt5XTAnguCNvn+WX
+         VhlDg53HibMcvOOp5r5EHFjd6xbBjxDFBI/lV3Vw+WtPK4dT/ElTwLK6ujBVyGs6yKBg
+         zh1FyDF/N1rADWOjweCYxCi/8ccrgZLLFN3aF/PHD6cVVxotjzPv46LR5flC482ml67z
+         foM+gMahIAp60VywWYJVDw2WwsScJzTOgQpff+KVof56n4X40K2tFv/7S6eUmRoawna6
+         015ZSF3VrXYtlLKa87+w4NVBFcG5iTIlnY09oDB296+2WvjZeWZ9Igl67QJI8AlH5vNp
+         b42Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797661575; x=1798266375;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0+NbSZQGfy6WBcLT6cSopmeqCnn1LnLO2CsGDvO4DAs=;
+        b=Gzb+xDb6TR5yZwLtinBUzwLCvipROQi4TtsyUfdEyBs1Ojk9Zse4WHB6UzNqdeu1zW
+         56M/lNVGiqeC4dyeF60xBGulz6HyBdXV7c6SUYIXu5tzlboDCQ+nFjKbmlipiY4gf69U
+         ZFZC00NA5e9O+suqSAzTiHiofd30StR4M35qc2++dlILLu/+wIpuabQ+N5JjwOaecJLE
+         trWlEkQLk7PkCc+nQHq1GH97YSw2mL6GhddI7q4W5+PT1C2SMKNO4uL6g7YhhG1IGxyI
+         aksCFdj8Htj/nxwJaUGQjMvC1O8i4sd/VbCyrqGNDlZATEpFz0gvvGEFZRQF23bx8eFc
+         PEhQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0qU6giYAMbnR/EYkcphHv8Mf+885Lc+XIO5XDgG0hjchbMl4CoeZxHjgLr2RBdyARCUye5d8KJToeEzM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGroV8Z6pRJHBNrwQv3WmqzjtIaK6QTX/8TXTUek3JFaX0c367F
+	MmKuEiu58HrE4t0CO8ledC6Y2oS4NGjPvpRewUk/uVp1truvlO0TNSgE
+X-Gm-Gg: AZFdTZebadSvXNcx2GNFE2g1566t9xYIribnQIeoHuFARRi18+oI+KrNqTFJzrlfs6p
+	zg4L3LSPjbyFzlDGrH1KyTmS/OUy0WzTbwlW2BVrrdxM2blEIWLTn5Tleo8bhWJzR37OytwI7dh
+	SYA4EWz7/Hxzu7JvJgT+DvsQmh30OlQcyKhh0TUgrJYQ2SLxN6BkoQipl7vraTlPsF6FE/ePIvv
+	Y6Csl/cpKA1mr7ucL/9cxMnBV3YR+nPBNIDnyWgdbIA/hhdjwt1cR4cHIXyjkedbHF5rQymNgz4
+	wSO+Eob/RlSEezEjkQZhi6wqnwaPTlK5/uE5LL1KjwwQ+MZ0Jv5UxpnS1aQVlFIcL/iIWI8Cxg5
+	4CcUAdXgsy6GpmVBL/7DdkyI33Z12vRsEQfrkZ4VsUC6E2EPHYeB3XMRrmcEskIZ7QUJC5zelL8
+	3iMfPt891AiAQvv99pj+cuGgQCpzTqIiuHzLCBpd6nXznJq4ewRjq5wAcYd3ALJgNH5oWu+PfED
+	xRpJyAdauBJPoxSKFxs7Z9+A6RX2z/jLgjBmCyQYYC0DzdlMQWygzKBn5w10Uo5yewhMVF0Fysd
+	C8L8uwRH/2Q77vCKPvCTt5TxcNzStwAZHrBJyFZCRGtL8S43n/TXpUqkWYX8cv+ilWKsoEFCKm8
+	XioqZLUM=
+X-Received: by 2002:a17:90b:4fcd:b0:3b3:af45:6a6b with SMTP id 98e67ed59e1d1-3b9b388f54dmr822920a91.3.1797661575244;
+        Fri, 18 Dec 2026 22:26:15 -0800 (PST)
+Received: from [127.0.1.1] ([221.130.58.82])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b461c7sm2506414a91.14.2026.12.18.22.26.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 22:26:14 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: linux-trace-kernel@vger.kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/3] rtla/tests: verify tracefs instance cleanup
+Date: Sat, 19 Dec 2026 14:24:47 +0800
+Message-ID: <cover.1797661487.git.chaosheng.qu.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,96 +93,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-cafe_pci_probe() discards the lookup returned by clkdev_create().
-If sensor creation fails or the device is removed, the lookup keeps
-pointing at the clock hardware embedded in the freed camera.
+This is v5 of the rtla cleanup tests, based on tglozar/rtla-for-next
+(a3b0ecd75b4b).  The two code fixes are already in that branch, so this
+series only contains tests.
 
-Register the lookup with devm_clk_hw_register_clkdev() and allocate
-the camera with devm_kzalloc(). This drops the lookup before the
-managed clock is unregistered and frees the camera last.
+v4 added a separate cleanup.t and helper script.  As suggested, that is
+replaced by checking in check() that no tracefs instance created by rtla
+remains after each test.  Every test case now verifies cleanup, which
+already covers the duration timeout and a failing threshold action in the
+existing tests.  Patch 1 also makes reset_osnoise() remove all instances
+rtla can create, including osnoise_trace and timerlat_aa.
 
-Propagate lookup registration errors. Initialize the file handle
-list before sensor setup so mccic_shutdown() sees an empty list if
-probe fails before video registration.
+Patch 2 adds explicit tests for the -d/--duration option to osnoise,
+timerlat and hwnoise.  Patch 3 adds set_timeout_signal() and tests that
+SIGTERM (timeout's default signal) and SIGINT stop osnoise and timerlat
+and remove their instances.  The SIGTERM cases fail without the handler
+that is in rtla-for-next.
 
-Fixes: 81a409bfd551 ("media: marvell-ccic: provide a clock for the sensor")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/media/platform/marvell/cafe-driver.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+v4: https://lore.kernel.org/linux-trace-kernel/cover.1795262546.git.chaosheng.qu.linux@gmail.com/
 
-diff --git a/drivers/media/platform/marvell/cafe-driver.c b/drivers/media/platform/marvell/cafe-driver.c
-index 22034df6cba9643f27b322efa78ee3b8af42d58f..9346898c1ebe8062e7d891896147abb0879e2a06 100644
---- a/drivers/media/platform/marvell/cafe-driver.c
-+++ b/drivers/media/platform/marvell/cafe-driver.c
-@@ -480,18 +480,21 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	struct mcam_camera *mcam;
- 	struct v4l2_async_connection *asd;
- 	struct i2c_client *i2c_dev;
-+	char sensor_id[I2C_NAME_SIZE];
- 
- 	/*
- 	 * Start putting together one of our big camera structures.
- 	 */
- 	ret = -ENOMEM;
--	cam = kzalloc_obj(struct cafe_camera);
-+	cam = devm_kzalloc(&pdev->dev, sizeof(*cam), GFP_KERNEL);
- 	if (cam == NULL)
- 		goto out;
- 	pci_set_drvdata(pdev, cam);
- 	cam->pdev = pdev;
- 	mcam = &cam->mcam;
- 	mcam->chip_id = MCAM_CAFE;
-+	/* Probe can call mccic_shutdown() before the sensor binds. */
-+	INIT_LIST_HEAD(&mcam->vdev.fh_list);
- 	spin_lock_init(&mcam->dev_lock);
- 	init_waitqueue_head(&cam->smbus_wait);
- 	mcam->plat_power_up = cafe_ctlr_power_up;
-@@ -508,7 +511,7 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	 */
- 	ret = pci_enable_device(pdev);
- 	if (ret)
--		goto out_free;
-+		goto out;
- 	pci_set_master(pdev);
- 
- 	ret = -EIO;
-@@ -555,8 +558,12 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto out_v4l2_device_unregister;
- 
--	clkdev_create(mcam->mclk, "xclk", "%d-%04x",
--		i2c_adapter_id(cam->i2c_adapter), ov7670_info.addr);
-+	snprintf(sensor_id, sizeof(sensor_id), "%d-%04x",
-+		 i2c_adapter_id(cam->i2c_adapter), ov7670_info.addr);
-+	ret = devm_clk_hw_register_clkdev(&pdev->dev, &mcam->mclk_hw,
-+					  "xclk", sensor_id);
-+	if (ret)
-+		goto out_mccic_shutdown;
- 
- 	i2c_dev = i2c_new_client_device(cam->i2c_adapter, &ov7670_info);
- 	if (IS_ERR(i2c_dev)) {
-@@ -580,8 +587,6 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	pci_iounmap(pdev, mcam->regs);
- out_disable:
- 	pci_disable_device(pdev);
--out_free:
--	kfree(cam);
- out:
- 	return ret;
- }
-@@ -610,7 +615,6 @@ static void cafe_pci_remove(struct pci_dev *pdev)
- 	}
- 	cafe_shutdown(cam);
- 	pci_disable_device(pdev);
--	kfree(cam);
- }
- 
- 
+Testing: on a 7.3-rc7 4 vCPU QEMU guest, the new cleanup check, the
+-d tests in top mode, trace-output and failed-action cleanup, and the
+SIGTERM/SIGINT tests for osnoise and timerlat pass.  The corresponding
+new cases in osnoise.t and timerlat.t pass when selected with SUBTESTS.
+With an older rtla binary built without the SIGTERM handler, the SIGTERM
+test fails and reports osnoise_top left behind, as expected.  The
+histogram variants of the -d tests were not run on that guest because
+CONFIG_HIST_TRIGGERS was disabled.
+
+Chaosheng Qu (3):
+  rtla/tests: Verify instance cleanup in check()
+  rtla/tests: Test the -d/--duration option
+  rtla/tests: Test cleanup on SIGINT and SIGTERM
+
+ tools/tracing/rtla/tests/engine.sh  | 19 ++++++++++++++++++-
+ tools/tracing/rtla/tests/hwnoise.t  |  7 +++++++
+ tools/tracing/rtla/tests/osnoise.t  | 16 ++++++++++++++++
+ tools/tracing/rtla/tests/timerlat.t | 16 ++++++++++++++++
+ 4 files changed, 57 insertions(+), 1 deletion(-)
+
 -- 
-2.34.1
+2.43.0
+
 
