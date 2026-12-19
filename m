@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606668;
-	b=UU7sqLvzRIscN6U/+IV47/HuS07MG7mtkTzfPiqr1XobTQxrWWb+qISiwAz5avMoWkLa
-	 z4dH683yrQYasGJZSuYVot99yiOcjHYq0UIEAtsxZ15JdjYvVn5Ng1iPY1x4Q8inXDPFW
-	 diGFArE2YEcgFD1jyOSYLQ2R6bsEMcarUjs22NlNJRqiR1YD7wgZizUIUqnJZFHhsyC+W
-	 vSSdExueAI9RfjgcRSD0NuosfnJza3Dp9S3/32BhMVc6sk8pnqcJuZzEWv1Zhve50ak3e
-	 lSX8bI5nBtV6Afay7yBNiUBoz4H+X/sZEObY8L9x8LA+y/FFpxnXJaQhn+gTiEJNdcg==
+	t=1797606676;
+	b=NFVGw1Q31SUvD7g18eLoQC4fJXlYBpqM8o3+q5Mh9k+ryH9uDyYi0wD3FezRE1GPumjP
+	 lI0L9ud5CkpH6YCOMu4XuMHrfjhSxs4++yTBSikirERJN0Lx6/4CwU86J29bYamQscJlD
+	 /APKIwDuKe0TpRvZsKDSU2r12hza6G45XJvkieD3GEe1iTs1HQpi2QjAFGvPEm12qxFoE
+	 kXPm5AqJB3LyappyX2ngmYry+TGCunYF2NJ5dK8LuOgTrrET9A6NfKl7z0uUZV722cxEn
+	 JDvLxJ+FUJItQkX7lCSS0AuxFTJsW5dTMTFhT0gij/DUFDU8hOkY3kXEiVE9ZI4O59Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606676;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DZRkgcmvQdGwzAFSBHdapZjDjo70MCHyUNS0DhkyjPo=;
-	b=zNoNUMtREcGzQpva4c4vsRr+2h7SFGTW0tBJQGrGh/azZi04bnD1dyuNrAkPbAXI+rTt
-	 JoJerp+js5l8ZetNrku2ZR22uFrZN/tYtYVVCjQ2oBoU03YXdf14E6J5FV1O5DzRnzOs9
-	 oh9dRTZhW+BXurMGQTFJ4hWqNDrhkXfyIXq41pKRfjr9Q7seqt64KfdDw+0ZO+NOpwjmu
-	 QqiN+SZ6mAsDBH61aYNmwqXyQqbEyZ0N4a4N3YuAsL/CYoU40nA7QpOy5vbZwocbXMgmI
-	 7gIeyMrPybXQ3Xqx0/OeBbnp/ZWkk3g/o/7MJmW/GTWMXxGinqN+QhAlwg+eJ59dfRA==
+	bh=gjvnek5i1w6+msrEpTcwUR/nBeSRfN2kmdpGyKo2qNc=;
+	b=IsJa3l1GuLITa4CnOvCqRecSGO3ysze46nPQfI8FyHflcUDNwBRKORRicB2lW2zqEEc0
+	 QOQJWVQyQzK6qy6DPFl0Sqhi3mKgydDjBzY4KrX9Cq78FAdWhceL2kIB4DK0zhY6AsjdV
+	 VRAfAHZ0x13B2vjtEvxh55rPvI7yrSgYW8a//nEUGqAymC8gieK6vEQduqyxBNIz9FHxP
+	 eQx1pvhVvEWQDfBM1XIpmzeNC2liC2uVD6+/NbWiHR1C5L3mTzDqEAUmKRg1b/XSO97FP
+	 fpZOFFgud6sv3oqGTL3E2DdhcbnZoIFZQjmS9rdgTdMRkX4hh81RddT7UjpeHdSlzUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chelsio.com;
 	spf=pass smtp.mailfrom=chelsio.com;
@@ -23,14 +23,14 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F73606A686;
-	Fri, 18 Dec 2026 15:10:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F73606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA8606A69B;
+	Fri, 18 Dec 2026 15:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1AA8606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
 Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqJ010982;
-	Fri, 18 Dec 2026 07:10:27 -0800
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6BIF8OqM010982;
+	Fri, 18 Dec 2026 07:10:52 -0800
 From: Potnuri Bharat Teja <bharat@chelsio.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
@@ -38,9 +38,9 @@ Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
         ayush.sawal@chelsio.com, willemdebruijn.kernel@gmail.com,
         horms@kernel.org, linux-kernel@vger.kernel.org, bharat@chelsio.com,
         harshitha.vr@chelsio.com
-Subject: [PATCH net-next v7 09/15] cxgb4: update PTP register access for T7
-Date: Fri, 18 Dec 2026 19:40:36 -0500
-Message-Id: <20261219004042.1464496-10-bharat@chelsio.com>
+Subject: [PATCH net-next v7 12/15] cxgb4: Add indirect register definitions for T7
+Date: Fri, 18 Dec 2026 19:40:39 -0500
+Message-Id: <20261219004042.1464496-13-bharat@chelsio.com>
 X-Mailer: git-send-email 2.39.1
 In-Reply-To: <20261219004042.1464496-1-bharat@chelsio.com>
 References: <20261219004042.1464496-1-bharat@chelsio.com>
@@ -55,144 +55,1191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MAC_PORT_TX_TS_VAL_LO/HI registers moved within the port register
-block on T7, and the PTP clock sum is now read from the chip global
-MAC_PTP_SUM_LO/HI instead of a per port register.  Select the right
-registers by chip version.  On T7 the clock sum is read with
-t4_read_reg64(); the Tx timestamp is read as two 32-bit registers,
-as T7 MAC_PORT_TX_TS_VAL_LO is not 8-byte aligned.
+Add indirect register definition headers used by the CUDBG
+infrastructure.
 
-PTP port register accesses and the port ID of the PTP firmware
-commands (Rx redirect, Rx timestamping mode and Tx type) now use the
-physical port number (pi->lport) instead of the netdev index
-(pi->port_id).  The txchan field of the Rx redirect command also
-takes pi->lport: firmware uses it to index the MPS port registers
-(MPS_PORT_RX_PTP_RSS_*), so it is a port number.  Up to T6 pi->tx_chan
-equals pi->lport; on T7 it is the TP channel, which can differ.
+Introduce cudbg_indir_reg.h and cudbg_indir_reg_t7.h containing the
+indirect registers required for cudbg register collection.
+
+These headers will be used by the next patch, which adds indirect
+register handling support to cudbg.
 
 Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  6 ++--
- .../net/ethernet/chelsio/cxgb4/cxgb4_ptp.c    | 32 ++++++++++++++-----
- drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  |  3 ++
- 3 files changed, 30 insertions(+), 11 deletions(-)
+ .../ethernet/chelsio/cxgb4/cudbg_indir_reg.h  |   43 +
+ .../chelsio/cxgb4/cudbg_indir_reg_t7.h        | 1113 +++++++++++++++++
+ 2 files changed, 1156 insertions(+)
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index 626ca4681938..4aada6b3b4cb 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -3085,10 +3085,10 @@ static int cxgb_hwtstamp_set(struct net_device *dev,
- 		break;
- 	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
- 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
--		cxgb4_ptprx_timestamping(pi, pi->port_id, PTP_TS_L4);
-+		cxgb4_ptprx_timestamping(pi, pi->lport, PTP_TS_L4);
- 		break;
- 	case HWTSTAMP_FILTER_PTP_V2_EVENT:
--		cxgb4_ptprx_timestamping(pi, pi->port_id, PTP_TS_L2_L4);
-+		cxgb4_ptprx_timestamping(pi, pi->lport, PTP_TS_L2_L4);
- 		break;
- 	case HWTSTAMP_FILTER_ALL:
- 	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
-@@ -3103,7 +3103,7 @@ static int cxgb_hwtstamp_set(struct net_device *dev,
- 
- 	if (config->tx_type == HWTSTAMP_TX_OFF &&
- 	    config->rx_filter == HWTSTAMP_FILTER_NONE) {
--		if (cxgb4_ptp_txtype(adapter, pi->port_id) >= 0)
-+		if (cxgb4_ptp_txtype(adapter, pi->lport) >= 0)
- 			pi->ptp_enable = false;
- 	}
- 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-index cbd06d9b95d4..32687e79603a 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
-@@ -90,6 +90,19 @@ bool cxgb4_ptp_is_ptp_rx(struct sk_buff *skb)
- 		uh->source == htons(PTP_EVENT_PORT);
- }
- 
-+/* The Tx timestamp is read as two 32-bit halves: T7 MAC_PORT_TX_TS_VAL_LO
-+ * is not 8-byte aligned.
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h
+new file mode 100644
+index 000000000000..d8c68e3cd596
+--- /dev/null
++++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h
+@@ -0,0 +1,43 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ *  Copyright (C) 2026 Chelsio Communications.  All rights reserved.
 + */
-+static u32 cxgb4_ptp_tx_ts_reg(struct adapter *adap, struct port_info *pi,
-+			       bool hi)
++
++#ifndef __CUDBG_INDIR_REG_H__
++#define __CUDBG_INDIR_REG_H__
++
++enum cudbg_indir_type {
++	CUDBG_INDIR_TYPE_CIM_CTL,
++	CUDBG_INDIR_TYPE_PM_RX_DBG_CTRL,
++	CUDBG_INDIR_TYPE_PM_TX_DBG_CTRL,
++	CUDBG_INDIR_TYPE_TP_MIB_INDEX,
++	CUDBG_INDIR_TYPE_TP_PIO_ADDR,
++	CUDBG_INDIR_TYPE_TP_TM_PIO_ADDR,
++	CUDBG_INDIR_TYPE_UP,
++	CUDBG_INDIR_TYPE_HMAT6_LOCAL_DEBUG_CFG,
++	CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_CFG,
++	CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_PERF_CFG,
++	CUDBG_INDIR_TYPE_MAX, /* New members need to be added at end */
++};
++
++struct cudbg_indir_reg {
++	u32 addr;
++};
++
++struct cudbg_indir_type_entry {
++	const struct cudbg_indir_reg *reg_arr;
++	u32 nentries;
++};
++
++#include "cudbg_indir_reg_t7.h"
++
++static inline const struct cudbg_indir_type_entry *
++cudbg_get_indir_reg_info(u32 chip_ver, enum cudbg_indir_type type)
 +{
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		return T7_PORT_REG(pi->lport, hi ? T7_MAC_PORT_TX_TS_VAL_HI :
-+						   T7_MAC_PORT_TX_TS_VAL_LO);
-+	return T5_PORT_REG(pi->lport, hi ? MAC_PORT_TX_TS_VAL_HI :
-+					   MAC_PORT_TX_TS_VAL_LO);
++	if (chip_ver >= CHELSIO_T7)
++		return &t7_indir_type_arr[type];
++
++	return NULL;
 +}
 +
- /**
-  * cxgb4_ptp_read_hwstamp - read timestamp for TX event PTP message
-  * @adapter: board private structure
-@@ -104,11 +117,10 @@ void cxgb4_ptp_read_hwstamp(struct adapter *adapter, struct port_info *pi)
- 	skb_ts = skb_hwtstamps(adapter->ptp_tx_skb);
- 
- 	tx_ts = t4_read_reg(adapter,
--			    T5_PORT_REG(pi->port_id, MAC_PORT_TX_TS_VAL_LO));
-+			    cxgb4_ptp_tx_ts_reg(adapter, pi, false));
- 
- 	tx_ts |= (u64)t4_read_reg(adapter,
--				  T5_PORT_REG(pi->port_id,
--					      MAC_PORT_TX_TS_VAL_HI)) << 32;
-+				  cxgb4_ptp_tx_ts_reg(adapter, pi, true)) << 32;
- 	skb_ts->hwtstamp = ns_to_ktime(tx_ts);
- 	skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
- 	dev_kfree_skb_any(adapter->ptp_tx_skb);
-@@ -179,11 +191,11 @@ int cxgb4_ptp_redirect_rx_packet(struct adapter *adapter, struct port_info *pi)
- 	c.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PTP_CMD) |
- 				     FW_CMD_REQUEST_F |
- 				     FW_CMD_WRITE_F |
--				     FW_PTP_CMD_PORTID_V(pi->port_id));
-+				     FW_PTP_CMD_PORTID_V(pi->lport));
- 
- 	c.retval_len16 = cpu_to_be32(FW_CMD_LEN16_V(sizeof(c) / 16));
- 	c.u.init.sc = FW_PTP_SC_RDRX_TYPE;
--	c.u.init.txchan = pi->tx_chan;
-+	c.u.init.txchan = pi->lport;
- 	c.u.init.absid = cpu_to_be16(receive_q->rspq.abs_id);
- 
- 	err = t4_wr_mbox(adapter, adapter->mbox, &c, sizeof(c), NULL);
-@@ -319,9 +331,13 @@ static int cxgb4_ptp_gettime(struct ptp_clock_info *ptp, struct timespec64 *ts)
- 					       ptp_clock_info);
- 	u64 ns;
- 
--	ns = t4_read_reg(adapter, T5_PORT_REG(0, MAC_PORT_PTP_SUM_LO_A));
--	ns |= (u64)t4_read_reg(adapter,
--			       T5_PORT_REG(0, MAC_PORT_PTP_SUM_HI_A)) << 32;
-+	if (CHELSIO_CHIP_VERSION(adapter->params.chip) >= CHELSIO_T7) {
-+		ns = t4_read_reg64(adapter, MAC_PTP_SUM_LO_A);
-+	} else {
-+		ns = t4_read_reg(adapter, T5_PORT_REG(0, MAC_PORT_PTP_SUM_LO_A));
-+		ns |= (u64)t4_read_reg(adapter,
-+				       T5_PORT_REG(0, MAC_PORT_PTP_SUM_HI_A)) << 32;
-+	}
- 
- 	/* convert to timespec*/
- 	*ts = ns_to_timespec64(ns);
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-index e212b9744bd6..137d4e3c204e 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
-@@ -4551,6 +4551,8 @@
- #define MPS_PORT_STAT_RX_PORT_LESS_64B_H 0x614
- #define MAC_PORT_MAGIC_MACID_LO 0x824
- #define MAC_PORT_MAGIC_MACID_HI 0x828
-+#define T7_MAC_PORT_TX_TS_VAL_LO 0x88c
-+#define T7_MAC_PORT_TX_TS_VAL_HI 0x890
- #define MAC_PORT_TX_TS_VAL_LO   0x928
- #define MAC_PORT_TX_TS_VAL_HI   0x92c
- 
-@@ -4561,6 +4563,7 @@
- #define MAC_PORT_EPIO_OP_A 0x8d0
- 
- #define MAC_PORT_CFG2_A 0x818
-+#define MAC_PTP_SUM_LO_A 0x38108
- 
- #define MAC_PORT_PTP_SUM_LO_A 0x990
- #define MAC_PORT_PTP_SUM_HI_A 0x994
++#endif /* __CUDBG_INDIR_REG_H__ */
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h b/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h
+new file mode 100644
+index 000000000000..f5c1faf9f01d
+--- /dev/null
++++ b/drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h
+@@ -0,0 +1,1113 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ *  Copyright (C) 2026 Chelsio Communications.  All rights reserved.
++ */
++
++#ifndef __CUDBG_INDIR_REG_T7_H__
++#define __CUDBG_INDIR_REG_T7_H__
++
++static const struct cudbg_indir_reg t7_cim_ctl[82] = {
++	{ .addr = 0x2000 },
++	{ .addr = 0x2040 },
++	{ .addr = 0x2044 },
++	{ .addr = 0x2050 },
++	{ .addr = 0x2054 },
++	{ .addr = 0x2060 },
++	{ .addr = 0x2064 },
++	{ .addr = 0x2068 },
++	{ .addr = 0x206c },
++	{ .addr = 0x2094 },
++	{ .addr = 0x2098 },
++	{ .addr = 0x209c },
++	{ .addr = 0x20a0 },
++	{ .addr = 0x20a4 },
++	{ .addr = 0x20a8 },
++	{ .addr = 0x20ac },
++	{ .addr = 0x20b0 },
++	{ .addr = 0x20b4 },
++	{ .addr = 0x20b8 },
++	{ .addr = 0x20bc },
++	{ .addr = 0x20c0 },
++	{ .addr = 0x20c4 },
++	{ .addr = 0x20c8 },
++	{ .addr = 0x20cc },
++	{ .addr = 0x20d0 },
++	{ .addr = 0x20e0 },
++	{ .addr = 0x20e4 },
++	{ .addr = 0x20e8 },
++	{ .addr = 0x20ec },
++	{ .addr = 0x20f0 },
++	{ .addr = 0x20f4 },
++	{ .addr = 0x20f8 },
++	{ .addr = 0x20fc },
++	{ .addr = 0x2500 },
++	{ .addr = 0x2504 },
++	{ .addr = 0x2508 },
++	{ .addr = 0x250c },
++	{ .addr = 0x2510 },
++	{ .addr = 0x2514 },
++	{ .addr = 0x2518 },
++	{ .addr = 0x251c },
++	{ .addr = 0x2520 },
++	{ .addr = 0x2524 },
++	{ .addr = 0x2528 },
++	{ .addr = 0x252c },
++	{ .addr = 0x2530 },
++	{ .addr = 0x2534 },
++	{ .addr = 0x2538 },
++	{ .addr = 0x253c },
++	{ .addr = 0x2540 },
++	{ .addr = 0x2600 },
++	{ .addr = 0x2604 },
++	{ .addr = 0x2608 },
++	{ .addr = 0x260c },
++	{ .addr = 0x2610 },
++	{ .addr = 0x2614 },
++	{ .addr = 0x2618 },
++	{ .addr = 0x261c },
++	{ .addr = 0x2620 },
++	{ .addr = 0x2624 },
++	{ .addr = 0x2628 },
++	{ .addr = 0x262c },
++	{ .addr = 0x2630 },
++	{ .addr = 0x2634 },
++	{ .addr = 0x2638 },
++	{ .addr = 0x263c },
++	{ .addr = 0x2640 },
++	{ .addr = 0x26fc },
++	{ .addr = 0x2700 },
++	{ .addr = 0x2704 },
++	{ .addr = 0x2708 },
++	{ .addr = 0x270c },
++	{ .addr = 0x2710 },
++	{ .addr = 0x2714 },
++	{ .addr = 0x2718 },
++	{ .addr = 0x271c },
++	{ .addr = 0x2720 },
++	{ .addr = 0x2724 },
++	{ .addr = 0x2728 },
++	{ .addr = 0x2780 },
++	{ .addr = 0x2784 },
++	{ .addr = 0x2788 },
++};
++
++static const struct cudbg_indir_reg t7_hmat6_local_debug_cfg[32] = {
++	{ .addr = 0xa000 },
++	{ .addr = 0xa001 },
++	{ .addr = 0xa002 },
++	{ .addr = 0xa003 },
++	{ .addr = 0xa004 },
++	{ .addr = 0xa005 },
++	{ .addr = 0xa006 },
++	{ .addr = 0xa007 },
++	{ .addr = 0xa008 },
++	{ .addr = 0xa009 },
++	{ .addr = 0xa00a },
++	{ .addr = 0xa00b },
++	{ .addr = 0xa00c },
++	{ .addr = 0xa00d },
++	{ .addr = 0xa00e },
++	{ .addr = 0xa00f },
++	{ .addr = 0xa010 },
++	{ .addr = 0xa011 },
++	{ .addr = 0xa012 },
++	{ .addr = 0xa013 },
++	{ .addr = 0xa014 },
++	{ .addr = 0xa015 },
++	{ .addr = 0xa016 },
++	{ .addr = 0xa017 },
++	{ .addr = 0xa018 },
++	{ .addr = 0xa019 },
++	{ .addr = 0xa01a },
++	{ .addr = 0xa01b },
++	{ .addr = 0xa01c },
++	{ .addr = 0xa01d },
++	{ .addr = 0xa01e },
++	{ .addr = 0xa01f },
++};
++
++static const struct cudbg_indir_reg t7_ma_local_debug_cfg[238] = {
++	{ .addr = 0xa000 },
++	{ .addr = 0xa001 },
++	{ .addr = 0xa002 },
++	{ .addr = 0xa003 },
++	{ .addr = 0xa004 },
++	{ .addr = 0xa005 },
++	{ .addr = 0xa006 },
++	{ .addr = 0xa007 },
++	{ .addr = 0xa008 },
++	{ .addr = 0xa009 },
++	{ .addr = 0xa00a },
++	{ .addr = 0xa00b },
++	{ .addr = 0xa00c },
++	{ .addr = 0xa00d },
++	{ .addr = 0xa00e },
++	{ .addr = 0xa00f },
++	{ .addr = 0xa010 },
++	{ .addr = 0xa011 },
++	{ .addr = 0xa012 },
++	{ .addr = 0xa013 },
++	{ .addr = 0xa014 },
++	{ .addr = 0xa015 },
++	{ .addr = 0xa016 },
++	{ .addr = 0xa400 },
++	{ .addr = 0xa401 },
++	{ .addr = 0xa402 },
++	{ .addr = 0xa403 },
++	{ .addr = 0xa404 },
++	{ .addr = 0xa405 },
++	{ .addr = 0xa406 },
++	{ .addr = 0xa407 },
++	{ .addr = 0xa408 },
++	{ .addr = 0xa409 },
++	{ .addr = 0xa40a },
++	{ .addr = 0xa40b },
++	{ .addr = 0xa40c },
++	{ .addr = 0xa40d },
++	{ .addr = 0xa40e },
++	{ .addr = 0xa40f },
++	{ .addr = 0xa410 },
++	{ .addr = 0xa412 },
++	{ .addr = 0xa413 },
++	{ .addr = 0xa414 },
++	{ .addr = 0xa415 },
++	{ .addr = 0xa416 },
++	{ .addr = 0xa417 },
++	{ .addr = 0xa418 },
++	{ .addr = 0xa419 },
++	{ .addr = 0xa41a },
++	{ .addr = 0xa41b },
++	{ .addr = 0xa41c },
++	{ .addr = 0xa41d },
++	{ .addr = 0xa41e },
++	{ .addr = 0xa800 },
++	{ .addr = 0xa801 },
++	{ .addr = 0xa802 },
++	{ .addr = 0xa803 },
++	{ .addr = 0xa804 },
++	{ .addr = 0xa805 },
++	{ .addr = 0xa806 },
++	{ .addr = 0xa807 },
++	{ .addr = 0xa808 },
++	{ .addr = 0xa809 },
++	{ .addr = 0xa80a },
++	{ .addr = 0xa80b },
++	{ .addr = 0xa80c },
++	{ .addr = 0xa80d },
++	{ .addr = 0xa80e },
++	{ .addr = 0xa80f },
++	{ .addr = 0xa810 },
++	{ .addr = 0xa811 },
++	{ .addr = 0xa812 },
++	{ .addr = 0xa813 },
++	{ .addr = 0xac00 },
++	{ .addr = 0xac01 },
++	{ .addr = 0xac02 },
++	{ .addr = 0xac03 },
++	{ .addr = 0xac04 },
++	{ .addr = 0xac05 },
++	{ .addr = 0xac06 },
++	{ .addr = 0xac07 },
++	{ .addr = 0xac08 },
++	{ .addr = 0xac09 },
++	{ .addr = 0xac0a },
++	{ .addr = 0xac0b },
++	{ .addr = 0xac0c },
++	{ .addr = 0xac0d },
++	{ .addr = 0xac0e },
++	{ .addr = 0xac0f },
++	{ .addr = 0xac10 },
++	{ .addr = 0xac11 },
++	{ .addr = 0xac12 },
++	{ .addr = 0xac13 },
++	{ .addr = 0xac14 },
++	{ .addr = 0xac15 },
++	{ .addr = 0xac16 },
++	{ .addr = 0xac17 },
++	{ .addr = 0xac18 },
++	{ .addr = 0xac19 },
++	{ .addr = 0xb000 },
++	{ .addr = 0xb001 },
++	{ .addr = 0xb002 },
++	{ .addr = 0xb003 },
++	{ .addr = 0xb004 },
++	{ .addr = 0xb005 },
++	{ .addr = 0xb006 },
++	{ .addr = 0xb007 },
++	{ .addr = 0xb008 },
++	{ .addr = 0xb009 },
++	{ .addr = 0xb00a },
++	{ .addr = 0xb00b },
++	{ .addr = 0xb00c },
++	{ .addr = 0xb00d },
++	{ .addr = 0xb00e },
++	{ .addr = 0xb00f },
++	{ .addr = 0xb010 },
++	{ .addr = 0xb011 },
++	{ .addr = 0xb012 },
++	{ .addr = 0xb013 },
++	{ .addr = 0xb014 },
++	{ .addr = 0xb015 },
++	{ .addr = 0xb016 },
++	{ .addr = 0xb017 },
++	{ .addr = 0xb018 },
++	{ .addr = 0xb019 },
++	{ .addr = 0xb400 },
++	{ .addr = 0xb401 },
++	{ .addr = 0xb402 },
++	{ .addr = 0xb403 },
++	{ .addr = 0xb404 },
++	{ .addr = 0xb405 },
++	{ .addr = 0xb406 },
++	{ .addr = 0xb407 },
++	{ .addr = 0xb408 },
++	{ .addr = 0xb409 },
++	{ .addr = 0xb40a },
++	{ .addr = 0xb40b },
++	{ .addr = 0xb40c },
++	{ .addr = 0xb40d },
++	{ .addr = 0xb40e },
++	{ .addr = 0xb40f },
++	{ .addr = 0xb410 },
++	{ .addr = 0xb411 },
++	{ .addr = 0xb412 },
++	{ .addr = 0xb413 },
++	{ .addr = 0xb414 },
++	{ .addr = 0xb415 },
++	{ .addr = 0xb416 },
++	{ .addr = 0xb417 },
++	{ .addr = 0xb418 },
++	{ .addr = 0xb419 },
++	{ .addr = 0xe400 },
++	{ .addr = 0xe420 },
++	{ .addr = 0xe440 },
++	{ .addr = 0xe460 },
++	{ .addr = 0xe480 },
++	{ .addr = 0xe4a0 },
++	{ .addr = 0xe4c0 },
++	{ .addr = 0xe4e0 },
++	{ .addr = 0xe500 },
++	{ .addr = 0xe520 },
++	{ .addr = 0xe540 },
++	{ .addr = 0xe560 },
++	{ .addr = 0xe580 },
++	{ .addr = 0xe5a0 },
++	{ .addr = 0xe5c0 },
++	{ .addr = 0xe5e0 },
++	{ .addr = 0xe600 },
++	{ .addr = 0xe640 },
++	{ .addr = 0xe660 },
++	{ .addr = 0xe680 },
++	{ .addr = 0xe6a0 },
++	{ .addr = 0xe6c0 },
++	{ .addr = 0xe6e0 },
++	{ .addr = 0xe700 },
++	{ .addr = 0xe720 },
++	{ .addr = 0xe740 },
++	{ .addr = 0xe760 },
++	{ .addr = 0xe780 },
++	{ .addr = 0xe7a0 },
++	{ .addr = 0xe7c0 },
++	{ .addr = 0xe800 },
++	{ .addr = 0xe820 },
++	{ .addr = 0xe840 },
++	{ .addr = 0xe860 },
++	{ .addr = 0xe880 },
++	{ .addr = 0xe8a0 },
++	{ .addr = 0xe8c0 },
++	{ .addr = 0xe8e0 },
++	{ .addr = 0xe900 },
++	{ .addr = 0xe920 },
++	{ .addr = 0xe940 },
++	{ .addr = 0xe960 },
++	{ .addr = 0xe980 },
++	{ .addr = 0xe9a0 },
++	{ .addr = 0xe9c0 },
++	{ .addr = 0xe9e0 },
++	{ .addr = 0xec00 },
++	{ .addr = 0xec20 },
++	{ .addr = 0xec40 },
++	{ .addr = 0xec60 },
++	{ .addr = 0xec80 },
++	{ .addr = 0xeca0 },
++	{ .addr = 0xecc0 },
++	{ .addr = 0xece0 },
++	{ .addr = 0xed00 },
++	{ .addr = 0xed20 },
++	{ .addr = 0xed40 },
++	{ .addr = 0xed60 },
++	{ .addr = 0xed80 },
++	{ .addr = 0xeda0 },
++	{ .addr = 0xedc0 },
++	{ .addr = 0xede0 },
++	{ .addr = 0xee00 },
++	{ .addr = 0xee20 },
++	{ .addr = 0xee40 },
++	{ .addr = 0xee60 },
++	{ .addr = 0xee80 },
++	{ .addr = 0xeea0 },
++	{ .addr = 0xeec0 },
++	{ .addr = 0xeee0 },
++	{ .addr = 0xef00 },
++	{ .addr = 0xef20 },
++	{ .addr = 0xf000 },
++	{ .addr = 0xf020 },
++	{ .addr = 0xf040 },
++	{ .addr = 0xf100 },
++	{ .addr = 0xf101 },
++	{ .addr = 0xf102 },
++	{ .addr = 0xf103 },
++	{ .addr = 0xf104 },
++	{ .addr = 0xf105 },
++	{ .addr = 0xf106 },
++	{ .addr = 0xf107 },
++	{ .addr = 0xf108 },
++	{ .addr = 0xf120 },
++	{ .addr = 0xf140 },
++	{ .addr = 0xf160 },
++};
++
++static const struct cudbg_indir_reg t7_ma_local_debug_perf_cfg[4] = {
++	{ .addr = 0xa000 },
++	{ .addr = 0xa1e0 },
++	{ .addr = 0xe000 },
++	{ .addr = 0xe1e0 },
++};
++
++static const struct cudbg_indir_reg t7_pm_rx_dbg_ctrl[57] = {
++	{ .addr = 0x10013 },
++	{ .addr = 0x10014 },
++	{ .addr = 0x10015 },
++	{ .addr = 0x10016 },
++	{ .addr = 0x10019 },
++	{ .addr = 0x1001a },
++	{ .addr = 0x1001b },
++	{ .addr = 0x1001c },
++	{ .addr = 0x1001d },
++	{ .addr = 0x10020 },
++	{ .addr = 0x10021 },
++	{ .addr = 0x10022 },
++	{ .addr = 0x10023 },
++	{ .addr = 0x10024 },
++	{ .addr = 0x10025 },
++	{ .addr = 0x10026 },
++	{ .addr = 0x10027 },
++	{ .addr = 0x10028 },
++	{ .addr = 0x10029 },
++	{ .addr = 0x1002a },
++	{ .addr = 0x1002b },
++	{ .addr = 0x1002c },
++	{ .addr = 0x1002d },
++	{ .addr = 0x1002e },
++	{ .addr = 0x1002f },
++	{ .addr = 0x10030 },
++	{ .addr = 0x10031 },
++	{ .addr = 0x10032 },
++	{ .addr = 0x10033 },
++	{ .addr = 0x10034 },
++	{ .addr = 0x10035 },
++	{ .addr = 0x10036 },
++	{ .addr = 0x10037 },
++	{ .addr = 0x10038 },
++	{ .addr = 0x10039 },
++	{ .addr = 0x1003a },
++	{ .addr = 0x1003b },
++	{ .addr = 0x1003c },
++	{ .addr = 0x1003d },
++	{ .addr = 0x1003e },
++	{ .addr = 0x10049 },
++	{ .addr = 0x10060 },
++	{ .addr = 0x10061 },
++	{ .addr = 0x10062 },
++	{ .addr = 0x10063 },
++	{ .addr = 0x10070 },
++	{ .addr = 0x10071 },
++	{ .addr = 0x10072 },
++	{ .addr = 0x10073 },
++	{ .addr = 0x10074 },
++	{ .addr = 0x10075 },
++	{ .addr = 0x10076 },
++	{ .addr = 0x10077 },
++	{ .addr = 0x10078 },
++	{ .addr = 0x10080 },
++	{ .addr = 0x10081 },
++	{ .addr = 0x10082 },
++};
++
++static const struct cudbg_indir_reg t7_pm_tx_dbg_ctrl[38] = {
++	{ .addr = 0x10000 },
++	{ .addr = 0x10001 },
++	{ .addr = 0x10002 },
++	{ .addr = 0x10003 },
++	{ .addr = 0x10004 },
++	{ .addr = 0x10005 },
++	{ .addr = 0x10006 },
++	{ .addr = 0x10007 },
++	{ .addr = 0x10008 },
++	{ .addr = 0x10009 },
++	{ .addr = 0x1000a },
++	{ .addr = 0x1000b },
++	{ .addr = 0x1000c },
++	{ .addr = 0x1000d },
++	{ .addr = 0x1000e },
++	{ .addr = 0x1000f },
++	{ .addr = 0x10010 },
++	{ .addr = 0x10011 },
++	{ .addr = 0x10012 },
++	{ .addr = 0x10013 },
++	{ .addr = 0x10014 },
++	{ .addr = 0x10015 },
++	{ .addr = 0x10016 },
++	{ .addr = 0x10017 },
++	{ .addr = 0x10018 },
++	{ .addr = 0x10019 },
++	{ .addr = 0x1001a },
++	{ .addr = 0x1001b },
++	{ .addr = 0x1001c },
++	{ .addr = 0x1001d },
++	{ .addr = 0x1001e },
++	{ .addr = 0x1001f },
++	{ .addr = 0x10020 },
++	{ .addr = 0x10021 },
++	{ .addr = 0x10022 },
++	{ .addr = 0x10023 },
++	{ .addr = 0x10024 },
++	{ .addr = 0x10025 },
++};
++
++static const struct cudbg_indir_reg t7_tp_mib_index[130] = {
++	{ .addr = 0x0 },
++	{ .addr = 0x1 },
++	{ .addr = 0x2 },
++	{ .addr = 0x3 },
++	{ .addr = 0x4 },
++	{ .addr = 0x5 },
++	{ .addr = 0x6 },
++	{ .addr = 0x7 },
++	{ .addr = 0x8 },
++	{ .addr = 0x9 },
++	{ .addr = 0xa },
++	{ .addr = 0xb },
++	{ .addr = 0xc },
++	{ .addr = 0x10 },
++	{ .addr = 0x11 },
++	{ .addr = 0x12 },
++	{ .addr = 0x13 },
++	{ .addr = 0x14 },
++	{ .addr = 0x15 },
++	{ .addr = 0x18 },
++	{ .addr = 0x19 },
++	{ .addr = 0x1a },
++	{ .addr = 0x1b },
++	{ .addr = 0x1c },
++	{ .addr = 0x1d },
++	{ .addr = 0x1e },
++	{ .addr = 0x1f },
++	{ .addr = 0x20 },
++	{ .addr = 0x21 },
++	{ .addr = 0x22 },
++	{ .addr = 0x23 },
++	{ .addr = 0x24 },
++	{ .addr = 0x25 },
++	{ .addr = 0x26 },
++	{ .addr = 0x27 },
++	{ .addr = 0x28 },
++	{ .addr = 0x29 },
++	{ .addr = 0x2a },
++	{ .addr = 0x2b },
++	{ .addr = 0x2c },
++	{ .addr = 0x30 },
++	{ .addr = 0x31 },
++	{ .addr = 0x32 },
++	{ .addr = 0x33 },
++	{ .addr = 0x34 },
++	{ .addr = 0x35 },
++	{ .addr = 0x36 },
++	{ .addr = 0x37 },
++	{ .addr = 0x38 },
++	{ .addr = 0x39 },
++	{ .addr = 0x3a },
++	{ .addr = 0x3b },
++	{ .addr = 0x3c },
++	{ .addr = 0x3d },
++	{ .addr = 0x3e },
++	{ .addr = 0x3f },
++	{ .addr = 0x40 },
++	{ .addr = 0x41 },
++	{ .addr = 0x42 },
++	{ .addr = 0x43 },
++	{ .addr = 0x44 },
++	{ .addr = 0x45 },
++	{ .addr = 0x46 },
++	{ .addr = 0x47 },
++	{ .addr = 0x48 },
++	{ .addr = 0x49 },
++	{ .addr = 0x4a },
++	{ .addr = 0x4b },
++	{ .addr = 0x4c },
++	{ .addr = 0x4d },
++	{ .addr = 0x4e },
++	{ .addr = 0x4f },
++	{ .addr = 0x50 },
++	{ .addr = 0x51 },
++	{ .addr = 0x52 },
++	{ .addr = 0x53 },
++	{ .addr = 0x54 },
++	{ .addr = 0x55 },
++	{ .addr = 0x56 },
++	{ .addr = 0x57 },
++	{ .addr = 0x58 },
++	{ .addr = 0x59 },
++	{ .addr = 0x5a },
++	{ .addr = 0x5b },
++	{ .addr = 0x5c },
++	{ .addr = 0x5d },
++	{ .addr = 0x5e },
++	{ .addr = 0x5f },
++	{ .addr = 0x60 },
++	{ .addr = 0x61 },
++	{ .addr = 0x62 },
++	{ .addr = 0x63 },
++	{ .addr = 0x64 },
++	{ .addr = 0x65 },
++	{ .addr = 0x68 },
++	{ .addr = 0x69 },
++	{ .addr = 0x6a },
++	{ .addr = 0x6b },
++	{ .addr = 0x6c },
++	{ .addr = 0x6d },
++	{ .addr = 0x6e },
++	{ .addr = 0x6f },
++	{ .addr = 0x70 },
++	{ .addr = 0x71 },
++	{ .addr = 0x72 },
++	{ .addr = 0x73 },
++	{ .addr = 0x80 },
++	{ .addr = 0x81 },
++	{ .addr = 0x82 },
++	{ .addr = 0x83 },
++	{ .addr = 0x84 },
++	{ .addr = 0x85 },
++	{ .addr = 0x86 },
++	{ .addr = 0x87 },
++	{ .addr = 0x88 },
++	{ .addr = 0x89 },
++	{ .addr = 0x8a },
++	{ .addr = 0x8b },
++	{ .addr = 0x90 },
++	{ .addr = 0x91 },
++	{ .addr = 0x92 },
++	{ .addr = 0x93 },
++	{ .addr = 0x94 },
++	{ .addr = 0x95 },
++	{ .addr = 0x96 },
++	{ .addr = 0x97 },
++	{ .addr = 0x98 },
++	{ .addr = 0x99 },
++	{ .addr = 0x9a },
++	{ .addr = 0x9b },
++};
++
++static const struct cudbg_indir_reg t7_tp_pio_addr[191] = {
++	{ .addr = 0x1c },
++	{ .addr = 0x1d },
++	{ .addr = 0x1e },
++	{ .addr = 0x1f },
++	{ .addr = 0x20 },
++	{ .addr = 0x21 },
++	{ .addr = 0x22 },
++	{ .addr = 0x23 },
++	{ .addr = 0x24 },
++	{ .addr = 0x25 },
++	{ .addr = 0x26 },
++	{ .addr = 0x27 },
++	{ .addr = 0x28 },
++	{ .addr = 0x29 },
++	{ .addr = 0x2a },
++	{ .addr = 0x2b },
++	{ .addr = 0x2c },
++	{ .addr = 0x2d },
++	{ .addr = 0x2e },
++	{ .addr = 0x2f },
++	{ .addr = 0x30 },
++	{ .addr = 0x31 },
++	{ .addr = 0x32 },
++	{ .addr = 0x33 },
++	{ .addr = 0x34 },
++	{ .addr = 0x35 },
++	{ .addr = 0x36 },
++	{ .addr = 0x37 },
++	{ .addr = 0x38 },
++	{ .addr = 0x39 },
++	{ .addr = 0x3a },
++	{ .addr = 0x3b },
++	{ .addr = 0x40 },
++	{ .addr = 0x41 },
++	{ .addr = 0x42 },
++	{ .addr = 0x43 },
++	{ .addr = 0x44 },
++	{ .addr = 0x45 },
++	{ .addr = 0x46 },
++	{ .addr = 0x47 },
++	{ .addr = 0x48 },
++	{ .addr = 0x49 },
++	{ .addr = 0x50 },
++	{ .addr = 0x51 },
++	{ .addr = 0x52 },
++	{ .addr = 0x53 },
++	{ .addr = 0x54 },
++	{ .addr = 0x55 },
++	{ .addr = 0x56 },
++	{ .addr = 0x57 },
++	{ .addr = 0x58 },
++	{ .addr = 0x59 },
++	{ .addr = 0x60 },
++	{ .addr = 0x61 },
++	{ .addr = 0x62 },
++	{ .addr = 0x63 },
++	{ .addr = 0x64 },
++	{ .addr = 0x65 },
++	{ .addr = 0x66 },
++	{ .addr = 0x67 },
++	{ .addr = 0x68 },
++	{ .addr = 0x69 },
++	{ .addr = 0x6a },
++	{ .addr = 0x6b },
++	{ .addr = 0x6c },
++	{ .addr = 0x6d },
++	{ .addr = 0x6f },
++	{ .addr = 0x70 },
++	{ .addr = 0x71 },
++	{ .addr = 0x72 },
++	{ .addr = 0x73 },
++	{ .addr = 0x74 },
++	{ .addr = 0x75 },
++	{ .addr = 0x80 },
++	{ .addr = 0x81 },
++	{ .addr = 0x82 },
++	{ .addr = 0x83 },
++	{ .addr = 0x84 },
++	{ .addr = 0x85 },
++	{ .addr = 0x86 },
++	{ .addr = 0x87 },
++	{ .addr = 0x88 },
++	{ .addr = 0x89 },
++	{ .addr = 0x8a },
++	{ .addr = 0x8b },
++	{ .addr = 0x8c },
++	{ .addr = 0x8d },
++	{ .addr = 0x8e },
++	{ .addr = 0x8f },
++	{ .addr = 0x90 },
++	{ .addr = 0x91 },
++	{ .addr = 0x92 },
++	{ .addr = 0x93 },
++	{ .addr = 0x94 },
++	{ .addr = 0x95 },
++	{ .addr = 0x96 },
++	{ .addr = 0x97 },
++	{ .addr = 0x98 },
++	{ .addr = 0x99 },
++	{ .addr = 0x130 },
++	{ .addr = 0x131 },
++	{ .addr = 0x132 },
++	{ .addr = 0x133 },
++	{ .addr = 0x134 },
++	{ .addr = 0x135 },
++	{ .addr = 0x136 },
++	{ .addr = 0x137 },
++	{ .addr = 0x138 },
++	{ .addr = 0x139 },
++	{ .addr = 0x13a },
++	{ .addr = 0x13b },
++	{ .addr = 0x13c },
++	{ .addr = 0x13d },
++	{ .addr = 0x13e },
++	{ .addr = 0x13f },
++	{ .addr = 0x140 },
++	{ .addr = 0x141 },
++	{ .addr = 0x145 },
++	{ .addr = 0x146 },
++	{ .addr = 0x147 },
++	{ .addr = 0x148 },
++	{ .addr = 0x149 },
++	{ .addr = 0x14a },
++	{ .addr = 0x14b },
++	{ .addr = 0x14c },
++	{ .addr = 0x14d },
++	{ .addr = 0x14e },
++	{ .addr = 0x14f },
++	{ .addr = 0x150 },
++	{ .addr = 0x151 },
++	{ .addr = 0x152 },
++	{ .addr = 0x153 },
++	{ .addr = 0x154 },
++	{ .addr = 0x155 },
++	{ .addr = 0x156 },
++	{ .addr = 0x157 },
++	{ .addr = 0x158 },
++	{ .addr = 0x159 },
++	{ .addr = 0x15a },
++	{ .addr = 0x15b },
++	{ .addr = 0x160 },
++	{ .addr = 0x161 },
++	{ .addr = 0x162 },
++	{ .addr = 0x164 },
++	{ .addr = 0x165 },
++	{ .addr = 0x166 },
++	{ .addr = 0x168 },
++	{ .addr = 0x169 },
++	{ .addr = 0x230 },
++	{ .addr = 0x231 },
++	{ .addr = 0x232 },
++	{ .addr = 0x233 },
++	{ .addr = 0x234 },
++	{ .addr = 0x235 },
++	{ .addr = 0x236 },
++	{ .addr = 0x237 },
++	{ .addr = 0x238 },
++	{ .addr = 0x239 },
++	{ .addr = 0x23a },
++	{ .addr = 0x23b },
++	{ .addr = 0x23c },
++	{ .addr = 0x23d },
++	{ .addr = 0x23e },
++	{ .addr = 0x23f },
++	{ .addr = 0x240 },
++	{ .addr = 0x241 },
++	{ .addr = 0x242 },
++	{ .addr = 0x243 },
++	{ .addr = 0x244 },
++	{ .addr = 0x245 },
++	{ .addr = 0x246 },
++	{ .addr = 0x247 },
++	{ .addr = 0x248 },
++	{ .addr = 0x24a },
++	{ .addr = 0x24b },
++	{ .addr = 0x24c },
++	{ .addr = 0x24d },
++	{ .addr = 0x24e },
++	{ .addr = 0x24f },
++	{ .addr = 0x250 },
++	{ .addr = 0x251 },
++	{ .addr = 0x252 },
++	{ .addr = 0x253 },
++	{ .addr = 0x254 },
++	{ .addr = 0x255 },
++	{ .addr = 0x256 },
++	{ .addr = 0x257 },
++	{ .addr = 0x258 },
++	{ .addr = 0x259 },
++	{ .addr = 0x260 },
++	{ .addr = 0x8c0 },
++};
++
++static const struct cudbg_indir_reg t7_tp_tm_pio_addr[14] = {
++	{ .addr = 0x0 },
++	{ .addr = 0x1 },
++	{ .addr = 0x2 },
++	{ .addr = 0x3 },
++	{ .addr = 0x4 },
++	{ .addr = 0x5 },
++	{ .addr = 0x6 },
++	{ .addr = 0x7 },
++	{ .addr = 0x8 },
++	{ .addr = 0x9 },
++	{ .addr = 0xa },
++	{ .addr = 0xb },
++	{ .addr = 0xc },
++	{ .addr = 0xd },
++};
++
++static const struct cudbg_indir_reg t7_up[245] = {
++	{ .addr = 0x0 },
++	{ .addr = 0x4 },
++	{ .addr = 0x8 },
++	{ .addr = 0xc },
++	{ .addr = 0x10 },
++	{ .addr = 0x80 },
++	{ .addr = 0x84 },
++	{ .addr = 0x88 },
++	{ .addr = 0x8c },
++	{ .addr = 0x90 },
++	{ .addr = 0xc0 },
++	{ .addr = 0xc4 },
++	{ .addr = 0xc8 },
++	{ .addr = 0xcc },
++	{ .addr = 0xd0 },
++	{ .addr = 0xd4 },
++	{ .addr = 0x100 },
++	{ .addr = 0x104 },
++	{ .addr = 0x108 },
++	{ .addr = 0x10c },
++	{ .addr = 0x110 },
++	{ .addr = 0x114 },
++	{ .addr = 0x118 },
++	{ .addr = 0x11c },
++	{ .addr = 0x120 },
++	{ .addr = 0x130 },
++	{ .addr = 0x140 },
++	{ .addr = 0x144 },
++	{ .addr = 0x14c },
++	{ .addr = 0x200 },
++	{ .addr = 0x204 },
++	{ .addr = 0x208 },
++	{ .addr = 0x20c },
++	{ .addr = 0x210 },
++	{ .addr = 0x214 },
++	{ .addr = 0x218 },
++	{ .addr = 0x21c },
++	{ .addr = 0x220 },
++	{ .addr = 0x224 },
++	{ .addr = 0x228 },
++	{ .addr = 0x22c },
++	{ .addr = 0x230 },
++	{ .addr = 0x234 },
++	{ .addr = 0x238 },
++	{ .addr = 0x23c },
++	{ .addr = 0x240 },
++	{ .addr = 0x244 },
++	{ .addr = 0x250 },
++	{ .addr = 0x254 },
++	{ .addr = 0x260 },
++	{ .addr = 0x264 },
++	{ .addr = 0x270 },
++	{ .addr = 0x274 },
++	{ .addr = 0x400 },
++	{ .addr = 0x404 },
++	{ .addr = 0x408 },
++	{ .addr = 0x40c },
++	{ .addr = 0x410 },
++	{ .addr = 0x414 },
++	{ .addr = 0x418 },
++	{ .addr = 0x41c },
++	{ .addr = 0x420 },
++	{ .addr = 0x424 },
++	{ .addr = 0x428 },
++	{ .addr = 0x42c },
++	{ .addr = 0x430 },
++	{ .addr = 0x434 },
++	{ .addr = 0x438 },
++	{ .addr = 0x43c },
++	{ .addr = 0x440 },
++	{ .addr = 0x444 },
++	{ .addr = 0x448 },
++	{ .addr = 0x44c },
++	{ .addr = 0x450 },
++	{ .addr = 0x454 },
++	{ .addr = 0x458 },
++	{ .addr = 0x45c },
++	{ .addr = 0x460 },
++	{ .addr = 0x464 },
++	{ .addr = 0x468 },
++	{ .addr = 0x46c },
++	{ .addr = 0x470 },
++	{ .addr = 0x474 },
++	{ .addr = 0x478 },
++	{ .addr = 0x47c },
++	{ .addr = 0x480 },
++	{ .addr = 0x484 },
++	{ .addr = 0x488 },
++	{ .addr = 0x48c },
++	{ .addr = 0x490 },
++	{ .addr = 0x494 },
++	{ .addr = 0x498 },
++	{ .addr = 0x49c },
++	{ .addr = 0x4a0 },
++	{ .addr = 0x4a4 },
++	{ .addr = 0x4a8 },
++	{ .addr = 0x4ac },
++	{ .addr = 0x4b0 },
++	{ .addr = 0x4b4 },
++	{ .addr = 0x4b8 },
++	{ .addr = 0x4bc },
++	{ .addr = 0x4c0 },
++	{ .addr = 0x4c4 },
++	{ .addr = 0x4c8 },
++	{ .addr = 0x4cc },
++	{ .addr = 0x4d0 },
++	{ .addr = 0x4d4 },
++	{ .addr = 0x4d8 },
++	{ .addr = 0x4dc },
++	{ .addr = 0x4e0 },
++	{ .addr = 0x4e4 },
++	{ .addr = 0x4e8 },
++	{ .addr = 0x4ec },
++	{ .addr = 0x4f0 },
++	{ .addr = 0x4f4 },
++	{ .addr = 0x4f8 },
++	{ .addr = 0x4fc },
++	{ .addr = 0x500 },
++	{ .addr = 0x504 },
++	{ .addr = 0x510 },
++	{ .addr = 0x514 },
++	{ .addr = 0x520 },
++	{ .addr = 0x524 },
++	{ .addr = 0x530 },
++	{ .addr = 0x534 },
++	{ .addr = 0x540 },
++	{ .addr = 0x544 },
++	{ .addr = 0x550 },
++	{ .addr = 0x554 },
++	{ .addr = 0x560 },
++	{ .addr = 0x564 },
++	{ .addr = 0x570 },
++	{ .addr = 0x574 },
++	{ .addr = 0x580 },
++	{ .addr = 0x584 },
++	{ .addr = 0x590 },
++	{ .addr = 0x594 },
++	{ .addr = 0x5a0 },
++	{ .addr = 0x5a4 },
++	{ .addr = 0x5b0 },
++	{ .addr = 0x5b4 },
++	{ .addr = 0x5c0 },
++	{ .addr = 0x5c4 },
++	{ .addr = 0x5d0 },
++	{ .addr = 0x5d4 },
++	{ .addr = 0x5e0 },
++	{ .addr = 0x5e4 },
++	{ .addr = 0x5f0 },
++	{ .addr = 0x5f4 },
++	{ .addr = 0x600 },
++	{ .addr = 0x604 },
++	{ .addr = 0x608 },
++	{ .addr = 0x60c },
++	{ .addr = 0x610 },
++	{ .addr = 0x614 },
++	{ .addr = 0x618 },
++	{ .addr = 0x61c },
++	{ .addr = 0x620 },
++	{ .addr = 0x624 },
++	{ .addr = 0x628 },
++	{ .addr = 0x62c },
++	{ .addr = 0x630 },
++	{ .addr = 0x634 },
++	{ .addr = 0x638 },
++	{ .addr = 0x63c },
++	{ .addr = 0x640 },
++	{ .addr = 0x644 },
++	{ .addr = 0x648 },
++	{ .addr = 0x64c },
++	{ .addr = 0x650 },
++	{ .addr = 0x654 },
++	{ .addr = 0x658 },
++	{ .addr = 0x65c },
++	{ .addr = 0x660 },
++	{ .addr = 0x664 },
++	{ .addr = 0x668 },
++	{ .addr = 0x66c },
++	{ .addr = 0x670 },
++	{ .addr = 0x674 },
++	{ .addr = 0x678 },
++	{ .addr = 0x67c },
++	{ .addr = 0x680 },
++	{ .addr = 0x684 },
++	{ .addr = 0x688 },
++	{ .addr = 0x68c },
++	{ .addr = 0x690 },
++	{ .addr = 0x694 },
++	{ .addr = 0x698 },
++	{ .addr = 0x69c },
++	{ .addr = 0x6a0 },
++	{ .addr = 0x6a4 },
++	{ .addr = 0x6a8 },
++	{ .addr = 0x6ac },
++	{ .addr = 0x6b0 },
++	{ .addr = 0x6b4 },
++	{ .addr = 0x6b8 },
++	{ .addr = 0x6bc },
++	{ .addr = 0x6c0 },
++	{ .addr = 0x6c4 },
++	{ .addr = 0x6c8 },
++	{ .addr = 0x6cc },
++	{ .addr = 0x6d0 },
++	{ .addr = 0x6d4 },
++	{ .addr = 0x6d8 },
++	{ .addr = 0x6dc },
++	{ .addr = 0x6e0 },
++	{ .addr = 0x6e4 },
++	{ .addr = 0x6e8 },
++	{ .addr = 0x6ec },
++	{ .addr = 0x6f0 },
++	{ .addr = 0x6f4 },
++	{ .addr = 0x6f8 },
++	{ .addr = 0x6fc },
++	{ .addr = 0x700 },
++	{ .addr = 0x704 },
++	{ .addr = 0x710 },
++	{ .addr = 0x714 },
++	{ .addr = 0x720 },
++	{ .addr = 0x724 },
++	{ .addr = 0x730 },
++	{ .addr = 0x734 },
++	{ .addr = 0x740 },
++	{ .addr = 0x744 },
++	{ .addr = 0x750 },
++	{ .addr = 0x754 },
++	{ .addr = 0x760 },
++	{ .addr = 0x764 },
++	{ .addr = 0x770 },
++	{ .addr = 0x774 },
++	{ .addr = 0x780 },
++	{ .addr = 0x784 },
++	{ .addr = 0x790 },
++	{ .addr = 0x794 },
++	{ .addr = 0x7a0 },
++	{ .addr = 0x7a4 },
++	{ .addr = 0x7b0 },
++	{ .addr = 0x7b4 },
++	{ .addr = 0x7c0 },
++	{ .addr = 0x7c4 },
++	{ .addr = 0x7d0 },
++	{ .addr = 0x7d4 },
++	{ .addr = 0x7e0 },
++	{ .addr = 0x7e4 },
++	{ .addr = 0x7f0 },
++	{ .addr = 0x7f4 },
++};
++
++static const struct cudbg_indir_type_entry t7_indir_type_arr[CUDBG_INDIR_TYPE_MAX] = {
++	[CUDBG_INDIR_TYPE_CIM_CTL] = {
++		.reg_arr = t7_cim_ctl,
++		.nentries = ARRAY_SIZE(t7_cim_ctl),
++	},
++	[CUDBG_INDIR_TYPE_HMAT6_LOCAL_DEBUG_CFG] = {
++		.reg_arr = t7_hmat6_local_debug_cfg,
++		.nentries = ARRAY_SIZE(t7_hmat6_local_debug_cfg),
++	},
++	[CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_CFG] = {
++		.reg_arr = t7_ma_local_debug_cfg,
++		.nentries = ARRAY_SIZE(t7_ma_local_debug_cfg),
++	},
++	[CUDBG_INDIR_TYPE_MA_LOCAL_DEBUG_PERF_CFG] = {
++		.reg_arr = t7_ma_local_debug_perf_cfg,
++		.nentries = ARRAY_SIZE(t7_ma_local_debug_perf_cfg),
++	},
++	[CUDBG_INDIR_TYPE_PM_RX_DBG_CTRL] = {
++		.reg_arr = t7_pm_rx_dbg_ctrl,
++		.nentries = ARRAY_SIZE(t7_pm_rx_dbg_ctrl),
++	},
++	[CUDBG_INDIR_TYPE_PM_TX_DBG_CTRL] = {
++		.reg_arr = t7_pm_tx_dbg_ctrl,
++		.nentries = ARRAY_SIZE(t7_pm_tx_dbg_ctrl),
++	},
++	[CUDBG_INDIR_TYPE_TP_MIB_INDEX] = {
++		.reg_arr = t7_tp_mib_index,
++		.nentries = ARRAY_SIZE(t7_tp_mib_index),
++	},
++	[CUDBG_INDIR_TYPE_TP_PIO_ADDR] = {
++		.reg_arr = t7_tp_pio_addr,
++		.nentries = ARRAY_SIZE(t7_tp_pio_addr),
++	},
++	[CUDBG_INDIR_TYPE_TP_TM_PIO_ADDR] = {
++		.reg_arr = t7_tp_tm_pio_addr,
++		.nentries = ARRAY_SIZE(t7_tp_tm_pio_addr),
++	},
++	[CUDBG_INDIR_TYPE_UP] = {
++		.reg_arr = t7_up,
++		.nentries = ARRAY_SIZE(t7_up),
++	},
++};
++
++#endif /* __CUDBG_INDIR_REG_T7_H__ */
 -- 
 2.39.1
 
