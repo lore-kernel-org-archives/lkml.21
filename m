@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698928;
-	b=Hi90Nd5ugS3Dh2nec4fr0UWTg5LrFY3vuwxhZyku5AqCJz449PF5mWh/EWQD5aakDvFj
-	 rqbO0mfO2p8ADM+Y9Y/34377jxKsdjA9EGvC2mngeKyylIFRaf1y6yAOne9V/USOlromO
-	 YbZtWEIKlAFZjkFceEK4kgEPJQsW6+7e1R7eIkx1hD3bDZHgW4QG5RcddxBgT+R8rHih+
-	 CfSEv8E9b6pUAHi9VSH6ZRWBjRjk2nfvN+fC78UrAnyckO8+mLU07qgymHYb6m1WY5J/T
-	 Fpg24T6AwsqRa2NyxZJvdsrP5HsUqkCAq9aSLjvJQxj4T3Du5U7VC9fcQ+ZElsKyi2w==
+	t=1797699122;
+	b=hlEkVKNLZRCzuv1YY7r1p33N7K4DLRoNeccBOp9RZe+tH/54q5DApXrgGAp+y6JnHTww
+	 RfAnx9s356lCrzC2Xqr76OzdCSHZPqC9pGcazclDB7WqllnPSka2R7RFs7JWXEOAGid/y
+	 WeKqzb30blZpQKZmtHoAV9qgwpomoo2F8LZ0IDiKd+pVFv/rZVMQaxY9bAEevvq4vaeHd
+	 bJJobW2HHkPAa72ceRMHO/+ld2VucMmIEGtPvA4tQxJ1MeAzwMhx4JBecAO34yf9j3HhP
+	 oVrdMvXYDSvCoh+QF+dnNJngKVlqwm4PgtDC9T7K2eBENqO0SFvYCn3EByW5IVvP1Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698928;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kTERn+w48q1gGuAfXTwtXCHvj5e49lN14NlJquDh03c=;
-	b=ToekmXXtQsX9p29r8+iKHsDUF4P1luM8RZYNd2N3eI0WMV9LdribcVzMKYbn9e/kMXfg
-	 ZtcVf13O7oTe3IyGvCHt70cBnnlUHb/vbi2+qk/LwAZHRlMcdMWFqBvMDKClc52T/sfW1
-	 fIdKztOlgeNnRwPR9bqcSF+MaNZNyF7wH3hJla9gu/1nzxCTuGHeDsVIMT/9VI5DN4Xb+
-	 Se06EKTMjYNIMS0aUN6jAopRXnRnKLjnDlooTEFFpxmPCJ3ndl788L97K1AGkubxvYi+j
-	 C6/iJNDO2SqMVMtSPRcmrcKAfd3EbXD/dE/Se3rgLD58E7oCSeoZiJhtVzQ7RwxqaYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797699122;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=f3+skw6N7a+ZLw71kbEm71ylSpw0LE86P7LcQlJt1DE=;
+	b=oHtgPYlHAUKgBBTGhu5sepGaUpUB4fKkmwrFTrZ3v/WhoHuey7iKqQREg8NUzUQ8juhj
+	 wObCFMc8Auah/aAC4KBLz00J94HoWsAo6A646jcIreRmUdzyZzAJudNaopjRgABjy33DV
+	 ZkLJhJf8IixonX2CotHSpC+vugEdjbDnkY01YAGT8k+4b61sqbF5P5U80W4oPsDKI+lRU
+	 ZLbyNULrpd7YVxBgD9KNdAStOeEYsGh0QrzGCMfdc9eYfYQrtGou3Ku9JtaFAwgitN39h
+	 o/yzlO7JML5BLl/ekkaN4z3vvo8czS4R+dJ2W6wYyYGdYDPpxzuu7bEwZkMkHV6bnFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=dVIwsqBB;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA27b7HB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA206606A332
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 16:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA206606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55B5606A32F;
+	Sat, 19 Dec 2026 16:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=dVIwsqBB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797698925; bh=kTERn+w48q1gGuAfXTwtXCHvj5e49lN14NlJquDh03c=;
-	h=From:Message-ID:From;
-	b=dVIwsqBBdeGgxjTITeZyKmt+Bv5ktVm9ZfQ9azbjWHoxMZlEi7K5LMGYlT4puVPH5
-	 uZ8H8tCZkCGini7+l7OI0adWhLAfIaoa5n+LozLEnNDS6zfi5dkwp3PxuKwrae/A4p
-	 966gi6EegAWB0vBDNlCQXucDmVmT40rKj6tvlNL8=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id D8BAAC06AB;
-	Sat, 19 Dec 2026 17:48:45 +0100 (CET)
-Date: Sat, 19 Dec 2026 17:48:45 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tools/nolibc: allow NULL fmt for err() and friends
-Message-ID: <aya1bT154b62vPth@1wt.eu>
-References: <20261219-nolibc-err-null-fmt-v1-1-44fb8ffe0e65@weissschuh.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA27b7HB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900381F000D9;
+	Sat, 19 Dec 2026 16:52:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797699122;
+	bh=f3+skw6N7a+ZLw71kbEm71ylSpw0LE86P7LcQlJt1DE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=gA27b7HBnJHoxU4zwN1+UsBJGUjoAwS6Qhun9WosN+NNjx0nP/vCskT38kDE2QGiB
+	 QpuKkeFeDYVdTWyULw9oTGw0Gg31z4uFWtxFaInku+BLubu3YYiV5gY8o5Ha6sI/E3
+	 2Y8bG8LRL4gayNQLaUe/Cq5eLt5wg27kMHep/gqdo9vFmXAx+pg44s15WLDSpvVJzH
+	 XDyvbGW1szi3fvnFHX/CotN/CCUPolPA7nL5YoNbMNFDT10lGviKnoAca2UfSYi26x
+	 pHM6Dv+Eg13ixf4uhzMkPu+Bmidi7EP7WXVaqI+PAmmsknAY6NCJj9pKiZf/F8dLT8
+	 a3iqCKb8P6XoQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 722B839D0C2F;
+	Sat, 19 Dec 2026 16:52:02 +0000 (UTC)
+Subject: Re: [GIT PULL] firewire fixes for v7.4-final
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261219020911.GA243573@sakamocchi.jp>
+References: <20261219020911.GA243573@sakamocchi.jp>
+X-PR-Tracked-List-Id: <linux1394.lists.linux.dev>
+X-PR-Tracked-Message-Id: <20261219020911.GA243573@sakamocchi.jp>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-final
+X-PR-Tracked-Commit-Id: f8aaab592f5d58c013937cb5ae673e4a50b868ef
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 89bb779f866a8a849626a6b59adc3853ea6335e0
+Message-Id: <179769912088.2395515.18042218709309356989.pr-tracker-bot@kernel.org>
+Date: Sat, 19 Dec 2026 16:52:00 +0000
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: torvalds@linux-foundation.org, linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net, linux1394@lists.linux.dev
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,62 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219-nolibc-err-null-fmt-v1-1-44fb8ffe0e65@weissschuh.net>
 
-On Sat, Dec 19, 2026 at 11:16:23AM +0100, Thomas Weiﬂschuh wrote:
-> It is allowed to pass no format string to these functions.
-> 
-> Handle this as documented instead of crashing with a NULL pointer deref.
-> 
-> Fixes: 9da0f529c089 ("tools/nolibc: add err.h")
-> Signed-off-by: Thomas Weiﬂschuh <linux@weissschuh.net>
-> ---
->  tools/include/nolibc/err.h | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/tools/include/nolibc/err.h b/tools/include/nolibc/err.h
-> index 61978d537ed8..7f9bdf5f1896 100644
-> --- a/tools/include/nolibc/err.h
-> +++ b/tools/include/nolibc/err.h
-> @@ -18,15 +18,19 @@ static __attribute__((unused))
->  void vwarn(const char *fmt, va_list args)
->  {
->  	fprintf(stderr, "%s: ", program_invocation_short_name);
-> -	vfprintf(stderr, fmt, args);
-> -	fprintf(stderr, ": %m\n");
-> +	if (fmt) {
-> +		vfprintf(stderr, fmt, args);
-> +		fprintf(stderr, ": ");
-> +	}
-> +	fprintf(stderr, "%m\n");
->  }
->  
->  static __attribute__((unused))
->  void vwarnx(const char *fmt, va_list args)
->  {
->  	fprintf(stderr, "%s: ", program_invocation_short_name);
-> -	vfprintf(stderr, fmt, args);
-> +	if (fmt)
-> +		vfprintf(stderr, fmt, args);
->  	fprintf(stderr, "\n");
->  }
+The pull request you sent on Sat, 19 Dec 2026 11:09:11 +0900:
 
-Good catch. I'm even wondering if we shouldn't do like perror(), i.e.
-only print ": " when there is an argument. This could remain cheap
-enough:
+> git://git.kernel.org/pub/scm/linux/kernel/git/ieee1394/linux1394.git tags/firewire-fixes-7.4-final
 
-  - 	fprintf(stderr, "%s: ", program_invocation_short_name);
-  -	vfprintf(stderr, fmt, args);
-  +	fprintf(stderr, "%s%s", program_invocation_short_name, fmt ? ": " : "");
-  +	if (fmt)
-  +		vfprintf(stderr, fmt, args);
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/89bb779f866a8a849626a6b59adc3853ea6335e0
 
-In any case, that's OK to me.
+Thank you!
 
-Reviewed-by: Willy Tarreau <w@1wt.eu>
-
-Willy
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
