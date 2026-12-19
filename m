@@ -1,59 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684163;
-	b=WcNgK1JIlVzSnPN1okJL/Y+9vccyjv94hj9ImWGOEMEjY0CQcgbVuHZyoAwvegk7Vaml
-	 s4Hy6MrMyIrPus5mGkrxXrRnui6y8kst4dkjz/caWUsC63b3xhoQhtfendszm2STIZtS7
-	 W+eOY65S+x0q4DDDzcgpw/zqysQFDwlMWM3mLu/FGAJjmuySOCpJbtEYWUYxtI28agovX
-	 nCQQRqLK2yv6a9NLzxAmHwcGA20UFQ1krASzXfeLOcsp2tcDNM6DUrbXC6yHaVg/hWdWp
-	 trP+39KzpULBrmqkTN6BBHX21m9AP6l+5yOMwWkcrVxPWlkNBa/2xv+f5Nf5TqBcsZQ==
+	t=1797684168;
+	b=mnnX9421KYjKJZ+GGGN/86OnGf3TCX2K0g2ndXMJg1LvbWHty7dzsgfWxfE/+L/6nZSc
+	 Sfo1BApGuxdLhOs5uGGHxNPKqNwREW0q3tnyUtwF0CrSS85zAbDPtOrlP0mK82+dPVjDf
+	 D3TKXl7VA9qbZhN+HHkmEwt2565iMqSCcbjqn9eI/TJ2jE08V0wKX/oDgD2+K6MCusVIf
+	 OJ1E26OEfefVRQst6tEv2cfrT5tN6kyP4N/+Ya2zSe1TYu86HnIwRFaOADoPqdjaBK2xY
+	 zw3/oY9N8jm97+aSPRlhYwIczFlUG8+njsBdL6tN6bCAClEUtR1MU94hfpNcnHJV87A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
-	b=MIiesUbBirwHKhF2m59/eshE7kRpqVolh3uKHhtpbUKAXrDlh5zWdyo7u+X2GBtnVMF5
-	 VzDkwxnSbzeWVNpxZi4TMbrojv73DclN7kRFShXNpOQ5ZfBPyysHi7K3QqvwOFi4nG/jk
-	 R9t3lHIhmDCgikPeLGi0VvGb4TIlH8l+RJUhGjzVbRGa9r7DNYKkppSZwaMS1XePN5keB
-	 jiDxUrB4Z1gnWfbyMZyGUniYsh6W5bGmlzEEDJlCU2WWNCkCoZEb8D4N9sIs0wXWLRDBs
-	 qxZaS1CdRhvQgdU6YJ0P9MFQNKXLY49MxbpzQjPM5YpYMprDxcqG5reV6A5fhet9Y5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684168;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
+	b=KAvFRQHxrV4YkNRR6rbDFWiKF60l91Fs1g5A9x1YAfwTGxkAvvxVXMAIinjxbNKp8vqa
+	 G6C4iZXM7OLne4D9cqXnSqWEgLPyTso97kKOvvtexQI9FnQ7y/JLloIgXr48YBiocssyU
+	 rzZptFyebe5/jumkTyoWkmwbXL2ZU0G/TkUn6ZE+apOEYOwYlWTEfM+k+w82UicukMGQ3
+	 eXSQoaBkzYILA6/DY9TwfSqC5O/oZgaEng6jwekAB2+fHsVtQeJW0ASiYCih0bNABiQ6F
+	 Y2YVsk1G8fSqZoR06U720ZPKPEILDBlSOn00g37QjeBxOO6LksEj04Ci20scO3aCeTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BDE606A32F;
-	Sat, 19 Dec 2026 12:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662C606A33B;
+	Sat, 19 Dec 2026 12:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9F41F000D9;
-	Sat, 19 Dec 2026 12:42:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797684163;
-	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hYUb8DcNECC5MMXqiV/62QL+KZr8CjJIWHItKiNwS8l4iL4Oqx8Gz7D0hlVEXTeSJ
-	 Ws6H7ciiaMwrUJw/ZJoD6jDRr5H2d8rOUMAx2JBnipJ1klZcAfy4p6E1GVFfrWuhrn
-	 EQeJB0qiLVBORnIUyah1kz8Nz/iHhLs/QYWJsUHXAZvifIuaiZsL9IDRrwPKH3IT2J
-	 FrT0B9mLyUdsL0g5YX/G+oWesm9eiNH6WZDtVeh1LwXrZra2Hn48PcCVMq0+BoYlk0
-	 qvZZW5nysxyCBkzLZrN5n9o2/YeaFKWDnCG8YC+ErHAC5WKx8EF8BFZ0B5m0jadU+W
-	 h4xoRaRz1YztA==
-Date: Sat, 19 Dec 2026 13:42:39 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
-	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
- <1797502807.108f731726a44d81@kernel.org>
- <ayWU1aq4Bd9K5I50@devuan>
- <1797635978.cc36d8dbe7a19915@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797684157; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
+	b=r6WytseK28DMTshNaD96WyTh7Y5gCJZINXakg24M61XMSDNKjwc4U4Gmp9R0inILaFw9ef5AGJCnROMB8MugLruuydbJcggr3iI0j+kDHCvKWhPZcl8e1bK1i6Lj6ot4PD7ZrJxOs2p8yuhERiWL5B6mzURbXltmdILo2JF/ooM=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0770316|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00109089-0.00034339-0.998566;FP=11836694751181588592|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRhgHa8_1797684156;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRhgHa8_1797684156 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 20:42:37 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Michael Grzeschik <mgr@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Liu Chao <liuc63@xiaopeng.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: arcnet: drop RFC1201 frames shorter than the protocol header
+Date: Sat, 19 Dec 2026 20:42:35 +0800
+Message-ID: <20261219124235.10691-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,101 +67,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="f4z3zi6emorcdkrp"
-Content-Disposition: inline
-In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
+Content-Transfer-Encoding: 8bit
 
+rx() trusts the frame length the driver computed from the offset bytes of
+the received frame for several copies.  The non-split path allocates an
+skb of length + ARC_HDR_SIZE bytes and then copies a whole struct archdr
+into it, so a frame shorter than the soft header union writes past the end
+of that skb.  The split path subtracts RFC1201_HDR_SIZE from the length
+it hands to copy_from_card() and skb_put(), which underflows for a frame
+shorter than the RFC1201 header itself, and the MS-DOS ARP fixup reads a
+full arphdr out of soft->payload on such a frame as well.
 
---f4z3zi6emorcdkrp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
-	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
- <1797502807.108f731726a44d81@kernel.org>
- <ayWU1aq4Bd9K5I50@devuan>
- <1797635978.cc36d8dbe7a19915@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
+The length comes from the offset bytes of the frame, computed in
+arcnet_rx() as 256 - offset[0] or 512 - offset[1], so an offset byte close
+to 0xff yields a frame only a few bytes long.  That frame carries no
+payload: drop it before the header is consumed.
 
-Hi Kees,
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/net/arcnet/rfc1201.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-> Date: 2026-12-18 21:07:17-0800
-> From: Kees Cook <kees@kernel.org>
->
-> On Fri, Dec 18, 2026 at 09:20:50PM +0100, Alejandro Colomar wrote:
-> > Yes, the current kmalloc_objs() uses typeof() internally, but is that
-> > something we really want?
->=20
-> I think so, yes. :)
+diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
+index f2ec58d06fc3..edfa066e3854 100644
+--- a/drivers/net/arcnet/rfc1201.c
++++ b/drivers/net/arcnet/rfc1201.c
+@@ -148,6 +148,12 @@ static void rx(struct net_device *dev, int bufnum,
+ 	else
+ 		ofs = 256 - length;
+ 
++	if (length < sizeof(pkt->soft)) {
++		dev->stats.rx_errors++;
++		dev->stats.rx_length_errors++;
++		return;
++	}
++
+ 	if (soft->split_flag == 0xFF) {		/* Exception Packet */
+ 		if (length >= 4 + RFC1201_HDR_SIZE) {
+ 			arc_printk(D_DURING, dev, "compensating for exception packet\n");
+-- 
+2.50.1
 
-
-> You're right that typeof(*p) is more explicit, but
-> what makes these helpers work is that they're easy to use.
-
-The idea is that new code should not use typeof() explicitly either.
-It should use T, where T is the type name of *p.  That would be easy to
-use as well, as it doesn't need much typing, and one knows the type of
-what they're using (or they should).
-
-> I know you're
-> not a fan of how things aren't as robust as possible,
-
-Apart from the robustness, one useful consequence of explicit types is
-greppability.  With kmalloc_objs(struct foo, ...), you could grep(1) for
-all allocations of a given type with a very simple regex.  That's
-something I found very useful when working with programs that make heavy
-use of threads and events, since you never know where objects came from.
-
-> but changing this
-> just isn't something I think we want the churn for. What we have now is
-> flexible, and I think that quality is more important here.
-
-I kind of agree about the churn.  But for new code, there wouldn't be
-churn.  I propose writing the new code as kmalloc_objs(struct foo, ...),
-while leaving the old code as is.
-
-
-Have a lovely day!
-Alex
-
->=20
-> -Kees
->=20
-> --=20
-> Kees Cook
-
---=20
-<https://www.alejandro-colomar.es>
-
---f4z3zi6emorcdkrp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsme7gACgkQ64mZXMKQ
-wqla+BAAhSUeFXXzh8Xe5rlRtO4DotlLOUPgg8+cXcNhOA9wTn9DP1GH7QNEp5Fg
-OGhZqLl1M7mcnRie15y7pHpaasJ9T+70jaFK64lKoEzaFEfBytxn6QYA+llo7Z4b
-7+50jmNcC+JIKPDm5C0PkyQy733v7BYzARzv9fmh0jVVHdZjCk5dnQSyVVDCYnL4
-Ui3sN6AM+rmdz49e7gGZ2nW0G7cftBWDWwgQSj5AvLsBqQJXQmmSrQqoTq1PCLWS
-nS8Giur+AD4F6OXzNpJDz9Fuy/TQCnyToum9al9DqZt1DlMNBrZbtrytBT0fzPh6
-I6aH4gb0LO+oj1nvJSEaPjHQEeR02nc6F8OjF7TzGbS6YZwDenLR8dRBLSzaGMb4
-VBZHqMvBTkIj/xSl9MpKoguBXWOD3hqKVUwXBui0NQTQJGpTKzNW3jV2gms//ULT
-IbwwCXAvdlIFBERhfQC+5XwDL1BWmIUIV1AyR2zqJa6llv0jgWMP8u/Oep7hzr9c
-79DFpOLzZ+OsFBLwnO33ninLEhWgt6jmyzrWNqckX68vHD6wjbMikQFmWQN9GMBh
-MKlLJkh3k3edSWTHmuLQHKIWfnCMv12Db/8qIRwVFeuYJOTFQT3AHh6+fB3f+sny
-LxsibmRY7Y9O3xQHJ5xlLPxLYZMm+r3CqbWu5V9ra1EKIRQXqUE=
-=XTE1
------END PGP SIGNATURE-----
-
---f4z3zi6emorcdkrp--
