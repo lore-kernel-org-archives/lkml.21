@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720139;
-	b=LxZ3wCSfc3KInKa+DP2kJIe+llpBQQN1S4SgZWBOyzzaERofE/mcIXUB8tFactw+7fOB
-	 Bt1KI1mkElEpLo9xCRxxBU0LOVl8KqBuOUBcuIK3j/h5Tw6a6aw6H4JmSqdpIFlfzTUoK
-	 xgk/4ig0pTP/lvnUn72FH0J/TS2aIX5V7w5KpVxxmA7CmE0YB7j5IMEme+7BOc8lOiKPj
-	 AGX456xaGqtlihfz1MPTDdOZ+cwIsXNBynRYSJXa1+jPXebkJL92LhwpUS9QvLZx9rRZr
-	 P+ql+oENHum9PW0RKzkvNSwPfnYCU6zSx7rkvjDMnvj5lrxjZHZQiSTehlpkHfYpHXQ==
+	t=1797720618;
+	b=Kt0+P2llAfv8vGx0taRScz5DKFqmJAYdJkq4JGqTv9AkVPuPbAS1ORyQKaPYiihnj3Qd
+	 woD19GcbAHzKV/mbZrc9Apnd5jEs9Tz2oebn5GwqCWuJ2Vp+RzDlGDbO2yJgu4TZXtDv7
+	 lrMpMr7c57zrHhHTsWCTGU/FQDYRAFu36msFI3c43CLVVGnwUC0+dU/rDSrGgpKWsqZ7X
+	 TE8cM12V5zXQwaxNVedRHvBX/a6vRH9GrhJFdTHlL1BuRX88vJMC0wYozRVp+c4NknCMF
+	 IzahxtsLQPYLRwIYSCFIJfLAV0LVCfe0UF7hPmw3+1Fg/yC+PC0VdKwH0cU/oO2lh2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720139;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Y8OkTz3mklubquDu/n9q5Pkfn/VRELB0UDE3NigZkt8=;
-	b=0lIHfDMGDQsrt21N+0pbZ1BLe7IJQwR2Ir82vyaLnVHmtBg9c686/xZu/lgW2yD8f4HM
-	 4Cskqc7INtWeMyY/h3/27ef8I70PsPFgZCCU/xItoALd5KfisG2B6jQhcodbJ0N++7sQP
-	 sHoZnGiF6i2W78F/4s+dh02mRKxApUkVkW+3sJP42AxyDKVgdOY5ezDP6Zd2DSh9MGumO
-	 XrqCFUYk8hwPJXS8+HSgh+m18/cEAZWBPCcSpQbjNLOYx2592HKUK0T5N5Pd/XU74NG8t
-	 JXltd1TAlpoGOegOg9s9vBEJVRgzdeMYvP/9E5nJ2jI3gfTO9GgpYmf5Murcrdbk8Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720618;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=USbPV7J33KwXZDJm6rm2gnPksWjZRV4SeAu+MhQo10E=;
+	b=a6MEgoWkn2PnCdtluaYTNI8ITCThC+2lnLoS0eqL6cTxO3TAn7O9J4UL2XzMdUNOFP5Z
+	 KJgc3uC4x2pIu3cs46b0cC16kOd/Rjv2WCt4d2bnkU6axlUoa5KTH5R1NsI8c0Q7WjB8c
+	 VPQMH0m40XfqDUhdYdGOHzpRTvXejb5ucYTt6CrjqJe1eExIloGGMI7xYR1qFtEK2YfzN
+	 sXORcomH0BqmzLcZXqu8SbwHqFnYqiN3bkXUc3Exl9n+7lzRwu0Tw3hpMw2KMjn7rdAUV
+	 9zEyFU1UUxzZxntmHBpjLdIX6cMSQYvfxxHapkn/y12Xrj9fQx5GTN/Ru8ZF60zFbGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BJhVi/vc";
-	arc=none smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpDzhEyp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA869606A6B1
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 22:42:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA869606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B454606A332;
+	Sat, 19 Dec 2026 22:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BJhVi/vc
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4d3796f9f13so1928667fac.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 14:42:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720137; x=1798324937; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y8OkTz3mklubquDu/n9q5Pkfn/VRELB0UDE3NigZkt8=;
-        b=BJhVi/vcTu2boba6jkhBDOvGjWmVZ5i1GVu6krnmEGSICy1UL0h9a/qSilAtGGcUQ1
-         ZMyh+L1Hzat+tzD89J8I6vpThuvwh8WFeMnuVQHp8ZZg/vUE3LVK3EjTXhb6nNbVEyAB
-         b/0/A/RILD4+cqA1SMbPj8BsdLgO7+F0J5PAn/gH/JPlqyE3U0eLraCN/b5/FLcsAKVt
-         355a3Jnp0M92wOa9h16nXc+2FVXB3XBb6on/GR/3S5JdkRiiJGE6g3X9HSHTybUvyHd9
-         hqHDvSjE/HZZBPL4s85SNlnk5vwdVwxXkOOqmZPVuOKnulo0jbhsczDX+o2aYAVwT2fp
-         sYhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720137; x=1798324937;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y8OkTz3mklubquDu/n9q5Pkfn/VRELB0UDE3NigZkt8=;
-        b=M/PijI6HWSbl0s5n15nYB2dk+j93BD/Dq6YxQsYshA7veUAzo75s0DkLPcnXC6abE4
-         colGxBjZkqdVI+vV8IgxqoJlCNDk7QQqgYUZNlycWv7zg0ocuwNzzIkbi63PHmY8IZ7g
-         Ze1/113+CTBs5CebfPZQGPCq6z9iUXIJzw7Ggh+PzLPXNdwhV/wlihetp7CU3Z0cVIyb
-         zacS6CwHUHLEOFIP6YkEhP5xlYXalpHSDYd41je22y76vQwgNxWvA44fKls0YlpOuZ8O
-         tfx52ZHxfe7X5jLi/Sn8hKZpcMugtbvtI0R+ZltIZIfIhMmXxgifs8Na1a28zT9BlST5
-         IZsA==
-X-Forwarded-Encrypted: i=1; AL+hErG0a4e0dGcG445AGKpGvFp4hlRR9PzxaVR8sUMoL2sXug/a8hsLzG5Qv8Pd0Z2tuwRlREhniu3h2qPDExY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uED/Y2B6tQSaklBkfK7icrdgerijk3G7mxKLefyAWh+DXK0moDr
-	3Hjltxr5GjAPnLzCzEbMGLm9uM/rSgNH5hOu7nwebcIHBkgwiukL9P3V
-X-Gm-Gg: AZFdTZdgDqrJilfh6sMoXDgFY6RHFuV9210mvKl9Xu6BeL9xawd+TyFugR5FmMaY8W3
-	WJvpilXnaQvKt67lCsSKqXWgL5WVFL4XBggydGvbRVCtWFZ4NTOoUZz2bPd+/BSRanISsMPrj+m
-	G6ULpweodF083JsMQDg5YZrTrQHwQgQ3BfwvwNxCY0d3NYM4C2p/19tm39fqPUUz2l3dNYqSCTO
-	Zv2qUYpYGa0CvX6XH4isVUV0Wx9/RCcqcX0s3o6TWUwXqsaOl89vBYk3OJAaN4Jp8CnZtg5o+T1
-	S5JjQL7EqFY91QdkGsnq3cnDxprVvZm0kMg0PleLxZZx0O+rMmjXdTe7bFc8MWROn9q0JtT8aN6
-	0D2SjZYM4Vb/WCwHJrKGGwh95vXg36gTUSLxuVe5oS2ejRlgudDJnOG+jYsyF0fSWYscmG4bzij
-	q3K7KmNye/It2eDYM1wpRipytmiaYP+aQdfwPBXqHm+QGOii4zB/nKDOJM8uy4yu9Uraa71su7z
-	cLVKpUhxlosR7d/WZ8dhNwM1JYH7rTu/f7kNXOCZrEnIPMVUC+LByvwHzviGsOUBOVpG8aggk+V
-	3yITxymqFbhRNA9jh2ABlh3OOpuoviB8W40EUU1MarOr/iXv7DUMKngKhNL3IW+mXgHT1XnJbAn
-	YckOwf7rp4ojDnTRi0jhzCzCeymTTqT/TCNGLeJePtyg7oBj0de+JbIvVbInGq1AQPRRhAmdtp5
-	bfQGCsZzip4EoHPAgYDiJidEvf/r8Y/7qfKHR5AODuUNS1hVo3IV7sYmXIkxUGihT8vzcI7uvP9
-	dDVRw==
-X-Received: by 2002:a05:6870:9d94:b0:48f:e107:3183 with SMTP id 586e51a60fabf-5126ebfd911mr2016215fac.54.1797720136733;
-        Sat, 19 Dec 2026 14:42:16 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.42.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:42:16 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 15:41:56 -0700
-Subject: [PATCH v5 25/25] clk: tests: Check rate change completion and
- runtime PM errors
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpDzhEyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD27C1F000D9;
+	Sat, 19 Dec 2026 22:50:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797720618;
+	bh=USbPV7J33KwXZDJm6rm2gnPksWjZRV4SeAu+MhQo10E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cpDzhEypIoKHjHec1z7312la4KFWlRRd4kHIpHa+ioBEixwwAli/G981ecV0kHiDS
+	 fTIJiwH9A2JMV566y9+YkeVZ7VmzmYkIRAl2C3zXOSIiwFiSGOe07JVPTPPUMm7VLk
+	 IQWU9VaQWQQ/q1d7iaWXhK2/m/JQb1kUTlx5YzuiOVCkM3gnOYgdBr9riXWre+bY1v
+	 jYGd1CEBwUh7WVG8I7hxku8QGqvqC9PPFnbcg8aaI5F3REqZgpJ33MG5q/ZUaq/clg
+	 Ku43zpCdr8tnPV+ApkUBjUUGehTilyiL0Atz5EG+z60+IpvpmP+fK55kMokUzpTIWL
+	 GOqpooA/ISPcA==
+Date: Sat, 19 Dec 2026 23:50:13 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: Josef Bacik <josef@bacik.io>, Miklos Szeredi <miklos@szeredi.hu>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@infradead.org>, 
+	Chris Mason <mason@kernel.org>, Chengguang Xu <cgxu519@mykernel.net>, 
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/9] ovl: fail syncfs() if an error made upper fs
+ read-only
+Message-ID: <20261219-eichenbaum-gewand-wortkarg-231e68c13f70@brauner>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io>
+ <20261211-b4-ovl-containerized-sync-v8-1-38df60ef4bec@bacik.io>
+ <ayQhBOP-jIU_fgCz@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,464 +62,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-clk-parent-abort-v1-v5-25-7134c0b13e45@gmail.com>
-References: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-In-Reply-To: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayQhBOP-jIU_fgCz@gmail.com>
 
-Move a veto between two notifiers on the same handle for parent and
-rate changes. Check that only the notifier that prepared rolls back
-and that a completion error does not block its peer. Have the parent
-accept a rate request but keep its old rate. The mux must get ABORT
-and prepare again on a successful retry.
+On Thu, Dec 17, 2026 at 06:51:00PM +0100, Amir Goldstein wrote:
+> On Thu, Dec 17, 2026 at 11:13:15AM -0500, Josef Bacik wrote:
+> > syncfs() on an overlay returns 0 without writing anything once an error has
+> > made the upper filesystem read-only.  With an ext4 upper, dirty data and a
+> > write to trigger_fs_error, syncfs() returns:
+> > 
+> >                     on ext4    on the overlay
+> >     v7.4-rc1        EROFS      EROFS
+> >     now             EROFS      0
+> > 
+> > In the generic emergency read-only state, which ext4 uses since commit
+> > 0f366307f44b ("ext4: use the generic emergency read-only state"),
+> > sync_filesystem() returns 0 instead of calling ->sync_fs().  syncfs() turns
+> > that into EROFS, but only checks the superblock that it was called on.
+> > 
+> > Fix by making the same check on the upper superblock in ovl_sync_fs(),
+> > which still lets a read-only remount of the overlay succeed.
+> > 
+> > Fixes: 0f366307f44b ("ext4: use the generic emergency read-only state")
+> > Signed-off-by: Josef Bacik <josef@bacik.io>
+> 
+> This is not specific to ext4.
+> Both the early return in sync_filesystem() and the EROFS check in
+> syncfs(2) come from commit 1e05d7077d1e ("fs: add a generic emergency
+> read-only state"), and the overlay misses that EROFS with any upper fs
+> that calls sb_set_emergency_ro() (btrfs, ext2, ubifs, ...).
+> ext4 is just the one whose own ->sync_fs() used to return EROFS before.
+> 
+> So I think it should be:
+> 
+> Fixes: 1e05d7077d1e ("fs: add a generic emergency read-only state")
+> 
+> Christian,
+> 
+> both commits are only in vfs-7.5.super, so maybe take this as a fix
+> for that branch, independent of the rest of the series?
 
-Quadruple the mux input while a child divides by four in PRE. Check
-that the divider stays in place and the cached rate matches the
-simulated hardware. A second consumer must see the proposed increase
-in PRE and complete that change at the original output rate in POST.
-
-Make a divide-by-two clock unavailable while proposing its old output
-as its new input. Check that the rate request fails before PRE and a
-parent switch unwinds the mux's PRE without notifying the divider.
-Retry both changes with the provider available and verify the rates
-seen by the divider's notifier.
-
-Put a notified divider behind two runtime-PM-backed pass-through
-clocks. Make the lower provider unable to resume after the upper one
-has acquired a reference. The rate request must return -EACCES before
-the parent changes, ABORT must restore the divider, and the upper
-provider must suspend again. Re-enable the lower one and check that a
-retry completes without a stale preparation or a leaked reference.
-
-Refresh the mux rate from the parent callback before the outer rate
-change reaches it. The mux must receive its outer POST, not an ABORT.
-
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/clk/clk_test.c | 328 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 327 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-index 0e6fea042f15..9f3e16662737 100644
---- a/drivers/clk/clk_test.c
-+++ b/drivers/clk/clk_test.c
-@@ -7,12 +7,14 @@
- #include <linux/clk/clk-conf.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- #include <linux/units.h>
- 
- /* Needed for clk_hw_get_clk() */
- #include "clk.h"
- 
- #include <kunit/clk.h>
-+#include <kunit/device.h>
- #include <kunit/of.h>
- #include <kunit/platform_device.h>
- #include <kunit/test.h>
-@@ -30,6 +32,7 @@ struct clk_dummy_context {
- 	struct clk_hw hw;
- 	unsigned long rate;
- 	struct clk_spread_spectrum sscs;
-+	bool ignore_set_rate;
- };
- 
- static unsigned long clk_dummy_recalc_rate(struct clk_hw *hw,
-@@ -81,7 +84,8 @@ static int clk_dummy_set_rate(struct clk_hw *hw,
- 	struct clk_dummy_context *ctx =
- 		container_of(hw, struct clk_dummy_context, hw);
- 
--	ctx->rate = rate;
-+	if (!ctx->ignore_set_rate)
-+		ctx->rate = rate;
- 	return 0;
- }
- 
-@@ -2372,6 +2376,7 @@ struct clk_mux_notifier {
- 	unsigned int commits;
- 	unsigned int rollbacks;
- 	bool veto;
-+	bool stop_completion;
- };
- 
- struct clk_mux_notifier_ctx {
-@@ -2379,6 +2384,7 @@ struct clk_mux_notifier_ctx {
- 	struct clk *clk;
- 	struct clk *new_parent;
- 	struct clk_mux_notifier notifier;
-+	struct notifier_block parent_nb;
- };
- 
- static void clk_mux_notifier_record(struct clk_mux_notifier_rate_change *change,
-@@ -2414,6 +2420,9 @@ static int clk_mux_notifier_callback(struct notifier_block *nb,
- 		break;
- 	}
- 
-+	if (n->stop_completion && action != PRE_RATE_CHANGE)
-+		return NOTIFY_BAD;
-+
- 	return NOTIFY_OK;
- }
- 
-@@ -2515,6 +2524,94 @@ static void clk_mux_notifier_expect_vetoed(struct kunit *test, int ret, unsigned
- 	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
- }
- 
-+/*
-+ * Move the veto between two notifiers on the same clock. ABORT always
-+ * starts at the head, but only a notifier which prepared may roll back.
-+ */
-+static void clk_mux_notifier_peer_veto_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_mux_notifier peer = {
-+		.nb.notifier_call = clk_mux_notifier_callback,
-+		.test = test,
-+		.clk = ctx->clk,
-+	};
-+	struct clk *parent;
-+	int ret;
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+
-+	/* Equal priorities put the new notifier after the fixture's. */
-+	ret = clk_notifier_register(ctx->clk, &peer.nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	ctx->notifier.veto = true;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_mux_notifier_expect_vetoed(test, ret, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 0);
-+	KUNIT_EXPECT_EQ(test, peer.pre.count, 0);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 1);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	ctx->notifier.veto = false;
-+	peer.veto = true;
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_mux_notifier_expect_vetoed(test, ret, 2);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 1);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 2);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	/* The same peer can veto an in-place change of the parent's rate. */
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_vetoed(test, ret, 3);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 2);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 2);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 3);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+
-+	/* Even a broken completion callback must not block its peer. */
-+	ctx->notifier.veto = true;
-+	ctx->notifier.stop_completion = true;
-+	peer.veto = false;
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_vetoed(test, ret, 4);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 2);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 2);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 4);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 0);
-+	KUNIT_EXPECT_EQ(test, peer.post.count, 0);
-+
-+	/* PRE succeeded, but the parent kept its old rate. */
-+	ctx->notifier.veto = false;
-+	ctx->mux_ctx.parents_ctx[0].ignore_set_rate = true;
-+	KUNIT_EXPECT_EQ(test, clk_set_rate(parent, DUMMY_CLOCK_RATE_2), 0);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 5);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.abort, 5);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 3);
-+	clk_mux_notifier_expect_change(test, &peer.abort, 5);
-+	KUNIT_EXPECT_EQ(test, peer.rollbacks, 1);
-+	KUNIT_EXPECT_EQ(test, peer.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 3);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
-+
-+	/* The previous preparation must be released before a retry. */
-+	ctx->mux_ctx.parents_ctx[0].ignore_set_rate = false;
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_notifier_unregister(ctx->clk, &peer.nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	clk_mux_notifier_expect_change(test, &peer.pre, 4);
-+	clk_mux_notifier_expect_change(test, &peer.post, 1);
-+	KUNIT_EXPECT_EQ(test, peer.commits, 1);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 6);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 5);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_2);
-+}
-+
- struct clk_mux_notifier_child_ctx {
- 	struct clk_hw hw;
- 	struct clk *clk;
-@@ -2643,6 +2740,190 @@ static void clk_mux_notifier_set_parent_abort_child_test(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, clk_get_rate(child->clk), DUMMY_CLOCK_RATE_2);
- }
- 
-+/*
-+ * PRE divides by four, exactly compensating for the faster input. A
-+ * second consumer must see the resulting rate, not the proposed one.
-+ */
-+static void clk_mux_notifier_compensated_rate_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_mux_notifier peer = {
-+		.nb.notifier_call = clk_mux_notifier_callback,
-+		.test = test,
-+	};
-+	struct clk_mux_notifier_child_ctx *child;
-+	unsigned long rate = 4 * DUMMY_CLOCK_RATE_1;
-+	struct clk *parent;
-+	int ret;
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+	child = clk_mux_notifier_create_child(test, &ctx->mux_ctx.hw);
-+	peer.clk = clk_hw_get_clk_kunit(test, &child->hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, peer.clk);
-+	KUNIT_ASSERT_EQ(test, clk_notifier_register(child->clk, &child->nb), 0);
-+	ret = clk_notifier_register(peer.clk, &peer.nb);
-+	if (!ret) {
-+		ret = clk_set_rate(parent, rate);
-+		clk_notifier_unregister(peer.clk, &peer.nb);
-+	}
-+	clk_notifier_unregister(child->clk, &child->nb);
-+
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), rate);
-+	KUNIT_EXPECT_EQ(test, child->pre_rate_change.count, 1);
-+	KUNIT_EXPECT_EQ(test, child->pre_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, child->pre_rate_change.new_rate, rate);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 1);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.new_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, child->abort_rate_change.count, 0);
-+	KUNIT_EXPECT_EQ(test, child->div, 4);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(child->clk), rate / child->div);
-+	KUNIT_EXPECT_EQ(test, peer.pre.count, 1);
-+	KUNIT_EXPECT_EQ(test, peer.pre.new_rate, rate);
-+	KUNIT_EXPECT_EQ(test, peer.post.count, 1);
-+	KUNIT_EXPECT_EQ(test, peer.post.new_rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, peer.commits, 1);
-+	KUNIT_EXPECT_EQ(test, peer.abort.count, 0);
-+}
-+
-+/* Guessing the input rate for a suspended divider can hide a rate change. */
-+static void clk_mux_notifier_recalc_failure_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_mux_notifier n = {
-+		.nb.notifier_call = clk_mux_notifier_callback,
-+		.test = test,
-+	};
-+	struct clk_fixed_factor *div;
-+	struct clk *parent;
-+	struct device *dev;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_PM)) {
-+		kunit_skip(test, "requires runtime PM");
-+		return;
-+	}
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+	dev = kunit_device_register(test, "clk-notifier-divider-pm");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-+	KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
-+	div = kunit_kzalloc(test, sizeof(*div), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, div);
-+	div->mult = 1;
-+	div->div = 2;
-+	div->hw.init = CLK_HW_INIT_HW("test-mux-divider", &ctx->mux_ctx.hw,
-+				       &clk_fixed_factor_ops, 0);
-+	KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, dev, &div->hw), 0);
-+	n.clk = clk_hw_get_clk_kunit(test, &div->hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, n.clk);
-+	KUNIT_ASSERT_EQ(test, clk_get_rate(n.clk), DUMMY_CLOCK_RATE_1 / 2);
-+	KUNIT_ASSERT_TRUE(test, pm_runtime_suspended(dev));
-+	KUNIT_ASSERT_EQ(test, clk_notifier_register(n.clk, &n.nb), 0);
-+
-+	/* The proposed input equals the divider's old output. */
-+	pm_runtime_disable(dev);
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_1 / 2);
-+	KUNIT_EXPECT_EQ(test, ret, -EACCES);
-+	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.parents_ctx[0].rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.pre.count, 0);
-+	KUNIT_EXPECT_EQ(test, n.pre.count, 0);
-+
-+	/* During reparenting the mux has already received PRE. */
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	pm_runtime_enable(dev);
-+	KUNIT_EXPECT_EQ(test, ret, -EACCES);
-+	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
-+	KUNIT_EXPECT_EQ(test, n.pre.count, 0);
-+	KUNIT_EXPECT_EQ(test, n.post.count, 0);
-+	KUNIT_EXPECT_EQ(test, n.abort.count, 0);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(n.clk), DUMMY_CLOCK_RATE_1 / 2);
-+
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_1 / 2);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, n.pre.count, 1);
-+	KUNIT_EXPECT_EQ(test, n.pre.new_rate, DUMMY_CLOCK_RATE_1 / 4);
-+	KUNIT_EXPECT_EQ(test, n.commits, 1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(n.clk), DUMMY_CLOCK_RATE_1 / 4);
-+
-+	ret = clk_set_parent(ctx->clk, ctx->new_parent);
-+	clk_notifier_unregister(n.clk, &n.nb);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, n.pre.count, 2);
-+	KUNIT_EXPECT_EQ(test, n.pre.new_rate, DUMMY_CLOCK_RATE_2 / 2);
-+	KUNIT_EXPECT_EQ(test, n.commits, 2);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(n.clk), DUMMY_CLOCK_RATE_2 / 2);
-+	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(dev));
-+}
-+
-+/* An unmonitored provider can block POST to a divider below it. */
-+static void clk_mux_notifier_resume_failure_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk_mux_notifier_child_ctx *child;
-+	struct clk *parent;
-+	struct clk_hw *gate, *leaf_gate;
-+	struct device *dev, *leaf_dev;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_PM)) {
-+		kunit_skip(test, "requires runtime PM");
-+		return;
-+	}
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+
-+	dev = kunit_device_register(test, "clk-notifier-pm");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
-+	KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
-+	gate = kunit_kzalloc(test, sizeof(*gate), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, gate);
-+	gate->init = CLK_HW_INIT_HW("test-mux-gate", &ctx->mux_ctx.hw, &empty_clk_ops, 0);
-+	KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, dev, gate), 0);
-+
-+	leaf_dev = kunit_device_register(test, "clk-notifier-leaf-pm");
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, leaf_dev);
-+	KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(leaf_dev), 0);
-+	leaf_gate = kunit_kzalloc(test, sizeof(*leaf_gate), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, leaf_gate);
-+	leaf_gate->init = CLK_HW_INIT_HW("test-mux-leaf-gate", gate, &empty_clk_ops, 0);
-+	KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, leaf_dev, leaf_gate), 0);
-+
-+	child = clk_mux_notifier_create_child(test, leaf_gate);
-+	KUNIT_ASSERT_TRUE(test, pm_runtime_suspended(dev));
-+	KUNIT_ASSERT_TRUE(test, pm_runtime_suspended(leaf_dev));
-+	KUNIT_ASSERT_EQ(test, clk_notifier_register(child->clk, &child->nb), 0);
-+
-+	/* The upper provider resumes first; the lower one fails. */
-+	pm_runtime_disable(leaf_dev);
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	pm_runtime_enable(leaf_dev);
-+	KUNIT_EXPECT_EQ(test, ret, -EACCES);
-+	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.parents_ctx[0].rate, DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
-+	clk_mux_notifier_expect_change(test, &child->pre_rate_change, 1);
-+	clk_mux_notifier_expect_change(test, &child->abort_rate_change, 1);
-+	KUNIT_EXPECT_EQ(test, child->div, 1);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
-+	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(dev));
-+	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(leaf_dev));
-+
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_notifier_unregister(child->clk, &child->nb);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(child->clk), DUMMY_CLOCK_RATE_2 / 4);
-+	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(dev));
-+	KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(leaf_dev));
-+}
-+
- /*
-  * A child can run below its requested rate while a limit is in effect.
-  * Dropping the limit exposes which rate the core saved across reparenting.
-@@ -2700,6 +2981,46 @@ static void clk_mux_notifier_switch_updates_request_test(struct kunit *test)
- 	clk_mux_notifier_check_request(test, 0);
- }
- 
-+static int clk_mux_refresh_child(struct notifier_block *nb, unsigned long action, void *data)
-+{
-+	struct clk_mux_notifier_ctx *ctx = container_of(nb, struct clk_mux_notifier_ctx, parent_nb);
-+	struct clk_mux_notifier *n = &ctx->notifier;
-+
-+	/* Refresh the mux rate before the outer walk reaches it. */
-+	if (action == POST_RATE_CHANGE) {
-+		clk_hw_reparent(&ctx->mux_ctx.hw, &ctx->mux_ctx.parents_ctx[0].hw);
-+
-+		/* The nested POST must leave the preparation for the outer POST. */
-+		clk_mux_notifier_expect_change(n->test, &n->post, 1);
-+		KUNIT_EXPECT_EQ(n->test, n->commits, 0);
-+	}
-+
-+	return NOTIFY_OK;
-+}
-+
-+static void clk_mux_notifier_nested_post_test(struct kunit *test)
-+{
-+	struct clk_mux_notifier_ctx *ctx = test->priv;
-+	struct clk *parent;
-+	int ret;
-+
-+	parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[0].hw, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
-+	ctx->parent_nb.notifier_call = clk_mux_refresh_child;
-+	ret = clk_notifier_register(parent, &ctx->parent_nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
-+	clk_notifier_unregister(parent, &ctx->parent_nb);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	/* Only the outer POST should complete the mux's preparation. */
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_2);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 1);
-+	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 2);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
-+	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 0);
-+}
-+
- struct clk_nested_parent_ctx {
- 	struct clk_multiple_parent_ctx mux;
- 	struct clk_hw *parent;
-@@ -2858,10 +3179,15 @@ static void clk_mux_notifier_guard_nested_test(struct kunit *test)
- 
- static struct kunit_case clk_mux_notifier_test_cases[] = {
- 	KUNIT_CASE(clk_mux_notifier_set_parent_test),
-+	KUNIT_CASE(clk_mux_notifier_peer_veto_test),
- 	KUNIT_CASE(clk_mux_notifier_set_parent_abort_child_test),
-+	KUNIT_CASE(clk_mux_notifier_compensated_rate_test),
-+	KUNIT_CASE(clk_mux_notifier_recalc_failure_test),
-+	KUNIT_CASE(clk_mux_notifier_resume_failure_test),
- 	KUNIT_CASE(clk_mux_notifier_veto_keeps_request_test),
- 	KUNIT_CASE(clk_mux_notifier_error_keeps_request_test),
- 	KUNIT_CASE(clk_mux_notifier_switch_updates_request_test),
-+	KUNIT_CASE(clk_mux_notifier_nested_post_test),
- 	KUNIT_CASE(clk_mux_notifier_nested_parent_test),
- 	KUNIT_CASE(clk_mux_notifier_guard_nested_test),
- 	{}
-
--- 
-2.53.0
-
+I'll put it on vfs.fixes but I'll route that after the prs for 7.5 land.
