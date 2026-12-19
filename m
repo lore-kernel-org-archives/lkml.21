@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797724559;
-	b=Em3L9Z5kwPtRzIkhcTNSsUs3SF0Jaf8vjTQc5qbJdUjaV6XP1m9LVy2+uDCYSwqraEpj
-	 XJO5YBqUrKQzRonBYg7QvJzjk45VZXx8nnr3gNW6IaHX6zOq6dvwxuhaK1t9Md2PhXqBc
-	 mcPxME7ZN3wW2JGwSDYumHK9dnn7iCZhsLfoaWU7gyQ3ZXwPupTc42RXdoc3ZK+ra5qED
-	 T3j3xKdfv8Mnwate89i/1A8EjH9X7nDaC/valgu/7hmhUcPo9sbUqWHZxXnhrEQ2lf6Gc
-	 TrNTOeQy/MAJyZtqiJB9BuhXeSN1eI1Y5sxWjApyiIlM8tuqu4qoJAh22wILhPJzT/A==
+	t=1797724582;
+	b=cDmiSPzVoMdbSpN2S+BmqP+f80DRCWA73CO7VlYk7mwfp39LCuzDJ9b/mMDLjUncsRQ+
+	 91V4sFf/vzabM9oSOeVQRjJPCK2r5QmnWIaNVy9MQhwTyTB6in28hZJpZbfbj8LrF31kg
+	 9/38AjZxgqGOanCnxXvNRmk0cmujfHMt9pWkgaDzfhQ2AZvdXhpMO9i2tFkgMvUhRbKch
+	 DWUuBX/QSwzC90Tw9FB/XI0v/hM3SJfQn32aO8SczAeRWR52t0v+xwZqeI1Rw7e1GUa1l
+	 ZbsS/scI+s86OKaEWrheQwjLz3Z2P6A2/uYQ9DdZxOmXJM/w3nHIqH2g2SQyuU+YpbQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5FaQe6MtGtu6e00j/qCipzecLtK51HnJmXI7+Ab9bgk=;
-	b=AJ0aggSt94yVwT518lSJZnwVT5ywxg4am7zRGgdBFMG/6Q1jA5n24tFmsa1Efzu7OJ5+
-	 jgIlG2anZFn0Y6b2tM0CT6xOUJ9+yHX0VjFqRjPYlXfAZvwugfLLZnH1stmK4ljfXHqO9
-	 369/0a3UwfmjJ4dmuHVsxxX6O/E912FSQBk3OvJ5l5QTbmzKRXkX2QAtTDnJHUFMRawLw
-	 UQ0c2zlCjBnhTL8OXqinjnHO0gNMpUZ4Q9yY3h0Hd+BvHaaruxwLaWpQ4w0+BtsELEguA
-	 4GJLxExFT8H/YwipFuRs1ReUS4lY3fFkSIdFYf6/L0CnzZ8EQ+KvBjdLJCdcXWeTiBw==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
+	b=ceoaXJ3At4aSWMhgwIHAvfRwUGvK1lmL8e8fpWr2IjlGP+GbiMcOxCMTLYJEJTE+Iwe2
+	 S/vR1/6fEpP4O0tvHQkA/AybUdngk5r3F/Dgw8dPSQr07TAqu9vgCNCvhYQrVXKwAwubR
+	 41OxRJJDbrwbai+MZU4xGYflOzJoDdTgvWrr89xsHwpYJgljgGqBvMltWIOYPwxja4wIE
+	 uLsNJzLj7dy2nI+MErzkbjkmOp4Jnw4pV0mFWqiqfqixuAeEIYFU4zWNwiO578HjobW7X
+	 N/sL3pIGqILR3cFnqZpN9uf7485pr+iM4rJo7BwWaH1WH2P1ENDHTsJszz0mIZB9bxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pentad.ai;
-	spf=none smtp.mailfrom=pentad.ai;
-	dkim=pass header.d=pentad.ai header.i=@pentad.ai header.a=rsa-sha256 header.s=google header.b="nh/cW63B";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0g8mWG3z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AF6606A334
-	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:55:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0AF6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pentad.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=pentad.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802C9606A332
+	for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 23:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802C9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pentad.ai header.i=@pentad.ai header.a=rsa-sha256 header.s=google header.b=nh/cW63B
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-586294eefacso147489b6e.2
-        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:55:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797724557; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0g8mWG3z
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2771155a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 19 Dec 2026 15:56:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797724580; cv=none;
         d=google.com; s=arc-20260327;
-        b=am97xoVTrBwbWLOeyE/1wLhTvPbx7CFN7hcuo/jgcrZ8x4fUu/wZBIOPcKoy8P/2O5
-         eRKLR+SRx4n5jAHnT7Q66+WVAhTTpgBgilWrYIbdbT7UZ68S60rvoeIL4cBYwW4wbzdY
-         Bdl4i2tyTjJ7zW3wsZWSs65CXomAAhnTkZIkXoy4VBL/nueVuYCXnoQMn/ISH8YMq1jP
-         jDgMr6JpkTiMeWq7TA+jXZbpntRY/F5KY73WNcXCcv+QexpdxSC5RMbeHGfuEltKWhDF
-         O/8eNsmfrZ+acuYJhKM3Yo5CElANvzBEbdTH+uod3HR8264iy86jt9onkRoMV5AC/Cz8
-         hKKQ==
+        b=XsiLcnPPTSgOoRGCsSAFxb/AByBuS4AiZWPoiar5+fQV9RFPQYQcnOR6Yi3XrXxIzb
+         jdTvjMFTU22Jj9oiVmuaemw3fNxFkv/NI4lHy1C08IMzA16OlmVgk5W0JGirKEfH1aWu
+         cx4mAwUlFpYE7ZFH/b8OO5denyxoThvAqRW8Db/v8aq31SXYx02wPpj6FWW7ehl/jStL
+         oPvgo9guqcbWZ5TNwVffhq5+aJFWXqGelkFkT1TWVzlihLOw8nKYzRIocj+B3O1VYg+k
+         LVgVQM8R2rNSWKiwi79yuROPOVMXkgdgCyVU+ELLjVj+NGd4H1i6jIz/FK4UyI5o3aZz
+         qkCw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=5FaQe6MtGtu6e00j/qCipzecLtK51HnJmXI7+Ab9bgk=;
-        fh=7Sc8Yasj3ZhmbcQw1VD7yDw5nLvvBUv6Sze8sYiRx70=;
-        b=TEc8Dl3+1SCU4Fr2Nd6H+TaezO4qhc5hmPJqvFo5AA7uNGRXfoyJarnlf5kutmdpgl
-         CsZUwZa6wGyPGoXTe1YxjHue8VSvsqBbgXH+EmXU34DoQPBRbgYMLtY1A+nuy7c3f3rC
-         AmqVPdOM/bcnDk13966PKt3PArUNS8KVx9fKdcSFdDwlNEr2bdSUY4w4kMAoZ57W8Q9l
-         lcqDhFRvnZ4DQPjdP06rMxJtSII+yUsMkvQRsFAMFciTEXA9gCFJDcb7zZkGrqBNusT/
-         XMeJIg6PF2QcVufchjA+YpSMHqoNoEnm/vQUqqGuyIXlNkaShyb//R5wg8mKVcg1JdwS
-         XhLg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
+        fh=qqnJNRABC0GNGM3nLgssXcWEK+1/m5uiy8oJvWJ364Y=;
+        b=OUeyyhtWnih5f00KjfN2Es+S0EhCyLfO/tW0L8vmUkZBFhmyRQYvd750gOkMa6NC9c
+         HoU8kSuCGTLjQ0stRxEib1eFG6yunNTF3GooSkzH8zRpdW9rqG1e39+vLHpSpR3/NGtv
+         shCK7NzdDfsRTxijO3c559NJIPTtgFJat0WX5D369vrHGhVNlqceanSmIRqiBrA6UPGY
+         z14QwCVUy2jZP3k3JsU9yXGzAa2DW1nm+GH21zFSGyMEPrKp1vQ/f/BVU+ygQ99Wu/6O
+         ESrYh3FSGxmosIsIkKfa3tzf5qT4sGAwE33prNZD0eMG74faSdwd7VwYzsmDSEU9o8P3
+         lznA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pentad.ai; s=google; t=1797724557; x=1798329357; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5FaQe6MtGtu6e00j/qCipzecLtK51HnJmXI7+Ab9bgk=;
-        b=nh/cW63BYBGpGEAS9xxV8QCcCrm3ShVXMksd6qGSpdsnQvHKXz72qx4JNFSbJYAqsg
-         wHd0AqRYuA4sVreRi2pDdcPag8pCffrCylthG9wQgSULV6QowfM0J8CNVuyTMmqiK8y/
-         c4e4qp3HbSBPZ7mqLAYNCkWKov8cynIOt3Hq8sy1HLG35gRWp0THfxOjiz36OkY2xUtc
-         sv8FRc8/9BmxSMkSKE24ob11ho+nFuhNqQZVuZ5Voik7a9y7+uFEnJjo3+9ITACwWVNJ
-         yF3x7G2oq9iBZVlq/OBjZIJhz01UHLpEWHVLYUquNRgqrh3X+pasBrZ5PxdPzdb5hUQX
-         Sfbg==
+        d=gmail.com; s=20260707; t=1797724580; x=1798329380; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
+        b=0g8mWG3zSYvDzMqfYiB8Y7AMb8P3+nnZRF+jF2TIRRzcKy9HimdN3anHDqCZJCY4Ip
+         qCPA4AsKogyaoXHX83UTu5mbX/VJbU2yOp1cToAykJ6dlSINS/6YwSvsgXzBZi3YNDz9
+         iGg/qZFBbGFwcctJcTgYrHZitqa9ngCfKUXAath7CvZTv0DiKZKFetHtrsMXsSspqaqY
+         3bzi6m28D+DWwYRnHPrjFgD2b8VPZ8Bi7ZaPVjQfbX6CrzqzBtNykbM2b7Re1K9Tl87i
+         V54YQy+nrTfuzJIkOgTXac5ovYVQfWlv1Jz93RRWOlcUkgwEzt0DR/IHwlsp7O3b8CJd
+         ECQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797724557; x=1798329357;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5FaQe6MtGtu6e00j/qCipzecLtK51HnJmXI7+Ab9bgk=;
-        b=kQT+Sau87w8xch1kciB+0V6P6YBh6SCNEXd5OeJoEuagOn+1QR0w1Fn0S0fjgslrVS
-         iA4S9E6bp3wh54uZH7KFzGVnpamy+wjTxHRU22APjcmQpVW8k1Gv/avCxJwhtpSFI8GZ
-         tyZJfLLc5ddiBrPRtCv/Po1WMrAwiwhmuCbMPdlfyiR9AW/dVXK3iHYqBUkC1Aj6NB8t
-         gYBK3LGhNrg50m1iqDH6zkG0aREebcmXM40I3Sz6GaskXWj40hzxN1fUFGlkrnQiP1he
-         yu4OWpArbBXSHRh1d4ZBuNDEraRsaPTCCB4mT0rVp160Y1LpHiQIpj1DJE2SXOoflhtl
-         Fwng==
-X-Forwarded-Encrypted: i=1; AL+hErHHbYJkXQeofHnk1EVwSu+MUKF3keMV8YT8d/nLp+xIti+DT1gVswgeUQtTijmr5KEKHdShj/ZZBKx3YTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFV1iMBZgQM55JigErv/JKVGNrJIUR3xQ3KlShG2PQLNnELTn75
-	33Hmu8YEF1Mp4v9EG7CAVYh12Lkohp39nbsD1RjGN/Ak6gedg9fmyRqIoWINjHUewUTGhK3nIi+
-	rgbKPcwojZ0cf+6rOjEsmU29oAicJiy+O2t4yjjfzk8g=
-X-Gm-Gg: AZFdTZcDORdZaC0aS0tFDOSFOQNX9f0KhEmbikJYxLySKfa62lKcVFs9hO4dcEVHsTO
-	crRgicaS4m4iLzMIkIhzH33zCGwrEqL3BaLroqECd8D4zT6PX4JawHHrcKG+QolI3dqK1Q1xmvY
-	NAT+pKDoBTNApT3YZYx7yNiSnSmRm9kXLhVehQET7GIVvRAFz4a8o3AWgIn0DutyXEeVGUraDiC
-	Gp+4W/BenpZoIyFTQJgDi3jGQ/r2hdN0MSkzLIbRRR2H4yq6dHy7usa4epSTJUeai3Xp2UCwB/E
-	qJCCPRrqQJOrJ9gRckit/S19QBzJ0jdegjrHNQjlG9NVBjP91CHFchAreoC+5v9RLDikAY8xTDn
-	HEhTdrEB1Sp47B+tcgLgqjfBjjYu5+NOAXB7xLD9OcMcyNx+n0C72h5nvJ9A=
-X-Received: by 2002:a05:6808:13ce:b0:580:3771:bd3e with SMTP id
- 5614622812f47-5856877add0mr2144022b6e.4.1797724557569; Sat, 19 Dec 2026
- 15:55:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797724580; x=1798329380;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WtXMI8c3136KwxCgnqYJsVaOmYjZLWoixpLwt9tYsxA=;
+        b=B3whGESRSgzFk5Ifi/gxLmNK6g6wP172CSqIPTUjBtpZZxwChiWLKG3iT8HPxdOCHR
+         Hs7IdFA2IwoB00n2HtPuYNls+vXc7vjwd4vTzSFBBy6bQIoJNJJmnQRVOrXkteXN02zo
+         H1NEwYKOkg3DlBeqkRGmE+NNSRo1teuyA4lRuUUX0ttjaGLpoT9XL4GxoKVNVtOrdSD5
+         0GdVLE0pjfQoZpsmsIjsvRZp0HIfZSJJKizeRGsBWYgx9GiUzVRsJKKfAK0+0T2vuE3+
+         R50W7AfmKRSksmDB2Dg76yGnHJUEbDrVzGixapimsKbMd/vKgaClgrXAh2ZEnMiz0wHb
+         wtvQ==
+X-Forwarded-Encrypted: i=1; AL+hErF870T4nVaEeG/vO1n0CLcU0zpoBKj8SQ6fnqYaIKueXTDZwgNXS4WXtVbGsCic1t3sXxMQvMSHfzGNCBE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgO605UC44PeS1CTZibZRQgABkHHsl6vKGsAhNwii2KaQz+T/v
+	MXxlT4bKBqQktaYeikFO9tTURd3V+abV/NxDigh+wjX2FATFzG0S5YdiQwHiAfqn65x9bOxlm7l
+	EfwOaculJJBSKMMXhEkrMqPZntdLwCUA=
+X-Gm-Gg: AZFdTZfY/Lv27oXNhWqdSqAXCuDWpLhOD2BCm19f33sCJFkK0FXB1LtpNwPAIvrL4/S
+	FWi7KssPdCLE80gJLfGLUUBWNkjHQ9thaEMIbFv7lFoYVZ307e8D3E9OmbzUh+EL6dOsPAvWQbZ
+	udLxa6DMbbvBRbn8ZnMHMu1y9PjNTDg92IFiMbigYYxqiB26tYXbAAFIyzUzxtIK2pv7FQhQcES
+	KCJ2amFR/yQ/eaB3sr82A1HMtYys5od7V2Np8Rm8IuIgUeOn8EwM6VypKtjxhcQISMHPirq4rqx
+	8z1TSaVHUE+xgYixrOyDtY2fxBA9X/cvsngLWFwTSG/pYYBlkUbgiRAPWtERgN0U9cRmPOcWhOe
+	Du6wm3E1VdMByBgbUsuvbXkL40AtWBMAKzHT9NKUXO0d5HpEAd+1kxqH6+8sTSw2hqRP+7tRbjQ
+	OsJiu5UiXKNxv2Qyk=
+X-Received: by 2002:a05:6402:1cc3:b0:6b7:8b02:726e with SMTP id
+ 4fb4d7f45d1cf-6cdb7fbbdaemr2050655a12.18.1797724579372; Sat, 19 Dec 2026
+ 15:56:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,57 +105,416 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218220842.97513-1-vdubeyko@coreweave.com>
- <ayWy1VwicI2CWpl_@linux.dev> <CANR4QdvKWFm3EfhSGuZb5guXqncqNm7gjUu0qnMs9A5VG-FO2w@mail.gmail.com>
-In-Reply-To: <CANR4QdvKWFm3EfhSGuZb5guXqncqNm7gjUu0qnMs9A5VG-FO2w@mail.gmail.com>
-From: Kendall Clark <k@pentad.ai>
-Date: Sat, 19 Dec 2026 18:55:46 -0500
-X-Gm-Features: Aa3M54qPRcRgBRBbM2UjNDvg5ynH6nnjSBZX-RFjHl1lhdIlRPa7a7PAlJrzFoY
-Message-ID: <CANR4Qds=kqfT=X1ZDjRSVd=f4PYyquHtB-idomTmRcBc+Oi0Bg@mail.gmail.com>
-Subject: Re: [PATCH] mm/page-writeback: flush memcg stats before throttling on them
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Viacheslav Dubeyko <vdubeyko@coreweave.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	slava@dubeyko.com, sdimitropoulos@coreweave.com, bly@coreweave.com, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>
+References: <20261211-b4-ovl-containerized-sync-v8-0-38df60ef4bec@bacik.io> <20261211-b4-ovl-containerized-sync-v8-7-38df60ef4bec@bacik.io>
+In-Reply-To: <20261211-b4-ovl-containerized-sync-v8-7-38df60ef4bec@bacik.io>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sun, 20 Dec 2026 00:56:08 +0100
+X-Gm-Features: Aa3M54puw5qMdaNmCz-4NWudtE2akD6cwNJoePzcoMzQM2ztgT0lYkI_Nirbi7g
+Message-ID: <CAOQ4uxjFWZCebGE=RajDQpFviTzVbd3TbBXuibo6uhq_ofxUYg@mail.gmail.com>
+Subject: Re: [PATCH v8 7/9] ovl: track an inode when it is modified
+To: Josef Bacik <josef@bacik.io>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
+	Chengguang Xu <cgxu519@mykernel.net>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-unionfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Follow-up on point 3 of my earlier mail (our storage-engine load),
-now with tracing.
+On Thu, Dec 17, 2026 at 6:31=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+>
+> A sync that writes only the tracked inodes misses any modification that
+> leaves its inode off the list.
+>
+> Track the inode in ovl_copyattr(), where most modifications end.  Also
+> track it in ovl_drop_write() and ovl_rename_end(), which cover a new inod=
+e
+> or link and an operation that fails halfway.  These need their own call:
+>
+>  - copy up, for the inode and for its parent
+>  - atime updates
+>  - shared writable mappings
+>  - the xattrs that mount sets on the root
+>  - the "origin" xattr that lookup sets on a merge directory
+>  - a parent that is modified by an operation that then fails
+>  - a truncate, before it dirties a page whose writeback may fail
+>
 
-First, a correction: the host was not busier than in earlier runs
-(guest steal 3.4-4.3%, same as before), so that does not explain the
-reader p99 result I reported. At 64/256 MiB dirty limits this
-workload does not hit zero-rate memcg throttling on any kernel, and
-the reader p99 is too noisy there to say anything about the patch.
+I would like to have different annotations for tracking data vs.
+metadata updates.
 
-At 4/16 MiB (the setting of the PostgreSQL "pressure" runs), I added
-a trace_printk at the pause: label in balance_dirty_pages() that, for
-each task_ratelimit == 0 pause, records whether sdtc is the global or
-the memcg domain and the pause's index within the call. Same
-instrumentation on stock and on the patch. 8 boots per kernel, 3
-loads per boot, boots interleaved:
+These calls site could be funneled through ovl_file_modified():
+ovl_write_iter(), ovl_splice_write(), ovl_fallocate(), ovl_copyfile()
 
-  zero-rate pauses            stock     patch
-  memcg domain               90334      1476
-    first pause in call      83648        13
-    later pause in call       6686      1463
-  global domain              30025     33519
+and then ovl_track_inode_data() in:
+ovl_file_modified(), ovl_mmap(), truncate and in ovl_get_inode():
+   if (ovl_upper_dirty_data(inode))
+       ovl_track_inode_data(inode);
 
-Per boot, memcg domain:
-  stock: 10575 26929 9390 2380 9691 6083 10991 14295
-  patch:     6   248   80    3  782  324    24     9
+The rest of the ovl_track_inode() can either stay and be noop
+for SB_I_SYNCFS_METADATA, or much better, they can all go away.
 
-Every stock boot has more memcg zero-rate pauses than every patched
-boot. The global-domain pauses are about the same on both kernels, as
-expected: 16 MiB is simply over the limit there, and the patch does
-not touch that path.
+Thanks,
+Amir.
 
-So the patch removes the stale memcg throttling in this workload too.
-What remains in the memcg domain is mostly later pauses inside a call
-that already flushed. I have not checked whether those are stale or
-real, but they are about 1.6% of stock's memcg count.
-
-Kendall
+> Untrack an inode when its upper inode loses the last link, because the
+> reference would keep its disk space allocated.  An O_TMPFILE stays tracke=
+d
+> while it can still get a name.
+>
+> syncfs() does not look at the list yet.
+>
+> Based on work by Chengguang Xu.
+>
+> Link: https://lore.kernel.org/r/20211122030038.1938875-1-cgxu519@mykernel=
+.net
+> Suggested-by: Amir Goldstein <amir73il@gmail.com>
+> Suggested-by: Miklos Szeredi <miklos@szeredi.hu>
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+>  fs/overlayfs/copy_up.c   |  9 +++++++++
+>  fs/overlayfs/dir.c       |  9 +++++++++
+>  fs/overlayfs/file.c      |  7 ++++++-
+>  fs/overlayfs/inode.c     | 17 ++++++++++++++---
+>  fs/overlayfs/namei.c     |  9 +++++++--
+>  fs/overlayfs/overlayfs.h |  1 +
+>  fs/overlayfs/super.c     | 15 +++++++++++++++
+>  fs/overlayfs/util.c      | 24 ++++++++++++++++++++++--
+>  8 files changed, 83 insertions(+), 8 deletions(-)
+>
+> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
+> index c147ad155b79e..f5c89af79e15a 100644
+> --- a/fs/overlayfs/copy_up.c
+> +++ b/fs/overlayfs/copy_up.c
+> @@ -1223,6 +1223,15 @@ static int ovl_copy_up_one(struct dentry *parent, =
+struct dentry *dentry,
+>                         err =3D ovl_link_up(&ctx);
+>                 if (!err && ovl_dentry_needs_data_copy_up_locked(dentry, =
+flags))
+>                         err =3D ovl_copy_up_meta_inode_data(&ctx);
+> +               /*
+> +                * All three write to the upper inode, and there may be n=
+o later
+> +                * write that would track the overlay inode.  The first t=
+wo
+> +                * also add an entry to the upper inode of the parent, se=
+t its
+> +                * "impure" xattr and restore its timestamps.
+> +                */
+> +               ovl_track_inode(d_inode(dentry));
+> +               if (parent)
+> +                       ovl_track_inode(d_inode(parent));
+>                 ovl_copy_up_end(dentry);
+>         }
+>         do_delayed_call(&done);
+> diff --git a/fs/overlayfs/dir.c b/fs/overlayfs/dir.c
+> index f1c23dda2f06d..9bb62c95d926b 100644
+> --- a/fs/overlayfs/dir.c
+> +++ b/fs/overlayfs/dir.c
+> @@ -401,6 +401,7 @@ static int ovl_create_upper(struct dentry *dentry, st=
+ruct inode *inode,
+>
+>  out_cleanup:
+>         ovl_cleanup(ofs, upperdir, newdentry);
+> +       ovl_track_inode(d_inode(dentry->d_parent));
+>         dput(newdentry);
+>         return err;
+>  }
+> @@ -461,6 +462,8 @@ static struct dentry *ovl_clear_empty(struct dentry *=
+dentry,
+>
+>         err =3D ovl_do_rename_rd(&rd);
+>         end_renaming(&rd);
+> +       /* The caller tracks the parent, unless it fails after this */
+> +       ovl_track_inode(d_inode(dentry->d_parent));
+>         if (err)
+>                 goto out_cleanup_unlocked;
+>
+> @@ -586,6 +589,7 @@ static int ovl_create_over_whiteout(struct dentry *de=
+ntry, struct inode *inode,
+>         err =3D ovl_instantiate(dentry, inode, newdentry, hardlink, NULL)=
+;
+>         if (err) {
+>                 ovl_cleanup(ofs, upperdir, newdentry);
+> +               ovl_track_inode(d_inode(dentry->d_parent));
+>                 dput(newdentry);
+>         }
+>  out_dput:
+> @@ -1367,6 +1371,11 @@ static int ovl_rename_upper(struct ovl_renamedata =
+*ovlrd, struct list_head *list
+>
+>  static void ovl_rename_end(struct ovl_renamedata *ovlrd)
+>  {
+> +       /* Both may have got xattrs, and ovl_drop_write() tracks only one=
+ */
+> +       ovl_track_inode(d_inode(ovlrd->old_dentry));
+> +       if (d_inode(ovlrd->new_dentry))
+> +               ovl_track_inode(d_inode(ovlrd->new_dentry));
+> +
+>         if (ovlrd->update_nlink)
+>                 ovl_nlink_end(ovlrd->new_dentry);
+>         else
+> diff --git a/fs/overlayfs/file.c b/fs/overlayfs/file.c
+> index 41a3daf3e0663..2681df7f31cdc 100644
+> --- a/fs/overlayfs/file.c
+> +++ b/fs/overlayfs/file.c
+> @@ -488,8 +488,13 @@ static int ovl_mmap(struct file *file, struct vm_are=
+a_struct *vma)
+>                 .cred =3D ovl_creds(file_inode(file)->i_sb),
+>                 .accessed =3D ovl_file_accessed,
+>         };
+> +       int err;
+>
+> -       return backing_file_mmap(of->realfile, vma, &ctx);
+> +       err =3D backing_file_mmap(of->realfile, vma, &ctx);
+> +       /* Stores through the mapping go straight to the upper inode */
+> +       if (!err && vma_is_shared_maywrite(vma))
+> +               ovl_track_inode(file_inode(file));
+> +       return err;
+>  }
+>
+>  static long ovl_fallocate(struct file *file, int mode, loff_t offset, lo=
+ff_t len)
+> diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+> index f1c6df39d0ae4..6d4ca6f3dd2a2 100644
+> --- a/fs/overlayfs/inode.c
+> +++ b/fs/overlayfs/inode.c
+> @@ -84,6 +84,10 @@ int ovl_setattr(const struct mnt_idmap *idmap, struct =
+dentry *dentry,
+>                 if (err)
+>                         goto out_put_write;
+>
+> +               /* Sample wb_err before a truncate dirties a page */
+> +               if (winode)
+> +                       ovl_track_inode(dentry->d_inode);
+> +
+>                 inode_lock(upperdentry->d_inode);
+>                 with_ovl_creds(dentry->d_sb)
+>                         err =3D ovl_do_notify_change(ofs, upperdentry, at=
+tr);
+> @@ -582,11 +586,17 @@ int ovl_update_time(struct inode *inode, enum fs_up=
+date_time type,
+>                 };
+>
+>                 if (upperpath.dentry) {
+> +                       struct inode *upper =3D d_inode(upperpath.dentry)=
+;
+> +                       struct timespec64 old =3D inode_get_atime(upper),=
+ new;
+> +
+>                         if (flags & IOCB_NOWAIT)
+>                                 return -EAGAIN;
+>                         touch_atime(&upperpath);
+> -                       inode_set_atime_to_ts(inode,
+> -                                             inode_get_atime(d_inode(upp=
+erpath.dentry)));
+> +                       new =3D inode_get_atime(upper);
+> +                       inode_set_atime_to_ts(inode, new);
+> +                       /* touch_atime() may have had nothing to do */
+> +                       if (!timespec64_equal(&old, &new))
+> +                               ovl_track_inode(inode);
+>                 }
+>         }
+>         return 0;
+> @@ -906,7 +916,8 @@ void ovl_inode_init(struct inode *inode, struct ovl_i=
+node_params *oip,
+>         oi->lowerdata_redirect =3D oip->lowerdata_redirect;
+>
+>         realinode =3D ovl_inode_real(inode);
+> -       ovl_copyattr(inode);
+> +       /* Nothing was changed, the inode is only being looked up */
+> +       __ovl_copyattr(inode);
+>         ovl_copyflags(realinode, inode);
+>         ovl_map_ino(inode, ino, fsid);
+>  }
+> diff --git a/fs/overlayfs/namei.c b/fs/overlayfs/namei.c
+> index ddf60254888a0..95f403a5d91cb 100644
+> --- a/fs/overlayfs/namei.c
+> +++ b/fs/overlayfs/namei.c
+> @@ -958,7 +958,8 @@ static int ovl_fix_origin(struct ovl_fs *ofs, struct =
+dentry *dentry,
+>         ovl_drop_write(dentry);
+>  out:
+>         kfree(fh);
+> -       return err;
+> +       /* Return 1 so that the caller tracks the inode once it exists */
+> +       return err ? err : 1;
+>  }
+>
+>  static int ovl_maybe_validate_verity(struct dentry *dentry)
+> @@ -1131,6 +1132,7 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx =
+*ctx, struct ovl_lookup_data
+>         struct dentry *origin =3D NULL;
+>         bool upperopaque =3D false;
+>         bool uppermetacopy =3D false;
+> +       bool origin_fixed =3D false;
+>         int metacopy_size =3D 0;
+>         unsigned int i;
+>         int err;
+> @@ -1210,10 +1212,11 @@ static int ovl_lookup_layers(struct ovl_lookup_ct=
+x *ctx, struct ovl_lookup_data
+>                  */
+>                 if (ctx->upperdentry && !ctx->ctr && !ofs->noxattr && d->=
+is_dir) {
+>                         err =3D ovl_fix_origin(ofs, dentry, this, ctx->up=
+perdentry);
+> -                       if (err) {
+> +                       if (err < 0) {
+>                                 dput(this);
+>                                 return err;
+>                         }
+> +                       origin_fixed =3D err;
+>                 }
+>
+>                 /*
+> @@ -1405,6 +1408,8 @@ static int ovl_lookup_layers(struct ovl_lookup_ctx =
+*ctx, struct ovl_lookup_data
+>                 d->lowerdata_redirect =3D NULL;
+>
+>                 ctx->inode =3D inode;
+> +               if (origin_fixed)
+> +                       ovl_track_inode(inode);
+>                 if (ctx->upperdentry && !uppermetacopy)
+>                         ovl_set_flag(OVL_UPPERDATA, ctx->inode);
+>
+> diff --git a/fs/overlayfs/overlayfs.h b/fs/overlayfs/overlayfs.h
+> index 74e5ed1fe477b..818d085f35a25 100644
+> --- a/fs/overlayfs/overlayfs.h
+> +++ b/fs/overlayfs/overlayfs.h
+> @@ -903,6 +903,7 @@ bool ovl_lookup_trap_inode(struct super_block *sb, st=
+ruct dentry *dir);
+>  struct inode *ovl_get_trap_inode(struct super_block *sb, struct dentry *=
+dir);
+>  struct inode *ovl_get_inode(struct super_block *sb,
+>                             struct ovl_inode_params *oip);
+> +void __ovl_copyattr(struct inode *to);
+>  void ovl_copyattr(struct inode *to);
+>
+>  /* sync.c */
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index 2371a4d529d58..7921c2510bc28 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -186,8 +186,16 @@ static int ovl_dentry_init(struct dentry *dentry)
+>  #define ovl_dentry_init NULL
+>  #endif
+>
+> +/* An O_TMPFILE that has not got a name cannot get one without a dentry =
+*/
+> +static void ovl_d_iput(struct dentry *dentry, struct inode *inode)
+> +{
+> +       ovl_untrack_unlinked(inode);
+> +       iput(inode);
+> +}
+> +
+>  static const struct dentry_operations ovl_dentry_operations =3D {
+>         .d_real =3D ovl_d_real,
+> +       .d_iput =3D ovl_d_iput,
+>         .d_revalidate =3D ovl_dentry_revalidate,
+>         .d_weak_revalidate =3D ovl_dentry_weak_revalidate,
+>         .d_init =3D ovl_dentry_init,
+> @@ -196,6 +204,7 @@ static const struct dentry_operations ovl_dentry_oper=
+ations =3D {
+>  #if IS_ENABLED(CONFIG_UNICODE)
+>  static const struct dentry_operations ovl_dentry_ci_operations =3D {
+>         .d_real =3D ovl_d_real,
+> +       .d_iput =3D ovl_d_iput,
+>         .d_revalidate =3D ovl_dentry_revalidate,
+>         .d_weak_revalidate =3D ovl_dentry_weak_revalidate,
+>         .d_hash =3D generic_ci_d_hash,
+> @@ -1657,6 +1666,12 @@ static int ovl_fill_super_creds(struct fs_context =
+*fc, struct super_block *sb)
+>                 return -EINVAL;
+>         }
+>
+> +       /*
+> +        * The mount may have set xattrs on the upper root.  This comes l=
+ast,
+> +        * because a failure above does not get to ovl_drop_tracked().
+> +        */
+> +       ovl_track_inode(d_inode(sb->s_root));
+> +
+>         return 0;
+>
+>  out_free_oe:
+> diff --git a/fs/overlayfs/util.c b/fs/overlayfs/util.c
+> index 735707768a65a..b191645434928 100644
+> --- a/fs/overlayfs/util.c
+> +++ b/fs/overlayfs/util.c
+> @@ -50,9 +50,16 @@ void ovl_end_write(struct dentry *dentry)
+>         sb_end_write(ovl_upper_mnt(ofs)->mnt_sb);
+>  }
+>
+> +/*
+> + * Whoever wanted to write may have modified the upper inode of @dentry,=
+ also if
+> + * the operation has failed in the end.  So track the overlay inode for =
+a sync.
+> + */
+>  void ovl_drop_write(struct dentry *dentry)
+>  {
+>         struct ovl_fs *ofs =3D OVL_FS(dentry->d_sb);
+> +
+> +       if (d_inode(dentry))
+> +               ovl_track_inode(d_inode(dentry));
+>         mnt_drop_write(ovl_upper_mnt(ofs));
+>  }
+>
+> @@ -938,6 +945,8 @@ int ovl_set_impure(struct dentry *dentry, struct dent=
+ry *upperdentry)
+>         err =3D ovl_check_setxattr(ofs, upperdentry, OVL_XATTR_IMPURE, "y=
+", 1, 0);
+>         if (!err)
+>                 ovl_set_flag(OVL_IMPURE, d_inode(dentry));
+> +       /* Here, because the operation that needs this may still fail */
+> +       ovl_track_inode(d_inode(dentry));
+>
+>         return err;
+>  }
+> @@ -1242,6 +1251,7 @@ void ovl_nlink_end(struct dentry *dentry)
+>                         ovl_cleanup_index(dentry);
+>         }
+>
+> +       ovl_untrack_unlinked(inode);
+>         ovl_inode_unlock(inode);
+>  }
+>
+> @@ -1511,7 +1521,7 @@ int ovl_sync_status(struct ovl_fs *ofs)
+>  }
+>
+>  /*
+> - * ovl_copyattr() - copy inode attributes from layer to ovl inode
+> + * __ovl_copyattr() - copy inode attributes from layer to ovl inode
+>   *
+>   * When overlay copies inode information from an upper or lower layer to=
+ the
+>   * relevant overlay inode it will apply the idmapping of the upper or lo=
+wer
+> @@ -1521,7 +1531,7 @@ int ovl_sync_status(struct ovl_fs *ofs)
+>   * map any lower or upper inode owned by id 1001 to id 1000. These mappi=
+ng
+>   * helpers are nops when the relevant layer isn't idmapped.
+>   */
+> -void ovl_copyattr(struct inode *inode)
+> +void __ovl_copyattr(struct inode *inode)
+>  {
+>         struct path realpath;
+>         struct inode *realinode;
+> @@ -1545,3 +1555,13 @@ void ovl_copyattr(struct inode *inode)
+>         i_size_write(inode, i_size_read(realinode));
+>         spin_unlock(&inode->i_lock);
+>  }
+> +
+> +/*
+> + * The attributes are copied because the real inode was modified through=
+ the
+> + * overlay, so this is also where the overlay inode is tracked for a syn=
+c.
+> + */
+> +void ovl_copyattr(struct inode *inode)
+> +{
+> +       __ovl_copyattr(inode);
+> +       ovl_track_inode(inode);
+> +}
+>
