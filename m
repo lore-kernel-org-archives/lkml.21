@@ -1,73 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797695510;
-	b=ySyuAAGJ90RptmU/Pmbm+4vHrLFnRaUdxeQb5ClgOHX8ZyBpb4kawNOP2rcVrFQu7xtS
-	 s+ldEtcee0uB1yjV4VRjastKYHJfOMjXLuk+sW3vXtfQY35B00fJQAwlbMef0dlTeTJkT
-	 XpArymdrJrzuCEdDq1Va5+SM5SSN+nTJN+Or6RnoUYDfZqfvjQCA+ru9uKykaqecVpAFx
-	 VgtepAzsceYJQwk4IdVxYumoBQZ5FEQdeA359uRoQUNYPcuUdjYtNFT5QbTPURiulsbEf
-	 XuxyL4tL4LhxqCqe0P6upria072LNCvewWD6JY87Z3+o+PIR5e+ulx2H/F2fDUunJWw==
+	b=EMMIB5pHb1y31Ix4kN6wT2M+eBVAxD8I3NAjfO5pxa/cfDauuQCSD5B7jZ6dRT5gvIif
+	 H3xaxE5lhDDGoc1ex2GeS5mwEHSfMhL/W21qIHLtz3eTBDp1Qk1s+aOoxM4U7hyYr45e/
+	 BQgvXPTZPn4kmFUTxDr8LXmyad2Qs4gj3G5G4v4TXcvRhNmkEasbG89CWktRj0BT+ViCs
+	 QwNbidgH+BQn00ZllPqYDBoX1VIhInuvAvLQuj5JymK++upRP1JrrkNkJRJFc03ILwFxG
+	 psO8pONseiNGH4R9/CX24L0/V7RZY6o3eJb+b8SSTcMVc+jU/XMI2cqIikze6z2+ngQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797695510;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+owx6LQR6klEz15+hLOyN7MiuztqV/yBSNMkKa9yqA4=;
-	b=LOBUv3JW+L9YQLlau89aiGKXbau+hi5/lNZXeHjzKtmMSo0tlBjRoJOsB/HCHVikd1Qj
-	 kDPBhmbLyRKdOIDLS/GfOdgOE7D5OHrhG4HCUyTDqcnyM0KWy9Ed1L+kY9dEjzjD3rdr5
-	 yOrzvcYs38MAbWYBRcoX24uzjPGe9A9R+4ECswSsRzi547i5mZ3ES3Byxgfj5UezQteAG
-	 TNM5JB46ZUk3ScWe1T4TXYY5f9o9nOR8YeG3fBy5af/ZNJs6/YigODAv5lKHtKsdF2oTU
-	 vcAMvOcNau1/suh3Q+2cGK4GycjsoCoTVhPEqLT2HXrkINUNCVZc4jSsnh1RT5oxzsg==
+	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
+	b=FkThU/uY7FD/EkutMLMNXwHvH7UPItQFE1AYXAjNfOrAjVxD1GpoJYJRW+DZYNOOIfT/
+	 zEX+HUWmQaw7fBG6xMF9jSG5F1RP4YjgeeGHfZglWVWLHVRUqnRDK60JMLP+AEUDGsjQC
+	 a+igM8bHq/wIxu+UH66bRbgHtG93bscdnilTFsRG0zSMtgD7FO2LzEnIzjSSa3EfZSCpR
+	 YmMU3G4u/s1UTCRb3V+epG8ZAlJaT8/YzNQw3A/GQZIxTw1UZ/whKk8xwKbvSGO5Yi1t+
+	 CSCOn4d0MMU1xFjqViVVXpURyaOqPeEOtrpPPiPYgqzLTcQbCSPOmpR87p7QJM7ixtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChvbqQFl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D66606A680;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D7606A686;
 	Sat, 19 Dec 2026 15:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChvbqQFl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0101F000DD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625B61F000E4;
 	Sat, 19 Dec 2026 15:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797695510;
-	bh=+owx6LQR6klEz15+hLOyN7MiuztqV/yBSNMkKa9yqA4=;
+	s=k20260515; t=1797695509;
+	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ChvbqQFl1/NOGgKlHYfddJi334Bc9ELSTZVDR3fVJ1+f3h2hZTNfinDbGW9ISUjF1
-	 wt9JcHLyuyk62UJCH5sHV5KI/+gDeSFHydelAkfgncKGmVygp4wDQBhvRnVgYVBouA
-	 CUv9jy5a9IBDrHUNKe9LgRxZUMsktf3et0SgDFqRKZyF3juz0kufw+luTFgovt8lhi
-	 DNZYosTCAJGigbxbuKMyqY0Guwd4eeDIhH7VZ1NL9GkydHVaRDJIhfLfn3hkE8piuc
-	 8YQGEx6hYkf/qtjM8m9wcBEMnfrUuiC6IagnPdDiXyv83DmzgyFX3na4ao4hUOdxmW
-	 XQrlXDwCMKcKQ==
+	b=VinPQ8cKEx0ytxS5grnz/38SSlg1xiAkKjpjMHiMoyp66kQd2D8Re4kEKbfRyqfM0
+	 onTa0NiK30tTI++OxskftifYcA+IbcPmyaWWyhvDD46sUVJecL5aCB3aQIxa1s4XXb
+	 jb0WqBHgJ+9C494GSNCa6XIRDD5WklbOf8O6zfjSq3UXhu7apzpj9anTrn6e9eqa3J
+	 l5ZWj1IM2a/QLgvnWB+SU9/3dO1QmK/jGHXGZLPtrYXCuRCDtBclKwiKKPRVsesu/i
+	 zK3n0PQozd3nIh1DKFP45kqb8oRata3SIk+SCMpe7JGWJr1xDIz/ctb0qPU8aU3gKy
+	 dfXmbtMTz+fpg==
 Date: Sat, 19 Dec 2026 16:51:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Viresh Kumar <viresh.kumar@linaro.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, linux-pm@vger.kernel.org, Sean Paul <sean@poorly.run>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Romain Gantois <romain.gantois@bootlin.com>, 
-	David Airlie <airlied@gmail.com>, Jordan Crouse <jordan@cosmicpenguin.net>, 
-	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Mark Brown <broonie@kernel.org>, Robert Marko <robimarko@gmail.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, Rob Herring <robh@kernel.org>, Jon Hunter <jonathanh@nvidia.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, 
-	devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Dmitry Baryshkov <lumag@kernel.org>, Lee Jones <lee@kernel.org>, 
-	mfd@lists.linux.dev, Maxime Ripard <mripard@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-clk@vger.kernel.org, 
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Marijn Suijten <marijn.suijten@somainline.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Abel Vesa <abelvesa@kernel.org>, dri-devel@lists.freedesktop.org, 
-	Liam Girdwood <lgirdwood@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Harry Austen <hpausten@protonmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, Simona Vetter <simona@ffwll.ch>, 
-	Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org, 
-	Brian Masney <bmasney+clk@redhat.com>
-Subject: Re: [PATCH v16 10/70] dt-bindings: mfd: syscon: add the MSM8996 APCC
- global block
-Message-ID: <20261219-lush-caribou-of-superiority-acf182@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-10-34de6f321794@oss.qualcomm.com>
+To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Lee Jones <lee@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, Rob Herring <robh@kernel.org>
+Subject: Re: [PATCH v9 6/7] dt-bindings: mfd: pm8008: Make interrupts optional
+Message-ID: <20261219-gracious-venomous-taipan-44cdff@quoll>
+References: <20261218-pm8010_i2c_support-v9-0-d2559081e265@oss.qualcomm.com>
+ <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,23 +63,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-10-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
 
 
-On Sat, 19 Dec 2026 01:11:36 +0200, Dmitry Baryshkov wrote:
-> The APCC global block of MSM8996 holds the array power mux and memory
-> accelerator selectors of the CPU subsystem, which the CPU CPR switches as
-> the CPU rail crosses their threshold voltages.
+On Fri, 18 Dec 2026 17:14:05 +0530, Kamal Wadhwa wrote:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 > 
-> Document its compatible.
+> Some designs integrate the PMIC with the interrupt pin left
+> unconnected, deliberately. That of course compromises some
+> functionality, but the core function of programming the voltage
+> regulators remains there.
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/mfd/syscon.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> On this PMIC, all internal fault and alarm sources (UVLO, OVLO,
+> over-temp, LDO OCP, temp alarm) are combined into one signal and
+> driven out on a GPIO pin. That signal only works once it lands on a
+> real interrupt input elsewhere, such as an MSM GPIO or a peer PMIC's
+> GPIO, which is what the node's 'interrupts' property describes.
 > 
+> The same sources are also what 'interrupt-controller' and
+> '#interrupt-cells' let this node report to its own children, such as
+> the qpnp-temp-alarm MFD cell. So 'interrupts' and
+> 'interrupt-controller' only make sense together: a node needs both,
+> or neither. Use an allOf: if/then/else to require 'interrupts' when
+> 'interrupt-controller' is present, and disallow both when it's not,
+> so a node without 'interrupt-controller' can't still declare
+> [...]
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
