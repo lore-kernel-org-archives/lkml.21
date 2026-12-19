@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695562;
-	b=5PV3pYEK5tW0KCKEFfMuJOhbFQueIk1h2WWRV0PRbaWpS7tdnlRn85JnKAToWmvxJTYL
-	 tz2T4wICPS6wsMfTwBw13EQxdbThBxQuMi8zT/ou1ck0macGla7A/0O+BayeFIXtxnTfH
-	 kvsk1rbh4YjDYiiocRftXGg6HXNkWXReTizpSEenhRavAL0GAFaO4lQgrJBMsjRW27JdP
-	 bRJf3D7vJr/tgw2uXOBvCN+VKlME9NyQiQ8v3OS+2Ju6kJgR40lRiS83JY2aUUx768MAv
-	 VHmAfbzM2r3KJx9KVETlAETzfxDwO6QVwUnpJiHGQqfe9SyTL4bTbr3/sq0rnXnoWlQ==
+	t=1797695564;
+	b=4g82uD+v5Hu0J/qKtVV3JFyrr5IxWJaFWhu66ovpxxRZfmvkZ2MXmO4jFD6DPjajgQH1
+	 QpjzlLAQYBJZuZqj2IkwZiKFG3Q7tAQ7vOvN8Z0I7cgdq3hPkOlTslIyasnKBLFH1rRB/
+	 z8zkSIzECIdnyacBRkK37VhsVgvHCOZgcR5hHQWujTjrdwQgK/yTkmTpy34CGUWuArv5B
+	 uuq5PMgJmZA3lMW+Pu3UGk9IYs+uy+6Ie3hmz5fHtBNkMJXsYnAlVmv6qyEEvNZ7HntP2
+	 d5dWI5Fjd7OVoeq8yGpbUIONv1ttoB1aNukPuhGaS58oxQtzFZEdNnysXlZZame0w2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695564;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8Zw3LJsub8zrNI6TJ7vViE4SkFl9nFuX/3FEBkQkaAA=;
-	b=vS/cbFMSi/TqjAdvb0NoofhCaTT/zo794+DrOfqtVfJYf3mHv71AWtK9EPj9xk9ShEXP
-	 m7K0oT7KyJhaETW82CqniDMSsF0qES6+GfHcNY+bBEQUrtQCSQjkGuQpd7aiDJbeODNCI
-	 eq58WpbiC5jR3L+OzryOpq0lZmLodvQ6Qq+pw5J6pN15XZIATQ9jHO6jTfOsGvN/DTYCP
-	 FcpnoqEtT517J8FUNDSndUeSRdDthRrXG39F6sEj8NdcxDaI7s4Ed/mhSk6ShBM861HDy
-	 MDNxy5/rXRzDtZrTcm4qGrVqiOH+/Sf2kQOmgBz60SaKhQxImHjRoNo2qa0gfZq0rPw==
+	bh=YVui4Ls5tkLepVYffHe6eQs0SyxeR7L6t1iF6U5OA1E=;
+	b=Q1XHXy9v5Qhy9z7Wvg7+oPdgXWcMlN1GIxIBt6zI2x6OAqjaQBA3FGRhzzshd0zhNqnY
+	 BsSUdDGBzjo+bSeI/BeEGZ2jFYwl3qD609biACNgqKy+c2bVYZv+mP7ppfpqhvTMm1D2S
+	 /QgRrGQVG8uJiuvv/uHqTPPiIQes+Qy16yYiWVKfyfiIvNsGNCBdYooiwz0VvVoHFT8Io
+	 ouaMqiM5CTuJMi8ixQl2KxZ+xd1wv8azSVXr4T2fhnEtwDeMTkUV2eMSkk3crSrnED5uF
+	 Aad3PAGEkQPjth3TBh3iPiaZ3SEnJXZC0syBORS5aRKVbhKmgjPqJhdmprP3ZWAQAPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=d5Pv1sAa;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hz+sKwvV;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A89606A6A2;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6116A606A6A4;
 	Sat, 19 Dec 2026 15:52:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A89606A6A2
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6116A606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=d5Pv1sAa
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=hz+sKwvV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797695553;
-	bh=8Zw3LJsub8zrNI6TJ7vViE4SkFl9nFuX/3FEBkQkaAA=;
+	s=smtpout1; t=1797695554;
+	bh=YVui4Ls5tkLepVYffHe6eQs0SyxeR7L6t1iF6U5OA1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=d5Pv1sAaYkEVQqVAw2DRt3k6wy3DydBK/atJesRZSmBEWUxhQwrZrsCsxJkevenFG
-	 J92grNfIBS83Y33weO7/EtHcxJUza7qmOYx4fL0lYVp0aVCSxBj7SO12Lt2F4m2GlB
-	 XeSraWY5b+oMkK9yXYDzG+BA8E0wEfMkMF0LImH/XL1ToUcoBoK3Imul1EHCjyZ7Qg
-	 n+cYvzG7VDDSyJ3fUegLK7Z+hfkqXWsI/HTzqwWvDCzjuYXG6ljgo75vG2Oq6WeXJw
-	 qBfMM8qbwzxlZztQOdx5gC6huw/Zypre799qXwLNCtny4D43cmeOVgeNkTcpuWblWA
-	 R35KSIT/biepA==
+	b=hz+sKwvV3xH1oJOOlVKWwmtblVZWS2wealb6B8kWRQv73d588zdIHzPbkDm9jWaB4
+	 2QfqiBjYvxFf296NGgxBDNjHKn5cizz7GcG9CQjwKnNUMByUX6R/PqfkK20hv8A+ee
+	 1ITPomH9+Sxxhu7exGfWC8KLSokITvdi9hMES5yJR9tQR/BifsyHei4n4P+TyceyiE
+	 9OYSLa6X47WrH3EnrtnPoVr3jDDOkVyePunChYVP3bXJYXgUgUlMAWSZM4BiiANKjX
+	 esminnas1SVFiy9SeGjuiGwtJ5d38LvXnYE/MoQjN4iiv6CQ0P7dttipsxlLsBvJ8D
+	 iJxeWh9UOzRUQ==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DK3CwZzjLY;
-	Sat, 19 Dec 2026 10:52:33 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4js8DL420Bzjd6;
+	Sat, 19 Dec 2026 10:52:34 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -84,9 +84,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	Daniel Lustig <dlustig@nvidia.com>,
 	linux-arch@vger.kernel.org,
 	lkmm@lists.linux.dev
-Subject: [RFC PATCH v2 06/15] rcu_txn: Add local transactions, from a per-CPU pool of descriptors
-Date: Sat, 19 Dec 2026 10:52:19 -0500
-Message-ID: <20261219155230.1085431-7-mathieu.desnoyers@efficios.com>
+Subject: [RFC PATCH v2 08/15] rcu_txn: Add an hlist edited through transactions
+Date: Sat, 19 Dec 2026 10:52:21 -0500
+Message-ID: <20261219155230.1085431-9-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
 References: <20261219155230.1085431-1-mathieu.desnoyers@efficios.com>
@@ -101,1614 +101,1385 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A transaction allocates its descriptor.  So rcu_txn_record() can fail,
-and rcu_txn_commit() then returns -ENOMEM.  Some updates must not fail
-for want of memory.  An example is a removal on a teardown path, which
-cannot handle the failure.  Reserving the descriptor first only moves
-the failure.
+A hash table keeps each bucket as an hlist, with a head of one pointer.
+An hlist edit publishes one pointer at a time.  So an object that is
+kept in a hash table and in a second structure cannot enter both, or
+leave both, at once for readers.
 
-Add local transactions.  rcu_txn_init_local() initializes a local
-handle.  Its descriptor comes from a static pool of its CPU, so nothing
-is allocated.  rcu_txn_record() then cannot fail, and rcu_txn_commit()
-returns 0.  A local transaction has these limits:
+Add rcu_txn_hlist, an RCU hlist with a single writer.  Its edits are
+recorded into an RCU pseudo-transaction.  So they compose with the
+records of another data structure, and with the edits of other buckets.
+The commit switches all of them with one store.  During a commit, a link
+may hold a tagged proxy.  So readers walk the chain with the iterators
+of this hlist, not with those of hlist.
 
- - It holds at most RCU_TXN_LOCAL_CAP records, which is 8.
- - Preemption stays disabled from rcu_txn_init_local() until the commit
-   or the cancel.  So the writer must not sleep in between.  The task
-   also stays on its CPU, so the handle gives its descriptor back to
-   the pool it came from.
- - The task, softirq and hardirq contexts of a CPU may each hold one
-   local handle at a time.  Open handles then hold at most three
-   descriptors of a pool.  CONFIG_DEBUG_RCU_TXN warns about a second
-   handle in one context.
- - It cannot be used from NMI.
+The proxy tag is bit 0 of a link.  hlist_bl keeps its bucket lock in
+that bit.  So a bucket with a bit lock cannot use this hlist as it is:
+it needs a variant that tags another bit.
 
-These bugs of the caller warn, and put the handle in the OOM state.
-Its commit then publishes nothing and returns -ENOMEM:
+The hlist has no form that moves a node, as no user needs one yet.  An
+add builds the ->next of its new node with a plain store.  This is safe
+only while no reader can reach that node.  So an add cannot take a node
+that is still in a chain.  An entry moves between two buckets through a
+copy instead.  One transaction deletes its node from the old bucket and
+adds the copy to the new one.  A lookup that must not miss the entry
+probes two heads.  It searches the old bucket first, then the new one,
+with smp_rmb() between the two searches.  If the entry moves once during
+the lookup, the lookup finds it, also on a weakly ordered architecture.
+It may find it twice.  This follows from the order in which a reader
+sees the slots of one commit: see "Ordering" in <linux/rcu_txn.h>.  A
+lookup that searches the new bucket first can miss the entry.  "Read
+side" in <linux/rcu_txn_hlist.h> has this rule.
 
- - a record or a reserve past RCU_TXN_LOCAL_CAP;
- - an rcu_txn_init_local() from NMI;
- - an rcu_txn_init_local() on a CPU whose open local handles hold its
-   whole pool.  Only a caller that keeps many more handles open than
-   one per context gets there.
+Readers walk forward only.  They load pprev only to test
+rcu_txn_hlist_unhashed().  So a single update has one reader-visible
+edge.
 
-A cancel puts its descriptor back in the pool at once.  So does a commit
-that installed no proxy.  After a commit that installed proxies, a
-reader may still hold a proxy, which points into the descriptor.  So
-the descriptor waits for a grace period before it is reused.
+The _rcu forms make such an update outside of any transaction.  They
+publish that edge with rcu_assign_pointer(), as hlist_add_head_rcu()
+does.  They allocate nothing and cannot fail.  An _rcu form must not run
+on a bucket while a transaction holds records on it.  It does not see
+these records, and the commit would then overwrite its change.
 
-The descriptors wait in batches.  A descriptor is settled once its
-commit has settled every slot, until it enters a batch.  A batch holds
-any number of descriptors, so one grace period and one callback serve
-all of them.  A pool has two batches, as kfree_rcu() has: settled
-descriptors can start their grace period while an earlier batch still
-waits for its own.  A batch waits through call_rcu_hurry(), rather than
-one of these:
+The _prepare forms record into a transaction that the caller owns.  They
+also transact pprev, as a slot of its own.  This has two effects:
 
- - call_rcu() can delay a callback for up to 10 seconds with
-   CONFIG_RCU_LAZY.
- - start_poll_synchronize_rcu() takes the lock of a leaf rcu_node at
-   each call.
+- A later edit of the transaction loads the pending pprev of its
+  neighbour: the value that the transaction will leave there.  So edits
+  of neighbouring nodes of one bucket compose in one transaction.
+- A transaction that fails or is cancelled leaves every pprev as it was.
 
-The pool calls call_rcu_hurry() only once it has restored the caller's
-interrupt state.  With interrupts disabled and CONFIG_RCU_DEFER, the
-call only stages the callback for an irq_work, which costs an interrupt.
-A caller that runs with interrupts disabled, as under
-raw_spin_lock_irqsave(), still pays that.  The comment of
-rcu_txn_local_call_rcu() says why this order is safe.
+The cost is more records: two to four per operation.  A commit of one
+record installs no proxy, but a commit of two or more does.  So a
+_prepare form installs proxies at commit, even alone.
 
-Only the pool's CPU moves descriptors, with interrupts disabled.  The
-callback of a batch only marks the batch done.  The pool's CPU takes
-the descriptors back at a later take or retire.  So no descriptor is
-ever between two lists, and a steal finds every descriptor that no
-handle holds.  This holds even when the callback runs on another CPU,
-or when a hardirq interrupts it.
+A removed node is unhashed: its pprev is NULL, as hlist_unhashed()
+expects.  rcu_txn_hlist_unhashed() tests it, as d_unhashed() does for
+dcache.  A node is unlinked when no slot of the chain points to it any
+more.  A _prepare form unlinks and unhashes the node in one commit.  An
+_rcu form unlinks the node first.  It then stores the NULL pprev, with a
+store-release.  So a reader that finds the node unhashed, then orders
+its next load, finds it unlinked too.  The node keeps its next, so a
+reader standing on it still reaches the chain.
 
-The free list is a stack: a handle gets the descriptor that came back
-last, which is likely still in the cache of its CPU.  The comment "Local
-transactions" in lib/rcu_txn.c has the states of a descriptor and the
-functions that move it.
+An edit is anchored on the node that gives it its place: @pos of an add,
+the removed node of a delete or a replace.  Two caller bugs are checked:
 
-A CPU that commits faster than grace periods end runs its pool dry.  The
-next rcu_txn_init_local() then steals.  A reader follows a proxy only
-inside a resolve section, and it loads the slot again there.  So once
-the resolve sections in flight on every CPU are over, no reader can
-reach a descriptor settled before them.  The steal waits for this in
-__rcu_txn_synchronize_resolve().  Then it takes back the settled
-descriptors and those of both batches, without waiting for an RCU grace
-period.  The wait spins with interrupts disabled, so a local transaction
-works under a raw spinlock.  The steal bounds the memory of the pool: a
-fast writer waits in the steal, rather than allocating more descriptors.
-How often a pool steals:
+- An edit anchored on a node in no chain, such as a second delete.  The
+  _prepare and _rcu forms report it through CHECK_DATA_CORRUPTION(), in
+  every build, and skip the edit.  A _prepare form also catches an
+  anchor that an earlier edit of its transaction removed.  The one
+  exception is rcu_txn_hlist_insert_at_slot_prepare(): it takes a slot,
+  not a node, and checks nothing.
+- An add or a replace whose new node is already in a chain.  Only the
+  _prepare forms check it, with CONFIG_DEBUG_RCU_TXN.
 
- - A CPU that commits without a pause steals about once per 64
-   commits that install proxies.
- - Repeated bursts of up to half a pool, 32 commits, do not steal if a
-   grace period separates them.  Early in a burst, both batches get
-   queued.  The other descriptors of the burst then stay settled.  The
-   next burst queues them, and they are free one burst after that.  So
-   a descriptor comes back two bursts after its use, and the pool
-   serves two bursts at a time.  The test local_recycle checks this.
+A writer that excludes the others can walk a chain outside of an RCU
+read-side critical section.  It passes the iterators a lockdep condition
+for that exclusion, as with hlist_for_each_entry_rcu().
+rcu_txn_hlist_empty() and rcu_txn_hlist_unhashed() take one too.  Add
+__rcu_txn_cond() to <linux/rcu_txn.h> to pick that optional condition.
 
-The wait of a steal sums the counters of every possible CPU, so it
-grows with their number.  The resolve sections share one atomic SRCU
-domain, so the steals of all CPUs take turns.  A steal may first wait
-for an SRCU grace period of that domain, which a steal of another CPU
-drives.  If a resolve section that began before it is still in flight,
-the steal also spins in steps of 5 us, the default
-srcu_retry_check_delay.  These cases were not measured.
+The 16 new KUnit cases check the forward order and every pprev after
+each edit.  They cover:
 
-So a descriptor first waits for a grace period, and a pool steals only
-when it runs dry.  At a low update rate, a batch costs less.  One grace
-period serves many descriptors, and the writer does not wait for it.  A
-steal costs more, but it caps the memory of the pool.  Without the cap,
-a high update rate would need more and more descriptors.  They would no
-longer fit in the L2 cache, and the cache misses would cost more than
-the steals.
+- each _rcu form;
+- _prepare edits of neighbouring nodes;
+- a move between two buckets;
+- a cancel, and a commit in the out-of-memory state;
+- an edit anchored on a node in no chain.
 
-A pool takes 27776 bytes per possible CPU on x86_64, without
-CONFIG_DEBUG_RCU_TXN.  Its two sizes have these reasons:
+The cases of the last item are skipped with
+CONFIG_BUG_ON_DATA_CORRUPTION, as the report is then a BUG.
 
- - 8 records per descriptor.  The largest operation of rcu_txn_list,
-   which a later commit adds, is a move.  It records 6.  The 2 spare
-   records let a caller add one more edit, such as an add.
- - 64 descriptors per pool.  A benchmark capped pools at 16, 64 and 256
-   descriptors, with bursts of 32 and of 512 updates.  A cap of 64 was
-   faster than a cap of 16, by 20 to 50 ns per add and delete pair.  A
-   cap of 256 was no faster, for four times the memory.
-
-The figures below were measured in a KVM guest on an AMD EPYC 9654, with
-16 CPUs.  The kernel has the default mitigations, no lockdep and no
-CONFIG_DEBUG_RCU_TXN.  One writer runs bursts of 16 adds and 16 deletes
-on rcu_txn_list.  Each update is one local transaction.  Two grace
-periods separate the bursts, and no reader runs.  An update then takes
-97 ns, the median of three boots.  With list_add_rcu() and
-list_del_rcu(), it takes 6.3 ns.  A steal takes about 180 ns, with a
-writer that never pauses.
-
-These nine KUnit tests are added:
-
- - local_commit, local_over_cap and local_debug_second: the limits
-   above, and the warnings.
- - local_recycle: three bursts of half a pool do not steal.
- - local_order: a handle gets the descriptor that came back last.
- - local_steal: 512 commits in a row, eight times the pool, steal.
- - local_steal_waits: a reader on another CPU holds a proxy of a local
-   descriptor in an open resolve section.  The writer then commits
-   enough to steal that descriptor.  The reader must still resolve the
-   proxy to the first commit's new target.  The comment of the test has
-   the diagram.
- - local_reuse (slow): as resolve_reuse, with the descriptors of a pool,
-   against four readers.  It uses the harness of resolve_reuse.
- - local_atomic: bursts under a raw spinlock with interrupts off, and
-   under a bit spinlock, steals included.
-
-Each of these bugs was injected on its own, and the suite run three
-times:
-
- - A steal that does not wait.  local_steal_waits fails each time: its
-   reader resolves the proxy to a later round's target.  local_reuse
-   passes.
- - A commit that puts its descriptor back in the free list at once.
-   local_reuse fails each time: its readers read a reused record.
-   local_steal_waits fails too, because the pool never runs dry, so no
-   steal happens.
- - A batch reused before its callback ran.  local_steal_waits and
-   local_reuse fail, because no steal happens.
-
-The KUnit suite has 46 cases at this commit.  It passes on x86_64 under
+The KUnit suite has 74 cases at this commit.  It passes on x86_64 under
 QEMU/KVM with 4 CPUs.  The kernel has PROVE_LOCKING,
 PROVE_RAW_LOCK_NESTING, DEBUG_ATOMIC_SLEEP and DEBUG_RCU_TXN.  It passes
-with and without PREEMPT_RT.
+with and without PREEMPT_RT.  With PREEMPT_RT, local_nest is skipped, as
+softirq hrtimers run in a thread there.
 
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 ---
- include/linux/rcu_txn.h   |  96 +++++--
- lib/Kconfig.debug         |   7 +-
- lib/rcu_txn.c             | 556 ++++++++++++++++++++++++++++++++++++-
- lib/rcu_txn_internal.h    |  17 ++
- lib/tests/rcu_txn_kunit.c | 565 ++++++++++++++++++++++++++++++++++++++
- 5 files changed, 1208 insertions(+), 33 deletions(-)
+ include/linux/rcu_txn.h       |   8 +
+ include/linux/rcu_txn_hlist.h | 671 ++++++++++++++++++++++++++++++++++
+ lib/Kconfig.debug             |  12 +-
+ lib/tests/rcu_txn_kunit.c     | 522 ++++++++++++++++++++++++++
+ 4 files changed, 1208 insertions(+), 5 deletions(-)
+ create mode 100644 include/linux/rcu_txn_hlist.h
 
 diff --git a/include/linux/rcu_txn.h b/include/linux/rcu_txn.h
-index 8bd87cac5235..e9496ab8decd 100644
+index e9496ab8decd..ee493259bc97 100644
 --- a/include/linux/rcu_txn.h
 +++ b/include/linux/rcu_txn.h
-@@ -69,8 +69,11 @@
-  * load.  On weakly-ordered hardware, its two loads may be reordered.  It
-  * can find the new target in N->prev, and then the old target in N->next.
-  *
-- * The selector never goes back from 1 to 0.  It is one word, written once
-- * (0 -> 1).
-+ * The selector never goes back from 1 to 0 for the readers of a
-+ * transaction.  It is one word, written once (0 -> 1).  A descriptor of a
-+ * pool is reused, and its selector is then set to 0 again.  No reader of the
-+ * earlier transaction can still reach it by then: see "Readers and reclaim".
-+ * To readers, it is a new object.
-  *
-  * Store-release / load-acquire pairs
-  * ----------------------------------
-@@ -131,15 +134,22 @@
-  * Once a commit has settled every slot it installed a proxy in, its descriptor
-  * can be reclaimed in either of two ways:
-  *
-- *   - After a grace period, as rcu_txn_commit() does with kfree_rcu().  The
-- *     grace period waits for the resolve sections in flight, because each is
-- *     an RCU read-side critical section.
-- *
-- *   - Once a call to __rcu_txn_synchronize_resolve() made after the settle
-- *     returns, without a grace period.  It waits for the resolve sections in
-- *     flight with synchronize_srcu_atomic().  The sections are short, so this
-- *     wait spins and its caller need not sleep.  This function is internal
-- *     to lib/: see lib/rcu_txn_internal.h and lib/rcu_txn.c.
-+ *   - After a grace period.  rcu_txn_commit() frees an allocated descriptor
-+ *     with kfree_rcu().  A local handle's descriptor goes back to its pool.
-+ *     The pool reuses it once a callback queued with call_rcu_hurry() ran.  In
-+ *     both cases, the grace period waits for the resolve sections in flight,
-+ *     because each is an RCU read-side critical section.
-+ *
-+ *   - Without an RCU grace period, by a steal.  A pool with no free
-+ *     descriptor takes back the descriptors that wait for a grace period.
-+ *     It reuses them once a call to __rcu_txn_synchronize_resolve(), made
-+ *     after their settle, returns.  That call waits for a grace period of the
-+ *     SRCU domain of the resolve sections, with synchronize_srcu_atomic().
-+ *     The sections are short, so this grace period ends much sooner than an
-+ *     RCU one, and its caller spins without sleeping.  The function is
-+ *     internal to lib/: see lib/rcu_txn_internal.h.  See "Local
-+ *     transactions" in lib/rcu_txn.c for the steal and for what its wait
-+ *     costs.
-  *
-  * Allocation
-  * ----------
-@@ -162,6 +172,10 @@
-  * the allocator cannot be called there.  On PREEMPT_RT, this also holds
-  * under a bit spinlock.  So code that may run on PREEMPT_RT also reserves
-  * before it takes a bit spinlock.
-+ *
-+ * A transaction of at most RCU_TXN_LOCAL_CAP records that must not fail is
-+ * initialized with rcu_txn_init_local() instead.  Its descriptor comes from
-+ * its CPU's pool.  See rcu_txn_init_local() in lib/rcu_txn.c for its limits.
-  */
+@@ -489,6 +489,14 @@ static inline void *rcu_txn_resolve(void __rcu **slot, void *v,
+ 	(typeof(*(p)) __force __kernel *)__rcu_txn_v;			\
+ })
  
- #include <linux/bug.h>
-@@ -239,6 +253,14 @@
-  *   - test the return value of each record(), and stop at the first failure;
-  *   - update its own data only after commit() has returned 0.
-  *
-+ * A local handle allocates nothing.  It still enters the OOM state on a bug of
-+ * its caller, with a warning: see rcu_txn_init_local().  The bugs are:
-+ *
-+ *   - a record or a reserve beyond RCU_TXN_LOCAL_CAP;
-+ *   - an rcu_txn_init_local() from NMI;
-+ *   - an rcu_txn_init_local() on a CPU whose open local handles hold its
-+ *     whole pool.
-+ *
-  * Each record carries its own tag: see rcu_txn_record().
-  */
- 
-@@ -314,6 +336,7 @@ struct rcu_txn {
- 	gfp_t gfp;			/* for the descriptor */
- 	enum rcu_txn_state state;
- 	bool disjoint;			/* declared slot-disjoint */
-+	bool local;			/* see rcu_txn_init_local() */
- #ifdef CONFIG_DEBUG_RCU_TXN
- 	/* Task and context level that initialized and must drive the handle. */
- 	struct task_struct *owner;
-@@ -664,6 +687,12 @@ static inline void rcu_txn_init(struct rcu_txn *t, gfp_t gfp)
- 	__rcu_txn_excl_claim(t);
- }
- 
-+/* A local transaction holds at most this many records. */
-+#define RCU_TXN_LOCAL_CAP	8
++/*
++ * Pick the optional lockdep condition of an iterator or of an accessor, as
++ * list_for_each_entry_rcu() does.  Return the condition if one was given,
++ * else 0.
++ */
++#define __rcu_txn_cond(cond...)			___rcu_txn_cond(0, ## cond, 0)
++#define ___rcu_txn_cond(zero, cond, extra...)	((zero) || (cond))
 +
-+/* See lib/rcu_txn.c. */
-+void rcu_txn_init_local(struct rcu_txn *t);
-+
- /*
-  * Move the handle's records to a new descriptor holding at least @cap of them.
-  * PREPARE only.  Return false if it cannot allocate.  The handle is then in
-@@ -710,20 +739,28 @@ static inline bool rcu_txn_reserve(struct rcu_txn *t, unsigned int cap)
- /* Free a descriptor that installed no proxy: see lib/rcu_txn.c. */
- void __rcu_txn_free_desc(struct rcu_txn_desc *desc);
- 
-+/* Put a local descriptor that installed no proxy back in its pool. */
-+void __rcu_txn_local_put(struct rcu_txn_desc *desc);
-+
- /*
-  * Release the handle's descriptor, if it has one.  None of its proxies was
-- * installed, so no grace period is owed.  The free is still deferred: see
-- * __rcu_txn_free_desc().
-+ * installed, so no grace period is owed.  A local handle puts its
-+ * descriptor back in its pool at once.  Any other descriptor is still
-+ * freed late: see __rcu_txn_free_desc().
-  */
- static inline void __rcu_txn_release_desc(struct rcu_txn *t)
- {
--	if (t->desc)
-+	if (!t->desc)
-+		return;
-+	if (t->local)
-+		__rcu_txn_local_put(t->desc);
-+	else
- 		__rcu_txn_free_desc(t->desc);
- }
- 
- /*
-  * Mark the handle consumed by commit() or by cancel().  It no longer owns a
-- * descriptor.  It must be initialized again before it is reused.
-+ * descriptor.  A local handle enables preemption again.
-  */
- static inline void __rcu_txn_done(struct rcu_txn *t)
- {
-@@ -731,6 +768,8 @@ static inline void __rcu_txn_done(struct rcu_txn *t)
- 	t->records = NULL;
- 	t->nr = 0;
- 	t->state = RCU_TXN_DONE;
-+	if (t->local)
-+		preempt_enable();
- }
- 
- /*
-@@ -1018,8 +1057,9 @@ static inline bool __rcu_txn_oom(const struct rcu_txn *t)
-  * @t: the handle
-  *
-  * Drop the records.  Nothing is published.  The descriptor is freed as
-- * described at __rcu_txn_free_desc(), in lib/rcu_txn.c.  cancel() consumes
-- * the handle.
-+ * described at __rcu_txn_free_desc(), in lib/rcu_txn.c.  A local handle's
-+ * descriptor goes back to its pool instead, and preemption is enabled again.
-+ * cancel() consumes the handle.
-  *
-  * A handle must end in commit() or in cancel().  A handle that is merely
-  * dropped leaks its descriptor.  A handle in the OOM state may be cancelled
-@@ -1042,11 +1082,13 @@ static inline void rcu_txn_cancel(struct rcu_txn *t)
- }
- 
- /*
-- * Install, commit and settle the first @nr records of @desc.  Then free @desc
-- * after a grace period.  This is the commit of a transaction of two records
-- * or more, which installs proxies.
-+ * Install, commit and settle the first @nr records of @desc.  Then free
-+ * @desc after a grace period.  This is the commit of a transaction of two
-+ * records or more, which installs proxies.  If @local, @desc is a local
-+ * handle's, and goes back to its pool instead.
-  */
--void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr);
-+void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr,
-+			   bool local);
- 
  /**
-  * rcu_txn_commit() - commit a transaction
-@@ -1057,15 +1099,17 @@ void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr);
-  * the whole commit.  An empty transaction publishes nothing.  commit()
-  * consumes the handle.
-  *
-- * The descriptor is always freed with kfree_rcu().  With two or more records,
-- * a reader may still hold a proxy until then.
-+ * The descriptor is freed with kfree_rcu(), whatever the number of records.
-+ * A local handle's descriptor goes back to its pool instead: see
-+ * rcu_txn_init_local().
-  *
-  * Context: The caller excludes other writers of the recorded slots.  Does not
-  * sleep, and may be called under a raw or a bit spinlock.  Any context but
-  * NMI: it may call kfree_rcu().
-  * Return: 0 on success.  -ENOMEM if a reserve() or a record() of this
-- * transaction failed: nothing is published then.  -EINVAL, with a warning,
-- * if the handle was already consumed.
-+ * transaction failed: nothing is published then.  A local handle also
-+ * returns -ENOMEM after one of the bugs listed at rcu_txn_init_local().
-+ * -EINVAL, with a warning, if the handle was already consumed.
-  */
- static inline int rcu_txn_commit(struct rcu_txn *t)
- {
-@@ -1089,7 +1133,7 @@ static inline int rcu_txn_commit(struct rcu_txn *t)
- 		}
- 		__rcu_txn_release_desc(t);
- 	} else {
--		__rcu_txn_commit_desc(t->desc, nr);
-+		__rcu_txn_commit_desc(t->desc, nr, t->local);
- 	}
- 	__rcu_txn_done(t);
- 	return 0;
+  * rcu_txn_slot() - convert the address of an RCU-protected pointer to a slot
+  * @pp: address of an __rcu pointer, of any type
+diff --git a/include/linux/rcu_txn_hlist.h b/include/linux/rcu_txn_hlist.h
+new file mode 100644
+index 000000000000..64ab467357c4
+--- /dev/null
++++ b/include/linux/rcu_txn_hlist.h
+@@ -0,0 +1,671 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++/*
++ * RCU hlist edited through single-writer RCU pseudo-transactions
++ *
++ * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
++ */
++#ifndef _LINUX_RCU_TXN_HLIST_H
++#define _LINUX_RCU_TXN_HLIST_H
++
++/*
++ * rcu_txn_hlist: an RCU list with a single-pointer head, shaped like hlist.
++ *
++ * Its edits are recorded into a transaction of <linux/rcu_txn.h>.  The commit
++ * switches all of them with one store, on one bucket or on many.  The edits
++ * also compose with the records of another data structure.  An object that
++ * is kept in a bucket and in a second structure enters both, or leaves both,
++ * in one commit.
++ *
++ * A walk that crosses the commit can still see an old edge, then a new one:
++ * see "Ordering" in <linux/rcu_txn.h>.  The writers must be mutually
++ * excluded, as with hlist_add_head_rcu().
++ *
++ * Forward-only readers, and pprev
++ * -------------------------------
++ * A node's backward link points to the slot that points to the node, not to
++ * a node.  That slot is &prev->next or &head->first.  So no operation needs a
++ * special case for the head.
++ *
++ *   Node: { struct rcu_txn_hlist_node *next;    (node ptr; reader-visible)
++ *           struct rcu_txn_hlist_node **pprev;  (slot ptr; not walked) }
++ *
++ * Readers walk forward only.  They load pprev only to test
++ * rcu_txn_hlist_unhashed().  So each operation has exactly one
++ * reader-visible edge: the next slot it re-points.
++ *
++ * A node in no chain has a NULL pprev, as hlist_unhashed() expects.  This
++ * holds for a fresh node after rcu_txn_hlist_node_init().  It also holds for
++ * a node that a delete or a replace removed, from the commit on.
++ * rcu_txn_hlist_unhashed() tests for it, as d_unhashed() does for dcache.
++ *
++ * A node must be unhashed when it is added.  With CONFIG_DEBUG_RCU_TXN, the
++ * _prepare forms warn otherwise.  The _rcu forms do not check it.
++ *
++ * A removed node keeps its next.  So a reader standing on it still reaches
++ * the live chain.
++ *
++ * Single updates and transactions
++ * -------------------------------
++ * Each operation has two forms.  An _rcu form makes a single update, outside
++ * of any transaction.  It allocates nothing and cannot fail, and it is the
++ * cheapest form.  A _prepare form records into a transaction that the caller
++ * owns.  That transaction may compose several updates.  It may also fail or
++ * be cancelled.
++ *
++ * Do not call an _rcu form on a bucket while a transaction holds records on
++ * that bucket.  The single update does not see these records, and the commit
++ * would then overwrite its change.
++ *
++ * An operation is anchored on the node that gives it its place: @pos of an
++ * add, @elem of a delete, @old of a replace.  A single update anchored on an
++ * unhashed node is a caller bug.  It is reported through
++ * CHECK_DATA_CORRUPTION() and skipped.
++ *
++ * The _rcu forms publish their one edge with rcu_assign_pointer(), as
++ * hlist_add_head_rcu() does.  They build the pprev of a new node before it,
++ * and write the other pprev slots after it.  For the writers, a plain store
++ * is enough, for two reasons:
++ *
++ *   - The writers are mutually excluded.  So no other writer reads pprev in
++ *     between.
++ *
++ *   - Every transaction settles its slots before its commit returns.  So the
++ *     slots that a single update reads hold no proxy.
++ *
++ * A reader may load pprev meanwhile, to test rcu_txn_hlist_unhashed().  For
++ * it, a delete or a replace stores the NULL pprev of the removed node last,
++ * with a store-release.  See rcu_txn_hlist_unhashed() for what a reader can
++ * find.
++ *
++ * The _prepare forms transact pprev too, as a slot of its own.  This has two
++ * effects:
++ *
++ *   - A later _prepare of the same transaction loads the pending value of
++ *     its neighbour's pprev: the value the transaction will leave in the
++ *     slot.  This makes edits of one bucket compose (see
++ *     rcu_txn_hlist_del_prepare()).
++ *
++ *   - A transaction that fails or is cancelled leaves every pprev as it was.
++ *
++ * The cost is more records.  An add makes two or three, as it also hashes
++ * the new node.  A delete makes two or three, as it unhashes the removed
++ * node.  A replace makes three or four, as it does both.  So each of them
++ * installs proxies at commit, even alone.
++ *
++ * Composing edits of one hlist
++ * ----------------------------
++ * Several _prepare calls may share a transaction, even when they edit
++ * neighbouring nodes (see the example at rcu_txn_hlist_del_prepare()).  A
++ * second write to a slot chains onto the first.  The caller must still
++ * follow two rules:
++ *
++ *   - Look up the nodes before editing.  Do not traverse the list in the
++ *     middle of the transaction.  A walk reads the committed links, not the
++ *     pending writes of the transaction.  It can thus return a node that an
++ *     earlier edit removed, or miss one that it added.
++ *
++ *   - Every node an operation is anchored on must be in a chain, and no
++ *     earlier edit of the transaction may have removed it.  A removed anchor
++ *     has a NULL pending pprev.  An edit anchored on it is a caller bug.
++ *     The edit is reported through CHECK_DATA_CORRUPTION() and skipped.  The
++ *     rest of the transaction still commits.
++ *
++ *     Example: 1 -> 2 -> 3, del_prepare(2) then add_behind_prepare(9, 2).
++ *     The add is reported and skipped.  The commit leaves 1 -> 3, and 9
++ *     unhashed.
++ *
++ * Proxy tag
++ * ---------
++ * The slots are head->first, node->next and node->pprev.  They are transacted
++ * under RCU_TXN_HLIST_TAG, bit 0.  No live value of a slot has that bit set.
++ * A slot holds NULL, the address of a node, or (for pprev) the address of a
++ * pointer.  hlist_bl keeps its bucket lock in bit 0 of the head.  So a bucket
++ * with a bit lock needs a variant of this hlist that tags another bit.
++ *
++ * Read side
++ * ---------
++ * Iterate within an RCU read-side critical section, through
++ * rcu_txn_hlist_first_rcu() / _next_rcu() or the macros below.  Do not use
++ * rcu_dereference() on node->next directly.  A slot may hold a tagged proxy
++ * for a short time.
++ *
++ * An entry may move to another bucket while a lookup runs: see "Write side".
++ * A lookup that must not miss it probes two heads.  It searches the old
++ * bucket first, then the new one, with smp_rmb() between the two searches.
++ * If the entry moves once during the lookup, the lookup finds it, also on a
++ * weakly ordered architecture.  It may find it twice.  If the entry moves
++ * back before the second search, the lookup can miss it.  A lookup that
++ * searches the new bucket first can miss the entry.  See "Ordering" in
++ * <linux/rcu_txn.h>.
++ *
++ * Write side
++ * ----------
++ * Writers must be mutually excluded.  A lock per bucket does it, if a writer
++ * holds the lock of every bucket that its transaction edits.  Finer locks do
++ * too, if a writer holds the locks of every slot that its operation reads or
++ * writes.  An operation touches only these slots:
++ *
++ *   - add_head: head->first, and the pprev of @new and of the first node;
++ *   - add_behind: the next and pprev of @pos, and the pprev of @new and of
++ *     the node after @pos;
++ *   - add_before: the pprev of @pos, the slot that it points to, and the
++ *     pprev of @new;
++ *   - del: the next and pprev of the node, the slot that its pprev points to,
++ *     and the pprev of the next node;
++ *   - replace: as del, and the pprev of @new.
++ *
++ * The caller reclaims a removed node after a grace period, as with
++ * hlist_del_rcu().
++ *
++ * To move an entry to another bucket, delete its node and add the node of a
++ * copy, in one transaction.  The add forms cannot move a node: they take a
++ * node that no reader can reach, and build its next with a plain store.
++ *
++ * A writer that excludes the others may walk the chain outside of an RCU
++ * read-side critical section.  It uses the same iterators, and passes them a
++ * lockdep condition for that exclusion, as with hlist_for_each_entry_rcu().
++ * An example is lockdep_is_held() of its lock.  rcu_txn_hlist_first_check(),
++ * _next_check(), rcu_txn_hlist_empty() and rcu_txn_hlist_unhashed() take one
++ * too.
++ */
++
++#include <linux/bug.h>
++#include <linux/build_bug.h>
++#include <linux/container_of.h>
++#include <linux/rcu_txn.h>
++#include <linux/rcupdate.h>
++
++/* Proxy tag of the slots, head->first, node->next and node->pprev. */
++#define RCU_TXN_HLIST_TAG	1UL
++
++/*
++ * Under a zero tag every plain value would pass for a proxy.  A tag beyond
++ * RCU_TXN_TAG_MASK would overlap the address of a record.
++ */
++static_assert(RCU_TXN_HLIST_TAG != 0 &&
++	      (RCU_TXN_HLIST_TAG & ~RCU_TXN_TAG_MASK) == 0);
++
++struct rcu_txn_hlist_node {
++	struct rcu_txn_hlist_node __rcu *next;		/* reader-visible */
++	struct rcu_txn_hlist_node __rcu * __rcu *pprev;	/* not walked */
++};
++
++/* A bucket head is one pointer, like struct hlist_head. */
++struct rcu_txn_hlist_head {
++	struct rcu_txn_hlist_node __rcu *first;
++};
++
++#define RCU_TXN_HLIST_HEAD_INIT	{ .first = NULL }
++
++static inline void rcu_txn_hlist_init(struct rcu_txn_hlist_head *head)
++{
++	RCU_INIT_POINTER(head->first, NULL);
++}
++
++/* Initialize a node in no chain.  It is unhashed until it is added. */
++static inline void rcu_txn_hlist_node_init(struct rcu_txn_hlist_node *node)
++{
++	RCU_INIT_POINTER(node->next, NULL);
++	RCU_INIT_POINTER(node->pprev, NULL);
++}
++
++/*
++ * Return the first node, or the next one.  Call these within an RCU
++ * read-side critical section, or where the lockdep condition @c holds.
++ */
++#define rcu_txn_hlist_first_check(head, c)				\
++	rcu_txn_dereference_check((head)->first, RCU_TXN_HLIST_TAG, c)
++
++#define rcu_txn_hlist_next_check(node, c)				\
++	rcu_txn_dereference_check((node)->next, RCU_TXN_HLIST_TAG, c)
++
++/* Return the first node or the next one, within an RCU read-side section. */
++static inline struct rcu_txn_hlist_node *
++rcu_txn_hlist_first_rcu(struct rcu_txn_hlist_head *head)
++{
++	return rcu_txn_dereference(head->first, RCU_TXN_HLIST_TAG);
++}
++
++static inline struct rcu_txn_hlist_node *
++rcu_txn_hlist_next_rcu(struct rcu_txn_hlist_node *node)
++{
++	return rcu_txn_dereference(node->next, RCU_TXN_HLIST_TAG);
++}
++
++/*
++ * Return true iff the chain is empty.  Call it within an RCU read-side
++ * critical section, or where @cond holds.  @cond is an optional lockdep
++ * condition.
++ *
++ * Unlike hlist_empty(), this may have to resolve a proxy.  That reads the
++ * descriptor of a commit in flight: see "Readers and reclaim" in
++ * <linux/rcu_txn.h>.  A writer that excludes the others finds no proxy.  It
++ * passes a lockdep condition for that exclusion as @cond.
++ */
++#define rcu_txn_hlist_empty(head, cond...)				\
++	(!rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)))
++
++/*
++ * Return true iff @node is in no chain.  Either it was never added, or a
++ * delete or a replace removed it (from the commit on).
++ *
++ * A reader that finds the node unhashed finds it unlinked too, if it orders
++ * its next load as "Ordering" in <linux/rcu_txn.h> says.  A node is unlinked
++ * when no slot of the chain points to it any more.  A _prepare form unlinks
++ * the node and unhashes it in one commit.  An _rcu form unlinks the node
++ * first, then unhashes it with a store-release.  So the reverse does not
++ * hold: a reader without the writers' lock can find the node unlinked but
++ * not yet unhashed.
++ *
++ * As for rcu_txn_hlist_empty(), call it within an RCU read-side critical
++ * section or where @cond holds.  pprev is transacted, so it holds a proxy
++ * while a commit on it is in flight.
++ */
++#define rcu_txn_hlist_unhashed(node, cond...)				\
++	(!rcu_txn_dereference_check((node)->pprev, RCU_TXN_HLIST_TAG,	\
++				    __rcu_txn_cond(cond)))
++
++/*
++ * Read a head->first or node->next slot on the write side, as the
++ * transaction will leave it.  The _prepare forms read every forward link
++ * through it, so that edits compose on one bucket (see
++ * rcu_txn_hlist_del_prepare()).  Readers use rcu_txn_hlist_first_rcu() /
++ * _next_rcu() instead.
++ *
++ * Return this transaction's pending write to the slot if it recorded one,
++ * else the slot's committed value.  This is a typed wrapper over
++ * rcu_txn_load().
++ */
++static inline struct rcu_txn_hlist_node *
++rcu_txn_hlist_pending_next(struct rcu_txn *txn,
++			   struct rcu_txn_hlist_node __rcu **slot)
++{
++	return rcu_txn_load(txn, rcu_txn_slot(slot), RCU_TXN_HLIST_TAG);
++}
++
++/*
++ * Return @node's pending pprev, or NULL if @node is not in a chain.  A
++ * _prepare form calls this on the node its operation is anchored on, and
++ * skips its edit on NULL.  @what names that operation.  The pprev is read
++ * as rcu_txn_hlist_pending_next() reads a next.
++ *
++ * A NULL pending pprev is a caller bug: @node is unhashed, or an earlier
++ * edit of the transaction removed it.  Report it through
++ * CHECK_DATA_CORRUPTION(), in every build.  That is a BUG with
++ * CONFIG_BUG_ON_DATA_CORRUPTION, else a warning.
++ *
++ * Once a record of @txn has failed, return NULL without a report.  The later
++ * records are dropped (see __rcu_txn_oom()), so a node that @txn added after
++ * the failure still reads as unhashed.  A report would blame the caller for
++ * the OOM.
++ */
++static inline struct rcu_txn_hlist_node __rcu **
++__rcu_txn_hlist_pending_pprev(struct rcu_txn *txn,
++			      struct rcu_txn_hlist_node *node,
++			      const char *what)
++{
++	struct rcu_txn_hlist_node __rcu **slot =
++			rcu_txn_load(txn, rcu_txn_slot(&node->pprev),
++				     RCU_TXN_HLIST_TAG);
++
++	if (unlikely(!slot && __rcu_txn_oom(txn)))
++		return NULL;
++	if (CHECK_DATA_CORRUPTION(!slot, NULL,
++				  "rcu_txn_hlist: %s: node %p is not in a list\n",
++				  what, node))
++		return NULL;
++	return slot;
++}
++
++/*
++ * Record that @node's pprev becomes @new.  @old is its pending value so far.
++ */
++static inline void
++__rcu_txn_hlist_record_pprev(struct rcu_txn *txn,
++			     struct rcu_txn_hlist_node *node,
++			     struct rcu_txn_hlist_node __rcu **old,
++			     struct rcu_txn_hlist_node __rcu **new)
++{
++	rcu_txn_record_chain(txn, rcu_txn_slot(&node->pprev), old, new,
++			     RCU_TXN_HLIST_TAG);
++}
++
++/*
++ * Record that @new's pprev becomes @slot.  @new's pending pprev must be NULL:
++ * CONFIG_DEBUG_RCU_TXN warns otherwise.  A cancel, or a commit that fails,
++ * leaves @new unhashed.
++ */
++static inline void
++__rcu_txn_hlist_record_hashed(struct rcu_txn *txn,
++			      struct rcu_txn_hlist_node *new,
++			      struct rcu_txn_hlist_node __rcu **slot)
++{
++	struct rcu_txn_hlist_node __rcu **was =
++			rcu_txn_load(txn, rcu_txn_slot(&new->pprev),
++				     RCU_TXN_HLIST_TAG);
++
++	RCU_TXN_WARN_ON(was);
++	__rcu_txn_hlist_record_pprev(txn, new, was, slot);
++}
++
++/**
++ * rcu_txn_hlist_insert_at_slot_prepare() - record an insertion at a slot
++ * @txn: the transaction
++ * @new: the node to insert
++ * @slot: the address of head->first, to insert at the head, or of the next
++ *        of a node, to insert behind that node
++ * @succ: the pending value of @slot: the node it points to, or NULL
++ *
++ * Record the edge that makes @slot point to @new, without committing.  @new's
++ * pprev becomes @slot.  When @succ is non-NULL, its pprev becomes the address
++ * of new->next.
++ *
++ * Read @succ with rcu_txn_hlist_pending_next(), as the add_head and
++ * add_behind forms below do.  @new is built pointing at it.  This form does
++ * not check that the node that holds @slot is in a chain.  The caller must
++ * make sure of it, as rcu_txn_hlist_add_behind_prepare() does.
++ */
++static inline void
++rcu_txn_hlist_insert_at_slot_prepare(struct rcu_txn *txn,
++				     struct rcu_txn_hlist_node *new,
++				     struct rcu_txn_hlist_node __rcu **slot,
++				     struct rcu_txn_hlist_node *succ)
++{
++	/* Build the fresh node's next before it becomes reachable. */
++	RCU_INIT_POINTER(new->next, succ);
++
++	rcu_txn_record_chain(txn, rcu_txn_slot(slot), succ, new,
++			     RCU_TXN_HLIST_TAG);
++	__rcu_txn_hlist_record_hashed(txn, new, slot);
++	if (succ)
++		__rcu_txn_hlist_record_pprev(txn, succ, slot, &new->next);
++}
++
++/**
++ * rcu_txn_hlist_add_head_prepare() - record an insertion at the head
++ * @txn: the transaction
++ * @new: the node to insert
++ * @head: the list
++ *
++ * See rcu_txn_hlist_insert_at_slot_prepare().
++ */
++static inline void
++rcu_txn_hlist_add_head_prepare(struct rcu_txn *txn,
++			       struct rcu_txn_hlist_node *new,
++			       struct rcu_txn_hlist_head *head)
++{
++	struct rcu_txn_hlist_node *first =
++			rcu_txn_hlist_pending_next(txn, &head->first);
++
++	rcu_txn_hlist_insert_at_slot_prepare(txn, new, &head->first, first);
++}
++
++/**
++ * rcu_txn_hlist_add_behind_prepare() - record an insertion behind a node
++ * @txn: the transaction
++ * @new: the node to insert
++ * @pos: the node to insert it behind
++ *
++ * See rcu_txn_hlist_insert_at_slot_prepare().
++ */
++static inline void
++rcu_txn_hlist_add_behind_prepare(struct rcu_txn *txn,
++				 struct rcu_txn_hlist_node *new,
++				 struct rcu_txn_hlist_node *pos)
++{
++	struct rcu_txn_hlist_node *next =
++			rcu_txn_hlist_pending_next(txn, &pos->next);
++
++	/* @pos must be in a chain: its pending pprev tells. */
++	if (!__rcu_txn_hlist_pending_pprev(txn, pos, "add_behind"))
++		return;
++	rcu_txn_hlist_insert_at_slot_prepare(txn, new, &pos->next, next);
++}
++
++/**
++ * rcu_txn_hlist_add_before_prepare() - record an insertion before a node
++ * @txn: the transaction
++ * @new: the node to insert
++ * @pos: the node to insert it before
++ *
++ * Record, without committing, the insertion of @new before @pos.  The slot
++ * that @pos's pending pprev points to will point to @new.  @new's pprev
++ * becomes that slot, and @pos's pprev becomes &new->next.  @pos must be in a
++ * chain: see "Composing edits of one hlist" in <linux/rcu_txn_hlist.h>.
++ */
++static inline void
++rcu_txn_hlist_add_before_prepare(struct rcu_txn *txn,
++				 struct rcu_txn_hlist_node *new,
++				 struct rcu_txn_hlist_node *pos)
++{
++	struct rcu_txn_hlist_node __rcu **slot =
++			__rcu_txn_hlist_pending_pprev(txn, pos, "add_before");
++
++	if (!slot)
++		return;
++	RCU_INIT_POINTER(new->next, pos);
++
++	rcu_txn_record_chain(txn, rcu_txn_slot(slot), pos, new,
++			     RCU_TXN_HLIST_TAG);
++	__rcu_txn_hlist_record_hashed(txn, new, slot);
++	__rcu_txn_hlist_record_pprev(txn, pos, slot, &new->next);
++}
++
++/**
++ * rcu_txn_hlist_del_prepare() - record the unlink of a node
++ * @txn: the transaction
++ * @elem: the node to unlink
++ *
++ * Record, without committing, the unlink of @elem.  @elem becomes a removed
++ * node at the commit: see "Forward-only readers, and pprev" at the top of
++ * <linux/rcu_txn_hlist.h>.  The caller frees @elem a grace period after the
++ * commit.
++ *
++ * Edits on one bucket compose because each _prepare form reads the pending
++ * links, not the committed ones.  Example: delete the adjacent A and B from
++ * head -> A -> B -> C in one transaction.  {slot: old -> new} is a record.
++ *
++ *   - del(A) records {head->first: A -> B}.  It records that B's pprev now
++ *     points to head->first, and that A's is NULL.
++ *
++ *   - del(B) loads B's pending pprev and finds &head->first.  head->first
++ *     already has a record: A -> B.  So del(B) chains onto that record:
++ *     {head->first: A -> C}.  It then records that C's pprev points to
++ *     head->first, and that B's is NULL.
++ *
++ * Had del(B) read B->pprev directly, it would have found A->next.  That slot
++ * is inside the node that del(A) unlinks.  head->first would then still point
++ * to the deleted B.
++ */
++static inline void rcu_txn_hlist_del_prepare(struct rcu_txn *txn,
++					     struct rcu_txn_hlist_node *elem)
++{
++	struct rcu_txn_hlist_node *next =
++			rcu_txn_hlist_pending_next(txn, &elem->next);
++	struct rcu_txn_hlist_node __rcu **ppv =
++			__rcu_txn_hlist_pending_pprev(txn, elem, "del");
++
++	if (!ppv)
++		return;
++	rcu_txn_record_chain(txn, rcu_txn_slot(ppv), elem, next,
++			     RCU_TXN_HLIST_TAG);
++	if (next)
++		__rcu_txn_hlist_record_pprev(txn, next, &elem->next, ppv);
++	__rcu_txn_hlist_record_pprev(txn, elem, ppv, NULL);	/* unhashed */
++}
++
++/**
++ * rcu_txn_hlist_replace_prepare() - record the replacement of a node
++ * @txn: the transaction
++ * @old: the node to replace
++ * @new: the node that replaces it
++ *
++ * @new takes @old's slot and successor.  @old becomes a removed node, as for
++ * rcu_txn_hlist_del_prepare().  The caller frees @old a grace period after the
++ * commit.  The arguments are (old, new), as for hlist_replace_rcu().
++ */
++static inline void rcu_txn_hlist_replace_prepare(struct rcu_txn *txn,
++						 struct rcu_txn_hlist_node *old,
++						 struct rcu_txn_hlist_node *new)
++{
++	struct rcu_txn_hlist_node *next =
++			rcu_txn_hlist_pending_next(txn, &old->next);
++	struct rcu_txn_hlist_node __rcu **ppv =
++			__rcu_txn_hlist_pending_pprev(txn, old, "replace");
++
++	if (!ppv)
++		return;
++	RCU_INIT_POINTER(new->next, next);
++
++	rcu_txn_record_chain(txn, rcu_txn_slot(ppv), old, new,
++			     RCU_TXN_HLIST_TAG);
++	__rcu_txn_hlist_record_hashed(txn, new, ppv);
++	if (next)
++		__rcu_txn_hlist_record_pprev(txn, next, &old->next,
++					     &new->next);
++	__rcu_txn_hlist_record_pprev(txn, old, ppv, NULL);	/* unhashed */
++}
++
++/*
++ * Each _rcu form below makes a single update, outside of any transaction.
++ * See "Single updates and transactions" above.
++ */
++
++/*
++ * Read a head->first or node->next slot outside of any transaction.
++ * CONFIG_DEBUG_RCU_TXN warns if it holds a proxy.  Such a proxy would belong
++ * to another writer in the middle of its commit.
++ */
++static inline struct rcu_txn_hlist_node *
++__rcu_txn_hlist_load(struct rcu_txn_hlist_node __rcu **slot)
++{
++	struct rcu_txn_hlist_node *v = rcu_dereference_protected(*slot, 1);
++
++	RCU_TXN_WARN_ON(__rcu_txn_holds_proxy(v, RCU_TXN_HLIST_TAG));
++	return v;
++}
++
++/*
++ * Read a node's pprev outside of any transaction.  Only the writers store to
++ * it.  @what names the update that is anchored on @node.
++ *
++ * A NULL pprev is a caller bug: @node is in no chain.  Report it as
++ * __rcu_txn_hlist_pending_pprev() does, in every build.  Return NULL then:
++ * the caller must skip its update.
++ */
++static inline struct rcu_txn_hlist_node __rcu **
++__rcu_txn_hlist_pprev(struct rcu_txn_hlist_node *node, const char *what)
++{
++	struct rcu_txn_hlist_node __rcu **slot =
++			rcu_dereference_protected(node->pprev, 1);
++
++	if (CHECK_DATA_CORRUPTION(!slot, NULL,
++				  "rcu_txn_hlist: %s: node %p is not in a list\n",
++				  what, node))
++		return NULL;
++	return slot;
++}
++
++static inline void
++__rcu_txn_hlist_insert_at_slot_rcu(struct rcu_txn_hlist_node *new,
++				   struct rcu_txn_hlist_node __rcu **slot)
++{
++	struct rcu_txn_hlist_node *succ = __rcu_txn_hlist_load(slot);
++
++	RCU_INIT_POINTER(new->next, succ);
++	RCU_INIT_POINTER(new->pprev, slot);
++	rcu_assign_pointer(*slot, new);
++	if (succ)
++		RCU_INIT_POINTER(succ->pprev, &new->next);
++}
++
++static inline void rcu_txn_hlist_add_head_rcu(struct rcu_txn_hlist_node *new,
++					      struct rcu_txn_hlist_head *head)
++{
++	__rcu_txn_hlist_insert_at_slot_rcu(new, &head->first);
++}
++
++static inline void rcu_txn_hlist_add_behind_rcu(struct rcu_txn_hlist_node *new,
++						struct rcu_txn_hlist_node *pos)
++{
++	/* @pos must be in a chain: its pprev tells. */
++	if (!__rcu_txn_hlist_pprev(pos, "add_behind"))
++		return;
++	__rcu_txn_hlist_insert_at_slot_rcu(new, &pos->next);
++}
++
++static inline void rcu_txn_hlist_add_before_rcu(struct rcu_txn_hlist_node *new,
++						struct rcu_txn_hlist_node *pos)
++{
++	struct rcu_txn_hlist_node __rcu **slot =
++			__rcu_txn_hlist_pprev(pos, "add_before");
++
++	if (!slot)
++		return;
++	RCU_INIT_POINTER(new->next, pos);
++	RCU_INIT_POINTER(new->pprev, slot);
++	rcu_assign_pointer(*slot, new);
++	RCU_INIT_POINTER(pos->pprev, &new->next);
++}
++
++static inline void rcu_txn_hlist_del_rcu(struct rcu_txn_hlist_node *elem)
++{
++	struct rcu_txn_hlist_node __rcu **ppv =
++			__rcu_txn_hlist_pprev(elem, "del");
++	struct rcu_txn_hlist_node *next = __rcu_txn_hlist_load(&elem->next);
++
++	if (!ppv)
++		return;
++	rcu_assign_pointer(*ppv, next);
++	if (next)
++		RCU_INIT_POINTER(next->pprev, ppv);
++	smp_store_release(&elem->pprev, NULL);		/* unhashed, last */
++}
++
++static inline void rcu_txn_hlist_replace_rcu(struct rcu_txn_hlist_node *old,
++					     struct rcu_txn_hlist_node *new)
++{
++	struct rcu_txn_hlist_node __rcu **ppv =
++			__rcu_txn_hlist_pprev(old, "replace");
++	struct rcu_txn_hlist_node *next = __rcu_txn_hlist_load(&old->next);
++
++	if (!ppv)
++		return;
++	RCU_INIT_POINTER(new->next, next);
++	RCU_INIT_POINTER(new->pprev, ppv);
++	rcu_assign_pointer(*ppv, new);
++	if (next)
++		RCU_INIT_POINTER(next->pprev, &new->next);
++	smp_store_release(&old->pprev, NULL);		/* unhashed, last */
++}
++
++#define rcu_txn_hlist_entry(ptr, type, member)				\
++	container_of(ptr, type, member)
++
++#define rcu_txn_hlist_entry_safe(ptr, type, member)			\
++({									\
++	typeof(ptr) ____ptr = (ptr);					\
++									\
++	____ptr ? rcu_txn_hlist_entry(____ptr, type, member) : NULL;	\
++})
++
++/*
++ * Iterate forward over a bucket.  Call it within an RCU read-side critical
++ * section, or where @cond holds.  @cond is an optional lockdep condition.
++ */
++#define rcu_txn_hlist_for_each_rcu(pos, head, cond...)			\
++	for (pos = rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)); \
++	     pos;							\
++	     pos = rcu_txn_hlist_next_check(pos, __rcu_txn_cond(cond)))
++
++#define rcu_txn_hlist_for_each_entry_rcu(pos, head, member, cond...)	\
++	for (pos = rcu_txn_hlist_entry_safe(				\
++			rcu_txn_hlist_first_check(head, __rcu_txn_cond(cond)), \
++			typeof(*(pos)), member);			\
++	     pos;							\
++	     pos = rcu_txn_hlist_entry_safe(				\
++			rcu_txn_hlist_next_check(&(pos)->member,	\
++						 __rcu_txn_cond(cond)),	\
++			typeof(*(pos)), member))
++
++#endif /* _LINUX_RCU_TXN_HLIST_H */
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index c85886fcf287..0930efedaea9 100644
+index 0930efedaea9..79cc5a2b7025 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
-@@ -2902,9 +2902,10 @@ config DEBUG_RCU_TXN
- 	  comment in that header.
- 
- 	  This adds two owner fields to every transaction handle.  It adds a
--	  pairwise scan of the records to every commit of two records or more.
--	  On a handle declared disjoint, it also scans the records at every
--	  load and record_chain.
-+	  pairwise scan of the records to every commit of two records or
-+	  more.  On a handle declared disjoint, it also scans the records at
-+	  every load and record_chain.  It counts the open local handles of
-+	  each context on each CPU.
+@@ -2905,7 +2905,8 @@ config DEBUG_RCU_TXN
+ 	  pairwise scan of the records to every commit of two records or
+ 	  more.  On a handle declared disjoint, it also scans the records at
+ 	  every load and record_chain.  It counts the open local handles of
+-	  each context on each CPU.
++	  each context on each CPU.  The edits of rcu_txn_hlist add checks of
++	  their own nodes.
  
  	  Say N unless you are debugging a user of RCU pseudo-transactions.
  
-diff --git a/lib/rcu_txn.c b/lib/rcu_txn.c
-index d395cd51f70b..34f67dd19347 100644
---- a/lib/rcu_txn.c
-+++ b/lib/rcu_txn.c
-@@ -5,24 +5,31 @@
-  * Copyright (C) 2026 Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-  *
-  * The inline paths are in <linux/rcu_txn.h>.  This file holds the code that
-- * allocates a transaction's descriptor.  It also holds the commit that installs
-- * proxies, and the resolve sections in which readers read them.
-+ * allocates a transaction's descriptor or takes it from a pool.  It also holds
-+ * the commit that installs proxies, and the resolve sections in which readers
-+ * read them.
-  */
+@@ -2916,10 +2917,11 @@ config RCU_TXN_KUNIT_TEST
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This builds the KUnit test suite of the single-writer RCU
+-	  pseudo-transactions defined in include/linux/rcu_txn.h.  It tests the
+-	  commit of a transaction as readers observe it, and the lifecycle of
+-	  a transaction handle, including the use of a consumed handle.  Its
+-	  slow cases run readers and writers on several CPUs.
++	  pseudo-transactions defined in include/linux/rcu_txn.h, and of
++	  rcu_txn_hlist.  It tests the commit of a transaction as readers
++	  observe it, and the lifecycle of a transaction handle, including the
++	  use of a consumed handle.  Its slow cases run readers and writers on
++	  several CPUs.
  
- #include <kunit/visibility.h>
- #include <linux/align.h>
- #include <linux/bug.h>
- #include <linux/cache.h>
-+#include <linux/container_of.h>
-+#include <linux/cpumask.h>
- #include <linux/delay.h>
- #include <linux/export.h>
- #include <linux/hardirq.h>
- #include <linux/irqflags.h>
- #include <linux/math.h>
- #include <linux/overflow.h>
-+#include <linux/percpu.h>
-+#include <linux/preempt.h>
- #include <linux/rcu_txn.h>
- #include <linux/rcupdate.h>
- #include <linux/slab.h>
-+#include <linux/smp.h>
- #include <linux/srcu.h>
-+#include <linux/stddef.h>
- #include <linux/string.h>
+ 	  If unsure, say N.
  
- #include "rcu_txn_internal.h"
-@@ -130,6 +137,540 @@ void __rcu_txn_synchronize_resolve(void)
- }
- EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_synchronize_resolve);
- 
-+/*
-+ * Local transactions
-+ * ==================
-+ *
-+ * A local transaction allocates nothing, so its commit cannot fail for want
-+ * of memory.  Its handle, initialized by rcu_txn_init_local(), takes its
-+ * descriptor from its CPU's pool of RCU_TXN_LOCAL_POOL descriptors.  It
-+ * stays on that CPU until its commit or cancel, which gives the descriptor
-+ * back to the same pool.  The descriptors of a pool are static, in the
-+ * per-CPU data.  rcu_txn_local_build() links them the first time that the
-+ * CPU uses its pool.
-+ *
-+ * A commit that installed proxies cannot give its descriptor back for reuse
-+ * at once: a reader in a resolve section may still read it.  The descriptor
-+ * comes back a grace period later, in a batch.  A handle that finds no free
-+ * descriptor steals instead: it waits for the resolve sections in flight,
-+ * then takes back every descriptor that waits.  See "Readers and reclaim" in
-+ * <linux/rcu_txn.h>.
-+ *
-+ * A descriptor of a pool is free, held by a handle, settled, or in a batch.
-+ * A batch is a set of settled descriptors that wait for one grace period.
-+ * These functions move a descriptor:
-+ *
-+ *   free -> held       rcu_txn_init_local().
-+ *   held -> free       __rcu_txn_local_put(), for a cancel or a commit that
-+ *                      installed no proxy.
-+ *   held -> settled    __rcu_txn_local_retire(), for a commit that installed
-+ *                      proxies, once it settled them.
-+ *   settled -> batch   rcu_txn_local_queue(), if a batch is idle or done.  Its
-+ *                      caller then queues the batch with call_rcu_hurry().
-+ *   batch -> free      rcu_txn_local_reap(), once the callback marked the
-+ *                      batch done.  This is a grace period after the settles.
-+ *   settled -> free,   rcu_txn_local_steal(), when a handle finds no free
-+ *   batch -> free      descriptor and no done batch holds one.  It waits in
-+ *                      __rcu_txn_synchronize_resolve().
-+ *
-+ * Only the pool's CPU moves a descriptor, with interrupts disabled.  So these
-+ * four states always hold the whole pool.  The callback of a batch moves no
-+ * descriptor: it only marks the batch done.  It may run on another CPU, as
-+ * with rcu_nocbs, and a hardirq may interrupt it.  Neither leaves a descriptor
-+ * in transit.
-+ *
-+ * A pool has RCU_TXN_LOCAL_BATCHES batches.  A batch holds any number of
-+ * descriptors.  While every batch is queued, settled descriptors stay
-+ * settled.  The next retire or take then tries again.
-+ *
-+ * The pool relies on the callback of each batch to run.  A batch whose
-+ * callback never runs stays queued, and its descriptors come back only
-+ * through steals.  call_rcu_hurry() drops a callback in one case:
-+ * instrumentation on its enqueue path calls it again from within the drain
-+ * of deferred callbacks (call_rcu_defer() in kernel/rcu/tree.c).  No
-+ * descriptor is lost then, but the CPU steals more often.
-+ *
-+ * A batch stolen from stays queued until its callback runs, because its
-+ * rcu_head is still queued.  The batch is then found done and empty.
-+ *
-+ * The free list is a stack: rcu_txn_init_local() takes the descriptor on top.
-+ * So a CPU keeps using the descriptors that it used last, and the bottom of
-+ * the stack stays untouched.  Descriptors enter the stack as follows:
-+ *
-+ * - A cancel, or a commit that installed no proxy, puts its descriptor on
-+ *   top.
-+ * - rcu_txn_local_reap() puts the descriptors of a done batch on top, as a
-+ *   block.  The descriptor that was settled last is on top of the block.
-+ * - rcu_txn_local_steal() puts what it takes back on top.  The settled list
-+ *   ends above the batches.  Within each list, the descriptor that was
-+ *   settled last stays on top.
-+ *
-+ * A done batch is taken back when its pool reuses it to queue settled
-+ * descriptors, or when the stack is empty.  Until then, a take uses the
-+ * descriptors that are already in the stack.
-+ *
-+ * The lists are singly linked.  Each list also points to its last descriptor,
-+ * so that a whole list moves in constant time.  A move writes to the last
-+ * descriptor of the list that moves.  It reads no other descriptor.  A push
-+ * or a pop writes only to its own descriptor and to the list.
-+ *
-+ * A caller must hold at most one local handle per context: task, softirq and
-+ * hardirq.  CONFIG_DEBUG_RCU_TXN checks this: a second handle in one context
-+ * warns.  Handles then hold at most three descriptors of a pool, and a steal
-+ * finds the rest.  A handle that finds nothing is past that bound: it warns,
-+ * and its commit fails.
-+ *
-+ * Steals
-+ * ------
-+ * A pool steals when its CPU takes descriptors faster than its batches come
-+ * back:
-+ *
-+ * - A CPU that commits without a pause steals about once per
-+ *   RCU_TXN_LOCAL_POOL commits that installed proxies.
-+ * - Bursts of at most half a pool do not steal, if a grace period separates
-+ *   them.  Early in a burst, both batches get queued.  The other
-+ *   descriptors of the burst then stay settled.  The next burst queues
-+ *   them, and they are free one burst after that.  So a descriptor comes
-+ *   back two bursts after its use, and the pool serves two bursts at a
-+ *   time.
-+ *
-+ * The cost of a steal is its wait, with interrupts disabled.  The wait lasts
-+ * until the resolve sections in flight on every CPU are over.  Steals of
-+ * several CPUs take turns: see synchronize_srcu_atomic().  So the wait grows
-+ * with three things:
-+ *
-+ * - The number of possible CPUs.  With no section in flight, the wait sums
-+ *   the counters of every possible CPU four times.
-+ * - The steals of other CPUs.  A steal may wait for the end of a grace period
-+ *   that another CPU drives, then drive one of its own.
-+ * - The sections in flight.  If one began before the grace period, the wait
-+ *   flips the index and checks the counters again.  It spins with udelay()
-+ *   between checks: srcu_retry_check_delay, 5 us by default.
-+ */
-+
-+/*
-+ * A descriptor of a pool, with room for RCU_TXN_LOCAL_CAP records.  The fields
-+ * that the lists of the pool use come first.  The records are aligned on
-+ * RCU_TXN_RECORD_ALIGN, because a proxy is the address of a record plus a tag.
-+ */
-+struct rcu_txn_local_desc {
-+	struct rcu_txn_local_desc *next;	/* in a list of its CPU */
-+	unsigned int cpu;			/* the CPU of the pool */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+	unsigned char ctx;	/* enum rcu_txn_ctx of its handle */
-+#endif
-+	TRAILING_OVERLAP(struct rcu_txn_desc, desc, records,
-+		struct rcu_txn_record __records[RCU_TXN_LOCAL_CAP];
-+	);
-+};
-+
-+static_assert(offsetof(struct rcu_txn_local_desc, __records) ==
-+	      offsetof(struct rcu_txn_local_desc, desc.records));
-+/* @desc is not first: its records must still be aligned. */
-+static_assert(!(offsetof(struct rcu_txn_local_desc, desc.records) %
-+		RCU_TXN_RECORD_ALIGN));
-+
-+/*
-+ * A list of descriptors.  @tail is the last one.  It is valid only while the
-+ * list is not empty.
-+ */
-+struct rcu_txn_local_list {
-+	struct rcu_txn_local_desc *head;
-+	struct rcu_txn_local_desc *tail;
-+};
-+
-+enum rcu_txn_batch_state {
-+	RCU_TXN_BATCH_IDLE,		/* may be queued */
-+	RCU_TXN_BATCH_QUEUED,		/* its callback is pending */
-+	RCU_TXN_BATCH_DONE,		/* its callback ran */
-+};
-+
-+/* The batches of a pool.  Each one waits for its own grace period. */
-+#define RCU_TXN_LOCAL_BATCHES	2
-+
-+/* Settled descriptors that wait for one grace period. */
-+struct rcu_txn_local_batch {
-+	struct rcu_head rcu;
-+	struct rcu_txn_local_list descs;	/* changed by its CPU only */
-+	int state;			/* the callback only stores DONE */
-+};
-+
-+/*
-+ * A CPU's pool.  It is static: RCU_TXN_LOCAL_POOL descriptors of
-+ * RCU_TXN_LOCAL_CAP records, and RCU_TXN_LOCAL_BATCHES batches.  That is
-+ * 27776 bytes per possible CPU on x86_64, without CONFIG_DEBUG_RCU_TXN.
-+ */
-+struct rcu_txn_local_cpu {
-+	struct rcu_txn_local_list free;	/* a stack: see "Local transactions" */
-+	/* In no batch yet.  The descriptor that was settled last is first. */
-+	struct rcu_txn_local_list settled;
-+	unsigned long steals;
-+	bool ready;			/* rcu_txn_local_build() ran */
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+	/* Open local handles of this CPU, per context level. */
-+	unsigned int open[RCU_TXN_NR_CTX];
-+#endif
-+	struct rcu_txn_local_batch batch[RCU_TXN_LOCAL_BATCHES];
-+	struct rcu_txn_local_desc descs[RCU_TXN_LOCAL_POOL];
-+};
-+
-+static DEFINE_PER_CPU(struct rcu_txn_local_cpu, rcu_txn_local_cpu);
-+
-+/* Put @ld on top of @list. */
-+static void rcu_txn_local_push(struct rcu_txn_local_list *list,
-+			       struct rcu_txn_local_desc *ld)
-+{
-+	if (!list->head)
-+		list->tail = ld;
-+	ld->next = list->head;
-+	list->head = ld;
-+}
-+
-+/* Take the descriptor on top of @list.  Return NULL if @list is empty. */
-+static struct rcu_txn_local_desc *
-+rcu_txn_local_pop(struct rcu_txn_local_list *list)
-+{
-+	struct rcu_txn_local_desc *ld = list->head;
-+
-+	if (ld)
-+		list->head = ld->next;
-+	return ld;
-+}
-+
-+/*
-+ * Move every descriptor of @from to the top of @to, in the same order.  This
-+ * takes constant time.
-+ */
-+static void rcu_txn_local_splice(struct rcu_txn_local_list *to,
-+				 struct rcu_txn_local_list *from)
-+{
-+	if (!from->head)
-+		return;
-+	if (!to->head)
-+		to->tail = from->tail;
-+	from->tail->next = to->head;
-+	to->head = from->head;
-+	from->head = NULL;
-+}
-+
-+/*
-+ * Link the descriptors of this CPU's pool in its free list.  This runs once
-+ * per CPU, the first time that the CPU uses its pool.  The descriptor of the
-+ * lowest address ends on top.
-+ */
-+static void rcu_txn_local_build(struct rcu_txn_local_cpu *lc)
-+{
-+	unsigned int i;
-+
-+	for (i = RCU_TXN_LOCAL_POOL; i-- > 0; ) {
-+		struct rcu_txn_local_desc *ld = &lc->descs[i];
-+
-+		ld->desc.cap = RCU_TXN_LOCAL_CAP;
-+		ld->cpu = smp_processor_id();
-+		rcu_txn_local_push(&lc->free, ld);
-+	}
-+	lc->ready = true;
-+}
-+
-+static void rcu_txn_local_batch_done(struct rcu_head *rcu)
-+{
-+	struct rcu_txn_local_batch *b =
-+			container_of(rcu, struct rcu_txn_local_batch, rcu);
-+
-+	/*
-+	 * This runs a grace period after the settles of the batch's
-+	 * descriptors.  Store-release (D) pairs with the load-acquire (C) of
-+	 * rcu_txn_local_reap().
-+	 */
-+	smp_store_release(&b->state, RCU_TXN_BATCH_DONE);
-+}
-+
-+/*
-+ * If the callback of @b ran, move its descriptors to the top of the free list
-+ * and make @b idle.  Return true if @b is idle.
-+ */
-+static bool rcu_txn_local_reap(struct rcu_txn_local_cpu *lc,
-+			       struct rcu_txn_local_batch *b)
-+{
-+	/* Load-acquire (C) pairs with (D) of rcu_txn_local_batch_done(). */
-+	switch (smp_load_acquire(&b->state)) {
-+	case RCU_TXN_BATCH_IDLE:
-+		return true;
-+	case RCU_TXN_BATCH_DONE:
-+		rcu_txn_local_splice(&lc->free, &b->descs);
-+		WRITE_ONCE(b->state, RCU_TXN_BATCH_IDLE);
-+		return true;
-+	}
-+	return false;
-+}
-+
-+/*
-+ * Move every settled descriptor to one batch, if a batch is idle, and mark
-+ * that batch queued.  Return the batch.  The caller must then pass it to
-+ * rcu_txn_local_call_rcu().  Return NULL if no batch is idle.  The descriptors
-+ * then stay settled: the next retire or take tries again.
-+ */
-+static noinline struct rcu_txn_local_batch *
-+__rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++) {
-+		struct rcu_txn_local_batch *b = &lc->batch[i];
-+
-+		if (!rcu_txn_local_reap(lc, b))
-+			continue;
-+		rcu_txn_local_splice(&b->descs, &lc->settled);
-+		WRITE_ONCE(b->state, RCU_TXN_BATCH_QUEUED);
-+		return b;
-+	}
-+	return NULL;
-+}
-+
-+/*
-+ * Call __rcu_txn_local_queue() unless every batch is queued.  In a burst of
-+ * commits, every batch is queued for most calls.  This test then saves a
-+ * function call.
-+ *
-+ * A batch whose callback runs right after the test is not seen as done.  Its
-+ * descriptors stay where they are: the next retire or take tries again.
-+ */
-+static inline struct rcu_txn_local_batch *
-+rcu_txn_local_queue(struct rcu_txn_local_cpu *lc)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++) {
-+		if (READ_ONCE(lc->batch[i].state) != RCU_TXN_BATCH_QUEUED)
-+			return __rcu_txn_local_queue(lc);
-+	}
-+	return NULL;
-+}
-+
-+/*
-+ * Queue the callback of @b, which rcu_txn_local_queue() returned, once the
-+ * caller has restored the interrupt state.  With interrupts disabled and
-+ * CONFIG_RCU_DEFER, call_rcu_hurry() only stages the callback for an
-+ * irq_work, which costs an interrupt.  A caller that was entered with
-+ * interrupts disabled still pays that.  @b may be NULL.
-+ *
-+ * So an interrupt may run on this CPU between rcu_txn_local_queue() and this
-+ * call.  That is safe:
-+ *
-+ * - The interrupt does not queue @b again: it finds @b queued.  It may steal
-+ *   the descriptors of @b, but a steal does not use the rcu_head of @b.
-+ * - @b is not marked done before a grace period covers each of its
-+ *   descriptors.  Its callback cannot run before this call.  And no
-+ *   descriptor enters @b while it is queued, so each one was settled before
-+ *   this call.
-+ * - The task does not leave the pool's CPU before this call.  The handle
-+ *   keeps preemption disabled until its commit or cancel returns.
-+ */
-+static void rcu_txn_local_call_rcu(struct rcu_txn_local_batch *b)
-+{
-+	/* Not lazy: a pool waits for these. */
-+	if (b)
-+		call_rcu_hurry(&b->rcu, rcu_txn_local_batch_done);
-+}
-+
-+/*
-+ * Take back every descriptor that waits for a grace period, without waiting
-+ * for one.  Wait for the resolve sections in flight instead.  Each descriptor
-+ * was settled on this CPU before that wait.
-+ */
-+static void rcu_txn_local_steal(struct rcu_txn_local_cpu *lc)
-+{
-+	struct rcu_txn_local_list stolen = { };
-+	unsigned int i;
-+
-+	/* The settled list goes last, so that it ends on top. */
-+	for (i = 0; i < RCU_TXN_LOCAL_BATCHES; i++)
-+		rcu_txn_local_splice(&stolen, &lc->batch[i].descs);
-+	rcu_txn_local_splice(&stolen, &lc->settled);
-+	if (!stolen.head)
-+		return;
-+	__rcu_txn_synchronize_resolve();
-+	rcu_txn_local_splice(&lc->free, &stolen);
-+	WRITE_ONCE(lc->steals, lc->steals + 1);
-+}
-+
-+/*
-+ * Take a descriptor from this CPU's pool.  The caller disables interrupts.
-+ * Return NULL if handles hold the whole pool.  Set @queued to the batch that
-+ * this queued, or to NULL: see rcu_txn_local_queue().
-+ */
-+static struct rcu_txn_local_desc *
-+rcu_txn_local_take(struct rcu_txn_local_cpu *lc,
-+		   struct rcu_txn_local_batch **queued)
-+{
-+	unsigned int i;
-+
-+	*queued = NULL;
-+	if (unlikely(!lc->ready))
-+		rcu_txn_local_build(lc);
-+	/* Descriptors settled while every batch was queued. */
-+	if (lc->settled.head)
-+		*queued = rcu_txn_local_queue(lc);
-+	for (i = 0; !lc->free.head && i < RCU_TXN_LOCAL_BATCHES; i++)
-+		rcu_txn_local_reap(lc, &lc->batch[i]);
-+	if (!lc->free.head)
-+		rcu_txn_local_steal(lc);
-+	/* The top of the stack: the descriptor that came back last. */
-+	return rcu_txn_local_pop(&lc->free);
-+}
-+
-+#ifdef CONFIG_DEBUG_RCU_TXN
-+/*
-+ * Count the handle that takes @ld, at its context level.  Warn if that level
-+ * already holds a local handle on this CPU.  The caller disables interrupts.
-+ */
-+static void rcu_txn_local_debug_open(struct rcu_txn_local_cpu *lc,
-+				     struct rcu_txn_local_desc *ld)
-+{
-+	ld->ctx = __rcu_txn_ctx();
-+	WARN(lc->open[ld->ctx]++,
-+	     "rcu_txn: second local handle in one context on CPU %u -- task, softirq and hardirq may each hold one\n",
-+	     ld->cpu);
-+}
-+
-+/* The handle that took @ld gives it back.  The caller disables interrupts. */
-+static void rcu_txn_local_debug_close(struct rcu_txn_local_cpu *lc,
-+				      struct rcu_txn_local_desc *ld)
-+{
-+	lc->open[ld->ctx]--;
-+}
-+#else
-+static void rcu_txn_local_debug_open(struct rcu_txn_local_cpu *lc,
-+				     struct rcu_txn_local_desc *ld)
-+{
-+}
-+
-+static void rcu_txn_local_debug_close(struct rcu_txn_local_cpu *lc,
-+				      struct rcu_txn_local_desc *ld)
-+{
-+}
-+#endif
-+
-+/**
-+ * rcu_txn_init_local() - initialize a transaction handle that allocates nothing
-+ * @t: the handle
-+ *
-+ * Use it for a transaction that must not fail for want of memory, such as a
-+ * removal on a teardown path.  Nothing is allocated: the descriptor comes
-+ * from this CPU's pool, and rcu_txn_commit() or rcu_txn_cancel() gives it
-+ * back.  So rcu_txn_record() cannot fail, and rcu_txn_commit() cannot return
-+ * -ENOMEM, except after one of the bugs listed below.  The transaction holds
-+ * at most RCU_TXN_LOCAL_CAP records.
-+ *
-+ * rcu_txn_init_local() may spin with interrupts disabled.  When its pool has
-+ * no free descriptor, it steals.  It waits until the resolve sections in
-+ * flight are over.  Then it takes back the descriptors that wait for a grace
-+ * period.  See "Steals", under "Local transactions" in rcu_txn.c.
-+ *
-+ * Preemption stays disabled until the commit or the cancel.  The writer must
-+ * not sleep before then.  It may take or hold a lock that never sleeps, such
-+ * as a raw spinlock or a bit spinlock.  A CPU's task, softirq and hardirq
-+ * contexts may each hold one local handle at a time.  CONFIG_DEBUG_RCU_TXN
-+ * warns about a second one.
-+ *
-+ * Each of these is a bug.  It warns and puts the handle in the OOM state.
-+ * Its commit then publishes nothing, and returns -ENOMEM:
-+ *
-+ * - a record or a reserve beyond RCU_TXN_LOCAL_CAP;
-+ * - a call from NMI;
-+ * - a CPU whose open local handles hold its whole pool.
-+ *
-+ * Context: Any but NMI.  Disables preemption until commit or cancel.
-+ */
-+void rcu_txn_init_local(struct rcu_txn *t)
-+{
-+	struct rcu_txn_local_batch *queued;
-+	struct rcu_txn_local_cpu *lc;
-+	struct rcu_txn_local_desc *ld;
-+	unsigned long flags;
-+
-+	rcu_txn_init(t, GFP_NOWAIT);	/* unused: the handle never grows */
-+	t->local = true;
-+	preempt_disable();		/* commit or cancel enables it again */
-+	/* An NMI may have interrupted a change to this CPU's pool. */
-+	if (WARN_ON_ONCE(in_nmi())) {
-+		t->state = RCU_TXN_OOM;
-+		return;
-+	}
-+	local_irq_save(flags);
-+	lc = this_cpu_ptr(&rcu_txn_local_cpu);
-+	ld = rcu_txn_local_take(lc, &queued);
-+	if (ld)
-+		rcu_txn_local_debug_open(lc, ld);
-+	local_irq_restore(flags);
-+	rcu_txn_local_call_rcu(queued);
-+	/* This CPU's handles hold its whole pool. */
-+	if (WARN_ON_ONCE(!ld)) {
-+		t->state = RCU_TXN_OOM;
-+		return;
-+	}
-+	__rcu_txn_group_init(&ld->desc.group);
-+	t->desc = &ld->desc;
-+	t->records = ld->desc.records;
-+	t->cap = RCU_TXN_LOCAL_CAP;
-+}
-+EXPORT_SYMBOL_GPL(rcu_txn_init_local);
-+
-+static struct rcu_txn_local_desc *rcu_txn_local_of(struct rcu_txn_desc *desc)
-+{
-+	struct rcu_txn_local_desc *ld =
-+			container_of(desc, struct rcu_txn_local_desc, desc);
-+
-+	/* Its handle kept preemption disabled since it took the descriptor. */
-+	RCU_TXN_WARN_ON(ld->cpu != smp_processor_id());
-+	return ld;
-+}
-+
-+/* See <linux/rcu_txn.h>. */
-+void __rcu_txn_local_put(struct rcu_txn_desc *desc)
-+{
-+	struct rcu_txn_local_desc *ld = rcu_txn_local_of(desc);
-+	struct rcu_txn_local_cpu *lc;
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	lc = this_cpu_ptr(&rcu_txn_local_cpu);
-+	rcu_txn_local_debug_close(lc, ld);
-+	rcu_txn_local_push(&lc->free, ld);
-+	local_irq_restore(flags);
-+}
-+EXPORT_SYMBOL_GPL(__rcu_txn_local_put);
-+
-+/* See rcu_txn_internal.h. */
-+void __rcu_txn_local_retire(struct rcu_txn_desc *desc)
-+{
-+	struct rcu_txn_local_desc *ld = rcu_txn_local_of(desc);
-+	struct rcu_txn_local_batch *queued;
-+	struct rcu_txn_local_cpu *lc;
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	lc = this_cpu_ptr(&rcu_txn_local_cpu);
-+	rcu_txn_local_debug_close(lc, ld);
-+	rcu_txn_local_push(&lc->settled, ld);
-+	queued = rcu_txn_local_queue(lc);
-+	local_irq_restore(flags);
-+	rcu_txn_local_call_rcu(queued);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_retire);
-+
-+/* The steals of every pool so far. */
-+unsigned long __rcu_txn_local_steals(void)
-+{
-+	unsigned long steals = 0;
-+	int cpu;
-+
-+	for_each_possible_cpu(cpu)
-+		steals += READ_ONCE(per_cpu_ptr(&rcu_txn_local_cpu, cpu)->steals);
-+	return steals;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(__rcu_txn_local_steals);
-+
- /*
-  * Allocate a transaction descriptor for at least @cap records, with its flip
-  * group initialized.  Its capacity is what the allocation holds, which may be
-@@ -195,6 +736,9 @@ bool __rcu_txn_resize(struct rcu_txn *t, unsigned int cap)
- {
- 	struct rcu_txn_desc *desc;
- 
-+	/* A local handle has RCU_TXN_LOCAL_CAP records, and no more. */
-+	if (WARN_ON_ONCE(t->local))
-+		goto fail;
- 	desc = rcu_txn_desc_alloc(cap, t->gfp);
- 	if (!desc)
- 		goto fail;
-@@ -222,7 +766,8 @@ bool __rcu_txn_grow(struct rcu_txn *t)
- EXPORT_SYMBOL_GPL(__rcu_txn_grow);
- 
- /* See <linux/rcu_txn.h>. */
--void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
-+void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr,
-+			   bool local)
- {
- 	struct rcu_txn_record *records = desc->records;
- 	unsigned int i;
-@@ -241,6 +786,9 @@ void __rcu_txn_commit_desc(struct rcu_txn_desc *desc, unsigned int nr)
- 		__rcu_txn_record_settle(&records[i]);
- 	}
- 	/* A reader may still hold a proxy, which points into the descriptor. */
--	kfree_rcu(desc, rcu_head);
-+	if (local)
-+		__rcu_txn_local_retire(desc);
-+	else
-+		kfree_rcu(desc, rcu_head);
- }
- EXPORT_SYMBOL_GPL(__rcu_txn_commit_desc);
-diff --git a/lib/rcu_txn_internal.h b/lib/rcu_txn_internal.h
-index f34ed384e5c9..7c5b1dc9f424 100644
---- a/lib/rcu_txn_internal.h
-+++ b/lib/rcu_txn_internal.h
-@@ -74,6 +74,23 @@ void __rcu_txn_set_resolve_delay(unsigned int us);
-  */
- void __rcu_txn_synchronize_resolve(void);
- 
-+/*
-+ * The number of descriptors in a CPU's pool, for local transactions.  It
-+ * covers the open handles of every context of that CPU, and the descriptors
-+ * that wait for a grace period.  See "Local transactions" in lib/rcu_txn.c.
-+ */
-+#define RCU_TXN_LOCAL_POOL	64
-+
-+/*
-+ * Give a local handle's descriptor back to its pool.  All its proxies must be
-+ * settled.  The descriptor is free again a grace period later, or earlier if a
-+ * steal takes it back.
-+ */
-+void __rcu_txn_local_retire(struct rcu_txn_desc *desc);
-+
-+/* Return the number of steals so far, summed over every CPU. */
-+unsigned long __rcu_txn_local_steals(void);
-+
- static inline void __rcu_txn_group_init(struct rcu_txn_group *group)
- {
- 	group->selector = 0;
 diff --git a/lib/tests/rcu_txn_kunit.c b/lib/tests/rcu_txn_kunit.c
-index 479043c08b28..89a3ab75db89 100644
+index b7e80ef80129..b51477885e42 100644
 --- a/lib/tests/rcu_txn_kunit.c
 +++ b/lib/tests/rcu_txn_kunit.c
-@@ -1487,6 +1487,562 @@ static void rcu_txn_test_resolve_reuse_delayed(struct kunit *test)
- 	KUNIT_EXPECT_GT(test, proxies, 0);
+@@ -20,6 +20,7 @@
+ #include <linux/module.h>
+ #include <linux/panic.h>
+ #include <linux/rcu_txn.h>
++#include <linux/rcu_txn_hlist.h>
+ #include <linux/rcupdate.h>
+ #include <linux/sched.h>
+ #include <linux/sched/clock.h>
+@@ -1037,6 +1038,511 @@ static void rcu_txn_test_debug_load_proxy(struct kunit *test)
+ 	rcu_txn_cancel(&txn);
  }
  
 +/*
-+ * Local transactions
-+ * ==================
-+ *
-+ * A local handle takes its descriptor from its CPU's pool.  After a commit
-+ * that installed proxies, the descriptor is free again a grace period
-+ * later, or earlier if a steal takes it back.  After a cancel, it is free
-+ * at once.  See lib/rcu_txn.c.
++ * <linux/rcu_txn_hlist.h>
 + */
 +
-+/* In a local handle, commit slot i from REUSE_V(i, k - 1) to REUSE_V(i, k). */
-+static void local_commit(void __rcu **slot, unsigned long k)
-+{
-+	struct rcu_txn txn;
-+	int i;
-+
-+	rcu_txn_init_local(&txn);
-+	/* Each round records the slots the other way round. */
-+	for (i = 0; i < 2; i++) {
-+		int j = (k & 1) ? 1 - i : i;
-+
-+		rcu_txn_record(&txn, &slot[j], REUSE_V(j, k - 1),
-+			       REUSE_V(j, k), TAG);
-+	}
-+	rcu_txn_commit(&txn);
-+}
-+
-+/*
-+ * Leave this CPU's pool with each descriptor free, or in a batch whose callback
-+ * ran.  Earlier tests may have left settled descriptors in no batch: a commit
-+ * queues them, with its own.  The caller keeps to its CPU.
-+ */
-+static void local_drain(void)
-+{
-+	void __rcu *d[2];
-+
-+	RCU_INIT_POINTER(d[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(d[1], REUSE_V(1, 0));
-+	rcu_barrier();
-+	local_commit(d, 1);
-+	rcu_barrier();
-+}
-+
-+/*
-+ * A local handle runs with preemption disabled, and its commit or cancel
-+ * enables it again.  RCU_TXN_LOCAL_CAP records fit.  The address of each
-+ * record has the tag bits clear.
-+ */
-+static void rcu_txn_test_local_commit(struct kunit *test)
-+{
-+	void __rcu *slots[RCU_TXN_LOCAL_CAP];
-+	void __rcu *s[2];
-+	int count = preempt_count(), within[3];
-+	struct rcu_txn txn;
-+	bool all_recorded, aligned;
-+	int err[3];
-+
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+
-+	/* Two records: the descriptor waits for the readers of its proxies. */
-+	rcu_txn_init_local(&txn);
-+	within[0] = preempt_count();
-+	rcu_txn_record(&txn, &s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
-+	rcu_txn_record(&txn, &s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
-+	err[0] = rcu_txn_commit(&txn);
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+
-+	/* One record, then a cancel: the descriptor goes back at once. */
-+	rcu_txn_init_local(&txn);
-+	within[1] = preempt_count();
-+	rcu_txn_record(&txn, &s[0], REUSE_V(0, 1), REUSE_V(0, 2), TAG);
-+	err[1] = rcu_txn_commit(&txn);
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+	rcu_txn_init_local(&txn);
-+	rcu_txn_record(&txn, &s[1], REUSE_V(1, 1), T(0), TAG);
-+	rcu_txn_cancel(&txn);
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+
-+	/* As many records as a local handle holds. */
-+	rcu_txn_init_local(&txn);
-+	within[2] = preempt_count();
-+	aligned = txn.cap == RCU_TXN_LOCAL_CAP && records_aligned(&txn);
-+	all_recorded = record_all(&txn, slots, RCU_TXN_LOCAL_CAP);
-+	err[2] = rcu_txn_commit(&txn);
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+
-+	KUNIT_EXPECT_EQ(test, err[0], 0);
-+	KUNIT_EXPECT_EQ(test, err[1], 0);
-+	KUNIT_EXPECT_EQ(test, err[2], 0);
-+	KUNIT_EXPECT_TRUE(test, all_recorded);
-+	KUNIT_EXPECT_TRUE(test, aligned);
-+	KUNIT_EXPECT_TRUE(test, all_settled(slots, RCU_TXN_LOCAL_CAP));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, 2));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, 1));
-+	if (IS_ENABLED(CONFIG_PREEMPT_COUNT)) {
-+		KUNIT_EXPECT_EQ(test, within[0], count + 1);
-+		KUNIT_EXPECT_EQ(test, within[1], count + 1);
-+		KUNIT_EXPECT_EQ(test, within[2], count + 1);
-+	}
-+}
-+
-+/*
-+ * A local handle does not grow.  A record past RCU_TXN_LOCAL_CAP warns and
-+ * makes the handle OOM, and so does a reserve.  Its commit then publishes
-+ * nothing.
-+ */
-+static void rcu_txn_test_local_over_cap(struct kunit *test)
-+{
-+	void __rcu *slots[RCU_TXN_LOCAL_CAP + 1];
-+	int count = preempt_count(), err[2];
-+	struct rcu_txn txn;
-+	bool recorded, reserved;
-+	unsigned int i;
-+
-+	kunit_warning_suppress(test) {
-+		rcu_txn_init_local(&txn);
-+		recorded = record_all(&txn, slots, RCU_TXN_LOCAL_CAP + 1);
-+		err[0] = rcu_txn_commit(&txn);
-+		EXPECT_ONE_WARNING(test);
-+	}
-+	KUNIT_EXPECT_FALSE(test, recorded);
-+	KUNIT_EXPECT_EQ(test, err[0], -ENOMEM);
-+	for (i = 0; i <= RCU_TXN_LOCAL_CAP; i++)
-+		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(slots[i]), T(i));
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+
-+	kunit_warning_suppress(test) {
-+		rcu_txn_init_local(&txn);
-+		reserved = rcu_txn_reserve(&txn, RCU_TXN_LOCAL_CAP + 1);
-+		err[1] = rcu_txn_commit(&txn);
-+		EXPECT_ONE_WARNING(test);
-+	}
-+	KUNIT_EXPECT_FALSE(test, reserved);
-+	KUNIT_EXPECT_EQ(test, err[1], -ENOMEM);
-+	KUNIT_EXPECT_EQ(test, preempt_count(), count);
-+}
-+
-+/*
-+ * A context may hold one local handle at a time.  CONFIG_DEBUG_RCU_TXN warns
-+ * when the task opens a second one.  Both handles still commit.  A handle
-+ * opened after both commits does not warn.
-+ */
-+static void rcu_txn_test_local_debug_second(struct kunit *test)
-+{
-+	struct rcu_txn txn[2];
-+	void __rcu *s[2];
-+	int err[2];
-+
-+	need_debug(test);
-+	RCU_INIT_POINTER(s[0], T(0));
-+	RCU_INIT_POINTER(s[1], T(1));
-+	kunit_warning_suppress(test) {
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_init_local(&txn[1]);
-+		rcu_txn_record(&txn[0], &s[0], T(0), T(10), TAG);
-+		rcu_txn_record(&txn[1], &s[1], T(1), T(11), TAG);
-+		err[1] = rcu_txn_commit(&txn[1]);
-+		err[0] = rcu_txn_commit(&txn[0]);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
-+	}
-+	kunit_warning_suppress(test) {
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_cancel(&txn[0]);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
-+	}
-+	KUNIT_EXPECT_EQ(test, err[0], 0);
-+	KUNIT_EXPECT_EQ(test, err[1], 0);
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), T(10));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), T(11));
-+}
-+
-+/*
-+ * Commits spaced by grace periods find their descriptors back without a
-+ * steal.  Each burst takes half its CPU's pool.  A burst leaves most of its
-+ * descriptors settled, in no batch.  The next burst queues them, so they are
-+ * free one burst after that.  Before each burst, rcu_barrier() has run the
-+ * callbacks of the previous one.
-+ */
-+static void rcu_txn_test_local_recycle(struct kunit *test)
-+{
-+	unsigned long k = 0, steals;
-+	void __rcu *s[2];
-+	int round, i;
-+
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+
-+	migrate_disable();
-+	local_drain();
-+	steals = __rcu_txn_local_steals();
-+	for (round = 0; round < 3; round++) {
-+		for (i = 0; i < RCU_TXN_LOCAL_POOL / 2; i++)
-+			local_commit(s, ++k);
-+		rcu_barrier();
-+	}
-+	steals = __rcu_txn_local_steals() - steals;
-+	migrate_enable();
-+
-+	KUNIT_EXPECT_EQ(test, steals, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
-+}
-+
-+/* Record both slots in @txn, an open local handle, and commit it. */
-+static void local_commit_open(struct rcu_txn *txn, void __rcu **slot,
-+			      unsigned long k)
-+{
-+	int i;
-+
-+	for (i = 0; i < 2; i++)
-+		rcu_txn_record(txn, &slot[i], REUSE_V(i, k - 1), REUSE_V(i, k),
-+			       TAG);
-+	rcu_txn_commit(txn);
-+}
-+
-+/*
-+ * The free list of a pool is a stack.  rcu_txn_init_local() takes the
-+ * descriptor that came back last:
-+ *
-+ * - Two cancels put back A, then B.  The next two handles get B, then A.
-+ * - The batch of B is done, and the pool takes it back.  The next handle gets
-+ *   B, before the older free descriptors.
-+ * - C, then D, are settled and go in one batch.  The batch is done, and the
-+ *   pool takes it back.  The next two handles get D, then C.
-+ *
-+ * The task holds two local handles at a time, to take two descriptors.
-+ * CONFIG_DEBUG_RCU_TXN warns about each second handle: four times.
-+ */
-+static void rcu_txn_test_local_order(struct kunit *test)
-+{
-+	unsigned int warnings = IS_ENABLED(CONFIG_DEBUG_RCU_TXN) ? 4 : 0;
-+	struct rcu_txn_desc *a, *b, *c, *d, *got[5];
-+	unsigned long flags, k = 0;
-+	struct rcu_txn txn[2];
-+	void __rcu *s[2];
-+
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+
-+	migrate_disable();
-+	local_drain();
-+	kunit_warning_suppress(test) {
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_init_local(&txn[1]);
-+		a = txn[0].desc;
-+		b = txn[1].desc;
-+		rcu_txn_cancel(&txn[0]);
-+		rcu_txn_cancel(&txn[1]);
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_init_local(&txn[1]);
-+		got[0] = txn[0].desc;
-+		got[1] = txn[1].desc;
-+
-+		/*
-+		 * No grace period ends while interrupts are disabled.  So B
-+		 * and A each go in a batch, and both batches stay queued.  C
-+		 * and D then stay settled.
-+		 */
-+		local_irq_save(flags);
-+		local_commit_open(&txn[0], s, ++k);
-+		local_commit_open(&txn[1], s, ++k);
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_init_local(&txn[1]);
-+		c = txn[0].desc;
-+		d = txn[1].desc;
-+		local_commit_open(&txn[0], s, ++k);
-+		local_commit_open(&txn[1], s, ++k);
-+		local_irq_restore(flags);
-+		rcu_barrier();
-+
-+		/* This queues C and D in the batch of B, and takes B back. */
-+		rcu_txn_init_local(&txn[0]);
-+		got[2] = txn[0].desc;
-+		rcu_txn_cancel(&txn[0]);
-+		rcu_barrier();
-+
-+		/* This commit queues B in the batch of C and D. */
-+		rcu_txn_init_local(&txn[0]);
-+		local_commit_open(&txn[0], s, ++k);
-+		rcu_txn_init_local(&txn[0]);
-+		rcu_txn_init_local(&txn[1]);
-+		got[3] = txn[0].desc;
-+		got[4] = txn[1].desc;
-+		rcu_txn_cancel(&txn[0]);
-+		rcu_txn_cancel(&txn[1]);
-+		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, warnings);
-+	}
-+	migrate_enable();
-+
-+	KUNIT_EXPECT_PTR_NE(test, a, b);
-+	KUNIT_EXPECT_PTR_NE(test, c, d);
-+	KUNIT_EXPECT_PTR_EQ(test, got[0], b);
-+	KUNIT_EXPECT_PTR_EQ(test, got[1], a);
-+	KUNIT_EXPECT_PTR_EQ(test, got[2], b);
-+	KUNIT_EXPECT_PTR_EQ(test, got[3], d);
-+	KUNIT_EXPECT_PTR_EQ(test, got[4], c);
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
-+}
-+
-+/*
-+ * A burst of commits on one CPU, faster than grace periods end, steals the
-+ * descriptors back.  It steals about once per pool's worth.
-+ */
-+static void rcu_txn_test_local_steal(struct kunit *test)
-+{
-+	unsigned long k, steals;
-+	void __rcu *s[2];
-+
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+
-+	migrate_disable();
-+	steals = __rcu_txn_local_steals();
-+	for (k = 1; k <= 8 * RCU_TXN_LOCAL_POOL; k++)
-+		local_commit(s, k);
-+	steals = __rcu_txn_local_steals() - steals;
-+	migrate_enable();
-+
-+	kunit_info(test, "%lu steals\n", steals);
-+	KUNIT_EXPECT_GT(test, steals, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]),
-+			    REUSE_V(0, 8 * RCU_TXN_LOCAL_POOL));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]),
-+			    REUSE_V(1, 8 * RCU_TXN_LOCAL_POOL));
-+}
-+
-+/*
-+ * A steal waits for a resolve section that holds a proxy of the descriptor
-+ * it takes back.  If the pool reused the descriptor before the section ends,
-+ * the proxy would resolve to a target of a later round.  A steal that does
-+ * not wait would do that, and so would a reuse before the grace period.
-+ *
-+ * CPU 0 is the CPU of rcu_txn_test_local_steal_waits(), the writer.  CPU 1
-+ * is another CPU, where steal_park_fn() runs as the reader.  D is the local
-+ * descriptor of round 1, and s[0] is one of its two slots.  The writer first
-+ * runs local_drain(), so that no batch is queued.  __rcu_txn_local_retire()
-+ * then moves D to a batch of its own.  The reader runs its section with
-+ * interrupts disabled, so the section also holds off the grace period that D
-+ * waits for.  So the writer can only get D back by a steal.
-+ *
-+ *   CPU 0 (writer)                                CPU 1 (reader)
-+ *   rcu_txn_init_local(): takes D
-+ *   __rcu_txn_record_install()
-+ *     s[0] = proxy to a record of D
-+ *                                                 __rcu_txn_resolve_enter()
-+ *                                                 v = smp_load_acquire(&s[0])
-+ *                                                   v is the proxy
-+ *   __rcu_txn_group_commit()
-+ *   __rcu_txn_record_settle()
-+ *     s[0] = REUSE_V(0, 1)
-+ *   __rcu_txn_local_retire(D)
-+ *   local_commit(), 2 * RCU_TXN_LOCAL_POOL times
-+ *     rcu_txn_local_steal(): takes D back
-+ *       __rcu_txn_synchronize_resolve()
-+ *         spins
-+ *                                                 __rcu_txn_proxy_resolve(v)
-+ *                                                   returns REUSE_V(0, 1)
-+ *                                                 __rcu_txn_resolve_exit()
-+ *         returns
-+ *     the next commits reuse D
-+ */
-+struct steal_park {
-+	void __rcu **slot;
-+	int holding;		/* the section is open, the proxy loaded */
-+	void *loaded;
-+	void *resolved;
++struct hn {
++	struct rcu_txn_hlist_node node;
++	int key;
 +};
 +
-+static int steal_park_fn(void *arg)
++/* Freed with the test: a removed node stays valid for any reader. */
++static struct rcu_txn_hlist_node *hn_new(struct kunit *test, int key)
 +{
-+	struct steal_park *sp = arg;
-+	unsigned long flags;
-+	int idx;
-+	u64 start;
-+	void *v;
++	struct hn *n = kunit_kzalloc(test, sizeof(*n), GFP_KERNEL);
 +
-+	local_irq_save(flags);
-+	idx = __rcu_txn_resolve_enter();
-+	/* A load-acquire, as in __rcu_txn_resolve_slow(). */
-+	v = unrcu_pointer(smp_load_acquire(sp->slot));
-+	/* Pairs with the test's load-acquire. */
-+	smp_store_release(&sp->holding, 1);
-+	start = local_clock();
-+	while (local_clock() - start < PARK_HOLD_NS)
-+		cpu_relax();
-+	sp->loaded = v;
-+	if (rcu_txn_is_proxy(v, TAG))
-+		v = __rcu_txn_proxy_resolve(__rcu_txn_untag(v, TAG));
-+	sp->resolved = v;
-+	__rcu_txn_resolve_exit(idx);
-+	local_irq_restore(flags);
-+
-+	set_current_state(TASK_INTERRUPTIBLE);
-+	while (!kthread_should_stop()) {
-+		schedule();
-+		set_current_state(TASK_INTERRUPTIBLE);
-+	}
-+	__set_current_state(TASK_RUNNING);
-+	return 0;
++	KUNIT_ASSERT_NOT_NULL(test, n);
++	n->key = key;
++	rcu_txn_hlist_node_init(&n->node);
++	return &n->node;
 +}
 +
-+static void rcu_txn_test_local_steal_waits(struct kunit *test)
++/* Build the list @keys by prepending in reverse. */
++static void hlist_build(struct kunit *test, struct rcu_txn_hlist_head *head,
++			const int *keys, int nr)
 +{
-+	struct steal_park sp = { };
-+	struct task_struct *task;
-+	unsigned long k, steals;
++	int i;
++
++	for (i = nr - 1; i >= 0; i--)
++		rcu_txn_hlist_add_head_rcu(hn_new(test, keys[i]), head);
++}
++
++/* The test is the chain's only writer, and owns every node until it ends. */
++static struct rcu_txn_hlist_node *hlist_find(struct rcu_txn_hlist_head *head,
++					     int key)
++{
++	struct hn *n;
++
++	rcu_txn_hlist_for_each_entry_rcu(n, head, node, true)
++		if (n->key == key)
++			return &n->node;
++	return NULL;
++}
++
++/*
++ * Check that the forward walk gives @want.  Also check that each node's pprev
++ * points to the slot that points to the node.  That slot is &head->first for
++ * the first node, and &prev->next for the others.  The forward walk does not
++ * see a wrong pprev, but the next edit uses it.  Hence the separate check.
++ */
++static void hlist_expect(struct kunit *test, struct rcu_txn_hlist_head *head,
++			 const int *want, int nr)
++{
++	struct rcu_txn_hlist_node __rcu **slot = &head->first;
++	struct rcu_txn_hlist_node *p;
++	int i = 0;
++
++	rcu_txn_hlist_for_each_rcu(p, head, true) {
++		if (i < nr)
++			KUNIT_EXPECT_EQ(test,
++					container_of(p, struct hn, node)->key,
++					want[i]);
++		KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(p->pprev), slot);
++		slot = &p->next;
++		i++;
++	}
++	KUNIT_EXPECT_EQ(test, i, nr);
++}
++
++static void rcu_txn_test_hlist_add(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int behind[] = { 1, 2, 9, 3 };
++	static const int before[] = { 1, 8, 2, 9, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *fresh = hn_new(test, 0);
++
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_empty(&head, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(fresh, true));
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
++	fresh = hlist_find(&head, 2);
++	KUNIT_EXPECT_FALSE(test, rcu_txn_hlist_unhashed(fresh, true));
++
++	rcu_txn_hlist_add_behind_rcu(hn_new(test, 9), hlist_find(&head, 2));
++	hlist_expect(test, &head, behind, ARRAY_SIZE(behind));
++
++	rcu_txn_hlist_add_before_rcu(hn_new(test, 8), hlist_find(&head, 2));
++	hlist_expect(test, &head, before, ARRAY_SIZE(before));
++}
++
++static void rcu_txn_test_hlist_del(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	static const int middle[] = { 1, 2, 4, 5 };
++	static const int ends[] = { 2, 4 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *removed;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	removed = hlist_find(&head, 3);
++	rcu_txn_hlist_del_rcu(removed);
++	hlist_expect(test, &head, middle, ARRAY_SIZE(middle));
++	/* A reader standing on the removed node still reaches the chain. */
++	KUNIT_EXPECT_PTR_EQ(test, rcu_txn_hlist_next_check(removed, true),
++			    hlist_find(&head, 4));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(removed, true));
++
++	rcu_txn_hlist_del_rcu(hlist_find(&head, 1));	/* first */
++	rcu_txn_hlist_del_rcu(hlist_find(&head, 5));	/* last */
++	hlist_expect(test, &head, ends, ARRAY_SIZE(ends));
++}
++
++static void rcu_txn_test_hlist_replace(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 1, 22, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *old;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	old = hlist_find(&head, 2);
++	rcu_txn_hlist_replace_rcu(old, hn_new(test, 22));
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(old, true));
++}
++
++/*
++ * Compose edits of neighbouring nodes of one bucket.  This is why the
++ * _prepare forms read their own writes.
++ */
++
++/* Delete the adjacent 2 and 3 from 1..5 in one transaction. */
++static void rcu_txn_test_hlist_compose_adjacent_del(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	static const int want[] = { 1, 4, 5 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e2, *e3;
 +	struct rcu_txn txn;
-+	void __rcu *s[2];
-+	void *proxy;
-+	unsigned int cpu;
-+	int i;
 +
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+	sp.slot = &s[0];
-+
-+	/* The test commits here, the reader on another CPU. */
-+	migrate_disable();
-+	cpu = cpumask_any_but(cpu_online_mask, smp_processor_id());
-+	if (cpu >= nr_cpu_ids) {
-+		migrate_enable();
-+		kunit_skip(test, "needs two CPUs online");
-+	}
-+	task = kthread_create(steal_park_fn, &sp, "rcu_txn_park");
-+	if (IS_ERR(task)) {
-+		migrate_enable();
-+		KUNIT_FAIL(test, "cannot create the kthread");
-+		return;
-+	}
-+	kthread_bind(task, cpu);
-+	/* Round 1's descriptor then goes into a batch of its own. */
-+	local_drain();
-+
-+	/* Round 1, by hand: keep the proxies until the reader holds one. */
-+	rcu_txn_init_local(&txn);
-+	rcu_txn_record(&txn, &s[0], REUSE_V(0, 0), REUSE_V(0, 1), TAG);
-+	rcu_txn_record(&txn, &s[1], REUSE_V(1, 0), REUSE_V(1, 1), TAG);
-+	for (i = 0; i < 2; i++)
-+		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
-+	proxy = rcu_access_pointer(s[0]);
-+	wake_up_process(task);
-+	/* Pairs with the store-release of steal_park_fn(). */
-+	while (!smp_load_acquire(&sp.holding))
-+		cpu_relax();
-+	__rcu_txn_group_commit(&txn.desc->group);
-+	for (i = 0; i < 2; i++)
-+		__rcu_txn_record_settle(&txn.records[i]);
-+	__rcu_txn_local_retire(txn.desc);
-+	__rcu_txn_done(&txn);
-+
-+	/* Then commit twice what the pool holds: steal, and reuse each one. */
-+	steals = __rcu_txn_local_steals();
-+	for (k = 2; k < 2 + 2 * RCU_TXN_LOCAL_POOL; k++)
-+		local_commit(s, k);
-+	steals = __rcu_txn_local_steals() - steals;
-+	migrate_enable();
-+	kthread_stop(task);
-+
-+	KUNIT_EXPECT_GT(test, steals, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, sp.loaded, proxy);
-+	/* Selector flipped: round 1's new target, not a later round's. */
-+	KUNIT_EXPECT_PTR_EQ(test, sp.resolved, REUSE_V(0, 1));
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e2 = hlist_find(&head, 2);
++	e3 = hlist_find(&head, 3);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e2);
++	rcu_txn_hlist_del_prepare(&txn, e3);	/* the neighbour of e2 */
++	/* The records: &1->next (chained), and the pprev of 2, 3 and 4. */
++	KUNIT_EXPECT_EQ(test, txn.nr, 4);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
 +}
 +
-+/*
-+ * Commit as local_commit() does, but by hand.  Keep each round's proxies
-+ * installed for a while before and after the flip, as reuse_round() does.  The
-+ * readers then resolve many of them.  The descriptor then goes back to its
-+ * pool, as rcu_txn_commit() would put it there.
-+ */
-+static void local_round(struct reuse *ru, unsigned long k)
++/* Delete 2 and insert 9 into the same gap, behind 1, in one transaction. */
++static void rcu_txn_test_hlist_compose_del_and_add(struct kunit *test)
 +{
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 1, 9, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e1, *e2;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e1 = hlist_find(&head, 1);
++	e2 = hlist_find(&head, 2);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e2);
++	rcu_txn_hlist_add_behind_prepare(&txn, hn_new(test, 9), e1);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
++
++/* Three consecutive deletes in one transaction: &1->next is chained twice. */
++static void rcu_txn_test_hlist_compose_triple_del(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	static const int want[] = { 1, 5 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e[3];
 +	struct rcu_txn txn;
 +	int i;
 +
-+	rcu_txn_init_local(&txn);
-+	for (i = 0; i < 2; i++) {
-+		int j = (k & 1) ? 1 - i : i;
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	for (i = 0; i < ARRAY_SIZE(e); i++)
++		e[i] = hlist_find(&head, i + 2);	/* 2, 3, 4 */
++	rcu_txn_init(&txn, GFP_KERNEL);
++	for (i = 0; i < ARRAY_SIZE(e); i++)
++		rcu_txn_hlist_del_prepare(&txn, e[i]);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
 +
-+		rcu_txn_record(&txn, &ru->slot[j], REUSE_V(j, k - 1),
-+			       REUSE_V(j, k), TAG);
++/*
++ * On 1 -> 2 -> 3, insert 9 behind 1, then delete 1.  The fresh node 9
++ * inherits &1->next as the slot that points to it.  The delete then removes
++ * the node that holds that slot.  add_behind must have recorded &9->next as
++ * 2's pprev.  del(1) must then re-point head->first to the pending 9, not to
++ * the committed 2.  It must also record &head->first as 9's pprev.
++ *
++ * A wrong pprev for 2 leaves the forward order intact here.  Only the pprev
++ * check catches it.
++ */
++static void rcu_txn_test_hlist_compose_add_then_del_host(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 9, 2, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e1;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e1 = hlist_find(&head, 1);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_add_behind_prepare(&txn, hn_new(test, 9), e1);
++	rcu_txn_hlist_del_prepare(&txn, e1);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
++
++/*
++ * On 1 -> 2 -> 3, delete 1, then insert 9 before 2.  add_before loads 2's
++ * pending pprev.  It is &head->first, which del(1) recorded.  Reading 2's
++ * committed pprev, &1->next, instead would link 9 behind the removed node 1.
++ * The bucket would then hold 2, 3, without 9.
++ */
++static void rcu_txn_test_hlist_compose_del_then_add_before(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 9, 2, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e1, *e2;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e1 = hlist_find(&head, 1);
++	e2 = hlist_find(&head, 2);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e1);
++	rcu_txn_hlist_add_before_prepare(&txn, hn_new(test, 9), e2);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
++
++/*
++ * Two buckets in one transaction: a node leaves one bucket and its copy
++ * enters the other.  One commit switches the edges of both buckets.  This
++ * test has no reader.  It checks both chains after the commit.  "Read side"
++ * in <linux/rcu_txn_hlist.h> says how a lookup finds the key during such a
++ * move.
++ */
++static void rcu_txn_test_hlist_move(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int from[] = { 1, 3 };
++	static const int to[] = { 2 };
++	struct rcu_txn_hlist_head a = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_head b = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn txn;
++
++	hlist_build(test, &a, keys, ARRAY_SIZE(keys));
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, hlist_find(&a, 2));
++	rcu_txn_hlist_add_head_prepare(&txn, hn_new(test, 2), &b);
++	/* The two forward edges, and the pprev of both 2s and of 3. */
++	KUNIT_EXPECT_EQ(test, txn.nr, 5);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &a, from, ARRAY_SIZE(from));
++	hlist_expect(test, &b, to, ARRAY_SIZE(to));
++}
++
++/*
++ * One _prepare alone.  A delete makes three records: its forward edge, the
++ * successor's pprev and its own pprev.  Its commit installs proxies.
++ * The removed node is unhashed from the commit on, not before.
++ */
++static void rcu_txn_test_hlist_prepare_alone(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 1, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e2;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e2 = hlist_find(&head, 2);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e2);
++	KUNIT_EXPECT_EQ(test, txn.nr, 3);
++	KUNIT_EXPECT_FALSE(test, rcu_txn_hlist_unhashed(e2, true));
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
++}
++
++/*
++ * Make every kind of edit in one transaction over 1..5:
++ * del(2), add_behind(9, 1), replace(4, 44) and add_before(8, 5).
++ * The last one re-points the slot that the replace gave to 5.  That slot is
++ * inside the fresh node 44.  So add_before loads 5's pending pprev to find it.
++ */
++static void hlist_prepare_mixed(struct kunit *test, struct rcu_txn *txn,
++				struct rcu_txn_hlist_head *head)
++{
++	struct rcu_txn_hlist_node *e1 = hlist_find(head, 1);
++	struct rcu_txn_hlist_node *e2 = hlist_find(head, 2);
++	struct rcu_txn_hlist_node *e4 = hlist_find(head, 4);
++	struct rcu_txn_hlist_node *e5 = hlist_find(head, 5);
++
++	rcu_txn_hlist_del_prepare(txn, e2);
++	rcu_txn_hlist_add_behind_prepare(txn, hn_new(test, 9), e1);
++	rcu_txn_hlist_replace_prepare(txn, e4, hn_new(test, 44));
++	rcu_txn_hlist_add_before_prepare(txn, hn_new(test, 8), e5);
++}
++
++static void rcu_txn_test_hlist_compose_mixed(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	static const int want[] = { 1, 9, 3, 44, 8, 5 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	rcu_txn_init(&txn, GFP_KERNEL);
++	hlist_prepare_mixed(test, &txn, &head);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
++
++/*
++ * Cancel the same transaction.  Nothing was written outside it.  So the chain
++ * and every pprev are as they were.  A later single update then finds the
++ * pprev it relies on.  The nodes that the adds and the replace would have
++ * hashed are still unhashed.
++ */
++static void rcu_txn_test_hlist_cancel(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	static const int want[] = { 1, 2, 4, 5 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *n7, *n8, *n44;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	rcu_txn_init(&txn, GFP_KERNEL);
++	hlist_prepare_mixed(test, &txn, &head);
++	rcu_txn_cancel(&txn);
++	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
++
++	n7 = hn_new(test, 7);
++	n8 = hn_new(test, 8);
++	n44 = hn_new(test, 44);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_add_head_prepare(&txn, n7, &head);
++	rcu_txn_hlist_add_before_prepare(&txn, n8, hlist_find(&head, 5));
++	rcu_txn_hlist_replace_prepare(&txn, hlist_find(&head, 4), n44);
++	rcu_txn_cancel(&txn);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n7, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n8, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n44, true));
++	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
++
++	rcu_txn_hlist_del_rcu(hlist_find(&head, 3));
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++}
++
++/*
++ * Run out of memory after two edits.  The test sets the sticky state by
++ * hand, as a failed record() leaves it.  commit() reports it and publishes
++ * nothing.  The edits recorded before the failure change no pprev either:
++ * the node they would have added stays unhashed.
++ */
++static void rcu_txn_test_hlist_oom(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3, 4, 5 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e1, *e2, *e4, *n9, *n44;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e1 = hlist_find(&head, 1);
++	e2 = hlist_find(&head, 2);
++	e4 = hlist_find(&head, 4);
++	n9 = hn_new(test, 9);
++	n44 = hn_new(test, 44);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e2);
++	rcu_txn_hlist_add_behind_prepare(&txn, n9, e1);
++	txn.state = RCU_TXN_OOM;
++	rcu_txn_hlist_replace_prepare(&txn, e4, n44);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n44, true));
++	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
++}
++
++/*
++ * Run out of memory, then anchor edits on a node that the transaction added
++ * after the failure.  The add recorded nothing, so the node still reads as
++ * unhashed.  That is not a caller bug: each edit is skipped without a
++ * warning, and commit() reports -ENOMEM.
++ */
++static void rcu_txn_test_hlist_oom_anchor(struct kunit *test)
++{
++	static const int keys[] = { 1, 2, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *n9, *n10, *n11, *n12;
++	struct rcu_txn txn;
++
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	n9 = hn_new(test, 9);
++	n10 = hn_new(test, 10);
++	n11 = hn_new(test, 11);
++	n12 = hn_new(test, 12);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	txn.state = RCU_TXN_OOM;
++	kunit_warning_suppress(test) {
++		rcu_txn_hlist_add_head_prepare(&txn, n9, &head);
++		rcu_txn_hlist_add_behind_prepare(&txn, n10, n9);
++		rcu_txn_hlist_add_before_prepare(&txn, n11, n9);
++		rcu_txn_hlist_replace_prepare(&txn, n9, n12);
++		rcu_txn_hlist_del_prepare(&txn, n9);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 0);
 +	}
-+	for (i = 0; i < 2; i++)
-+		__rcu_txn_record_install(&txn.desc->group, &txn.records[i]);
-+	udelay(1);
-+	__rcu_txn_group_commit(&txn.desc->group);
-+	udelay(1);
-+	for (i = 0; i < 2; i++)
-+		__rcu_txn_record_settle(&txn.records[i]);
-+	__rcu_txn_local_retire(txn.desc);
-+	__rcu_txn_done(&txn);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), -ENOMEM);
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n10, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n11, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n12, true));
++	hlist_expect(test, &head, keys, ARRAY_SIZE(keys));
 +}
 +
 +/*
-+ * Reuse descriptors stolen back, against concurrent readers.  This is
-+ * rcu_txn_test_resolve_reuse() through a pool.  It runs more commits within a
-+ * grace period than the pool holds.
++ * Single updates anchored on an unhashed node.  Each one warns once and does
++ * nothing, with or without CONFIG_DEBUG_RCU_TXN.
 + */
-+#define LOCAL_REUSE_ROUNDS	REUSE_ROUNDS
-+
-+static void rcu_txn_test_local_reuse(struct kunit *test)
++static void rcu_txn_test_hlist_rcu_unhashed(struct kunit *test)
 +{
-+	unsigned long steals = __rcu_txn_local_steals();
-+	long proxies;
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 1, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e2, *n9;
 +
-+	if (num_online_cpus() < 2)
-+		kunit_skip(test, "needs two CPUs online");
-+	proxies = reuse_test(test, local_round, LOCAL_REUSE_ROUNDS);
-+	steals = __rcu_txn_local_steals() - steals;
-+	kunit_info(test, "%lu steals\n", steals);
-+	/* The readers raced the commits, and descriptors stolen back. */
-+	KUNIT_EXPECT_GT(test, proxies, 0);
-+	KUNIT_EXPECT_GT(test, steals, 0);
++	/* CHECK_DATA_CORRUPTION() is then a BUG. */
++	if (IS_ENABLED(CONFIG_BUG_ON_DATA_CORRUPTION))
++		kunit_skip(test, "CONFIG_BUG_ON_DATA_CORRUPTION is on");
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e2 = hlist_find(&head, 2);
++	n9 = hn_new(test, 9);
++	rcu_txn_hlist_del_rcu(e2);
++	kunit_warning_suppress(test) {
++		rcu_txn_hlist_del_rcu(e2);		/* a second delete */
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++		rcu_txn_hlist_replace_rcu(e2, n9);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
++		rcu_txn_hlist_add_behind_rcu(n9, e2);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 3);
++		rcu_txn_hlist_add_before_rcu(n9, e2);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 4);
++	}
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++	KUNIT_EXPECT_PTR_EQ(test, rcu_txn_hlist_next_check(e2, true),
++			    hlist_find(&head, 3));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
++	KUNIT_EXPECT_NULL(test, rcu_txn_hlist_next_check(n9, true));
 +}
 +
 +/*
-+ * Run local handles under a raw spinlock with interrupts off, and under a bit
-+ * spinlock.  The run must steal at least once.  Check that neither
-+ * call_rcu_hurry() nor the steal's busy-wait takes a sleeping lock.  On
-+ * PREEMPT_RT, lockdep would report one.
++ * Edits anchored on a node that the same transaction deleted.  The anchor's
++ * pending pprev is NULL.  Each edit warns once and records nothing, with or
++ * without CONFIG_DEBUG_RCU_TXN.  The delete still commits.
 + */
-+static void rcu_txn_test_local_atomic(struct kunit *test)
++static void rcu_txn_test_hlist_ghost_anchor(struct kunit *test)
 +{
-+	static DEFINE_RAW_SPINLOCK(raw_lock);
-+	bool tainted = test_taint(TAINT_WARN);
-+	unsigned long k = 0, steals;
-+	struct hlist_bl_head bucket;
-+	int locks = debug_locks;
-+	unsigned long flags;
-+	void __rcu *s[2];
-+	int i;
++	static const int keys[] = { 1, 2, 3 };
++	static const int want[] = { 1, 3 };
++	struct rcu_txn_hlist_head head = RCU_TXN_HLIST_HEAD_INIT;
++	struct rcu_txn_hlist_node *e2, *n9;
++	struct rcu_txn txn;
++	unsigned int nr;
 +
-+	INIT_HLIST_BL_HEAD(&bucket);
-+	RCU_INIT_POINTER(s[0], REUSE_V(0, 0));
-+	RCU_INIT_POINTER(s[1], REUSE_V(1, 0));
-+
-+	steals = __rcu_txn_local_steals();
-+	raw_spin_lock_irqsave(&raw_lock, flags);
-+	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
-+		local_commit(s, ++k);
-+	raw_spin_unlock_irqrestore(&raw_lock, flags);
-+	expect_no_report(test, tainted, locks);
-+
-+	hlist_bl_lock(&bucket);
-+	for (i = 0; i < 4 * RCU_TXN_LOCAL_POOL; i++)
-+		local_commit(s, ++k);
-+	hlist_bl_unlock(&bucket);
-+	expect_no_report(test, tainted, locks);
-+
-+	KUNIT_EXPECT_GT(test, __rcu_txn_local_steals() - steals, 0);
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[0]), REUSE_V(0, k));
-+	KUNIT_EXPECT_PTR_EQ(test, rcu_access_pointer(s[1]), REUSE_V(1, k));
++	/* CHECK_DATA_CORRUPTION() is then a BUG. */
++	if (IS_ENABLED(CONFIG_BUG_ON_DATA_CORRUPTION))
++		kunit_skip(test, "CONFIG_BUG_ON_DATA_CORRUPTION is on");
++	hlist_build(test, &head, keys, ARRAY_SIZE(keys));
++	e2 = hlist_find(&head, 2);
++	n9 = hn_new(test, 9);
++	rcu_txn_init(&txn, GFP_KERNEL);
++	rcu_txn_hlist_del_prepare(&txn, e2);
++	nr = txn.nr;
++	kunit_warning_suppress(test) {
++		rcu_txn_hlist_add_behind_prepare(&txn, n9, e2);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 1);
++		rcu_txn_hlist_add_before_prepare(&txn, n9, e2);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 2);
++		rcu_txn_hlist_replace_prepare(&txn, e2, n9);
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 3);
++		rcu_txn_hlist_del_prepare(&txn, e2);	/* a second delete */
++		KUNIT_EXPECT_SUPPRESSED_WARNING_COUNT(test, 4);
++	}
++	KUNIT_EXPECT_EQ(test, txn.nr, nr);
++	KUNIT_EXPECT_EQ(test, rcu_txn_commit(&txn), 0);
++	hlist_expect(test, &head, want, ARRAY_SIZE(want));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(e2, true));
++	KUNIT_EXPECT_TRUE(test, rcu_txn_hlist_unhashed(n9, true));
 +}
 +
- static struct kunit_case rcu_txn_test_cases[] = {
- 	KUNIT_CASE(rcu_txn_test_single_record),
- 	KUNIT_CASE(rcu_txn_test_multi_record),
-@@ -1525,6 +2081,15 @@ static struct kunit_case rcu_txn_test_cases[] = {
+ /*
+  * Expect no new lockdep or might_sleep() report since @tainted and @locks
+  * were sampled.
+@@ -3523,6 +4029,22 @@ static struct kunit_case rcu_txn_test_cases[] = {
+ 	KUNIT_CASE(rcu_txn_test_debug_disjoint),
+ 	KUNIT_CASE(rcu_txn_test_debug_stale_chain),
+ 	KUNIT_CASE(rcu_txn_test_debug_load_proxy),
++	KUNIT_CASE(rcu_txn_test_hlist_add),
++	KUNIT_CASE(rcu_txn_test_hlist_del),
++	KUNIT_CASE(rcu_txn_test_hlist_replace),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_adjacent_del),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_del_and_add),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_triple_del),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_add_then_del_host),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_del_then_add_before),
++	KUNIT_CASE(rcu_txn_test_hlist_move),
++	KUNIT_CASE(rcu_txn_test_hlist_prepare_alone),
++	KUNIT_CASE(rcu_txn_test_hlist_compose_mixed),
++	KUNIT_CASE(rcu_txn_test_hlist_cancel),
++	KUNIT_CASE(rcu_txn_test_hlist_oom),
++	KUNIT_CASE(rcu_txn_test_hlist_oom_anchor),
++	KUNIT_CASE(rcu_txn_test_hlist_rcu_unhashed),
++	KUNIT_CASE(rcu_txn_test_hlist_ghost_anchor),
+ 	KUNIT_CASE(rcu_txn_test_commit_atomic),
+ 	KUNIT_CASE(rcu_txn_test_resolve_nest),
  	KUNIT_CASE(rcu_txn_test_resolve_wait),
- 	KUNIT_CASE_SLOW(rcu_txn_test_resolve_reuse),
- 	KUNIT_CASE_SLOW(rcu_txn_test_resolve_reuse_delayed),
-+	KUNIT_CASE(rcu_txn_test_local_commit),
-+	KUNIT_CASE(rcu_txn_test_local_over_cap),
-+	KUNIT_CASE(rcu_txn_test_local_debug_second),
-+	KUNIT_CASE(rcu_txn_test_local_recycle),
-+	KUNIT_CASE(rcu_txn_test_local_order),
-+	KUNIT_CASE(rcu_txn_test_local_steal),
-+	KUNIT_CASE(rcu_txn_test_local_steal_waits),
-+	KUNIT_CASE_SLOW(rcu_txn_test_local_reuse),
-+	KUNIT_CASE(rcu_txn_test_local_atomic),
- 	{}
- };
- 
 -- 
 2.47.3
 
