@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797724217;
-	b=MPbxdKqlqEqU1PzwBJUA+sSLlnqExCQxYzkOcjJ1WrL4yK8iAWtpEJBZMQFSMJnFuMcJ
-	 2rbbC/NlvVuOyvuuWjJlbzcB/5VIaRXi5H1u32tI/h2LJvlOg1coSGo7LcRnW913Qw70J
-	 +WqHbEBnJ0xxqIEm5pju17ovwy4vsvXxzlWjcztaWKwAVGKsFoJo/jaBsaMrXEwXGaMKK
-	 OovnKRGZFlKpSUrJZC6WKjUeoJNye8Bq969dvQv+jim8ff54dW8klKXCt7mu9OF8rcLhz
-	 H2AB5ZvEm7JwIiczMkgKtS4BmQX21B5lmzMa0HG5egkPLDfWj8I9Bh10Z0eXMqthFlg==
+	t=1797724216;
+	b=CbfzLZeYmyDvasWoPDfn2UgMNy+JJOfAeGRGlN2RDaYANIYfrD4X2ZN3SdhajAFPKruE
+	 UdtuJuYDEGahzSOsDI7dSvQvYHUPpvHiDd/Pe80WFHqJRVMFW8LOIrKExgnSSOganu+K0
+	 rljKeJW/t+uL6ZZXs03J9GKyuuLh7MQMTwYcaJusCuipKI4vOLJZV03j49lPesZkJ0zap
+	 qHftR0UIggDAZ4TaBIKTNFCPmJHJL4EHrbouUuIrzg6esxnhqvbJp07xhcjrw/ZrEMbbz
+	 HIGVouq+eG7AjG78ASE1y1GZ41kVwf8FhMPC0p8wO+LgStjsLYQVZlLMY/uR40OmwQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797724217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724216;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
-	b=YlqVzll3wQjeY1u0cVuYZg+lYLoS6nEtadBFuCY0VvrTWmVHfzse9/yfJYTIGwszhuzW
-	 vrbARbyKO+a0EX8ynlGq9w8qAXsYVlbxgyZkoLc+qN9XgSUDSoBik4g7ecxFrC+t6YNfR
-	 P5k9S1/8IbWFARDU4pLxuPSyyMZsjnbPUW6p+5tvBTx470Rn17Mh8GyKTXnDNeXm9V+HX
-	 tOWakPaMIfixKEKMfYBo5ZucaBFeY61ZW6GXP4HSvVm8iUa/RgCBXlSvpP+7PQiJ8WMC3
-	 4Ft1FsOpR07ksabayXuSYUAo26+MnXHTWQABU1vsW9j+iHUykycRm1NhGO+HA2EeNQQ==
+	bh=hIUjCZyENhkA+wcqqi3ytfre8NYodgJsLBNdRqFH++k=;
+	b=jfL9HpE94URjSx/cfg+ypUaUhaqmvm/5wVsmZRQ1ofkaLZ+yvCGFfclc42FtCAcgfj8p
+	 ZZxNlOoY584uWx1LW/+0Y/JoKN7rTHw78n1HUIGN8WIBKngwepmaTgxBnVg+/7g9krBpD
+	 I/sOIQaSvoJEvULjUcsd+0l/1uEzZjLToPInQWJn7hQdEXLUMY6afy2yitmOPhzq55k5u
+	 4Jz+nVDUHBnQHODt8ZgYIan2B/Rfu8vrVOQ7Aa2FzSyy7u/BdqrIssUpYTOVXXly92Ga/
+	 j39JHEC7QY+7oiglsWiwtWA1pi4lTllE2f++dzSQnDWcz2qdUykA/PhSCfJwaQelJRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hZ+/DvQ3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB05KCv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9901606A338;
-	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4D5606A332;
+	Sat, 19 Dec 2026 23:50:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZ+/DvQ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B52F1F000DC;
-	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fB05KCv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027571F000D9;
+	Sat, 19 Dec 2026 23:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797724217;
-	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
+	s=k20260515; t=1797724216;
+	bh=hIUjCZyENhkA+wcqqi3ytfre8NYodgJsLBNdRqFH++k=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hZ+/DvQ39v3Co9u0KsJkXjM1AxnOSkqQQxCYnmj4CTE56iO9FLWgGl4YxeaC584/g
-	 qqZP8jHgIqsAfQTs+vksD1XPVEOazzkOOup6f5Gr4IsTmIPWy0rHyrEm3tFeauH/PR
-	 L+rUKtcjHrt7Zz7kZ4SfHkyM5sM1tt+FRi8KQyz0UU2fpEXpABU5gMAgzGo2ETEUUh
-	 blNc51TNNSanT6u7+TMWM29bvGXYG2Ni7g5ZX95PhdJzBqT3oOnAH+ZrS6Mhw7iHbD
-	 +e84v6Y7lagSMebinRGqwHZ2WMWS9jLEBTnvuh+HbQBstFoT1k0gypw4/wKbNnBVqp
-	 AknA+f8sHG3aQ==
+	b=fB05KCv2Ed5hQPdHW43awIDxhuUiHN+otO7UjijkXsyZUTRdFKwzBUbe2kEYKuSGU
+	 lW2+0GUK1K6nr9ltY6ZNVOsJU7R7kIuvw4kjmGPHRl0VjsEg4Up/+32OF3IiezH44+
+	 4HgqSfZqX3wyE41fgIjLliEh8irRISjepNxY0kfROQQgVtx6rZEHTHch/o1h3l1g53
+	 hLqhsWy3SFYiXNTmjUti2q6TIWUP8wj/RpLgz2ihjDo1dP8eNnRiZkqivZAEor62CM
+	 24In70UeK+Wq1SW6zElFL22etvPcCnj5GRdWiJ+JHfzrhkMuK2Jg5edzYvZt0MbMZY
+	 Q7ji82kzEf/nw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC6539D5FD8;
-	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9E7839D5FD8;
+	Sat, 19 Dec 2026 23:50:15 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,57 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next V4 0/7] net: enetc: add i.MX952 NETC v4.6 support
+Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
+ from
+ residue in dmaengine path
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179772421604.2525140.5052076686661974555.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 23:50:16 +0000
-References: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
-To: Clark Wang (OSS) <xiaoning.wang@oss.nxp.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
- frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
- claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
- conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- xiaoning.wang@nxp.com
+ <179772421459.2525140.14341074062215189788.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 23:50:14 +0000
+References: <20261214144754.501532-1-srinivas.neeli@amd.com>
+In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
+To: Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ michal.simek@amd.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ git@amd.com
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 15 Dec 2026 14:58:39 +0800 you wrote:
-> From: Clark Wang <xiaoning.wang@nxp.com>
+On Mon, 14 Dec 2026 20:17:54 +0530 you wrote:
+> The dmaengine RX path derived the received frame length from the descriptor
+> APP metadata. That only works when the optional AXI4-Stream status/control
+> interface is present, because the hardware populates the APP fields solely
+> when that interface is enabled. On designs without it the length read back
+> is invalid.
 > 
-> This series adds Ethernet support for the NXP i.MX952, whose NETC is
-> revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
-> the following ways:
->  - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
->    (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
->    single IEEE 1588 timer;
->  - the NETC system clock is 133 MHz instead of 333 MHz;
->  - the reset value of the ENETC 0 Tx byte credit registers is too small
->    for jumbo frames.
+> The AXI DMA engine already reports how many bytes it wrote into the buffer
+> through the standard dmaengine residue mechanism. Compute the RX frame
+> length as the posted buffer length minus result->residue, which is
+> independent of the status/control interface.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,V4,1/7] dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952 platforms
-    https://git.kernel.org/netdev/net-next/c/80758493ccaf
-  - [net-next,V4,2/7] net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
-    https://git.kernel.org/netdev/net-next/c/3c65c41083af
-  - [net-next,V4,3/7] net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
-    https://git.kernel.org/netdev/net-next/c/5ef25cecdf5f
-  - [net-next,V4,4/7] net: enetc: add i.MX952 NETC blocks control support
-    https://git.kernel.org/netdev/net-next/c/25dac9ca6614
-  - [net-next,V4,5/7] net: enetc: look up VF ptp-timer from its PF device node
-    https://git.kernel.org/netdev/net-next/c/87aa341049a8
-  - [net-next,V4,6/7] net: enetc: add i.MX952 ENETC support
-    https://git.kernel.org/netdev/net-next/c/5da34083d3fc
-  - [net-next,V4,7/7] ptp: netc: use 133MHz as the default reference clock rate for i.MX952
-    https://git.kernel.org/netdev/net-next/c/0283280c2332
+  - [net-next,v3] net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
+    https://git.kernel.org/netdev/net-next/c/22d9893974cc
 
 You are awesome, thank you!
 -- 
